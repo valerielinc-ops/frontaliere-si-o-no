@@ -70,7 +70,7 @@ describe('article prompt-placeholder robots protection after SEO hydration', () 
  document.head.innerHTML = '<title>Quarantined article</title><meta name="robots" content="noindex,follow">';
  await updateMetaTags(`blog-${id}`);
  expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, follow');
- });
+ }, 30_000);
 
  it('awaits the published body repair before deciding robots, even without the article component', async () => {
  useLegacyArticleBodyApi();

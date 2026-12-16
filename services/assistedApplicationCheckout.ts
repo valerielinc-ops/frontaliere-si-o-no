@@ -54,6 +54,8 @@ export interface AssistedApplicationCheckoutStripeResult {
   paymentProvider?: 'stripe';
   url: string;
   orderId: string;
+  /** Existing paid orders return to the application flow instead of checkout. */
+  resumePaidOrder?: true;
 }
 
 export interface AssistedApplicationCheckoutSumUpResult {

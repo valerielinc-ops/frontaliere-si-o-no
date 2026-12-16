@@ -479,6 +479,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
             if (fresh.userId !== userId) return { status: 409, body: { ok: false, error: 'assisted_application_request_conflict' } };
             if (fresh.paymentStatus === 'paid') return { status: 200, body: {
               ok: true, orderId: existingRecord.orderId, url: appendOrderId(successUrl, existingRecord.orderId),
+              resumePaidOrder: true,
             } };
             return { status: 409, body: { ok: false, error: fresh.paymentStatus === 'refunded'
               ? 'assisted_application_payment_refunded' : 'assisted_application_request_conflict' } };
@@ -516,7 +517,8 @@ export async function handleCreateAssistedApplicationCheckout(req) {
             if (fresh.userId === userId && (fresh.paymentStatus === 'paid'
               || (fresh.paymentStatus === 'pending' && fresh.checkoutSessionStatus === 'pending'))) {
               return { status: 200, body: { ok: true, orderId: existingRecord.orderId,
-                url: appendOrderId(successUrl, existingRecord.orderId) } };
+                url: appendOrderId(successUrl, existingRecord.orderId),
+                ...(fresh.paymentStatus === 'paid' ? { resumePaidOrder: true } : {}) } };
             }
             return { status: 409, body: { ok: false, error: 'assisted_application_request_conflict' } };
           }
@@ -785,6 +787,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
         ok: true,
         url: appendOrderId(successUrl, paidOrderResumeId),
         orderId: paidOrderResumeId,
+        resumePaidOrder: true,
       },
     };
   }
@@ -920,7 +923,9 @@ export async function handleCreateAssistedApplicationCheckout(req) {
   }
 
   if (publication === 'paid') {
-    return { status: 200, body: { ok: true, url: appendOrderId(successUrl, orderId), orderId } };
+    return { status: 200, body: {
+      ok: true, url: appendOrderId(successUrl, orderId), orderId, resumePaidOrder: true,
+    } };
   }
   if (publication !== 'published') {
     return { status: 409, body: { ok: false, error: publication === 'refunded'

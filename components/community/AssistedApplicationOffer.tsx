@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight, Check, FileText, Loader2, Shield, X } from 'lucide-react';
 import { useLocale, useTranslation } from '@/services/i18n';
@@ -33,6 +33,9 @@ export interface AssistedApplicationOfferProps {
   /** Price message arm; the charged amount stays fixed across all four arms. */
   priceVariant?: AssistedApplicationPriceVariant;
   priceExperimentActive?: boolean;
+  /** Put the payment form on the promoted offer surface. */
+  unifiedCheckout?: boolean;
+  paymentWidget?: ReactNode;
   /** Real, localized job facts from the selected listing. */
   jobDetails?: AssistedApplicationJobDetails;
   onChooseExternal: () => void;
@@ -64,6 +67,8 @@ export default function AssistedApplicationOffer({
   layoutExperimentActive = false,
   priceVariant = 'control',
   priceExperimentActive = false,
+  unifiedCheckout = false,
+  paymentWidget = null,
   jobDetails,
   onChooseExternal,
   onChoosePaid,
@@ -75,6 +80,8 @@ export default function AssistedApplicationOffer({
   externalLabel,
 }: AssistedApplicationOfferProps) {
   const viewedOfferJobsRef = useRef(new Set<string>());
+  const paymentRegionRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const { t } = useTranslation();
   const [locale] = useLocale();
   const priceDisclosure = useAssistedApplicationPriceDisclosure();
@@ -97,7 +104,7 @@ export default function AssistedApplicationOffer({
     const savingsRatio = 1 - ASSISTED_APPLICATION_PRICE_EUR_CENTS / promotion.referencePriceEurCents;
     const amount = new Intl.NumberFormat(priceLocale, {
       style: 'percent',
-      maximumFractionDigits: 2,
+      maximumFractionDigits: 0,
     }).format(savingsRatio);
     discountMessage = t('jobBoard.assisted.discount.percent', { amount });
   } else if (promotion && displayedPriceVariant === 'discount_savings') {
@@ -150,8 +157,18 @@ export default function AssistedApplicationOffer({
     };
   }, [embedded, onClose]);
 
+  const hasPaymentWidget = Boolean(paymentWidget);
+  useEffect(() => {
+    if (!unifiedCheckout || !hasPaymentWidget) return;
+    if (document.activeElement !== closeButtonRef.current) return;
+    const paymentRegion = paymentRegionRef.current;
+    const checkoutLink = paymentRegion?.querySelector<HTMLAnchorElement>('a[href]');
+    (checkoutLink || paymentRegion)?.focus();
+  }, [hasPaymentWidget, unifiedCheckout]);
+
   const closeButton = (
     <button
+      ref={closeButtonRef}
       type="button"
       onClick={onClose}
       autoFocus
@@ -162,6 +179,70 @@ export default function AssistedApplicationOffer({
       <X className="h-5 w-5" aria-hidden="true" />
     </button>
   );
+
+  const benefitsPanel = layoutVariant === 'proposal_5' ? (
+    <div className="grid grid-cols-2 divide-x divide-edge rounded-xl border border-edge bg-surface-raised py-2.5" data-testid="assisted-application-benefits">
+      <div className="flex min-w-0 items-center gap-2 px-2.5 sm:px-3">
+        <span className="font-display text-2xl font-semibold leading-none tracking-tight text-accent">3×</span>
+        <p className="text-xs font-semibold leading-snug text-body">{hiringText}</p>
+      </div>
+      <div className="flex min-w-0 items-center gap-2 px-2.5 sm:px-3">
+        <Shield className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+        <p className="text-xs font-semibold leading-snug text-body">{zeroSpamText}</p>
+      </div>
+    </div>
+  ) : layoutVariant === 'variant_7' ? (
+    <div className="flex items-center gap-3 rounded-stripe border border-edge bg-surface-raised px-3 py-3" data-testid="assisted-application-benefits">
+      <span className="font-display text-3xl font-semibold leading-none tracking-tight text-accent">3×</span>
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-semibold leading-snug text-heading">{hiringText}</p>
+        <p className="mt-1.5 border-t border-edge pt-1.5 text-xs leading-snug text-subtle">{zeroSpamText}</p>
+      </div>
+    </div>
+  ) : isProposalB ? (
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2" data-testid="assisted-application-benefits">
+      <p className="flex items-baseline gap-2">
+        <span className="font-display text-3xl font-semibold leading-none tracking-tight text-accent">3×</span>
+        <span className="text-xs font-semibold leading-snug text-body">{hiringText}</span>
+      </p>
+      <p className="flex items-center gap-1.5 text-xs font-semibold text-body">
+        <Shield className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+        {zeroSpamText}
+      </p>
+    </div>
+  ) : (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-body" data-testid="assisted-application-benefits">
+      <p className="inline-flex items-center gap-1.5">
+        <span className="font-display text-2xl font-bold leading-none text-accent">3×</span>
+        <span>{hiringText}</span>
+      </p>
+      <p className="inline-flex items-center gap-1.5">
+        <Shield className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+        <span>{zeroSpamText}</span>
+      </p>
+    </div>
+  );
+
+  const pricePresentation = unifiedCheckout || promotion ? (
+    <p
+      className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 text-center leading-tight"
+      data-testid="assisted-application-price-presentation"
+      data-price-variant={displayedPriceVariant}
+    >
+      {promotion && <del className="text-sm tabular-nums text-muted">{formatPrice(promotion.referencePriceEurCents)}</del>}
+      <span className="font-display text-xl font-semibold tabular-nums text-heading">{currentPrice}</span>
+      {promotion && displayedPriceVariant === 'discount_reference' && (
+        <span className="rounded-full bg-accent-subtle px-2 py-1 text-xs font-semibold text-accent">
+          {t('jobBoard.assisted.discount.reference')}
+        </span>
+      )}
+      {promotion && discountMessage && (
+        <span className="rounded-full bg-accent-subtle px-2 py-1 text-xs font-semibold text-accent">
+          {discountMessage}
+        </span>
+      )}
+    </p>
+  ) : null;
 
   const modal = (
     <div
@@ -182,7 +263,9 @@ export default function AssistedApplicationOffer({
         <div className="grid gap-3 pb-2 sm:pb-3 md:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] md:items-stretch md:gap-3 lg:gap-6">
           {jobDetails && (
             <section
-              className={'order-3 min-w-0 rounded-stripe p-3 sm:p-4 md:order-2 md:col-start-1 md:row-start-2 ' + jobPanelClass}
+              className={'min-w-0 rounded-stripe p-3 sm:p-4 '
+                + (unifiedCheckout ? 'order-1 md:col-start-1 md:row-start-1 ' : 'order-3 md:order-2 md:col-start-1 md:row-start-2 ')
+                + jobPanelClass}
               aria-label={t('jobBoard.assisted.jobDetails')}
               data-testid="assisted-application-job-details"
               data-job-panel-style={isProposalB ? 'proposal_c' : layoutVariant}
@@ -208,8 +291,10 @@ export default function AssistedApplicationOffer({
           )}
 
           <section
-            className={'order-1 min-w-0 space-y-2.5 md:col-start-2 md:row-start-1 md:flex md:flex-col md:space-y-0 md:gap-y-2.5 '
-              + (jobDetails ? 'md:row-span-2' : 'md:col-span-1')}
+            className={'min-w-0 space-y-2.5 md:flex md:flex-col md:space-y-0 md:gap-y-2.5 '
+              + (unifiedCheckout
+                ? 'order-2 ' + (jobDetails ? 'md:col-start-2 ' : 'md:col-span-2 ') + 'md:row-start-1'
+                : 'order-1 md:col-start-2 md:row-start-1 ' + (jobDetails ? 'md:row-span-2' : 'md:col-span-1'))}
           >
             <header className="relative min-w-0 pr-11">
               <h2 id="assisted-application-offer-title" className="font-display text-xl font-semibold leading-tight text-heading sm:text-2xl">
@@ -217,6 +302,12 @@ export default function AssistedApplicationOffer({
               </h2>
               {closeButton}
             </header>
+
+            {unifiedCheckout && (
+              <div data-testid="assisted-application-supporting-benefits">
+                {benefitsPanel}
+              </div>
+            )}
 
             {isProposalB && (
               <section className="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-2 rounded-xl border border-accent/15 bg-accent-subtle/60 p-2">
@@ -248,46 +339,71 @@ export default function AssistedApplicationOffer({
               {t(copyKey('body'))}
             </p>
 
+            {unifiedCheckout && (
+              <p className="text-xs leading-relaxed text-subtle">
+                {t('jobBoard.assisted.afterPayment')}
+              </p>
+            )}
+
+            {unifiedCheckout && (
+              <div
+                ref={paymentRegionRef}
+                role="region"
+                aria-label={t('jobBoard.assisted.paymentMethods')}
+                tabIndex={-1}
+                className="min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                data-testid="assisted-application-unified-payment"
+              >
+                {paymentWidget || (error ? (
+                  <div className="space-y-2 rounded-stripe border border-danger/20 bg-danger-subtle px-3 py-3">
+                    <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">{error}</p>
+                    <button
+                      type="button"
+                      onClick={() => { void onChoosePaid(); }}
+                      disabled={paidLoading}
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-2 text-sm font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      {paidLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+                      {t('jobBoard.assisted.checkoutRetry')}
+                    </button>
+                  </div>
+                ) : (
+                  <p role="status" aria-live="polite" className="flex min-h-12 items-center justify-center gap-2 rounded-stripe border border-edge bg-surface-alt px-3 py-3 text-sm text-subtle">
+                    <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                    {t('jobBoard.assisted.paidLoading')}
+                  </p>
+                ))}
+              </div>
+            )}
+
             <div
               className="sticky bottom-0 z-10 -mx-4 space-y-1.5 border-t border-edge bg-surface px-4 pb-1.5 pt-1.5 sm:-mx-5 sm:px-5 md:-mx-6 md:px-6"
               data-testid="assisted-application-offer-actions"
             >
-              {error && <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">{error}</p>}
-              {promotion && (
-                <p
-                  className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 text-center leading-tight"
-                  data-testid="assisted-application-price-presentation"
-                  data-price-variant={displayedPriceVariant}
-                >
-                  <del className="text-sm tabular-nums text-muted">{formatPrice(promotion.referencePriceEurCents)}</del>
-                  <span className="font-display text-xl font-semibold tabular-nums text-heading">{currentPrice}</span>
-                  {displayedPriceVariant === 'discount_reference' && (
-                    <span className="rounded-full bg-accent-subtle px-2 py-1 text-xs font-semibold text-accent">
-                      {t('jobBoard.assisted.discount.reference')}
-                    </span>
-                  )}
-                  {discountMessage && (
-                    <span className="rounded-full bg-accent-subtle px-2 py-1 text-xs font-semibold text-accent">
-                      {discountMessage}
-                    </span>
-                  )}
+              {!unifiedCheckout && error && <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">{error}</p>}
+              {pricePresentation}
+              <p className="text-center text-xs font-medium leading-tight text-subtle">{t('jobBoard.assisted.priceNote')}</p>
+              {unifiedCheckout && (
+                <p className="text-center text-xs leading-snug text-subtle">
+                  {t('jobBoard.assisted.noResponseGuarantee')}
                 </p>
               )}
-              <button
-                type="button"
-                onClick={() => { void onChoosePaid(); }}
-                disabled={paidLoading}
-                aria-busy={paidLoading}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-2 text-sm font-semibold text-on-accent shadow-stripe-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-                data-testid="assisted-application-offer-paid"
-              >
-                {paidLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                {paidLoading ? t('jobBoard.assisted.paidLoading') : displayedPriceVariant === 'control'
-                  ? t('jobBoard.assisted.paidCtaWithPrice', { price: currentPrice })
-                  : t('jobBoard.assisted.paidCta')}
-              </button>
-              <p className="text-center text-xs font-medium leading-tight text-subtle">{t('jobBoard.assisted.priceNote')}</p>
-              {promotion && (
+              {!unifiedCheckout && (
+                <button
+                  type="button"
+                  onClick={() => { void onChoosePaid(); }}
+                  disabled={paidLoading}
+                  aria-busy={paidLoading}
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-2 text-sm font-semibold text-on-accent shadow-stripe-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                  data-testid="assisted-application-offer-paid"
+                >
+                  {paidLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+                  {paidLoading ? t('jobBoard.assisted.paidLoading') : displayedPriceVariant === 'control'
+                    ? t('jobBoard.assisted.paidCtaWithPrice', { price: currentPrice })
+                    : t('jobBoard.assisted.paidCta')}
+                </button>
+              )}
+              {!unifiedCheckout && promotion?.expiresAt && (
                 <time
                   dateTime={promotion.expiresAt}
                   className="block text-center text-xs leading-snug text-subtle"
@@ -309,7 +425,7 @@ export default function AssistedApplicationOffer({
               <button
                 type="button"
                 onClick={onChooseExternal}
-                disabled={paidLoading}
+                disabled={paidLoading && (!unifiedCheckout || Boolean(paymentWidget))}
                 className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-stripe px-3 py-1.5 text-sm font-semibold text-link underline decoration-link/40 underline-offset-4 transition-colors hover:bg-surface-raised hover:decoration-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                 data-testid="assisted-application-offer-external"
               >
@@ -319,53 +435,14 @@ export default function AssistedApplicationOffer({
             </div>
           </section>
 
-          <div
-            className="order-2 min-w-0 space-y-2.5 md:col-start-1 md:row-start-1"
-            data-testid="assisted-application-supporting-benefits"
-          >
-            {layoutVariant === 'proposal_5' ? (
-              <div className="grid grid-cols-2 divide-x divide-edge rounded-xl border border-edge bg-surface-raised py-2.5" data-testid="assisted-application-benefits">
-                <div className="flex min-w-0 items-center gap-2 px-2.5 sm:px-3">
-                  <span className="font-display text-2xl font-semibold leading-none tracking-tight text-accent">3×</span>
-                  <p className="text-xs font-semibold leading-snug text-body">{hiringText}</p>
-                </div>
-                <div className="flex min-w-0 items-center gap-2 px-2.5 sm:px-3">
-                  <Shield className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
-                  <p className="text-xs font-semibold leading-snug text-body">{zeroSpamText}</p>
-                </div>
-              </div>
-            ) : layoutVariant === 'variant_7' ? (
-              <div className="flex items-center gap-3 rounded-stripe border border-edge bg-surface-raised px-3 py-3" data-testid="assisted-application-benefits">
-                <span className="font-display text-3xl font-semibold leading-none tracking-tight text-accent">3×</span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold leading-snug text-heading">{hiringText}</p>
-                  <p className="mt-1.5 border-t border-edge pt-1.5 text-xs leading-snug text-subtle">{zeroSpamText}</p>
-                </div>
-              </div>
-            ) : isProposalB ? (
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2" data-testid="assisted-application-benefits">
-                <p className="flex items-baseline gap-2">
-                  <span className="font-display text-3xl font-semibold leading-none tracking-tight text-accent">3×</span>
-                  <span className="text-xs font-semibold leading-snug text-body">{hiringText}</span>
-                </p>
-                <p className="flex items-center gap-1.5 text-xs font-semibold text-body">
-                  <Shield className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
-                  {zeroSpamText}
-                </p>
-              </div>
-            ) : (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-body" data-testid="assisted-application-benefits">
-                <p className="inline-flex items-center gap-1.5">
-                  <span className="font-display text-2xl font-bold leading-none text-accent">3×</span>
-                  <span>{hiringText}</span>
-                </p>
-                <p className="inline-flex items-center gap-1.5">
-                  <Shield className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
-                  <span>{zeroSpamText}</span>
-                </p>
-              </div>
-            )}
-          </div>
+          {!unifiedCheckout && (
+            <div
+              className="order-2 min-w-0 space-y-2.5 md:col-start-1 md:row-start-1"
+              data-testid="assisted-application-supporting-benefits"
+            >
+              {benefitsPanel}
+            </div>
+          )}
 
           <details className="order-4 border-t border-edge pt-2 text-xs leading-snug text-muted md:col-span-2">
             <summary className="cursor-pointer font-medium">{t('common.disclaimer')}</summary>

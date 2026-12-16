@@ -51,6 +51,8 @@ export interface SumUpPaymentWidgetProps {
   title?: string;
   error?: string | null;
   busy?: boolean;
+  embedded?: boolean;
+  onRetry?: () => void;
 }
 
 /**
@@ -69,6 +71,8 @@ export default function SumUpPaymentWidget({
   title,
   error = null,
   busy = false,
+  embedded = false,
+  onRetry,
 }: SumUpPaymentWidgetProps) {
   const { t } = useTranslation();
   const generatedId = useId();
@@ -93,6 +97,7 @@ export default function SumUpPaymentWidget({
   }, [onError]);
 
   useEffect(() => {
+    if (embedded) return undefined;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -103,7 +108,7 @@ export default function SumUpPaymentWidget({
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [busy, onClose]);
+  }, [busy, embedded, onClose]);
 
   useEffect(() => {
     let cancelled = false;
@@ -151,54 +156,66 @@ export default function SumUpPaymentWidget({
 
   const modal = (
     <div
-      className="fixed inset-0 z-[1000] flex min-h-[100dvh] items-end justify-center overflow-y-auto bg-black/55 px-0 py-0 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6"
-      onMouseDown={handleBackdropMouseDown}
+      className={embedded
+        ? 'w-full min-w-0'
+        : 'fixed inset-0 z-[1000] flex min-h-[100dvh] items-end justify-center overflow-y-auto bg-black/55 px-0 py-0 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6'}
+      onMouseDown={embedded ? undefined : handleBackdropMouseDown}
       data-testid="sumup-payment-widget"
     >
       <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-describedby={descriptionId}
+        role={embedded ? undefined : 'dialog'}
+        aria-modal={embedded ? undefined : true}
+        aria-labelledby={embedded ? undefined : titleId}
+        aria-describedby={embedded ? undefined : descriptionId}
         aria-busy={sdkLoading || busy}
-        className="relative flex max-h-[min(760px,calc(100dvh-1rem))] w-full max-w-lg flex-col overflow-hidden rounded-t-xl border border-edge bg-surface shadow-stripe-lg sm:max-h-[calc(100dvh-3rem)] sm:rounded-stripe"
+        className={embedded
+          ? 'w-full min-w-0 rounded-stripe border border-edge bg-surface-alt p-2.5 sm:p-3'
+          : 'relative flex max-h-[min(760px,calc(100dvh-1rem))] w-full max-w-lg flex-col overflow-hidden rounded-t-xl border border-edge bg-surface shadow-stripe-lg sm:max-h-[calc(100dvh-3rem)] sm:rounded-stripe'}
       >
-        <header className="shrink-0 border-b border-edge bg-surface px-4 pb-4 pt-4 sm:px-6 sm:pb-5 sm:pt-5">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-stripe bg-accent-subtle text-accent">
-                <CreditCard className="h-5 w-5" aria-hidden="true" />
+        {embedded ? (
+          <header className="mb-2 flex min-w-0 items-center gap-2">
+            <CreditCard className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+            <h3 className="font-display text-sm font-semibold text-heading">{t('jobBoard.assisted.paymentMethods')}</h3>
+            <span className="ml-auto text-xs font-medium text-subtle">SumUp</span>
+          </header>
+        ) : (
+          <header className="shrink-0 border-b border-edge bg-surface px-4 pb-4 pt-4 sm:px-6 sm:pb-5 sm:pt-5">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-stripe bg-accent-subtle text-accent">
+                  <CreditCard className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <h2 id={titleId} className="font-display text-lg font-semibold text-heading sm:text-xl">
+                    {title || t('jobBoard.assisted.title')}
+                  </h2>
+                  <p className="mt-1 text-sm text-subtle">SumUp</p>
+                </div>
               </div>
-              <div className="min-w-0">
-                <h2 id={titleId} className="font-display text-lg font-semibold text-heading sm:text-xl">
-                  {title || t('jobBoard.assisted.title')}
-                </h2>
-                <p className="mt-1 text-sm text-subtle">SumUp</p>
-              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                disabled={busy}
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-stripe text-muted transition-colors hover:bg-surface-raised hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                aria-label={t('common.close')}
+                data-testid="sumup-payment-widget-close"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={busy}
-              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-stripe text-muted transition-colors hover:bg-surface-raised hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-              aria-label={t('common.close')}
-              data-testid="sumup-payment-widget-close"
+
+            <div
+              id={descriptionId}
+              className="mt-4 flex items-center justify-between gap-4 rounded-stripe border border-accent/20 bg-accent-subtle/50 px-3 py-3"
             >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
+              <span className="text-sm font-medium text-subtle">{t('jobBoard.assisted.priceNote')}</span>
+              <span className="shrink-0 text-lg font-semibold tabular-nums text-heading">{formattedAmount}</span>
+            </div>
+          </header>
+        )}
 
-          <div
-            id={descriptionId}
-            className="mt-4 flex items-center justify-between gap-4 rounded-stripe border border-accent/20 bg-accent-subtle/50 px-3 py-3"
-          >
-            <span className="text-sm font-medium text-subtle">{t('jobBoard.assisted.priceNote')}</span>
-            <span className="shrink-0 text-lg font-semibold tabular-nums text-heading">{formattedAmount}</span>
-          </div>
-        </header>
-
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-5 pt-4 sm:px-6 sm:pb-6">
-          <div className="rounded-stripe border border-edge bg-surface-alt p-3 sm:p-4">
+        <div className={embedded ? 'min-h-0' : 'min-h-0 flex-1 overflow-y-auto px-4 pb-5 pt-4 sm:px-6 sm:pb-6'}>
+          <div className={embedded ? 'rounded-stripe border border-edge bg-surface p-2.5 sm:p-3' : 'rounded-stripe border border-edge bg-surface-alt p-3 sm:p-4'}>
             <div className="relative min-h-[240px]" aria-busy={sdkLoading}>
               {sdkLoading && (
                 <div
@@ -229,6 +246,18 @@ export default function SumUpPaymentWidget({
             </div>
           )}
 
+          {error && onRetry && (
+            <button
+              type="button"
+              onClick={onRetry}
+              disabled={busy}
+              className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-2 text-sm font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+              {t('jobBoard.assisted.checkoutRetry')}
+            </button>
+          )}
+
           {(sdkLoading || busy) && (
             <p role="status" aria-live="polite" className="mt-4 flex items-center justify-center gap-2 rounded-stripe bg-accent-subtle/40 px-3 py-2.5 text-sm text-subtle">
               <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -236,7 +265,7 @@ export default function SumUpPaymentWidget({
             </p>
           )}
 
-          <div className="mt-4 flex items-start gap-2 border-t border-edge pt-4 text-xs leading-relaxed text-muted">
+          <div className="mt-3 flex items-start gap-2 border-t border-edge pt-3 text-xs leading-relaxed text-muted">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
             <p>
               <span className="font-semibold text-subtle">SumUp</span>
@@ -249,5 +278,6 @@ export default function SumUpPaymentWidget({
     </div>
   );
 
+  if (embedded) return modal;
   return typeof document === 'undefined' ? modal : createPortal(modal, document.body);
 }

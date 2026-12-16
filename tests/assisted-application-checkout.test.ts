@@ -722,6 +722,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
         ok: true,
         url: 'https://frontaliereticino.ch/lavoro/job-42?assisted_application_order_id=order-1',
         orderId: 'order-1',
+        resumePaidOrder: true,
       },
     });
     expect(stripeCheckoutSessionsCreate).toHaveBeenCalledTimes(1);

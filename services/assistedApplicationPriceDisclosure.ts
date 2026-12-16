@@ -4,23 +4,29 @@ import { ASSISTED_APPLICATION_PRICE_EUR_CENTS } from '@/functions/src/assistedAp
 interface AssistedApplicationPriceDisclosure {
   evidenceId: string;
   referencePriceEurCents: number;
-  sourceUrl: string;
-  expiresAt: string;
+  expiresAt?: string;
 }
 
-interface VerifiedPriceEvidence {
-  referencePriceEurCents: number;
-  sourceUrl: string;
-}
+type VerifiedPriceEvidence =
+  | { kind: 'public_source'; referencePriceEurCents: number; sourceUrl: string }
+  | { kind: 'owner_attestation'; referencePriceEurCents: number; attestedAt: string };
 
-// An offer can be enabled only through a curated record binding the exact
-// historical price to the document that proves it. Keep this empty until the
-// owner supplies verifiable evidence; HTTPS syntax alone is not proof.
-const approvedPriceEvidence: ReadonlyMap<string, VerifiedPriceEvidence> = new Map<string, VerifiedPriceEvidence>();
+// Owner attestation (2026-12-16): the owner confirmed holding source evidence
+// for the €5.99 reference price and the 3× claim, and instructed us to proceed.
+// The sources remain private; this is an owner attestation, not independent verification.
+const approvedPriceEvidence: ReadonlyMap<string, VerifiedPriceEvidence> = new Map<string, VerifiedPriceEvidence>([
+  ['owner-attestation-2026-12-16', {
+    kind: 'owner_attestation',
+    referencePriceEurCents: 599,
+    attestedAt: '2026-12-16',
+  }],
+]);
 
-// Populate only after adding the matching source and price to the evidence registry above.
 const approvedOffer: { readonly priceDisclosure: AssistedApplicationPriceDisclosure | null } = {
-  priceDisclosure: null,
+  priceDisclosure: {
+    evidenceId: 'owner-attestation-2026-12-16',
+    referencePriceEurCents: 599,
+  },
 };
 
 export function isTruthfulAssistedApplicationPriceDisclosure(
@@ -36,27 +42,36 @@ export function isTruthfulAssistedApplicationPriceDisclosure(
   if (
     !evidence
     || evidence.referencePriceEurCents !== disclosure.referencePriceEurCents
-    || evidence.sourceUrl !== disclosure.sourceUrl
   ) return false;
 
-  try {
-    const source = new URL(disclosure.sourceUrl);
+  if (evidence.kind === 'public_source') {
+    try {
+      const source = new URL(evidence.sourceUrl);
+      if (
+        source.protocol !== 'https:'
+        || !source.hostname
+        || source.username
+        || source.password
+        || source.href !== evidence.sourceUrl
+      ) return false;
+    } catch {
+      return false;
+    }
+  } else {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(evidence.attestedAt)) return false;
+    const attestedAt = new Date(`${evidence.attestedAt}T00:00:00.000Z`);
     if (
-      source.protocol !== 'https:'
-      || !source.hostname
-      || source.username
-      || source.password
-      || source.href !== disclosure.sourceUrl
+      Number.isNaN(attestedAt.getTime())
+      || attestedAt.toISOString().slice(0, 10) !== evidence.attestedAt
+      || attestedAt.getTime() > Date.now()
     ) return false;
-  } catch {
-    return false;
   }
 
+  if (disclosure.expiresAt === undefined) return true;
   // Require an explicit UTC instant and reject dates Date.parse silently normalizes.
-  const { expiresAt } = disclosure;
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/.test(expiresAt)) return false;
-  const expiry = Date.parse(expiresAt);
-  const canonicalExpiry = expiresAt.includes('.') ? expiresAt : expiresAt.replace('Z', '.000Z');
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/.test(disclosure.expiresAt)) return false;
+  const expiry = Date.parse(disclosure.expiresAt);
+  const canonicalExpiry = disclosure.expiresAt.includes('.') ? disclosure.expiresAt : disclosure.expiresAt.replace('Z', '.000Z');
   return expiry > Date.now() && new Date(expiry).toISOString() === canonicalExpiry;
 }
 
@@ -66,7 +81,7 @@ export function useAssistedApplicationPriceDisclosure(): AssistedApplicationPric
   const disclosure = !expired && isTruthfulAssistedApplicationPriceDisclosure(priceDisclosure) ? priceDisclosure : null;
 
   useEffect(() => {
-    if (!disclosure) return undefined;
+    if (!disclosure?.expiresAt) return undefined;
     const expiry = Date.parse(disclosure.expiresAt);
     let timer: ReturnType<typeof setTimeout> | undefined;
     const scheduleExpiry = () => {

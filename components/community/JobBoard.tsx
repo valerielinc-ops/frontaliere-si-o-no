@@ -297,6 +297,7 @@ import {
  ASSISTED_APPLICATION_PRICE_EUR_CENTS,
  shouldOfferPaidFallback,
  trackAssistedApplicationEvent,
+ useAssistedApplicationPaymentProvider,
  useAssistedApplicationLayoutVariant,
  useAssistedApplicationPriceVariant,
  useAssistedApplicationVariant,
@@ -2709,6 +2710,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
   active: assistedApplicationLayoutExperimentActive,
  } = useAssistedApplicationLayoutVariant(!shouldBypassAssistedApplicationExperiment);
  const {
+  provider: assistedApplicationPaymentProvider,
+  ready: assistedApplicationPaymentProviderReady,
+ } = useAssistedApplicationPaymentProvider(!shouldBypassAssistedApplicationExperiment);
+ const {
   variant: assistedApplicationPriceVariant,
   ready: assistedApplicationPriceVariantReady,
   active: assistedApplicationPriceExperimentActive,
@@ -2718,6 +2723,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
   : alwaysRewardedApplicationSurface
   ? (killSwitches.rewardedApplicationAd ? 'control' : 'rewarded_ad')
   : configuredAssistedApplicationVariant;
+ const unifiedAssistedCheckout = assistedApplicationVariant === 'assisted_application'
+  && assistedApplicationLayoutVariant === 'variant_7'
+  && !assistedApplicationLayoutExperimentActive
+  && assistedApplicationPaymentProviderReady
+  && assistedApplicationPaymentProvider === 'sumup';
  const assistedApplicationJobContext = (job: JobListing, variant: AssistedApplicationVariant) => (
   buildAssistedApplicationJobContext(
    job,
@@ -3040,13 +3050,28 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }, [rewardedApplicationJob]);
  const [assistedCheckoutBusy, setAssistedCheckoutBusy] = useState(false);
  const [assistedCheckoutError, setAssistedCheckoutError] = useState<string | null>(null);
+ const unifiedCheckoutAutoStartRef = useRef<string | null>(null);
+ const assistedCheckoutRequestVersionRef = useRef(0);
+ const assistedCheckoutInFlightRef = useRef(false);
  const [sumUpPayment, setSumUpPayment] = useState<{
+  jobId: string;
+  requestVersion: number;
   checkoutId: string;
   orderId: string;
   successUrl: string;
   eventContext: ReturnType<typeof buildAssistedApplicationJobContext>;
  } | null>(null);
+ const [assistedCheckoutRedirect, setAssistedCheckoutRedirect] = useState<{ jobId: string; url: string } | null>(null);
  const [sumUpPaymentBusy, setSumUpPaymentBusy] = useState(false);
+ const invalidateAssistedCheckout = useCallback(() => {
+  assistedCheckoutRequestVersionRef.current += 1;
+  assistedCheckoutInFlightRef.current = false;
+  setAssistedCheckoutBusy(false);
+  setAssistedCheckoutError(null);
+  setSumUpPayment(null);
+  setAssistedCheckoutRedirect(null);
+  setSumUpPaymentBusy(false);
+ }, []);
  const [jobDetailPromptCategory, setJobDetailPromptCategory] = useState<string | null>(null);
  useEffect(() => {
  // The employer-hub CTA renders above the gate's description only once its
@@ -8288,8 +8313,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
    'assisted_application_choose_external',
    assistedApplicationJobContext(job, assistedApplicationVariant),
   );
+  invalidateAssistedCheckout();
   setAssistedApplicationJob(null);
-  setAssistedCheckoutError(null);
   void redirectExternalApplication(
    job,
    assistedApplicationVariant === 'rewarded_ad' ? 'rewarded_application_fallback' : 'assisted_application_offer',
@@ -8361,7 +8386,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   // free path gets no second paid offer (owner decision 2026-10-03).
   if (offerwallPaidFallbackEnabled && shouldOfferPaidFallback(reason) && !info?.paidOfferShown) {
    setRewardedApplicationJob(null);
-   setAssistedCheckoutError(null);
+   invalidateAssistedCheckout();
    setAssistedOfferSource('offerwall_fallback');
    setAssistedApplicationJob(job);
    trackAssistedApplicationEvent('offerwall_paid_fallback_offered', {
@@ -8410,18 +8435,25 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // The paid offer's checkout, from the assisted-application offer or from the
  // paid choice the rewarded offer shows before the Offerwall (`trigger`).
  const startAssistedCheckout = async (job: JobListing, extra: Record<string, unknown> = {}) => {
-  if (assistedCheckoutBusy) return;
+  if (assistedCheckoutBusy || assistedCheckoutInFlightRef.current) return;
+  const requestVersion = ++assistedCheckoutRequestVersionRef.current;
+  const isCurrentRequest = () => assistedCheckoutRequestVersionRef.current === requestVersion;
+  const trigger = typeof extra.trigger === 'string' ? extra.trigger : '';
+  const isUnifiedCheckoutStart = trigger === 'unified_checkout_open' || trigger === 'unified_checkout_retry';
+  const checkoutEventContext = {
+   ...assistedApplicationJobContext(job, assistedApplicationVariant),
+   ...extra,
+   price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+  };
+  assistedCheckoutInFlightRef.current = true;
   preloadSumUpPaymentWidget();
   setAssistedCheckoutBusy(true);
   setAssistedCheckoutError(null);
-  trackAssistedApplicationEvent(
-   'assisted_application_choose_paid',
-   { ...assistedApplicationJobContext(job, assistedApplicationVariant), ...extra, price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS },
-  );
-  trackAssistedApplicationEvent(
-   'checkout_started',
-   { ...assistedApplicationJobContext(job, assistedApplicationVariant), ...extra, price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS },
-  );
+  setSumUpPayment(null);
+  setAssistedCheckoutRedirect(null);
+  if (!isUnifiedCheckoutStart) {
+   trackAssistedApplicationEvent('assisted_application_choose_paid', checkoutEventContext);
+  }
   const checkoutResumed = Boolean(
    authUser?.getIdToken
    && authUser?.isAnonymous !== true
@@ -8430,21 +8462,22 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (checkoutResumed) {
    trackAssistedApplicationEvent(
     'checkout_resumed',
-    { ...assistedApplicationJobContext(job, assistedApplicationVariant), ...extra, price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS },
+    checkoutEventContext,
    );
   }
   let user: any | null = null;
   try {
    user = authUser?.getIdToken ? authUser : await ensureAssistedApplicationAuth();
   } catch (error) {
+   if (!isCurrentRequest()) return;
+   assistedCheckoutInFlightRef.current = false;
    setAssistedCheckoutBusy(false);
    setAssistedCheckoutError(t('jobBoard.assisted.checkoutError'));
    saveAssistedCheckoutAuthResume(String(job.id));
    trackAssistedApplicationEvent(
     'checkout_failed',
     {
-     ...assistedApplicationJobContext(job, assistedApplicationVariant),
-     price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+     ...checkoutEventContext,
      reason: 'auth_failed',
      error_code: getAssistedApplicationCheckoutErrorCode(error),
     },
@@ -8452,15 +8485,16 @@ const JobBoard: React.FC<JobBoardProps> = ({
    onRequireAuth?.();
    return;
   }
+  if (!isCurrentRequest()) return;
   if (!user?.getIdToken) {
+   assistedCheckoutInFlightRef.current = false;
    setAssistedCheckoutBusy(false);
    setAssistedCheckoutError(t('jobBoard.assisted.checkoutError'));
    saveAssistedCheckoutAuthResume(String(job.id));
    trackAssistedApplicationEvent(
     'checkout_failed',
     {
-     ...assistedApplicationJobContext(job, assistedApplicationVariant),
-     price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+     ...checkoutEventContext,
      reason: 'auth_required',
      error_code: 'assisted_application_auth_required',
     },
@@ -8497,19 +8531,42 @@ const JobBoard: React.FC<JobBoardProps> = ({
     successUrl: currentPath,
     cancelUrl: currentPath,
    }, user);
+   if (!isCurrentRequest()) return;
+   if ('resumePaidOrder' in result && result.resumePaidOrder === true) {
+    assistedCheckoutInFlightRef.current = false;
+    setAssistedCheckoutBusy(false);
+    setSumUpPaymentBusy(false);
+    window.location.assign(result.url);
+    return;
+   }
+   trackAssistedApplicationEvent('checkout_started', checkoutEventContext);
    if (result.paymentProvider === 'sumup') {
+    assistedCheckoutInFlightRef.current = false;
     setAssistedCheckoutBusy(false);
     setSumUpPaymentBusy(false);
     setSumUpPayment({
+     jobId: String(job.id),
+     requestVersion,
      checkoutId: result.checkoutId,
      orderId: result.orderId,
      successUrl: currentPath,
-     eventContext: assistedApplicationJobContext(job, assistedApplicationVariant),
+     eventContext: checkoutEventContext,
     });
     return;
    }
+   if (unifiedAssistedCheckout || isUnifiedCheckoutStart) {
+    assistedCheckoutInFlightRef.current = false;
+    setAssistedCheckoutBusy(false);
+    setSumUpPaymentBusy(false);
+    setAssistedCheckoutRedirect({ jobId: String(job.id), url: result.url });
+    return;
+   }
+   assistedCheckoutInFlightRef.current = false;
+   setAssistedCheckoutBusy(false);
    window.location.assign(result.url);
   } catch (error) {
+   if (!isCurrentRequest()) return;
+   assistedCheckoutInFlightRef.current = false;
    setAssistedCheckoutBusy(false);
    const errorCode = getAssistedApplicationCheckoutErrorCode(error);
    const checkoutError = error as AssistedApplicationCheckoutError;
@@ -8531,8 +8588,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    trackAssistedApplicationEvent(
     'checkout_failed',
     {
-     ...assistedApplicationJobContext(job, assistedApplicationVariant),
-     price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+     ...checkoutEventContext,
      reason: failureReason,
      error_code: errorCode,
      details: getAssistedPaymentResponseShape(error),
@@ -8545,19 +8601,57 @@ const JobBoard: React.FC<JobBoardProps> = ({
   }
  };
 
+ useEffect(() => {
+  if (!assistedApplicationJob) {
+   unifiedCheckoutAutoStartRef.current = null;
+   return;
+  }
+  const assistedJobId = String(assistedApplicationJob.id);
+  if (
+   !unifiedAssistedCheckout
+   || !assistedOfferAvailable
+   || assistedCheckoutBusy
+   || sumUpPayment?.jobId === assistedJobId
+   || assistedCheckoutRedirect?.jobId === assistedJobId
+  ) return;
+  const autoStartKey = `${String(assistedApplicationJob.id)}:${authUser?.uid || 'anonymous'}`;
+  if (unifiedCheckoutAutoStartRef.current === autoStartKey) return;
+  unifiedCheckoutAutoStartRef.current = autoStartKey;
+  void startAssistedCheckout(assistedApplicationJob, { trigger: 'unified_checkout_open' });
+ }, [
+  assistedApplicationJob,
+  assistedCheckoutBusy,
+  assistedOfferAvailable,
+  authUser?.uid,
+  startAssistedCheckout,
+  assistedCheckoutRedirect,
+  sumUpPayment,
+  unifiedAssistedCheckout,
+ ]);
+
+ const retryUnifiedCheckout = () => {
+  const job = assistedApplicationJob;
+  if (!job || !assistedOfferAvailable || assistedCheckoutBusy) return;
+  setSumUpPayment(null);
+  setSumUpPaymentBusy(false);
+  void startAssistedCheckout(job, { trigger: 'unified_checkout_retry' });
+ };
+
+ const activeCheckoutJobId = String(assistedApplicationJob?.id || rewardedApplicationJob?.id || '');
+ const activeSumUpPayment = sumUpPayment?.jobId === activeCheckoutJobId ? sumUpPayment : null;
+ const activeCheckoutRedirect = assistedCheckoutRedirect?.jobId === activeCheckoutJobId ? assistedCheckoutRedirect : null;
+
  const closeSumUpPayment = useCallback(() => {
   if (sumUpPaymentBusy) return;
-  setSumUpPayment(null);
-  setAssistedCheckoutBusy(false);
-  setAssistedCheckoutError(null);
- }, [sumUpPaymentBusy]);
+  invalidateAssistedCheckout();
+ }, [invalidateAssistedCheckout, sumUpPaymentBusy]);
 
  const handleSumUpResponse = useCallback((type: string) => {
-  if (!sumUpPayment) return;
+  if (!activeSumUpPayment || activeSumUpPayment.requestVersion !== assistedCheckoutRequestVersionRef.current) return;
   if (type === 'success') {
    setSumUpPaymentBusy(true);
-   const returnUrl = new URL(sumUpPayment.successUrl, window.location.origin);
-   returnUrl.searchParams.set('assisted_application_order_id', sumUpPayment.orderId);
+   const returnUrl = new URL(activeSumUpPayment.successUrl, window.location.origin);
+   returnUrl.searchParams.set('assisted_application_order_id', activeSumUpPayment.orderId);
    // SumUp's callback is the client-side completion signal. The destination
    // page remains locked until the server webhook marks this order as paid.
    window.location.assign(returnUrl.toString());
@@ -8567,25 +8661,24 @@ const JobBoard: React.FC<JobBoardProps> = ({
    setSumUpPaymentBusy(false);
    setAssistedCheckoutError(t('jobBoard.assisted.checkoutError'));
    trackAssistedApplicationEvent('checkout_failed', {
-    ...sumUpPayment.eventContext,
+    ...activeSumUpPayment.eventContext,
     payment_provider: 'sumup',
     reason: type === 'fail' ? 'payment_failed' : 'payment_error',
    });
   }
- }, [sumUpPayment, t]);
+ }, [activeSumUpPayment, t]);
 
  const handleSumUpWidgetError = useCallback((error: unknown) => {
+  if (!activeSumUpPayment || activeSumUpPayment.requestVersion !== assistedCheckoutRequestVersionRef.current) return;
   setSumUpPaymentBusy(false);
   setAssistedCheckoutError(t('jobBoard.assisted.checkoutError'));
-  if (sumUpPayment) {
-   trackAssistedApplicationEvent('checkout_failed', {
-    ...sumUpPayment.eventContext,
-    payment_provider: 'sumup',
-    reason: 'widget_load_failed',
-    error_code: getAssistedApplicationCheckoutErrorCode(error),
-   });
-  }
- }, [sumUpPayment, t]);
+  trackAssistedApplicationEvent('checkout_failed', {
+   ...activeSumUpPayment.eventContext,
+   payment_provider: 'sumup',
+   reason: 'widget_load_failed',
+   error_code: getAssistedApplicationCheckoutErrorCode(error),
+  });
+ }, [activeSumUpPayment, t]);
 
  // A treatment click can happen on a list card while auth is still resolving.
  // Keep the selected job queued and route it as soon as the detail host is
@@ -8693,7 +8786,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   // List/card surfaces do not render the offer host themselves. Route those
   // clicks through the detail render, where `assistedApplicationOfferJsx` is
   // mounted, so the treatment CTA never becomes an invisible state update.
-  setAssistedCheckoutError(null);
+  invalidateAssistedCheckout();
   setAssistedOfferSource('experiment');
   applicationOfferOpenRef.current = true;
   setAssistedApplicationJob(job);
@@ -9153,10 +9246,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
   </div>
  );
 
- const assistedApplicationOfferJsx = sumUpPayment ? (
+ const assistedApplicationOfferJsx = activeSumUpPayment && !unifiedAssistedCheckout ? (
   <Suspense fallback={applicationOfferCodeLoadingJsx}>
    <SumUpPaymentWidget
-    checkoutId={sumUpPayment.checkoutId}
+    checkoutId={activeSumUpPayment.checkoutId}
     locale={locale}
     onResponse={handleSumUpResponse}
     onError={handleSumUpWidgetError}
@@ -9178,22 +9271,47 @@ const JobBoard: React.FC<JobBoardProps> = ({
     layoutExperimentActive={assistedApplicationLayoutExperimentActive}
     priceVariant={assistedApplicationPriceVariant}
     priceExperimentActive={assistedApplicationPriceExperimentActive}
+    unifiedCheckout={unifiedAssistedCheckout}
+    paymentWidget={unifiedAssistedCheckout && activeSumUpPayment ? (
+     <Suspense fallback={applicationOfferCodeLoadingJsx}>
+      <SumUpPaymentWidget
+       checkoutId={activeSumUpPayment.checkoutId}
+       locale={locale}
+       onResponse={handleSumUpResponse}
+       onError={handleSumUpWidgetError}
+       onClose={closeSumUpPayment}
+       onRetry={retryUnifiedCheckout}
+       error={assistedCheckoutError}
+       busy={sumUpPaymentBusy || assistedCheckoutBusy}
+       embedded
+      />
+     </Suspense>
+    ) : unifiedAssistedCheckout && activeCheckoutRedirect ? (
+     <div role="status" aria-live="polite" className="w-full">
+      <a
+       href={activeCheckoutRedirect.url}
+       className="inline-flex min-h-12 w-full items-center justify-center rounded-stripe bg-accent px-4 py-3 text-center text-sm font-semibold text-on-accent shadow-stripe-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+       data-testid="assisted-application-checkout-continue"
+      >
+       {t('jobBoard.assisted.checkoutContinue')}
+      </a>
+     </div>
+    ) : null}
     jobDetails={assistedApplicationJobDetails(assistedApplicationJob)}
     onChooseExternal={handleAssistedExternal}
     onChoosePaid={handleAssistedPaid}
     onClose={() => {
+     invalidateAssistedCheckout();
      setAssistedApplicationJob(null);
      setAssistedOfferSource('experiment');
-     setAssistedCheckoutBusy(false);
-     setAssistedCheckoutError(null);
     }}
-    paidLoading={assistedCheckoutBusy}
+    paidLoading={assistedCheckoutBusy || sumUpPaymentBusy}
     error={assistedCheckoutError}
    />
  </Suspense>
  ) : null;
 
- const rewardedApplicationOfferJsx = !sumUpPayment && rewardedApplicationJob && assistedApplicationVariant === 'rewarded_ad' ? (
+ const rewardedApplicationOfferJsx = !activeSumUpPayment && rewardedApplicationJob && assistedApplicationVariant === 'rewarded_ad' ? (
   <Suspense fallback={applicationOfferCodeLoadingJsx}>
    <RewardedApplicationOffer
     jobId={String(rewardedApplicationJob.id)}
@@ -9209,9 +9327,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
     onContinue={handleRewardedApplicationContinue}
     onUnavailable={handleRewardedApplicationUnavailable}
     onDismiss={() => {
+     invalidateAssistedCheckout();
      setRewardedApplicationJob(null);
-     setAssistedCheckoutBusy(false);
-     setAssistedCheckoutError(null);
     }}
     resumed={rewardedApplicationResumed}
     startInHandoff={rewardedApplicationOpenCardOnly}

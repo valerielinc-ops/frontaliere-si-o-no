@@ -47,6 +47,7 @@ export const ASSISTED_APPLICATION_COPY_VARIANTS = COPY_VARIANTS as readonly [
 export type AssistedApplicationCopyVariant = (typeof ASSISTED_APPLICATION_COPY_VARIANTS)[number];
 /** Layout-only test: message, price, service and CTA stay fixed across arms. */
 export const ASSISTED_APPLICATION_LAYOUT_VARIANT_RC_KEY = 'ASSISTED_APPLICATION_LAYOUT_VARIANT';
+export const ASSISTED_APPLICATION_PAYMENT_PROVIDER_RC_KEY = 'ASSISTED_APPLICATION_PAYMENT_PROVIDER';
 export const ASSISTED_APPLICATION_LAYOUT_VARIANTS = LAYOUT_VARIANTS as readonly [
   'control',
   'variant_7',
@@ -54,6 +55,40 @@ export const ASSISTED_APPLICATION_LAYOUT_VARIANTS = LAYOUT_VARIANTS as readonly 
   'proposal_b',
 ];
 export type AssistedApplicationLayoutVariant = (typeof ASSISTED_APPLICATION_LAYOUT_VARIANTS)[number];
+
+export interface AssistedApplicationPaymentProviderResult {
+  provider: 'sumup' | 'stripe';
+  ready: boolean;
+}
+
+/** Fail closed to the legacy flow until public Remote Config confirms SumUp. */
+export function useAssistedApplicationPaymentProvider(enabled = true): AssistedApplicationPaymentProviderResult {
+  const [provider, setProvider] = useState<'sumup' | 'stripe'>('stripe');
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!enabled) {
+      setProvider('stripe');
+      setReady(true);
+      return undefined;
+    }
+    let cancelled = false;
+    getPublicConfigValue(ASSISTED_APPLICATION_PAYMENT_PROVIDER_RC_KEY)
+      .then((value) => {
+        if (cancelled) return;
+        setProvider(String(value ?? '').trim().toLowerCase() === 'sumup' ? 'sumup' : 'stripe');
+        setReady(true);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setProvider('stripe');
+        setReady(true);
+      });
+    return () => { cancelled = true; };
+  }, [enabled]);
+
+  return { provider, ready };
+}
 /** Price presentation test; the charged amount stays €2.99 in every arm. */
 export const ASSISTED_APPLICATION_PRICE_VARIANT_RC_KEY = 'ASSISTED_APPLICATION_PRICE_VARIANT';
 export const ASSISTED_APPLICATION_PRICE_VARIANTS = PRICE_VARIANTS as readonly [
@@ -475,23 +510,23 @@ export interface AssistedApplicationLayoutVariantResult {
   active: boolean;
 }
 
-/** Resolve the sticky layout assignment; proposal B is the promoted fallback. */
+/** Resolve the sticky layout assignment; variant 7 is the promoted fallback. */
 export function useAssistedApplicationLayoutVariant(enabled = true): AssistedApplicationLayoutVariantResult {
-  const [variant, setVariant] = useState<AssistedApplicationLayoutVariant>('proposal_b');
+  const [variant, setVariant] = useState<AssistedApplicationLayoutVariant>('variant_7');
   const [ready, setReady] = useState(!enabled);
   const [active, setActive] = useState(false);
   const [assignmentEnabled, setAssignmentEnabled] = useState(enabled);
 
   useEffect(() => {
     if (!enabled) {
-      setVariant('proposal_b');
+      setVariant('variant_7');
       setReady(true);
       setActive(false);
       setAssignmentEnabled(false);
       return undefined;
     }
 
-    setVariant('proposal_b');
+    setVariant('variant_7');
     setReady(false);
     setActive(false);
     setAssignmentEnabled(true);
@@ -505,7 +540,7 @@ export function useAssistedApplicationLayoutVariant(enabled = true): AssistedApp
       const forced = normalizeAssistedApplicationLayoutVariant(normalized);
       const resolved = normalized === 'auto'
         ? resolveAssistedApplicationLayoutVariant(distinctId || '')
-        : forced ?? 'proposal_b';
+        : forced ?? 'variant_7';
       setVariant(resolved);
       setActive(configured !== null && normalized === 'auto');
       setReady(true);
@@ -517,7 +552,7 @@ export function useAssistedApplicationLayoutVariant(enabled = true): AssistedApp
     };
   }, [enabled]);
 
-  const effectiveVariant = assignmentEnabled === enabled ? variant : 'proposal_b';
+  const effectiveVariant = assignmentEnabled === enabled ? variant : 'variant_7';
   const effectiveReady = assignmentEnabled === enabled ? ready : !enabled;
   const effectiveActive = assignmentEnabled === enabled ? active : false;
 
