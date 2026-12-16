@@ -1133,15 +1133,13 @@ export function buildInsightsDocuments({
     : applicationEvidence || emptyApplicationEvidence();
   const states = aggregate.states;
 
-  // A valid catalog is an observed population when the event query returns
-  // no rows. Keep that state visible as zero_observed instead of conflating it
-  // with a missing company or an unavailable source. A non-empty residual
-  // result remains residual-only, so an ambiguous alias cannot manufacture a
-  // company document.
-  if (aggregate.coverage.observed === 0) {
-    for (const companyKey of catalog.companyNameByKey.keys()) {
-      ensureCompanyState(states, catalog, companyKey);
-    }
+  // The catalog defines the report population even when an individual
+  // company has no events in this complete source window. Emit its zero
+  // snapshot so yesterday's window cannot remain live indefinitely. Event
+  // rows still enter company state only after explicit identity resolution;
+  // residual and ambiguous rows remain unattributed.
+  for (const companyKey of catalog.companyNameByKey.keys()) {
+    ensureCompanyState(states, catalog, companyKey);
   }
 
   for (const [jobId, app] of (evidence.byJob instanceof Map ? evidence.byJob.entries() : [])) {

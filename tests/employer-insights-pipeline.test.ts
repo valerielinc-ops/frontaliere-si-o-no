@@ -268,6 +268,24 @@ describe('employer insights event coverage', () => {
     expect(doc.ads).toEqual([]);
   });
 
+  it('emits zero snapshots for catalog companies without events in a non-empty window', () => {
+    const docs = build([
+      event({ event: 'page_view', views: 2 }),
+    ], [
+      job(),
+      job({ id: 'job-omega', companyKey: 'omega', company: 'Omega SA', slug: 'omega-role' }),
+    ]);
+    const acme = docs.find((doc) => doc.companyKey === 'acme');
+    const omega = docs.find((doc) => doc.companyKey === 'omega');
+
+    expect(acme?.totals.views).toBe(2);
+    expect(omega).toMatchObject({
+      companyKey: 'omega',
+      totals: { views: 0, applyClicks: 0, adsCount: 0 },
+      ads: [],
+    });
+  });
+
   it('keeps a keyed event with value zero as an observed event identity', () => {
     const [doc] = build([event({ eventKey: 'zero-event', observed: 0, clicks: 0 })]);
 
@@ -502,10 +520,18 @@ describe('employer insights event coverage', () => {
       job({ id: 'job-acme', companyKey: 'acme', slug: 'shared-role' }),
       job({ id: 'job-omega', companyKey: 'omega', company: 'Omega SA', slug: 'shared-role' }),
     ];
-    const [acme, omega] = build([event({ jobSlug: 'shared-role' })], jobs);
+    const docs = build([event({ jobSlug: 'shared-role' })], jobs);
+    const acme = docs.find((doc) => doc.companyKey === 'acme');
+    const omega = docs.find((doc) => doc.companyKey === 'omega');
 
-    expect(acme).toBeUndefined();
-    expect(omega).toBeUndefined();
+    expect(acme?.totals.applyClicks).toBe(0);
+    expect(omega?.totals.applyClicks).toBe(0);
+    expect(acme?.ads).toEqual([]);
+    expect(omega?.ads).toEqual([]);
+    expect(acme?.coverage).toMatchObject({
+      attributed: 0,
+      residuals: { ambiguous_job_alias: 1 },
+    });
     const catalog = buildIdentityCatalog(jobs);
     expect(catalog.collisions.jobAliases).toBeGreaterThan(0);
   });
