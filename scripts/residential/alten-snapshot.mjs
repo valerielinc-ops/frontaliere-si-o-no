@@ -20,6 +20,10 @@
  * non si carica mai: la VM tiene l'ultima buona e passa agli altri gradini
  * quando diventa stantia.
  *
+ * Env: RESIDENTIAL_HOST (default: nome corto della macchina) e RESIDENTIAL_ROLE
+ * (primary|secondary) finiscono in manifest.json e latest.json come informazione.
+ * Registro dei membri: scripts/residential/members.json.
+ *
  * Ritmo: <= 0,9 richieste/s (1,1 s tra due navigazioni), tetto 40 pagine.
  */
 import { execFileSync } from 'node:child_process';
@@ -42,6 +46,7 @@ import {
   buildResidentialManifest,
   buildResidentialPointer,
   readResidentialSnapshot,
+  residentialOrigin,
   residentialObjectName,
   residentialRunPath,
   sha256Hex,
@@ -111,9 +116,9 @@ export function selectDetailUrls(rows, isSwissLocation) {
  * Scrive su `stageDir` il run e (per ultimo) latest.json. Ritorna i percorsi
  * relativi dei file del run nell'ordine di upload.
  *
- * @param {{ stageDir: string, member?: string, fetchedAt: string, pages: Array<{ kind: string, url: string, status: number, title: string, html: string }> }} input
+ * @param {{ stageDir: string, member?: string, fetchedAt: string, pages: Array<{ kind: string, url: string, status: number, title: string, html: string }>, host?: string, role?: string }} input
  */
-export function writeSnapshotFiles({ stageDir, member = MEMBER, fetchedAt, pages }) {
+export function writeSnapshotFiles({ stageDir, member = MEMBER, fetchedAt, pages, host, role }) {
   const run = residentialRunPath(fetchedAt);
   const runDir = path.join(stageDir, run);
   fs.mkdirSync(runDir, { recursive: true });
@@ -132,9 +137,9 @@ export function writeSnapshotFiles({ stageDir, member = MEMBER, fetchedAt, pages
       bytes: buffer.length,
     };
   });
-  const manifest = buildResidentialManifest({ member, fetchedAt, pages: entries });
+  const manifest = buildResidentialManifest({ member, fetchedAt, pages: entries, host, role });
   fs.writeFileSync(path.join(runDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
-  const pointer = buildResidentialPointer({ run, fetchedAt, pages: entries.length });
+  const pointer = buildResidentialPointer({ run, fetchedAt, pages: entries.length, host, role });
   fs.writeFileSync(path.join(stageDir, 'latest.json'), `${JSON.stringify(pointer, null, 2)}\n`);
   return { run, runFiles: [...entries.map((entry) => entry.file), 'manifest.json'], pointer, manifest };
 }
@@ -253,12 +258,13 @@ async function main() {
   const stageDir = options.out ? path.resolve(options.out) : fs.mkdtempSync(path.join(os.tmpdir(), 'alten-residential-'));
   fs.mkdirSync(stageDir, { recursive: true });
   try {
+    const origin = residentialOrigin(); // prima del fetch: un ruolo errato non deve costare 40 richieste
     const { fetchedAt, pages, requests } = await fetchAllPages();
-    const written = writeSnapshotFiles({ stageDir, fetchedAt, pages });
+    const written = writeSnapshotFiles({ stageDir, fetchedAt, pages, ...origin });
     // Prova di contratto: la copia appena scritta deve passare il lettore che
     // usera' la VM (sha256, challenge, status, freschezza).
     const check = await readResidentialSnapshot({ member: MEMBER, dir: stageDir });
-    console.log(`copia ${written.run}: ${check.pages.length} pagine, ${requests} richieste, lettore OK`);
+    console.log(`copia ${written.run}: ${check.pages.length} pagine, ${requests} richieste, host ${origin.host}${origin.role ? ` ruolo ${origin.role}` : ''}, lettore OK`);
     for (const entry of check.manifest.pages) {
       console.log(`  ${entry.file}  HTTP ${entry.status}  ${entry.bytes} B  sha256 ${entry.sha256.slice(0, 16)}…  ${entry.url}`);
     }

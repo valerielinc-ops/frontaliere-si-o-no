@@ -10,17 +10,22 @@
  *
  * Formato (bucket `frontaliere-ticino-crawler`, prefisso `residential/<membro>/`):
  *   latest.json                         scritto PER ULTIMO
- *     { schema:1, run:'runs/<YYYYMMDDTHHMMSSZ>/', fetchedAt, pages:<n> }
+ *     { schema:1, run:'runs/<YYYYMMDDTHHMMSSZ>/', fetchedAt, pages:<n>, host?, role? }
  *   runs/<ts>/manifest.json
- *     { schema:1, member, fetcher:'mac-residential', fetchedAt,
+ *     { schema:1, member, fetcher:'mac-residential', fetchedAt, host?, role?,
  *       pages:[{ kind:'listing'|'detail', url, file, status, title, sha256, bytes }] }
  *   runs/<ts>/listing.html, runs/<ts>/detail-<n>.html
+ *
+ * `host` (nome corto della macchina che ha scaricato) e `role` ('primary' o
+ * 'secondary') sono informativi: dicono quale Mac ha prodotto la copia. Il
+ * lettore li ignora (non entrano in nessuna validazione).
  *
  * Solo `fetch` nativo e il metadata server di GCP: nessuna dipendenza nuova,
  * cosi' gira nel container della VM e su Cloud Run senza toccare l'immagine.
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { isCloudflareChallenge } from './cloudflare-challenge.mjs';
 
@@ -79,16 +84,45 @@ function titleOf(html) {
   return match ? match[1].replace(/\s+/g, ' ').trim() : '';
 }
 
+export const RESIDENTIAL_ROLES = ['primary', 'secondary'];
+const HOST_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$/;
+
+/**
+ * Origine della copia, da `RESIDENTIAL_HOST` / `RESIDENTIAL_ROLE` (o argomenti).
+ * Host di default: nome corto della macchina. Un ruolo diverso da
+ * primary|secondary e' un errore di configurazione, non si scrive a meta'.
+ *
+ * @param {{ env?: Record<string, string | undefined>, hostname?: string }} [options]
+ * @returns {{ host: string, role?: 'primary' | 'secondary' }}
+ */
+export function residentialOrigin({ env = process.env, hostname = os.hostname() } = {}) {
+  const rawHost = String(env.RESIDENTIAL_HOST || '').trim() || String(hostname || '').split('.')[0];
+  const host = HOST_RE.test(rawHost) ? rawHost : 'unknown';
+  const rawRole = String(env.RESIDENTIAL_ROLE || '').trim();
+  if (rawRole && !RESIDENTIAL_ROLES.includes(rawRole)) {
+    throw new Error(`RESIDENTIAL_ROLE "${rawRole}" non valido (ammessi: ${RESIDENTIAL_ROLES.join(', ')})`);
+  }
+  return rawRole ? { host, role: rawRole } : { host };
+}
+
+function originFields({ host, role }) {
+  return {
+    ...(typeof host === 'string' && host ? { host } : {}),
+    ...(RESIDENTIAL_ROLES.includes(role) ? { role } : {}),
+  };
+}
+
 /**
  * Manifest schema 1 dal lato del fetcher. `pages` porta gia' sha256/bytes.
- * @param {{ member: string, fetchedAt: string, pages: object[] }} input
+ * @param {{ member: string, fetchedAt: string, pages: object[], host?: string, role?: string }} input
  */
-export function buildResidentialManifest({ member, fetchedAt, pages }) {
+export function buildResidentialManifest({ member, fetchedAt, pages, host, role }) {
   return {
     schema: RESIDENTIAL_SCHEMA,
     member,
     fetcher: RESIDENTIAL_FETCHER,
     fetchedAt,
+    ...originFields({ host, role }),
     pages: pages.map((page) => ({
       kind: page.kind,
       url: page.url,
@@ -101,8 +135,8 @@ export function buildResidentialManifest({ member, fetchedAt, pages }) {
   };
 }
 
-export function buildResidentialPointer({ run, fetchedAt, pages }) {
-  return { schema: RESIDENTIAL_SCHEMA, run, fetchedAt, pages };
+export function buildResidentialPointer({ run, fetchedAt, pages, host, role }) {
+  return { schema: RESIDENTIAL_SCHEMA, run, fetchedAt, pages, ...originFields({ host, role }) };
 }
 
 /** Sorgente su disco: `dir` e' la copia locale di `residential/<membro>/`. */
