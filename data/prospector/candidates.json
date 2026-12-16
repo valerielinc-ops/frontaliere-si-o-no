@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-16T03:10:33.101Z",
+  "updatedAt": "2026-12-16T03:11:49.797Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -1196251,12 +1196251,12 @@
     },
     "p3b@bern": {
       "key": "p3b@bern",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T18:28:15.648Z",
-      "updatedAt": "2026-12-09T21:16:22.866Z",
+      "updatedAt": "2026-12-16T03:11:49.695Z",
       "name": "p3b ag",
       "city": "Bern",
       "zip": "3004",
@@ -1196745,7 +1196745,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "21489",
-      "promotionBranch": "prospector/promote-2026-12-09"
+      "promotionBranch": "prospector/promote-2026-12-09",
+      "promotedAt": "2026-12-15T08:10:50Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2026-12-15T15:58:41.151Z",
+      "firstCrawlerJobCount": 15
     },
     "p3b@lohn-ammannsegg": {
       "key": "p3b@lohn-ammannsegg",
