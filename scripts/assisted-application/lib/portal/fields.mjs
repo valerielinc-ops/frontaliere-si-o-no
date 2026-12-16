@@ -1507,6 +1507,10 @@ function nativeQuestionText(value, counter = null) {
       value: umantisDate ? committedDate : fieldInputType === 'password' || type === 'file'
         ? '' : pills.length ? pills.join(', ') : clean(element.value || ''),
       search: element.getAttribute('data-uxi-widget-type') === 'selectinput' || element.getAttribute('enterkeyhint') === 'search',
+      ...(tag === 'input' && clean(element.getAttribute('inputmode') || element.inputMode || '')
+        ? { inputMode: clean(element.getAttribute('inputmode') || element.inputMode || '') } : {}),
+      ...(tag === 'input' && clean(element.getAttribute('pattern') || '')
+        ? { pattern: clean(element.getAttribute('pattern') || '') } : {}),
       maxLength: Number(element.getAttribute('maxlength')) > 0 ? Number(element.getAttribute('maxlength')) : (tag === 'textarea' || type === 'text' ? statedLimit(element) : null),
       accept: type === 'file' ? clean(element.getAttribute('accept') || '') : '',
       autocomplete,

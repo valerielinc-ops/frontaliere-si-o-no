@@ -1756,13 +1756,24 @@
     const prefix = String(prefixText || '').match(/\+\d{1,4}/)?.[0] || '';
     const dial = prefix.replace(/\D/g, '');
     const normalized = normalizedPhone(phone);
+    const inputType = String(element.getAttribute('type') || '').trim().toLowerCase();
+    const inputMode = String(element.getAttribute('inputmode') || '').trim().toLowerCase();
+    const pattern = String(element.getAttribute('pattern') || '').trim();
+    const fieldScopeText = textOf(element.closest('.field, .form-group, [role="group"]') || element.parentElement);
+    const digitsOnly = inputType === 'number'
+      || inputMode === 'numeric' || inputMode === 'decimal'
+      || /^(?:\^)?(?:\(\?:)?(?:\[0-9\]|\\d)(?:\{\d+(?:,\d*)?\}|[*+?])?(?:\))?(?:\$)?$/.test(pattern)
+      || (element.getAttribute('aria-invalid') === 'true'
+        && /\b(?:numeric(?:al)?(?:\s+(?:only|values?))?|only\s+(?:digits|numbers)|digits?\s+only|must\s+be\s+(?:numeric|digits|a\s+number)|valori?\s+numerici|solo\s+(?:valori\s+numerici|cifre|numeri)|nur\s+(?:ziffern|zahlen)|numerisch|chiffres\s+uniquement)\b/i.test(fieldScopeText));
     if (dial && (!normalized.startsWith('+') || normalized.replace(/\D/g, '').startsWith(dial))) {
       const country = phoneCountryByDial(dial);
-      const national = formatNationalPhone(phoneNationalPartOf(normalized, dial), country?.code);
+      const nationalDigits = phoneNationalPartOf(normalized, dial);
+      if (digitsOnly) return nationalDigits;
+      const national = formatNationalPhone(nationalDigits, country?.code);
       const max = Number(element.getAttribute('maxlength')) || 0;
-      return max > 0 && national.length > max ? national.replace(/\D/g, '') : national;
+      return max > 0 && national.length > max ? nationalDigits : national;
     }
-    return formatInternationalPhone(normalized);
+    return digitsOnly ? normalized.replace(/\D/g, '') : formatInternationalPhone(normalized);
   }
 
   // ---- Filling ----------------------------------------------------------------

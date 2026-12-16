@@ -16577,13 +16577,14 @@ export async function submitViaPortal(ctx) {
         const shown = (action) => isChoice(action) && Boolean(tidy(action.value)) && tidy(fieldOf(action)?.value) === tidy(action.value);
         const choices = actions.filter((action) => isChoice(action) && !shown(action));
         const applyBoundActions = async (pendingActions, options = {}) => {
+          const applyOptions = { errors: snapshot.errors, ...options };
           if (!isWorkdayTenantUrl(ctx.applyUrl)) {
-            return { results: await applyActions(page, snapshot.fields, pendingActions, ctx.files, options), handoff: '' };
+            return { results: await applyActions(page, snapshot.fields, pendingActions, ctx.files, applyOptions), handoff: '' };
           }
           const applied = [];
           for (const action of pendingActions) {
             if (workdayPostingRouteMismatch(page.url(), ctx.applyUrl, workdayApplicationEntryProven)) return { results: applied, handoff: 'posting_mismatch' };
-            applied.push(...await applyActions(page, snapshot.fields, [action], ctx.files, options));
+            applied.push(...await applyActions(page, snapshot.fields, [action], ctx.files, applyOptions));
             if (workdayPostingRouteMismatch(page.url(), ctx.applyUrl, workdayApplicationEntryProven)) return { results: applied, handoff: 'posting_mismatch' };
           }
           return { results: applied, handoff: '' };

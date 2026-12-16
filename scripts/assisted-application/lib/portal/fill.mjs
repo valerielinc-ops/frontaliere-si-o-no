@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { asksHeldStatus, isNationalityField, isPermitField, nationalityLabelOf, nationalityOf } from '../../../../functions/src/lib/permitStatus.js';
 import { addressQuestionTopic, isReferralSourceTopic, permitBooleanOptionLabel, pickReferralSourceOption, questionTopic } from './plan.mjs';
-import { countryCodeOfLabel, formatPhoneForField, phoneCountryCode, phoneDialCode } from '../../../../functions/src/lib/phoneNormalization.js';
+import { countryCodeOfLabel, formatPhoneForField, phoneCountryCode, phoneDialCode, phoneFieldRequiresDigitsOnly } from '../../../../functions/src/lib/phoneNormalization.js';
 import { residenceCountryCode } from './residence-address.mjs';
 import { isStudyFieldQuestion, studyFieldSearchKeys } from '../../../../functions/src/assistedApplicationPlatformDefaults.js';
 import { dismissOptionalAutofill } from './optional-autofill.mjs';
@@ -1389,6 +1389,7 @@ export function optionFailureDiagnostics(field) {
 export async function applyActions(page, fields, actions, files, {
   pause = () => page.waitForTimeout(150 + Math.floor(Math.random() * 250)),
   onUploadSelection = () => {},
+  errors = [],
 } = {}) {
   const byId = new Map(fields.map((field) => [field.id, field]));
   const results = [];
@@ -1562,6 +1563,7 @@ export async function applyActions(page, fields, actions, files, {
           : topic === 'phone'
             ? formatPhoneForField(action.value, {
               maxLength: field.maxLength,
+              digitsOnly: phoneFieldRequiresDigitsOnly(field, errors),
               ...separatePhonePrefixMetadata(field, fields, action.value),
             })
             : (field.inputType === 'number' || /^(?:numeric|decimal)$/i.test(String(field.inputMode || '')))
@@ -1581,6 +1583,11 @@ export async function applyActions(page, fields, actions, files, {
         }
         await fillText(locator, value);
         if (field.kind === 'text' && !['email', 'password'].includes(field.inputType)) await pickSuggestion(page, field, locator, action.value);
+        // Fire blur on plain inputs so onBlur validators (e.g. Adecco Quick Apply phone check)
+        // clear stale field errors and re-enable submission before the runner inspects buttons.
+        if (!field.search && typeof locator?.blur === 'function') {
+          await locator.blur({ timeout: 1000 }).catch(() => {});
+        }
       }
       results.push({ fieldId: field.id, ok: true, ...(uploaded ? { files: uploaded } : {}) });
     } catch (error) {
