@@ -15,6 +15,11 @@ import {
   isCloudflareChallenge,
 } from './lib/cloudflare-challenge.mjs';
 import {
+  ResidentialSnapshotError,
+  isResidentialSnapshotError,
+  readResidentialSnapshot,
+} from './lib/residential-snapshot.mjs';
+import {
   printPublishedJobUrls,
   writeJobsSummary,
   snapshotJobSlugs,
@@ -91,7 +96,12 @@ const ALTEN_CHALLENGE_GRACE_MS = Number(process.env.JOBS_ALTEN_CHALLENGE_GRACE_M
 // (CloakBrowser se abilitato, altrimenti Chromium); il secondo e' Chromium
 // semplice con un UA Chrome coerente con la piattaforma. Si fermano al primo
 // che legge l'elenco; `JOBS_ALTEN_ACCESS_TIERS=id1,id2` li restringe.
-export const ALTEN_ACCESS_TIERS = Object.freeze(['browser-primary', 'chromium-plain']);
+// `residential-snapshot` e' primo: legge la copia scaricata dal Mac del
+// proprietario (IP residenziale) e caricata su GCS, senza toccare alten.ch.
+// Se manca, e' stantia o non e' valida si passa ai gradini con browser.
+export const RESIDENTIAL_SNAPSHOT_TIER = 'residential-snapshot';
+export const RESIDENTIAL_MEMBER = 'alten';
+export const ALTEN_ACCESS_TIERS = Object.freeze([RESIDENTIAL_SNAPSHOT_TIER, 'browser-primary', 'chromium-plain']);
 export function selectAltenAccessTiers(raw = process.env.JOBS_ALTEN_ACCESS_TIERS) {
   const wanted = String(raw || '').split(',').map((v) => v.trim()).filter(Boolean);
   const picked = wanted.filter((id) => ALTEN_ACCESS_TIERS.includes(id));
@@ -152,7 +162,7 @@ function isBrowserExitError(error = {}) {
 
 export function isTransientAltenBrowserError(error = {}) {
   const message = String(error?.message || error);
-  return isAntiBotChallengeError(error) || isBrowserExitError(error) || /did not become available|net::ERR_|timeout|403/i.test(message);
+  return isAntiBotChallengeError(error) || isResidentialSnapshotError(error) || isBrowserExitError(error) || /did not become available|net::ERR_|timeout|403/i.test(message);
 }
 
 async function readPageSnapshot(page) {
@@ -405,7 +415,50 @@ function assertCompleteAltenSnapshot(jobs = []) {
   return true;
 }
 
+/**
+ * Gradino `residential-snapshot`: elenco e annunci dalle pagine della copia,
+ * con le STESSE funzioni del percorso browser. Tutto o niente: se manca anche
+ * un solo dettaglio svizzero o un annuncio non si costruisce, il gradino
+ * fallisce e decide il successivo (la copia non si completa mai a meta').
+ */
+export function buildAltenFromResidentialSnapshot(snapshot, source = 'residential-snapshot') {
+  const listingPage = snapshot.pages.find((page) => page.kind === 'listing');
+  if (!listingPage) throw new ResidentialSnapshotError('snapshot_corrupt', 'alten: copia senza pagina elenco');
+  // La copia e' una lettura singola e immutabile: la stabilita' richiesta al
+  // browser (due poll uguali) l'ha gia' verificata il fetcher, che non carica
+  // un elenco parziale. Le guardie del parser (markup, tetto, righe malformate)
+  // restano quelle di sempre dentro buildAltenListings.
+  const listings = buildAltenListings(listingPage.html, source, { stableSourceSnapshot: true });
+  const detailsByUrl = new Map(snapshot.pages.filter((page) => page.kind === 'detail').map((page) => [page.url, page.html]));
+  const jobs = [];
+  for (const listing of listings) {
+    const html = detailsByUrl.get(listing.href);
+    if (!html) {
+      throw new ResidentialSnapshotError('snapshot_corrupt', `alten: la copia non ha il dettaglio di ${listing.href}`);
+    }
+    const job = buildAltenJobFromHtml(html, listing);
+    if (!job || !job.title) {
+      throw new ResidentialSnapshotError('snapshot_corrupt', `alten: dettaglio non utilizzabile nella copia (${listing.href})`);
+    }
+    jobs.push(job);
+  }
+  Object.defineProperties(listings, {
+    altenAccessTier: { value: RESIDENTIAL_SNAPSHOT_TIER, enumerable: false },
+    altenResidentialJobs: { value: jobs, enumerable: false },
+    altenResidentialFetchedAt: { value: snapshot.fetchedAt, enumerable: false },
+  });
+  return listings;
+}
+
+async function readListingFromResidentialSnapshot() {
+  const snapshot = await readResidentialSnapshot({ member: RESIDENTIAL_MEMBER });
+  const listings = buildAltenFromResidentialSnapshot(snapshot);
+  console.log(`📦 ALTEN copia residenziale ${snapshot.run} (${Math.round(snapshot.ageMs / 60000)} min fa, ${snapshot.pages.length} pagine, ${snapshot.source})`);
+  return listings;
+}
+
 async function readListingWithTier(tier) {
+  if (tier === RESIDENTIAL_SNAPSHOT_TIER) return readListingFromResidentialSnapshot();
   return withBrowserRetry(async (page) => {
     await page.goto(CAREERS_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
     const readySnapshot = await waitForListing(page, { tier });
@@ -422,6 +475,13 @@ async function readListingWithTier(tier) {
  * Sonda per la prova a secco dall'IP del runner: prova ogni gradino una volta,
  * stampa una riga JSON per gradino e non scrive nulla. `JOBS_ALTEN_PROBE=1`.
  */
+function recordProbeRow(row, startedAt, tier, results) {
+  row.ms = Date.now() - startedAt;
+  row.requests = tier === RESIDENTIAL_SNAPSHOT_TIER ? 0 : RUN_PACER.count;
+  results.push(row);
+  console.log(`ALTEN_PROBE ${JSON.stringify(row)}`);
+}
+
 async function probeAccessTiers() {
   const tiers = selectAltenAccessTiers();
   const results = [];
@@ -429,6 +489,19 @@ async function probeAccessTiers() {
     const startedAt = Date.now();
     const row = { tier, ok: false, rows: null, swiss: null, outcome: null, ms: null, requests: null };
     try {
+      if (tier === RESIDENTIAL_SNAPSHOT_TIER) {
+        const snapshot = await readResidentialSnapshot({ member: RESIDENTIAL_MEMBER });
+        const fromCopy = buildAltenFromResidentialSnapshot(snapshot);
+        row.ok = true;
+        row.rows = fromCopy.altenSourceRows.length;
+        row.swiss = fromCopy.length;
+        row.jobs = fromCopy.altenResidentialJobs.length;
+        row.ageMin = Math.round(snapshot.ageMs / 60000);
+        row.run = snapshot.run;
+        row.outcome = 'listing_read';
+        recordProbeRow(row, startedAt, tier, results);
+        break;
+      }
       const listings = await withBrowser(async (page) => {
         await page.goto(CAREERS_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
         const ready = await waitForListing(page, { tier });
@@ -440,28 +513,33 @@ async function probeAccessTiers() {
       row.swiss = listings.length;
       row.outcome = 'listing_read';
     } catch (error) {
-      row.outcome = isAntiBotChallengeError(error) ? 'anti_bot_challenge' : transientFetchOutcome(error);
+      row.outcome = isResidentialSnapshotError(error)
+        ? error.outcome
+        : isAntiBotChallengeError(error) ? 'anti_bot_challenge' : transientFetchOutcome(error);
       row.error = String(error?.message || error).slice(0, 160);
     }
-    row.ms = Date.now() - startedAt;
-    row.requests = RUN_PACER.count;
-    results.push(row);
-    console.log(`ALTEN_PROBE ${JSON.stringify(row)}`);
+    recordProbeRow(row, startedAt, tier, results);
     if (row.ok) break;
   }
   return results;
 }
 
-async function discoverListings() {
-  console.log('🔍 Fetching ALTEN jobs with browser session...');
+export async function discoverListings({ tiers = selectAltenAccessTiers(), readTier = readListingWithTier } = {}) {
+  console.log('🔍 Fetching ALTEN jobs (residential snapshot first, then browser session)...');
   let err;
-  for (const tier of selectAltenAccessTiers()) {
+  for (const tier of tiers) {
     try {
-      const listings = await readListingWithTier(tier);
+      const listings = await readTier(tier);
       console.log(`✅ ALTEN listing read with tier ${tier} (${RUN_PACER.count}/${ALTEN_MAX_PAGE_REQUESTS_PER_RUN} page requests so far)`);
       return listings;
     } catch (error) {
       err = error;
+      if (tier === RESIDENTIAL_SNAPSHOT_TIER) {
+        // Qualunque guasto della copia (assente, stantia, corrotta, challenge,
+        // dettagli incompleti) cede il passo ai gradini con browser.
+        console.warn(`⚠️  ALTEN tier ${tier}: ${error.outcome || 'snapshot_unusable'} — ${error.message}`);
+        continue;
+      }
       if (isAntiBotChallengeError(error)) {
         console.warn(`⚠️  ALTEN tier ${tier}: anti-bot challenge not cleared — ${error.message}`);
         continue;
@@ -551,6 +629,10 @@ async function buildJobsViaAltenEgress(listings) {
 }
 
 async function buildJobs(listings) {
+  if (listings.altenSourceAccess === 'residential-snapshot') {
+    // Gia' costruiti (e validati) insieme all'elenco: nessuna richiesta a alten.ch.
+    return listings.altenResidentialJobs;
+  }
   if (listings.altenSourceAccess === 'jina') {
     try {
       return await buildJobsViaAltenEgress(listings);
