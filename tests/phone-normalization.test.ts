@@ -7,10 +7,11 @@ import {
   phoneCountryCode,
   phoneCountryLabel,
   phoneDialCode,
+  phoneFieldRequiresDigitsOnly,
   phoneNationalPart,
 } from '../functions/src/lib/phoneNormalization.js';
-import { candidateAnswerForField, questionTopic } from '../scripts/assisted-application/lib/portal/plan.mjs';
-import { numericInputValue, searchHolds } from '../scripts/assisted-application/lib/portal/fill.mjs';
+import { candidateAnswerForField, guardPlan, questionTopic } from '../scripts/assisted-application/lib/portal/plan.mjs';
+import { applyActions, numericInputValue, searchHolds } from '../scripts/assisted-application/lib/portal/fill.mjs';
 
 describe('canonical phone normalisation', () => {
   it('normalises and formats an Italian number without changing its country', () => {
@@ -61,5 +62,80 @@ describe('Workday Italian phone code search and combobox helpers (ported from fr
     expect(numericInputValue('€60,000')).toBe('60000');
     expect(numericInputValue('CHF 80’000')).toBe('80000');
     expect(numericInputValue("CHF 80'000.50")).toBe('80000.5');
+  });
+});
+
+describe('digits-only phone formatting and validation error recovery', () => {
+  it('strips formatting spaces when digitsOnly is enabled without breaking default formatting', () => {
+    expect(formatPhoneForField('+39 340 1234567', { countryPrefix: '+39', separateCountryCode: true })).toBe('340 1234567');
+    expect(formatPhoneForField('+39 340 1234567', { countryPrefix: '+39', separateCountryCode: true, digitsOnly: true })).toBe('3401234567');
+    expect(formatPhoneForField('079 123 45 67', { countryPrefix: '+41', separateCountryCode: true, digitsOnly: true })).toBe('791234567');
+    expect(formatPhoneForField('+39 340 1234567', { digitsOnly: true })).toBe('393401234567');
+  });
+
+  it('detects numeric-only requirements from DOM constraints and multilingual validation errors', () => {
+    expect(phoneFieldRequiresDigitsOnly({ kind: 'text', inputType: 'number', label: 'Phone' })).toBe(true);
+    expect(phoneFieldRequiresDigitsOnly({ kind: 'text', inputMode: 'numeric', label: 'Phone' })).toBe(true);
+    expect(phoneFieldRequiresDigitsOnly({ kind: 'text', pattern: '^\\d+$', label: 'Phone' })).toBe(true);
+    expect(phoneFieldRequiresDigitsOnly({ kind: 'text', pattern: '^\\d\\d+$', label: 'Phone' })).toBe(true);
+    expect(phoneFieldRequiresDigitsOnly({ kind: 'text', pattern: '^[+0-9\\s-]+$', label: 'Phone' })).toBe(false);
+    expect(phoneFieldRequiresDigitsOnly({ kind: 'text', label: '*N° di telefono', value: '340 1234567' }, [
+      '*N° di telefono Per favore inserisci solo valori numerici',
+    ])).toBe(true);
+    expect(phoneFieldRequiresDigitsOnly({ kind: 'text', label: '*Phone number', value: '79 123 45 67' }, [
+      'Must be numeric',
+    ])).toBe(true);
+    expect(phoneFieldRequiresDigitsOnly({ kind: 'text', label: 'Telefonnummer', invalid: true }, [
+      'Bitte nur Ziffern eingeben',
+    ])).toBe(true);
+    expect(phoneFieldRequiresDigitsOnly({ kind: 'text', label: 'Téléphone', invalid: true }, [
+      'Valeurs numériques',
+    ])).toBe(true);
+    expect(phoneFieldRequiresDigitsOnly({ kind: 'text', label: 'Phone', value: '340 1234567' }, [
+      'Age must be numeric',
+    ])).toBe(false);
+    expect(phoneFieldRequiresDigitsOnly({ kind: 'text', label: '*N° di telefono', value: '340 1234567' }, [])).toBe(false);
+  });
+
+  it('keeps phone digits recovery active in guardPlan and applies bare digits + blur in applyActions', async () => {
+    const fields = [
+      { id: 'f7', kind: 'text', inputType: 'text', label: '*Prefisso telefonico', value: '+39', required: true },
+      { id: 'f8', kind: 'text', inputType: 'text', label: '*N° di telefono', value: '340 1234567', required: true },
+    ];
+    const candidate = {
+      identity: { email: 'a@b.test', firstName: 'Mario', lastName: 'Rossi', phone: '+39 340 1234567' },
+      profile: {},
+      answers: {},
+    };
+    const errs = ['*N° di telefono Per favore inserisci solo valori numerici'];
+    const plan = guardPlan({
+      actions: [{ fieldId: 'f8', action: 'skip', value: '', document: 'none', source: 'identity', evidence: '' }],
+      missingRequired: [],
+    }, fields, candidate, { errors: errs });
+    expect(plan.actions).toContainEqual(
+      expect.objectContaining({ fieldId: 'f8', action: 'fill', source: 'identity' }),
+    );
+
+    let filledValue = '';
+    let blurred = false;
+    const fakeLocator = {
+      first() { return this; },
+      allInnerTexts: async () => [],
+      async fill(val) { filledValue = val; },
+      async inputValue() { return filledValue; },
+      async blur() { blurred = true; },
+    };
+    const fakeFrame = { locator: () => fakeLocator };
+    const fakePage = {
+      frames: () => [fakeFrame],
+      mainFrame: () => fakeFrame,
+      waitForTimeout: async () => {},
+      locator: () => fakeLocator,
+    };
+
+    const results = await applyActions(fakePage as any, fields, plan.actions, {}, { pause: async () => {}, errors: errs });
+    expect(results).toEqual([{ fieldId: 'f8', ok: true }]);
+    expect(filledValue).toBe('3401234567');
+    expect(blurred).toBe(true);
   });
 });

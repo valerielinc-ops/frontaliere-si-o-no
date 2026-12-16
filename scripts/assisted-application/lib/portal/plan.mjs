@@ -49,7 +49,7 @@ import {
 } from '../../../../functions/src/lib/permitStatus.js';
 import { addressQuestionAnswer, residenceCountryCode } from './residence-address.mjs';
 import { isoDateOf } from '../../../../functions/src/lib/cvPeriod.js';
-import { countryCodeOfLabel, formatInternationalPhone, phoneCountryCode, phoneCountryLabel, phoneDialCode } from '../../../../functions/src/lib/phoneNormalization.js';
+import { countryCodeOfLabel, formatInternationalPhone, phoneCountryCode, phoneCountryLabel, phoneDialCode, phoneFieldRequiresDigitsOnly } from '../../../../functions/src/lib/phoneNormalization.js';
 export { BIRTH_FIELD_RE };
 
 const LIST = (items) => ({ type: 'array', items });
@@ -2392,7 +2392,7 @@ export function birthDateAnswerMatches(candidate, fieldOrLabel, answer, context 
  * Code-side guard on the plan: an answer to a sensitive question must come
  * from the candidate's answers or profile, never from a model "rule".
  */
-export function guardPlan(plan, fields, candidate = null) {
+export function guardPlan(plan, fields, candidate = null, { errors = [] } = {}) {
   const knownValues = knownValuesOf(candidate);
   const byId = new Map(fields.map((field) => [field.id, field]));
   const suppressedAnswerFields = new Set(fields.filter(field => {
@@ -2788,8 +2788,12 @@ export function guardPlan(plan, fields, candidate = null) {
     const answer = candidateAnswerForField(candidate, field, { resolvedLanguageRows });
     const exactHistoricalPermitAnswer = isPermitField(field.label)
       && isPermitHistoricalQuestion(field.label) && Boolean(answer);
-    if ((!effectiveRequired(field) && !exactHistoricalPermitAnswer) || answered.has(field.id)
-      || (holdsValue(field) && !exactHistoricalPermitAnswer)
+    const phoneDigitsRecovery = questionTopic(field.label, field.context, field) === 'phone'
+      && phoneFieldRequiresDigitsOnly(field, errors)
+      && Boolean(String(field.value || '').trim())
+      && /\D/.test(String(field.value || '').trim());
+    if ((!effectiveRequired(field) && !exactHistoricalPermitAnswer && !phoneDigitsRecovery) || answered.has(field.id)
+      || (holdsValue(field) && !exactHistoricalPermitAnswer && !phoneDigitsRecovery)
       || (rejectedActionFields.has(field.id) && !exactHistoricalPermitAnswer)) continue;
     if (!answer) continue;
     if (operationalAnswerAlreadyHeld(field, answer.value)) {
@@ -2912,5 +2916,5 @@ export async function planPage({ snapshot, candidate, candidateLocale, codex }) 
     schema: PLAN_SCHEMA,
     timeoutMs: 600_000,
   });
-  return guardPlan(raw, snapshot.fields.filter((field) => field.inputType !== 'password'), candidate);
+  return guardPlan(raw, snapshot.fields.filter((field) => field.inputType !== 'password'), candidate, { errors: snapshot.errors });
 }
