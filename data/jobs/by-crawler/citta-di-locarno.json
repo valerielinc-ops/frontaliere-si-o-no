@@ -8,9 +8,9 @@
       "slug": "addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno",
       "slugByLocale": {
         "it": "addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno",
-        "en": "addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno",
-        "de": "addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno",
-        "fr": "addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno"
+        "en": "cleaning-hours-with-working-rates-varying-between-30-and-40-citta-di-locarno-locarno",
+        "de": "reinigungszeiten-mit-arbeitsraten-zwischen-30-und-40-citta-di-locarno-locarno",
+        "fr": "heures-de-nettoyage-avec-des-taux-de-travail-variant-entre-30-et-40-citta-di-locarno-locarno"
       },
       "company": "Città di Locarno",
       "companyKey": "citta-di-locarno",
@@ -70,7 +70,18 @@
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-12-15T05:40:38.629Z"
+      "firstSeenAt": "2026-12-15T05:40:38.629Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno"
+        ],
+        "de": [
+          "addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno"
+        ],
+        "fr": [
+          "addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno"
+        ]
+      }
     },
     {
       "id": "citta-di-locarno-presidente-dell-autorita-regionale-di-protezione-10-100-locarno",

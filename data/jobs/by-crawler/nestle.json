@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "nestle-1466354333",
-      "slug": "specialiste-automation-nestle-ch",
+      "slug": "specialista-di-automazione-nestle-orbe",
       "slugByLocale": {
-        "it": "specialiste-automation-nestle-ch",
-        "en": "specialiste-automation-nestle-ch",
-        "de": "specialiste-automation-nestle-ch",
-        "fr": "specialiste-automation-nestle-ch"
+        "fr": "specialiste-automation-nestle-ch",
+        "it": "specialista-di-automazione-nestle-orbe",
+        "en": "automation-specialist-nestle-orbe",
+        "de": "spezialist-in-fur-automatisierung-nestle-orbe"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -70,7 +70,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:15:27.436Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T19:06:06.398Z"
+      "firstSeenAt": "2026-12-15T19:06:06.398Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "specialiste-automation-nestle-ch"
+        ],
+        "en": [
+          "specialiste-automation-nestle-ch"
+        ],
+        "de": [
+          "specialiste-automation-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1407549433",
@@ -573,12 +584,12 @@
     },
     {
       "id": "nestle-1465799933",
-      "slug": "operateur-trice-de-production-en-horaire-4x8-nestle-ch",
+      "slug": "operatore-trice-di-produzione-su-turni-4x8-nestle-avenches",
       "slugByLocale": {
-        "it": "operateur-trice-de-production-en-horaire-4x8-nestle-ch",
-        "en": "operateur-trice-de-production-en-horaire-4x8-nestle-ch",
-        "de": "operateur-trice-de-production-en-horaire-4x8-nestle-ch",
-        "fr": "operateur-trice-de-production-en-horaire-4x8-nestle-ch"
+        "fr": "operateur-trice-de-production-en-horaire-4x8-nestle-ch",
+        "it": "operatore-trice-di-produzione-su-turni-4x8-nestle-avenches",
+        "en": "production-operator-on-a-4x8-shift-schedule-nestle-avenches",
+        "de": "produktionsmitarbeiter-in-im-4x8-schichtbetrieb-nestle-avenches"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -638,7 +649,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:15:23.371Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T19:06:02.659Z"
+      "firstSeenAt": "2026-12-15T19:06:02.659Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operateur-trice-de-production-en-horaire-4x8-nestle-ch"
+        ],
+        "en": [
+          "operateur-trice-de-production-en-horaire-4x8-nestle-ch"
+        ],
+        "de": [
+          "operateur-trice-de-production-en-horaire-4x8-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1455341233",
@@ -1458,10 +1480,10 @@
       "id": "nestle-1466322933",
       "slug": "horeca-account-manager-nestle-ch",
       "slugByLocale": {
+        "de": "horeca-account-manager-nestle-ch",
         "it": "horeca-account-manager-nestle-ch",
         "en": "horeca-account-manager-nestle-ch",
-        "de": "horeca-account-manager-nestle-ch",
-        "fr": "horeca-account-manager-nestle-ch"
+        "fr": "responsable-de-comptes-horeca-nestle-la-tour-de-peilz"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -1521,16 +1543,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:15:16.673Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T19:05:56.394Z"
+      "firstSeenAt": "2026-12-15T19:05:56.394Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "horeca-account-manager-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1466224633",
-      "slug": "global-procurement-manager-vitamins-nestle-ch",
+      "slug": "responsabile-globale-degli-acquisti-vitamine-nestle-la-tour-de-peilz",
       "slugByLocale": {
-        "it": "global-procurement-manager-vitamins-nestle-ch",
         "en": "global-procurement-manager-vitamins-nestle-ch",
-        "de": "global-procurement-manager-vitamins-nestle-ch",
-        "fr": "global-procurement-manager-vitamins-nestle-ch"
+        "it": "responsabile-globale-degli-acquisti-vitamine-nestle-la-tour-de-peilz",
+        "de": "globaler-beschaffungsmanager-vitamine-nestle-la-tour-de-peilz",
+        "fr": "responsable-mondial-des-achats-vitamines-nestle-la-tour-de-peilz"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -1590,16 +1617,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:15:16.079Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T19:05:55.867Z"
+      "firstSeenAt": "2026-12-15T19:05:55.867Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-procurement-manager-vitamins-nestle-ch"
+        ],
+        "de": [
+          "global-procurement-manager-vitamins-nestle-ch"
+        ],
+        "fr": [
+          "global-procurement-manager-vitamins-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1462645733",
-      "slug": "senior-key-account-manager-nestle-ch",
+      "slug": "responsabile-senior-dei-clienti-chiave-nestle-la-tour-de-peilz",
       "slugByLocale": {
-        "it": "senior-key-account-manager-nestle-ch",
         "en": "senior-key-account-manager-nestle-ch",
+        "it": "responsabile-senior-dei-clienti-chiave-nestle-la-tour-de-peilz",
         "de": "senior-key-account-manager-nestle-ch",
-        "fr": "senior-key-account-manager-nestle-ch"
+        "fr": "responsable-grands-comptes-senior-nestle-la-tour-de-peilz"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -1659,14 +1697,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:15:15.474Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-19T10:18:36.864Z"
+      "firstSeenAt": "2026-11-19T10:18:36.864Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-key-account-manager-nestle-ch"
+        ],
+        "fr": [
+          "senior-key-account-manager-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1465050533",
       "slug": "controlling-specialista-nestle-la-tour-de-peilz",
       "slugByLocale": {
-        "it": "controlling-specialista-nestle-la-tour-de-peilz",
         "en": "controlling-specialist-nestle-ch",
+        "it": "controlling-specialista-nestle-la-tour-de-peilz",
         "de": "controlling-spezialist-nestle-la-tour-de-peilz",
         "fr": "controlling-specialiste-nestle-la-tour-de-peilz"
       },
@@ -2078,12 +2124,12 @@
     },
     {
       "id": "nestle-1465975533",
-      "slug": "corporate-e-commerce-and-convenience-channel-development-manager-nestle-ch",
+      "slug": "responsabile-dello-sviluppo-dei-canali-e-commerce-aziendale-e-convenience-nestle-la-tour-de-peilz",
       "slugByLocale": {
-        "it": "corporate-e-commerce-and-convenience-channel-development-manager-nestle-ch",
         "en": "corporate-e-commerce-and-convenience-channel-development-manager-nestle-ch",
-        "de": "corporate-e-commerce-and-convenience-channel-development-manager-nestle-ch",
-        "fr": "corporate-e-commerce-and-convenience-channel-development-manager-nestle-ch"
+        "it": "responsabile-dello-sviluppo-dei-canali-e-commerce-aziendale-e-convenience-nestle-la-tour-de-peilz",
+        "de": "manager-fur-die-entwicklung-des-unternehmens-e-commerce-und-convenience-kanals-nestle-la-tour-de-peilz",
+        "fr": "responsable-du-developpement-du-commerce-electronique-d-entreprise-et-du-canal-de-proximite-nestle-la-tour-de-peilz"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -2143,7 +2189,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:15:11.836Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T19:05:52.005Z"
+      "firstSeenAt": "2026-12-15T19:05:52.005Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "corporate-e-commerce-and-convenience-channel-development-manager-nestle-ch"
+        ],
+        "de": [
+          "corporate-e-commerce-and-convenience-channel-development-manager-nestle-ch"
+        ],
+        "fr": [
+          "corporate-e-commerce-and-convenience-channel-development-manager-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1429961333",
@@ -2816,8 +2873,8 @@
       "id": "nestle-1466271833",
       "slug": "analytical-chemistry-tirocinante-for-food-ricerca-nestle-lausanne",
       "slugByLocale": {
-        "it": "analytical-chemistry-tirocinante-for-food-ricerca-nestle-lausanne",
         "en": "analytical-chemistry-intern-for-food-research-nestle-ch",
+        "it": "analytical-chemistry-tirocinante-for-food-ricerca-nestle-lausanne",
         "de": "analytical-chemistry-praktikant-for-food-forschung-nestle-lausanne",
         "fr": "analytical-chemistry-stagiaire-for-food-recherche-nestle-lausanne"
       },
@@ -2897,12 +2954,12 @@
     },
     {
       "id": "nestle-1466249233",
-      "slug": "regulatory-and-scientific-affairs-senior-manager-nestle-ch",
+      "slug": "responsabile-senior-degli-affari-regolatori-e-scientifici-nestle-vevey",
       "slugByLocale": {
-        "it": "regulatory-and-scientific-affairs-senior-manager-nestle-ch",
         "en": "regulatory-and-scientific-affairs-senior-manager-nestle-ch",
-        "de": "regulatory-and-scientific-affairs-senior-manager-nestle-ch",
-        "fr": "regulatory-and-scientific-affairs-senior-manager-nestle-ch"
+        "it": "responsabile-senior-degli-affari-regolatori-e-scientifici-nestle-vevey",
+        "de": "senior-manager-fur-regulatorische-und-wissenschaftliche-angelegenheiten-nestle-vevey",
+        "fr": "responsable-principal-des-affaires-reglementaires-et-scientifiques-nestle-vevey"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -2962,16 +3019,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:15:05.574Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T19:05:46.652Z"
+      "firstSeenAt": "2026-12-15T19:05:46.652Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "regulatory-and-scientific-affairs-senior-manager-nestle-ch"
+        ],
+        "de": [
+          "regulatory-and-scientific-affairs-senior-manager-nestle-ch"
+        ],
+        "fr": [
+          "regulatory-and-scientific-affairs-senior-manager-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1464943533",
-      "slug": "category-clinical-strategy-manager-nestle-ch",
+      "slug": "responsabile-della-strategia-clinica-di-categoria-nestle-konolfingen",
       "slugByLocale": {
-        "it": "category-clinical-strategy-manager-nestle-ch",
         "en": "category-clinical-strategy-manager-nestle-ch",
-        "de": "category-clinical-strategy-manager-nestle-ch",
-        "fr": "category-clinical-strategy-manager-nestle-ch"
+        "it": "responsabile-della-strategia-clinica-di-categoria-nestle-konolfingen",
+        "de": "manager-fur-klinische-kategoriestrategie-nestle-konolfingen",
+        "fr": "responsable-de-la-strategie-clinique-de-categorie-nestle-konolfingen"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -3031,7 +3099,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:15:04.996Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T19:05:46.126Z"
+      "firstSeenAt": "2026-12-15T19:05:46.126Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "category-clinical-strategy-manager-nestle-ch"
+        ],
+        "de": [
+          "category-clinical-strategy-manager-nestle-ch"
+        ],
+        "fr": [
+          "category-clinical-strategy-manager-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1451637933",
@@ -3611,12 +3690,12 @@
     },
     {
       "id": "nestle-1464598533",
-      "slug": "z-eur-real-estate-lead-nestle-ch",
+      "slug": "responsabile-immobiliare-z-eur-nestle-vevey",
       "slugByLocale": {
-        "it": "z-eur-real-estate-lead-nestle-ch",
         "en": "z-eur-real-estate-lead-nestle-ch",
-        "de": "z-eur-real-estate-lead-nestle-ch",
-        "fr": "z-eur-real-estate-lead-nestle-ch"
+        "it": "responsabile-immobiliare-z-eur-nestle-vevey",
+        "de": "leiter-immobilien-z-eur-nestle-vevey",
+        "fr": "responsable-immobilier-z-eur-nestle-vevey"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -3676,7 +3755,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:15:00.278Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T19:05:41.766Z"
+      "firstSeenAt": "2026-12-15T19:05:41.766Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "z-eur-real-estate-lead-nestle-ch"
+        ],
+        "de": [
+          "z-eur-real-estate-lead-nestle-ch"
+        ],
+        "fr": [
+          "z-eur-real-estate-lead-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1437138433",
@@ -4079,12 +4169,12 @@
     },
     {
       "id": "nestle-1414704033",
-      "slug": "global-talent-assessment-manager-nestle-ch",
+      "slug": "responsabile-globale-della-valutazione-dei-talenti-nestle-vevey",
       "slugByLocale": {
-        "it": "global-talent-assessment-manager-nestle-ch",
         "en": "global-talent-assessment-manager-nestle-ch",
-        "de": "global-talent-assessment-manager-nestle-ch",
-        "fr": "gestionnaire-de-l-evaluation-des-talents-mondiaux-nestle-vevey-ch"
+        "fr": "gestionnaire-de-l-evaluation-des-talents-mondiaux-nestle-vevey-ch",
+        "it": "responsabile-globale-della-valutazione-dei-talenti-nestle-vevey",
+        "de": "globaler-manager-fur-talentbewertung-nestle-vevey"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -4143,7 +4233,15 @@
       "streetAddress": "Vevey",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:14:56.819Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-talent-assessment-manager-nestle-ch"
+        ],
+        "de": [
+          "global-talent-assessment-manager-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1424001933",
@@ -4224,12 +4322,12 @@
     },
     {
       "id": "nestle-1465190633",
-      "slug": "nestep-in-corporate-affairs-communications-nestle-ch",
+      "slug": "nestep-negli-affari-societari-e-nella-comunicazione-nestle-vevey",
       "slugByLocale": {
-        "it": "nestep-in-corporate-affairs-communications-nestle-ch",
         "en": "nestep-in-corporate-affairs-communications-nestle-ch",
-        "de": "nestep-in-corporate-affairs-communications-nestle-ch",
-        "fr": "nestep-in-corporate-affairs-communications-nestle-ch"
+        "it": "nestep-negli-affari-societari-e-nella-comunicazione-nestle-vevey",
+        "de": "nestep-fur-unternehmensangelegenheiten-und-kommunikation-nestle-vevey",
+        "fr": "nestep-dans-les-affaires-institutionnelles-et-les-communications-nestle-vevey"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -4289,7 +4387,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:14:55.689Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T19:05:37.370Z"
+      "firstSeenAt": "2026-12-15T19:05:37.370Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "nestep-in-corporate-affairs-communications-nestle-ch"
+        ],
+        "de": [
+          "nestep-in-corporate-affairs-communications-nestle-ch"
+        ],
+        "fr": [
+          "nestep-in-corporate-affairs-communications-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1441247633",
@@ -5605,12 +5714,12 @@
     },
     {
       "id": "nestle-1464255233",
-      "slug": "building-information-modeler-nestle-ch",
+      "slug": "modellatore-bim-nestle-vevey",
       "slugByLocale": {
-        "it": "building-information-modeler-nestle-ch",
+        "fr": "building-information-modeler-nestle-ch",
+        "it": "modellatore-bim-nestle-vevey",
         "en": "building-information-modeler-nestle-ch",
-        "de": "building-information-modeler-nestle-ch",
-        "fr": "building-information-modeler-nestle-ch"
+        "de": "bim-modellierer-nestle-vevey"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -5670,7 +5779,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T22:14:46.202Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T19:05:26.760Z"
+      "firstSeenAt": "2026-12-15T19:05:26.760Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "building-information-modeler-nestle-ch"
+        ],
+        "de": [
+          "building-information-modeler-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1460308133",

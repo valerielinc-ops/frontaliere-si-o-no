@@ -1520,8 +1520,8 @@
       },
       "slugByLocale": {
         "it": "allrounder-vendita-m-w-d-20-40-lidl-svizzera-niederlenz-9z0lxi",
-        "en": "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-niederlenz-9z0lxi",
-        "de": "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-niederlenz-9z0lxi",
+        "en": "all-rounder-sale-m-f-d-20-40-lower-length-lidl-svizzera-niederlenz",
+        "de": "allrounder-verkauf-m-w-d-20-40-niederlenz-lidl-svizzera-niederlenz",
         "fr": "allrounder-vente-m-w-d-20-40-lidl-svizzera-niederlenz-9z0lxi"
       },
       "requirementsByLocale": {},
@@ -1533,10 +1533,11 @@
           "allrounder-vendita-m-w-d-20-40-lidl-svizzera-niederlenz-9xbeyw"
         ],
         "en": [
-          "all-rounder-sale-m-f-d-20-40-lower-length-lidl-svizzera-niederlenz"
+          "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-niederlenz-9z0lxi"
         ],
         "de": [
-          "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-niederlenz-9xbeyw"
+          "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-niederlenz-9xbeyw",
+          "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-niederlenz-9z0lxi"
         ],
         "fr": [
           "allrounder-vente-m-w-d-20-40-lidl-svizzera-niederlenz-9xbeyw"
@@ -1545,10 +1546,12 @@
       "previousSlugs": [
         "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-niederlenz",
         "allrounder-vendita-m-w-d-20-40-lidl-svizzera-niederlenz-9xbeyw",
-        "all-rounder-sale-m-f-d-20-40-lower-length-lidl-svizzera-niederlenz",
         "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-niederlenz-9xbeyw",
-        "allrounder-vente-m-w-d-20-40-lidl-svizzera-niederlenz-9xbeyw"
+        "allrounder-vente-m-w-d-20-40-lidl-svizzera-niederlenz-9xbeyw",
+        "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-niederlenz-9z0lxi"
       ],
+      "salaryMin": 24800,
+      "salaryMax": 37600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1582,9 +1585,7 @@
           "allrounder-vente-m-w-d-20-40-lidl-svizzera-niederlenz-9xbeyw": "AG"
         }
       },
-      "needsRetranslation": true,
-      "salaryMin": 24800,
-      "salaryMax": 37600
+      "needsRetranslation": true
     },
     {
       "id": "company-bsu5sz",
@@ -1744,7 +1745,7 @@
       },
       "slugByLocale": {
         "it": "allrounder-vendita-m-w-d-20-40-lidl-svizzera-reiden-a1g1y3",
-        "en": "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-reiden-a1g1y3",
+        "en": "all-rounder-sale-m-f-d-20-40-riden-lidl-svizzera-reiden",
         "de": "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-reiden-a1g1y3",
         "fr": "allrounder-vente-m-w-d-20-40-lidl-svizzera-reiden-a1g1y3"
       },
@@ -1754,11 +1755,16 @@
       "previousSlugsByLocale": {
         "it": [
           "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-reiden"
+        ],
+        "en": [
+          "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-reiden-a1g1y3"
         ]
       },
       "previousSlugs": [
         "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-reiden"
       ],
+      "salaryMin": 27800,
+      "salaryMax": 42400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1778,9 +1784,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T22:15:13.690Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
-      "salaryMin": 27800,
-      "salaryMax": 42400
+      "needsRetranslation": true
     },
     {
       "id": "company-n9v6k9",
@@ -15374,7 +15378,7 @@
       },
       "slugByLocale": {
         "it": "allrounder-vendita-m-w-d-20-40-lidl-svizzera-jona-ubvf1l",
-        "en": "allrounder-verkauf-m-w-d-20-40-jona-lidl-svizzera-jona",
+        "en": "allrounder-sales-m-w-d-20-40-jona-lidl-svizzera-jona",
         "de": "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-jona-ubvf1l",
         "fr": "allrounder-vente-m-w-d-20-40-lidl-svizzera-jona-ubvf1l"
       },
@@ -15388,14 +15392,14 @@
         "en": [
           "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-jona-ubvf1l",
           "all-rounder-sale-m-f-d-20-40-jona-lidl-svizzera-jona",
-          "allrounder-sales-m-w-d-20-40-jona-lidl-svizzera-jona"
+          "allrounder-verkauf-m-w-d-20-40-jona-lidl-svizzera-jona"
         ]
       },
       "previousSlugs": [
         "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-jona",
         "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-jona-ubvf1l",
         "all-rounder-sale-m-f-d-20-40-jona-lidl-svizzera-jona",
-        "allrounder-sales-m-w-d-20-40-jona-lidl-svizzera-jona"
+        "allrounder-verkauf-m-w-d-20-40-jona-lidl-svizzera-jona"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -15417,9 +15421,9 @@
       "validThrough": "2027-01-14T22:15:13.690Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://team.lidl.ch/de/jobs/allrounder-verkauf-m-w-d-20-40-jona-758299",
-      "needsRetranslation": true,
       "salaryMin": 23000,
-      "salaryMax": 34800
+      "salaryMax": 34800,
+      "needsRetranslation": true
     },
     {
       "id": "company-hubnbj",
@@ -16332,7 +16336,7 @@
       },
       "slugByLocale": {
         "it": "allrounder-vendita-m-w-d-20-40-lidl-svizzera-buchs-5mgn6q",
-        "en": "allrounder-verkauf-m-w-d-20-40-buchs-lidl-svizzera-buchs",
+        "en": "allrounder-sales-m-w-d-20-40-buchs-lidl-svizzera-buchs",
         "de": "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-buchs-5mgn6q",
         "fr": "allrounder-vente-m-w-d-20-40-lidl-svizzera-buchs-5mgn6q"
       },
@@ -16346,14 +16350,14 @@
         "en": [
           "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-buchs-5mgn6q",
           "all-rounder-sale-m-f-d-20-40-books-lidl-svizzera-buchs",
-          "allrounder-sales-m-w-d-20-40-buchs-lidl-svizzera-buchs"
+          "allrounder-verkauf-m-w-d-20-40-buchs-lidl-svizzera-buchs"
         ]
       },
       "previousSlugs": [
         "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-buchs",
         "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-buchs-5mgn6q",
         "all-rounder-sale-m-f-d-20-40-books-lidl-svizzera-buchs",
-        "allrounder-sales-m-w-d-20-40-buchs-lidl-svizzera-buchs"
+        "allrounder-verkauf-m-w-d-20-40-buchs-lidl-svizzera-buchs"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -16375,9 +16379,9 @@
       "validThrough": "2027-01-14T22:15:13.690Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://team.lidl.ch/de/jobs/allrounder-verkauf-m-w-d-20-40-buchs-757142",
-      "needsRetranslation": true,
       "salaryMin": 23000,
-      "salaryMax": 34800
+      "salaryMax": 34800,
+      "needsRetranslation": true
     },
     {
       "id": "company-g0v01a",

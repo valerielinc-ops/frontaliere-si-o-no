@@ -5,9 +5,9 @@
   "jobs": [
     {
       "id": "elettra-1938-b734b498aa38",
-      "slug": "hw-engineer-elettra-1938-ch",
+      "slug": "hw-engineer-elettra-1938-sede-stabio-svizzera",
       "slugByLocale": {
-        "it": "hw-engineer-elettra-1938-ch",
+        "it": "hw-engineer-elettra-1938-sede-stabio-svizzera",
         "en": "h-engine-elettra-1938-sede-stabio-svizzera",
         "de": "hw-ingenieur-elettra-1938-sede-stabio-svizzera",
         "fr": "hw-ingenieur-elettra-1938-sede-stabio-svizzera"
@@ -55,7 +55,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "hw-engineer-elettra-1938-sede-stabio-svizzera"
+          "hw-engineer-elettra-1938-ch"
         ],
         "en": [
           "hw-engineer-elettra-1938-ch"
@@ -68,8 +68,7 @@
         ]
       },
       "previousSlugs": [
-        "hw-engineer-elettra-1938-ch",
-        "hw-engineer-elettra-1938-sede-stabio-svizzera"
+        "hw-engineer-elettra-1938-ch"
       ],
       "firstSeenAt": "2026-11-17T09:19:51.821Z",
       "salaryMin": 58000,

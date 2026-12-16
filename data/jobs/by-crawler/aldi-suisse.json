@@ -236,8 +236,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-verkauf-m-w-d-aldi-suisse",
         "it": "addetto-a-alle-vendite-m-w-d-aldi-suisse-zurich-affoltern",
-        "en": "mitarbeiter-verkauf-m-w-d-aldi-suisse",
-        "fr": "mitarbeiter-verkauf-m-w-d-aldi-suisse"
+        "en": "sales-associate-m-w-d-aldi-suisse-zurich-affoltern",
+        "fr": "vendeur-se-m-w-d-aldi-suisse-zurich-affoltern"
       },
       "company": "ALDI SUISSE",
       "companyKey": "aldi-suisse",
@@ -317,6 +317,12 @@
       "crawledAt": "2026-12-15T22:01:14.968Z",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-verkauf-m-w-d-aldi-suisse"
+        ],
+        "en": [
+          "mitarbeiter-verkauf-m-w-d-aldi-suisse"
+        ],
+        "fr": [
           "mitarbeiter-verkauf-m-w-d-aldi-suisse"
         ]
       },

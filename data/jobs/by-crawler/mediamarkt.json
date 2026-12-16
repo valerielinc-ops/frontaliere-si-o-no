@@ -1114,12 +1114,12 @@
     },
     {
       "id": "mediamarkt-101775",
-      "slug": "store-manager-in-training-region-bern-100-m-w-d-mediamarkt-gumligen-ch",
+      "slug": "responsabile-di-negozio-in-formazione-regione-di-berna-100-m-f-d-mediamarkt-gumligen",
       "slugByLocale": {
         "de": "store-manager-in-training-region-bern-100-m-w-d-mediamarkt-gumligen-ch",
-        "it": "store-manager-in-training-region-bern-100-m-w-d-mediamarkt-gumligen-ch",
+        "it": "responsabile-di-negozio-in-formazione-regione-di-berna-100-m-f-d-mediamarkt-gumligen",
         "en": "store-manager-in-training-region-bern-100-m-w-d-mediamarkt-gumligen-ch",
-        "fr": "store-manager-in-training-region-bern-100-m-w-d-mediamarkt-gumligen-ch"
+        "fr": "responsable-de-magasin-en-formation-region-de-berne-100-h-f-d-mediamarkt-gumligen"
       },
       "company": "MediaMarkt",
       "companyKey": "mediamarkt",
@@ -1184,7 +1184,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T19:02:43.378Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T19:02:43.378Z"
+      "firstSeenAt": "2026-12-15T19:02:43.378Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "store-manager-in-training-region-bern-100-m-w-d-mediamarkt-gumligen-ch"
+        ],
+        "fr": [
+          "store-manager-in-training-region-bern-100-m-w-d-mediamarkt-gumligen-ch"
+        ]
+      }
     },
     {
       "id": "mediamarkt-101627",
@@ -1360,10 +1368,10 @@
     },
     {
       "id": "mediamarkt-98576",
-      "slug": "store-manager-100-m-w-d-mediamarkt-gumligen-ch",
+      "slug": "responsabile-di-negozio-100-m-f-d-mediamarkt-gumligen",
       "slugByLocale": {
         "de": "store-manager-100-m-w-d-mediamarkt-gumligen-ch",
-        "it": "store-manager-100-m-w-d-mediamarkt-gumligen-ch",
+        "it": "responsabile-di-negozio-100-m-f-d-mediamarkt-gumligen",
         "en": "store-manager-100-m-w-d-mediamarkt-gumligen-ch",
         "fr": "store-manager-100-m-w-d-mediamarkt-gumligen-ch"
       },
@@ -1430,7 +1438,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T19:02:43.376Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-05T21:57:57.181Z"
+      "firstSeenAt": "2026-10-05T21:57:57.181Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "store-manager-100-m-w-d-mediamarkt-gumligen-ch"
+        ]
+      }
     },
     {
       "id": "mediamarkt-101251",

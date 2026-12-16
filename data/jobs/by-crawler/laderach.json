@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "laderach-7426f6074dd9",
-      "slug": "verkaufer-chocolaterie-solothurn-40-w-m-d-laderach-solothurn",
+      "slug": "venditore-chocolaterie-solothurn-40-m-f-d-laderach-schweiz-ag-solothurn",
       "slugByLocale": {
         "de": "verkaufer-chocolaterie-solothurn-40-w-m-d-laderach-solothurn",
-        "it": "verkaufer-chocolaterie-solothurn-40-w-m-d-laderach-solothurn",
-        "en": "verkaufer-chocolaterie-solothurn-40-w-m-d-laderach-solothurn",
-        "fr": "verkaufer-chocolaterie-solothurn-40-w-m-d-laderach-solothurn"
+        "it": "venditore-chocolaterie-solothurn-40-m-f-d-laderach-schweiz-ag-solothurn",
+        "en": "seller-chocolaterie-solothurn-40-m-f-d-laderach-schweiz-ag-solothurn",
+        "fr": "vendeur-chocolaterie-soleure-40-h-f-d-laderach-schweiz-ag-solothurn"
       },
       "company": "Läderach (Schweiz) AG",
       "companyKey": "laderach-schweiz-ag",
@@ -69,16 +69,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T07:42:20.001Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T07:42:20.001Z"
+      "firstSeenAt": "2026-12-15T07:42:20.001Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-chocolaterie-solothurn-40-w-m-d-laderach-solothurn"
+        ],
+        "en": [
+          "verkaufer-chocolaterie-solothurn-40-w-m-d-laderach-solothurn"
+        ],
+        "fr": [
+          "verkaufer-chocolaterie-solothurn-40-w-m-d-laderach-solothurn"
+        ]
+      }
     },
     {
       "id": "laderach-79064d510d71",
-      "slug": "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-schweiz-ag-sankt-moritz",
+      "slug": "40-60-chocolaterie-st-moritz-temporaneo-fino-al-marzo-2027-laderach-schweiz-ag-sankt-moritz",
       "slugByLocale": {
         "de": "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-sankt-moritz",
-        "it": "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-schweiz-ag-sankt-moritz",
-        "en": "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-sankt-moritz",
-        "fr": "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-sankt-moritz"
+        "it": "40-60-chocolaterie-st-moritz-temporaneo-fino-al-marzo-2027-laderach-schweiz-ag-sankt-moritz",
+        "en": "40-60-chocolaterie-st-moritz-temporary-until-march-2027-laderach-schweiz-ag-sankt-moritz",
+        "fr": "40-60-chocolaterie-st-moritz-temporaire-jusqu-en-mars-2027-laderach-schweiz-ag-sankt-moritz"
       },
       "company": "Läderach (Schweiz) AG",
       "companyKey": "laderach-schweiz-ag",
@@ -119,11 +130,19 @@
       "crawledAt": "2026-12-15T07:42:19.935Z",
       "previousSlugsByLocale": {
         "it": [
+          "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-sankt-moritz",
+          "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-schweiz-ag-sankt-moritz"
+        ],
+        "en": [
+          "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-sankt-moritz"
+        ],
+        "fr": [
           "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-sankt-moritz"
         ]
       },
       "previousSlugs": [
-        "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-sankt-moritz"
+        "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-sankt-moritz",
+        "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-schweiz-ag-sankt-moritz"
       ],
       "salaryMin": 38700,
       "salaryMax": 52200,
@@ -149,12 +168,12 @@
     },
     {
       "id": "laderach-4e498fd82c85",
-      "slug": "verkaufer-chocolaterie-basel-marktplatz-60-w-m-d-laderach-basel",
+      "slug": "chocolaterie-basel-marketplace-60-m-f-d-laderach-schweiz-ag-basel",
       "slugByLocale": {
         "de": "verkaufer-chocolaterie-basel-marktplatz-60-w-m-d-laderach-basel",
-        "it": "verkaufer-chocolaterie-basel-marktplatz-60-w-m-d-laderach-basel",
+        "it": "chocolaterie-basel-marketplace-60-m-f-d-laderach-schweiz-ag-basel",
         "en": "verkaufer-chocolaterie-basel-marktplatz-60-w-m-d-laderach-basel",
-        "fr": "verkaufer-chocolaterie-basel-marktplatz-60-w-m-d-laderach-basel"
+        "fr": "chocolaterie-marche-bale-60-h-f-d-laderach-schweiz-ag-basel"
       },
       "company": "Läderach (Schweiz) AG",
       "companyKey": "laderach-schweiz-ag",
@@ -213,16 +232,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T07:42:19.670Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T07:42:19.670Z"
+      "firstSeenAt": "2026-12-15T07:42:19.670Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-chocolaterie-basel-marktplatz-60-w-m-d-laderach-basel"
+        ],
+        "fr": [
+          "verkaufer-chocolaterie-basel-marktplatz-60-w-m-d-laderach-basel"
+        ]
+      }
     },
     {
       "id": "laderach-12e1f3f9458e",
-      "slug": "verkaufer-chocolaterie-luzern-80-w-m-d-laderach-luzern",
+      "slug": "venditore-chocolaterie-lucerne-80-m-f-d-laderach-schweiz-ag-luzern",
       "slugByLocale": {
         "de": "verkaufer-chocolaterie-luzern-80-w-m-d-laderach-luzern",
-        "it": "verkaufer-chocolaterie-luzern-80-w-m-d-laderach-luzern",
-        "en": "verkaufer-chocolaterie-luzern-80-w-m-d-laderach-luzern",
-        "fr": "verkaufer-chocolaterie-luzern-80-w-m-d-laderach-luzern"
+        "it": "venditore-chocolaterie-lucerne-80-m-f-d-laderach-schweiz-ag-luzern",
+        "en": "seller-chocolaterie-lucerne-80-m-f-d-laderach-schweiz-ag-luzern",
+        "fr": "vendeur-chocolaterie-lucerne-80-h-f-d-laderach-schweiz-ag-luzern"
       },
       "company": "Läderach (Schweiz) AG",
       "companyKey": "laderach-schweiz-ag",
@@ -281,16 +308,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T07:42:19.604Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T07:42:19.604Z"
+      "firstSeenAt": "2026-12-15T07:42:19.604Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-chocolaterie-luzern-80-w-m-d-laderach-luzern"
+        ],
+        "en": [
+          "verkaufer-chocolaterie-luzern-80-w-m-d-laderach-luzern"
+        ],
+        "fr": [
+          "verkaufer-chocolaterie-luzern-80-w-m-d-laderach-luzern"
+        ]
+      }
     },
     {
       "id": "laderach-a60c79fd49a9",
-      "slug": "global-retail-tools-solutions-manager-laderach-bilten",
+      "slug": "responsabile-globale-degli-strumenti-e-delle-soluzioni-per-la-vendita-al-dettaglio-laderach-schweiz-ag-bilten",
       "slugByLocale": {
         "de": "global-retail-tools-solutions-manager-laderach-bilten",
-        "it": "global-retail-tools-solutions-manager-laderach-bilten",
+        "it": "responsabile-globale-degli-strumenti-e-delle-soluzioni-per-la-vendita-al-dettaglio-laderach-schweiz-ag-bilten",
         "en": "global-retail-tools-solutions-manager-laderach-bilten",
-        "fr": "global-retail-tools-solutions-manager-laderach-bilten"
+        "fr": "responsable-mondial-e-des-outils-et-solutions-pour-le-commerce-de-detail-laderach-schweiz-ag-bilten"
       },
       "company": "Läderach (Schweiz) AG",
       "companyKey": "laderach-schweiz-ag",
@@ -350,7 +388,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T07:42:19.477Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T07:42:19.477Z"
+      "firstSeenAt": "2026-12-15T07:42:19.477Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-retail-tools-solutions-manager-laderach-bilten"
+        ],
+        "fr": [
+          "global-retail-tools-solutions-manager-laderach-bilten"
+        ]
+      }
     },
     {
       "id": "laderach-e5fbe1982693",
@@ -1432,7 +1478,7 @@
     },
     {
       "id": "laderach-d638f6ff59b7",
-      "slug": "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b",
+      "slug": "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
       "slugByLocale": {
         "it": "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
         "en": "apprenticeship-in-the-retail-trade-efz-2027-m-f-d-laderach-schweiz-ag-zurich",
@@ -1487,7 +1533,8 @@
         "apprenticeship-in-retail-efz-2027-m-f-d-laderach-schweiz-ag-zurich",
         "place-d-apprentissage-dans-le-commerce-de-detail-cfc-2027-h-f-d-laderach-schweiz-ag-zurich",
         "posto-di-apprendistato-nel-commercio-al-dettaglio-afc-2027-m-f-d-laderach-schweiz-ag-zurich-90a927428a",
-        "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00"
+        "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00",
+        "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1501,7 +1548,8 @@
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df",
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-9a9153f0f0",
           "posto-di-apprendistato-nel-commercio-al-dettaglio-afc-2027-m-f-d-laderach-schweiz-ag-zurich-90a927428a",
-          "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00"
+          "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00",
+          "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b"
         ],
         "en": [
           "lehrstelle-im-retail-efz-2027-w-m-d-laderach-schweiz-ag-zurich",
@@ -1541,7 +1589,7 @@
     },
     {
       "id": "laderach-b632c366aa12",
-      "slug": "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df",
+      "slug": "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
       "slugByLocale": {
         "de": "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
         "it": "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
@@ -1589,12 +1637,14 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
-          "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl"
+          "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl",
+          "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df"
         ]
       },
       "previousSlugs": [
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
-        "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl"
+        "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl",
+        "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df"
       ],
       "salaryMin": 55000,
       "salaryMax": 74500,

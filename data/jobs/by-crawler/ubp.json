@@ -4197,11 +4197,11 @@
     },
     {
       "id": "ubp-4252d0197bbc",
-      "slug": "product-engineer-ubp-ch",
+      "slug": "product-ingegnere-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "en": "product-engineer-ubp-ch",
-        "it": "product-engineer-ubp-ch",
-        "de": "product-engineer-ubp-ch",
+        "it": "product-ingegnere-union-bancaire-privee-geneva-switzerland",
+        "de": "product-ingenieur-union-bancaire-privee-geneva-switzerland",
         "fr": "product-engineer-ubp-ch"
       },
       "company": "Union Bancaire Privée",
@@ -4265,7 +4265,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:53:04.886Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:53:04.886Z"
+      "firstSeenAt": "2026-12-15T21:53:04.886Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-engineer-ubp-ch"
+        ],
+        "de": [
+          "product-engineer-ubp-ch"
+        ]
+      }
     },
     {
       "id": "ubp-c89226c90b33",

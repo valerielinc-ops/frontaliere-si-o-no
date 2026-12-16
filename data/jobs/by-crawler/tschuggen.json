@@ -1942,7 +1942,7 @@
         "it": "bagarino-m-f-d-tschuggen-collection-ascona",
         "en": "lifeguard-m-f-d-tschuggen-collection-ascona",
         "de": "bademeister-m-w-d-tschuggen-collection-ascona",
-        "fr": "sauveteur-h-f-d-tschuggen-collection-ascona"
+        "fr": "maitre-nageur-m-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
       "companyKey": "tschuggen",
@@ -2010,7 +2010,8 @@
       "hotelName": "Hotel Eden Roc",
       "previousSlugs": [
         "bademeister-m-w-d-tschuggen-ch",
-        "bagnino-m-f-d-tschuggen-collection-ascona"
+        "bagnino-m-f-d-tschuggen-collection-ascona",
+        "sauveteur-h-f-d-tschuggen-collection-ascona"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2019,6 +2020,9 @@
         ],
         "de": [
           "bademeister-m-w-d-tschuggen-ch"
+        ],
+        "fr": [
+          "sauveteur-h-f-d-tschuggen-collection-ascona"
         ]
       },
       "firstSeenAt": "2026-12-15T09:12:48.127Z",

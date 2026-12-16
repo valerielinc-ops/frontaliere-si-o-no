@@ -2793,7 +2793,7 @@
       "slug": "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-8ae56d",
       "slugByLocale": {
         "it": "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-8ae56d",
-        "en": "assistant-psychologist-assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch",
+        "en": "assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch",
         "de": "assistenzpsychologin-assistenzpsychologe-pdag-windisch",
         "fr": "assistant-psychologue-psychiatrische-dienste-aargau-pdag-windisch"
       },
@@ -2846,7 +2846,6 @@
         "assistenzpsychologin-assistenzpsychologe-pdag-windisch-3",
         "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch",
         "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-5913acf947",
-        "assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch",
         "assistant-psychologist-assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch-8ae56d",
         "assistant-psychologue-assistant-psychologue-psychiatrische-dienste-aargau-pdag-windisch-8ae56d",
         "assistant-psychologue-assistant-psychologue-psychiatrische-dienste-aargau-pdag-windisch",
@@ -2858,7 +2857,8 @@
         "assistenzpsychologin-assistenzpsychologe-pdag-windisch-4",
         "assistant-psychologist-assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch-d8f161",
         "psychologue-assistante-psychologue-assistant-psychiatrische-dienste-aargau-pdag-windisch-d8f161",
-        "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-e6eb63bf0e"
+        "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-e6eb63bf0e",
+        "assistant-psychologist-assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2877,12 +2877,12 @@
         "en": [
           "assistenzpsychologin-assistenzpsychologe-pdag-windisch-2",
           "assistenzpsychologin-assistenzpsychologe-pdag-windisch-3",
-          "assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch",
           "assistenzpsychologin-assistenzpsychologe-pdag-windisch",
           "assistant-psychologist-assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch-8ae56d",
           "assistant-psychologist-assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch-6532f6",
           "assistant-psychologist-assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch-d8f161",
-          "assistenzpsychologin-assistenzpsychologe-pdag-windisch-4"
+          "assistenzpsychologin-assistenzpsychologe-pdag-windisch-4",
+          "assistant-psychologist-assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch"
         ],
         "fr": [
           "assistenzpsychologin-assistenzpsychologe-pdag-windisch-2",
@@ -4668,9 +4668,9 @@
     },
     {
       "id": "pdag-23c1b9c196ff",
-      "slug": "terapista-occupazionale-terapista-occupazionale-psychiatrische-dienste-aargau-pdag-windisch",
+      "slug": "terapista-occupazionale-psychiatrische-dienste-aargau-pdag-windisch",
       "slugByLocale": {
-        "it": "terapista-occupazionale-terapista-occupazionale-psychiatrische-dienste-aargau-pdag-windisch",
+        "it": "terapista-occupazionale-psychiatrische-dienste-aargau-pdag-windisch",
         "en": "occupational-therapist-psychiatrische-dienste-aargau-pdag-windisch-fcd8e4",
         "de": "ergotherapeutin-ergotherapeut-pdag-windisch",
         "fr": "ergotherapeute-ergotherapeute-psychiatrische-dienste-aargau-pdag-windisch"
@@ -4724,7 +4724,6 @@
         "terapeuta-del-lavoro-psychiatrische-dienste-aargau-pdag-windisch-b61267",
         "ergotherapeute-psychiatrische-dienste-aargau-pdag-windisch",
         "terapeuta-del-lavoro-psychiatrische-dienste-aargau-pdag-windisch-f5bcec",
-        "terapista-occupazionale-psychiatrische-dienste-aargau-pdag-windisch",
         "psicologia-del-tirocinio-psychiatrische-dienste-aargau-pdag-windisch",
         "intern-internship-psychology-psychiatrische-dienste-aargau-pdag-windisch",
         "praktikantin-praktikant-psychologie-pdag-windisch",
@@ -4743,7 +4742,8 @@
         "terapeuta-del-lavoro-psychiatrische-dienste-aargau-pdag-windisch-hu8zak",
         "occupational-therapist-psychiatrische-dienste-aargau-pdag-windisch",
         "ergotherapeutin-ergotherapeut-psychiatrische-dienste-aargau-pdag-windisch",
-        "ergotherapeute-psychiatrische-dienste-aargau-pdag-windisch-f5bcec"
+        "ergotherapeute-psychiatrische-dienste-aargau-pdag-windisch-f5bcec",
+        "terapista-occupazionale-terapista-occupazionale-psychiatrische-dienste-aargau-pdag-windisch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4765,7 +4765,7 @@
           "ergotherapeutin-ergotherapeut-pdag-windisch",
           "terapeuta-del-lavoro-psychiatrische-dienste-aargau-pdag-windisch-b61267",
           "terapeuta-del-lavoro-psychiatrische-dienste-aargau-pdag-windisch-f5bcec",
-          "terapista-occupazionale-psychiatrische-dienste-aargau-pdag-windisch"
+          "terapista-occupazionale-terapista-occupazionale-psychiatrische-dienste-aargau-pdag-windisch"
         ],
         "en": [
           "ergotherapeutin-ergotherapeut-pdag-windisch-2-4kzbmp",

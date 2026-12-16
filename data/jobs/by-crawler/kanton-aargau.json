@@ -335,12 +335,12 @@
     },
     {
       "id": "kanton-aargau-63416a7ff3de",
-      "slug": "sachbearbeiterin-sachbearbeiter-konkursamt-100-kanton-aargau-ch-2",
+      "slug": "personale-personale-ufficio-bancario-100-kanton-aargau-aarau-a9c41a",
       "slugByLocale": {
-        "it": "sachbearbeiterin-sachbearbeiter-konkursamt-100-kanton-aargau-ch-2",
-        "en": "sachbearbeiterin-sachbearbeiter-konkursamt-100-kanton-aargau-ch-2",
+        "it": "personale-personale-ufficio-bancario-100-kanton-aargau-aarau-a9c41a",
+        "en": "personnel-personnel-bankruptcy-office-100-kanton-aargau-aarau-a9c41a",
         "de": "sachbearbeiterin-sachbearbeiter-konkursamt-100-kanton-aargau-ch-9085w4",
-        "fr": "sachbearbeiterin-sachbearbeiter-konkursamt-100-kanton-aargau-ch-2"
+        "fr": "bureau-de-la-faillite-du-personnel-100-kanton-aargau-aarau-a9c41a"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -388,11 +388,21 @@
       "requirementsByLocale": {},
       "department": "Konkursamt",
       "previousSlugs": [
-        "sachbearbeiterin-sachbearbeiter-konkursamt-100-kanton-aargau-ch"
+        "sachbearbeiterin-sachbearbeiter-konkursamt-100-kanton-aargau-ch",
+        "sachbearbeiterin-sachbearbeiter-konkursamt-100-kanton-aargau-ch-2"
       ],
       "previousSlugsByLocale": {
         "de": [
           "sachbearbeiterin-sachbearbeiter-konkursamt-100-kanton-aargau-ch"
+        ],
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-konkursamt-100-kanton-aargau-ch-2"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-konkursamt-100-kanton-aargau-ch-2"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-konkursamt-100-kanton-aargau-ch-2"
         ]
       },
       "firstSeenAt": "2026-12-02T15:01:57.195Z",
@@ -6267,9 +6277,9 @@
       "slug": "lehrperson-hf-bildungsgang-pflege-specializzazione-psychiatrie-e-padiatrie-80-jobsharing-moglich-kanton-aargau-aarau",
       "slugByLocale": {
         "it": "lehrperson-hf-bildungsgang-pflege-specializzazione-psychiatrie-e-padiatrie-80-jobsharing-moglich-kanton-aargau-aarau",
-        "en": "lehrperson-hf-bildungsgang-pflege-fachrichtung-psychiatrie-und-padiatrie-80-jobsharing",
+        "en": "teacher-hf-educational-course-nursing-specialization-psychiatry-and-pediatrics-80-job-sharing-possible-kanton-aargau",
         "de": "lehrperson-hf-bildungsgang-pflege-fachrichtung-psychiatrie-und-padiatrie-80-jobsharing",
-        "fr": "lehrperson-hf-bildungsgang-pflege-fachrichtung-psychiatrie-und-padiatrie-80-jobsharing"
+        "fr": "professeur-hf-cours-d-education-specialisation-infirmiere-psychiatrie-et-pediatrie-80-partage-d-emploi-possible-kanton"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6320,6 +6330,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "lehrperson-hf-bildungsgang-pflege-fachrichtung-psychiatrie-und-padiatrie-80-jobsharing"
+        ],
+        "en": [
+          "lehrperson-hf-bildungsgang-pflege-fachrichtung-psychiatrie-und-padiatrie-80-jobsharing"
+        ],
+        "fr": [
           "lehrperson-hf-bildungsgang-pflege-fachrichtung-psychiatrie-und-padiatrie-80-jobsharing"
         ]
       },

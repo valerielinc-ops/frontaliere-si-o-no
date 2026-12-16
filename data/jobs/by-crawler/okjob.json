@@ -212,7 +212,7 @@
         "de": "head-of-assembly-leiter-in-montage-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-aba3d711",
         "it": "responsabile-assembly-responsabile-montage-100-m-w-d-ok-job-sa-succursale-di-mendrisio-basel",
         "en": "head-of-assembly-leiter-in-montage-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-aba3d711",
-        "fr": "head-of-assembly-leiter-in-montage-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-aba3d711"
+        "fr": "responsable-de-l-assemblage-responsable-du-montage-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-aba3d711"
       },
       "slugDisambiguator": "aba3d711",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -261,6 +261,9 @@
       "previousSlugsByLocale": {
         "it": [
           "head-of-assembly-leiter-in-montage-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-aba3d711"
+        ],
+        "fr": [
+          "head-of-assembly-leiter-in-montage-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-aba3d711"
         ]
       },
       "previousSlugs": [
@@ -287,12 +290,12 @@
     },
     {
       "id": "okjob-34e77005e2dc",
-      "slug": "technische-r-sachbearbeiter-in-kalkulation-100-ok-job-sa-succursale-di-mendrisio-4051-basel-34e77005",
+      "slug": "impiegato-a-tecnico-a-addetto-a-al-calcolo-dei-costi-100-ok-job-sa-succursale-di-mendrisio-4051-basel-34e77005",
       "slugByLocale": {
         "de": "technische-r-sachbearbeiter-in-kalkulation-100-ok-job-sa-succursale-di-mendrisio-4051-basel-34e77005",
-        "it": "technische-r-sachbearbeiter-in-kalkulation-100-ok-job-sa-succursale-di-mendrisio-4051-basel-34e77005",
-        "en": "technische-r-sachbearbeiter-in-kalkulation-100-ok-job-sa-succursale-di-mendrisio-4051-basel-34e77005",
-        "fr": "technische-r-sachbearbeiter-in-kalkulation-100-ok-job-sa-succursale-di-mendrisio-4051-basel-34e77005"
+        "it": "impiegato-a-tecnico-a-addetto-a-al-calcolo-dei-costi-100-ok-job-sa-succursale-di-mendrisio-4051-basel-34e77005",
+        "en": "technical-costing-specialist-100-ok-job-sa-succursale-di-mendrisio-4051-basel-34e77005",
+        "fr": "collaborateur-rice-technique-en-calcul-des-couts-100-ok-job-sa-succursale-di-mendrisio-4051-basel-34e77005"
       },
       "slugDisambiguator": "34e77005",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -355,16 +358,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T15:51:26.830Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:51:26.830Z"
+      "firstSeenAt": "2026-12-15T15:51:26.830Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technische-r-sachbearbeiter-in-kalkulation-100-ok-job-sa-succursale-di-mendrisio-4051-basel-34e77005"
+        ],
+        "en": [
+          "technische-r-sachbearbeiter-in-kalkulation-100-ok-job-sa-succursale-di-mendrisio-4051-basel-34e77005"
+        ],
+        "fr": [
+          "technische-r-sachbearbeiter-in-kalkulation-100-ok-job-sa-succursale-di-mendrisio-4051-basel-34e77005"
+        ]
+      }
     },
     {
       "id": "okjob-76ee194bdbbb",
-      "slug": "aide-vidangeur-ok-job-sa-succursale-di-mendrisio-1201-geneve-76ee194b",
+      "slug": "aiuto-vibratore-ok-job-sa-succursale-di-mendrisio-1201-geneve-76ee194b",
       "slugByLocale": {
         "fr": "aide-vidangeur-ok-job-sa-succursale-di-mendrisio-1201-geneve-76ee194b",
-        "it": "aide-vidangeur-ok-job-sa-succursale-di-mendrisio-1201-geneve-76ee194b",
-        "en": "aide-vidangeur-ok-job-sa-succursale-di-mendrisio-1201-geneve-76ee194b",
-        "de": "aide-vidangeur-ok-job-sa-succursale-di-mendrisio-1201-geneve-76ee194b"
+        "it": "aiuto-vibratore-ok-job-sa-succursale-di-mendrisio-1201-geneve-76ee194b",
+        "en": "help-vibrator-ok-job-sa-succursale-di-mendrisio-1201-geneve-76ee194b",
+        "de": "hilfe-vibrator-ok-job-sa-succursale-di-mendrisio-1201-geneve-76ee194b"
       },
       "slugDisambiguator": "76ee194b",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -427,16 +441,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T15:51:26.829Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:51:26.829Z"
+      "firstSeenAt": "2026-12-15T15:51:26.829Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-vidangeur-ok-job-sa-succursale-di-mendrisio-1201-geneve-76ee194b"
+        ],
+        "en": [
+          "aide-vidangeur-ok-job-sa-succursale-di-mendrisio-1201-geneve-76ee194b"
+        ],
+        "de": [
+          "aide-vidangeur-ok-job-sa-succursale-di-mendrisio-1201-geneve-76ee194b"
+        ]
+      }
     },
     {
       "id": "okjob-e74792f95580",
-      "slug": "automobilfachmann-automobilfachfrau-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-e74792f9",
+      "slug": "meccanico-a-d-automobili-afc-80-100-m-f-d-ok-job-sa-succursale-di-mendrisio-berne-e74792f9",
       "slugByLocale": {
         "de": "automobilfachmann-automobilfachfrau-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-e74792f9",
-        "it": "automobilfachmann-automobilfachfrau-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-e74792f9",
-        "en": "automobilfachmann-automobilfachfrau-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-e74792f9",
-        "fr": "automobilfachmann-automobilfachfrau-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-e74792f9"
+        "it": "meccanico-a-d-automobili-afc-80-100-m-f-d-ok-job-sa-succursale-di-mendrisio-berne-e74792f9",
+        "en": "automotive-specialist-efz-80-100-m-f-d-ok-job-sa-succursale-di-mendrisio-berne-e74792f9",
+        "fr": "specialiste-automobile-efz-80-100-h-f-d-ok-job-sa-succursale-di-mendrisio-berne-e74792f9"
       },
       "slugDisambiguator": "e74792f9",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -483,10 +508,17 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "automobilfachmann-automobilfachfrau-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-da7df970"
+          "automobilfachmann-automobilfachfrau-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-da7df970",
+          "automobilfachmann-automobilfachfrau-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-e74792f9"
         ],
         "de": [
           "automobilfachmann-automobilfachfrau-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-da7df970"
+        ],
+        "en": [
+          "automobilfachmann-automobilfachfrau-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-e74792f9"
+        ],
+        "fr": [
+          "automobilfachmann-automobilfachfrau-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-e74792f9"
         ]
       },
       "previousSlugs": [
@@ -518,8 +550,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-4721de23",
         "it": "installatore-trice-elettrico-a-in-cfc-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne",
-        "en": "elektroinstallateur-in-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-4721de23",
-        "fr": "elektroinstallateur-in-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-4721de23"
+        "en": "electrical-installer-efz-80-100-m-f-d-ok-job-sa-succursale-di-mendrisio-berne-4721de23",
+        "fr": "installateur-rice-electricien-ne-cfc-80-100-h-f-d-ok-job-sa-succursale-di-mendrisio-berne-4721de23"
       },
       "slugDisambiguator": "4721de23",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -567,6 +599,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-4721de23"
+        ],
+        "en": [
+          "elektroinstallateur-in-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-4721de23"
+        ],
+        "fr": [
+          "elektroinstallateur-in-efz-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-berne-4721de23"
         ]
       },
       "previousSlugs": [
@@ -594,12 +632,12 @@
     },
     {
       "id": "okjob-2e6dad20934a",
-      "slug": "platrier-ok-job-sa-succursale-di-mendrisio-lausanne-2e6dad20",
+      "slug": "plaster-ok-job-sa-succursale-di-mendrisio-lausanne-2e6dad20",
       "slugByLocale": {
         "fr": "platrier-ok-job-sa-succursale-di-mendrisio-lausanne-2e6dad20",
-        "it": "platrier-ok-job-sa-succursale-di-mendrisio-lausanne-2e6dad20",
-        "en": "platrier-ok-job-sa-succursale-di-mendrisio-lausanne-2e6dad20",
-        "de": "platrier-ok-job-sa-succursale-di-mendrisio-lausanne-2e6dad20"
+        "it": "plaster-ok-job-sa-succursale-di-mendrisio-lausanne-2e6dad20",
+        "en": "plasterer-ok-job-sa-succursale-di-mendrisio-lausanne-2e6dad20",
+        "de": "gips-ok-job-sa-succursale-di-mendrisio-lausanne-2e6dad20"
       },
       "slugDisambiguator": "2e6dad20",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -662,16 +700,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T15:51:26.826Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:51:26.826Z"
+      "firstSeenAt": "2026-12-15T15:51:26.826Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "platrier-ok-job-sa-succursale-di-mendrisio-lausanne-2e6dad20"
+        ],
+        "en": [
+          "platrier-ok-job-sa-succursale-di-mendrisio-lausanne-2e6dad20"
+        ],
+        "de": [
+          "platrier-ok-job-sa-succursale-di-mendrisio-lausanne-2e6dad20"
+        ]
+      }
     },
     {
       "id": "okjob-e4d698a5276e",
-      "slug": "charge-d-affaires-de-cablage-en-electricite-ok-job-sa-succursale-di-mendrisio-1201-geneve-e4d698a5",
+      "slug": "capo-del-cavo-elettrico-ok-job-sa-succursale-di-mendrisio-1201-geneve-e4d698a5",
       "slugByLocale": {
         "fr": "charge-d-affaires-de-cablage-en-electricite-ok-job-sa-succursale-di-mendrisio-1201-geneve-e4d698a5",
-        "it": "charge-d-affaires-de-cablage-en-electricite-ok-job-sa-succursale-di-mendrisio-1201-geneve-e4d698a5",
-        "en": "charge-d-affaires-de-cablage-en-electricite-ok-job-sa-succursale-di-mendrisio-1201-geneve-e4d698a5",
-        "de": "charge-d-affaires-de-cablage-en-electricite-ok-job-sa-succursale-di-mendrisio-1201-geneve-e4d698a5"
+        "it": "capo-del-cavo-elettrico-ok-job-sa-succursale-di-mendrisio-1201-geneve-e4d698a5",
+        "en": "head-of-electrical-cable-business-ok-job-sa-succursale-di-mendrisio-1201-geneve-e4d698a5",
+        "de": "leiter-des-geschaftsbereichs-elektrokabel-ok-job-sa-succursale-di-mendrisio-1201-geneve-e4d698a5"
       },
       "slugDisambiguator": "e4d698a5",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -734,16 +783,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T15:51:26.825Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:51:26.825Z"
+      "firstSeenAt": "2026-12-15T15:51:26.825Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-d-affaires-de-cablage-en-electricite-ok-job-sa-succursale-di-mendrisio-1201-geneve-e4d698a5"
+        ],
+        "en": [
+          "charge-d-affaires-de-cablage-en-electricite-ok-job-sa-succursale-di-mendrisio-1201-geneve-e4d698a5"
+        ],
+        "de": [
+          "charge-d-affaires-de-cablage-en-electricite-ok-job-sa-succursale-di-mendrisio-1201-geneve-e4d698a5"
+        ]
+      }
     },
     {
       "id": "okjob-6ff91105fe39",
-      "slug": "constructeur-metallique-ok-job-sa-succursale-di-mendrisio-lausanne-6ff91105",
+      "slug": "costruttore-di-metallo-ok-job-sa-succursale-di-mendrisio-lausanne-6ff91105",
       "slugByLocale": {
         "fr": "constructeur-metallique-ok-job-sa-succursale-di-mendrisio-lausanne-6ff91105",
-        "it": "constructeur-metallique-ok-job-sa-succursale-di-mendrisio-lausanne-6ff91105",
-        "en": "constructeur-metallique-ok-job-sa-succursale-di-mendrisio-lausanne-6ff91105",
-        "de": "constructeur-metallique-ok-job-sa-succursale-di-mendrisio-lausanne-6ff91105"
+        "it": "costruttore-di-metallo-ok-job-sa-succursale-di-mendrisio-lausanne-6ff91105",
+        "en": "metal-constructor-ok-job-sa-succursale-di-mendrisio-lausanne-6ff91105",
+        "de": "metallbauer-ok-job-sa-succursale-di-mendrisio-lausanne-6ff91105"
       },
       "slugDisambiguator": "6ff91105",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -806,16 +866,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T15:51:26.824Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:51:26.824Z"
+      "firstSeenAt": "2026-12-15T15:51:26.824Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "constructeur-metallique-ok-job-sa-succursale-di-mendrisio-lausanne-6ff91105"
+        ],
+        "en": [
+          "constructeur-metallique-ok-job-sa-succursale-di-mendrisio-lausanne-6ff91105"
+        ],
+        "de": [
+          "constructeur-metallique-ok-job-sa-succursale-di-mendrisio-lausanne-6ff91105"
+        ]
+      }
     },
     {
       "id": "okjob-d9874d3150ac",
-      "slug": "charpentier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-d9874d31",
+      "slug": "carpenter-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-d9874d31",
       "slugByLocale": {
         "fr": "charpentier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-d9874d31",
-        "it": "charpentier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-d9874d31",
+        "it": "carpenter-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-d9874d31",
         "en": "charpentier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-d9874d31",
-        "de": "charpentier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-d9874d31"
+        "de": "zimmermann-m-w-ok-job-sa-succursale-di-mendrisio-1400-yverdon-d9874d31"
       },
       "slugDisambiguator": "d9874d31",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -878,16 +949,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T15:51:26.823Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:51:26.823Z"
+      "firstSeenAt": "2026-12-15T15:51:26.823Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charpentier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-d9874d31"
+        ],
+        "de": [
+          "charpentier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-d9874d31"
+        ]
+      }
     },
     {
       "id": "okjob-d792b4d25d1a",
-      "slug": "collaboratore-trice-qualitatssicherung-100-ok-job-sa-succursale-di-mendrisio-basel",
+      "slug": "addetto-a-al-controllo-qualita-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d792b4d2",
       "slugByLocale": {
         "de": "mitarbeiter-qualitatssicherung-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d792b4d2",
-        "it": "collaboratore-trice-qualitatssicherung-100-ok-job-sa-succursale-di-mendrisio-basel",
-        "en": "mitarbeiter-qualitatssicherung-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d792b4d2",
-        "fr": "mitarbeiter-qualitatssicherung-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d792b4d2"
+        "it": "addetto-a-al-controllo-qualita-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d792b4d2",
+        "en": "employee-quality-assurance-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d792b4d2",
+        "fr": "assurance-de-la-qualite-des-employes-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d792b4d2"
       },
       "slugDisambiguator": "d792b4d2",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -935,11 +1014,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-qualitatssicherung-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d792b4d2",
+          "collaboratore-trice-qualitatssicherung-100-ok-job-sa-succursale-di-mendrisio-basel"
+        ],
+        "en": [
+          "mitarbeiter-qualitatssicherung-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d792b4d2"
+        ],
+        "fr": [
           "mitarbeiter-qualitatssicherung-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d792b4d2"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-qualitatssicherung-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d792b4d2"
+        "mitarbeiter-qualitatssicherung-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d792b4d2",
+        "collaboratore-trice-qualitatssicherung-100-ok-job-sa-succursale-di-mendrisio-basel"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -962,12 +1049,12 @@
     },
     {
       "id": "okjob-dfe353440434",
-      "slug": "dipl-pflegefachperson-fage-efz-60-100-ok-job-sa-succursale-di-mendrisio-4051-basel-dfe35344",
+      "slug": "infermiere-a-diplomato-a-assistente-sociosanitario-a-efz-60-100-ok-job-sa-succursale-di-mendrisio-4051-basel-dfe35344",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-fage-efz-60-100-ok-job-sa-succursale-di-mendrisio-4051-basel-dfe35344",
-        "it": "dipl-pflegefachperson-fage-efz-60-100-ok-job-sa-succursale-di-mendrisio-4051-basel-dfe35344",
+        "it": "infermiere-a-diplomato-a-assistente-sociosanitario-a-efz-60-100-ok-job-sa-succursale-di-mendrisio-4051-basel-dfe35344",
         "en": "dipl-pflegefachperson-fage-efz-60-100-ok-job-sa-succursale-di-mendrisio-4051-basel-dfe35344",
-        "fr": "dipl-pflegefachperson-fage-efz-60-100-ok-job-sa-succursale-di-mendrisio-4051-basel-dfe35344"
+        "fr": "infirmiere-diplomee-fage-efz-60-100-ok-job-sa-succursale-di-mendrisio-4051-basel-dfe35344"
       },
       "slugDisambiguator": "dfe35344",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1030,16 +1117,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T15:51:26.818Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:51:26.818Z"
+      "firstSeenAt": "2026-12-15T15:51:26.818Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-fage-efz-60-100-ok-job-sa-succursale-di-mendrisio-4051-basel-dfe35344"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-fage-efz-60-100-ok-job-sa-succursale-di-mendrisio-4051-basel-dfe35344"
+        ]
+      }
     },
     {
       "id": "okjob-1c5897c8842b",
-      "slug": "reifenpraktiker-in-eba-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-1c5897c8",
+      "slug": "tecnico-a-pneumatici-eba-80-100-m-f-d-ok-job-sa-succursale-di-mendrisio-3011-berne-1c5897c8",
       "slugByLocale": {
         "de": "reifenpraktiker-in-eba-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-1c5897c8",
-        "it": "reifenpraktiker-in-eba-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-1c5897c8",
-        "en": "reifenpraktiker-in-eba-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-1c5897c8",
-        "fr": "reifenpraktiker-in-eba-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-1c5897c8"
+        "it": "tecnico-a-pneumatici-eba-80-100-m-f-d-ok-job-sa-succursale-di-mendrisio-3011-berne-1c5897c8",
+        "en": "tire-technician-eba-80-100-m-f-d-ok-job-sa-succursale-di-mendrisio-3011-berne-1c5897c8",
+        "fr": "praticien-ne-en-pneumatiques-afp-80-100-h-f-d-ok-job-sa-succursale-di-mendrisio-3011-berne-1c5897c8"
       },
       "slugDisambiguator": "1c5897c8",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1102,7 +1197,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T15:51:26.816Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:51:26.816Z"
+      "firstSeenAt": "2026-12-15T15:51:26.816Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reifenpraktiker-in-eba-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-1c5897c8"
+        ],
+        "en": [
+          "reifenpraktiker-in-eba-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-1c5897c8"
+        ],
+        "fr": [
+          "reifenpraktiker-in-eba-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-3011-berne-1c5897c8"
+        ]
+      }
     },
     {
       "id": "okjob-979606d0d268",
@@ -1178,12 +1284,12 @@
     },
     {
       "id": "okjob-fc54a05029b2",
-      "slug": "galvaniker-oberflachentechniker-100-ok-job-sa-succursale-di-mendrisio-4051-basel-fc54a050",
+      "slug": "electroplating-superficie-tecnico-100-ok-job-sa-succursale-di-mendrisio-4051-basel-fc54a050",
       "slugByLocale": {
         "de": "galvaniker-oberflachentechniker-100-ok-job-sa-succursale-di-mendrisio-4051-basel-fc54a050",
-        "it": "galvaniker-oberflachentechniker-100-ok-job-sa-succursale-di-mendrisio-4051-basel-fc54a050",
-        "en": "galvaniker-oberflachentechniker-100-ok-job-sa-succursale-di-mendrisio-4051-basel-fc54a050",
-        "fr": "galvaniker-oberflachentechniker-100-ok-job-sa-succursale-di-mendrisio-4051-basel-fc54a050"
+        "it": "electroplating-superficie-tecnico-100-ok-job-sa-succursale-di-mendrisio-4051-basel-fc54a050",
+        "en": "electroplating-surface-technician-100-ok-job-sa-succursale-di-mendrisio-4051-basel-fc54a050",
+        "fr": "technicien-en-electroplaquage-surface-100-ok-job-sa-succursale-di-mendrisio-4051-basel-fc54a050"
       },
       "slugDisambiguator": "fc54a050",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1246,7 +1352,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T15:51:26.810Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:51:26.810Z"
+      "firstSeenAt": "2026-12-15T15:51:26.810Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "galvaniker-oberflachentechniker-100-ok-job-sa-succursale-di-mendrisio-4051-basel-fc54a050"
+        ],
+        "en": [
+          "galvaniker-oberflachentechniker-100-ok-job-sa-succursale-di-mendrisio-4051-basel-fc54a050"
+        ],
+        "fr": [
+          "galvaniker-oberflachentechniker-100-ok-job-sa-succursale-di-mendrisio-4051-basel-fc54a050"
+        ]
+      }
     },
     {
       "id": "okjob-ea08ea34ad98",
@@ -1254,8 +1371,8 @@
       "slugByLocale": {
         "fr": "gestionnaire-de-stock-et-ordonnancement-h-f-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34",
         "it": "gestione-stock-e-scheduling-m-f-m-f-ok-job-sa-succursale-di-mendrisio-yverdon-ea08ea34",
-        "en": "gestionnaire-de-stock-et-ordonnancement-h-f-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34",
-        "de": "gestionnaire-de-stock-et-ordonnancement-h-f-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34"
+        "en": "stock-and-scheduling-manager-m-f-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34",
+        "de": "lager-und-scheduling-manager-m-w-m-w-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34"
       },
       "slugDisambiguator": "ea08ea34",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1305,6 +1422,12 @@
         "it": [
           "gestionnaire-de-stock-et-ordonnancement-h-f-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34",
           "gestionnaire-de-stock-et-ordonnancement-m-w-d-ok-job-sa-succursale-di-mendrisio-yverdon"
+        ],
+        "en": [
+          "gestionnaire-de-stock-et-ordonnancement-h-f-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34"
+        ],
+        "de": [
+          "gestionnaire-de-stock-et-ordonnancement-h-f-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34"
         ]
       },
       "previousSlugs": [

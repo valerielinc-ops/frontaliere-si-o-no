@@ -938,7 +938,7 @@
     },
     {
       "title": "Buchhaltung, 100%",
-      "slug": "buchhaltung-100-berit-klinik",
+      "slug": "contabilita-100-berit-klinik-speicher",
       "url": "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_sachbearbeiter_in_buchhaltung_100__2a77d201ff.pdf",
       "applyUrl": "https://www.beritklinik.ch/de/karriere-offene-stellen",
       "company": "Berit Klinik",
@@ -976,9 +976,9 @@
       },
       "slugByLocale": {
         "de": "buchhaltung-100-berit-klinik",
-        "it": "buchhaltung-100-berit-klinik",
-        "en": "buchhaltung-100-berit-klinik",
-        "fr": "buchhaltung-100-berit-klinik"
+        "it": "contabilita-100-berit-klinik-speicher",
+        "en": "accounting-100-berit-klinik-speicher",
+        "fr": "comptabilite-100-berit-klinik-speicher"
       },
       "_meta": {
         "sourceFilename": "stelleninserat_sachbearbeiter_in_buchhaltung_100__2a77d201ff.pdf"
@@ -1014,7 +1014,18 @@
       "streetAddress": "Vögelinsegg 5",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T08:46:02.257Z"
+      "firstSeenAt": "2026-12-15T08:46:02.257Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "buchhaltung-100-berit-klinik"
+        ],
+        "en": [
+          "buchhaltung-100-berit-klinik"
+        ],
+        "fr": [
+          "buchhaltung-100-berit-klinik"
+        ]
+      }
     },
     {
       "title": "Praktikant/-in Fakturierung",

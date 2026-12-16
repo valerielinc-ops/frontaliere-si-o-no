@@ -342,7 +342,7 @@
     },
     {
       "id": "company-cfpfiy",
-      "slug": "fitness-instructor-m-w-d-activ-fitness-basel-cfpfiy",
+      "slug": "istruttore-di-fitness-m-f-d-activ-fitness-basel",
       "company": "ACTIV FITNESS",
       "title": "Fitness Instructor (w/m/d)",
       "location": "Basel",
@@ -415,7 +415,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fitness-instructor-m-w-d-activ-fitness-basel-cfpfiy",
+        "it": "istruttore-di-fitness-m-f-d-activ-fitness-basel",
         "en": "fitness-instructor-m-w-d-activ-fitness-basel-cfpfiy",
         "de": "fitness-instructor-m-w-d-activ-fitness-basel-cfpfiy",
         "fr": "instructeur-de-fitness-m-w-d-activ-fitness-basel-cfpfiy"
@@ -423,7 +423,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fitness-instructor-m-w-d-activ-fitness-basel"
+          "fitness-instructor-m-w-d-activ-fitness-basel",
+          "fitness-instructor-m-w-d-activ-fitness-basel-cfpfiy"
         ],
         "fr": [
           "fitness-instructor-m-w-d-activ-fitness-basel-cfpfiy"
@@ -457,7 +458,7 @@
     },
     {
       "id": "company-bs9jlg",
-      "slug": "praktikant-in-commercio-al-dettaglio-migros-ticino-burgdorf-bs9jlg",
+      "slug": "tirocinante-nel-commercio-al-dettaglio-migros-ticino-burgdorf",
       "company": "Migros Ticino",
       "title": "Praktikant*in Detailhandel",
       "location": "Burgdorf",
@@ -524,19 +525,29 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "praktikant-in-commercio-al-dettaglio-migros-ticino-burgdorf-bs9jlg",
-        "en": "praktikant-in-retail-migros-ticino-burgdorf-bs9jlg",
+        "it": "tirocinante-nel-commercio-al-dettaglio-migros-ticino-burgdorf",
+        "en": "retail-intern-migros-ticino-burgdorf",
         "de": "praktikant-in-detailhandel-migros-ticino-burgdorf-bs9jlg",
-        "fr": "praktikant-in-commerce-de-detail-migros-ticino-burgdorf-bs9jlg"
+        "fr": "stagiaire-dans-le-commerce-de-detail-migros-ticino-burgdorf"
       },
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "praktikant-in-detailhandel-migros-ticino-burgdorf"
+          "praktikant-in-detailhandel-migros-ticino-burgdorf",
+          "praktikant-in-commercio-al-dettaglio-migros-ticino-burgdorf-bs9jlg"
+        ],
+        "en": [
+          "praktikant-in-retail-migros-ticino-burgdorf-bs9jlg"
+        ],
+        "fr": [
+          "praktikant-in-commerce-de-detail-migros-ticino-burgdorf-bs9jlg"
         ]
       },
       "previousSlugs": [
-        "praktikant-in-detailhandel-migros-ticino-burgdorf"
+        "praktikant-in-detailhandel-migros-ticino-burgdorf",
+        "praktikant-in-commercio-al-dettaglio-migros-ticino-burgdorf-bs9jlg",
+        "praktikant-in-retail-migros-ticino-burgdorf-bs9jlg",
+        "praktikant-in-commerce-de-detail-migros-ticino-burgdorf-bs9jlg"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -678,7 +689,7 @@
     },
     {
       "id": "company-l7fmce",
-      "slug": "business-partner-products-m-w-d-migros-industrie-ag-zurich-l7fmce",
+      "slug": "prodotti-per-partner-commerciali-m-f-d-migros-industrie-ag-zurich",
       "company": "Migros Industrie AG",
       "title": "Business Partner Products (w/m/d)",
       "location": "Zürich",
@@ -756,7 +767,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "business-partner-products-m-w-d-migros-industrie-ag-zurich-l7fmce",
+        "it": "prodotti-per-partner-commerciali-m-f-d-migros-industrie-ag-zurich",
         "en": "business-partner-products-m-w-d-migros-industrie-ag-zurich-l7fmce",
         "de": "business-partner-products-m-w-d-migros-industrie-ag-zurich-l7fmce",
         "fr": "produits-des-partenaires-commerciaux-m-w-d-migros-industrie-ag-zurich-l7fmce"
@@ -764,7 +775,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "business-partner-products-m-w-d-migros-industrie-ag-zurich"
+          "business-partner-products-m-w-d-migros-industrie-ag-zurich",
+          "business-partner-products-m-w-d-migros-industrie-ag-zurich-l7fmce"
         ],
         "fr": [
           "business-partner-products-m-w-d-migros-industrie-ag-zurich-l7fmce"
@@ -798,7 +810,7 @@
     },
     {
       "id": "company-s6itmi",
-      "slug": "fitness-instructor-m-w-d-activ-fitness-solothurn-s6itmi",
+      "slug": "istruttore-di-fitness-m-f-d-activ-fitness-solothurn-89e814",
       "company": "ACTIV FITNESS",
       "title": "Fitness Instructor (w/m/d)",
       "location": "Solothurn",
@@ -870,7 +882,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fitness-instructor-m-w-d-activ-fitness-solothurn-s6itmi",
+        "it": "istruttore-di-fitness-m-f-d-activ-fitness-solothurn-89e814",
         "en": "fitness-instructor-m-w-d-activ-fitness-solothurn-s6itmi",
         "de": "fitness-instructor-m-w-d-activ-fitness-solothurn-s6itmi",
         "fr": "instructeur-de-fitness-m-w-d-activ-fitness-solothurn-s6itmi"
@@ -878,7 +890,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fitness-instructor-m-w-d-activ-fitness-solothurn"
+          "fitness-instructor-m-w-d-activ-fitness-solothurn",
+          "fitness-instructor-m-w-d-activ-fitness-solothurn-s6itmi"
         ],
         "fr": [
           "fitness-instructor-m-w-d-activ-fitness-solothurn-s6itmi"
@@ -1287,7 +1300,7 @@
         "it": "prodotti-e-tecnologia-dei-partner-commerciali-m-f-d-migros-industrie-ag-courtepin",
         "en": "business-partner-products-technology-m-f-d-migros-industrie-ag-courtepin",
         "de": "geschaftspartner-produkte-technologie-m-w-d-migros-industrie-ag-courtepin",
-        "fr": "business-partner-produits-technologie-m-w-d-migros-industrie-ag-courtepin-rx1eba"
+        "fr": "business-partner-products-m-w-d-migros-industrie-ag-zurich"
       },
       "titleByLocale": {
         "fr": "Business Partner Products (h/f/d)",
@@ -1336,11 +1349,19 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:06:17.333Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "fr": [
+          "business-partner-produits-technologie-m-w-d-migros-industrie-ag-courtepin-rx1eba"
+        ]
+      },
+      "previousSlugs": [
+        "business-partner-produits-technologie-m-w-d-migros-industrie-ag-courtepin-rx1eba"
+      ]
     },
     {
       "id": "company-qzy7cg",
-      "slug": "senior-specialista-einkauf-m-w-d-migros-industrie-ag-zurich-qzy7cg",
+      "slug": "specialista-senior-degli-acquisti-m-f-d-migros-industrie-ag-zurich",
       "company": "Migros Industrie AG",
       "title": "Senior Specialist Einkauf (w/m/d)",
       "location": "Zürich",
@@ -1411,19 +1432,25 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "senior-specialista-einkauf-m-w-d-migros-industrie-ag-zurich-qzy7cg",
+        "it": "specialista-senior-degli-acquisti-m-f-d-migros-industrie-ag-zurich",
         "en": "senior-specialist-einkauf-m-w-d-migros-industrie-ag-zurich-qzy7cg",
         "de": "senior-spezialist-einkauf-m-w-d-migros-industrie-ag-zurich-qzy7cg",
-        "fr": "senior-specialiste-einkauf-m-w-d-migros-industrie-ag-zurich-qzy7cg"
+        "fr": "specialiste-senior-des-achats-h-f-d-migros-industrie-ag-zurich"
       },
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "senior-specialist-einkauf-m-w-d-migros-industrie-ag-zurich"
+          "senior-specialist-einkauf-m-w-d-migros-industrie-ag-zurich",
+          "senior-specialista-einkauf-m-w-d-migros-industrie-ag-zurich-qzy7cg"
+        ],
+        "fr": [
+          "senior-specialiste-einkauf-m-w-d-migros-industrie-ag-zurich-qzy7cg"
         ]
       },
       "previousSlugs": [
-        "senior-specialist-einkauf-m-w-d-migros-industrie-ag-zurich"
+        "senior-specialist-einkauf-m-w-d-migros-industrie-ag-zurich",
+        "senior-specialista-einkauf-m-w-d-migros-industrie-ag-zurich-qzy7cg",
+        "senior-specialiste-einkauf-m-w-d-migros-industrie-ag-zurich-qzy7cg"
       ],
       "salaryMin": 101500,
       "salaryMax": 154000,
@@ -1449,7 +1476,7 @@
     },
     {
       "id": "company-cum4q2",
-      "slug": "allrounder-in-vendita-migros-ticino-burgdorf-cum4q2",
+      "slug": "addetto-a-alle-vendite-polivalente-migros-ticino-burgdorf",
       "company": "Migros Ticino",
       "title": "Allrounder*in Verkauf",
       "location": "Burgdorf",
@@ -1516,19 +1543,28 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "allrounder-in-vendita-migros-ticino-burgdorf-cum4q2",
-        "en": "allrounder-in-verkauf-migros-ticino-burgdorf-cum4q2",
+        "it": "addetto-a-alle-vendite-polivalente-migros-ticino-burgdorf",
+        "en": "sales-all-rounder-migros-ticino-burgdorf",
         "de": "allrounder-in-verkauf-migros-ticino-burgdorf-cum4q2",
-        "fr": "allrounder-in-vente-migros-ticino-burgdorf-cum4q2"
+        "fr": "collaborateur-rice-polyvalent-e-en-vente-migros-ticino-burgdorf"
       },
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "allrounder-in-verkauf-migros-ticino-burgdorf"
+          "allrounder-in-verkauf-migros-ticino-burgdorf",
+          "allrounder-in-vendita-migros-ticino-burgdorf-cum4q2"
+        ],
+        "en": [
+          "allrounder-in-verkauf-migros-ticino-burgdorf-cum4q2"
+        ],
+        "fr": [
+          "allrounder-in-vente-migros-ticino-burgdorf-cum4q2"
         ]
       },
       "previousSlugs": [
-        "allrounder-in-verkauf-migros-ticino-burgdorf"
+        "allrounder-in-verkauf-migros-ticino-burgdorf",
+        "allrounder-in-vendita-migros-ticino-burgdorf-cum4q2",
+        "allrounder-in-vente-migros-ticino-burgdorf-cum4q2"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -1976,7 +2012,7 @@
     },
     {
       "id": "company-fxxhes",
-      "slug": "koch-kochin-migros-restaurant-thun-fxxhes",
+      "slug": "cucinare-migros-restaurant-thun",
       "company": "Migros Restaurant",
       "title": "Koch*Köchin",
       "location": "Thun",
@@ -2052,7 +2088,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "koch-kochin-migros-restaurant-thun-fxxhes",
+        "it": "cucinare-migros-restaurant-thun",
         "en": "koch-kochin-migros-restaurant-thun-fxxhes",
         "de": "koch-kochin-migros-restaurant-thun-fxxhes",
         "fr": "koch-kochin-migros-restaurant-thun-fxxhes"
@@ -2060,7 +2096,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "koch-kochin-migros-restaurant-thun"
+          "koch-kochin-migros-restaurant-thun",
+          "koch-kochin-migros-restaurant-thun-fxxhes"
         ],
         "en": [
           "cook-migros-restaurant-thun-fxxhes"
@@ -2098,7 +2135,7 @@
     },
     {
       "id": "company-13hqb",
-      "slug": "specialiste-en-hygiene-alimentaire-m-w-d-la-federation-des-cooperatives-migros-st-aubin-013hqb",
+      "slug": "specialista-dell-igiene-alimentare-m-f-d-la-federation-des-cooperatives-migros-st-aubin",
       "company": "La Fédération des coopératives Migros",
       "title": "Spécialiste en hygiène alimentaire (m/w/d)",
       "location": "St-Aubin",
@@ -2168,7 +2205,7 @@
         ]
       },
       "slugByLocale": {
-        "it": "specialiste-en-hygiene-alimentaire-m-w-d-la-federation-des-cooperatives-migros-st-aubin-013hqb",
+        "it": "specialista-dell-igiene-alimentare-m-f-d-la-federation-des-cooperatives-migros-st-aubin",
         "en": "food-hygiene-specialist-m-w-d-la-federation-des-cooperatives-migros-st-aubin-013hqb",
         "de": "lebensmittelhygiene-spezialist-m-w-d-la-federation-des-cooperatives-migros-st-aubin-013hqb",
         "fr": "specialiste-en-hygiene-alimentaire-m-w-d-la-federation-des-cooperatives-migros-st-aubin-013hqb"
@@ -2176,7 +2213,8 @@
       "sourceLang": "fr",
       "previousSlugsByLocale": {
         "it": [
-          "specialiste-en-hygiene-alimentaire-m-w-d-la-federation-des-cooperatives-migros-st-aubin"
+          "specialiste-en-hygiene-alimentaire-m-w-d-la-federation-des-cooperatives-migros-st-aubin",
+          "specialiste-en-hygiene-alimentaire-m-w-d-la-federation-des-cooperatives-migros-st-aubin-013hqb"
         ],
         "en": [
           "specialiste-en-hygiene-alimentaire-m-w-d-la-federation-des-cooperatives-migros-st-aubin-013hqb"
@@ -2213,7 +2251,7 @@
     },
     {
       "id": "company-34mff0",
-      "slug": "gestionnaire-de-vente-polyvalent-ultra-frais-boulangerie-fruits-et-legumes-societe-cooperative-migros-vaud-bussigny",
+      "slug": "responsabile-vendite-multiuso-ultra-cost-fornaio-frutta-verdura-societe-cooperative-migros-vaud-bussigny",
       "company": "Société coopérative Migros Vaud",
       "title": "Gestionnaire de vente polyvalent Ultra-Frais - Boulangerie & Fruits et légumes",
       "location": "Bussigny",
@@ -2285,19 +2323,27 @@
         ]
       },
       "slugByLocale": {
-        "it": "gestionnaire-de-vente-polyvalent-ultra-frais-boulangerie-fruits-et-legumes-societe-cooperative-migros-vaud-bussigny",
-        "en": "gestionnaire-de-vente-polyvalent-ultra-frais-boulangerie-fruits-et-legumes-societe-cooperative-migros-vaud-bussigny-34mff0",
-        "de": "gestionnaire-de-vente-polyvalent-ultra-frais-boulangerie-fruits-et-legumes-societe-cooperative-migros-vaud-bussigny-34mff0",
+        "it": "responsabile-vendite-multiuso-ultra-cost-fornaio-frutta-verdura-societe-cooperative-migros-vaud-bussigny",
+        "en": "ultra-cost-multipurpose-sales-manager-bakery-fruit-vegetables-societe-cooperative-migros-vaud-bussigny",
+        "de": "ultra-cost-multipurpose-sales-manager-backerei-obst-gemuse-societe-cooperative-migros-vaud-bussigny",
         "fr": "gestionnaire-de-vente-polyvalent-ultra-frais-boulangerie-fruits-et-legumes-societe-cooperative-migros-vaud-bussigny-34mff0"
       },
       "sourceLang": "fr",
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-de-vente-polyvalent-ultra-frais-boulangerie-fruits-et-legumes-societe-cooperative-migros-vaud-bussigny-34mff0",
+          "gestionnaire-de-vente-polyvalent-ultra-frais-boulangerie-fruits-et-legumes-societe-cooperative-migros-vaud-bussigny"
+        ],
+        "en": [
+          "gestionnaire-de-vente-polyvalent-ultra-frais-boulangerie-fruits-et-legumes-societe-cooperative-migros-vaud-bussigny-34mff0"
+        ],
+        "de": [
           "gestionnaire-de-vente-polyvalent-ultra-frais-boulangerie-fruits-et-legumes-societe-cooperative-migros-vaud-bussigny-34mff0"
         ]
       },
       "previousSlugs": [
-        "gestionnaire-de-vente-polyvalent-ultra-frais-boulangerie-fruits-et-legumes-societe-cooperative-migros-vaud-bussigny-34mff0"
+        "gestionnaire-de-vente-polyvalent-ultra-frais-boulangerie-fruits-et-legumes-societe-cooperative-migros-vaud-bussigny-34mff0",
+        "gestionnaire-de-vente-polyvalent-ultra-frais-boulangerie-fruits-et-legumes-societe-cooperative-migros-vaud-bussigny"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -2323,7 +2369,7 @@
     },
     {
       "id": "company-vm38r6",
-      "slug": "produktmanager-in-seafood-micarna-gruppe-zurich-vm38r6",
+      "slug": "product-manager-prodotti-ittici-micarna-gruppe-zurich",
       "company": "Micarna-Gruppe",
       "title": "Produktmanager*in Seafood",
       "location": "Zurich",
@@ -2403,7 +2449,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "produktmanager-in-seafood-micarna-gruppe-zurich-vm38r6",
+        "it": "product-manager-prodotti-ittici-micarna-gruppe-zurich",
         "en": "seafood-product-manager-micarna-gruppe-zurich-vm38r6",
         "de": "produktmanager-in-seafood-micarna-gruppe-zurich-vm38r6",
         "fr": "chef-fe-de-produit-seafood-micarna-gruppe-zurich-vm38r6"
@@ -2411,7 +2457,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "produktmanager-in-seafood-micarna-gruppe-zurich"
+          "produktmanager-in-seafood-micarna-gruppe-zurich",
+          "produktmanager-in-seafood-micarna-gruppe-zurich-vm38r6"
         ],
         "en": [
           "produktmanager-in-seafood-micarna-gruppe-zurich-vm38r6"
@@ -2448,7 +2495,7 @@
     },
     {
       "id": "company-blmq5r",
-      "slug": "gestionnaire-de-vente-polyvalent-ultra-frais-boucherie-charcuterie-produits-laitiers-societe-cooperative-migros-vaud-bussigny",
+      "slug": "direttore-vendite-multiuso-ultra-cost-prodotti-charcuterie-dairy-societe-cooperative-migros-vaud-bussigny",
       "company": "Société coopérative Migros Vaud",
       "title": "Gestionnaire de vente polyvalent Ultra-Frais - Boucherie charcuterie / Produits laitiers",
       "location": "Bussigny",
@@ -2520,19 +2567,27 @@
         ]
       },
       "slugByLocale": {
-        "it": "gestionnaire-de-vente-polyvalent-ultra-frais-boucherie-charcuterie-produits-laitiers-societe-cooperative-migros-vaud-bussigny",
-        "en": "gestionnaire-de-vente-polyvalent-ultra-frais-boucherie-charcuterie-produits-laitiers-societe-cooperative-migros-vaud-bussigny-blmq5r",
-        "de": "gestionnaire-de-vente-polyvalent-ultra-frais-boucherie-charcuterie-produits-laitiers-societe-cooperative-migros-vaud-bussigny-blmq5r",
+        "it": "direttore-vendite-multiuso-ultra-cost-prodotti-charcuterie-dairy-societe-cooperative-migros-vaud-bussigny",
+        "en": "ultra-cost-multipurpose-sales-manager-charcuterie-dairy-products-societe-cooperative-migros-vaud-bussigny",
+        "de": "ultra-cost-multipurpose-sales-manager-charcuterie-milchprodukte-societe-cooperative-migros-vaud-bussigny",
         "fr": "gestionnaire-de-vente-polyvalent-ultra-frais-boucherie-charcuterie-produits-laitiers-societe-cooperative-migros-vaud-bussigny-blmq5r"
       },
       "sourceLang": "fr",
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-de-vente-polyvalent-ultra-frais-boucherie-charcuterie-produits-laitiers-societe-cooperative-migros-vaud-bussigny-blmq5r",
+          "gestionnaire-de-vente-polyvalent-ultra-frais-boucherie-charcuterie-produits-laitiers-societe-cooperative-migros-vaud-bussigny"
+        ],
+        "en": [
+          "gestionnaire-de-vente-polyvalent-ultra-frais-boucherie-charcuterie-produits-laitiers-societe-cooperative-migros-vaud-bussigny-blmq5r"
+        ],
+        "de": [
           "gestionnaire-de-vente-polyvalent-ultra-frais-boucherie-charcuterie-produits-laitiers-societe-cooperative-migros-vaud-bussigny-blmq5r"
         ]
       },
       "previousSlugs": [
-        "gestionnaire-de-vente-polyvalent-ultra-frais-boucherie-charcuterie-produits-laitiers-societe-cooperative-migros-vaud-bussigny-blmq5r"
+        "gestionnaire-de-vente-polyvalent-ultra-frais-boucherie-charcuterie-produits-laitiers-societe-cooperative-migros-vaud-bussigny-blmq5r",
+        "gestionnaire-de-vente-polyvalent-ultra-frais-boucherie-charcuterie-produits-laitiers-societe-cooperative-migros-vaud-bussigny"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -2630,8 +2685,8 @@
       },
       "slugByLocale": {
         "it": "capo-squadra-fresco-e-vice-manager-migros-moutier-societe-cooperative-migros-bale-moutier",
-        "en": "chef-fe-d-equipe-fraicheur-et-adjoint-e-de-gerant-e-migros-moutier-societe-cooperative-migros-bale-moutier-m353lc",
-        "de": "chef-fe-d-equipe-fraicheur-et-adjoint-e-de-gerant-e-migros-moutier-societe-cooperative-migros-bale-moutier-m353lc",
+        "en": "fresh-team-leader-and-deputy-manager-migros-moutier-societe-cooperative-migros-bale-moutier",
+        "de": "frischer-teamleiter-und-stellvertretender-manager-migros-moutier-societe-cooperative-migros-bale-moutier",
         "fr": "chef-fe-d-equipe-fraicheur-et-adjoint-e-de-gerant-e-migros-moutier-societe-cooperative-migros-bale-moutier-m353lc"
       },
       "sourceLang": "fr",
@@ -2639,6 +2694,12 @@
         "it": [
           "chef-fe-d-equipe-fraicheur-et-adjoint-e-de-gerant-e-migros-moutier-societe-cooperative-migros-bale-moutier-m353lc",
           "chef-fe-d-equipe-fraicheur-et-adjoint-e-de-gerant-e-migros-moutier-societe-cooperative-migros-bale-moutier"
+        ],
+        "en": [
+          "chef-fe-d-equipe-fraicheur-et-adjoint-e-de-gerant-e-migros-moutier-societe-cooperative-migros-bale-moutier-m353lc"
+        ],
+        "de": [
+          "chef-fe-d-equipe-fraicheur-et-adjoint-e-de-gerant-e-migros-moutier-societe-cooperative-migros-bale-moutier-m353lc"
         ]
       },
       "previousSlugs": [
@@ -2669,7 +2730,7 @@
     },
     {
       "id": "company-sjxol9",
-      "slug": "fachleiter-in-fruchte-gemuse-genossenschaft-migros-zurich-sjxol9",
+      "slug": "responsabile-reparto-frutta-e-verdura-genossenschaft-migros-zurich-zurich-48302b",
       "company": "Genossenschaft Migros Zürich",
       "title": "Fachleiter*in Früchte & Gemüse",
       "location": "Zürich",
@@ -2752,7 +2813,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fachleiter-in-fruchte-gemuse-genossenschaft-migros-zurich-sjxol9",
+        "it": "responsabile-reparto-frutta-e-verdura-genossenschaft-migros-zurich-zurich-48302b",
         "en": "department-manager-fruits-vegetables-genossenschaft-migros-zurich-sjxol9",
         "de": "fachleiter-in-fruchte-gemuse-genossenschaft-migros-zurich-sjxol9",
         "fr": "responsable-specialise-e-fruits-legumes-genossenschaft-migros-zurich-sjxol9"
@@ -2760,7 +2821,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fachleiter-in-fruchte-gemuse-genossenschaft-migros-zurich"
+          "fachleiter-in-fruchte-gemuse-genossenschaft-migros-zurich",
+          "fachleiter-in-fruchte-gemuse-genossenschaft-migros-zurich-sjxol9"
         ],
         "en": [
           "fruit-vegetables-department-specialist-genossenschaft-migros-zurich-sjxol9",
@@ -2801,7 +2863,7 @@
     },
     {
       "id": "company-s4h4h7",
-      "slug": "collaboratore-trice-in-food-genossenschaft-migros-aare-belp-s4h4h7",
+      "slug": "addetto-a-al-reparto-alimentari-genossenschaft-migros-aare-belp",
       "company": "Genossenschaft Migros Aare",
       "title": "Mitarbeiter*in Food",
       "location": "Belp",
@@ -2865,7 +2927,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "collaboratore-trice-in-food-genossenschaft-migros-aare-belp-s4h4h7",
+        "it": "addetto-a-al-reparto-alimentari-genossenschaft-migros-aare-belp",
         "en": "food-associate-genossenschaft-migros-aare-belp",
         "de": "mitarbeiter-in-food-genossenschaft-migros-aare-belp-s4h4h7",
         "fr": "employe-e-du-secteur-alimentaire-genossenschaft-migros-aare-belp"
@@ -2873,7 +2935,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-food-genossenschaft-migros-aare-belp"
+          "mitarbeiter-in-food-genossenschaft-migros-aare-belp",
+          "collaboratore-trice-in-food-genossenschaft-migros-aare-belp-s4h4h7"
         ],
         "en": [
           "mitarbeiter-in-food-genossenschaft-migros-aare-belp-s4h4h7"
@@ -2884,7 +2947,8 @@
       },
       "previousSlugs": [
         "mitarbeiter-in-food-genossenschaft-migros-aare-belp",
-        "mitarbeiter-in-food-genossenschaft-migros-aare-belp-s4h4h7"
+        "mitarbeiter-in-food-genossenschaft-migros-aare-belp-s4h4h7",
+        "collaboratore-trice-in-food-genossenschaft-migros-aare-belp-s4h4h7"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -3026,7 +3090,7 @@
     },
     {
       "id": "company-9arwnc",
-      "slug": "fachleiter-in-backwaren-convenience-genossenschaft-migros-aare-schoftland-9arwnc",
+      "slug": "responsabile-di-reparto-prodotti-da-forno-convenience-genossenschaft-migros-aare-schoftland",
       "company": "Genossenschaft Migros Aare",
       "title": "Fachleiter*in Backwaren & Convenience",
       "location": "Schöftland",
@@ -3096,7 +3160,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fachleiter-in-backwaren-convenience-genossenschaft-migros-aare-schoftland-9arwnc",
+        "it": "responsabile-di-reparto-prodotti-da-forno-convenience-genossenschaft-migros-aare-schoftland",
         "en": "baked-goods-convenience-department-lead-genossenschaft-migros-aare-schoftland-9arwnc",
         "de": "fachleiter-in-backwaren-convenience-genossenschaft-migros-aare-schoftland-9arwnc",
         "fr": "responsable-specialise-e-en-produits-de-boulangerie-convenience-genossenschaft-migros-aare-schoftland-9arwnc"
@@ -3104,7 +3168,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fachleiter-in-backwaren-convenience-genossenschaft-migros-aare-schoftland"
+          "fachleiter-in-backwaren-convenience-genossenschaft-migros-aare-schoftland",
+          "fachleiter-in-backwaren-convenience-genossenschaft-migros-aare-schoftland-9arwnc"
         ],
         "en": [
           "fachleiter-in-backwaren-convenience-genossenschaft-migros-aare-schoftland-9arwnc"
@@ -3141,7 +3206,7 @@
     },
     {
       "id": "company-px8kod",
-      "slug": "collaboratore-trice-in-molkerei-genossenschaft-migros-aare-bern-px8kod",
+      "slug": "addetto-a-al-reparto-latticini-genossenschaft-migros-aare-bern",
       "company": "Genossenschaft Migros Aare",
       "title": "Mitarbeiter*in Molkerei",
       "location": "Bern",
@@ -3214,7 +3279,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "collaboratore-trice-in-molkerei-genossenschaft-migros-aare-bern-px8kod",
+        "it": "addetto-a-al-reparto-latticini-genossenschaft-migros-aare-bern",
         "en": "dairy-employee-genossenschaft-migros-aare-bern",
         "de": "mitarbeiter-in-molkerei-genossenschaft-migros-aare-bern-px8kod",
         "fr": "employe-e-de-laiterie-genossenschaft-migros-aare-bern"
@@ -3222,7 +3287,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-molkerei-genossenschaft-migros-aare-bern"
+          "mitarbeiter-in-molkerei-genossenschaft-migros-aare-bern",
+          "collaboratore-trice-in-molkerei-genossenschaft-migros-aare-bern-px8kod"
         ],
         "en": [
           "mitarbeiter-in-molkerei-genossenschaft-migros-aare-bern-px8kod"
@@ -3233,7 +3299,8 @@
       },
       "previousSlugs": [
         "mitarbeiter-in-molkerei-genossenschaft-migros-aare-bern",
-        "mitarbeiter-in-molkerei-genossenschaft-migros-aare-bern-px8kod"
+        "mitarbeiter-in-molkerei-genossenschaft-migros-aare-bern-px8kod",
+        "collaboratore-trice-in-molkerei-genossenschaft-migros-aare-bern-px8kod"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -3259,7 +3326,7 @@
     },
     {
       "id": "company-qmz0ue",
-      "slug": "leiter-in-avor-ersatzteilmanagement-migros-logistics-neuendorf",
+      "slug": "responsabile-avor-gestione-ricambi-migros-logistics-neuendorf",
       "company": "Migros Logistics",
       "title": "Leiter*in AVOR/Ersatzteilmanagement",
       "location": "Neuendorf",
@@ -3336,7 +3403,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "leiter-in-avor-ersatzteilmanagement-migros-logistics-neuendorf",
+        "it": "responsabile-avor-gestione-ricambi-migros-logistics-neuendorf",
         "en": "head-of-production-planning-spare-parts-management-migros-logistics-neuendorf",
         "de": "leiter-in-avor-ersatzteilmanagement-migros-logistics-neuendorf-qmz0ue",
         "fr": "responsable-avor-gestion-des-pieces-de-rechange-migros-logistics-neuendorf"
@@ -3344,7 +3411,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "leiter-in-avor-ersatzteilmanagement-migros-logistics-neuendorf-qmz0ue"
+          "leiter-in-avor-ersatzteilmanagement-migros-logistics-neuendorf-qmz0ue",
+          "leiter-in-avor-ersatzteilmanagement-migros-logistics-neuendorf"
         ],
         "en": [
           "leiter-in-avor-ersatzteilmanagement-migros-logistics-neuendorf-qmz0ue"
@@ -3354,7 +3422,8 @@
         ]
       },
       "previousSlugs": [
-        "leiter-in-avor-ersatzteilmanagement-migros-logistics-neuendorf-qmz0ue"
+        "leiter-in-avor-ersatzteilmanagement-migros-logistics-neuendorf-qmz0ue",
+        "leiter-in-avor-ersatzteilmanagement-migros-logistics-neuendorf"
       ],
       "salaryMin": 94500,
       "salaryMax": 143000,
@@ -3380,7 +3449,7 @@
     },
     {
       "id": "company-5pxdc2",
-      "slug": "responsable-chef-fe-de-projet-technique-elsa-group-estavayer-le-lac-5pxdc2",
+      "slug": "responsabile-del-progetto-tecnico-elsa-group-estavayer-le-lac-d961b9",
       "company": "Elsa Group",
       "title": "Responsable Chef/-fe de Projet Technique",
       "location": "Estavayer-le-Lac",
@@ -3463,7 +3532,7 @@
         ]
       },
       "slugByLocale": {
-        "it": "responsable-chef-fe-de-projet-technique-elsa-group-estavayer-le-lac-5pxdc2",
+        "it": "responsabile-del-progetto-tecnico-elsa-group-estavayer-le-lac-d961b9",
         "en": "head-of-technical-project-elsa-group-estavayer-le-lac-5pxdc2",
         "de": "leiter-des-technischen-projekts-elsa-group-estavayer-le-lac-5pxdc2",
         "fr": "responsable-chef-fe-de-projet-technique-elsa-group-estavayer-le-lac-5pxdc2"
@@ -3471,7 +3540,8 @@
       "sourceLang": "fr",
       "previousSlugsByLocale": {
         "it": [
-          "responsable-chef-fe-de-projet-technique-elsa-group-estavayer-le-lac"
+          "responsable-chef-fe-de-projet-technique-elsa-group-estavayer-le-lac",
+          "responsable-chef-fe-de-projet-technique-elsa-group-estavayer-le-lac-5pxdc2"
         ],
         "en": [
           "responsable-chef-fe-de-projet-technique-elsa-group-estavayer-le-lac-5pxdc2"
@@ -3519,7 +3589,7 @@
     },
     {
       "id": "company-3dsm3m",
-      "slug": "collaboratore-trice-in-fruchte-gemuse-genossenschaft-migros-aare-bern-3dsm3m",
+      "slug": "addetto-a-frutta-e-verdura-genossenschaft-migros-aare-bern",
       "company": "Genossenschaft Migros Aare",
       "title": "Mitarbeiter*in Früchte & Gemüse",
       "location": "Bern",
@@ -3592,7 +3662,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "collaboratore-trice-in-fruchte-gemuse-genossenschaft-migros-aare-bern-3dsm3m",
+        "it": "addetto-a-frutta-e-verdura-genossenschaft-migros-aare-bern",
         "en": "fruit-vegetables-employee-genossenschaft-migros-aare-bern",
         "de": "mitarbeiter-in-fruchte-gemuse-genossenschaft-migros-aare-bern-3dsm3m",
         "fr": "employe-e-fruits-et-legumes-genossenschaft-migros-aare-bern"
@@ -3600,7 +3670,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-fruchte-gemuse-genossenschaft-migros-aare-bern"
+          "mitarbeiter-in-fruchte-gemuse-genossenschaft-migros-aare-bern",
+          "collaboratore-trice-in-fruchte-gemuse-genossenschaft-migros-aare-bern-3dsm3m"
         ],
         "en": [
           "mitarbeiter-in-fruchte-gemuse-genossenschaft-migros-aare-bern-3dsm3m"
@@ -3611,7 +3682,8 @@
       },
       "previousSlugs": [
         "mitarbeiter-in-fruchte-gemuse-genossenschaft-migros-aare-bern",
-        "mitarbeiter-in-fruchte-gemuse-genossenschaft-migros-aare-bern-3dsm3m"
+        "mitarbeiter-in-fruchte-gemuse-genossenschaft-migros-aare-bern-3dsm3m",
+        "collaboratore-trice-in-fruchte-gemuse-genossenschaft-migros-aare-bern-3dsm3m"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -3751,7 +3823,7 @@
     },
     {
       "id": "company-gkng8v",
-      "slug": "retail-sales-service-professional-m-w-d-galaxus-dietikon-gkng8v",
+      "slug": "vendita-al-dettaglio-e-servizio-professionale-m-f-d-galaxus-dietikon",
       "company": "Galaxus",
       "title": "Retail Sales & Service Professional (w/m/d)",
       "location": "Dietikon",
@@ -3825,7 +3897,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "retail-sales-service-professional-m-w-d-galaxus-dietikon-gkng8v",
+        "it": "vendita-al-dettaglio-e-servizio-professionale-m-f-d-galaxus-dietikon",
         "en": "retail-sales-service-professional-m-w-d-galaxus-dietikon-gkng8v",
         "de": "retail-sales-service-professional-m-w-d-galaxus-dietikon-gkng8v",
         "fr": "vente-au-detail-et-service-professionnel-m-w-d-galaxus-dietikon-gkng8v"
@@ -3834,7 +3906,8 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "retail-sales-service-professional-m-w-d-galaxus-dietikon"
+          "retail-sales-service-professional-m-w-d-galaxus-dietikon",
+          "retail-sales-service-professional-m-w-d-galaxus-dietikon-gkng8v"
         ],
         "fr": [
           "retail-sales-service-professional-m-w-d-galaxus-dietikon-gkng8v"
@@ -3868,7 +3941,7 @@
     },
     {
       "id": "company-vvylxl",
-      "slug": "fachleiter-in-backwaren-convenience-migros-laufen-genossenschaft-migros-basel-laufen-vvylxl",
+      "slug": "responsabile-di-reparto-prodotti-da-forno-convenience-migros-laufen-genossenschaft-migros-basel-laufen",
       "company": "Genossenschaft Migros Basel",
       "title": "Fachleiter*in Backwaren/Convenience Migros Laufen",
       "location": "Laufen",
@@ -3936,7 +4009,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fachleiter-in-backwaren-convenience-migros-laufen-genossenschaft-migros-basel-laufen-vvylxl",
+        "it": "responsabile-di-reparto-prodotti-da-forno-convenience-migros-laufen-genossenschaft-migros-basel-laufen",
         "en": "bakery-convenience-department-manager-migros-laufen-genossenschaft-migros-basel-laufen-vvylxl",
         "de": "fachleiter-in-backwaren-convenience-migros-laufen-genossenschaft-migros-basel-laufen-vvylxl",
         "fr": "responsable-specialise-e-boulangerie-produits-convenience-migros-laufen-genossenschaft-migros-basel-laufen-vvylxl"
@@ -3944,7 +4017,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fachleiter-in-backwaren-convenience-migros-laufen-genossenschaft-migros-basel-laufen"
+          "fachleiter-in-backwaren-convenience-migros-laufen-genossenschaft-migros-basel-laufen",
+          "fachleiter-in-backwaren-convenience-migros-laufen-genossenschaft-migros-basel-laufen-vvylxl"
         ],
         "en": [
           "fachleiter-in-backwaren-convenience-migros-laufen-genossenschaft-migros-basel-laufen-vvylxl"
@@ -4328,7 +4402,7 @@
     },
     {
       "id": "company-k3joo",
-      "slug": "fitness-instructor-m-w-d-activ-fitness-chur-0k3joo",
+      "slug": "istruttore-di-fitness-m-f-d-activ-fitness-chur",
       "company": "ACTIV FITNESS",
       "title": "Fitness Instructor (w/m/d)",
       "location": "Chur",
@@ -4400,7 +4474,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fitness-instructor-m-w-d-activ-fitness-chur-0k3joo",
+        "it": "istruttore-di-fitness-m-f-d-activ-fitness-chur",
         "en": "fitness-instructor-m-w-d-activ-fitness-chur-0k3joo",
         "de": "fitness-instructor-m-w-d-activ-fitness-chur-0k3joo",
         "fr": "instructeur-de-fitness-m-w-d-activ-fitness-chur-0k3joo"
@@ -4408,7 +4482,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fitness-instructor-m-w-d-activ-fitness-chur"
+          "fitness-instructor-m-w-d-activ-fitness-chur",
+          "fitness-instructor-m-w-d-activ-fitness-chur-0k3joo"
         ],
         "fr": [
           "fitness-instructor-m-w-d-activ-fitness-chur-0k3joo"
@@ -4442,7 +4517,7 @@
     },
     {
       "id": "company-d7vgmy",
-      "slug": "koch-kochin-migros-restaurant-mparc-dreispitz-migros-restaurant-basel-d7vgmy",
+      "slug": "chef-migros-ristorante-mparc-dreispitz-migros-restaurant-basel",
       "company": "Migros Restaurant",
       "title": "Koch/ Köchin Migros Restaurant MParc Dreispitz",
       "location": "Basel",
@@ -4510,7 +4585,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "koch-kochin-migros-restaurant-mparc-dreispitz-migros-restaurant-basel-d7vgmy",
+        "it": "chef-migros-ristorante-mparc-dreispitz-migros-restaurant-basel",
         "en": "chef-migros-restaurant-mparc-dreispitz-migros-restaurant-basel-d7vgmy",
         "de": "koch-kochin-migros-restaurant-mparc-dreispitz-migros-restaurant-basel-d7vgmy",
         "fr": "chef-migros-restaurant-mparc-dreispitz-migros-restaurant-basel-d7vgmy"
@@ -4519,7 +4594,8 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "koch-kochin-migros-restaurant-mparc-dreispitz-migros-restaurant-basel"
+          "koch-kochin-migros-restaurant-mparc-dreispitz-migros-restaurant-basel",
+          "koch-kochin-migros-restaurant-mparc-dreispitz-migros-restaurant-basel-d7vgmy"
         ],
         "en": [
           "koch-kochin-migros-restaurant-mparc-dreispitz-migros-restaurant-basel-d7vgmy"
@@ -4556,7 +4632,7 @@
     },
     {
       "id": "company-be0yyw",
-      "slug": "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-chur-be0yyw",
+      "slug": "addetto-a-specializzato-a-alla-vendita-di-carne-pesce-genossenschaft-migros-ostschweiz-chur",
       "company": "Genossenschaft Migros Ostschweiz",
       "title": "Fachverkäufer*in Fleisch/Fisch",
       "location": "Chur",
@@ -4622,7 +4698,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-chur-be0yyw",
+        "it": "addetto-a-specializzato-a-alla-vendita-di-carne-pesce-genossenschaft-migros-ostschweiz-chur",
         "en": "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-chur-be0yyw",
         "de": "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-chur-be0yyw",
         "fr": "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-chur-be0yyw"
@@ -4630,7 +4706,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-chur"
+          "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-chur",
+          "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-chur-be0yyw"
         ]
       },
       "previousSlugs": [
@@ -4660,7 +4737,7 @@
     },
     {
       "id": "company-l6yt9w",
-      "slug": "realisateur-trice-publicitaire-graphiste-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-l6yt9w",
+      "slug": "direttore-pubblicitario-graphic-designer-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier",
       "company": "Société coopérative Migros Neuchâtel-Fribourg",
       "title": "Réalisateur/trice publicitaire / graphiste",
       "location": "Marin-Epagnier",
@@ -4741,7 +4818,7 @@
         ]
       },
       "slugByLocale": {
-        "it": "realisateur-trice-publicitaire-graphiste-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-l6yt9w",
+        "it": "direttore-pubblicitario-graphic-designer-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier",
         "en": "advertising-director-graphic-designer-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-l6yt9w",
         "de": "werbeleiter-grafikdesigner-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-l6yt9w",
         "fr": "realisateur-trice-publicitaire-graphiste-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-l6yt9w"
@@ -4749,7 +4826,8 @@
       "sourceLang": "fr",
       "previousSlugsByLocale": {
         "it": [
-          "realisateur-trice-publicitaire-graphiste-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier"
+          "realisateur-trice-publicitaire-graphiste-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier",
+          "realisateur-trice-publicitaire-graphiste-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-l6yt9w"
         ],
         "en": [
           "realisateur-trice-publicitaire-graphiste-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-l6yt9w"
@@ -4916,7 +4994,7 @@
     },
     {
       "id": "company-qc49r3",
-      "slug": "technicien-ne-de-maintenance-pour-notre-equipe-de-nuit-volaille-groupe-micarna-courtepin-qc49r3",
+      "slug": "tecnico-di-manutenzione-per-il-nostro-turno-notturno-di-pollame-groupe-micarna-courtepin",
       "company": "groupe Micarna",
       "title": "Technicien*ne de maintenance pour notre équipe de nuit volaille",
       "location": "Courtepin",
@@ -4991,7 +5069,7 @@
         ]
       },
       "slugByLocale": {
-        "it": "technicien-ne-de-maintenance-pour-notre-equipe-de-nuit-volaille-groupe-micarna-courtepin-qc49r3",
+        "it": "tecnico-di-manutenzione-per-il-nostro-turno-notturno-di-pollame-groupe-micarna-courtepin",
         "en": "maintenance-technician-for-our-poultry-night-shift-groupe-micarna-courtepin-qc49r3",
         "de": "wartungstechniker-fur-unsere-geflugel-nachtschicht-groupe-micarna-courtepin-qc49r3",
         "fr": "technicien-ne-de-maintenance-pour-notre-equipe-de-nuit-volaille-groupe-micarna-courtepin-qc49r3"
@@ -4999,7 +5077,8 @@
       "sourceLang": "fr",
       "previousSlugsByLocale": {
         "it": [
-          "technicien-ne-de-maintenance-pour-notre-equipe-de-nuit-volaille-groupe-micarna-courtepin"
+          "technicien-ne-de-maintenance-pour-notre-equipe-de-nuit-volaille-groupe-micarna-courtepin",
+          "technicien-ne-de-maintenance-pour-notre-equipe-de-nuit-volaille-groupe-micarna-courtepin-qc49r3"
         ],
         "en": [
           "technicien-ne-de-maintenance-pour-notre-equipe-de-nuit-volaille-groupe-micarna-courtepin-qc49r3"
@@ -5102,14 +5181,20 @@
       },
       "slugByLocale": {
         "it": "spezialist-information-technology-risk-specializzazione-ai-alle-migros-bank-wallisellen-0wd4dy",
-        "en": "spezialist-information-technology-risk-fachrichtung-ai-alle-migros-bank-wallisellen-0wd4dy",
+        "en": "specialist-information-technology-risk-specialization-ai-all-migros-bank-wallisellen",
         "de": "spezialist-information-technology-risk-fachrichtung-ai-alle-migros-bank-wallisellen-0wd4dy",
-        "fr": "spezialist-information-technology-risk-fachrichtung-ai-alle-migros-bank-wallisellen-0wd4dy"
+        "fr": "specialiste-information-technologie-risque-specialisation-ai-tous-migros-bank-wallisellen"
       },
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
           "spezialist-information-technology-risk-fachrichtung-ai-alle-migros-bank-wallisellen"
+        ],
+        "en": [
+          "spezialist-information-technology-risk-fachrichtung-ai-alle-migros-bank-wallisellen-0wd4dy"
+        ],
+        "fr": [
+          "spezialist-information-technology-risk-fachrichtung-ai-alle-migros-bank-wallisellen-0wd4dy"
         ]
       },
       "previousSlugs": [
@@ -5139,7 +5224,7 @@
     },
     {
       "id": "company-tpudi",
-      "slug": "case-manager-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-0tpudi",
+      "slug": "gestione-dei-casi-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier",
       "company": "Société coopérative Migros Neuchâtel-Fribourg",
       "title": "Case Manager",
       "location": "Marin-Epagnier",
@@ -5232,7 +5317,7 @@
         ]
       },
       "slugByLocale": {
-        "it": "case-manager-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-0tpudi",
+        "it": "gestione-dei-casi-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier",
         "en": "case-manager-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-0tpudi",
         "de": "fallmanager-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-0tpudi",
         "fr": "case-manager-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-0tpudi"
@@ -5241,7 +5326,8 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "case-manager-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier"
+          "case-manager-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier",
+          "case-manager-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-0tpudi"
         ],
         "de": [
           "case-manager-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-0tpudi"
@@ -5773,7 +5859,7 @@
     },
     {
       "id": "company-jmg0oh",
-      "slug": "logistiker-in-tagesschicht-genossenschaft-migros-ostschweiz-gossau",
+      "slug": "addetto-a-alla-logistica-turno-diurno-genossenschaft-migros-ostschweiz-gossau",
       "company": "Genossenschaft Migros Ostschweiz",
       "title": "Logistiker*in Tagesschicht",
       "location": "Gossau",
@@ -5844,7 +5930,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "logistiker-in-tagesschicht-genossenschaft-migros-ostschweiz-gossau",
+        "it": "addetto-a-alla-logistica-turno-diurno-genossenschaft-migros-ostschweiz-gossau",
         "en": "logistics-specialist-day-shift-genossenschaft-migros-ostschweiz-gossau",
         "de": "logistiker-in-tagesschicht-genossenschaft-migros-ostschweiz-gossau-jmg0oh",
         "fr": "logisticien-ne-en-equipe-de-jour-genossenschaft-migros-ostschweiz-gossau"
@@ -5852,7 +5938,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "logistiker-in-tagesschicht-genossenschaft-migros-ostschweiz-gossau-jmg0oh"
+          "logistiker-in-tagesschicht-genossenschaft-migros-ostschweiz-gossau-jmg0oh",
+          "logistiker-in-tagesschicht-genossenschaft-migros-ostschweiz-gossau"
         ],
         "en": [
           "logistiker-in-tagesschicht-genossenschaft-migros-ostschweiz-gossau-jmg0oh"
@@ -5862,7 +5949,8 @@
         ]
       },
       "previousSlugs": [
-        "logistiker-in-tagesschicht-genossenschaft-migros-ostschweiz-gossau-jmg0oh"
+        "logistiker-in-tagesschicht-genossenschaft-migros-ostschweiz-gossau-jmg0oh",
+        "logistiker-in-tagesschicht-genossenschaft-migros-ostschweiz-gossau"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -6115,7 +6203,7 @@
     },
     {
       "id": "company-5rdd6u",
-      "slug": "sous-chef-cheffe-fachleiter-in-kuche-migros-restaurant-burgdorf-5rdd6u",
+      "slug": "sous-chef-responsabile-di-settore-della-cucina-migros-restaurant-burgdorf",
       "company": "Migros Restaurant",
       "title": "Sous Chef/Cheffe / Fachleiter*in Küche",
       "location": "Burgdorf",
@@ -6193,7 +6281,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "sous-chef-cheffe-fachleiter-in-kuche-migros-restaurant-burgdorf-5rdd6u",
+        "it": "sous-chef-responsabile-di-settore-della-cucina-migros-restaurant-burgdorf",
         "en": "sous-chef-kitchen-department-head-migros-restaurant-burgdorf-5rdd6u",
         "de": "sous-chef-cheffe-fachleiter-in-kuche-migros-restaurant-burgdorf-5rdd6u",
         "fr": "sous-chef-sous-cheffe-responsable-specialise-e-de-cuisine-migros-restaurant-burgdorf-5rdd6u"
@@ -6201,7 +6289,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "sous-chef-cheffe-fachleiter-in-kuche-migros-restaurant-burgdorf"
+          "sous-chef-cheffe-fachleiter-in-kuche-migros-restaurant-burgdorf",
+          "sous-chef-cheffe-fachleiter-in-kuche-migros-restaurant-burgdorf-5rdd6u"
         ],
         "en": [
           "sous-chef-cheffe-fachleiter-in-kuche-migros-restaurant-burgdorf-5rdd6u"
@@ -6238,7 +6327,7 @@
     },
     {
       "id": "company-3xckdb",
-      "slug": "raumpfleger-in-genossenschaft-migros-luzern-stans-3xckdb",
+      "slug": "addetto-a-alle-pulizie-genossenschaft-migros-luzern-stans",
       "company": "Genossenschaft Migros Luzern",
       "title": "Raumpfleger*in",
       "location": "Stans",
@@ -6313,7 +6402,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "raumpfleger-in-genossenschaft-migros-luzern-stans-3xckdb",
+        "it": "addetto-a-alle-pulizie-genossenschaft-migros-luzern-stans",
         "en": "cleaner-genossenschaft-migros-luzern-stans-3xckdb",
         "de": "raumpfleger-in-genossenschaft-migros-luzern-stans-3xckdb",
         "fr": "agent-e-d-entretien-genossenschaft-migros-luzern-stans-3xckdb"
@@ -6321,7 +6410,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "raumpfleger-in-genossenschaft-migros-luzern-stans"
+          "raumpfleger-in-genossenschaft-migros-luzern-stans",
+          "raumpfleger-in-genossenschaft-migros-luzern-stans-3xckdb"
         ],
         "en": [
           "raumpfleger-in-genossenschaft-migros-luzern-stans-3xckdb"
@@ -6358,7 +6448,7 @@
     },
     {
       "id": "company-dkoyab",
-      "slug": "student-in-genossenschaft-migros-wallis-glis-dkoyab",
+      "slug": "studente-studentessa-genossenschaft-migros-wallis-glis",
       "company": "Genossenschaft Migros Wallis",
       "title": "Student*in",
       "location": "Glis",
@@ -6429,7 +6519,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "student-in-genossenschaft-migros-wallis-glis-dkoyab",
+        "it": "studente-studentessa-genossenschaft-migros-wallis-glis",
         "en": "student-in-genossenschaft-migros-wallis-glis-dkoyab",
         "de": "student-in-genossenschaft-migros-wallis-glis-dkoyab",
         "fr": "etudiant-e-genossenschaft-migros-wallis-glis-dkoyab"
@@ -6437,7 +6527,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "student-in-genossenschaft-migros-wallis-glis"
+          "student-in-genossenschaft-migros-wallis-glis",
+          "student-in-genossenschaft-migros-wallis-glis-dkoyab"
         ],
         "fr": [
           "student-in-genossenschaft-migros-wallis-glis-dkoyab"
@@ -6589,7 +6680,7 @@
     },
     {
       "id": "company-rbp9x1",
-      "slug": "content-creator-manager-m-w-d-100-movemi-ag-oerlikon-rbp9x1",
+      "slug": "creatore-creatrice-di-contenuti-e-manager-m-f-d-100-movemi-ag-oerlikon",
       "company": "movemi AG",
       "title": "Content Creator & Manager (m,w,d), 100 %",
       "location": "Oerlikon",
@@ -6675,7 +6766,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "content-creator-manager-m-w-d-100-movemi-ag-oerlikon-rbp9x1",
+        "it": "creatore-creatrice-di-contenuti-e-manager-m-f-d-100-movemi-ag-oerlikon",
         "en": "content-creator-manager-m-w-d-100-movemi-ag-oerlikon-rbp9x1",
         "de": "content-creator-manager-m-w-d-100-movemi-ag-oerlikon-rbp9x1",
         "fr": "createur-de-contenu-et-gestionnaire-m-w-d-100-movemi-ag-oerlikon-rbp9x1"
@@ -6683,7 +6774,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "content-creator-manager-m-w-d-100-movemi-ag-oerlikon"
+          "content-creator-manager-m-w-d-100-movemi-ag-oerlikon",
+          "content-creator-manager-m-w-d-100-movemi-ag-oerlikon-rbp9x1"
         ],
         "fr": [
           "content-creator-manager-m-w-d-100-movemi-ag-oerlikon-rbp9x1"
@@ -6827,7 +6919,7 @@
     },
     {
       "id": "company-kbduty",
-      "slug": "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-winterthur-kbduty",
+      "slug": "addetto-a-specializzato-a-alla-vendita-di-carne-pesce-genossenschaft-migros-ostschweiz-winterthur",
       "company": "Genossenschaft Migros Ostschweiz",
       "title": "Fachverkäufer*in Fleisch/Fisch",
       "location": "Winterthur",
@@ -6892,7 +6984,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-winterthur-kbduty",
+        "it": "addetto-a-specializzato-a-alla-vendita-di-carne-pesce-genossenschaft-migros-ostschweiz-winterthur",
         "en": "meat-fish-sales-specialist-genossenschaft-migros-ostschweiz-winterthur-kbduty",
         "de": "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-winterthur-kbduty",
         "fr": "vendeur-euse-specialise-e-viande-poisson-genossenschaft-migros-ostschweiz-winterthur-kbduty"
@@ -6900,7 +6992,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-winterthur"
+          "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-winterthur",
+          "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-winterthur-kbduty"
         ],
         "en": [
           "fachverkaufer-in-fleisch-fisch-genossenschaft-migros-ostschweiz-winterthur-kbduty"
@@ -7009,13 +7102,16 @@
       "slugByLocale": {
         "it": "assistant-manager-fitness-club-m-w-d-activ-fitness-bern-45nucn",
         "en": "assistant-manager-fitness-club-m-w-d-activ-fitness-bern-45nucn",
-        "de": "assistant-manager-fitness-club-m-w-d-activ-fitness-bern-45nucn",
+        "de": "assistant-manager-fitness-club-m-w-d-activ-fitness-bern",
         "fr": "assistant-manager-fitness-club-m-w-d-activ-fitness-bern-45nucn"
       },
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
           "assistant-manager-fitness-club-m-w-d-activ-fitness-bern"
+        ],
+        "de": [
+          "assistant-manager-fitness-club-m-w-d-activ-fitness-bern-45nucn"
         ]
       },
       "previousSlugs": [
@@ -7161,7 +7257,7 @@
     },
     {
       "id": "company-gwgmrc",
-      "slug": "gestionnaire-de-vente-fuits-legumes-m-w-d-societe-cooperative-migros-vaud-lausanne",
+      "slug": "responsabile-vendite-frutta-verdura-m-f-d-societe-cooperative-migros-vaud-lausanne",
       "company": "Société coopérative Migros Vaud",
       "title": "Gestionnaire de vente Fuits & Légumes (H/F/D)",
       "location": "Lausanne",
@@ -7233,19 +7329,27 @@
         ]
       },
       "slugByLocale": {
-        "it": "gestionnaire-de-vente-fuits-legumes-m-w-d-societe-cooperative-migros-vaud-lausanne",
-        "en": "gestionnaire-de-vente-fuits-legumes-m-w-d-societe-cooperative-migros-vaud-lausanne-gwgmrc",
-        "de": "gestionnaire-de-vente-fuits-legumes-m-w-d-societe-cooperative-migros-vaud-lausanne-gwgmrc",
+        "it": "responsabile-vendite-frutta-verdura-m-f-d-societe-cooperative-migros-vaud-lausanne",
+        "en": "sales-manager-fuits-vegetables-m-f-d-societe-cooperative-migros-vaud-lausanne",
+        "de": "verkaufsleiter-fuits-gemuse-m-w-d-societe-cooperative-migros-vaud-lausanne",
         "fr": "gestionnaire-de-vente-fuits-legumes-m-w-d-societe-cooperative-migros-vaud-lausanne-gwgmrc"
       },
       "sourceLang": "fr",
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-de-vente-fuits-legumes-m-w-d-societe-cooperative-migros-vaud-lausanne-gwgmrc",
+          "gestionnaire-de-vente-fuits-legumes-m-w-d-societe-cooperative-migros-vaud-lausanne"
+        ],
+        "en": [
+          "gestionnaire-de-vente-fuits-legumes-m-w-d-societe-cooperative-migros-vaud-lausanne-gwgmrc"
+        ],
+        "de": [
           "gestionnaire-de-vente-fuits-legumes-m-w-d-societe-cooperative-migros-vaud-lausanne-gwgmrc"
         ]
       },
       "previousSlugs": [
-        "gestionnaire-de-vente-fuits-legumes-m-w-d-societe-cooperative-migros-vaud-lausanne-gwgmrc"
+        "gestionnaire-de-vente-fuits-legumes-m-w-d-societe-cooperative-migros-vaud-lausanne-gwgmrc",
+        "gestionnaire-de-vente-fuits-legumes-m-w-d-societe-cooperative-migros-vaud-lausanne"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -7271,7 +7375,7 @@
     },
     {
       "id": "company-73ji6e",
-      "slug": "technicien-field-service-la-federation-des-cooperatives-migros-ecublens-73ji6e",
+      "slug": "servizio-di-campo-tecnico-la-federation-des-cooperatives-migros-ecublens",
       "company": "La Fédération des coopératives Migros",
       "title": "Technicien Field Service",
       "location": "Ecublens",
@@ -7343,7 +7447,7 @@
         ]
       },
       "slugByLocale": {
-        "it": "technicien-field-service-la-federation-des-cooperatives-migros-ecublens-73ji6e",
+        "it": "servizio-di-campo-tecnico-la-federation-des-cooperatives-migros-ecublens",
         "en": "field-service-technician-la-federation-des-cooperatives-migros-ecublens-73ji6e",
         "de": "au-endiensttechniker-la-federation-des-cooperatives-migros-ecublens-73ji6e",
         "fr": "technicien-field-service-la-federation-des-cooperatives-migros-ecublens-73ji6e"
@@ -7351,7 +7455,8 @@
       "sourceLang": "fr",
       "previousSlugsByLocale": {
         "it": [
-          "technicien-field-service-la-federation-des-cooperatives-migros-ecublens"
+          "technicien-field-service-la-federation-des-cooperatives-migros-ecublens",
+          "technicien-field-service-la-federation-des-cooperatives-migros-ecublens-73ji6e"
         ],
         "en": [
           "technicien-field-service-la-federation-des-cooperatives-migros-ecublens-73ji6e"
@@ -7512,7 +7617,7 @@
     },
     {
       "id": "company-4qf8m1",
-      "slug": "maschinen-e-anlagenfuhrer-kaugummi-produktion-m-w-d-delica-ag-buchs-ag-4qf8m1",
+      "slug": "operatore-di-macchine-e-impianti-per-la-produzione-di-gomme-da-masticare-m-f-d-delica-ag-buchs-ag",
       "company": "Delica AG",
       "title": "Maschinen- und Anlagenführer Kaugummi-Produktion (w/m/d)",
       "location": "Buchs (AG)",
@@ -7587,19 +7692,27 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "maschinen-e-anlagenfuhrer-kaugummi-produktion-m-w-d-delica-ag-buchs-ag-4qf8m1",
-        "en": "maschinen-und-anlagenfuhrer-kaugummi-produktion-m-w-d-delica-ag-buchs-ag-4qf8m1",
+        "it": "operatore-di-macchine-e-impianti-per-la-produzione-di-gomme-da-masticare-m-f-d-delica-ag-buchs-ag",
+        "en": "machine-and-plant-operator-chewing-gum-production-m-f-d-delica-ag-buchs-ag",
         "de": "maschinen-und-anlagenfuhrer-kaugummi-produktion-m-w-d-delica-ag-buchs-ag-4qf8m1",
-        "fr": "maschinen-und-anlagenfuhrer-kaugummi-produktion-m-w-d-delica-ag-buchs-ag-4qf8m1"
+        "fr": "machine-et-operateur-d-usine-production-de-gomme-a-macher-h-f-d-delica-ag-buchs-ag"
       },
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "maschinen-und-anlagenfuhrer-kaugummi-produktion-m-w-d-delica-ag-buchs-ag"
+          "maschinen-und-anlagenfuhrer-kaugummi-produktion-m-w-d-delica-ag-buchs-ag",
+          "maschinen-e-anlagenfuhrer-kaugummi-produktion-m-w-d-delica-ag-buchs-ag-4qf8m1"
+        ],
+        "en": [
+          "maschinen-und-anlagenfuhrer-kaugummi-produktion-m-w-d-delica-ag-buchs-ag-4qf8m1"
+        ],
+        "fr": [
+          "maschinen-und-anlagenfuhrer-kaugummi-produktion-m-w-d-delica-ag-buchs-ag-4qf8m1"
         ]
       },
       "previousSlugs": [
-        "maschinen-und-anlagenfuhrer-kaugummi-produktion-m-w-d-delica-ag-buchs-ag"
+        "maschinen-und-anlagenfuhrer-kaugummi-produktion-m-w-d-delica-ag-buchs-ag",
+        "maschinen-e-anlagenfuhrer-kaugummi-produktion-m-w-d-delica-ag-buchs-ag-4qf8m1"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -7753,7 +7866,7 @@
     },
     {
       "id": "company-fckmn0",
-      "slug": "gestionnaire-de-vente-ultra-frais-m-w-d-societe-cooperative-migros-vaud-renens",
+      "slug": "responsabile-vendite-ultra-fresco-m-f-d-societe-cooperative-migros-vaud-renens",
       "company": "Société coopérative Migros Vaud",
       "title": "Gestionnaire de vente Ultra-Frais (H/F/D)",
       "location": "Renens",
@@ -7825,19 +7938,27 @@
         ]
       },
       "slugByLocale": {
-        "it": "gestionnaire-de-vente-ultra-frais-m-w-d-societe-cooperative-migros-vaud-renens",
-        "en": "gestionnaire-de-vente-ultra-frais-m-w-d-societe-cooperative-migros-vaud-renens-fckmn0",
-        "de": "gestionnaire-de-vente-ultra-frais-m-w-d-societe-cooperative-migros-vaud-renens-fckmn0",
+        "it": "responsabile-vendite-ultra-fresco-m-f-d-societe-cooperative-migros-vaud-renens",
+        "en": "ultra-cost-sales-manager-m-f-d-societe-cooperative-migros-vaud-renens",
+        "de": "ultra-cost-sales-manager-m-w-d-societe-cooperative-migros-vaud-renens",
         "fr": "gestionnaire-de-vente-ultra-frais-m-w-d-societe-cooperative-migros-vaud-renens-fckmn0"
       },
       "sourceLang": "fr",
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-de-vente-ultra-frais-m-w-d-societe-cooperative-migros-vaud-renens-fckmn0",
+          "gestionnaire-de-vente-ultra-frais-m-w-d-societe-cooperative-migros-vaud-renens"
+        ],
+        "en": [
+          "gestionnaire-de-vente-ultra-frais-m-w-d-societe-cooperative-migros-vaud-renens-fckmn0"
+        ],
+        "de": [
           "gestionnaire-de-vente-ultra-frais-m-w-d-societe-cooperative-migros-vaud-renens-fckmn0"
         ]
       },
       "previousSlugs": [
-        "gestionnaire-de-vente-ultra-frais-m-w-d-societe-cooperative-migros-vaud-renens-fckmn0"
+        "gestionnaire-de-vente-ultra-frais-m-w-d-societe-cooperative-migros-vaud-renens-fckmn0",
+        "gestionnaire-de-vente-ultra-frais-m-w-d-societe-cooperative-migros-vaud-renens"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -7863,7 +7984,7 @@
     },
     {
       "id": "company-burase",
-      "slug": "responsable-de-ligne-equipe-technique-migros-logistics-ecublens-burase",
+      "slug": "responsabile-linea-team-tecnico-migros-logistics-ecublens",
       "company": "Migros Logistics",
       "title": "Responsable de ligne/équipe technique",
       "location": "Ecublens",
@@ -7939,7 +8060,7 @@
         ]
       },
       "slugByLocale": {
-        "it": "responsable-de-ligne-equipe-technique-migros-logistics-ecublens-burase",
+        "it": "responsabile-linea-team-tecnico-migros-logistics-ecublens",
         "en": "line-manager-technical-team-migros-logistics-ecublens-burase",
         "de": "streckenleiter-technisches-team-migros-logistics-ecublens-burase",
         "fr": "responsable-de-ligne-equipe-technique-migros-logistics-ecublens-burase"
@@ -7947,7 +8068,8 @@
       "sourceLang": "fr",
       "previousSlugsByLocale": {
         "it": [
-          "responsable-de-ligne-equipe-technique-migros-logistics-ecublens"
+          "responsable-de-ligne-equipe-technique-migros-logistics-ecublens",
+          "responsable-de-ligne-equipe-technique-migros-logistics-ecublens-burase"
         ],
         "en": [
           "responsable-de-ligne-equipe-technique-migros-logistics-ecublens-burase"
@@ -7984,7 +8106,7 @@
     },
     {
       "id": "company-ilf3xv",
-      "slug": "collaboratore-trice-in-kasse-genossenschaft-migros-zurich-ilf3xv",
+      "slug": "addetto-a-alla-cassa-genossenschaft-migros-zurich-zurich",
       "company": "Genossenschaft Migros Zürich",
       "title": "Mitarbeiter*in Kasse",
       "location": "Zürich",
@@ -8054,7 +8176,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "collaboratore-trice-in-kasse-genossenschaft-migros-zurich-ilf3xv",
+        "it": "addetto-a-alla-cassa-genossenschaft-migros-zurich-zurich",
         "en": "cashier-genossenschaft-migros-zurich-zurich",
         "de": "mitarbeiter-in-kasse-genossenschaft-migros-zurich-ilf3xv",
         "fr": "employe-e-de-caisse-genossenschaft-migros-zurich-zurich"
@@ -8062,7 +8184,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-kasse-genossenschaft-migros-zurich"
+          "mitarbeiter-in-kasse-genossenschaft-migros-zurich",
+          "collaboratore-trice-in-kasse-genossenschaft-migros-zurich-ilf3xv"
         ],
         "en": [
           "mitarbeiter-in-kasse-genossenschaft-migros-zurich-ilf3xv"
@@ -8073,7 +8196,8 @@
       },
       "previousSlugs": [
         "mitarbeiter-in-kasse-genossenschaft-migros-zurich",
-        "mitarbeiter-in-kasse-genossenschaft-migros-zurich-ilf3xv"
+        "mitarbeiter-in-kasse-genossenschaft-migros-zurich-ilf3xv",
+        "collaboratore-trice-in-kasse-genossenschaft-migros-zurich-ilf3xv"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -8099,7 +8223,7 @@
     },
     {
       "id": "company-egou01",
-      "slug": "collaboratore-trice-in-kinderparadies-activ-fitness-burgdorf-egou01",
+      "slug": "addetto-a-al-paradiso-dei-bambini-activ-fitness-burgdorf",
       "company": "ACTIV FITNESS",
       "title": "Mitarbeiter*in Kinderparadies",
       "location": "Burgdorf",
@@ -8168,7 +8292,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "collaboratore-trice-in-kinderparadies-activ-fitness-burgdorf-egou01",
+        "it": "addetto-a-al-paradiso-dei-bambini-activ-fitness-burgdorf",
         "en": "children-s-paradise-staff-member-activ-fitness-burgdorf",
         "de": "mitarbeiter-in-kinderparadies-activ-fitness-burgdorf-egou01",
         "fr": "employe-e-du-paradis-des-enfants-activ-fitness-burgdorf"
@@ -8176,7 +8300,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-kinderparadies-activ-fitness-burgdorf"
+          "mitarbeiter-in-kinderparadies-activ-fitness-burgdorf",
+          "collaboratore-trice-in-kinderparadies-activ-fitness-burgdorf-egou01"
         ],
         "en": [
           "mitarbeiter-in-kinderparadies-activ-fitness-burgdorf-egou01"
@@ -8187,7 +8312,8 @@
       },
       "previousSlugs": [
         "mitarbeiter-in-kinderparadies-activ-fitness-burgdorf",
-        "mitarbeiter-in-kinderparadies-activ-fitness-burgdorf-egou01"
+        "mitarbeiter-in-kinderparadies-activ-fitness-burgdorf-egou01",
+        "collaboratore-trice-in-kinderparadies-activ-fitness-burgdorf-egou01"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -8338,7 +8464,7 @@
     },
     {
       "id": "company-vqvusn",
-      "slug": "collaboratore-trice-in-kinderparadies-fitnesspark-greifensee-vqvusn",
+      "slug": "addetto-a-al-paradiso-dei-bambini-fitnesspark-greifensee",
       "company": "Fitnesspark",
       "title": "Mitarbeiter*in Kinderparadies",
       "location": "Greifensee",
@@ -8408,7 +8534,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "collaboratore-trice-in-kinderparadies-fitnesspark-greifensee-vqvusn",
+        "it": "addetto-a-al-paradiso-dei-bambini-fitnesspark-greifensee",
         "en": "children-s-paradise-staff-member-fitnesspark-greifensee",
         "de": "mitarbeiter-in-kinderparadies-fitnesspark-greifensee-vqvusn",
         "fr": "employe-e-du-paradis-des-enfants-fitnesspark-greifensee"
@@ -8416,7 +8542,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-kinderparadies-fitnesspark-greifensee"
+          "mitarbeiter-in-kinderparadies-fitnesspark-greifensee",
+          "collaboratore-trice-in-kinderparadies-fitnesspark-greifensee-vqvusn"
         ],
         "en": [
           "mitarbeiter-in-kinderparadies-fitnesspark-greifensee-vqvusn"
@@ -8427,7 +8554,8 @@
       },
       "previousSlugs": [
         "mitarbeiter-in-kinderparadies-fitnesspark-greifensee",
-        "mitarbeiter-in-kinderparadies-fitnesspark-greifensee-vqvusn"
+        "mitarbeiter-in-kinderparadies-fitnesspark-greifensee-vqvusn",
+        "collaboratore-trice-in-kinderparadies-fitnesspark-greifensee-vqvusn"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -8453,7 +8581,7 @@
     },
     {
       "id": "company-zge0sl",
-      "slug": "bereichsleiter-in-vendita-e-stv-filialleitung-genossenschaft-migros-luzern-engelberg-zge0sl",
+      "slug": "responsabile-di-settore-vendite-e-vice-direzione-del-punto-vendita-genossenschaft-migros-luzern-engelberg",
       "company": "Genossenschaft Migros Luzern",
       "title": "Bereichsleiter*in Verkauf und Stv. Filialleitung",
       "location": "Engelberg",
@@ -8529,19 +8657,29 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "bereichsleiter-in-vendita-e-stv-filialleitung-genossenschaft-migros-luzern-engelberg-zge0sl",
-        "en": "bereichsleiter-in-sales-und-stv-filialleitung-genossenschaft-migros-luzern-engelberg-zge0sl",
+        "it": "responsabile-di-settore-vendite-e-vice-direzione-del-punto-vendita-genossenschaft-migros-luzern-engelberg",
+        "en": "sales-area-manager-and-deputy-store-manager-genossenschaft-migros-luzern-engelberg",
         "de": "bereichsleiter-in-verkauf-und-stv-filialleitung-genossenschaft-migros-luzern-engelberg-zge0sl",
-        "fr": "bereichsleiter-in-vente-und-stv-filialleitung-genossenschaft-migros-luzern-engelberg-zge0sl"
+        "fr": "responsable-du-secteur-vente-et-adjoint-e-a-la-direction-du-magasin-genossenschaft-migros-luzern-engelberg"
       },
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "bereichsleiter-in-verkauf-und-stv-filialleitung-genossenschaft-migros-luzern-engelberg"
+          "bereichsleiter-in-verkauf-und-stv-filialleitung-genossenschaft-migros-luzern-engelberg",
+          "bereichsleiter-in-vendita-e-stv-filialleitung-genossenschaft-migros-luzern-engelberg-zge0sl"
+        ],
+        "en": [
+          "bereichsleiter-in-sales-und-stv-filialleitung-genossenschaft-migros-luzern-engelberg-zge0sl"
+        ],
+        "fr": [
+          "bereichsleiter-in-vente-und-stv-filialleitung-genossenschaft-migros-luzern-engelberg-zge0sl"
         ]
       },
       "previousSlugs": [
-        "bereichsleiter-in-verkauf-und-stv-filialleitung-genossenschaft-migros-luzern-engelberg"
+        "bereichsleiter-in-verkauf-und-stv-filialleitung-genossenschaft-migros-luzern-engelberg",
+        "bereichsleiter-in-vendita-e-stv-filialleitung-genossenschaft-migros-luzern-engelberg-zge0sl",
+        "bereichsleiter-in-sales-und-stv-filialleitung-genossenschaft-migros-luzern-engelberg-zge0sl",
+        "bereichsleiter-in-vente-und-stv-filialleitung-genossenschaft-migros-luzern-engelberg-zge0sl"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -8681,7 +8819,7 @@
     },
     {
       "id": "company-camw71",
-      "slug": "collaboratore-trice-in-lagerbewirtschaftung-vendita-food-genossenschaft-migros-zurich-oberengstringen-camw71",
+      "slug": "addetto-a-alla-gestione-del-magazzino-e-alla-vendita-di-prodotti-alimentari-genossenschaft-migros-zurich-oberengstringen",
       "company": "Genossenschaft Migros Zürich",
       "title": "Mitarbeiter*in Lagerbewirtschaftung & Verkauf Food",
       "location": "Oberengstringen",
@@ -8758,19 +8896,29 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "collaboratore-trice-in-lagerbewirtschaftung-vendita-food-genossenschaft-migros-zurich-oberengstringen-camw71",
-        "en": "mitarbeiter-in-lagerbewirtschaftung-sales-food-genossenschaft-migros-zurich-oberengstringen-camw71",
+        "it": "addetto-a-alla-gestione-del-magazzino-e-alla-vendita-di-prodotti-alimentari-genossenschaft-migros-zurich-oberengstringen",
+        "en": "inventory-management-food-sales-associate-genossenschaft-migros-zurich-oberengstringen",
         "de": "mitarbeiter-in-lagerbewirtschaftung-verkauf-food-genossenschaft-migros-zurich-oberengstringen-camw71",
-        "fr": "mitarbeiter-in-lagerbewirtschaftung-vente-food-genossenschaft-migros-zurich-oberengstringen-camw71"
+        "fr": "collaborateur-trice-charge-e-de-la-gestion-des-stocks-et-de-la-vente-alimentaire-genossenschaft-migros-zurich"
       },
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-lagerbewirtschaftung-verkauf-food-genossenschaft-migros-zurich-oberengstringen"
+          "mitarbeiter-in-lagerbewirtschaftung-verkauf-food-genossenschaft-migros-zurich-oberengstringen",
+          "collaboratore-trice-in-lagerbewirtschaftung-vendita-food-genossenschaft-migros-zurich-oberengstringen-camw71"
+        ],
+        "en": [
+          "mitarbeiter-in-lagerbewirtschaftung-sales-food-genossenschaft-migros-zurich-oberengstringen-camw71"
+        ],
+        "fr": [
+          "mitarbeiter-in-lagerbewirtschaftung-vente-food-genossenschaft-migros-zurich-oberengstringen-camw71"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-lagerbewirtschaftung-verkauf-food-genossenschaft-migros-zurich-oberengstringen"
+        "mitarbeiter-in-lagerbewirtschaftung-verkauf-food-genossenschaft-migros-zurich-oberengstringen",
+        "collaboratore-trice-in-lagerbewirtschaftung-vendita-food-genossenschaft-migros-zurich-oberengstringen-camw71",
+        "mitarbeiter-in-lagerbewirtschaftung-sales-food-genossenschaft-migros-zurich-oberengstringen-camw71",
+        "mitarbeiter-in-lagerbewirtschaftung-vente-food-genossenschaft-migros-zurich-oberengstringen-camw71"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -9015,7 +9163,7 @@
     },
     {
       "id": "company-oey650",
-      "slug": "risorse-umane-projektleitung-m-w-d-migros-supermarkt-ag-zurich-oey650",
+      "slug": "responsabile-del-progetto-hr-m-f-d-migros-supermarkt-ag-zurich",
       "company": "Migros Supermarkt AG",
       "title": "HR-Projektleitung (w/m/d)",
       "location": "Zürich",
@@ -9092,19 +9240,28 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "risorse-umane-projektleitung-m-w-d-migros-supermarkt-ag-zurich-oey650",
-        "en": "hr-projektleitung-m-w-d-migros-supermarkt-ag-zurich-oey650",
+        "it": "responsabile-del-progetto-hr-m-f-d-migros-supermarkt-ag-zurich",
+        "en": "hr-project-management-m-f-d-migros-supermarkt-ag-zurich",
         "de": "hr-projektleitung-m-w-d-migros-supermarkt-ag-zurich-oey650",
-        "fr": "ressources-humaines-projektleitung-m-w-d-migros-supermarkt-ag-zurich-oey650"
+        "fr": "responsable-de-projet-rh-h-f-d-migros-supermarkt-ag-zurich"
       },
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "hr-projektleitung-m-w-d-migros-supermarkt-ag-zurich"
+          "hr-projektleitung-m-w-d-migros-supermarkt-ag-zurich",
+          "risorse-umane-projektleitung-m-w-d-migros-supermarkt-ag-zurich-oey650"
+        ],
+        "en": [
+          "hr-projektleitung-m-w-d-migros-supermarkt-ag-zurich-oey650"
+        ],
+        "fr": [
+          "ressources-humaines-projektleitung-m-w-d-migros-supermarkt-ag-zurich-oey650"
         ]
       },
       "previousSlugs": [
-        "hr-projektleitung-m-w-d-migros-supermarkt-ag-zurich"
+        "hr-projektleitung-m-w-d-migros-supermarkt-ag-zurich",
+        "risorse-umane-projektleitung-m-w-d-migros-supermarkt-ag-zurich-oey650",
+        "ressources-humaines-projektleitung-m-w-d-migros-supermarkt-ag-zurich-oey650"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -9471,7 +9628,7 @@
     },
     {
       "id": "company-2exby",
-      "slug": "bereichsleiter-in-bedienung-genossenschaft-migros-aare-burgdorf-02exby",
+      "slug": "responsabile-di-settore-vendita-assistita-genossenschaft-migros-aare-burgdorf",
       "company": "Genossenschaft Migros Aare",
       "title": "Bereichsleiter*in Bedienung",
       "location": "Burgdorf",
@@ -9547,7 +9704,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "bereichsleiter-in-bedienung-genossenschaft-migros-aare-burgdorf-02exby",
+        "it": "responsabile-di-settore-vendita-assistita-genossenschaft-migros-aare-burgdorf",
         "en": "service-department-manager-genossenschaft-migros-aare-burgdorf-02exby",
         "de": "bereichsleiter-in-bedienung-genossenschaft-migros-aare-burgdorf-02exby",
         "fr": "responsable-de-secteur-service-traditionnel-genossenschaft-migros-aare-burgdorf-02exby"
@@ -9555,7 +9712,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "bereichsleiter-in-bedienung-genossenschaft-migros-aare-burgdorf"
+          "bereichsleiter-in-bedienung-genossenschaft-migros-aare-burgdorf",
+          "bereichsleiter-in-bedienung-genossenschaft-migros-aare-burgdorf-02exby"
         ],
         "en": [
           "bereichsleiter-in-bedienung-genossenschaft-migros-aare-burgdorf-02exby"
@@ -9592,7 +9750,7 @@
     },
     {
       "id": "company-i0u15h",
-      "slug": "collaboratore-trice-in-fruchte-gemuse-genossenschaft-migros-aare-spreitenbach-i0u15h",
+      "slug": "addetto-a-frutta-e-verdura-genossenschaft-migros-aare-spreitenbach",
       "company": "Genossenschaft Migros Aare",
       "title": "Mitarbeiter*in Früchte & Gemüse",
       "location": "Spreitenbach",
@@ -9664,7 +9822,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "collaboratore-trice-in-fruchte-gemuse-genossenschaft-migros-aare-spreitenbach-i0u15h",
+        "it": "addetto-a-frutta-e-verdura-genossenschaft-migros-aare-spreitenbach",
         "en": "fruit-vegetables-employee-genossenschaft-migros-aare-spreitenbach",
         "de": "mitarbeiter-in-fruchte-gemuse-genossenschaft-migros-aare-spreitenbach-i0u15h",
         "fr": "employe-e-fruits-et-legumes-genossenschaft-migros-aare-spreitenbach"
@@ -9672,7 +9830,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-fruchte-gemuse-genossenschaft-migros-aare-spreitenbach"
+          "mitarbeiter-in-fruchte-gemuse-genossenschaft-migros-aare-spreitenbach",
+          "collaboratore-trice-in-fruchte-gemuse-genossenschaft-migros-aare-spreitenbach-i0u15h"
         ],
         "en": [
           "mitarbeiter-in-fruchte-gemuse-genossenschaft-migros-aare-spreitenbach-i0u15h"
@@ -9683,7 +9842,8 @@
       },
       "previousSlugs": [
         "mitarbeiter-in-fruchte-gemuse-genossenschaft-migros-aare-spreitenbach",
-        "mitarbeiter-in-fruchte-gemuse-genossenschaft-migros-aare-spreitenbach-i0u15h"
+        "mitarbeiter-in-fruchte-gemuse-genossenschaft-migros-aare-spreitenbach-i0u15h",
+        "collaboratore-trice-in-fruchte-gemuse-genossenschaft-migros-aare-spreitenbach-i0u15h"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -9709,7 +9869,7 @@
     },
     {
       "id": "company-eho9bx",
-      "slug": "gastro-allrounder-migros-restaurant-paradies-migros-restaurant-allschwil-eho9bx",
+      "slug": "gastro-allrounder-migros-ristorante-paradiso-migros-restaurant-allschwil",
       "company": "Migros Restaurant",
       "title": "Gastro Allrounder Migros Restaurant Paradies",
       "location": "Allschwil",
@@ -9777,7 +9937,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "gastro-allrounder-migros-restaurant-paradies-migros-restaurant-allschwil-eho9bx",
+        "it": "gastro-allrounder-migros-ristorante-paradiso-migros-restaurant-allschwil",
         "en": "gastro-allrounder-migros-restaurant-paradise-migros-restaurant-allschwil-eho9bx",
         "de": "gastro-allrounder-migros-restaurant-paradies-migros-restaurant-allschwil-eho9bx",
         "fr": "gastro-allrounder-migros-restaurant-paradise-migros-restaurant-allschwil-eho9bx"
@@ -9785,7 +9945,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "gastro-allrounder-migros-restaurant-paradies-migros-restaurant-allschwil"
+          "gastro-allrounder-migros-restaurant-paradies-migros-restaurant-allschwil",
+          "gastro-allrounder-migros-restaurant-paradies-migros-restaurant-allschwil-eho9bx"
         ],
         "en": [
           "gastro-allrounder-migros-restaurant-paradies-migros-restaurant-allschwil-eho9bx"
@@ -9822,7 +9983,7 @@
     },
     {
       "id": "company-s563qy",
-      "slug": "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee-s563qy",
+      "slug": "istruttore-di-fitness-m-f-d-fitnesspark-oberhofen-am-thunersee",
       "company": "Fitnesspark",
       "title": "Fitness Instructor (w/m/d)",
       "location": "Oberhofen am Thunersee",
@@ -9893,7 +10054,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee-s563qy",
+        "it": "istruttore-di-fitness-m-f-d-fitnesspark-oberhofen-am-thunersee",
         "en": "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee-s563qy",
         "de": "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee-s563qy",
         "fr": "instructeur-de-fitness-m-w-d-fitnesspark-oberhofen-am-thunersee-s563qy"
@@ -9901,7 +10062,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee"
+          "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee",
+          "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee-s563qy"
         ],
         "fr": [
           "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee-s563qy"
@@ -9935,7 +10097,7 @@
     },
     {
       "id": "company-x87cjl",
-      "slug": "projektleiter-in-verpackung-migros-industrie-ag-zurich-aa903b8660",
+      "slug": "responsabile-di-progetto-packaging-migros-industrie-ag-zurich",
       "company": "Migros Industrie AG",
       "title": "Projektleiter*in Verpackung",
       "location": "Zürich",
@@ -10016,21 +10178,29 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "projektleiter-in-verpackung-migros-industrie-ag-zurich-aa903b8660",
-        "en": "projektleiter-in-verpackung-migros-industrie-ag-zurich-x87cjl",
+        "it": "responsabile-di-progetto-packaging-migros-industrie-ag-zurich",
+        "en": "packaging-project-manager-migros-industrie-ag-zurich",
         "de": "projektleiter-in-verpackung-migros-industrie-ag-zurich-x87cjl",
-        "fr": "projektleiter-in-verpackung-migros-industrie-ag-zurich-x87cjl"
+        "fr": "responsable-de-projet-emballage-migros-industrie-ag-zurich"
       },
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-in-verpackung-migros-industrie-ag-zurich-x87cjl",
-          "projektleiter-in-verpackung-migros-industrie-ag-zurich"
+          "projektleiter-in-verpackung-migros-industrie-ag-zurich",
+          "projektleiter-in-verpackung-migros-industrie-ag-zurich-aa903b8660"
+        ],
+        "en": [
+          "projektleiter-in-verpackung-migros-industrie-ag-zurich-x87cjl"
+        ],
+        "fr": [
+          "projektleiter-in-verpackung-migros-industrie-ag-zurich-x87cjl"
         ]
       },
       "previousSlugs": [
         "projektleiter-in-verpackung-migros-industrie-ag-zurich-x87cjl",
-        "projektleiter-in-verpackung-migros-industrie-ag-zurich"
+        "projektleiter-in-verpackung-migros-industrie-ag-zurich",
+        "projektleiter-in-verpackung-migros-industrie-ag-zurich-aa903b8660"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -10169,7 +10339,7 @@
     },
     {
       "id": "company-txf9ce",
-      "slug": "projektleiter-in-verpackung-migros-industrie-ag-zurich-2e2da8862e",
+      "slug": "responsabile-di-progetto-packaging-migros-industrie-ag-zurich-37f1aa",
       "company": "Migros Industrie AG",
       "title": "Projektleiter*in Verpackung",
       "location": "Zürich",
@@ -10250,23 +10420,31 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "projektleiter-in-verpackung-migros-industrie-ag-zurich-2e2da8862e",
-        "en": "projektleiter-in-verpackung-migros-industrie-ag-zurich-txf9ce",
+        "it": "responsabile-di-progetto-packaging-migros-industrie-ag-zurich-37f1aa",
+        "en": "packaging-project-manager-migros-industrie-ag-zurich-37f1aa",
         "de": "projektleiter-in-verpackung-migros-industrie-ag-zurich-txf9ce",
-        "fr": "projektleiter-in-verpackung-migros-industrie-ag-zurich-txf9ce"
+        "fr": "responsable-de-projet-emballage-migros-industrie-ag-zurich-37f1aa"
       },
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-in-verpackung-migros-industrie-ag-zurich-2",
           "projektleiter-in-verpackung-migros-industrie-ag-zurich-txf9ce",
-          "projektleiter-in-verpackung-migros-industrie-ag-zurich"
+          "projektleiter-in-verpackung-migros-industrie-ag-zurich",
+          "projektleiter-in-verpackung-migros-industrie-ag-zurich-2e2da8862e"
+        ],
+        "en": [
+          "projektleiter-in-verpackung-migros-industrie-ag-zurich-txf9ce"
+        ],
+        "fr": [
+          "projektleiter-in-verpackung-migros-industrie-ag-zurich-txf9ce"
         ]
       },
       "previousSlugs": [
         "projektleiter-in-verpackung-migros-industrie-ag-zurich-2",
         "projektleiter-in-verpackung-migros-industrie-ag-zurich-txf9ce",
-        "projektleiter-in-verpackung-migros-industrie-ag-zurich"
+        "projektleiter-in-verpackung-migros-industrie-ag-zurich",
+        "projektleiter-in-verpackung-migros-industrie-ag-zurich-2e2da8862e"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -10292,7 +10470,7 @@
     },
     {
       "id": "company-hi4xe2",
-      "slug": "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee-hi4xe2",
+      "slug": "istruttore-di-fitness-m-f-d-fitnesspark-oberhofen-am-thunersee-f89d5a",
       "company": "Fitnesspark",
       "title": "Fitness Instructor (w/m/d)",
       "location": "Oberhofen am Thunersee",
@@ -10362,7 +10540,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee-hi4xe2",
+        "it": "istruttore-di-fitness-m-f-d-fitnesspark-oberhofen-am-thunersee-f89d5a",
         "en": "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee-hi4xe2",
         "de": "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee-hi4xe2",
         "fr": "instructeur-de-fitness-m-w-d-fitnesspark-oberhofen-am-thunersee-hi4xe2"
@@ -10370,7 +10548,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee-2"
+          "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee-2",
+          "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee-hi4xe2"
         ],
         "fr": [
           "fitness-instructor-m-w-d-fitnesspark-oberhofen-am-thunersee-hi4xe2"
@@ -10527,7 +10706,7 @@
     },
     {
       "id": "company-73tz39",
-      "slug": "collaborateur-polyvalent-societe-cooperative-migros-vaud-morges-73tz39",
+      "slug": "collaboratore-multiuso-societe-cooperative-migros-vaud-morges",
       "company": "Société coopérative Migros Vaud",
       "title": "Collaborateur polyvalent",
       "location": "Morges",
@@ -10593,7 +10772,7 @@
         ]
       },
       "slugByLocale": {
-        "it": "collaborateur-polyvalent-societe-cooperative-migros-vaud-morges-73tz39",
+        "it": "collaboratore-multiuso-societe-cooperative-migros-vaud-morges",
         "en": "multi-purpose-contributor-societe-cooperative-migros-vaud-morges-73tz39",
         "de": "mehrzweckbeitragszahler-societe-cooperative-migros-vaud-morges-73tz39",
         "fr": "collaborateur-polyvalent-societe-cooperative-migros-vaud-morges-73tz39"
@@ -10601,7 +10780,8 @@
       "sourceLang": "fr",
       "previousSlugsByLocale": {
         "it": [
-          "collaborateur-polyvalent-societe-cooperative-migros-vaud-morges"
+          "collaborateur-polyvalent-societe-cooperative-migros-vaud-morges",
+          "collaborateur-polyvalent-societe-cooperative-migros-vaud-morges-73tz39"
         ],
         "en": [
           "collaborateur-polyvalent-societe-cooperative-migros-vaud-morges-73tz39"
@@ -10757,7 +10937,7 @@
     },
     {
       "id": "company-qdtv73",
-      "slug": "capo-turno-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon-qdtv73",
+      "slug": "responsabile-di-turno-ricevimento-merci-refrigerate-genossenschaft-migros-luzern-dierikon",
       "company": "Genossenschaft Migros Luzern",
       "title": "Schichtleiter*in Wareneingang gekühlte Produkte",
       "location": "Dierikon",
@@ -10843,19 +11023,29 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "capo-turno-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon-qdtv73",
-        "en": "shift-leader-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon-qdtv73",
+        "it": "responsabile-di-turno-ricevimento-merci-refrigerate-genossenschaft-migros-luzern-dierikon",
+        "en": "shift-manager-chilled-products-receiving-genossenschaft-migros-luzern-dierikon",
         "de": "schichtleiter-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon-qdtv73",
-        "fr": "chef-d-equipe-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon-qdtv73"
+        "fr": "responsable-d-equipe-reception-des-produits-refrigeres-genossenschaft-migros-luzern-dierikon"
       },
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "schichtleiter-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon"
+          "schichtleiter-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon",
+          "capo-turno-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon-qdtv73"
+        ],
+        "en": [
+          "shift-leader-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon-qdtv73"
+        ],
+        "fr": [
+          "chef-d-equipe-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon-qdtv73"
         ]
       },
       "previousSlugs": [
-        "schichtleiter-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon"
+        "schichtleiter-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon",
+        "capo-turno-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon-qdtv73",
+        "shift-leader-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon-qdtv73",
+        "chef-d-equipe-in-wareneingang-gekuhlte-produkte-genossenschaft-migros-luzern-dierikon-qdtv73"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -11001,7 +11191,7 @@
     },
     {
       "id": "company-302ex6",
-      "slug": "collaboratore-trice-in-lagerbewirtschaftung-genossenschaft-migros-zurich-reichenburg-302ex6",
+      "slug": "addetto-a-alla-gestione-del-magazzino-genossenschaft-migros-zurich-reichenburg",
       "company": "Genossenschaft Migros Zürich",
       "title": "Mitarbeiter*in Lagerbewirtschaftung",
       "location": "Reichenburg",
@@ -11073,7 +11263,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "collaboratore-trice-in-lagerbewirtschaftung-genossenschaft-migros-zurich-reichenburg-302ex6",
+        "it": "addetto-a-alla-gestione-del-magazzino-genossenschaft-migros-zurich-reichenburg",
         "en": "inventory-management-associate-genossenschaft-migros-zurich-reichenburg",
         "de": "mitarbeiter-in-lagerbewirtschaftung-genossenschaft-migros-zurich-reichenburg-302ex6",
         "fr": "employe-e-en-gestion-des-stocks-genossenschaft-migros-zurich-reichenburg"
@@ -11081,7 +11271,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-lagerbewirtschaftung-genossenschaft-migros-zurich-reichenburg"
+          "mitarbeiter-in-lagerbewirtschaftung-genossenschaft-migros-zurich-reichenburg",
+          "collaboratore-trice-in-lagerbewirtschaftung-genossenschaft-migros-zurich-reichenburg-302ex6"
         ],
         "en": [
           "mitarbeiter-in-lagerbewirtschaftung-genossenschaft-migros-zurich-reichenburg-302ex6"
@@ -11092,7 +11283,8 @@
       },
       "previousSlugs": [
         "mitarbeiter-in-lagerbewirtschaftung-genossenschaft-migros-zurich-reichenburg",
-        "mitarbeiter-in-lagerbewirtschaftung-genossenschaft-migros-zurich-reichenburg-302ex6"
+        "mitarbeiter-in-lagerbewirtschaftung-genossenschaft-migros-zurich-reichenburg-302ex6",
+        "collaboratore-trice-in-lagerbewirtschaftung-genossenschaft-migros-zurich-reichenburg-302ex6"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -11242,7 +11434,7 @@
     },
     {
       "id": "company-quwqnt",
-      "slug": "koch-kochin-migros-restaurant-widnau-quwqnt",
+      "slug": "cucina-chef-migros-restaurant-widnau",
       "company": "Migros Restaurant",
       "title": "Koch/Köchin",
       "location": "Widnau",
@@ -11314,7 +11506,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "koch-kochin-migros-restaurant-widnau-quwqnt",
+        "it": "cucina-chef-migros-restaurant-widnau",
         "en": "cook-chef-migros-restaurant-widnau-quwqnt",
         "de": "koch-kochin-migros-restaurant-widnau-quwqnt",
         "fr": "cuisson-chef-migros-restaurant-widnau-quwqnt"
@@ -11322,7 +11514,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "koch-kochin-migros-restaurant-widnau"
+          "koch-kochin-migros-restaurant-widnau",
+          "koch-kochin-migros-restaurant-widnau-quwqnt"
         ],
         "en": [
           "koch-kochin-migros-restaurant-widnau-quwqnt"
@@ -11359,7 +11552,7 @@
     },
     {
       "id": "company-w79gde",
-      "slug": "restaurant-collaboratore-trice-in-allorunder-migros-restaurant-widnau-w79gde",
+      "slug": "addetto-a-polivalente-di-ristorante-migros-restaurant-widnau",
       "company": "Migros Restaurant",
       "title": "Restaurant Mitarbeiter*in Allorunder",
       "location": "Widnau",
@@ -11431,7 +11624,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "restaurant-collaboratore-trice-in-allorunder-migros-restaurant-widnau-w79gde",
+        "it": "addetto-a-polivalente-di-ristorante-migros-restaurant-widnau",
         "en": "restaurant-employee-all-rounder-migros-restaurant-widnau",
         "de": "restaurant-mitarbeiter-in-allorunder-migros-restaurant-widnau-w79gde",
         "fr": "employe-e-de-restaurant-polyvalent-e-migros-restaurant-widnau"
@@ -11439,7 +11632,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "restaurant-mitarbeiter-in-allorunder-migros-restaurant-widnau"
+          "restaurant-mitarbeiter-in-allorunder-migros-restaurant-widnau",
+          "restaurant-collaboratore-trice-in-allorunder-migros-restaurant-widnau-w79gde"
         ],
         "en": [
           "restaurant-mitarbeiter-in-allorunder-migros-restaurant-widnau-w79gde"
@@ -11450,7 +11644,8 @@
       },
       "previousSlugs": [
         "restaurant-mitarbeiter-in-allorunder-migros-restaurant-widnau",
-        "restaurant-mitarbeiter-in-allorunder-migros-restaurant-widnau-w79gde"
+        "restaurant-mitarbeiter-in-allorunder-migros-restaurant-widnau-w79gde",
+        "restaurant-collaboratore-trice-in-allorunder-migros-restaurant-widnau-w79gde"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -11476,7 +11671,7 @@
     },
     {
       "id": "company-vwmofc",
-      "slug": "lehrperson-spanisch-m-w-d-klubschule-zurich-oerlikon-klubschule-migros-oerlikon-vwmofc",
+      "slug": "insegnante-in-spagnolo-m-f-d-scuola-club-zurigo-oerlikon-klubschule-migros-oerlikon",
       "company": "Klubschule Migros",
       "title": "Lehrperson Spanisch (w/m/d) – Klubschule Zürich-Oerlikon",
       "location": "Oerlikon",
@@ -11549,7 +11744,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "lehrperson-spanisch-m-w-d-klubschule-zurich-oerlikon-klubschule-migros-oerlikon-vwmofc",
+        "it": "insegnante-in-spagnolo-m-f-d-scuola-club-zurigo-oerlikon-klubschule-migros-oerlikon",
         "en": "teacher-in-spanish-m-w-d-club-school-zurich-oerlikon-klubschule-migros-oerlikon-vwmofc",
         "de": "lehrperson-spanisch-m-w-d-klubschule-zurich-oerlikon-klubschule-migros-oerlikon-vwmofc",
         "fr": "professeur-en-espagnol-m-w-d-club-school-zurich-oerlikon-klubschule-migros-oerlikon-vwmofc"
@@ -11557,7 +11752,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "lehrperson-spanisch-m-w-d-klubschule-zurich-oerlikon-klubschule-migros-oerlikon"
+          "lehrperson-spanisch-m-w-d-klubschule-zurich-oerlikon-klubschule-migros-oerlikon",
+          "lehrperson-spanisch-m-w-d-klubschule-zurich-oerlikon-klubschule-migros-oerlikon-vwmofc"
         ],
         "en": [
           "lehrperson-spanisch-m-w-d-klubschule-zurich-oerlikon-klubschule-migros-oerlikon-vwmofc"
@@ -11594,7 +11790,7 @@
     },
     {
       "id": "company-bh1gy0",
-      "slug": "fachverkaufer-in-food-migros-wydehof-100-genossenschaft-migros-basel-breitenbach-bh1gy0",
+      "slug": "addetto-a-alle-vendite-del-reparto-alimentari-migros-wydehof-100-genossenschaft-migros-basel-breitenbach",
       "company": "Genossenschaft Migros Basel",
       "title": "Fachverkäufer*in Food Migros Wydehof 100%",
       "location": "Breitenbach",
@@ -11663,7 +11859,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fachverkaufer-in-food-migros-wydehof-100-genossenschaft-migros-basel-breitenbach-bh1gy0",
+        "it": "addetto-a-alle-vendite-del-reparto-alimentari-migros-wydehof-100-genossenschaft-migros-basel-breitenbach",
         "en": "food-sales-specialist-migros-wydehof-100-genossenschaft-migros-basel-breitenbach-bh1gy0",
         "de": "fachverkaufer-in-food-migros-wydehof-100-genossenschaft-migros-basel-breitenbach-bh1gy0",
         "fr": "vendeur-euse-specialise-e-food-migros-wydehof-100-genossenschaft-migros-basel-breitenbach-bh1gy0"
@@ -11671,7 +11867,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fachverkaufer-in-food-migros-wydehof-100-genossenschaft-migros-basel-breitenbach"
+          "fachverkaufer-in-food-migros-wydehof-100-genossenschaft-migros-basel-breitenbach",
+          "fachverkaufer-in-food-migros-wydehof-100-genossenschaft-migros-basel-breitenbach-bh1gy0"
         ],
         "en": [
           "fachverkaufer-in-food-migros-wydehof-100-genossenschaft-migros-basel-breitenbach-bh1gy0"
@@ -11708,7 +11905,7 @@
     },
     {
       "id": "company-xeujnc",
-      "slug": "verkaufer-in-blumen-e-kundendienst-genossenschaft-migros-zurich-xeujnc",
+      "slug": "addetto-a-alla-vendita-di-fiori-e-al-servizio-clienti-genossenschaft-migros-zurich-zurich",
       "company": "Genossenschaft Migros Zürich",
       "title": "Verkäufer*in Blumen und Kundendienst",
       "location": "Zürich",
@@ -11781,7 +11978,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "verkaufer-in-blumen-e-kundendienst-genossenschaft-migros-zurich-xeujnc",
+        "it": "addetto-a-alla-vendita-di-fiori-e-al-servizio-clienti-genossenschaft-migros-zurich-zurich",
         "en": "verkaufer-in-blumen-und-kundendienst-genossenschaft-migros-zurich-xeujnc",
         "de": "verkaufer-in-blumen-und-kundendienst-genossenschaft-migros-zurich-xeujnc",
         "fr": "verkaufer-in-blumen-und-kundendienst-genossenschaft-migros-zurich-xeujnc"
@@ -11789,11 +11986,13 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "verkaufer-in-blumen-und-kundendienst-genossenschaft-migros-zurich"
+          "verkaufer-in-blumen-und-kundendienst-genossenschaft-migros-zurich",
+          "verkaufer-in-blumen-e-kundendienst-genossenschaft-migros-zurich-xeujnc"
         ]
       },
       "previousSlugs": [
-        "verkaufer-in-blumen-und-kundendienst-genossenschaft-migros-zurich"
+        "verkaufer-in-blumen-und-kundendienst-genossenschaft-migros-zurich",
+        "verkaufer-in-blumen-e-kundendienst-genossenschaft-migros-zurich-xeujnc"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -11819,7 +12018,7 @@
     },
     {
       "id": "company-anzt42",
-      "slug": "collaboratore-trice-in-reinigung-aufsicht-fitnesspark-zurich-anzt42",
+      "slug": "addetto-a-alle-pulizie-e-alla-sorveglianza-fitnesspark-zurich-82a73f",
       "company": "Fitnesspark",
       "title": "Mitarbeiter*in Reinigung & Aufsicht",
       "location": "Zürich",
@@ -11892,7 +12091,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "collaboratore-trice-in-reinigung-aufsicht-fitnesspark-zurich-anzt42",
+        "it": "addetto-a-alle-pulizie-e-alla-sorveglianza-fitnesspark-zurich-82a73f",
         "en": "cleaning-supervision-employee-fitnesspark-zurich",
         "de": "mitarbeiter-in-reinigung-aufsicht-fitnesspark-zurich-anzt42",
         "fr": "employe-e-de-nettoyage-et-de-surveillance-fitnesspark-zurich"
@@ -11900,7 +12099,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-reinigung-aufsicht-fitnesspark-zurich"
+          "mitarbeiter-in-reinigung-aufsicht-fitnesspark-zurich",
+          "collaboratore-trice-in-reinigung-aufsicht-fitnesspark-zurich-anzt42"
         ],
         "en": [
           "mitarbeiter-in-reinigung-aufsicht-fitnesspark-zurich-anzt42"
@@ -11911,7 +12111,8 @@
       },
       "previousSlugs": [
         "mitarbeiter-in-reinigung-aufsicht-fitnesspark-zurich",
-        "mitarbeiter-in-reinigung-aufsicht-fitnesspark-zurich-anzt42"
+        "mitarbeiter-in-reinigung-aufsicht-fitnesspark-zurich-anzt42",
+        "collaboratore-trice-in-reinigung-aufsicht-fitnesspark-zurich-anzt42"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -11937,7 +12138,7 @@
     },
     {
       "id": "company-dib91p",
-      "slug": "collaboratore-trice-in-kasse-genossenschaft-migros-zurich-reichenburg-dib91p",
+      "slug": "addetto-a-alla-cassa-genossenschaft-migros-zurich-reichenburg",
       "company": "Genossenschaft Migros Zürich",
       "title": "Mitarbeiter*in Kasse",
       "location": "Reichenburg",
@@ -12007,7 +12208,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "collaboratore-trice-in-kasse-genossenschaft-migros-zurich-reichenburg-dib91p",
+        "it": "addetto-a-alla-cassa-genossenschaft-migros-zurich-reichenburg",
         "en": "cashier-genossenschaft-migros-zurich-reichenburg",
         "de": "mitarbeiter-in-kasse-genossenschaft-migros-zurich-reichenburg-dib91p",
         "fr": "employe-e-de-caisse-genossenschaft-migros-zurich-reichenburg"
@@ -12015,7 +12216,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-kasse-genossenschaft-migros-zurich-reichenburg"
+          "mitarbeiter-in-kasse-genossenschaft-migros-zurich-reichenburg",
+          "collaboratore-trice-in-kasse-genossenschaft-migros-zurich-reichenburg-dib91p"
         ],
         "en": [
           "mitarbeiter-in-kasse-genossenschaft-migros-zurich-reichenburg-dib91p"
@@ -12026,7 +12228,8 @@
       },
       "previousSlugs": [
         "mitarbeiter-in-kasse-genossenschaft-migros-zurich-reichenburg",
-        "mitarbeiter-in-kasse-genossenschaft-migros-zurich-reichenburg-dib91p"
+        "mitarbeiter-in-kasse-genossenschaft-migros-zurich-reichenburg-dib91p",
+        "collaboratore-trice-in-kasse-genossenschaft-migros-zurich-reichenburg-dib91p"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -12399,7 +12602,7 @@
     },
     {
       "id": "company-8a30c",
-      "slug": "panettiere-pasticciere-panetteria-interna-dielsdorf-fresh-food-beverage-group-dielsdorf",
+      "slug": "panetteria-pasticceria-propria-dielsdorf-fresh-food-beverage-group-dielsdorf",
       "company": "Fresh Food & Beverage Group",
       "title": "Bäcker-Konditor Hausbäckerei Dielsdorf",
       "location": "Dielsdorf",
@@ -12451,10 +12654,10 @@
         "fr": "Êtes-vous un lève-tôt passionné de pâtisserie ? Aimez-vous créer quelque chose de vos mains qui rend les gens heureux ? Alors venez dans notre boulangerie et faites partie d'une équipe qui travaille chaque jour avec dévouement et créativité !\n\nLieu de travail : Fresh Food & Beverage Group, Hausbäckerei Dielsdorf, Ruchwiesenstrasse 2, 8157 Dielsdorf\n\nInstructions importantes\nNous acceptons chaque candidature, mais nous ne pouvons considérer que les candidatures en ligne. Pour des raisons de protection des données, les candidatures envoyées par courrier seront éliminées et ne seront pas renvoyées.\n\nManoir\n- Vous êtes coresponsable de la production de nos divers produits de boulangerie\n- Surveiller la production et effectuer les travaux de pâte, de table et de four\n- Vous mettez en œuvre les exigences de qualité et d'hygiène et êtes l'ambassadeur des produits auprès de nos clients\n\nAccessoires\n- Les diplômés en apprentissage sont également les bienvenus : boulangers\n- Apprentissage professionnel terminé (EFZ): boulanger\n- Volonté de travailler selon des horaires flexibles et de travailler le samedi\n- Plaisir du travail ainsi qu'une méthode de travail fiable et résilience même dans des situations trépidantes\n- Allemand (courant)\n\nCosa offriamo\n- Offres pour les collaborateurs : points collaborateurs Cumulus, abonnements mobiles à prix réduits, taux d'intérêt plus élevés Banque Migros, cotisations club école/fitness, etc.\n- Prévoyance professionnelle: couverture complète par la caisse de pension Migros – avec des prestations de premier ordre et attractives.\n- Vacances : 5 semaines de vacances pour tous, 6 semaines de vacances à partir de 50. Année d'âge, 7 semaines de vacances à partir de 60. Année d'âge, jours de vacances supplémentaires possibles.\n- Formation et perfectionnement : Nous formons activement nos collaborateurs dans le cadre de programmes internes et, si nécessaire, soutenons la formation continue externe en leur accordant du temps et des avantages financiers.\n\nContact\nCandidature et contact\nCarmen Peluso\nRecruteur RH\n\nProcessus de recrutement\n\n- Présélection des candidatures (Groupe FFB) : Nous vérifions en permanence les candidatures que nous recevons, réalisons une présélection et la transmettons au responsable pour consultation. La décision de poursuivre ou de quitter le processus de recrutement est communiquée par téléphone ou par courrier électronique.\n- Conversation personnelle par vidéo ou par téléphone (Groupe FFB) : En cas de nombre important de candidats, nous réalisons éventuellement une conversation personnelle par téléphone ou par vidéo. Cela nous donne la possibilité de mieux connaître davantage de candidats dans un court laps de temps afin d'inviter des personnes appropriées pour le prochain tour.\n- Travail d'essai : Une journée ou demi-journée d'essai vous permet de mieux connaître le futur environnement de travail et les membres de l'équipe. Et à l’inverse, cela nous donne l’occasion d’évaluer dans quelle mesure quelqu’un s’intègre dans l’équipe. Durée jusqu'à la rétroaction : jusqu'à trois semaines\n- Offre & émission du contrat (Groupe FFB) : Après notre offre d'emploi verbale, les points les plus importants du contrat sont à nouveau vérifiés. Une fois convenu, le contrat sera rédigé et envoyé par courrier.\n\nTaux d'occupation : 60-100%"
       },
       "slugByLocale": {
-        "it": "panettiere-pasticciere-panetteria-interna-dielsdorf-fresh-food-beverage-group-dielsdorf",
+        "it": "panetteria-pasticceria-propria-dielsdorf-fresh-food-beverage-group-dielsdorf",
         "en": "baker-confectioner-dielsdorf-in-house-bakery-fresh-food-beverage-group-dielsdorf",
         "de": "backer-konditor-hausbackerei-dielsdorf-fresh-food-beverage-group-dielsdorf-08a30c",
-        "fr": "boulanger-patissier-boulangerie-maison-de-dielsdorf-fresh-food-beverage-group-dielsdorf"
+        "fr": "boulanger-confiseur-boulangerie-patisserie-dielsdorf-fresh-food-beverage-group-dielsdorf"
       },
       "requirementsByLocale": {
         "it": [],
@@ -12472,18 +12675,22 @@
       "previousSlugsByLocale": {
         "it": [
           "backer-konditor-hausbackerei-dielsdorf-fresh-food-beverage-group-dielsdorf",
-          "backer-konditor-hausbackerei-dielsdorf-fresh-food-beverage-group-dielsdorf-08a30c"
+          "backer-konditor-hausbackerei-dielsdorf-fresh-food-beverage-group-dielsdorf-08a30c",
+          "panettiere-pasticciere-panetteria-interna-dielsdorf-fresh-food-beverage-group-dielsdorf"
         ],
         "en": [
           "backer-konditor-hausbackerei-dielsdorf-fresh-food-beverage-group-dielsdorf-08a30c"
         ],
         "fr": [
-          "backer-konditor-hausbackerei-dielsdorf-fresh-food-beverage-group-dielsdorf-08a30c"
+          "backer-konditor-hausbackerei-dielsdorf-fresh-food-beverage-group-dielsdorf-08a30c",
+          "boulanger-patissier-boulangerie-maison-de-dielsdorf-fresh-food-beverage-group-dielsdorf"
         ]
       },
       "previousSlugs": [
         "backer-konditor-hausbackerei-dielsdorf-fresh-food-beverage-group-dielsdorf",
-        "backer-konditor-hausbackerei-dielsdorf-fresh-food-beverage-group-dielsdorf-08a30c"
+        "backer-konditor-hausbackerei-dielsdorf-fresh-food-beverage-group-dielsdorf-08a30c",
+        "panettiere-pasticciere-panetteria-interna-dielsdorf-fresh-food-beverage-group-dielsdorf",
+        "boulanger-patissier-boulangerie-maison-de-dielsdorf-fresh-food-beverage-group-dielsdorf"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -13917,7 +14124,7 @@
         "it": "sap-consulente-mdg-m-w-d-migros-industrie-ag-zurich-7lei64",
         "en": "sap-consultant-mdg-m-w-d-migros-industrie-ag-zurich-7lei64",
         "de": "sap-consultant-mdg-m-w-d-migros-industrie-ag-zurich",
-        "fr": "sap-consultant-mdg-m-w-d-migros-industrie-ag-zurich-7lei64"
+        "fr": "sap-consultant-omd-h-f-d-migros-industrie-ag-zurich"
       },
       "requirementsByLocale": {
         "it": [],
@@ -13941,6 +14148,9 @@
         ],
         "de": [
           "sap-berater-mdg-m-w-d-migros-industrie-ag-zurich-7lei64"
+        ],
+        "fr": [
+          "sap-consultant-mdg-m-w-d-migros-industrie-ag-zurich-7lei64"
         ]
       },
       "previousSlugs": [
@@ -15624,7 +15834,7 @@
     },
     {
       "id": "company-wjxqwc",
-      "slug": "lean-manager-groupe-micarna-courtepin-wjxqwc",
+      "slug": "gestore-snello-groupe-micarna-courtepin",
       "company": "groupe Micarna",
       "title": "Lean Manager",
       "location": "Courtepin",
@@ -15675,7 +15885,7 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "lean-manager-groupe-micarna-courtepin-wjxqwc",
+        "it": "gestore-snello-groupe-micarna-courtepin",
         "en": "lean-manager-groupe-micarna-courtepin-wjxqwc",
         "de": "lean-manager-groupe-micarna-courtepin-wjxqwc",
         "fr": "lean-manager-groupe-micarna-courtepin-wjxqwc"
@@ -15698,7 +15908,8 @@
       "sourceLang": "fr",
       "previousSlugsByLocale": {
         "it": [
-          "lean-manager-groupe-micarna-courtepin"
+          "lean-manager-groupe-micarna-courtepin",
+          "lean-manager-groupe-micarna-courtepin-wjxqwc"
         ]
       },
       "previousSlugs": [
@@ -15728,7 +15939,7 @@
     },
     {
       "id": "company-xynol8",
-      "slug": "istruttore-di-fitness-m-f-d-activ-fitness-zurich-d81df9f902",
+      "slug": "istruttore-di-fitness-m-f-d-activ-fitness-dubendorf",
       "company": "ACTIV FITNESS",
       "title": "Fitness Instructor (w/m/d)",
       "location": "Dübendorf",
@@ -15786,7 +15997,7 @@
         "fr": "Êtes-vous sociable et souhaitez partager votre enthousiasme pour la santé et la condition physique? Vous aimez travailler en équipe et comprendre comment répondre aux besoins des clients et motiver les clients à atteindre leurs objectifs? Alors tu as raison avec nous !\n\nLuogo di lavoro: ACTIV FITNESS, Activ Fitness Altstetten, Holstrasse 600, 8048 Zurich\n\n## Informations importantes\nNous accueillons chaque demande, mais nous ne pouvons considérer que les demandes en ligne. Les demandes par la poste sont éliminées pour des raisons de protection des données et ne sont pas retournées.\n\n## Mansioni\n- Vous accompagnez et accompagnez nos clients tout au long du processus de formation\n- Vous créez des plans de formation et surveillez les formations et leurs réalisations\n- Assurer la propreté et l'hygiène dans le studio\n- Vous organisez des formations d'introduction et vendez des abonnements\n- Vous assumez diverses tâches administratives, créez des contrats et acquérez activement de futurs clients\n\n## Exigences\n- Désiré: Expérience comme instructeur de fitness\n- Achevé la formation de base ou de perfectionnement: Formation en tant qu'instructeur de fitness avec certificat BLS/AED valide\n- Vous avez un style de vente ainsi qu'un haut niveau de service et de conseil expertise\n- Vous êtes une personnalité motivée et responsable qui inspire nos clients\n- Vous êtes flexible et aimez travailler le soir ainsi que les week-ends et jours fériés\n- Vous aimez travailler en équipe\n- Vous avez un permis de travail valide\n- Allemand (bonne connaissance)\n\n## Cosa de friamo\n- Emplacement central: Nos studios sont situés dans un emplacement central bien développé\n- Abonnement mobile: Abonnement national à partir de CHF 10.– / mois (Swisscom /digitec connect)\n- Migros Bank : compte privé et d'investissement sans frais avec intérêts préférentiels\n- Offres des employés: Divers rabais dans le domaine des vacances et de l'assurance (Hertz jusqu'à 10%, Generali 25%, Axa assurance jusqu'à 15%, etc.)\n- Du-culture: Nous défendons une coexistence respectueuse au niveau des yeux\n\n## Contatto\n Demande et contact * *\nBéatrice Hardegger-Zobrist\n\nProcessus de recrutement * *\n\n- Pré-sélection des demandes : Nous vérifions les demandes reçues de façon continue, créons une présélection et les publions au gestionnaire pour consultation. La décision d'avancer ou de se retirer du processus de recrutement sera communiquée par téléphone ou par courriel. Durée de la rétroaction : Jusqu'à trois semaines\n- Débat d'experts: Lors d'une discussion spécialisée, le gestionnaire et/ou un autre spécialiste et, si nécessaire, l'équipe demandent des connaissances spécifiques pour l'exécution du travail. Si possible, il est temps de mieux connaître le lieu de travail et l'équipe dans une conversation libre. Durée de la rétroaction : Jusqu'à trois semaines\n- Travail d'essai : Une journée d'essai ou une demi-journée permet de mieux connaître l'environnement de travail futur et les membres de l'équipe. Et inversement, cela nous donne une chance d'évaluer comment quelqu'un s'intègre bien dans l'équipe. Durée de la rétroaction : Jusqu'à trois semaines\n- Offer & Contract Exhibition: Après notre offre orale, les points de contrat les plus importants sont vérifiés à nouveau. Après accord, le contrat est commandé et envoyé par la poste. Durée de la rétroaction : Jusqu'à trois semaines\n\nNote pour les fournisseurs de services au personnel* *\nPour cette position, nous ne considérons que les demandes directes.\n\nGrade di occupation: 40 %"
       },
       "slugByLocale": {
-        "it": "istruttore-di-fitness-m-f-d-activ-fitness-zurich-d81df9f902",
+        "it": "istruttore-di-fitness-m-f-d-activ-fitness-dubendorf",
         "en": "fitness-instructor-m-w-d-activ-fitness-zurich-xynol8",
         "de": "fitness-instructor-m-w-d-activ-fitness-zurich-xynol8",
         "fr": "instructeur-de-fitness-h-f-d-activ-fitness-zurich"
@@ -15809,8 +16020,6 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "instructeur-de-fitness-activ-fitness-zurich",
-          "instructeur-de-fitness-f-m-d-activ-fitness-zurich-0038b2",
           "istruttore-di-fitness-f-m-d-activ-fitness-zurich-0038b2",
           "fitness-instructor-m-w-d-activ-fitness-zurich-hm96zi",
           "fitness-instructor-w-m-d-activ-fitness-zurich-hm96zi",
@@ -15829,7 +16038,8 @@
           "fitness-instructor-m-w-d-activ-fitness-zurich-ue23ou",
           "fitness-instructor-m-w-d-activ-fitness-zurich-6yyz7w",
           "fitnesstrainer-m-w-d-activ-fitness-zurich-6yyz7w",
-          "instructeur-de-fitness-f-m-d-activ-fitness-zurich"
+          "instructeur-de-fitness-f-m-d-activ-fitness-zurich",
+          "istruttore-di-fitness-m-f-d-activ-fitness-zurich-d81df9f902"
         ],
         "en": [
           "fitness-instructor-m-w-d-activ-fitness-zurich-ue23ou",
@@ -15870,7 +16080,8 @@
         "fitness-instructor-m-w-d-activ-fitness-dubendorf",
         "istruttore-di-fitness-m-f-d-activ-fitness-zurich",
         "istruttore-di-fitness-m-f-d-activ-fitness-zurich-884ecb0f2a",
-        "fitness-instructor-m-w-d-activ-fitness-zurich-ue23ou"
+        "fitness-instructor-m-w-d-activ-fitness-zurich-ue23ou",
+        "istruttore-di-fitness-m-f-d-activ-fitness-zurich-d81df9f902"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -20280,7 +20491,7 @@
     },
     {
       "id": "company-c8pbw0",
-      "slug": "florist-in-collaboratore-trice-in-kundendienst-genossenschaft-migros-aare-oftringen-c8pbw0",
+      "slug": "fiorista-addetto-a-al-servizio-clienti-genossenschaft-migros-aare-oftringen",
       "company": "Genossenschaft Migros Aare",
       "title": "Florist*in / Mitarbeiter*in Kundendienst",
       "location": "Oftringen",
@@ -20358,7 +20569,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "florist-in-collaboratore-trice-in-kundendienst-genossenschaft-migros-aare-oftringen-c8pbw0",
+        "it": "fiorista-addetto-a-al-servizio-clienti-genossenschaft-migros-aare-oftringen",
         "en": "florist-customer-service-employee-genossenschaft-migros-aare-oftringen",
         "de": "florist-in-mitarbeiter-in-kundendienst-genossenschaft-migros-aare-oftringen-c8pbw0",
         "fr": "fleuriste-employe-e-au-service-clientele-genossenschaft-migros-aare-oftringen"
@@ -20366,7 +20577,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "florist-in-mitarbeiter-in-kundendienst-genossenschaft-migros-aare-oftringen"
+          "florist-in-mitarbeiter-in-kundendienst-genossenschaft-migros-aare-oftringen",
+          "florist-in-collaboratore-trice-in-kundendienst-genossenschaft-migros-aare-oftringen-c8pbw0"
         ],
         "en": [
           "florist-in-mitarbeiter-in-kundendienst-genossenschaft-migros-aare-oftringen-c8pbw0"
@@ -20377,7 +20589,8 @@
       },
       "previousSlugs": [
         "florist-in-mitarbeiter-in-kundendienst-genossenschaft-migros-aare-oftringen",
-        "florist-in-mitarbeiter-in-kundendienst-genossenschaft-migros-aare-oftringen-c8pbw0"
+        "florist-in-mitarbeiter-in-kundendienst-genossenschaft-migros-aare-oftringen-c8pbw0",
+        "florist-in-collaboratore-trice-in-kundendienst-genossenschaft-migros-aare-oftringen-c8pbw0"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -22202,7 +22415,7 @@
     },
     {
       "id": "company-7gdfxb",
-      "slug": "koch-kochin-migros-restaurant-thun-7gdfxb",
+      "slug": "cucinare-migros-restaurant-thun-1caf5b",
       "company": "Migros Restaurant",
       "title": "Koch*Köchin",
       "location": "Thun",
@@ -22274,7 +22487,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "koch-kochin-migros-restaurant-thun-7gdfxb",
+        "it": "cucinare-migros-restaurant-thun-1caf5b",
         "en": "koch-kochin-migros-restaurant-thun-7gdfxb",
         "de": "koch-kochin-migros-restaurant-thun-7gdfxb",
         "fr": "koch-kochin-migros-restaurant-thun-7gdfxb"
@@ -22282,7 +22495,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "koch-kochin-migros-restaurant-thun-3"
+          "koch-kochin-migros-restaurant-thun-3",
+          "koch-kochin-migros-restaurant-thun-7gdfxb"
         ]
       },
       "previousSlugs": [
@@ -35966,7 +36180,7 @@
     },
     {
       "id": "company-mk3ze",
-      "slug": "fitness-instructor-m-w-d-activ-fitness-st-gallen-0mk3ze",
+      "slug": "istruttore-di-fitness-m-f-d-activ-fitness-st-gallen",
       "company": "ACTIV FITNESS",
       "title": "Fitness Instructor (w/m/d)",
       "location": "St. Gallen",
@@ -36039,7 +36253,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fitness-instructor-m-w-d-activ-fitness-st-gallen-0mk3ze",
+        "it": "istruttore-di-fitness-m-f-d-activ-fitness-st-gallen",
         "en": "fitness-instructor-m-w-d-activ-fitness-st-gallen-0mk3ze",
         "de": "fitness-instructor-m-w-d-activ-fitness-st-gallen-0mk3ze",
         "fr": "fitness-instructor-m-w-d-activ-fitness-st-gallen-0mk3ze"
@@ -36047,7 +36261,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fitness-instructor-m-w-d-activ-fitness-st-gallen-2"
+          "fitness-instructor-m-w-d-activ-fitness-st-gallen-2",
+          "fitness-instructor-m-w-d-activ-fitness-st-gallen-0mk3ze"
         ]
       },
       "previousSlugs": [
@@ -49300,7 +49515,7 @@
     },
     {
       "id": "company-iy0xwf",
-      "slug": "fachleiter-in-blumen-kundendienst-genossenschaft-migros-luzern-kriens-iy0xwf",
+      "slug": "responsabile-reparto-fiori-servizio-clienti-genossenschaft-migros-luzern-kriens",
       "company": "Genossenschaft Migros Luzern",
       "title": "Fachleiter*in Blumen/Kundendienst",
       "location": "Kriens",
@@ -49373,7 +49588,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fachleiter-in-blumen-kundendienst-genossenschaft-migros-luzern-kriens-iy0xwf",
+        "it": "responsabile-reparto-fiori-servizio-clienti-genossenschaft-migros-luzern-kriens",
         "en": "fachleiter-in-blumen-kundendienst-genossenschaft-migros-luzern-kriens-iy0xwf",
         "de": "fachleiter-in-blumen-kundendienst-genossenschaft-migros-luzern-kriens-iy0xwf",
         "fr": "fachleiter-in-blumen-kundendienst-genossenschaft-migros-luzern-kriens-iy0xwf"
@@ -49381,7 +49596,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fachleiter-in-blumen-kundendienst-genossenschaft-migros-luzern-kriens-2"
+          "fachleiter-in-blumen-kundendienst-genossenschaft-migros-luzern-kriens-2",
+          "fachleiter-in-blumen-kundendienst-genossenschaft-migros-luzern-kriens-iy0xwf"
         ]
       },
       "previousSlugs": [
@@ -53296,7 +53512,7 @@
     },
     {
       "id": "company-oizobw",
-      "slug": "fachleiter-in-food-genossenschaft-migros-zurich-oizobw",
+      "slug": "responsabile-di-reparto-food-genossenschaft-migros-zurich-zurich",
       "company": "Genossenschaft Migros Zürich",
       "title": "Fachleiter*in Food",
       "location": "Zürich",
@@ -53377,7 +53593,7 @@
         "fr": []
       },
       "slugByLocale": {
-        "it": "fachleiter-in-food-genossenschaft-migros-zurich-oizobw",
+        "it": "responsabile-di-reparto-food-genossenschaft-migros-zurich-zurich",
         "en": "fachleiter-in-food-genossenschaft-migros-zurich-oizobw",
         "de": "fachleiter-in-food-genossenschaft-migros-zurich-oizobw",
         "fr": "fachleiter-in-food-genossenschaft-migros-zurich-oizobw"
@@ -53385,7 +53601,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "fachleiter-in-food-genossenschaft-migros-zurich-2"
+          "fachleiter-in-food-genossenschaft-migros-zurich-2",
+          "fachleiter-in-food-genossenschaft-migros-zurich-oizobw"
         ]
       },
       "previousSlugs": [

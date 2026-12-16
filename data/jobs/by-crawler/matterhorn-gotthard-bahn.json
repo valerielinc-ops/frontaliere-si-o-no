@@ -257,10 +257,10 @@
     },
     {
       "id": "matterhorn-gotthard-bahn-0823ce77d37a",
-      "slug": "disruption-manager-specialista-risolvere-il-rolling-stock-m-f-d-matterhorn-gotthard-bahn-brig",
+      "slug": "responsabile-gestione-guasti-specialista-risoluzione-guasti-materiale-rotabile-m-f-d-matterhorn-gotthard-bahn-brig",
       "slugByLocale": {
-        "it": "disruption-manager-specialista-risolvere-il-rolling-stock-m-f-d-matterhorn-gotthard-bahn-brig",
-        "en": "disruption-manager-specialist-troubleshooting-rolling-stock-m-f-d-matterhorn-gotthard-bahn-brig",
+        "it": "responsabile-gestione-guasti-specialista-risoluzione-guasti-materiale-rotabile-m-f-d-matterhorn-gotthard-bahn-brig",
+        "en": "fault-management-manager-rolling-stock-fault-resolution-specialist-m-f-d-matterhorn-gotthard-bahn-brig",
         "de": "storungsmanager-spezialist-storungsbehebung-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch",
         "fr": "gestionnaire-de-perturbations-depannage-specialise-du-materiel-roulant-h-f-d-matterhorn-gotthard-bahn-brig"
       },
@@ -347,14 +347,18 @@
         "hiringOrganization": "Matterhorn Gotthard Bahn"
       },
       "previousSlugs": [
-        "storungsmanager-spezialist-storungsbehebung-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
+        "storungsmanager-spezialist-storungsbehebung-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch",
+        "disruption-manager-specialista-risolvere-il-rolling-stock-m-f-d-matterhorn-gotthard-bahn-brig",
+        "disruption-manager-specialist-troubleshooting-rolling-stock-m-f-d-matterhorn-gotthard-bahn-brig"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "storungsmanager-spezialist-storungsbehebung-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
+          "storungsmanager-spezialist-storungsbehebung-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch",
+          "disruption-manager-specialista-risolvere-il-rolling-stock-m-f-d-matterhorn-gotthard-bahn-brig"
         ],
         "en": [
-          "storungsmanager-spezialist-storungsbehebung-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
+          "storungsmanager-spezialist-storungsbehebung-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch",
+          "disruption-manager-specialist-troubleshooting-rolling-stock-m-f-d-matterhorn-gotthard-bahn-brig"
         ],
         "fr": [
           "storungsmanager-spezialist-storungsbehebung-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"

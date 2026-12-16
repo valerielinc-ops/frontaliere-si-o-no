@@ -42,9 +42,9 @@
       },
       "slugByLocale": {
         "it": "consulente-tecnico-della-carrozzeria-f-m-100",
-        "en": "consulente-tecnico-della-carrozzeria-f-m-100",
-        "de": "consulente-tecnico-della-carrozzeria-f-m-100",
-        "fr": "consulente-tecnico-della-carrozzeria-f-m-100"
+        "en": "bodywork-technical-consultant-m-f-100-amag-group-giubiasco",
+        "de": "karosserietechnischer-berater-m-w-100-amag-group-giubiasco",
+        "fr": "conseiller-technique-en-carrosserie-h-f-100-amag-group-giubiasco"
       },
       "id": "amag-group-4d80e67cb935",
       "salaryMin": 49500,
@@ -67,7 +67,18 @@
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T12:26:17.120Z"
+      "firstSeenAt": "2026-12-15T12:26:17.120Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "consulente-tecnico-della-carrozzeria-f-m-100"
+        ],
+        "de": [
+          "consulente-tecnico-della-carrozzeria-f-m-100"
+        ],
+        "fr": [
+          "consulente-tecnico-della-carrozzeria-f-m-100"
+        ]
+      }
     },
     {
       "title": "Meccanica/o diagnostica/o di automobili - 100%",
@@ -108,9 +119,9 @@
       },
       "slugByLocale": {
         "it": "meccanica-o-diagnostica-o-di-automobili-100",
-        "en": "meccanica-o-diagnostica-o-di-automobili-100",
-        "de": "meccanica-o-diagnostica-o-di-automobili-100",
-        "fr": "meccanica-o-diagnostica-o-di-automobili-100"
+        "en": "car-mechanics-or-diagnostics-100-amag-group-gordola",
+        "de": "automobilmechanik-oder-diagnostik-100-amag-group-gordola",
+        "fr": "mecanique-automobile-ou-diagnostic-100-amag-group-gordola"
       },
       "id": "amag-group-e9036c064d3a",
       "salaryMin": 49500,
@@ -133,7 +144,18 @@
       "streetAddress": "Gordola",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T12:26:17.120Z"
+      "firstSeenAt": "2026-12-15T12:26:17.120Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "meccanica-o-diagnostica-o-di-automobili-100"
+        ],
+        "de": [
+          "meccanica-o-diagnostica-o-di-automobili-100"
+        ],
+        "fr": [
+          "meccanica-o-diagnostica-o-di-automobili-100"
+        ]
+      }
     },
     {
       "title": "Apprendista Impiegato/a in logistica AFC 2027",

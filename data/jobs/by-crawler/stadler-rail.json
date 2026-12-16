@@ -506,7 +506,7 @@
       "slug": "reclutamento-stadler-rail-frauenfeld-bfc0ab65ed",
       "slugByLocale": {
         "it": "reclutamento-stadler-rail-frauenfeld-bfc0ab65ed",
-        "en": "recruiting-stadler-rail-ch",
+        "en": "recruiting-stadler-rail-frauenfeld",
         "de": "einstellung-stadler-rail-frauenfeld",
         "fr": "recrutement-stadler-rail-frauenfeld"
       },
@@ -553,7 +553,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "recruiting-stadler-rail-frauenfeld"
+          "recruiting-stadler-rail-ch"
         ],
         "it": [
           "recruiting-stadler-rail-ch",
@@ -574,8 +574,7 @@
         "recruiting-stadler-rail-ch",
         "reclutamento-stadler-rail-frauenfeld",
         "reclutamento-stadler-rail-frauenfeld-f3e625a7a4",
-        "recruiting-stadler-rail-ch-4",
-        "recruiting-stadler-rail-frauenfeld"
+        "recruiting-stadler-rail-ch-4"
       ],
       "firstSeenAt": "2026-10-27T09:40:41.667Z",
       "salaryMin": 57500,
@@ -3805,7 +3804,7 @@
       "slug": "reclutamento-stadler-rail-bussnang",
       "slugByLocale": {
         "it": "reclutamento-stadler-rail-bussnang",
-        "en": "recruiting-stadler-rail-ch",
+        "en": "recruiting-stadler-rail-bussnang",
         "de": "einstellung-stadler-rail-bussnang",
         "fr": "recrutement-stadler-rail-bussnang"
       },
@@ -3852,7 +3851,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "recruiting-stadler-rail-bussnang"
+          "recruiting-stadler-rail-ch"
         ],
         "it": [
           "recruiting-stadler-rail-ch-3"
@@ -3866,7 +3865,7 @@
       },
       "previousSlugs": [
         "recruiting-stadler-rail-ch-3",
-        "recruiting-stadler-rail-bussnang"
+        "recruiting-stadler-rail-ch"
       ],
       "firstSeenAt": "2026-10-27T09:40:41.667Z",
       "salaryMin": 57500,
@@ -4846,12 +4845,12 @@
     },
     {
       "id": "stadler-rail-a18f1adc3f9b",
-      "slug": "qehs-specialist-stadler-rail-ch-2",
+      "slug": "qehs-specialista-stadler-rail-wallisellen",
       "slugByLocale": {
         "en": "qehs-specialist-stadler-rail-ch",
-        "it": "qehs-specialist-stadler-rail-ch-2",
-        "de": "qehs-specialist-stadler-rail-ch-2",
-        "fr": "qehs-specialist-stadler-rail-ch-2"
+        "it": "qehs-specialista-stadler-rail-wallisellen",
+        "de": "qehs-spezialist-stadler-rail-wallisellen-2413c0",
+        "fr": "qehs-specialiste-stadler-rail-wallisellen-2413c0"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -4917,10 +4916,20 @@
       "previousSlugsByLocale": {
         "en": [
           "qehs-specialist-stadler-rail-ch-ppi2p6"
+        ],
+        "it": [
+          "qehs-specialist-stadler-rail-ch-2"
+        ],
+        "de": [
+          "qehs-specialist-stadler-rail-ch-2"
+        ],
+        "fr": [
+          "qehs-specialist-stadler-rail-ch-2"
         ]
       },
       "previousSlugs": [
-        "qehs-specialist-stadler-rail-ch-ppi2p6"
+        "qehs-specialist-stadler-rail-ch-ppi2p6",
+        "qehs-specialist-stadler-rail-ch-2"
       ]
     },
     {
@@ -10252,12 +10261,12 @@
     },
     {
       "id": "stadler-rail-356f72dd1bef",
-      "slug": "recruiting-stadler-rail-ch-4",
+      "slug": "reclutamento-stadler-rail-wallisellen-bfc4a9",
       "slugByLocale": {
         "en": "recruiting-stadler-rail-ch",
-        "it": "recruiting-stadler-rail-ch-4",
-        "de": "recruiting-stadler-rail-ch-4",
-        "fr": "recruiting-stadler-rail-ch-4"
+        "it": "reclutamento-stadler-rail-wallisellen-bfc4a9",
+        "de": "einstellung-stadler-rail-wallisellen",
+        "fr": "recrutement-stadler-rail-wallisellen-bfc4a9"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -10319,16 +10328,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T15:50:31.555Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-27T09:40:41.667Z"
+      "firstSeenAt": "2026-10-27T09:40:41.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "recruiting-stadler-rail-ch-4"
+        ],
+        "de": [
+          "recruiting-stadler-rail-ch-4"
+        ],
+        "fr": [
+          "recruiting-stadler-rail-ch-4"
+        ]
+      },
+      "previousSlugs": [
+        "recruiting-stadler-rail-ch-4"
+      ]
     },
     {
       "id": "stadler-rail-6f1020116c24",
-      "slug": "recruiting-stadler-rail-ch-5",
+      "slug": "reclutamento-stadler-rail-wallisellen-381396",
       "slugByLocale": {
         "en": "recruiting-stadler-rail-ch",
-        "it": "recruiting-stadler-rail-ch-5",
-        "de": "recruiting-stadler-rail-ch-5",
-        "fr": "recruiting-stadler-rail-ch-5"
+        "it": "reclutamento-stadler-rail-wallisellen-381396",
+        "de": "einstellung-stadler-rail-wallisellen-381396",
+        "fr": "recrutement-stadler-rail-wallisellen-381396"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -10390,16 +10413,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T15:50:21.885Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-27T09:40:41.667Z"
+      "firstSeenAt": "2026-10-27T09:40:41.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "recruiting-stadler-rail-ch-5"
+        ],
+        "de": [
+          "recruiting-stadler-rail-ch-5"
+        ],
+        "fr": [
+          "recruiting-stadler-rail-ch-5"
+        ]
+      },
+      "previousSlugs": [
+        "recruiting-stadler-rail-ch-5"
+      ]
     },
     {
       "id": "stadler-rail-8895ad3accee",
-      "slug": "rams-manager-validator-stadler-rail-ch",
+      "slug": "responsabile-rams-validatore-stadler-rail-wallisellen",
       "slugByLocale": {
         "en": "rams-manager-validator-stadler-rail-ch",
-        "it": "rams-manager-validator-stadler-rail-ch",
+        "it": "responsabile-rams-validatore-stadler-rail-wallisellen",
         "de": "rams-manager-validator-stadler-rail-ch",
-        "fr": "rams-manager-validator-stadler-rail-ch"
+        "fr": "gestionnaire-validateur-rams-stadler-rail-wallisellen"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -10461,15 +10498,23 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T15:50:11.856Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:50:11.856Z"
+      "firstSeenAt": "2026-12-15T15:50:11.856Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "rams-manager-validator-stadler-rail-ch"
+        ],
+        "fr": [
+          "rams-manager-validator-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-72d6bab15199",
-      "slug": "verification-engineer-stadler-rail-ch",
+      "slug": "verification-ingegnere-stadler-rail-wallisellen",
       "slugByLocale": {
         "en": "verification-engineer-stadler-rail-ch",
-        "it": "verification-engineer-stadler-rail-ch",
-        "de": "verification-engineer-stadler-rail-ch",
+        "it": "verification-ingegnere-stadler-rail-wallisellen",
+        "de": "verification-ingenieur-stadler-rail-wallisellen",
         "fr": "verification-engineer-stadler-rail-ch"
       },
       "company": "Stadler Rail",
@@ -10532,16 +10577,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T15:49:50.521Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:49:50.521Z"
+      "firstSeenAt": "2026-12-15T15:49:50.521Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verification-engineer-stadler-rail-ch"
+        ],
+        "de": [
+          "verification-engineer-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-e95945b70a5e",
-      "slug": "senior-rams-manager-validator-stadler-rail-ch",
+      "slug": "responsabile-senior-rams-validatore-stadler-rail-wallisellen",
       "slugByLocale": {
         "en": "senior-rams-manager-validator-stadler-rail-ch",
-        "it": "senior-rams-manager-validator-stadler-rail-ch",
+        "it": "responsabile-senior-rams-validatore-stadler-rail-wallisellen",
         "de": "senior-rams-manager-validator-stadler-rail-ch",
-        "fr": "senior-rams-manager-validator-stadler-rail-ch"
+        "fr": "gestionnaire-validateur-principal-de-la-rams-stadler-rail-wallisellen"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -10603,16 +10656,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T15:49:39.664Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:49:39.664Z"
+      "firstSeenAt": "2026-12-15T15:49:39.664Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-rams-manager-validator-stadler-rail-ch"
+        ],
+        "fr": [
+          "senior-rams-manager-validator-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-62e8a646394c",
-      "slug": "collaboratore-trice-instandhaltung-oberflachentechnik-stadler-rail-altenrhein",
+      "slug": "addetto-a-alla-manutenzione-delle-tecnologie-di-superficie-stadler-rail-altenrhein",
       "slugByLocale": {
         "de": "mitarbeiter-in-instandhaltung-oberflachentechnik-stadler-rail-ch",
-        "it": "collaboratore-trice-instandhaltung-oberflachentechnik-stadler-rail-altenrhein",
-        "en": "mitarbeiter-in-instandhaltung-oberflachentechnik-stadler-rail-ch",
-        "fr": "mitarbeiter-in-instandhaltung-oberflachentechnik-stadler-rail-ch"
+        "it": "addetto-a-alla-manutenzione-delle-tecnologie-di-superficie-stadler-rail-altenrhein",
+        "en": "surface-technology-maintenance-employee-stadler-rail-altenrhein",
+        "fr": "collaborateur-rice-en-maintenance-des-techniques-de-surface-stadler-rail-altenrhein"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -10659,11 +10720,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-instandhaltung-oberflachentechnik-stadler-rail-ch",
+          "collaboratore-trice-instandhaltung-oberflachentechnik-stadler-rail-altenrhein"
+        ],
+        "en": [
+          "mitarbeiter-in-instandhaltung-oberflachentechnik-stadler-rail-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-instandhaltung-oberflachentechnik-stadler-rail-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-instandhaltung-oberflachentechnik-stadler-rail-ch"
+        "mitarbeiter-in-instandhaltung-oberflachentechnik-stadler-rail-ch",
+        "collaboratore-trice-instandhaltung-oberflachentechnik-stadler-rail-altenrhein"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -10939,12 +11008,12 @@
     },
     {
       "id": "stadler-rail-031619cb014d",
-      "slug": "teamleiter-werkzeugausgabe-m-w-d-stadler-rail-ch",
+      "slug": "team-leader-tool-uscita-m-f-d-stadler-rail-bussnang",
       "slugByLocale": {
         "de": "teamleiter-werkzeugausgabe-m-w-d-stadler-rail-ch",
-        "it": "teamleiter-werkzeugausgabe-m-w-d-stadler-rail-ch",
-        "en": "teamleiter-werkzeugausgabe-m-w-d-stadler-rail-ch",
-        "fr": "teamleiter-werkzeugausgabe-m-w-d-stadler-rail-ch"
+        "it": "team-leader-tool-uscita-m-f-d-stadler-rail-bussnang",
+        "en": "team-leader-tool-output-m-f-d-stadler-rail-bussnang",
+        "fr": "sortie-de-l-outil-chef-d-equipe-h-f-d-stadler-rail-bussnang"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -11006,16 +11075,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T15:48:46.905Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:48:46.905Z"
+      "firstSeenAt": "2026-12-15T15:48:46.905Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-werkzeugausgabe-m-w-d-stadler-rail-ch"
+        ],
+        "en": [
+          "teamleiter-werkzeugausgabe-m-w-d-stadler-rail-ch"
+        ],
+        "fr": [
+          "teamleiter-werkzeugausgabe-m-w-d-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-f2f7fc92811b",
-      "slug": "teilprojektleiter-mechanik-stadler-rail-ch",
+      "slug": "project-manager-meccanica-stadler-rail-bussnang",
       "slugByLocale": {
         "de": "teilprojektleiter-mechanik-stadler-rail-ch",
-        "it": "teilprojektleiter-mechanik-stadler-rail-ch",
-        "en": "teilprojektleiter-mechanik-stadler-rail-ch",
-        "fr": "teilprojektleiter-mechanik-stadler-rail-ch"
+        "it": "project-manager-meccanica-stadler-rail-bussnang",
+        "en": "project-manager-mechanics-stadler-rail-bussnang",
+        "fr": "chef-de-projet-mecanique-stadler-rail-bussnang"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -11077,16 +11157,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T15:48:36.746Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:48:36.746Z"
+      "firstSeenAt": "2026-12-15T15:48:36.746Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teilprojektleiter-mechanik-stadler-rail-ch"
+        ],
+        "en": [
+          "teilprojektleiter-mechanik-stadler-rail-ch"
+        ],
+        "fr": [
+          "teilprojektleiter-mechanik-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-52f8b6495d64",
-      "slug": "technische-r-einkaufer-in-stadler-rail-ch",
+      "slug": "addetto-a-agli-acquisti-tecnici-stadler-rail-frauenfeld",
       "slugByLocale": {
         "de": "technische-r-einkaufer-in-stadler-rail-ch",
-        "it": "technische-r-einkaufer-in-stadler-rail-ch",
-        "en": "technische-r-einkaufer-in-stadler-rail-ch",
-        "fr": "technische-r-einkaufer-in-stadler-rail-ch"
+        "it": "addetto-a-agli-acquisti-tecnici-stadler-rail-frauenfeld",
+        "en": "technical-buyer-stadler-rail-frauenfeld",
+        "fr": "acheteur-euse-technique-stadler-rail-frauenfeld"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -11148,16 +11239,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T15:48:26.611Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:48:26.611Z"
+      "firstSeenAt": "2026-12-15T15:48:26.611Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technische-r-einkaufer-in-stadler-rail-ch"
+        ],
+        "en": [
+          "technische-r-einkaufer-in-stadler-rail-ch"
+        ],
+        "fr": [
+          "technische-r-einkaufer-in-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-4f28e50b9f44",
-      "slug": "produktionsingenieur-in-elektrotechnik-stadler-rail-ch",
+      "slug": "ingegnere-di-produzione-in-ingegneria-elettrica-stadler-rail-frauenfeld",
       "slugByLocale": {
         "de": "produktionsingenieur-in-elektrotechnik-stadler-rail-ch",
-        "it": "produktionsingenieur-in-elektrotechnik-stadler-rail-ch",
-        "en": "produktionsingenieur-in-elektrotechnik-stadler-rail-ch",
-        "fr": "produktionsingenieur-in-elektrotechnik-stadler-rail-ch"
+        "it": "ingegnere-di-produzione-in-ingegneria-elettrica-stadler-rail-frauenfeld",
+        "en": "production-engineer-in-electrical-engineering-stadler-rail-frauenfeld",
+        "fr": "ingenieur-de-production-en-genie-electrique-stadler-rail-frauenfeld"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -11219,7 +11321,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T15:48:16.077Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:48:16.077Z"
+      "firstSeenAt": "2026-12-15T15:48:16.077Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "produktionsingenieur-in-elektrotechnik-stadler-rail-ch"
+        ],
+        "en": [
+          "produktionsingenieur-in-elektrotechnik-stadler-rail-ch"
+        ],
+        "fr": [
+          "produktionsingenieur-in-elektrotechnik-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-c7eb3008e80c",
@@ -11228,7 +11341,7 @@
         "de": "facility-office-assistant-stadler-rail-ch",
         "it": "facility-office-assistant-stadler-rail-ch",
         "en": "facility-office-assistant-stadler-rail-ch",
-        "fr": "facility-office-assistant-stadler-rail-ch"
+        "fr": "assistant-aux-installations-et-aux-bureaux-stadler-rail-wallisellen"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -11290,7 +11403,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T15:48:05.534Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:48:05.534Z"
+      "firstSeenAt": "2026-12-15T15:48:05.534Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "facility-office-assistant-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-034c4a1aefc1",
@@ -12225,12 +12343,12 @@
     },
     {
       "id": "stadler-rail-355adf3ee1a4",
-      "slug": "disponent-in-fahrwerk-getriebe-100-stadler-rail-bussnang",
+      "slug": "pianificatore-trice-di-telai-e-trasmissioni-100-stadler-rail-bussnang",
       "slugByLocale": {
         "de": "disponent-in-fahrwerk-getriebe-100-stadler-rail-ch",
-        "it": "disponent-in-fahrwerk-getriebe-100-stadler-rail-bussnang",
-        "en": "disponent-in-fahrwerk-getriebe-100-stadler-rail-ch",
-        "fr": "disponent-in-fahrwerk-getriebe-100-stadler-rail-ch"
+        "it": "pianificatore-trice-di-telai-e-trasmissioni-100-stadler-rail-bussnang",
+        "en": "planner-chassis-transmission-100-stadler-rail-bussnang",
+        "fr": "planificateur-rice-chassis-transmissions-100-stadler-rail-bussnang"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -12277,11 +12395,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "disponent-in-fahrwerk-getriebe-100-stadler-rail-ch",
+          "disponent-in-fahrwerk-getriebe-100-stadler-rail-bussnang"
+        ],
+        "en": [
+          "disponent-in-fahrwerk-getriebe-100-stadler-rail-ch"
+        ],
+        "fr": [
           "disponent-in-fahrwerk-getriebe-100-stadler-rail-ch"
         ]
       },
       "previousSlugs": [
-        "disponent-in-fahrwerk-getriebe-100-stadler-rail-ch"
+        "disponent-in-fahrwerk-getriebe-100-stadler-rail-ch",
+        "disponent-in-fahrwerk-getriebe-100-stadler-rail-bussnang"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -13225,12 +13351,12 @@
     },
     {
       "id": "stadler-rail-f4d056c23113",
-      "slug": "servicetechniker-in-applikationstechniker-in-stadler-rail-wil",
+      "slug": "tecnico-a-dell-assistenza-tecnico-a-applicativo-a-stadler-rail-wil",
       "slugByLocale": {
         "de": "servicetechniker-in-applikationstechniker-in-stadler-rail-ch",
-        "it": "servicetechniker-in-applikationstechniker-in-stadler-rail-wil",
-        "en": "servicetechniker-in-applikationstechniker-in-stadler-rail-ch",
-        "fr": "servicetechniker-in-applikationstechniker-in-stadler-rail-ch"
+        "it": "tecnico-a-dell-assistenza-tecnico-a-applicativo-a-stadler-rail-wil",
+        "en": "service-technician-application-technician-stadler-rail-wil",
+        "fr": "technicien-ne-de-service-technicien-ne-d-application-stadler-rail-wil"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -13277,11 +13403,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-in-applikationstechniker-in-stadler-rail-ch",
+          "servicetechniker-in-applikationstechniker-in-stadler-rail-wil"
+        ],
+        "en": [
+          "servicetechniker-in-applikationstechniker-in-stadler-rail-ch"
+        ],
+        "fr": [
           "servicetechniker-in-applikationstechniker-in-stadler-rail-ch"
         ]
       },
       "previousSlugs": [
-        "servicetechniker-in-applikationstechniker-in-stadler-rail-ch"
+        "servicetechniker-in-applikationstechniker-in-stadler-rail-ch",
+        "servicetechniker-in-applikationstechniker-in-stadler-rail-wil"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -13304,12 +13438,12 @@
     },
     {
       "id": "stadler-rail-81d4b2494f1e",
-      "slug": "contract-manager-in-im-einkauf-stadler-rail-ch",
+      "slug": "contract-manager-negli-acquisti-stadler-rail-frauenfeld",
       "slugByLocale": {
         "de": "contract-manager-in-im-einkauf-stadler-rail-ch",
-        "it": "contract-manager-in-im-einkauf-stadler-rail-ch",
+        "it": "contract-manager-negli-acquisti-stadler-rail-frauenfeld",
         "en": "contract-manager-in-im-einkauf-stadler-rail-ch",
-        "fr": "contract-manager-in-im-einkauf-stadler-rail-ch"
+        "fr": "gestionnaire-de-contrats-dans-les-achats-stadler-rail-frauenfeld"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -13371,16 +13505,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T15:43:34.723Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:43:34.723Z"
+      "firstSeenAt": "2026-12-15T15:43:34.723Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "contract-manager-in-im-einkauf-stadler-rail-ch"
+        ],
+        "fr": [
+          "contract-manager-in-im-einkauf-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-f19a5768d212",
-      "slug": "it-service-manager-stadler-rail-ch",
+      "slug": "responsabile-servizi-it-stadler-rail-bussnang",
       "slugByLocale": {
         "de": "it-service-manager-stadler-rail-ch",
-        "it": "it-service-manager-stadler-rail-ch",
+        "it": "responsabile-servizi-it-stadler-rail-bussnang",
         "en": "it-service-manager-stadler-rail-ch",
-        "fr": "it-service-manager-stadler-rail-ch"
+        "fr": "gestionnaire-de-services-informatiques-stadler-rail-bussnang"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -13442,7 +13584,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T15:43:24.591Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:43:24.591Z"
+      "firstSeenAt": "2026-12-15T15:43:24.591Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-service-manager-stadler-rail-ch"
+        ],
+        "fr": [
+          "it-service-manager-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-2b86656ff1e5",
@@ -13450,8 +13600,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-produktionslogistik-stadler-rail-ch",
         "it": "collaboratore-trice-produktionslogistik-stadler-rail-frauenfeld",
-        "en": "mitarbeiter-in-produktionslogistik-stadler-rail-ch",
-        "fr": "mitarbeiter-in-produktionslogistik-stadler-rail-ch"
+        "en": "associate-produktionslogistik-stadler-rail-frauenfeld",
+        "fr": "collaborateur-trice-produktionslogistik-stadler-rail-frauenfeld"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -13499,6 +13649,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-produktionslogistik-stadler-rail-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-produktionslogistik-stadler-rail-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-produktionslogistik-stadler-rail-ch"
         ]
       },
       "previousSlugs": [
@@ -13529,8 +13685,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-reklamationsmanagement-stadler-rail-ch",
         "it": "collaboratore-trice-reklamationsmanagement-stadler-rail-bussnang",
-        "en": "mitarbeiter-in-reklamationsmanagement-stadler-rail-ch",
-        "fr": "mitarbeiter-in-reklamationsmanagement-stadler-rail-ch"
+        "en": "associate-reklamationsmanagement-stadler-rail-bussnang",
+        "fr": "collaborateur-trice-reklamationsmanagement-stadler-rail-bussnang"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -13577,6 +13733,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-reklamationsmanagement-stadler-rail-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-reklamationsmanagement-stadler-rail-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-reklamationsmanagement-stadler-rail-ch"
         ]
       },
@@ -13937,12 +14099,12 @@
     },
     {
       "id": "stadler-rail-9cf373175d76",
-      "slug": "sachbearbeiter-in-einkauf-operative-beschaffung-stadler-rail-ch",
+      "slug": "impiegato-a-acquisti-e-approvvigionamento-operativo-stadler-rail-frauenfeld",
       "slugByLocale": {
         "de": "sachbearbeiter-in-einkauf-operative-beschaffung-stadler-rail-ch",
-        "it": "sachbearbeiter-in-einkauf-operative-beschaffung-stadler-rail-ch",
-        "en": "sachbearbeiter-in-einkauf-operative-beschaffung-stadler-rail-ch",
-        "fr": "sachbearbeiter-in-einkauf-operative-beschaffung-stadler-rail-ch"
+        "it": "impiegato-a-acquisti-e-approvvigionamento-operativo-stadler-rail-frauenfeld",
+        "en": "purchasing-administrator-operational-procurement-stadler-rail-frauenfeld",
+        "fr": "gestionnaire-des-achats-approvisionnement-operationnel-stadler-rail-frauenfeld"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -14004,7 +14166,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T15:42:11.843Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:42:11.843Z"
+      "firstSeenAt": "2026-12-15T15:42:11.843Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-einkauf-operative-beschaffung-stadler-rail-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-einkauf-operative-beschaffung-stadler-rail-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-einkauf-operative-beschaffung-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-688e7d1eb680",

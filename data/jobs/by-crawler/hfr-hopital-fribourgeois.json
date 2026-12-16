@@ -375,7 +375,7 @@
       "slugByLocale": {
         "it": "medico-capo-clinica-hopital-fribourgeois-hfr-fribourg",
         "en": "chief-clinical-physician-hopital-fribourgeois-hfr-fribourg",
-        "de": "leitende-arztin-leitender-arzt-hopital-fribourgeois-hfr-fribourg",
+        "de": "chefarztin-chefarzt-hopital-fribourgeois-hfr-fribourg-switzerland",
         "fr": "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg"
       },
       "company": "Hôpital fribourgeois (HFR)",
@@ -455,11 +455,15 @@
         ]
       },
       "previousSlugs": [
-        "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2"
+        "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2",
+        "leitende-arztin-leitender-arzt-hopital-fribourgeois-hfr-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
           "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2"
+        ],
+        "de": [
+          "leitende-arztin-leitender-arzt-hopital-fribourgeois-hfr-fribourg"
         ]
       },
       "firstSeenAt": "2026-11-06T22:04:58.243Z",
@@ -2554,7 +2558,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-preparazione-in-farmacia-cdd-di-6-mesi-con-possibilita-di-proroga-hopital-fribourgeois-hfr-fribourg",
         "en": "pharmacy-preparation-assistant-6-month-fixed-term-contract-with-extension-option-hopital-fribourgeois-hfr-fribourg",
-        "de": "mitarbeiter-in-in-der-apothekenproduktion-befristung-6-monate-mit-verlangerungsoption-hopital-fribourgeois-hfr-fribourg",
+        "de": "mitarbeiter-in-apothekenzubereitung-befristung-6-monate-mit-verlangerungsmoglichkeit-hopital-fribourgeois-hfr-fribourg",
         "fr": "preparateur-trice-en-pharmacie-cdd-de-6-mois-avec-possibilite-de-prolongation-hfr-hopital"
       },
       "company": "Hôpital fribourgeois (HFR)",
@@ -2629,11 +2633,15 @@
         ]
       },
       "previousSlugs": [
-        "preparateur-trice-en-pharmacie-cdd-de-6-mois-avec-possibilite-de-prolongation-hfr-hopital"
+        "preparateur-trice-en-pharmacie-cdd-de-6-mois-avec-possibilite-de-prolongation-hfr-hopital",
+        "mitarbeiter-in-in-der-apothekenproduktion-befristung-6-monate-mit-verlangerungsoption-hopital-fribourgeois-hfr-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
           "preparateur-trice-en-pharmacie-cdd-de-6-mois-avec-possibilite-de-prolongation-hfr-hopital"
+        ],
+        "de": [
+          "mitarbeiter-in-in-der-apothekenproduktion-befristung-6-monate-mit-verlangerungsoption-hopital-fribourgeois-hfr-fribourg"
         ]
       },
       "firstSeenAt": "2026-12-15T13:44:33.626Z",
@@ -2660,7 +2668,7 @@
       "slugByLocale": {
         "it": "infermiere-a-in-radioterapia-oncologica-hopital-fribourgeois-hfr-fribourg",
         "en": "nurse-in-radiation-oncology-hopital-fribourgeois-hfr-fribourg",
-        "de": "fachfrau-fachmann-pflege-radiologische-onkologie-hopital-fribourgeois-hfr-fribourg",
+        "de": "pflegefachfrau-pflegefachmann-radioonkologie-hopital-fribourgeois-hfr-fribourg-switzerland",
         "fr": "infirmier-ere-en-radio-oncologie-hfr-hopital-fribourgeois-fribourg"
       },
       "company": "Hôpital fribourgeois (HFR)",
@@ -2739,11 +2747,15 @@
         ]
       },
       "previousSlugs": [
-        "infirmier-ere-en-radio-oncologie-hfr-hopital-fribourgeois-fribourg"
+        "infirmier-ere-en-radio-oncologie-hfr-hopital-fribourgeois-fribourg",
+        "fachfrau-fachmann-pflege-radiologische-onkologie-hopital-fribourgeois-hfr-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
           "infirmier-ere-en-radio-oncologie-hfr-hopital-fribourgeois-fribourg"
+        ],
+        "de": [
+          "fachfrau-fachmann-pflege-radiologische-onkologie-hopital-fribourgeois-hfr-fribourg"
         ]
       },
       "firstSeenAt": "2026-12-15T13:44:33.182Z",
@@ -2770,7 +2782,7 @@
       "slugByLocale": {
         "it": "assistente-medica-hopital-fribourgeois-hfr-fribourg",
         "en": "medical-assistant-hopital-fribourgeois-hfr-fribourg",
-        "de": "mitarbeiter-in-poliklinik-hopital-fribourgeois-hfr-fribourg",
+        "de": "medizinische-praxisassistentin-hopital-fribourgeois-hfr-fribourg-switzerland",
         "fr": "assistante-medicale-hfr-hopital-fribourgeois-fribourg"
       },
       "company": "Hôpital fribourgeois (HFR)",
@@ -2849,11 +2861,15 @@
         ]
       },
       "previousSlugs": [
-        "assistante-medicale-hfr-hopital-fribourgeois-fribourg"
+        "assistante-medicale-hfr-hopital-fribourgeois-fribourg",
+        "mitarbeiter-in-poliklinik-hopital-fribourgeois-hfr-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
           "assistante-medicale-hfr-hopital-fribourgeois-fribourg"
+        ],
+        "de": [
+          "mitarbeiter-in-poliklinik-hopital-fribourgeois-hfr-fribourg"
         ]
       },
       "firstSeenAt": "2026-12-15T13:44:32.729Z",

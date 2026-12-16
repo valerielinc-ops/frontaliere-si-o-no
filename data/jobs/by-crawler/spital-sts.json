@@ -4345,9 +4345,9 @@
     },
     {
       "id": "spital-sts-0b28a464abcf",
-      "slug": "assistente-di-studio-medico-efz-per-ambulatorio-walk-in-spital-sts-thun",
+      "slug": "assistente-medico-a-di-pratica-efz-practice-walk-in-spital-sts-thun",
       "slugByLocale": {
-        "it": "assistente-di-studio-medico-efz-per-ambulatorio-walk-in-spital-sts-thun",
+        "it": "assistente-medico-a-di-pratica-efz-practice-walk-in-spital-sts-thun",
         "en": "medical-practice-assistant-efz-walk-in-clinic-spital-sts-thun",
         "de": "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun",
         "fr": "assistant-e-medical-e-cfc-cabinet-sans-rendez-vous-spital-sts-thun"
@@ -4416,11 +4416,13 @@
         ]
       },
       "previousSlugs": [
-        "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun"
+        "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun",
+        "assistente-di-studio-medico-efz-per-ambulatorio-walk-in-spital-sts-thun"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun"
+          "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun",
+          "assistente-di-studio-medico-efz-per-ambulatorio-walk-in-spital-sts-thun"
         ],
         "en": [
           "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun"

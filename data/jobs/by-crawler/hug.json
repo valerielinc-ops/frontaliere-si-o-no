@@ -5979,8 +5979,8 @@
       "slugByLocale": {
         "fr": "gestionnaire-administratif-ou-administrative-et-financiere-centre-de-la-memoire-50-hug",
         "it": "gestionnaire-administratif-ou-administrative-et-financiere-centre-de-la-memoire-50-hug-geneve",
-        "en": "gestionnaire-administratif-ou-administrative-et-financiere-centre-de-la-memoire-50-hug",
-        "de": "gestionnaire-administratif-ou-administrative-et-financiere-centre-de-la-memoire-50-hug"
+        "en": "administrative-or-administrative-and-financial-manager-memory-center-50-hug-geneve",
+        "de": "verwaltungs-oder-verwaltungs-und-finanzmanager-memory-center-50-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6027,6 +6027,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-administratif-ou-administrative-et-financiere-centre-de-la-memoire-50-hug"
+        ],
+        "en": [
+          "gestionnaire-administratif-ou-administrative-et-financiere-centre-de-la-memoire-50-hug"
+        ],
+        "de": [
           "gestionnaire-administratif-ou-administrative-et-financiere-centre-de-la-memoire-50-hug"
         ]
       },
@@ -6572,8 +6578,8 @@
       "slugByLocale": {
         "fr": "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale",
         "it": "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale-100-hug-geneve",
-        "en": "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale",
-        "de": "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale"
+        "en": "assistant-physician-in-charge-of-the-orl-and-maxillofacial-radiology-unit-100-hug-geneve",
+        "de": "assistenzarzt-verantwortlich-fur-die-orl-und-maxillofacial-radiology-unit-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6621,6 +6627,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale"
+        ],
+        "en": [
+          "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale"
+        ],
+        "de": [
           "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale"
         ]
       },

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "seco-jobroom-076822d0-3a42-40e3-bb6f-025f26f12b60",
-      "slug": "techniker-m-w-d-dekra-arbeit-schweiz-ag-chur-076822d0",
+      "slug": "technician-m-f-d-dekra-arbeit-schweiz-ag-chur-076822d0",
       "slugByLocale": {
         "de": "techniker-m-w-d-dekra-arbeit-schweiz-ag-chur-076822d0",
-        "it": "techniker-m-w-d-dekra-arbeit-schweiz-ag-chur-076822d0",
+        "it": "technician-m-f-d-dekra-arbeit-schweiz-ag-chur-076822d0",
         "en": "techniker-m-w-d-dekra-arbeit-schweiz-ag-chur-076822d0",
-        "fr": "techniker-m-w-d-dekra-arbeit-schweiz-ag-chur-076822d0"
+        "fr": "technicien-h-f-d-dekra-arbeit-schweiz-ag-chur-076822d0"
       },
       "slugDisambiguator": "076822d0",
       "company": "DEKRA Arbeit Schweiz AG",
@@ -72,7 +72,15 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "techniker-m-w-d-dekra-arbeit-schweiz-ag-chur-076822d0"
+        ],
+        "fr": [
+          "techniker-m-w-d-dekra-arbeit-schweiz-ag-chur-076822d0"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-0870f604-863a-423d-8dff-4ed8a1ffbec3",
@@ -1083,12 +1091,12 @@
     },
     {
       "id": "seco-jobroom-49f1f756-7b4d-42cf-8d7f-945c5671a289",
-      "slug": "macon-a-ou-b-agat-placements-fixes-et-temporaires-sa-monthey-49f1f756",
+      "slug": "mason-a-o-b-agat-placements-fixes-et-temporaires-sa-monthey-49f1f756",
       "slugByLocale": {
         "fr": "macon-a-ou-b-agat-placements-fixes-et-temporaires-sa-monthey-49f1f756",
-        "it": "macon-a-ou-b-agat-placements-fixes-et-temporaires-sa-monthey-49f1f756",
-        "en": "macon-a-ou-b-agat-placements-fixes-et-temporaires-sa-monthey-49f1f756",
-        "de": "macon-a-ou-b-agat-placements-fixes-et-temporaires-sa-monthey-49f1f756"
+        "it": "mason-a-o-b-agat-placements-fixes-et-temporaires-sa-monthey-49f1f756",
+        "en": "mason-a-or-b-agat-placements-fixes-et-temporaires-sa-monthey-49f1f756",
+        "de": "mason-a-oder-b-agat-placements-fixes-et-temporaires-sa-monthey-49f1f756"
       },
       "slugDisambiguator": "49f1f756",
       "company": "AGAT ! Placements fixes et temporaires SA",
@@ -1150,7 +1158,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "macon-a-ou-b-agat-placements-fixes-et-temporaires-sa-monthey-49f1f756"
+        ],
+        "en": [
+          "macon-a-ou-b-agat-placements-fixes-et-temporaires-sa-monthey-49f1f756"
+        ],
+        "de": [
+          "macon-a-ou-b-agat-placements-fixes-et-temporaires-sa-monthey-49f1f756"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-4f9908f0-c449-4e29-9a14-7d120141235c",
@@ -1229,12 +1248,12 @@
     },
     {
       "id": "seco-jobroom-53de1ee1-f671-4c69-8822-c9c7c69d5d9b",
-      "slug": "automatiker-m-w-d-dekra-arbeit-schweiz-ag-felsberg-53de1ee1",
+      "slug": "automatico-m-f-d-dekra-arbeit-schweiz-ag-felsberg-53de1ee1",
       "slugByLocale": {
         "de": "automatiker-m-w-d-dekra-arbeit-schweiz-ag-felsberg-53de1ee1",
-        "it": "automatiker-m-w-d-dekra-arbeit-schweiz-ag-felsberg-53de1ee1",
-        "en": "automatiker-m-w-d-dekra-arbeit-schweiz-ag-felsberg-53de1ee1",
-        "fr": "automatiker-m-w-d-dekra-arbeit-schweiz-ag-felsberg-53de1ee1"
+        "it": "automatico-m-f-d-dekra-arbeit-schweiz-ag-felsberg-53de1ee1",
+        "en": "automatic-m-f-d-dekra-arbeit-schweiz-ag-felsberg-53de1ee1",
+        "fr": "automatique-h-f-d-dekra-arbeit-schweiz-ag-felsberg-53de1ee1"
       },
       "slugDisambiguator": "53de1ee1",
       "company": "DEKRA Arbeit Schweiz AG",
@@ -1296,7 +1315,18 @@
       "streetAddress": "Felsberg",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-m-w-d-dekra-arbeit-schweiz-ag-felsberg-53de1ee1"
+        ],
+        "en": [
+          "automatiker-m-w-d-dekra-arbeit-schweiz-ag-felsberg-53de1ee1"
+        ],
+        "fr": [
+          "automatiker-m-w-d-dekra-arbeit-schweiz-ag-felsberg-53de1ee1"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-6624deeb-1c38-48d0-b4c7-31062a5acd9f",
@@ -1607,9 +1637,9 @@
       "slug": "responsabile-di-trasporto-e-logistica-dpd-schweiz-ag-giubiasco-7b1d4247",
       "slugByLocale": {
         "it": "responsabile-di-trasporto-e-logistica-dpd-schweiz-ag-giubiasco-7b1d4247",
-        "en": "responsabile-di-trasporto-e-logistica-dpd-schweiz-ag-giubiasco-7b1d4247",
-        "de": "responsabile-di-trasporto-e-logistica-dpd-schweiz-ag-giubiasco-7b1d4247",
-        "fr": "responsabile-di-trasporto-e-logistica-dpd-schweiz-ag-giubiasco-7b1d4247"
+        "en": "manager-di-trasporto-e-logistics-dpd-schweiz-ag-giubiasco-7b1d4247",
+        "de": "verantwortlicher-di-trasporto-e-logistik-dpd-schweiz-ag-giubiasco-7b1d4247",
+        "fr": "responsable-di-trasporto-e-logistique-dpd-schweiz-ag-giubiasco-7b1d4247"
       },
       "slugDisambiguator": "7b1d4247",
       "company": "DPD (Schweiz) AG",
@@ -1673,7 +1703,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "responsabile-di-trasporto-e-logistica-dpd-schweiz-ag-giubiasco-7b1d4247"
+        ],
+        "de": [
+          "responsabile-di-trasporto-e-logistica-dpd-schweiz-ag-giubiasco-7b1d4247"
+        ],
+        "fr": [
+          "responsabile-di-trasporto-e-logistica-dpd-schweiz-ag-giubiasco-7b1d4247"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-8b6a6ea3-07f2-4656-9ed8-6f2c33bec35d",
@@ -1831,12 +1872,12 @@
     },
     {
       "id": "seco-jobroom-9780a4a4-841a-48f8-86e7-98ff87339bbc",
-      "slug": "carreleur-agat-placements-fixes-et-temporaires-sa-monthey-9780a4a4",
+      "slug": "carriera-agat-placements-fixes-et-temporaires-sa-monthey-9780a4a4",
       "slugByLocale": {
         "fr": "carreleur-agat-placements-fixes-et-temporaires-sa-monthey-9780a4a4",
-        "it": "carreleur-agat-placements-fixes-et-temporaires-sa-monthey-9780a4a4",
-        "en": "carreleur-agat-placements-fixes-et-temporaires-sa-monthey-9780a4a4",
-        "de": "carreleur-agat-placements-fixes-et-temporaires-sa-monthey-9780a4a4"
+        "it": "carriera-agat-placements-fixes-et-temporaires-sa-monthey-9780a4a4",
+        "en": "carrier-agat-placements-fixes-et-temporaires-sa-monthey-9780a4a4",
+        "de": "beforderer-agat-placements-fixes-et-temporaires-sa-monthey-9780a4a4"
       },
       "slugDisambiguator": "9780a4a4",
       "company": "AGAT ! Placements fixes et temporaires SA",
@@ -1898,7 +1939,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "carreleur-agat-placements-fixes-et-temporaires-sa-monthey-9780a4a4"
+        ],
+        "en": [
+          "carreleur-agat-placements-fixes-et-temporaires-sa-monthey-9780a4a4"
+        ],
+        "de": [
+          "carreleur-agat-placements-fixes-et-temporaires-sa-monthey-9780a4a4"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-9bb5146b-42c8-4287-99fa-10df428f03e7",
@@ -2127,12 +2179,12 @@
     },
     {
       "id": "seco-jobroom-b0c3b73f-75e3-4db1-aaad-cc0fbc3c22bc",
-      "slug": "machiniste-agat-placements-fixes-et-temporaires-sa-monthey-b0c3b73f",
+      "slug": "macchinista-agat-placements-fixes-et-temporaires-sa-monthey-b0c3b73f",
       "slugByLocale": {
         "fr": "machiniste-agat-placements-fixes-et-temporaires-sa-monthey-b0c3b73f",
-        "it": "machiniste-agat-placements-fixes-et-temporaires-sa-monthey-b0c3b73f",
-        "en": "machiniste-agat-placements-fixes-et-temporaires-sa-monthey-b0c3b73f",
-        "de": "machiniste-agat-placements-fixes-et-temporaires-sa-monthey-b0c3b73f"
+        "it": "macchinista-agat-placements-fixes-et-temporaires-sa-monthey-b0c3b73f",
+        "en": "machinist-agat-placements-fixes-et-temporaires-sa-monthey-b0c3b73f",
+        "de": "maschinist-agat-placements-fixes-et-temporaires-sa-monthey-b0c3b73f"
       },
       "slugDisambiguator": "b0c3b73f",
       "company": "AGAT ! Placements fixes et temporaires SA",
@@ -2194,7 +2246,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "machiniste-agat-placements-fixes-et-temporaires-sa-monthey-b0c3b73f"
+        ],
+        "en": [
+          "machiniste-agat-placements-fixes-et-temporaires-sa-monthey-b0c3b73f"
+        ],
+        "de": [
+          "machiniste-agat-placements-fixes-et-temporaires-sa-monthey-b0c3b73f"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-b7411065-b4b5-49fa-9f65-8e22d3aa4d14",
@@ -2348,10 +2411,10 @@
     },
     {
       "id": "seco-jobroom-c4e265b7-66bf-4a4c-b6e3-c76b48f0caba",
-      "slug": "installatore-trice-elettrico-a-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart-c4e265b7",
+      "slug": "installatore-trice-elettrico-a-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart",
       "slugByLocale": {
         "de": "elektroinstallateur-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart-c4e265b7",
-        "it": "installatore-trice-elettrico-a-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart-c4e265b7",
+        "it": "installatore-trice-elettrico-a-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart",
         "en": "electrical-installer-automatician-m-f-d-dekra-arbeit-schweiz-ag-landquart-c4e265b7",
         "fr": "installation-electrique-automatique-h-f-d-dekra-arbeit-schweiz-ag-landquart-c4e265b7"
       },
@@ -2401,11 +2464,13 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart-c4e265b7"
+          "elektroinstallateur-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart-c4e265b7",
+          "installatore-trice-elettrico-a-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart-c4e265b7"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart-c4e265b7"
+        "elektroinstallateur-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart-c4e265b7",
+        "installatore-trice-elettrico-a-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart-c4e265b7"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -2427,12 +2492,12 @@
     },
     {
       "id": "seco-jobroom-c7a0d354-9bf9-4804-9edf-8d6d4418f853",
-      "slug": "dachdecker-m-w-d-dekra-arbeit-schweiz-ag-chur-c7a0d354",
+      "slug": "roofing-m-f-d-dekra-arbeit-schweiz-ag-chur-c7a0d354",
       "slugByLocale": {
         "de": "dachdecker-m-w-d-dekra-arbeit-schweiz-ag-chur-c7a0d354",
-        "it": "dachdecker-m-w-d-dekra-arbeit-schweiz-ag-chur-c7a0d354",
+        "it": "roofing-m-f-d-dekra-arbeit-schweiz-ag-chur-c7a0d354",
         "en": "dachdecker-m-w-d-dekra-arbeit-schweiz-ag-chur-c7a0d354",
-        "fr": "dachdecker-m-w-d-dekra-arbeit-schweiz-ag-chur-c7a0d354"
+        "fr": "toiture-h-f-d-dekra-arbeit-schweiz-ag-chur-c7a0d354"
       },
       "slugDisambiguator": "c7a0d354",
       "company": "DEKRA Arbeit Schweiz AG",
@@ -2497,16 +2562,24 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-m-w-d-dekra-arbeit-schweiz-ag-chur-c7a0d354"
+        ],
+        "fr": [
+          "dachdecker-m-w-d-dekra-arbeit-schweiz-ag-chur-c7a0d354"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-ca0ac2ed-1e03-452d-a91b-f586ba1e9690",
-      "slug": "electricien-agat-placements-fixes-et-temporaires-sa-monthey-ca0ac2ed",
+      "slug": "elettricista-agat-placements-fixes-et-temporaires-sa-monthey-ca0ac2ed",
       "slugByLocale": {
         "fr": "electricien-agat-placements-fixes-et-temporaires-sa-monthey-ca0ac2ed",
-        "it": "electricien-agat-placements-fixes-et-temporaires-sa-monthey-ca0ac2ed",
-        "en": "electricien-agat-placements-fixes-et-temporaires-sa-monthey-ca0ac2ed",
-        "de": "electricien-agat-placements-fixes-et-temporaires-sa-monthey-ca0ac2ed"
+        "it": "elettricista-agat-placements-fixes-et-temporaires-sa-monthey-ca0ac2ed",
+        "en": "electrician-agat-placements-fixes-et-temporaires-sa-monthey-ca0ac2ed",
+        "de": "elektriker-agat-placements-fixes-et-temporaires-sa-monthey-ca0ac2ed"
       },
       "slugDisambiguator": "ca0ac2ed",
       "company": "AGAT ! Placements fixes et temporaires SA",
@@ -2568,7 +2641,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "electricien-agat-placements-fixes-et-temporaires-sa-monthey-ca0ac2ed"
+        ],
+        "en": [
+          "electricien-agat-placements-fixes-et-temporaires-sa-monthey-ca0ac2ed"
+        ],
+        "de": [
+          "electricien-agat-placements-fixes-et-temporaires-sa-monthey-ca0ac2ed"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-d9686a0f-cb97-4b89-8ea5-5bef8aea8120",
@@ -2730,12 +2814,12 @@
     },
     {
       "id": "seco-jobroom-f73890e1-3269-441d-9eee-c500583dd192",
-      "slug": "polymechaniker-w-m-d-100-dekra-arbeit-schweiz-ag-chur-f73890e1",
+      "slug": "polymechanics-m-f-d-100-dekra-arbeit-schweiz-ag-chur-f73890e1",
       "slugByLocale": {
         "de": "polymechaniker-w-m-d-100-dekra-arbeit-schweiz-ag-chur-f73890e1",
-        "it": "polymechaniker-w-m-d-100-dekra-arbeit-schweiz-ag-chur-f73890e1",
+        "it": "polymechanics-m-f-d-100-dekra-arbeit-schweiz-ag-chur-f73890e1",
         "en": "polymechaniker-w-m-d-100-dekra-arbeit-schweiz-ag-chur-f73890e1",
-        "fr": "polymechaniker-w-m-d-100-dekra-arbeit-schweiz-ag-chur-f73890e1"
+        "fr": "polymecanique-h-f-d-100-dekra-arbeit-schweiz-ag-chur-f73890e1"
       },
       "slugDisambiguator": "f73890e1",
       "company": "DEKRA Arbeit Schweiz AG",
@@ -2797,7 +2881,15 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-w-m-d-100-dekra-arbeit-schweiz-ag-chur-f73890e1"
+        ],
+        "fr": [
+          "polymechaniker-w-m-d-100-dekra-arbeit-schweiz-ag-chur-f73890e1"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-f8993b5c-b7be-4ff4-8661-730e26032164",
@@ -4645,12 +4737,12 @@
     },
     {
       "id": "seco-jobroom-aa6b9918-5fc1-4739-be3c-00787307c707",
-      "slug": "projektleiter-bauingenieur-holzbauingenieur-m-w-d-prime-international-jobs-by-von-arx-chur",
+      "slug": "responsabile-di-progetto-ingegnere-civile-ingegnere-del-legno-m-f-d-prime-international-jobs-by-von-arx-chur-aa6b9918",
       "slugByLocale": {
         "de": "projektleiter-bauingenieur-holzbauingenieur-m-w-d-prime-international-jobs-by-aa6b9918",
-        "it": "projektleiter-bauingenieur-holzbauingenieur-m-w-d-prime-international-jobs-by-von-arx-chur",
-        "en": "projektleiter-bauingenieur-holzbauingenieur-m-w-d-prime-international-jobs-by-aa6b9918",
-        "fr": "projektleiter-bauingenieur-holzbauingenieur-m-w-d-prime-international-jobs-by-aa6b9918"
+        "it": "responsabile-di-progetto-ingegnere-civile-ingegnere-del-legno-m-f-d-prime-international-jobs-by-von-arx-chur-aa6b9918",
+        "en": "project-manager-civil-engineer-timber-construction-engineer-m-f-d-prime-international-jobs-by-von-arx-chur-aa6b9918",
+        "fr": "chef-de-projet-ingenieur-en-genie-civil-ingenieur-en-construction-bois-h-f-d-prime-international-jobs-by-von-aa6b9918"
       },
       "slugDisambiguator": "aa6b9918",
       "company": "Prime International Jobs by von Arx",
@@ -4701,11 +4793,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-bauingenieur-holzbauingenieur-m-w-d-prime-international-jobs-by-aa6b9918",
+          "projektleiter-bauingenieur-holzbauingenieur-m-w-d-prime-international-jobs-by-von-arx-chur"
+        ],
+        "en": [
+          "projektleiter-bauingenieur-holzbauingenieur-m-w-d-prime-international-jobs-by-aa6b9918"
+        ],
+        "fr": [
           "projektleiter-bauingenieur-holzbauingenieur-m-w-d-prime-international-jobs-by-aa6b9918"
         ]
       },
       "previousSlugs": [
-        "projektleiter-bauingenieur-holzbauingenieur-m-w-d-prime-international-jobs-by-aa6b9918"
+        "projektleiter-bauingenieur-holzbauingenieur-m-w-d-prime-international-jobs-by-aa6b9918",
+        "projektleiter-bauingenieur-holzbauingenieur-m-w-d-prime-international-jobs-by-von-arx-chur"
       ],
       "salaryMin": 70000,
       "salaryMax": 89000,
@@ -4723,16 +4823,16 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-10-31T22:00:02.073Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-ae1f2ec4-b927-4d49-9de7-47a23b4420c5",
-      "slug": "heizungsinstallateur-efz-baumont-ag-samedan-ae1f2ec4",
+      "slug": "heizungsinstallateur-cfc-baumont-ag-samedan-ae1f2ec4",
       "slugByLocale": {
         "de": "heizungsinstallateur-efz-baumont-ag-samedan-ae1f2ec4",
-        "it": "heizungsinstallateur-efz-baumont-ag-samedan-ae1f2ec4",
-        "en": "heizungsinstallateur-efz-baumont-ag-samedan-ae1f2ec4",
-        "fr": "heizungsinstallateur-efz-baumont-ag-samedan-ae1f2ec4"
+        "it": "heizungsinstallateur-cfc-baumont-ag-samedan-ae1f2ec4",
+        "en": "heating-installer-efz-baumont-ag-samedan-ae1f2ec4",
+        "fr": "installateur-de-chauffage-efz-baumont-ag-samedan-ae1f2ec4"
       },
       "slugDisambiguator": "ae1f2ec4",
       "company": "Baumont AG",
@@ -4798,7 +4898,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "heizungsinstallateur-efz-baumont-ag-samedan-ae1f2ec4"
+        ],
+        "en": [
+          "heizungsinstallateur-efz-baumont-ag-samedan-ae1f2ec4"
+        ],
+        "fr": [
+          "heizungsinstallateur-efz-baumont-ag-samedan-ae1f2ec4"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-b548f7a2-4fd4-491f-b77f-f8f42ce4a48d",
@@ -4806,8 +4917,8 @@
       "slugByLocale": {
         "de": "tecnico-a-di-manutenzione-meccanica-schweizerische-bundesbahnen-sbb-bellinzona-b548f7a2",
         "it": "tecnico-a-di-manutenzione-meccanica-schweizerische-bundesbahnen-sbb-bellinzona-b548f7a2",
-        "en": "tecnico-a-di-manutenzione-meccanica-schweizerische-bundesbahnen-sbb-bellinzona-b548f7a2",
-        "fr": "tecnico-a-di-manutenzione-meccanica-schweizerische-bundesbahnen-sbb-bellinzona-b548f7a2"
+        "en": "technician-a-di-maintenance-meccanica-schweizerische-bundesbahnen-sbb-bellinzona-b548f7a2",
+        "fr": "technicien-a-di-maintenance-meccanica-schweizerische-bundesbahnen-sbb-bellinzona-b548f7a2"
       },
       "slugDisambiguator": "b548f7a2",
       "company": "Schweizerische Bundesbahnen SBB",
@@ -4873,7 +4984,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "tecnico-a-di-manutenzione-meccanica-schweizerische-bundesbahnen-sbb-bellinzona-b548f7a2"
+        ],
+        "fr": [
+          "tecnico-a-di-manutenzione-meccanica-schweizerische-bundesbahnen-sbb-bellinzona-b548f7a2"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-bde46c88-6513-48fe-89f1-4fa0be7c05a5",
@@ -5783,12 +5902,12 @@
     },
     {
       "id": "seco-jobroom-60b84292-d057-4242-a51e-baba1cabf0bd",
-      "slug": "modeberater-in-unterstutzung-im-vendita-coople-ag-landquart",
+      "slug": "consulente-di-moda-supporto-alle-vendite-coople-ag-landquart-60b84292",
       "slugByLocale": {
         "de": "modeberater-in-unterstutzung-im-verkauf-coople-ag-landquart-60b84292",
-        "it": "modeberater-in-unterstutzung-im-vendita-coople-ag-landquart",
-        "en": "modeberater-in-unterstutzung-im-verkauf-coople-ag-landquart-60b84292",
-        "fr": "modeberater-in-unterstutzung-im-verkauf-coople-ag-landquart-60b84292"
+        "it": "consulente-di-moda-supporto-alle-vendite-coople-ag-landquart-60b84292",
+        "en": "fashion-consultant-sales-support-coople-ag-landquart-60b84292",
+        "fr": "conseiller-conseillere-en-mode-soutien-a-la-vente-coople-ag-landquart-60b84292"
       },
       "slugDisambiguator": "60b84292",
       "company": "Coople AG",
@@ -5838,11 +5957,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "modeberater-in-unterstutzung-im-verkauf-coople-ag-landquart-60b84292",
+          "modeberater-in-unterstutzung-im-vendita-coople-ag-landquart"
+        ],
+        "en": [
+          "modeberater-in-unterstutzung-im-verkauf-coople-ag-landquart-60b84292"
+        ],
+        "fr": [
           "modeberater-in-unterstutzung-im-verkauf-coople-ag-landquart-60b84292"
         ]
       },
       "previousSlugs": [
-        "modeberater-in-unterstutzung-im-verkauf-coople-ag-landquart-60b84292"
+        "modeberater-in-unterstutzung-im-verkauf-coople-ag-landquart-60b84292",
+        "modeberater-in-unterstutzung-im-vendita-coople-ag-landquart"
       ],
       "salaryMin": 68500,
       "salaryMax": 105000,
@@ -7157,12 +7284,12 @@
     },
     {
       "id": "seco-jobroom-507ed0a2-a0d2-47cb-a652-2ba2752420cd",
-      "slug": "quality-engineer-m-f-d-jabil-raron-507ed0a2",
+      "slug": "quality-ingegnere-m-f-d-jabil-raron-507ed0a2",
       "slugByLocale": {
         "de": "quality-engineer-m-f-d-jabil-raron-507ed0a2",
-        "it": "quality-engineer-m-f-d-jabil-raron-507ed0a2",
+        "it": "quality-ingegnere-m-f-d-jabil-raron-507ed0a2",
         "en": "quality-engineer-m-f-d-jabil-raron-507ed0a2",
-        "fr": "quality-engineer-m-f-d-jabil-raron-507ed0a2"
+        "fr": "qualite-ingenieur-m-f-d-jabil-raron-507ed0a2"
       },
       "slugDisambiguator": "507ed0a2",
       "company": "Jabil",
@@ -7228,7 +7355,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "quality-engineer-m-f-d-jabil-raron-507ed0a2"
+        ],
+        "fr": [
+          "quality-engineer-m-f-d-jabil-raron-507ed0a2"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-51d2138d-fe1f-4bd8-9657-beaa99e4ea3b",
@@ -7919,12 +8054,12 @@
     },
     {
       "id": "seco-jobroom-aeac2b72-9d6b-4df4-bd6c-7fbcd9390649",
-      "slug": "maurer-m-w-yellowshark-chur-aeac2b72",
+      "slug": "mason-m-f-yellowshark-chur-aeac2b72",
       "slugByLocale": {
         "de": "maurer-m-w-yellowshark-chur-aeac2b72",
-        "it": "maurer-m-w-yellowshark-chur-aeac2b72",
+        "it": "mason-m-f-yellowshark-chur-aeac2b72",
         "en": "maurer-m-w-yellowshark-chur-aeac2b72",
-        "fr": "maurer-m-w-yellowshark-chur-aeac2b72"
+        "fr": "mason-h-f-yellowshark-chur-aeac2b72"
       },
       "slugDisambiguator": "aeac2b72",
       "company": "Yellowshark",
@@ -7989,7 +8124,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maurer-m-w-yellowshark-chur-aeac2b72"
+        ],
+        "fr": [
+          "maurer-m-w-yellowshark-chur-aeac2b72"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-b444d5b9-bbd1-4475-b9b4-8a57c1bcbcd5",
@@ -7997,7 +8140,7 @@
       "slugByLocale": {
         "fr": "charpentier-ere-cfc-ou-equivalent-h-f-d-leteam-ressources-humaines-martigny-b444d5b9",
         "it": "charpentier-ere-cfc-ou-equivalent-h-f-d-leteam-ressources-humaines-martigny-b444d5b9",
-        "en": "charpentier-ere-cfc-ou-equivalent-h-f-d-leteam-ressources-humaines-martigny-b444d5b9",
+        "en": "carpenter-cfc-or-equivalent-m-f-d-leteam-ressources-humaines-martigny-b444d5b9",
         "de": "carpenter-cfc-oder-gleichwertiges-m-w-d-leteam-ressources-humaines-martigny-b444d5b9"
       },
       "slugDisambiguator": "b444d5b9",
@@ -8060,7 +8203,12 @@
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "charpentier-ere-cfc-ou-equivalent-h-f-d-leteam-ressources-humaines-martigny-b444d5b9"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-c93263f7-4f99-48e9-8428-91f1a0f73765",
@@ -9508,9 +9656,9 @@
       "slug": "addetto-sondatore-geo-edil-sa-rancate-47d2fb5e",
       "slugByLocale": {
         "it": "addetto-sondatore-geo-edil-sa-rancate-47d2fb5e",
-        "en": "addetto-sondatore-geo-edil-sa-rancate-47d2fb5e",
-        "de": "addetto-sondatore-geo-edil-sa-rancate-47d2fb5e",
-        "fr": "addetto-sondatore-geo-edil-sa-rancate-47d2fb5e"
+        "en": "associate-sondatore-geo-edil-sa-rancate-47d2fb5e",
+        "de": "mitarbeiter-sondatore-geo-edil-sa-rancate-47d2fb5e",
+        "fr": "prepose-sondatore-geo-edil-sa-rancate-47d2fb5e"
       },
       "slugDisambiguator": "47d2fb5e",
       "company": "Geo-Edil SA",
@@ -9574,16 +9722,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "addetto-sondatore-geo-edil-sa-rancate-47d2fb5e"
+        ],
+        "de": [
+          "addetto-sondatore-geo-edil-sa-rancate-47d2fb5e"
+        ],
+        "fr": [
+          "addetto-sondatore-geo-edil-sa-rancate-47d2fb5e"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-508c0c2d-e7d2-477e-938b-c9534d7428dd",
-      "slug": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana",
+      "slug": "apprendistato-cuoco-o-cuoca-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana-508c0c2d",
       "slugByLocale": {
-        "de": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-508c0c2d",
-        "it": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana",
-        "en": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-508c0c2d",
-        "fr": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-508c0c2d"
+        "de": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana",
+        "it": "apprendistato-cuoco-o-cuoca-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana-508c0c2d",
+        "en": "cook-apprenticeship-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana-508c0c2d",
+        "fr": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana"
       },
       "slugDisambiguator": "508c0c2d",
       "company": "Hôpitaux universitaires de Genève (HUG)",
@@ -9634,6 +9793,16 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-508c0c2d",
+          "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana"
+        ],
+        "en": [
+          "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-508c0c2d"
+        ],
+        "de": [
+          "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-508c0c2d"
+        ],
+        "fr": [
           "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-508c0c2d"
         ]
       },
@@ -9965,12 +10134,12 @@
     },
     {
       "id": "seco-jobroom-6157eb59-e8d5-4ea9-9d0b-99a3465d763a",
-      "slug": "servicetechniker-ol-m-w-d-50-70-region-engadin-soprak-personal-ag-st-moritz",
+      "slug": "tecnico-di-assistenza-per-olio-m-f-d-50-70-regione-engadina-soprak-personal-ag-st-moritz-6157eb59",
       "slugByLocale": {
-        "de": "servicetechniker-ol-m-w-d-50-70-region-engadin-soprak-personal-ag-st-moritz-6157eb59",
-        "it": "servicetechniker-ol-m-w-d-50-70-region-engadin-soprak-personal-ag-st-moritz",
-        "en": "servicetechniker-ol-m-w-d-50-70-region-engadin-soprak-personal-ag-st-moritz-6157eb59",
-        "fr": "servicetechniker-ol-m-w-d-50-70-region-engadin-soprak-personal-ag-st-moritz-6157eb59"
+        "de": "servicetechniker-ol-m-w-d-50-70-region-engadin-soprak-personal-ag-st-moritz",
+        "it": "tecnico-di-assistenza-per-olio-m-f-d-50-70-regione-engadina-soprak-personal-ag-st-moritz-6157eb59",
+        "en": "oil-service-technician-m-f-d-50-70-engadin-region-soprak-personal-ag-st-moritz-6157eb59",
+        "fr": "technicien-de-maintenance-en-chauffage-au-mazout-h-f-d-50-70-region-de-l-engadine-soprak-personal-ag-st-moritz-6157eb59"
       },
       "slugDisambiguator": "6157eb59",
       "company": "Soprak Personal AG",
@@ -10020,6 +10189,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-ol-m-w-d-50-70-region-engadin-soprak-personal-ag-st-moritz-6157eb59",
+          "servicetechniker-ol-m-w-d-50-70-region-engadin-soprak-personal-ag-st-moritz"
+        ],
+        "en": [
+          "servicetechniker-ol-m-w-d-50-70-region-engadin-soprak-personal-ag-st-moritz-6157eb59"
+        ],
+        "de": [
+          "servicetechniker-ol-m-w-d-50-70-region-engadin-soprak-personal-ag-st-moritz-6157eb59"
+        ],
+        "fr": [
           "servicetechniker-ol-m-w-d-50-70-region-engadin-soprak-personal-ag-st-moritz-6157eb59"
         ]
       },
@@ -10043,7 +10222,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-10-31T22:00:02.073Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-62af4099-623b-43ee-bdec-4ce2ca5fb837",
@@ -10442,8 +10621,8 @@
       "slugByLocale": {
         "de": "fisioterapista-prime-international-jobs-by-von-arx-locarno-798d0c9b",
         "it": "fisioterapista-prime-international-jobs-by-von-arx-locarno-798d0c9b",
-        "en": "fisioterapista-prime-international-jobs-by-von-arx-locarno-798d0c9b",
-        "fr": "fisioterapista-prime-international-jobs-by-von-arx-locarno-798d0c9b"
+        "en": "physiotherapist-prime-international-jobs-by-von-arx-locarno-798d0c9b",
+        "fr": "physiotherapeute-prime-international-jobs-by-von-arx-locarno-798d0c9b"
       },
       "slugDisambiguator": "798d0c9b",
       "company": "Prime International Jobs by von Arx",
@@ -10507,16 +10686,24 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "fisioterapista-prime-international-jobs-by-von-arx-locarno-798d0c9b"
+        ],
+        "fr": [
+          "fisioterapista-prime-international-jobs-by-von-arx-locarno-798d0c9b"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-82cdaec2-aba0-408c-a917-eb97cfb34fa7",
-      "slug": "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
+      "slug": "tecnico-a-di-impianti-per-edifici-responsabile-di-progetto-hlks-100-mw-excellent-personaldienstleistungen-ag-82cdaec2",
       "slugByLocale": {
         "de": "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-82cdaec2",
-        "it": "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
-        "en": "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-82cdaec2",
-        "fr": "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-82cdaec2"
+        "it": "tecnico-a-di-impianti-per-edifici-responsabile-di-progetto-hlks-100-mw-excellent-personaldienstleistungen-ag-82cdaec2",
+        "en": "building-services-technician-project-manager-hvac-100-mw-excellent-personaldienstleistungen-ag-termine-82cdaec2",
+        "fr": "technicien-ne-du-batiment-chef-fe-de-projet-cvc-sanitaire-100-h-f-excellent-personaldienstleistungen-ag-termine-82cdaec2"
       },
       "slugDisambiguator": "82cdaec2",
       "company": "Excellent Personaldienstleistungen AG",
@@ -10567,11 +10754,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-82cdaec2",
+          "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine"
+        ],
+        "en": [
+          "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-82cdaec2"
+        ],
+        "fr": [
           "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-82cdaec2"
         ]
       },
       "previousSlugs": [
-        "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-82cdaec2"
+        "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-82cdaec2",
+        "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine"
       ],
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -10590,7 +10785,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-10-31T22:00:02.073Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-88966685-6088-4fb9-b617-0e6c36c68133",
@@ -11739,12 +11934,12 @@
     },
     {
       "id": "seco-jobroom-bc993381-ba69-4c40-ae16-2a4f5327f036",
-      "slug": "electrical-engineer-m-f-collardi-brig-bc993381",
+      "slug": "electrical-ingegnere-m-f-collardi-brig-bc993381",
       "slugByLocale": {
         "de": "electrical-engineer-m-f-collardi-brig-bc993381",
-        "it": "electrical-engineer-m-f-collardi-brig-bc993381",
+        "it": "electrical-ingegnere-m-f-collardi-brig-bc993381",
         "en": "electrical-engineer-m-f-collardi-brig-bc993381",
-        "fr": "electrical-engineer-m-f-collardi-brig-bc993381"
+        "fr": "electrical-ingenieur-m-f-collardi-brig-bc993381"
       },
       "slugDisambiguator": "bc993381",
       "company": "Collardi",
@@ -11810,14 +12005,22 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "electrical-engineer-m-f-collardi-brig-bc993381"
+        ],
+        "fr": [
+          "electrical-engineer-m-f-collardi-brig-bc993381"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-be992831-a7c2-4783-80ca-c7407509e210",
-      "slug": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-les-sources-be992831",
+      "slug": "community-health-and-care-assistant-100-cfc-tertianum-les-sources-saxon-be992831",
       "slugByLocale": {
         "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-les-sources-be992831",
-        "it": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-les-sources-be992831",
+        "it": "community-health-and-care-assistant-100-cfc-tertianum-les-sources-saxon-be992831",
         "en": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-les-sources-be992831",
         "de": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-les-sources-be992831"
       },
@@ -11884,7 +12087,12 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-les-sources-be992831"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-bff00dce-3b80-438d-9447-ca73a642f65b",
@@ -13178,12 +13386,12 @@
     },
     {
       "id": "seco-jobroom-09115a25-cc06-496e-9e0b-cba148ceef8c",
-      "slug": "logistics-specialist-80-100-m-w-d-lonza-group-visp-09115a25",
+      "slug": "logistica-specialista-80-100-m-w-d-lonza-group-visp-09115a25",
       "slugByLocale": {
         "de": "logistics-specialist-80-100-m-w-d-lonza-group-visp-09115a25",
-        "it": "logistics-specialist-80-100-m-w-d-lonza-group-visp-09115a25",
+        "it": "logistica-specialista-80-100-m-w-d-lonza-group-visp-09115a25",
         "en": "logistics-specialist-80-100-m-w-d-lonza-group-visp-09115a25",
-        "fr": "logistics-specialist-80-100-m-w-d-lonza-group-visp-09115a25"
+        "fr": "logistique-specialiste-80-100-m-w-d-lonza-group-visp-09115a25"
       },
       "slugDisambiguator": "09115a25",
       "company": "Lonza Group",
@@ -13249,7 +13457,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "logistics-specialist-80-100-m-w-d-lonza-group-visp-09115a25"
+        ],
+        "fr": [
+          "logistics-specialist-80-100-m-w-d-lonza-group-visp-09115a25"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-0a7968e9-71f6-44ac-90be-eb691a4ed4ac",
@@ -13557,8 +13773,8 @@
       "slugByLocale": {
         "de": "montage-elektriker-efz-m-w-d-baumont-ag-zizers-0e559079",
         "it": "montage-elektriker-efz-m-w-d-baumont-ag-zizers-0e559079",
-        "en": "montage-elektriker-efz-m-w-d-baumont-ag-zizers-0e559079",
-        "fr": "montage-elektriker-efz-m-w-d-baumont-ag-zizers-0e559079"
+        "en": "assembly-electrician-efz-m-f-d-baumont-ag-zizers-0e559079",
+        "fr": "assemblage-electricien-efz-h-f-d-baumont-ag-zizers-0e559079"
       },
       "slugDisambiguator": "0e559079",
       "company": "Baumont AG",
@@ -13623,7 +13839,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "montage-elektriker-efz-m-w-d-baumont-ag-zizers-0e559079"
+        ],
+        "fr": [
+          "montage-elektriker-efz-m-w-d-baumont-ag-zizers-0e559079"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-19587b80-b857-4b6e-a9e8-87c8d56a7db9",
@@ -14438,7 +14662,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-416fa30f-1f70-432b-aa43-c223a77e4171",
@@ -14447,7 +14671,7 @@
         "de": "quality-manager-huntsman-advanced-materials-monthey-416fa30f",
         "it": "quality-manager-huntsman-advanced-materials-monthey-416fa30f",
         "en": "quality-manager-huntsman-advanced-materials-monthey-416fa30f",
-        "fr": "quality-manager-huntsman-advanced-materials-monthey-416fa30f"
+        "fr": "qualite-manager-huntsman-advanced-materials-monthey-416fa30f"
       },
       "slugDisambiguator": "416fa30f",
       "company": "Huntsman Advanced Materials",
@@ -14513,7 +14737,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "quality-manager-huntsman-advanced-materials-monthey-416fa30f"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-49f9251b-9338-45eb-ad29-dc1e5593026c",
@@ -14522,7 +14751,7 @@
         "de": "plant-engineer-or-plant-technician-80-100-m-w-d-lonza-group-visp-49f9251b",
         "it": "plant-engineer-or-plant-technician-80-100-m-w-d-lonza-group-visp-49f9251b",
         "en": "plant-engineer-or-plant-technician-80-100-m-w-d-lonza-group-visp-49f9251b",
-        "fr": "plant-engineer-or-plant-technician-80-100-m-w-d-lonza-group-visp-49f9251b"
+        "fr": "plant-ingenieur-or-plant-technicien-80-100-m-w-d-lonza-group-visp-49f9251b"
       },
       "slugDisambiguator": "49f9251b",
       "company": "Lonza Group",
@@ -14588,7 +14817,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "plant-engineer-or-plant-technician-80-100-m-w-d-lonza-group-visp-49f9251b"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-4cd4b442-ae16-4cdb-8531-acddb07ea3f1",
@@ -15581,8 +15815,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-efz-m-w-work-shop-personal-st-gallen-gmbh-chur-7799aabc",
         "it": "installatore-trice-elettrico-a-cfc-m-w-d-work-shop-personal-st-gallen-gmbh-chur",
-        "en": "elektroinstallateur-efz-m-w-work-shop-personal-st-gallen-gmbh-chur-7799aabc",
-        "fr": "elektroinstallateur-efz-m-w-work-shop-personal-st-gallen-gmbh-chur-7799aabc"
+        "en": "electrical-installer-efz-m-f-work-shop-personal-st-gallen-gmbh-chur-7799aabc",
+        "fr": "installateur-electricien-cfc-h-f-work-shop-personal-st-gallen-gmbh-chur-7799aabc"
       },
       "slugDisambiguator": "7799aabc",
       "company": "work-shop Personal St. Gallen GmbH",
@@ -15633,6 +15867,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-efz-m-w-work-shop-personal-st-gallen-gmbh-chur-7799aabc"
+        ],
+        "en": [
+          "elektroinstallateur-efz-m-w-work-shop-personal-st-gallen-gmbh-chur-7799aabc"
+        ],
+        "fr": [
+          "elektroinstallateur-efz-m-w-work-shop-personal-st-gallen-gmbh-chur-7799aabc"
         ]
       },
       "previousSlugs": [
@@ -15655,7 +15895,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-10-31T22:00:02.073Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-77bf4761-6538-4182-85de-bd92687bb968",
@@ -15888,8 +16128,8 @@
       "slugByLocale": {
         "de": "projektleiter-in-bauherrenvertreter-in-coop-trading-termine-7b408ab4",
         "it": "responsabile-di-progetto-bauherrenvertreter-in-coop-trading-termine",
-        "en": "projektleiter-in-bauherrenvertreter-in-coop-trading-termine-7b408ab4",
-        "fr": "projektleiter-in-bauherrenvertreter-in-coop-trading-termine-7b408ab4"
+        "en": "project-manager-bauherrenvertreter-in-coop-trading-termine-7b408ab4",
+        "fr": "chef-de-projet-bauherrenvertreter-in-coop-trading-termine-7b408ab4"
       },
       "slugDisambiguator": "7b408ab4",
       "company": "Coop Trading",
@@ -15940,6 +16180,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-bauherrenvertreter-in-coop-trading-termine-7b408ab4"
+        ],
+        "en": [
+          "projektleiter-in-bauherrenvertreter-in-coop-trading-termine-7b408ab4"
+        ],
+        "fr": [
           "projektleiter-in-bauherrenvertreter-in-coop-trading-termine-7b408ab4"
         ]
       },
@@ -16574,10 +16820,10 @@
     },
     {
       "id": "seco-jobroom-922a5588-51b3-4cb9-a143-e7bcfa7d2959",
-      "slug": "schreiner-efz-m-w-d-adecco-glis-922a5588",
+      "slug": "schreiner-cfc-m-w-d-adecco-glis-922a5588",
       "slugByLocale": {
         "de": "schreiner-efz-m-w-d-adecco-glis-922a5588",
-        "it": "schreiner-efz-m-w-d-adecco-glis-922a5588",
+        "it": "schreiner-cfc-m-w-d-adecco-glis-922a5588",
         "en": "schreiner-efz-m-w-d-adecco-glis-922a5588",
         "fr": "schreiner-efz-m-w-d-adecco-glis-922a5588"
       },
@@ -16645,7 +16891,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-efz-m-w-d-adecco-glis-922a5588"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-923dd4ce-40ed-4201-ab4f-d0248bbdcb3a",
@@ -17183,7 +17434,7 @@
       "id": "seco-jobroom-afbde247-876d-4d6e-9bf9-031c8a8bf885",
       "slug": "responsabile-di-cantiere-g-l-partner-ag-chur-afbde247",
       "slugByLocale": {
-        "de": "bauleiter-in-g-l-partner-ag-chur-afbde247",
+        "de": "bauleiter-in-g-l-partner-ag-chur",
         "it": "responsabile-di-cantiere-g-l-partner-ag-chur-afbde247",
         "en": "construction-site-manager-g-l-partner-ag-chur-afbde247",
         "fr": "conducteur-trice-de-travaux-g-l-partner-ag-chur-afbde247"
@@ -17234,6 +17485,9 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "bauleiter-in-g-l-partner-ag-chur-afbde247"
+        ],
+        "de": [
           "bauleiter-in-g-l-partner-ag-chur-afbde247"
         ]
       },
@@ -17777,12 +18031,12 @@
     },
     {
       "id": "seco-jobroom-c105401f-65d4-415e-82ac-7d0f3ec78319",
-      "slug": "plant-engineer-oe-hays-schweiz-ag-visp-c105401f",
+      "slug": "plant-ingegnere-oe-hays-schweiz-ag-visp-c105401f",
       "slugByLocale": {
         "de": "plant-engineer-oe-hays-schweiz-ag-visp-c105401f",
-        "it": "plant-engineer-oe-hays-schweiz-ag-visp-c105401f",
+        "it": "plant-ingegnere-oe-hays-schweiz-ag-visp-c105401f",
         "en": "plant-engineer-oe-hays-schweiz-ag-visp-c105401f",
-        "fr": "plant-engineer-oe-hays-schweiz-ag-visp-c105401f"
+        "fr": "plant-ingenieur-oe-hays-schweiz-ag-visp-c105401f"
       },
       "slugDisambiguator": "c105401f",
       "company": "Hays (Schweiz) AG",
@@ -17848,7 +18102,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "plant-engineer-oe-hays-schweiz-ag-visp-c105401f"
+        ],
+        "fr": [
+          "plant-engineer-oe-hays-schweiz-ag-visp-c105401f"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-c4158c85-f27c-4315-bfb0-45daf960b818",
@@ -17856,8 +18118,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-efz-100-ipersonal-tasch-c4158c85",
         "it": "installatore-trice-elettrico-a-in-cfc-100-ipersonal-tasch",
-        "en": "elektroinstallateur-in-efz-100-ipersonal-tasch-c4158c85",
-        "fr": "elektroinstallateur-in-efz-100-ipersonal-tasch-c4158c85"
+        "en": "electrical-installer-efz-100-ipersonal-tasch-c4158c85",
+        "fr": "installateur-trice-electricien-ne-efz-100-ipersonal-tasch-c4158c85"
       },
       "slugDisambiguator": "c4158c85",
       "company": "iPersonal",
@@ -17907,6 +18169,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-efz-100-ipersonal-tasch-c4158c85"
+        ],
+        "en": [
+          "elektroinstallateur-in-efz-100-ipersonal-tasch-c4158c85"
+        ],
+        "fr": [
           "elektroinstallateur-in-efz-100-ipersonal-tasch-c4158c85"
         ]
       },
@@ -18993,10 +19261,10 @@
     },
     {
       "id": "seco-jobroom-00359f4f-3657-42ff-9495-3c26a3ef4e35",
-      "slug": "lean-six-sigma-team-leader-m-f-d-jabil-mezzovico-00359f4f",
+      "slug": "lean-six-sigma-capo-squadra-m-f-d-jabil-mezzovico-00359f4f",
       "slugByLocale": {
         "de": "lean-six-sigma-team-leader-m-f-d-jabil-mezzovico-00359f4f",
-        "it": "lean-six-sigma-team-leader-m-f-d-jabil-mezzovico-00359f4f",
+        "it": "lean-six-sigma-capo-squadra-m-f-d-jabil-mezzovico-00359f4f",
         "en": "lean-six-sigma-team-leader-m-f-d-jabil-mezzovico-00359f4f",
         "fr": "lean-six-sigma-team-leader-m-f-d-jabil-mezzovico-00359f4f"
       },
@@ -19064,7 +19332,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lean-six-sigma-team-leader-m-f-d-jabil-mezzovico-00359f4f"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-075ed635-a82f-4ff7-a8b9-170e428ddf52",
@@ -19446,7 +19719,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-04T21:49:10.043Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-1e4603db-729a-4d98-ba40-67b7f4a1b167",
@@ -20130,9 +20403,9 @@
       "slug": "tecnico-a-di-rete-esercito-svizzero-comando-ciber-cdo-ciber-sion-4ec32ad0",
       "slugByLocale": {
         "it": "tecnico-a-di-rete-esercito-svizzero-comando-ciber-cdo-ciber-sion-4ec32ad0",
-        "en": "tecnico-a-di-rete-esercito-svizzero-comando-ciber-cdo-ciber-sion-4ec32ad0",
-        "de": "tecnico-a-di-rete-esercito-svizzero-comando-ciber-cdo-ciber-sion-4ec32ad0",
-        "fr": "tecnico-a-di-rete-esercito-svizzero-comando-ciber-cdo-ciber-sion-4ec32ad0"
+        "en": "technician-a-di-rete-esercito-svizzero-comando-ciber-cdo-ciber-sion-4ec32ad0",
+        "de": "techniker-a-di-rete-esercito-svizzero-comando-ciber-cdo-ciber-sion-4ec32ad0",
+        "fr": "technicien-a-di-rete-esercito-svizzero-comando-ciber-cdo-ciber-sion-4ec32ad0"
       },
       "slugDisambiguator": "4ec32ad0",
       "company": "Esercito svizzero - Comando Ciber Cdo Ciber",
@@ -20196,7 +20469,18 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "tecnico-a-di-rete-esercito-svizzero-comando-ciber-cdo-ciber-sion-4ec32ad0"
+        ],
+        "de": [
+          "tecnico-a-di-rete-esercito-svizzero-comando-ciber-cdo-ciber-sion-4ec32ad0"
+        ],
+        "fr": [
+          "tecnico-a-di-rete-esercito-svizzero-comando-ciber-cdo-ciber-sion-4ec32ad0"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-5b4ba4ac-cc01-4c29-9122-f2a70d5dc3ca",
@@ -20429,10 +20713,10 @@
     },
     {
       "id": "seco-jobroom-73ae2446-0f56-4d51-a0cf-ae71d9d6f3bb",
-      "slug": "sales-consultant-w-m-d-vs-rent-a-person-beratungs-ag-visp-73ae2446",
+      "slug": "sales-consulente-w-m-d-vs-rent-a-person-beratungs-ag-visp-73ae2446",
       "slugByLocale": {
         "de": "sales-consultant-w-m-d-vs-rent-a-person-beratungs-ag-visp-73ae2446",
-        "it": "sales-consultant-w-m-d-vs-rent-a-person-beratungs-ag-visp-73ae2446",
+        "it": "sales-consulente-w-m-d-vs-rent-a-person-beratungs-ag-visp-73ae2446",
         "en": "sales-consultant-w-m-d-vs-rent-a-person-beratungs-ag-visp-73ae2446",
         "fr": "sales-consultant-w-m-d-vs-rent-a-person-beratungs-ag-visp-73ae2446"
       },
@@ -20500,7 +20784,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-consultant-w-m-d-vs-rent-a-person-beratungs-ag-visp-73ae2446"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-76cd8ea2-8d0e-4a9d-a5c7-43d94126326f",
@@ -20579,12 +20868,12 @@
     },
     {
       "id": "seco-jobroom-8432b2cc-6fdd-4ba9-91c6-1203c97c4a0e",
-      "slug": "dachdecker-m-w-d-provia-personal-ag-chur-8432b2cc",
+      "slug": "roofing-m-f-d-provia-personal-ag-chur-8432b2cc",
       "slugByLocale": {
         "de": "dachdecker-m-w-d-provia-personal-ag-chur-8432b2cc",
-        "it": "dachdecker-m-w-d-provia-personal-ag-chur-8432b2cc",
+        "it": "roofing-m-f-d-provia-personal-ag-chur-8432b2cc",
         "en": "dachdecker-m-w-d-provia-personal-ag-chur-8432b2cc",
-        "fr": "dachdecker-m-w-d-provia-personal-ag-chur-8432b2cc"
+        "fr": "toiture-h-f-d-provia-personal-ag-chur-8432b2cc"
       },
       "slugDisambiguator": "8432b2cc",
       "company": "Provia Personal AG",
@@ -20649,7 +20938,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-m-w-d-provia-personal-ag-chur-8432b2cc"
+        ],
+        "fr": [
+          "dachdecker-m-w-d-provia-personal-ag-chur-8432b2cc"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-86c0c1b2-1976-495a-8cad-964231001d78",
@@ -21424,10 +21721,10 @@
     },
     {
       "id": "seco-jobroom-c2a1d2bd-e4ce-41fb-8460-ade9422ed8d6",
-      "slug": "sales-consultant-w-m-d-vs-rent-a-person-personalberatungs-ag-visp-c2a1d2bd",
+      "slug": "sales-consulente-w-m-d-vs-rent-a-person-personalberatungs-ag-visp-c2a1d2bd",
       "slugByLocale": {
         "de": "sales-consultant-w-m-d-vs-rent-a-person-personalberatungs-ag-visp-c2a1d2bd",
-        "it": "sales-consultant-w-m-d-vs-rent-a-person-personalberatungs-ag-visp-c2a1d2bd",
+        "it": "sales-consulente-w-m-d-vs-rent-a-person-personalberatungs-ag-visp-c2a1d2bd",
         "en": "sales-consultant-w-m-d-vs-rent-a-person-personalberatungs-ag-visp-c2a1d2bd",
         "fr": "sales-consultant-w-m-d-vs-rent-a-person-personalberatungs-ag-visp-c2a1d2bd"
       },
@@ -21495,7 +21792,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-consultant-w-m-d-vs-rent-a-person-personalberatungs-ag-visp-c2a1d2bd"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-c969e6d2-af91-45a5-98d2-72c4afd29138",
@@ -21965,8 +22267,8 @@
       "slugByLocale": {
         "de": "elektroplaner-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-df70162d",
         "it": "progettista-elettrico-a-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-e3b9d4d6b6",
-        "en": "elektroplaner-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-df70162d",
-        "fr": "elektroplaner-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-df70162d"
+        "en": "electrical-planner-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-df70162d",
+        "fr": "planificateur-trice-electrique-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-df70162d"
       },
       "slugDisambiguator": "df70162d",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -22018,6 +22320,12 @@
         "it": [
           "elektroplaner-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-df70162d",
           "progettista-elettrico-a-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+        ],
+        "en": [
+          "elektroplaner-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-df70162d"
+        ],
+        "fr": [
+          "elektroplaner-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-df70162d"
         ]
       },
       "previousSlugs": [
@@ -22044,12 +22352,12 @@
     },
     {
       "id": "seco-jobroom-e2e2cbb7-4056-41cd-9f2b-0f5a6ded1f6f",
-      "slug": "dachdecker-m-w-d-provia-personal-ag-glis-e2e2cbb7",
+      "slug": "roofing-m-f-d-provia-personal-ag-glis-e2e2cbb7",
       "slugByLocale": {
         "de": "dachdecker-m-w-d-provia-personal-ag-glis-e2e2cbb7",
-        "it": "dachdecker-m-w-d-provia-personal-ag-glis-e2e2cbb7",
+        "it": "roofing-m-f-d-provia-personal-ag-glis-e2e2cbb7",
         "en": "dachdecker-m-w-d-provia-personal-ag-glis-e2e2cbb7",
-        "fr": "dachdecker-m-w-d-provia-personal-ag-glis-e2e2cbb7"
+        "fr": "toiture-h-f-d-provia-personal-ag-glis-e2e2cbb7"
       },
       "slugDisambiguator": "e2e2cbb7",
       "company": "Provia Personal AG",
@@ -22114,7 +22422,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-m-w-d-provia-personal-ag-glis-e2e2cbb7"
+        ],
+        "fr": [
+          "dachdecker-m-w-d-provia-personal-ag-glis-e2e2cbb7"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-e54b9d20-9c46-4b7c-908c-0fa3b2dc0701",
@@ -22280,8 +22596,8 @@
       "slugByLocale": {
         "de": "elektroplaner-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-fcc53297",
         "it": "progettista-elettrico-a-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-9b77211398",
-        "en": "elektroplaner-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-fcc53297",
-        "fr": "elektroplaner-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-fcc53297"
+        "en": "electrical-planner-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-fcc53297",
+        "fr": "planificateur-trice-electrique-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-fcc53297"
       },
       "slugDisambiguator": "fcc53297",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -22333,6 +22649,12 @@
         "it": [
           "elektroplaner-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-fcc53297",
           "progettista-elettrico-a-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+        ],
+        "en": [
+          "elektroplaner-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-fcc53297"
+        ],
+        "fr": [
+          "elektroplaner-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-fcc53297"
         ]
       },
       "previousSlugs": [
@@ -26023,12 +26345,12 @@
     },
     {
       "id": "seco-jobroom-ebb55e2c-8e37-45d6-a695-5bc200f93b10",
-      "slug": "automatiker-schaltschrankbauer-elektrotechniker-oberwallis-work4you-ag-visp-ebb55e2c",
+      "slug": "tecnico-di-automazione-costruttore-di-quadri-elettrici-tecnico-elettrotecnico-alto-vallese-work4you-ag-visp-ebb55e2c",
       "slugByLocale": {
         "de": "automatiker-schaltschrankbauer-elektrotechniker-oberwallis-work4you-ag-visp-ebb55e2c",
-        "it": "automatiker-schaltschrankbauer-elektrotechniker-oberwallis-work4you-ag-visp-ebb55e2c",
-        "en": "automatiker-schaltschrankbauer-elektrotechniker-oberwallis-work4you-ag-visp-ebb55e2c",
-        "fr": "automatiker-schaltschrankbauer-elektrotechniker-oberwallis-work4you-ag-visp-ebb55e2c"
+        "it": "tecnico-di-automazione-costruttore-di-quadri-elettrici-tecnico-elettrotecnico-alto-vallese-work4you-ag-visp-ebb55e2c",
+        "en": "automation-technician-control-cabinet-builder-electrical-engineer-upper-valais-work4you-ag-visp-ebb55e2c",
+        "fr": "automaticien-monteur-de-tableaux-electriques-technicien-en-electrotechnique-haut-valais-work4you-ag-visp-ebb55e2c"
       },
       "slugDisambiguator": "ebb55e2c",
       "company": "Work4You AG",
@@ -26095,7 +26417,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-08T21:33:53.573Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-schaltschrankbauer-elektrotechniker-oberwallis-work4you-ag-visp-ebb55e2c"
+        ],
+        "en": [
+          "automatiker-schaltschrankbauer-elektrotechniker-oberwallis-work4you-ag-visp-ebb55e2c"
+        ],
+        "fr": [
+          "automatiker-schaltschrankbauer-elektrotechniker-oberwallis-work4you-ag-visp-ebb55e2c"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-eefbc95b-ec14-4473-8ca0-04dce48ffa49",
@@ -26271,12 +26604,12 @@
     },
     {
       "id": "seco-jobroom-fe9bfe31-5197-4bc2-88c8-f2790a0e439a",
-      "slug": "mechatroniker-automatiker-kalte-oberwallis-a-100-work4you-ag-visp-fe9bfe31",
+      "slug": "meccatronico-tecnico-di-automazione-della-refrigerazione-alto-vallese-a-100-work4you-ag-visp-fe9bfe31",
       "slugByLocale": {
         "de": "mechatroniker-automatiker-kalte-oberwallis-a-100-work4you-ag-visp-fe9bfe31",
-        "it": "mechatroniker-automatiker-kalte-oberwallis-a-100-work4you-ag-visp-fe9bfe31",
-        "en": "mechatroniker-automatiker-kalte-oberwallis-a-100-work4you-ag-visp-fe9bfe31",
-        "fr": "mechatroniker-automatiker-kalte-oberwallis-a-100-work4you-ag-visp-fe9bfe31"
+        "it": "meccatronico-tecnico-di-automazione-della-refrigerazione-alto-vallese-a-100-work4you-ag-visp-fe9bfe31",
+        "en": "mechatronics-technician-automation-technician-refrigeration-upper-valais-a-100-work4you-ag-visp-fe9bfe31",
+        "fr": "mecatronicien-automaticien-en-froid-haut-valais-a-100-work4you-ag-visp-fe9bfe31"
       },
       "slugDisambiguator": "fe9bfe31",
       "company": "Work4You AG",
@@ -26341,7 +26674,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-08T21:33:53.573Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mechatroniker-automatiker-kalte-oberwallis-a-100-work4you-ag-visp-fe9bfe31"
+        ],
+        "en": [
+          "mechatroniker-automatiker-kalte-oberwallis-a-100-work4you-ag-visp-fe9bfe31"
+        ],
+        "fr": [
+          "mechatroniker-automatiker-kalte-oberwallis-a-100-work4you-ag-visp-fe9bfe31"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-00a04810-3581-4421-a809-79fa7842981f",
@@ -27354,10 +27698,10 @@
     },
     {
       "id": "seco-jobroom-1af60995-17e9-43d1-bd47-714caeeca565",
-      "slug": "automatiker-in-efz-m-w-d-adecco-klosters-1af60995",
+      "slug": "automatiker-in-cfc-m-w-d-adecco-klosters-1af60995",
       "slugByLocale": {
         "de": "automatiker-in-efz-m-w-d-adecco-klosters-1af60995",
-        "it": "automatiker-in-efz-m-w-d-adecco-klosters-1af60995",
+        "it": "automatiker-in-cfc-m-w-d-adecco-klosters-1af60995",
         "en": "automatiker-in-efz-m-w-d-adecco-klosters-1af60995",
         "fr": "automatiker-in-efz-m-w-d-adecco-klosters-1af60995"
       },
@@ -27425,7 +27769,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-in-efz-m-w-d-adecco-klosters-1af60995"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-1bc393a7-7ea1-4f0b-8d5e-74edadf43976",
@@ -27857,7 +28206,7 @@
       "slugByLocale": {
         "it": "construction-manager-edilizia-costruzione-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-eb261b4b6f",
         "en": "construction-manager-building-construction-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-252f3e1d",
-        "de": "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-252f3e1d",
+        "de": "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "fr": "gestionnaire-de-construction-construction-de-batiments-h-f-d-80-100-muntener-thomas-personal-und-252f3e1d"
       },
       "slugDisambiguator": "252f3e1d",
@@ -27926,7 +28275,8 @@
           "construction-manager-building-construction-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-3afb94a3"
         ],
         "de": [
-          "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-3afb94a3"
+          "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-3afb94a3",
+          "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-252f3e1d"
         ],
         "fr": [
           "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-252f3e1d",
@@ -28208,7 +28558,7 @@
       "slug": "installatore-trice-sanitario-a-100-provia-personal-ag-sion-35248f32",
       "slugByLocale": {
         "it": "installatore-trice-sanitario-a-100-provia-personal-ag-sion-35248f32",
-        "en": "sanitarinstallateur-in-100-provia-personal-ag-sion-35248f32",
+        "en": "plumber-100-provia-personal-ag-sion-35248f32",
         "de": "sanitarinstallateur-in-100-provia-personal-ag-sion-35248f32",
         "fr": "installateur-sanitaire-installatrice-sanitaire-100-provia-personal-ag-sion-35248f32"
       },
@@ -28264,6 +28614,9 @@
           "sanitarinstallateur-in-100-provia-personal-ag-sion-35248f32"
         ],
         "fr": [
+          "sanitarinstallateur-in-100-provia-personal-ag-sion-35248f32"
+        ],
+        "en": [
           "sanitarinstallateur-in-100-provia-personal-ag-sion-35248f32"
         ]
       },
@@ -28770,10 +29123,10 @@
     },
     {
       "id": "seco-jobroom-4bcb01fd-679c-4f92-8597-779486164aca",
-      "slug": "automatiker-in-efz-m-w-d-adecco-grusch-4bcb01fd",
+      "slug": "automatiker-in-cfc-m-w-d-adecco-grusch-4bcb01fd",
       "slugByLocale": {
         "de": "automatiker-in-efz-m-w-d-adecco-grusch-4bcb01fd",
-        "it": "automatiker-in-efz-m-w-d-adecco-grusch-4bcb01fd",
+        "it": "automatiker-in-cfc-m-w-d-adecco-grusch-4bcb01fd",
         "en": "automatiker-in-efz-m-w-d-adecco-grusch-4bcb01fd",
         "fr": "automatiker-in-efz-m-w-d-adecco-grusch-4bcb01fd"
       },
@@ -28841,7 +29194,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-in-efz-m-w-d-adecco-grusch-4bcb01fd"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-501ce98e-45d8-4d49-a220-f6cbe9bdc6c6",
@@ -29471,10 +29829,10 @@
     },
     {
       "id": "seco-jobroom-68820b1a-3dc5-44c8-aba3-00707f013ac0",
-      "slug": "netzelektriker-efz-adecco-thusis-68820b1a",
+      "slug": "netzelektriker-cfc-adecco-thusis-68820b1a",
       "slugByLocale": {
         "de": "netzelektriker-efz-adecco-thusis-68820b1a",
-        "it": "netzelektriker-efz-adecco-thusis-68820b1a",
+        "it": "netzelektriker-cfc-adecco-thusis-68820b1a",
         "en": "netzelektriker-efz-adecco-thusis-68820b1a",
         "fr": "netzelektriker-efz-adecco-thusis-68820b1a"
       },
@@ -29542,7 +29900,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "netzelektriker-efz-adecco-thusis-68820b1a"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-76442e16-df87-4e81-bb0e-7537bb508025",
@@ -31639,7 +32002,7 @@
       "slugByLocale": {
         "it": "team-leader-cloud-services-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-522e67eb8e",
         "en": "team-leader-cloud-services-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-b2a2ddb5",
-        "de": "teamleiter-cloud-services-m-w-d-80-100-muntener-thomas-personal-und-b2a2ddb5",
+        "de": "teamleiter-cloud-services-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "fr": "team-leader-cloud-services-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-b2a2ddb5"
       },
       "slugDisambiguator": "b2a2ddb5",
@@ -31708,7 +32071,8 @@
           "team-leader-cloud-services-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-f2ed3f43"
         ],
         "de": [
-          "teamleiter-cloud-services-m-w-d-80-100-muntener-thomas-personal-und-f2ed3f43"
+          "teamleiter-cloud-services-m-w-d-80-100-muntener-thomas-personal-und-f2ed3f43",
+          "teamleiter-cloud-services-m-w-d-80-100-muntener-thomas-personal-und-b2a2ddb5"
         ],
         "fr": [
           "teamleiter-cloud-services-m-w-d-80-100-muntener-thomas-personal-und-b2a2ddb5",
@@ -31985,10 +32349,10 @@
     },
     {
       "id": "seco-jobroom-ba4ddeb9-0e06-4e6b-b8eb-376030955e9d",
-      "slug": "netzelektriker-efz-adecco-chur-ba4ddeb9",
+      "slug": "netzelektriker-cfc-adecco-chur-ba4ddeb9",
       "slugByLocale": {
         "de": "netzelektriker-efz-adecco-chur-ba4ddeb9",
-        "it": "netzelektriker-efz-adecco-chur-ba4ddeb9",
+        "it": "netzelektriker-cfc-adecco-chur-ba4ddeb9",
         "en": "netzelektriker-efz-adecco-chur-ba4ddeb9",
         "fr": "netzelektriker-efz-adecco-chur-ba4ddeb9"
       },
@@ -32056,7 +32420,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "netzelektriker-efz-adecco-chur-ba4ddeb9"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-baac761c-0055-4fff-b21f-44368b6e7c98",
@@ -33602,7 +33971,7 @@
       "slug": "installatore-trice-sanitario-a-100-provia-personal-ag-chur-e08aab98",
       "slugByLocale": {
         "it": "installatore-trice-sanitario-a-100-provia-personal-ag-chur-e08aab98",
-        "en": "sanitarinstallateur-in-100-provia-personal-ag-chur-e08aab98",
+        "en": "plumber-100-provia-personal-ag-chur-e08aab98",
         "de": "sanitarinstallateur-in-100-provia-personal-ag-chur-e08aab98",
         "fr": "installateur-sanitaire-installatrice-sanitaire-100-provia-personal-ag-chur-e08aab98"
       },
@@ -33658,6 +34027,9 @@
           "sanitarinstallateur-in-100-provia-personal-ag-chur-e08aab98"
         ],
         "fr": [
+          "sanitarinstallateur-in-100-provia-personal-ag-chur-e08aab98"
+        ],
+        "en": [
           "sanitarinstallateur-in-100-provia-personal-ag-chur-e08aab98"
         ]
       },
@@ -35019,7 +35391,7 @@
         "it": "dessinateur-gc-specialisation-en-structures-100-cdi-h-f-d-adecco-martigny-073f2375",
         "en": "dessinateur-gc-specialisation-en-structures-100-cdi-h-f-d-adecco-martigny-073f2375",
         "de": "dessinateur-gc-specialisation-en-structures-100-cdi-h-f-d-adecco-martigny-073f2375",
-        "fr": "dessinateur-gc-specialisation-en-structures-100-cdi-h-f-d-adecco-martigny-073f2375"
+        "fr": "d-c-s-100-cdi-h-f-d-adecco-martigny-073f2375"
       },
       "slugDisambiguator": "073f2375",
       "company": "Adecco",
@@ -35080,7 +35452,8 @@
           "dessinateur-gc-specialisation-en-structures-100-cdi-h-f-d-adecco-martigny-c433f225"
         ],
         "fr": [
-          "d-c-s-100-cdi-h-f-d-adecco-martigny-c433f225"
+          "d-c-s-100-cdi-h-f-d-adecco-martigny-c433f225",
+          "dessinateur-gc-specialisation-en-structures-100-cdi-h-f-d-adecco-martigny-073f2375"
         ]
       },
       "firstSeenAt": "2026-12-08T21:33:53.573Z",
@@ -38826,7 +39199,7 @@
       "slugByLocale": {
         "it": "servizio-tecnico-m-f-d-in-grigio-adecco-chur-a18b9d88",
         "en": "service-technician-m-f-d-in-graubunden-adecco-chur-a18b9d88",
-        "de": "servicetechniker-m-w-d-in-graubunden-adecco-chur-a18b9d88",
+        "de": "servicetechniker-m-w-d-in-graubunden-adecco-chur",
         "fr": "technicien-de-service-h-f-d-a-graubunden-adecco-chur-a18b9d88"
       },
       "slugDisambiguator": "a18b9d88",
@@ -38894,7 +39267,7 @@
         ],
         "de": [
           "servicetechniker-m-w-d-in-graubunden-adecco-chur-e280fc8c",
-          "servicetechniker-m-w-d-in-graubunden-adecco-chur"
+          "servicetechniker-m-w-d-in-graubunden-adecco-chur-a18b9d88"
         ],
         "fr": [
           "servicetechniker-m-w-d-in-graubunden-adecco-chur-a18b9d88",
@@ -40350,7 +40723,7 @@
       "slugByLocale": {
         "it": "project-manager-plastics-applicazioni-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-448d336ae4",
         "en": "project-manager-plastics-applications-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-d2e3048d",
-        "de": "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-d2e3048d",
+        "de": "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "fr": "gestionnaire-de-projet-applications-en-plastique-h-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-d2e3048d"
       },
       "slugDisambiguator": "d2e3048d",
@@ -40419,7 +40792,8 @@
           "project-manager-plastics-applications-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-3453f98a"
         ],
         "de": [
-          "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-3453f98a"
+          "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-3453f98a",
+          "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-d2e3048d"
         ],
         "fr": [
           "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-d2e3048d",
@@ -40625,7 +40999,7 @@
       "slugByLocale": {
         "it": "consulente-assicurativo-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "en": "insurance-consultant-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-e0a2b292",
-        "de": "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-e0a2b292",
+        "de": "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "fr": "consultant-en-assurance-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-e0a2b292"
       },
       "slugDisambiguator": "e0a2b292",
@@ -40685,6 +41059,9 @@
           "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-e0a2b292"
         ],
         "fr": [
+          "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-e0a2b292"
+        ],
+        "de": [
           "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-e0a2b292"
         ]
       },
@@ -41131,7 +41508,7 @@
       "slugByLocale": {
         "it": "project-manager-sanitary-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "en": "project-manager-sanitary-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-f9258149",
-        "de": "projektleiter-sanitar-m-w-d-80-100-muntener-thomas-personal-und-f9258149",
+        "de": "projektleiter-sanitar-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "fr": "gestionnaire-de-projet-sanitaire-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-f9258149"
       },
       "slugDisambiguator": "f9258149",
@@ -41191,6 +41568,9 @@
           "projektleiter-sanitar-m-w-d-80-100-muntener-thomas-personal-und-f9258149"
         ],
         "fr": [
+          "projektleiter-sanitar-m-w-d-80-100-muntener-thomas-personal-und-f9258149"
+        ],
+        "de": [
           "projektleiter-sanitar-m-w-d-80-100-muntener-thomas-personal-und-f9258149"
         ]
       },
@@ -43111,9 +43491,9 @@
       "slug": "responsabile-di-progetto-heizung-e-o-la-ftung-80a100-mw-excellent-personaldienstleistungen-ag-termine",
       "slugByLocale": {
         "it": "responsabile-di-progetto-heizung-e-o-la-ftung-80a100-mw-excellent-personaldienstleistungen-ag-termine",
-        "en": "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-b356b2e2",
+        "en": "project-manager-heating-and-or-ventilation-80-100-mw-excellent-personaldienstleistungen-ag-termine-b356b2e2",
         "de": "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-b356b2e2",
-        "fr": "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-b356b2e2"
+        "fr": "chef-fe-de-projet-en-chauffage-et-ou-ventilation-80a100-mw-excellent-personaldienstleistungen-ag-termine-b356b2e2"
       },
       "slugDisambiguator": "b356b2e2",
       "company": "Excellent Personaldienstleistungen AG",
@@ -43164,6 +43544,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-b356b2e2"
+        ],
+        "en": [
+          "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-b356b2e2"
+        ],
+        "fr": [
           "projektleiter-in-heizung-und-oder-la-ftung-80a100-mw-excellent-b356b2e2"
         ]
       },
@@ -47910,9 +48296,9 @@
       "slug": "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-84446226",
       "slugByLocale": {
         "it": "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-84446226",
-        "en": "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-84446226",
-        "de": "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-84446226",
-        "fr": "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-84446226"
+        "en": "associate-ai-traslochi-anker-swiss-ticino-ag-curio-84446226",
+        "de": "mitarbeiter-ai-traslochi-anker-swiss-ticino-ag-curio-84446226",
+        "fr": "prepose-ai-traslochi-anker-swiss-ticino-ag-curio-84446226"
       },
       "slugDisambiguator": "84446226",
       "company": "Anker Swiss Ticino AG",
@@ -47976,7 +48362,18 @@
       "streetAddress": "Curio",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-84446226"
+        ],
+        "de": [
+          "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-84446226"
+        ],
+        "fr": [
+          "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-84446226"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-87e35f9a-346d-4ecb-8997-a13fe5112cfe",
@@ -48138,12 +48535,12 @@
     },
     {
       "id": "seco-jobroom-8ef79a89-06ae-4f2d-9651-3a2b57cbaef5",
-      "slug": "luftungsmonteur-m-w-100-impirio-zurich-ag-chur-8ef79a89",
+      "slug": "filetto-di-ventilazione-m-f-100-impirio-zurich-ag-chur-8ef79a89",
       "slugByLocale": {
         "de": "luftungsmonteur-m-w-100-impirio-zurich-ag-chur-8ef79a89",
-        "it": "luftungsmonteur-m-w-100-impirio-zurich-ag-chur-8ef79a89",
-        "en": "luftungsmonteur-m-w-100-impirio-zurich-ag-chur-8ef79a89",
-        "fr": "luftungsmonteur-m-w-100-impirio-zurich-ag-chur-8ef79a89"
+        "it": "filetto-di-ventilazione-m-f-100-impirio-zurich-ag-chur-8ef79a89",
+        "en": "ventilation-fitter-m-f-100-impirio-zurich-ag-chur-8ef79a89",
+        "fr": "montage-de-ventilation-h-f-100-impirio-zurich-ag-chur-8ef79a89"
       },
       "slugDisambiguator": "8ef79a89",
       "company": "IMPIRIO Zürich AG",
@@ -48208,7 +48605,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "luftungsmonteur-m-w-100-impirio-zurich-ag-chur-8ef79a89"
+        ],
+        "en": [
+          "luftungsmonteur-m-w-100-impirio-zurich-ag-chur-8ef79a89"
+        ],
+        "fr": [
+          "luftungsmonteur-m-w-100-impirio-zurich-ag-chur-8ef79a89"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-96197502-054f-4575-8079-e34bd5208acf",
@@ -49733,9 +50141,9 @@
       "slug": "cuoco-ristorante-lago-maggiore-tenero-be73fd5a",
       "slugByLocale": {
         "it": "cuoco-ristorante-lago-maggiore-tenero-be73fd5a",
-        "en": "cuoco-ristorante-lago-maggiore-tenero-be73fd5a",
-        "de": "cuoco-ristorante-lago-maggiore-tenero-be73fd5a",
-        "fr": "cuoco-ristorante-lago-maggiore-tenero-be73fd5a"
+        "en": "cook-ristorante-lago-maggiore-tenero-be73fd5a",
+        "de": "koch-ristorante-lago-maggiore-tenero-be73fd5a",
+        "fr": "cuisinier-ristorante-lago-maggiore-tenero-be73fd5a"
       },
       "slugDisambiguator": "be73fd5a",
       "company": "Ristorante Lago Maggiore",
@@ -49799,7 +50207,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "cuoco-ristorante-lago-maggiore-tenero-be73fd5a"
+        ],
+        "de": [
+          "cuoco-ristorante-lago-maggiore-tenero-be73fd5a"
+        ],
+        "fr": [
+          "cuoco-ristorante-lago-maggiore-tenero-be73fd5a"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-bfbd4125-f8bd-4fdf-bd48-d2840b497787",
@@ -50380,7 +50799,7 @@
       "id": "seco-jobroom-da4959db-6eec-448a-a76c-9c91aae41f5a",
       "slug": "impiegato-di-guardia-il-team-sa-locarno-da4959db",
       "slugByLocale": {
-        "de": "impiegato-di-pulizie-il-team-sa-locarno-da4959db",
+        "de": "impiegato-di-pulizie-il-team-sa-locarno",
         "it": "impiegato-di-guardia-il-team-sa-locarno-da4959db",
         "en": "employee-di-pulizie-il-team-sa-locarno-da4959db",
         "fr": "employe-di-pulizie-il-team-sa-locarno-da4959db"
@@ -50432,6 +50851,9 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "impiegato-di-pulizie-il-team-sa-locarno-da4959db"
+        ],
+        "de": [
           "impiegato-di-pulizie-il-team-sa-locarno-da4959db"
         ]
       },
@@ -50867,9 +51289,9 @@
       "slug": "cuoco-coop-centrale-di-distribuzione-e-uffici-amministrativi-losone-eca885a0",
       "slugByLocale": {
         "it": "cuoco-coop-centrale-di-distribuzione-e-uffici-amministrativi-losone-eca885a0",
-        "en": "cuoco-coop-centrale-di-distribuzione-e-uffici-amministrativi-losone-eca885a0",
-        "de": "cuoco-coop-centrale-di-distribuzione-e-uffici-amministrativi-losone-eca885a0",
-        "fr": "cuoco-coop-centrale-di-distribuzione-e-uffici-amministrativi-losone-eca885a0"
+        "en": "cook-coop-centrale-di-distribuzione-e-uffici-amministrativi-losone-eca885a0",
+        "de": "koch-coop-centrale-di-distribuzione-e-uffici-amministrativi-losone-eca885a0",
+        "fr": "cuisinier-coop-centrale-di-distribuzione-e-uffici-amministrativi-losone-eca885a0"
       },
       "slugDisambiguator": "eca885a0",
       "company": "Coop Centrale di distribuzione e uffici amministrativi",
@@ -50933,7 +51355,18 @@
       "streetAddress": "Losone",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "cuoco-coop-centrale-di-distribuzione-e-uffici-amministrativi-losone-eca885a0"
+        ],
+        "de": [
+          "cuoco-coop-centrale-di-distribuzione-e-uffici-amministrativi-losone-eca885a0"
+        ],
+        "fr": [
+          "cuoco-coop-centrale-di-distribuzione-e-uffici-amministrativi-losone-eca885a0"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-f023076f-a660-4597-86b6-db99f50b4746",
@@ -51768,9 +52201,9 @@
       "slug": "aiuto-cuoco-professione-segnalata-excellent-personaldienstleistungen-sursee-ag-124f2deb",
       "slugByLocale": {
         "it": "aiuto-cuoco-professione-segnalata-excellent-personaldienstleistungen-sursee-ag-124f2deb",
-        "en": "aiuto-cuoco-professione-segnalata-excellent-personaldienstleistungen-sursee-ag-124f2deb",
-        "de": "aiuto-cuoco-professione-segnalata-excellent-personaldienstleistungen-sursee-ag-124f2deb",
-        "fr": "aiuto-cuoco-professione-segnalata-excellent-personaldienstleistungen-sursee-ag-124f2deb"
+        "en": "cooking-aid-reported-excellent-personaldienstleistungen-sursee-ag-urmein-124f2deb",
+        "de": "kochhilfe-gemeldet-excellent-personaldienstleistungen-sursee-ag-urmein-124f2deb",
+        "fr": "aide-a-la-cuisson-rapportee-excellent-personaldienstleistungen-sursee-ag-urmein-124f2deb"
       },
       "slugDisambiguator": "124f2deb",
       "company": "Excellent Personaldienstleistungen Sursee AG",
@@ -51835,7 +52268,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "aiuto-cuoco-professione-segnalata-excellent-personaldienstleistungen-sursee-ag-124f2deb"
+        ],
+        "de": [
+          "aiuto-cuoco-professione-segnalata-excellent-personaldienstleistungen-sursee-ag-124f2deb"
+        ],
+        "fr": [
+          "aiuto-cuoco-professione-segnalata-excellent-personaldienstleistungen-sursee-ag-124f2deb"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-147d4fac-0be8-4a93-bfe8-83cb19667d14",
@@ -55259,9 +55703,9 @@
       "slug": "impiegato-di-pulizie-randstad-svizzera-sa-lugano-7dfeca8d",
       "slugByLocale": {
         "it": "impiegato-di-pulizie-randstad-svizzera-sa-lugano-7dfeca8d",
-        "en": "impiegato-di-pulizie-randstad-svizzera-sa-lugano-7dfeca8d",
-        "de": "impiegato-di-pulizie-randstad-svizzera-sa-lugano-7dfeca8d",
-        "fr": "impiegato-di-pulizie-randstad-svizzera-sa-lugano-7dfeca8d"
+        "en": "employee-di-pulizie-randstad-svizzera-sa-lugano-7dfeca8d",
+        "de": "angestellter-di-pulizie-randstad-svizzera-sa-lugano-7dfeca8d",
+        "fr": "employe-di-pulizie-randstad-svizzera-sa-lugano-7dfeca8d"
       },
       "slugDisambiguator": "7dfeca8d",
       "company": "Randstad (Svizzera) SA",
@@ -55325,7 +55769,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "impiegato-di-pulizie-randstad-svizzera-sa-lugano-7dfeca8d"
+        ],
+        "de": [
+          "impiegato-di-pulizie-randstad-svizzera-sa-lugano-7dfeca8d"
+        ],
+        "fr": [
+          "impiegato-di-pulizie-randstad-svizzera-sa-lugano-7dfeca8d"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-82e0a19b-c035-4a10-8b36-d2277c065ede",
@@ -55646,7 +56101,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-03T09:33:49.647Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-8809db10-ffa0-45ea-b237-abab43961d6b",
@@ -56576,7 +57031,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-03T09:33:49.647Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-a2e6014d-ebde-4c06-a0c3-49346a700c82",
@@ -57546,7 +58001,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-03T21:38:31.555Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-c1d16134-9037-41e3-8c97-567b871d91b5",
@@ -58610,9 +59065,9 @@
       "slug": "impiegato-di-lavanderia-clean-art-di-donato-sabella-grancia-e0f4e665",
       "slugByLocale": {
         "it": "impiegato-di-lavanderia-clean-art-di-donato-sabella-grancia-e0f4e665",
-        "en": "impiegato-di-lavanderia-clean-art-di-donato-sabella-grancia-e0f4e665",
-        "de": "impiegato-di-lavanderia-clean-art-di-donato-sabella-grancia-e0f4e665",
-        "fr": "impiegato-di-lavanderia-clean-art-di-donato-sabella-grancia-e0f4e665"
+        "en": "employee-di-lavanderia-clean-art-di-donato-sabella-grancia-e0f4e665",
+        "de": "angestellter-di-lavanderia-clean-art-di-donato-sabella-grancia-e0f4e665",
+        "fr": "employe-di-lavanderia-clean-art-di-donato-sabella-grancia-e0f4e665"
       },
       "slugDisambiguator": "e0f4e665",
       "company": "CLEAN ART di Donato Sabella",
@@ -58676,7 +59131,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "impiegato-di-lavanderia-clean-art-di-donato-sabella-grancia-e0f4e665"
+        ],
+        "de": [
+          "impiegato-di-lavanderia-clean-art-di-donato-sabella-grancia-e0f4e665"
+        ],
+        "fr": [
+          "impiegato-di-lavanderia-clean-art-di-donato-sabella-grancia-e0f4e665"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-e1368075-5d52-4ed1-81f0-e09ff159a00c",
@@ -59253,9 +59719,9 @@
       "slug": "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-f3fb425f",
       "slugByLocale": {
         "it": "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-f3fb425f",
-        "en": "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-f3fb425f",
-        "de": "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-f3fb425f",
-        "fr": "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-f3fb425f"
+        "en": "associate-ai-traslochi-anker-swiss-ticino-ag-curio-f3fb425f",
+        "de": "mitarbeiter-ai-traslochi-anker-swiss-ticino-ag-curio-f3fb425f",
+        "fr": "prepose-ai-traslochi-anker-swiss-ticino-ag-curio-f3fb425f"
       },
       "slugDisambiguator": "f3fb425f",
       "company": "Anker Swiss Ticino AG",
@@ -59319,16 +59785,27 @@
       "streetAddress": "Curio",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-f3fb425f"
+        ],
+        "de": [
+          "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-f3fb425f"
+        ],
+        "fr": [
+          "addetto-ai-traslochi-anker-swiss-ticino-ag-curio-f3fb425f"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-f4387b85-584f-4266-bf18-8e5a4f35feba",
       "slug": "cuoco-golf-club-patriziale-ascona-ascona-f4387b85",
       "slugByLocale": {
         "it": "cuoco-golf-club-patriziale-ascona-ascona-f4387b85",
-        "en": "cuoco-golf-club-patriziale-ascona-ascona-f4387b85",
-        "de": "cuoco-golf-club-patriziale-ascona-ascona-f4387b85",
-        "fr": "cuoco-golf-club-patriziale-ascona-ascona-f4387b85"
+        "en": "cook-golf-club-patriziale-ascona-ascona-f4387b85",
+        "de": "koch-golf-club-patriziale-ascona-ascona-f4387b85",
+        "fr": "cuisinier-golf-club-patriziale-ascona-ascona-f4387b85"
       },
       "slugDisambiguator": "f4387b85",
       "company": "Golf Club Patriziale Ascona",
@@ -59392,7 +59869,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "cuoco-golf-club-patriziale-ascona-ascona-f4387b85"
+        ],
+        "de": [
+          "cuoco-golf-club-patriziale-ascona-ascona-f4387b85"
+        ],
+        "fr": [
+          "cuoco-golf-club-patriziale-ascona-ascona-f4387b85"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-f4caf280-bdeb-4119-9c25-bec97b6192d9",
@@ -61307,10 +61795,10 @@
       "id": "seco-jobroom-6c549cd0-d040-49e3-b7cd-9c497c9e4183",
       "slug": "cuoco-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0",
       "slugByLocale": {
-        "de": "cuoco-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0",
+        "de": "koch-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0",
         "it": "cuoco-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0",
-        "en": "cuoco-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0",
-        "fr": "cuoco-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0"
+        "en": "cook-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0",
+        "fr": "cuisinier-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0"
       },
       "slugDisambiguator": "6c549cd0",
       "company": "Ostello per la Gioventu \"Palagiovani\"",
@@ -61375,7 +61863,18 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "cuoco-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0"
+        ],
+        "de": [
+          "cuoco-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0"
+        ],
+        "fr": [
+          "cuoco-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-6c56c05d-911d-45b4-92ad-1024b59882ac",
@@ -61543,9 +62042,9 @@
       "slug": "impiegato-di-pulizie-flexsis-sa-stabio-7a6c3fdd",
       "slugByLocale": {
         "it": "impiegato-di-pulizie-flexsis-sa-stabio-7a6c3fdd",
-        "en": "impiegato-di-pulizie-flexsis-sa-stabio-7a6c3fdd",
-        "de": "impiegato-di-pulizie-flexsis-sa-stabio-7a6c3fdd",
-        "fr": "impiegato-di-pulizie-flexsis-sa-stabio-7a6c3fdd"
+        "en": "employee-di-pulizie-flexsis-sa-stabio-7a6c3fdd",
+        "de": "angestellter-di-pulizie-flexsis-sa-stabio-7a6c3fdd",
+        "fr": "employe-di-pulizie-flexsis-sa-stabio-7a6c3fdd"
       },
       "slugDisambiguator": "7a6c3fdd",
       "company": "Flexsis SA",
@@ -61609,7 +62108,18 @@
       "streetAddress": "Stabio",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "impiegato-di-pulizie-flexsis-sa-stabio-7a6c3fdd"
+        ],
+        "de": [
+          "impiegato-di-pulizie-flexsis-sa-stabio-7a6c3fdd"
+        ],
+        "fr": [
+          "impiegato-di-pulizie-flexsis-sa-stabio-7a6c3fdd"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-7b210bd9-5d05-461b-8374-42170e895052",
@@ -64054,9 +64564,9 @@
       "slug": "ausiliario-logistica-lubrotek-sa-castione-0dad212e",
       "slugByLocale": {
         "it": "ausiliario-logistica-lubrotek-sa-castione-0dad212e",
-        "en": "ausiliario-logistica-lubrotek-sa-castione-0dad212e",
-        "de": "ausiliario-logistica-lubrotek-sa-castione-0dad212e",
-        "fr": "ausiliario-logistica-lubrotek-sa-castione-0dad212e"
+        "en": "ausiliario-logistics-lubrotek-sa-castione-0dad212e",
+        "de": "ausiliario-logistik-lubrotek-sa-castione-0dad212e",
+        "fr": "ausiliario-logistique-lubrotek-sa-castione-0dad212e"
       },
       "slugDisambiguator": "0dad212e",
       "company": "Lubrotek SA",
@@ -64120,7 +64630,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "ausiliario-logistica-lubrotek-sa-castione-0dad212e"
+        ],
+        "de": [
+          "ausiliario-logistica-lubrotek-sa-castione-0dad212e"
+        ],
+        "fr": [
+          "ausiliario-logistica-lubrotek-sa-castione-0dad212e"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-0ee738ea-a266-4ba8-82fd-9a69e7f1f26e",
@@ -64656,10 +65177,10 @@
       "id": "seco-jobroom-17ed6867-015f-4d6c-a68a-d6f2c047d4a5",
       "slug": "cuoco-ristorante-panoramico-porto-ronco-17ed6867",
       "slugByLocale": {
-        "de": "cuoco-ristorante-panoramico-porto-ronco-17ed6867",
+        "de": "koch-ristorante-panoramico-porto-ronco-17ed6867",
         "it": "cuoco-ristorante-panoramico-porto-ronco-17ed6867",
-        "en": "cuoco-ristorante-panoramico-porto-ronco-17ed6867",
-        "fr": "cuoco-ristorante-panoramico-porto-ronco-17ed6867"
+        "en": "cook-ristorante-panoramico-porto-ronco-17ed6867",
+        "fr": "cuisinier-ristorante-panoramico-porto-ronco-17ed6867"
       },
       "slugDisambiguator": "17ed6867",
       "company": "Ristorante Panoramico",
@@ -64724,7 +65245,18 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "cuoco-ristorante-panoramico-porto-ronco-17ed6867"
+        ],
+        "de": [
+          "cuoco-ristorante-panoramico-porto-ronco-17ed6867"
+        ],
+        "fr": [
+          "cuoco-ristorante-panoramico-porto-ronco-17ed6867"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-18473d6d-28c8-437a-b261-979d1fc48adf",
@@ -65150,8 +65682,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-efz-brefis-personal-ag-klosters-2e6beab1",
         "it": "installatore-trice-elettrico-a-in-cfc-brefis-personal-ag-klosters",
-        "en": "elektroinstallateur-in-efz-brefis-personal-ag-klosters-2e6beab1",
-        "fr": "elektroinstallateur-in-efz-brefis-personal-ag-klosters-2e6beab1"
+        "en": "electrical-installer-efz-brefis-personal-ag-klosters-2e6beab1",
+        "fr": "installateur-trice-electricien-ne-efz-brefis-personal-ag-klosters-2e6beab1"
       },
       "slugDisambiguator": "2e6beab1",
       "company": "brefis personal ag",
@@ -65201,6 +65733,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-efz-brefis-personal-ag-klosters-2e6beab1"
+        ],
+        "en": [
+          "elektroinstallateur-in-efz-brefis-personal-ag-klosters-2e6beab1"
+        ],
+        "fr": [
           "elektroinstallateur-in-efz-brefis-personal-ag-klosters-2e6beab1"
         ]
       },
@@ -67290,9 +67828,9 @@
       "slug": "impiegato-di-pulizia-puli-star-sagl-agno-5a4ab36b",
       "slugByLocale": {
         "it": "impiegato-di-pulizia-puli-star-sagl-agno-5a4ab36b",
-        "en": "impiegato-di-pulizia-puli-star-sagl-agno-5a4ab36b",
-        "de": "impiegato-di-pulizia-puli-star-sagl-agno-5a4ab36b",
-        "fr": "impiegato-di-pulizia-puli-star-sagl-agno-5a4ab36b"
+        "en": "employee-di-pulizia-puli-star-sagl-agno-5a4ab36b",
+        "de": "angestellter-di-pulizia-puli-star-sagl-agno-5a4ab36b",
+        "fr": "employe-di-pulizia-puli-star-sagl-agno-5a4ab36b"
       },
       "slugDisambiguator": "5a4ab36b",
       "company": "Puli Star SaGL",
@@ -67356,7 +67894,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "impiegato-di-pulizia-puli-star-sagl-agno-5a4ab36b"
+        ],
+        "de": [
+          "impiegato-di-pulizia-puli-star-sagl-agno-5a4ab36b"
+        ],
+        "fr": [
+          "impiegato-di-pulizia-puli-star-sagl-agno-5a4ab36b"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-5c654ac4-059d-4d35-adf8-34b8d17c6710",
@@ -71604,9 +72153,9 @@
       "slug": "controller-united-machining-solutions-losone-ca104a11",
       "slugByLocale": {
         "it": "controller-united-machining-solutions-losone-ca104a11",
-        "en": "controller-united-machining-solutions-losone-ca104a11",
-        "de": "controller-united-machining-solutions-losone-ca104a11",
-        "fr": "controller-united-machining-solutions-losone-ca104a11"
+        "en": "controllers-united-machining-solutions-losone-ca104a11",
+        "de": "regler-united-machining-solutions-losone-ca104a11",
+        "fr": "controleur-united-machining-solutions-losone-ca104a11"
       },
       "slugDisambiguator": "ca104a11",
       "company": "United Machining Solutions",
@@ -71669,7 +72218,18 @@
       "streetAddress": "Losone",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "controller-united-machining-solutions-losone-ca104a11"
+        ],
+        "de": [
+          "controller-united-machining-solutions-losone-ca104a11"
+        ],
+        "fr": [
+          "controller-united-machining-solutions-losone-ca104a11"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-ca29834d-926e-46df-8d76-565647e18eed",
@@ -73353,12 +73913,12 @@
     },
     {
       "id": "seco-jobroom-00d2edfa-f0e9-4050-9833-3cc4de441668",
-      "slug": "rezeptionist-m-w-d-7414-furstenau-genuss-werkstatt-ag-furstenau-00d2edfa",
+      "slug": "receptionist-m-f-d-7414-furstenau-genuss-werkstatt-ag-furstenau-00d2edfa",
       "slugByLocale": {
-        "it": "rezeptionist-m-w-d-7414-furstenau-genuss-werkstatt-ag-furstenau-00d2edfa",
+        "it": "receptionist-m-f-d-7414-furstenau-genuss-werkstatt-ag-furstenau-00d2edfa",
         "en": "rezeptionist-m-w-d-7414-furstenau-genuss-werkstatt-ag-furstenau-00d2edfa",
         "de": "rezeptionist-m-w-d-7414-furstenau-genuss-werkstatt-ag-furstenau-00d2edfa",
-        "fr": "rezeptionist-m-w-d-7414-furstenau-genuss-werkstatt-ag-furstenau-00d2edfa"
+        "fr": "receptionniste-h-f-d-7414-furstenau-genuss-werkstatt-ag-furstenau-00d2edfa"
       },
       "slugDisambiguator": "00d2edfa",
       "company": "Genuss Werkstatt AG",
@@ -73421,7 +73981,15 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "rezeptionist-m-w-d-7414-furstenau-genuss-werkstatt-ag-furstenau-00d2edfa"
+        ],
+        "fr": [
+          "rezeptionist-m-w-d-7414-furstenau-genuss-werkstatt-ag-furstenau-00d2edfa"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-017b9f0d-7260-4357-b699-79e6fa52a771",
@@ -74816,9 +75384,9 @@
       "slug": "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8",
       "slugByLocale": {
         "it": "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8",
-        "en": "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8",
-        "de": "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8",
-        "fr": "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8"
+        "en": "cook-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8",
+        "de": "koch-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8",
+        "fr": "cuisinier-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8"
       },
       "slugDisambiguator": "4b9bf1f8",
       "company": "Fondazione Campo Enrico Pestalozzi",
@@ -74881,7 +75449,18 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-08T21:33:53.573Z",
-      "translationHoldSince": "2026-12-08T21:42:01.515Z"
+      "translationHoldSince": "2026-12-08T21:42:01.515Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8"
+        ],
+        "de": [
+          "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8"
+        ],
+        "fr": [
+          "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-4fd824ec-5aa9-47b7-a369-eadfb702eae2",
@@ -77280,7 +77859,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-bf350e51-2e58-4bcf-a656-fb128c1832dd",
@@ -77538,9 +78117,9 @@
       "slug": "hilfskoch-e-service-cuschina-maria-gmbh-falera",
       "slugByLocale": {
         "it": "hilfskoch-e-service-cuschina-maria-gmbh-falera",
-        "en": "hilfskoch-und-service-cuschina-maria-gmbh-falera-c768c381",
+        "en": "assistant-cook-and-service-cuschina-maria-gmbh-falera-c768c381",
         "de": "hilfskoch-und-service-cuschina-maria-gmbh-falera-c768c381",
-        "fr": "hilfskoch-und-service-cuschina-maria-gmbh-falera-c768c381"
+        "fr": "chef-adjoint-et-service-cuschina-maria-gmbh-falera-c768c381"
       },
       "slugDisambiguator": "c768c381",
       "company": "Cuschina Maria GmbH",
@@ -77592,6 +78171,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "hilfskoch-und-service-cuschina-maria-gmbh-falera-c768c381"
+        ],
+        "en": [
+          "hilfskoch-und-service-cuschina-maria-gmbh-falera-c768c381"
+        ],
+        "fr": [
           "hilfskoch-und-service-cuschina-maria-gmbh-falera-c768c381"
         ]
       },
@@ -77783,7 +78368,7 @@
       "slug": "montatore-trice-di-ponteggi-100-rui-palancaus-gmbh-disentis-muster-ceaed55d",
       "slugByLocale": {
         "it": "montatore-trice-di-ponteggi-100-rui-palancaus-gmbh-disentis-muster-ceaed55d",
-        "en": "gerustbauer-in-100-rui-palancaus-gmbh-disentis-muster-ceaed55d",
+        "en": "scaffolder-100-rui-palancaus-gmbh-disentis-muster-ceaed55d",
         "de": "gerustbauer-in-100-rui-palancaus-gmbh-disentis-muster-ceaed55d",
         "fr": "monteur-monteuse-d-echafaudages-100-rui-palancaus-gmbh-disentis-muster-ceaed55d"
       },
@@ -77840,6 +78425,9 @@
           "gerustbauer-in-100-rui-palancaus-gmbh-disentis-muster-ceaed55d"
         ],
         "fr": [
+          "gerustbauer-in-100-rui-palancaus-gmbh-disentis-muster-ceaed55d"
+        ],
+        "en": [
           "gerustbauer-in-100-rui-palancaus-gmbh-disentis-muster-ceaed55d"
         ]
       },
@@ -78126,7 +78714,7 @@
       "slug": "cameriera-ai-piani-hotel-eden-roc-ascona-e0f29a4b",
       "slugByLocale": {
         "it": "cameriera-ai-piani-hotel-eden-roc-ascona-e0f29a4b",
-        "en": "cameriera-ai-piani-hotel-eden-roc-ascona-e0f29a4b",
+        "en": "cameriera-on-the-floors-hotel-eden-roc-ascona-e0f29a4b",
         "de": "cameriera-auf-den-boden-hotel-eden-roc-ascona-e0f29a4b",
         "fr": "cameriera-sur-les-sols-hotel-eden-roc-ascona-e0f29a4b"
       },
@@ -78188,7 +78776,8 @@
         ],
         "en": [
           "cameriera-on-the-floors-hotel-eden-roc-ascona-dd119e7a",
-          "cameriera-ai-piani-hotel-eden-roc-ascona-dd119e7a"
+          "cameriera-ai-piani-hotel-eden-roc-ascona-dd119e7a",
+          "cameriera-ai-piani-hotel-eden-roc-ascona-e0f29a4b"
         ],
         "de": [
           "cameriera-ai-piani-hotel-eden-roc-ascona-e0f29a4b",
@@ -78374,7 +78963,7 @@
       "slug": "montatore-trice-di-ponteggi-100-workflow-swiss-gmbh-steg-vs-e82bed1f",
       "slugByLocale": {
         "it": "montatore-trice-di-ponteggi-100-workflow-swiss-gmbh-steg-vs-e82bed1f",
-        "en": "gerustbauer-in-100-workflow-swiss-gmbh-steg-vs-e82bed1f",
+        "en": "scaffolder-100-workflow-swiss-gmbh-steg-vs-e82bed1f",
         "de": "gerustbauer-in-100-workflow-swiss-gmbh-steg-vs-e82bed1f",
         "fr": "monteur-monteuse-d-echafaudages-100-workflow-swiss-gmbh-steg-vs-e82bed1f"
       },
@@ -78430,6 +79019,9 @@
           "gerustbauer-in-100-workflow-swiss-gmbh-steg-vs-e82bed1f"
         ],
         "fr": [
+          "gerustbauer-in-100-workflow-swiss-gmbh-steg-vs-e82bed1f"
+        ],
+        "en": [
           "gerustbauer-in-100-workflow-swiss-gmbh-steg-vs-e82bed1f"
         ]
       },
@@ -91409,12 +92001,12 @@
     },
     {
       "id": "seco-jobroom-374a3fa5-1464-465d-897d-c2168024032e",
-      "slug": "stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-getranke-374a3fa5",
+      "slug": "vice-capo-dipartimento-vice-capo-dipartimento-bevande-transgourmet-schweiz-ag-chur-374a3fa5",
       "slugByLocale": {
         "de": "stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-getranke-374a3fa5",
-        "it": "stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-getranke-374a3fa5",
-        "en": "stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-getranke-374a3fa5",
-        "fr": "stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-getranke-374a3fa5"
+        "it": "vice-capo-dipartimento-vice-capo-dipartimento-bevande-transgourmet-schweiz-ag-chur-374a3fa5",
+        "en": "deputy-head-of-department-deputy-head-of-department-drinks-transgourmet-schweiz-ag-chur-374a3fa5",
+        "fr": "chef-adjoint-de-departement-chef-adjoint-de-departement-boissons-transgourmet-schweiz-ag-chur-374a3fa5"
       },
       "slugDisambiguator": "374a3fa5",
       "company": "Transgourmet Schweiz AG",
@@ -91479,7 +92071,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-getranke-374a3fa5"
+        ],
+        "en": [
+          "stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-getranke-374a3fa5"
+        ],
+        "fr": [
+          "stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-getranke-374a3fa5"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-39999876-3c00-4a1a-85c2-1a8f22b677a8",
@@ -94173,8 +94776,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-verkauf-aldi-suisse-ag-davos-platz-a1c711e6",
         "it": "addetto-a-alle-vendite-aldi-suisse-ag-davos-platz",
-        "en": "mitarbeiter-verkauf-aldi-suisse-ag-davos-platz-a1c711e6",
-        "fr": "mitarbeiter-verkauf-aldi-suisse-ag-davos-platz-a1c711e6"
+        "en": "sales-associate-aldi-suisse-ag-davos-platz-a1c711e6",
+        "fr": "vendeur-se-aldi-suisse-ag-davos-platz-a1c711e6"
       },
       "slugDisambiguator": "a1c711e6",
       "company": "ALDI SUISSE AG",
@@ -94225,6 +94828,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-verkauf-aldi-suisse-ag-davos-platz-a1c711e6"
+        ],
+        "en": [
+          "mitarbeiter-verkauf-aldi-suisse-ag-davos-platz-a1c711e6"
+        ],
+        "fr": [
           "mitarbeiter-verkauf-aldi-suisse-ag-davos-platz-a1c711e6"
         ]
       },
@@ -96109,8 +96718,8 @@
       "slugByLocale": {
         "de": "allrounder-verkauf-m-w-d-20-40-lidl-visp-f41935bd",
         "it": "allrounder-vendita-m-w-d-20-40-lidl-visp",
-        "en": "allrounder-verkauf-m-w-d-20-40-lidl-visp-f41935bd",
-        "fr": "allrounder-verkauf-m-w-d-20-40-lidl-visp-f41935bd"
+        "en": "allrounder-sales-m-w-d-20-40-lidl-visp-f41935bd",
+        "fr": "allrounder-vente-m-w-d-20-40-lidl-visp-f41935bd"
       },
       "slugDisambiguator": "f41935bd",
       "company": "Lidl",
@@ -96160,6 +96769,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "allrounder-verkauf-m-w-d-20-40-lidl-visp-f41935bd"
+        ],
+        "en": [
+          "allrounder-verkauf-m-w-d-20-40-lidl-visp-f41935bd"
+        ],
+        "fr": [
           "allrounder-verkauf-m-w-d-20-40-lidl-visp-f41935bd"
         ]
       },
@@ -100073,7 +100688,7 @@
       "slug": "esperto-skiman-first-track-sa-le-chable-vs-62883933",
       "slugByLocale": {
         "it": "esperto-skiman-first-track-sa-le-chable-vs-62883933",
-        "en": "skiman-expert-first-track-sa-le-chable-vs-62883933",
+        "en": "ski-technician-expert-first-track-sa-le-chable-vs-62883933",
         "de": "skiman-expert-first-track-sa-le-chable-vs-62883933",
         "fr": "skiman-expert-first-track-sa-le-chable-vs-62883933"
       },
@@ -100127,6 +100742,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "skiman-expert-first-track-sa-le-chable-vs-62883933"
+        ],
+        "en": [
           "skiman-expert-first-track-sa-le-chable-vs-62883933"
         ]
       },
@@ -106270,7 +106888,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-022317a2-230a-4748-b2ad-f3c531c5bfca",
@@ -106977,7 +107595,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-24T21:44:52.622Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-169bf6dd-3be4-41ac-be6d-b9ec287a3b4c",
@@ -109384,7 +110002,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-24T21:44:52.622Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-5e7e7e26-486e-4a30-818b-af2d314cda4a",
@@ -112592,7 +113210,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-24T21:44:52.622Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-dc70be5a-3c1c-4f7a-bea1-c1a0c6d843ef",
@@ -113583,7 +114201,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-24T21:44:52.622Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-10e374f8-a25d-4064-85cb-9551dcd1f10c",
@@ -114203,7 +114821,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-100-coop-pronto-maienfeld",
         "en": "associate-sales-100-coop-pronto-maienfeld-26c72b9f",
-        "de": "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f",
+        "de": "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld",
         "fr": "collaborateur-trice-vente-100-coop-pronto-maienfeld-26c72b9f"
       },
       "slugDisambiguator": "26c72b9f",
@@ -114251,8 +114869,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f",
-        "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld"
+        "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -114262,7 +114879,7 @@
           "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
         ],
         "de": [
-          "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld"
+          "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
         ],
         "fr": [
           "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
@@ -114292,8 +114909,8 @@
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-efz-50-100-tertianum-casa-fiora-zizers-29e6c9c4",
         "it": "fachfrau-fachmann-gesundheit-efz-50-100-tertianum-casa-fiora-zizers-29e6c9c4",
-        "en": "fachfrau-fachmann-gesundheit-efz-50-100-tertianum-casa-fiora-zizers-29e6c9c4",
-        "fr": "fachfrau-fachmann-gesundheit-efz-50-100-tertianum-casa-fiora-zizers-29e6c9c4"
+        "en": "professional-health-efz-50-100-tertianum-casa-fiora-zizers-29e6c9c4",
+        "fr": "sante-professionnelle-efz-50-100-tertianum-casa-fiora-zizers-29e6c9c4"
       },
       "slugDisambiguator": "29e6c9c4",
       "company": "Tertianum Casa Fiora",
@@ -114359,7 +114976,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "fachfrau-fachmann-gesundheit-efz-50-100-tertianum-casa-fiora-zizers-29e6c9c4"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-efz-50-100-tertianum-casa-fiora-zizers-29e6c9c4"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-2a3991f4-249f-49eb-9124-319d43845881",
@@ -114693,10 +115318,10 @@
     },
     {
       "id": "seco-jobroom-44358b61-2d93-43b9-9eb5-3741b75619eb",
-      "slug": "dachdecker-efz-grischa-personal-ag-chur-44358b61",
+      "slug": "dachdecker-cfc-grischa-personal-ag-chur-44358b61",
       "slugByLocale": {
         "de": "dachdecker-efz-grischa-personal-ag-chur-44358b61",
-        "it": "dachdecker-efz-grischa-personal-ag-chur-44358b61",
+        "it": "dachdecker-cfc-grischa-personal-ag-chur-44358b61",
         "en": "dachdecker-efz-grischa-personal-ag-chur-44358b61",
         "fr": "dachdecker-efz-grischa-personal-ag-chur-44358b61"
       },
@@ -114778,7 +115403,12 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-efz-grischa-personal-ag-chur-44358b61"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-4d14018d-2f43-4bbf-a9f2-90a4b5b5f639",
@@ -118047,8 +118677,8 @@
       "slugByLocale": {
         "fr": "employe-de-l-expedition-cdi-100-sion-centre-zen-zenhausern-freres-sa-sion-be4c681e",
         "it": "dipendente-di-spedizione-cdi-100-sion-centre-zen-zenhausern-freres-sa-sion-be4c681e",
-        "en": "dipendente-di-spedizione-cdi-100-sion-centre-zen-zenhausern-freres-sa-sion-be4c681e",
-        "de": "dipendente-di-spedizione-cdi-100-sion-centre-zen-zenhausern-freres-sa-sion-be4c681e"
+        "en": "shipping-employee-permanent-contract-100-sion-centre-zen-zenhausern-freres-sa-sion-be4c681e",
+        "de": "versandmitarbeiter-unbefristet-100-sion-centre-zen-zenhausern-freres-sa-sion-be4c681e"
       },
       "slugDisambiguator": "be4c681e",
       "company": "Zenhäusern Frères SA",
@@ -118100,6 +118730,12 @@
       "previousSlugsByLocale": {
         "it": [
           "employe-de-l-expedition-cdi-100-sion-centre-zen-zenhausern-freres-sa-sion-be4c681e"
+        ],
+        "en": [
+          "dipendente-di-spedizione-cdi-100-sion-centre-zen-zenhausern-freres-sa-sion-be4c681e"
+        ],
+        "de": [
+          "dipendente-di-spedizione-cdi-100-sion-centre-zen-zenhausern-freres-sa-sion-be4c681e"
         ]
       },
       "previousSlugs": [
@@ -118135,7 +118771,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-23T21:46:29.279Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-c489ea75-106c-4e09-ad63-9a4c2554f3ee",
@@ -122173,7 +122809,7 @@
       "slugByLocale": {
         "de": "asia-koch-kochin-migros-restaurant-davos-platz-450ef3e9",
         "it": "asia-koch-kochin-migros-restaurant-davos-platz-450ef3e9",
-        "en": "asia-koch-kochin-migros-restaurant-davos-platz-450ef3e9",
+        "en": "asia-koch-kochin-migros-restaurant-davos-platz",
         "fr": "asia-koch-kochin-migros-restaurant-davos-platz-450ef3e9"
       },
       "slugDisambiguator": "450ef3e9",
@@ -122240,7 +122876,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "asia-koch-kochin-migros-restaurant-davos-platz-450ef3e9"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-62314337-06ab-451a-bd2d-1f18b6ef2f1b",
@@ -123410,7 +124051,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-25T21:41:22.920Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-dc7404e5-b573-442a-a6e0-e85f32400272",
@@ -124025,7 +124666,7 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-22T09:35:49.086Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-05d0dc2a-6208-453c-806e-8ba53e0e9fc6",
@@ -126163,9 +126804,9 @@
       "slug": "piastrellista-anker-swiss-ticino-ag-mendrisio-538dbe76",
       "slugByLocale": {
         "it": "piastrellista-anker-swiss-ticino-ag-mendrisio-538dbe76",
-        "en": "piastrellista-anker-swiss-ticino-ag-mendrisio-538dbe76",
-        "de": "piastrellista-anker-swiss-ticino-ag-mendrisio-538dbe76",
-        "fr": "piastrellista-anker-swiss-ticino-ag-mendrisio-538dbe76"
+        "en": "tiler-anker-swiss-ticino-ag-mendrisio-538dbe76",
+        "de": "fliesenleger-anker-swiss-ticino-ag-mendrisio-538dbe76",
+        "fr": "carreleur-anker-swiss-ticino-ag-mendrisio-538dbe76"
       },
       "slugDisambiguator": "538dbe76",
       "company": "Anker Swiss Ticino AG",
@@ -126243,7 +126884,18 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-20T21:51:54.223Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "piastrellista-anker-swiss-ticino-ag-mendrisio-538dbe76"
+        ],
+        "de": [
+          "piastrellista-anker-swiss-ticino-ag-mendrisio-538dbe76"
+        ],
+        "fr": [
+          "piastrellista-anker-swiss-ticino-ag-mendrisio-538dbe76"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-55ddef9c-70f3-471d-bd4b-36e4f4811166",
@@ -126726,9 +127378,9 @@
       "slug": "metalcostruttore-anker-swiss-ticino-ag-locarno-5e0ed1bb",
       "slugByLocale": {
         "it": "metalcostruttore-anker-swiss-ticino-ag-locarno-5e0ed1bb",
-        "en": "metalcostruttore-anker-swiss-ticino-ag-locarno-5e0ed1bb",
-        "de": "metalcostruttore-anker-swiss-ticino-ag-locarno-5e0ed1bb",
-        "fr": "metalcostruttore-anker-swiss-ticino-ag-locarno-5e0ed1bb"
+        "en": "metal-fabricator-anker-swiss-ticino-ag-locarno-5e0ed1bb",
+        "de": "metallbauer-anker-swiss-ticino-ag-locarno-5e0ed1bb",
+        "fr": "constructeur-metallique-anker-swiss-ticino-ag-locarno-5e0ed1bb"
       },
       "slugDisambiguator": "5e0ed1bb",
       "company": "Anker Swiss Ticino AG",
@@ -126795,7 +127447,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-20T21:51:54.223Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "metalcostruttore-anker-swiss-ticino-ag-locarno-5e0ed1bb"
+        ],
+        "de": [
+          "metalcostruttore-anker-swiss-ticino-ag-locarno-5e0ed1bb"
+        ],
+        "fr": [
+          "metalcostruttore-anker-swiss-ticino-ag-locarno-5e0ed1bb"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-60a91cb2-9448-4c35-86c4-290612dcebaf",
@@ -126877,7 +127540,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-24T21:44:52.622Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-637e7fff-9d31-4fad-84f5-e53a6fcab625",
@@ -131376,12 +132039,12 @@
     },
     {
       "id": "seco-jobroom-e090bed7-ec4c-428c-ae08-8c7ca6b8dde0",
-      "slug": "restaurant-director-kulm-hotel-st-moritz-e090bed7",
+      "slug": "restaurant-direttore-kulm-hotel-st-moritz-e090bed7",
       "slugByLocale": {
         "de": "restaurant-director-kulm-hotel-st-moritz-e090bed7",
-        "it": "restaurant-director-kulm-hotel-st-moritz-e090bed7",
+        "it": "restaurant-direttore-kulm-hotel-st-moritz-e090bed7",
         "en": "restaurant-director-kulm-hotel-st-moritz-e090bed7",
-        "fr": "restaurant-director-kulm-hotel-st-moritz-e090bed7"
+        "fr": "restaurant-directeur-kulm-hotel-st-moritz-e090bed7"
       },
       "slugDisambiguator": "e090bed7",
       "company": "Kulm Hotel",
@@ -131447,7 +132110,15 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "restaurant-director-kulm-hotel-st-moritz-e090bed7"
+        ],
+        "fr": [
+          "restaurant-director-kulm-hotel-st-moritz-e090bed7"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-e54e9afb-b419-4428-9c0e-740babbf3704",
@@ -132747,10 +133418,10 @@
     },
     {
       "id": "seco-jobroom-27a727ce-f23d-41b1-9dea-c43979685352",
-      "slug": "qc-reviewer-siegfried-ag-evionnaz-27a727ce",
+      "slug": "recensione-di-qc-siegfried-ag-evionnaz-27a727ce",
       "slugByLocale": {
         "fr": "qc-reviewer-siegfried-ag-evionnaz-27a727ce",
-        "it": "qc-reviewer-siegfried-ag-evionnaz-27a727ce",
+        "it": "recensione-di-qc-siegfried-ag-evionnaz-27a727ce",
         "en": "qc-reviewer-siegfried-ag-evionnaz-27a727ce",
         "de": "qc-reviewer-siegfried-ag-evionnaz-27a727ce"
       },
@@ -132818,7 +133489,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "qc-reviewer-siegfried-ag-evionnaz-27a727ce"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-2829ddfe-9238-4d64-a8b7-12080f028840",
@@ -134175,8 +134851,8 @@
       "slugByLocale": {
         "de": "servicetechniker-in-elektro-equans-switzerland-glis-4b5167da",
         "it": "tecnico-a-di-servizio-elektro-equans-switzerland-glis",
-        "en": "servicetechniker-in-elektro-equans-switzerland-glis-4b5167da",
-        "fr": "servicetechniker-in-elektro-equans-switzerland-glis-4b5167da"
+        "en": "service-technician-elektro-equans-switzerland-glis-4b5167da",
+        "fr": "technicien-ne-de-service-elektro-equans-switzerland-glis-4b5167da"
       },
       "slugDisambiguator": "4b5167da",
       "company": "Equans Switzerland",
@@ -134226,6 +134902,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-in-elektro-equans-switzerland-glis-4b5167da"
+        ],
+        "en": [
+          "servicetechniker-in-elektro-equans-switzerland-glis-4b5167da"
+        ],
+        "fr": [
           "servicetechniker-in-elektro-equans-switzerland-glis-4b5167da"
         ]
       },
@@ -134489,12 +135171,12 @@
     },
     {
       "id": "seco-jobroom-59c661b6-8292-4074-8d6e-cd2155201281",
-      "slug": "manufacturing-specialist-m-w-d-lonza-group-visp-59c661b6",
+      "slug": "manufacturing-specialista-m-w-d-lonza-group-visp-59c661b6",
       "slugByLocale": {
         "de": "manufacturing-specialist-m-w-d-lonza-group-visp-59c661b6",
-        "it": "manufacturing-specialist-m-w-d-lonza-group-visp-59c661b6",
+        "it": "manufacturing-specialista-m-w-d-lonza-group-visp-59c661b6",
         "en": "manufacturing-specialist-m-w-d-lonza-group-visp-59c661b6",
-        "fr": "manufacturing-specialist-m-w-d-lonza-group-visp-59c661b6"
+        "fr": "manufacturing-specialiste-m-w-d-lonza-group-visp-59c661b6"
       },
       "slugDisambiguator": "59c661b6",
       "company": "Lonza Group",
@@ -134560,7 +135242,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manufacturing-specialist-m-w-d-lonza-group-visp-59c661b6"
+        ],
+        "fr": [
+          "manufacturing-specialist-m-w-d-lonza-group-visp-59c661b6"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-59e0a1c0-d4f9-4601-a32c-a39dcdde40bc",
@@ -135809,7 +136499,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-19T21:41:00.028Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-7aae5774-d1bb-47c4-9017-f83f4a94443c",
@@ -139446,7 +140136,7 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-22T09:35:49.086Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-077488d6-568b-4d6c-9df3-a0d8bda208be",
@@ -140546,7 +141236,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-18T21:52:55.093Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-1c72494d-5c28-47f0-96a2-74e0f961c7cd",
@@ -141555,7 +142245,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-18T21:52:55.093Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-385fbc7a-4514-4c2f-86f0-2fc36f92d7eb",
@@ -142664,12 +143354,12 @@
     },
     {
       "id": "seco-jobroom-606a7d93-ae8a-41ae-8a1e-2184fbfc9aac",
-      "slug": "cqv-engineer-hays-schweiz-ag-visp-606a7d93",
+      "slug": "cqv-ingegnere-hays-schweiz-ag-visp-606a7d93",
       "slugByLocale": {
-        "it": "cqv-engineer-hays-schweiz-ag-visp-606a7d93",
+        "it": "cqv-ingegnere-hays-schweiz-ag-visp-606a7d93",
         "en": "cqv-engineer-hays-schweiz-ag-visp-606a7d93",
         "de": "cqv-engineer-hays-schweiz-ag-visp-606a7d93",
-        "fr": "cqv-engineer-hays-schweiz-ag-visp-606a7d93"
+        "fr": "cqv-ingenieur-hays-schweiz-ag-visp-606a7d93"
       },
       "slugDisambiguator": "606a7d93",
       "company": "Hays (Schweiz) AG",
@@ -142733,7 +143423,15 @@
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-07T21:50:26.713Z"
+      "translationHoldSince": "2026-12-07T21:50:26.713Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cqv-engineer-hays-schweiz-ag-visp-606a7d93"
+        ],
+        "fr": [
+          "cqv-engineer-hays-schweiz-ag-visp-606a7d93"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-62c66e2a-bb64-4f4a-894c-e7e2d41279a1",
@@ -147244,7 +147942,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-18T21:52:55.093Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-ed1ae62c-251a-46ef-9668-1f02049cb50b",
@@ -147880,7 +148578,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-17T21:44:15.729Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-0afd26e9-31e1-44e4-93a3-195de53d07f7",
@@ -147988,12 +148686,12 @@
     },
     {
       "id": "seco-jobroom-0e00684f-e777-4ccd-846e-6161041193d3",
-      "slug": "interprete-interculturale-traduttore-agenzia-derman-sos-ticino-viganello-0e00684f",
+      "slug": "interpreti-interculturali-traduttori-agenzia-derman-sos-ticino-viganello-0e00684f",
       "slugByLocale": {
         "de": "interprete-interculturale-traduttore-agenzia-derman-sos-ticino-viganello-0e00684f",
         "en": "interpretative-intercultural-traduttore-agenzia-derman-sos-ticino-viganello-0e00684f",
         "fr": "tradutisme-interculturel-d-interpretation-agenzia-derman-sos-ticino-viganello-0e00684f",
-        "it": "interprete-interculturale-traduttore-agenzia-derman-sos-ticino-viganello-0e00684f"
+        "it": "interpreti-interculturali-traduttori-agenzia-derman-sos-ticino-viganello-0e00684f"
       },
       "slugDisambiguator": "0e00684f",
       "company": "Agenzia DERMAN - SOS Ticino",
@@ -148058,7 +148756,12 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-24T21:44:52.622Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "interprete-interculturale-traduttore-agenzia-derman-sos-ticino-viganello-0e00684f"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-0e013845-46a7-4ba5-88d5-8b29a9ba156c",
@@ -150896,7 +151599,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-19T21:41:00.028Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-5fc13651-cea7-4965-bcf8-37752c261255",
@@ -152563,11 +153266,11 @@
     },
     {
       "id": "seco-jobroom-9b234052-bb7e-4ce9-a3cb-7f09feea37d9",
-      "slug": "chef-de-rang-m-w-d-tschuggen-collection-ag-ascona-9b234052",
+      "slug": "capo-rango-m-f-d-tschuggen-collection-ag-ascona-9b234052",
       "slugByLocale": {
-        "it": "chef-de-rang-m-w-d-tschuggen-collection-ag-ascona-9b234052",
+        "it": "capo-rango-m-f-d-tschuggen-collection-ag-ascona-9b234052",
         "de": "chef-de-rang-m-w-d-tschuggen-collection-ag-ascona-9b234052",
-        "en": "chef-de-rang-m-w-d-tschuggen-collection-ag-ascona-9b234052",
+        "en": "station-waiter-m-f-d-tschuggen-collection-ag-ascona-9b234052",
         "fr": "chef-de-rang-m-w-d-tschuggen-collection-ag-ascona-9b234052"
       },
       "slugDisambiguator": "9b234052",
@@ -152635,7 +153338,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-18T09:38:16.010Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-rang-m-w-d-tschuggen-collection-ag-ascona-9b234052"
+        ],
+        "en": [
+          "chef-de-rang-m-w-d-tschuggen-collection-ag-ascona-9b234052"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-9bdd2751-3a17-416f-88a6-076d37f2ef82",
@@ -153141,11 +153852,11 @@
     },
     {
       "id": "seco-jobroom-a214c5f6-f877-4a4d-9f21-3ba20bbbfaf5",
-      "slug": "demi-chef-de-rang-m-w-d-tschuggen-collection-ag-ascona-a214c5f6",
+      "slug": "vice-capo-rango-m-f-d-tschuggen-collection-ag-ascona-a214c5f6",
       "slugByLocale": {
-        "it": "demi-chef-de-rang-m-w-d-tschuggen-collection-ag-ascona-a214c5f6",
+        "it": "vice-capo-rango-m-f-d-tschuggen-collection-ag-ascona-a214c5f6",
         "de": "demi-chef-de-rang-m-w-d-tschuggen-collection-ag-ascona-a214c5f6",
-        "en": "demi-chef-de-rang-m-w-d-tschuggen-collection-ag-ascona-a214c5f6",
+        "en": "assistant-station-waiter-m-f-d-tschuggen-collection-ag-ascona-a214c5f6",
         "fr": "demi-chef-de-rang-m-w-d-tschuggen-collection-ag-ascona-a214c5f6"
       },
       "slugDisambiguator": "a214c5f6",
@@ -153213,7 +153924,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-18T09:38:16.010Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "demi-chef-de-rang-m-w-d-tschuggen-collection-ag-ascona-a214c5f6"
+        ],
+        "en": [
+          "demi-chef-de-rang-m-w-d-tschuggen-collection-ag-ascona-a214c5f6"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-a25e2506-563e-4446-b524-6e4fad76e99b",
@@ -153579,8 +154298,8 @@
       "slugByLocale": {
         "de": "projektleiter-in-heizung-equans-switzerland-ag-chur-c3787f67",
         "it": "responsabile-di-progetto-heizung-equans-switzerland-ag-chur",
-        "en": "projektleiter-in-heizung-equans-switzerland-ag-chur-c3787f67",
-        "fr": "projektleiter-in-heizung-equans-switzerland-ag-chur-c3787f67"
+        "en": "project-manager-heizung-equans-switzerland-ag-chur-c3787f67",
+        "fr": "chef-de-projet-heizung-equans-switzerland-ag-chur-c3787f67"
       },
       "slugDisambiguator": "c3787f67",
       "company": "Equans Switzerland AG",
@@ -153632,6 +154351,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-heizung-equans-switzerland-ag-chur-c3787f67"
+        ],
+        "en": [
+          "projektleiter-in-heizung-equans-switzerland-ag-chur-c3787f67"
+        ],
+        "fr": [
           "projektleiter-in-heizung-equans-switzerland-ag-chur-c3787f67"
         ]
       },
@@ -155257,12 +155982,12 @@
     },
     {
       "id": "seco-jobroom-0c051ca9-76ed-48f3-89b8-5a4fa2c437f0",
-      "slug": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ag-scuol",
+      "slug": "addetto-a-alle-consegne-di-lettere-e-pacchi-die-schweizerische-post-ag-scuol-0c051ca9",
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-scuol-0c051ca9",
-        "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ag-scuol",
-        "en": "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-scuol-0c051ca9",
-        "fr": "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-scuol-0c051ca9"
+        "it": "addetto-a-alle-consegne-di-lettere-e-pacchi-die-schweizerische-post-ag-scuol-0c051ca9",
+        "en": "postal-delivery-worker-letters-and-parcels-die-schweizerische-post-ag-scuol-0c051ca9",
+        "fr": "facteur-rice-lettres-et-colis-die-schweizerische-post-ag-scuol-0c051ca9"
       },
       "slugDisambiguator": "0c051ca9",
       "company": "Die Schweizerische Post AG",
@@ -155314,11 +156039,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-scuol-0c051ca9",
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ag-scuol"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-scuol-0c051ca9"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-scuol-0c051ca9"
         ]
       },
       "previousSlugs": [
-        "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-scuol-0c051ca9"
+        "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-scuol-0c051ca9",
+        "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ag-scuol"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -155337,7 +156070,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-16T09:42:11.541Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-0e80add1-b096-4bcd-a001-ae66ebf724ae",
@@ -158380,7 +159113,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-16T09:42:11.541Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-5a75391f-0ae2-4ca5-af5f-54b46a187a37",
@@ -159135,7 +159868,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-16T21:36:24.521Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-6d4b36d7-efaa-453a-a014-8f0a6eb3cbe8",
@@ -159468,7 +160201,7 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-16T09:42:11.541Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-72989a9a-7862-4b31-aa45-8c05981f2fa3",
@@ -160311,7 +161044,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-16T09:42:11.541Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-86b741be-61ae-4de0-ba58-32a1632e142a",
@@ -161228,7 +161961,7 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-16T09:42:11.541Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-a1f3f2bf-15c8-4c53-9ddc-6dda9eb02ef3",
@@ -161722,7 +162455,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-16T09:42:11.541Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-b76f5cef-f344-49fa-af91-1a4435781c49",
@@ -162606,12 +163339,12 @@
     },
     {
       "id": "seco-jobroom-ca756066-631f-41de-878a-71b75a8db48f",
-      "slug": "customer-service-representative-experis-lugano-ca756066",
+      "slug": "servizio-clienti-representative-experis-lugano-ca756066",
       "slugByLocale": {
         "fr": "customer-service-representative-experis-lugano-ca756066",
-        "it": "customer-service-representative-experis-lugano-ca756066",
+        "it": "servizio-clienti-representative-experis-lugano-ca756066",
         "en": "customer-service-representative-experis-lugano-ca756066",
-        "de": "customer-service-representative-experis-lugano-ca756066"
+        "de": "kundendienst-representative-experis-lugano-ca756066"
       },
       "slugDisambiguator": "ca756066",
       "company": "Experis",
@@ -162677,7 +163410,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-16T09:42:11.541Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldSince": "2026-12-15T22:32:24.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "customer-service-representative-experis-lugano-ca756066"
+        ],
+        "de": [
+          "customer-service-representative-experis-lugano-ca756066"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-cc85f2c4-662e-462a-882b-9f01fc713c81",
@@ -162686,7 +163427,7 @@
         "it": "polyvalent-immobility-manager-agence-immobiliere-agival-2c-v-sarl-martigny-cc85f2c4",
         "en": "polyvalent-immobility-manager-agence-immobiliere-agival-2c-v-sarl-martigny-cc85f2c4",
         "de": "polyvalenter-unbewegungsverwalter-agence-immobiliere-agival-2c-v-sarl-martigny-cc85f2c4",
-        "fr": "gestionnaire-immobilier-polyvalent-agence-immobiliere-agival-2c-v-sarl-martigny-cc85f2c4"
+        "fr": "gestionnaire-immobilier-polyvalent-agence-immobiliere-agival-2c-v-sarl-martigny"
       },
       "slugDisambiguator": "cc85f2c4",
       "company": "Agence immobilière AGIVAL 2C&V Sàrl",
@@ -162749,7 +163490,7 @@
           "gestionnaire-immobilier-polyvalent-agence-immobiliere-agival-2c-v-sarl-martigny-cc85f2c4"
         ],
         "fr": [
-          "gestionnaire-immobilier-polyvalent-agence-immobiliere-agival-2c-v-sarl-martigny"
+          "gestionnaire-immobilier-polyvalent-agence-immobiliere-agival-2c-v-sarl-martigny-cc85f2c4"
         ]
       },
       "firstSeenAt": "2026-11-12T22:01:37.271Z",
@@ -163665,15 +164406,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-16T21:36:24.521Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-e8c0c9eb-beca-436f-b7d0-044d22f4db97",
-      "slug": "stagiaire-mp-e-clinique-romande-de-readaptation-sion-e8c0c9eb",
+      "slug": "addestramento-mp-e-clinique-romande-de-readaptation-sion-e8c0c9eb",
       "slugByLocale": {
         "fr": "stagiaire-mp-e-clinique-romande-de-readaptation-sion-e8c0c9eb",
-        "it": "stagiaire-mp-e-clinique-romande-de-readaptation-sion-e8c0c9eb",
-        "en": "stagiaire-mp-e-clinique-romande-de-readaptation-sion-e8c0c9eb",
+        "it": "addestramento-mp-e-clinique-romande-de-readaptation-sion-e8c0c9eb",
+        "en": "mp-e-trainee-clinique-romande-de-readaptation-sion-e8c0c9eb",
         "de": "stagiaire-mp-e-clinique-romande-de-readaptation-sion-e8c0c9eb"
       },
       "slugDisambiguator": "e8c0c9eb",
@@ -163736,7 +164477,15 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-mp-e-clinique-romande-de-readaptation-sion-e8c0c9eb"
+        ],
+        "en": [
+          "stagiaire-mp-e-clinique-romande-de-readaptation-sion-e8c0c9eb"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-e9ad13a1-f500-4f20-86db-63a18e718b78",
@@ -163985,7 +164734,7 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-16T09:42:11.541Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-06da5e6f-4588-43e3-b2a0-982e4b02c843",
@@ -164900,8 +165649,8 @@
       "slugByLocale": {
         "fr": "comptable-fiduciaire-sion-cdi-fed-group-sion-d73b64a5",
         "it": "accountant-trustee-sion-cdi-fed-group-sion-d73b64a5",
-        "en": "accountant-trustee-sion-cdi-fed-group-sion-d73b64a5",
-        "de": "accountant-trustee-sion-cdi-fed-group-sion-d73b64a5"
+        "en": "trust-accountant-sion-permanent-contract-fed-group-sion-d73b64a5",
+        "de": "treuhandbuchhalter-in-sion-unbefristet-fed-group-sion-d73b64a5"
       },
       "slugDisambiguator": "d73b64a5",
       "company": "Fed Group",
@@ -164952,6 +165701,12 @@
       "previousSlugsByLocale": {
         "it": [
           "comptable-fiduciaire-sion-cdi-fed-group-sion-d73b64a5"
+        ],
+        "en": [
+          "accountant-trustee-sion-cdi-fed-group-sion-d73b64a5"
+        ],
+        "de": [
+          "accountant-trustee-sion-cdi-fed-group-sion-d73b64a5"
         ]
       },
       "previousSlugs": [
@@ -164974,7 +165729,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-16T21:36:24.521Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "seco-jobroom-08db890b-5845-4a9b-b9e8-f2bdacce8ff8",
@@ -182485,7 +183240,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-chur-3f6883bc",
         "en": "room-service-employee-klinik-waldhaus-psychiatrische-dienste-graubunden-chur-3f6883bc",
-        "de": "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-3f6883bc",
+        "de": "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-chur",
         "fr": "employe-e-du-room-service-klinik-waldhaus-psychiatrische-dienste-graubunden-chur-3f6883bc"
       },
       "slugDisambiguator": "3f6883bc",
@@ -182557,7 +183312,7 @@
         ],
         "de": [
           "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-66c899f4",
-          "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-chur"
+          "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-3f6883bc"
         ],
         "fr": [
           "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-3f6883bc",
@@ -194868,7 +195623,7 @@
         "it": "istruttore-capo-culinario-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6",
         "en": "culinary-chief-instructor-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6",
         "de": "kulinarischer-cheflehrer-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6",
-        "fr": "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6"
+        "fr": "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis"
       },
       "slugDisambiguator": "b3c2efb6",
       "company": "U.C. César Ritz Colleges AG",
@@ -194930,7 +195685,7 @@
           "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis"
         ],
         "fr": [
-          "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis"
+          "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6"
         ]
       },
       "firstSeenAt": "2026-10-31T22:00:02.073Z",

@@ -1202,10 +1202,10 @@
     },
     {
       "id": "marriott-2236716acf38",
-      "slug": "demi-chef-de-partie-marriott-geneva",
+      "slug": "aiuto-capo-partita-marriott-international-geneva",
       "slugByLocale": {
         "en": "demi-chef-de-partie-marriott-geneva",
-        "it": "demi-chef-de-partie-marriott-geneva",
+        "it": "aiuto-capo-partita-marriott-international-geneva",
         "de": "demi-chef-de-partie-marriott-geneva",
         "fr": "demi-chef-de-partie-marriott-geneva"
       },
@@ -1278,7 +1278,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T14:50:24.549Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T14:50:24.549Z"
+      "firstSeenAt": "2026-12-15T14:50:24.549Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "demi-chef-de-partie-marriott-geneva"
+        ]
+      }
     },
     {
       "id": "marriott-fafdbc09793f",

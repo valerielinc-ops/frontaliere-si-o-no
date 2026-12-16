@@ -550,7 +550,7 @@
       "slugByLocale": {
         "fr": "senior-valuation-services-analyst-f-m-d-100-hybrid-working-model-lausanne-smg-swiss",
         "it": "senior-valuation-services-analyst-f-m-d-100-modello-di-lavoro-ibrido-losanna-smg-swiss-marketplace-group-lausanne",
-        "en": "senior-valuation-services-analyst-f-m-d-100-hybrid-working-model-lausanne-smg-swiss",
+        "en": "senior-valuation-services-analyst-f-m-d-100-hybrid-working-model-lausanne-smg-swiss-marketplace-group-lausanne",
         "de": "senior-valuation-services-analyst-f-m-d-100-hybrides-arbeitsmodell-lausanne-smg-swiss-marketplace-group-lausanne"
       },
       "company": "SMG Swiss Marketplace Group",
@@ -612,6 +612,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "senior-valuation-services-analyst-f-m-d-100-hybrid-working-model-lausanne-smg-swiss"
+        ],
+        "en": [
           "senior-valuation-services-analyst-f-m-d-100-hybrid-working-model-lausanne-smg-swiss"
         ]
       },

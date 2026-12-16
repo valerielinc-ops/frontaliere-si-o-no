@@ -30,8 +30,8 @@
       "slugByLocale": {
         "it": "service-technician-m-f-d-mikron",
         "en": "service-technician-m-f-d-mikron",
-        "de": "service-technician-m-f-d-mikron",
-        "fr": "service-technician-m-f-d-mikron"
+        "de": "techniker-m-w-d-mikron-group-agno",
+        "fr": "technicien-h-f-d-mikron-group-agno"
       },
       "slug": "service-technician-m-f-d-mikron",
       "sourceLang": "it",
@@ -67,7 +67,15 @@
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-12-15T10:56:35.499Z"
+      "firstSeenAt": "2026-12-15T10:56:35.499Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "service-technician-m-f-d-mikron"
+        ],
+        "fr": [
+          "service-technician-m-f-d-mikron"
+        ]
+      }
     },
     {
       "url": "https://www.mikron.com/en/manufacturing-methodology-engineer-mfd-0",

@@ -29,7 +29,7 @@
       "slugByLocale": {
         "it": "gestione-del-team-pianificazione-finanziaria-postfinance-bern",
         "en": "team-management-financial-planning-postfinance-bern",
-        "de": "teamleitung-finanzplanung-postfinance",
+        "de": "teamleitung-finanzplanung-postfinance-bern",
         "fr": "planification-financiere-de-la-gestion-de-l-equipe-postfinance-bern"
       },
       "sourceLang": "de",
@@ -56,7 +56,7 @@
       "id": "postfinance-d7aef0876caa",
       "previousSlugsByLocale": {
         "de": [
-          "teamleitung-finanzplanung-postfinance-bern"
+          "teamleitung-finanzplanung-postfinance"
         ],
         "it": [
           "teamleitung-finanzplanung-postfinance"
@@ -69,8 +69,7 @@
         ]
       },
       "previousSlugs": [
-        "teamleitung-finanzplanung-postfinance",
-        "teamleitung-finanzplanung-postfinance-bern"
+        "teamleitung-finanzplanung-postfinance"
       ],
       "firstSeenAt": "2026-11-23T09:52:04.992Z",
       "salaryMin": 77500,
@@ -907,12 +906,12 @@
         "en": "Corporate Customer Care Associate",
         "fr": "Collaborateur·rice du service client aux entreprises"
       },
-      "slug": "collaboratore-trice-customer-care-firmenkunden-postfinance-niederurnen",
+      "slug": "addetto-a-all-assistenza-clienti-aziendali-postfinance-niederurnen",
       "slugByLocale": {
         "de": "mitarbeiter-in-customer-care-firmenkunden-postfinance",
-        "it": "collaboratore-trice-customer-care-firmenkunden-postfinance-niederurnen",
-        "en": "mitarbeiter-in-customer-care-firmenkunden-postfinance",
-        "fr": "mitarbeiter-in-customer-care-firmenkunden-postfinance"
+        "it": "addetto-a-all-assistenza-clienti-aziendali-postfinance-niederurnen",
+        "en": "corporate-customer-care-associate-postfinance-niederurnen",
+        "fr": "collaborateur-rice-du-service-client-aux-entreprises-postfinance-niederurnen"
       },
       "sourceLang": "de",
       "department": [
@@ -941,22 +940,26 @@
         "addetto-a-all-assistenza-clienti-aziendali-m-f-d-postfinance-niederurnen",
         "customer-care-employee-corporate-clients-m-f-d-postfinance-niederurnen",
         "collaborateur-rice-au-service-clientele-des-entreprises-h-f-d-postfinance-niederurnen",
-        "mitarbeiter-in-customer-care-firmenkunden-postfinance"
+        "mitarbeiter-in-customer-care-firmenkunden-postfinance",
+        "collaboratore-trice-customer-care-firmenkunden-postfinance-niederurnen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-customer-care-firmenkunden-w-m-d-postfinance",
           "collaboratore-trice-customer-care-firmenkunden-m-w-d-postfinance-niederurnen",
           "addetto-a-all-assistenza-clienti-aziendali-m-f-d-postfinance-niederurnen",
-          "mitarbeiter-in-customer-care-firmenkunden-postfinance"
+          "mitarbeiter-in-customer-care-firmenkunden-postfinance",
+          "collaboratore-trice-customer-care-firmenkunden-postfinance-niederurnen"
         ],
         "en": [
           "mitarbeiter-in-customer-care-firmenkunden-w-m-d-postfinance",
-          "customer-care-employee-corporate-clients-m-f-d-postfinance-niederurnen"
+          "customer-care-employee-corporate-clients-m-f-d-postfinance-niederurnen",
+          "mitarbeiter-in-customer-care-firmenkunden-postfinance"
         ],
         "fr": [
           "mitarbeiter-in-customer-care-firmenkunden-w-m-d-postfinance",
-          "collaborateur-rice-au-service-clientele-des-entreprises-h-f-d-postfinance-niederurnen"
+          "collaborateur-rice-au-service-clientele-des-entreprises-h-f-d-postfinance-niederurnen",
+          "mitarbeiter-in-customer-care-firmenkunden-postfinance"
         ],
         "de": [
           "mitarbeiter-in-customer-care-firmenkunden-w-m-d-postfinance"
@@ -1440,7 +1443,7 @@
       "slugByLocale": {
         "it": "consulente-alla-clientela-postfinance-corner-postfinance-baden",
         "en": "customer-advisor-postfinance-corner-postfinance-baden",
-        "de": "kundenberater-in-postfinance-corner-postfinance",
+        "de": "kundenberater-in-postfinance-corner-postfinance-baden",
         "fr": "conseiller-ere-a-la-clientele-postfinance-corner-postfinance-baden"
       },
       "sourceLang": "de",
@@ -1467,7 +1470,7 @@
       "id": "postfinance-50df3386614a",
       "previousSlugsByLocale": {
         "de": [
-          "kundenberater-in-postfinance-corner-postfinance-baden"
+          "kundenberater-in-postfinance-corner-postfinance"
         ],
         "it": [
           "kundenberater-in-postfinance-corner-postfinance",
@@ -1877,7 +1880,7 @@
       "slugByLocale": {
         "it": "consulente-clienti-per-i-finanziamenti-postfinance-aarau",
         "en": "financing-advisor-postfinance-aarau",
-        "de": "kundenberater-in-finanzieren-postfinance",
+        "de": "kundenberater-in-finanzieren-postfinance-aarau",
         "fr": "conseiller-ere-clientele-en-financement-postfinance-aarau"
       },
       "sourceLang": "de",
@@ -1904,7 +1907,7 @@
       "id": "postfinance-475f6ba7d7b2",
       "previousSlugsByLocale": {
         "de": [
-          "kundenberater-in-finanzieren-postfinance-aarau"
+          "kundenberater-in-finanzieren-postfinance"
         ],
         "it": [
           "kundenberater-in-finanzieren-postfinance",
@@ -2052,12 +2055,12 @@
         "en": "Head of Advisory, Investment Business",
         "fr": "Responsable du conseil en placements"
       },
-      "slug": "responsabile-advisory-anlagegeschaft-postfinance-bern",
+      "slug": "responsabile-della-consulenza-nel-settore-degli-investimenti-postfinance-bern",
       "slugByLocale": {
         "de": "leiter-in-advisory-anlagegeschaft-postfinance",
-        "it": "responsabile-advisory-anlagegeschaft-postfinance-bern",
-        "en": "leiter-in-advisory-anlagegeschaft-postfinance",
-        "fr": "leiter-in-advisory-anlagegeschaft-postfinance"
+        "it": "responsabile-della-consulenza-nel-settore-degli-investimenti-postfinance-bern",
+        "en": "head-of-advisory-investment-business-postfinance-bern",
+        "fr": "responsable-du-conseil-en-placements-postfinance-bern"
       },
       "sourceLang": "de",
       "department": [
@@ -2083,11 +2086,19 @@
       "id": "postfinance-1f6f32bfc4ef",
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-advisory-anlagegeschaft-postfinance",
+          "responsabile-advisory-anlagegeschaft-postfinance-bern"
+        ],
+        "en": [
+          "leiter-in-advisory-anlagegeschaft-postfinance"
+        ],
+        "fr": [
           "leiter-in-advisory-anlagegeschaft-postfinance"
         ]
       },
       "previousSlugs": [
-        "leiter-in-advisory-anlagegeschaft-postfinance"
+        "leiter-in-advisory-anlagegeschaft-postfinance",
+        "responsabile-advisory-anlagegeschaft-postfinance-bern"
       ],
       "salaryMin": 94500,
       "salaryMax": 143000,
@@ -2211,12 +2222,12 @@
         "en": "Security Engineer",
         "fr": "Security Ingénieur"
       },
-      "slug": "security-engineer-postfinance",
+      "slug": "security-ingegnere-postfinance-bern",
       "slugByLocale": {
         "de": "security-engineer-postfinance",
-        "it": "security-engineer-postfinance",
+        "it": "security-ingegnere-postfinance-bern",
         "en": "security-engineer-postfinance",
-        "fr": "security-engineer-postfinance"
+        "fr": "security-ingenieur-postfinance-bern"
       },
       "sourceLang": "de",
       "department": [
@@ -2261,7 +2272,15 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T19:04:03.063Z"
+      "firstSeenAt": "2026-12-15T19:04:03.063Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "security-engineer-postfinance"
+        ],
+        "fr": [
+          "security-engineer-postfinance"
+        ]
+      }
     },
     {
       "url": "https://jobs.postfinance.ch/job/Sachbearbeiterin-Compliance-Office/75284-de_DE",
@@ -2285,12 +2304,12 @@
         "en": "Compliance Office Clerk",
         "fr": "Gestionnaire au bureau de la conformité"
       },
-      "slug": "sachbearbeiter-in-compliance-office-postfinance",
+      "slug": "impiegato-a-dell-ufficio-compliance-postfinance-bern",
       "slugByLocale": {
         "de": "sachbearbeiter-in-compliance-office-postfinance",
-        "it": "sachbearbeiter-in-compliance-office-postfinance",
+        "it": "impiegato-a-dell-ufficio-compliance-postfinance-bern",
         "en": "sachbearbeiter-in-compliance-office-postfinance",
-        "fr": "sachbearbeiter-in-compliance-office-postfinance"
+        "fr": "gestionnaire-au-bureau-de-la-conformite-postfinance-bern"
       },
       "sourceLang": "de",
       "department": [
@@ -2334,7 +2353,15 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T19:04:02.384Z"
+      "firstSeenAt": "2026-12-15T19:04:02.384Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-compliance-office-postfinance"
+        ],
+        "fr": [
+          "sachbearbeiter-in-compliance-office-postfinance"
+        ]
+      }
     },
     {
       "url": "https://jobs.postfinance.ch/job/Compliance-Officer/75477-de_DE",
@@ -2358,12 +2385,12 @@
         "en": "Compliance Officer",
         "fr": "Responsable de la conformité"
       },
-      "slug": "compliance-officer-postfinance",
+      "slug": "responsabile-della-compliance-postfinance-bern",
       "slugByLocale": {
         "de": "compliance-officer-postfinance",
-        "it": "compliance-officer-postfinance",
+        "it": "responsabile-della-compliance-postfinance-bern",
         "en": "compliance-officer-postfinance",
-        "fr": "compliance-officer-postfinance"
+        "fr": "responsable-de-la-conformite-postfinance-bern"
       },
       "sourceLang": "de",
       "department": [
@@ -2408,7 +2435,15 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T19:04:01.775Z"
+      "firstSeenAt": "2026-12-15T19:04:01.775Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "compliance-officer-postfinance"
+        ],
+        "fr": [
+          "compliance-officer-postfinance"
+        ]
+      }
     },
     {
       "url": "https://jobs.postfinance.ch/job/Operativer-Fraud-Spezialistin-Acquiring/75331-de_DE",
@@ -2432,12 +2467,12 @@
         "en": "Operational Fraud Specialist Acquiring",
         "fr": "Spécialiste opérationnel·le de la fraude – acquisition"
       },
-      "slug": "operative-r-fraud-spezialist-in-acquiring-postfinance",
+      "slug": "specialista-operativo-a-antifrode-acquiring-postfinance-bern",
       "slugByLocale": {
         "de": "operative-r-fraud-spezialist-in-acquiring-postfinance",
-        "it": "operative-r-fraud-spezialist-in-acquiring-postfinance",
-        "en": "operative-r-fraud-spezialist-in-acquiring-postfinance",
-        "fr": "operative-r-fraud-spezialist-in-acquiring-postfinance"
+        "it": "specialista-operativo-a-antifrode-acquiring-postfinance-bern",
+        "en": "operational-fraud-specialist-acquiring-postfinance-bern",
+        "fr": "specialiste-operationnel-le-de-la-fraude-acquisition-postfinance-bern"
       },
       "sourceLang": "de",
       "department": [
@@ -2481,7 +2516,18 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T19:04:01.103Z"
+      "firstSeenAt": "2026-12-15T19:04:01.103Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operative-r-fraud-spezialist-in-acquiring-postfinance"
+        ],
+        "en": [
+          "operative-r-fraud-spezialist-in-acquiring-postfinance"
+        ],
+        "fr": [
+          "operative-r-fraud-spezialist-in-acquiring-postfinance"
+        ]
+      }
     },
     {
       "url": "https://jobs.postfinance.ch/job/Kundenberaterin-Privatkunden-Basel-Steinenberg/75211-de_DE",

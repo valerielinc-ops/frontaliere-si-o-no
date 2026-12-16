@@ -5,10 +5,10 @@
   "jobs": [
     {
       "id": "cseb-0c12e0367f46",
-      "slug": "personale-domestico-presso-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
+      "slug": "addetto-a-all-assistenza-domestica-presso-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
       "slugByLocale": {
-        "it": "personale-domestico-presso-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
-        "en": "home-care-assistant-in-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
+        "it": "addetto-a-all-assistenza-domestica-presso-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
+        "en": "household-assistance-employee-at-the-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
         "de": "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch",
         "fr": "employe-e-d-aide-a-domicile-en-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol"
       },
@@ -88,11 +88,17 @@
       "pensum": "40 - 60%",
       "contactPerson": "Corsina Feuerstein Betschart",
       "previousSlugs": [
-        "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch"
+        "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch",
+        "personale-domestico-presso-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
+        "home-care-assistant-in-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch"
+          "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch",
+          "personale-domestico-presso-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol"
+        ],
+        "en": [
+          "home-care-assistant-in-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol"
         ]
       },
       "firstSeenAt": "2026-12-15T11:05:46.233Z",
@@ -120,7 +126,7 @@
       "slugByLocale": {
         "it": "psicologo-a-70-clinica-curativa-center-da-sanadad-engiadina-bassa-scuol",
         "en": "psychologist-70-clinica-curativa-center-da-sanadad-engiadina-bassa-scuol",
-        "de": "psychologen-in-70-clinica-curativa-cseb-ch",
+        "de": "psychologen-in-70-clinica-curativa-center-da-sanadad-engiadina-bassa-scuol",
         "fr": "psychologue-70-clinica-curativa-center-da-sanadad-engiadina-bassa-scuol"
       },
       "company": "Center da Sanadad Engiadina Bassa",
@@ -204,6 +210,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "psychologen-in-70-clinica-curativa-cseb-ch"
+        ],
+        "de": [
           "psychologen-in-70-clinica-curativa-cseb-ch"
         ]
       },

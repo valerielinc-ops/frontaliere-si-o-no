@@ -391,11 +391,11 @@
     },
     {
       "id": "pictet-2c865a5a8711",
-      "slug": "trade-processing-specialista-pictet-group-geneva",
+      "slug": "specialista-in-elaborazione-commerciale-pictet-group-geneva",
       "slugByLocale": {
-        "it": "trade-processing-specialista-pictet-group-geneva",
+        "it": "specialista-in-elaborazione-commerciale-pictet-group-geneva",
         "en": "trade-processing-specialist-pictet-geneva",
-        "de": "trade-processing-spezialist-pictet-group-geneva",
+        "de": "fachmann-fur-handelsverarbeitung-pictet-group-geneva",
         "fr": "trade-processing-specialist-pictet-geneva"
       },
       "company": "Pictet Group",
@@ -459,14 +459,18 @@
         ]
       },
       "previousSlugs": [
-        "trade-processing-specialist-pictet-geneva"
+        "trade-processing-specialist-pictet-geneva",
+        "trade-processing-specialista-pictet-group-geneva",
+        "trade-processing-spezialist-pictet-group-geneva"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "trade-processing-specialist-pictet-geneva"
+          "trade-processing-specialist-pictet-geneva",
+          "trade-processing-specialista-pictet-group-geneva"
         ],
         "de": [
-          "trade-processing-specialist-pictet-geneva"
+          "trade-processing-specialist-pictet-geneva",
+          "trade-processing-spezialist-pictet-group-geneva"
         ]
       },
       "needsRetranslation": true,

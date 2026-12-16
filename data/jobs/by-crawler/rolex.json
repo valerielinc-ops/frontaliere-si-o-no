@@ -8559,8 +8559,8 @@
       "slug": "business-analista-h-f-rolex-geneve",
       "slugByLocale": {
         "it": "business-analista-h-f-rolex-geneve",
-        "en": "business-analyst-m-f-rolex-geneve",
-        "de": "business-analyst-m-w-rolex-geneve",
+        "en": "business-analyst-m-w-d-rolex-geneve",
+        "de": "business-analyst-m-w-d-rolex-geneve",
         "fr": "business-analyst-h-f-rolex-ch"
       },
       "company": "Rolex",
@@ -8605,17 +8605,21 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "business-analyst-h-f-rolex-ch",
-        "business-analyst-h-f-rolex-geneve"
+        "business-analyst-h-f-rolex-geneve",
+        "business-analyst-m-f-rolex-geneve",
+        "business-analyst-m-w-rolex-geneve"
       ],
       "previousSlugsByLocale": {
         "it": [
           "business-analyst-h-f-rolex-ch"
         ],
         "en": [
-          "business-analyst-h-f-rolex-ch"
+          "business-analyst-h-f-rolex-ch",
+          "business-analyst-m-f-rolex-geneve"
         ],
         "de": [
-          "business-analyst-h-f-rolex-ch"
+          "business-analyst-h-f-rolex-ch",
+          "business-analyst-m-w-rolex-geneve"
         ],
         "fr": [
           "business-analyst-h-f-rolex-geneve"

@@ -421,7 +421,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-pulizie-di-manutenzione-m-f-d-circa-15-sodexo-suisse-sa-luzern",
         "en": "maintenance-cleaner-m-f-d-approx-15-sodexo-suisse-sa-luzern",
-        "de": "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-luzern",
+        "de": "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-suisse-sa-luzern",
         "fr": "agent-e-de-nettoyage-d-entretien-h-f-d-env-15-sodexo-suisse-sa-luzern"
       },
       "company": "Sodexo (Suisse) SA",
@@ -469,7 +469,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-suisse-sa-luzern"
+          "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-luzern"
         ],
         "it": [
           "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-luzern",
@@ -778,7 +778,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-reception-60-80-sodexo-suisse-sa-therwil",
         "en": "receptionist-60-80-sodexo-suisse-sa-therwil",
-        "de": "rezeptionist-in-60-80-sodexo-therwil",
+        "de": "rezeptionist-in-60-80-sodexo-suisse-sa-therwil",
         "fr": "receptionniste-60-80-sodexo-suisse-sa-therwil"
       },
       "company": "Sodexo (Suisse) SA",
@@ -826,7 +826,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "rezeptionist-in-60-80-sodexo-suisse-sa-therwil"
+          "rezeptionist-in-60-80-sodexo-therwil"
         ],
         "it": [
           "rezeptionist-in-60-80-sodexo-therwil"
@@ -839,8 +839,7 @@
         ]
       },
       "previousSlugs": [
-        "rezeptionist-in-60-80-sodexo-therwil",
-        "rezeptionist-in-60-80-sodexo-suisse-sa-therwil"
+        "rezeptionist-in-60-80-sodexo-therwil"
       ],
       "firstSeenAt": "2026-12-03T21:13:13.688Z",
       "salaryMin": 49600,

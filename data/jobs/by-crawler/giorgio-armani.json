@@ -5,7 +5,7 @@
   "jobs": [
     {
       "title": "Sales Associate - Armani Outlet Mendrisio",
-      "slug": "sales-associate-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio",
+      "slug": "addetto-alle-vendite-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio",
       "url": "https://career5.successfactors.eu/career?career_ns=job_listing&company=3397177P&navBarLevel=JOB_SEARCH&rcm_site_locale=en_US&selected_lang=it_IT&career_job_req_id=5252",
       "applyUrl": "https://career5.successfactors.eu/sfcareer/jobreqcareer?jobId=5252&company=3397177P",
       "company": "Giorgio Armani S.p.A.",
@@ -42,9 +42,9 @@
       },
       "slugByLocale": {
         "en": "sales-associate-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio",
-        "it": "sales-associate-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio",
-        "de": "sales-associate-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio",
-        "fr": "sales-associate-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio"
+        "it": "addetto-alle-vendite-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio",
+        "de": "vertriebsmitarbeiter-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio",
+        "fr": "associe-aux-ventes-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio"
       },
       "id": "giorgio-armani-4b1bd9f3f934",
       "salaryMin": 59000,
@@ -67,7 +67,18 @@
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T09:38:17.678Z"
+      "firstSeenAt": "2026-12-15T09:38:17.678Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-associate-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio"
+        ],
+        "de": [
+          "sales-associate-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio"
+        ],
+        "fr": [
+          "sales-associate-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio"
+        ]
+      }
     }
   ]
 }

@@ -171,12 +171,12 @@
     },
     {
       "id": "benu-06ae3a5fcd95",
-      "slug": "network-specialista-ingegnere-workplace-infrastructure-80-100-w-m-d-benu-koniz",
+      "slug": "specialista-di-rete-ingegnere-luogo-di-lavoro-e-infrastrutture-80-100-m-f-d-benu-koniz-berne",
       "slugByLocale": {
-        "it": "network-specialista-ingegnere-workplace-infrastructure-80-100-w-m-d-benu-koniz",
+        "it": "specialista-di-rete-ingegnere-luogo-di-lavoro-e-infrastrutture-80-100-m-f-d-benu-koniz-berne",
         "en": "network-specialist-engineer-workplace-infrastructure-80-100-w-m-d-koniz-berne-benu-ch",
         "de": "network-specialist-engineer-workplace-infrastructure-80-100-w-m-d-koniz-berne-benu-ch",
-        "fr": "network-specialiste-ingenieur-workplace-infrastructure-80-100-w-m-d-benu-koniz"
+        "fr": "specialiste-reseau-ingenieur-lieu-de-travail-et-infrastructure-80-100-h-f-d-benu-koniz-berne"
       },
       "company": "benu",
       "companyKey": "benu",
@@ -233,14 +233,18 @@
         ]
       },
       "previousSlugs": [
-        "network-specialist-engineer-workplace-infrastructure-80-100-w-m-d-koniz-berne-benu-ch"
+        "network-specialist-engineer-workplace-infrastructure-80-100-w-m-d-koniz-berne-benu-ch",
+        "network-specialista-ingegnere-workplace-infrastructure-80-100-w-m-d-benu-koniz",
+        "network-specialiste-ingenieur-workplace-infrastructure-80-100-w-m-d-benu-koniz"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "network-specialist-engineer-workplace-infrastructure-80-100-w-m-d-koniz-berne-benu-ch"
+          "network-specialist-engineer-workplace-infrastructure-80-100-w-m-d-koniz-berne-benu-ch",
+          "network-specialista-ingegnere-workplace-infrastructure-80-100-w-m-d-benu-koniz"
         ],
         "fr": [
-          "network-specialist-engineer-workplace-infrastructure-80-100-w-m-d-koniz-berne-benu-ch"
+          "network-specialist-engineer-workplace-infrastructure-80-100-w-m-d-koniz-berne-benu-ch",
+          "network-specialiste-ingenieur-workplace-infrastructure-80-100-w-m-d-benu-koniz"
         ]
       },
       "needsRetranslation": true,

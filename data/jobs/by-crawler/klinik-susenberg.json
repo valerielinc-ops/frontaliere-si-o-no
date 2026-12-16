@@ -411,9 +411,9 @@
     },
     {
       "id": "klinik-susenberg-52330af58274",
-      "slug": "impiegato-a-accettazione-20-30-klinik-susenberg-zurich",
+      "slug": "addetto-a-accoglienza-20-30-klinik-susenberg-zurich",
       "slugByLocale": {
-        "it": "impiegato-a-accettazione-20-30-klinik-susenberg-zurich",
+        "it": "addetto-a-accoglienza-20-30-klinik-susenberg-zurich",
         "en": "receptionist-20-30-klinik-susenberg-zurich",
         "de": "mitarbeiter-in-empfang-20-30-klinik-susenberg-zurich",
         "fr": "employe-e-d-accueil-20-30-klinik-susenberg-zurich"
@@ -494,11 +494,13 @@
       },
       "department": "Verwaltung & Services",
       "previousSlugs": [
-        "mitarbeiter-in-empfang-20-30-klinik-susenberg-zurich"
+        "mitarbeiter-in-empfang-20-30-klinik-susenberg-zurich",
+        "impiegato-a-accettazione-20-30-klinik-susenberg-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-empfang-20-30-klinik-susenberg-zurich"
+          "mitarbeiter-in-empfang-20-30-klinik-susenberg-zurich",
+          "impiegato-a-accettazione-20-30-klinik-susenberg-zurich"
         ]
       },
       "firstSeenAt": "2026-12-15T12:54:55.975Z",

@@ -521,12 +521,12 @@
     },
     {
       "id": "spital-zollikerberg-cf02e572f8c1",
-      "slug": "segretario-medico-segretario-medico-mpa-nell-area-del-servizio-telefonico-ambulatorium-frauenklinik-medical-engineering",
+      "slug": "segretario-medico-segretario-medico-mpa-nel-dipartimento-servizi-telefonici-ambulatoriale-clinica-femminile-dipartimenti",
       "slugByLocale": {
-        "it": "segretario-medico-segretario-medico-mpa-nell-area-del-servizio-telefonico-ambulatorium-frauenklinik-medical-engineering",
-        "en": "medical-secretary-medical-secretary-mpa-in-the-area-of-telephone-service-ambulatorium-frauenklinik-medical-engineering",
+        "it": "segretario-medico-segretario-medico-mpa-nel-dipartimento-servizi-telefonici-ambulatoriale-clinica-femminile-dipartimenti",
+        "en": "doctor-s-secretary-doctor-s-secretary-mpa-in-the-area-of-telephone-service-outpatient-clinic-gynecological-clinic",
         "de": "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik",
-        "fr": "secretaire-medical-secretaire-medical-mpa-dans-le-domaine-du-service-telephonique-ambulatorium-frauenklinik-secteurs-du"
+        "fr": "secretaire-du-medecin-secretaire-du-medecin-mpa-dans-le-domaine-du-service-telephonique-de-la-clinique-ambulatoire-de-la"
       },
       "company": "Spital Zollikerberg",
       "companyKey": "spital-zollikerberg",
@@ -581,17 +581,23 @@
         ]
       },
       "previousSlugs": [
-        "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik"
+        "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik",
+        "segretario-medico-segretario-medico-mpa-nell-area-del-servizio-telefonico-ambulatorium-frauenklinik-medical-engineering",
+        "medical-secretary-medical-secretary-mpa-in-the-area-of-telephone-service-ambulatorium-frauenklinik-medical-engineering",
+        "secretaire-medical-secretaire-medical-mpa-dans-le-domaine-du-service-telephonique-ambulatorium-frauenklinik-secteurs-du"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik"
+          "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik",
+          "segretario-medico-segretario-medico-mpa-nell-area-del-servizio-telefonico-ambulatorium-frauenklinik-medical-engineering"
         ],
         "en": [
-          "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik"
+          "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik",
+          "medical-secretary-medical-secretary-mpa-in-the-area-of-telephone-service-ambulatorium-frauenklinik-medical-engineering"
         ],
         "fr": [
-          "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik"
+          "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik",
+          "secretaire-medical-secretaire-medical-mpa-dans-le-domaine-du-service-telephonique-ambulatorium-frauenklinik-secteurs-du"
         ]
       },
       "firstSeenAt": "2026-12-02T14:49:51.469Z",
@@ -622,7 +628,7 @@
         "it": "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-collaboratore-trice-fort-e-weiterbildung-middle-office-spital-zollikerberg",
         "en": "foundation-diakoniewerk-neumunster-pedagogical-employee-pedagogical-employee-further-and-further-education-middle-office",
         "de": "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort",
-        "fr": "fondation-diakoniewerk-neumunster-salarie-pedagogique-salarie-pedagogique-enseignement-complementaire-et-superieur"
+        "fr": "personnel-educatif-personnel-pedagogique-de-la-fondation-diakoniewerk-neumunster-formation-continue-middle-office-spital"
       },
       "company": "Spital Zollikerberg",
       "companyKey": "spital-zollikerberg",
@@ -678,7 +684,8 @@
         ]
       },
       "previousSlugs": [
-        "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort"
+        "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort",
+        "fondation-diakoniewerk-neumunster-salarie-pedagogique-salarie-pedagogique-enseignement-complementaire-et-superieur"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -688,7 +695,8 @@
           "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort"
         ],
         "fr": [
-          "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort"
+          "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort",
+          "fondation-diakoniewerk-neumunster-salarie-pedagogique-salarie-pedagogique-enseignement-complementaire-et-superieur"
         ]
       },
       "firstSeenAt": "2026-12-02T14:49:51.467Z",

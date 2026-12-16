@@ -6512,12 +6512,12 @@
     },
     {
       "id": "lups-d09023f3955c",
-      "slug": "biomedizinische-analytikerin-m-w-d-40-lups-st-urban",
+      "slug": "analista-biomedico-m-f-d-40-luzerner-psychiatrie-lups-st-urban",
       "slugByLocale": {
         "de": "biomedizinische-analytikerin-m-w-d-40-lups-st-urban",
-        "it": "biomedizinische-analytikerin-m-w-d-40-lups-st-urban",
-        "en": "biomedizinische-analytikerin-m-w-d-40-lups-st-urban",
-        "fr": "biomedizinische-analytikerin-m-w-d-40-lups-st-urban"
+        "it": "analista-biomedico-m-f-d-40-luzerner-psychiatrie-lups-st-urban",
+        "en": "biomedical-analyst-m-f-d-40-luzerner-psychiatrie-lups-st-urban",
+        "fr": "analyste-biomedical-h-f-d-40-luzerner-psychiatrie-lups-st-urban"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
       "companyKey": "lups",
@@ -6579,7 +6579,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:28:48.372Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:28:48.372Z"
+      "firstSeenAt": "2026-12-15T21:28:48.372Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "biomedizinische-analytikerin-m-w-d-40-lups-st-urban"
+        ],
+        "en": [
+          "biomedizinische-analytikerin-m-w-d-40-lups-st-urban"
+        ],
+        "fr": [
+          "biomedizinische-analytikerin-m-w-d-40-lups-st-urban"
+        ]
+      }
     },
     {
       "id": "lups-da314f1d2d92",

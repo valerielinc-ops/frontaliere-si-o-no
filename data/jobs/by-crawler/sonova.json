@@ -584,7 +584,7 @@
       "slugByLocale": {
         "it": "tecnico-di-costruzione-hlk-m-f-d-sonova-staefa-switzerland",
         "en": "building-technician-hlk-m-f-d-sonova-staefa-switzerland",
-        "de": "gebaudetechniker-hlk-m-w-d-sonova-ch",
+        "de": "gebaudetechniker-hlk-m-w-d-sonova-staefa",
         "fr": "technicien-en-batiment-hlk-h-f-d-sonova-staefa-switzerland"
       },
       "company": "Sonova",
@@ -628,7 +628,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gebaudetechniker-hlk-m-w-d-sonova-staefa"
+          "gebaudetechniker-hlk-m-w-d-sonova-ch"
         ],
         "it": [
           "gebaudetechniker-hlk-m-w-d-sonova-ch",
@@ -860,7 +860,7 @@
         "it": "manager-produzione-e-automazione-del-futuro-80-100-mf-d-sonova-staefa-switzerland",
         "en": "manager-future-manufacturing-automation-80-100-mf-d-sonova-ch",
         "de": "manager-future-manufacturing-automation-80-100-mf-d-sonova-ch",
-        "fr": "gestionnaire-fabrication-et-automatisation-futures-80-100-mf-j-sonova-staefa-switzerland"
+        "fr": "responsable-de-la-fabrication-du-futur-et-de-l-automatisation-80-100-mf-d-sonova-staefa-switzerland"
       },
       "company": "Sonova",
       "companyKey": "sonova",
@@ -910,14 +910,16 @@
         ]
       },
       "previousSlugs": [
-        "manager-future-manufacturing-automation-80-100-mf-d-sonova-ch"
+        "manager-future-manufacturing-automation-80-100-mf-d-sonova-ch",
+        "gestionnaire-fabrication-et-automatisation-futures-80-100-mf-j-sonova-staefa-switzerland"
       ],
       "previousSlugsByLocale": {
         "it": [
           "manager-future-manufacturing-automation-80-100-mf-d-sonova-ch"
         ],
         "fr": [
-          "manager-future-manufacturing-automation-80-100-mf-d-sonova-ch"
+          "manager-future-manufacturing-automation-80-100-mf-d-sonova-ch",
+          "gestionnaire-fabrication-et-automatisation-futures-80-100-mf-j-sonova-staefa-switzerland"
         ]
       },
       "needsRetranslation": true,

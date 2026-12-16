@@ -269,7 +269,7 @@
       "slugByLocale": {
         "en": "staff-software-engineer-agentic-systems-static-analysis-sonarsource-ch",
         "it": "staff-software-engineer-sistemi-agentici-e-analisi-statica-sonarsource-sonar-geneva",
-        "de": "staff-software-engineer-agentic-systems-static-analysis-sonarsource-ch",
+        "de": "staff-softwareentwickler-agentische-systeme-und-statische-analyse-sonarsource-sonar-geneva",
         "fr": "ingenieur-logiciel-personnel-systemes-agents-et-analyse-statique-sonarsource-sonar-geneva"
       },
       "company": "SonarSource (Sonar)",
@@ -325,6 +325,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "staff-software-engineer-agentic-systems-static-analysis-sonarsource-ch"
+        ],
+        "de": [
           "staff-software-engineer-agentic-systems-static-analysis-sonarsource-ch"
         ]
       },
@@ -1551,7 +1554,7 @@
       "slug": "gestione-dell-ingegneria-sonarsource-sonar-geneva",
       "slugByLocale": {
         "it": "gestione-dell-ingegneria-sonarsource-sonar-geneva",
-        "en": "engineering-manager-sonarsource-ch",
+        "en": "engineering-manager-sonarsource-sonar-geneva",
         "de": "technischer-leiter-sonarsource-sonar-geneva",
         "fr": "directeur-technique-sonarsource-sonar-geneva"
       },
@@ -1596,7 +1599,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "engineering-manager-sonarsource-sonar-geneva"
+          "engineering-manager-sonarsource-ch"
         ],
         "it": [
           "engineering-manager-sonarsource-ch"
@@ -1609,8 +1612,7 @@
         ]
       },
       "previousSlugs": [
-        "engineering-manager-sonarsource-ch",
-        "engineering-manager-sonarsource-sonar-geneva"
+        "engineering-manager-sonarsource-ch"
       ],
       "firstSeenAt": "2026-11-04T09:26:06.099Z",
       "salaryMin": 97500,
@@ -1721,7 +1723,7 @@
       "slug": "ai-systems-ingegnere-sonarsource-sonar-geneva",
       "slugByLocale": {
         "it": "ai-systems-ingegnere-sonarsource-sonar-geneva",
-        "en": "ai-systems-engineer-sonarsource-ch",
+        "en": "ai-systems-engineer-sonarsource-sonar-geneva",
         "de": "ai-systems-ingenieur-sonarsource-sonar-geneva",
         "fr": "ai-systems-ingenieur-sonarsource-sonar-geneva"
       },
@@ -1766,7 +1768,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "ai-systems-engineer-sonarsource-sonar-geneva"
+          "ai-systems-engineer-sonarsource-ch"
         ],
         "it": [
           "ai-systems-engineer-sonarsource-ch"
@@ -1779,8 +1781,7 @@
         ]
       },
       "previousSlugs": [
-        "ai-systems-engineer-sonarsource-ch",
-        "ai-systems-engineer-sonarsource-sonar-geneva"
+        "ai-systems-engineer-sonarsource-ch"
       ],
       "firstSeenAt": "2026-09-29T09:25:27.555Z",
       "salaryMin": 71000,

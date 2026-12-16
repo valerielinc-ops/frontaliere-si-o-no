@@ -4952,7 +4952,7 @@
       "validThrough": "2027-03-08T22:15:03.074Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:03.074Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-64b891685c0b",
@@ -16253,7 +16253,7 @@
       "validThrough": "2027-03-08T22:15:03.046Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:03.046Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-3bf0ec97337a",
@@ -16613,8 +16613,8 @@
       "slugByLocale": {
         "de": "schreiner-in-fur-innenausbau-und-montage-sta-personal-ag-uster",
         "it": "falegname-per-allestimenti-interni-e-montaggio-sta-personal-ag-uster",
-        "en": "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch",
-        "fr": "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch"
+        "en": "carpenter-for-interior-finishing-and-installation-sta-personal-ag-uster-zurich",
+        "fr": "menuisier-iere-pour-l-amenagement-interieur-et-le-montage-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -16665,6 +16665,12 @@
         ],
         "de": [
           "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch"
+        ],
+        "fr": [
+          "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -16690,7 +16696,7 @@
       "validThrough": "2027-03-08T22:15:03.045Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:03.045Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-918cb3c9b997",
@@ -28747,7 +28753,7 @@
       "validThrough": "2027-03-08T22:15:03.016Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:03.016Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-646af6702a41",
@@ -40561,7 +40567,7 @@
       "validThrough": "2027-03-08T22:15:02.986Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.986Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-aa3c82fb2e7c",
@@ -44847,7 +44853,7 @@
       "validThrough": "2027-03-08T22:15:02.974Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.974Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-df1b18f149f6",
@@ -48337,8 +48343,8 @@
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-sta-personal-ag-winterthur",
         "it": "meccanico-a-polivalente-produzione-cnc-di-componenti-singoli-di-precisione-sta-personal-ag-winterthur",
-        "en": "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch"
+        "en": "polymechanic-cnc-production-for-precision-custom-parts-sta-personal-ag-winterthur-zurich",
+        "fr": "polymecanicien-ne-usinage-cnc-de-pieces-unitaires-de-precision-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -48389,6 +48395,12 @@
         ],
         "de": [
           "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -48414,7 +48426,7 @@
       "validThrough": "2027-03-08T22:15:02.965Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.965Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-416da5f4fcd3",
@@ -49231,7 +49243,7 @@
       "validThrough": "2027-03-08T22:15:02.963Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.963Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-80d2a32660f1",
@@ -49239,8 +49251,8 @@
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-mastercam-sta-personal-ag-winterthur",
         "it": "polimeccanico-a-produzione-cnc-con-mastercam-sta-personal-ag-winterthur",
-        "en": "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch"
+        "en": "polymechanic-cnc-production-for-mastercam-sta-personal-ag-winterthur-zurich",
+        "fr": "polymecanicien-ne-usinage-cnc-sur-mastercam-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -49291,6 +49303,12 @@
         ],
         "de": [
           "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -49316,7 +49334,7 @@
       "validThrough": "2027-03-08T22:15:02.963Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.963Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-874ba697db79",
@@ -55614,8 +55632,8 @@
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-vielseitige-festanstellung-sta-personal-ag-frauenfeld",
         "it": "elettricista-di-montaggio-per-un-impiego-fisso-vario-sta-personal-ag-frauenfeld",
-        "en": "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch",
-        "fr": "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch"
+        "en": "assembly-electrician-for-a-varied-permanent-position-sta-personal-ag-frauenfeld-thurgau",
+        "fr": "electricien-ne-de-montage-pour-un-poste-fixe-varie-sta-personal-ag-frauenfeld-thurgau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -55666,6 +55684,12 @@
         ],
         "de": [
           "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch"
+        ],
+        "en": [
+          "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch"
+        ],
+        "fr": [
+          "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -55691,7 +55715,7 @@
       "validThrough": "2027-03-08T22:15:02.948Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.948Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-56df710e409b",
@@ -56131,7 +56155,7 @@
       "validThrough": "2027-03-08T22:15:02.947Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.947Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-5c8d99b1cfa5",
@@ -56499,8 +56523,8 @@
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-neu-und-umbauten-sta-personal-ag-wil-sg",
         "it": "elettricista-di-montaggio-per-nuove-costruzioni-e-ristrutturazioni-sta-personal-ag-wil-sg",
-        "en": "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch",
-        "fr": "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch"
+        "en": "installation-electrician-for-new-builds-and-renovations-sta-personal-ag-wil-sg-st-gallen",
+        "fr": "electricien-ne-de-montage-pour-constructions-neuves-et-transformations-sta-personal-ag-wil-sg-st-gallen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -56551,6 +56575,12 @@
         ],
         "de": [
           "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch"
+        ],
+        "en": [
+          "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch"
+        ],
+        "fr": [
+          "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -56576,7 +56606,7 @@
       "validThrough": "2027-03-08T22:15:02.946Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.946Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-bb61516d9399",
@@ -57102,7 +57132,7 @@
       "validThrough": "2027-03-08T22:15:02.944Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.944Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-336d71828a41",
@@ -76150,7 +76180,7 @@
       "slugByLocale": {
         "it": "pittore-project-manager-per-progetti-di-espansione-sta-personal-ag-dielsdorf-zurich",
         "en": "painter-project-manager-for-expansion-projects-sta-personal-ag-dielsdorf-zurich",
-        "de": "maler-in-projektleiter-in-fur-ausbauprojekte-dielsdorf-zurich-sta-ch",
+        "de": "maler-in-projektleiter-in-fur-ausbauprojekte-sta-personal-ag-dielsdorf",
         "fr": "peintre-chef-de-projet-pour-projets-d-expansion-sta-personal-ag-dielsdorf-zurich"
       },
       "company": "STA Personal AG",
@@ -76200,8 +76230,7 @@
         "peintre-responsable-de-projet-pour-des-projets-de-second-uvre-sta-personal-ag-dielsdorf-zurich",
         "maler-in-responsabile-di-progetto-per-ausbauprojekte-sta-personal-ag-dielsdorf",
         "maler-in-project-manager-fur-ausbauprojekte-sta-personal-ag-dielsdorf-zurich",
-        "maler-in-chef-de-projet-fur-ausbauprojekte-sta-personal-ag-dielsdorf-zurich",
-        "maler-in-projektleiter-in-fur-ausbauprojekte-sta-personal-ag-dielsdorf"
+        "maler-in-chef-de-projet-fur-ausbauprojekte-sta-personal-ag-dielsdorf-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -76215,7 +76244,7 @@
           "maler-in-project-manager-fur-ausbauprojekte-sta-personal-ag-dielsdorf-zurich"
         ],
         "de": [
-          "maler-in-projektleiter-in-fur-ausbauprojekte-sta-personal-ag-dielsdorf"
+          "maler-in-projektleiter-in-fur-ausbauprojekte-dielsdorf-zurich-sta-ch"
         ],
         "fr": [
           "peintre-responsable-de-projet-pour-des-projets-de-second-uvre-sta-personal-ag-dielsdorf-zurich",
@@ -76506,7 +76535,7 @@
       "validThrough": "2027-03-08T22:15:02.893Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.893Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-569f15ff9733",
@@ -77753,7 +77782,7 @@
       "validThrough": "2027-03-08T22:15:02.890Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.890Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-30c244275567",
@@ -80337,7 +80366,7 @@
       "validThrough": "2027-03-08T22:15:02.883Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.883Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-e1e0280040a4",
@@ -86999,8 +87028,8 @@
       "slugByLocale": {
         "de": "gartner-in-fur-gartenbau-und-pflege-sta-personal-ag-horgen",
         "it": "giardiniere-a-per-orticoltura-e-manutenzione-sta-personal-ag-horgen",
-        "en": "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch",
-        "fr": "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch"
+        "en": "gardener-for-landscaping-and-maintenance-sta-personal-ag-horgen-zurich",
+        "fr": "jardinier-iere-en-horticulture-et-entretien-sta-personal-ag-horgen-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -87051,6 +87080,12 @@
         ],
         "de": [
           "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch"
+        ],
+        "en": [
+          "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch"
+        ],
+        "fr": [
+          "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -87076,7 +87111,7 @@
       "validThrough": "2027-03-08T22:15:02.863Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.863Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-1c2ffac1df10",
@@ -87344,8 +87379,8 @@
       "slugByLocale": {
         "de": "gartner-in-fur-garten-und-landschaftsbau-sta-personal-ag-baden",
         "it": "giardiniere-a-per-giardinaggio-e-paesaggistica-sta-personal-ag-baden",
-        "en": "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch",
-        "fr": "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch"
+        "en": "gardener-for-landscaping-sta-personal-ag-baden-aargau",
+        "fr": "jardinier-iere-en-amenagement-paysager-sta-personal-ag-baden-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -87396,6 +87431,12 @@
         ],
         "de": [
           "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch"
+        ],
+        "en": [
+          "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch"
+        ],
+        "fr": [
+          "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -87421,7 +87462,7 @@
       "validThrough": "2027-03-08T22:15:02.862Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.862Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-f186e08637f5",
@@ -88398,7 +88439,7 @@
       "validThrough": "2027-03-08T22:15:02.858Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.858Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-659a05671fe1",
@@ -89458,7 +89499,7 @@
       "slugByLocale": {
         "it": "giardiniere-caposquadra-con-responsabilita-in-cantiere-sta-personal-ag-bulach-zurich",
         "en": "gardener-foreman-with-construction-site-responsibility-sta-personal-ag-bulach-zurich",
-        "de": "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-bulach-zurich-sta-ch",
+        "de": "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-sta-personal-ag-bulach",
         "fr": "jardinier-chef-charge-de-chantier-sta-personal-ag-bulach-zurich"
       },
       "company": "STA Personal AG",
@@ -89519,7 +89560,7 @@
           "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-sta-personal-ag-bulach"
         ],
         "de": [
-          "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-sta-personal-ag-bulach"
+          "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-bulach-zurich-sta-ch"
         ],
         "fr": [
           "jardinier-ere-paysagisme-chef-fe-d-equipe-avec-responsabilite-de-chantier-sta-personal-ag-bulach-zurich",
@@ -91127,8 +91168,8 @@
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch",
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-gestione-del-team-sta-personal-ag-zurich",
-        "en": "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch"
+        "en": "gardener-landscaping-with-team-leadership-sta-personal-ag-zurich-zurich",
+        "fr": "jardinier-iere-amenagement-paysager-avec-encadrement-d-equipe-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -91176,6 +91217,12 @@
         "it": [
           "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch",
           "gartner-in-garten-e-landschaftsbau-con-teamfuhrung-sta-personal-ag-zurich"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch"
+        ],
+        "fr": [
+          "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -91201,7 +91248,7 @@
       "validThrough": "2027-03-08T22:15:02.849Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.849Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-1e3bd233489b",
@@ -91209,8 +91256,8 @@
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch",
         "it": "giardiniere-a-giardinaggio-e-architettura-paesaggistica-con-responsabilita-di-team-sta-personal-ag-zurich",
-        "en": "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch"
+        "en": "gardener-landscaping-and-groundskeeping-with-team-leadership-sta-personal-ag-zurich-zurich",
+        "fr": "jardinier-ere-amenagement-paysager-avec-responsabilite-d-equipe-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -91258,6 +91305,12 @@
         "it": [
           "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch",
           "gartner-in-garten-e-landschaftsbau-con-teamleitung-sta-personal-ag-zurich"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch"
+        ],
+        "fr": [
+          "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -91283,7 +91336,7 @@
       "validThrough": "2027-03-08T22:15:02.849Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T14:56:12.996Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-0db5c4b9c187",
@@ -91561,8 +91614,8 @@
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-sta-personal-ag-bulach",
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-cura-delle-piante-sta-personal-ag-bulach",
-        "en": "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch"
+        "en": "gardener-landscaping-with-plant-care-sta-personal-ag-bulach-zurich",
+        "fr": "jardinier-iere-amenagement-paysager-avec-entretien-des-plantes-sta-personal-ag-bulach-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -91613,6 +91666,12 @@
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch"
+        ],
+        "fr": [
+          "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -91638,7 +91697,7 @@
       "validThrough": "2027-03-08T22:15:02.848Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.848Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-e171367ac710",
@@ -92358,8 +92417,8 @@
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch",
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-parco-macchine-sta-personal-ag-schaffhausen",
-        "en": "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch"
+        "en": "gardener-landscaping-with-machinery-sta-personal-ag-schaffhausen-schaffhausen",
+        "fr": "jardinier-iere-amenagement-paysager-avec-parc-de-machines-sta-personal-ag-schaffhausen-schaffhausen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -92407,6 +92466,12 @@
         "it": [
           "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch",
           "gartner-in-garten-e-landschaftsbau-con-maschinenpark-sta-personal-ag-schaffhausen"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch"
+        ],
+        "fr": [
+          "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -92432,7 +92497,7 @@
       "validThrough": "2027-03-08T22:15:02.846Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.846Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-c03938720c14",
@@ -94318,8 +94383,8 @@
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-sta-personal-ag-pfaffikon",
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-per-la-realizzazione-di-campi-sportivi-sta-personal-ag-pfaffikon",
-        "en": "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch"
+        "en": "gardener-sports-field-construction-sta-personal-ag-pfaffikon-zurich",
+        "fr": "jardinier-iere-amenagement-paysager-pour-la-construction-de-terrains-de-sport-sta-personal-ag-pfaffikon-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -94370,6 +94435,12 @@
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch"
+        ],
+        "fr": [
+          "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -94395,7 +94466,7 @@
       "validThrough": "2027-03-08T22:15:02.841Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.841Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-6a08df16e500",
@@ -95111,8 +95182,8 @@
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-sta-personal-ag-weinfelden",
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-sta-personal-ag-weinfelden",
-        "en": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch"
+        "en": "gardener-garden-and-landscape-construction-for-new-installations-sta-personal-ag-weinfelden-thurgau",
+        "fr": "jardinier-jardiniere-amenagement-de-jardins-et-paysager-pour-de-nouvelles-installations-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -95163,6 +95234,12 @@
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch"
+        ],
+        "fr": [
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -95188,7 +95265,7 @@
       "validThrough": "2027-03-08T22:15:02.839Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.839Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-bf051a69552d",
@@ -95196,8 +95273,8 @@
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-sta-personal-ag-horgen",
         "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-nuove-realizzazioni-e-modifiche-sta-personal-ag-horgen",
-        "en": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch"
+        "en": "gardener-landscaping-for-new-installations-and-redesigns-sta-personal-ag-horgen-zurich",
+        "fr": "jardinier-iere-amenagement-paysager-pour-de-nouvelles-installations-et-des-reamenagements-sta-personal-ag-horgen-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -95248,6 +95325,12 @@
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch"
+        ],
+        "fr": [
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -95273,7 +95356,7 @@
       "validThrough": "2027-03-08T22:15:02.839Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.839Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-0c128267668e",
@@ -96152,8 +96235,8 @@
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch",
         "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-grandi-progetti-sta-personal-ag-zurich",
-        "en": "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch"
+        "en": "gardener-landscaping-for-large-scale-projects-sta-personal-ag-zurich-zurich",
+        "fr": "jardinier-jardiniere-amenagement-paysager-pour-les-grands-projets-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -96201,6 +96284,12 @@
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch",
           "gartner-in-garten-e-landschaftsbau-per-grossprojekte-sta-personal-ag-zurich"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch"
+        ],
+        "fr": [
+          "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -96226,7 +96315,7 @@
       "validThrough": "2027-03-08T22:15:02.836Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.836Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-ede09d20eaa6",
@@ -97116,7 +97205,7 @@
       "validThrough": "2027-03-08T22:15:02.834Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.834Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-5775ff068c5d",
@@ -97416,8 +97505,8 @@
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch",
         "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-la-cura-dei-giardini-sta-personal-ag-zurich",
-        "en": "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch"
+        "en": "gardener-landscaping-for-garden-maintenance-sta-personal-ag-zurich-zurich",
+        "fr": "jardinier-jardiniere-amenagement-paysager-pour-l-entretien-des-jardins-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -97465,6 +97554,12 @@
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch",
           "gartner-in-garten-e-landschaftsbau-per-gartenpflege-sta-personal-ag-zurich"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch"
+        ],
+        "fr": [
+          "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -97490,7 +97585,7 @@
       "validThrough": "2027-03-08T22:15:02.833Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.833Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-d6f0c164dd23",
@@ -97764,8 +97859,8 @@
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-sta-personal-ag-kreuzlingen",
         "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-la-realizzazione-di-giardini-sta-personal-ag-kreuzlingen",
-        "en": "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch"
+        "en": "gardener-garden-and-landscape-construction-for-garden-projects-sta-personal-ag-kreuzlingen-thurgau",
+        "fr": "jardinier-jardiniere-amenagement-paysager-pour-la-creation-de-jardins-sta-personal-ag-kreuzlingen-thurgau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -97816,6 +97911,12 @@
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch"
+        ],
+        "fr": [
+          "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -97841,7 +97942,7 @@
       "validThrough": "2027-03-08T22:15:02.832Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.832Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-25a0f7ece4d8",
@@ -126795,7 +126896,7 @@
       "validThrough": "2027-03-08T22:15:02.751Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.751Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-f43a6aa02dd9",
@@ -135186,8 +135287,8 @@
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-sta-personal-ag-oensingen",
         "it": "costruttore-costruttrice-di-impianti-e-apparecchi-con-lavorazione-dei-metalli-e-saldatura-mag-sta-personal-ag-oensingen",
-        "en": "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch",
-        "fr": "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch"
+        "en": "plant-and-equipment-fabricator-specializing-in-metalwork-and-mag-welding-sta-personal-ag-oensingen-solothurn",
+        "fr": "constructeur-d-installations-et-d-appareils-constructrice-d-installations-et-d-appareils-specialise-e-dans-le-travail-du"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -135238,6 +135339,12 @@
         ],
         "de": [
           "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch"
+        ],
+        "en": [
+          "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch"
+        ],
+        "fr": [
+          "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -135263,7 +135370,7 @@
       "validThrough": "2027-03-08T22:15:02.728Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.728Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-92618ba78b9c",
@@ -138235,7 +138342,7 @@
       "validThrough": "2027-03-08T22:15:02.720Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.720Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-2bcd90f4d71f",
@@ -139762,7 +139869,7 @@
       "slugByLocale": {
         "it": "costruttore-trice-di-impianti-e-apparecchiature-per-macchine-piegatrici-cnc-sta-personal-ag-wil-sg",
         "en": "plant-and-apparatus-builder-for-cnc-bending-machines-sta-personal-ag-wil-sg",
-        "de": "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch",
+        "de": "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg",
         "fr": "constructeur-trice-d-appareils-industriels-pour-machines-de-pliage-cnc-sta-personal-ag-wil-sg"
       },
       "company": "STA Personal AG",
@@ -139806,15 +139913,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch",
-        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg"
+        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
         ],
         "de": [
-          "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg"
+          "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
         ]
       },
       "firstSeenAt": "2026-10-10T10:02:03.720Z",
@@ -142681,7 +142787,7 @@
       "validThrough": "2027-03-08T22:15:02.678Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.678Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-6931d5f1cc2f",
@@ -143389,8 +143495,8 @@
       "slugByLocale": {
         "de": "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch",
         "it": "tecnico-a-di-automazione-per-quadri-elettrici-e-sistemi-di-controllo-sta-personal-ag-luzern",
-        "en": "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch",
-        "fr": "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch"
+        "en": "automation-technician-for-switchgear-and-control-systems-sta-personal-ag-luzern-luzern",
+        "fr": "automaticien-automaticienne-pour-tableaux-electriques-et-systemes-de-commande-sta-personal-ag-luzern-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -143438,6 +143544,12 @@
         "it": [
           "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch",
           "automatiker-in-per-schaltanlagen-e-steuerungen-sta-personal-ag-luzern"
+        ],
+        "en": [
+          "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch"
+        ],
+        "fr": [
+          "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -143463,7 +143575,7 @@
       "validThrough": "2027-03-08T22:15:02.675Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.675Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-d9e6b102695c",
@@ -143551,7 +143663,7 @@
       "validThrough": "2027-03-08T22:15:02.675Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.675Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-413a3ddbba07",
@@ -144868,8 +144980,8 @@
       "slugByLocale": {
         "de": "gartner-in-hilfsarbeiter-in-fur-gartenpflege-sta-personal-ag-egerkingen",
         "it": "giardiniere-a-operaio-a-ausiliario-a-per-la-manutenzione-dei-giardini-sta-personal-ag-egerkingen",
-        "en": "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch",
-        "fr": "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch"
+        "en": "gardener-helper-for-garden-maintenance-sta-personal-ag-egerkingen-solothurn",
+        "fr": "jardinier-iere-ouvrier-iere-auxiliaire-pour-l-entretien-des-jardins-sta-personal-ag-egerkingen-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -144920,6 +145032,12 @@
         ],
         "de": [
           "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch"
+        ],
+        "en": [
+          "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch"
+        ],
+        "fr": [
+          "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -144945,7 +145063,7 @@
       "validThrough": "2027-03-08T22:15:02.671Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.671Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-019513230c5d",
@@ -156094,7 +156212,7 @@
       "validThrough": "2027-03-08T22:15:02.645Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.645Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-16T02:40:24.433Z"
     },
     {
       "id": "sta-59314451e7a1",

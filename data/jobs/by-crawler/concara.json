@@ -3137,12 +3137,12 @@
     },
     {
       "id": "concara-adbb0b22ed3c",
-      "slug": "dipl-professionista-infermieristico-con-responsabilita-quotidiana-40-100-al-centro-nel-mezzo-della-vita-concara-domicil-spitex-91d3dad2bc",
+      "slug": "infermiera-infermiere-diplomato-a-40-100-concara-domicil-spitex-bern-bern",
       "slugByLocale": {
-        "it": "dipl-professionista-infermieristico-con-responsabilita-quotidiana-40-100-al-centro-nel-mezzo-della-vita-concara-domicil-spitex-91d3dad2bc",
-        "en": "dipl-nursing-professional-with-day-to-day-responsibility-40-100-in-the-center-in-the-middle-of-life-concara-domicil",
+        "it": "infermiera-infermiere-diplomato-a-40-100-concara-domicil-spitex-bern-bern",
+        "en": "dipl-nurse-40-100-concara-domicil-spitex-bern-bern",
         "de": "dipl-pflegefachperson-40-100-concara-bern",
-        "fr": "dipl-specialiste-des-soins-infirmiers-avec-responsabilite-quotidienne-40-100-au-centre-au-milieu-de-la-vie-concara"
+        "fr": "infirmier-ere-diplome-e-40-100-concara-domicil-spitex-bern-bern"
       },
       "company": "Concara (Domicil & Spitex Bern)",
       "companyKey": "concara",
@@ -3212,13 +3212,23 @@
         "it": [
           "dipl-pflegefachperson-mit-tagesverantwortung-40-100-mitten-im-zentrum-mitten-im-leben",
           "dipl-professionista-infermieristico-con-responsabilita-quotidiana-40-100-al-centro-nel-mezzo-della-vita-concara-domicil",
-          "dipl-pflegefachperson-40-100-concara-bern"
+          "dipl-pflegefachperson-40-100-concara-bern",
+          "dipl-professionista-infermieristico-con-responsabilita-quotidiana-40-100-al-centro-nel-mezzo-della-vita-concara-domicil-spitex-91d3dad2bc"
+        ],
+        "en": [
+          "dipl-nursing-professional-with-day-to-day-responsibility-40-100-in-the-center-in-the-middle-of-life-concara-domicil"
+        ],
+        "fr": [
+          "dipl-specialiste-des-soins-infirmiers-avec-responsabilite-quotidienne-40-100-au-centre-au-milieu-de-la-vie-concara"
         ]
       },
       "previousSlugs": [
         "dipl-pflegefachperson-mit-tagesverantwortung-40-100-mitten-im-zentrum-mitten-im-leben",
         "dipl-professionista-infermieristico-con-responsabilita-quotidiana-40-100-al-centro-nel-mezzo-della-vita-concara-domicil",
-        "dipl-pflegefachperson-40-100-concara-bern"
+        "dipl-pflegefachperson-40-100-concara-bern",
+        "dipl-professionista-infermieristico-con-responsabilita-quotidiana-40-100-al-centro-nel-mezzo-della-vita-concara-domicil-spitex-91d3dad2bc",
+        "dipl-nursing-professional-with-day-to-day-responsibility-40-100-in-the-center-in-the-middle-of-life-concara-domicil",
+        "dipl-specialiste-des-soins-infirmiers-avec-responsabilite-quotidienne-40-100-au-centre-au-milieu-de-la-vie-concara"
       ],
       "firstSeenAt": "2026-08-13T22:09:29.910Z",
       "previousSlugCantonByLocale": {
@@ -4020,7 +4030,7 @@
         "it": "cuoco-a-efz-50-100-concara-domicil-spitex-bern-bern",
         "en": "cook-chef-efz-50-100-concara-domicil-spitex-bern-bern",
         "de": "koch-kochin-efz-50-100-concara-bern",
-        "fr": "cuisiniere-chef-efz-50-100-concara-domicil-spitex-bern-bern"
+        "fr": "cuisinier-cuisiniere-avec-fonction-complementaire-efz-100-concara-domicil-spitex-bern-bern"
       },
       "company": "Concara (Domicil & Spitex Bern)",
       "companyKey": "concara",
@@ -4098,7 +4108,8 @@
       "previousSlugs": [
         "koch-kochin-efz-50-100-concara-bern",
         "koch-kochin-cfc-50-100-concara-domicil-spitex-bern-bern",
-        "koch-kochin-mit-zusatzfunktion-efz-100-concara-bern"
+        "koch-kochin-mit-zusatzfunktion-efz-100-concara-bern",
+        "cuisiniere-chef-efz-50-100-concara-domicil-spitex-bern-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4110,7 +4121,8 @@
           "koch-kochin-efz-50-100-concara-bern"
         ],
         "fr": [
-          "koch-kochin-efz-50-100-concara-bern"
+          "koch-kochin-efz-50-100-concara-bern",
+          "cuisiniere-chef-efz-50-100-concara-domicil-spitex-bern-bern"
         ]
       },
       "firstSeenAt": "2026-08-15T09:47:23.683Z",

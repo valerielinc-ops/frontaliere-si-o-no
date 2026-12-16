@@ -5,7 +5,7 @@
   "jobs": [
     {
       "title": "Responsable du service (F/H) 80%",
-      "slug": "responsable-du-service-f-h-80-clinique-le-noirmont",
+      "slug": "responsabile-del-servizio-m-f-80-clinique-le-noirmont-le-noirmont",
       "url": "https://www.cliniquelenoirmont.ch/FileDownload/Download/1073",
       "applyUrl": "https://www.cliniquelenoirmont.ch/La-clinique/Offres-demploi",
       "company": "Clinique Le Noirmont",
@@ -43,9 +43,9 @@
       },
       "slugByLocale": {
         "fr": "responsable-du-service-f-h-80-clinique-le-noirmont",
-        "it": "responsable-du-service-f-h-80-clinique-le-noirmont",
-        "en": "responsable-du-service-f-h-80-clinique-le-noirmont",
-        "de": "responsable-du-service-f-h-80-clinique-le-noirmont"
+        "it": "responsabile-del-servizio-m-f-80-clinique-le-noirmont-le-noirmont",
+        "en": "service-manager-m-f-80-clinique-le-noirmont-le-noirmont",
+        "de": "service-manager-m-w-80-clinique-le-noirmont-le-noirmont"
       },
       "_meta": {
         "sourceIdentifier": "dl:1073"
@@ -70,7 +70,18 @@
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T14:24:11.564Z"
+      "firstSeenAt": "2026-12-15T14:24:11.564Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-du-service-f-h-80-clinique-le-noirmont"
+        ],
+        "en": [
+          "responsable-du-service-f-h-80-clinique-le-noirmont"
+        ],
+        "de": [
+          "responsable-du-service-f-h-80-clinique-le-noirmont"
+        ]
+      }
     },
     {
       "title": "Assistant médical (F/H) 60%",

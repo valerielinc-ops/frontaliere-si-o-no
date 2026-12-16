@@ -454,12 +454,12 @@
     },
     {
       "id": "swisslog-057262777e94",
-      "slug": "field-service-ingegnere-swisslog-aarau",
+      "slug": "ingegnere-di-servizio-sul-campo-swisslog-aarau-switzerland",
       "slugByLocale": {
-        "it": "field-service-ingegnere-swisslog-aarau",
+        "it": "ingegnere-di-servizio-sul-campo-swisslog-aarau-switzerland",
         "en": "field-service-engineer-swisslog-buchs-switzerland",
         "de": "field-service-engineer-swisslog-aarau-switzerland",
-        "fr": "field-service-ingenieur-swisslog-buchs"
+        "fr": "technicien-de-maintenance-sur-site-swisslog-aarau-switzerland"
       },
       "company": "Swisslog",
       "companyKey": "swisslog",
@@ -521,19 +521,23 @@
       "previousSlugs": [
         "field-service-engineer-swisslog-buchs-switzerland",
         "field-service-engineer-swisslog-aarau-switzerland",
-        "field-service-ingegnere-swisslog-buchs"
+        "field-service-ingegnere-swisslog-buchs",
+        "field-service-ingegnere-swisslog-aarau",
+        "field-service-ingenieur-swisslog-buchs"
       ],
       "previousSlugsByLocale": {
         "it": [
           "field-service-engineer-swisslog-buchs-switzerland",
           "field-service-engineer-swisslog-aarau-switzerland",
-          "field-service-ingegnere-swisslog-buchs"
+          "field-service-ingegnere-swisslog-buchs",
+          "field-service-ingegnere-swisslog-aarau"
         ],
         "de": [
           "field-service-engineer-swisslog-buchs-switzerland"
         ],
         "fr": [
-          "field-service-engineer-swisslog-buchs-switzerland"
+          "field-service-engineer-swisslog-buchs-switzerland",
+          "field-service-ingenieur-swisslog-buchs"
         ]
       },
       "needsRetranslation": true,
