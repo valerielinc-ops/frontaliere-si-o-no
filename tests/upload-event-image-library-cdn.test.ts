@@ -87,6 +87,26 @@ describe('event image library CDN uploader', () => {
     await expect(readImageResponseWithLimit(streamedResponse, 4, 'WebP source'))
       .rejects.toThrow('exceeds its validated byte length');
 
+    const declaredBytes = Buffer.alloc(10 * 1024, 0x31);
+    const declaredLengthResponse = new Response(declaredBytes, {
+      headers: { 'content-length': String(declaredBytes.byteLength) },
+    });
+    const boundedToDeclaredLength = await readImageResponseWithLimit(declaredLengthResponse, 5 * 1024 * 1024, 'WebP source');
+    expect(boundedToDeclaredLength).toEqual(declaredBytes);
+    expect(boundedToDeclaredLength.buffer.byteLength).toBe(declaredBytes.byteLength);
+
+    const emptyChunkResponse = {
+      headers: new Headers(),
+      body: {
+        getReader: () => ({
+          read: () => ({ done: false, value: new Uint8Array(0) }),
+          cancel: vi.fn().mockResolvedValue(undefined),
+        }),
+      },
+    };
+    await expect(readImageResponseWithLimit(emptyChunkResponse, 4, 'WebP source'))
+      .rejects.toThrow('emitted an empty byte chunk');
+
     const unstreamableResponse = {
       headers: new Headers(),
       body: {},

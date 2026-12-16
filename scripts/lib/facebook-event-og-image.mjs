@@ -1,3 +1,4 @@
+import { constants as bufferConstants } from 'node:buffer';
 import sharp from 'sharp';
 import {
   generatedImageAssetIdFromPath,
@@ -23,14 +24,16 @@ export function facebookEventOgJpegKey(imageUrl, webpSha256) {
 
 /** Read an image response without buffering more than its validated allowance. */
 export async function readImageResponseWithLimit(response, maxBytes, label) {
-  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1) {
-    throw new TypeError('image response byte limit must be a positive safe integer');
+  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > bufferConstants.MAX_LENGTH) {
+    throw new TypeError('image response byte limit must be a positive Buffer-supported safe integer');
   }
 
   const contentLengthHeader = response.headers?.get('content-length');
+  let bufferLength = maxBytes;
   if (contentLengthHeader !== null && contentLengthHeader !== undefined) {
     if (!/^\d+$/.test(contentLengthHeader)) throw new Error(`${label} response has an invalid content-length`);
-    if (Number(contentLengthHeader) > maxBytes) throw new Error(`${label} response exceeds its validated byte length`);
+    bufferLength = Number(contentLengthHeader);
+    if (bufferLength > maxBytes) throw new Error(`${label} response exceeds its validated byte length`);
   }
 
   if (!response.body?.getReader) {
@@ -41,8 +44,9 @@ export async function readImageResponseWithLimit(response, maxBytes, label) {
   const reader = response.body.getReader();
   // Keep one bounded payload buffer. Retaining one Buffer per stream chunk
   // lets a highly fragmented response create millions of objects under the
-  // same byte limit.
-  const bytes = Buffer.allocUnsafe(maxBytes);
+  // same byte limit. When Content-Length is present, use that smaller exact
+  // capacity; otherwise the registered allowance is the only safe bound.
+  const bytes = Buffer.allocUnsafeSlow(bufferLength);
   let byteLength = 0;
   try {
     while (true) {
@@ -54,7 +58,8 @@ export async function readImageResponseWithLimit(response, maxBytes, label) {
           ? new Uint8Array(value.buffer, value.byteOffset, value.byteLength)
           : null;
       if (!chunk) throw new Error(`${label} response emitted an invalid byte chunk`);
-      if (byteLength > maxBytes - chunk.byteLength) {
+      if (chunk.byteLength === 0) throw new Error(`${label} response emitted an empty byte chunk`);
+      if (byteLength > bufferLength - chunk.byteLength) {
         throw new Error(`${label} response exceeds its validated byte length`);
       }
       bytes.set(chunk, byteLength);
