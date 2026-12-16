@@ -192,6 +192,22 @@ describe('polite transport with the store in front', () => {
     await urlPolicy.dispatcher.close();
   });
 
+  it('a 403 on robots.txt stored in the store is served as a hit: allowed, zero network, listing still served', async () => {
+    writeStore([
+      { url: `${SITE}/robots.txt`, status: 403, text: '<html>Forbidden</html>' },
+      { url: `${SITE}/stellen/`, text: 'listing' },
+    ]);
+    const g = gate();
+    setResidentialStoreGate(g);
+    const network = vi.fn(async () => new Response('network'));
+    const urlPolicy = policy();
+    const result = await politeFetch(`${SITE}/stellen/`, { urlPolicy, dispatcher: urlPolicy.dispatcher, fetchImpl: network as never, sleepImpl: async () => {} });
+    expect(result).toMatchObject({ ok: true, body: 'listing' });
+    expect(network).not.toHaveBeenCalled();
+    expect(g.counters).toMatchObject({ hits: 2, misses: 0 });
+    await urlPolicy.dispatcher.close();
+  });
+
   it('a stored redirect is followed by the transport from the store, still without network', async () => {
     writeStore([
       { url: `${SITE}/robots.txt`, status: 404 },

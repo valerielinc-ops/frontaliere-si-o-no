@@ -137,8 +137,14 @@ describe('recording for the http family', () => {
       const lenient = await recordMember({ entry: { ...ENTRY, tolerateRobots403: true }, crawl: () => crawl(), stageDir: dir2, ...noWait });
       expect(lenient.stop).toBeNull();
       expect(requests).toHaveLength(5);
+      // the robots 403 is an entry of the store and the replay counts it as a hit: the VM asks the host nothing, robots included
+      expect(lenient.complete).toBe(true);
       const store = await readResidentialPageStore({ member: 'acme-site', dir: dir2 });
       expect([...store.entries.values()].map((entry: { status: number }) => entry.status)).toContain(403);
+      requests.length = 0;
+      const replay = await replayCrawl({ entry: { ...ENTRY, tolerateRobots403: true }, stageDir: dir2, crawl: () => crawl() });
+      expect(replay).toMatchObject({ hits: 5, misses: 0, networkAttempts: 0, jobs: 1, error: null });
+      expect(requests).toHaveLength(0);
       // a 403 on any other page still stops the run
       requests.length = 0;
       respond = (url) => (new URL(url).pathname.startsWith('/stellen/a') || url.endsWith('/robots.txt') ? new Response('', { status: 403 }) : server(url));
@@ -171,6 +177,11 @@ describe('registry rows for the http family', () => {
     }
     expect(members.find((member) => member.member === 'stellentreff')!.maxRequests).toBeGreaterThan(600);
     expect(members.find((member) => member.member === 'stellenpartner')!.maxRequests).toBeGreaterThan(600);
+  });
+
+  it('only stellentreff and stellenpartner tolerate a robots.txt 403, and the flag is a boolean named tolerateRobots403', () => {
+    const members = loadResidentialMembers() as Array<{ member: string; tolerateRobots403?: boolean }>;
+    expect(members.filter((member) => member.tolerateRobots403).map((member) => member.member).sort()).toEqual(['stellenpartner', 'stellentreff']);
   });
 
   it('accepts a complete row and rejects the incomplete ones', () => {

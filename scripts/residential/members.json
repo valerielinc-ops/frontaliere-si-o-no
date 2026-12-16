@@ -30,7 +30,8 @@
     "hosts": ["stellentreff.ch"],
     "crawl": { "module": "scripts/lib/stellentreff-job-parser.mjs", "export": "fetchAllStellentreffJobs" },
     "sparse": ["/data/prospector/crawlers/stellentreff.json"],
-    "maxRequests": 1500
+    "maxRequests": 1500,
+    "tolerateRobots403": true
   },
   {
     "member": "stellenpartner",
@@ -39,7 +40,8 @@
     "hosts": ["stellenpartner.ch"],
     "crawl": { "module": "scripts/lib/stellenpartner-job-parser.mjs", "export": "fetchAllStellenpartnerJobs" },
     "sparse": ["/data/prospector/crawlers/stellenpartner.json"],
-    "maxRequests": 900
+    "maxRequests": 900,
+    "tolerateRobots403": true
   },
   {
     "member": "abbott",
