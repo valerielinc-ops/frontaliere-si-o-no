@@ -227,8 +227,9 @@ export function formatInternationalPhone(value) {
   return `+${country.dial} ${formatNationalPart(national, country.code)}`.trim();
 }
 
-const DIGITS_ONLY_PATTERN_RE = /^(?:\^)?(?:\(\?:)?(?:\[0-9\]|\\d)(?:\{\d+(?:,\d*)?\}|[*+?])?(?:\))?(?:\$)?$/;
+const DIGITS_ONLY_PATTERN_RE = /^(?:\^)?(?:\(\?:)?(?:(?:\[0-9\]|\\d)(?:\{\d+(?:,\d*)?\}|[*+?])?)+(?:\))?(?:\$)?$/;
 const NUMERIC_ONLY_ERROR_RE = /\b(?:numeric(?:al)?(?:\s+(?:only|values?))?|only\s+(?:digits|numbers)|digits?\s+only|must\s+be\s+(?:numeric|digits|a\s+number)|enter\s+(?:only\s+)?(?:digits|numbers|numeric)|valori?\s+numerici|solo\s+(?:valori\s+numerici|cifre|numeri)|inserisc[ia]\s+solo\s+(?:valori\s+numerici|cifre|numeri)|nur\s+(?:ziffern|zahlen)|bitte\s+nur\s+(?:ziffern|zahlen)|numerisch(?:e\s+werte)?|uniquement\s+(?:des\s+)?chiffres|chiffres\s+uniquement|valeurs?\s+num[eé]riques?)\b/i;
+const BARE_NUMERIC_ONLY_ERROR_RE = /^[*•\s]*(?:please\s+|per\s+favore\s+|bitte\s+|veuillez\s+)?(?:enter\s+|inserisc[ia]\s+|saisir\s+|eingeben\s+)?(?:only\s+|solo\s+|nur\s+|uniquement\s+(?:des\s+)?)?(?:(?:numeric(?:al)?(?:\s+(?:only|values?))?|digits?(?:\s+only)?|numbers?|valori?\s+numerici|cifre|numeri|ziffern|zahlen|numerisch(?:e\s+werte)?|chiffres(?:\s+uniquement)?|valeurs?\s+num[eé]riques?)|must\s+be\s+(?:numeric|digits|a\s+number)|(?:bitte\s+)?nur\s+(?:ziffern|zahlen)(?:\s+(?:eingeben|erlaubt))?)[.!\s]*$/i;
 const PHONE_ERROR_TARGET_RE = /\b(?:phone|telephone|tel|telefon|t[ée]l[ée]phone|telefono|cellulare|mobile|natel|handy|n[°o]?\s*di\s*telefono|phone\s*number)\b/i;
 
 /** Whether DOM hints or page validation errors require bare digits without spaces/formatting in a phone field. */
@@ -263,7 +264,7 @@ export function phoneFieldRequiresDigitsOnly(field = {}, errors = []) {
     if (PHONE_ERROR_TARGET_RE.test(message)) return true;
     const lowered = message.toLowerCase();
     if (labelTokens.some((token) => lowered.includes(token))) return true;
-    return currentHasSpacing;
+    return currentHasSpacing && BARE_NUMERIC_ONLY_ERROR_RE.test(message);
   });
 }
 

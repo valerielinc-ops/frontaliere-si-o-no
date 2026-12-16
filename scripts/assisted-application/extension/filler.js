@@ -22,7 +22,7 @@
   'use strict';
 
   const NEXT_RE = /^(next|continue|weiter|avanti|continua|prosegui|suivant|continuer|nächst(?:e(?:r|s|n)?(?:\s+schritt)?)|save and continue|speichern und weiter|salva e continua|enregistrer et continuer|sauvegarder et continuer|guardar y continuar|proceed)\b/i;
-  const SUBMIT_RE = /(submit|send application|apply now|^apply$|^confirm and (apply|send|submit)\W*$|absenden|^senden$|^abschicken$|bewerbung (absenden|senden|abschicken|einreichen)|jetzt bewerben|^bewerben$|^bestätigen und (bewerben|absenden|senden)\W*$|invia( la)? candidatura|^invia(?:re)?$|inoltra( la)? candidatura|^inoltra(?:re)?$|candidati ora|^candidati$|^applica$|^conferma e (applica|invia|inoltra|candidati)\W*$|envoyer( ma)? candidature|^envoyer$|(?<!continuer\s+[àa]\s+)\bpostuler\b|soumettre|^confirmer et (postuler|envoyer)\W*$)/i;
+  const SUBMIT_RE = /(submit|send application|apply now|^apply(?:\s+(?:now|online))?(?:\s+(?:for|to)\s+(?:this\s+)?(?:job|role|position|vacancy))?\W*$|^confirm and (apply|send|submit)\W*$|absenden|^senden$|^abschicken$|bewerbung (absenden|senden|abschicken|einreichen)|jetzt bewerben|^bewerben$|^bestätigen und (bewerben|absenden|senden)\W*$|invia( la)? candidatura|^invia(?:re)?$|inoltra( la)? candidatura|^inoltra(?:re)?$|candidati ora|^candidati$|^applica$|^conferma e (applica|invia|inoltra|candidati)\W*$|envoyer( ma)? candidature|^envoyer$|(?<!continuer\s+[àa]\s+)\bpostuler\b|soumettre|^confirmer et (postuler|envoyer)\W*$)/i;
   const PLAIN_FINAL_RE = /(submit application|send application|bewerbung (absenden|senden|abschicken|einreichen)|invia( la)? candidatura|^inviare$|inoltra( la)? candidatura|^inoltra(?:re)?$|^conferma e (?:applica|invia|inoltra|candidati)\W*$|envoyer( ma)? candidature)/i;
   // Cippà labels the human's final action «Invia CV». Keep this recognition in
   // the owner extension: the shared runner regex also authorizes its click.
@@ -1762,9 +1762,9 @@
     const fieldScopeText = textOf(element.closest('.field, .form-group, [role="group"]') || element.parentElement);
     const digitsOnly = inputType === 'number'
       || inputMode === 'numeric' || inputMode === 'decimal'
-      || /^(?:\^)?(?:\(\?:)?(?:\[0-9\]|\\d)(?:\{\d+(?:,\d*)?\}|[*+?])?(?:\))?(?:\$)?$/.test(pattern)
+      || /^(?:\^)?(?:\(\?:)?(?:(?:\[0-9\]|\\d)(?:\{\d+(?:,\d*)?\}|[*+?])?)+(?:\))?(?:\$)?$/.test(pattern)
       || (element.getAttribute('aria-invalid') === 'true'
-        && /\b(?:numeric(?:al)?(?:\s+(?:only|values?))?|only\s+(?:digits|numbers)|digits?\s+only|must\s+be\s+(?:numeric|digits|a\s+number)|valori?\s+numerici|solo\s+(?:valori\s+numerici|cifre|numeri)|nur\s+(?:ziffern|zahlen)|numerisch|chiffres\s+uniquement)\b/i.test(fieldScopeText));
+        && /\b(?:numeric(?:al)?(?:\s+(?:only|values?))?|only\s+(?:digits|numbers)|digits?\s+only|must\s+be\s+(?:numeric|digits|a\s+number)|enter\s+(?:only\s+)?(?:digits|numbers|numeric)|valori?\s+numerici|solo\s+(?:valori\s+numerici|cifre|numeri)|inserisc[ia]\s+solo\s+(?:valori\s+numerici|cifre|numeri)|nur\s+(?:ziffern|zahlen)|bitte\s+nur\s+(?:ziffern|zahlen)|numerisch(?:e\s+werte)?|uniquement\s+(?:des\s+)?chiffres|chiffres\s+uniquement|valeurs?\s+num[eé]riques?)\b/i.test(fieldScopeText));
     if (dial && (!normalized.startsWith('+') || normalized.replace(/\D/g, '').startsWith(dial))) {
       const country = phoneCountryByDial(dial);
       const nationalDigits = phoneNationalPartOf(normalized, dial);

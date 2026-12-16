@@ -77,6 +77,7 @@ describe('digits-only phone formatting and validation error recovery', () => {
     expect(phoneFieldRequiresDigitsOnly({ kind: 'text', inputType: 'number', label: 'Phone' })).toBe(true);
     expect(phoneFieldRequiresDigitsOnly({ kind: 'text', inputMode: 'numeric', label: 'Phone' })).toBe(true);
     expect(phoneFieldRequiresDigitsOnly({ kind: 'text', pattern: '^\\d+$', label: 'Phone' })).toBe(true);
+    expect(phoneFieldRequiresDigitsOnly({ kind: 'text', pattern: '^\\d\\d+$', label: 'Phone' })).toBe(true);
     expect(phoneFieldRequiresDigitsOnly({ kind: 'text', pattern: '^[+0-9\\s-]+$', label: 'Phone' })).toBe(false);
     expect(phoneFieldRequiresDigitsOnly({ kind: 'text', label: '*N° di telefono', value: '340 1234567' }, [
       '*N° di telefono Per favore inserisci solo valori numerici',
@@ -87,6 +88,12 @@ describe('digits-only phone formatting and validation error recovery', () => {
     expect(phoneFieldRequiresDigitsOnly({ kind: 'text', label: 'Telefonnummer', invalid: true }, [
       'Bitte nur Ziffern eingeben',
     ])).toBe(true);
+    expect(phoneFieldRequiresDigitsOnly({ kind: 'text', label: 'Téléphone', invalid: true }, [
+      'Valeurs numériques',
+    ])).toBe(true);
+    expect(phoneFieldRequiresDigitsOnly({ kind: 'text', label: 'Phone', value: '340 1234567' }, [
+      'Age must be numeric',
+    ])).toBe(false);
     expect(phoneFieldRequiresDigitsOnly({ kind: 'text', label: '*N° di telefono', value: '340 1234567' }, [])).toBe(false);
   });
 
