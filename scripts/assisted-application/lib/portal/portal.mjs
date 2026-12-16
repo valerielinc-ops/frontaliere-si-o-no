@@ -14325,23 +14325,41 @@ const CLOSURE_RECHECK_STOPS = new Set(['posting_mismatch', 'application_stage_un
 const POSTING_NOT_NAMED_STOPS = new Set(['posting_unbound', 'posting_mismatch']);
 const PORTAL_AUTH_FIELD_RE = /(?:login|sign[\s-]?in|username|user\s*id|password|account|anmeldung|connexion|identifiant|accedi|accesso)/iu;
 
+function resolvedSelectedPostingApplicationUrl({ applyUrl = '', postingUrl = '', currentUrl = '', resolvedExternalUrl = '' } = {}) {
+  if (!applyUrl || !currentUrl) return false;
+  const directPair = Boolean(postingUrl
+    && (samePostingAddress(applyUrl, postingUrl) || sameBrassRingPostingAddress(applyUrl, postingUrl))
+    && (samePostingAddress(currentUrl, postingUrl) || sameBrassRingPostingAddress(currentUrl, postingUrl)));
+  if (directPair) return true;
+  return Boolean(resolvedExternalUrl
+    && (samePostingAddress(currentUrl, applyUrl) || sameBrassRingPostingAddress(currentUrl, applyUrl))
+    && (samePostingAddress(currentUrl, resolvedExternalUrl) || sameBrassRingPostingAddress(currentUrl, resolvedExternalUrl)));
+}
+
 function isApplicationOwnedPortalField(field) {
   if (field?.chrome === true) return false;
   const fieldIdentityText = [
     field?.label,
     field?.name,
     field?.id,
+    field?.placeholder,
     field?.applicationQuestion,
   ].filter(Boolean).join(' ');
   const fieldContextText = [field?.context, field?.section].filter(Boolean).join(' ');
   const fieldText = `${fieldIdentityText} ${fieldContextText}`;
   if (field?.search === true || String(field?.inputType || '').toLowerCase() === 'search') return false;
+  const explicitlyApplicationOwned = APPLICATION_CONTROL_RE.test(fieldIdentityText);
+  if (field?.required !== true && !field?.formId && !explicitlyApplicationOwned
+    && !isCvFileField(field) && !COVER_LETTER_DOCUMENT_CONTEXT_RE.test(fieldText)
+    && !APPLICATION_IDENTITY_FIELD_RE.test(fieldIdentityText)
+    && /\b(?:jobs?\s+suchen|job[-_\s]?search|suchbegriff|standort|ort\s*\/\s*plz|location|ville|localit[aà]|lieu)\b/i.test(fieldIdentityText)) {
+    return false;
+  }
 
   // A generic section such as «Application portal» cannot turn a Username or
   // other authentication control into an application-owned field.
   const authenticationField = PORTAL_AUTH_FIELD_RE.test(fieldIdentityText)
     || PORTAL_AUTH_FIELD_RE.test(fieldContextText);
-  const explicitlyApplicationOwned = APPLICATION_CONTROL_RE.test(fieldIdentityText);
   if (authenticationField && !explicitlyApplicationOwned) return false;
 
   return explicitlyApplicationOwned
@@ -14880,6 +14898,18 @@ export async function submitViaPortal(ctx) {
       ? { ...ctx.job, observedPostingTitle: postingHeading }
       : ctx.job;
     const postingSeen = `${postingTitle} ${initialPageText} ${postingUrl}`;
+    const companyNamed = postingMatch(postingSeen, portalJob, postingUrl) === 'match';
+    const resolvedExternalPostingUrl = (jobRoomExternalAdFollowed
+      || (isJobRoomPublicPostingRoute(ctx.postingUrl) && ctx.applyUrl
+        && samePostingAddress(postingUrl, ctx.applyUrl) && companyNamed))
+      ? postingUrl
+      : '';
+    const selectedPostingIsApplicationUrl = resolvedSelectedPostingApplicationUrl({
+      applyUrl: ctx.applyUrl,
+      postingUrl: ctx.postingUrl,
+      currentUrl: postingUrl,
+      resolvedExternalUrl: resolvedExternalPostingUrl,
+    });
     const initialApplicationEntryProven = applicationEntryControls(snapshot, {
       applyUrl: ctx.applyUrl,
       postingUrl,
@@ -14888,6 +14918,8 @@ export async function submitViaPortal(ctx) {
       postingRouteProof: ctx.postingRouteProof,
       job: portalJob,
       allowSingleExternalApplicationEntry: true,
+      selectedPostingIsApplicationUrl,
+      postingMatch: companyNamed ? 'match' : '',
     }).length === 1;
     const initialJobRoomEntryProven = jobRoomExternalApplicationEntryProven(snapshot, {
       applyUrl: ctx.applyUrl,
@@ -14898,7 +14930,6 @@ export async function submitViaPortal(ctx) {
     // employer where the page shows only a brand: Workday's page for «Rituals Cosmetics Switzerland» says
     // «Rituals», its data «Rituals Cosmetics Germany GmbH». One employer's two entities, and the role on
     // the page: the posting is the order's.
-    const companyNamed = postingMatch(postingSeen, portalJob, postingUrl) === 'match';
     const organizationCompatible = !ctx.job?.company || !ctx.job?.organization
       || sameEmployerFamily(ctx.job.organization, ctx.job.company);
     // The posting may use a brand while the order carries a legal entity, but
@@ -14936,17 +14967,12 @@ export async function submitViaPortal(ctx) {
         vacancyIdentityContexts: currentVacancyIdentityContexts(snapshot),
         uniqueApplicationEntryProven: initialApplicationEntryProven,
       });
-    // Some crawlers publish the advertisement itself as the apply URL. That
-    // selected page must be allowed to expose its own application entry before
-    // a form exists; the entry and the form are still checked below.
-    const selectedPostingIsApplicationUrl = Boolean(ctx.applyUrl && ctx.postingUrl
-      && (samePostingAddress(ctx.applyUrl, ctx.postingUrl) || sameBrassRingPostingAddress(ctx.applyUrl, ctx.postingUrl))
-      && (samePostingAddress(postingUrl, ctx.postingUrl) || sameBrassRingPostingAddress(postingUrl, ctx.postingUrl)));
     // An explicit title for a different role on the selected posting wins
     // over body text and over the entry link when the page has no role heading.
     if (selectedPostingIsApplicationUrl && !postingHeading
       && hasExplicitFormRoleHeading(postingTitle, portalJob)
-      && !titleMatchesJob(postingTitle, portalJob)) return await handoff('posting_mismatch');
+      && !titleMatchesJob(postingTitle, portalJob)
+      && !selectedPostingCardMatchesSlugRole(postingTitle, postingUrl, portalJob)) return await handoff('posting_mismatch');
     // When the selected posting URL is the page currently open, a failed
     // vacancy-identity check is terminal. Do not let a company-only match on
     // the same page turn a stale role into an application form.
@@ -15473,9 +15499,12 @@ export async function submitViaPortal(ctx) {
             : await extractFields(targetPage, NAVIGATION).catch(() => current);
           const targetPageTitle = await targetPage.title().catch(() => '');
           const targetText = `${targetPageTitle}\n${await pageText(targetPage).catch(() => '')}\n${targetUrl}`;
-          const selectedPostingIsApplicationUrl = Boolean(ctx.applyUrl && ctx.postingUrl
-            && (samePostingAddress(ctx.applyUrl, ctx.postingUrl) || sameBrassRingPostingAddress(ctx.applyUrl, ctx.postingUrl))
-            && (samePostingAddress(targetUrl, ctx.postingUrl) || sameBrassRingPostingAddress(targetUrl, ctx.postingUrl)));
+          const selectedPostingIsApplicationUrl = resolvedSelectedPostingApplicationUrl({
+            applyUrl: ctx.applyUrl,
+            postingUrl: ctx.postingUrl,
+            currentUrl: targetUrl,
+            resolvedExternalUrl: resolvedExternalPostingUrl,
+          });
           const entryContext = {
             applyUrl: ctx.applyUrl, postingUrl, sourceProtocol, postingRouteProof: ctx.postingRouteProof,
             job: ctx.job, pageTitle: targetPageTitle,
@@ -16311,9 +16340,12 @@ export async function submitViaPortal(ctx) {
         || findButton(current.buttons, SUBMIT_RE) || findButton(current.buttons, NEXT_RE);
       if (!workable(snapshot)) snapshot = await awaitFields(page, snapshot);
       const pageUrlNow = page.url();
-      const selectedPostingNow = Boolean(ctx.applyUrl && ctx.postingUrl
-        && (samePostingAddress(ctx.applyUrl, ctx.postingUrl) || sameBrassRingPostingAddress(ctx.applyUrl, ctx.postingUrl))
-        && (samePostingAddress(pageUrlNow, ctx.postingUrl) || sameBrassRingPostingAddress(pageUrlNow, ctx.postingUrl)));
+      const selectedPostingNow = resolvedSelectedPostingApplicationUrl({
+        applyUrl: ctx.applyUrl,
+        postingUrl: ctx.postingUrl,
+        currentUrl: pageUrlNow,
+        resolvedExternalUrl: resolvedExternalPostingUrl,
+      });
       const recognizedPostingEntry = hasApplicationEntryControl(snapshot, {
         applyUrl: ctx.applyUrl,
         postingUrl: ctx.postingUrl || postingUrl,

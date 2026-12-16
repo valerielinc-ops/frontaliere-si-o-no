@@ -2335,3 +2335,66 @@ describe('Fachkraft posting application transition', () => {
     expect(f.click).not.toHaveBeenCalled();
   });
 });
+
+describe('Job-Room resolved employer-site detail route entry', () => {
+  it('clicks the repeated script CTA on the resolved employer detail route while ignoring unowned search inputs, and rejects a different employer', async () => {
+    const jobRoomUrl = 'https://www.job-room.ch/job-search/aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
+    const employerUrl = 'https://www.example-staffing.example/de-ch/jobsuche/operaia-o-assemblaggio-manuale-ticino/11111111-2222-4333-8444-555555555555';
+    const quickApplyUrl = 'https://rcf.example-staffing.example/quick-apply/demo/111';
+    const searchFields = [
+      { id: 'f1', kind: 'text', inputType: 'text', name: 'jobsearch-title', label: 'Jobs suchen', placeholder: 'Jobs suchen', formId: '', chrome: false, disabled: false },
+      { id: 'f2', kind: 'combobox', inputType: 'text', name: '', label: 'Standort', placeholder: 'Stadt, Kanton oder PLZ', formId: '', chrome: false, disabled: false },
+    ];
+    const ctaTop = {
+      id: 'cta1',
+      text: 'AUF DEN JOB BEWERBEN',
+      label: 'AUF DEN JOB BEWERBEN',
+      href: '',
+      formId: '',
+      frame: 0,
+      vacancyContext: 'Operaia/o assemblaggio manuale Technik und Fertigung Locarno Vollzeit AUF DEN JOB BEWERBEN',
+    };
+    const ctaBottom = { ...ctaTop, id: 'cta2' };
+    const quickApplyForm = {
+      ...snapshot(quickApplyUrl, 'Example Staffing Operaia/o assemblaggio manuale', [
+        { id: 'submit1', text: 'Apply for this position' },
+      ], [
+        { id: 'email', kind: 'text', inputType: 'email', name: 'email', label: 'Email', required: true, formId: 'f-apply' },
+      ]),
+      title: 'Example Staffing | Operaia/o assemblaggio manuale',
+    };
+    const employerSnap = (companyText: string) => ({
+      ...snapshot(employerUrl, `${companyText} Operaia/o assemblaggio manuale ${'dettagli '.repeat(40)}`, [ctaTop, ctaBottom], searchFields),
+      title: 'Operaia/o assemblaggio manuale in Locarno',
+    });
+
+    const fMatch = fixture(quickApplyForm, employerSnap('Example Staffing'), review, null, {
+      applyUrl: employerUrl,
+      postingUrl: jobRoomUrl,
+      channelType: 'employer_site',
+      job: { title: "Operaio a addetto a all'assemblaggio manuale", company: 'Example Staffing', location: 'Locarno' },
+      buttonTransitions: {
+        '[data-aa-id="cta1"]': () => { state.snapshot = quickApplyForm; },
+      },
+    });
+    fMatch.codex.mockResolvedValue({ status: 'PARKED', reason: 'PARKED: stop after opening form', actions: [], questions: [] });
+    const matched = await fMatch.run();
+    expect(matched.evidence.entryClicked).toBe(true);
+    expect(matched.evidence.steps[0]?.url).toBe(quickApplyUrl);
+
+    const wrongEmployerUrl = 'https://www.other-company.example/de-ch/jobsuche/operaia-o-assemblaggio-manuale-ticino/11111111-2222-4333-8444-555555555555';
+    const fWrong = fixture(quickApplyForm, {
+      ...snapshot(wrongEmployerUrl, `Other Company AG Operaia/o assemblaggio manuale ${'dettagli '.repeat(40)}`, [ctaTop, ctaBottom], searchFields),
+      title: 'Operaia/o assemblaggio manuale in Locarno',
+    }, review, null, {
+      applyUrl: wrongEmployerUrl,
+      postingUrl: jobRoomUrl,
+      channelType: 'employer_site',
+      job: { title: "Operaio a addetto a all'assemblaggio manuale", company: 'Example Staffing', location: 'Locarno' },
+    });
+    fWrong.codex.mockResolvedValue({ status: 'PARKED', reason: 'PARKED: stop', actions: [], questions: [] });
+    const wrongCompany = await fWrong.run();
+    expect(wrongCompany.evidence.entryClicked).toBe(false);
+    expect(fWrong.openClick).not.toHaveBeenCalled();
+  });
+});
