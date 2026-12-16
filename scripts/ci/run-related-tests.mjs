@@ -682,6 +682,13 @@ const relatedSourceTestScopes = [
     ],
   },
   {
+    // The Cloudflare setup reconciles production rules at module load, so a
+    // test must not import it. Its managed firewall expressions are pinned by
+    // this bounded source contract instead.
+    matches: (file) => file === 'scripts/cf-locale-failover-setup.mjs',
+    tests: [/^tests\/cf-source-map-firewall-invariants\.test\.ts$/],
+  },
+  {
     // The validation entrypoint executes at module load, so its wiring is
     // pinned by a source contract instead of being imported by Vitest.
     matches: (file) => file === 'scripts/prospect-validate.mjs',
