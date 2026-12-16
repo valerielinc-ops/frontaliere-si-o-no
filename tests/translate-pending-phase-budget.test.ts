@@ -151,13 +151,10 @@ describe.each(TARGETS)('translate-pending phase budget (%s)', (rel) => {
     expect(argosCommit.step.run).toContain('data/translation-title-fix-attempts.json');
   });
 
-  it('keeps Azure for titles: the description lanes run without its keys, the title lanes with them', () => {
-    for (const step of [cascade.step, descriptionFix.step]) {
-      expect(step.env?.AZURE_TRANSLATOR_KEY, step.name).toBe('');
-      expect(step.env?.AZURE_TRANSLATOR_KEY_2, step.name).toBe('');
-    }
-    for (const step of [titlesEarly.step, titleFix.step]) {
+  it('does not pass Azure keys to any translating lane: Azure left the cascade (owner decision 2026-12-16, #21829)', () => {
+    for (const step of [cascade.step, descriptionFix.step, titlesEarly.step, titleFix.step]) {
       expect(step.env, step.name).not.toHaveProperty('AZURE_TRANSLATOR_KEY');
+      expect(step.env, step.name).not.toHaveProperty('AZURE_TRANSLATOR_KEY_2');
     }
   });
 });

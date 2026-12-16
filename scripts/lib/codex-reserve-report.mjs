@@ -2,7 +2,7 @@
  * Riserva Codex Luna Max di translate-pending: report per fase e verdetto.
  *
  * Decisione del proprietario 2026-10-06: Codex Luna Max è la prima corsia di
- * ogni cascata di traduzione; DeepL, Azure, Google Cloud e i tier gratuiti
+ * ogni cascata di traduzione; DeepL, Google Cloud e i tier gratuiti
  * restano ripieghi nell'ordine storico, entro il tetto per processo di
  * FREE_TRANSLATE_CODEX_MAX_CALLS / FREE_TRANSLATE_CODEX_MAX_MS. `last` resta
  * solo un override legacy esplicito.

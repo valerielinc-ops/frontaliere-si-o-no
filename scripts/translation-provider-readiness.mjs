@@ -6,17 +6,16 @@ import { realpathSync } from 'node:fs';
  *
  * Phase 2b usually reaches its deadline before calling any provider (corpus
  * runs 36530884398 and 36549190748: «Cascade deadline reached … 0 jobs
- * translated so far»), so the cascade summary never says whether DeepL, Azure
- * or Google Cloud could serve the run. That is how two revoked Azure keys and
+ * translated so far»), so the cascade summary never says whether DeepL or
+ * Google Cloud could serve the run. That is how two revoked keys and
  * a Google tier refused on every call (403 ACCESS_TOKEN_SCOPE_INSUFFICIENT on
  * the GSC OAuth token) stayed unseen. This probe answers it at the start of
  * every credentialed run, with the endpoints and credentials the cascade uses:
  *   - DeepL: GET /v2/usage per key, which consumes no characters;
- *   - Azure: a two-character translation per key;
  *   - Google Cloud: a two-character translation with the service account
  *     under the cloud-translation scope, else the GSC OAuth token.
  * A credential the provider rejects is an owner action (rotate it where the
- * workflow reads it: Remote Config for DeepL and Azure, the Actions secret for
+ * workflow reads it: Remote Config for DeepL, the Actions secret for
  * the Google service account); an exhausted quota is not — DeepL resets monthly and the Google
  * project is capped on purpose at 16,000 characters a day.
  *
@@ -25,7 +24,7 @@ import { realpathSync } from 'node:fs';
  *
  * Codex reserve (owner decision H7, 2026-10-05: «utilizza codex luna max per
  * le traduzioni quando falliscono le chiavi»). The cascade of Phase 2b now
- * hands to Codex Luna Max the texts that DeepL and Azure can no longer serve,
+ * hands to Codex Luna Max the texts that DeepL can no longer serve,
  * so a rejected key is EXPECTED and covered while that reserve works. With
  * `--codex-reserve-dir` (the reports the translating phases wrote, see
  * scripts/lib/codex-reserve-report.mjs) the alert reads the reserve's verdict:
@@ -77,36 +76,6 @@ export async function probeDeepL(label, key, { fetcher = globalThis.fetch } = {}
     if (res.status === 401 || res.status === 403) return { ...base, verdict: 'auth-failed', detail: `HTTP ${res.status}` };
     if (res.status === 429) return { ...base, verdict: 'rate-limited', detail: 'HTTP 429' };
     return { ...base, verdict: 'error', detail: `HTTP ${res.status}` };
-  } catch (error) {
-    return { ...base, verdict: 'error', detail: error?.name || 'request-error' };
-  }
-}
-
-export async function probeAzure(label, key, { fetcher = globalThis.fetch, region = 'westeurope' } = {}) {
-  const base = { provider: 'azure', credential: label };
-  if (!key) return { ...base, verdict: 'not-configured' };
-  try {
-    const res = await fetcher('https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&from=it&to=en', {
-      method: 'POST',
-      headers: {
-        'Ocp-Apim-Subscription-Key': key,
-        'Ocp-Apim-Subscription-Region': region,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify([{ Text: PROBE_TEXT }]),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
-    if (res.ok) return { ...base, verdict: 'ok', detail: `region=${region}` };
-    let code = '';
-    try {
-      code = String(JSON.parse(await text(res))?.error?.code ?? '');
-    } catch {
-      // Body without a JSON error: the status is enough.
-    }
-    const detail = `HTTP ${res.status}${code ? ` (${code})` : ''}, region=${region}`;
-    if (res.status === 401 || res.status === 403) return { ...base, verdict: 'auth-failed', detail };
-    if (res.status === 429) return { ...base, verdict: 'quota-exhausted', detail };
-    return { ...base, verdict: 'error', detail };
   } catch (error) {
     return { ...base, verdict: 'error', detail: error?.name || 'request-error' };
   }
@@ -225,17 +194,14 @@ export async function probeGoogleCloud({
 }
 
 export async function probeTranslationProviders({ env = process.env, fetcher = globalThis.fetch, google = {} } = {}) {
-  const region = (env.AZURE_TRANSLATOR_REGION || 'westeurope').trim();
   return [
     await probeDeepL('DEEPL_API_KEY', (env.DEEPL_API_KEY || '').trim(), { fetcher }),
     await probeDeepL('DEEPL_API_KEY_2', (env.DEEPL_API_KEY_2 || '').trim(), { fetcher }),
-    await probeAzure('AZURE_TRANSLATOR_KEY', (env.AZURE_TRANSLATOR_KEY || '').trim(), { fetcher, region }),
-    await probeAzure('AZURE_TRANSLATOR_KEY_2', (env.AZURE_TRANSLATOR_KEY_2 || '').trim(), { fetcher, region }),
     await probeGoogleCloud({ fetcher, ...google }),
   ];
 }
 
-const PROVIDER_NAMES = { deepl: 'DeepL', azure: 'Azure Translator', 'google-cloud': 'Google Cloud Translation' };
+const PROVIDER_NAMES = { deepl: 'DeepL', 'google-cloud': 'Google Cloud Translation' };
 
 /**
  * Providers whose every configured credential is rejected. Quota exhaustion
@@ -256,7 +222,7 @@ export function rejectedProviders(results) {
   return rejected;
 }
 
-// Where the owner rotates each credential. DeepL and Azure keys come from
+// Where the owner rotates each credential. DeepL keys come from
 // Remote Config; the Google service account is written to
 // GOOGLE_APPLICATION_CREDENTIALS from the Actions secret of the repository
 // that runs translate-pending, which Remote Config never feeds.
@@ -264,10 +230,6 @@ const CREDENTIAL_STORE = {
   deepl: {
     title: 'rotate them in Remote Config',
     fix: 'issue new keys in the DeepL account and update `DEEPL_API_KEY` / `DEEPL_API_KEY_2` in Firebase Remote Config (project `frontaliere-ticino`)',
-  },
-  azure: {
-    title: 'rotate them in Remote Config',
-    fix: 'regenerate the keys of the Translator resource in the Azure portal and update `AZURE_TRANSLATOR_KEY` / `AZURE_TRANSLATOR_KEY_2` (region `AZURE_TRANSLATOR_REGION`, default `westeurope`) in Firebase Remote Config (project `frontaliere-ticino`)',
   },
   'google-cloud': {
     title: 'rotate the Actions service-account secret',

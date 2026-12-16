@@ -239,9 +239,10 @@ jobs:
 
       # One verdict per translation provider on every credentialed run: Phase
       # 2b usually stops at its deadline before calling any of them, so the
-      # cascade summary never showed revoked Azure keys or the Google tier
+      # cascade summary never showed revoked keys or the Google tier
       # refused on every call. DeepL is read through /v2/usage (no characters);
-      # Azure and Google get a two-character request each.
+      # Google gets a two-character request. Azure Translator left the chain
+      # on 2026-12-16 (issue #21829): it is neither called nor probed.
       - name: Probe translation provider readiness
         id: provider_readiness
         continue-on-error: true
@@ -454,7 +455,7 @@ jobs:
 
       # ── Phase 2a.2: title residue to the free cascade, before descriptions ──
       # Titles Argos left as source copies go to the cascade (Codex Luna Max
-      # for at most 15 of the lane's 25 minutes, then DeepL → Azure → …) BEFORE
+      # for at most 15 of the lane's 25 minutes, then DeepL → …) BEFORE
       # the job cascade (2b) and the description lanes spend time and premium
       # quota on descriptions. Writes
       # slices only; the re-assemble and the Argos commit below pick it up, and
@@ -530,9 +531,9 @@ jobs:
       # traduzioni quando falliscono le chiavi». The broker was started before
       # the title repair lane above and remains available for Phase 2b, so it
       # gets its socket with the DEFAULT tier position of free-translate.mjs: Codex
-      # translates a text only once DeepL and Azure can no longer serve the
-      # run (every key rejected or out of quota, or not configured — Azure is
-      # blanked in 2b, see there), and before Google Cloud and the free tiers.
+      # translates a text only once DeepL can no longer serve the
+      # run (every key rejected or out of quota, or not configured), and
+      # before Google Cloud and the free tiers.
       # Codex is the primary lane; if its broker is unavailable or its
       # per-run circuit opens, the existing translation tiers continue. Every
       # consumer has its own per-process budget; the
@@ -557,13 +558,6 @@ jobs:
           JOBS_CASCADE_DEADLINE_MS: ${{ vars.TRANSLATE_ARGOS_FIRST_DISABLE == '1' && '15000000' || '9000000' }}
           JOBS_CASCADE_WINDOW_MS: ${{ vars.TRANSLATE_ARGOS_FIRST_DISABLE == '1' && '0' || '1800000' }}
           JOBS_CASCADE_PER_COMPANY_BUDGET_MS: '900000' # 15min/company; capped by JOBS_CASCADE_DEADLINE_MS.
-          # Azure (F0, 2M chars/month) is kept for titles: Phase 2a.2 and 2d
-          # spend it on ~46-char titles, while one 2b window of job
-          # localization (titles + ~2,500-char descriptions per locale) can
-          # use a month of it. Without the keys this cascade skips the tier,
-          # as it did while Azure answered 401.
-          AZURE_TRANSLATOR_KEY: ''
-          AZURE_TRANSLATOR_KEY_2: ''
           # Codex reserve (see the broker step above): default tier position,
           # at most the configured number of requests (350 by default) and 25
           # minutes of the 30-minute minimum window per run. The jobs queue is traffic-
@@ -761,9 +755,6 @@ jobs:
           # the 350min hard cap for commits, final assemble, and publication.
           UNTRANSLATED_DESCRIPTION_FIX_DEADLINE_MS: '12600000' # shared with title fixes; not additive.
           UNTRANSLATED_DESCRIPTION_FIX_MAX: ${{ vars.UNTRANSLATED_DESCRIPTION_FIX_MAX || '2000' }}
-          # Azure is kept for titles, as in Phase 2b (see there).
-          AZURE_TRANSLATOR_KEY: ''
-          AZURE_TRANSLATOR_KEY_2: ''
           # Codex primary lane, same per-run budget as Phase 2d (the two
           # phases never run in the same run).
           CODEX_AUTH_BROKER_SOCKET: ${{ steps.setup_claude_haiku_fallback.outputs.codex_auth_broker_socket }}

@@ -150,8 +150,6 @@ jobs:
       - name: Run Phase 2e description lane
         if: env.BENCHMARK_PHASE == 'descriptions'
         env:
-          AZURE_TRANSLATOR_KEY: ''
-          AZURE_TRANSLATOR_KEY_2: ''
           CODEX_AUTH_BROKER_SOCKET: ${{ steps.codex_broker.outputs.codex_auth_broker_socket }}
           FREE_TRANSLATE_CODEX_CALL_TIMEOUT_MS: '480000'
           FREE_TRANSLATE_CODEX_MAX_MS: '900000'

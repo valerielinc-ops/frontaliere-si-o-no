@@ -4,14 +4,17 @@
  * Cascade, in the order `freeTranslate` tries the tiers:
  *   1. Codex Luna Max        (private OAuth broker, bounded per process)
  *   2. DeepL Free API        (DEEPL_API_KEY / DEEPL_API_KEY_2, rotated on 456/429)
- *   3. Azure Translator      (AZURE_TRANSLATOR_KEY / _2, F0 free tier)
- *   4. Google Cloud Translation (OAuth, hard-capped at 16K chars/day)
- *   5. Local Opus-MT, self-hosted LibreTranslate (EN/DE/FR targets)
- *   6. MyMemory API
- *   7. Local Opus-MT, self-hosted LibreTranslate (IT target)
- *   8. Public LibreTranslate, HuggingFace OPUS-MT, Mozhi+DuckDuckGo
- *   9. Lingva, Mozhi+Google, unofficial Google Translate, Mozhi+DeepL,
+ *   3. Google Cloud Translation (OAuth, hard-capped at 16K chars/day)
+ *   4. Local Opus-MT, self-hosted LibreTranslate (EN/DE/FR targets)
+ *   5. MyMemory API
+ *   6. Local Opus-MT, self-hosted LibreTranslate (IT target)
+ *   7. Public LibreTranslate, HuggingFace OPUS-MT, Mozhi+DuckDuckGo
+ *   8. Lingva, Mozhi+Google, unofficial Google Translate, Mozhi+DeepL,
  *      Mozhi+Yandex (local/dev tiers, often blocked from Actions IPs)
+ *
+ * Azure Translator is no longer part of the cascade (owner decision
+ * 2026-12-16, issue #21829: its keys answered 401 and the owner does not rotate
+ * credentials): it is neither called nor probed.
  *
  * `FREE_TRANSLATE_CODEX_TIER=last` remains a narrow compatibility override for
  * an explicitly opted-in legacy caller; production workflows no longer set it.
@@ -52,15 +55,6 @@ let _deeplExhaustedKeys = new Set();
 let _deepl429TotalCount = 0;
 const DEEPL_429_CB_THRESHOLD = 5;
 let _deeplRateLimitedGlobal = false;
-// Azure Translator (F0 Free tier: 2M chars/month, excellent quality)
-const AZURE_TRANSLATOR_KEYS = [
-  (process.env.AZURE_TRANSLATOR_KEY || '').trim(),
-  (process.env.AZURE_TRANSLATOR_KEY_2 || '').trim(),
-].filter(Boolean);
-const AZURE_REGION = (process.env.AZURE_TRANSLATOR_REGION || 'westeurope').trim();
-let _azureKeyIndex = 0;
-let _azureExhaustedKeys = new Set();
-
 // Google Cloud Translation (official API, free tier: 500K chars/month)
 // Hard-capped at 16K chars/day in code to match GCP quota setting and avoid billing.
 // Authenticates with the workflow's service account (GOOGLE_APPLICATION_CREDENTIALS)
@@ -251,8 +245,8 @@ const _cascadeStats = {
   calls: 0,
   successes: 0,
   failures: 0,
-  tierHits: { deepl: 0, azure: 0, codex: 0, googleCloud: 0, mozhiDeepL: 0, myMemory: 0, libreTranslateSelfHosted: 0, lingva: 0, simplyTranslate: 0, mozhiDdg: 0, libreTranslate: 0, huggingFace: 0, mozhiGoogle: 0, google: 0, mozhiYandex: 0 },
-  tierErrors: { deepl: 0, azure: 0, codex: 0, googleCloud: 0, mozhiDeepL: 0, myMemory: 0, libreTranslateSelfHosted: 0, lingva: 0, simplyTranslate: 0, mozhiDdg: 0, libreTranslate: 0, huggingFace: 0, mozhiGoogle: 0, google: 0, mozhiYandex: 0 },
+  tierHits: { deepl: 0, codex: 0, googleCloud: 0, mozhiDeepL: 0, myMemory: 0, libreTranslateSelfHosted: 0, lingva: 0, simplyTranslate: 0, mozhiDdg: 0, libreTranslate: 0, huggingFace: 0, mozhiGoogle: 0, google: 0, mozhiYandex: 0 },
+  tierErrors: { deepl: 0, codex: 0, googleCloud: 0, mozhiDeepL: 0, myMemory: 0, libreTranslateSelfHosted: 0, lingva: 0, simplyTranslate: 0, mozhiDdg: 0, libreTranslate: 0, huggingFace: 0, mozhiGoogle: 0, google: 0, mozhiYandex: 0 },
   // Tier che hanno risposto rimandando indietro la SORGENTE (`isSourcePassthrough`).
   // Bucket separato da `tierErrors` di proposito: un passthrough non e' un
   // errore del motore — il motore ha risposto 200 — ma e' una NON-traduzione, e
@@ -417,10 +411,6 @@ export function logCascadeSummary() {
     const active = DEEPL_API_KEYS.length - _deeplExhaustedKeys.size;
     console.log(`   🔑 DeepL: ${active}/${DEEPL_API_KEYS.length} keys active${_deeplExhaustedKeys.size > 0 ? ` (${_deeplExhaustedKeys.size} exhausted)` : ''}`);
   }
-  if (AZURE_TRANSLATOR_KEYS.length > 0) {
-    const active = AZURE_TRANSLATOR_KEYS.length - _azureExhaustedKeys.size;
-    console.log(`   🔑 Azure: ${active}/${AZURE_TRANSLATOR_KEYS.length} keys active, region=${AZURE_REGION}${_azureExhaustedKeys.size > 0 ? ` (${_azureExhaustedKeys.size} exhausted)` : ''}`);
-  }
   if (_codexLastInvariantSkips > 0) {
     console.log(`   🤖 Codex Luna Max (last): ${_codexLastInvariantSkips} texts not sent, already echoed by ${CODEX_LAST_SKIP_ECHOES}+ engines`);
   }
@@ -554,9 +544,9 @@ function isSubstantivePassthroughChunk(text) {
  * `isSourcePassthrough` piu' la contabilita', per i tier che il passthrough lo
  * devono intercettare da soli.
  *
- * `tryTier` sarebbe l'unico posto necessario, ma DeepL e Azure ruotano fra piu'
+ * `tryTier` sarebbe l'unico posto necessario, ma DeepL ruota fra piu'
  * chiavi e usano l'esito della singola chiamata anche per decidere **su quale
- * chiave restare** (`_deeplKeyIndex`/`_azureKeyIndex`): quella decisione avviene
+ * chiave restare** (`_deeplKeyIndex`): quella decisione avviene
  * dentro il loop delle chiavi, prima che `tryTier` veda qualcosa. Passando di
  * qui la FORMULA resta una sola — era duplicata a mano in sei tier, ed e' il
  * tipo di duplicazione che deriva in silenzio — e soprattutto il conteggio
@@ -700,7 +690,7 @@ async function _callDeepLWithKey(apiKey, text, srcCode, tgtCode) {
       }
       if (res.status === 401 || res.status === 403) {
         // Rejected credential (revoked or wrong key): as dead for this run as
-        // a 456, and the same signal Azure's 401/403 already gives. Without it
+        // a 456. Without it
         // a revoked DeepL key left DeepL "up" for the whole run, so the Codex
         // reserve (decisione del proprietario H7, 2026-10-05: Codex Luna Max
         // when the keyed tiers fail) never engaged.
@@ -1118,131 +1108,12 @@ async function translateWithMozhiEngine(text, sourceLang, targetLang, engine = '
   }, outcome);
 }
 
-// ── Azure Translator (F0 Free — 2M chars/month, near-DeepL quality) ────────
-async function translateWithAzure(text, sourceLang, targetLang, outcome = null) {
-  const clean = normalizeBlock(text);
-  if (!clean || sourceLang === targetLang) return '';
-  const outcomeBefore = snapshotTranslationOutcome(outcome);
-  if (AZURE_TRANSLATOR_KEYS.length === 0) {
-    if (outcome) outcome.tierUnavailable = true;
-    return '';
-  }
-
-  // Azure supports up to 50K chars per request, but we chunk at 5K for safety
-  const MAX_CHUNK = 5000;
-  const chunks = clean.length <= MAX_CHUNK ? [clean] : chunkText(clean, MAX_CHUNK);
-
-  let attempted = false;
-  for (let attempt = 0; attempt < AZURE_TRANSLATOR_KEYS.length; attempt++) {
-    const idx = (_azureKeyIndex + attempt) % AZURE_TRANSLATOR_KEYS.length;
-    const key = AZURE_TRANSLATOR_KEYS[idx];
-    if (_azureExhaustedKeys.has(key)) continue;
-    attempted = true;
-
-    try {
-      const translated = [];
-      for (const chunk of chunks) {
-        const url = `https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&from=${sourceLang}&to=${targetLang}`;
-        // Single call with the configured region. A 401/403 is an auth/credential
-        // failure (bad or revoked key) — NOT something a different region header can
-        // fix (live run 27544487773 proved BOTH westeurope AND global return 401 for
-        // an invalid key), so we no longer waste a second `global` retry on auth
-        // failures. The key is exhausted for the rest of the run instead (see below),
-        // making this self-healing: a VALID key returns 200, is never exhausted, and
-        // a renewed key in Remote Config re-enables Azure with zero code change.
-        const res = await fetchWithRefTimeout(url, {
-          method: 'POST',
-          headers: {
-            'Ocp-Apim-Subscription-Key': key,
-            'Ocp-Apim-Subscription-Region': AZURE_REGION,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify([{ Text: chunk }]),
-        }, TIMEOUT_MS);
-        if (res.status === 401 || res.status === 403) {
-          // Auth failure: invalid/missing/revoked credentials. Exhaust this key for
-          // the rest of the process run (mirrors the DeepL `_deeplExhaustedKeys`
-          // pattern) so every remaining job skips it instead of burning a failed
-          // HTTP call. Log the status + body snippet ONCE — on the first exhaustion
-          // of a given key (the #2106 [azure] diagnostic is preserved for a future
-          // bad key) — but never spam it for subsequent skipped jobs.
-          if (!_azureExhaustedKeys.has(key)) {
-            let snippet = '';
-            if (typeof res.text === 'function') {
-              snippet = (await res.text().catch(() => '')).slice(0, 200);
-            } else {
-              releaseFetchWithRefTimeout(res);
-            }
-            console.warn(`[azure] HTTP ${res.status} (key #${idx + 1}, region="${AZURE_REGION}"): ${snippet}`);
-            console.log(`🔑 Azure key #${idx + 1} auth failure (${res.status}) — exhausting for the rest of the run`);
-          } else {
-            releaseFetchWithRefTimeout(res);
-          }
-          _azureExhaustedKeys.add(key);
-          _cascadeStats.tierErrors.azure = (_cascadeStats.tierErrors.azure || 0) + 1;
-          noteTranslationOutcome(outcome, 'errors');
-          throw Object.assign(new Error('Azure auth'), { quotaExhausted: true });
-        }
-        if (res.status === 429) {
-          releaseFetchWithRefTimeout(res);
-          _azureExhaustedKeys.add(key);
-          _cascadeStats.tierErrors.azure = (_cascadeStats.tierErrors.azure || 0) + 1;
-          noteTranslationOutcome(outcome, 'errors');
-          console.log(`🔑 Azure key #${idx + 1} quota exhausted — rotating`);
-          throw Object.assign(new Error('Azure quota'), { quotaExhausted: true });
-        }
-        if (!res.ok) {
-          // Other failure (e.g. 400 bad lang). Bump the tier error counter, then
-          // preserve cascade flow by returning '' (do not throw, do not exhaust —
-          // a 400 is request-specific, not a dead key).
-          const snippet = (await res.text().catch(() => '')).slice(0, 200);
-          _cascadeStats.tierErrors.azure = (_cascadeStats.tierErrors.azure || 0) + 1;
-          noteTranslationOutcome(outcome, 'errors');
-          console.warn(`[azure] HTTP ${res.status} (key #${idx + 1}, region="${AZURE_REGION}"): ${snippet}`);
-          return '';
-        }
-        const data = await res.json();
-        const t = data?.[0]?.translations?.[0]?.text || '';
-        if (!t) {
-          noteTranslationOutcome(outcome, 'incomplete');
-          return '';
-        }
-        translated.push(t);
-        if (chunks.length > 1) await delay(100);
-      }
-      const result = normalizeBlock(translated.join('\n\n'));
-      // Stessa ragione di DeepL: la scelta della chiave su cui restare avviene
-      // qui dentro, prima che `tryTier` veda l'uscita, quindi il passthrough va
-      // riconosciuto e CONTATO qui, non solo scartato.
-      if (result && !rejectedAsPassthrough('azure', clean, result, outcome)) {
-        _azureKeyIndex = idx;
-        return result;
-      }
-      return '';
-    } catch (err) {
-      if (err?.quotaExhausted) continue;
-      // Log non-quota Azure errors so silent failures are visible in CI logs
-      noteTranslationOutcome(outcome, 'errors');
-      if (err?.message) console.warn(`⚠️  Azure Translator error: ${err.message}`);
-      return '';
-    }
-  }
-  if (attempted) {
-    noteIncompleteIfUntouched(outcome, outcomeBefore);
-  } else if (outcome) {
-    // The configured tier was unavailable for this text; this is distinct from
-    // an attempted translation that returned no result.
-    outcome.tierUnavailable = true;
-  }
-  return '';
-}
-
 // ── Codex Luna Max (decisione del proprietario, 2026-09-25) ────────────────
 //
 // Regola aggiornata il 2026-10-06: Codex viene tentato per primo. Se broker/auth,
 // timeout o quota lo rendono
 // inutilizzabile, ai-models.mjs apre un circuito per run e questa cascata
-// prosegue immediatamente con DeepL, Azure e gli altri tier nell'ordine
+// prosegue immediatamente con DeepL e gli altri tier nell'ordine
 // storico. `FREE_TRANSLATE_CODEX_TIER=last` è mantenuto solo per un caller
 // legacy esplicito, non è usato dai workflow del sito.
 //
@@ -1474,11 +1345,9 @@ function _codexBudget(name, fallback) {
   return Number.isInteger(value) && value >= 0 ? value : fallback;
 }
 
-/** DeepL e Azure non possono piu' servire questa run (esauriti o non configurati). */
+/** DeepL non puo' piu' servire questa run (esaurito o non configurato). Azure e' fuori dalla cascata dal 2026-12-16. */
 function _premiumTiersDownForRun() {
-  const deeplDown = _deeplRateLimitedGlobal || DEEPL_API_KEYS.every((key) => _deeplExhaustedKeys.has(key));
-  const azureDown = AZURE_TRANSLATOR_KEYS.every((key) => _azureExhaustedKeys.has(key));
-  return deeplDown && azureDown;
+  return _deeplRateLimitedGlobal || DEEPL_API_KEYS.every((key) => _deeplExhaustedKeys.has(key));
 }
 
 function _codexSocketPresent() {
@@ -2012,7 +1881,7 @@ async function _codexTranslateBatch(call, opts, texts, sourceLang, targetLang) {
 
 /**
  * Seam dei test: sostituisce la sola chiamata a Codex (la lane resta decisa da
- * DeepL/Azure, dal socket e da `isModelAvailable`) e azzera budget e contatori.
+ * DeepL, dal socket e da `isModelAvailable`) e azzera budget e contatori.
  * `null` ripristina `callLLM`.
  */
 export function setCodexTranslateCallForTests(fn) {
@@ -2516,7 +2385,7 @@ export function mergeTranslationOutcome(target, source) {
   target.tierUnavailable = target.tierUnavailable || source.tierUnavailable === true;
 }
 
-// Calls in flight to the providers after Codex (DeepL, Azure, the free
+// Calls in flight to the providers after Codex (DeepL, the free
 // hosts). Unbounded by default; a caller that runs several translations at
 // once while Codex is up (phase 2e, scripts/fix-untranslated-descriptions.mjs)
 // caps it, so the moment Codex stops its in-flight work falls through to the
@@ -2659,10 +2528,6 @@ async function freeTranslateCore({ text, sourceLang, targetLang, fieldType = 'ti
   const t1 = await tryTier('deepl', () => translateWithDeepL(clean, sourceLang, targetLang, _outcome));
   if (t1) return finalize(t1);
 
-  // Tier 2 fallback: Azure Translator (F0 Free — 2M chars/month, near-DeepL quality)
-  const t1b = await tryTier('azure', () => translateWithAzure(clean, sourceLang, targetLang, _outcome));
-  if (t1b) return finalize(t1b);
-
   // Tier 3: Google Cloud Translation (official API, 500K free/month, hard-capped 16K/day)
   const t2c = await tryTier('googleCloud', () => translateWithGoogleCloud(clean, sourceLang, targetLang, _outcome));
   if (t2c) return finalize(t2c);
@@ -2684,7 +2549,7 @@ async function freeTranslateCore({ text, sourceLang, targetLang, fieldType = 'ti
 
   // Tier 3b: LibreTranslate self-hosted (CI service container — unlimited, no
   // rate limits, no shared throttle). Promoted ABOVE MyMemory ONLY for EN/DE/FR
-  // targets: once the premium tiers (DeepL/Azure/Google Cloud) are exhausted, the
+  // targets: once the premium tiers (DeepL/Google Cloud) are exhausted, the
   // self-hosted instance carries the parallel load instead of MyMemory's
   // 1-call/sec throttle, so the localization queue's concurrency delivers
   // throughput. Gated to non-IT because LibreTranslate's IT quality is documented

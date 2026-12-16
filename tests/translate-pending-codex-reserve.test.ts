@@ -116,7 +116,7 @@ async function loadCascade({
     'FREE_TRANSLATE_CODEX_TIER', 'FREE_TRANSLATE_CODEX_LANES', 'FREE_TRANSLATE_CODEX_BATCH_MAX_TEXTS', 'FREE_TRANSLATE_CODEX_BATCH_MAX_CHARS',
     'CODEX_AUTH_BROKER_SOCKET', 'FREE_TRANSLATE_CODEX_CALL_TIMEOUT_MS', 'FREE_TRANSLATE_CODEX_MAX_CALLS', 'FREE_TRANSLATE_CODEX_MAX_MS',
   ]) vi.stubEnv(key, '');
-  // Le chiavi che Remote Config carica nella run (Azure la 2b la svuota da se').
+  // Le chiavi che Remote Config carica nella run (Azure non e' piu' nella cascata dal 2026-12-16).
   vi.stubEnv('DEEPL_API_KEY', 'deepl-finta');
   vi.stubEnv('AZURE_TRANSLATOR_KEY', 'azure-finta');
   vi.stubEnv('AZURE_TRANSLATOR_KEY_2', 'azure-finta-2');

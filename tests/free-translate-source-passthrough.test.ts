@@ -156,7 +156,7 @@ function runRealCascadeWithSelfHostedBody(
 }
 
 function runExhaustedTierSkipScenario(
-  service: 'deepl' | 'azure',
+  service: 'deepl',
   options: { myMemoryResult?: string; detailed?: boolean } = {},
 ) {
   const { myMemoryResult = 'traduzione di prova', detailed = false } = options;
@@ -215,9 +215,6 @@ function runExhaustedTierSkipScenario(
       if (${JSON.stringify(service)} === 'deepl' && value.includes('api-free.deepl.com')) {
         return { ok: false, status: 456 };
       }
-      if (${JSON.stringify(service)} === 'azure' && value.includes('api.cognitive.microsofttranslator.com')) {
-        return { ok: false, status: 429 };
-      }
       if (${detailed}) {
         const echo = ${JSON.stringify(myMemoryResult)};
         if (value.includes('translate.googleapis.com')) {
@@ -258,8 +255,9 @@ function runExhaustedTierSkipScenario(
     encoding: 'utf8',
     env: {
       ...process.env,
-      AZURE_TRANSLATOR_KEY: service === 'azure' ? 'azure-one' : '',
-      AZURE_TRANSLATOR_KEY_2: service === 'azure' ? 'azure-two' : '',
+      // Azure e' fuori dalla cascata (issue #21829): le chiavi presenti non devono produrre chiamate.
+      AZURE_TRANSLATOR_KEY: 'azure-one',
+      AZURE_TRANSLATOR_KEY_2: 'azure-two',
       DEEPL_API_KEY: service === 'deepl' ? 'deepl-one' : '',
       DEEPL_API_KEY_2: service === 'deepl' ? 'deepl-two' : '',
       GOOGLE_APPLICATION_CREDENTIALS: '',
@@ -455,7 +453,7 @@ describe('freeTranslate — guardia «uscita == sorgente»', () => {
     // il test deterministico e OFFLINE: senza, il caso "passthrough rifiutato"
     // proseguirebbe la cascata fino a LibreTranslate/HuggingFace/Mozhi e il
     // verdetto dipenderebbe da endpoint pubblici. I tier SOPRA MyMemory
-    // (DeepL, Azure, Google Cloud, LT self-hosted) escono '' da soli senza
+    // (DeepL, Google Cloud, LT self-hosted) escono '' da soli senza
     // chiave/URL in env, quindi non serve toccarli.
     fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline nel test'));
   });
@@ -790,7 +788,7 @@ describe('freeTranslate — guardia «uscita == sorgente»', () => {
     expect(output.attributions[0].durationMs).toBeGreaterThanOrEqual(0);
   });
 
-  it.each(['deepl', 'azure'] as const)('non marca incomplete quando tutte le chiavi %s sono gia esauste e il tier non prova alcuna chiave', (service) => {
+  it.each(['deepl'] as const)('non marca incomplete quando tutte le chiavi %s sono gia esauste e il tier non prova alcuna chiave', (service) => {
     const child = runExhaustedTierSkipScenario(service);
 
     expect(child.status).toBe(0);
@@ -800,18 +798,6 @@ describe('freeTranslate — guardia «uscita == sorgente»', () => {
 
   it('non memoizza un passthrough quando DeepL ha tutte le chiavi gia esauste', () => {
     const child = runExhaustedTierSkipScenario('deepl', {
-      myMemoryResult: 'Titolo di prova',
-      detailed: true,
-    });
-
-    expect(child.status).toBe(0);
-    const result = JSON.parse(child.stdout);
-    expect(result.first).toEqual({ text: '', passthrough: false });
-    expect(result.second).toEqual({ text: '', passthrough: false });
-  });
-
-  it('non memoizza un passthrough quando Azure ha tutte le chiavi gia esauste', () => {
-    const child = runExhaustedTierSkipScenario('azure', {
       myMemoryResult: 'Titolo di prova',
       detailed: true,
     });
