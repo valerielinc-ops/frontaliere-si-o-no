@@ -354,9 +354,9 @@ jobs:
           else
             echo '::notice::Firebase credentials are unavailable; pre-existing JPEGs will still be verified, and any missing derivative will fail closed.'
           fi
-      - name: Load R2 credentials for event OG asset verification
+      - name: Load Cloudflare and R2 credentials for event OG asset verification
         if: steps.plan.outputs.allowed == 'true' && steps.plan.outputs.it_admitted == 'true'
-        run: node scripts/load-rc-env.mjs --only-env=R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY,R2_S3_ENDPOINT,R2_BUCKET
+        run: node scripts/load-rc-env.mjs --only-env=CF_API_TOKEN,R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY,R2_S3_ENDPOINT,R2_BUCKET
       - name: Ensure Facebook event OG JPEGs are available before publication
         if: steps.plan.outputs.allowed == 'true' && steps.plan.outputs.it_admitted == 'true'
         run: |

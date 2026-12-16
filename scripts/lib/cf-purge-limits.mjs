@@ -25,3 +25,6 @@ export const MAX_TARGETED_FILES = 30;
 
 /** Cloudflare cap on hostnames in one host-scoped purge request. */
 export const MAX_TARGETED_HOSTS = 100;
+
+/** Documented worst-case propagation window for a Cloudflare cache purge. */
+export const MAX_PURGE_PROPAGATION_MS = 30_000;

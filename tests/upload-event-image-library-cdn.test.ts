@@ -9,6 +9,7 @@ import {
 } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
 import {
   createFacebookEventOgJpeg,
+  facebookEventWebpSourceUrl,
   fetchImageBytesWithRetry,
   facebookEventOgJpegKey,
   isFacebookEventOgJpeg,
@@ -32,6 +33,31 @@ describe('event image library CDN uploader', () => {
       .not.toBe(facebookEventOgJpegKey('/images/events/library/event-test-image.webp', firstSha));
     expect(facebookEventOgJpegKey('/images/events/library/../event-test-image.webp', firstSha)).toBeNull();
     expect(facebookEventOgJpegKey('/images/events/library/event-test-image.webp', 'invalid')).toBeNull();
+  });
+
+  it('cache-busts the stable WebP URL with the registered SHA-256', () => {
+    const sha = 'a'.repeat(64);
+
+    expect(facebookEventWebpSourceUrl(
+      'https://cdn.example/',
+      '/images/events/library/event-test-image.webp',
+      sha,
+    )).toBe(`https://cdn.example/images/events/library/event-test-image.webp?sha256=${sha}`);
+    expect(facebookEventWebpSourceUrl(
+      'https://cdn.example/',
+      '/images/events/library/../event-test-image.webp',
+      sha,
+    )).toBeNull();
+    expect(facebookEventWebpSourceUrl(
+      'http://cdn.example/',
+      '/images/events/library/event-test-image.webp',
+      sha,
+    )).toBeNull();
+    expect(facebookEventWebpSourceUrl(
+      'https://cdn.example/',
+      '/images/events/library/event-test-image.webp',
+      'invalid',
+    )).toBeNull();
   });
 
   it('creates a Facebook-compatible 1200×675 JPEG from a library WebP', async () => {
@@ -286,12 +312,23 @@ describe('event image library CDN uploader', () => {
       .toContain('licensed-photo vision gate verdict is missing or rejected');
 
     const uploaderSource = readFileSync(UPLOADER, 'utf8');
+    const deployPublishWorkflow = readFileSync(resolve(ROOT, '.github/workflows/deploy-publish.yml'), 'utf8');
+    const cfPurgeSource = readFileSync(resolve(ROOT, 'scripts/cf-purge-cache.mjs'), 'utf8');
     expect(uploaderSource).toContain('validateEventImageRegistryForPublishedEvents([], registry)');
     expect(uploaderSource).toContain('validateGeneratedImageRecordWithRegistry(record, registry)');
     expect(uploaderSource).toContain('fetchImageBytesWithRetry(sourceUrl,');
+    expect(uploaderSource).toContain('facebookEventWebpSourceUrl(CDN_ASSET_ORIGIN, record.imageUrl, record.sha256)');
     expect(uploaderSource).toContain('timeout: R2_CHECK_TIMEOUT_MS');
     expect(uploaderSource).toContain('timeout: R2_UPLOAD_TIMEOUT_MS');
     expect(uploaderSource).toContain('await waitForFacebookJpeg(record)');
+    expect(uploaderSource).toContain('MAX_TARGETED_FILES');
+    expect(uploaderSource).toContain('MAX_PURGE_PROPAGATION_MS');
+    expect(uploaderSource).toContain('CF_API_TOKEN is required to purge cached 404s');
+    expect(uploaderSource).toContain('scripts/cf-purge-cache.mjs');
+    expect(uploaderSource.indexOf('await purgeUploadedFacebookJpegs(uploadedRecords)'))
+      .toBeLessThan(uploaderSource.indexOf('await waitForFacebookJpeg(record)'));
+    expect(deployPublishWorkflow).toContain('--only-env=CF_API_TOKEN,R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY,R2_S3_ENDPOINT,R2_BUCKET');
+    expect(cfPurgeSource).toContain('Math.min(PURGE_SETTLE_MS, MAX_PURGE_PROPAGATION_MS)');
     expect(uploaderSource).toContain('reason: `HTTP ${response.status}`');
     expect(uploaderSource).toContain('reason: `request failed:');
     expect(uploaderSource).toContain('image is not a 1200×675 JPEG');
