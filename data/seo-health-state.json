@@ -1,22 +1,30 @@
 {
   "schemaVersion": 1,
-  "lastRunAt": "2026-12-14T21:00:18.119Z",
+  "lastRunAt": "2026-12-16T00:29:04.132Z",
   "findings": {
-    "cloudflare-5xx-persistent|https://ci-corpus.frontaliereticino.ch/twin-manifest-projection.json": {
+    "cloudflare-5xx-persistent|https://gh-nanako.frontaliereticino.ch/github/webhook": {
       "code": "cloudflare-5xx-persistent",
-      "url": "https://ci-corpus.frontaliereticino.ch/twin-manifest-projection.json",
+      "url": "https://gh-nanako.frontaliereticino.ch/github/webhook",
       "consecutiveRuns": 1,
-      "firstSeenAt": "2026-12-14T21:00:18.119Z",
-      "lastSeenAt": "2026-12-14T21:00:18.119Z",
-      "detail": "edge=502 count=8 live=502 surface=other"
+      "firstSeenAt": "2026-12-16T00:29:04.132Z",
+      "lastSeenAt": "2026-12-16T00:29:04.132Z",
+      "detail": "edge=502 count=159 live=502 surface=github-webhook-nanako"
     },
-    "cloudflare-5xx-unverified|source:cloudflare-5xx-unverified": {
-      "code": "cloudflare-5xx-unverified",
-      "url": "source:cloudflare-5xx-unverified",
+    "cloudflare-5xx-persistent|https://frontaliereticino.ch:2053/": {
+      "code": "cloudflare-5xx-persistent",
+      "url": "https://frontaliereticino.ch:2053/",
       "consecutiveRuns": 1,
-      "firstSeenAt": "2026-12-14T21:00:18.119Z",
-      "lastSeenAt": "2026-12-14T21:00:18.119Z",
-      "detail": "count=126 sampled-out-or-unprobed; no live recovery asserted"
+      "firstSeenAt": "2026-12-16T00:29:04.132Z",
+      "lastSeenAt": "2026-12-16T00:29:04.132Z",
+      "detail": "edge=503 count=1 live=503 surface=other"
+    },
+    "cloudflare-5xx-persistent|https://frontaliereticino.ch:8443/": {
+      "code": "cloudflare-5xx-persistent",
+      "url": "https://frontaliereticino.ch:8443/",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-16T00:29:04.132Z",
+      "lastSeenAt": "2026-12-16T00:29:04.132Z",
+      "detail": "edge=503 count=1 live=503 surface=other"
     }
   },
   "cleanRuns": 0,
