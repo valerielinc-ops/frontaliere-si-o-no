@@ -39,25 +39,32 @@ export async function readImageResponseWithLimit(response, maxBytes, label) {
   }
 
   const reader = response.body.getReader();
-  const chunks = [];
+  // Keep one bounded payload buffer. Retaining one Buffer per stream chunk
+  // lets a highly fragmented response create millions of objects under the
+  // same byte limit.
+  const bytes = Buffer.allocUnsafe(maxBytes);
   let byteLength = 0;
   try {
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
-      const chunk = Buffer.from(value);
-      byteLength += chunk.byteLength;
-      if (byteLength > maxBytes) {
-        await reader.cancel().catch(() => {});
+      const chunk = value instanceof ArrayBuffer
+        ? new Uint8Array(value)
+        : ArrayBuffer.isView(value)
+          ? new Uint8Array(value.buffer, value.byteOffset, value.byteLength)
+          : null;
+      if (!chunk) throw new Error(`${label} response emitted an invalid byte chunk`);
+      if (byteLength > maxBytes - chunk.byteLength) {
         throw new Error(`${label} response exceeds its validated byte length`);
       }
-      chunks.push(chunk);
+      bytes.set(chunk, byteLength);
+      byteLength += chunk.byteLength;
     }
   } catch (error) {
     await reader.cancel().catch(() => {});
     throw error;
   }
-  return Buffer.concat(chunks, byteLength);
+  return bytes.subarray(0, byteLength);
 }
 
 function retryDelayMs(response, attempt) {

@@ -97,6 +97,35 @@ describe('event image library CDN uploader', () => {
     expect(unstreamableResponse.arrayBuffer).not.toHaveBeenCalled();
   });
 
+  it('keeps a 5 MiB one-byte stream in one bounded payload buffer', async () => {
+    const byteLength = 5 * 1024 * 1024;
+    const expected = Buffer.allocUnsafe(byteLength);
+    for (let index = 0; index < byteLength; index += 1) expected[index] = index & 0xff;
+
+    const reusedChunk = new Uint8Array(1);
+    let offset = 0;
+    const response = {
+      headers: new Headers(),
+      body: {
+        getReader: () => ({
+          read() {
+            if (offset >= byteLength) return { done: true, value: undefined };
+            reusedChunk[0] = expected[offset];
+            offset += 1;
+            return { done: false, value: reusedChunk };
+          },
+          cancel: vi.fn().mockResolvedValue(undefined),
+        }),
+      },
+    };
+
+    const result = await readImageResponseWithLimit(response, byteLength, 'WebP source');
+
+    expect(result).toEqual(expected);
+    expect(result.byteOffset).toBe(0);
+    expect(result.buffer.byteLength).toBe(byteLength);
+  });
+
   it('retries a transient CDN response before rejecting the registered WebP source', async () => {
     const webp = await sharp({
       create: { width: 1200, height: 675, channels: 3, background: { r: 48, g: 96, b: 128 } },
