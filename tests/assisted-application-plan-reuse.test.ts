@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { randomBytes } from 'node:crypto';
 import { planPage } from '../scripts/assisted-application/lib/portal/plan.mjs';
 import {
@@ -7,7 +7,9 @@ import {
   anonymizedPageAddress,
   createPlanReuse,
   planReuseEnabled,
+  datesIn,
   planReuseId,
+  zurichDay,
   planReuseStore,
 } from '../functions/src/assistedApplicationPlanReuse.js';
 
@@ -125,18 +127,11 @@ describe('plan reuse', () => {
   });
 
   it('another rules version or prompt gives another key', () => {
-    const base = { secret: SECRET, url: snapshot().url, payload: { form: { fields: [] }, candidate: {} }, systemPrompt: 's', schema: {}, model: 'm', nowMs: NOW };
+    const base = { secret: SECRET, url: snapshot().url, payload: { form: { fields: [] }, candidate: {} }, systemPrompt: 's', schema: {}, model: 'm' };
     const id = (over = {}) => planReuseId({ ...base, ...over });
     expect(id()).toBe(id());
     expect(id({ rulesVersion: 2 })).not.toBe(id({ rulesVersion: 1 }));
     expect(id({ systemPrompt: 't' })).not.toBe(id());
-  });
-
-  it('another day plans again (age rules count against today)', async () => {
-    const a = setup();
-    await run(a.make(), a.codex);
-    await run(a.make({ nowMs: () => NOW + DAY + 1000 }), a.codex);
-    expect(a.codex).toHaveBeenCalledTimes(2);
   });
 
   it('a page with portal errors is never reused nor stored', async () => {
@@ -232,5 +227,163 @@ describe('plan reuse', () => {
   it('anonymizes the page address', () => {
     expect(anonymizedPageAddress('https://Jobs.Example.test/apply/12345/Form?x=1#y')).toBe('jobs.example.test/apply/*/form');
     expect(anonymizedPageAddress('nope')).toBe('');
+  });
+});
+
+// The clock is the real Date, faked: the key, the guards (ageAt) and the store read the same instant.
+describe('plan reuse over time', () => {
+  const at = (iso: string) => vi.setSystemTime(new Date(iso));
+  const MADE = '2027-03-10T12:00:00Z'; // 13:00 in Zurich (CET)
+  const signatureForm = () => snapshot([field(), field({ id: 'f2', label: 'Data', kind: 'text' })]);
+  const signaturePlan = (value: string) => ({
+    actions: [
+      ...plan.actions,
+      { fieldId: 'f2', action: 'fill', value, document: 'none', source: 'rule', evidence: '' },
+    ],
+    missingRequired: [],
+  });
+  const make = (codex: unknown) => {
+    const { db } = fakeDb();
+    return () => createPlanReuse({ store: planReuseStore({ db, orderId: 'order1', key: SECRET }), secret: SECRET, model: 'm' });
+  };
+  const runSignature = (reuse: unknown, codex: unknown, over: Record<string, unknown> = {}) => run(reuse, codex, { snapshot: signatureForm(), ...over });
+
+  beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); at(MADE); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('the same form the day after costs no model call and gives the same plan', async () => {
+    const codex = vi.fn(async () => structuredClone(plan));
+    const reuse = make(codex);
+    const first = await run(reuse(), codex);
+    at('2027-03-11T12:00:00Z');
+    const next = reuse();
+    expect(await run(next, codex)).toEqual(first);
+    expect(codex).toHaveBeenCalledTimes(1);
+    expect(next.stats().reused).toBe(1);
+  });
+
+  it('is unchanged around midnight in Zurich when the plan holds no date', async () => {
+    const codex = vi.fn(async () => structuredClone(plan));
+    const reuse = make(codex);
+    at('2027-03-10T22:59:00Z'); // 23:59
+    await run(reuse(), codex);
+    at('2027-03-10T23:01:00Z'); // 00:01 of the next day
+    await run(reuse(), codex);
+    expect(codex).toHaveBeenCalledTimes(1);
+  });
+
+  it('plans again on the birthday, not before', async () => {
+    const withBirth = { candidate: candidate({ profile: { dateOfBirth: '1990-03-11' } }) };
+    const codex = vi.fn(async () => structuredClone(plan));
+    const reuse = make(codex);
+    await run(reuse(), codex, withBirth);
+    at('2027-03-10T23:00:00Z');
+    await run(reuse(), codex, withBirth);
+    expect(codex).toHaveBeenCalledTimes(1);
+    at('2027-03-11T12:00:00Z');
+    await run(reuse(), codex, withBirth);
+    expect(codex).toHaveBeenCalledTimes(2);
+    // A candidate with no date of birth has no age to change.
+    await run(reuse(), codex);
+    at('2027-03-20T12:00:00Z');
+    await run(reuse(), codex);
+    expect(codex).toHaveBeenCalledTimes(3);
+  });
+
+  it.each([
+    ['ISO', '2027-03-10'],
+    ['dd.mm.yyyy', '10.03.2027'],
+    ['dd/mm/yyyy', '10/03/2027'],
+    ['mm/dd/yyyy', '03/10/2027'],
+    ['one digit', '3/10/2027'],
+    ['in a line', 'Lugano, 10.03.2027'],
+  ])('a plan with today\'s date written in (%s) holds that day only', async (_name, value) => {
+    const codex = vi.fn(async () => signaturePlan(value));
+    const reuse = make(codex);
+    const first = await runSignature(reuse(), codex);
+    at('2027-03-10T18:00:00Z');
+    expect(await runSignature(reuse(), codex)).toEqual(first);
+    expect(codex).toHaveBeenCalledTimes(1);
+    at('2027-03-11T12:00:00Z');
+    const next = reuse();
+    await runSignature(next, codex);
+    expect(codex).toHaveBeenCalledTimes(2);
+    expect(next.stats()).toMatchObject({ discarded: 1, reused: 0 });
+  });
+
+  it('a date written without a leading zero is read as well', () => {
+    expect([...datesIn('1.3.2027')].sort()).toEqual(['2027-01-03', '2027-03-01']);
+    expect([...datesIn('Ort, Datum: 2027-03-10')]).toEqual(['2027-03-10']);
+    expect(datesIn('t 12:30, 2027')).toEqual(new Set());
+  });
+
+  it('a plan holds its day until midnight in Zurich, not in UTC', async () => {
+    const codex = vi.fn(async () => signaturePlan('10.03.2027'));
+    const reuse = make(codex);
+    await runSignature(reuse(), codex);
+    at('2027-03-10T22:59:00Z'); // 23:59 in Zurich
+    await runSignature(reuse(), codex);
+    expect(codex).toHaveBeenCalledTimes(1);
+    at('2027-03-10T23:00:00Z'); // 00:00 in Zurich, still the 10th in UTC
+    await runSignature(reuse(), codex);
+    expect(codex).toHaveBeenCalledTimes(2);
+    expect(zurichDay(Date.parse('2027-03-10T23:00:00Z'))).toBe('2027-03-11');
+  });
+
+  it('a plan made just after midnight in Zurich holds the Zurich day, or the UTC one the model wrote', async () => {
+    at('2027-03-10T23:30:00Z'); // 00:30 on the 11th in Zurich, the 10th in UTC
+    const zurich = vi.fn(async () => signaturePlan('11.03.2027'));
+    const reuseZurich = make(zurich);
+    await runSignature(reuseZurich(), zurich);
+    at('2027-03-11T10:00:00Z');
+    await runSignature(reuseZurich(), zurich);
+    expect(zurich).toHaveBeenCalledTimes(1);
+
+    at('2027-03-10T23:30:00Z');
+    const utc = vi.fn(async () => signaturePlan('10.03.2027'));
+    const reuseUtc = make(utc);
+    await runSignature(reuseUtc(), utc);
+    at('2027-03-11T00:30:00Z'); // the UTC day is over
+    await runSignature(reuseUtc(), utc);
+    expect(utc).toHaveBeenCalledTimes(2);
+  });
+
+  it('a date that is a fact of the candidate is no date of the day', async () => {
+    const facts = { candidate: candidate({ answers: { availability: '10.03.2027' } }) };
+    const codex = vi.fn(async () => signaturePlan('2027-03-10'));
+    const reuse = make(codex);
+    await runSignature(reuse(), codex, facts);
+    at('2027-03-12T12:00:00Z');
+    await runSignature(reuse(), codex, facts);
+    expect(codex).toHaveBeenCalledTimes(1);
+    // The same date inside a timestamp is not a statement of it.
+    const stamped = { candidate: candidate({ answers: { savedAt: '2027-03-10T09:00:00Z' } }) };
+    at(MADE);
+    const other = make(codex);
+    await runSignature(other(), codex, stamped);
+    at('2027-03-12T12:00:00Z');
+    await runSignature(other(), codex, stamped);
+    expect(codex).toHaveBeenCalledTimes(3);
+  });
+
+  it('another date in the form, one that is not today\'s, does not bind the plan to a day', async () => {
+    const codex = vi.fn(async () => signaturePlan('15.04.2027'));
+    const reuse = make(codex);
+    await runSignature(reuse(), codex);
+    at('2027-03-20T12:00:00Z');
+    await runSignature(reuse(), codex);
+    expect(codex).toHaveBeenCalledTimes(1);
+  });
+
+  it('plans again after 14 days, not before', async () => {
+    const codex = vi.fn(async () => structuredClone(plan));
+    const reuse = make(codex);
+    await run(reuse(), codex);
+    at('2027-03-23T12:00:00Z'); // 13 days
+    await run(reuse(), codex);
+    expect(codex).toHaveBeenCalledTimes(1);
+    at('2027-03-25T12:00:00Z'); // 15 days
+    await run(reuse(), codex);
+    expect(codex).toHaveBeenCalledTimes(2);
   });
 });

@@ -8,6 +8,10 @@
  * (the caller's `guard`), and is dropped when today's guards no longer give the result they gave when it was
  * stored. Within one order only (the key holds the candidate's facts), 14 days, deleted with the order's data
  * (assistedApplicationRetention.js). Switch: ASSISTED_APPLICATION_PLAN_REUSE, "off" by default.
+ *
+ * Today's date reaches the plan in two ways, and neither stops a form seen today from being sent tomorrow:
+ * the candidate's age (an input of the key, so it changes only on the birthday) and a date the model wrote
+ * into the form for the day it planned (a signature, «Data», «Ort, Datum»): such a plan holds only that day.
  */
 
 import { createHash, createHmac } from 'node:crypto';
@@ -54,20 +58,70 @@ function candidateParts(candidate) {
 }
 
 /** The key of a plan: one HMAC over the digests of every input; changing any one changes the key. */
-export function planReuseId({ secret, url, payload, systemPrompt, schema, model, rulesVersion = PLAN_REUSE_RULES_VERSION, nowMs = Date.now() }) {
+export function planReuseId({ secret, url, payload, systemPrompt, schema, model, age = null, rulesVersion = PLAN_REUSE_RULES_VERSION }) {
   const { facts, job } = candidateParts(payload?.candidate);
   const components = {
     page: anonymizedPageAddress(url),
     fields: sha(canonicalJson(payload?.form?.fields || [])),
     facts: sha(canonicalJson(facts)),
-    // Age rules count against today's date: a plan does not outlive the day.
-    day: new Date(nowMs).toISOString().slice(0, 10),
+    // The age-threshold rules count against today's date: the age in whole years, not the day.
+    age: Number.isInteger(age) ? age : null,
     posting: sha(canonicalJson(job)),
     rules: rulesVersion,
     prompt: sha(`${systemPrompt}\n${canonicalJson(schema)}`),
     model: String(model || ''),
   };
   return createHmac('sha256', secret).update(canonicalJson(components)).digest('hex');
+}
+
+const zurichDayFormat = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit' });
+/** The calendar day (YYYY-MM-DD) in Zurich, where the candidate and the portals are. */
+export const zurichDay = (ms) => zurichDayFormat.format(new Date(ms));
+const utcDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+
+const DATE_TOKEN_RE = /(?<!\d)(\d{1,4})([./-])(\d{1,2})\2(\d{1,4})(?!\d)/g;
+const pad = (value) => String(value).padStart(2, '0');
+
+/** Every calendar day (YYYY-MM-DD) a date-like token of the text can mean: ISO, dd.mm.yyyy, dd/mm/yyyy and mm/dd/yyyy. */
+export function datesIn(text) {
+  const days = new Set();
+  const add = (year, month, day) => {
+    if (month >= 1 && month <= 12 && day >= 1 && day <= 31) days.add(`${year}-${pad(month)}-${pad(day)}`);
+  };
+  for (const [, a, , b, c] of String(text ?? '').matchAll(DATE_TOKEN_RE)) {
+    if (a.length === 4 && c.length <= 2) add(a, Number(b), Number(c));
+    else if (c.length === 4 && a.length <= 2) {
+      add(c, Number(b), Number(a));
+      add(c, Number(a), Number(b));
+    }
+  }
+  return days;
+}
+
+/** The dates the candidate's own data states: a value that is a date and nothing else (not a timestamp). */
+function candidateDates(value, found = new Set(), depth = 0) {
+  if (typeof value === 'string') {
+    if (/^\s*\d{1,4}[./-]\d{1,2}[./-]\d{1,4}\s*$/.test(value)) for (const day of datesIn(value)) found.add(day);
+  } else if (depth < 8 && value && typeof value === 'object') {
+    for (const item of Object.values(value)) candidateDates(item, found, depth + 1);
+  }
+  return found;
+}
+
+/**
+ * Whether a stored plan holds today's date written into the form for the day it was made (a signature, «Data»,
+ * «Ort, Datum»), a date the candidate's data does not state, and that day is over. Such a plan would put an old
+ * date on the form: it is good for that day only (Zurich; the UTC day too when the model wrote that one).
+ */
+export function planHoldsPastDate({ raw, candidate, at, nowMs }) {
+  const stated = candidateDates(candidate);
+  const bound = new Map([[utcDay(at), utcDay(nowMs)], [zurichDay(at), zurichDay(nowMs)]]);
+  for (const action of Array.isArray(raw?.actions) ? raw.actions : []) {
+    for (const day of datesIn(action?.value)) {
+      if (bound.has(day) && !stated.has(day) && bound.get(day) !== day) return true;
+    }
+  }
+  return false;
 }
 
 /** A value against the JSON schema subset the plan schema uses (type, enum, properties, required, items). */
@@ -117,19 +171,20 @@ export function createPlanReuse({ store, secret, model, nowMs = () => Date.now()
   const digestOf = (guarded) => sha(canonicalJson(JSON.parse(JSON.stringify(guarded))));
   return {
     stats: () => ({ ...stats, callsAvoided: stats.reused }),
-    async plan({ url, payload, fields, errors, systemPrompt, schema, ask, guard }) {
+    async plan({ url, payload, fields, errors, systemPrompt, schema, age = null, ask, guard }) {
       // The portal refused a value: this is a repair, never the plan that was sent.
       if ((Array.isArray(errors) && errors.length) || fields.some((field) => field?.invalid)) {
         stats.bypassed += 1;
         stats.modelCalls += 1;
         return guard(await ask());
       }
-      const id = planReuseId({ secret, url, payload, systemPrompt, schema, model, nowMs: nowMs() });
+      const id = planReuseId({ secret, url, payload, systemPrompt, schema, model, age });
       let stored = null;
       try { stored = await store.get(id); } catch { stored = null; }
       if (stored) {
         try {
-          if (matchesSchema(stored.raw, schema)) {
+          if (matchesSchema(stored.raw, schema)
+            && !planHoldsPastDate({ raw: stored.raw, candidate: payload?.candidate, at: stored.at, nowMs: nowMs() })) {
             const guarded = guard(stored.raw);
             if (digestOf(guarded) === stored.guarded) {
               stats.reused += 1;
@@ -146,7 +201,7 @@ export function createPlanReuse({ store, secret, model, nowMs = () => Date.now()
       const rawCopy = JSON.parse(JSON.stringify(raw));
       const guarded = guard(raw);
       if (matchesSchema(rawCopy, schema)) {
-        try { await store.put(id, { raw: rawCopy, guarded: digestOf(guarded) }); } catch { /* the plan stands without its copy */ }
+        try { await store.put(id, { raw: rawCopy, guarded: digestOf(guarded), at: nowMs() }); } catch { /* the plan stands without its copy */ }
       }
       return guarded;
     },

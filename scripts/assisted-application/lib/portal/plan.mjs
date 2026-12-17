@@ -2930,5 +2930,7 @@ export async function planPage({ snapshot, candidate, candidateLocale, codex, re
     timeoutMs: 600_000,
   });
   if (!reuse) return guard(await ask());
-  return reuse.plan({ url: snapshot.url, payload, fields, errors: snapshot.errors, systemPrompt, schema: PLAN_SCHEMA, ask, guard });
+  // The age is the one place today's date enters guardPlan (ageAt); it is part of the key, the date itself is not.
+  const age = ageAt(candidate?.profile?.dateOfBirth);
+  return reuse.plan({ url: snapshot.url, payload, fields, errors: snapshot.errors, systemPrompt, schema: PLAN_SCHEMA, age, ask, guard });
 }
