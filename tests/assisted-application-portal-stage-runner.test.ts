@@ -236,6 +236,100 @@ describe('runner final guard across three application stages', () => {
     expect(f.click).not.toHaveBeenCalled();
   });
 
+  const umantisStepRead = async (fields: any[], url = umantisApplicationUrl) => {
+    const step = { ...snapshot(url, 'Candidatura. I campi contrassegnati con * sono obbligatori.', []), passwordVisible: true, fields };
+    let waits = 0;
+    const f = fixture(step, null, review, null, {
+      applyUrl: umantisApplicationUrl,
+      postingUrl: umantisPostingUrl,
+      channelType: 'umantis',
+      job: { company: 'EOC', title },
+      onWait: (ms: number) => { if (ms === 1000) waits += 1; },
+    });
+    const result = await f.read();
+    return { result, waits, f };
+  };
+
+  it.each([
+    ['inside a form', { form: 0, frame: 0 }],
+    ['outside any form', { frame: 0 }],
+  ])('treats a bound Umantis step that asks only for the CV %s as mounted without waiting', async (_name, scope) => {
+    const { result, waits, f } = await umantisStepRead([
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', required: true, ...scope },
+    ]);
+
+    expect(waits).toBe(0);
+    expect(result.handoff).toBeUndefined();
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it('keeps a bound Umantis sign-in step waiting until the bounded timeout', async () => {
+    const { result, waits, f } = await umantisStepRead([
+      { id: 'login-email', label: 'Email address', kind: 'text', inputType: 'email', form: 0, frame: 0 },
+      { id: 'login-password', label: 'Password', kind: 'text', inputType: 'password', form: 0, frame: 0 },
+    ]);
+
+    expect(waits).toBe(20);
+    expect(result.handoff).toBe('application_stage_unknown');
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['a disabled password in another form', [
+      { id: 'old-password', label: 'Password', kind: 'text', inputType: 'password', disabled: true, form: 1, frame: 0 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', form: 2, frame: 0 },
+    ]],
+    ['a password and an upload that has no form', [
+      { id: 'password', label: 'Password', kind: 'text', inputType: 'password', form: 0, frame: 0 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', frame: 0 },
+    ]],
+    ['a password without form next to an upload in a form', [
+      { id: 'password', label: 'Password', kind: 'text', inputType: 'password', frame: 0 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', form: 0, frame: 0 },
+    ]],
+    ['a password and an upload in different frames', [
+      { id: 'password', label: 'Password', kind: 'text', inputType: 'password', form: 0, frame: 1 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', form: 0, frame: 0 },
+    ]],
+  ])('keeps a bound Umantis step waiting when it shows %s', async (_name, fields) => {
+    const { result, waits, f } = await umantisStepRead(fields);
+
+    expect(waits).toBe(20);
+    expect(result.handoff).toBe('application_stage_unknown');
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it('treats a single Umantis form with the CV upload and a password as mounted', async () => {
+    const { result, waits } = await umantisStepRead([
+      { id: 'password', label: 'Password', kind: 'text', inputType: 'password', form: 0, frame: 0 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', form: 0, frame: 0 },
+    ]);
+
+    expect(waits).toBe(0);
+    expect(result.handoff).toBeUndefined();
+  });
+
+  it('does not count a chrome or disabled upload as a mounted Umantis step', async () => {
+    const { result, waits } = await umantisStepRead([
+      { id: 'footer-upload', label: 'Curriculum', kind: 'file', inputType: 'file', chrome: true, form: 0, frame: 0 },
+      { id: 'disabled-upload', label: 'Curriculum', kind: 'file', inputType: 'file', disabled: true, form: 1, frame: 0 },
+    ]);
+
+    expect(waits).toBe(20);
+    expect(result.handoff).toBe('application_stage_unknown');
+  });
+
+  it('stops without waiting when the CV page belongs to another Umantis vacancy', async () => {
+    const { result, waits, f } = await umantisStepRead([
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', required: true, form: 0, frame: 0 },
+    ], 'https://recruitingapp-2761.umantis.com/Vacancies/9999/Application/New/4');
+
+    expect(waits).toBe(0);
+    expect(result.handoff).toBe('application_stage_unknown');
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
   it('fails closed when the initial Umantis navigation has already landed on an external same-role form', async () => {
     const externalForm = {
       ...snapshot('https://accounts.example/apply', 'Infrastructure Strategy Manager EOC', [

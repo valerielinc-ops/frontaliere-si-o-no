@@ -3565,7 +3565,34 @@ function umantisApplicationFormMounted(snapshot) {
       || UMANTIS_APPLICANT_IDENTITY_RE.familyName.test(umantisIdentityCaption(field)));
     return hasEmail && hasGivenName && hasFamilyName && hasApplicationForm({ fields: group });
   });
-  return hasApplicantForm;
+  return hasApplicantForm || umantisApplicationStepMounted(snapshot);
+}
+
+/**
+ * The first Application/New step can ask only for the CV, and Umantis may render
+ * a control outside any <form>. Once the address is bound to the selected
+ * vacancy, a visible non-chrome application field (an upload, or a set of
+ * fields hasApplicationForm() accepts) is a mounted step. A password anywhere
+ * on the page, disabled or not, is a sign-in hint unless it provably sits in
+ * the same numbered form (same frame) as a visible upload: fields without a
+ * form cannot be attributed, so they never vouch for or against a password.
+ */
+function umantisApplicationStepMounted(snapshot) {
+  const all = Array.isArray(snapshot?.fields) ? snapshot.fields : [];
+  const passwords = all.filter((field) => field?.inputType === 'password');
+  const fields = all.filter((field) => field && !field.chrome && !field.disabled
+    && !['hidden', 'submit', 'button', 'reset', 'image'].includes(String(field.inputType || '').toLowerCase()));
+  if (passwords.length) {
+    const formKey = (field) => (Number.isSafeInteger(field.form) && field.form >= 0
+      ? `${Number(field.frame) || 0}:${field.form}` : null);
+    const uploadForms = new Set();
+    for (const field of fields) {
+      const key = formKey(field);
+      if (key && (field.kind === 'file' || field.inputType === 'file')) uploadForms.add(key);
+    }
+    if (!passwords.every((field) => uploadForms.has(formKey(field)))) return false;
+  }
+  return hasApplicationForm({ ...snapshot, fields });
 }
 
 function looksLikeUmantisApplicationNewPath(value) {
