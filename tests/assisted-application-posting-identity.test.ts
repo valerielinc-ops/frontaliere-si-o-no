@@ -15,6 +15,7 @@ import {
   postingMatch,
   startsApplication,
 } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { supportingDocumentRole } from '../scripts/assisted-application/lib/portal/document-role.mjs';
 
 // Two paid orders stopped on 2026-11-11 with «il modulo aperto dal link non nomina né l'azienda né il ruolo».
 // The public pages are rebuilt from what the browser rendered that day, reduced to what the guard reads; the
@@ -253,6 +254,24 @@ describe('ECAM general notice (CVRDEqJ3): a posting published as a PDF', () => {
     { text: 'info@ecam.swiss', href: 'mailto:info@ecam.swiss' },
   ];
 
+  it('classifies the official health questionnaire only from concordant link and filename roles', () => {
+    const questionnaire = {
+      href: '/wp-content/uploads/2026/03/MODRU01_Questionario-sullo-stato-di-salute.pdf',
+      text: 'Questionario sullo stato di salute',
+    };
+    expect(supportingDocumentRole(questionnaire, { pageUrl: career })).toBe('health_questionnaire');
+
+    expect(supportingDocumentRole({ ...questionnaire, label: 'Informativa privacy' }, { pageUrl: career })).toBeNull();
+    expect(supportingDocumentRole({
+      ...questionnaire,
+      href: '/wp-content/uploads/2026/03/MODRU01_Questionario-della-persona.pdf',
+    }, { pageUrl: career })).toBeNull();
+    expect(supportingDocumentRole({
+      ...questionnaire,
+      href: 'https://user:pass@www.ecam.swiss/wp-content/uploads/2026/03/MODRU01_Questionario-sullo-stato-di-salute.pdf',
+    }, { pageUrl: career })).toBeNull();
+  });
+
   it('reads the notice as the order\'s posting', () => {
     expect(isPostingDocumentUrl(postingUrl)).toBe(true);
     expect(isPostingDocumentUrl(career)).toBe(false);
@@ -272,10 +291,19 @@ describe('ECAM general notice (CVRDEqJ3): a posting published as a PDF', () => {
     expect(startsApplication('Inviate la vostra candidatura')).toBe(true);
     const bound = postingDocumentHostBound(host(hostLinks), { pageUrl: career, postingUrl, applyUrl: career });
     expect(bound).toBe(true);
+    const questionnaire = {
+      text: 'Questionario sullo stato di salute',
+      href: '/wp-content/uploads/2026/03/MODRU01_Questionario-sullo-stato-di-salute.pdf',
+    };
+    expect(postingDocumentHostBound(host([...hostLinks, questionnaire]), {
+      pageUrl: career, postingUrl, applyUrl: career,
+    })).toBe(true);
     const context = {
       applyUrl: career, postingUrl, job, allowSingleExternalApplicationEntry: true,
       postingDocumentHost: true, postingDocumentHostUrl: career,
     };
+    expect(applicationEntryControls(host([...hostLinks, questionnaire]), context))
+      .toEqual([expect.objectContaining({ href: formHref })]);
     expect(applicationEntryControls(host(hostLinks), context)).toEqual([expect.objectContaining({ href: formHref })]);
     // Without the document's proof, the same page gives no entry.
     expect(applicationEntryControls(host(hostLinks), { ...context, postingDocumentHost: false })).toEqual([]);
@@ -301,6 +329,28 @@ describe('ECAM general notice (CVRDEqJ3): a posting published as a PDF', () => {
     expect(postingDocumentHostBound(host(privacy), { pageUrl: career, postingUrl, applyUrl: career })).toBe(false);
     // A PDF over plain http, or on another site, is a second document too.
     expect(postingDocumentHostBound(host([...hostLinks, { text: 'Apri', href: 'http://www.ecam.swiss/doc/altro.pdf' }]), {
+      pageUrl: career, postingUrl, applyUrl: career,
+    })).toBe(false);
+    const mismatchedQuestionnaire = {
+      text: 'Questionario sullo stato di salute',
+      ariaLabel: 'Bando',
+      href: '/wp-content/uploads/2026/03/MODRU01_Questionario-sullo-stato-di-salute.pdf',
+    };
+    expect(postingDocumentHostBound(host([...hostLinks, mismatchedQuestionnaire]), {
+      pageUrl: career, postingUrl, applyUrl: career,
+    })).toBe(false);
+    const unknownQuestionnaire = {
+      text: 'Questionario sullo stato di salute',
+      href: '/wp-content/uploads/2026/03/MODRU01_Questionario-della-persona.pdf',
+    };
+    expect(postingDocumentHostBound(host([...hostLinks, unknownQuestionnaire]), {
+      pageUrl: career, postingUrl, applyUrl: career,
+    })).toBe(false);
+    const credentialedPostingUrl = postingUrl.replace('https://www.ecam.swiss/', 'https://user:pass@www.ecam.swiss/');
+    const credentialedPostingLink = host(hostLinks.map((link) => (
+      link.href === postingUrl ? { ...link, href: credentialedPostingUrl } : link
+    )));
+    expect(postingDocumentHostBound(credentialedPostingLink, {
       pageUrl: career, postingUrl, applyUrl: career,
     })).toBe(false);
     // The same notice linked twice is still one document.
