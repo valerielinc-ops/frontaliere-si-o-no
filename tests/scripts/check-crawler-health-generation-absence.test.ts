@@ -23,6 +23,7 @@ import {
   selectNewestCrawlerObservation,
   SUMMARY_MISSING_ABORT_KIND,
 } from '../../scripts/check-crawler-health.mjs';
+import { digestDocument } from '../../scripts/lib/canonical-json-digest.mjs';
 
 const HOUR_MS = 60 * 60 * 1000;
 const NOW_MS = Date.parse('2026-10-04T12:45:00.000Z');
@@ -33,12 +34,14 @@ const at = (hoursAgo: number) => new Date(NOW_MS - hoursAgo * HOUR_MS).toISOStri
 const GEN_OLD = at(27);
 const GEN_PREV = at(15);
 const GEN_LATEST = at(3);
+const EXPECTED_MEMBERS = ['a-group', 'luks', 'pictet'];
+const GROUPS = { '11': [...EXPECTED_MEMBERS, 'not-due'] };
 
-function ledgerLine(group: string, checkedAt: string, callerRunId: string) {
-  return JSON.stringify({
-    schemaVersion: 1,
-    group,
-    generationToken: '1-1',
+function ledgerLine(checkedAt: string, callerRunId: string, schemaVersion = 2) {
+  const payload = {
+    schemaVersion,
+    group: '11',
+    generationToken: `${callerRunId}-1`,
     callerRepository: 'owner/corpus',
     callerRunId,
     callerRunAttempt: 1,
@@ -47,14 +50,15 @@ function ledgerLine(group: string, checkedAt: string, callerRunId: string) {
     manifestDigest: `sha256:${'0'.repeat(64)}`,
     valid: false,
     reasons: ['wait_failed'],
-    digest: `sha256:${'1'.repeat(64)}`,
-  });
+    ...(schemaVersion === 2 ? { expectedCrawlerIds: EXPECTED_MEMBERS } : {}),
+  };
+  return JSON.stringify({ ...payload, digest: digestDocument(payload) });
 }
 
 const LEDGER = [
-  ledgerLine('11', GEN_OLD, '100'),
-  ledgerLine('11', GEN_PREV, '200'),
-  ledgerLine('11', GEN_LATEST, '300'),
+  ledgerLine(GEN_OLD, '100', 1),
+  ledgerLine(GEN_PREV, '200', 1),
+  ledgerLine(GEN_LATEST, '300'),
   '',
 ].join('\n');
 
@@ -87,8 +91,8 @@ const observations = [
   summaryObs('a-group', FROZEN_AT, 0),
   summaryObs('luks', at(3.3), 12),
   summaryObs('pictet', at(3.2), 4),
+  summaryObs('not-due', FROZEN_AT, 4),
 ];
-const GROUPS = { '11': ['a-group', 'luks', 'pictet'] };
 
 // The state the monitor wrote while observing that frozen summary.
 const frozenPrev = {
@@ -156,7 +160,7 @@ describe('crawler health: a group member that exits without a summary', () => {
   it('needs a previous generation to bound the window', () => {
     const { absent } = applyGenerationSummaryAbsence(observations, {
       groups: GROUPS,
-      ledgerEntries: parseCrawlerGenerationLedger(`${ledgerLine('11', GEN_LATEST, '300')}\n`),
+      ledgerEntries: parseCrawlerGenerationLedger(`${ledgerLine(GEN_LATEST, '300')}\n`),
     });
     expect(absent).toEqual([]);
   });
