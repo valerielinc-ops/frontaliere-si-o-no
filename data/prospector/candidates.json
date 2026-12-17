@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-17T14:00:28.619Z",
+  "updatedAt": "2026-12-17T14:01:10.895Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -101519,12 +101519,12 @@
     },
     "arlewo@luzern": {
       "key": "arlewo@luzern",
-      "status": "awaiting_first_crawl",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:28:12.710Z",
-      "updatedAt": "2026-12-16T17:20:17.984Z",
+      "updatedAt": "2026-12-17T14:01:10.830Z",
       "name": "Arlewo AG",
       "city": "Luzern",
       "zip": "6005",
@@ -101808,11 +101808,11 @@
       "promotionPr": "21878",
       "promotionBranch": "prospector/promote-2026-12-16",
       "promotedAt": "2026-12-16T06:42:53Z",
-      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputStatus": "published",
       "firstCrawlerOutputAttention": false,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerOutputAt": "2026-12-16T21:25:05.845Z",
+      "firstCrawlerJobCount": 1
     },
     "arlewo@stans": {
       "key": "arlewo@stans",
@@ -226112,12 +226112,12 @@
     },
     "bithawk@sursee": {
       "key": "bithawk@sursee",
-      "status": "awaiting_first_crawl",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T18:30:18.318Z",
-      "updatedAt": "2026-12-16T17:20:17.985Z",
+      "updatedAt": "2026-12-17T14:01:10.831Z",
       "name": "BitHawk AG",
       "city": "Sursee",
       "zip": "6210",
@@ -226518,11 +226518,11 @@
       "promotionPr": "21878",
       "promotionBranch": "prospector/promote-2026-12-16",
       "promotedAt": "2026-12-16T06:42:53Z",
-      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputStatus": "published",
       "firstCrawlerOutputAttention": false,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerOutputAt": "2026-12-16T23:34:31.375Z",
+      "firstCrawlerJobCount": 7
     },
     "bitovi@applytojob.com": {
       "key": "bitovi@applytojob.com",
@@ -737114,12 +737114,12 @@
     },
     "heitzmann@roche-vd": {
       "key": "heitzmann@roche-vd",
-      "status": "awaiting_first_crawl",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-10-10T10:03:52.427Z",
-      "updatedAt": "2026-12-16T17:20:17.985Z",
+      "updatedAt": "2026-12-17T14:01:10.831Z",
       "name": "Heitzmann AG",
       "city": "Roche VD",
       "zip": "1852",
@@ -738069,11 +738069,11 @@
       "promotionPr": "21878",
       "promotionBranch": "prospector/promote-2026-12-16",
       "promotedAt": "2026-12-16T06:42:53Z",
-      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputStatus": "published",
       "firstCrawlerOutputAttention": false,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerOutputAt": "2026-12-16T23:43:27.264Z",
+      "firstCrawlerJobCount": 5
     },
     "heitzmann@schachen-lu": {
       "key": "heitzmann@schachen-lu",
@@ -1221243,12 +1221243,12 @@
     },
     "paul-hegglin-fur-liegenschaftenunterhalt-und-hauswartungen@sarnen": {
       "key": "paul-hegglin-fur-liegenschaftenunterhalt-und-hauswartungen@sarnen",
-      "status": "awaiting_first_crawl",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:28:30.874Z",
-      "updatedAt": "2026-12-16T17:20:17.985Z",
+      "updatedAt": "2026-12-17T14:01:10.831Z",
       "name": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen",
       "city": "Sarnen",
       "zip": "6060",
@@ -1221634,11 +1221634,11 @@
       "promotionPr": "21878",
       "promotionBranch": "prospector/promote-2026-12-16",
       "promotedAt": "2026-12-16T06:42:53Z",
-      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputStatus": "published",
       "firstCrawlerOutputAttention": false,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerOutputAt": "2026-12-16T22:31:47.014Z",
+      "firstCrawlerJobCount": 5
     },
     "paul-leimgruber-zweigniederlassung-der-planzer-transport@pratteln": {
       "key": "paul-leimgruber-zweigniederlassung-der-planzer-transport@pratteln",
@@ -1585607,12 +1585607,12 @@
     },
     "swenex-energy-exchange@kriens": {
       "key": "swenex-energy-exchange@kriens",
-      "status": "awaiting_first_crawl",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:28:12.710Z",
-      "updatedAt": "2026-12-16T17:20:17.985Z",
+      "updatedAt": "2026-12-17T14:01:10.832Z",
       "name": "swenex - swiss energy exchange Ltd",
       "city": "Kriens",
       "zip": "6010",
@@ -1585995,11 +1585995,11 @@
       "promotionPr": "21878",
       "promotionBranch": "prospector/promote-2026-12-16",
       "promotedAt": "2026-12-16T06:42:53Z",
-      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputStatus": "published",
       "firstCrawlerOutputAttention": false,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerOutputAt": "2026-12-16T22:19:05.102Z",
+      "firstCrawlerJobCount": 5
     },
     "swg.ch": {
       "key": "swg.ch",
@@ -1716355,12 +1716355,12 @@
     },
     "visilabgroup@eyholz": {
       "key": "visilabgroup@eyholz",
-      "status": "awaiting_first_crawl",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-10-06T10:34:20.467Z",
-      "updatedAt": "2026-12-16T17:20:17.985Z",
+      "updatedAt": "2026-12-17T14:01:10.833Z",
       "name": "VisilabGroup SA",
       "city": "Eyholz",
       "zip": "3930",
@@ -1717955,11 +1717955,11 @@
       "promotionPr": "21878",
       "promotionBranch": "prospector/promote-2026-12-16",
       "promotedAt": "2026-12-16T06:42:53Z",
-      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputStatus": "published",
       "firstCrawlerOutputAttention": false,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerOutputAt": "2026-12-16T22:53:42.481Z",
+      "firstCrawlerJobCount": 9
     },
     "visilabgroup@frauenfeld": {
       "key": "visilabgroup@frauenfeld",
@@ -2431902,12 +2431902,12 @@
     },
     "lifejob@lausanne": {
       "key": "lifejob@lausanne",
-      "status": "awaiting_first_crawl",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-01T21:22:49.321Z",
-      "updatedAt": "2026-12-16T17:20:17.985Z",
+      "updatedAt": "2026-12-17T14:01:10.833Z",
       "name": "Lifejob AG",
       "secoEmployerName": "Lifejob AG",
       "secoEmployerClassification": "direct",
@@ -2432322,11 +2432322,11 @@
       "promotionPr": "21878",
       "promotionBranch": "prospector/promote-2026-12-16",
       "promotedAt": "2026-12-16T06:42:53Z",
-      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputStatus": "published",
       "firstCrawlerOutputAttention": false,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerOutputAt": "2026-12-16T22:56:54.770Z",
+      "firstCrawlerJobCount": 10
     },
     "biodelphis-therapeutics@lausanne": {
       "key": "biodelphis-therapeutics@lausanne",
