@@ -22,3 +22,26 @@ export function usePasteLinkApplicationEnabled(): boolean {
   }, []);
   return enabled;
 }
+
+const PENDING_LINK_KEY = 'paste_link_pending';
+const PENDING_LINK_MAX = 500;
+
+function storage(): Storage | null {
+  try { return typeof sessionStorage === 'undefined' ? null : sessionStorage; } catch { return null; }
+}
+
+/** Keep the pasted link while the candidate signs in (the sign-in may leave the page and come back). */
+export function savePendingPasteLink(link: string): void {
+  const value = String(link || '').trim().slice(0, PENDING_LINK_MAX);
+  try { if (value) storage()?.setItem(PENDING_LINK_KEY, value); } catch { /* private mode: the link is pasted again */ }
+}
+
+/** The link kept before the sign-in, or an empty string. */
+export function readPendingPasteLink(): string {
+  try { return String(storage()?.getItem(PENDING_LINK_KEY) || '').trim().slice(0, PENDING_LINK_MAX); } catch { return ''; }
+}
+
+/** Forget it once its preview has an answer. */
+export function clearPendingPasteLink(): void {
+  try { storage()?.removeItem(PENDING_LINK_KEY); } catch { /* nothing to forget */ }
+}

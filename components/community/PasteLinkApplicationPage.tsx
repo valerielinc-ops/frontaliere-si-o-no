@@ -20,7 +20,13 @@ import {
   previewExternalPosting,
   type ExternalPostingPreview,
 } from '@/services/externalPostingPreview';
-import { PASTE_LINK_APPLICATION_RC_KEY, readPasteLinkOrderId } from '@/services/pasteLinkApplication';
+import {
+  PASTE_LINK_APPLICATION_RC_KEY,
+  clearPendingPasteLink,
+  readPasteLinkOrderId,
+  readPendingPasteLink,
+  savePendingPasteLink,
+} from '@/services/pasteLinkApplication';
 
 const AssistedApplicationCardPanel = lazyRetry(() => import('@/components/community/AssistedApplicationCardPanel'));
 const AssistedApplicationUpload = lazyRetry(() => import('@/components/community/AssistedApplicationUpload'));
@@ -56,7 +62,8 @@ export default function PasteLinkApplicationPage({
   const { t } = useTranslation();
   const [locale] = useLocale();
   const [switchState, setSwitchState] = useState<'loading' | 'on' | 'off'>('loading');
-  const [link, setLink] = useState('');
+  // A link pasted before signing in is kept (sessionStorage, the sign-in may go through a redirect) until its preview succeeds.
+  const [link, setLink] = useState(() => readPendingPasteLink());
   const [checking, setChecking] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [needsSignIn, setNeedsSignIn] = useState(false);
@@ -67,6 +74,7 @@ export default function PasteLinkApplicationPage({
   const [redirectUrl, setRedirectUrl] = useState<string | null>(null);
   const [actionSlot, setActionSlot] = useState<HTMLElement | null>(null);
   const checkoutRunRef = useRef(0);
+  const awaitingSignInRef = useRef(Boolean(readPendingPasteLink()));
   const orderId = readPasteLinkOrderId(locationSearch);
 
   useEffect(() => {
@@ -144,37 +152,59 @@ export default function PasteLinkApplicationPage({
     }
   }, [authUser, t]);
 
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
-    const value = link.trim();
-    if (!value || checking) return;
+  const checkLink = useCallback(async (value: string) => {
     setMessage(null);
     resetPayment();
     setPosting(null);
-    trackAssistedApplicationEvent('paste_link_submitted', eventContext('paste_link'));
     if (!signedIn) {
+      savePendingPasteLink(value);
+      awaitingSignInRef.current = true;
       setNeedsSignIn(true);
       return;
     }
+    awaitingSignInRef.current = false;
     setNeedsSignIn(false);
     setChecking(true);
     const result = await previewExternalPosting(value, authUser);
     setChecking(false);
     if (result.status === 'accepted') {
+      clearPendingPasteLink();
       trackAssistedApplicationEvent('paste_link_preview_accepted', eventContext(result.posting.jobId, { posting_source: result.posting.source }));
       setPosting(result.posting);
       void startCheckout(result.posting);
       return;
     }
     if (result.status === 'rejected') {
+      clearPendingPasteLink();
       trackAssistedApplicationEvent('paste_link_preview_rejected', eventContext('paste_link', { reason: result.reason }));
       setMessage(t(`jobBoard.pasteLink.reason.${result.reason}`));
       return;
     }
     trackAssistedApplicationEvent('paste_link_preview_rejected', eventContext('paste_link', { reason: result.code }));
-    if (result.code === 'sign_in_required') setNeedsSignIn(true);
+    if (result.code === 'sign_in_required') {
+      // The server does not take this account (expired or anonymous): the link waits for a new sign-in, which
+      // brings a new account object; asking again with the same one would loop.
+      savePendingPasteLink(value);
+      setNeedsSignIn(true);
+    }
     setMessage(t(`jobBoard.pasteLink.error.${result.code}`));
+  }, [authUser, resetPayment, signedIn, startCheckout, t]);
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const value = link.trim();
+    if (!value || checking) return;
+    trackAssistedApplicationEvent('paste_link_submitted', eventContext('paste_link'));
+    void checkLink(value);
   };
+
+  // Signed in with a request waiting (the link pasted before the sign-in): the check restarts by itself, once.
+  useEffect(() => {
+    if (!signedIn || authLoading || switchState !== 'on' || !awaitingSignInRef.current || checking) return;
+    const waiting = link.trim() || readPendingPasteLink();
+    awaitingSignInRef.current = false;
+    if (waiting) void checkLink(waiting);
+  }, [signedIn, authLoading, switchState, checking, link, checkLink]);
 
   const handlePaymentResponse = useCallback((type: string) => {
     if (!payment) return;
@@ -362,7 +392,6 @@ export default function PasteLinkApplicationPage({
           <div ref={setActionSlot} className="mt-1.5 empty:hidden" data-testid="paste-link-pay-slot" />
         </div>
       )}
-      <div className="h-8" aria-hidden="true" />
     </div>
   );
 }
