@@ -275,12 +275,11 @@ describe('legacyAliasPlugin respects the emitted locales (fr fuel station, class
  */
 describe('static guard: direct-fs bridge writers are locale-gated or explicitly exempt', () => {
   const pluginsDir = path.resolve(__dirname, '../build-plugins');
-  const MUST_BE_GATED = ['cantonOrphanRedirectsPlugin.ts', 'legacyAliasPlugin.ts'];
+  const MUST_BE_GATED = ['cantonOrphanRedirectsPlugin.ts', 'legacyAliasPlugin.ts', 'jobOrphanBridgePlugin.ts'];
   const EXEMPT: Record<string, string> = {
     'flatHtmlRedirectPlugin.ts': 'rewrites a flat file only next to an existing directory index; creates no new path',
     'locationHubBridgePlugin.ts': 'legacy localita-/location- namespace of the TI section; never advertised in a sitemap (bridge pages are not listed) and skips an existing real page',
     'companyHubBridgePlugin.ts': 'azienda-/company- filter pages: matched and empty-state pages are index,follow self-canonical (the IT reconcile keeps them, like the owning build) and brand-alias bridges are excluded from companyEntries',
-    'jobOrphanBridgePlugin.ts': 'old job slugs only (matched kind, collision guard on the canonical file); never advertised in a sitemap',
   };
 
   const sources = fs
@@ -294,7 +293,7 @@ describe('static guard: direct-fs bridge writers are locale-gated or explicitly 
     && !/WriteCollector|collector\.add\(/.test(text);
   const isGated = (text: string) => /shouldEmitLocale|shouldEmitPath/.test(text) && /localeEmitFilter/.test(text);
 
-  it('the two plugins behind class 3 import and use the locale filter', () => {
+  it('direct-fs bridge writers behind class 3 import and use the locale filter', () => {
     for (const name of MUST_BE_GATED) {
       const text = sources.find((s) => s.file === name)!.text;
       expect(isGated(text), `${name} must gate on shouldEmitLocale`).toBe(true);
