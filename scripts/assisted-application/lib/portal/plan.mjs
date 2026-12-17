@@ -148,6 +148,11 @@ const trimField = (field, repeatedNames = new Set()) => ({
 });
 
 export function planUserText({ snapshot, candidate }) {
+  return JSON.stringify(planPayload({ snapshot, candidate }));
+}
+
+/** What the planner is shown (its user message, before JSON): the form as the model reads it and the candidate. */
+export function planPayload({ snapshot, candidate }) {
   const plannerCandidate = candidate && typeof candidate === 'object'
     ? Object.fromEntries(Object.entries(candidate).filter(([key]) => key !== 'suppressedQuestionContracts'))
     : candidate;
@@ -157,7 +162,7 @@ export function planUserText({ snapshot, candidate }) {
     if (name) nameCounts.set(name, (nameCounts.get(name) || 0) + 1);
   }
   const repeatedNames = new Set([...nameCounts.entries()].filter(([, count]) => count > 1).map(([name]) => name));
-  return JSON.stringify({
+  return {
     form: {
       url: snapshot.url,
       title: snapshot.title || '',
@@ -165,7 +170,7 @@ export function planUserText({ snapshot, candidate }) {
       ...(snapshot.errors?.length ? { errors: snapshot.errors } : {}),
     },
     candidate: plannerCandidate,
-  });
+  };
 }
 
 // The date of birth too (JOIN: "Quando sei nato?"): only the candidate knows it.
@@ -2922,11 +2927,22 @@ export function holdsValue(field) {
   return !PLACEHOLDER.test(value);
 }
 
-export async function planPage({ snapshot, candidate, candidateLocale, codex }) {
-  const raw = await codex({
-    prompt: codexPrompt(planSystemPrompt(candidateLocale), planUserText({ snapshot, candidate })),
+/**
+ * `reuse` (assistedApplicationPlanReuse.js, null = off) skips only the model call for a form the order already
+ * planned: the stored model answer goes through the same guardPlan as a fresh one.
+ */
+export async function planPage({ snapshot, candidate, candidateLocale, codex, reuse = null }) {
+  const fields = snapshot.fields.filter((field) => field.inputType !== 'password');
+  const guard = (raw) => guardPlan(raw, fields, candidate, { errors: snapshot.errors });
+  const systemPrompt = planSystemPrompt(candidateLocale);
+  const payload = planPayload({ snapshot, candidate });
+  const ask = () => codex({
+    prompt: codexPrompt(systemPrompt, JSON.stringify(payload)),
     schema: PLAN_SCHEMA,
     timeoutMs: 600_000,
   });
-  return guardPlan(raw, snapshot.fields.filter((field) => field.inputType !== 'password'), candidate, { errors: snapshot.errors });
+  if (!reuse) return guard(await ask());
+  // The age is the one place today's date enters guardPlan (ageAt); it is part of the key, the date itself is not.
+  const age = ageAt(candidate?.profile?.dateOfBirth);
+  return reuse.plan({ url: snapshot.url, payload, fields, errors: snapshot.errors, systemPrompt, schema: PLAN_SCHEMA, age, ask, guard });
 }
