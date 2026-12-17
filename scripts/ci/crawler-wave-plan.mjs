@@ -134,7 +134,25 @@ export function regenerateTiers({ health, previous = null, now = new Date(), rep
 }
 
 function freshnessOf(entry) {
-  const time = Date.parse(entry?._lastObservedFreshnessAt ?? '');
+  // A summary-missing observation is timestamped by the generation ledger at
+  // `checkedAt`, but that only proves the group ran. It does not publish a new
+  // summary for this member. Keep scheduling from the last published summary;
+  // without one, freshness is unknown and the member is due. The full
+  // discriminant avoids applying this rule to ordinary summaries or other
+  // observations that happen to carry a ledger timestamp.
+  const isGenerationLedgerSummaryMissing =
+    entry?._lastObservedFreshnessSource === 'generation-ledger' &&
+    entry?._lastObservedAbortKind === 'summary-missing';
+  if (isGenerationLedgerSummaryMissing && entry?._lastObservedSummaryMissing?.membershipAttested !== true) {
+    // Legacy or incomplete membership evidence cannot prove which crawler was
+    // selected. Never treat the ledger receipt as a published summary; keep
+    // the observation unknown so normal scheduling retries it fail-closed.
+    return null;
+  }
+  const observedAt = isGenerationLedgerSummaryMissing
+    ? entry?._lastObservedGeneratedAt
+    : entry?._lastObservedFreshnessAt;
+  const time = Date.parse(observedAt ?? '');
   return Number.isNaN(time) ? null : time;
 }
 
