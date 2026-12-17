@@ -2381,6 +2381,7 @@ export async function collectSpecListingRows(spec, runtime, validateUrl) {
     // direct response unless it proves that it contains more vacancies.
     if (spec.rescueOnPartialListing === true
       && candidates.length > 0
+      && !page.servedFromResidentialStore
       && runtime.disableWafProxy !== true
       && typeof runtime.browserFetchImpl === 'function') {
       const browserBody = await tryBrowserRescue(effectiveSeedUrl, runtime);
@@ -2419,7 +2420,15 @@ export async function collectSpecListingRows(spec, runtime, validateUrl) {
     // a legitimate empty employer page until the same seed is viewed through
     // the clean-IP rescue. Opt-in is deliberately spec-scoped: only a crawler
     // with evidence of this source-specific failure pays for the extra fetch.
+    //
+    // Not when the page itself came out of a complete residential page-store:
+    // it was read by a residential IP, so it is not an interstitial of the CI
+    // egress, and a rescue from this runner (Jina, browser) cannot see more.
+    // It would cost three Jina calls, a browser attempt and a store miss per
+    // wave for nothing. Whether the zero is accepted is still decided below
+    // by `emptyListingOutcome` and the page's own empty-state text.
     if (!candidates.length && spec.rescueOnEmptyListing === true
+      && !page.servedFromResidentialStore
       && runtime.disableWafProxy !== true) {
       // `fetchRuntimePage()` may already have used Jina to replace a marked
       // challenge. That response can still be a 200 interstitial that is not

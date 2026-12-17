@@ -232,6 +232,19 @@ export function setResidentialStoreGate(gate) {
   processGate = gate;
 }
 
+/**
+ * Le `Response` costruite da uno store `complete:true`. Il segnale vive in questo `WeakSet` e non in un header: un
+ * sito non puo' dichiararsi «servito dallo store», e il trasporto lo legge dalla stessa `Response` che attraversa il
+ * ciclo dei redirect (che la ritorna com'e'). Chi decide un soccorso da IP pulito (Jina, browser) lo usa per non
+ * ritentare da GCP una pagina che arriva gia' da un IP residenziale.
+ */
+const completeStoreResponses = new WeakSet();
+
+/** La `Response` viene da uno store residenziale completo (non da un parziale, non dalla rete)? */
+export function isCompleteStoreResponse(response) {
+  return typeof response === 'object' && response !== null && completeStoreResponses.has(response);
+}
+
 /** I `fetch` gia' avvolti dallo store: il trasporto del prospector risolve il suo `fetch` piu' volte, lo store si consulta una volta sola. */
 const wrappedFetches = new WeakSet();
 
@@ -268,7 +281,11 @@ export function withResidentialStore(baseFetch, { gate = getResidentialStoreGate
     // Un corpo non testuale non si sa chiavare: va in rete come oggi.
     if (request.body !== undefined && typeof request.body !== 'string') return baseFetch(input, init);
     const served = await gate.lookup(request);
-    if (served.hit) return responseFromStoreEntry(served.entry);
+    if (served.hit) {
+      const response = responseFromStoreEntry(served.entry);
+      if (served.complete === true) completeStoreResponses.add(response);
+      return response;
+    }
     return baseFetch(input, init);
   };
   wrappedFetches.add(wrapped);
