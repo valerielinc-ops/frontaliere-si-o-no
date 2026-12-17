@@ -1,9 +1,10 @@
 // Numeri del parlato: lettura equivalente di tutte le grafie e confronto copione ↔ trascrizione.
 //
 // «64 mila» = «64.000» = «64000» = «sessantaquattromila» = «sessantaquattro mila»;
-// «1,1» = «1.1» = «uno virgola uno»; «80%» = «80» (+ «per cento»); «18:00» = «18» = «diciotto».
+// «1,1» = «1.1» = «uno virgola uno»; «1,5 milioni» = «uno virgola cinque milioni»; «80%» = «80» (+ «per cento»);
+// «18:00» = «18» = «diciotto»; «18:30» = «diciotto e trenta».
 // Il valore è una stringa canonica («64000», «1.1», «18:30»): due grafie sono la stessa se il valore coincide.
-// Nessuna rete e nessuna dipendenza: funzioni pure, provate nei test.
+// Nessuna rete e nessuna dipendenza: funzioni pure, provate nei test (andata e ritorno con `numberToWords` di speech-it.mjs).
 
 const ATOMS = {
   zero: 0, un: 1, uno: 1, una: 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10, undici: 11, dodici: 12,
@@ -12,12 +13,12 @@ const ATOMS = {
   // decine elise davanti a «uno»/«otto»: ventuno, trentotto
   vent: 20, trent: 30, quarant: 40, cinquant: 50, sessant: 60, settant: 70, ottant: 80, novant: 90,
 };
-const HUNDRED = 'cento';
+const HUNDREDS = new Set(['cento', 'cent']); // «cent» davanti a «otto…» e «un…»: centotto, centottanta, centuno
 const SCALES = { mille: 1e3, mila: 1e3, milione: 1e6, milioni: 1e6, miliardo: 1e9, miliardi: 1e9 };
-const ELIDED = new Set(['vent', 'trent', 'quarant', 'cinquant', 'sessant', 'settant', 'ottant', 'novant']);
-/** «uno», «un», «una», «sei» sono anche articolo e verbo: da soli non valgono come numero */
+const ELIDED_TENS = new Set(['vent', 'trent', 'quarant', 'cinquant', 'sessant', 'settant', 'ottant', 'novant']);
+/** «uno», «un», «una», «sei» sono anche articolo e verbo: da soli non valgono come numero (nella trascrizione solo come ipotesi debole) */
 const AMBIGUOUS = new Set(['un', 'uno', 'una', 'sei']);
-const ALL = [...Object.keys(ATOMS), HUNDRED, ...Object.keys(SCALES)].sort((a, b) => b.length - a.length);
+const ALL = [...Object.keys(ATOMS), ...HUNDREDS, ...Object.keys(SCALES)].sort((a, b) => b.length - a.length);
 
 const fold = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/gu, '').toLowerCase();
 
@@ -28,7 +29,8 @@ function atomsOf(word) {
     for (const a of ALL) {
       if (!rest.startsWith(a)) continue;
       const tail = rest.slice(a.length);
-      if (ELIDED.has(a) && !/^(?:un|uno|otto)/u.test(tail)) continue; // «vent» da solo non è un numero
+      if (ELIDED_TENS.has(a) && !/^(?:un|uno|otto)/u.test(tail)) continue; // «vent» da solo non è un numero
+      if (a === 'cent' && !/^(?:ott|un)/u.test(tail)) continue; // «cent» è «cento» elisa davanti a «otto…»/«un…»
       const r = go(tail);
       if (r) return [a, ...r];
     }
@@ -37,30 +39,57 @@ function atomsOf(word) {
   return word ? go(word) : null;
 }
 
-/** Valore di una sequenza di atomi, o null se la grammatica non regge. */
+const kindOf = (a) => (HUNDREDS.has(a) ? 'hundred' : a in SCALES ? 'scale' : ATOMS[a] >= 20 ? 'tens' : ATOMS[a] >= 10 ? 'teen' : 'unit');
+
+/** Valore di una sequenza di atomi, o null se la grammatica dei numeri italiani non regge («duemille», «tre quattro»). */
 function valueOfAtoms(atoms) {
-  let total = 0; let cur = 0; let lastScale = Infinity;
+  let total = 0; let cur = 0; let lastScale = Infinity; let prev = 'none';
   for (const a of atoms) {
-    if (a === HUNDRED) cur = (cur || 1) * 100;
-    else if (a in SCALES) {
+    const k = kindOf(a);
+    if (k === 'unit') {
+      if (!['none', 'tens', 'hundred', 'scale'].includes(prev) || (a === 'zero' && atoms.length > 1)) return null;
+      cur += ATOMS[a];
+    } else if (k === 'teen' || k === 'tens') {
+      if (!['none', 'hundred', 'scale'].includes(prev)) return null;
+      cur += ATOMS[a];
+    } else if (k === 'hundred') {
+      if (!(prev === 'none' || prev === 'scale' || (prev === 'unit' && cur >= 2 && cur <= 9))) return null;
+      cur = (cur || 1) * 100;
+    } else {
       const sc = SCALES[a];
       if (sc >= lastScale) return null;
-      if ((a === 'mila' || a === 'milioni' || a === 'miliardi') && cur === 0) return null;
+      if (a === 'mille' ? cur !== 0 : ((a === 'mila' || a === 'milioni' || a === 'miliardi') && cur === 0)) return null;
       total += (cur || 1) * sc; cur = 0; lastScale = sc;
-    } else cur += ATOMS[a];
+    }
+    prev = k;
   }
   return total + cur;
 }
 
+/** Valore canonico di un numero (stringa): interi senza zeri inutili, decimali senza zeri finali. */
 const canon = (n) => (Number.isFinite(n) ? (Math.round(n * 1e9) / 1e9).toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 9 }) : null);
+/** «2.3» × 1e9 → «2300000000», senza errori di virgola mobile. */
+function mulScale(valueStr, scale) {
+  const [i, f = ''] = String(valueStr).split('.');
+  const big = BigInt(i + f) * BigInt(scale);
+  const den = 10n ** BigInt(f.length);
+  const q = big / den; const r = big % den;
+  return r === 0n ? q.toString() : `${q}.${r.toString().padStart(f.length, '0').replace(/0+$/u, '')}`;
+}
 
 /** Parole di un token da pulire: minuscolo, senza accenti, senza punteggiatura ai bordi. */
 function clean(tok) {
   return fold(tok).replace(/^[("«“'‘[]+/u, '').replace(/[)"»”'’.,;:!?\]…]+$/u, '');
 }
 
-/** «l'80», «dell'1,1», «all'8» → «80», «1,1», «8»: l'elisione davanti a una cifra non fa parte del numero. */
-const stripElision = (t) => t.replace(/^\p{L}{1,5}['’](?=\d)/u, '');
+/** «l'80», «dell'1,1», «all'8», «dell'uno» → «80», «1,1», «8», «uno»: l'elisione davanti a un numero non ne fa parte. */
+const stripElision = (t) => {
+  const d = t.replace(/^\p{L}{1,5}['’](?=\d)/u, '');
+  if (d !== t) return d;
+  // «dell'uno», «all'otto», «l'ottanta»: l'elisione davanti a un numero scritto a parole
+  const m = /^\p{L}{1,5}['’](\p{L}+)$/u.exec(t);
+  return m && atomsOf(fold(m[1])) ? m[1] : t;
+};
 
 /** Valori possibili di un token fatto di cifre. `heard`: la trascrizione ammette anche le letture alternative con la virgola all'inglese («64,000») e le ore con il punto («18.30»). */
 function digitValues(raw, heard) {
@@ -85,87 +114,110 @@ function digitValues(raw, heard) {
 }
 
 /**
+ * Cifre dopo «virgola», a partire da `k`: cifre scritte («5», «25»), una parola («cinque», «venticinque») o più cifre-parola
+ * («zero cinque», «due tre quattro»). Restituisce { digits, end } (end = ultimo indice usato) o null.
+ */
+function fractionAt(cl, k) {
+  if (k >= cl.length) return null;
+  if (/^\d+$/u.test(cl[k])) return { digits: cl[k], end: k };
+  const first = atomsOf(cl[k]);
+  if (!first || first.some((a) => a in SCALES || HUNDREDS.has(a))) return null;
+  const single = (a) => a && a.length === 1 && ATOMS[a[0]] <= 9;
+  if (!single(first)) { const v = valueOfAtoms(first); return v === null ? null : { digits: String(v), end: k }; }
+  let digits = String(ATOMS[first[0]]); let end = k;
+  while (end + 1 < cl.length) { const nx = atomsOf(cl[end + 1]); if (!single(nx)) break; digits += String(ATOMS[nx[0]]); end += 1; }
+  return { digits, end };
+}
+
+/**
  * Numeri citati in una sequenza di parole.
  * @param {string[]} words parole nell'ordine in cui compaiono
- * @param {{ heard?: boolean }} [opts] heard: trascrizione (valori alternativi ammessi); altrimenti copione (una sola lettura)
- * @returns {{ values: string[], first: number, last: number, text: string }[]}  `first`/`last` sono indici in `words`
+ * @param {{ heard?: boolean, ambiguous?: boolean }} [opts] heard: trascrizione (valori alternativi e ore «diciotto e trenta» ammessi);
+ *   altrimenti copione (una sola lettura). ambiguous: ammette come ipotesi `weak` «un/uno/una/sei» isolati (solo per ritrovare un numero atteso)
+ * @returns {{ values: string[], first: number, last: number, text: string, weak?: boolean }[]}  `first`/`last` sono indici in `words`
  */
-export function numberMentions(words, { heard = false } = {}) {
+export function numberMentions(words, { heard = false, ambiguous = false } = {}) {
   const toks = words.map((w) => String(w));
   const cl = toks.map((w) => stripElision(clean(w)));
   const out = [];
   const isScaleWord = (i) => i < toks.length && cl[i] in SCALES && cl[i] !== 'mille';
+  const push = (values, first, last, extra = {}) => out.push({ values, first, last, text: toks.slice(first, last + 1).join(' '), ...extra });
 
-  /** estende un numero già letto con una parola di scala che lo segue: «64 mila», «2 milioni» */
-  const withScale = (values, from, to) => {
-    let last = to;
-    let vals = values;
-    if (isScaleWord(last + 1) && vals.length && vals.every((v) => /^\d+(?:\.\d+)?$/u.test(v))) {
-      const sc = SCALES[cl[last + 1]];
-      vals = vals.map((v) => canon(Number(v) * sc));
-      last += 1;
-    }
-    return { values: vals, first: from, last };
+  /** «uno virgola cinque [milioni]»: dopo un intero, la parte decimale e l'eventuale scala; null se non c'è «virgola» */
+  const withFraction = (intStr, first, last, allowScale = true) => {
+    if (cl[last + 1] !== 'virgola') return null;
+    const f = fractionAt(cl, last + 2);
+    if (!f) return null;
+    let value = `${intStr}.${f.digits}`; let end = f.end;
+    if (allowScale && isScaleWord(end + 1)) { value = mulScale(value, SCALES[cl[end + 1]]); end += 1; }
+    if (value.includes('.')) value = value.replace(/0+$/u, '').replace(/\.$/u, '');
+    return { values: [value], first, last: end };
   };
 
   for (let i = 0; i < toks.length; i++) {
     const t = toks[i];
     if (/[\/°ºª]/u.test(t)) continue; // date «16/12», ordinali «5°»: non sono quantità lette
-    let c = cl[i].replace(/%$/u, '');
+    const c = cl[i].replace(/%$/u, '');
     // «5-10» → due numeri
     const range = /^(\d[\d.,]*)[-–—](\d[\d.,]*)$/u.exec(c);
     if (range) {
-      for (const part of [range[1], range[2]]) { const v = digitValues(part, heard); if (v) out.push({ values: v, first: i, last: i, text: t }); }
+      for (const part of [range[1], range[2]]) { const v = digitValues(part, heard); if (v) push(v, i, i, { text: t }); }
       continue;
     }
     // «64mila» incollato
     const glued = /^(\d+)(mila|milioni|miliardi)$/u.exec(c);
-    if (glued) { out.push({ values: [canon(Number(glued[1]) * SCALES[glued[2]])], first: i, last: i, text: t }); continue; }
+    if (glued) { push([mulScale(glued[1], SCALES[glued[2]])], i, i); continue; }
     const dv = /\d/u.test(c) ? digitValues(c, heard) : null;
     if (dv) {
-      const m = withScale(dv, i, i);
-      out.push({ ...m, text: toks.slice(m.first, m.last + 1).join(' ') });
-      i = m.last;
+      let last = i; let vals = dv;
+      const fr = /^\d+$/u.test(dv[0]) ? withFraction(dv[0], i, i) : null;
+      if (fr) { push(fr.values, i, fr.last); i = fr.last; continue; }
+      if (isScaleWord(i + 1) && vals.every((v) => /^\d+(?:\.\d+)?$/u.test(v))) { const sc = SCALES[cl[i + 1]]; vals = vals.map((v) => mulScale(v, sc)); last = i + 1; }
+      push(vals, i, last);
+      i = last;
       continue;
     }
     if (/\d/u.test(c)) continue; // lettere e cifre mescolate («M5», «A2»): non è un numero detto
-    // numero scritto a parole, anche su più parole («sessantaquattro mila», «uno virgola uno»)
+    // numero scritto a parole, anche su più parole («sessantaquattro mila», «duemila trecento», «uno virgola cinque milioni»)
     const atoms = atomsOf(c);
     if (!atoms) continue;
     let j = i; let all = [...atoms];
-    // continua con «mila»/«milioni» o con il resto dopo una scala
     while (j + 1 < toks.length) {
       const nx = atomsOf(cl[j + 1]);
       if (!nx) break;
-      const lastIsScale = all[all.length - 1] in SCALES;
+      const lastKind = kindOf(all[all.length - 1]);
       const nextIsScale = nx.length === 1 && nx[0] in SCALES;
-      if (!(nextIsScale || lastIsScale) || valueOfAtoms([...all, ...nx]) === null) break;
+      // un'altra parola continua il numero dopo una scala o dopo le centinaia («duemila trecento»), o se è la scala («sessantaquattro mila»)
+      if (!(nextIsScale || lastKind === 'scale' || lastKind === 'hundred') || valueOfAtoms([...all, ...nx]) === null) break;
       all = [...all, ...nx]; j += 1;
     }
     const v = valueOfAtoms(all);
     if (v === null) continue;
+    if (all.length === 1 && HUNDREDS.has(all[0]) && i > 0 && cl[i - 1] === 'per') continue; // «per cento»
+    const noScale = !all.some((a) => a in SCALES);
+    const fr = withFraction(String(v), i, j, noScale);
+    if (fr) { push(fr.values, i, fr.last); i = fr.last; continue; }
     if (all.length === 1 && AMBIGUOUS.has(all[0])) {
-      // «uno virgola uno»: l'articolo/verbo diventa numero solo accanto a «virgola»
-      if (!(cl[j + 1] === 'virgola' || (i > 0 && cl[i - 1] === 'virgola'))) continue;
+      // articolo/verbo: non è una quantità; nella trascrizione resta come ipotesi debole per ritrovare un numero atteso
+      if (ambiguous) push([canon(v)], i, j, { weak: true });
+      continue;
     }
-    if (all.length === 1 && all[0] === HUNDRED && i > 0 && cl[i - 1] === 'per') continue; // «per cento»
-    out.push({ values: [canon(v)], first: i, last: j, text: toks.slice(i, j + 1).join(' ') });
+    push([canon(v)], i, j);
     i = j;
   }
 
-  // «uno virgola uno», «3 virgola 5»: l'intero, «virgola», le cifre
-  for (let k = 0; k < out.length - 1; k++) {
-    const a = out[k]; const b = out[k + 1];
-    if (b.first === a.last + 2 && cl[a.last + 1] === 'virgola' && /^\d+$/u.test(a.values[0])) {
-      const frac = /^\d+$/u.test(b.values[0]) ? b.values[0] : null;
-      if (frac === null) continue;
-      // «zero cinque» sono cifre separate: dopo una virgola le parole numeriche formano la parte decimale
-      out.splice(k, 2, { values: [canon(Number(`${a.values[0]}.${frac}`))], first: a.first, last: b.last, text: toks.slice(a.first, b.last + 1).join(' ') });
-      k--;
+  // trascrizione: «diciotto e trenta» = ore 18:30 (in più, senza togliere i due numeri)
+  if (heard) {
+    const base = [...out].sort((x, y) => x.first - y.first); // anche «uno»/«sei» deboli: «uno e trenta» = 1:30
+    for (let k = 0; k + 1 < base.length; k++) {
+      const a = base[k]; const b = base[k + 1];
+      if (b.first === a.last + 2 && cl[a.last + 1] === 'e' && /^\d{1,2}$/u.test(a.values[0]) && Number(a.values[0]) <= 24 && /^\d{1,2}$/u.test(b.values[0]) && Number(b.values[0]) >= 1 && Number(b.values[0]) <= 59) {
+        out.push({ values: [`${Number(a.values[0])}:${b.values[0].padStart(2, '0')}`], first: a.first, last: b.last, text: toks.slice(a.first, b.last + 1).join(' ') });
+      }
     }
+    out.sort((x, y) => x.first - y.first || y.last - x.last);
   }
-  // un numero ambiguo isolato («un», «sei») che non si è fuso con «virgola» non è una quantità
-  return out.filter((m) => !(m.first === m.last && AMBIGUOUS.has(cl[m.first])));
+  return out;
 }
 
 /**

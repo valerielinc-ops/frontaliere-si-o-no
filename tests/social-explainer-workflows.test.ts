@@ -188,7 +188,7 @@ describe('social-explainer-video.yml', () => {
   it('saves the Chrome and model cache after the build, even when a video failed, but only if the model is verified', () => {
     const file = 'social-explainer-video.yml';
     const restore = step(file, /Restore Chrome and model cache/);
-    const verify = step(file, /Verify the voice model cache/);
+    const verify = step(file, /Verify the voice model, Praat and Chrome cache/);
     const save = step(file, /Save Chrome and model cache/);
     const build = step(file, /Build the videos/);
     const w = (x: Step) => (x as { with?: { key?: string; path?: string } }).with ?? {};
@@ -197,6 +197,8 @@ describe('social-explainer-video.yml', () => {
     expect(w(save).key).toBe(w(restore).key);
     expect(w(save).path).toBe(w(restore).path);
     expect(w(save).path).toContain('scripts/social-video/.cache');
+    // the Chrome HyperFrames renders with lives in ~/.cache/hyperframes/chrome: it must be inside the saved paths it is verified against
+    expect(w(save).path).toContain('~/.cache/hyperframes/chrome');
     // order: restore → build → verify → save
     expect(indexOfStep(file, restore)).toBeLessThan(indexOfStep(file, build));
     expect(indexOfStep(file, verify)).toBeGreaterThan(indexOfStep(file, build));
@@ -213,6 +215,7 @@ describe('social-explainer-video.yml', () => {
     expect(verify.id).toBe('model_verify');
     expect(verify['continue-on-error']).toBe(true);
     expect(verify.run).toContain('scripts/social-video/tools/verify-model-cache.mjs');
+    expect(verify.run).not.toContain('--no-browser'); // the verification of Chrome is not optional in CI
     expect(save.if).toContain("steps.model_verify.outcome == 'success'");
     // the fail-the-run step stays last and still decides the outcome
     expect(indexOfStep(file, step(file, /Fail the run/))).toBeGreaterThan(indexOfStep(file, save));

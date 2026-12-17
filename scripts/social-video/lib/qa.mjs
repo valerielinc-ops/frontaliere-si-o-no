@@ -213,7 +213,7 @@ export async function checkSpokenNumbers({ words, transcript, retranscribe }) {
   const name = 'numeri parlati = copione (trascrizione)';
   const exp = numberMentions(words.map((w) => w.text)).map((m) => ({ ...m, start: words[m.first].start }));
   if (!exp.length) return mkCheck(name, true, 'nessun numero detto nel copione', { expected: 0 });
-  const mk = (list, ts) => numberMentions(list.map((w) => w.text), { heard: true }).map((m) => ({ ...m, start: list[m.first].start + (ts ?? 0), end: list[m.last].end + (ts ?? 0) }));
+  const mk = (list, ts) => numberMentions(list.map((w) => w.text), { heard: true, ambiguous: true }).map((m) => ({ ...m, start: list[m.first].start + (ts ?? 0), end: list[m.last].end + (ts ?? 0) }));
   const heard = mk(transcript ?? []);
   const res = matchNumbers(exp, heard);
   const second = new Map(); // indice atteso → numeri sentiti nella seconda trascrizione
@@ -246,7 +246,7 @@ export async function checkSpokenNumbers({ words, transcript, retranscribe }) {
   res.forEach((r, i) => {
     if (r !== -1) return;
     const t = words[exp[i].first].start;
-    const pool = second.get(i) ?? heard.filter((_, j) => !matchedHeard.has(j));
+    const pool = (second.get(i) ?? heard.filter((_, j) => !matchedHeard.has(j))).filter((h) => !h.weak);
     const h = near(pool, t);
     failed.push({ expected: exp[i].values[0], shown: exp[i].text, at: round(t, 1), heard: h ? h.values[0] : null, heardText: h?.text ?? null });
   });

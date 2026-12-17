@@ -21,7 +21,7 @@ import { resolveConfig } from '../scripts/social-video/lib/tts-providers/superto
 // @ts-expect-error moduli .mjs senza tipi
 import { ensurePraat, PraatError, praatCacheDir, PRAAT_MANIFEST } from '../scripts/social-video/lib/tts-providers/supertonic/praat.mjs';
 // @ts-expect-error moduli .mjs senza tipi
-import { verifyModelCache } from '../scripts/social-video/tools/verify-model-cache.mjs';
+import { verifyBrowser, verifyModelCache } from '../scripts/social-video/tools/verify-model-cache.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { LEAD_SILENCE_SEC } from '../scripts/social-video/lib/audio.mjs';
 // @ts-expect-error moduli .mjs senza tipi
@@ -198,6 +198,24 @@ describe('verifica della cache: anche Praat', () => {
       const r = await verifyModelCache({ dir, env: { SUPERTONIC_OFFLINE: '1' } });
       expect(r.ok).toBe(false);
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  });
+  it('Chrome: se manca l eseguibile o non risponde a --version la cache NON è completa (non si salva)', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'verify-chrome-'));
+    try {
+      const ok = path.join(dir, 'chrome-ok'); fs.writeFileSync(ok, '#!/bin/sh\necho "HeadlessChrome 150.0.1"\n', { mode: 0o755 });
+      const broken = path.join(dir, 'chrome-rotto'); fs.writeFileSync(broken, '#!/bin/sh\nexit 3\n', { mode: 0o755 });
+      const other = path.join(dir, 'altro'); fs.writeFileSync(other, '#!/bin/sh\necho "pippo 1.0"\n', { mode: 0o755 });
+      expect(verifyBrowser({ resolve: () => ok }).version).toMatch(/HeadlessChrome 150/);
+      expect(() => verifyBrowser({ resolve: () => null })).toThrow(/non trovato/);
+      expect(() => verifyBrowser({ resolve: () => broken })).toThrow(/non risponde a --version/);
+      expect(() => verifyBrowser({ resolve: () => other })).toThrow(/non risponde a --version/);
+      expect(() => verifyBrowser({ resolve: () => path.join(dir, 'non-esiste') })).toThrow(/non risponde a --version/);
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  });
+  it('Chrome: verifyModelCache controlla anche il browser (e si può escludere solo a mano, mai nel workflow)', () => {
+    const source = fs.readFileSync(new URL('../scripts/social-video/tools/verify-model-cache.mjs', import.meta.url), 'utf8');
+    expect(source).toContain('verifyBrowser');
+    expect(source).toContain("'--version'");
   });
   it('PRAAT_BIN non sostituisce la verifica della cache', () => {
     const source = fs.readFileSync(new URL('../scripts/social-video/tools/verify-model-cache.mjs', import.meta.url), 'utf8');

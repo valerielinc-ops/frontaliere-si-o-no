@@ -119,6 +119,7 @@ jobs:
           path: |
             ~/.cache/puppeteer
             ~/.cache/ms-playwright
+            ~/.cache/hyperframes/chrome
             scripts/social-video/.cache
           key: social-video-assets-${{ runner.os }}-${{ hashFiles('scripts/social-video/package-lock.json', 'scripts/social-video/lib/tts-providers/supertonic/model-manifest.json', 'scripts/social-video/lib/tts-providers/supertonic/praat-manifest.json') }}
           restore-keys: |
@@ -189,10 +190,12 @@ jobs:
           if [ -n "$REPORT_DATE" ]; then ARGS+=("--date=$REPORT_DATE"); fi
           npx --no-install tsx scripts/post-social-explainer.mjs "${ARGS[@]}"
 
-      # Save the cache even when a video failed, but ONLY if the voice model is
-      # really there and verified (size + SHA-256 of every file, offline): never
-      # a half-downloaded cache.
-      - name: Verify the voice model cache
+      # Save the cache even when a video failed, but ONLY if everything in it is
+      # really there and verified, offline: the voice model (size + SHA-256 of
+      # every file), Praat (SHA-256) and the headless Chrome (the executable exists
+      # and answers `--version`): never a half-downloaded cache, because the exact
+      # restore does not check it again.
+      - name: Verify the voice model, Praat and Chrome cache
         id: model_verify
         if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && steps.video_cache.outputs.cache-hit != 'true'
         continue-on-error: true
@@ -206,6 +209,7 @@ jobs:
           path: |
             ~/.cache/puppeteer
             ~/.cache/ms-playwright
+            ~/.cache/hyperframes/chrome
             scripts/social-video/.cache
           key: social-video-assets-${{ runner.os }}-${{ hashFiles('scripts/social-video/package-lock.json', 'scripts/social-video/lib/tts-providers/supertonic/model-manifest.json', 'scripts/social-video/lib/tts-providers/supertonic/praat-manifest.json') }}
 

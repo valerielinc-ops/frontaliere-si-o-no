@@ -129,3 +129,133 @@ describe('il 90% conta un numero come una parola, in qualunque grafia', () => {
     expect(cov('Paga', 'fino', 'a', '34.000', 'franchi', 'ogni', 'anno.')).toBeCloseTo(6 / 8, 5);
   });
 });
+
+// ───────────── andata e ritorno con le parole che emettiamo noi (speech-it.mjs) ─────────────
+import { numberToWords } from '../scripts/social-video/lib/speech-it.mjs';
+
+const read = (tokens: string[]) => numberMentions(tokens, { heard: true, ambiguous: true });
+/** una sola quantità, col valore atteso (le parole «uno» e «sei» sono ipotesi deboli: valgono solo per ritrovare un numero atteso) */
+function expectReads(tokens: string[], value: string, label: string) {
+  const m = read(tokens);
+  const strong = m.filter((x: any) => !x.weak);
+  const weak = m.filter((x: any) => x.weak);
+  const got = [...strong, ...weak].map((x: any) => x.values[0]);
+  if (!(got.length === 1 && got[0] === value)) throw new Error(`${label}: «${tokens.join(' ')}» letto ${JSON.stringify(m.map((x: any) => x.values))}, atteso ${value}`);
+}
+/** unito, spezzato come Whisper (dopo la scala e dopo «cento», mai dentro «centottanta»/«centotto») */
+function variants(words: string) {
+  const joined = words.split(' ');
+  const split = words.replace(/(mila|mille|milioni|milione)(?=[a-z])/gu, '$1 ').replace(/cento(?=[^t\s])/gu, 'cento ').split(' ').filter(Boolean);
+  return [joined, split];
+}
+
+describe('andata e ritorno: il valore letto dalle parole di speech-it è l\'originale', () => {
+  it('ogni intero 0–9999, unito e spezzato', () => {
+    for (let n = 0; n <= 9999; n++) for (const t of variants(numberToWords(n))) expectReads(t, String(n), `intero ${n}`);
+  });
+  it('migliaia, decine e centinaia di migliaia, milioni', () => {
+    const seen = new Set<number>();
+    const add = (n: number) => { if (n >= 0 && n < 1e9) seen.add(n); };
+    for (let k = 1; k <= 999; k++) { add(k * 1000); add(k * 1000 + 500); add(k * 100000); add(k * 1000000); }
+    for (let k = 10; k <= 99; k++) { add(k * 10000); add(k * 10000 + 123); }
+    for (let x = 12345, i = 0; i < 3000; i++) { x = (x * 1103515245 + 12345) % 2147483648; add(x % 1000000000); }
+    for (const n of [10000, 11000, 18000, 21000, 100000, 108000, 180000, 181000, 999999, 1000000, 1000001, 1080000, 1180000, 2000000, 12000000, 108000000, 180000000, 999999999]) add(n);
+    for (const n of seen) for (const t of variants(numberToWords(n))) expectReads(t, String(n), `intero ${n}`);
+  });
+  it('elisioni italiane: centotto, centottanta, ventuno, ventotto, trentatré con e senza accento, mille, duemila', () => {
+    const table: [string, string][] = [['centotto', '108'], ['centottanta', '180'], ['centottantuno', '181'], ['centuno', '101'], ['centouno', '101'], ['ventuno', '21'], ['ventotto', '28'], ['trentatré', '33'], ['trentatre', '33'], ['trentotto', '38'], ['quarantuno', '41'], ['novantotto', '98'], ['ottantuno', '81'], ['mille', '1000'], ['duemila', '2000'], ['milleduecento', '1200'], ['centomila', '100000'], ['duecentottantamila', '280000'], ['ventitré', '23'], ['ventitre', '23']];
+    for (const [w, v] of table) expectReads([w], v, 'elisione');
+  });
+  it('gli esempi del revisore', () => {
+    expect(numberMentions(['centottanta'], { heard: true }).map((x: any) => x.values)).toEqual([['180']]);
+    expect(numberMentions(['uno', 'virgola', 'cinque', 'milioni'], { heard: true }).map((x: any) => x.values)).toEqual([['1500000']]);
+  });
+  it('grammatica: combinazioni che non sono un numero non si inventano', () => {
+    for (const bad of ['duemille', 'trequattro', 'ventidieci', 'milamila']) expect(numberMentions([bad], { heard: true })).toEqual([]);
+    expect(numberMentions(['tre', 'quattro'], { heard: true }).map((x: any) => x.values[0])).toEqual(['3', '4']);
+  });
+  it('decimali a 1–2 cifre, anche con parte intera grande', () => {
+    for (const int of [0, 1, 2, 5, 9, 10, 17, 20, 64, 100, 108, 250, 1234]) {
+      for (let f = 0; f <= 99; f++) {
+        for (const frac of [String(f), String(f).padStart(2, '0')]) {
+          if (frac.length > 2) continue;
+          const text = `${int},${frac}`;
+          const expected = String(Number(`${int}.${frac}`));
+          expectReads(toSpeech(text).spoken.split(' '), expected, `decimale ${text}`);
+        }
+      }
+    }
+  });
+  it('decimali con scala: «1,5 milioni», «2,3 miliardi», «0,5 milioni»', () => {
+    const cases: [string, string][] = [['1,5 milioni', '1500000'], ['2,3 miliardi', '2300000000'], ['0,5 milioni', '500000'], ['3,25 milioni', '3250000'], ['1,1 miliardi', '1100000000'], ['12,5 milioni', '12500000']];
+    for (const [text, v] of cases) {
+      expectReads(toSpeech(text).spoken.split(' '), v, `scala ${text}`);
+      expectReads(text.split(' '), v, `scala scritta ${text}`);
+    }
+    expectReads('uno virgola cinque milioni'.split(' '), '1500000', 'parole');
+  });
+  it('percentuali: il valore è quello senza «per cento»', () => {
+    for (const n of [0, 1, 3, 8, 12, 18, 21, 28, 33, 80, 100, 108, 180]) expectReads(toSpeech(`${n}%`).spoken.split(' '), String(n), `percentuale ${n}`);
+    for (const t of ['1,1%', '2,5%', '0,05%', '12,75%']) expectReads(toSpeech(t).spoken.split(' '), String(Number(t.replace(',', '.').replace('%', ''))), `percentuale ${t}`);
+  });
+  it('orari: «18:00» = diciotto, «18:30» = «diciotto e trenta»', () => {
+    for (let h = 0; h <= 24; h++) {
+      expectReads(toSpeech(`${h}:00`).spoken.split(' '), String(h), `ora ${h}:00`);
+      for (let m = 1; m <= 59; m++) {
+        const mm = String(m).padStart(2, '0');
+        const heard = read(toSpeech(`${h}:${mm}`).spoken.split(' '));
+        if (!heard.some((x: any) => x.values.includes(`${h}:${mm}`))) throw new Error(`ora ${h}:${mm}: letto ${JSON.stringify(heard.map((x: any) => x.values))}`);
+      }
+    }
+  });
+  it('lo stesso valore scritto con cifre: unito, con separatori, decimale', () => {
+    for (const n of [0, 7, 64, 999, 1000, 12345, 64000, 999999]) {
+      const dotted = String(n).replace(/\B(?=(\d{3})+(?!\d))/gu, '.');
+      for (const w of [String(n), dotted]) expectReads([w], String(n), 'cifre');
+    }
+  });
+});
+
+describe('«sei» e «uno»: numero atteso dal copione, mai inventato dalle parole', () => {
+  const run = (say: string, ...heard: string[]) => checkSpokenNumbers({ words: words(say), transcript: tr(...heard) });
+  it('1) il copione ha 6 o 1 e la trascrizione dice «sei»/«uno»: ritrovato in quella posizione', async () => {
+    expect((await run('Aspetti 6 minuti.', 'Aspetti', 'sei', 'minuti.')).ok).toBe(true);
+    expect((await run('Parte alle 6 di sera.', 'Parte', 'alle', 'sei', 'di', 'sera.')).ok).toBe(true);
+    expect((await run('Resta 1 posto.', 'Resta', 'un', 'posto.')).ok).toBe(true);
+    expect((await run('Resta 1 posto.', 'Resta', 'uno', 'posto.')).ok).toBe(true);
+    expect((await run('Sale dell\'1,6 per cento.', 'Sale', "dell'uno", 'virgola', 'sei', 'per', 'cento.')).ok).toBe(true);
+    expect((await run('Sale dell\'1,6 per cento.', 'Sale', "dell'1,6%.")).ok).toBe(true);
+  });
+  it('2) la trascrizione dice un ALTRO numero: fallisce, con atteso e sentito', async () => {
+    const a = await run('Aspetti 6 minuti.', 'Aspetti', 'sette', 'minuti.');
+    expect(a.ok).toBe(false);
+    expect(a.detail).toMatch(/atteso 6.*sentito 7/);
+    const b = await run('Resta 1 posto.', 'Resta', 'due', 'posti.');
+    expect(b.ok).toBe(false);
+    expect(b.detail).toMatch(/atteso 1.*sentito 2/);
+    const c = await run('Sale dell\'1,6 per cento.', 'Sale', "dell'uno", 'virgola', 'sette', 'per', 'cento.');
+    expect(c.ok).toBe(false);
+    expect(c.detail).toMatch(/atteso 1\.6.*sentito 1\.7/);
+  });
+  it('3) il numero manca del tutto, o «sei» sta lontano da dove il copione lo dice: fallisce', async () => {
+    const gone = await run('Aspetti 6 minuti.', 'Aspetti', 'minuti.');
+    expect(gone.ok).toBe(false);
+    expect(gone.detail).toMatch(/atteso 6.*sentito nessun numero/);
+    // «sei» c'è, ma 9 secondi dopo il punto in cui il copione dice 6: non vale
+    const far = await checkSpokenNumbers({ words: [{ text: 'Aspetti', start: 0, end: 0.4 }, { text: '6', start: 0.5, end: 0.9 }, { text: 'minuti.', start: 1, end: 1.4 }], transcript: [{ text: 'Aspetti', start: 0, end: 0.4 }, { text: 'minuti.', start: 1, end: 1.4 }, { text: 'sei', start: 10, end: 10.3 }] });
+    expect(far.ok).toBe(false);
+  });
+  it('4) «sei un frontaliere», «uno dei valichi», «una volta» non creano numeri attesi dal nulla', async () => {
+    for (const say of ['Se sei un nuovo frontaliere dichiara il reddito.', 'Uno dei valichi è chiuso.', 'Una volta al mese, un lavoro.', 'Sei pronto? Sei in Svizzera.']) {
+      expect(numberMentions(say.split(' '))).toEqual([]);
+      // anche se la trascrizione non li ha sentiti, nessun numero è atteso: il controllo non ha nulla da fallire
+      const r = await checkSpokenNumbers({ words: words(say), transcript: tr('altro') });
+      expect(r.ok).toBe(true);
+      expect(r.expected).toBe(0);
+    }
+  });
+  it('nella trascrizione «sei» e «un» non diventano numeri veri (solo ipotesi per ritrovare un atteso)', () => {
+    expect(numberMentions(['se', 'sei', 'un', 'frontaliere'], { heard: true })).toEqual([]);
+    expect(numberMentions(['se', 'sei', 'un', 'frontaliere'], { heard: true, ambiguous: true }).every((m: any) => m.weak)).toBe(true);
+  });
+});
