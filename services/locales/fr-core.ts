@@ -963,7 +963,7 @@ const frCore: Record<string, string> = {
  'jobBoard.concierge.paymentError': 'Le paiement n’a pas abouti. Vérifiez vos informations ou réessayez.',
  'jobBoard.concierge.offerLink': 'Vous cherchez plusieurs postes ? Automatisez votre recherche d’emploi',
  'jobBoard.concierge.offerLinkHint': 'Nous trouvons les postes adaptés et préparons des candidatures sur mesure. Vous acceptez ou refusez chaque proposition ; le délai de 12 heures commence quand elle est vérifiée et annoncée par e-mail.',
- 'jobBoard.pasteLink.seoTitle': 'Postuler avec un lien | Frontaliere Ticino',
+ 'jobBoard.pasteLink.seoTitle': 'Postuler avec un lien à une offre en Suisse',
  'jobBoard.pasteLink.seoDescription': 'Colle le lien d’une offre d’emploi en Suisse : nous la lisons, te montrons les données et, si tu veux, préparons la candidature pour 2,99 €.',
  'jobBoard.pasteLink.seoKeywords': 'postuler avec un lien, offre d’emploi Suisse, candidature assistée, candidature depuis un lien',
  'jobBoard.pasteLink.badge': 'Postuler avec un lien',

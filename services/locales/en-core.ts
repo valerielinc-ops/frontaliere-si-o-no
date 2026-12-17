@@ -960,7 +960,7 @@ const enCore: Record<string, string> = {
  'jobBoard.concierge.paymentError': 'The payment could not be completed. Check your details or try again.',
  'jobBoard.concierge.offerLink': 'Looking for more positions? Automate your job search',
  'jobBoard.concierge.offerLinkHint': 'We find suitable positions and prepare tailored applications. You accept or decline each proposal; its 12-hour period starts when it is verified and announced to you by email.',
- 'jobBoard.pasteLink.seoTitle': 'Apply to a job with a link | Frontaliere Ticino',
+ 'jobBoard.pasteLink.seoTitle': 'Apply to a Swiss job with a link | Frontaliere Ticino',
  'jobBoard.pasteLink.seoDescription': 'Paste the link of a job posting in Switzerland: we read it, show you the details and, if you want, prepare the application for €2.99.',
  'jobBoard.pasteLink.seoKeywords': 'apply with a link, job posting Switzerland, assisted application, application from a link',
  'jobBoard.pasteLink.badge': 'Apply with a link',

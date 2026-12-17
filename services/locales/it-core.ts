@@ -999,7 +999,7 @@ const translations: Record<string, string> = {
  'jobBoard.concierge.paymentError': 'Il pagamento non è riuscito. Verifica i dati o riprova.',
  'jobBoard.concierge.offerLink': 'Cerchi più posizioni? Automatizza la tua ricerca di lavoro',
  'jobBoard.concierge.offerLinkHint': 'Cerchiamo le posizioni adatte e prepariamo candidature su misura. Accetti o rifiuti ogni proposta; le 12 ore partono quando la proposta è verificata e ti viene comunicata via email.',
- 'jobBoard.pasteLink.seoTitle': 'Candidati a un annuncio con un link | Frontaliere Ticino',
+ 'jobBoard.pasteLink.seoTitle': 'Candidati con un link a un annuncio in Svizzera',
  'jobBoard.pasteLink.seoDescription': 'Incolla il link di un annuncio di lavoro in Svizzera: lo leggiamo, ti mostriamo i dati e, se vuoi, prepariamo la candidatura per 2,99 €.',
  'jobBoard.pasteLink.seoKeywords': 'candidarsi con un link, annuncio di lavoro Svizzera, candidatura assistita, candidatura da link',
  'jobBoard.pasteLink.badge': 'Candidati con un link',

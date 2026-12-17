@@ -963,7 +963,7 @@ const deCore: Record<string, string> = {
  'jobBoard.concierge.paymentError': 'Die Zahlung konnte nicht abgeschlossen werden. Prüfe deine Angaben oder versuche es erneut.',
  'jobBoard.concierge.offerLink': 'Du suchst mehrere Stellen? Automatisiere deine Jobsuche',
  'jobBoard.concierge.offerLinkHint': 'Wir finden passende Stellen und bereiten Bewerbungen vor. Du nimmst jeden Vorschlag an oder lehnst ihn ab; die 12 Stunden beginnen, sobald der Vorschlag geprüft und dir per E-Mail mitgeteilt wurde.',
- 'jobBoard.pasteLink.seoTitle': 'Mit einem Link bewerben | Frontaliere Ticino',
+ 'jobBoard.pasteLink.seoTitle': 'Mit einem Link auf eine Stelle in der Schweiz bewerben',
  'jobBoard.pasteLink.seoDescription': 'Füge den Link einer Stellenanzeige in der Schweiz ein: Wir lesen sie, zeigen dir die Daten und bereiten auf Wunsch die Bewerbung für 2,99 € vor.',
  'jobBoard.pasteLink.seoKeywords': 'mit Link bewerben, Stellenanzeige Schweiz, unterstützte Bewerbung, Bewerbung per Link',
  'jobBoard.pasteLink.badge': 'Mit Link bewerben',
