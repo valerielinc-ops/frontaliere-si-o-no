@@ -35,11 +35,10 @@ const STOPWORDS = new Set([
   // gender forms written as separate words
   'ere', 'iere', 'rice', 'trice', 'euse', 'esse', 'frau', 'mann', 'fh', 'hf',
 ]);
-// A list that does not show every row: its text proves nothing about the missing ones.
-const PAGINATED_RE = /(?:show\s+more|load\s+more|view\s+more|see\s+more|mehr\s+(?:anzeigen|laden)|weitere\s+(?:anzeigen|laden|ergebnisse)|(?:n[äa]chste|vorherige)\s+seite|afficher\s+plus|voir\s+plus|charger\s+plus|page\s+suivante|mostra\s+(?:altro|altre|di\s+pi[uù])|carica\s+(?:altro|altre|di\s+pi[uù])|vedi\s+(?:altro|altre|di\s+pi[uù])|pagina\s+(?:successiva|seguente)|\bpage\s+\d+\s+(?:of|de|di|von)\s+\d+|\bpagina\s+\d+\s+di\s+\d+|\bseite\s+\d+\s+von\s+\d+|\b\d+\s*[-–]\s*\d+\s+(?:of|de|di|von)\s+\d+)/iu;
-
-// A control that moves through the list or unfolds more of it, on its own or with a page word («Next page», «Weiter»).
-const PAGE_COMMAND_RE = /(?:^|\b)(?:next|more|older|forward|avanti|success\w*|prossim\w*|altro|altre|altri|weiter|mehr|n[aä]chste\w*|suivant\w*|plus|siguiente|seguente|load|carica|charger|laden|show\s+all|view\s+all|see\s+all|mostra\s+tutt\w*|alle\s+anzeigen|voir\s+tout|tout\s+afficher)(?:\b|$)/iu;
+// The one rule for «there is more of this list»: a command that pages or unfolds it, alone or with a page word («Next», «Next page», «Weiter», «Mehr anzeigen», «Mostra altro»), and the page counters («page 1 of 3», «1-10 of 23»). Applied to the controls and, line by line, to the text.
+const PAGE_COMMAND_RE = /(?:^|\b)(?:next|more|older|forward|avanti|successiv\w*|prossim\w*|altro|altre|altri|weiter\w*|mehr|n[aä]chste\w*|vorherige\s+seite|suivant\w*|plus|siguiente|seguente|(?:load|view|see|show)\s+(?:more|all|older|next)|(?:mostra|vedi|carica)\s+(?:altro|altre|tutt\w*|di\s+pi[uù])|(?:alle|alles)\s+anzeigen|voir\s+tout|tout\s+afficher|(?:page|pagina|seite)\s+\d+\s+(?:of|de|di|von)\s+\d+|\d+\s*[-–]\s*\d+\s+(?:of|de|di|von)\s+\d+)(?:\b|$)/iu;
+// A text line this short is the label of a control, not a row of the list.
+const COMMAND_LINE_WORDS = 6;
 const ARROW_ONLY_RE = /^[\s›»>→▸▶❯⟩⟫»…⋯.]+$/u;
 // «1–10 of 23», «10 von 23», «sur 23», «23 applications», «total: 23»: the number the portal says exist.
 const COUNT_PHRASES = [
@@ -132,7 +131,10 @@ export function historyIsComplete({ text = '', controls = [] } = {}) {
   const body = String(text || '');
   const rows = historyRows(body);
   if (!rows.length) return false;
-  if (hasPageCommand(controls) || PAGINATED_RE.test(body)) return false;
+  if (hasPageCommand(controls)) return false;
+  // A command written into the text: a short line, or a page counter (which may sit in a longer one).
+  const lines = body.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+  if (lines.some((line) => (line.split(/\s+/).length <= COMMAND_LINE_WORDS || /\d+\s*(?:[-–]\s*\d+\s+)?(?:of|de|di|von)\s+\d+/iu.test(line)) && PAGE_COMMAND_RE.test(fold(line)))) return false;
   return declaredCount(body) <= rows.length;
 }
 

@@ -201,6 +201,8 @@ describe('the next run after an accepted code it never saw', () => {
           click: vi.fn(async () => { if (id === 'login') signedIn = true; if (id === 'register') register(); }),
           fill: vi.fn(async (value: string) => { values.set(id, value); }),
           inputValue: vi.fn(async () => values.get(id) || ''),
+          // passwordControlMatches compares the value written in the field with the expected one, as the page does.
+          evaluate: vi.fn(async (fn: (element: { value: string }, arg?: unknown) => unknown, arg?: unknown) => fn({ value: values.get(id) || '' }, arg)),
           count: vi.fn(async () => 0),
         };
         return locator;
