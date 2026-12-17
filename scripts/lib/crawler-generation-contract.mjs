@@ -285,12 +285,9 @@ export function isValidCrawlerSlicePath(value) {
   return typeof value === 'string' && SLICE_RE.test(value);
 }
 
-function sliceFromReceipt(file, crawlerId, receiptCommit, remoteSliceOids) {
-  const remoteBlobOid = Object.prototype.hasOwnProperty.call(remoteSliceOids, file.path)
-    && (remoteSliceOids[file.path] === null || OBJECT_RE.test(remoteSliceOids[file.path]))
-    ? remoteSliceOids[file.path]
-    : null;
-  const persisted = file.state === 'absent' ? remoteBlobOid === null : file.blobOid === remoteBlobOid;
+function sliceFromReceipt(file, crawlerId, receiptCommit, observedBlobOid) {
+  // undefined means the tree was not read; null means Git confirmed absence.
+  const persisted = observedBlobOid !== undefined && file.blobOid === observedBlobOid;
   return {
     path: file.path,
     crawlerId,
@@ -298,7 +295,7 @@ function sliceFromReceipt(file, crawlerId, receiptCommit, remoteSliceOids) {
     state: file.state,
     blobOid: file.blobOid,
     sha256: file.sha256,
-    remoteBlobOid,
+    remoteBlobOid: observedBlobOid ?? null,
     remoteSha256: persisted ? file.sha256 : null,
     persisted,
   };
@@ -407,6 +404,9 @@ export function createGroupTerminalManifest(input) {
   const remoteSliceOids = input.remoteSliceOids && typeof input.remoteSliceOids === 'object'
     ? input.remoteSliceOids
     : {};
+  const remoteCommit = typeof input.remoteCommit === 'string' && COMMIT_RE.test(input.remoteCommit)
+    ? input.remoteCommit
+    : null;
   const slices = [];
   const sliceOwners = new Set();
   for (const receipt of acceptedReceipts) {
@@ -416,17 +416,20 @@ export function createGroupTerminalManifest(input) {
         continue;
       }
       sliceOwners.add(file.path);
-      const slice = sliceFromReceipt(file, receipt.crawlerId, receipt.commit, remoteSliceOids);
-      if (!slice.persisted) reasons.push('slice_hash_mismatch');
+      const observedBlobOid = remoteCommit !== null && Object.hasOwn(remoteSliceOids, file.path)
+        ? remoteSliceOids[file.path]
+        : undefined;
+      const hasProof = observedBlobOid === null
+        || (typeof observedBlobOid === 'string' && OBJECT_RE.test(observedBlobOid));
+      const slice = sliceFromReceipt(file, receipt.crawlerId, receipt.commit, hasProof ? observedBlobOid : undefined);
+      if (hasProof && !slice.persisted) reasons.push('slice_hash_mismatch');
+      if (!hasProof && remoteCommit !== null) reasons.push('manifest_internal_error');
       slices.push(slice);
     }
   }
   slices.sort((left, right) => compareCodePoint(left.path, right.path));
 
   if (input.waitOutcome !== 'success') reasons.push('wait_failed');
-  const remoteCommit = typeof input.remoteCommit === 'string' && COMMIT_RE.test(input.remoteCommit)
-    ? input.remoteCommit
-    : null;
   if (remoteCommit === null) reasons.push('remote_fetch_failed');
   const normalizedReasons = normalizeReasons(reasons);
   const payload = {
@@ -523,6 +526,11 @@ export function validateGroupTerminalManifest(manifest) {
   }
   if (Array.isArray(manifest.slices)) {
     const paths = [];
+    // Schema v1 uses null both for verified absence and missing proof.
+    // Historical records remain readable. Only diagnostic manifests can
+    // carry an absent slice with no remote OID and persisted=false.
+    const remoteProofUnavailable = manifest.valid === false && Array.isArray(manifest.reasons)
+      && (manifest.reasons.includes('remote_fetch_failed') || manifest.reasons.includes('manifest_internal_error'));
     for (const slice of manifest.slices) {
       if (!exactKeys(slice, ['path', 'crawlerId', 'receiptCommit', 'state', 'blobOid', 'sha256', 'remoteBlobOid', 'remoteSha256', 'persisted'])) {
         errors.push('invalid_slice_schema');
@@ -538,7 +546,10 @@ export function validateGroupTerminalManifest(manifest) {
       if (slice.state === 'absent' && (slice.blobOid !== null || slice.sha256 !== null)) errors.push('invalid_absent_slice_hash');
       if (slice.remoteBlobOid !== null && !OBJECT_RE.test(slice.remoteBlobOid ?? '')) errors.push('invalid_remote_slice_blob_oid');
       if (slice.remoteSha256 !== null && !HASH_RE.test(slice.remoteSha256 ?? '')) errors.push('invalid_remote_slice_hash');
-      const persisted = slice.state === 'absent' ? slice.remoteBlobOid === null : slice.blobOid === slice.remoteBlobOid;
+      const unverifiedAbsence = remoteProofUnavailable && slice.state === 'absent'
+        && slice.remoteBlobOid === null && slice.persisted === false;
+      const persisted = !unverifiedAbsence
+        && (slice.state === 'absent' ? slice.remoteBlobOid === null : slice.blobOid === slice.remoteBlobOid);
       if (slice.persisted !== persisted) errors.push('inconsistent_persisted_flag');
       if (slice.remoteSha256 !== (persisted ? slice.sha256 : null)) errors.push('inconsistent_remote_slice_hash');
     }
