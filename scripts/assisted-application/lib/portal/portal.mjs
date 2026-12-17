@@ -3564,7 +3564,30 @@ function umantisApplicationFormMounted(snapshot) {
       || UMANTIS_APPLICANT_IDENTITY_RE.familyName.test(umantisIdentityCaption(field)));
     return hasEmail && hasGivenName && hasFamilyName && hasApplicationForm({ fields: group });
   });
-  return hasApplicantForm;
+  return hasApplicantForm || umantisApplicationStepMounted(snapshot);
+}
+
+/**
+ * The first Application/New step can ask only for the CV, and Umantis may render
+ * a control outside any <form>. Once the address is bound to the selected
+ * vacancy, a visible non-chrome application field (an upload, or a set of
+ * fields hasApplicationForm() accepts) is a mounted step. A sign-in surface is
+ * not: a password in a group without an upload keeps the wait, whatever else
+ * the page shows.
+ */
+function umantisApplicationStepMounted(snapshot) {
+  const fields = (Array.isArray(snapshot?.fields) ? snapshot.fields : []).filter((field) => field
+    && !field.chrome && !field.disabled
+    && !['hidden', 'submit', 'button', 'reset', 'image'].includes(String(field.inputType || '').toLowerCase()));
+  const groupKey = (field) => `${Number(field.frame) || 0}:${Number.isSafeInteger(field.form) && field.form >= 0 ? field.form : 'none'}`;
+  const groups = new Map();
+  for (const field of fields) {
+    const key = groupKey(field);
+    groups.set(key, [...(groups.get(key) || []), field]);
+  }
+  const signInSurface = [...groups.values()].some((group) => group.some((field) => field.inputType === 'password')
+    && !group.some((field) => field.kind === 'file' || field.inputType === 'file'));
+  return !signInSurface && hasApplicationForm({ ...snapshot, fields });
 }
 
 function looksLikeUmantisApplicationNewPath(value) {
