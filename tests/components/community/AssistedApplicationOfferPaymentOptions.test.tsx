@@ -1,0 +1,181 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import type { ComponentProps } from 'react';
+
+const mocks = vi.hoisted(() => ({
+  trackAssistedApplicationEvent: vi.fn(),
+}));
+
+vi.mock('@/services/i18n', () => ({
+  getLocale: () => 'it',
+  useLocale: () => ['it'],
+  // Keys, with the values: the wording belongs to the locale files.
+  useTranslation: () => ({
+    t: (key: string, values?: Record<string, string>) => (
+      values ? `${key}|${Object.values(values).join('|')}` : key
+    ),
+  }),
+}));
+
+vi.mock('@/services/assistedApplicationExperiment', () => ({
+  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
+  getAssistedApplicationCountdownDisclosure: vi.fn().mockResolvedValue(''),
+  trackAssistedApplicationEvent: mocks.trackAssistedApplicationEvent,
+}));
+
+import AssistedApplicationOffer from '@/components/community/AssistedApplicationOffer';
+
+const noop = () => undefined;
+
+function renderOffer(overrides: Partial<ComponentProps<typeof AssistedApplicationOffer>> = {}) {
+  const onSelect = vi.fn();
+  const onPrepare = vi.fn();
+  const props: ComponentProps<typeof AssistedApplicationOffer> = {
+    jobId: 'job-42',
+    companyId: 'company-acme',
+    companyName: 'Acme',
+    jobTitle: 'Responsabile operativo',
+    variant: 'assisted_application',
+    layoutVariant: 'variant_7',
+    unifiedCheckout: true,
+    paymentWidget: <div data-testid="widget-slot">modulo carta</div>,
+    paymentOptions: { enabled: true, selected: 'now', onSelect, onPrepare },
+    jobDetails: {
+      location: 'Mendrisio',
+      salary: 'CHF 68’000–76’000',
+      contract: 'Tempo indeterminato',
+      description: 'Gestione di ordini e fatture per una ditta di 40 persone.',
+    },
+    onChooseExternal: vi.fn(),
+    onChoosePaid: vi.fn(),
+    onClose: vi.fn(),
+    ...overrides,
+  };
+  render(<AssistedApplicationOffer {...props} />);
+  return { props, onSelect, onPrepare };
+}
+
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
+
+describe('AssistedApplicationOffer, two ways to pay', () => {
+  it('shows today\'s offer when the choice is off', () => {
+    renderOffer({ paymentOptions: undefined });
+
+    expect(screen.queryByTestId('assisted-application-payment-options')).toBeNull();
+    expect(screen.queryByTestId('assisted-application-two-options')).toBeNull();
+    expect(screen.getByTestId('assisted-application-price-presentation')).toHaveTextContent('2,99');
+    expect(mocks.trackAssistedApplicationEvent).not.toHaveBeenCalledWith(
+      'assisted_application_payment_options_shown',
+      expect.anything(),
+    );
+  });
+
+  it('also keeps today\'s offer with the flag object present but off, or without the unified checkout', () => {
+    const { onSelect } = renderOffer({ paymentOptions: { enabled: false, selected: 'now', onSelect: vi.fn() } });
+    expect(screen.queryByTestId('assisted-application-payment-options')).toBeNull();
+    expect(onSelect).not.toHaveBeenCalled();
+    cleanup();
+
+    renderOffer({ unifiedCheckout: false });
+    expect(screen.queryByTestId('assisted-application-payment-options')).toBeNull();
+  });
+
+  it('offers "Subito" preselected and "Solo a candidatura inviata" as a radio group', () => {
+    renderOffer();
+
+    const group = screen.getByRole('group', { name: 'jobBoard.assisted.payWhen' });
+    const now = within(group).getByRole('radio', { name: /jobBoard\.assisted\.payNow\.title/ });
+    const later = within(group).getByRole('radio', { name: /jobBoard\.assisted\.payLater\.title/ });
+    expect(now).toBeChecked();
+    expect(later).not.toBeChecked();
+    expect(group).toHaveTextContent('2,99');
+    expect(group).toHaveTextContent('5,99');
+    expect(screen.getByTestId('assisted-application-today')).toHaveTextContent('jobBoard.assisted.bar.today');
+    expect(screen.getByTestId('assisted-application-today')).toHaveTextContent('2,99');
+    expect(screen.getByTestId('widget-slot')).toBeInTheDocument();
+    expect(mocks.trackAssistedApplicationEvent).toHaveBeenCalledWith(
+      'assisted_application_payment_options_shown',
+      expect.objectContaining({ payment_option: 'now', jobId: 'job-42' }),
+    );
+  });
+
+  it('chooses with the keyboard, once, and tells the analytics which option was picked', async () => {
+    const user = userEvent.setup();
+    const { onSelect } = renderOffer();
+
+    await user.tab();
+    const now = screen.getByRole('radio', { name: /payNow/ });
+    now.focus();
+    await user.keyboard('{ArrowDown}');
+
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(onSelect).toHaveBeenCalledWith('on_submission');
+    expect(mocks.trackAssistedApplicationEvent).toHaveBeenCalledWith(
+      'assisted_application_payment_option_selected',
+      expect.objectContaining({ payment_option: 'on_submission', price_eur_cents: 599 }),
+    );
+  });
+
+  it('does not select the option that is already selected', () => {
+    const { onSelect } = renderOffer();
+
+    fireEvent.click(screen.getByRole('radio', { name: /payNow/ }));
+
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it('prepares the card registration when the pointer or the focus reaches the second option', () => {
+    const { onPrepare } = renderOffer();
+    const later = screen.getByTestId('assisted-application-option-on_submission');
+
+    fireEvent.pointerEnter(later);
+    fireEvent.focus(screen.getByRole('radio', { name: /payLater/ }));
+
+    expect(onPrepare).toHaveBeenCalledTimes(2);
+  });
+
+  it('says today\'s payment in the bar for each option', () => {
+    renderOffer({ paymentOptions: { enabled: true, selected: 'on_submission', onSelect: noop } });
+
+    const bar = screen.getByTestId('assisted-application-today');
+    expect(bar).toHaveTextContent('0');
+    expect(bar).toHaveTextContent('jobBoard.assisted.bar.later|5,99');
+    expect(bar).not.toHaveTextContent('2,99');
+    expect(screen.getByTestId('assisted-application-offer-external')).toBeInTheDocument();
+  });
+
+  it('disables the second option and explains why when two orders already wait to be sent', () => {
+    const { onSelect } = renderOffer({ paymentOptions: { enabled: true, selected: 'now', onSelect: vi.fn(), laterBlocked: 'limit' } });
+
+    const later = screen.getByRole('radio', { name: /payLater/ });
+    expect(later).toBeDisabled();
+    expect(screen.getByTestId('assisted-application-option-limit')).toHaveTextContent('jobBoard.assisted.payLater.limit');
+    fireEvent.click(later);
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['control', null, null],
+    ['discount_reference', '5,99', 'jobBoard.assisted.discount.reference'],
+    ['discount_percent', '5,99', 'jobBoard.assisted.discount.percent'],
+    ['discount_savings', '5,99', 'jobBoard.assisted.discount.savings'],
+  ] as const)('the %s price arm changes only the "Subito" card', (priceVariant, strike, pill) => {
+    renderOffer({ priceVariant, priceExperimentActive: true });
+
+    const now = screen.getByTestId('assisted-application-option-now');
+    const later = screen.getByTestId('assisted-application-option-on_submission');
+    expect(now).toHaveTextContent('2,99');
+    if (strike) expect(now.querySelector('del')).toHaveTextContent(strike);
+    else expect(now.querySelector('del')).toBeNull();
+    if (pill) expect(now).toHaveTextContent(pill);
+    // The second option is the same in every arm.
+    expect(later.querySelector('del')).toBeNull();
+    expect(later).toHaveTextContent('5,99');
+    expect(later).not.toHaveTextContent('jobBoard.assisted.discount');
+  });
+});

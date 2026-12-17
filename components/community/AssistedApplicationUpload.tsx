@@ -31,6 +31,7 @@ import {
   type AssistedApplicationPriceVariant,
   type AssistedApplicationVariant,
 } from '@/services/assistedApplicationExperiment';
+import { ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS } from '@/services/assistedApplicationPaymentOptions';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const POLL_INTERVAL_MS = 2000;
@@ -49,6 +50,8 @@ interface AssistedApplicationOrder {
   priceVariant?: AssistedApplicationPriceVariant;
   paymentStatus?: 'pending' | 'paid' | 'authorized' | 'charge_failed' | 'failed' | 'refunded' | string;
   paymentOption?: 'now' | 'on_submission' | string;
+  /** «Paga dopo»: the card registration; `pending` until the server has seen SumUp confirm it. */
+  cardSetup?: { status?: string } | null;
   submissionStatus?: string;
   automationState?: string;
   retentionPurgingAt?: unknown;
@@ -190,6 +193,12 @@ export default function AssistedApplicationUpload({
   const [locale] = useLocale();
   const [status, setStatus] = useState<PageStatus>('loading');
   const [order, setOrder] = useState<AssistedApplicationOrder | null>(null);
+  // «Paga dopo»: the 5.99 € charge after sending was refused; the fee is paid here with a normal checkout.
+  const chargeFailed = order?.paymentOption === 'on_submission' && order.paymentStatus === 'charge_failed';
+  const onSubmissionPrice = new Intl.NumberFormat(({ it: 'it-IT', en: 'en-IE', de: 'de-DE', fr: 'fr-FR' } as Record<string, string>)[locale] || locale, {
+    style: 'currency',
+    currency: 'EUR',
+  }).format(ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS / 100);
   const [error, setError] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -487,6 +496,11 @@ export default function AssistedApplicationUpload({
     const isSumUp = order?.paymentProvider === 'sumup'
       || (!order?.paymentProvider && Boolean(order?.sumupCheckoutId));
     if (status !== 'pending' || !isSumUp || autoResumedOrder.current === orderId) return;
+    // Back from registering a card (the redirect carries the order id): the 2.99 € form must not open while
+    // the server is still confirming the registration; the poll shows the new state as soon as it lands.
+    const justRegistered = order?.cardSetup?.status === 'pending'
+      && new URLSearchParams(window.location.search).get('assisted_application_order_id') === orderId;
+    if (justRegistered) return;
     // One attempt per order: polling and closing the widget must not reopen it.
     // A failed attempt leaves the manual retry button available.
     autoResumedOrder.current = orderId;
@@ -844,6 +858,22 @@ export default function AssistedApplicationUpload({
           </div>
         )}
 
+        {chargeFailed && (status === 'paid' || status === 'tracking') && (
+          <div className="space-y-3 rounded-xl border border-warning-border bg-warning-subtle/60 p-4" role="status" data-testid="assisted-application-charge-failed">
+            <p className="text-sm leading-relaxed text-body">{t('jobBoard.assisted.chargeFailed.body', { amount: onSubmissionPrice })}</p>
+            <button
+              type="button"
+              onClick={() => { void handleResumePayment(); }}
+              disabled={paymentResumeBusy}
+              aria-busy={paymentResumeBusy}
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-wait disabled:opacity-60"
+            >
+              {paymentResumeBusy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <CreditCard className="h-4 w-4" aria-hidden="true" />}
+              {t('jobBoard.assisted.chargeFailed.cta', { amount: onSubmissionPrice })}
+            </button>
+          </div>
+        )}
+
         {status === 'tracking' && order && (
           <div className="space-y-4">
             <p className="text-sm leading-relaxed text-body" role="status">
@@ -881,7 +911,11 @@ export default function AssistedApplicationUpload({
           <>
             <div className="flex items-start gap-3 rounded-xl border border-success-border bg-success-subtle p-4">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />
-              <p className="text-sm leading-relaxed text-body">{t('jobBoard.assisted.paidConfirmed')}</p>
+              <p className="text-sm leading-relaxed text-body">
+                {order.paymentStatus === 'authorized' && order.paymentOption === 'on_submission'
+                  ? t('jobBoard.assisted.paidConfirmedAuthorized', { amount: onSubmissionPrice })
+                  : t('jobBoard.assisted.paidConfirmed')}
+              </p>
             </div>
 
             {status === 'submitted' ? (
@@ -1058,7 +1092,7 @@ export default function AssistedApplicationUpload({
         <SumUpPaymentWidget
           checkoutId={sumUpPayment.checkoutId}
           locale={locale}
-          amountCents={ASSISTED_APPLICATION_PRICE_EUR_CENTS}
+          amountCents={chargeFailed ? ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS : ASSISTED_APPLICATION_PRICE_EUR_CENTS}
           title={t('jobBoard.assisted.paymentTitle')}
           onResponse={handleSumUpResponse}
           onError={() => {
