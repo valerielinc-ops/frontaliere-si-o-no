@@ -75,6 +75,7 @@ import { POSTING_BINDING_STATUS, resolvePostingBinding } from './posting-binding
 import { installPortalReplayFence } from './replay-fence.mjs';
 import { isBlankPageUrl } from './navigation-url.mjs';
 import { SUCCESS_FACTORS_HOST_RE } from './ats-recognize.mjs';
+import { supportingDocumentRole } from './document-role.mjs';
 
 function workdayPostingRouteMismatch(pageUrl, applyUrl, workdayApplicationEntryProven = false) {
   if (!isWorkdayTenantUrl(applyUrl)) return false;
@@ -6700,11 +6701,12 @@ export function isPostingDocumentUrl(value) {
   }
 }
 
-function sameDocumentAddress(first, second) {
+function sameDocumentAddress(first, second, baseUrl = '') {
   try {
-    const one = new URL(String(first || ''));
-    const other = new URL(String(second || ''));
-    return one.origin === other.origin && one.pathname === other.pathname && one.search === other.search;
+    const one = new URL(String(first || ''), baseUrl || undefined);
+    const other = new URL(String(second || ''), baseUrl || undefined);
+    return !one.username && !one.password && !other.username && !other.password
+      && one.origin === other.origin && one.pathname === other.pathname && one.search === other.search;
   } catch {
     return false;
   }
@@ -6729,9 +6731,9 @@ function postingDocumentRouteContext({ applyUrl = '', postingUrl = '' } = {}) {
 }
 
 // Any link to a PDF, over any scheme: a second document on the host page may be another notice.
-function linksPdfDocument(href) {
+function linksPdfDocument(href, baseUrl = '') {
   try {
-    return /\.pdf$/i.test(new URL(String(href || '')).pathname);
+    return /\.pdf$/i.test(new URL(String(href || ''), baseUrl || undefined).pathname);
   } catch {
     return false;
   }
@@ -6763,18 +6765,21 @@ export function postingDocumentIdentity(documentText, job = {}) {
 /**
  * The page that hosts the posting document: the employer's own page the
  * order's data names for applications (the runner opened it and stayed on it),
- * on the document's site, linking that exact document, and linking no other
- * PDF at all. A page that lists several notices is a list of postings: its
- * application control could be anyone's. A second PDF is never told apart by
- * its name or its link text: an opaque «Apri» or «other.pdf» can be another
- * notice (review of #18092), so any other PDF leaves the page unbound.
+ * on the document's site, linking that exact document, and distinguishing
+ * every other PDF as a known supporting form. A page that links another
+ * notice or an unknown document remains unbound: an opaque «Apri» or
+ * «other.pdf» can still be a second posting (review of #18092).
  */
 export function postingDocumentHostBound(snapshot = {}, { pageUrl = '', postingUrl = '', applyUrl = '' } = {}) {
   const route = postingDocumentRouteContext({ applyUrl, postingUrl });
   if (!route || !samePostingAddress(pageUrl, route.hostUrl)) return false;
   const documents = (Array.isArray(snapshot?.links) ? snapshot.links : [])
-    .filter((link) => linksPdfDocument(link?.href));
-  return documents.length > 0 && documents.every((link) => sameDocumentAddress(link.href, route.documentUrl));
+    .filter((link) => linksPdfDocument(link?.href, pageUrl));
+  const postingDocuments = documents.filter((link) => sameDocumentAddress(link.href, route.documentUrl, pageUrl));
+  if (!postingDocuments.length) return false;
+  return documents
+    .filter((link) => !sameDocumentAddress(link.href, route.documentUrl, pageUrl))
+    .every((link) => supportingDocumentRole(link, { pageUrl }) !== null);
 }
 
 /** The posting document's text, read as the crawler reads it (pdf-job-content.mjs); null when it has none. */
