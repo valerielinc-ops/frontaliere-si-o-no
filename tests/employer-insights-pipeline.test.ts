@@ -160,6 +160,32 @@ describe('employer insights event coverage', () => {
     expect(result).toMatchObject({ ok: true, coverage: { returned: 100, sourceObserved: 100 } });
   });
 
+  it('keeps the document-coverage floor at the exact 622/623 boundary for 692 companies', () => {
+    const documents = (count: number) => Array.from({ length: count }, (_, index) => ({
+      companyKey: `company-${index}`,
+      source: 'posthog',
+      window: { ...WINDOW, inclusive: '[from,to)' },
+      coverage: { source: 'posthog', observed: 1 },
+      limits: {
+        events: { returned: 100, truncated: false },
+        adsSerialized: { limit: null, truncated: false },
+      },
+      provenance: { source: 'posthog', truncated: false, snapshotId: 'snapshot-id' },
+    }));
+    const rejected = validateEmployerInsightsPayload(gatePayload({ documents: documents(622) }), {
+      currentDocumentCount: 692,
+      expectedSource: 'posthog',
+    });
+    const accepted = validateEmployerInsightsPayload(gatePayload({ documents: documents(623) }), {
+      currentDocumentCount: 692,
+      expectedSource: 'posthog',
+    });
+
+    expect(rejected.ok).toBe(false);
+    expect(rejected.errors).toContain('document coverage is below 90%: 622/692');
+    expect(accepted).toMatchObject({ ok: true, coverage: { documents: 623, currentDocuments: 692 } });
+  });
+
   it('treats document windows with reordered keys as equivalent', () => {
     const payload = gatePayload();
     const document = payload.documents[0];
@@ -258,14 +284,62 @@ describe('employer insights event coverage', () => {
   });
 
   it('serializes a zero-observed company instead of dropping the source state', () => {
-    const [doc] = build([], [job()]);
+    const docs = build([], [
+      job(),
+      job({ id: 'job-beta', companyKey: 'beta', company: 'Beta SA', slug: 'beta-role' }),
+    ]);
 
-    expect(doc).toMatchObject({
+    expect(docs).toHaveLength(2);
+    expect(docs.every((doc) => doc.coverage.companyStatus === 'zero_observed')).toBe(true);
+    expect(docs[0]).toMatchObject({
       companyKey: 'acme',
-      coverage: { status: 'zero_observed', observed: 0, residualTotal: 0 },
+      coverage: { status: 'zero_observed', companyStatus: 'zero_observed', observed: 0, residualTotal: 0 },
       totals: { views: 0, applyClicks: 0, adsCount: 0 },
     });
-    expect(doc.ads).toEqual([]);
+    expect(docs[0].ads).toEqual([]);
+  });
+
+  it('materializes catalog companies with unknown/partial state while preserving unattributed residuals', () => {
+    const jobs = [
+      job({ id: 'job-alpha', companyKey: 'alpha', company: 'Alpha SA', slug: 'alpha-role' }),
+      job({ id: 'job-beta', companyKey: 'beta', company: 'Beta SA', slug: 'beta-role' }),
+    ];
+    const docs = build([
+      event({
+        event: '$pageview',
+        jobSlug: 'alpha-role',
+        employerKey: 'alpha',
+        path: '/find-jobs-ticino/alpha-role/',
+        observed: 4,
+        views: 4,
+        persons: 3,
+        sessions: 2,
+      }),
+      event({ jobSlug: 'unmapped-role', employerKey: '', itemId: '', jobId: '', providerId: '', path: '', observed: 7 }),
+    ], jobs);
+    const alpha = docs.find((doc) => doc.companyKey === 'alpha');
+    const beta = docs.find((doc) => doc.companyKey === 'beta');
+
+    expect(docs.map((doc) => doc.companyKey).sort()).toEqual(['alpha', 'beta']);
+    expect(alpha?.coverage).toMatchObject({
+      observed: 11,
+      attributed: 4,
+      residualTotal: 7,
+      residuals: { unknown_job_alias: 7 },
+      invariant: true,
+      companyStatus: 'coverage_partial',
+    });
+    expect(alpha?.totals.views).toBe(4);
+    expect(beta?.coverage).toMatchObject({
+      observed: 11,
+      attributed: 4,
+      residualTotal: 7,
+      residuals: { unknown_job_alias: 7 },
+      invariant: true,
+      companyStatus: 'unknown',
+    });
+    expect(beta?.totals).toMatchObject({ views: 0, profileViews: 0, applyClicks: 0, adsCount: 0 });
+    expect(beta?.ads).toEqual([]);
   });
 
   it('keeps a keyed event with value zero as an observed event identity', () => {
@@ -504,8 +578,18 @@ describe('employer insights event coverage', () => {
     ];
     const [acme, omega] = build([event({ jobSlug: 'shared-role' })], jobs);
 
-    expect(acme).toBeUndefined();
-    expect(omega).toBeUndefined();
+    expect(acme).toMatchObject({
+      companyKey: 'acme',
+      coverage: { companyStatus: 'unknown', residuals: { ambiguous_job_alias: 1 } },
+      totals: { views: 0, applyClicks: 0, adsCount: 0 },
+      ads: [],
+    });
+    expect(omega).toMatchObject({
+      companyKey: 'omega',
+      coverage: { companyStatus: 'unknown', residuals: { ambiguous_job_alias: 1 } },
+      totals: { views: 0, applyClicks: 0, adsCount: 0 },
+      ads: [],
+    });
     const catalog = buildIdentityCatalog(jobs);
     expect(catalog.collisions.jobAliases).toBeGreaterThan(0);
   });
@@ -700,8 +784,16 @@ describe('employer insights technical deduplication', () => {
   it('fails closed instead of handing a truncated event snapshot to consumers', () => {
     expect(() => assertCompleteEventCoverage({ rowsReturned: 9, totalRows: 10, truncated: true }))
       .toThrow('event query truncated');
+    expect(() => assertCompleteEventCoverage({ rowsReturned: 9, totalRows: 10, truncated: false }))
+      .toThrow('event query incomplete');
     expect(() => assertCompleteEventCoverage({ rowsReturned: 10, totalRows: 10, truncated: false }))
       .not.toThrow();
+    expect(() => buildInsightsDocuments({
+      eventRows: [event()],
+      catalog: buildIdentityCatalog([job()]),
+      window: WINDOW,
+      queryCoverage: { rowsReturned: 9, totalRows: 10, truncated: false },
+    })).toThrow('event query incomplete');
   });
 
   it('keeps views and clicks separate from the emission id in grouped rows', () => {
