@@ -4266,12 +4266,12 @@
     },
     {
       "id": "etat-de-fribourg-d456fa64b752",
-      "slug": "collaborateur-trice-scientifique-etat-de-fribourg-ch",
+      "slug": "collaboratore-scientifico-etat-de-fribourg-givisiez-99fa55",
       "slugByLocale": {
         "fr": "collaborateur-trice-scientifique-etat-de-fribourg-ch",
-        "it": "collaborateur-trice-scientifique-etat-de-fribourg-ch",
-        "en": "collaborateur-trice-scientifique-etat-de-fribourg-ch",
-        "de": "collaborateur-trice-scientifique-etat-de-fribourg-ch"
+        "it": "collaboratore-scientifico-etat-de-fribourg-givisiez-99fa55",
+        "en": "scientific-collaborator-etat-de-fribourg-givisiez-99fa55",
+        "de": "wissenschaftlicher-mitarbeiter-etat-de-fribourg-givisiez-99fa55"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -4341,6 +4341,15 @@
       "previousSlugsByLocale": {
         "fr": [
           "collaborateur-trice-scientifique-etat-de-fribourg-ch-i0cfev"
+        ],
+        "it": [
+          "collaborateur-trice-scientifique-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "collaborateur-trice-scientifique-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "collaborateur-trice-scientifique-etat-de-fribourg-ch"
         ]
       },
       "previousSlugs": [
@@ -4520,11 +4529,11 @@
     },
     {
       "id": "etat-de-fribourg-6bb986204e60",
-      "slug": "collaborateur-trice-scientifique-unite-de-gestion-des-menaces-ugm-etat-de-fribourg-ch",
+      "slug": "unita-di-gestione-della-minaccia-del-collaboratore-scientifico-mmu-etat-de-fribourg-granges-paccot",
       "slugByLocale": {
         "fr": "collaborateur-trice-scientifique-unite-de-gestion-des-menaces-ugm-etat-de-fribourg-ch",
-        "it": "collaborateur-trice-scientifique-unite-de-gestion-des-menaces-ugm-etat-de-fribourg-ch",
-        "en": "collaborateur-trice-scientifique-unite-de-gestion-des-menaces-ugm-etat-de-fribourg-ch",
+        "it": "unita-di-gestione-della-minaccia-del-collaboratore-scientifico-mmu-etat-de-fribourg-granges-paccot",
+        "en": "scientific-collaborator-threat-management-unit-mmu-etat-de-fribourg-granges-paccot",
         "de": "collaborateur-trice-scientifique-unite-de-gestion-des-menaces-ugm-etat-de-fribourg-ch"
       },
       "company": "Etat de Fribourg",
@@ -4591,7 +4600,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T23:11:58.285Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:58.285Z"
+      "firstSeenAt": "2026-12-16T23:11:58.285Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-trice-scientifique-unite-de-gestion-des-menaces-ugm-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "collaborateur-trice-scientifique-unite-de-gestion-des-menaces-ugm-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-4199233b0ca4",
@@ -7275,11 +7292,11 @@
     },
     {
       "id": "etat-de-fribourg-0eacadce4a1d",
-      "slug": "professor-open-rank-chair-of-women-s-health-and-exposome-etat-de-fribourg-ch",
+      "slug": "professore-open-rank-presidente-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "de": "professor-open-rank-chair-of-women-s-health-and-exposome-etat-de-fribourg-ch",
         "fr": "professeure-de-rang-ouvert-presidente-de-women-s-health-and-exposome-etat-de-fribourg-fribourg",
-        "it": "professor-open-rank-chair-of-women-s-health-and-exposome-etat-de-fribourg-ch",
+        "it": "professore-open-rank-presidente-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg",
         "en": "professor-open-rank-chair-of-women-s-health-and-exposome-etat-de-fribourg-ch"
       },
       "company": "Etat de Fribourg",
@@ -7347,7 +7364,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T23:11:39.663Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-08T22:30:32.416Z"
+      "firstSeenAt": "2026-10-08T22:30:32.416Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "professor-open-rank-chair-of-women-s-health-and-exposome-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-e1a56c8db25e",
@@ -7527,12 +7549,12 @@
     },
     {
       "id": "etat-de-fribourg-d391a5d528a2",
-      "slug": "jurist-in-beim-grundbuchamt-des-saanebezirk-etat-de-fribourg-ch",
+      "slug": "giurista-presso-l-ufficio-del-registro-fondiario-del-distretto-della-sarina-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "de": "jurist-in-beim-grundbuchamt-des-saanebezirk-etat-de-fribourg-ch",
-        "it": "jurist-in-beim-grundbuchamt-des-saanebezirk-etat-de-fribourg-ch",
-        "en": "jurist-in-beim-grundbuchamt-des-saanebezirk-etat-de-fribourg-ch",
-        "fr": "jurist-in-beim-grundbuchamt-des-saanebezirk-etat-de-fribourg-ch"
+        "it": "giurista-presso-l-ufficio-del-registro-fondiario-del-distretto-della-sarina-etat-de-fribourg-fribourg",
+        "en": "lawyer-at-the-land-registry-office-of-the-saane-district-etat-de-fribourg-fribourg",
+        "fr": "juriste-au-registre-foncier-du-district-de-la-sarine-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -7598,16 +7620,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:11:37.823Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:37.823Z"
+      "firstSeenAt": "2026-12-16T23:11:37.823Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "jurist-in-beim-grundbuchamt-des-saanebezirk-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "jurist-in-beim-grundbuchamt-des-saanebezirk-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "jurist-in-beim-grundbuchamt-des-saanebezirk-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-21252d7aaefb",
-      "slug": "juriste-aupres-du-registre-foncier-de-la-sarine-etat-de-fribourg-ch",
+      "slug": "legal-officer-presso-il-registro-di-terra-di-la-sarine-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "juriste-aupres-du-registre-foncier-de-la-sarine-etat-de-fribourg-ch",
-        "it": "juriste-aupres-du-registre-foncier-de-la-sarine-etat-de-fribourg-ch",
-        "en": "juriste-aupres-du-registre-foncier-de-la-sarine-etat-de-fribourg-ch",
-        "de": "juriste-aupres-du-registre-foncier-de-la-sarine-etat-de-fribourg-ch"
+        "it": "legal-officer-presso-il-registro-di-terra-di-la-sarine-etat-de-fribourg-fribourg",
+        "en": "legal-officer-at-the-land-registry-of-la-sarine-etat-de-fribourg-fribourg",
+        "de": "legal-officer-beim-grundbuchamt-von-la-sarine-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -7673,7 +7706,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:11:37.244Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:37.244Z"
+      "firstSeenAt": "2026-12-16T23:11:37.244Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "juriste-aupres-du-registre-foncier-de-la-sarine-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "juriste-aupres-du-registre-foncier-de-la-sarine-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "juriste-aupres-du-registre-foncier-de-la-sarine-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-de6db3eb217f",
@@ -7681,8 +7725,8 @@
       "slugByLocale": {
         "de": "sektorchef-in-facility-management-leitung-facility-management-und-immobilienbetrieb-etat",
         "it": "sektorchef-in-facility-management-leitung-facility-management-e-immobilienbetrieb-etat-de-fribourg",
-        "en": "sektorchef-in-facility-management-leitung-facility-management-und-immobilienbetrieb-etat",
-        "fr": "sektorchef-in-facility-management-leitung-facility-management-und-immobilienbetrieb-etat"
+        "en": "head-of-facility-management-head-of-facility-management-and-property-operations-etat-de-fribourg-fribourg",
+        "fr": "responsable-de-secteur-facility-management-direction-facility-management-et-exploitation-immobiliere-etat-de-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -7733,6 +7777,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sektorchef-in-facility-management-leitung-facility-management-und-immobilienbetrieb-etat"
+        ],
+        "en": [
+          "sektorchef-in-facility-management-leitung-facility-management-und-immobilienbetrieb-etat"
+        ],
+        "fr": [
+          "sektorchef-in-facility-management-leitung-facility-management-und-immobilienbetrieb-etat"
         ]
       },
       "previousSlugs": [
@@ -7760,12 +7810,12 @@
     },
     {
       "id": "etat-de-fribourg-2c5f035c4684",
-      "slug": "chef-fe-de-secteur-facility-management-pilotage-du-domaine-fm-et-de-l-exploitation",
+      "slug": "area-manager-facility-management-fm-domain-pilotage-e-operazioni-immobiliari-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "chef-fe-de-secteur-facility-management-pilotage-du-domaine-fm-et-de-l-exploitation",
-        "it": "chef-fe-de-secteur-facility-management-pilotage-du-domaine-fm-et-de-l-exploitation",
-        "en": "chef-fe-de-secteur-facility-management-pilotage-du-domaine-fm-et-de-l-exploitation",
-        "de": "chef-fe-de-secteur-facility-management-pilotage-du-domaine-fm-et-de-l-exploitation"
+        "it": "area-manager-facility-management-fm-domain-pilotage-e-operazioni-immobiliari-etat-de-fribourg-fribourg",
+        "en": "area-manager-facility-management-fm-domain-pilotage-and-real-estate-operations-etat-de-fribourg-fribourg",
+        "de": "area-manager-facility-management-fm-domain-pilotage-und-real-estate-operations-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -7831,16 +7881,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:11:35.977Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:35.977Z"
+      "firstSeenAt": "2026-12-16T23:11:35.977Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-secteur-facility-management-pilotage-du-domaine-fm-et-de-l-exploitation"
+        ],
+        "en": [
+          "chef-fe-de-secteur-facility-management-pilotage-du-domaine-fm-et-de-l-exploitation"
+        ],
+        "de": [
+          "chef-fe-de-secteur-facility-management-pilotage-du-domaine-fm-et-de-l-exploitation"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-2b18a0e908ec",
-      "slug": "stagiaire-post-bachelor-master-en-sciences-sociales-politiques-ou-sciences-de-la-terre",
+      "slug": "post-bachelor-master-in-scienze-sociali-politiche-o-terrestri-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "stagiaire-post-bachelor-master-en-sciences-sociales-politiques-ou-sciences-de-la-terre",
-        "it": "stagiaire-post-bachelor-master-en-sciences-sociales-politiques-ou-sciences-de-la-terre",
-        "en": "stagiaire-post-bachelor-master-en-sciences-sociales-politiques-ou-sciences-de-la-terre",
-        "de": "stagiaire-post-bachelor-master-en-sciences-sociales-politiques-ou-sciences-de-la-terre"
+        "it": "post-bachelor-master-in-scienze-sociali-politiche-o-terrestri-etat-de-fribourg-fribourg",
+        "en": "post-bachelor-master-in-social-political-or-earth-sciences-etat-de-fribourg-fribourg",
+        "de": "post-bachelor-master-in-sozial-politik-oder-geowissenschaften-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -7906,7 +7967,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:11:35.389Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:35.389Z"
+      "firstSeenAt": "2026-12-16T23:11:35.389Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-post-bachelor-master-en-sciences-sociales-politiques-ou-sciences-de-la-terre"
+        ],
+        "en": [
+          "stagiaire-post-bachelor-master-en-sciences-sociales-politiques-ou-sciences-de-la-terre"
+        ],
+        "de": [
+          "stagiaire-post-bachelor-master-en-sciences-sociales-politiques-ou-sciences-de-la-terre"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-d9ebb4d4929a",
@@ -7993,12 +8065,12 @@
     },
     {
       "id": "etat-de-fribourg-2bad2eee704e",
-      "slug": "assesseur-e-s-social-psychologie-comptabilite-aupres-de-la-justice-de-paix-de-la-veveyse",
+      "slug": "assistente-sociale-psicologia-contabilita-con-la-giustizia-della-pace-del-veveyse-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "assesseur-e-s-social-psychologie-comptabilite-aupres-de-la-justice-de-paix-de-la-veveyse",
-        "it": "assesseur-e-s-social-psychologie-comptabilite-aupres-de-la-justice-de-paix-de-la-veveyse",
-        "en": "assesseur-e-s-social-psychologie-comptabilite-aupres-de-la-justice-de-paix-de-la-veveyse",
-        "de": "assesseur-e-s-social-psychologie-comptabilite-aupres-de-la-justice-de-paix-de-la-veveyse"
+        "it": "assistente-sociale-psicologia-contabilita-con-la-giustizia-della-pace-del-veveyse-etat-de-fribourg-fribourg",
+        "en": "assister-social-psychology-accounting-with-the-justice-of-peace-of-the-veveyse-etat-de-fribourg-fribourg",
+        "de": "assistent-sozial-psychologie-buchhaltung-mit-der-friedensjustiz-der-veveyser-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8061,16 +8133,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:11:34.202Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:34.202Z"
+      "firstSeenAt": "2026-12-16T23:11:34.202Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assesseur-e-s-social-psychologie-comptabilite-aupres-de-la-justice-de-paix-de-la-veveyse"
+        ],
+        "en": [
+          "assesseur-e-s-social-psychologie-comptabilite-aupres-de-la-justice-de-paix-de-la-veveyse"
+        ],
+        "de": [
+          "assesseur-e-s-social-psychologie-comptabilite-aupres-de-la-justice-de-paix-de-la-veveyse"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-e69ecf780b69",
-      "slug": "collaborateur-trice-technique-cvs-etat-de-fribourg-ch",
+      "slug": "cvs-collaboratore-tecnico-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "collaborateur-trice-technique-cvs-etat-de-fribourg-ch",
-        "it": "collaborateur-trice-technique-cvs-etat-de-fribourg-ch",
-        "en": "collaborateur-trice-technique-cvs-etat-de-fribourg-ch",
-        "de": "collaborateur-trice-technique-cvs-etat-de-fribourg-ch"
+        "it": "cvs-collaboratore-tecnico-etat-de-fribourg-fribourg",
+        "en": "cvs-technical-collaborator-etat-de-fribourg-fribourg",
+        "de": "cvs-technischer-mitarbeiter-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8136,16 +8219,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:11:33.624Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:33.624Z"
+      "firstSeenAt": "2026-12-16T23:11:33.624Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-trice-technique-cvs-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "collaborateur-trice-technique-cvs-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "collaborateur-trice-technique-cvs-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-0ba85fc76670",
-      "slug": "vice-president-e-de-la-commission-de-recours-en-matiere-de-premier-releve-et-de",
+      "slug": "vice-presidente-della-prima-commissione-d-inchiesta-e-di-ricognizione-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "vice-president-e-de-la-commission-de-recours-en-matiere-de-premier-releve-et-de",
-        "it": "vice-president-e-de-la-commission-de-recours-en-matiere-de-premier-releve-et-de",
-        "en": "vice-president-e-de-la-commission-de-recours-en-matiere-de-premier-releve-et-de",
-        "de": "vice-president-e-de-la-commission-de-recours-en-matiere-de-premier-releve-et-de"
+        "it": "vice-presidente-della-prima-commissione-d-inchiesta-e-di-ricognizione-etat-de-fribourg-fribourg",
+        "en": "vice-president-of-the-first-survey-and-renewal-appeals-board-etat-de-fribourg-fribourg",
+        "de": "vizeprasidentin-des-first-survey-and-renewal-appeals-board-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8208,7 +8302,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:11:33.027Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-26T14:13:06.397Z"
+      "firstSeenAt": "2026-09-26T14:13:06.397Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "vice-president-e-de-la-commission-de-recours-en-matiere-de-premier-releve-et-de"
+        ],
+        "en": [
+          "vice-president-e-de-la-commission-de-recours-en-matiere-de-premier-releve-et-de"
+        ],
+        "de": [
+          "vice-president-e-de-la-commission-de-recours-en-matiere-de-premier-releve-et-de"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-29dd116fa73a",
@@ -8216,8 +8321,8 @@
       "slugByLocale": {
         "de": "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg",
         "it": "vizeprasident-in-der-rekurskommission-per-la-ersterhebung-e-erneuerung-etat-de-fribourg",
-        "en": "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg",
-        "fr": "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg"
+        "en": "vice-president-of-the-appeals-commission-for-the-initial-survey-and-renewal-etat-de-fribourg-fribourg",
+        "fr": "vice-president-e-de-la-commission-de-recours-pour-le-premier-releve-et-le-renouvellement-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8264,6 +8369,12 @@
       "department": "Justizrat",
       "previousSlugsByLocale": {
         "it": [
+          "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg"
+        ],
+        "en": [
+          "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg"
+        ],
+        "fr": [
           "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg"
         ]
       },
@@ -8461,12 +8572,12 @@
     },
     {
       "id": "etat-de-fribourg-72f51fb9bd14",
-      "slug": "responsable-reseaux-communications-etat-de-fribourg-ch",
+      "slug": "network-communications-manager-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "responsable-reseaux-communications-etat-de-fribourg-ch",
-        "it": "responsable-reseaux-communications-etat-de-fribourg-ch",
+        "it": "network-communications-manager-etat-de-fribourg-fribourg",
         "en": "responsable-reseaux-communications-etat-de-fribourg-ch",
-        "de": "responsable-reseaux-communications-etat-de-fribourg-ch"
+        "de": "netzwerk-und-kommunikationsmanager-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8532,7 +8643,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:11:30.673Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:30.673Z"
+      "firstSeenAt": "2026-12-16T23:11:30.673Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-reseaux-communications-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "responsable-reseaux-communications-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-1c72bf40a8df",
@@ -8540,8 +8659,8 @@
       "slugByLocale": {
         "de": "technische-r-mitarbeiter-in-hlk-etat-de-fribourg-ch",
         "it": "technische-r-collaboratore-trice-hlk-etat-de-fribourg",
-        "en": "technische-r-mitarbeiter-in-hlk-etat-de-fribourg-ch",
-        "fr": "technische-r-mitarbeiter-in-hlk-etat-de-fribourg-ch"
+        "en": "hvac-technical-assistant-etat-de-fribourg-fribourg",
+        "fr": "collaborateur-collaboratrice-technique-cvc-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8592,6 +8711,12 @@
       "previousSlugsByLocale": {
         "it": [
           "technische-r-mitarbeiter-in-hlk-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "technische-r-mitarbeiter-in-hlk-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "technische-r-mitarbeiter-in-hlk-etat-de-fribourg-ch"
         ]
       },
       "previousSlugs": [
@@ -8623,8 +8748,8 @@
       "slugByLocale": {
         "de": "leiter-netzwerk-kommunikationen-etat-de-fribourg-ch",
         "it": "leiter-netzwerk-kommunikationen-etat-de-fribourg",
-        "en": "leiter-netzwerk-kommunikationen-etat-de-fribourg-ch",
-        "fr": "leiter-netzwerk-kommunikationen-etat-de-fribourg-ch"
+        "en": "head-of-network-communications-etat-de-fribourg-fribourg",
+        "fr": "chef-du-reseau-et-des-communications-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8674,6 +8799,12 @@
       "pensum": "90-100%",
       "previousSlugsByLocale": {
         "it": [
+          "leiter-netzwerk-kommunikationen-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "leiter-netzwerk-kommunikationen-etat-de-fribourg-ch"
+        ],
+        "fr": [
           "leiter-netzwerk-kommunikationen-etat-de-fribourg-ch"
         ]
       },
@@ -8783,12 +8914,12 @@
     },
     {
       "id": "etat-de-fribourg-5682ba8ec9fe",
-      "slug": "directeur-trice-d-ecole-primaire-cercle-scolaire-chatel-st-denis-etat-de-fribourg-ch",
+      "slug": "capo-della-scuola-primaria-cerchio-scolastico-chatel-st-denis-etat-de-fribourg-chatel-st-denis",
       "slugByLocale": {
         "fr": "directeur-trice-d-ecole-primaire-cercle-scolaire-chatel-st-denis-etat-de-fribourg-ch",
-        "it": "directeur-trice-d-ecole-primaire-cercle-scolaire-chatel-st-denis-etat-de-fribourg-ch",
-        "en": "directeur-trice-d-ecole-primaire-cercle-scolaire-chatel-st-denis-etat-de-fribourg-ch",
-        "de": "directeur-trice-d-ecole-primaire-cercle-scolaire-chatel-st-denis-etat-de-fribourg-ch"
+        "it": "capo-della-scuola-primaria-cerchio-scolastico-chatel-st-denis-etat-de-fribourg-chatel-st-denis",
+        "en": "head-of-primary-school-school-circle-chatel-st-denis-etat-de-fribourg-chatel-st-denis",
+        "de": "schulleiter-schulkreis-chatel-st-denis-etat-de-fribourg-chatel-st-denis"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8854,16 +8985,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T23:11:28.326Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:28.326Z"
+      "firstSeenAt": "2026-12-16T23:11:28.326Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "directeur-trice-d-ecole-primaire-cercle-scolaire-chatel-st-denis-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "directeur-trice-d-ecole-primaire-cercle-scolaire-chatel-st-denis-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "directeur-trice-d-ecole-primaire-cercle-scolaire-chatel-st-denis-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-b07112b45dea",
-      "slug": "chef-fe-de-projet-informatique-senior-ict-project-leader-etat-de-fribourg-ch",
+      "slug": "leader-del-progetto-it-senior-etat-de-fribourg-givisiez",
       "slugByLocale": {
         "fr": "chef-fe-de-projet-informatique-senior-ict-project-leader-etat-de-fribourg-ch",
-        "it": "chef-fe-de-projet-informatique-senior-ict-project-leader-etat-de-fribourg-ch",
-        "en": "chef-fe-de-projet-informatique-senior-ict-project-leader-etat-de-fribourg-ch",
-        "de": "chef-fe-de-projet-informatique-senior-ict-project-leader-etat-de-fribourg-ch"
+        "it": "leader-del-progetto-it-senior-etat-de-fribourg-givisiez",
+        "en": "senior-it-project-leader-etat-de-fribourg-givisiez",
+        "de": "senior-it-projektleiter-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8929,7 +9071,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T23:11:27.716Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:27.716Z"
+      "firstSeenAt": "2026-12-16T23:11:27.716Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-projet-informatique-senior-ict-project-leader-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "chef-fe-de-projet-informatique-senior-ict-project-leader-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "chef-fe-de-projet-informatique-senior-ict-project-leader-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-3ac381b65812",
@@ -8937,8 +9090,8 @@
       "slugByLocale": {
         "de": "vorsteher-in-des-amts-fur-gemeinden-etat-de-fribourg-ch",
         "it": "vorsteher-in-des-amts-per-gemeinden-etat-de-fribourg",
-        "en": "vorsteher-in-des-amts-fur-gemeinden-etat-de-fribourg-ch",
-        "fr": "vorsteher-in-des-amts-fur-gemeinden-etat-de-fribourg-ch"
+        "en": "head-of-the-office-for-municipalities-etat-de-fribourg-fribourg",
+        "fr": "chef-cheffe-du-service-des-communes-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8989,6 +9142,12 @@
       "previousSlugsByLocale": {
         "it": [
           "vorsteher-in-des-amts-fur-gemeinden-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "vorsteher-in-des-amts-fur-gemeinden-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "vorsteher-in-des-amts-fur-gemeinden-etat-de-fribourg-ch"
         ]
       },
       "previousSlugs": [
@@ -9016,12 +9175,12 @@
     },
     {
       "id": "etat-de-fribourg-a73b43068c94",
-      "slug": "chef-fe-de-service-des-communes-etat-de-fribourg-ch",
+      "slug": "capo-del-servizio-municipale-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "chef-fe-de-service-des-communes-etat-de-fribourg-ch",
-        "it": "chef-fe-de-service-des-communes-etat-de-fribourg-ch",
-        "en": "chef-fe-de-service-des-communes-etat-de-fribourg-ch",
-        "de": "chef-fe-de-service-des-communes-etat-de-fribourg-ch"
+        "it": "capo-del-servizio-municipale-etat-de-fribourg-fribourg",
+        "en": "chief-of-the-municipal-service-etat-de-fribourg-fribourg",
+        "de": "leiter-des-gemeindedienstes-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -9087,7 +9246,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T23:11:26.569Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:26.569Z"
+      "firstSeenAt": "2026-12-16T23:11:26.569Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-service-des-communes-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "chef-fe-de-service-des-communes-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "chef-fe-de-service-des-communes-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-33cc849a2562",
@@ -9166,12 +9336,12 @@
     },
     {
       "id": "etat-de-fribourg-0b8eab4bd089",
-      "slug": "stagiaire-post-uni-hes-en-travail-social-etat-de-fribourg-ch",
+      "slug": "post-uni-hes-tirocinante-nel-lavoro-sociale-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "stagiaire-post-uni-hes-en-travail-social-etat-de-fribourg-ch",
-        "it": "stagiaire-post-uni-hes-en-travail-social-etat-de-fribourg-ch",
+        "it": "post-uni-hes-tirocinante-nel-lavoro-sociale-etat-de-fribourg-fribourg",
         "en": "stagiaire-post-uni-hes-en-travail-social-etat-de-fribourg-ch",
-        "de": "stagiaire-post-uni-hes-en-travail-social-etat-de-fribourg-ch"
+        "de": "post-uni-hes-trainee-in-sozialarbeit-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -9237,7 +9407,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T23:11:25.389Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:25.389Z"
+      "firstSeenAt": "2026-12-16T23:11:25.389Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-post-uni-hes-en-travail-social-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "stagiaire-post-uni-hes-en-travail-social-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-88a41a42a4d2",
@@ -9316,12 +9494,12 @@
     },
     {
       "id": "etat-de-fribourg-b9542aee70de",
-      "slug": "praktikant-in-vor-der-hsw-etat-de-fribourg-ch",
+      "slug": "tirocinante-prima-della-hsw-etat-de-fribourg-givisiez",
       "slugByLocale": {
         "de": "praktikant-in-vor-der-hsw-etat-de-fribourg-ch",
-        "it": "praktikant-in-vor-der-hsw-etat-de-fribourg-ch",
-        "en": "praktikant-in-vor-der-hsw-etat-de-fribourg-ch",
-        "fr": "praktikant-in-vor-der-hsw-etat-de-fribourg-ch"
+        "it": "tirocinante-prima-della-hsw-etat-de-fribourg-givisiez",
+        "en": "intern-before-hsw-etat-de-fribourg-givisiez",
+        "fr": "stagiaire-avant-la-hsw-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -9387,14 +9565,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T23:11:24.175Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-07T21:49:40.831Z"
+      "firstSeenAt": "2026-10-07T21:49:40.831Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-vor-der-hsw-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "praktikant-in-vor-der-hsw-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "praktikant-in-vor-der-hsw-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-02ceaa5d727b",
-      "slug": "assistant-e-social-e-secteur-des-milieux-d-accueil-etat-de-fribourg-ch",
+      "slug": "social-assistant-settore-host-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "assistant-e-social-e-secteur-des-milieux-d-accueil-etat-de-fribourg-ch",
-        "it": "assistant-e-social-e-secteur-des-milieux-d-accueil-etat-de-fribourg-ch",
+        "it": "social-assistant-settore-host-etat-de-fribourg-fribourg",
         "en": "assistant-e-social-e-secteur-des-milieux-d-accueil-etat-de-fribourg-ch",
         "de": "assistant-e-social-e-secteur-des-milieux-d-accueil-etat-de-fribourg-ch"
       },
@@ -9462,14 +9651,19 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T23:11:23.603Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-28T05:35:46.437Z"
+      "firstSeenAt": "2026-08-28T05:35:46.437Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-social-e-secteur-des-milieux-d-accueil-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-ecfbb9b4ac27",
-      "slug": "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch",
+      "slug": "assistente-sociale-per-l-assistenza-extrafamiliare-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "de": "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch",
-        "it": "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch",
+        "it": "assistente-sociale-per-l-assistenza-extrafamiliare-etat-de-fribourg-fribourg",
         "en": "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch",
         "fr": "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch"
       },
@@ -9537,16 +9731,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T23:11:23.036Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-28T05:35:45.788Z"
+      "firstSeenAt": "2026-08-28T05:35:45.788Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-f2445054adf1",
-      "slug": "verwaltungsangestellte-r-etat-de-fribourg-ch",
+      "slug": "personale-amministrativo-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "de": "verwaltungsangestellte-r-etat-de-fribourg-ch",
-        "it": "verwaltungsangestellte-r-etat-de-fribourg-ch",
-        "en": "verwaltungsangestellte-r-etat-de-fribourg-ch",
-        "fr": "verwaltungsangestellte-r-etat-de-fribourg-ch"
+        "it": "personale-amministrativo-etat-de-fribourg-fribourg",
+        "en": "administrative-staff-etat-de-fribourg-fribourg",
+        "fr": "personnel-administratif-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -9612,7 +9811,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T23:11:22.467Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-23T22:26:45.948Z"
+      "firstSeenAt": "2026-07-23T22:26:45.948Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verwaltungsangestellte-r-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "verwaltungsangestellte-r-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "verwaltungsangestellte-r-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-fc432048f986",
@@ -9699,10 +9909,10 @@
     },
     {
       "id": "etat-de-fribourg-6cd170d24c5b",
-      "slug": "juriste-etat-de-fribourg-ch",
+      "slug": "ufficiale-legale-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "juriste-etat-de-fribourg-ch",
-        "it": "juriste-etat-de-fribourg-ch",
+        "it": "ufficiale-legale-etat-de-fribourg-fribourg",
         "en": "juriste-etat-de-fribourg-ch",
         "de": "juriste-etat-de-fribourg-ch"
       },
@@ -9770,7 +9980,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T23:11:21.286Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:21.286Z"
+      "firstSeenAt": "2026-12-16T23:11:21.286Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "juriste-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-cb7ef06f1349",
@@ -9861,12 +10076,12 @@
     },
     {
       "id": "etat-de-fribourg-364a87c6f198",
-      "slug": "aufseher-in-in-den-naturschutzgebieten-etat-de-fribourg-ch",
+      "slug": "guardia-nelle-aree-naturali-protette-etat-de-fribourg-romont",
       "slugByLocale": {
         "de": "aufseher-in-in-den-naturschutzgebieten-etat-de-fribourg-ch",
-        "it": "aufseher-in-in-den-naturschutzgebieten-etat-de-fribourg-ch",
-        "en": "aufseher-in-in-den-naturschutzgebieten-etat-de-fribourg-ch",
-        "fr": "aufseher-in-in-den-naturschutzgebieten-etat-de-fribourg-ch"
+        "it": "guardia-nelle-aree-naturali-protette-etat-de-fribourg-romont",
+        "en": "nature-reserve-warden-etat-de-fribourg-romont",
+        "fr": "gardien-gardienne-de-reserves-naturelles-etat-de-fribourg-romont"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -9932,15 +10147,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T23:11:20.130Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:20.130Z"
+      "firstSeenAt": "2026-12-16T23:11:20.130Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aufseher-in-in-den-naturschutzgebieten-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "aufseher-in-in-den-naturschutzgebieten-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "aufseher-in-in-den-naturschutzgebieten-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-59792396fe42",
-      "slug": "surveillant-e-des-reserves-naturelles-etat-de-fribourg-ch",
+      "slug": "riserva-naturale-supervisore-etat-de-fribourg-romont",
       "slugByLocale": {
         "fr": "surveillant-e-des-reserves-naturelles-etat-de-fribourg-ch",
-        "it": "surveillant-e-des-reserves-naturelles-etat-de-fribourg-ch",
-        "en": "surveillant-e-des-reserves-naturelles-etat-de-fribourg-ch",
+        "it": "riserva-naturale-supervisore-etat-de-fribourg-romont",
+        "en": "nature-reserve-supervisor-etat-de-fribourg-romont",
         "de": "surveillant-e-des-reserves-naturelles-etat-de-fribourg-ch"
       },
       "company": "Etat de Fribourg",
@@ -10007,16 +10233,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T23:11:19.419Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:19.419Z"
+      "firstSeenAt": "2026-12-16T23:11:19.419Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "surveillant-e-des-reserves-naturelles-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "surveillant-e-des-reserves-naturelles-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-49195ff1f6b4",
-      "slug": "juriste-stagiaire-etat-de-fribourg-ch",
+      "slug": "formazione-legale-etat-de-fribourg-bulle",
       "slugByLocale": {
         "fr": "juriste-stagiaire-etat-de-fribourg-ch",
-        "it": "juriste-stagiaire-etat-de-fribourg-ch",
-        "en": "juriste-stagiaire-etat-de-fribourg-ch",
-        "de": "juriste-stagiaire-etat-de-fribourg-ch"
+        "it": "formazione-legale-etat-de-fribourg-bulle",
+        "en": "legal-trainee-etat-de-fribourg-bulle",
+        "de": "juristischer-trainee-etat-de-fribourg-bulle"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10082,7 +10316,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T23:11:18.794Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:18.794Z"
+      "firstSeenAt": "2026-12-16T23:11:18.794Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "juriste-stagiaire-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "juriste-stagiaire-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "juriste-stagiaire-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-068f9ef0ad4d",
@@ -10349,12 +10594,12 @@
     },
     {
       "id": "etat-de-fribourg-2de707fd4da9",
-      "slug": "verwaltungsangestellte-r-70-bis-80-bei-der-staatskanzlei-etat-de-fribourg-ch",
+      "slug": "dipendente-amministrativo-70-80-presso-la-cancelleria-di-stato-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "de": "verwaltungsangestellte-r-70-bis-80-bei-der-staatskanzlei-etat-de-fribourg-ch",
-        "it": "verwaltungsangestellte-r-70-bis-80-bei-der-staatskanzlei-etat-de-fribourg-ch",
-        "en": "verwaltungsangestellte-r-70-bis-80-bei-der-staatskanzlei-etat-de-fribourg-ch",
-        "fr": "verwaltungsangestellte-r-70-bis-80-bei-der-staatskanzlei-etat-de-fribourg-ch"
+        "it": "dipendente-amministrativo-70-80-presso-la-cancelleria-di-stato-etat-de-fribourg-fribourg",
+        "en": "administrative-employee-70-to-80-at-the-state-chancellery-etat-de-fribourg-fribourg",
+        "fr": "employe-administratif-70-a-80-a-la-chancellerie-d-etat-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10420,16 +10665,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T23:11:16.383Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:16.383Z"
+      "firstSeenAt": "2026-12-16T23:11:16.383Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verwaltungsangestellte-r-70-bis-80-bei-der-staatskanzlei-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "verwaltungsangestellte-r-70-bis-80-bei-der-staatskanzlei-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "verwaltungsangestellte-r-70-bis-80-bei-der-staatskanzlei-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-71b931b8ac75",
-      "slug": "sitel-ict-application-operation-manager-etat-de-fribourg-ch",
+      "slug": "sitel-ict-responsabile-del-funzionamento-delle-applicazioni-etat-de-fribourg-givisiez",
       "slugByLocale": {
         "fr": "sitel-ict-application-operation-manager-etat-de-fribourg-ch",
-        "it": "sitel-ict-application-operation-manager-etat-de-fribourg-ch",
+        "it": "sitel-ict-responsabile-del-funzionamento-delle-applicazioni-etat-de-fribourg-givisiez",
         "en": "sitel-ict-application-operation-manager-etat-de-fribourg-ch",
-        "de": "sitel-ict-application-operation-manager-etat-de-fribourg-ch"
+        "de": "sitel-ict-anwendungsbetriebsmanager-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10495,7 +10751,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:15.809Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:15.809Z"
+      "firstSeenAt": "2026-12-16T23:11:15.809Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sitel-ict-application-operation-manager-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "sitel-ict-application-operation-manager-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-b07112712cc9",

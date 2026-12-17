@@ -1284,7 +1284,7 @@
       "slugByLocale": {
         "it": "assistente-sociale-scolastico-a-presso-la-scuola-fallanden-a-tempo-determinato-kantonale-verwaltung-zurich-fallanden",
         "en": "school-social-worker-at-fallanden-school-fixed-term-kantonale-verwaltung-zurich-fallanden",
-        "de": "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden",
+        "de": "schulsozialarbeiter-in-schule-fallanden-befristet-kantonale-verwaltung-zurich-fallanden",
         "fr": "travailleur-euse-social-e-scolaire-ecole-de-fallanden-poste-a-duree-determinee-kantonale-verwaltung-zurich-fallanden"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -1333,15 +1333,14 @@
       "pensumMax": 70,
       "pensum": "70%",
       "previousSlugs": [
-        "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden",
-        "schulsozialarbeiter-in-schule-fallanden-befristet-kantonale-verwaltung-zurich-fallanden"
+        "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden"
       ],
       "previousSlugsByLocale": {
         "it": [
           "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden"
         ],
         "de": [
-          "schulsozialarbeiter-in-schule-fallanden-befristet-kantonale-verwaltung-zurich-fallanden"
+          "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden"
         ]
       },
       "firstSeenAt": "2026-10-29T21:37:01.421Z",
@@ -1557,12 +1556,12 @@
     },
     {
       "id": "kanton-zuerich-d84389bdf047",
-      "slug": "fachperson-rulingwessen-kanton-zuerich-zurich",
+      "slug": "specialista-rulingwessen-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "fachperson-rulingwessen-kanton-zuerich-zurich",
-        "it": "fachperson-rulingwessen-kanton-zuerich-zurich",
-        "en": "fachperson-rulingwessen-kanton-zuerich-zurich",
-        "fr": "fachperson-rulingwessen-kanton-zuerich-zurich"
+        "it": "specialista-rulingwessen-kantonale-verwaltung-zurich-zurich",
+        "en": "specialist-rulingwessen-kantonale-verwaltung-zurich-zurich",
+        "fr": "specialiste-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -1629,7 +1628,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:12:06.080Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:12:06.080Z"
+      "firstSeenAt": "2026-12-16T23:12:06.080Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-rulingwessen-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "fachperson-rulingwessen-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "fachperson-rulingwessen-kanton-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-73b205f7754e",
@@ -1841,12 +1851,12 @@
     },
     {
       "id": "kanton-zuerich-0ceed8785bc9",
-      "slug": "fachperson-pfas-beratung-kanton-zuerich-zurich",
+      "slug": "consulenza-professionale-pfas-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "fachperson-pfas-beratung-kanton-zuerich-zurich",
-        "it": "fachperson-pfas-beratung-kanton-zuerich-zurich",
-        "en": "fachperson-pfas-beratung-kanton-zuerich-zurich",
-        "fr": "fachperson-pfas-beratung-kanton-zuerich-zurich"
+        "it": "consulenza-professionale-pfas-kantonale-verwaltung-zurich-zurich",
+        "en": "professional-pfas-consultancy-kantonale-verwaltung-zurich-zurich",
+        "fr": "conseil-professionnel-du-spaf-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -1912,7 +1922,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:12:04.972Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:12:04.972Z"
+      "firstSeenAt": "2026-12-16T23:12:04.972Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-pfas-beratung-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "fachperson-pfas-beratung-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "fachperson-pfas-beratung-kanton-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-9e05efe387c5",
@@ -2456,12 +2477,12 @@
     },
     {
       "id": "kanton-zuerich-d89c3cb1447d",
-      "slug": "teamleitung-milieutherapie-kanton-zuerich-regensdorf",
+      "slug": "gestione-team-milieutherapy-kantonale-verwaltung-zurich-regensdorf",
       "slugByLocale": {
         "de": "teamleitung-milieutherapie-kanton-zuerich-regensdorf",
-        "it": "teamleitung-milieutherapie-kanton-zuerich-regensdorf",
-        "en": "teamleitung-milieutherapie-kanton-zuerich-regensdorf",
-        "fr": "teamleitung-milieutherapie-kanton-zuerich-regensdorf"
+        "it": "gestione-team-milieutherapy-kantonale-verwaltung-zurich-regensdorf",
+        "en": "team-management-milieutherapy-kantonale-verwaltung-zurich-regensdorf",
+        "fr": "gestion-d-equipe-milieutherapie-kantonale-verwaltung-zurich-regensdorf"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -2527,7 +2548,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:12:02.052Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:12:02.052Z"
+      "firstSeenAt": "2026-12-16T23:12:02.052Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleitung-milieutherapie-kanton-zuerich-regensdorf"
+        ],
+        "en": [
+          "teamleitung-milieutherapie-kanton-zuerich-regensdorf"
+        ],
+        "fr": [
+          "teamleitung-milieutherapie-kanton-zuerich-regensdorf"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-86b5a06df485",
@@ -2700,12 +2732,12 @@
     },
     {
       "id": "kanton-zuerich-d7bca9928616",
-      "slug": "staatsanwaltin-staatsanwalt-kanton-zuerich-zurich",
+      "slug": "procuratore-procuratore-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "staatsanwaltin-staatsanwalt-kanton-zuerich-zurich",
-        "it": "staatsanwaltin-staatsanwalt-kanton-zuerich-zurich",
-        "en": "staatsanwaltin-staatsanwalt-kanton-zuerich-zurich",
-        "fr": "staatsanwaltin-staatsanwalt-kanton-zuerich-zurich"
+        "it": "procuratore-procuratore-kantonale-verwaltung-zurich-zurich",
+        "en": "prosecutor-prosecutor-kantonale-verwaltung-zurich-zurich",
+        "fr": "procureur-procureur-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -2771,7 +2803,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:12:00.908Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:12:00.908Z"
+      "firstSeenAt": "2026-12-16T23:12:00.908Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "staatsanwaltin-staatsanwalt-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "staatsanwaltin-staatsanwalt-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "staatsanwaltin-staatsanwalt-kanton-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-60fa480dc224",
@@ -3031,12 +3074,12 @@
     },
     {
       "id": "kanton-zuerich-0f946f1f5d77",
-      "slug": "business-analyst-in-kanton-zuerich-zurich",
+      "slug": "analista-aziendale-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "business-analyst-in-kanton-zuerich-zurich",
-        "it": "business-analyst-in-kanton-zuerich-zurich",
-        "en": "business-analyst-in-kanton-zuerich-zurich",
-        "fr": "business-analyst-in-kanton-zuerich-zurich"
+        "it": "analista-aziendale-kantonale-verwaltung-zurich-zurich",
+        "en": "business-analyst-kantonale-verwaltung-zurich",
+        "fr": "analyste-d-affaires-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -3102,7 +3145,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:11:59.271Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-16T09:54:23.540Z"
+      "firstSeenAt": "2026-08-16T09:54:23.540Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-analyst-in-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "business-analyst-in-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "business-analyst-in-kanton-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-e4cf4ee84d8c",
@@ -3110,7 +3164,7 @@
       "slugByLocale": {
         "it": "operaio-a-forestale-efz-macchinista-kantonale-verwaltung-zurich-turbenthal-0c448588c6",
         "en": "forest-worker-efz-machine-operator-kantonale-verwaltung-zurich-turbenthal",
-        "de": "forstwart-in-efz-maschinist-in-kanton-zuerich-turbenthal",
+        "de": "forstwart-in-efz-maschinist-in-kantonale-verwaltung-zurich-turbenthal",
         "fr": "forestier-bucheron-forestiere-bucheronne-cfc-machiniste-kantonale-verwaltung-zurich-turbenthal"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -3160,8 +3214,7 @@
       "pensum": "100%",
       "previousSlugs": [
         "forstwart-in-efz-maschinist-in-kanton-zuerich-turbenthal",
-        "operaio-a-forestale-efz-macchinista-kantonale-verwaltung-zurich-turbenthal",
-        "forstwart-in-efz-maschinist-in-kantonale-verwaltung-zurich-turbenthal"
+        "operaio-a-forestale-efz-macchinista-kantonale-verwaltung-zurich-turbenthal"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3169,7 +3222,7 @@
           "operaio-a-forestale-efz-macchinista-kantonale-verwaltung-zurich-turbenthal"
         ],
         "de": [
-          "forstwart-in-efz-maschinist-in-kantonale-verwaltung-zurich-turbenthal"
+          "forstwart-in-efz-maschinist-in-kanton-zuerich-turbenthal"
         ]
       },
       "firstSeenAt": "2026-09-08T23:33:33.383Z",
@@ -4202,12 +4255,12 @@
     },
     {
       "id": "kanton-zuerich-ae6bb815c51d",
-      "slug": "schulsozialarbeiter-in-primarschule-hausen-am-albis-kantonale-verwaltung-zurich-hausen-am-albis",
+      "slug": "assistente-sociale-scolastico-a-presso-la-scuola-primaria-hausen-am-albis-kantonale-verwaltung-zurich-hausen-am-albis",
       "slugByLocale": {
         "de": "schulsozialarbeiter-in-primarschule-hausen-am-albis-kanton-zuerich-hausen-am-albis",
-        "it": "schulsozialarbeiter-in-primarschule-hausen-am-albis-kantonale-verwaltung-zurich-hausen-am-albis",
-        "en": "schulsozialarbeiter-in-primarschule-hausen-am-albis-kantonale-verwaltung-zurich-hausen-am-albis",
-        "fr": "schulsozialarbeiter-in-primarschule-hausen-am-albis-kantonale-verwaltung-zurich-hausen-am-albis"
+        "it": "assistente-sociale-scolastico-a-presso-la-scuola-primaria-hausen-am-albis-kantonale-verwaltung-zurich-hausen-am-albis",
+        "en": "school-social-worker-hausen-am-albis-primary-school-kantonale-verwaltung-zurich-hausen-am-albis",
+        "fr": "travailleur-euse-social-e-scolaire-a-l-ecole-primaire-de-hausen-am-albis-kantonale-verwaltung-zurich-hausen-am-albis"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -4258,11 +4311,19 @@
       "pensum": "60%",
       "previousSlugsByLocale": {
         "it": [
-          "schulsozialarbeiter-in-primarschule-hausen-am-albis-kanton-zuerich-hausen-am-albis"
+          "schulsozialarbeiter-in-primarschule-hausen-am-albis-kanton-zuerich-hausen-am-albis",
+          "schulsozialarbeiter-in-primarschule-hausen-am-albis-kantonale-verwaltung-zurich-hausen-am-albis"
+        ],
+        "en": [
+          "schulsozialarbeiter-in-primarschule-hausen-am-albis-kantonale-verwaltung-zurich-hausen-am-albis"
+        ],
+        "fr": [
+          "schulsozialarbeiter-in-primarschule-hausen-am-albis-kantonale-verwaltung-zurich-hausen-am-albis"
         ]
       },
       "previousSlugs": [
-        "schulsozialarbeiter-in-primarschule-hausen-am-albis-kanton-zuerich-hausen-am-albis"
+        "schulsozialarbeiter-in-primarschule-hausen-am-albis-kanton-zuerich-hausen-am-albis",
+        "schulsozialarbeiter-in-primarschule-hausen-am-albis-kantonale-verwaltung-zurich-hausen-am-albis"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -4373,12 +4434,12 @@
     },
     {
       "id": "kanton-zuerich-933a20d9397d",
-      "slug": "fachspezialist-in-hr-controlling-kanton-zuerich-zurich-altstetten",
+      "slug": "fachspezialist-in-risorse-umane-controlling-kantonale-verwaltung-zurich-zurich-altstetten",
       "slugByLocale": {
         "de": "fachspezialist-in-hr-controlling-kanton-zuerich-zurich-altstetten",
-        "it": "fachspezialist-in-hr-controlling-kanton-zuerich-zurich-altstetten",
+        "it": "fachspezialist-in-risorse-umane-controlling-kantonale-verwaltung-zurich-zurich-altstetten",
         "en": "fachspezialist-in-hr-controlling-kanton-zuerich-zurich-altstetten",
-        "fr": "fachspezialist-in-hr-controlling-kanton-zuerich-zurich-altstetten"
+        "fr": "fachspezialist-in-ressources-humaines-controlling-kantonale-verwaltung-zurich-zurich-altstetten"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -4445,7 +4506,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:51.613Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:51.613Z"
+      "firstSeenAt": "2026-12-16T23:11:51.613Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-hr-controlling-kanton-zuerich-zurich-altstetten"
+        ],
+        "fr": [
+          "fachspezialist-in-hr-controlling-kanton-zuerich-zurich-altstetten"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-9b533c596b08",
@@ -4628,8 +4697,8 @@
       "slugByLocale": {
         "de": "leiterin-leiter-abteilung-soziale-arbeit-und-mandate-im-kjz-ruti-kanton-zuerich-ruti",
         "it": "leiterin-leiter-abteilung-soziale-arbeit-e-mandate-im-kjz-ruti-kantonale-verwaltung-zurich-ruti",
-        "en": "leiterin-leiter-abteilung-soziale-arbeit-und-mandate-im-kjz-ruti-kanton-zuerich-ruti",
-        "fr": "leiterin-leiter-abteilung-soziale-arbeit-und-mandate-im-kjz-ruti-kanton-zuerich-ruti"
+        "en": "head-of-social-work-and-mandates-at-kjz-ruti-kantonale-verwaltung-zurich-ruti",
+        "fr": "chef-du-service-social-et-des-mandats-a-kjz-ruti-kantonale-verwaltung-zurich-ruti"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -4681,6 +4750,12 @@
       "pensum": "85%",
       "previousSlugsByLocale": {
         "it": [
+          "leiterin-leiter-abteilung-soziale-arbeit-und-mandate-im-kjz-ruti-kanton-zuerich-ruti"
+        ],
+        "en": [
+          "leiterin-leiter-abteilung-soziale-arbeit-und-mandate-im-kjz-ruti-kanton-zuerich-ruti"
+        ],
+        "fr": [
           "leiterin-leiter-abteilung-soziale-arbeit-und-mandate-im-kjz-ruti-kanton-zuerich-ruti"
         ]
       },
@@ -4968,8 +5043,8 @@
       "slugByLocale": {
         "de": "lehrperson-fur-deutsch-per-fs-2027-kanton-zuerich-uster",
         "it": "lehrperson-per-deutsch-per-fs-2027-kantonale-verwaltung-zurich-uster",
-        "en": "lehrperson-fur-deutsch-per-fs-2027-kanton-zuerich-uster",
-        "fr": "lehrperson-fur-deutsch-per-fs-2027-kanton-zuerich-uster"
+        "en": "teacher-of-german-by-fs-2027-kantonale-verwaltung-zurich-uster",
+        "fr": "professeur-d-allemand-par-fs-2027-kantonale-verwaltung-zurich-uster"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -5021,6 +5096,12 @@
       "pensum": "80%",
       "previousSlugsByLocale": {
         "it": [
+          "lehrperson-fur-deutsch-per-fs-2027-kanton-zuerich-uster"
+        ],
+        "en": [
+          "lehrperson-fur-deutsch-per-fs-2027-kanton-zuerich-uster"
+        ],
+        "fr": [
           "lehrperson-fur-deutsch-per-fs-2027-kanton-zuerich-uster"
         ]
       },
@@ -5138,7 +5219,7 @@
       "slugByLocale": {
         "it": "project-manager-riparazione-stradale-kantonale-verwaltung-zurich-kleinandelfingen",
         "en": "project-manager-road-repair-kantonale-verwaltung-zurich-kleinandelfingen",
-        "de": "projektleiter-in-strasseninstandsetzung-kanton-zuerich-kleinandelfingen",
+        "de": "projektleiter-in-strasseninstandsetzung-kantonale-verwaltung-zurich-kleinandelfingen",
         "fr": "directeur-de-projet-kantonale-verwaltung-zurich-kleinandelfingen"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -5187,15 +5268,14 @@
       "pensumMax": 100,
       "pensum": "80 - 100%",
       "previousSlugs": [
-        "projektleiter-in-strasseninstandsetzung-kanton-zuerich-kleinandelfingen",
-        "projektleiter-in-strasseninstandsetzung-kantonale-verwaltung-zurich-kleinandelfingen"
+        "projektleiter-in-strasseninstandsetzung-kanton-zuerich-kleinandelfingen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-in-strasseninstandsetzung-kanton-zuerich-kleinandelfingen"
         ],
         "de": [
-          "projektleiter-in-strasseninstandsetzung-kantonale-verwaltung-zurich-kleinandelfingen"
+          "projektleiter-in-strasseninstandsetzung-kanton-zuerich-kleinandelfingen"
         ]
       },
       "firstSeenAt": "2026-09-19T23:05:32.298Z",
@@ -5650,7 +5730,7 @@
     },
     {
       "id": "kanton-zuerich-7b62e5056744",
-      "slug": "cancelliere-a-giudiziario-a-kantonale-verwaltung-zurich-zurich-3c8fb274af",
+      "slug": "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "it": "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich",
         "en": "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich",
@@ -5703,11 +5783,13 @@
       "pensumMax": 100,
       "pensum": "80 - 100%",
       "previousSlugs": [
-        "gerichtsschreiber-in-kanton-zuerich-zurich"
+        "gerichtsschreiber-in-kanton-zuerich-zurich",
+        "cancelliere-a-giudiziario-a-kantonale-verwaltung-zurich-zurich-3c8fb274af"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "gerichtsschreiber-in-kanton-zuerich-zurich"
+          "gerichtsschreiber-in-kanton-zuerich-zurich",
+          "cancelliere-a-giudiziario-a-kantonale-verwaltung-zurich-zurich-3c8fb274af"
         ]
       },
       "firstSeenAt": "2026-08-26T10:11:59.723Z",
@@ -6077,8 +6159,8 @@
       "slugByLocale": {
         "de": "lehrstelle-als-mediamatiker-in-efz-2027-kanton-zuerich-zurich",
         "it": "apprendistato-come-mediamatiker-in-cfc-2027-kantonale-verwaltung-zurich",
-        "en": "lehrstelle-als-mediamatiker-in-efz-2027-kanton-zuerich-zurich",
-        "fr": "lehrstelle-als-mediamatiker-in-efz-2027-kanton-zuerich-zurich"
+        "en": "apprenticeship-as-a-media-specialist-efz-2027-kantonale-verwaltung-zurich-zurich",
+        "fr": "place-d-apprentissage-de-mediamaticien-ne-cfc-2027-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -6129,6 +6211,12 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-als-mediamatiker-in-efz-2027-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "lehrstelle-als-mediamatiker-in-efz-2027-kanton-zuerich-zurich"
+        ],
+        "fr": [
           "lehrstelle-als-mediamatiker-in-efz-2027-kanton-zuerich-zurich"
         ]
       },
@@ -6753,12 +6841,12 @@
     },
     {
       "id": "kanton-zuerich-0f0b7536febf",
-      "slug": "assistenz-staatsanwaltin-assistenz-staatsanwalt-kanton-zuerich-zurich",
+      "slug": "procuratore-aggiunto-procuratore-aggiunto-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "assistenz-staatsanwaltin-assistenz-staatsanwalt-kanton-zuerich-zurich",
-        "it": "assistenz-staatsanwaltin-assistenz-staatsanwalt-kanton-zuerich-zurich",
-        "en": "assistenz-staatsanwaltin-assistenz-staatsanwalt-kanton-zuerich-zurich",
-        "fr": "assistenz-staatsanwaltin-assistenz-staatsanwalt-kanton-zuerich-zurich"
+        "it": "procuratore-aggiunto-procuratore-aggiunto-kantonale-verwaltung-zurich-zurich",
+        "en": "assistant-prosecutor-assistant-prosecutor-kantonale-verwaltung-zurich-zurich",
+        "fr": "procureur-adjoint-procureur-adjoint-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -6824,7 +6912,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:37.336Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:37.336Z"
+      "firstSeenAt": "2026-12-16T23:11:37.336Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenz-staatsanwaltin-assistenz-staatsanwalt-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "assistenz-staatsanwaltin-assistenz-staatsanwalt-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "assistenz-staatsanwaltin-assistenz-staatsanwalt-kanton-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-676fcdbbe50e",
@@ -6996,8 +7095,8 @@
       "slugByLocale": {
         "de": "lehrauftrag-fur-biologie-kanton-zuerich-au-zh",
         "it": "lehrauftrag-per-biologie-kantonale-verwaltung-zurich-au-zh",
-        "en": "lehrauftrag-fur-biologie-kanton-zuerich-au-zh",
-        "fr": "lehrauftrag-fur-biologie-kanton-zuerich-au-zh"
+        "en": "lecturership-in-biology-kantonale-verwaltung-zurich-au-zh",
+        "fr": "charge-de-cours-en-biologie-kantonale-verwaltung-zurich-au-zh"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -7049,6 +7148,12 @@
       "pensum": "30 - 35%",
       "previousSlugsByLocale": {
         "it": [
+          "lehrauftrag-fur-biologie-kanton-zuerich-au-zh"
+        ],
+        "en": [
+          "lehrauftrag-fur-biologie-kanton-zuerich-au-zh"
+        ],
+        "fr": [
           "lehrauftrag-fur-biologie-kanton-zuerich-au-zh"
         ]
       },
@@ -7490,12 +7595,12 @@
     },
     {
       "id": "kanton-zuerich-7c715511272d",
-      "slug": "aufseher-in-betreuer-in-kanton-zuerich-zurich",
+      "slug": "sorvegliante-e-assistente-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "aufseher-in-betreuer-in-kanton-zuerich-zurich",
-        "it": "aufseher-in-betreuer-in-kanton-zuerich-zurich",
-        "en": "aufseher-in-betreuer-in-kanton-zuerich-zurich",
-        "fr": "aufseher-in-betreuer-in-kanton-zuerich-zurich"
+        "it": "sorvegliante-e-assistente-kantonale-verwaltung-zurich-zurich",
+        "en": "supervisor-caregiver-kantonale-verwaltung-zurich-zurich",
+        "fr": "surveillant-e-et-accompagnateur-rice-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -7561,7 +7666,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T23:11:34.014Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-03T22:07:22.621Z"
+      "firstSeenAt": "2026-11-03T22:07:22.621Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aufseher-in-betreuer-in-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "aufseher-in-betreuer-in-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "aufseher-in-betreuer-in-kanton-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-361df56eea45",
@@ -7735,8 +7851,8 @@
       "slugByLocale": {
         "de": "lehrauftrag-fur-chemie-kanton-zuerich-au-zh",
         "it": "lehrauftrag-per-chemie-kantonale-verwaltung-zurich-au-zh",
-        "en": "lehrauftrag-fur-chemie-kanton-zuerich-au-zh",
-        "fr": "lehrauftrag-fur-chemie-kanton-zuerich-au-zh"
+        "en": "lecturership-in-chemistry-kantonale-verwaltung-zurich-au-zh",
+        "fr": "charge-de-cours-en-chimie-kantonale-verwaltung-zurich-au-zh"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -7788,6 +7904,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrauftrag-fur-chemie-kanton-zuerich-au-zh"
+        ],
+        "en": [
+          "lehrauftrag-fur-chemie-kanton-zuerich-au-zh"
+        ],
+        "fr": [
+          "lehrauftrag-fur-chemie-kanton-zuerich-au-zh"
         ]
       },
       "previousSlugs": [
@@ -7814,12 +7936,12 @@
     },
     {
       "id": "kanton-zuerich-b53c44d3bb90",
-      "slug": "hauswart-in-kanton-zuerich-8400-winterthur",
+      "slug": "custode-kantonale-verwaltung-zurich-8400-winterthur",
       "slugByLocale": {
         "de": "hauswart-in-kanton-zuerich-8400-winterthur",
-        "it": "hauswart-in-kanton-zuerich-8400-winterthur",
-        "en": "hauswart-in-kanton-zuerich-8400-winterthur",
-        "fr": "hauswart-in-kanton-zuerich-8400-winterthur"
+        "it": "custode-kantonale-verwaltung-zurich-8400-winterthur",
+        "en": "caretaker-kantonale-verwaltung-zurich-8400-winterthur",
+        "fr": "concierge-kantonale-verwaltung-zurich-8400-winterthur"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -7885,7 +8007,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T23:11:32.446Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:32.446Z"
+      "firstSeenAt": "2026-12-16T23:11:32.446Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hauswart-in-kanton-zuerich-8400-winterthur"
+        ],
+        "en": [
+          "hauswart-in-kanton-zuerich-8400-winterthur"
+        ],
+        "fr": [
+          "hauswart-in-kanton-zuerich-8400-winterthur"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-851610c8202d",
@@ -7977,7 +8110,7 @@
       "slugByLocale": {
         "it": "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil-19be150337",
         "en": "property-assistant-caretaker-kantonale-verwaltung-zurich-wadenswil",
-        "de": "objektassistent-in-hauswart-in-kanton-zuerich-wadenswil",
+        "de": "objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-wadenswil",
         "fr": "assistant-e-d-objet-concierge-kantonale-verwaltung-zurich-wadenswil"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -8027,8 +8160,7 @@
       "pensum": "80 - 100%",
       "previousSlugs": [
         "objektassistent-in-hauswart-in-kanton-zuerich-wadenswil",
-        "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil",
-        "objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-wadenswil"
+        "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8036,7 +8168,7 @@
           "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil"
         ],
         "de": [
-          "objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-wadenswil"
+          "objektassistent-in-hauswart-in-kanton-zuerich-wadenswil"
         ]
       },
       "firstSeenAt": "2026-11-02T22:01:47.545Z",
@@ -9181,12 +9313,12 @@
     },
     {
       "id": "kanton-zuerich-cc4f86d27d75",
-      "slug": "leitung-medizinischer-dienst-kanton-zuerich-winterthur",
+      "slug": "responsabile-del-servizio-medico-kantonale-verwaltung-zurich-winterthur",
       "slugByLocale": {
         "de": "leitung-medizinischer-dienst-kanton-zuerich-winterthur",
-        "it": "leitung-medizinischer-dienst-kanton-zuerich-winterthur",
-        "en": "leitung-medizinischer-dienst-kanton-zuerich-winterthur",
-        "fr": "leitung-medizinischer-dienst-kanton-zuerich-winterthur"
+        "it": "responsabile-del-servizio-medico-kantonale-verwaltung-zurich-winterthur",
+        "en": "head-of-medical-service-kantonale-verwaltung-zurich-winterthur",
+        "fr": "chef-du-service-medical-kantonale-verwaltung-zurich-winterthur"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -9252,7 +9384,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:26.211Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:26.211Z"
+      "firstSeenAt": "2026-12-16T23:11:26.211Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-medizinischer-dienst-kanton-zuerich-winterthur"
+        ],
+        "en": [
+          "leitung-medizinischer-dienst-kanton-zuerich-winterthur"
+        ],
+        "fr": [
+          "leitung-medizinischer-dienst-kanton-zuerich-winterthur"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-f87fa9bc66e7",
@@ -9338,12 +9481,12 @@
     },
     {
       "id": "kanton-zuerich-838689e68114",
-      "slug": "teamleiter-in-betreuung-sicherheit-kanton-zuerich-affoltern-am-albis",
+      "slug": "responsabile-del-team-assistenza-e-sicurezza-kantonale-verwaltung-zurich-affoltern-am-albis",
       "slugByLocale": {
         "de": "teamleiter-in-betreuung-sicherheit-kanton-zuerich-affoltern-am-albis",
-        "it": "teamleiter-in-betreuung-sicherheit-kanton-zuerich-affoltern-am-albis",
-        "en": "teamleiter-in-betreuung-sicherheit-kanton-zuerich-affoltern-am-albis",
-        "fr": "teamleiter-in-betreuung-sicherheit-kanton-zuerich-affoltern-am-albis"
+        "it": "responsabile-del-team-assistenza-e-sicurezza-kantonale-verwaltung-zurich-affoltern-am-albis",
+        "en": "team-leader-welfare-safety-kantonale-verwaltung-zurich-affoltern-am-albis",
+        "fr": "chef-fe-d-equipe-accompagnement-et-securite-kantonale-verwaltung-zurich-affoltern-am-albis"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -9409,16 +9552,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:25.448Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:25.448Z"
+      "firstSeenAt": "2026-12-16T23:11:25.448Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-betreuung-sicherheit-kanton-zuerich-affoltern-am-albis"
+        ],
+        "en": [
+          "teamleiter-in-betreuung-sicherheit-kanton-zuerich-affoltern-am-albis"
+        ],
+        "fr": [
+          "teamleiter-in-betreuung-sicherheit-kanton-zuerich-affoltern-am-albis"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-705fd0fb6a8c",
-      "slug": "aufseher-in-betreuer-in-kanton-zuerich-regensdorf",
+      "slug": "sorvegliante-e-assistente-kantonale-verwaltung-zurich-regensdorf",
       "slugByLocale": {
         "de": "aufseher-in-betreuer-in-kanton-zuerich-regensdorf",
-        "it": "aufseher-in-betreuer-in-kanton-zuerich-regensdorf",
-        "en": "aufseher-in-betreuer-in-kanton-zuerich-regensdorf",
-        "fr": "aufseher-in-betreuer-in-kanton-zuerich-regensdorf"
+        "it": "sorvegliante-e-assistente-kantonale-verwaltung-zurich-regensdorf",
+        "en": "supervisor-caregiver-kantonale-verwaltung-zurich-regensdorf",
+        "fr": "surveillant-e-et-accompagnateur-rice-kantonale-verwaltung-zurich-regensdorf"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -9484,7 +9638,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:11:25.044Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-28T05:30:05.264Z"
+      "firstSeenAt": "2026-08-28T05:30:05.264Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aufseher-in-betreuer-in-kanton-zuerich-regensdorf"
+        ],
+        "en": [
+          "aufseher-in-betreuer-in-kanton-zuerich-regensdorf"
+        ],
+        "fr": [
+          "aufseher-in-betreuer-in-kanton-zuerich-regensdorf"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-8c9157282171",
@@ -9570,12 +9735,12 @@
     },
     {
       "id": "kanton-zuerich-898ce87ba004",
-      "slug": "teamleitung-vermittlung-koordination-kanton-zuerich-zurich",
+      "slug": "team-management-mediation-coordination-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "teamleitung-vermittlung-koordination-kanton-zuerich-zurich",
-        "it": "teamleitung-vermittlung-koordination-kanton-zuerich-zurich",
+        "it": "team-management-mediation-coordination-kantonale-verwaltung-zurich-zurich",
         "en": "teamleitung-vermittlung-koordination-kanton-zuerich-zurich",
-        "fr": "teamleitung-vermittlung-koordination-kanton-zuerich-zurich"
+        "fr": "gestion-d-equipe-mediation-coordination-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -9641,7 +9806,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:24.050Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:24.050Z"
+      "firstSeenAt": "2026-12-16T23:11:24.050Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleitung-vermittlung-koordination-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "teamleitung-vermittlung-koordination-kanton-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-6124866c6dfb",
@@ -9649,8 +9822,8 @@
       "slugByLocale": {
         "de": "lehrstelle-als-entwickler-in-digitales-business-efz-2027-kanton-zuerich-zurich",
         "it": "apprendistato-come-entwickler-in-digitales-business-cfc-2027-kantonale-verwaltung-zurich",
-        "en": "lehrstelle-als-entwickler-in-digitales-business-efz-2027-kanton-zuerich-zurich",
-        "fr": "lehrstelle-als-entwickler-in-digitales-business-efz-2027-kanton-zuerich-zurich"
+        "en": "apprenticeship-as-a-digital-business-developer-efz-2027-kantonale-verwaltung-zurich-zurich",
+        "fr": "place-d-apprentissage-de-developpeur-euse-en-business-numerique-cfc-2027-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -9701,6 +9874,12 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-als-entwickler-in-digitales-business-efz-2027-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "lehrstelle-als-entwickler-in-digitales-business-efz-2027-kanton-zuerich-zurich"
+        ],
+        "fr": [
           "lehrstelle-als-entwickler-in-digitales-business-efz-2027-kanton-zuerich-zurich"
         ]
       },
@@ -10400,8 +10579,8 @@
       "slugByLocale": {
         "de": "ict-supporter-in-und-praxisbildner-in-kanton-zuerich-zurich",
         "it": "ict-supporter-in-e-praxisbildner-in-kantonale-verwaltung-zurich",
-        "en": "ict-supporter-in-und-praxisbildner-in-kanton-zuerich-zurich",
-        "fr": "ict-supporter-in-und-praxisbildner-in-kanton-zuerich-zurich"
+        "en": "ict-supporter-and-practical-trainer-kantonale-verwaltung-zurich-zurich",
+        "fr": "support-tic-et-formateur-formatrice-en-entreprise-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -10453,6 +10632,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ict-supporter-in-und-praxisbildner-in-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "ict-supporter-in-und-praxisbildner-in-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "ict-supporter-in-und-praxisbildner-in-kanton-zuerich-zurich"
         ]
       },
       "previousSlugs": [
@@ -10479,12 +10664,12 @@
     },
     {
       "id": "kanton-zuerich-69a81613a905",
-      "slug": "psychologin-psychologe-kanton-zuerich-zurich",
+      "slug": "psicologo-psicologo-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "psychologin-psychologe-kanton-zuerich-zurich",
-        "it": "psychologin-psychologe-kanton-zuerich-zurich",
-        "en": "psychologin-psychologe-kanton-zuerich-zurich",
-        "fr": "psychologin-psychologe-kanton-zuerich-zurich"
+        "it": "psicologo-psicologo-kantonale-verwaltung-zurich-zurich",
+        "en": "psychologist-psychologist-kantonale-verwaltung-zurich-zurich",
+        "fr": "psychologue-psychologue-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -10550,7 +10735,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:19.629Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:19.629Z"
+      "firstSeenAt": "2026-12-16T23:11:19.629Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologin-psychologe-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "psychologin-psychologe-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "psychologin-psychologe-kanton-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-655bc115bc4c",
@@ -11337,12 +11533,12 @@
     },
     {
       "id": "kanton-zuerich-85bc919e050f",
-      "slug": "koch-kochin-kanton-zuerich-hinwil",
+      "slug": "cuocere-cucinare-kantonale-verwaltung-zurich-hinwil",
       "slugByLocale": {
         "de": "koch-kochin-kanton-zuerich-hinwil",
-        "it": "koch-kochin-kanton-zuerich-hinwil",
-        "en": "koch-kochin-kanton-zuerich-hinwil",
-        "fr": "koch-kochin-kanton-zuerich-hinwil"
+        "it": "cuocere-cucinare-kantonale-verwaltung-zurich-hinwil",
+        "en": "cook-cook-kantonale-verwaltung-zurich-hinwil",
+        "fr": "cuire-faire-cuire-kantonale-verwaltung-zurich-hinwil"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -11408,7 +11604,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:11:15.836Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-24T10:22:02.938Z"
+      "firstSeenAt": "2026-08-24T10:22:02.938Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-kochin-kanton-zuerich-hinwil"
+        ],
+        "en": [
+          "koch-kochin-kanton-zuerich-hinwil"
+        ],
+        "fr": [
+          "koch-kochin-kanton-zuerich-hinwil"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-6176cae40283",
@@ -12019,7 +12226,7 @@
       "slugByLocale": {
         "it": "assistente-d-automobile-kantonale-verwaltung-zurich-urdorf-63c75e4324",
         "en": "automotive-assistant-kantonale-verwaltung-zurich-urdorf",
-        "de": "automobil-assistent-in-kanton-zuerich-urdorf",
+        "de": "automobil-assistent-in-kantonale-verwaltung-zurich-urdorf",
         "fr": "assistant-e-automobile-kantonale-verwaltung-zurich-urdorf"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -12069,8 +12276,7 @@
       "pensum": "100%",
       "previousSlugs": [
         "automobil-assistent-in-kanton-zuerich-urdorf",
-        "assistente-d-automobile-kantonale-verwaltung-zurich-urdorf",
-        "automobil-assistent-in-kantonale-verwaltung-zurich-urdorf"
+        "assistente-d-automobile-kantonale-verwaltung-zurich-urdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -12078,7 +12284,7 @@
           "assistente-d-automobile-kantonale-verwaltung-zurich-urdorf"
         ],
         "de": [
-          "automobil-assistent-in-kantonale-verwaltung-zurich-urdorf"
+          "automobil-assistent-in-kanton-zuerich-urdorf"
         ]
       },
       "firstSeenAt": "2026-10-12T21:30:12.975Z",
@@ -13905,7 +14111,7 @@
     },
     {
       "id": "kanton-zuerich-6178f73a0ffc",
-      "slug": "manutenzione-autostradale-specializzata-kantonale-verwaltung-zurich-winterthur-ecd91dd590",
+      "slug": "manutenzione-autostradale-specializzata-kantonale-verwaltung-zurich-winterthur",
       "slugByLocale": {
         "it": "manutenzione-autostradale-specializzata-kantonale-verwaltung-zurich-winterthur",
         "en": "specialist-motorway-maintenance-kantonale-verwaltung-zurich-winterthur",
@@ -13959,11 +14165,13 @@
       "pensumMax": 100,
       "pensum": "80 - 100%",
       "previousSlugs": [
-        "facharbeiter-in-autobahnunterhalt-kanton-zuerich-winterthur"
+        "facharbeiter-in-autobahnunterhalt-kanton-zuerich-winterthur",
+        "manutenzione-autostradale-specializzata-kantonale-verwaltung-zurich-winterthur-ecd91dd590"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "facharbeiter-in-autobahnunterhalt-kanton-zuerich-winterthur"
+          "facharbeiter-in-autobahnunterhalt-kanton-zuerich-winterthur",
+          "manutenzione-autostradale-specializzata-kantonale-verwaltung-zurich-winterthur-ecd91dd590"
         ]
       },
       "firstSeenAt": "2026-09-19T23:06:40.337Z",
@@ -14357,7 +14565,7 @@
     },
     {
       "id": "kanton-zuerich-6580264e8e6a",
-      "slug": "custode-funzione-di-sostituzione-regione-2-kantonale-verwaltung-zurich-zurich-11360e184a",
+      "slug": "custode-funzione-di-sostituzione-regione-2-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "it": "custode-funzione-di-sostituzione-regione-2-kantonale-verwaltung-zurich-zurich",
         "en": "caretaker-cover-role-region-2-kantonale-verwaltung-zurich-zurich",
@@ -14412,12 +14620,14 @@
       "pensum": "80 - 100%",
       "previousSlugs": [
         "hauswart-in-springerfunktion-region-2-kanton-zuerich-zurich",
-        "hauswart-in-springerfunktion-region-2-kantonale-verwaltung-zurich-zurich"
+        "hauswart-in-springerfunktion-region-2-kantonale-verwaltung-zurich-zurich",
+        "custode-funzione-di-sostituzione-regione-2-kantonale-verwaltung-zurich-zurich-11360e184a"
       ],
       "previousSlugsByLocale": {
         "it": [
           "hauswart-in-springerfunktion-region-2-kanton-zuerich-zurich",
-          "hauswart-in-springerfunktion-region-2-kantonale-verwaltung-zurich-zurich"
+          "hauswart-in-springerfunktion-region-2-kantonale-verwaltung-zurich-zurich",
+          "custode-funzione-di-sostituzione-regione-2-kantonale-verwaltung-zurich-zurich-11360e184a"
         ],
         "en": [
           "hauswart-in-springerfunktion-region-2-kantonale-verwaltung-zurich-zurich"

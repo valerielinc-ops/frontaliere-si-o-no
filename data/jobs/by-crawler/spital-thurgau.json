@@ -14199,12 +14199,12 @@
     },
     {
       "id": "spital-thurgau-64528f527bf5",
-      "slug": "hr-specialist-stgag-ch",
+      "slug": "risorse-umane-specialista-spital-thurgau-stgag-kantonsspital-frauenfeld",
       "slugByLocale": {
         "de": "hr-specialist-stgag-ch",
-        "it": "hr-specialist-stgag-ch",
+        "it": "risorse-umane-specialista-spital-thurgau-stgag-kantonsspital-frauenfeld",
         "en": "hr-specialist-stgag-ch",
-        "fr": "hr-specialist-stgag-ch"
+        "fr": "ressources-humaines-specialiste-spital-thurgau-stgag-kantonsspital-frauenfeld"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -14269,7 +14269,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:41:23.444Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:41:23.444Z"
+      "firstSeenAt": "2026-12-16T23:41:23.444Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-specialist-stgag-ch"
+        ],
+        "fr": [
+          "hr-specialist-stgag-ch"
+        ]
+      }
     },
     {
       "id": "spital-thurgau-ced621b65b4a",
@@ -14277,8 +14285,8 @@
       "slugByLocale": {
         "de": "senior-projektleiter-in-immobilienmanagement-stgag-ch",
         "it": "senior-responsabile-di-progetto-immobilienmanagement-spital-thurgau-stgag-kantonsspital-frauenfeld",
-        "en": "senior-projektleiter-in-immobilienmanagement-stgag-ch",
-        "fr": "senior-projektleiter-in-immobilienmanagement-stgag-ch"
+        "en": "senior-project-manager-immobilienmanagement-spital-thurgau-stgag-kantonsspital-frauenfeld",
+        "fr": "senior-chef-de-projet-immobilienmanagement-spital-thurgau-stgag-kantonsspital-frauenfeld"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -14327,6 +14335,12 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
+          "senior-projektleiter-in-immobilienmanagement-stgag-ch"
+        ],
+        "en": [
+          "senior-projektleiter-in-immobilienmanagement-stgag-ch"
+        ],
+        "fr": [
           "senior-projektleiter-in-immobilienmanagement-stgag-ch"
         ]
       },

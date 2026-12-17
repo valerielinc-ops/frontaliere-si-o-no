@@ -2920,10 +2920,10 @@
     },
     {
       "id": "senevita-11996e1791b9",
-      "slug": "dipl-pflegefachperson-hf-dnii-w-m-60-100-senevita-bs-basel",
+      "slug": "infermiera-hf-dnii-m-f-60-100-senevita-bs-basel",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-dnii-w-m-60-100-senevita-bs-basel",
-        "it": "dipl-pflegefachperson-hf-dnii-w-m-60-100-senevita-bs-basel",
+        "it": "infermiera-hf-dnii-m-f-60-100-senevita-bs-basel",
         "en": "dipl-pflegefachperson-hf-dnii-w-m-60-100-senevita-bs-basel",
         "fr": "dipl-pflegefachperson-hf-dnii-w-m-60-100-senevita-bs-basel"
       },
@@ -2987,7 +2987,12 @@
       "streetAddress": "BS Basel",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:26:38.232Z"
+      "firstSeenAt": "2026-12-16T23:26:38.232Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-dnii-w-m-60-100-senevita-bs-basel"
+        ]
+      }
     },
     {
       "id": "senevita-5a84f60b0679",
@@ -19810,9 +19815,9 @@
     },
     {
       "id": "senevita-10ae4718ea7c",
-      "slug": "servizio-di-assistenza-80-100-senevita-fr-murten-bcf0226dfd",
+      "slug": "servizio-di-assistenza-80-100-senevita-fr-murten",
       "slugByLocale": {
-        "it": "servizio-di-assistenza-80-100-senevita-fr-murten-bcf0226dfd",
+        "it": "servizio-di-assistenza-80-100-senevita-fr-murten",
         "en": "care-service-80-100-senevita-fr-murten",
         "de": "pflegedienstleitung-80-100-senevita-fr-murten",
         "fr": "service-de-soins-80-100-senevita-fr-murten"
@@ -19861,12 +19866,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "pflegedienstleitung-80-100-senevita-fr-murten",
-        "servizio-di-assistenza-80-100-senevita-fr-murten"
+        "servizio-di-assistenza-80-100-senevita-fr-murten-bcf0226dfd"
       ],
       "previousSlugsByLocale": {
         "it": [
           "pflegedienstleitung-80-100-senevita-fr-murten",
-          "servizio-di-assistenza-80-100-senevita-fr-murten"
+          "servizio-di-assistenza-80-100-senevita-fr-murten-bcf0226dfd"
         ],
         "en": [
           "pflegedienstleitung-80-100-senevita-fr-murten"

@@ -14249,7 +14249,7 @@
       "slugByLocale": {
         "it": "segreteria-mpa-neonatologia-40-50-luzerner-kantonsspital-luks-luzern",
         "en": "mpa-secretariat-neonatology-40-50-luzerner-kantonsspital-luks-luzern",
-        "de": "mpa-sekretariat-neonatologie-40-50-luks-luzern",
+        "de": "mpa-sekretariat-neonatologie-40-50-luzerner-kantonsspital-luks-luzern",
         "fr": "secretariat-de-l-amp-neonatologie-40-50-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
@@ -14295,15 +14295,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mpa-sekretariat-neonatologie-40-50-luks-luzern",
-        "mpa-sekretariat-neonatologie-40-50-luzerner-kantonsspital-luks-luzern"
+        "mpa-sekretariat-neonatologie-40-50-luks-luzern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mpa-sekretariat-neonatologie-40-50-luks-luzern"
         ],
         "de": [
-          "mpa-sekretariat-neonatologie-40-50-luzerner-kantonsspital-luks-luzern"
+          "mpa-sekretariat-neonatologie-40-50-luks-luzern"
         ]
       },
       "firstSeenAt": "2026-07-13T12:38:51.532Z",
@@ -16644,12 +16643,12 @@
     },
     {
       "id": "luks-d33cebe6995d",
-      "slug": "arztsekretarin-arztsekretar-augenklinik-80-luks-luzern",
+      "slug": "sottosegretario-medico-medico-eye-clinic-80-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "arztsekretarin-arztsekretar-augenklinik-80-luks-luzern",
-        "it": "arztsekretarin-arztsekretar-augenklinik-80-luks-luzern",
-        "en": "arztsekretarin-arztsekretar-augenklinik-80-luks-luzern",
-        "fr": "arztsekretarin-arztsekretar-augenklinik-80-luks-luzern"
+        "it": "sottosegretario-medico-medico-eye-clinic-80-luzerner-kantonsspital-luks-luzern",
+        "en": "medical-secretary-medical-secretary-eye-clinic-80-luzerner-kantonsspital-luks-luzern",
+        "fr": "secretaire-medical-secretaire-medical-clinique-oculaire-80-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -16711,16 +16710,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:41:22.113Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:41:22.113Z"
+      "firstSeenAt": "2026-12-16T23:41:22.113Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-arztsekretar-augenklinik-80-luks-luzern"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-augenklinik-80-luks-luzern"
+        ],
+        "fr": [
+          "arztsekretarin-arztsekretar-augenklinik-80-luks-luzern"
+        ]
+      }
     },
     {
       "id": "luks-5721d01b9a48",
-      "slug": "fachperson-gesundheit-tagesklinik-augenklinik-60-luks-luzern",
+      "slug": "specialist-health-day-clinic-eye-clinic-60-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "fachperson-gesundheit-tagesklinik-augenklinik-60-luks-luzern",
-        "it": "fachperson-gesundheit-tagesklinik-augenklinik-60-luks-luzern",
+        "it": "specialist-health-day-clinic-eye-clinic-60-luzerner-kantonsspital-luks-luzern",
         "en": "fachperson-gesundheit-tagesklinik-augenklinik-60-luks-luzern",
-        "fr": "fachperson-gesundheit-tagesklinik-augenklinik-60-luks-luzern"
+        "fr": "clinique-specialisee-de-jour-en-sante-clinique-oculaire-60-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -16782,7 +16792,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:41:22.111Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:41:22.111Z"
+      "firstSeenAt": "2026-12-16T23:41:22.111Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-tagesklinik-augenklinik-60-luks-luzern"
+        ],
+        "fr": [
+          "fachperson-gesundheit-tagesklinik-augenklinik-60-luks-luzern"
+        ]
+      }
     },
     {
       "id": "luks-f2d92cd3f69b",
@@ -16865,12 +16883,12 @@
     },
     {
       "id": "luks-97e8bae8f180",
-      "slug": "logopadin-logopade-hno-50-luks-luzern",
+      "slug": "terapeuta-del-discorso-terapeuta-del-discorso-hno-50-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "logopadin-logopade-hno-50-luks-luzern",
-        "it": "logopadin-logopade-hno-50-luks-luzern",
-        "en": "logopadin-logopade-hno-50-luks-luzern",
-        "fr": "logopadin-logopade-hno-50-luks-luzern"
+        "it": "terapeuta-del-discorso-terapeuta-del-discorso-hno-50-luzerner-kantonsspital-luks-luzern",
+        "en": "speech-therapist-speech-therapist-hno-50-luzerner-kantonsspital-luks-luzern",
+        "fr": "orthophoniste-orthophoniste-hno-50-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -16932,16 +16950,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:41:22.105Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:41:22.105Z"
+      "firstSeenAt": "2026-12-16T23:41:22.105Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "logopadin-logopade-hno-50-luks-luzern"
+        ],
+        "en": [
+          "logopadin-logopade-hno-50-luks-luzern"
+        ],
+        "fr": [
+          "logopadin-logopade-hno-50-luks-luzern"
+        ]
+      }
     },
     {
       "id": "luks-e42dfcb15d67",
-      "slug": "teamleiterin-teamleiter-ambulatorium-kardiologie-80-100-luks-luzern",
+      "slug": "team-leader-ambulatorium-cardiology-80-100-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "teamleiterin-teamleiter-ambulatorium-kardiologie-80-100-luks-luzern",
-        "it": "teamleiterin-teamleiter-ambulatorium-kardiologie-80-100-luks-luzern",
+        "it": "team-leader-ambulatorium-cardiology-80-100-luzerner-kantonsspital-luks-luzern",
         "en": "teamleiterin-teamleiter-ambulatorium-kardiologie-80-100-luks-luzern",
-        "fr": "teamleiterin-teamleiter-ambulatorium-kardiologie-80-100-luks-luzern"
+        "fr": "chef-d-equipe-cardiologie-ambulatoire-80-100-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -17003,16 +17032,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:41:22.103Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:41:22.103Z"
+      "firstSeenAt": "2026-12-16T23:41:22.103Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiterin-teamleiter-ambulatorium-kardiologie-80-100-luks-luzern"
+        ],
+        "fr": [
+          "teamleiterin-teamleiter-ambulatorium-kardiologie-80-100-luks-luzern"
+        ]
+      }
     },
     {
       "id": "luks-893afcc3d902",
-      "slug": "leiterin-leiter-spital-luzern-100-luzerner-kantonsspital-luks-luzern",
+      "slug": "responsabile-ospedale-lucerne-100-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "leiterin-leiter-spital-luzern-100-luks-luzern",
-        "it": "leiterin-leiter-spital-luzern-100-luzerner-kantonsspital-luks-luzern",
-        "en": "leiterin-leiter-spital-luzern-100-luks-luzern",
-        "fr": "leiterin-leiter-spital-luzern-100-luks-luzern"
+        "it": "responsabile-ospedale-lucerne-100-luzerner-kantonsspital-luks-luzern",
+        "en": "head-of-hospital-lucerne-100-luzerner-kantonsspital-luks-luzern",
+        "fr": "chef-de-l-hopital-lucerne-100-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -17060,11 +17097,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiterin-leiter-spital-luzern-100-luks-luzern",
+          "leiterin-leiter-spital-luzern-100-luzerner-kantonsspital-luks-luzern"
+        ],
+        "en": [
+          "leiterin-leiter-spital-luzern-100-luks-luzern"
+        ],
+        "fr": [
           "leiterin-leiter-spital-luzern-100-luks-luzern"
         ]
       },
       "previousSlugs": [
-        "leiterin-leiter-spital-luzern-100-luks-luzern"
+        "leiterin-leiter-spital-luzern-100-luks-luzern",
+        "leiterin-leiter-spital-luzern-100-luzerner-kantonsspital-luks-luzern"
       ],
       "salaryMin": 117000,
       "salaryMax": 163000,
@@ -17175,7 +17220,7 @@
       "slugByLocale": {
         "de": "fage-oder-mpa-sekretariat-pneumologie-80-luks-sursee",
         "it": "fage-o-mpa-sekretariat-pneumologie-80-luzerner-kantonsspital-luks-sursee",
-        "en": "fage-oder-mpa-sekretariat-pneumologie-80-luks-sursee",
+        "en": "fage-or-mpa-secretariat-pneumology-80-luzerner-kantonsspital-luks-sursee",
         "fr": "fage-oder-mpa-sekretariat-pneumologie-80-luks-sursee"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
@@ -17224,6 +17269,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fage-oder-mpa-sekretariat-pneumologie-80-luks-sursee"
+        ],
+        "en": [
           "fage-oder-mpa-sekretariat-pneumologie-80-luks-sursee"
         ]
       },
@@ -17334,10 +17382,10 @@
     },
     {
       "id": "luks-f9f41f2e5b78",
-      "slug": "medizinische-praxisassistentin-medizinischer-praxisassistent-40-60-luks-luzern",
+      "slug": "assistente-di-pratica-medica-assistente-medico-40-60-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "medizinische-praxisassistentin-medizinischer-praxisassistent-40-60-luks-luzern",
-        "it": "medizinische-praxisassistentin-medizinischer-praxisassistent-40-60-luks-luzern",
+        "it": "assistente-di-pratica-medica-assistente-medico-40-60-luzerner-kantonsspital-luks-luzern",
         "en": "medizinische-praxisassistentin-medizinischer-praxisassistent-40-60-luks-luzern",
         "fr": "medizinische-praxisassistentin-medizinischer-praxisassistent-40-60-luks-luzern"
       },
@@ -17401,7 +17449,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-15T23:41:22.087Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-25T22:51:52.390Z"
+      "firstSeenAt": "2026-06-25T22:51:52.390Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-40-60-luks-luzern"
+        ]
+      }
     },
     {
       "id": "luks-65fb5d14ffd7",
@@ -17585,8 +17638,8 @@
       "slugByLocale": {
         "de": "abteilungsleiterin-abteilungsleiter-ambulatorien-hamatologie-und-medizinische-onkologie-80",
         "it": "abteilungsleiterin-abteilungsleiter-ambulatorien-hamatologie-e-medizinische-onkologie-80-100-luzerner-kantonsspital-luks-luzern",
-        "en": "abteilungsleiterin-abteilungsleiter-ambulatorien-hamatologie-und-medizinische-onkologie-80",
-        "fr": "abteilungsleiterin-abteilungsleiter-ambulatorien-hamatologie-und-medizinische-onkologie-80"
+        "en": "head-of-department-head-of-department-ambulatories-hematology-and-medical-oncology-80-100-luzerner-kantonsspital-luks",
+        "fr": "chef-de-departement-chef-de-departement-ambulatoires-hematologie-et-oncologie-medicale-80-100-luzerner-kantonsspital"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -17635,6 +17688,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "abteilungsleiterin-abteilungsleiter-ambulatorien-hamatologie-und-medizinische-onkologie-80"
+        ],
+        "en": [
+          "abteilungsleiterin-abteilungsleiter-ambulatorien-hamatologie-und-medizinische-onkologie-80"
+        ],
+        "fr": [
           "abteilungsleiterin-abteilungsleiter-ambulatorien-hamatologie-und-medizinische-onkologie-80"
         ]
       },
@@ -17917,8 +17976,8 @@
       "slugByLocale": {
         "de": "teamleiterin-teamleiter-pflege-70-100-fur-bettenstation-mit-schwerpunkt-kardiologie",
         "it": "teamleiterin-teamleiter-pflege-70-100-per-bettenstation-con-schwerpunkt-kardiologie-angiologie-pneumologie-e-allgemeine-innere-medizin-luzerner-kantonsspital-luks-luzern",
-        "en": "teamleiterin-teamleiter-pflege-70-100-fur-bettenstation-mit-schwerpunkt-kardiologie",
-        "fr": "teamleiterin-teamleiter-pflege-70-100-fur-bettenstation-mit-schwerpunkt-kardiologie"
+        "en": "team-leader-team-leader-care-70-100-for-bed-station-with-focus-on-cardiology-angiology-pneumology-and-general-internal",
+        "fr": "chef-d-equipe-chef-d-equipe-soins-70-100-pour-la-station-de-lit-avec-l-accent-sur-la-cardiologie-l-angiologie-la"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -17967,6 +18026,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "teamleiterin-teamleiter-pflege-70-100-fur-bettenstation-mit-schwerpunkt-kardiologie"
+        ],
+        "en": [
+          "teamleiterin-teamleiter-pflege-70-100-fur-bettenstation-mit-schwerpunkt-kardiologie"
+        ],
+        "fr": [
           "teamleiterin-teamleiter-pflege-70-100-fur-bettenstation-mit-schwerpunkt-kardiologie"
         ]
       },
@@ -18183,12 +18248,12 @@
     },
     {
       "id": "luks-114882ba5f43",
-      "slug": "strategist-for-clinical-informatics-80-100-luks-luzern",
+      "slug": "strategista-per-informatica-clinica-80-100-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "strategist-for-clinical-informatics-80-100-luks-luzern",
-        "it": "strategist-for-clinical-informatics-80-100-luks-luzern",
+        "it": "strategista-per-informatica-clinica-80-100-luzerner-kantonsspital-luks-luzern",
         "en": "strategist-for-clinical-informatics-80-100-luks-luzern",
-        "fr": "strategist-for-clinical-informatics-80-100-luks-luzern"
+        "fr": "strategiste-en-informatique-clinique-80-100-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -18251,16 +18316,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:41:21.987Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:41:21.987Z"
+      "firstSeenAt": "2026-12-16T23:41:21.987Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "strategist-for-clinical-informatics-80-100-luks-luzern"
+        ],
+        "fr": [
+          "strategist-for-clinical-informatics-80-100-luks-luzern"
+        ]
+      }
     },
     {
       "id": "luks-435fe312bcf4",
-      "slug": "sachbearbeiterin-sachbearbeiter-bettenstation-augenklinik-80-luks-luzern",
+      "slug": "personale-personale-bed-station-eye-clinic-80-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-bettenstation-augenklinik-80-luks-luzern",
-        "it": "sachbearbeiterin-sachbearbeiter-bettenstation-augenklinik-80-luks-luzern",
-        "en": "sachbearbeiterin-sachbearbeiter-bettenstation-augenklinik-80-luks-luzern",
-        "fr": "sachbearbeiterin-sachbearbeiter-bettenstation-augenklinik-80-luks-luzern"
+        "it": "personale-personale-bed-station-eye-clinic-80-luzerner-kantonsspital-luks-luzern",
+        "en": "personnel-personnel-bed-station-eye-clinic-80-luzerner-kantonsspital-luks-luzern",
+        "fr": "personnel-centre-de-consultation-des-yeux-de-la-station-de-lits-de-personnel-80-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -18322,7 +18395,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:41:21.980Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:41:21.980Z"
+      "firstSeenAt": "2026-12-16T23:41:21.980Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-bettenstation-augenklinik-80-luks-luzern"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-bettenstation-augenklinik-80-luks-luzern"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-bettenstation-augenklinik-80-luks-luzern"
+        ]
+      }
     },
     {
       "id": "luks-c59edaaeb06e",
@@ -18417,8 +18501,8 @@
       "slugByLocale": {
         "de": "leiterin-leiter-pflege-und-therapien-und-mitglied-der-standortleitung-spital-wolhusen-80",
         "it": "leiterin-leiter-pflege-e-therapien-e-mitglied-der-standortleitung-spital-wolhusen-80-100-luzerner-kantonsspital-luks-wolhusen",
-        "en": "leiterin-leiter-pflege-und-therapien-und-mitglied-der-standortleitung-spital-wolhusen-80",
-        "fr": "leiterin-leiter-pflege-und-therapien-und-mitglied-der-standortleitung-spital-wolhusen-80"
+        "en": "head-of-care-and-therapies-and-member-of-site-management-spital-wolhusen-80-100-luzerner-kantonsspital-luks-wolhusen",
+        "fr": "chef-des-soins-et-des-therapies-et-membre-de-la-gestion-du-site-spital-wolhusen-80-100-luzerner-kantonsspital-luks"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -18467,6 +18551,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiterin-leiter-pflege-und-therapien-und-mitglied-der-standortleitung-spital-wolhusen-80"
+        ],
+        "en": [
+          "leiterin-leiter-pflege-und-therapien-und-mitglied-der-standortleitung-spital-wolhusen-80"
+        ],
+        "fr": [
           "leiterin-leiter-pflege-und-therapien-und-mitglied-der-standortleitung-spital-wolhusen-80"
         ]
       },
@@ -18572,12 +18662,12 @@
     },
     {
       "id": "luks-54b4ae5e61b6",
-      "slug": "pflegeassistentin-pflegeassistent-patientenbegleitdienst-80-100-luks-sursee",
+      "slug": "assistente-infermieristico-assistente-di-assistenza-paziente-80-100-luzerner-kantonsspital-luks-sursee",
       "slugByLocale": {
         "de": "pflegeassistentin-pflegeassistent-patientenbegleitdienst-80-100-luks-sursee",
-        "it": "pflegeassistentin-pflegeassistent-patientenbegleitdienst-80-100-luks-sursee",
-        "en": "pflegeassistentin-pflegeassistent-patientenbegleitdienst-80-100-luks-sursee",
-        "fr": "pflegeassistentin-pflegeassistent-patientenbegleitdienst-80-100-luks-sursee"
+        "it": "assistente-infermieristico-assistente-di-assistenza-paziente-80-100-luzerner-kantonsspital-luks-sursee",
+        "en": "nursing-assistant-nursing-assistant-patient-support-service-80-100-luzerner-kantonsspital-luks-sursee",
+        "fr": "assistant-infirmier-assistant-infirmier-service-de-soutien-aux-patients-80-100-luzerner-kantonsspital-luks-sursee"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -18639,14 +18729,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:41:21.942Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:41:21.942Z"
+      "firstSeenAt": "2026-12-16T23:41:21.942Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegeassistentin-pflegeassistent-patientenbegleitdienst-80-100-luks-sursee"
+        ],
+        "en": [
+          "pflegeassistentin-pflegeassistent-patientenbegleitdienst-80-100-luks-sursee"
+        ],
+        "fr": [
+          "pflegeassistentin-pflegeassistent-patientenbegleitdienst-80-100-luks-sursee"
+        ]
+      }
     },
     {
       "id": "luks-1f93a13efa68",
-      "slug": "assistentin-assistent-leitung-rettungsdienst-80-100-luks-luzern",
+      "slug": "assistente-assistente-capo-servizio-di-emergenza-80-100-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "assistentin-assistent-leitung-rettungsdienst-80-100-luks-luzern",
-        "it": "assistentin-assistent-leitung-rettungsdienst-80-100-luks-luzern",
+        "it": "assistente-assistente-capo-servizio-di-emergenza-80-100-luzerner-kantonsspital-luks-luzern",
         "en": "assistentin-assistent-leitung-rettungsdienst-80-100-luks-luzern",
         "fr": "assistentin-assistent-leitung-rettungsdienst-80-100-luks-luzern"
       },
@@ -18710,7 +18811,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-15T23:41:21.932Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-15T09:20:27.030Z"
+      "firstSeenAt": "2026-10-15T09:20:27.030Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistentin-assistent-leitung-rettungsdienst-80-100-luks-luzern"
+        ]
+      }
     },
     {
       "id": "luks-c9f0e7f386be",
@@ -18718,8 +18824,8 @@
       "slugByLocale": {
         "de": "leiterin-leiter-betriebsplanung-80-100-luks-luzern",
         "it": "leiterin-leiter-betriebsplanung-80-100-luzerner-kantonsspital-luks-luzern",
-        "en": "leiterin-leiter-betriebsplanung-80-100-luks-luzern",
-        "fr": "leiterin-leiter-betriebsplanung-80-100-luks-luzern"
+        "en": "head-of-operations-planning-80-100-luzerner-kantonsspital-luks-luzern",
+        "fr": "chef-de-la-planification-des-operations-80-100-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -18768,6 +18874,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leiterin-leiter-betriebsplanung-80-100-luks-luzern"
+        ],
+        "en": [
+          "leiterin-leiter-betriebsplanung-80-100-luks-luzern"
+        ],
+        "fr": [
+          "leiterin-leiter-betriebsplanung-80-100-luks-luzern"
         ]
       },
       "previousSlugs": [
@@ -18793,12 +18905,12 @@
     },
     {
       "id": "luks-684b5848b5d9",
-      "slug": "fachspezialistin-fachspezialist-tarife-80-100-luks-luzern",
+      "slug": "specialista-tariffe-specialistiche-80-100-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "fachspezialistin-fachspezialist-tarife-80-100-luks-luzern",
-        "it": "fachspezialistin-fachspezialist-tarife-80-100-luks-luzern",
-        "en": "fachspezialistin-fachspezialist-tarife-80-100-luks-luzern",
-        "fr": "fachspezialistin-fachspezialist-tarife-80-100-luks-luzern"
+        "it": "specialista-tariffe-specialistiche-80-100-luzerner-kantonsspital-luks-luzern",
+        "en": "specialist-specialist-tariffs-80-100-luzerner-kantonsspital-luks-luzern",
+        "fr": "tarifs-specialises-80-100-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -18860,16 +18972,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:41:21.908Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:41:21.908Z"
+      "firstSeenAt": "2026-12-16T23:41:21.908Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialistin-fachspezialist-tarife-80-100-luks-luzern"
+        ],
+        "en": [
+          "fachspezialistin-fachspezialist-tarife-80-100-luks-luzern"
+        ],
+        "fr": [
+          "fachspezialistin-fachspezialist-tarife-80-100-luks-luzern"
+        ]
+      }
     },
     {
       "id": "luks-2354b97e0101",
-      "slug": "fage-patientenkoordination-augenklinik-60-80-luks-luzern",
+      "slug": "fage-coordinamento-paziente-eye-clinic-60-80-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "fage-patientenkoordination-augenklinik-60-80-luks-luzern",
-        "it": "fage-patientenkoordination-augenklinik-60-80-luks-luzern",
-        "en": "fage-patientenkoordination-augenklinik-60-80-luks-luzern",
-        "fr": "fage-patientenkoordination-augenklinik-60-80-luks-luzern"
+        "it": "fage-coordinamento-paziente-eye-clinic-60-80-luzerner-kantonsspital-luks-luzern",
+        "en": "fage-patient-coordination-eye-clinic-60-80-luzerner-kantonsspital-luks-luzern",
+        "fr": "fage-clinique-de-coordination-des-yeux-des-patients-60-80-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -18931,7 +19054,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:41:21.904Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:41:21.904Z"
+      "firstSeenAt": "2026-12-16T23:41:21.904Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fage-patientenkoordination-augenklinik-60-80-luks-luzern"
+        ],
+        "en": [
+          "fage-patientenkoordination-augenklinik-60-80-luks-luzern"
+        ],
+        "fr": [
+          "fage-patientenkoordination-augenklinik-60-80-luks-luzern"
+        ]
+      }
     },
     {
       "id": "luks-21a1f1993b47",
@@ -19103,12 +19237,12 @@
     },
     {
       "id": "luks-cd319e83d82e",
-      "slug": "ergotherapeutin-ergotherapeut-fh-neurozentrum-50-luks-luzern",
+      "slug": "terapeuta-fh-neurocenter-50-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "ergotherapeutin-ergotherapeut-fh-neurozentrum-50-luks-luzern",
-        "it": "ergotherapeutin-ergotherapeut-fh-neurozentrum-50-luks-luzern",
-        "en": "ergotherapeutin-ergotherapeut-fh-neurozentrum-50-luks-luzern",
-        "fr": "ergotherapeutin-ergotherapeut-fh-neurozentrum-50-luks-luzern"
+        "it": "terapeuta-fh-neurocenter-50-luzerner-kantonsspital-luks-luzern",
+        "en": "occupational-therapist-fh-neurocenter-50-luzerner-kantonsspital-luks-luzern",
+        "fr": "ergotherapie-fh-neurocentre-50-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -19170,11 +19304,22 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:41:21.864Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:41:21.864Z"
+      "firstSeenAt": "2026-12-16T23:41:21.864Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ergotherapeutin-ergotherapeut-fh-neurozentrum-50-luks-luzern"
+        ],
+        "en": [
+          "ergotherapeutin-ergotherapeut-fh-neurozentrum-50-luks-luzern"
+        ],
+        "fr": [
+          "ergotherapeutin-ergotherapeut-fh-neurozentrum-50-luks-luzern"
+        ]
+      }
     },
     {
       "id": "luks-afef1e7d8fd3",
-      "slug": "infermieristica-specialista-specialista-di-cura-hf-fh-laboratorio-di-catetere-cardiaco-100-luzerner-kantonsspital-luks-luzern-e79b5c8a69",
+      "slug": "infermieristica-specialista-specialista-di-cura-hf-fh-laboratorio-di-catetere-cardiaco-100-luzerner-kantonsspital-luks",
       "slugByLocale": {
         "it": "infermieristica-specialista-specialista-di-cura-hf-fh-laboratorio-di-catetere-cardiaco-100-luzerner-kantonsspital-luks",
         "en": "nursing-specialist-nursing-specialist-hf-fh-cardiac-catheter-laboratory-100-luzerner-kantonsspital-luks-luzern",
@@ -19225,11 +19370,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "pflegefachfrau-pflegefachmann-hf-fh-herzkatheterlabor-100-luks-luzern"
+        "pflegefachfrau-pflegefachmann-hf-fh-herzkatheterlabor-100-luks-luzern",
+        "infermieristica-specialista-specialista-di-cura-hf-fh-laboratorio-di-catetere-cardiaco-100-luzerner-kantonsspital-luks-luzern-e79b5c8a69"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "pflegefachfrau-pflegefachmann-hf-fh-herzkatheterlabor-100-luks-luzern"
+          "pflegefachfrau-pflegefachmann-hf-fh-herzkatheterlabor-100-luks-luzern",
+          "infermieristica-specialista-specialista-di-cura-hf-fh-laboratorio-di-catetere-cardiaco-100-luzerner-kantonsspital-luks-luzern-e79b5c8a69"
         ],
         "en": [
           "pflegefachfrau-pflegefachmann-hf-fh-herzkatheterlabor-100-luks-luzern"
@@ -19603,7 +19750,7 @@
     },
     {
       "id": "luks-0f837b40888b",
-      "slug": "medico-specialista-in-chirurgia-vascolare-80-100-luzerner-kantonsspital-luks-luzern-f05686735f",
+      "slug": "medico-specialista-in-chirurgia-vascolare-80-100-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "it": "medico-specialista-in-chirurgia-vascolare-80-100-luzerner-kantonsspital-luks-luzern",
         "en": "vascular-surgery-resident-physician-80-100-luzerner-kantonsspital-luks-luzern",
@@ -19688,7 +19835,8 @@
         "segretaria-o-di-studio-medico-specializzata-in-chirurgia-vascolare-60-100-luzerner-kantonsspital-luks-luzern",
         "medical-secretary-mpa-in-vascular-surgery-60-100-luzerner-kantonsspital-luks-luzern",
         "mpa-als-arztsekretarin-arztsekretar-mba-gefasschirurgie-60-100-luks-luzern",
-        "secretaire-medical-mpa-en-chirurgie-vasculaire-60-100-luzerner-kantonsspital-luks-luzern"
+        "secretaire-medical-mpa-en-chirurgie-vasculaire-60-100-luzerner-kantonsspital-luks-luzern",
+        "medico-specialista-in-chirurgia-vascolare-80-100-luzerner-kantonsspital-luks-luzern-f05686735f"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -19696,7 +19844,8 @@
           "segretaria-o-di-studio-medico-specializzata-in-chirurgia-vascolare-60-100-luzerner-kantonsspital-luks-luzern",
           "medical-secretary-mpa-in-vascular-surgery-60-100-luzerner-kantonsspital-luks-luzern",
           "mpa-als-arztsekretarin-arztsekretar-mba-gefasschirurgie-60-100-luks-luzern",
-          "secretaire-medical-mpa-en-chirurgie-vasculaire-60-100-luzerner-kantonsspital-luks-luzern"
+          "secretaire-medical-mpa-en-chirurgie-vasculaire-60-100-luzerner-kantonsspital-luks-luzern",
+          "medico-specialista-in-chirurgia-vascolare-80-100-luzerner-kantonsspital-luks-luzern-f05686735f"
         ],
         "en": [
           "medical-secretary-mpa-in-vascular-surgery-60-100-luzerner-kantonsspital-luks-luzern"

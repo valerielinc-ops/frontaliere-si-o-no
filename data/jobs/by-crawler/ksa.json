@@ -2601,7 +2601,7 @@
     },
     {
       "id": "ksa-4a3dfe29c57c",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-ddd6b0a66a",
+      "slug": "dipl-infermieristica-professionale-infermieristica-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
         "it": "dipl-infermieristica-professionale-infermieristica-kantonsspital-aarau-ksa-aarau",
@@ -2654,7 +2654,8 @@
       "department": "Pilot ohne Motivationsbrief",
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
+          "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-ddd6b0a66a"
         ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthjn"
@@ -2662,7 +2663,8 @@
       },
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthjn"
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthjn",
+        "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-ddd6b0a66a"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -6315,12 +6317,12 @@
     },
     {
       "id": "ksa-b060082192b1",
-      "slug": "oberarztin-oberarzt-forensische-medizin-ksa-ch",
+      "slug": "medico-senior-medicina-legale-senior-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-forensische-medizin-ksa-ch",
-        "it": "oberarztin-oberarzt-forensische-medizin-ksa-ch",
-        "en": "oberarztin-oberarzt-forensische-medizin-ksa-ch",
-        "fr": "oberarztin-oberarzt-forensische-medizin-ksa-ch"
+        "it": "medico-senior-medicina-legale-senior-kantonsspital-aarau-ksa-aarau",
+        "en": "senior-physician-senior-physician-forensic-medicine-kantonsspital-aarau-ksa-aarau",
+        "fr": "medecin-principal-medecin-principal-medecine-legale-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -6383,16 +6385,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:46:54.408Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:46:54.408Z"
+      "firstSeenAt": "2026-12-16T22:46:54.408Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-forensische-medizin-ksa-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-forensische-medizin-ksa-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-forensische-medizin-ksa-ch"
+        ]
+      }
     },
     {
       "id": "ksa-447cf2947059",
-      "slug": "assistenzarztin-assistenzarzt-forensische-medizin-ksa-ch",
+      "slug": "assistente-medico-medicina-legale-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-forensische-medizin-ksa-ch",
-        "it": "assistenzarztin-assistenzarzt-forensische-medizin-ksa-ch",
-        "en": "assistenzarztin-assistenzarzt-forensische-medizin-ksa-ch",
-        "fr": "assistenzarztin-assistenzarzt-forensische-medizin-ksa-ch"
+        "it": "assistente-medico-medicina-legale-kantonsspital-aarau-ksa-aarau",
+        "en": "assistant-doctor-forensic-medicine-kantonsspital-aarau-ksa-aarau",
+        "fr": "medecin-adjoint-en-medecine-legale-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -6455,7 +6468,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:46:54.408Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:46:54.408Z"
+      "firstSeenAt": "2026-12-16T22:46:54.408Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztin-assistenzarzt-forensische-medizin-ksa-ch"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-forensische-medizin-ksa-ch"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-forensische-medizin-ksa-ch"
+        ]
+      }
     },
     {
       "id": "ksa-455217732b9e",
@@ -7057,7 +7081,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-chirurgia-dell-infermiera-kantonsspital-aarau-ksa-aarau-55c6cd",
         "en": "dipl-nurse-nurse-specialist-surgery-kantonsspital-aarau-ksa-aarau",
-        "de": "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch-9zu87u",
+        "de": "dipl-pflegefachfrau-pflegefachmann-chirurgie-kantonsspital-aarau-ksa-aarau",
         "fr": "dipl-chirurgie-infirmiere-infirmiere-kantonsspital-aarau-ksa-aarau-55c6cd"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -7104,8 +7128,7 @@
       "department": "Pilot ohne Motivationsbrief",
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch",
-        "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch-9zu87u",
-        "dipl-pflegefachfrau-pflegefachmann-chirurgie-kantonsspital-aarau-ksa-aarau"
+        "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch-9zu87u"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7114,7 +7137,7 @@
         ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch",
-          "dipl-pflegefachfrau-pflegefachmann-chirurgie-kantonsspital-aarau-ksa-aarau"
+          "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch-9zu87u"
         ]
       },
       "firstSeenAt": "2026-08-11T22:32:44.726Z",
@@ -8399,8 +8422,8 @@
       "slugByLocale": {
         "de": "disponent-in-sanitatsnotrufzentrale-144-ksa-ch",
         "it": "disponent-in-sanitatsnotrufzentrale-144-kantonsspital-aarau-ksa-aarau",
-        "en": "disponent-in-sanitatsnotrufzentrale-144-ksa-ch",
-        "fr": "disponent-in-sanitatsnotrufzentrale-144-ksa-ch"
+        "en": "dispatcher-emergency-medical-call-center-144-kantonsspital-aarau-ksa-aarau",
+        "fr": "repartiteur-centre-d-appels-medicaux-d-urgence-144-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -8448,6 +8471,12 @@
       "department": "Kantonsspital Aarau AG",
       "previousSlugsByLocale": {
         "it": [
+          "disponent-in-sanitatsnotrufzentrale-144-ksa-ch"
+        ],
+        "en": [
+          "disponent-in-sanitatsnotrufzentrale-144-ksa-ch"
+        ],
+        "fr": [
           "disponent-in-sanitatsnotrufzentrale-144-ksa-ch"
         ]
       },
@@ -8825,12 +8854,12 @@
     },
     {
       "id": "ksa-ac4383b6ff88",
-      "slug": "optometrist-in-augenklinik-ksa-ch",
+      "slug": "optometrista-in-una-clinica-oculistica-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
         "de": "optometrist-in-augenklinik-ksa-ch",
-        "it": "optometrist-in-augenklinik-ksa-ch",
-        "en": "optometrist-in-augenklinik-ksa-ch",
-        "fr": "optometrist-in-augenklinik-ksa-ch"
+        "it": "optometrista-in-una-clinica-oculistica-kantonsspital-aarau-ksa-aarau",
+        "en": "optometrist-in-an-eye-clinic-kantonsspital-aarau-ksa-aarau",
+        "fr": "optometriste-dans-une-clinique-ophtalmologique-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -8893,7 +8922,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:46:54.405Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:46:54.405Z"
+      "firstSeenAt": "2026-12-16T22:46:54.405Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "optometrist-in-augenklinik-ksa-ch"
+        ],
+        "en": [
+          "optometrist-in-augenklinik-ksa-ch"
+        ],
+        "fr": [
+          "optometrist-in-augenklinik-ksa-ch"
+        ]
+      }
     },
     {
       "id": "ksa-55683cc68584",

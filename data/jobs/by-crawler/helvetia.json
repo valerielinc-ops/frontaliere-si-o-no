@@ -11369,8 +11369,8 @@
       "slugByLocale": {
         "de": "kv-lehrstelle-efz-privatversicherung-w-m-d-2027-generalagentur-thurgau-helvetia-frauenfeld",
         "it": "kv-apprendistato-cfc-privatversicherung-m-w-d-2027-agenzia-generale-thurgau-helvetia-versicherungen-frauenfeld",
-        "en": "kv-lehrstelle-efz-privatversicherung-w-m-d-2027-generalagentur-thurgau-helvetia-frauenfeld",
-        "fr": "kv-lehrstelle-efz-privatversicherung-w-m-d-2027-generalagentur-thurgau-helvetia-frauenfeld"
+        "en": "commercial-apprenticeship-efz-in-private-insurance-m-f-d-2027-general-agency-thurgau-helvetia-versicherungen-frauenfeld",
+        "fr": "apprentissage-commercial-efz-en-assurance-privee-h-f-d-2027-agence-generale-thurgovie-helvetia-versicherungen-frauenfeld"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -11418,6 +11418,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "kv-lehrstelle-efz-privatversicherung-w-m-d-2027-generalagentur-thurgau-helvetia-frauenfeld"
+        ],
+        "en": [
+          "kv-lehrstelle-efz-privatversicherung-w-m-d-2027-generalagentur-thurgau-helvetia-frauenfeld"
+        ],
+        "fr": [
           "kv-lehrstelle-efz-privatversicherung-w-m-d-2027-generalagentur-thurgau-helvetia-frauenfeld"
         ]
       },
@@ -11521,12 +11527,12 @@
     },
     {
       "id": "helvetia-bb8ba7b5bc14",
-      "slug": "asset-manager-real-estate-w-m-d-teilzeit-vollzeit-helvetia-basel-hauptsitz",
+      "slug": "asset-manager-immobiliare-m-f-d-part-time-fulltime-helvetia-versicherungen-basel-hauptsitz",
       "slugByLocale": {
         "de": "asset-manager-real-estate-w-m-d-teilzeit-vollzeit-helvetia-basel-hauptsitz",
-        "it": "asset-manager-real-estate-w-m-d-teilzeit-vollzeit-helvetia-basel-hauptsitz",
-        "en": "asset-manager-real-estate-w-m-d-teilzeit-vollzeit-helvetia-basel-hauptsitz",
-        "fr": "asset-manager-real-estate-w-m-d-teilzeit-vollzeit-helvetia-basel-hauptsitz"
+        "it": "asset-manager-immobiliare-m-f-d-part-time-fulltime-helvetia-versicherungen-basel-hauptsitz",
+        "en": "asset-manager-real-estate-m-f-d-part-time-full-time-helvetia-versicherungen-basel-hauptsitz",
+        "fr": "gestionnaire-d-actifs-immobilier-h-f-d-temps-partiel-temps-plein-helvetia-versicherungen-basel-hauptsitz"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -11588,7 +11594,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T22:35:53.550Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:35:53.550Z"
+      "firstSeenAt": "2026-12-16T22:35:53.550Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "asset-manager-real-estate-w-m-d-teilzeit-vollzeit-helvetia-basel-hauptsitz"
+        ],
+        "en": [
+          "asset-manager-real-estate-w-m-d-teilzeit-vollzeit-helvetia-basel-hauptsitz"
+        ],
+        "fr": [
+          "asset-manager-real-estate-w-m-d-teilzeit-vollzeit-helvetia-basel-hauptsitz"
+        ]
+      }
     },
     {
       "id": "helvetia-28ba616b13a0",
@@ -11671,12 +11688,12 @@
     },
     {
       "id": "helvetia-dc43facd426d",
-      "slug": "generalagent-w-m-d-versicherungen-biel-helvetia-biel",
+      "slug": "agente-generale-m-f-d-assicurazione-biel-helvetia-versicherungen-biel",
       "slugByLocale": {
         "de": "generalagent-w-m-d-versicherungen-biel-helvetia-biel",
-        "it": "generalagent-w-m-d-versicherungen-biel-helvetia-biel",
-        "en": "generalagent-w-m-d-versicherungen-biel-helvetia-biel",
-        "fr": "generalagent-w-m-d-versicherungen-biel-helvetia-biel"
+        "it": "agente-generale-m-f-d-assicurazione-biel-helvetia-versicherungen-biel",
+        "en": "general-agent-m-f-d-insurance-biel-helvetia-versicherungen-biel",
+        "fr": "agent-general-h-f-d-biel-d-assurance-helvetia-versicherungen-biel"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -11738,16 +11755,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T22:35:53.539Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:35:53.539Z"
+      "firstSeenAt": "2026-12-16T22:35:53.539Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "generalagent-w-m-d-versicherungen-biel-helvetia-biel"
+        ],
+        "en": [
+          "generalagent-w-m-d-versicherungen-biel-helvetia-biel"
+        ],
+        "fr": [
+          "generalagent-w-m-d-versicherungen-biel-helvetia-biel"
+        ]
+      }
     },
     {
       "id": "helvetia-39447c9f3755",
-      "slug": "kundenberater-w-m-d-versicherungen-burgdorf-teilzeit-vollzeit-helvetia-burgdorf",
+      "slug": "consulente-clienti-m-f-d-assicurazione-burgdorf-part-time-full-time-helvetia-versicherungen-burgdorf",
       "slugByLocale": {
         "de": "kundenberater-w-m-d-versicherungen-burgdorf-teilzeit-vollzeit-helvetia-burgdorf",
-        "it": "kundenberater-w-m-d-versicherungen-burgdorf-teilzeit-vollzeit-helvetia-burgdorf",
-        "en": "kundenberater-w-m-d-versicherungen-burgdorf-teilzeit-vollzeit-helvetia-burgdorf",
-        "fr": "kundenberater-w-m-d-versicherungen-burgdorf-teilzeit-vollzeit-helvetia-burgdorf"
+        "it": "consulente-clienti-m-f-d-assicurazione-burgdorf-part-time-full-time-helvetia-versicherungen-burgdorf",
+        "en": "customer-advisor-m-f-d-insurance-burgdorf-part-time-full-time-helvetia-versicherungen-burgdorf",
+        "fr": "conseiller-client-h-f-d-assurance-burgdorf-temps-partiel-temps-plein-helvetia-versicherungen-burgdorf"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -11809,7 +11837,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:35:53.536Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-16T22:04:11.894Z"
+      "firstSeenAt": "2026-07-16T22:04:11.894Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-w-m-d-versicherungen-burgdorf-teilzeit-vollzeit-helvetia-burgdorf"
+        ],
+        "en": [
+          "kundenberater-w-m-d-versicherungen-burgdorf-teilzeit-vollzeit-helvetia-burgdorf"
+        ],
+        "fr": [
+          "kundenberater-w-m-d-versicherungen-burgdorf-teilzeit-vollzeit-helvetia-burgdorf"
+        ]
+      }
     },
     {
       "id": "helvetia-8d986ceb3a67",
@@ -12096,8 +12135,8 @@
       "slugByLocale": {
         "de": "werkstudent-w-m-d-underwriting-personenversicherung-teilzeit-befristet-fur-6-monate",
         "it": "werkstudent-m-w-d-underwriting-personenversicherung-teilzeit-befristet-per-6-monate-helvetia-versicherungen-basel",
-        "en": "werkstudent-w-m-d-underwriting-personenversicherung-teilzeit-befristet-fur-6-monate",
-        "fr": "werkstudent-w-m-d-underwriting-personenversicherung-teilzeit-befristet-fur-6-monate"
+        "en": "working-student-m-f-d-underwriting-personal-insurance-limited-to-part-time-period-for-6-months-helvetia-versicherungen",
+        "fr": "etudiante-au-travail-h-f-d-assurance-personnelle-limitee-a-la-periode-a-temps-partiel-pendant-6-mois-helvetia"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12146,6 +12185,12 @@
       "previousSlugsByLocale": {
         "it": [
           "werkstudent-w-m-d-underwriting-personenversicherung-teilzeit-befristet-fur-6-monate"
+        ],
+        "en": [
+          "werkstudent-w-m-d-underwriting-personenversicherung-teilzeit-befristet-fur-6-monate"
+        ],
+        "fr": [
+          "werkstudent-w-m-d-underwriting-personenversicherung-teilzeit-befristet-fur-6-monate"
         ]
       },
       "previousSlugs": [
@@ -12175,8 +12220,8 @@
       "slugByLocale": {
         "en": "capital-manager-all-genders-part-time-full-time-helvetia-basel-hauptsitz",
         "it": "capital-manager-all-genders-part-time-full-time-helvetia-basel-hauptsitz",
-        "de": "capital-manager-all-genders-part-time-full-time-helvetia-basel-hauptsitz",
-        "fr": "capital-manager-all-genders-part-time-full-time-helvetia-basel-hauptsitz"
+        "de": "capital-manager-all-genders-teilzeit-vollzeit-helvetia-versicherungen-basel-hauptsitz",
+        "fr": "capital-manager-all-genders-temps-partiel-temps-plein-helvetia-versicherungen-basel-hauptsitz"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12238,14 +12283,22 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T22:35:53.515Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:35:53.515Z"
+      "firstSeenAt": "2026-12-16T22:35:53.515Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "capital-manager-all-genders-part-time-full-time-helvetia-basel-hauptsitz"
+        ],
+        "fr": [
+          "capital-manager-all-genders-part-time-full-time-helvetia-basel-hauptsitz"
+        ]
+      }
     },
     {
       "id": "helvetia-a5f5d98105b1",
-      "slug": "international-cost-controller-all-genders-parttime-fulltime-helvetia-basel",
+      "slug": "international-cost-controller-all-genders-part-time-tempo-pieno-helvetia-versicherungen-basel",
       "slugByLocale": {
         "en": "international-cost-controller-all-genders-parttime-fulltime-helvetia-basel",
-        "it": "international-cost-controller-all-genders-parttime-fulltime-helvetia-basel",
+        "it": "international-cost-controller-all-genders-part-time-tempo-pieno-helvetia-versicherungen-basel",
         "de": "international-cost-controller-all-genders-parttime-fulltime-helvetia-basel",
         "fr": "international-cost-controller-all-genders-parttime-fulltime-helvetia-basel"
       },
@@ -12309,16 +12362,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:35:53.511Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:35:53.511Z"
+      "firstSeenAt": "2026-12-16T22:35:53.511Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "international-cost-controller-all-genders-parttime-fulltime-helvetia-basel"
+        ]
+      }
     },
     {
       "id": "helvetia-1c09c988e45f",
-      "slug": "kundenberater-w-m-d-versicherungen-grenchen-teilzeit-vollzeit-helvetia-solothurn",
+      "slug": "consulente-clienti-m-f-d-assicurazione-grenchen-part-time-full-time-helvetia-versicherungen-solothurn",
       "slugByLocale": {
         "de": "kundenberater-w-m-d-versicherungen-grenchen-teilzeit-vollzeit-helvetia-solothurn",
-        "it": "kundenberater-w-m-d-versicherungen-grenchen-teilzeit-vollzeit-helvetia-solothurn",
-        "en": "kundenberater-w-m-d-versicherungen-grenchen-teilzeit-vollzeit-helvetia-solothurn",
-        "fr": "kundenberater-w-m-d-versicherungen-grenchen-teilzeit-vollzeit-helvetia-solothurn"
+        "it": "consulente-clienti-m-f-d-assicurazione-grenchen-part-time-full-time-helvetia-versicherungen-solothurn",
+        "en": "customer-advisor-m-f-d-insurance-grenchen-part-time-full-time-helvetia-versicherungen-solothurn",
+        "fr": "conseiller-client-h-f-d-assurance-grenchen-temps-partiel-temps-plein-helvetia-versicherungen-solothurn"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12380,7 +12438,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:35:53.487Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:35:53.487Z"
+      "firstSeenAt": "2026-12-16T22:35:53.487Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-w-m-d-versicherungen-grenchen-teilzeit-vollzeit-helvetia-solothurn"
+        ],
+        "en": [
+          "kundenberater-w-m-d-versicherungen-grenchen-teilzeit-vollzeit-helvetia-solothurn"
+        ],
+        "fr": [
+          "kundenberater-w-m-d-versicherungen-grenchen-teilzeit-vollzeit-helvetia-solothurn"
+        ]
+      }
     },
     {
       "id": "helvetia-8600501e0131",
@@ -12461,12 +12530,12 @@
     },
     {
       "id": "helvetia-19fc82d650a8",
-      "slug": "werkstudent-w-m-d-partner-operations-teilzeit-helvetia-basel",
+      "slug": "studente-di-lavoro-m-f-d-operazioni-partner-part-time-helvetia-versicherungen-basel",
       "slugByLocale": {
         "de": "werkstudent-w-m-d-partner-operations-teilzeit-helvetia-basel",
-        "it": "werkstudent-w-m-d-partner-operations-teilzeit-helvetia-basel",
-        "en": "werkstudent-w-m-d-partner-operations-teilzeit-helvetia-basel",
-        "fr": "werkstudent-w-m-d-partner-operations-teilzeit-helvetia-basel"
+        "it": "studente-di-lavoro-m-f-d-operazioni-partner-part-time-helvetia-versicherungen-basel",
+        "en": "working-student-m-f-d-partner-operations-part-time-helvetia-versicherungen-basel",
+        "fr": "etudiant-en-travail-h-f-d-partner-operations-a-temps-partiel-helvetia-versicherungen-basel"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12528,16 +12597,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:35:53.481Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:35:53.481Z"
+      "firstSeenAt": "2026-12-16T22:35:53.481Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "werkstudent-w-m-d-partner-operations-teilzeit-helvetia-basel"
+        ],
+        "en": [
+          "werkstudent-w-m-d-partner-operations-teilzeit-helvetia-basel"
+        ],
+        "fr": [
+          "werkstudent-w-m-d-partner-operations-teilzeit-helvetia-basel"
+        ]
+      }
     },
     {
       "id": "helvetia-2e4bf8a4f557",
-      "slug": "fachexperte-unternehmen-w-m-d-unternehmenskunden-nicht-leben-teilzeit-vollzeit-helvetia-st",
+      "slug": "azienda-specializzata-m-f-d-clienti-aziendali-non-life-part-time-full-time-helvetia-versicherungen-st-gallen",
       "slugByLocale": {
         "de": "fachexperte-unternehmen-w-m-d-unternehmenskunden-nicht-leben-teilzeit-vollzeit-helvetia-st",
-        "it": "fachexperte-unternehmen-w-m-d-unternehmenskunden-nicht-leben-teilzeit-vollzeit-helvetia-st",
-        "en": "fachexperte-unternehmen-w-m-d-unternehmenskunden-nicht-leben-teilzeit-vollzeit-helvetia-st",
-        "fr": "fachexperte-unternehmen-w-m-d-unternehmenskunden-nicht-leben-teilzeit-vollzeit-helvetia-st"
+        "it": "azienda-specializzata-m-f-d-clienti-aziendali-non-life-part-time-full-time-helvetia-versicherungen-st-gallen",
+        "en": "specialist-company-m-f-d-corporate-customers-non-life-part-time-full-time-helvetia-versicherungen-st-gallen",
+        "fr": "societe-specialisee-h-f-d-clients-corporatifs-non-vie-temps-partiel-temps-plein-helvetia-versicherungen-st-gallen"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12599,7 +12679,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:35:53.479Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:35:53.479Z"
+      "firstSeenAt": "2026-12-16T22:35:53.479Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachexperte-unternehmen-w-m-d-unternehmenskunden-nicht-leben-teilzeit-vollzeit-helvetia-st"
+        ],
+        "en": [
+          "fachexperte-unternehmen-w-m-d-unternehmenskunden-nicht-leben-teilzeit-vollzeit-helvetia-st"
+        ],
+        "fr": [
+          "fachexperte-unternehmen-w-m-d-unternehmenskunden-nicht-leben-teilzeit-vollzeit-helvetia-st"
+        ]
+      }
     },
     {
       "id": "helvetia-60073d1f9364",
@@ -12788,12 +12879,12 @@
     },
     {
       "id": "helvetia-4ad955408177",
-      "slug": "kundenberater-w-m-d-versicherungen-allschwil-teilzeit-vollzeit-helvetia-basel",
+      "slug": "consulente-clienti-m-f-d-assicurazione-allschwil-part-time-fulltime-helvetia-versicherungen-basel",
       "slugByLocale": {
         "de": "kundenberater-w-m-d-versicherungen-allschwil-teilzeit-vollzeit-helvetia-basel",
-        "it": "kundenberater-w-m-d-versicherungen-allschwil-teilzeit-vollzeit-helvetia-basel",
-        "en": "kundenberater-w-m-d-versicherungen-allschwil-teilzeit-vollzeit-helvetia-basel",
-        "fr": "kundenberater-w-m-d-versicherungen-allschwil-teilzeit-vollzeit-helvetia-basel"
+        "it": "consulente-clienti-m-f-d-assicurazione-allschwil-part-time-fulltime-helvetia-versicherungen-basel",
+        "en": "customer-advisor-m-f-d-insurance-allschwil-part-time-full-time-helvetia-versicherungen-basel",
+        "fr": "conseiller-client-h-f-d-assurance-allschwil-temps-partiel-temps-plein-helvetia-versicherungen-basel"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12856,7 +12947,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:35:53.471Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:35:53.471Z"
+      "firstSeenAt": "2026-12-16T22:35:53.471Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-w-m-d-versicherungen-allschwil-teilzeit-vollzeit-helvetia-basel"
+        ],
+        "en": [
+          "kundenberater-w-m-d-versicherungen-allschwil-teilzeit-vollzeit-helvetia-basel"
+        ],
+        "fr": [
+          "kundenberater-w-m-d-versicherungen-allschwil-teilzeit-vollzeit-helvetia-basel"
+        ]
+      }
     },
     {
       "id": "helvetia-126ff0fc7e8d",
@@ -13063,12 +13165,12 @@
     },
     {
       "id": "helvetia-49734e0d4098",
-      "slug": "kundenberater-w-m-d-versicherung-region-aesch-basel-landschaft-teilzeit-vollzeit-helvetia",
+      "slug": "consulente-clienti-m-f-d-regione-di-assicurazione-aesch-paesaggio-di-borsa-part-time-full-time-helvetia-versicherungen",
       "slugByLocale": {
         "de": "kundenberater-w-m-d-versicherung-region-aesch-basel-landschaft-teilzeit-vollzeit-helvetia",
-        "it": "kundenberater-w-m-d-versicherung-region-aesch-basel-landschaft-teilzeit-vollzeit-helvetia",
-        "en": "kundenberater-w-m-d-versicherung-region-aesch-basel-landschaft-teilzeit-vollzeit-helvetia",
-        "fr": "kundenberater-w-m-d-versicherung-region-aesch-basel-landschaft-teilzeit-vollzeit-helvetia"
+        "it": "consulente-clienti-m-f-d-regione-di-assicurazione-aesch-paesaggio-di-borsa-part-time-full-time-helvetia-versicherungen",
+        "en": "customer-advisor-m-f-d-insurance-region-aesch-basel-landscape-part-time-full-time-helvetia-versicherungen-hauptagentur",
+        "fr": "conseiller-client-h-f-d-assurance-region-aesch-paysage-de-bale-temps-partiel-temps-plein-helvetia-versicherungen"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -13130,7 +13232,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:35:53.454Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:35:53.454Z"
+      "firstSeenAt": "2026-12-16T22:35:53.454Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-w-m-d-versicherung-region-aesch-basel-landschaft-teilzeit-vollzeit-helvetia"
+        ],
+        "en": [
+          "kundenberater-w-m-d-versicherung-region-aesch-basel-landschaft-teilzeit-vollzeit-helvetia"
+        ],
+        "fr": [
+          "kundenberater-w-m-d-versicherung-region-aesch-basel-landschaft-teilzeit-vollzeit-helvetia"
+        ]
+      }
     },
     {
       "id": "helvetia-c5848870f71f",
@@ -14336,7 +14449,7 @@
     },
     {
       "id": "helvetia-2ee00a746200",
-      "slug": "consulente-clienti-m-f-d-assicurazione-zurich-city-a-tempo-pieno-part-time-helvetia-versicherungen-zurich-244a05270d",
+      "slug": "consulente-clienti-m-f-d-assicurazione-zurich-city-a-tempo-pieno-part-time-helvetia-versicherungen-zurich",
       "slugByLocale": {
         "it": "consulente-clienti-m-f-d-assicurazione-zurich-city-a-tempo-pieno-part-time-helvetia-versicherungen-zurich",
         "en": "customer-consultant-m-f-d-insurance-zurich-city-full-time-part-time-helvetia-versicherungen-zurich",
@@ -14386,11 +14499,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "kundenberater-w-m-d-versicherung-zurich-stadt-vollzeit-teilzeit-helvetia-zurich"
+        "kundenberater-w-m-d-versicherung-zurich-stadt-vollzeit-teilzeit-helvetia-zurich",
+        "consulente-clienti-m-f-d-assicurazione-zurich-city-a-tempo-pieno-part-time-helvetia-versicherungen-zurich-244a05270d"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "kundenberater-w-m-d-versicherung-zurich-stadt-vollzeit-teilzeit-helvetia-zurich"
+          "kundenberater-w-m-d-versicherung-zurich-stadt-vollzeit-teilzeit-helvetia-zurich",
+          "consulente-clienti-m-f-d-assicurazione-zurich-city-a-tempo-pieno-part-time-helvetia-versicherungen-zurich-244a05270d"
         ],
         "en": [
           "kundenberater-w-m-d-versicherung-zurich-stadt-vollzeit-teilzeit-helvetia-zurich"

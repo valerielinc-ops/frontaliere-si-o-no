@@ -7998,12 +7998,12 @@
     },
     {
       "id": "kliniken-valens-f7a4f61a9285",
-      "slug": "dipl-pflegefachfrau-mann-pulmonale-rehabilitation-dauernachtwache-m-w-a-70-kliniken-valens-wald",
+      "slug": "infermiera-infermiere-diplomata-o-in-riabilitazione-polmonare-servizio-notturno-fisso-m-f-a-70-kliniken-valens-wald",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-pulmonale-rehabilitation-dauernachtwache-m-w-a-70-kliniken-valens",
-        "it": "dipl-pflegefachfrau-mann-pulmonale-rehabilitation-dauernachtwache-m-w-a-70-kliniken-valens-wald",
-        "en": "dipl-pflegefachfrau-mann-pulmonale-rehabilitation-dauernachtwache-m-w-a-70-kliniken-valens",
-        "fr": "dipl-pflegefachfrau-mann-pulmonale-rehabilitation-dauernachtwache-m-w-a-70-kliniken-valens"
+        "it": "infermiera-infermiere-diplomata-o-in-riabilitazione-polmonare-servizio-notturno-fisso-m-f-a-70-kliniken-valens-wald",
+        "en": "registered-nurse-pulmonary-rehabilitation-permanent-night-shift-m-f-a-70-kliniken-valens-wald",
+        "fr": "infirmier-diplome-infirmiere-diplomee-en-readaptation-pulmonaire-poste-de-nuit-permanent-h-f-autre-70-kliniken-valens"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -8051,11 +8051,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-mann-pulmonale-rehabilitation-dauernachtwache-m-w-a-70-kliniken-valens",
+          "dipl-pflegefachfrau-mann-pulmonale-rehabilitation-dauernachtwache-m-w-a-70-kliniken-valens-wald"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-pulmonale-rehabilitation-dauernachtwache-m-w-a-70-kliniken-valens"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-mann-pulmonale-rehabilitation-dauernachtwache-m-w-a-70-kliniken-valens"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachfrau-mann-pulmonale-rehabilitation-dauernachtwache-m-w-a-70-kliniken-valens"
+        "dipl-pflegefachfrau-mann-pulmonale-rehabilitation-dauernachtwache-m-w-a-70-kliniken-valens",
+        "dipl-pflegefachfrau-mann-pulmonale-rehabilitation-dauernachtwache-m-w-a-70-kliniken-valens-wald"
       ],
       "salaryMin": 64000,
       "salaryMax": 89600,
@@ -8077,12 +8085,12 @@
     },
     {
       "id": "kliniken-valens-8b1ede034226",
-      "slug": "fachfrau-mann-service-m-w-a-50-kliniken-valens-st-gallen",
+      "slug": "addetta-o-al-servizio-m-f-a-50-kliniken-valens-st-gallen",
       "slugByLocale": {
         "de": "fachfrau-mann-service-m-w-a-50-kliniken-valens-st-gallen",
-        "it": "fachfrau-mann-service-m-w-a-50-kliniken-valens-st-gallen",
-        "en": "fachfrau-mann-service-m-w-a-50-kliniken-valens-st-gallen",
-        "fr": "fachfrau-mann-service-m-w-a-50-kliniken-valens-st-gallen"
+        "it": "addetta-o-al-servizio-m-f-a-50-kliniken-valens-st-gallen",
+        "en": "service-specialist-m-f-a-50-kliniken-valens-st-gallen",
+        "fr": "employe-e-specialise-e-en-service-h-f-x-50-kliniken-valens-st-gallen"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -8144,16 +8152,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:56.074Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:56.074Z"
+      "firstSeenAt": "2026-12-16T22:19:56.074Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-mann-service-m-w-a-50-kliniken-valens-st-gallen"
+        ],
+        "en": [
+          "fachfrau-mann-service-m-w-a-50-kliniken-valens-st-gallen"
+        ],
+        "fr": [
+          "fachfrau-mann-service-m-w-a-50-kliniken-valens-st-gallen"
+        ]
+      }
     },
     {
       "id": "kliniken-valens-42fd6e6467f5",
-      "slug": "stv-stationsleiter-in-pflege-fruhrehabilitation-m-w-a-80-100-kliniken-valens-st-gallen",
+      "slug": "vice-responsabile-del-reparto-infermieristico-di-riabilitazione-precoce-m-f-a-80-100-kliniken-valens-st-gallen",
       "slugByLocale": {
         "de": "stv-stationsleiter-in-pflege-fruhrehabilitation-m-w-a-80-100-kliniken-valens-st-gallen",
-        "it": "stv-stationsleiter-in-pflege-fruhrehabilitation-m-w-a-80-100-kliniken-valens-st-gallen",
-        "en": "stv-stationsleiter-in-pflege-fruhrehabilitation-m-w-a-80-100-kliniken-valens-st-gallen",
-        "fr": "stv-stationsleiter-in-pflege-fruhrehabilitation-m-w-a-80-100-kliniken-valens-st-gallen"
+        "it": "vice-responsabile-del-reparto-infermieristico-di-riabilitazione-precoce-m-f-a-80-100-kliniken-valens-st-gallen",
+        "en": "deputy-nursing-ward-manager-early-rehabilitation-m-f-o-80-100-kliniken-valens-st-gallen",
+        "fr": "responsable-adjoint-e-de-l-unite-de-soins-en-readaptation-precoce-h-f-x-80-100-kliniken-valens-st-gallen"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -8215,16 +8234,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:56.071Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:56.071Z"
+      "firstSeenAt": "2026-12-16T22:19:56.071Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-stationsleiter-in-pflege-fruhrehabilitation-m-w-a-80-100-kliniken-valens-st-gallen"
+        ],
+        "en": [
+          "stv-stationsleiter-in-pflege-fruhrehabilitation-m-w-a-80-100-kliniken-valens-st-gallen"
+        ],
+        "fr": [
+          "stv-stationsleiter-in-pflege-fruhrehabilitation-m-w-a-80-100-kliniken-valens-st-gallen"
+        ]
+      }
     },
     {
       "id": "kliniken-valens-26060146c1f6",
-      "slug": "oberarztin-oberarzt-innere-medizin-m-w-a-100-kliniken-valens-valens",
+      "slug": "medico-senior-medicina-interna-medico-senior-m-f-a-100-kliniken-valens-valens",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-innere-medizin-m-w-a-100-kliniken-valens-valens",
-        "it": "oberarztin-oberarzt-innere-medizin-m-w-a-100-kliniken-valens-valens",
-        "en": "oberarztin-oberarzt-innere-medizin-m-w-a-100-kliniken-valens-valens",
-        "fr": "oberarztin-oberarzt-innere-medizin-m-w-a-100-kliniken-valens-valens"
+        "it": "medico-senior-medicina-interna-medico-senior-m-f-a-100-kliniken-valens-valens",
+        "en": "senior-physician-senior-physician-internal-medicine-m-f-a-100-kliniken-valens-valens",
+        "fr": "medecin-superieur-medecin-superieur-en-medecine-interne-m-f-a-100-kliniken-valens-valens"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -8286,16 +8316,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:56.068Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:56.068Z"
+      "firstSeenAt": "2026-12-16T22:19:56.068Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-innere-medizin-m-w-a-100-kliniken-valens-valens"
+        ],
+        "en": [
+          "oberarztin-oberarzt-innere-medizin-m-w-a-100-kliniken-valens-valens"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-innere-medizin-m-w-a-100-kliniken-valens-valens"
+        ]
+      }
     },
     {
       "id": "kliniken-valens-5e5e07ab87c8",
-      "slug": "dipl-pflegefachfrau-mann-hf-fh-w-m-a-80-100-kliniken-valens-st-gallen",
+      "slug": "infermiera-e-diplomata-o-hf-fh-f-m-a-80-100-kliniken-valens-st-gallen",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-hf-fh-w-m-a-80-100-kliniken-valens-st-gallen",
-        "it": "dipl-pflegefachfrau-mann-hf-fh-w-m-a-80-100-kliniken-valens-st-gallen",
-        "en": "dipl-pflegefachfrau-mann-hf-fh-w-m-a-80-100-kliniken-valens-st-gallen",
-        "fr": "dipl-pflegefachfrau-mann-hf-fh-w-m-a-80-100-kliniken-valens-st-gallen"
+        "it": "infermiera-e-diplomata-o-hf-fh-f-m-a-80-100-kliniken-valens-st-gallen",
+        "en": "qualified-nurse-hf-fh-f-m-o-80-100-kliniken-valens-st-gallen",
+        "fr": "infirmier-ere-diplome-e-es-hes-h-f-x-80-100-kliniken-valens-st-gallen"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -8357,16 +8398,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:56.049Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:56.049Z"
+      "firstSeenAt": "2026-12-16T22:19:56.049Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-mann-hf-fh-w-m-a-80-100-kliniken-valens-st-gallen"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-fh-w-m-a-80-100-kliniken-valens-st-gallen"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-hf-fh-w-m-a-80-100-kliniken-valens-st-gallen"
+        ]
+      }
     },
     {
       "id": "kliniken-valens-3d9b8b9a5218",
-      "slug": "neuropsychologin-neuropsychologe-mit-fachtitel-fsp-ean-m-w-a-40-60-kliniken-valens-st",
+      "slug": "neuropsicologa-o-con-titolo-specialistico-fsp-ean-m-f-a-40-60-kliniken-valens-st-gallen",
       "slugByLocale": {
         "de": "neuropsychologin-neuropsychologe-mit-fachtitel-fsp-ean-m-w-a-40-60-kliniken-valens-st",
-        "it": "neuropsychologin-neuropsychologe-mit-fachtitel-fsp-ean-m-w-a-40-60-kliniken-valens-st",
-        "en": "neuropsychologin-neuropsychologe-mit-fachtitel-fsp-ean-m-w-a-40-60-kliniken-valens-st",
-        "fr": "neuropsychologin-neuropsychologe-mit-fachtitel-fsp-ean-m-w-a-40-60-kliniken-valens-st"
+        "it": "neuropsicologa-o-con-titolo-specialistico-fsp-ean-m-f-a-40-60-kliniken-valens-st-gallen",
+        "en": "neuropsychologist-with-title-fsp-ean-m-f-a-40-60-kliniken-valens-st-gallen",
+        "fr": "neuropsychologue-avec-le-titre-fsp-ean-m-f-a-40-60-kliniken-valens-st-gallen"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -8428,16 +8480,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:56.046Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:56.046Z"
+      "firstSeenAt": "2026-12-16T22:19:56.046Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "neuropsychologin-neuropsychologe-mit-fachtitel-fsp-ean-m-w-a-40-60-kliniken-valens-st"
+        ],
+        "en": [
+          "neuropsychologin-neuropsychologe-mit-fachtitel-fsp-ean-m-w-a-40-60-kliniken-valens-st"
+        ],
+        "fr": [
+          "neuropsychologin-neuropsychologe-mit-fachtitel-fsp-ean-m-w-a-40-60-kliniken-valens-st"
+        ]
+      }
     },
     {
       "id": "kliniken-valens-f94996325f4c",
-      "slug": "dipl-pflegefachfrau-mann-hf-fh-dauernachtwache-fruhrehabilitation-w-m-a-80-100-kliniken-valens-st-gallen",
+      "slug": "infermiera-e-diplomata-o-hf-fh-per-turno-notturno-fisso-nella-riabilitazione-precoce-f-m-a-80-100-kliniken-valens-st",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-hf-fh-dauernachtwache-fruhrehabilitation-w-m-a-80-100-kliniken",
-        "it": "dipl-pflegefachfrau-mann-hf-fh-dauernachtwache-fruhrehabilitation-w-m-a-80-100-kliniken-valens-st-gallen",
-        "en": "dipl-pflegefachfrau-mann-hf-fh-dauernachtwache-fruhrehabilitation-w-m-a-80-100-kliniken",
-        "fr": "dipl-pflegefachfrau-mann-hf-fh-dauernachtwache-fruhrehabilitation-w-m-a-80-100-kliniken"
+        "it": "infermiera-e-diplomata-o-hf-fh-per-turno-notturno-fisso-nella-riabilitazione-precoce-f-m-a-80-100-kliniken-valens-st",
+        "en": "qualified-nurse-hf-fh-permanent-night-shift-early-rehabilitation-f-m-o-80-100-kliniken-valens-st-gallen",
+        "fr": "infirmier-ere-diplome-e-es-hes-poste-fixe-de-nuit-en-readaptation-precoce-h-f-x-80-100-kliniken-valens-st-gallen"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -8485,11 +8548,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-mann-hf-fh-dauernachtwache-fruhrehabilitation-w-m-a-80-100-kliniken",
+          "dipl-pflegefachfrau-mann-hf-fh-dauernachtwache-fruhrehabilitation-w-m-a-80-100-kliniken-valens-st-gallen"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-fh-dauernachtwache-fruhrehabilitation-w-m-a-80-100-kliniken"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-mann-hf-fh-dauernachtwache-fruhrehabilitation-w-m-a-80-100-kliniken"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachfrau-mann-hf-fh-dauernachtwache-fruhrehabilitation-w-m-a-80-100-kliniken"
+        "dipl-pflegefachfrau-mann-hf-fh-dauernachtwache-fruhrehabilitation-w-m-a-80-100-kliniken",
+        "dipl-pflegefachfrau-mann-hf-fh-dauernachtwache-fruhrehabilitation-w-m-a-80-100-kliniken-valens-st-gallen"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -8511,12 +8582,12 @@
     },
     {
       "id": "kliniken-valens-e28d35a16666",
-      "slug": "patientenbegleiter-in-w-m-a-60-kliniken-valens-davos-clavadel",
+      "slug": "accompagnatore-trice-dei-pazienti-d-u-a-60-kliniken-valens-davos-clavadel",
       "slugByLocale": {
         "de": "patientenbegleiter-in-w-m-a-60-kliniken-valens-davos-clavadel",
-        "it": "patientenbegleiter-in-w-m-a-60-kliniken-valens-davos-clavadel",
-        "en": "patientenbegleiter-in-w-m-a-60-kliniken-valens-davos-clavadel",
-        "fr": "patientenbegleiter-in-w-m-a-60-kliniken-valens-davos-clavadel"
+        "it": "accompagnatore-trice-dei-pazienti-d-u-a-60-kliniken-valens-davos-clavadel",
+        "en": "patient-companion-f-m-o-60-kliniken-valens-davos-clavadel",
+        "fr": "accompagnant-e-de-patients-h-f-x-60-kliniken-valens-davos-clavadel"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -8578,7 +8649,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:56.037Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:56.037Z"
+      "firstSeenAt": "2026-12-16T22:19:56.037Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "patientenbegleiter-in-w-m-a-60-kliniken-valens-davos-clavadel"
+        ],
+        "en": [
+          "patientenbegleiter-in-w-m-a-60-kliniken-valens-davos-clavadel"
+        ],
+        "fr": [
+          "patientenbegleiter-in-w-m-a-60-kliniken-valens-davos-clavadel"
+        ]
+      }
     },
     {
       "id": "kliniken-valens-3caaf72d771f",

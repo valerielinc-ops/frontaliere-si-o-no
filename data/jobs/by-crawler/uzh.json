@@ -7185,12 +7185,12 @@
     },
     {
       "id": "uzh-9b049cc39803",
-      "slug": "chair-of-clinical-pharmacology-and-toxicology-uzh-zurich",
+      "slug": "sedia-di-farmacologia-clinica-e-tossicologia-universitat-zurich-zurich",
       "slugByLocale": {
         "en": "chair-of-clinical-pharmacology-and-toxicology-uzh-zurich",
-        "it": "chair-of-clinical-pharmacology-and-toxicology-uzh-zurich",
-        "de": "chair-of-clinical-pharmacology-and-toxicology-uzh-zurich",
-        "fr": "chair-of-clinical-pharmacology-and-toxicology-uzh-zurich"
+        "it": "sedia-di-farmacologia-clinica-e-tossicologia-universitat-zurich-zurich",
+        "de": "lehrstuhl-fur-klinische-pharmakologie-und-toxikologie-universitat-zurich-zurich",
+        "fr": "chaire-de-pharmacologie-clinique-et-toxicologie-universitat-zurich-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -7252,7 +7252,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T22:46:47.234Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:46:47.234Z"
+      "firstSeenAt": "2026-12-16T22:46:47.234Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chair-of-clinical-pharmacology-and-toxicology-uzh-zurich"
+        ],
+        "de": [
+          "chair-of-clinical-pharmacology-and-toxicology-uzh-zurich"
+        ],
+        "fr": [
+          "chair-of-clinical-pharmacology-and-toxicology-uzh-zurich"
+        ]
+      }
     },
     {
       "id": "uzh-2e90ac1cfdad",
@@ -7260,8 +7271,8 @@
       "slugByLocale": {
         "de": "lehrstuhl-fur-klinische-pharmakologie-und-toxikologie-uzh-zurich",
         "it": "lehrstuhl-per-klinische-pharmakologie-e-toxikologie-universitat-zurich",
-        "en": "lehrstuhl-fur-klinische-pharmakologie-und-toxikologie-uzh-zurich",
-        "fr": "lehrstuhl-fur-klinische-pharmakologie-und-toxikologie-uzh-zurich"
+        "en": "chair-of-clinical-pharmacology-and-toxicology-universitat-zurich-zurich",
+        "fr": "chaire-de-pharmacologie-clinique-et-toxicologie-universitat-zurich-zurich-c52e63"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -7309,6 +7320,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehrstuhl-fur-klinische-pharmakologie-und-toxikologie-uzh-zurich"
+        ],
+        "en": [
+          "lehrstuhl-fur-klinische-pharmakologie-und-toxikologie-uzh-zurich"
+        ],
+        "fr": [
           "lehrstuhl-fur-klinische-pharmakologie-und-toxikologie-uzh-zurich"
         ]
       },
@@ -7416,12 +7433,12 @@
     },
     {
       "id": "uzh-93d3165acef1",
-      "slug": "hilfsassistenz-uzh-zurich",
+      "slug": "assistenza-universitat-zurich-zurich-0a50d3",
       "slugByLocale": {
         "de": "hilfsassistenz-uzh-zurich",
-        "it": "hilfsassistenz-uzh-zurich",
-        "en": "hilfsassistenz-uzh-zurich",
-        "fr": "hilfsassistenz-uzh-zurich"
+        "it": "assistenza-universitat-zurich-zurich-0a50d3",
+        "en": "assistance-universitat-zurich-zurich-0a50d3",
+        "fr": "concours-universitat-zurich-zurich-0a50d3"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -7483,7 +7500,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-12T22:46:47.221Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-17T21:28:01.242Z"
+      "firstSeenAt": "2026-08-17T21:28:01.242Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hilfsassistenz-uzh-zurich"
+        ],
+        "en": [
+          "hilfsassistenz-uzh-zurich"
+        ],
+        "fr": [
+          "hilfsassistenz-uzh-zurich"
+        ]
+      }
     },
     {
       "id": "uzh-fee5040bf967",
@@ -7566,12 +7594,12 @@
     },
     {
       "id": "uzh-36209b3bb4cb",
-      "slug": "research-and-teaching-associate-uzh-zurich",
+      "slug": "ricerca-and-teaching-associate-universitat-zurich-zurich",
       "slugByLocale": {
         "en": "research-and-teaching-associate-uzh-zurich",
-        "it": "research-and-teaching-associate-uzh-zurich",
-        "de": "research-and-teaching-associate-uzh-zurich",
-        "fr": "research-and-teaching-associate-uzh-zurich"
+        "it": "ricerca-and-teaching-associate-universitat-zurich-zurich",
+        "de": "forschung-and-teaching-associate-universitat-zurich-zurich",
+        "fr": "recherche-and-teaching-associate-universitat-zurich-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -7633,16 +7661,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T22:46:47.212Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:46:47.212Z"
+      "firstSeenAt": "2026-12-16T22:46:47.212Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "research-and-teaching-associate-uzh-zurich"
+        ],
+        "de": [
+          "research-and-teaching-associate-uzh-zurich"
+        ],
+        "fr": [
+          "research-and-teaching-associate-uzh-zurich"
+        ]
+      }
     },
     {
       "id": "uzh-1d7c24fac321",
-      "slug": "2-postdoc-or-senior-researcher-positions-in-evolutionary-language-science-uzh-zurich",
+      "slug": "2-postdoc-o-senior-researcher-posizioni-in-scienze-della-lingua-evolutiva-universitat-zurich-zurich",
       "slugByLocale": {
         "en": "2-postdoc-or-senior-researcher-positions-in-evolutionary-language-science-uzh-zurich",
-        "it": "2-postdoc-or-senior-researcher-positions-in-evolutionary-language-science-uzh-zurich",
-        "de": "2-postdoc-or-senior-researcher-positions-in-evolutionary-language-science-uzh-zurich",
-        "fr": "2-postdoc-or-senior-researcher-positions-in-evolutionary-language-science-uzh-zurich"
+        "it": "2-postdoc-o-senior-researcher-posizioni-in-scienze-della-lingua-evolutiva-universitat-zurich-zurich",
+        "de": "2-postdoc-oder-senior-researcher-positionen-in-der-evolutionaren-sprachwissenschaft-universitat-zurich-zurich",
+        "fr": "2-postes-postdoctoraux-ou-de-chercheur-principal-en-sciences-linguistiques-evolutives-universitat-zurich-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -7704,7 +7743,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T22:46:47.205Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:46:47.205Z"
+      "firstSeenAt": "2026-12-16T22:46:47.205Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "2-postdoc-or-senior-researcher-positions-in-evolutionary-language-science-uzh-zurich"
+        ],
+        "de": [
+          "2-postdoc-or-senior-researcher-positions-in-evolutionary-language-science-uzh-zurich"
+        ],
+        "fr": [
+          "2-postdoc-or-senior-researcher-positions-in-evolutionary-language-science-uzh-zurich"
+        ]
+      }
     },
     {
       "id": "uzh-887336b1505e",
@@ -7784,8 +7834,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-mit-famh-med-genetik-br-vor-und-nachgeburtliche-br-genetische-diagnostik",
         "it": "collaboratore-trice-con-famh-med-genetik-br-vor-e-nachgeburtliche-br-genetische-diagnostik-universitat-zurich-schlieren",
-        "en": "mitarbeiter-in-mit-famh-med-genetik-br-vor-und-nachgeburtliche-br-genetische-diagnostik",
-        "fr": "mitarbeiter-in-mit-famh-med-genetik-br-vor-und-nachgeburtliche-br-genetische-diagnostik"
+        "en": "staff-member-with-famh-in-medical-genetics-br-prenatal-and-postnatal-br-genetic-diagnostics-universitat-zurich-schlieren",
+        "fr": "membre-du-personnel-de-famh-en-genetique-medicale-diagnostic-genetique-prenatal-et-postnatal-universitat-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -7834,6 +7884,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-mit-famh-med-genetik-br-vor-und-nachgeburtliche-br-genetische-diagnostik"
+        ],
+        "en": [
+          "mitarbeiter-in-mit-famh-med-genetik-br-vor-und-nachgeburtliche-br-genetische-diagnostik"
+        ],
+        "fr": [
+          "mitarbeiter-in-mit-famh-med-genetik-br-vor-und-nachgeburtliche-br-genetische-diagnostik"
         ]
       },
       "previousSlugs": [
@@ -7859,12 +7915,12 @@
     },
     {
       "id": "uzh-ead753f364ba",
-      "slug": "postdoctoral-position-in-veterinary-parasitology-uzh-zurich",
+      "slug": "posizione-post-dottorale-nella-parassitologia-veterinaria-universitat-zurich-zurich",
       "slugByLocale": {
         "en": "postdoctoral-position-in-veterinary-parasitology-uzh-zurich",
-        "it": "postdoctoral-position-in-veterinary-parasitology-uzh-zurich",
-        "de": "postdoctoral-position-in-veterinary-parasitology-uzh-zurich",
-        "fr": "postdoctoral-position-in-veterinary-parasitology-uzh-zurich"
+        "it": "posizione-post-dottorale-nella-parassitologia-veterinaria-universitat-zurich-zurich",
+        "de": "postdoc-stelle-in-veterinarparasitologie-universitat-zurich-zurich",
+        "fr": "poste-postdoctoral-en-parasitologie-veterinaire-universitat-zurich-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -7926,7 +7982,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:46:47.172Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:46:47.172Z"
+      "firstSeenAt": "2026-12-16T22:46:47.172Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-in-veterinary-parasitology-uzh-zurich"
+        ],
+        "de": [
+          "postdoctoral-position-in-veterinary-parasitology-uzh-zurich"
+        ],
+        "fr": [
+          "postdoctoral-position-in-veterinary-parasitology-uzh-zurich"
+        ]
+      }
     },
     {
       "id": "uzh-71ccf9b0c003",

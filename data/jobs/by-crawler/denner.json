@@ -8036,7 +8036,7 @@
       "slugByLocale": {
         "it": "venditore-denner-biel-bienne-916e21",
         "en": "shop-assistant-denner-biel-bienne-916e21",
-        "de": "verkaufer-in-denner-c310c0",
+        "de": "verkaufer-in-denner-biel-bienne",
         "fr": "vendeur-denner-biel-bienne-916e21"
       },
       "company": "Denner",
@@ -8093,7 +8093,7 @@
       "previousSlugsByLocale": {
         "de": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-biel-bienne"
+          "verkaufer-in-denner-c310c0"
         ],
         "it": [
           "verkaufer-in-denner-12",
@@ -8118,7 +8118,8 @@
         "verkaufer-in-denner-giwqst",
         "verkaufer-in-denner-7",
         "verkaufer-in-denner-g2dpcm",
-        "verkaufer-in-denner-5"
+        "verkaufer-in-denner-5",
+        "verkaufer-in-denner-c310c0"
       ],
       "firstSeenAt": "2026-07-10T23:02:40.827Z",
       "salaryMin": 77500,
@@ -8282,7 +8283,7 @@
       "slugByLocale": {
         "it": "vice-responsabile-di-filiale-denner-nidau",
         "en": "deputy-branch-manager-denner-nidau",
-        "de": "stv-filialleiter-in-denner-ci8hvj",
+        "de": "stv-filialleiter-in-denner-nidau",
         "fr": "responsable-adjoint-e-de-filiale-denner-nidau"
       },
       "company": "Denner",
@@ -8340,7 +8341,8 @@
         "stv-filialleiter-in-denner",
         "stv-filialleiter-in-denner-4",
         "stv-filialleiter-in-denner-nidau",
-        "stv-filialleiter-in-denner-3"
+        "stv-filialleiter-in-denner-3",
+        "stv-filialleiter-in-denner-ci8hvj"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8354,7 +8356,8 @@
         ],
         "de": [
           "stv-filialleiter-in-denner-nidau",
-          "stv-filialleiter-in-denner"
+          "stv-filialleiter-in-denner",
+          "stv-filialleiter-in-denner-ci8hvj"
         ],
         "fr": [
           "stv-filialleiter-in-denner-nidau"
@@ -22113,9 +22116,9 @@
       },
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-denner-schlieren",
-        "en": "verkaufer-in-denner-schlieren-muhd0h",
+        "en": "salesperson-denner-schlieren",
         "de": "verkaufer-in-denner-schlieren-muhd0h",
-        "fr": "verkaufer-in-denner-schlieren-muhd0h"
+        "fr": "vendeur-se-denner-schlieren"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -22179,10 +22182,12 @@
           "verkaufer-in-denner-schlieren"
         ],
         "en": [
-          "verkaufer-in-denner-schlieren"
+          "verkaufer-in-denner-schlieren",
+          "verkaufer-in-denner-schlieren-muhd0h"
         ],
         "fr": [
-          "verkaufer-in-denner-schlieren"
+          "verkaufer-in-denner-schlieren",
+          "verkaufer-in-denner-schlieren-muhd0h"
         ]
       },
       "previousSlugs": [
@@ -23239,7 +23244,7 @@
     },
     {
       "id": "denner-8e2a8a2393cb",
-      "slug": "verkaufer-in-denner-schlieren",
+      "slug": "addetto-a-alle-vendite-denner-schlieren-549206",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Addetto/a alle vendite",
@@ -23248,7 +23253,7 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-schlieren",
+        "it": "addetto-a-alle-vendite-denner-schlieren-549206",
         "en": "verkaufer-in-denner-schlieren",
         "fr": "verkaufer-in-denner-schlieren"
       },
@@ -23307,7 +23312,8 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-5"
+          "verkaufer-in-denner-5",
+          "verkaufer-in-denner-schlieren"
         ]
       },
       "previousSlugs": [
@@ -23334,7 +23340,7 @@
     },
     {
       "id": "denner-cf0682e80e67",
-      "slug": "verkaufer-in-denner-trimbach-380b105cbe",
+      "slug": "addetto-a-alle-vendite-denner-trimbach",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Addetto/a alle vendite",
@@ -23343,9 +23349,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-trimbach-380b105cbe",
-        "en": "verkaufer-in-denner-trimbach",
-        "fr": "verkaufer-in-denner-trimbach"
+        "it": "addetto-a-alle-vendite-denner-trimbach",
+        "en": "salesperson-denner-trimbach",
+        "fr": "vendeur-euse-denner-trimbach"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -23403,13 +23409,21 @@
         "it": [
           "verkaufer-in-denner",
           "verkaufer-in-denner-6",
+          "verkaufer-in-denner-trimbach",
+          "verkaufer-in-denner-trimbach-380b105cbe"
+        ],
+        "en": [
+          "verkaufer-in-denner-trimbach"
+        ],
+        "fr": [
           "verkaufer-in-denner-trimbach"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-denner",
         "verkaufer-in-denner-6",
-        "verkaufer-in-denner-trimbach"
+        "verkaufer-in-denner-trimbach",
+        "verkaufer-in-denner-trimbach-380b105cbe"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -23431,7 +23445,7 @@
     },
     {
       "id": "denner-e45f6286c1c2",
-      "slug": "verkaufer-in-denner-trimbach-694926e5dd",
+      "slug": "addetto-a-alle-vendite-denner-trimbach-be98da",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Addetto/a alle vendite",
@@ -23440,9 +23454,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-trimbach-694926e5dd",
-        "en": "verkaufer-in-denner-trimbach",
-        "fr": "verkaufer-in-denner-trimbach"
+        "it": "addetto-a-alle-vendite-denner-trimbach-be98da",
+        "en": "salesperson-denner-trimbach-be98da",
+        "fr": "vendeur-euse-denner-trimbach-be98da"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -23500,13 +23514,21 @@
         "it": [
           "verkaufer-in-denner",
           "verkaufer-in-denner-7",
+          "verkaufer-in-denner-trimbach",
+          "verkaufer-in-denner-trimbach-694926e5dd"
+        ],
+        "en": [
+          "verkaufer-in-denner-trimbach"
+        ],
+        "fr": [
           "verkaufer-in-denner-trimbach"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-denner",
         "verkaufer-in-denner-7",
-        "verkaufer-in-denner-trimbach"
+        "verkaufer-in-denner-trimbach",
+        "verkaufer-in-denner-trimbach-694926e5dd"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -23528,7 +23550,7 @@
     },
     {
       "id": "denner-9d2907d5f018",
-      "slug": "verkaufer-in-denner-egerkingen",
+      "slug": "addetto-a-alle-vendite-denner-egerkingen",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Addetto/a alle vendite",
@@ -23537,9 +23559,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-egerkingen",
-        "en": "verkaufer-in-denner-egerkingen",
-        "fr": "verkaufer-in-denner-egerkingen"
+        "it": "addetto-a-alle-vendite-denner-egerkingen",
+        "en": "salesperson-denner-egerkingen",
+        "fr": "vendeur-euse-denner-egerkingen"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -23596,12 +23618,20 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-8"
+          "verkaufer-in-denner-8",
+          "verkaufer-in-denner-egerkingen"
+        ],
+        "en": [
+          "verkaufer-in-denner-egerkingen"
+        ],
+        "fr": [
+          "verkaufer-in-denner-egerkingen"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-denner",
-        "verkaufer-in-denner-8"
+        "verkaufer-in-denner-8",
+        "verkaufer-in-denner-egerkingen"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -23623,7 +23653,7 @@
     },
     {
       "id": "denner-3b2c34aff39b",
-      "slug": "verkaufer-in-denner-herzogenbuchsee",
+      "slug": "addetto-a-alle-vendite-denner-herzogenbuchsee",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Addetto/a alle vendite",
@@ -23631,8 +23661,8 @@
         "fr": "Vendeur·euse"
       },
       "slugByLocale": {
-        "de": "verkaufer-in-denner-4zk62o",
-        "it": "verkaufer-in-denner-herzogenbuchsee",
+        "de": "verkaufer-in-denner-herzogenbuchsee",
+        "it": "addetto-a-alle-vendite-denner-herzogenbuchsee",
         "en": "verkaufer-in-denner-herzogenbuchsee",
         "fr": "verkaufer-in-denner-herzogenbuchsee"
       },
@@ -23691,15 +23721,18 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-9"
+          "verkaufer-in-denner-9",
+          "verkaufer-in-denner-herzogenbuchsee"
         ],
         "de": [
-          "verkaufer-in-denner"
+          "verkaufer-in-denner",
+          "verkaufer-in-denner-4zk62o"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-denner",
-        "verkaufer-in-denner-9"
+        "verkaufer-in-denner-9",
+        "verkaufer-in-denner-4zk62o"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -23721,7 +23754,7 @@
     },
     {
       "id": "denner-6b9309ace56c",
-      "slug": "transportdisponent-in-frauenfeld-denner",
+      "slug": "disponente-dei-trasporti-frauenfeld-denner-frauenfeld",
       "titleByLocale": {
         "de": "Transportdisponent*in Frauenfeld",
         "it": "Disponente dei trasporti Frauenfeld",
@@ -23730,9 +23763,9 @@
       },
       "slugByLocale": {
         "de": "transportdisponent-in-frauenfeld-denner",
-        "it": "transportdisponent-in-frauenfeld-denner",
-        "en": "transportdisponent-in-frauenfeld-denner",
-        "fr": "transportdisponent-in-frauenfeld-denner"
+        "it": "disponente-dei-trasporti-frauenfeld-denner-frauenfeld",
+        "en": "transport-dispatcher-frauenfeld-denner-frauenfeld",
+        "fr": "regulateur-trice-des-transports-a-frauenfeld-denner-frauenfeld"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -23802,7 +23835,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-15T22:27:26.643Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-09T11:18:15.771Z"
+      "firstSeenAt": "2026-06-09T11:18:15.771Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "transportdisponent-in-frauenfeld-denner"
+        ],
+        "en": [
+          "transportdisponent-in-frauenfeld-denner"
+        ],
+        "fr": [
+          "transportdisponent-in-frauenfeld-denner"
+        ]
+      }
     },
     {
       "id": "denner-db193692403e",
@@ -23910,7 +23954,7 @@
     },
     {
       "id": "denner-c49f4f330f49",
-      "slug": "verkaufer-in-denner-langenthal",
+      "slug": "addetto-a-alle-vendite-denner-langenthal",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Addetto/a alle vendite",
@@ -23919,7 +23963,7 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner-gi99o1",
-        "it": "verkaufer-in-denner-langenthal",
+        "it": "addetto-a-alle-vendite-denner-langenthal",
         "en": "verkaufer-in-denner-langenthal",
         "fr": "verkaufer-in-denner-langenthal"
       },
@@ -23978,7 +24022,8 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-10"
+          "verkaufer-in-denner-10",
+          "verkaufer-in-denner-langenthal"
         ],
         "de": [
           "verkaufer-in-denner"
@@ -24114,7 +24159,7 @@
         "de": "product-manager-spirituosen-w-m-d-denner",
         "it": "product-manager-spirituosen-w-m-d-denner",
         "en": "product-manager-spirituosen-w-m-d-denner",
-        "fr": "product-manager-spirituosen-w-m-d-denner"
+        "fr": "gestionnaire-de-produits-spiritueux-h-f-d-denner-zurich"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -24188,7 +24233,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:27:26.484Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:27:26.484Z"
+      "firstSeenAt": "2026-12-16T22:27:26.484Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "product-manager-spirituosen-w-m-d-denner"
+        ]
+      }
     },
     {
       "id": "denner-491b0418c963",
@@ -26099,7 +26149,7 @@
     },
     {
       "id": "denner-24bef13e3085",
-      "slug": "verkaufer-in-denner-gebenstorf",
+      "slug": "addetto-a-alle-vendite-denner-gebenstorf",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Addetto/a alle vendite",
@@ -26108,7 +26158,7 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-gebenstorf",
+        "it": "addetto-a-alle-vendite-denner-gebenstorf",
         "en": "verkaufer-in-denner-gebenstorf",
         "fr": "verkaufer-in-denner-gebenstorf"
       },
@@ -26167,7 +26217,8 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-11"
+          "verkaufer-in-denner-11",
+          "verkaufer-in-denner-gebenstorf"
         ]
       },
       "previousSlugs": [
@@ -26289,7 +26340,7 @@
     },
     {
       "id": "denner-23478e74a5c8",
-      "slug": "verkaufer-in-im-stundenlohn-denner-spreitenbach",
+      "slug": "venditore-venditrice-con-retribuzione-oraria-denner-spreitenbach",
       "titleByLocale": {
         "de": "Verkäufer*in im Stundenlohn",
         "it": "Venditore/venditrice con retribuzione oraria",
@@ -26298,9 +26349,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-im-stundenlohn-denner",
-        "it": "verkaufer-in-im-stundenlohn-denner-spreitenbach",
-        "en": "verkaufer-in-im-stundenlohn-denner-spreitenbach",
-        "fr": "verkaufer-in-im-stundenlohn-denner-spreitenbach"
+        "it": "venditore-venditrice-con-retribuzione-oraria-denner-spreitenbach",
+        "en": "hourly-sales-assistant-denner-spreitenbach",
+        "fr": "vendeur-vendeuse-paye-e-a-l-heure-denner-spreitenbach"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26357,12 +26408,20 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-im-stundenlohn-denner",
-          "verkaufer-in-im-stundenlohn-denner-4"
+          "verkaufer-in-im-stundenlohn-denner-4",
+          "verkaufer-in-im-stundenlohn-denner-spreitenbach"
+        ],
+        "en": [
+          "verkaufer-in-im-stundenlohn-denner-spreitenbach"
+        ],
+        "fr": [
+          "verkaufer-in-im-stundenlohn-denner-spreitenbach"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-im-stundenlohn-denner",
-        "verkaufer-in-im-stundenlohn-denner-4"
+        "verkaufer-in-im-stundenlohn-denner-4",
+        "verkaufer-in-im-stundenlohn-denner-spreitenbach"
       ],
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -26384,7 +26443,7 @@
     },
     {
       "id": "denner-a8f7e6d57096",
-      "slug": "assistent-in-filialleitung-denner-3",
+      "slug": "assistente-alla-direzione-di-filiale-denner-steinhausen",
       "titleByLocale": {
         "de": "Assistent*in Filialleitung",
         "it": "Assistente alla direzione di filiale",
@@ -26393,9 +26452,9 @@
       },
       "slugByLocale": {
         "de": "assistent-in-filialleitung-denner",
-        "it": "assistent-in-filialleitung-denner-3",
-        "en": "assistent-in-filialleitung-denner-3",
-        "fr": "assistent-in-filialleitung-denner-3"
+        "it": "assistente-alla-direzione-di-filiale-denner-steinhausen",
+        "en": "assistant-branch-manager-denner-steinhausen",
+        "fr": "assistant-e-de-direction-de-succursale-denner-steinhausen"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26468,16 +26527,24 @@
       "firstSeenAt": "2026-07-15T11:41:02.895Z",
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-filialleitung-denner"
+          "assistent-in-filialleitung-denner",
+          "assistent-in-filialleitung-denner-3"
+        ],
+        "en": [
+          "assistent-in-filialleitung-denner-3"
+        ],
+        "fr": [
+          "assistent-in-filialleitung-denner-3"
         ]
       },
       "previousSlugs": [
-        "assistent-in-filialleitung-denner"
+        "assistent-in-filialleitung-denner",
+        "assistent-in-filialleitung-denner-3"
       ]
     },
     {
       "id": "denner-34dcb2d65fb6",
-      "slug": "assistent-in-filialleitung-denner-4",
+      "slug": "assistente-alla-direzione-di-filiale-denner-zug",
       "titleByLocale": {
         "de": "Assistent*in Filialleitung",
         "it": "Assistente alla direzione di filiale",
@@ -26486,9 +26553,9 @@
       },
       "slugByLocale": {
         "de": "assistent-in-filialleitung-denner",
-        "it": "assistent-in-filialleitung-denner-4",
-        "en": "assistent-in-filialleitung-denner-4",
-        "fr": "assistent-in-filialleitung-denner-4"
+        "it": "assistente-alla-direzione-di-filiale-denner-zug",
+        "en": "assistant-branch-manager-denner-zug",
+        "fr": "assistant-e-de-direction-de-succursale-denner-zug"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26561,16 +26628,24 @@
       "firstSeenAt": "2026-07-15T11:41:02.895Z",
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-filialleitung-denner"
+          "assistent-in-filialleitung-denner",
+          "assistent-in-filialleitung-denner-4"
+        ],
+        "en": [
+          "assistent-in-filialleitung-denner-4"
+        ],
+        "fr": [
+          "assistent-in-filialleitung-denner-4"
         ]
       },
       "previousSlugs": [
-        "assistent-in-filialleitung-denner"
+        "assistent-in-filialleitung-denner",
+        "assistent-in-filialleitung-denner-4"
       ]
     },
     {
       "id": "denner-d504d1a2624b",
-      "slug": "verkaufer-in-im-stundenlohn-denner-gretzenbach",
+      "slug": "venditore-venditrice-con-retribuzione-oraria-denner-gretzenbach",
       "titleByLocale": {
         "de": "Verkäufer*in im Stundenlohn",
         "it": "Venditore/venditrice con retribuzione oraria",
@@ -26579,7 +26654,7 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-im-stundenlohn-denner",
-        "it": "verkaufer-in-im-stundenlohn-denner-gretzenbach",
+        "it": "venditore-venditrice-con-retribuzione-oraria-denner-gretzenbach",
         "en": "verkaufer-in-im-stundenlohn-denner-gretzenbach",
         "fr": "verkaufer-in-im-stundenlohn-denner-gretzenbach"
       },
@@ -26638,7 +26713,8 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-im-stundenlohn-denner",
-          "verkaufer-in-im-stundenlohn-denner-5"
+          "verkaufer-in-im-stundenlohn-denner-5",
+          "verkaufer-in-im-stundenlohn-denner-gretzenbach"
         ]
       },
       "previousSlugs": [
@@ -26665,7 +26741,7 @@
     },
     {
       "id": "denner-97464031d3e7",
-      "slug": "assistent-in-filialleitung-denner-5",
+      "slug": "assistente-alla-direzione-di-filiale-denner-luzern",
       "titleByLocale": {
         "de": "Assistent*in Filialleitung",
         "it": "Assistente alla direzione di filiale",
@@ -26674,9 +26750,9 @@
       },
       "slugByLocale": {
         "de": "assistent-in-filialleitung-denner",
-        "it": "assistent-in-filialleitung-denner-5",
-        "en": "assistent-in-filialleitung-denner-5",
-        "fr": "assistent-in-filialleitung-denner-5"
+        "it": "assistente-alla-direzione-di-filiale-denner-luzern",
+        "en": "assistant-branch-manager-denner-luzern",
+        "fr": "assistant-e-de-direction-de-succursale-denner-luzern"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26749,16 +26825,24 @@
       "firstSeenAt": "2026-07-24T22:19:35.940Z",
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-filialleitung-denner"
+          "assistent-in-filialleitung-denner",
+          "assistent-in-filialleitung-denner-5"
+        ],
+        "en": [
+          "assistent-in-filialleitung-denner-5"
+        ],
+        "fr": [
+          "assistent-in-filialleitung-denner-5"
         ]
       },
       "previousSlugs": [
-        "assistent-in-filialleitung-denner"
+        "assistent-in-filialleitung-denner",
+        "assistent-in-filialleitung-denner-5"
       ]
     },
     {
       "id": "denner-2da49baf3373",
-      "slug": "verkaufer-in-im-stundenlohn-denner-fislisbach",
+      "slug": "venditore-venditrice-con-retribuzione-oraria-denner-fislisbach",
       "titleByLocale": {
         "de": "Verkäufer*in im Stundenlohn",
         "it": "Venditore/venditrice con retribuzione oraria",
@@ -26767,9 +26851,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-im-stundenlohn-denner",
-        "it": "verkaufer-in-im-stundenlohn-denner-fislisbach",
-        "en": "verkaufer-in-im-stundenlohn-denner-fislisbach",
-        "fr": "verkaufer-in-im-stundenlohn-denner-fislisbach"
+        "it": "venditore-venditrice-con-retribuzione-oraria-denner-fislisbach",
+        "en": "hourly-sales-assistant-denner-fislisbach",
+        "fr": "vendeur-vendeuse-paye-e-a-l-heure-denner-fislisbach"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26826,12 +26910,20 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-im-stundenlohn-denner",
-          "verkaufer-in-im-stundenlohn-denner-6"
+          "verkaufer-in-im-stundenlohn-denner-6",
+          "verkaufer-in-im-stundenlohn-denner-fislisbach"
+        ],
+        "en": [
+          "verkaufer-in-im-stundenlohn-denner-fislisbach"
+        ],
+        "fr": [
+          "verkaufer-in-im-stundenlohn-denner-fislisbach"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-im-stundenlohn-denner",
-        "verkaufer-in-im-stundenlohn-denner-6"
+        "verkaufer-in-im-stundenlohn-denner-6",
+        "verkaufer-in-im-stundenlohn-denner-fislisbach"
       ],
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -26853,7 +26945,7 @@
     },
     {
       "id": "denner-dc91447aed37",
-      "slug": "fachverantwortliche-r-qualitatsmanagement-denner-zurich",
+      "slug": "responsabile-specialistico-a-della-gestione-della-qualita-denner-zurich",
       "titleByLocale": {
         "de": "Fachverantwortliche*r Qualitätsmanagement",
         "it": "Responsabile specialistico/a della gestione della qualità",
@@ -26862,9 +26954,9 @@
       },
       "slugByLocale": {
         "de": "fachverantwortliche-r-qualitatsmanagement-denner",
-        "it": "fachverantwortliche-r-qualitatsmanagement-denner-zurich",
-        "en": "fachverantwortliche-r-qualitatsmanagement-denner-zurich",
-        "fr": "fachverantwortliche-r-qualitatsmanagement-denner-zurich"
+        "it": "responsabile-specialistico-a-della-gestione-della-qualita-denner-zurich",
+        "en": "quality-management-specialist-denner-zurich",
+        "fr": "responsable-specialise-e-en-gestion-de-la-qualite-denner-zurich"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26922,11 +27014,19 @@
       "postingDateSource": "unknown",
       "previousSlugsByLocale": {
         "it": [
-          "fachverantwortliche-r-qualitatsmanagement-denner"
+          "fachverantwortliche-r-qualitatsmanagement-denner",
+          "fachverantwortliche-r-qualitatsmanagement-denner-zurich"
+        ],
+        "en": [
+          "fachverantwortliche-r-qualitatsmanagement-denner-zurich"
+        ],
+        "fr": [
+          "fachverantwortliche-r-qualitatsmanagement-denner-zurich"
         ]
       },
       "previousSlugs": [
-        "fachverantwortliche-r-qualitatsmanagement-denner"
+        "fachverantwortliche-r-qualitatsmanagement-denner",
+        "fachverantwortliche-r-qualitatsmanagement-denner-zurich"
       ],
       "salaryMin": 83000,
       "salaryMax": 127500,
@@ -26948,7 +27048,7 @@
     },
     {
       "id": "denner-ace9c1318033",
-      "slug": "verkaufer-in-im-stundenlohn-denner-kleinandelfingen",
+      "slug": "venditore-venditrice-con-retribuzione-oraria-denner-kleinandelfingen",
       "titleByLocale": {
         "de": "Verkäufer*in im Stundenlohn",
         "it": "Venditore/venditrice con retribuzione oraria",
@@ -26957,9 +27057,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-im-stundenlohn-denner",
-        "it": "verkaufer-in-im-stundenlohn-denner-kleinandelfingen",
-        "en": "verkaufer-in-im-stundenlohn-denner-kleinandelfingen",
-        "fr": "verkaufer-in-im-stundenlohn-denner-kleinandelfingen"
+        "it": "venditore-venditrice-con-retribuzione-oraria-denner-kleinandelfingen",
+        "en": "hourly-sales-assistant-denner-kleinandelfingen",
+        "fr": "vendeur-vendeuse-paye-e-a-l-heure-denner-kleinandelfingen"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -27016,12 +27116,20 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-im-stundenlohn-denner",
-          "verkaufer-in-im-stundenlohn-denner-7"
+          "verkaufer-in-im-stundenlohn-denner-7",
+          "verkaufer-in-im-stundenlohn-denner-kleinandelfingen"
+        ],
+        "en": [
+          "verkaufer-in-im-stundenlohn-denner-kleinandelfingen"
+        ],
+        "fr": [
+          "verkaufer-in-im-stundenlohn-denner-kleinandelfingen"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-im-stundenlohn-denner",
-        "verkaufer-in-im-stundenlohn-denner-7"
+        "verkaufer-in-im-stundenlohn-denner-7",
+        "verkaufer-in-im-stundenlohn-denner-kleinandelfingen"
       ],
       "salaryMin": 83000,
       "salaryMax": 127500,

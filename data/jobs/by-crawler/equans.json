@@ -4469,7 +4469,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-equans-switzerland-olten",
         "en": "electrician-equans-switzerland-olten",
-        "de": "elektroinstallateur-in-equans-olten",
+        "de": "elektroinstallateur-in-equans-switzerland-olten",
         "fr": "installateur-trice-electricien-ne-equans-switzerland-olten"
       },
       "company": "Equans Switzerland",
@@ -4517,7 +4517,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-equans-switzerland-olten"
+          "elektroinstallateur-in-equans-olten"
         ],
         "it": [
           "elektroinstallateur-in-equans-olten"
@@ -4568,7 +4568,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-equans-switzerland-aarau",
         "en": "electrician-equans-switzerland-aarau",
-        "de": "elektroinstallateur-in-equans-aarau",
+        "de": "elektroinstallateur-in-equans-switzerland-aarau",
         "fr": "installateur-trice-electricien-ne-equans-switzerland-aarau"
       },
       "company": "Equans Switzerland",
@@ -4616,7 +4616,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-equans-switzerland-aarau"
+          "elektroinstallateur-in-equans-aarau"
         ],
         "it": [
           "elektroinstallateur-in-equans-aarau"
@@ -8228,8 +8228,8 @@
       "slugByLocale": {
         "de": "servicetechniker-in-br-luftung-amp-klima-equans-st-gallen",
         "it": "servicetechniker-in-br-luftung-klima-equans-switzerland-st-gallen",
-        "en": "servicetechniker-in-br-luftung-amp-klima-equans-st-gallen",
-        "fr": "servicetechniker-in-br-luftung-amp-klima-equans-st-gallen"
+        "en": "service-technician-br-ventilation-air-conditioning-equans-switzerland-st-gallen",
+        "fr": "technicien-ne-de-service-br-ventilation-et-climatisation-equans-switzerland-st-gallen"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -8277,6 +8277,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-in-br-luftung-amp-klima-equans-st-gallen"
+        ],
+        "en": [
+          "servicetechniker-in-br-luftung-amp-klima-equans-st-gallen"
+        ],
+        "fr": [
           "servicetechniker-in-br-luftung-amp-klima-equans-st-gallen"
         ]
       },
@@ -8543,12 +8549,12 @@
     },
     {
       "id": "equans-b40cb238aeec",
-      "slug": "business-performance-amp-sustainability-graduate-equans-zurich",
+      "slug": "performance-aziendale-e-sostenibilita-equans-switzerland-zurich",
       "slugByLocale": {
         "en": "business-performance-amp-sustainability-graduate-equans-zurich",
-        "it": "business-performance-amp-sustainability-graduate-equans-zurich",
-        "de": "business-performance-amp-sustainability-graduate-equans-zurich",
-        "fr": "business-performance-amp-sustainability-graduate-equans-zurich"
+        "it": "performance-aziendale-e-sostenibilita-equans-switzerland-zurich",
+        "de": "business-performance-nachhaltigkeit-absolvent-equans-switzerland-zurich",
+        "fr": "performance-d-entreprise-durabilite-diplome-equans-switzerland-zurich"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -8610,7 +8616,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T23:25:03.532Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:25:03.532Z"
+      "firstSeenAt": "2026-12-16T23:25:03.532Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-performance-amp-sustainability-graduate-equans-zurich"
+        ],
+        "de": [
+          "business-performance-amp-sustainability-graduate-equans-zurich"
+        ],
+        "fr": [
+          "business-performance-amp-sustainability-graduate-equans-zurich"
+        ]
+      }
     },
     {
       "id": "equans-0e705e5a65c6",
@@ -8618,8 +8635,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich",
         "it": "collaboratore-trice-sicherheit-empfang-equans-switzerland-zurich",
-        "en": "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich",
-        "fr": "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich"
+        "en": "associate-sicherheit-empfang-equans-switzerland-zurich",
+        "fr": "collaborateur-trice-sicherheit-empfang-equans-switzerland-zurich"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -8669,6 +8686,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich"
+        ],
+        "en": [
+          "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich"
+        ],
+        "fr": [
+          "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich"
         ]
       },
       "previousSlugs": [
@@ -8694,12 +8717,12 @@
     },
     {
       "id": "equans-cfae58a3bad3",
-      "slug": "technicien-frigoriste-senior-equans-plan-les-ouates",
+      "slug": "senior-frigorist-technician-equans-switzerland-plan-les-ouates",
       "slugByLocale": {
         "fr": "technicien-frigoriste-senior-equans-plan-les-ouates",
-        "it": "technicien-frigoriste-senior-equans-plan-les-ouates",
+        "it": "senior-frigorist-technician-equans-switzerland-plan-les-ouates",
         "en": "technicien-frigoriste-senior-equans-plan-les-ouates",
-        "de": "technicien-frigoriste-senior-equans-plan-les-ouates"
+        "de": "senior-frigorist-techniker-equans-switzerland-plan-les-ouates"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -8761,16 +8784,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T23:25:03.521Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:25:03.521Z"
+      "firstSeenAt": "2026-12-16T23:25:03.521Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-frigoriste-senior-equans-plan-les-ouates"
+        ],
+        "de": [
+          "technicien-frigoriste-senior-equans-plan-les-ouates"
+        ]
+      }
     },
     {
       "id": "equans-d810a82ad465",
-      "slug": "hauswart-in-region-olten-aarau-equans-baden",
+      "slug": "housekeeper-in-alten-aarau-regione-equans-switzerland-baden",
       "slugByLocale": {
         "de": "hauswart-in-region-olten-aarau-equans-baden",
-        "it": "hauswart-in-region-olten-aarau-equans-baden",
-        "en": "hauswart-in-region-olten-aarau-equans-baden",
-        "fr": "hauswart-in-region-olten-aarau-equans-baden"
+        "it": "housekeeper-in-alten-aarau-regione-equans-switzerland-baden",
+        "en": "housekeeper-in-alten-aarau-region-equans-switzerland-baden",
+        "fr": "menage-dans-la-region-alten-aarau-equans-switzerland-baden"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -8833,14 +8864,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T23:25:03.516Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:25:03.516Z"
+      "firstSeenAt": "2026-12-16T23:25:03.516Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hauswart-in-region-olten-aarau-equans-baden"
+        ],
+        "en": [
+          "hauswart-in-region-olten-aarau-equans-baden"
+        ],
+        "fr": [
+          "hauswart-in-region-olten-aarau-equans-baden"
+        ]
+      }
     },
     {
       "id": "equans-20aebf3f58d6",
-      "slug": "sicherheitsmitarbeiter-in-backoffice-alarmzentrale-equans-zurich",
+      "slug": "addetto-a-alla-sicurezza-back-office-della-centrale-di-allarme-equans-switzerland-zurich",
       "slugByLocale": {
         "de": "sicherheitsmitarbeiter-in-backoffice-alarmzentrale-equans-zurich",
-        "it": "sicherheitsmitarbeiter-in-backoffice-alarmzentrale-equans-zurich",
+        "it": "addetto-a-alla-sicurezza-back-office-della-centrale-di-allarme-equans-switzerland-zurich",
         "en": "sicherheitsmitarbeiter-in-backoffice-alarmzentrale-equans-zurich",
         "fr": "sicherheitsmitarbeiter-in-backoffice-alarmzentrale-equans-zurich"
       },
@@ -8904,7 +8946,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T23:25:03.514Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-30T21:18:37.799Z"
+      "firstSeenAt": "2026-10-30T21:18:37.799Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sicherheitsmitarbeiter-in-backoffice-alarmzentrale-equans-zurich"
+        ]
+      }
     },
     {
       "id": "equans-742c298b4b96",
@@ -9068,12 +9115,12 @@
     },
     {
       "id": "equans-cc1a6acf21a9",
-      "slug": "bauherrenvertretung-projekt-bauleitung-equans-schlieren",
+      "slug": "rappresentanza-dei-proprietari-di-edifici-project-management-equans-switzerland-schlieren",
       "slugByLocale": {
         "de": "bauherrenvertretung-projekt-bauleitung-equans-schlieren",
-        "it": "bauherrenvertretung-projekt-bauleitung-equans-schlieren",
-        "en": "bauherrenvertretung-projekt-bauleitung-equans-schlieren",
-        "fr": "bauherrenvertretung-projekt-bauleitung-equans-schlieren"
+        "it": "rappresentanza-dei-proprietari-di-edifici-project-management-equans-switzerland-schlieren",
+        "en": "representation-of-building-owners-project-management-equans-switzerland-schlieren",
+        "fr": "representation-des-proprietaires-de-batiments-gestion-de-projet-equans-switzerland-schlieren"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -9135,7 +9182,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-13T23:25:03.501Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:25:03.501Z"
+      "firstSeenAt": "2026-12-16T23:25:03.501Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauherrenvertretung-projekt-bauleitung-equans-schlieren"
+        ],
+        "en": [
+          "bauherrenvertretung-projekt-bauleitung-equans-schlieren"
+        ],
+        "fr": [
+          "bauherrenvertretung-projekt-bauleitung-equans-schlieren"
+        ]
+      }
     },
     {
       "id": "equans-3d1fce9368f9",
@@ -9853,12 +9911,12 @@
     },
     {
       "id": "equans-d39852e4a31e",
-      "slug": "ingenieur-e-de-projet-lignes-ouest-equans-renens",
+      "slug": "ingegnere-di-progetto-western-lines-equans-switzerland-renens",
       "slugByLocale": {
         "fr": "ingenieur-e-de-projet-lignes-ouest-equans-renens",
-        "it": "ingenieur-e-de-projet-lignes-ouest-equans-renens",
-        "en": "ingenieur-e-de-projet-lignes-ouest-equans-renens",
-        "de": "ingenieur-e-de-projet-lignes-ouest-equans-renens"
+        "it": "ingegnere-di-progetto-western-lines-equans-switzerland-renens",
+        "en": "project-engineer-western-lines-equans-switzerland-renens",
+        "de": "projektingenieur-western-lines-equans-switzerland-renens"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -9920,7 +9978,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T23:25:03.415Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:25:03.415Z"
+      "firstSeenAt": "2026-12-16T23:25:03.415Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieur-e-de-projet-lignes-ouest-equans-renens"
+        ],
+        "en": [
+          "ingenieur-e-de-projet-lignes-ouest-equans-renens"
+        ],
+        "de": [
+          "ingenieur-e-de-projet-lignes-ouest-equans-renens"
+        ]
+      }
     },
     {
       "id": "equans-f7132764e32c",
@@ -9928,8 +9997,8 @@
       "slugByLocale": {
         "de": "projektleiter-in-heizung-kalte-equans-winterthur",
         "it": "responsabile-di-progetto-heizung-kalte-equans-switzerland-winterthur",
-        "en": "projektleiter-in-heizung-kalte-equans-winterthur",
-        "fr": "projektleiter-in-heizung-kalte-equans-winterthur"
+        "en": "project-manager-heizung-kalte-equans-switzerland-winterthur",
+        "fr": "chef-de-projet-heizung-kalte-equans-switzerland-winterthur"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -9978,6 +10047,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-heizung-kalte-equans-winterthur"
+        ],
+        "en": [
+          "projektleiter-in-heizung-kalte-equans-winterthur"
+        ],
+        "fr": [
           "projektleiter-in-heizung-kalte-equans-winterthur"
         ]
       },
@@ -10082,12 +10157,12 @@
     },
     {
       "id": "equans-8cabbda6892a",
-      "slug": "head-of-sales-equans-olten",
+      "slug": "responsabile-sales-equans-switzerland-olten",
       "slugByLocale": {
         "de": "head-of-sales-equans-olten",
-        "it": "head-of-sales-equans-olten",
+        "it": "responsabile-sales-equans-switzerland-olten",
         "en": "head-of-sales-equans-olten",
-        "fr": "head-of-sales-equans-olten"
+        "fr": "responsable-sales-equans-switzerland-olten"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -10161,7 +10236,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:25:03.387Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:25:03.387Z"
+      "firstSeenAt": "2026-12-16T23:25:03.387Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-sales-equans-olten"
+        ],
+        "fr": [
+          "head-of-sales-equans-olten"
+        ]
+      }
     },
     {
       "id": "equans-7e15e8b4c23c",

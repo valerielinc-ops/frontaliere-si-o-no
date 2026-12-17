@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "lifejob-ch-1a5a21d32e44",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-imc-80-100-temporar-zurich-zurich-lifejob-ch-ch",
+      "slug": "dipl-infermiera-imc-80-100-temporaneo-lifejob-ag-zurich-zurich",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-imc-80-100-temporar-zurich-zurich-lifejob-ch-ch",
-        "it": "dipl-pflegefachfrau-pflegefachmann-imc-80-100-temporar-zurich-zurich-lifejob-ch-ch",
-        "en": "dipl-pflegefachfrau-pflegefachmann-imc-80-100-temporar-zurich-zurich-lifejob-ch-ch",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-imc-80-100-temporar-zurich-zurich-lifejob-ch-ch"
+        "it": "dipl-infermiera-imc-80-100-temporaneo-lifejob-ag-zurich-zurich",
+        "en": "dipl-nurse-imc-80-100-temporary-lifejob-ag-zurich-zurich",
+        "fr": "dipl-infirmiere-imc-80-100-temporaire-lifejob-ag-zurich-zurich"
       },
       "company": "Lifejob AG",
       "companyKey": "lifejob-ch",
@@ -72,16 +72,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:55:24.754Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:55:24.754Z"
+      "firstSeenAt": "2026-12-16T22:55:24.754Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-imc-80-100-temporar-zurich-zurich-lifejob-ch-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-imc-80-100-temporar-zurich-zurich-lifejob-ch-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-imc-80-100-temporar-zurich-zurich-lifejob-ch-ch"
+        ]
+      }
     },
     {
       "id": "lifejob-ch-99df9ee09a2c",
-      "slug": "wohnbereichsleiter-in-80-100-festanstellung-riehen-basel-stadt-lifejob-ch-ch",
+      "slug": "responsabile-di-zona-residenziale-80-100-posizione-a-tempo-indeterminato-lifejob-ag-riehen-basel-stadt",
       "slugByLocale": {
         "de": "wohnbereichsleiter-in-80-100-festanstellung-riehen-basel-stadt-lifejob-ch-ch",
-        "it": "wohnbereichsleiter-in-80-100-festanstellung-riehen-basel-stadt-lifejob-ch-ch",
-        "en": "wohnbereichsleiter-in-80-100-festanstellung-riehen-basel-stadt-lifejob-ch-ch",
-        "fr": "wohnbereichsleiter-in-80-100-festanstellung-riehen-basel-stadt-lifejob-ch-ch"
+        "it": "responsabile-di-zona-residenziale-80-100-posizione-a-tempo-indeterminato-lifejob-ag-riehen-basel-stadt",
+        "en": "residential-area-manager-80-100-permanent-position-lifejob-ag-riehen-basel-stadt",
+        "fr": "gestionnaire-de-secteur-residentiel-80-100-poste-permanent-lifejob-ag-riehen-basel-stadt"
       },
       "company": "Lifejob AG",
       "companyKey": "lifejob-ch",
@@ -143,16 +154,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:55:24.752Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:55:24.752Z"
+      "firstSeenAt": "2026-12-16T22:55:24.752Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wohnbereichsleiter-in-80-100-festanstellung-riehen-basel-stadt-lifejob-ch-ch"
+        ],
+        "en": [
+          "wohnbereichsleiter-in-80-100-festanstellung-riehen-basel-stadt-lifejob-ch-ch"
+        ],
+        "fr": [
+          "wohnbereichsleiter-in-80-100-festanstellung-riehen-basel-stadt-lifejob-ch-ch"
+        ]
+      }
     },
     {
       "id": "lifejob-ch-39310d18c5cf",
-      "slug": "stellvertretende-wohnbereichsleiter-in-70-100-festanstellung-koppigen-bern-lifejob-ch-ch",
+      "slug": "vice-responsabile-dell-unita-residenziale-70-100-posizione-a-tempo-indeterminato-lifejob-ag-koppigen-bern",
       "slugByLocale": {
         "de": "stellvertretende-wohnbereichsleiter-in-70-100-festanstellung-koppigen-bern-lifejob-ch-ch",
-        "it": "stellvertretende-wohnbereichsleiter-in-70-100-festanstellung-koppigen-bern-lifejob-ch-ch",
-        "en": "stellvertretende-wohnbereichsleiter-in-70-100-festanstellung-koppigen-bern-lifejob-ch-ch",
-        "fr": "stellvertretende-wohnbereichsleiter-in-70-100-festanstellung-koppigen-bern-lifejob-ch-ch"
+        "it": "vice-responsabile-dell-unita-residenziale-70-100-posizione-a-tempo-indeterminato-lifejob-ag-koppigen-bern",
+        "en": "deputy-head-of-residential-unit-70-100-permanent-position-lifejob-ag-koppigen-bern",
+        "fr": "chef-adjoint-d-unite-residentielle-70-100-poste-permanent-lifejob-ag-koppigen-bern"
       },
       "company": "Lifejob AG",
       "companyKey": "lifejob-ch",
@@ -214,16 +236,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:55:24.750Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:55:24.750Z"
+      "firstSeenAt": "2026-12-16T22:55:24.750Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretende-wohnbereichsleiter-in-70-100-festanstellung-koppigen-bern-lifejob-ch-ch"
+        ],
+        "en": [
+          "stellvertretende-wohnbereichsleiter-in-70-100-festanstellung-koppigen-bern-lifejob-ch-ch"
+        ],
+        "fr": [
+          "stellvertretende-wohnbereichsleiter-in-70-100-festanstellung-koppigen-bern-lifejob-ch-ch"
+        ]
+      }
     },
     {
       "id": "lifejob-ch-1c3dc22f9d31",
-      "slug": "stv-leiterin-pflegeteam-stv-leiter-pflegeteam-80-100-festanstellung-lifejob-ag-burgdorf",
+      "slug": "vice-capo-del-team-infermieristico-vice-capo-del-team-infermieristico-80-100-posizione-permanente-lifejob-ag-burgdorf",
       "slugByLocale": {
         "de": "stv-leiterin-pflegeteam-stv-leiter-pflegeteam-80-100-festanstellung-burgdorf-bern-lifejob",
-        "it": "stv-leiterin-pflegeteam-stv-leiter-pflegeteam-80-100-festanstellung-lifejob-ag-burgdorf",
-        "en": "stv-leiterin-pflegeteam-stv-leiter-pflegeteam-80-100-festanstellung-burgdorf-bern-lifejob",
-        "fr": "stv-leiterin-pflegeteam-stv-leiter-pflegeteam-80-100-festanstellung-burgdorf-bern-lifejob"
+        "it": "vice-capo-del-team-infermieristico-vice-capo-del-team-infermieristico-80-100-posizione-permanente-lifejob-ag-burgdorf",
+        "en": "deputy-head-of-nursing-team-deputy-head-of-nursing-team-80-100-permanent-position-lifejob-ag-burgdorf-bern",
+        "fr": "chef-adjoint-e-d-equipe-soignante-chef-adjoint-e-d-equipe-soignante-80-100-poste-permanent-lifejob-ag-burgdorf-bern"
       },
       "company": "Lifejob AG",
       "companyKey": "lifejob-ch",
@@ -271,11 +304,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "stv-leiterin-pflegeteam-stv-leiter-pflegeteam-80-100-festanstellung-burgdorf-bern-lifejob",
+          "stv-leiterin-pflegeteam-stv-leiter-pflegeteam-80-100-festanstellung-lifejob-ag-burgdorf"
+        ],
+        "en": [
+          "stv-leiterin-pflegeteam-stv-leiter-pflegeteam-80-100-festanstellung-burgdorf-bern-lifejob"
+        ],
+        "fr": [
           "stv-leiterin-pflegeteam-stv-leiter-pflegeteam-80-100-festanstellung-burgdorf-bern-lifejob"
         ]
       },
       "previousSlugs": [
-        "stv-leiterin-pflegeteam-stv-leiter-pflegeteam-80-100-festanstellung-burgdorf-bern-lifejob"
+        "stv-leiterin-pflegeteam-stv-leiter-pflegeteam-80-100-festanstellung-burgdorf-bern-lifejob",
+        "stv-leiterin-pflegeteam-stv-leiter-pflegeteam-80-100-festanstellung-lifejob-ag-burgdorf"
       ],
       "salaryMin": 94500,
       "salaryMax": 143000,
@@ -297,12 +338,12 @@
     },
     {
       "id": "lifejob-ch-0934b9b4665a",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-hf-40-80-festanstellung-vordemwald-aargau-lifejob-ch-ch",
+      "slug": "infermiera-care-professional-hf-40-80-impiego-permanente-lifejob-ag-vordemwald-aargau",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-hf-40-80-festanstellung-vordemwald-aargau-lifejob-ch-ch",
-        "it": "dipl-pflegefachfrau-pflegefachmann-hf-40-80-festanstellung-vordemwald-aargau-lifejob-ch-ch",
-        "en": "dipl-pflegefachfrau-pflegefachmann-hf-40-80-festanstellung-vordemwald-aargau-lifejob-ch-ch",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-hf-40-80-festanstellung-vordemwald-aargau-lifejob-ch-ch"
+        "it": "infermiera-care-professional-hf-40-80-impiego-permanente-lifejob-ag-vordemwald-aargau",
+        "en": "dipl-nurse-care-professional-hf-40-80-permanent-employment-lifejob-ag-vordemwald-aargau",
+        "fr": "dipl-infirmiere-infirmiere-professionnelle-hf-40-a-80-lifejob-ag-vordemwald-aargau"
       },
       "company": "Lifejob AG",
       "companyKey": "lifejob-ch",
@@ -364,16 +405,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:55:24.745Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:55:24.745Z"
+      "firstSeenAt": "2026-12-16T22:55:24.745Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-40-80-festanstellung-vordemwald-aargau-lifejob-ch-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-40-80-festanstellung-vordemwald-aargau-lifejob-ch-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-40-80-festanstellung-vordemwald-aargau-lifejob-ch-ch"
+        ]
+      }
     },
     {
       "id": "lifejob-ch-9a6f71352e37",
-      "slug": "dipl-expertin-experte-anasthesiepflege-nds-hf-80-100-festanstellung-bern-bern-lifejob-ch",
+      "slug": "dipl-expert-expert-anesthesia-care-nds-hf-80-100-impiego-permanente-lifejob-ag-bern-bern",
       "slugByLocale": {
         "de": "dipl-expertin-experte-anasthesiepflege-nds-hf-80-100-festanstellung-bern-bern-lifejob-ch",
-        "it": "dipl-expertin-experte-anasthesiepflege-nds-hf-80-100-festanstellung-bern-bern-lifejob-ch",
-        "en": "dipl-expertin-experte-anasthesiepflege-nds-hf-80-100-festanstellung-bern-bern-lifejob-ch",
-        "fr": "dipl-expertin-experte-anasthesiepflege-nds-hf-80-100-festanstellung-bern-bern-lifejob-ch"
+        "it": "dipl-expert-expert-anesthesia-care-nds-hf-80-100-impiego-permanente-lifejob-ag-bern-bern",
+        "en": "dipl-expert-expert-anesthesia-care-nds-hf-80-100-permanent-employment-lifejob-ag-bern-bern",
+        "fr": "dipl-expert-expert-anesthesie-soins-nds-hf-80-100-emploi-permanent-lifejob-ag-bern-bern"
       },
       "company": "Lifejob AG",
       "companyKey": "lifejob-ch",
@@ -435,16 +487,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:55:24.743Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:55:24.743Z"
+      "firstSeenAt": "2026-12-16T22:55:24.743Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-80-100-festanstellung-bern-bern-lifejob-ch"
+        ],
+        "en": [
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-80-100-festanstellung-bern-bern-lifejob-ch"
+        ],
+        "fr": [
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-80-100-festanstellung-bern-bern-lifejob-ch"
+        ]
+      }
     },
     {
       "id": "lifejob-ch-f9c882ee9dfa",
-      "slug": "dipl-fachmann-fachfrau-operationstechnik-hf-toa-80-100-festanstellung-bern-bern-lifejob-ch",
+      "slug": "dipl-specialista-specialist-operations-engineering-hf-toa-80-100-lavoro-permanente-lifejob-ag-bern-bern",
       "slugByLocale": {
         "de": "dipl-fachmann-fachfrau-operationstechnik-hf-toa-80-100-festanstellung-bern-bern-lifejob-ch",
-        "it": "dipl-fachmann-fachfrau-operationstechnik-hf-toa-80-100-festanstellung-bern-bern-lifejob-ch",
-        "en": "dipl-fachmann-fachfrau-operationstechnik-hf-toa-80-100-festanstellung-bern-bern-lifejob-ch",
-        "fr": "dipl-fachmann-fachfrau-operationstechnik-hf-toa-80-100-festanstellung-bern-bern-lifejob-ch"
+        "it": "dipl-specialista-specialist-operations-engineering-hf-toa-80-100-lavoro-permanente-lifejob-ag-bern-bern",
+        "en": "dipl-specialist-specialist-operations-engineering-hf-toa-80-100-permanent-employment-lifejob-ag-bern-bern",
+        "fr": "dipl-specialiste-specialiste-des-operations-genie-hf-toa-80-100-emploi-permanent-lifejob-ag-bern-bern"
       },
       "company": "Lifejob AG",
       "companyKey": "lifejob-ch",
@@ -506,16 +569,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:55:24.738Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:55:24.738Z"
+      "firstSeenAt": "2026-12-16T22:55:24.738Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-fachmann-fachfrau-operationstechnik-hf-toa-80-100-festanstellung-bern-bern-lifejob-ch"
+        ],
+        "en": [
+          "dipl-fachmann-fachfrau-operationstechnik-hf-toa-80-100-festanstellung-bern-bern-lifejob-ch"
+        ],
+        "fr": [
+          "dipl-fachmann-fachfrau-operationstechnik-hf-toa-80-100-festanstellung-bern-bern-lifejob-ch"
+        ]
+      }
     },
     {
       "id": "lifejob-ch-d8364fc1ddcc",
-      "slug": "lagerungspfleger-lagerungspflegerin-op-80-100-festanstellung-bern-bern-lifejob-ch-ch",
+      "slug": "responsabile-della-manutenzione-di-stoccaggio-80-100-lifejob-ag-bern-bern",
       "slugByLocale": {
         "de": "lagerungspfleger-lagerungspflegerin-op-80-100-festanstellung-bern-bern-lifejob-ch-ch",
-        "it": "lagerungspfleger-lagerungspflegerin-op-80-100-festanstellung-bern-bern-lifejob-ch-ch",
-        "en": "lagerungspfleger-lagerungspflegerin-op-80-100-festanstellung-bern-bern-lifejob-ch-ch",
-        "fr": "lagerungspfleger-lagerungspflegerin-op-80-100-festanstellung-bern-bern-lifejob-ch-ch"
+        "it": "responsabile-della-manutenzione-di-stoccaggio-80-100-lifejob-ag-bern-bern",
+        "en": "storage-maintenance-officer-80-100-permanent-employment-lifejob-ag-bern-bern",
+        "fr": "agent-d-entretien-du-stockage-80-100-lifejob-ag-bern-bern"
       },
       "company": "Lifejob AG",
       "companyKey": "lifejob-ch",
@@ -577,16 +651,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:55:24.736Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:55:24.736Z"
+      "firstSeenAt": "2026-12-16T22:55:24.736Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lagerungspfleger-lagerungspflegerin-op-80-100-festanstellung-bern-bern-lifejob-ch-ch"
+        ],
+        "en": [
+          "lagerungspfleger-lagerungspflegerin-op-80-100-festanstellung-bern-bern-lifejob-ch-ch"
+        ],
+        "fr": [
+          "lagerungspfleger-lagerungspflegerin-op-80-100-festanstellung-bern-bern-lifejob-ch-ch"
+        ]
+      }
     },
     {
       "id": "lifejob-ch-f54385122396",
-      "slug": "logopadin-logopade-60-100-festanstellung-luzern-luzern-lifejob-ch-ch",
+      "slug": "speech-pediatra-speech-pediatra-60-100-impiego-permanente-lifejob-ag-luzern-luzern",
       "slugByLocale": {
         "de": "logopadin-logopade-60-100-festanstellung-luzern-luzern-lifejob-ch-ch",
-        "it": "logopadin-logopade-60-100-festanstellung-luzern-luzern-lifejob-ch-ch",
-        "en": "logopadin-logopade-60-100-festanstellung-luzern-luzern-lifejob-ch-ch",
-        "fr": "logopadin-logopade-60-100-festanstellung-luzern-luzern-lifejob-ch-ch"
+        "it": "speech-pediatra-speech-pediatra-60-100-impiego-permanente-lifejob-ag-luzern-luzern",
+        "en": "speech-pediatrician-speech-pediatrician-60-100-permanent-employment-lifejob-ag-luzern-luzern",
+        "fr": "discours-pediatre-discours-pediatre-60-100-emploi-permanent-lifejob-ag-luzern-luzern"
       },
       "company": "Lifejob AG",
       "companyKey": "lifejob-ch",
@@ -648,16 +733,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T22:55:24.734Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:55:24.734Z"
+      "firstSeenAt": "2026-12-16T22:55:24.734Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "logopadin-logopade-60-100-festanstellung-luzern-luzern-lifejob-ch-ch"
+        ],
+        "en": [
+          "logopadin-logopade-60-100-festanstellung-luzern-luzern-lifejob-ch-ch"
+        ],
+        "fr": [
+          "logopadin-logopade-60-100-festanstellung-luzern-luzern-lifejob-ch-ch"
+        ]
+      }
     },
     {
       "id": "lifejob-ch-190e9a77ed69",
-      "slug": "dipl-rettungssanitaterin-rettungssanitater-hf-fh-80-100-festanstellung-lifejob-ag-gossau",
+      "slug": "dipl-soccorso-paramedico-soccorso-paramedico-hf-fh-80-100-occupazione-permanente-lifejob-ag-gossau-sankt-gallen",
       "slugByLocale": {
         "de": "dipl-rettungssanitaterin-rettungssanitater-hf-fh-80-100-festanstellung-gossau-sankt-gallen",
-        "it": "dipl-rettungssanitaterin-rettungssanitater-hf-fh-80-100-festanstellung-lifejob-ag-gossau",
-        "en": "dipl-rettungssanitaterin-rettungssanitater-hf-fh-80-100-festanstellung-lifejob-ag-gossau",
-        "fr": "dipl-rettungssanitaterin-rettungssanitater-hf-fh-80-100-festanstellung-lifejob-ag-gossau"
+        "it": "dipl-soccorso-paramedico-soccorso-paramedico-hf-fh-80-100-occupazione-permanente-lifejob-ag-gossau-sankt-gallen",
+        "en": "dipl-rescue-paramedic-rescue-paramedic-hf-fh-80-100-permanent-employment-lifejob-ag-gossau-sankt-gallen",
+        "fr": "dipl-paramedic-de-sauvetage-paramedic-de-sauvetage-hf-fh-80-100-emploi-permanent-lifejob-ag-gossau-sankt-gallen"
       },
       "company": "Lifejob AG",
       "companyKey": "lifejob-ch",
@@ -705,11 +801,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "dipl-rettungssanitaterin-rettungssanitater-hf-fh-80-100-festanstellung-gossau-sankt-gallen"
+          "dipl-rettungssanitaterin-rettungssanitater-hf-fh-80-100-festanstellung-gossau-sankt-gallen",
+          "dipl-rettungssanitaterin-rettungssanitater-hf-fh-80-100-festanstellung-lifejob-ag-gossau"
+        ],
+        "en": [
+          "dipl-rettungssanitaterin-rettungssanitater-hf-fh-80-100-festanstellung-lifejob-ag-gossau"
+        ],
+        "fr": [
+          "dipl-rettungssanitaterin-rettungssanitater-hf-fh-80-100-festanstellung-lifejob-ag-gossau"
         ]
       },
       "previousSlugs": [
-        "dipl-rettungssanitaterin-rettungssanitater-hf-fh-80-100-festanstellung-gossau-sankt-gallen"
+        "dipl-rettungssanitaterin-rettungssanitater-hf-fh-80-100-festanstellung-gossau-sankt-gallen",
+        "dipl-rettungssanitaterin-rettungssanitater-hf-fh-80-100-festanstellung-lifejob-ag-gossau"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,

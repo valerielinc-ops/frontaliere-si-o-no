@@ -4827,12 +4827,12 @@
     },
     {
       "id": "unibe-35490520cc17",
-      "slug": "projektkoordinator-in-internationalisierung-der-lehre-universitat-bern",
+      "slug": "coordinatore-coordinatrice-di-progetto-per-l-internazionalizzazione-della-didattica-universitat-bern-bern",
       "slugByLocale": {
         "de": "projektkoordinator-in-internationalisierung-der-lehre-unibe-bern",
-        "it": "projektkoordinator-in-internationalisierung-der-lehre-universitat-bern",
-        "en": "projektkoordinator-in-internationalisierung-der-lehre-unibe-bern",
-        "fr": "projektkoordinator-in-internationalisierung-der-lehre-unibe-bern"
+        "it": "coordinatore-coordinatrice-di-progetto-per-l-internazionalizzazione-della-didattica-universitat-bern-bern",
+        "en": "project-coordinator-for-the-internationalization-of-teaching-universitat-bern-bern",
+        "fr": "coordinateur-rice-de-projet-pour-l-internationalisation-de-l-enseignement-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -4880,11 +4880,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektkoordinator-in-internationalisierung-der-lehre-unibe-bern",
+          "projektkoordinator-in-internationalisierung-der-lehre-universitat-bern"
+        ],
+        "en": [
+          "projektkoordinator-in-internationalisierung-der-lehre-unibe-bern"
+        ],
+        "fr": [
           "projektkoordinator-in-internationalisierung-der-lehre-unibe-bern"
         ]
       },
       "previousSlugs": [
-        "projektkoordinator-in-internationalisierung-der-lehre-unibe-bern"
+        "projektkoordinator-in-internationalisierung-der-lehre-unibe-bern",
+        "projektkoordinator-in-internationalisierung-der-lehre-universitat-bern"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -4910,8 +4918,8 @@
       "slugByLocale": {
         "en": "postdoc-in-managerial-accounting-unibe-bern",
         "it": "postdoc-in-managerial-accounting-unibe-bern",
-        "de": "postdoc-in-managerial-accounting-unibe-bern",
-        "fr": "postdoc-in-managerial-accounting-unibe-bern"
+        "de": "postdoc-in-management-accounting-universitat-bern-bern",
+        "fr": "postdoc-en-comptabilite-de-gestion-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -4973,16 +4981,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:37:34.207Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:37:34.207Z"
+      "firstSeenAt": "2026-12-16T21:37:34.207Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "postdoc-in-managerial-accounting-unibe-bern"
+        ],
+        "fr": [
+          "postdoc-in-managerial-accounting-unibe-bern"
+        ]
+      }
     },
     {
       "id": "unibe-2a19ff0aee10",
-      "slug": "oberassistenz-per-schweizerisches-verwaltungsrecht-e-offentliches-verfahrensrecht-o-staatsrecht-universitat-bern",
+      "slug": "assistente-senior-in-diritto-amministrativo-svizzero-e-diritto-processuale-pubblico-o-diritto-costituzionale-universitat",
       "slugByLocale": {
         "de": "oberassistenz-fur-schweizerisches-verwaltungsrecht-und-offentliches-verfahrensrecht-oder",
-        "it": "oberassistenz-per-schweizerisches-verwaltungsrecht-e-offentliches-verfahrensrecht-o-staatsrecht-universitat-bern",
-        "en": "oberassistenz-fur-schweizerisches-verwaltungsrecht-und-offentliches-verfahrensrecht-oder",
-        "fr": "oberassistenz-fur-schweizerisches-verwaltungsrecht-und-offentliches-verfahrensrecht-oder"
+        "it": "assistente-senior-in-diritto-amministrativo-svizzero-e-diritto-processuale-pubblico-o-diritto-costituzionale-universitat",
+        "en": "senior-assistant-for-swiss-administrative-law-and-public-procedural-law-or-state-law-universitat-bern-bern",
+        "fr": "assistant-principal-pour-le-droit-administratif-suisse-et-le-droit-procedural-public-ou-le-droit-de-l-etat-universitat"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -5030,11 +5046,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "oberassistenz-fur-schweizerisches-verwaltungsrecht-und-offentliches-verfahrensrecht-oder",
+          "oberassistenz-per-schweizerisches-verwaltungsrecht-e-offentliches-verfahrensrecht-o-staatsrecht-universitat-bern"
+        ],
+        "en": [
+          "oberassistenz-fur-schweizerisches-verwaltungsrecht-und-offentliches-verfahrensrecht-oder"
+        ],
+        "fr": [
           "oberassistenz-fur-schweizerisches-verwaltungsrecht-und-offentliches-verfahrensrecht-oder"
         ]
       },
       "previousSlugs": [
-        "oberassistenz-fur-schweizerisches-verwaltungsrecht-und-offentliches-verfahrensrecht-oder"
+        "oberassistenz-fur-schweizerisches-verwaltungsrecht-und-offentliches-verfahrensrecht-oder",
+        "oberassistenz-per-schweizerisches-verwaltungsrecht-e-offentliches-verfahrensrecht-o-staatsrecht-universitat-bern"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -5056,12 +5080,12 @@
     },
     {
       "id": "unibe-1a8379ef3210",
-      "slug": "lehrauftrag-per-br-raumplanungs-bau-e-enteignungsrecht-universitat-bern",
+      "slug": "incarico-di-insegnamento-per-br-diritto-della-pianificazione-territoriale-dell-edilizia-e-dell-espropriazione",
       "slugByLocale": {
         "de": "lehrauftrag-fur-br-raumplanungs-bau-und-enteignungsrecht-unibe-bern",
-        "it": "lehrauftrag-per-br-raumplanungs-bau-e-enteignungsrecht-universitat-bern",
-        "en": "lehrauftrag-fur-br-raumplanungs-bau-und-enteignungsrecht-unibe-bern",
-        "fr": "lehrauftrag-fur-br-raumplanungs-bau-und-enteignungsrecht-unibe-bern"
+        "it": "incarico-di-insegnamento-per-br-diritto-della-pianificazione-territoriale-dell-edilizia-e-dell-espropriazione",
+        "en": "lecturership-for-br-spatial-planning-construction-and-expropriation-rights-universitat-bern-bern",
+        "fr": "cours-pour-br-droits-de-planification-de-construction-et-d-expropriation-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -5109,11 +5133,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehrauftrag-fur-br-raumplanungs-bau-und-enteignungsrecht-unibe-bern",
+          "lehrauftrag-per-br-raumplanungs-bau-e-enteignungsrecht-universitat-bern"
+        ],
+        "en": [
+          "lehrauftrag-fur-br-raumplanungs-bau-und-enteignungsrecht-unibe-bern"
+        ],
+        "fr": [
           "lehrauftrag-fur-br-raumplanungs-bau-und-enteignungsrecht-unibe-bern"
         ]
       },
       "previousSlugs": [
-        "lehrauftrag-fur-br-raumplanungs-bau-und-enteignungsrecht-unibe-bern"
+        "lehrauftrag-fur-br-raumplanungs-bau-und-enteignungsrecht-unibe-bern",
+        "lehrauftrag-per-br-raumplanungs-bau-e-enteignungsrecht-universitat-bern"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -5135,12 +5167,12 @@
     },
     {
       "id": "unibe-752944959a33",
-      "slug": "wildlife-pathologist-maternity-cover-unibe-bern",
+      "slug": "wildlife-pathologist-sostituzione-maternita-universitat-bern-bern",
       "slugByLocale": {
         "en": "wildlife-pathologist-maternity-cover-unibe-bern",
-        "it": "wildlife-pathologist-maternity-cover-unibe-bern",
-        "de": "wildlife-pathologist-maternity-cover-unibe-bern",
-        "fr": "wildlife-pathologist-maternity-cover-unibe-bern"
+        "it": "wildlife-pathologist-sostituzione-maternita-universitat-bern-bern",
+        "de": "wildlife-pathologist-mutterschaftsvertretung-universitat-bern-bern",
+        "fr": "wildlife-pathologist-remplacement-maternite-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -5202,7 +5234,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:37:34.201Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:37:34.201Z"
+      "firstSeenAt": "2026-12-16T21:37:34.201Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wildlife-pathologist-maternity-cover-unibe-bern"
+        ],
+        "de": [
+          "wildlife-pathologist-maternity-cover-unibe-bern"
+        ],
+        "fr": [
+          "wildlife-pathologist-maternity-cover-unibe-bern"
+        ]
+      }
     },
     {
       "id": "unibe-1396510ed1c2",
@@ -5277,12 +5320,12 @@
     },
     {
       "id": "unibe-3d95d71f49da",
-      "slug": "charge-de-cours-en-droit-administratif-bernois-i-et-br-droit-administratif-bernois-ii",
+      "slug": "carico-dei-corsi-di-legge-amministrativa-bern-i-e-legge-amministrativa-bern-ii-universitat-bern-bern",
       "slugByLocale": {
         "fr": "charge-de-cours-en-droit-administratif-bernois-i-et-br-droit-administratif-bernois-ii",
-        "it": "charge-de-cours-en-droit-administratif-bernois-i-et-br-droit-administratif-bernois-ii",
-        "en": "charge-de-cours-en-droit-administratif-bernois-i-et-br-droit-administratif-bernois-ii",
-        "de": "charge-de-cours-en-droit-administratif-bernois-i-et-br-droit-administratif-bernois-ii"
+        "it": "carico-dei-corsi-di-legge-amministrativa-bern-i-e-legge-amministrativa-bern-ii-universitat-bern-bern",
+        "en": "charge-of-courses-in-bern-administrative-law-i-and-bern-administrative-law-ii-universitat-bern-bern",
+        "de": "gebuhren-fur-kurse-in-berner-verwaltungsrecht-i-und-berner-verwaltungsrecht-ii-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -5344,7 +5387,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:37:34.183Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:37:34.183Z"
+      "firstSeenAt": "2026-12-16T21:37:34.183Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-de-cours-en-droit-administratif-bernois-i-et-br-droit-administratif-bernois-ii"
+        ],
+        "en": [
+          "charge-de-cours-en-droit-administratif-bernois-i-et-br-droit-administratif-bernois-ii"
+        ],
+        "de": [
+          "charge-de-cours-en-droit-administratif-bernois-i-et-br-droit-administratif-bernois-ii"
+        ]
+      }
     },
     {
       "id": "unibe-9ee400ee3bbc",

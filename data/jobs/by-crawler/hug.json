@@ -4067,12 +4067,12 @@
     },
     {
       "id": "hug-11c4ae42999b",
-      "slug": "infirmiers-ou-infirmieres-en-soins-intensifs-adultes-en-vue-d-une-formation-specialisee-80",
+      "slug": "infermieri-per-la-cura-intensiva-per-adulti-per-la-formazione-specializzata-80-al-100-hug-geneve",
       "slugByLocale": {
         "fr": "infirmiers-ou-infirmieres-en-soins-intensifs-adultes-en-vue-d-une-formation-specialisee-80",
-        "it": "infirmiers-ou-infirmieres-en-soins-intensifs-adultes-en-vue-d-une-formation-specialisee-80",
-        "en": "infirmiers-ou-infirmieres-en-soins-intensifs-adultes-en-vue-d-une-formation-specialisee-80",
-        "de": "infirmiers-ou-infirmieres-en-soins-intensifs-adultes-en-vue-d-une-formation-specialisee-80"
+        "it": "infermieri-per-la-cura-intensiva-per-adulti-per-la-formazione-specializzata-80-al-100-hug-geneve",
+        "en": "adult-intensive-care-nurses-for-specialized-training-80-to-100-hug-geneve",
+        "de": "erwachsene-intensivpfleger-fur-spezialisierte-ausbildung-80-bis-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -4134,14 +4134,25 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:52:46.536Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmiers-ou-infirmieres-en-soins-intensifs-adultes-en-vue-d-une-formation-specialisee-80"
+        ],
+        "en": [
+          "infirmiers-ou-infirmieres-en-soins-intensifs-adultes-en-vue-d-une-formation-specialisee-80"
+        ],
+        "de": [
+          "infirmiers-ou-infirmieres-en-soins-intensifs-adultes-en-vue-d-une-formation-specialisee-80"
+        ]
+      }
     },
     {
       "id": "hug-dd7b2dcea877",
-      "slug": "infirmier-ou-infirmiere-specialisee-en-soins-intensifs-adultes-80-a-100-hug-geneve",
+      "slug": "infermiera-per-la-cura-degli-adulti-80-al-100-hug-geneve",
       "slugByLocale": {
         "fr": "infirmier-ou-infirmiere-specialisee-en-soins-intensifs-adultes-80-a-100-hug-geneve",
-        "it": "infirmier-ou-infirmiere-specialisee-en-soins-intensifs-adultes-80-a-100-hug-geneve",
+        "it": "infermiera-per-la-cura-degli-adulti-80-al-100-hug-geneve",
         "en": "infirmier-ou-infirmiere-specialisee-en-soins-intensifs-adultes-80-a-100-hug-geneve",
         "de": "infirmier-ou-infirmiere-specialisee-en-soins-intensifs-adultes-80-a-100-hug-geneve"
       },
@@ -4205,16 +4216,21 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:52:46.532Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ou-infirmiere-specialisee-en-soins-intensifs-adultes-80-a-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-6c295f53dcbe",
-      "slug": "gestionnaire-des-contrats-de-maintenance-100-hug-geneve",
+      "slug": "gestione-dei-contratti-di-manutenzione-100-hug-geneve",
       "slugByLocale": {
         "fr": "gestionnaire-des-contrats-de-maintenance-100-hug-geneve",
-        "it": "gestionnaire-des-contrats-de-maintenance-100-hug-geneve",
-        "en": "gestionnaire-des-contrats-de-maintenance-100-hug-geneve",
-        "de": "gestionnaire-des-contrats-de-maintenance-100-hug-geneve"
+        "it": "gestione-dei-contratti-di-manutenzione-100-hug-geneve",
+        "en": "manager-of-maintenance-contracts-100-hug-geneve",
+        "de": "manager-von-wartungsvertragen-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -4278,16 +4294,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:52:46.529Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:46.529Z"
+      "firstSeenAt": "2026-12-16T22:52:46.529Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gestionnaire-des-contrats-de-maintenance-100-hug-geneve"
+        ],
+        "en": [
+          "gestionnaire-des-contrats-de-maintenance-100-hug-geneve"
+        ],
+        "de": [
+          "gestionnaire-des-contrats-de-maintenance-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-7f8d5394a950",
-      "slug": "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-pedopsychiatrie-60-a-80-hug",
+      "slug": "responsabile-clinica-con-o-senza-specializzazione-in-psichiatria-infantile-60-a-80-hug-geneve",
       "slugByLocale": {
         "fr": "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-pedopsychiatrie-60-a-80-hug",
-        "it": "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-pedopsychiatrie-60-a-80-hug",
-        "en": "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-pedopsychiatrie-60-a-80-hug",
-        "de": "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-pedopsychiatrie-60-a-80-hug"
+        "it": "responsabile-clinica-con-o-senza-specializzazione-in-psichiatria-infantile-60-a-80-hug-geneve",
+        "en": "head-of-clinic-with-or-without-speciality-in-child-psychiatristry-60-to-80-hug-geneve",
+        "de": "leiter-der-klinik-mit-oder-ohne-spezialisierung-in-kinderpsychiatrie-60-bis-80-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -4350,16 +4377,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:52:46.526Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:46.526Z"
+      "firstSeenAt": "2026-12-16T22:52:46.526Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-pedopsychiatrie-60-a-80-hug"
+        ],
+        "en": [
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-pedopsychiatrie-60-a-80-hug"
+        ],
+        "de": [
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-pedopsychiatrie-60-a-80-hug"
+        ]
+      }
     },
     {
       "id": "hug-6b041eeb0159",
-      "slug": "aide-en-soins-et-accompagnement-unite-d-oncologie-medicale-7bl-70-hug-geneve",
+      "slug": "assistenza-e-supporto-unita-di-oncologia-medica-7bl-70-hug-geneve",
       "slugByLocale": {
         "fr": "aide-en-soins-et-accompagnement-unite-d-oncologie-medicale-7bl-70-hug-geneve",
-        "it": "aide-en-soins-et-accompagnement-unite-d-oncologie-medicale-7bl-70-hug-geneve",
-        "en": "aide-en-soins-et-accompagnement-unite-d-oncologie-medicale-7bl-70-hug-geneve",
-        "de": "aide-en-soins-et-accompagnement-unite-d-oncologie-medicale-7bl-70-hug-geneve"
+        "it": "assistenza-e-supporto-unita-di-oncologia-medica-7bl-70-hug-geneve",
+        "en": "care-and-support-medical-oncology-unit-7bl-70-hug-geneve",
+        "de": "pflege-und-unterstutzung-medical-oncology-unit-7bl-70-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -4422,16 +4460,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:52:46.524Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:46.524Z"
+      "firstSeenAt": "2026-12-16T22:52:46.524Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-en-soins-et-accompagnement-unite-d-oncologie-medicale-7bl-70-hug-geneve"
+        ],
+        "en": [
+          "aide-en-soins-et-accompagnement-unite-d-oncologie-medicale-7bl-70-hug-geneve"
+        ],
+        "de": [
+          "aide-en-soins-et-accompagnement-unite-d-oncologie-medicale-7bl-70-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-c11e3f949ea2",
-      "slug": "cheffe-ou-chef-du-secteur-ventilation-refrigeration-flux-laminaire-100-hug-geneve",
+      "slug": "testa-di-ventilazione-del-settore-refrigerazione-flusso-laminare-100-hug-geneve",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-du-secteur-ventilation-refrigeration-flux-laminaire-100-hug-geneve",
-        "it": "cheffe-ou-chef-du-secteur-ventilation-refrigeration-flux-laminaire-100-hug-geneve",
-        "en": "cheffe-ou-chef-du-secteur-ventilation-refrigeration-flux-laminaire-100-hug-geneve",
-        "de": "cheffe-ou-chef-du-secteur-ventilation-refrigeration-flux-laminaire-100-hug-geneve"
+        "it": "testa-di-ventilazione-del-settore-refrigerazione-flusso-laminare-100-hug-geneve",
+        "en": "head-of-sector-ventilation-refrigeration-laminar-flow-100-hug-geneve",
+        "de": "leiter-sektor-luftung-kuhlung-laminarfluss-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -4494,15 +4543,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:52:46.521Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:46.521Z"
+      "firstSeenAt": "2026-12-16T22:52:46.521Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-ou-chef-du-secteur-ventilation-refrigeration-flux-laminaire-100-hug-geneve"
+        ],
+        "en": [
+          "cheffe-ou-chef-du-secteur-ventilation-refrigeration-flux-laminaire-100-hug-geneve"
+        ],
+        "de": [
+          "cheffe-ou-chef-du-secteur-ventilation-refrigeration-flux-laminaire-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-c9540fc0a0fb",
-      "slug": "secretaire-de-responsable-des-soins-adjoint-ou-adjointe-100-hug-thonex",
+      "slug": "assistant-deputy-care-officer-segretario-100-hug-thonex",
       "slugByLocale": {
         "fr": "secretaire-de-responsable-des-soins-adjoint-ou-adjointe-100-hug-thonex",
-        "it": "secretaire-de-responsable-des-soins-adjoint-ou-adjointe-100-hug-thonex",
-        "en": "secretaire-de-responsable-des-soins-adjoint-ou-adjointe-100-hug-thonex",
+        "it": "assistant-deputy-care-officer-segretario-100-hug-thonex",
+        "en": "assistant-deputy-care-officer-secretary-100-hug-thonex",
         "de": "secretaire-de-responsable-des-soins-adjoint-ou-adjointe-100-hug-thonex"
       },
       "company": "HUG",
@@ -4567,7 +4627,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:52:46.517Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:46.517Z"
+      "firstSeenAt": "2026-12-16T22:52:46.517Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-de-responsable-des-soins-adjoint-ou-adjointe-100-hug-thonex"
+        ],
+        "en": [
+          "secretaire-de-responsable-des-soins-adjoint-ou-adjointe-100-hug-thonex"
+        ]
+      }
     },
     {
       "id": "hug-e215a5651285",
@@ -4575,8 +4643,8 @@
       "slugByLocale": {
         "fr": "chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine",
         "it": "chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine-subaquatique-et-hyperbare-a-20-hug-geneve",
-        "en": "chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine",
-        "de": "chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine"
+        "en": "head-or-head-of-clinic-with-title-to-the-associate-assistant-in-charge-of-underwater-medicine-unit-and-hyperbaric-20-hug",
+        "de": "leiter-oder-leiter-der-klinik-mit-titel-zum-associate-assistant-verantwortlich-fur-unterwassermedizin-und-hyperbaric-20"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -4624,6 +4692,12 @@
       "previousSlugsByLocale": {
         "it": [
           "chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine"
+        ],
+        "en": [
+          "chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine"
+        ],
+        "de": [
+          "chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine"
         ]
       },
       "previousSlugs": [
@@ -4651,12 +4725,12 @@
     },
     {
       "id": "hug-427c90a8c646",
-      "slug": "stage-en-ingenierie-des-flux-et-des-organisations-100-hug-geneve",
+      "slug": "stage-nell-ingegneria-del-flusso-e-dell-organizzazione-100-hug-geneve",
       "slugByLocale": {
         "fr": "stage-en-ingenierie-des-flux-et-des-organisations-100-hug-geneve",
-        "it": "stage-en-ingenierie-des-flux-et-des-organisations-100-hug-geneve",
-        "en": "stage-en-ingenierie-des-flux-et-des-organisations-100-hug-geneve",
-        "de": "stage-en-ingenierie-des-flux-et-des-organisations-100-hug-geneve"
+        "it": "stage-nell-ingegneria-del-flusso-e-dell-organizzazione-100-hug-geneve",
+        "en": "internship-in-flow-and-organization-engineering-100-hug-geneve",
+        "de": "praktikum-im-flow-und-organization-engineering-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -4719,7 +4793,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:52:46.507Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:46.507Z"
+      "firstSeenAt": "2026-12-16T22:52:46.507Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stage-en-ingenierie-des-flux-et-des-organisations-100-hug-geneve"
+        ],
+        "en": [
+          "stage-en-ingenierie-des-flux-et-des-organisations-100-hug-geneve"
+        ],
+        "de": [
+          "stage-en-ingenierie-des-flux-et-des-organisations-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-a0755ed23a6f",
@@ -4813,11 +4898,11 @@
     },
     {
       "id": "hug-667e5bc27678",
-      "slug": "secretaire-de-responsable-des-soins-adjoint-ou-adjointe-70-hug-bernex",
+      "slug": "assistant-deputy-care-officer-segretario-70-hug-bernex",
       "slugByLocale": {
         "fr": "secretaire-de-responsable-des-soins-adjoint-ou-adjointe-70-hug-bernex",
-        "it": "secretaire-de-responsable-des-soins-adjoint-ou-adjointe-70-hug-bernex",
-        "en": "secretaire-de-responsable-des-soins-adjoint-ou-adjointe-70-hug-bernex",
+        "it": "assistant-deputy-care-officer-segretario-70-hug-bernex",
+        "en": "assistant-deputy-care-officer-secretary-70-hug-bernex",
         "de": "secretaire-de-responsable-des-soins-adjoint-ou-adjointe-70-hug-bernex"
       },
       "company": "HUG",
@@ -4882,7 +4967,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:52:46.498Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:46.498Z"
+      "firstSeenAt": "2026-12-16T22:52:46.498Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-de-responsable-des-soins-adjoint-ou-adjointe-70-hug-bernex"
+        ],
+        "en": [
+          "secretaire-de-responsable-des-soins-adjoint-ou-adjointe-70-hug-bernex"
+        ]
+      }
     },
     {
       "id": "hug-c4eca852bc70",
@@ -4974,12 +5067,12 @@
     },
     {
       "id": "hug-89c48757e5d0",
-      "slug": "infirmier-ou-infirmiere-a-l-unite-des-soins-intermediaires-de-neurologie-et-de",
+      "slug": "infermiera-presso-l-unita-intermedia-di-neurologia-e-neurochirurgia-80-al-100-hug-geneve",
       "slugByLocale": {
         "fr": "infirmier-ou-infirmiere-a-l-unite-des-soins-intermediaires-de-neurologie-et-de",
-        "it": "infirmier-ou-infirmiere-a-l-unite-des-soins-intermediaires-de-neurologie-et-de",
-        "en": "infirmier-ou-infirmiere-a-l-unite-des-soins-intermediaires-de-neurologie-et-de",
-        "de": "infirmier-ou-infirmiere-a-l-unite-des-soins-intermediaires-de-neurologie-et-de"
+        "it": "infermiera-presso-l-unita-intermedia-di-neurologia-e-neurochirurgia-80-al-100-hug-geneve",
+        "en": "nurse-at-the-intermediate-neurology-and-neurosurgery-unit-80-to-100-hug-geneve",
+        "de": "krankenschwester-an-der-intermediate-neurology-and-neurosurgery-unit-80-bis-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -5042,7 +5135,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:52:46.491Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:46.491Z"
+      "firstSeenAt": "2026-12-16T22:52:46.491Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ou-infirmiere-a-l-unite-des-soins-intermediaires-de-neurologie-et-de"
+        ],
+        "en": [
+          "infirmier-ou-infirmiere-a-l-unite-des-soins-intermediaires-de-neurologie-et-de"
+        ],
+        "de": [
+          "infirmier-ou-infirmiere-a-l-unite-des-soins-intermediaires-de-neurologie-et-de"
+        ]
+      }
     },
     {
       "id": "hug-64f8a596bf51",
@@ -5134,12 +5238,12 @@
     },
     {
       "id": "hug-73648ac7826c",
-      "slug": "aide-en-soins-et-accompagnement-au-service-de-medecine-palliative-100-hug-geneve",
+      "slug": "cura-e-supporto-per-la-medicina-palliativa-100-hug-geneve",
       "slugByLocale": {
         "fr": "aide-en-soins-et-accompagnement-au-service-de-medecine-palliative-100-hug-geneve",
-        "it": "aide-en-soins-et-accompagnement-au-service-de-medecine-palliative-100-hug-geneve",
-        "en": "aide-en-soins-et-accompagnement-au-service-de-medecine-palliative-100-hug-geneve",
-        "de": "aide-en-soins-et-accompagnement-au-service-de-medecine-palliative-100-hug-geneve"
+        "it": "cura-e-supporto-per-la-medicina-palliativa-100-hug-geneve",
+        "en": "care-and-support-for-palliative-medicine-100-hug-geneve",
+        "de": "pflege-und-unterstutzung-fur-palliativmedizin-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -5202,16 +5306,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:52:46.485Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:46.485Z"
+      "firstSeenAt": "2026-12-16T22:52:46.485Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-en-soins-et-accompagnement-au-service-de-medecine-palliative-100-hug-geneve"
+        ],
+        "en": [
+          "aide-en-soins-et-accompagnement-au-service-de-medecine-palliative-100-hug-geneve"
+        ],
+        "de": [
+          "aide-en-soins-et-accompagnement-au-service-de-medecine-palliative-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-5c5c47d2ce4f",
-      "slug": "infirmier-ou-infirmiere-au-service-de-neuroreeducation-80-a-90-hug-collonge-bellerive",
+      "slug": "infermiera-presso-il-servizio-neuroreeducation-80-al-90-hug-collonge-bellerive",
       "slugByLocale": {
         "fr": "infirmier-ou-infirmiere-au-service-de-neuroreeducation-80-a-90-hug-collonge-bellerive",
-        "it": "infirmier-ou-infirmiere-au-service-de-neuroreeducation-80-a-90-hug-collonge-bellerive",
-        "en": "infirmier-ou-infirmiere-au-service-de-neuroreeducation-80-a-90-hug-collonge-bellerive",
-        "de": "infirmier-ou-infirmiere-au-service-de-neuroreeducation-80-a-90-hug-collonge-bellerive"
+        "it": "infermiera-presso-il-servizio-neuroreeducation-80-al-90-hug-collonge-bellerive",
+        "en": "nurse-at-the-neuroreeducation-service-80-to-90-hug-collonge-bellerive",
+        "de": "krankenschwester-beim-neuroreeducation-service-80-bis-90-hug-collonge-bellerive"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -5274,16 +5389,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:52:46.481Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:46.481Z"
+      "firstSeenAt": "2026-12-16T22:52:46.481Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ou-infirmiere-au-service-de-neuroreeducation-80-a-90-hug-collonge-bellerive"
+        ],
+        "en": [
+          "infirmier-ou-infirmiere-au-service-de-neuroreeducation-80-a-90-hug-collonge-bellerive"
+        ],
+        "de": [
+          "infirmier-ou-infirmiere-au-service-de-neuroreeducation-80-a-90-hug-collonge-bellerive"
+        ]
+      }
     },
     {
       "id": "hug-ab8d557d8641",
-      "slug": "infirmier-ou-infirmiere-de-recherche-projet-dubble-30-hug-geneve",
+      "slug": "ricerca-infermiera-dubble-project-30-hug-geneve",
       "slugByLocale": {
         "fr": "infirmier-ou-infirmiere-de-recherche-projet-dubble-30-hug-geneve",
-        "it": "infirmier-ou-infirmiere-de-recherche-projet-dubble-30-hug-geneve",
-        "en": "infirmier-ou-infirmiere-de-recherche-projet-dubble-30-hug-geneve",
-        "de": "infirmier-ou-infirmiere-de-recherche-projet-dubble-30-hug-geneve"
+        "it": "ricerca-infermiera-dubble-project-30-hug-geneve",
+        "en": "research-nurse-dubble-project-30-hug-geneve",
+        "de": "research-nurse-dubble-projekt-30-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -5346,16 +5472,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:52:46.476Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:46.476Z"
+      "firstSeenAt": "2026-12-16T22:52:46.476Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ou-infirmiere-de-recherche-projet-dubble-30-hug-geneve"
+        ],
+        "en": [
+          "infirmier-ou-infirmiere-de-recherche-projet-dubble-30-hug-geneve"
+        ],
+        "de": [
+          "infirmier-ou-infirmiere-de-recherche-projet-dubble-30-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-2417bf3d867f",
-      "slug": "stage-de-master-contribution-a-la-conception-et-a-la-mise-en-place-d-une-ged-sharepoint-80",
+      "slug": "corso-di-master-contributo-alla-progettazione-e-realizzazione-di-un-sharepoint-gol-80-hug-geneve",
       "slugByLocale": {
         "fr": "stage-de-master-contribution-a-la-conception-et-a-la-mise-en-place-d-une-ged-sharepoint-80",
-        "it": "stage-de-master-contribution-a-la-conception-et-a-la-mise-en-place-d-une-ged-sharepoint-80",
-        "en": "stage-de-master-contribution-a-la-conception-et-a-la-mise-en-place-d-une-ged-sharepoint-80",
-        "de": "stage-de-master-contribution-a-la-conception-et-a-la-mise-en-place-d-une-ged-sharepoint-80"
+        "it": "corso-di-master-contributo-alla-progettazione-e-realizzazione-di-un-sharepoint-gol-80-hug-geneve",
+        "en": "master-s-course-contribution-to-the-design-and-implementation-of-a-sharepoint-gol-80-hug-geneve",
+        "de": "masterstudiengang-beitrag-zur-gestaltung-und-implementierung-einer-sharepoint-gol-80-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -5418,7 +5555,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:52:46.459Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:46.459Z"
+      "firstSeenAt": "2026-12-16T22:52:46.459Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stage-de-master-contribution-a-la-conception-et-a-la-mise-en-place-d-une-ged-sharepoint-80"
+        ],
+        "en": [
+          "stage-de-master-contribution-a-la-conception-et-a-la-mise-en-place-d-une-ged-sharepoint-80"
+        ],
+        "de": [
+          "stage-de-master-contribution-a-la-conception-et-a-la-mise-en-place-d-une-ged-sharepoint-80"
+        ]
+      }
     },
     {
       "id": "hug-bceaa64fef62",
@@ -5739,10 +5887,10 @@
     },
     {
       "id": "hug-f092cd9b8da3",
-      "slug": "employee-ou-employe-de-buanderie-100-hug-chene-bourg",
+      "slug": "dipendente-o-lavanderia-100-hug-chene-bourg",
       "slugByLocale": {
         "fr": "employee-ou-employe-de-buanderie-100-hug-chene-bourg",
-        "it": "employee-ou-employe-de-buanderie-100-hug-chene-bourg",
+        "it": "dipendente-o-lavanderia-100-hug-chene-bourg",
         "en": "employee-ou-employe-de-buanderie-100-hug-chene-bourg",
         "de": "employee-ou-employe-de-buanderie-100-hug-chene-bourg"
       },
@@ -5806,16 +5954,21 @@
       "streetAddress": "Chêne-Bourg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:52:46.446Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "employee-ou-employe-de-buanderie-100-hug-chene-bourg"
+        ]
+      }
     },
     {
       "id": "hug-82b53d3698c9",
-      "slug": "medecin-interne-en-medecine-interne-pour-la-chirurgie-orthopedique-100-hug-geneve",
+      "slug": "medico-interno-in-medicina-interna-per-chirurgia-ortopedica-100-hug-geneve",
       "slugByLocale": {
         "fr": "medecin-interne-en-medecine-interne-pour-la-chirurgie-orthopedique-100-hug-geneve",
-        "it": "medecin-interne-en-medecine-interne-pour-la-chirurgie-orthopedique-100-hug-geneve",
-        "en": "medecin-interne-en-medecine-interne-pour-la-chirurgie-orthopedique-100-hug-geneve",
-        "de": "medecin-interne-en-medecine-interne-pour-la-chirurgie-orthopedique-100-hug-geneve"
+        "it": "medico-interno-in-medicina-interna-per-chirurgia-ortopedica-100-hug-geneve",
+        "en": "internal-physician-in-internal-medicine-for-orthopaedic-surgery-100-hug-geneve",
+        "de": "innerer-arzt-in-der-inneren-medizin-fur-die-orthopadische-chirurgie-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -5877,16 +6030,27 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:52:46.430Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-interne-en-medecine-interne-pour-la-chirurgie-orthopedique-100-hug-geneve"
+        ],
+        "en": [
+          "medecin-interne-en-medecine-interne-pour-la-chirurgie-orthopedique-100-hug-geneve"
+        ],
+        "de": [
+          "medecin-interne-en-medecine-interne-pour-la-chirurgie-orthopedique-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-637a22890cf2",
-      "slug": "chef-ou-cheffe-de-projet-specialiste-en-conduite-du-changement-80-a-100-hug-chene-bourg",
+      "slug": "leader-del-progetto-specialista-della-gestione-dei-cambiamenti-80-al-100-hug-chene-bourg",
       "slugByLocale": {
         "fr": "chef-ou-cheffe-de-projet-specialiste-en-conduite-du-changement-80-a-100-hug-chene-bourg",
-        "it": "chef-ou-cheffe-de-projet-specialiste-en-conduite-du-changement-80-a-100-hug-chene-bourg",
-        "en": "chef-ou-cheffe-de-projet-specialiste-en-conduite-du-changement-80-a-100-hug-chene-bourg",
-        "de": "chef-ou-cheffe-de-projet-specialiste-en-conduite-du-changement-80-a-100-hug-chene-bourg"
+        "it": "leader-del-progetto-specialista-della-gestione-dei-cambiamenti-80-al-100-hug-chene-bourg",
+        "en": "project-leader-change-management-specialist-80-to-100-hug-chene-bourg",
+        "de": "projektleiter-change-management-spezialist-80-bis-100-hug-chene-bourg"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -5949,7 +6113,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:52:46.428Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:46.428Z"
+      "firstSeenAt": "2026-12-16T22:52:46.428Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-ou-cheffe-de-projet-specialiste-en-conduite-du-changement-80-a-100-hug-chene-bourg"
+        ],
+        "en": [
+          "chef-ou-cheffe-de-projet-specialiste-en-conduite-du-changement-80-a-100-hug-chene-bourg"
+        ],
+        "de": [
+          "chef-ou-cheffe-de-projet-specialiste-en-conduite-du-changement-80-a-100-hug-chene-bourg"
+        ]
+      }
     },
     {
       "id": "hug-5db169fa4941",
@@ -6123,12 +6298,12 @@
     },
     {
       "id": "hug-29f44d259ed2",
-      "slug": "stage-organisation-d-evenements-et-coordination-de-projets-80-a-100-hug-geneve",
+      "slug": "organizzazione-di-eventi-e-coordinamento-dei-progetti-80-al-100-hug-geneve",
       "slugByLocale": {
         "fr": "stage-organisation-d-evenements-et-coordination-de-projets-80-a-100-hug-geneve",
-        "it": "stage-organisation-d-evenements-et-coordination-de-projets-80-a-100-hug-geneve",
-        "en": "stage-organisation-d-evenements-et-coordination-de-projets-80-a-100-hug-geneve",
-        "de": "stage-organisation-d-evenements-et-coordination-de-projets-80-a-100-hug-geneve"
+        "it": "organizzazione-di-eventi-e-coordinamento-dei-progetti-80-al-100-hug-geneve",
+        "en": "training-course-organization-of-events-and-coordination-of-projects-80-to-100-hug-geneve",
+        "de": "schulungskurs-organisation-von-veranstaltungen-und-koordination-von-projekten-80-bis-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6192,13 +6367,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:52:46.396Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:46.396Z"
+      "firstSeenAt": "2026-12-16T22:52:46.396Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stage-organisation-d-evenements-et-coordination-de-projets-80-a-100-hug-geneve"
+        ],
+        "en": [
+          "stage-organisation-d-evenements-et-coordination-de-projets-80-a-100-hug-geneve"
+        ],
+        "de": [
+          "stage-organisation-d-evenements-et-coordination-de-projets-80-a-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-9a04808ea474",
-      "slug": "medico-interno-in-radiologia-100-hug-geneve-cf883bd24d",
+      "slug": "medico-interno-in-radiologia-100-hug-geneve",
       "slugByLocale": {
-        "it": "medico-interno-in-radiologia-100-hug-geneve-cf883bd24d",
+        "it": "medico-interno-in-radiologia-100-hug-geneve",
         "en": "internal-physician-in-radiology-100-hug-geneve",
         "de": "interner-arzt-in-der-radiologie-100-hug-geneve",
         "fr": "medecin-interne-en-radiologie-100-hug-geneve"
@@ -6246,12 +6432,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "medecin-interne-en-radiologie-100-hug-geneve",
-        "medico-interno-in-radiologia-100-hug-geneve"
+        "medico-interno-in-radiologia-100-hug-geneve-cf883bd24d"
       ],
       "previousSlugsByLocale": {
         "it": [
           "medecin-interne-en-radiologie-100-hug-geneve",
-          "medico-interno-in-radiologia-100-hug-geneve"
+          "medico-interno-in-radiologia-100-hug-geneve-cf883bd24d"
         ],
         "en": [
           "medecin-interne-en-radiologie-100-hug-geneve"
@@ -6284,9 +6470,9 @@
     },
     {
       "id": "hug-37020167bee2",
-      "slug": "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-100-hug-geneve-559af0f0c2",
+      "slug": "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-100-hug-geneve",
       "slugByLocale": {
-        "it": "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-100-hug-geneve-559af0f0c2",
+        "it": "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-100-hug-geneve",
         "en": "head-of-x-ray-clinic-with-specialty-title-100-hug-geneve",
         "de": "leiter-der-rontgenklinik-mit-spezialtitel-100-hug-geneve",
         "fr": "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-100-hug-geneve"
@@ -6338,7 +6524,7 @@
         "head-of-genetic-medicine-clinic-with-specialty-title-80-hug-geneve",
         "leiter-der-klinik-fur-genmedizin-mit-spezialtitel-80-hug-geneve",
         "chef-ou-cheffe-de-clinique-en-medecine-genetique-avec-titre-de-specialite-80-hug-geneve",
-        "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-100-hug-geneve"
+        "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-100-hug-geneve-559af0f0c2"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6347,7 +6533,7 @@
           "head-of-genetic-medicine-clinic-with-specialty-title-80-hug-geneve",
           "leiter-der-klinik-fur-genmedizin-mit-spezialtitel-80-hug-geneve",
           "chef-ou-cheffe-de-clinique-en-medecine-genetique-avec-titre-de-specialite-80-hug-geneve",
-          "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-100-hug-geneve"
+          "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-100-hug-geneve-559af0f0c2"
         ],
         "en": [
           "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-100-hug-geneve",
@@ -6385,9 +6571,9 @@
     },
     {
       "id": "hug-f42d692de83d",
-      "slug": "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione-approfondita-in-1035823dfa",
+      "slug": "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione",
       "slugByLocale": {
-        "it": "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione-approfondita-in-1035823dfa",
+        "it": "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione",
         "en": "assistant-physician-with-a-specialty-in-pediatric-radiology-or-head-or-head-of-clinic-for-in-depth-training-in-pediatric",
         "de": "assistenzarzt-mit-einer-spezialitat-in-der-padiatrischen-radiologie-oder-leiter-oder-leiter-der-klinik-fur-tiefgehende",
         "fr": "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou"
@@ -6452,7 +6638,7 @@
         "head-of-x-ray-clinic-with-specialty-title-or-assistant-or-assistant-physician-60-hug-geneve",
         "leiter-der-rontgenklinik-mit-spezialtitel-oder-assistent-oder-assistenzarzt-60-hug-geneve",
         "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou-cheffe-de-clinique-pour-une-formation-approfondie-en-radiologie-pediatrique-100-hug-geneve",
-        "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione"
+        "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione-approfondita-in-1035823dfa"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6474,7 +6660,7 @@
           "head-of-x-ray-clinic-with-specialty-title-or-assistant-or-assistant-physician-60-hug-geneve",
           "leiter-der-rontgenklinik-mit-spezialtitel-oder-assistent-oder-assistenzarzt-60-hug-geneve",
           "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou-cheffe-de-clinique-pour-une-formation-approfondie-en-radiologie-pediatrique-100-hug-geneve",
-          "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione"
+          "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione-approfondita-in-1035823dfa"
         ],
         "en": [
           "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou",
@@ -7034,9 +7220,9 @@
     },
     {
       "id": "hug-afc4a91452db",
-      "slug": "capo-o-capo-di-clinica-con-o-senza-titolo-di-specialita-all-interno-del-centro-di-memoria-80-al-100-hug-geneve-f003b1ae8b",
+      "slug": "capo-o-capo-di-clinica-con-o-senza-titolo-di-specialita-all-interno-del-centro-di-memoria-80-al-100-hug-geneve",
       "slugByLocale": {
-        "it": "capo-o-capo-di-clinica-con-o-senza-titolo-di-specialita-all-interno-del-centro-di-memoria-80-al-100-hug-geneve-f003b1ae8b",
+        "it": "capo-o-capo-di-clinica-con-o-senza-titolo-di-specialita-all-interno-del-centro-di-memoria-80-al-100-hug-geneve",
         "en": "chief-or-head-of-clinic-with-or-without-specialty-title-within-the-memory-centre-80-to-100-hug-geneve",
         "de": "chef-oder-leiter-der-klinik-mit-oder-ohne-fachbezeichnung-innerhalb-des-gedachtniszentrums-80-bis-100-hug-geneve",
         "fr": "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-au-sein-du-centre-de-la"
@@ -7084,12 +7270,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-au-sein-du-centre-de-la",
-        "capo-o-capo-di-clinica-con-o-senza-titolo-di-specialita-all-interno-del-centro-di-memoria-80-al-100-hug-geneve"
+        "capo-o-capo-di-clinica-con-o-senza-titolo-di-specialita-all-interno-del-centro-di-memoria-80-al-100-hug-geneve-f003b1ae8b"
       ],
       "previousSlugsByLocale": {
         "it": [
           "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-au-sein-du-centre-de-la",
-          "capo-o-capo-di-clinica-con-o-senza-titolo-di-specialita-all-interno-del-centro-di-memoria-80-al-100-hug-geneve"
+          "capo-o-capo-di-clinica-con-o-senza-titolo-di-specialita-all-interno-del-centro-di-memoria-80-al-100-hug-geneve-f003b1ae8b"
         ],
         "en": [
           "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-au-sein-du-centre-de-la"
@@ -7303,9 +7489,9 @@
     },
     {
       "id": "hug-90d7baa8bbe2",
-      "slug": "medico-interno-centro-memoria-100-hug-geneve-579c8818fd",
+      "slug": "medico-interno-centro-memoria-100-hug-geneve",
       "slugByLocale": {
-        "it": "medico-interno-centro-memoria-100-hug-geneve-579c8818fd",
+        "it": "medico-interno-centro-memoria-100-hug-geneve",
         "en": "internal-physician-memory-centre-100-hug-geneve",
         "de": "innerer-arzt-gedachtniszentrum-100-hug-geneve",
         "fr": "medecin-interne-centre-de-la-memoire-100-hug-geneve"
@@ -7353,12 +7539,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "medecin-interne-centre-de-la-memoire-100-hug-geneve",
-        "medico-interno-centro-memoria-100-hug-geneve"
+        "medico-interno-centro-memoria-100-hug-geneve-579c8818fd"
       ],
       "previousSlugsByLocale": {
         "it": [
           "medecin-interne-centre-de-la-memoire-100-hug-geneve",
-          "medico-interno-centro-memoria-100-hug-geneve"
+          "medico-interno-centro-memoria-100-hug-geneve-579c8818fd"
         ],
         "en": [
           "medecin-interne-centre-de-la-memoire-100-hug-geneve"
@@ -9019,10 +9205,10 @@
     },
     {
       "id": "hug-1ca1740406c4",
-      "slug": "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana-b6fc037da3",
+      "slug": "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana",
       "slugByLocale": {
         "fr": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana",
-        "it": "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana-b6fc037da3",
+        "it": "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana",
         "en": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana-61yp33",
         "de": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana-61yp33"
       },
@@ -9099,7 +9285,7 @@
         ],
         "it": [
           "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana",
-          "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana"
+          "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana-b6fc037da3"
         ],
         "fr": [
           "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana-61yp33"
@@ -9110,7 +9296,7 @@
         "kochen-oder-kochen-lernen-cfc-crans-montana-100-hug-crans-montana",
         "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana",
         "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana-61yp33",
-        "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana"
+        "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana-b6fc037da3"
       ],
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-16T22:52:46.718Z"

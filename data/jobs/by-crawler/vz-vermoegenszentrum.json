@@ -6769,7 +6769,7 @@
       "id": "vz-vermoegenszentrum-0a3fc38651dd",
       "slug": "berater-in-nachlassberatung-willensvollstreckung-vz-vermogenszentrum-zurich",
       "slugByLocale": {
-        "de": "berater-in-nachlassberatung-willensvollstreckung-vz-vermoegenszentrum-ch",
+        "de": "berater-in-nachlassberatung-willensvollstreckung-vz-vermogenszentrum-zurich",
         "it": "berater-in-nachlassberatung-willensvollstreckung-vz-vermogenszentrum-zurich",
         "en": "berater-in-nachlassberatung-willensvollstreckung-vz-vermogenszentrum-zurich",
         "fr": "berater-in-nachlassberatung-willensvollstreckung-vz-vermogenszentrum-zurich"
@@ -6830,6 +6830,9 @@
       "previousSlugsByLocale": {
         "it": [
           "berater-in-nachlassberatung-willensvollstreckung-vz-vermoegenszentrum-ch"
+        ],
+        "de": [
+          "berater-in-nachlassberatung-willensvollstreckung-vz-vermoegenszentrum-ch"
         ]
       },
       "previousSlugs": [
@@ -6857,7 +6860,7 @@
       "id": "vz-vermoegenszentrum-afea28ea14f9",
       "slug": "trainee-programm-unabhangige-vermogensberatung-vz-vermogenszentrum-bern",
       "slugByLocale": {
-        "de": "trainee-programm-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch",
+        "de": "trainee-programm-unabhangige-vermogensberatung-vz-vermogenszentrum-bern",
         "it": "trainee-programm-unabhangige-vermogensberatung-vz-vermogenszentrum-bern",
         "en": "trainee-programm-unabhangige-vermogensberatung-vz-vermogenszentrum-bern",
         "fr": "trainee-programm-unabhangige-vermogensberatung-vz-vermogenszentrum-bern"
@@ -6915,6 +6918,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "trainee-programm-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch"
+        ],
+        "de": [
           "trainee-programm-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch"
         ]
       },
@@ -7385,7 +7391,7 @@
         "fr": "conseiller-en-assurances-clientele-non-vie-vz-vermoegenszentrum-ch",
         "it": "conseiller-en-assurances-clientele-non-vie-vz-vermogenszentrum-lausanne",
         "en": "conseiller-en-assurances-clientele-non-vie-vz-vermogenszentrum-lausanne",
-        "de": "conseiller-en-assurances-clientele-non-vie-vz-vermoegenszentrum-ch"
+        "de": "nichtleben-kundenversicherungsberater-vz-vermogenszentrum-lausanne-vaud"
       },
       "company": "VZ VermögensZentrum",
       "companyKey": "vz-vermoegenszentrum",
@@ -7444,6 +7450,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "conseiller-en-assurances-clientele-non-vie-vz-vermoegenszentrum-ch"
+        ],
+        "de": [
           "conseiller-en-assurances-clientele-non-vie-vz-vermoegenszentrum-ch"
         ]
       },
@@ -8218,7 +8227,7 @@
     },
     {
       "id": "vz-vermoegenszentrum-43869f94a06d",
-      "slug": "entrata-in-financial-consulting-servizi-di-gestione-patrimoniale-indipendenti-vz-vermogenszentrum-baden-7e29ab4830",
+      "slug": "entrata-in-financial-consulting-servizi-di-gestione-patrimoniale-indipendenti-vz-vermogenszentrum-baden",
       "slugByLocale": {
         "it": "entrata-in-financial-consulting-servizi-di-gestione-patrimoniale-indipendenti-vz-vermogenszentrum-baden",
         "en": "entry-into-financial-consulting-independent-asset-management-services-vz-vermogenszentrum-baden",
@@ -8279,11 +8288,13 @@
         ]
       },
       "previousSlugs": [
-        "einstieg-ins-financial-consulting-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch"
+        "einstieg-ins-financial-consulting-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch",
+        "entrata-in-financial-consulting-servizi-di-gestione-patrimoniale-indipendenti-vz-vermogenszentrum-baden-7e29ab4830"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "einstieg-ins-financial-consulting-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch"
+          "einstieg-ins-financial-consulting-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch",
+          "entrata-in-financial-consulting-servizi-di-gestione-patrimoniale-indipendenti-vz-vermogenszentrum-baden-7e29ab4830"
         ]
       },
       "firstSeenAt": "2026-09-21T16:01:55.267Z",
@@ -8595,7 +8606,7 @@
       "slugByLocale": {
         "it": "apprendista-programm-unabhangige-vermogensberatung-vz-vermogenszentrum-zug",
         "en": "trainee-program-independent-asset-advice-vz-vermogenszentrum-zug",
-        "de": "trainee-programm-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch",
+        "de": "trainee-programm-unabhangige-vermogensberatung-vz-vermogenszentrum-zug",
         "fr": "apprenti-programm-unabhangige-vermogensberatung-vz-vermogenszentrum-zug"
       },
       "company": "VZ VermögensZentrum",
@@ -8654,15 +8665,14 @@
         ]
       },
       "previousSlugs": [
-        "trainee-programm-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch",
-        "trainee-programm-unabhangige-vermogensberatung-vz-vermogenszentrum-zug"
+        "trainee-programm-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "trainee-programm-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch"
         ],
         "de": [
-          "trainee-programm-unabhangige-vermogensberatung-vz-vermogenszentrum-zug"
+          "trainee-programm-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch"
         ]
       },
       "firstSeenAt": "2026-07-15T12:09:12.091Z",

@@ -6580,12 +6580,12 @@
     },
     {
       "id": "usz-834554cc10b5",
-      "slug": "assistenzarztinnen-assistenzarzte-w-m-d-im-rotationsprogramm-der-allgemeinen-inneren",
+      "slug": "assistenti-medici-m-f-d-nel-programma-di-rotazione-della-medicina-interna-generale-80-100-universitatsspital-zurich-usz",
       "slugByLocale": {
         "de": "assistenzarztinnen-assistenzarzte-w-m-d-im-rotationsprogramm-der-allgemeinen-inneren",
-        "it": "assistenzarztinnen-assistenzarzte-w-m-d-im-rotationsprogramm-der-allgemeinen-inneren",
-        "en": "assistenzarztinnen-assistenzarzte-w-m-d-im-rotationsprogramm-der-allgemeinen-inneren",
-        "fr": "assistenzarztinnen-assistenzarzte-w-m-d-im-rotationsprogramm-der-allgemeinen-inneren"
+        "it": "assistenti-medici-m-f-d-nel-programma-di-rotazione-della-medicina-interna-generale-80-100-universitatsspital-zurich-usz",
+        "en": "assistant-doctors-m-f-d-in-the-rotation-program-of-general-internal-medicine-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "medecins-adjoints-h-f-d-dans-le-programme-de-rotation-de-la-medecine-interne-generale-80-100-universitatsspital-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -6647,7 +6647,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T22:52:02.509Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-05-17T11:18:26.443Z"
+      "firstSeenAt": "2026-05-17T11:18:26.443Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztinnen-assistenzarzte-w-m-d-im-rotationsprogramm-der-allgemeinen-inneren"
+        ],
+        "en": [
+          "assistenzarztinnen-assistenzarzte-w-m-d-im-rotationsprogramm-der-allgemeinen-inneren"
+        ],
+        "fr": [
+          "assistenzarztinnen-assistenzarzte-w-m-d-im-rotationsprogramm-der-allgemeinen-inneren"
+        ]
+      }
     },
     {
       "id": "usz-249c32f2334f",
@@ -8059,7 +8070,7 @@
       "slugByLocale": {
         "it": "tecnico-a-degli-ambienti-e-delle-attrezzature-20-40-universitatsspital-zurich-usz-zurich",
         "en": "room-and-equipmenttechnician-20-40-universitatsspital-zurich-usz-zurich",
-        "de": "raum-und-geratetechniker-in-20-40-usz-ch",
+        "de": "raum-und-geratetechniker-in-20-40-universitatsspital-zurich-usz-zurich",
         "fr": "technicien-de-locaux-et-d-appareils-dans-20-40-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -8105,7 +8116,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "raum-und-geratetechniker-in-20-40-universitatsspital-zurich-usz-zurich"
+          "raum-und-geratetechniker-in-20-40-usz-ch"
         ],
         "it": [
           "raum-und-geratetechniker-in-20-40-usz-ch",
@@ -10084,7 +10095,7 @@
       "slugByLocale": {
         "it": "assistente-sociale-diplomato-a-80-universitatsspital-zurich-usz-zurich",
         "en": "qualified-social-worker-80-universitatsspital-zurich-usz-zurich",
-        "de": "dipl-sozialarbeiter-in-80-usz-ch",
+        "de": "dipl-sozialarbeiter-in-80-universitatsspital-zurich-usz-zurich",
         "fr": "assistant-e-social-e-diplome-e-80-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -10130,7 +10141,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "dipl-sozialarbeiter-in-80-universitatsspital-zurich-usz-zurich"
+          "dipl-sozialarbeiter-in-80-usz-ch"
         ],
         "it": [
           "dipl-sozialarbeiter-in-80-usz-ch"
@@ -10143,8 +10154,7 @@
         ]
       },
       "previousSlugs": [
-        "dipl-sozialarbeiter-in-80-usz-ch",
-        "dipl-sozialarbeiter-in-80-universitatsspital-zurich-usz-zurich"
+        "dipl-sozialarbeiter-in-80-usz-ch"
       ],
       "firstSeenAt": "2026-11-18T09:24:52.187Z",
       "salaryMin": 58800,
@@ -16859,12 +16869,12 @@
     },
     {
       "id": "usz-a02e6e811bc5",
-      "slug": "assistenzarztin-assistenzarzt-w-m-d-stationare-nephrologie-80-100-usz-ch",
+      "slug": "assistente-medico-m-f-d-nephrology-inpatiente-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-w-m-d-stationare-nephrologie-80-100-usz-ch",
-        "it": "assistenzarztin-assistenzarzt-w-m-d-stationare-nephrologie-80-100-usz-ch",
-        "en": "assistenzarztin-assistenzarzt-w-m-d-stationare-nephrologie-80-100-usz-ch",
-        "fr": "assistenzarztin-assistenzarzt-w-m-d-stationare-nephrologie-80-100-usz-ch"
+        "it": "assistente-medico-m-f-d-nephrology-inpatiente-80-100-universitatsspital-zurich-usz-zurich",
+        "en": "assistant-physician-m-f-d-inpatient-nephrology-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "medecin-adjoint-h-f-d-nephrologie-hospitalisee-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -16926,16 +16936,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:52:02.339Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:02.339Z"
+      "firstSeenAt": "2026-12-16T22:52:02.339Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztin-assistenzarzt-w-m-d-stationare-nephrologie-80-100-usz-ch"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-w-m-d-stationare-nephrologie-80-100-usz-ch"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-w-m-d-stationare-nephrologie-80-100-usz-ch"
+        ]
+      }
     },
     {
       "id": "usz-8f3e442fc8b6",
-      "slug": "spezialpflege-fage-per-la-chest-pain-unit-40-60-universitatsspital-zurich-usz-zurich",
+      "slug": "assistenza-specializzata-assistente-sanitario-per-l-unita-di-terapia-del-torace-40-60-universitatsspital-zurich-usz",
       "slugByLocale": {
         "de": "spezialpflege-fage-fur-die-chest-pain-unit-40-60-usz-ch",
-        "it": "spezialpflege-fage-per-la-chest-pain-unit-40-60-universitatsspital-zurich-usz-zurich",
+        "it": "assistenza-specializzata-assistente-sanitario-per-l-unita-di-terapia-del-torace-40-60-universitatsspital-zurich-usz",
         "en": "spezialpflege-fage-fur-die-chest-pain-unit-40-60-usz-ch",
-        "fr": "spezialpflege-fage-fur-die-chest-pain-unit-40-60-usz-ch"
+        "fr": "soins-speciaux-fage-pour-l-unite-de-douleur-thoracique-40-60-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -16982,11 +17003,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "spezialpflege-fage-fur-die-chest-pain-unit-40-60-usz-ch",
+          "spezialpflege-fage-per-la-chest-pain-unit-40-60-universitatsspital-zurich-usz-zurich"
+        ],
+        "fr": [
           "spezialpflege-fage-fur-die-chest-pain-unit-40-60-usz-ch"
         ]
       },
       "previousSlugs": [
-        "spezialpflege-fage-fur-die-chest-pain-unit-40-60-usz-ch"
+        "spezialpflege-fage-fur-die-chest-pain-unit-40-60-usz-ch",
+        "spezialpflege-fage-per-la-chest-pain-unit-40-60-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 44100,
       "salaryMax": 66900,
@@ -17322,12 +17348,12 @@
     },
     {
       "id": "usz-c397620b7e9e",
-      "slug": "spezialpflege-pflegefachperson-aufwachraum-70-100-usz-ch",
+      "slug": "cura-speciale-sala-di-recupero-dell-infermiera-70-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "spezialpflege-pflegefachperson-aufwachraum-70-100-usz-ch",
-        "it": "spezialpflege-pflegefachperson-aufwachraum-70-100-usz-ch",
-        "en": "spezialpflege-pflegefachperson-aufwachraum-70-100-usz-ch",
-        "fr": "spezialpflege-pflegefachperson-aufwachraum-70-100-usz-ch"
+        "it": "cura-speciale-sala-di-recupero-dell-infermiera-70-100-universitatsspital-zurich-usz-zurich",
+        "en": "special-care-nurse-recovery-room-70-100-universitatsspital-zurich-usz-zurich",
+        "fr": "soins-speciaux-salle-de-recuperation-des-infirmieres-70-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -17389,16 +17415,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:52:02.333Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:02.333Z"
+      "firstSeenAt": "2026-12-16T22:52:02.333Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialpflege-pflegefachperson-aufwachraum-70-100-usz-ch"
+        ],
+        "en": [
+          "spezialpflege-pflegefachperson-aufwachraum-70-100-usz-ch"
+        ],
+        "fr": [
+          "spezialpflege-pflegefachperson-aufwachraum-70-100-usz-ch"
+        ]
+      }
     },
     {
       "id": "usz-7795db10cd56",
-      "slug": "fage-come-abteilungskoordinator-in-auf-der-neonatologie-60-100-universitatsspital-zurich-usz-zurich",
+      "slug": "assistente-medico-come-coordinatore-di-reparto-in-neonatologia-60-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "fage-als-abteilungskoordinator-in-auf-der-neonatologie-60-100-usz-ch",
-        "it": "fage-come-abteilungskoordinator-in-auf-der-neonatologie-60-100-universitatsspital-zurich-usz-zurich",
-        "en": "fage-als-abteilungskoordinator-in-auf-der-neonatologie-60-100-usz-ch",
-        "fr": "fage-als-abteilungskoordinator-in-auf-der-neonatologie-60-100-usz-ch"
+        "it": "assistente-medico-come-coordinatore-di-reparto-in-neonatologia-60-100-universitatsspital-zurich-usz-zurich",
+        "en": "medical-assistant-as-department-coordinator-in-neonatology-60-100-universitatsspital-zurich-usz-zurich",
+        "fr": "assistant-medical-en-tant-que-coordinateur-de-service-en-neonatologie-60-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -17445,11 +17482,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fage-als-abteilungskoordinator-in-auf-der-neonatologie-60-100-usz-ch",
+          "fage-come-abteilungskoordinator-in-auf-der-neonatologie-60-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "fage-als-abteilungskoordinator-in-auf-der-neonatologie-60-100-usz-ch"
+        ],
+        "fr": [
           "fage-als-abteilungskoordinator-in-auf-der-neonatologie-60-100-usz-ch"
         ]
       },
       "previousSlugs": [
-        "fage-als-abteilungskoordinator-in-auf-der-neonatologie-60-100-usz-ch"
+        "fage-als-abteilungskoordinator-in-auf-der-neonatologie-60-100-usz-ch",
+        "fage-come-abteilungskoordinator-in-auf-der-neonatologie-60-100-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -17472,12 +17517,12 @@
     },
     {
       "id": "usz-715abf6e4e6b",
-      "slug": "pflegefachperson-infektiologie-innere-medizin-angiologie-80-100-usz-ch",
+      "slug": "infettiva-infermiera-medicina-interna-angiologia-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "pflegefachperson-infektiologie-innere-medizin-angiologie-80-100-usz-ch",
-        "it": "pflegefachperson-infektiologie-innere-medizin-angiologie-80-100-usz-ch",
-        "en": "pflegefachperson-infektiologie-innere-medizin-angiologie-80-100-usz-ch",
-        "fr": "pflegefachperson-infektiologie-innere-medizin-angiologie-80-100-usz-ch"
+        "it": "infettiva-infermiera-medicina-interna-angiologia-80-100-universitatsspital-zurich-usz-zurich",
+        "en": "nurse-infectiology-internal-medicine-angiology-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "infirmiere-infectiologie-medecine-interne-angiologie-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -17539,16 +17584,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:52:02.331Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-30T09:16:21.011Z"
+      "firstSeenAt": "2026-10-30T09:16:21.011Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachperson-infektiologie-innere-medizin-angiologie-80-100-usz-ch"
+        ],
+        "en": [
+          "pflegefachperson-infektiologie-innere-medizin-angiologie-80-100-usz-ch"
+        ],
+        "fr": [
+          "pflegefachperson-infektiologie-innere-medizin-angiologie-80-100-usz-ch"
+        ]
+      }
     },
     {
       "id": "usz-5694391545d6",
-      "slug": "fage-per-la-bettenstation-infektiologie-innere-medizin-angiologie-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "operatore-trice-sociosanitario-a-per-il-reparto-di-degenza-di-infettivologia-medicina-interna-angiologia-80-100",
       "slugByLocale": {
         "de": "fage-fur-die-bettenstation-infektiologie-innere-medizin-angiologie-80-100-usz-ch",
-        "it": "fage-per-la-bettenstation-infektiologie-innere-medizin-angiologie-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "fage-fur-die-bettenstation-infektiologie-innere-medizin-angiologie-80-100-usz-ch",
-        "fr": "fage-fur-die-bettenstation-infektiologie-innere-medizin-angiologie-80-100-usz-ch"
+        "it": "operatore-trice-sociosanitario-a-per-il-reparto-di-degenza-di-infettivologia-medicina-interna-angiologia-80-100",
+        "en": "fage-for-the-bed-station-infectiology-internal-medicine-angiology-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "fage-pour-la-station-lit-infectiologie-medecine-interne-angiologie-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -17595,11 +17651,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fage-fur-die-bettenstation-infektiologie-innere-medizin-angiologie-80-100-usz-ch",
+          "fage-per-la-bettenstation-infektiologie-innere-medizin-angiologie-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "fage-fur-die-bettenstation-infektiologie-innere-medizin-angiologie-80-100-usz-ch"
+        ],
+        "fr": [
           "fage-fur-die-bettenstation-infektiologie-innere-medizin-angiologie-80-100-usz-ch"
         ]
       },
       "previousSlugs": [
-        "fage-fur-die-bettenstation-infektiologie-innere-medizin-angiologie-80-100-usz-ch"
+        "fage-fur-die-bettenstation-infektiologie-innere-medizin-angiologie-80-100-usz-ch",
+        "fage-per-la-bettenstation-infektiologie-innere-medizin-angiologie-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -17938,12 +18002,12 @@
     },
     {
       "id": "usz-bd2c3e009275",
-      "slug": "gruppenleitung-therapie-innere-medizin-80-100-usz-ch",
+      "slug": "gestione-gruppo-terapia-medicina-interna-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "gruppenleitung-therapie-innere-medizin-80-100-usz-ch",
-        "it": "gruppenleitung-therapie-innere-medizin-80-100-usz-ch",
-        "en": "gruppenleitung-therapie-innere-medizin-80-100-usz-ch",
-        "fr": "gruppenleitung-therapie-innere-medizin-80-100-usz-ch"
+        "it": "gestione-gruppo-terapia-medicina-interna-80-100-universitatsspital-zurich-usz-zurich",
+        "en": "group-management-therapy-internal-medicine-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "gestion-de-groupe-therapie-medecine-interne-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18005,7 +18069,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:52:02.322Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:02.322Z"
+      "firstSeenAt": "2026-12-16T22:52:02.322Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gruppenleitung-therapie-innere-medizin-80-100-usz-ch"
+        ],
+        "en": [
+          "gruppenleitung-therapie-innere-medizin-80-100-usz-ch"
+        ],
+        "fr": [
+          "gruppenleitung-therapie-innere-medizin-80-100-usz-ch"
+        ]
+      }
     },
     {
       "id": "usz-d8ed71de39e4",
@@ -18014,7 +18089,7 @@
         "de": "ict-spezialist-uc-amp-telefonie-80-100-usz-ch",
         "it": "ict-spezialist-uc-amp-telefonie-80-100-usz-ch",
         "en": "ict-spezialist-uc-amp-telefonie-80-100-usz-ch",
-        "fr": "ict-spezialist-uc-amp-telefonie-80-100-usz-ch"
+        "fr": "specialiste-des-tic-uc-telefonie-80-100-universitatsspital-zurich-usz-zurich-9135b3"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18076,7 +18151,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:52:02.321Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-23T09:23:20.707Z"
+      "firstSeenAt": "2026-11-23T09:23:20.707Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "ict-spezialist-uc-amp-telefonie-80-100-usz-ch"
+        ]
+      }
     },
     {
       "id": "usz-960a09a80a5a",
@@ -18157,12 +18237,12 @@
     },
     {
       "id": "usz-79142cbf7b34",
-      "slug": "teilprojektleitende-r-bi-leitung-usz-kis-80-100-usz-ch",
+      "slug": "project-manager-r-bi-management-usz-kis-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "teilprojektleitende-r-bi-leitung-usz-kis-80-100-usz-ch",
-        "it": "teilprojektleitende-r-bi-leitung-usz-kis-80-100-usz-ch",
+        "it": "project-manager-r-bi-management-usz-kis-80-100-universitatsspital-zurich-usz-zurich",
         "en": "teilprojektleitende-r-bi-leitung-usz-kis-80-100-usz-ch",
-        "fr": "teilprojektleitende-r-bi-leitung-usz-kis-80-100-usz-ch"
+        "fr": "gestionnaire-de-projet-r-gestion-bi-usz-kis-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18224,7 +18304,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:52:02.317Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:02.317Z"
+      "firstSeenAt": "2026-12-16T22:52:02.317Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teilprojektleitende-r-bi-leitung-usz-kis-80-100-usz-ch"
+        ],
+        "fr": [
+          "teilprojektleitende-r-bi-leitung-usz-kis-80-100-usz-ch"
+        ]
+      }
     },
     {
       "id": "usz-848f2772007f",
@@ -18385,12 +18473,12 @@
     },
     {
       "id": "usz-75e01243d402",
-      "slug": "assistenzarztin-assistenzarzt-w-m-d-innere-medizin-im-stationaren-bereich-in-der-klinik",
+      "slug": "medico-specializzando-m-f-d-in-medicina-interna-presso-il-reparto-di-degenza-della-clinica-di-gastroenterologia-ed",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-w-m-d-innere-medizin-im-stationaren-bereich-in-der-klinik",
-        "it": "assistenzarztin-assistenzarzt-w-m-d-innere-medizin-im-stationaren-bereich-in-der-klinik",
-        "en": "assistenzarztin-assistenzarzt-w-m-d-innere-medizin-im-stationaren-bereich-in-der-klinik",
-        "fr": "assistenzarztin-assistenzarzt-w-m-d-innere-medizin-im-stationaren-bereich-in-der-klinik"
+        "it": "medico-specializzando-m-f-d-in-medicina-interna-presso-il-reparto-di-degenza-della-clinica-di-gastroenterologia-ed",
+        "en": "assistant-physician-m-f-d-internal-medicine-in-the-inpatient-area-in-the-clinic-for-gastroenterology-and-hepatology-80",
+        "fr": "medecin-adjoint-h-f-d-medecine-interne-en-milieu-hospitalier-dans-la-clinique-de-gastroenterologie-et-d-hepatologie-80"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18452,16 +18540,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:52:02.313Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:02.313Z"
+      "firstSeenAt": "2026-12-16T22:52:02.313Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztin-assistenzarzt-w-m-d-innere-medizin-im-stationaren-bereich-in-der-klinik"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-w-m-d-innere-medizin-im-stationaren-bereich-in-der-klinik"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-w-m-d-innere-medizin-im-stationaren-bereich-in-der-klinik"
+        ]
+      }
     },
     {
       "id": "usz-e13ea484bacc",
-      "slug": "projektmanager-in-design-amp-delivery-80-100-usz-ch",
+      "slug": "responsabile-di-progetto-progettazione-e-realizzazione-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "projektmanager-in-design-amp-delivery-80-100-usz-ch",
-        "it": "projektmanager-in-design-amp-delivery-80-100-usz-ch",
-        "en": "projektmanager-in-design-amp-delivery-80-100-usz-ch",
-        "fr": "projektmanager-in-design-amp-delivery-80-100-usz-ch"
+        "it": "responsabile-di-progetto-progettazione-e-realizzazione-80-100-universitatsspital-zurich-usz-zurich",
+        "en": "project-manager-design-delivery-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "gestion-de-projet-conception-et-realisation-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18523,16 +18622,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:52:02.310Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:02.310Z"
+      "firstSeenAt": "2026-12-16T22:52:02.310Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "projektmanager-in-design-amp-delivery-80-100-usz-ch"
+        ],
+        "en": [
+          "projektmanager-in-design-amp-delivery-80-100-usz-ch"
+        ],
+        "fr": [
+          "projektmanager-in-design-amp-delivery-80-100-usz-ch"
+        ]
+      }
     },
     {
       "id": "usz-9af56f63bc02",
-      "slug": "disponent-in-per-la-zentrale-stationare-disposition-neuromedizin-kopfchirurgie-e-bewegungsapparat-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "addetto-alla-gestione-delle-prenotazioni-ospedaliere-centralizzate-per-neuromedicina-chirurgia-della-testa-e-sistema",
       "slugByLocale": {
         "de": "disponent-in-fur-die-zentrale-stationare-disposition-neuromedizin-kopfchirurgie-und",
-        "it": "disponent-in-per-la-zentrale-stationare-disposition-neuromedizin-kopfchirurgie-e-bewegungsapparat-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "disponent-in-fur-die-zentrale-stationare-disposition-neuromedizin-kopfchirurgie-und",
-        "fr": "disponent-in-fur-die-zentrale-stationare-disposition-neuromedizin-kopfchirurgie-und"
+        "it": "addetto-alla-gestione-delle-prenotazioni-ospedaliere-centralizzate-per-neuromedicina-chirurgia-della-testa-e-sistema",
+        "en": "dispatcher-for-central-inpatient-scheduling-neuromedicine-head-surgery-and-musculoskeletal-system-80-100",
+        "fr": "repartiteur-pour-la-planification-centralisee-des-hospitalisations-en-neuromedecine-chirurgie-de-la-tete-et-systeme"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18579,11 +18689,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "disponent-in-fur-die-zentrale-stationare-disposition-neuromedizin-kopfchirurgie-und",
+          "disponent-in-per-la-zentrale-stationare-disposition-neuromedizin-kopfchirurgie-e-bewegungsapparat-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "disponent-in-fur-die-zentrale-stationare-disposition-neuromedizin-kopfchirurgie-und"
+        ],
+        "fr": [
           "disponent-in-fur-die-zentrale-stationare-disposition-neuromedizin-kopfchirurgie-und"
         ]
       },
       "previousSlugs": [
-        "disponent-in-fur-die-zentrale-stationare-disposition-neuromedizin-kopfchirurgie-und"
+        "disponent-in-fur-die-zentrale-stationare-disposition-neuromedizin-kopfchirurgie-und",
+        "disponent-in-per-la-zentrale-stationare-disposition-neuromedizin-kopfchirurgie-e-bewegungsapparat-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -18606,12 +18724,12 @@
     },
     {
       "id": "usz-580a0e192288",
-      "slug": "disponent-in-per-la-zentrale-stationare-disposition-urogenital-e-abdominalmedizin-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "addetto-alla-gestione-delle-prenotazioni-ospedaliere-centralizzate-in-urogenitale-e-addome-80-100-universitatsspital",
       "slugByLocale": {
         "de": "disponent-in-fur-die-zentrale-stationare-disposition-urogenital-und-abdominalmedizin-80",
-        "it": "disponent-in-per-la-zentrale-stationare-disposition-urogenital-e-abdominalmedizin-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "disponent-in-fur-die-zentrale-stationare-disposition-urogenital-und-abdominalmedizin-80",
-        "fr": "disponent-in-fur-die-zentrale-stationare-disposition-urogenital-und-abdominalmedizin-80"
+        "it": "addetto-alla-gestione-delle-prenotazioni-ospedaliere-centralizzate-in-urogenitale-e-addome-80-100-universitatsspital",
+        "en": "dispatcher-for-central-inpatient-scheduling-urogenital-and-abdominal-medicine-80-100-universitatsspital-zurich-usz",
+        "fr": "agent-de-repartition-pour-la-planification-centralisee-des-hospitalisations-en-medecine-urogenitale-et-abdominale-80-100"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18658,11 +18776,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "disponent-in-fur-die-zentrale-stationare-disposition-urogenital-und-abdominalmedizin-80",
+          "disponent-in-per-la-zentrale-stationare-disposition-urogenital-e-abdominalmedizin-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "disponent-in-fur-die-zentrale-stationare-disposition-urogenital-und-abdominalmedizin-80"
+        ],
+        "fr": [
           "disponent-in-fur-die-zentrale-stationare-disposition-urogenital-und-abdominalmedizin-80"
         ]
       },
       "previousSlugs": [
-        "disponent-in-fur-die-zentrale-stationare-disposition-urogenital-und-abdominalmedizin-80"
+        "disponent-in-fur-die-zentrale-stationare-disposition-urogenital-und-abdominalmedizin-80",
+        "disponent-in-per-la-zentrale-stationare-disposition-urogenital-e-abdominalmedizin-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -18764,12 +18890,12 @@
     },
     {
       "id": "usz-215801c89cb5",
-      "slug": "pflegefachperson-per-la-abteilung-mkg-orl-40-100-universitatsspital-zurich-usz-zurich",
+      "slug": "infermiera-e-professionale-per-il-reparto-di-chirurgia-orale-e-maxillo-facciale-otorinolaringoiatria-40-100",
       "slugByLocale": {
         "de": "pflegefachperson-fur-die-abteilung-mkg-orl-40-100-usz-ch",
-        "it": "pflegefachperson-per-la-abteilung-mkg-orl-40-100-universitatsspital-zurich-usz-zurich",
-        "en": "pflegefachperson-fur-die-abteilung-mkg-orl-40-100-usz-ch",
-        "fr": "pflegefachperson-fur-die-abteilung-mkg-orl-40-100-usz-ch"
+        "it": "infermiera-e-professionale-per-il-reparto-di-chirurgia-orale-e-maxillo-facciale-otorinolaringoiatria-40-100",
+        "en": "nurse-for-the-department-mkg-orl-40-100-universitatsspital-zurich-usz-zurich",
+        "fr": "infirmiere-du-departement-mkg-orl-40-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18816,11 +18942,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachperson-fur-die-abteilung-mkg-orl-40-100-usz-ch",
+          "pflegefachperson-per-la-abteilung-mkg-orl-40-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "pflegefachperson-fur-die-abteilung-mkg-orl-40-100-usz-ch"
+        ],
+        "fr": [
           "pflegefachperson-fur-die-abteilung-mkg-orl-40-100-usz-ch"
         ]
       },
       "previousSlugs": [
-        "pflegefachperson-fur-die-abteilung-mkg-orl-40-100-usz-ch"
+        "pflegefachperson-fur-die-abteilung-mkg-orl-40-100-usz-ch",
+        "pflegefachperson-per-la-abteilung-mkg-orl-40-100-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -18843,12 +18977,12 @@
     },
     {
       "id": "usz-9edf7504ae01",
-      "slug": "studienkoordinator-in-per-la-klinik-per-thoraxchirurgie-60-100-universitatsspital-zurich-usz-zurich",
+      "slug": "coordinatore-degli-studi-per-il-dipartimento-di-chirurgia-toracica-60-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "studienkoordinator-in-fur-die-klinik-fur-thoraxchirurgie-60-100-usz-ch",
-        "it": "studienkoordinator-in-per-la-klinik-per-thoraxchirurgie-60-100-universitatsspital-zurich-usz-zurich",
-        "en": "studienkoordinator-in-fur-die-klinik-fur-thoraxchirurgie-60-100-usz-ch",
-        "fr": "studienkoordinator-in-fur-die-klinik-fur-thoraxchirurgie-60-100-usz-ch"
+        "it": "coordinatore-degli-studi-per-il-dipartimento-di-chirurgia-toracica-60-100-universitatsspital-zurich-usz-zurich",
+        "en": "study-coordinator-for-the-department-of-thoracic-surgery-60-100-universitatsspital-zurich-usz-zurich",
+        "fr": "coordonnateur-d-etudes-pour-le-departement-de-chirurgie-thoracique-60-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18895,11 +19029,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "studienkoordinator-in-fur-die-klinik-fur-thoraxchirurgie-60-100-usz-ch",
+          "studienkoordinator-in-per-la-klinik-per-thoraxchirurgie-60-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "studienkoordinator-in-fur-die-klinik-fur-thoraxchirurgie-60-100-usz-ch"
+        ],
+        "fr": [
           "studienkoordinator-in-fur-die-klinik-fur-thoraxchirurgie-60-100-usz-ch"
         ]
       },
       "previousSlugs": [
-        "studienkoordinator-in-fur-die-klinik-fur-thoraxchirurgie-60-100-usz-ch"
+        "studienkoordinator-in-fur-die-klinik-fur-thoraxchirurgie-60-100-usz-ch",
+        "studienkoordinator-in-per-la-klinik-per-thoraxchirurgie-60-100-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -18927,7 +19069,7 @@
         "de": "data-scientist-w-m-d-80-100-usz-ch",
         "it": "data-scientist-w-m-d-80-100-usz-ch",
         "en": "data-scientist-w-m-d-80-100-usz-ch",
-        "fr": "data-scientist-w-m-d-80-100-usz-ch"
+        "fr": "scientifique-des-donnees-h-f-d-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18989,7 +19131,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:52:02.299Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:52:02.299Z"
+      "firstSeenAt": "2026-12-16T22:52:02.299Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "data-scientist-w-m-d-80-100-usz-ch"
+        ]
+      }
     },
     {
       "id": "usz-54fe71c67f65",

@@ -4050,10 +4050,10 @@
     },
     {
       "id": "cern-120db1bf504c",
-      "slug": "technician-for-regulatory-compliance-of-cooling-ventilation-en-cv-ces-2026-245-ld-cern",
+      "slug": "tecnico-per-la-conformita-regolamentare-della-ventilazione-di-raffreddamento-en-cv-ces-2026-245-ld-cern-geneva-geneva",
       "slugByLocale": {
         "en": "technician-for-regulatory-compliance-of-cooling-ventilation-en-cv-ces-2026-245-ld-cern",
-        "it": "technician-for-regulatory-compliance-of-cooling-ventilation-en-cv-ces-2026-245-ld-cern",
+        "it": "tecnico-per-la-conformita-regolamentare-della-ventilazione-di-raffreddamento-en-cv-ces-2026-245-ld-cern-geneva-geneva",
         "de": "technician-for-regulatory-compliance-of-cooling-ventilation-en-cv-ces-2026-245-ld-cern",
         "fr": "technician-for-regulatory-compliance-of-cooling-ventilation-en-cv-ces-2026-245-ld-cern"
       },
@@ -4118,16 +4118,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.763Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.763Z"
+      "firstSeenAt": "2026-12-16T23:32:43.763Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technician-for-regulatory-compliance-of-cooling-ventilation-en-cv-ces-2026-245-ld-cern"
+        ]
+      }
     },
     {
       "id": "cern-966ff6de010f",
-      "slug": "administrative-student-programme-2027-2-cern-geneva-ge-switzerland",
+      "slug": "programma-degli-studenti-amministrativi-2027-2-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "administrative-student-programme-2027-2-cern-geneva-ge-switzerland",
-        "it": "administrative-student-programme-2027-2-cern-geneva-ge-switzerland",
-        "de": "administrative-student-programme-2027-2-cern-geneva-ge-switzerland",
-        "fr": "administrative-student-programme-2027-2-cern-geneva-ge-switzerland"
+        "it": "programma-degli-studenti-amministrativi-2027-2-cern-geneva-ge-switzerland",
+        "de": "administratives-studentenprogramm-2027-2-cern-geneva-ge-switzerland",
+        "fr": "programme-des-etudiants-administratifs-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4190,16 +4195,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.760Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.760Z"
+      "firstSeenAt": "2026-12-16T23:32:43.760Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "administrative-student-programme-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "administrative-student-programme-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "administrative-student-programme-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-1690be7e8d67",
-      "slug": "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland",
+      "slug": "programma-dottorale-per-studenti-2027-2-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland",
-        "it": "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland",
-        "de": "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland",
-        "fr": "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland"
+        "it": "programma-dottorale-per-studenti-2027-2-cern-geneva-ge-switzerland",
+        "de": "doktorandenprogramm-2027-2-cern-geneva-ge-switzerland",
+        "fr": "programme-pour-etudiants-au-doctorat-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4262,7 +4278,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.757Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.757Z"
+      "firstSeenAt": "2026-12-16T23:32:43.757Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-7787d62c7726",
@@ -4270,8 +4297,8 @@
       "slugByLocale": {
         "en": "technical-studentship-material-surface-science-2027-2-cern-geneva-ge-switzerland",
         "it": "technical-studentship-material-surface-science-2027-2-cern-geneva-ge-switzerland",
-        "de": "technical-studentship-material-surface-science-2027-2-cern-geneva-ge-switzerland",
-        "fr": "technical-studentship-material-surface-science-2027-2-cern-geneva-ge-switzerland"
+        "de": "technisches-studium-material-oberflachenwissenschaft-2027-2-cern-geneva-ge-switzerland",
+        "fr": "etudiants-techniques-sciences-des-materiaux-et-de-la-surface-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4334,16 +4361,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.754Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.754Z"
+      "firstSeenAt": "2026-12-16T23:32:43.754Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "technical-studentship-material-surface-science-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "technical-studentship-material-surface-science-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-b28240117375",
-      "slug": "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland",
+      "slug": "studentship-tecnica-fisica-applicata-2027-2-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland",
-        "it": "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland",
-        "de": "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland",
-        "fr": "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland"
+        "it": "studentship-tecnica-fisica-applicata-2027-2-cern-geneva-ge-switzerland",
+        "de": "technisches-studium-angewandte-physik-2027-2-cern-geneva-ge-switzerland",
+        "fr": "stage-technique-physique-appliquee-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4406,16 +4441,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.752Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.752Z"
+      "firstSeenAt": "2026-12-16T23:32:43.752Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-0dee26d9afb3",
-      "slug": "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland",
+      "slug": "tecnico-studentship-it-matematica-robotica-2027-2-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland",
-        "it": "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland",
-        "de": "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland",
-        "fr": "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland"
+        "it": "tecnico-studentship-it-matematica-robotica-2027-2-cern-geneva-ge-switzerland",
+        "de": "technisches-studium-it-mathematik-robotik-2027-2-cern-geneva-ge-switzerland",
+        "fr": "etudiants-techniques-it-mathematiques-et-robotique-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4478,16 +4524,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.750Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.750Z"
+      "firstSeenAt": "2026-12-16T23:32:43.750Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-e43ddb1dd029",
-      "slug": "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland",
+      "slug": "studentship-tecnica-ingegneria-elettrica-elettronica-2027-2-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland",
-        "it": "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland",
-        "de": "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland",
-        "fr": "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland"
+        "it": "studentship-tecnica-ingegneria-elettrica-elettronica-2027-2-cern-geneva-ge-switzerland",
+        "de": "technisches-studium-elektrotechnik-elektronik-2027-2-cern-geneva-ge-switzerland",
+        "fr": "etudiant-technique-genie-electrique-electronique-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4550,7 +4607,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.748Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.748Z"
+      "firstSeenAt": "2026-12-16T23:32:43.748Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-5e2abe795986",
@@ -4632,12 +4700,12 @@
     },
     {
       "id": "cern-dc5749393b16",
-      "slug": "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland",
+      "slug": "studentship-tecnica-generale-ingegneria-civile-2027-2-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland",
-        "it": "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland",
-        "de": "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland",
-        "fr": "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland"
+        "it": "studentship-tecnica-generale-ingegneria-civile-2027-2-cern-geneva-ge-switzerland",
+        "de": "technisches-studium-general-bauingenieurwesen-2027-2-cern-geneva-ge-switzerland",
+        "fr": "etudiants-techniques-general-genie-civil-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4700,16 +4768,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.744Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.744Z"
+      "firstSeenAt": "2026-12-16T23:32:43.744Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-47f55728c6af",
-      "slug": "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland",
+      "slug": "studentship-tecnica-ingegneria-meccanica-2027-2-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland",
-        "it": "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland",
-        "de": "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland",
-        "fr": "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland"
+        "it": "studentship-tecnica-ingegneria-meccanica-2027-2-cern-geneva-ge-switzerland",
+        "de": "technisches-studium-maschinenbau-2027-2-cern-geneva-ge-switzerland",
+        "fr": "etudiants-techniques-genie-mecanique-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4772,16 +4851,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.743Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.743Z"
+      "firstSeenAt": "2026-12-16T23:32:43.743Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-0848577d0890",
-      "slug": "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva",
+      "slug": "medico-applicato-per-simulazioni-sottovuoto-te-vsc-vsm-2026-189-grap-cern-geneva-geneva-switzerland",
       "slugByLocale": {
         "en": "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva",
-        "it": "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva",
-        "de": "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva",
-        "fr": "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva"
+        "it": "medico-applicato-per-simulazioni-sottovuoto-te-vsc-vsm-2026-189-grap-cern-geneva-geneva-switzerland",
+        "de": "angewandter-physiker-fur-vakuumsimulationen-te-vsc-vsm-2026-189-grap-cern-geneva-geneva-switzerland",
+        "fr": "physicien-applique-aux-simulations-sous-vide-te-vsc-vsm-2026-189-grap-cern-geneva-geneva-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4844,14 +4934,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.741Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.741Z"
+      "firstSeenAt": "2026-12-16T23:32:43.741Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva"
+        ],
+        "de": [
+          "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva"
+        ],
+        "fr": [
+          "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva"
+        ]
+      }
     },
     {
       "id": "cern-e7241ec1171e",
-      "slug": "experienced-industrial-electrical-technician-en-el-mo-2026-164-ld-cern-geneva-geneva",
+      "slug": "tecnico-elettrico-industriale-esperto-en-el-mo-2026-164-ld-cern-geneva-geneva-switzerland",
       "slugByLocale": {
         "en": "experienced-industrial-electrical-technician-en-el-mo-2026-164-ld-cern-geneva-geneva",
-        "it": "experienced-industrial-electrical-technician-en-el-mo-2026-164-ld-cern-geneva-geneva",
+        "it": "tecnico-elettrico-industriale-esperto-en-el-mo-2026-164-ld-cern-geneva-geneva-switzerland",
         "de": "experienced-industrial-electrical-technician-en-el-mo-2026-164-ld-cern-geneva-geneva",
         "fr": "experienced-industrial-electrical-technician-en-el-mo-2026-164-ld-cern-geneva-geneva"
       },
@@ -4916,7 +5017,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T23:32:43.739Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-27T22:17:23.762Z"
+      "firstSeenAt": "2026-07-27T22:17:23.762Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "experienced-industrial-electrical-technician-en-el-mo-2026-164-ld-cern-geneva-geneva"
+        ]
+      }
     },
     {
       "id": "cern-e8e006993754",
@@ -4992,10 +5098,10 @@
     },
     {
       "id": "cern-9f739ded659a",
-      "slug": "junior-electrical-systems-asset-manager-en-el-mo-2026-253-grae-cern-geneva-geneva",
+      "slug": "gestione-patrimoniale-dei-sistemi-elettrici-junior-en-el-mo-2026-253-grae-cern-geneva-geneva-switzerland",
       "slugByLocale": {
         "en": "junior-electrical-systems-asset-manager-en-el-mo-2026-253-grae-cern-geneva-geneva",
-        "it": "junior-electrical-systems-asset-manager-en-el-mo-2026-253-grae-cern-geneva-geneva",
+        "it": "gestione-patrimoniale-dei-sistemi-elettrici-junior-en-el-mo-2026-253-grae-cern-geneva-geneva-switzerland",
         "de": "junior-electrical-systems-asset-manager-en-el-mo-2026-253-grae-cern-geneva-geneva",
         "fr": "junior-electrical-systems-asset-manager-en-el-mo-2026-253-grae-cern-geneva-geneva"
       },
@@ -5060,7 +5166,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T23:32:43.735Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-13T21:20:09.340Z"
+      "firstSeenAt": "2026-11-13T21:20:09.340Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "junior-electrical-systems-asset-manager-en-el-mo-2026-253-grae-cern-geneva-geneva"
+        ]
+      }
     },
     {
       "id": "cern-d61ae9aadc3d",
@@ -5727,11 +5838,11 @@
     },
     {
       "id": "cern-4596070be75e",
-      "slug": "system-integration-and-commissioning-expert-ep-atl-daq-2026-247-ld-cern-geneva-geneva",
+      "slug": "integrazione-del-sistema-e-esperto-della-commissione-ep-atl-daq-2026-247-ld-cern-geneva-geneva-switzerland",
       "slugByLocale": {
         "en": "system-integration-and-commissioning-expert-ep-atl-daq-2026-247-ld-cern-geneva-geneva",
-        "it": "system-integration-and-commissioning-expert-ep-atl-daq-2026-247-ld-cern-geneva-geneva",
-        "de": "system-integration-and-commissioning-expert-ep-atl-daq-2026-247-ld-cern-geneva-geneva",
+        "it": "integrazione-del-sistema-e-esperto-della-commissione-ep-atl-daq-2026-247-ld-cern-geneva-geneva-switzerland",
+        "de": "experte-fur-systemintegration-und-inbetriebnahme-ep-atl-daq-2026-247-ld-cern-geneva-geneva-switzerland",
         "fr": "system-integration-and-commissioning-expert-ep-atl-daq-2026-247-ld-cern-geneva-geneva"
       },
       "company": "CERN",
@@ -5795,7 +5906,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T23:32:43.705Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.705Z"
+      "firstSeenAt": "2026-12-16T23:32:43.705Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "system-integration-and-commissioning-expert-ep-atl-daq-2026-247-ld-cern-geneva-geneva"
+        ],
+        "de": [
+          "system-integration-and-commissioning-expert-ep-atl-daq-2026-247-ld-cern-geneva-geneva"
+        ]
+      }
     },
     {
       "id": "cern-eaa7a058e1a6",
@@ -5876,7 +5995,7 @@
         "en": "applied-physicist-fcc-ee-and-lep3-sy-rf-br-2026-195-grap-cern-geneva-geneva-switzerland",
         "it": "applied-physicist-fcc-ee-and-lep3-sy-rf-br-2026-195-grap-cern-geneva-geneva-switzerland",
         "de": "applied-physicist-fcc-ee-and-lep3-sy-rf-br-2026-195-grap-cern-geneva-geneva-switzerland",
-        "fr": "applied-physicist-fcc-ee-and-lep3-sy-rf-br-2026-195-grap-cern-geneva-geneva-switzerland"
+        "fr": "medecin-applique-fac-ee-et-lep3-sy-rf-br-2026-195-grap-cern-geneva-geneva-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -5939,14 +6058,19 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T23:32:43.700Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.700Z"
+      "firstSeenAt": "2026-12-16T23:32:43.700Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "applied-physicist-fcc-ee-and-lep3-sy-rf-br-2026-195-grap-cern-geneva-geneva-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-0be3b06d975d",
-      "slug": "technician-electromechanical-equipment-te-msc-ncm-2026-279-grae-cern-geneva-geneva",
+      "slug": "tecnico-apparecchiature-elettromeccaniche-te-msc-ncm-2026-279-grae-cern-geneva-geneva-switzerland",
       "slugByLocale": {
         "en": "technician-electromechanical-equipment-te-msc-ncm-2026-279-grae-cern-geneva-geneva",
-        "it": "technician-electromechanical-equipment-te-msc-ncm-2026-279-grae-cern-geneva-geneva",
+        "it": "tecnico-apparecchiature-elettromeccaniche-te-msc-ncm-2026-279-grae-cern-geneva-geneva-switzerland",
         "de": "technician-electromechanical-equipment-te-msc-ncm-2026-279-grae-cern-geneva-geneva",
         "fr": "technician-electromechanical-equipment-te-msc-ncm-2026-279-grae-cern-geneva-geneva"
       },
@@ -6011,7 +6135,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T23:32:43.697Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.697Z"
+      "firstSeenAt": "2026-12-16T23:32:43.697Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technician-electromechanical-equipment-te-msc-ncm-2026-279-grae-cern-geneva-geneva"
+        ]
+      }
     },
     {
       "id": "cern-af30dd8f889d",
@@ -6164,7 +6293,7 @@
         "en": "state-relations-junior-officer-sr-se-nms-2026-277-grae-cern-geneva-geneva-switzerland",
         "it": "state-relations-junior-officer-sr-se-nms-2026-277-grae-cern-geneva-geneva-switzerland",
         "de": "state-relations-junior-officer-sr-se-nms-2026-277-grae-cern-geneva-geneva-switzerland",
-        "fr": "state-relations-junior-officer-sr-se-nms-2026-277-grae-cern-geneva-geneva-switzerland"
+        "fr": "agent-auxiliaire-charge-des-relations-avec-l-etat-sr-se-nms-2026-277-grae-cern-geneva-geneva-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -6227,7 +6356,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T23:32:43.686Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.686Z"
+      "firstSeenAt": "2026-12-16T23:32:43.686Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "state-relations-junior-officer-sr-se-nms-2026-277-grae-cern-geneva-geneva-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-342459d0e5e3",

@@ -3792,12 +3792,12 @@
     },
     {
       "id": "tertianum-a45a376d6511",
-      "slug": "kochin-koch-tertianum-pfaffikon",
+      "slug": "cucina-tertianum-pfaffikon",
       "slugByLocale": {
         "de": "kochin-koch-tertianum-pfaffikon",
-        "it": "kochin-koch-tertianum-pfaffikon",
-        "en": "kochin-koch-tertianum-pfaffikon",
-        "fr": "kochin-koch-tertianum-pfaffikon"
+        "it": "cucina-tertianum-pfaffikon",
+        "en": "cook-tertianum-pfaffikon",
+        "fr": "cuire-tertianum-pfaffikon"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -3859,7 +3859,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:12:56.167Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:12:56.167Z"
+      "firstSeenAt": "2026-12-16T23:12:56.167Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-tertianum-pfaffikon"
+        ],
+        "en": [
+          "kochin-koch-tertianum-pfaffikon"
+        ],
+        "fr": [
+          "kochin-koch-tertianum-pfaffikon"
+        ]
+      }
     },
     {
       "id": "tertianum-6a01372d5740",
@@ -6999,8 +7010,8 @@
       "slugByLocale": {
         "de": "fachverantwortung-fur-abklarungen-interrai-hc-90-100-tertianum-glattbrugg",
         "it": "fachverantwortung-per-abklarungen-interrai-hc-90-100-tertianum-glattbrugg",
-        "en": "fachverantwortung-fur-abklarungen-interrai-hc-90-100-tertianum-glattbrugg",
-        "fr": "fachverantwortung-fur-abklarungen-interrai-hc-90-100-tertianum-glattbrugg"
+        "en": "professional-responsibility-for-investigations-interrai-hc-90-100-tertianum-glattbrugg",
+        "fr": "responsabilite-professionnelle-pour-les-enquetes-interrai-hc-90-100-tertianum-glattbrugg"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -7049,6 +7060,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachverantwortung-fur-abklarungen-interrai-hc-90-100-tertianum-glattbrugg"
+        ],
+        "en": [
+          "fachverantwortung-fur-abklarungen-interrai-hc-90-100-tertianum-glattbrugg"
+        ],
+        "fr": [
+          "fachverantwortung-fur-abklarungen-interrai-hc-90-100-tertianum-glattbrugg"
         ]
       },
       "previousSlugs": [
@@ -7075,12 +7092,12 @@
     },
     {
       "id": "tertianum-08ee123bf797",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-100-tertianum-bulach",
+      "slug": "dipl-infermieristica-professionale-infermieristica-professionale-100-tertianum-bulach",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-100-tertianum-bulach",
-        "it": "dipl-pflegefachfrau-pflegefachmann-100-tertianum-bulach",
-        "en": "dipl-pflegefachfrau-pflegefachmann-100-tertianum-bulach",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-100-tertianum-bulach"
+        "it": "dipl-infermieristica-professionale-infermieristica-professionale-100-tertianum-bulach",
+        "en": "dipl-nursing-professional-nursing-professional-100-tertianum-bulach",
+        "fr": "dipl-professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-100-tertianum-bulach"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -7142,7 +7159,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:12:40.281Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:12:40.281Z"
+      "firstSeenAt": "2026-12-16T23:12:40.281Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-100-tertianum-bulach"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-100-tertianum-bulach"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-100-tertianum-bulach"
+        ]
+      }
     },
     {
       "id": "tertianum-358ba628afe5",
@@ -8390,12 +8418,12 @@
     },
     {
       "id": "tertianum-2276d47e237d",
-      "slug": "ausbildung-zur-zum-dipl-pflegefachfrau-pflegefachmann-hf-mit-studienplatz-tertianum",
+      "slug": "formazione-come-infermiera-diplomata-infermiere-diplomato-sss-con-posto-di-studio-tertianum-solothurn",
       "slugByLocale": {
         "de": "ausbildung-zur-zum-dipl-pflegefachfrau-pflegefachmann-hf-mit-studienplatz-tertianum",
-        "it": "ausbildung-zur-zum-dipl-pflegefachfrau-pflegefachmann-hf-mit-studienplatz-tertianum",
-        "en": "ausbildung-zur-zum-dipl-pflegefachfrau-pflegefachmann-hf-mit-studienplatz-tertianum",
-        "fr": "ausbildung-zur-zum-dipl-pflegefachfrau-pflegefachmann-hf-mit-studienplatz-tertianum"
+        "it": "formazione-come-infermiera-diplomata-infermiere-diplomato-sss-con-posto-di-studio-tertianum-solothurn",
+        "en": "training-for-for-the-dipl-nursing-specialist-nursing-specialist-hf-with-study-place-tertianum-solothurn",
+        "fr": "formation-pour-pour-le-dipl-specialiste-des-soins-infirmiers-specialiste-des-soins-infirmiers-hf-avec-lieu-d-etude"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -8457,7 +8485,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:12:33.631Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-05-19T12:23:18.389Z"
+      "firstSeenAt": "2026-05-19T12:23:18.389Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ausbildung-zur-zum-dipl-pflegefachfrau-pflegefachmann-hf-mit-studienplatz-tertianum"
+        ],
+        "en": [
+          "ausbildung-zur-zum-dipl-pflegefachfrau-pflegefachmann-hf-mit-studienplatz-tertianum"
+        ],
+        "fr": [
+          "ausbildung-zur-zum-dipl-pflegefachfrau-pflegefachmann-hf-mit-studienplatz-tertianum"
+        ]
+      }
     },
     {
       "id": "tertianum-38a9f86e29b6",
@@ -8739,8 +8778,8 @@
       "slugByLocale": {
         "de": "lehrstelle-lehre-als-koch-kochin-tertianum-winterthur",
         "it": "apprendistato-come-koch-kochin-tertianum-winterthur",
-        "en": "lehrstelle-lehre-als-koch-kochin-tertianum-winterthur",
-        "fr": "lehrstelle-lehre-als-koch-kochin-tertianum-winterthur"
+        "en": "apprenticeship-teaching-as-a-cook-cook-tertianum-winterthur",
+        "fr": "apprentissage-enseignement-comme-cuisinier-cuisinier-tertianum-winterthur"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -8788,6 +8827,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-lehre-als-koch-kochin-tertianum-winterthur"
+        ],
+        "en": [
+          "lehrstelle-lehre-als-koch-kochin-tertianum-winterthur"
+        ],
+        "fr": [
           "lehrstelle-lehre-als-koch-kochin-tertianum-winterthur"
         ]
       },
@@ -19756,12 +19801,12 @@
     },
     {
       "id": "tertianum-35895ab735cd",
-      "slug": "fruhstuckskochin-koch-tertianum-zurich",
+      "slug": "cucina-per-la-colazione-tertianum-zurich",
       "slugByLocale": {
         "de": "fruhstuckskochin-koch-tertianum-zurich",
-        "it": "fruhstuckskochin-koch-tertianum-zurich",
-        "en": "fruhstuckskochin-koch-tertianum-zurich",
-        "fr": "fruhstuckskochin-koch-tertianum-zurich"
+        "it": "cucina-per-la-colazione-tertianum-zurich",
+        "en": "breakfast-cook-tertianum-zurich",
+        "fr": "petit-dejeuner-cuisinier-tertianum-zurich"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -19823,16 +19868,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:39.140Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:39.140Z"
+      "firstSeenAt": "2026-12-16T23:11:39.140Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fruhstuckskochin-koch-tertianum-zurich"
+        ],
+        "en": [
+          "fruhstuckskochin-koch-tertianum-zurich"
+        ],
+        "fr": [
+          "fruhstuckskochin-koch-tertianum-zurich"
+        ]
+      }
     },
     {
       "id": "tertianum-fcb683500639",
-      "slug": "kochin-koch-tertianum-zurich",
+      "slug": "cucina-tertianum-zurich-a4a06e",
       "slugByLocale": {
         "de": "kochin-koch-tertianum-zurich",
-        "it": "kochin-koch-tertianum-zurich",
-        "en": "kochin-koch-tertianum-zurich",
-        "fr": "kochin-koch-tertianum-zurich"
+        "it": "cucina-tertianum-zurich-a4a06e",
+        "en": "cook-tertianum-zurich-a4a06e",
+        "fr": "cuire-tertianum-zurich-a4a06e"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -19894,7 +19950,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T23:11:38.609Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-19T21:43:37.639Z"
+      "firstSeenAt": "2026-11-19T21:43:37.639Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-tertianum-zurich"
+        ],
+        "en": [
+          "kochin-koch-tertianum-zurich"
+        ],
+        "fr": [
+          "kochin-koch-tertianum-zurich"
+        ]
+      }
     },
     {
       "id": "tertianum-7566bbd2d6a0",
@@ -19990,8 +20057,8 @@
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-oder-assistent-in-fur-gesundheit-und-soziales-60-100-tertianum-zurich",
         "it": "pflegehelfer-in-srk-o-assistent-in-per-gesundheit-e-soziales-60-100-tertianum-zurich",
-        "en": "pflegehelfer-in-srk-oder-assistent-in-fur-gesundheit-und-soziales-60-100-tertianum-zurich",
-        "fr": "pflegehelfer-in-srk-oder-assistent-in-fur-gesundheit-und-soziales-60-100-tertianum-zurich"
+        "en": "src-care-assistant-or-health-and-social-care-assistant-60-100-tertianum-zurich",
+        "fr": "aide-soignant-e-crs-ou-assistant-e-en-soins-de-sante-et-sociaux-60-100-tertianum-zurich"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -20038,6 +20105,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegehelfer-in-srk-oder-assistent-in-fur-gesundheit-und-soziales-60-100-tertianum-zurich"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-oder-assistent-in-fur-gesundheit-und-soziales-60-100-tertianum-zurich"
+        ],
+        "fr": [
           "pflegehelfer-in-srk-oder-assistent-in-fur-gesundheit-und-soziales-60-100-tertianum-zurich"
         ]
       },
@@ -20745,12 +20818,12 @@
     },
     {
       "id": "tertianum-f5277dc02ada",
-      "slug": "infirmier-ere-100-tertianum-monthey",
+      "slug": "infermiera-100-tertianum-monthey",
       "slugByLocale": {
         "fr": "infirmier-ere-100-tertianum-monthey",
-        "it": "infirmier-ere-100-tertianum-monthey",
-        "en": "infirmier-ere-100-tertianum-monthey",
-        "de": "infirmier-ere-100-tertianum-monthey"
+        "it": "infermiera-100-tertianum-monthey",
+        "en": "nurse-100-tertianum-monthey",
+        "de": "krankenschwester-100-tertianum-monthey"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -20812,16 +20885,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:34.596Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:34.596Z"
+      "firstSeenAt": "2026-12-16T23:11:34.596Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-100-tertianum-monthey"
+        ],
+        "en": [
+          "infirmier-ere-100-tertianum-monthey"
+        ],
+        "de": [
+          "infirmier-ere-100-tertianum-monthey"
+        ]
+      }
     },
     {
       "id": "tertianum-80388a47b8d2",
-      "slug": "infirmier-ere-90-tertianum-monthey",
+      "slug": "infermiera-90-tertianum-monthey",
       "slugByLocale": {
         "fr": "infirmier-ere-90-tertianum-monthey",
-        "it": "infirmier-ere-90-tertianum-monthey",
-        "en": "infirmier-ere-90-tertianum-monthey",
-        "de": "infirmier-ere-90-tertianum-monthey"
+        "it": "infermiera-90-tertianum-monthey",
+        "en": "nurse-90-tertianum-monthey",
+        "de": "krankenschwester-90-tertianum-monthey"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -20883,7 +20967,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:34.235Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:34.235Z"
+      "firstSeenAt": "2026-12-16T23:11:34.235Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-90-tertianum-monthey"
+        ],
+        "en": [
+          "infirmier-ere-90-tertianum-monthey"
+        ],
+        "de": [
+          "infirmier-ere-90-tertianum-monthey"
+        ]
+      }
     },
     {
       "id": "tertianum-7ecd959d3efe",
@@ -22471,12 +22566,12 @@
     },
     {
       "id": "tertianum-06b2439faa54",
-      "slug": "fachfrau-mann-gesundheit-80-100-im-demenzhaus-tertianum-thun",
+      "slug": "operatore-operatrice-socio-sanitario-a-80-100-nella-casa-per-persone-affette-da-demenza-tertianum-thun",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-80-100-im-demenzhaus-tertianum-thun",
-        "it": "fachfrau-mann-gesundheit-80-100-im-demenzhaus-tertianum-thun",
-        "en": "fachfrau-mann-gesundheit-80-100-im-demenzhaus-tertianum-thun",
-        "fr": "fachfrau-mann-gesundheit-80-100-im-demenzhaus-tertianum-thun"
+        "it": "operatore-operatrice-socio-sanitario-a-80-100-nella-casa-per-persone-affette-da-demenza-tertianum-thun",
+        "en": "healthcare-specialist-80-100-in-a-dementia-care-home-tertianum-thun",
+        "fr": "specialiste-de-la-sante-80-100-dans-la-maison-pour-personnes-atteintes-de-demence-tertianum-thun"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -22538,7 +22633,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:25.192Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:25.192Z"
+      "firstSeenAt": "2026-12-16T23:11:25.192Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-mann-gesundheit-80-100-im-demenzhaus-tertianum-thun"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-80-100-im-demenzhaus-tertianum-thun"
+        ],
+        "fr": [
+          "fachfrau-mann-gesundheit-80-100-im-demenzhaus-tertianum-thun"
+        ]
+      }
     },
     {
       "id": "tertianum-d8d523b8d61e",
@@ -22711,10 +22817,10 @@
     },
     {
       "id": "tertianum-b94031426279",
-      "slug": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon",
+      "slug": "community-health-and-care-assistant-100-cfc-tertianum-saxon",
       "slugByLocale": {
         "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon",
-        "it": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon",
+        "it": "community-health-and-care-assistant-100-cfc-tertianum-saxon",
         "en": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon",
         "de": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon"
       },
@@ -22778,7 +22884,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:24.027Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:24.027Z"
+      "firstSeenAt": "2026-12-16T23:11:24.027Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon"
+        ]
+      }
     },
     {
       "id": "tertianum-884e5e508c46",
@@ -22861,11 +22972,11 @@
     },
     {
       "id": "tertianum-bff820e10162",
-      "slug": "kochin-koch-efz-100-tertianum-gommiswald",
+      "slug": "cuoca-cuoco-afc-100-tertianum-gommiswald",
       "slugByLocale": {
         "de": "kochin-koch-efz-100-tertianum-gommiswald",
-        "it": "kochin-koch-efz-100-tertianum-gommiswald",
-        "en": "kochin-koch-efz-100-tertianum-gommiswald",
+        "it": "cuoca-cuoco-afc-100-tertianum-gommiswald",
+        "en": "chef-chef-efz-100-tertianum-gommiswald",
         "fr": "kochin-koch-efz-100-tertianum-gommiswald"
       },
       "company": "Tertianum",
@@ -22928,7 +23039,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:23.182Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:23.182Z"
+      "firstSeenAt": "2026-12-16T23:11:23.182Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-efz-100-tertianum-gommiswald"
+        ],
+        "en": [
+          "kochin-koch-efz-100-tertianum-gommiswald"
+        ]
+      }
     },
     {
       "id": "tertianum-8d741107c9a5",

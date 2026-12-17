@@ -20640,7 +20640,7 @@
         "it": "imparare-l-installatore-sanitario-cfc-tutti-bkw-bulle",
         "en": "learning-installer-sanitary-cfc-all-bkw-bulle",
         "de": "lernen-installateur-sanitar-cfc-alle-bkw-bulle",
-        "fr": "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-ch"
+        "fr": "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-bulle"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -20770,7 +20770,7 @@
           "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-bulle"
         ],
         "fr": [
-          "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-bulle"
+          "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-ch"
         ]
       },
       "firstSeenAt": "2026-09-19T22:51:27.729Z",
@@ -26288,12 +26288,12 @@
     },
     {
       "id": "bkw-03b0de1c7044",
-      "slug": "depanneur-installateur-electricien-cfc-tous-genres-bkw-ch",
+      "slug": "cwc-installatore-elettrico-tutti-i-tipi-bkw-lausanne",
       "slugByLocale": {
         "fr": "depanneur-installateur-electricien-cfc-tous-genres-bkw-ch",
-        "it": "depanneur-installateur-electricien-cfc-tous-genres-bkw-ch",
-        "en": "depanneur-installateur-electricien-cfc-tous-genres-bkw-ch",
-        "de": "depanneur-installateur-electricien-cfc-tous-genres-bkw-ch"
+        "it": "cwc-installatore-elettrico-tutti-i-tipi-bkw-lausanne",
+        "en": "cwc-electrical-installer-all-kinds-bkw-lausanne",
+        "de": "elektroinstallateur-cwc-alle-arten-bkw-lausanne"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -26355,16 +26355,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:40:13.810Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:40:13.810Z"
+      "firstSeenAt": "2026-12-16T22:40:13.810Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "depanneur-installateur-electricien-cfc-tous-genres-bkw-ch"
+        ],
+        "en": [
+          "depanneur-installateur-electricien-cfc-tous-genres-bkw-ch"
+        ],
+        "de": [
+          "depanneur-installateur-electricien-cfc-tous-genres-bkw-ch"
+        ]
+      }
     },
     {
       "id": "bkw-27bc1b9017aa",
-      "slug": "teamleiter-einkauf-alle-bkw-ch",
+      "slug": "team-leader-acquisizione-tutti-bkw-bussigny",
       "slugByLocale": {
         "de": "teamleiter-einkauf-alle-bkw-ch",
-        "it": "teamleiter-einkauf-alle-bkw-ch",
-        "en": "teamleiter-einkauf-alle-bkw-ch",
-        "fr": "teamleiter-einkauf-alle-bkw-ch"
+        "it": "team-leader-acquisizione-tutti-bkw-bussigny",
+        "en": "team-leader-purchasing-all-bkw-bussigny",
+        "fr": "chef-d-equipe-achats-tous-bkw-bussigny"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -26426,16 +26437,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T22:40:13.809Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:40:13.809Z"
+      "firstSeenAt": "2026-12-16T22:40:13.809Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-einkauf-alle-bkw-ch"
+        ],
+        "en": [
+          "teamleiter-einkauf-alle-bkw-ch"
+        ],
+        "fr": [
+          "teamleiter-einkauf-alle-bkw-ch"
+        ]
+      }
     },
     {
       "id": "bkw-b83911426fbe",
-      "slug": "it-security-specialist-bkw-ch",
+      "slug": "it-security-specialista-bkw-bern",
       "slugByLocale": {
         "de": "it-security-specialist-bkw-ch",
-        "it": "it-security-specialist-bkw-ch",
-        "en": "it-security-specialist-bkw-ch",
-        "fr": "it-security-specialist-bkw-ch"
+        "it": "it-security-specialista-bkw-bern",
+        "en": "fund-accountant-1-bkw-bern",
+        "fr": "it-security-specialiste-bkw-bern"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -26497,7 +26519,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T22:40:13.779Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:40:13.779Z"
+      "firstSeenAt": "2026-12-16T22:40:13.779Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-security-specialist-bkw-ch"
+        ],
+        "en": [
+          "it-security-specialist-bkw-ch"
+        ],
+        "fr": [
+          "it-security-specialist-bkw-ch"
+        ]
+      }
     },
     {
       "id": "bkw-27272892d6de",
@@ -26506,7 +26539,7 @@
         "de": "contract-claim-manager-alle-bkw-ch",
         "it": "contract-claim-manager-alle-bkw-ch",
         "en": "contract-claim-manager-alle-bkw-ch",
-        "fr": "contract-claim-manager-alle-bkw-ch"
+        "fr": "gestionnaire-de-contrats-et-reclamations-tous-bkw-wangen-an-der-aare"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -26568,16 +26601,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:40:13.777Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:40:13.777Z"
+      "firstSeenAt": "2026-12-16T22:40:13.777Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "contract-claim-manager-alle-bkw-ch"
+        ]
+      }
     },
     {
       "id": "bkw-f08c9c05ada7",
-      "slug": "sachbearbeiter-in-inkasso-alle-bkw-ch",
+      "slug": "assistente-sociale-nel-recupero-crediti-tutti-bkw-ostermundigen",
       "slugByLocale": {
         "de": "sachbearbeiter-in-inkasso-alle-bkw-ch",
-        "it": "sachbearbeiter-in-inkasso-alle-bkw-ch",
-        "en": "sachbearbeiter-in-inkasso-alle-bkw-ch",
-        "fr": "sachbearbeiter-in-inkasso-alle-bkw-ch"
+        "it": "assistente-sociale-nel-recupero-crediti-tutti-bkw-ostermundigen",
+        "en": "case-worker-in-debt-collection-all-bkw-ostermundigen",
+        "fr": "agent-de-recouvrement-de-creances-tous-bkw-ostermundigen"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -26639,7 +26677,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:40:13.765Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:40:13.765Z"
+      "firstSeenAt": "2026-12-16T22:40:13.765Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-inkasso-alle-bkw-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-inkasso-alle-bkw-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-inkasso-alle-bkw-ch"
+        ]
+      }
     },
     {
       "id": "bkw-5c90ca96251d",
@@ -26719,7 +26768,7 @@
         "de": "experience-designer-alle-bkw-ch",
         "it": "experience-designer-alle-bkw-ch",
         "en": "experience-designer-alle-bkw-ch",
-        "fr": "experience-designer-alle-bkw-ch"
+        "fr": "createur-d-experience-tous-bkw-ostermundigen"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -26781,7 +26830,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:40:13.757Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:40:13.757Z"
+      "firstSeenAt": "2026-12-16T22:40:13.757Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "experience-designer-alle-bkw-ch"
+        ]
+      }
     },
     {
       "id": "bkw-4ce9aefeb029",

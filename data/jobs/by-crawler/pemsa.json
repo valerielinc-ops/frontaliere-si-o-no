@@ -42,9 +42,9 @@
       },
       "slugByLocale": {
         "it": "elettricista-specializzato-in-installazione-e-tracciamento-pemsa-bulle",
-        "en": "elettricista-specializzato-in-installazione-e-tracciamento-pemsa-bulle",
-        "de": "elettricista-specializzato-in-installazione-e-tracciamento-pemsa-bulle",
-        "fr": "elettricista-specializzato-in-installazione-e-tracciamento-pemsa-bulle"
+        "en": "electrician-specializing-in-installation-and-tracking-pemsa-bulle",
+        "de": "elektriker-spezialisiert-auf-installation-und-tracking-pemsa-bulle",
+        "fr": "electricien-specialise-dans-l-installation-et-le-suivi-pemsa-bulle"
       },
       "id": "pemsa-094ecf0f078f",
       "salaryMin": 76500,
@@ -67,7 +67,18 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "elettricista-specializzato-in-installazione-e-tracciamento-pemsa-bulle"
+        ],
+        "de": [
+          "elettricista-specializzato-in-installazione-e-tracciamento-pemsa-bulle"
+        ],
+        "fr": [
+          "elettricista-specializzato-in-installazione-e-tracciamento-pemsa-bulle"
+        ]
+      }
     },
     {
       "title": "Tecnico dell’assistenza post-vendita nel settore della protezione antincendio (M/F/D)",
@@ -579,9 +590,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-cfp-pemsa-caslano",
-        "en": "idraulico-cfp-pemsa-caslano",
-        "de": "idraulico-cfp-pemsa-caslano",
-        "fr": "idraulico-cfp-pemsa-caslano"
+        "en": "cfp-idraulation-pemsa-caslano",
+        "de": "gfp-idraulation-pemsa-caslano",
+        "fr": "idraulement-de-la-pcp-pemsa-caslano"
       },
       "id": "pemsa-3d704a47a43a",
       "salaryMin": 58000,
@@ -604,7 +615,18 @@
       "streetAddress": "Caslano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-cfp-pemsa-caslano"
+        ],
+        "de": [
+          "idraulico-cfp-pemsa-caslano"
+        ],
+        "fr": [
+          "idraulico-cfp-pemsa-caslano"
+        ]
+      }
     },
     {
       "title": "IDRAULICO (Per inizio 2027)",
@@ -711,9 +733,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-afc-sanitari-e-o-riscaldamento-pemsa-melide",
-        "en": "idraulico-afc-sanitari-e-o-riscaldamento-pemsa-melide",
-        "de": "idraulico-afc-sanitari-e-o-riscaldamento-pemsa-melide",
-        "fr": "idraulico-afc-sanitari-e-o-riscaldamento-pemsa-melide"
+        "en": "health-afc-and-o-risk-pemsa-melide",
+        "de": "gesundheit-afc-und-o-risiko-pemsa-melide",
+        "fr": "afc-et-ou-risques-de-sante-pemsa-melide"
       },
       "id": "pemsa-21b15fe13474",
       "salaryMin": 58000,
@@ -736,7 +758,18 @@
       "streetAddress": "Melide",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-afc-sanitari-e-o-riscaldamento-pemsa-melide"
+        ],
+        "de": [
+          "idraulico-afc-sanitari-e-o-riscaldamento-pemsa-melide"
+        ],
+        "fr": [
+          "idraulico-afc-sanitari-e-o-riscaldamento-pemsa-melide"
+        ]
+      }
     },
     {
       "title": "IDRAULICO CON ATTESATO FEDERALE DI CAPACITÀ (AFC)",
@@ -777,9 +810,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-con-attesato-federale-di-capacita-afc-pemsa-taverne",
-        "en": "idraulico-con-attesato-federale-di-capacita-afc-pemsa-taverne",
-        "de": "idraulico-con-attesato-federale-di-capacita-afc-pemsa-taverne",
-        "fr": "idraulico-con-attesato-federale-di-capacita-afc-pemsa-taverne"
+        "en": "idraulic-with-federal-capacity-activities-afc-pemsa-taverne",
+        "de": "idraulik-mit-federaler-kapazitat-afc-pemsa-taverne",
+        "fr": "iraulique-avec-les-activites-de-capacite-federale-afc-pemsa-taverne"
       },
       "id": "pemsa-d5b96f116eae",
       "salaryMin": 58000,
@@ -802,7 +835,18 @@
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-con-attesato-federale-di-capacita-afc-pemsa-taverne"
+        ],
+        "de": [
+          "idraulico-con-attesato-federale-di-capacita-afc-pemsa-taverne"
+        ],
+        "fr": [
+          "idraulico-con-attesato-federale-di-capacita-afc-pemsa-taverne"
+        ]
+      }
     },
     {
       "title": "Idraulico impianti Sanitari (Per inizio 2027)",
@@ -843,9 +887,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-impianti-sanitari-per-inizio-2027-pemsa-lugano",
-        "en": "idraulico-impianti-sanitari-per-inizio-2027-pemsa-lugano",
-        "de": "idraulico-impianti-sanitari-per-inizio-2027-pemsa-lugano",
-        "fr": "idraulico-impianti-sanitari-per-inizio-2027-pemsa-lugano"
+        "en": "hydraulic-health-plants-for-beginning-2027-pemsa-lugano",
+        "de": "hydraulische-heilpflanzen-fur-anfang-2027-pemsa-lugano",
+        "fr": "installations-de-sante-hydraulique-pour-debut-2027-pemsa-lugano"
       },
       "id": "pemsa-99bdae83e986",
       "salaryMin": 58000,
@@ -868,7 +912,18 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-impianti-sanitari-per-inizio-2027-pemsa-lugano"
+        ],
+        "de": [
+          "idraulico-impianti-sanitari-per-inizio-2027-pemsa-lugano"
+        ],
+        "fr": [
+          "idraulico-impianti-sanitari-per-inizio-2027-pemsa-lugano"
+        ]
+      }
     },
     {
       "title": "Idraulico Impianti Riscaldamento (Per inizio 2027)",
@@ -909,9 +964,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano",
-        "en": "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano",
-        "de": "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano",
-        "fr": "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano"
+        "en": "hydraulic-heating-systems-for-start-2027-pemsa-lugano",
+        "de": "hydraulische-heizsysteme-zu-beginn-2027-pemsa-lugano",
+        "fr": "systemes-de-chauffage-hydraulique-pour-le-demarrage-2027-pemsa-lugano"
       },
       "id": "pemsa-a333a5e3a621",
       "salaryMin": 58000,
@@ -934,7 +989,18 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano"
+        ],
+        "de": [
+          "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano"
+        ],
+        "fr": [
+          "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano"
+        ]
+      }
     },
     {
       "title": "Tecnico di sicurezza elettronica – Controllo degli accessi e videosorveglianza (M/F/D)",
@@ -1173,9 +1239,9 @@
       },
       "slugByLocale": {
         "it": "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne",
-        "en": "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne",
-        "de": "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne",
-        "fr": "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne"
+        "en": "tubing-installer-welder-in-the-vd-heating-industry-pemsa-lausanne",
+        "de": "rohrinstallateur-schwei-er-in-der-vd-heizungsindustrie-pemsa-lausanne",
+        "fr": "installateur-tubing-soudeur-dans-l-industrie-du-chauffage-vd-pemsa-lausanne"
       },
       "id": "pemsa-9cdb70b95feb",
       "salaryMin": 71000,
@@ -1198,7 +1264,18 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-08T21:31:22.771Z"
+      "firstSeenAt": "2026-12-08T21:31:22.771Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne"
+        ],
+        "de": [
+          "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne"
+        ],
+        "fr": [
+          "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne"
+        ]
+      }
     },
     {
       "title": "Installatore di impianti di ventilazione VD",
@@ -1305,9 +1382,9 @@
       },
       "slugByLocale": {
         "it": "addetto-tecnico-commerciale-b2b-m-f-fr-de-en-pemsa-biel-bienne",
-        "en": "addetto-tecnico-commerciale-b2b-m-f-fr-de-en-pemsa-biel-bienne",
-        "de": "addetto-tecnico-commerciale-b2b-m-f-fr-de-en-pemsa-biel-bienne",
-        "fr": "addetto-tecnico-commerciale-b2b-m-f-fr-de-en-pemsa-biel-bienne"
+        "en": "associate-technician-commerciale-b2b-m-f-fr-de-en-pemsa-biel-bienne",
+        "de": "mitarbeiter-techniker-commerciale-b2b-m-f-fr-de-en-pemsa-biel-bienne",
+        "fr": "prepose-technicien-commerciale-b2b-m-f-fr-de-en-pemsa-biel-bienne"
       },
       "id": "pemsa-5e117218dc99",
       "salaryMin": 76500,
@@ -1341,7 +1418,18 @@
       "streetAddress": "Rue des Marchandises 2",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "addetto-tecnico-commerciale-b2b-m-f-fr-de-en-pemsa-biel-bienne"
+        ],
+        "de": [
+          "addetto-tecnico-commerciale-b2b-m-f-fr-de-en-pemsa-biel-bienne"
+        ],
+        "fr": [
+          "addetto-tecnico-commerciale-b2b-m-f-fr-de-en-pemsa-biel-bienne"
+        ]
+      }
     },
     {
       "title": "Tecnico superiore in elettronica (M/F/D)",
@@ -1448,9 +1536,9 @@
       },
       "slugByLocale": {
         "it": "meccanico-di-macchine-edili-piattaforme-aeree-m-f-d-pemsa-lausanne-25",
-        "en": "meccanico-di-macchine-edili-piattaforme-aeree-m-f-d-pemsa-lausanne-25",
-        "de": "meccanico-di-macchine-edili-piattaforme-aeree-m-f-d-pemsa-lausanne-25",
-        "fr": "meccanico-di-macchine-edili-piattaforme-aeree-m-f-d-pemsa-lausanne-25"
+        "en": "construction-machinery-m-f-d-air-platforms-pemsa-lausanne-25",
+        "de": "baumaschinen-m-w-d-luftplattformen-pemsa-lausanne-25",
+        "fr": "machines-de-construction-plateformes-aeriennes-h-f-d-pemsa-lausanne-25"
       },
       "id": "pemsa-1c127bd6828c",
       "salaryMin": 74500,
@@ -1473,7 +1561,18 @@
       "streetAddress": "Lausanne 25",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "meccanico-di-macchine-edili-piattaforme-aeree-m-f-d-pemsa-lausanne-25"
+        ],
+        "de": [
+          "meccanico-di-macchine-edili-piattaforme-aeree-m-f-d-pemsa-lausanne-25"
+        ],
+        "fr": [
+          "meccanico-di-macchine-edili-piattaforme-aeree-m-f-d-pemsa-lausanne-25"
+        ]
+      }
     },
     {
       "title": "Responsabile officina Macchine da cantiere e piattaforme aeree (M/F/D)",
@@ -1921,9 +2020,9 @@
       },
       "slugByLocale": {
         "it": "addetta-alle-pulizie-50-pemsa-riddes",
-        "en": "addetta-alle-pulizie-50-pemsa-riddes",
-        "de": "addetta-alle-pulizie-50-pemsa-riddes",
-        "fr": "addetta-alle-pulizie-50-pemsa-riddes"
+        "en": "cleaning-kit-50-pemsa-riddes",
+        "de": "reinigungssatz-50-pemsa-riddes",
+        "fr": "kit-de-nettoyage-50-pemsa-riddes"
       },
       "id": "pemsa-8be5d3480e7c",
       "salaryMin": 37300,
@@ -1946,7 +2045,18 @@
       "streetAddress": "Riddes",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "addetta-alle-pulizie-50-pemsa-riddes"
+        ],
+        "de": [
+          "addetta-alle-pulizie-50-pemsa-riddes"
+        ],
+        "fr": [
+          "addetta-alle-pulizie-50-pemsa-riddes"
+        ]
+      }
     },
     {
       "title": "Installatore elettricista AFC (u/d/t)",
@@ -1987,9 +2097,9 @@
       },
       "slugByLocale": {
         "it": "installatore-elettricista-afc-u-d-t-pemsa-st-maurice",
-        "en": "installatore-elettricista-afc-u-d-t-pemsa-st-maurice",
-        "de": "installatore-elettricista-afc-u-d-t-pemsa-st-maurice",
-        "fr": "installatore-elettricista-afc-u-d-t-pemsa-st-maurice"
+        "en": "electrical-installation-afc-u-d-t-pemsa-st-maurice",
+        "de": "elektrische-anlage-afc-u-d-t-pemsa-st-maurice",
+        "fr": "installation-electrique-afc-u-d-t-pemsa-st-maurice"
       },
       "id": "pemsa-1bb5ae66b831",
       "salaryMin": 74500,
@@ -2012,7 +2122,18 @@
       "streetAddress": "St-Maurice",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-elettricista-afc-u-d-t-pemsa-st-maurice"
+        ],
+        "de": [
+          "installatore-elettricista-afc-u-d-t-pemsa-st-maurice"
+        ],
+        "fr": [
+          "installatore-elettricista-afc-u-d-t-pemsa-st-maurice"
+        ]
+      }
     },
     {
       "title": "Installatore elettricista AFC (u/d/t)",
@@ -2053,9 +2174,9 @@
       },
       "slugByLocale": {
         "it": "installatore-elettricista-afc-u-d-t-pemsa-martigny",
-        "en": "installatore-elettricista-afc-u-d-t-pemsa-martigny",
-        "de": "installatore-elettricista-afc-u-d-t-pemsa-martigny",
-        "fr": "installatore-elettricista-afc-u-d-t-pemsa-martigny"
+        "en": "electrical-installation-afc-u-d-t-pemsa-martigny",
+        "de": "elektrische-anlage-afc-u-d-t-pemsa-martigny",
+        "fr": "installation-electrique-afc-u-d-t-pemsa-martigny"
       },
       "id": "pemsa-efe34083a760",
       "salaryMin": 74500,
@@ -2089,7 +2210,18 @@
       "streetAddress": "Rue du Grand Verger 9",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-elettricista-afc-u-d-t-pemsa-martigny"
+        ],
+        "de": [
+          "installatore-elettricista-afc-u-d-t-pemsa-martigny"
+        ],
+        "fr": [
+          "installatore-elettricista-afc-u-d-t-pemsa-martigny"
+        ]
+      }
     },
     {
       "title": "Installatore elettricista AFC (u/d/t)",
@@ -2262,9 +2394,9 @@
       },
       "slugByLocale": {
         "it": "carpentiere-qualificato-m-f-pemsa-vernier",
-        "en": "carpentiere-qualificato-m-f-pemsa-vernier",
-        "de": "carpentiere-qualificato-m-f-pemsa-vernier",
-        "fr": "carpentiere-qualificato-m-f-pemsa-vernier"
+        "en": "m-f-qualified-carpenter-pemsa-vernier",
+        "de": "m-w-qualifizierter-schreiner-pemsa-vernier",
+        "fr": "charpentier-qualifie-h-f-pemsa-vernier"
       },
       "id": "pemsa-f025f8a25a4b",
       "salaryMin": 74500,
@@ -2287,7 +2419,18 @@
       "streetAddress": "Vernier",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "carpentiere-qualificato-m-f-pemsa-vernier"
+        ],
+        "de": [
+          "carpentiere-qualificato-m-f-pemsa-vernier"
+        ],
+        "fr": [
+          "carpentiere-qualificato-m-f-pemsa-vernier"
+        ]
+      }
     },
     {
       "title": "Installatore Idraulico",
@@ -2394,9 +2537,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-esperto-pemsa-taverne",
-        "en": "idraulico-esperto-pemsa-taverne",
-        "de": "idraulico-esperto-pemsa-taverne",
-        "fr": "idraulico-esperto-pemsa-taverne"
+        "en": "hydraulic-expert-pemsa-taverne",
+        "de": "hydraulischer-experte-pemsa-taverne",
+        "fr": "expert-hydraulique-pemsa-taverne"
       },
       "id": "pemsa-ce135956a655",
       "salaryMin": 58000,
@@ -2419,7 +2562,18 @@
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-esperto-pemsa-taverne"
+        ],
+        "de": [
+          "idraulico-esperto-pemsa-taverne"
+        ],
+        "fr": [
+          "idraulico-esperto-pemsa-taverne"
+        ]
+      }
     },
     {
       "title": "Idraulico",
@@ -2537,9 +2691,9 @@
       },
       "slugByLocale": {
         "it": "operatore-operatrice-di-torni-e-fresatrici-convenzionali-m-f-d-pemsa-geneve",
-        "en": "operatore-operatrice-di-torni-e-fresatrici-convenzionali-m-f-d-pemsa-geneve",
-        "de": "operatore-operatrice-di-torni-e-fresatrici-convenzionali-m-f-d-pemsa-geneve",
-        "fr": "operatore-operatrice-di-torni-e-fresatrici-convenzionali-m-f-d-pemsa-geneve"
+        "en": "m-f-d-conventional-turning-and-milling-machine-pemsa-geneve",
+        "de": "m-w-d-konventionelle-dreh-und-frasmaschine-pemsa-geneve",
+        "fr": "h-f-d-machine-conventionnelle-de-tournage-et-de-fraisage-pemsa-geneve"
       },
       "id": "pemsa-4c452851f438",
       "salaryMin": 74500,
@@ -2562,7 +2716,18 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "operatore-operatrice-di-torni-e-fresatrici-convenzionali-m-f-d-pemsa-geneve"
+        ],
+        "de": [
+          "operatore-operatrice-di-torni-e-fresatrici-convenzionali-m-f-d-pemsa-geneve"
+        ],
+        "fr": [
+          "operatore-operatrice-di-torni-e-fresatrici-convenzionali-m-f-d-pemsa-geneve"
+        ]
+      }
     },
     {
       "title": "IDRAULICO CON ESPERIENZA",
@@ -3010,9 +3175,9 @@
       },
       "slugByLocale": {
         "it": "installatore-trice-di-finestre-m-f-pemsa-delemont",
-        "en": "installatore-trice-di-finestre-m-f-pemsa-delemont",
-        "de": "installatore-trice-di-finestre-m-f-pemsa-delemont",
-        "fr": "installatore-trice-di-finestre-m-f-pemsa-delemont"
+        "en": "m-f-window-installer-machine-pemsa-delemont",
+        "de": "m-w-fensterinstallateur-maschine-pemsa-delemont",
+        "fr": "installation-machine-de-fenetre-h-f-pemsa-delemont"
       },
       "id": "pemsa-478b47b51583",
       "salaryMin": 74000,
@@ -3035,7 +3200,18 @@
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-trice-di-finestre-m-f-pemsa-delemont"
+        ],
+        "de": [
+          "installatore-trice-di-finestre-m-f-pemsa-delemont"
+        ],
+        "fr": [
+          "installatore-trice-di-finestre-m-f-pemsa-delemont"
+        ]
+      }
     },
     {
       "title": "IDRAULICO",
@@ -3142,9 +3318,9 @@
       },
       "slugByLocale": {
         "it": "installatore-di-impianti-di-riscaldamento-afc-pemsa-lausanne",
-        "en": "installatore-di-impianti-di-riscaldamento-afc-pemsa-lausanne",
-        "de": "installatore-di-impianti-di-riscaldamento-afc-pemsa-lausanne",
-        "fr": "installatore-di-impianti-di-riscaldamento-afc-pemsa-lausanne"
+        "en": "afc-implementation-installation-pemsa-lausanne",
+        "de": "afc-durchfuhrungsanlagen-pemsa-lausanne",
+        "fr": "installation-de-mise-en-uvre-de-l-afc-pemsa-lausanne"
       },
       "id": "pemsa-dd88f3228a51",
       "salaryMin": 71000,
@@ -3167,7 +3343,18 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-di-impianti-di-riscaldamento-afc-pemsa-lausanne"
+        ],
+        "de": [
+          "installatore-di-impianti-di-riscaldamento-afc-pemsa-lausanne"
+        ],
+        "fr": [
+          "installatore-di-impianti-di-riscaldamento-afc-pemsa-lausanne"
+        ]
+      }
     },
     {
       "title": "Assistente amministrativo e tecnico – Ottima conoscenza del tedesco – 50% (M/F/D)",
@@ -3406,9 +3593,9 @@
       },
       "slugByLocale": {
         "it": "installatore-elettrico-posa-di-canaline-per-cavi-pemsa-geneve",
-        "en": "installatore-elettrico-posa-di-canaline-per-cavi-pemsa-geneve",
-        "de": "installatore-elettrico-posa-di-canaline-per-cavi-pemsa-geneve",
-        "fr": "installatore-elettrico-posa-di-canaline-per-cavi-pemsa-geneve"
+        "en": "electrical-installer-cable-channels-pose-pemsa-geneve",
+        "de": "elektrischer-installateur-kabelkanale-pose-pemsa-geneve",
+        "fr": "installateur-electrique-cable-channels-pose-pemsa-geneve"
       },
       "id": "pemsa-7576e7349351",
       "salaryMin": 74500,
@@ -3431,7 +3618,18 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-10T21:35:42.016Z"
+      "firstSeenAt": "2026-11-10T21:35:42.016Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-elettrico-posa-di-canaline-per-cavi-pemsa-geneve"
+        ],
+        "de": [
+          "installatore-elettrico-posa-di-canaline-per-cavi-pemsa-geneve"
+        ],
+        "fr": [
+          "installatore-elettrico-posa-di-canaline-per-cavi-pemsa-geneve"
+        ]
+      }
     },
     {
       "title": "Capocantiere nel settore elettrico – Edilizia e ristrutturazioni",
@@ -3472,9 +3670,9 @@
       },
       "slugByLocale": {
         "it": "capocantiere-nel-settore-elettrico-edilizia-e-ristrutturazioni-pemsa-geneve",
-        "en": "capocantiere-nel-settore-elettrico-edilizia-e-ristrutturazioni-pemsa-geneve",
-        "de": "capocantiere-nel-settore-elettrico-edilizia-e-ristrutturazioni-pemsa-geneve",
-        "fr": "capocantiere-nel-settore-elettrico-edilizia-e-ristrutturazioni-pemsa-geneve"
+        "en": "head-of-the-electrical-sector-construction-and-renovation-pemsa-geneve",
+        "de": "leiter-der-elektrobranche-bau-und-renovierung-pemsa-geneve",
+        "fr": "responsable-du-secteur-electrique-construction-et-renovation-pemsa-geneve"
       },
       "id": "pemsa-59962ea42575",
       "salaryMin": 74500,
@@ -3497,7 +3695,18 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-10T21:35:42.016Z"
+      "firstSeenAt": "2026-11-10T21:35:42.016Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "capocantiere-nel-settore-elettrico-edilizia-e-ristrutturazioni-pemsa-geneve"
+        ],
+        "de": [
+          "capocantiere-nel-settore-elettrico-edilizia-e-ristrutturazioni-pemsa-geneve"
+        ],
+        "fr": [
+          "capocantiere-nel-settore-elettrico-edilizia-e-ristrutturazioni-pemsa-geneve"
+        ]
+      }
     },
     {
       "title": "Avvolgitore per impianti elettrici",
@@ -3604,9 +3813,9 @@
       },
       "slugByLocale": {
         "it": "modellatore-bim-nel-settore-elettrico-pemsa-geneve",
-        "en": "modellatore-bim-nel-settore-elettrico-pemsa-geneve",
-        "de": "modellatore-bim-nel-settore-elettrico-pemsa-geneve",
-        "fr": "modellatore-bim-nel-settore-elettrico-pemsa-geneve"
+        "en": "bim-modeler-in-the-electrical-sector-pemsa-geneve",
+        "de": "bim-modellierer-im-elektrischen-bereich-pemsa-geneve",
+        "fr": "modelisateur-bim-dans-le-secteur-electrique-pemsa-geneve"
       },
       "id": "pemsa-f8a533135713",
       "salaryMin": 74500,
@@ -3629,7 +3838,18 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "modellatore-bim-nel-settore-elettrico-pemsa-geneve"
+        ],
+        "de": [
+          "modellatore-bim-nel-settore-elettrico-pemsa-geneve"
+        ],
+        "fr": [
+          "modellatore-bim-nel-settore-elettrico-pemsa-geneve"
+        ]
+      }
     },
     {
       "title": "Elettricista specializzato in riparazioni e lavori di manutenzione",
@@ -3736,9 +3956,9 @@
       },
       "slugByLocale": {
         "it": "installatore-elettricista-installazione-di-piastrelle-pemsa-geneve",
-        "en": "installatore-elettricista-installazione-di-piastrelle-pemsa-geneve",
-        "de": "installatore-elettricista-installazione-di-piastrelle-pemsa-geneve",
-        "fr": "installatore-elettricista-installazione-di-piastrelle-pemsa-geneve"
+        "en": "electrical-installer-installation-of-tiles-pemsa-geneve",
+        "de": "elektroinstallateur-installation-von-fliesen-pemsa-geneve",
+        "fr": "installation-electrique-installation-de-tuiles-pemsa-geneve"
       },
       "id": "pemsa-00b1cc9efa02",
       "salaryMin": 74500,
@@ -3761,7 +3981,18 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-25T21:33:20.168Z"
+      "firstSeenAt": "2026-11-25T21:33:20.168Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-elettricista-installazione-di-piastrelle-pemsa-geneve"
+        ],
+        "de": [
+          "installatore-elettricista-installazione-di-piastrelle-pemsa-geneve"
+        ],
+        "fr": [
+          "installatore-elettricista-installazione-di-piastrelle-pemsa-geneve"
+        ]
+      }
     },
     {
       "title": "Responsabile di progetto per impianti elettrici",
@@ -4000,9 +4231,9 @@
       },
       "slugByLocale": {
         "it": "elettricista-autonomo-lavori-di-ristrutturazione-pemsa-geneve",
-        "en": "elettricista-autonomo-lavori-di-ristrutturazione-pemsa-geneve",
-        "de": "elettricista-autonomo-lavori-di-ristrutturazione-pemsa-geneve",
-        "fr": "elettricista-autonomo-lavori-di-ristrutturazione-pemsa-geneve"
+        "en": "autonomous-electrician-restructuring-work-pemsa-geneve",
+        "de": "autonomer-elektriker-restrukturierungsarbeiten-pemsa-geneve",
+        "fr": "electricien-autonome-travaux-de-restructuration-pemsa-geneve"
       },
       "id": "pemsa-dfe392b31264",
       "salaryMin": 74500,
@@ -4025,7 +4256,18 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-10T21:35:42.016Z"
+      "firstSeenAt": "2026-11-10T21:35:42.016Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "elettricista-autonomo-lavori-di-ristrutturazione-pemsa-geneve"
+        ],
+        "de": [
+          "elettricista-autonomo-lavori-di-ristrutturazione-pemsa-geneve"
+        ],
+        "fr": [
+          "elettricista-autonomo-lavori-di-ristrutturazione-pemsa-geneve"
+        ]
+      }
     },
     {
       "title": "Installatore elettrico AFC",
@@ -4066,9 +4308,9 @@
       },
       "slugByLocale": {
         "it": "installatore-elettrico-afc-pemsa-geneve",
-        "en": "installatore-elettrico-afc-pemsa-geneve",
-        "de": "installatore-elettrico-afc-pemsa-geneve",
-        "fr": "installatore-elettrico-afc-pemsa-geneve"
+        "en": "electrical-installation-afc-pemsa-geneve",
+        "de": "elektrische-anlage-afc-pemsa-geneve",
+        "fr": "installation-electrique-afc-pemsa-geneve"
       },
       "id": "pemsa-d275652c29dc",
       "salaryMin": 74500,
@@ -4091,7 +4333,18 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-elettrico-afc-pemsa-geneve"
+        ],
+        "de": [
+          "installatore-elettrico-afc-pemsa-geneve"
+        ],
+        "fr": [
+          "installatore-elettrico-afc-pemsa-geneve"
+        ]
+      }
     },
     {
       "title": "FERRAIOLO",
@@ -4132,9 +4385,9 @@
       },
       "slugByLocale": {
         "it": "ferraiolo-pemsa-locarno",
-        "en": "ferraiolo-pemsa-locarno",
-        "de": "ferraiolo-pemsa-locarno",
-        "fr": "ferraiolo-pemsa-locarno"
+        "en": "ferranean-pemsa-locarno",
+        "de": "ferrane-pemsa-locarno",
+        "fr": "ferranie-pemsa-locarno"
       },
       "id": "pemsa-3dfd38ef651e",
       "salaryMin": 55500,
@@ -4168,7 +4421,18 @@
       "streetAddress": "Via Stazione 4",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "ferraiolo-pemsa-locarno"
+        ],
+        "de": [
+          "ferraiolo-pemsa-locarno"
+        ],
+        "fr": [
+          "ferraiolo-pemsa-locarno"
+        ]
+      }
     },
     {
       "title": "PITTORE",
@@ -4441,9 +4705,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-impianti-sanitari-pemsa-melide",
-        "en": "idraulico-impianti-sanitari-pemsa-melide",
-        "de": "idraulico-impianti-sanitari-pemsa-melide",
-        "fr": "idraulico-impianti-sanitari-pemsa-melide"
+        "en": "hydraulic-health-plants-pemsa-melide",
+        "de": "hydraulische-heilpflanzen-pemsa-melide",
+        "fr": "installations-sanitaires-hydrauliques-pemsa-melide"
       },
       "id": "pemsa-2dc982e4d6ce",
       "salaryMin": 58000,
@@ -4466,7 +4730,18 @@
       "streetAddress": "Melide",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-impianti-sanitari-pemsa-melide"
+        ],
+        "de": [
+          "idraulico-impianti-sanitari-pemsa-melide"
+        ],
+        "fr": [
+          "idraulico-impianti-sanitari-pemsa-melide"
+        ]
+      }
     },
     {
       "title": "Idraulico Impianti Riscaldamento",

@@ -369,12 +369,12 @@
     },
     {
       "id": "stadt-zuerich-924d323194b7",
-      "slug": "schulassistenz-stadt-zuerich-zurigo-52315",
+      "slug": "assistenza-scolastica-stadt-zurich-zurich-390d9d",
       "slugByLocale": {
         "de": "schulassistenz-stadt-zuerich-zurigo-52315",
-        "it": "schulassistenz-stadt-zuerich-zurigo-52315",
-        "en": "schulassistenz-stadt-zuerich-zurigo-52315",
-        "fr": "schulassistenz-stadt-zuerich-zurigo-52315"
+        "it": "assistenza-scolastica-stadt-zurich-zurich-390d9d",
+        "en": "school-assistance-stadt-zurich-zurich-390d9d",
+        "fr": "aide-scolaire-stadt-zurich-zurich-390d9d"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -439,7 +439,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.652Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.652Z"
+      "firstSeenAt": "2026-12-16T22:34:46.652Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schulassistenz-stadt-zuerich-zurigo-52315"
+        ],
+        "en": [
+          "schulassistenz-stadt-zuerich-zurigo-52315"
+        ],
+        "fr": [
+          "schulassistenz-stadt-zuerich-zurigo-52315"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-424ac70743bd",
@@ -711,12 +722,12 @@
     },
     {
       "id": "stadt-zuerich-f97c3ea78451",
-      "slug": "hortleitung-stadt-zuerich-zurigo-52239",
+      "slug": "guida-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "hortleitung-stadt-zuerich-zurigo-52239",
-        "it": "hortleitung-stadt-zuerich-zurigo-52239",
-        "en": "hortleitung-stadt-zuerich-zurigo-52239",
-        "fr": "hortleitung-stadt-zuerich-zurigo-52239"
+        "it": "guida-stadt-zurich-zurich",
+        "en": "guidance-stadt-zurich-zurich",
+        "fr": "orientation-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -781,7 +792,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T22:34:46.652Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-10T10:03:15.544Z"
+      "firstSeenAt": "2026-11-10T10:03:15.544Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hortleitung-stadt-zuerich-zurigo-52239"
+        ],
+        "en": [
+          "hortleitung-stadt-zuerich-zurigo-52239"
+        ],
+        "fr": [
+          "hortleitung-stadt-zuerich-zurigo-52239"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-568dd9496c7b",
@@ -868,12 +890,12 @@
     },
     {
       "id": "stadt-zuerich-52694764d234",
-      "slug": "abteilungsleiter-in-objektmanagement-stadt-zurich-zurich",
+      "slug": "responsabile-della-gestione-immobiliare-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "abteilungsleiter-in-objekte-stadt-zuerich-zurigo-51899",
-        "it": "abteilungsleiter-in-objektmanagement-stadt-zurich-zurich",
-        "en": "abteilungsleiter-in-objektmanagement-stadt-zurich-zurich",
-        "fr": "abteilungsleiter-in-objektmanagement-stadt-zurich-zurich"
+        "it": "responsabile-della-gestione-immobiliare-stadt-zurich-zurich",
+        "en": "head-of-property-management-stadt-zurich-zurich",
+        "fr": "responsable-du-departement-gestion-immobiliere-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -927,11 +949,19 @@
           "abteilungsleiter-in-objektmanagement-stadt-zuerich-zurigo-51899"
         ],
         "it": [
-          "abteilungsleiter-in-objektmanagement-stadt-zuerich-zurigo-51899"
+          "abteilungsleiter-in-objektmanagement-stadt-zuerich-zurigo-51899",
+          "abteilungsleiter-in-objektmanagement-stadt-zurich-zurich"
+        ],
+        "en": [
+          "abteilungsleiter-in-objektmanagement-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "abteilungsleiter-in-objektmanagement-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "abteilungsleiter-in-objektmanagement-stadt-zuerich-zurigo-51899"
+        "abteilungsleiter-in-objektmanagement-stadt-zuerich-zurigo-51899",
+        "abteilungsleiter-in-objektmanagement-stadt-zurich-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -953,12 +983,12 @@
     },
     {
       "id": "stadt-zuerich-363fcf82635b",
-      "slug": "klassenlehrperson-primarstufe-stadt-zurich-zurich",
+      "slug": "insegnante-di-classe-livello-primario-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "klassenlehrperson-primarstufe-stadt-zuerich-zurigo-48455",
-        "it": "klassenlehrperson-primarstufe-stadt-zurich-zurich",
-        "en": "klassenlehrperson-primarstufe-stadt-zurich-zurich",
-        "fr": "klassenlehrperson-primarstufe-stadt-zurich-zurich"
+        "it": "insegnante-di-classe-livello-primario-stadt-zurich-zurich",
+        "en": "class-teacher-primary-level-stadt-zurich-zurich",
+        "fr": "enseignant-de-classe-niveau-primaire-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -1009,11 +1039,19 @@
       "referenceNumber": "48455",
       "previousSlugsByLocale": {
         "it": [
-          "klassenlehrperson-primarstufe-stadt-zuerich-zurigo-48455"
+          "klassenlehrperson-primarstufe-stadt-zuerich-zurigo-48455",
+          "klassenlehrperson-primarstufe-stadt-zurich-zurich"
+        ],
+        "en": [
+          "klassenlehrperson-primarstufe-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "klassenlehrperson-primarstufe-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "klassenlehrperson-primarstufe-stadt-zuerich-zurigo-48455"
+        "klassenlehrperson-primarstufe-stadt-zuerich-zurigo-48455",
+        "klassenlehrperson-primarstufe-stadt-zurich-zurich"
       ],
       "salaryMin": 63000,
       "salaryMax": 116500,
@@ -1305,12 +1343,12 @@
     },
     {
       "id": "stadt-zuerich-f64eadd857dd",
-      "slug": "junior-ict-systemtechniker-in-ict-systemtechniker-in-stadt-zurich-zurich",
+      "slug": "tecnico-a-junior-di-sistemi-ict-tecnico-a-di-sistemi-ict-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "junior-ict-systemtechniker-in-ict-systemtechniker-in-stadt-zuerich-zurigo-52224",
-        "it": "junior-ict-systemtechniker-in-ict-systemtechniker-in-stadt-zurich-zurich",
-        "en": "junior-ict-systemtechniker-in-ict-systemtechniker-in-stadt-zurich-zurich",
-        "fr": "junior-ict-systemtechniker-in-ict-systemtechniker-in-stadt-zurich-zurich"
+        "it": "tecnico-a-junior-di-sistemi-ict-tecnico-a-di-sistemi-ict-stadt-zurich-zurich",
+        "en": "junior-ict-systems-technician-ict-systems-technician-stadt-zurich-zurich",
+        "fr": "technicien-ne-systemes-ict-junior-technicien-ne-systemes-ict-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -1361,11 +1399,19 @@
       "referenceNumber": "52224",
       "previousSlugsByLocale": {
         "it": [
-          "junior-ict-systemtechniker-in-ict-systemtechniker-in-stadt-zuerich-zurigo-52224"
+          "junior-ict-systemtechniker-in-ict-systemtechniker-in-stadt-zuerich-zurigo-52224",
+          "junior-ict-systemtechniker-in-ict-systemtechniker-in-stadt-zurich-zurich"
+        ],
+        "en": [
+          "junior-ict-systemtechniker-in-ict-systemtechniker-in-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "junior-ict-systemtechniker-in-ict-systemtechniker-in-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "junior-ict-systemtechniker-in-ict-systemtechniker-in-stadt-zuerich-zurigo-52224"
+        "junior-ict-systemtechniker-in-ict-systemtechniker-in-stadt-zuerich-zurigo-52224",
+        "junior-ict-systemtechniker-in-ict-systemtechniker-in-stadt-zurich-zurich"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -4633,12 +4679,12 @@
     },
     {
       "id": "stadt-zuerich-22641d3d892c",
-      "slug": "badangestellte-r-mev-stadt-zuerich-zurigo-52374",
+      "slug": "addetto-a-ai-bagni-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "badangestellte-r-mev-stadt-zuerich-zurigo-52374",
-        "it": "badangestellte-r-mev-stadt-zuerich-zurigo-52374",
-        "en": "badangestellte-r-mev-stadt-zuerich-zurigo-52374",
-        "fr": "badangestellte-r-mev-stadt-zuerich-zurigo-52374"
+        "it": "addetto-a-ai-bagni-stadt-zurich-zurich",
+        "en": "pool-attendant-mev-stadt-zurich-zurich",
+        "fr": "employe-e-de-piscine-mev-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -4703,7 +4749,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.647Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.647Z"
+      "firstSeenAt": "2026-12-16T22:34:46.647Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "badangestellte-r-mev-stadt-zuerich-zurigo-52374"
+        ],
+        "en": [
+          "badangestellte-r-mev-stadt-zuerich-zurigo-52374"
+        ],
+        "fr": [
+          "badangestellte-r-mev-stadt-zuerich-zurigo-52374"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-3beabda7a7a2",
@@ -11130,7 +11187,7 @@
       "slugByLocale": {
         "it": "profilo-familiare-dell-assistente-sociale-stadt-zurich-zurich",
         "en": "sozialarbeiter-in-familienprofil-stadt-zurich",
-        "de": "sozialarbeiter-in-familienprofil-stadt-zuerich-zurigo-52444",
+        "de": "sozialarbeiter-in-familienprofil-stadt-zurich",
         "fr": "sozialarbeiter-in-familienprofil-stadt-zurich"
       },
       "company": "Stadt Zürich",
@@ -11180,8 +11237,8 @@
       "referenceNumber": "52444",
       "previousSlugsByLocale": {
         "de": [
-          "sozialarbeiter-in-familienprofil-stadt-zurich",
-          "sozialarbeiter-in-familienprofil-stadt-zurich-zurich"
+          "sozialarbeiter-in-familienprofil-stadt-zurich-zurich",
+          "sozialarbeiter-in-familienprofil-stadt-zuerich-zurigo-52444"
         ],
         "it": [
           "sozialarbeiter-in-familienprofil-stadt-zuerich-zurigo-52444"
@@ -11195,7 +11252,6 @@
       },
       "previousSlugs": [
         "sozialarbeiter-in-familienprofil-stadt-zuerich-zurigo-52444",
-        "sozialarbeiter-in-familienprofil-stadt-zurich",
         "sozialarbeiter-in-familienprofil-stadt-zurich-zurich"
       ],
       "firstSeenAt": "2026-12-02T15:45:14.149Z",
@@ -12447,8 +12503,8 @@
       "slugByLocale": {
         "de": "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zuerich-zurigo-52139",
         "it": "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich",
-        "en": "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich",
-        "fr": "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich"
+        "en": "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich",
+        "fr": "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -12501,6 +12557,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zuerich-zurigo-52139"
+        ],
+        "en": [
+          "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
@@ -12721,12 +12783,12 @@
     },
     {
       "id": "stadt-zuerich-36b29103921e",
-      "slug": "expert-in-strassenoberbau-stadt-zurich-zurich",
+      "slug": "esperto-a-in-sovrastrutture-stradali-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "expert-in-strassenoberbau-stadt-zuerich-zurigo-52462",
-        "it": "expert-in-strassenoberbau-stadt-zurich-zurich",
-        "en": "expert-in-strassenoberbau-stadt-zurich-zurich",
-        "fr": "expert-in-strassenoberbau-stadt-zurich-zurich"
+        "it": "esperto-a-in-sovrastrutture-stradali-stadt-zurich-zurich",
+        "en": "road-surfacing-expert-stadt-zurich-zurich",
+        "fr": "expert-e-en-construction-de-chaussees-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -12777,11 +12839,19 @@
       "referenceNumber": "52462",
       "previousSlugsByLocale": {
         "it": [
-          "expert-in-strassenoberbau-stadt-zuerich-zurigo-52462"
+          "expert-in-strassenoberbau-stadt-zuerich-zurigo-52462",
+          "expert-in-strassenoberbau-stadt-zurich-zurich"
+        ],
+        "en": [
+          "expert-in-strassenoberbau-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "expert-in-strassenoberbau-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "expert-in-strassenoberbau-stadt-zuerich-zurigo-52462"
+        "expert-in-strassenoberbau-stadt-zuerich-zurigo-52462",
+        "expert-in-strassenoberbau-stadt-zurich-zurich"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -14595,7 +14665,7 @@
       "slugByLocale": {
         "it": "foreman-alberatore-o-specialista-della-cura-dell-albero-stadt-zurich-zurich",
         "en": "foreman-treekeeper-or-tree-care-specialist-stadt-zurich-zurich",
-        "de": "vorarbeiter-in-baumpfleger-in-oder-baumpflegespezialist-in-stadt-zuerich-zurigo-52484",
+        "de": "vorarbeiter-in-baumpfleger-in-oder-baumpflegespezialist-in-stadt-zurich",
         "fr": "contremaitre-en-arboriste-ou-specialiste-de-l-arboriste-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -14645,8 +14715,8 @@
       "referenceNumber": "52484",
       "previousSlugsByLocale": {
         "de": [
-          "vorarbeiter-in-baumpfleger-in-oder-baumpflegespezialist-in-stadt-zurich",
-          "vorarbeiter-in-baumpfleger-in-oder-baumpflegespezialist-in-stadt-zurich-zurich"
+          "vorarbeiter-in-baumpfleger-in-oder-baumpflegespezialist-in-stadt-zurich-zurich",
+          "vorarbeiter-in-baumpfleger-in-oder-baumpflegespezialist-in-stadt-zuerich-zurigo-52484"
         ],
         "it": [
           "vorarbeiter-in-baumpfleger-in-oder-baumpflegespezialist-in-stadt-zuerich-zurigo-52484"
@@ -14654,7 +14724,6 @@
       },
       "previousSlugs": [
         "vorarbeiter-in-baumpfleger-in-oder-baumpflegespezialist-in-stadt-zuerich-zurigo-52484",
-        "vorarbeiter-in-baumpfleger-in-oder-baumpflegespezialist-in-stadt-zurich",
         "vorarbeiter-in-baumpfleger-in-oder-baumpflegespezialist-in-stadt-zurich-zurich"
       ],
       "firstSeenAt": "2026-09-01T16:12:36.173Z",
@@ -15125,12 +15194,12 @@
     },
     {
       "id": "stadt-zuerich-8e60128d4570",
-      "slug": "leiter-in-abteilung-assets-prozesse-ara-stadt-zurich",
+      "slug": "responsabile-del-reparto-asset-processi-ara-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "leiter-in-abteilung-assets-prozesse-ara-stadt-zuerich-zurigo-52496",
-        "it": "leiter-in-abteilung-assets-prozesse-ara-stadt-zurich",
-        "en": "leiter-in-abteilung-assets-prozesse-ara-stadt-zuerich-zurigo-52496",
-        "fr": "leiter-in-abteilung-assets-prozesse-ara-stadt-zuerich-zurigo-52496"
+        "it": "responsabile-del-reparto-asset-processi-ara-stadt-zurich-zurich",
+        "en": "head-of-assets-processes-department-ara-stadt-zurich-zurich",
+        "fr": "responsable-du-departement-assets-processus-ara-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -15181,11 +15250,19 @@
       "referenceNumber": "52496",
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-abteilung-assets-prozesse-ara-stadt-zuerich-zurigo-52496",
+          "leiter-in-abteilung-assets-prozesse-ara-stadt-zurich"
+        ],
+        "en": [
+          "leiter-in-abteilung-assets-prozesse-ara-stadt-zuerich-zurigo-52496"
+        ],
+        "fr": [
           "leiter-in-abteilung-assets-prozesse-ara-stadt-zuerich-zurigo-52496"
         ]
       },
       "previousSlugs": [
-        "leiter-in-abteilung-assets-prozesse-ara-stadt-zuerich-zurigo-52496"
+        "leiter-in-abteilung-assets-prozesse-ara-stadt-zuerich-zurigo-52496",
+        "leiter-in-abteilung-assets-prozesse-ara-stadt-zurich"
       ],
       "salaryMin": 113500,
       "salaryMax": 172000,
@@ -16745,10 +16822,10 @@
     },
     {
       "id": "stadt-zuerich-538bb2f40006",
-      "slug": "gartner-in-garten-e-landschaftsbau-stadt-zurich-zurich-4e6db35ff3",
+      "slug": "gartner-in-garten-e-landschaftsbau-stadt-zurich",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-stadt-zuerich-zurigo-51886",
-        "it": "gartner-in-garten-e-landschaftsbau-stadt-zurich-zurich-4e6db35ff3",
+        "it": "gartner-in-garten-e-landschaftsbau-stadt-zurich",
         "en": "gardener-garden-and-landscape-construction-stadt-zurich-zurich",
         "fr": "jardinier-ere-en-horticulture-et-amenagement-paysager-stadt-zurich-zurich"
       },
@@ -16804,13 +16881,13 @@
         "it": [
           "gartner-in-garten-und-landschaftsbau-stadt-zuerich-zurigo-51886",
           "gartner-in-garten-e-landschaftsbau-stadt-zurich-ureedo",
-          "gartner-in-garten-e-landschaftsbau-stadt-zurich"
+          "gartner-in-garten-e-landschaftsbau-stadt-zurich-zurich-4e6db35ff3"
         ]
       },
       "previousSlugs": [
         "gartner-in-garten-und-landschaftsbau-stadt-zuerich-zurigo-51886",
         "gartner-in-garten-e-landschaftsbau-stadt-zurich-ureedo",
-        "gartner-in-garten-e-landschaftsbau-stadt-zurich"
+        "gartner-in-garten-e-landschaftsbau-stadt-zurich-zurich-4e6db35ff3"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -20286,8 +20363,8 @@
       "slugByLocale": {
         "de": "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52231",
         "it": "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52231",
-        "en": "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52231",
-        "fr": "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52231"
+        "en": "specialist-child-care-efz-stadt-zurich-zurich-981a07",
+        "fr": "soins-specialises-pour-enfants-efz-stadt-zurich-zurich-981a07"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -20353,7 +20430,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-15T22:34:46.625Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-24T00:09:01.758Z"
+      "firstSeenAt": "2026-09-24T00:09:01.758Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52231"
+        ],
+        "fr": [
+          "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52231"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-fdf5d0a95c28",
@@ -20620,12 +20705,12 @@
     },
     {
       "id": "stadt-zuerich-5cf00d72d8cb",
-      "slug": "produktverantwortliche-r-souverane-basisinfrastruktur-stadt-zurich-zurich",
+      "slug": "responsabile-di-prodotto-per-l-infrastruttura-di-base-sovrana-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "produktverantwortliche-r-souverane-basisinfrastruktur-stadt-zuerich-zurigo-52413",
-        "it": "produktverantwortliche-r-souverane-basisinfrastruktur-stadt-zurich-zurich",
-        "en": "produktverantwortliche-r-souverane-basisinfrastruktur-stadt-zurich-zurich",
-        "fr": "produktverantwortliche-r-souverane-basisinfrastruktur-stadt-zurich-zurich"
+        "it": "responsabile-di-prodotto-per-l-infrastruttura-di-base-sovrana-stadt-zurich-zurich",
+        "en": "product-manager-sovereign-basic-infrastructure-stadt-zurich-zurich",
+        "fr": "responsable-produit-de-l-infrastructure-de-base-souveraine-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -20676,11 +20761,19 @@
       "referenceNumber": "52413",
       "previousSlugsByLocale": {
         "it": [
-          "produktverantwortliche-r-souverane-basisinfrastruktur-stadt-zuerich-zurigo-52413"
+          "produktverantwortliche-r-souverane-basisinfrastruktur-stadt-zuerich-zurigo-52413",
+          "produktverantwortliche-r-souverane-basisinfrastruktur-stadt-zurich-zurich"
+        ],
+        "en": [
+          "produktverantwortliche-r-souverane-basisinfrastruktur-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "produktverantwortliche-r-souverane-basisinfrastruktur-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "produktverantwortliche-r-souverane-basisinfrastruktur-stadt-zuerich-zurigo-52413"
+        "produktverantwortliche-r-souverane-basisinfrastruktur-stadt-zuerich-zurigo-52413",
+        "produktverantwortliche-r-souverane-basisinfrastruktur-stadt-zurich-zurich"
       ],
       "salaryMin": 79000,
       "salaryMax": 134500,
@@ -20958,12 +21051,12 @@
     },
     {
       "id": "stadt-zuerich-6fc55b59056d",
-      "slug": "projektleiter-in-stadtarchaologie-stadt-zurich",
+      "slug": "responsabile-del-progetto-di-archeologia-urbana-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "projektleiter-in-stadtarchaologie-stadt-zuerich-zurigo-52527",
-        "it": "projektleiter-in-stadtarchaologie-stadt-zurich",
-        "en": "projektleiter-in-stadtarchaologie-stadt-zurich-zurich",
-        "fr": "projektleiter-in-stadtarchaologie-stadt-zurich-zurich"
+        "it": "responsabile-del-progetto-di-archeologia-urbana-stadt-zurich-zurich",
+        "en": "project-manager-urban-archaeology-stadt-zurich-zurich",
+        "fr": "chef-fe-de-projet-en-archeologie-urbaine-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -21014,11 +21107,20 @@
       "referenceNumber": "52527",
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-in-stadtarchaologie-stadt-zuerich-zurigo-52527"
+          "projektleiter-in-stadtarchaologie-stadt-zuerich-zurigo-52527",
+          "projektleiter-in-stadtarchaologie-stadt-zurich"
+        ],
+        "en": [
+          "projektleiter-in-stadtarchaologie-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "projektleiter-in-stadtarchaologie-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-stadtarchaologie-stadt-zuerich-zurigo-52527"
+        "projektleiter-in-stadtarchaologie-stadt-zuerich-zurigo-52527",
+        "projektleiter-in-stadtarchaologie-stadt-zurich",
+        "projektleiter-in-stadtarchaologie-stadt-zurich-zurich"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -21044,8 +21146,8 @@
       "slugByLocale": {
         "de": "hortleitung-oder-fachperson-betreuung-stadt-zuerich-zurigo-52532",
         "it": "hortleitung-o-fachperson-betreuung-stadt-zurich",
-        "en": "hortleitung-oder-fachperson-betreuung-stadt-zuerich-zurigo-52532",
-        "fr": "hortleitung-oder-fachperson-betreuung-stadt-zuerich-zurigo-52532"
+        "en": "guidance-or-expert-support-stadt-zurich-zurich",
+        "fr": "orientation-ou-appui-d-experts-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -21097,6 +21199,12 @@
       "previousSlugsByLocale": {
         "it": [
           "hortleitung-oder-fachperson-betreuung-stadt-zuerich-zurigo-52532"
+        ],
+        "en": [
+          "hortleitung-oder-fachperson-betreuung-stadt-zuerich-zurigo-52532"
+        ],
+        "fr": [
+          "hortleitung-oder-fachperson-betreuung-stadt-zuerich-zurigo-52532"
         ]
       },
       "previousSlugs": [
@@ -21122,12 +21230,12 @@
     },
     {
       "id": "stadt-zuerich-39543a1a47be",
-      "slug": "projektleiter-in-netto-null-e-kooperationen-mutterschaftsvertretung-01-04-2027-30-11-2027-stadt-zurich",
+      "slug": "responsabile-di-progetto-per-net-zero-e-le-collaborazioni-sostituzione-per-maternita-dal-1-aprile-2027-al-30-novembre",
       "slugByLocale": {
         "de": "projektleiter-in-netto-null-und-kooperationen-mutterschaftsvertretung-01-04-2027-30-11",
-        "it": "projektleiter-in-netto-null-e-kooperationen-mutterschaftsvertretung-01-04-2027-30-11-2027-stadt-zurich",
-        "en": "projektleiter-in-netto-null-und-kooperationen-mutterschaftsvertretung-01-04-2027-30-11",
-        "fr": "projektleiter-in-netto-null-und-kooperationen-mutterschaftsvertretung-01-04-2027-30-11"
+        "it": "responsabile-di-progetto-per-net-zero-e-le-collaborazioni-sostituzione-per-maternita-dal-1-aprile-2027-al-30-novembre",
+        "en": "project-manager-net-zero-and-partnerships-maternity-cover-april-1-2027-november-30-2027-stadt-zurich-zurich",
+        "fr": "chef-fe-de-projet-zero-net-et-cooperations-remplacement-pour-conge-maternite-du-1er-avril-2027-au-30-novembre-2027-stadt"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -21178,11 +21286,19 @@
       "referenceNumber": "52542",
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-netto-null-und-kooperationen-mutterschaftsvertretung-01-04-2027-30-11",
+          "projektleiter-in-netto-null-e-kooperationen-mutterschaftsvertretung-01-04-2027-30-11-2027-stadt-zurich"
+        ],
+        "en": [
+          "projektleiter-in-netto-null-und-kooperationen-mutterschaftsvertretung-01-04-2027-30-11"
+        ],
+        "fr": [
           "projektleiter-in-netto-null-und-kooperationen-mutterschaftsvertretung-01-04-2027-30-11"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-netto-null-und-kooperationen-mutterschaftsvertretung-01-04-2027-30-11"
+        "projektleiter-in-netto-null-und-kooperationen-mutterschaftsvertretung-01-04-2027-30-11",
+        "projektleiter-in-netto-null-e-kooperationen-mutterschaftsvertretung-01-04-2027-30-11-2027-stadt-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -21204,12 +21320,12 @@
     },
     {
       "id": "stadt-zuerich-de1750e754da",
-      "slug": "ausschreibung-praktikum-visuelle-kommunikation-stadt-zuerich-zurigo-52547",
+      "slug": "comunicazione-visiva-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "ausschreibung-praktikum-visuelle-kommunikation-stadt-zuerich-zurigo-52547",
-        "it": "ausschreibung-praktikum-visuelle-kommunikation-stadt-zuerich-zurigo-52547",
-        "en": "ausschreibung-praktikum-visuelle-kommunikation-stadt-zuerich-zurigo-52547",
-        "fr": "ausschreibung-praktikum-visuelle-kommunikation-stadt-zuerich-zurigo-52547"
+        "it": "comunicazione-visiva-stadt-zurich-zurich",
+        "en": "call-for-tenders-visual-communication-stadt-zurich-zurich",
+        "fr": "appel-d-offres-communication-visuelle-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -21274,16 +21390,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.623Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.623Z"
+      "firstSeenAt": "2026-12-16T22:34:46.623Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ausschreibung-praktikum-visuelle-kommunikation-stadt-zuerich-zurigo-52547"
+        ],
+        "en": [
+          "ausschreibung-praktikum-visuelle-kommunikation-stadt-zuerich-zurigo-52547"
+        ],
+        "fr": [
+          "ausschreibung-praktikum-visuelle-kommunikation-stadt-zuerich-zurigo-52547"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-b33bbd5555fc",
-      "slug": "fachlehrperson-per-deutsch-come-zweitsprache-12-wl-stadt-zurich",
+      "slug": "docente-specializzato-a-in-tedesco-come-seconda-lingua-12-wl-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "fachlehrperson-fur-deutsch-als-zweitsprache-12-wl-stadt-zuerich-zurigo-52548",
-        "it": "fachlehrperson-per-deutsch-come-zweitsprache-12-wl-stadt-zurich",
-        "en": "fachlehrperson-fur-deutsch-als-zweitsprache-12-wl-stadt-zuerich-zurigo-52548",
-        "fr": "fachlehrperson-fur-deutsch-als-zweitsprache-12-wl-stadt-zuerich-zurigo-52548"
+        "it": "docente-specializzato-a-in-tedesco-come-seconda-lingua-12-wl-stadt-zurich-zurich",
+        "en": "specialist-teacher-for-german-as-a-second-language-12-wl-stadt-zurich-zurich",
+        "fr": "professeur-specialiste-de-l-allemand-langue-seconde-12-wl-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -21334,11 +21461,19 @@
       "referenceNumber": "52548",
       "previousSlugsByLocale": {
         "it": [
+          "fachlehrperson-fur-deutsch-als-zweitsprache-12-wl-stadt-zuerich-zurigo-52548",
+          "fachlehrperson-per-deutsch-come-zweitsprache-12-wl-stadt-zurich"
+        ],
+        "en": [
+          "fachlehrperson-fur-deutsch-als-zweitsprache-12-wl-stadt-zuerich-zurigo-52548"
+        ],
+        "fr": [
           "fachlehrperson-fur-deutsch-als-zweitsprache-12-wl-stadt-zuerich-zurigo-52548"
         ]
       },
       "previousSlugs": [
-        "fachlehrperson-fur-deutsch-als-zweitsprache-12-wl-stadt-zuerich-zurigo-52548"
+        "fachlehrperson-fur-deutsch-als-zweitsprache-12-wl-stadt-zuerich-zurigo-52548",
+        "fachlehrperson-per-deutsch-come-zweitsprache-12-wl-stadt-zurich"
       ],
       "salaryMin": 63000,
       "salaryMax": 116500,
@@ -21360,12 +21495,12 @@
     },
     {
       "id": "stadt-zuerich-49dcf79c6b73",
-      "slug": "badangestellte-r-saisonal-stadt-zuerich-zurigo-52508",
+      "slug": "addetto-a-alle-piscine-stagionale-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "badangestellte-r-saisonal-stadt-zuerich-zurigo-52508",
-        "it": "badangestellte-r-saisonal-stadt-zuerich-zurigo-52508",
-        "en": "badangestellte-r-saisonal-stadt-zuerich-zurigo-52508",
-        "fr": "badangestellte-r-saisonal-stadt-zuerich-zurigo-52508"
+        "it": "addetto-a-alle-piscine-stagionale-stadt-zurich-zurich",
+        "en": "swimming-pool-attendant-seasonal-stadt-zurich-zurich",
+        "fr": "employe-e-des-bains-saisonnier-ere-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -21431,7 +21566,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.623Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.623Z"
+      "firstSeenAt": "2026-12-16T22:34:46.623Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "badangestellte-r-saisonal-stadt-zuerich-zurigo-52508"
+        ],
+        "en": [
+          "badangestellte-r-saisonal-stadt-zuerich-zurigo-52508"
+        ],
+        "fr": [
+          "badangestellte-r-saisonal-stadt-zuerich-zurigo-52508"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-2fbd52d108af",
@@ -21870,12 +22016,12 @@
     },
     {
       "id": "stadt-zuerich-794619c2e5cc",
-      "slug": "leiter-in-controlling-stadt-zurich",
+      "slug": "responsabile-del-controlling-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "leiter-in-controlling-stadt-zuerich-zurigo-52553",
-        "it": "leiter-in-controlling-stadt-zurich",
-        "en": "leiter-in-controlling-stadt-zuerich-zurigo-52553",
-        "fr": "leiter-in-controlling-stadt-zuerich-zurigo-52553"
+        "it": "responsabile-del-controlling-stadt-zurich-zurich",
+        "en": "head-of-controlling-stadt-zurich-zurich",
+        "fr": "responsable-du-controle-de-gestion-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -21926,11 +22072,19 @@
       "referenceNumber": "52553",
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-controlling-stadt-zuerich-zurigo-52553",
+          "leiter-in-controlling-stadt-zurich"
+        ],
+        "en": [
+          "leiter-in-controlling-stadt-zuerich-zurigo-52553"
+        ],
+        "fr": [
           "leiter-in-controlling-stadt-zuerich-zurigo-52553"
         ]
       },
       "previousSlugs": [
-        "leiter-in-controlling-stadt-zuerich-zurigo-52553"
+        "leiter-in-controlling-stadt-zuerich-zurigo-52553",
+        "leiter-in-controlling-stadt-zurich"
       ],
       "salaryMin": 189000,
       "salaryMax": 331500,
@@ -21952,12 +22106,12 @@
     },
     {
       "id": "stadt-zuerich-573fd3e25582",
-      "slug": "sozialpadagog-in-schule-hans-asper-stadt-zuerich-zurigo-52554",
+      "slug": "pedagogista-sociale-presso-la-scuola-hans-asper-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "sozialpadagog-in-schule-hans-asper-stadt-zuerich-zurigo-52554",
-        "it": "sozialpadagog-in-schule-hans-asper-stadt-zuerich-zurigo-52554",
-        "en": "sozialpadagog-in-schule-hans-asper-stadt-zuerich-zurigo-52554",
-        "fr": "sozialpadagog-in-schule-hans-asper-stadt-zuerich-zurigo-52554"
+        "it": "pedagogista-sociale-presso-la-scuola-hans-asper-stadt-zurich-zurich",
+        "en": "social-pedagogue-hans-asper-school-stadt-zurich-zurich",
+        "fr": "educateur-trice-social-e-de-l-ecole-hans-asper-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -22022,16 +22176,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.621Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.621Z"
+      "firstSeenAt": "2026-12-16T22:34:46.621Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialpadagog-in-schule-hans-asper-stadt-zuerich-zurigo-52554"
+        ],
+        "en": [
+          "sozialpadagog-in-schule-hans-asper-stadt-zuerich-zurigo-52554"
+        ],
+        "fr": [
+          "sozialpadagog-in-schule-hans-asper-stadt-zuerich-zurigo-52554"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-d536f5d449ae",
-      "slug": "grund-u-spezialreiniger-in-stadt-zurich-zurich",
+      "slug": "addetto-a-alle-pulizie-ordinarie-e-speciali-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "grund-u-spezialreiniger-in-stadt-zuerich-zurigo-52561",
-        "it": "grund-u-spezialreiniger-in-stadt-zurich-zurich",
-        "en": "grund-u-spezialreiniger-in-stadt-zurich-zurich",
-        "fr": "grund-u-spezialreiniger-in-stadt-zurich-zurich"
+        "it": "addetto-a-alle-pulizie-ordinarie-e-speciali-stadt-zurich-zurich",
+        "en": "basic-and-special-cleaner-stadt-zurich-zurich",
+        "fr": "agent-e-de-nettoyage-general-et-specialise-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -22082,11 +22247,19 @@
       "referenceNumber": "52561",
       "previousSlugsByLocale": {
         "it": [
-          "grund-u-spezialreiniger-in-stadt-zuerich-zurigo-52561"
+          "grund-u-spezialreiniger-in-stadt-zuerich-zurigo-52561",
+          "grund-u-spezialreiniger-in-stadt-zurich-zurich"
+        ],
+        "en": [
+          "grund-u-spezialreiniger-in-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "grund-u-spezialreiniger-in-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "grund-u-spezialreiniger-in-stadt-zuerich-zurigo-52561"
+        "grund-u-spezialreiniger-in-stadt-zuerich-zurigo-52561",
+        "grund-u-spezialreiniger-in-stadt-zurich-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -22108,12 +22281,12 @@
     },
     {
       "id": "stadt-zuerich-d63e45a3b757",
-      "slug": "tagesreiniger-in-wohnsiedlungen-stadt-zuerich-zurigo-52442",
+      "slug": "addetto-a-alle-pulizie-diurne-dei-complessi-residenziali-stadt-zurich-zurich",
       "slugByLocale": {
-        "de": "tagesreiniger-in-wohnsiedlungen-stadt-zuerich-zurigo-52442",
-        "it": "tagesreiniger-in-wohnsiedlungen-stadt-zuerich-zurigo-52442",
-        "en": "tagesreiniger-in-wohnsiedlungen-stadt-zuerich-zurigo-52442",
-        "fr": "tagesreiniger-in-wohnsiedlungen-stadt-zuerich-zurigo-52442"
+        "de": "tagesreiniger-in-wohnsiedlungen-stadt-zurich",
+        "it": "addetto-a-alle-pulizie-diurne-dei-complessi-residenziali-stadt-zurich-zurich",
+        "en": "daytime-cleaner-for-residential-estates-stadt-zurich-zurich",
+        "fr": "agent-e-de-nettoyage-de-jour-dans-les-ensembles-residentiels-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -22178,7 +22351,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.621Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.621Z"
+      "firstSeenAt": "2026-12-16T22:34:46.621Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "tagesreiniger-in-wohnsiedlungen-stadt-zuerich-zurigo-52442"
+        ],
+        "en": [
+          "tagesreiniger-in-wohnsiedlungen-stadt-zuerich-zurigo-52442"
+        ],
+        "de": [
+          "tagesreiniger-in-wohnsiedlungen-stadt-zuerich-zurigo-52442"
+        ],
+        "fr": [
+          "tagesreiniger-in-wohnsiedlungen-stadt-zuerich-zurigo-52442"
+        ]
+      },
+      "previousSlugs": [
+        "tagesreiniger-in-wohnsiedlungen-stadt-zuerich-zurigo-52442"
+      ]
     },
     {
       "id": "stadt-zuerich-1d08f1409d65",
@@ -22352,12 +22542,12 @@
     },
     {
       "id": "stadt-zuerich-14c27c0c200f",
-      "slug": "vorarbeiter-in-park-e-schauhauser-stadt-zurich",
+      "slug": "caposquadra-parchi-e-serre-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "vorarbeiter-in-park-und-schauhauser-stadt-zuerich-zurigo-52549",
-        "it": "vorarbeiter-in-park-e-schauhauser-stadt-zurich",
-        "en": "vorarbeiter-in-park-und-schauhauser-stadt-zuerich-zurigo-52549",
-        "fr": "vorarbeiter-in-park-und-schauhauser-stadt-zuerich-zurigo-52549"
+        "it": "caposquadra-parchi-e-serre-stadt-zurich-zurich",
+        "en": "foreperson-parks-and-greenhouses-stadt-zurich-zurich",
+        "fr": "contremaitre-sse-des-parcs-et-des-serres-d-exposition-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -22408,11 +22598,19 @@
       "referenceNumber": "52549",
       "previousSlugsByLocale": {
         "it": [
+          "vorarbeiter-in-park-und-schauhauser-stadt-zuerich-zurigo-52549",
+          "vorarbeiter-in-park-e-schauhauser-stadt-zurich"
+        ],
+        "en": [
+          "vorarbeiter-in-park-und-schauhauser-stadt-zuerich-zurigo-52549"
+        ],
+        "fr": [
           "vorarbeiter-in-park-und-schauhauser-stadt-zuerich-zurigo-52549"
         ]
       },
       "previousSlugs": [
-        "vorarbeiter-in-park-und-schauhauser-stadt-zuerich-zurigo-52549"
+        "vorarbeiter-in-park-und-schauhauser-stadt-zuerich-zurigo-52549",
+        "vorarbeiter-in-park-e-schauhauser-stadt-zurich"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -22434,12 +22632,12 @@
     },
     {
       "id": "stadt-zuerich-604c219d6896",
-      "slug": "fachperson-betreuung-o-hortleitung-schule-ahorn-friedrich-stadt-zurich",
+      "slug": "specialista-in-assistenza-o-responsabile-del-doposcuola-scuola-ahorn-friedrich-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "fachperson-betreuung-oder-hortleitung-schule-ahorn-friedrich-stadt-zuerich-zurigo-52550",
-        "it": "fachperson-betreuung-o-hortleitung-schule-ahorn-friedrich-stadt-zurich",
-        "en": "fachperson-betreuung-oder-hortleitung-schule-ahorn-friedrich-stadt-zuerich-zurigo-52550",
-        "fr": "fachperson-betreuung-oder-hortleitung-schule-ahorn-friedrich-stadt-zuerich-zurigo-52550"
+        "it": "specialista-in-assistenza-o-responsabile-del-doposcuola-scuola-ahorn-friedrich-stadt-zurich-zurich",
+        "en": "care-specialist-or-head-of-after-school-care-ahorn-friedrich-school-stadt-zurich-zurich",
+        "fr": "specialiste-en-accompagnement-ou-responsable-du-service-parascolaire-de-l-ecole-ahorn-friedrich-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -22490,11 +22688,19 @@
       "referenceNumber": "52550",
       "previousSlugsByLocale": {
         "it": [
+          "fachperson-betreuung-oder-hortleitung-schule-ahorn-friedrich-stadt-zuerich-zurigo-52550",
+          "fachperson-betreuung-o-hortleitung-schule-ahorn-friedrich-stadt-zurich"
+        ],
+        "en": [
+          "fachperson-betreuung-oder-hortleitung-schule-ahorn-friedrich-stadt-zuerich-zurigo-52550"
+        ],
+        "fr": [
           "fachperson-betreuung-oder-hortleitung-schule-ahorn-friedrich-stadt-zuerich-zurigo-52550"
         ]
       },
       "previousSlugs": [
-        "fachperson-betreuung-oder-hortleitung-schule-ahorn-friedrich-stadt-zuerich-zurigo-52550"
+        "fachperson-betreuung-oder-hortleitung-schule-ahorn-friedrich-stadt-zuerich-zurigo-52550",
+        "fachperson-betreuung-o-hortleitung-schule-ahorn-friedrich-stadt-zurich"
       ],
       "salaryMin": 63000,
       "salaryMax": 116500,
@@ -22516,12 +22722,12 @@
     },
     {
       "id": "stadt-zuerich-431cf1ae97b3",
-      "slug": "ot-netzwerk-e-netzleittechniker-in-stadt-zurich",
+      "slug": "tecnico-a-di-reti-ot-e-sistemi-di-telecontrollo-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "ot-netzwerk-und-netzleittechniker-in-stadt-zuerich-zurigo-52551",
-        "it": "ot-netzwerk-e-netzleittechniker-in-stadt-zurich",
-        "en": "ot-netzwerk-und-netzleittechniker-in-stadt-zurich-zurich",
-        "fr": "ot-netzwerk-und-netzleittechniker-in-stadt-zurich-zurich"
+        "it": "tecnico-a-di-reti-ot-e-sistemi-di-telecontrollo-stadt-zurich-zurich",
+        "en": "ot-network-and-grid-control-technician-stadt-zurich-zurich",
+        "fr": "technicien-ne-ot-en-reseaux-et-conduite-de-reseau-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -22572,11 +22778,20 @@
       "referenceNumber": "52551",
       "previousSlugsByLocale": {
         "it": [
-          "ot-netzwerk-und-netzleittechniker-in-stadt-zuerich-zurigo-52551"
+          "ot-netzwerk-und-netzleittechniker-in-stadt-zuerich-zurigo-52551",
+          "ot-netzwerk-e-netzleittechniker-in-stadt-zurich"
+        ],
+        "en": [
+          "ot-netzwerk-und-netzleittechniker-in-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "ot-netzwerk-und-netzleittechniker-in-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "ot-netzwerk-und-netzleittechniker-in-stadt-zuerich-zurigo-52551"
+        "ot-netzwerk-und-netzleittechniker-in-stadt-zuerich-zurigo-52551",
+        "ot-netzwerk-e-netzleittechniker-in-stadt-zurich",
+        "ot-netzwerk-und-netzleittechniker-in-stadt-zurich-zurich"
       ],
       "salaryMin": 99000,
       "salaryMax": 151500,
@@ -22598,12 +22813,12 @@
     },
     {
       "id": "stadt-zuerich-53816f96a593",
-      "slug": "teamleiter-in-office-management-stadt-zuerich-zurigo-52559",
+      "slug": "responsabile-del-team-office-management-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "teamleiter-in-office-management-stadt-zuerich-zurigo-52559",
-        "it": "teamleiter-in-office-management-stadt-zuerich-zurigo-52559",
-        "en": "teamleiter-in-office-management-stadt-zuerich-zurigo-52559",
-        "fr": "teamleiter-in-office-management-stadt-zuerich-zurigo-52559"
+        "it": "responsabile-del-team-office-management-stadt-zurich-zurich",
+        "en": "team-lead-office-management-stadt-zurich-zurich",
+        "fr": "responsable-d-equipe-de-la-gestion-administrative-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -22668,7 +22883,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.619Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.619Z"
+      "firstSeenAt": "2026-12-16T22:34:46.619Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-office-management-stadt-zuerich-zurigo-52559"
+        ],
+        "en": [
+          "teamleiter-in-office-management-stadt-zuerich-zurigo-52559"
+        ],
+        "fr": [
+          "teamleiter-in-office-management-stadt-zuerich-zurigo-52559"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-129b6c9bb141",
@@ -22962,12 +23188,12 @@
     },
     {
       "id": "stadt-zuerich-c0105c3ff32a",
-      "slug": "sozialarbeiter-in-mieter-innen-buro-stadt-zuerich-zurigo-52531",
+      "slug": "assistente-sociale-dell-ufficio-inquilini-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "sozialarbeiter-in-mieter-innen-buro-stadt-zuerich-zurigo-52531",
-        "it": "sozialarbeiter-in-mieter-innen-buro-stadt-zuerich-zurigo-52531",
-        "en": "sozialarbeiter-in-mieter-innen-buro-stadt-zuerich-zurigo-52531",
-        "fr": "sozialarbeiter-in-mieter-innen-buro-stadt-zuerich-zurigo-52531"
+        "it": "assistente-sociale-dell-ufficio-inquilini-stadt-zurich-zurich",
+        "en": "social-worker-tenants-office-stadt-zurich-zurich",
+        "fr": "assistant-e-social-e-du-bureau-des-locataires-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -23032,16 +23258,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.619Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.619Z"
+      "firstSeenAt": "2026-12-16T22:34:46.619Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialarbeiter-in-mieter-innen-buro-stadt-zuerich-zurigo-52531"
+        ],
+        "en": [
+          "sozialarbeiter-in-mieter-innen-buro-stadt-zuerich-zurigo-52531"
+        ],
+        "fr": [
+          "sozialarbeiter-in-mieter-innen-buro-stadt-zuerich-zurigo-52531"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-c8bc3b53e590",
-      "slug": "facharbeiter-in-magazin-stadt-zuerich-zurigo-52538",
+      "slug": "operaio-a-specializzato-a-di-magazzino-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "facharbeiter-in-magazin-stadt-zuerich-zurigo-52538",
-        "it": "facharbeiter-in-magazin-stadt-zuerich-zurigo-52538",
-        "en": "facharbeiter-in-magazin-stadt-zuerich-zurigo-52538",
-        "fr": "facharbeiter-in-magazin-stadt-zuerich-zurigo-52538"
+        "it": "operaio-a-specializzato-a-di-magazzino-stadt-zurich-zurich",
+        "en": "skilled-warehouse-worker-stadt-zurich-zurich",
+        "fr": "ouvrier-ere-qualifie-e-d-entrepot-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -23106,7 +23343,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.619Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.619Z"
+      "firstSeenAt": "2026-12-16T22:34:46.619Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharbeiter-in-magazin-stadt-zuerich-zurigo-52538"
+        ],
+        "en": [
+          "facharbeiter-in-magazin-stadt-zuerich-zurigo-52538"
+        ],
+        "fr": [
+          "facharbeiter-in-magazin-stadt-zuerich-zurigo-52538"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-c294f710f178",
@@ -23631,8 +23879,8 @@
       "slugByLocale": {
         "de": "automobilmechaniker-in-mechatroniker-in-oder-diagnostiker-in-stadt-zuerich-zurigo-52565",
         "it": "automobilmechaniker-in-mechatroniker-in-o-diagnostiker-in-stadt-zurich",
-        "en": "automobilmechaniker-in-mechatroniker-in-oder-diagnostiker-in-stadt-zurich-zurich",
-        "fr": "automobilmechaniker-in-mechatroniker-in-oder-diagnostiker-in-stadt-zurich-zurich"
+        "en": "automotive-mechanic-mechatronics-technician-or-diagnostician-stadt-zurich-zurich",
+        "fr": "mecanicien-ne-automobile-mecatronicien-ne-automobile-ou-diagnosticien-ne-automobile-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -23684,10 +23932,17 @@
       "previousSlugsByLocale": {
         "it": [
           "automobilmechaniker-in-mechatroniker-in-oder-diagnostiker-in-stadt-zuerich-zurigo-52565"
+        ],
+        "en": [
+          "automobilmechaniker-in-mechatroniker-in-oder-diagnostiker-in-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "automobilmechaniker-in-mechatroniker-in-oder-diagnostiker-in-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "automobilmechaniker-in-mechatroniker-in-oder-diagnostiker-in-stadt-zuerich-zurigo-52565"
+        "automobilmechaniker-in-mechatroniker-in-oder-diagnostiker-in-stadt-zuerich-zurigo-52565",
+        "automobilmechaniker-in-mechatroniker-in-oder-diagnostiker-in-stadt-zurich-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -24423,12 +24678,12 @@
     },
     {
       "id": "stadt-zuerich-8fda83ebaa13",
-      "slug": "aushilfs-badangestellte-r-im-stundenlohn-stadt-zuerich-zurigo-52536",
+      "slug": "personale-ausiliario-della-piscina-retribuzione-oraria-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "aushilfs-badangestellte-r-im-stundenlohn-stadt-zuerich-zurigo-52536",
-        "it": "aushilfs-badangestellte-r-im-stundenlohn-stadt-zuerich-zurigo-52536",
-        "en": "aushilfs-badangestellte-r-im-stundenlohn-stadt-zuerich-zurigo-52536",
-        "fr": "aushilfs-badangestellte-r-im-stundenlohn-stadt-zuerich-zurigo-52536"
+        "it": "personale-ausiliario-della-piscina-retribuzione-oraria-stadt-zurich-zurich",
+        "en": "temporary-swimming-pool-attendant-hourly-wage-stadt-zurich-zurich",
+        "fr": "auxiliaire-des-bains-remuneration-horaire-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -24493,7 +24748,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.615Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.615Z"
+      "firstSeenAt": "2026-12-16T22:34:46.615Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aushilfs-badangestellte-r-im-stundenlohn-stadt-zuerich-zurigo-52536"
+        ],
+        "en": [
+          "aushilfs-badangestellte-r-im-stundenlohn-stadt-zuerich-zurigo-52536"
+        ],
+        "fr": [
+          "aushilfs-badangestellte-r-im-stundenlohn-stadt-zuerich-zurigo-52536"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-a32ad0282ee4",
@@ -24852,12 +25118,12 @@
     },
     {
       "id": "stadt-zuerich-b70d69fa3a63",
-      "slug": "hochschulpraktikant-in-data-governance-projektleitung-per-12-monate-stadt-zurich",
+      "slug": "tirocinante-universitario-a-in-data-governance-e-direzione-di-progetto-per-12-mesi-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "hochschulpraktikant-in-data-governance-projektleitung-fur-12-monate-stadt-zuerich-zurigo",
-        "it": "hochschulpraktikant-in-data-governance-projektleitung-per-12-monate-stadt-zurich",
-        "en": "hochschulpraktikant-in-data-governance-projektleitung-fur-12-monate-stadt-zurich-zurich",
-        "fr": "hochschulpraktikant-in-data-governance-projektleitung-fur-12-monate-stadt-zurich-zurich"
+        "it": "tirocinante-universitario-a-in-data-governance-e-direzione-di-progetto-per-12-mesi-stadt-zurich-zurich",
+        "en": "university-intern-data-governance-project-management-for-12-months-stadt-zurich-zurich",
+        "fr": "stagiaire-universitaire-en-gouvernance-des-donnees-et-gestion-de-projet-pour-12-mois-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -24908,11 +25174,20 @@
       "referenceNumber": "52568",
       "previousSlugsByLocale": {
         "it": [
-          "hochschulpraktikant-in-data-governance-projektleitung-fur-12-monate-stadt-zuerich-zurigo"
+          "hochschulpraktikant-in-data-governance-projektleitung-fur-12-monate-stadt-zuerich-zurigo",
+          "hochschulpraktikant-in-data-governance-projektleitung-per-12-monate-stadt-zurich"
+        ],
+        "en": [
+          "hochschulpraktikant-in-data-governance-projektleitung-fur-12-monate-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "hochschulpraktikant-in-data-governance-projektleitung-fur-12-monate-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "hochschulpraktikant-in-data-governance-projektleitung-fur-12-monate-stadt-zuerich-zurigo"
+        "hochschulpraktikant-in-data-governance-projektleitung-fur-12-monate-stadt-zuerich-zurigo",
+        "hochschulpraktikant-in-data-governance-projektleitung-per-12-monate-stadt-zurich",
+        "hochschulpraktikant-in-data-governance-projektleitung-fur-12-monate-stadt-zurich-zurich"
       ],
       "salaryMin": 99000,
       "salaryMax": 151500,
@@ -25017,12 +25292,12 @@
     },
     {
       "id": "stadt-zuerich-7fd92dbf2699",
-      "slug": "sozialpadagog-in-co-hortleitung-schule-weinberg-turner-stadt-zuerich-zurigo-52573",
+      "slug": "pedagogista-sociale-co-responsabile-del-doposcuola-scuola-weinberg-turner-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "sozialpadagog-in-co-hortleitung-schule-weinberg-turner-stadt-zuerich-zurigo-52573",
-        "it": "sozialpadagog-in-co-hortleitung-schule-weinberg-turner-stadt-zuerich-zurigo-52573",
-        "en": "sozialpadagog-in-co-hortleitung-schule-weinberg-turner-stadt-zuerich-zurigo-52573",
-        "fr": "sozialpadagog-in-co-hortleitung-schule-weinberg-turner-stadt-zuerich-zurigo-52573"
+        "it": "pedagogista-sociale-co-responsabile-del-doposcuola-scuola-weinberg-turner-stadt-zurich-zurich",
+        "en": "social-pedagogue-co-after-school-care-lead-weinberg-turner-school-stadt-zurich-zurich",
+        "fr": "educateur-rice-social-e-co-responsable-de-l-accueil-parascolaire-ecole-weinberg-turner-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -25087,7 +25362,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.614Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.614Z"
+      "firstSeenAt": "2026-12-16T22:34:46.614Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialpadagog-in-co-hortleitung-schule-weinberg-turner-stadt-zuerich-zurigo-52573"
+        ],
+        "en": [
+          "sozialpadagog-in-co-hortleitung-schule-weinberg-turner-stadt-zuerich-zurigo-52573"
+        ],
+        "fr": [
+          "sozialpadagog-in-co-hortleitung-schule-weinberg-turner-stadt-zuerich-zurigo-52573"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-8eebdf9d35f8",
@@ -25174,12 +25460,12 @@
     },
     {
       "id": "stadt-zuerich-e79f548a1519",
-      "slug": "betriebselektriker-in-stadt-zurich-zurich",
+      "slug": "elettricista-di-stabilimento-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "betriebselektriker-in-stadt-zuerich-zurigo-52577",
-        "it": "betriebselektriker-in-stadt-zurich-zurich",
-        "en": "betriebselektriker-in-stadt-zurich-zurich",
-        "fr": "betriebselektriker-in-stadt-zurich-zurich"
+        "it": "elettricista-di-stabilimento-stadt-zurich-zurich",
+        "en": "industrial-electrician-stadt-zurich-zurich",
+        "fr": "electricien-ne-d-exploitation-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -25230,11 +25516,19 @@
       "referenceNumber": "52577",
       "previousSlugsByLocale": {
         "it": [
-          "betriebselektriker-in-stadt-zuerich-zurigo-52577"
+          "betriebselektriker-in-stadt-zuerich-zurigo-52577",
+          "betriebselektriker-in-stadt-zurich-zurich"
+        ],
+        "en": [
+          "betriebselektriker-in-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "betriebselektriker-in-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "betriebselektriker-in-stadt-zuerich-zurigo-52577"
+        "betriebselektriker-in-stadt-zuerich-zurigo-52577",
+        "betriebselektriker-in-stadt-zurich-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -25256,12 +25550,12 @@
     },
     {
       "id": "stadt-zuerich-e1b18835d06d",
-      "slug": "technische-r-collaboratore-trice-in-elektro-elektromonteur-in-servicemonteur-in-stadt-zurich",
+      "slug": "tecnico-a-elettrico-a-elettricista-tecnico-a-di-assistenza-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "technische-r-mitarbeiter-in-elektro-elektromonteur-in-servicemonteur-in-stadt-zuerich",
-        "it": "technische-r-collaboratore-trice-in-elektro-elektromonteur-in-servicemonteur-in-stadt-zurich",
-        "en": "technische-r-mitarbeiter-in-elektro-elektromonteur-in-servicemonteur-in-stadt-zurich-zurich",
-        "fr": "technische-r-mitarbeiter-in-elektro-elektromonteur-in-servicemonteur-in-stadt-zurich-zurich"
+        "it": "tecnico-a-elettrico-a-elettricista-tecnico-a-di-assistenza-stadt-zurich-zurich",
+        "en": "technical-employee-electrical-electrical-installer-service-technician-stadt-zurich-zurich",
+        "fr": "collaborateur-rice-technique-en-electricite-electricien-ne-technicien-ne-de-service-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -25312,11 +25606,20 @@
       "referenceNumber": "52578",
       "previousSlugsByLocale": {
         "it": [
-          "technische-r-mitarbeiter-in-elektro-elektromonteur-in-servicemonteur-in-stadt-zuerich"
+          "technische-r-mitarbeiter-in-elektro-elektromonteur-in-servicemonteur-in-stadt-zuerich",
+          "technische-r-collaboratore-trice-in-elektro-elektromonteur-in-servicemonteur-in-stadt-zurich"
+        ],
+        "en": [
+          "technische-r-mitarbeiter-in-elektro-elektromonteur-in-servicemonteur-in-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "technische-r-mitarbeiter-in-elektro-elektromonteur-in-servicemonteur-in-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "technische-r-mitarbeiter-in-elektro-elektromonteur-in-servicemonteur-in-stadt-zuerich"
+        "technische-r-mitarbeiter-in-elektro-elektromonteur-in-servicemonteur-in-stadt-zuerich",
+        "technische-r-collaboratore-trice-in-elektro-elektromonteur-in-servicemonteur-in-stadt-zurich",
+        "technische-r-mitarbeiter-in-elektro-elektromonteur-in-servicemonteur-in-stadt-zurich-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -25338,12 +25641,12 @@
     },
     {
       "id": "stadt-zuerich-2fd4b9c99082",
-      "slug": "maler-in-stadt-zuerich-zurigo-52596",
+      "slug": "pittore-pittrice-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "maler-in-stadt-zuerich-zurigo-52596",
-        "it": "maler-in-stadt-zuerich-zurigo-52596",
-        "en": "maler-in-stadt-zuerich-zurigo-52596",
-        "fr": "maler-in-stadt-zuerich-zurigo-52596"
+        "it": "pittore-pittrice-stadt-zurich-zurich",
+        "en": "painter-stadt-zurich-zurich",
+        "fr": "peintre-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -25408,16 +25711,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.613Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.613Z"
+      "firstSeenAt": "2026-12-16T22:34:46.613Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-in-stadt-zuerich-zurigo-52596"
+        ],
+        "en": [
+          "maler-in-stadt-zuerich-zurigo-52596"
+        ],
+        "fr": [
+          "maler-in-stadt-zuerich-zurigo-52596"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-bf1549b80d81",
-      "slug": "primarlehrperson-schule-luchswiesen-befristet-januar-2027-bis-ende-juli-2027-8-wl-stadt-zurich",
+      "slug": "scuola-elementare-luchswiesen-limitata-a-gennaio-2027-fino-alla-fine-di-luglio-2027-8-wl-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "primarlehrperson-schule-luchswiesen-befristet-januar-2027-bis-ende-juli-2027-8-wl-stadt",
-        "it": "primarlehrperson-schule-luchswiesen-befristet-januar-2027-bis-ende-juli-2027-8-wl-stadt-zurich",
-        "en": "primarlehrperson-schule-luchswiesen-befristet-januar-2027-bis-ende-juli-2027-8-wl-stadt",
-        "fr": "primarlehrperson-schule-luchswiesen-befristet-januar-2027-bis-ende-juli-2027-8-wl-stadt"
+        "it": "scuola-elementare-luchswiesen-limitata-a-gennaio-2027-fino-alla-fine-di-luglio-2027-8-wl-stadt-zurich-zurich",
+        "en": "primary-teacher-school-luchswiesen-limited-to-january-2027-until-the-end-of-july-2027-8-wl-stadt-zurich-zurich",
+        "fr": "ecole-primaire-luchswiesen-limitee-a-janvier-2027-jusqu-a-la-fin-de-juillet-2027-8-wl-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -25469,11 +25783,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "primarlehrperson-schule-luchswiesen-befristet-januar-2027-bis-ende-juli-2027-8-wl-stadt",
+          "primarlehrperson-schule-luchswiesen-befristet-januar-2027-bis-ende-juli-2027-8-wl-stadt-zurich"
+        ],
+        "en": [
+          "primarlehrperson-schule-luchswiesen-befristet-januar-2027-bis-ende-juli-2027-8-wl-stadt"
+        ],
+        "fr": [
           "primarlehrperson-schule-luchswiesen-befristet-januar-2027-bis-ende-juli-2027-8-wl-stadt"
         ]
       },
       "previousSlugs": [
-        "primarlehrperson-schule-luchswiesen-befristet-januar-2027-bis-ende-juli-2027-8-wl-stadt"
+        "primarlehrperson-schule-luchswiesen-befristet-januar-2027-bis-ende-juli-2027-8-wl-stadt",
+        "primarlehrperson-schule-luchswiesen-befristet-januar-2027-bis-ende-juli-2027-8-wl-stadt-zurich"
       ],
       "salaryMin": 63000,
       "salaryMax": 116500,
@@ -25497,10 +25819,10 @@
       "id": "stadt-zuerich-34e41d8de79c",
       "slug": "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-stadt-zurich",
       "slugByLocale": {
-        "de": "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-stadt-zuerich-zurigo-52503",
+        "de": "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-stadt-zurich",
         "it": "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-stadt-zurich",
-        "en": "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-stadt-zuerich-zurigo-52503",
-        "fr": "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-stadt-zuerich-zurigo-52503"
+        "en": "qualified-nurse-psychosocial-caregiver-stadt-zurich-zurich",
+        "fr": "infirmier-ere-diplome-e-accompagnant-e-psychosocial-e-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -25551,6 +25873,15 @@
       "referenceNumber": "52503",
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-stadt-zuerich-zurigo-52503"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-stadt-zuerich-zurigo-52503"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-stadt-zuerich-zurigo-52503"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-stadt-zuerich-zurigo-52503"
         ]
       },
@@ -25923,8 +26254,8 @@
       "slugByLocale": {
         "de": "klassenlehrperson-fur-die-2-klasse-16-wl-stadt-zuerich-zurigo-52584",
         "it": "klassenlehrperson-per-la-2-klasse-16-wl-stadt-zurich",
-        "en": "klassenlehrperson-fur-die-2-klasse-16-wl-stadt-zurich-zurich",
-        "fr": "klassenlehrperson-fur-die-2-klasse-16-wl-stadt-zurich-zurich"
+        "en": "class-instructor-for-the-2nd-grade-16-wl-stadt-zurich-zurich",
+        "fr": "instructeur-de-classe-pour-la-deuxieme-annee-16-wl-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -25977,10 +26308,17 @@
       "previousSlugsByLocale": {
         "it": [
           "klassenlehrperson-fur-die-2-klasse-16-wl-stadt-zuerich-zurigo-52584"
+        ],
+        "en": [
+          "klassenlehrperson-fur-die-2-klasse-16-wl-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "klassenlehrperson-fur-die-2-klasse-16-wl-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "klassenlehrperson-fur-die-2-klasse-16-wl-stadt-zuerich-zurigo-52584"
+        "klassenlehrperson-fur-die-2-klasse-16-wl-stadt-zuerich-zurigo-52584",
+        "klassenlehrperson-fur-die-2-klasse-16-wl-stadt-zurich-zurich"
       ],
       "salaryMin": 63000,
       "salaryMax": 116500,
@@ -26255,12 +26593,12 @@
     },
     {
       "id": "stadt-zuerich-d4a5216c5c92",
-      "slug": "diplomierte-pflegefachperson-hf-standort-herzogenmuhle-stadt-zurich-zurich",
+      "slug": "infermiere-di-laurea-hf-sito-herzogenmuhle-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "diplomierte-pflegefachperson-hf-standort-herzogenmuhle-stadt-zuerich-zurigo-52585",
-        "it": "diplomierte-pflegefachperson-hf-standort-herzogenmuhle-stadt-zurich-zurich",
-        "en": "diplomierte-pflegefachperson-hf-standort-herzogenmuhle-stadt-zurich-zurich",
-        "fr": "diplomierte-pflegefachperson-hf-standort-herzogenmuhle-stadt-zurich-zurich"
+        "it": "infermiere-di-laurea-hf-sito-herzogenmuhle-stadt-zurich-zurich",
+        "en": "graduate-nurse-hf-site-herzogenmuhle-stadt-zurich-zurich",
+        "fr": "infirmiere-diplomee-hf-site-herzogenmuhle-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -26312,11 +26650,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "diplomierte-pflegefachperson-hf-standort-herzogenmuhle-stadt-zuerich-zurigo-52585"
+          "diplomierte-pflegefachperson-hf-standort-herzogenmuhle-stadt-zuerich-zurigo-52585",
+          "diplomierte-pflegefachperson-hf-standort-herzogenmuhle-stadt-zurich-zurich"
+        ],
+        "en": [
+          "diplomierte-pflegefachperson-hf-standort-herzogenmuhle-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "diplomierte-pflegefachperson-hf-standort-herzogenmuhle-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "diplomierte-pflegefachperson-hf-standort-herzogenmuhle-stadt-zuerich-zurigo-52585"
+        "diplomierte-pflegefachperson-hf-standort-herzogenmuhle-stadt-zuerich-zurigo-52585",
+        "diplomierte-pflegefachperson-hf-standort-herzogenmuhle-stadt-zurich-zurich"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -26338,12 +26684,12 @@
     },
     {
       "id": "stadt-zuerich-e2eef6a053c5",
-      "slug": "klassenlehrpersonen-1-sek-a-tagesschule-wolfsblick-stadt-zurich-zurich",
+      "slug": "insegnanti-di-classe-1-sec-a-scuola-diurna-wolfsblick-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "klassenlehrpersonen-1-sek-a-tagesschule-wolfsblick-stadt-zuerich-zurigo-52583",
-        "it": "klassenlehrpersonen-1-sek-a-tagesschule-wolfsblick-stadt-zurich-zurich",
-        "en": "klassenlehrpersonen-1-sek-a-tagesschule-wolfsblick-stadt-zurich-zurich",
-        "fr": "klassenlehrpersonen-1-sek-a-tagesschule-wolfsblick-stadt-zurich-zurich"
+        "it": "insegnanti-di-classe-1-sec-a-scuola-diurna-wolfsblick-stadt-zurich-zurich",
+        "en": "class-teachers-1-sec-a-day-school-wolfsblick-stadt-zurich-zurich",
+        "fr": "professeurs-de-classe-1-sec-a-ecole-de-jour-wolfsblick-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -26394,11 +26740,19 @@
       "referenceNumber": "52583",
       "previousSlugsByLocale": {
         "it": [
-          "klassenlehrpersonen-1-sek-a-tagesschule-wolfsblick-stadt-zuerich-zurigo-52583"
+          "klassenlehrpersonen-1-sek-a-tagesschule-wolfsblick-stadt-zuerich-zurigo-52583",
+          "klassenlehrpersonen-1-sek-a-tagesschule-wolfsblick-stadt-zurich-zurich"
+        ],
+        "en": [
+          "klassenlehrpersonen-1-sek-a-tagesschule-wolfsblick-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "klassenlehrpersonen-1-sek-a-tagesschule-wolfsblick-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "klassenlehrpersonen-1-sek-a-tagesschule-wolfsblick-stadt-zuerich-zurigo-52583"
+        "klassenlehrpersonen-1-sek-a-tagesschule-wolfsblick-stadt-zuerich-zurigo-52583",
+        "klassenlehrpersonen-1-sek-a-tagesschule-wolfsblick-stadt-zurich-zurich"
       ],
       "salaryMin": 63000,
       "salaryMax": 116500,
@@ -26425,7 +26779,7 @@
         "de": "abteilungsleiter-in-sap-competence-center-stadt-zuerich-zurigo-52236",
         "it": "abteilungsleiter-in-sap-competence-center-stadt-zurich-zurich",
         "en": "abteilungsleiter-in-sap-competence-center-stadt-zurich-zurich",
-        "fr": "abteilungsleiter-in-sap-competence-center-stadt-zurich-zurich"
+        "fr": "responsable-du-departement-du-centre-de-competences-sap-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -26477,6 +26831,9 @@
       "previousSlugsByLocale": {
         "it": [
           "abteilungsleiter-in-sap-competence-center-stadt-zuerich-zurigo-52236"
+        ],
+        "fr": [
+          "abteilungsleiter-in-sap-competence-center-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
@@ -26502,12 +26859,12 @@
     },
     {
       "id": "stadt-zuerich-973b28502f96",
-      "slug": "brunnenwarter-in-stadt-zuerich-zurigo-52580",
+      "slug": "addetto-a-alla-manutenzione-delle-fontane-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "brunnenwarter-in-stadt-zuerich-zurigo-52580",
-        "it": "brunnenwarter-in-stadt-zuerich-zurigo-52580",
-        "en": "brunnenwarter-in-stadt-zuerich-zurigo-52580",
-        "fr": "brunnenwarter-in-stadt-zuerich-zurigo-52580"
+        "it": "addetto-a-alla-manutenzione-delle-fontane-stadt-zurich-zurich",
+        "en": "fountain-maintenance-worker-stadt-zurich-zurich",
+        "fr": "fontainier-fontainiere-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -26572,16 +26929,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.611Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.611Z"
+      "firstSeenAt": "2026-12-16T22:34:46.611Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "brunnenwarter-in-stadt-zuerich-zurigo-52580"
+        ],
+        "en": [
+          "brunnenwarter-in-stadt-zuerich-zurigo-52580"
+        ],
+        "fr": [
+          "brunnenwarter-in-stadt-zuerich-zurigo-52580"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-920ab8fb1480",
-      "slug": "sozialpadagog-in-schule-gubel-stadt-zuerich-zurigo-52581",
+      "slug": "educatore-educatrice-sociale-scuola-gubel-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "sozialpadagog-in-schule-gubel-stadt-zuerich-zurigo-52581",
-        "it": "sozialpadagog-in-schule-gubel-stadt-zuerich-zurigo-52581",
-        "en": "sozialpadagog-in-schule-gubel-stadt-zuerich-zurigo-52581",
-        "fr": "sozialpadagog-in-schule-gubel-stadt-zuerich-zurigo-52581"
+        "it": "educatore-educatrice-sociale-scuola-gubel-stadt-zurich-zurich",
+        "en": "social-pedagogue-gubel-school-stadt-zurich-zurich",
+        "fr": "educateur-educatrice-social-e-ecole-gubel-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -26646,16 +27014,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.611Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.611Z"
+      "firstSeenAt": "2026-12-16T22:34:46.611Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialpadagog-in-schule-gubel-stadt-zuerich-zurigo-52581"
+        ],
+        "en": [
+          "sozialpadagog-in-schule-gubel-stadt-zuerich-zurigo-52581"
+        ],
+        "fr": [
+          "sozialpadagog-in-schule-gubel-stadt-zuerich-zurigo-52581"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-087c2fd2b1c6",
-      "slug": "ersatzmitglied-kesb-fachbereich-soziale-arbeit-stadt-zuerich-zurigo-52617",
+      "slug": "membro-sostituto-kesb-facolta-di-lavoro-sociale-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "ersatzmitglied-kesb-fachbereich-soziale-arbeit-stadt-zuerich-zurigo-52617",
-        "it": "ersatzmitglied-kesb-fachbereich-soziale-arbeit-stadt-zuerich-zurigo-52617",
-        "en": "ersatzmitglied-kesb-fachbereich-soziale-arbeit-stadt-zuerich-zurigo-52617",
-        "fr": "ersatzmitglied-kesb-fachbereich-soziale-arbeit-stadt-zuerich-zurigo-52617"
+        "it": "membro-sostituto-kesb-facolta-di-lavoro-sociale-stadt-zurich-zurich",
+        "en": "substitute-member-kesb-faculty-of-social-work-stadt-zurich-zurich",
+        "fr": "membre-suppleant-kesb-faculte-de-travail-social-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -26720,7 +27099,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.610Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.610Z"
+      "firstSeenAt": "2026-12-16T22:34:46.610Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ersatzmitglied-kesb-fachbereich-soziale-arbeit-stadt-zuerich-zurigo-52617"
+        ],
+        "en": [
+          "ersatzmitglied-kesb-fachbereich-soziale-arbeit-stadt-zuerich-zurigo-52617"
+        ],
+        "fr": [
+          "ersatzmitglied-kesb-fachbereich-soziale-arbeit-stadt-zuerich-zurigo-52617"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-075335435654",
@@ -27161,12 +27551,12 @@
     },
     {
       "id": "stadt-zuerich-85e32f7229a7",
-      "slug": "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-befristet-stadt-zurich",
+      "slug": "infermiere-a-diplomato-a-assistente-psicosociale-a-tempo-determinato-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-befristet-stadt-zuerich-zurigo-52604",
-        "it": "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-befristet-stadt-zurich",
-        "en": "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-befristet-stadt-zuerich-zurigo-52604",
-        "fr": "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-befristet-stadt-zuerich-zurigo-52604"
+        "it": "infermiere-a-diplomato-a-assistente-psicosociale-a-tempo-determinato-stadt-zurich-zurich",
+        "en": "qualified-nurse-psychosocial-support-worker-fixed-term-stadt-zurich-zurich",
+        "fr": "infirmier-ere-diplome-e-accompagnant-e-psychosocial-e-a-duree-determinee-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -27217,11 +27607,19 @@
       "referenceNumber": "52604",
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-befristet-stadt-zuerich-zurigo-52604",
+          "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-befristet-stadt-zurich"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-befristet-stadt-zuerich-zurigo-52604"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-befristet-stadt-zuerich-zurigo-52604"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-befristet-stadt-zuerich-zurigo-52604"
+        "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-befristet-stadt-zuerich-zurigo-52604",
+        "dipl-pflegefachfrau-mann-psychosoziale-r-betreuer-in-befristet-stadt-zurich"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -27243,12 +27641,12 @@
     },
     {
       "id": "stadt-zuerich-737544536f6a",
-      "slug": "co-sl-nordstrasse-stadt-zuerich-zurigo-52614",
+      "slug": "co-direzione-scolastica-nordstrasse-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "co-sl-nordstrasse-stadt-zuerich-zurigo-52614",
-        "it": "co-sl-nordstrasse-stadt-zuerich-zurigo-52614",
-        "en": "co-sl-nordstrasse-stadt-zuerich-zurigo-52614",
-        "fr": "co-sl-nordstrasse-stadt-zuerich-zurigo-52614"
+        "it": "co-direzione-scolastica-nordstrasse-stadt-zurich-zurich",
+        "en": "co-head-nordstrasse-stadt-zurich-zurich",
+        "fr": "co-responsable-du-site-nordstrasse-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -27313,16 +27711,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.609Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.609Z"
+      "firstSeenAt": "2026-12-16T22:34:46.609Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "co-sl-nordstrasse-stadt-zuerich-zurigo-52614"
+        ],
+        "en": [
+          "co-sl-nordstrasse-stadt-zuerich-zurigo-52614"
+        ],
+        "fr": [
+          "co-sl-nordstrasse-stadt-zuerich-zurigo-52614"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-dfdfc0167704",
-      "slug": "leiter-in-dienstgruppe-berufsfeuerwehr-3-stadt-zurich",
+      "slug": "responsabile-del-gruppo-di-servizio-dei-vigili-del-fuoco-professionisti-3-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "leiter-in-dienstgruppe-berufsfeuerwehr-3-stadt-zuerich-zurigo-52599",
-        "it": "leiter-in-dienstgruppe-berufsfeuerwehr-3-stadt-zurich",
-        "en": "leiter-in-dienstgruppe-berufsfeuerwehr-3-stadt-zurich-zurich",
-        "fr": "leiter-in-dienstgruppe-berufsfeuerwehr-3-stadt-zurich-zurich"
+        "it": "responsabile-del-gruppo-di-servizio-dei-vigili-del-fuoco-professionisti-3-stadt-zurich-zurich",
+        "en": "head-of-shift-group-professional-fire-brigade-3-stadt-zurich-zurich",
+        "fr": "responsable-du-groupe-de-service-des-pompiers-professionnels-3-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -27373,11 +27782,20 @@
       "referenceNumber": "52599",
       "previousSlugsByLocale": {
         "it": [
-          "leiter-in-dienstgruppe-berufsfeuerwehr-3-stadt-zuerich-zurigo-52599"
+          "leiter-in-dienstgruppe-berufsfeuerwehr-3-stadt-zuerich-zurigo-52599",
+          "leiter-in-dienstgruppe-berufsfeuerwehr-3-stadt-zurich"
+        ],
+        "en": [
+          "leiter-in-dienstgruppe-berufsfeuerwehr-3-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "leiter-in-dienstgruppe-berufsfeuerwehr-3-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "leiter-in-dienstgruppe-berufsfeuerwehr-3-stadt-zuerich-zurigo-52599"
+        "leiter-in-dienstgruppe-berufsfeuerwehr-3-stadt-zuerich-zurigo-52599",
+        "leiter-in-dienstgruppe-berufsfeuerwehr-3-stadt-zurich",
+        "leiter-in-dienstgruppe-berufsfeuerwehr-3-stadt-zurich-zurich"
       ],
       "salaryMin": 101500,
       "salaryMax": 154000,
@@ -27399,12 +27817,12 @@
     },
     {
       "id": "stadt-zuerich-e6f5cc86b9ce",
-      "slug": "fachlehrperson-sport-per-eine-5-klasse-con-3-wl-e-1-wl-aufgabenstunde-stadt-zurich",
+      "slug": "insegnante-specialista-di-educazione-fisica-per-una-classe-quinta-con-3-lezioni-settimanali-e-1-lezione-settimanale-di",
       "slugByLocale": {
         "de": "fachlehrperson-sport-fur-eine-5-klasse-mit-3-wl-und-1-wl-aufgabenstunde-stadt-zuerich",
-        "it": "fachlehrperson-sport-per-eine-5-klasse-con-3-wl-e-1-wl-aufgabenstunde-stadt-zurich",
-        "en": "fachlehrperson-sport-fur-eine-5-klasse-mit-3-wl-und-1-wl-aufgabenstunde-stadt-zuerich",
-        "fr": "fachlehrperson-sport-fur-eine-5-klasse-mit-3-wl-und-1-wl-aufgabenstunde-stadt-zuerich"
+        "it": "insegnante-specialista-di-educazione-fisica-per-una-classe-quinta-con-3-lezioni-settimanali-e-1-lezione-settimanale-di",
+        "en": "specialist-instructor-sport-for-a-5th-class-with-3-wl-and-1-wl-task-hour-stadt-zurich-zurich",
+        "fr": "instructeur-specialise-sport-pour-une-5eme-classe-avec-3-wl-et-1-wl-heure-de-travail-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -27455,11 +27873,19 @@
       "referenceNumber": "52607",
       "previousSlugsByLocale": {
         "it": [
+          "fachlehrperson-sport-fur-eine-5-klasse-mit-3-wl-und-1-wl-aufgabenstunde-stadt-zuerich",
+          "fachlehrperson-sport-per-eine-5-klasse-con-3-wl-e-1-wl-aufgabenstunde-stadt-zurich"
+        ],
+        "en": [
+          "fachlehrperson-sport-fur-eine-5-klasse-mit-3-wl-und-1-wl-aufgabenstunde-stadt-zuerich"
+        ],
+        "fr": [
           "fachlehrperson-sport-fur-eine-5-klasse-mit-3-wl-und-1-wl-aufgabenstunde-stadt-zuerich"
         ]
       },
       "previousSlugs": [
-        "fachlehrperson-sport-fur-eine-5-klasse-mit-3-wl-und-1-wl-aufgabenstunde-stadt-zuerich"
+        "fachlehrperson-sport-fur-eine-5-klasse-mit-3-wl-und-1-wl-aufgabenstunde-stadt-zuerich",
+        "fachlehrperson-sport-per-eine-5-klasse-con-3-wl-e-1-wl-aufgabenstunde-stadt-zurich"
       ],
       "salaryMin": 63000,
       "salaryMax": 116500,
@@ -27481,12 +27907,12 @@
     },
     {
       "id": "stadt-zuerich-d027d65be85d",
-      "slug": "sozialpadagoge-in-o-lehrperson-con-sozialpadagogischer-erfahrung-kappeli-primar-stadt-zurich",
+      "slug": "educatore-educatrice-sociale-o-docente-con-esperienza-in-pedagogia-sociale-kappeli-primar-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "sozialpadagoge-in-oder-lehrperson-mit-sozialpadagogischer-erfahrung-kappeli-primar-stadt",
-        "it": "sozialpadagoge-in-o-lehrperson-con-sozialpadagogischer-erfahrung-kappeli-primar-stadt-zurich",
-        "en": "sozialpadagoge-in-oder-lehrperson-mit-sozialpadagogischer-erfahrung-kappeli-primar-stadt",
-        "fr": "sozialpadagoge-in-oder-lehrperson-mit-sozialpadagogischer-erfahrung-kappeli-primar-stadt"
+        "it": "educatore-educatrice-sociale-o-docente-con-esperienza-in-pedagogia-sociale-kappeli-primar-stadt-zurich-zurich",
+        "en": "social-educator-or-teacher-with-socio-pedagogical-experience-kappeli-primar-stadt-zurich-zurich",
+        "fr": "educateur-social-ou-enseignant-ayant-une-experience-sociopedagogique-kappeli-primar-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -27537,11 +27963,19 @@
       "referenceNumber": "52605",
       "previousSlugsByLocale": {
         "it": [
+          "sozialpadagoge-in-oder-lehrperson-mit-sozialpadagogischer-erfahrung-kappeli-primar-stadt",
+          "sozialpadagoge-in-o-lehrperson-con-sozialpadagogischer-erfahrung-kappeli-primar-stadt-zurich"
+        ],
+        "en": [
+          "sozialpadagoge-in-oder-lehrperson-mit-sozialpadagogischer-erfahrung-kappeli-primar-stadt"
+        ],
+        "fr": [
           "sozialpadagoge-in-oder-lehrperson-mit-sozialpadagogischer-erfahrung-kappeli-primar-stadt"
         ]
       },
       "previousSlugs": [
-        "sozialpadagoge-in-oder-lehrperson-mit-sozialpadagogischer-erfahrung-kappeli-primar-stadt"
+        "sozialpadagoge-in-oder-lehrperson-mit-sozialpadagogischer-erfahrung-kappeli-primar-stadt",
+        "sozialpadagoge-in-o-lehrperson-con-sozialpadagogischer-erfahrung-kappeli-primar-stadt-zurich"
       ],
       "salaryMin": 63000,
       "salaryMax": 116500,
@@ -27563,12 +27997,12 @@
     },
     {
       "id": "stadt-zuerich-22ca44a7708e",
-      "slug": "leiter-in-verteilung-mitglied-der-geschaftsleitung-stadt-zurich",
+      "slug": "responsabile-della-distribuzione-membro-della-direzione-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "leiter-in-verteilung-mitglied-der-geschaftsleitung-stadt-zuerich-zurigo-52608",
-        "it": "leiter-in-verteilung-mitglied-der-geschaftsleitung-stadt-zurich",
-        "en": "leiter-in-verteilung-mitglied-der-geschaftsleitung-stadt-zurich-zurich",
-        "fr": "leiter-in-verteilung-mitglied-der-geschaftsleitung-stadt-zurich-zurich"
+        "it": "responsabile-della-distribuzione-membro-della-direzione-stadt-zurich-zurich",
+        "en": "distribution-manager-member-of-the-executive-management-team-stadt-zurich-zurich",
+        "fr": "responsable-de-la-distribution-membre-de-la-direction-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -27619,11 +28053,20 @@
       "referenceNumber": "52608",
       "previousSlugsByLocale": {
         "it": [
-          "leiter-in-verteilung-mitglied-der-geschaftsleitung-stadt-zuerich-zurigo-52608"
+          "leiter-in-verteilung-mitglied-der-geschaftsleitung-stadt-zuerich-zurigo-52608",
+          "leiter-in-verteilung-mitglied-der-geschaftsleitung-stadt-zurich"
+        ],
+        "en": [
+          "leiter-in-verteilung-mitglied-der-geschaftsleitung-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "leiter-in-verteilung-mitglied-der-geschaftsleitung-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "leiter-in-verteilung-mitglied-der-geschaftsleitung-stadt-zuerich-zurigo-52608"
+        "leiter-in-verteilung-mitglied-der-geschaftsleitung-stadt-zuerich-zurigo-52608",
+        "leiter-in-verteilung-mitglied-der-geschaftsleitung-stadt-zurich",
+        "leiter-in-verteilung-mitglied-der-geschaftsleitung-stadt-zurich-zurich"
       ],
       "salaryMin": 140000,
       "salaryMax": 214000,
@@ -27645,12 +28088,12 @@
     },
     {
       "id": "stadt-zuerich-b3ac0129f98a",
-      "slug": "psycholog-in-psychotherapeut-in-stadt-zurich-zurich",
+      "slug": "psicologo-a-psicoterapeuta-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "psycholog-in-psychotherapeut-in-stadt-zuerich-zurigo-52587",
-        "it": "psycholog-in-psychotherapeut-in-stadt-zurich-zurich",
-        "en": "psycholog-in-psychotherapeut-in-stadt-zurich-zurich",
-        "fr": "psycholog-in-psychotherapeut-in-stadt-zurich-zurich"
+        "it": "psicologo-a-psicoterapeuta-stadt-zurich-zurich",
+        "en": "psychologist-psychotherapist-stadt-zurich-zurich",
+        "fr": "psychologue-psychotherapeute-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -27701,11 +28144,19 @@
       "referenceNumber": "52587",
       "previousSlugsByLocale": {
         "it": [
-          "psycholog-in-psychotherapeut-in-stadt-zuerich-zurigo-52587"
+          "psycholog-in-psychotherapeut-in-stadt-zuerich-zurigo-52587",
+          "psycholog-in-psychotherapeut-in-stadt-zurich-zurich"
+        ],
+        "en": [
+          "psycholog-in-psychotherapeut-in-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "psycholog-in-psychotherapeut-in-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "psycholog-in-psychotherapeut-in-stadt-zuerich-zurigo-52587"
+        "psycholog-in-psychotherapeut-in-stadt-zuerich-zurigo-52587",
+        "psycholog-in-psychotherapeut-in-stadt-zurich-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -27727,12 +28178,12 @@
     },
     {
       "id": "stadt-zuerich-43877224ce44",
-      "slug": "sozialpadagoge-in-70-stadt-zuerich-zurigo-52606",
+      "slug": "pedagoga-sociale-70-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "sozialpadagoge-in-70-stadt-zuerich-zurigo-52606",
-        "it": "sozialpadagoge-in-70-stadt-zuerich-zurigo-52606",
-        "en": "sozialpadagoge-in-70-stadt-zuerich-zurigo-52606",
-        "fr": "sozialpadagoge-in-70-stadt-zuerich-zurigo-52606"
+        "it": "pedagoga-sociale-70-stadt-zurich-zurich",
+        "en": "social-pedagogue-70-stadt-zurich-zurich",
+        "fr": "pedagogue-sociale-70-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -27797,16 +28248,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.607Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.607Z"
+      "firstSeenAt": "2026-12-16T22:34:46.607Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialpadagoge-in-70-stadt-zuerich-zurigo-52606"
+        ],
+        "en": [
+          "sozialpadagoge-in-70-stadt-zuerich-zurigo-52606"
+        ],
+        "fr": [
+          "sozialpadagoge-in-70-stadt-zuerich-zurigo-52606"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-9759d76857a3",
-      "slug": "hortleitung-o-erfahrene-fachperson-betreuung-50-stadt-zurich",
+      "slug": "responsabile-del-doposcuola-o-professionista-esperto-a-nell-assistenza-50-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "hortleitung-oder-erfahrene-fachperson-betreuung-50-stadt-zuerich-zurigo-52609",
-        "it": "hortleitung-o-erfahrene-fachperson-betreuung-50-stadt-zurich",
-        "en": "hortleitung-oder-erfahrene-fachperson-betreuung-50-stadt-zuerich-zurigo-52609",
-        "fr": "hortleitung-oder-erfahrene-fachperson-betreuung-50-stadt-zuerich-zurigo-52609"
+        "it": "responsabile-del-doposcuola-o-professionista-esperto-a-nell-assistenza-50-stadt-zurich-zurich",
+        "en": "after-school-care-director-or-experienced-childcare-professional-50-stadt-zurich-zurich",
+        "fr": "responsable-d-accueil-parascolaire-ou-professionnel-le-experimente-e-de-l-accompagnement-socio-educatif-50-stadt-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -27857,11 +28319,19 @@
       "referenceNumber": "52609",
       "previousSlugsByLocale": {
         "it": [
+          "hortleitung-oder-erfahrene-fachperson-betreuung-50-stadt-zuerich-zurigo-52609",
+          "hortleitung-o-erfahrene-fachperson-betreuung-50-stadt-zurich"
+        ],
+        "en": [
+          "hortleitung-oder-erfahrene-fachperson-betreuung-50-stadt-zuerich-zurigo-52609"
+        ],
+        "fr": [
           "hortleitung-oder-erfahrene-fachperson-betreuung-50-stadt-zuerich-zurigo-52609"
         ]
       },
       "previousSlugs": [
-        "hortleitung-oder-erfahrene-fachperson-betreuung-50-stadt-zuerich-zurigo-52609"
+        "hortleitung-oder-erfahrene-fachperson-betreuung-50-stadt-zuerich-zurigo-52609",
+        "hortleitung-o-erfahrene-fachperson-betreuung-50-stadt-zurich"
       ],
       "salaryMin": 31500,
       "salaryMax": 58300,
@@ -28056,12 +28526,12 @@
     },
     {
       "id": "stadt-zuerich-e26c3082341b",
-      "slug": "oberarzt-in-im-geriatrischen-dienst-standort-gehrenholz-stadt-zuerich-zurigo-52598",
+      "slug": "medico-dirigente-nel-servizio-geriatrico-sede-di-gehrenholz-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "oberarzt-in-im-geriatrischen-dienst-standort-gehrenholz-stadt-zuerich-zurigo-52598",
-        "it": "oberarzt-in-im-geriatrischen-dienst-standort-gehrenholz-stadt-zuerich-zurigo-52598",
-        "en": "oberarzt-in-im-geriatrischen-dienst-standort-gehrenholz-stadt-zuerich-zurigo-52598",
-        "fr": "oberarzt-in-im-geriatrischen-dienst-standort-gehrenholz-stadt-zuerich-zurigo-52598"
+        "it": "medico-dirigente-nel-servizio-geriatrico-sede-di-gehrenholz-stadt-zurich-zurich",
+        "en": "senior-physician-in-the-geriatric-service-gehrenholz-location-stadt-zurich-zurich",
+        "fr": "medecin-adjoint-e-au-service-de-geriatrie-site-de-gehrenholz-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -28126,7 +28596,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:34:46.606Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:34:46.606Z"
+      "firstSeenAt": "2026-12-16T22:34:46.606Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarzt-in-im-geriatrischen-dienst-standort-gehrenholz-stadt-zuerich-zurigo-52598"
+        ],
+        "en": [
+          "oberarzt-in-im-geriatrischen-dienst-standort-gehrenholz-stadt-zuerich-zurigo-52598"
+        ],
+        "fr": [
+          "oberarzt-in-im-geriatrischen-dienst-standort-gehrenholz-stadt-zuerich-zurigo-52598"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-d76587e12442",
@@ -28569,12 +29050,12 @@
     },
     {
       "id": "stadt-zuerich-6ef46da745f8",
-      "slug": "bauleiter-in-bauingenieur-in-stadt-zurich",
+      "slug": "responsabile-di-cantiere-ingegnere-a-civile-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "bauleiter-in-bauingenieur-in-stadt-zuerich-zurigo-47208",
-        "it": "bauleiter-in-bauingenieur-in-stadt-zurich",
-        "en": "bauleiter-in-bauingenieur-in-stadt-zuerich-zurigo-47208",
-        "fr": "bauleiter-in-bauingenieur-in-stadt-zuerich-zurigo-47208"
+        "it": "responsabile-di-cantiere-ingegnere-a-civile-stadt-zurich-zurich",
+        "en": "construction-manager-civil-engineer-stadt-zurich-zurich",
+        "fr": "chef-fe-de-chantier-ingenieur-e-en-genie-civil-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -28625,11 +29106,19 @@
       "referenceNumber": "47208",
       "previousSlugsByLocale": {
         "it": [
+          "bauleiter-in-bauingenieur-in-stadt-zuerich-zurigo-47208",
+          "bauleiter-in-bauingenieur-in-stadt-zurich"
+        ],
+        "en": [
+          "bauleiter-in-bauingenieur-in-stadt-zuerich-zurigo-47208"
+        ],
+        "fr": [
           "bauleiter-in-bauingenieur-in-stadt-zuerich-zurigo-47208"
         ]
       },
       "previousSlugs": [
-        "bauleiter-in-bauingenieur-in-stadt-zuerich-zurigo-47208"
+        "bauleiter-in-bauingenieur-in-stadt-zuerich-zurigo-47208",
+        "bauleiter-in-bauingenieur-in-stadt-zurich"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -34324,9 +34813,9 @@
     },
     {
       "id": "stadt-zuerich-2390646ea325",
-      "slug": "applicazione-spontanea-dipl-infermiera-hf-varie-localita-stadt-zurich-zurich-747c0c8694",
+      "slug": "applicazione-spontanea-dipl-infermiera-hf-varie-localita-stadt-zurich-zurich",
       "slugByLocale": {
-        "it": "applicazione-spontanea-dipl-infermiera-hf-varie-localita-stadt-zurich-zurich-747c0c8694",
+        "it": "applicazione-spontanea-dipl-infermiera-hf-varie-localita-stadt-zurich-zurich",
         "en": "spontaneous-application-dipl-nurse-hf-various-locations-stadt-zurich-zurich",
         "de": "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zuerich-zurigo-36866",
         "fr": "application-spontanee-dipl-infirmiere-hf-divers-endroits-stadt-zurich-zurich"
@@ -34379,13 +34868,13 @@
       "previousSlugs": [
         "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zuerich-zurigo-36866",
         "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zurich-zurich",
-        "applicazione-spontanea-dipl-infermiera-hf-varie-localita-stadt-zurich-zurich"
+        "applicazione-spontanea-dipl-infermiera-hf-varie-localita-stadt-zurich-zurich-747c0c8694"
       ],
       "previousSlugsByLocale": {
         "it": [
           "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zuerich-zurigo-36866",
           "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zurich-zurich",
-          "applicazione-spontanea-dipl-infermiera-hf-varie-localita-stadt-zurich-zurich"
+          "applicazione-spontanea-dipl-infermiera-hf-varie-localita-stadt-zurich-zurich-747c0c8694"
         ]
       },
       "firstSeenAt": "2026-09-01T16:12:36.174Z",

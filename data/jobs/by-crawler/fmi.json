@@ -3304,7 +3304,7 @@
       "slugByLocale": {
         "it": "professionista-hf-fh-90-spitaler-fmi-ag-unterseen",
         "en": "care-professional-hf-fh-90-spitaler-fmi-ag-unterseen",
-        "de": "pflegefachperson-hf-fh-90-fmi-unterseen",
+        "de": "pflegefachperson-hf-fh-90-spitaler-fmi-ag-unterseen",
         "fr": "professionnel-de-soins-hf-fh-90-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
@@ -3351,7 +3351,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "pflegefachperson-hf-fh-90-spitaler-fmi-ag-unterseen"
+          "pflegefachperson-hf-fh-90-fmi-unterseen"
         ],
         "it": [
           "pflegefachperson-hf-fh-90-fmi-unterseen",
@@ -4499,7 +4499,7 @@
       "slugByLocale": {
         "it": "professionista-hf-30-50-spitaler-fmi-ag-frutigen",
         "en": "care-professional-hf-30-50-spitaler-fmi-ag-frutigen",
-        "de": "pflegefachperson-hf-30-50-fmi-frutigen",
+        "de": "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen",
         "fr": "professionnel-de-soins-hf-30-50-spitaler-fmi-ag-frutigen"
       },
       "company": "Spitäler fmi AG",
@@ -4546,7 +4546,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen"
+          "pflegefachperson-hf-30-50-fmi-frutigen"
         ],
         "it": [
           "pflegefachperson-hf-30-50-fmi-frutigen",
@@ -4670,12 +4670,12 @@
     },
     {
       "id": "fmi-c9f72ddc0f29",
-      "slug": "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen",
+      "slug": "assistente-medico-assistente-medico-radiologia-100-spitaler-fmi-ag-unterseen",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen",
-        "it": "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen",
-        "en": "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen",
-        "fr": "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen"
+        "it": "assistente-medico-assistente-medico-radiologia-100-spitaler-fmi-ag-unterseen",
+        "en": "assistant-doctor-assistant-doctor-radiology-100-spitaler-fmi-ag-unterseen",
+        "fr": "assistant-medecin-assistant-medecin-radiologie-100-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -4737,16 +4737,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:58:54.660Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:58:54.660Z"
+      "firstSeenAt": "2026-12-16T22:58:54.660Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen"
+        ]
+      }
     },
     {
       "id": "fmi-937971870c14",
-      "slug": "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen",
+      "slug": "impieghi-individuali-assistente-alla-cura-nel-pool-di-assistenza-spitaler-fmi-ag-unterseen",
       "slugByLocale": {
         "de": "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen",
-        "it": "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen",
-        "en": "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen",
-        "fr": "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen"
+        "it": "impieghi-individuali-assistente-alla-cura-nel-pool-di-assistenza-spitaler-fmi-ag-unterseen",
+        "en": "individual-assignments-care-assistant-in-the-care-pool-spitaler-fmi-ag-unterseen",
+        "fr": "missions-individuelles-assistant-e-soignant-e-dans-le-pool-de-soins-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -4808,14 +4819,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:58:51.667Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:58:51.667Z"
+      "firstSeenAt": "2026-12-16T22:58:51.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen"
+        ],
+        "en": [
+          "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen"
+        ],
+        "fr": [
+          "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen"
+        ]
+      }
     },
     {
       "id": "fmi-386eb466f7a3",
-      "slug": "wohngruppenleitung-80-100-fmi-frutigen",
+      "slug": "gestione-del-gruppo-residenziale-80-100-spitaler-fmi-ag-frutigen",
       "slugByLocale": {
         "de": "wohngruppenleitung-80-100-fmi-frutigen",
-        "it": "wohngruppenleitung-80-100-fmi-frutigen",
+        "it": "gestione-del-gruppo-residenziale-80-100-spitaler-fmi-ag-frutigen",
         "en": "wohngruppenleitung-80-100-fmi-frutigen",
         "fr": "wohngruppenleitung-80-100-fmi-frutigen"
       },
@@ -4879,16 +4901,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:58:48.678Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-05-26T22:50:23.609Z"
+      "firstSeenAt": "2026-05-26T22:50:23.609Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wohngruppenleitung-80-100-fmi-frutigen"
+        ]
+      }
     },
     {
       "id": "fmi-de11d306469e",
-      "slug": "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen",
+      "slug": "specialista-sala-di-recupero-della-salute-clinica-diurna-40-spitaler-fmi-ag-unterseen",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen",
-        "it": "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen",
-        "en": "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen",
-        "fr": "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen"
+        "it": "specialista-sala-di-recupero-della-salute-clinica-diurna-40-spitaler-fmi-ag-unterseen",
+        "en": "specialist-health-recovery-room-day-clinic-40-spitaler-fmi-ag-unterseen",
+        "fr": "specialiste-salle-de-recuperation-de-la-sante-clinique-de-jour-40-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -4950,16 +4977,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:58:45.679Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:58:45.679Z"
+      "firstSeenAt": "2026-12-16T22:58:45.679Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen"
+        ]
+      }
     },
     {
       "id": "fmi-413a8025d87b",
-      "slug": "stv-responsabile-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-spitaler-fmi-ag-unterseen",
+      "slug": "vice-responsabile-contabilita-finanziaria-esperto-a-finanziario-a-80-100-spitaler-fmi-ag-unterseen",
       "slugByLocale": {
         "de": "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen",
-        "it": "stv-responsabile-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-spitaler-fmi-ag-unterseen",
-        "en": "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen",
-        "fr": "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen"
+        "it": "vice-responsabile-contabilita-finanziaria-esperto-a-finanziario-a-80-100-spitaler-fmi-ag-unterseen",
+        "en": "deputy-head-of-financial-accounting-finance-specialist-80-100-spitaler-fmi-ag-unterseen",
+        "fr": "responsable-adjoint-e-de-la-comptabilite-financiere-expert-e-financier-iere-80-100-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -5006,11 +5044,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen",
+          "stv-responsabile-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-spitaler-fmi-ag-unterseen"
+        ],
+        "en": [
+          "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen"
+        ],
+        "fr": [
           "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen"
         ]
       },
       "previousSlugs": [
-        "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen"
+        "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen",
+        "stv-responsabile-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-spitaler-fmi-ag-unterseen"
       ],
       "salaryMin": 113000,
       "salaryMax": 192000,
@@ -5033,12 +5079,12 @@
     },
     {
       "id": "fmi-0d3ae49a7ded",
-      "slug": "kauffrau-kaufmann-sekretariat-direktions-e-pflegesekretariat-80-100-spitaler-fmi-ag-unterseen",
+      "slug": "impiegato-a-commerciale-segreteria-segreteria-di-direzione-e-di-assistenza-infermieristica-80-100-spitaler-fmi-ag",
       "slugByLocale": {
         "de": "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen",
-        "it": "kauffrau-kaufmann-sekretariat-direktions-e-pflegesekretariat-80-100-spitaler-fmi-ag-unterseen",
-        "en": "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen",
-        "fr": "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen"
+        "it": "impiegato-a-commerciale-segreteria-segreteria-di-direzione-e-di-assistenza-infermieristica-80-100-spitaler-fmi-ag",
+        "en": "merchant-merchant-secretariat-management-and-care-secretariat-80-100-spitaler-fmi-ag-unterseen",
+        "fr": "secretariat-merchant-secretariat-merchant-gestion-et-soins-80-100-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -5085,11 +5131,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen",
+          "kauffrau-kaufmann-sekretariat-direktions-e-pflegesekretariat-80-100-spitaler-fmi-ag-unterseen"
+        ],
+        "en": [
+          "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen"
+        ],
+        "fr": [
           "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen"
         ]
       },
       "previousSlugs": [
-        "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen"
+        "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen",
+        "kauffrau-kaufmann-sekretariat-direktions-e-pflegesekretariat-80-100-spitaler-fmi-ag-unterseen"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -5191,12 +5245,12 @@
     },
     {
       "id": "fmi-edacb2834687",
-      "slug": "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen",
+      "slug": "vicedirettore-vicedirettrice-di-reparto-del-centro-di-emergenza-alpina-di-interlaken-80-100-spitaler-fmi-ag-unterseen",
       "slugByLocale": {
         "de": "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen",
-        "it": "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen",
-        "en": "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen",
-        "fr": "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen"
+        "it": "vicedirettore-vicedirettrice-di-reparto-del-centro-di-emergenza-alpina-di-interlaken-80-100-spitaler-fmi-ag-unterseen",
+        "en": "deputy-head-of-station-alpine-emergency-centre-interlaken-80-100-spitaler-fmi-ag-unterseen",
+        "fr": "chef-fe-de-service-adjoint-e-du-centre-d-urgence-alpin-d-interlaken-80-100-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -5258,16 +5312,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:58:33.701Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:58:33.701Z"
+      "firstSeenAt": "2026-12-16T22:58:33.701Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen"
+        ],
+        "en": [
+          "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen"
+        ],
+        "fr": [
+          "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen"
+        ]
+      }
     },
     {
       "id": "fmi-90afb38a8127",
-      "slug": "dipl-physiotherapeut-in-60-100-fmi-frutigen",
+      "slug": "fisioterapista-diplomato-a-60-100-spitaler-fmi-ag-frutigen",
       "slugByLocale": {
         "de": "dipl-physiotherapeut-in-60-100-fmi-frutigen",
-        "it": "dipl-physiotherapeut-in-60-100-fmi-frutigen",
-        "en": "dipl-physiotherapeut-in-60-100-fmi-frutigen",
-        "fr": "dipl-physiotherapeut-in-60-100-fmi-frutigen"
+        "it": "fisioterapista-diplomato-a-60-100-spitaler-fmi-ag-frutigen",
+        "en": "qualified-physiotherapist-60-100-spitaler-fmi-ag-frutigen",
+        "fr": "oui-physiotherapeute-dans-60-100-spitaler-fmi-ag-frutigen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -5329,7 +5394,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:58:30.713Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:58:30.713Z"
+      "firstSeenAt": "2026-12-16T22:58:30.713Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-physiotherapeut-in-60-100-fmi-frutigen"
+        ],
+        "en": [
+          "dipl-physiotherapeut-in-60-100-fmi-frutigen"
+        ],
+        "fr": [
+          "dipl-physiotherapeut-in-60-100-fmi-frutigen"
+        ]
+      }
     },
     {
       "id": "fmi-084f2cedcd42",

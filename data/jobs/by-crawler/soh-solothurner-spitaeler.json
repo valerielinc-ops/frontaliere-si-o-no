@@ -13691,12 +13691,12 @@
     },
     {
       "id": "soh-solothurner-spitaeler-8710c1f98ca3",
-      "slug": "oberarztin-oberarzt-frauenklinik-w-m-d-soh-solothurner-spitaeler-solothurn",
+      "slug": "medico-senior-clinica-femminile-senior-m-f-d-solothurner-spitaler-ag-soh-solothurn",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-frauenklinik-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "it": "oberarztin-oberarzt-frauenklinik-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "en": "oberarztin-oberarzt-frauenklinik-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "fr": "oberarztin-oberarzt-frauenklinik-w-m-d-soh-solothurner-spitaeler-solothurn"
+        "it": "medico-senior-clinica-femminile-senior-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "en": "senior-physician-senior-physician-women-s-clinic-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "fr": "medecin-principal-medecin-principal-clinique-pour-femmes-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -13758,7 +13758,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:52:01.694Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-23T11:21:58.554Z"
+      "firstSeenAt": "2026-07-23T11:21:58.554Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-frauenklinik-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ],
+        "en": [
+          "oberarztin-oberarzt-frauenklinik-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-frauenklinik-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ]
+      }
     },
     {
       "id": "soh-solothurner-spitaeler-8265686381d7",
@@ -13930,12 +13941,12 @@
     },
     {
       "id": "soh-solothurner-spitaeler-d02b28660d15",
-      "slug": "kursleiterin-kursleiter-bewegungs-e-sporttherapie-m-w-d-solothurner-spitaler-ag-soh-solothurn",
+      "slug": "docente-responsabile-del-corso-di-terapia-del-movimento-e-dello-sport-m-f-d-solothurner-spitaler-ag-soh-solothurn",
       "slugByLocale": {
         "de": "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-soh-solothurner-spitaeler",
-        "it": "kursleiterin-kursleiter-bewegungs-e-sporttherapie-m-w-d-solothurner-spitaler-ag-soh-solothurn",
-        "en": "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-soh-solothurner-spitaeler",
-        "fr": "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-soh-solothurner-spitaeler"
+        "it": "docente-responsabile-del-corso-di-terapia-del-movimento-e-dello-sport-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "en": "course-instructor-course-instructor-movement-and-sports-therapy-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "fr": "instructeur-instructeur-de-cours-mouvement-et-therapie-sportive-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -13982,11 +13993,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-soh-solothurner-spitaeler",
+          "kursleiterin-kursleiter-bewegungs-e-sporttherapie-m-w-d-solothurner-spitaler-ag-soh-solothurn"
+        ],
+        "en": [
+          "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-soh-solothurner-spitaeler"
+        ],
+        "fr": [
           "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-soh-solothurner-spitaeler"
         ]
       },
       "previousSlugs": [
-        "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-soh-solothurner-spitaeler"
+        "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-soh-solothurner-spitaeler",
+        "kursleiterin-kursleiter-bewegungs-e-sporttherapie-m-w-d-solothurner-spitaler-ag-soh-solothurn"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -14009,12 +14028,12 @@
     },
     {
       "id": "soh-solothurner-spitaeler-22b68c9e6747",
-      "slug": "pflegefachfrau-pflegefachmann-hf-in-ausbildung-verkurzt-2-jahre-w-m-d-soh-solothurner",
+      "slug": "infermieristica-professionale-hf-in-formazione-abbreviato-2-anni-m-f-d-solothurner-spitaler-ag-soh-olten",
       "slugByLocale": {
         "de": "pflegefachfrau-pflegefachmann-hf-in-ausbildung-verkurzt-2-jahre-w-m-d-soh-solothurner",
-        "it": "pflegefachfrau-pflegefachmann-hf-in-ausbildung-verkurzt-2-jahre-w-m-d-soh-solothurner",
-        "en": "pflegefachfrau-pflegefachmann-hf-in-ausbildung-verkurzt-2-jahre-w-m-d-soh-solothurner",
-        "fr": "pflegefachfrau-pflegefachmann-hf-in-ausbildung-verkurzt-2-jahre-w-m-d-soh-solothurner"
+        "it": "infermieristica-professionale-hf-in-formazione-abbreviato-2-anni-m-f-d-solothurner-spitaler-ag-soh-olten",
+        "en": "nursing-professional-hf-in-training-shortened-2-years-m-f-d-solothurner-spitaler-ag-soh-olten",
+        "fr": "soins-infirmiers-professionnels-hf-en-formation-raccourci-2-ans-h-f-d-solothurner-spitaler-ag-soh-olten"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -14076,16 +14095,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:52:00.234Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-05-19T13:03:13.461Z"
+      "firstSeenAt": "2026-05-19T13:03:13.461Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachfrau-pflegefachmann-hf-in-ausbildung-verkurzt-2-jahre-w-m-d-soh-solothurner"
+        ],
+        "en": [
+          "pflegefachfrau-pflegefachmann-hf-in-ausbildung-verkurzt-2-jahre-w-m-d-soh-solothurner"
+        ],
+        "fr": [
+          "pflegefachfrau-pflegefachmann-hf-in-ausbildung-verkurzt-2-jahre-w-m-d-soh-solothurner"
+        ]
+      }
     },
     {
       "id": "soh-solothurner-spitaeler-75931f0ff9eb",
-      "slug": "fachfrau-fachmann-gesundheit-im-pool-vorwiegend-nachtdienst-w-m-d-soh-solothurner",
+      "slug": "salute-professionale-in-piscina-principalmente-servizio-notturno-m-f-d-solothurner-spitaler-ag-soh-solothurn",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-im-pool-vorwiegend-nachtdienst-w-m-d-soh-solothurner",
-        "it": "fachfrau-fachmann-gesundheit-im-pool-vorwiegend-nachtdienst-w-m-d-soh-solothurner",
-        "en": "fachfrau-fachmann-gesundheit-im-pool-vorwiegend-nachtdienst-w-m-d-soh-solothurner",
-        "fr": "fachfrau-fachmann-gesundheit-im-pool-vorwiegend-nachtdienst-w-m-d-soh-solothurner"
+        "it": "salute-professionale-in-piscina-principalmente-servizio-notturno-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "en": "professional-health-in-the-pool-mainly-night-service-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "fr": "sante-professionnelle-dans-la-piscine-principalement-service-de-nuit-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -14147,16 +14177,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:51:59.717Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:51:59.717Z"
+      "firstSeenAt": "2026-12-16T22:51:59.717Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-im-pool-vorwiegend-nachtdienst-w-m-d-soh-solothurner"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-im-pool-vorwiegend-nachtdienst-w-m-d-soh-solothurner"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-im-pool-vorwiegend-nachtdienst-w-m-d-soh-solothurner"
+        ]
+      }
     },
     {
       "id": "soh-solothurner-spitaeler-4a0a2e59b9bc",
-      "slug": "leitende-arztin-leitender-arzt-kinder-e-jugendpsychiatrie-ambulatorium-olten-m-w-d-solothurner-spitaler-ag-soh-solothurn",
+      "slug": "primario-primario-del-reparto-di-psichiatria-infantile-e-adolescenziale-presso-l-ambulatorio-di-olten-m-f-d-solothurner",
       "slugByLocale": {
         "de": "leitende-arztin-leitender-arzt-kinder-und-jugendpsychiatrie-ambulatorium-olten-w-m-d-soh",
-        "it": "leitende-arztin-leitender-arzt-kinder-e-jugendpsychiatrie-ambulatorium-olten-m-w-d-solothurner-spitaler-ag-soh-solothurn",
-        "en": "leitende-arztin-leitender-arzt-kinder-und-jugendpsychiatrie-ambulatorium-olten-w-m-d-soh",
-        "fr": "leitende-arztin-leitender-arzt-kinder-und-jugendpsychiatrie-ambulatorium-olten-w-m-d-soh"
+        "it": "primario-primario-del-reparto-di-psichiatria-infantile-e-adolescenziale-presso-l-ambulatorio-di-olten-m-f-d-solothurner",
+        "en": "senior-physician-child-and-adolescent-psychiatry-ambulatorium-olten-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "fr": "medecin-principal-psychiatrie-des-enfants-et-des-adolescents-ambulatoire-olten-h-f-d-solothurner-spitaler-ag-soh"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -14203,11 +14244,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leitende-arztin-leitender-arzt-kinder-und-jugendpsychiatrie-ambulatorium-olten-w-m-d-soh",
+          "leitende-arztin-leitender-arzt-kinder-e-jugendpsychiatrie-ambulatorium-olten-m-w-d-solothurner-spitaler-ag-soh-solothurn"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-kinder-und-jugendpsychiatrie-ambulatorium-olten-w-m-d-soh"
+        ],
+        "fr": [
           "leitende-arztin-leitender-arzt-kinder-und-jugendpsychiatrie-ambulatorium-olten-w-m-d-soh"
         ]
       },
       "previousSlugs": [
-        "leitende-arztin-leitender-arzt-kinder-und-jugendpsychiatrie-ambulatorium-olten-w-m-d-soh"
+        "leitende-arztin-leitender-arzt-kinder-und-jugendpsychiatrie-ambulatorium-olten-w-m-d-soh",
+        "leitende-arztin-leitender-arzt-kinder-e-jugendpsychiatrie-ambulatorium-olten-m-w-d-solothurner-spitaler-ag-soh-solothurn"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -14230,12 +14279,12 @@
     },
     {
       "id": "soh-solothurner-spitaeler-14c5ae85ff63",
-      "slug": "leiterin-leiter-zentrales-arztesekretariat-m-w-d-solothurner-spitaler-ag-soh-olten",
+      "slug": "capo-capo-della-segreteria-medica-centrale-m-f-d-solothurner-spitaler-ag-soh-olten",
       "slugByLocale": {
         "de": "leiterin-leiter-zentrales-arztesekretariat-w-m-d-soh-solothurner-spitaeler-olten",
-        "it": "leiterin-leiter-zentrales-arztesekretariat-m-w-d-solothurner-spitaler-ag-soh-olten",
-        "en": "leiterin-leiter-zentrales-arztesekretariat-w-m-d-soh-solothurner-spitaeler-olten",
-        "fr": "leiterin-leiter-zentrales-arztesekretariat-w-m-d-soh-solothurner-spitaeler-olten"
+        "it": "capo-capo-della-segreteria-medica-centrale-m-f-d-solothurner-spitaler-ag-soh-olten",
+        "en": "head-head-of-central-medical-secretariat-m-f-d-solothurner-spitaler-ag-soh-olten",
+        "fr": "chef-chef-du-secretariat-medical-central-h-f-d-solothurner-spitaler-ag-soh-olten"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -14282,11 +14331,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiterin-leiter-zentrales-arztesekretariat-w-m-d-soh-solothurner-spitaeler-olten",
+          "leiterin-leiter-zentrales-arztesekretariat-m-w-d-solothurner-spitaler-ag-soh-olten"
+        ],
+        "en": [
+          "leiterin-leiter-zentrales-arztesekretariat-w-m-d-soh-solothurner-spitaeler-olten"
+        ],
+        "fr": [
           "leiterin-leiter-zentrales-arztesekretariat-w-m-d-soh-solothurner-spitaeler-olten"
         ]
       },
       "previousSlugs": [
-        "leiterin-leiter-zentrales-arztesekretariat-w-m-d-soh-solothurner-spitaeler-olten"
+        "leiterin-leiter-zentrales-arztesekretariat-w-m-d-soh-solothurner-spitaeler-olten",
+        "leiterin-leiter-zentrales-arztesekretariat-m-w-d-solothurner-spitaler-ag-soh-olten"
       ],
       "salaryMin": 94500,
       "salaryMax": 143000,
@@ -14309,12 +14366,12 @@
     },
     {
       "id": "soh-solothurner-spitaeler-820b0b42e45e",
-      "slug": "diatkochin-diatkoch-w-m-d-soh-solothurner-spitaeler-solothurn",
+      "slug": "dietetic-chef-diet-chef-m-f-d-solothurner-spitaler-ag-soh-solothurn",
       "slugByLocale": {
         "de": "diatkochin-diatkoch-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "it": "diatkochin-diatkoch-w-m-d-soh-solothurner-spitaeler-solothurn",
+        "it": "dietetic-chef-diet-chef-m-f-d-solothurner-spitaler-ag-soh-solothurn",
         "en": "diatkochin-diatkoch-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "fr": "diatkochin-diatkoch-w-m-d-soh-solothurner-spitaeler-solothurn"
+        "fr": "chef-dietetique-chef-dietetique-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -14376,7 +14433,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:51:58.516Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:51:58.516Z"
+      "firstSeenAt": "2026-12-16T22:51:58.516Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "diatkochin-diatkoch-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ],
+        "fr": [
+          "diatkochin-diatkoch-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ]
+      }
     },
     {
       "id": "soh-solothurner-spitaeler-acd5aeeeeb3c",
@@ -15038,9 +15103,9 @@
     },
     {
       "id": "soh-solothurner-spitaeler-080665766517",
-      "slug": "formazione-professionale-formazione-professionale-specialista-specialista-tecnica-operativa-m-f-d-solothurner-spitaler-ag-soh-71939ebc7f",
+      "slug": "formazione-professionale-formazione-professionale-specialista-specialista-tecnica-operativa-m-f-d-solothurner-spitaler",
       "slugByLocale": {
-        "it": "formazione-professionale-formazione-professionale-specialista-specialista-tecnica-operativa-m-f-d-solothurner-spitaler-ag-soh-71939ebc7f",
+        "it": "formazione-professionale-formazione-professionale-specialista-specialista-tecnica-operativa-m-f-d-solothurner-spitaler",
         "en": "vocational-trainer-vocational-trainer-specialist-operating-technique-specialist-m-f-d-solothurner-spitaler-ag-soh-olten",
         "de": "berufsbildnerin-berufsbildner-fachfrau-fachmann-operationstechnik-w-m-d-soh-solothurner",
         "fr": "entraineur-professionnel-entraineur-professionnel-specialiste-specialiste-technique-d-exploitation-h-f-d-solothurner"
@@ -15089,12 +15154,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "berufsbildnerin-berufsbildner-fachfrau-fachmann-operationstechnik-w-m-d-soh-solothurner",
-        "formazione-professionale-formazione-professionale-specialista-specialista-tecnica-operativa-m-f-d-solothurner-spitaler"
+        "formazione-professionale-formazione-professionale-specialista-specialista-tecnica-operativa-m-f-d-solothurner-spitaler-ag-soh-71939ebc7f"
       ],
       "previousSlugsByLocale": {
         "it": [
           "berufsbildnerin-berufsbildner-fachfrau-fachmann-operationstechnik-w-m-d-soh-solothurner",
-          "formazione-professionale-formazione-professionale-specialista-specialista-tecnica-operativa-m-f-d-solothurner-spitaler"
+          "formazione-professionale-formazione-professionale-specialista-specialista-tecnica-operativa-m-f-d-solothurner-spitaler-ag-soh-71939ebc7f"
         ],
         "en": [
           "berufsbildnerin-berufsbildner-fachfrau-fachmann-operationstechnik-w-m-d-soh-solothurner"

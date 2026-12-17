@@ -6775,11 +6775,11 @@
     },
     {
       "id": "epfl-e7696088471d",
-      "slug": "postdoc-epfl-lausanne",
+      "slug": "ricercatore-post-dottorato-epfl-lausanne-f10723",
       "slugByLocale": {
         "en": "postdoc-epfl-lausanne",
-        "it": "postdoc-epfl-lausanne",
-        "de": "postdoc-epfl-lausanne",
+        "it": "ricercatore-post-dottorato-epfl-lausanne-f10723",
+        "de": "postdoktoranden-epfl-lausanne-f10723",
         "fr": "postdoc-epfl-lausanne"
       },
       "company": "EPFL",
@@ -6845,16 +6845,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:29:10.534Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-14T10:18:01.685Z"
+      "firstSeenAt": "2026-08-14T10:18:01.685Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoc-epfl-lausanne"
+        ],
+        "de": [
+          "postdoc-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-269dbfe260d9",
-      "slug": "postdoctoral-researcher-in-experimental-particle-laden-flows-epfl-lausanne",
+      "slug": "ricercatore-post-dottorato-nei-flussi-di-particelle-sperimentali-epfl-lausanne",
       "slugByLocale": {
         "en": "postdoctoral-researcher-in-experimental-particle-laden-flows-epfl-lausanne",
-        "it": "postdoctoral-researcher-in-experimental-particle-laden-flows-epfl-lausanne",
-        "de": "postdoctoral-researcher-in-experimental-particle-laden-flows-epfl-lausanne",
-        "fr": "postdoctoral-researcher-in-experimental-particle-laden-flows-epfl-lausanne"
+        "it": "ricercatore-post-dottorato-nei-flussi-di-particelle-sperimentali-epfl-lausanne",
+        "de": "postdoktorand-in-experimentellen-partikelbeladenen-stromungen-epfl-lausanne",
+        "fr": "chercheur-postdoctoral-dans-les-flux-experimentaux-de-particules-chargees-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -6919,16 +6927,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:29:09.975Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:29:09.975Z"
+      "firstSeenAt": "2026-12-16T22:29:09.975Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-researcher-in-experimental-particle-laden-flows-epfl-lausanne"
+        ],
+        "de": [
+          "postdoctoral-researcher-in-experimental-particle-laden-flows-epfl-lausanne"
+        ],
+        "fr": [
+          "postdoctoral-researcher-in-experimental-particle-laden-flows-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-68046edc6ee9",
-      "slug": "postdoctoral-researcher-in-experimental-fluid-mechanics-piv-for-hydrokinetic-turbines-in",
+      "slug": "ricercatore-post-dottorato-in-meccanica-sperimentale-fluida-piv-per-turbine-idrocinetiche-nei-fiumi-epfl-lausanne",
       "slugByLocale": {
         "en": "postdoctoral-researcher-in-experimental-fluid-mechanics-piv-for-hydrokinetic-turbines-in",
-        "it": "postdoctoral-researcher-in-experimental-fluid-mechanics-piv-for-hydrokinetic-turbines-in",
-        "de": "postdoctoral-researcher-in-experimental-fluid-mechanics-piv-for-hydrokinetic-turbines-in",
-        "fr": "postdoctoral-researcher-in-experimental-fluid-mechanics-piv-for-hydrokinetic-turbines-in"
+        "it": "ricercatore-post-dottorato-in-meccanica-sperimentale-fluida-piv-per-turbine-idrocinetiche-nei-fiumi-epfl-lausanne",
+        "de": "postdoktorand-in-experimental-fluid-mechanics-piv-fur-hydrokinetische-turbinen-in-flussen-epfl-lausanne",
+        "fr": "chercheur-postdoctoral-en-mecanique-experimentale-des-fluides-vip-pour-les-turbines-hydrocinetiques-dans-les-rivieres"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -6993,7 +7012,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:29:09.429Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:29:09.429Z"
+      "firstSeenAt": "2026-12-16T22:29:09.429Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-researcher-in-experimental-fluid-mechanics-piv-for-hydrokinetic-turbines-in"
+        ],
+        "de": [
+          "postdoctoral-researcher-in-experimental-fluid-mechanics-piv-for-hydrokinetic-turbines-in"
+        ],
+        "fr": [
+          "postdoctoral-researcher-in-experimental-fluid-mechanics-piv-for-hydrokinetic-turbines-in"
+        ]
+      }
     },
     {
       "id": "epfl-0b9d23822402",
@@ -7169,12 +7199,12 @@
     },
     {
       "id": "epfl-2f086d2d9be2",
-      "slug": "apprenti-e-polymecanicien-ne-epfl-lausanne",
+      "slug": "apprendistato-epfl-lausanne",
       "slugByLocale": {
         "fr": "apprenti-e-polymecanicien-ne-epfl-lausanne",
-        "it": "apprenti-e-polymecanicien-ne-epfl-lausanne",
-        "en": "apprenti-e-polymecanicien-ne-epfl-lausanne",
-        "de": "apprenti-e-polymecanicien-ne-epfl-lausanne"
+        "it": "apprendistato-epfl-lausanne",
+        "en": "apprenticeship-epfl-lausanne",
+        "de": "ausbildung-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7239,16 +7269,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T22:29:07.711Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:29:07.711Z"
+      "firstSeenAt": "2026-12-16T22:29:07.711Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-polymecanicien-ne-epfl-lausanne"
+        ],
+        "en": [
+          "apprenti-e-polymecanicien-ne-epfl-lausanne"
+        ],
+        "de": [
+          "apprenti-e-polymecanicien-ne-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-094b757ee161",
-      "slug": "postdoctoral-position-in-stochastic-analysis-epfl-lausanne",
+      "slug": "posizione-post-dottorale-in-analisi-stocastica-epfl-lausanne-2562d4",
       "slugByLocale": {
         "en": "postdoctoral-position-in-stochastic-analysis-epfl-lausanne",
-        "it": "postdoctoral-position-in-stochastic-analysis-epfl-lausanne",
-        "de": "postdoctoral-position-in-stochastic-analysis-epfl-lausanne",
-        "fr": "postdoctoral-position-in-stochastic-analysis-epfl-lausanne"
+        "it": "posizione-post-dottorale-in-analisi-stocastica-epfl-lausanne-2562d4",
+        "de": "postdoc-position-in-der-stochastischen-analyse-epfl-lausanne-2562d4",
+        "fr": "position-postdoctorale-en-analyse-stochastique-epfl-lausanne-2562d4"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7313,7 +7354,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:29:07.160Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-11T09:31:26.481Z"
+      "firstSeenAt": "2026-11-11T09:31:26.481Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-in-stochastic-analysis-epfl-lausanne"
+        ],
+        "de": [
+          "postdoctoral-position-in-stochastic-analysis-epfl-lausanne"
+        ],
+        "fr": [
+          "postdoctoral-position-in-stochastic-analysis-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-d7f1c55f46be",

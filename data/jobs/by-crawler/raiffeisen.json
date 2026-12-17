@@ -8916,8 +8916,8 @@
       "slugByLocale": {
         "de": "leiter-firmenkundenzentrum-ostschweiz-w-m-d-raiffeisen-st-gallen",
         "it": "leiter-firmenkundenzentrum-ostschweiz-m-w-d-raiffeisen-st-gallen",
-        "en": "leiter-firmenkundenzentrum-ostschweiz-w-m-d-raiffeisen-st-gallen",
-        "fr": "leiter-firmenkundenzentrum-ostschweiz-w-m-d-raiffeisen-st-gallen"
+        "en": "head-of-corporate-customer-centre-eastern-switzerland-m-f-d-raiffeisen-st-gallen",
+        "fr": "responsable-du-centre-client-d-entreprise-suisse-orientale-h-f-d-raiffeisen-st-gallen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -8966,6 +8966,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leiter-firmenkundenzentrum-ostschweiz-w-m-d-raiffeisen-st-gallen"
+        ],
+        "en": [
+          "leiter-firmenkundenzentrum-ostschweiz-w-m-d-raiffeisen-st-gallen"
+        ],
+        "fr": [
+          "leiter-firmenkundenzentrum-ostschweiz-w-m-d-raiffeisen-st-gallen"
         ]
       },
       "previousSlugs": [
@@ -8995,8 +9001,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-vertrieb-w-m-d-befristet-raiffeisen-st-gallen",
         "it": "collaboratore-trice-vertrieb-m-w-d-befristet-raiffeisen-st-gallen",
-        "en": "mitarbeiter-vertrieb-w-m-d-befristet-raiffeisen-st-gallen",
-        "fr": "mitarbeiter-vertrieb-w-m-d-befristet-raiffeisen-st-gallen"
+        "en": "employee-sales-m-f-d-temporary-raiffeisen-st-gallen",
+        "fr": "ventes-d-employes-h-f-d-raiffeisen-st-gallen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -9045,6 +9051,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-vertrieb-w-m-d-befristet-raiffeisen-st-gallen"
+        ],
+        "en": [
+          "mitarbeiter-vertrieb-w-m-d-befristet-raiffeisen-st-gallen"
+        ],
+        "fr": [
+          "mitarbeiter-vertrieb-w-m-d-befristet-raiffeisen-st-gallen"
         ]
       },
       "previousSlugs": [
@@ -9070,12 +9082,12 @@
     },
     {
       "id": "raiffeisen-a1945a0be477",
-      "slug": "collaborateur-compliance-amp-qualite-f-h-raiffeisen-aigle",
+      "slug": "conformita-dei-collaboratori-e-qualita-m-f-raiffeisen-aigle",
       "slugByLocale": {
         "fr": "collaborateur-compliance-amp-qualite-f-h-raiffeisen-aigle",
-        "it": "collaborateur-compliance-amp-qualite-f-h-raiffeisen-aigle",
-        "en": "collaborateur-compliance-amp-qualite-f-h-raiffeisen-aigle",
-        "de": "collaborateur-compliance-amp-qualite-f-h-raiffeisen-aigle"
+        "it": "conformita-dei-collaboratori-e-qualita-m-f-raiffeisen-aigle",
+        "en": "collaborator-compliance-quality-m-f-raiffeisen-aigle",
+        "de": "mitarbeiter-compliance-qualitat-m-w-raiffeisen-aigle"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -9137,7 +9149,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:29:02.310Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:29:02.310Z"
+      "firstSeenAt": "2026-12-16T22:29:02.310Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-compliance-amp-qualite-f-h-raiffeisen-aigle"
+        ],
+        "en": [
+          "collaborateur-compliance-amp-qualite-f-h-raiffeisen-aigle"
+        ],
+        "de": [
+          "collaborateur-compliance-amp-qualite-f-h-raiffeisen-aigle"
+        ]
+      }
     },
     {
       "id": "raiffeisen-3090a7372c1f",
@@ -9146,7 +9169,7 @@
         "de": "mitarbeiter-credit-advisory-w-m-d-raiffeisen-basel",
         "it": "collaboratore-trice-credit-advisory-m-w-d-raiffeisen-basel",
         "en": "mitarbeiter-credit-advisory-w-m-d-raiffeisen-basel",
-        "fr": "mitarbeiter-credit-advisory-w-m-d-raiffeisen-basel"
+        "fr": "avis-de-credit-aux-employes-h-f-d-raiffeisen-basel"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -9195,6 +9218,9 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-credit-advisory-w-m-d-raiffeisen-basel"
+        ],
+        "fr": [
+          "mitarbeiter-credit-advisory-w-m-d-raiffeisen-basel"
         ]
       },
       "previousSlugs": [
@@ -9224,8 +9250,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf",
         "it": "collaboratore-trice-kreditmanagement-m-w-d-raiffeisen-niederrohrdorf",
-        "en": "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf",
-        "fr": "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf"
+        "en": "employee-credit-management-m-f-d-raiffeisen-niederrohrdorf",
+        "fr": "gestion-du-credit-aux-employes-h-f-d-raiffeisen-niederrohrdorf"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -9274,6 +9300,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf"
+        ],
+        "en": [
+          "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf"
+        ],
+        "fr": [
+          "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf"
         ]
       },
       "previousSlugs": [
@@ -9299,12 +9331,12 @@
     },
     {
       "id": "raiffeisen-29f530ceeb23",
-      "slug": "individualkundenberater-mit-schwerpunkt-finanzieren-w-m-d-raiffeisen-grabs",
+      "slug": "consulente-per-clienti-privati-specializzato-a-in-finanziamenti-m-f-d-raiffeisen-grabs",
       "slugByLocale": {
         "de": "individualkundenberater-mit-schwerpunkt-finanzieren-w-m-d-raiffeisen-grabs",
-        "it": "individualkundenberater-mit-schwerpunkt-finanzieren-w-m-d-raiffeisen-grabs",
-        "en": "individualkundenberater-mit-schwerpunkt-finanzieren-w-m-d-raiffeisen-grabs",
-        "fr": "individualkundenberater-mit-schwerpunkt-finanzieren-w-m-d-raiffeisen-grabs"
+        "it": "consulente-per-clienti-privati-specializzato-a-in-finanziamenti-m-f-d-raiffeisen-grabs",
+        "en": "individual-client-advisor-with-a-focus-on-financing-m-f-d-raiffeisen-grabs",
+        "fr": "conseiller-client-individuel-avec-un-accent-sur-le-financement-h-f-d-raiffeisen-grabs"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -9366,16 +9398,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T22:29:02.287Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:29:02.287Z"
+      "firstSeenAt": "2026-12-16T22:29:02.287Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "individualkundenberater-mit-schwerpunkt-finanzieren-w-m-d-raiffeisen-grabs"
+        ],
+        "en": [
+          "individualkundenberater-mit-schwerpunkt-finanzieren-w-m-d-raiffeisen-grabs"
+        ],
+        "fr": [
+          "individualkundenberater-mit-schwerpunkt-finanzieren-w-m-d-raiffeisen-grabs"
+        ]
+      }
     },
     {
       "id": "raiffeisen-38a1e1047d2d",
-      "slug": "assistenz-individualkundenberatung-w-m-d-raiffeisen-buchs",
+      "slug": "assistenza-servizio-clienti-individuale-m-f-d-raiffeisen-buchs",
       "slugByLocale": {
         "de": "assistenz-individualkundenberatung-w-m-d-raiffeisen-buchs",
-        "it": "assistenz-individualkundenberatung-w-m-d-raiffeisen-buchs",
-        "en": "assistenz-individualkundenberatung-w-m-d-raiffeisen-buchs",
-        "fr": "assistenz-individualkundenberatung-w-m-d-raiffeisen-buchs"
+        "it": "assistenza-servizio-clienti-individuale-m-f-d-raiffeisen-buchs",
+        "en": "assistance-individual-client-service-m-f-d-raiffeisen-buchs",
+        "fr": "assistance-service-client-individuel-h-f-d-raiffeisen-buchs"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -9437,16 +9480,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T22:29:02.276Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:29:02.276Z"
+      "firstSeenAt": "2026-12-16T22:29:02.276Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenz-individualkundenberatung-w-m-d-raiffeisen-buchs"
+        ],
+        "en": [
+          "assistenz-individualkundenberatung-w-m-d-raiffeisen-buchs"
+        ],
+        "fr": [
+          "assistenz-individualkundenberatung-w-m-d-raiffeisen-buchs"
+        ]
+      }
     },
     {
       "id": "raiffeisen-3d8f8e401f4d",
-      "slug": "devsecops-engineer-w-m-d-raiffeisen-st-gallen",
+      "slug": "devsecops-ingegnere-w-m-d-raiffeisen-st-gallen",
       "slugByLocale": {
         "de": "devsecops-engineer-w-m-d-raiffeisen-st-gallen",
-        "it": "devsecops-engineer-w-m-d-raiffeisen-st-gallen",
+        "it": "devsecops-ingegnere-w-m-d-raiffeisen-st-gallen",
         "en": "devsecops-engineer-w-m-d-raiffeisen-st-gallen",
-        "fr": "devsecops-engineer-w-m-d-raiffeisen-st-gallen"
+        "fr": "devsecops-ingenieur-w-m-d-raiffeisen-st-gallen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -9508,16 +9562,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T22:29:02.269Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:29:02.269Z"
+      "firstSeenAt": "2026-12-16T22:29:02.269Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "devsecops-engineer-w-m-d-raiffeisen-st-gallen"
+        ],
+        "fr": [
+          "devsecops-engineer-w-m-d-raiffeisen-st-gallen"
+        ]
+      }
     },
     {
       "id": "raiffeisen-296e24f2b355",
-      "slug": "privatkundenberater-m-w-d-raiffeisen-brig-glis",
+      "slug": "consulente-clienti-privato-m-f-d-raiffeisen-brig-glis",
       "slugByLocale": {
         "de": "privatkundenberater-m-w-d-raiffeisen-brig-glis",
-        "it": "privatkundenberater-m-w-d-raiffeisen-brig-glis",
-        "en": "privatkundenberater-m-w-d-raiffeisen-brig-glis",
-        "fr": "privatkundenberater-m-w-d-raiffeisen-brig-glis"
+        "it": "consulente-clienti-privato-m-f-d-raiffeisen-brig-glis",
+        "en": "private-client-advisor-m-f-d-raiffeisen-brig-glis",
+        "fr": "conseiller-client-prive-h-f-d-raiffeisen-brig-glis"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -9579,16 +9641,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T22:29:02.262Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:29:02.262Z"
+      "firstSeenAt": "2026-12-16T22:29:02.262Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "privatkundenberater-m-w-d-raiffeisen-brig-glis"
+        ],
+        "en": [
+          "privatkundenberater-m-w-d-raiffeisen-brig-glis"
+        ],
+        "fr": [
+          "privatkundenberater-m-w-d-raiffeisen-brig-glis"
+        ]
+      }
     },
     {
       "id": "raiffeisen-578cf7630621",
-      "slug": "assistenz-erbschaftsberatung-amp-willensvollstreckung-m-w-d-raiffeisen-cham",
+      "slug": "assistenza-consulenza-e-adempimento-di-will-m-f-d-raiffeisen-cham",
       "slugByLocale": {
         "de": "assistenz-erbschaftsberatung-amp-willensvollstreckung-m-w-d-raiffeisen-cham",
-        "it": "assistenz-erbschaftsberatung-amp-willensvollstreckung-m-w-d-raiffeisen-cham",
-        "en": "assistenz-erbschaftsberatung-amp-willensvollstreckung-m-w-d-raiffeisen-cham",
-        "fr": "assistenz-erbschaftsberatung-amp-willensvollstreckung-m-w-d-raiffeisen-cham"
+        "it": "assistenza-consulenza-e-adempimento-di-will-m-f-d-raiffeisen-cham",
+        "en": "assistance-inheritance-counseling-enforcement-of-will-m-f-d-raiffeisen-cham",
+        "fr": "assistance-conseil-en-succession-et-execution-de-will-h-f-d-raiffeisen-cham"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -9650,7 +9723,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T22:29:02.250Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-28T21:19:40.361Z"
+      "firstSeenAt": "2026-09-28T21:19:40.361Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenz-erbschaftsberatung-amp-willensvollstreckung-m-w-d-raiffeisen-cham"
+        ],
+        "en": [
+          "assistenz-erbschaftsberatung-amp-willensvollstreckung-m-w-d-raiffeisen-cham"
+        ],
+        "fr": [
+          "assistenz-erbschaftsberatung-amp-willensvollstreckung-m-w-d-raiffeisen-cham"
+        ]
+      }
     },
     {
       "id": "raiffeisen-c53d7d04a9bd",
@@ -9738,7 +9822,7 @@
         "de": "leiter-credit-office-w-m-d-raiffeisen-derendingen",
         "it": "leiter-credit-office-m-w-d-raiffeisen-derendingen",
         "en": "leiter-credit-office-w-m-d-raiffeisen-derendingen",
-        "fr": "leiter-credit-office-w-m-d-raiffeisen-derendingen"
+        "fr": "chef-du-bureau-de-credit-h-f-d-raiffeisen-derendingen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -9786,6 +9870,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiter-credit-office-w-m-d-raiffeisen-derendingen"
+        ],
+        "fr": [
           "leiter-credit-office-w-m-d-raiffeisen-derendingen"
         ]
       },
@@ -9891,12 +9978,12 @@
     },
     {
       "id": "raiffeisen-249ab7ae5e16",
-      "slug": "finanzplaner-in-w-m-d-raiffeisen-thusis",
+      "slug": "pianificatore-trice-finanziario-a-m-f-d-raiffeisen-thusis",
       "slugByLocale": {
         "de": "finanzplaner-in-w-m-d-raiffeisen-thusis",
-        "it": "finanzplaner-in-w-m-d-raiffeisen-thusis",
-        "en": "finanzplaner-in-w-m-d-raiffeisen-thusis",
-        "fr": "finanzplaner-in-w-m-d-raiffeisen-thusis"
+        "it": "pianificatore-trice-finanziario-a-m-f-d-raiffeisen-thusis",
+        "en": "financial-planner-m-f-d-raiffeisen-thusis",
+        "fr": "planificateur-financier-planificatrice-financiere-h-f-d-raiffeisen-thusis"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -9958,7 +10045,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T22:29:02.143Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:29:02.143Z"
+      "firstSeenAt": "2026-12-16T22:29:02.143Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "finanzplaner-in-w-m-d-raiffeisen-thusis"
+        ],
+        "en": [
+          "finanzplaner-in-w-m-d-raiffeisen-thusis"
+        ],
+        "fr": [
+          "finanzplaner-in-w-m-d-raiffeisen-thusis"
+        ]
+      }
     },
     {
       "id": "raiffeisen-77c7e5a2e9e6",
@@ -9966,8 +10064,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-uster",
         "it": "collaboratore-trice-kreditverarbeitung-m-w-d-raiffeisen-uster",
-        "en": "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-uster",
-        "fr": "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-uster"
+        "en": "employee-credit-processing-m-f-d-raiffeisen-uster",
+        "fr": "traitement-du-credit-des-employes-h-f-d-raiffeisen-uster"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10015,6 +10113,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-uster"
+        ],
+        "en": [
+          "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-uster"
+        ],
+        "fr": [
           "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-uster"
         ]
       },
@@ -10192,12 +10296,12 @@
     },
     {
       "id": "raiffeisen-885815682c1b",
-      "slug": "kundenberater-w-m-d-raiffeisen-sarnen",
+      "slug": "servizio-clienti-m-f-d-raiffeisen-sarnen",
       "slugByLocale": {
         "de": "kundenberater-w-m-d-raiffeisen-sarnen",
-        "it": "kundenberater-w-m-d-raiffeisen-sarnen",
-        "en": "kundenberater-w-m-d-raiffeisen-sarnen",
-        "fr": "kundenberater-w-m-d-raiffeisen-sarnen"
+        "it": "servizio-clienti-m-f-d-raiffeisen-sarnen",
+        "en": "customer-service-provider-m-f-d-raiffeisen-sarnen",
+        "fr": "fournisseur-de-services-a-la-clientele-h-f-d-raiffeisen-sarnen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10259,7 +10363,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:29:02.046Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:29:02.046Z"
+      "firstSeenAt": "2026-12-16T22:29:02.046Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-w-m-d-raiffeisen-sarnen"
+        ],
+        "en": [
+          "kundenberater-w-m-d-raiffeisen-sarnen"
+        ],
+        "fr": [
+          "kundenberater-w-m-d-raiffeisen-sarnen"
+        ]
+      }
     },
     {
       "id": "raiffeisen-4de783a60ef4",
@@ -10346,7 +10461,7 @@
       "slugByLocale": {
         "de": "avaloq-developer-parametrierer-portfoliomanagement-amp-trading-w-m-d-raiffeisen-zurich",
         "it": "avaloq-developer-parametrierer-portfoliomanagement-amp-trading-w-m-d-raiffeisen-zurich",
-        "en": "avaloq-developer-parametrierer-portfoliomanagement-amp-trading-w-m-d-raiffeisen-zurich",
+        "en": "avaloq-developer-parametric-portfolio-management-trading-m-f-d-raiffeisen-zurich",
         "fr": "avaloq-developer-parametrierer-portfoliomanagement-amp-trading-w-m-d-raiffeisen-zurich"
       },
       "company": "Raiffeisen",
@@ -10409,14 +10524,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:29:02.033Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:29:02.033Z"
+      "firstSeenAt": "2026-12-16T22:29:02.033Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "avaloq-developer-parametrierer-portfoliomanagement-amp-trading-w-m-d-raiffeisen-zurich"
+        ]
+      }
     },
     {
       "id": "raiffeisen-cd50304afc50",
-      "slug": "conseiller-ere-clientele-entreprises-raiffeisen-nyon",
+      "slug": "consulente-clienti-aziendali-raiffeisen-nyon",
       "slugByLocale": {
         "fr": "conseiller-ere-clientele-entreprises-raiffeisen-nyon",
-        "it": "conseiller-ere-clientele-entreprises-raiffeisen-nyon",
+        "it": "consulente-clienti-aziendali-raiffeisen-nyon",
         "en": "conseiller-ere-clientele-entreprises-raiffeisen-nyon",
         "de": "conseiller-ere-clientele-entreprises-raiffeisen-nyon"
       },
@@ -10480,16 +10600,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:29:02.023Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-04T21:27:45.053Z"
+      "firstSeenAt": "2026-11-04T21:27:45.053Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-clientele-entreprises-raiffeisen-nyon"
+        ]
+      }
     },
     {
       "id": "raiffeisen-84f311bc3432",
-      "slug": "conseiller-conseillere-clientele-privee-de-base-raiffeisen-nyon",
+      "slug": "advisor-core-private-client-advisor-raiffeisen-nyon",
       "slugByLocale": {
         "fr": "conseiller-conseillere-clientele-privee-de-base-raiffeisen-nyon",
-        "it": "conseiller-conseillere-clientele-privee-de-base-raiffeisen-nyon",
+        "it": "advisor-core-private-client-advisor-raiffeisen-nyon",
         "en": "conseiller-conseillere-clientele-privee-de-base-raiffeisen-nyon",
-        "de": "conseiller-conseillere-clientele-privee-de-base-raiffeisen-nyon"
+        "de": "berater-core-private-client-advisor-raiffeisen-nyon"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10551,7 +10676,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:29:02.016Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-28T05:23:24.609Z"
+      "firstSeenAt": "2026-08-28T05:23:24.609Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-conseillere-clientele-privee-de-base-raiffeisen-nyon"
+        ],
+        "de": [
+          "conseiller-conseillere-clientele-privee-de-base-raiffeisen-nyon"
+        ]
+      }
     },
     {
       "id": "raiffeisen-5053df65f05c",
@@ -10559,8 +10692,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-operations-w-m-d-raiffeisen-altnau",
         "it": "collaboratore-trice-operations-m-w-d-raiffeisen-altnau",
-        "en": "mitarbeiter-operations-w-m-d-raiffeisen-altnau",
-        "fr": "mitarbeiter-operations-w-m-d-raiffeisen-altnau"
+        "en": "employee-operations-m-f-d-raiffeisen-altnau",
+        "fr": "operations-des-employes-h-f-d-raiffeisen-altnau"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10609,6 +10742,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-operations-w-m-d-raiffeisen-altnau"
+        ],
+        "en": [
+          "mitarbeiter-operations-w-m-d-raiffeisen-altnau"
+        ],
+        "fr": [
+          "mitarbeiter-operations-w-m-d-raiffeisen-altnau"
         ]
       },
       "previousSlugs": [
@@ -10639,7 +10778,7 @@
         "de": "leiter-management-office-it-amp-it-risk-management-w-m-d-raiffeisen-st-gallen",
         "it": "leiter-management-office-it-risk-management-m-w-d-raiffeisen-st-gallen",
         "en": "leiter-management-office-it-amp-it-risk-management-w-m-d-raiffeisen-st-gallen",
-        "fr": "leiter-management-office-it-amp-it-risk-management-w-m-d-raiffeisen-st-gallen"
+        "fr": "chef-du-bureau-de-gestion-it-it-risk-management-h-f-d-raiffeisen-st-gallen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10688,6 +10827,9 @@
       "previousSlugsByLocale": {
         "it": [
           "leiter-management-office-it-amp-it-risk-management-w-m-d-raiffeisen-st-gallen"
+        ],
+        "fr": [
+          "leiter-management-office-it-amp-it-risk-management-w-m-d-raiffeisen-st-gallen"
         ]
       },
       "previousSlugs": [
@@ -10713,12 +10855,12 @@
     },
     {
       "id": "raiffeisen-8d9d1f3a26ed",
-      "slug": "quantitativer-analyst-w-m-d-raiffeisen-st-gallen",
+      "slug": "quantitativer-analista-w-m-d-raiffeisen-st-gallen",
       "slugByLocale": {
         "de": "quantitativer-analyst-w-m-d-raiffeisen-st-gallen",
-        "it": "quantitativer-analyst-w-m-d-raiffeisen-st-gallen",
-        "en": "quantitativer-analyst-w-m-d-raiffeisen-st-gallen",
-        "fr": "quantitativer-analyst-w-m-d-raiffeisen-st-gallen"
+        "it": "quantitativer-analista-w-m-d-raiffeisen-st-gallen",
+        "en": "quantitative-analyst-m-f-d-raiffeisen-st-gallen",
+        "fr": "quantitativer-analyste-w-m-d-raiffeisen-st-gallen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10780,16 +10922,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:29:01.995Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:29:01.995Z"
+      "firstSeenAt": "2026-12-16T22:29:01.995Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "quantitativer-analyst-w-m-d-raiffeisen-st-gallen"
+        ],
+        "en": [
+          "quantitativer-analyst-w-m-d-raiffeisen-st-gallen"
+        ],
+        "fr": [
+          "quantitativer-analyst-w-m-d-raiffeisen-st-gallen"
+        ]
+      }
     },
     {
       "id": "raiffeisen-82707f8e100a",
-      "slug": "hochschulpraktikant-credit-research-m-w-d-raiffeisen-zurich",
+      "slug": "tirocinante-universitario-in-ricerca-creditizia-m-f-d-raiffeisen-zurich",
       "slugByLocale": {
         "de": "hochschulpraktikant-credit-research-m-w-d-raiffeisen-zurich",
-        "it": "hochschulpraktikant-credit-research-m-w-d-raiffeisen-zurich",
-        "en": "hochschulpraktikant-credit-research-m-w-d-raiffeisen-zurich",
-        "fr": "hochschulpraktikant-credit-research-m-w-d-raiffeisen-zurich"
+        "it": "tirocinante-universitario-in-ricerca-creditizia-m-f-d-raiffeisen-zurich",
+        "en": "university-intern-credit-research-m-f-d-raiffeisen-zurich",
+        "fr": "stagiaire-universitaire-en-recherche-sur-le-credit-h-f-d-raiffeisen-zurich"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10851,7 +11004,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:29:01.987Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:29:01.987Z"
+      "firstSeenAt": "2026-12-16T22:29:01.987Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hochschulpraktikant-credit-research-m-w-d-raiffeisen-zurich"
+        ],
+        "en": [
+          "hochschulpraktikant-credit-research-m-w-d-raiffeisen-zurich"
+        ],
+        "fr": [
+          "hochschulpraktikant-credit-research-m-w-d-raiffeisen-zurich"
+        ]
+      }
     },
     {
       "id": "raiffeisen-bae5f237816d",
@@ -11693,7 +11857,7 @@
     },
     {
       "id": "raiffeisen-6cbab2170f36",
-      "slug": "consulente-clienti-aziendale-m-f-d-raiffeisen-sachseln-085a93ae01",
+      "slug": "consulente-clienti-aziendale-m-f-d-raiffeisen-sachseln",
       "slugByLocale": {
         "it": "consulente-clienti-aziendale-m-f-d-raiffeisen-sachseln",
         "en": "corporate-client-advisor-m-f-d-raiffeisen-sachseln",
@@ -11784,7 +11948,8 @@
         "firmenkundenberater-w-m-d-raiffeisen-sachseln-8aaa4f99",
         "firmenkundenberater-w-m-d-raiffeisen-sachseln-eca2d6ad",
         "firmenkundenberater-w-m-d-raiffeisen-sachseln-ba6d0c6d",
-        "firmenkundenberater-w-m-d-raiffeisen-sachseln-b251c286"
+        "firmenkundenberater-w-m-d-raiffeisen-sachseln-b251c286",
+        "consulente-clienti-aziendale-m-f-d-raiffeisen-sachseln-085a93ae01"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -11805,7 +11970,8 @@
           "firmenkundenberater-w-m-d-raiffeisen-sachseln-e5554201",
           "firmenkundenberater-w-m-d-raiffeisen-sachseln-2a8e9e9c",
           "firmenkundenberater-w-m-d-raiffeisen-sachseln-bfdc27e3",
-          "firmenkundenberater-w-m-d-raiffeisen-sachseln-22bc7697"
+          "firmenkundenberater-w-m-d-raiffeisen-sachseln-22bc7697",
+          "consulente-clienti-aziendale-m-f-d-raiffeisen-sachseln-085a93ae01"
         ],
         "en": [
           "firmenkundenberater-w-m-d-raiffeisen-sachseln"
@@ -12007,7 +12173,7 @@
     },
     {
       "id": "raiffeisen-4ced6d557806",
-      "slug": "consulenti-privati-dei-clienti-raiffeisen-untersiggenthal-14f749e2bc",
+      "slug": "consulenti-privati-dei-clienti-raiffeisen-untersiggenthal",
       "slugByLocale": {
         "it": "consulenti-privati-dei-clienti-raiffeisen-untersiggenthal",
         "en": "private-client-advisors-raiffeisen-untersiggenthal",
@@ -12058,11 +12224,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "privatkundenberater-raiffeisen-untersiggenthal"
+        "privatkundenberater-raiffeisen-untersiggenthal",
+        "consulenti-privati-dei-clienti-raiffeisen-untersiggenthal-14f749e2bc"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "privatkundenberater-raiffeisen-untersiggenthal"
+          "privatkundenberater-raiffeisen-untersiggenthal",
+          "consulenti-privati-dei-clienti-raiffeisen-untersiggenthal-14f749e2bc"
         ],
         "en": [
           "privatkundenberater-raiffeisen-untersiggenthal"
@@ -13213,7 +13381,7 @@
     },
     {
       "id": "raiffeisen-b9436ba03913",
-      "slug": "investment-consulente-f-m-d-raiffeisen-lausanne-002a21289d",
+      "slug": "investment-consulente-f-m-d-raiffeisen-lausanne",
       "slugByLocale": {
         "it": "investment-consulente-f-m-d-raiffeisen-lausanne",
         "en": "investment-consultant-f-m-d-raiffeisen-lausanne",
@@ -13264,11 +13432,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "investment-consultant-f-m-d-raiffeisen-lausanne"
+        "investment-consultant-f-m-d-raiffeisen-lausanne",
+        "investment-consulente-f-m-d-raiffeisen-lausanne-002a21289d"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "investment-consultant-f-m-d-raiffeisen-lausanne"
+          "investment-consultant-f-m-d-raiffeisen-lausanne",
+          "investment-consulente-f-m-d-raiffeisen-lausanne-002a21289d"
         ],
         "de": [
           "investment-consultant-f-m-d-raiffeisen-lausanne"

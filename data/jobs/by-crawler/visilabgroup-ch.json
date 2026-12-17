@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "visilabgroup-ch-38d3991bdd91",
-      "slug": "opticiens-monteur-m-f-100-1217-meyrin-visilabgroup-ch-ch",
+      "slug": "opticians-m-f-mount-100-visilabgroup-sa-1217-meyrin",
       "slugByLocale": {
         "fr": "opticiens-monteur-m-f-100-1217-meyrin-visilabgroup-ch-ch",
-        "it": "opticiens-monteur-m-f-100-1217-meyrin-visilabgroup-ch-ch",
+        "it": "opticians-m-f-mount-100-visilabgroup-sa-1217-meyrin",
         "en": "opticiens-monteur-m-f-100-1217-meyrin-visilabgroup-ch-ch",
-        "de": "opticiens-monteur-m-f-100-1217-meyrin-visilabgroup-ch-ch"
+        "de": "optiker-m-w-mount-100-visilabgroup-sa-1217-meyrin"
       },
       "company": "VisilabGroup SA",
       "companyKey": "visilabgroup-ch",
@@ -72,14 +72,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:53:34.417Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:53:34.417Z"
+      "firstSeenAt": "2026-12-16T22:53:34.417Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "opticiens-monteur-m-f-100-1217-meyrin-visilabgroup-ch-ch"
+        ],
+        "de": [
+          "opticiens-monteur-m-f-100-1217-meyrin-visilabgroup-ch-ch"
+        ]
+      }
     },
     {
       "id": "visilabgroup-ch-7bcbbc445133",
-      "slug": "teamleader-it-development-m-f-100-1217-meyrin-visilabgroup-ch-ch",
+      "slug": "caposquadra-sviluppo-it-m-f-100-visilabgroup-sa-1217-meyrin",
       "slugByLocale": {
         "en": "teamleader-it-development-m-f-100-1217-meyrin-visilabgroup-ch-ch",
-        "it": "teamleader-it-development-m-f-100-1217-meyrin-visilabgroup-ch-ch",
+        "it": "caposquadra-sviluppo-it-m-f-100-visilabgroup-sa-1217-meyrin",
         "de": "teamleader-it-development-m-f-100-1217-meyrin-visilabgroup-ch-ch",
         "fr": "teamleader-it-development-m-f-100-1217-meyrin-visilabgroup-ch-ch"
       },
@@ -143,16 +151,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:53:34.416Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:53:34.416Z"
+      "firstSeenAt": "2026-12-16T22:53:34.416Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleader-it-development-m-f-100-1217-meyrin-visilabgroup-ch-ch"
+        ]
+      }
     },
     {
       "id": "visilabgroup-ch-3309ead84781",
-      "slug": "stagiaire-online-marketing-h-f-100-6-mois-1217-meyrin-visilabgroup-ch-ch",
+      "slug": "trainee-online-marketing-m-f-100-6-mesi-visilabgroup-sa-1217-meyrin",
       "slugByLocale": {
         "fr": "stagiaire-online-marketing-h-f-100-6-mois-1217-meyrin-visilabgroup-ch-ch",
-        "it": "stagiaire-online-marketing-h-f-100-6-mois-1217-meyrin-visilabgroup-ch-ch",
-        "en": "stagiaire-online-marketing-h-f-100-6-mois-1217-meyrin-visilabgroup-ch-ch",
-        "de": "stagiaire-online-marketing-h-f-100-6-mois-1217-meyrin-visilabgroup-ch-ch"
+        "it": "trainee-online-marketing-m-f-100-6-mesi-visilabgroup-sa-1217-meyrin",
+        "en": "trainee-online-marketing-m-f-100-6-months-visilabgroup-sa-1217-meyrin",
+        "de": "trainee-online-marketing-m-w-100-6-monate-visilabgroup-sa-1217-meyrin"
       },
       "company": "VisilabGroup SA",
       "companyKey": "visilabgroup-ch",
@@ -214,16 +227,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:53:34.415Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:53:34.415Z"
+      "firstSeenAt": "2026-12-16T22:53:34.415Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-online-marketing-h-f-100-6-mois-1217-meyrin-visilabgroup-ch-ch"
+        ],
+        "en": [
+          "stagiaire-online-marketing-h-f-100-6-mois-1217-meyrin-visilabgroup-ch-ch"
+        ],
+        "de": [
+          "stagiaire-online-marketing-h-f-100-6-mois-1217-meyrin-visilabgroup-ch-ch"
+        ]
+      }
     },
     {
       "id": "visilabgroup-ch-9826d34b7ad0",
-      "slug": "junior-business-controller-m-f-100-geneva-fixed-term-contract-6-months-1217-meyrin",
+      "slug": "junior-business-controller-m-f-100-ginevra-contratto-a-tempo-determinato-di-6-mesi-visilabgroup-sa-1217-meyrin",
       "slugByLocale": {
         "en": "junior-business-controller-m-f-100-geneva-fixed-term-contract-6-months-1217-meyrin",
-        "it": "junior-business-controller-m-f-100-geneva-fixed-term-contract-6-months-1217-meyrin",
-        "de": "junior-business-controller-m-f-100-geneva-fixed-term-contract-6-months-1217-meyrin",
-        "fr": "junior-business-controller-m-f-100-geneva-fixed-term-contract-6-months-1217-meyrin"
+        "it": "junior-business-controller-m-f-100-ginevra-contratto-a-tempo-determinato-di-6-mesi-visilabgroup-sa-1217-meyrin",
+        "de": "junior-business-controller-m-w-100-genf-befristeter-vertrag-6-monate-visilabgroup-sa-1217-meyrin",
+        "fr": "junior-business-controller-h-f-100-geneve-contrat-a-duree-determinee-6-mois-visilabgroup-sa-1217-meyrin"
       },
       "company": "VisilabGroup SA",
       "companyKey": "visilabgroup-ch",
@@ -285,7 +309,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:53:34.410Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:53:34.410Z"
+      "firstSeenAt": "2026-12-16T22:53:34.410Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "junior-business-controller-m-f-100-geneva-fixed-term-contract-6-months-1217-meyrin"
+        ],
+        "de": [
+          "junior-business-controller-m-f-100-geneva-fixed-term-contract-6-months-1217-meyrin"
+        ],
+        "fr": [
+          "junior-business-controller-m-f-100-geneva-fixed-term-contract-6-months-1217-meyrin"
+        ]
+      }
     },
     {
       "id": "visilabgroup-ch-f00ced9ba592",

@@ -7391,7 +7391,7 @@
     },
     {
       "id": "unispital-basel-e63bcc1a26c5",
-      "slug": "specialista-in-digitalizzazione-e-gestione-dei-dati-universitatsspital-basel-basel-e6e6eed21b",
+      "slug": "fachspezialist-in-digitalisierung-e-datenmanagement-universitatsspital-basel",
       "slugByLocale": {
         "it": "fachspezialist-in-digitalisierung-e-datenmanagement-universitatsspital-basel",
         "en": "fachspezialist-in-digitalisierung-und-datenmanagement-universitatsspital-basel-basel",
@@ -7440,11 +7440,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "fachspezialist-in-digitalisierung-und-datenmanagement-unispital-basel-ch"
+        "fachspezialist-in-digitalisierung-und-datenmanagement-unispital-basel-ch",
+        "specialista-in-digitalizzazione-e-gestione-dei-dati-universitatsspital-basel-basel-e6e6eed21b"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachspezialist-in-digitalisierung-und-datenmanagement-unispital-basel-ch"
+          "fachspezialist-in-digitalisierung-und-datenmanagement-unispital-basel-ch",
+          "specialista-in-digitalizzazione-e-gestione-dei-dati-universitatsspital-basel-basel-e6e6eed21b"
         ]
       },
       "firstSeenAt": "2026-12-08T21:37:09.567Z",
@@ -7468,12 +7470,12 @@
     },
     {
       "id": "unispital-basel-81b2b2b0bf17",
-      "slug": "datenmanagerin-datenmanager-unispital-basel-ch",
+      "slug": "data-manager-data-manager-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "datenmanagerin-datenmanager-unispital-basel-ch",
-        "it": "datenmanagerin-datenmanager-unispital-basel-ch",
+        "it": "data-manager-data-manager-universitatsspital-basel-basel",
         "en": "datenmanagerin-datenmanager-unispital-basel-ch",
-        "fr": "datenmanagerin-datenmanager-unispital-basel-ch"
+        "fr": "gestionnaire-de-donnees-gestionnaire-de-donnees-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -7535,7 +7537,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:10:54.565Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.565Z"
+      "firstSeenAt": "2026-12-16T23:10:54.565Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "datenmanagerin-datenmanager-unispital-basel-ch"
+        ],
+        "fr": [
+          "datenmanagerin-datenmanager-unispital-basel-ch"
+        ]
+      }
     },
     {
       "id": "unispital-basel-4b0354cedf86",
@@ -7618,12 +7628,12 @@
     },
     {
       "id": "unispital-basel-29c0af022bb2",
-      "slug": "oberarztin-oberarzt-hno-unispital-basel-ch",
+      "slug": "medico-senior-hno-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-hno-unispital-basel-ch",
-        "it": "oberarztin-oberarzt-hno-unispital-basel-ch",
-        "en": "oberarztin-oberarzt-hno-unispital-basel-ch",
-        "fr": "oberarztin-oberarzt-hno-unispital-basel-ch"
+        "it": "medico-senior-hno-universitatsspital-basel-basel",
+        "en": "senior-physician-hno-universitatsspital-basel-basel",
+        "fr": "medecin-principal-hno-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -7685,16 +7695,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:10:54.562Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.562Z"
+      "firstSeenAt": "2026-12-16T23:10:54.562Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-hno-unispital-basel-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-hno-unispital-basel-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-hno-unispital-basel-ch"
+        ]
+      }
     },
     {
       "id": "unispital-basel-5ad32d21faad",
-      "slug": "logopadin-logopade-unispital-basel-ch",
+      "slug": "medico-di-discorso-medico-di-discorso-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "logopadin-logopade-unispital-basel-ch",
-        "it": "logopadin-logopade-unispital-basel-ch",
-        "en": "logopadin-logopade-unispital-basel-ch",
-        "fr": "logopadin-logopade-unispital-basel-ch"
+        "it": "medico-di-discorso-medico-di-discorso-universitatsspital-basel-basel",
+        "en": "speech-doctor-speech-doctor-universitatsspital-basel-basel",
+        "fr": "orthophoniste-orthophoniste-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -7755,16 +7776,27 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:10:54.560Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "logopadin-logopade-unispital-basel-ch"
+        ],
+        "en": [
+          "logopadin-logopade-unispital-basel-ch"
+        ],
+        "fr": [
+          "logopadin-logopade-unispital-basel-ch"
+        ]
+      }
     },
     {
       "id": "unispital-basel-b2f15d891011",
-      "slug": "study-nurse-coordinator-unispital-basel-ch",
+      "slug": "study-nurse-coordinatore-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "study-nurse-coordinator-unispital-basel-ch",
-        "it": "study-nurse-coordinator-unispital-basel-ch",
+        "it": "study-nurse-coordinatore-universitatsspital-basel-basel",
         "en": "study-nurse-coordinator-unispital-basel-ch",
-        "fr": "study-nurse-coordinator-unispital-basel-ch"
+        "fr": "study-nurse-coordinateur-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -7826,7 +7858,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:10:54.558Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-03T12:48:51.617Z"
+      "firstSeenAt": "2026-08-03T12:48:51.617Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "study-nurse-coordinator-unispital-basel-ch"
+        ],
+        "fr": [
+          "study-nurse-coordinator-unispital-basel-ch"
+        ]
+      }
     },
     {
       "id": "unispital-basel-5f0b48725e2a",
@@ -7909,12 +7949,12 @@
     },
     {
       "id": "unispital-basel-65ef3c39d85b",
-      "slug": "klinikleitung-pflege-innere-medizin-unispital-basel-ch",
+      "slug": "cura-della-gestione-clinica-medicina-interna-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "klinikleitung-pflege-innere-medizin-unispital-basel-ch",
-        "it": "klinikleitung-pflege-innere-medizin-unispital-basel-ch",
-        "en": "klinikleitung-pflege-innere-medizin-unispital-basel-ch",
-        "fr": "klinikleitung-pflege-innere-medizin-unispital-basel-ch"
+        "it": "cura-della-gestione-clinica-medicina-interna-universitatsspital-basel-basel",
+        "en": "clinic-management-care-internal-medicine-universitatsspital-basel-basel",
+        "fr": "soins-de-gestion-clinique-medecine-interne-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -7976,7 +8016,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:10:54.555Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.555Z"
+      "firstSeenAt": "2026-12-16T23:10:54.555Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "klinikleitung-pflege-innere-medizin-unispital-basel-ch"
+        ],
+        "en": [
+          "klinikleitung-pflege-innere-medizin-unispital-basel-ch"
+        ],
+        "fr": [
+          "klinikleitung-pflege-innere-medizin-unispital-basel-ch"
+        ]
+      }
     },
     {
       "id": "unispital-basel-a3bd25b0236d",
@@ -8059,12 +8110,12 @@
     },
     {
       "id": "unispital-basel-05b99cd5a02d",
-      "slug": "studentische-aushilfe-unispital-basel-ch",
+      "slug": "assistenza-agli-studenti-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "studentische-aushilfe-unispital-basel-ch",
-        "it": "studentische-aushilfe-unispital-basel-ch",
-        "en": "studentische-aushilfe-unispital-basel-ch",
-        "fr": "studentische-aushilfe-unispital-basel-ch"
+        "it": "assistenza-agli-studenti-universitatsspital-basel-basel",
+        "en": "student-assistance-universitatsspital-basel-basel",
+        "fr": "aide-aux-etudiants-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -8125,7 +8176,18 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:10:54.551Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "studentische-aushilfe-unispital-basel-ch"
+        ],
+        "en": [
+          "studentische-aushilfe-unispital-basel-ch"
+        ],
+        "fr": [
+          "studentische-aushilfe-unispital-basel-ch"
+        ]
+      }
     },
     {
       "id": "unispital-basel-503d1107174d",
@@ -8747,12 +8809,12 @@
     },
     {
       "id": "unispital-basel-97273665c00a",
-      "slug": "medizinische-praxisassistentin-medizinischer-praxisassistent-sekretariat-unispital-basel",
+      "slug": "assistente-di-pratica-medica-assistente-di-pratica-medica-segretariato-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "medizinische-praxisassistentin-medizinischer-praxisassistent-sekretariat-unispital-basel",
-        "it": "medizinische-praxisassistentin-medizinischer-praxisassistent-sekretariat-unispital-basel",
-        "en": "medizinische-praxisassistentin-medizinischer-praxisassistent-sekretariat-unispital-basel",
-        "fr": "medizinische-praxisassistentin-medizinischer-praxisassistent-sekretariat-unispital-basel"
+        "it": "assistente-di-pratica-medica-assistente-di-pratica-medica-segretariato-universitatsspital-basel-basel",
+        "en": "medical-practice-assistant-medical-practice-assistant-secretariat-universitatsspital-basel-basel",
+        "fr": "assistant-de-pratique-medicale-assistant-de-pratique-medicale-secretariat-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -8814,7 +8876,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:10:54.535Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.535Z"
+      "firstSeenAt": "2026-12-16T23:10:54.535Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-sekretariat-unispital-basel"
+        ],
+        "en": [
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-sekretariat-unispital-basel"
+        ],
+        "fr": [
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-sekretariat-unispital-basel"
+        ]
+      }
     },
     {
       "id": "unispital-basel-e4827a0732f5",
@@ -9321,8 +9394,8 @@
       "slugByLocale": {
         "de": "fachfrau-oder-fachmann-apotheke-efz-spitalapotheke-unispital-basel-ch",
         "it": "fachfrau-o-fachmann-apotheke-cfc-spitalapotheke-universitatsspital-basel",
-        "en": "fachfrau-oder-fachmann-apotheke-efz-spitalapotheke-unispital-basel-ch",
-        "fr": "fachfrau-oder-fachmann-apotheke-efz-spitalapotheke-unispital-basel-ch"
+        "en": "expert-or-specialist-pharmacy-efz-spital-pharmacy-universitatsspital-basel-basel",
+        "fr": "expert-ou-specialiste-pharmacie-efz-pharmacie-spitale-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -9369,6 +9442,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-oder-fachmann-apotheke-efz-spitalapotheke-unispital-basel-ch"
+        ],
+        "en": [
+          "fachfrau-oder-fachmann-apotheke-efz-spitalapotheke-unispital-basel-ch"
+        ],
+        "fr": [
           "fachfrau-oder-fachmann-apotheke-efz-spitalapotheke-unispital-basel-ch"
         ]
       },
@@ -9678,7 +9757,7 @@
     },
     {
       "id": "unispital-basel-fb059ff902ab",
-      "slug": "smaltimento-chirurgico-hf-fh-specialista-expert-in-springerpool-universitatsspital-basel-basel-f5d8720c23",
+      "slug": "smaltimento-chirurgico-hf-fh-specialista-expert-in-springerpool-universitatsspital-basel-basel",
       "slugByLocale": {
         "it": "smaltimento-chirurgico-hf-fh-specialista-expert-in-springerpool-universitatsspital-basel-basel",
         "en": "specialist-expert-surgical-storage-hf-fh-in-springerpool-universitatsspital-basel-basel",
@@ -9732,7 +9811,8 @@
         "specialista-or-posizionando-hf-fh-nel-pool-di-saltatori-universitatsspital-basel-basel",
         "specialist-or-positioning-hf-fh-in-the-jumper-pool-universitatsspital-basel-basel",
         "fachfrau-fachmann-op-lagerung-hf-fh-im-springerpool-universitatsspital-basel-basel",
-        "fachfrau-fachmann-op-lagerung-hf-fh-im-springerpool-unispital-basel-ch"
+        "fachfrau-fachmann-op-lagerung-hf-fh-im-springerpool-unispital-basel-ch",
+        "smaltimento-chirurgico-hf-fh-specialista-expert-in-springerpool-universitatsspital-basel-basel-f5d8720c23"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -9741,7 +9821,8 @@
           "specialista-or-posizionando-hf-fh-nel-pool-di-saltatori-universitatsspital-basel-basel",
           "specialist-or-positioning-hf-fh-in-the-jumper-pool-universitatsspital-basel-basel",
           "fachfrau-fachmann-op-lagerung-hf-fh-im-springerpool-universitatsspital-basel-basel",
-          "fachfrau-fachmann-op-lagerung-hf-fh-im-springerpool-unispital-basel-ch"
+          "fachfrau-fachmann-op-lagerung-hf-fh-im-springerpool-unispital-basel-ch",
+          "smaltimento-chirurgico-hf-fh-specialista-expert-in-springerpool-universitatsspital-basel-basel-f5d8720c23"
         ],
         "en": [
           "fachfrau-fachmann-op-lagerung-hf-fh-im-springerpool-unispital-basel-ch"
@@ -10815,7 +10896,7 @@
     },
     {
       "id": "unispital-basel-d9bde812be70",
-      "slug": "assistente-in-salute-e-affari-sociali-stazione-polmonare-universitatsspital-basel-basel-366fe82f1a",
+      "slug": "assistente-in-salute-e-affari-sociali-stazione-polmonare-universitatsspital-basel-basel",
       "slugByLocale": {
         "it": "assistente-in-salute-e-affari-sociali-stazione-polmonare-universitatsspital-basel-basel",
         "en": "assistant-in-health-and-social-affairs-lung-station-universitatsspital-basel-basel",
@@ -10864,11 +10945,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "assistent-in-gesundheit-und-soziales-lungenstation-unispital-basel-ch"
+        "assistent-in-gesundheit-und-soziales-lungenstation-unispital-basel-ch",
+        "assistente-in-salute-e-affari-sociali-stazione-polmonare-universitatsspital-basel-basel-366fe82f1a"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-gesundheit-und-soziales-lungenstation-unispital-basel-ch"
+          "assistent-in-gesundheit-und-soziales-lungenstation-unispital-basel-ch",
+          "assistente-in-salute-e-affari-sociali-stazione-polmonare-universitatsspital-basel-basel-366fe82f1a"
         ]
       },
       "firstSeenAt": "2026-08-20T21:47:46.721Z",
