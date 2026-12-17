@@ -140,11 +140,16 @@ function freshnessOf(entry) {
   // without one, freshness is unknown and the member is due. The full
   // discriminant avoids applying this rule to ordinary summaries or other
   // observations that happen to carry a ledger timestamp.
-  const isAttestedSummaryMissing =
+  const isGenerationLedgerSummaryMissing =
     entry?._lastObservedFreshnessSource === 'generation-ledger' &&
-    entry?._lastObservedAbortKind === 'summary-missing' &&
-    entry?._lastObservedSummaryMissing?.membershipAttested === true;
-  const observedAt = isAttestedSummaryMissing
+    entry?._lastObservedAbortKind === 'summary-missing';
+  if (isGenerationLedgerSummaryMissing && entry?._lastObservedSummaryMissing?.membershipAttested !== true) {
+    // Legacy or incomplete membership evidence cannot prove which crawler was
+    // selected. Never treat the ledger receipt as a published summary; keep
+    // the observation unknown so normal scheduling retries it fail-closed.
+    return null;
+  }
+  const observedAt = isGenerationLedgerSummaryMissing
     ? entry?._lastObservedGeneratedAt
     : entry?._lastObservedFreshnessAt;
   const time = Date.parse(observedAt ?? '');

@@ -128,11 +128,11 @@ describe('membri dovuti di un gruppo', () => {
 describe('freshness delle osservazioni generation-ledger summary-missing', () => {
   const publishedAt = new Date(NOW.getTime() - 9 * 24 * 3_600_000).toISOString();
   const recentAt = hoursAgo(1);
-  const summaryMissing = (generatedAt: string | null = publishedAt) => ({
+  const summaryMissing = (generatedAt: string | null = publishedAt, membershipAttested: boolean | null = true) => ({
     _lastObservedFreshnessAt: recentAt,
     _lastObservedFreshnessSource: 'generation-ledger',
     _lastObservedAbortKind: 'summary-missing',
-    _lastObservedSummaryMissing: { membershipAttested: true },
+    ...(membershipAttested === null ? {} : { _lastObservedSummaryMissing: { membershipAttested } }),
     _lastObservedGeneratedAt: generatedAt,
   });
   const makeHealth = (plan: ReturnType<typeof loadGroupPlan>, overrides: Record<string, object> = {}) => ({
@@ -191,6 +191,22 @@ describe('freshness delle osservazioni generation-ledger summary-missing', () =>
     });
     expect(result.due).toContain('swatchgroup');
     expect(result.forced).toBeNull();
+  });
+
+  it('membership non attestata o assente non usa né il receipt né una generatedAt ambigua come freshness', () => {
+    const plan = loadGroupPlan('06');
+    const swatchgroup = plan.members.find((member) => member.slug === 'swatchgroup')!;
+    const key = healthKeyOf(swatchgroup);
+    for (const membership of [false, null]) {
+      const result = planGroup({
+        group: '06', plan,
+        // Entrambi i timestamp sono recenti: solo trattare l'identità come unknown rende il target due.
+        health: makeHealth(plan, { [key]: summaryMissing(recentAt, membership) }),
+        tiersDoc: tiersFor(plan), now: NOW,
+      });
+      expect(result.due, `membershipAttested=${String(membership)}`).toContain('swatchgroup');
+      expect(result.forced).toBeNull();
+    }
   });
 
   it('una summary recente empty-ok resta fresca e il cooldown futuro continua a sopprimere il target', () => {
