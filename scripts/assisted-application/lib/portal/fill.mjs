@@ -6,6 +6,7 @@ import { residenceCountryCode } from './residence-address.mjs';
 import { isStudyFieldQuestion, studyFieldSearchKeys } from '../../../../functions/src/assistedApplicationPlatformDefaults.js';
 import { dismissOptionalAutofill } from './optional-autofill.mjs';
 import { beginChoiceObservation, choiceFailureEvidence } from './choice-evidence.mjs';
+import { DEFAULT_METHOD, fillTextByMethod, selectNativeByMethod, setChoiceByMethod } from './field-methods.mjs';
 
 const isResidenceCountryField = (fieldOrLabel) => {
   const field = fieldOrLabel && typeof fieldOrLabel === 'object' ? fieldOrLabel : null;
@@ -1390,6 +1391,9 @@ export async function applyActions(page, fields, actions, files, {
   pause = () => page.waitForTimeout(150 + Math.floor(Math.random() * 250)),
   onUploadSelection = () => {},
   errors = [],
+  // Field memory (field-memory.mjs): the way of filling to use for a plain text box, native select or checkbox.
+  // Absent = what has always been done, and no `method` in the results.
+  methodFor = null,
 } = {}) {
   const byId = new Map(fields.map((field) => [field.id, field]));
   const results = [];
@@ -1400,6 +1404,8 @@ export async function applyActions(page, fields, actions, files, {
     let uploaded = 0;
     let choiceObservation;
     let choiceLocator;
+    const method = methodFor ? methodFor(field) : null;
+    const usual = (family) => !method || method === DEFAULT_METHOD[family];
     try {
       await dismissOptionalAutofill(page);
       const locator = locatorFor(page, field);
@@ -1425,7 +1431,8 @@ export async function applyActions(page, fields, actions, files, {
         const frames = page.frames();
         const frame = frames[field.frame || 0] || page.mainFrame();
         choiceObservation = await beginChoiceObservation(locator, wanted, frame, frames.indexOf(frame));
-        await setChoice(locator, wanted, choiceObservation);
+        if (usual('choice')) await setChoice(locator, wanted, choiceObservation);
+        else await setChoiceByMethod(locator, wanted, method, { timeout: ACTION_TIMEOUT_MS });
         const registered = await locator.isChecked({ timeout: 2000 }).catch(() => null);
         choiceObservation.registeredChecked = registered;
         if (registered !== wanted) throw new Error('choice_not_registered');
@@ -1447,7 +1454,8 @@ export async function applyActions(page, fields, actions, files, {
               ? phoneCountryOptionLabel(action.value, field.options || [])
               : residenceCountryOptionLabel(action.value, field.options || []));
           if (!selectedLabel) throw new Error('option_not_found');
-          await locator.selectOption({ label: selectedLabel }, { timeout: ACTION_TIMEOUT_MS });
+          if (usual('select')) await locator.selectOption({ label: selectedLabel }, { timeout: ACTION_TIMEOUT_MS });
+          else await selectNativeByMethod(locator, field, selectedLabel, method, { timeout: ACTION_TIMEOUT_MS });
         } else if (field.widget === 'jquery-selectmenu') {
           const matches = (field.options || []).filter(option => normalizedChoice(option.label) === normalizedChoice(action.value));
           if (matches.length !== 1) throw new Error('option_owner_ambiguous');
@@ -1613,7 +1621,8 @@ export async function applyActions(page, fields, actions, files, {
             }
           }, value.length).catch(() => {});
         }
-        await fillText(locator, value);
+        if (usual('text')) await fillText(locator, value);
+        else await fillTextByMethod(locator, value, method, { timeout: ACTION_TIMEOUT_MS, typeDelay: TYPE_DELAY_MS });
         if (field.kind === 'text' && !['email', 'password'].includes(field.inputType)) await pickSuggestion(page, field, locator, action.value);
         // Fire blur on plain inputs so onBlur validators (e.g. Adecco Quick Apply phone check)
         // clear stale field errors and re-enable submission before the runner inspects buttons.
@@ -1621,7 +1630,7 @@ export async function applyActions(page, fields, actions, files, {
           await locator.blur({ timeout: 1000 }).catch(() => {});
         }
       }
-      results.push({ fieldId: field.id, ok: true, ...(uploaded ? { files: uploaded } : {}) });
+      results.push({ fieldId: field.id, ok: true, ...(uploaded ? { files: uploaded } : {}), ...(method ? { method } : {}) });
     } catch (error) {
       const choiceEvidence = choiceObservation
         ? await choiceFailureEvidence({ page, fields, field, locator: choiceLocator, observation: choiceObservation }).catch(() => null) : null;
@@ -1629,7 +1638,7 @@ export async function applyActions(page, fields, actions, files, {
       const optionDiagnostics = /^option_/.test(message)
         ? { ...optionFailureDiagnostics(field), ...(Array.isArray(error?.suggestions) && error.suggestions.length ? { suggestions: error.suggestions.slice(0, 40) } : {}) }
         : null;
-      results.push({ fieldId: field.id, ok: false, error: message, ...(optionDiagnostics ? { optionDiagnostics } : {}), ...(choiceEvidence ? { choiceEvidence } : {}) });
+      results.push({ fieldId: field.id, ok: false, error: message, ...(method ? { method } : {}), ...(optionDiagnostics ? { optionDiagnostics } : {}), ...(choiceEvidence ? { choiceEvidence } : {}) });
     } finally {
       await choiceObservation?.original?.dispose?.().catch(() => {});
     }
