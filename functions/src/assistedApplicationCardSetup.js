@@ -146,6 +146,8 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
   try { provider = await getProvider(); } catch { provider = ''; }
   if (provider !== sumupCore.SUMUP_PAYMENT_PROVIDER || order.paymentProvider !== sumupCore.SUMUP_PAYMENT_PROVIDER) return unavailable;
   if (order.billingMode === 'application_concierge') return unavailable;
+  // A posting pasted as a link is paid at once, the single way of that product.
+  if (order.jobSource === 'external_link') return unavailable;
   const retryable = order.paymentStatus === 'pending'
     || (order.paymentStatus === 'failed' && RETRYABLE_FAILURES.has(String(order.paymentFailureReason || '')));
   if (!retryable) return unavailable;

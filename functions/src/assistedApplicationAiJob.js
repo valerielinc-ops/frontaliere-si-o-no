@@ -16,6 +16,7 @@ import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
 import { ACTIVE_JOB_IDS_FILE_NAME, JOB_ID_RE } from './assistedApplicationActiveJobIndex.js';
 import { guardPosting } from './lib/postingGuard.js';
+import { isExternalPostingId } from './lib/externalPostingId.js';
 
 export const JOB_DATA_BASE = 'https://cdn.frontaliereticino.ch/data';
 export const JOB_DETAIL_BASE = `${JOB_DATA_BASE}/job-detail`;
@@ -732,7 +733,7 @@ export async function fetchJobPosting(order, { fetchImpl = fetch, resolve = look
     });
     return jobRoomChannelPromise;
   };
-  if (JOB_ID_RE.test(jobId)) {
+  if (JOB_ID_RE.test(jobId) && !isExternalPostingId(jobId)) {
     try {
       const response = await fetchWithTimeout(fetchImpl, `${JOB_DETAIL_BASE}/${encodeURIComponent(jobId)}.json`);
       if (response.ok) {

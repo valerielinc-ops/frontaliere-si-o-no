@@ -124,7 +124,7 @@ export function installHouseAds(
         location.pathname.replace(/\/+$/, '') === route.replace(/\/+$/, ''),
       );
       return allowed() && !subscriptionRoute
-        && !/\/(automatizza-ricerca-lavoro-svizzera|automate-job-search-switzerland|arbeitssuche-schweiz-automatisieren|automatiser-recherche-emploi-suisse)(\/|$)/.test(location.pathname);
+        && !/\/(automatizza-ricerca-lavoro-svizzera|automate-job-search-switzerland|arbeitssuche-schweiz-automatisieren|automatiser-recherche-emploi-suisse|candidati-con-un-link|apply-with-a-link|mit-link-bewerben|postuler-avec-un-lien)(\/|$)/.test(location.pathname);
     }
     catch { return false; }
   };

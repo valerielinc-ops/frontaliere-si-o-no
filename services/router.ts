@@ -1021,6 +1021,8 @@ export interface AppRoute {
  author?: string;
  /** Locale marker for the public application-concierge landing mounted in the job-board shell. */
  applicationConciergeLocale?: Locale;
+ /** Locale marker for «Incolla link», the page of the 2.99 € application for a posting of another site. */
+ pasteLinkApplicationLocale?: Locale;
  /**
   * When true, this URL is a build-time static SEO page with NO equivalent
   * SPA view (fuel-daily/{station}, weekly-employers/{city}, job-market
@@ -2334,6 +2336,31 @@ const APPLICATION_CONCIERGE_SEO_KEYS: Readonly<Record<Locale, string>> = {
   fr: 'applicationConciergeFr',
 };
 
+// «Incolla link»: the candidate pastes the address of a posting that is not in the catalogue. Its own page, apart
+// from the job board, with its own SEO keys; shipped noindex until the owner switches PASTE_LINK_APPLICATION on.
+export const PASTE_LINK_APPLICATION_PATHS: Readonly<Record<Locale, string>> = {
+  it: '/candidati-con-un-link',
+  en: '/en/apply-with-a-link',
+  de: '/de/mit-link-bewerben',
+  fr: '/fr/postuler-avec-un-lien',
+};
+
+const PASTE_LINK_APPLICATION_SEO_KEYS: Readonly<Record<Locale, string>> = {
+  it: 'pasteLinkApplication',
+  en: 'pasteLinkApplicationEn',
+  de: 'pasteLinkApplicationDe',
+  fr: 'pasteLinkApplicationFr',
+};
+
+export function getPasteLinkApplicationPath(locale: Locale = getLocale()): string {
+  return `${PASTE_LINK_APPLICATION_PATHS[locale]}/`;
+}
+
+export function isPasteLinkApplicationPath(pathname: string): boolean {
+  const normalized = String(pathname || '').replace(/\/+$/, '').toLowerCase() || '/';
+  return Object.values(PASTE_LINK_APPLICATION_PATHS).some((path) => path === normalized);
+}
+
 export function getApplicationConciergePath(locale: Locale = getLocale()): string {
   return `${APPLICATION_CONCIERGE_PATHS[locale]}/`;
 }
@@ -2365,6 +2392,11 @@ export function parsePath(pathname: string): ParseResult {
  // loading behaviour while App.tsx mounts the concierge entry surface.
  if (isApplicationConciergePath(path)) {
    return { route: { activeTab: 'job-board', applicationConciergeLocale: locale }, locale };
+ }
+
+ // «Incolla link» is mounted in the same shell as the concierge (App.tsx), with its own route marker.
+ if (isPasteLinkApplicationPath(path)) {
+   return { route: { activeTab: 'job-board', pasteLinkApplicationLocale: locale }, locale };
  }
 
  // Public petition landing: it is a real SPA page, so keep staticOverlay
@@ -4018,6 +4050,10 @@ export function buildPath(route: AppRoute, locale?: Locale): string {
    return finish(getApplicationConciergePath(lang) + hashSuffix);
  }
 
+ if (route.pasteLinkApplicationLocale) {
+   return finish(getPasteLinkApplicationPath(lang) + hashSuffix);
+ }
+
  if (route.pharmacyPath) {
    return finish(buildPharmacyPath(route.pharmacyPath, lang) + hashSuffix);
  }
@@ -4312,6 +4348,7 @@ export function buildAllLocalePaths(route: AppRoute): Record<Locale, string> {
 
 export function getSeoSection(route: AppRoute): string {
  if (route.applicationConciergeLocale) return APPLICATION_CONCIERGE_SEO_KEYS[route.applicationConciergeLocale];
+ if (route.pasteLinkApplicationLocale) return PASTE_LINK_APPLICATION_SEO_KEYS[route.pasteLinkApplicationLocale];
  if (route.pharmacyPath) return `pharmacy-${route.pharmacyPath.kind}`;
  switch (route.activeTab) {
  case 'calculator': {
@@ -4560,6 +4597,13 @@ export function updatePathForLocale(newLocale: Locale): void {
  const { route } = parsePath(currentPath);
  if (isApplicationConciergePath(currentPath)) {
    const newPath = getApplicationConciergePath(newLocale);
+   if (currentPath !== newPath) {
+     history.replaceState({ route }, '', newPath + search);
+   }
+   return;
+ }
+ if (isPasteLinkApplicationPath(currentPath)) {
+   const newPath = getPasteLinkApplicationPath(newLocale);
    if (currentPath !== newPath) {
      history.replaceState({ route }, '', newPath + search);
    }
