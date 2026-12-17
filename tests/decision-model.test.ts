@@ -9,6 +9,18 @@ import {
   resetDecisionModelState,
 } from '../functions/src/lib/decisionModel.js';
 
+const { loadAdminApp, writeShadowRecord } = vi.hoisted(() => ({
+  loadAdminApp: vi.fn(),
+  writeShadowRecord: vi.fn(),
+}));
+vi.mock('firebase-admin/app', () => {
+  loadAdminApp();
+  return { getApps: () => [{}] };
+});
+vi.mock('firebase-admin/firestore', () => ({
+  getFirestore: () => ({ collection: () => ({ add: writeShadowRecord }) }),
+}));
+
 const KEY = 'sk-invented-key-0000';
 const TOKEN = 'cf-invented-token-0000';
 const QUESTIONS = [
@@ -192,6 +204,27 @@ describe('decide: switches', () => {
     expect((await run(ON, { fetchImpl: net.fetchImpl }, { use: 'nope' })).state.reason).toBe('unknown_use');
     expect((await run(ON, { fetchImpl: net.fetchImpl }, { questions: [{ name: 'x', type: 'choice', instructions: 'q', options: [{ value: 'a', description: 'A' }] }] }))).toEqual({ x: { answer: null, reason: 'invalid_questions' } });
     expect(net.fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('skips the default shadow sink under Vitest or NODE_ENV=test and warns once', async () => {
+    const net = network({ openai: () => reply(openAiOk()) });
+    const config = { ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' };
+    const deps = { fetchImpl: net.fetchImpl };
+    try {
+      vi.stubEnv('VITEST', 'true');
+      vi.stubEnv('NODE_ENV', 'production');
+      expect((await run(config, deps)).state.reason).toBe('shadow');
+
+      vi.stubEnv('VITEST', undefined);
+      vi.stubEnv('NODE_ENV', 'test');
+      expect((await run(config, deps)).state.reason).toBe('shadow');
+
+      expect(loadAdminApp).not.toHaveBeenCalled();
+      expect(writeShadowRecord).not.toHaveBeenCalled();
+      expect(console.warn).toHaveBeenCalledExactlyOnceWith('decision_model: shadow records not written in tests');
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it('shadow asks the model, records it, and does not change the outcome', async () => {
