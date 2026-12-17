@@ -4,7 +4,10 @@
 //     → { wavPath, durationMs, words?: [{text,start,end}], provider, voice }
 //
 // `segments` = una voce per scena: [{ index, text }] (anche semplici stringhe).
-// Il provider è scelto da SOCIAL_EXPLAINER_VOICE_PROVIDER (default `fixture`).
+// Il provider è scelto da SOCIAL_EXPLAINER_VOICE_PROVIDER (interruttore Remote Config); se manca vale
+// `voice.provider` di config/explainer.json (oggi `supertonic`; `fixture` solo per test e anteprime).
+// Un provider può restituire anche `speech[]` ({index, shown, tokens:[{spoken, shownIndex}]}): il testo
+// PARLATO differisce da quello mostrato (numeri in lettere) e la mappa riporta i tempi sui sottotitoli.
 //
 // COME SI AGGANCIA UN PROVIDER HTTP (quello definitivo arriva dalla gara):
 //   1. crea `lib/tts-providers/<nome>.mjs` con `export default async function
@@ -27,7 +30,7 @@ const PROVIDER_NAME = /^[a-z][a-z0-9-]{1,30}$/u;
 const PROVIDERS_DIR = fileURLToPath(new URL('./tts-providers/', import.meta.url));
 
 export function normalizeSegments(segments) {
-  return segments.map((s, i) => (typeof s === 'string' ? { index: i, text: s } : { index: s.index ?? i, text: String(s.text) }));
+  return segments.map((s, i) => (typeof s === 'string' ? { index: i, text: s } : { index: s.index ?? i, text: String(s.text), ...(s.type ? { type: String(s.type) } : {}) }));
 }
 
 /** Provider di prova: burst armonici a ritmo di parlato, tempi per parola esatti. */
@@ -82,7 +85,7 @@ export async function synthesizeExplainerVoice(segments, { voiceId, outDir, prov
   const segs = normalizeSegments(segments);
   if (!segs.length || segs.some((s) => !s.text.trim())) throw new Error('synthesizeExplainerVoice: segmenti vuoti');
   const synth = await loadProvider(name);
-  const res = await synth(segs, { voiceId, outDir, env });
+  const res = await synth(segs, { voiceId, outDir, env, config: CONFIG });
   return validateVoiceResult(res, name);
 }
 
@@ -97,6 +100,12 @@ export function validateVoiceResult(res, providerName = 'sconosciuto') {
   if (res.words !== undefined) {
     if (!Array.isArray(res.words) || res.words.some((w) => typeof w?.text !== 'string' || !Number.isFinite(w.start) || !Number.isFinite(w.end) || w.end < w.start)) {
       throw new Error(`provider ${providerName}: words non valide`);
+    }
+  }
+  if (res.speech !== undefined) {
+    const okTok = (t) => typeof t?.spoken === 'string' && Number.isInteger(t.shownIndex) && t.shownIndex >= 0;
+    if (!Array.isArray(res.speech) || res.speech.some((sp) => !Number.isInteger(sp?.index) || !Array.isArray(sp.tokens) || !sp.tokens.length || !sp.tokens.every(okTok))) {
+      throw new Error(`provider ${providerName}: speech non valido (serve [{index, tokens:[{spoken, shownIndex}]}])`);
     }
   }
   return { provider: providerName, voice: 'default', ...res };

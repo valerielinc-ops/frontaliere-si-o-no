@@ -1,13 +1,128 @@
 {
   "schema": 1,
   "voice": {
-    "provider": "fixture",
-    "voiceId": "default",
-    "direction": { "version": "none", "style": "neutral", "params": {} }
+    "provider": "supertonic",
+    "voiceId": "M4",
+    "direction": {
+      "version": "supertonic-direction-1",
+      "style": "molto-espressiva",
+      "params": {
+        "level": "molto-espressiva",
+        "styleMix": [
+          {
+            "voice": "M4",
+            "weight": 0.55
+          },
+          {
+            "voice": "M1",
+            "weight": 0.45
+          }
+        ],
+        "steps": 12,
+        "takes": 6,
+        "asrTakes": 6,
+        "threads": 4,
+        "noise": 1,
+        "targetWpm": 175,
+        "wpmWindow": [
+          165,
+          185
+        ],
+        "rhythmTolerance": 0.06,
+        "roles": {
+          "hook": {
+            "rate": 1.14,
+            "speed": [
+              0.9,
+              1.65
+            ],
+            "pauseBefore": 0
+          },
+          "q": {
+            "rate": 1.02,
+            "speed": [
+              0.9,
+              1.65
+            ],
+            "pauseBefore": 0
+          },
+          "body": {
+            "rate": 1.0,
+            "speed": [
+              0.9,
+              1.65
+            ],
+            "pauseBefore": 0
+          },
+          "lead": {
+            "rate": 0.92,
+            "speed": [
+              0.85,
+              1.65
+            ],
+            "pauseBefore": 0
+          },
+          "key": {
+            "rate": 0.72,
+            "speed": [
+              0.8,
+              1.4
+            ],
+            "pauseBefore": 0.26
+          },
+          "punch": {
+            "rate": 0.72,
+            "speed": [
+              0.8,
+              1.4
+            ],
+            "pauseBefore": 0.18
+          },
+          "cta": {
+            "rate": 1.02,
+            "speed": [
+              0.9,
+              1.65
+            ],
+            "pauseBefore": 0.22
+          }
+        },
+        "pauses": {
+          "dot": 0.17,
+          "question": 0.42,
+          "colon": 0.2,
+          "comma": 0.05,
+          "scene": 0.28
+        },
+        "accentDb": 3.5,
+        "accentRoles": [
+          "key"
+        ],
+        "punctuation": {
+          "exclaim": true,
+          "ellipsis": true
+        },
+        "selection": {
+          "f0": 0.6,
+          "sim": 0.25,
+          "dur": 0.15
+        },
+        "intonation": {
+          "engine": "none",
+          "factor": 1
+        }
+      }
+    }
   },
   "checks": {
-    "durationSec": { "min": 25, "max": 59 },
-    "lufs": { "target": -14, "tolerance": 1 },
+    "durationSec": {
+      "min": 25,
+      "max": 59
+    },
+    "lufs": {
+      "target": -14,
+      "tolerance": 1
+    },
     "truePeakMaxDb": -1,
     "uniformFrameMaxSec": 0.3,
     "cardStaticMaxSec": 1.8,
@@ -20,10 +135,24 @@
     "flashesPerSecMax": 3,
     "maxBytes": 12582912
   },
-  "disclosure": { "aiVoiceText": "Voce generata con IA" },
+  "disclosure": {
+    "aiVoiceText": "Voce generata con IA"
+  },
   "rubrics": {
-    "border": { "theme": "dogana", "foreground": "road", "motif": "queue" },
-    "job": { "theme": "lungolago", "foreground": "work", "motif": "jobs" },
-    "article": { "theme": "stazione", "foreground": "station", "motif": null }
+    "border": {
+      "theme": "dogana",
+      "foreground": "road",
+      "motif": "queue"
+    },
+    "job": {
+      "theme": "lungolago",
+      "foreground": "work",
+      "motif": "jobs"
+    },
+    "article": {
+      "theme": "stazione",
+      "foreground": "station",
+      "motif": null
+    }
   }
 }

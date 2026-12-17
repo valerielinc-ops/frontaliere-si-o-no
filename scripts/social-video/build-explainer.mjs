@@ -16,10 +16,10 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validateExplainerScript, normalizeScript } from './lib/script-schema.mjs';
 import { synthesizeExplainerVoice } from './lib/tts.mjs';
-import { alignWords, scriptWords } from './lib/align.mjs';
+import { alignSpoken, alignWords, scriptWords } from './lib/align.mjs';
 import { composeExplainer, FPS, WIDTH, HEIGHT, TAIL_SEC } from './lib/compose.mjs';
 import { LEAD_SILENCE_SEC, muxAudio, padVoice } from './lib/audio.mjs';
-import { detectSilences, extractFrame, ffmpeg, probe } from './lib/media.mjs';
+import { detectSilences, ffmpeg, probe } from './lib/media.mjs';
 import { runHyperframes } from './lib/hf.mjs';
 import { transcribe } from './lib/asr.mjs';
 import { CONFIG, kitVersion } from './lib/config.mjs';
@@ -43,14 +43,15 @@ function writeProject(dir, html) {
   writeFileSync(path.join(dir, 'package.json'), `${JSON.stringify({ name: 'project', private: true, type: 'module' }, null, 2)}\n`);
 }
 
+/** Numero di worker: intero ≥ 1, stessa regola per la variabile d'ambiente e per `opts.workers`. */
+export function parseWorkers(value, label) {
+  const workers = typeof value === 'string' && value.trim() === '' ? NaN : Number(value);
+  if (!Number.isInteger(workers) || workers < 1) throw new Error(`${label} non valido: «${value}» (intero da 1 in su)`);
+  return workers;
+}
+
 export function defaultWorkers(env = process.env) {
-  if (env.SOCIAL_EXPLAINER_WORKERS) {
-    const workers = Number(env.SOCIAL_EXPLAINER_WORKERS);
-    if (!Number.isInteger(workers) || workers < 1) {
-      throw new Error(`SOCIAL_EXPLAINER_WORKERS non valido: «${env.SOCIAL_EXPLAINER_WORKERS}» (intero da 1 in su)`);
-    }
-    return workers;
-  }
+  if (env.SOCIAL_EXPLAINER_WORKERS) return parseWorkers(env.SOCIAL_EXPLAINER_WORKERS, 'SOCIAL_EXPLAINER_WORKERS');
   return Math.max(2, Math.min(4, Math.floor(os.cpus().length / 2)));
 }
 
@@ -75,7 +76,7 @@ export async function buildExplainer(script, opts = {}) {
   // 1) voce
   let t = Date.now();
   log(`voce: ${s.scenes.length} scene`);
-  const voice = await synthesize(s.scenes.map((x, i) => ({ index: i, text: x.say })), { voiceId, outDir: work, env });
+  const voice = await synthesize(s.scenes.map((x, i) => ({ index: i, text: x.say, type: x.type })), { voiceId, outDir: work, env });
   if (!voice?.wavPath || !(voice.durationMs > 0)) throw new Error('synthesize: manca wavPath/durationMs');
   const padded = path.join(work, 'voice-padded.wav');
   await padVoice(voice.wavPath, padded, { tailSec: TAIL_SEC + 0.2 });
@@ -88,7 +89,9 @@ export async function buildExplainer(script, opts = {}) {
   if (!timed) { timed = await transcribe(padded, { dir: path.join(work, 'asr-voice'), env }); timingSource = 'asr'; }
   const voiceDur = voice.durationMs / 1000 + LEAD_SILENCE_SEC;
   const silences = await detectSilences(padded);
-  const aligned = alignWords(scriptWords(s.scenes), timed, { duration: voiceDur, silences });
+  const shownWords = scriptWords(s.scenes);
+  // voce con testo parlato diverso dal mostrato: si allinea il parlato, i tempi tornano sulle parole dei sottotitoli
+  const aligned = voice.speech?.length ? alignSpoken(shownWords, voice.speech, timed, { duration: voiceDur, silences }) : alignWords(shownWords, timed, { duration: voiceDur, silences });
   const duration = Math.ceil((aligned.words[aligned.words.length - 1].end + TAIL_SEC) * FPS) / FPS;
   log(`allineamento: ${aligned.stats.matched}/${aligned.stats.script} parole (${timingSource}), durata ${r2(duration)} s`);
   lap('allineamento', t);
@@ -108,7 +111,7 @@ export async function buildExplainer(script, opts = {}) {
   // 5) render del video muto
   t = Date.now();
   const silent = path.join(work, 'video-silent.mp4');
-  const workers = opts.workers ?? defaultWorkers(env);
+  const workers = opts.workers === undefined ? defaultWorkers(env) : parseWorkers(opts.workers, 'opts.workers');
   const rr = await runHyperframes(['render', '--quality', 'standard', '--workers', String(workers), '--fps', String(FPS), '-o', silent, '--quiet'], { cwd: proj, env, timeoutMs: 1800000 });
   if (rr.code !== 0 || !existsSync(silent)) throw new Error(`render fallito (exit ${rr.code}): ${(rr.stderr || rr.stdout).slice(-600)}`);
   lap('render', t);
@@ -133,7 +136,10 @@ export async function buildExplainer(script, opts = {}) {
   const coverT = Math.min(hookEnd - 0.2, Math.max(1.2, lastWord + 0.5, lastOpt + 1.0, motifBest + 0.3));
   const coverPath = path.join(out, `${s.id}-cover.jpg`);
   const dom = await runDomChecks(proj, { plan: comp.plan, script: s, coverT, coverPath, env });
-  if (!dom.coverOk) await extractFrame(videoPath, coverT, coverPath);
+  // niente ripiego sul fotogramma del video (può contenere i sottotitoli): se lo scatto dal DOM non c'è, errore bloccante
+  if (!dom.coverOk || !existsSync(coverPath) || statSync(coverPath).size < 1000) {
+    throw new Error(`copertina non scattata dal DOM: ${dom.checks.map((c) => `${c.name}: ${c.detail}`).join('; ') || 'file mancante'}`);
+  }
 
   // 8) controlli
   t = Date.now();
@@ -145,7 +151,7 @@ export async function buildExplainer(script, opts = {}) {
     checks.push({ name: 'ritrascrizione', ok: true, advisory: true, skipped: true, detail: `non eseguita (provider ${voice.provider}: segnale sintetico, non parlato)` });
   } else {
     const words = await transcribe(videoPath, { dir: path.join(work, 'asr-final'), env });
-    checks.push(checkTranscription(scriptWords(s.scenes).map((w) => w.norm), words));
+    checks.push(checkTranscription(aligned.spokenNorms ?? shownWords.map((w) => w.norm), words));
   }
   lap('qa', t);
   const qa = {

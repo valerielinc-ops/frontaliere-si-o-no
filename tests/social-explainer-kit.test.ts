@@ -162,11 +162,10 @@ describe('allineamento parole ↔ tempi', () => {
 });
 
 describe('tts: provider fixture e punto d’estensione', () => {
-  it('il provider predefinito è fixture e restituisce tempi per parola', async () => {
+  it('il provider fixture (solo test e anteprime) restituisce tempi per parola', async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tts-kit-'));
     try {
-      expect(DEFAULT_PROVIDER).toBe('fixture');
-      const r = await synthesizeExplainerVoice([{ index: 0, text: 'Ciao frontalieri, buongiorno.' }, 'Seconda frase.'], { outDir: dir, env: {} });
+      const r = await synthesizeExplainerVoice([{ index: 0, text: 'Ciao frontalieri, buongiorno.' }, 'Seconda frase.'], { outDir: dir, provider: 'fixture', env: {} });
       expect(r.provider).toBe('fixture');
       expect(fs.existsSync(r.wavPath)).toBe(true);
       expect(r.durationMs).toBeGreaterThan(1000);

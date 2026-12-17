@@ -23,7 +23,7 @@ controllo bloccante fallisce; `<id>-qa.json` viene scritto comunque.
 Opzioni: `music` (percorso di un file audio: ducking e −19 dB sotto la voce),
 `voiceId`, `workers`, `keepWork`. Non esiste nessuna opzione per saltare un controllo bloccante.
 
-Variabili: `SOCIAL_EXPLAINER_VOICE_PROVIDER` (default `fixture`),
+Variabili: `SOCIAL_EXPLAINER_VOICE_PROVIDER` (default `voice.provider` della configurazione, oggi `supertonic`; `fixture` solo per prove e anteprime),
 `HYPERFRAMES_BIN` (percorso della CLI, altrimenti `node_modules/.bin`, altrimenti
 `npx hyperframes@0.10.46`), `SOCIAL_EXPLAINER_WORKERS`, `FFMPEG_BIN`, `FFPROBE_BIN`.
 La telemetria di HyperFrames è sempre spenta (`HYPERFRAMES_NO_TELEMETRY=1`, `DO_NOT_TRACK=1`).
@@ -33,7 +33,8 @@ La telemetria di HyperFrames è sempre spenta (`HYPERFRAMES_NO_TELEMETRY=1`, `DO
 | File | Ruolo |
 |---|---|
 | `lib/script-schema.mjs` | validazione e normalizzazione del copione (forma, lunghezze, 12 tipi di scena) |
-| `lib/tts.mjs` | `synthesizeExplainerVoice`: provider intercambiabili; oggi solo `fixture` |
+| `lib/tts.mjs` | `synthesizeExplainerVoice`: provider intercambiabili (`supertonic` di produzione, `fixture` per le prove) |
+| `lib/speech-it.mjs`, `lib/tts-providers/supertonic*` | voce di produzione: testo parlato, regia, motore ONNX (vedi «La voce di produzione») |
 | `lib/align.mjs` | parole del copione ↔ tempi (provider o `hyperframes transcribe`), aggancio alle pause |
 | `lib/compose.mjs` | **quando**: piano (eventi, effetti sonori, grafici, transizioni, ore del giorno) + HTML |
 | `lib/scenes.mjs` | markup e piano di ogni tipo di scena, con auto-fit del testo (min 34 px) |
@@ -87,9 +88,58 @@ ricavato dalla durata).
 ## Attaccare una voce vera
 
 Un provider è un file `lib/tts-providers/<nome>.mjs` con
-`export default async function synthesize(segments, { voiceId, outDir, env })` che
-restituisce `{ wavPath, durationMs, words?, provider, voice }`. Poi
+`export default async function synthesize(segments, { voiceId, outDir, env, config })` che
+restituisce `{ wavPath, durationMs, words?, speech?, provider, voice }`. Poi
 `SOCIAL_EXPLAINER_VOICE_PROVIDER=<nome>`. Dettagli in testa a `lib/tts.mjs`.
+`speech` (`[{ index, tokens: [{ spoken, shownIndex }] }]`) serve quando la voce dice un testo
+diverso da quello mostrato: il kit allinea le parole PARLATE alla trascrizione e riporta i
+tempi sulle parole MOSTRATE (`alignSpoken` in `lib/align.mjs`), quindi i sottotitoli restano
+con le cifre. I segmenti passati al provider portano anche `type` (`hook`, `outro`…).
+
+## La voce di produzione: Supertonic 3 (M4, «molto espressiva»)
+
+`voice.provider = "supertonic"` in `config/explainer.json`. Supertonic 3 gira in Node con
+`onnxruntime-node` (versione esatta nel `package.json` del kit, nessun Python) e non ha
+ripieghi: modello mancante o con hash sbagliato, errore del runtime o dell'ASR = eccezione.
+
+- **Testo parlato** (`lib/speech-it.mjs`): numeri («64 mila» → «sessantaquattro mila»,
+  `41'834`, `5,3%`), date, orari, franchi, sigle e luoghi difficili, con la mappa verso le
+  parole mostrate. Un nome o una sigla da dire a modo si aggiunge a `DEFAULT_LEXICON`.
+- **Regia** (`lib/tts-providers/supertonic/direction.mjs`): unità e ruoli (`hook`, `q`, `lead`,
+  `key`, `punch`, `cta`, `body`), pause e ritmo sul bersaglio 165–185 parole/min. Le prese
+  (`takes`) sono deterministiche (stesso testo + stessa configurazione = stesso audio) e si
+  sceglie con la trascrizione (`lib/asr.mjs`, una sola chiamata) come condizione.
+- **Configurazione**: blocco `voice` di `config/explainer.json` (voce M1–M5/F1–F5, `level`
+  `espressiva|molto-espressiva`, `steps`, `takes`, `targetWpm`, `roles`, `pauses`,
+  `intonation`…), validato da `lib/config.mjs` all'avvio. `direction.version` deve essere
+  quella del motore installato (`supertonic-direction-1`): se la regia cambia si cambia la
+  versione e finisce in `voiceDirection` di ogni video (e nell'hash di `kitVersion`).
+- **Modello e cache**: `scripts/social-video/.cache/supertonic-3/` (ignorata da git, nella
+  cache del workflow). `lib/tts-providers/supertonic/model-manifest.json` fissa revisione
+  Hugging Face e SHA-256 + dimensione di ogni file (~400 MB); il primo giro scarica, poi
+  nessuna rete. `SUPERTONIC_MODEL_DIR` sposta la cartella, `SUPERTONIC_OFFLINE=1` vieta la
+  rete, `SUPERTONIC_THREADS` i thread. La chiave di cache del workflow è l'hash del manifest.
+  Nessun peso e nessun eseguibile sta in git.
+- **Prova a mano**: `node tools/tts-supertonic.mjs --script <copione.json> --out <cartella>`
+  scrive il WAV e le misure (ritmo, F0, tempi) senza montare il video.
+- **Prove e anteprime senza modello**: `SOCIAL_EXPLAINER_VOICE_PROVIDER=fixture` (segnale
+  sintetico, non parlato; i controlli sul parlato sono segnalati come non eseguiti).
+- **Tempi**: la sintesi è su CPU e dipende da `takes`/durata; il numero di prese scende da solo
+  oltre `takeBudgetAudioSec`. Misure sul Mac e sul runner Linux: vedi il corpo della PR.
+
+### Licenze della voce (da leggere prima di cambiare uso)
+
+- **Pesi del modello**: BigScience OpenRAIL-M (2022-08-18). Valgono le restrizioni d'uso della
+  licenza e l'**obbligo di dichiarare che il contenuto è generato da una macchina**: lo assolve
+  `disclosure.aiVoiceText` («Voce generata con IA»), che il kit mostra nel video, non è
+  disattivabile ed è verificato dal controllo bloccante sul DOM. Non ridistribuire i pesi.
+- **Codice del motore** (derivato dagli esempi Supertone): MIT; la nota di copyright resta in
+  testa a `lib/tts-providers/supertonic/engine.mjs`.
+- **Praat** (se la regia usa `intonation.engine: "praat"`): GPL-3. Si usa come **eseguibile
+  separato, non distribuito**: scaricato in `.cache` con verifica di hash, mai nel repository
+  né nel pacchetto. Il kit lo invoca come processo esterno e non ne include il codice.
+- `onnxruntime-node` (MIT) scarica a `npm ci` i binari nativi della propria piattaforma:
+  `npm ci --prefix scripts/social-video` non va eseguito con `--ignore-scripts`.
 
 ## Licenze
 
@@ -101,7 +151,7 @@ generati da `tools/make-sfx.mjs`. Nessuna musica inclusa.
 
 Tutto ciò che si regola sta in `config/explainer.json`; `lib/config.mjs` lo valida e lo
 congela all'avvio (il kit non parte con una configurazione non valida). Contiene `voice`
-(`provider`, `voiceId`, `direction` con versione e parametri di regia: per ora segnaposto),
+(`provider`, `voiceId`, `direction` con versione e parametri di regia, vedi «La voce di produzione»),
 `checks` (durata, loudness, soglie di staticità/gancio/ASR/lampeggi, peso massimo) e
 `rubrics` (per `border`/`job`/`article`: `theme`, `foreground` `road|work|station`,
 `motif` o `null` per sceglierlo dal testo). Ogni soglia ha un limite oltre il quale la
