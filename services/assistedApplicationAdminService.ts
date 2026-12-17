@@ -667,3 +667,39 @@ export async function fetchAssistedApplicationSendStats(
   const data = await requestAdmin(user, { method: 'GET', url: url.toString() });
   return data.stats as AssistedApplicationSendStats;
 }
+
+export interface AssistedApplicationDecisionStatsRow {
+  use: string;
+  label: string;
+  /** The Remote Config switch of the use: off, shadow or on. */
+  mode: 'off' | 'shadow' | 'on';
+  threshold: number;
+  cases: number;
+  answered: number;
+  failed: number;
+  agreement: { compared: number; agree: number };
+  /** Portal only: «already sent» readings judged against the order a day later or more. */
+  falseSent: { checked: number; wrong: number } | null;
+  byLocale: Record<string, number>;
+  languagesReady: number;
+  providers: Array<{ provider: string; count: number }>;
+  medianMs: number | null;
+}
+
+export interface AssistedApplicationDecisionStats {
+  generatedAt: number;
+  windowDays: number;
+  partial: boolean;
+  minCasesPerLanguage: number;
+  uses: AssistedApplicationDecisionStatsRow[];
+}
+
+/** «Modello di decisione»: one row per use, from the shadow records of the last 30 days. */
+export async function fetchAssistedApplicationDecisionStats(
+  user: AuthLike | null | undefined,
+): Promise<AssistedApplicationDecisionStats> {
+  const url = new URL(ASSISTED_APPLICATION_ADMIN_ENDPOINT);
+  url.searchParams.set('view', 'decisionStats');
+  const data = await requestAdmin(user, { method: 'GET', url: url.toString() });
+  return data.stats as AssistedApplicationDecisionStats;
+}

@@ -30,32 +30,14 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { decide } from '../../functions/src/lib/decisionModel.js';
+import { PORTAL_PAGE_QUESTIONS } from '../../functions/src/lib/decisionQuestions.js';
 
 export const DEFAULT_BENCH_DIR = path.join(os.homedir(), '.config', 'frontaliere', 'decision-bench');
 export const THRESHOLD_GRID = Object.freeze(Array.from({ length: 50 }, (_, i) => Number((0.5 + i * 0.01).toFixed(2))));
 export const CURVE_THRESHOLDS = Object.freeze([0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 0.99]);
 export const MIN_CASES_PER_LANGUAGE = 30;
 
-const PORTAL_STATES = [
-  ['submitted', 'The employer has received the application; nothing is left to send'],
-  ['form', 'An application form still to be filled in'],
-  ['review', 'A last check before sending; the application is not sent yet'],
-  ['error', 'The application was refused or a field is wrong or missing'],
-  ['login', 'A sign-in, account or e-mail code step'],
-  ['captcha', 'A check that the visitor is human'],
-  ['closed', 'The job is closed or no longer available'],
-];
-
-/** The questions of the portal page (the 17-12 comparison); the order of the options is part of the measure. */
-export const PORTAL_PAGE_QUESTIONS = Object.freeze([
-  {
-    name: 'state',
-    type: 'choice',
-    instructions: 'What does this page show about the job application?',
-    options: PORTAL_STATES.map(([value, description]) => ({ value, description })),
-  },
-  { name: 'sent', type: 'predicate', instructions: 'Has the employer already received this application?' },
-]);
+export { PORTAL_PAGE_QUESTIONS };
 
 /** JSONL text → cases; a bad line is reported by number, never echoed. */
 export function parseCases(jsonl, { includeUnreviewed = false } = {}) {
