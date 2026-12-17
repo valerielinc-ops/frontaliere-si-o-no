@@ -96,6 +96,9 @@ describe('the table of the switches', () => {
     expect(keys).toEqual([RENDERER, DOSSIER, INPLACE, NAVIGATION]);
     expect([...PLAIN_WORD_RC_KEYS].sort()).toEqual([
       ...keys,
+      'DECISION_USE_PORTAL_PAGE',
+      'DECISION_USE_INBOX',
+      'DECISION_USE_CRAWLER',
       'TIKTOK_VIDEO_CREATIVE_MODE',
       'JOB_ALERT_CANDIDATE_INDEX_MODE',
       'JOB_EMAIL_RANKING_IMPRESSIONS_MODE',

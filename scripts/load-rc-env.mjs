@@ -179,6 +179,13 @@ export const RC_TO_ENV = {
   ASSISTED_APPLICATION_DOCX_INPLACE: ['ASSISTED_APPLICATION_DOCX_INPLACE'],
   // "off" restores the legacy single-page assisted-application fallback (default: on).
   ASSISTED_APPLICATION_AGENT_NAVIGATION: ['ASSISTED_APPLICATION_AGENT_NAVIGATION'],
+  // Decision model (functions/src/lib/decisionModel.js): OpenAI Decisions key, the global switch ("1" allows
+  // any call) and one switch per use, "off" (default) | "shadow" | "on". The reserve reads CF_API_TOKEN / CF_ACCOUNT_ID below.
+  DECISION_API_KEY:               ['DECISION_API_KEY'],
+  DECISION_API_ENABLED:           ['DECISION_API_ENABLED'],
+  DECISION_USE_PORTAL_PAGE:       ['DECISION_USE_PORTAL_PAGE'],
+  DECISION_USE_INBOX:             ['DECISION_USE_INBOX'],
+  DECISION_USE_CRAWLER:           ['DECISION_USE_CRAWLER'],
   NEWSLETTER_SECRET:              ['NEWSLETTER_SECRET'],
   NEWSLETTER_FROM:                ['NEWSLETTER_FROM'],
   // Weekly newsletter perf switches (perf-plan email senders). All optional; absent =
@@ -709,6 +716,10 @@ export const PLAIN_WORD_RC_KEYS = new Set([
   'ASSISTED_APPLICATION_DOSSIER_MODE',
   'ASSISTED_APPLICATION_DOCX_INPLACE',
   'ASSISTED_APPLICATION_AGENT_NAVIGATION',
+  // "shadow" is six characters: masked, every such word in the job's logs would read `***`.
+  'DECISION_USE_PORTAL_PAGE',
+  'DECISION_USE_INBOX',
+  'DECISION_USE_CRAWLER',
   'TIKTOK_VIDEO_CREATIVE_MODE',
   // Rollout words of the job-alert perf switches (`shadow`, `manifest`): masking
   // them would turn every such word in the run's log into `***`.
