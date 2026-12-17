@@ -204,10 +204,18 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     await expect(runAction(page, act({ ref: '', action: 'goto', value: 'https://partner.example.test/search?q=Pilot%20123456' }), {}, {
       snapshot: neutralCrossOriginSearch, posting,
     })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    const beforeDiscoveryTargets = navigated.length;
+    for (const path of ['jobs', 'careers']) {
+      const target = `https://partner.example.test/${path}?q=Pilot%20123456`;
+      const snapshot = `- link "Open results" [ref=e44]:\n  - /url: ${target}`;
+      await expect(runAction(page, act({ ref: '', action: 'goto', value: target }), {}, { snapshot, posting }))
+        .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    }
+    expect(navigated).toHaveLength(beforeDiscoveryTargets);
     const unrelatedOriginDetail = '- link "Open posting" [ref=e12]:\n  - /url: https://partner.example.test/positions/123456';
     await expect(runAction(page, act({ ref: '', action: 'goto', value: 'https://partner.example.test/positions/123456' }), {}, {
       snapshot: unrelatedOriginDetail, posting,
-    })).resolves.toMatchObject({ ok: true, navigation: true });
+    })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
     const companyDirectory = '- link "Search company directory" [ref=e14]:\n  - /url: https://partner.example.test/search?type=company';
     await expect(runAction(page, act({ ref: '', action: 'goto', value: 'https://partner.example.test/search?type=company' }), {}, {
       snapshot: companyDirectory, posting,
@@ -985,6 +993,31 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
       },
     })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
     expect(clicked).toBe(false);
+  });
+
+  it('keeps ambiguous SuccessFactors search targets blocked after redirect, with only local non-job lookup exempted', async () => {
+    const posting = {
+      postingUrl: 'https://jobs.skyguide.ch/job/pilot/654321',
+      applyUrl: 'https://jobs.skyguide.ch/talentcommunity/apply/123456',
+      selectedPostingRoutePairVerified: false,
+      selectedSuccessFactorsRouteCandidate: true,
+    };
+    let clicks = 0;
+    const pageFor = (info: Record<string, unknown>) => ({
+      url: () => 'https://redirect.example.test/account',
+      locator: () => ({
+        evaluate: async () => ({ button: true, tag: 'a', leaves: true, submits: false, inForm: false,
+          formAction: '', ...info }),
+        click: async () => { clicks += 1; },
+      }),
+    });
+    const searchTarget = 'https://partner.example.test/search?q=Pilot%20123456';
+    await expect(runAction(pageFor({ name: 'Continue', href: searchTarget }), act({ ref: 'e53', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    await expect(runAction(pageFor({ name: 'Search', href: 'https://partner.example.test/search?type=company',
+      lookupContext: 'Search company directory' }), act({ ref: 'e54', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: true });
+    expect(clicks).toBe(1);
   });
 
   it('fails closed on ambiguous generic Search when the SuccessFactors route pair is unverified', async () => {

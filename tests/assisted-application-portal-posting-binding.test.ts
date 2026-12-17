@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applicationEntryControls, formPostingMatch, hasVacancySpecificPostingEvidence, isVerifiedPostingEntry, namesAnotherEmployer } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { applicationEntryControls, formPostingMatch, hasVacancySpecificPostingEvidence, isPotentialSuccessFactorsRouteCandidate, isVerifiedPostingEntry, namesAnotherEmployer } from '../scripts/assisted-application/lib/portal/portal.mjs';
 
 describe('portal form binding identity', () => {
   it('accepts a related group employer in the body of the selected Oerlikon posting', () => {
@@ -173,6 +173,15 @@ describe('portal form binding identity', () => {
     expect(isVerifiedPostingEntry({ applyUrl, postingUrl })).toBe(true);
     expect(isVerifiedPostingEntry({ applyUrl: wrongApplyUrl, postingUrl })).toBe(false);
     expect(isVerifiedPostingEntry({ applyUrl, postingUrl: postingUrl.replace('123456', '654321') })).toBe(false);
+    expect(isPotentialSuccessFactorsRouteCandidate({ applyUrl: wrongApplyUrl, postingUrl })).toBe(true);
+    expect(isPotentialSuccessFactorsRouteCandidate({
+      applyUrl: 'https://career55.sapsf.eu/career?company=synthetic&career_ns=job_application&career_job_req_id=55123',
+      postingUrl,
+    })).toBe(true);
+    expect(isPotentialSuccessFactorsRouteCandidate({
+      applyUrl: 'https://apply.example.test/apply/123456',
+      postingUrl,
+    })).toBe(false);
 
     const context = {
       applyUrl,

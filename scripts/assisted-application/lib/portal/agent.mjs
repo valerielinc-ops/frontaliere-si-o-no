@@ -907,15 +907,29 @@ function safeUrl(value, base = '') {
   }
 }
 
+const SUCCESS_FACTORS_UNBOUND_DISCOVERY_PATH_SEGMENTS = new Set([
+  'search', 'find', 'jobs', 'careers', 'openings', 'vacancies', 'positions',
+]);
+
 function isBoundSuccessFactorsSearchTarget(target, currentUrl, posting = {}) {
   const destination = safeUrl(target, currentUrl);
   if (!destination) return false;
-  const hasSearchSegment = destination.pathname.split('/').some((segment) => {
-    try { return decodeURIComponent(segment).toLowerCase() === 'search'; }
-    catch { return segment.toLowerCase() === 'search'; }
+  const selectedRoute = [posting.postingUrl, posting.applyUrl].some((value) => {
+    const selected = safeUrl(value);
+    return Boolean(selected && !selected.hash && !destination.hash
+      && destination.origin === selected.origin
+      && destination.pathname.replace(/\/+$/u, '') === selected.pathname.replace(/\/+$/u, '')
+      && destination.search === selected.search);
   });
-  if (!hasSearchSegment) return false;
-  if (posting?.selectedPostingRoutePairVerified === true) return true;
+  if (selectedRoute) return false;
+  const pathSegmentIsUnboundDiscovery = destination.pathname.split('/').some((segment) => {
+    let decoded = segment;
+    try { decoded = decodeURIComponent(segment); } catch { decoded = segment; }
+    return SUCCESS_FACTORS_UNBOUND_DISCOVERY_PATH_SEGMENTS.has(decoded.toLowerCase());
+  });
+  if (!pathSegmentIsUnboundDiscovery) return false;
+  if (posting?.selectedPostingRoutePairVerified === true
+    || posting?.selectedSuccessFactorsRouteCandidate === true) return true;
   // A mismatched/unverified route pair can still leave the browser on its
   // candidate native posting or application surface. Do not let either
   // ambiguous surface navigate into a search route.
@@ -983,6 +997,7 @@ function isBoundSuccessFactorsSearchAction(action, info = {}, posting = {}, curr
   const potentialApplySurface = isPotentialSuccessFactorsApplySurface(currentUrl, posting, pairVerified);
   const potentialPublicSurface = isPotentialSuccessFactorsPublicSurface(currentUrl, posting);
   const potentialSearchSurface = isPotentialSuccessFactorsSearchSurface(currentUrl, posting);
+  const potentialSelectedRoutePair = posting?.selectedSuccessFactorsRouteCandidate === true;
   const currentOrigin = safeUrl(currentUrl)?.origin;
   const selectedRouteOrigins = [posting.postingUrl, posting.applyUrl]
     .map((value) => safeUrl(value)?.origin).filter(Boolean);
@@ -991,12 +1006,13 @@ function isBoundSuccessFactorsSearchAction(action, info = {}, posting = {}, curr
   const isPublicVacancySurface = posting.publicAlertOnly === true
     || (pairVerified && isSelectedPostingReturnTarget(currentUrl, currentUrl, posting))
     || isBoundSearchSurface || potentialPublicSurface || potentialSearchSurface;
-  const isAmbiguousBoundSurface = pairVerified && !isPublicVacancySurface && !potentialApplySurface;
+  const isAmbiguousBoundSurface = (pairVerified || potentialSelectedRoutePair)
+    && !isPublicVacancySurface && !potentialApplySurface;
   // Without a route pair, only the semantically distinct SuccessFactors
   // application/public route shapes establish scope. Other ATS pages keep their
   // existing controls; ambiguous generic Search on this application form fails closed.
-  if (!pairVerified && !potentialApplySurface && !potentialPublicSurface && !potentialSearchSurface
-    && posting.publicAlertOnly !== true) return false;
+  if (!pairVerified && !potentialSelectedRoutePair && !potentialApplySurface
+    && !potentialPublicSurface && !potentialSearchSurface && posting.publicAlertOnly !== true) return false;
   if (pairVerified && ![posting.postingUrl, posting.applyUrl].some((value) => safeUrl(value))) return false;
   const normalizeIntent = value => String(value || '').normalize('NFKC')
     .replace(/\p{Cf}/gu, '').replace(/\s+/gu, ' ').trim()

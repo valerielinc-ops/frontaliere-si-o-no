@@ -1043,6 +1043,29 @@ function sameSuccessFactorsTenantContinuation(sourceUrl, targetUrl) {
   }
 }
 
+/**
+ * Preserve a fail-closed guard scope when a SuccessFactors route candidate is
+ * ambiguous. This is not entry proof: mismatched IDs remain unknown, but a
+ * cross-host redirect must not erase the selected application route context.
+ */
+export function isPotentialSuccessFactorsRouteCandidate({ applyUrl, postingUrl } = {}) {
+  try {
+    const apply = new URL(String(applyUrl || ''));
+    if (!isSecureOrLocalhostUrl(apply) || apply.username || apply.password || apply.hash) return false;
+    if (isSuccessFactorsModuleRoute(apply)) return true;
+    const applyId = /^\/talentcommunity\/apply\/([^/]+)\/?$/iu.exec(apply.pathname)?.[1];
+    if (!applyId) return false;
+    if (isSuccessFactorsPortalUrl(apply)) return true;
+    const posting = new URL(String(postingUrl || ''));
+    if (!isSecureOrLocalhostUrl(posting) || posting.username || posting.password || posting.hash
+      || posting.origin !== apply.origin) return false;
+    const postingId = /^(?:\/[a-zA-Z0-9%._-]+)?\/job\/[^/]+\/([^/]+)\/?$/iu.exec(posting.pathname)?.[1];
+    return Boolean(postingId);
+  } catch {
+    return false;
+  }
+}
+
 function isSuccessFactorsPortalCareerContinuation({ applyUrl, postingUrl, postingRouteProof } = {}) {
   try {
     const current = new URL(String(applyUrl || ''));
@@ -15937,6 +15960,10 @@ export async function submitViaPortal(ctx) {
               applyUrl: ctx.applyUrl,
               postingUrl: ctx.postingUrl || ctx.postingRouteProof?.postingUrl || '',
               postingRouteProof: ctx.postingRouteProof,
+            }),
+            selectedSuccessFactorsRouteCandidate: isPotentialSuccessFactorsRouteCandidate({
+              applyUrl: ctx.applyUrl,
+              postingUrl: ctx.postingUrl || ctx.postingRouteProof?.postingUrl || '',
             }),
             spontaneous: isSpontaneousJob(ctx.job),
             diversionHint: applicationDiversionHint({ ...current, text: await pageText(page) }, diversionOptionsOf(ctx.job)),
