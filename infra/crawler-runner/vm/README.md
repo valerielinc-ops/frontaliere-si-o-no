@@ -72,8 +72,9 @@ memoria, non i core. Prezzi spot E2 a Zurigo: core 0,011114 CHF/h, RAM 0,001487 
 - e2-standard-4 (16 GB) 0,0683 CHF/h: con picchi fino a 4,95 GB (gruppo 01) e limite 9g entra 1 gruppo (2 x 9g = 18 GB > 16 GB).
 - **e2-highmem-4 (32 GB) 0,0920 CHF/h: 3 gruppi da 9g (27 GiB) + 2 GB dell'orchestratore entro i 32 GB; il limite era 7g finche' il gruppo 23 del 15-12 (picco cgroup 7,52 GB) non ha fatto uccidere 6 membri. Scelta**: costo per slot 0,031 CHF/h contro 0,034.
 - e2-standard-8 0,1365 CHF/h: i core in piu' non servono.
-Con circa 17 ore-gruppo al giorno a regime (721 membri, fasce 1/2/4 giorni, parallelismo 8) servono 7-8 ore di VM:
-circa 0,65 CHF al giorno, circa 20 CHF al mese piu' circa 5 CHF di disco (stima).
+Stima iniziale (721 membri, fasce 1/2/4 giorni, parallelismo 8: 7-8 ore di VM, circa 20 CHF al mese piu' 5 di disco). Rimisurata il
+17-12 (CRF_STIMA, simulatore validato a -2,5% su hu3f0): 728 membri tutti giornalieri = ondata di 4,7 h (range 3,9-5,8),
+circa 0,43 CHF al giorno, 18,3 CHF al mese con il disco; con le fasce erano 14,6.
 
 ## Prove del 15-12 (misurato)
 - Shadow: gruppi 25, 24 (parallelismo 4) e 07, 03, 01 (parallelismo 8, limite 9g, tre in parallelo): tutti exit 0, 0 lacune
@@ -154,9 +155,9 @@ Tutti i comandi con `CLOUDSDK_CONFIG` dedicata e il SA attivato; zona `europe-we
    dello stato dell'ondata (somma dei boot) e `lastStartTimestamp`/`lastStopTimestamp` dell'istanza (solo l'ultimo ciclo).
    Costo = ore x 0,0920 CHF/h (e2-highmem-4 spot, calcolo al secondo) + disco 50 GB balanced = 5,4 CHF/mese (0,18 CHF/giorno, fisso: il disco
    costa anche a VM spenta) + IP esterno effimero (non misurato). Esempio misurato: ciclo del 15-12 07:12:36-07:17:48 = 312 s = 0,008 CHF.
-   Regime mensile: la PRIMA ondata e' piu' pesante (tutti i membri mai crawlati sono dovuti insieme; le fasce 1/2/4 giorni si
-   distribuiscono dopo). Il regime si ricava dalle ondate pianificate successive: media dei `vmSeconds` su un ciclo intero di fasce
-   (almeno 4 ondate consecutive, escluse la prima e le manuali di prova) x 30 x 0,0920/3600 + 5,4. Soglia del proprietario: 45 CHF/mese.
+   Regime mensile: dal 17-12 tutti i membri sono giornalieri (slack 8 h: un gruppo che chiude fino alle 05:00Z e' di nuovo dovuto
+   alle 21:00Z). Il regime e' la media dei `vmSeconds` di almeno 3 ondate pianificate consecutive con tutti i membri dovuti (escluse
+   le manuali di prova) x 30 x 0,0920/3600 + 5,4. Soglia del proprietario: 45 CHF/mese.
 5. **Interazione con gli Scheduler**: un'ondata manuale NON scrive `vm/current.json` (pensata per prove su pochi gruppi), quindi
    `decideWave` non la vede: lo start delle 21:00 dello stesso giorno aprirebbe una seconda ondata. Con `registerCurrent:true` la
    registra: lo start delle 21:00 vede `createdAt` < 12 h (`minWaveGapHours`) e non fa niente (`ondata-recente-gia-presente`); se

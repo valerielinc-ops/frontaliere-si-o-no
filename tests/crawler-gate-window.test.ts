@@ -16,15 +16,16 @@ describe('finestra del gate = 3 x intervallo della fascia, minimo 96 h', () => {
   it('specchia le fasce del piano d\'ondata', () => {
     for (const def of plan.TIER_DEFINITIONS) expect(gw.TIER_INTERVAL_HOURS[def.tier]).toBe(def.intervalHours);
     expect(Object.keys(gw.TIER_INTERVAL_HOURS).map(Number).sort()).toEqual(plan.TIER_DEFINITIONS.map((d) => d.tier).sort());
-    expect(gw.DEFAULT_TIER).toBe(4);
+    expect(gw.DEFAULT_TIER).toBe(plan.DEFAULT_TIER);
+    expect(plan.DEFAULT_TIER).toBe(1);
   });
   it('giornaliera 96 h (3x24=72 sale al minimo), 2 giorni 144 h, 4 giorni 288 h', () => {
     expect(gw.gateWindowHoursForTier(1)).toBe(96);
     expect(gw.gateWindowHoursForTier(2)).toBe(144);
     expect(gw.gateWindowHoursForTier(4)).toBe(288);
-    expect(gw.gateWindowHoursForTier(99)).toBe(288); // fascia ignota = la piu' rada, come tierOf
+    expect(gw.gateWindowHoursForTier(99)).toBe(96); // fascia ignota = la fascia di default (giornaliera), come tierOf
   });
-  it('legge crawler-wave-tiers.json con la stessa regola di tierOf (chiave = basename della slice, override, default 4)', () => {
+  it('legge crawler-wave-tiers.json con la stessa regola di tierOf (chiave = basename della slice, override, default giornaliero)', () => {
     const doc = { tiers: { 1: 'alpha', 2: 'beta,gamma' }, overrides: { gamma: { tier: 1 } } };
     const m = (slug: string, slice: string | null, crawlerId?: string) => ({ slug, slice, crawlerId: crawlerId ?? slug });
     const members = [
@@ -35,17 +36,17 @@ describe('finestra del gate = 3 x intervallo della fascia, minimo 96 h', () => {
     for (const member of members) {
       expect(gw.tierOfMember(member, doc)).toBe(plan.tierOf(gw.tierKeyOf(member), doc, {}));
     }
-    expect(gw.crawlerGateWindows(members, doc)).toEqual({ '*': 96, alpha: 96, beta: 144, gamma: 96, efg: 288, nuovo: 288 });
+    expect(gw.crawlerGateWindows(members, doc)).toEqual({ '*': 96, alpha: 96, beta: 144, gamma: 96, efg: 96, nuovo: 96 });
   });
   it('il file reale e\' valido e ogni valore e\' >= 96', () => {
     const doc = gw.readTiersDoc();
     expect(doc?.tiers).toBeTruthy();
     const windows = gw.crawlerGateWindows([{ slug: 'coop-ticino', slice: 'data/jobs/by-crawler/coop-ticino.json' }, { slug: 'felfel', slice: 'data/jobs/by-crawler/felfel.json' }], doc);
     expect(windows['coop-ticino']).toBe(96);
-    expect(windows.felfel).toBe(144);
+    expect(windows.felfel).toBe(96); // dal 17-12 tutti giornalieri: il minimo
   });
   it('un file illeggibile non rompe: solo il minimo', () => {
-    expect(gw.crawlerGateWindows([{ slug: 'x', slice: null }], gw.readTiersDoc('/nonexistent.json'))).toEqual({ '*': 96, x: 288 });
+    expect(gw.crawlerGateWindows([{ slug: 'x', slice: null }], gw.readTiersDoc('/nonexistent.json'))).toEqual({ '*': 96, x: 96 });
   });
 });
 
