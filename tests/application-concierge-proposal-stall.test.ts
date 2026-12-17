@@ -43,7 +43,8 @@ const CV_KEY = `application-concierge-uploads/${SERVICE_ID}/cv.pdf`;
 const PROFILE = { searchText: 'IT Manager SAP', workPosition: 'IT Manager', skills: ['SAP'] };
 const openPath = (index: number) => `${SERVICE_PATH}/proposals/open-${index}`;
 const openUrl = (index: number) => `https://jobs.example.test/open-${index}`;
-const freshJob = { id: 'job-fresh', url: 'https://jobs.example.test/fresh', title: 'IT Manager SAP', company: 'Example AG' };
+// A different employer from the three open rows: they would otherwise fill its employer cap.
+const freshJob = { id: 'job-fresh', url: 'https://jobs.example.test/fresh', title: 'IT Manager SAP', company: 'Fresh Employer AG' };
 
 function fullQuotaFixture() {
   const docs: Record<string, Record<string, unknown>> = {

@@ -155,6 +155,7 @@ import {
   stableJobId,
 } from '../functions/src/lib/jobEmailRanking.js';
 import { appendJobRankingParams } from '../functions/src/lib/jobEmailRankingLinks.js';
+import { isSingleEmployerAlert } from '../functions/src/lib/employerCap.js';
 import { buildRankingJobsManifest, recordJobEmailImpressions, resolveRankingImpressionsMode } from '../functions/src/lib/jobEmailRankingStore.js';
 import { RANKING_PERSONALIZATION_OPT_OUT_FIELD, affinityRankingContext } from '../functions/src/lib/jobEmailAffinity.js';
 import { loadJobEmailAffinityProfiles } from '../functions/src/lib/jobEmailAffinityStore.js';
@@ -3034,9 +3035,9 @@ function planAlertMatch(alert, {
 
   // Per-company cap: at most 2 jobs per company in the surfaced list. Without
   // this, recency-sorted location-only alerts produce 9/10 cards from the same
-  // employer (e.g. all EOC) — visually monotone. Overflow jobs are kept in
-  // `remainder` and appended after the cap is exhausted, so the user still
-  // sees the count when they have enough variety.
+  // employer (e.g. all EOC) — visually monotone. Overflow jobs are only moved
+  // to the tail here; the hard cap (MAX_JOBS_PER_EMPLOYER) that drops them from
+  // the email is applied by rankEmailJobs on the final order.
   const rankedAll = fastRanking ? null : diversifyJobEmployers(sorted.map((entry) => entry.job));
 
   // Graduated geo preference (#2993): for a keyword-only alert with no explicit
@@ -4431,6 +4432,8 @@ async function main() {
         affinityScorer,
         config: JOB_EMAIL_RANKING_CONFIG,
         rankingMetadata: plan.rankingMetadata,
+        // Tetto per datore, tranne negli alert creati per una sola azienda.
+        ...(isSingleEmployerAlert(alert) ? { maxPerEmployer: null } : {}),
       };
       // Prefetch only the current ranking shortlist. If a page is dead,
       // rankLiveJobsForEmail expands it one replacement at a time after the
