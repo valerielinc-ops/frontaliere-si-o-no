@@ -189,6 +189,8 @@ export const RC_TO_ENV = {
   // (presubmit-compare.mjs): "off" (default) | "shadow" (records, changes nothing) | "on".
   ASSISTED_APPLICATION_FIELD_MEMORY: ['ASSISTED_APPLICATION_FIELD_MEMORY'],
   ASSISTED_APPLICATION_PRESUBMIT_COMPARE: ['ASSISTED_APPLICATION_PRESUBMIT_COMPARE'],
+  // "shadow" measures the machine-like phrases of the letters and changes nothing, "on" asks for one rewrite (default: off).
+  ASSISTED_APPLICATION_STYLE_LINT: ['ASSISTED_APPLICATION_STYLE_LINT'],
   // Decision model (functions/src/lib/decisionModel.js): OpenAI Decisions key, the global switch ("1" allows
   // any call) and one switch per use, "off" (default) | "shadow" | "on". The reserve reads CF_API_TOKEN / CF_ACCOUNT_ID below.
   DECISION_API_KEY:               ['DECISION_API_KEY'],
@@ -740,6 +742,7 @@ export const PLAIN_WORD_RC_KEYS = new Set([
   'ASSISTED_APPLICATION_PLAN_REUSE',
   'ASSISTED_APPLICATION_FIELD_MEMORY',
   'ASSISTED_APPLICATION_PRESUBMIT_COMPARE',
+  'ASSISTED_APPLICATION_STYLE_LINT',
   // "shadow" is six characters: masked, every such word in the job's logs would read `***`.
   'DECISION_USE_PORTAL_PAGE',
   'DECISION_USE_INBOX',
