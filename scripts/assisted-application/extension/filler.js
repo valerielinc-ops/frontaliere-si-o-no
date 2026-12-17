@@ -480,7 +480,8 @@
   }
 
   /** The words a person reads for this control. */
-  const QUESTION_GROUP_SELECTOR = 'fieldset, [role="group"], [role="radiogroup"], .field, .form-group, .application-question, li';
+  const QUESTION_GROUP_SELECTOR = '.formControl, fieldset, [role="group"], [role="radiogroup"], .field, .form-group, .application-question, li';
+  const REQUIRED_MARKER_ONLY = /^(?:\*|\(?\s*(?:erforderlich|pflichtfeld|required|mandatory|obbligatorio|obligatoire|obligatorisch)\s*\)?)$/i;
   const QUESTION_LABEL_SELECTOR = 'legend, .label, .question, h1, h2, h3, h4, [role="heading"], label, [class*="label"], [class*="question"], [class*="title"]';
   const DATE_QUESTION_SELECTOR = '[ui5-date-picker], [data-scope="date-picker"][data-part="root"]';
   const QUESTION_CONTROL_SELECTOR = `input, select, textarea, [role="combobox"], [role="radio"], [role="checkbox"], button[aria-haspopup="listbox"], [role="button"][aria-haspopup="listbox"], ${DATE_QUESTION_SELECTOR}`;
@@ -614,10 +615,12 @@
       const nearby = nearbyText(element);
       if (nearby) return nearby;
     }
-    // A field group (Zag/Ark, fieldset): its own label or legend.
-    for (const legend of ownedGroupLabels(group, QUESTION_LABEL_SELECTOR, element)) {
-      if (!legend.contains(element) && textOf(legend)) return textOf(legend);
-    }
+    // A field group (Zag/Ark, DocuWare .formControl, fieldset): its own label or legend.
+    const groupLabels = ownedGroupLabels(group, QUESTION_LABEL_SELECTOR, element)
+      .filter((legend) => !legend.contains(element) && textOf(legend));
+    const substantive = groupLabels.find((legend) => !REQUIRED_MARKER_ONLY.test(textOf(legend)));
+    if (substantive) return textOf(substantive);
+    if (groupLabels[0]) return textOf(groupLabels[0]);
     const described = accessibleDescriptionOf(element);
     if (described.ambiguous) return '';
     if (described.text) return described.text;
@@ -803,8 +806,11 @@
       if (node) labels.add(node);
     }
     const group = element.closest(QUESTION_GROUP_SELECTOR);
+    const singleGroup = Boolean(group && oneQuestionGroup(group, element));
     for (const groupLabel of ownedGroupLabels(group, QUESTION_LABEL_SELECTOR, element)) {
-      if (!groupLabel.contains(element) && markerText(groupLabel) === labelText) labels.add(groupLabel);
+      if (groupLabel.contains(element)) continue;
+      const text = markerText(groupLabel);
+      if (text === labelText || (singleGroup && REQUIRED_MARKER_ONLY.test(text))) labels.add(groupLabel);
     }
     const marker = (node, adjacent = false) => {
       if (node.nodeType === 1 && (node.hasAttribute('data-required') || hasAriaRequired(node))) return true;

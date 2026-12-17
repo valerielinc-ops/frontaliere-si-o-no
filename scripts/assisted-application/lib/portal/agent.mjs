@@ -1244,6 +1244,8 @@ export async function completeWithAgent({
   };
   const boundedRounds = Math.max(1, Math.min(AGENT_ROUNDS, Number(maxRounds) || AGENT_ROUNDS));
   let justNavigated = false;
+  let lastHtmlUrl = typeof activePage.url === 'function' ? activePage.url() : '';
+  let pdfBacktracks = 0;
   for (let round = 1; round <= boundedRounds; round += 1) {
     const remaining = deadline - Date.now();
     if (remaining <= 0) return await finish({ status: 'PARKED', reason: 'PARKED: runtime_budget' });
@@ -1256,7 +1258,23 @@ export async function completeWithAgent({
     }
     const seen = await waitForAiSnapshot(activePage, { wait: justNavigated || round === 1, deadline });
     justNavigated = false;
-    if (!seen) return await finish({ status: 'PARKED', reason: 'PARKED: snapshot_unavailable' });
+    if (!seen) {
+      const currentUrl = typeof activePage.url === 'function' ? activePage.url() : '';
+      const isPdfViewer = /\.pdf(?:$|[?#])/i.test(String(currentUrl || ''));
+      if (isPdfViewer && lastHtmlUrl && currentUrl !== lastHtmlUrl && pdfBacktracks < 2) {
+        pdfBacktracks += 1;
+        await activePage.goBack?.({ waitUntil: 'domcontentloaded', timeout: 15_000 }).catch(() => {});
+        const afterBack = typeof activePage.url === 'function' ? activePage.url() : '';
+        if (/\.pdf(?:$|[?#])/i.test(String(afterBack || ''))) {
+          await activePage.goto?.(lastHtmlUrl, { waitUntil: 'domcontentloaded', timeout: 30_000 }).catch(() => {});
+        }
+        history.push({ round, results: [{ action: 'back', ok: true, note: 'Clicked link opened a PDF document without a form; returned to previous page — follow the online application link instead.' }] });
+        justNavigated = true;
+        continue;
+      }
+      return await finish({ status: 'PARKED', reason: 'PARKED: snapshot_unavailable' });
+    }
+    lastHtmlUrl = typeof activePage.url === 'function' ? activePage.url() : lastHtmlUrl;
     const signature = createHash('sha256').update(`${safeAgentUrl(activePage.url())}\n${seen}`).digest('hex');
     const repeats = (signatures.get(signature) || 0) + 1;
     signatures.set(signature, repeats);

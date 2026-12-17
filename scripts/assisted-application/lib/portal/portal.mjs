@@ -6262,6 +6262,22 @@ export function namesAnotherEmployer(formText, job = {}, {
       // Employer-like names in the recruiting platform's attribution footer do
       // not identify the employer that owns the application form.
       if (/^\s*(?:powered|provided|developed|hosted)\s+by\b/iu.test(phrase)) continue;
+      // On the employer's own domain, a body listing for a subordinate facility
+      // («presso la Casa Anziani Santa Lucia») without any legal entity,
+      // organization noun, hiring verb, or «other» marker names a workplace
+      // of that employer rather than a second employer.
+      if (isBodyLine && hostBrandWords.length > 0
+        && /\b(?:presso\s+(?:la|il|l['’]|lo|le|gli|i)|bei\s+(?:der|dem|den)|im|à\s+la|au|chez)\s+(?:casa\s+(?:per\s+)?anziani|casa\s+di\s+riposo|ospedale|clinica|residenza|istituto|spital|klinik|altersheim|pflegeheim)\b/iu.test(phrase)) {
+        const phraseWords = normalizeWords(phrase).split(' ').filter(Boolean);
+        const phraseTokens = collapseDottedLegalForms(phrase).split(/\s+/u).filter(Boolean);
+        const hasConflictMarker = phraseTokens.some((token) => LEGAL_FORM_TOKENS.has(token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')))
+          || phraseWords.some((token) => OTHER_EMPLOYER_MARKER_WORDS.has(token)
+            || ORGANISATION_NOUNS.has(token)
+            || knownOtherWordSet.has(token)
+            || AFFILIATE_CONFLICT_WORDS.has(token)
+            || HIRING_VERBS.has(token));
+        if (!hasConflictMarker) continue;
+      }
       const words = normalizeWords(phrase).split(' ').filter(Boolean);
       // Match `normalizeWords` splitting while keeping original character casing
       // so concatenated DOM digits («Genève20») do not break token alignment
@@ -6758,8 +6774,14 @@ export function postingDocumentIdentity(documentText, job = {}) {
     || postingMatch(text, { ...job, company: employer }) !== 'match') return false;
   const numbers = (value) => (String(value || '').replace(/\b\d{1,3}(?:\s*[-–]\s*\d{1,3})?\s*%/g, ' ').match(/\d+/g) || []);
   return text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).slice(0, 15)
-    .some((line) => line.length <= 200 && titles.some(title => titleMatches(line, title)
-      && numbers(title).every(number => numbers(line).includes(number))));
+    .some((line) => {
+      // Some PDF extractors (e.g. unpdf mergePages) collapse line breaks so an
+      // entire page becomes one string. Inspect only its opening heading window
+      // rather than matching titles buried in body prose.
+      const headingWindow = line.length <= 200 ? line : line.slice(0, 240);
+      return titles.some(title => titleMatches(headingWindow, title)
+        && numbers(title).every(number => numbers(headingWindow).includes(number)));
+    });
 }
 
 /**
@@ -6792,17 +6814,56 @@ export async function readPostingDocument(url, { fetchImpl = fetch } = {}) {
 }
 
 /**
+ * A fieldless career page that hosts the order's verified posting PDF alongside
+ * other open notices, but exposes only one non-social application entry pointing
+ * to the employer's own application form (for example ECAM's single DocuWare
+ * «Inviate la vostra candidatura» CTA). Opening that sole shared entry never
+ * submits anything: the destination form is checked by formPostingMatch.
+ */
+export function postingDocumentSharedCareerHost(snapshot = {}, { pageUrl = '', postingUrl = '', applyUrl = '', job = {} } = {}) {
+  const route = postingDocumentRouteContext({ applyUrl, postingUrl });
+  if (!route || !samePostingAddress(pageUrl, route.hostUrl)) return false;
+  const links = Array.isArray(snapshot?.links) ? snapshot.links : [];
+  if (!links.some((link) => linksPdfDocument(link?.href, pageUrl)
+    && sameDocumentAddress(link.href, route.documentUrl, pageUrl))) return false;
+  const interactiveFields = (Array.isArray(snapshot?.fields) ? snapshot.fields : []).filter((field) => !field?.disabled
+    && !field?.chrome && !['hidden', 'submit', 'button', 'reset', 'image'].includes(String(field?.inputType || '').toLowerCase()));
+  if (interactiveFields.length > 0) return false;
+  const entries = [...(Array.isArray(snapshot?.buttons) ? snapshot.buttons : []), ...links]
+    .filter((control) => control?.ariaHidden !== true && control?.behindDialog !== true
+      && !control?.disabled && !control?.chrome
+      && startsApplication(control?.text || control?.label)
+      && !socialApplicationEntry(control));
+  if (entries.length !== 1 || !entries[0]?.href) return false;
+  try {
+    const target = new URL(String(entries[0].href), pageUrl);
+    if (target.protocol !== 'https:' || target.username || target.password) return false;
+    return currentFormUrlCarriesEmployerHost(target.href, job) || sameSite(pageUrl, target.hostname);
+  } catch {
+    return false;
+  }
+}
+
+/**
  * The page the runner opened is the posting document's host, and the
  * document read now is the order's posting: the page stands for the posting
  * (its single application control is the posting's, applicationEntryControls).
  * Recorded in the evidence without the document's text.
  */
-async function postingDocumentHostMatch(snapshot, ctx = {}, pageUrl = '') {
+export async function postingDocumentHostMatch(snapshot, ctx = {}, pageUrl = '') {
   const route = postingDocumentRouteContext(ctx);
-  if (!route || samePostingAddress(pageUrl, route.documentUrl)
-    || !postingDocumentHostBound(snapshot, { pageUrl, postingUrl: route.documentUrl, applyUrl: route.hostUrl })) return null;
+  if (!route || samePostingAddress(pageUrl, route.documentUrl)) return null;
+  const strictBound = postingDocumentHostBound(snapshot, { pageUrl, postingUrl: route.documentUrl, applyUrl: route.hostUrl });
+  const sharedCareerHost = !strictBound && postingDocumentSharedCareerHost(snapshot, {
+    pageUrl, postingUrl: route.documentUrl, applyUrl: route.hostUrl, job: ctx.job,
+  });
+  if (!strictBound && !sharedCareerHost) return null;
   const document = await (ctx.readPostingDocument || readPostingDocument)(route.documentUrl).catch(() => null);
-  return { read: Boolean(document?.text), identity: postingDocumentIdentity(document?.text, ctx.job) };
+  return {
+    read: Boolean(document?.text),
+    identity: postingDocumentIdentity(document?.text, ctx.job),
+    ...(sharedCareerHost ? { sharedHost: true } : {}),
+  };
 }
 
 /**
