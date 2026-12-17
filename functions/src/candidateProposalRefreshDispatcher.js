@@ -1,0 +1,150 @@
+import { randomUUID } from 'node:crypto';
+import { PROFILE_APPLICATION_IMPORT_VERSION } from './candidateProfileApplicationImport.js';
+import {
+  CANDIDATE_PROPOSAL_WORKER_SECONDS,
+  isCandidateProposalRefreshEligible,
+  retireIneligibleCandidateProposalRefresh,
+  runCandidateApplicationProposal,
+} from './candidateApplicationProposals.js';
+
+export const CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK = 'candidate_proposal_refresh_dispatch';
+export const CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK_ID = 'global';
+export const CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE = 4;
+export const CANDIDATE_PROPOSAL_REFRESH_GLOBAL_LEASE_MS = (CANDIDATE_PROPOSAL_WORKER_SECONDS * 1000) + 60_000;
+
+const PROFILE_COLLECTION = 'user_cv_profiles';
+
+function readClock(now) {
+  const value = typeof now === 'function' ? now() : now;
+  if (!Number.isSafeInteger(value) || value < 0) throw new Error('candidate_proposal_invalid_clock');
+  return value;
+}
+
+async function acquireGlobalLease({ db, now, leaseMs }) {
+  const ref = db.collection(CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK)
+    .doc(CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK_ID);
+  const leaseId = randomUUID();
+  const acquired = await db.runTransaction(async tx => {
+    const snapshot = await tx.get(ref);
+    if (snapshot.exists && snapshot.data()?.leaseUntil > readClock(now)) return false;
+    tx.set(ref, { leaseId, leaseUntil: readClock(now) + leaseMs });
+    return true;
+  });
+  return acquired ? { ref, leaseId } : null;
+}
+
+async function releaseGlobalLease({ db, lease }) {
+  if (!lease) return;
+  await db.runTransaction(async tx => {
+    const snapshot = await tx.get(lease.ref);
+    if (snapshot.exists && snapshot.data()?.leaseId === lease.leaseId) tx.delete(lease.ref);
+  });
+}
+
+async function pendingProfiles(db, batchSize) {
+  return db.collection(PROFILE_COLLECTION)
+    .where('applicationImportAuthorization.version', '==', PROFILE_APPLICATION_IMPORT_VERSION)
+    .where('proposalRefresh.status', '==', 'pending')
+    .orderBy('proposalRefresh.scheduledAt', 'asc')
+    .limit(batchSize)
+    .get();
+}
+
+async function expiredWorkerProfiles(db, now, batchSize) {
+  return db.collection(PROFILE_COLLECTION)
+    .where('applicationImportAuthorization.version', '==', PROFILE_APPLICATION_IMPORT_VERSION)
+    .where('proposalRefresh.status', '==', 'working')
+    .where('proposalRefresh.leaseUntil', '<=', readClock(now))
+    .orderBy('proposalRefresh.leaseUntil', 'asc')
+    .limit(batchSize)
+    .get();
+}
+
+function nextBatch(expired, pending, batchSize) {
+  const selected = [];
+  const seen = new Set();
+  for (const snapshot of [...expired.docs, ...pending.docs]) {
+    if (seen.has(snapshot.id)) continue;
+    seen.add(snapshot.id);
+    selected.push(snapshot);
+    if (selected.length === batchSize) break;
+  }
+  return selected;
+}
+
+/**
+ * Drains a bounded batch from the durable profile state. The global lease
+ * prevents overlapping scheduler invocations, and the existing per-profile
+ * lease remains the authority for each worker claim.
+ */
+export async function dispatchCandidateProposalRefreshBatch({
+  db,
+  run = runCandidateApplicationProposal,
+  deliver,
+  now = Date.now,
+  batchSize = CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE,
+  leaseMs = CANDIDATE_PROPOSAL_REFRESH_GLOBAL_LEASE_MS,
+}) {
+  if (!Number.isSafeInteger(batchSize) || batchSize < 1 || batchSize > CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE
+    || !Number.isSafeInteger(leaseMs) || leaseMs < CANDIDATE_PROPOSAL_WORKER_SECONDS * 1000) {
+    throw new Error('candidate_proposal_dispatch_bounds_invalid');
+  }
+  const lease = await acquireGlobalLease({ db, now, leaseMs });
+  if (!lease) return { acquired: false, scanned: 0, processed: 0, failed: 0, stale: 0 };
+
+  try {
+    const [expired, pending] = await Promise.all([
+      expiredWorkerProfiles(db, now, batchSize),
+      pendingProfiles(db, batchSize),
+    ]);
+    const batch = nextBatch(expired, pending, batchSize);
+    const stats = { acquired: true, scanned: batch.length, processed: 0, failed: 0, stale: 0 };
+
+    await Promise.all(batch.map(async snapshot => {
+      const profile = snapshot.data();
+      const scheduledAt = profile?.proposalRefresh?.scheduledAt;
+      if (!Number.isSafeInteger(scheduledAt)) {
+        try {
+          await retireIneligibleCandidateProposalRefresh({
+            db, userId: snapshot.id, scheduledAt, now, force: true,
+          });
+        } catch {
+          stats.failed += 1;
+          return;
+        }
+        stats.stale += 1;
+        return;
+      }
+      if (!isCandidateProposalRefreshEligible(profile, snapshot.id)) {
+        try {
+          await retireIneligibleCandidateProposalRefresh({ db, userId: snapshot.id, scheduledAt, now });
+        } catch {
+          stats.failed += 1;
+          return;
+        }
+        stats.stale += 1;
+        return;
+      }
+      try {
+        const result = await run({ db, userId: snapshot.id, scheduledAt, deliver, now });
+        stats.processed += 1;
+        if (result.status === 'stale' || result.status === 'busy') stats.stale += 1;
+        if (result.status === 'failed') stats.failed += 1;
+        if (result.status === 'stale') {
+          try {
+            await retireIneligibleCandidateProposalRefresh({ db, userId: snapshot.id, scheduledAt, now });
+          } catch {
+            stats.failed += 1;
+          }
+        }
+      } catch {
+        // The worker has already released its profile lease and left the
+        // request pending for the next five-minute tick. Keep draining peers.
+        stats.failed += 1;
+      }
+    }));
+    return stats;
+  } finally {
+    await releaseGlobalLease({ db, lease });
+  }
+}
