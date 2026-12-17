@@ -38,7 +38,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { employerCapKey } from '../../functions/src/lib/employerCap.js';
 import { isKnownAggregatorDomain } from './known-aggregator-domains.mjs';
-import { SPONTANEOUS_APPLICATION_RE, isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
+import { SPONTANEOUS_APPLICATION_PHRASE_RE, SPONTANEOUS_APPLICATION_RE, isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
 
 export const SPONTANEOUS_CHANNELS_SCHEMA_VERSION = 1;
 export const CHANNEL_STATUS = Object.freeze({ PENDING: 'pending', ACTIVE: 'active', INACTIVE: 'inactive' });
@@ -100,7 +100,7 @@ export function spontaneousChannelsAggregatePath(root) {
  * pagina (non nel solo titolo di un annuncio).
  */
 const SPONTANEOUS_PAGE_RE = new RegExp(
-  `${SPONTANEOUS_APPLICATION_RE.source}`
+  `${SPONTANEOUS_APPLICATION_PHRASE_RE.source}`
   + '|candidatur[ae]\\s+(?:aperta|libera)|offres?\\s+spontan|(?:allgemeine|offene)\\s+bewerbung|initiativ(?:e)?\\s+application|spontan(?:e|ea|ee|ée|ées)?\\s+(?:application|candidat)',
   'i',
 );

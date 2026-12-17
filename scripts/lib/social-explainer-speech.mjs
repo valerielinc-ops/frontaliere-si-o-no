@@ -7,6 +7,8 @@
  * the job and border scripts stay reproducible and testable.
  */
 
+import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
+
 /** Gender/inclusive suffixes: «Operaio/a», «Collaboratore/trice», «Infermiere/i». */
 const SLASH_SUFFIX = /(?<=[\p{L}])\/(?:a|e|i|o|ina|ice|trice|essa|sa|iera|ora|tora)\b/giu;
 /** «(m/f/d)», «(m/w/d)», «(f/m/x)», «(h/f)», «m/w/d», «(all genders)», «(gn)». */
@@ -133,7 +135,7 @@ export function countWords(text) {
 // ───────────────────────── job role: short, neutral, whole words ─────────────────────────
 
 /** Postings that are not a real vacancy: spontaneous applications, talent pools, generic calls. */
-const NOT_A_VACANCY = /\b(?:candidature?\s+spontane\w*|candidatura\s+spontanea|autocandidatur\w*|spontanbewerbung\w*|initiativbewerbung\w*|talent\s*pool|pool\s+di\s+candidat\w*|banca\s+dati\s+candidat\w*|elenco\s+(?:di\s+)?idone\w*|graduatoria)\b/iu;
+const NOT_A_VACANCY = /\b(?:autocandidatur\w*|pool\s+di\s+candidat\w*|banca\s+dati\s+candidat\w*|elenco\s+(?:di\s+)?idone\w*|graduatoria)\b/iu;
 const CONTEST_PREFIX = /^(?:bando\s+di\s+)?concors[oi]\s+(?:generale|pubblico|interno|esterno)?\s*(?:\d{4})?\s*[:\-–—]?\s*/iu;
 const EMPLOYER_TAIL = /\s+(?:presso|per\s+conto\s+di|bei|chez|alla|all['’]|al\s+servizio|dell['’]|del(?:la)?\s+(?:ufficio|dipartimento|servizio|sezione))\b.*$/iu;
 const WORKLOAD_TAIL = /\s*(?:\(?\b\d{1,3}\s*(?:[-–—]\s*\d{1,3}\s*)?%\)?|\b\d{1,3}\s*(?:[-–—]\s*\d{1,3}\s*)?per\s+cento)\s*$/iu;
@@ -197,6 +199,7 @@ function lowerFirst(word, rest) {
  * @returns {{ role: string, neutral: string, masculine: boolean } | null}
  */
 export function shortJobRole(title, { maxWords = 6, requireTrade = true } = {}) {
+  if (isSpontaneousApplicationTitle(title)) return null;
   // the workload («80-100%», «al 60%») is dropped before the percentage is spelled out
   const unloaded = String(title ?? '').replace(/\s*[([]?\s*(?:(?:al|dal)\s+)?\d{1,3}\s*(?:[-–—]\s*\d{1,3}\s*)?%\s*[)\]]?/giu, ' ');
   const base = speakableJobTitle(unloaded, { maxChars: 120, minKeep: 10 });

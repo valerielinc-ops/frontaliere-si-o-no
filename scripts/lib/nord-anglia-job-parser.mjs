@@ -36,6 +36,7 @@
  *   - isTrustedDomain()         — Validate URLs belong to this company
  *   - slugify() / stripHtml()  — Re-exported from crawler-template.mjs
  */
+import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
 import { createHash } from 'node:crypto';
 import { resolveLocalityAddress } from './swiss-structured-address.mjs';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
@@ -95,13 +96,8 @@ const GENERIC_OFFER_PATTERNS = [
   /\bshare\s+your\s+profile\b/i,
   /\bwork\s+with\s+us\b/i,
   /\bjoin\s+(?:our\s+)?team\b/i,
-  /\bspontaneous\s+application\b/i,
   /\bopen\s+application\b/i,
-  /\bcandidature\s+spontan[eé]es?\b/i,
-  /\bcandidatura\s+spontanea\b/i,
   /\bpostuler\s+spontan[eé]ment\b/i,
-  /\binitiativbewerbung\b/i,
-  /\btalent\s+pool\b/i,
 ];
 
 /* ── Helpers ───────────────────────────────────────────────── */
@@ -237,7 +233,7 @@ function extractJobReqId(url = '') {
 }
 
 function isGenericOffer(title = '') {
-  return GENERIC_OFFER_PATTERNS.some((re) => re.test(title));
+  return isSpontaneousApplicationTitle(title) || GENERIC_OFFER_PATTERNS.some((re) => re.test(title));
 }
 
 function readHtmlText(value = '') {

@@ -1,3 +1,4 @@
+import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 /**
@@ -163,12 +164,8 @@ export function isCasaleSwissOffer(offer = {}) {
 const GENERIC_OFFER_PATTERNS = [
   /\bwork\s+with\s+us\b/i,
   /\bjoin\s+(?:our\s+)?team\b/i,
-  /\bspontaneous\s+application\b/i,
   /\bopen\s+application\b/i,
-  /\bcandidatura\s+spontanea\b/i,
-  /\bcandidature\s+spontan[eé]es?\b/i,
   /\bpostuler\s+spontan[eé]ment\b/i,
-  /\binitiativbewerbung\b/i,
   /\boffene\s+bewerbung\b/i,
   /\bneolaureat[io]\b/i,
 ];
@@ -187,7 +184,6 @@ const GENERIC_SLUG_PATTERNS = [
   /offene-bewerbung/i,
   /candidature-spontan/i,
   /neolaureat[io]/i,
-  /talent-pool/i,
 ];
 
 /**
@@ -198,7 +194,7 @@ const GENERIC_SLUG_PATTERNS = [
 export function isGenericOffer(offer = {}) {
   const title = String(offer.title || '').trim();
   if (title.length < 5) return true;
-  if (GENERIC_OFFER_PATTERNS.some((re) => re.test(title))) return true;
+  if (isSpontaneousApplicationTitle(title) || GENERIC_OFFER_PATTERNS.some((re) => re.test(title))) return true;
   const slug = String(offer.slug || '').trim();
   if (slug && GENERIC_SLUG_PATTERNS.some((re) => re.test(slug))) return true;
   return false;

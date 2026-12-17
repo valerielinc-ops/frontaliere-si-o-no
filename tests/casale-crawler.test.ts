@@ -276,6 +276,7 @@ describe('isGenericOffer', () => {
 
   it('does not flag real jobs by slug', () => {
     expect(isGenericOffer({ title: 'Senior Process Engineer', slug: 'senior-process-engineer-1' })).toBe(false);
+    expect(isGenericOffer({ title: 'Talent Pool Manager', slug: 'talent-pool-manager' })).toBe(false);
   });
 });
 

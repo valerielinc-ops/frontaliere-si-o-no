@@ -71,6 +71,7 @@
  * Plus parseLocation(), exported for direct unit testing of the
  * jobLocationShort parsing contract (see tests/breitling-crawler.test.ts).
  */
+import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
@@ -381,7 +382,7 @@ export async function fetchAllBreitlingJobs() {
     if (!id || !title || title.length < 3) continue;
 
     // Skip generic talent-pool / spontaneous-application placeholders.
-    if (/^talent\s*pool\b/i.test(title) || /^(spontanbewerbung|initiativbewerbung|blindbewerbung)$/i.test(title)) {
+    if (isSpontaneousApplicationTitle(title)) {
       continue;
     }
 
