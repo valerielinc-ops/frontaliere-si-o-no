@@ -103,6 +103,10 @@
     ['street', /(\bstreet|\bvia\b|strasse|\badresse|\bindirizzo|\brue\b)/],
     ['country', /\b(paese|country|land|pays|nazione)\b/],
     ['linkedin', /\blinkedin\b/],
+    // The links given with the CV; the site only as the field's whole caption.
+    ['github', /\bgithub\b/],
+    ['publications', /\b(publications?|pubblicazion[ei]|publikationen|veroffentlichungen|google scholar|orcid)\b/],
+    ['website', /^(?:(?:your|il tuo|la tua|ihre?|votre) )?(?:(?:personal|personale|personliche?|personnel(?:le)?) )?(?:web ?site|webseite|homepage|home page|portfolio|sito(?: web)?|site(?: web)?)(?: personale| personnel| personlich)?(?: url| link)?$/],
     ['availability', /\b(availability|available|start date|notice period|preavviso|disponibil|verfugbarkeit|verfugbar|eintritt|date de debut|date d entree)\b/],
     ['salary', /\b(salary|wage|compensation|pay|gehalt|loh(n|nvorstellung)|salario|salarial|stipendio|salary expectations)\b/],
   ];
@@ -1373,6 +1377,9 @@
       case 'street': return address.street;
       case 'country': return address.country || (locationParts.length > 1 ? locationParts[locationParts.length - 1] : '');
       case 'linkedin': return id.linkedin;
+      case 'github': return id.github;
+      case 'publications': return id.publications;
+      case 'website': return id.website;
       case 'birthDate': return kit.profile?.dateOfBirth;
       case 'birthDateDay': {
         const date = parseDate(kit.profile?.dateOfBirth);

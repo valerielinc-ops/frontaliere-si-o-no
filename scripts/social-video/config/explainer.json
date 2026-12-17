@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "voice": {
+    "provider": "fixture",
+    "voiceId": "default",
+    "direction": { "version": "none", "style": "neutral", "params": {} }
+  },
+  "checks": {
+    "durationSec": { "min": 25, "max": 59 },
+    "lufs": { "target": -14, "tolerance": 1 },
+    "truePeakMaxDb": -1,
+    "uniformFrameMaxSec": 0.3,
+    "cardStaticMaxSec": 1.8,
+    "cardBlankMaxSec": 0.3,
+    "storySafeTopPx": 250,
+    "storySafeBottomPx": 340,
+    "hookWindowSec": 6,
+    "hookStaticMaxSec": 1.0,
+    "asrMinCoverage": 0.9,
+    "flashesPerSecMax": 3,
+    "maxBytes": 12582912
+  },
+  "disclosure": { "aiVoiceText": "Voce generata con IA" },
+  "rubrics": {
+    "border": { "theme": "dogana", "foreground": "road", "motif": "queue" },
+    "job": { "theme": "lungolago", "foreground": "work", "motif": "jobs" },
+    "article": { "theme": "stazione", "foreground": "station", "motif": null }
+  }
+}

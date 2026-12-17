@@ -75,6 +75,7 @@ import { loadRunnerAnswerContext, orderQuestionAnswerContext } from './assistedA
 import { candidateAnswerHistoryState, ORDER_QUESTION_ANSWER_EVIDENCE_VERSION } from './assistedApplicationCandidateEdits.js';
 import { holdUnservedLocalDispatches } from './assistedApplicationSwissRunner.js';
 import { closeUnsentCharge, runSubmissionChargeCycle } from './assistedApplicationSubmissionCharge.js';
+import { sendWaitDueAt } from './assistedApplicationSendWait.js';
 import { appendRunStats } from './assistedApplicationRunStats.js';
 
 import { AUTOMATION_FLAG_KEY, parseAutomationFlag } from './assistedApplicationAutomationFlag.js';
@@ -322,7 +323,7 @@ export function dispatchConfirmDueAt(flow) {
 }
 
 /** The dispatch record of a run asked for at `nowMs`: unconfirmed until its effect has run. */
-function pendingDispatchRecord(record, nowMs) {
+export function pendingDispatchRecord(record, nowMs) {
   const attempts = Number(record.attempts) || 1;
   return {
     ...record,
@@ -370,6 +371,9 @@ export function computeDueAt(flow) {
   }
   if (TERMINAL_STATES.has(flow.state)) return null;
   if (['drafting', 'regenerating', 'submitting'].includes(flow.state)) {
+    // Waiting for a daily send limit: nothing was dispatched, the sweep looks again when a place frees up.
+    const sendWaitAt = sendWaitDueAt(flow);
+    if (sendWaitAt) return sendWaitAt;
     const dispatchRecoveryAt = dispatchRecoveryDueAt(flow);
     if (dispatchRecoveryAt) return dispatchRecoveryAt;
     const requestedAt = Number(flow.dispatch?.requestedAt) || 0;
@@ -1350,6 +1354,21 @@ export async function runAutomationSweep({ db, runEffect, nowMs = Date.now(), po
         continue;
       }
       if (['drafting', 'regenerating', 'submitting'].includes(flow.state)) {
+        // A send that waited for a daily limit (assistedApplicationSendLimits.js) is asked again, not re-dispatched
+        // by the watchdog: no attempt is used, and the gate decides once more.
+        const sendWaitAt = sendWaitDueAt(flow);
+        if (sendWaitAt) {
+          if (sendWaitAt <= nowMs) {
+            const resumed = await runEffect({ db, orderId: doc.id, effect: { type: 'dispatch', mode: 'submit', reason: 'send_limit_resume' }, flow, nowMs });
+            await settleQuietly({ db, orderId: doc.id, requestedAt: nowMs, nowMs, confirmed: resumed?.ok !== false });
+            if (resumed?.deferred) summary.sendLimitWaits = (summary.sendLimitWaits || 0) + 1;
+            else summary.sendLimitResumed = (summary.sendLimitResumed || 0) + 1;
+          } else {
+            await orderRefFor(db, doc.id).set({ automationDueAt: sendWaitAt }, { merge: true });
+            summary.ignored += 1;
+          }
+          continue;
+        }
         const attempts = Number(flow.dispatch?.attempts) || 1;
         const mode = flow.dispatch?.mode || (flow.state === 'submitting' ? 'submit' : 'draft');
         if (attempts < MAX_DISPATCH_ATTEMPTS) {

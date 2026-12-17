@@ -135,6 +135,8 @@ export interface AssistedApplicationAutomationView {
   candidateAlias?: string | null;
   /** Newest ten employer messages plus pending owner reviews. */
   inbox?: Array<{ messageId: string; receivedAt: number | null; from: string; subject: string; category: string; summaryIt: string; interviewWhen: string; forwarded: string | null; forwardedReason?: string | null; ownerReviewRequired?: boolean; ownerReviewStatus?: string | null }>;
+  /** Mail on the candidate's own address that two or more of their orders could own: waits for the owner to assign it. */
+  unmatchedInbox?: Array<{ messageId: string; receivedAt: number | null; from: string; subject: string; forwarded: string | null; reason: string | null; orders: Array<{ orderId: string; companyName: string; jobTitle: string; suggested?: boolean }> }>;
   /** Follow-ups of an e-mail application (day 7 and 14). */
   followup?: {
     state: 'scheduled' | 'awaiting_candidate' | 'sending' | 'done' | 'stopped' | null;
@@ -158,6 +160,8 @@ export interface AssistedApplicationAutomationView {
     draftFailureKind?: string | null;
     heldBy: string[];
     heldSince?: number | null;
+    /** Waiting for a daily send limit of the portal or the employer: nothing sent yet, it restarts by itself at `until`. */
+    sendWait?: { cause: 'portal_daily_limit' | 'employer_daily_limit' | 'portal_pause' | null; until: number | null; since: number | null } | null;
     /** Why the Swiss runner did not take the run, with the last summary of its doctor (checks on the runner's Mac). */
     swissRunnerOffline?: {
       at: number | null;
@@ -532,7 +536,8 @@ export type AutomationAdminAction =
   | 'automationMarkClicked'
   | 'automationMarkSubmitted'
   | 'automationVerificationLink'
-  | 'automationForwardInbound';
+  | 'automationForwardInbound'
+  | 'automationAssignInbound';
 
 /** One action of the automated flow (functions/src/assistedApplicationAutomationAdmin.js). */
 export async function runAutomationAdminAction(

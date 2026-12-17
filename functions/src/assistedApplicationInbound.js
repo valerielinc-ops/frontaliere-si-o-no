@@ -35,7 +35,9 @@ import { ASSISTED_EMAIL_PROVIDERS } from './assistedApplicationEmployerMail.js';
 import { ASSISTED_APPLICATION_AUDIT_SUBCOLLECTION, ASSISTED_APPLICATIONS_COLLECTION, PORTAL_ACCOUNTS_DOC_ID } from './assistedApplicationConstants.js';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { currentPendingPortalAccount, currentRecoveringPortalAccount, exactPortalVerificationUrl, MAX_PORTAL_VERIFICATION_URL, pendingAccountForCode, portalAccountForNotice, recoveringPortalAccountForReset } from './assistedApplicationPortalSites.js';
-import { orderIdForAlias } from './assistedApplicationAlias.js';
+import { aliasTarget } from './assistedApplicationAlias.js';
+import { candidateOrderFacts, mirrorQueueForward, queueUnmatchedMessage, UNMATCHED_COLLECTION, unmatchedRawKey } from './assistedApplicationUnmatchedInbox.js';
+import { citedMessageIds, resolveInboundOrder } from './assistedApplicationInboundMatch.js';
 import { applyAutomationEvent, AUTOMATION_SUBCOLLECTION, confirmSubmissionByEmployer, FLOW_DOC_ID } from './assistedApplicationAutomation.js';
 import { isUnconfirmedSubmission, submissionRefFor } from './assistedApplicationSubmissionGuard.js';
 import { assistedEmailTracking } from './assistedApplicationEmailEvents.js';
@@ -1075,6 +1077,116 @@ export function buildForward({ order, orderId = '', message, classification, sen
   return { subject, html, text };
 }
 
+const UNMATCHED_FORWARD_COPY = {
+  it: { subject: 'Messaggio per te sul tuo indirizzo di candidatura', lead: 'Hai ricevuto un messaggio da {sender} sul tuo indirizzo di candidatura ({address}). Non siamo ancora riusciti a capire a quale delle tue candidature si riferisce: te lo inoltriamo così com’è, lo trovi qui sotto.', note: 'Lo stiamo abbinando alla candidatura giusta: non devi fare niente.' },
+  de: { subject: 'Nachricht für dich an deiner Bewerbungsadresse', lead: 'Du hast eine Nachricht von {sender} an deiner Bewerbungsadresse ({address}) erhalten. Wir konnten noch nicht erkennen, zu welcher deiner Bewerbungen sie gehört: Wir leiten sie dir unverändert weiter, du findest sie unten.', note: 'Wir ordnen sie der richtigen Bewerbung zu: Du musst nichts tun.' },
+  fr: { subject: 'Un message pour vous sur votre adresse de candidature', lead: 'Vous avez reçu un message de {sender} sur votre adresse de candidature ({address}). Nous n’avons pas encore pu déterminer à laquelle de vos candidatures il se rapporte : nous vous le transférons tel quel, vous le trouvez ci-dessous.', note: 'Nous le rattachons à la bonne candidature : vous n’avez rien à faire.' },
+  en: { subject: 'A message for you on your application address', lead: 'You received a message from {sender} on your application address ({address}). We could not yet tell which of your applications it belongs to, so we forward it as it is: you will find it below.', note: 'We are matching it to the right application: you do not need to do anything.' },
+};
+
+/** The forward of a message that two or more orders of the candidate could own: no company, no job, no verdict. */
+export function buildUnmatchedForward({ order, address, message, sender, omittedAttachments = [] }) {
+  const locale = resolveOrderLocale(order);
+  const copy = UNMATCHED_FORWARD_COPY[locale] || UNMATCHED_FORWARD_COPY.it;
+  const shared = FORWARD_COPY[locale] || FORWARD_COPY.it;
+  const lead = copy.lead.replace('{sender}', sender || '—').replace('{address}', address);
+  const original = String(message.text || '').trim().slice(0, 50_000);
+  const omitted = omittedAttachmentsNotice(locale, omittedAttachments);
+  const subject = `[${copy.subject}] ${String(message.subject || '').replace(/^\s*(\[[^\]]*\]\s*)+/, '')}`.slice(0, 250);
+  const html = renderBrandedEmail({
+    locale,
+    preheader: lead,
+    badge: copy.subject,
+    heroTitle: copy.subject,
+    heroSubtitle: sender || '',
+    bodyHtml: [
+      brandParagraph(escapeHtml(lead)),
+      brandParagraph(escapeHtml(copy.note)),
+      omitted ? brandCallout(`<strong>${escapeHtml(omitted.warning)}</strong><br>${escapeHtml(omitted.list)}`) : '',
+      brandParagraph(escapeHtml(shared.reply)),
+      `<p style="margin:16px 0 4px;font-size:12px;color:#64748b">${escapeHtml(shared.original)} — ${escapeHtml(sender)}</p>`,
+      `<div style="white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.6;max-width:100%;border-left:3px solid #e2e8f0;padding-left:12px;font-size:14px;color:#1e293b">${forwardedMessageHtml(original)}</div>`,
+      brandSignature('Frontaliere Ticino', ''),
+    ].join(''),
+    footerLines: [],
+  });
+  const text = [lead, copy.note, omitted ? `${omitted.warning}\n${omitted.list}` : '', shared.reply, `---- ${shared.original} (${sender}) ----`, original].filter(Boolean).join('\n\n');
+  return { subject, html, text };
+}
+
+/**
+ * The delivery state of an order's inbox message that was assigned from the
+ * queue: sent (done), outcome unknown (shown, never repeated), still being
+ * forwarded by the queue (the order does not forward too), or nothing the
+ * queue can still do (null: the order forwards it as any message).
+ */
+function deliveryFromQueue(queued) {
+  const delivery = queued?.forwardDelivery;
+  if (!delivery) return null;
+  if (delivery.status === 'sent') return { status: 'sent', provider: 'unmatched_queue', attempts: 0, lastError: null, sentAt: delivery.sentAt || null, reason: 'forward_by_queue' };
+  if (delivery.status === 'ambiguous') return { status: 'ambiguous', provider: 'unmatched_queue', attempts: 0, lastError: 'provider_outcome_unknown', reason: 'forward_by_queue' };
+  if (['queued', 'sending', 'retry_scheduled'].includes(delivery.status)) return { status: 'skipped', reason: 'forward_by_queue' };
+  return null;
+}
+
+/**
+ * Forward a queued, unmatched message to the candidate, once (the same claim,
+ * lease and outcome rules as an order's inbox message). The newest order of
+ * the candidate gives the address and the language.
+ */
+export async function forwardUnmatchedInbound({ db, bucket, messageId, runKey, sendCascade, nowMs = Date.now() }) {
+  const result = await forwardQueuedMessage({ db, bucket, messageId, runKey, sendCascade, nowMs });
+  // Once the message is assigned, the order's inbox shows how the forward went (sent, failed, outcome unknown).
+  await mirrorQueueForward({ db, messageId }).catch(() => false);
+  return result;
+}
+
+async function forwardQueuedMessage({ db, bucket, messageId, runKey, sendCascade, nowMs }) {
+  const ref = db.collection(UNMATCHED_COLLECTION).doc(String(messageId));
+  const claim = await claimInboundForward({ db, ref, nowMs });
+  if (!claim) return { skipped: true, forwarded: (await ref.get()).data()?.forwarded?.status || null };
+  try {
+    const queued = (await ref.get()).data() || {};
+    const order = (await db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(String(queued.hostOrderId || '-')).get()).data() || {};
+    const to = customerEmailFor(order);
+    // Assigning the message to an order does not stop its forward: the candidate has not got it until it is sent.
+    if (!['pending', 'assigned'].includes(queued.status) || !to) {
+      const status = !['pending', 'assigned'].includes(queued.status) ? 'skipped' : 'failed';
+      await updateInboundForward({ db, ref, claimId: claim.claimId, nowMs, status, error: status === 'failed' ? 'candidate_email_missing' : '' });
+      return { forwarded: status };
+    }
+    const [file] = await bucket.file(queued.rawKey).download();
+    const { raw } = decryptJson(JSON.parse(Buffer.from(file).toString('utf8')), runKeyFrom(runKey));
+    const message = parseMimeMessage(Buffer.from(raw, 'base64'));
+    const { attachments, omittedAttachments } = forwardableAttachments(message.attachments);
+    const sender = String(queued.from || addressOf(message.from) || message.from || '');
+    const forward = buildUnmatchedForward({ order, address: queued.address, message, sender, omittedAttachments });
+    const sourceFrom = singleMailboxAddress(message.from);
+    const authenticated = Boolean(sourceFrom) && senderAuthenticated(message.headers, sourceFrom);
+    const sourceReplyTo = authenticated ? singleMailboxAddress(message.replyTo) : '';
+    const replyTo = [sourceReplyTo, sourceFrom].find((address) => address
+      && address !== OWNER_MAILBOX
+      && !address.endsWith('@candidature.frontaliereticino.ch'));
+    const item = {
+      payload: {
+        from: `"Frontaliere Ticino" <${OWNER_MAILBOX}>`,
+        to: [to],
+        subject: forward.subject,
+        html: forward.html,
+        text: forward.text,
+        ...(replyTo ? { replyTo } : {}),
+        ...(attachments.length ? { attachments } : {}),
+        ...assistedEmailTracking(String(queued.hostOrderId), 'employer_message_forward', { clicks: false }),
+      },
+      recipient: { email: to },
+      meta: { orderId: String(queued.hostOrderId), messageId, key: 'employer_message_forward' },
+    };
+    return await deliverInboundForward({ db, ref, claim, item, sendCascade, nowMs });
+  } catch {
+    return await settleInboundForwardError({ db, ref, claim, nowMs });
+  }
+}
+
 function secretsMatch(expected, provided) {
   const left = Buffer.from(String(expected || ''));
   const right = Buffer.from(String(provided || ''));
@@ -1112,7 +1224,15 @@ async function orderForOwnerMailboxReply(raw, { db, readOutbound }) {
     if (uniqueHeader(originalHeaders, 'message-id') !== id || !alias || !recipient
       || (originalFrom !== OWNER_MAILBOX && originalFrom !== alias)
       || sender.split('@')[1] !== recipient.split('@')[1]) return null;
-    return orderIdForAlias(db, alias);
+    const target = await aliasTarget(db, alias);
+    if (target?.kind === 'order') return target.orderId;
+    if (target?.kind !== 'candidate') return null;
+    // The candidate's own address: the cited original ties the reply to the order it was sent for.
+    const orders = await candidateOrderFacts({ db, userId: target.userId, address: alias });
+    return resolveInboundOrder({
+      message: { inReplyTo: id, citedOutbound: [{ to: recipient, subject: uniqueHeader(originalHeaders, 'subject') }] },
+      orders: orders.length > 1 ? orders : [],
+    }).orderId;
   }));
   const orders = [...new Set(matches.filter(Boolean))];
   return orders.length === 1 ? orders[0] : null;
@@ -1128,6 +1248,60 @@ export async function readMailerooOutboundMessage(id, apiKey) {
   if (!response.ok) throw new Error(`maileroo_outbound_lookup_${response.status}`);
   const raw = (await response.json()).data?.raw_email;
   return typeof raw === 'string' ? Buffer.from(raw) : null;
+}
+
+/**
+ * A message on a candidate's own address: the order it belongs to, or, when two
+ * or more orders could own it, the queue «da abbinare» (stored, forwarded to
+ * the candidate by the trigger on the queue, nothing else changes).
+ * @returns {Promise<{orderId:string|null, via:string|null, queued:string|null}>}
+ */
+async function routeCandidateMessage(raw, { target, address, deps, nowMs }) {
+  const orders = await candidateOrderFacts({ db: deps.db, userId: target.userId, address });
+  if (!orders.length) return { orderId: null, via: null, queued: null };
+  const message = parseMimeMessage(raw);
+  const headers = transportHeaders(raw);
+  const rules = readByRules(message);
+  const facts = {
+    from: addressOf(message.from) || String(message.from || ''),
+    subject: message.subject,
+    text: message.text,
+    inReplyTo: uniqueHeader(headers, 'in-reply-to'),
+    references: uniqueHeader(headers, 'references'),
+    operation: Boolean(rules.verificationAsked || rules.linkAsked || rules.asksPasswordReset),
+  };
+  let result = resolveInboundOrder({ message: facts, orders });
+  const cited = citedMessageIds(facts).slice(0, 3);
+  if (!result.orderId && cited.length && deps.readOutbound) {
+    // The provider replaced our Message-ID: its log still names the recipient and the subject of what we sent.
+    const citedOutbound = [];
+    for (const id of cited) {
+      try {
+        const original = await deps.readOutbound(id.slice(1, -1));
+        if (!original) continue;
+        const originalHeaders = transportHeaders(original);
+        citedOutbound.push({ to: singleMailboxAddress(uniqueHeader(originalHeaders, 'to')), subject: uniqueHeader(originalHeaders, 'subject') });
+      } catch { /* the lookup is a help, never a condition */ }
+    }
+    if (citedOutbound.length) result = resolveInboundOrder({ message: { ...facts, citedOutbound }, orders });
+  }
+  if (result.orderId) return { orderId: result.orderId, via: result.via, queued: null };
+
+  const identity = inboundMessageIdentity(raw);
+  const rawKey = unmatchedRawKey(identity.messageId);
+  // The same message again (the Worker retries): already queued, already stored.
+  if ((await deps.db.collection(UNMATCHED_COLLECTION).doc(identity.messageId).get()).exists) return { orderId: null, via: null, queued: identity.messageId };
+  await deps.bucket.file(rawKey).save(JSON.stringify(encryptJson({ raw: raw.toString('base64') }, runKeyFrom(deps.runKey))), {
+    contentType: 'application/octet-stream',
+    resumable: false,
+  });
+  await queueUnmatchedMessage({
+    db: deps.db, userId: target.userId, address, identity, from: facts.from, subject: message.subject, receivedAt: nowMs,
+    rawKey, hostOrderId: orders[0].id,
+    suggestedOrderIds: result.candidates.length && result.candidates.length < orders.length ? result.candidates : [],
+    reason: 'ambiguous', nowMs,
+  });
+  return { orderId: null, via: null, queued: identity.messageId };
 }
 
 /**
@@ -1148,15 +1322,28 @@ export async function handleAssistedApplicationInbound(req, deps) {
   if (!raw.length || raw.length > MAX_RAW_BYTES) return { status: 413, body: { ok: false, error: 'size' } };
 
   const envelopeTo = String(req.get?.('x-envelope-to') || '');
-  const orderId = envelopeTo === OWNER_MAILBOX
-    ? await orderForOwnerMailboxReply(raw, deps)
-    : await orderIdForAlias(deps.db, envelopeTo);
+  const nowMs = deps.nowMs || Date.now();
+  let orderId = null;
+  let matchedBy = null;
+  if (envelopeTo === OWNER_MAILBOX) {
+    orderId = await orderForOwnerMailboxReply(raw, deps);
+  } else {
+    const target = await aliasTarget(deps.db, envelopeTo);
+    if (target?.kind === 'order') {
+      orderId = target.orderId;
+    } else if (target?.kind === 'candidate') {
+      // The candidate's own address: which of their orders is it for?
+      const routed = await routeCandidateMessage(raw, { target, address: envelopeTo, deps, nowMs });
+      if (routed.queued) return { status: 200, body: { ok: true, matched: true, accepted: routed.queued, unmatched: true } };
+      orderId = routed.orderId;
+      matchedBy = routed.via;
+    }
+  }
   if (!orderId) return envelopeTo === OWNER_MAILBOX
     ? { status: 200, body: { ok: true, matched: false, reason: 'unmatched_owner_reply' } }
     : { status: 422, body: { ok: false, matched: false, reason: 'unknown_alias' } };
   const orderRef = deps.db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
 
-  const nowMs = deps.nowMs || Date.now();
   const identity = inboundMessageIdentity(raw);
   const { messageId } = identity;
   const inboxRef = orderRef.collection('inbox').doc(messageId);
@@ -1166,7 +1353,7 @@ export async function handleAssistedApplicationInbound(req, deps) {
     contentType: 'application/octet-stream',
     resumable: false,
   });
-  await inboxRef.set({ receivedAt: nowMs, status: 'received', rawKey, ...identity });
+  await inboxRef.set({ receivedAt: nowMs, status: 'received', rawKey, ...identity, ...(matchedBy ? { matchedBy } : {}) });
   return { status: 200, body: { ok: true, matched: true, accepted: messageId } };
 }
 
@@ -1449,13 +1636,88 @@ function retryTimeFor(attempts, nowMs) {
   return nowMs + delay;
 }
 
+async function deliverInboundForward({ db, ref, claim, item, sendCascade, nowMs }) {
+  let outcome = 'retry_scheduled';
+  const deliveryOptions = {
+    delayMs: 0,
+    forceProvider: ASSISTED_EMAIL_PROVIDERS,
+    beforeProviderAttempt: async (_email, provider) => {
+      let maySend = false;
+      await db.runTransaction(async (transaction) => {
+        const snapshot = await transaction.get(ref);
+        const current = snapshot.data();
+        const delivery = current?.forwardDelivery || {};
+        if (delivery.claimId !== claim.claimId || delivery.status !== 'sending') return;
+        transaction.set(ref, {
+          forwardDelivery: { ...delivery, providerAttemptStartedAt: Date.now(), attemptedProvider: String(provider || '') },
+        }, { merge: true });
+        maySend = true;
+      });
+      return maySend;
+    },
+    onSent: async (_email, result) => {
+      await updateInboundForward({ db, ref, claimId: claim.claimId, nowMs: Date.now(), status: 'sent', provider: result?.provider || null });
+    },
+    onAmbiguous: async () => {
+      await updateInboundForward({ db, ref, claimId: claim.claimId, nowMs: Date.now(), status: 'ambiguous', error: 'provider_outcome_unknown' });
+    },
+  };
+
+  const result = await sendCascade([item], deliveryOptions);
+  if (result?.ambiguous?.length || result?.failed?.some((entry) => entry.ambiguousDelivery)) {
+    outcome = 'ambiguous';
+    await updateInboundForward({ db, ref, claimId: claim.claimId, nowMs, status: 'ambiguous', error: 'provider_outcome_unknown' });
+  } else if (result?.accepted?.length || (result?.sent?.length && !result?.failed?.length)) {
+    outcome = 'sent';
+    await updateInboundForward({ db, ref, claimId: claim.claimId, nowMs, status: 'sent', provider: result.sent?.[0]?.provider || result.accepted?.[0]?.provider || null });
+  } else if (result?.failed?.length) {
+    const error = 'provider_rejected';
+    outcome = claim.attempts >= INBOUND_FORWARD_MAX_ATTEMPTS ? 'failed' : 'retry_scheduled';
+    await updateInboundForward({
+      db, ref, claimId: claim.claimId, nowMs, status: outcome, error,
+      retryAt: outcome === 'retry_scheduled' ? retryTimeFor(claim.attempts, nowMs) : null,
+    });
+  } else {
+    const current = (await ref.get()).data()?.forwardDelivery || {};
+    if (current.status === 'sent' || current.status === 'ambiguous') outcome = current.status;
+    else if (Number(current.providerAttemptStartedAt || 0) > 0) {
+      outcome = 'ambiguous';
+      await updateInboundForward({ db, ref, claimId: claim.claimId, nowMs, status: 'ambiguous', error: 'provider_outcome_unknown' });
+    } else {
+      outcome = claim.attempts >= INBOUND_FORWARD_MAX_ATTEMPTS ? 'failed' : 'retry_scheduled';
+      await updateInboundForward({
+        db, ref, claimId: claim.claimId, nowMs, status: outcome, error: 'provider_returned_no_delivery_result',
+        retryAt: outcome === 'retry_scheduled' ? retryTimeFor(claim.attempts, nowMs) : null,
+      });
+    }
+  }
+  return { forwarded: outcome };
+}
+
+async function settleInboundForwardError({ db, ref, claim, nowMs }) {
+  let outcome = 'retry_scheduled';
+  const current = (await ref.get()).data()?.forwardDelivery || {};
+  if (current.status === 'sent' || current.status === 'ambiguous' || current.status === 'failed') return { forwarded: current.status };
+  const errorCode = 'forward_preparation_or_provider_error';
+  if (Number(current.providerAttemptStartedAt || 0) > 0) {
+    outcome = 'ambiguous';
+    await updateInboundForward({ db, ref, claimId: claim.claimId, nowMs, status: 'ambiguous', error: errorCode });
+  } else {
+    outcome = claim.attempts >= INBOUND_FORWARD_MAX_ATTEMPTS ? 'failed' : 'retry_scheduled';
+    await updateInboundForward({
+      db, ref, claimId: claim.claimId, nowMs, status: outcome, error: errorCode,
+      retryAt: outcome === 'retry_scheduled' ? retryTimeFor(claim.attempts, nowMs) : null,
+    });
+  }
+  return { forwarded: outcome };
+}
+
 async function attemptAssistedApplicationInboundForward({ db, bucket, orderId, messageId, runKey, sendCascade, nowMs = Date.now() }) {
   const orderRef = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
   const ref = orderRef.collection('inbox').doc(messageId);
   const claim = await claimInboundForward({ db, ref, nowMs });
   if (!claim) return { skipped: true, forwarded: (await ref.get()).data()?.forwarded?.status || null };
 
-  let outcome = 'retry_scheduled';
   try {
     const [orderSnapshot, inboxSnapshot] = await Promise.all([orderRef.get(), ref.get()]);
     const order = orderSnapshot.data() || {};
@@ -1501,75 +1763,9 @@ async function attemptAssistedApplicationInboundForward({ db, bucket, orderId, m
       meta: { orderId, messageId, key: 'employer_message_forward' },
     };
 
-    const deliveryOptions = {
-      delayMs: 0,
-      forceProvider: ASSISTED_EMAIL_PROVIDERS,
-      beforeProviderAttempt: async (_email, provider) => {
-        let maySend = false;
-        await db.runTransaction(async (transaction) => {
-          const snapshot = await transaction.get(ref);
-          const current = snapshot.data();
-          const delivery = current?.forwardDelivery || {};
-          if (delivery.claimId !== claim.claimId || delivery.status !== 'sending') return;
-          transaction.set(ref, {
-            forwardDelivery: { ...delivery, providerAttemptStartedAt: Date.now(), attemptedProvider: String(provider || '') },
-          }, { merge: true });
-          maySend = true;
-        });
-        return maySend;
-      },
-      onSent: async (_email, result) => {
-        await updateInboundForward({ db, ref, claimId: claim.claimId, nowMs: Date.now(), status: 'sent', provider: result?.provider || null });
-      },
-      onAmbiguous: async () => {
-        await updateInboundForward({ db, ref, claimId: claim.claimId, nowMs: Date.now(), status: 'ambiguous', error: 'provider_outcome_unknown' });
-      },
-    };
-
-    const result = await sendCascade([item], deliveryOptions);
-    if (result?.ambiguous?.length || result?.failed?.some((entry) => entry.ambiguousDelivery)) {
-      outcome = 'ambiguous';
-      await updateInboundForward({ db, ref, claimId: claim.claimId, nowMs, status: 'ambiguous', error: 'provider_outcome_unknown' });
-    } else if (result?.accepted?.length || (result?.sent?.length && !result?.failed?.length)) {
-      outcome = 'sent';
-      await updateInboundForward({ db, ref, claimId: claim.claimId, nowMs, status: 'sent', provider: result.sent?.[0]?.provider || result.accepted?.[0]?.provider || null });
-    } else if (result?.failed?.length) {
-      const error = 'provider_rejected';
-      outcome = claim.attempts >= INBOUND_FORWARD_MAX_ATTEMPTS ? 'failed' : 'retry_scheduled';
-      await updateInboundForward({
-        db, ref, claimId: claim.claimId, nowMs, status: outcome, error,
-        retryAt: outcome === 'retry_scheduled' ? retryTimeFor(claim.attempts, nowMs) : null,
-      });
-    } else {
-      const current = (await ref.get()).data()?.forwardDelivery || {};
-      if (current.status === 'sent' || current.status === 'ambiguous') outcome = current.status;
-      else if (Number(current.providerAttemptStartedAt || 0) > 0) {
-        outcome = 'ambiguous';
-        await updateInboundForward({ db, ref, claimId: claim.claimId, nowMs, status: 'ambiguous', error: 'provider_outcome_unknown' });
-      } else {
-        outcome = claim.attempts >= INBOUND_FORWARD_MAX_ATTEMPTS ? 'failed' : 'retry_scheduled';
-        await updateInboundForward({
-          db, ref, claimId: claim.claimId, nowMs, status: outcome, error: 'provider_returned_no_delivery_result',
-          retryAt: outcome === 'retry_scheduled' ? retryTimeFor(claim.attempts, nowMs) : null,
-        });
-      }
-    }
-    return { forwarded: outcome };
+    return await deliverInboundForward({ db, ref, claim, item, sendCascade, nowMs });
   } catch {
-    const current = (await ref.get()).data()?.forwardDelivery || {};
-    if (current.status === 'sent' || current.status === 'ambiguous' || current.status === 'failed') return { forwarded: current.status };
-    const errorCode = 'forward_preparation_or_provider_error';
-    if (Number(current.providerAttemptStartedAt || 0) > 0) {
-      outcome = 'ambiguous';
-      await updateInboundForward({ db, ref, claimId: claim.claimId, nowMs, status: 'ambiguous', error: errorCode });
-    } else {
-      outcome = claim.attempts >= INBOUND_FORWARD_MAX_ATTEMPTS ? 'failed' : 'retry_scheduled';
-      await updateInboundForward({
-        db, ref, claimId: claim.claimId, nowMs, status: outcome, error: errorCode,
-        retryAt: outcome === 'retry_scheduled' ? retryTimeFor(claim.attempts, nowMs) : null,
-      });
-    }
-    return { forwarded: outcome };
+    return await settleInboundForwardError({ db, ref, claim, nowMs });
   }
 }
 
@@ -1584,7 +1780,20 @@ export async function runAssistedApplicationInboundForwardSweep({ db, bucket, ru
   ]);
   const snapshots = new Map();
   for (const snapshot of [...dueRetries.docs, ...staleSends.docs]) snapshots.set(snapshot.ref.path, snapshot);
+  // The queue «da abbinare» has its own forward, with the same retries.
+  const [queuedRetries, queuedSending] = await Promise.all([
+    db.collection(UNMATCHED_COLLECTION).where('forwardDelivery.retryAt', '<=', nowMs).limit(limit).get(),
+    db.collection(UNMATCHED_COLLECTION).where('forwardDelivery.status', '==', 'sending').limit(limit).get(),
+  ]);
+  const queueEntries = new Map();
+  for (const snapshot of [...queuedRetries.docs, ...queuedSending.docs]) queueEntries.set(snapshot.id, snapshot);
   const results = [];
+  for (const snapshot of queueEntries.values()) {
+    const delivery = snapshot.data()?.forwardDelivery || {};
+    if (!['queued', 'retry_scheduled', 'sending'].includes(delivery.status)) continue;
+    if (delivery.status === 'sending' ? Number(delivery.leaseUntil || 0) > nowMs : Number(delivery.retryAt || 0) > nowMs) continue;
+    results.push(await forwardUnmatchedInbound({ db, bucket, messageId: snapshot.id, runKey, sendCascade, nowMs }));
+  }
   for (const snapshot of snapshots.values()) {
     const segments = snapshot.ref.path.split('/');
     if (segments.length !== 4 || segments[0] !== ASSISTED_APPLICATIONS_COLLECTION || segments[2] !== 'inbox') continue;
@@ -1596,7 +1805,7 @@ export async function runAssistedApplicationInboundForwardSweep({ db, bucket, ru
       db, bucket, orderId: segments[1], messageId: segments[3], runKey, sendCascade, nowMs,
     }));
   }
-  return { scanned: snapshots.size, attempted: results.filter((result) => !result.skipped).length, results };
+  return { scanned: snapshots.size + queueEntries.size, attempted: results.filter((result) => !result.skipped).length, results };
 }
 
 /** Explicit owner decision for an automated message the classifier could not resolve. */
@@ -1842,11 +2051,16 @@ export async function processAssistedApplicationInbound({ db, bucket, orderId, m
         order: liveOrder, flow: liveFlow, draft: liveDraft, submission: liveSubmission,
       });
       mayForwardToCandidate = preSubmissionHold ? false : baseCandidateForwardAllowed;
-      const ownerReviewRequired = preSubmissionHold
+      // Assigned from the queue «da abbinare»: the queue owns the forward to the candidate until it is settled.
+      const queueDelivery = claimed.assignedFromQueue
+        ? deliveryFromQueue((await transaction.get(db.collection(UNMATCHED_COLLECTION).doc(String(messageId)))).data())
+        : null;
+      const ownerReviewRequired = queueDelivery ? false : preSubmissionHold
         ? recorded.category !== 'verification'
         : (!knownSystemHold && recorded.category === 'other'
           && correlationStatus === 'unknown' && (automatedSender || authenticated) && !mayForwardToCandidate);
-      const initialDelivery = buildInitialDelivery({ mayForwardToCandidate, ownerReviewRequired });
+      if (queueDelivery) mayForwardToCandidate = false;
+      const initialDelivery = queueDelivery || buildInitialDelivery({ mayForwardToCandidate, ownerReviewRequired });
       const employerResponseEvent = {
         ...recorded, receivedAt: claimed.receivedAt, messageId,
       };

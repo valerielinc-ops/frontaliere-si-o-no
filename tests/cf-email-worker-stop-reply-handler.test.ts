@@ -458,7 +458,12 @@ describe('isAssistedAlias (mirror of functions/src/assistedApplicationAlias.js)'
     expect(isAssistedAlias('luigi.prova.k7m2@candidature.frontaliereticino.ch')).toBe(true);
     expect(isAssistedAlias('Maria.De.Luca.x9ab@Candidature.Frontaliereticino.ch')).toBe(true);
     expect(isAssistedAlias('luigi.dangelo-mueller.k7m2@candidature.frontaliereticino.ch')).toBe(true);
-    expect(isAssistedAlias('luigi.prova@candidature.frontaliereticino.ch')).toBe(false);
+    // the candidate's own address (functions/src/lib/candidateAddress.js): nome.cognome, a homonym number, at most 17 characters
+    expect(isAssistedAlias('luigi.prova@candidature.frontaliereticino.ch')).toBe(true);
+    expect(isAssistedAlias('Luigi.Prova2@candidature.frontaliereticino.ch')).toBe(true);
+    expect(isAssistedAlias('luigi.prova1@candidature.frontaliereticino.ch')).toBe(false);
+    expect(isAssistedAlias('luigi@candidature.frontaliereticino.ch')).toBe(false);
+    expect(isAssistedAlias('luigi.provaprovaprovaprova@candidature.frontaliereticino.ch')).toBe(false);
     expect(isAssistedAlias('luigi.prova.k7m2@frontaliereticino.ch')).toBe(false);
     expect(isAssistedAlias('luigi.prova.k7m1@candidature.frontaliereticino.ch')).toBe(false);
     expect(isAssistedAlias(`${'a'.repeat(40)}.k7m2@candidature.frontaliereticino.ch`)).toBe(false);
