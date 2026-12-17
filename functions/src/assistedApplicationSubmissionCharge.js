@@ -144,7 +144,9 @@ export function decideSubmissionCharge({ order, flow = null, submission = null, 
   if (order.submissionStatus !== 'submitted') return { action: 'skip', reason: 'not_submitted' };
   // Sent and closed at once is a contradiction: the owner looks at it, nothing is charged.
   if (closure) return { action: 'hold', reason: `closed_${closure}` };
-  const hold = chargeHoldReason(order, flow, submission);
+  // The owner's «Addebita» (releaseHeldCharge) answers exactly the holds about the PROOF of the sending: those she
+  // read herself. The amount, the card, the checkout and the attempt count are checked below all the same.
+  const hold = order.submissionCharge?.ownerApproved === true ? '' : chargeHoldReason(order, flow, submission);
   if (hold === 'flow_not_submitted') {
     // The order is marked sent first and its flow a moment later (owner marks it from the queue). The wait is
     // timed from the first cycle that saw it, never from `submittedAt`: that field is also written when the
@@ -313,6 +315,89 @@ export async function flagDuplicatePayment({ db, orderId, source, checkoutId = '
     });
     return true;
   });
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// The owner's two decisions on a held charge (the panel: «Addebita» / «Non addebitare»)
+// ---------------------------------------------------------------------------------------------------------
+
+/**
+ * Held for want of PROOF of the sending: the owner reads the evidence and may release the charge. Never a hold
+ * about the amount, the card, the checkout or an outcome that may already have moved money: those are looked at on
+ * the provider, not answered with a button.
+ */
+const OWNER_RELEASABLE_HOLD_REASONS = new Set([
+  'submitted_via_whatsapp', 'submitted_via_postal', 'ambiguous_submit', 'receipt_needs_review',
+  'flow_not_submitted', 'submission_unconfirmed', 'provider_unavailable',
+]);
+
+/** Whether the panel may offer «Addebita» (and the server accept it): sent, card registered, held for proof only. */
+export function chargeReleasable(order) {
+  return order?.paymentOption === ON_SUBMISSION && order.paymentStatus === 'authorized'
+    && order.submissionStatus === 'submitted' && order.submissionCharge?.status === 'held'
+    && OWNER_RELEASABLE_HOLD_REASONS.has(String(order.submissionCharge.reason || ''));
+}
+
+/**
+ * «Addebita»: the owner releases a held charge of an application that went out. The order goes back to the charge
+ * cycle (never charged here): same attempts, same lease, same checks, only the proof-of-sending holds are waived.
+ * Idempotent: a charge that is no longer held is reported, not repeated. Never for an order that was not sent.
+ */
+export async function releaseHeldCharge({ db, orderId, actorEmail, nowMs = Date.now() }) {
+  const orderRef = orderRefFor(db, orderId);
+  return db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(orderRef);
+    const order = snapshot.exists ? snapshot.data() || {} : null;
+    if (!order) return { ok: false, error: 'order_not_found' };
+    if (order.paymentOption !== ON_SUBMISSION) return { ok: false, error: 'not_pay_later' };
+    if (order.submissionStatus !== 'submitted') return { ok: false, error: 'not_submitted' };
+    if (order.submissionCharge?.status !== 'held') {
+      return ['scheduled', 'charging', 'retry_wait', 'unknown', 'succeeded'].includes(order.submissionCharge?.status)
+        ? { ok: true, already: true, status: order.submissionCharge.status }
+        : { ok: false, error: 'charge_not_held' };
+    }
+    if (!chargeReleasable(order)) return { ok: false, error: 'charge_not_releasable' };
+    transaction.set(orderRef, {
+      chargePending: true,
+      submissionCharge: {
+        status: 'scheduled', reason: null, heldAt: null, dueAt: null, ownerApproved: true, ownerApprovedAt: nowMs,
+        transientFailures: 0,
+      },
+      updatedAt: FieldValue.serverTimestamp(),
+    }, { merge: true });
+    eventWrite(transaction, orderRef, `charge-released-${Number(order.submissionCharge.heldAt) || nowMs}`, 'charge_released', {
+      actorEmail, reason: boundedCode(order.submissionCharge.reason),
+    });
+    return { ok: true, released: true };
+  });
+}
+
+/**
+ * «Non addebitare»: the owner closes a held charge for good. The order stays `authorized` with the charge `not_due`
+ * (nothing will be taken, `canStartAssistedApplicationWork` refuses it) and the saved card is switched off.
+ * Idempotent. Only a HELD charge: one that is running, waiting for a retry or of unknown outcome is not hers to close.
+ */
+export async function declineHeldCharge({ db, orderId, actorEmail, nowMs = Date.now(), sumup = defaultSumUpClient }) {
+  const orderRef = orderRefFor(db, orderId);
+  const result = await db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(orderRef);
+    const order = snapshot.exists ? snapshot.data() || {} : null;
+    if (!order) return { ok: false, error: 'order_not_found' };
+    if (order.paymentOption !== ON_SUBMISSION) return { ok: false, error: 'not_pay_later' };
+    if (order.paymentStatus !== 'authorized') return { ok: false, error: 'charge_not_held' };
+    if (order.submissionCharge?.status === 'not_due') return { ok: true, already: true };
+    if (order.submissionCharge?.status !== 'held') return { ok: false, error: 'charge_not_held' };
+    transaction.set(orderRef, {
+      chargePending: false,
+      cardToDeactivate: true,
+      submissionCharge: { status: 'not_due', reason: 'owner_declined', closedAt: nowMs, dueAt: null },
+      updatedAt: FieldValue.serverTimestamp(),
+    }, { merge: true });
+    eventWrite(transaction, orderRef, 'charge-not-due-owner_declined', 'charge_not_due', { actorEmail, reason: 'owner_declined' });
+    return { ok: true, declined: true };
+  });
+  if (result.declined) await deactivateSavedCard({ db, orderId, sumup, nowMs });
+  return result;
 }
 
 // ---------------------------------------------------------------------------------------------------------

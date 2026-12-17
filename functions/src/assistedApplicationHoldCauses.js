@@ -59,7 +59,7 @@ const CAUSES = Object.freeze({
   candidate_withdrawn: ['Candidato ritirato', 'Controlla l’ordine: l’invio non parte'],
   cv_unavailable: ['CV non leggibile', 'Chiedi al candidato un nuovo CV, poi «Riprendi automazione»'],
   requirement_context_changed: ['Requisiti dell’annuncio cambiati', '«Rigenera»'],
-  charge_failed: ['Addebito rifiutato', 'Scrivi al candidato per un altro metodo di pagamento, poi «Riprendi automazione»'],
+  charge_failed: ['Addebito rifiutato', 'Il candidato ha già ricevuto una e-mail con il link per pagare dalla pagina dell’ordine (una sola, nessun sollecito): se non paga, scrivigli tu'],
   charge_held: ['Addebito da decidere', 'Apri l’ordine e decidi tu come chiudere l’addebito: l’invio è già partito'],
   charge_unknown: ['Esito dell’addebito incerto', 'Controlla sul provider di pagamento se l’addebito è andato a buon fine prima di fare altro'],
   // Sends of unknown outcome: checked before anything is sent again.

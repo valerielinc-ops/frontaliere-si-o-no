@@ -27,6 +27,7 @@ import {
 } from './assistedApplicationEmailLayout.js';
 import { isTransientRunError } from './assistedApplicationFlow.js';
 import { ADMIN_QUEUE_URL } from './assistedApplicationNotifications.js';
+import { PAY_LATER_COPY } from './assistedApplicationPaymentCopy.js';
 
 
 const INTL = { it: 'it-CH', de: 'de-CH', fr: 'fr-CH', en: 'en-GB' };
@@ -753,9 +754,11 @@ export function describeTakeover({ reason, stage, attempts, portalAutoRetryAt })
  * @param {{locale:string, name:string, job:string, company:string, jobUrl:string, reviewUrl:string,
  *   deadlineAt?:number, held?:boolean, fit?:'low'|'partial'|'far'|null, fitVia?:'answers'|'edit'|null,
  *   openQuestions?:number, reason?:string, price?:string, orderId:string, postalSubmission?:boolean,
- *   noRefundAfterStartConsent?:boolean, refundEndsAtStart?:boolean}} vars `fit` and `fitVia` as fitNoticeWording
+ *   noRefundAfterStartConsent?:boolean, refundEndsAtStart?:boolean, payLater?:boolean}} vars `fit` and `fitVia` as fitNoticeWording
  *   (assistedApplicationFitNotice.js) gives them; production uses `noRefundAfterStartConsent` for accepted terms.
- *   `refundEndsAtStart` remains as a backwards-compatible alias for direct builder callers.
+ *   `refundEndsAtStart` remains as a backwards-compatible alias for direct builder callers. `payLater`: the card is
+ *   registered and nothing was charged («paga dopo»): every sentence about a refund becomes «non ti addebitiamo / non ti
+ *   è stato addebitato nulla» (assistedApplicationPaymentCopy.js).
  */
 export function buildCandidateAutomationEmail(kind, vars) {
   if (kind === 'candidate_handoff' && isCaptchaHandoffReason(vars.reason)) {
@@ -776,9 +779,15 @@ export function buildCandidateAutomationEmail(kind, vars) {
     candidate_requirements_expired_refunded: copy.expiredRefunded,
     candidate_followup_review: copy.followup,
   }[kind];
-  const section = sectionBase && vars.postalSubmission === true && POSTAL_COPY[locale]?.[kind]
+  const payLaterCopy = vars.payLater === true ? PAY_LATER_COPY[locale] || PAY_LATER_COPY.it : null;
+  const postalSection = sectionBase && vars.postalSubmission === true && POSTAL_COPY[locale]?.[kind]
     ? { ...sectionBase, ...POSTAL_COPY[locale][kind] }
     : sectionBase;
+  // A closed ad or a 30-day wait never «refunds» a card that was not charged (the refund effect does not send these
+  // for such an order): should one reach here, it says «nessun addebito».
+  const section = payLaterCopy && kind === 'candidate_posting_closed' ? payLaterCopy.notCharged.postingClosed
+    : payLaterCopy && kind === 'candidate_requirements_expired_refunded' ? payLaterCopy.notCharged.expired
+      : postalSection;
   if (!section) throw new Error(`unknown_automation_email:${kind}`);
   const values = {
     job: clean(vars.job, 200) || '—',
@@ -786,7 +795,8 @@ export function buildCandidateAutomationEmail(kind, vars) {
     deadline: formatDeadline(vars.deadlineAt, locale),
     count: String(vars.openQuestions || 0),
     reason: copy.reasons[vars.reason] || copy.reasons.portal_needs_candidate,
-    price: vars.price || '2,99 €',
+    // `price` is the order's own (the effect passes it); the old default is the one-off price of a payment at checkout.
+    price: vars.price || (payLaterCopy ? payLaterCopy.amountFallback : '2,99 €'),
     days: String(vars.days || 7),
   };
   const greeting = copy.greeting(clean(vars.name, 80).split(' ')[0] || '');
@@ -819,13 +829,15 @@ export function buildCandidateAutomationEmail(kind, vars) {
   } else if (kind === 'candidate_posting_withdrawn') {
     // The clause the candidate accepted: no refund once started under assisted or concierge v3, or the older
     // exception of a round that waited for them.
-    const terms = (vars.noRefundAfterStartConsent ?? vars.refundEndsAtStart) ? section.termsAfterStart : section.terms;
+    const terms = payLaterCopy ? payLaterCopy.automation.withdrawnTerms
+      : (vars.noRefundAfterStartConsent ?? vars.refundEndsAtStart) ? section.termsAfterStart : section.terms;
     html.push(brandFinePrint(esc(terms)));
     text.push(terms);
   } else if (kind === 'candidate_requirements_expired') {
     // Refunded only where the accepted Terms promise it: this one is the e-mail of an order that is not.
-    html.push(brandFinePrint(esc(section.terms)));
-    text.push(section.terms);
+    const terms = payLaterCopy ? payLaterCopy.automation.expiredTerms : section.terms;
+    html.push(brandFinePrint(esc(terms)));
+    text.push(terms);
   } else if (!postingGone) {
     html.push(brandButton(vars.reviewUrl, kind === 'candidate_reminder' ? copy.reviewCta : copy.openCta));
     text.push(`${kind === 'candidate_reminder' ? copy.reviewCta : copy.openCta}: ${vars.reviewUrl}`);
@@ -834,8 +846,9 @@ export function buildCandidateAutomationEmail(kind, vars) {
   // documents, its reminders, and the portal waiting for an answer.
   const awaited = (kind === 'candidate_review' && vars.held) || kind === 'candidate_questions_reminder' || kind === 'candidate_action_needed';
   if (awaited) {
-    html.push(brandFinePrint(esc(copy.waitTerms)));
-    text.push(copy.waitTerms);
+    const waitTerms = payLaterCopy ? payLaterCopy.automation.waitTerms : copy.waitTerms;
+    html.push(brandFinePrint(esc(waitTerms)));
+    text.push(waitTerms);
   }
   html.push(brandSignature(copy.signature, copy.signatureRole));
   text.push(copy.signature);
