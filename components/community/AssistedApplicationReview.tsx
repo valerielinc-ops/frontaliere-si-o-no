@@ -9,6 +9,7 @@ import { AssistedApplicationDocuments } from '@/components/community/AssistedApp
 import { AssistedApplicationFitNotice } from '@/components/community/AssistedApplicationFitNotice';
 import { AssistedApplicationCvChanges } from '@/components/community/AssistedApplicationCvChanges';
 import { AssistedApplicationKeptDocuments, WordCopyLink } from '@/components/community/AssistedApplicationKeptDocuments';
+import { AssistedApplicationCompanyContacts } from '@/components/community/AssistedApplicationCompanyContacts';
 import type { DocumentCheck } from '@/services/assistedApplicationDocumentCheck';
 import { localizedQuestionWarning } from '@/services/assistedApplicationQuestionLocalization';
 import { useAssistedApplicationDocumentRechecks } from '@/services/useAssistedApplicationDocumentRechecks';
@@ -666,6 +667,9 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
         {data && data.state === 'submitted' && data.keptDocuments && (
           <AssistedApplicationKeptDocuments kept={data.keptDocuments} token={token} cvPhotoPrinted={Boolean(data.tailoredCv?.photoPrinted)} />
         )}
+
+        {/* After the sending: people named on public pages of the employer, when the server found any (or none). */}
+        {data && data.state === 'submitted' && <AssistedApplicationCompanyContacts contacts={data.companyContacts} />}
 
         {data && data.state === 'owner_takeover' && (
           <div className="flex items-start gap-3 rounded-xl border border-info-border bg-info-subtle/60 p-4" role="status">

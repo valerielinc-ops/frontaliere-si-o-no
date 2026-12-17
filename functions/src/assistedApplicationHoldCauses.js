@@ -125,6 +125,7 @@ const CAUSES = Object.freeze({
   employer_daily_limit: ['Limite giornaliero del datore', 'Nessuna: l’invio riparte da solo all’ora indicata'],
   portal_pause: ['Pausa fra due invii sullo stesso portale', 'Nessuna: l’invio riparte da solo all’ora indicata'],
   portal_rate_limited: ['Portale in limite di richieste (HTTP 429)', WAIT_AUTO],
+  account_busy: ['Un’altra candidatura dello stesso candidato usa il suo account sul portale', WAIT_AUTO],
   codex_usage_limit: ['Quota AI esaurita', WAIT_AUTO],
   codex_broker_unavailable: ['Servizio AI non raggiungibile', WAIT_AUTO],
   email_provider_unavailable: ['Provider e-mail non disponibile', WAIT_AUTO],

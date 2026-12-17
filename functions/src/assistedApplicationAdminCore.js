@@ -40,6 +40,7 @@ import { chargeReleasable, closeUnsentCharge, declineHeldCharge, releaseHeldChar
 import { readRendererCheck } from './assistedApplicationRendererCheck.js';
 import { handleFieldMemoryView } from './assistedApplicationFieldMemoryView.js';
 import { buildSendStats, SEND_STATS_MAX_AGE_DAYS, SEND_STATS_WINDOWS_DAYS } from './assistedApplicationSendStats.js';
+import { handleDecisionStats } from './assistedApplicationDecisionStats.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
 import { MAX_CV_IMAGE_INPUT_BYTES, normalizeUploadedCvBuffer } from './lib/imageCvToPdf.js';
 import {
@@ -1369,6 +1370,9 @@ export async function handleAssistedApplicationAdmin(req) {
     if (method === 'GET' && boundedString(Array.isArray(req.query?.view) ? req.query.view[0] : req.query?.view, 40) === 'sendStats') {
       const refresh = String(Array.isArray(req.query?.refresh) ? req.query.refresh[0] : req.query?.refresh || '') === '1';
       return await handleSendStats(db, { refresh });
+    }
+    if (method === 'GET' && boundedString(Array.isArray(req.query?.view) ? req.query.view[0] : req.query?.view, 40) === 'decisionStats') {
+      return await handleDecisionStats(db, { readSetting: getRemoteConfigValue });
     }
     if (method === 'GET') return await handleListAssistedApplications(db, requestedStatus(req), requestedBillingMode(req));
     const result = await handleMutate(db, req, auth.email);

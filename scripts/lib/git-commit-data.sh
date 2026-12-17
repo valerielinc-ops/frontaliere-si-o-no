@@ -376,6 +376,12 @@ elif [ "$SLICE_ONLY" = true ]; then
       [ -f "$_expired_shard" ] && STANDARD_FILES+=("$_expired_shard")
     done
     unset _expired_shard
+    # Sidecar of the spontaneous applications this crawler dropped from the
+    # vacancies (scripts/lib/spontaneous-channels.mjs): a separate dataset, only
+    # this crawler's own file, and only when the run wrote it.
+    if [ -f "data/spontaneous-channels/by-crawler/${SLICE_BASENAME}" ]; then
+      STANDARD_FILES+=("data/spontaneous-channels/by-crawler/${SLICE_BASENAME}")
+    fi
     # SLICE_ONLY + JOBS_SLICE_FILE set ⇔ this invocation comes from a grouped
     # crawler-group-*.yml background step sharing ONE checkout with ~25
     # concurrently-running sibling crawlers (the generator exports
@@ -400,6 +406,7 @@ elif [ "$SLICE_ONLY" = true ]; then
       data/jobs/by-crawler/
       data/jobs/expired/by-crawler/
       data/jobs-crawler-summaries/by-crawler/
+      data/spontaneous-channels/by-crawler/
     )
     # Sequential callers (e.g. translate-pending.yml, cleanup-stale-jobs.yml,
     # backfill-expired-from-history.yml) also use the isolated commit path (git

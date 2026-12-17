@@ -75,7 +75,7 @@ function pinnedGet(url, pinned, { requestImpl, signal }) {
  * the name resolves to public.
  */
 export async function readCandidateLinkPage(startUrl, {
-  resolve = lookup, requestImpl = request, signal = AbortSignal.timeout(LINK_PAGE_TIMEOUT_MS),
+  resolve = lookup, requestImpl = request, signal = AbortSignal.timeout(LINK_PAGE_TIMEOUT_MS), maxChars = LINK_PAGE_MAX_CHARS,
 } = {}) {
   try {
     let current = String(startUrl || '');
@@ -91,7 +91,7 @@ export async function readCandidateLinkPage(startUrl, {
         current = new URL(result.headers.location, url).href;
         continue;
       }
-      const text = htmlToText(result.body.toString('utf8')).replace(/\s+/g, ' ').trim().slice(0, LINK_PAGE_MAX_CHARS);
+      const text = htmlToText(result.body.toString('utf8')).replace(/\s+/g, ' ').trim().slice(0, maxChars);
       return text || null;
     }
   } catch {

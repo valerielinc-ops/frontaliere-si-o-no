@@ -346,7 +346,7 @@ async function defaultShadowSink(records) {
 
 const outcomeText = (value) => (value === null || value === undefined ? null : String(value).slice(0, 60));
 
-function shadowRecords({ use, locale, questions, rules, outcome, textHash, ms, now }) {
+function shadowRecords({ use, locale, questions, rules, outcome, textHash, ms, now, ref }) {
   const created = new Date(now());
   const expires = new Date(now() + DECISION_SHADOW_TTL_MS);
   return questions.map((question) => {
@@ -362,6 +362,7 @@ function shadowRecords({ use, locale, questions, rules, outcome, textHash, ms, n
       failure: outcome.answers ? null : (outcome.failure || 'unavailable'),
       ms,
       text_hash: textHash,
+      ref: typeof ref === 'string' && ref ? ref.slice(0, 128) : null,
       created_at: created,
       expires_at: expires,
     };
@@ -378,7 +379,9 @@ function shadowRecords({ use, locale, questions, rules, outcome, textHash, ms, n
  * @param {Array} input.questions see validQuestions
  * @param {string} input.use a key of DECISION_USES
  * @param {string} [input.locale]
- * @param {unknown} [input.known] values to strike out first (decisionRedaction.js)
+ * @param {unknown} [input.known] values to strike out first (decisionRedaction.js), or a function returning them:
+ *   it runs only once the switch of the use is not `off`, so a caller can read them from storage without paying for it while off
+ * @param {string} [input.ref] an opaque reference of the caller (the order id) kept in the shadow record, to join the outcome later
  * @param {Record<string, unknown>} [input.rules] what the caller's current rules answered, per question (shadow record)
  * @param {object} [deps] overrides for tests and tools: `mode`, `threshold` (answers below it are null), `config`,
  *   `env`, `readRemote`, `fetchImpl`, `timeoutMs`, `shadowSink`, `now`
@@ -392,7 +395,7 @@ export async function decide(input = {}, deps = {}) {
 }
 
 async function decideChecked(input, deps) {
-  const { use, locale, text, known, rules } = input;
+  const { use, locale, text, rules } = input;
   const questions = validQuestions(input.questions);
   if (!questions) return nullAnswers(input.questions, 'invalid_questions');
   const definition = DECISION_USES[use];
@@ -403,6 +406,10 @@ async function decideChecked(input, deps) {
   if (mode === 'off') return nullAnswers(questions, 'off');
   if (await read('DECISION_API_ENABLED') !== '1') return nullAnswers(questions, 'disabled');
 
+  let known = input.known;
+  if (typeof known === 'function') {
+    try { known = await known(); } catch { return nullAnswers(questions, 'known_unavailable'); }
+  }
   const cleaned = redactPersonalData(typeof text === 'string' ? text : '', known).trim();
   if (!cleaned) return nullAnswers(questions, 'empty_text');
   if (cleaned.length > definition.maxChars) return nullAnswers(questions, 'text_too_long');
@@ -433,7 +440,7 @@ async function decideChecked(input, deps) {
     const textHash = createHash('sha256').update(cleaned).digest('hex').slice(0, 24);
     try {
       await (deps.shadowSink || defaultShadowSink)(
-        shadowRecords({ use, locale: normalizedLocale, questions, rules, outcome, textHash, ms, now }),
+        shadowRecords({ use, locale: normalizedLocale, questions, rules, outcome, textHash, ms, now, ref: input.ref }),
       );
     } catch {
       // The record is a measurement: losing one changes nothing for the caller.

@@ -683,6 +683,35 @@ describe('the «inviata» e-mail and the candidate’s documents', () => {
   const whatsapp = (extra: Doc = {}) => submitted({ submissionChannel: 'whatsapp', whatsappApplyUrl: LINK, ...extra });
   const steps = (text: string) => text.split('\n').filter((line) => /^\d\. /.test(line));
 
+  it('names «Chi contattare in azienda» in the «inviata» e-mail only when the page shows it, in every language, and never waits for it', () => {
+    const word: Record<string, string> = { it: 'persone da contattare in azienda', en: 'people you could contact at the company', de: 'Personen im Unternehmen', fr: 'personnes à contacter dans l’entreprise' };
+    const pages: Record<string, string> = { it: '/cerca-lavoro-ticino/', en: '/en/find-jobs-ticino/', de: '/de/jobs-im-tessin/', fr: '/fr/trouver-emploi-tessin/' };
+    for (const locale of ['it', 'en', 'de', 'fr']) {
+      const order = submitted({ orderPageUrl: `https://frontaliereticino.ch${pages[locale]}?assisted_application_order_id=order-1` });
+      const plain = buildCustomerEmail('submitted', order, 'order-1', { nowMs: NOW, reviewUrl: REVIEW_URL });
+      const named = buildCustomerEmail('submitted', order, 'order-1', { nowMs: NOW, reviewUrl: REVIEW_URL, contacts: true });
+      expect(plain.text, locale).not.toContain(word[locale]);
+      expect(named.text, locale).toContain(word[locale]);
+      expect(named.subject).toBe(plain.subject);
+      // Names nobody: the e-mail leaves before the search, and carries no person.
+      expect(named.text).not.toMatch(/Bellavista/);
+    }
+    // Without the page link there is nowhere to point to.
+    expect(buildCustomerEmail('submitted', submitted(), 'order-1', { nowMs: NOW, contacts: true }).text).not.toContain('persone da contattare');
+  });
+
+  it('sends the «inviata» e-mail with no contacts saved yet: the search comes after it', async () => {
+    store['order-1'] = submitted();
+    const contactsOn = vi.fn(async () => true);
+    const reviewSecret = async () => 'contacts-test-secret-0123456789abcdef0123456789';
+    const result = await handleAssistedApplicationOrderWritten(paidOrder({ submissionStatus: 'in_progress' }), store['order-1'], 'order-1', { db, nowMs: NOW, contactsOn, reviewSecret });
+    expect(result.ok).toBe(true);
+    expect(contactsOn).toHaveBeenCalledTimes(1);
+    expect(store['order-1'].notifications.customer_submitted).toMatchObject({ status: 'sent' });
+    expect(payloads().at(-1).text).toContain('persone da contattare in azienda');
+    expect(Object.keys(store).filter((key) => key.includes('contacts'))).toEqual([]);
+  });
+
   it('adds one button to the review page; the WhatsApp variant adds one sentence and sends the candidate to the CV they choose there', () => {
     const plain = buildCustomerEmail('submitted', submitted(), 'order-1', { nowMs: NOW });
     expect(plain.html).not.toContain('assisted_application_review');

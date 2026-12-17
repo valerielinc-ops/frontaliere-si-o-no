@@ -52,6 +52,7 @@ import { answerRevision, answerRevisionsFor, answerRevisionText, candidateEditFl
 import { ORDER_QUESTION_ANSWER_EVIDENCE_VERSION } from './assistedApplicationCandidateEdits.js';
 import { followupRefFor } from './assistedApplicationFollowup.js';
 import { fitNoticeOf } from './assistedApplicationFitNotice.js';
+import { companyContactsFor } from './applicationContactsStore.js';
 import { answerMessage, validateAnswer } from './lib/answerRules.js';
 import { permitOmitted, permitStatusOf } from './lib/permitStatus.js';
 import { portalQuestionText, readablePortalQuestionText } from './lib/portalQuestionText.js';
@@ -1026,6 +1027,8 @@ export async function handleAssistedApplicationReview(req, deps) {
           ids: (payload.questions || []).map((question) => question.id), answers: visibleAnswers }),
         employerResponse: employerResponseView(employerResponse),
         employerResponseTimeline: employerResponseTimelineView(employerResponseTimeline),
+        // «Chi contattare in azienda»: people named on public pages, once the application is confirmed sent.
+        companyContacts: await companyContactsFor({ db: deps.db, orderId, order, state: flow?.state, readConfig: deps.readConfig }),
       } };
     }
     if (method !== 'POST') return { status: 405, body: { ok: false, error: 'method_not_allowed' } };
