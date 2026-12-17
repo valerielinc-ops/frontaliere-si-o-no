@@ -6,6 +6,7 @@ import { brassRingActiveFields, brassRingPrivacyGateControl, sameBrassRingPostin
 import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenantAccountRoute, isWorkdayTenantUrl, sameWorkdayJobRoute, sameWorkdaySite, workdayCompletedApplicationRoute, workdayJobRoute } from './workday-route.mjs';
 import { POSTING_BINDING_STATUS, resolvePostingBinding, samePostingRouteAddress } from './posting-binding.mjs';
 import { CONFIRM_RE, NEXT_RE, REFUSED_RE, SUBMIT_RE } from './fill.mjs';
+import { providerReceiptCopy, providerSamePosting } from './ats-form-rules.mjs';
 
 // Match the complete route relative to the proved source directory, never a
 // suffix under an unknown parent such as ApplicationSave/ApplicationReview.
@@ -592,7 +593,7 @@ export function applicationReceipt(snapshot, { url = snapshot?.url, applyUrl, su
       && samePostingKey
       && !actual.username && !actual.password && !actual.hash && !source.username && !source.password && !source.hash);
   }
-  if (!CONFIRM_RE.test(text)
+  if (!(CONFIRM_RE.test(text) || providerReceiptCopy(url, text))
     || PROFILE_CONTINUATION_RE.test(text) || incompleteApplication(text)
     || REVIEW_INSTRUCTIONS_RE.test(snapshot.text || '') || BEFORE_SEND_RE.test(snapshot.text || '')) return false;
   if ((snapshot.buttons || []).some(button => !button.chrome && SUBMIT_RE.test(button.text || ''))) return false;
@@ -609,7 +610,13 @@ export function applicationReceipt(snapshot, { url = snapshot?.url, applyUrl, su
   if (!actual || !source || !trustedPortalTransport(actual) || !trustedPortalTransport(source) || actual.origin !== source.origin) return false;
   const namespace = avaturePortalDirectory(submissionUrl || applyUrl, sourceProtocol);
   if (namespace && routeDirectory(actual.pathname) !== namespace) return false;
-  const samePostingKey = Boolean(actualJobKey && expectedJobKey && actualJobKey === expectedJobKey);
+  // The eight common ATSs carry their posting in the address in a way portalJobKey does not read (ats-form-rules.mjs).
+  // Only with the provider's own strict statement (the shared CONFIRM_RE also reads «once your application has been
+  // submitted» anywhere in a sentence) and with no form, error or invalid field left on the page.
+  const providerBound = providerSamePosting(url, submissionUrl || applyUrl) && providerReceiptCopy(url, text) !== ''
+    && !(snapshot.errors || []).length && !(snapshot.fields || []).some(field => field.invalid === true
+      || (!field.disabled && !field.chrome && !['hidden', 'submit', 'button', 'reset', 'image'].includes(String(field.inputType || '').toLowerCase())));
+  const samePostingKey = Boolean(actualJobKey && expectedJobKey && actualJobKey === expectedJobKey) || providerBound;
   // A handoff records the final form URL as an explicit binding even when the
   // ATS keeps its posting identity only in server-side session state. Without
   // that observed route, a repeated title on an arbitrary same-origin page is

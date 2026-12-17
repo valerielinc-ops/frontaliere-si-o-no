@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "ashby-standard",
+  "provider": "ashby",
+  "source": "hand-built from the public structure of a standard ashby form; no values, no employer",
+  "pageUrl": "https://jobs.ashbyhq.com/<slug>/<id>/application",
+  "fields": [
+    {
+      "kind": "text",
+      "label": "Name",
+      "name": "_systemfield_name",
+      "required": true,
+      "expect": "identity:fullName"
+    },
+    {
+      "kind": "text",
+      "inputType": "email",
+      "label": "Email",
+      "name": "_systemfield_email",
+      "required": true,
+      "expect": "identity:email"
+    },
+    {
+      "kind": "file",
+      "label": "Resume",
+      "name": "_systemfield_resume",
+      "required": true,
+      "expect": "upload:cv"
+    },
+    {
+      "kind": "text",
+      "inputType": "tel",
+      "label": "Phone number",
+      "name": "#",
+      "required": false,
+      "expect": "identity:phone"
+    },
+    {
+      "kind": "text",
+      "label": "LinkedIn",
+      "name": "#",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "radio",
+      "label": "Are you currently authorized to work in the country of this role?",
+      "name": "#",
+      "required": true,
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "expect": "ask"
+    },
+    {
+      "kind": "textarea",
+      "label": "Is there anything else you would like us to know?",
+      "name": "#",
+      "required": false,
+      "expect": "empty"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "Submit Application"
+    }
+  ]
+}

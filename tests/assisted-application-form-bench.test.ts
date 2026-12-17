@@ -1,0 +1,216 @@
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import {
+  anonymizeSnapshot,
+  assertAnonymous,
+  caseToSnapshot,
+  fakeModel,
+  noModel,
+  realModel,
+  runBench,
+  scrubName,
+  scrubText,
+  scrubUrl,
+} from '../scripts/assisted-application/lib/portal/form-bench.mjs';
+import { DEFAULT_CASES_DIR, loadBlocklist, loadCases, main } from '../scripts/assisted-application/form-bench.mjs';
+import { FORM_RULE_PROVIDERS } from '../scripts/assisted-application/lib/portal/ats-form-rules.mjs';
+
+const tmp: string[] = [];
+const tmpDir = () => { const dir = mkdtempSync(path.join(os.tmpdir(), 'form-bench-')); tmp.push(dir); return dir; };
+afterEach(() => { while (tmp.length) rmSync(tmp.pop() as string, { recursive: true, force: true }); delete process.env.CODEX_AUTH_BROKER_SOCKET; });
+
+// A snapshot as the runner saves it, with everything a case must not keep: values, ids, an address, a person, a company.
+const SAVED = {
+  url: 'https://jobs.lever.co/acmecorp/0b1c2d3e-0000-4000-8000-000000000001/apply?token=secret123456',
+  title: 'Senior Widget Engineer at Acme Corp',
+  fields: [
+    { id: 'aa-77', kind: 'text', inputType: 'text', label: 'Full name', name: 'name', required: true, value: 'Mario Bianchi' },
+    { id: 'aa-78', kind: 'text', inputType: 'email', label: 'Email', name: 'email', required: true, value: 'mario.bianchi@example.test' },
+    { id: 'aa-79', kind: 'text', inputType: 'tel', label: 'Phone (e.g. +41 79 123 45 67)', placeholder: '+41 79 123 45 67', value: '+41 79 123 45 67' },
+    { id: 'aa-80', kind: 'select', label: 'Why Acme Corp?', name: 'cards[0a1b2c3d-0000-4000-8000-000000000009][field0]', options: [{ label: 'Yes', value: '1' }, { label: 'No', value: '0' }] },
+    { id: 'aa-81', kind: 'text', inputType: 'hidden', label: 'csrf', name: 'csrf', value: 'abcdef0123456789' },
+    { id: 'aa-82', kind: 'file', inputType: 'file', label: 'Resume/CV', accept: '.pdf', required: true, value: 'C:\\fakepath\\cv-mario.pdf' },
+    { id: 'aa-83', kind: 'text', label: 'Site chrome', chrome: true },
+  ],
+  buttons: [{ text: 'Submit application' }, { text: 'Cookie settings', chrome: true }],
+};
+
+describe('anonymizing one saved snapshot', () => {
+  const made = anonymizeSnapshot(SAVED, { id: 'Lever Sample 1', redact: ['Acme Corp', 'Mario Bianchi'] });
+  const dump = JSON.stringify(made);
+
+  it('keeps the structure: kinds, labels, options, required, order, buttons', () => {
+    expect(made).toMatchObject({ schema: 1, id: 'lever-sample-1', provider: 'lever' });
+    expect(made.fields.map((field: any) => field.label)).toEqual(['Full name', 'Email', 'Phone (e.g. <phone>)', 'Why <redacted>?', 'Resume/CV']);
+    expect(made.fields.map((field: any) => field.kind)).toEqual(['text', 'text', 'text', 'select', 'file']);
+    expect(made.fields[0].required).toBe(true);
+    expect(made.fields[3].options).toEqual(['Yes', 'No']);
+    expect(made.fields[4].accept).toBe('.pdf');
+    expect(made.buttons).toEqual([{ text: 'Submit application' }]);
+  });
+
+  it('drops every value, id, placeholder, hidden field and chrome control', () => {
+    for (const leaked of ['Mario', 'Bianchi', 'mario.bianchi', 'example.test', 'Acme', 'acmecorp', 'secret123456', 'aa-77', 'csrf', 'fakepath', 'cv-mario', '123 45 67', '0b1c2d3e', '0a1b2c3d']) {
+      expect(dump, leaked).not.toContain(leaked);
+    }
+    for (const field of made.fields) expect(field).not.toHaveProperty('value');
+  });
+
+  it('reduces the address to its shape and the field names to their generic form', () => {
+    expect(made.pageUrl).toBe('https://jobs.lever.co/<slug>/<id>/apply');
+    expect(scrubUrl('https://careers.some-employer.test/jobs/12345/apply')).toBe('https://employer.example/jobs/<id>/apply');
+    expect(scrubUrl('https://acme.jobs.personio.de/job/123')).toBe('https://tenant.jobs.personio.de/job/<id>');
+    expect(made.fields[3].name).toBe('cards[#][field#]');
+    expect(scrubName('job_application[answers_attributes][0][question_8123456]')).toBe('job_application[answers_attributes][#][question_#]');
+    expect(scrubName('has space and "quotes"')).toBe('');
+  });
+
+  it('what it writes passes its own anonymity check', () => {
+    expect(assertAnonymous(made)).toEqual([]);
+  });
+
+  it('scrubText replaces shapes of personal data and the terms to redact, whole words only', () => {
+    expect(scrubText('Write to jane@example.test or +41 79 123 45 67, see https://x.test/a, id 0b1c2d3e-0000-4000-8000-000000000001, ref 123456'))
+      .toBe('Write to <email> or <phone>, see <url>, id <id>, ref <n>');
+    expect(scrubText('Acme and Acmeology', { redact: ['Acme'] })).toBe('<redacted> and Acmeology');
+  });
+});
+
+describe('assertAnonymous', () => {
+  const clean = { id: 'c', fields: [{ label: 'First name' }] };
+  it('finds an e-mail, a phone, an id, a long number, an address of a page, a local path and a blocklisted word', () => {
+    const problems = assertAnonymous({ ...clean, fields: [
+      { label: 'ada@example.test' }, { label: '+41 79 123 45 67' }, { label: '0b1c2d3e-0000-4000-8000-000000000001' },
+      { label: 'ref 1234567' }, { label: 'see https://x.test' }, { label: ['', 'Users', 'someone', 'cv.pdf'].join('/') }, { label: 'Zebra Corporation' },
+    ] }, { blocklist: [/zebra/iu] });
+    for (const kind of ['email', 'phone', 'uuid', 'digits', 'url', 'local path', 'blocklist']) expect(problems.join('\n')).toContain(kind);
+    expect(assertAnonymous(clean)).toEqual([]);
+  });
+
+  it('the cases in the repository are clean, and are the 8 to 12 hand-built ones of the eight providers', () => {
+    const cases = loadCases();
+    expect(cases.length).toBeGreaterThanOrEqual(8);
+    expect(cases.length).toBeLessThanOrEqual(12);
+    expect(readdirSync(DEFAULT_CASES_DIR).filter((name) => !name.endsWith('.json'))).toEqual([]);
+    expect(new Set(cases.map((item: any) => item.provider))).toEqual(new Set(FORM_RULE_PROVIDERS));
+    for (const item of cases) {
+      expect(assertAnonymous(item), item.id).toEqual([]);
+      expect(item.source, item.id).toMatch(/hand-built/);
+      expect(item.fields.every((field: any) => typeof field.expect === 'string'), item.id).toBe(true);
+    }
+  });
+
+  it('loadBlocklist reads one pattern per line and skips comments', () => {
+    const dir = tmpDir();
+    const file = path.join(dir, 'bl.txt');
+    writeFileSync(file, '# comment\n\nzebra\n');
+    expect(loadBlocklist(file).map(String)).toEqual(['/zebra/iu']);
+    expect(loadBlocklist('')).toEqual([]);
+  });
+});
+
+describe('caseToSnapshot', () => {
+  it('gives the planner ids f1…, no value, the options as label/value', () => {
+    const snapshot = caseToSnapshot(loadCases().find((item: any) => item.id === 'greenhouse-standard'));
+    expect(snapshot.fields[0]).toMatchObject({ id: 'f1', kind: 'text', label: 'First Name', required: true, value: '' });
+    expect(snapshot.fields.find((field: any) => field.kind === 'select').options[0]).toEqual({ label: 'Yes', value: 'Yes' });
+    expect(snapshot.buttons).toEqual([expect.objectContaining({ text: 'Submit Application' })]);
+  });
+});
+
+describe('running the planner over the cases', () => {
+  const byId = (id: string) => loadCases().filter((item: any) => item.id === id);
+
+  it('without a model: nothing is wrong, and the open fields are the known ones', async () => {
+    const report = await runBench(loadCases(), { codexFor: noModel });
+    expect(report.totals.wrong).toBe(0);
+    expect(report.totals.unjudged).toBe(0);
+    expect(report.totals.right).toBeGreaterThan(80);
+    // Known gap, left to the address guard on purpose: a bare «City» is the candidate's only with its section.
+    const open = report.cases.flatMap((item: any) => item.fields.filter((row: any) => row.outcome === 'empty').map((row: any) => `${item.id}: ${row.label}`));
+    expect(open).toEqual(['smartrecruiters-standard: City']);
+  });
+
+  it('with a fake model: a wrong value is counted wrong, a right one right', async () => {
+    const fake = fakeModel({
+      'greenhouse-standard': {
+        actions: [
+          { fieldId: 'f1', action: 'fill', value: 'Not The Name', document: 'none', source: 'identity', evidence: '' },
+          { fieldId: 'f7', action: 'fill', value: 'https://example.test/profile', document: 'none', source: 'answers', evidence: '' },
+        ],
+        missingRequired: [],
+      },
+    });
+    const [result] = (await runBench(byId('greenhouse-standard'), { codexFor: fake })).cases;
+    const row = (label: string) => result.fields.find((item: any) => item.label === label);
+    // A wrong name proposed for an identity field: the guards put the candidate's own back, and the report says so.
+    expect(row('First Name')).toMatchObject({ outcome: 'right', rewritten: true, blocked: false });
+    expect(row('Last Name')).toMatchObject({ outcome: 'right', rewritten: false });
+    // An address nobody gave the model, in a field expected empty: whatever the guards let through is wrong.
+    expect(row('LinkedIn Profile').outcome).toBe(result.fields.find((item: any) => item.label === 'LinkedIn Profile').action ? 'wrong' : 'right');
+  });
+
+  it('a guard that drops what the model proposed is reported as blocked, and the field stays right when it must stay empty', async () => {
+    const fake = fakeModel({
+      'greenhouse-eeo-block': {
+        actions: [{ fieldId: 'f5', action: 'select', value: 'Male', document: 'none', source: 'rule', evidence: '' }],
+        missingRequired: [],
+      },
+    });
+    const [result] = (await runBench(byId('greenhouse-eeo-block'), { codexFor: fake })).cases;
+    const gender = result.fields.find((item: any) => item.label === 'Gender');
+    expect(gender.blocked).toBe(true);
+    expect(gender.outcome).toBe('right');
+    expect(result.blocked).toBe(1);
+  });
+
+  it('an answer to a question that must go to the candidate is wrong, an ask is right', async () => {
+    const fake = fakeModel({
+      'lever-standard': {
+        actions: [{ fieldId: 'f11', action: 'select', value: 'No', document: 'none', source: 'rule', evidence: '' }],
+        missingRequired: [],
+      },
+    });
+    const [result] = (await runBench(byId('lever-standard'), { codexFor: fake })).cases;
+    const sponsorship = result.fields.find((item: any) => item.label.startsWith('Will you now or in the future'));
+    expect(sponsorship.outcome).toBe('right');
+    expect(sponsorship.blocked).toBe(true);
+  });
+});
+
+describe('the command', () => {
+  it('run prints one line per case and a total, as JSON with --json', async () => {
+    const lines: string[] = [];
+    await main(['run'], { out: (text: string) => lines.push(text) });
+    expect(lines.join('\n')).toMatch(/ashby-standard \[ashby\] right \d+/);
+    expect(lines.join('\n')).toMatch(/TOTAL right \d+ · empty \d+ · wrong 0 · blocked 0 · rewritten 0 · unjudged 0/);
+    const json: string[] = [];
+    await main(['run', '--json'], { out: (text: string) => json.push(text) });
+    expect(JSON.parse(json[0]).totals.wrong).toBe(0);
+  });
+
+  it('the real model is never started without the broker, and an unknown model is refused', async () => {
+    expect(() => realModel()).toThrow(/CODEX_AUTH_BROKER_SOCKET/);
+    await expect(main(['run', '--model', 'real'], { out: () => {} })).rejects.toThrow(/CODEX_AUTH_BROKER_SOCKET/);
+    await expect(main(['run', '--model', 'gpt'], { out: () => {} })).rejects.toThrow(/none or real/);
+  });
+
+  it('anonymize writes a case, and writes nothing when the blocklist still finds a word', async () => {
+    const dir = tmpDir();
+    const snapshot = path.join(dir, 'saved.json');
+    writeFileSync(snapshot, JSON.stringify(SAVED));
+    const outDir = path.join(dir, 'out');
+    await main(['anonymize', snapshot, '--id', 'lever-sample', '--redact', 'Acme Corp,Mario Bianchi', '--out', outDir], { out: () => {} });
+    const written = JSON.parse(readFileSync(path.join(outDir, 'lever-sample.json'), 'utf8'));
+    expect(written.provider).toBe('lever');
+    expect(JSON.stringify(written)).not.toMatch(/Acme|Mario/);
+
+    const list = path.join(dir, 'bl.txt');
+    writeFileSync(list, 'resume\n');
+    await expect(main(['anonymize', snapshot, '--id', 'again', '--redact', 'Acme Corp', '--blocklist', list, '--out', path.join(dir, 'out2')], { out: () => {} }))
+      .rejects.toThrow(/not anonymous, nothing written/);
+    expect(() => readFileSync(path.join(dir, 'out2', 'again.json'))).toThrow();
+  });
+});

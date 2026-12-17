@@ -174,7 +174,7 @@ export const SAFE_REPORT_CODES = new Set([
   'previous_file_replacement_unavailable', 'privacy_not_accepted', 'question_label_unreadable',
   'question_localization_unavailable', 'upload_failed',
   'portal_handoff', 'portal_refused', 'portal_validation', 'portal_antibot_ambiguous', 'portal_ambiguous',
-  'portal_final_form_unbound', 'portal_required_fields_unfilled', 'portal_replay_timeout',
+  'portal_final_form_unbound', 'portal_required_fields_unfilled', 'portal_field_value_mismatch', 'portal_replay_timeout',
   'portal_replay_codex_broker_unavailable', 'portal_replay_family_missing', 'portal_replay_corpus_empty',
   'portal_replay_family_sample_too_small', 'portal_replay_passed', 'portal_stop', 'posting_closed', 'posting_mismatch', 'yes', 'no',
   'region_blocked', 'no_runner_paths_changed', 'prepare_failed', 'matrix_incomplete_or_failed', 'submission_attempted',
