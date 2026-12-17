@@ -430,6 +430,19 @@ function semantics(question, answer, nowMs = Date.now()) {
   if (MOBILITY_QUESTION.test(label) && /\b(?:residen\w*|relocat\w*|trasfer\w*|wohnsitz|umzug|domicil\w*|demenag\w*)\b/.test(text)) return { category: 'mobility', unit, scope: 'job' };
   return null;
 }
+/**
+ * Whether a confirmed answer to this question is kept in the candidate's profile and offered again on their
+ * next applications (`candidate`), stays with this posting (`job`) or is not kept (null). The review page
+ * groups its questions by it; the rule that decides is the one the profile save applies (`semantics`).
+ */
+export function candidateAnswerScope(question, answer, nowMs = Date.now()) {
+  try {
+    const described = descriptor(question);
+    return (described && semantics(described, answer, nowMs)?.scope) || null;
+  } catch {
+    return null;
+  }
+}
 function retained(order, nowMs) {
   if (!order || order.retentionPurgingAt != null || order.retentionPurgedAt != null || order.retentionPayloadPurgedAt != null) return false;
   const due = retentionPurgeDueAt(order);

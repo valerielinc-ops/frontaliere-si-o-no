@@ -96,6 +96,10 @@ export interface ReviewQuestion {
   type: 'text' | 'yes_no' | 'choice' | 'number' | 'date';
   options: string[];
   required: boolean;
+  /** The group of the review page (assistedApplicationReviewGroups.js): decided by the server from what it holds. */
+  group?: 'only_you' | 'all' | 'prepared';
+  /** The answer is kept in the candidate's profile and offered again on their next applications. */
+  savesToProfile?: boolean;
   /** Earliest accepted date (YYYY-MM-DD) for a start-date question, else null. */
   minDate?: string | null;
   /** Proposed start date shown in the empty field (saved only by the candidate). */
