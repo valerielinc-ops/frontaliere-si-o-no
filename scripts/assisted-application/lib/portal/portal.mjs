@@ -50,6 +50,8 @@ import { startPortalDiagnostics, portalHandoffReason, portalXhrRateLimit } from 
 import { applicationContractFromPreflight, applicationContractFromSubmission } from './application-contract.mjs';
 import { NO_PORTAL_KNOWLEDGE, labelsAt, learnedButton } from './knowledge.mjs';
 import { providerFinalButton } from './ats-form-rules.mjs';
+import { createFieldMemory, fieldMemoryMode } from './field-memory.mjs';
+import { comparePlannedValues, presubmitCompareMode } from './presubmit-compare.mjs';
 import { addressAnswerNeedsOwnership, candidateAnswerForField, expectedValueShape, holdsValue, isOpenEndedExperienceEnd, isPermitHistoricalQuestion, ownConsent, planPage, questionTopic, targetEmployerNoOption } from './plan.mjs';
 import { publicValueShape, readbackShape, reportedValueShape } from './value-shape.mjs';
 import { registerCookieSessionRecovery } from './cookie-session.mjs';
@@ -15775,6 +15777,8 @@ export async function submitViaPortal(ctx) {
     let agentCalls = 0;
     const agentDeadline = Date.now() + AGENT_MAX_RUNTIME_MS;
     const autonomousNavigation = agentNavigationEnabled();
+    // How each portal's controls take a value, and the last look before the final button: off unless their switches say so.
+    const fieldMemory = createFieldMemory({ store: ctx.knowledge?.fieldMemory || null, memoryMode: fieldMemoryMode(), compareMode: presubmitCompareMode(), log });
     let finalPostingRecoveryUsed = false;
     let successFactorsEntryReopens = 0;
     const agentTried = new Set();
@@ -16885,7 +16889,7 @@ export async function submitViaPortal(ctx) {
         const shown = (action) => isChoice(action) && Boolean(tidy(action.value)) && tidy(fieldOf(action)?.value) === tidy(action.value);
         const choices = actions.filter((action) => isChoice(action) && !shown(action));
         const applyBoundActions = async (pendingActions, options = {}) => {
-          const applyOptions = { errors: snapshot.errors, ...options };
+          const applyOptions = { errors: snapshot.errors, ...await fieldMemory.applyOptions(page.url()), ...options };
           if (!isWorkdayTenantUrl(ctx.applyUrl)) {
             return { results: await applyActions(page, snapshot.fields, pendingActions, ctx.files, applyOptions), handoff: '' };
           }
@@ -17007,6 +17011,7 @@ export async function submitViaPortal(ctx) {
         }
         evidence.steps.at(-1).actions = actions.map(({ fieldId, action, source, document }) => ({ fieldId, action, source, document }));
         evidence.steps.at(-1).failures = results.filter((result) => !result.ok);
+        fieldMemory.afterApply({ url: page.url(), fields: snapshot.fields, actions, results, epoch: pageEpoch });
         for (const result of results) {
           const suggestions = result?.optionDiagnostics?.suggestions;
           const failed = snapshot.fields.find((item) => item.id === result?.fieldId);
@@ -17294,6 +17299,7 @@ export async function submitViaPortal(ctx) {
         // Still the same page: the form refused a value. A correction by the
         // planner, one by the agent (it reads the page's own messages), then the owner.
         stuckOnPage = pageSignature(page, snapshot) === before ? stuckOnPage + 1 : 0;
+        await fieldMemory.afterTransition({ snapshot, moved: movedToNextPage });
         if (stuckOnPage >= 2) {
           const agent = await runAgent(snapshot, 'refused');
           const liveSnapshot = await extractFields(page, NAVIGATION).catch(() => snapshot);
@@ -17520,6 +17526,14 @@ export async function submitViaPortal(ctx) {
           return await handoff('portal_required_fields_unfilled');
         }
       }
+      // The values this page was filled with against what it shows now (presubmit-compare.mjs): a required or sensitive
+      // field that still differs after a correction stops the send, in dry runs too.
+      const compared = await comparePlannedValues({
+        mode: fieldMemory.compareMode, epoch: pageEpoch, url: page.url(), memory: fieldMemory, evidence, log,
+        extract: () => extractFields(page),
+        apply: (fields, actions, methodFor) => applyActions(page, fields, actions, ctx.files, { methodFor }),
+      });
+      if (compared.blocked) return await handoff('portal_field_value_mismatch');
       if (ctx.dryRun || ctx.preReadOnly) {
         if (ctx.portalReplay !== true) evidence.dryRunScreenshot = (await page.screenshot({ fullPage: true })).toString('base64');
         evidence.finalButton = { label: final.label, by: final.by };
