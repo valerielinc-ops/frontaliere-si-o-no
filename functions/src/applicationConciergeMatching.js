@@ -22,6 +22,7 @@ import {
   summarizeLegacyProposalRecovery,
 } from './applicationConciergeProposalRecovery.js';
 import { createHash } from 'node:crypto';
+import { createEmployerLedger } from './lib/employerCap.js';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { getAdminDb } from './newsletterResendWebhookCore.js';
 import { loadCandidateAnswerEvidence } from './assistedApplicationAnswerEvidence.js';
@@ -1150,6 +1151,19 @@ function safeEligibilityFailureReason(error) {
   return 'analysis_unavailable';
 }
 
+// Proposte che occupano un posto del datore nei 30 giorni del servizio: aperte
+// e accettate (quindi inviate). Scartate, scadute e ritirate non contano.
+const EMPLOYER_CAP_STATUSES = new Set(['proposed', 'accepted']);
+
+/** Conteggio per datore delle proposte del servizio che occupano un posto. */
+export function conciergeEmployerLedger(proposals) {
+  const ledger = createEmployerLedger();
+  for (const data of proposals || []) {
+    if (EMPLOYER_CAP_STATUSES.has(data?.status)) ledger.add(data);
+  }
+  return ledger;
+}
+
 function readableTimestamp(value) {
   if (value == null) return null;
   const date = value?.toDate?.() || (value instanceof Date ? value : new Date(Number(value)));
@@ -1270,8 +1284,12 @@ export async function runApplicationConciergeMatching({ db = getAdminDb(), servi
     const allLegacyRecoveryUrls = new Set(legacyRecovery.queued
       .filter(row => row.data.jobUrl && retractionOwners.get(row.data.jobUrl) === row.id)
       .map(row => row.data.jobUrl));
+    // Tetto per datore: chi e' gia' al massimo non entra ne' nel lavoro (nessun
+    // tentativo AI) ne' fra i candidati nuovi. Le proposte gia' aperte restano.
+    const employerLedger = conciergeEmployerLedger(existingData);
+    const withinEmployerCap = entry => proposedUrls.has(entry.url) || employerLedger.room(entry.job);
     const rankedCandidates = rankedWork.filter(entry => !known.has(`${entry.job.id || ''}|${entry.url}`)
-      && !existingUrls.has(entry.url));
+      && !existingUrls.has(entry.url) && employerLedger.room(entry.job));
     const recoveryPreflight = new Map();
     const recoveryUrls = [];
     for (const row of legacyRecovery.selected) {
@@ -1294,6 +1312,11 @@ export async function runApplicationConciergeMatching({ db = getAdminDb(), servi
         recoveryPreflight.set(row.id, { kind: 'retry', reason: 'match_below_threshold' });
         continue;
       }
+      if (!employerLedger.room(job)) {
+        recoveryPreflight.set(row.id, { kind: 'retry', reason: 'employer_cap' });
+        continue;
+      }
+      employerLedger.add(job);
       recoveryPreflight.set(row.id, { kind: 'eligible', job, rescored });
       recoveryUrls.push(row.data.jobUrl);
     }
@@ -1374,7 +1397,7 @@ export async function runApplicationConciergeMatching({ db = getAdminDb(), servi
       }
     }
     const retryUrls = new Set(selectedRetryCandidates.map(([url]) => url));
-    const { work, frontier, cursorUrls } = conciergeMatchingWork(rankedWork, proposedUrls,
+    const { work, frontier, cursorUrls } = conciergeMatchingWork(rankedWork.filter(withinEmployerCap), proposedUrls,
       service.matchingScanContext === rankingContext ? service.matchingScanCursor : '', retryUrls,
       recoveryUrls, allLegacyRecoveryUrls, allRetryUrls);
     let scannedCursor = service.matchingScanContext === rankingContext ? service.matchingScanCursor || '' : '';
@@ -1456,7 +1479,19 @@ export async function runApplicationConciergeMatching({ db = getAdminDb(), servi
       && checks.get(candidate.url)?.status === 'compatible');
     const clarificationCandidates = rankedCandidates.filter(candidate => candidate.score >= MIN_MATCH_SCORE
       && canOfferClarification(checks.get(candidate.url)));
-    const selectedVerifiedCandidates = verifiedCandidates.slice(0,
+    // Anche dentro il giro nessun datore supera il tetto; chi resta escluso
+    // potra' essere proposto quando un posto si libera.
+    const takeWithinEmployerCap = (list, limit) => {
+      const taken = [];
+      for (const candidate of list) {
+        if (taken.length >= limit) break;
+        if (!employerLedger.room(candidate.job)) continue;
+        employerLedger.add(candidate.job);
+        taken.push(candidate);
+      }
+      return taken;
+    };
+    const selectedVerifiedCandidates = takeWithinEmployerCap(verifiedCandidates,
       Math.min(available, APPLICATION_CONCIERGE_MAX_OPEN_PROPOSALS, MAX_PROPOSALS_PER_RUN - fallbackOpenCount));
     const remainingRunSlots = Math.max(0, Math.min(
       MAX_PROPOSALS_PER_RUN - selectedVerifiedCandidates.length,
@@ -1466,7 +1501,7 @@ export async function runApplicationConciergeMatching({ db = getAdminDb(), servi
     // Decision-ready matches get first claim on this run. Clarification tasks
     // have their own small cap and never consume the proposal decision slots.
     const candidates = [...selectedVerifiedCandidates,
-      ...clarificationCandidates.slice(0, remainingRunSlots)];
+      ...takeWithinEmployerCap(clarificationCandidates, remainingRunSlots)];
     const eligibilityFields = (result = { status: 'unverified' }, proposal = {}) => {
       const dependency = result.candidateFactsDependency;
       return {
@@ -1507,6 +1542,11 @@ export async function runApplicationConciergeMatching({ db = getAdminDb(), servi
       const belowThreshold = Boolean(job) && rescored.score < MIN_MATCH_SCORE;
       if (!jobClosed && rescored.score >= MIN_MATCH_SCORE
         && (result.status === 'compatible' || canOfferClarification(result))) {
+        // Riattivare una proposta ritirata la rende di nuovo aperta: serve un posto del datore.
+        if (data.status === 'retracted') {
+          if (!employerLedger.room(job)) continue;
+          employerLedger.add(job);
+        }
         const changed = await updateExistingProposal(
           db,
           serviceRef,

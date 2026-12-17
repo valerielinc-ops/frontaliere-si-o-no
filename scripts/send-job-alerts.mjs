@@ -155,6 +155,7 @@ import {
   stableJobId,
 } from '../functions/src/lib/jobEmailRanking.js';
 import { appendJobRankingParams } from '../functions/src/lib/jobEmailRankingLinks.js';
+import { isSingleEmployerAlert } from '../functions/src/lib/employerCap.js';
 import { buildRankingJobsManifest, recordJobEmailImpressions, resolveRankingImpressionsMode } from '../functions/src/lib/jobEmailRankingStore.js';
 import { RANKING_PERSONALIZATION_OPT_OUT_FIELD, affinityRankingContext } from '../functions/src/lib/jobEmailAffinity.js';
 import { loadJobEmailAffinityProfiles } from '../functions/src/lib/jobEmailAffinityStore.js';
@@ -482,6 +483,7 @@ async function rankLiveJobsForEmail(
 ) {
   const excludedUrls = new Set();
   const checkedUrls = new Set();
+  const inspectedByUrl = new Map();
   let ranked = initialRanked;
 
   const inspectWithinBudget = async (jobs) => {
@@ -523,7 +525,20 @@ async function rankLiveJobsForEmail(
     }
     if (ranked.length === 0) return [];
 
-    const result = await inspectWithinBudget(ranked);
+    let result = await inspectWithinBudget(ranked);
+    for (const job of ranked) {
+      const url = jobPageUrl(job, locale);
+      if (url) inspectedByUrl.set(url, job);
+    }
+    // The outage rule needs a minimum sample, but with the per-employer cap a
+    // shortlist can hold fewer cards than that (3 for a dominant employer).
+    // After a replacement round, judge the live ratio on everything inspected
+    // so far (cached answers, no new request) so an outage is still
+    // recognised instead of emptying the email.
+    if (!result.failOpen && inspectedByUrl.size > ranked.length) {
+      const cumulative = await inspectLiveJobs([...inspectedByUrl.values()], locale, cache, { check, maxNewChecks: 0, failOpen });
+      if (cumulative.failOpen) result = cumulative;
+    }
     if (result.failOpen) {
       // A dead top-ten shortlist is not enough evidence of a transient
       // network failure: the lower-ranked pool may contain the live cards
@@ -3034,9 +3049,9 @@ function planAlertMatch(alert, {
 
   // Per-company cap: at most 2 jobs per company in the surfaced list. Without
   // this, recency-sorted location-only alerts produce 9/10 cards from the same
-  // employer (e.g. all EOC) — visually monotone. Overflow jobs are kept in
-  // `remainder` and appended after the cap is exhausted, so the user still
-  // sees the count when they have enough variety.
+  // employer (e.g. all EOC) — visually monotone. Overflow jobs are only moved
+  // to the tail here; the hard cap (MAX_JOBS_PER_EMPLOYER) that drops them from
+  // the email is applied by rankEmailJobs on the final order.
   const rankedAll = fastRanking ? null : diversifyJobEmployers(sorted.map((entry) => entry.job));
 
   // Graduated geo preference (#2993): for a keyword-only alert with no explicit
@@ -4431,6 +4446,8 @@ async function main() {
         affinityScorer,
         config: JOB_EMAIL_RANKING_CONFIG,
         rankingMetadata: plan.rankingMetadata,
+        // Tetto per datore, tranne negli alert creati per una sola azienda.
+        ...(isSingleEmployerAlert(alert) ? { maxPerEmployer: null } : {}),
       };
       // Prefetch only the current ranking shortlist. If a page is dead,
       // rankLiveJobsForEmail expands it one replacement at a time after the
