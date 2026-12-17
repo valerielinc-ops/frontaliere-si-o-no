@@ -22,6 +22,20 @@ service cloud.firestore {
         && request.auth.uid == 'aAqGpXr2mUQNQlio3gCxut4bBzH3';
     }
 
+    // An assisted-application order that can be worked on: charged (`paid`), or an
+    // `on_submission` order whose card is registered (`authorized`), or whose charge
+    // after sending failed (`charge_failed`, only once the application was sent).
+    // Same rule as isAssistedApplicationOrderActive() in
+    // functions/src/assistedApplicationConstants.js and as storage.rules.
+    function isAssistedApplicationOrderActive(order) {
+      return order.paymentStatus == 'paid'
+        || ('paymentOption' in order && order.paymentOption == 'on_submission'
+          && (order.paymentStatus == 'authorized'
+            || (order.paymentStatus == 'charge_failed'
+              && (('submissionStatus' in order && order.submissionStatus == 'submitted')
+                || ('submittedAt' in order && order.submittedAt != null)))));
+    }
+
     // Doc-id identity, and why both sides carry `.lower()` (#6681, follow-up of
     // #6670).
     //
@@ -1046,7 +1060,7 @@ service cloud.firestore {
       allow create: if false;
       allow update: if isSignedIn()
         && request.auth.uid == resource.data.userId
-        && resource.data.paymentStatus == 'paid'
+        && isAssistedApplicationOrderActive(resource.data)
         && resource.data.orderId == orderId
         && request.resource.data.userId == resource.data.userId
         && request.resource.data.orderId == orderId
@@ -1054,7 +1068,7 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           'applicantName', 'applicantEmail', 'applicantPhone',
           'cvStorageKey', 'cvFileName', 'coverLetterStorageKey',
-          'cvUploadedAt', 'candidateFacts',
+          'cvUploadedAt', 'candidateFacts', 'candidateLinks',
           'consentVersion', 'consentedAt', 'submissionStatus', 'submittedAt', 'updatedAt',
         ])
         // Asked with the CV (owner decision 2026-11-09): permit, passport and nationality; since 2026-11-10 also
@@ -1073,6 +1087,12 @@ service cloud.firestore {
             && request.resource.data.candidateFacts.get('noticePeriod', '') in ['', 'immediate', '1_month', '2_months', '3_months']
             && request.resource.data.candidateFacts.get('salaryExpectation', '') is string
             && request.resource.data.candidateFacts.get('salaryExpectation', '').size() <= 40))
+        // Optional links given with the CV (LinkedIn, GitHub, a site, publications): at most five. The server
+        // checks each address again before using it (functions/src/lib/candidateLinks.js).
+        && (!request.resource.data.keys().hasAny(['candidateLinks'])
+          || request.resource.data.candidateLinks == null
+          || (request.resource.data.candidateLinks is list
+            && request.resource.data.candidateLinks.size() <= 5))
         // v2 names the employer's terms accepted on the candidate's behalf; v3 (2026-11-11) adds the express request
         // to start at once and the acknowledgement of Terms 6.5 (no refund once started); v1 and v2 stay valid.
         && ((resource.data.consentVersion == null
@@ -1176,6 +1196,15 @@ service cloud.firestore {
     // client reads and writes are explicitly denied).
     match /assisted_application_job_questions/{jobHash} {
       allow read, write: if false;
+    }
+
+    // Owner-private cache of the CV-vs-posting fit verdict (and the hourly analysis counter) of the
+    // one-off assisted application. Admin SDK only; deleted with the account.
+    match /assisted_application_fit_checks/{uid} {
+      allow read, write: if false;
+      match /verdicts/{postingHash} {
+        allow read, write: if false;
+      }
     }
 
     // Per-ad analytics counters (views, apply clicks). Public increment like
@@ -1327,6 +1356,13 @@ service cloud.firestore {
       allow read, write: if false;
     }
     match /social_publish_reservations/{documentId} {
+      allow read, write: if false;
+    }
+
+    // Shadow measurements of the decision model (functions/src/lib/decisionModel.js):
+    // outcomes and a text fingerprint, never the text. Written by the Admin SDK only;
+    // `expires_at` is a TTL field (30 days).
+    match /decision_shadow/{recordId} {
       allow read, write: if false;
     }
   }

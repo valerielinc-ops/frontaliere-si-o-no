@@ -17,6 +17,7 @@ import { draftRefFor, flowRefFor, isAutomationEnabled, orderRefFor } from './ass
 import { candidateWithEdits, factSourcesNow } from './assistedApplicationCandidateEdits.js';
 import { buildCandidateAutomationEmail } from './assistedApplicationAutomationEmails.js';
 import { ASSISTED_APPLICATIONS_COLLECTION } from './assistedApplicationConstants.js';
+import { recordOutboundMail } from './assistedApplicationOutboundMail.js';
 import { ASSISTED_EMAIL_PROVIDERS, employerMailIdentity, textToHtml, replySubject } from './assistedApplicationEmployerMail.js';
 import { assistedEmailTracking, assistedMailerooRefOnSent } from './assistedApplicationEmailEvents.js';
 import {
@@ -200,6 +201,8 @@ export async function sendFollowup({ db, orderId, nowMs, sendCascade, by }) {
   // career-ops: never a phone number in a generated message.
   const text = `${pending.body}\n\n${[identity.name, replyTo].filter(Boolean).join('\n')}`;
   const messageId = claimed.messageId;
+  // Our own id (aa-… for the application): on the candidate's own address the reply is tied to this order by it.
+  const ownMessageId = `<fu-${String(orderId).replace(/[^A-Za-z0-9_-]/g, '')}-${pending.n}-${nowMs}@candidature.frontaliereticino.ch>`;
   const { failed, sent } = await sendCascade([{
     payload: {
       from,
@@ -208,7 +211,7 @@ export async function sendFollowup({ db, orderId, nowMs, sendCascade, by }) {
       text,
       html: textToHtml(text),
       replyTo,
-      ...(messageId ? { headers: { 'In-Reply-To': messageId, References: messageId } } : {}),
+      headers: { 'Message-ID': ownMessageId, ...(messageId ? { 'In-Reply-To': messageId, References: messageId } : {}) },
       // Sent in the candidate's name: no link rewriting and no open pixel.
       tracking: false,
       openTracking: false,
@@ -225,6 +228,7 @@ export async function sendFollowup({ db, orderId, nowMs, sendCascade, by }) {
     await update(db, orderId, claimed, { state: 'awaiting_candidate', pending: { ...pending, attempts: pending.attempts + 1 }, dueAt: retryAt }, { event: 'send_failed', n: pending.n }, nowMs, retryAt);
     return { ok: false, error: 'send_failed' };
   }
+  await recordOutboundMail(db, orderId, { messageIds: [ownMessageId], to: claimed.to, subject: pending.subject, at: nowMs });
   const next = followupDueAt(claimed.submittedAt, pending.n + 1);
   // A follow-up approved late never makes the next one leave the same day.
   const nextDue = next ? Math.max(next, nowMs + 3 * DAY_MS) : null;

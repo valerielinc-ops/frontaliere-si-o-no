@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "dogana-attese-settimana",
+  "kind": "border",
+  "day": "2026-12-17",
+  "sourceUrl": "https://frontaliereticino.ch/",
+  "sourceLabel": "frontaliereticino.ch · storico attese ai valichi, 10-17 dicembre",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Quanto aspetti davvero alla dogana? Abbiamo guardato le attese di una settimana ai valichi del Ticino.",
+      "show": { "kicker": "DOGANA", "title": "Dove si aspetta di più al confine?" },
+      "emphasis": ["davvero", "settimana"]
+    },
+    {
+      "type": "map",
+      "say": "Nell'ora di punta, a Chiasso Brogeda l'attesa media è di cinque minuti. A Gaggiolo, di nuovo cinque. A Chiasso strada, tre. A Bizzarone e Ponte Tresa, due.",
+      "show": {
+        "title": "Attesa media nell'ora di punta",
+        "pins": [
+          { "place": "Chiasso-Brogeda", "value": "5 min", "tone": "warn" },
+          { "place": "Gaggiolo", "value": "5 min", "tone": "warn" },
+          { "place": "Chiasso-Strada", "value": "3 min", "tone": "ok" },
+          { "place": "Bizzarone", "value": "2 min", "tone": "ok" },
+          { "place": "Ponte Tresa", "value": "2 min", "tone": "ok" }
+        ]
+      },
+      "emphasis": ["cinque", "tre", "due"]
+    },
+    {
+      "type": "number",
+      "say": "Il picco più alto della settimana è a Brogeda, alle sette del mattino: oltre cinque minuti in media.",
+      "show": { "label": "minuti a Brogeda alle 7 del mattino", "value": 5.4, "unit": "min", "decimals": 1, "note": "media 10-17 dicembre" },
+      "emphasis": ["Brogeda", "sette"]
+    },
+    {
+      "type": "compare",
+      "say": "Se parti presto, al mattino ti conviene Ponte Tresa, che resta sotto i due minuti, rispetto a Brogeda con più di cinque.",
+      "show": {
+        "title": "Ora di punta a confronto",
+        "left": { "label": "Ponte Tresa", "value": 1.8, "unit": "min", "note": "picco mattina" },
+        "right": { "label": "Brogeda", "value": 5.4, "unit": "min", "note": "picco mattina" }
+      },
+      "emphasis": ["presto", "Ponte"]
+    },
+    {
+      "type": "steps",
+      "say": "Per risparmiare tempo: controlla le attese prima di partire, scegli il valico meno carico e parti fuori dall'ora di punta.",
+      "show": { "title": "Come evitare la coda", "items": ["Controlla le attese prima di partire", "Scegli il valico meno carico", "Evita l'ora di punta"] },
+      "emphasis": ["controlla", "scegli", "evita"]
+    },
+    {
+      "type": "outro",
+      "say": "Che valico usi tu ogni mattina? Scrivilo nei commenti e trovi le attese aggiornate sul sito.",
+      "show": { "question": "Che valico usi tu?", "cta": "Attese ai valichi in tempo reale", "next": ["Mappa dei valichi", "Traffico oggi"] },
+      "emphasis": ["valico"]
+    }
+  ],
+  "caption": "Le attese ai valichi del Ticino nell'ora di punta, media di una settimana (10-17 dicembre 2026).",
+  "hashtags": ["frontalieri", "ticino", "dogana", "valichi", "chiasso"]
+}

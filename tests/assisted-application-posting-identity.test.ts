@@ -11,7 +11,9 @@ import {
   isRoleHeading,
   namesAnotherEmployer,
   postingDocumentHostBound,
+  postingDocumentHostMatch,
   postingDocumentIdentity,
+  postingDocumentSharedCareerHost,
   postingMatch,
   startsApplication,
 } from '../scripts/assisted-application/lib/portal/portal.mjs';
@@ -280,6 +282,11 @@ describe('ECAM general notice (CVRDEqJ3): a posting published as a PDF', () => {
     // The short form alone is initials: still no match.
     expect(postingMatch('Lavora con ECAM', job)).toBe('mismatch');
     expect(postingDocumentIdentity(notice, job)).toBe(true);
+    // Single-line PDF extraction (e.g. unpdf mergePages) retains the opening heading within the first 240 chars.
+    const collapsedNotice = notice.replace(/\n+/g, ' ');
+    expect(collapsedNotice.length).toBeGreaterThan(200);
+    expect(postingDocumentIdentity(collapsedNotice, job)).toBe(true);
+    expect(postingDocumentIdentity(`${'Dettagli preliminari sulla sede e condizioni generali di lavoro. '.repeat(5)}${collapsedNotice}`, job)).toBe(false);
     // Last year's notice at the same address, another employer's or another role's is not the order's.
     expect(postingDocumentIdentity(notice.replaceAll('2026', '2025'), job)).toBe(false);
     expect(postingDocumentIdentity(notice.replaceAll('Ente Case Anziani Mendrisiotto', 'Fondazione Altra Casa'), job)).toBe(false);
@@ -398,6 +405,55 @@ describe('ECAM general notice (CVRDEqJ3): a posting published as a PDF', () => {
     expect(formPostingMatch(formText.replace('RAPPORTO DI LAVORO CON L\'ECAM', 'RAPPORTO DI LAVORO CON ECAM Holding Altrove'), job, options)).toBe('mismatch');
     expect(formPostingMatch(formText.replace('RAPPORTO DI LAVORO CON L\'ECAM', 'RAPPORTO DI LAVORO CON ECAM Altrove'), job, options)).toBe('mismatch');
     expect(formPostingMatch(`Candidatura — Casa Anziani Altrove\n${formText}`, job, options)).toBe('mismatch');
+  });
+
+  it('binds a fieldless career host linking several PDFs alongside one shared employer-owned application CTA', async () => {
+    const secondNotice = {
+      text: 'Concorso Capostruttura',
+      href: 'https://www.ecam.swiss/wp-content/uploads/2026/03/Concorso-capostruttura-2026.pdf',
+    };
+    const multiNoticeLinks = [...hostLinks, secondNotice];
+    expect(postingDocumentHostBound(host(multiNoticeLinks), { pageUrl: career, postingUrl, applyUrl: career })).toBe(false);
+    expect(postingDocumentSharedCareerHost(host(multiNoticeLinks), {
+      pageUrl: career, postingUrl, applyUrl: career, job,
+    })).toBe(true);
+    const matched = await postingDocumentHostMatch(host(multiNoticeLinks), {
+      applyUrl: career,
+      postingUrl,
+      job,
+      readPostingDocument: async () => ({ text: notice }),
+    }, career);
+    expect(matched).toEqual({ read: true, identity: true, sharedHost: true });
+
+    // Never opens when interactive form fields, a second CTA, or an unrelated off-host target exist.
+    expect(postingDocumentSharedCareerHost({
+      ...host(multiNoticeLinks),
+      fields: [{ id: 'q', kind: 'text', inputType: 'text', label: 'Nome' }],
+    }, { pageUrl: career, postingUrl, applyUrl: career, job })).toBe(false);
+    expect(postingDocumentSharedCareerHost(host([
+      ...multiNoticeLinks,
+      { text: 'Candidati', href: 'https://dms.ecam.swiss/DocuWare/Forms/spontanea' },
+    ]), { pageUrl: career, postingUrl, applyUrl: career, job })).toBe(false);
+    expect(postingDocumentSharedCareerHost(host([
+      { text: 'cliccando qui', href: postingUrl },
+      { text: 'Inviate la vostra candidatura', href: 'https://jobs.unrelated.example/apply' },
+      secondNotice,
+    ]), { pageUrl: career, postingUrl, applyUrl: career, job })).toBe(false);
+  });
+
+  it('ignores subordinate workplace phrases in body text on the employer host while catching real employer conflicts', () => {
+    const onHostPage = [
+      'Concorso generale permanente 2026',
+      'Opportunità d’impiego · Ente Case Anziani Mendrisiotto',
+      'Un posto a Capostruttura presso la Casa Anziani Santa Lucia (Mendrisio).',
+      'Un posto per personale di cura presso l’Istituto San Martino.',
+      career,
+    ].join('\n');
+    expect(namesAnotherEmployer(onHostPage, job, { hostBrandWords: ['ecam'] })).toBe(false);
+    // Same phrase without host brand ownership or carrying a legal form / other-employer marker remains flagged.
+    expect(namesAnotherEmployer(onHostPage, job)).toBe(true);
+    expect(namesAnotherEmployer(onHostPage.replace('Casa Anziani Santa Lucia', 'Casa Anziani Santa Lucia SA'), job, { hostBrandWords: ['ecam'] })).toBe(true);
+    expect(namesAnotherEmployer(onHostPage.replace('Casa Anziani Santa Lucia', 'altra Casa Anziani Santa Lucia'), job, { hostBrandWords: ['ecam'] })).toBe(true);
   });
 
   it('binds an employer career posting requisition segment (/jobs/jr134420/...) to a Workday slug entry and its Italian manual chooser', () => {

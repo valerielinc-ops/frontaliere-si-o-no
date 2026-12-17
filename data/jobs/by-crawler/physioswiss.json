@@ -2102,7 +2102,7 @@
       "slugByLocale": {
         "it": "co-direzione-physio-30-100-in-kusnacht-physio-swiss-dubendorf",
         "en": "co-direction-physio-30-100-in-kusnacht-physio-swiss-dubendorf",
-        "de": "co-leitung-physio-30-100-in-kusnacht-8600-dubendorf-physioswiss-ch",
+        "de": "co-leitung-physio-30-100-in-kusnacht-physio-swiss-dubendorf",
         "fr": "co-direction-physio-30-100-a-kusnacht-physio-swiss-dubendorf"
       },
       "company": "Physio swiss",
@@ -2155,6 +2155,9 @@
           "co-leitung-physio-30-100-in-kusnacht-8600-dubendorf-physioswiss-ch"
         ],
         "fr": [
+          "co-leitung-physio-30-100-in-kusnacht-8600-dubendorf-physioswiss-ch"
+        ],
+        "de": [
           "co-leitung-physio-30-100-in-kusnacht-8600-dubendorf-physioswiss-ch"
         ]
       },
@@ -2707,7 +2710,7 @@
       "slugByLocale": {
         "it": "fisioterapista-a-80-100-physio-swiss-st-gallen",
         "en": "physiotherapist-a-80-100-physio-swiss-st-gallen",
-        "de": "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch",
+        "de": "physiotherapeut-in-a-80-100-physio-swiss-st-gallen",
         "fr": "physiotherapeute-en-a-80-100-physio-swiss-st-gallen"
       },
       "company": "Physio swiss",
@@ -2753,15 +2756,14 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-a-80-100-physio-swiss-st-gallen"
+          "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch"
         ],
         "it": [
           "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch"
         ]
       },
       "previousSlugs": [
-        "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch",
-        "physiotherapeut-in-a-80-100-physio-swiss-st-gallen"
+        "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch"
       ],
       "firstSeenAt": "2026-10-29T14:41:46.657Z",
       "salaryMin": 57500,
@@ -3294,7 +3296,7 @@
       "slugByLocale": {
         "it": "dipl-terapeuta-fisica-nel-40-100-a-bellach-so-physio-swiss-bellach-47fd5f4dc3",
         "en": "certified-physiotherapist-40-100-in-bellach-so-physio-swiss-bellach",
-        "de": "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512",
+        "de": "dipl-physiotherapeut-in-40-100-in-bellach-so-physio-swiss-bellach",
         "fr": "dipl-physiotherapeute-dans-40-100-a-bellach-so-physio-swiss-bellach"
       },
       "company": "Physio swiss",
@@ -3340,7 +3342,7 @@
       "previousSlugsByLocale": {
         "de": [
           "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-physioswiss-ch",
-          "dipl-physiotherapeut-in-40-100-in-bellach-so-physio-swiss-bellach"
+          "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512"
         ],
         "it": [
           "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512",
@@ -3351,8 +3353,7 @@
       "previousSlugs": [
         "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512",
         "dipl-terapeuta-fisica-nel-40-100-a-bellach-so-physio-swiss-bellach",
-        "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-physioswiss-ch",
-        "dipl-physiotherapeut-in-40-100-in-bellach-so-physio-swiss-bellach"
+        "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-physioswiss-ch"
       ],
       "firstSeenAt": "2026-10-29T14:41:46.654Z",
       "salaryMin": 68500,
@@ -11117,9 +11118,9 @@
       "slug": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
       "slugByLocale": {
         "it": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
-        "en": "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
+        "en": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau",
         "de": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "fr": "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
+        "fr": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -11163,17 +11164,18 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+        "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
+        "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss"
         ],
         "en": [
-          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+          "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau"
         ],
         "fr": [
-          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+          "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
         ]
       },
       "firstSeenAt": "2026-12-02T15:23:09.589Z",
@@ -12146,7 +12148,7 @@
       "slugByLocale": {
         "it": "fisioterapeuta-physio-swiss-hasliberg-hohfluh",
         "en": "physiotherapist-m-f-physio-swiss-hasliberg-hohfluh",
-        "de": "physiotherapeut-in-6083-hasliberg-hohfluh-physioswiss-ch",
+        "de": "physiotherapeut-in-physio-swiss-hasliberg-hohfluh",
         "fr": "physiotherapeute-physio-swiss-hasliberg-hohfluh"
       },
       "company": "Physio swiss",
@@ -12192,7 +12194,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-physio-swiss-hasliberg-hohfluh"
+          "physiotherapeut-in-6083-hasliberg-hohfluh-physioswiss-ch"
         ],
         "it": [
           "physiotherapeut-in-6083-hasliberg-hohfluh-physioswiss-ch",
@@ -14699,7 +14701,7 @@
       "slugByLocale": {
         "it": "fisio-30-100-in-kusnacht-physio-swiss-dubendorf",
         "en": "physiotherapist-30-100-in-kusnacht-physio-swiss-dubendorf",
-        "de": "physio-30-100-in-kusnacht-8600-dubendorf-physioswiss-ch",
+        "de": "physio-30-100-in-kusnacht-physio-swiss-dubendorf",
         "fr": "physio-30-100-a-kusnacht-physio-swiss-dubendorf"
       },
       "company": "Physio swiss",
@@ -14748,6 +14750,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "physio-30-100-in-kusnacht-8600-dubendorf-physioswiss-ch"
+        ],
+        "de": [
           "physio-30-100-in-kusnacht-8600-dubendorf-physioswiss-ch"
         ]
       },
@@ -15663,7 +15668,7 @@
       "slugByLocale": {
         "it": "physiotherapeut-in-physio-swiss-st-gallen",
         "en": "physiotherapeut-in-physio-swiss-st-gallen",
-        "de": "physiotherapeut-in-9007-st-gallen-physioswiss-ch",
+        "de": "physiotherapeut-in-physio-swiss-st-gallen",
         "fr": "physiotherapeut-in-physio-swiss-st-gallen"
       },
       "company": "Physio swiss",
@@ -15709,15 +15714,14 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-physio-swiss-st-gallen"
+          "physiotherapeut-in-9007-st-gallen-physioswiss-ch"
         ],
         "it": [
           "physiotherapeut-in-9007-st-gallen-physioswiss-ch"
         ]
       },
       "previousSlugs": [
-        "physiotherapeut-in-9007-st-gallen-physioswiss-ch",
-        "physiotherapeut-in-physio-swiss-st-gallen"
+        "physiotherapeut-in-9007-st-gallen-physioswiss-ch"
       ],
       "firstSeenAt": "2026-10-29T14:41:46.645Z",
       "salaryMin": 57500,
@@ -16081,7 +16085,7 @@
       "slugByLocale": {
         "it": "fisioterapista-ricercato-60-80-physio-swiss-8280-kreuzlingen",
         "en": "physiotherapist-sought-60-80-physio-swiss-8280-kreuzlingen",
-        "de": "physiotherapeutin-gesucht-60-80-8280-kreuzlingen-physioswiss-ch",
+        "de": "physiotherapeutin-gesucht-60-80-physio-swiss-kreuzlingen",
         "fr": "physiotherapeute-recherche-60-80-physio-swiss-8280-kreuzlingen"
       },
       "company": "Physio swiss",
@@ -16127,7 +16131,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeutin-gesucht-60-80-physio-swiss-kreuzlingen"
+          "physiotherapeutin-gesucht-60-80-8280-kreuzlingen-physioswiss-ch"
         ],
         "it": [
           "physiotherapeutin-gesucht-60-80-8280-kreuzlingen-physioswiss-ch",
@@ -16506,7 +16510,7 @@
       "slugByLocale": {
         "it": "fisioterapista-physio-swiss-6460-altdorf",
         "en": "physiotherapeut-in-physio-swiss-altdorf",
-        "de": "physiotherapeut-in-6460-altdorf-physioswiss-ch",
+        "de": "physiotherapeut-in-physio-swiss-altdorf",
         "fr": "physiotherapeut-in-physio-swiss-altdorf"
       },
       "company": "Physio swiss",
@@ -16551,7 +16555,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-physio-swiss-altdorf"
+          "physiotherapeut-in-6460-altdorf-physioswiss-ch"
         ],
         "it": [
           "physiotherapeut-in-6460-altdorf-physioswiss-ch",
@@ -16673,7 +16677,7 @@
       "slugByLocale": {
         "it": "terapeuta-fisica-nel-70-100-ricercato-physio-swiss-9014-st-gallen",
         "en": "physiotherapist-70-100-wanted-physio-swiss-9014-st-gallen",
-        "de": "physiotherapeut-in-70-100-gesucht-9014-st-gallen-physioswiss-ch",
+        "de": "physiotherapeut-in-70-100-gesucht-physio-swiss-st-gallen",
         "fr": "physiotherapeute-dans-70-a-100-recherche-physio-swiss-9014-st-gallen"
       },
       "company": "Physio swiss",
@@ -16719,7 +16723,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-70-100-gesucht-physio-swiss-st-gallen"
+          "physiotherapeut-in-70-100-gesucht-9014-st-gallen-physioswiss-ch"
         ],
         "it": [
           "physiotherapeut-in-70-100-gesucht-9014-st-gallen-physioswiss-ch",
@@ -17099,7 +17103,7 @@
       "slugByLocale": {
         "it": "fisioterapista-con-specializzazione-in-fisioterapia-del-pavimento-pelvico-60-80-physio-swiss-8152-opfikon",
         "en": "physiotherapist-with-focus-on-pelvic-floor-physiotherapy-60-80-physio-swiss-8152-opfikon",
-        "de": "physiotherapeut-in-mit-schwerpunkt-beckenbodenphysiotherapie-60-80-8152-opfikon",
+        "de": "physiotherapeut-in-mit-schwerpunkt-beckenbodenphysiotherapie-60-80-physio-swiss-opfikon",
         "fr": "physiotherapeute-en-mettant-l-accent-sur-la-physiotherapie-pelvienne-au-sol-60-80-physio-swiss-8152-opfikon"
       },
       "company": "Physio swiss",
@@ -17145,7 +17149,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-mit-schwerpunkt-beckenbodenphysiotherapie-60-80-physio-swiss-opfikon"
+          "physiotherapeut-in-mit-schwerpunkt-beckenbodenphysiotherapie-60-80-8152-opfikon"
         ],
         "it": [
           "physiotherapeut-in-mit-schwerpunkt-beckenbodenphysiotherapie-60-80-8152-opfikon",
@@ -17351,7 +17355,7 @@
       "slugByLocale": {
         "it": "fisioterapista-physio-swiss-8038-zurich",
         "en": "self-employed-physiotherapist-physio-swiss-8038-zurich",
-        "de": "selbststandiger-physiotherapeut-8038-zurich-physioswiss-ch",
+        "de": "selbststandiger-physiotherapeut-physio-swiss-zurich",
         "fr": "physiotherapeute-independant-physio-swiss-8038-zurich"
       },
       "company": "Physio swiss",
@@ -17397,7 +17401,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "selbststandiger-physiotherapeut-physio-swiss-zurich"
+          "selbststandiger-physiotherapeut-8038-zurich-physioswiss-ch"
         ],
         "it": [
           "selbststandiger-physiotherapeut-8038-zurich-physioswiss-ch",
@@ -17695,7 +17699,7 @@
       "slugByLocale": {
         "it": "physio-murten-gmbh-sta-cercando-fisioterapista-40-100-physio-swiss-physio-murten-gmbh",
         "en": "physio-murten-gmbh-is-looking-for-physiotherapist-40-100-physio-swiss-physio-murten-gmbh",
-        "de": "physio-murten-gmbh-sucht-physiotherapeutin-40-100-physio-murten-gmbh-physioswiss-ch",
+        "de": "physio-murten-gmbh-sucht-physiotherapeutin-40-100-physio-swiss-murten",
         "fr": "physio-murten-gmbh-recherche-un-physiotherapeute-40-100-physio-swiss-physio-murten-gmbh"
       },
       "company": "Physio swiss",
@@ -17740,7 +17744,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physio-murten-gmbh-sucht-physiotherapeutin-40-100-physio-swiss-murten"
+          "physio-murten-gmbh-sucht-physiotherapeutin-40-100-physio-murten-gmbh-physioswiss-ch"
         ],
         "it": [
           "physio-murten-gmbh-sucht-physiotherapeutin-40-100-physio-murten-gmbh-physioswiss-ch",
@@ -18293,7 +18297,7 @@
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-80-100-come-sostituzione-per-congedo-di-maternita-o-con-assunzione-a-tempo-indeterminato",
         "en": "dipl-physical-therapist-80-100-as-a-pregnancy-representative-or-in-permanent-employment-physio-swiss-7302-landquart",
-        "de": "dipl-physiotherapeutin-80-100-als-schwangerschaftsvertretung-oder-in-festanstellung-7302",
+        "de": "dipl-physiotherapeutin-80-100-als-schwangerschaftsvertretung-oder-in-festanstellung-physio-swiss-landquart",
         "fr": "dipl-physiotherapeute-80-100-comme-representant-de-grossesse-ou-en-emploi-permanent-physio-swiss-7302-landquart"
       },
       "company": "Physio swiss",
@@ -18339,7 +18343,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "dipl-physiotherapeutin-80-100-als-schwangerschaftsvertretung-oder-in-festanstellung-physio-swiss-landquart"
+          "dipl-physiotherapeutin-80-100-als-schwangerschaftsvertretung-oder-in-festanstellung-7302"
         ],
         "it": [
           "dipl-physiotherapeutin-80-100-als-schwangerschaftsvertretung-oder-in-festanstellung-7302",
@@ -18777,7 +18781,7 @@
       "slugByLocale": {
         "it": "fisioterapista-60-100-per-nuovo-e-moderno-studio-a-wildegg-ag-physio-swiss-5103-wildegg",
         "en": "physiotherapist-60-100-for-a-new-modern-practice-in-wildegg-ag-physio-swiss-5103-wildegg",
-        "de": "physiotherapeut-in-60-100-fur-neue-moderne-praxis-in-wildegg-ag-5103-wildegg-physioswiss",
+        "de": "physiotherapeut-in-60-100-fur-neue-moderne-praxis-in-wildegg-ag-physio-swiss-wildegg",
         "fr": "physiotherapeute-60-100-pour-un-nouveau-cabinet-moderne-a-wildegg-ag-physio-swiss-5103-wildegg"
       },
       "company": "Physio swiss",
@@ -18823,7 +18827,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-60-100-fur-neue-moderne-praxis-in-wildegg-ag-physio-swiss-wildegg"
+          "physiotherapeut-in-60-100-fur-neue-moderne-praxis-in-wildegg-ag-5103-wildegg-physioswiss"
         ],
         "it": [
           "physiotherapeut-in-60-100-fur-neue-moderne-praxis-in-wildegg-ag-5103-wildegg-physioswiss",
@@ -18866,7 +18870,7 @@
       "slugByLocale": {
         "it": "lavorare-secondo-i-vostri-desideri-physio-swiss-belp",
         "en": "work-according-to-your-wishes-physio-swiss-belp",
-        "de": "arbeiten-ganz-nach-deinen-wunschen-3123-belp-physioswiss-ch",
+        "de": "arbeiten-ganz-nach-deinen-wunschen-physio-swiss-belp",
         "fr": "travaillez-selon-vos-souhaits-physio-swiss-belp"
       },
       "company": "Physio swiss",
@@ -18916,6 +18920,9 @@
       "previousSlugsByLocale": {
         "it": [
           "arbeiten-ganz-nach-deinen-wunschen-3123-belp-physioswiss-ch"
+        ],
+        "de": [
+          "arbeiten-ganz-nach-deinen-wunschen-3123-belp-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-11-09T09:55:54.151Z",
@@ -18943,7 +18950,7 @@
       "slugByLocale": {
         "it": "cercasi-fisioterapista-physio-swiss-grabs",
         "en": "physiotherapist-wanted-physio-swiss-grabs",
-        "de": "physiotherapeut-in-gesucht-9472-grabs-physioswiss-ch",
+        "de": "physiotherapeut-in-gesucht-physio-swiss-grabs",
         "fr": "physiotherapeute-recherche-physio-swiss-grabs"
       },
       "company": "Physio swiss",
@@ -18992,6 +18999,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "physiotherapeut-in-gesucht-9472-grabs-physioswiss-ch"
+        ],
+        "de": [
           "physiotherapeut-in-gesucht-9472-grabs-physioswiss-ch"
         ]
       },
@@ -19186,7 +19196,7 @@
       "slugByLocale": {
         "it": "cercasi-fisioterapista-indipendente-physio-swiss-3600-thun",
         "en": "self-employed-physiotherapist-wanted-physio-swiss-3600-thun",
-        "de": "selbstandige-r-physiotherapeut-in-gesucht-3600-thun-physioswiss-ch",
+        "de": "selbstandige-r-physiotherapeut-in-gesucht-physio-swiss-thun",
         "fr": "physiotherapeute-independant-e-recherche-e-physio-swiss-3600-thun"
       },
       "company": "Physio swiss",
@@ -19232,7 +19242,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "selbstandige-r-physiotherapeut-in-gesucht-physio-swiss-thun"
+          "selbstandige-r-physiotherapeut-in-gesucht-3600-thun-physioswiss-ch"
         ],
         "it": [
           "selbstandige-r-physiotherapeut-in-gesucht-3600-thun-physioswiss-ch",
@@ -19529,7 +19539,7 @@
       "slugByLocale": {
         "it": "gestione-gruppo-terapia-medicina-interna-80-100-physio-swiss-8091-zurich",
         "en": "group-management-therapy-internal-medicine-80-100-physio-swiss-8091-zurich",
-        "de": "gruppenleitung-therapie-innere-medizin-80-100-8091-zurich-physioswiss-ch",
+        "de": "gruppenleitung-therapie-innere-medizin-80-100-physio-swiss-zurich",
         "fr": "gestion-de-groupe-therapie-medecine-interne-80-100-physio-swiss-8091-zurich"
       },
       "company": "Physio swiss",
@@ -19575,7 +19585,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gruppenleitung-therapie-innere-medizin-80-100-physio-swiss-zurich"
+          "gruppenleitung-therapie-innere-medizin-80-100-8091-zurich-physioswiss-ch"
         ],
         "it": [
           "gruppenleitung-therapie-innere-medizin-80-100-8091-zurich-physioswiss-ch"
@@ -19588,8 +19598,7 @@
         ]
       },
       "previousSlugs": [
-        "gruppenleitung-therapie-innere-medizin-80-100-8091-zurich-physioswiss-ch",
-        "gruppenleitung-therapie-innere-medizin-80-100-physio-swiss-zurich"
+        "gruppenleitung-therapie-innere-medizin-80-100-8091-zurich-physioswiss-ch"
       ],
       "firstSeenAt": "2026-12-15T19:11:56.314Z",
       "salaryMin": 73500,
@@ -19616,7 +19625,7 @@
       "slugByLocale": {
         "it": "fisioterapista-20-100-presso-il-centro-per-anziani-rotacher-a-dietlikon-physio-swiss-8600-dubendorf",
         "en": "physiotherapist-20-100-at-rotacher-retirement-center-in-dietlikon-physio-swiss-8600-dubendorf",
-        "de": "physiotherapeut-in-20-100-im-alterszentrum-rotacher-in-dietlikon-8600-dubendorf",
+        "de": "physiotherapeut-in-20-100-im-alterszentrum-rotacher-in-dietlikon-physio-swiss-dubendorf",
         "fr": "physiotherapeute-en-20-100-au-centre-d-age-rotacher-de-dietlikon-physio-swiss-8600-dubendorf"
       },
       "company": "Physio swiss",
@@ -19662,7 +19671,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-20-100-im-alterszentrum-rotacher-in-dietlikon-physio-swiss-dubendorf"
+          "physiotherapeut-in-20-100-im-alterszentrum-rotacher-in-dietlikon-8600-dubendorf"
         ],
         "it": [
           "physiotherapeut-in-20-100-im-alterszentrum-rotacher-in-dietlikon-8600-dubendorf",
@@ -20189,7 +20198,7 @@
       "slugByLocale": {
         "it": "fisioterapista-50-90-dal-1-aprile-2027-physio-swiss-8213-neunkirch",
         "en": "physiotherapist-50-90-as-of-april-1-2027-physio-swiss-8213-neunkirch",
-        "de": "physiotherapeut-in-50-90-per-01-04-2027-8213-neunkirch-physioswiss-ch",
+        "de": "physiotherapeut-in-50-90-per-01-04-2027-physio-swiss-neunkirch",
         "fr": "physiotherapeute-dans-50-90-au-01-04-2027-physio-swiss-8213-neunkirch"
       },
       "company": "Physio swiss",
@@ -20235,7 +20244,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-50-90-per-01-04-2027-physio-swiss-neunkirch"
+          "physiotherapeut-in-50-90-per-01-04-2027-8213-neunkirch-physioswiss-ch"
         ],
         "it": [
           "physiotherapeut-in-50-90-per-01-04-2027-8213-neunkirch-physioswiss-ch",
@@ -20273,12 +20282,12 @@
     },
     {
       "id": "physioswiss-c1d33b819b5e",
-      "slug": "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon",
+      "slug": "lavoro-a-ruschlikon-fisioterapista-con-spirito-sportivo-80-100-physio-swiss-8803-ruschlikon",
       "slugByLocale": {
         "de": "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-8803-ruschlikon",
-        "it": "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon",
-        "en": "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon",
-        "fr": "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon"
+        "it": "lavoro-a-ruschlikon-fisioterapista-con-spirito-sportivo-80-100-physio-swiss-8803-ruschlikon",
+        "en": "work-in-ruschlikon-physiotherapist-with-a-sporting-spirit-80-100-physio-swiss-8803-ruschlikon",
+        "fr": "travailler-a-ruschlikon-physiotherapeute-avec-un-esprit-sportif-80-100-physio-swiss-8803-ruschlikon"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -20286,16 +20295,16 @@
       "title": "Arbeiten in Rüschlikon Physiotherapeut/in mit Sportsgeist (80-100%)",
       "titleByLocale": {
         "de": "Arbeiten in Rüschlikon Physiotherapeut/in mit Sportsgeist (80-100%)",
-        "it": "Arbeiten in Rüschlikon Physiotherapeut/in con Sportsgeist (80-100%)",
-        "en": "Arbeiten in Rüschlikon Physiotherapeut/in mit Sportsgeist (80-100%)",
-        "fr": "Arbeiten in Rüschlikon Physiotherapeut/in mit Sportsgeist (80-100%)"
+        "it": "Lavoro a Rüschlikon: fisioterapista con spirito sportivo (80-100%)",
+        "en": "Work in Rüschlikon: Physiotherapist with a sporting spirit (80-100%)",
+        "fr": "Travailler à Rüschlikon : physiothérapeute avec un esprit sportif (80-100%)"
       },
       "description": "Home Stellenbörse Arbeiten in Rüschlikon Physiotherapeut/in mit Sportsgeist (80-100%)\nZurück zur Übersicht\nNr. J-505513\n16. Dezember 2026\nArbeiten in Rüschlikon Physiotherapeut/in mit Sportsgeist (80-100%)\nVerstärke unser Team und begleite Menschen zurück zur Genesung\nRüschlikon, Zürich / Schaffhausen\nMitarbeit\nBefristet oder unbefristet\n80–100%\nStellenantritt: Sofort\nAllgemeine Physiotherapie\nKontaktangaben\nArbeitgeber\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nWebsite\nArbeitsort\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nKanton: Zürich\nWebsite\nzum Stellenbeschrieb\nStellenbezeichnung\nWIR SUCHEN EINE PHYSIOTHERAPEUTIN ODER EINEN PHYSIOTHERAPEUTEN (80–100%)\nDie Therasport AG vereint Physiotherapie und Fitness unter einem Dach. An unseren drei Standorten in Rüschlikon, Langnau am Albis und Zürich (Kreuzplatz) behandeln und betreuen unsere Physiotherapeutinnen und Physiotherapeuten sowie Fitnessinstruktoren. Patientinnen, Patienten und Trainierende nach aktuellen Erkenntnissen aus Medizin und Trainingslehre, von der Rehabilitation über die Sportphysiotherapie bis zur medizinischen Trainingstherapie.\nFür unser Team am Standort Rüschlikon suchen wir per sofort oder nach Vereinbarung eine Physiotherapeutin oder einen Physiotherapeuten (80 bis 100 %).\nMODERNE PHYSIO BRAUCHT GUTE TOOLS\nWir möchten nicht, dass du alles aus dem Bauch heraus entscheiden musst. Deshalb investieren wir bewusst in Qualität, Technologie und evidenzbasiertes Arbeiten. Bei Therasport arbeiten wir unter anderem mit:\nCenplex: unsere digitale Praxissoftware für eine strukturierte und effiziente Organisation rund um Patienten, Termine und Dokumentation.\nPhysio Meets Science App: unterstützt dich dabei, aktuelle wissenschaftliche Erkenntnisse unkompliziert in deinen Praxisalltag zu integrieren.\nVALD: objektive Mess- und Testsysteme, mit denen wir Kraft, Leistungsfähigkeit und Reha-Fortschritte erfassen und Entscheidungen datenbasiert unterstützen.\nPhysioTec: für individuelle, professionelle Übungsprogramme, die du deinen Patientinnen und Patienten einfach mitgeben und an den Reha-Verlauf anpassen kannst.\nTechnologie ersetzt bei uns keine gute Physiotherapie. Sie hilft dir, sie noch besser zu machen. Und natürlich bist du damit nicht allein: Fachlicher Austausch, Supervisionen und gegenseitige Unterstützung gehören bei uns genauso zum Qualitätsverständnis wie moderne Tools.\nWEN WIR SUCHEN\nOb du gerade ins Berufsleben startest oder bereits mehrere Jahre Erfahrung mitbringst, ist für uns zweitrangig. Viel wichtiger ist, dass du Freude daran hast, Menschen in Bewegung zu bringen und dich fachlich weiterzuentwickeln.\nDu …\narbeitest gerne aktiv, individuell und evidenzbasiert\ngehst empathisch und professionell mit deinen Patientinnen und Patienten um\nübernimmst Verantwortung und organisierst dich zuverlässig\nbist neugierig und möchtest dich fachlich weiterentwickeln\ndenkst mit und bringst gerne eigene Ideen ein\nhast Lust auf ein Team, das Wissen teilt und sich gegenseitig unterstützt\nErfahrung in Sportphysiotherapie, Manueller Therapie, Triggerpunkttherapie oder MTT ist willkommen, aber kein Muss.\nWas wir voraussetzen:\n- Abgeschlossenes Studium bzw. Diplom in Physiotherapie\n- SRK-Anerkennung (bei ausländischem Diplom) inkl. GLN-Nummer.\n- Gutes Deutsch (mindestens B2)\nGUTE ARBEIT VERDIENT GUTE BEDINGUNGEN\nUnd deshalb bekommst du bei uns mehr als nur einen Arbeitsplatz.\n✔ CHF 2'000.– Startbonus nach erfolgreicher Probezeit\n✔ Mindestens 5 Wochen Ferien\n✔ 1 Weiterbildungswoche plus finanzielle Unterstützung für deine fachliche Entwicklung\n✔ Regelmässige Supervisionen und fachlicher Austausch\n✔ Zugang zu modernen Tools, Assessments und evidenzbasierten Ressourcen\n✔ Kostenloses Fitness-Abo an allen Therasport Standorten\n✔ Flexible Arbeitszeiten und digitale Abläufe\n✔ Attraktive Konditionen bei unserem Partner AXA\n✔ Theracars: Wenn verfügbar, kannst du unser Auto am Wochenende kostenlos ausleihen\n✔ Jährliches Sommer- und Winterfest\n✔ gemeinsames Mittagessen alle 7 Wochen\n✔ Ein sicherer Arbeitsplatz\n✔ Und vor allem: ein Team, das gemeinsam gute Physio machen will\nDEIN ARBEITSPLATZ IN RÜSCHLIKON\nDu arbeitest einen Katzensprung entfernt vom Bahnhof Rüschlikon und der Zürichsee ist auch in nächster Nähe.\nPASST THERASPORT ZU DIR?\nDann schick uns deinen Lebenslauf an [email protected] .\nAlles Weitere besprechen wir gerne persönlich.\nBis bald!\nIhr Arbeitgeber\nTherasport AG\nAlle unsere Praxen teilen dieselbe Vision: Wir wollen weiterhin die beste Wahl für Therapie und Gesundheit sein\nIn 3 modernen Praxen an bester Lage in Zürich, Langnau und Rüschlikon behandeln wir Patienten nach den neuesten wissenschaftlichen Erkenntnissen in der Physiotherapie. Zentral bei uns ist die Kombination von Therapie, Prävention und Rehabilitation. Unsere gesamte Infrastruktur ist darauf ausgerichtet die Zeit mit unseren Patienten und Kunden bestmöglich zu nutzen und gesetzte Ziele gemeinsam zu erreichen.\nAdresse\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nWebsite",
       "descriptionByLocale": {
         "de": "Home Stellenbörse Arbeiten in Rüschlikon Physiotherapeut/in mit Sportsgeist (80-100%)\nZurück zur Übersicht\nNr. J-505513\n16. Dezember 2026\nArbeiten in Rüschlikon Physiotherapeut/in mit Sportsgeist (80-100%)\nVerstärke unser Team und begleite Menschen zurück zur Genesung\nRüschlikon, Zürich / Schaffhausen\nMitarbeit\nBefristet oder unbefristet\n80–100%\nStellenantritt: Sofort\nAllgemeine Physiotherapie\nKontaktangaben\nArbeitgeber\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nWebsite\nArbeitsort\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nKanton: Zürich\nWebsite\nzum Stellenbeschrieb\nStellenbezeichnung\nWIR SUCHEN EINE PHYSIOTHERAPEUTIN ODER EINEN PHYSIOTHERAPEUTEN (80–100%)\nDie Therasport AG vereint Physiotherapie und Fitness unter einem Dach. An unseren drei Standorten in Rüschlikon, Langnau am Albis und Zürich (Kreuzplatz) behandeln und betreuen unsere Physiotherapeutinnen und Physiotherapeuten sowie Fitnessinstruktoren. Patientinnen, Patienten und Trainierende nach aktuellen Erkenntnissen aus Medizin und Trainingslehre, von der Rehabilitation über die Sportphysiotherapie bis zur medizinischen Trainingstherapie.\nFür unser Team am Standort Rüschlikon suchen wir per sofort oder nach Vereinbarung eine Physiotherapeutin oder einen Physiotherapeuten (80 bis 100 %).\nMODERNE PHYSIO BRAUCHT GUTE TOOLS\nWir möchten nicht, dass du alles aus dem Bauch heraus entscheiden musst. Deshalb investieren wir bewusst in Qualität, Technologie und evidenzbasiertes Arbeiten. Bei Therasport arbeiten wir unter anderem mit:\nCenplex: unsere digitale Praxissoftware für eine strukturierte und effiziente Organisation rund um Patienten, Termine und Dokumentation.\nPhysio Meets Science App: unterstützt dich dabei, aktuelle wissenschaftliche Erkenntnisse unkompliziert in deinen Praxisalltag zu integrieren.\nVALD: objektive Mess- und Testsysteme, mit denen wir Kraft, Leistungsfähigkeit und Reha-Fortschritte erfassen und Entscheidungen datenbasiert unterstützen.\nPhysioTec: für individuelle, professionelle Übungsprogramme, die du deinen Patientinnen und Patienten einfach mitgeben und an den Reha-Verlauf anpassen kannst.\nTechnologie ersetzt bei uns keine gute Physiotherapie. Sie hilft dir, sie noch besser zu machen. Und natürlich bist du damit nicht allein: Fachlicher Austausch, Supervisionen und gegenseitige Unterstützung gehören bei uns genauso zum Qualitätsverständnis wie moderne Tools.\nWEN WIR SUCHEN\nOb du gerade ins Berufsleben startest oder bereits mehrere Jahre Erfahrung mitbringst, ist für uns zweitrangig. Viel wichtiger ist, dass du Freude daran hast, Menschen in Bewegung zu bringen und dich fachlich weiterzuentwickeln.\nDu …\narbeitest gerne aktiv, individuell und evidenzbasiert\ngehst empathisch und professionell mit deinen Patientinnen und Patienten um\nübernimmst Verantwortung und organisierst dich zuverlässig\nbist neugierig und möchtest dich fachlich weiterentwickeln\ndenkst mit und bringst gerne eigene Ideen ein\nhast Lust auf ein Team, das Wissen teilt und sich gegenseitig unterstützt\nErfahrung in Sportphysiotherapie, Manueller Therapie, Triggerpunkttherapie oder MTT ist willkommen, aber kein Muss.\nWas wir voraussetzen:\n- Abgeschlossenes Studium bzw. Diplom in Physiotherapie\n- SRK-Anerkennung (bei ausländischem Diplom) inkl. GLN-Nummer.\n- Gutes Deutsch (mindestens B2)\nGUTE ARBEIT VERDIENT GUTE BEDINGUNGEN\nUnd deshalb bekommst du bei uns mehr als nur einen Arbeitsplatz.\n✔ CHF 2'000.– Startbonus nach erfolgreicher Probezeit\n✔ Mindestens 5 Wochen Ferien\n✔ 1 Weiterbildungswoche plus finanzielle Unterstützung für deine fachliche Entwicklung\n✔ Regelmässige Supervisionen und fachlicher Austausch\n✔ Zugang zu modernen Tools, Assessments und evidenzbasierten Ressourcen\n✔ Kostenloses Fitness-Abo an allen Therasport Standorten\n✔ Flexible Arbeitszeiten und digitale Abläufe\n✔ Attraktive Konditionen bei unserem Partner AXA\n✔ Theracars: Wenn verfügbar, kannst du unser Auto am Wochenende kostenlos ausleihen\n✔ Jährliches Sommer- und Winterfest\n✔ gemeinsames Mittagessen alle 7 Wochen\n✔ Ein sicherer Arbeitsplatz\n✔ Und vor allem: ein Team, das gemeinsam gute Physio machen will\nDEIN ARBEITSPLATZ IN RÜSCHLIKON\nDu arbeitest einen Katzensprung entfernt vom Bahnhof Rüschlikon und der Zürichsee ist auch in nächster Nähe.\nPASST THERASPORT ZU DIR?\nDann schick uns deinen Lebenslauf an [email protected] .\nAlles Weitere besprechen wir gerne persönlich.\nBis bald!\nIhr Arbeitgeber\nTherasport AG\nAlle unsere Praxen teilen dieselbe Vision: Wir wollen weiterhin die beste Wahl für Therapie und Gesundheit sein\nIn 3 modernen Praxen an bester Lage in Zürich, Langnau und Rüschlikon behandeln wir Patienten nach den neuesten wissenschaftlichen Erkenntnissen in der Physiotherapie. Zentral bei uns ist die Kombination von Therapie, Prävention und Rehabilitation. Unsere gesamte Infrastruktur ist darauf ausgerichtet die Zeit mit unseren Patienten und Kunden bestmöglich zu nutzen und gesetzte Ziele gemeinsam zu erreichen.\nAdresse\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nWebsite",
-        "it": "Home Stellenbörse Arbeiten in Rüschlikon Physiotherapeut/in mit Sportsgeist (80-100%)\nZurück zur Übersicht\nNr. J-505513\n16. Dezember 2026\nArbeiten in Rüschlikon Physiotherapeut/in mit Sportsgeist (80-100%)\nVerstärke unser Team und begleite Menschen zurück zur Genesung\nRüschlikon, Zürich / Schaffhausen\nMitarbeit\nBefristet oder unbefristet\n80–100%\nStellenantritt: Sofort\nAllgemeine Physiotherapie\nKontaktangaben\nArbeitgeber\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nWebsite\nArbeitsort\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nKanton: Zürich\nWebsite\nzum Stellenbeschrieb\nStellenbezeichnung\nWIR SUCHEN EINE PHYSIOTHERAPEUTIN ODER EINEN PHYSIOTHERAPEUTEN (80–100%)\nDie Therasport AG vereint Physiotherapie und Fitness unter einem Dach. An unseren drei Standorten in Rüschlikon, Langnau am Albis und Zürich (Kreuzplatz) behandeln und betreuen unsere Physiotherapeutinnen und Physiotherapeuten sowie Fitnessinstruktoren. Patientinnen, Patienten und Trainierende nach aktuellen Erkenntnissen aus Medizin und Trainingslehre, von der Rehabilitation über die Sportphysiotherapie bis zur medizinischen Trainingstherapie.\nFür unser Team am Standort Rüschlikon suchen wir per sofort oder nach Vereinbarung eine Physiotherapeutin oder einen Physiotherapeuten (80 bis 100 %).\nMODERNE PHYSIO BRAUCHT GUTE TOOLS\nWir möchten nicht, dass du alles aus dem Bauch heraus entscheiden musst. Deshalb investieren wir bewusst in Qualität, Technologie und evidenzbasiertes Arbeiten. Bei Therasport arbeiten wir unter anderem mit:\nCenplex: unsere digitale Praxissoftware für eine strukturierte und effiziente Organisation rund um Patienten, Termine und Dokumentation.\nPhysio Meets Science App: unterstützt dich dabei, aktuelle wissenschaftliche Erkenntnisse unkompliziert in deinen Praxisalltag zu integrieren.\nVALD: objektive Mess- und Testsysteme, mit denen wir Kraft, Leistungsfähigkeit und Reha-Fortschritte erfassen und Entscheidungen datenbasiert unterstützen.\nPhysioTec: für individuelle, professionelle Übungsprogramme, die du deinen Patientinnen und Patienten einfach mitgeben und an den Reha-Verlauf anpassen kannst.\nTechnologie ersetzt bei uns keine gute Physiotherapie. Sie hilft dir, sie noch besser zu machen. Und natürlich bist du damit nicht allein: Fachlicher Austausch, Supervisionen und gegenseitige Unterstützung gehören bei uns genauso zum Qualitätsverständnis wie moderne Tools.\nWEN WIR SUCHEN\nOb du gerade ins Berufsleben startest oder bereits mehrere Jahre Erfahrung mitbringst, ist für uns zweitrangig. Viel wichtiger ist, dass du Freude daran hast, Menschen in Bewegung zu bringen und dich fachlich weiterzuentwickeln.\nDu …\narbeitest gerne aktiv, individuell und evidenzbasiert\ngehst empathisch und professionell mit deinen Patientinnen und Patienten um\nübernimmst Verantwortung und organisierst dich zuverlässig\nbist neugierig und möchtest dich fachlich weiterentwickeln\ndenkst mit und bringst gerne eigene Ideen ein\nhast Lust auf ein Team, das Wissen teilt und sich gegenseitig unterstützt\nErfahrung in Sportphysiotherapie, Manueller Therapie, Triggerpunkttherapie oder MTT ist willkommen, aber kein Muss.\nWas wir voraussetzen:\n- Abgeschlossenes Studium bzw. Diplom in Physiotherapie\n- SRK-Anerkennung (bei ausländischem Diplom) inkl. GLN-Nummer.\n- Gutes Deutsch (mindestens B2)\nGUTE ARBEIT VERDIENT GUTE BEDINGUNGEN\nUnd deshalb bekommst du bei uns mehr als nur einen Arbeitsplatz.\n✔ CHF 2'000.– Startbonus nach erfolgreicher Probezeit\n✔ Mindestens 5 Wochen Ferien\n✔ 1 Weiterbildungswoche plus finanzielle Unterstützung für deine fachliche Entwicklung\n✔ Regelmässige Supervisionen und fachlicher Austausch\n✔ Zugang zu modernen Tools, Assessments und evidenzbasierten Ressourcen\n✔ Kostenloses Fitness-Abo an allen Therasport Standorten\n✔ Flexible Arbeitszeiten und digitale Abläufe\n✔ Attraktive Konditionen bei unserem Partner AXA\n✔ Theracars: Wenn verfügbar, kannst du unser Auto am Wochenende kostenlos ausleihen\n✔ Jährliches Sommer- und Winterfest\n✔ gemeinsames Mittagessen alle 7 Wochen\n✔ Ein sicherer Arbeitsplatz\n✔ Und vor allem: ein Team, das gemeinsam gute Physio machen will\nDEIN ARBEITSPLATZ IN RÜSCHLIKON\nDu arbeitest einen Katzensprung entfernt vom Bahnhof Rüschlikon und der Zürichsee ist auch in nächster Nähe.\nPASST THERASPORT ZU DIR?\nDann schick uns deinen Lebenslauf an [email protected] .\nAlles Weitere besprechen wir gerne persönlich.\nBis bald!\nIhr Arbeitgeber\nTherasport AG\nAlle unsere Praxen teilen dieselbe Vision: Wir wollen weiterhin die beste Wahl für Therapie und Gesundheit sein\nIn 3 modernen Praxen an bester Lage in Zürich, Langnau und Rüschlikon behandeln wir Patienten nach den neuesten wissenschaftlichen Erkenntnissen in der Physiotherapie. Zentral bei uns ist die Kombination von Therapie, Prävention und Rehabilitation. Unsere gesamte Infrastruktur ist darauf ausgerichtet die Zeit mit unseren Patienten und Kunden bestmöglich zu nutzen und gesetzte Ziele gemeinsam zu erreichen.\nAdresse\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nWebsite",
-        "en": "Home Stellenbörse Arbeiten in Rüschlikon Physiotherapeut/in mit Sportsgeist (80-100%)\nZurück zur Übersicht\nNr. J-505513\n16. Dezember 2026\nArbeiten in Rüschlikon Physiotherapeut/in mit Sportsgeist (80-100%)\nVerstärke unser Team und begleite Menschen zurück zur Genesung\nRüschlikon, Zürich / Schaffhausen\nMitarbeit\nBefristet oder unbefristet\n80–100%\nStellenantritt: Sofort\nAllgemeine Physiotherapie\nKontaktangaben\nArbeitgeber\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nWebsite\nArbeitsort\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nKanton: Zürich\nWebsite\nzum Stellenbeschrieb\nStellenbezeichnung\nWIR SUCHEN EINE PHYSIOTHERAPEUTIN ODER EINEN PHYSIOTHERAPEUTEN (80–100%)\nDie Therasport AG vereint Physiotherapie und Fitness unter einem Dach. An unseren drei Standorten in Rüschlikon, Langnau am Albis und Zürich (Kreuzplatz) behandeln und betreuen unsere Physiotherapeutinnen und Physiotherapeuten sowie Fitnessinstruktoren. Patientinnen, Patienten und Trainierende nach aktuellen Erkenntnissen aus Medizin und Trainingslehre, von der Rehabilitation über die Sportphysiotherapie bis zur medizinischen Trainingstherapie.\nFür unser Team am Standort Rüschlikon suchen wir per sofort oder nach Vereinbarung eine Physiotherapeutin oder einen Physiotherapeuten (80 bis 100 %).\nMODERNE PHYSIO BRAUCHT GUTE TOOLS\nWir möchten nicht, dass du alles aus dem Bauch heraus entscheiden musst. Deshalb investieren wir bewusst in Qualität, Technologie und evidenzbasiertes Arbeiten. Bei Therasport arbeiten wir unter anderem mit:\nCenplex: unsere digitale Praxissoftware für eine strukturierte und effiziente Organisation rund um Patienten, Termine und Dokumentation.\nPhysio Meets Science App: unterstützt dich dabei, aktuelle wissenschaftliche Erkenntnisse unkompliziert in deinen Praxisalltag zu integrieren.\nVALD: objektive Mess- und Testsysteme, mit denen wir Kraft, Leistungsfähigkeit und Reha-Fortschritte erfassen und Entscheidungen datenbasiert unterstützen.\nPhysioTec: für individuelle, professionelle Übungsprogramme, die du deinen Patientinnen und Patienten einfach mitgeben und an den Reha-Verlauf anpassen kannst.\nTechnologie ersetzt bei uns keine gute Physiotherapie. Sie hilft dir, sie noch besser zu machen. Und natürlich bist du damit nicht allein: Fachlicher Austausch, Supervisionen und gegenseitige Unterstützung gehören bei uns genauso zum Qualitätsverständnis wie moderne Tools.\nWEN WIR SUCHEN\nOb du gerade ins Berufsleben startest oder bereits mehrere Jahre Erfahrung mitbringst, ist für uns zweitrangig. Viel wichtiger ist, dass du Freude daran hast, Menschen in Bewegung zu bringen und dich fachlich weiterzuentwickeln.\nDu …\narbeitest gerne aktiv, individuell und evidenzbasiert\ngehst empathisch und professionell mit deinen Patientinnen und Patienten um\nübernimmst Verantwortung und organisierst dich zuverlässig\nbist neugierig und möchtest dich fachlich weiterentwickeln\ndenkst mit und bringst gerne eigene Ideen ein\nhast Lust auf ein Team, das Wissen teilt und sich gegenseitig unterstützt\nErfahrung in Sportphysiotherapie, Manueller Therapie, Triggerpunkttherapie oder MTT ist willkommen, aber kein Muss.\nWas wir voraussetzen:\n- Abgeschlossenes Studium bzw. Diplom in Physiotherapie\n- SRK-Anerkennung (bei ausländischem Diplom) inkl. GLN-Nummer.\n- Gutes Deutsch (mindestens B2)\nGUTE ARBEIT VERDIENT GUTE BEDINGUNGEN\nUnd deshalb bekommst du bei uns mehr als nur einen Arbeitsplatz.\n✔ CHF 2'000.– Startbonus nach erfolgreicher Probezeit\n✔ Mindestens 5 Wochen Ferien\n✔ 1 Weiterbildungswoche plus finanzielle Unterstützung für deine fachliche Entwicklung\n✔ Regelmässige Supervisionen und fachlicher Austausch\n✔ Zugang zu modernen Tools, Assessments und evidenzbasierten Ressourcen\n✔ Kostenloses Fitness-Abo an allen Therasport Standorten\n✔ Flexible Arbeitszeiten und digitale Abläufe\n✔ Attraktive Konditionen bei unserem Partner AXA\n✔ Theracars: Wenn verfügbar, kannst du unser Auto am Wochenende kostenlos ausleihen\n✔ Jährliches Sommer- und Winterfest\n✔ gemeinsames Mittagessen alle 7 Wochen\n✔ Ein sicherer Arbeitsplatz\n✔ Und vor allem: ein Team, das gemeinsam gute Physio machen will\nDEIN ARBEITSPLATZ IN RÜSCHLIKON\nDu arbeitest einen Katzensprung entfernt vom Bahnhof Rüschlikon und der Zürichsee ist auch in nächster Nähe.\nPASST THERASPORT ZU DIR?\nDann schick uns deinen Lebenslauf an [email protected] .\nAlles Weitere besprechen wir gerne persönlich.\nBis bald!\nIhr Arbeitgeber\nTherasport AG\nAlle unsere Praxen teilen dieselbe Vision: Wir wollen weiterhin die beste Wahl für Therapie und Gesundheit sein\nIn 3 modernen Praxen an bester Lage in Zürich, Langnau und Rüschlikon behandeln wir Patienten nach den neuesten wissenschaftlichen Erkenntnissen in der Physiotherapie. Zentral bei uns ist die Kombination von Therapie, Prävention und Rehabilitation. Unsere gesamte Infrastruktur ist darauf ausgerichtet die Zeit mit unseren Patienten und Kunden bestmöglich zu nutzen und gesetzte Ziele gemeinsam zu erreichen.\nAdresse\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nWebsite",
-        "fr": "Home Stellenbörse Arbeiten in Rüschlikon Physiotherapeut/in mit Sportsgeist (80-100%)\nZurück zur Übersicht\nNr. J-505513\n16. Dezember 2026\nArbeiten in Rüschlikon Physiotherapeut/in mit Sportsgeist (80-100%)\nVerstärke unser Team und begleite Menschen zurück zur Genesung\nRüschlikon, Zürich / Schaffhausen\nMitarbeit\nBefristet oder unbefristet\n80–100%\nStellenantritt: Sofort\nAllgemeine Physiotherapie\nKontaktangaben\nArbeitgeber\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nWebsite\nArbeitsort\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nKanton: Zürich\nWebsite\nzum Stellenbeschrieb\nStellenbezeichnung\nWIR SUCHEN EINE PHYSIOTHERAPEUTIN ODER EINEN PHYSIOTHERAPEUTEN (80–100%)\nDie Therasport AG vereint Physiotherapie und Fitness unter einem Dach. An unseren drei Standorten in Rüschlikon, Langnau am Albis und Zürich (Kreuzplatz) behandeln und betreuen unsere Physiotherapeutinnen und Physiotherapeuten sowie Fitnessinstruktoren. Patientinnen, Patienten und Trainierende nach aktuellen Erkenntnissen aus Medizin und Trainingslehre, von der Rehabilitation über die Sportphysiotherapie bis zur medizinischen Trainingstherapie.\nFür unser Team am Standort Rüschlikon suchen wir per sofort oder nach Vereinbarung eine Physiotherapeutin oder einen Physiotherapeuten (80 bis 100 %).\nMODERNE PHYSIO BRAUCHT GUTE TOOLS\nWir möchten nicht, dass du alles aus dem Bauch heraus entscheiden musst. Deshalb investieren wir bewusst in Qualität, Technologie und evidenzbasiertes Arbeiten. Bei Therasport arbeiten wir unter anderem mit:\nCenplex: unsere digitale Praxissoftware für eine strukturierte und effiziente Organisation rund um Patienten, Termine und Dokumentation.\nPhysio Meets Science App: unterstützt dich dabei, aktuelle wissenschaftliche Erkenntnisse unkompliziert in deinen Praxisalltag zu integrieren.\nVALD: objektive Mess- und Testsysteme, mit denen wir Kraft, Leistungsfähigkeit und Reha-Fortschritte erfassen und Entscheidungen datenbasiert unterstützen.\nPhysioTec: für individuelle, professionelle Übungsprogramme, die du deinen Patientinnen und Patienten einfach mitgeben und an den Reha-Verlauf anpassen kannst.\nTechnologie ersetzt bei uns keine gute Physiotherapie. Sie hilft dir, sie noch besser zu machen. Und natürlich bist du damit nicht allein: Fachlicher Austausch, Supervisionen und gegenseitige Unterstützung gehören bei uns genauso zum Qualitätsverständnis wie moderne Tools.\nWEN WIR SUCHEN\nOb du gerade ins Berufsleben startest oder bereits mehrere Jahre Erfahrung mitbringst, ist für uns zweitrangig. Viel wichtiger ist, dass du Freude daran hast, Menschen in Bewegung zu bringen und dich fachlich weiterzuentwickeln.\nDu …\narbeitest gerne aktiv, individuell und evidenzbasiert\ngehst empathisch und professionell mit deinen Patientinnen und Patienten um\nübernimmst Verantwortung und organisierst dich zuverlässig\nbist neugierig und möchtest dich fachlich weiterentwickeln\ndenkst mit und bringst gerne eigene Ideen ein\nhast Lust auf ein Team, das Wissen teilt und sich gegenseitig unterstützt\nErfahrung in Sportphysiotherapie, Manueller Therapie, Triggerpunkttherapie oder MTT ist willkommen, aber kein Muss.\nWas wir voraussetzen:\n- Abgeschlossenes Studium bzw. Diplom in Physiotherapie\n- SRK-Anerkennung (bei ausländischem Diplom) inkl. GLN-Nummer.\n- Gutes Deutsch (mindestens B2)\nGUTE ARBEIT VERDIENT GUTE BEDINGUNGEN\nUnd deshalb bekommst du bei uns mehr als nur einen Arbeitsplatz.\n✔ CHF 2'000.– Startbonus nach erfolgreicher Probezeit\n✔ Mindestens 5 Wochen Ferien\n✔ 1 Weiterbildungswoche plus finanzielle Unterstützung für deine fachliche Entwicklung\n✔ Regelmässige Supervisionen und fachlicher Austausch\n✔ Zugang zu modernen Tools, Assessments und evidenzbasierten Ressourcen\n✔ Kostenloses Fitness-Abo an allen Therasport Standorten\n✔ Flexible Arbeitszeiten und digitale Abläufe\n✔ Attraktive Konditionen bei unserem Partner AXA\n✔ Theracars: Wenn verfügbar, kannst du unser Auto am Wochenende kostenlos ausleihen\n✔ Jährliches Sommer- und Winterfest\n✔ gemeinsames Mittagessen alle 7 Wochen\n✔ Ein sicherer Arbeitsplatz\n✔ Und vor allem: ein Team, das gemeinsam gute Physio machen will\nDEIN ARBEITSPLATZ IN RÜSCHLIKON\nDu arbeitest einen Katzensprung entfernt vom Bahnhof Rüschlikon und der Zürichsee ist auch in nächster Nähe.\nPASST THERASPORT ZU DIR?\nDann schick uns deinen Lebenslauf an [email protected] .\nAlles Weitere besprechen wir gerne persönlich.\nBis bald!\nIhr Arbeitgeber\nTherasport AG\nAlle unsere Praxen teilen dieselbe Vision: Wir wollen weiterhin die beste Wahl für Therapie und Gesundheit sein\nIn 3 modernen Praxen an bester Lage in Zürich, Langnau und Rüschlikon behandeln wir Patienten nach den neuesten wissenschaftlichen Erkenntnissen in der Physiotherapie. Zentral bei uns ist die Kombination von Therapie, Prävention und Rehabilitation. Unsere gesamte Infrastruktur ist darauf ausgerichtet die Zeit mit unseren Patienten und Kunden bestmöglich zu nutzen und gesetzte Ziele gemeinsam zu erreichen.\nAdresse\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nWebsite"
+        "it": "Home Scambio di lavoro Lavorare in Rüschlikon Fisioterapista con Spirito sportivo (80-100%)\nTorna alla panoramica\nNo J-505513\n16. Dicembre 2026\nLavorare in Rüschlikon Fisioterapista con Spirito Sportivo (80-100%)\nRinforzare il nostro team e accompagnare le persone al recupero\nRüschlikon, Zurigo / Sciaffusa\nCooperazione\nTemporanea o permanente\n80–100%\nLavoro: Immediatamente\nFisioterapia generale\nInformazioni di contatto\nDatori di lavoro\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nSito web\nLuogo di lavoro\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nCantone: Zurigo\nSito web\nDescrizione dell'ufficio\nTitolo del lavoro\nCerchiamo un PHYSIOTHERAPEUTINE o un PHYSIOTHERAPEUTE (80-100%)\nTherasport AG combina fisioterapia e fitness sotto un unico tetto. Nelle nostre tre località di Rüschlikon, Langnau am Albis e Zurigo (Kreuzplatz), trattiamo e supervisioniamo i nostri fisioterapista e istruttore di fitness. Pazienti e tirocinanti secondo i risultati attuali della medicina e della formazione, dalla riabilitazione alla fisioterapia sportiva alla terapia medica.\nPer il nostro team nella posizione Rüschlikon, stiamo cercando un fisioterapista (da 80 a 100%) immediatamente o su appuntamento.\nModern Physio ha bisogno di buoni strumenti\nNon vogliamo che tu debba decidere tutto dal tuo istinto. Ecco perché investiamo consapevolmente in qualità, tecnologia e lavoro basato su prove. A Therasport, lavoriamo con:\nCenplex: il nostro software di pratica digitale per un'organizzazione strutturata ed efficiente intorno a pazienti, appuntamenti e documentazione.\nPhysio Meets Science App: ti supporta nell'integrazione dei risultati scientifici attuali nella tua pratica quotidiana.\nVALD: sistemi di misura e test oggettivi con i quali registriamo la forza, le prestazioni e il progresso riabilitativo e le decisioni di supporto basate sui dati.\nPhysioTec: per programmi di esercizio individuali e professionali che puoi semplicemente dare ai tuoi pazienti e adattarsi al processo di riabilitazione.\nLa tecnologia non sostituisce la buona fisioterapia. Ti aiuta a renderli ancora meglio. E naturalmente non siete soli: scambio professionale, supervisione e sostegno reciproco sono altrettanto parte della nostra comprensione della qualità come strumenti moderni.\nChi siamo\nSe si sta appena iniziando la vostra vita professionale o già hanno diversi anni di esperienza è secondaria per noi. Molto più importante è che ti piace ottenere le persone che si muovono e sviluppano professionalmente.\nTu...\nTi piace lavorare attivamente, individualmente e basato sulle prove\nTrattare i vostri pazienti in modo empatico e professionale\nPrendere la responsabilità e organizzarsi in modo affidabile\nSono curiosi e vogliono sviluppare professionalmente\npensare e piace portare le proprie idee\nCerca un team che condivide conoscenza e si sostiene a vicenda\nL'esperienza nella fisioterapia sportiva, la terapia manuale, la terapia del punto di attivazione o il MTT è benvenuto, ma non un must.\nCosa presupponiamo:\n- Studi completi o diploma in fisioterapia\n- Riconoscimento SRC (per diploma straniero) incl. numero GLN.\n- Buon tedesco (almeno B2)\nBuon lavoro merita buone condizioni\nEd è per questo che si ottiene più di un semplice lavoro con noi.\n✔ CHF 2'000.– Bonus di partenza dopo un periodo di prova di successo\n✔ Almeno 5 settimane di vacanza\n✔ 1 settimana di formazione più sostegno finanziario per il vostro sviluppo professionale\n✔ Controllo regolare e scambio professionale\n✔ Accesso a strumenti moderni, valutazioni e risorse basate su prove\n✔ abbonamento fitness gratuito in tutte le località Therasport\n✔ Ore lavorative flessibili e processi digitali\n✔ Condizioni interessanti al nostro partner AXA\n✔ Theracars: Se disponibile, è possibile noleggiare la nostra auto gratis nei fine settimana\n✔ Festival annuale estivo e invernale\n✔ pranzo condiviso ogni 7 settimane\n✔ Un luogo di lavoro sicuro\n✔ E soprattutto: una squadra che vuole fare il buon fisio insieme\nIl vostro spazio di lavoro in RÜSCHLIKON\nSi lavora a due passi dalla stazione di Rüschlikon e il lago di Zurigo è anche vicino.\nIl terapeuta lavora per te?\nQuindi inviaci il tuo CV a [email protected].\nSiamo felici di discutere tutto il resto personalmente.\nA presto!\nIl tuo datore di lavoro\nTherasport AG\nTutte le nostre pratiche condividono la stessa visione: Vogliamo continuare ad essere la scelta migliore per la terapia e la salute\nIn 3 pratiche moderne in una posizione privilegiata a Zurigo, Langnau e Rüschlikon, trattiamo i pazienti secondo le ultime scoperte scientifiche nella fisioterapia. A noi centrale è la combinazione di terapia, prevenzione e riabilitazione. Tutta la nostra infrastruttura è progettata per rendere il miglior uso possibile del tempo con i nostri pazienti e clienti e per raggiungere obiettivi impostati insieme.\nIndirizzo\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nSito web",
+        "en": "Home Job Exchange Working in Rüschlikon Physiotherapist with Sports Spirit (80-100%)\nBack to overview\nNo J-505513\n16. December 2026\nWorking in Rüschlikon Physiotherapist with Sports Spirit (80-100%)\nReinforce our team and accompany people back to recovery\nRüschlikon, Zurich / Schaffhausen\nCooperation\nTemporary or permanent\n80–100%\nJob: Immediately\nGeneral physiotherapy\nContact details\nEmployers\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nWebsite\nPlace of work\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nCanton: Zurich\nWebsite\nOffice description\nJob title\nWE LOOK FOR A PHYSIOTHERAPEUTINE OR A PHYSIOTHERAPEUTE (80-100%)\nTherasport AG combines physiotherapy and fitness under one roof. At our three locations in Rüschlikon, Langnau am Albis and Zurich (Kreuzplatz), we treat and supervise our physiotherapists and fitness instructors. Patients and trainees according to current findings from medicine and training, from rehabilitation to sports physiotherapy to medical training therapy.\nFor our team at the Rüschlikon location, we are looking for a physiotherapist (80 to 100%) immediately or by appointment.\nModern Physio Needs Good Tools\nWe don’t want you to have to decide everything from your gut. That is why we consciously invest in quality, technology and evidence-based work. At Therasport, we work with:\nCenplex: our digital practice software for a structured and efficient organization around patients, appointments and documentation.\nPhysio Meets Science App: supports you in easily integrating current scientific findings into your everyday practice.\nVALD: objective measurement and test systems with which we record strength, performance and rehabilitation progress and support decisions based on data.\nPhysioTec: for individual, professional exercise programs that you can simply give your patients and adapt to the rehab process.\nTechnology does not replace good physiotherapy. It helps you make them even better. And of course you are not alone: Professional exchange, supervision and mutual support are just as much a part of our understanding of quality as modern tools.\nWho We Seek\nWhether you are just starting your professional life or already have several years of experience is secondary for us. Much more important is that you enjoy getting people moving and developing professionally.\nYou ...\nYou like to work actively, individually and evidence-based\nTreat your patients empathetically and professionally\nTake responsibility and organize yourself reliably\nAre curious and want to develop professionally\nthink along and like to bring your own ideas\nLook for a team that shares knowledge and supports each other\nExperience in sports physiotherapy, manual therapy, trigger point therapy or MTT is welcome, but not a must.\nWhat we presuppose:\n- Completed studies or diploma in physiotherapy\n- SRC recognition (for foreign diploma) incl. GLN number.\n- Good German (at least B2)\nGood work deserves good conditions\nAnd that’s why you get more than just a job with us.\n✔ CHF 2'000.– Starting bonus after a successful probationary period\n✔ At least 5 weeks of vacation\n✔ 1 training week plus financial support for your professional development\n✔ Regular supervision and professional exchange\n✔ Access to modern tools, assessments and evidence-based resources\n✔ Free fitness subscription at all Therasport locations\n✔ Flexible working hours and digital processes\n✔ Attractive conditions at our partner AXA\n✔ Theracars: If available, you can rent our car for free on weekends\n✔ Annual Summer and Winter Festival\n✔ shared lunch every 7 weeks\n✔ A safe workplace\n✔ And above all: a team that wants to do good physio together\nYour workspace in RÜSCHLIKON\nYou work a stone’s throw away from Rüschlikon station and Lake Zurich is also close by.\nDoes therapist work for you?\nThen send us your CV to [email protected].\nWe are happy to discuss everything else personally.\nSee you soon!\nYour employer\nTherasport AG\nAll our practices share the same vision: We want to continue to be the best choice for therapy and health\nIn 3 modern practices in a prime location in Zurich, Langnau and Rüschlikon, we treat patients according to the latest scientific findings in physiotherapy. Central to us is the combination of therapy, prevention and rehabilitation. Our entire infrastructure is designed to make the best possible use of time with our patients and customers and to achieve set goals together.\nAddress\nTherasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nWebsite",
+        "fr": "Accueil Échange d'emplois Travailler à Rüschlikon Physiotherapist with Sports Spirit (80-100%)\nRetour à l'aperçu\nNuméro J-505513\n16. Décembre 2026\nTravailler à Rüschlikon Physiotherapist avec l'esprit sportif (80-100%)\nRenforcer notre équipe et accompagner les gens à la récupération\nRüschlikon, Zurich / Schaffhausen\nCoopération\ntemporaire ou permanent\n80–100%\nEmploi: Immédiatement\nPhysiothérapie générale\nCoordonnées\nEmployeur\nLa société Therasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nSite Web\nLieu de travail\nLa société Therasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nCanton: Zurich\nSite Web\nDescription du bureau\nTitre du poste\nNous recherchons une PHYSIOTHÉRAPEUTINE ou une PHYSIOTHÉRAPEUTE (80-100%)\nTherasport AG combine physiothérapie et fitness sous un même toit. Sur nos trois sites à Rüschlikon, Langnau am Albis et Zurich (Kreuzplatz), nous traitons et supervisons nos physiothérapeutes et nos instructeurs de fitness. Patients et stagiaires selon les résultats actuels de la médecine et de la formation, de la réadaptation à la physiothérapie sportive à la thérapie de formation médicale.\nPour notre équipe à l'emplacement de Rüschlikon, nous recherchons un physiothérapeute (80 à 100%) immédiatement ou sur rendez-vous.\nModern Physio a besoin de bons outils\nNous ne voulons pas que vous deviez tout décider de votre intestin. C'est pourquoi nous investissons consciemment dans la qualité, la technologie et le travail fondé sur des données probantes. À Therasport, nous travaillons avec :\nCenplex : notre logiciel de pratique numérique pour une organisation structurée et efficace autour des patients, rendez-vous et documentation.\nPhysio Meets Science App : vous aide à intégrer facilement les découvertes scientifiques actuelles dans votre pratique quotidienne.\nVALD : systèmes objectifs de mesure et d'essai avec lesquels nous enregistrons les progrès en matière de force, de performance et de réhabilitation et soutenons les décisions basées sur des données.\nPhysioTec : pour les programmes d'exercices individuels et professionnels que vous pouvez simplement donner à vos patients et s'adapter au processus de réadaptation.\nLa technologie ne remplace pas la bonne physiothérapie. Ça vous aide à les améliorer encore. Et bien sûr, vous n'êtes pas seul : l'échange professionnel, la supervision et le soutien mutuel font autant partie de notre compréhension de la qualité que des outils modernes.\nQui nous cherchons\nQue vous commenciez votre vie professionnelle ou avez déjà plusieurs années d'expérience est secondaire pour nous. Beaucoup plus important est que vous aimez faire bouger les gens et se développer professionnellement.\nToi...\nVous aimez travailler activement, individuellement et sur la base de preuves\nTraitez vos patients avec empathie et professionnalisme\nPrenez la responsabilité et organisez-vous de façon fiable\nSont curieux et veulent se développer professionnellement\nRéfléchis et aime apporter tes propres idées\nCherchez une équipe qui partage les connaissances et se soutient mutuellement\nL'expérience de la physiothérapie sportive, de la thérapie manuelle, de la thérapie au point de déclenchement ou du MTT est la bienvenue, mais pas un must.\nCe que nous supposons :\n- Études complétées ou diplôme en physiothérapie\n- Reconnaissance SRC (pour les diplômes étrangers) y compris numéro GLN.\n- Bon allemand (au moins B2)\nUn bon travail mérite de bonnes conditions\nEt c'est pourquoi vous obtenez plus qu'un travail avec nous.\n2'000 CHF.– Prime de départ après une période probatoire réussie\nAu moins 5 semaines de vacances\n1 semaine de formation plus un soutien financier pour votre perfectionnement professionnel\nSurveillance régulière et échange professionnel\nAccès aux outils modernes, aux évaluations et aux ressources fondées sur des faits\nAbonnement gratuit à tous les établissements Therasport\nDurées de travail flexibles et processus numériques\nConditions attractives chez notre partenaire AXA\nThéracaires: Si disponible, vous pouvez louer notre voiture gratuitement le week-end\nFestival annuel d'été et d'hiver\nDéjeuner partagé toutes les 7 semaines\nUn lieu de travail sûr\nEt surtout : une équipe qui veut faire une bonne physiologie ensemble\nVotre espace de travail à RÜSCHLIKON\nVous travaillez à un jet de pierre de la gare de Rüschlikon et le lac de Zurich est également à proximité.\nEst-ce que le thérapeute travaille pour vous ?\nPuis envoyez-nous votre CV à [email protected].\nNous sommes heureux de discuter de tout le reste personnellement.\nA bientôt !\nVotre employeur\nLa société Therasport AG\nToutes nos pratiques partagent la même vision : Nous voulons continuer à être le meilleur choix pour la thérapie et la santé\nDans 3 pratiques modernes dans un emplacement privilégié à Zurich, Langnau et Rüschlikon, nous traitons les patients selon les dernières découvertes scientifiques en physiothérapie. La combinaison de la thérapie, de la prévention et de la réadaptation est essentielle pour nous. Toute notre infrastructure est conçue pour faire le meilleur usage possible du temps avec nos patients et nos clients et pour atteindre ensemble les objectifs fixés.\nAdresse\nLa société Therasport AG\nWeingartenstrasse 9\n8803 Rüschlikon\nSite Web"
       },
       "location": "8803 Rüschlikon",
       "canton": "ZH",
@@ -20323,14 +20332,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-8803-ruschlikon"
+          "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-8803-ruschlikon",
+          "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon"
+        ],
+        "en": [
+          "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon"
+        ],
+        "fr": [
+          "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon"
         ]
       },
       "previousSlugs": [
-        "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-8803-ruschlikon"
+        "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-8803-ruschlikon",
+        "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -20430,12 +20446,12 @@
     },
     {
       "id": "physioswiss-b3ae6a32f8aa",
-      "slug": "physiotherapeute-a-50-100-a-monthey-physio-swiss-monthey",
+      "slug": "fisioterapista-a-50-100-a-monthey-physio-swiss-1870-monthey",
       "slugByLocale": {
         "fr": "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch",
-        "it": "physiotherapeute-a-50-100-a-monthey-physio-swiss-monthey",
-        "en": "physiotherapeute-a-50-100-a-monthey-physio-swiss-monthey",
-        "de": "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch"
+        "it": "fisioterapista-a-50-100-a-monthey-physio-swiss-1870-monthey",
+        "en": "physiotherapist-at-50-100-in-monthey-physio-swiss-1870-monthey",
+        "de": "physiotherapeut-bei-50-100-in-monthey-physio-swiss-1870-monthey"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -20443,16 +20459,16 @@
       "title": "Physiothérapeute à 50 – 100% à Monthey",
       "titleByLocale": {
         "fr": "Physiothérapeute à 50 – 100% à Monthey",
-        "it": "Physiothérapeute à 50 – 100% à Monthey",
-        "en": "Physiothérapeute à 50 – 100% à Monthey",
-        "de": "Physiothérapeute à 50 – 100% à Monthey"
+        "it": "Fisioterapista a 50 – 100% a Monthey",
+        "en": "Physiotherapist at 50 – 100% in Monthey",
+        "de": "Physiotherapeut bei 50 – 100% in Monthey"
       },
       "description": "Home Stellenbörse Physiothérapeute à 50 – 100% à Monthey\nZurück zur Übersicht\nNr. J-505511\n16. Dezember 2026\nPhysiothérapeute à 50 – 100% à Monthey\nPoste de physiothérapeute\nMonthey, Waadt / Unterwallis\nMitarbeit\nFestanstellung\n50–100%\nStellenantritt: Nach Vereinbarung\nAllgemeine Physiotherapie\nSportmedizin\nDry Needling\nManualtherapie\nSchwindeltherapie (Gleichgewichtsstörungen)\nBeckenbodenphysiotherapie\nLymphologie\nElektrotherapie\nMuskuloskelettal\nKontaktangaben\nArbeitgeber\nABA Physiothérapie\nAvenue de l'Industrie 23\n1870 Monthey\nWebsite\nStellenbezeichnung\nNous sommes à la recherche d’un(e) physiothérapeute qualifié(e) et passionné(e) pour rejoindre notre équipe dynamique. Si vous êtes motivé(e) par le bien-être de vos patients et que vous souhaitez évoluer dans un environnement moderne et accueillant, cette opportunité est faite pour vous !\nVos missions :\n- Évaluer et traiter les patients en fonction de leurs besoins individuels.\n- Élaborer des plans de traitement personnalisés et les suivre.\n- Collaborer avec l’équipe médicale pour garantir un suivi de qualité.\n- Assurer la prévention et l'éducation des patients sur les bonnes pratiques de santé.\nProfil recherché :\n- Diplôme en physiothérapie reconnu.\n- Expérience en cabinet (souhaitée mais non obligatoire).\n- Bonne capacité d’écoute et de communication.\n- Autonomie et sens de l’organisation.\n- Dynamisme et esprit d’équipe.\nNous offrons :\n- Un environnement de travail agréable et moderne.\n- Des horaires flexibles adaptés à vos besoins.\n- Des possibilités d'évolution et de formations continues.\nConditions :\n- Contrat à durée déterminée ou indéterminée selon les disponibilités du candidat.\n- Rémunération selon expérience.\nSi vous êtes intéressé(e), merci d'envoyer votre CV et lettre de motivation à l'adresse suivante :\n[email protected]\nIhr Arbeitgeber\nAdresse\nABA Physiothérapie\nAvenue de l'Industrie 23\n1870 Monthey\nWebsite",
       "descriptionByLocale": {
         "fr": "Home Stellenbörse Physiothérapeute à 50 – 100% à Monthey\nZurück zur Übersicht\nNr. J-505511\n16. Dezember 2026\nPhysiothérapeute à 50 – 100% à Monthey\nPoste de physiothérapeute\nMonthey, Waadt / Unterwallis\nMitarbeit\nFestanstellung\n50–100%\nStellenantritt: Nach Vereinbarung\nAllgemeine Physiotherapie\nSportmedizin\nDry Needling\nManualtherapie\nSchwindeltherapie (Gleichgewichtsstörungen)\nBeckenbodenphysiotherapie\nLymphologie\nElektrotherapie\nMuskuloskelettal\nKontaktangaben\nArbeitgeber\nABA Physiothérapie\nAvenue de l'Industrie 23\n1870 Monthey\nWebsite\nStellenbezeichnung\nNous sommes à la recherche d’un(e) physiothérapeute qualifié(e) et passionné(e) pour rejoindre notre équipe dynamique. Si vous êtes motivé(e) par le bien-être de vos patients et que vous souhaitez évoluer dans un environnement moderne et accueillant, cette opportunité est faite pour vous !\nVos missions :\n- Évaluer et traiter les patients en fonction de leurs besoins individuels.\n- Élaborer des plans de traitement personnalisés et les suivre.\n- Collaborer avec l’équipe médicale pour garantir un suivi de qualité.\n- Assurer la prévention et l'éducation des patients sur les bonnes pratiques de santé.\nProfil recherché :\n- Diplôme en physiothérapie reconnu.\n- Expérience en cabinet (souhaitée mais non obligatoire).\n- Bonne capacité d’écoute et de communication.\n- Autonomie et sens de l’organisation.\n- Dynamisme et esprit d’équipe.\nNous offrons :\n- Un environnement de travail agréable et moderne.\n- Des horaires flexibles adaptés à vos besoins.\n- Des possibilités d'évolution et de formations continues.\nConditions :\n- Contrat à durée déterminée ou indéterminée selon les disponibilités du candidat.\n- Rémunération selon expérience.\nSi vous êtes intéressé(e), merci d'envoyer votre CV et lettre de motivation à l'adresse suivante :\n[email protected]\nIhr Arbeitgeber\nAdresse\nABA Physiothérapie\nAvenue de l'Industrie 23\n1870 Monthey\nWebsite",
-        "it": "Home Stellenbörse Physiothérapeute à 50 – 100% à Monthey\nZurück zur Übersicht\nNr. J-505511\n16. Dezember 2026\nPhysiothérapeute à 50 – 100% à Monthey\nPoste de physiothérapeute\nMonthey, Waadt / Unterwallis\nMitarbeit\nFestanstellung\n50–100%\nStellenantritt: Nach Vereinbarung\nAllgemeine Physiotherapie\nSportmedizin\nDry Needling\nManualtherapie\nSchwindeltherapie (Gleichgewichtsstörungen)\nBeckenbodenphysiotherapie\nLymphologie\nElektrotherapie\nMuskuloskelettal\nKontaktangaben\nArbeitgeber\nABA Physiothérapie\nAvenue de l'Industrie 23\n1870 Monthey\nWebsite\nStellenbezeichnung\nNous sommes à la recherche d’un(e) physiothérapeute qualifié(e) et passionné(e) pour rejoindre notre équipe dynamique. Si vous êtes motivé(e) par le bien-être de vos patients et que vous souhaitez évoluer dans un environnement moderne et accueillant, cette opportunité est faite pour vous !\nVos missions :\n- Évaluer et traiter les patients en fonction de leurs besoins individuels.\n- Élaborer des plans de traitement personnalisés et les suivre.\n- Collaborer avec l’équipe médicale pour garantir un suivi de qualité.\n- Assurer la prévention et l'éducation des patients sur les bonnes pratiques de santé.\nProfil recherché :\n- Diplôme en physiothérapie reconnu.\n- Expérience en cabinet (souhaitée mais non obligatoire).\n- Bonne capacité d’écoute et de communication.\n- Autonomie et sens de l’organisation.\n- Dynamisme et esprit d’équipe.\nNous offrons :\n- Un environnement de travail agréable et moderne.\n- Des horaires flexibles adaptés à vos besoins.\n- Des possibilités d'évolution et de formations continues.\nConditions :\n- Contrat à durée déterminée ou indéterminée selon les disponibilités du candidat.\n- Rémunération selon expérience.\nSi vous êtes intéressé(e), merci d'envoyer votre CV et lettre de motivation à l'adresse suivante :\n[email protected]\nIhr Arbeitgeber\nAdresse\nABA Physiothérapie\nAvenue de l'Industrie 23\n1870 Monthey\nWebsite",
-        "en": "Home Stellenbörse Physiothérapeute à 50 – 100% à Monthey\nZurück zur Übersicht\nNr. J-505511\n16. Dezember 2026\nPhysiothérapeute à 50 – 100% à Monthey\nPoste de physiothérapeute\nMonthey, Waadt / Unterwallis\nMitarbeit\nFestanstellung\n50–100%\nStellenantritt: Nach Vereinbarung\nAllgemeine Physiotherapie\nSportmedizin\nDry Needling\nManualtherapie\nSchwindeltherapie (Gleichgewichtsstörungen)\nBeckenbodenphysiotherapie\nLymphologie\nElektrotherapie\nMuskuloskelettal\nKontaktangaben\nArbeitgeber\nABA Physiothérapie\nAvenue de l'Industrie 23\n1870 Monthey\nWebsite\nStellenbezeichnung\nNous sommes à la recherche d’un(e) physiothérapeute qualifié(e) et passionné(e) pour rejoindre notre équipe dynamique. Si vous êtes motivé(e) par le bien-être de vos patients et que vous souhaitez évoluer dans un environnement moderne et accueillant, cette opportunité est faite pour vous !\nVos missions :\n- Évaluer et traiter les patients en fonction de leurs besoins individuels.\n- Élaborer des plans de traitement personnalisés et les suivre.\n- Collaborer avec l’équipe médicale pour garantir un suivi de qualité.\n- Assurer la prévention et l'éducation des patients sur les bonnes pratiques de santé.\nProfil recherché :\n- Diplôme en physiothérapie reconnu.\n- Expérience en cabinet (souhaitée mais non obligatoire).\n- Bonne capacité d’écoute et de communication.\n- Autonomie et sens de l’organisation.\n- Dynamisme et esprit d’équipe.\nNous offrons :\n- Un environnement de travail agréable et moderne.\n- Des horaires flexibles adaptés à vos besoins.\n- Des possibilités d'évolution et de formations continues.\nConditions :\n- Contrat à durée déterminée ou indéterminée selon les disponibilités du candidat.\n- Rémunération selon expérience.\nSi vous êtes intéressé(e), merci d'envoyer votre CV et lettre de motivation à l'adresse suivante :\n[email protected]\nIhr Arbeitgeber\nAdresse\nABA Physiothérapie\nAvenue de l'Industrie 23\n1870 Monthey\nWebsite",
-        "de": "Home Stellenbörse Physiothérapeute à 50 – 100% à Monthey\nZurück zur Übersicht\nNr. J-505511\n16. Dezember 2026\nPhysiothérapeute à 50 – 100% à Monthey\nPoste de physiothérapeute\nMonthey, Waadt / Unterwallis\nMitarbeit\nFestanstellung\n50–100%\nStellenantritt: Nach Vereinbarung\nAllgemeine Physiotherapie\nSportmedizin\nDry Needling\nManualtherapie\nSchwindeltherapie (Gleichgewichtsstörungen)\nBeckenbodenphysiotherapie\nLymphologie\nElektrotherapie\nMuskuloskelettal\nKontaktangaben\nArbeitgeber\nABA Physiothérapie\nAvenue de l'Industrie 23\n1870 Monthey\nWebsite\nStellenbezeichnung\nNous sommes à la recherche d’un(e) physiothérapeute qualifié(e) et passionné(e) pour rejoindre notre équipe dynamique. Si vous êtes motivé(e) par le bien-être de vos patients et que vous souhaitez évoluer dans un environnement moderne et accueillant, cette opportunité est faite pour vous !\nVos missions :\n- Évaluer et traiter les patients en fonction de leurs besoins individuels.\n- Élaborer des plans de traitement personnalisés et les suivre.\n- Collaborer avec l’équipe médicale pour garantir un suivi de qualité.\n- Assurer la prévention et l'éducation des patients sur les bonnes pratiques de santé.\nProfil recherché :\n- Diplôme en physiothérapie reconnu.\n- Expérience en cabinet (souhaitée mais non obligatoire).\n- Bonne capacité d’écoute et de communication.\n- Autonomie et sens de l’organisation.\n- Dynamisme et esprit d’équipe.\nNous offrons :\n- Un environnement de travail agréable et moderne.\n- Des horaires flexibles adaptés à vos besoins.\n- Des possibilités d'évolution et de formations continues.\nConditions :\n- Contrat à durée déterminée ou indéterminée selon les disponibilités du candidat.\n- Rémunération selon expérience.\nSi vous êtes intéressé(e), merci d'envoyer votre CV et lettre de motivation à l'adresse suivante :\n[email protected]\nIhr Arbeitgeber\nAdresse\nABA Physiothérapie\nAvenue de l'Industrie 23\n1870 Monthey\nWebsite"
+        "it": "Home Stellenbörse Fisioterapista a 50 – 100% a Monthey\nZurück zurÜbersicht\nNr. J-505511\n16. Dicembre 2026\nFisioterapista a 50 – 100% a Monthey\nPosizione di fisioterapia\nMonthey, Waadt / Unterwallis\nMitarbeit\nFesta della festa\n50–100%\nStellenantritt: Nach Vereinbarung\nAllgemeine Fisioterapie\nSportmedizin\nAspirazione a secco\nManuale\nSchwindeltherapie (Gleichgewichtsstörungen)\nTraduzione:\nLimphologia\nElektrotherapie\nMuskuloskeletal\nKontaktangaben\nArbeitgeber\nABA Fisioterapia\nAvenue of Industry 23\n1870 Monthey\nSito web\nTraduzione:\nStiamo cercando un fisioterapista qualificato e appassionato per unirsi al nostro team dinamico. Se siete motivati dal benessere dei vostri pazienti e volete evolvere in un ambiente moderno e accogliente, questa opportunità è per voi!\nLe vostre missioni:\n- Valutare e trattare i pazienti secondo le loro esigenze individuali.\n- Sviluppare e monitorare piani di trattamento personalizzati.\n- Lavorare con il team medico per garantire il monitoraggio della qualità.\n- Assicurare la prevenzione e l'educazione dei pazienti sulle buone pratiche sanitarie.\nProfilo ricercato:\n- Diploma in fisioterapia riconosciuta.\n- Esperienza nella pratica (anche se non obbligatoria).\n- Buone capacità di ascolto e comunicazione.\n- Autonomia e senso organizzativo.\n- Dynamism e lavoro di squadra.\nOffriamo:\n- Un ambiente di lavoro piacevole e moderno.\n- Programmi flessibili adattati alle vostre esigenze.\n- Opportunità di ulteriore sviluppo e formazione.\nCondizioni:\n- Contratto fisso o indefinito a seconda della disponibilità del candidato.\n- Compensazione secondo l'esperienza.\nSe siete interessati, si prega di inviare il vostro CV e lettera di copertura a:\n[email protected]\nIhr Arbeitgeber\nIndirizzo\nABA Fisioterapia\nAvenue of Industry 23\n1870 Monthey\nSito web",
+        "en": "Home Stellenbörse Physiotherapist at 50 – 100% in Monthey\nZurück zur Übersicht\nNr. J-505511\n16. December 2026\nPhysiotherapist at 50 – 100% in Monthey\nPhysiotherapy position\nMonthey, Waadt / Unterwallis\nMitarbeit\nFestanstellung\n50–100%\nStellenantritt: Nach Vereinbarung\nAllgemeine Physiotherapie\nSportmedizin\nDry Needling\nManualtherapie\nSchwindeltherapie (Gleichgewichtsstörungen)\nBeckenbodenphysiotherapie\nLymphology\nElektrotherapie\nMuskuloskeletal\nKontaktangaben\nArbeitgeber\nABA Physiotherapy\nAvenue of Industry 23\n1870 Monthey\nWebsite\nStellenbezeichnung\nWe are looking for a qualified and passionate physiotherapist to join our dynamic team. If you are motivated by the well-being of your patients and want to evolve in a modern and welcoming environment, this opportunity is for you!\nYour missions:\n- Assess and treat patients according to their individual needs.\n- Develop and monitor customized treatment plans.\n- Work with the medical team to ensure quality monitoring.\n- Ensure prevention and education of patients on good health practices.\nProfile sought:\n- Diploma in recognized physiotherapy.\n- Experience in practice (though not mandatory).\n- Good listening and communication skills.\n- Autonomy and organizational sense.\n- Dynamism and teamwork.\nWe offer:\n- A pleasant and modern working environment.\n- Flexible schedules adapted to your needs.\n- Opportunities for further development and training.\nConditions:\n- Fixed-term or indefinite contract depending on the candidate's availability.\n- Compensation according to experience.\nIf you are interested, please send your CV and cover letter to:\n[email protected]\nIhr Arbeitgeber\nAddress\nABA Physiotherapy\nAvenue of Industry 23\n1870 Monthey\nWebsite",
+        "de": "Stellenbörse Physiotherapeut bei 50 – 100% in Monthey\nZurück zur Übersicht\nNr. J-505511\n16. Dezember 2026\nPhysiotherapeut bei 50 – 100% in Monthey\nPhysiotherapieposition\nMonthey, Waadt/Unterwallis\nZwang\nFestanstellung\n50–100%\nStellenantritt: Nach Vereinbarung\nAllgemeine Physiotherapie\nSportmedizin\nTrockennadeln\nManuelle Therapie\nSchwindeltherapie (Gleichgewichtsstörungen)\nBeckenbodenphysiotherapie\nLymphologie\nElektrotherapie\nMuskuloskelett\nKontaktangaben\nArbeitgeber\nABA Physiotherapie\nAllee der Industrie 23\n1870 Monthey\nWebsite\nStellenbezeichnung\nWir suchen einen qualifizierten und leidenschaftlichen Physiotherapeuten, der sich unserem dynamischen Team anschließt. Wenn Sie vom Wohlbefinden Ihrer Patienten motiviert sind und sich in einer modernen und einladenden Umgebung weiterentwickeln möchten, ist diese Gelegenheit für Sie!\nIhre Missionen:\n- Bewerten und behandeln Sie Patienten nach ihren individuellen Bedürfnissen.\n- Entwicklung und Überwachung maßgeschneiderter Behandlungspläne.\n- Arbeiten Sie mit dem medizinischen Team zusammen, um eine Qualitätsüberwachung zu gewährleisten.\n- Gewährleistung der Prävention und Aufklärung der Patienten über gute Gesundheitspraktiken.\nGesuchtes Profil:\n- Diplom in anerkannter Physiotherapie.\n- Erfahrung in der Praxis (wenn auch nicht obligatorisch).\n- Gute Hör- und Kommunikationsfähigkeiten.\n- Autonomie und Organisationssinn.\n- Dynamik und Teamwork.\nWir bieten:\n- Ein angenehmes und modernes Arbeitsumfeld.\n- Flexible Zeitpläne, angepasst an Ihre Bedürfnisse.\n- Möglichkeiten zur Weiterentwicklung und Ausbildung.\nBedingungen:\n- Befristeter oder unbefristeter Vertrag, abhängig von der Verfügbarkeit des Bewerbers.\n- Entschädigung nach Erfahrung.\nWenn Sie interessiert sind, senden Sie bitte Ihren Lebenslauf und Ihr Anschreiben an:\n[email protected]\nIhr Arbeitgeber\nAnschrift\nABA Physiotherapie\nAllee der Industrie 23\n1870 Monthey\nWebsite"
       },
       "location": "1870 Monthey",
       "canton": "VS",
@@ -20480,14 +20496,21 @@
       "requirementsByLocale": {
         "fr": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch",
+          "physiotherapeute-a-50-100-a-monthey-physio-swiss-monthey"
+        ],
+        "en": [
+          "physiotherapeute-a-50-100-a-monthey-physio-swiss-monthey"
+        ],
+        "de": [
           "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch"
         ]
       },
       "previousSlugs": [
-        "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch"
+        "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch",
+        "physiotherapeute-a-50-100-a-monthey-physio-swiss-monthey"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,

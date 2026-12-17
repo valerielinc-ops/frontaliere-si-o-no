@@ -1309,8 +1309,9 @@ export function checkDraftFacts(texts, sources) {
   const authorizedAtoms = filterAuthorizedEvidenceAtoms(rawAtoms);
   const authorizedClaims = authorizedAtoms.map((a) => (typeof a?.claim === 'string' ? a.claim : '')).filter(Boolean).join('\n');
   // `candidate`: what the candidate wrote on the review page vouches for itself.
-  const candidate = [sources?.text, sources?.answers, sources?.candidate, ...(authorizedClaims ? [authorizedClaims] : [])];
-  const index = buildFactIndex([sources?.text, sources?.posting, sources?.order, sources?.answers, sources?.candidate], {
+  // `pages`: the pages of the links the candidate gave (assistedApplicationCandidateLinks.js): their own public words.
+  const candidate = [sources?.text, sources?.answers, sources?.candidate, sources?.pages, ...(authorizedClaims ? [authorizedClaims] : [])];
+  const index = buildFactIndex([sources?.text, sources?.posting, sources?.order, sources?.answers, sources?.candidate, sources?.pages], {
     // Only the candidate's own texts back a tool. The order line (company, job title) and the
     // posting's place are names: quoted whole they are not claims, and they never back one
     // ("Kubernetes Engineer" in the title does not make "uso Kubernetes" the candidate's).

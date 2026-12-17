@@ -50,6 +50,10 @@ import { decryptJson, runKeyFrom } from './lib/evidenceCrypto.js';
 import { followupRefFor } from './assistedApplicationFollowup.js';
 import { portalApplicationContractView } from './lib/portalApplicationContract.js';
 import { forwardAssistedApplicationInboundByOwner } from './assistedApplicationInbound.js';
+import { assignUnmatchedMessage, unmatchedForAdmin } from './assistedApplicationUnmatchedInbox.js';
+import { sanitizeRunnerDoctor } from './assistedApplicationSwissRunner.js';
+import { recordManualSend } from './assistedApplicationSendLimits.js';
+import { sendWaitDueAt } from './assistedApplicationSendWait.js';
 
 export const AUTOMATION_ADMIN_ACTIONS = new Set([
   'automationStart',
@@ -70,6 +74,7 @@ export const AUTOMATION_ADMIN_ACTIONS = new Set([
   'automationMarkSubmitted',
   'automationVerificationLink',
   'automationForwardInbound',
+  'automationAssignInbound',
 ]);
 
 const OWNER_FLAGS = new Set(['fact_check', 'no_posting', 'channel_unknown', 'legitimacy']);
@@ -179,6 +184,9 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
   const inPlaceKey = draft?.tailoredCv?.inplace?.status === 'ready' ? draft.tailoredCv.inplace.docxKey : null;
   const [letterUrl, tailoredCvUrl, inPlaceUrl, sent] = await Promise.all([signed(draft?.coverLetterPdfKey), signed(draft?.tailoredCv?.pdfKey), signed(inPlaceKey), sentView(draft?.sent, signed)]);
   const order = orderSnapshot.data() || {};
+  const unmatchedInbox = order.candidateAlias?.scope === 'candidate'
+    ? await unmatchedForAdmin(db, order.userId, order.candidateAlias.address).catch(() => [])
+    : [];
   const communicationLocale = await resolveAnswerCommunicationLocale({ db, order }) || 'it';
   const nowMs = Date.now();
   const orderAnswerContext = orderQuestionAnswerContext({ orderId, order, flow, draft, nowMs });
@@ -198,6 +206,7 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
     .map(([id, answer]) => [id, { value: String(answer.value ?? ''), provenance: platformAnswerProvenance(answer), ...(answer.principle ? { principle: answer.principle } : {}) }]));
   return {
     inbox,
+    unmatchedInbox,
     candidateAlias: orderSnapshot.data()?.candidateAlias?.address || null,
     accounts,
     followup,
@@ -213,6 +222,14 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
       draftFailureKind: flow.draftFailureKind || null,
       heldBy: flow.heldBy || [],
       heldSince: flow.heldSince || null,
+      // Waiting for a daily send limit: nothing was sent, it restarts by itself (assistedApplicationSendLimits.js).
+      sendWait: flow.sendWait && sendWaitDueAt(flow) ? { cause: flow.sendWait.cause || null, until: Number(flow.sendWait.until) || null, since: Number(flow.sendWait.since) || null } : null,
+      // Why the Swiss runner did not take the run, and what its doctor reported (assistedApplicationFlow.js).
+      swissRunnerOffline: flow.swissRunnerOffline ? {
+        at: Number(flow.swissRunnerOffline.at) || null,
+        reason: flow.swissRunnerOffline.reason || null,
+        doctor: sanitizeRunnerDoctor(flow.swissRunnerOffline.doctor),
+      } : null,
       candidateStaleArchivedAt: flow.candidateStaleArchivedAt || null,
       // Why a withdrawn order was withdrawn (assistedApplicationEmployerWithdrawal.js), and the posting's proof.
       withdrawnReason: flow.withdrawnReason || null,
@@ -730,7 +747,10 @@ export async function handleAutomationAdminAction(db, raw, adminEmail, deps) {
       if (!FILL_KIT_STATES.has(flow.state)) throw new AutomationAdminError('not_taken_over', 409);
       const guard = submissionGuard(db, orderId, flow.round || 1);
       const claim = await guard.claim('owner_extension', nowMs, { resumable: true });
-      if (claim.status === 'claimed') await guard.markClicked(nowMs);
+      if (claim.status === 'claimed') {
+        await guard.markClicked(nowMs);
+        await countManualSend(db, orderId, nowMs);
+      }
       if (claim.status === 'superseded' || claim.status === 'withdrawn') throw new AutomationAdminError('flow_changed', 409);
       return { ok: true, state: flow.state, guard: claim.status === 'already_sent' ? 'sent' : 'sending' };
     }
@@ -754,15 +774,34 @@ export async function handleAutomationAdminAction(db, raw, adminEmail, deps) {
         throw error;
       }
     }
+    case 'automationAssignInbound': {
+      // A message of the candidate's own address that could belong to several orders: this one.
+      const messageId = clean(raw.messageId, 200);
+      if (!messageId) throw new AutomationAdminError('invalid_input');
+      if (!deps.bucket) throw new AutomationAdminError('assign_unavailable', 503);
+      const result = await assignUnmatchedMessage({ db, bucket: deps.bucket, messageId, orderId, adminEmail, nowMs });
+      if (!result.ok) throw new AutomationAdminError(result.error || 'assign_failed', result.error === 'unmatched_message_not_found' ? 404 : 409);
+      return result;
+    }
     case 'automationMarkSubmitted': {
       // The fill extension saw the portal's confirmation, or Valerie says so.
       const via = raw.via === 'extension' ? 'owner_extension' : 'owner';
       const result = await recordOwnerSubmission({ db, orderId, adminEmail, via, runEffect: deps.runEffect, nowMs });
       if (!result.ok) throw new AutomationAdminError(result.ignored, 409);
+      await countManualSend(db, orderId, nowMs);
       return result;
     }
     default:
       throw new AutomationAdminError('invalid_input');
+  }
+}
+
+/** The owner's own send counts for the daily limits (assistedApplicationSendLimits.js) and is never blocked by them. */
+async function countManualSend(db, orderId, nowMs) {
+  try {
+    await recordManualSend({ db, orderId, nowMs });
+  } catch (error) {
+    console.warn('[assisted-application] manual send not counted', orderId, error instanceof Error ? error.message : String(error));
   }
 }
 

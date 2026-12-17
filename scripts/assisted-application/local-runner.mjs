@@ -45,6 +45,7 @@ import {
   probeSwissRunnerStorageUpload,
   swissRunnerDependencyHome,
 } from './lib/swiss-runner-deps.mjs';
+import { heartbeatDoctor } from '../dev/swiss-runner-doctor.mjs';
 
 export const RUNNER_VERSION = 'swiss-runner/3';
 export const SWISS_COUNTRY = 'CH';
@@ -662,7 +663,7 @@ export async function runAgentLocally({ db, leased, startedAt, runnerId = 'swiss
  */
 export async function runCycle({ db, runnerId, now = Date.now, fetchImpl = fetch, runAgent,
   log = (line) => process.stdout.write(`${line}\n`), version = null, checkEveryMs = HEARTBEAT_EVERY_MS, codeAt = null, codeState = null,
-  repoRoot = REPO_ROOT,
+  doctor = null, repoRoot = REPO_ROOT,
   ensureDependencies = (options) => ensureSwissRunnerDependencies({ repoRoot, ...options }),
   checkEntryPoint = verifyAgentEntryPoint,
   checkStorageUpload = (options) => probeSwissRunnerStorageUpload({ stateRoot: swissRunnerDependencyHome(), ...options }),
@@ -670,7 +671,7 @@ export async function runCycle({ db, runnerId, now = Date.now, fetchImpl = fetch
   let egress = await readEgressCountry({ fetchImpl });
   let verdict = egressVerdict(egress);
   const beat = (busy = null) => writeRunnerHeartbeat({
-    db, runnerId, nowMs: now(), egressCountry: egress.country, eligible: verdict.eligible, reason: verdict.reason, busy, version, codeAt,
+    db, runnerId, nowMs: now(), egressCountry: egress.country, eligible: verdict.eligible, reason: verdict.reason, busy, version, codeAt, doctor,
   });
   if (!verdict.eligible) {
     await beat();
@@ -861,11 +862,15 @@ async function main(argv = process.argv.slice(2)) {
     const runnerId = runnerIdFor({ dir });
     const { db } = await initializeSwissRunnerRuntime({ repoRoot: REPO_ROOT, runnerId, version: checkoutVersion() });
     do {
+      // The doctor's summary for the heartbeat: the checks run at most every 30 minutes (and open the issue of a
+      // long blocker); a doctor that fails leaves the heartbeat as it was.
+      const doctor = await heartbeatDoctor({ stateDir: dir, site: REPO_ROOT });
       const result = await runCycle({
         db,
         runnerId,
         version: checkoutVersion(),
         codeAt: checkoutCodeAt(),
+        doctor,
         codeState: process.env.SWISS_RUNNER_CODE_STATE === STALE_CODE_STATE ? STALE_CODE_STATE : null,
         entryPointFailureLogDir: dir,
         ensureDependencies: (options) => ensureSwissRunnerDependencies({ repoRoot: REPO_ROOT, ...options }),

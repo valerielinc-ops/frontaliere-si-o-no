@@ -1,5 +1,5 @@
 import { roundWasSent } from '../../../functions/src/assistedApplicationFlow.js';
-import { hasAssistedApplicationConsent } from '../../../functions/src/assistedApplicationConstants.js';
+import { hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from '../../../functions/src/assistedApplicationConstants.js';
 import { retentionPurgeDueAt, talentPoolConsentActive } from '../../../functions/src/assistedApplicationRetention.js';
 import { PORTAL_FINAL_REVIEW_AMBIGUOUS_RECOVERY_VERSION } from '../../../functions/src/assistedApplicationPortalRetryPolicy.js';
 import { advancedToFinalReview, advancedToFinalReviewChecks } from './portal/final-review.mjs';
@@ -78,7 +78,7 @@ export function decideFinalReviewAmbiguousReconciliation({
       && source.evidence.afterSubmit.length > 0,
   };
   const criteria = {
-    activePaidOrder: order?.paymentStatus === 'paid'
+    activePaidOrder: isAssistedApplicationOrderActive(order)
       && hasAssistedApplicationConsent(order)
       && orderRetentionAllowed(order, nowMs)
       && !order.withdrawnAt && !order.retentionPurgingAt && !order.retentionPurgedAt

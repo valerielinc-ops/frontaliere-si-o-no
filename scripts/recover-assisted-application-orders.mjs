@@ -25,7 +25,7 @@ import { realpathSync } from 'node:fs';
 
 import { createRequire } from 'node:module';
 import { getRemoteConfigValue } from '../functions/src/remoteConfigSecrets.js';
-import { ASSISTED_APPLICATIONS_COLLECTION } from '../functions/src/assistedApplicationConstants.js';
+import { ASSISTED_APPLICATIONS_COLLECTION, ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES, isAssistedApplicationOrderActive } from '../functions/src/assistedApplicationConstants.js';
 import {
   NOTIFICATION_KEYS,
   buildCustomerEmail,
@@ -64,9 +64,9 @@ export function parseArgs(argv) {
   return args;
 }
 
-/** Paid orders whose customer intro or owner notice was never delivered. */
+/** Active (paid or card-registered) orders whose customer intro or owner notice was never delivered. */
 export function needsRecovery(order) {
-  if (order?.paymentStatus !== 'paid') return false;
+  if (!isAssistedApplicationOrderActive(order)) return false;
   const delivered = (key) => ['sent', 'ambiguous'].includes(order.notifications?.[key]?.status);
   return !delivered(NOTIFICATION_KEYS.customerIntro) || !delivered(NOTIFICATION_KEYS.ownerNewOrder);
 }
@@ -122,7 +122,7 @@ async function main() {
 
   const docs = args.orders.length > 0
     ? await Promise.all(args.orders.map((id) => collection.doc(id).get()))
-    : (await collection.where('paymentStatus', '==', 'paid').get()).docs;
+    : (await collection.where('paymentStatus', 'in', [...ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES]).get()).docs;
 
   for (const snapshot of docs) {
     if (!snapshot.exists) {

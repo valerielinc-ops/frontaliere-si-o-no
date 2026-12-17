@@ -51,6 +51,7 @@ import {
   MAX_SAFE_SCORE,
   stableJobId as stableJobIdPure,
 } from './jobEmailRankingLinks.js';
+import { MAX_JOBS_PER_EMPLOYER, capJobsPerEmployer, employerCapKey } from './employerCap.js';
 
 function parseBoolean(value, fallback) {
   if (value === undefined || value === null || value === '') return fallback;
@@ -377,6 +378,12 @@ function orderByNewnessWithinRelevanceBands(candidates, nowMs) {
  * narrow relevance band by a positive recent-listing score. When a scorer is
  * given the control branch still records the affinity score of the jobs it
  * returns (for the measurement), without using it.
+ *
+ * `maxPerEmployer` (default MAX_JOBS_PER_EMPLOYER) is a hard cap applied to the
+ * final order: the jobs of an employer beyond it are dropped, not moved to the
+ * tail, so a short list stays short and the dropped ones remain eligible for
+ * the next email (callers mark as sent only the jobs they render). `null`
+ * turns it off (alert created for a single company).
  */
 export function rankEmailJobs(jobs, {
   variant = JOB_EMAIL_RANKING_VARIANTS.control,
@@ -385,6 +392,7 @@ export function rankEmailJobs(jobs, {
   config = JOB_EMAIL_RANKING_DEFAULTS,
   now = Date.now(),
   rankingMetadata = null,
+  maxPerEmployer = MAX_JOBS_PER_EMPLOYER,
 } = {}) {
   const source = Array.isArray(jobs) ? jobs : [];
   const safeLimit = Math.max(0, Math.trunc(limit));
@@ -438,7 +446,12 @@ export function rankEmailJobs(jobs, {
       )
     : diversifyEqualRankGroups(candidates, (candidate) => candidate.ranking.relevanceScore);
 
-  return ordered.slice(0, safeLimit).map((candidate, index) => {
+  const capped = capJobsPerEmployer(ordered, {
+    max: maxPerEmployer,
+    keyOf: (candidate) => employerCapKey(candidate.job),
+  });
+
+  return capped.slice(0, safeLimit).map((candidate, index) => {
     const job = candidate.job || candidate;
     const metadata = candidate.metadata;
     const materializedJob = metadata

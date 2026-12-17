@@ -92,6 +92,18 @@ times for that dependency version, with a 1-minute then 5-minute backoff; after 
 stays ineligible for that version until its dependency hashes change or the failed-probe state is cleared
 after the Storage access problem is corrected.
 
+**Doctor.** `bash scripts/dev/install-swiss-runner.sh doctor [--json]` says what is broken on the runner's Mac, read-only,
+in the order the work flows: launchd service, code against `origin/main`, Codex login (never printed), service account,
+Remote Config, network exit (CH), Chrome/Chromium, fonts of the PDF renderer, free disk, age of the last signal. Each
+check is `ok`, `avviso` or `blocco`, with one line and the command that fixes it; a check that fails or exceeds 12 s is an
+`avviso`. Exit 0 without blockers, 1 with blockers; the first line names the most upstream blocker. Logic and probes:
+`scripts/dev/swiss-runner-doctor.mjs`. Once per cycle the runner takes the checks (at most every 30 minutes, kept in
+`doctor-state.json` in the state folder, signal check left out) into its heartbeat as `doctor: { ok, firstBlock: { id, summary },
+checkedAt }` (no path, no command). An order held for `swiss_runner_offline` shows that summary in the owner queue. A blocker
+lasting 30 minutes opens (or comments on) the issue «Runner svizzero fermo: il doctor segnala un blocco» through
+`scripts/lib/github-issue-creator.mjs`, with the `GITHUB_PAT` the runner already reads from Remote Config (else this Mac's `gh`
+login); again after 24 hours if it lasts. The issue is not closed automatically.
+
 Useful variables: `SWISS_RUNNER_CODEX_BIN` (a specific Codex CLI; default: the newest
 `~/.codex/packages/standalone/releases/*/bin/codex`), `SWISS_RUNNER_BROKER_SOCKET` (reuse a broker that is
 already running), `SWISS_RUNNER_CHROME`, `SWISS_RUNNER_ID`, `SWISS_RUNNER_STATE_DIR` (default

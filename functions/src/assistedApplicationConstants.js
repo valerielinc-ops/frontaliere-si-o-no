@@ -7,6 +7,9 @@
 import { APPLICATION_CONCIERGE_CONSENT_VERSIONS } from './applicationConciergeConstants.js';
 
 export const ASSISTED_APPLICATIONS_COLLECTION = 'assisted_applications';
+// Owner-private fit verdicts of the one-off checkout (assistedApplicationFitVerdict.js); erased with the account.
+export const ASSISTED_FIT_CHECKS_COLLECTION = 'assisted_application_fit_checks';
+export const ASSISTED_FIT_VERDICTS_SUBCOLLECTION = 'verdicts';
 export const ASSISTED_APPLICATION_ORDER_ID_RE = /^[A-Za-z0-9_-]{6,128}$/;
 /** Keep runner question/document arrays within the backend's candidate-review contract. */
 export const ASSISTED_APPLICATION_RUNNER_EVENT_ARRAY_LIMIT = 20;
@@ -33,6 +36,47 @@ export const FOLLOWUP_DOC_ID = 'followup';
 export const ASSISTED_APPLICATION_PRICE_EUR_CENTS = 299;
 /** Price already quoted to checkouts created before the 2026-12-08 increase. */
 export const ASSISTED_APPLICATION_LEGACY_PRICE_EUR_CENTS = 199;
+
+/** How the fee is collected: at checkout (default, absent on today's orders) or when the application is sent. */
+export const ASSISTED_APPLICATION_PAYMENT_OPTIONS = Object.freeze({ NOW: 'now', ON_SUBMISSION: 'on_submission' });
+
+/**
+ * Payment states of an order that can be worked on (upload, draft, review, runner, notifications...).
+ * `paid`: charged at checkout. `authorized`: card registered, charged only once the application is sent
+ * (`on_submission` orders). `charge_failed`: the charge after sending failed; it only counts as active for an
+ * `on_submission` order whose application was already sent, so follow-up and tracking go on, but nothing new
+ * is started. `pending`, `failed`, `refunded` and a missing status never are. Use this list for Firestore
+ * `in` queries and re-apply isAssistedApplicationOrderActive() to the documents read.
+ */
+export const ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES = Object.freeze(['paid', 'authorized', 'charge_failed']);
+
+/** Whether the application was already sent (the order moved to `submitted`, or carries its sending time). */
+function assistedApplicationWasSubmitted(order) {
+  return order?.submissionStatus === 'submitted' || order?.submittedAt != null;
+}
+
+/**
+ * The single answer to «must this order still be handled?» (status, answers, notifications, withdrawal, the
+ * checks after sending). Replaces `paymentStatus === 'paid'` wherever it decides
+ * whether to work an order; the payment collection code (checkout, webhooks, recovery, refunds, revenue) keeps
+ * reading `paymentStatus` itself. storage.rules and firestore.rules repeat the same rule.
+ */
+export function isAssistedApplicationOrderActive(order) {
+  const status = order?.paymentStatus;
+  if (status === 'paid') return true;
+  if (order?.paymentOption !== ASSISTED_APPLICATION_PAYMENT_OPTIONS.ON_SUBMISSION) return false;
+  if (status === 'authorized') return true;
+  return status === 'charge_failed' && assistedApplicationWasSubmitted(order);
+}
+
+/**
+ * «May new work start or resume on this order?» (automation, draft, runner, CV upload, reopening). Narrower than
+ * isAssistedApplicationOrderActive(): an order whose charge failed after sending is still followed, but nothing
+ * is started or resumed on it, so only `paid` and `authorized` (card registered) qualify.
+ */
+export function canStartAssistedApplicationWork(order) {
+  return isAssistedApplicationOrderActive(order) && order.paymentStatus !== 'charge_failed';
+}
 
 /** Keep each pending order bound to the amount its checkout originally quoted. */
 export function assistedApplicationExpectedAmountCents(order) {

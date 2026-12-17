@@ -85,7 +85,7 @@ import {
   handleConsultingOrderPaid,
   runConsultingPaidNoticeSweep,
 } from './src/consultingCore.js';
-import { handleCreateAssistedApplicationCheckout } from './src/assistedApplicationCheckout.js';
+import { handleCheckAssistedApplicationFit, handleCreateAssistedApplicationCheckout } from './src/assistedApplicationCheckout.js';
 import { handleListMyAssistedApplications } from './src/assistedApplicationCandidateStatus.js';
 import {
   handleAssistedApplicationSumUpWebhook,
@@ -120,6 +120,7 @@ import { CANDIDATE_PROPOSAL_WORKER_SECONDS, declineCandidateApplicationProposal,
 import { CANDIDATE_PROPOSAL_SCHEDULE, CANDIDATE_PROPOSAL_TIME_ZONE } from './src/candidateProposalDeliveryWindow.js';
 import { importVerifiedProfileAnswers, updateConfirmedProfileAnswer } from './src/assistedApplicationAnswerEvidence.js';
 import { authorizeProfileApplicationImport, backfillAuthorizedApplicationCv, importableApplicationCv, deleteCandidateApplicationProfile, deleteImportedProfileCv, downloadImportedProfileCv, hasProfileImportAuthorization, PROFILE_APPLICATION_IMPORT_VERSION, saveCandidateProfileFile } from './src/candidateProfileApplicationImport.js';
+import { candidateLinksHash, saveCandidateLinksToProfile } from './src/assistedApplicationCandidateLinks.js';
 import {
   deleteCandidateProfileCv,
   discardCandidateProfileCvUpload,
@@ -170,6 +171,7 @@ import { handleBilingualCvDownload } from './src/bilingualCvGeneration.js';
 import {
   handleAssistedApplicationInbound,
   processAssistedApplicationInbound,
+  forwardUnmatchedInbound,
   runAssistedApplicationInboundForwardSweep,
   readMailerooOutboundMessage,
 } from './src/assistedApplicationInbound.js';
@@ -2305,20 +2307,22 @@ export const createConsultingCheckout = onRequest(
 // One-off assisted-application payment. The request is authenticated so the
 // resulting order can be owner-gated for the post-payment CV upload; the price
 // and payment state are still controlled exclusively by the server/webhook.
+const ASSISTED_APPLICATION_CHECKOUT_CORS = [
+  'https://frontaliereticino.ch',
+  'https://www.frontaliereticino.ch',
+  'https://frontaliere-ticino.web.app',
+  'https://frontaliere-ticino.firebaseapp.com',
+  /^http:\/\/localhost(:\d+)?$/,
+];
+
 export const createAssistedApplicationCheckout = onRequest(
   {
     region: 'europe-west6',
     memory: '256MiB',
-    // A ready-CV fit preflight reads the full posting and may use the same
-    // bounded provider chain as concierge matching before opening checkout.
+    // Only a concierge-proposal checkout still waits for the fit analysis (bounded
+    // provider chain); the normal checkout answers from the cached verdict.
     timeoutSeconds: 120,
-    cors: [
-      'https://frontaliereticino.ch',
-      'https://www.frontaliereticino.ch',
-      'https://frontaliere-ticino.web.app',
-      'https://frontaliere-ticino.firebaseapp.com',
-      /^http:\/\/localhost(:\d+)?$/,
-    ],
+    cors: ASSISTED_APPLICATION_CHECKOUT_CORS,
   },
   async (req, res) => {
     try {
@@ -2327,6 +2331,29 @@ export const createAssistedApplicationCheckout = onRequest(
     } catch (error) {
       console.error(
         '[createAssistedApplicationCheckout]',
+        error instanceof Error ? error.message : String(error),
+      );
+      res.status(500).json({ ok: false, error: 'internal_error' });
+    }
+  },
+);
+
+// Fit of the candidate's ready CV to the posting of an open paid offer: the AI
+// analysis the checkout used to wait for. Verdicts are cached per user.
+export const checkAssistedApplicationFit = onRequest(
+  {
+    region: 'europe-west6',
+    memory: '256MiB',
+    timeoutSeconds: 120,
+    cors: ASSISTED_APPLICATION_CHECKOUT_CORS,
+  },
+  async (req, res) => {
+    try {
+      const { status, body } = await handleCheckAssistedApplicationFit(req);
+      res.status(status).json(body);
+    } catch (error) {
+      console.error(
+        '[checkAssistedApplicationFit]',
         error instanceof Error ? error.message : String(error),
       );
       res.status(500).json({ ok: false, error: 'internal_error' });
@@ -3329,6 +3356,13 @@ export const enrichAssistedApplicationProfile = onDocumentWritten(
     if (!after?.exists) return;
     const before = event.data?.before?.exists ? event.data.before.data() : null;
     const data = after.data() || {};
+    // The links given with the CV stay in the profile for the next order (lib/candidateLinks.js).
+    // (A purge sets them to null: that is the order's retention, not the candidate's wish.)
+    if (data.billingMode !== 'application_concierge' && data.userId && Array.isArray(data.candidateLinks)
+      && candidateLinksHash(data.candidateLinks) !== candidateLinksHash(before?.candidateLinks)) {
+      await saveCandidateLinksToProfile({ db: getAdminDb(), userId: data.userId, links: data.candidateLinks })
+        .catch((error) => console.error('[enrichAssistedApplicationProfile] links', event.params.orderId, error instanceof Error ? error.name : 'unknown_error'));
+    }
     if (data.billingMode === 'application_concierge'
       || !data.cvStorageKey || data.cvStorageKey === before?.cvStorageKey) return;
     try {
@@ -3917,6 +3951,25 @@ export const processAssistedApplicationInboundMessage = onDocumentCreated(
       runEffect: (context) => runAutomationEffect(context),
     });
     if (!result.skipped) console.log('[processAssistedApplicationInboundMessage]', result.category, result.forwarded);
+  },
+);
+
+// A message on a candidate's own address that two or more of their orders could own
+// (assistedApplicationInboundMatch.js): forwarded to the candidate as it is, then it
+// waits in the queue «da abbinare» of the panel. Nothing else changes by itself.
+export const processAssistedApplicationUnmatchedMessage = onDocumentCreated(
+  { region: 'europe-west6', document: 'assisted_application_unmatched_mail/{messageId}', memory: '512MiB', timeoutSeconds: 120 },
+  async (event) => {
+    await bridgeEmailCascadeCredentialsToEnv();
+    const result = await forwardUnmatchedInbound({
+      db: getAdminDb(),
+      bucket: getAssistedApplicationStorage().bucket(ASSISTED_APPLICATION_STORAGE_BUCKET),
+      messageId: event.params.messageId,
+      runKey: await getRemoteConfigValue('ASSISTED_APPLICATION_RUN_KEY'),
+      sendCascade: (emails, options) => sendAssistedApplicationCascade(emails, options),
+    });
+    // A definite rejection is retried by the sweep below (same limits as an order's message).
+    if (!result.skipped) console.log('[processAssistedApplicationUnmatchedMessage]', result.forwarded);
   },
 );
 

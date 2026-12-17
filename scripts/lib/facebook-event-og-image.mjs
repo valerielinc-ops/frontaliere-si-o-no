@@ -154,6 +154,7 @@ export async function fetchImageBytesWithRetry(url, {
         await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
         continue;
       }
+      // fetch-failure-status: ultimo tentativo fallito, il ciclo esce e l'errore viene rilanciato dopo il loop; non e' un elenco vuoto.
       break;
     }
 

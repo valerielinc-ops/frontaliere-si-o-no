@@ -27,7 +27,7 @@
 
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
-import { ASSISTED_APPLICATIONS_COLLECTION } from './assistedApplicationConstants.js';
+import { ASSISTED_APPLICATIONS_COLLECTION, ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES, canStartAssistedApplicationWork } from './assistedApplicationConstants.js';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { CANDIDATE_REPLIES_SUBCOLLECTION } from './assistedApplicationCandidateReply.js';
 import { resolveCvAttachmentFromEmail } from './lib/imageCvToPdf.js';
@@ -94,9 +94,9 @@ export function candidateNotesFrom(text) {
   return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, MAX_NOTES_CHARS);
 }
 
-/** An order still open for the candidate: paid, not refunded, not sent yet. */
+/** An order still open for the candidate: active (paid or card registered), not refunded, not sent yet. */
 function isOpenOrder(order) {
-  return order.paymentStatus === 'paid' && WAITING_STATUSES.has(order.submissionStatus)
+  return canStartAssistedApplicationWork(order) && WAITING_STATUSES.has(order.submissionStatus)
     && !order.refundedAt && order.refundStatus !== 'pending' && !order.retentionPurgedAt;
 }
 
@@ -106,13 +106,13 @@ function isOpenOrder(order) {
  * and for a CV the most recent one still waiting for it.
  */
 export async function findReplyOrder(db, sender, { fullText = '', hasCv = false } = {}) {
-  const snapshot = await db.collection(ASSISTED_APPLICATIONS_COLLECTION).where('paymentStatus', '==', 'paid').get();
+  const snapshot = await db.collection(ASSISTED_APPLICATIONS_COLLECTION).where('paymentStatus', 'in', [...ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES]).get();
   const owned = (snapshot.docs || []).filter((doc) => {
     const order = doc.data() || {};
     const addresses = [order.customerEmail, order.applicantEmail].map((value) => String(value || '').trim().toLowerCase());
     return addresses.includes(sender) && isOpenOrder(order);
   });
-  owned.sort((left, right) => millis(right.data()?.paidAt) - millis(left.data()?.paidAt));
+  owned.sort((left, right) => millis(right.data()?.paidAt ?? right.data()?.createdAt) - millis(left.data()?.paidAt ?? left.data()?.createdAt));
   const quoted = owned.filter((doc) => doc.id.length >= 8 && String(fullText).includes(doc.id));
   if (quoted.length === 1) return quoted[0];
   if (hasCv) {

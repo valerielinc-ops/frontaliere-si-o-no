@@ -135,6 +135,8 @@ export interface AssistedApplicationAutomationView {
   candidateAlias?: string | null;
   /** Newest ten employer messages plus pending owner reviews. */
   inbox?: Array<{ messageId: string; receivedAt: number | null; from: string; subject: string; category: string; summaryIt: string; interviewWhen: string; forwarded: string | null; forwardedReason?: string | null; ownerReviewRequired?: boolean; ownerReviewStatus?: string | null }>;
+  /** Mail on the candidate's own address that two or more of their orders could own: waits for the owner to assign it. */
+  unmatchedInbox?: Array<{ messageId: string; receivedAt: number | null; from: string; subject: string; forwarded: string | null; reason: string | null; orders: Array<{ orderId: string; companyName: string; jobTitle: string; suggested?: boolean }> }>;
   /** Follow-ups of an e-mail application (day 7 and 14). */
   followup?: {
     state: 'scheduled' | 'awaiting_candidate' | 'sending' | 'done' | 'stopped' | null;
@@ -158,6 +160,14 @@ export interface AssistedApplicationAutomationView {
     draftFailureKind?: string | null;
     heldBy: string[];
     heldSince?: number | null;
+    /** Waiting for a daily send limit of the portal or the employer: nothing sent yet, it restarts by itself at `until`. */
+    sendWait?: { cause: 'portal_daily_limit' | 'employer_daily_limit' | 'portal_pause' | null; until: number | null; since: number | null } | null;
+    /** Why the Swiss runner did not take the run, with the last summary of its doctor (checks on the runner's Mac). */
+    swissRunnerOffline?: {
+      at: number | null;
+      reason: string | null;
+      doctor: { ok: boolean; firstBlock: { id: string; summary: string } | null; checkedAt: number } | null;
+    } | null;
     candidateStaleArchivedAt?: number | null;
     /** `posting_withdrawn_by_employer` when the employer withdrew the posting (no refund, Terms 6.5). */
     withdrawnReason?: string | null;
@@ -264,6 +274,10 @@ export interface AssistedApplicationAdminOrder {
   copyVariant?: string;
   layoutVariant?: string;
   paymentStatus: string;
+  /** `on_submission` = card registered, charged after the send; absent = paid at checkout. */
+  paymentOption?: string | null;
+  /** `submissionCharge.status` of a send-then-pay order (`held`, `unknown` and `failed` need the owner). */
+  submissionChargeStatus?: string | null;
   amountTotal: number | null;
   currency: string;
   paidAt: string | null;
@@ -513,7 +527,8 @@ export type AutomationAdminAction =
   | 'automationMarkClicked'
   | 'automationMarkSubmitted'
   | 'automationVerificationLink'
-  | 'automationForwardInbound';
+  | 'automationForwardInbound'
+  | 'automationAssignInbound';
 
 /** One action of the automated flow (functions/src/assistedApplicationAutomationAdmin.js). */
 export async function runAutomationAdminAction(
@@ -550,4 +565,52 @@ export async function uploadAssistedApplicationCv(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'uploadCv', orderId, fileName: file.name, contentBase64: await fileToBase64(file) }),
   });
+}
+
+export interface AssistedApplicationSendStatsRow {
+  family: string;
+  label: string;
+  sent: number;
+  /** Sent by the robot (portal or e-mail) with no `owner_takeover` in the flow's history. */
+  automatic: number;
+  manual: number;
+  extension: number;
+  email: number;
+  other: number;
+  medianPayToSendMs: number | null;
+  medianRunMs: number | null;
+  inputTokens: number;
+  outputTokens: number;
+  tokenOrders: number;
+  topCauses: Array<{ key: string; label: string; count: number }>;
+}
+
+export interface AssistedApplicationSendStatsWindow {
+  days: number;
+  totals: AssistedApplicationSendStatsRow;
+  families: AssistedApplicationSendStatsRow[];
+  byPaymentOption: Array<{ option: string; orders: number; sent: number; stuck: number }>;
+  chargeFailed: number;
+  chargeHeld: number;
+  chargeUnknown: number;
+}
+
+export interface AssistedApplicationSendStats {
+  generatedAt: number;
+  maxAgeDays: number;
+  /** The read hit its cap: the sums do not cover every order. */
+  partial: boolean;
+  windows: { week: AssistedApplicationSendStatsWindow; month: AssistedApplicationSendStatsWindow };
+}
+
+/** «Invii per portale»: sums computed by the server over the last 90 days and kept for a few minutes. */
+export async function fetchAssistedApplicationSendStats(
+  user: AuthLike | null | undefined,
+  { refresh = false }: { refresh?: boolean } = {},
+): Promise<AssistedApplicationSendStats> {
+  const url = new URL(ASSISTED_APPLICATION_ADMIN_ENDPOINT);
+  url.searchParams.set('view', 'sendStats');
+  if (refresh) url.searchParams.set('refresh', '1');
+  const data = await requestAdmin(user, { method: 'GET', url: url.toString() });
+  return data.stats as AssistedApplicationSendStats;
 }

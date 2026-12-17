@@ -37,6 +37,7 @@ import { draftRefFor, flowRefFor } from './assistedApplicationAutomation.js';
 import { isUnconfirmedSubmission, submissionRefFor } from './assistedApplicationSubmissionGuard.js';
 import { runAutomationEffect } from './assistedApplicationAutomationEffects.js';
 import { readRendererCheck } from './assistedApplicationRendererCheck.js';
+import { buildSendStats, SEND_STATS_MAX_AGE_DAYS, SEND_STATS_WINDOWS_DAYS } from './assistedApplicationSendStats.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
 import { MAX_CV_IMAGE_INPUT_BYTES, normalizeUploadedCvBuffer } from './lib/imageCvToPdf.js';
 import {
@@ -45,6 +46,8 @@ import {
   ASSISTED_APPLICATION_ADMIN_STATUS_SET,
   ASSISTED_APPLICATION_ORDER_ID_RE,
   hasAssistedApplicationConsent,
+  isAssistedApplicationOrderActive,
+  canStartAssistedApplicationWork,
 } from './assistedApplicationConstants.js';
 
 export { ASSISTED_APPLICATION_ADMIN_STATUSES };
@@ -224,6 +227,8 @@ function serializeOrder(doc, cvUrl) {
     layoutVariant: boundedString(data.layoutVariant, 80) || 'control',
     ...(boundedString(data.priceVariant, 80) ? { priceVariant: boundedString(data.priceVariant, 80) } : {}),
     paymentStatus: boundedString(data.paymentStatus, 40),
+    paymentOption: boundedString(data.paymentOption, 40) || null,
+    submissionChargeStatus: boundedString(data.submissionCharge?.status, 20) || null,
     amountTotal: amountFor(data),
     currency: boundedString(data.currency || 'eur', 12).toUpperCase(),
     paymentProvider: boundedString(data.paymentProvider || 'stripe', 40) || 'stripe',
@@ -273,7 +278,7 @@ const CANDIDATE_SUBMITTED_STATUSES = new Set([
 function candidatePageStateFor(order) {
   const submissionStatus = statusFor(order);
   if (CANDIDATE_SUBMITTED_STATUSES.has(submissionStatus)) return 'submitted';
-  if (order?.paymentStatus === 'paid') return 'paid';
+  if (isAssistedApplicationOrderActive(order)) return 'paid';
   if (order?.paymentStatus === 'failed' || order?.paymentStatus === 'refunded') return 'error';
   return 'pending';
 }
@@ -338,7 +343,7 @@ export async function handleListAssistedApplications(db, status = null, billingM
       if (data.billingMode !== billingMode) return false;
     } else if (data.billingMode === 'application_concierge') return false;
     const submissionStatus = statusFor(data);
-    const isPaidOrder = data.paymentStatus === 'paid';
+    const isPaidOrder = isAssistedApplicationOrderActive(data);
     const isRefundedOrder = submissionStatus === 'refunded' && data.paymentStatus === 'refunded';
     return (status ? submissionStatus === status : ASSISTED_APPLICATION_ADMIN_STATUSES.includes(submissionStatus))
       && (isPaidOrder || isRefundedOrder);
@@ -363,6 +368,57 @@ export async function handleListAssistedApplications(db, status = null, billingM
     console.error('[manageAssistedApplicationAdmin] renderer check not read', error instanceof Error ? error.message : String(error));
   }
   return { status: 200, body: { ok: true, orders, pdfRenderer } };
+}
+
+// The send statistics are the same for a few minutes: opening the panel must not read the orders again each time.
+const SEND_STATS_CACHE_MS = 5 * 60 * 1000;
+const SEND_STATS_MAX_ORDERS = 1000;
+const SEND_STATS_READ_CHUNK = 20;
+let sendStatsCache = null;
+
+/** For the tests: forget the cached statistics. */
+export function resetSendStatsCache() {
+  sendStatsCache = null;
+}
+
+/**
+ * GET ?view=sendStats → «Invii per portale»: sums over the active orders of the last 90 days
+ * (assistedApplicationSendStats.js), computed here and not in the browser. An order paid at checkout carries `paidAt`;
+ * a send-then-pay order only gets it when charged, so it is found by `authorizedAt` (card registered) with a second
+ * query and the two are joined by id. Only the orders that can count in the 30-day window have their flow and draft
+ * read. If either query hits the cap the result says `partial`; it is kept for a few minutes.
+ */
+export async function handleSendStats(db, { refresh = false, nowMs = Date.now() } = {}) {
+  if (!refresh && sendStatsCache && nowMs - sendStatsCache.at < SEND_STATS_CACHE_MS) {
+    return { status: 200, body: { ok: true, stats: sendStatsCache.stats, cached: true } };
+  }
+  const day = 24 * 60 * 60 * 1000;
+  const since = Timestamp.fromMillis(nowMs - SEND_STATS_MAX_AGE_DAYS * day);
+  const readSince = (field) => db.collection(ASSISTED_APPLICATIONS_COLLECTION)
+    .where(field, '>=', since).limit(SEND_STATS_MAX_ORDERS).get();
+  const [paidSnapshot, authorizedSnapshot] = await Promise.all([readSince('paidAt'), readSince('authorizedAt')]);
+  const partial = (paidSnapshot.docs || []).length >= SEND_STATS_MAX_ORDERS
+    || (authorizedSnapshot.docs || []).length >= SEND_STATS_MAX_ORDERS;
+  const byId = new Map();
+  for (const doc of [...(paidSnapshot.docs || []), ...(authorizedSnapshot.docs || [])]) byId.set(doc.id, doc);
+  const monthStart = nowMs - SEND_STATS_WINDOWS_DAYS.month * day;
+  const docs = [...byId.values()].filter((doc) => {
+    const data = doc.data() || {};
+    if (data.billingMode === 'application_concierge') return false;
+    if (!isAssistedApplicationOrderActive(data) && data.paymentStatus !== 'refunded') return false;
+    return Math.max(timestampMillis(data.paidAt), timestampMillis(data.authorizedAt), timestampMillis(data.submittedAt)) >= monthStart;
+  });
+  const orders = [];
+  for (let index = 0; index < docs.length; index += SEND_STATS_READ_CHUNK) {
+    const chunk = docs.slice(index, index + SEND_STATS_READ_CHUNK);
+    orders.push(...await Promise.all(chunk.map(async (doc) => {
+      const [flowSnapshot, draftSnapshot] = await Promise.all([flowRefFor(db, doc.id).get(), draftRefFor(db, doc.id).get()]);
+      return { order: doc.data() || {}, flow: flowSnapshot.exists ? flowSnapshot.data() || {} : null, draft: draftSnapshot.exists ? draftSnapshot.data() || {} : null };
+    })));
+  }
+  const stats = buildSendStats({ orders, nowMs, partial });
+  sendStatsCache = { at: nowMs, stats };
+  return { status: 200, body: { ok: true, stats, cached: false } };
 }
 
 /** Read only the candidate-facing order state for the owner preview. */
@@ -438,7 +494,7 @@ async function handleTransition(db, raw, adminEmail) {
       const current = snapshot.data() || {};
       automated = Boolean(current.automationState);
       const fromStatus = statusFor(current);
-      if (current.paymentStatus !== 'paid') {
+      if (!isAssistedApplicationOrderActive(current)) {
         throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
       }
       if (current.refundStatus === 'pending') {
@@ -930,7 +986,7 @@ function assertReopenEligibility({ order, flow, draft, submission, orderId, mark
   }
   if (previous?.status === 'pending') throw new AssistedApplicationAdminError('reopen_in_progress', 409);
   if (order.billingMode === 'application_concierge') throw new AssistedApplicationAdminError('concierge_reopen_not_supported', 409);
-  if (order.paymentStatus !== 'paid') throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
+  if (!canStartAssistedApplicationWork(order)) throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
   if (order.submissionStatus !== 'withdrawn' || !order.withdrawnAt || flow?.state !== 'withdrawn') {
     throw new AssistedApplicationAdminError('reopen_unavailable', 409);
   }
@@ -1093,7 +1149,7 @@ async function handleOwnerCvUpload(db, raw, adminEmail) {
   const snapshot = await orderRef.get();
   if (!snapshot.exists) throw new AssistedApplicationAdminError('order_not_found', 404);
   const current = snapshot.data() || {};
-  if (current.paymentStatus !== 'paid') throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
+  if (!canStartAssistedApplicationWork(current)) throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
   if (!OWNER_UPLOAD_STATUSES.has(statusFor(current))) throw new AssistedApplicationAdminError('invalid_transition', 409);
   const bucket = getStorage().bucket(STORAGE_BUCKET);
   await bucket.file(key).save(buffer, { contentType: CV_CONTENT_TYPES[type], resumable: false });
@@ -1170,6 +1226,10 @@ export async function handleAssistedApplicationAdmin(req) {
 
   const db = getAdminDb();
   try {
+    if (method === 'GET' && boundedString(Array.isArray(req.query?.view) ? req.query.view[0] : req.query?.view, 40) === 'sendStats') {
+      const refresh = String(Array.isArray(req.query?.refresh) ? req.query.refresh[0] : req.query?.refresh || '') === '1';
+      return await handleSendStats(db, { refresh });
+    }
     if (method === 'GET') return await handleListAssistedApplications(db, requestedStatus(req), requestedBillingMode(req));
     const result = await handleMutate(db, req, auth.email);
     if (result.status >= 200 && result.status < 300 && boundedString(req.body?.action, 80) !== 'candidateView') {

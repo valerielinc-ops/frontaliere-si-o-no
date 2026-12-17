@@ -1,0 +1,145 @@
+/**
+ * The optional links of a candidate (lib/candidateLinks.js), server side: the pages they point to, read once
+ * for the cover letter, and the copy kept in their profile for the next order.
+ *
+ * A page is untrusted text. It is read only through a connection pinned to an address already checked as
+ * public, never follows more than two redirects, and reaches the prompt as data (documentsUserText).
+ * LinkedIn needs a login: its link only goes into the forms, it is never read.
+ */
+import { createHash } from 'node:crypto';
+import { lookup } from 'node:dns/promises';
+import { request } from 'node:https';
+import { FieldValue } from 'firebase-admin/firestore';
+import { htmlToText, isFetchablePublicUrl, isPrivateAddress } from './assistedApplicationAiJob.js';
+import { APPLICATION_INTENT_ACCOUNT_TOMBSTONES_COLLECTION } from './applicationIntentPrivacy.js';
+import { sanitizeCandidateLinks } from './lib/candidateLinks.js';
+
+export const LINK_PAGE_MAX_REDIRECTS = 2;
+export const LINK_PAGE_TIMEOUT_MS = 10_000;
+export const LINK_PAGE_MAX_BYTES = 500_000;
+export const LINK_PAGE_MAX_CHARS = 4_000;
+const READABLE_CONTENT_TYPE = /^(?:text\/html|text\/plain|application\/xhtml\+xml)\b/i;
+
+/** A change of the links (order or profile) is told by this value alone. */
+export function candidateLinksHash(links) {
+  const list = sanitizeCandidateLinks(links);
+  return list.length ? createHash('sha256').update(JSON.stringify(list)).digest('hex').slice(0, 16) : '';
+}
+
+const fail = (code) => Object.assign(new Error(code), { code });
+
+function pinnedGet(url, pinned, { requestImpl, signal }) {
+  return new Promise((accept, reject) => {
+    const req = requestImpl(url, {
+      method: 'GET', agent: false, signal, servername: url.hostname,
+      // The connection goes to the address just checked: no second DNS lookup an attacker could answer differently.
+      lookup: (_host, options, callback) => options?.all
+        ? callback(null, [{ address: pinned.address, family: pinned.family }])
+        : callback(null, pinned.address, pinned.family),
+      headers: {
+        'User-Agent': 'FrontaliereTicino-AssistedApplication/1.0', 'Accept-Encoding': 'identity',
+        Accept: 'text/html,text/plain;q=0.9',
+      },
+    }, (response) => {
+      const status = response.statusCode;
+      const headers = response.headers || {};
+      if (status >= 300 && status < 400) {
+        response.resume?.();
+        accept({ status, headers, body: Buffer.alloc(0) });
+        return;
+      }
+      if (status !== 200 || !READABLE_CONTENT_TYPE.test(String(headers['content-type'] || ''))
+        || (headers['content-encoding'] && headers['content-encoding'] !== 'identity')
+        || Number(headers['content-length']) > LINK_PAGE_MAX_BYTES) {
+        response.destroy?.();
+        reject(fail('link_page_unreadable'));
+        return;
+      }
+      const chunks = [];
+      let bytes = 0;
+      response.on('error', reject);
+      response.on('data', (chunk) => {
+        bytes += chunk.length;
+        if (bytes > LINK_PAGE_MAX_BYTES) { req.destroy(fail('link_page_too_large')); return; }
+        chunks.push(chunk);
+      });
+      response.on('end', () => accept({ status, headers, body: Buffer.concat(chunks) }));
+    });
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+/**
+ * The text of one public page, or null. Every hop is checked again: https, a public name, and every address
+ * the name resolves to public.
+ */
+export async function readCandidateLinkPage(startUrl, {
+  resolve = lookup, requestImpl = request, signal = AbortSignal.timeout(LINK_PAGE_TIMEOUT_MS),
+} = {}) {
+  try {
+    let current = String(startUrl || '');
+    for (let hop = 0; hop <= LINK_PAGE_MAX_REDIRECTS; hop += 1) {
+      if (!isFetchablePublicUrl(current)) return null;
+      const url = new URL(current);
+      if (url.port) return null;
+      const addresses = await resolve(url.hostname, { all: true });
+      if (!addresses.length || addresses.some((entry) => isPrivateAddress(entry.address))) return null;
+      const result = await pinnedGet(url, addresses[0], { requestImpl, signal });
+      if (result.status >= 300 && result.status < 400) {
+        if (!result.headers.location) return null;
+        current = new URL(result.headers.location, url).href;
+        continue;
+      }
+      const text = htmlToText(result.body.toString('utf8')).replace(/\s+/g, ' ').trim().slice(0, LINK_PAGE_MAX_CHARS);
+      return text || null;
+    }
+  } catch {
+    // Nothing read is nothing said: the letter is written without the page.
+  }
+  return null;
+}
+
+/**
+ * The pages of the links worth reading, once: a draft that already read these same links keeps what it read.
+ * @returns {Promise<{hash:string, pages:Array<{url:string,type:string,text:string}>}>}
+ */
+export async function readCandidateLinkPages(links, { previous = null, ...options } = {}) {
+  const list = sanitizeCandidateLinks(links);
+  const hash = candidateLinksHash(list);
+  if (!hash) return { hash: '', pages: [] };
+  if (previous?.hash === hash && Array.isArray(previous.pages)) return previous;
+  const read = await Promise.all(list.filter((link) => link.type !== 'linkedin')
+    .map(async (link) => ({ ...link, text: await readCandidateLinkPage(link.url, options) })));
+  return { hash, pages: read.filter((page) => page.text) };
+}
+
+/** The pages as the fact gate's source: only what they say. */
+export const candidateLinkPagesText = (pages) => (Array.isArray(pages) ? pages : [])
+  .map((page) => String(page?.text || '')).filter(Boolean).join('\n');
+
+/**
+ * Keep the links of this order in the candidate's profile, so the next order starts with them filled in; an
+ * order whose candidate took every link away empties them there too. Never over a profile the candidate
+ * deleted: that stays empty until they come back.
+ */
+export async function saveCandidateLinksToProfile({ db, userId, links }) {
+  const uid = String(userId || '');
+  if (!uid || uid.includes('/')) return { saved: false };
+  const list = sanitizeCandidateLinks(links);
+  const profileRef = db.collection('user_cv_profiles').doc(uid);
+  const deletedRef = db.collection(APPLICATION_INTENT_ACCOUNT_TOMBSTONES_COLLECTION).doc(uid);
+  return db.runTransaction(async (tx) => {
+    const [profile, deleted] = await Promise.all([tx.get(profileRef), tx.get(deletedRef)]);
+    const current = profile.data();
+    if (deleted.exists || current?.profileDeletedAt != null || current?.profileDeletionPending === true
+      || (current?.userId && current.userId !== uid)) return { saved: false };
+    if (!list.length) {
+      if (current?.candidateLinks === undefined) return { saved: false };
+      tx.update(profileRef, { candidateLinks: FieldValue.delete(), updatedAt: FieldValue.serverTimestamp() });
+      return { saved: true };
+    }
+    tx.set(profileRef, { userId: uid, candidateLinks: list, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+    return { saved: true };
+  });
+}

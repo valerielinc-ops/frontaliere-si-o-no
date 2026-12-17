@@ -643,6 +643,25 @@ describe('fill extension: JOIN steps', () => {
     expect(coop.F.textOf(state.start)).toBe('Jetzt bewerben');
   });
 
+  it('fills GitHub, the site and the publications from the links the candidate gave, and nothing of a company\'s', () => {
+    const { F, document } = page(`<form>
+      <label for="gh">GitHub profile</label><input id="gh">
+      <label for="web">Website</label><input id="web">
+      <label for="pf">Il tuo portfolio</label><input id="pf">
+      <label for="pub">Publications</label><input id="pub">
+      <label for="cw">Company website</label><input id="cw">
+    </form>`, 'https://careers.example.ch/annunci-lavoro/apply');
+    const links = { github: 'https://github.com/maria-rossi', website: 'https://mariarossi.example', publications: 'https://orcid.org/0000-0001' };
+    const withLinks = { ...kit, identity: { ...kit.identity, ...links } };
+    const value = (id: string, from: any = withLinks) => F.answerFor(F.collect(document).find((entry: any) => entry.element.id === id), from)?.value;
+    expect(value('gh')).toBe(links.github);
+    expect(value('web')).toBe(links.website);
+    expect(value('pf')).toBe(links.website);
+    expect(value('pub')).toBe(links.publications);
+    expect(value('cw')).toBeFalsy();
+    expect(value('gh', kit)).toBeFalsy();
+  });
+
   it('highlights SuccessFactors’ bare «Bewerben» as the send button', () => {
     const form = page('<form><label for="v">Vorname *</label><input id="v" required value="Luigi"><button type="button">Entwurf speichern</button><button type="submit">Bewerben</button></form>', 'https://career2.successfactors.eu/career?company=Coop');
     const state = form.F.pageState(form.document, { sawForm: true });
@@ -2155,5 +2174,26 @@ describe('fill extension: Italian Workday Prefisso internazionale and ITU phone 
     uaeEl.type = 'tel';
     uaeEl.setAttribute('data-value', '+971');
     expect(F.phoneFor(uaeEl, '+971 0501234567')).toBe('501234567');
+  });
+
+  it('associates DocuWare .formControl question labels and separate * markers in the extension filler', () => {
+    const { document, F } = page(`<div class="dw-form-container">
+      <div class="formControl">
+        <div><label class="fieldLabel">Nome:</label><span class="fieldLabel">*</span></div>
+        <input id="dw-name" type="text">
+      </div>
+      <div class="formControl">
+        <div><label class="fieldLabel">*</label></div>
+        <div class="checkbox">
+          <input id="dw-privacy" type="checkbox">
+          <label for="dw-privacy">Accetto l'informativa sulla privacy</label>
+        </div>
+      </div>
+    </div>`, 'https://dms.ecam.swiss/DocuWare/Forms/candidatura-online?orgID=1');
+    const fields = F.collect(document);
+    const nameEntry = fields.find((item: any) => item.element.id === 'dw-name');
+    const privacyEntry = fields.find((item: any) => item.element.id === 'dw-privacy');
+    expect(nameEntry).toMatchObject({ label: 'Nome:', required: true });
+    expect(privacyEntry).toMatchObject({ label: "Accetto l'informativa sulla privacy", required: true });
   });
 });

@@ -7,7 +7,9 @@ import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
+  ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES,
   ASSISTED_APPLICATION_ORDER_ID_RE,
+  isAssistedApplicationOrderActive,
 } from '../../functions/src/assistedApplicationConstants.js';
 import { FLOW_STATES } from '../../functions/src/assistedApplicationFlow.js';
 import { isCaptchaPortalHold } from '../../functions/src/assistedApplicationPortalRetryPolicy.js';
@@ -39,7 +41,7 @@ const CLOSURE_FIELDS = [
 class ReportError extends Error {}
 
 const ORDER_FIELDS = [
-  'paymentStatus', 'submissionStatus', 'automationState', 'refundStatus', 'automationRefundDueAt',
+  'paymentStatus', 'paymentOption', 'submissionStatus', 'automationState', 'refundStatus', 'automationRefundDueAt',
   'statusChangedAt', 'createdAt', 'paidAt', 'paymentProvider', 'billingMode', ...CLOSURE_FIELDS,
 ];
 
@@ -59,7 +61,7 @@ export function timestampMs(value, nowMs) {
 }
 
 export function includesOrder(order) {
-  return order.paymentStatus === 'paid'
+  return isAssistedApplicationOrderActive(order)
     && !TERMINAL.has(order.submissionStatus) && !TERMINAL.has(order.automationState)
     && !['pending', 'completed', 'succeeded', 'refunded'].includes(order.refundStatus)
     && order.automationRefundDueAt == null
@@ -138,16 +140,21 @@ export function summarizeOrders(rows, nowMs) {
 
 export async function scanOrders(db, documentId, nowMs) {
   const rows = await db.runTransaction(async transaction => {
-    const query = db.collection(ASSISTED_APPLICATIONS_COLLECTION)
-      .where('paymentStatus', '==', 'paid').orderBy(documentId).select(...ORDER_FIELDS);
     const docs = [];
-    while (true) {
-      const size = Math.min(PAGE_SIZE, MAX_ORDERS + 1 - docs.length);
-      const page = docs.length ? query.startAfter(docs.at(-1)) : query;
-      const result = await transaction.get(page.limit(size));
-      docs.push(...result.docs);
-      if (docs.length > MAX_ORDERS) throw new ReportError('Paid order scan exceeds cap of 2000');
-      if (result.docs.length < size) break;
+    // One equality query per active status keeps the existing single-field index (an `in` with orderBy would need a composite one).
+    for (const status of ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES) {
+      const query = db.collection(ASSISTED_APPLICATIONS_COLLECTION)
+        .where('paymentStatus', '==', status).orderBy(documentId).select(...ORDER_FIELDS);
+      let last = null;
+      while (true) {
+        const size = Math.min(PAGE_SIZE, MAX_ORDERS + 1 - docs.length);
+        const page = last ? query.startAfter(last) : query;
+        const result = await transaction.get(page.limit(size));
+        docs.push(...result.docs);
+        if (docs.length > MAX_ORDERS) throw new ReportError('Active order scan exceeds cap of 2000');
+        if (result.docs.length < size) break;
+        last = result.docs.at(-1);
+      }
     }
     const rows = [];
     for (const doc of docs) {

@@ -2923,4 +2923,82 @@ describe('Zoho Recruit checkboxes, Consent Preference, and CAPTCHA question guar
       fields: [{ id: 'f9', kind: 'text', inputType: 'email', label: 'E-Mail', formId: 'apply-form', required: true }],
     } as any, context as any)).toEqual([]);
   });
+
+  it('extracts DocuWare formControl groups, single-control asterisk checkboxes, autocomplete combos, and out-of-form submit controls', async () => {
+    const html = `
+      <div class="dw-form-container">
+        <div class="formControl">
+          <div><label class="fieldLabel">Nome:*</label></div>
+          <input id="Nome$1$0" type="text">
+        </div>
+        <div class="formControl">
+          <div><label class="fieldLabel">Tipo di candidatura*</label></div>
+          <input id="Tipo$2$0" type="text" class="autocomplete">
+          <button type="button" class="ac-button"></button>
+        </div>
+        <div class="formControl">
+          <div><label class="fieldLabel">Curriculum vitae:*</label></div>
+          <input id="Cv$4$0" type="file">
+        </div>
+        <div class="formControl">
+          <div><label class="fieldLabel label-tooltip" ui-role="tooltip">*</label></div>
+          <div class="checkbox">
+            <input id="Accettoprivacy$3$0" type="checkbox">
+            <label for="Accettoprivacy$3$0">Accetto l'informativa sulla privacy</label>
+          </div>
+        </div>
+      </div>
+      <div class="formFooter">
+        <span id="submit" class="default ui-button ui-state-default formSubmit ui-state-disabled">Submit</span>
+      </div>`;
+    const snapshot = extract(html, 'https://dms.ecam.swiss/DocuWare/Forms/candidatura-online?orgID=1');
+    const name = snapshot.fields.find((field: any) => field.domId === 'Nome$1$0');
+    const combo = snapshot.fields.find((field: any) => field.domId === 'Tipo$2$0');
+    const privacy = snapshot.fields.find((field: any) => field.domId === 'Accettoprivacy$3$0');
+    const submitBtn = snapshot.buttons.find((button: any) => button.text === 'Submit');
+    expect(name).toMatchObject({ label: 'Nome:*', required: true, kind: 'text' });
+    expect(combo).toMatchObject({ label: 'Tipo di candidatura*', required: true, kind: 'combobox', widget: 'docuware-autocomplete', selectLike: true });
+    expect(privacy).toMatchObject({ label: "Accetto l'informativa sulla privacy", required: true, kind: 'checkbox' });
+    expect(ownConsent(privacy)).toBe(true);
+    expect(submitBtn).toMatchObject({ text: 'Submit', disabled: true });
+
+    const enabled = extract(html.replace('ui-state-disabled', ''), 'https://dms.ecam.swiss/DocuWare/Forms/candidatura-online?orgID=1');
+    expect(enabled.buttons.find((button: any) => button.text === 'Submit')).toMatchObject({ text: 'Submit', disabled: false });
+
+    // `extractFields` opens the `.formControl` trigger (`button.ac-button`) to read `.dw-autocomplete ul.select-list > li`.
+    const click = vi.fn(async () => {});
+    const press = vi.fn(async () => {});
+    const triggerLocator = { first: () => triggerLocator, click, press };
+    const optionItems = {
+      count: async () => 2,
+      first: () => ({ waitFor: async () => {} }),
+      allInnerTexts: async () => ['Candidatura concorso', 'Candidatura spontanea / concorso permanente'],
+    };
+    const dwList = {
+      last: () => dwList,
+      waitFor: async () => {},
+      isVisible: async () => false,
+      locator: (sel: string) => sel.includes('li') ? optionItems : dwList,
+    };
+    const frame: any = {
+      url: () => 'https://dms.ecam.swiss/DocuWare/Forms/candidatura-online?orgID=1',
+      evaluate: async () => snapshot,
+      locator: (sel: string) => {
+        if (sel.includes('data-aa-id')) return { first: () => ({ locator: () => triggerLocator }) };
+        if (sel.includes('.dw-autocomplete')) return dwList;
+        return { count: async () => 0 };
+      },
+    };
+    const full = await extractFields({
+      url: () => frame.url(),
+      frames: () => [frame],
+    } as any);
+    const fullCombo = full.fields.find((field: any) => field.widget === 'docuware-autocomplete');
+    expect(click).toHaveBeenCalledTimes(1);
+    expect(press).toHaveBeenCalledWith('Escape');
+    expect(fullCombo?.options).toEqual([
+      { value: 'Candidatura concorso', label: 'Candidatura concorso' },
+      { value: 'Candidatura spontanea / concorso permanente', label: 'Candidatura spontanea / concorso permanente' },
+    ]);
+  });
 });

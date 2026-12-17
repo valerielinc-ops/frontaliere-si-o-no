@@ -211,6 +211,8 @@ export interface UserCvProfileRecord {
     provenance: { confirmedAt: number; confirmedInProfile?: boolean };
   }>;
   savedCv?: { fileName: string; sourceType: string; deleting?: boolean } | null;
+  /** The links given with an earlier order's CV (functions/src/lib/candidateLinks.js). */
+  candidateLinks?: Array<{ url: string; type: string }>;
   cvFamilyMemberDecisions?: Record<string, { confirmedAt: number; deleted: boolean }>;
   cvFieldDecisions?: Record<string, { confirmedAt: number; deleted: boolean }>;
   cvDocument?: {

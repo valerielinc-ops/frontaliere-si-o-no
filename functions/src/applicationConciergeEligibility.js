@@ -30,6 +30,7 @@ export const eligibilityHash = value => createHash('sha256').update(value).diges
 export const candidateAnswersDocumentId = cacheId => `candidate-answers-${String(cacheId || '').slice(0, 60)}`;
 const sourceHash = value => eligibilityHash(String(value || '').replace(/\s+/g, ' ').trim());
 const PROMPT_VERSION = eligibilityHash([PROFILE_SYSTEM_PROMPT, REQUIREMENTS_SYSTEM_PROMPT, matchSystemPrompt('it')].join('\n'));
+export const ELIGIBILITY_PROMPT_VERSION = PROMPT_VERSION;
 const ELIGIBILITY_METADATA_FIELDS = ['title', 'company', 'location', 'category', 'sector', 'description', 'requirements', 'education',
   'employmentType', 'jobType', 'contractType', 'experience', 'experienceLevel'];
 const MAX_ELIGIBILITY_METADATA_VALUE_CHARS = 4_000;

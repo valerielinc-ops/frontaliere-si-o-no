@@ -1507,4 +1507,63 @@ describe('portal agentic fallback: the candidate’s Swiss status and nationalit
     const submitInfo = { name: 'Apply for this position', button: true, tag: 'button', inputType: '', editable: false, inForm: true, inList: false, submits: true, leaves: false };
     expect(refusal(entryAction, submitInfo, { navigationEnabled: true, allowApplicationEntry: false })).toBe('final_submit_reserved');
   });
+
+  it('backtracks to the previous HTML page when navigation opens a PDF without an accessible tree', async () => {
+    const careerUrl = 'https://www.ecam.swiss/lavora-con-noi/opportunita-dimpiego/';
+    const pdfUrl = 'https://www.ecam.swiss/wp-content/uploads/2026/01/Concorso-generale-sito-ECAM-2026.pdf';
+    let currentUrl = careerUrl;
+    const goBack = vi.fn(async () => {
+      currentUrl = careerUrl;
+    });
+    const page: any = {
+      url: () => currentUrl,
+      title: async () => 'Opportunità d’impiego',
+      content: async () => currentUrl.endsWith('.pdf') ? '' : '<main><a href="https://dms.ecam.swiss/form">Apply</a></main>',
+      ariaSnapshot: async () => {
+        if (currentUrl.endsWith('.pdf')) return '';
+        return '- link "Concorso" [ref=e10]\n- link "Inviate la vostra candidatura" [ref=e11]';
+      },
+      waitForLoadState: async () => {},
+      waitForTimeout: async () => {},
+      isClosed: () => false,
+      goBack,
+      evaluate: async () => false,
+      locator: (selector: string) => {
+        const refInfo = {
+          name: 'Concorso', button: false, tag: 'a', inputType: '',
+          editable: false, inForm: false, inList: false, submits: false, leaves: false,
+          href: pdfUrl,
+        };
+        const click = async () => {
+          if (selector.includes('e10')) currentUrl = pdfUrl;
+        };
+        return {
+          click,
+          count: async () => 1,
+          evaluate: async () => refInfo,
+          first: () => ({ evaluate: async () => refInfo, click }),
+        };
+      },
+    };
+    let roundCalls = 0;
+    const res = await completeWithAgent({
+      page,
+      hint: 'required_fields_unfilled',
+      candidate: null,
+      candidateLocale: 'it',
+      navigationEnabled: true,
+      allowApplicationEntry: true,
+      maxRounds: 3,
+      codex: async ({ prompt }: any) => {
+        roundCalls += 1;
+        if (roundCalls === 1) {
+          return turn('ACT', [act({ ref: 'e10', action: 'click', question: 'Concorso', source: 'widget' })]);
+        }
+        expect(prompt).toMatch(/Clicked link opened a PDF document without a form/);
+        return { status: 'PARKED', reason: 'PARKED: no_progress', advanceRef: '', actions: [], questions: [] };
+      },
+    });
+    expect(goBack).toHaveBeenCalledTimes(1);
+    expect(res).toMatchObject({ status: 'PARKED', reason: 'PARKED: no_progress' });
+  });
 });

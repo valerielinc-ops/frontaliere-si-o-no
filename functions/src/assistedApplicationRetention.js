@@ -201,7 +201,7 @@ export async function purgeExpiredAssistedApplicationFiles(
       await purgeAutomationData(bucket, snapshot.ref, snapshot.id, firestore, currentOrder, nowMs);
       if (currentOrder.candidateAlias?.address) {
         const { removeOrderAlias } = await import('./assistedApplicationAlias.js');
-        await removeOrderAlias({ db: firestore, order: currentOrder });
+        await removeOrderAlias({ db: firestore, order: currentOrder, orderId: snapshot.id, bucket, nowMs });
       }
       await snapshot.ref.set({
         cvStorageKey: null,
@@ -212,6 +212,8 @@ export async function purgeExpiredAssistedApplicationFiles(
         followupDueAt: null,
         interviewPrep: null,
         candidateAlias: null,
+        // What we sent the employer (assistedApplicationOutboundMail.js).
+        outboundMail: null,
         emailEngagement: null,
         employerResponse: null,
         employerReplies: 0,
@@ -219,6 +221,8 @@ export async function purgeExpiredAssistedApplicationFiles(
         lastEmployerReplyCategory: null,
         // Start date, workload and languages the candidate stated by e-mail (assistedApplicationCandidateReply.js).
         candidateStatements: null,
+        // The links given with the CV (lib/candidateLinks.js) go with it.
+        candidateLinks: null,
         retentionPurgingAt: null,
         retentionPurgedAt: FieldValue.serverTimestamp(),
         updatedAt: FieldValue.serverTimestamp(),
@@ -232,6 +236,14 @@ export async function purgeExpiredAssistedApplicationFiles(
         error instanceof Error ? error.message : String(error),
       );
     }
+  }
+
+  // Messages of a candidate's own address still waiting for an order (assistedApplicationUnmatchedInbox.js).
+  try {
+    const { purgeExpiredUnmatched } = await import('./assistedApplicationUnmatchedInbox.js');
+    await purgeExpiredUnmatched({ db: firestore, bucket, nowMs });
+  } catch (error) {
+    console.error('[purgeExpiredAssistedApplicationFiles] unmatched queue', error instanceof Error ? error.message : String(error));
   }
 
   return { purged, skipped, failed };

@@ -59,12 +59,26 @@ function makeFirestore() {
   );
 }
 
-const { generateServerTextMock } = vi.hoisted(() => ({ generateServerTextMock: vi.fn() }));
+const { generateServerTextMock, preflightSpy, resolveProposalCheckoutMock } = vi.hoisted(() => ({
+  generateServerTextMock: vi.fn(),
+  preflightSpy: vi.fn(),
+  resolveProposalCheckoutMock: vi.fn(),
+}));
 vi.mock('../functions/src/geminiGenerate.js', () => ({ generateServerText: generateServerTextMock }));
+// The real preflight by default; a test replaces it to pin what the checkout does with its verdict.
+vi.mock('../functions/src/applicationConciergeEligibility.js', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../functions/src/applicationConciergeEligibility.js')>();
+  preflightSpy.mockImplementation(actual.preflightExistingCvEligibility);
+  return { ...actual, preflightExistingCvEligibility: (...args: unknown[]) => preflightSpy(...args) };
+});
+vi.mock('../functions/src/candidateApplicationProposals.js', () => ({
+  resolveCandidateProposalCheckout: (...args: unknown[]) => resolveProposalCheckoutMock(...args),
+}));
 
 const firestore = makeFirestore();
 const verifyIdToken = vi.fn(async (token: string) => {
   if (token === 'good-token') return { uid: 'user-42', email: 'candidate@example.com' };
+  if (token === 'other-token') return { uid: 'user-43', email: 'other@example.com' };
   throw new Error('invalid_token');
 });
 
@@ -212,12 +226,10 @@ beforeEach(() => {
 });
 
 describe('handleCreateAssistedApplicationCheckout', () => {
-  it('blocks a certain CV mismatch before creating a payment checkout', async () => {
+  const MISMATCH_POSTING = `Fluent German required. ${'IT operations and infrastructure. '.repeat(20)} on the posting.`;
+  function useMismatchedCv(languages = ['English']) {
     store.user_cv_profiles = {
-      'user-42': {
-        status: 'ready',
-        profile: { languages: ['English'], languagesExplicitList: true },
-      },
+      'user-42': { status: 'ready', profile: { languages, languagesExplicitList: true } },
     };
     generateServerTextMock.mockImplementation(async ({ systemPrompt }: { systemPrompt: string }) => ({
       status: 200,
@@ -230,10 +242,43 @@ describe('handleCreateAssistedApplicationCheckout', () => {
     }));
     vi.stubGlobal('fetch', vi.fn(async () => ({
       ok: true,
-      async json() { return { description: `Fluent German required. ${'IT operations and infrastructure. '.repeat(20)} on the posting.` }; },
+      async json() { return { description: MISMATCH_POSTING }; },
     })));
+  }
+  const fitRequest = (overrides: Record<string, unknown> = {}, token = 'good-token') => ({
+    method: 'POST',
+    body: { jobId: 'job-42', jobUrl: 'https://jobs.example.test/jobs/job-42', jobTitle: 'Software Developer', companyName: 'ACME SA', ...overrides },
+    get: (name: string) => (name.toLowerCase() === 'authorization' ? `Bearer ${token}` : ''),
+  });
+
+  it('opens the checkout without waiting for the AI fit analysis', async () => {
+    store.user_cv_profiles = { 'user-42': { status: 'ready', profile: { languages: ['English'], languagesExplicitList: true } } };
+    generateServerTextMock.mockImplementation(() => new Promise(() => {}));
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
     try {
       const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
+      const outcome = await Promise.race([
+        handleCreateAssistedApplicationCheckout(request()),
+        new Promise((resolve) => setTimeout(() => resolve('timed out waiting for the AI'), 2000)),
+      ]);
+      expect(outcome).toMatchObject({ status: 200, body: { ok: true, orderId: 'order-1' } });
+      expect(generateServerTextMock).not.toHaveBeenCalled();
+      expect(preflightSpy).not.toHaveBeenCalled();
+      expect(stripeCheckoutSessionsCreate).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('blocks a certain CV mismatch the fit check already recorded, before creating a payment checkout', async () => {
+    useMismatchedCv();
+    try {
+      const { handleCheckAssistedApplicationFit, handleCreateAssistedApplicationCheckout } = await loadCheckout();
+      await expect(handleCheckAssistedApplicationFit(fitRequest())).resolves.toEqual({
+        status: 200,
+        body: { ok: true, status: 'incompatible', gaps: [expect.objectContaining({ requirement: 'Tedesco fluente', status: 'missing' })] },
+      });
+      generateServerTextMock.mockClear();
       await expect(handleCreateAssistedApplicationCheckout(request())).resolves.toEqual({
         status: 409,
         body: {
@@ -242,11 +287,108 @@ describe('handleCreateAssistedApplicationCheckout', () => {
           gaps: [expect.objectContaining({ requirement: 'Tedesco fluente', status: 'missing' })],
         },
       });
+      expect(generateServerTextMock).not.toHaveBeenCalled();
       expect(stripeCheckoutSessionsCreate).not.toHaveBeenCalled();
       expect(store.assisted_applications).toBeUndefined();
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+
+  it('ignores a recorded mismatch once the CV facts change', async () => {
+    useMismatchedCv();
+    try {
+      const { handleCheckAssistedApplicationFit, handleCreateAssistedApplicationCheckout } = await loadCheckout();
+      await handleCheckAssistedApplicationFit(fitRequest());
+      store.user_cv_profiles['user-42'].profile = { languages: ['English', 'German'], languagesExplicitList: true };
+      await expect(handleCreateAssistedApplicationCheckout(request())).resolves.toMatchObject({ status: 200 });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('keeps the proposal checkout waiting for a compatible verdict', async () => {
+    resolveProposalCheckoutMock.mockResolvedValue({
+      id: 'job-42', url: 'https://jobs.example.test/jobs/job-42', title: 'Software Developer', company: 'ACME SA',
+      companyKey: 'company-acme', location: 'Lugano',
+    });
+    const proposalRequest = () => request({ body: {
+      proposalId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+      successUrl: 'https://frontaliereticino.ch/lavoro/', cancelUrl: 'https://frontaliereticino.ch/lavoro/',
+    } });
+    const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
+    for (const status of ['incompatible', 'unverified']) {
+      preflightSpy.mockResolvedValueOnce({ status, reason: null, gaps: [] });
+      await expect(handleCreateAssistedApplicationCheckout(proposalRequest())).resolves.toEqual({
+        status: 409, body: { ok: false, error: 'candidate_proposal_unavailable' },
+      });
+    }
+    expect(stripeCheckoutSessionsCreate).not.toHaveBeenCalled();
+    preflightSpy.mockResolvedValueOnce({ status: 'compatible', reason: null, gaps: [] });
+    await expect(handleCreateAssistedApplicationCheckout(proposalRequest())).resolves.toMatchObject({ status: 200, body: { ok: true } });
+    expect(preflightSpy).toHaveBeenLastCalledWith(expect.objectContaining({ usePrivateCv: true, userId: 'user-42' }));
+  });
+
+  describe('handleCheckAssistedApplicationFit', () => {
+    it('denies the order of another user without reading the posting or calling the AI', async () => {
+      store.assisted_applications = {
+        'order-9': { userId: 'user-43', jobId: 'job-42', jobUrl: 'https://jobs.example.test/jobs/job-42', jobTitle: 'Software Developer', companyName: 'ACME SA' },
+      };
+      const { handleCheckAssistedApplicationFit } = await loadCheckout();
+      await expect(handleCheckAssistedApplicationFit(fitRequest({ orderId: 'order-9' }))).resolves.toEqual({
+        status: 403, body: { ok: false, error: 'forbidden' },
+      });
+      await expect(handleCheckAssistedApplicationFit(fitRequest({ orderId: 'missing-order' }))).resolves.toMatchObject({ status: 403 });
+      expect(preflightSpy).not.toHaveBeenCalled();
+      // The owner reads the posting of its own order from the order, not from the body.
+      preflightSpy.mockResolvedValueOnce({ status: 'unverified', reason: 'profile_not_ready', gaps: [] });
+      store.user_cv_profiles = { 'user-43': { status: 'ready', profile: { languages: ['English'] } } };
+      await expect(handleCheckAssistedApplicationFit(fitRequest({ orderId: 'order-9', jobId: 'ignored' }, 'other-token')))
+        .resolves.toMatchObject({ status: 200, body: { ok: true, status: 'unverified' } });
+      expect(preflightSpy).toHaveBeenCalledWith(expect.objectContaining({ userId: 'user-43', job: expect.objectContaining({ id: 'job-42' }) }));
+    });
+
+    it('answers unverified, never a block, when the analysis fails or no CV is ready', async () => {
+      const { handleCheckAssistedApplicationFit } = await loadCheckout();
+      await expect(handleCheckAssistedApplicationFit(fitRequest())).resolves.toMatchObject({
+        status: 200, body: { ok: true, status: 'unverified', reason: 'profile_not_ready', gaps: [] },
+      });
+      expect(preflightSpy).not.toHaveBeenCalled();
+      store.user_cv_profiles = { 'user-42': { status: 'ready', profile: { languages: ['English'] } } };
+      preflightSpy.mockRejectedValueOnce(new Error('provider down'));
+      await expect(handleCheckAssistedApplicationFit(fitRequest())).resolves.toMatchObject({
+        status: 200, body: { ok: true, status: 'unverified', gaps: [] },
+      });
+      // Nothing undecided is stored: the next call asks again.
+      preflightSpy.mockResolvedValueOnce({ status: 'compatible', reason: null, gaps: [] });
+      await expect(handleCheckAssistedApplicationFit(fitRequest())).resolves.toMatchObject({ body: { status: 'compatible' } });
+      await expect(handleCheckAssistedApplicationFit(fitRequest())).resolves.toMatchObject({ body: { status: 'compatible', cached: true } });
+      expect(preflightSpy).toHaveBeenCalledTimes(2);
+    });
+
+    it('limits the AI analyses per user and hour, while a cached verdict stays free', async () => {
+      store.user_cv_profiles = { 'user-42': { status: 'ready', profile: { languages: ['English'] } } };
+      store.assisted_application_fit_checks = { 'user-42': { userId: 'user-42', windowStartMs: Date.now() - 60_000, count: 20 } };
+      const { handleCheckAssistedApplicationFit } = await loadCheckout();
+      await expect(handleCheckAssistedApplicationFit(fitRequest())).resolves.toEqual({
+        status: 429, body: { ok: false, error: 'too_many_requests' },
+      });
+      expect(preflightSpy).not.toHaveBeenCalled();
+      store.assisted_application_fit_checks['user-42'].windowStartMs = Date.now() - 2 * 60 * 60 * 1000;
+      preflightSpy.mockResolvedValueOnce({ status: 'compatible', reason: null, gaps: [] });
+      await expect(handleCheckAssistedApplicationFit(fitRequest())).resolves.toMatchObject({ status: 200, body: { status: 'compatible' } });
+      expect(store.assisted_application_fit_checks['user-42'].count).toBe(1);
+    });
+
+    it('requires the same authentication and rejects automation and other methods', async () => {
+      const { handleCheckAssistedApplicationFit } = await loadCheckout();
+      await expect(handleCheckAssistedApplicationFit({ ...fitRequest(), method: 'GET' })).resolves.toMatchObject({ status: 405 });
+      await expect(handleCheckAssistedApplicationFit(fitRequest({}, 'bad-token'))).resolves.toMatchObject({ status: 401 });
+      await expect(handleCheckAssistedApplicationFit({
+        ...fitRequest(), get: (name: string) => (name.toLowerCase() === 'user-agent' ? 'HeadlessChrome/120' : 'Bearer good-token'),
+      })).resolves.toMatchObject({ status: 403 });
+      await expect(handleCheckAssistedApplicationFit(fitRequest({ jobUrl: 'not-a-url' }))).resolves.toMatchObject({ status: 400 });
+    });
   });
 
   it('routes an already accepted concierge position without opening a second checkout', async () => {

@@ -63,3 +63,53 @@ it('the extension uses the owned selectmenu and excludes a disabled optgroup cho
   expect(snapshot.fields.find((field: any) => field.kind === 'select')?.options.some((option: any) => option.value === 'blocked')).toBe(false);
   dom.window.close();
 });
+
+it.each([true, false])('selects an option in docuware-autocomplete and checks committed input value (%s)', async (committed) => {
+  const clickTrigger = vi.fn(async () => {});
+  const clickItem = vi.fn(async () => {});
+  const pressTab = vi.fn(async () => {});
+  const options = ['Candidatura concorso', 'Candidatura spontanea / concorso permanente'];
+  const listItems = {
+    first: () => ({ waitFor: async () => {} }),
+    count: async () => options.length,
+    nth: (idx: number) => ({ click: async () => clickItem(options[idx]) }),
+    allInnerTexts: async () => options,
+  };
+  const dwList = {
+    last: () => dwList,
+    waitFor: async () => {},
+    locator: (sel: string) => sel.includes('li') ? listItems : dwList,
+  };
+  const inputLocator = {
+    locator: () => ({ first: () => ({ click: clickTrigger, press: async () => {} }) }),
+    press: pressTab,
+    inputValue: async () => (committed ? 'Candidatura spontanea / concorso permanente' : ''),
+  };
+  const frame = {
+    locator: (sel: string) => {
+      if (sel.includes('.dw-autocomplete')) return dwList;
+      if (sel.includes('data-aa-id')) return { count: async () => 1, first: () => inputLocator };
+      return { count: async () => 0 };
+    },
+  };
+  const field = {
+    id: 'f3',
+    kind: 'combobox',
+    widget: 'docuware-autocomplete',
+    selectLike: true,
+    frame: 0,
+    label: 'Tipo di candidatura*',
+    options: options.map((label) => ({ value: label, label })),
+  };
+  const result = await applyActions(
+    { frames: () => [frame], mainFrame: () => frame },
+    [field],
+    [{ fieldId: 'f3', action: 'select', value: 'Candidatura spontanea / concorso permanente' }],
+    {},
+    { pause: async () => {} },
+  );
+  expect(clickTrigger).toHaveBeenCalledTimes(1);
+  expect(clickItem).toHaveBeenCalledWith('Candidatura spontanea / concorso permanente');
+  expect(pressTab).toHaveBeenCalledWith('Tab');
+  expect(result[0]).toMatchObject(committed ? { ok: true } : { ok: false, error: 'choice_not_registered' });
+});

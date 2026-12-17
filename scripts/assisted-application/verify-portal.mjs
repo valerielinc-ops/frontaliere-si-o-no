@@ -3,7 +3,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { parseArgs } from 'node:util';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import { getFunctionsFirestoreDb } from './lib/functions-admin.mjs';
-import { ASSISTED_APPLICATION_ORDER_ID_RE, hasAssistedApplicationConsent } from '../../functions/src/assistedApplicationConstants.js';
+import { ASSISTED_APPLICATION_ORDER_ID_RE, hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from '../../functions/src/assistedApplicationConstants.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from '../../functions/src/assistedApplicationCvCheck.js';
 import { retentionPurgeDueAt, talentPoolConsentActive } from '../../functions/src/assistedApplicationRetention.js';
 import { roundWasSent } from '../../functions/src/assistedApplicationFlow.js';
@@ -43,7 +43,7 @@ export function verificationEligible({ order, flow, draft, submission, round, no
   const heldLegacy = flow?.heldBy?.length === 1 && LEGACY_HOLDS.includes(flow.heldBy[0]);
   const heldUncertain = flow?.heldBy?.length === 1 && UNCERTAIN_HOLDS.includes(flow.heldBy[0]);
   return hasAssistedApplicationConsent(order) && (talentPoolConsentActive(order) || (retentionDue !== null && retentionDue > nowMs))
-    && order?.paymentStatus === 'paid' && !order.withdrawnAt && !order.retentionPurgedAt && !submission?.withdrawnAt
+    && isAssistedApplicationOrderActive(order) && !order.withdrawnAt && !order.retentionPurgedAt && !submission?.withdrawnAt
     && !['submitted', 'withdrawn', 'refunded'].includes(order.submissionStatus)
     && !['pending', 'succeeded', 'refunded'].includes(order.refundStatus)
     && roundWasSent(flow, round) && flow?.state === 'owner_takeover' && Number(flow.round) === round && !flow.postingExpiredAt

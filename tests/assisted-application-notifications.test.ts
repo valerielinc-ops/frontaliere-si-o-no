@@ -41,9 +41,10 @@ const db = {
       doc: (id: string) => docRef(`${prefix}${id}`),
       where: (field: string, op: string, value: unknown) => ({
         async get() {
-          expect(op).toBe('==');
+          expect(['==', 'in']).toContain(op);
+          const matches = (actual: unknown) => (op === 'in' ? (value as unknown[]).includes(actual) : actual === value);
           const docs = Object.entries(store)
-            .filter(([id, data]) => data?.[field] === value && (prefix ? id.startsWith(prefix) : !id.startsWith('concierge/')))
+            .filter(([id, data]) => matches(data?.[field]) && (prefix ? id.startsWith(prefix) : !id.startsWith('concierge/')))
             .map(([id, data]) => ({ id: prefix ? id.slice(prefix.length) : id, data: () => data, ref: docRef(id) }));
           return { docs };
         },
@@ -569,6 +570,22 @@ describe('follow-up emails', () => {
     const summary = await runAssistedApplicationNotificationSweep({ db, nowMs: NOW });
     expect(summary).toMatchObject({ intros: 1, reminders: 1, failed: 0 });
     expect(payloads().map((payload) => payload.to[0])).toEqual(['valerie@frontaliereticino.ch', 'candidate@example.com']);
+  });
+
+  it('reminds a card-registered on_submission order too, and never an order that is not active', async () => {
+    const sent = {
+      customer_intro: { status: 'sent', sentAt: new Date(NOW - 49 * HOUR) },
+      owner_new_order: { status: 'sent', sentAt: new Date(NOW - 49 * HOUR) },
+    };
+    store['order-1'] = paidOrder({
+      paymentStatus: 'authorized', paymentOption: 'on_submission', paidAt: new Date(NOW - 50 * HOUR), notifications: sent,
+    });
+    store['order-2'] = paidOrder({
+      paymentStatus: 'authorized', paidAt: new Date(NOW - 50 * HOUR), notifications: sent,
+    });
+    const summary = await runAssistedApplicationNotificationSweep({ db, nowMs: NOW });
+    expect(summary.reminders).toBe(1);
+    expect(payloads()).toHaveLength(1);
   });
 
   it('does not remind once Valerie marked the materials as received', async () => {
