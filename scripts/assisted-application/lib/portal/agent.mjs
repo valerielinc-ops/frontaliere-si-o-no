@@ -944,7 +944,9 @@ function isSuccessFactorsAuthenticationContinuation(url) {
     && segments.slice(0, index).some((parent) => SUCCESS_FACTORS_JOB_ROUTE_SEGMENTS.has(parent)));
 }
 
-function isSuccessFactorsApplicationContinuation(url) {
+function isSuccessFactorsApplicationContinuation(url, posting = {}) {
+  if (posting?.selectedPostingRoutePairVerified !== true
+    && posting?.selectedSuccessFactorsRouteCandidate !== true) return false;
   const segments = decodedPathSegments(url);
   return segments.some((segment, index) => segment === 'apply'
     && segments.slice(0, index).some((parent) => SUCCESS_FACTORS_JOB_ROUTE_SEGMENTS.has(parent)));
@@ -1164,7 +1166,7 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
       const explicitSignInContinuation = Boolean(target && explicitSignInLabel
         && isSuccessFactorsAuthenticationContinuation(target));
       const applicationContinuationTarget = target
-        && isSuccessFactorsApplicationContinuation(safeUrl(target.href, page.url()));
+        && isSuccessFactorsApplicationContinuation(safeUrl(target.href, page.url()), posting);
       if (applicationContinuationTarget && !selectedRouteAddress
         && !(applicationEntry && allowApplicationEntry)) {
         return { ok: false, error: 'application_entry_unavailable' };
@@ -1232,7 +1234,7 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
     const selectedRouteAddress = clickDestination
       && selectedRouteAddressMatches(clickDestination, boundPageUrl, posting);
     const applicationContinuationTarget = clickDestination
-      && isSuccessFactorsApplicationContinuation(safeUrl(clickDestination, boundPageUrl));
+      && isSuccessFactorsApplicationContinuation(safeUrl(clickDestination, boundPageUrl), posting);
     if (applicationContinuationTarget && !selectedRouteAddress && !namedApplicationEntry) {
       return { ok: false, error: 'application_entry_unavailable' };
     }
@@ -1249,8 +1251,9 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
     if (isBoundSuccessFactorsSearchAction(action, info, posting, boundPageUrl)) {
       return { ok: false, error: 'unbound_successfactors_search' };
     }
+    const selectedRouteNavigation = action.action === 'click' && Boolean(info.leaves) && selectedRouteAddress;
     if (posting?.publicAlertOnly === true && !namedApplicationEntry) {
-      if (!explicitSignInContinuation && !selectedRouteAddress) return { ok: false, error: 'public_alert_only' };
+      if (!explicitSignInContinuation && !selectedRouteNavigation) return { ok: false, error: 'public_alert_only' };
     }
     const refusalInfo = ownedNonJobSearchDestination ? { ...info, nonApplicationForm: true } : info;
     const refused = refusal(action, refusalInfo, { reservedButtons, navigationEnabled, allowApplicationEntry });
