@@ -1,10 +1,13 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // @ts-expect-error plain .mjs module
 import * as classifier from '../scripts/lib/job-classifier.mjs';
 // @ts-expect-error plain .mjs module
 import { isDisagreement, pickDisagreements, renderSamples } from '../scripts/crawler-classifier-samples.mjs';
 // @ts-expect-error plain .mjs module
-import { validateJobUrl } from '../scripts/lib/validate-job-url.mjs';
+import { validateJobUrl, validateJobUrls } from '../scripts/lib/validate-job-url.mjs';
+// @ts-expect-error plain .mjs module
+import { createSightingBuffer, pendingSpontaneousSightings, recordSpontaneousChannel } from '../scripts/lib/spontaneous-channels.mjs';
 import { resetDecisionModelState } from '../functions/src/lib/decisionModel.js';
 
 const {
@@ -186,6 +189,24 @@ describe('on: fills only what is empty or generic', () => {
     expect(empty[0].sourceLang).toBe('de');
   });
 
+  it('proposes a spontaneous posting to the channels sidecar as a sighting and keeps the posting', async () => {
+    const buffer = createSightingBuffer();
+    const recordChannel = (entry: unknown) => recordSpontaneousChannel(entry, { buffer });
+    const jobs = [job({ company: 'Invented Co', title: 'Talent pool', category: 'x', experienceLevel: 'mid' })];
+    await run(jobs, ENV(), { fetchImpl: modelDouble({ spontaneous: true }).fetchImpl, recordChannel });
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0].classifierHints).toEqual({ spontaneous: true });
+    expect(pendingSpontaneousSightings({ sourceCrawler: 'invented-co', buffer })).toMatchObject([
+      { url: 'https://careers.invented.example/jobs/1', title: 'Talent pool', sourceCrawler: 'invented-co', seenInFeed: true },
+    ]);
+    // shadow proposes nothing
+    const quiet = createSightingBuffer();
+    await run([job({ title: 'Talent pool', category: 'x', experienceLevel: 'mid' })], ENV({ DECISION_USE_CRAWLER: 'shadow' }), {
+      fetchImpl: modelDouble({ spontaneous: true }).fetchImpl, shadowSink: async () => {}, recordChannel: (entry: unknown) => recordSpontaneousChannel(entry, { buffer: quiet }),
+    });
+    expect(pendingSpontaneousSightings({ buffer: quiet })).toEqual([]);
+  });
+
   it('keeps every posting: advisory hints only, nothing is removed', async () => {
     const jobs = [
       job({ title: 'Talent pool', category: 'x', experienceLevel: 'mid' }),
@@ -269,7 +290,7 @@ describe('closed', () => {
     expect(net.fetchImpl.mock.calls.length).toBe(calls);
   });
 
-  it('validateJobUrl: off keeps «ok»; on turns a page the rules call open into a non-definitive closed', async () => {
+  it('validateJobUrl: off keeps «ok»; on keeps the posting valid and carries the suspicion apart', async () => {
     const net = modelDouble({ closed: true });
     const original = globalThis.fetch;
     vi.stubGlobal('fetch', vi.fn(async (url: string, init: { body?: string }) => {
@@ -281,9 +302,14 @@ describe('closed', () => {
       expect(await validateJobUrl('https://careers.invented.example/jobs/1', { id: 'a' })).toMatchObject({ valid: true, reason: 'ok' });
       expect(net.fetchImpl).not.toHaveBeenCalled();
       for (const [name, value] of Object.entries(ENV())) vi.stubEnv(name, value);
-      expect(await validateJobUrl('https://careers.invented.example/jobs/1', { id: 'a' })).toEqual({
-        id: 'a', valid: false, status: 200, reason: 'model:closed', definitive: false,
+      const suspected = await validateJobUrl('https://careers.invented.example/jobs/1', { id: 'a' });
+      expect(suspected).toEqual({
+        id: 'a', valid: true, status: 200, reason: 'ok', modelHint: 'closed', modelConfidence: 0.98,
       });
+      // what cleanup-jobs and the publish-time check both do with the results of validateJobUrls: they act on `valid: false` only
+      const [checked] = await validateJobUrls([{ id: 'a', url: 'https://careers.invented.example/jobs/1' }]);
+      expect(checked.valid === false).toBe(false);
+      expect(checked.definitive).toBeUndefined();
       vi.stubEnv('DECISION_USE_CRAWLER', 'shadow');
       resetClassifierState();
       setClassifierCache(null);
@@ -292,6 +318,19 @@ describe('closed', () => {
       vi.unstubAllEnvs();
       vi.stubGlobal('fetch', original);
     }
+  });
+});
+
+describe('a model judgement never removes a posting', () => {
+  const read = (file: string) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+
+  it('no removal branch reads the hint, and the consumers act on valid: false only', () => {
+    for (const file of ['scripts/cleanup-jobs.mjs', 'scripts/lib/shared-jobs-crawler.mjs', 'scripts/assemble-jobs-dataset.mjs', 'scripts/lib/dedicated-crawler-common.mjs']) {
+      expect(read(file), file).not.toMatch(/modelHint|modelConfidence|model:closed/u);
+    }
+    expect(read('scripts/cleanup-jobs.mjs')).toContain('c.valid === false');
+    expect(read('scripts/lib/shared-jobs-crawler.mjs')).toContain('if (!vr.valid)');
+    expect(read('scripts/assemble-jobs-dataset.mjs')).toContain('result.valid === false && result.definitive === true');
   });
 });
 

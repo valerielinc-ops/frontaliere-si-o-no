@@ -31,10 +31,14 @@
  *    `decision_shadow` (with the posting URL, never its text) and changes
  *    nothing. Samples to read by hand: scripts/crawler-classifier-samples.mjs.
  *  - `on`: fills only an EMPTY or GENERIC field, never overwrites what the
- *    employer's parser wrote, never removes a posting. «spontaneous» and
- *    «crossborder» are advisory (`classifierHints`); «closed» answers the
- *    existing closing check with a non-definitive verdict, which that check
- *    (fresh protection, shrink evidence = definitive only) keeps handling.
+ *    employer's parser wrote, never removes a posting, and a model verdict can
+ *    never remove anything, here or through another script. «crossborder» is
+ *    advisory (`classifierHints`); «spontaneous» also proposes the posting to the
+ *    spontaneous-channels sidecar as a sighting to verify (the posting stays);
+ *    «closed» leaves the URL check's verdict `valid: true` and travels as a
+ *    separate `modelHint: 'closed'` (+ `modelConfidence`) that no removal
+ *    branch reads. No spot exists yet to ask the existing closing check sooner
+ *    (cleanup-jobs probes every kept URL on each pass), so the hint is a record.
  *
  * Cost bounds, both mandatory: at most `maxCalls` requests per process (one
  * request carries every question of one posting) inside a 3 minute budget, and
@@ -280,7 +284,7 @@ function languageDoubt(job) {
  * asked only if its answer could fill something (an empty or generic field);
  * in `shadow` every open one is asked, to measure the rules.
  *
- * @returns {Array<{ question: object, rule: unknown, apply: (job: object, answer: unknown) => boolean }>}
+ * @returns {Array<{ question: object, rule: unknown, apply: (job: object, answer: unknown, context?: object) => boolean }>}
  */
 export function openQuestions(job, { tasks, mode }) {
   const out = [];
@@ -291,7 +295,20 @@ export function openQuestions(job, { tasks, mode }) {
     out.push({
       question: QUESTIONS.spontaneous,
       rule: false,
-      apply: (target, answer) => (answer === true ? setHint(target, 'spontaneous', true) : false),
+      apply: (target, answer, context) => {
+        if (answer !== true) return false;
+        // A sighting to verify, not a removal: the posting stays where it is.
+        const proposed = Boolean(context?.recordChannel?.({
+          company: target.company,
+          companyKey: target.companyKey,
+          title: target.title,
+          url: target.url,
+          location: target.location,
+          sourceCrawler: String(target.companyKey ?? '').trim().toLowerCase(),
+          seenInFeed: true,
+        }));
+        return setHint(target, 'spontaneous', true) || proposed;
+      },
     });
   }
   if (tasks.has('language')) {
@@ -363,6 +380,7 @@ async function ask({ text, entries, locale, ref, settings, options }) {
   const now = options?.now || Date.now;
   const textFingerprint = fingerprint(text);
   const known = {};
+  const confidence = {};
   const pending = [];
   let cached = 0;
   for (const entry of entries) {
@@ -370,14 +388,15 @@ async function ask({ text, entries, locale, ref, settings, options }) {
     // A `shadow` marker says «asked, answer not kept»: it answers nothing once the mode is `on`.
     if (hit && typeof hit === 'object' && (settings.mode === 'shadow' || hit.mode === 'on')) {
       known[entry.question.name] = hit.mode === 'on' ? hit.answer ?? null : null;
+      confidence[entry.question.name] = hit.confidence ?? null;
       cached += 1;
     } else pending.push(entry);
   }
-  if (!pending.length) return { known, asked: 0, cached, skipped: 0 };
-  if (!takeCall(settings, now)) return { known, asked: 0, cached, skipped: pending.length };
+  if (!pending.length) return { known, confidence, asked: 0, cached, skipped: 0 };
+  if (!takeCall(settings, now)) return { known, confidence, asked: 0, cached, skipped: pending.length };
 
   const model = await loadDecisionModel();
-  if (!model?.decide) return { known, asked: 0, cached, skipped: pending.length };
+  if (!model?.decide) return { known, confidence, asked: 0, cached, skipped: pending.length };
   const rules = Object.fromEntries(pending.map((entry) => [entry.question.name, entry.rule]));
   const answers = await model.decide(
     { text, questions: pending.map((entry) => entry.question), use: CLASSIFIER_USE, locale, rules },
@@ -399,8 +418,9 @@ async function ask({ text, entries, locale, ref, settings, options }) {
     const value = answer.answer ?? null;
     cache.set(cacheKey(textFingerprint, name), { mode: settings.mode, answer: value, confidence: answer.confidence ?? null, at: new Date((options?.now || Date.now)()).toISOString() });
     known[name] = value;
+    confidence[name] = answer.confidence ?? null;
   }
-  return { known, asked: 1, cached, skipped: 0 };
+  return { known, confidence, asked: 1, cached, skipped: 0 };
 }
 
 async function pool(items, size, worker) {
@@ -420,7 +440,7 @@ async function pool(items, size, worker) {
  * empty or generic field. Never throws, never removes a posting.
  *
  * @param {object[]} jobs
- * @param {object} [options] `env`, `cache`, `fetchImpl`, `shadowSink`, `now`, `timeoutMs` (tests and tools)
+ * @param {object} [options] `env`, `cache`, `fetchImpl`, `shadowSink`, `recordChannel`, `now`, `timeoutMs` (tests and tools)
  * @returns {Promise<{ mode: string, eligible: number, asked: number, cached: number, skipped: number, applied: Record<string, number> }>}
  */
 export async function classifyJobs(jobs, options = {}) {
@@ -435,6 +455,11 @@ export async function classifyJobs(jobs, options = {}) {
       if (entries.length) work.push({ job, entries });
     }
     report.eligible = work.length;
+    const context = { recordChannel: null };
+    if (settings.mode === 'on' && settings.tasks.has('spontaneous')) {
+      context.recordChannel = options.recordChannel
+        || (await import('./spontaneous-channels.mjs').then((module) => module.recordSpontaneousChannel).catch(() => null));
+    }
     await pool(work, CLASSIFIER_CONCURRENCY, async ({ job, entries }) => {
       try {
         const result = await ask({
@@ -451,7 +476,7 @@ export async function classifyJobs(jobs, options = {}) {
         if (settings.mode !== 'on') return;
         for (const entry of entries) {
           const name = entry.question.name;
-          if (name in result.known && result.known[name] !== null && entry.apply(job, result.known[name])) {
+          if (name in result.known && result.known[name] !== null && entry.apply(job, result.known[name], context)) {
             const task = QUESTION_TASK[name];
             report.applied[task] = (report.applied[task] || 0) + 1;
           }
@@ -485,17 +510,18 @@ export function pageText(html) {
 
 /**
  * Ask whether a page says its vacancy is closed, after the closing rules said
- * it is not. `closed` is true only in `on`, only above the threshold; in
- * `shadow` it is null and the answer is recorded. Never throws.
+ * it is not. `closed` is true only in `on`, only above the threshold, and is a
+ * suspicion for the caller to record, never a reason to remove: in `shadow` it
+ * is null and the answer is recorded. Never throws.
  *
- * @returns {Promise<{ closed: boolean|null, reason: string }>}
+ * @returns {Promise<{ closed: boolean|null, confidence: number|null, reason: string }>}
  */
 export async function classifyClosedPage({ url = '', html = '', crawler = '' } = {}, options = {}) {
   try {
     const settings = classifierSettings(options.env ?? process.env);
-    if (!settings.active || !settings.tasks.has('closed')) return { closed: null, reason: 'off' };
+    if (!settings.active || !settings.tasks.has('closed')) return { closed: null, confidence: null, reason: 'off' };
     const text = pageText(html).slice(0, PAGE_CHARS);
-    if (!text || !WEAK_CLOSED_RE.test(text)) return { closed: null, reason: 'no_cue' };
+    if (!text || !WEAK_CLOSED_RE.test(text)) return { closed: null, confidence: null, reason: 'no_cue' };
     const entries = [{ question: QUESTIONS.closed, rule: false, apply: () => false }];
     const result = await ask({
       text,
@@ -506,9 +532,9 @@ export async function classifyClosedPage({ url = '', html = '', crawler = '' } =
       options,
     });
     const verdict = result.known.closed;
-    if (settings.mode !== 'on') return { closed: null, reason: 'shadow' };
-    return { closed: verdict === true, reason: verdict === true ? 'model' : 'not_closed' };
+    if (settings.mode !== 'on') return { closed: null, confidence: null, reason: 'shadow' };
+    return { closed: verdict === true, confidence: result.confidence.closed ?? null, reason: verdict === true ? 'model' : 'not_closed' };
   } catch {
-    return { closed: null, reason: 'error' };
+    return { closed: null, confidence: null, reason: 'error' };
   }
 }

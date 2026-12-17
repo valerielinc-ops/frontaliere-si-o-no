@@ -332,15 +332,17 @@ async function readResponseText(response, setCleanup, deadlineSignal) {
 
 /**
  * The decision model on the closing check (scripts/lib/job-classifier.mjs, task `closed`).
- * True only when `on` and the model says closed; `off` imports nothing, `shadow` records and answers false.
+ * Returns `{ confidence }` only when `on` and the model says closed; `off` imports nothing, `shadow`
+ * records and answers null. The answer is a suspicion to record, never a verdict: see the caller.
  */
-async function modelSaysClosed(url, html) {
-  if (!['shadow', 'on'].includes(String(process.env.DECISION_USE_CRAWLER || '').trim().toLowerCase())) return false;
+async function modelClosedSuspicion(url, html) {
+  if (!['shadow', 'on'].includes(String(process.env.DECISION_USE_CRAWLER || '').trim().toLowerCase())) return null;
   try {
     const { classifyClosedPage } = await import('./job-classifier.mjs');
-    return (await classifyClosedPage({ url, html })).closed === true;
+    const verdict = await classifyClosedPage({ url, html });
+    return verdict.closed === true ? { confidence: verdict.confidence } : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -484,9 +486,12 @@ export async function validateJobUrl(rawUrl, { timeoutMs, userAgent, id } = {}) 
       }
 
       // Model check (shadow|on, off by default): a page the rules call open that still hints at a closure.
-      // Non-definitive: the existing consumers keep their own rules (fresh protection, shrink evidence).
-      if (await modelSaysClosed(url, text) && !timedOut) {
-        return { id, valid: false, status: res.status, reason: 'model:closed', definitive: false };
+      // The verdict stays `valid: true`: a model judgement must never remove a posting, here or through
+      // cleanup-jobs / the publish-time check, which act on `valid: false` only. The suspicion travels in
+      // `modelHint` / `modelConfidence`, which no removal branch reads (tests/job-classifier.test.ts).
+      const suspicion = await modelClosedSuspicion(url, text);
+      if (suspicion) {
+        return { id, valid: true, status: res.status, reason: 'ok', modelHint: 'closed', modelConfidence: suspicion.confidence };
       }
 
       return { id, valid: true, status: res.status, reason: 'ok' };

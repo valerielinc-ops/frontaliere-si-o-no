@@ -73,7 +73,7 @@ export function pickDisagreements(records, { perUse = 50, seed = 1, sinceMs = nu
 function describe(record) {
   return {
     question: record.question,
-    url: record[CLASSIFIER_SAMPLE_COLLECTION_FIELD] ?? null,
+    url: record[CLASSIFIER_SAMPLE_COLLECTION_FIELD] ?? record.ref ?? null,
     crawler: record.crawler ?? null,
     rules: record.rules_outcome ?? null,
     model: record.model_outcome,
