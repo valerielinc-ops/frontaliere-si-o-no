@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { chmodSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const SCRIPT_PATH = resolve(ROOT, 'scripts/lib/git-commit-data.sh');
@@ -800,6 +801,78 @@ exec ${JSON.stringify(process.execPath)} "$@"
       rmSync(repoDir, { recursive: true, force: true });
       rmSync(runnerTemp, { recursive: true, force: true });
       rmSync(otherDir, { recursive: true, force: true });
+    }
+  });
+
+  it('publishes a group batch after blobless ownership prefetch', () => {
+    const { originDir, repoDir: seed } = initClonePair();
+    const root = mkdtempSync(join(tmpdir(), 'gcd-grouped-blobless-'));
+    const runner = join(root, 'runner');
+    const ownSlice = 'data/jobs/by-crawler/a.json';
+    const competingSlice = 'data/jobs/by-crawler/b.json';
+    const competingJob = { url: 'https://jobs.example.test/claimed-by-b' };
+    const newJob = { url: 'https://jobs.example.test/new-from-a' };
+    const fixtureEnv = { ...process.env, GIT_ALLOW_PROTOCOL: 'file' };
+    const git = (cwd: string, ...args: string[]) =>
+      execFileSync('git', args, { cwd, env: fixtureEnv, encoding: 'utf8' }).trim();
+    const scriptEnv = { GIT_ALLOW_PROTOCOL: 'file', DATA_PIPELINE_LEASE: '0', PREFETCH_REMOTE: 'origin' };
+    const writeSlice = (dir: string, path: string, crawlerKey: string, jobs: Array<{ url: string }>) =>
+      writeFileSync(join(dir, path), `${JSON.stringify({ crawlerKey, jobs })}\n`);
+
+    try {
+      mkdirSync(dirname(join(seed, ownSlice)), { recursive: true });
+      writeSlice(seed, ownSlice, 'a', []);
+      git(seed, 'add', ownSlice);
+      git(seed, 'commit', '-qm', 'seed');
+      git(seed, 'push', '-q', 'origin', 'HEAD:main');
+      git(originDir, 'config', 'uploadpack.allowFilter', 'true');
+      git(originDir, 'config', 'uploadpack.allowAnySHA1InWant', 'true');
+      git(root, 'clone', '-q', '--filter=blob:none', '--no-checkout', pathToFileURL(originDir).href, runner);
+      git(runner, 'sparse-checkout', 'set', '--no-cone', `/${ownSlice}`);
+      git(runner, 'checkout', '-q', 'main');
+      git(runner, 'config', 'user.email', 'test@example.com');
+      git(runner, 'config', 'user.name', 'Test');
+
+      writeSlice(runner, ownSlice, 'a', [competingJob, newJob]);
+      const deferred = deferGroupCommit(runner, root, 'a', [], GENERATION_TOKEN, scriptEnv);
+      expect(deferred.status, `${deferred.stdout}${deferred.stderr}`).toBe(0);
+
+      // The concurrent writer publishes after the runner took its local snapshot.
+      writeSlice(seed, competingSlice, 'b', [competingJob]);
+      git(seed, 'add', competingSlice);
+      git(seed, 'commit', '-qm', 'b claims the job first');
+      git(seed, 'push', '-q', 'origin', 'HEAD:main');
+      const remoteBase = git(originDir, 'rev-parse', 'main');
+      const competingBlob = git(originDir, 'rev-parse', `main:${competingSlice}`);
+      git(runner, 'fetch', '-q', 'origin', 'main');
+      const missingOwnershipBlobs = () =>
+        git(runner, 'rev-list', '--objects', '--missing=print', 'origin/main:data/jobs/by-crawler')
+          .split('\n').filter((line) => line.startsWith('?'));
+      expect(missingOwnershipBlobs()).toEqual([`?${competingBlob}`]);
+
+      const batch = commitGroup(runner, root, scriptEnv);
+      const log = `${batch.stdout}${batch.stderr}`;
+      expect(batch.status, log).toBe(0);
+      expect(log).toContain('prefetch-missing-blobs: 1 blobs under data/jobs/by-crawler fetched in one request');
+      expect(log).toContain('ownership-view prepared');
+      expect(missingOwnershipBlobs()).toEqual([]);
+
+      const published = git(originDir, 'rev-parse', 'main');
+      expect(git(originDir, 'rev-parse', 'main^')).toBe(remoteBase);
+      expect(JSON.parse(git(originDir, 'show', `main:${ownSlice}`))).toEqual({ crawlerKey: 'a', jobs: [newJob] });
+      expect(git(originDir, 'rev-parse', `main:${competingSlice}`)).toBe(competingBlob);
+      const receipt = JSON.parse(readFileSync(join(root, 'crawler-generation/receipts/a.json'), 'utf8'));
+      expect(receipt).toMatchObject({
+        generationToken: GENERATION_TOKEN,
+        crawlerId: 'a',
+        commit: published,
+        remoteBaseCommit: remoteBase,
+        outcome: 'pushed',
+      });
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+      rmSync(originDir, { recursive: true, force: true });
+      rmSync(seed, { recursive: true, force: true });
     }
   });
 
