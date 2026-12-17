@@ -822,10 +822,20 @@ const PHONE_CODE_FIELD_RE = new RegExp([
   String.raw`\bmobil(?:nummer|telefon)\b`,
   String.raw`^\s*(?:mobile|mobil)\s*[:*]?\s*$`,
 ].join('|'), 'iu');
-const PHONE_COUNTRY_CODE_LABEL_RE = /\b(?:(?:country(?:\/region)?|nazione|paese|pays|land)\s+(?:phone\s+|calling\s+)?(?:code|codice|indicativo|vorwahl|prefix|prefisso)|prefisso\s+(?:internazionale|telefonico|telefono)|indicatif\s+(?:t[ée]l[ée]phonique|international)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|phone[\s_-]*prefix|l(?:ä|ae)ndervorwahl|landesvorwahl|telefonvorwahl)\b/i;
+const PHONE_COUNTRY_CODE_LABEL_RE = /\b(?:(?:country(?:\/region)?|nazione|paese|pays|land)\s+(?:phone\s+|calling\s+)?(?:code|codice|indicativo|vorwahl|prefix|prefisso)|prefisso\s+(?:internazionale|telefonico|telefono)|indicatif\s+(?:t[ée]l[ée]phonique|international)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|phone[\s_-]*prefix|l(?:ä|ae)ndervorwahl|landesvorwahl|telefon[\s_-]*vorwahl)\b/i;
+// «Phone Number (with Country Code)», «Telefonnummer inkl. Vorwahl», «Téléphone avec indicatif»: a label that names the
+// NUMBER and then says the prefix is part of it asks for the whole number, not for the prefix. A label that names only the
+// prefix («Country code», «Prefisso internazionale», «Vorwahl», «Phone country code») stays a prefix field.
+const PHONE_NUMBER_WORD_RE = /(?<![\p{L}])(?:phone|telephone|mobile|cell(?:ular)?|handy|natel|portable|telefon\w*|cellulare|t[ée]l[ée]phone|telefono)(?![\p{L}])/iu;
+const PHONE_INCLUSION_HINT_RE = /[(（［[]?\s*(?:please\s+)?(?:including|included|include|incl(?:\.|(?![\p{L}]))|inkl(?:usive|\.|(?![\p{L}]))|with|mit|avec|con|compres[oa]|y compris|comprenant)[\s:,-]*(?:the\s+|der\s+|das\s+|le\s+|il\s+|l['’])?(?:international\s+|calling\s+|dial(?:ing)?\s+|country\s+|phone\s+|telefon\s+|land(?:es)?\s*)*(?:country[\s_-]*code|calling[\s_-]*code|dial(?:ing)?[\s_-]*code|(?:international\s+)?(?:prefix|prefisso(?:\s+(?:internazionale|telefonico))?)|(?:l(?:ä|ae)nder|landes)?vorwahl|indicatif(?:\s+(?:t[ée]l[ée]phonique|international|pays))?|code\s+pays)[^)）\]］]*[)）\]］]?/giu;
+const withoutPhoneInclusionHint = (text) => {
+  const label = normalizedCaption(text);
+  const stripped = label.replace(PHONE_INCLUSION_HINT_RE, ' ').replace(/\s+/g, ' ').trim();
+  return stripped !== label && PHONE_NUMBER_WORD_RE.test(stripped) ? stripped : label;
+};
 
 function isPhoneCountryQuestion(value, context = '', metadata = {}) {
-  const label = String(value || '');
+  const label = withoutPhoneInclusionHint(value);
   const hasOwner = Object.hasOwn(metadata || {}, 'addressContext');
   const owner = addressContextContract(metadata);
   if (hasOwner && !hasAddressContextOwnership(metadata)) return false;
@@ -836,7 +846,7 @@ function isPhoneCountryQuestion(value, context = '', metadata = {}) {
   // selector. A named phone scope (or the label itself) must establish prefix intent.
   const phoneScope = hasOwner ? hasTelephonePurpose([...owner.owners, owner.section]) : PHONE_CODE_FIELD_RE.test(ownedContext);
   const phoneLabel = PHONE_CODE_FIELD_RE.test(label);
-  const explicitPrefixLabel = /\b(?:prefisso\s+(?:internazionale|telefonico|telefono)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|country(?:\/region)?\s+(?:phone|calling)\s+code|phone\s+country\s+code|phone[\s_-]*prefix|indicatif\s+(?:t[ée]l[ée]phonique|international)|l(?:ä|ae)ndervorwahl|landesvorwahl|telefonvorwahl)\b/i.test(label);
+  const explicitPrefixLabel = /\b(?:prefisso\s+(?:internazionale|telefonico|telefono)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|country(?:\/region)?\s+(?:phone|calling)\s+code|phone\s+country\s+code|phone[\s_-]*prefix|indicatif\s+(?:t[ée]l[ée]phonique|international)|l(?:ä|ae)ndervorwahl|landesvorwahl|telefon[\s_-]*vorwahl)\b/i.test(label);
   const explicitPhoneCountry = explicitPrefixLabel
     || (PHONE_COUNTRY_CODE_LABEL_RE.test(label) && (phoneLabel || phoneScope))
     || (COUNTRY_RE.test(label) && phoneLabel);
@@ -882,7 +892,7 @@ export function addressQuestionTopic(text, context = '', metadata = {}) {
   // flattened list of every sibling label, though, so do not let a phone
   // label suppress a real residence address in the same personal section.
   const phoneCodeContext = PHONE_CODE_FIELD_RE.test([surrounding, fieldContext].join(' '))
-    && PHONE_COUNTRY_CODE_LABEL_RE.test(value);
+    && PHONE_COUNTRY_CODE_LABEL_RE.test(withoutPhoneInclusionHint(value));
   // `fieldContext` is a flattened list of sibling labels. A candidate-owned
   // label in that list must not reclassify an emergency/contact-person field
   // as the candidate's own address.
@@ -969,8 +979,8 @@ export function questionTopic(label, context = '', metadata = {}) {
   // A native date control can resolve an otherwise bare birth caption.
   if (DATE_OF_BIRTH_RE.test(text) || nativeBirthDate || partBirthDate) return 'birth_date';
   if (isPhoneCountryQuestion(text, context, metadata)) return 'phone_country';
-  if (PHONE_COUNTRY_CODE_LABEL_RE.test(text)) return '';
-  if (PHONE_CODE_FIELD_RE.test(text)) return 'phone';
+  if (PHONE_COUNTRY_CODE_LABEL_RE.test(withoutPhoneInclusionHint(text))) return '';
+  if (PHONE_CODE_FIELD_RE.test(withoutPhoneInclusionHint(text))) return 'phone';
   const ageTopic = ageQuestionTopic(text);
   if (ageTopic) return ageTopic;
   const addressTopic = addressQuestionTopic(text, context, metadata);
@@ -1539,6 +1549,29 @@ function isNoLanguageAnswer(value) {
   return NO_LANGUAGE_OPTION_RE.test(comparableAnswer(value));
 }
 const FIRST_NAME_FIELD_RE = /\b(?:first[\s_-]*name|given[\s_-]*name|forename|vorname|pr[ée]nom|nome|nombre)\b/i;
+// A second, middle or other given name is never the first name: «Secondo nome», «Zweiter Vorname», «Second given name»,
+// «Additional given name», «weitere Vornamen», «altri nomi», «autres prénoms». The one source of this reading: the runner's
+// other rules (optional identity fields) use this function too.
+const SECOND_NAME_RE = /(?<![\p{L}])(?:middle|second(?:o|a|e)?|zweit\w*|deuxi[èe]me|segundo|others?|additional|further|weitere\w*|altri|altro|autres?|zus[äa]tzlich\w*|aggiuntiv\w*|suppl[ée]mentaires?)[\s_-]*(?:(?:given|first|christian)[\s_-]*)?(?:names?|nome|nomi|vornamen?|vorname\w*|pr[ée]noms?|nombre\w*)(?![\p{L}])/iu;
+/** A caption as the rules read it: NFC (accents composed), one line (or line breaks kept), fullwidth brackets as ASCII, spaces collapsed. */
+export function normalizedCaption(label, { keepLines = false } = {}) {
+  const text = String(label ?? '').normalize('NFC').replace(/[（［]/gu, '(').replace(/[）］]/gu, ')');
+  return (keepLines ? text.replace(/[^\S\n]+/gu, ' ').replace(/ ?\n ?/gu, '\n') : text.replace(/\s+/gu, ' ')).trim();
+}
+/**
+ * Whether a caption asks for a second, middle or other given name, read by position: only the FIRST segment that names a name counts, the
+ * text before a bracket, comma, semicolon, slash, long dash, colon or line break. A first segment that is a plain first name
+ * is the first name whatever follows («First name, middle name if available», «First name (and middle name)», «Vorname / zweiter
+ * Vorname optional»); a first segment that holds the qualifier is a second name («Middle name», «Second given name»); one
+ * segment that names both («First and middle name», «Vor- und Zweitname», «Nome e secondo nome») is not safe to fill by rule.
+ */
+export function isSecondNameLabel(label) {
+  const segments = normalizedCaption(label, { keepLines: true }).split(/[([,;/–—:\n]/u);
+  // The first segment that names a name: a heading before it («Personal details: Middle name») or an empty one («* Middle name») is skipped.
+  const named = segments.find((segment) => SECOND_NAME_RE.test(segment) || FIRST_NAME_FIELD_RE.test(segment));
+  return named !== undefined && SECOND_NAME_RE.test(named);
+}
+const isFirstNameLabel = (label) => FIRST_NAME_FIELD_RE.test(label) && !isSecondNameLabel(label);
 const LAST_NAME_FIELD_RE = /\b(?:last[\s_-]*name|surname|family[\s_-]*name|nachname|nom[\s_-]*de[\s_-]*famille|cognome|apellido)\b/i;
 const BARE_FIRST_NAME_FIELD_RE = /^first$/i;
 const BARE_LAST_NAME_FIELD_RE = /^last$/i;
@@ -1990,7 +2023,7 @@ function isInferredProfileLanguageAnswer(candidate, field, answer, resolvedRowEn
   return comparableAnswer(inferred.value) === comparableAnswer(answer);
 }
 
-const PHONE_DIAL_CODE_SEARCH_RE = /(?:country(?:\/region)?\s+(?:phone|calling|dial(?:ing)?)\s+code|phone\s+country\s+code|phone\s+prefix|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|land(?:es)?vorwahl|telefonvorwahl|vorwahl|prefisso\s+(?:internazionale|telefonico|telefono)|indicatif\s+(?:telephonique|international)|code\s+(?:pays|country)\s+(?:telephone|phone))/i;
+const PHONE_DIAL_CODE_SEARCH_RE = /(?:country(?:\/region)?\s+(?:phone|calling|dial(?:ing)?)\s+code|phone\s+country\s+code|phone\s+prefix|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|land(?:es)?vorwahl|telefon[\s_-]*vorwahl|vorwahl|prefisso\s+(?:internazionale|telefonico|telefono)|indicatif\s+(?:telephonique|international)|code\s+(?:pays|country)\s+(?:telephone|phone))/i;
 
 function isPhoneDialCodeSearchField(field) {
   const label = String(field?.label || '')
@@ -2035,7 +2068,7 @@ export function expectedValueShape(field) {
   if (['password', 'file', 'search', 'url', 'number', 'hidden'].includes(inputType)) return '';
   const label = String(field.label || '');
   const bare = questionFromLabel(label);
-  if (FIRST_NAME_FIELD_RE.test(label) || BARE_FIRST_NAME_FIELD_RE.test(bare)
+  if (FIRST_NAME_FIELD_RE.test(label) || isSecondNameLabel(label) || BARE_FIRST_NAME_FIELD_RE.test(bare)
     || LAST_NAME_FIELD_RE.test(label) || BARE_LAST_NAME_FIELD_RE.test(bare)
     || isPairedLastNameField(field)
     || FULL_NAME_FIELD_RE.test(label)) {
@@ -2068,9 +2101,6 @@ export function valueFitsField(field, value, candidate = null) {
  * known value win over the planner in the wrong control. Without it the field
  * is decided as any other (the planner's value if it fits, else a question).
  */
-// A second, middle or other name is not the one the identity holds.
-const OPTIONAL_IDENTITY_SECONDARY_NAME_RE = /\b(?:middle[\s_-]*names?|(?:second[oa]?|seconde|zweit\w*|weitere\w*|deuxi[èe]me|autres?|altri|segundo)[\s_-]*(?:nome|nomi|name|names|vorname\w*|pr[ée]noms?|nombre\w*))\b/i;
-
 /**
  * An optional field the rules also answer from the identity: the candidate's own phone, e-mail, first or last name, however
  * the page captions it («firstName», «email», «Cellulare»). Free-text fields only, never one that belongs to another person
@@ -2080,7 +2110,7 @@ function isOptionalIdentityAnswer(field, answer) {
   if (answer?.source !== 'identity' || !String(answer.value ?? '').trim()) return false;
   if (isChoiceField(field) || isCheckboxField(field) || isFileField(field) || field?.options?.length) return false;
   const label = String(field?.label || '');
-  if (OPTIONAL_IDENTITY_SECONDARY_NAME_RE.test(label)) return false;
+  if (isSecondNameLabel(label)) return false;
   if (NON_CANDIDATE_NAME_RE.test(`${label} ${[field?.context, field?.section, field?.autocomplete].filter(Boolean).join(' ')}`)) return false;
   return questionTopic(label, field?.context || '', field) === 'phone'
     || FIRST_NAME_FIELD_RE.test(label) || LAST_NAME_FIELD_RE.test(label) || isPairedLastNameField(field)
@@ -2205,14 +2235,14 @@ function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit
   const fieldOwnershipContext = [field?.context, field?.section, field?.autocomplete].filter(Boolean).join(' ');
   const otherPersonField = NON_CANDIDATE_NAME_RE.test(`${label} ${fieldOwnershipContext}`);
   let identityValue = '';
-  if ((FIRST_NAME_FIELD_RE.test(label) || BARE_FIRST_NAME_FIELD_RE.test(questionFromLabel(label))) && !otherPersonField) identityValue = identity.firstName || '';
+  if ((isFirstNameLabel(label) || BARE_FIRST_NAME_FIELD_RE.test(questionFromLabel(label))) && !otherPersonField) identityValue = identity.firstName || '';
   else if ((LAST_NAME_FIELD_RE.test(label) || BARE_LAST_NAME_FIELD_RE.test(questionFromLabel(label)) || isPairedLastNameField(field)) && !otherPersonField) identityValue = identity.lastName || '';
   else if (FULL_NAME_FIELD_RE.test(label) && !otherPersonField) identityValue = identity.fullName || '';
   // ATS registration forms can require the same identity email twice. The
   // second field is still the applicant's email; never substitute it into a
   // field owned by a referee, emergency contact, or another person.
   else if (isTextEmailInput && IDENTITY_EMAIL_RE.test(label) && !otherPersonField) identityValue = identity.email || '';
-  else if (PHONE_CODE_FIELD_RE.test(label) && !PHONE_COUNTRY_CODE_LABEL_RE.test(label) && !otherPersonField) identityValue = identity.phone || '';
+  else if (PHONE_CODE_FIELD_RE.test(withoutPhoneInclusionHint(label)) && !PHONE_COUNTRY_CODE_LABEL_RE.test(withoutPhoneInclusionHint(label)) && !otherPersonField) identityValue = identity.phone || '';
   else if (/\blinkedin\b/i.test(label) && !otherPersonField) identityValue = identity.linkedin || '';
   else if (isTextLinkInput && !otherPersonField) {
     const caption = label.replace(/[*:]/g, ' ').replace(/\s+/g, ' ').trim();

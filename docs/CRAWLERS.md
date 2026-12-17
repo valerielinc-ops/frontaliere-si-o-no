@@ -310,6 +310,28 @@ drop used to lose is now kept as its own dataset:
     no redirect is invented.
   - An attribution repair (`projectArchiveRow`) is not diverted: it has its own projected
     archive and proof.
+- **Runners that write the slice themselves** (the ~120 bespoke `update-*-jobs.mjs` that
+  call `writeJobsCrawlerSlice` / `writeJobsCrawlerSliceVerified` without
+  `mergeAndDeduplicate` or `runStandardCrawlerPipeline`): the writer applies the same
+  `divertSpontaneousJobs()` on entrance, so no runner has to be touched and a spontaneous
+  title is never persisted as a vacancy, whoever writes the slice. A caller's array is not
+  modified, and with no spontaneous title in the input nothing changes: a slice already
+  diverted upstream is not annotated twice.
+  - `seenInFeed`: with a declared `observedJobs` only the rows of that fetch count; without
+    it a row in grace (`crawlerMissStreak > 0`) was not seen by this run, every other row
+    was (same convention as the `crawledAt` heartbeat).
+  - Shrink guard: thresholds unchanged. The removed stored rows that are spontaneous AND
+    registered in the channel get the same `spontaneous-application-channel` proof. The
+    direct function accepts a shrink only when that proof names EVERY removed row (a slice
+    that held only spontaneous entries ends with zero vacancies and is a successful round);
+    otherwise it refuses as before and attaches the proof to `err.shrinkGuard`, so the
+    `Verified` wrapper merges it with the caller's own proof and probes the remaining
+    removals at the source (a real drop in the same round is not covered).
+  - Not diverted: an attribution repair (`projectArchiveRow`) and the paid publisher ads
+    (`build-publisher-jobs.mjs` passes `divertSpontaneous: false`: they are the
+    advertiser's listing, not a crawl). The repair-from-source script
+    `regen-parser-fix-slices.mjs` (bitfinex, cseb) fetches the feed like a runner and takes
+    the default.
 - **Delivery contract**: `git-commit-data.sh` commits only the crawler's own sidecar
   (`JOBS_SLICE_FILE`), `crawler-runner-closure.mjs` downloads it for the group
   members, and the shadow output of `crawler-entry.sh` collects it. The assembly

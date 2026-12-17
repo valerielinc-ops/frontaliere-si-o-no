@@ -152,7 +152,12 @@ import { isIncomplete } from './lib/translation-incomplete.mjs';
 import { officialPostalCodeForLocation } from './lib/swiss-locality-directory.mjs';
 import { startPipelinePhase } from './lib/pipeline-phase-timing.mjs';
 import { stampWriterObservedCrawledAt } from './lib/job-observation-heartbeat.mjs';
-import { flushSpontaneousChannels, spontaneousChannelsDir } from './lib/spontaneous-channels.mjs';
+import {
+  buildSpontaneousHousekeepingProof,
+  divertSpontaneousJobs,
+  flushSpontaneousChannels,
+  spontaneousChannelsDir,
+} from './lib/spontaneous-channels.mjs';
 import { reexecWithLargerHeap } from './lib/cli-heap-reexec.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1470,6 +1475,31 @@ export function removedJobsForArchive(priorJobs, nextJobs) {
   });
 }
 
+/**
+ * Merge two housekeeping-proof lists without naming a posting twice (the proof
+ * checks reject a duplicate). With nothing to add, `base` is returned as it is.
+ */
+function mergeHousekeepingProofs(base, extra) {
+  if (!Array.isArray(extra) || extra.length === 0) return base;
+  const merged = [...(Array.isArray(base) ? base : [])];
+  const named = new Set(merged.map((entry) => entry?.job).filter(Boolean).map(shrinkJobKey));
+  for (const entry of extra) {
+    const key = shrinkJobKey(entry.job);
+    if (named.has(key)) continue;
+    named.add(key);
+    merged.push(entry);
+  }
+  return merged;
+}
+
+/** True when `proof` names every prior row that `nextJobs` no longer carries. */
+function proofCoversEveryRemoval(priorJobs, nextJobs, proof) {
+  const nextKeys = new Set((nextJobs || []).map(shrinkJobKey));
+  const proven = new Set((proof || []).map((entry) => shrinkJobKey(entry.job)));
+  const removed = (priorJobs || []).filter((job) => !nextKeys.has(shrinkJobKey(job)));
+  return removed.length > 0 && removed.every((job) => proven.has(shrinkJobKey(job)));
+}
+
 export function assertRemovedJobsArchivable(removedJobs, crawlerKey = '') {
   const untitled = (removedJobs || []).filter((job) => {
     if (typeof job?.title === 'string' && job.title.trim()) return false;
@@ -1825,6 +1855,13 @@ export async function writeJobsCrawlerSliceVerified(crawlerKey, jobs, options = 
       );
       throw err;
     }
+    // Rows the writer itself took out as spontaneous applications (registered in
+    // the channel data) are invisible to the caller's own proof: the writer
+    // names them. They are definitive for those rows only; any other removal in
+    // the same round is still probed at the source, as with a caller's partial proof.
+    const spontaneousProof = Array.isArray(measured.spontaneousProof) ? measured.spontaneousProof : [];
+    const housekeepingRequested = mergeHousekeepingProofs(requestedHousekeepingProof, spontaneousProof);
+    const verifyUnproven = verifyUnprovenHousekeeping || spontaneousProof.length > 0;
     const shrinkReport = {
       crawlerKey,
       priorCount: measured.priorCount,
@@ -1835,7 +1872,7 @@ export async function writeJobsCrawlerSliceVerified(crawlerKey, jobs, options = 
     const suppliedVerdict = buildProvidedHousekeepingVerdict(
       priorJobs,
       measured.finalJobs,
-      requestedHousekeepingProof,
+      housekeepingRequested,
     );
     if (projectedArchive && !suppliedVerdict) {
       // An attribution repair requires the crawler's own evidence bound to
@@ -1844,7 +1881,7 @@ export async function writeJobsCrawlerSliceVerified(crawlerKey, jobs, options = 
       throw err;
     }
     const providedProofIds = new Set(
-      (Array.isArray(requestedHousekeepingProof) ? requestedHousekeepingProof : [])
+      (Array.isArray(housekeepingRequested) ? housekeepingRequested : [])
         .filter((entry) => entry?.definitive === true && entry.job)
         .map((entry) => shrinkJobKey(entry.job)),
     );
@@ -1852,7 +1889,7 @@ export async function writeJobsCrawlerSliceVerified(crawlerKey, jobs, options = 
       console.log(
         `  🔬 ${crawlerKey}: shrink guard tripped (${measured.priorCount} → ${measured.newCount}) — housekeeping proof covers every removed job.`,
       );
-    } else if (verifyUnprovenHousekeeping && providedProofIds.size > 0) {
+    } else if (verifyUnproven && providedProofIds.size > 0) {
       console.log(
         `  🔬 ${crawlerKey}: shrink guard tripped (${measured.priorCount} → ${measured.newCount}) — housekeeping proof covers ${providedProofIds.size} removed job(s); probing the remaining removal(s) against the source before deciding.`,
       );
@@ -1863,11 +1900,11 @@ export async function writeJobsCrawlerSliceVerified(crawlerKey, jobs, options = 
     }
     let verdict;
     try {
-      verdict = suppliedVerdict || (verifyUnprovenHousekeeping
+      verdict = suppliedVerdict || (verifyUnproven
         ? await verifyShrinkWithProvidedHousekeepingProof(
           priorJobs,
           measured.finalJobs,
-          requestedHousekeepingProof,
+          housekeepingRequested,
           {
             validate,
             concurrency,
@@ -2957,6 +2994,9 @@ export function isNearDuplicateLocalizedTitle(candidate, source) {
  *   evidence for every removed job when accepting a source-verified shrink or
  *   a deliberate thin-source quarantine. Internal callers only; unproven
  *   removals remain blocked by the byte guard.
+ * @param {boolean} [options.divertSpontaneous] - Default true: titles of a
+ *   spontaneous application leave the vacancies for the channel data. Pass
+ *   `false` only for a source that is not a crawl (the paid publisher ads).
  * @param {boolean} [options.skipRetiredArchive] - Internal: the verified
  *   wrapper already archived ALL the measured removals at its evidence
  *   boundary; prevents the retry write from duplicating that archive call.
@@ -3109,6 +3149,42 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   // current run's seeded or written slice as a baseline.
   const slicePath = path.join(JOBS_SLICES_DIR, `${crawlerKey}.json`);
   recordPreviousRunSlice(slicePath);
+
+  // ── Spontaneous applications leave the vacancies here ─────────────────
+  // «Candidatura spontanea» is an application container, not an opening. The
+  // template pipeline and mergeAndDeduplicate already take it out (same
+  // function); ~120 runners write their slice through this funnel without
+  // passing from either, so the rule is applied once more at the entrance:
+  // with no spontaneous title in `jobs` nothing below changes. The caller's
+  // array is not touched. `seenInFeed` follows the heartbeat convention: with a
+  // declared observation only the rows the fetch returned count; otherwise a
+  // row in grace (`crawlerMissStreak > 0`) was not seen by this run.
+  // `divertSpontaneous: false` is for a source that is not a crawl (the paid
+  // publisher ads): its titles are the advertiser's own listing.
+  let spontaneous = { kept: jobs, diverted: [], channels: 0 };
+  // An attribution repair has its own projected archive and proof: not diverted.
+  if (options.divertSpontaneous !== false && typeof options.projectArchiveRow !== 'function') {
+    const declaredKeys = Array.isArray(options.observedJobs)
+      ? new Set(options.observedJobs.flatMap(observationIdentityKeys))
+      : null;
+    spontaneous = divertSpontaneousJobs(jobs, {
+      sourceCrawler: crawlerKey,
+      isSeenInFeed: (job) => (declaredKeys
+        ? observationIdentityKeys(job).some((key) => declaredKeys.has(key))
+        : !(Number(job?.crawlerMissStreak) > 0)),
+    });
+    if (spontaneous.diverted.length > 0) {
+      jobs = spontaneous.kept;
+      console.log(
+        `  📨 ${crawlerKey}: ${spontaneous.diverted.length} spontaneous-application entr${spontaneous.diverted.length === 1 ? 'y' : 'ies'} `
+        + `left the vacancies for the channel data (${spontaneous.channels} employer(s)).`,
+      );
+    }
+  }
+  // Proof for the removals this entrance caused, and only for them.
+  const spontaneousProofFor = (removed) => (spontaneous.diverted.length > 0
+    ? buildSpontaneousHousekeepingProof(removed, spontaneous.diverted, shrinkJobKey)
+    : []);
 
   // ── Upstream normalization (write-time) ───────────────────────────────
   // Harden location + backfill safe metadata defaults BEFORE any downstream
@@ -3392,7 +3468,7 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   const beforeJobsForSummary = publishedSliceFor(crawlerKey)
     ? null
     : (previousRunSliceJobs(slicePath) ?? structuredClone(Array.isArray(existingSlice?.jobs) ? existingSlice.jobs : []));
-  const previousSliceRaw = options.housekeepingProof && fs.existsSync(slicePath)
+  const previousSliceRaw = (options.housekeepingProof || spontaneous.diverted.length > 0) && fs.existsSync(slicePath)
     ? fs.readFileSync(slicePath, 'utf8')
     : null;
   const existingFirstSeen = new Map();
@@ -3527,7 +3603,16 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
       priorJobs,
       hardened.jobs,
     );
-    if (shrinkWouldBlock && !safeSourceGeographyPrune) {
+    // Every row this write removes is a spontaneous entry registered in the
+    // channel data: the slice did not shrink, its application containers moved.
+    // A real drop in the same round leaves a removal without this proof and the
+    // guard stands, with its thresholds untouched.
+    const spontaneousShrinkProof = shrinkWouldBlock && !safeSourceGeographyPrune
+      ? spontaneousProofFor(removedJobsForArchive(priorJobs, hardened.jobs))
+      : [];
+    const spontaneousOnlyShrink = spontaneousShrinkProof.length > 0
+      && proofCoversEveryRemoval(priorJobs, hardened.jobs, spontaneousShrinkProof);
+    if (shrinkWouldBlock && !safeSourceGeographyPrune && !spontaneousOnlyShrink) {
       const report = { crawlerKey, priorCount, newCount, ratio: newCount / priorCount };
       console.error(`\n🚨 Shrink guard FAILED for ${crawlerKey}: ${newCount}/${priorCount} jobs (${Math.round(report.ratio * 100)}% of prior) — refusing to persist, prior slice on disk kept\n`);
       if (!options.deferShrinkGuardIssue) _createShrinkGuardIssue(crawlerKey, report);
@@ -3547,8 +3632,17 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
         newCount,
         priorJobs,
         finalJobs: hardened.jobs,
+        // Rows this writer took out as spontaneous applications: the caller that
+        // measures the refusal cannot see them in its own proof.
+        spontaneousProof: spontaneousShrinkProof,
       };
       throw shrinkErr;
+    }
+    if (spontaneousOnlyShrink) {
+      console.warn(
+        `  ✅ ${crawlerKey}: ${priorCount} → ${newCount} accepted: every removed row is a spontaneous application `
+        + 'registered in the channel data.',
+      );
     }
     if (safeSourceGeographyPrune) {
       console.warn(
@@ -3693,6 +3787,12 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
     ? removedJobsForArchive(existingSlice.jobs, mergedJobs)
     : [];
   assertRemovedJobsArchivable(removedJobs, crawlerKey);
+  // The caller's proof plus the spontaneous rows this write removed. The byte
+  // guard accepts a prune only when the proof names every removed row, so a
+  // real drop in the same round is not covered by it.
+  const writerHousekeepingProof = typeof options.projectArchiveRow === 'function'
+    ? options.housekeepingProof
+    : mergeHousekeepingProofs(options.housekeepingProof, spontaneousProofFor(removedJobs));
   // Removals the caller archives itself (housekeeping proof). Only those: every
   // other row this write retires is still archived here.
   const callerArchivedKeys = new Set((options.callerArchivedJobs || []).map(shrinkJobKey));
@@ -3737,7 +3837,7 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
       projectRow: projectArchiveRow,
     });
   } else {
-    writeJson(slicePath, payload, { housekeepingProof: options.housekeepingProof || null });
+    writeJson(slicePath, payload, { housekeepingProof: writerHousekeepingProof || null });
   }
   // A normal atomic write must run first so its anti-loss guard can preserve
   // any history the fresh payload would otherwise drop. The ownership pass is
@@ -3778,12 +3878,17 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   if (fleet.refused.length > 0) {
     console.log(`  🧭 prev-slug ownership: left ${fleet.refused.length} sibling slice(s) untouched because their owner rewrote them meanwhile (${fleet.refused.map((filePath) => path.basename(filePath)).join(', ')})`);
   }
-  if (Array.isArray(options.housekeepingProof) && options.housekeepingProof.length > 0) {
+  // The proof the writer added alone (spontaneous rows) is evidence for the CI
+  // commit helper: outside a CI run (no run id, e.g. a repair script on a laptop)
+  // there is no commit to prove, so only a caller's own proof must be persisted.
+  const persistHousekeepingProof = Array.isArray(writerHousekeepingProof) && writerHousekeepingProof.length > 0
+    && (writerHousekeepingProof === options.housekeepingProof || Boolean(process.env.GITHUB_RUN_ID));
+  if (persistHousekeepingProof) {
     // The isolated commit helper validates the bytes after its own merge, not
     // the in-process write above. Persist the same definitive evidence in its
     // external sidecar only after ownership/decontamination has produced the
     // final candidate bytes, so a later candidate digest check remains exact.
-    writeHousekeepingProofFile(slicePath, options.housekeepingProof, {
+    writeHousekeepingProofFile(slicePath, writerHousekeepingProof, {
       baseRaw: previousSliceRaw,
       candidateRaw: fs.readFileSync(slicePath, 'utf8'),
     });
