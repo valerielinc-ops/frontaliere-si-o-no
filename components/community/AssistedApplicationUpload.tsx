@@ -9,7 +9,7 @@ import { buildPath } from '@/services/router';
 import SumUpPaymentWidget from '@/components/community/SumUpPaymentWidget';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
 import { trackAssistedApplicationCompletionOnce } from '@/services/assistedApplicationCompletionTracking';
-import { hasAssistedApplicationConsent } from '@/functions/src/assistedApplicationConstants.js';
+import { hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from '@/functions/src/assistedApplicationConstants.js';
 import { AssistedApplicationCandidateFacts, candidateFactsComplete as factsComplete, cleanCandidateFacts, type CandidateFacts } from '@/components/community/AssistedApplicationCandidateFacts';
 import { REPLAY_PRIVATE_ATTRS, REPLAY_PRIVATE_CLASS } from '@/services/replayPrivacy';
 import { getAssistedPaymentResponseShape } from '@/services/assistedApplicationResponseShape';
@@ -47,7 +47,8 @@ interface AssistedApplicationOrder {
   copyVariant?: AssistedApplicationCopyVariant;
   layoutVariant?: AssistedApplicationLayoutVariant;
   priceVariant?: AssistedApplicationPriceVariant;
-  paymentStatus?: 'pending' | 'paid' | 'failed' | 'refunded' | string;
+  paymentStatus?: 'pending' | 'paid' | 'authorized' | 'charge_failed' | 'failed' | 'refunded' | string;
+  paymentOption?: 'now' | 'on_submission' | string;
   submissionStatus?: string;
   automationState?: string;
   retentionPurgingAt?: unknown;
@@ -267,11 +268,11 @@ export default function AssistedApplicationUpload({
       setConsentPersisted(hasPersistedConsent);
       // Only the initial intake may write awaiting_upload → ready. All later
       // states belong to the server workflow, including orders opened from email.
-      if (data.paymentStatus === 'paid' && !canCompleteIntake(data)) {
+      if (isAssistedApplicationOrderActive(data) && !canCompleteIntake(data)) {
         setStatus('tracking');
         return true;
       }
-      if (data.paymentStatus === 'paid') {
+      if (isAssistedApplicationOrderActive(data)) {
         setStatus('paid');
         if (!paymentCompletionTracked.current) {
           paymentCompletionTracked.current = true;
@@ -535,7 +536,7 @@ export default function AssistedApplicationUpload({
   };
 
   const handleConfirmConsent = async () => {
-    if (!consent || consentPersisted || order?.paymentStatus !== 'paid') return;
+    if (!consent || consentPersisted || !isAssistedApplicationOrderActive(order)) return;
     setConsentSaving(true);
     setError(null);
     try {
@@ -569,7 +570,7 @@ export default function AssistedApplicationUpload({
   const candidateFacts = () => cleanCandidateFacts(facts);
 
   const handleSaveDetails = async () => {
-    if (!order || order.paymentStatus !== 'paid' || !consentPersisted) return;
+    if (!order || !isAssistedApplicationOrderActive(order) || !consentPersisted) return;
     if (!name.trim() || !isValidEmail(email)) {
       setError(t('jobBoard.assisted.formError'));
       return;
@@ -578,7 +579,7 @@ export default function AssistedApplicationUpload({
     setError(null);
     try {
       const current = await readOrder();
-      if (!current || current.paymentStatus !== 'paid' || !canCompleteIntake(current)) {
+      if (!current || !isAssistedApplicationOrderActive(current) || !canCompleteIntake(current)) {
         await refreshOrder();
         return;
       }
@@ -600,7 +601,7 @@ export default function AssistedApplicationUpload({
   };
 
   const handleFileChange = async (file: File | undefined) => {
-    if (!file || !consentPersisted || order?.paymentStatus !== 'paid' || cvStorageKey || reusingProfileCv) return;
+    if (!file || !consentPersisted || !isAssistedApplicationOrderActive(order) || cvStorageKey || reusingProfileCv) return;
 
     if (!candidateFactsComplete) {
 
@@ -651,7 +652,7 @@ export default function AssistedApplicationUpload({
   };
 
   const handleReuseProfileCv = async () => {
-    if (!profileCvFileName || !consentPersisted || order?.paymentStatus !== 'paid'
+    if (!profileCvFileName || !consentPersisted || !isAssistedApplicationOrderActive(order)
       || !order || !canCompleteIntake(order) || cvStorageKey || reusingProfileCv || uploading) return;
     if (!candidateFactsComplete) {
       setError(t('jobBoard.assisted.candidateFactsRequired'));
@@ -723,7 +724,7 @@ export default function AssistedApplicationUpload({
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!order || order.paymentStatus !== 'paid' || !canCompleteIntake(order)
+    if (!order || !isAssistedApplicationOrderActive(order) || !canCompleteIntake(order)
       || submitBusy || reusingProfileCv || !consentPersisted || !cvStorageKey) return;
     if (!name.trim() || !isValidEmail(email)) {
       setError(t('jobBoard.assisted.formError'));
@@ -734,7 +735,7 @@ export default function AssistedApplicationUpload({
     setError(null);
     try {
       const current = await readOrder();
-      if (!current || current.paymentStatus !== 'paid' || !canCompleteIntake(current)) {
+      if (!current || !isAssistedApplicationOrderActive(current) || !canCompleteIntake(current)) {
         await refreshOrder();
         return;
       }

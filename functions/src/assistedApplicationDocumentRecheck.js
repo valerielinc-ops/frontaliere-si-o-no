@@ -1,7 +1,7 @@
 /** Versioned browser rechecks of retained uploads. The server never reads document text. */
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { DOCUMENT_CHECK_VERSION } from './lib/assistedApplicationDocumentCheckVersion.js';
-import { hasAssistedApplicationConsent } from './assistedApplicationConstants.js';
+import { hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from './assistedApplicationConstants.js';
 import { CLIENT_CHECK_VERDICTS, MAX_DOCUMENT_BYTES, documentFileId, documentFilesOf, requiredDocumentsFor, sanitizeClientCheck } from './assistedApplicationExtraDocuments.js';
 import { retentionPurgeDueAt, talentPoolConsentActive } from './assistedApplicationRetention.js';
 
@@ -15,7 +15,7 @@ const signature = (payload, secret) => createHmac('sha256', secret).update(`docu
 
 function retained(order, claims, nowMs) {
   if (claims.kind !== 'review' || claims.expiresAt <= nowMs) fail('link_expired', 403);
-  if (!order || order.paymentStatus !== 'paid' || !hasAssistedApplicationConsent(order)
+  if (!order || !isAssistedApplicationOrderActive(order) || !hasAssistedApplicationConsent(order)
     || order.retentionPurgedAt != null || order.withdrawnAt != null) fail('not_allowed', 403);
   if (claims.consentBound && !talentPoolConsentActive(order)) fail('link_expired', 403);
   const due = retentionPurgeDueAt(order);

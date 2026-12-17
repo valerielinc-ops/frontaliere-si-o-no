@@ -1,5 +1,5 @@
 /** Cancellation and slot release share the final-send transaction fence. */
-import { ASSISTED_APPLICATIONS_COLLECTION } from './assistedApplicationConstants.js';
+import { ASSISTED_APPLICATIONS_COLLECTION, isAssistedApplicationOrderActive } from './assistedApplicationConstants.js';
 import { APPLICATION_CONCIERGE_SERVICES_COLLECTION, acceptedPositionsCount, serviceIsActive } from './applicationConciergeConstants.js';
 import { isUnconfirmedSubmission, submissionRefFor } from './assistedApplicationSubmissionGuard.js';
 
@@ -10,7 +10,7 @@ const MIN_WITHDRAWAL_REASON_CHARS = 3;
 export function canWithdrawApplication({ order, flow, draft = null, submission = {} }) {
   const conciergeChild = order?.billingMode === 'application_concierge';
   return Boolean(order?.userId) && (!conciergeChild || Boolean(order?.parentServiceId && order?.parentProposalId))
-    && order.paymentStatus === 'paid' && order.submissionStatus !== 'submitted'
+    && isAssistedApplicationOrderActive(order) && order.submissionStatus !== 'submitted'
     && !order.retentionPurgedAt && !['pending', 'succeeded', 'refunded'].includes(order.refundStatus)
     && WITHDRAWABLE.has(flow?.state) && !draft?.sent && !draft?.sentAttempt
     && !Object.values(submission || {}).some(record => record?.state === 'sent' || isUnconfirmedSubmission(record));

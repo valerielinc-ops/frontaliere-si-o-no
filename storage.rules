@@ -5,6 +5,21 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
 
+    // An assisted-application order that can be worked on: charged (`paid`), or an
+    // `on_submission` order whose card is registered (`authorized`), or whose charge
+    // after sending failed (`charge_failed`, only once the application was sent).
+    // Same rule as isAssistedApplicationOrderActive() in
+    // functions/src/assistedApplicationConstants.js and as firestore.rules.
+    function assistedApplicationOrderActive(orderId) {
+      let order = firestore.get(/databases/(default)/documents/assisted_applications/$(orderId)).data;
+      // A missing field makes its branch an error, which `||` / `&&` treat as false: no map lookups needed.
+      return order.paymentStatus == 'paid'
+        || (order.paymentOption == 'on_submission'
+          && (order.paymentStatus == 'authorized'
+            || (order.paymentStatus == 'charge_failed'
+              && (order.submissionStatus == 'submitted' || order.submittedAt != null))));
+    }
+
     // Candidate CV uploads from the publisher apply form.
     // - create (write): anyone may upload a small (<5MB) document/text file.
     //   The download URL is then written into the application's Firestore doc
@@ -31,13 +46,13 @@ service firebase.storage {
       allow read, update, delete: if false;
     }
 
-    // CVs for the paid assisted-application flow. Both the payment and the
+    // CVs for the paid (or card-registered) assisted-application flow. Both the payment and the
     // explicit mandate are looked up server-side in Firestore; a client cannot
     // upload to a pending order or read another person's CV.
     match /assisted-application-uploads/{orderId}/{file} {
       allow create: if request.auth != null
         && firestore.get(/databases/(default)/documents/assisted_applications/$(orderId)).data.userId == request.auth.uid
-        && firestore.get(/databases/(default)/documents/assisted_applications/$(orderId)).data.paymentStatus == 'paid'
+        && assistedApplicationOrderActive(orderId)
         && firestore.get(/databases/(default)/documents/assisted_applications/$(orderId)).data.consentVersion in ['assisted-application-v1', 'assisted-application-v2', 'assisted-application-v3']
         && firestore.get(/databases/(default)/documents/assisted_applications/$(orderId)).data.consentedAt is timestamp
         && request.resource.size < 5 * 1024 * 1024

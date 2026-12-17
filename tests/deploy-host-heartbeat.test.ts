@@ -142,6 +142,91 @@ esac
     );
   });
 
+  it('publishes inode use and the COW snapshot fill under /fs, what d= cannot see', () => {
+    fs.writeFileSync(
+      path.join(dir, 'bin', 'df'),
+      `#!/usr/bin/env bash
+if [ "$1" = "-Pi" ]; then
+  printf 'Filesystem Inodes IUsed IFree IUse%% Mounted on\\n/dev/mapper/cow-root 9000000 8100000 900000 90%% %s\\n' "$2"
+else
+  exec /bin/df "$@"
+fi
+`,
+      { mode: 0o755 },
+    );
+    fs.writeFileSync(
+      path.join(dir, 'dm-status'),
+      '#!/usr/bin/env bash\n'
+        + "printf 'cow-root: 0 304087040 snapshot 209715200/314572800 4096\\nbase: 0 100 linear\\n'\n",
+      { mode: 0o755 },
+    );
+    const result = run(['--once'], { HEARTBEAT_DM_CMD: path.join(dir, 'dm-status') });
+    expect(result.status).toBe(0);
+    const [fsBody] = allBodies().filter((body) => body.context === 'deploy-host/de/fs');
+    expect(fsBody.state).toBe('success');
+    // 209715200 sectors * 512 B = 100 GiB written of 150 GiB.
+    expect(fsBody.description).toBe('ino=90/90 dm=cow-root=100/150G');
+  });
+
+  it('reports a COW snapshot that is no longer healthy by its state word', () => {
+    fs.writeFileSync(
+      path.join(dir, 'dm-status'),
+      '#!/usr/bin/env bash\n' + "printf 'cow-root: 0 304087040 snapshot Overflow\\n'\n",
+      { mode: 0o755 },
+    );
+    run(['--once'], { HEARTBEAT_DM_CMD: path.join(dir, 'dm-status') });
+    const [fsBody] = allBodies().filter((body) => body.context === 'deploy-host/de/fs');
+    expect(fsBody.description).toMatch(/dm=cow-root=Overflow$/);
+  });
+
+  it('stays fail-open when dmsetup and dmesg are unusable', () => {
+    const result = run(['--once'], { HEARTBEAT_DM_CMD: '/nonexistent/dm', HEARTBEAT_DMESG_CMD: '/nonexistent/dmesg' });
+    expect(result.status).toBe(0);
+    const [fsBody] = allBodies().filter((body) => body.context === 'deploy-host/de/fs');
+    expect(fsBody.description).not.toContain('dm=');
+  });
+
+  it('posts a new kernel message at once, ignores the ones present at start, and honours its cap', () => {
+    const counter = path.join(dir, 'dmesg-calls');
+    fs.writeFileSync(
+      path.join(dir, 'dmesg'),
+      `#!/usr/bin/env bash
+n=$(cat "${counter}" 2>/dev/null || echo 0)
+n=$((n + 1))
+echo "$n" > "${counter}"
+printf 'old boot warning\\n'
+if [ "$n" -ge 3 ]; then printf 'Out of memory: Killed process 4242 (node)\\n'; fi
+`,
+      { mode: 0o755 },
+    );
+    run([], { ...loop, HEARTBEAT_DMESG_CMD: path.join(dir, 'dmesg') });
+    const kern = allBodies().filter((body) => body.context === 'deploy-host/de/kern');
+    expect(kern).toHaveLength(1);
+    expect(kern[0].description).toBe('old boot warning|Out of memory: Killed process 4242 (node)');
+    expect(kern[0].description.length).toBeLessThanOrEqual(140);
+
+    fs.rmSync(path.join(dir, 'bodies'));
+    fs.rmSync(counter);
+    run([], { ...loop, HEARTBEAT_DMESG_CMD: path.join(dir, 'dmesg'), HEARTBEAT_MAX_KERN: '0' });
+    expect(allBodies().filter((body) => body.context === 'deploy-host/de/kern')).toHaveLength(0);
+  });
+
+  it('strips quotes and backslashes from a kernel message so the JSON body stays valid', () => {
+    const counter = path.join(dir, 'c');
+    fs.writeFileSync(
+      path.join(dir, 'dmesg'),
+      `#!/usr/bin/env bash
+n=$(cat "${counter}" 2>/dev/null || echo 0); echo $((n + 1)) > "${counter}"
+if [ "$n" -ge 1 ]; then printf 'EXT4-fs error: "bad" \\\\ path\\n'; fi
+`,
+      { mode: 0o755 },
+    );
+    run([], { ...loop, HEARTBEAT_DMESG_CMD: path.join(dir, 'dmesg') });
+    const kern = allBodies().filter((body) => body.context === 'deploy-host/de/kern');
+    expect(kern.length).toBeGreaterThanOrEqual(1);
+    expect(kern[0].description).toBe('EXT4-fs error: bad  path');
+  });
+
   it('names the phase still open and watches the whole post-walk closely, healthy or not', () => {
     fs.appendFileSync(path.join(dir, 'build.log'), '[phase-start] post-walk:dispatch\n');
     run([], { HEARTBEAT_TICK_S: '1', HEARTBEAT_LIFETIME_S: '4', HEARTBEAT_NORMAL_S: '60', HEARTBEAT_PRESSURE_S: '1' });

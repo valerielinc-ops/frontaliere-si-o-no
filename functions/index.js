@@ -85,7 +85,7 @@ import {
   handleConsultingOrderPaid,
   runConsultingPaidNoticeSweep,
 } from './src/consultingCore.js';
-import { handleCreateAssistedApplicationCheckout } from './src/assistedApplicationCheckout.js';
+import { handleCheckAssistedApplicationFit, handleCreateAssistedApplicationCheckout } from './src/assistedApplicationCheckout.js';
 import { handleListMyAssistedApplications } from './src/assistedApplicationCandidateStatus.js';
 import {
   handleAssistedApplicationSumUpWebhook,
@@ -2305,20 +2305,22 @@ export const createConsultingCheckout = onRequest(
 // One-off assisted-application payment. The request is authenticated so the
 // resulting order can be owner-gated for the post-payment CV upload; the price
 // and payment state are still controlled exclusively by the server/webhook.
+const ASSISTED_APPLICATION_CHECKOUT_CORS = [
+  'https://frontaliereticino.ch',
+  'https://www.frontaliereticino.ch',
+  'https://frontaliere-ticino.web.app',
+  'https://frontaliere-ticino.firebaseapp.com',
+  /^http:\/\/localhost(:\d+)?$/,
+];
+
 export const createAssistedApplicationCheckout = onRequest(
   {
     region: 'europe-west6',
     memory: '256MiB',
-    // A ready-CV fit preflight reads the full posting and may use the same
-    // bounded provider chain as concierge matching before opening checkout.
+    // Only a concierge-proposal checkout still waits for the fit analysis (bounded
+    // provider chain); the normal checkout answers from the cached verdict.
     timeoutSeconds: 120,
-    cors: [
-      'https://frontaliereticino.ch',
-      'https://www.frontaliereticino.ch',
-      'https://frontaliere-ticino.web.app',
-      'https://frontaliere-ticino.firebaseapp.com',
-      /^http:\/\/localhost(:\d+)?$/,
-    ],
+    cors: ASSISTED_APPLICATION_CHECKOUT_CORS,
   },
   async (req, res) => {
     try {
@@ -2327,6 +2329,29 @@ export const createAssistedApplicationCheckout = onRequest(
     } catch (error) {
       console.error(
         '[createAssistedApplicationCheckout]',
+        error instanceof Error ? error.message : String(error),
+      );
+      res.status(500).json({ ok: false, error: 'internal_error' });
+    }
+  },
+);
+
+// Fit of the candidate's ready CV to the posting of an open paid offer: the AI
+// analysis the checkout used to wait for. Verdicts are cached per user.
+export const checkAssistedApplicationFit = onRequest(
+  {
+    region: 'europe-west6',
+    memory: '256MiB',
+    timeoutSeconds: 120,
+    cors: ASSISTED_APPLICATION_CHECKOUT_CORS,
+  },
+  async (req, res) => {
+    try {
+      const { status, body } = await handleCheckAssistedApplicationFit(req);
+      res.status(status).json(body);
+    } catch (error) {
+      console.error(
+        '[checkAssistedApplicationFit]',
         error instanceof Error ? error.message : String(error),
       );
       res.status(500).json({ ok: false, error: 'internal_error' });

@@ -18,6 +18,7 @@ import {
 } from './assistedApplicationConstants.js';
 import { APPLICATION_CONCIERGE_SERVICES_COLLECTION } from './applicationConciergeConstants.js';
 import { preflightExistingCvEligibility } from './applicationConciergeEligibility.js';
+import { publicFitGaps, readCachedFitVerdict, storeFitVerdict, takeFitAnalysis } from './assistedApplicationFitVerdict.js';
 import {
   createSumUpAssistedApplicationCheckout,
   retrieveSumUpCheckout,
@@ -177,14 +178,6 @@ async function acceptedConciergeApplicationFor({ firestore, userId, jobId, jobUr
   return null;
 }
 
-function publicFitGaps(gaps) {
-  return (Array.isArray(gaps) ? gaps : []).slice(0, 3).map((gap) => ({
-    requirement: boundedString(gap?.requirement, 200),
-    quote: boundedString(gap?.quote, 300),
-    status: boundedString(gap?.status, 20) || 'unknown',
-  })).filter((gap) => gap.requirement || gap.quote);
-}
-
 function shouldIgnoreAssistedApplicationWebhook(currentOrder, sessionId, paymentProvider = 'stripe') {
   if (!currentOrder) return false;
   const currentProvider = currentOrder.paymentProvider || 'stripe';
@@ -339,6 +332,9 @@ export async function handleCreateAssistedApplicationCheckout(req) {
     return { status: 403, body: { ok: false, error: 'automation_not_allowed' } };
   }
 
+  // Remote Config does not depend on the caller: read it while the token is verified.
+  const providerRead = getAssistedApplicationPaymentProvider();
+  providerRead.catch(() => {});
   const decoded = await verifyCaller(req);
   if (!decoded) return { status: 401, body: { ok: false, error: 'unauthenticated' } };
 
@@ -414,7 +410,6 @@ export async function handleCreateAssistedApplicationCheckout(req) {
   const payloadHash = payloadHashFor(order);
   const requestKeyHash = sha256(`${userId}:${requestKey}`);
   const customerEmail = boundedString(decoded.email, 320) || null;
-  const configuredPaymentProvider = await getAssistedApplicationPaymentProvider();
   const firestore = db();
   const requestRef = firestore
     .collection(ASSISTED_APPLICATION_CHECKOUT_REQUESTS_COLLECTION)
@@ -430,7 +425,20 @@ export async function handleCreateAssistedApplicationCheckout(req) {
   let verifiedSumUpCheckout = null;
   let verifiedStripeCheckout = null;
 
-  const existingRequestSnapshot = await requestRef.get();
+  // The independent reads start together; the concierge lookup and the cached verdict are only
+  // awaited where they were consulted before, so an early return keeps its precedence.
+  const conciergeLookup = acceptedConciergeApplicationFor({
+    firestore,
+    userId,
+    jobId: order.jobId,
+    jobUrl: order.jobUrl,
+  }).then((value) => ({ value }), (error) => ({ error }));
+  const cachedVerdictLookup = proposalCheckout ? null : readCachedFitVerdict({
+    db: firestore,
+    userId,
+    job: { id: order.jobId, url: order.jobUrl },
+  }).then((value) => ({ value }), (error) => ({ error }));
+  const [configuredPaymentProvider, existingRequestSnapshot] = await Promise.all([providerRead, requestRef.get()]);
   if (existingRequestSnapshot.exists) {
     const existingRecord = existingRequestSnapshot.data() || {};
     if (
@@ -551,29 +559,24 @@ export async function handleCreateAssistedApplicationCheckout(req) {
 
   // An accepted concierge proposal is already a paid application handoff. Do
   // not let a stale job-board CTA create a second one-off purchase for it.
-  let acceptedConcierge;
-  try {
-    acceptedConcierge = await acceptedConciergeApplicationFor({
-      firestore,
-      userId,
-      jobId: order.jobId,
-      jobUrl: order.jobUrl,
-    });
-  } catch (error) {
-    console.warn('[assistedApplicationCheckout] concierge lookup unavailable', error instanceof Error ? error.message : String(error));
+  const concierge = await conciergeLookup;
+  if (concierge.error) {
+    console.warn('[assistedApplicationCheckout] concierge lookup unavailable', concierge.error instanceof Error ? concierge.error.message : String(concierge.error));
     return { status: 503, body: { ok: false, error: 'application_concierge_lookup_unavailable' } };
   }
+  const acceptedConcierge = concierge.value;
   if (acceptedConcierge) {
     return { status: 409, body: { ok: false, error: 'application_concierge_proposal_already_accepted', ...acceptedConcierge } };
   }
 
-  if (!paidOrderAlreadyExists) {
+  if (!paidOrderAlreadyExists && proposalCheckout) {
+    // A proposal must still be `compatible`: the one case that waits for the AI.
     let preflight;
     try {
       preflight = await preflightExistingCvEligibility({
         db: firestore,
         userId,
-        usePrivateCv: proposalCheckout,
+        usePrivateCv: true,
         job: {
           id: order.jobId,
           url: order.jobUrl,
@@ -582,17 +585,21 @@ export async function handleCreateAssistedApplicationCheckout(req) {
         },
       });
     } catch (error) {
-      // A missing provider/posting is unknown evidence. Keep the existing
-      // post-payment review path rather than blocking a candidate on a
-      // transient preflight failure.
+      // A missing provider/posting is unknown evidence: not compatible, so the proposal is unavailable.
       console.warn('[assistedApplicationCheckout] CV preflight unavailable', error instanceof Error ? error.message : String(error));
       preflight = { status: 'unverified', reason: 'analysis_unavailable' };
     }
-    if (proposalCheckout && preflight?.status !== 'compatible') {
+    if (preflight?.status !== 'compatible') {
       return { status: 409, body: { ok: false, error: 'candidate_proposal_unavailable' } };
     }
-    if (preflight?.status === 'incompatible') {
-      const gaps = publicFitGaps(preflight.gaps);
+  } else if (!paidOrderAlreadyExists) {
+    // The checkout never waits for the AI: checkAssistedApplicationFit stores the verdict while the
+    // offer is open, and only a recent `incompatible` one for this user, posting and CV blocks here.
+    const cached = await cachedVerdictLookup;
+    if (cached.error) {
+      console.warn('[assistedApplicationCheckout] fit verdict unavailable', cached.error instanceof Error ? cached.error.message : String(cached.error));
+    } else if (cached.value.verdict?.status === 'incompatible') {
+      const gaps = publicFitGaps(cached.value.verdict.gaps);
       return {
         status: 409,
         body: {
@@ -942,6 +949,68 @@ export async function handleCreateAssistedApplicationCheckout(req) {
       }
       : { ok: true, url: checkoutUrl, orderId },
   };
+}
+
+/**
+ * Fit of the candidate's ready CV to a posting, computed while the paid offer is open so that the
+ * checkout never waits for the AI. Same authentication as the checkout. Any error or doubt is
+ * `unverified`, never a block: the post-payment review stays the safety net.
+ */
+export async function handleCheckAssistedApplicationFit(req, { preflight = preflightExistingCvEligibility } = {}) {
+  if (req.method !== 'POST') {
+    return { status: 405, body: { ok: false, error: 'method_not_allowed' } };
+  }
+  if (isAutomatedCheckoutRequest(req)) {
+    return { status: 403, body: { ok: false, error: 'automation_not_allowed' } };
+  }
+  const decoded = await verifyCaller(req);
+  const userId = String(decoded?.uid || '');
+  if (!userId) return { status: 401, body: { ok: false, error: 'unauthenticated' } };
+
+  const body = req.body || {};
+  const firestore = db();
+  let source = body;
+  const orderId = boundedString(body.orderId, 200);
+  if (Object.hasOwn(body, 'orderId') && body.orderId != null && body.orderId !== '') {
+    if (!validOwnedId(orderId)) return { status: 400, body: { ok: false, error: 'invalid_order' } };
+    const snapshot = await firestore.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId).get();
+    const order = snapshot.exists ? snapshot.data() || {} : null;
+    // A missing and a foreign order answer alike: no way to probe other users' orders.
+    if (!order || order.userId !== userId) return { status: 403, body: { ok: false, error: 'forbidden' } };
+    source = order;
+  }
+  const job = {
+    id: boundedString(source.jobId, 200),
+    url: boundedString(source.jobUrl, 500),
+    title: boundedString(source.jobTitle, 300),
+    company: boundedString(source.companyName, 200),
+  };
+  if (!job.id || !validHttpsUrl(job.url) || !job.title || !job.company) {
+    return { status: 400, body: { ok: false, error: 'invalid_job' } };
+  }
+
+  const unverified = (reason) => ({ status: 200, body: { ok: true, status: 'unverified', reason, gaps: [] } });
+  try {
+    const { verdict, cvHash } = await readCachedFitVerdict({ db: firestore, userId, job });
+    if (verdict) return { status: 200, body: { ok: true, ...verdict, cached: true } };
+    if (!cvHash) return unverified('profile_not_ready');
+    if (!(await takeFitAnalysis({ db: firestore, userId }))) {
+      return { status: 429, body: { ok: false, error: 'too_many_requests' } };
+    }
+    const result = await preflight({ db: firestore, userId, usePrivateCv: false, job });
+    const status = ['compatible', 'incompatible'].includes(result?.status) ? result.status : 'unverified';
+    const gaps = status === 'incompatible' ? publicFitGaps(result.gaps) : [];
+    if (status === 'unverified') return unverified(boundedString(result?.reason, 60) || 'analysis_unavailable');
+    try {
+      await storeFitVerdict({ db: firestore, userId, job, cvHash, status, gaps });
+    } catch (error) {
+      console.warn('[checkAssistedApplicationFit] verdict not stored', error instanceof Error ? error.message : String(error));
+    }
+    return { status: 200, body: { ok: true, status, gaps } };
+  } catch (error) {
+    console.warn('[checkAssistedApplicationFit] unavailable', error instanceof Error ? error.message : String(error));
+    return unverified('analysis_unavailable');
+  }
 }
 
 /**
