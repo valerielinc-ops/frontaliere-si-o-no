@@ -56,6 +56,11 @@ const APPLICATION_DIVERSION_CONTROL_RE = /^(?:talent\s*pool|talentpool|introduce
 const APPLICATION_DIVERSION_URL_RE = /\/(?:introduce(?:your)?self|talent[-_]?pool|spontaneous[-_]?application|unsolicited[-_]?application|general[-_]?application|job[-_]?alert|jobabo|stellenalarm|initiativbewerbung|jobbenachrichtigung)(?:[/?#]|$)/iu;
 const APPLICATION_DIVERSION_WARNING_RE = /\b(?:not\s+an\s+application\s+for\s+a\s+specific\s+job|pas\s+une\s+candidature\s+pour\s+un\s+poste\s+sp[eé]cifique|keine\s+bewerbung\s+f[uü]r\s+eine\s+bestimmte\s+stelle|non\s+è\s+una\s+candidatura\s+per\s+una\s+posizione\s+specifica|unsolicited\s+application|spontaneous\s+application|general\s+application|candidature\s+(?:spontanée|spontanee|libre)|candidatura\s+(?:spontanea|libera)|initiativbewerbung|initiativ\s+bewerbung)\b/iu;
 const APPLICATION_NOT_SPECIFIC_WARNING_RE = /\b(?:not\s+an\s+application\s+for\s+a\s+specific\s+job|pas\s+une\s+candidature\s+pour\s+un\s+poste\s+sp[eé]cifique|keine\s+bewerbung\s+f[uü]r\s+eine\s+bestimmte\s+stelle|non\s+è\s+una\s+candidatura\s+per\s+una\s+posizione\s+specifica|unsolicited\s+application|spontaneous\s+application|general\s+application|candidature\s+(?:spontanée|spontanee|libre)|candidatura\s+(?:spontanea|libera)|initiativbewerbung|initiativ\s+bewerbung)\b/iu;
+// A spontaneous application (order.applicationKind) goes to the employer's talent pool or unsolicited-application
+// form, which every other order must refuse: only a job-alert signup stays a diversion for it.
+const JOB_ALERT_ALTERNATIVES = String.raw`create\s+(?:a\s+)?job\s*alerts?|job\s*alerts?|job[- ]?abo(?:\s+(?:erstellen|anlegen|cr[eé]er))?|stellenalarm|jobbenachrichtigung|alerte\s+(?:emploi|offre)|cr[eé]er\s+une\s+alerte(?:\s+(?:emploi|offre))?|creer\s+une\s+alerte(?:\s+(?:emploi|offre))?|avviso\s+(?:di\s+)?lavoro|crea\s+(?:un['’]?\s+)?avviso`;
+const JOB_ALERT_ONLY_RE = new RegExp(String.raw`^(?:${JOB_ALERT_ALTERNATIVES})\W*$`, 'iu');
+const JOB_ALERT_URL_RE = /\/(?:job[-_]?alerts?|jobabo|stellenalarm|jobbenachrichtigung)(?:[/?#]|$)/iu;
 const APPLICATION_GENERIC_HEADING_RE = /^(?:application|bewerbung|candidatura|candidature)\W*$/iu;
 const APPLICANT_IDENTITY_LABEL_RE = /^(?:e-?mail|first name|last name|nome|cognome|vorname|nachname)\b/i;
 const GRAVITY_FORMS_RECEIPT_RE = new RegExp([
@@ -353,8 +358,29 @@ export function isDesignatedGenericApplicationForm(snapshot = {}, designatedUrls
       .some((value) => POSITION_FIELD_RE.test(String(value || '').replace(/\s+/gu, ' ').trim())));
 }
 
+/** What stays a diversion for a spontaneous application: the page, its headings, its URL (and controls) naming a job alert. */
+function jobAlertOnlyHint(snapshot = {}, { controls = false } = {}) {
+  const clean = (value) => String(value || '').replace(/\s+/gu, ' ').trim();
+  const text = String(snapshot?.text || '');
+  const headings = [snapshot?.title, snapshot?.pageHeading, snapshot?.heading, snapshot?.h1,
+    ...(Array.isArray(snapshot?.pageHeadings) ? snapshot.pageHeadings : []),
+    ...text.split(/\r?\n/u).map((line) => line.match(/^\s*-\s+heading\s+["'](.+?)["']\s+\[level=1\](?:\s|$)/iu)?.[1] || '')]
+    .map(clean).filter(Boolean);
+  if (headings.some((heading) => JOB_ALERT_ONLY_RE.test(heading)) || JOB_ALERT_URL_RE.test(String(snapshot?.url || ''))) {
+    return 'talent_pool_or_job_alert';
+  }
+  if (controls) {
+    const labels = [...(snapshot?.buttons || []), ...(snapshot?.links || [])]
+      .filter((item) => !item?.formId && item?.chrome !== true)
+      .map((item) => clean(`${item?.text || ''} ${item?.label || ''} ${item?.ariaLabel || ''} ${item?.title || ''}`));
+    if (labels.some((label) => JOB_ALERT_ONLY_RE.test(label))) return 'talent_pool_or_job_alert';
+  }
+  return '';
+}
+
 /** Page-level evidence that the current destination is a talent pool, unsolicited application, or job alert. */
-export function applicationDestinationDiversionHint(snapshot = {}, { designatedUrls = [] } = {}) {
+export function applicationDestinationDiversionHint(snapshot = {}, { designatedUrls = [], spontaneous = false } = {}) {
+  if (spontaneous) return jobAlertOnlyHint(snapshot);
   if (designatedUrls.length && isDesignatedGenericApplicationForm(snapshot, designatedUrls)) return '';
   const title = String(snapshot?.title || '').replace(/\s+/gu, ' ').trim();
   const text = String(snapshot?.text || '');
@@ -388,7 +414,8 @@ export function applicationDestinationDiversionHint(snapshot = {}, { designatedU
 }
 
 /** A diversion cue for the navigation agent; it is never a submission stop by itself. */
-export function applicationDiversionHint(snapshot = {}, { designatedUrls = [] } = {}) {
+export function applicationDiversionHint(snapshot = {}, { designatedUrls = [], spontaneous = false } = {}) {
+  if (spontaneous) return jobAlertOnlyHint(snapshot, { controls: true });
   if (designatedUrls.length && isDesignatedGenericApplicationForm(snapshot, designatedUrls)) return '';
   const destinationHint = applicationDestinationDiversionHint(snapshot);
   if (destinationHint) return destinationHint;

@@ -37,6 +37,7 @@ import { browserEngine, isStealthBrowser, launchStealthOrChromium } from '../../
 import { fachkraftApplicationFromPosting, fachkraftApplicationUrl, fachkraftPostingUrl, sameFachkraftApplicationRoute } from '../../../lib/fachkraft-application-route.mjs';
 import { challengeState, passChallenge } from '../../../lib/challenge-pass.mjs';
 import { inPageConfirmation, inPageConfirmationText } from './in-page-confirmation.mjs';
+import { isSpontaneousOrder as isSpontaneousJob } from '../../../../functions/src/lib/spontaneousApplication.js';
 import { EXPAND_ALL_RE, applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, gravityFormsSubmissionOutcome, inPageApplicationOpeners, isApplicationRegionUnsupported, isApplicationRouteBound, isDesignatedGenericApplicationForm, portalJobKey } from './stages.mjs';
 import { BRASSRING_HOME_WITH_PRELOAD_RE, brassRingActiveFields, isBrassRingPrivacyGateText, sameBrassRingPostingAddress } from './brass-ring-route.mjs';
 import { COVER_LETTER_DOCUMENT_CONTEXT_RE, COVER_LETTER_DOCUMENT_TERMS, CV_DOCUMENT_CONTEXT_RE, CV_DOCUMENT_TERMS } from './document-labels.mjs';
@@ -4737,6 +4738,14 @@ function declaredApplyUrlsOf(job) {
   return Array.isArray(job?.declaredApplyUrls) ? job.declaredApplyUrls.filter((url) => typeof url === 'string' && url) : [];
 }
 
+/**
+ * What the diversion checks (stages.mjs) know of the order: the pages its posting names and, for a spontaneous
+ * application only, that a talent pool or an unsolicited-application form is the destination, not a diversion.
+ */
+function diversionOptionsOf(job) {
+  return { designatedUrls: declaredApplyUrlsOf(job), spontaneous: isSpontaneousJob(job) };
+}
+
 async function openApplicationForm(context, page, snapshot, stageContext = null) {
   // Keep provenance separate from URL binding. A posting can legitimately
   // open a generic ATS form that names neither the role nor the employer, but
@@ -4843,7 +4852,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     url: page.url(),
     pageHeadings: await postingMainHeadings(page),
     text: await pageText(page).catch(() => String(current?.text || '')),
-  }, { designatedUrls: declaredApplyUrlsOf(stageContext?.job) });
+  }, diversionOptionsOf(stageContext?.job));
   const hasPostApplicationEntryEvidence = async (current, {
     brassRingEntryProven = brassRingApplicationEntryProven,
     followedControlSignature = '',
@@ -7241,6 +7250,9 @@ function isGenericFormChromeSegment(segment) {
 }
 
 function formRoleHeadingStatus(formText, job = {}) {
+  // A spontaneous application names no posting: the employer's form heading is its own («Initiativbewerbung»),
+  // not another role's, and the desired role the candidate typed is not printed on it.
+  if (isSpontaneousJob(job)) return 'unknown';
   const candidates = jobTitleCandidates(job);
   if (!candidates.length) return 'unknown';
   // Skip a few leading account and navigation headings so the role can still
@@ -15299,7 +15311,7 @@ export async function submitViaPortal(ctx) {
       const text = await pageText(page).catch(() => '');
       const diversionHint = applicationDestinationDiversionHint({
         ...transitionSnapshot, title, url: targetUrl, pageHeadings: await postingMainHeadings(page), text,
-      }, { designatedUrls: declaredApplyUrlsOf(ctx.job) });
+      }, diversionOptionsOf(ctx.job));
       applicationEntryUrl = applicationEntryUrlAfterTransition({
         applicationEntryUrl,
         sourceUrl: sameOriginAuthTransition ? applicationEntryUrl : sourceUrl,
@@ -15693,7 +15705,8 @@ export async function submitViaPortal(ctx) {
               || workdayJobRoute(ctx.applyUrl)?.requisitionSlug || portalJobKey(ctx.applyUrl, sourceProtocol) || ''),
             postingUrl: ctx.postingUrl || '',
             applyUrl: ctx.applyUrl || '',
-            diversionHint: applicationDiversionHint({ ...current, text: await pageText(page) }, { designatedUrls: declaredApplyUrlsOf(ctx.job) }),
+            spontaneous: isSpontaneousJob(ctx.job),
+            diversionHint: applicationDiversionHint({ ...current, text: await pageText(page) }, diversionOptionsOf(ctx.job)),
             // The page IS the application page the posting itself names (declared apply URL) and asks for the position.
             designatedApplicationPage: isDesignatedGenericApplicationForm({ ...current, url: page.url() }, declaredApplyUrlsOf(ctx.job)),
           },
@@ -15907,7 +15920,7 @@ export async function submitViaPortal(ctx) {
         url: page.url(),
         pageHeadings: await postingMainHeadings(page),
         text: await pageText(page).catch(() => ''),
-      }, { designatedUrls: declaredApplyUrlsOf(ctx.job) });
+      }, diversionOptionsOf(ctx.job));
       if (destinationDiversion) {
         if (diversionRetry) return { result: await handoff('posting_unbound') };
         const retryHint = hint === 'posting_mismatch' ? 'application_stage_unknown' : 'posting_mismatch';
@@ -16077,14 +16090,14 @@ export async function submitViaPortal(ctx) {
       let agentSubmitRefForPage = '';
       agentSubmitRefForPage = retainedAgentSubmitRef;
       const currentText = await pageText(page);
-      const diversionHint = applicationDiversionHint({ ...snapshot, text: currentText }, { designatedUrls: declaredApplyUrlsOf(ctx.job) });
+      const diversionHint = applicationDiversionHint({ ...snapshot, text: currentText }, diversionOptionsOf(ctx.job));
       const destinationDiversionHint = applicationDestinationDiversionHint({
         ...snapshot,
         title: await page.title().catch(() => ''),
         url: page.url(),
         pageHeadings: await postingMainHeadings(page),
         text: currentText,
-      }, { designatedUrls: declaredApplyUrlsOf(ctx.job) });
+      }, diversionOptionsOf(ctx.job));
       const currentAccountSurface = authPageKind(snapshot) !== 'none' || snapshot.passwordVisible === true || Boolean(codeField(snapshot));
       const currentApplicationSurface = hasApplicationSurface(snapshot, {
         pageUrl: page.url(), postingUrl, applyUrl: ctx.applyUrl, postingMatch: evidence.postingMatch,
@@ -17238,7 +17251,7 @@ export async function submitViaPortal(ctx) {
         url: page.url(),
         pageHeadings: await postingMainHeadings(page),
         text: finalText,
-      }, { designatedUrls: declaredApplyUrlsOf(ctx.job) });
+      }, diversionOptionsOf(ctx.job));
       const finalBindingValid = finalBinding.status === POSTING_BINDING_STATUS.BOUND && !finalDiversionHint;
       if (!finalBindingValid) {
         // Which guard decided, for every portal: the form matcher's own, or the one of the final binding.

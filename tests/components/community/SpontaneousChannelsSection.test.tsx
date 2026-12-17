@@ -1,0 +1,125 @@
+/**
+ * «Candidature spontanee» sul sito (scheda 18b). Datori e URL inventati. Con l'interruttore spento non si
+ * vede e non si carica nulla; la scheda non e' un annuncio: nessun JobPosting, nessun JSON-LD.
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const mocks = vi.hoisted(() => ({ flag: 'on' as string }));
+
+vi.mock('@/services/i18n', () => ({
+  getLocale: () => 'it',
+  useLocale: () => ['it'],
+  useTranslation: () => ({ t: (key: string) => key }),
+}));
+vi.mock('@/services/firebase', () => ({
+  getPublicConfigValue: vi.fn(async () => mocks.flag),
+}));
+
+import SpontaneousChannelsSection from '@/components/community/SpontaneousChannelsSection';
+import { resetSpontaneousChannelsRequest, spontaneousCheckoutFields, spontaneousJobFromChannel } from '@/services/spontaneousApplications';
+import { spontaneousJobId } from '../../../functions/src/lib/spontaneousChannelId.js';
+
+const recent = () => new Date(Date.now() - 3 * 86_400_000).toISOString();
+const channel = (key: string, company: string) => ({
+  id: spontaneousJobId(key), company, companyKey: key, url: `https://${key}.example/lavora-con-noi/`, canton: 'TI', location: 'Lugano',
+  titleLang: 'it', evidence: 'page', lastSeenAt: recent(), lastVerifiedAt: recent(),
+});
+const file = { version: 1, count: 2, channels: [channel('demo-ag', 'Demo AG'), channel('prova-sa', 'Prova SA')] };
+
+let fetchMock: ReturnType<typeof vi.fn>;
+beforeEach(() => {
+  mocks.flag = 'on';
+  resetSpontaneousChannelsRequest();
+  fetchMock = vi.fn(async () => ({ ok: true, json: async () => file }));
+  vi.stubGlobal('fetch', fetchMock);
+});
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+
+describe('SpontaneousChannelsSection', () => {
+  it('with the switch off renders nothing and reads nothing', async () => {
+    mocks.flag = 'off';
+    const { container } = render(<SpontaneousChannelsSection mode="search" query="" offerAvailable onApply={vi.fn()} />);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(container.innerHTML).toBe('');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('search: the filter is off by default, and opens the cards only when pressed', async () => {
+    render(<SpontaneousChannelsSection mode="search" query="" offerAvailable onApply={vi.fn()} />);
+    const toggle = await screen.findByRole('button', { name: 'jobBoard.spontaneous.filter' });
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(screen.queryByTestId('spontaneous-application-card')).toBeNull();
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getAllByTestId('spontaneous-application-card')).toHaveLength(2);
+  });
+
+  it('search: follows the words typed in the search box', async () => {
+    render(<SpontaneousChannelsSection mode="search" query="prova" offerAvailable onApply={vi.fn()} />);
+    fireEvent.click(await screen.findByRole('button', { name: 'jobBoard.spontaneous.filter' }));
+    expect(screen.getAllByTestId('spontaneous-application-card')).toHaveLength(1);
+    expect(screen.getByText('Prova SA')).toBeTruthy();
+  });
+
+  it('company page: the card of that employer only, labelled, honest, with no structured data', async () => {
+    const { container } = render(<SpontaneousChannelsSection mode="company" company="Demo AG" companyKey="demo-ag" offerAvailable onApply={vi.fn()} />);
+    await waitFor(() => expect(screen.getAllByTestId('spontaneous-application-card')).toHaveLength(1));
+    expect(screen.getByTestId('spontaneous-application-badge').textContent).toBe('jobBoard.spontaneous.badge');
+    expect(screen.getByText('jobBoard.spontaneous.honest')).toBeTruthy();
+    expect(container.querySelector('script[type="application/ld+json"]')).toBeNull();
+    expect(container.innerHTML).not.toContain('JobPosting');
+    expect(container.querySelector('[itemtype]')).toBeNull();
+  });
+
+  it('company page: another employer shows nothing', async () => {
+    const { container } = render(<SpontaneousChannelsSection mode="company" company="Altra AG" companyKey="altra-ag" offerAvailable onApply={vi.fn()} />);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(container.innerHTML).toBe('');
+  });
+
+  it('asks the desired role, refuses an empty one, and hands the offer a spontaneous job', async () => {
+    const onApply = vi.fn();
+    render(<SpontaneousChannelsSection mode="company" company="Demo AG" companyKey="demo-ag" offerAvailable onApply={onApply} />);
+    await screen.findByTestId('spontaneous-application-card');
+    fireEvent.click(screen.getByRole('button', { name: 'jobBoard.spontaneous.open' }));
+    fireEvent.click(screen.getByRole('button', { name: 'jobBoard.spontaneous.cta' }));
+    expect(onApply).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert').textContent).toBe('jobBoard.spontaneous.roleRequired');
+    fireEvent.change(screen.getByLabelText(/jobBoard.spontaneous.roleLabel/), { target: { value: 'Infermiere' } });
+    fireEvent.click(screen.getByRole('button', { name: 'jobBoard.spontaneous.cta' }));
+    expect(onApply).toHaveBeenCalledTimes(1);
+    expect(onApply.mock.calls[0][0]).toMatchObject({ applicationKind: 'spontaneous', desiredRole: 'Infermiere', company: 'Demo AG' });
+  });
+
+  it('without the paid offer only the employer page is offered', async () => {
+    render(<SpontaneousChannelsSection mode="company" company="Demo AG" companyKey="demo-ag" offerAvailable={false} onApply={vi.fn()} />);
+    await screen.findByTestId('spontaneous-application-card');
+    expect(screen.queryByRole('button', { name: 'jobBoard.spontaneous.open' })).toBeNull();
+    const link = screen.getByRole('link');
+    expect(link.getAttribute('href')).toBe('https://demo-ag.example/lavora-con-noi/');
+    expect(link.getAttribute('rel')).toContain('noopener');
+  });
+});
+
+describe('checkout fields', () => {
+  const job = spontaneousJobFromChannel(channel('demo-ag', 'Demo AG') as any, { desiredRole: 'Infermiere', desiredArea: 'Cure' }, { it: 'a', en: 'a', de: 'a', fr: 'a' });
+  it('sends the kind and the role for a spontaneous job only', () => {
+    expect(spontaneousCheckoutFields(job)).toEqual({ applicationKind: 'spontaneous', desiredRole: 'Infermiere', desiredArea: 'Cure' });
+    expect(spontaneousCheckoutFields({ id: 'abc', title: 'Infermiere' })).toEqual({});
+  });
+});
+
+describe('4 languages', () => {
+  const keysOf = (locale: string) => {
+    const source = fs.readFileSync(path.resolve(__dirname, '..', '..', '..', 'services', 'locales', `${locale}-core.ts`), 'utf8');
+    return [...source.matchAll(/'(jobBoard\.spontaneous\.[A-Za-z]+)'/g)].map((match) => match[1]).sort();
+  };
+  it('has the same keys in it, en, de and fr', () => {
+    const italian = keysOf('it');
+    expect(italian.length).toBeGreaterThanOrEqual(15);
+    for (const locale of ['en', 'de', 'fr']) expect(keysOf(locale)).toEqual(italian);
+  });
+});

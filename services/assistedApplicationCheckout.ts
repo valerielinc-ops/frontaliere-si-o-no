@@ -38,6 +38,10 @@ export interface AssistedApplicationCheckoutInput {
   firstSeenAt?: string | null;
   sector?: string | null;
   category?: string | null;
+  /** Candidatura spontanea: the channel's id is the jobId; the server reads employer, address and title from the published channel. */
+  applicationKind?: 'spontaneous';
+  desiredRole?: string;
+  desiredArea?: string;
   /** `offerwall_fallback`: paid offer opened because the rewarded Offerwall could not load. */
   experimentVariant: 'control' | 'assisted_application' | 'offerwall_fallback';
   /** Copy arm shown in the paid offer; persisted for post-payment attribution. */
@@ -175,6 +179,10 @@ function canonicalRequestIdentity(input: AssistedApplicationCheckoutInput): stri
     jobUrl: input.jobUrl,
     companyName: input.companyName,
     experimentVariant: input.experimentVariant,
+    // A spontaneous application is a different purchase for each desired role; an ordinary job keeps its identity.
+    ...(input.applicationKind === 'spontaneous'
+      ? { applicationKind: input.applicationKind, desiredRole: input.desiredRole, desiredArea: input.desiredArea || '' }
+      : {}),
   });
 }
 
