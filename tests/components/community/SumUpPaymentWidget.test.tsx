@@ -95,6 +95,10 @@ describe('SumUpPaymentWidget', () => {
 
   it('passes the Google Pay merchant configuration when Remote Config provides it', async () => {
     firebaseMocks.getConfigValue.mockResolvedValue('merchant-123');
+    // The offer starts the key read ahead (preload); the form does not wait for a read that is still pending.
+    const { preloadSumUpPaymentWidgetResources } = await import('@/services/sumUpPaymentWidgetResources');
+    preloadSumUpPaymentWidgetResources();
+    await act(async () => {});
 
     renderWidget();
 

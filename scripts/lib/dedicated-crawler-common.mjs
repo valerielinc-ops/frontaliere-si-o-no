@@ -98,7 +98,7 @@ import {
 } from './crawler-retranslation-baseline.mjs';
 import { recordPreviousRunSlice } from './crawler-previous-run-slice.mjs';
 import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
-import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
+import { recordSpontaneousJob } from './spontaneous-channels.mjs';
 
 const DEFAULT_LOCALES = DEFAULT_JOB_LOCALES;
 
@@ -10352,12 +10352,7 @@ export function mergeAndDeduplicate(existingJobs, incomingJobs, qualityCfg, opti
     }
     mergeExcludedJobs += 1;
     if (reasons.includes('spontaneous_application')) {
-      recordSpontaneousChannel({
-        company: job?.company,
-        companyKey: job?.companyKey,
-        title: job?.title,
-        url: job?.url,
-        location: job?.location,
+      recordSpontaneousJob(job, {
         sourceCrawler: resolveJobCompanyKey(job),
         // An entry already in the stored slice that this run's feed did not carry is
         // still a channel, but it was not seen in the feed: lastSeenAt stays empty.

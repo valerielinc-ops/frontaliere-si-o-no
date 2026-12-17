@@ -1,0 +1,27 @@
+{
+  "companyKey": "rzjob-ch",
+  "companyName": "rzJob GmbH",
+  "companyHost": "rzjob.ch",
+  "verifiedEmployerDomain": "rzjob.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://rzjob.ch/stellenangebote/"
+  ],
+  "detailTemplate": "/job/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 9,
+  "sampleTitles": [
+    "Logistiker EFZ 100%, 2-Schicht (m/w) Try & Hire Mittelrheintal",
+    "Mitarbeiter Logistik (m/w) Try & Hire Region Sarganserland - Walenstadt",
+    "Schlosser / Schweisser MAG (m/w) Try & Hire Mittelrheintal",
+    "Mitarbeiter Handlöten / Montage (m/w) Festanstellung Liechtenstein",
+    "Automobilmechatroniker, Automobilfachmann Nutzfahrzeuge (m/w) Festanstellung Region Buchs SG"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-17T12:38:24.110Z",
+  "candidateKey": "rzjob@buchs-sg"
+}
