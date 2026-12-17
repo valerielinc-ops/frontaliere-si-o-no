@@ -459,6 +459,102 @@ After this PR is merged, the main-branch source-change trigger generates the
 initial pack and opens a separate protected data PR automatically. Until that
 PR passes the required checks and merges, deterministic copy remains active.
 
+## Explainer videos (Instagram Reel and TikTok)
+
+With Remote Config `SOCIAL_EXPLAINER_MODE=live` (`off` | `dry` | `live`, default
+`off`) the `social-explainer-video.yml` workflow replaces the slide carousels and
+Reels at the same rhythm. One video per content is built once and queued on both
+platforms in a single commit; the browser robot publishes it within its existing
+caps (two posts a day per platform, one per run). Monday publishes the weekly
+border video and the article video, every other day the article and the job
+video. The creative variant is `explainer-v1`. Rollback is `SOCIAL_EXPLAINER_MODE=off`.
+
+- **Scripts** (`scripts/lib/social-explainer-*.mjs`). The article script is
+  written by the project's standard text router (Codex first, the router's own
+  reserves behind it, one Firestore reservation per article-day in the
+  `social-explainer-script` budget, ten per rolling seven days) from the
+  published article body only. The job and border scripts are deterministic, from
+  the day's GA4 ranking and the week's border waits; salaries are spoken only when
+  the employer reported them.
+- **Border video: the peak hour.** The weekly video tells at which hour each Ticino
+  crossing is worst on working days, not the flat 24-hour average. The history
+  cells in `data/border-wait-history` are indexed by the UTC hour (the scheduler
+  runs on a UTC runner), so `social-explainer-border-hours.mjs` converts each cell
+  to Europe/Zurich date by date (winter +1, summer +2) before saying an hour; only
+  cells with at least 4 readings on 3 distinct working days count. With no
+  crossing above 3 minutes on average the video is the shorter, honest «settimana
+  tranquilla» variant.
+- **Job video.** Short, neutral role names (no contest names, employers, workload
+  or «(m/f/d)»); spontaneous applications and generic calls never reach the
+  podium; the hook is the declared salary when at least one offer reports one
+  («fino a N mila», rounded down); «ieri» is spoken only when the views come from
+  yesterday's GA4, otherwise «sul nostro sito». At least eight hook variants
+  rotate on a hash of the day.
+- **Screen = voice.** `checkShowSay` is part of the fact check: a value drawn as
+  «0» is rejected, «meno di un minuto» aloud needs «< 1 min» on screen (and the
+  reverse), and every number drawn in a value field is also spoken in the scene.
+- **Partial recovery reuses the video.** Each built video leaves a record in
+  `data/social-explainer/<kind>-<day>.json` (script, hashes, R2 urls), committed with
+  the queues. When one platform already has the slot, the recovery pass queues the
+  missing one from that record: same url, same sha256, same script, nothing rebuilt
+  or re-uploaded.
+- **Voice guard.** Level 1, before building: `SOCIAL_EXPLAINER_VOICE_PROVIDER` missing or `fixture` is an
+  explicit error in `live` and in the workflow's `dry` runs (the fixture voice exists only in tests and with
+  `--allow-fixture-voice`, refused when `SOCIAL_EXPLAINER_LIVE=true`). Level 2, before the upload and the queue:
+  a result with a fixture voice or provider, without a passed re-transcription in its checks, or without
+  `aiDisclosureInVideo: true` is refused. `aiDisclosureInVideo` travels in the queue entry and in the slot
+  record for the story flow. Code: `scripts/lib/social-explainer-voice-guard.mjs`.
+- **Stories.** Every video also goes out as a story (60 s): at most 145 spoken words, set in one file
+  (`scripts/lib/social-explainer-limits.json`). With Remote Config `SOCIAL_STORY_MODE` (`off` | `dry` |
+  `live`, default `off`) the slot record (`dry`, `live`) and the queue entry (`live`) carry `story: true`;
+  the robot ignores it until its story flow exists. A built video longer than 58 s fails when the switch
+  is not `off`.
+- **Traceability.** The queue video metadata (`video.explainer`), every ledger row and the
+  slot record carry `kitVersion`, `voiceId`, `voiceDirection`, `hookMotif`, `hookType` and a short
+  `qaOutcome` of the checks, read from what `buildExplainer` returns and `null` where the kit says
+  nothing. Existing readers (GA4 attribution, Insights, the robot) ignore the new keys; the Instagram
+  `hookType` keeps its legacy value until the kit reports the real one.
+- **One path.** `tests/social-explainer-single-path.test.ts` fails when a social script other than the
+  kit imports a speech synthesiser or composes a voiced video. The old slide / `answer-voice-v1`
+  files are the three closed exceptions there (no new one; no clock in the test). Procedure for every change:
+  `.agents/skills/social-explainer/SKILL.md`.
+- **Voices.** Free options only (local models with a commercial licence or free tiers
+  that allow commercial use); the single paid exception is OpenAI. The workflow
+  depends on no fal.ai, ElevenLabs, MiniMax, Together or Mistral key: the voice
+  provider is the Remote Config value `SOCIAL_EXPLAINER_VOICE_PROVIDER`.
+- **Blocking fact check.** Every number, percentage, amount, date, time, article
+  of law, acronym and institution name in the spoken text and on the cards must be
+  in the source (spelling-insensitive: `1.250` = `1250` = «milleduecentocinquanta»,
+  `80%` = «ottanta per cento»). A rejected article script is sent back to the model
+  with the exact errors twice, then the next ranked article is tried (three at
+  most), then the run fails. Nothing unverified is built.
+- **Meaning check (articles, blocking).** The fact validator proves that numbers,
+  dates and acronyms are in the source, not that a sentence still means what the
+  source says. After it passes, a second model call, separate from the writer's and
+  blind to its reasoning, receives the source and the numbered claims (every factual
+  sentence of the voice and every statement on a card; questions, invitations to
+  follow and the outro are excluded by rule) and rules on each: `sostenuta`,
+  `non sostenuta` or `condizione mancante`, with a literal quotation. The code checks
+  that the quotation is really in the source (normalised, at least 14 characters);
+  if it is not, the claim counts as `non sostenuta`. Every verdict other than
+  `sostenuta` goes back to the writer as an error of the existing correction round.
+  An unavailable provider, an invalid reply (asked once more) or the missing
+  reviewer stop the video: there is no silent pass. Writing and reviewing share one
+  Codex reservation and one ceiling of 18 model calls per run. The same call scores
+  the three hooks (concreteness, stakes, surprise) and the best hook the source
+  supports opens the video (the writer's choice wins ties). Verdicts are saved in
+  `meaning.json` of the proof artifact and in the slot record.
+- **No slide fallback.** A video that cannot be built raises one deduplicated
+  issue and is retried by the recovery cron; the slides are not published instead.
+- **Disclosure.** The video carries a synthetic voice: the robot switches on each
+  platform's AI-generated-content label before publishing and the caption says
+  «Voce sintetica». The `social-explainer-script` and robot details are in
+  `scripts/social-robot/README.md`.
+- **Measurement.** Ledger rows and queue video metadata carry `creativeVariant:
+  explainer-v1`; the UTM content is `explainer-v1--<id>`. The GA4 copy-pack
+  attribution brief joins on copy templates, which explainers do not use, so
+  explainer sessions are read from the UTM content, not from that brief.
+
 ## Editorial and measurement rules
 
 - Keep factual claims in publisher-rendered content sourced from the site's

@@ -18,6 +18,8 @@ export const PUBLIC_CONFIG_KEYS = [
   'ASSISTED_APPLICATION_LAYOUT_VARIANT',
   // Nonsecret routing hint lets the client preload only the active provider.
   'ASSISTED_APPLICATION_PAYMENT_PROVIDER',
+  // «Paga dopo»: `on` shows the pay-when-sent choice; the server reads the same key. Off by default.
+  'ASSISTED_APPLICATION_PAY_ON_SUBMISSION',
   'ASSISTED_APPLICATION_PRICE_VARIANT',
   'ASSISTED_APPLICATION_OFFERWALL_FALLBACK',
   'ARTICLE_DETAIL_ATF_AD_TEST_VARIANT',

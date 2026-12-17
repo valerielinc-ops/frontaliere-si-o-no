@@ -1,0 +1,164 @@
+---
+name: social-explainer
+description: >-
+  The single procedure for every Instagram and TikTok video of Frontaliere
+  Ticino: create, change, try and diagnose the spoken explainer videos
+  (article, job ranking, border waits) that replace the slide carousels and
+  Reels. Use whenever a task touches an Instagram or TikTok video, its script,
+  hook, voice, scenes, checks, queue entry or the SOCIAL_EXPLAINER_MODE switch.
+---
+
+# social-explainer
+
+Since the owner's decision of 2026-12-17 every video on Instagram and TikTok is
+a spoken explainer, at the rhythm the slides had (Monday: border + article;
+other days: article + job; two posts a day per platform), with no approval of
+the single post. **Every video goes out as a post and as a story.** Status of
+the stories: in preparation, until the robot flow for stories is active (see
+«Stories» below). This skill is the only procedure for them. There is no other
+path: no other script synthesises a voice or composes a video with a voice.
+
+## Stories and the length of a video
+
+A story takes 60 seconds at most, so a script has at most **145 spoken words**
+(about 52 s at 165-170 words a minute, under 58 s with the pauses). The limit is
+in ONE file, `scripts/lib/social-explainer-limits.json` (`spokenWords`,
+`storyMaxSeconds`); the validator, the article prompt and the duration check
+after the build all read it. Never repeat the number in a script or a prompt.
+To stay under it, the voice says only what the card cannot: place and
+qualifications go on the screen (the border countdown says crossing, hour and
+minutes; where the crossing sits is on the card).
+
+The Remote Config switch `SOCIAL_STORY_MODE` (`off` | `dry` | `live`, default
+`off`) marks the video as a story: with `dry` the slot record carries
+`story: true` and a video longer than 58 s fails; with `live` the queue entry
+carries `story: true` too. The Playwright flow that posts the story is a
+separate piece of work: until it is active the robot ignores the field and
+nothing reaches a story.
+
+## When to use it
+
+- Creating, changing, trying or diagnosing an Instagram or TikTok video.
+- Changing a hook, a script template, the voice, the scenes, a check threshold.
+- A run of `social-explainer-video.yml` failed, or a video did not come out.
+- Adding a new rubric (a new kind of video).
+
+Not for: drafting a one-off caption or comment (`social-content`, `ig-*`), the
+robot's browser flows (`scripts/social-robot/README.md`), Facebook, LinkedIn,
+Telegram.
+
+## From the data to the post
+
+```
+GA4 ranking / job index / border-wait history
+  → script            scripts/lib/social-explainer-script-{article,job,border}.mjs
+  → structure + facts scripts/lib/social-explainer-script.mjs, social-explainer-facts.mjs  (blocking)
+  → meaning check     scripts/lib/social-explainer-meaning-check.mjs                        (articles, blocking)
+  → buildExplainer    scripts/social-video (the kit): speech text → voice with direction per
+                      sentence and automatic take choice → composition → blocking checks
+  → R2 + queue        scripts/lib/social-explainer-{run,publish}.mjs → data/*-queue.json
+  → robot             scripts/social-robot publishes, with the AI-content label
+```
+
+- Article: the project's text router writes the script (Codex first) from the
+  published article body ONLY: three hooks first, the best supported one opens
+  the video; a second, separate call checks the meaning of every claim.
+- Job and border: deterministic scripts from the day's data (no model call).
+- One video per content, built once, queued on Instagram AND TikTok in a single
+  commit; `creativeVariant` is `explainer-v1`.
+- Entry point: `scripts/post-social-explainer.mjs`, run by
+  `.github/workflows/social-explainer-video.yml` and its recovery pass.
+
+## Where to change what
+
+| I want to change… | …I edit |
+|---|---|
+| Tone, hooks, rules of the article videos | `scripts/lib/social-explainer-article-prompt.md` (writer) and `social-explainer-meaning-prompt.md` (reviewer) |
+| Texts of the border and job videos (hooks, intros, outros, role wording) | `social-explainer-script-border.mjs`, `social-explainer-script-job.mjs`, `social-explainer-speech.mjs`, `social-explainer-border-hours.mjs` |
+| Scenes, themes, voice, expressiveness, durations, check thresholds | the kit: `scripts/social-video/**` and its single configuration `scripts/social-video/config/explainer.json` |
+| Which videos go out, when, with which caption and ledger fields | `social-explainer-run.mjs`, `social-explainer-publish.mjs`, the workflow |
+| The length of a video (spoken words, story seconds) | `scripts/lib/social-explainer-limits.json`, nothing else |
+| The switches | Remote Config only: `SOCIAL_EXPLAINER_MODE` (`off`/`dry`/`live`), `SOCIAL_EXPLAINER_VOICE_PROVIDER`, `SOCIAL_STORY_MODE` (`off`/`dry`/`live`) |
+
+Never put a threshold, a voice or a theme in a script of the pipeline: they
+live in the kit's configuration. The kit's own code is not changed from a task
+about a single video; read `scripts/social-video/README.md` first.
+
+## Trying a change
+
+1. Locally, no publication: `SOCIAL_EXPLAINER_VOICE_PROVIDER=<provider> npx tsx scripts/post-social-explainer.mjs --only=job --dry-run`
+   (without a real provider the run stops before building; for a look at the layout only, add
+   `--allow-fixture-voice`: a synthetic signal, refused when `SOCIAL_EXPLAINER_LIVE=true`)
+   (needs the sparse checkout of `scripts/social-video`, Chrome and ffmpeg) or
+   the example scripts of the kit with `node scripts/social-video/build-explainer.mjs
+   --script=<file.json> --out=<dir>`. The article writer and the reviewer need the
+   project's text router (Codex broker); without it use a throwaway local model
+   only to look at the output, never to ship.
+2. Tests: `npx vitest run tests/social-explainer-*.test.ts` (scripts, facts,
+   run, workflows, single path) and the contract tests that name the files you
+   touched.
+3. Proof run in CI: `gh workflow run social-explainer-video.yml --ref main -f only=job -f dry_run=true`
+   (a manual run is a proof unless it asks for `dry_run=false` with the mode `live`): it builds the video and keeps it as an artifact, queues
+   nothing. Watch it with an event subscription, never by polling. Open the
+   artifact: `script.json`, `attempts.json`, `meaning.json`, the MP4 and the cover.
+4. Going live is a Remote Config change (`SOCIAL_EXPLAINER_MODE=live`), not a
+   deploy. In `live` the scheduled runs of the three slide workflows stand down;
+   `off` is the way back.
+
+## The blocking checks and what to do when one fails
+
+A video that does not pass is NOT published and is NOT replaced by slides: the
+recovery pass retries, then one deduplicated issue opens
+(«Robot social: video explainer non generato»).
+
+| Check | Fails when | What to do |
+|---|---|---|
+| Structure (`validateScriptStructure`) | scene count, words (110-145), sentence length, card field lengths, hook rules | fix the script or the prompt that produced it: cut what the card already shows; never raise the limit |
+| Voice (before building, in `live` and in `dry`) | `SOCIAL_EXPLAINER_VOICE_PROVIDER` missing or `fixture`: the kit would produce a synthetic signal instead of speech | set the provider in Remote Config; never allow the fixture voice in a real run |
+| Voice (before the upload and the queue) | the result has a fixture voice or provider, no PASSED re-transcription, or no `aiDisclosureInVideo: true` | fix the cause in the kit or the provider; the video is not queued |
+| Story duration (story switch not `off`) | the built video lasts more than 58 s | shorten the script (fewer words), never the pauses or the speed |
+| Facts (`validateScriptFacts`) | a number, date, amount, article of law, acronym or name not in the source; screen and voice disagree (a «0» against «meno di un minuto») | fix the cause: the sentence, the source reading, the card. Never edit the source text, never add the number to an allow-list |
+| Meaning (articles) | the reviewer says `non sostenuta` or `condizione mancante`, or its quotation is not in the source | the exact error goes back to the writer for two corrections; if it keeps failing the next article is tried. Fix the prompt if one kind of error repeats |
+| Kit checks (`buildExplainer`) | duration, loudness, black frames, static card, transcription, chart proportions… | read `<id>-qa.json` in the artifact; fix the cause in the script or the kit |
+
+Rule for all of them: correct the cause. Never lower a threshold, never turn a
+blocking check into advisory, never publish slides instead. If a check is
+wrong, fix the measure (see AGENTS.md, non-negotiable 1), in its own PR.
+
+## Adding a new rubric
+
+1. A script module `social-explainer-script-<name>.mjs` returning
+   `{ script, factsSheet, allowedNumbers, ledgerItems, lines }`, deterministic
+   when the data allows it; a number on a card must be spoken in the same scene.
+2. Register it in `SCRIPT_BUILDERS` and in the weekly rhythm (`plannedKinds`) of
+   `social-explainer-run.mjs`; add the queue `kind` and its TTL in
+   `social-publish-queue.mjs` and the UTM campaign in the link helpers.
+3. Tests in `tests/social-explainer-*.test.ts`: script, facts, rhythm, recovery.
+4. Document it here and in `docs/social-ai-automation.md`.
+
+## Traceability
+
+Queue, ledger and the slot record (`data/social-explainer/<kind>-<day>.json`)
+carry `creativeVariant`, `kitVersion`, `voiceId`, `voiceDirection`,
+`hookMotif`, `hookType` and a short outcome of the checks (`qaOutcome`), read
+from what `buildExplainer` returns (null when it says nothing). They exist to
+compare videos once the native metrics are readable: do not invent a metric,
+do not declare a winner on one post (see `social-content`, Measurement).
+
+## Forbidden
+
+- Numbers, dates, amounts or claims that are not in the source.
+- The voice or the likeness of a real person; third-party brands, logos or
+  music. The voice is synthetic and the caption says so («Voce sintetica»).
+- Paid voice services. Free options only (local models with a commercial
+  licence, free tiers that allow commercial use); the only paid exception is
+  OpenAI. No fal.ai, ElevenLabs, MiniMax, Together, Mistral keys.
+- Inventing metrics, results, views or performance claims.
+- A second path: no other script may import a speech synthesiser or compose a
+  voiced video. `tests/social-explainer-single-path.test.ts` enforces it; the
+  old slide / `answer-voice-v1` files are its closed list of three exceptions
+  (none can be added); their removal is a dedicated PR, 30 days after the
+  activation.
+- Experiments assigned outside Firebase (Remote Config + Firebase Analytics).
+  The TikTok slide arms and `answer-voice-v1` are suspended while the mode is
+  `live`.

@@ -10,6 +10,13 @@ description: >-
 
 # ig-reel
 
+> **Instagram and TikTok videos of Frontaliere Ticino go through
+> `.agents/skills/social-explainer/SKILL.md`.** Since 2026-12-17 the spoken
+> explainer replaces the Reel, at the same rhythm; the scheduled Reel and slide
+> posters stand down when `SOCIAL_EXPLAINER_MODE=live`. Use this skill only to
+> think through a one-off idea or a hook with a person; it never produces, queues
+> or publishes a video of the account.
+
 Turns a verified idea into a concise Reel concept. Its timing and hook tools
 are creative heuristics, not performance predictors.
 
