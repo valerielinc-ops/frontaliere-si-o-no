@@ -5123,6 +5123,15 @@ export async function dropOverwrittenLocs(
     preserveCanonicalExemptions?: boolean;
     /** Also drop a closed offer: its soft landing is `index,follow` but no sitemap entry. */
     dropClosedJobPages?: boolean;
+    /**
+     * Source-level owner set (normalised locs). A loc of a locale this build
+     * does not render, that is in this set, is kept whatever the local file
+     * says: the page is produced by the locale's own job, so a file found
+     * here is a leftover. Ignored with `ignoreShardOwnership` and in the
+     * all-locale build. The reason the local file would have dropped it is
+     * logged (`[sitemap-truth] foreign-owned kept`).
+     */
+    foreignOwnedKeep?: ReadonlySet<string>;
     foreignDirectoryIndex?: ForeignDirectoryIndex;
     /** Etichetta del chiamante, solo per la riga `[sitemap-truth]` di diagnosi. */
     label?: string;
@@ -5136,6 +5145,14 @@ export async function dropOverwrittenLocs(
   const DROP_MISSING = 4;
   const DROP_REDIRECT = 5;
   const DROP_MISSING_CANONICAL = 6;
+  const DROP_CLOSED = 7;
+  const DROP_REASONS: Record<number, string> = {
+    [DROP_NOINDEX]: 'noindex',
+    [DROP_NONCANON]: 'canonical diverso',
+    [DROP_REDIRECT]: 'redirect',
+    [DROP_MISSING_CANONICAL]: 'canonical assente',
+    [DROP_CLOSED]: 'annuncio chiuso',
+  };
   const flags = new Uint8Array(locs.length);
 
   // Concurrency cap for in-flight async readFile attempts. Bumped 32 → 64
@@ -5280,7 +5297,7 @@ export async function dropOverwrittenLocs(
         continue;
       }
       if (options.dropClosedJobPages && html.includes(CLOSED_JOB_PAGE_HEAD_MARKER)) {
-        flags[i] = DROP_NOINDEX;
+        flags[i] = DROP_CLOSED;
         continue;
       }
       const canonHref = facts ? facts.canonicalHref : extractCanonicalHref(html);
@@ -5308,15 +5325,31 @@ export async function dropOverwrittenLocs(
   for (let l = 0; l < Math.min(IN_FLIGHT, locs.length); l++) lanes.push(lane());
   await Promise.all(lanes);
 
+  const foreignKeep = options.foreignOwnedKeep && options.foreignOwnedKeep.size > 0
+    && !options.ignoreShardOwnership && !EMIT_ALL_LOCALES
+    ? options.foreignOwnedKeep
+    : null;
   const out: string[] = [];
   let droppedNoindex = 0;
   let droppedNonCanonical = 0;
   let droppedRedirect = 0;
   let droppedMissingCanonical = 0;
+  let foreignOwnedKept = 0;
   for (let i = 0; i < locs.length; i++) {
-    const f = flags[i];
+    let f = flags[i];
+    if (foreignKeep && f !== KEEP && DROP_REASONS[f] !== undefined
+        && !shouldEmitLocale(localeOfDistPath(new URL(locs[i]).pathname.replace(/\/+$/, ''), ''))
+        && foreignKeep.has(normalizeLocForCanonicalCmp(locs[i]))) {
+      if (foreignOwnedKept < 20) {
+        console.log(
+          `[sitemap-truth] foreign-owned kept (${options.label ?? 'unlabelled'}): ${new URL(locs[i]).pathname} — file locale: ${DROP_REASONS[f]}`,
+        );
+      }
+      foreignOwnedKept++;
+      f = KEEP;
+    }
     if (f === KEEP) out.push(locs[i]);
-    else if (f === DROP_NOINDEX) droppedNoindex++;
+    else if (f === DROP_NOINDEX || f === DROP_CLOSED) droppedNoindex++;
     else if (f === DROP_NONCANON) droppedNonCanonical++;
     else if (f === DROP_REDIRECT) droppedRedirect++;
     else if (f === DROP_MISSING_CANONICAL) droppedMissingCanonical++;
@@ -5325,6 +5358,9 @@ export async function dropOverwrittenLocs(
     `[sitemap-truth] ${options.label ?? 'unlabelled'} locs=${locs.length} kept=${out.length} ` +
       `html_inspected=${__truthPassedToHtml} wall_s=${((performance.now() - __truthStartedAt) / 1000).toFixed(1)}`,
   );
+  if (foreignOwnedKept > 0) {
+    console.log(`[sitemap-truth] foreign-owned kept (${options.label ?? 'unlabelled'}): total=${foreignOwnedKept}`);
+  }
   if (droppedNoindex > 0 || droppedNonCanonical > 0 || droppedRedirect > 0 || droppedMissingCanonical > 0) {
     console.log(
       `\x1b[33m[related-search-clusters]\x1b[0m dropped ${droppedNoindex} noindex + ${droppedNonCanonical} non-self-canonical + ${droppedRedirect} redirect + ${droppedMissingCanonical} missing-canonical URL(s) from sitemap (cross-plugin overwrite races)`,
@@ -5696,6 +5732,10 @@ export async function reconcileSitemapJobsWithDist(
           ignoreShardOwnership: options.ignoreShardOwnership,
           preserveCanonicalExemptions: true,
           dropClosedJobPages: true,
+          // Source-level owners of the locales this build does not render:
+          // only the producer's own allowlist, never the one recovered from
+          // sitemap files (cache-hit path), so a missing registry keeps today's rule.
+          foreignOwnedKeep: foreignOwnedJobLocs(),
           foreignDirectoryIndex: options.foreignDirectoryIndex,
           label: 'jobs',
         }))
@@ -5752,6 +5792,12 @@ export async function reconcileSitemapJobsWithDist(
       `files=${changedFiles.join(', ')}, issue #911)`,
     );
   }
+}
+
+function foreignOwnedJobLocs(): ReadonlySet<string> | undefined {
+  const allowlist = getJobSitemapAllowlist();
+  if (!allowlist || allowlist.size === 0) return undefined;
+  return new Set([...allowlist].map(normalizeLocForCanonicalCmp));
 }
 
 async function writeSitemap(

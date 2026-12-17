@@ -794,3 +794,99 @@ describe('reconcileSitemapJobsWithDist on a locale shard', () => {
     );
   });
 });
+
+/**
+ * Un annuncio attivo la cui pagina vive su un altro job (lingua non resa da
+ * questa build) non si giudica dal file che il `dist` locale ha per caso a quel
+ * percorso: la pagina la produce il job titolare, il file locale e' un residuo.
+ * L'allowlist della sorgente (attivo, vincitore, auto-canonico) decide.
+ */
+describe('reconcileSitemapJobsWithDist — foreign-owned active URLs (BUILD_LOCALE=it)', () => {
+  const IT_ACTIVE = `${BASE}/cerca-lavoro-basilea/annuncio-esempio-reinach/`;
+  const DE_ACTIVE = `${BASE}/de/jobs-in-basel/annuncio-esempio-de/`;
+  const DE_OTHER = `${BASE}/de/jobs-in-basel/altro-annuncio-de/`;
+  const shardFile = () => path.join(dist, 'sitemap-jobs-argovia.xml');
+  const closedPage = (loc: string) =>
+    `<!doctype html><html><head><script>window.__EXPIRED_JOB_DATA__={}</script>` +
+    `<link rel="canonical" href="${loc}"></head><body>chiuso</body></html>`;
+
+  async function run(opts: {
+    locs: string[];
+    allowlist: string[] | null;
+    mirrors?: string[];
+    ignoreShardOwnership?: boolean;
+  }): Promise<string[]> {
+    // Niente sitemap-jobs.xml: isola il controllo sul file dal controllo «stale».
+    fs.rmSync(path.join(dist, 'sitemap-jobs.xml'), { force: true });
+    fs.writeFileSync(shardFile(), wrap(opts.locs), 'utf-8');
+    const prev = process.env.BUILD_LOCALE;
+    process.env.BUILD_LOCALE = 'it';
+    vi.resetModules();
+    try {
+      const shard = await import('../build-plugins/relatedSearchClustersPlugin');
+      const signals = await import('../build-plugins/shared/buildSignals');
+      signals.setJobSitemapAllowlist(opts.allowlist ? new Set(opts.allowlist) : null);
+      try {
+        await shard.reconcileSitemapJobsWithDist(dist, opts.mirrors ?? [], {
+          ignoreShardOwnership: opts.ignoreShardOwnership,
+        });
+      } finally {
+        signals.setJobSitemapAllowlist(null);
+      }
+      return fs.existsSync(shardFile()) ? shard.extractSitemapLocs(fs.readFileSync(shardFile(), 'utf-8')) : [];
+    } finally {
+      if (prev === undefined) delete process.env.BUILD_LOCALE;
+      else process.env.BUILD_LOCALE = prev;
+    }
+  }
+
+  it('keeps an allowlisted foreign URL whose local file is a closed page', async () => {
+    writePage(DE_ACTIVE, closedPage(DE_ACTIVE));
+    expect(await run({ locs: [DE_ACTIVE], allowlist: [DE_ACTIVE] })).toEqual([DE_ACTIVE]);
+  });
+
+  it('keeps an allowlisted foreign URL whose local file is noindex', async () => {
+    writePage(DE_ACTIVE, noindexBridge(`${BASE}/de/jobs-in-basel/`));
+    expect(await run({ locs: [DE_ACTIVE], allowlist: [DE_ACTIVE] })).toEqual([DE_ACTIVE]);
+  });
+
+  it('still drops a foreign URL that is not in the allowlist', async () => {
+    writePage(DE_ACTIVE, noindexBridge(`${BASE}/de/jobs-in-basel/`));
+    writePage(DE_OTHER, noindexBridge(`${BASE}/de/jobs-in-basel/`));
+    expect(await run({ locs: [DE_ACTIVE, DE_OTHER], allowlist: [DE_ACTIVE] })).toEqual([DE_ACTIVE]);
+  });
+
+  it('still drops an allowlisted URL of the locale this build renders', async () => {
+    writePage(IT_ACTIVE, noindexBridge(`${BASE}/cerca-lavoro-basilea/`));
+    expect(await run({ locs: [IT_ACTIVE], allowlist: [IT_ACTIVE] })).toEqual([]);
+  });
+
+  it('behaves as before when the producer allowlist is absent or empty', async () => {
+    writePage(DE_ACTIVE, noindexBridge(`${BASE}/de/jobs-in-basel/`));
+    expect(await run({ locs: [DE_ACTIVE], allowlist: null })).toEqual([]);
+    expect(await run({ locs: [DE_ACTIVE], allowlist: [] })).toEqual([]);
+  });
+
+  it('behaves as before on an assembled dist (ignoreShardOwnership)', async () => {
+    writePage(DE_ACTIVE, noindexBridge(`${BASE}/de/jobs-in-basel/`));
+    expect(await run({ locs: [DE_ACTIVE], allowlist: [DE_ACTIVE], ignoreShardOwnership: true })).toEqual([]);
+  });
+
+  it('still drops a known mirror even when it is in the allowlist', async () => {
+    writePage(DE_ACTIVE, closedPage(DE_ACTIVE));
+    expect(await run({ locs: [DE_ACTIVE], allowlist: [DE_ACTIVE], mirrors: [DE_ACTIVE] })).toEqual([]);
+  });
+
+  it('logs the path and the reason the local file would have dropped it', async () => {
+    writePage(DE_ACTIVE, closedPage(DE_ACTIVE));
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      await run({ locs: [DE_ACTIVE], allowlist: [DE_ACTIVE] });
+      const lines = log.mock.calls.map((call) => String(call[0]));
+      expect(lines.some((line) => line.includes('foreign-owned kept') && line.includes('/de/jobs-in-basel/annuncio-esempio-de/') && line.includes('annuncio chiuso'))).toBe(true);
+      expect(lines.some((line) => line.includes('foreign-owned kept') && line.includes('total=1'))).toBe(true);
+    } finally {
+      log.mockRestore();
+    }
+  });
+});
