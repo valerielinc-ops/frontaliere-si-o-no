@@ -40,6 +40,7 @@ import CandidateEmails from './AssistedApplicationCandidateEmails';
 import ApplicationInbox from './AssistedApplicationInbox';
 import AssistedApplicationAutomationPanel from './AssistedApplicationAutomationPanel';
 import { CauseQueue, SendStatsPanel } from './AssistedApplicationSendOverview';
+import { DecisionStatsPanel } from './AssistedApplicationDecisionStats';
 import { stuckCauseFor } from '../../functions/src/assistedApplicationHoldCauses.js';
 
 type QueueFilter = AssistedApplicationAdminStatus | 'all';
@@ -502,6 +503,7 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
         />
       )}
       <SendStatsPanel user={user} />
+      <DecisionStatsPanel user={user} />
 
       <label className="flex flex-wrap items-center gap-3 text-sm font-medium text-body">
         Mostra candidature

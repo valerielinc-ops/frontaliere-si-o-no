@@ -1,0 +1,86 @@
+/**
+ * page-decision.mjs — the decision model's reading of a portal page where the rules give up
+ * (`application_stage_unknown`). One switch, DECISION_USE_PORTAL_PAGE: off | shadow | on.
+ *
+ * Two questions go out together and must agree: the state of the page (submitted, form, review, error,
+ * login, captcha, closed) and «has the employer already received this application?». A disagreement, a
+ * doubt or a provider that fails is `null`, and the runner stops with the cause it has today.
+ *
+ *   off     never asked.
+ *   shadow  asked, recorded next to the rules' answer (decision_shadow), never used.
+ *   on      the answer picks which route the runner already has to try, and nothing else:
+ *             form, review → plan and fill the page once (`continue`; the final send keeps its own guards)
+ *             login        → stop as `account`
+ *             captcha      → stop as `captcha`
+ *             error        → stop as `portal_required_fields_unfilled`
+ *             closed       → no change: only the runner's own closure check (classifyLiveness) closes an order
+ *             submitted    → look for the proof with today's checks (`proof`): never an outcome by itself
+ */
+
+import { decide as defaultDecide } from '../../../../functions/src/lib/decisionModel.js';
+import { PORTAL_PAGE_QUESTIONS } from '../../../../functions/src/lib/decisionQuestions.js';
+import { knownValuesOf } from '../../../../functions/src/lib/decisionKnown.js';
+
+export const PORTAL_PAGE_DECISION_USE = 'portal_page';
+/** The longest page text sent: decisionModel.js refuses more than 6 000 characters after cleaning. */
+export const PORTAL_PAGE_MAX_CHARS = 5_800;
+
+/** The state the model read → what the runner does with it. `cause` is a stop the runner already has. */
+export const PORTAL_STATE_ROUTES = Object.freeze({
+  form: Object.freeze({ route: 'continue' }),
+  review: Object.freeze({ route: 'continue' }),
+  login: Object.freeze({ route: 'stop', cause: 'account' }),
+  captcha: Object.freeze({ route: 'stop', cause: 'captcha' }),
+  error: Object.freeze({ route: 'stop', cause: 'portal_required_fields_unfilled' }),
+  closed: Object.freeze({ route: 'none' }),
+  submitted: Object.freeze({ route: 'proof' }),
+});
+
+/** The two answers → one state, or null when either is missing or they contradict each other. */
+export function agreedPageState(answers) {
+  const state = answers?.state;
+  const sent = answers?.sent;
+  if (!state || typeof state.answer !== 'string' || !sent || typeof sent.answer !== 'boolean') return null;
+  if (!Object.hasOwn(PORTAL_STATE_ROUTES, state.answer)) return null;
+  if ((state.answer === 'submitted') !== sent.answer) return null;
+  return { state: state.answer, confidence: Math.min(state.confidence ?? 0, sent.confidence ?? 0), provider: state.provider };
+}
+
+/**
+ * @param {object} args
+ * @param {string} args.text the page's text
+ * @param {string} [args.locale] the form's language
+ * @param {object} [args.candidate] the run's candidate (identity, profile): struck out of the text first
+ * @param {string} [args.ref] an opaque reference of the order, kept in the shadow record
+ * @param {object} [deps] `decide` and its overrides (tests)
+ * @returns {Promise<{state: string, route: string, cause?: string, confidence: number, provider: string}|null>}
+ */
+export async function readPortalPage({ text, locale = '', candidate = null, ref = '' }, deps = {}) {
+  try {
+    const { decide = defaultDecide, ...decideDeps } = deps;
+    const answers = await decide({
+      text: String(text || '').slice(0, PORTAL_PAGE_MAX_CHARS),
+      questions: PORTAL_PAGE_QUESTIONS,
+      use: PORTAL_PAGE_DECISION_USE,
+      locale,
+      known: () => [knownValuesOf({}, candidate?.profile, { identity: candidate?.identity })],
+      ref,
+      // What the rules said about this page: nothing they could name.
+      rules: { state: 'unknown', sent: 'unknown' },
+    }, decideDeps);
+    const agreed = agreedPageState(answers);
+    return agreed ? { ...agreed, ...PORTAL_STATE_ROUTES[agreed.state] } : null;
+  } catch {
+    // The model is an extra look: whatever goes wrong, the runner stops with today's cause.
+    return null;
+  }
+}
+
+/** One reading per page address and run: the second stop on the same page reuses the first answer. */
+export function pageReader(read = readPortalPage) {
+  const seen = new Map();
+  return async (url, args, deps) => {
+    if (!seen.has(url)) seen.set(url, read(args, deps));
+    return seen.get(url);
+  };
+}

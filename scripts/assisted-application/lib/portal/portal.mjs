@@ -76,6 +76,7 @@ import { installPortalReplayFence } from './replay-fence.mjs';
 import { isBlankPageUrl } from './navigation-url.mjs';
 import { SUCCESS_FACTORS_HOST_RE } from './ats-recognize.mjs';
 import { supportingDocumentRole } from './document-role.mjs';
+import { pageReader } from './page-decision.mjs';
 
 function workdayPostingRouteMismatch(pageUrl, applyUrl, workdayApplicationEntryProven = false) {
   if (!isWorkdayTenantUrl(applyUrl)) return false;
@@ -14539,6 +14540,17 @@ export async function submitViaPortal(ctx) {
   let unboundPostingRecheckUsed = false;
   let recoveryMarkerUnreadable = false;
   let recoveredApplicationHistoryChecked = false;
+  // The decision model's reading of a page the rules could not name (use `portal_page`, page-decision.mjs):
+  // once per page address. Off and shadow answer null, so nothing below changes.
+  const readPage = pageReader();
+  const modelPageRoute = async () => {
+    if (!page) return null;
+    return readPage(page.url(), {
+      text: await pageText(page).catch(() => ''), locale: ctx.language, candidate: ctx.candidate, ref: ctx.decisionRef || '',
+    }, ctx.decisionDeps || {});
+  };
+  // Pages the model read as a form or a review step: the run plans and fills them once instead of stopping.
+  const modelFormPages = new Set();
   // Where the runner stopped, for whoever takes over (encrypted with the rest of the evidence).
   const handoff = async (reason, metadata = {}) => {
     // SuccessFactors, Stadt Zürich (run 42818412495): account created, then /portalcareer said «Diese Stelle
@@ -14599,6 +14611,22 @@ export async function submitViaPortal(ctx) {
             }
           }
         }
+      }
+    }
+    // The rules gave up on this page. The decision model may name the stop more precisely, or point at a page
+    // that may already be sent: a sent page is only a lead for today's proofs, never an outcome by itself.
+    if (reason === 'application_stage_unknown' && page) {
+      const read = await modelPageRoute();
+      if (read?.route === 'stop' && read.cause) {
+        evidence.pageDecision = { state: read.state, cause: read.cause, confidence: read.confidence };
+        reason = read.cause;
+      } else if (read?.route === 'proof') {
+        const current = await extractFields(page, NAVIGATION).catch(() => null);
+        const proven = (current ? await confirmedReceipt(current) : null) || await holdPortalApplicationExists();
+        evidence.pageDecision = { state: read.state, proof: Boolean(proven), confidence: read.confidence };
+        if (proven) return proven;
+      } else if (read) {
+        evidence.pageDecision = { state: read.state, confidence: read.confidence };
       }
     }
     // A posting that refuses applications from this connection's region (the
@@ -15964,6 +15992,17 @@ export async function submitViaPortal(ctx) {
           return { status: 'REACHED_FORM', snapshot: currentSnapshot, moved: true };
         }
         evidence.steps.at(-1).agentParked = String(agent.reason || 'PARKED: unable_to_continue').slice(0, 160);
+        // The decision model reads the page as a form or a review step: the run plans and fills it once.
+        if (hint === 'application_stage_unknown' && !modelFormPages.has(page.url())) {
+          const read = await modelPageRoute();
+          if (read?.route === 'continue') {
+            modelFormPages.add(page.url());
+            evidence.steps.at(-1).pageDecision = { state: read.state, confidence: read.confidence };
+            pageEpoch += 1;
+            snapshot = currentSnapshot;
+            return { status: 'REACHED_FORM', snapshot: currentSnapshot, moved: true };
+          }
+        }
         return { result: await handoff(hint) };
       }
       const moved = page !== sourcePage || page.url() !== sourceUrl;
@@ -16027,7 +16066,7 @@ export async function submitViaPortal(ctx) {
         && !destinationDiversionHint && currentApplicationSurface) {
         return await handoff('posting_mismatch');
       }
-      const needsAutonomousNavigation = Boolean(destinationDiversionHint) || (!currentAccountSurface && (Boolean(startupNavigationHint)
+      const needsAutonomousNavigation = Boolean(destinationDiversionHint) || (!currentAccountSurface && !modelFormPages.has(page.url()) && (Boolean(startupNavigationHint)
         || ['posting_mismatch', 'unknown_apply'].includes(currentStage.kind)
         || (!currentApplicationSurface && !ctx.skipPostingCheck)));
       if (needsAutonomousNavigation) {
