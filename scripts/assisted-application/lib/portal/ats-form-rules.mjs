@@ -48,9 +48,21 @@ const ROLE_CAPTIONS = [
 const FULL_NAME_PROVIDERS = new Set(['ashby', 'recruitee', 'lever']);
 const FULL_NAME_CAPTION = /^(?:name|full name|your name|vollst[äa]ndiger name|nom complet|nome completo)$/u;
 
+// Another person or a company: a referee, an emergency contact, a manager, an employer, a school (stems, so «Vorgesetzten»
+// and «Arbeitgebers» are read). «Family name», «Nom de famille» and «Nome» are the candidate's own and are not here.
+const OTHER_PARTY_RE = /(?<![\p{L}\p{N}])(?:referee|reference|referenz|referent|referral|empfehl|raccomand|recommand|r[ée]f[ée]rence|riferiment|manager|supervisor|vorgesetzt|responsabl|superiore|emergen|notfall|urgence|spouse|ehepartner|conjoint|coniuge|partner|parent|eltern|mother|father|mutter|vater|guardian|erziehungsberechtigt|employer|arbeitgeber|employeur|datore|company|firma|unternehmen|entreprise|azienda|organi[sz]ation|organisation|organizzazione|recruiter|interviewer|colleague|kolleg|coll[èe]gue|collega|friend|freund|amico|relative|angeh[öo]rig|contact person|ansprechpartner|kontaktperson|personne de contact|persona di contatto|persona da contattare|school|schule|scuola|[ée]cole|university|universit|institution|sponsor)/iu;
+
+/** True when the label, the section or the technical name of a field speaks of somebody else or of a company. */
+function citesAnotherParty(field) {
+  const parts = [field.label, field.section, field.context, field.ariaLabel, field.title, field.description, field.name, field.autocomplete]
+    .map((part) => String(part ?? '').replace(/[_[\].-]+/gu, ' ')).filter(Boolean);
+  return parts.some((part) => OTHER_PARTY_RE.test(part));
+}
+
 /** `first_name` of the standard form field of the provider, or ''. A caption is matched whole, never a fragment. */
 export function standardFieldRole(provider, field) {
   if (!FORM_RULE_PROVIDERS.includes(provider) || !field) return '';
+  if (field.kind !== 'file' && citesAnotherParty(field)) return '';
   const text = caption(field);
   if (field.kind === 'file') {
     const found = ROLE_CAPTIONS.find(([role, pattern]) => (role === 'resume' || role === 'cover_letter') && pattern.test(text));
@@ -107,7 +119,7 @@ export function withStandardFields(raw, { snapshot, candidate, answerFor }) {
 // The control that sends the form.
 // ---------------------------------------------------------------------------------------------------------
 // The usual wording of the eight providers in the four languages of the site, written whole.
-const FINAL_LABEL_RE = /^(?:submit(?: my| your)? application|send(?: my| your)? application|submit|apply(?: now| for this (?:job|position|role))?|bewerbung (?:absenden|abschicken|senden|einreichen)|jetzt bewerben|absenden|(?:ma |ta |votre )?candidature (?:envoyer|soumettre)|envoyer(?: ma| votre)? candidature|postuler|invia(?: la)?(?: mia| tua)? candidatura|candidati(?: ora)?)$/u;
+const FINAL_LABEL_RE = /^(?:submit(?: my| your)? application|send(?: my| your)? application|submit|apply(?: now| for this (?:job|position|role))?|bewerbung (?:absenden|abschicken|senden|einreichen)|jetzt bewerben|absenden|(?:envoyer|soumettre)(?: ma| ta| votre)? candidature|postuler|invia(?: la)?(?: mia| tua)? candidatura|candidati(?: ora)?)$/u;
 // Controls that start another service's flow, or only keep the form for later: never the send.
 const NOT_FINAL_RE = /linkedin|indeed|google|apple|facebook|xing|seek|autofill|auto-fill|import|upload|save|draft|speichern|salva|enregistrer|preview|review|vorschau|anteprima|aper[çc]u|back|zur[üu]ck|indietro|retour|cancel|abbrechen|annulla/u;
 
@@ -161,13 +173,20 @@ function leadAllowed(lead) {
 }
 // A sentence that doubts, asks, promises or negates is no statement of what happened.
 const DOUBT_RE = /\?|(?<![\p{L}\p{N}])(?:not|no|never|yet|if|once|when|after|until|unless|will|would|could|may|might|maybe|probably|nicht|noch|kein|keine|nie|falls|wenn|sobald|nachdem|werden|wird|vielleicht|wahrscheinlich|pas|jamais|si|quand|lorsque|apr[èe]s|sera|peut-?[êe]tre|non|mai|se|quando|dopo|finch[ée]|sar[àa]|forse|probabilmente|presumibilmente)(?![\p{L}\p{N}])/iu;
-// After the statement only a negation or a question spoils it («…received, but it is not complete»); a promise does not.
+// A condition anywhere in the rest of the sentence (up to its end, not to the first comma) takes the statement
+// back: «…submitted, unless you see an error», «Danke für deine Bewerbung, sobald wir sie geprüft haben, …».
+const CONDITION_RE = /(?<![\p{L}\p{N}])(?:if|once|when|whenever|after|until|till|unless|in case|as soon as|provided|as long as|falls|wenn|sobald|nachdem|solange|bis|si|quand|lorsque|apr[èe]s|d[èe]s que|[àa] moins que|se|quando|dopo|finch[ée]|qualora|nel caso|purch[ée])(?![\p{L}\p{N}])/iu;
+// After the statement a negation or a question spoils it too («…received, but it is not complete»). A promise of
+// what happens next («we will contact you soon») does not: it is what a real confirmation says.
 const NEGATED_AFTER_RE = /\?|(?<![\p{L}\p{N}])(?:not|no|never|yet|nicht|noch|kein|keine|nie|pas|jamais|non|mai)(?![\p{L}\p{N}])/iu;
 
 /**
  * The confirming sentence of a recognized provider's page, or ''. Only at the start of a sentence (a closed lead of
- * navigation or thanks before it), never in a sentence that asks, doubts, negates or promises. The caller binds it to
- * the posting and checks that no form is left; this alone proves nothing.
+ * navigation or thanks before it), never in a sentence that asks, doubts, negates or makes the statement depend on a
+ * condition (to the end of the sentence). A promise of what comes next does not cancel it. Doubt returns '': the
+ * outcome stays `unknown` and a person looks. The caller binds it to the posting and checks that no form is left;
+ * this alone proves nothing. Each sentence is judged on its own: a conditional one is skipped and a plain one after
+ * it («Application submitted») still counts.
  */
 export function providerReceiptCopy(pageUrl, text = '') {
   if (!formProviderOf(pageUrl)) return '';
@@ -177,7 +196,7 @@ export function providerReceiptCopy(pageUrl, text = '') {
     if (!match) continue;
     const lead = sentence.slice(0, match.index).trim();
     const rest = sentence.slice(match.index + match[0].length);
-    if (!leadAllowed(lead) || DOUBT_RE.test(lead) || DOUBT_RE.test(match[0]) || NEGATED_AFTER_RE.test(rest.split(/[.!;]/u)[0])) continue;
+    if (!leadAllowed(lead) || DOUBT_RE.test(lead) || DOUBT_RE.test(match[0]) || NEGATED_AFTER_RE.test(rest) || CONDITION_RE.test(rest)) continue;
     return match[0];
   }
   return '';

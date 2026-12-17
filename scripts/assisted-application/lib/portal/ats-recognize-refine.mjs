@@ -22,7 +22,12 @@ export function refineRecognition(result = {}, pageUrl = '') {
   }
   if (/(?:^|\.)smartrecruiters\.com$/u.test(host)) {
     const match = /^\/oneclick-ui\/company\/([^/]+)/iu.exec(url.pathname);
-    if (match) return { provider: 'smartrecruiters', mode: 'path_portal', boardHint: decodeURIComponent(match[1]), source: 'route' };
+    if (match) {
+      // A malformed escape in the slug is no board: no correction, never an exception.
+      let board = '';
+      try { board = decodeURIComponent(match[1]); } catch { board = ''; }
+      return board ? { provider: 'smartrecruiters', mode: 'path_portal', boardHint: board, source: 'route' } : null;
+    }
   }
   if (/^[a-z0-9-]+\.workable\.com$/u.test(host) && !/^(?:www|apply|jobs|help|resources|support)\./u.test(host) && /^\/j\/[a-z0-9]+/iu.test(url.pathname)) {
     return { provider: 'workable', mode: 'subdomain', boardHint: host.split('.')[0], source: 'route' };

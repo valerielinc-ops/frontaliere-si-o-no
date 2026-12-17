@@ -14,8 +14,9 @@
  */
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import { anonymizeSnapshot, assertAnonymous, formatReport, noModel, realModel, runBench } from './lib/portal/form-bench.mjs';
 
 export const DEFAULT_CASES_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'tests', 'fixtures', 'form-bench');
@@ -66,6 +67,6 @@ export async function main(argv = process.argv.slice(2), { out = (text) => conso
   throw new Error('commands: anonymize, run');
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+if (isInvokedDirectly(import.meta.url)) {
   main().catch((error) => { console.error(String(error?.message || error)); process.exit(1); });
 }

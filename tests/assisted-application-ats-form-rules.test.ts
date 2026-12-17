@@ -3,6 +3,7 @@ import { recognizeAts } from '../scripts/assisted-application/lib/portal/ats-rec
 import {
   formProviderOf,
   providerFinalButton,
+  refineRecognition,
   providerPostingKey,
   providerReceiptCopy,
   providerSamePosting,
@@ -34,6 +35,13 @@ describe('recognition gaps of the eight providers', () => {
     expect(recognizeAts({ pageUrl: 'https://jobs.smartrecruiters.com/oneclick-ui/company/ExampleCo/publication/aaa' })).toMatchObject({ provider: 'smartrecruiters', boardHint: 'ExampleCo' });
     expect(recognizeAts({ pageUrl: 'https://exampleco.workable.com/j/ABC123' })).toMatchObject({ provider: 'workable', boardHint: 'exampleco' });
     expect(recognizeAts({ pageUrl: 'https://www.workable.com/j/ABC123' }).provider).not.toBe('workable');
+  });
+
+  it('a malformed escape in a SmartRecruiters slug throws nothing and corrects nothing', () => {
+    expect(() => recognizeAts({ pageUrl: 'https://jobs.smartrecruiters.com/oneclick-ui/company/%E0%A4%A/publication/aaa' })).not.toThrow();
+    const result = recognizeAts({ pageUrl: 'https://jobs.smartrecruiters.com/oneclick-ui/company/%E0%A4%A/publication/aaa' });
+    expect(result.boardHint).not.toBe('%E0%A4%A');
+    expect(refineRecognition({}, 'https://jobs.smartrecruiters.com/oneclick-ui/company/%E0%A4%A/publication/aaa')).toBeNull();
   });
 
   it('does not take the assets host of Recruitee for a board', () => {
@@ -84,6 +92,35 @@ describe('standard fields', () => {
     }
     expect(standardFieldRole('greenhouse', field({ label: 'Resume', kind: 'select' }))).toBe('');
     expect(standardFieldRole('employer', field({ label: 'First name' }))).toBe('');
+  });
+
+  it('a «Name» of somebody else or of a company never takes the candidate\'s name, in the four languages', () => {
+    const cases: Array<[string, object]> = [
+      ['Name', { section: 'Emergency contact' }],
+      ['Name', { name: 'emergency_contact_name' }],
+      ['Name', { context: 'Reference 1' }],
+      ['Name of your current employer', {}],
+      ['Name', { section: 'Referee' }],
+      ['Name des Vorgesetzten', {}],
+      ['Name', { section: 'Notfallkontakt' }],
+      ['Name', { name: 'arbeitgeber_name' }],
+      ['Nom complet', { section: 'Personne de contact' }],
+      ['Nom', { name: 'responsable_nom' }],
+      ['Nome completo', { section: 'Contatto di emergenza' }],
+      ['Nome', { section: 'Persona di contatto' }],
+      ['Nome completo', { name: 'datore_di_lavoro' }],
+    ];
+    for (const [label, extra] of cases) {
+      for (const provider of ['ashby', 'recruitee', 'lever']) expect(standardFieldRole(provider, field({ label, ...extra })), `${provider}: ${label} ${JSON.stringify(extra)}`).toBe('');
+    }
+    // The same for the other roles: a referee's e-mail, an emergency contact's phone and first name.
+    expect(standardFieldRole('greenhouse', field({ label: 'Email', inputType: 'email', section: 'Reference' }))).toBe('');
+    expect(standardFieldRole('personio', field({ label: 'Telefonnummer', inputType: 'tel', section: 'Notfallkontakt' }))).toBe('');
+    expect(standardFieldRole('teamtailor', field({ label: 'First name', section: 'Emergency contact' }))).toBe('');
+    // The candidate's own «Family name» / «Nom de famille» stay.
+    expect(standardFieldRole('greenhouse', field({ label: 'Family name' }))).toBe('last_name');
+    expect(standardFieldRole('teamtailor', field({ label: 'Nom de famille' }))).toBe('last_name');
+    expect(standardFieldRole('ashby', field({ label: 'Name', section: 'Your details' }))).toBe('full_name');
   });
 
   it('knows the German compound phone captions the shared topic used to miss', () => {
@@ -138,6 +175,13 @@ describe('the control that sends the form', () => {
     expect(providerFinalButton('https://www.example.test/apply', [button('Send my application')])).toBeNull();
   });
 
+  it('reads the French verb first, and only that order', () => {
+    for (const text of ['Envoyer ma candidature', 'envoyer votre candidature', 'Soumettre ta candidature', 'Envoyer candidature']) {
+      expect(providerFinalButton(ASHBY, [button(text)]), text).toMatchObject({ text });
+    }
+    for (const text of ['Candidature envoyer', 'Ma candidature envoyer', 'Votre candidature soumettre']) expect(providerFinalButton(ASHBY, [button(text)]), text).toBeNull();
+  });
+
   it('never a social sign-in, a draft, a disabled control, or one of two candidates', () => {
     expect(providerFinalButton(ASHBY, [button('Apply with LinkedIn')])).toBeNull();
     expect(providerFinalButton(ASHBY, [button('Save draft'), button('Submit application', { disabled: true })])).toBeNull();
@@ -177,6 +221,12 @@ describe('the page that says the application was sent', () => {
     'Nous avons bien reçu votre candidature.',
     'Grazie per la tua candidatura.',
     '✓ Your application has been submitted',
+    // A promise of what comes next is what a real confirmation says; it does not cancel the statement.
+    'Thank you for applying, we will contact you soon',
+    'We\'ve received your application and will contact you soon.',
+    'Danke für deine Bewerbung, wir melden uns bald bei dir.',
+    'Merci pour votre candidature, nous vous contacterons bientôt.',
+    'Grazie per la tua candidatura, ti contatteremo presto.',
   ];
   // The same words in other mouths: doubt, negation, future, a question, somebody else's, only interest.
   const NOT_SENT = [
@@ -201,6 +251,24 @@ describe('the page that says the application was sent', () => {
     'Non abbiamo ancora ricevuto la tua candidatura',
     'Grazie per la tua candidatura? Non è stata inviata.',
     'Submit your application',
+    // A condition anywhere up to the end of the sentence (not the first comma) takes the statement back.
+    'Your application has been submitted if all the required fields are valid.',
+    'Your application was successfully submitted, unless you see an error below.',
+    'We\'ve received your application, in case of problems we will write to you.',
+    'Thank you for applying, once we have reviewed it we will contact you.',
+    'Thanks for applying, but until you confirm your e-mail address it is not final.',
+    'Application submitted when the payment is confirmed.',
+    'Deine Bewerbung ist bei uns eingegangen, falls alle Pflichtfelder gültig sind.',
+    'Danke für deine Bewerbung, sobald wir sie geprüft haben, melden wir uns.',
+    'Danke für Ihre Bewerbung, wenn Sie den Link in der E-Mail bestätigen.',
+    'Merci pour votre candidature, quand nous l\'aurons examinée nous vous écrirons.',
+    'Nous avons bien reçu votre candidature, à moins que le formulaire soit incomplet.',
+    'Merci pour votre candidature, lorsque vous aurez confirmé votre e-mail.',
+    'Votre candidature a été envoyée, après validation de votre e-mail.',
+    'Grazie per la tua candidatura, dopo averla esaminata ti scriveremo.',
+    'Grazie per la tua candidatura, qualora fosse completa.',
+    'Grazie per la tua candidatura, se i dati sono corretti.',
+    'Grazie per la tua candidatura, finché non confermi l\'e-mail non è definitiva.',
   ];
 
   for (const [provider, url] of Object.entries(URLS)) {
@@ -212,6 +280,13 @@ describe('the page that says the application was sent', () => {
 
   it('an address that is not one of the eight proves nothing, whatever the text says', () => {
     for (const text of SENT) expect(providerReceiptCopy('https://www.example.test/apply/thanks', text), text).toBe('');
+  });
+
+  it('a conditional sentence and a plain one on the same page: the plain one counts, alone', () => {
+    const page = 'If your application has been submitted you will get an e-mail.\nApplication submitted\nOnce reviewed we will write.';
+    expect(providerReceiptCopy(ASHBY, page)).toBe('Application submitted');
+    expect(providerReceiptCopy(ASHBY, 'Falls Ihre Bewerbung eingereicht wurde, erhalten Sie eine E-Mail. Danke für deine Bewerbung!')).toBe('Danke für deine Bewerbung');
+    expect(providerReceiptCopy(ASHBY, 'If your application has been submitted you will get an e-mail.')).toBe('');
   });
 
   it('a statement in the middle of a longer sentence of another subject is no statement', () => {
