@@ -4780,14 +4780,16 @@
         ],
         "it": [
           "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana",
-          "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana"
+          "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana",
+          "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana-b6fc037da3"
         ]
       },
       "previousSlugs": [
         "cook-or-cook-learning-cfc-crans-montana-100-hug-crans-montana",
         "kochen-oder-kochen-lernen-cfc-crans-montana-100-hug-crans-montana",
         "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana",
-        "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana"
+        "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana",
+        "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana-b6fc037da3"
       ],
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -4935,12 +4937,20 @@
       "previousSlugsByLocale": {
         "it": [
           "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-au-sein-du-centre-de-la",
-          "capo-o-capo-di-clinica-con-o-senza-titolo-di-specialita-all-interno-del-centro-di-memoria-80-al-100-hug-geneve"
+          "capo-o-capo-di-clinica-con-o-senza-titolo-di-specialita-all-interno-del-centro-di-memoria-80-al-100-hug-geneve",
+          "capo-o-capo-di-clinica-con-o-senza-titolo-di-specialita-all-interno-del-centro-di-memoria-80-al-100-hug-geneve-f003b1ae8b"
+        ],
+        "en": [
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-au-sein-du-centre-de-la"
+        ],
+        "de": [
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-au-sein-du-centre-de-la"
         ]
       },
       "previousSlugs": [
         "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-au-sein-du-centre-de-la",
-        "capo-o-capo-di-clinica-con-o-senza-titolo-di-specialita-all-interno-del-centro-di-memoria-80-al-100-hug-geneve"
+        "capo-o-capo-di-clinica-con-o-senza-titolo-di-specialita-all-interno-del-centro-di-memoria-80-al-100-hug-geneve",
+        "capo-o-capo-di-clinica-con-o-senza-titolo-di-specialita-all-interno-del-centro-di-memoria-80-al-100-hug-geneve-f003b1ae8b"
       ],
       "salaryMin": 116500,
       "salaryMax": 162500,
@@ -5087,12 +5097,20 @@
       "previousSlugsByLocale": {
         "it": [
           "medecin-interne-centre-de-la-memoire-100-hug-geneve",
-          "medico-interno-centro-memoria-100-hug-geneve"
+          "medico-interno-centro-memoria-100-hug-geneve",
+          "medico-interno-centro-memoria-100-hug-geneve-579c8818fd"
+        ],
+        "en": [
+          "medecin-interne-centre-de-la-memoire-100-hug-geneve"
+        ],
+        "de": [
+          "medecin-interne-centre-de-la-memoire-100-hug-geneve"
         ]
       },
       "previousSlugs": [
         "medecin-interne-centre-de-la-memoire-100-hug-geneve",
-        "medico-interno-centro-memoria-100-hug-geneve"
+        "medico-interno-centro-memoria-100-hug-geneve",
+        "medico-interno-centro-memoria-100-hug-geneve-579c8818fd"
       ],
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -5455,12 +5473,60 @@
       "previousSlugsByLocale": {
         "it": [
           "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou",
-          "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione"
+          "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione",
+          "capo-o-capoclinica-in-radiologia-con-titolo-di-specializzazione-o-medico-aggiunto-a-50-hug-geneve",
+          "head-of-x-ray-clinic-with-specialty-title-or-assistant-or-assistant-physician-50-hug-geneve",
+          "leiter-der-rontgenklinik-mit-spezialtitel-oder-assistent-oder-assistenzarzt-50-hug-geneve",
+          "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou",
+          "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou-adjointe-50-hug-geneve",
+          "head-of-x-ray-clinic-with-specialty-or-assistant-physician-50-hug-geneve",
+          "leiter-der-rontgenklinik-mit-facharzt-oder-assistenzarzt-50-hug-geneve",
+          "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-o-assistente-o-assistente-medico-60-hug-geneve",
+          "assistente-o-assistente-medico-o-capo-o-responsabile-della-clinica-con-titolo-al-capo-assistente-associato-dell-unita-di",
+          "assistant-or-assistant-medical-officer-or-head-or-head-of-clinic-with-title-to-the-associate-assistant-head-of",
+          "assistant-oder-assistant-medical-officer-oder-leiter-oder-leiter-der-klinik-mit-titel-zum-associate-assistant-leiter-der",
+          "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege",
+          "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine-subaquatique-et-hyperbare-60-a-100-hug-geneve",
+          "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou-adjointe-60-hug-geneve",
+          "head-of-x-ray-clinic-with-specialty-title-or-assistant-or-assistant-physician-60-hug-geneve",
+          "leiter-der-rontgenklinik-mit-spezialtitel-oder-assistent-oder-assistenzarzt-60-hug-geneve",
+          "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou-cheffe-de-clinique-pour-une-formation-approfondie-en-radiologie-pediatrique-100-hug-geneve",
+          "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione-approfondita-in-1035823dfa"
+        ],
+        "en": [
+          "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou",
+          "head-of-x-ray-clinic-with-specialty-title-or-assistant-or-assistant-physician-50-hug-geneve"
+        ],
+        "de": [
+          "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou",
+          "leiter-der-rontgenklinik-mit-spezialtitel-oder-assistent-oder-assistenzarzt-50-hug-geneve",
+          "leiter-der-rontgenklinik-mit-facharzt-oder-assistenzarzt-50-hug-geneve"
+        ],
+        "fr": [
+          "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou"
         ]
       },
       "previousSlugs": [
         "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou",
-        "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione"
+        "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione",
+        "capo-o-capoclinica-in-radiologia-con-titolo-di-specializzazione-o-medico-aggiunto-a-50-hug-geneve",
+        "head-of-x-ray-clinic-with-specialty-title-or-assistant-or-assistant-physician-50-hug-geneve",
+        "leiter-der-rontgenklinik-mit-spezialtitel-oder-assistent-oder-assistenzarzt-50-hug-geneve",
+        "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou",
+        "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou-adjointe-50-hug-geneve",
+        "head-of-x-ray-clinic-with-specialty-or-assistant-physician-50-hug-geneve",
+        "leiter-der-rontgenklinik-mit-facharzt-oder-assistenzarzt-50-hug-geneve",
+        "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-o-assistente-o-assistente-medico-60-hug-geneve",
+        "assistente-o-assistente-medico-o-capo-o-responsabile-della-clinica-con-titolo-al-capo-assistente-associato-dell-unita-di",
+        "assistant-or-assistant-medical-officer-or-head-or-head-of-clinic-with-title-to-the-associate-assistant-head-of",
+        "assistant-oder-assistant-medical-officer-oder-leiter-oder-leiter-der-klinik-mit-titel-zum-associate-assistant-leiter-der",
+        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege",
+        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine-subaquatique-et-hyperbare-60-a-100-hug-geneve",
+        "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou-adjointe-60-hug-geneve",
+        "head-of-x-ray-clinic-with-specialty-title-or-assistant-or-assistant-physician-60-hug-geneve",
+        "leiter-der-rontgenklinik-mit-spezialtitel-oder-assistent-oder-assistenzarzt-60-hug-geneve",
+        "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou-cheffe-de-clinique-pour-une-formation-approfondie-en-radiologie-pediatrique-100-hug-geneve",
+        "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione-approfondita-in-1035823dfa"
       ],
       "salaryMin": 116500,
       "salaryMax": 162500,
@@ -5535,12 +5601,20 @@
       "previousSlugsByLocale": {
         "it": [
           "medecin-interne-en-radiologie-100-hug-geneve",
-          "medico-interno-in-radiologia-100-hug-geneve"
+          "medico-interno-in-radiologia-100-hug-geneve",
+          "medico-interno-in-radiologia-100-hug-geneve-cf883bd24d"
+        ],
+        "en": [
+          "medecin-interne-en-radiologie-100-hug-geneve"
+        ],
+        "de": [
+          "medecin-interne-en-radiologie-100-hug-geneve"
         ]
       },
       "previousSlugs": [
         "medecin-interne-en-radiologie-100-hug-geneve",
-        "medico-interno-in-radiologia-100-hug-geneve"
+        "medico-interno-in-radiologia-100-hug-geneve",
+        "medico-interno-in-radiologia-100-hug-geneve-cf883bd24d"
       ],
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -5615,12 +5689,33 @@
       "previousSlugsByLocale": {
         "it": [
           "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-100-hug-geneve",
-          "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-100-hug-geneve"
+          "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-100-hug-geneve",
+          "responsabile-della-clinica-di-medicina-genetica-con-specialita-titolo-80-hug-geneve",
+          "head-of-genetic-medicine-clinic-with-specialty-title-80-hug-geneve",
+          "leiter-der-klinik-fur-genmedizin-mit-spezialtitel-80-hug-geneve",
+          "chef-ou-cheffe-de-clinique-en-medecine-genetique-avec-titre-de-specialite-80-hug-geneve",
+          "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-100-hug-geneve-559af0f0c2"
+        ],
+        "en": [
+          "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-100-hug-geneve",
+          "head-of-genetic-medicine-clinic-with-specialty-title-80-hug-geneve"
+        ],
+        "de": [
+          "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-100-hug-geneve",
+          "leiter-der-klinik-fur-genmedizin-mit-spezialtitel-80-hug-geneve"
+        ],
+        "fr": [
+          "chef-ou-cheffe-de-clinique-en-medecine-genetique-avec-titre-de-specialite-80-hug-geneve"
         ]
       },
       "previousSlugs": [
         "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-100-hug-geneve",
-        "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-100-hug-geneve"
+        "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-100-hug-geneve",
+        "responsabile-della-clinica-di-medicina-genetica-con-specialita-titolo-80-hug-geneve",
+        "head-of-genetic-medicine-clinic-with-specialty-title-80-hug-geneve",
+        "leiter-der-klinik-fur-genmedizin-mit-spezialtitel-80-hug-geneve",
+        "chef-ou-cheffe-de-clinique-en-medecine-genetique-avec-titre-de-specialite-80-hug-geneve",
+        "responsabile-della-clinica-a-raggi-x-con-specialita-titolo-100-hug-geneve-559af0f0c2"
       ],
       "salaryMin": 116500,
       "salaryMax": 162500,
@@ -5908,11 +6003,21 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-a-la-consultation-pour-victimes-de-torture-et",
+          "responsabile-clinica-con-o-senza-fmh-a-consultazione-per-le-vittime-di-tortura-e-guerra-60-hug-geneve-4820b9d292",
+          "responsabile-clinica-con-o-senza-fmh-a-consultazione-per-le-vittime-di-tortura-e-guerra-60-hug-geneve-511771b484"
+        ],
+        "en": [
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-a-la-consultation-pour-victimes-de-torture-et"
+        ],
+        "de": [
           "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-a-la-consultation-pour-victimes-de-torture-et"
         ]
       },
       "previousSlugs": [
-        "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-a-la-consultation-pour-victimes-de-torture-et"
+        "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-a-la-consultation-pour-victimes-de-torture-et",
+        "responsabile-clinica-con-o-senza-fmh-a-consultazione-per-le-vittime-di-tortura-e-guerra-60-hug-geneve-4820b9d292",
+        "responsabile-clinica-con-o-senza-fmh-a-consultazione-per-le-vittime-di-tortura-e-guerra-60-hug-geneve-511771b484"
       ],
       "salaryMin": 69900,
       "salaryMax": 97500,
@@ -5984,7 +6089,6 @@
       "jobReqId": "744000167101589",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "salaryMin": 69200,
       "salaryMax": 96400,
       "salarySource": "estimated",
@@ -6004,10 +6108,15 @@
       "validThrough": "2027-03-15T22:52:46.403Z",
       "validThroughSource": "last-observed-window",
       "previousSlugs": [
-        "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve"
+        "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve",
+        "educatore-di-infanzia-80-hug-geneve-fb9ddf4a8b"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve",
+          "educatore-di-infanzia-80-hug-geneve-fb9ddf4a8b"
+        ],
+        "en": [
           "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve"
         ]
       }

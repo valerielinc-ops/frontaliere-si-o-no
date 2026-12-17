@@ -13974,7 +13974,6 @@
       "requirementsByLocale": {
         "en": []
       },
-      "needsRetranslation": true,
       "salaryMin": 113500,
       "salaryMax": 172000,
       "salarySource": "estimated",
@@ -14069,7 +14068,7 @@
       "id": "stadler-rail-0a139bfe92c5",
       "slug": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2",
       "slugByLocale": {
-        "en": "software-engineer-ato-automatic-train-operation-stadler-rail-ch",
+        "en": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-3qlscb",
         "it": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2",
         "de": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2",
         "fr": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2"
@@ -14134,7 +14133,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:40:06.078Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:40:06.078Z"
+      "firstSeenAt": "2026-12-16T21:40:06.078Z",
+      "previousSlugs": [
+        "software-engineer-ato-automatic-train-operation-stadler-rail-ch"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "software-engineer-ato-automatic-train-operation-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-331844ca60c1",
@@ -14188,7 +14195,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -14260,7 +14266,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",

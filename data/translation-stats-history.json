@@ -1,113 +1,5 @@
 [
   {
-    "timestamp": "2026-11-20T23:10:50.052Z",
-    "label": "before",
-    "total": 36531,
-    "needsRetranslation": 3102,
-    "suppressed": 79,
-    "incomplete": 3304,
-    "complete": 33227,
-    "slotsPresent": 33227,
-    "flaggedAmongSlotsPresent": 112,
-    "verifiedTranslated": 33115,
-    "sourceCopyExcused": 0,
-    "slotsPresentByLength": 36459,
-    "languageVerified": 34342,
-    "missingByLocale": {
-      "it": 1242,
-      "en": 1111,
-      "de": 279,
-      "fr": 1036
-    },
-    "queueAge": {
-      "count": 3102,
-      "withTimestamp": 3102,
-      "oldestAgeDays": 221.5,
-      "p50AgeDays": 15.1,
-      "p90AgeDays": 124,
-      "buckets": {
-        "0-1d": 842,
-        "1-2d": 78,
-        "2-7d": 296,
-        "0-7d": 1216,
-        "7-30d": 659,
-        "30-90d": 739,
-        "90-180d": 421,
-        "180d+": 67
-      },
-      "alert": true,
-      "alertDays": 150
-    },
-    "completionAge": null,
-    "genderFormRepair": {
-      "measured": false,
-      "status": "cohort-captured",
-      "seed": 20260908,
-      "requested": 120,
-      "queuedCandidates": 1021,
-      "sampled": 120,
-      "processed": 0,
-      "residual": 0,
-      "residualRate": null
-    },
-    "publicationHold": {
-      "held": 493,
-      "byCrawler": {
-        "seco-jobroom": 333,
-        "sta": 97,
-        "stellentreff": 63
-      }
-    },
-    "predicateVersion": "8849c7b0f1428f5c",
-    "freshCohort": {
-      "window": "24-48h",
-      "total": 354,
-      "complete": 279
-    },
-    "topPending": [
-      {
-        "company": "ISS Facility Services AG",
-        "pending": 414
-      },
-      {
-        "company": "fachkraft.ch GmbH",
-        "pending": 329
-      },
-      {
-        "company": "VOLG",
-        "pending": 158
-      },
-      {
-        "company": "Coop Genossenschaft",
-        "pending": 140
-      },
-      {
-        "company": "STA Personal AG",
-        "pending": 117
-      },
-      {
-        "company": "Equans Switzerland",
-        "pending": 93
-      },
-      {
-        "company": "Medbase",
-        "pending": 91
-      },
-      {
-        "company": "Stellentreff AG",
-        "pending": 73
-      },
-      {
-        "company": "Universitätsspital Zürich (USZ)",
-        "pending": 67
-      },
-      {
-        "company": "yellowshark AG",
-        "pending": 52
-      }
-    ]
-  },
-  {
     "timestamp": "2026-11-21T02:09:18.099Z",
     "label": "after",
     "total": 36818,
@@ -28818,5 +28710,115 @@
         }
       }
     }
+  },
+  {
+    "timestamp": "2026-12-17T07:15:52.421Z",
+    "label": "before",
+    "total": 36457,
+    "needsRetranslation": 4284,
+    "suppressed": 109,
+    "incomplete": 3967,
+    "complete": 32490,
+    "slotsPresent": 32490,
+    "flaggedAmongSlotsPresent": 429,
+    "verifiedTranslated": 32061,
+    "sourceCopyExcused": 0,
+    "slotsPresentByLength": 36421,
+    "languageVerified": 33392,
+    "missingByLocale": {
+      "it": 2219,
+      "en": 2165,
+      "de": 422,
+      "fr": 2171
+    },
+    "queueAge": {
+      "count": 4284,
+      "withTimestamp": 4284,
+      "oldestAgeDays": 247.9,
+      "p50AgeDays": 21.4,
+      "p90AgeDays": 148.4,
+      "buckets": {
+        "0-1d": 1612,
+        "1-2d": 110,
+        "2-7d": 17,
+        "0-7d": 1739,
+        "7-30d": 705,
+        "30-90d": 921,
+        "90-180d": 717,
+        "180d+": 202
+      },
+      "alert": true,
+      "alertDays": 150
+    },
+    "completionAge": null,
+    "genderFormRepair": {
+      "measured": false,
+      "status": "cohort-captured",
+      "seed": 20260908,
+      "requested": 120,
+      "queuedCandidates": 1501,
+      "sampled": 120,
+      "processed": 0,
+      "residual": 0,
+      "residualRate": null
+    },
+    "publicationHold": {
+      "held": 663,
+      "byCrawler": {
+        "ch": 12,
+        "fachkraft": 85,
+        "seco-jobroom": 180,
+        "sta": 237,
+        "stellentreff": 149
+      }
+    },
+    "predicateVersion": "cd491c685fe021e3",
+    "freshCohort": {
+      "window": "24-48h",
+      "total": 1674,
+      "complete": 1581
+    },
+    "topPending": [
+      {
+        "company": "STA Personal AG",
+        "pending": 283
+      },
+      {
+        "company": "Flexsis SA",
+        "pending": 238
+      },
+      {
+        "company": "Stellentreff AG",
+        "pending": 184
+      },
+      {
+        "company": "yellowshark AG",
+        "pending": 178
+      },
+      {
+        "company": "LANDI Schweiz AG",
+        "pending": 163
+      },
+      {
+        "company": "fachkraft.ch GmbH",
+        "pending": 144
+      },
+      {
+        "company": "FFS Officine (Ferrovie Federali)",
+        "pending": 121
+      },
+      {
+        "company": "Equans Switzerland",
+        "pending": 119
+      },
+      {
+        "company": "Stadt Zürich",
+        "pending": 103
+      },
+      {
+        "company": "Coop Genossenschaft",
+        "pending": 94
+      }
+    ]
   }
 ]

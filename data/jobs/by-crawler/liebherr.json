@@ -1802,7 +1802,6 @@
       "previousSlugs": [
         "test-technician-temporary-contract-6-months-m-f-x-liebherr-bulle"
       ],
-      "needsRetranslation": true,
       "salaryMin": 77000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -1821,8 +1820,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:02:46.201Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:02:46.201Z",
-      "retranslationAttempts": 1
+      "firstSeenAt": "2026-12-16T21:02:46.201Z"
     },
     {
       "id": "liebherr-ce4ca6962470",
@@ -2532,7 +2530,6 @@
       },
       "sourceLocale": "fr_FR",
       "liebherrSourceJobId": "85872",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -2552,7 +2549,6 @@
       "validThrough": "2027-03-16T21:02:44.486Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T21:02:44.486Z",
-      "retranslationAttempts": 1,
       "previousSlugsByLocale": {
         "it": [
           "quality-specialist-methods-tools-h-f-x-liebherr-bulle"
@@ -2616,7 +2612,6 @@
       },
       "sourceLocale": "fr_FR",
       "liebherrSourceJobId": "86032",
-      "needsRetranslation": true,
       "salaryMin": 71000,
       "salaryMax": 95500,
       "salarySource": "estimated",
@@ -2636,7 +2631,6 @@
       "validThrough": "2027-03-16T21:02:44.283Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T21:02:44.283Z",
-      "retranslationAttempts": 1,
       "previousSlugsByLocale": {
         "it": [
           "young-talent-production-systems-h-f-x-liebherr-bulle"
@@ -3572,7 +3566,6 @@
         ]
       },
       "firstSeenAt": "2026-11-03T09:46:03.743Z",
-      "needsRetranslation": true,
       "previousSlugCantonByLocale": {
         "it": {
           "young-talent-production-quality-f-h-x-liebherr-bulle": "FR",
@@ -3596,8 +3589,7 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:02:41.771Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "liebherr-bb752c8d0b66",
@@ -3847,7 +3839,6 @@
         "young-talent-hr-business-partnering-m-f-x-liebherr-bulle",
         "jeune-talent-partenariat-rh-h-f-x-liebherr-bulle"
       ],
-      "needsRetranslation": true,
       "firstSeenAt": "2026-10-30T21:53:47.639Z",
       "previousSlugCantonByLocale": {
         "it": {
@@ -3876,8 +3867,7 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T21:02:40.970Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "liebherr-c637954357d3",
@@ -6401,7 +6391,6 @@
           "sales-manager-wind-aftermarket-m-w-d-liebherr-baden"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-08T21:27:57.296Z",
       "salaryMin": 103500,
       "salaryMax": 159500,
@@ -6420,8 +6409,7 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:02:33.645Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "liebherr-349e048a969e",

@@ -455,7 +455,6 @@
         "fr": "Collaborateur·trice jouets/papeterie 30-50%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-ddddda04bff8",
       "salaryMin": 41500,
       "salaryMax": 63800,
@@ -517,7 +516,6 @@
         "fr": "Collaborateur·trice Facility 100%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-af6d29135925",
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -640,7 +638,6 @@
         "fr": "Collaborateur·trice gestion des marchandises jouets 30%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-798e1accddbb",
       "salaryMin": 24900,
       "salaryMax": 38300,
@@ -702,7 +699,6 @@
         "fr": "Collaborateur·trice de service 50%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-d5918e10cb72",
       "salaryMin": 31000,
       "salaryMax": 39000,
@@ -764,7 +760,6 @@
         "fr": "Collaborateur·trice vente bijouterie 30%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-363039cf2a6b",
       "salaryMin": 23700,
       "salaryMax": 36500,
@@ -826,7 +821,6 @@
         "fr": "Employé·e à la caisse 60%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-591b196c7bd0",
       "salaryMin": 49800,
       "salaryMax": 76500,
@@ -888,7 +882,6 @@
         "fr": "Employé·e de caisse 20%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-0f92d41f61ea",
       "salaryMin": 16600,
       "salaryMax": 25500,
@@ -950,7 +943,6 @@
         "fr": "Employé·e de caisse/service clientèle 20%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-1c210fd32b24",
       "salaryMin": 16600,
       "salaryMax": 25500,
@@ -1012,7 +1004,6 @@
         "fr": "Employé·e de vente (Dior) 100%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-237ceb1901e5",
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -1074,7 +1065,6 @@
         "fr": "Employé·e de merchandising 50%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-14d9e2ca8010",
       "salaryMin": 36800,
       "salaryMax": 55800,
@@ -2255,7 +2245,6 @@
         "fr": "Employé·e de vente (vêtements pour enfants) 45%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-f47b0adf6e2c",
       "salaryMin": 34900,
       "salaryMax": 53300,
@@ -6318,7 +6307,6 @@
         "fr": "MOE Collaborateur·trice en logistique 80%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-544d065cc7fe",
       "salaryMin": 49600,
       "salaryMax": 75200,
@@ -7967,7 +7955,6 @@
         "fr": "Collaborateur·trice vente maison/ménage 30%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-8ebad8b62169",
       "salaryMin": 22200,
       "salaryMax": 34100,
@@ -8169,7 +8156,6 @@
         "fr": "Collaborateur·trice caisse/service clientèle 20-50%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-a580d02d350f",
       "salaryMin": 38800,
       "salaryMax": 59300,
@@ -8435,9 +8421,9 @@
       "slug": "cucinare-cucinare-100-manor-ag-emmen",
       "slugByLocale": {
         "it": "cucinare-cucinare-100-manor-ag-emmen",
-        "en": "manor-koch-kochin-100-emmen",
-        "de": "manor-koch-kochin-100-emmen",
-        "fr": "manor-koch-kochin-100-emmen"
+        "en": "manor-koch-kochin-100-emmen-buyrtv",
+        "de": "manor-koch-kochin-100-emmen-buyrtv",
+        "fr": "manor-koch-kochin-100-emmen-buyrtv"
       },
       "titleByLocale": {
         "it": "Cucinare / cucinare 100%",
@@ -8452,6 +8438,15 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "manor-koch-kochin-100-emmen"
+        ],
+        "en": [
+          "manor-koch-kochin-100-emmen"
+        ],
+        "de": [
+          "manor-koch-kochin-100-emmen"
+        ],
+        "fr": [
           "manor-koch-kochin-100-emmen"
         ]
       },
@@ -10837,7 +10832,6 @@
         "fr": "Collaborateur·trice vente vêtements pour enfants 40%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-526d9eacde52",
       "salaryMin": 31000,
       "salaryMax": 47400,
@@ -11597,7 +11591,6 @@
         "fr": "Collaborateur·trice vente bijouterie 20%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-b00c877585b1",
       "salaryMin": 16600,
       "salaryMax": 25500,
@@ -11659,7 +11652,6 @@
         "fr": "Collaborateur·trice vente mode masculine/sport 40%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-cfc9a4eec8ec",
       "salaryMin": 31600,
       "salaryMax": 48600,
@@ -11721,7 +11713,6 @@
         "fr": "Collaborateur·trice vente non-alimentaire 10%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-57a80112462f",
       "salaryMin": 6900,
       "salaryMax": 10500,
@@ -11913,7 +11904,6 @@
         "fr": "Collaborateur·trice vente vêtements pour hommes 60%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-98afe9054d1d",
       "salaryMin": 44400,
       "salaryMax": 68100,

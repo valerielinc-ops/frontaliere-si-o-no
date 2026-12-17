@@ -13224,8 +13224,8 @@
       "slugByLocale": {
         "de": "zimmermann-zimmerin-efz-ipersonal-ag-region-pfungen-zh",
         "it": "zimmermann-zimmerin-cfc-ipersonal-ag-region-pfungen-zh",
-        "en": "zimmermann-zimmerin-efz-ipersonal-ag-region-pfungen-zh",
-        "fr": "zimmermann-zimmerin-efz-ipersonal-ag-region-pfungen-zh"
+        "en": "carpenter-efz-ipersonal-ag-region-pfungen-zh",
+        "fr": "charpentier-charpentiere-cfc-ipersonal-ag-region-pfungen-zh"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13265,7 +13265,6 @@
       "postedDate": "2026-12-09",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/zimmermann-zimmerin-efz-100-pfungen-i-2026-0118/",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -13288,6 +13287,12 @@
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-zimmerin-efz-ipersonal-ag-region-pfungen-zh"
+        ],
+        "en": [
+          "zimmermann-zimmerin-efz-ipersonal-ag-region-pfungen-zh"
+        ],
+        "fr": [
+          "zimmermann-zimmerin-efz-ipersonal-ag-region-pfungen-zh"
         ]
       },
       "previousSlugs": [
@@ -13299,9 +13304,9 @@
       "slug": "hauswart-in-bp-ipersonal-ag-st-gallen-sg",
       "slugByLocale": {
         "de": "hauswart-in-bp-ipersonal-ag-st-gallen-sg",
-        "it": "hauswart-in-bp-ipersonal-ag-st-gallen-sg",
-        "en": "hauswart-in-bp-ipersonal-ag-st-gallen-sg",
-        "fr": "hauswart-in-bp-ipersonal-ag-st-gallen-sg"
+        "it": "custode-apf-ipersonal-ag-st-gallen-sg",
+        "en": "building-caretaker-bp-ipersonal-ag-st-gallen-sg",
+        "fr": "concierge-avec-brevet-federal-ipersonal-ag-st-gallen-sg"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13342,7 +13347,6 @@
       "postedDate": "2026-12-09",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/hauswart-in-bp-60-100-st-gallen-i-2026-0123/",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -13360,7 +13364,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:23:42.825Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:23:42.825Z"
+      "firstSeenAt": "2026-12-16T22:23:42.825Z",
+      "previousSlugs": [
+        "hauswart-in-bp-ipersonal-ag-st-gallen-sg"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "hauswart-in-bp-ipersonal-ag-st-gallen-sg"
+        ],
+        "fr": [
+          "hauswart-in-bp-ipersonal-ag-st-gallen-sg"
+        ]
+      }
     },
     {
       "id": "med-ipersonal-4a28ea7177f7",
@@ -13448,9 +13463,9 @@
       "slug": "detailhandelsangestellte-r-ipersonal-ag-oberkirch-lu-lu",
       "slugByLocale": {
         "de": "detailhandelsangestellte-r-ipersonal-ag-oberkirch-lu-lu",
-        "it": "detailhandelsangestellte-r-ipersonal-ag-oberkirch-lu-lu",
-        "en": "detailhandelsangestellte-r-ipersonal-ag-oberkirch-lu-lu",
-        "fr": "detailhandelsangestellte-r-ipersonal-ag-oberkirch-lu-lu"
+        "it": "dipendente-del-commercio-al-dettaglio-ipersonal-ag-oberkirch-lu-lu",
+        "en": "retail-trade-employee-ipersonal-ag-oberkirch-lu-lu",
+        "fr": "employes-du-commerce-de-detail-ipersonal-ag-oberkirch-lu-lu"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13508,7 +13523,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:23:42.220Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:23:42.220Z"
+      "firstSeenAt": "2026-12-16T22:23:42.220Z",
+      "previousSlugs": [
+        "detailhandelsangestellte-r-ipersonal-ag-oberkirch-lu-lu"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "detailhandelsangestellte-r-ipersonal-ag-oberkirch-lu-lu"
+        ],
+        "fr": [
+          "detailhandelsangestellte-r-ipersonal-ag-oberkirch-lu-lu"
+        ]
+      }
     },
     {
       "id": "med-ipersonal-aa6fcf7c7425",
@@ -13598,9 +13624,9 @@
       "slug": "treuhandexperte-in-dipl-hfp-ipersonal-ag-st-gallen-sg",
       "slugByLocale": {
         "de": "treuhandexperte-in-dipl-hfp-ipersonal-ag-st-gallen-sg",
-        "it": "treuhandexperte-in-dipl-hfp-ipersonal-ag-st-gallen-sg",
-        "en": "treuhandexperte-in-dipl-hfp-ipersonal-ag-st-gallen-sg",
-        "fr": "treuhandexperte-in-dipl-hfp-ipersonal-ag-st-gallen-sg"
+        "it": "esperto-a-fiduciario-a-dipl-eps-ipersonal-ag-st-gallen-sg",
+        "en": "certified-fiduciary-expert-advanced-federal-diploma-hfp-ipersonal-ag-st-gallen-sg",
+        "fr": "expert-fiduciaire-diplome-experte-fiduciaire-diplomee-examen-professionnel-superieur-ipersonal-ag-st-gallen-sg"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13641,7 +13667,6 @@
       "postedDate": "2026-12-11",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/treuhandexperte-in-dipl-hfp-50-100-st-gallen-i-2026-0135/",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -13659,16 +13684,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:23:41.615Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:23:41.615Z"
+      "firstSeenAt": "2026-12-16T22:23:41.615Z",
+      "previousSlugs": [
+        "treuhandexperte-in-dipl-hfp-ipersonal-ag-st-gallen-sg"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "treuhandexperte-in-dipl-hfp-ipersonal-ag-st-gallen-sg"
+        ],
+        "fr": [
+          "treuhandexperte-in-dipl-hfp-ipersonal-ag-st-gallen-sg"
+        ]
+      }
     },
     {
       "id": "med-ipersonal-ef973a138ee6",
       "slug": "sanitarinstallateur-in-cfc-ipersonal-ag-region-boswil-ag",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-efz-ipersonal-ag-region-boswil-ag",
-        "it": "sanitarinstallateur-in-cfc-ipersonal-ag-region-boswil-ag",
-        "en": "sanitarinstallateur-in-efz-ipersonal-ag-region-boswil-ag",
-        "fr": "sanitarinstallateur-in-efz-ipersonal-ag-region-boswil-ag"
+        "it": "installatore-trice-di-impianti-sanitari-afc-ipersonal-ag-region-boswil-ag",
+        "en": "plumbing-installer-efz-ipersonal-ag-region-boswil-ag",
+        "fr": "installateur-trice-sanitaire-cfc-ipersonal-ag-region-boswil-ag"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13708,7 +13744,6 @@
       "postedDate": "2026-12-11",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/sanitaerinstallateur-in-efz-100-boswil-i-2026-0130/",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -13731,6 +13766,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sanitarinstallateur-in-efz-ipersonal-ag-region-boswil-ag"
+        ],
+        "en": [
+          "sanitarinstallateur-in-efz-ipersonal-ag-region-boswil-ag"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-efz-ipersonal-ag-region-boswil-ag"
         ]
       },
       "previousSlugs": [
@@ -13742,9 +13783,9 @@
       "slug": "disponent-in-transport-e-logistik-bp-ipersonal-ag-region-luzern-lu",
       "slugByLocale": {
         "de": "disponent-in-transport-und-logistik-bp-ipersonal-ag-region-luzern-lu",
-        "it": "disponent-in-transport-e-logistik-bp-ipersonal-ag-region-luzern-lu",
-        "en": "disponent-in-transport-und-logistik-bp-ipersonal-ag-region-luzern-lu",
-        "fr": "disponent-in-transport-und-logistik-bp-ipersonal-ag-region-luzern-lu"
+        "it": "disponente-in-trasporti-e-logistica-apf-ipersonal-ag-region-luzern-lu",
+        "en": "transport-and-logistics-dispatcher-bp-ipersonal-ag-region-luzern-lu",
+        "fr": "planificateur-planificatrice-en-transport-et-logistique-avec-brevet-federal-ipersonal-ag-region-luzern-lu"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13784,11 +13825,16 @@
       "postedDate": "2026-12-11",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/disponent-in-transport-und-logistik-bp-100-luzern-i-2026-0136/",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "disponent-in-transport-und-logistik-bp-ipersonal-ag-region-luzern-lu",
           "disponent-in-transport-e-logistik-bp-ipersonal-ag-luzern"
+        ],
+        "en": [
+          "disponent-in-transport-und-logistik-bp-ipersonal-ag-region-luzern-lu"
+        ],
+        "fr": [
+          "disponent-in-transport-und-logistik-bp-ipersonal-ag-region-luzern-lu"
         ]
       },
       "previousSlugs": [
@@ -13820,9 +13866,9 @@
       "slug": "sanitarinstallateur-in-cfc-ipersonal-ag-thayngen-sh",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-efz-ipersonal-ag-thayngen-sh",
-        "it": "sanitarinstallateur-in-cfc-ipersonal-ag-thayngen-sh",
-        "en": "sanitarinstallateur-in-efz-ipersonal-ag-thayngen-sh",
-        "fr": "sanitarinstallateur-in-efz-ipersonal-ag-thayngen-sh"
+        "it": "installatore-trice-di-impianti-sanitari-afc-ipersonal-ag-thayngen-sh",
+        "en": "plumbing-installer-efz-ipersonal-ag-thayngen-sh",
+        "fr": "installateur-trice-sanitaire-cfc-ipersonal-ag-thayngen-sh"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13863,7 +13909,6 @@
       "postedDate": "2026-12-14",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/sanitaerinstallateur-in-efz-100-thayngen-i-2026-0138/",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -13885,6 +13930,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sanitarinstallateur-in-efz-ipersonal-ag-thayngen-sh"
+        ],
+        "en": [
+          "sanitarinstallateur-in-efz-ipersonal-ag-thayngen-sh"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-efz-ipersonal-ag-thayngen-sh"
         ]
       },
       "previousSlugs": [
@@ -13896,9 +13947,9 @@
       "slug": "polymechaniker-in-cfc-ipersonal-ag-region-sempach-station-lu",
       "slugByLocale": {
         "de": "polymechaniker-in-efz-ipersonal-ag-region-sempach-station-lu",
-        "it": "polymechaniker-in-cfc-ipersonal-ag-region-sempach-station-lu",
-        "en": "polymechaniker-in-efz-ipersonal-ag-region-sempach-station-lu",
-        "fr": "polymechaniker-in-efz-ipersonal-ag-region-sempach-station-lu"
+        "it": "polimeccanico-a-afc-ipersonal-ag-region-sempach-station-lu",
+        "en": "polymechanic-efz-ipersonal-ag-region-sempach-station-lu",
+        "fr": "polymecanicien-ne-cfc-ipersonal-ag-region-sempach-station-lu"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13938,7 +13989,6 @@
       "postedDate": "2026-12-14",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/polymechaniker-in-efz-100-sempach-station-i-2026-0137/",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -13961,6 +14011,12 @@
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-efz-ipersonal-ag-region-sempach-station-lu"
+        ],
+        "en": [
+          "polymechaniker-in-efz-ipersonal-ag-region-sempach-station-lu"
+        ],
+        "fr": [
+          "polymechaniker-in-efz-ipersonal-ag-region-sempach-station-lu"
         ]
       },
       "previousSlugs": [
@@ -13972,9 +14028,9 @@
       "slug": "metallbauer-in-cfc-ipersonal-ag-ottenbach-zh",
       "slugByLocale": {
         "de": "metallbauer-in-efz-ipersonal-ag-ottenbach-zh",
-        "it": "metallbauer-in-cfc-ipersonal-ag-ottenbach-zh",
-        "en": "metallbauer-in-efz-ipersonal-ag-ottenbach-zh",
-        "fr": "metallbauer-in-efz-ipersonal-ag-ottenbach-zh"
+        "it": "costruttore-trice-metallico-a-afc-ipersonal-ag-ottenbach-zh",
+        "en": "metalworker-efz-ipersonal-ag-ottenbach-zh",
+        "fr": "constructeur-trice-metallique-cfc-ipersonal-ag-ottenbach-zh"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -14015,7 +14071,6 @@
       "postedDate": "2026-12-15",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/metallbauer-in-efz-100-ottenbach-i-2026-0142/",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -14037,6 +14092,12 @@
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-efz-ipersonal-ag-ottenbach-zh"
+        ],
+        "en": [
+          "metallbauer-in-efz-ipersonal-ag-ottenbach-zh"
+        ],
+        "fr": [
+          "metallbauer-in-efz-ipersonal-ag-ottenbach-zh"
         ]
       },
       "previousSlugs": [
@@ -14048,9 +14109,9 @@
       "slug": "lastwagenchauffeur-euse-ipersonal-ag-kagiswil-ow",
       "slugByLocale": {
         "de": "lastwagenchauffeur-euse-ipersonal-ag-kagiswil-ow",
-        "it": "lastwagenchauffeur-euse-ipersonal-ag-kagiswil-ow",
-        "en": "lastwagenchauffeur-euse-ipersonal-ag-kagiswil-ow",
-        "fr": "lastwagenchauffeur-euse-ipersonal-ag-kagiswil-ow"
+        "it": "camion-driver-uso-ipersonal-ag-kagiswil-ow",
+        "en": "truck-driver-euse-ipersonal-ag-kagiswil-ow",
+        "fr": "conducteur-utilisateur-de-camion-ipersonal-ag-kagiswil-ow"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -14108,16 +14169,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:23:39.802Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:23:39.802Z"
+      "firstSeenAt": "2026-12-16T22:23:39.802Z",
+      "previousSlugs": [
+        "lastwagenchauffeur-euse-ipersonal-ag-kagiswil-ow"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "lastwagenchauffeur-euse-ipersonal-ag-kagiswil-ow"
+        ],
+        "fr": [
+          "lastwagenchauffeur-euse-ipersonal-ag-kagiswil-ow"
+        ]
+      }
     },
     {
       "id": "med-ipersonal-d7664d1d1add",
       "slug": "fahrzeugschlosser-in-cfc-ipersonal-ag-region-hedingen-zh",
       "slugByLocale": {
         "de": "fahrzeugschlosser-in-efz-ipersonal-ag-region-hedingen-zh",
-        "it": "fahrzeugschlosser-in-cfc-ipersonal-ag-region-hedingen-zh",
-        "en": "fahrzeugschlosser-in-efz-ipersonal-ag-region-hedingen-zh",
-        "fr": "fahrzeugschlosser-in-efz-ipersonal-ag-region-hedingen-zh"
+        "it": "meccanico-a-di-veicoli-afc-ipersonal-ag-region-hedingen-zh",
+        "en": "vehicle-construction-technician-efz-ipersonal-ag-region-hedingen-zh",
+        "fr": "serrurier-ere-sur-vehicules-cfc-ipersonal-ag-region-hedingen-zh"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -14157,7 +14229,6 @@
       "postedDate": "2026-12-15",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/fahrzeugschlosser-in-efz-100-hedingen-i-2026-0140/",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -14180,6 +14251,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fahrzeugschlosser-in-efz-ipersonal-ag-region-hedingen-zh"
+        ],
+        "en": [
+          "fahrzeugschlosser-in-efz-ipersonal-ag-region-hedingen-zh"
+        ],
+        "fr": [
+          "fahrzeugschlosser-in-efz-ipersonal-ag-region-hedingen-zh"
         ]
       },
       "previousSlugs": [
@@ -14191,9 +14268,9 @@
       "slug": "automobil-mechatroniker-in-cfc-ipersonal-ag-region-frick-ag",
       "slugByLocale": {
         "de": "automobil-mechatroniker-in-efz-ipersonal-ag-region-frick-ag",
-        "it": "automobil-mechatroniker-in-cfc-ipersonal-ag-region-frick-ag",
-        "en": "automobil-mechatroniker-in-efz-ipersonal-ag-region-frick-ag",
-        "fr": "automobil-mechatroniker-in-efz-ipersonal-ag-region-frick-ag"
+        "it": "meccatronico-a-d-automobili-afc-ipersonal-ag-region-frick-ag",
+        "en": "automotive-mechatronics-technician-efz-ipersonal-ag-region-frick-ag",
+        "fr": "mecatronicien-ne-d-automobiles-cfc-ipersonal-ag-region-frick-ag"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -14233,7 +14310,6 @@
       "postedDate": "2026-12-15",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-in-efz-100-frick-i-2026-0146/",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -14256,6 +14332,12 @@
       "previousSlugsByLocale": {
         "it": [
           "automobil-mechatroniker-in-efz-ipersonal-ag-region-frick-ag"
+        ],
+        "en": [
+          "automobil-mechatroniker-in-efz-ipersonal-ag-region-frick-ag"
+        ],
+        "fr": [
+          "automobil-mechatroniker-in-efz-ipersonal-ag-region-frick-ag"
         ]
       },
       "previousSlugs": [
@@ -14267,9 +14349,9 @@
       "slug": "anlagenfuhrer-in-cfc-ipersonal-ag-schupfheim-lu",
       "slugByLocale": {
         "de": "anlagenfuhrer-in-efz-ipersonal-ag-schupfheim-lu",
-        "it": "anlagenfuhrer-in-cfc-ipersonal-ag-schupfheim-lu",
-        "en": "anlagenfuhrer-in-efz-ipersonal-ag-schupfheim-lu",
-        "fr": "anlagenfuhrer-in-efz-ipersonal-ag-schupfheim-lu"
+        "it": "conduttore-conduttrice-di-impianti-afc-ipersonal-ag-schupfheim-lu",
+        "en": "plant-operator-efz-ipersonal-ag-schupfheim-lu",
+        "fr": "operateur-trice-d-installations-cfc-ipersonal-ag-schupfheim-lu"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -14310,7 +14392,6 @@
       "postedDate": "2026-12-15",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/anlagenfuehrer-in-efz-100-schuepfheim-i-2026-0141/",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -14332,6 +14413,12 @@
       "previousSlugsByLocale": {
         "it": [
           "anlagenfuhrer-in-efz-ipersonal-ag-schupfheim-lu"
+        ],
+        "en": [
+          "anlagenfuhrer-in-efz-ipersonal-ag-schupfheim-lu"
+        ],
+        "fr": [
+          "anlagenfuhrer-in-efz-ipersonal-ag-schupfheim-lu"
         ]
       },
       "previousSlugs": [
@@ -14343,9 +14430,9 @@
       "slug": "kaufmann-frau-cfc-ipersonal-ag-region-fislisbach-ag",
       "slugByLocale": {
         "de": "kaufmann-frau-efz-ipersonal-ag-region-fislisbach-ag",
-        "it": "kaufmann-frau-cfc-ipersonal-ag-region-fislisbach-ag",
-        "en": "kaufmann-frau-efz-ipersonal-ag-region-fislisbach-ag",
-        "fr": "kaufmann-frau-efz-ipersonal-ag-region-fislisbach-ag"
+        "it": "impiegato-a-di-commercio-afc-ipersonal-ag-region-fislisbach-ag",
+        "en": "commercial-employee-efz-ipersonal-ag-region-fislisbach-ag",
+        "fr": "employe-e-de-commerce-cfc-ipersonal-ag-region-fislisbach-ag"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -14385,11 +14472,16 @@
       "postedDate": "2026-12-16",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/kaufmann-frau-efz-40-60-fislisbach-i-2026-0151/",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "kaufmann-frau-efz-ipersonal-ag-region-fislisbach-ag",
           "kaufmann-frau-cfc-ipersonal-ag-fislisbach"
+        ],
+        "en": [
+          "kaufmann-frau-efz-ipersonal-ag-region-fislisbach-ag"
+        ],
+        "fr": [
+          "kaufmann-frau-efz-ipersonal-ag-region-fislisbach-ag"
         ]
       },
       "previousSlugs": [

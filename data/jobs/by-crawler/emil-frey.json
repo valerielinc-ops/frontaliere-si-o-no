@@ -74,7 +74,6 @@
         ]
       },
       "firstSeenAt": "2026-06-10T07:52:28.351Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -1642,8 +1641,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T23:25:52.252Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-41d78910a42f",
@@ -2126,7 +2124,6 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:25:52.159Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -6595,7 +6592,6 @@
           "client-experience-manager-zonenleiter-region-tessin-ostschweiz-emil-frey-safenwil": "AG"
         }
       },
-      "needsRetranslation": true,
       "salaryMin": 85500,
       "salaryMax": 129500,
       "salarySource": "estimated",

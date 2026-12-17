@@ -2629,7 +2629,7 @@
       "id": "ksw-7b48cd9262c5",
       "slug": "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur-b274912e42",
       "slugByLocale": {
-        "de": "pflegefachfrau-pflegefachmann-ksw-ch",
+        "de": "pflegefachfrau-pflegefachmann-ksw-ch-bj47on",
         "it": "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur-b274912e42",
         "en": "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur",
         "fr": "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur"
@@ -2681,6 +2681,9 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegefachfrau-pflegefachmann-ksw-ch"
+        ],
+        "de": [
+          "pflegefachfrau-pflegefachmann-ksw-ch"
         ]
       },
       "previousSlugs": [
@@ -2709,7 +2712,7 @@
       "id": "ksw-86fe8153642a",
       "slug": "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur-ed989b",
       "slugByLocale": {
-        "de": "pflegefachfrau-pflegefachmann-ksw-ch",
+        "de": "pflegefachfrau-pflegefachmann-ksw-ch-b6y85y",
         "it": "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur-ed989b",
         "en": "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur-ed989b",
         "fr": "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur-ed989b"
@@ -2763,12 +2766,11 @@
           "pflegefachfrau-pflegefachmann-ksw-ch"
         ],
         "de": [
-          "pflegefachfrau-pflegefachmann-ksw-ch-b6y85y"
+          "pflegefachfrau-pflegefachmann-ksw-ch"
         ]
       },
       "previousSlugs": [
-        "pflegefachfrau-pflegefachmann-ksw-ch",
-        "pflegefachfrau-pflegefachmann-ksw-ch-b6y85y"
+        "pflegefachfrau-pflegefachmann-ksw-ch"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -3339,7 +3341,6 @@
         "de": []
       },
       "department": "Zentrum für Allgemeine Innere Medizin",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-innere-medizin-und-notfallzentrum-ksw-ch"
@@ -3454,7 +3455,7 @@
       "id": "ksw-ecaec180e791",
       "slug": "pflegefachfrau-pflegefachmann-ksw-ch-2",
       "slugByLocale": {
-        "de": "pflegefachfrau-pflegefachmann-ksw-ch",
+        "de": "pflegefachfrau-pflegefachmann-ksw-ch-bjoiz9",
         "it": "pflegefachfrau-pflegefachmann-ksw-ch-2",
         "en": "pflegefachfrau-pflegefachmann-ksw-ch-2",
         "fr": "pflegefachfrau-pflegefachmann-ksw-ch-2"
@@ -3520,13 +3521,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:36:00.936Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-07T15:01:29.118Z"
+      "firstSeenAt": "2026-09-07T15:01:29.118Z",
+      "previousSlugs": [
+        "pflegefachfrau-pflegefachmann-ksw-ch"
+      ],
+      "previousSlugsByLocale": {
+        "de": [
+          "pflegefachfrau-pflegefachmann-ksw-ch"
+        ]
+      }
     },
     {
       "id": "ksw-748933d9b2d3",
       "slug": "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur-ddb1adf9aa",
       "slugByLocale": {
-        "de": "pflegefachfrau-pflegefachmann-ksw-ch",
+        "de": "pflegefachfrau-pflegefachmann-ksw-ch-bjm16v",
         "it": "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur-ddb1adf9aa",
         "en": "nursing-professional-nursing-professional-kantonsspital-winterthur-ksw-winterthur",
         "fr": "professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-kantonsspital-winterthur-ksw-winterthur"
@@ -3577,6 +3586,9 @@
       "department": "Klinik für Gastroenterologie/Hepatologie",
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachfrau-pflegefachmann-ksw-ch"
+        ],
+        "de": [
           "pflegefachfrau-pflegefachmann-ksw-ch"
         ]
       },
@@ -4133,7 +4145,6 @@
         "de": []
       },
       "department": "Management Support Klinischer Bereich A",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterin-mitarbeiter-medizinische-administration-und-arztsekretariat-ksw-ch"
@@ -4378,7 +4389,6 @@
         "de": []
       },
       "department": "Klinik für med. Onkologie und Hämatologie",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "med-praxisassistentin-praxisassistent-oder-fachperson-gesundheit-ksw-ch"
@@ -4471,7 +4481,6 @@
         ]
       },
       "firstSeenAt": "2026-10-09T21:13:37.622Z",
-      "needsRetranslation": true,
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -4878,7 +4887,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "department": "Klinik für Kardiologie",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "med-praxisassistentin-med-praxisassistent-ksw-ch"
@@ -7094,7 +7102,7 @@
       "slugByLocale": {
         "it": "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur-3a064c89ca",
         "en": "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur",
-        "de": "pflegefachfrau-pflegefachmann-ksw-ch",
+        "de": "pflegefachfrau-pflegefachmann-ksw-ch-b6fiyt",
         "fr": "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
@@ -7215,7 +7223,8 @@
         "de": [
           "pflegefachfrau-pflegefachmann-kantonsspital-winterthur-ksw-winterthur",
           "pflegefachfrau-pflegefachmann-ksw-ch-b6fiyt",
-          "pflegefachfrau-pflegefachmann-ksw-ch-b6wxjs"
+          "pflegefachfrau-pflegefachmann-ksw-ch-b6wxjs",
+          "pflegefachfrau-pflegefachmann-ksw-ch"
         ],
         "fr": [
           "pflegefachfrau-pflegefachmann-ksw-ch",

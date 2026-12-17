@@ -3258,7 +3258,6 @@
         ]
       },
       "firstSeenAt": "2026-10-19T09:19:57.231Z",
-      "needsRetranslation": true,
       "salaryMin": 59000,
       "salaryMax": 90500,
       "salarySource": "estimated",
@@ -8151,7 +8150,7 @@
       "slugByLocale": {
         "it": "venditore-trice-denner-worb",
         "en": "salesperson-denner-worb-675a07",
-        "de": "verkaufer-in-denner",
+        "de": "verkaufer-in-denner-k5mgo5",
         "fr": "vendeur-euse-denner-worb-675a07"
       },
       "company": "Denner",
@@ -8245,7 +8244,8 @@
         ],
         "de": [
           "verkaufer-in-denner-worb",
-          "verkaufer-in-denner-k5mgo5"
+          "verkaufer-in-denner-k5mgo5",
+          "verkaufer-in-denner"
         ],
         "fr": [
           "vendeur-euse-denner-worb",
@@ -8282,7 +8282,7 @@
       "slugByLocale": {
         "it": "vice-responsabile-di-filiale-denner-nidau",
         "en": "deputy-branch-manager-denner-nidau",
-        "de": "stv-filialleiter-in-denner",
+        "de": "stv-filialleiter-in-denner-ci8hvj",
         "fr": "responsable-adjoint-e-de-filiale-denner-nidau"
       },
       "company": "Denner",
@@ -8340,8 +8340,7 @@
         "stv-filialleiter-in-denner",
         "stv-filialleiter-in-denner-4",
         "stv-filialleiter-in-denner-nidau",
-        "stv-filialleiter-in-denner-3",
-        "stv-filialleiter-in-denner-ci8hvj"
+        "stv-filialleiter-in-denner-3"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8355,7 +8354,7 @@
         ],
         "de": [
           "stv-filialleiter-in-denner-nidau",
-          "stv-filialleiter-in-denner-ci8hvj"
+          "stv-filialleiter-in-denner"
         ],
         "fr": [
           "stv-filialleiter-in-denner-nidau"
@@ -14851,7 +14850,7 @@
         "fr": "Verkäufer*in"
       },
       "slugByLocale": {
-        "de": "verkaufer-in-denner",
+        "de": "verkaufer-in-denner-9d0cuj",
         "it": "venditore-venditrice-denner-worb",
         "en": "salesperson-denner-worb",
         "fr": "vendeur-euse-denner-worb"
@@ -14914,12 +14913,11 @@
           "verkaufer-in-denner"
         ],
         "de": [
-          "verkaufer-in-denner-9d0cuj"
+          "verkaufer-in-denner"
         ]
       },
       "previousSlugs": [
-        "verkaufer-in-denner",
-        "verkaufer-in-denner-9d0cuj"
+        "verkaufer-in-denner"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -16795,7 +16793,6 @@
       "previousSlugs": [
         "verkaufer-in-denner"
       ],
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 127500,
       "salarySource": "estimated",
@@ -19813,7 +19810,6 @@
       "previousSlugs": [
         "verkaufer-in-denner"
       ],
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 121500,
       "salarySource": "estimated",
@@ -22117,9 +22113,9 @@
       },
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-denner-schlieren",
-        "en": "verkaufer-in-denner-schlieren",
-        "de": "verkaufer-in-denner-schlieren",
-        "fr": "verkaufer-in-denner-schlieren"
+        "en": "verkaufer-in-denner-schlieren-muhd0h",
+        "de": "verkaufer-in-denner-schlieren-muhd0h",
+        "fr": "verkaufer-in-denner-schlieren-muhd0h"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -22174,11 +22170,18 @@
       "postingDateSource": "unknown",
       "previousSlugsByLocale": {
         "de": [
-          "verkaufer-in-denner"
+          "verkaufer-in-denner",
+          "verkaufer-in-denner-schlieren"
         ],
         "it": [
           "verkaufer-in-denner",
           "verkaufer-in-denner-5",
+          "verkaufer-in-denner-schlieren"
+        ],
+        "en": [
+          "verkaufer-in-denner-schlieren"
+        ],
+        "fr": [
           "verkaufer-in-denner-schlieren"
         ]
       },
@@ -23301,7 +23304,6 @@
       "crawledAt": "2026-12-16T22:27:26.978Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
@@ -23397,7 +23399,6 @@
       "crawledAt": "2026-12-16T22:27:26.972Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
@@ -23495,7 +23496,6 @@
       "crawledAt": "2026-12-16T22:27:26.804Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
@@ -23593,7 +23593,6 @@
       "crawledAt": "2026-12-16T22:27:26.797Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
@@ -23632,7 +23631,7 @@
         "fr": "Vendeur·euse"
       },
       "slugByLocale": {
-        "de": "verkaufer-in-denner",
+        "de": "verkaufer-in-denner-4zk62o",
         "it": "verkaufer-in-denner-herzogenbuchsee",
         "en": "verkaufer-in-denner-herzogenbuchsee",
         "fr": "verkaufer-in-denner-herzogenbuchsee"
@@ -23689,11 +23688,13 @@
       "crawledAt": "2026-12-16T22:27:26.787Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
           "verkaufer-in-denner-9"
+        ],
+        "de": [
+          "verkaufer-in-denner"
         ]
       },
       "previousSlugs": [
@@ -23785,7 +23786,6 @@
       "crawledAt": "2026-12-16T22:27:26.643Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 105000,
       "salarySource": "estimated",
@@ -23880,7 +23880,6 @@
       "crawledAt": "2026-12-16T22:27:26.639Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "assistent-in-filialleitung-denner",
@@ -23919,7 +23918,7 @@
         "fr": "Vendeur·euse"
       },
       "slugByLocale": {
-        "de": "verkaufer-in-denner",
+        "de": "verkaufer-in-denner-gi99o1",
         "it": "verkaufer-in-denner-langenthal",
         "en": "verkaufer-in-denner-langenthal",
         "fr": "verkaufer-in-denner-langenthal"
@@ -23976,11 +23975,13 @@
       "crawledAt": "2026-12-16T22:27:26.635Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
           "verkaufer-in-denner-10"
+        ],
+        "de": [
+          "verkaufer-in-denner"
         ]
       },
       "previousSlugs": [
@@ -24072,7 +24073,6 @@
       "crawledAt": "2026-12-16T22:27:26.489Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-im-stundenlohn-denner",
@@ -26164,7 +26164,6 @@
       "crawledAt": "2026-12-16T22:27:25.561Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
@@ -26260,7 +26259,6 @@
       "crawledAt": "2026-12-16T22:27:25.417Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-im-stundenlohn-denner",
@@ -26356,7 +26354,6 @@
       "crawledAt": "2026-12-16T22:27:25.413Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-im-stundenlohn-denner",
@@ -26452,7 +26449,6 @@
       "crawledAt": "2026-12-16T22:27:25.393Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 121500,
       "salarySource": "estimated",
@@ -26546,7 +26542,6 @@
       "crawledAt": "2026-12-16T22:27:25.126Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 121500,
       "salarySource": "estimated",
@@ -26640,7 +26635,6 @@
       "crawledAt": "2026-12-16T22:27:25.102Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-im-stundenlohn-denner",
@@ -26736,7 +26730,6 @@
       "crawledAt": "2026-12-16T22:27:25.097Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 121500,
       "salarySource": "estimated",
@@ -26830,7 +26823,6 @@
       "crawledAt": "2026-12-16T22:27:24.931Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-im-stundenlohn-denner",
@@ -26928,7 +26920,6 @@
       "crawledAt": "2026-12-16T22:27:24.921Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fachverantwortliche-r-qualitatsmanagement-denner"
@@ -27022,7 +27013,6 @@
       "crawledAt": "2026-12-16T22:27:24.846Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-im-stundenlohn-denner",

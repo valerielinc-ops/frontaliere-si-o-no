@@ -2604,7 +2604,7 @@
       "slug": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-ddd6b0a66a",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-        "it": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-ddd6b0a66a",
+        "it": "dipl-infermieristica-professionale-infermieristica-kantonsspital-aarau-ksa-aarau",
         "en": "dipl-nursing-professional-nursing-professional-kantonsspital-aarau-ksa-aarau",
         "fr": "dipl-professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-kantonsspital-aarau-ksa-aarau"
       },
@@ -2654,8 +2654,7 @@
       "department": "Pilot ohne Motivationsbrief",
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-          "dipl-infermieristica-professionale-infermieristica-kantonsspital-aarau-ksa-aarau"
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthjn"
@@ -2663,8 +2662,7 @@
       },
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthjn",
-        "dipl-infermieristica-professionale-infermieristica-kantonsspital-aarau-ksa-aarau"
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthjn"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -7120,7 +7118,6 @@
         ]
       },
       "firstSeenAt": "2026-08-11T22:32:44.726Z",
-      "needsRetranslation": true,
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -7802,7 +7799,6 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:18:42.075Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -7892,7 +7888,6 @@
         ]
       },
       "firstSeenAt": "2026-08-26T09:53:28.951Z",
-      "needsRetranslation": true,
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -8053,7 +8048,6 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:18:05.442Z",
-      "needsRetranslation": true,
       "salaryMin": 119000,
       "salaryMax": 166000,
       "salarySource": "estimated",
@@ -8452,7 +8446,6 @@
         "de": []
       },
       "department": "Kantonsspital Aarau AG",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "disponent-in-sanitatsnotrufzentrale-144-ksa-ch"
@@ -8883,7 +8876,6 @@
         "de": []
       },
       "department": "Kantonsspital Aarau AG",
-      "needsRetranslation": true,
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -8956,7 +8948,6 @@
         "de": []
       },
       "department": "Kantonsspital Aarau AG",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "ict-applikationsmanager-in-ksa-ch"

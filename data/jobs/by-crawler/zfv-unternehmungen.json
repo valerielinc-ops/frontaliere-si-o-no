@@ -2962,7 +2962,7 @@
       "slugByLocale": {
         "it": "cucinare-cucinare-zfv-unternehmungen-zurich-e61cd47669",
         "en": "cook-cook-zfv-unternehmungen-zurich",
-        "de": "kochin-koch-zfv-unternehmungen-zurich",
+        "de": "kochin-koch-zfv-unternehmungen-zurich-68w3bu",
         "fr": "cuisiniere-cuisiniere-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
@@ -3021,6 +3021,9 @@
           "kochin-koch-zfv-unternehmungen-zurich"
         ],
         "fr": [
+          "kochin-koch-zfv-unternehmungen-zurich"
+        ],
+        "de": [
           "kochin-koch-zfv-unternehmungen-zurich"
         ]
       },
@@ -4539,7 +4542,6 @@
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
       "crawledAt": "2026-12-16T23:32:52.971Z",
-      "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Flüelastrasse 51",
@@ -5256,7 +5258,6 @@
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
       "crawledAt": "2026-12-16T23:32:49.520Z",
-      "needsRetranslation": true,
       "addressLocality": "Adliswil",
       "postalCode": "8134",
       "streetAddress": "Soodmattenstrasse 2 / 4 / 10",

@@ -1466,7 +1466,6 @@
         "categoryRaw": "Corporate services, infrastructure and facilities",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 113000,
       "salaryMax": 198500,
       "salarySource": "estimated",
@@ -1561,7 +1560,6 @@
         "categoryRaw": "Finance",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -8203,8 +8201,8 @@
       "slugByLocale": {
         "it": "proxy-voting-securities-specialista-temporary-ubs-zurich-92c5a533ed",
         "en": "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwaw",
-        "de": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
-        "fr": "proxy-voting-securities-specialist-temporary-ubs-zurich-2"
+        "de": "proxy-voting-securities-specialist-temporary-ubs-zurich-2-uhbwaw",
+        "fr": "proxy-voting-securities-specialist-temporary-ubs-zurich-2-uhbwaw"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -8275,11 +8273,13 @@
         ],
         "de": [
           "proxy-voting-securities-specialist-temporary-ubs-zurich",
-          "proxy-voting-securities-specialist-temporary-ubs-zurich-3"
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-2"
         ],
         "fr": [
           "proxy-voting-securities-specialist-temporary-ubs-zurich",
-          "proxy-voting-securities-specialist-temporary-ubs-zurich-3"
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-2"
         ]
       },
       "firstSeenAt": "2026-12-03T21:19:03.882Z",
@@ -8891,7 +8891,7 @@
       "id": "ubs-7f9d6969ca5f",
       "slug": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
       "slugByLocale": {
-        "en": "proxy-voting-securities-specialist-temporary-ubs-zurich",
+        "en": "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav",
         "it": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
         "de": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
         "fr": "proxy-voting-securities-specialist-temporary-ubs-zurich-2"
@@ -8982,11 +8982,11 @@
       "firstSeenAt": "2026-12-03T21:19:03.882Z",
       "previousSlugsByLocale": {
         "en": [
-          "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav"
+          "proxy-voting-securities-specialist-temporary-ubs-zurich"
         ]
       },
       "previousSlugs": [
-        "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav"
+        "proxy-voting-securities-specialist-temporary-ubs-zurich"
       ]
     },
     {
@@ -9516,7 +9516,6 @@
         "categoryRaw": "Portfolio and fund management",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 114500,
       "salaryMax": 203000,
       "salarySource": "estimated",
@@ -9943,7 +9942,6 @@
         "categoryRaw": "Risk",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 113000,
       "salaryMax": 198500,
       "salarySource": "estimated",
@@ -10038,7 +10036,6 @@
         "categoryRaw": "Product Management and Development",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 121500,
       "salaryMax": 206500,
       "salarySource": "estimated",
@@ -10314,7 +10311,6 @@
         "categoryRaw": "Business management, administration and support",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -10697,7 +10693,6 @@
         "categoryRaw": "Client advisory / Relationship management, Product Management and Development, Sales",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 117000,
       "salaryMax": 180000,
       "salarySource": "estimated",
@@ -11396,7 +11391,6 @@
         "categoryRaw": "Marketing and Communications",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 114500,
       "salaryMax": 203000,
       "salarySource": "estimated",
@@ -11491,7 +11485,6 @@
         "categoryRaw": "Information Technology (IT)",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 113500,
       "salaryMax": 172000,
       "salarySource": "estimated",
