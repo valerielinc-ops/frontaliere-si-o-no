@@ -22,6 +22,8 @@ import { LEAD_SILENCE_SEC, muxAudio, padVoice } from './lib/audio.mjs';
 import { detectSilences, extractFrame, ffmpeg, probe } from './lib/media.mjs';
 import { runHyperframes } from './lib/hf.mjs';
 import { transcribe } from './lib/asr.mjs';
+import { CONFIG, kitVersion } from './lib/config.mjs';
+import { runDomChecks } from './lib/dom-qa.mjs';
 import { checkChartProportions, checkTranscription, planCadence, runHyperframesCheck, runVideoChecks, summarize } from './lib/qa.mjs';
 
 const KIT = fileURLToPath(new URL('./', import.meta.url));
@@ -48,10 +50,10 @@ export function defaultWorkers(env = process.env) {
 
 /**
  * @param {object} script  copione JSON (contratto «explainer-v1»)
- * @param {{ outDir: string, synthesize?: Function, log?: Function, music?: string|null, voiceId?: string, workers?: number, keepWork?: boolean, env?: object, skipAsr?: boolean }} opts
+ * @param {{ outDir: string, synthesize?: Function, log?: Function, music?: string|null, voiceId?: string, workers?: number, keepWork?: boolean, env?: object }} opts
  */
 export async function buildExplainer(script, opts = {}) {
-  const { outDir, synthesize = synthesizeExplainerVoice, log = noop, music = null, voiceId, keepWork = true, env = process.env } = opts;
+  const { outDir, synthesize = synthesizeExplainerVoice, log = noop, music = null, voiceId = CONFIG.voice.voiceId, keepWork = true, env = process.env } = opts;
   if (!outDir) throw new Error('buildExplainer: outDir obbligatorio');
   const v = validateExplainerScript(script);
   if (!v.ok) throw new Error(`copione non valido:\n- ${v.errors.join('\n- ')}`);
@@ -116,17 +118,24 @@ export async function buildExplainer(script, opts = {}) {
   // 7) copertina dal gancio
   const hookBeats = comp.plan.scenes[0].beats;
   const lastOpt = Array.isArray(hookBeats.optIn) ? Math.max(...hookBeats.optIn) : 0;
-  const coverT = Math.min(comp.plan.scenes[0].end - 0.4, Math.max(1.6, lastOpt + 1.0));
+  const lastWord = Array.isArray(hookBeats.words) && hookBeats.words.length ? Math.max(...hookBeats.words) : 0;
+  // la copertina è uno scatto dedicato della composizione: a entrata del titolo finita, senza sottotitoli
+  const hookEnd = comp.plan.scenes[0].end;
+  // il motivo animato nel suo stato migliore: dopo la vincita/il timbro/l'ultima moneta, se il gancio ne ha
+  const mo = hookBeats.motif ?? {};
+  const motifBest = Math.max(0, ...['win', 'light', 'stamps', 'drops', 'arrive'].flatMap((k) => [mo[k]].flat()).filter((x) => Number.isFinite(x) && x < hookEnd - 0.4));
+  const coverT = Math.min(hookEnd - 0.2, Math.max(1.2, lastWord + 0.5, lastOpt + 1.0, motifBest + 0.3));
   const coverPath = path.join(out, `${s.id}-cover.jpg`);
-  await extractFrame(videoPath, coverT, coverPath);
+  const dom = await runDomChecks(proj, { plan: comp.plan, script: s, coverT, coverPath, env });
+  if (!dom.coverOk) await extractFrame(videoPath, coverT, coverPath);
 
   // 8) controlli
   t = Date.now();
   const vc = await runVideoChecks(videoPath, { fps: FPS });
-  const checks = [hfCheck, ...vc.checks, checkChartProportions(comp.charts)];
+  const checks = [hfCheck, ...dom.checks, ...vc.checks, checkChartProportions(comp.charts)];
   const cadence = planCadence(comp.events, { from: 0.3, to: comp.plan.outro.start });
   checks.push({ name: 'cadenza eventi (piano)', ok: cadence.ok, advisory: true, detail: `buco massimo ${cadence.worstGapSec} s, un evento maggiore ogni ${cadence.perMajorSec} s`, ...cadence });
-  if (voice.provider === 'fixture' || opts.skipAsr) {
+  if (voice.provider === 'fixture') {
     checks.push({ name: 'ritrascrizione', ok: true, advisory: true, skipped: true, detail: `non eseguita (provider ${voice.provider}: segnale sintetico, non parlato)` });
   } else {
     const words = await transcribe(videoPath, { dir: path.join(work, 'asr-final'), env });
@@ -137,9 +146,13 @@ export async function buildExplainer(script, opts = {}) {
     ...summarize(checks), id: s.id, provider: voice.provider, voice: voice.voice, timingSource, alignment: aligned.stats,
     renderSeconds: times.render, timings: times, totalSeconds: r2((Date.now() - t0) / 1000),
     sfx: { events: comp.sfx.length, placed: mux.sfxPlaced }, music: mux.music, audioAttempts: mux.attempts,
+    videoBytes: statSync(videoPath).size, videoMaxrateKbps: mux.video?.maxrateKbps,
+    hookStaticSec: vc.hookAnalysis.maxStaticSec, hookStaticAt: vc.hookAnalysis.maxStaticAt,
     maxStaticSec: vc.cardAnalysis.maxStaticSec, maxStaticAt: vc.cardAnalysis.maxStaticAt, maxBlankSec: vc.cardAnalysis.maxBlankSec,
     loudness: vc.loud,
   };
+  qa.kitVersion = kitVersion(); qa.hookMotif = comp.plan.scenes[0].data?.motif ?? null; qa.hookType = (comp.plan.scenes[0].data?.n ?? 0) > 0 ? 'quiz' : 'titolo';
+  qa.voiceDirection = { version: CONFIG.voice.direction.version, style: CONFIG.voice.direction.style }; qa.coverT = r2(coverT);
   const { report: _drop, ...hfLite } = hfCheck;
   qa.checks = qa.checks.map((c) => (c === hfCheck ? hfLite : c));
   writeFileSync(path.join(out, `${s.id}-qa.json`), `${JSON.stringify(qa, null, 2)}\n`);
@@ -154,7 +167,18 @@ export async function buildExplainer(script, opts = {}) {
     err.qa = qa; err.videoPath = videoPath;
     throw err;
   }
-  return { videoPath, coverPath, durationMs: Math.round(info.durationSec * 1000), width: info.video.width, height: info.video.height, bytes, sha256, voice: { provider: voice.provider, id: voice.voice }, qa };
+  const hookData = comp.plan.scenes[0].data ?? {};
+  const failedBlocking = qa.checks.filter((c) => !c.ok && !c.advisory).map((c) => c.name);
+  const trace = {
+    kitVersion: kitVersion(),
+    voiceId: voice.voice,
+    voiceDirection: { version: CONFIG.voice.direction.version, style: CONFIG.voice.direction.style },
+    hookMotif: hookData.motif ?? null,
+    hookType: hookData.n > 0 ? 'quiz' : 'titolo',
+    aiDisclosureInVideo: dom.aiDisclosureInVideo === true && qa.checks.some((c) => c.name.startsWith('dichiarazione IA') && c.ok),
+    checksSummary: { ok: failedBlocking.length === 0, total: qa.checks.length, blockingFailed: failedBlocking, advisoryFailed: qa.checks.filter((c) => !c.ok && c.advisory).map((c) => c.name) },
+  };
+  return { ...trace, videoPath, coverPath, durationMs: Math.round(info.durationSec * 1000), width: info.video.width, height: info.video.height, bytes, sha256, voice: { provider: voice.provider, id: voice.voice }, qa };
 }
 
 function parseArgs(argv) {

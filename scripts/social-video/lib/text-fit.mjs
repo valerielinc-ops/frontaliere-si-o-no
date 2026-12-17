@@ -12,19 +12,29 @@ export const FONTS = Object.freeze({
   display700: 'display-700', display500: 'display-500', text700: 'text-700', text500: 'text-500',
 });
 
+export const NBSP = '\u00a0';
+/** Unità che non si separano dal numero a capo riga («64 mila», «5 minuti», «12 %», «5,3 per cento»). */
+const UNIT_RE = /(\d[\d.,'’]*)\s+(per\s+cento|mila|milioni|milione|miliardi|miliardo|CHF|franchi|franco|euro|€|%|minuti|minuto|min|ore|ora|giorni|giorno|settimane|settimana|mesi|mese|anni|anno|secondi|secondo|km)(?![\p{L}\p{N}])/giu;
+/** Sostituisce lo spazio fra numero e unità con uno spazio NON separabile (il testo resta lo stesso per la lettura). */
+export function glueUnits(text) {
+  return String(text).replace(UNIT_RE, (_m, n, u) => `${n}${NBSP}${u.replace(/\s+/gu, NBSP)}`);
+}
+/** Spazi che dividono le parole: tutti tranne lo spazio non separabile. */
+export const BREAKABLE = /[^\S\u00a0]+/u;
+
 /** Larghezza in px di `text` a `size` px (letter-spacing in em). */
 export function measureText(text, font, size, letterSpacingEm = 0) {
   const m = METRICS[font];
   if (!m) throw new Error(`font sconosciuto: ${font}`);
   let units = 0;
   let n = 0;
-  for (const ch of String(text)) { units += m.widths[ch] ?? m.fallback; n++; }
+  for (const raw of String(text)) { const ch = raw === NBSP ? ' ' : raw; units += m.widths[ch] ?? m.fallback; n++; }
   return (units / 1000) * size + letterSpacingEm * size * n;
 }
 
 /** A capo greedy sulle parole. Una parola più larga dello spazio resta intera (overflow=true). */
 export function wrapLines(text, font, size, maxWidth, letterSpacingEm = 0) {
-  const words = String(text).split(/\s+/u).filter(Boolean);
+  const words = String(text).split(BREAKABLE).filter(Boolean);
   const lines = [];
   let cur = '';
   let overflow = false;
@@ -45,7 +55,7 @@ export function wrapLines(text, font, size, maxWidth, letterSpacingEm = 0) {
  * parola intera con «…»: il testo non sborda MAI (`truncated` lo segnala).
  */
 export function fitText(text, { font, maxWidth, maxLines = 2, maxSize, minSize = MIN_FONT_PX, letterSpacingEm = 0, lineHeight = 1.08 }) {
-  const clean = String(text).replace(/\s+/gu, ' ').trim();
+  const clean = glueUnits(String(text)).replace(/[^\S\u00a0]+/gu, ' ').trim();
   for (let size = Math.floor(maxSize); size >= minSize; size--) {
     const { lines, overflow } = wrapLines(clean, font, size, maxWidth, letterSpacingEm);
     if (!overflow && lines.length <= maxLines) return done(lines, size, false);
@@ -70,7 +80,7 @@ export function fitText(text, { font, maxWidth, maxLines = 2, maxSize, minSize =
  * righe: sceglie la dimensione più grande per cui righe × size × lineHeight ≤ maxHeight.
  */
 export function fitBlock(text, { font, maxWidth, maxHeight, maxSize, minSize = MIN_FONT_PX, letterSpacingEm = 0, lineHeight = 1.08, maxLines = 8 }) {
-  const clean = String(text).replace(/\s+/gu, ' ').trim();
+  const clean = glueUnits(String(text)).replace(/[^\S\u00a0]+/gu, ' ').trim();
   for (let size = Math.floor(maxSize); size >= minSize; size--) {
     const { lines, overflow } = wrapLines(clean, font, size, maxWidth, letterSpacingEm);
     if (!overflow && lines.length <= maxLines && lines.length * size * lineHeight <= maxHeight) return pack(lines, size, false);

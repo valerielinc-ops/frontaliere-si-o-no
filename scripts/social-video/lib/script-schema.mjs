@@ -2,6 +2,7 @@
 // Valida SOLO la forma (il contratto: CONTRATTO.md → «Copione (JSON)»); le
 // conseguenze grafiche (auto-fit, proporzioni) stanno in compose.mjs.
 import { isKnownPlace } from './places.mjs';
+import { CONFIG } from './config.mjs';
 
 export const SCRIPT_VERSION = 1;
 export const KINDS = ['article', 'job', 'border'];
@@ -14,28 +15,39 @@ export const MONTHS_IT = [
   'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre',
 ];
 export const TONES = ['ok', 'warn', 'bad'];
+/** Oggetto animato del gancio (show.motif). Se manca si sceglie dal `kind` (vedi defaultMotif). */
+export const MOTIFS = ['clock', 'queue', 'money', 'jobs', 'document', 'question'];
+export function defaultMotif(kind, show = {}) {
+  const fixed = CONFIG.rubrics[kind]?.motif;
+  if (fixed) return fixed;
+  // articoli: se il gancio parla di soldi, monete; se è una domanda, il punto interrogativo; altrimenti il documento col timbro
+  const t = `${show.kicker ?? ''} ${show.title ?? ''}`.toLowerCase();
+  if (/stipend|tredicesima|netto|franch|chf|imposta|tass|irpef|premi|costo|soldi|cassa|pension/u.test(t)) return 'money';
+  if (/\?\s*$/u.test(show.title ?? '')) return 'question';
+  return 'document';
+}
 
 /** Lunghezze massime (caratteri). Scelte perché l'auto-fit regga a ≥ 34 px. */
 export const LIMITS = Object.freeze({
-  words: { min: 110, max: 200 },
+  words: { min: 110, max: 145 },
   scenes: { min: 6, max: 10 },
-  say: { minWords: 3, maxWords: 48 },
+  say: { minWords: 3, maxWords: 48, rankingMaxWords: 80, rankingMaxChars: 640 },
   id: 64,
   sourceLabel: 80,
   sceneSource: 80,
   caption: 2200,
   hashtags: { max: 12, len: 40 },
-  hook: { kicker: 28, title: 64, option: 22, options: { min: 2, max: 3 } },
-  number: { label: 40, unit: 8, note: 60 },
-  compare: { title: 40, label: 20, unit: 8, note: 32 },
+  hook: { kicker: 40, title: 64, option: 22, options: { min: 2, max: 3 } },
+  number: { label: 44, unit: 16, note: 60, text: 26 },
+  compare: { title: 48, label: 24, unit: 16, note: 36 },
   percent: { label: 40, restLabel: 32 },
   date: { label: 40 },
   steps: { title: 40, item: 60, items: { min: 2, max: 4 } },
   document: { title: 40, line: 64, lines: { min: 1, max: 3 }, stamp: 16 },
   map: { title: 40, value: 14, pins: { min: 1, max: 6 } },
-  ranking: { title: 40, itemTitle: 34, subtitle: 34, value: 14, items: { min: 2, max: 5 } },
+  ranking: { title: 44, itemTitle: 56, subtitle: 48, value: 24, items: { min: 1, max: 5 }, total: { min: 2, max: 5 } },
   follow: { text: 70 },
-  recap: { title: 40, badge: 12, text: 52, rows: { min: 2, max: 4 } },
+  recap: { title: 40, badge: 12, text: 60, rows: { min: 2, max: 4 } },
   outro: { question: 60, cta: 40, next: { max: 3, len: 24 } },
   emphasis: { max: 4, len: 24 },
 });
@@ -84,6 +96,7 @@ const SHOW_VALIDATORS = {
     const L = LIMITS.hook;
     checkStr(e, `${p}.kicker`, s.kicker, { max: L.kicker, optional: true });
     checkStr(e, `${p}.title`, s.title, { max: L.title });
+    if (s.motif !== undefined && !MOTIFS.includes(s.motif)) e.push(`${p}.motif: ${MOTIFS.join('|')}`);
     if (s.options !== undefined) {
       if (checkArr(e, `${p}.options`, s.options, L.options)) {
         s.options.forEach((o, i) => checkStr(e, `${p}.options[${i}]`, o, { max: L.option }));
@@ -107,8 +120,9 @@ const SHOW_VALIDATORS = {
   number(e, p, s) {
     const L = LIMITS.number;
     checkStr(e, `${p}.label`, s.label, { max: L.label });
-    checkNum(e, `${p}.value`, s.value);
-    checkStr(e, `${p}.unit`, s.unit, { max: L.unit });
+    if (isStr(s.value)) checkStr(e, `${p}.value`, s.value, { max: L.text });
+    else checkNum(e, `${p}.value`, s.value);
+    checkStr(e, `${p}.unit`, s.unit, { max: L.unit, optional: isStr(s.value) });
     checkNum(e, `${p}.decimals`, s.decimals, { min: 0, max: 3, int: true, optional: true });
     checkStr(e, `${p}.note`, s.note, { max: L.note, optional: true });
   },
@@ -181,8 +195,7 @@ const SHOW_VALIDATORS = {
         checkStr(e, `${p}.items[${i}].value`, it.value, { max: L.value, optional: true });
         ranks.push(it.rank);
       });
-      const sorted = [...ranks].sort((a, b) => a - b);
-      if (!sorted.every((r, i) => r === i + 1)) e.push(`${p}.items: i rank devono essere 1..${s.items.length} senza ripetizioni`);
+      if (new Set(ranks).size !== ranks.length) e.push(`${p}.items: rank ripetuti`);
     }
   },
   follow(e, p, s) { checkStr(e, `${p}.text`, s.text, { max: LIMITS.follow.text }); },
@@ -207,6 +220,16 @@ const SHOW_VALIDATORS = {
   },
 };
 
+/** Gruppi di indici di scene `ranking` consecutive (una classifica può essere raccontata in più scene). */
+export function rankingGroups(scenes) {
+  const out = [];
+  let cur = null;
+  (scenes ?? []).forEach((sc, i) => {
+    if (sc?.type === 'ranking' && Array.isArray(sc.show?.items)) { if (!cur) { cur = []; out.push(cur); } cur.push(i); } else cur = null;
+  });
+  return out;
+}
+
 /**
  * @param {unknown} script
  * @returns {{ ok: boolean, errors: string[] }}
@@ -220,7 +243,8 @@ export function validateExplainerScript(script) {
   if (!isStr(script.day) || !/^\d{4}-\d{2}-\d{2}$/u.test(script.day) || Number.isNaN(Date.parse(`${script.day}T00:00:00Z`))) errors.push('day: YYYY-MM-DD');
   if (!isStr(script.sourceUrl) || !/^https:\/\/(www\.)?frontaliereticino\.ch(\/|$)/u.test(script.sourceUrl) || CONTROL.test(script.sourceUrl)) errors.push('sourceUrl: URL https://frontaliereticino.ch/...');
   checkStr(errors, 'sourceLabel', script.sourceLabel, { max: LIMITS.sourceLabel });
-  checkStr(errors, 'caption', script.caption, { max: LIMITS.caption });
+  checkStr(errors, 'caption', script.caption, { max: LIMITS.caption, optional: true });
+  checkStr(errors, 'summary', script.summary, { max: 600, optional: true });
   if (script.hashtags !== undefined) {
     if (!Array.isArray(script.hashtags) || script.hashtags.length > LIMITS.hashtags.max) errors.push(`hashtags: array di al massimo ${LIMITS.hashtags.max}`);
     else script.hashtags.forEach((h, i) => { if (!isStr(h) || !/^#?[\p{L}\p{N}_]{2,40}$/u.test(h)) errors.push(`hashtags[${i}]: non valido`); });
@@ -243,11 +267,12 @@ export function validateExplainerScript(script) {
     if (i > 0 && scene.type === 'hook') errors.push(`${p}.type: hook solo come prima scena`);
     if (i < n - 1 && scene.type === 'outro') errors.push(`${p}.type: outro solo come ultima scena`);
     if (scene.type === 'follow' && script.scenes.findIndex((s) => s?.type === 'follow') !== i) errors.push(`${p}.type: una sola scena follow`);
-    checkStr(errors, `${p}.say`, scene.say, { max: 420 });
+    checkStr(errors, `${p}.say`, scene.say, { max: scene.type === 'ranking' ? LIMITS.say.rankingMaxChars : 420 });
     if (isStr(scene.say)) {
       const w = countWords(scene.say);
       words += w;
-      if (w < LIMITS.say.minWords || w > LIMITS.say.maxWords) errors.push(`${p}.say: ${w} parole (servono ${LIMITS.say.minWords}-${LIMITS.say.maxWords})`);
+      const maxW = scene.type === 'ranking' ? LIMITS.say.rankingMaxWords : LIMITS.say.maxWords;
+      if (w < LIMITS.say.minWords || w > maxW) errors.push(`${p}.say: ${w} parole (servono ${LIMITS.say.minWords}-${maxW})`);
     }
     checkStr(errors, `${p}.source`, scene.source, { max: LIMITS.sceneSource, optional: true });
     if (scene.emphasis !== undefined) {
@@ -258,6 +283,22 @@ export function validateExplainerScript(script) {
     if (!isObj(scene.show)) errors.push(`${p}.show: obbligatorio (oggetto)`);
     else SHOW_VALIDATORS[scene.type](errors, `${p}.show`, scene.show);
   });
+  // classifica spezzata su più scene consecutive (5-4 | 3-2 | 1): i rank di tutto il gruppo sono 1..N, dal più alto al più basso
+  for (const g of rankingGroups(script.scenes)) {
+    const all = g.flatMap((i) => (script.scenes[i].show?.items ?? []).map((it) => it?.rank));
+    const sorted = [...all].sort((a, b) => a - b);
+    const p = `scenes[${g[0]}].show.items`;
+    if (all.length < LIMITS.ranking.total.min || all.length > LIMITS.ranking.total.max) errors.push(`${p}: la classifica deve avere da ${LIMITS.ranking.total.min} a ${LIMITS.ranking.total.max} posizioni in tutto (${all.length})`);
+    else if (!sorted.every((r, i) => r === i + 1)) errors.push(`${p}: i rank della classifica (anche su più scene) devono essere 1..${all.length} senza ripetizioni`);
+    else {
+      let prevMin = Infinity;
+      for (const i of g) {
+        const rs = (script.scenes[i].show.items ?? []).map((it) => it.rank);
+        if (Math.max(...rs) >= prevMin) errors.push(`scenes[${i}].show.items: nelle scene consecutive i rank scendono (dal più basso in classifica al primo)`);
+        prevMin = Math.min(...rs);
+      }
+    }
+  }
   if (words < LIMITS.words.min || words > LIMITS.words.max) errors.push(`parole totali: ${words} (servono ${LIMITS.words.min}-${LIMITS.words.max})`);
   return { ok: errors.length === 0, errors };
 }

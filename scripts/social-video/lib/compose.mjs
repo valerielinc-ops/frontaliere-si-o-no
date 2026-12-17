@@ -7,10 +7,12 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { sceneBounds, normToken } from './align.mjs';
-import { scenerySvg } from './scenery.mjs';
-import { SCENES, CARD, outroMarkup, outroPlan } from './scenes.mjs';
+import { scenerySvg, sceneryVariant } from './scenery.mjs';
+import { SCENES, CARD, outroMarkup, outroPlan, outroLayout } from './scenes.mjs';
+import { defaultMotif, rankingGroups } from './script-schema.mjs';
 import { esc, fitText, measureText, FONTS } from './text-fit.mjs';
 import { rng, seedFrom } from './wav.mjs';
+import { CONFIG } from './config.mjs';
 
 const ASSETS = fileURLToPath(new URL('../assets/', import.meta.url));
 const read = (f) => readFileSync(`${ASSETS}${f}`, 'utf8');
@@ -27,13 +29,14 @@ const TRANSITION_D = { slide: 0.6, flip: 0.62, stack: 0.62, drop: 0.78, zoom: 0.
 const VARIANTS = ['slide', 'flip', 'stack', 'drop', 'zoom'];
 const r3 = (n) => Math.round(n * 1000) / 1000;
 
-export function transitionVariants(n) {
-  // quali ingressi (indice scena) hanno la tendina TILO: 1 o 2 per video
+export function transitionVariants(n, seed = 0) {
+  // quali ingressi (indice scena) hanno la tendina del treno: 1 o 2 per video
   const train = new Set();
   if (n >= 8) { train.add(Math.round(n * 0.35)); train.add(Math.round(n * 0.7)); }
   else train.add(Math.round(n * 0.45));
   const out = [];
-  let k = 0;
+  // l'ordine delle transizioni parte da un punto che dipende dal seme (stesso id = stesso ordine)
+  let k = seed % VARIANTS.length;
   for (let i = 1; i < n; i++) {
     if (i === n - 1) out[i] = 'night';
     else if (train.has(i)) out[i] = 'train';
@@ -119,7 +122,8 @@ export function composeExplainer(script, aligned, opts = {}) {
   const words = aligned.words.map((w) => ({ ...w, norm: normToken(w.text) }));
   const duration = aligned.duration;
   const bounds = sceneBounds(words, N, duration);
-  const variants = transitionVariants(N);
+  const env = sceneryVariant(script.id, script.kind, script.day);
+  const variants = transitionVariants(N, env.transitionSeed);
   const sfxList = [];
   const events = [];
   const charts = [];
@@ -144,6 +148,14 @@ export function composeExplainer(script, aligned, opts = {}) {
   const outroIdx = N - 1;
   const planScenes = [];
   const markups = [];
+  // classifica raccontata in più scene consecutive: ogni scena sa cosa è già stato svelato
+  const rankGroupOf = {};
+  for (const g of rankingGroups(scenes)) {
+    const all = g.flatMap((gi) => scenes[gi].show.items);
+    g.forEach((gi, pos) => {
+      rankGroupOf[gi] = { total: all.length, before: g.slice(0, pos).flatMap((x) => scenes[x].show.items), mine: scenes[gi].show.items };
+    });
+  }
   for (let i = 0; i < outroIdx; i++) {
     const sc = scenes[i];
     const b = bounds[i];
@@ -154,17 +166,21 @@ export function composeExplainer(script, aligned, opts = {}) {
       id: `s${i}`, i, type: sc.type, start: b.start, ready, end: Math.max(leave, ready + 1.2),
       sfx, ev, chart: (c) => charts.push({ scene: i, ...c }),
       at: (f) => ready + f * Math.max(0.4, Math.max(leave, ready + 1.2) - 0.3 - ready),
-      cue(match, { frac = 0.5, after = -Infinity } = {}) {
+      motif: sc.type === 'hook' ? (sc.show.motif ?? defaultMotif(script.kind, sc.show)) : null,
+      group: rankGroupOf[i] ?? null,
+      /** prima parola della scena (dal tempo `after`) che combacia, o null: serve ad agganciare un elemento alla voce */
+      find(match, after = -Infinity) { const fn = matcher(match); return sw.find((w) => w.start >= after && fn(w)) ?? null; },
+      cue(match, { frac = 0.5, after = -Infinity, lag = CUE_MAX_LAG } = {}) {
         const fn = matcher(match);
         const hit = sw.find((w) => w.start >= Math.max(after, ready - 0.2) && fn(w));
-        // nessun elemento arriva più di CUE_MAX_LAG dopo il precedente: la card non resta vuota ad aspettare la parola
-        const lim = Math.max(after, ready) + CUE_MAX_LAG;
+        // nessun elemento arriva più di `lag` dopo il precedente: la card non resta vuota ad aspettare la parola
+        const lim = Math.max(after, ready) + lag;
         return hit ? { t: Math.min(hit.start, lim), hit: true } : { t: Math.min(ctx.at(frac), lim), hit: false };
       },
     };
     const def = SCENES[sc.type];
     const plan = def.plan(sc.show, ctx);
-    markups.push(`<div class="card${i === 0 ? ' on' : ''}" id="c${i}" data-type="${sc.type}"><div class="pbar"><i></i></div>${def.markup(sc.show, { id: ctx.id })}</div>`);
+    markups.push(`<div class="card${i === 0 ? ' on' : ''}" id="c${i}" data-type="${sc.type}"><div class="pbar"><i></i></div>${def.markup(sc.show, { id: ctx.id, motif: ctx.motif, group: ctx.group })}</div>`);
     planScenes.push({ i, id: ctx.id, type: sc.type, start: r3(b.start), ready, end: ctx.end, tr: tr[i] ?? null, beats: plan.beats, data: plan.data, accents: [] });
   }
 
@@ -185,11 +201,14 @@ export function composeExplainer(script, aligned, opts = {}) {
   // ── ore del giorno: alba → giorno → tramonto → notte ─────────────────────
   const duskIdx = Math.max(3, N - 3);
   const tod = {
+    start: env.start,
     dawnToDay: r3(tr[Math.min(2, N - 2)].c),
     dayToDusk: r3(tr[Math.min(duskIdx, N - 2)].c),
     duskToNight: oStart,
   };
-  if (tod.dayToDusk <= tod.dawnToDay + 2) tod.dayToDusk = r3(tod.dawnToDay + 2);
+  if (env.start !== 'dawn') tod.dawnToDay = 0;
+  if (env.start === 'dusk') tod.dayToDusk = 0;
+  else if (tod.dayToDusk <= tod.dawnToDay + 2) tod.dayToDusk = r3(tod.dawnToDay + 2);
 
   // ── parole chiave: punch di zoom (al più uno ogni 2,2 s) ──────────────────
   const punches = [];
@@ -249,16 +268,16 @@ export function composeExplainer(script, aligned, opts = {}) {
   const lastCard = planScenes[planScenes.length - 1];
   const plan = {
     v: 1, id: script.id, kind: script.kind, fps: FPS, width: WIDTH, height: HEIGHT, duration: r3(duration),
-    cardRect: CARD, tod, wipeDur: WIPE_DUR, train: trainPass,
+    cardRect: CARD, tod, env: { season: env.season, weather: env.weather, fg: env.fg, sunOpacity: env.sunOpacity, wxOpacity: env.wxOpacity }, wipeDur: WIPE_DUR, train: trainPass,
     queue: { period: QPERIOD, cycles, count: carCount, t0: 2.2 },
-    scenes: planScenes, outro: { start: oStart, beats: oPlan.beats, data: oPlan.data }, outroTr: { c: oStart, variant: 'night' },
+    scenes: planScenes, outro: { start: oStart, beats: oPlan.beats, data: oPlan.data, zone: outroLayout(oSc.show).zone }, outroTr: { c: oStart, variant: 'night' },
     captions: caps.plan, sources: srcClean, punches, confetti,
     coverTime: r3(Math.min(lastCard.start > 0 ? Math.min(planScenes[0].end - 0.2, 2.2) : 1.4, duration - 0.5)),
   };
 
   const wipeSvg = wipeTrain();
   const body = `<div id="root" data-composition-id="main" data-start="0" data-duration="${r3(duration)}" data-width="${WIDTH}" data-height="${HEIGHT}">
-${scenerySvg({ seed: script.id, carCount }).replace('<svg id="bg" class="clip" data-start="0"', `<svg id="bg" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="0"`)}
+${scenerySvg({ seed: script.id, kind: script.kind, carCount, env }).replace('<svg id="bg" class="clip" data-start="0"', `<svg id="bg" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="0"`)}
 <div id="stage" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="1">
 <div id="pill"><div class="in"><span class="dot"></span>frontaliereticino.ch</div></div>
 <div id="czone"><div class="ghost" id="gh2"></div><div class="ghost" id="gh1"></div>
@@ -267,6 +286,7 @@ ${markups.join('\n')}</div>
 </div>
 <div id="outro" class="clip" data-start="${r3(Math.max(0, oStart - 0.2))}" data-duration="${r3(duration - Math.max(0, oStart - 0.2))}" data-track-index="2"><div id="confetti"></div>${outroMarkup(oSc.show)}</div>
 <div id="src" class="clip" data-start="0" data-duration="${r3(oStart - 0.2)}" data-track-index="3">${srcHtml}</div>
+<div id="aidisc" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="5"><span>${esc(CONFIG.disclosure.aiVoiceText)}</span></div>
 <div id="caps" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="4" data-track-kind="captions">${caps.html}</div>
 </div>`;
 
@@ -295,16 +315,18 @@ ${read('runtime.js')}
   return { html, plan, sfx: sfxList.sort((a, b) => a.t - b.t), events: events.sort((a, b) => a.t - b.t), charts, groups: caps.plan, bounds, variants };
 }
 
-/** Il TILO «a tendina»: vagoni visti da vicino, 3500×720 (la corsa lo porta da sinistra a destra). */
+/** Il treno «a tendina»: vagoni visti da vicino, 3500×720 (la corsa lo porta da sinistra a destra). Livrea del sito: viola con la scritta frontaliereticino.ch. */
 function wipeTrain() {
   const car = (x, nose) => {
     const w = 1150;
-    const win = Array.from({ length: 5 }, (_, k) => `<rect x="${x + 70 + k * 200}" y="150" width="150" height="190" rx="26" fill="#223b5e"/><rect x="${x + 82 + k * 200}" y="162" width="40" height="166" rx="14" fill="#fff" opacity=".18"/>`).join('');
+    const W = w + (nose ? 40 : 0);
+    const win = Array.from({ length: 5 }, (_, k) => `<rect x="${x + 70 + k * 200}" y="130" width="150" height="190" rx="26" fill="#1e1b4b"/><rect x="${x + 82 + k * 200}" y="142" width="40" height="166" rx="14" fill="#fff" opacity=".22"/>`).join('');
     const shape = nose
-      ? `<path d="M${x} 30 H${x + w - 240} C${x + w - 90} 30 ${x + w + 10} 150 ${x + w + 40} 330 L${x + w + 40} 640 H${x} Z" fill="#f4f6fa"/>`
-      : `<rect x="${x}" y="30" width="${w}" height="610" rx="22" fill="#f4f6fa"/>`;
-    const front = nose ? `<path d="M${x + w - 230} 120 C${x + w - 100} 120 ${x + w - 10} 190 ${x + w + 14} 330 L${x + w - 230} 330 Z" fill="#223b5e"/>` : '';
-    return `${shape}<rect x="${x}" y="400" width="${w + (nose ? 40 : 0)}" height="92" fill="#d62828"/><rect x="${x}" y="500" width="${w + (nose ? 40 : 0)}" height="14" fill="#fff"/>${win}${front}<rect x="${x}" y="590" width="${w + (nose ? 40 : 0)}" height="90" fill="#2d3748"/><text data-layout-ignore data-layout-allow-occlusion data-layout-allow-safe-zone data-layout-allow-overflow x="${x + 575}" y="470" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="76" fill="#fff" letter-spacing="14">TILO</text>`;
+      ? `<path d="M${x} 30 H${x + w - 240} C${x + w - 90} 30 ${x + w + 10} 150 ${x + w + 40} 330 L${x + w + 40} 640 H${x} Z" fill="#533afd"/>`
+      : `<rect x="${x}" y="30" width="${w}" height="610" rx="22" fill="#533afd"/>`;
+    const front = nose ? `<path d="M${x + w - 230} 120 C${x + w - 100} 120 ${x + w - 10} 190 ${x + w + 14} 330 L${x + w - 230} 330 Z" fill="#1e1b4b"/>` : '';
+    const label = `<text data-layout-ignore data-layout-allow-occlusion data-layout-allow-safe-zone x="${x + 560}" y="${nose ? 456 : 456}" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="${nose ? 54 : 64}" fill="#fff" letter-spacing="1">frontaliereticino.ch</text>`;
+    return `${shape}<rect x="${x}" y="360" width="${W}" height="130" fill="#7c68ff"/><rect x="${x}" y="500" width="${W}" height="14" fill="#fff"/>${win}${front}${label}<rect x="${x}" y="590" width="${W}" height="90" fill="#1e1b4b"/><circle cx="${x + 160}" cy="650" r="46" fill="#0f172a"/><circle cx="${x + W - 170}" cy="650" r="46" fill="#0f172a"/>`;
   };
   return `<svg width="3500" height="720" viewBox="0 0 3500 720" xmlns="http://www.w3.org/2000/svg" data-layout-allow-overflow>
 <rect x="0" y="0" width="3500" height="720" fill="none"/>

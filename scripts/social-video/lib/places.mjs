@@ -13,6 +13,7 @@ export const PLACES = Object.freeze([
   P('novazzano-bizzarone', 'Bizzarone', 45.835, 8.982, 'valico', ['bizzarone', 'novazzano bizzarone']),
   P('pedrinate-drezzo', 'Pedrinate', 45.824, 9.002, 'valico', ['pedrinate', 'drezzo']),
   P('gaggiolo', 'Gaggiolo', 45.849, 8.944, 'valico', ['stabio gaggiolo', 'stabio-gaggiolo']),
+  P('san-pietro', 'San Pietro', 45.838, 8.931, 'valico', ['san pietro di stabio', 'stabio san pietro', 'valico di san pietro', 'clivio']),
   P('ponte-tresa-valico', 'Ponte Tresa', 45.968, 8.857, 'valico', ['valico ponte tresa', 'ponte-tresa']),
   P('fornasette', 'Fornasette', 46.0, 8.87, 'valico', ['ponte cremenaga', 'cremenaga']),
   P('porto-ceresio-brusino', 'Brusino-P. Ceresio', 45.913, 8.91, 'valico', ['porto ceresio', 'brusino', 'brusino porto ceresio']),

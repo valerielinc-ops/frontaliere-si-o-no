@@ -8,13 +8,13 @@ import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
 // @ts-expect-error moduli .mjs senza tipi
-import { validateExplainerScript, normalizeScript, countWords, LIMITS } from '../scripts/social-video/lib/script-schema.mjs';
+import { validateExplainerScript, normalizeScript, countWords, LIMITS, MOTIFS, defaultMotif, rankingGroups } from '../scripts/social-video/lib/script-schema.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { alignWords, scriptWords, normToken, italianNumber, sceneBounds, speechSegments, transcriptCoverage } from '../scripts/social-video/lib/align.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { composeExplainer, transitionVariants, WIPE_SWAP } from '../scripts/social-video/lib/compose.mjs';
 // @ts-expect-error moduli .mjs senza tipi
-import { fitText, measureText, esc, FONTS, MIN_FONT_PX } from '../scripts/social-video/lib/text-fit.mjs';
+import { fitText, measureText, esc, FONTS, MIN_FONT_PX, glueUnits, NBSP } from '../scripts/social-video/lib/text-fit.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { synthesizeExplainerVoice, DEFAULT_PROVIDER } from '../scripts/social-video/lib/tts.mjs';
 // @ts-expect-error moduli .mjs senza tipi
@@ -24,7 +24,18 @@ import * as qa from '../scripts/social-video/lib/qa.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { renderSfxTrack } from '../scripts/social-video/lib/audio.mjs';
 // @ts-expect-error moduli .mjs senza tipi
-import { sheetTimes } from '../scripts/social-video/tools/contact-sheet.mjs';
+import { sheetTimes, hookTimes } from '../scripts/social-video/tools/contact-sheet.mjs';
+// @ts-expect-error moduli .mjs senza tipi
+import { sceneryVariant, scenerySvg } from '../scripts/social-video/lib/scenery.mjs';
+// @ts-expect-error moduli .mjs senza tipi
+import { motifSchedule, motifMarkup } from '../scripts/social-video/lib/motifs.mjs';
+
+// @ts-expect-error moduli .mjs senza tipi
+import { fmtNum, decimalsOf } from '../scripts/social-video/lib/scenes.mjs';
+// @ts-expect-error moduli .mjs senza tipi
+import { compareFinals, checkCoverTitle, checkStorySafe, checkAiDisclosure, GRID_CROP } from '../scripts/social-video/lib/dom-qa.mjs';
+// @ts-expect-error moduli .mjs senza tipi
+import { CONFIG, validateExplainerConfig, loadExplainerConfig, kitVersion, canonicalJson } from '../scripts/social-video/lib/config.mjs';
 
 const KIT = new URL('../scripts/social-video/', import.meta.url);
 const example = (n: string) => JSON.parse(readFileSync(new URL(`examples/${n}.json`, KIT), 'utf8'));
@@ -346,5 +357,350 @@ describe('audio e mosaico', () => {
     const t = sheetTimes(30) as number[];
     expect(t.slice(0, 13)).toEqual([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6]);
     expect(t[14] - t[13]).toBeCloseTo(1.5, 5);
+  });
+});
+
+describe('v2: gancio cinetico', () => {
+  it('motif: elenco chiuso, scelta dal kind e dal tema, nello schema', () => {
+    expect(MOTIFS).toEqual(['clock', 'queue', 'money', 'jobs', 'document', 'question']);
+    expect(defaultMotif('border')).toBe('queue');
+    expect(defaultMotif('job')).toBe('jobs');
+    expect(defaultMotif('article', { title: 'Stipendio netto 2026' })).toBe('money');
+    expect(defaultMotif('article', { title: 'Puoi restare con la mutua?' })).toBe('question');
+    expect(defaultMotif('article', { title: 'Il regime dei nuovi' })).toBe('document');
+    const bad = structuredClone(example('border-attese-settimana'));
+    bad.scenes[0].show.motif = 'drago';
+    expect(validateExplainerScript(bad).errors.join('|')).toContain('motif');
+    bad.scenes[0].show.motif = 'clock';
+    expect(validateExplainerScript(bad).ok).toBe(true);
+  });
+
+  it.each(MOTIFS)('motivo %s: marcatura valida e tempi forti dentro la scena, almeno uno ogni 1,6 s', (m) => {
+    const html = motifMarkup(m, 's0');
+    expect(html).toContain('id="s0-mot"');
+    const sch = motifSchedule(m, 0.25, 7.5);
+    const ts = sch.events.map((e: any) => e.t).filter((t: number) => t < 7.5).sort((a: number, b: number) => a - b);
+    expect(ts.length).toBeGreaterThan(2);
+    let prev = 0.25;
+    for (const t of ts) { expect(t - prev).toBeLessThanOrEqual(1.6); prev = t; }
+  });
+
+  it('il titolo entra parola per parola, nell’ordine e senza buchi lunghi; nessuno shine', () => {
+    const s = normalizeScript(example('border-attese-settimana'));
+    const c = composeExplainer(s, fakeAligned(s));
+    const hook = c.plan.scenes[0];
+    const w = hook.beats.words as number[];
+    expect(w.length).toBe(s.scenes[0].show.title.split(/\s+/u).length);
+    for (let i = 1; i < w.length; i++) { expect(w[i]).toBeGreaterThan(w[i - 1]); expect(w[i] - w[i - 1]).toBeLessThanOrEqual(1.31); }
+    expect(c.html).not.toMatch(/class="[^"]*\bshine/u);
+    expect(hook.data.motif).toBe('queue');
+    expect(c.events.filter((e: any) => e.major && e.t < 6).length).toBeGreaterThanOrEqual(6);
+  });
+
+  it('QA: nei primi 6 s la card non resta ferma oltre 1,0 s (finestra sul fotogramma)', () => {
+    const fps = 15, size = 64, n = 150;
+    const data = new Uint8Array(n * size);
+    for (let i = 0; i < n; i++) for (let k = 0; k < size; k++) data[i * size + k] = i < 45 ? ((i * 37 + k * 11) % 256) : ((k * 11) % 256);
+    const an = qa.hookWindow({ data, frameSize: size, frames: n }, fps);
+    expect(an.maxStaticSec).toBeGreaterThan(1.0);
+    expect(qa.checkHookMotion(an).ok).toBe(false);
+    const moving = new Uint8Array(n * size);
+    for (let i = 0; i < n; i++) for (let k = 0; k < size; k++) moving[i * size + k] = (i * 37 + k * 11) % 256;
+    expect(qa.checkHookMotion(qa.hookWindow({ data: moving, frameSize: size, frames: n }, fps)).ok).toBe(true);
+  });
+});
+
+describe('v2: classifica agganciata alla voce', () => {
+  const ranking = (items: any[], say: string) => ({ type: 'ranking', say, show: { title: 'I cinque', items } });
+  const it5 = (r: number, t: string) => ({ rank: r, title: t, subtitle: 'Lugano' });
+
+  it('una scena da cinque: i posti arrivano sulla parola «quinto…primo», dal basso verso l’alto, il primo per ultimo', () => {
+    const s = normalizeScript(example('job-classifica-15-dicembre'));
+    s.scenes.splice(1, 3, ranking([it5(1, 'Alfa uno'), it5(2, 'Beta due'), it5(3, 'Gamma tre'), it5(4, 'Delta quattro'), it5(5, 'Epsilon cinque')],
+      'Dal quinto al primo. Quinto: epsilon cinque a Lugano. Quarto: delta quattro a Lugano. Terzo: gamma tre a Lugano. Secondo: beta due a Lugano. Primo: alfa uno a Lugano.'));
+    const al = fakeAligned(s);
+    const c = composeExplainer(s, al);
+    const sc = c.plan.scenes[1];
+    const t = sc.beats.times;
+    expect(t[5]).toBeLessThan(t[4]); expect(t[4]).toBeLessThan(t[3]); expect(t[3]).toBeLessThan(t[2]); expect(t[2]).toBeLessThan(t[1]);
+    const word = (txt: string, from: number) => al.words.filter((w: any) => w.scene === 1 && w.start >= from && normToken(w.text) === txt)[0];
+    for (const [rank, ord] of [[5, 'quinto'], [4, 'quarto'], [3, 'terzo'], [2, 'secondo'], [1, 'primo']] as const) {
+      const w = al.words.filter((x: any) => x.scene === 1 && normToken(x.text) === ord).at(-1);
+      expect(Math.abs(t[rank] - (w.start - 0.1))).toBeLessThan(0.9);
+    }
+    expect(sc.data.hasFirst).toBe(true);
+    expect(sc.beats.win).toBe(t[1]);
+    expect(word('primo', 0)).toBeTruthy();
+  });
+
+  it('classifica spezzata su più scene: i posti già svelati restano in lista, il primo solo nell’ultima', () => {
+    const s = normalizeScript(example('job-classifica-15-dicembre'));
+    expect(rankingGroups(s.scenes)).toEqual([[1, 2, 3]]);
+    expect(validateExplainerScript(s).errors).toEqual([]);
+    const c = composeExplainer(s, fakeAligned(s));
+    const [a, b, d] = [1, 2, 3].map((i) => c.plan.scenes[i]);
+    expect(a.data).toMatchObject({ total: 5, before: [], mine: [5, 4], hasFirst: false });
+    expect(b.data).toMatchObject({ total: 5, before: [5, 4], mine: [3, 2], hasFirst: false });
+    expect(d.data).toMatchObject({ total: 5, before: [5, 4, 3, 2], mine: [1], hasFirst: true });
+    // nella scena 3 le righe 5..2 sono già in pagina e il posto 1 è un segnaposto finché la voce non lo nomina
+    const html = c.html.slice(c.html.indexOf('id="c3"'));
+    for (const r of [5, 4, 3, 2, 1]) expect(html).toContain(`id="s3-r${r}"`);
+    expect(html).toContain('id="s3-g1"');
+  });
+
+  it('schema: rank non 1..n in una scena sola ma completi nel gruppo; scene fuori ordine o lacune sono errori', () => {
+    const s = normalizeScript(example('job-classifica-15-dicembre'));
+    const swap = structuredClone(s); [swap.scenes[1], swap.scenes[2]] = [swap.scenes[2], swap.scenes[1]];
+    expect(validateExplainerScript(swap).errors.join('|')).toContain('rank scendono');
+    const gap = structuredClone(s); gap.scenes[2].show.items = [gap.scenes[2].show.items[0]];
+    expect(validateExplainerScript(gap).errors.join('|')).toContain('devono essere 1..');
+  });
+
+  it('la corona non copre il titolo: la prima riga parte sotto il titolo con margine per la corona', () => {
+    const s = normalizeScript(example('job-classifica-15-dicembre'));
+    const c = composeExplainer(s, fakeAligned(s));
+    const html = c.html.slice(c.html.indexOf('id="c3"'));
+    const top1 = Number(/id="s3-r1" style="top:(\d+)px/u.exec(html)![1]);
+    const kick = /class="kick" id="s3-kick" style="font-size:(\d+)px;line-height:1.1"/u.exec(html);
+    expect(kick).toBeTruthy();
+    expect(top1).toBeGreaterThanOrEqual(40 + 38 + 30);
+  });
+});
+
+describe('v2: marchi di terzi, fondale, peso', () => {
+  it('nessun marchio di terzi: niente TILO, livrea viola con «frontaliereticino.ch», logo vero nel follow', () => {
+    const s = normalizeScript(example('job-classifica-15-dicembre'));
+    const c = composeExplainer(s, fakeAligned(s));
+    expect(c.html).not.toMatch(/tilo/iu);
+    expect(c.html).not.toContain('#d62828');
+    expect(c.html).toContain('>frontaliereticino.ch</text>');
+    expect(c.html).toContain('aria-label="Frontaliere Ticino"');
+    expect(c.html).not.toContain('<span class="fl-av">f</span>');
+  });
+
+  it('il fondale è deterministico per id e cambia con id, kind e giorno', () => {
+    const a = sceneryVariant('abc-1', 'job', '2026-12-16');
+    expect(sceneryVariant('abc-1', 'job', '2026-12-16')).toEqual(a);
+    expect(a.season).toBe('winter');
+    expect(sceneryVariant('abc-1', 'job', '2026-07-16').season).toBe('summer');
+    expect(sceneryVariant('abc-1', 'border', '2026-12-16').fg).toBe('road');
+    expect(a.fg).toBe('work');
+    expect(sceneryVariant('abc-1', 'article', '2026-12-16').fg).toBe('station');
+    const variants = new Set(Array.from({ length: 40 }, (_, i) => { const v = sceneryVariant(`id-${i}`, 'border', '2026-05-01'); return `${v.weather}/${v.start}`; }));
+    expect(variants.size).toBeGreaterThan(4);
+    expect(scenerySvg({ seed: 'x', kind: 'job', env: a })).toContain('id="crane"');
+    expect(scenerySvg({ seed: 'x', kind: 'article', env: sceneryVariant('x', 'article', '2026-05-01') })).toContain('id="stTrain"');
+    expect(scenerySvg({ seed: 'x', kind: 'border', env: sceneryVariant('x', 'border', '2026-05-01') })).toContain('id="dogana"');
+  });
+
+  it('l’ordine delle transizioni dipende dal seme ma resta valido', () => {
+    const a = transitionVariants(9, 1) as string[]; const b = transitionVariants(9, 3) as string[];
+    expect(a).not.toEqual(b);
+    for (const v of [a, b]) { expect(v[8]).toBe('night'); for (let i = 2; i < 9; i++) expect(v[i]).not.toBe(v[i - 1]); }
+  });
+
+  it('i coriandoli dell’outro non passano sul testo: il piano dà la fascia da evitare', () => {
+    const s = normalizeScript(example('article-vecchio-o-nuovo'));
+    const c = composeExplainer(s, fakeAligned(s));
+    const z = c.plan.outro.zone;
+    expect(z.top).toBeLessThan(z.bottom);
+    expect(z.bottom).toBeGreaterThan(700);
+    const rt = readFileSync(new URL('assets/runtime.js', KIT), 'utf8');
+    expect(rt).toContain('var Z = O.zone');
+  });
+
+  it('copioni reali: unit lunga, valore testuale, caption assente, classifica da cinque con 80 parole di voce', () => {
+    const s = normalizeScript(example('border-attese-settimana'));
+    s.scenes[2].show = { label: 'Stipendio mensile', value: "CHF 41'834–64'005 l'anno", unit: '' };
+    delete s.scenes[2].show.unit;
+    s.scenes[3].show.left.unit = 'CHF al mese'; s.scenes[3].show.right.unit = 'CHF al mese';
+    delete s.caption;
+    expect(validateExplainerScript(s).errors).toEqual([]);
+    const c = composeExplainer(s, fakeAligned(s));
+    expect(c.html).toContain("CHF 41&#39;834–64&#39;005 l&#39;anno");
+    expect(isKnownPlace('San Pietro')).toBe(true);
+    expect(resolvePlace('San Pietro').label).toBe('San Pietro');
+  });
+
+  it('il confronto fra tempi: il mosaico del gancio ha un fotogramma ogni 0,5 s fino a 8 s', () => {
+    expect(hookTimes(40)).toEqual(Array.from({ length: 16 }, (_, i) => i * 0.5));
+  });
+});
+
+describe('v2.1: il numero mostrato è sempre quello del copione', () => {
+  const cases: Array<[string, string, number, string]> = [
+    ['64 mila', 'Lo stipendio arriva fino a 64 mila franchi l’anno.', 64000, '64.000'],
+    ['1,2 milioni', 'Il fondo vale 1,2 milioni di franchi in tutto.', 1200000, '1.200.000'],
+    ['milleduecentocinquanta', 'Costa milleduecentocinquanta franchi ogni mese qui.', 1250, '1.250'],
+    ['5,3 per cento', 'La quota è del 5,3 per cento sul totale lordo.', 5.3, '5,3'],
+    ["41'834", 'Il reddito medio è di 41’834 franchi lordi l’anno.', 41834, '41.834'],
+  ];
+  const base = () => {
+    const s = example('article-vecchio-o-nuovo');
+    const idx = s.scenes.findIndex((x: any) => x.type === 'percent' || x.type === 'number');
+    return { s, idx };
+  };
+  it.each(cases)('number: voce «%s» → DOM atteso «%s»', (_n, say, value, expected) => {
+    const { s, idx } = base();
+    s.scenes[idx] = { type: 'number', say, show: { label: 'Valore del caso', value, unit: 'CHF', note: 'nota' } };
+    const n = normalizeScript(s);
+    const c = composeExplainer(n, fakeAligned(n));
+    expect(c.html).toContain(`data-qa-final="${expected}"`);
+    const sc = c.plan.scenes[idx];
+    expect(sc.data.final).toBe(expected);
+    expect(sc.data.value).toBe(value);
+  });
+  it('percent con decimali mostra il valore intero del copione', () => {
+    const s = example('article-vecchio-o-nuovo');
+    const idx = s.scenes.findIndex((x: any) => x.type === 'percent');
+    expect(idx).toBeGreaterThan(-1);
+    s.scenes[idx].show.value = 5.3; s.scenes[idx].say = 'La quota è del 5,3 per cento sul totale lordo della somma.';
+    const n = normalizeScript(s);
+    const c = composeExplainer(n, fakeAligned(n));
+    expect(c.html).toContain('data-qa-final="5,3"');
+    expect(c.plan.scenes[idx].data.decimals).toBe(1);
+  });
+  it('fmtNum / decimalsOf', () => {
+    expect(fmtNum(64000, 0)).toBe('64.000');
+    expect(fmtNum(1200000, 0)).toBe('1.200.000');
+    expect(decimalsOf(5.3)).toBe(1); expect(decimalsOf(12.345)).toBe(2); expect(decimalsOf(64000)).toBe(0);
+  });
+  it('il runtime non anima mai textContent con tween/set (GSAP legge «64.000» come 64)', () => {
+    const rt = readFileSync(new URL('assets/runtime.js', KIT), 'utf8');
+    expect(rt).not.toMatch(/\{\s*textContent\s*:/u);
+    expect(rt).toContain('textSteps');
+  });
+  it('QA DOM: «64» invece di «64.000» è bloccante', () => {
+    const bad = compareFinals([{ scene: 1, type: 'number', id: 's1-val', expected: '64.000', actual: '64' }]);
+    expect(bad.ok).toBe(false);
+    expect(bad.detail).toContain('64');
+    expect(compareFinals([{ scene: 1, type: 'number', id: 's1-val', expected: '64.000', actual: ' 64.000 ' }]).ok).toBe(true);
+    expect(compareFinals([{ scene: 2, type: 'compare', id: 'cv', expected: '1.250', actual: '1.25' }]).ok).toBe(false);
+  });
+});
+
+describe('v2.1: copertina con titolo intero', () => {
+  const card = { x: 84, y: 352, w: 732, h: 676 };
+  const w = (text: string, opacity = 1, y = 460) => ({ text, opacity, rect: { x: 124, y, w: 200, h: 90 } });
+  it('titolo intero, opaco, dentro card e ritaglio 3:4 → ok', () => {
+    expect(checkCoverTitle({ expected: 'Lo stipendio più alto', words: [w('Lo'), w('stipendio'), w('più'), w('alto')], card }).ok).toBe(true);
+  });
+  it('parola mancante o non ancora opaca → bloccante', () => {
+    expect(checkCoverTitle({ expected: 'Nuovi frontalieri e IRPEF italiana', words: [w('Nuovi'), w('frontalieri'), w('e')], card }).ok).toBe(false);
+    expect(checkCoverTitle({ expected: 'A B', words: [w('A'), w('B', 0.2)], card }).ok).toBe(false);
+  });
+  it('titolo fuori dal ritaglio 3:4 o fuori card → bloccante', () => {
+    expect(GRID_CROP).toEqual({ x: 0, y: 240, w: 1080, h: 1440 });
+    expect(checkCoverTitle({ expected: 'A', words: [w('A', 1, 200)], card }).ok).toBe(false);
+    expect(checkCoverTitle({ expected: 'A', words: [{ text: 'A', opacity: 1, rect: { x: 700, y: 460, w: 200, h: 90 } }], card }).ok).toBe(false);
+  });
+});
+
+describe('v2.1: configurazione unica', () => {
+  it('il file è valido e le costanti del kit la leggono', () => {
+    expect(validateExplainerConfig(CONFIG).ok).toBe(true);
+    expect(qa.LIMITS.hookStaticMaxSec).toBe(CONFIG.checks.hookStaticMaxSec);
+    expect(qa.LIMITS.durationSec).toEqual(CONFIG.checks.durationSec);
+    expect(DEFAULT_PROVIDER).toBe(CONFIG.voice.provider);
+    expect(defaultMotif('border')).toBe(CONFIG.rubrics.border.motif);
+    expect(Object.keys(CONFIG.rubrics).sort()).toEqual(['article', 'border', 'job']);
+  });
+  it('nessuna chiave per saltare un controllo e soglie solo entro i limiti', () => {
+    const c = JSON.parse(JSON.stringify(CONFIG));
+    expect(() => loadExplainerConfig({ ...c, checks: { ...c.checks, skipAsr: true } })).toThrow(/sconosciuta/);
+    expect(() => loadExplainerConfig({ ...c, checks: { ...c.checks, hookStaticMaxSec: 30 } })).toThrow(/limiti/);
+    expect(() => loadExplainerConfig({ ...c, checks: { ...c.checks, asrMinCoverage: 0 } })).toThrow(/limiti/);
+    expect(() => loadExplainerConfig({ ...c, checks: { ...c.checks, maxBytes: 99 * 1024 * 1024 } })).toThrow(/limiti/);
+    expect(() => loadExplainerConfig({ ...c, rubrics: { ...c.rubrics, job: { ...c.rubrics.job, foreground: 'mare' } } })).toThrow(/foreground/);
+    expect(() => loadExplainerConfig({ ...c, rubrics: { border: c.rubrics.border } })).toThrow(/mancante/);
+  });
+  it('kitVersion = versione + hash breve stabile, e cambia se cambia la configurazione', () => {
+    expect(kitVersion()).toMatch(/^\d+\.\d+\.\d+\+[0-9a-f]{8}$/u);
+    const c = JSON.parse(JSON.stringify(CONFIG));
+    expect(kitVersion(c)).toBe(kitVersion());
+    c.checks.cardStaticMaxSec = 1.5;
+    expect(kitVersion(c)).not.toBe(kitVersion());
+    expect(canonicalJson({ b: 1, a: [2, { d: 1, c: 2 }] })).toBe('{"a":[2,{"c":2,"d":1}],"b":1}');
+  });
+});
+
+describe('v2.2: storie (max 60 s, zona sicura)', () => {
+  it('durata ammessa 25-59 s, bloccante; la configurazione non può allargarla', () => {
+    expect(CONFIG.checks.durationSec).toEqual({ min: 25, max: 59 });
+    expect(qa.checkDuration(54.7).ok).toBe(true);
+    expect(qa.checkDuration(59.9).ok).toBe(false);
+    expect(qa.checkDuration(75.3).ok).toBe(false);
+    const c = JSON.parse(JSON.stringify(CONFIG));
+    c.checks.durationSec.max = 75;
+    expect(() => loadExplainerConfig(c)).toThrow(/limiti/);
+  });
+  it('i copioni sono limitati a 145 parole (≈ 59 s)', () => {
+    expect(LIMITS.words.max).toBe(145);
+    for (const n of EXAMPLES) expect(validateExplainerScript(example(n)).ok).toBe(true);
+  });
+  it('zona sicura: niente testo nei primi 250 px e negli ultimi 340 px', () => {
+    expect(CONFIG.checks.storySafeTopPx).toBe(250);
+    expect(CONFIG.checks.storySafeBottomPx).toBe(340);
+    const lim = { topPx: 250, bottomPx: 340 };
+    expect(checkStorySafe({ minTop: 294, maxBottom: 1250, topAt: 1, bottomAt: 2, topWhat: 'pill', bottomWhat: 'fonte' }, lim).ok).toBe(true);
+    expect(checkStorySafe({ minTop: 200, maxBottom: 1250, topAt: 1, bottomAt: 2, topWhat: 'pill', bottomWhat: 'fonte' }, lim).ok).toBe(false);
+    expect(checkStorySafe({ minTop: 300, maxBottom: 1600, topAt: 1, bottomAt: 2, topWhat: 'card 1', bottomWhat: 'sottotitolo' }, lim).detail).toContain('1580');
+    expect(checkStorySafe({ minTop: Infinity, maxBottom: -Infinity }, lim).ok).toBe(false);
+  });
+});
+
+describe('v2.3: dichiarazione «Voce generata con IA» dentro il video', () => {
+  const txt = CONFIG.disclosure.aiVoiceText;
+  const ok = (t: number) => ({ t, text: txt, opacity: 1, top: 1258, bottom: 1302, left: 300, right: 700 });
+  it('il testo sta nella configurazione e nomina l’IA; non è disattivabile', () => {
+    expect(txt).toBe('Voce generata con IA');
+    const c = JSON.parse(JSON.stringify(CONFIG));
+    c.disclosure.aiVoiceText = 'Video del sito';
+    expect(() => loadExplainerConfig(c)).toThrow(/IA/);
+    c.disclosure = { aiVoiceText: txt, enabled: false };
+    expect(() => loadExplainerConfig(c)).toThrow(/sconosciuta/);
+  });
+  it('è nel markup di ogni composizione, per tutta la durata, dentro la zona sicura', () => {
+    for (const n of EXAMPLES) {
+      const s = normalizeScript(example(n));
+      const c = composeExplainer(s, fakeAligned(s));
+      expect(c.html).toContain(`<div id="aidisc" class="clip" data-start="0" data-duration="${c.plan.duration}"`);
+      expect(c.html).toContain(`<span>${txt}</span>`);
+    }
+    const css = readFileSync(new URL('assets/style.css', KIT), 'utf8');
+    const top = Number(/#aidisc\{[^}]*top:(\d+)px/u.exec(css)?.[1]);
+    expect(top).toBeGreaterThanOrEqual(CONFIG.checks.storySafeTopPx);
+    expect(top + 50).toBeLessThanOrEqual(1920 - CONFIG.checks.storySafeBottomPx);
+  });
+  it('controllo DOM: assente, diversa, trasparente o fuori zona → bloccante', () => {
+    const lim = { topPx: 250, bottomPx: 340 };
+    expect(checkAiDisclosure([ok(0.5), ok(1), ok(40)], txt, lim).ok).toBe(true);
+    expect(checkAiDisclosure([ok(0.5), { t: 1, missing: true }], txt, lim).ok).toBe(false);
+    expect(checkAiDisclosure([{ ...ok(1), text: 'Voce naturale' }], txt, lim).ok).toBe(false);
+    expect(checkAiDisclosure([{ ...ok(1), opacity: 0.4 }], txt, lim).ok).toBe(false);
+    expect(checkAiDisclosure([{ ...ok(1), bottom: 1700 }], txt, lim).ok).toBe(false);
+    expect(checkAiDisclosure([], txt, lim).ok).toBe(false);
+  });
+});
+
+describe('v2.4: numero e unità non si separano a capo riga', () => {
+  it('glueUnits mette lo spazio non separabile fra numero e unità', () => {
+    expect(glueUnits('fino a 64 mila franchi')).toBe(`fino a 64${NBSP}mila franchi`);
+    expect(glueUnits('il 5,3 per cento')).toBe(`il 5,3${NBSP}per${NBSP}cento`);
+    expect(glueUnits('ogni 5 minuti e 12 %')).toBe(`ogni 5${NBSP}minuti e 12${NBSP}%`);
+    expect(glueUnits('5 annunci')).toBe('5 annunci');
+  });
+  it('a capo, «64 mila» resta sulla stessa riga a qualunque dimensione', () => {
+    for (const w of [330, 400, 520, 660]) {
+      const f = fitText('Lo stipendio più alto: 64 mila', { font: FONTS.display700, maxWidth: w, maxLines: 4, maxSize: 90, minSize: 30 });
+      expect(f.lines.some((l: string) => /64\u00a0mila/u.test(l)), `w=${w}: ${JSON.stringify(f.lines)}`).toBe(true);
+    }
+  });
+  it('il titolo del gancio ha una parola per «64 mila» e il piano ne ha altrettante', () => {
+    const s = normalizeScript(example('border-attese-settimana'));
+    s.scenes[0].show.title = 'Lo stipendio più alto: 64 mila';
+    const c = composeExplainer(s, fakeAligned(s));
+    expect(c.html).toContain(`<span class="wd">64${NBSP}mila</span>`);
+    expect(c.plan.scenes[0].beats.words.length).toBe(5);
   });
 });

@@ -22,3 +22,6 @@ export const STAMP_SEAL = '<svg class="seal" width="150" height="150" viewBox="0
 /** Goccia/pin della mappa (origine = punta in basso, 0,0). */
 export const pinSvg = (color, { dot = true } = {}) =>
   `<svg class="pin-svg" width="60" height="78" viewBox="-30 -74 60 78"><path d="M0 0 C-6 -14 -26 -30 -26 -48 C-26 -64 -14 -72 0 -72 C14 -72 26 -64 26 -48 C26 -30 6 -14 0 0 Z" fill="${color}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>${dot ? '<circle cx="0" cy="-48" r="10" fill="#fff"/>' : ''}</svg>`;
+
+/** Il logo del sito (copia di public/assets/logo.svg: id della maschera reso univoco). */
+export const SITE_LOGO = '<svg width="128" height="128" viewBox="8 8 84 84" role="img" aria-label="Frontaliere Ticino"><rect x="10" y="10" width="80" height="80" rx="16" fill="#1e293b"/><rect x="22" y="22" width="56" height="20" rx="4" fill="#94a3b8"/><rect x="22" y="52" width="24" height="24" rx="6" fill="#dc2626"/><path d="M34 58v12M28 64h12" stroke="white" stroke-width="3" stroke-linecap="round"/><mask id="siteLogoMask"><rect x="54" y="52" width="24" height="24" rx="6" fill="white"/></mask><g mask="url(#siteLogoMask)"><rect x="54" y="52" width="8" height="24" fill="#16a34a"/><rect x="62" y="52" width="8" height="24" fill="white"/><rect x="70" y="52" width="8" height="24" fill="#dc2626"/></g></svg>';

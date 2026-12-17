@@ -20,8 +20,9 @@ import { existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { rng, seedFrom, wavInfo, writeWav } from './wav.mjs';
+import { CONFIG } from './config.mjs';
 
-export const DEFAULT_PROVIDER = 'fixture';
+export const DEFAULT_PROVIDER = CONFIG.voice.provider;
 const PROVIDER_NAME = /^[a-z][a-z0-9-]{1,30}$/u;
 const PROVIDERS_DIR = fileURLToPath(new URL('./tts-providers/', import.meta.url));
 

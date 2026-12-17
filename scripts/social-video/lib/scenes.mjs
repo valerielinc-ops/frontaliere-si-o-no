@@ -7,10 +7,12 @@
 //   Il movimento vero (GSAP) sta in assets/runtime.js e legge solo questo piano.
 //
 // Ogni testo che arriva dal JSON passa da esc(): mai markup nel testo.
-import { CHECK_PATH, CROSS_PATH, CROWN, STAMP_SEAL, SPARK, CURSOR, BELL, HEART, pinSvg } from './icons.mjs';
-import { esc, fitBlock, fitText, measureText, FONTS, MIN_FONT_PX } from './text-fit.mjs';
+import { CHECK_PATH, CROSS_PATH, CROWN, STAMP_SEAL, SPARK, CURSOR, BELL, HEART, SITE_LOGO, pinSvg } from './icons.mjs';
+import { esc, fitBlock, fitText, measureText, FONTS, MIN_FONT_PX, glueUnits, BREAKABLE, NBSP } from './text-fit.mjs';
 import { projectMap } from './places.mjs';
 import { normToken } from './align.mjs';
+import { motifMarkup, motifSchedule, stageFor } from './motifs.mjs';
+const r3 = (n) => Math.round(n * 1000) / 1000;
 
 export const CARD = Object.freeze({ x: 84, y: 352, w: 732, h: 676 });
 export const PAD = 40;
@@ -27,6 +29,13 @@ export function fmtNum(v, decimals = 0) {
   return `${neg ? '−' : ''}${g}${dec ? `,${dec}` : ''}`;
 }
 
+/** Cifre decimali che il valore richiede davvero (0-2): 5,3 resta 5,3, 64000 resta 64.000. */
+export function decimalsOf(v) {
+  if (!Number.isFinite(v) || Number.isInteger(v)) return 0;
+  const f = String(Math.round(v * 100) / 100).split('.')[1];
+  return Math.min(2, f ? f.length : 0);
+}
+
 const lines = (arr) => arr.map((l) => `<span class="ln">${esc(l)}</span>`).join('');
 const wordLines = (arr) => arr.map((l) => `<span class="ln">${l.split(' ').map((w) => `<span class="wd">${esc(w)}</span>`).join(' ')}</span>`).join('');
 const sty = (o) => Object.entries(o).map(([k, v]) => `${k}:${typeof v === 'number' && !/opacity|z-index|line-height|flex|font-weight/u.test(k) ? `${v}px` : v}`).join(';');
@@ -40,34 +49,65 @@ function kick(text, id, { maxWidth = 640, maxSize = 38 } = {}) {
 export const SCENES = {
   // ── hook ────────────────────────────────────────────────────────────────
   hook: {
-    markup(show, { id }) {
+    markup(show, { id, motif }) {
       const opts = show.options ?? [];
       const k = show.kicker ? kick(show.kicker, `${id}-kick`) : null;
       const titleTop = k ? 40 + k.h + 12 : 46;
+      if (!opts.length) {
+        const f = fitBlock(show.title, { font: D7, maxWidth: IW, maxHeight: stageFor(motif).top - 14 - titleTop, maxSize: 124, lineHeight: 1.03 });
+        return `${k ? `<div class="abs" style="left:${PAD}px;top:40px">${k.html}</div>` : ''}<h2 class="title" id="${id}-title" data-accent style="left:${PAD}px;top:${titleTop}px;font-size:${f.size}px;line-height:1.03">${wordLines(f.lines)}</h2>${motifMarkup(motif, id)}`;
+      }
       const optH = 88, optGap = 14;
-      const optBlock = opts.length ? opts.length * optH + (opts.length - 1) * optGap : 0;
+      const optBlock = opts.length * optH + (opts.length - 1) * optGap;
       const optTop = 676 - 40 - optBlock;
-      const availH = (opts.length ? optTop - 26 : 676 - 40) - titleTop;
-      const f = fitBlock(show.title, { font: D7, maxWidth: IW, maxHeight: availH, maxSize: opts.length ? 90 : 112, lineHeight: 1.04 });
+      const availH = optTop - 26 - titleTop;
+      const f = fitBlock(show.title, { font: D7, maxWidth: IW, maxHeight: availH, maxSize: 96, lineHeight: 1.04 });
       const optHtml = opts.map((o, i) => {
         const of = fitText(o, { font: D7, maxWidth: 440, maxLines: 1, maxSize: 44 });
         return `<div class="opt" id="${id}-o${i}" style="top:${optTop + i * (optH + optGap)}px;left:${PAD}px"><span class="ltr">${'ABC'[i]}</span><span class="otxt" style="font-size:${of.size}px">${esc(of.lines[0])}</span><svg class="omark" width="52" height="52" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="100" class="draw ocheck" d="${CHECK_PATH}"/><path pathLength="100" class="draw ocross" d="${CROSS_PATH}"/></svg></div>`;
       }).join('');
-      return `${k ? `<div class="abs" style="left:${PAD}px;top:40px">${k.html}</div>` : ''}<h2 class="title" id="${id}-title" data-accent style="left:${PAD}px;top:${titleTop}px;font-size:${f.size}px;line-height:1.04">${wordLines(f.lines)}</h2>${optHtml}${opts.length ? '' : `<div class="shine-w"><i class="shine" id="${id}-shine"></i></div>`}`;
+      return `${k ? `<div class="abs" style="left:${PAD}px;top:40px">${k.html}</div>` : ''}<h2 class="title" id="${id}-title" data-accent style="left:${PAD}px;top:${titleTop}px;font-size:${f.size}px;line-height:1.04">${wordLines(f.lines)}</h2>${optHtml}`;
     },
     plan(show, ctx) {
       const opts = show.options ?? [];
       const n = opts.length;
       const t0 = ctx.ready;
+      // parole del titolo: ognuna entra quando la voce la pronuncia (in ordine); se la voce non la dice,
+      // entra a ritmo serrato. Mai più di 1,3 s dalla precedente: il gancio non aspetta.
+      const tw = glueUnits(show.title).split(BREAKABLE).filter(Boolean);
+      const wordT = [];
+      let prev = t0 + 0.1 - 0.3, vAfter = t0 - 0.2;
+      tw.forEach((w, k) => {
+        const hit = ctx.find(w.split(NBSP)[0], vAfter);
+        let t;
+        if (hit) { vAfter = hit.start + 0.01; t = Math.min(hit.start - 0.04, prev + 1.3); }
+        else t = prev + 0.3;
+        t = Math.max(t, prev + 0.16, t0 + 0.1);
+        if (k === 0) t = Math.min(t, t0 + 0.14);
+        wordT.push(r3(t)); prev = t;
+      });
+      // il titolo deve essere intero prima che la scena finisca (copertina e transizione): l'ultima parola entra
+      // al più 0,7 s prima della fine; le parole che la voce dice tardi si anticipano, sempre ≥ 0,12 s l'una dall'altra
+      const lastMax = ctx.end - 0.7;
+      for (let k = wordT.length - 1; k >= 0; k--) {
+        const cap = lastMax - (wordT.length - 1 - k) * 0.12;
+        if (wordT[k] > cap) wordT[k] = r3(Math.max(cap, t0 + 0.05));
+      }
+      wordT.forEach((t, k) => { ctx.ev(t, 'title-word', true); if (k % 2 === 0) ctx.sfx(t, 'tick', 0.5); });
+      ctx.ev(t0 + 0.05, 'hook-zoom', true); ctx.sfx(t0 + 0.02, 'thud', 0.8);
+      let motifSch = null;
+      if (!n) {
+        motifSch = motifSchedule(ctx.motif, t0, ctx.end);
+        motifSch.events.forEach((e) => { ctx.ev(e.t, `motif-${ctx.motif}`, true); if (e.sfx) ctx.sfx(e.t, e.sfx, 0.55); });
+      }
       const optIn = opts.map((o, i) => ctx.cue(o, { frac: 0.18 + 0.2 * i }).t);
-      const base = t0 + 0.6;
+      const base = (wordT[wordT.length - 1] ?? t0) + 0.3;
       const inT = optIn.map((t, i) => Math.max(base + i * 0.16, Math.min(t - 0.25, t0 + 2.4 + i * 0.5)));
       const wrong = show.wrong ?? [];
       const reveal = n && wrong.length ? Math.min(Math.max(ctx.at(0.62), (inT[n - 1] ?? t0) + 1.2), ctx.end - 0.9) : null;
       inT.forEach((t) => { ctx.sfx(t, 'pop', 0.7); ctx.ev(t, 'option-in', true); });
-      ctx.ev(t0 + 0.1, 'title-words', true);
       if (reveal !== null) { wrong.forEach((w, k) => ctx.sfx(reveal + k * 0.14, 'thud', 0.8)); ctx.sfx(reveal + 0.45, 'ding', 0.6); ctx.ev(reveal, 'quiz-reveal', true); }
-      return { data: { n, wrong, right: opts.map((_, i) => i).filter((i) => !wrong.includes(i)) }, beats: { titleIn: t0, optIn: inT, reveal } };
+      return { data: { n, wrong, right: opts.map((_, i) => i).filter((i) => !wrong.includes(i)), motif: n ? null : ctx.motif }, beats: { titleIn: t0, words: wordT, motif: motifSch, optIn: inT, reveal } };
     },
   },
 
@@ -75,35 +115,46 @@ export const SCENES = {
   number: {
     markup(show, { id }) {
       const k = kick(show.label, `${id}-kick`);
-      const dec = show.decimals ?? 0;
-      const final = fmtNum(show.value, dec);
-      let size = 200;
-      const unit = String(show.unit);
-      for (; size > 90; size -= 2) {
-        if (measureText(final, D7, size) + 14 + measureText(unit, D7, size * 0.36) <= IW / 1.045) break;
+      const isText = typeof show.value === 'string';
+      const dec = show.decimals ?? decimalsOf(show.value);
+      const final = isText ? show.value : fmtNum(show.value, dec);
+      const unit = show.unit ? String(show.unit) : '';
+      let size = 200, valHtml, w, hVal;
+      if (isText) {
+        const f = fitBlock(final, { font: D7, maxWidth: IW - 20, maxHeight: 210, maxSize: 150, lineHeight: 1.02 });
+        size = f.size; w = Math.round(Math.max(...f.lines.map((l) => measureText(l, D7, f.size)))); hVal = f.height;
+        valHtml = `<span class="nb-val" id="${id}-val" data-qa-final="${esc(final)}" style="font-size:${size}px;line-height:1.02;white-space:normal">${f.lines.map((l) => `<span class="ln">${esc(l)}</span>`).join('')}</span>${unit ? `<span class="nb-unit" id="${id}-unit" style="font-size:${Math.round(Math.min(size * 0.5, 54))}px">${esc(unit)}</span>` : ''}`;
+      } else {
+        for (; size > 90; size -= 2) {
+          const uw = unit ? 14 + measureText(unit, D7, size * 0.36) : 0;
+          if (measureText(final, D7, size) + uw <= IW / 1.045) break;
+        }
+        w = Math.round(measureText(final, D7, size)); hVal = Math.round(size * 1.04);
+        valHtml = `<span class="nb-val" id="${id}-val" data-qa-final="${esc(final)}" style="font-size:${size}px;min-width:${w}px">${esc(final)}</span>${unit ? `<span class="nb-unit" id="${id}-unit" style="font-size:${Math.round(size * 0.36)}px">${esc(unit)}</span>` : ''}`;
       }
       const note = show.note ? fitBlock(show.note, { font: T5, maxWidth: IW, maxHeight: 122, maxSize: 44, lineHeight: 1.16 }) : null;
-      const w = Math.round(measureText(final, D7, size));
-      const wrapTop = Math.round(315 - size * 0.56);
+      const wrapTop = Math.round(315 - hVal * 0.54);
       return `<div class="abs" style="left:${PAD}px;top:40px">${k.html}</div>
 <div class="nb-panel" id="${id}-panel"></div>
 <div class="nb-ring" id="${id}-ring"></div><div class="nb-ring r2" id="${id}-ring2"></div>
-<div class="nb-wrap" id="${id}-wrap" data-accent style="top:${wrapTop}px"><span class="nb-val" id="${id}-val" style="font-size:${size}px;min-width:${w}px">${esc(final)}</span><span class="nb-unit" id="${id}-unit" style="font-size:${Math.round(size * 0.36)}px">${esc(unit)}</span></div>
-<div class="nb-line" id="${id}-line" style="width:${w}px;left:${370 - Math.round(w / 2)}px;top:${wrapTop + Math.round(size * 1.04) + 4}px"></div>
-${note ? `<div class="nb-note" id="${id}-note" style="font-size:${note.size}px;line-height:1.16;top:${Math.min(676 - 40 - note.height, 500)}px">${lines(note.lines)}</div>` : ''}`;
+<div class="nb-wrap" id="${id}-wrap" data-accent style="top:${wrapTop}px;${isText ? 'flex-direction:column;align-items:center;gap:8px' : ''}">${valHtml}</div>
+<div class="nb-line" id="${id}-line" style="width:${Math.min(IW, w)}px;left:${370 - Math.round(Math.min(IW, w) / 2)}px;top:${wrapTop + hVal + (isText && unit ? Math.round(Math.min(size * 0.5, 54)) + 14 : 0) + 6}px"></div>
+${note ? `<div class="nb-note" id="${id}-note" style="font-size:${note.size}px;line-height:1.16;top:${Math.min(676 - 40 - note.height, 520)}px">${lines(note.lines)}</div>` : ''}`;
     },
     plan(show, ctx) {
-      const dec = show.decimals ?? 0;
-      const c = ctx.cue({ num: show.value }, { frac: 0.1 });
+      const isText = typeof show.value === 'string';
+      const dec = show.decimals ?? decimalsOf(show.value);
+      const digits = isText ? (show.value.match(/\d[\d'’.,]*/u) ?? [''])[0].replace(/\D/gu, '') : show.value;
+      const c = ctx.cue(digits ? { num: digits } : '___', { frac: 0.1 });
       const t0 = Math.max(ctx.ready + 0.3, Math.min(c.t - 0.1, ctx.ready + 1.6));
-      const dur = Math.min(1.4, Math.max(0.8, ctx.end - t0 - 1.2));
+      const dur = isText ? 0.5 : Math.min(1.4, Math.max(0.8, ctx.end - t0 - 1.2));
       const t1 = t0 + dur;
-      for (let t = t0; t < t1 - 0.05; t += 0.085) ctx.sfx(t, 'tick', 0.5);
+      if (!isText) for (let t = t0; t < t1 - 0.05; t += 0.085) ctx.sfx(t, 'tick', 0.5);
       ctx.sfx(t1, 'ding', 0.8);
       ctx.ev(t0, 'count-start', true); ctx.ev(t1, 'count-land', true);
       const noteT = show.note ? t1 + 0.35 : null;
       if (noteT) { ctx.ev(noteT, 'note-in', true); ctx.sfx(noteT, 'pop', 0.5); }
-      return { data: { value: show.value, decimals: dec, final: fmtNum(show.value, dec) }, beats: { count: [t0, t1], note: noteT } };
+      return { data: { value: isText ? null : show.value, text: isText, decimals: dec, final: isText ? show.value : fmtNum(show.value, dec) }, beats: { count: [t0, t1], note: noteT } };
     },
   },
 
@@ -120,10 +171,10 @@ ${note ? `<div class="nb-note" id="${id}-note" style="font-size:${note.size}px;l
         const h = sameUnit ? Math.max(MINH, Math.round((MAXH * o.value) / max)) : MAXH;
         const lf = fitBlock(o.label, { font: D7, maxWidth: 300, maxHeight: 88, maxSize: 40, lineHeight: 1.08 });
         const nf = o.note ? fitBlock(o.note, { font: T5, maxWidth: 300, maxHeight: 78, maxSize: 34, lineHeight: 1.08 }) : null;
-        const vt = `${fmtNum(o.value, Number.isInteger(o.value) ? 0 : 1)}`;
+        const vt = fmtNum(o.value, decimalsOf(o.value));
         const vsize = (() => { let s = 64; while (s > MIN_FONT_PX && measureText(vt, D7, s) + 10 + measureText(o.unit, D7, s * 0.5) > 296 / 1.045) s--; return s; })();
         return `<div class="cmp-col" id="${id}-col${i}" style="left:${x}px;width:300px">
-<div class="cmp-val" id="${id}-val${i}" style="top:${BASE - h - 68}px;font-size:${vsize}px"><span class="cv">${esc(vt)}</span><span class="cu" style="font-size:${Math.round(vsize * 0.5)}px">${esc(o.unit)}</span></div>
+<div class="cmp-val" id="${id}-val${i}" style="top:${BASE - h - 68}px;font-size:${vsize}px"><span class="cv" data-qa-final="${esc(vt)}">${esc(vt)}</span><span class="cu" style="font-size:${Math.round(vsize * 0.5)}px">${esc(o.unit)}</span></div>
 <div class="cmp-bar ${i ? 'b-r' : 'b-l'}" id="${id}-bar${i}" style="top:${BASE - h}px;height:${h}px;width:${sameUnit ? 200 : 240}px;left:${sameUnit ? 50 : 30}px"></div>
 <div class="cmp-lbl" id="${id}-lbl${i}" style="top:${BASE + 14}px;font-size:${lf.size}px;line-height:1.08">${lines(lf.lines)}</div>
 ${nf ? `<div class="cmp-note" id="${id}-note${i}" style="top:${BASE + 14 + lf.height + 8}px;font-size:${nf.size}px;line-height:1.08">${lines(nf.lines)}</div>` : ''}
@@ -151,7 +202,7 @@ ${diff ? `<div class="cmp-diff-w" style="left:${PAD + winner * 360}px;top:${BASE
       if (winner >= 0) { ctx.sfx(tBadge, 'pop', 0.8); ctx.ev(tBadge, 'winner', true); }
       if (sameUnit) ctx.chart({ kind: 'bars', values: [L.value, R.value], sizes: [Math.max(14, Math.round((240 * L.value) / max)), Math.max(14, Math.round((240 * R.value) / max))], min: 14, unit: L.unit });
       return {
-        data: { sameUnit, winner, values: [L.value, R.value], decimals: [Number.isInteger(L.value) ? 0 : 1, Number.isInteger(R.value) ? 0 : 1], texts: [fmtNum(L.value, Number.isInteger(L.value) ? 0 : 1), fmtNum(R.value, Number.isInteger(R.value) ? 0 : 1)] },
+        data: { sameUnit, winner, values: [L.value, R.value], decimals: [decimalsOf(L.value), decimalsOf(R.value)], texts: [fmtNum(L.value, decimalsOf(L.value)), fmtNum(R.value, decimalsOf(R.value))] },
         beats: { left: tl, right: tr, badge: tBadge, dur: 1.1 },
       };
     },
@@ -169,7 +220,7 @@ ${diff ? `<div class="cmp-diff-w" style="left:${PAD + winner * 360}px;top:${BASE
 <circle id="${id}-arc" r="${R}" fill="none" stroke="#533afd" stroke-width="${SW}" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${C.toFixed(2)}"/>
 <g id="${id}-orb"><circle cx="0" cy="${-R}" r="${SW / 2 - 8}" fill="#fff" opacity=".9"/></g>
 </svg>
-<div class="pc-center" id="${id}-center" data-accent style="top:${(rest ? 130 : 160) + 180 - 56}px"><span class="pc-n" id="${id}-n">0</span><span class="pc-u">%</span></div>
+<div class="pc-center" id="${id}-center" data-accent style="top:${(rest ? 130 : 160) + 180 - 56}px"><span class="pc-n" id="${id}-n" data-qa-final="${esc(fmtNum(show.value, decimalsOf(show.value)))}">${esc(fmtNum(show.value, decimalsOf(show.value)))}</span><span class="pc-u">%</span></div>
 ${rest ? `<div class="pc-rest" id="${id}-rest" style="font-size:${rest.size}px"><i class="dot"></i>${esc(rest.lines[0])}</div>` : ''}`;
     },
     plan(show, ctx) {
@@ -184,7 +235,7 @@ ${rest ? `<div class="pc-rest" id="${id}-rest" style="font-size:${rest.size}px">
       const restT = show.restLabel ? t0 + dur + 0.3 : null;
       if (restT) { ctx.ev(restT, 'rest-in', true); ctx.sfx(restT, 'pop', 0.5); }
       ctx.chart({ kind: 'arc', values: [show.value], sizes: [Math.round(C * frac * 100) / 100], total: Math.round(C * 100) / 100, max: 100 });
-      return { data: { value: show.value, dashOffset: Math.round(C * (1 - frac) * 100) / 100, C: Math.round(C * 100) / 100 }, beats: { draw: [t0, t0 + dur], rest: restT } };
+      return { data: { value: show.value, decimals: decimalsOf(show.value), dashOffset: Math.round(C * (1 - frac) * 100) / 100, C: Math.round(C * 100) / 100 }, beats: { draw: [t0, t0 + dur], rest: restT } };
     },
   },
 
@@ -197,7 +248,7 @@ ${rest ? `<div class="pc-rest" id="${id}-rest" style="font-size:${rest.size}px">
 <div class="cal" id="${id}-cal" data-accent>
 <i class="ring-l"></i><i class="ring-r"></i>
 <div class="cal-head" style="font-size:${mf.size}px;letter-spacing:.06em">${esc(String(show.month).toUpperCase())}</div>
-<div class="cal-day" id="${id}-day">${esc(String(show.day))}</div>
+<div class="cal-day" id="${id}-day" data-qa-final="${esc(String(show.day))}">${esc(String(show.day))}</div>
 <div class="cal-year">${esc(String(show.year))}</div>
 <svg class="cal-mark" id="${id}-mark" width="360" height="260" viewBox="0 0 360 260" fill="none"><ellipse id="${id}-ell" cx="180" cy="130" rx="150" ry="108" stroke="#dc2626" stroke-width="10" stroke-linecap="round" transform="rotate(-6 180 130)"/></svg>
 </div>`;
@@ -353,40 +404,53 @@ ${sf ? `<div class="stamp" id="${id}-stamp" style="font-size:${sf.size}px;letter
 
   // ── ranking ─────────────────────────────────────────────────────────────
   ranking: {
-    markup(show, { id }) {
+    // `group` = { total, before: [item già svelati dalle scene precedenti], mine: [item di questa scena] }
+    markup(show, { id, group }) {
+      const g = group ?? { total: show.items.length, before: [], mine: show.items };
       const k = kick(show.title, `${id}-kick`);
-      const items = [...show.items].sort((a, b) => a.rank - b.rank);
-      const n = items.length;
-      const top = 40 + k.h + 16, bottom = 640, gap = 8;
-      const rowH = Math.min(118, Math.floor((bottom - top - gap * (n - 1)) / n));
-      const rows = items.map((it, i) => {
+      const n = g.total;
+      const top = 40 + k.h + 38, bottom = 650, gap = 8;
+      const rowH = Math.min(112, Math.floor((bottom - top - gap * (n - 1)) / n));
+      const byRank = new Map([...g.before, ...g.mine].map((it) => [it.rank, it]));
+      const rows = Array.from({ length: n }, (_, idx) => {
+        const rank = idx + 1;
+        const it = byRank.get(rank);
+        const style = `top:${top + idx * (rowH + gap)}px;height:${rowH}px`;
+        const slot = `<div class="rk-slot" id="${id}-g${rank}" style="${style}"><span class="rk-n">${rank}</span><i></i></div>`;
+        if (!it) return slot;
         const val = it.value ? String(it.value) : '';
-        const vw = val ? Math.ceil(measureText(val, D7, 38) * 1.045 + 30) : 0;
+        const vw = val ? Math.ceil(measureText(val, D7, 34) * 1.045 + 30) : 0;
         const tw = IW - 72 - 18 - (vw ? vw + 14 : 0) - 14;
-        const tf = fitText(it.title, { font: D7, maxWidth: tw, maxLines: 2, maxSize: 40 });
+        const tf = fitText(it.title, { font: D7, maxWidth: tw, maxLines: 2, maxSize: 40, minSize: 30 });
         const showSub = it.subtitle && tf.lines.length === 1;
-        const sf = showSub ? fitText(it.subtitle, { font: T5, maxWidth: tw, maxLines: 1, maxSize: 36 }) : null;
-        return `<div class="rk${it.rank === 1 ? ' first' : ''}" id="${id}-r${i}" style="top:${top + i * (rowH + gap)}px;height:${rowH}px"><span class="rk-n" id="${id}-n${i}">${it.rank}</span><span class="rk-tx" style="width:${tw}px"><span class="rk-t" style="font-size:${tf.size}px;line-height:1.06">${lines(tf.lines)}</span>${sf ? `<span class="rk-s" style="font-size:${sf.size}px">${esc(sf.lines[0])}</span>` : ''}</span>${val ? `<span class="rk-v" style="font-size:38px">${esc(val)}</span>` : ''}${it.rank === 1 ? `<span class="rk-crown" id="${id}-crown">${CROWN}</span>` : ''}</div>`;
+        const sf = showSub ? fitText(it.subtitle, { font: T5, maxWidth: tw, maxLines: 1, maxSize: 34, minSize: 28 }) : null;
+        const row = `<div class="rk${rank === 1 ? ' first' : ''}" id="${id}-r${rank}" style="${style}"><span class="rk-n" id="${id}-n${rank}">${rank}</span><span class="rk-tx" style="width:${tw}px"><span class="rk-t" style="font-size:${tf.size}px;line-height:1.06">${lines(tf.lines)}</span>${sf ? `<span class="rk-s" style="font-size:${sf.size}px">${esc(sf.lines[0])}</span>` : ''}</span>${val ? `<span class="rk-v" style="font-size:34px">${esc(val)}</span>` : ''}${rank === 1 ? `<span class="rk-crown" id="${id}-crown">${CROWN}</span>` : ''}</div>`;
+        return slot + row;
       }).join('');
       return `<div class="abs" style="left:${PAD}px;top:40px">${k.html}</div>${rows}<div class="rk-conf" id="${id}-conf"></div>`;
     },
     plan(show, ctx) {
-      const items = [...show.items].sort((a, b) => a.rank - b.rank);
-      const n = items.length;
-      // conto alla rovescia: dal fondo (rank n) alla cima (rank 1)
-      const order = items.map((_, i) => i).reverse();
-      const times = new Array(n);
-      let prev = ctx.ready + 0.35;
-      order.forEach((idx, k) => {
-        const it = items[idx];
-        const c = ctx.cue(it.title.split(/\s+/u)[0], { frac: (k + 0.2) / n, after: prev });
-        const slotEnd = ctx.end - 2.0 - (n - 1 - k) * 0.85;
-        const t = Math.max(prev + (k ? 0.85 : 0), Math.min(c.t - 0.3, slotEnd));
-        times[idx] = t; prev = t;
-        ctx.sfx(t, idx === 0 ? 'whoosh' : 'pop', idx === 0 ? 0.6 : 0.75); ctx.ev(t, idx === 0 ? 'winner' : 'rank-in', true);
+      const g = ctx.group ?? { total: show.items.length, before: [], mine: show.items };
+      const mine = [...g.mine].sort((a, b) => b.rank - a.rank); // dal posto più basso verso il primo
+      const m = mine.length;
+      const ORD = { 1: /^prim/, 2: /^second/, 3: /^terz/, 4: /^quart/, 5: /^quint/ };
+      const times = {};
+      let prev = ctx.ready + 0.3;
+      mine.forEach((it, k) => {
+        // ancoraggio: la parola della posizione («quinto», «5») e poi quelle del titolo, tutte DOPO la precedente
+        const keyWords = it.title.split(/\s+/u).map(normToken).filter((w) => w.length >= 4);
+        const hit = ctx.find(ORD[it.rank] ?? '___', prev - 0.05) ?? ctx.find({ num: it.rank }, prev - 0.05) ?? keyWords.map((w) => ctx.find(w, prev - 0.05)).find(Boolean);
+        const slotEnd = ctx.end - 1.0 - (m - 1 - k) * 0.9;
+        const fallback = ctx.ready + 0.4 + ((k + 0.3) / m) * (ctx.end - ctx.ready - 1.6);
+        const raw = hit ? hit.start - 0.1 : fallback;
+        const t = Math.max(prev + (k ? 0.8 : 0), Math.min(raw, slotEnd));
+        times[it.rank] = r3(t); prev = t;
+        const first = it.rank === 1;
+        ctx.sfx(t, first ? 'whoosh' : 'pop', first ? 0.6 : 0.75); ctx.ev(t, first ? 'winner' : 'rank-in', true);
       });
-      ctx.sfx(times[0] + 0.3, 'ding', 1); ctx.sfx(times[0] + 0.35, 'confetti', 0.8);
-      return { data: { n, order }, beats: { rows: times, win: times[0] } };
+      const win = times[1] ?? null;
+      if (win !== null) { ctx.sfx(win + 0.3, 'ding', 1); ctx.sfx(win + 0.35, 'confetti', 0.8); }
+      return { data: { total: g.total, before: g.before.map((i) => i.rank), mine: mine.map((i) => i.rank), hasFirst: win !== null }, beats: { times, win } };
     },
   },
 
@@ -394,7 +458,7 @@ ${sf ? `<div class="stamp" id="${id}-stamp" style="font-size:${sf.size}px;letter
   follow: {
     markup(show, { id }) {
       const f = fitBlock(show.text, { font: D7, maxWidth: IW, maxHeight: 190, maxSize: 62, lineHeight: 1.08 });
-      return `<div class="fl-prof" id="${id}-prof"><span class="fl-av">f</span><span class="fl-nm"><b>frontaliere</b><em>ticino</em><b>.ch</b></span></div>
+      return `<div class="fl-prof" id="${id}-prof"><span class="fl-av">${SITE_LOGO}</span><span class="fl-nm"><b>frontaliere</b><em>ticino</em><b>.ch</b></span></div>
 <div class="fl-text" id="${id}-text" style="top:240px;font-size:${f.size}px;line-height:1.08">${lines(f.lines)}</div>
 <div class="fl-btn" id="${id}-btn" data-accent style="top:${240 + f.height + 56}px"><span class="fl-a" id="${id}-la">Segui</span><span class="fl-b" id="${id}-lb"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="100" class="draw" d="${CHECK_PATH}"/></svg>Seguito</span></div>
 <div class="fl-bell" id="${id}-bell" style="top:${240 + f.height + 76}px">${BELL}</div>
@@ -447,7 +511,8 @@ ${sf ? `<div class="stamp" id="${id}-stamp" style="font-size:${sf.size}px;letter
 };
 
 // ── outro (a tutto schermo, non dentro la card) ─────────────────────────────
-export function outroMarkup(show) {
+/** Dove cade ogni blocco dell'outro; `zone` è la fascia verticale occupata dal testo (i coriandoli non ci passano). */
+export function outroLayout(show) {
   const q = fitBlock(show.question, { font: D7, maxWidth: IW, maxHeight: 340, maxSize: 112, lineHeight: 1.03 });
   const cta = fitText(show.cta, { font: D7, maxWidth: 560, maxLines: 1, maxSize: 46 });
   const nn = (show.next ?? []).length;
@@ -455,6 +520,13 @@ export function outroMarkup(show) {
   const qTop = 396;
   const ctaTop = qTop + q.height + 56;
   const chipsTop = ctaTop + 138;
+  const rows = next.length ? Math.ceil(next.length / 2) : 0;
+  const bottom = (next.length ? chipsTop + rows * 62 : ctaTop + 112) + 24;
+  return { q, cta, next, qTop, ctaTop, chipsTop, zone: { top: 310, bottom, left: 80, right: 830 } };
+}
+
+export function outroMarkup(show) {
+  const { q, cta, next, qTop, ctaTop, chipsTop } = outroLayout(show);
   return `<div id="o-logo" class="o-logo"><b>frontaliere</b><em>ticino</em><b>.ch</b></div>
 <h2 id="o-q" class="o-q" style="top:${qTop}px;font-size:${q.size}px;line-height:1.03">${wordLines(q.lines)}</h2>
 <div id="o-btn" class="o-btn" style="top:${ctaTop}px"><span class="o-btn-in" style="font-size:${cta.size}px">${esc(cta.lines[0])}<svg width="46" height="46" viewBox="0 0 46 46" fill="none"><path d="M8 23 H36 M24 11 L36 23 L24 35" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>

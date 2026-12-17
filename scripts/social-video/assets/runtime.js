@@ -42,12 +42,26 @@
     for (var k in to) v[k] = to[k];
     return tl.fromTo(el, from, v, t0);
   }
+  // Testo che cambia nel tempo: UN <span> per valore, mostrato/nascosto con `display` sulla timeline.
+  // Mai `textContent` in tween/set: GSAP legge le stringhe numeriche come numeri e «64.000» diventava «64».
+  function textSteps(el, items) {
+    el.textContent = '';
+    var prev = null;
+    items.forEach(function (it, k) {
+      var sp = document.createElement('span');
+      sp.textContent = it.s; sp.style.display = k === 0 ? 'inline' : 'none';
+      el.appendChild(sp);
+      if (k > 0) { st(prev, { display: 'none' }, it.t); st(sp, { display: 'inline' }, it.t); }
+      prev = sp;
+    });
+  }
   function counter(el, t0, dur, from, to, dec, ease) {
-    var n = Math.max(2, Math.ceil(dur / STEP));
+    var n = Math.max(2, Math.ceil(dur / STEP)), items = [{ t: 0, s: fmt(from, dec) }];
     for (var k = 0; k <= n; k++) {
       var x = k / n, e = ease ? ease(x) : 1 - Math.pow(1 - x, 3);
-      st(el, { textContent: fmt(from + (to - from) * e, dec) }, t0 + (dur * k) / n);
+      items.push({ t: t0 + (dur * k) / n, s: fmt(k === n ? to : from + (to - from) * e, dec) });
     }
+    textSteps(el, items);
   }
   function mkSpark(parent, x, y, color, size) {
     var s = document.createElement('span');
@@ -84,20 +98,33 @@
     [['#L-far', 12], ['#L-mid', 24], ['#L-hill', 40], ['#L-lake', 14], ['#L-near', 74]].forEach(function (p) {
       ft(p[0], { x: p[1] }, { x: -p[1], duration: D, ease: 'none' }, 0);
     });
-    // ore del giorno: alba → giorno → tramonto → notte
-    st('#tintDawn', { opacity: 0.2 }, 0);
-    ft('#skyDawn', { opacity: 1 }, { opacity: 0, duration: 1.6, ease: 'sine.inOut' }, T.dawnToDay - 0.8);
-    ft('#tintDawn', { opacity: 0.2 }, { opacity: 0, duration: 1.6, ease: 'sine.inOut' }, T.dawnToDay - 0.8);
-    ft('#skyDusk', { opacity: 0 }, { opacity: 1, duration: 1.8, ease: 'sine.inOut' }, T.dayToDusk - 0.9);
-    ft('#tintDusk', { opacity: 0 }, { opacity: 0.2, duration: 1.8, ease: 'sine.inOut' }, T.dayToDusk - 0.9);
+    // ore del giorno: si parte dall'alba, dal giorno o dal tramonto (dal seme), poi si arriva sempre alla notte
+    var START = T.start || 'dawn', EN = PLAN.env;
+    if (START === 'dawn') {
+      st('#tintDawn', { opacity: 0.2 }, 0);
+      ft('#skyDawn', { opacity: 1 }, { opacity: 0, duration: 1.6, ease: 'sine.inOut' }, Math.max(0.2, T.dawnToDay - 0.8));
+      ft('#tintDawn', { opacity: 0.2 }, { opacity: 0, duration: 1.6, ease: 'sine.inOut' }, Math.max(0.2, T.dawnToDay - 0.8));
+    } else { st('#skyDawn', { opacity: 0 }, 0); st('#tintDawn', { opacity: 0 }, 0); }
+    if (START === 'dusk') {
+      st('#skyDusk', { opacity: 1 }, 0); st('#tintDusk', { opacity: 0.2 }, 0);
+    } else {
+      ft('#skyDusk', { opacity: 0 }, { opacity: 1, duration: 1.8, ease: 'sine.inOut' }, T.dayToDusk - 0.9);
+      ft('#tintDusk', { opacity: 0 }, { opacity: 0.2, duration: 1.8, ease: 'sine.inOut' }, T.dayToDusk - 0.9);
+    }
     ft('#skyNight', { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'sine.inOut' }, T.duskToNight - 0.8);
     ft('#tintDusk', { opacity: 0.2 }, { opacity: 0, duration: 1.6, ease: 'sine.inOut' }, T.duskToNight - 0.8);
     ft('#tintNight', { opacity: 0 }, { opacity: 0.42, duration: 1.6, ease: 'sine.inOut' }, T.duskToNight - 0.8);
+    ft('#wxSky', { opacity: EN.wxOpacity }, { opacity: EN.wxOpacity * 0.25, duration: 1.6, ease: 'sine.inOut' }, T.duskToNight - 0.8);
     // sole: sorge, sale, tramonta; luna e stelle di notte
-    st('#sun', { x: 170, y: 290 }, 0);
-    ft('#sun', { x: 170, y: 290 }, { x: 320, y: 120, duration: Math.max(1, T.dawnToDay + 1), ease: 'sine.out' }, 0);
-    ft('#sun', { x: 320, y: 120 }, { x: 810, y: 300, duration: Math.max(1, T.dayToDusk - T.dawnToDay), ease: 'sine.inOut' }, T.dawnToDay);
-    ft('#sun', { x: 810, y: 300, opacity: 1 }, { x: 880, y: 520, opacity: 0, duration: 1.6, ease: 'sine.in' }, T.duskToNight - 0.8);
+    if (START === 'dawn') {
+      st('#sun', { x: 170, y: 290 }, 0);
+      ft('#sun', { x: 170, y: 290 }, { x: 320, y: 120, duration: Math.max(1, T.dawnToDay + 1), ease: 'sine.out' }, 0);
+      ft('#sun', { x: 320, y: 120 }, { x: 810, y: 300, duration: Math.max(1, T.dayToDusk - T.dawnToDay), ease: 'sine.inOut' }, T.dawnToDay);
+    } else if (START === 'day') {
+      st('#sun', { x: 300, y: 130 }, 0);
+      ft('#sun', { x: 300, y: 130 }, { x: 810, y: 300, duration: Math.max(1, T.dayToDusk), ease: 'sine.inOut' }, 0);
+    } else st('#sun', { x: 800, y: 330 }, 0);
+    ft('#sun', { x: START === 'dusk' ? 800 : 810, y: START === 'dusk' ? 330 : 300, opacity: 1 }, { x: 880, y: 520, opacity: 0, duration: 1.6, ease: 'sine.in' }, T.duskToNight - 0.8);
     st('#moon', { x: 830, y: 200 }, 0);
     ft('#moon', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.4, ease: 'sine.out' }, T.duskToNight - 0.2);
     ft('#stars', { opacity: 0 }, { opacity: 1, duration: 1.4, ease: 'sine.inOut' }, T.duskToNight - 0.4);
@@ -106,10 +133,11 @@
       yoyo(s, { opacity: 0.25 }, { opacity: 1 }, p, D, 0.9 + (i % 4) * 0.25);
     });
     // luci che si accendono al tramonto
-    ft('.winlit', { opacity: 0 }, { opacity: 1, duration: 1.4, stagger: 0.06, ease: 'sine.inOut' }, T.dayToDusk + 0.4);
-    ft('.lamp-glow', { opacity: 0 }, { opacity: 0.7, duration: 1.2, ease: 'sine.inOut' }, T.dayToDusk + 0.6);
-    ft('.beam', { opacity: 0 }, { opacity: 0.5, duration: 1.2, ease: 'sine.inOut' }, T.dayToDusk + 0.6);
-    ft('.twin', { fill: '#27425f' }, { fill: '#ffd45e', duration: 1.2, ease: 'sine.inOut' }, T.dayToDusk + 0.6);
+    var LT = START === 'dusk' ? 0.05 : T.dayToDusk + 0.4;
+    ft('.winlit', { opacity: 0 }, { opacity: 1, duration: 1.4, stagger: 0.06, ease: 'sine.inOut' }, LT);
+    ft('.lamp-glow', { opacity: 0 }, { opacity: 0.7, duration: 1.2, ease: 'sine.inOut' }, LT + 0.2);
+    ft('.beam', { opacity: 0 }, { opacity: 0.5, duration: 1.2, ease: 'sine.inOut' }, LT + 0.2);
+    ft('.twin', { fill: '#27425f' }, { fill: '#ffd45e', duration: 1.2, ease: 'sine.inOut' }, LT + 0.2);
     // nuvole alla deriva, uccelli, luccichio dell'acqua
     qa('.cloud').forEach(function (c, i) {
       var dir = i % 2 ? -1 : 1;
@@ -130,30 +158,73 @@
     st('#boat', { x: -100, y: 1346 }, 0);
     ft('#boat', { x: -100 }, { x: 1180, duration: D, ease: 'none' }, 0);
     yoyo('#boat', { y: 1346, rotation: -1.5, svgOrigin: '0 1360' }, { y: 1354, rotation: 2.2 }, 0, D, 0.7);
-    // TILO sulla diga di Melide: due passaggi a tempo
+    // treno viola sulla diga di Melide: due passaggi a tempo
     st('#trainBg', { x: -900, y: 1418 }, 0);
     PLAN.train.forEach(function (t) {
       ft('#trainBg', { x: -900 }, { x: 1400, duration: 5.2, ease: 'none' }, t);
       st('#trainBg', { x: -900 }, t + 5.25);
     });
-    // dogana: coda di auto e sbarra che si alza
-    var Q = PLAN.queue, SLOT = 190, FRONT = 408, CY = 1748;
-    qa('.car').forEach(function (c, j) { st(c, { x: FRONT - j * SLOT, y: CY }, 0); });
-    st('#barrier', { svgOrigin: '706 1766', rotation: 0 }, 0);
-    for (var k = 0; k < Q.cycles; k++) {
-      var t0 = Q.t0 + k * Q.period;
-      ft('#barrier', { rotation: 0 }, { rotation: 78, duration: 0.45, ease: 'back.out(1.6)' }, t0);
-      ft('#barrier', { rotation: 78 }, { rotation: 0, duration: 0.5, ease: 'power2.inOut' }, t0 + 2.3);
-      var out = E('car' + k);
-      if (out) ft(out, { x: FRONT - 0 * SLOT }, { x: 1320, duration: 1.5, ease: 'power2.in' }, t0 + 0.6);
-      for (var j = k + 1; j < Math.min(qa('.car').length, k + 6); j++) {
-        var car = E('car' + j);
-        if (car) ft(car, { x: FRONT - (j - k) * SLOT }, { x: FRONT - (j - k - 1) * SLOT, duration: 1.6, ease: 'power2.inOut' }, t0 + 0.9);
+    // meteo
+    if (E('fog')) ['fog1', 'fog2', 'fog3'].forEach(function (f) { ft('#' + f, { x: -50 }, { x: 50, duration: D, ease: 'none' }, 0); });
+    if (E('rain')) ft('#rain', { y: 0 }, { y: 150, duration: 0.36, repeat: Math.ceil(D / 0.36), ease: 'none' }, 0);
+    if (E('snowfall')) {
+      ft('#snowfall', { y: 0 }, { y: 210, duration: 2.6, repeat: Math.ceil(D / 2.6), ease: 'none' }, 0);
+      yoyo('#snowSway', { x: -18 }, { x: 18 }, 0, D, 1.5);
+    }
+    // persone che vanno al lavoro (lungolago e stazione)
+    qa('.ppl').forEach(function (p, i) {
+      var dir = parseFloat(p.getAttribute('data-dir')), v = parseFloat(p.getAttribute('data-v')), f = parseFloat(p.getAttribute('data-f')), y = parseFloat(p.getAttribute('data-y'));
+      var A = -140, Z = 1220, span = Z - A, x0 = dir > 0 ? A + f * span : Z - f * span, end = dir > 0 ? Z : A, start = dir > 0 ? A : Z;
+      st(p, { x: x0, y: y, scaleX: dir }, 0);
+      var d1 = Math.abs(end - x0) / v;
+      ft(p, { x: x0 }, { x: end, duration: d1, ease: 'none' }, 0);
+      var cross = span / v;
+      if (d1 < D) ft(p, { x: start }, { x: end, duration: cross, repeat: Math.ceil((D - d1) / cross), ease: 'none' }, d1);
+      var l0 = p.querySelector('.lg0'), l1 = p.querySelector('.lg1');
+      st(l0, { transformOrigin: '50% 0%' }, 0); st(l1, { transformOrigin: '50% 0%' }, 0);
+      yoyo(l0, { rotation: -26 }, { rotation: 26 }, 0, D, 0.26 + (i % 3) * 0.02);
+      yoyo(l1, { rotation: 26 }, { rotation: -26 }, 0, D, 0.26 + (i % 3) * 0.02);
+    });
+    if (EN.fg === 'road') {
+      // dogana: coda di auto e sbarra che si alza
+      var Q = PLAN.queue, SLOT = 190, FRONT = 408, CY = 1748;
+      qa('.car').forEach(function (c, j) { st(c, { x: FRONT - j * SLOT, y: CY }, 0); });
+      st('#barrier', { svgOrigin: '706 1766', rotation: 0 }, 0);
+      for (var k = 0; k < Q.cycles; k++) {
+        var t0 = Q.t0 + k * Q.period;
+        ft('#barrier', { rotation: 0 }, { rotation: 78, duration: 0.45, ease: 'back.out(1.6)' }, t0);
+        ft('#barrier', { rotation: 78 }, { rotation: 0, duration: 0.5, ease: 'power2.inOut' }, t0 + 2.3);
+        var out = E('car' + k);
+        if (out) ft(out, { x: FRONT - 0 * SLOT }, { x: 1320, duration: 1.5, ease: 'power2.in' }, t0 + 0.6);
+        for (var j = k + 1; j < Math.min(qa('.car').length, k + 6); j++) {
+          var car = E('car' + j);
+          if (car) ft(car, { x: FRONT - (j - k) * SLOT }, { x: FRONT - (j - k - 1) * SLOT, duration: 1.6, ease: 'power2.inOut' }, t0 + 0.9);
+        }
       }
+    } else if (EN.fg === 'work') {
+      // gru: il braccio gira (in 2D si accorcia e si allunga) e il carico dondola
+      st('#craneJib', { transformOrigin: '700px 1236px' }, 0);
+      yoyo('#craneJib', { scaleX: 0.78 }, { scaleX: 1 }, 0, D, 2.4, 'sine.inOut');
+      st('#craneLoad', { transformOrigin: '811px 1242px' }, 0);
+      yoyo('#craneLoad', { rotation: -7 }, { rotation: 7 }, 0, D, 0.9, 'sine.inOut');
+    } else if (EN.fg === 'station') {
+      // il treno arriva, si ferma, riparte; la lancetta lunga dell'orologio gira
+      var P0 = -980, PARK = 90, per = 15.5;
+      st('#stTrain', { x: P0, y: 1690 }, 0);
+      for (var c = 0, tt = -0.4; tt < D; c++, tt += per) {
+        var ta = Math.max(0, tt);
+        ft('#stTrain', { x: c ? P0 : -420 }, { x: PARK, duration: c ? 2.8 : 1.6, ease: 'power3.out' }, ta);
+        ft('#stTrain', { x: PARK }, { x: 1500, duration: 2.6, ease: 'power2.in' }, tt + 9.4);
+        st('#stTrain', { x: P0 }, tt + 12.1);
+      }
+      var turns = Math.max(1, Math.round(D / 6));
+      st('#stClockH', { transformOrigin: '0px 0px' }, 0); st('#stClockM', { transformOrigin: '0px 0px' }, 0);
+      ft('#stClockM', { rotation: 0 }, { rotation: 360 * turns, duration: D, ease: 'none' }, 0);
+      ft('#stClockH', { rotation: 0 }, { rotation: 30 * turns, duration: D, ease: 'none' }, 0);
     }
   })();
 
-  /* ───────────── card: ingressi, uscite, tendina TILO ───────────── */
+  /* ───────────── card: ingressi, uscite, tendina del treno ───────────── */
   var cards = PLAN.scenes.map(function (s) { return E('c' + s.i); });
   var czone = '#czone';
   st(czone, { transformOrigin: '450px 690px' }, 0);
@@ -236,19 +307,162 @@
   /* ───────────── contenuto di ogni tipo di scena ───────────── */
   var B = {};
 
+  /* ───────────── oggetti animati del gancio ───────────── */
+  var M = {};
+  function setAll(sel, vars, at, root) { qa(sel, root).forEach(function (e) { st(e, vars, at); }); }
+  M.clock = function (id, S, root, t0, end) {
+    var clk = '#' + id + '-clk', mh = '#' + id + '-mh', hh = '#' + id + '-hh', arc = E(id + '-arc');
+    st(clk, { transformOrigin: '0px 0px' }, 0);
+    st(mh, { transformOrigin: '0px 0px' }, 0); st(hh, { transformOrigin: '0px 0px' }, 0);
+    ft(clk, { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: 'back.out(2.2)' }, S.inT);
+    // lancette: corsa continua, la lunga fa giri interi
+    var turns = Math.max(2, Math.round((end - t0) / 1.4));
+    ft(mh, { rotation: 0 }, { rotation: 360 * turns, duration: end - t0 - 0.1, ease: 'none' }, t0 + 0.1);
+    ft(hh, { rotation: 0 }, { rotation: 30 * turns, duration: end - t0 - 0.1, ease: 'none' }, t0 + 0.1);
+    ft(arc, { strokeDashoffset: 100 }, { strokeDashoffset: 6, duration: Math.max(1.5, end - t0 - 0.7), ease: 'none' }, t0 + 0.3);
+    ft(arc, { stroke: '#fbbf24' }, { stroke: '#ef4444', duration: Math.max(1, (end - t0) * 0.5), ease: 'sine.in' }, t0 + (end - t0) * 0.45);
+    S.pops.forEach(function (t, i) { ft(clk, { scale: 1 }, { scale: 1.05, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out' }, t); });
+    S.rings.forEach(function (t, i) { ft('#' + id + '-p' + (i % 2), { scale: 0.9, opacity: 0.7, svgOrigin: '366 126' }, { scale: 1.9, opacity: 0, duration: 0.95, ease: 'power1.out' }, t); });
+    qa('.m-spd', root).forEach(function (e, i) { var dir = i < 3 ? -1 : 1; yoyo(e, { opacity: 0, x: 0 }, { opacity: 0.55, x: dir * 36 }, S.inT + 0.3 + i * 0.12, end, 0.28); });
+    S.bells.forEach(function (t, k) {
+      [0, 1].forEach(function (b) { ft('#' + id + '-b' + b, { rotation: -22, svgOrigin: (b ? 518 : 214) + ' 12' }, { rotation: 22, duration: 0.085, yoyo: true, repeat: 9, ease: 'sine.inOut' }, t); });
+    });
+    [0, 1].forEach(function (b) { ft('#' + id + '-b' + b, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: 'back.out(2)' }, S.inT + 0.3 + b * 0.1); });
+  };
+  M.queue = function (id, S, root, t0, end) {
+    var SLOT = 158, X0 = 492, Y = 164;
+    for (var k = 0; k < 8; k++) st('#' + id + '-car' + k, { x: -190, y: Y, scale: 1, transformOrigin: '0px 0px' }, 0);
+    // all'inizio le auto arrivano una dopo l'altra e si accodano (freno acceso)
+    S.arrive.forEach(function (t, j) {
+      var c = '#' + id + '-car' + j, tx = X0 - j * SLOT;
+      ft(c, { x: -190 }, { x: tx, duration: 0.9, ease: 'power3.out' }, t);
+      ft(c, { y: Y }, { y: Y + 5, duration: 0.09, yoyo: true, repeat: 1, ease: 'power1.out' }, t + 0.82);
+      ft('#' + id + '-car' + j + ' .m-brake', { opacity: 0 }, { opacity: 1, duration: 0.1 }, t + 0.7);
+    });
+    // poi, a ogni giro, la prima auto parte e le altre avanzano di un posto
+    var carsLeft = 5, nextNew = 5;
+    S.cycles.forEach(function (t, c) {
+      var first = c % 8, lead = '#' + id + '-car' + first;
+      ft(lead, { x: X0 }, { x: 900, duration: 0.85, ease: 'power2.in' }, t);
+      st(lead + ' .m-brake', { opacity: 0 }, t);
+      for (var j = 1; j < 5; j++) {
+        var q = (c + j) % 8;
+        ft('#' + id + '-car' + q, { x: X0 - j * SLOT }, { x: X0 - (j - 1) * SLOT, duration: 0.75, ease: 'power2.inOut' }, t + 0.25 + j * 0.05);
+      }
+      var nc = '#' + id + '-car' + ((c + 5) % 8);
+      st(nc, { x: -190, y: Y }, t + 0.84);
+      ft(nc, { x: -190 }, { x: X0 - 4 * SLOT, duration: 0.8, ease: 'power3.out' }, t + 0.9);
+      ft(lead, { x: 900 }, { x: -190, duration: 0.01 }, t + 0.86);
+    });
+    S.light.forEach(function (t, i) {
+      var red = i % 2 === 0;
+      ft('#' + id + '-lr', { opacity: red ? 0.25 : 1 }, { opacity: red ? 1 : 0.25, duration: 0.1 }, t);
+      ft('#' + id + '-lg', { opacity: red ? 1 : 0.25 }, { opacity: red ? 0.25 : 1, duration: 0.1 }, t);
+    });
+    ft('#' + id + '-light', { scale: 0.3, opacity: 0, svgOrigin: '676 150' }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2)' }, t0 + 0.1);
+  };
+  M.money = function (id, S, root, t0, end) {
+    var COLX = [200, 366, 532], BASE = 200, LV = 21;
+    for (var k = 0; k < 15; k++) {
+      var tx = COLX[k % 3], ty = BASE - Math.floor(k / 3) * LV, c = '#' + id + '-c' + k, t = S.drops[k];
+      st(c, { x: tx, y: 20, opacity: 0, scale: 1.3 }, 0);
+      if (t === undefined) continue;
+      // le monete cadono DENTRO il palco (mai sul titolo): compaiono in alto e rimbalzano sulla pila
+      ft(c, { y: 20, rotation: -30 }, { y: ty, rotation: 0, duration: 0.5, ease: 'bounce.out' }, t);
+      ft(c, { opacity: 0 }, { opacity: 1, duration: 0.08 }, t);
+    }
+    for (var n = 0; n < 4; n++) {
+      var nn = '#' + id + '-n' + n, tn = S.notes[n];
+      st(nn, { x: 1000, y: 60, opacity: 0, scale: 1.1 }, 0);
+      if (tn === undefined) continue;
+      var ty2 = 92 + (n % 2) * 30, tx2 = 130 + (n % 3) * 190;
+      ft(nn, { x: 900, y: ty2 - 50, rotation: 24 }, { x: tx2 + 100, y: ty2, rotation: -8 + n * 5, duration: 0.75, ease: 'power3.out' }, tn);
+      ft(nn, { opacity: 0 }, { opacity: 1, duration: 0.1 }, tn);
+      ft(nn, { x: tx2 + 100 }, { x: -240, duration: 0.8, ease: 'power2.in' }, tn + 1.05);
+      ft(nn, { opacity: 1 }, { opacity: 0, duration: 0.2 }, tn + 1.65);
+    }
+    // sfarfallio delle monete già in pila
+    for (var t2 = S.drops[Math.min(6, S.drops.length - 1)] + 1.2; t2 < end - 0.6; t2 += 0.9) {
+      var j2 = Math.round(t2 * 5) % 15;
+      ft('#' + id + '-c' + j2, { scale: 1.3 }, { scale: 1.55, duration: 0.14, yoyo: true, repeat: 1, ease: 'power2.out' }, t2);
+    }
+  };
+  M.jobs = function (id, S, root, t0, end, card) {
+    var CELL = 216;
+    var lands = [[12, 13, 14], [24, 24, 24]];
+    S.spins.forEach(function (sp, si) {
+      for (var r = 0; r < 3; r++) {
+        var from = si ? lands[0][r] : 0;
+        ft('#' + id + '-s' + r, { y: -CELL * from }, { y: -CELL * lands[si][r], duration: sp.stops[r] - sp.start - r * 0.06, ease: 'power3.out' }, sp.start + r * 0.06);
+      }
+    });
+    ft('#' + id + '-lev', { rotation: 0 }, { rotation: 32, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' }, S.spins[0].start);
+    if (S.spins[1]) ft('#' + id + '-lev', { rotation: 0 }, { rotation: 32, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' }, S.spins[1].start);
+    S.spins.forEach(function (sp) {
+      sp.stops.forEach(function (t, r) { ft('#' + id + '-r' + r, { scale: 1 }, { scale: 1.06, duration: 0.1, yoyo: true, repeat: 1, ease: 'power2.out' }, t); });
+    });
+    var w = '#' + id + '-win', tw = S.win;
+    ft(w, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(2.4)' }, tw + 0.05);
+    yoyo(w, { opacity: 1 }, { opacity: 0.35 }, tw + 0.4, end, 0.18);
+    var cx = [124, 320, 516];
+    cx.forEach(function (x, i) { burst(root, x + 8, 110, tw + 0.05 + i * 0.05, 6, ['#fbbf24', '#8f7dff', '#34d399']); });
+  };
+  M.document = function (id, S, root, t0, end) {
+    S.papers.forEach(function (tp, k) {
+      var p = '#' + id + '-p' + k, ts = S.stamps[k], nxt = S.papers[k + 1];
+      ft(p, { x: 520, y: 40, rotation: 14, opacity: 0 }, { x: 0, y: 0, rotation: (k % 2 ? 2.2 : -2.2), opacity: 1, duration: 0.55, ease: 'back.out(1.5)' }, tp);
+      qa('.l', E(id + '-p' + k)).forEach(function (l, i) { ft(l, { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: 'power2.out' }, tp + 0.4 + i * 0.22); });
+      ft(E(id + '-p' + k).querySelector('.mk'), { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: 'power2.inOut' }, tp + 0.85);
+      var st1 = E(id + '-st' + k);
+      ft(st1, { scale: 2.6, opacity: 0, rotation: -30 }, { scale: 1, opacity: 1, rotation: -12, duration: 0.2, ease: 'power4.in' }, ts - 0.1);
+      ft(st1.querySelector('.draw'), { strokeDashoffset: 101 }, { strokeDashoffset: 0, duration: 0.3, ease: 'power2.out' }, ts + 0.1);
+      ft(p, { y: 0 }, { y: 10, duration: 0.07, yoyo: true, repeat: 3, ease: 'none' }, ts + 0.1);
+      burst(root, 470, 150, ts + 0.1, 6, ['#34d399', '#fbbf24', '#8f7dff']);
+      if (nxt !== undefined) ft(p, { x: 0, opacity: 1 }, { x: -620, rotation: -14, opacity: 0, duration: 0.5, ease: 'power3.in' }, nxt - 0.1);
+    });
+  };
+  M.question = function (id, S, root, t0, end) {
+    var q = '#' + id + '-q';
+    st(q, { svgOrigin: '0 0', transformOrigin: '50% 100%' }, 0);
+    ft(q, { y: -300, scaleY: 1.2, opacity: 0 }, { y: 0, scaleY: 1, opacity: 1, duration: 0.9, ease: 'bounce.out' }, S.drop);
+    ft(q, { scaleX: 1 }, { scaleX: 1.25, scaleY: 0.78, duration: 0.09, yoyo: true, repeat: 1, ease: 'power2.out' }, S.drop + 0.34);
+    S.jumps.forEach(function (t, i) {
+      ft(q, { y: 0, rotation: 0 }, { y: -80, rotation: i % 2 ? 7 : -7, duration: 0.3, ease: 'power2.out' }, t);
+      ft(q, { y: -80 }, { y: 0, rotation: 0, duration: 0.55, ease: 'bounce.out' }, t + 0.3);
+      ft('#' + id + '-qr' + (i % 2), { scale: 0.4, opacity: 0.7 }, { scale: 2.1, opacity: 0, duration: 0.8, ease: 'power1.out' }, t + 0.55);
+    });
+    ['q1', 'q2', 'q3'].forEach(function (k, i) {
+      var e = '#' + id + '-' + k, t = S.pops[i] === undefined ? t0 + 1 + i * 0.4 : S.pops[i];
+      ft(e, { scale: 0, rotation: -40, opacity: 0 }, { scale: 1, rotation: i % 2 ? 14 : -14, opacity: 1, duration: 0.5, ease: 'back.out(2.6)' }, t);
+      yoyo(e, { y: 0 }, { y: -14 - i * 4 }, t + 0.5, end, 0.35 + i * 0.05);
+    });
+  };
+
   B.hook = function (sc, card) {
     var id = sc.id, b = sc.beats, d = sc.data, t0 = sc.ready;
     var words = qa('#' + id + '-title .wd');
-    ft(words, { y: 26, scale: 0.86 }, { y: 0, scale: 1, duration: 0.42, stagger: 0.055, ease: 'back.out(2.2)' }, t0);
-    // onda sulle parole del titolo, a intervalli
-    for (var k = 0, t = t0 + 1.7; t < sc.end - 0.8; k++, t += 2.1) {
-      ft(words, { y: 0 }, { y: -9, duration: 0.24, stagger: 0.07, yoyo: true, repeat: 1, ease: 'sine.inOut' }, t);
+    // le parole entrano mentre la voce le pronuncia; ognuna «sbatte» dentro la card
+    words.forEach(function (w, i) {
+      var t = b.words[i] === undefined ? t0 + i * 0.3 : b.words[i];
+      st(w, { opacity: 0 }, 0);
+      ft(w, { y: 70, scale: 1.9, rotation: i % 2 ? 5 : -5, opacity: 0 }, { y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.34, ease: 'back.out(2.2)' }, t);
+    });
+    // onda sul titolo completo, a intervalli
+    var lastIn = b.words.length ? b.words[b.words.length - 1] + 0.5 : t0 + 1;
+    for (var t = lastIn + 0.8; t < sc.end - 0.8; t += 2.0) {
+      ft(words, { y: 0 }, { y: -10, duration: 0.2, stagger: 0.05, yoyo: true, repeat: 1, ease: 'sine.inOut' }, t);
     }
-    var kick = E(id + '-kick'); if (kick) ft(kick, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' }, t0);
-    var shine = E(id + '-shine');
-    if (shine) {
-      st(shine, { opacity: 1 }, 0);
-      ft(shine, { x: -320 }, { x: 1000, duration: 0.95, ease: 'power2.inOut', repeat: Math.max(1, Math.ceil((sc.end - t0 - 0.4) / 1.9) - 1), repeatDelay: 0.95 }, t0 + 0.4);
+    var kick = E(id + '-kick'); if (kick) ft(kick, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, t0);
+    // zoom deciso nel primo secondo: la card schiaccia dentro e il mondo dietro la segue
+    if (sc.i === 0) {
+      ft(card, { scale: 1.16 }, { scale: 1, duration: 0.55, ease: 'power4.out' }, 0);
+      ft('#punch', { scale: 1 }, { scale: 1.2, duration: 0.3, ease: 'power3.out' }, 0.12);
+      ft('#punch', { scale: 1.2 }, { scale: 1, duration: 0.75, ease: 'power2.inOut' }, 0.42);
+    }
+    if (b.motif) {
+      var root = E(id + '-mot');
+      M[d.motif](id, b.motif, root, t0, sc.end, card);
+      ft(root, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, t0 + 0.05);
     }
     for (var i = 0; i < d.n; i++) {
       var o = E(id + '-o' + i), ti = b.optIn[i];
@@ -286,10 +500,14 @@
     ft(E(id + '-panel'), { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' }, t0);
     ft(E(id + '-kick'), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' }, t0 + 0.05);
     ft(E(id + '-wrap'), { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, t0 + 0.12);
-    st(E(id + '-val'), { textContent: fmt(0, d.decimals) }, 0);
-    counter(E(id + '-val'), c0, c1 - c0, 0, d.value, d.decimals);
+    if (d.text) {
+      ft(E(id + '-val'), { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(2)' }, c0);
+      st(E(id + '-val'), { opacity: 0 }, 0);
+    } else {
+      counter(E(id + '-val'), c0, c1 - c0, 0, d.value, d.decimals);
+    }
     ft(E(id + '-line'), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'power3.out' }, c1);
-    ft(E(id + '-unit'), { y: 0, scale: 1 }, { y: -10, scale: 1.15, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' }, c1);
+    if (E(id + '-unit')) ft(E(id + '-unit'), { y: 0, scale: 1 }, { y: -10, scale: 1.15, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' }, c1);
     if (b.note) ft(E(id + '-note'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, b.note);
     // anelli che si espandono dal numero, a ripetizione
     ping(E(id + '-ring'), c1, sc.end, 1.4, { scale: 0.62, opacity: 0.7 }, { scale: 1.6, opacity: 0 });
@@ -307,7 +525,6 @@
       var bar = E(id + '-bar' + i), val = E(id + '-val' + i), cv = val.querySelector('.cv'), h = parseFloat(bar.style.height), at = T[i];
       ft(bar, { scaleY: 0 }, { scaleY: 1, duration: b.dur, ease: 'power3.out' }, at);
       ft(val, { opacity: 0, y: h }, { opacity: 1, y: 0, duration: b.dur, ease: 'power3.out' }, at);
-      st(cv, { textContent: fmt(0, d.decimals[i]) }, 0);
       counter(cv, at, b.dur, 0, d.values[i], d.decimals[i]);
       ft(E(id + '-lbl' + i), { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, at + 0.15);
       var nt = E(id + '-note' + i); if (nt) ft(nt, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, at + 0.4);
@@ -334,8 +551,7 @@
     ft(E(id + '-ring'), { opacity: 0, scale: 0.7, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(1.6)' }, t0 + 0.05);
     ft(E(id + '-center'), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, t0 + 0.15);
     ft(E(id + '-arc'), { strokeDashoffset: d.C }, { strokeDashoffset: d.dashOffset, duration: a1 - a0, ease: 'power3.inOut' }, a0);
-    st(E(id + '-n'), { textContent: '0' }, 0);
-    counter(E(id + '-n'), a0, a1 - a0, 0, d.value, 0, function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; });
+    counter(E(id + '-n'), a0, a1 - a0, 0, d.value, d.decimals, function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; });
     // la perla bianca segue l'arco e poi gira all'infinito (finito: ripetuta fino a fine scena)
     st(E(id + '-orb'), { svgOrigin: '0 0', rotation: 0 }, 0);
     ft(E(id + '-orb'), { rotation: 0 }, { rotation: d.value * 3.6, duration: a1 - a0, ease: 'power3.inOut' }, a0);
@@ -355,9 +571,9 @@
     var cal = E(id + '-cal');
     ft(cal, { opacity: 0, y: -640, rotation: -14 }, { opacity: 1, y: 0, rotation: 0, duration: 0.9, ease: 'bounce.out' }, b.drop);
     var day = E(id + '-day'), dn = sc.data.day;
-    st(day, { textContent: '1' }, 0);
-    var n = Math.ceil((b.roll[1] - b.roll[0]) / STEP);
-    for (var k = 0; k <= n; k++) { var x = k / n; st(day, { textContent: String(1 + Math.round((dn - 1) * (1 - Math.pow(1 - x, 3)))) }, b.roll[0] + k * (b.roll[1] - b.roll[0]) / n); }
+    var n = Math.ceil((b.roll[1] - b.roll[0]) / STEP), dItems = [{ t: 0, s: '1' }];
+    for (var k = 0; k <= n; k++) { var x = k / n; dItems.push({ t: b.roll[0] + k * (b.roll[1] - b.roll[0]) / n, s: String(k === n ? dn : 1 + Math.round((dn - 1) * (1 - Math.pow(1 - x, 3)))) }); }
+    textSteps(day, dItems);
     ft(E(id + '-ell'), { strokeDashoffset: 101, opacity: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out' }, b.mark);
     ft(E(id + '-mark'), { scale: 1, transformOrigin: '50% 50%' }, { scale: 1.06, duration: 0.45, yoyo: true, repeat: Math.max(1, reps(b.mark + 0.6, sc.end, 0.45)), ease: 'sine.inOut' }, b.mark + 0.6);
     yoyo(cal, { rotation: 0 }, { rotation: 2.2 }, b.mark + 0.3, sc.end, 0.55);
@@ -448,19 +664,38 @@
   };
 
   B.ranking = function (sc, card) {
-    var id = sc.id, b = sc.beats, n = sc.data.n;
-    ft(E(id + '-kick'), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' }, sc.ready);
-    for (var i = 0; i < n; i++) {
-      var r = E(id + '-r' + i), t = b.rows[i], nb = E(id + '-n' + i);
-      ft(r, { opacity: 0, x: 140, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.55, ease: 'back.out(1.5)' }, t);
+    var id = sc.id, b = sc.beats, d = sc.data, t0 = sc.ready;
+    var GLOW = '0 0 0 6px rgba(83,58,253,.6), 0 12px 28px rgba(83,58,253,.4)', NOGLOW = '0 0 0 0px rgba(83,58,253,0), 0 0 0 rgba(83,58,253,0)';
+    ft(E(id + '-kick'), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' }, t0);
+    // posizioni già svelate nelle scene precedenti: restano in elenco, attenuate
+    d.before.forEach(function (rank, i) {
+      var at = t0 + 0.1 + i * 0.07;
+      ft(E(id + '-r' + rank), { opacity: 0, x: 60, scale: 0.94 }, { opacity: 0.6, x: 0, scale: 1, duration: 0.4, ease: 'back.out(1.4)' }, at);
+      st(E(id + '-g' + rank), { opacity: 0 }, at);
+    });
+    var times = d.mine.map(function (r) { return b.times[r]; });
+    d.mine.forEach(function (rank, k) {
+      var r = E(id + '-r' + rank), g = E(id + '-g' + rank), nb = E(id + '-n' + rank), t = times[k], tn = k + 1 < times.length ? times[k + 1] : null;
+      // il posto vuoto pulsa finché la voce non lo nomina
+      // (cicli interi che finiscono PRIMA di `t`: un tween ancora attivo dopo `t` batterebbe l'opacità 0 dell'istante t)
+      var pulses = Math.floor((t - (t0 + 0.25)) / 0.9);
+      if (pulses >= 1) ft(g, { opacity: 0.55 }, { opacity: 1, duration: 0.45, yoyo: true, repeat: pulses * 2 - 1, ease: 'sine.inOut' }, t0 + 0.2);
+      st(g, { opacity: 0 }, t);
+      ft(r, { opacity: 0, x: 150, scale: 0.9 }, { opacity: 1, x: 0, scale: 1.04, duration: 0.5, ease: 'back.out(1.5)' }, t);
       ft(nb, { scale: 0.2, rotation: -120 }, { scale: 1, rotation: 0, duration: 0.5, ease: 'back.out(2.4)' }, t + 0.08);
-      if (i !== 0) { yoyo(r, { rotation: 0 }, { rotation: (i % 2 ? 0.9 : -0.9) }, t + 1.0 + i * 0.11, sc.end, 0.7); }
-    }
-    // la prima posizione: corona, pulsazione, scintillio e coriandoli nella card
-    var first = E(id + '-r0'), tw = b.win, crown = E(id + '-crown');
+      ft(r, { boxShadow: NOGLOW }, { boxShadow: GLOW, duration: 0.2 }, t + 0.1);
+      var stopAt = tn === null ? sc.end : tn - 0.1;
+      if (rank !== 1) yoyo(r, { scale: 1.04 }, { scale: 1.07 }, t + 0.6, stopAt, 0.4);
+      // quando arriva la posizione dopo, questa si attenua
+      if (tn !== null) ft(r, { opacity: 1, scale: 1.04, boxShadow: GLOW }, { opacity: 0.6, scale: 1, boxShadow: NOGLOW, duration: 0.3 }, tn);
+    });
+    // la prima posizione: corona, pulsazione, scintillio e coriandoli nella card (solo se questa scena la svela)
+    if (!d.hasFirst) return;
+    var first = E(id + '-r1'), tw = b.win, crown = E(id + '-crown');
     ft(crown, { opacity: 0, y: -120, rotation: -40 }, { opacity: 1, y: 0, rotation: -16, duration: 0.8, ease: 'bounce.out' }, tw + 0.3);
     yoyo(crown, { rotation: -16 }, { rotation: -6 }, tw + 1.2, sc.end, 0.4);
-    ft(first, { scale: 1 }, { scale: 1.035, duration: 0.14, yoyo: true, repeat: 1, ease: 'power2.out' }, tw + 0.2);
+    ft(first, { scale: 1.04 }, { scale: 1.09, duration: 0.14, yoyo: true, repeat: 1, ease: 'power2.out' }, tw + 0.2);
+    yoyo(first, { scale: 1.04 }, { scale: 1.065 }, tw + 0.9, sc.end, 0.4);
     var conf = E(id + '-conf'), cols = ['#533afd', '#fbbf24', '#34d399', '#f472b6', '#38bdf8'];
     var N = 28;
     for (var k = 0; k < N; k++) {
@@ -534,6 +769,8 @@
         var ck2 = E(id + '-ck' + j), r2 = E(id + '-r' + j);
         ft(ck2, { scale: 1 }, { scale: 1.3, duration: 0.16, yoyo: true, repeat: 1, ease: 'power2.out' }, at);
         ft(r2, { backgroundColor: '#f8fafc' }, { backgroundColor: '#ebe7ff', duration: 0.2, yoyo: true, repeat: 1 }, at);
+        ft(r2, { x: 0 }, { x: 14, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' }, at);
+        ft(r2.querySelector('.rc-b'), { scale: 1 }, { scale: 1.25, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' }, at);
         var c2 = centerIn(ck2, card); popSpark(mkSpark(card, c2.x, c2.y - 30, '#34d399', 30), at + 0.05, 0.6);
       }
     }
@@ -568,13 +805,23 @@
       yoyo('#o-c' + i, { y: 0 }, { y: -7 }, t + 0.6, TOTAL, 0.5 + i * 0.07);
     });
     var cf = E('confetti');
+    // i coriandoli non passano mai sulle righe di testo: ai lati cadono per tutta l'altezza,
+    // al centro cadono solo sopra la fascia del testo (e svaniscono) oppure solo sotto (e compaiono)
+    var Z = O.zone;
     PLAN.confetti.forEach(function (c, i) {
       var el = document.createElement('i');
-      el.style.cssText = 'left:' + c.x + 'px;width:' + c.w + 'px;height:' + c.h + 'px;background:' + c.color + ';border-radius:' + (c.round ? '50%' : '3px');
+      var side = c.x >= Z.right || c.x <= Z.left - 20, top = !side && i % 2 === 0;
+      var x = side ? (c.x <= Z.left - 20 ? Math.max(8, Math.min(c.x, Z.left - 50)) : Math.max(Z.right + 20, Math.min(c.x, 1050))) : Math.max(Z.left + 10, c.x);
+      el.style.cssText = 'left:' + x + 'px;width:' + c.w + 'px;height:' + c.h + 'px;background:' + c.color + ';border-radius:' + (c.round ? '50%' : '3px');
       cf.appendChild(el);
       var t0 = a + c.delay;
-      var dur = c.dur, loops = Math.max(0, Math.ceil((TOTAL - t0) / dur) - 1);
-      ft(el, { y: -60, rotation: 0, opacity: 1, x: 0 }, { y: 1990, rotation: c.rot, x: c.sway, opacity: 1, duration: dur, repeat: Math.min(loops, 3), ease: 'none' }, t0);
+      var y0 = side ? -60 : (top ? -60 : Z.bottom + 6), y1 = side ? 1990 : (top ? Z.top - 24 : 1990);
+      var dur = c.dur * (y1 - y0) / 2050 + 0.6, sway = side ? Math.max(-26, Math.min(26, c.sway)) : c.sway;
+      var rep = Math.min(Math.max(0, Math.ceil((TOTAL - t0) / dur) - 1), 6);
+      if (side) st(el, { opacity: 1 }, t0);
+      ft(el, { y: y0, rotation: 0, x: 0 }, { y: y1, rotation: c.rot, x: sway, duration: dur, repeat: rep, ease: 'none' }, t0);
+      if (top) ft(el, { opacity: 1 }, { opacity: 0, duration: dur, repeat: rep, ease: 'power4.in' }, t0);
+      if (!side && !top) ft(el, { opacity: 0 }, { opacity: 1, duration: dur, repeat: rep, ease: 'power1.out' }, t0);
     });
     // la scena resta viva: due scintille che girano attorno al bottone
     var o = E('o-btn').getBoundingClientRect();
@@ -615,5 +862,7 @@
 
   window.__timelines = window.__timelines || {};
   window.__timelines.main = tl;
+  // il primo fotogramma deve essere già nello stato del tempo 0 (un seek(0) da 0 non renderizza): avanti di un passo e indietro
+  tl.seek(STEP);
   tl.seek(0);
 }());

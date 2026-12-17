@@ -2,12 +2,13 @@
 // agli eventi + musica opzionale con ducking, poi loudnorm a due passaggi.
 // L'audio NON passa dal renderer (che alzerebbe il livello di ~3 dB): si renderizza
 // il video muto e si fa il mux con ffmpeg; il livello si misura sull'MP4 finale.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ffmpeg, measureLoudness } from './media.mjs';
 import { run } from './hf.mjs';
 import { writeWav } from './wav.mjs';
+import { CONFIG } from './config.mjs';
 
 export const LEAD_SILENCE_SEC = 0.3;
 export const SFX_SR = 44100;
@@ -60,6 +61,31 @@ export function renderSfxTrack(events, durationSec, { dir = SFX_DIR, baseGain = 
   return { samples: out, placed };
 }
 
+/** Peso massimo del file finale (MP4 con audio) e margine di sicurezza sul calcolo. */
+export const MAX_BYTES = CONFIG.checks.maxBytes;
+const AUDIO_KBPS = 160;
+
+/**
+ * Ricodifica il video del renderer (qualità «standard», 20+ MB) in H.264 per stare sotto MAX_BYTES:
+ * CRF con tetto di bitrate ricavato dalla durata, tune animation (grafica piatta a bordi netti).
+ * Se il risultato sfora, abbassa il tetto e riprova (max 3 volte).
+ */
+export async function encodeVideo({ videoPath, outPath, durationSec, maxBytes = MAX_BYTES }) {
+  const budgetKbps = Math.floor(((maxBytes * 0.93) * 8) / 1000 / durationSec - AUDIO_KBPS - 40);
+  let cap = Math.min(5200, Math.max(700, budgetKbps));
+  let bytes = 0;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    // il fotogramma 0 del renderer può uscire in uno stato non ancora «cercato» (corsa col caricamento della pagina):
+    // lo sostituisce il fotogramma 1 (33 ms di scarto, nessun cambio di durata)
+    await ffmpeg(['-y', '-i', videoPath, '-an', '-filter_complex', '[0:v]trim=start_frame=1,setpts=PTS-STARTPTS[rest];[0:v]trim=start_frame=1:end_frame=2,setpts=PTS-STARTPTS[first];[first][rest]concat=n=2:v=1:a=0,fps=30[v]', '-map', '[v]', '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '19', '-maxrate', `${cap}k`, '-bufsize', `${cap * 2}k`, '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', '30', '-g', '60', '-movflags', '+faststart', outPath]);
+    bytes = statSync(outPath).size;
+    const audioBytes = (AUDIO_KBPS * 1000 / 8) * durationSec;
+    if (bytes + audioBytes <= maxBytes * 0.97) break;
+    cap = Math.floor(cap * 0.85);
+  }
+  return { bytes, maxrateKbps: cap };
+}
+
 async function loudnormMeasure(input, filterPre, target) {
   const af = `${filterPre ? `${filterPre},` : ''}loudnorm=I=${target.I}:TP=${target.TP}:LRA=11:print_format=json`;
   const r = await run(FF, ['-hide_banner', '-nostdin', ...input, '-af', af, '-f', 'null', '-'], { timeoutMs: 300000 });
@@ -70,11 +96,11 @@ async function loudnormMeasure(input, filterPre, target) {
 }
 
 /**
- * Colonna sonora finale in AAC dentro l'MP4 (video copiato, faststart).
+ * Colonna sonora finale in AAC dentro l'MP4 (video ricodificato < 12 MB, faststart).
  * @param {{videoPath:string, voicePadded:string, sfxEvents:object[], durationSec:number, outPath:string, workDir:string, music?:string|null, targetLufs?:number}} o
  * @returns {Promise<{loudness:{integratedLufs:number,truePeakDb:number}, attempts:number, sfxPlaced:number, music:boolean}>}
  */
-export async function muxAudio({ videoPath, voicePadded, sfxEvents, durationSec, outPath, workDir, music = null, targetLufs = -14 }) {
+export async function muxAudio({ videoPath, voicePadded, sfxEvents, durationSec, outPath, workDir, music = null, targetLufs = CONFIG.checks.lufs.target }) {
   const sfx = renderSfxTrack(sfxEvents, durationSec);
   const sfxWav = path.join(workDir, 'sfx-track.wav');
   writeWav(sfxWav, sfx.samples, SFX_SR);
@@ -94,6 +120,9 @@ export async function muxAudio({ videoPath, voicePadded, sfxEvents, durationSec,
   const mixWav = path.join(workDir, 'mix.wav');
   await ffmpeg(['-y', ...inputs, '-filter_complex', graph, '-map', '[mix]', '-c:a', 'pcm_s16le', '-ar', '48000', mixWav]);
 
+  // il video si ricodifica UNA volta (peso < 12 MB); poi le prove di loudness copiano il flusso già pronto
+  const enc = await encodeVideo({ videoPath, outPath: path.join(workDir, 'video-enc.mp4'), durationSec });
+  videoPath = path.join(workDir, 'video-enc.mp4');
   let attempt = 0; let target = { I: targetLufs, TP: -2 }; let last = null;
   while (attempt < 3) {
     attempt++;
@@ -105,7 +134,7 @@ export async function muxAudio({ videoPath, voicePadded, sfxEvents, durationSec,
     if (Math.abs(dI) <= 0.5 && last.truePeakDb <= -1.2) break;
     target = { I: target.I - dI, TP: Math.min(target.TP, -1.5) - (last.truePeakDb > -1.2 ? 0.8 : 0) };
   }
-  return { loudness: last, attempts: attempt, sfxPlaced: sfx.placed, music: Boolean(music) };
+  return { loudness: last, attempts: attempt, sfxPlaced: sfx.placed, music: Boolean(music), video: enc };
 }
 
 export { writeFileSync };

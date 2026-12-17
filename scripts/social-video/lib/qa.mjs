@@ -4,17 +4,21 @@ import { transcriptCoverage, normToken, tokenize } from './align.mjs';
 import { CARD } from './scenes.mjs';
 import { detectSilences, grayFrames, isFaststart, measureLoudness, probe } from './media.mjs';
 import { runHyperframes } from './hf.mjs';
+import { CONFIG } from './config.mjs';
 
+const CK = CONFIG.checks;
 export const LIMITS = Object.freeze({
-  durationSec: { min: 25, max: 90 },
+  durationSec: { min: CK.durationSec.min, max: CK.durationSec.max },
   width: 1080, height: 1920, fps: 30,
-  lufs: { target: -14, tolerance: 1 },
-  truePeakMaxDb: -1,
-  uniformFrameMaxSec: 0.3,
-  cardStaticMaxSec: 1.8,
-  cardBlankMaxSec: 0.3,
-  asrMinCoverage: 0.9,
-  flashesPerSecMax: 3,
+  lufs: { target: CK.lufs.target, tolerance: CK.lufs.tolerance },
+  truePeakMaxDb: CK.truePeakMaxDb,
+  uniformFrameMaxSec: CK.uniformFrameMaxSec,
+  cardStaticMaxSec: CK.cardStaticMaxSec,
+  hookWindowSec: CK.hookWindowSec,
+  hookStaticMaxSec: CK.hookStaticMaxSec,
+  cardBlankMaxSec: CK.cardBlankMaxSec,
+  asrMinCoverage: CK.asrMinCoverage,
+  flashesPerSecMax: CK.flashesPerSecMax,
 });
 
 const round = (n, d = 3) => Math.round(n * 10 ** d) / 10 ** d;
@@ -92,6 +96,20 @@ export function staticAnalysis(frames, { fps, windowSec = null, pixelDelta = 24,
   if (end - last > maxGap) { maxGap = end - last; gapAt = last; }
   const longBlank = blank.filter(([a, b]) => b - a > minHoldSec);
   return { maxStaticSec: round(maxGap, 2), maxStaticAt: round(gapAt, 2), changeCount: changes.length, changes, blankSpans: longBlank, maxBlankSec: round(longBlank.reduce((m, [a, b]) => Math.max(m, b - a), 0), 2) };
+}
+
+/**
+ * Gancio: nei primi `windowSec` secondi la card non resta ferma più di `hookStaticMaxSec`.
+ * Stessa soglia di pixel del controllo generale (nessuno «shine» nel gancio: un luccichio non
+ * conterebbe come movimento di contenuto, e il gancio non ne usa).
+ */
+export function hookWindow(frames, fps, { windowSec = LIMITS.hookWindowSec, ...opts } = {}) {
+  const n = Math.min(frames.frames, Math.floor(windowSec * fps));
+  return staticAnalysis({ data: frames.data.subarray(0, n * frames.frameSize), frameSize: frames.frameSize, frames: n }, { fps, ...opts });
+}
+export function checkHookMotion(an) {
+  const ok = an.maxStaticSec <= LIMITS.hookStaticMaxSec && an.maxBlankSec <= LIMITS.cardBlankMaxSec;
+  return mkCheck('gancio: movimento nei primi 6 s', ok, `tempo statico massimo ${an.maxStaticSec} s nella card (da ${an.maxStaticAt} s; limite ${LIMITS.hookStaticMaxSec}), ${an.changeCount} cambi visibili in ${LIMITS.hookWindowSec} s`, { maxStaticSec: an.maxStaticSec, maxStaticAt: an.maxStaticAt, changeCount: an.changeCount });
 }
 
 /** Zona card: nessun intervallo > 1,8 s senza variazione visibile e nessuna card vuota > 0,3 s. */
@@ -173,7 +191,9 @@ export async function runVideoChecks(video, { fps = 30 } = {}) {
   // la card compare da ~0,25 s; si misura da lì in poi
   const an = staticAnalysis(card, { fps: 15 });
   checks.push(checkCardStaticity(an));
-  return { info, loud, checks, cardAnalysis: an };
+  const hookAn = hookWindow(card, 15);
+  checks.push(checkHookMotion(hookAn));
+  return { info, loud, checks, cardAnalysis: an, hookAnalysis: hookAn };
 }
 
 /** Lint e verifiche di layout/contrasto/safe-zone di HyperFrames: devono dare 0 errori. */
