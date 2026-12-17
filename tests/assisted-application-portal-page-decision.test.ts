@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { agreedPageState, pageReader, PORTAL_STATE_ROUTES, readPortalPage } from '../scripts/assisted-application/lib/portal/page-decision.mjs';
+import { agreedPageState, pageFingerprint, pageReader, PORTAL_STATE_ROUTES, readPortalPage } from '../scripts/assisted-application/lib/portal/page-decision.mjs';
 import { decide } from '../functions/src/lib/decisionModel.js';
 
 // Texts, names and numbers are invented.
@@ -64,13 +64,28 @@ describe('the decision model on a page the rules could not name', () => {
     expect(known).toContain('anna@example.test');
   });
 
-  it('reads a page address once per run', async () => {
+  it('reads a page once per address and content, and again when the content changes at the same address', async () => {
     const read = vi.fn(async () => ({ state: 'form' }));
     const reader = pageReader(read as any);
-    await reader('https://portal.example/a', { text: '1' }, {});
-    await reader('https://portal.example/a', { text: '2' }, {});
-    await reader('https://portal.example/b', { text: '3' }, {});
+    await reader('https://portal.example/a', { text: 'Passo 1' }, {});
+    await reader('https://portal.example/a', { text: 'Passo   1\n' }, {});
+    expect(read).toHaveBeenCalledTimes(1);
+    await reader('https://portal.example/a', { text: 'Passo 2' }, {});
     expect(read).toHaveBeenCalledTimes(2);
+    await reader('https://portal.example/b', { text: 'Passo 1' }, {});
+    expect(read).toHaveBeenCalledTimes(3);
+    expect(pageFingerprint('u', 'a  b')).toBe(pageFingerprint('u', ' a b '));
+    expect(pageFingerprint('u', 'a b')).not.toBe(pageFingerprint('v', 'a b'));
+  });
+
+  it('stops reading after the cap of one run', async () => {
+    const read = vi.fn(async () => ({ state: 'form' }));
+    const reader = pageReader(read as any, { maxReads: 3 });
+    for (let step = 1; step <= 5; step += 1) await reader('https://portal.example/a', { text: `Passo ${step}` }, {});
+    expect(read).toHaveBeenCalledTimes(3);
+    expect(await reader('https://portal.example/a', { text: 'Passo 9' }, {})).toBeNull();
+    // A page already read still answers.
+    expect(await reader('https://portal.example/a', { text: 'Passo 1' }, {})).toEqual({ state: 'form' });
   });
 });
 

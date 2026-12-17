@@ -49,7 +49,7 @@ describe('the panel row of each use', () => {
       sent('too-fresh', { created_at: new Date(NOW - 2 * 60 * 60 * 1000) }),
       sent('below', { confidence: 0.6 }),
     ];
-    expect(sentRefsToCheck(records, { nowMs: NOW }).sort()).toEqual(['below', 'missing-order', 'ok', 'wrong']);
+    expect(sentRefsToCheck(records, { nowMs: NOW }).sort()).toEqual(['missing-order', 'ok', 'wrong']);
     const stats = buildDecisionStats({ nowMs: NOW, records, orderSent: new Map([['ok', true], ['wrong', false], ['below', false], ['too-fresh', false]]) });
     const page = stats.uses.find((row: any) => row.use === 'portal_page')!;
     expect(page.falseSent).toEqual({ checked: 2, wrong: 1 });
@@ -79,5 +79,31 @@ describe('the endpoint read', () => {
     const page = result.body.stats.uses.find((row: any) => row.use === 'portal_page');
     expect(page).toMatchObject({ mode: 'shadow', cases: 2, falseSent: { checked: 2, wrong: 1 } });
     expect(JSON.stringify(result.body)).not.toContain('order_a');
+  });
+
+  const dbWith = (docs: any[], orders: Record<string, any>, batches: number[] = []) => ({
+    collection: (name: string) => (name === 'decision_shadow'
+      ? { where: () => ({ limit: (count: number) => ({ get: async () => ({ docs: docs.slice(0, count) }) }) }) }
+      : { doc: (id: string) => ({ id }) }),
+    getAll: async (...refs: Array<{ id: string }>) => {
+      batches.push(refs.length);
+      return refs.map((ref) => ({ exists: Boolean(orders[ref.id]), data: () => orders[ref.id] }));
+    },
+  });
+
+  it('reads every eligible order, in bounded batches: 201 readings, 201 orders, one not sent', async () => {
+    const docs = Array.from({ length: 201 }, (_, index) => ({ data: () => portal({ model_outcome: 'submitted', ref: `order_${index}` }) }));
+    const orders: Record<string, any> = Object.fromEntries(docs.map((_, index) => [`order_${index}`, { submissionStatus: index === 200 ? 'in_progress' : 'submitted' }]));
+    const batches: number[] = [];
+    const result = await handleDecisionStats(dbWith(docs, orders, batches), { nowMs: NOW });
+    const page = result.body.stats.uses.find((row: any) => row.use === 'portal_page');
+    expect(page.falseSent).toEqual({ checked: 201, wrong: 1 });
+    expect(batches).toEqual([100, 100, 1]);
+  });
+
+  it('is partial only when there are more records than the cap', async () => {
+    const make = (count: number) => Array.from({ length: count }, () => ({ data: () => record({}) }));
+    expect((await handleDecisionStats(dbWith(make(5000), {}), { nowMs: NOW })).body.stats.partial).toBe(false);
+    expect((await handleDecisionStats(dbWith(make(5001), {}), { nowMs: NOW })).body.stats.partial).toBe(true);
   });
 });

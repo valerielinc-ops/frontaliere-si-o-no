@@ -55,6 +55,9 @@ function UseCard({ row, minCases }: { row: AssistedApplicationDecisionStatsRow; 
 
 /** Pure view of the server's sums, so the test renders it without the endpoint. */
 export function DecisionStatsView({ stats }: { stats: AssistedApplicationDecisionStats }) {
+  if (!Array.isArray(stats?.uses)) {
+    return <p role="status" className="text-sm text-subtle" data-testid="assisted-application-decision-stats">Numeri non disponibili.</p>;
+  }
   return (
     <div className="space-y-3" data-testid="assisted-application-decision-stats">
       {stats.partial && (
@@ -106,7 +109,11 @@ export function DecisionStatsPanel({ user }: { user: AuthLike }) {
           {loading ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <RefreshCw size={14} aria-hidden="true" />}
           Ricalcola
         </button>
-        {error && <p role="alert" className="rounded-stripe border border-danger-border bg-danger-subtle px-3 py-2 text-sm text-danger">{error}</p>}
+        {error && (
+          <p role="alert" className="rounded-stripe border border-danger-border bg-danger-subtle px-3 py-2 text-sm text-danger">
+            {error}{stats ? ' I numeri qui sotto sono della lettura precedente.' : ''}
+          </p>
+        )}
         {stats && <DecisionStatsView stats={stats} />}
         {!stats && loading && <p role="status" className="text-sm text-subtle">Calcolo in corso…</p>}
       </div>

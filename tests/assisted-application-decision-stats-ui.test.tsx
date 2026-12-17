@@ -1,6 +1,8 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
-import { DecisionStatsView } from '@/components/pages/AssistedApplicationDecisionStats';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+const service = vi.hoisted(() => ({ fetchStats: vi.fn() }));
+vi.mock('@/services/assistedApplicationAdminService', () => ({ fetchAssistedApplicationDecisionStats: service.fetchStats }));
+import { DecisionStatsPanel, DecisionStatsView } from '@/components/pages/AssistedApplicationDecisionStats';
 import { buildDecisionStats } from '../functions/src/assistedApplicationDecisionStats.js';
 
 afterEach(cleanup);
@@ -33,5 +35,25 @@ describe('«Modello di decisione» in the panel', () => {
     const stats = buildDecisionStats({ nowMs: NOW, records: [], partial: true }) as any;
     render(<DecisionStatsView stats={stats} />);
     expect(screen.getByRole('status').textContent).toContain('parziali');
+  });
+
+  it('says «non disponibile» instead of breaking when the sums have no uses', () => {
+    render(<DecisionStatsView stats={{} as any} />);
+    expect(screen.getByRole('status').textContent).toContain('non disponibili');
+  });
+
+  it('says the numbers are the previous reading when a refresh fails', async () => {
+    const stats = buildDecisionStats({ nowMs: NOW, records: [] }) as any;
+    service.fetchStats.mockReset().mockResolvedValueOnce(stats).mockRejectedValueOnce(new Error('Rete assente.'));
+    const { container } = render(<DecisionStatsPanel user={null as any} />);
+    const details = container.querySelector('details') as HTMLDetailsElement;
+    details.open = true;
+    fireEvent(details, new Event('toggle'));
+    await screen.findByTestId('assisted-application-decision-stats');
+    fireEvent.click(screen.getByRole('button', { name: /Ricalcola/ }));
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain('Rete assente.');
+    expect(alert.textContent).toContain('lettura precedente');
+    expect(screen.getByTestId('assisted-application-decision-stats')).toBeTruthy();
   });
 });

@@ -19,6 +19,8 @@ import { DECISION_SHADOW_COLLECTION, DECISION_USES, decisionThreshold, parseDeci
 
 export const DECISION_STATS_WINDOW_DAYS = 30;
 export const DECISION_STATS_MAX_RECORDS = 5000;
+/** Orders read per `getAll`. */
+export const DECISION_ORDER_BATCH = 100;
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** A record is judged against its order's final state only once this much time has passed. */
 export const DECISION_SETTLE_MS = DAY_MS;
@@ -44,12 +46,13 @@ function median(values) {
   return sorted.length % 2 ? sorted[middle] : Math.round((sorted[middle - 1] + sorted[middle]) / 2);
 }
 
-/** The records of the portal page that call for the order's final state: the ones the model read as «sent». */
+/** The orders whose final state is needed: the portal readings «sent» above the threshold, old enough to be judged. */
 export function sentRefsToCheck(records, { nowMs = Date.now() } = {}) {
   const spec = DECISION_STATS_USES.portal_page;
   return [...new Set((records || [])
     .filter((record) => record?.use === 'portal_page' && record.question === spec.question
       && record.model_outcome === spec.sentValue && record.ref
+      && Number(record.confidence) >= decisionThreshold('portal_page', record.locale)
       && millis(record.created_at) <= nowMs - DECISION_SETTLE_MS)
     .map((record) => String(record.ref)))];
 }
@@ -111,21 +114,27 @@ export function buildDecisionStats({ records, orderSent = new Map(), modes = {},
  */
 export async function handleDecisionStats(db, { readSetting = async () => '', nowMs = Date.now(), ordersCollection = 'assisted_applications' } = {}) {
   const sinceDate = new Date(nowMs - DECISION_STATS_WINDOW_DAYS * DAY_MS);
+  // One row more than the cap: exactly the cap is not «partial».
   const snapshot = await db.collection(DECISION_SHADOW_COLLECTION)
-    .where('created_at', '>=', sinceDate).limit(DECISION_STATS_MAX_RECORDS).get();
-  const records = (snapshot.docs || []).map((doc) => doc.data() || {});
-  const refs = sentRefsToCheck(records, { nowMs }).slice(0, 200);
+    .where('created_at', '>=', sinceDate).limit(DECISION_STATS_MAX_RECORDS + 1).get();
+  const all = (snapshot.docs || []).map((doc) => doc.data() || {});
+  const partial = all.length > DECISION_STATS_MAX_RECORDS;
+  const records = all.slice(0, DECISION_STATS_MAX_RECORDS);
+  // Every eligible order, in bounded batches one after the other: a cut here would hide a false «sent».
+  const refs = sentRefsToCheck(records, { nowMs });
   const orderSent = new Map();
-  for (let index = 0; index < refs.length; index += 20) {
-    await Promise.all(refs.slice(index, index + 20).map(async (ref) => {
-      const doc = await db.collection(ordersCollection).doc(ref).get();
-      if (doc.exists) orderSent.set(ref, doc.data()?.submissionStatus === 'submitted');
-    }));
+  for (let index = 0; index < refs.length; index += DECISION_ORDER_BATCH) {
+    const docRefs = refs.slice(index, index + DECISION_ORDER_BATCH).map((ref) => db.collection(ordersCollection).doc(ref));
+    const docs = typeof db.getAll === 'function'
+      ? await db.getAll(...docRefs)
+      : await Promise.all(docRefs.map((docRef) => docRef.get()));
+    docs.forEach((doc, offset) => {
+      if (doc?.exists) orderSent.set(refs[index + offset], doc.data()?.submissionStatus === 'submitted');
+    });
   }
-  const modes = {};
-  for (const [use, definition] of Object.entries(DECISION_USES)) {
-    try { modes[use] = await readSetting(definition.setting); } catch { modes[use] = ''; }
-  }
-  const stats = buildDecisionStats({ records, orderSent, modes, nowMs, partial: records.length >= DECISION_STATS_MAX_RECORDS });
+  const settings = await Promise.all(Object.entries(DECISION_USES).map(async ([use, definition]) => {
+    try { return [use, await readSetting(definition.setting)]; } catch { return [use, '']; }
+  }));
+  const stats = buildDecisionStats({ records, orderSent, modes: Object.fromEntries(settings), nowMs, partial });
   return { status: 200, body: { ok: true, stats } };
 }

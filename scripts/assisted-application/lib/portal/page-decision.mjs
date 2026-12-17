@@ -17,6 +17,7 @@
  *             submitted    → look for the proof with today's checks (`proof`): never an outcome by itself
  */
 
+import { createHash } from 'node:crypto';
 import { decide as defaultDecide } from '../../../../functions/src/lib/decisionModel.js';
 import { PORTAL_PAGE_QUESTIONS } from '../../../../functions/src/lib/decisionQuestions.js';
 import { knownValuesOf } from '../../../../functions/src/lib/decisionKnown.js';
@@ -76,11 +77,23 @@ export async function readPortalPage({ text, locale = '', candidate = null, ref 
   }
 }
 
-/** One reading per page address and run: the second stop on the same page reuses the first answer. */
-export function pageReader(read = readPortalPage) {
+/** The most readings of the model in one run: a page that keeps changing must not call it forever. */
+export const PORTAL_PAGE_MAX_READS = 6;
+
+/** A page's identity for the run: its address and its text without the spaces (many portals change step at one address). */
+export function pageFingerprint(url, text) {
+  return `${url}\n${createHash('sha256').update(String(text || '').replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 24)}`;
+}
+
+/** One reading per page (address and content) and run, and at most `maxReads` readings: past that, null. */
+export function pageReader(read = readPortalPage, { maxReads = PORTAL_PAGE_MAX_READS } = {}) {
   const seen = new Map();
   return async (url, args, deps) => {
-    if (!seen.has(url)) seen.set(url, read(args, deps));
-    return seen.get(url);
+    const key = pageFingerprint(url, args?.text);
+    if (!seen.has(key)) {
+      if (seen.size >= maxReads) return null;
+      seen.set(key, read(args, deps));
+    }
+    return seen.get(key);
   };
 }

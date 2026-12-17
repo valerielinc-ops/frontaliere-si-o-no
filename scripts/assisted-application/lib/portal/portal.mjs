@@ -76,7 +76,7 @@ import { installPortalReplayFence } from './replay-fence.mjs';
 import { isBlankPageUrl } from './navigation-url.mjs';
 import { SUCCESS_FACTORS_HOST_RE } from './ats-recognize.mjs';
 import { supportingDocumentRole } from './document-role.mjs';
-import { pageReader } from './page-decision.mjs';
+import { pageFingerprint, pageReader } from './page-decision.mjs';
 
 function workdayPostingRouteMismatch(pageUrl, applyUrl, workdayApplicationEntryProven = false) {
   if (!isWorkdayTenantUrl(applyUrl)) return false;
@@ -14551,7 +14551,7 @@ export async function submitViaPortal(ctx) {
       text: await pageText(page).catch(() => ''), locale: ctx.language, candidate: ctx.candidate, ref: ctx.decisionRef || '',
     }, ctx.decisionDeps || {});
   };
-  // Pages the model read as a form or a review step: the run plans and fills them once instead of stopping.
+  // Pages (address and content) the model read as a form or a review step: the run plans and fills each once instead of stopping.
   const modelFormPages = new Set();
   // Where the runner stopped, for whoever takes over (encrypted with the rest of the evidence).
   const handoff = async (reason, metadata = {}) => {
@@ -15995,10 +15995,11 @@ export async function submitViaPortal(ctx) {
         }
         evidence.steps.at(-1).agentParked = String(agent.reason || 'PARKED: unable_to_continue').slice(0, 160);
         // The decision model reads the page as a form or a review step: the run plans and fills it once.
-        if (hint === 'application_stage_unknown' && !modelFormPages.has(page.url())) {
+        const formKey = hint === 'application_stage_unknown' ? pageFingerprint(page.url(), await pageText(page).catch(() => '')) : '';
+        if (formKey && !modelFormPages.has(formKey)) {
           const read = await modelPageRoute();
           if (read?.route === 'continue') {
-            modelFormPages.add(page.url());
+            modelFormPages.add(formKey);
             evidence.steps.at(-1).pageDecision = { state: read.state, confidence: read.confidence };
             pageEpoch += 1;
             snapshot = currentSnapshot;
@@ -16068,7 +16069,7 @@ export async function submitViaPortal(ctx) {
         && !destinationDiversionHint && currentApplicationSurface) {
         return await handoff('posting_mismatch');
       }
-      const needsAutonomousNavigation = Boolean(destinationDiversionHint) || (!currentAccountSurface && !modelFormPages.has(page.url()) && (Boolean(startupNavigationHint)
+      const needsAutonomousNavigation = Boolean(destinationDiversionHint) || (!currentAccountSurface && !modelFormPages.has(pageFingerprint(page.url(), currentText)) && (Boolean(startupNavigationHint)
         || ['posting_mismatch', 'unknown_apply'].includes(currentStage.kind)
         || (!currentApplicationSurface && !ctx.skipPostingCheck)));
       if (needsAutonomousNavigation) {
