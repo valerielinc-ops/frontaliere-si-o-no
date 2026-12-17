@@ -2606,14 +2606,34 @@ function expectedPostingIdentity({ applyUrl = '', postingUrl = '', sourceProtoco
 }
 
 function controlPostingIdentity(control) {
-  const direct = POSTING_ID_FIELDS.flatMap((field) => {
-    const value = control?.[field];
+  const direct = [];
+  const seenFieldNames = new Set();
+  for (const [key, value] of Object.entries(control || {})) {
+    const field = POSTING_ID_FIELDS.find((candidate) => candidate.toLowerCase() === key.toLowerCase());
+    if (!field) continue;
+    const canonicalName = field.toLowerCase();
+    if (seenFieldNames.has(canonicalName)) return null;
+    seenFieldNames.add(canonicalName);
+    if (value === null || value === undefined || value === '') continue;
     const explicit = normalizedPostingIdentity(value);
-    return explicit ? [explicit] : postingIdentityMarkers(value);
-  });
+    if (explicit) direct.push(explicit);
+    else {
+      const extracted = postingIdentityMarkers(value);
+      if (!extracted.length) return null;
+      direct.push(...extracted);
+    }
+  }
   const context = [control?.vacancyContext, control?.section, control?.context].flatMap(postingIdentityMarkers);
   const markers = [...new Set([...direct, ...context].map(normalizedPostingIdentity).filter(Boolean))];
   return markers.length > 1 ? null : markers[0] || '';
+}
+
+function applicationEntryIdentityMatchesPosting(control, context = {}) {
+  const identity = controlPostingIdentity(control);
+  if (identity === null) return false;
+  if (!identity) return true;
+  const expectedIdentity = expectedPostingIdentity(context);
+  return Boolean(expectedIdentity && identity === expectedIdentity);
 }
 
 /**
@@ -2648,9 +2668,9 @@ function applicationEntryBelongsToPosting(control, {
   sourceProtocol = null,
   job = {},
 } = {}) {
+  if (!applicationEntryIdentityMatchesPosting(control, { applyUrl, postingUrl, sourceProtocol, job })) return false;
   const identity = controlPostingIdentity(control);
   const expectedIdentity = expectedPostingIdentity({ applyUrl, postingUrl, sourceProtocol, job });
-  if (identity === null || (identity && identity !== expectedIdentity)) return false;
   const href = String(control?.href || '').trim();
   if (href && samePortalRoute(href, applyUrl, applyUrl)) {
     try {
@@ -2884,6 +2904,7 @@ function isSuccessFactorsCustomPostingRoute(snapshot = {}, context = {}) {
 }
 
 function successFactorsCustomPostingControlBelongs(control, snapshot, context = {}) {
+  if (!applicationEntryIdentityMatchesPosting(control, context)) return false;
   const href = String(control?.href || '').trim();
   const moduleBound = successFactorsPostingRouteBound({
     targetUrl: context.applyUrl,
@@ -2924,6 +2945,7 @@ function successFactorsCustomPostingEntries(snapshot, context) {
   ].filter((control) => control?.ariaHidden !== true && control?.behindDialog !== true);
   const candidates = controls.filter((control) => !control?.disabled
     && startsApplication(control?.text || control?.label)
+    && applicationEntryIdentityMatchesPosting(control, context)
     && !socialApplicationEntry(control));
   // Career Site Builder also uses a button named "Bewerben" as a menu toggle.
   // Leave that existing disclosure flow to its stricter menu-owner checks.
@@ -2972,7 +2994,9 @@ export function applicationEntryControls(snapshot = {}, context = {}) {
   const controls = [
     ...(Array.isArray(snapshot.buttons) ? snapshot.buttons : []),
     ...(Array.isArray(snapshot.links) ? snapshot.links : []),
-  ].filter((control) => control?.ariaHidden !== true && control?.behindDialog !== true);
+  ].filter((control) => control?.ariaHidden !== true && control?.behindDialog !== true
+    && (!startsApplication(control?.text || control?.label)
+      || applicationEntryIdentityMatchesPosting(control, context)));
   // A third-party sign-in («Apply with LinkedIn») cannot be completed by the
   // runner. A social item of an opened Apply menu is never an entry, and an
   // own entry always wins over a social one that merely comes first.
@@ -15865,9 +15889,23 @@ export async function submitViaPortal(ctx) {
               || workdayJobRoute(ctx.applyUrl)?.requisitionSlug || portalJobKey(ctx.applyUrl, sourceProtocol) || ''),
             postingUrl: ctx.postingUrl || '',
             applyUrl: ctx.applyUrl || '',
+            // A paired public detail/apply route proves the selected SuccessFactors
+            // vacancy. It lets the agent reject same-host generic search routes
+            // even when the model supplies a visible href or form submit.
+            selectedPostingRoutePairVerified: isSuccessFactorsPostingEntry({
+              applyUrl: ctx.applyUrl,
+              postingUrl: ctx.postingUrl || ctx.postingRouteProof?.postingUrl || '',
+              postingRouteProof: ctx.postingRouteProof,
+            }),
             diversionHint: applicationDiversionHint({ ...current, text: await pageText(page) }, { designatedUrls: declaredApplyUrlsOf(ctx.job) }),
             // The page IS the application page the posting itself names (declared apply URL) and asks for the position.
             designatedApplicationPage: isDesignatedGenericApplicationForm({ ...current, url: page.url() }, declaredApplyUrlsOf(ctx.job)),
+          },
+          publicAlertOnlyForPage: async targetPage => {
+            const targetSnapshot = await extractFields(targetPage, NAVIGATION).catch(() => null);
+            if (!targetSnapshot) return true;
+            return Boolean((targetSnapshot?.fields || []).length > 0
+              && publicJobDetailFieldsAreOnlyAlert(targetSnapshot));
           },
           reservedButtons,
           stopForAccountSurface: reservedButtons?.length ? null : shouldHandOffAccountSurface,

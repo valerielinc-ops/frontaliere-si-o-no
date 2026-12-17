@@ -166,6 +166,45 @@ describe('portal form binding identity', () => {
     })).toBe(false);
   });
 
+  it('requires the SuccessFactors public route pair and Apply card to carry the selected vacancy ID', () => {
+    const postingUrl = 'https://jobs.skyguide.ch/job/pilot/123456';
+    const applyUrl = 'https://jobs.skyguide.ch/talentcommunity/apply/123456';
+    const wrongApplyUrl = 'https://jobs.skyguide.ch/talentcommunity/apply/654321';
+    expect(isVerifiedPostingEntry({ applyUrl, postingUrl })).toBe(true);
+    expect(isVerifiedPostingEntry({ applyUrl: wrongApplyUrl, postingUrl })).toBe(false);
+    expect(isVerifiedPostingEntry({ applyUrl, postingUrl: postingUrl.replace('123456', '654321') })).toBe(false);
+
+    const context = {
+      applyUrl,
+      postingUrl,
+      job: { company: 'Skyguide', title: 'Pilot', reqId: '123456' },
+      allowSingleExternalApplicationEntry: true,
+    };
+    const snapshot = { url: postingUrl, fields: [], buttons: [], links: [] };
+    const selectedApply = { text: 'Apply now', href: applyUrl, reqId: '123456', frame: 0 };
+    expect(applicationEntryControls({ ...snapshot, links: [selectedApply] }, context)).toEqual([selectedApply]);
+    expect(applicationEntryControls({
+      ...snapshot,
+      links: [{ text: 'Apply now', href: wrongApplyUrl, reqId: '654321', frame: 0 }],
+    }, context)).toEqual([]);
+    expect(applicationEntryControls({
+      ...snapshot,
+      links: [{ ...selectedApply, reqId: '654321', jobId: '123456' }],
+    }, context)).toEqual([]);
+    expect(applicationEntryControls({
+      ...snapshot,
+      links: [{ ...selectedApply, reqId: '1234567' }],
+    }, context)).toEqual([]);
+    expect(applicationEntryControls({
+      ...snapshot,
+      links: [{ ...selectedApply, reqId: '123456', JobID: '654321' }],
+    }, context)).toEqual([]);
+    expect(applicationEntryControls({
+      ...snapshot,
+      links: [{ ...selectedApply, reqId: '123456', jobId: '123456', JOBID: '123456' }],
+    }, context)).toEqual([]);
+  });
+
   it('does not treat the selected role after a separator as another employer', () => {
     expect(namesAnotherEmployer('Example Employer - Payroll Specialist', {
       company: 'Example Employer',
