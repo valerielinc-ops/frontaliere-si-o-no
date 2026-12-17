@@ -65,9 +65,20 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    # Two videos (Chrome frames + TTS + ffmpeg) plus up to nine model calls for
-    # the article script; a cold run also downloads Chrome and the voice model.
-    timeout-minutes: 60
+    # The worst case, from the first real run (50142356111, 17 Dec 2026) and the
+    # limits in scripts/lib/social-explainer-model-calls.mjs:
+    #   setup before the build step                       11.5 min measured
+    #     (checkout 4.1, assemble jobs 3.5, omniroute 1.6, the rest 2.3)
+    #   article script, written WHILE the other video is
+    #     built: at most scriptTotalMs                    22   min (was 30.0 measured)
+    #     (the job video, 11.7 min, fits inside it)
+    #   article video, after the script                   11.7 min measured (voice 6.5,
+    #                                                      alignment 0.9, render 2.2, checks 2)
+    #   upload + queue + the closing steps                 3   min (the closing steps took 0.25)
+    #   -> 48.2 min; 65 leaves 35 % for a cold runner, a slower voice or a long checkout.
+    # A run that hits this limit is cancelled whole: a built video that was not
+    # delivered yet is lost, which is why the script has its own limit well below it.
+    timeout-minutes: 65
     env:
       # The Monday 07:05 cron builds the border alone; every other trigger
       # follows the plan of the day unless the dispatch names contents.

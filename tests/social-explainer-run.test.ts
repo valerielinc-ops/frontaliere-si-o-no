@@ -431,11 +431,14 @@ describe('a live run queues one video on both platforms', () => {
       return JSON.stringify({
         affermazioni: claims.map((n) => ({ n, verdetto: 'sostenuta', citazione: passage, correzione: '' })),
         ganci: [0, 1, 2].map((g) => ({ g, verdetto: 'sostenuta', citazione: passage, concretezza: 1, posta: 1, sorpresa: 1 })),
+        // the reviewer is told today's date and answers on the currency of the article
+        attualita: { verdetto: 'attuale', motivo: 'la regola vale ancora', citazione: passage },
       });
     };
     const result = await run(world, { only: 'article' });
     expect(result.results[0]).toMatchObject({ status: 'queued' });
     const artifact = world.saved.at(-1);
+    expect(artifact.meaning.freshness).toMatchObject({ verdetto: 'attuale' });
     expect(artifact.meaning.claims.length).toBeGreaterThan(8);
     expect(artifact.meaning.claims.every((c: { verdetto: string }) => c.verdetto === 'sostenuta')).toBe(true);
     expect(world.manifests.get('article-2026-12-16').meaning.modelCalls).toBe(2);
@@ -615,6 +618,116 @@ describe('a live run queues one video on both platforms', () => {
       expect(byKind.job).toMatchObject({ status: 'queued' });
       expect(world.buildExplainer).toHaveBeenCalledTimes(1);
       expect(queued(world, 'tiktok').map((e: { kind: string }) => e.kind)).toEqual(['job']);
+    });
+  });
+
+  describe('the article script is written while the video of the other content is built', () => {
+    const prompt = () => fs.readFileSync(new URL('../scripts/lib/social-explainer-article-prompt.md', import.meta.url), 'utf8');
+    const example = () => ({ text: /FONTE DELL'ESEMPIO:\n([\s\S]*?)\n\nCOPIONE DELL'ESEMPIO:/.exec(prompt())![1], raw: /COPIONE DELL'ESEMPIO:\n([\s\S]*)$/.exec(prompt())![1] });
+    const passage = (text: string) => text.split(/\n+/).find((l) => l.length > 40)!.slice(0, 90);
+    const approve = (text: string) => async (messages: { content: string }[]) => {
+      const user = messages[1].content;
+      return JSON.stringify({
+        affermazioni: [...user.matchAll(/^\s*\[(\d+)\] \((?:voce|card)\)/gm)].map((m) => ({ n: Number(m[1]), verdetto: 'sostenuta', citazione: passage(text), correzione: '' })),
+        ganci: [0, 1, 2].map((g) => ({ g, verdetto: 'sostenuta', citazione: passage(text), concretezza: 1, posta: 1, sorpresa: 1 })),
+        attualita: { verdetto: 'attuale', motivo: 'ok', citazione: '' },
+      });
+    };
+    /** A world whose article script and kit builds are instrumented: an event log, and how many builds run at once. */
+    function instrumented({ writer }: { writer: (events: string[], gates: { jobBuilt: Promise<void> }) => Promise<string> }) {
+      const { text, raw } = example();
+      const world = makeWorld();
+      const events: string[] = [];
+      let running = 0;
+      let maxRunning = 0;
+      let jobBuilt!: () => void;
+      const gates = { jobBuilt: new Promise<void>((resolve) => { jobBuilt = resolve; }) };
+      world.deps.loadKit = async () => ({
+        validateExplainerScript: () => ({ ok: true, errors: [] }),
+        synthesizeExplainerVoice: vi.fn(),
+        buildExplainer: vi.fn(async (script: { id: string; kind: string }, { outDir }: { outDir: string }) => {
+          running += 1; maxRunning = Math.max(maxRunning, running);
+          events.push(`build:${script.kind}:start`);
+          await new Promise((resolve) => setTimeout(resolve, 20));
+          events.push(`build:${script.kind}:end`);
+          running -= 1;
+          if (script.kind === 'job') jobBuilt();
+          return kitResult(outDir);
+        }),
+      });
+      world.deps.article.fetchSource = async () => ({ title: 'Bonus bici', text });
+      world.deps.article.generate = async () => { events.push('write:start'); const out = await writer(events, gates); events.push('write:end'); return out; };
+      world.deps.article.verify = approve(text);
+      return { world, events, raw, text, maxRunning: () => maxRunning };
+    }
+    const within = <T,>(promise: Promise<T>, ms = 3000) => Promise.race([promise, new Promise<never>((_, reject) => setTimeout(() => reject(new Error('the article script waited for a job video that was never built in parallel')), ms))]);
+
+    it('the model call of the article starts before the job video is done and ends after it: they overlap', async () => {
+      const ctx = instrumented({ writer: async (_events, gates) => { await within(gates.jobBuilt); return ctx.raw; } });
+      const result = await run(ctx.world, { only: 'article,job' });
+      expect(result.results.map((r: { kind: string; status: string }) => `${r.kind}:${r.status}`)).toEqual(['article:queued', 'job:queued']);
+      const at = (e: string) => ctx.events.indexOf(e);
+      expect(at('write:start')).toBeLessThan(at('build:job:end'));
+      expect(at('write:end')).toBeGreaterThan(at('build:job:end'));
+      // the kit builds one video at a time (Chrome, ffmpeg and the voice take the CPU): the article's starts after the job's
+      expect(at('build:article:start')).toBeGreaterThan(at('build:job:end'));
+      expect(ctx.maxRunning()).toBe(1);
+    });
+
+    it('the queue order is the planned one — the article first, then the job — although the job was ready first', async () => {
+      const ctx = instrumented({ writer: async (_events, gates) => { await within(gates.jobBuilt); return ctx.raw; } });
+      await run(ctx.world, { only: 'article,job' });
+      for (const channel of ['instagram', 'tiktok']) expect(loadQueue(ctx.world.files[channel]).pending.map((e: { kind: string }) => e.kind)).toEqual(['article', 'job']);
+      expect(ctx.world.uploads.map((u: string) => u.split('/')[1])).toEqual(['article-2026-12-16.mp4', 'article-2026-12-16.mp4', 'job-2026-12-16.mp4', 'job-2026-12-16.mp4']);
+    });
+
+    it('the article failing does not stop the job, whose video is built meanwhile and queued', async () => {
+      const ctx = instrumented({ writer: async (_events, gates) => { await within(gates.jobBuilt); throw new Error('Codex down'); } });
+      const result = await run(ctx.world, { only: 'article,job' });
+      expect(result.results.map((r: { kind: string; status: string }) => `${r.kind}:${r.status}`)).toEqual(['article:failed', 'job:queued']);
+      expect(ctx.events).not.toContain('build:article:start');
+      expect(loadQueue(ctx.world.files.instagram).pending.map((e: { kind: string }) => e.kind)).toEqual(['job']);
+      expect(ctx.world.alarm.raise).toHaveBeenCalledTimes(1);
+    });
+
+    it('the job failing to build does not stop the article', async () => {
+      const ctx = instrumented({ writer: async () => ctx.raw });
+      const kit = await ctx.world.deps.loadKit();
+      const real = kit.buildExplainer;
+      ctx.world.deps.loadKit = async () => ({ ...kit, buildExplainer: vi.fn(async (script: { kind: string }, opts: { outDir: string }) => { if (script.kind === 'job') throw new Error('chrome did not start'); return real(script, opts); }) });
+      const result = await run(ctx.world, { only: 'article,job' });
+      expect(result.results.map((r: { kind: string; status: string }) => `${r.kind}:${r.status}`)).toEqual(['article:queued', 'job:failed']);
+      expect(loadQueue(ctx.world.files.tiktok).pending.map((e: { kind: string }) => e.kind)).toEqual(['article']);
+    });
+
+    it('something nobody planned for in one content is that content\'s failure, never the run\'s', async () => {
+      const ctx = instrumented({ writer: async () => ctx.raw });
+      const realLedger = ctx.world.deps.ledger;
+      let calls = 0;
+      ctx.world.deps.ledger = (channel: string) => { calls += 1; if (calls === 1) throw new Error('ledger unreadable'); return realLedger(channel); };
+      const result = await run(ctx.world, { only: 'article,job' });
+      expect(result.results.map((r: { status: string }) => r.status)).toEqual(['failed', 'queued']);
+      expect(result.results[0].reason).toMatch(/imprevisto: ledger unreadable/);
+    });
+
+    it('idempotent: a second run of the day builds nothing, uploads nothing and queues nothing', async () => {
+      const ctx = instrumented({ writer: async () => ctx.raw });
+      await run(ctx.world, { only: 'article,job' });
+      const before = fs.readFileSync(ctx.world.files.instagram, 'utf8');
+      ctx.events.length = 0;
+      ctx.world.uploads.length = 0;
+      const again = await run(ctx.world, { only: 'article,job' });
+      expect(again.results.map((r: { status: string }) => r.status)).toEqual(['skipped', 'skipped']);
+      expect(ctx.events).toEqual([]);
+      expect(ctx.world.uploads).toEqual([]);
+      expect(fs.readFileSync(ctx.world.files.instagram, 'utf8')).toBe(before);
+    });
+
+    it('a dry run overlaps the same way and builds both without queueing', async () => {
+      const ctx = instrumented({ writer: async (_events, gates) => { await within(gates.jobBuilt); return ctx.raw; } });
+      const result = await run(ctx.world, { only: 'article,job', mode: 'dry' });
+      expect(result.results.map((r: { status: string }) => r.status)).toEqual(['built', 'built']);
+      expect(loadQueue(ctx.world.files.instagram).pending).toEqual([]);
     });
   });
 
