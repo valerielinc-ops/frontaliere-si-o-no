@@ -28,8 +28,8 @@ Job `crawler-wave`: 25 task, un gruppo per task (`GROUP = CLOUD_RUN_TASK_INDEX +
    `SHARED_DATA_PATHS` / `FIXED_CODE_ROOTS`, non si ignora. Gli elenchi di cartella parziali
    (`RUNNER_PARTIAL_LISTING`) sono informativi.
 3. Remote Config con il token del metadata server (`REMOTE_CONFIG_ACCESS_TOKEN`).
-4. `crawler-wave-plan.mjs`: membri dovuti per fascia (top 100 ogni giorno, 101-300 ogni
-   2, resto ogni 4; almeno uno per gruppo; il gruppo di quarantena esegue tutto).
+4. `crawler-wave-plan.mjs`: membri dovuti (tutti giornalieri dal 17-12: dovuto da 24 h meno 8 h di slack;
+   fasce 2 e 4 solo per override; almeno uno per gruppo; il gruppo di quarantena esegue tutto).
 5. `crawler-group-launcher.mjs run`: esegue i passi del workflow generato (stessi `run:`,
    stessi `env:`), relay spento, e in modo `commit` filtra le slice "solo timestamp"
    (`crawler-wave-diff.mjs`, battito 24 h / 72 h / 5 giorni), poi
