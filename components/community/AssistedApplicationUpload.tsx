@@ -10,6 +10,7 @@ import SumUpPaymentWidget from '@/components/community/SumUpPaymentWidget';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
 import { trackAssistedApplicationCompletionOnce } from '@/services/assistedApplicationCompletionTracking';
 import { hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from '@/functions/src/assistedApplicationConstants.js';
+import { AssistedApplicationCandidateLinks, candidateLinkRows, cleanCandidateLinks, type CandidateLinkRow } from '@/components/community/AssistedApplicationCandidateLinks';
 import { AssistedApplicationCandidateFacts, candidateFactsComplete as factsComplete, cleanCandidateFacts, type CandidateFacts } from '@/components/community/AssistedApplicationCandidateFacts';
 import { REPLAY_PRIVATE_ATTRS, REPLAY_PRIVATE_CLASS } from '@/services/replayPrivacy';
 import { getAssistedPaymentResponseShape } from '@/services/assistedApplicationResponseShape';
@@ -68,6 +69,7 @@ interface AssistedApplicationOrder {
   applicantEmail?: string | null;
   amountTotal?: number | string | null;
   candidateFacts?: CandidateFacts | null;
+  candidateLinks?: Array<{ url: string; type: string }> | null;
 }
 
 
@@ -195,6 +197,9 @@ export default function AssistedApplicationUpload({
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [facts, setFacts] = useState<CandidateFacts>({});
+  const [links, setLinks] = useState<CandidateLinkRow[]>([]);
+  const [linksPrefilled, setLinksPrefilled] = useState(false);
+  const orderHasLinks = useRef(false);
   const [consent, setConsent] = useState(false);
   const [consentPersisted, setConsentPersisted] = useState(false);
   const [consentSaving, setConsentSaving] = useState(false);
@@ -259,6 +264,8 @@ export default function AssistedApplicationUpload({
       setOrder(data);
       setName((value) => value || data.applicantName || '');
       setFacts((value) => (factsComplete(value) ? value : { ...(data.candidateFacts || {}), ...value }));
+      orderHasLinks.current = candidateLinkRows(data.candidateLinks).length > 0;
+      setLinks((value) => (value.length ? value : candidateLinkRows(data.candidateLinks)));
       setEmail((value) => value || data.applicantEmail || '');
       setCvStorageKey(data.cvStorageKey || null);
       setCvFileName(data.cvFileName || null);
@@ -274,7 +281,8 @@ export default function AssistedApplicationUpload({
       }
       if (isAssistedApplicationOrderActive(data)) {
         setStatus('paid');
-        if (!paymentCompletionTracked.current) {
+        // A registered card is not revenue: the purchase is counted when the fee is charged (5.99 €), not before.
+        if (data.paymentStatus === 'paid' && !paymentCompletionTracked.current) {
           paymentCompletionTracked.current = true;
           trackAssistedApplicationCompletionOnce(orderId, {
             ...orderEventContext(data),
@@ -351,6 +359,12 @@ export default function AssistedApplicationUpload({
     void loadUserCvProfile(uid)
       .then((profile) => {
         if (cancelled || profile?.userId !== uid) return;
+        // The links of an earlier order, filled in for this one: the candidate checks and changes them.
+        const savedLinks = candidateLinkRows(profile.candidateLinks);
+        if (savedLinks.length && !orderHasLinks.current) {
+          setLinks((value) => (value.length ? value : savedLinks));
+          setLinksPrefilled(true);
+        }
         if (profile.savedCv) {
           if (!profile.savedCv.deleting) setProfileCvFileName(profile.savedCv.fileName);
           return;
@@ -379,6 +393,8 @@ export default function AssistedApplicationUpload({
       firestoreModule.doc(firestore, 'assisted_applications', orderId),
       data,
     );
+    // What is stored now decides whether an empty list must still be written (to take links back).
+    if (Array.isArray(data.candidateLinks)) orderHasLinks.current = data.candidateLinks.length > 0;
   }, [orderId]);
 
   const handleResumePayment = useCallback(async (source: 'automatic' | 'manual' = 'manual') => {
@@ -568,6 +584,11 @@ export default function AssistedApplicationUpload({
 
   const candidateFactsComplete = factsComplete(facts);
   const candidateFacts = () => cleanCandidateFacts(facts);
+  // Only when there is something to say (or to take back): an order without links is written as before.
+  const candidateLinksPatch = () => {
+    const clean = cleanCandidateLinks(links);
+    return clean.length || orderHasLinks.current ? { candidateLinks: clean } : {};
+  };
 
   const handleSaveDetails = async () => {
     if (!order || !isAssistedApplicationOrderActive(order) || !consentPersisted) return;
@@ -589,6 +610,7 @@ export default function AssistedApplicationUpload({
         applicantEmail: email.trim().toLowerCase(),
         applicantPhone: phone.trim() || null,
         ...(candidateFactsComplete ? { candidateFacts: candidateFacts() } : {}),
+        ...candidateLinksPatch(),
         updatedAt: firestoreModule.serverTimestamp(),
       });
       setOrder((current) => current ? { ...current, applicantName: name.trim(), applicantEmail: email.trim().toLowerCase(), applicantPhone: phone.trim() || null } : current);
@@ -638,6 +660,7 @@ export default function AssistedApplicationUpload({
         cvFileName: safeFileName(file.name),
         cvUploadedAt: firestoreModule.serverTimestamp(),
         ...(candidateFactsComplete ? { candidateFacts: candidateFacts() } : {}),
+        ...candidateLinksPatch(),
         updatedAt: firestoreModule.serverTimestamp(),
       });
       setCvStorageKey(fullPath);
@@ -671,6 +694,7 @@ export default function AssistedApplicationUpload({
       const firestoreModule = await import('firebase/firestore');
       await updateOrder({
         candidateFacts: candidateFacts(),
+        ...candidateLinksPatch(),
         updatedAt: firestoreModule.serverTimestamp(),
       });
       const result = await reuseCandidateProfileCvForAssistedApplication(uid, orderId);
@@ -931,6 +955,7 @@ export default function AssistedApplicationUpload({
                         <input value={phone} onChange={(event) => { setPhone(event.target.value); setDetailsSaved(false); }} className="mt-1 w-full rounded-lg border border-edge bg-surface px-3 py-2.5 text-sm text-heading" autoComplete="tel" />
                       </label>
                       <AssistedApplicationCandidateFacts value={facts} onChange={(value) => { setFacts(value); setDetailsSaved(false); }} locale={locale} />
+                      <AssistedApplicationCandidateLinks value={links} onChange={(value) => { setLinks(value); setDetailsSaved(false); }} prefilled={linksPrefilled} disabled={consentSaving || uploading || reusingProfileCv || submitBusy} />
 
                       <div className="flex flex-wrap items-center gap-3">
                         <button type="button" onClick={() => { void handleSaveDetails(); }} disabled={!consentPersisted || consentSaving || uploading || reusingProfileCv || submitBusy} className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-edge px-4 py-2 text-sm font-semibold text-body hover:border-accent disabled:cursor-not-allowed disabled:opacity-50">

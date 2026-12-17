@@ -7,6 +7,8 @@
  */
 import { createHash } from 'node:crypto';
 
+import { resolveSocialExplainerMode } from './social-explainer-mode.mjs';
+
 export const TIKTOK_VIDEO_CREATIVE_MODES = Object.freeze(['off', 'motion', 'experiment']);
 export const TIKTOK_VIDEO_CREATIVE_VARIANTS = Object.freeze({
   CONTROL: 'carousel-crossfade-v1',
@@ -41,6 +43,9 @@ function percent(value) {
  * Local defaults are deliberately control-only until Firebase is configured.
  */
 export function resolveTikTokVideoCreativeVariant({ queueId, env = process.env } = {}) {
+  // SOCIAL_EXPLAINER_MODE=live: the explainer video replaces the slide experiment. Its arms are suspended; a manual
+  // run of the legacy poster stays the plain control.
+  if (resolveSocialExplainerMode(env) === 'live') return TIKTOK_VIDEO_CREATIVE_VARIANTS.CONTROL;
   const mode = String(env?.TIKTOK_VIDEO_CREATIVE_MODE || DEFAULT_TIKTOK_VIDEO_CREATIVE_MODE)
     .trim()
     .toLowerCase();
@@ -67,8 +72,8 @@ export function resolveTikTokVideoCreativeVariant({ queueId, env = process.env }
  * rollout, or that has no usable FAQ, runs the slide experiment unchanged.
  */
 export function isTikTokAnswerFormatAssigned({ queueId, env = process.env } = {}) {
-  // The old answer arm depended on Gemini TTS. Keep it disabled until a
-  // non-Google voice provider is approved; slide formats remain available.
+  // The old answer arm depended on Gemini TTS and is retired: the spoken format now lives in the explainer kit
+  // (scripts/social-video), the only path with a voice. It never comes out of this poster, in any mode.
   void queueId;
   void env;
   return false;

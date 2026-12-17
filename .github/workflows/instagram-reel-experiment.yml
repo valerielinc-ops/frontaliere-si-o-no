@@ -89,14 +89,22 @@ jobs:
         if: env.DRY_RUN != 'true'
         run: >-
           node scripts/load-rc-env.mjs
-          --only-env=SOCIAL_ROBOT_PUBLISHING_MODE,SOCIAL_ROBOT_INSTAGRAM_BROWSER_PUBLISHING_OWNER_APPROVED,SOCIAL_COPY_EXPERIMENT_CONFIG,GA4_PROPERTY_ID,R2_BUCKET,R2_S3_ENDPOINT,R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
+          --only-env=SOCIAL_EXPLAINER_MODE,SOCIAL_ROBOT_PUBLISHING_MODE,SOCIAL_ROBOT_INSTAGRAM_BROWSER_PUBLISHING_OWNER_APPROVED,SOCIAL_COPY_EXPERIMENT_CONFIG,GA4_PROPERTY_ID,R2_BUCKET,R2_S3_ENDPOINT,R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
+
+      # SOCIAL_EXPLAINER_MODE=live: the explainer video workflow
+      # (social-explainer-video.yml) publishes in place of this one on the
+      # schedule. The gate only sets SOCIAL_EXPLAINER_REPLACES_LEGACY; a manual
+      # dispatch is never silenced. Rollback = SOCIAL_EXPLAINER_MODE=off in RC.
+      - name: Stand down when the explainer video replaces this workflow
+        if: github.event_name == 'schedule'
+        run: node scripts/lib/social-explainer-mode.mjs --gate-legacy
 
       - name: Warn when the owner-approved browser publisher is disabled
         if: env.DRY_RUN != 'true' && (env.SOCIAL_ROBOT_INSTAGRAM_BROWSER_PUBLISHING_OWNER_APPROVED != 'true' || env.SOCIAL_ROBOT_PUBLISHING_MODE == 'off')
         run: echo "::warning::Instagram Reel browser queue is disabled by its owner flag or SOCIAL_ROBOT_PUBLISHING_MODE=off; no Reel will be queued."
 
       - name: Render and queue controlled Reel for Instagram web publisher
-        if: env.DRY_RUN == 'true' || (env.SOCIAL_ROBOT_INSTAGRAM_BROWSER_PUBLISHING_OWNER_APPROVED == 'true' && env.SOCIAL_ROBOT_PUBLISHING_MODE != 'off')
+        if: (env.DRY_RUN == 'true' || (env.SOCIAL_ROBOT_INSTAGRAM_BROWSER_PUBLISHING_OWNER_APPROVED == 'true' && env.SOCIAL_ROBOT_PUBLISHING_MODE != 'off')) && env.SOCIAL_EXPLAINER_REPLACES_LEGACY != 'true'
         run: |
           set -euo pipefail
           args=("--kind=$KIND")
@@ -105,7 +113,7 @@ jobs:
           npx --no-install tsx scripts/post-to-instagram-reel.mjs "${args[@]}"
 
       - name: Commit Reel browser queue and ledger
-        if: env.DRY_RUN != 'true'
+        if: env.DRY_RUN != 'true' && env.SOCIAL_EXPLAINER_REPLACES_LEGACY != 'true'
         run: |
           set -euo pipefail
           if [ ! -f data/instagram-queue.json ] && [ ! -f data/instagram-posted.json ]; then

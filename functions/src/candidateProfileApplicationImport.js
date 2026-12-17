@@ -173,7 +173,7 @@ export async function deleteImportedProfileCv({ db, bucket, userId }) {
   await db.runTransaction(async tx => {
     const current = ownedSavedCv((await tx.get(ref)).data(), userId);
     if (current?.storageKey === saved.storageKey) {
-      tx.update(ref, { savedCv: null, updatedAt: FieldValue.serverTimestamp() });
+      tx.update(ref, { savedCv: null, candidateLinks: FieldValue.delete(), updatedAt: FieldValue.serverTimestamp() });
     }
   });
   return { deleted: true };

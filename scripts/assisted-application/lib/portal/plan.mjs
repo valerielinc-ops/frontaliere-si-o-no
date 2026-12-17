@@ -148,6 +148,11 @@ const trimField = (field, repeatedNames = new Set()) => ({
 });
 
 export function planUserText({ snapshot, candidate }) {
+  return JSON.stringify(planPayload({ snapshot, candidate }));
+}
+
+/** What the planner is shown (its user message, before JSON): the form as the model reads it and the candidate. */
+export function planPayload({ snapshot, candidate }) {
   const plannerCandidate = candidate && typeof candidate === 'object'
     ? Object.fromEntries(Object.entries(candidate).filter(([key]) => key !== 'suppressedQuestionContracts'))
     : candidate;
@@ -157,7 +162,7 @@ export function planUserText({ snapshot, candidate }) {
     if (name) nameCounts.set(name, (nameCounts.get(name) || 0) + 1);
   }
   const repeatedNames = new Set([...nameCounts.entries()].filter(([, count]) => count > 1).map(([name]) => name));
-  return JSON.stringify({
+  return {
     form: {
       url: snapshot.url,
       title: snapshot.title || '',
@@ -165,7 +170,7 @@ export function planUserText({ snapshot, candidate }) {
       ...(snapshot.errors?.length ? { errors: snapshot.errors } : {}),
     },
     candidate: plannerCandidate,
-  });
+  };
 }
 
 // The date of birth too (JOIN: "Quando sei nato?"): only the candidate knows it.
@@ -188,6 +193,11 @@ const CONTACT_ADDRESS_RE = /\b(?:e[-\s]?mail|email|courriel|correo|contact\s+(?:
 const CANDIDATE_CONTACT_ADDRESS_RE = /\b(?:candidate|applicant|candidate['’]s|applicant['’]s|my|your)\s+(?:contact\s+)?address\b|\b(?:contact\s+)?address\s+(?:of|for)\s+(?:the\s+)?(?:candidate|applicant)\b/i;
 const CONTACT_ADDRESS_ONLY_RE = /^\s*(?:e[-\s]?mail|email|courriel|correo)(?:\s*[-–—:]?\s*(?:address|adresse|indirizzo))?(?:\s*[/|]\s*(?:login|identifiant))?(?:\s*(?:\((?:required|obligatoire|obbligatorio|pflichtfeld|erforderlich)\)|[*:?!]))*\s*$/i;
 const IDENTITY_EMAIL_RE = /\b(?:e[-\s]?mail|email|courriel|correo)\b/i;
+// The links the candidate gave with the CV (functions/src/lib/candidateLinks.js). The site is matched only as the
+// field's whole caption («Website», «Il tuo portfolio»): «Company website» is somebody else's.
+const GITHUB_FIELD_RE = /\bgit\s?hub\b/i;
+const PUBLICATIONS_FIELD_RE = /\b(?:publications?|pubblicazion[ei]|publikationen|ver(?:ö|o|oe)ffentlichungen|google\s+scholar|orcid)\b/i;
+const WEBSITE_FIELD_RE = /^(?:(?:your|il tuo|la tua|ihre?|dein(?:e)?|votre)\s+)?(?:(?:personal|personale|pers(?:ö|o|oe)nliche?|personnel(?:le)?)\s+)?(?:web\s?site|webseite|homepage|home\s?page|portfolio|sito(?:\s+web)?|site(?:\s+web)?)(?:\s+(?:personale|personnel|pers(?:ö|o|oe)nlich))?(?:\s+(?:url|link))?(?:\s*[(\[].*[)\]])?$/i;
 const STREET_NAME_ONLY_RE = /\b(?:street|road|strasse|straße|rue)\s+name\b|\b(?:name|nom|nome)\s+(?:of\s+)?(?:the\s+)?(?:street|road|rue|via)\b/i;
 export const DATE_OF_BIRTH_RE = /(?<![\p{L}\p{N}_])(?:dob|date\s+(?:of\s+)?birth|birth\s*date|birthday|geburts(?:datum|tag)|(?:datum|tag)\s+(?:der\s+)?geburt|data\s+(?:di\s+)?nascita|date\s+(?:de\s+)?naissance|when\s+(?:were|was)\s+(?:you|i|the\s+candidate)\s+born|quando\s+(?:sei|è|e|siete)\s+nat[oa]|nat[oa]\s+il|n[ée]e?\s+le|geboren\s+am|wann\s+(?:sind|bist|wurden|wurdest)\s+(?:sie|du)\s+geboren)(?![\p{L}\p{N}_])/iu;
 const SENSITIVE_TERMS = String.raw`permit|bewilligung|permesso|visa|nationalit|staatsangeh|salar|lohn|gehalt|pretes|rémun|kündigungsfrist|preavviso|notice|disabil|behinder|gender|geschlecht|genere|\bsesso\b|\bsexe\b|\bsex\b|\bdob\b|ethnic|criminal|strafregister|casellario|${DATE_OF_BIRTH_RE.source}|${BIRTH_FIELD_RE.source}|${PERMIT_FIELD_RE.source}|${NATIONALITY_FIELD_RE.source}|${AGE_UNDER_RE.source}|${ADDRESS_FIELD_RE.source}`;
@@ -2106,6 +2116,7 @@ function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit
   const inputType = String(field?.inputType || '').trim().toLowerCase();
   const isTextEmailInput = ['text', 'email'].includes(fieldKind)
     && (!inputType || ['text', 'email'].includes(inputType));
+  const isTextLinkInput = fieldKind === 'text' && (!inputType || ['text', 'url'].includes(inputType));
   if (operationalChoiceHasNoCatalogue(field)) return null;
   if (topic === 'phone') {
     const value = formatInternationalPhone(candidate?.identity?.phone);
@@ -2181,6 +2192,12 @@ function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit
   else if (isTextEmailInput && IDENTITY_EMAIL_RE.test(label) && !otherPersonField) identityValue = identity.email || '';
   else if (PHONE_CODE_FIELD_RE.test(label) && !PHONE_COUNTRY_CODE_LABEL_RE.test(label) && !otherPersonField) identityValue = identity.phone || '';
   else if (/\blinkedin\b/i.test(label) && !otherPersonField) identityValue = identity.linkedin || '';
+  else if (isTextLinkInput && !otherPersonField) {
+    const caption = label.replace(/[*:]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (GITHUB_FIELD_RE.test(caption)) identityValue = identity.github || '';
+    else if (PUBLICATIONS_FIELD_RE.test(caption) && caption.length <= 60) identityValue = identity.publications || '';
+    else if (WEBSITE_FIELD_RE.test(caption)) identityValue = identity.website || '';
+  }
   if (identityValue) {
     const value = field?.options?.length ? optionForAnswer(field, identityValue) : identityValue;
     if (value) return { value, source: 'identity' };
@@ -2910,11 +2927,22 @@ export function holdsValue(field) {
   return !PLACEHOLDER.test(value);
 }
 
-export async function planPage({ snapshot, candidate, candidateLocale, codex }) {
-  const raw = await codex({
-    prompt: codexPrompt(planSystemPrompt(candidateLocale), planUserText({ snapshot, candidate })),
+/**
+ * `reuse` (assistedApplicationPlanReuse.js, null = off) skips only the model call for a form the order already
+ * planned: the stored model answer goes through the same guardPlan as a fresh one.
+ */
+export async function planPage({ snapshot, candidate, candidateLocale, codex, reuse = null }) {
+  const fields = snapshot.fields.filter((field) => field.inputType !== 'password');
+  const guard = (raw) => guardPlan(raw, fields, candidate, { errors: snapshot.errors });
+  const systemPrompt = planSystemPrompt(candidateLocale);
+  const payload = planPayload({ snapshot, candidate });
+  const ask = () => codex({
+    prompt: codexPrompt(systemPrompt, JSON.stringify(payload)),
     schema: PLAN_SCHEMA,
     timeoutMs: 600_000,
   });
-  return guardPlan(raw, snapshot.fields.filter((field) => field.inputType !== 'password'), candidate, { errors: snapshot.errors });
+  if (!reuse) return guard(await ask());
+  // The age is the one place today's date enters guardPlan (ageAt); it is part of the key, the date itself is not.
+  const age = ageAt(candidate?.profile?.dateOfBirth);
+  return reuse.plan({ url: snapshot.url, payload, fields, errors: snapshot.errors, systemPrompt, schema: PLAN_SCHEMA, age, ask, guard });
 }

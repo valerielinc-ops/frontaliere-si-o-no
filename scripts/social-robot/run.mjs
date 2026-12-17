@@ -85,7 +85,8 @@ import {
 } from '../lib/social-native-insights-store.mjs';
 import { acquireLock, defaultStateDir, diagnosticsDir, downloadsDir, openProfile, pruneRobotState, resolveBrowserLaunch } from './lib/browser.mjs';
 import { START_JITTER_MAX_MS, fileJournalStore, randomBetween } from './lib/cadence.mjs';
-import { DEFAULT_TIKTOK_USERNAME, FLOWS, INSTAGRAM_HOME, captureDiagnostics, classifyError, findTikTokPublishedPost, resolveTikTokMusicVariant, stepTracker } from './lib/flows.mjs';
+import { instagramStoryFlow, resolveStoryMode, STORY_CHANNEL } from './lib/instagram-story.mjs';
+import { DEFAULT_TIKTOK_USERNAME, FLOWS, aiLabelOptions, INSTAGRAM_HOME, captureDiagnostics, classifyError, findTikTokPublishedPost, resolveTikTokMusicVariant, stepTracker } from './lib/flows.mjs';
 import { SITE_REPO, downloadEntryFiles, ghConfirmDispatcher, gitMainReader, runRobot } from './lib/robot.mjs';
 import { configureSocialRobotRuntime } from './lib/runtime.mjs';
 
@@ -324,12 +325,25 @@ async function main() {
         // --jitter marks the unattended launchd run: there a queue entry gets
         // one dry run, not one per window; by hand every --dry-run runs.
         repeatDryRun: !opts.jitter,
+        // Off by default: the Instagram Story through Business Suite is switched on only by Remote Config (SOCIAL_STORY_MODE).
+        storyMode: resolveStoryMode(),
         diagnosticsFor: (channel, entry, at) => path.join(diagnosticsDir(stateDir), `${stamp(at)}-${channel}-${entry?.id || 'none'}`),
         publishWith: async (channel, entry, files, { dryRun, human, diagnosticsDir: dir }) => {
           const p = await page();
           const step = stepTracker();
           const snap = (label) => captureDiagnostics(p, dir, label, { channel, queueId: entry.id, step: step.get() });
           try {
+            if (channel === STORY_CHANNEL) {
+              return await instagramStoryFlow({
+                page: p,
+                files,
+                video: entry.video,
+                dryRun,
+                human,
+                snap,
+                step,
+              });
+            }
             return await FLOWS[channel]({
               page: p,
               files,
@@ -340,6 +354,7 @@ async function main() {
               snap,
               step,
               musicVariant: channel === 'tiktok' ? resolveTikTokMusicVariant({ queueId: entry.id }) : undefined,
+              ...aiLabelOptions(process.env),
               targetUsername: channel === 'tiktok' ? (process.env.TIKTOK_USERNAME || DEFAULT_TIKTOK_USERNAME) : undefined,
             });
           } catch (err) {

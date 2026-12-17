@@ -39,6 +39,7 @@ import {
   verifyQuotes,
 } from '../../../functions/src/assistedApplicationAiDraftCore.js';
 import { classifyApplicationChannel, fetchJobPosting, resolveApplyUrl } from '../../../functions/src/assistedApplicationAiJob.js';
+import { candidateLinkPagesText, readCandidateLinkPages } from '../../../functions/src/assistedApplicationCandidateLinks.js';
 import { candidateWithEdits } from '../../../functions/src/assistedApplicationCandidateEdits.js';
 import { loadCachedJobQuestions, mergePreharvestedQuestions, preharvestPublicAtsQuestions } from './preharvest.mjs';
 import { draftCvAnswers } from './cv-answers.mjs';
@@ -254,6 +255,10 @@ export async function buildDraft(ctx) {
   const identity = edited.identity;
   const documentIdentity = candidateDocumentIdentity(identity, order);
   const personal = edited.personal;
+  // The pages of the links the candidate gave, read once (a later round keeps what this one read): untrusted
+  // text, a source for the letter's facts and data in its prompt, never an instruction. Nothing read, nothing changes.
+  const linkPages = await readCandidateLinkPages(order.candidateLinks, { previous: previousDraft?.linkPages, resolve: ctx.resolve });
+  const linkPagesText = candidateLinkPagesText(linkPages.pages);
 
   const locale = candidateLocale(order);
   const language = resolveLetterLanguage(requirements.postingLanguage, order.locale, flow?.feedback);
@@ -332,6 +337,7 @@ export async function buildDraft(ctx) {
     // The permit status the texts were written with (a code, '' when none): its presence marks a draft the gate
     // judges on the Swiss permit, with the status of the day (factSourcesNow).
     permitStatus: profile.permitStatus || '',
+    ...(linkPagesText ? { pages: linkPagesText } : {}),
   };
   /**
    * The letter, the e-mail and the two short texts, as the fact gate reads them. `findings`: what the gate
@@ -359,6 +365,7 @@ export async function buildDraft(ctx) {
         language,
         factCheckFindings: findings,
         candidateEvidenceAtoms,
+        candidateLinkPages: linkPages.pages,
       })),
       schema: DOCUMENTS_SCHEMA,
       timeoutMs,
@@ -676,6 +683,7 @@ export async function buildDraft(ctx) {
     cvTextMethod: cvMethod,
     cvTextVersion: CV_TEXT_VERSION,
     postingHash: hashText(postingText),
+    ...(linkPages.hash ? { linkPages } : {}),
     model: 'codex-cli/gpt-6-luna',
     effort: 'max',
     completedAt: nowMs,

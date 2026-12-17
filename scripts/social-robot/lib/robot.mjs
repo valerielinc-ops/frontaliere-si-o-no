@@ -43,27 +43,32 @@ import {
 } from '../../lib/social-publish-reservations.mjs';
 import {
   BETWEEN_PLATFORMS_MS,
+  BETWEEN_POST_AND_STORY_MS,
   BLOCKING_ERROR_CLASSES,
   HUMAN_DELAY_MS,
   MAX_POSTS_PER_DAY_PER_PLATFORM,
+  MAX_STORIES_PER_DAY,
   MAX_POSTS_PER_RUN_PER_PLATFORM,
   ROBOT_TIME_ZONE,
+  STORY_CHANNEL,
   TYPING_DELAY_MS,
   blockedQueueIds,
   openUnconfirmed,
   pauseChannel,
   pausedUntil,
   pendingConfirmations,
+  pendingStoryPlans,
   pressedToday,
   randomBetween,
   unsettledLedgerKeys,
 } from './cadence.mjs';
 import { TIKTOK_VIDEO_CONTENT_TYPE } from '../../lib/social-carousel-video.mjs';
 import { PRESSED_STEPS, classifyError, RobotError } from './flows.mjs';
+import { FINAL_STORY_ERROR_CLASSES, declaresAiDisclosureInVideo } from './instagram-story.mjs';
 
 export const SITE_REPO = 'valerielinc-ops/frontaliere-si-o-no';
 export const CONFIRM_WORKFLOW = 'social-robot-confirm.yml';
-export const PLATFORM_LABEL = Object.freeze({ instagram: 'Instagram', tiktok: 'TikTok' });
+export const PLATFORM_LABEL = Object.freeze({ instagram: 'Instagram', tiktok: 'TikTok', [STORY_CHANNEL]: 'storia Instagram' });
 
 /** Stable issue title per platform: the creator's 60-char prefix dedup keeps one thread. */
 export function issueTitleFor(channel) {
@@ -75,12 +80,19 @@ export function issueTitleFor(channel) {
 const HELD_REPORT_INTERVAL_MS = 24 * 3600_000;
 const NEXT_STEP_AFTER_PRESS = 'Il bottone di pubblicazione è stato premuto prima dell\'errore: controllare a mano sul profilo se il post è online. Se sì, registrarlo con `gh workflow run social-robot-confirm.yml` (input del journal); se no, aggiungere `resolvedAt` alla riga `unconfirmed` del journal del robot (o cancellarla). Il robot resta fermo su questa piattaforma finché la riga non è risolta.';
 
+const STORY_PRESSED_STEP = 'Share è stato premuto nel compositore storie di Business Suite senza una prova visibile. Controllare a mano in Business Suite (Contenuti → Storie attive) se la storia è online. Se sì, registrarla con `gh workflow run social-robot-confirm.yml -f channel=instagram -f story=true` (input del journal); se no, aggiungere `resolvedAt` alla riga `unconfirmed` del canale `instagram-story` nel journal del robot (o cancellarla). Il robot non ripremerà Share da solo e salta le storie finché la riga non è risolta; i post non sono toccati.';
+
 const NEXT_STEP = {
   'login-required': 'Il proprietario apre il profilo e fa il login: `node scripts/social-robot/run.mjs --login --platform=<piattaforma>` sul Mac host agenti.',
   'account-mismatch': 'Il profilo Chrome TikTok è autenticato con un account diverso da quello configurato. Il proprietario apre il profilo corretto e completa il login con `node scripts/social-robot/run.mjs --login --platform=tiktok` sul Mac host agenti; il robot non cambia account né pubblica finché l’handle atteso non è visibile.',
   challenge: 'Il proprietario apre il profilo (`node scripts/social-robot/run.mjs --login`) e supera la verifica della piattaforma. Il robot resta in pausa sulla piattaforma per 12 ore.',
   'confirmation-missing': 'Controllare a mano sul profilo se il post è online. Se sì, registrarlo con `gh workflow run social-robot-confirm.yml` (input del journal); se no, aggiungere `resolvedAt` alla riga `unconfirmed` del journal del robot (o cancellarla). Il robot non ripubblica questo post da solo e resta fermo su questa piattaforma finché la riga non è risolta.',
   'selector-missing': 'Confrontare screenshot e HTML della diagnosi con i selettori di `scripts/social-robot/lib/flows.mjs`, aggiornarli e coprirli in `scripts/social-robot/robot-e2e.mjs`.',
+  'ai-label-missing': 'Il video explainer ha voce sintetica e la piattaforma non mostra (o non attiva) l\'etichetta «contenuto generato con IA»: il robot non pubblica senza e ritenta al giro successivo, finché la voce in coda scade (36 h). Confrontare screenshot e HTML della diagnosi con `ensureAiLabel` in `scripts/social-robot/lib/flows.mjs`. Per pubblicare comunque senza etichetta, a decisione del proprietario: `SOCIAL_ROBOT_AI_LABEL_REQUIRED=false` nell\'ambiente del robot.',
+  'ai-disclosure-missing': 'La storia Instagram di Business Suite non ha un controllo per l\'etichetta IA: la dichiarazione sta scritta nel video e la voce di coda deve avere `aiDisclosureInVideo: true` (la riempie la traccia del kit). Il robot non pubblica la storia di un video senza quella dichiarazione (il post non è toccato). Correggere il kit/il record del video; non c\'è un interruttore per aggirare il controllo.',
+  'story-too-long': 'Una storia dura al massimo 60 secondi: il video della coda è più lungo (o Business Suite lo rifiuta come «too long»). Accorciare il copione, mai la storia. Il post non è toccato; la storia non viene ritentata.',
+  'story-rejected': 'Business Suite ha rifiutato il file della storia (formato o caricamento). Il post non è toccato. Confrontare screenshot e HTML della diagnosi.',
+  'story-selection': 'Il compositore della storia non permette di lasciare selezionato solo l\'account Instagram (la Pagina Facebook resta spuntata, o lo stato letto non è quello atteso): il robot non preme Share. Confrontare screenshot e HTML con `ensureInstagramOnly` in `scripts/social-robot/lib/instagram-story.mjs`.',
   'ui-loading-timeout': 'La UI della piattaforma è rimasta in caricamento oltre il limite: la issue viene commentata come errore transitorio e il robot ritenta al giro successivo; non trattarlo come un selettore rotto.',
   'interstitial-unknown': 'Confrontare screenshot e HTML della diagnosi con gli interstitial registrati in `scripts/social-robot/lib/flows.mjs`; aggiungere un’azione esplicitamente sicura e uno scenario E2E prima di riprovare.',
   'upload-unsupported': 'La pagina non accetta foto: verificare il flusso di caricamento dal web della piattaforma.',
@@ -99,12 +111,14 @@ export function buildIssueDescription({ channel, error, entry, diagnostics, mode
     `- Classe: \`${error.errorClass}\``,
     `- Passo: \`${error.step || 'n/d'}\``,
     `- Messaggio: ${String(error.message).slice(0, 500)}`,
-    `- Post della coda: \`${entry?.id || 'n/d'}\``,
+    `- ${channel === STORY_CHANNEL ? 'Contenuto della storia (id coda del post)' : 'Post della coda'}: \`${entry?.id || 'n/d'}\``,
     `- Modalità: \`${mode}\``,
-    `- Bottone premuto: ${error.pressed ? '**sì** (il post potrebbe essere online)' : 'no'}`,
+    `- Bottone premuto: ${error.pressed ? `**sì** (${channel === STORY_CHANNEL ? 'la storia' : 'il post'} potrebbe essere online)` : 'no'}`,
     `- Diagnosi sul Mac host: \`${diagnostics ? displayPath(diagnostics) : 'n/d'}\` (screenshot + HTML)`,
     '',
-    `**Prossimo passo:** ${(error.pressed && error.errorClass !== 'confirmation-missing' ? `${NEXT_STEP_AFTER_PRESS} ` : '') + (NEXT_STEP[error.errorClass] || 'Leggere la diagnosi e il log del robot (`~/Library/Logs/frontaliere/social-robot.log`).')}`,
+    `**Prossimo passo:** ${channel === STORY_CHANNEL && error.pressed
+      ? STORY_PRESSED_STEP
+      : (error.pressed && error.errorClass !== 'confirmation-missing' ? `${NEXT_STEP_AFTER_PRESS} ` : '') + (NEXT_STEP[error.errorClass] || 'Leggere la diagnosi e il log del robot (`~/Library/Logs/frontaliere/social-robot.log`).')}`,
   ].join('\n');
 }
 
@@ -203,6 +217,8 @@ export function gitMainReader({ repoDir, exec = execFileSync, log = console }) {
     readLedger: (channel) => {
       const rel = `data/${channel}-posted.json`;
       const raw = show(rel);
+      // The story ledger appears on main with the first confirmed story: until then it is empty by construction.
+      if (raw === null && channel === STORY_CHANNEL) return parseLedger('{"schemaVersion":1,"posted":[]}');
       if (raw === null) throw new Error(`Cannot read required posted ledger from origin/main: ${rel}`);
       return parseLedger(raw);
     },
@@ -212,12 +228,15 @@ export function gitMainReader({ repoDir, exec = execFileSync, log = console }) {
 /** `gh workflow run social-robot-confirm.yml` through the coordinator shim. */
 export function ghConfirmDispatcher({ ghBin = 'gh', exec = execFileSync, repo = SITE_REPO } = {}) {
   return async ({ channel, queueId, confirmedAt, evidence, ledgerEntries }) => {
+    // A story is confirmed through the same workflow, into its own ledger (`story=true`): the post's row is untouched.
+    const story = channel === STORY_CHANNEL;
     try {
       exec(ghBin, [
         'workflow', 'run', CONFIRM_WORKFLOW,
         '--repo', repo,
         '--ref', 'main',
-        '-f', `channel=${channel}`,
+        '-f', `channel=${story ? 'instagram' : channel}`,
+        ...(story ? ['-f', 'story=true'] : []),
         '-f', `queue_id=${queueId}`,
         '-f', `confirmed_at=${confirmedAt}`,
         '-f', `evidence=${String(evidence || '').slice(0, 200)}`,
@@ -228,6 +247,35 @@ export function ghConfirmDispatcher({ ghBin = 'gh', exec = execFileSync, repo = 
       return { ok: false, reason: String(err.stderr || err.message).split('\n').filter(Boolean).slice(-1)[0] || 'gh failed' };
     }
   };
+}
+
+/**
+ * The video a story is made from: the verified MP4 plus what the queue entry says about the AI disclosure written in
+ * the picture (`entry.aiDisclosureInVideo`, from the kit's trace; the same value sits in `video.explainer`). Only a
+ * literal `true` counts; the story composer has no AI label control, so nothing else can stand in for it.
+ */
+export function storyVideoOf(entry) {
+  const declared = entry?.aiDisclosureInVideo === true || entry?.video?.explainer?.aiDisclosureInVideo === true;
+  return { ...entry.video, aiDisclosureInVideo: declared };
+}
+
+/**
+ * Whether the queue entry is a video of the explainer kit (its metadata carries the kit's trace). The legacy Reels of
+ * the experiment workflow also carry a `video`, but they were never made for a story: only the kit's videos are
+ * rehearsed with `SOCIAL_STORY_MODE=dry`, where the queue entry is still unmarked.
+ */
+export function isExplainerEntry(entry) {
+  const trace = entry?.video?.explainer;
+  return Boolean(trace) && typeof trace === 'object' && !Array.isArray(trace);
+}
+
+/** The fields of the verified video a later story needs: the URL, its signature, and what it declares. */
+export function storyPlanVideo(video) {
+  const plan = {};
+  for (const key of ['url', 'bytes', 'sha256', 'durationMs', 'width', 'height', 'aiDisclosureInVideo']) {
+    if (video?.[key] !== undefined) plan[key] = video[key];
+  }
+  return plan;
 }
 
 /**
@@ -252,6 +300,7 @@ export function ghConfirmDispatcher({ ghBin = 'gh', exec = execFileSync, repo = 
  *   issue stayed open for days after the platform had recovered (#11755, #11754).
  * @param {(channel: string, entry: object|null, at: number) => string} deps.diagnosticsFor
  * @param {boolean} [deps.repeatDryRun]  false for an unattended run: one dry run per queue entry
+ * @param {'off'|'dry'|'live'} [deps.storyMode] SOCIAL_STORY_MODE: Instagram Story of each video through Business Suite (default off)
  * @param {Pick<Console, 'log'|'warn'|'error'>} [deps.log]
  * @param {string} [deps.socialPublishAccountId] Instagram professional account ID used by the shared account-wide cap
  * @param {string} [deps.socialPublishRepoRoot] checkout whose current Instagram ledger is used to seed that cap
@@ -277,6 +326,7 @@ export async function runRobot(deps) {
     findPublishedPost,
     diagnosticsFor,
     repeatDryRun = true,
+    storyMode = 'off',
     log = console,
     socialPublishAccountId,
     socialPublishRepoRoot,
@@ -289,9 +339,12 @@ export async function runRobot(deps) {
 
   const results = [];
   const confirmationRetries = [];
+  // The Instagram Story of a video is reported apart: a story failure never changes the exit code, the post outcomes or the delivery snapshot.
+  const storyResults = [];
+  const storyConfirmationRetries = [];
   if (rcMode === 'off') {
     log.log('ℹ️  SOCIAL_ROBOT_PUBLISHING_MODE=off: browser publishing is disabled');
-    return { dryRun: true, results, confirmationRetries };
+    return { dryRun: true, results, confirmationRetries, storyResults, storyConfirmationRetries };
   }
   const dryRun = !(cliMode === 'publish' && rcMode === 'live');
   if (cliMode === 'publish' && dryRun) {
@@ -309,13 +362,17 @@ export async function runRobot(deps) {
     return ledgers.get(channel);
   };
   const confirmedOn = (channel) => (queueId) => isConfirmedInLedger(ledgerOf(channel), queueId);
+  const storyEnabled = storyMode !== 'off' && platforms.includes('instagram');
+  // Only `live` presses Share, and only in a publishing run: every other combination stops at the button.
+  const storyDry = dryRun || storyMode !== 'live';
 
   // A post already pressed and confirmed whose confirmation has not reached
   // the ledger (dispatch failed, or dispatched but dropped/failed on the
   // GitHub side): dispatch again first, so the ledger catches up before
   // anything new. confirmQueueEntry is idempotent.
   for (const attempt of pendingConfirmations(journal, { now: now(), isConfirmed: (channel, queueId) => confirmedOn(channel)(queueId) })
-    .filter((pending) => confirmationPlatforms.includes(pending.channel))) {
+    .filter((pending) => confirmationPlatforms.includes(pending.channel)
+      || (pending.channel === STORY_CHANNEL && confirmationPlatforms.includes('instagram')))) {
     const res = await dispatchConfirm({
       channel: attempt.channel,
       queueId: attempt.queueId,
@@ -325,7 +382,7 @@ export async function runRobot(deps) {
     });
     attempt.confirmDispatched = res.ok;
     if (res.ok) attempt.confirmDispatchedAt = new Date(now()).toISOString();
-    confirmationRetries.push({
+    (attempt.channel === STORY_CHANNEL ? storyConfirmationRetries : confirmationRetries).push({
       channel: attempt.channel,
       queueId: attempt.queueId,
       confirmDispatched: res.ok,
@@ -375,7 +432,9 @@ export async function runRobot(deps) {
     try {
       await reportIssue({
         title: issueTitleFor(channel),
-        description: `**Pubblicazione ${channel} ferma.** \`${attempt.queueId}\` è stato premuto il ${attempt.at} senza conferma e la riga \`unconfirmed\` del journal è ancora aperta: finché resta così il robot non pubblica nulla su questa piattaforma.\n\n**Prossimo passo:** ${NEXT_STEP['confirmation-missing']}`,
+        description: channel === STORY_CHANNEL
+          ? `**Storie Instagram ferme.** La storia di \`${attempt.queueId}\` è stata premuta il ${attempt.at} senza conferma e la riga \`unconfirmed\` del journal è ancora aperta: finché resta così il robot non pubblica altre storie (i post continuano).\n\n**Prossimo passo:** ${STORY_PRESSED_STEP}`
+          : `**Pubblicazione ${channel} ferma.** \`${attempt.queueId}\` è stato premuto il ${attempt.at} senza conferma e la riga \`unconfirmed\` del journal è ancora aperta: finché resta così il robot non pubblica nulla su questa piattaforma.\n\n**Prossimo passo:** ${NEXT_STEP['confirmation-missing']}`,
         labels: ['Bug', 'needs-human'],
       });
       attempt.heldReportedAt = new Date(now()).toISOString();
@@ -383,6 +442,235 @@ export async function runRobot(deps) {
     } catch (issueErr) {
       log.error(`⚠️  could not report the ${channel} hold: ${issueErr.message}`);
     }
+  };
+
+  /**
+   * The Instagram Story of a video, pressed in Business Suite after the post of
+   * the same content. NEVER throws and never touches `results`: a story error
+   * is journalled on its own channel (`instagram-story`), reported in one
+   * deduplicated issue, and leaves the post and the next posts alone. A press
+   * without proof holds only the story channel.
+   *
+   * @param {{ queueId: string, video: object, story: boolean, explainer?: boolean, files?: string[], source: 'post'|'recovery' }} spec
+   * @returns {Promise<boolean>} whether the browser was opened (the caller paces the next action)
+   */
+  const attemptStoryUnsafe = async ({ queueId, video, story, explainer = false, files = null, source }) => {
+    const record = (result) => { storyResults.push({ channel: STORY_CHANNEL, queueId, source, ...result }); };
+    if (!storyEnabled || !video) return false;
+    if (!(story === true || (storyMode === 'dry' && explainer === true))) {
+      log.log(`⏭️  ${STORY_CHANNEL}: ${queueId} has no story mark in the queue (story-not-marked)`);
+      record({ outcome: 'skipped', reason: 'story-not-marked' });
+      return false;
+    }
+    const at = now();
+    const ledger = () => { try { return ledgerOf(STORY_CHANNEL); } catch { return { posted: [] }; } };
+    if (blockedQueueIds(journal, STORY_CHANNEL, { skipDryRun: storyDry && !repeatDryRun }).has(queueId) || confirmedOn(STORY_CHANNEL)(queueId)) {
+      record({ outcome: 'skipped', reason: 'already-done' });
+      return false;
+    }
+    const paused = pausedUntil(journal, STORY_CHANNEL, at);
+    if (paused) {
+      log.log(`⏸️  ${STORY_CHANNEL}: paused until ${paused} — not insisting`);
+      record({ outcome: 'paused' });
+      return false;
+    }
+    const held = openUnconfirmed(journal, STORY_CHANNEL, confirmedOn(STORY_CHANNEL));
+    if (held.length) {
+      log.log(`✋ ${STORY_CHANNEL}: held — ${held.map((a) => a.queueId).join(', ')} was pressed without proof and no human has settled it yet`);
+      await reportHeldPress(STORY_CHANNEL, held[0]);
+      record({ outcome: 'held', heldQueueId: held[0].queueId });
+      return false;
+    }
+    if (!storyDry && pressedToday(journal, STORY_CHANNEL, at, ROBOT_TIME_ZONE, ledger()) >= MAX_STORIES_PER_DAY) {
+      log.log(`🛑 ${STORY_CHANNEL}: daily cap of ${MAX_STORIES_PER_DAY} reached`);
+      record({ outcome: 'cap', reason: 'robot-daily-cap' });
+      return false;
+    }
+
+    const entry = { id: queueId, channel: 'instagram', video };
+    const publishAtStory = new Date(at);
+    let reservationHeld = false;
+    let storyDelivered = false;
+    let ownFiles = null;
+    const diagnostics = diagnosticsFor(STORY_CHANNEL, entry, at);
+    try {
+      // Declared before any download or browser step: a live story of a video that does not say it is AI-voiced never starts, and takes no slot of the shared cap.
+      if (!storyDry && !declaresAiDisclosureInVideo(video)) {
+        throw new RobotError('ai-disclosure-missing', 'the queue entry does not declare aiDisclosureInVideo: true', { step: 'story-precheck' });
+      }
+      if (!storyDry) {
+        const reservation = (await socialPublishReservations.reserveBatch({
+          platform: 'instagram',
+          capGroup: 'story',
+          accountId: socialPublishAccountId,
+          repoRoot: socialPublishRepoRoot,
+          ledgerData: {},
+          reservations: [{ key: socialPublishReservationKey('instagram', 'story', queueId), publishAt: publishAtStory }],
+          now: publishAtStory,
+        }))?.[0];
+        if (!reservation?.allowed) {
+          log.log(`🛑 ${STORY_CHANNEL}: ${queueId} held by the shared daily story cap (${reservation?.reason || 'reservation-denied'})`);
+          record({ outcome: 'cap', reason: reservation?.reason || 'reservation-denied' });
+          return false;
+        }
+        reservationHeld = true;
+      }
+      if (source === 'post' && !storyDry) await sleep(randomBetween(rng, BETWEEN_POST_AND_STORY_MS));
+      let storyFiles = files;
+      if (!storyFiles) {
+        ownFiles = await fetchImages(entry);
+        storyFiles = ownFiles;
+      }
+      log.log(`▶️  ${STORY_CHANNEL}: ${queueId} — ${storyDry ? 'dry run' : 'publish'}${source === 'recovery' ? ' (recovery)' : ''}`);
+      const res = await publishWith(STORY_CHANNEL, entry, storyFiles, { dryRun: storyDry, human, diagnosticsDir: diagnostics, video });
+      if (res.status === 'published') {
+        storyDelivered = true;
+        const row = {
+          channel: STORY_CHANNEL,
+          queueId,
+          at: new Date(now()).toISOString(),
+          outcome: 'published',
+          evidence: res.evidence || '',
+          ledgerEntries: [],
+          confirmDispatched: false,
+          source,
+        };
+        journal.attempts.push(row);
+        journalStore.save(journal);
+        if (reservationHeld) {
+          try {
+            await socialPublishReservations.markPublished({
+              platform: 'instagram',
+              capGroup: 'story',
+              accountId: socialPublishAccountId,
+              key: socialPublishReservationKey('instagram', 'story', queueId),
+              publishAt: publishAtStory,
+              publishedAt: row.at,
+            });
+          } catch (reservationError) {
+            log.warn(`⚠️  ${STORY_CHANNEL}: accepted story ${queueId} remains reserved after shared-ledger update failed: ${reservationError.message}`);
+          }
+          reservationHeld = false;
+        }
+        const dispatched = await dispatchConfirm({ channel: STORY_CHANNEL, queueId, confirmedAt: row.at, evidence: row.evidence, ledgerEntries: [] });
+        row.confirmDispatched = dispatched.ok;
+        if (dispatched.ok) row.confirmDispatchedAt = new Date(now()).toISOString();
+        journalStore.save(journal);
+        log.log(`✅ ${STORY_CHANNEL}: published ${queueId} (${row.evidence})${dispatched.ok ? '' : ` — confirm dispatch failed, retried next run: ${dispatched.reason}`}`);
+        record({ outcome: 'published', confirmDispatched: dispatched.ok });
+      } else if (res.status === 'dry-run') {
+        journal.attempts.push({ channel: STORY_CHANNEL, queueId, at: new Date(now()).toISOString(), outcome: 'dry-run', source });
+        journalStore.save(journal);
+        log.log(`🧪 ${STORY_CHANNEL}: ${queueId} ready at Share (not pressed) — screenshot in ${displayPath(diagnostics)}`);
+        record({ outcome: 'dry-run' });
+      } else {
+        throw new RobotError('unexpected', `story flow returned status "${res.status}"`);
+      }
+    } catch (raw) {
+      const error = classifyError(raw);
+      if (PRESSED_STEPS.includes(error.step)) error.pressed = true;
+      if (reservationHeld && !storyDelivered && !error.pressed) {
+        try {
+          await socialPublishReservations.release({
+            platform: 'instagram',
+            capGroup: 'story',
+            accountId: socialPublishAccountId,
+            key: socialPublishReservationKey('instagram', 'story', queueId),
+            publishAt: publishAtStory,
+          });
+        } catch (reservationError) {
+          log.warn(`⚠️  ${STORY_CHANNEL}: reservation for ${queueId} stays held after a pre-publish failure: ${reservationError.message}`);
+        }
+      }
+      const outcome = error.pressed ? 'unconfirmed' : 'error';
+      const final = !error.pressed && FINAL_STORY_ERROR_CLASSES.includes(error.errorClass);
+      const failuresBefore = journal.attempts.filter((a) => a.channel === STORY_CHANNEL && a.queueId === queueId && a.outcome === 'error').length;
+      journal.attempts.push({
+        channel: STORY_CHANNEL,
+        queueId,
+        at: new Date(now()).toISOString(),
+        outcome,
+        errorClass: error.errorClass,
+        step: error.step,
+        message: String(error.message).slice(0, 300),
+        source,
+        ...(final ? { final: true } : {}),
+        ...(error.pressed ? { ledgerEntries: [] } : {}),
+      });
+      const blocking = BLOCKING_ERROR_CLASSES.includes(error.errorClass);
+      if (blocking) pauseChannel(journal, STORY_CHANNEL, now());
+      journalStore.save(journal);
+      log.error(`❌ ${STORY_CHANNEL}: ${error.errorClass} at ${error.step || 'n/a'} — ${error.message}`);
+      // One thread, not one issue per retry: the first failure, a dead end, a press without proof, or a login wall.
+      if (failuresBefore === 0 || final || error.pressed || blocking) {
+        try {
+          await reportIssue({
+            title: issueTitleFor(STORY_CHANNEL),
+            description: buildIssueDescription({ channel: STORY_CHANNEL, error, entry, diagnostics, mode: storyDry ? 'dry-run' : 'publish' }),
+            labels: blocking || error.pressed || final ? ['Bug', 'needs-human'] : ['Bug'],
+          });
+        } catch (issueErr) {
+          log.error(`⚠️  could not open the story issue: ${issueErr.message}`);
+        }
+      }
+      record({ outcome, errorClass: error.errorClass });
+    } finally {
+      if (ownFiles) {
+        try {
+          await cleanupFiles({ channel: 'instagram', entry });
+        } catch (cleanupError) {
+          log.warn(`⚠️  could not clean ${STORY_CHANNEL} download artifacts: ${cleanupError.message}`);
+        }
+      }
+    }
+    return true;
+  };
+
+  const attemptStory = async (spec) => {
+    try {
+      return await attemptStoryUnsafe(spec);
+    } catch (unexpected) {
+      log.error(`❌ ${STORY_CHANNEL}: unexpected failure before the story started — ${unexpected?.message || unexpected}`);
+      storyResults.push({ channel: STORY_CHANNEL, queueId: spec.queueId, source: spec.source, outcome: 'error', errorClass: 'unexpected' });
+      return false;
+    }
+  };
+
+  /** Stories whose post was confirmed in an earlier window and that never came out: retried for 24 h, then expired. */
+  const recoverStories = async () => {
+    if (!storyEnabled || dryRun || storyMode !== 'live') return false;
+    const { due, expired } = pendingStoryPlans(journal, { now: now(), isConfirmed: () => false });
+    for (const post of expired) {
+      journal.attempts.push({
+        channel: STORY_CHANNEL,
+        queueId: post.queueId,
+        at: new Date(now()).toISOString(),
+        outcome: 'error',
+        errorClass: 'story-expired',
+        step: 'story-recovery',
+        message: 'the story did not come out within the recovery window; a story older than 24 h is no longer posted',
+        final: true,
+      });
+      journalStore.save(journal);
+      log.log(`⌛ ${STORY_CHANNEL}: ${post.queueId} expired without a story`);
+      storyResults.push({ channel: STORY_CHANNEL, queueId: post.queueId, source: 'recovery', outcome: 'expired' });
+      try {
+        await reportIssue({
+          title: issueTitleFor(STORY_CHANNEL),
+          description: `La storia Instagram del contenuto \`${post.queueId}\` non è uscita entro 24 ore dal post ed è scaduta: il robot non la pubblica più.\n\n**Prossimo passo:** guardare le righe \`instagram-story\` del journal del robot (errori precedenti) e la diagnosi sul Mac host; il post è online e non è toccato.`,
+          labels: ['Bug'],
+        });
+      } catch (issueErr) {
+        log.error(`⚠️  could not report the expired story: ${issueErr.message}`);
+      }
+    }
+    let opened = false;
+    for (const post of due) {
+      if (await attemptStory({ queueId: post.queueId, video: post.storyPlan.video, story: true, source: 'recovery' })) opened = true;
+      // A press, proven or not, ends the recovery of this run: one story per window.
+      if (storyResults.some((r) => r.outcome === 'published' || r.outcome === 'unconfirmed')) break;
+    }
+    return opened;
   };
 
   let acted = false;
@@ -395,6 +683,7 @@ export async function runRobot(deps) {
       results.push({ channel, outcome: 'paused' });
       continue;
     }
+    if (channel === 'instagram' && await recoverStories()) acted = true;
     const held = openUnconfirmed(journal, channel, confirmedOn(channel));
     const unsettled = [];
     for (const attempt of held) {
@@ -493,6 +782,11 @@ export async function runRobot(deps) {
             confirmDispatched: false,
             ...(res.music ? { music: res.music } : {}),
             ...(res.creativeVariant ? { creativeVariant: res.creativeVariant } : {}),
+            ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
+            // What a later window needs to post the story: the queue entry leaves the queue once the post is confirmed.
+            ...(storyEnabled && storyMode === 'live' && channel === 'instagram' && entry.video && entry.story === true
+              ? { storyPlan: { video: storyPlanVideo(storyVideoOf(entry)) } }
+              : {}),
           };
           journal.attempts.push(attempt);
           journalStore.save(journal);
@@ -538,7 +832,11 @@ export async function runRobot(deps) {
             confirmDispatched: dispatched.ok,
             ...(res.music ? { music: res.music } : {}),
             ...(res.creativeVariant ? { creativeVariant: res.creativeVariant } : {}),
+            ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
           });
+          if (channel === 'instagram' && entry.video) {
+            await attemptStory({ queueId: entry.id, video: storyVideoOf(entry), story: entry.story === true, explainer: isExplainerEntry(entry), files, source: 'post' });
+          }
         } else if (res.status === 'dry-run') {
           postsThisRun += 1;
           journal.attempts.push({
@@ -548,6 +846,7 @@ export async function runRobot(deps) {
             outcome: 'dry-run',
             ...(res.music ? { music: res.music } : {}),
             ...(res.creativeVariant ? { creativeVariant: res.creativeVariant } : {}),
+            ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
           });
           journalStore.save(journal);
           log.log(`🧪 ${channel}: ${entry.id} ready at the publish button (not pressed) — screenshot in ${displayPath(diagnostics)}`);
@@ -557,7 +856,11 @@ export async function runRobot(deps) {
             queueId: entry.id,
             ...(res.music ? { music: res.music } : {}),
             ...(res.creativeVariant ? { creativeVariant: res.creativeVariant } : {}),
+            ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
           });
+          if (channel === 'instagram' && entry.video) {
+            await attemptStory({ queueId: entry.id, video: storyVideoOf(entry), story: entry.story === true, explainer: isExplainerEntry(entry), files, source: 'post' });
+          }
         } else {
           throw new RobotError('unexpected', `flow returned status "${res.status}"`);
         }
@@ -615,5 +918,5 @@ export async function runRobot(deps) {
       }
     }
   }
-  return { dryRun, results, confirmationRetries };
+  return { dryRun, results, confirmationRetries, storyResults, storyConfirmationRetries, storyMode };
 }

@@ -6,25 +6,41 @@ const DAY = 86400000;
 const NOW = 1_800_000_000_000;
 const functionsIndexSource = readFileSync(resolve('functions/index.js'), 'utf8');
 let orders: Record<string, Record<string, unknown>> = {};
+// «Paga dopo»: the server-only card secrets (assisted_application_payment_secrets/{orderId}).
+let secrets: Record<string, Record<string, unknown>> = {};
+const deactivateCardMock = vi.fn(async () => ({}));
+// A saved-card charge must never start from the retention job.
+const chargeMock = vi.fn(async () => ({}));
 
 const deleteFileMock = vi.fn(async () => {});
 
-function docRef(id: string) {
+function docRef(id: string, store: Record<string, Record<string, unknown>> | null = null) {
+  const target = () => store || orders;
   return {
     id,
+    // Order events (charge_not_due) are written next to the order; this test does not read them.
+    collection: () => ({
+      doc: () => ({ async set() {}, async delete() {} }),
+      async get() { return { docs: [] }; },
+    }),
     async get() {
-      const data = orders[id];
+      const data = target()[id];
       return { id, exists: data != null, data: () => data };
     },
     async set(data: Record<string, unknown>, options?: { merge?: boolean }) {
-      orders[id] = options?.merge ? { ...(orders[id] || {}), ...data } : data;
+      target()[id] = options?.merge ? { ...(target()[id] || {}), ...data } : data;
+    },
+    async delete() {
+      delete target()[id];
     },
   };
 }
 
 const firestore = Object.assign(
   () => ({
-    collection: () => ({
+    collection: (name: string) => name === 'assisted_application_payment_secrets' ? ({
+      doc: (id: string) => docRef(id, secrets),
+    }) : ({
       doc: (id: string) => docRef(id),
       where: (field: string, _operator: string, cutoff: { millis: number }) => {
         let cursorId: string | null = null;
@@ -72,6 +88,11 @@ const firestore = Object.assign(
   },
 );
 
+vi.mock('../functions/src/sumupAssistedApplicationCore.js', () => ({
+  deactivateSumUpPaymentInstrument: (...args: unknown[]) => deactivateCardMock(...args),
+  chargeSumUpCheckoutWithSavedCard: (...args: unknown[]) => chargeMock(...args),
+}));
+
 vi.mock('firebase-admin', () => ({
   default: {
     firestore,
@@ -106,12 +127,14 @@ async function load() {
 }
 
 beforeEach(() => {
+  secrets = {};
   orders = {
     submitted_old: {
       submissionStatus: 'ready_for_manual_submission',
       submittedAt: { toMillis: () => NOW - 91 * DAY },
       cvStorageKey: 'assisted-application-uploads/submitted_old/cv.pdf',
       coverLetterStorageKey: 'assisted-application-uploads/submitted_old/letter.docx',
+      candidateLinks: [{ url: 'https://github.com/maria-rossi', type: 'github' }],
     },
     refunded_old: {
       paymentStatus: 'refunded',
@@ -178,6 +201,8 @@ describe('purgeExpiredAssistedApplicationFiles', () => {
     expect(orders.submitted_old.cvStorageKey).toBeNull();
     expect(orders.submitted_old.coverLetterStorageKey).toBeNull();
     expect(orders.submitted_old.retentionPurgedAt).toBe('__server_timestamp__');
+    // The links given with the CV go with it.
+    expect(orders.submitted_old.candidateLinks).toBeNull();
     expect(orders.refunded_old.cvStorageKey).toBeNull();
     expect(orders.abandoned_old.cvStorageKey).toBeNull();
     expect(orders.abandoned_old.cvUploadedAt).toBeNull();
@@ -185,6 +210,111 @@ describe('purgeExpiredAssistedApplicationFiles', () => {
       'assisted-application-uploads/abandoned_old/cv.pdf',
       { ignoreNotFound: true },
     );
+  });
+
+  it('erases the card secrets with the order, switching the card off first', async () => {
+    secrets.submitted_old = { userId: 'user-1', customerId: 'fc_test', token: 'tok_test_1' };
+    orders.submitted_old = { ...orders.submitted_old, paymentOption: 'on_submission', paymentStatus: 'paid', chargePending: false, submissionCharge: { status: 'succeeded' } };
+    const { purgeExpiredAssistedApplicationFiles } = await load();
+    await purgeExpiredAssistedApplicationFiles(90, NOW);
+    expect(deactivateCardMock).toHaveBeenCalledWith({ customerId: 'fc_test', token: 'tok_test_1' });
+    expect(secrets.submitted_old).toBeUndefined();
+    expect(orders.submitted_old.retentionPurgedAt).toBe('__server_timestamp__');
+  });
+
+  it('keeps the order and its card while the charge of a sent order is still due, running or uncertain', async () => {
+    for (const state of [
+      { chargePending: true, submissionCharge: { status: 'scheduled' } },
+      { chargePending: false, submissionCharge: { status: 'unknown' } },
+      { chargePending: true, submissionCharge: { status: 'unknown' } },
+      { chargePending: false, submissionCharge: { status: 'charging' } },
+      { chargePending: true, submissionCharge: { status: 'charging' } },
+    ]) {
+      secrets.abandoned_old = { userId: 'user-1', customerId: 'fc_test', token: 'tok_test_1', charge: { leaseUntil: NOW + 60_000 } };
+      orders.abandoned_old = { ...orders.abandoned_old, paymentOption: 'on_submission', paymentStatus: 'authorized', submissionStatus: 'submitted', retentionPurgedAt: undefined, cvStorageKey: 'assisted-application-uploads/abandoned_old/cv.pdf', ...state };
+      const { purgeExpiredAssistedApplicationFiles } = await load();
+      await purgeExpiredAssistedApplicationFiles(90, NOW);
+      expect(secrets.abandoned_old?.token).toBe('tok_test_1');
+      expect(orders.abandoned_old.retentionPurgedAt).toBeUndefined();
+      expect(deactivateCardMock).not.toHaveBeenCalled();
+      expect(chargeMock).not.toHaveBeenCalled();
+    }
+  });
+
+  const neverSent = (ageDays: number, extra: Record<string, unknown> = {}) => {
+    secrets.abandoned_old = { userId: 'user-1', customerId: 'fc_test', token: 'tok_test_1' };
+    orders.abandoned_old = {
+      paymentOption: 'on_submission', paymentStatus: 'authorized', submissionStatus: 'awaiting_upload',
+      chargePending: true, submissionCharge: { status: 'scheduled' },
+      cvUploadedAt: { toMillis: () => NOW - ageDays * DAY },
+      cvStorageKey: 'assisted-application-uploads/abandoned_old/cv.pdf', ...extra,
+    };
+  };
+
+  it('closes the charge of an authorized order never sent past the 90 days, switches the card off and erases the data', async () => {
+    neverSent(91);
+    const { purgeExpiredAssistedApplicationFiles } = await load();
+    await purgeExpiredAssistedApplicationFiles(90, NOW);
+    expect(deactivateCardMock).toHaveBeenCalledWith({ customerId: 'fc_test', token: 'tok_test_1' });
+    expect(chargeMock).not.toHaveBeenCalled();
+    expect(orders.abandoned_old.submissionCharge).toMatchObject({ status: 'not_due', reason: 'retention_expired' });
+    expect(orders.abandoned_old.chargePending).toBe(false);
+    expect(secrets.abandoned_old).toBeUndefined();
+    expect(orders.abandoned_old.cvStorageKey).toBeNull();
+    expect(orders.abandoned_old.retentionPurgedAt).toBe('__server_timestamp__');
+    expect(deleteFileMock).toHaveBeenCalledWith('assisted-application-uploads/abandoned_old/cv.pdf', { ignoreNotFound: true });
+  });
+
+  it('leaves the same order untouched at 89 days', async () => {
+    neverSent(89);
+    const { purgeExpiredAssistedApplicationFiles } = await load();
+    await purgeExpiredAssistedApplicationFiles(90, NOW);
+    expect(orders.abandoned_old.submissionCharge).toMatchObject({ status: 'scheduled' });
+    expect(orders.abandoned_old.chargePending).toBe(true);
+    expect(secrets.abandoned_old?.token).toBe('tok_test_1');
+    expect(orders.abandoned_old.retentionPurgedAt).toBeUndefined();
+    expect(deactivateCardMock).not.toHaveBeenCalled();
+    expect(chargeMock).not.toHaveBeenCalled();
+  });
+
+  it('does not close a charge that is running or of unknown outcome, even for an order never sent', async () => {
+    for (const submissionCharge of [{ status: 'charging' }, { status: 'unknown' }]) {
+      neverSent(91, { submissionCharge });
+      const { purgeExpiredAssistedApplicationFiles } = await load();
+      await purgeExpiredAssistedApplicationFiles(90, NOW);
+      expect(orders.abandoned_old.submissionCharge).toMatchObject(submissionCharge);
+      expect(secrets.abandoned_old?.token).toBe('tok_test_1');
+      expect(orders.abandoned_old.retentionPurgedAt).toBeUndefined();
+      expect(deactivateCardMock).not.toHaveBeenCalled();
+    }
+  });
+
+  it('erases the card of a held or failed charge past the 90 days: nothing can be charged after the data is gone', async () => {
+    for (const state of [
+      { chargePending: false, paymentStatus: 'authorized', submissionStatus: 'submitted', submissionCharge: { status: 'held', reason: 'submitted_via_postal' } },
+      { chargePending: false, paymentStatus: 'charge_failed', submissionStatus: 'submitted', submissionCharge: { status: 'failed' } },
+    ]) {
+      neverSent(91, state);
+      const { purgeExpiredAssistedApplicationFiles } = await load();
+      await purgeExpiredAssistedApplicationFiles(90, NOW);
+      expect(secrets.abandoned_old).toBeUndefined();
+      expect(orders.abandoned_old.retentionPurgedAt).toBe('__server_timestamp__');
+      expect(chargeMock).not.toHaveBeenCalled();
+    }
+  });
+
+  it('retries on the next run when the card cannot be switched off, keeping the token', async () => {
+    secrets.refunded_old = { userId: 'user-1', customerId: 'fc_test', token: 'tok_test_1' };
+    orders.refunded_old = { ...orders.refunded_old, paymentOption: 'on_submission', chargePending: false, submissionCharge: { status: 'not_due' } };
+    deactivateCardMock.mockRejectedValueOnce(Object.assign(new Error('down'), { status: 503 }));
+    const { purgeExpiredAssistedApplicationFiles } = await load();
+    const first = await purgeExpiredAssistedApplicationFiles(90, NOW);
+    expect(first.failed).toBe(1);
+    expect(secrets.refunded_old?.token).toBe('tok_test_1');
+    expect(orders.refunded_old.retentionPurgedAt).toBeUndefined();
+    await purgeExpiredAssistedApplicationFiles(90, NOW);
+    expect(secrets.refunded_old).toBeUndefined();
+    expect(orders.refunded_old.retentionPurgedAt).toBe('__server_timestamp__');
   });
 
   it('persists the purge embargo before deleting any retained payload', async () => {
