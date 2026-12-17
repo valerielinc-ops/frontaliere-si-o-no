@@ -28,6 +28,9 @@ import {
 import { matchesSumUpCheckoutReference } from './sumupCheckoutReference.js';
 import { isAutomationAgent, isCrawlerVisitorAgent } from './lib/returnVisit.js';
 import { localeFromSiteUrl } from './assistedApplicationNotifications.js';
+import {
+  EXTERNAL_JOB_SOURCE, externalCheckoutFields, isExternalPostingId, isPasteLinkEnabled, readExternalPosting,
+} from './assistedApplicationExternalPosting.js';
 
 export const ASSISTED_APPLICATION_PRODUCT = 'assisted_application';
 export const ASSISTED_APPLICATION_PRICE_CENTS = ASSISTED_APPLICATION_PRICE_EUR_CENTS;
@@ -155,7 +158,7 @@ function validOwnedId(value) {
   return /^[A-Za-z0-9_-]{1,200}$/.test(String(value || ''));
 }
 
-async function acceptedConciergeApplicationFor({ firestore, userId, jobId, jobUrl }) {
+export async function acceptedConciergeApplicationFor({ firestore, userId, jobId, jobUrl }) {
   const services = firestore.collection(APPLICATION_CONCIERGE_SERVICES_COLLECTION);
   if (typeof services.where !== 'function') return null;
   const snapshot = await services.where('userId', '==', userId).get();
@@ -378,7 +381,21 @@ export async function handleCreateAssistedApplicationCheckout(req) {
       successUrl: body.successUrl, cancelUrl: body.cancelUrl,
     };
   }
+  // «Incolla link»: a posting of another site is known only by what the preview kept for this candidate. Its title,
+  // employer and address come from that record, never from the browser; without the record there is no order.
+  let externalJob = false;
+  if (!proposalCheckout && isExternalPostingId(body.jobId)) {
+    if (!(await isPasteLinkEnabled())) return { status: 404, body: { ok: false, error: 'paste_link_unavailable' } };
+    const record = await readExternalPosting({ db: db(), userId, jobId: body.jobId });
+    if (!record) return { status: 409, body: { ok: false, error: 'external_posting_expired' } };
+    externalJob = true;
+    body = {
+      ...externalCheckoutFields(record),
+      experimentVariant: 'control', locale: body.locale, successUrl: body.successUrl, cancelUrl: body.cancelUrl,
+    };
+  }
   const order = {
+    ...(externalJob ? { jobSource: EXTERNAL_JOB_SOURCE } : {}),
     jobId: boundedString(body.jobId, 200),
     companyId: boundedString(body.companyId || body.companyName, 200),
     jobUrl: boundedString(body.jobUrl, 500),
@@ -994,6 +1011,12 @@ export async function handleCheckAssistedApplicationFit(req, { preflight = prefl
     title: boundedString(source.jobTitle, 300),
     company: boundedString(source.companyName, 200),
   };
+  if (isExternalPostingId(job.id) && source === body) {
+    // A pasted posting is read from what the preview kept, not from the browser's word.
+    const record = await readExternalPosting({ db: firestore, userId, jobId: job.id });
+    if (!record) return { status: 409, body: { ok: false, error: 'external_posting_expired' } };
+    Object.assign(job, { url: record.jobUrl, title: record.jobTitle, company: record.companyName });
+  }
   if (!job.id || !validHttpsUrl(job.url) || !job.title || !job.company) {
     return { status: 400, body: { ok: false, error: 'invalid_job' } };
   }

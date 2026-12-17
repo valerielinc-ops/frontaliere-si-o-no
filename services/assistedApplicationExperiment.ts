@@ -273,6 +273,10 @@ export const ASSISTED_APPLICATION_EVENT_NAMES = [
   'manual_submission_completed',
   'manual_submission_blocked',
   'refund_issued',
+  // «Incolla link»: the link pasted, the preview accepted or refused (`reason`), the page's payment step.
+  'paste_link_submitted',
+  'paste_link_preview_accepted',
+  'paste_link_preview_rejected',
 ] as const;
 
 const ANONYMOUS_DISTINCT_ID_KEY = 'frontaliere_assisted_application_distinct_id';
