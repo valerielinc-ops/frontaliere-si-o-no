@@ -483,6 +483,7 @@ async function rankLiveJobsForEmail(
 ) {
   const excludedUrls = new Set();
   const checkedUrls = new Set();
+  const inspectedByUrl = new Map();
   let ranked = initialRanked;
 
   const inspectWithinBudget = async (jobs) => {
@@ -524,7 +525,20 @@ async function rankLiveJobsForEmail(
     }
     if (ranked.length === 0) return [];
 
-    const result = await inspectWithinBudget(ranked);
+    let result = await inspectWithinBudget(ranked);
+    for (const job of ranked) {
+      const url = jobPageUrl(job, locale);
+      if (url) inspectedByUrl.set(url, job);
+    }
+    // The outage rule needs a minimum sample, but with the per-employer cap a
+    // shortlist can hold fewer cards than that (3 for a dominant employer).
+    // After a replacement round, judge the live ratio on everything inspected
+    // so far (cached answers, no new request) so an outage is still
+    // recognised instead of emptying the email.
+    if (!result.failOpen && inspectedByUrl.size > ranked.length) {
+      const cumulative = await inspectLiveJobs([...inspectedByUrl.values()], locale, cache, { check, maxNewChecks: 0, failOpen });
+      if (cumulative.failOpen) result = cumulative;
+    }
     if (result.failOpen) {
       // A dead top-ten shortlist is not enough evidence of a transient
       // network failure: the lower-ranked pool may contain the live cards
