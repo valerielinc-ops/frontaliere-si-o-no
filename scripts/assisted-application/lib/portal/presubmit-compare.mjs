@@ -19,6 +19,7 @@
 
 import { DEFAULT_METHOD, FIELD_METHODS, methodFamily } from './field-methods.mjs';
 import { cleanQuestionLabel, findSameField } from './field-memory.mjs';
+import { fitToLength } from './fill.mjs';
 
 export const PRESUBMIT_COMPARE_KEY = 'ASSISTED_APPLICATION_PRESUBMIT_COMPARE';
 export const PORTAL_FIELD_MISMATCH = 'portal_field_value_mismatch';
@@ -58,7 +59,8 @@ const swappedDate = (key) => {
 
 /** Digits of a phone number without the international prefix marker and the national zero. */
 export function phoneDigits(value) {
-  let digits = String(value ?? '').replace(/\D/g, '');
+  // «+41 (0)79…»: the zero in brackets is the national one, not part of the number.
+  let digits = String(value ?? '').replace(/\(0\)/g, '').replace(/\D/g, '');
   if (digits.startsWith('00')) digits = digits.slice(2);
   else if (digits.startsWith('0')) digits = digits.slice(1);
   return digits;
@@ -69,9 +71,11 @@ const phonesMatch = (a, b) => {
   const right = phoneDigits(b);
   if (!left || !right) return false;
   if (left === right) return true;
+  // One shows the national number and the other the same with an international prefix in front: nothing else in front counts.
   const [short, long] = left.length <= right.length ? [left, right] : [right, left];
-  return short.length >= 7 && long.endsWith(short);
+  return short.length >= 7 && long.endsWith(short) && DIAL_PREFIXES.includes(long.slice(0, long.length - short.length));
 };
+const DIAL_PREFIXES = ['41', '39', '33', '49', '43', '423'];
 
 const SENSITIVE_LABEL = /e-?mail|phone|telefon|cellul|mobile|handy|natel|birth|geburt|nascita|naissance|nationalit|nazional|permit|permesso|bewilligung|autorisation|salary|salari|gehalt|lohn|iban|\bahv\b|\bavs\b|address|indirizzo|adresse|stra(?:ss|ß)e|postal|\bplz\b|\bcap\b|consent|consenso|zustimm|einwillig|privacy|datenschutz/i;
 const DATE_LABEL = /date|datum|\bdata\b|geburt|nascita|naissance|birth/i;
@@ -85,12 +89,12 @@ export function isSensitiveEntry(entry) {
     || SENSITIVE_LABEL.test(entry.rawLabel || entry.label);
 }
 
-const resolveOption = (options, text) => {
+const findOption = (options, text) => {
   const wanted = alnum(text);
   if (!wanted) return null;
-  const hit = options.find((option) => alnum(option.label) === wanted || (option.value !== '' && alnum(option.value) === wanted));
-  return hit ? alnum(hit.value !== '' ? hit.value : hit.label) : null;
+  return options.find((option) => alnum(option.label) === wanted || (option.value !== '' && alnum(option.value) === wanted)) || null;
 };
+const optionKey = (option) => (option ? alnum(option.value !== '' ? option.value : option.label) : null);
 
 /**
  * One field: 'same', 'different' or 'unknown' (cannot be decided from what the page shows).
@@ -108,11 +112,16 @@ export function compareEntry(entry, field) {
   if (!squash(shown)) return different('value_missing');
 
   if (['select', 'radio', 'listbox', 'combobox'].includes(entry.kind) && options.length) {
-    const wantedOption = resolveOption(options, entry.value);
-    const shownOption = resolveOption(options, shown);
-    if (wantedOption && shownOption) return wantedOption === shownOption ? same : different('option_differs');
-    if (wantedOption && !shownOption) {
-      return alnum(shown).includes(alnum(entry.value)) || alnum(entry.value).includes(alnum(shown)) ? same : unknown('shown_not_in_options');
+    const wantedChoice = findOption(options, entry.value);
+    const shownChoice = findOption(options, shown);
+    if (wantedChoice && shownChoice) return optionKey(wantedChoice) === optionKey(shownChoice) ? same : different('option_differs');
+    if (wantedChoice && !shownChoice) {
+      // The page shows no option of the list: a decoration around the wanted label (whole words) is only reported; with every
+      // option coded, something that is none of them is a different answer.
+      const labelWords = words(wantedChoice.label);
+      const shownChoiceWords = words(shown);
+      if (containsWords(shownChoiceWords, labelWords) || containsWords(labelWords, shownChoiceWords)) return unknown('shown_not_in_options');
+      return options.every((option) => option.value !== '') ? different('option_differs') : unknown('shown_not_in_options');
     }
     return unknown('wanted_not_in_options');
   }
@@ -146,8 +155,10 @@ export function compareEntry(entry, field) {
   const wanted = squash(entry.value);
   const seen = squash(shown);
   if (wanted === seen || alnum(wanted) === alnum(seen)) return same;
-  // A portal cuts a text at its limit (fill.mjs fitToLength does the same on our side): what it shows begins the wanted text.
-  if (entry.maxLength && wanted.length > entry.maxLength && wanted.startsWith(seen)) return same;
+  // A portal that cuts a text at its declared limit shows the wanted text cut exactly there: either at the limit or at the sentence end
+  // fitToLength (fill.mjs) keeps. A start that is merely a start of the wanted text is not the cut.
+  if (entry.maxLength && String(entry.value).length > entry.maxLength
+    && [String(entry.value).slice(0, entry.maxLength), fitToLength(entry.value, entry.maxLength)].some((cut) => squash(cut) === seen)) return same;
   const a = alnum(wanted);
   const b = alnum(seen);
   const wantedWords = words(wanted);

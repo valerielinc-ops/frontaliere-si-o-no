@@ -149,6 +149,63 @@ describe('what blocks and what is only reported', () => {
   });
 });
 
+describe('a part or an extension of the wanted value is never the same', () => {
+  const options = [{ label: 'Svizzera', value: 'CH' }, { label: 'Italia', value: 'IT' }];
+
+  it('an option the page shows only in part is none of the options; its decoration in whole words is only reported', () => {
+    const e = entry({ kind: 'select', value: 'Svizzera', options, required: true });
+    expect(compareEntry(e, shown({ kind: 'select', value: 'Svizz' }))).toEqual({ status: 'different', reason: 'option_differs' });
+    expect(compareEntry(e, shown({ kind: 'select', value: 'Svizzera (CH)' }))).toEqual({ status: 'unknown', reason: 'shown_not_in_options' });
+    // A list whose options carry no code cannot say that the page shows none of them.
+    const bare = entry({ kind: 'select', value: 'Svizzera', options: [{ label: 'Svizzera', value: '' }, { label: 'Italia', value: '' }] });
+    expect(compareEntry(bare, shown({ kind: 'select', value: 'Svizz' })).status).toBe('unknown');
+  });
+
+  it('a text cut shorter than its limit is not the cut at the limit', () => {
+    const e = entry({ value: 'Via Roma 10', maxLength: 5 });
+    // The two cuts the runner and a portal make: sharp at the limit, or at a word end as fitToLength (fill.mjs) does.
+    expect(compareEntry(e, shown({ value: 'Via R' })).status).toBe('same');
+    expect(compareEntry(e, shown({ value: 'Via' })).status).toBe('same');
+    // Anything else is not the cut: longer than the limit, or shorter than either cut.
+    expect(compareEntry(e, shown({ value: 'Via Ro' })).status).toBe('different');
+    expect(compareEntry(e, shown({ value: 'Vi' })).status).toBe('different');
+    // Without a declared limit «Via» is only the start of the value.
+    expect(compareEntry(entry({ value: 'Via Roma 10' }), shown({ value: 'Via' })).status).toBe('different');
+  });
+
+  it('a phone number is the same with an international prefix in front, not with any other digits', () => {
+    const e = entry({ inputType: 'tel', value: '795550123', required: true });
+    expect(compareEntry(e, shown({ value: '+41 79 555 01 23' })).status).toBe('same');
+    expect(compareEntry(e, shown({ value: '+41 (0)79 555 01 23' })).status).toBe('same');
+    expect(compareEntry(e, shown({ value: '+55 79 555 01 23' })).status).toBe('different');
+    expect(compareEntry(e, shown({ value: '123 79 555 01 23' })).status).toBe('different');
+  });
+
+  // [type, how the field is made, wanted, other value of the same field, parts and extensions of the wanted one]
+  const table: Array<[string, any, string, string, string[]]> = [
+    ['text', { kind: 'text' }, 'Via Roma 1', 'Piazza Dante', ['Via Roma', 'Via', 'Via Roma 10', 'Via Roma 1, 6900 Lugano', 'ia Roma 1']],
+    ['textarea', { kind: 'textarea' }, 'Disponibile da subito per un colloquio', 'Non disponibile', ['Disponibile da subito', 'isponibile da subito per un colloquio', 'Disponibile da subito per un colloquio online']],
+    ['select', { kind: 'select', options }, 'Svizzera', 'Italia', ['Svizz', 'zera', 'Svizzera Italiana']],
+    ['radio', { kind: 'radio', options }, 'Svizzera', 'Italia', ['Svizz', 'zera', 'Svizzera Italiana']],
+    ['combobox', { kind: 'combobox', options }, 'Svizzera', 'Italia', ['Svizz', 'zera', 'Svizzera Italiana']],
+    ['email', { kind: 'text', inputType: 'email' }, 'mario.rossi@example.test', 'luca@example.test', ['ario.rossi@example.test', 'mario.rossi@example.t', 'xmario.rossi@example.test']],
+    ['tel', { kind: 'text', inputType: 'tel' }, '+41 79 555 01 23', '+41 79 555 99 99', ['+41 79 555 01 2', '+39 79 555 01 23', '+41 79 555 01 234', '555 01 23']],
+    ['number', { kind: 'text', inputType: 'number' }, '5500', '4000', ['550', '55000', '500']],
+    ['date', { kind: 'text', inputType: 'date' }, '12.05.1990', '13.05.1990', ['1990-05', '12.05.19', '12.05.19900']],
+  ];
+
+  it.each(table)('%s: no part and no extension of the wanted value is `same`, and a really different required value blocks', (_type, make, wantedValue, other, partials) => {
+    const wantedEntry = entry({ label: 'campo', rawLabel: 'Campo', name: 'campo', required: true, value: wantedValue, ...make });
+    const field = (value: string) => shown({ label: 'Campo', name: 'campo', kind: make.kind, inputType: make.inputType, options: make.options, value });
+    for (const partial of partials) {
+      expect(compareEntry(wantedEntry, field(partial)).status, `${_type}: «${partial}»`).not.toBe('same');
+    }
+    expect(compareEntry(wantedEntry, field(wantedValue)).status).toBe('same');
+    const result = compareWanted([wantedEntry], [field(other)]);
+    expect(result.blocking, `${_type}: «${other}»`).toHaveLength(1);
+  });
+});
+
 describe('correction methods', () => {
   it('walks the other methods, never the usual one', () => {
     expect(correctionMethod({ kind: 'text', inputType: 'text' }, 1)).toBe('keyboard');
