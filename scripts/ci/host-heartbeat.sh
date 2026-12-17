@@ -46,6 +46,20 @@
 #   b     processi bloccati in attesa di I/O (procs_blocked)
 #   top   i 3 processi per RSS: nome:RSS+VmSwap
 #
+# Terzo contesto `deploy-host/<locale>/fs`, ogni FS_EVERY battiti: cio' che `d=`
+# (GB liberi) non vede e che puo' fermare un host con GB liberi.
+#   ino   % di inode usati su / e su /mnt (`df -i`): un dist da milioni di file
+#         e le cache possono finire gli inode molto prima dei blocchi
+#   dm    uso dello snapshot COW delle radici `dm` (`dmsetup status`): blocchi
+#         scritti/totali in GB, oppure lo stato `Invalid`/`Overflow`. La radice
+#         dei runner e' `/dev/mapper/cow-root`: `df` ne mostra la taglia
+#         virtuale, non lo spazio che il COW ha davvero
+#
+# Quarto contesto `deploy-host/<locale>/kern`, solo quando compare un messaggio
+# nuovo del kernel (livello warn o peggiore: OOM, task bloccati, errori I/O o
+# di filesystem, snapshot invalidato). E' pubblicato subito, fuori dal ritmo
+# normale: e' l'ultima parola di un host che sta per sparire.
+#
 # Lettura: av, swf in calo con si/so e pm alti = memoria o thrash; d → 0 = disco;
 # ld e pc alti a memoria sana = CPU; ultimo campione sano e poi silenzio = rete o
 # guasto dell'host (oppure un picco piu' breve dell'intervallo: non distinguibili).
@@ -73,6 +87,13 @@ LIFETIME_S="${HEARTBEAT_LIFETIME_S:-21600}"
 LOCALE_ID="${HEARTBEAT_LOCALE:-unknown}"
 HEADERS_FILE="${HEARTBEAT_HEADERS_FILE:-${RUNNER_TEMP:-/tmp}/host-heartbeat.headers}"
 BUILD_LOGS="${HEARTBEAT_BUILD_LOGS:-/tmp/build.log /tmp/build-bundle.log}"
+# Un contesto `/fs` ogni FS_EVERY battiti (+1 richiesta ogni FS_EVERY).
+FS_EVERY="${HEARTBEAT_FS_EVERY:-5}"
+# Messaggi kernel nuovi: al piu' MAX_KERN status, per non consumare la quota.
+MAX_KERN="${HEARTBEAT_MAX_KERN:-40}"
+# `sudo -n`: mai interattivo. Senza permessi i comandi falliscono in silenzio.
+DMESG_CMD="${HEARTBEAT_DMESG_CMD:-sudo -n dmesg --level=emerg,alert,crit,err,warn --notime}"
+DM_CMD="${HEARTBEAT_DM_CMD:-sudo -n dmsetup status}"
 
 meminfo_mb() {
   awk -v key="$1:" '$1 == key { printf "%d", $2 / 1024; f = 1 } END { if (!f) printf "-1" }' \
@@ -133,6 +154,39 @@ top_processes() {
     out="${out}${out:+,}${name:0:8}:$(( rss / 1024 ))+${swap:-0}"
   done < <(ps -eo rss=,pid=,comm= 2>/dev/null | sort -k1,1nr | head -n 3)
   printf '%s' "$out"
+}
+
+# % di inode usati sul filesystem di <percorso>; -1 se df non lo dice.
+inode_use_pct() {
+  df -Pi "$1" 2>/dev/null | awk 'NR == 2 { v = $5; gsub(/%/, "", v); if (v ~ /^[0-9]+$/) { printf "%d", v; f = 1 } } END { if (!f) printf "-1" }'
+}
+
+# Per ogni mapping `snapshot`: "<nome>=<GB scritti>/<GB totali>", oppure
+# "<nome>=<Invalid|Overflow|...>" se il COW non e' sano. Settori da 512 byte.
+dm_snapshot_usage() {
+  # shellcheck disable=SC2086
+  $DM_CMD 2>/dev/null | awk '
+    $4 == "snapshot" {
+      name = $1; sub(/:$/, "", name)
+      if ($5 ~ /^[0-9]+\/[0-9]+$/) { split($5, u, "/"); printf "%s%s=%.0f/%.0fG", sep, name, u[1] / 2097152, u[2] / 2097152 }
+      else printf "%s%s=%s", sep, name, $5
+      sep = ","
+    }'
+}
+
+compose_fs() {
+  local line
+  line="ino=$(inode_use_pct /)/$(inode_use_pct /mnt)"
+  local dm
+  dm=$(dm_snapshot_usage)
+  [ -n "$dm" ] && line="$line dm=$dm"
+  fs_detail=$(printf '%s' "$line" | tr -d '"\\\n' | cut -c1-140)
+}
+
+# Ultime tre righe del kernel (warn o peggio). Vuoto se non leggibile.
+kernel_tail() {
+  # shellcheck disable=SC2086
+  $DMESG_CMD 2>/dev/null | tail -n 3
 }
 
 started_at=$(date +%s)
@@ -234,6 +288,9 @@ if [ "${1:-}" = "--once" ]; then
   echo "[host-heartbeat] $description"
   compose_detail
   echo "[host-heartbeat] $detail"
+  compose_fs
+  echo "[host-heartbeat] $fs_detail"
+  publish "deploy-host/${LOCALE_ID}/fs" "$fs_detail" || true
   if publish "deploy-host/${LOCALE_ID}" "$description" && publish "deploy-host/${LOCALE_ID}/mem" "$detail"; then
     echo "[host-heartbeat] status deploy-host/${LOCALE_ID} pubblicato"
   else
@@ -244,11 +301,25 @@ fi
 
 posts=0
 details=0
+kern_posts=0
+# Le righe gia' presenti all'avvio sono storia dell'immagine, non un guasto del build.
+kern_last=$(kernel_tail)
 failures=0
 last_post=0
 was_watch=0
 while [ "$posts" -lt "$MAX_POSTS" ] && [ $(( $(date +%s) - started_at )) -lt "$LIFETIME_S" ]; do
   tick
+  # Messaggio kernel nuovo: subito, senza aspettare il prossimo battito.
+  if [ "$kern_posts" -lt "$MAX_KERN" ] && [ "$failures" = 0 ] && ! low_quota; then
+    kern_now=$(kernel_tail)
+    if [ -n "$kern_now" ] && [ "$kern_now" != "$kern_last" ]; then
+      kern_last=$kern_now
+      kern_line=$(printf '%s' "$kern_now" | tr '\n' '|' | tr -d '"\\' | cut -c1-140)
+      publish "deploy-host/${LOCALE_ID}/kern" "$kern_line" || failures=$(( failures + 1 ))
+      echo "$(date -u +%FT%TZ) http=${last_code:-000} kern $kern_line"
+      kern_posts=$(( kern_posts + 1 ))
+    fi
+  fi
   interval=$NORMAL_S
   [ "$watch" = 1 ] && interval=$PRESSURE_S
   low_quota && interval=$SLOW_S
@@ -270,6 +341,11 @@ while [ "$posts" -lt "$MAX_POSTS" ] && [ $(( $(date +%s) - started_at )) -lt "$L
       publish "deploy-host/${LOCALE_ID}/mem" "$detail" || failures=$(( failures + 1 ))
       echo "$(date -u +%FT%TZ) http=${last_code:-000} $detail"
       details=$(( details + 1 ))
+    fi
+    if [ $(( posts % FS_EVERY )) -eq 0 ] && [ "$failures" = 0 ] && ! low_quota; then
+      compose_fs
+      publish "deploy-host/${LOCALE_ID}/fs" "$fs_detail" || failures=$(( failures + 1 ))
+      echo "$(date -u +%FT%TZ) http=${last_code:-000} $fs_detail"
     fi
     posts=$(( posts + 1 ))
     last_post=$now
