@@ -122,6 +122,61 @@ describe('decide: answers', () => {
   });
 });
 
+describe('decide: one time limit for the whole attempt', () => {
+  afterEach(() => vi.useRealTimers());
+
+  it('gives ai/run only what is left of the 8 s after a slow /accounts, and the attempt ends within 8 s', async () => {
+    vi.useFakeTimers();
+    const t0 = Date.now();
+    const seen: Record<string, number> = {};
+    let aiRunSignal: AbortSignal | null = null;
+    const fetchImpl = vi.fn((url: string, init: any) => {
+      if (String(url).includes('openai')) return Promise.resolve(reply({}, 500));
+      if (String(url).endsWith('/accounts')) {
+        seen.accountsAt = Date.now() - t0;
+        return new Promise((resolve) => setTimeout(() => resolve(reply({ result: [{ id: 'acct9' }] })), 7_000));
+      }
+      seen.aiRunAt = Date.now() - t0;
+      aiRunSignal = init.signal;
+      return new Promise((resolve, reject) => {
+        init.signal.addEventListener('abort', () => { seen.abortedAt = Date.now() - t0; reject(init.signal.reason); }, { once: true });
+        setTimeout(() => resolve(reply(clefOk())), 5_000);
+      });
+    });
+    const { CF_ACCOUNT_ID: _omit, ...config } = ON;
+    const pending = run(config, { fetchImpl, timeoutMs: 8_000, now: () => Date.now() });
+    await vi.advanceTimersByTimeAsync(8_000);
+    const out = await pending;
+    expect(seen.aiRunAt).toBe(7_000);
+    expect(seen.abortedAt).toBe(8_000);
+    expect(aiRunSignal!.aborted).toBe(true);
+    expect(out.state).toEqual({ answer: null, reason: 'provider_unavailable' });
+    expect(Date.now() - t0).toBe(8_000);
+  });
+
+  it('counts the reading of the body and the Remote Config reads inside the same limit', async () => {
+    vi.useFakeTimers();
+    const hangingBody = network({
+      openai: () => ({ ok: true, status: 200, json: () => new Promise(() => {}) }),
+      clef: () => reply(clefOk()),
+    });
+    const bodyRun = run(ON, { fetchImpl: hangingBody.fetchImpl, timeoutMs: 8_000, now: () => Date.now() });
+    await vi.advanceTimersByTimeAsync(8_000);
+    expect((await bodyRun).state.provider).toBe('clef');
+
+    resetDecisionModelState();
+    const slowKey = network({ openai: () => reply(openAiOk()), clef: () => reply(clefOk()) });
+    const { DECISION_API_KEY: _key, ...withoutKey } = ON;
+    const keyRun = run(withoutKey, {
+      env: {}, fetchImpl: slowKey.fetchImpl, timeoutMs: 8_000, now: () => Date.now(),
+      readRemote: (name: string) => (name === 'DECISION_API_KEY' ? new Promise(() => {}) : Promise.resolve('')),
+    });
+    await vi.advanceTimersByTimeAsync(8_000);
+    expect((await keyRun).state.provider).toBe('clef');
+    expect(slowKey.calls.some((call) => call.url.includes('openai'))).toBe(false);
+  });
+});
+
 describe('decide: switches', () => {
   it('off (the default) never touches the network', async () => {
     const net = network({});

@@ -126,11 +126,16 @@ async function decryptedFile(bucket, name, key, decryptJson) {
 
 /** Collects the cases of the orders. Reads only; `deps` carries db, bucket, key and decryptJson. */
 export async function collect({ db, bucket, key, decryptJson, sources, orderIds, limit }) {
+  // An explicit order, declared in the report: the orders given, in that order, else the most recent
+  // `limit` by creation date; inside an order the newest evidence file and the newest message first.
   const refs = orderIds.length
     ? orderIds.map((id) => db.collection(ORDERS_COLLECTION).doc(id))
-    : (await db.collection(ORDERS_COLLECTION).limit(limit).get()).docs.map((doc) => doc.ref);
+    : (await db.collection(ORDERS_COLLECTION).orderBy('createdAt', 'desc').limit(limit).get()).docs.map((doc) => doc.ref);
   const cases = [];
-  const stats = { orders: 0, portalFiles: 0, portalWithText: 0, inboxMessages: 0, inboxCases: 0 };
+  const stats = {
+    order: orderIds.length ? 'as given (--orders)' : `most recent ${limit} by createdAt, newest first`,
+    orders: 0, portalFiles: 0, portalWithText: 0, inboxMessages: 0, inboxCases: 0,
+  };
   for (const ref of refs) {
     const order = (await ref.get()).data();
     if (!order) continue;
@@ -139,14 +144,19 @@ export async function collect({ db, bucket, key, decryptJson, sources, orderIds,
     const known = knownValuesOf(order, profile);
     if (sources.has('portal')) {
       const [files] = await bucket.getFiles({ prefix: `assisted-application-uploads/${ref.id}/run-` });
-      for (const file of files.filter((item) => /-submit-portal-[A-Za-z0-9_-]+\.json\.enc$/.test(item.name))) {
+      const startedAt = (item) => Number(/\/run-(\d+)-/.exec(item.name)?.[1]) || 0;
+      const evidence = files.filter((item) => /-submit-portal-[A-Za-z0-9_-]+\.json\.enc$/.test(item.name))
+        .sort((a, b) => startedAt(b) - startedAt(a));
+      for (const file of evidence) {
         stats.portalFiles += 1;
         const found = caseFromPortalEvidence(await decryptedFile(bucket, file.name, key, decryptJson), known);
         if (found) { stats.portalWithText += 1; cases.push(found); }
       }
     }
     if (sources.has('inbox')) {
-      for (const doc of (await ref.collection('inbox').get()).docs) {
+      const messages = (await ref.collection('inbox').get()).docs
+        .sort((a, b) => (Number(b.data()?.receivedAt) || 0) - (Number(a.data()?.receivedAt) || 0));
+      for (const doc of messages) {
         const data = doc.data() || {};
         if (!data.rawKey) continue;
         stats.inboxMessages += 1;
@@ -157,6 +167,32 @@ export async function collect({ db, bucket, key, decryptJson, sources, orderIds,
     }
   }
   return { cases, stats };
+}
+
+/**
+ * New cases against what the file already holds. The id is the hash of the cleaned text: the same text
+ * is kept once when its label agrees, and is a conflict, listed and kept out of the file, when two
+ * labels differ (the reviewer must decide, nobody's label wins by coming first).
+ */
+export function mergeCases(existing, incoming) {
+  const kept = new Map(existing.map((item) => [item.id, item]));
+  const fresh = [];
+  const conflicts = [];
+  const contested = new Set();
+  let duplicates = 0;
+  for (const item of incoming) {
+    const first = kept.get(item.id);
+    if (!first) {
+      kept.set(item.id, item);
+      fresh.push(item);
+    } else if (first.rules === item.rules) {
+      duplicates += 1;
+    } else {
+      conflicts.push({ id: item.id, labels: [first.rules, item.rules] });
+      contested.add(item.id);
+    }
+  }
+  return { fresh: fresh.filter((item) => !contested.has(item.id)), duplicates, conflicts };
 }
 
 export async function main(argv = process.argv.slice(2), { out = console.log } = {}) {
@@ -186,11 +222,16 @@ export async function main(argv = process.argv.slice(2), { out = console.log } =
     sources, orderIds, limit: Math.max(1, Number(values.limit) || 20),
   });
 
-  const seen = new Set(existsSync(file)
-    ? readFileSync(file, 'utf8').split('\n').filter(Boolean).map((line) => { try { return JSON.parse(line).id; } catch { return null; } })
-    : []);
-  const fresh = cases.filter((item) => !seen.has(item.id) && seen.add(item.id));
-  out(`orders ${stats.orders}; portal files ${stats.portalFiles} (with page text ${stats.portalWithText}); inbox messages ${stats.inboxMessages} (cases ${stats.inboxCases}); new cases ${fresh.length}`);
+  const existing = existsSync(file)
+    ? readFileSync(file, 'utf8').split('\n').filter(Boolean).flatMap((line) => { try { return [JSON.parse(line)]; } catch { return []; } })
+    : [];
+  const { fresh, duplicates, conflicts } = mergeCases(existing, cases);
+  out(`order: ${stats.order}`);
+  out(`orders ${stats.orders}; portal files ${stats.portalFiles} (with page text ${stats.portalWithText}); inbox messages ${stats.inboxMessages} (cases ${stats.inboxCases}); new cases ${fresh.length}; same text and label already held ${duplicates}`);
+  if (conflicts.length) {
+    out(`${conflicts.length} same text with different labels, NOT written (a person must decide):`);
+    for (const item of conflicts) out(`  ${item.id}: ${item.labels[0]} ≠ ${item.labels[1]}`);
+  }
   if (values['dry-run']) return 0;
   mkdirSync(path.dirname(file), { recursive: true });
   if (fresh.length) appendFileSync(file, `${fresh.map((item) => JSON.stringify(item)).join('\n')}\n`, { mode: 0o600 });

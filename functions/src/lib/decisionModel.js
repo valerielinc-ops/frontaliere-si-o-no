@@ -181,6 +181,20 @@ function nullAnswers(questions, reason, extra = {}) {
 // Providers
 // ---------------------------------------------------------------------------
 
+/** `promise`, or a rejection with the abort reason as soon as `signal` fires (whatever the promise is waiting on). */
+function abortable(promise, signal) {
+  if (signal.aborted) return Promise.reject(signal.reason);
+  let onAbort;
+  const aborted = new Promise((_, reject) => {
+    onAbort = () => reject(signal.reason);
+    signal.addEventListener('abort', onAbort, { once: true });
+  });
+  return Promise.race([promise, aborted]).finally(() => signal.removeEventListener('abort', onAbort));
+}
+
+/** The JSON body of a response, inside the attempt's time limit; null when it is not JSON. */
+const readBody = (response, signal) => abortable(Promise.resolve().then(() => response.json()).catch(() => null), signal);
+
 const isProbability = (value) => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1;
 
 /** The answers of a provider, checked against the questions asked; null when any is missing or invented. */
@@ -200,13 +214,13 @@ function checkedAnswers(questions, pick) {
   return out;
 }
 
-async function callOpenAi({ text, questions, fetchImpl, timeoutMs, read }) {
+async function callOpenAi({ text, questions, fetchImpl, signal, read }) {
   const key = await read('DECISION_API_KEY');
   if (!key) return { code: 'no_key' };
   const response = await fetchImpl(OPENAI_URL, {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    signal: AbortSignal.timeout(timeoutMs),
+    signal,
     body: JSON.stringify({
       model: DECISION_PRIMARY_MODEL,
       input: text,
@@ -221,7 +235,7 @@ async function callOpenAi({ text, questions, fetchImpl, timeoutMs, read }) {
     }),
   });
   if (!response.ok) return { code: `http_${response.status}` };
-  const json = await response.json().catch(() => null);
+  const json = await readBody(response, signal);
   const byName = new Map((Array.isArray(json?.answers) ? json.answers : []).map((answer) => [answer?.name, answer]));
   const answers = checkedAnswers(questions, (question) => byName.get(question.name));
   return answers ? { answers } : { code: 'invalid_response' };
@@ -229,29 +243,29 @@ async function callOpenAi({ text, questions, fetchImpl, timeoutMs, read }) {
 
 const cloudflareAccountCache = new Map();
 
-async function cloudflareAccountId({ token, fetchImpl, timeoutMs, read }) {
+async function cloudflareAccountId({ token, fetchImpl, signal, read }) {
   const configured = await read('CF_ACCOUNT_ID') || await read('CLOUDFLARE_ACCOUNT_ID');
   if (configured) return configured;
   if (cloudflareAccountCache.has(token)) return cloudflareAccountCache.get(token);
   const response = await fetchImpl(`${CLOUDFLARE_API}/accounts`, {
     headers: { Authorization: `Bearer ${token}` },
-    signal: AbortSignal.timeout(timeoutMs),
+    signal,
   });
-  const json = response.ok ? await response.json().catch(() => null) : null;
+  const json = response.ok ? await readBody(response, signal) : null;
   const id = String(json?.result?.[0]?.id || '');
   if (id) cloudflareAccountCache.set(token, id);
   return id;
 }
 
-async function callClef({ text, questions, fetchImpl, timeoutMs, read }) {
+async function callClef({ text, questions, fetchImpl, signal, read }) {
   const token = await read('CF_API_TOKEN');
   if (!token) return { code: 'no_key' };
-  const account = await cloudflareAccountId({ token, fetchImpl, timeoutMs, read });
+  const account = await cloudflareAccountId({ token, fetchImpl, signal, read });
   if (!account) return { code: 'no_account' };
   const response = await fetchImpl(`${CLOUDFLARE_API}/accounts/${encodeURIComponent(account)}/ai/run/${DECISION_FALLBACK_MODEL}`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-    signal: AbortSignal.timeout(timeoutMs),
+    signal,
     // The text goes under `state`, as in the measured exchange (the 17-12 comparison).
     body: JSON.stringify({
       model: 'clef',
@@ -266,7 +280,7 @@ async function callClef({ text, questions, fetchImpl, timeoutMs, read }) {
     }),
   });
   if (!response.ok) return { code: `http_${response.status}` };
-  const json = await response.json().catch(() => null);
+  const json = await readBody(response, signal);
   const result = json?.result?.answers;
   const answers = result && checkedAnswers(questions, (question) => {
     const raw = result[question.name];
@@ -280,15 +294,30 @@ const PROVIDERS = Object.freeze([
   Object.freeze({ id: 'clef', call: callClef }),
 ]);
 
-/** One provider, with its breaker and its time limit. Never throws. */
+/**
+ * One provider, with its breaker and ONE time limit for the whole attempt: the signal made here goes to
+ * every request of the attempt (account lookup, model call, reading of the bodies) and bounds the Remote
+ * Config reads too. Never throws.
+ */
 async function askProvider(provider, args, now) {
   if (breakerOpen(provider.id, now())) return { provider: provider.id, code: 'circuit_open' };
   const started = now();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(Object.assign(new Error('timeout'), { name: 'TimeoutError' })), args.timeoutMs);
+  const { signal } = controller;
   let result;
   try {
-    result = await provider.call(args);
+    result = await provider.call({
+      text: args.text,
+      questions: args.questions,
+      fetchImpl: args.fetchImpl,
+      signal,
+      read: (name) => abortable(args.read(name), signal),
+    });
   } catch (error) {
-    result = { code: error?.name === 'TimeoutError' || error?.name === 'AbortError' ? 'timeout' : 'network' };
+    result = { code: signal.aborted || error?.name === 'TimeoutError' || error?.name === 'AbortError' ? 'timeout' : 'network' };
+  } finally {
+    clearTimeout(timer);
   }
   const ms = Math.max(0, now() - started);
   // A missing key is a configuration state, not an outage: it does not trip the breaker.

@@ -5,7 +5,7 @@ import {
   PORTAL_PAGE_QUESTIONS, combineAnswers, evaluate, formatReport, main, parseCases, recommendThreshold,
 } from '../scripts/assisted-application/decision-bench.mjs';
 import {
-  assertOutsideRepo, caseFromInboxMessage, caseFromPortalEvidence, guessLanguage, knownValuesOf,
+  assertOutsideRepo, caseFromInboxMessage, caseFromPortalEvidence, collect, guessLanguage, knownValuesOf, mergeCases,
 } from '../scripts/assisted-application/decision-bench-collect.mjs';
 import { resetDecisionModelState } from '../functions/src/lib/decisionModel.js';
 
@@ -64,12 +64,21 @@ describe('decision-bench', () => {
       { lang: 'it', expected: 'submitted', predicted: 'submitted', confidence: 0.9 },
       { lang: 'it', expected: 'error', predicted: 'error', confidence: 0.95 },
     ];
-    expect(recommendThreshold(rows, { critical: 'submitted' })).toMatchObject({ threshold: 0.71, falseCritical: 0, answered: 2 });
-    expect(recommendThreshold([rows[0]], { critical: 'submitted' })).toBeNull();
-    const report = evaluate(rows, { critical: 'submitted' });
-    expect(report.it).toMatchObject({ cases: 4, falseCritical: 1, enoughCases: false });
+    expect(recommendThreshold(rows, { critical: 'submitted', minCases: 1 })).toMatchObject({ threshold: 0.71, falseCritical: 0, answered: 2 });
+    expect(recommendThreshold([rows[0]], { critical: 'submitted', minCases: 1 })).toBeNull();
+    const report = evaluate(rows, { critical: 'submitted', minCases: 1 });
+    expect(report.it).toMatchObject({ cases: 4, falseCritical: 1, enoughCases: true });
     expect(report.all.cases).toBe(4);
     expect(formatReport(report)).toContain('soglia consigliata 0.71');
+  });
+
+  it('recommends nothing under MIN_CASES_PER_LANGUAGE cases and says so', () => {
+    const rows = Array.from({ length: 29 }, () => ({ lang: 'it', expected: 'form', predicted: 'form', confidence: 0.99 }));
+    expect(recommendThreshold(rows, { critical: 'submitted' })).toBeNull();
+    expect(recommendThreshold([...rows, rows[0]], { critical: 'submitted' })).toMatchObject({ threshold: 0.5 });
+    const report = evaluate(rows, { critical: 'submitted' });
+    expect(report.it.recommended).toBeNull();
+    expect(formatReport(report)).toContain('soglia consigliata: campione insufficiente (29 casi, ne servono almeno 30)');
   });
 
   it('runs the cases through decide() and reports per language without printing a text', async () => {
@@ -84,6 +93,8 @@ describe('decision-bench', () => {
     expect(printed).toContain('== it: 4 casi');
     expect(printed).toContain('== all: 14 casi');
     expect(printed).toMatch(/false «critiche» 1/);
+    expect(printed).toContain('campione insufficiente');
+    expect(printed).not.toMatch(/soglia consigliata \d/);
     for (const item of cases) expect(printed).not.toContain((item as any).text.slice(0, 25));
     expect(fetchImpl).toHaveBeenCalledTimes(14);
   });
@@ -132,6 +143,49 @@ describe('decision-bench-collect', () => {
     expect(found.text).toContain('Ihre Bewerbung');
     expect(found.text).not.toContain('Beispiel');
     expect(caseFromInboxMessage(raw, {}, known)).toBeNull();
+  });
+
+  it('keeps a repeated text once, and lists the same text with different labels instead of keeping the first', () => {
+    const item = (id: string, rules: string) => ({ id, rules, expected: rules, text: id });
+    const { fresh, duplicates, conflicts } = mergeCases(
+      [item('a', 'confirmed'), item('b', 'ambiguous')],
+      [item('a', 'confirmed'), item('b', 'confirmed'), item('c', 'confirmed'), item('d', 'validation'), item('d', 'confirmed')],
+    );
+    expect(duplicates).toBe(1);
+    expect(conflicts).toEqual([{ id: 'b', labels: ['ambiguous', 'confirmed'] }, { id: 'd', labels: ['validation', 'confirmed'] }]);
+    expect(fresh.map((entry: any) => entry.id)).toEqual(['c']);
+  });
+
+  it('reads the most recent orders first, newest evidence and message first, and says so', async () => {
+    const calls: string[] = [];
+    const doc = (data: any) => ({ data: () => data, get: async () => ({ data: () => data }) });
+    const orderRef = (id: string) => ({
+      id,
+      get: async () => ({ data: () => ({ applicantName: 'Anna Beispiel' }) }),
+      collection: (name: string) => (name === 'ai_drafts'
+        ? { doc: () => ({ get: async () => ({ data: () => ({}) }) }) }
+        : { get: async () => ({ docs: [doc({ rawKey: 'k-old', receivedAt: 1, category: 'other' }), doc({ rawKey: 'k-new', receivedAt: 9, category: 'other' })] }) }),
+    });
+    const db = {
+      collection: () => ({
+        orderBy: (field: string, direction: string) => ({
+          limit: (n: number) => ({ get: async () => { calls.push(`${field}:${direction}:${n}`); return { docs: [{ ref: orderRef('o-new') }, { ref: orderRef('o-old') }] }; } }),
+        }),
+      }),
+    };
+    const files = [{ name: 'assisted-application-uploads/o/run-100-submit-portal-x.json.enc' }, { name: 'assisted-application-uploads/o/run-900-submit-portal-y.json.enc' }];
+    const downloaded: string[] = [];
+    const bucket = {
+      getFiles: async () => [files],
+      file: (name: string) => ({ download: async () => { downloaded.push(name); return [Buffer.from('{}')]; } }),
+    };
+    const decryptJson = () => ({ evidence: {}, raw: Buffer.from('Subject: x\r\n\r\nciao').toString('base64') });
+    const { stats } = await collect({ db, bucket, key: 'k', decryptJson, sources: new Set(['portal', 'inbox']), orderIds: [], limit: 2 });
+    expect(calls).toEqual(['createdAt:desc:2']);
+    expect(stats.order).toBe('most recent 2 by createdAt, newest first');
+    const portal = downloaded.filter((name) => name.includes('submit-portal'));
+    expect(portal.slice(0, 2)).toEqual([files[1].name, files[0].name]);
+    expect(downloaded.filter((name) => name.startsWith('k-')).slice(0, 2)).toEqual(['k-new', 'k-old']);
   });
 
   it('guesses the language and refuses an output file inside the repository', () => {

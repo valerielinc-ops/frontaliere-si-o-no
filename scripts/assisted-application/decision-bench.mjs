@@ -107,8 +107,12 @@ function summarize(rows, critical, threshold) {
   };
 }
 
-/** The lowest threshold with no false critical answer and the accuracy asked; null when none does. */
-export function recommendThreshold(rows, { critical, minAccuracy = 0.98 } = {}) {
+/**
+ * The lowest threshold with no false critical answer and the accuracy asked; null when none does,
+ * and null too under `minCases` cases: a threshold read off a handful of texts is not a measure.
+ */
+export function recommendThreshold(rows, { critical, minAccuracy = 0.98, minCases = MIN_CASES_PER_LANGUAGE } = {}) {
+  if (rows.length < minCases) return null;
   for (const threshold of THRESHOLD_GRID) {
     const line = summarize(rows, critical, threshold);
     if (line.answered > 0 && line.falseCritical === 0 && line.accuracy >= minAccuracy) return line;
@@ -116,7 +120,7 @@ export function recommendThreshold(rows, { critical, minAccuracy = 0.98 } = {}) 
   return null;
 }
 
-export function evaluate(rows, { critical = 'submitted', minAccuracy = 0.98 } = {}) {
+export function evaluate(rows, { critical = 'submitted', minAccuracy = 0.98, minCases = MIN_CASES_PER_LANGUAGE } = {}) {
   const languages = [...new Set(rows.map((row) => row.lang))].sort();
   const report = {};
   for (const language of [...languages, 'all']) {
@@ -129,8 +133,8 @@ export function evaluate(rows, { critical = 'submitted', minAccuracy = 0.98 } = 
       accuracy: everything.accuracy,
       falseCritical: everything.falseCritical,
       curve: CURVE_THRESHOLDS.map((threshold) => summarize(subset, critical, threshold)),
-      recommended: recommendThreshold(subset, { critical, minAccuracy }),
-      enoughCases: subset.length >= MIN_CASES_PER_LANGUAGE,
+      recommended: recommendThreshold(subset, { critical, minAccuracy, minCases }),
+      enoughCases: subset.length >= minCases,
     };
   }
   return report;
@@ -161,6 +165,10 @@ export function formatReport(report) {
     out.push(`   accuratezza ${pct(entry.accuracy)}, senza risposta ${entry.noAnswer} (di cui in disaccordo ${entry.disagreed}), false «critiche» ${entry.falseCritical}`);
     out.push('   soglia  copertura  accuratezza  false critiche');
     for (const line of entry.curve) out.push(`   ${line.threshold.toFixed(2)}   ${pct(line.coverage)}    ${pct(line.accuracy)}      ${line.falseCritical}`);
+    if (!entry.enoughCases) {
+      out.push(`   soglia consigliata: campione insufficiente (${entry.cases} casi, ne servono almeno ${MIN_CASES_PER_LANGUAGE})`);
+      continue;
+    }
     out.push(entry.recommended
       ? `   soglia consigliata ${entry.recommended.threshold.toFixed(2)} (copertura ${pct(entry.recommended.coverage).trim()}, accuratezza ${pct(entry.recommended.accuracy).trim()})`
       : '   soglia consigliata: nessuna (nessuna soglia dà zero false critiche con l\'accuratezza richiesta)');
