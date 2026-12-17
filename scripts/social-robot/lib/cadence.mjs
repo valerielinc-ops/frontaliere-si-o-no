@@ -33,6 +33,16 @@ export const PAUSE_AFTER_BLOCK_HOURS = 12;
 /** Error classes that need the owner, not another attempt. */
 export const BLOCKING_ERROR_CLASSES = Object.freeze(['login-required', 'challenge', 'account-mismatch']);
 export const JOURNAL_LIMIT = 300;
+/** The Instagram Story of a video is its own journal and ledger channel: a failed story never touches the post's outcome. */
+export const STORY_CHANNEL = 'instagram-story';
+/** Pause between the confirmed post and its story, like a person switching tab. */
+export const BETWEEN_POST_AND_STORY_MS = Object.freeze({ min: 20_000, max: 75_000 });
+/** A story whose post was confirmed is retried in the next windows for this long, then it expires. */
+export const STORY_RECOVERY_WINDOW_HOURS = 24;
+/** Non-pressed failures of one story before the robot stops trying. */
+export const MAX_STORY_ATTEMPTS = 3;
+/** Stories pressed per local day by the robot; inside the shared Instagram story cap of 6 in Firestore. */
+export const MAX_STORIES_PER_DAY = 2;
 export const ROBOT_TIME_ZONE = 'Europe/Zurich';
 
 export function randomBetween(rng, { min, max }) {
@@ -53,7 +63,7 @@ export function emptyJournal() {
 }
 
 const JOURNAL_OUTCOMES = new Set(['published', 'dry-run', 'unconfirmed', 'error']);
-const JOURNAL_CHANNELS = new Set(SOCIAL_CHANNELS);
+const JOURNAL_CHANNELS = new Set([...SOCIAL_CHANNELS, STORY_CHANNEL]);
 
 function isRecord(value) {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
@@ -240,4 +250,38 @@ export function pendingConfirmations(journal, { now = Date.now(), isConfirmed = 
     const sentAt = Date.parse(a.confirmDispatchedAt ?? a.at ?? '');
     return Number.isFinite(sentAt) && nowMs - sentAt >= CONFIRM_REDISPATCH_AFTER_HOURS * 3600_000;
   });
+}
+
+/**
+ * The stories still owed: confirmed posts whose journal line carries a
+ * `storyPlan` (the verified video of the entry, kept because the queue entry
+ * leaves the queue when the post is confirmed) and that have no story line that
+ * pressed (`published`/`unconfirmed`) or ended (`final`). A plan older than
+ * STORY_RECOVERY_WINDOW_HOURS, or with MAX_STORY_ATTEMPTS failures, is
+ * `expired`: the robot writes one `final` line and never looks at it again.
+ *
+ * @param {{ now?: number, isConfirmed?: (queueId: string) => boolean }} [opts]
+ * @returns {{ due: object[], expired: object[] }}
+ */
+export function pendingStoryPlans(journal, { now = Date.now(), isConfirmed = () => false } = {}) {
+  const nowMs = new Date(now).getTime();
+  const due = [];
+  const expired = [];
+  const seen = new Set();
+  for (const post of journal.attempts) {
+    if (post.channel !== 'instagram' || post.outcome !== 'published' || !post.storyPlan || seen.has(post.queueId)) continue;
+    seen.add(post.queueId);
+    const rows = journal.attempts.filter((a) => a.channel === STORY_CHANNEL && a.queueId === post.queueId);
+    if (rows.some((a) => a.outcome === 'published' || a.outcome === 'unconfirmed' || a.final === true)) continue;
+    if (isConfirmed(post.queueId)) continue;
+    const postedAt = Date.parse(post.at ?? '');
+    const age = nowMs - postedAt;
+    const failures = rows.filter((a) => a.outcome === 'error').length;
+    if (!Number.isFinite(postedAt) || age > STORY_RECOVERY_WINDOW_HOURS * 3600_000 || failures >= MAX_STORY_ATTEMPTS) {
+      expired.push(post);
+    } else {
+      due.push(post);
+    }
+  }
+  return { due, expired };
 }

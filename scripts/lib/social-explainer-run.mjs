@@ -236,7 +236,11 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
     script: built.script,
     ledgerItems: built.ledgerItems,
     lines: built.lines ?? [],
-    video: { bytes: video.bytes, sha256: video.sha256, durationMs: video.durationMs, width: video.width, height: video.height },
+    video: {
+      bytes: video.bytes, sha256: video.sha256, durationMs: video.durationMs, width: video.width, height: video.height,
+      // the AI disclosure written in the video itself (the story composer has no label control): only when the kit says so
+      ...(video.aiDisclosureInVideo === true ? { aiDisclosureInVideo: true } : {}),
+    },
     trace,
     ...(storyMode !== 'off' ? { story: true } : {}),
     // the verdicts of the meaning check (articles only): what the source says about every claim of the video
@@ -263,6 +267,7 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
         coverUrl,
         video: {
           url: videoUrl, bytes: video.bytes, sha256: video.sha256, durationMs: video.durationMs, width: video.width, height: video.height,
+          ...(video.aiDisclosureInVideo === true ? { aiDisclosureInVideo: true } : {}),
         },
         ledgerEntries,
         trace,

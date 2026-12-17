@@ -321,6 +321,9 @@ function validateVideoMetadata(video) {
     height: video.height,
     ...(creativeVariant ? { creativeVariant } : {}),
     ...(explainer ? { explainer } : {}),
+    // The explainer's AI disclosure written in the video itself: the Business Suite story composer has no AI label control,
+    // so the robot posts a story only when this is exactly `true`. Anything else is dropped, never coerced.
+    ...(video.aiDisclosureInVideo === true ? { aiDisclosureInVideo: true } : {}),
   };
 }
 
