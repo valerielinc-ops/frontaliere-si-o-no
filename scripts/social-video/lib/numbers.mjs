@@ -138,7 +138,8 @@ function fractionAt(cl, k) {
  */
 export function numberMentions(words, { heard = false, ambiguous = false } = {}) {
   const toks = words.map((w) => String(w));
-  const cl = toks.map((w) => stripElision(clean(w)));
+  // la trascrizione a volte perde l'apostrofo («L80%» per «l'80%»): solo lì la «l» attaccata a una cifra è un'elisione
+  const cl = toks.map((w) => { const c = stripElision(clean(w)); return heard ? c.replace(/^l(?=\d)/u, '') : c; });
   const out = [];
   const isScaleWord = (i) => i < toks.length && cl[i] in SCALES && cl[i] !== 'mille';
   const push = (values, first, last, extra = {}) => out.push({ values, first, last, text: toks.slice(first, last + 1).join(' '), ...extra });
@@ -214,6 +215,18 @@ export function numberMentions(words, { heard = false, ambiguous = false } = {})
       if (b.first === a.last + 2 && cl[a.last + 1] === 'e' && /^\d{1,2}$/u.test(a.values[0]) && Number(a.values[0]) <= 24 && /^\d{1,2}$/u.test(b.values[0]) && Number(b.values[0]) >= 1 && Number(b.values[0]) <= 59) {
         out.push({ values: [`${Number(a.values[0])}:${b.values[0].padStart(2, '0')}`], first: a.first, last: b.last, text: toks.slice(a.first, b.last + 1).join(' ') });
       }
+    }
+    // decimale spezzato in due parole: «1,» + «1%» = «1,1%», «64,» + «000» = «64,000» (in più, senza togliere i due numeri).
+    // Con «%», «per cento» o una scala dopo è una lettura sicura; altrimenti («5, 10») è solo un'ipotesi debole per ritrovare un atteso.
+    for (let i = 0; i + 1 < toks.length; i++) {
+      const a = /^(\d{1,3}),$/u.exec(fold(toks[i]).replace(/^(?:\p{L}{1,5}['’]|l)(?=\d)/u, ''));
+      const b = a && /^(\d+)(%?)[.,;:!?]*$/u.exec(toks[i + 1]);
+      if (!b) continue;
+      const scale = !b[2] && isScaleWord(i + 2) ? SCALES[cl[i + 2]] : null;
+      const strong = Boolean(b[2] || scale || (cl[i + 2] === 'per' && cl[i + 3] === 'cento'));
+      if (!strong && !ambiguous) continue;
+      const alts = [canon(Number(`${a[1]}.${b[1]}`)), ...(b[1].length === 3 ? [canon(Number(a[1] + b[1]))] : [])];
+      push(scale ? alts.map((v) => mulScale(v, scale)) : alts, i, scale ? i + 2 : i + 1, strong ? {} : { weak: true });
     }
     out.sort((x, y) => x.first - y.first || y.last - x.last);
   }

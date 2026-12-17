@@ -216,6 +216,35 @@ describe('andata e ritorno: il valore letto dalle parole di speech-it è l\'orig
   });
 });
 
+describe('grafie reali di Whisper: decimale spezzato ed elisione senza apostrofo', () => {
+  const at = (text: string) => text.split(' ').map((w, i) => ({ text: w, start: i * 0.5, end: i * 0.5 + 0.4 }));
+  const run = (say: string, heard: string) => checkSpokenNumbers({ words: at(say), transcript: at(heard) } as any);
+
+  it('«L 1, 1%» e «L1, 1%» sono «l\'1,1%»; «L80%» è «l\'80%»', async () => {
+    const say = "poi vale l'1,1% dell'oro";
+    for (const heard of ["poi vale L 1, 1% dell'oro", "poi vale L1, 1% dell'oro", "poi vale l'1, 1% dell'oro", "poi vale 1, 1 per cento dell'oro"]) {
+      expect((await run(say, heard)).ok, heard).toBe(true);
+    }
+    expect((await run("vale l'80% della liquidazione", 'vale L80% della liquidazione')).ok).toBe(true);
+    expect((await run('costa 1,5 milioni di franchi', 'costa 1, 5 milioni di franchi')).ok).toBe(true);
+    expect((await run('sono 64.000 persone', 'sono 64, 000 persone')).ok).toBe(true);
+  });
+
+  it('un decimale spezzato DIVERSO fallisce ancora', async () => {
+    const r = await run("poi vale l'1,1% dell'oro", "poi vale L 1, 8% dell'oro");
+    expect(r.ok).toBe(false);
+    expect(r.detail).toContain('atteso 1.1');
+    expect((await run("poi vale l'1,1% dell'oro", "poi vale L 1% dell'oro")).ok).toBe(false);
+  });
+
+  it('un elenco («5, 10») resta due numeri, e nel copione non nasce nessun decimale', async () => {
+    expect((await run('aspetti 5, 10 minuti', 'aspetti 5, 10 minuti')).ok).toBe(true);
+    expect(numberMentions('aspetti 5, 10 minuti'.split(' '), { heard: true }).map((m: any) => m.values[0])).toEqual(['5', '10']);
+    expect(numberMentions(['1,', '1%']).map((m: any) => m.values[0])).toEqual(['1', '1']);
+    expect(numberMentions(['L80', 'M5'])).toEqual([]);
+  });
+});
+
 describe('«sei» e «uno»: numero atteso dal copione, mai inventato dalle parole', () => {
   const run = (say: string, ...heard: string[]) => checkSpokenNumbers({ words: words(say), transcript: tr(...heard) });
   it('1) il copione ha 6 o 1 e la trascrizione dice «sei»/«uno»: ritrovato in quella posizione', async () => {
