@@ -136,7 +136,7 @@ export interface AssistedApplicationAutomationView {
   /** Newest ten employer messages plus pending owner reviews. */
   inbox?: Array<{ messageId: string; receivedAt: number | null; from: string; subject: string; category: string; summaryIt: string; interviewWhen: string; forwarded: string | null; forwardedReason?: string | null; ownerReviewRequired?: boolean; ownerReviewStatus?: string | null }>;
   /** Mail on the candidate's own address that two or more of their orders could own: waits for the owner to assign it. */
-  unmatchedInbox?: Array<{ messageId: string; receivedAt: number | null; from: string; subject: string; forwarded: string | null; reason: string | null; orders: Array<{ orderId: string; companyName: string; jobTitle: string }> }>;
+  unmatchedInbox?: Array<{ messageId: string; receivedAt: number | null; from: string; subject: string; forwarded: string | null; reason: string | null; orders: Array<{ orderId: string; companyName: string; jobTitle: string; suggested?: boolean }> }>;
   /** Follow-ups of an e-mail application (day 7 and 14). */
   followup?: {
     state: 'scheduled' | 'awaiting_candidate' | 'sending' | 'done' | 'stopped' | null;

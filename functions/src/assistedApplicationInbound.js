@@ -36,7 +36,7 @@ import { ASSISTED_APPLICATION_AUDIT_SUBCOLLECTION, ASSISTED_APPLICATIONS_COLLECT
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { currentPendingPortalAccount, currentRecoveringPortalAccount, exactPortalVerificationUrl, MAX_PORTAL_VERIFICATION_URL, pendingAccountForCode, portalAccountForNotice, recoveringPortalAccountForReset } from './assistedApplicationPortalSites.js';
 import { aliasTarget } from './assistedApplicationAlias.js';
-import { candidateOrderFacts, queueUnmatchedMessage, UNMATCHED_COLLECTION, unmatchedRawKey } from './assistedApplicationUnmatchedInbox.js';
+import { candidateOrderFacts, mirrorQueueForward, queueUnmatchedMessage, UNMATCHED_COLLECTION, unmatchedRawKey } from './assistedApplicationUnmatchedInbox.js';
 import { citedMessageIds, resolveInboundOrder } from './assistedApplicationInboundMatch.js';
 import { applyAutomationEvent, AUTOMATION_SUBCOLLECTION, confirmSubmissionByEmployer, FLOW_DOC_ID } from './assistedApplicationAutomation.js';
 import { isUnconfirmedSubmission, submissionRefFor } from './assistedApplicationSubmissionGuard.js';
@@ -1115,11 +1115,33 @@ export function buildUnmatchedForward({ order, address, message, sender, omitted
 }
 
 /**
+ * The delivery state of an order's inbox message that was assigned from the
+ * queue: sent (done), outcome unknown (shown, never repeated), still being
+ * forwarded by the queue (the order does not forward too), or nothing the
+ * queue can still do (null: the order forwards it as any message).
+ */
+function deliveryFromQueue(queued) {
+  const delivery = queued?.forwardDelivery;
+  if (!delivery) return null;
+  if (delivery.status === 'sent') return { status: 'sent', provider: 'unmatched_queue', attempts: 0, lastError: null, sentAt: delivery.sentAt || null, reason: 'forward_by_queue' };
+  if (delivery.status === 'ambiguous') return { status: 'ambiguous', provider: 'unmatched_queue', attempts: 0, lastError: 'provider_outcome_unknown', reason: 'forward_by_queue' };
+  if (['queued', 'sending', 'retry_scheduled'].includes(delivery.status)) return { status: 'skipped', reason: 'forward_by_queue' };
+  return null;
+}
+
+/**
  * Forward a queued, unmatched message to the candidate, once (the same claim,
  * lease and outcome rules as an order's inbox message). The newest order of
  * the candidate gives the address and the language.
  */
 export async function forwardUnmatchedInbound({ db, bucket, messageId, runKey, sendCascade, nowMs = Date.now() }) {
+  const result = await forwardQueuedMessage({ db, bucket, messageId, runKey, sendCascade, nowMs });
+  // Once the message is assigned, the order's inbox shows how the forward went (sent, failed, outcome unknown).
+  await mirrorQueueForward({ db, messageId }).catch(() => false);
+  return result;
+}
+
+async function forwardQueuedMessage({ db, bucket, messageId, runKey, sendCascade, nowMs }) {
   const ref = db.collection(UNMATCHED_COLLECTION).doc(String(messageId));
   const claim = await claimInboundForward({ db, ref, nowMs });
   if (!claim) return { skipped: true, forwarded: (await ref.get()).data()?.forwarded?.status || null };
@@ -1127,8 +1149,9 @@ export async function forwardUnmatchedInbound({ db, bucket, messageId, runKey, s
     const queued = (await ref.get()).data() || {};
     const order = (await db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(String(queued.hostOrderId || '-')).get()).data() || {};
     const to = customerEmailFor(order);
-    if (queued.status !== 'pending' || !to) {
-      const status = queued.status !== 'pending' ? 'skipped' : 'failed';
+    // Assigning the message to an order does not stop its forward: the candidate has not got it until it is sent.
+    if (!['pending', 'assigned'].includes(queued.status) || !to) {
+      const status = !['pending', 'assigned'].includes(queued.status) ? 'skipped' : 'failed';
       await updateInboundForward({ db, ref, claimId: claim.claimId, nowMs, status, error: status === 'failed' ? 'candidate_email_missing' : '' });
       return { forwarded: status };
     }
@@ -1274,7 +1297,8 @@ async function routeCandidateMessage(raw, { target, address, deps, nowMs }) {
   });
   await queueUnmatchedMessage({
     db: deps.db, userId: target.userId, address, identity, from: facts.from, subject: message.subject, receivedAt: nowMs,
-    rawKey, hostOrderId: orders[0].id, orders: result.candidates.length ? orders.filter((order) => result.candidates.includes(order.id)) : orders,
+    rawKey, hostOrderId: orders[0].id,
+    suggestedOrderIds: result.candidates.length && result.candidates.length < orders.length ? result.candidates : [],
     reason: 'ambiguous', nowMs,
   });
   return { orderId: null, via: null, queued: identity.messageId };
@@ -2027,16 +2051,16 @@ export async function processAssistedApplicationInbound({ db, bucket, orderId, m
         order: liveOrder, flow: liveFlow, draft: liveDraft, submission: liveSubmission,
       });
       mayForwardToCandidate = preSubmissionHold ? false : baseCandidateForwardAllowed;
-      const ownerReviewRequired = Number(claimed.unmatchedForwardedAt) > 0 ? false : preSubmissionHold
+      // Assigned from the queue «da abbinare»: the queue owns the forward to the candidate until it is settled.
+      const queueDelivery = claimed.assignedFromQueue
+        ? deliveryFromQueue((await transaction.get(db.collection(UNMATCHED_COLLECTION).doc(String(messageId)))).data())
+        : null;
+      const ownerReviewRequired = queueDelivery ? false : preSubmissionHold
         ? recorded.category !== 'verification'
         : (!knownSystemHold && recorded.category === 'other'
           && correlationStatus === 'unknown' && (automatedSender || authenticated) && !mayForwardToCandidate);
-      // Assigned from the queue «da abbinare»: the candidate already has this message, from there.
-      const forwardedFromQueue = Number(claimed.unmatchedForwardedAt) > 0;
-      if (forwardedFromQueue) mayForwardToCandidate = false;
-      const initialDelivery = forwardedFromQueue
-        ? { status: 'sent', provider: 'unmatched_queue', attempts: 0, lastError: null, sentAt: claimed.unmatchedForwardedAt }
-        : buildInitialDelivery({ mayForwardToCandidate, ownerReviewRequired });
+      if (queueDelivery) mayForwardToCandidate = false;
+      const initialDelivery = queueDelivery || buildInitialDelivery({ mayForwardToCandidate, ownerReviewRequired });
       const employerResponseEvent = {
         ...recorded, receivedAt: claimed.receivedAt, messageId,
       };

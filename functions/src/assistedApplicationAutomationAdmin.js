@@ -182,7 +182,9 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
   const inPlaceKey = draft?.tailoredCv?.inplace?.status === 'ready' ? draft.tailoredCv.inplace.docxKey : null;
   const [letterUrl, tailoredCvUrl, inPlaceUrl, sent] = await Promise.all([signed(draft?.coverLetterPdfKey), signed(draft?.tailoredCv?.pdfKey), signed(inPlaceKey), sentView(draft?.sent, signed)]);
   const order = orderSnapshot.data() || {};
-  const unmatchedInbox = await unmatchedForAdmin(db, order.candidateAlias?.scope === 'candidate' ? order.userId : '').catch(() => []);
+  const unmatchedInbox = order.candidateAlias?.scope === 'candidate'
+    ? await unmatchedForAdmin(db, order.userId, order.candidateAlias.address).catch(() => [])
+    : [];
   const communicationLocale = await resolveAnswerCommunicationLocale({ db, order }) || 'it';
   const nowMs = Date.now();
   const orderAnswerContext = orderQuestionAnswerContext({ orderId, order, flow, draft, nowMs });

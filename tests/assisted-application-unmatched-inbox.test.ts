@@ -137,7 +137,8 @@ describe('mail on the candidate’s own address', () => {
     const [queuedPath] = ctx.store.list(`${UNMATCHED_COLLECTION}/`);
     const queued = ctx.store.read(queuedPath)!;
     expect(queued).toMatchObject({ userId: 'u1', status: 'pending', address: ADDRESS, hostOrderId: 'oB', reason: 'ambiguous', subject: 'Rueckfrage' });
-    expect(queued.candidateOrders.map((item: any) => item.id).sort()).toEqual(['oA', 'oB']);
+    expect(queued.candidateOrders).toBeUndefined(); // the panel reads the candidate's orders itself
+    expect(queued.suggestedOrderIds).toEqual([]);
     expect(ctx.bucket.files.has(queued.rawKey)).toBe(true);
     for (const id of ['oA', 'oB']) {
       expect(ctx.store.list(`assisted_applications/${id}/inbox/`)).toEqual([]);
@@ -181,7 +182,7 @@ describe('mail on the candidate’s own address', () => {
     });
     await forwardUnmatchedInbound({ db: ctx.store.db, bucket: ctx.bucket, messageId, runKey: RUN_KEY, sendCascade, nowMs: 2000 });
 
-    const view = await unmatchedForAdmin(ctx.store.db, 'u1');
+    const view = await unmatchedForAdmin(ctx.store.db, 'u1', ADDRESS);
     expect(view).toHaveLength(1);
     expect(view[0]).toMatchObject({ messageId, subject: 'Rueckfrage', forwarded: 'sent' });
     expect(view[0].orders.map((item) => item.jobTitle).sort()).toEqual(['Nachtwache', 'Pflegefachfrau']);
@@ -189,9 +190,11 @@ describe('mail on the candidate’s own address', () => {
     expect(panel?.unmatchedInbox).toHaveLength(1);
 
     expect(await assignUnmatchedMessage({ db: ctx.store.db, bucket: ctx.bucket, messageId, orderId: 'oZ', nowMs: 3000 })).toMatchObject({ ok: false, error: 'order_not_possible' });
+    ctx.store.docs.set('assisted_applications/oX', orderDoc({ userId: 'u2', companyName: 'Altro', jobTitle: 'X' }));
+    expect(await assignUnmatchedMessage({ db: ctx.store.db, bucket: ctx.bucket, messageId, orderId: 'oX', nowMs: 3000 })).toMatchObject({ ok: false, error: 'order_not_possible' });
     const assigned = await assignUnmatchedMessage({ db: ctx.store.db, bucket: ctx.bucket, messageId, orderId: 'oA', adminEmail: 'owner@example.com', nowMs: 3000 });
-    expect(assigned).toMatchObject({ ok: true, alreadyForwarded: true });
-    expect(await unmatchedForAdmin(ctx.store.db, 'u1')).toEqual([]);
+    expect(assigned).toMatchObject({ ok: true, forwardStatus: 'sent' });
+    expect(await unmatchedForAdmin(ctx.store.db, 'u1', ADDRESS)).toEqual([]);
     expect(await assignUnmatchedMessage({ db: ctx.store.db, bucket: ctx.bucket, messageId, orderId: 'oB', nowMs: 3100 })).toMatchObject({ ok: true, duplicate: true });
     expect(ctx.store.list('assisted_applications/oB/inbox/')).toEqual([]);
 
@@ -208,20 +211,108 @@ describe('mail on the candidate’s own address', () => {
     expect(ctx.store.read('assisted_applications/oA')?.employerReplies).toBe(1);
   });
 
-  it('assigned before the candidate was forwarded: the order forwards it, the queue never does', async () => {
-    const ctx = await setup({
-      oA: { ...TWO.oA, companyName: 'Muster Pflege AG', jobTitle: 'Pflegefachfrau' },
-      oB: { ...TWO.oA, companyName: 'Muster Pflege AG', jobTitle: 'Nachtwache', createdAt: 2 },
-    });
+  const PAIR = {
+    oA: { ...TWO.oA, companyName: 'Muster Pflege AG', jobTitle: 'Pflegefachfrau' },
+    oB: { ...TWO.oA, companyName: 'Muster Pflege AG', jobTitle: 'Nachtwache', createdAt: 2 },
+  };
+  const accepting = () => vi.fn(async (emails: any[], options: any) => {
+    await options.beforeProviderAttempt?.(emails[0], 'maileroo');
+    await options.onSent?.(emails[0], { provider: 'maileroo' });
+    return { sent: [{ provider: 'maileroo' }], failed: [] };
+  });
+  const process = (ctx: any, messageId: string, sendCascade: any, nowMs: number) => processAssistedApplicationInbound({
+    db: ctx.store.db, bucket: ctx.bucket, orderId: 'oB', messageId, runKey: RUN_KEY, classify, sendCascade, nowMs,
+  });
+
+  it('assigned before the candidate was forwarded: the queue still forwards it, once, and the order does not', async () => {
+    const ctx = await setup(PAIR);
     await deliver(ctx, mail({ from: 'Anna <hr@muster-pflege.example>', subject: 'Einladung zum Gespraech', text: 'Wir laden Sie am 12. Oktober um 10:00 zum Vorstellungsgespraech ein.' }));
     const messageId = ctx.store.list(`${UNMATCHED_COLLECTION}/`)[0].split('/').pop()!;
-    const assigned = await assignUnmatchedMessage({ db: ctx.store.db, bucket: ctx.bucket, messageId, orderId: 'oB', nowMs: 3000 });
-    expect(assigned).toMatchObject({ ok: true, alreadyForwarded: false });
-    const queueSend = vi.fn(async () => ({ sent: [], failed: [] }));
-    expect((await forwardUnmatchedInbound({ db: ctx.store.db, bucket: ctx.bucket, messageId, runKey: RUN_KEY, sendCascade: queueSend, nowMs: 3500 })).skipped).toBe(true);
-    expect(queueSend).not.toHaveBeenCalled();
-    expect(ctx.store.read(`${UNMATCHED_COLLECTION}/${messageId}`)).toMatchObject({ status: 'assigned', assignedOrderId: 'oB', forwarded: { status: 'skipped' } });
-    expect(ctx.store.read(`assisted_applications/oB/inbox/${messageId}`)?.unmatchedForwardedAt).toBeUndefined();
+    expect(await assignUnmatchedMessage({ db: ctx.store.db, bucket: ctx.bucket, messageId, orderId: 'oB', nowMs: 3000 })).toMatchObject({ ok: true });
+    const orderSend = vi.fn(async () => ({ sent: [], failed: [] }));
+    await process(ctx, messageId, orderSend, 3200);
+    expect(orderSend).not.toHaveBeenCalled();
+    expect(ctx.store.read(`assisted_applications/oB/inbox/${messageId}`)).toMatchObject({ status: 'processed', forwardDelivery: { status: 'skipped', reason: 'forward_by_queue' } });
+
+    const queueSend = accepting();
+    expect((await forwardUnmatchedInbound({ db: ctx.store.db, bucket: ctx.bucket, messageId, runKey: RUN_KEY, sendCascade: queueSend, nowMs: 3500 })).forwarded).toBe('sent');
+    expect(queueSend).toHaveBeenCalledTimes(1);
+    expect(ctx.store.read(`${UNMATCHED_COLLECTION}/${messageId}`)).toMatchObject({ status: 'assigned', assignedOrderId: 'oB', forwarded: { status: 'sent' } });
+    // the order's inbox shows the outcome of the queue's forward
+    expect(ctx.store.read(`assisted_applications/oB/inbox/${messageId}`)).toMatchObject({ forwarded: { status: 'sent' }, forwardDelivery: { status: 'sent', reason: 'forward_by_queue' } });
+    await forwardUnmatchedInbound({ db: ctx.store.db, bucket: ctx.bucket, messageId, runKey: RUN_KEY, sendCascade: queueSend, nowMs: 3600 });
+    expect(queueSend).toHaveBeenCalledTimes(1);
+  });
+
+  it('assigned while the forward is sending, then the provider refuses it: still repeated, and the candidate gets it once', async () => {
+    const ctx = await setup(PAIR);
+    await deliver(ctx, mail({ from: 'Anna <hr@muster-pflege.example>', subject: 'Rueckfrage' }));
+    const messageId = ctx.store.list(`${UNMATCHED_COLLECTION}/`)[0].split('/').pop()!;
+    // the first attempt is in flight when the owner assigns the message
+    let assignedDuring: any = null;
+    const refusing = vi.fn(async (emails: any[], options: any) => {
+      await options.beforeProviderAttempt?.(emails[0], 'maileroo');
+      assignedDuring = await assignUnmatchedMessage({ db: ctx.store.db, bucket: ctx.bucket, messageId, orderId: 'oB', nowMs: 2100 });
+      return { sent: [], failed: [{ error: 'rejected' }] };
+    });
+    expect((await forwardUnmatchedInbound({ db: ctx.store.db, bucket: ctx.bucket, messageId, runKey: RUN_KEY, sendCascade: refusing, nowMs: 2000 })).forwarded).toBe('retry_scheduled');
+    expect(assignedDuring).toMatchObject({ ok: true, forwardStatus: 'sending' });
+    expect(ctx.store.read(`${UNMATCHED_COLLECTION}/${messageId}`)).toMatchObject({ status: 'assigned', forwardDelivery: { status: 'retry_scheduled' } });
+
+    // the order processes the message meanwhile: it leaves the forward to the queue
+    const orderSend = vi.fn(async () => ({ sent: [], failed: [] }));
+    await process(ctx, messageId, orderSend, 2500);
+    expect(orderSend).not.toHaveBeenCalled();
+
+    const retryAt = ctx.store.read(`${UNMATCHED_COLLECTION}/${messageId}`)!.forwardDelivery.retryAt;
+    const accepted = accepting();
+    expect((await forwardUnmatchedInbound({ db: ctx.store.db, bucket: ctx.bucket, messageId, runKey: RUN_KEY, sendCascade: accepted, nowMs: retryAt + 1 })).forwarded).toBe('sent');
+    expect(accepted).toHaveBeenCalledTimes(1);
+    expect(ctx.store.read(`assisted_applications/oB/inbox/${messageId}`)).toMatchObject({ forwarded: { status: 'sent' } });
+    await forwardUnmatchedInbound({ db: ctx.store.db, bucket: ctx.bucket, messageId, runKey: RUN_KEY, sendCascade: accepted, nowMs: retryAt + 5 });
+    expect(accepted).toHaveBeenCalledTimes(1);
+  });
+
+  it('an outcome nobody knows is not repeated: the interrupted attempt is shown on the order as uncertain', async () => {
+    const ctx = await setup(PAIR);
+    await deliver(ctx, mail({ from: 'Anna <hr@muster-pflege.example>', subject: 'Rueckfrage' }));
+    const messageId = ctx.store.list(`${UNMATCHED_COLLECTION}/`)[0].split('/').pop()!;
+    // the worker dies after the request left, with the message assigned in between
+    const dying = vi.fn(async (emails: any[], options: any) => {
+      await options.beforeProviderAttempt?.(emails[0], 'maileroo');
+      throw new Error('worker killed');
+    });
+    await forwardUnmatchedInbound({ db: ctx.store.db, bucket: ctx.bucket, messageId, runKey: RUN_KEY, sendCascade: dying, nowMs: 2000 });
+    const state = ctx.store.read(`${UNMATCHED_COLLECTION}/${messageId}`)!.forwardDelivery.status;
+    expect(['ambiguous', 'retry_scheduled']).toContain(state);
+    if (state === 'retry_scheduled') {
+      // an error before the provider answered is a plain retry; make the next attempt the interrupted one
+      const doc = ctx.store.read(`${UNMATCHED_COLLECTION}/${messageId}`)!;
+      ctx.store.docs.set(`${UNMATCHED_COLLECTION}/${messageId}`, { ...doc, forwardDelivery: { ...doc.forwardDelivery, status: 'sending', leaseUntil: 2500, providerAttemptStartedAt: 2200 } });
+    }
+    await assignUnmatchedMessage({ db: ctx.store.db, bucket: ctx.bucket, messageId, orderId: 'oB', nowMs: 2100 });
+    await process(ctx, messageId, vi.fn(), 2150);
+    const later = vi.fn(async () => ({ sent: [{ provider: 'maileroo' }], failed: [] }));
+    const result = await forwardUnmatchedInbound({ db: ctx.store.db, bucket: ctx.bucket, messageId, runKey: RUN_KEY, sendCascade: later, nowMs: 9_000_000 });
+    expect(later).not.toHaveBeenCalled();
+    expect(result.forwarded).toBe('ambiguous');
+    expect(ctx.store.read(`${UNMATCHED_COLLECTION}/${messageId}`)).toMatchObject({ forwarded: { status: 'ambiguous' } });
+    expect(ctx.store.read(`assisted_applications/oB/inbox/${messageId}`)).toMatchObject({ forwarded: { status: 'ambiguous' } });
+  });
+
+  it('assigned after an uncertain outcome: the order shows it and nothing is sent again', async () => {
+    const ctx = await setup(PAIR);
+    await deliver(ctx, mail({ from: 'Anna <hr@muster-pflege.example>', subject: 'Rueckfrage' }));
+    const messageId = ctx.store.list(`${UNMATCHED_COLLECTION}/`)[0].split('/').pop()!;
+    const doc = ctx.store.read(`${UNMATCHED_COLLECTION}/${messageId}`)!;
+    ctx.store.docs.set(`${UNMATCHED_COLLECTION}/${messageId}`, {
+      ...doc, forwarded: { status: 'ambiguous' }, forwardDelivery: { status: 'ambiguous', attempts: 1, lastError: 'provider_outcome_unknown' },
+    });
+    await assignUnmatchedMessage({ db: ctx.store.db, bucket: ctx.bucket, messageId, orderId: 'oB', nowMs: 2100 });
+    const orderSend = vi.fn(async () => ({ sent: [], failed: [] }));
+    await process(ctx, messageId, orderSend, 2200);
+    expect(orderSend).not.toHaveBeenCalled();
+    expect(ctx.store.read(`assisted_applications/oB/inbox/${messageId}`)).toMatchObject({ forwarded: { status: 'ambiguous' } });
   });
 
   it('a forward that no provider took is retried within the same limits as an order’s message', async () => {

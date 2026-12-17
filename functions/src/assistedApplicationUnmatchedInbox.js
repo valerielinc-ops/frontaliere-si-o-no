@@ -5,7 +5,9 @@
  * changes by itself: the candidate gets the message forwarded at once
  * (assistedApplicationInbound.js, forwardUnmatchedInbound); the owner assigns
  * it to an order in the panel, and from then on it is treated like any other
- * message of that order, without a second forward.
+ * message of that order. The forward stays with the queue until it is settled
+ * (sent, or of unknown outcome and then never repeated): assigning does not
+ * stop it, and the candidate never gets the message twice.
  *
  * `assisted_application_unmatched_mail/{messageId}`, the raw message encrypted
  * in Storage like an order's inbox. 90 days at most, and gone with the
@@ -18,7 +20,11 @@ import { outboundFacts } from './assistedApplicationOutboundMail.js';
 
 export const UNMATCHED_COLLECTION = 'assisted_application_unmatched_mail';
 const UNMATCHED_RAW_PREFIX = 'assisted-application-uploads/unmatched/';
-const MAX_ORDERS = 25;
+const ORDER_PAGE = 100;
+// A candidate with more orders than this is not a person: stop reading rather than loop.
+const ORDER_PAGES_MAX = 20;
+const ENRICH_CHUNK = 20;
+const MAX_SUGGESTED = 10;
 const MAX_LIST = 50;
 export const UNMATCHED_RETENTION_MS = 90 * 24 * 60 * 60 * 1000;
 
@@ -40,52 +46,80 @@ function waitingAccounts(accounts) {
     .map((entry) => ({ host: String(entry.host).toLowerCase(), since: Number(entry.recoveryRequestedAt || entry.createdAt) || 0 }));
 }
 
+const orderMillis = (order) => Number(order.createdAtMs || order.createdAt?.toMillis?.() || order.createdAt || 0);
+
+/**
+ * Every order of the candidate that holds this address, newest first, read in
+ * pages (no order is left out: a reply to the 26th must find it). Orders whose
+ * data is already gone are left out.
+ */
+async function holdingOrders({ db, userId, address }) {
+  const wanted = String(address || '').toLowerCase();
+  const found = [];
+  let cursor = null;
+  for (let page = 0; page < ORDER_PAGES_MAX; page += 1) {
+    let query = db.collection(ASSISTED_APPLICATIONS_COLLECTION).where('userId', '==', String(userId)).orderBy('__name__').limit(ORDER_PAGE);
+    if (cursor) query = query.startAfter(cursor);
+    const snapshot = await query.get();
+    const docs = snapshot.docs || [];
+    for (const doc of docs) {
+      const order = doc.data() || {};
+      if (!order.retentionPurgedAt && String(order.candidateAlias?.address || '').toLowerCase() === wanted) found.push({ id: doc.id, order });
+    }
+    if (docs.length < ORDER_PAGE) break;
+    cursor = docs[docs.length - 1];
+  }
+  return found.sort((left, right) => orderMillis(right.order) - orderMillis(left.order));
+}
+
+/** What the panel needs to assign a message: every order that could take it, light. */
+export async function candidateOrderSummaries({ db, userId, address }) {
+  return (await holdingOrders({ db, userId, address })).map(({ id, order }) => ({
+    orderId: id, companyName: String(order.companyName || ''), jobTitle: String(order.jobTitle || ''),
+  }));
+}
+
 /**
  * The orders of a candidate that hold this address, with what the matcher
- * reads: employer/portal hosts, what we sent, the operations waiting. Newest
- * first; an order whose data is already gone is left out.
+ * reads: employer/portal hosts, what we sent, the operations waiting. Newest first.
  */
 export async function candidateOrderFacts({ db, userId, address }) {
-  const snapshot = await db.collection(ASSISTED_APPLICATIONS_COLLECTION).where('userId', '==', String(userId)).get();
-  const wanted = String(address || '').toLowerCase();
-  const orders = (snapshot.docs || [])
-    .map((doc) => ({ id: doc.id, order: doc.data() || {} }))
-    .filter(({ order }) => !order.retentionPurgedAt && String(order.candidateAlias?.address || '').toLowerCase() === wanted)
-    .sort((left, right) => Number(right.order.createdAtMs || right.order.createdAt?.toMillis?.() || right.order.createdAt || 0)
-      - Number(left.order.createdAtMs || left.order.createdAt?.toMillis?.() || left.order.createdAt || 0))
-    .slice(0, MAX_ORDERS);
-  return Promise.all(orders.map(async ({ id, order }) => {
-    const orderRef = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(id);
-    const [draftSnapshot, accountsSnapshot] = await Promise.all([
-      orderRef.collection('ai_drafts').doc('current').get(),
-      orderRef.collection('automation').doc(PORTAL_ACCOUNTS_DOC_ID).get(),
-    ]);
-    const draft = draftSnapshot.exists ? draftSnapshot.data() || {} : {};
-    const accounts = accountsSnapshot.exists ? accountsSnapshot.data() || {} : {};
-    const outbound = outboundFacts(order);
-    const waiting = waitingAccounts(accounts);
-    const employerHosts = [...new Set([
-      hostOfUrl(order.jobUrl), hostOfUrl(draft.job?.applyUrl), hostOfUrl(draft.job?.postingUrl), hostOfUrl(draft.channel?.applyUrl),
-      hostOfAddress(draft.applicationEmail?.to), hostOfAddress(draft.channel?.email),
-      ...outbound.outbound.map((item) => hostOfAddress(item.to)),
-      ...Object.values(accounts).map((entry) => String(entry?.host || '').toLowerCase()),
-    ].filter(Boolean))];
-    return {
-      id,
-      companyName: String(order.companyName || ''),
-      jobTitle: String(order.jobTitle || ''),
-      employerHosts,
-      waiting,
-      ...outbound,
-    };
-  }));
+  const orders = await holdingOrders({ db, userId, address });
+  const facts = [];
+  for (let from = 0; from < orders.length; from += ENRICH_CHUNK) {
+    facts.push(...await Promise.all(orders.slice(from, from + ENRICH_CHUNK).map(async ({ id, order }) => {
+      const orderRef = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(id);
+      const [draftSnapshot, accountsSnapshot] = await Promise.all([
+        orderRef.collection('ai_drafts').doc('current').get(),
+        orderRef.collection('automation').doc(PORTAL_ACCOUNTS_DOC_ID).get(),
+      ]);
+      const draft = draftSnapshot.exists ? draftSnapshot.data() || {} : {};
+      const accounts = accountsSnapshot.exists ? accountsSnapshot.data() || {} : {};
+      const outbound = outboundFacts(order);
+      const employerHosts = [...new Set([
+        hostOfUrl(order.jobUrl), hostOfUrl(draft.job?.applyUrl), hostOfUrl(draft.job?.postingUrl), hostOfUrl(draft.channel?.applyUrl),
+        hostOfAddress(draft.applicationEmail?.to), hostOfAddress(draft.channel?.email),
+        ...outbound.outbound.map((item) => hostOfAddress(item.to)),
+        ...Object.values(accounts).map((entry) => String(entry?.host || '').toLowerCase()),
+      ].filter(Boolean))];
+      return {
+        id,
+        companyName: String(order.companyName || ''),
+        jobTitle: String(order.jobTitle || ''),
+        employerHosts,
+        waiting: waitingAccounts(accounts),
+        ...outbound,
+      };
+    })));
+  }
+  return facts;
 }
 
 /**
  * Put the message in the queue (once per message). The raw message is already
  * stored by the caller at `rawKey`. The forward to the candidate is queued with it.
  */
-export async function queueUnmatchedMessage({ db, userId, address, identity, from, subject, receivedAt, rawKey, hostOrderId, orders, reason, nowMs }) {
+export async function queueUnmatchedMessage({ db, userId, address, identity, from, subject, receivedAt, rawKey, hostOrderId, suggestedOrderIds = [], reason, nowMs }) {
   const ref = db.collection(UNMATCHED_COLLECTION).doc(identity.messageId);
   let created = false;
   await db.runTransaction(async (transaction) => {
@@ -104,7 +138,8 @@ export async function queueUnmatchedMessage({ db, userId, address, identity, fro
       subject: String(subject || '').slice(0, 300),
       ...identity,
       hostOrderId: String(hostOrderId || ''),
-      candidateOrders: orders.map((order) => ({ id: order.id, companyName: order.companyName, jobTitle: order.jobTitle })).slice(0, MAX_ORDERS),
+      // The orders the matcher narrowed it to, if it did (few); the panel loads all the candidate's orders itself.
+      suggestedOrderIds: suggestedOrderIds.slice(0, MAX_SUGGESTED),
       forwardDelivery: delivery,
       forwarded: { status: 'queued' },
     });
@@ -114,20 +149,24 @@ export async function queueUnmatchedMessage({ db, userId, address, identity, fro
 }
 
 /**
- * The owner decides: this message belongs to that order. It becomes an inbox
- * message of the order, processed as any other (classified, recorded, its
- * effects applied) but never forwarded again when the candidate already has it.
- * @returns {Promise<{ok:boolean, error?:string, duplicate?:boolean, alreadyForwarded?:boolean}>}
+ * The owner decides: this message belongs to that order (any order of the
+ * candidate that holds the address). It becomes an inbox message of the order,
+ * processed as any other (classified, recorded, its effects applied). The
+ * forward to the candidate is not touched here: the queue keeps owning it until
+ * it is sent (or of unknown outcome, never repeated) and the order's inbox
+ * mirrors its outcome, so the candidate gets the message once even when the
+ * provider refuses it after the assignment.
+ * @returns {Promise<{ok:boolean, error?:string, duplicate?:boolean, forwardStatus?:string}>}
  */
 export async function assignUnmatchedMessage({ db, bucket, messageId, orderId, adminEmail = '', nowMs = Date.now() }) {
   const ref = db.collection(UNMATCHED_COLLECTION).doc(String(messageId));
   const queued = (await ref.get()).data();
   if (!queued) return { ok: false, error: 'unmatched_message_not_found' };
   if (queued.status === 'assigned') return { ok: true, duplicate: true, orderId: queued.assignedOrderId };
-  if (!(queued.candidateOrders || []).some((order) => order.id === String(orderId))) return { ok: false, error: 'order_not_possible' };
   const orderRef = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(String(orderId));
   const order = (await orderRef.get()).data();
-  if (!order || order.retentionPurgedAt || String(order.userId || '') !== queued.userId) return { ok: false, error: 'order_not_possible' };
+  if (!order || order.retentionPurgedAt || String(order.userId || '') !== queued.userId
+    || String(order.candidateAlias?.address || '').toLowerCase() !== queued.address) return { ok: false, error: 'order_not_possible' };
 
   // The raw message goes into the order's own folder first: a failure here leaves the queue untouched.
   const targetKey = `assisted-application-uploads/${orderId}/inbox-${messageId}.eml.json.enc`;
@@ -140,13 +179,8 @@ export async function assignUnmatchedMessage({ db, bucket, messageId, orderId, a
     outcome = null;
     const current = (await transaction.get(ref)).data();
     if (!current || current.status !== 'pending') { outcome = { ok: true, duplicate: true }; return; }
-    const delivery = current.forwardDelivery || {};
-    // sent, in flight or of unknown outcome: the candidate has it, or may; anything else is never sent from the queue again.
-    const alreadyForwarded = ['sent', 'sending', 'ambiguous'].includes(delivery.status);
-    const settled = alreadyForwarded ? delivery : { ...delivery, status: 'skipped', reason: 'assigned', retryAt: null, leaseUntil: null };
     transaction.set(ref, {
       status: 'assigned', assignedOrderId: String(orderId), assignedAt: nowMs, assignedBy: String(adminEmail).slice(0, 200),
-      forwardDelivery: settled, forwarded: { status: settled.status },
     }, { merge: true });
     transaction.set(inboxRef, {
       receivedAt: current.receivedAt,
@@ -155,30 +189,55 @@ export async function assignUnmatchedMessage({ db, bucket, messageId, orderId, a
       messageId: current.messageId,
       ...(current.sourceMessageId ? { sourceMessageId: current.sourceMessageId } : {}),
       assignedFromQueue: true,
-      ...(alreadyForwarded ? { unmatchedForwardedAt: Number(delivery.sentAt || current.processedAt || nowMs) } : {}),
     });
-    outcome = { ok: true, alreadyForwarded };
+    outcome = { ok: true, forwardStatus: current.forwardDelivery?.status || null };
   });
   return outcome || { ok: false, error: 'unmatched_message_not_found' };
 }
 
-/** What the panel shows for a candidate: the messages still waiting, with the orders they could belong to. */
-export async function unmatchedForAdmin(db, userId) {
+/**
+ * The queue's forward moved on after the message was assigned: the order's
+ * inbox shows it too (sent, failed, of unknown outcome). Before the order has
+ * processed the message there is nothing to mirror: processing reads the queue.
+ */
+export async function mirrorQueueForward({ db, messageId }) {
+  const queued = (await db.collection(UNMATCHED_COLLECTION).doc(String(messageId)).get()).data();
+  if (!queued || queued.status !== 'assigned' || !queued.assignedOrderId) return false;
+  const inboxRef = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(queued.assignedOrderId).collection('inbox').doc(String(messageId));
+  let mirrored = false;
+  await db.runTransaction(async (transaction) => {
+    mirrored = false;
+    const inbox = (await transaction.get(inboxRef)).data();
+    if (!inbox?.processedAt || inbox.forwardDelivery?.reason !== 'forward_by_queue') return;
+    transaction.set(inboxRef, { forwardDelivery: { ...queued.forwardDelivery, reason: 'forward_by_queue' }, forwarded: queued.forwarded }, { merge: true });
+    mirrored = true;
+  });
+  return mirrored;
+}
+
+/** What the panel shows for a candidate: the messages still waiting, with every order that could take them. */
+export async function unmatchedForAdmin(db, userId, address) {
   if (!userId) return [];
   const snapshot = await db.collection(UNMATCHED_COLLECTION).where('userId', '==', String(userId)).limit(MAX_LIST).get();
-  return (snapshot.docs || [])
+  const pending = (snapshot.docs || [])
     .map((doc) => ({ id: doc.id, ...(doc.data() || {}) }))
     .filter((item) => item.status === 'pending')
-    .sort((left, right) => Number(right.receivedAt || 0) - Number(left.receivedAt || 0))
-    .map((item) => ({
+    .sort((left, right) => Number(right.receivedAt || 0) - Number(left.receivedAt || 0));
+  if (!pending.length) return [];
+  const orders = await candidateOrderSummaries({ db, userId, address });
+  return pending.map((item) => {
+    const suggested = new Set(item.suggestedOrderIds || []);
+    return {
       messageId: item.id,
       receivedAt: item.receivedAt || null,
       from: item.from || '',
       subject: item.subject || '',
       forwarded: item.forwarded?.status || null,
       reason: item.reason || null,
-      orders: (item.candidateOrders || []).map((order) => ({ orderId: order.id, companyName: order.companyName || '', jobTitle: order.jobTitle || '' })),
-    }));
+      orders: [...orders.filter((order) => suggested.has(order.orderId)), ...orders.filter((order) => !suggested.has(order.orderId))]
+        .map((order) => ({ ...order, suggested: suggested.has(order.orderId) })),
+    };
+  });
 }
 
 async function deleteQueued(db, bucket, doc) {
