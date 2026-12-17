@@ -152,8 +152,9 @@ do not declare a winner on one post (see `social-content`, Measurement).
 - Inventing metrics, results, views or performance claims.
 - A second path: no other script may import a speech synthesiser or compose a
   voiced video. `tests/social-explainer-single-path.test.ts` enforces it; the
-  old slide / `answer-voice-v1` files are listed there as exceptions with a
-  removal date.
+  old slide / `answer-voice-v1` files are its closed list of three exceptions
+  (none can be added); their removal is a dedicated PR, 30 days after the
+  activation.
 - Experiments assigned outside Firebase (Remote Config + Firebase Analytics).
   The TikTok slide arms and `answer-voice-v1` are suspended while the mode is
   `live`.

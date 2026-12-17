@@ -510,7 +510,7 @@ video. The creative variant is `explainer-v1`. Rollback is `SOCIAL_EXPLAINER_MOD
   `hookType` keeps its legacy value until the kit reports the real one.
 - **One path.** `tests/social-explainer-single-path.test.ts` fails when a social script other than the
   kit imports a speech synthesiser or composes a voiced video. The old slide / `answer-voice-v1`
-  files are listed there as exceptions with a removal date. Procedure for every change:
+  files are the three closed exceptions there (no new one; no clock in the test). Procedure for every change:
   `.agents/skills/social-explainer/SKILL.md`.
 - **Voices.** Free options only (local models with a commercial licence or free tiers
   that allow commercial use); the single paid exception is OpenAI. The workflow

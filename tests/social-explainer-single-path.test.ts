@@ -11,13 +11,14 @@ const ROOT = path.resolve(__dirname, '..');
 /**
  * The explainer kit (scripts/social-video) is the ONLY place that synthesises a voice or composes a video with a
  * voice. These are the old slide / «risposta a voce» files that still do, kept as a quick rollback until the PR that
- * removes the old path (30 days after the activation of SOCIAL_EXPLAINER_MODE=live). Each has a removal date: past it
- * this test fails, so the removal cannot be forgotten.
+ * removes the old path (a dedicated PR, 30 days after the activation of SOCIAL_EXPLAINER_MODE=live). The list is
+ * CLOSED: three files, none can be added. The test has no clock: the removal is a tracked task, not a date that turns
+ * the suite red on its own.
  */
-const LEGACY_EXCEPTIONS: Record<string, { removeBy: string; why: string }> = {
-  'scripts/lib/tiktok-answer-format.mjs': { removeBy: '2027-02-28', why: '`answer-voice-v1`: the old Gemini TTS voice, already retired (always unassigned)' },
-  'scripts/lib/social-carousel-video.mjs': { removeBy: '2027-02-28', why: 'slide videos; `renderAnswerVideo` muxes the old answer-voice track' },
-  'scripts/post-to-tiktok.mjs': { removeBy: '2027-02-28', why: 'the slide poster that still imports the answer-voice format' },
+const LEGACY_EXCEPTIONS: Record<string, { why: string }> = {
+  'scripts/lib/tiktok-answer-format.mjs': { why: '`answer-voice-v1`: the old Gemini TTS voice, already retired (always unassigned)' },
+  'scripts/lib/social-carousel-video.mjs': { why: 'slide videos; `renderAnswerVideo` muxes the old answer-voice track' },
+  'scripts/post-to-tiktok.mjs': { why: 'the slide poster that still imports the answer-voice format' },
 };
 
 /** What a voice or a voiced video looks like in code: the old answer-voice helpers and the TTS vendors. */
@@ -60,7 +61,7 @@ describe('one path for every video with a voice', () => {
         if (hit) offenders.push(`${file}: ${label} → ${hit.trim().slice(0, 120)}`);
       }
     }
-    expect(offenders, `Only scripts/social-video may do this. Move it into the kit, or (an old slide file) list it with a removal date.\n${offenders.join('\n')}`).toEqual([]);
+    expect(offenders, `Only scripts/social-video may do this. Move it into the kit, (the list of old slide files is closed).\n${offenders.join('\n')}`).toEqual([]);
   });
 
   it('only the explainer entry points load the kit', () => {
@@ -70,14 +71,14 @@ describe('one path for every video with a voice', () => {
     expect(loaders.filter((f) => /import\(|loadVideoKit|build-explainer/.test(code(f)))).toEqual(['scripts/post-social-explainer.mjs']);
   });
 
-  it('every exception still exists, still needs its exception, and is not past its removal date', () => {
-    const today = new Date().toISOString().slice(0, 10);
-    for (const [file, { removeBy, why }] of Object.entries(LEGACY_EXCEPTIONS)) {
+  it('the list of exceptions is closed: three files, each still existing and still needing its exception', () => {
+    // closed list: a new exception is a decision of the owner, not a line added to make a test pass
+    expect(Object.keys(LEGACY_EXCEPTIONS).sort()).toEqual(['scripts/lib/social-carousel-video.mjs', 'scripts/lib/tiktok-answer-format.mjs', 'scripts/post-to-tiktok.mjs']);
+    for (const [file, { why }] of Object.entries(LEGACY_EXCEPTIONS)) {
       expect(fs.existsSync(path.join(ROOT, file)), `${file} no longer exists: delete its exception (${why})`).toBe(true);
       const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
       const needed = VOICE_PATTERNS.some(([, pattern]) => text.split('\n').some((line) => !/^\s*(?:\/\/|\*|\/\*|#)/.test(line) && pattern.test(line)));
       expect(needed, `${file} no longer has voice code: delete its exception`).toBe(true);
-      expect(today <= removeBy, `${file}: removal date ${removeBy} passed — remove the old slide / answer-voice path now (${why})`).toBe(true);
     }
   });
 });
