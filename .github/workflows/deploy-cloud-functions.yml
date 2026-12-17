@@ -8,6 +8,7 @@ on:
       - 'functions/**'
       - 'scripts/assisted-application/reconcile-draft-failures.mjs'
       - 'firestore.indexes.json'
+      - '.github/workflows/deploy-cloud-functions.yml'
   workflow_dispatch:
 
 permissions:
@@ -134,6 +135,65 @@ jobs:
         # API while one update is in flight. The wrapper retries only that
         # observed signature once; all other deploy failures remain fatal.
         run: node scripts/ci/deploy-cloud-functions-with-retry.mjs
+
+      - name: Authenticate to Google Cloud for Loop Clock reconciliation
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+
+      - name: Set up gcloud for Loop Clock reconciliation
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db
+        with:
+          project_id: frontaliere-ticino
+
+      - name: Reconcile Loop Clock Cloud Scheduler job
+        run: |
+          set -euo pipefail
+
+          job='firebase-schedule-dispatchLoopClock-europe-west6'
+          location='europe-west6'
+          project='frontaliere-ticino'
+
+          if ! state="$(gcloud scheduler jobs describe "$job" \
+            --location="$location" \
+            --project="$project" \
+            --format='value(state)')"; then
+            echo '::error::Loop Clock Cloud Scheduler job is missing or unreadable; refusing to continue.'
+            exit 1
+          fi
+
+          echo "[loop-clock reconcile] job=$job initial_state=$state"
+          case "$state" in
+            PAUSED)
+              gcloud scheduler jobs resume "$job" \
+                --location="$location" \
+                --project="$project" \
+                --quiet
+              action='resumed'
+              ;;
+            ENABLED)
+              action='already-enabled'
+              ;;
+            *)
+              echo "::error::Unexpected Loop Clock Cloud Scheduler state: '$state'; refusing to continue."
+              exit 1
+              ;;
+          esac
+
+          if ! final_state="$(gcloud scheduler jobs describe "$job" \
+            --location="$location" \
+            --project="$project" \
+            --format='value(state)')"; then
+            echo '::error::Unable to verify the Loop Clock Cloud Scheduler state after reconciliation.'
+            exit 1
+          fi
+
+          if [ "$final_state" != 'ENABLED' ]; then
+            echo "::error::Loop Clock Cloud Scheduler job did not reach ENABLED (state='$final_state')."
+            exit 1
+          fi
+
+          echo "[loop-clock reconcile] job=$job final_state=$final_state action=$action"
 
       - name: Deploy Firestore indexes
         # Publish indexes before recovery queries that depend on them. Firestore
