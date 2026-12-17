@@ -152,6 +152,7 @@ import { isIncomplete } from './lib/translation-incomplete.mjs';
 import { officialPostalCodeForLocation } from './lib/swiss-locality-directory.mjs';
 import { startPipelinePhase } from './lib/pipeline-phase-timing.mjs';
 import { stampWriterObservedCrawledAt } from './lib/job-observation-heartbeat.mjs';
+import { flushSpontaneousChannels, spontaneousChannelsDir } from './lib/spontaneous-channels.mjs';
 import { reexecWithLargerHeap } from './lib/cli-heap-reexec.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -3810,6 +3811,14 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
     archiveRetiredSliceRows(
       crawlerKey, priorJobs, currentEntry.slice.jobs, ownershipHandedOver, callerArchivedKeys,
     );
+  }
+  // Spontaneous applications the crawler dropped from the vacancies go to their
+  // own sidecar, never into this slice. Fail-open: the channel is secondary data.
+  try {
+    const channels = flushSpontaneousChannels(crawlerKey, { dir: spontaneousChannelsDir(ROOT) });
+    if (channels.written) console.log(`  📨 Spontaneous-application channels: ${channels.count} employer(s) in data/spontaneous-channels/by-crawler/${crawlerKey}.json`);
+  } catch (err) {
+    console.warn(`  ⚠️ Spontaneous-application channels not written for ${crawlerKey}: ${err?.message || err}`);
   }
   const hardeningSuffix = hardened.updated > 0 ? `, salary hardened ${hardened.updated}` : '';
   console.log(`📂 Wrote jobs slice: data/jobs/by-crawler/${crawlerKey}.json (${finalJobs.length} jobs${hardeningSuffix})`);

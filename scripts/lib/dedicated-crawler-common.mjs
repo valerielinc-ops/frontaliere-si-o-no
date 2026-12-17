@@ -97,6 +97,8 @@ import {
   retranslationSourceHash,
 } from './crawler-retranslation-baseline.mjs';
 import { recordPreviousRunSlice } from './crawler-previous-run-slice.mjs';
+import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 
 const DEFAULT_LOCALES = DEFAULT_JOB_LOCALES;
 
@@ -9888,6 +9890,10 @@ export function getMergeExclusionReasons(job, qualityCfg) {
     return reasons;
   }
   if (isLikelyGenericCareerTitle(job.title)) reasons.push('generic_title');
+  // An application container is not an opening (two went online as vacancies
+  // in October). Kept out of the jobs here; mergeAndDeduplicate hands the entry
+  // to the separate spontaneous-channels data.
+  if (isSpontaneousApplicationTitle(job.title)) reasons.push('spontaneous_application');
   if (!isLikelyJobDetailUrl(job.url || '') && !hasSeedMetaTargetScope(job)) reasons.push('non_detail_url');
   if (/linkedin\.com/i.test(String(job.url || ''))) reasons.push('linkedin_url');
   // #4587: hasSeedMetaTargetScope means the SEED URL was reached via a
@@ -10345,6 +10351,16 @@ export function mergeAndDeduplicate(existingJobs, incomingJobs, qualityCfg, opti
       continue;
     }
     mergeExcludedJobs += 1;
+    if (reasons.includes('spontaneous_application')) {
+      recordSpontaneousChannel({
+        company: job?.company,
+        companyKey: job?.companyKey,
+        title: job?.title,
+        url: job?.url,
+        location: job?.location,
+        sourceCrawler: resolveJobCompanyKey(job),
+      });
+    }
     for (const reason of new Set(reasons)) {
       mergeExclusionByReason[reason] = (mergeExclusionByReason[reason] || 0) + 1;
     }

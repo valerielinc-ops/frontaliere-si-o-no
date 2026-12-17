@@ -41,6 +41,8 @@ import { slugify, stripHtml, fetchHtml as fetchHtmlResilient, normalizeDescripti
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { isCrossHostRedirect, stripUmantisNonContent } from './umantis-detail-helpers.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { dropFabricatedDescription } from './drop-fabricated-description.mjs';
 import { dropTranslationsOfFabricatedSource } from './source-locale-description.mjs';
 
@@ -129,7 +131,22 @@ function isInitiativeApplication(title = '') {
     || /\(a\)\s*$/i.test(title);
 }
 
-function parseNewerUiListing(html) {
+/**
+ * Only the titles that NAME a spontaneous application become a channel: the
+ * `initiativ` / `(a)` heuristics above also drop rows that are not one.
+ */
+function isNamedSpontaneousApplication(title = '') {
+  return isSpontaneousApplicationTitle(title)
+    || /(^|\b)(initiativbewerbung|spontanbewerbung|blindbewerbung|allgemeine bewerbung)\b/i.test(title);
+}
+
+function noteDroppedInitiative(onSpontaneous, entry) {
+  if (typeof onSpontaneous === 'function' && isNamedSpontaneousApplication(entry.title)) {
+    onSpontaneous({ id: entry.id, title: entry.title });
+  }
+}
+
+function parseNewerUiListing(html, { onSpontaneous } = {}) {
   const out = [];
   const seen = new Set();
   const rowRx = /<tr\s+class="table-as-list__contentrow[12]"[^>]*>([\s\S]*?)<\/tr>/g;
@@ -138,7 +155,10 @@ function parseNewerUiListing(html) {
     const entry = extractNewerUiRow(m[1]);
     if (!entry) continue;
     if (seen.has(entry.id)) continue;
-    if (isInitiativeApplication(entry.title)) continue;
+    if (isInitiativeApplication(entry.title)) {
+      noteDroppedInitiative(onSpontaneous, entry);
+      continue;
+    }
     seen.add(entry.id);
     out.push(entry);
   }
@@ -153,7 +173,7 @@ function readOnlineSince(rowHtml = '') {
 
 /* ── Older UI extractor (pipe-separated metadata) ────────── */
 
-function parseOlderUiListing(html) {
+function parseOlderUiListing(html, { onSpontaneous } = {}) {
   const out = [];
   const seen = new Set();
   // Find all Description links + capture surrounding context for metadata
@@ -166,7 +186,10 @@ function parseOlderUiListing(html) {
     if (seen.has(id)) continue;
     const title = normalizeSpace(decodeEntities(m[2]));
     if (!title || title.length < 3) continue;
-    if (isInitiativeApplication(title)) continue;
+    if (isInitiativeApplication(title)) {
+      noteDroppedInitiative(onSpontaneous, { id, title });
+      continue;
+    }
 
     // Context window around the anchor (look behind for location, ahead for
     // metadata), bounded by the neighbouring anchors so a row's metadata
@@ -237,10 +260,10 @@ function parseOlderUiListing(html) {
 
 /* ── Combined parser ─────────────────────────────────────── */
 
-function parseUmantisListing(html) {
-  const newer = parseNewerUiListing(html);
+function parseUmantisListing(html, opts = {}) {
+  const newer = parseNewerUiListing(html, opts);
   if (newer.length > 0) return { entries: newer, ui: 'newer' };
-  const older = parseOlderUiListing(html);
+  const older = parseOlderUiListing(html, opts);
   return { entries: older, ui: 'older' };
 }
 
@@ -280,13 +303,13 @@ export function extractUmantisNextPageQuery(html = '') {
  * @param {string} firstHtml   HTML of the listing's first page
  * @param {string} listingUrl  the listing URL (already carrying `?lang=`)
  * @param {(url: string) => Promise<string>} fetchPage
- * @param {{ maxPages?: number, delayMs?: number }} [opts]
+ * @param {{ maxPages?: number, delayMs?: number, onSpontaneous?: (entry: {id: string, title: string}) => void }} [opts]
  * @returns {Promise<{ entries: object[], ui: string, pages: number }>}
  */
 export async function collectUmantisListingPages(firstHtml, listingUrl, fetchPage, opts = {}) {
   const maxPages = opts.maxPages ?? UMANTIS_MAX_LISTING_PAGES;
   const delayMs = opts.delayMs ?? 250;
-  const first = parseUmantisListing(firstHtml);
+  const first = parseUmantisListing(firstHtml, { onSpontaneous: opts.onSpontaneous });
   const entries = [...first.entries];
   const seen = new Set(entries.map((entry) => entry.id));
   let pages = 1;
@@ -301,7 +324,7 @@ export async function collectUmantisListingPages(firstHtml, listingUrl, fetchPag
       console.warn(`  ⚠️  Umantis listing page ${pages + 1} fetch failed: ${err?.message || err}`);
       break;
     }
-    const { entries: pageEntries } = parseUmantisListing(html);
+    const { entries: pageEntries } = parseUmantisListing(html, { onSpontaneous: opts.onSpontaneous });
     let added = 0;
     for (const entry of pageEntries) {
       if (seen.has(entry.id)) continue;
@@ -832,7 +855,18 @@ export function createUmantisListingParser(config) {
     console.log();
 
     const html = await fetchHtml(LISTING_URL);
-    const { entries, ui, pages } = await collectUmantisListingPages(html, LISTING_URL, fetchHtml);
+    const { entries, ui, pages } = await collectUmantisListingPages(html, LISTING_URL, fetchHtml, {
+      // Dropped from the vacancies as before; kept apart as the employer's own channel.
+      onSpontaneous: ({ id, title }) => recordSpontaneousChannel({
+        company: companyName,
+        companyKey,
+        title,
+        url: `${BASE_URL}/Vacancies/${id}/Description/${langCode}`,
+        canton: defaultCanton,
+        location: defaultCity,
+        sourceCrawler: companyKey,
+      }),
+    });
     console.log(`  ✓ ${entries.length} jobs from listing (${ui} UI, ${pages} page${pages === 1 ? '' : 's'})`);
     if (entries.length > 0) console.log(`  📄 Fetching detail pages for rich descriptions...`);
 

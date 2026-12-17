@@ -242,6 +242,41 @@ is no longer needed at this granularity.
 | `data/translation-cache/{slug}.json` | Crawlers + translate-pending | SHA256-keyed AI translation cache (~90% hit rate) |
 | `data/slug-registry.json` | Assemble step | Fingerprint -> slug mapping for canonical URLs (immutable / frozen URL strategy E9) |
 | `data/jobs-crawler-config.json` | Assemble step | Crawler configuration registry |
+| `data/spontaneous-channels/by-crawler/{slug}.json` | Crawler (writer di slice), `scripts/verify-spontaneous-channels.mjs` | Canale delle candidature spontanee del crawler: un record per datore, mai fra gli annunci |
+| `data/spontaneous-channels.json` | `scripts/verify-spontaneous-channels.mjs` | File compatto pubblicato: un record per datore, solo canali `active` |
+
+## Spontaneous-Application Channels — Separate from the Vacancies
+
+Entries such as «Spontanbewerbung» or «Candidatura spontanea» are an application
+container, not an opening, and are dropped from the jobs (`scripts/lib/spontaneous-application.mjs`;
+two went online as real vacancies in October). The drop is unchanged. What the
+drop used to lose is now kept as its own dataset:
+
+- **Where it is recorded**: the common drop points call
+  `recordSpontaneousChannel()` (`scripts/lib/spontaneous-channels.mjs`):
+  `jobpublish-ch-common`, `imad`, `faulhaber`, `refline-common` (`onSpontaneous`),
+  `umantis-listing-common` (`onSpontaneous`) and `mergeAndDeduplicate` of
+  `dedicated-crawler-common` (reason `spontaneous_application` of
+  `getMergeExclusionReasons`, which also keeps a spontaneous title out of the
+  merge). The call only notes it in memory; `writeJobsCrawlerSlice` flushes the
+  crawler's notes into `data/spontaneous-channels/by-crawler/<crawler>.json`.
+  Never into `data/jobs/`: no consumer of the vacancies sees them.
+- **One record per employer**, keyed by `employerCapKey` (the displayed name):
+  `companyKey` alone is shared by aggregators across employers. Only `https`
+  links of the employer or its portal; a known aggregator, an IP or a link with
+  credentials is refused.
+- **No shrink by absence**: a sidecar is only extended or updated. A feed that is
+  empty or broken removes nothing; only verification can turn a record `inactive`.
+- **Verification** (`scripts/verify-spontaneous-channels.mjs`): https 200 and a page
+  that talks about spontaneous applications, rechecked every 30 days, one request
+  at a time at a low rate. Two failed verifications = `inactive`; a network error,
+  429 or 5xx is transient (not counted, retried after 24 h).
+- **Publication**: the same script rebuilds `data/spontaneous-channels.json`, one
+  compact record per employer, `active` only, no generation timestamp.
+- **Delivery contract**: `git-commit-data.sh` commits only the crawler's own sidecar
+  (`JOBS_SLICE_FILE`), `crawler-runner-closure.mjs` downloads it for the group
+  members, and the shadow output of `crawler-entry.sh` collects it. The assembly
+  never reads it (excluded in `assemble-jobs-cache-key-coverage.test.ts`).
 
 ## Anti-Shrink Guard — Refusal and Evidence-Based Acceptance
 
