@@ -331,6 +331,20 @@ async function readResponseText(response, setCleanup, deadlineSignal) {
  */
 
 /**
+ * The decision model on the closing check (scripts/lib/job-classifier.mjs, task `closed`).
+ * True only when `on` and the model says closed; `off` imports nothing, `shadow` records and answers false.
+ */
+async function modelSaysClosed(url, html) {
+  if (!['shadow', 'on'].includes(String(process.env.DECISION_USE_CRAWLER || '').trim().toLowerCase())) return false;
+  try {
+    const { classifyClosedPage } = await import('./job-classifier.mjs');
+    return (await classifyClosedPage({ url, html })).closed === true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Validate a single job URL.
  *
  * @param {string} url           - The URL to check
@@ -467,6 +481,12 @@ export async function validateJobUrl(rawUrl, { timeoutMs, userAgent, id } = {}) 
       // Auth wall (LinkedIn etc.): fail-open
       if (looksLikeAuthWall(htmlLower)) {
         return { id, valid: true, status: res.status, reason: 'authwall' };
+      }
+
+      // Model check (shadow|on, off by default): a page the rules call open that still hints at a closure.
+      // Non-definitive: the existing consumers keep their own rules (fresh protection, shrink evidence).
+      if (await modelSaysClosed(url, text) && !timedOut) {
+        return { id, valid: false, status: res.status, reason: 'model:closed', definitive: false };
       }
 
       return { id, valid: true, status: res.status, reason: 'ok' };

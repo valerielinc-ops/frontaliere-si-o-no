@@ -6269,6 +6269,31 @@ async function runHousekeeping() {
   await execFileAsync('node', [script], { cwd: ROOT, maxBuffer: 1024 * 1024 * 4 });
 }
 
+/**
+ * Optional model classifier (scripts/lib/job-classifier.mjs): nothing is imported
+ * unless DECISION_USE_CRAWLER is `shadow` or `on`. Fail-open by construction.
+ */
+const jobClassifierActive = () => ['shadow', 'on'].includes(String(process.env.DECISION_USE_CRAWLER || '').trim().toLowerCase());
+
+async function attachJobClassifierCache() {
+  if (!jobClassifierActive()) return;
+  try {
+    const { setClassifierCache } = await import('./job-classifier.mjs');
+    setClassifierCache({
+      get: (key) => (aiResponseCache.has(key) ? cloneCacheValue(aiResponseCache.get(key)?.value) : null),
+      set: (key, value) => setCachedAiResponse(key, value),
+    });
+  } catch { /* the classifier is optional */ }
+}
+
+async function runJobClassifier(jobs) {
+  if (!jobClassifierActive()) return;
+  try {
+    const { classifyJobs } = await import('./job-classifier.mjs');
+    await classifyJobs(jobs);
+  } catch { /* the classifier is optional */ }
+}
+
 async function main(runtimeOptions = {}) {
   const startedAt = new Date().toISOString();
   aiLocalizationCalls = 0;
@@ -6277,6 +6302,7 @@ async function main(runtimeOptions = {}) {
   aiCacheHits = 0;
   aiCacheMisses = 0;
   const loadedAiCacheEntries = loadPersistentAiCache();
+  await attachJobClassifierCache();
   const localCfg = loadCrawlerConfig();
   const firestoreCfg = await loadCrawlerConfigFromFirestore();
   const crawlerConfig = loadCrawlerConfig(mergeCrawlerConfig(localCfg, firestoreCfg));
@@ -6879,6 +6905,8 @@ async function main(runtimeOptions = {}) {
   // Skip stripCopyPasteLocales in LOCALIZE_EXISTING_ONLY mode — blanking copy-paste locales
   // without being able to AI-retranslate them destroys data. The translate-pending pipeline
   // is the translation pass; stripping should only happen during real crawl runs.
+  // Model classifier (off by default): fills an empty or generic field only, never removes a job.
+  await runJobClassifier(merged.filter((job) => !(localizeExistingOnly && hasScopedCompanyKeysForRun) || isInScopedCompaniesForRun(job)));
   let strippedCount = 0;
   const mergedEnriched = merged
     .map(sanitizeJobStrings)
