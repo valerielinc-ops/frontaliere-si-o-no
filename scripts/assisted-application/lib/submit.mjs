@@ -799,6 +799,7 @@ export async function submitApplication(ctx) {
         files,
         codex: ctx.codex,
         accounts: ctx.accounts || null,
+        planReuse: ctx.planReuse || null,
         // What each portal taught earlier confirmed submissions (knowledge.mjs).
         knowledge: ctx.knowledge || null,
         log,

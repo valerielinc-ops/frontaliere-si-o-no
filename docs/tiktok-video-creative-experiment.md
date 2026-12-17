@@ -1,5 +1,15 @@
 # Esperimento creativo video TikTok
 
+> **Sospeso con `SOCIAL_EXPLAINER_MODE=live`** (decisione del proprietario,
+> 17-12-2026). Quando la modalità è `live` i video parlati dell'explainer
+> (`explainer-v1`, `.agents/skills/social-explainer/SKILL.md`) sostituiscono i
+> post a slide su TikTok: i bracci a slide qui sotto non vengono più assegnati
+> (`resolveTikTokVideoCreativeVariant` restituisce il controllo) e il formato
+> `answer-voice-v1` non esce dal poster (`isTikTokAnswerFormatAssigned` è sempre
+> falso: la sua voce è ritirata e l'unico percorso con la voce è il kit in
+> `scripts/social-video`). Con `off` o `dry` l'esperimento torna com'era. Le
+> misure già raccolte restano valide; nessun nuovo esperimento fuori da Firebase.
+
 ## Ipotesi
 
 Un contenuto verticale con movimento visivo, ritmo e una gerarchia più simile

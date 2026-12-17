@@ -29,6 +29,11 @@
  *     cookie banner whose custom element is defined late, one that appears on
  *     the Post hover, one with a zero-size host and fixed shadow content, one
  *     that blocks the optional Post now click, or one with a closed shadow root;
+ *   - the Instagram Story of a video through look-alike Meta Business Suite pages
+ *     (story-e2e.mjs): Instagram-only selection read back after unticking the
+ *     Page, toast / active-stories proof, a press without proof, too long, no AI
+ *     declaration, login wall, unknown dialogs, English and Italian, and the
+ *     post + story of one runRobot() run;
  *   - one whole runRobot() publish through the persistent profile: the confirm
  *     dispatch happens after the confirmation, never in a dry run.
  */
@@ -42,13 +47,17 @@ import { openProfile } from './lib/browser.mjs';
 import { emptyJournal } from './lib/cadence.mjs';
 import { FLOWS, RobotError, captureDiagnostics, stepTracker } from './lib/flows.mjs';
 import { runRobot } from './lib/robot.mjs';
+import { runStoryScenarios, storyPost, storyRoute, storyState } from './story-e2e.mjs';
 
 const CAPTION = '📰 I 5 articoli più letti di ieri su frontaliereticino.ch\n\n1. Uno — 10 visualizzazioni\n2. Due — 8 visualizzazioni\n\n#frontalieri #ticino';
 const normalized = (text) => String(text || '').replace(/\s+/g, ' ').trim();
 
 const page = (title, body, script = '') => `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>${title}</title></head><body>${body}<script>${script}</script></body></html>`;
 
-function instagramPage({ confirm = true, afterShare = '', createMenu = true, fallbackCreate = false, rolelessCreateMenu = false, missingUpload = false, bareUpload = false, externalPost = false, reel = false, reelMenu = true, reelNextDelayMs = 0, confirmText = '', videoReelNotice = false, videoReelNoticeDelayMs = 0, discardPromptBeforeCaption = false, discardPromptOutsideDialog = false, discardPromptMissingSafeAction = false, uploadDialogDelayMs = 0, uploadDialogLoadingForever = false, unsavedPost = false, metaAccountReady = false } = {}) {
+function instagramPage({ confirm = true, afterShare = '', createMenu = true, fallbackCreate = false, rolelessCreateMenu = false, missingUpload = false, bareUpload = false, externalPost = false, reel = false, reelMenu = true, reelNextDelayMs = 0, confirmText = '', videoReelNotice = false, videoReelNoticeDelayMs = 0, discardPromptBeforeCaption = false, discardPromptOutsideDialog = false, discardPromptMissingSafeAction = false, uploadDialogDelayMs = 0, uploadDialogLoadingForever = false, unsavedPost = false, metaAccountReady = false, aiLabel = '' } = {}) {
+  const igAiMarkup = aiLabel === 'advanced'
+    ? '<div id="ig-advanced" role="button" tabindex="0">Impostazioni avanzate</div><div id="ig-advanced-panel" hidden><span>Aggiungi etichetta IA</span><input id="ig-ai-switch" type="checkbox" role="switch" aria-label="Aggiungi etichetta IA" aria-checked="false"></div>'
+    : '';
   const menuItem = (id, label) => rolelessCreateMenu
     ? `<div id="${id}"><span>${label}</span><svg aria-label="${label}" role="img"><title>${label}</title></svg></div>`
     : `<a href="#" id="${id}" role="link"><span>${label}</span><svg aria-label="${label}" role="img"><title>${label}</title></svg></a>`;
@@ -70,7 +79,7 @@ function instagramPage({ confirm = true, afterShare = '', createMenu = true, fal
   <div id="pick"><form enctype="multipart/form-data">${uploadInput}</form><button type="button">Seleziona dal computer</button></div>
   <div id="crop" hidden><p>Ritaglia</p><div role="button" tabindex="0" class="next">Avanti</div></div>
   <div id="edit" hidden><p>Modifica</p><div role="button" tabindex="0" class="next">Avanti</div></div>
-  <div id="share-step" hidden><div id="caption" contenteditable="true" role="textbox" aria-label="Scrivi una didascalia..."></div><div role="button" tabindex="0" id="share">Condividi</div></div>
+  <div id="share-step" hidden><div id="caption" contenteditable="true" role="textbox" aria-label="Scrivi una didascalia..."></div>${igAiMarkup}<div role="button" tabindex="0" id="share">Condividi</div></div>
   <div id="done" hidden><img alt="" src="data:,"><span>${confirmText || `Il tuo ${reel ? 'reel' : 'post'} è stato condiviso.`}</span></div>`;
   const dialogLoadingContent = '<div id="upload-loading" role="progressbar" aria-label="Loading">Loading…</div>';
   const dialogMarkup = createMenu
@@ -130,8 +139,9 @@ function bindDialog() {
   const steps = ['crop', 'edit', 'share-step'];
   document.querySelectorAll('.next').forEach((b) => b.onclick = () => { const i = steps.findIndex((s) => !$(s).hidden); const nextStep = steps[i + 1]; $(steps[i]).hidden = true; $(nextStep).hidden = false; ${discardPromptBeforeCaption || discardPromptMissingSafeAction ? "if (nextStep === 'share-step') $('discard-post-confirmation').hidden = false;" : ''} ${unsavedPost ? "if (nextStep === 'share-step') setTimeout(() => { $('instagram-unsaved-post').hidden = false; }, 0);" : ''} });
   ${unsavedPost ? "$('instagram-delete-post').onclick = () => { $('instagram-unsaved-post').dataset.action = 'delete'; $('instagram-unsaved-post').hidden = true; }; $('instagram-cancel-post').onclick = () => { $('instagram-unsaved-post').dataset.action = 'cancel'; $('instagram-unsaved-post').hidden = true; };" : ''}
+  ${aiLabel === 'advanced' ? "$('ig-advanced').onclick = () => { $('ig-advanced-panel').hidden = false; }; $('ig-ai-switch').onclick = () => { $('ig-ai-switch').setAttribute('aria-checked', String($('ig-ai-switch').getAttribute('aria-checked') !== 'true')); };" : ''}
   $('share').onclick = async () => {
-    await fetch(${JSON.stringify(reel ? '/api/ig/reel' : '/api/ig/share')}, { method: 'POST', body: JSON.stringify({ caption: $('caption').innerText, files: count }) });
+    await fetch(${JSON.stringify(reel ? '/api/ig/reel' : '/api/ig/share')}, { method: 'POST', body: JSON.stringify({ caption: $('caption').innerText, files: count, aiLabel: ${aiLabel === 'advanced' ? "$('ig-ai-switch').getAttribute('aria-checked')" : "'absent'"} }) });
     $('share-step').hidden = true;
     ${afterShare ? `location.href = '${afterShare}';` : confirm ? "$('done').hidden = false;" : ''}
   };
@@ -163,7 +173,13 @@ function tiktokPage({
   visibility = 'Tutti',
   username = 'frontaliereticino',
   music = false,
+  // '' (no control) | 'visible' | 'show-more' | 'confirm' | 'already-on' | 'stuck' (switch never turns on)
+  aiLabel = '',
 } = {}) {
+  const aiRow = '<div id="ai-row"><span>Contenuti generati dall\'IA</span><input id="ai-switch" type="checkbox" role="switch" aria-label="Contenuti generati dall\'IA" aria-checked="' + (aiLabel === 'already-on' ? 'true' : 'false') + '"></div>';
+  const aiMarkup = !aiLabel ? '' : aiLabel === 'show-more'
+    ? '<button id="show-more" type="button">Mostra altro</button><div id="ai-more" hidden>' + aiRow + '</div>'
+    : aiRow + (aiLabel === 'confirm' ? '<div id="ai-confirm" role="dialog" hidden><h2>Attivare l\'etichetta?</h2><button id="ai-turn-on" type="button">Attiva</button><button type="button">Annulla</button></div>' : '');
   const cookieShadowMarkup = `
     <style>
       :host { display: block; position: fixed; inset: auto 0 0; z-index: 2000; height: 260px; background: #0aa; color: white; font: 16px sans-serif; }
@@ -213,6 +229,7 @@ function tiktokPage({
     <div data-e2e="caption_container"><div class="public-DraftEditor-content" contenteditable="true" role="combobox" id="caption"></div><div id="hashtag-suggestions" role="listbox" hidden><div role="option">different-suggestion</div></div></div>
     <div data-e2e="video_visibility_container"><span>Who can view this post</span><button id="visibility" type="button" role="combobox"><span id="visibility-value">${visibility}</span></button><div id="visibility-options" role="listbox" hidden><div role="option">Tutti</div><div role="option">Amici</div><div role="option">Solo io</div></div></div>
     ${music ? '<button data-button-name="sounds" id="sounds" type="button">Suoni</button><span id="selected-sound"></span><span role="listitem" data-item-id="unrelated-sound"><button type="button">Decoy</button></span><div id="music-panel" hidden><input id="sound-search" placeholder="Cerca suoni"><div role="tab">Per te</div><div role="listitem" data-item-id="5000000001364709436"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><span>Trend sound Ticino</span><span>00:15 · Artist</span><button id="music-add" type="button" aria-label="Aggiungi suono">+</button></div><button id="music-save" type="button">Salva</button></div>' : ''}
+    ${aiMarkup}
     <button data-e2e="post_video_button" id="post" disabled>Post</button>
   </div>
   <script id="__Creator_Center_Context__" type="application/json">${JSON.stringify({ user: { uniqueId: username } })}</script>
@@ -235,6 +252,16 @@ let cookieShownByHover = false;
 let selectedVisibility = ${JSON.stringify(visibility)};
 let musicAction = 'none';
 let musicLabel = '';
+let aiLabelState = ${JSON.stringify(aiLabel === 'already-on' ? 'on' : aiLabel ? 'off' : 'absent')};
+const setAi = (on) => { aiLabelState = on ? 'on' : 'off'; $('ai-switch').setAttribute('aria-checked', String(on)); };
+$('show-more')?.addEventListener('click', () => { $('ai-more').hidden = false; });
+$('ai-switch')?.addEventListener('click', () => {
+  const next = $('ai-switch').getAttribute('aria-checked') !== 'true';
+  if (${JSON.stringify(aiLabel === 'stuck')}) return;
+  if (${JSON.stringify(aiLabel === 'confirm')} && next) { $('ai-confirm').hidden = false; return; }
+  setAi(next);
+});
+$('ai-turn-on')?.addEventListener('click', () => { setAi(true); $('ai-confirm').hidden = true; });
 ${hasCookieBanner ? `
 const cookie = $('cookie-banner');
 const installCookie = (host, mode) => {
@@ -289,7 +316,7 @@ document.querySelectorAll('#visibility-options [role="option"]').forEach((option
 }));
 ${music ? "$('sounds').addEventListener('click', () => { $('music-panel').hidden = false; }); $('music-add').addEventListener('click', () => { musicAction = 'added'; musicLabel = 'Trend sound Ticino · Artist'; }); $('music-save').addEventListener('click', () => { if (musicAction === 'added') $('selected-sound').innerText = musicLabel; $('music-panel').hidden = true; });" : ''}
 const sendPost = async () => {
-  await fetch('/api/tt/post', { method: 'POST', body: JSON.stringify({ caption: $('caption').innerText, files: count, popupEscapes, contentAction, cookieAction, cookieAcceptClicks, cookieShownByHover, visibility: selectedVisibility, musicAction, musicLabel }) });
+  await fetch('/api/tt/post', { method: 'POST', body: JSON.stringify({ caption: $('caption').innerText, files: count, popupEscapes, contentAction, cookieAction, cookieAcceptClicks, cookieShownByHover, visibility: selectedVisibility, musicAction, musicLabel, aiLabel: aiLabelState }) });
   ${captchaAfterPost
     ? "document.querySelector('main').insertAdjacentHTML('afterbegin', '<div id=\"captcha-verify-container\"><p>Drag the slider to fit the puzzle</p></div>');"
     : after}
@@ -312,7 +339,7 @@ const tiktokUploadShell = () => page('TikTok Studio', `
 <main><div aria-label="Loading">TikTok Studio</div><script id="__Creator_Center_Context__" type="application/json">${JSON.stringify({ user: { uniqueId: 'frontaliereticino' } })}</script></main>`);
 
 function fakePlatforms() {
-  const state = { igShares: [], igReels: [], igKeepEditingClicks: 0, igDiscardClicks: 0, ttPosts: [] };
+  const state = { igShares: [], igReels: [], igKeepEditingClicks: 0, igDiscardClicks: 0, ttPosts: [], story: storyState() };
   let shellRetryPending = true;
   const server = http.createServer((req, res) => {
     const send = (status, body, type = 'text/html; charset=utf-8', headers = {}) => {
@@ -329,11 +356,13 @@ function fakePlatforms() {
         if (req.url === '/api/ig/keep-editing') state.igKeepEditingClicks += 1;
         if (req.url === '/api/ig/discard-post') state.igDiscardClicks += 1;
         if (req.url === '/api/tt/post') state.ttPosts.push(data);
+        storyPost(req.url, data, state.story);
         send(200, '{}', 'application/json');
       });
       return;
     }
     const url = new URL(req.url, 'http://x');
+    if (storyRoute(url, send, state.story)) return;
     switch (url.pathname) {
       case '/ig/': return send(200, instagramPage());
       case '/ig-meta-account-ready/': return send(200, instagramPage({ metaAccountReady: true }));
@@ -350,6 +379,7 @@ function fakePlatforms() {
       case '/ig-silent/': return send(200, instagramPage({ confirm: false }));
       case '/ig-challenge-after-share/': return send(200, instagramPage({ afterShare: '/challenge/' }));
       case '/ig-reel/': return send(200, instagramPage({ reel: true }));
+      case '/ig-reel-ai/': return send(200, instagramPage({ reel: true, aiLabel: 'advanced' }));
       case '/ig-reel-post-fallback/': return send(200, instagramPage({ reel: true, reelMenu: false }));
       case '/ig-reel-video-notice/': return send(200, instagramPage({ reel: true, reelMenu: false, videoReelNotice: true }));
       case '/ig-reel-delayed-video-notice/': return send(200, instagramPage({ reel: true, reelMenu: false, videoReelNotice: true, videoReelNoticeDelayMs: 250, reelNextDelayMs: 800 }));
@@ -370,6 +400,12 @@ function fakePlatforms() {
         }
         return send(200, tiktokPage());
       }
+      case '/tt-ai-visible/tiktokstudio/upload': return send(200, tiktokPage({ aiLabel: 'visible' }));
+      case '/tt-ai-show-more/tiktokstudio/upload': return send(200, tiktokPage({ aiLabel: 'show-more' }));
+      case '/tt-ai-confirm/tiktokstudio/upload': return send(200, tiktokPage({ aiLabel: 'confirm' }));
+      case '/tt-ai-already-on/tiktokstudio/upload': return send(200, tiktokPage({ aiLabel: 'already-on' }));
+      case '/tt-ai-stuck/tiktokstudio/upload': return send(200, tiktokPage({ aiLabel: 'stuck' }));
+      case '/tt-ai-missing/tiktokstudio/upload': return send(200, tiktokPage());
       case '/tt-music/tiktokstudio/upload': return send(200, tiktokPage({ music: true }));
       case '/tt-wrong-account/tiktokstudio/upload': return send(200, tiktokPage({ username: 'valerie.linc' }));
       case '/tt-captcha/tiktokstudio/upload': return send(200, tiktokPage({ captcha: true }));
@@ -426,12 +462,12 @@ async function main() {
   // navigation has its own bounded budget so the local fixture is not flaky.
   tab.setDefaultNavigationTimeout(30_000);
 
-  const run = async (channel, startUrl, { dryRun, label, reel = false, musicVariant = 'control', flowTimeouts = timeouts }) => {
+  const run = async (channel, startUrl, { dryRun, label, reel = false, musicVariant = 'control', flowTimeouts = timeouts, creativeVariant, aiLabelRequired }) => {
     const dir = path.join(work, 'diagnostics', label);
     const step = stepTracker();
     const snap = (name) => captureDiagnostics(tab, dir, name, { channel, step: step.get() });
     try {
-      return { result: await FLOWS[channel]({ page: tab, files: channel === 'tiktok' || reel ? videoFiles : files, caption: CAPTION, dryRun, human, snap, startUrl, musicVariant, timeouts: flowTimeouts, video: channel === 'tiktok' || reel ? { bytes: 8, durationMs: 7_750 } : undefined, step }), dir };
+      return { result: await FLOWS[channel]({ page: tab, files: channel === 'tiktok' || reel ? videoFiles : files, caption: CAPTION, dryRun, human, snap, startUrl, musicVariant, timeouts: flowTimeouts, video: channel === 'tiktok' || reel ? { bytes: 8, durationMs: 7_750, ...(creativeVariant ? { creativeVariant } : {}) } : undefined, ...(aiLabelRequired === undefined ? {} : { aiLabelRequired }), step }), dir };
     } catch (err) {
       return { error: err, dir };
     }
@@ -657,6 +693,50 @@ async function main() {
     check(state.ttPosts.length === beforeInterstitials + 1, 'the unknown-overlay scenario never posted');
     check(existsSync(path.join(r.dir, 'interstitial-unknown.png')), 'the unknown overlay leaves a dedicated screenshot');
 
+    console.log('Explainer video: AI-generated label');
+    const beforeAi = state.ttPosts.length;
+    r = await run('tiktok', `${base}/tt-ai-visible/tiktokstudio/upload`, { dryRun: false, label: 'tt-ai-visible', creativeVariant: 'explainer-v1' });
+    check(r.result?.status === 'published' && r.result.aiLabel === 'on' && /ai-label=on/.test(r.result.evidence), `the explainer turns the TikTok AI label on and records it (${r.result?.evidence || r.error?.message})`);
+    check(state.ttPosts.length === beforeAi + 1 && state.ttPosts.at(-1).aiLabel === 'on', 'the post reaches TikTok with the label on');
+    check(!/native-sound=(?!control)/.test(r.result.evidence), 'a spoken explainer never gets a trending sound');
+
+    r = await run('tiktok', `${base}/tt-ai-show-more/tiktokstudio/upload`, { dryRun: false, label: 'tt-ai-show-more', creativeVariant: 'explainer-v1' });
+    check(r.result?.status === 'published' && state.ttPosts.at(-1).aiLabel === 'on', `the label behind «Mostra altro» is found and switched on (${r.result?.evidence || r.error?.message})`);
+
+    r = await run('tiktok', `${base}/tt-ai-confirm/tiktokstudio/upload`, { dryRun: false, label: 'tt-ai-confirm', creativeVariant: 'explainer-v1' });
+    check(r.result?.status === 'published' && r.result.aiLabel === 'on' && state.ttPosts.at(-1).aiLabel === 'on', `the TikTok «Attiva» confirmation of the label is accepted (${r.result?.evidence || r.error?.message})`);
+
+    r = await run('tiktok', `${base}/tt-ai-already-on/tiktokstudio/upload`, { dryRun: false, label: 'tt-ai-already-on', creativeVariant: 'explainer-v1' });
+    check(r.result?.status === 'published' && r.result.aiLabel === 'already-on' && state.ttPosts.at(-1).aiLabel === 'on', 'a label that is already on is left on, not toggled off');
+
+    r = await run('tiktok', `${base}/tt-ai-visible/tiktokstudio/upload`, { dryRun: true, label: 'tt-ai-dry', creativeVariant: 'explainer-v1' });
+    check(r.result?.status === 'dry-run' && r.result.aiLabel === 'on', 'a dry run already exercises the label');
+
+    const beforeNoLabelVideo = state.ttPosts.length;
+    r = await run('tiktok', `${base}/tt-ai-visible/tiktokstudio/upload`, { dryRun: false, label: 'tt-ai-not-explainer', creativeVariant: 'answer-voice-v1' });
+    check(r.result?.status === 'published' && r.result.aiLabel === undefined && state.ttPosts.at(-1).aiLabel === 'off', 'only explainer entries touch the AI label');
+    check(state.ttPosts.length === beforeNoLabelVideo + 1, 'the other creative still publishes as before');
+
+    const beforeMissing = state.ttPosts.length;
+    r = await run('tiktok', `${base}/tt-ai-missing/tiktokstudio/upload`, { dryRun: false, label: 'tt-ai-missing', creativeVariant: 'explainer-v1', flowTimeouts: { ...timeouts, optional: 150, ui: 1_500 } });
+    check(r.error?.errorClass === 'ai-label-missing' && r.error?.step === 'ai-label' && r.error?.pressed === false, `a missing TikTok label fails closed before the press (${r.error?.errorClass || r.result?.status})`);
+    check(state.ttPosts.length === beforeMissing && existsSync(path.join(r.dir, 'ai-label-missing.png')), 'nothing was published and the diagnosis has a screenshot');
+
+    r = await run('tiktok', `${base}/tt-ai-stuck/tiktokstudio/upload`, { dryRun: false, label: 'tt-ai-stuck', creativeVariant: 'explainer-v1', flowTimeouts: { ...timeouts, optional: 150, ui: 1_500 } });
+    check(r.error?.errorClass === 'ai-label-missing' && state.ttPosts.length === beforeMissing, 'a switch that never turns on also stops before the press');
+
+    r = await run('tiktok', `${base}/tt-ai-missing/tiktokstudio/upload`, { dryRun: false, label: 'tt-ai-optional', creativeVariant: 'explainer-v1', aiLabelRequired: false, flowTimeouts: { ...timeouts, optional: 150, ui: 1_500 } });
+    check(r.result?.status === 'published' && r.result.aiLabel === 'missing' && /ai-label=missing/.test(r.result.evidence), 'with the owner knob off, the gap is published AND recorded as ai-label=missing');
+
+    r = await run('instagram', `${base}/ig-reel-ai/`, { dryRun: false, label: 'ig-reel-ai', reel: true, creativeVariant: 'explainer-v1' });
+    check(r.result?.status === 'published' && r.result.aiLabel === 'on' && state.igReels.at(-1).aiLabel === 'true', `the Instagram AI label under «Impostazioni avanzate» is switched on (${r.result?.evidence || r.error?.message})`);
+
+    r = await run('instagram', `${base}/ig-reel/`, { dryRun: false, label: 'ig-reel-no-ai-control', reel: true, creativeVariant: 'explainer-v1', flowTimeouts: { ...timeouts, optional: 150, ui: 1_500 } });
+    check(r.result?.status === 'published' && r.result.aiLabel === 'missing', 'Instagram without an AI-label control still publishes (not required there) and records the gap');
+
+    r = await run('instagram', `${base}/ig-reel/`, { dryRun: false, label: 'ig-reel-no-ai-required', reel: true, creativeVariant: 'explainer-v1', aiLabelRequired: true, flowTimeouts: { ...timeouts, optional: 150, ui: 1_500 } });
+    check(r.error?.errorClass === 'ai-label-missing', 'with the knob set to required, Instagram stops too');
+
     console.log('runRobot, persistent profile');
     const entry = buildQueueEntry({
       channel: 'instagram', kind: 'article', day: '2026-10-03', caption: CAPTION,
@@ -694,6 +774,8 @@ async function main() {
     check(dispatched[0].sharesAtDispatch === shares + 1 && dispatched[0].queueId === entry.id, 'the dispatch follows the confirmed share of that entry');
     out = await robot('publish', 'live', `${base}/ig/`);
     check(out.results[0].outcome === 'empty' && state.igShares.length === shares + 1, 'the same entry is never pressed twice');
+
+    await runStoryScenarios({ tab, base, state, work, files: videoFiles, human, timeouts, check });
 
     console.log('\n✅ social robot e2e: all scenarios passed');
   } finally {

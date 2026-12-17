@@ -31,7 +31,10 @@ const TIKTOK_POST_LIST_API = /\/tiktok\/creator\/manage\/item_list\//;
 const TIKTOK_POST_STATUS_PUBLISHED = 102;
 const TIKTOK_POST_VISIBILITY_PUBLIC = 1;
 // A literal, not an import: the launchd snapshot copies only scripts/social-robot.
-const TIKTOK_SPOKEN_CREATIVES = new Set(['answer-voice-v1']);
+const TIKTOK_SPOKEN_CREATIVES = new Set(['answer-voice-v1', 'explainer-v1']);
+// Creatives whose voice and images are synthetic: the platform's «AI-generated
+// content» label must be on before the post is pressed. Also a literal.
+const AI_LABEL_CREATIVES = new Set(['explainer-v1']);
 export const DEFAULT_TIKTOK_USERNAME = 'frontaliereticino';
 export const TIKTOK_MUSIC_MODES = Object.freeze(['off', 'trend']);
 export const DEFAULT_TIKTOK_MUSIC_MODE = 'off';
@@ -92,6 +95,13 @@ export const RX = Object.freeze({
   notNow: ANY_OF('Not now', 'Not Now', 'Non ora', 'Jetzt nicht', 'Plus tard'),
   ttPost: ANY_OF('Post', 'Pubblica', 'Posten', 'Veröffentlichen', 'Publier'),
   ttPostNow: ANY_OF('Post now', 'Pubblica ora', 'Jetzt posten', 'Publier maintenant'),
+  // «AI-generated content» (TikTok Studio, under «Show more») and «AI label»
+  // (Instagram, under «Advanced settings»), in the four site languages.
+  ttShowMore: EXACT_TEXT_ONE_OF('Show more', 'Mostra altro', 'Mostra di più', 'Mehr anzeigen', 'Afficher plus', 'Voir plus'),
+  ttAiLabel: /ai[- ]generated|generated (?:by|with) ai|contenut[oi] (?:generat[oi]|creat[oi]) (?:dall['’]\s*|da\s+)?(?:ia|ai|intelligenza artificiale)|(?:ia|ai)[- ]generat|ki[- ]generiert|mit ki (?:erstellt|generiert)|contenus? généré(?:s)? par (?:l['’]\s*)?ia/i,
+  ttAiLabelConfirm: EXACT_TEXT_ONE_OF('Turn on', 'Attiva', 'Einschalten', 'Activer'),
+  igAdvancedSettings: EXACT_TEXT_ONE_OF('Advanced settings', 'Impostazioni avanzate', 'Erweiterte Einstellungen', 'Paramètres avancés'),
+  igAiLabel: /\bai label\b|add ai label|etichetta (?:ia|ai)|aggiungi etichetta (?:ia|ai)|ki[- ]kennzeichnung|étiquette ia|label ia/i,
   ttPublicVisibility: EXACT_TEXT_ONE_OF('Tutti', 'Everyone', 'Alle', 'Tout le monde', 'Public', 'Pubblico', 'Öffentlich'),
   ttContentChecksTitle: /Attivare i controlli automatici dei contenuti\?|Turn on automatic content checks\?|Automatische Inhaltsprüfungen aktivieren\?|Automatische Inhaltskontrollen aktivieren\?|Activer les contrôles automatiques du contenu\s*\?/i,
   ttContentChecksCancel: EXACT_TEXT_ONE_OF('Annulla', 'Cancel', 'Abbrechen', 'Annuler'),
@@ -142,7 +152,8 @@ export class RobotError extends Error {
   /**
    * @param {'login-required'|'challenge'|'selector-missing'|'ui-loading-timeout'|'upload-unsupported'|
    *   'confirmation-missing'|'download'|'browser'|'interstitial-unknown'|
-   *   'cookie-banner-unreachable'|'account-mismatch'|'unexpected'} errorClass
+   *   'cookie-banner-unreachable'|'account-mismatch'|'ai-label-missing'|'story-rejected'|'story-too-long'|
+   *   'story-selection'|'ai-disclosure-missing'|'unexpected'} errorClass
    * @param {string} message
    * @param {{ step?: string, pressed?: boolean }} [extra]
    */
@@ -485,7 +496,7 @@ async function ensureClickable(page, locator, { step, snap, label, platform, rec
   );
 }
 
-async function clickChecked(page, locator, { step, snap, label = 'control', platform, allowInterstitialRecovery = true }) {
+export async function clickChecked(page, locator, { step, snap, label = 'control', platform, allowInterstitialRecovery = true }) {
   const recovery = { used: !allowInterstitialRecovery };
   await ensureClickable(page, locator, { step, snap, label, platform, recovery, allowInterstitialRecovery });
   try {
@@ -815,6 +826,119 @@ function musicEvidence(music) {
 function videoCreativeEvidence(video) {
   const variant = normalize(video?.creativeVariant).replace(/[\r\n]+/g, ' ').slice(0, 80);
   return `video-creative=${variant || 'legacy'}`;
+}
+
+/** Whether this queue entry's video must carry the platform's AI label. */
+export function requiresAiLabel(video) {
+  return AI_LABEL_CREATIVES.has(normalize(video?.creativeVariant));
+}
+
+/**
+ * `SOCIAL_ROBOT_AI_LABEL_REQUIRED` (robot environment) overrides the default of
+ * the flows (TikTok: required, Instagram: optional) for both platforms.
+ * Unset or unrecognised = keep each platform's default.
+ */
+export function aiLabelOptions(env = process.env) {
+  const raw = String(env?.SOCIAL_ROBOT_AI_LABEL_REQUIRED ?? '').trim().toLowerCase();
+  if (['false', '0', 'off', 'no'].includes(raw)) return { aiLabelRequired: false };
+  if (['true', '1', 'on', 'yes'].includes(raw)) return { aiLabelRequired: true };
+  return {};
+}
+
+function aiLabelEvidence(aiLabel) {
+  return `ai-label=${aiLabel || 'not-required'}`;
+}
+
+async function switchIsOn(control) {
+  const aria = await control.getAttribute('aria-checked').catch(() => null);
+  if (aria === 'true') return true;
+  if (aria === 'false') return false;
+  return control.isChecked().catch(() => false);
+}
+
+/**
+ * The switches the AI-label text points at: by accessible name first, then the switches inside the nearest ancestor of
+ * the label text. That last guess is only safe when the ancestor holds exactly ONE switch: with several, the first one
+ * could be any other setting. `state.ambiguous` is set when the nearest ancestor holds more than one, and that
+ * candidate then matches nothing: the caller stops with an error instead of clicking the first.
+ */
+function aiLabelSwitchCandidates(page, labelRx, state = { ambiguous: false }) {
+  const nearest = page.getByText(labelRx).locator('xpath=ancestor::*[.//*[@role="switch"] or .//input[@type="checkbox"]][1]').locator('[role="switch"], input[type="checkbox"]');
+  const near = {
+    count: async () => {
+      const n = await nearest.count();
+      if (n > 1) { state.ambiguous = true; return 0; }
+      return n;
+    },
+    nth: (index) => nearest.nth(index),
+  };
+  return [
+    page.getByRole('switch', { name: labelRx }),
+    page.getByRole('checkbox', { name: labelRx }),
+    near,
+  ];
+}
+
+/**
+ * Turn the platform's «AI-generated content» label on for a synthetic video.
+ *
+ * Returns `'on'` (switched by the robot), `'already-on'`, or `'missing'` (no
+ * such control on this account/layout). `missing` is a decision of the caller:
+ * with `required` it throws BEFORE any press, so nothing is published without
+ * the label; without it the post goes ahead and the journal records the gap.
+ */
+export async function ensureAiLabel({ page, platform, step, snap, guard, timeout = DEFAULT_TIMEOUTS.ui, required = true }) {
+  step.set('ai-label');
+  const labelRx = platform === 'tiktok' ? RX.ttAiLabel : RX.igAiLabel;
+  // A rendered switch first: an `attached` match could be a control hidden
+  // inside the collapsed section, which cannot be clicked. Only after the
+  // expander has been tried is a visually hidden native input accepted.
+  const ambiguity = { ambiguous: false };
+  const look = (wait, state = 'visible') => findFirst(aiLabelSwitchCandidates(page, labelRx, ambiguity), { guard, timeout: wait, state });
+  const refuseAmbiguous = async () => {
+    if (!ambiguity.ambiguous) return;
+    await snap('ai-label-ambiguous');
+    // never click «the first» of several switches: it could be any other setting, so this stops even when the label is optional
+    throw new RobotError('ai-label-missing', `${platform} “AI-generated content” label: the nearest group holds more than one switch, not clicking the first (ambiguous layout)`, { step: 'ai-label' });
+  };
+  let control = await look(DEFAULT_TIMEOUTS.optional);
+  if (!control) {
+    // The setting sits behind an expander: «Show more» (TikTok) / «Advanced settings» (Instagram).
+    const expander = platform === 'tiktok' ? RX.ttShowMore : RX.igAdvancedSettings;
+    await optionalClick([
+      page.getByRole('button', { name: expander }),
+      page.getByRole('tab', { name: expander }),
+      page.getByText(expander),
+    ], { page, platform, step, snap, guard, timeout: DEFAULT_TIMEOUTS.optional, label: `${platform} settings expander` });
+    control = await look(Math.min(timeout, 8_000)) || await look(0, 'attached');
+  }
+  if (!control) await refuseAmbiguous();
+  if (!control) {
+    await snap('ai-label-missing');
+    if (required) {
+      throw new RobotError('ai-label-missing', `${platform} shows no “AI-generated content” control: not publishing a synthetic video without the label`, { step: 'ai-label' });
+    }
+    return 'missing';
+  }
+  if (await switchIsOn(control)) return 'already-on';
+  await clickChecked(page, control, { step, snap, platform, label: `${platform} AI label switch` });
+  if (platform === 'tiktok') {
+    // TikTok asks once to confirm the label («Turn on»).
+    await optionalClick([page.getByRole('dialog').getByRole('button', { name: RX.ttAiLabelConfirm })], {
+      page, platform, step, snap, guard, timeout: DEFAULT_TIMEOUTS.optional, label: 'TikTok AI label confirmation',
+    });
+  }
+  const deadline = Date.now() + Math.min(timeout, 8_000);
+  for (;;) {
+    if (await switchIsOn(control)) return 'on';
+    if (Date.now() >= deadline) break;
+    await sleep(250);
+  }
+  await snap('ai-label-not-on');
+  if (required) {
+    throw new RobotError('ai-label-missing', `${platform} “AI-generated content” switch did not turn on`, { step: 'ai-label' });
+  }
+  return 'missing';
 }
 
 /** Add a native TikTok recommendation and leave the original-audio control intact. */
@@ -1300,7 +1424,7 @@ export async function waitForInstagramReelPreview({ page, step, snap, guard, tim
 }
 
 /** Publish one video through Instagram's Reel composer. */
-async function instagramReelFlow({ page, files, caption, dryRun, human, snap, startUrl = INSTAGRAM_HOME, timeouts = {}, step = stepTracker() }) {
+async function instagramReelFlow({ page, files, caption, video, dryRun, human, snap, startUrl = INSTAGRAM_HOME, aiLabelRequired = false, timeouts = {}, step = stepTracker() }) {
   const t = { ...DEFAULT_TIMEOUTS, ...timeouts };
   const guard = instagramGuard(page, step);
   const dialogWait = { page, timeout: t.dialogLoading, dialog: activeInstagramComposerDialog(page) };
@@ -1392,12 +1516,19 @@ async function instagramReelFlow({ page, files, caption, dryRun, human, snap, st
   await typeCaption(page, editor, caption, { human, platform: 'instagram', step, snap });
   await human.pause();
 
+  // A synthetic-voice explainer gets Instagram's AI label where the account
+  // offers it; elsewhere the gap is recorded in the journal (not required by
+  // default, unlike TikTok: SOCIAL_ROBOT_AI_LABEL_REQUIRED).
+  const aiLabel = requiresAiLabel(video)
+    ? await ensureAiLabel({ page, platform: 'instagram', step, snap, guard, timeout: t.ui, required: aiLabelRequired })
+    : null;
+
   const share = await required(step, 'reel-share-button', [page.getByRole('button', { name: RX.igShare })], { guard, timeout: t.ui, waitForDialog: dialogWait });
   if (!(await waitEnabled(share, { timeout: t.ui, guard }))) {
     throw new RobotError('selector-missing', 'the Instagram Reel Share button stays disabled', { step: 'reel-share-button' });
   }
   await snap('ready-to-publish');
-  if (dryRun) return { status: 'dry-run', step: 'reel-share-button' };
+  if (dryRun) return { status: 'dry-run', step: 'reel-share-button', ...(aiLabel ? { aiLabel } : {}) };
 
   step.set('publish');
   return pressed(async (markPressed) => {
@@ -1411,7 +1542,11 @@ async function instagramReelFlow({ page, files, caption, dryRun, human, snap, st
     }
     const evidence = normalize(await confirmation.innerText().catch(() => 'Reel confirmation visible'));
     await snap('confirmed');
-    return { status: 'published', evidence };
+    return {
+      status: 'published',
+      evidence: aiLabel ? `${evidence}; ${aiLabelEvidence(aiLabel)}` : evidence,
+      ...(aiLabel ? { aiLabel, creativeVariant: video?.creativeVariant } : {}),
+    };
   });
 }
 
@@ -1510,7 +1645,7 @@ async function instagramPostFlow({ page, files, caption, dryRun, human, snap, st
 }
 
 /** Same contract as instagramFlow. */
-export async function tiktokFlow({ page, files, caption, video, dryRun, human, snap, targetUsername = DEFAULT_TIKTOK_USERNAME, musicVariant = 'control', startUrl = TIKTOK_UPLOAD, timeouts = {}, step = stepTracker() }) {
+export async function tiktokFlow({ page, files, caption, video, dryRun, human, snap, targetUsername = DEFAULT_TIKTOK_USERNAME, musicVariant = 'control', aiLabelRequired = true, startUrl = TIKTOK_UPLOAD, timeouts = {}, step = stepTracker() }) {
   const baseTimeouts = { ...DEFAULT_TIMEOUTS, ...timeouts };
   const t = { ...baseTimeouts, upload: timeoutForTikTokVideo(video, baseTimeouts.upload) };
   const guard = tiktokGuard(page, step);
@@ -1570,6 +1705,9 @@ export async function tiktokFlow({ page, files, caption, video, dryRun, human, s
   await typeCaption(page, editor, caption, { platform: 'tiktok', step, snap });
   await human.pause();
   await ensureTikTokPublicVisibility({ page, step, snap, guard, timeout: t.ui });
+  const aiLabel = requiresAiLabel(video)
+    ? await ensureAiLabel({ page, platform: 'tiktok', step, snap, guard, timeout: t.ui, required: aiLabelRequired })
+    : null;
 
   const post = await required(step, 'post-button', [
     page.locator('button[data-e2e="post_video_button"]'),
@@ -1580,7 +1718,7 @@ export async function tiktokFlow({ page, files, caption, video, dryRun, human, s
   }
   await dismissKnownInterstitials({ page, platform: 'tiktok', step, snap, timeout: t.optional });
   await snap('ready-to-publish');
-  if (dryRun) return { status: 'dry-run', step: 'post-button', music, creativeVariant: video?.creativeVariant || 'legacy' };
+  if (dryRun) return { status: 'dry-run', step: 'post-button', music, creativeVariant: video?.creativeVariant || 'legacy', ...(aiLabel ? { aiLabel } : {}) };
 
   step.set('publish');
   return pressed(async (markPressed) => {
@@ -1597,7 +1735,7 @@ export async function tiktokFlow({ page, files, caption, video, dryRun, human, s
       await guard();
       if (RX.ttConfirmUrl.test(page.url())) {
         await snap('confirmed');
-        return { status: 'published', evidence: `redirected to ${new URL(page.url()).pathname}; ${videoCreativeEvidence(video)}; ${musicEvidence(music)}`, music, creativeVariant: video?.creativeVariant || 'legacy' };
+        return { status: 'published', evidence: `redirected to ${new URL(page.url()).pathname}; ${videoCreativeEvidence(video)}; ${musicEvidence(music)}${aiLabel ? `; ${aiLabelEvidence(aiLabel)}` : ''}`, music, creativeVariant: video?.creativeVariant || 'legacy', ...(aiLabel ? { aiLabel } : {}) };
       }
       const text = await findFirst([
         page.getByRole('dialog').filter({ hasText: RX.ttUploadConfirmDialog }),
@@ -1606,7 +1744,7 @@ export async function tiktokFlow({ page, files, caption, video, dryRun, human, s
       if (text) {
         const evidence = normalize(await text.innerText().catch(() => 'confirmation visible'));
         await snap('confirmed');
-        return { status: 'published', evidence: `${evidence}; ${videoCreativeEvidence(video)}; ${musicEvidence(music)}`, music, creativeVariant: video?.creativeVariant || 'legacy' };
+        return { status: 'published', evidence: `${evidence}; ${videoCreativeEvidence(video)}; ${musicEvidence(music)}${aiLabel ? `; ${aiLabelEvidence(aiLabel)}` : ''}`, music, creativeVariant: video?.creativeVariant || 'legacy', ...(aiLabel ? { aiLabel } : {}) };
       }
       if (Date.now() >= deadline) break;
     }
