@@ -4,7 +4,7 @@
     "provider": "supertonic",
     "voiceId": "M4",
     "direction": {
-      "version": "supertonic-direction-1",
+      "version": "supertonic-direction-2",
       "style": "molto-espressiva",
       "params": {
         "level": "molto-espressiva",
@@ -25,7 +25,7 @@
         "noise": 1,
         "targetWpm": null,
         "wpmWindow": [
-          150,
+          158,
           177
         ],
         "rhythmTolerance": 0.06,
@@ -119,7 +119,7 @@
         "minTakes": 3,
         "takeBudgetAudioSec": 240,
         "wpmRange": [
-          155,
+          163,
           172
         ],
         "maxVideoSec": 58,

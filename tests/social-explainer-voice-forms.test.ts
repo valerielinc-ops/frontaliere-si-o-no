@@ -138,17 +138,19 @@ describe('sigle: come si leggono', () => {
 
 describe('ritmo: si adatta allo spazio', () => {
   const cfg = resolveConfig({});
-  it('il più lento fra 155 e 172 parole/min che tiene il video sotto 58 s', () => {
+  it('il più lento fra 163 e 172 parole/min che tiene il video sotto 58 s', () => {
     expect(cfg.targetWpm).toBeNull();
-    expect(cfg.wpmRange).toEqual([155, 172]);
-    // poche parole: entrano anche a 155 → 155 (il più lento ammesso, mai di più senza motivo)
-    expect(chooseWpm(120, cfg)).toMatchObject({ wpm: 155, auto: true, fits: true });
-    // 143 parole (l'articolo): a 155 durano 55,35 s + overhead 1,75 = 57,1 s → 155
-    expect(chooseWpm(143, cfg)).toMatchObject({ wpm: 155, fits: true });
-    // 150 parole: a 155 durerebbero 58,06 + 1,75 → serve più veloce
-    const c150 = chooseWpm(150, cfg);
-    expect(c150.wpm).toBeGreaterThan(155); expect(c150.wpm).toBeLessThanOrEqual(172); expect(c150.fits).toBe(true);
-    expect(c150.estVideoSec).toBeLessThanOrEqual(58);
+    expect(cfg.wpmRange).toEqual([163, 172]);
+    // il campione scelto a orecchio è a 170,8: l'intervallo gli sta intorno e non scende sotto 163
+    expect(cfg.wpmRange[0]).toBeLessThanOrEqual(170.8); expect(cfg.wpmRange[1]).toBeGreaterThanOrEqual(170.8);
+    // poche parole: entrano anche a 163 → 163 (il più lento ammesso, mai di più senza motivo)
+    expect(chooseWpm(120, cfg)).toMatchObject({ wpm: 163, auto: true, fits: true });
+    // 143 parole (l'articolo): a 163 durano 52,6 s + overhead 1,75 = 54,4 s → 163
+    expect(chooseWpm(143, cfg)).toMatchObject({ wpm: 163, fits: true });
+    // 160 parole: a 163 durerebbero 58,9 + 1,75 → serve più veloce
+    const c160 = chooseWpm(160, cfg);
+    expect(c160.wpm).toBeGreaterThan(163); expect(c160.wpm).toBeLessThanOrEqual(172); expect(c160.fits).toBe(true);
+    expect(c160.estVideoSec).toBeLessThanOrEqual(58);
     // oltre il tetto di 172: non entra, e lo dice
     const c200 = chooseWpm(200, cfg);
     expect(c200.wpm).toBe(172); expect(c200.fits).toBe(false);

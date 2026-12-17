@@ -5,7 +5,7 @@ export const DEFAULTS = Object.freeze({
   level: 'molto-espressiva', steps: 12, takes: 6, minTakes: 3, takeBudgetAudioSec: 240, asrTakes: 6, threads: 4, noise: 1,
   // ritmo: `targetWpm: null` = automatico, il più lento di `wpmRange` che tiene il video finito sotto `maxVideoSec`
   // (`videoOverheadSec` = ciò che il kit aggiunge alla voce: attacco 0,3 s + coda 1,3 s + bordi della voce + margine); un numero fisso lo disattiva
-  targetWpm: null, wpmRange: [155, 172], maxVideoSec: 58, videoOverheadSec: 1.75, wpmWindow: [150, 177], rhythmTolerance: 0.06,
+  targetWpm: null, wpmRange: [163, 172], maxVideoSec: 58, videoOverheadSec: 1.75, wpmWindow: [158, 177], rhythmTolerance: 0.06,
   selection: { f0: 0.6, sim: 0.25, dur: 0.15 }, // pesi della scelta fra le prese: intonazione, trascrizione, vicinanza alla durata target
   accentRoles: ['key'], language: 'it', seedSalt: 0,
   mergeMinWords: 3, rescalePauses: true, lexicon: {}, keepPreIntonation: false, keepTakes: false, // solo diagnosi: salva anche il parlato prima di Praat

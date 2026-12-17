@@ -111,7 +111,7 @@ ripieghi: modello mancante o con hash sbagliato, errore del runtime o dell'ASR =
   (stesso testo + stessa configurazione = stesso audio) e si sceglie con la trascrizione
   (`lib/asr.mjs`, una sola chiamata) come condizione.
 - **Ritmo adattivo**: la voce non corre senza motivo. Il ritmo obiettivo (parole mostrate al
-  minuto, pause comprese) è il più lento fra 155 e 172 che tiene il video finito sotto 58 s
+  minuto, pause comprese) è il più lento fra 163 e 172 che tiene il video finito sotto 58 s
   (`wpmRange`, `maxVideoSec`, `videoOverheadSec` = ciò che il kit aggiunge alla voce);
   `targetWpm` numerico lo disattiva. Se nemmeno a 172 entra, la diagnosi lo dice e la
   durata massima del kit blocca il video.
@@ -122,10 +122,19 @@ ripieghi: modello mancante o con hash sbagliato, errore del runtime o dell'ASR =
   parola sbagliata davvero, sigle comprese, abbassa il punteggio. Sigle: `ASL`, `IRPEF`,
   `INPS`, `TILO` come parole; `SSN`, `AVS`, `LPP` sillabate (tabella in
   `tests/social-explainer-voice-forms.test.ts`).
+- **Numeri detti** (`lib/numbers.mjs`, controllo bloccante `numeri parlati = copione`,
+  SEPARATO dal 90%): ogni numero del copione deve stare nella trascrizione con lo stesso
+  valore, qualunque grafia (`64 mila` = `64.000` = `64000` = `sessantaquattromila`,
+  `1,1` = `uno virgola uno`, `80%` = `80 per cento`, `18:00` = `diciotto`) e vicino al punto
+  in cui il copione lo dice. Se manca o è diverso il video si ferma, con valore atteso e
+  sentito nel messaggio; prima di bocciare la frase che lo contiene si ritrascrive isolata,
+  una volta sola. Anche nel 90% un numero è una parola sola, confrontata esatta (`64.000` ≠
+  `34.000`). `tools/check-numbers.mjs --work=<cartella work>` rilancia il controllo su un
+  video già costruito, o su un audio manomesso (`--audio=`), senza rifare il video.
 - **Configurazione**: blocco `voice` di `config/explainer.json` (voce M1–M5/F1–F5, `level`
   `espressiva|molto-espressiva`, `steps`, `takes`, `targetWpm`, `roles`, `pauses`,
   `intonation`…), validato da `lib/config.mjs` all'avvio. `direction.version` deve essere
-  quella del motore installato (`supertonic-direction-1`): se la regia cambia si cambia la
+  quella del motore installato (`supertonic-direction-2`): se la regia cambia si cambia la
   versione e finisce in `voiceDirection` di ogni video (e nell'hash di `kitVersion`).
 - **Modello e cache**: `scripts/social-video/.cache/supertonic-3/` (ignorata da git, nella
   cache del workflow). `lib/tts-providers/supertonic/model-manifest.json` fissa revisione

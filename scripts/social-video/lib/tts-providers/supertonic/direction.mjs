@@ -1,7 +1,7 @@
 // Regia per frase: dal testo parlato (con mappa verso il testo mostrato) a «unità» con ruolo, ritmo e pause. Solo regole, nessun LLM.
 import { spokenWordCount } from '../../speech-it.mjs';
 
-export const DIRECTION_VERSION = 'supertonic-direction-1';
+export const DIRECTION_VERSION = 'supertonic-direction-2';
 
 /** Fattori di ritmo relativi (1 = corpo del testo) e limiti di velocità per ruolo. Ricavati dal campione approvato (M4 «molto espressiva»).
  *  Tetto 1,4: misurato sul copione «border» (UTMOS per frase) le frasi oltre 1,4 valgono in media 3,6 contro 4,1 sotto; il ritmo mancante lo recuperano le pause. */

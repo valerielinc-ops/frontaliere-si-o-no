@@ -24,7 +24,7 @@ import { runHyperframes } from './lib/hf.mjs';
 import { transcribe } from './lib/asr.mjs';
 import { CONFIG, kitVersion } from './lib/config.mjs';
 import { coverShotProblem, runDomChecks } from './lib/dom-qa.mjs';
-import { checkChartProportions, checkTranscription, planCadence, runHyperframesCheck, runVideoChecks, summarize } from './lib/qa.mjs';
+import { checkChartProportions, checkSpokenNumbers, checkTranscription, planCadence, runHyperframesCheck, runVideoChecks, summarize } from './lib/qa.mjs';
 
 const KIT = fileURLToPath(new URL('./', import.meta.url));
 const noop = () => {};
@@ -151,6 +151,18 @@ export async function buildExplainer(script, opts = {}) {
   } else {
     const words = await transcribe(videoPath, { dir: path.join(work, 'asr-final'), env });
     checks.push(checkTranscription(aligned.forms ?? shownWords.map((w) => w.norm), words));
+    // numeri detti: stesso valore del copione, controllo bloccante separato dal 90%; la frase dubbia si ritrascrive isolata, una volta
+    let clip = 0;
+    checks.push(await checkSpokenNumbers({
+      words: aligned.words, transcript: words,
+      retranscribe: async ({ from, to }) => {
+        const dir = path.join(work, `asr-numeri-${clip++}`);
+        mkdirSync(dir, { recursive: true });
+        const wav = path.join(dir, 'frase.wav');
+        await ffmpeg(['-y', '-ss', String(from), '-t', String(Math.max(0.5, to - from)), '-i', videoPath, '-vn', '-ac', '1', '-ar', '16000', wav]);
+        return transcribe(wav, { dir: path.join(dir, 'asr'), env });
+      },
+    }));
   }
   lap('qa', t);
   const qa = {

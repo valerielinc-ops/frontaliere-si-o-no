@@ -46,7 +46,7 @@ test('provider: contratto del kit, ritmo, pause, mappa e file su disco', async (
   assert.ok(Math.abs(wav.samples.length / SR * 1000 - res.durationMs) < 5);
   assert.equal(res.scenes.length, 3); for (let i = 1; i < 3; i++) assert.ok(res.scenes[i].startMs > res.scenes[i - 1].endMs, 'pausa fra scene');
   const d = res.diagnostics;
-  assert.equal(d.pace.wpm, 155); assert.equal(d.pace.auto, true); assert.ok(Math.abs(d.wpmShown - d.pace.wpm) <= 8, `ritmo ${d.wpmShown} contro obiettivo ${d.pace.wpm}`); assert.deepEqual(d.warnings, []);
+  assert.equal(d.pace.wpm, 163); assert.equal(d.pace.auto, true); assert.ok(Math.abs(d.wpmShown - d.pace.wpm) <= 8, `ritmo ${d.wpmShown} contro obiettivo ${d.pace.wpm}`); assert.deepEqual(d.warnings, []);
   assert.deepEqual(res.speech[1].shown.slice(0, 2), ['Primo:', 'Chiasso']); assert.ok(res.speech[1].spoken.includes('Chiàsso Brògeda'));
   assert.equal(res.speech[1].tokens.find((t) => t.spoken === 'cinque').shownIndex, 5);
   const j = JSON.parse(readFileSync(path.join(outDir, 'voice-supertonic.json'), 'utf8')); assert.equal(j.units.length, d.units.length);

@@ -99,7 +99,7 @@ describe('config: blocco voice', () => {
     expect(CONFIG.voice.provider).toBe('supertonic');
     expect(CONFIG.voice.voiceId).toBe('M4');
     expect(CONFIG.voice.direction.style).toBe('molto-espressiva');
-    expect(CONFIG.voice.direction.version).toBe('supertonic-direction-1');
+    expect(CONFIG.voice.direction.version).toBe('supertonic-direction-2');
     expect(validateExplainerConfig(CONFIG).ok).toBe(true);
   });
   it('voce, livello, prese e ritmo fuori dai limiti → configurazione rifiutata', () => {

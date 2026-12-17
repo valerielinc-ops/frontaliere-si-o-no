@@ -121,12 +121,16 @@ holds the voice settings. What matters when you touch a script:
   by the CI run into the cache with a SHA-256 check; locally the agents must not fetch from
   github.com: use `gh release download v7.0.03 --repo praat/praat.github.io --pattern <file>`
   and `PRAAT_BIN` (the error message spells it out).
-- The pace is not fixed: the voice takes the slowest rhythm between 155 and 172 words/min
+- The pace is not fixed: the voice takes the slowest rhythm between 163 and 172 words/min (the sample the owner chose by ear is 170.8)
   that keeps the finished video under 58 s. A script that is too long for 172 fails the
   duration check instead of being rushed further: shorten the script, never the voice.
 - The transcription check accepts, for each word, the shown form or the spoken one (even
   fused or split: «SSN» = «esse esse enne», «LAMal» = «la mal»); the 90% threshold is
   unchanged and a really mispronounced word, acronyms included, still lowers it.
+- Spoken numbers have their own blocking check, separate from the 90%: every number in the
+  script must be heard with the same value in any spelling (`64 mila` = `64.000`), or the
+  video stops with the expected and heard value; the sentence is re-transcribed alone once
+  before failing. `tools/check-numbers.mjs` re-runs it on a finished video.
 - The model weights are BigScience OpenRAIL-M: the machine-generated disclosure
   («Voce generata con IA», in the picture) is a licence obligation, not a style
   choice. Praat (GPL-3, where the direction uses it) is an external executable,
