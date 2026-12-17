@@ -275,6 +275,41 @@ describe('runner final guard across three application stages', () => {
     expect(f.click).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['a disabled password in another form', [
+      { id: 'old-password', label: 'Password', kind: 'text', inputType: 'password', disabled: true, form: 1, frame: 0 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', form: 2, frame: 0 },
+    ]],
+    ['a password and an upload that has no form', [
+      { id: 'password', label: 'Password', kind: 'text', inputType: 'password', form: 0, frame: 0 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', frame: 0 },
+    ]],
+    ['a password without form next to an upload in a form', [
+      { id: 'password', label: 'Password', kind: 'text', inputType: 'password', frame: 0 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', form: 0, frame: 0 },
+    ]],
+    ['a password and an upload in different frames', [
+      { id: 'password', label: 'Password', kind: 'text', inputType: 'password', form: 0, frame: 1 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', form: 0, frame: 0 },
+    ]],
+  ])('keeps a bound Umantis step waiting when it shows %s', async (_name, fields) => {
+    const { result, waits, f } = await umantisStepRead(fields);
+
+    expect(waits).toBe(20);
+    expect(result.handoff).toBe('application_stage_unknown');
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it('treats a single Umantis form with the CV upload and a password as mounted', async () => {
+    const { result, waits } = await umantisStepRead([
+      { id: 'password', label: 'Password', kind: 'text', inputType: 'password', form: 0, frame: 0 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', form: 0, frame: 0 },
+    ]);
+
+    expect(waits).toBe(0);
+    expect(result.handoff).toBeUndefined();
+  });
+
   it('does not count a chrome or disabled upload as a mounted Umantis step', async () => {
     const { result, waits } = await umantisStepRead([
       { id: 'footer-upload', label: 'Curriculum', kind: 'file', inputType: 'file', chrome: true, form: 0, frame: 0 },

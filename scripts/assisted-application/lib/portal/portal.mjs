@@ -3571,23 +3571,27 @@ function umantisApplicationFormMounted(snapshot) {
  * The first Application/New step can ask only for the CV, and Umantis may render
  * a control outside any <form>. Once the address is bound to the selected
  * vacancy, a visible non-chrome application field (an upload, or a set of
- * fields hasApplicationForm() accepts) is a mounted step. A sign-in surface is
- * not: a password in a group without an upload keeps the wait, whatever else
- * the page shows.
+ * fields hasApplicationForm() accepts) is a mounted step. A password anywhere
+ * on the page, disabled or not, is a sign-in hint unless it provably sits in
+ * the same numbered form (same frame) as a visible upload: fields without a
+ * form cannot be attributed, so they never vouch for or against a password.
  */
 function umantisApplicationStepMounted(snapshot) {
-  const fields = (Array.isArray(snapshot?.fields) ? snapshot.fields : []).filter((field) => field
-    && !field.chrome && !field.disabled
+  const all = Array.isArray(snapshot?.fields) ? snapshot.fields : [];
+  const passwords = all.filter((field) => field?.inputType === 'password');
+  const fields = all.filter((field) => field && !field.chrome && !field.disabled
     && !['hidden', 'submit', 'button', 'reset', 'image'].includes(String(field.inputType || '').toLowerCase()));
-  const groupKey = (field) => `${Number(field.frame) || 0}:${Number.isSafeInteger(field.form) && field.form >= 0 ? field.form : 'none'}`;
-  const groups = new Map();
-  for (const field of fields) {
-    const key = groupKey(field);
-    groups.set(key, [...(groups.get(key) || []), field]);
+  if (passwords.length) {
+    const formKey = (field) => (Number.isSafeInteger(field.form) && field.form >= 0
+      ? `${Number(field.frame) || 0}:${field.form}` : null);
+    const uploadForms = new Set();
+    for (const field of fields) {
+      const key = formKey(field);
+      if (key && (field.kind === 'file' || field.inputType === 'file')) uploadForms.add(key);
+    }
+    if (!passwords.every((field) => uploadForms.has(formKey(field)))) return false;
   }
-  const signInSurface = [...groups.values()].some((group) => group.some((field) => field.inputType === 'password')
-    && !group.some((field) => field.kind === 'file' || field.inputType === 'file'));
-  return !signInSurface && hasApplicationForm({ ...snapshot, fields });
+  return hasApplicationForm({ ...snapshot, fields });
 }
 
 function looksLikeUmantisApplicationNewPath(value) {
