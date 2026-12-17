@@ -17,7 +17,7 @@ vi.mock('@/services/firebase', () => ({
 }));
 
 import SpontaneousChannelsSection from '@/components/community/SpontaneousChannelsSection';
-import { channelsMatchingQuery, resetSpontaneousChannelsRequest, spontaneousCheckoutFields, spontaneousJobFromChannel } from '@/services/spontaneousApplications';
+import { channelsMatchingQuery, channelsOfCompany, resetSpontaneousChannelsRequest, spontaneousCheckoutFields, spontaneousJobFromChannel } from '@/services/spontaneousApplications';
 import { spontaneousJobId } from '../../../functions/src/lib/spontaneousChannelId.js';
 
 const recent = () => new Date(Date.now() - 3 * 86_400_000).toISOString();
@@ -125,6 +125,42 @@ describe('search words', () => {
     expect(names('ti lugano')).toEqual(['Demo AG']);
   });
   it('an empty search matches all', () => { expect(names('  ')).toHaveLength(3); });
+});
+
+describe('the channels of an employer\'s page', () => {
+  const entry = (company: string, companyKey: string) => ({ ...channel(companyKey || company, company), company, companyKey }) as any;
+  const found = (channels: any[], names: { company?: string; companyKey?: string }) => channelsOfCompany(channels, names).map((item) => item.id);
+
+  it('the same name with another key is another employer: nothing', () => {
+    const list = [entry('Demo AG', 'demo-ag')];
+    expect(found(list, { company: 'Demo AG', companyKey: 'altro-demo' })).toEqual([]);
+  });
+  it('the same key found whatever way the name is written', () => {
+    const list = [entry('Demo AG', 'demo-ag')];
+    expect(found(list, { company: 'DEMO  A.G.', companyKey: 'demo-ag' })).toEqual([list[0].id]);
+  });
+  it('without a key on either side the name is enough when it is unique in the file', () => {
+    const noKey = [entry('Demo AG', ''), entry('Prova SA', 'prova-sa')];
+    expect(found(noKey, { company: 'demo ag' })).toEqual([noKey[0].id]);
+    expect(found(noKey, { company: 'Demo AG', companyKey: 'qualunque' })).toEqual([noKey[0].id]);
+    const pageNoKey = [entry('Demo AG', 'demo-ag'), entry('Prova SA', 'prova-sa')];
+    expect(found(pageNoKey, { company: 'Demo AG' })).toEqual([pageNoKey[0].id]);
+  });
+  it('without a key and with two employers of the same name: nothing', () => {
+    const twins = [entry('Demo AG', ''), { ...entry('Demo AG', ''), id: 'sp-' + 'b'.repeat(24) }];
+    expect(found(twins, { company: 'Demo AG' })).toEqual([]);
+    const oneKeyed = [entry('Demo AG', 'demo-ag-ti'), entry('Demo AG', 'demo-ag-zh')];
+    expect(found(oneKeyed, { company: 'Demo AG' })).toEqual([]);
+    expect(found(oneKeyed, { company: 'Demo AG', companyKey: 'demo-ag-zh' })).toEqual([oneKeyed[1].id]);
+  });
+  it('a key shared by several channels names none of them, unless the name agrees', () => {
+    const aggregator = [entry('Alfa AG', 'agenzia'), entry('Beta SA', 'agenzia')];
+    expect(found(aggregator, { company: 'Alfa AG', companyKey: 'agenzia' })).toEqual([aggregator[0].id]);
+    expect(found(aggregator, { company: 'Gamma SA', companyKey: 'agenzia' })).toEqual([]);
+  });
+  it('an empty name and no key give nothing', () => {
+    expect(found([entry('Demo AG', 'demo-ag')], {})).toEqual([]);
+  });
 });
 
 describe('checkout fields', () => {

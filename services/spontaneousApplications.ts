@@ -87,11 +87,26 @@ function normalizeName(value: string): string {
   return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
-/** The channel of an employer, matched by company key or by displayed name. */
+/**
+ * The channels of one employer's page. With a company key on both sides only the key counts: an equal name with
+ * a different key is another employer, and a paid application must never reach it. The (normalized) name stands
+ * in only when the key is missing on either side, and only if exactly one channel of the whole file has that
+ * name: two employers with the same name give nothing.
+ */
 export function channelsOfCompany(channels: SpontaneousChannel[], names: { company?: string | null; companyKey?: string | null }): SpontaneousChannel[] {
   const key = String(names.companyKey || '').trim();
   const name = normalizeName(names.company || '');
-  return channels.filter((channel) => (key && channel.companyKey === key) || (name && normalizeName(channel.company) === name));
+  const sameName = name ? channels.filter((channel) => normalizeName(channel.company) === name) : [];
+  return channels.filter((channel) => {
+    const channelKey = String(channel.companyKey || '').trim();
+    if (key && channelKey) {
+      if (key !== channelKey) return false;
+      // A crawler key shared by several channels (an aggregator uses one for many employers) names no one of them.
+      return channels.filter((other) => String(other.companyKey || '').trim() === key).length === 1
+        || (name !== '' && normalizeName(channel.company) === name);
+    }
+    return sameName.length === 1 && sameName[0] === channel;
+  });
 }
 
 /**
