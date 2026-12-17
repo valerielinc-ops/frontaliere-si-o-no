@@ -427,6 +427,89 @@ describe('runner final guard across three application stages', () => {
     expect(f.click).toHaveBeenCalledOnce();
   });
 
+  it('waits for a verified Umantis Application/New route to mount its account form', async () => {
+    const postingUrl = 'https://recruitingapp-2761.umantis.com/Vacancies/2806/Description/4';
+    const applicationUrl = 'https://recruitingapp-2761.umantis.com/Vacancies/2806/Application/New/4';
+    const blankApplication = {
+      ...snapshot(applicationUrl, '', []),
+      title: '',
+      heading: '',
+      fields: [],
+      links: [],
+      passwordVisible: false,
+    };
+    const accountApplication = {
+      ...snapshot(applicationUrl, 'Infrastructure Strategy Manager. EOC candiDati', [
+        { id: 'umantis-next', text: 'Avanti', disabled: false },
+      ]),
+      passwordVisible: true,
+      fields: [
+        { id: 'first-name', label: 'Nome', kind: 'text', inputType: 'text', required: true },
+        { id: 'last-name', label: 'Cognome', kind: 'text', inputType: 'text', required: true },
+        { id: 'email', label: 'Indirizzo e-mail/login', kind: 'text', inputType: 'text', required: true },
+        { id: 'password', label: 'Password', kind: 'text', inputType: 'password', required: true },
+        { id: 'postal-code', label: 'NAP', kind: 'text', inputType: 'text', required: true },
+        { id: 'city', label: 'Località', kind: 'text', inputType: 'text', required: true },
+        { id: 'cover-letter', label: 'Lettera di presentazione', kind: 'file', inputType: 'file', required: true },
+        { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', required: true },
+      ],
+    };
+    const posting = {
+      ...snapshot(postingUrl, 'Infrastructure Strategy Manager EOC', [
+        { id: 'umantis-entry', text: 'Candidati ora', href: applicationUrl, disabled: false },
+      ]),
+      title: 'Infrastructure Strategy Manager | EOC',
+      heading: 'Infrastructure Strategy Manager',
+    };
+    let mountPolls = 0;
+    const f = fixture(posting, null, review, null, {
+      applyUrl: applicationUrl,
+      postingUrl,
+      channelType: 'umantis',
+      job: { company: 'EOC', title },
+      buttonTransitions: {
+        '[data-aa-id="umantis-entry"]': async () => { state.snapshot = blankApplication; },
+      },
+      onWait: (ms: number) => {
+        if (ms !== 1000 || state.snapshot !== blankApplication) return;
+        mountPolls += 1;
+        if (mountPolls === 15) state.snapshot = accountApplication;
+      },
+    });
+
+    const result = await f.run();
+
+    expect(mountPolls).toBe(15);
+    expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'account' });
+    expect(f.codex).not.toHaveBeenCalled();
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it('keeps a permanently empty bound Umantis Application/New route unknown', async () => {
+    const applicationUrl = 'https://recruitingapp-2761.umantis.com/Vacancies/2806/Application/New/4';
+    const emptyApplication = {
+      ...snapshot(applicationUrl, '', []),
+      title: '',
+      heading: '',
+      fields: [],
+      links: [],
+      passwordVisible: false,
+    };
+    const f = fixture(emptyApplication, null, review, null, {
+      applyUrl: applicationUrl,
+      postingUrl: 'https://recruitingapp-2761.umantis.com/Vacancies/2806/Description/4',
+      channelType: 'umantis',
+      job: { company: 'EOC', title },
+    });
+
+    const result = await f.run();
+
+    expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'application_stage_unknown' });
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
   it('hands off an unproven Workday account route before waiting for a mount', async () => {
     const postingUrl = 'https://rituals.wd3.myworkdayjobs.com/en-US/Rituals/job/Zurich/Store-Assistant_R-19033';
     const applyUrl = `${postingUrl}/apply`;

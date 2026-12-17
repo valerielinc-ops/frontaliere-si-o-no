@@ -846,6 +846,7 @@ export function profileSectionQuestionsOwnedByCv(candidate, questions) {
 
 const POPUP_WAIT_TIMEOUT_MS = 60_000;
 const POPUP_GRACE_MS = 6_000;
+const UMANTIS_APPLICATION_MOUNT_TIMEOUT_MS = 20_000;
 // Scans that only look for buttons, a CAPTCHA or a login never open listboxes (see extractFields).
 const NAVIGATION = { listboxOptions: false };
 // Keep the portal loop below the workflow job ceiling so a slow or redrawing
@@ -3452,6 +3453,49 @@ async function awaitWorkdayApplicationMount(page, snapshot) {
   return current;
 }
 
+function umantisApplicationMountRouteBound(url, stageContext, pendingEntry = false) {
+  const current = umantisApplicationNewRoute(url);
+  if (!current) return false;
+  const apply = umantisVacancyRoute(stageContext?.applyUrl);
+  const posting = umantisVacancyRoute(stageContext?.postingUrl);
+  const matchesCurrent = route => route
+    && route.origin === current.origin && route.vacancyId === current.vacancyId;
+  if ((apply && !matchesCurrent(apply)) || (posting && !matchesCurrent(posting))) return false;
+  if (apply || posting) {
+    const bindingAddress = apply ? stageContext.applyUrl : stageContext.postingUrl;
+    return isApplicationRouteBound(url, bindingAddress, stageContext?.sourceProtocol || null);
+  }
+  // A verified posting-owned CTA can lead to a vendor-hosted Umantis form
+  // even when the public posting itself is on another domain. Keep that
+  // evidence scoped to the click currently being observed.
+  return pendingEntry === true && stageContext?.postingEntry === true
+    && stageContext?.allowSingleExternalApplicationEntry === true;
+}
+
+function hasObservedUmantisApplicationMount(snapshot) {
+  return Boolean(snapshot?.fields?.length
+    || (snapshot?.buttons || []).some(button => button?.chrome !== true)
+    || (snapshot?.links || []).some(link => link?.chrome !== true));
+}
+
+async function awaitUmantisApplicationMount(page, snapshot, stageContext, { pendingEntry = false } = {}) {
+  let current = snapshot;
+  if (!umantisApplicationMountRouteBound(page.url(), stageContext, pendingEntry)
+    || hasObservedUmantisApplicationMount(current)) return { status: 'not_applicable', snapshot: current };
+  for (let waited = 0; waited < UMANTIS_APPLICATION_MOUNT_TIMEOUT_MS
+    && !hasObservedUmantisApplicationMount(current); waited += 1000) {
+    await page.waitForTimeout(1000);
+    current = await extractFields(page, NAVIGATION).catch(() => current);
+    if (!umantisApplicationMountRouteBound(page.url(), stageContext, pendingEntry)) {
+      return { status: 'route_changed', snapshot: current };
+    }
+  }
+  return {
+    status: hasObservedUmantisApplicationMount(current) ? 'ready' : 'timeout',
+    snapshot: current,
+  };
+}
+
 /**
  * A page is the same page when its URL and controls are the same.  Workday's
  * steps share one URL, and a few single-page ATS flows also reuse the labels;
@@ -5050,6 +5094,9 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     const cookieStatus = ['none', 'dismissed', 'unresolved'].includes(cookies.status) ? cookies.status : 'unresolved';
     reportNavigation({ hop: hop + 1, phase: 'cookie_check', cookieStatus, controls: applicationControls, ownedEntries, entryResolution });
     if (cookies.status === 'unresolved') return result({ handoff: 'cookie_preferences_unresolved' });
+    const umantisMount = await awaitUmantisApplicationMount(page, snapshot, stageContext);
+    snapshot = umantisMount.snapshot;
+    if (umantisMount.status === 'timeout') return result({ handoff: 'application_stage_unknown' });
     let workdayStage = null;
     if (stageContext && isWorkdayTenantUrl(stageContext.applyUrl)) {
       workdayStage = applicationStage({ ...snapshot, text: await pageText(page) }, {
@@ -5254,6 +5301,11 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     }
     if (!await ensurePortalChallenge()) return result({ handoff: 'captcha' });
     snapshot = await extractFields(page, NAVIGATION);
+    const pendingUmantisMount = await awaitUmantisApplicationMount(page, snapshot, stageContext, {
+      pendingEntry: followedApplicationEntryThisHop,
+    });
+    snapshot = pendingUmantisMount.snapshot;
+    if (pendingUmantisMount.status === 'timeout') return result({ handoff: 'application_stage_unknown' });
     const landedWorkdayRoute = workdayJobRoute(page.url());
     if (followedApplicationEntryThisHop && landedWorkdayRoute && isWorkdayTenantUrl(page.url())
       && !isWorkdayTenantUrl(stageContext?.applyUrl) && !await currentApplicationDiversion(snapshot)) {
