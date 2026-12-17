@@ -7,7 +7,14 @@
  * assisted-application payment state handler is invoked.
  */
 
-import { sumUpCheckoutEntityId, matchesSumUpCheckoutReference } from './sumupCheckoutReference.js';
+import {
+  SUMUP_REFERENCE_KINDS,
+  matchesSumUpCheckoutReference,
+  matchesSumUpCheckoutReferenceKind,
+  parseSumUpCheckoutReference,
+} from './sumupCheckoutReference.js';
+import { applyCardSetupCheckout } from './assistedApplicationCardSetup.js';
+import { flagDuplicatePayment } from './assistedApplicationSubmissionCharge.js';
 import { FieldValue } from 'firebase-admin/firestore';
 import { db } from './stripePublisherCore.js';
 import {
@@ -103,9 +110,19 @@ export async function applyAssistedApplicationSumUpCheckout(
   { db: dbFn = db, ts = FieldValue.serverTimestamp() } = {},
 ) {
   const checkoutId = boundedString(checkout?.id, 200);
-  const orderId = sumUpCheckoutEntityId(checkout?.checkout_reference);
+  const reference = parseSumUpCheckoutReference(checkout?.checkout_reference);
+  const orderId = reference?.entityId || '';
   if (!checkoutId || !orderId) {
     return { handled: false, reason: 'checkout_reference_mismatch' };
+  }
+  // «Paga dopo»: the 0 € card registration and the charge on the saved card are checkouts of the order that
+  // are not its 2.99 € payment. A registration authorizes the order (never `paid`, so it can never reach the
+  // amount-mismatch branch below); a charge is settled only by the charge cycle, which reads its own checkout.
+  if (reference.kind === SUMUP_REFERENCE_KINDS.SETUP) {
+    return applyCardSetupCheckout(checkout, { db: dbFn, ts });
+  }
+  if (reference.kind === SUMUP_REFERENCE_KINDS.CHARGE) {
+    return { handled: false, reason: 'charge_checkout_settled_by_the_charge_cycle' };
   }
 
   // The concierge uses the same SumUp merchant but a different parent ledger
@@ -151,6 +168,17 @@ export async function applyAssistedApplicationSumUpCheckout(
 
   if (order.checkoutSessionStatus === 'creating' && String(checkout.status || '').toUpperCase() !== 'PAID') {
     return { handled: false, reason: 'checkout_replacement_in_progress' };
+  }
+
+  // The 2.99 € checkout of an order that was already charged 5.99 € on its card: a double payment, flagged.
+  if (order.paymentOption === 'on_submission' && order.submissionCharge?.status === 'succeeded'
+    && String(checkout.status || '').toUpperCase() === 'PAID') {
+    const transaction = latestSumUpTransaction(checkout);
+    await flagDuplicatePayment({
+      db: firestore, orderId, source: 'payment_after_charge', checkoutId,
+      transactionId: boundedString(transaction?.id || checkout.transaction_id, 200),
+      amountCents: amountInCents(checkout.amount),
+    });
   }
 
   const event = paymentEventForCheckout(
@@ -268,6 +296,24 @@ export async function runAssistedApplicationSumUpReconciliation({
 
   for (const doc of candidates) {
     const order = doc.data() || {};
+    // A card registration whose callback was missed: read it and let the common handler decide.
+    const setupId = order.cardSetup?.status === 'pending' ? boundedString(order.cardSetup.checkoutId, 200) : '';
+    if (setupId) {
+      try {
+        const setup = await retrieve(setupId);
+        if (boundedString(setup.id, 200) === setupId
+          && matchesSumUpCheckoutReferenceKind(setup.checkout_reference, doc.id, SUMUP_REFERENCE_KINDS.SETUP)) {
+          const applied = await applyCardSetupCheckout(setup, { db: firestore, ts });
+          if (applied.outcome === 'authorized') summary.cardsRegistered = (summary.cardsRegistered || 0) + 1;
+        }
+      } catch (error) {
+        summary.errors += 1;
+        console.error(
+          '[assistedApplicationSumUpReconciliation] card setup lookup failed',
+          error instanceof Error ? error.message : String(error),
+        );
+      }
+    }
     const checkoutId = boundedString(order.sumupCheckoutId, 200);
     if (!checkoutId) {
       summary.skipped += 1;

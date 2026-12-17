@@ -15,6 +15,7 @@ import { normalizeExternalJobDetailUrl } from '@/services/jobApplicationDestinat
 import { useAdminConfirm } from '@/components/admin/ui/AdminConfirmDialog';
 import { isCaptchaPortalHold, portalRetryDueAt } from '../../functions/src/assistedApplicationPortalRetryPolicy.js';
 import { isAssistedApplicationOrderActive } from '../../functions/src/assistedApplicationConstants.js';
+import { sendWaitLabel } from '../../functions/src/assistedApplicationSendWait.js';
 
 /**
  * Owner view of the automated assisted application for one order: flow
@@ -556,6 +557,13 @@ export default function AssistedApplicationAutomationPanel({
           <div><dt className="font-semibold uppercase tracking-wide text-muted">Fermo per</dt><dd>{flow.heldBy.length ? flow.heldBy.map(heldLabel).join(', ') : '—'}</dd></div>
           <div><dt className="font-semibold uppercase tracking-wide text-muted">Ultimo run</dt><dd>{flow.dispatch ? `${flow.dispatch.mode} · ${formatMs(flow.dispatch.requestedAt)} · tentativi ${flow.dispatch.attempts}` : '—'}</dd></div>
         </dl>
+      )}
+
+      {flow?.sendWait && sendWaitLabel(flow.sendWait) && (
+        <p className="rounded-stripe border border-edge bg-surface p-3 text-xs text-body" data-testid="send-wait">
+          <span className="font-semibold text-strong">{sendWaitLabel(flow.sendWait)}.</span>
+          <span className="block text-muted">Nessun tentativo usato e nessun avviso: riparte da solo.</span>
+        </p>
       )}
 
       {flow?.heldBy.includes('portal:swiss_runner_offline') && flow.swissRunnerOffline?.doctor && (

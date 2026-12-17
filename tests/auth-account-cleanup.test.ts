@@ -410,6 +410,38 @@ describe('cleanupUserDataForDeletedAccount', () => {
     expect(db.store['assisted_application_fit_checks/another-user/verdicts/posting-1']).toBeDefined();
   });
 
+  it('erases the saved-card secrets of the account after switching the card off, but not while a charge is still due', async () => {
+    const { cleanupUserDataForDeletedAccount } = await import('../functions/src/authAccountCleanup.js');
+    const db = seedDeletedUser({
+      'assisted_application_payment_secrets/order-ended': { userId: UID, customerId: 'fc_a', token: 'tok_a' },
+      'assisted_applications/order-ended': { userId: UID, paymentOption: 'on_submission', paymentStatus: 'paid', chargePending: false, submissionCharge: { status: 'succeeded' } },
+      'assisted_application_payment_secrets/order-due': { userId: UID, customerId: 'fc_b', token: 'tok_b' },
+      'assisted_applications/order-due': { userId: UID, paymentOption: 'on_submission', paymentStatus: 'authorized', chargePending: true, submissionCharge: { status: 'scheduled' } },
+      'assisted_application_payment_secrets/other-user': { userId: 'another-user', customerId: 'fc_c', token: 'tok_c' },
+    });
+    const sumup = { deactivateCard: vi.fn(async () => ({})) };
+
+    const result = await cleanupUserDataForDeletedAccount({ uid: UID, email: EMAIL }, db as never, { sumup } as never);
+
+    expect(sumup.deactivateCard).toHaveBeenCalledTimes(1);
+    expect(sumup.deactivateCard).toHaveBeenCalledWith({ customerId: 'fc_a', token: 'tok_a' });
+    expect(db.store['assisted_application_payment_secrets/order-ended']).toBeUndefined();
+    expect(db.store['assisted_application_payment_secrets/order-due']).toBeDefined();
+    expect(db.store['assisted_application_payment_secrets/other-user']).toBeDefined();
+    expect(result.paymentSecrets).toEqual({ erased: 1, kept: 1 });
+  });
+
+  it('retries the whole account cleanup when a saved card could not be switched off', async () => {
+    const { cleanupUserDataForDeletedAccount } = await import('../functions/src/authAccountCleanup.js');
+    const db = seedDeletedUser({
+      'assisted_application_payment_secrets/order-ended': { userId: UID, customerId: 'fc_a', token: 'tok_a' },
+      'assisted_applications/order-ended': { userId: UID, paymentOption: 'on_submission', paymentStatus: 'paid', chargePending: false },
+    });
+    const sumup = { deactivateCard: vi.fn(async () => { throw Object.assign(new Error('down'), { status: 503 }); }) };
+    await expect(cleanupUserDataForDeletedAccount({ uid: UID, email: EMAIL }, db as never, { sumup } as never)).rejects.toThrow('payment_card_still_on');
+    expect(db.store['assisted_application_payment_secrets/order-ended']).toBeDefined();
+  });
+
   it('still wipes saved jobs when the Auth user has no email', async () => {
     const { cleanupUserDataForDeletedAccount } = await import(
       '../functions/src/authAccountCleanup.js'

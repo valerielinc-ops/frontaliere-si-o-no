@@ -29,6 +29,9 @@ const OBJECTIVE_BY_CREATIVE = Object.freeze({
   'reel-number': 'share',
   'reel-follow': 'follow',
   'reel-save': 'save',
+  // Explainer videos (scripts/lib/social-explainer-publish.mjs): they exist to win follows.
+  explainer: 'follow',
+  'explainer-v1': 'follow',
 });
 
 function objectiveForCreative(creativeId) {

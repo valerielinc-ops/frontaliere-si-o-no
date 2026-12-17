@@ -159,6 +159,8 @@ export function buildFillKit({ orderId, order = {}, draft = {}, flow = {}, docum
       },
       linkedin: text(profile.linkedin, 300),
       website: text(profile.website, 300),
+      github: text(profile.github, 300),
+      publications: text(profile.publications, 300),
     },
     profile: {
       // In a form the extension reads (parseDate reads only numeric dates).

@@ -24,6 +24,7 @@ import {
 } from './assistedApplicationConstants.js';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { dispatchAgentWorkflow, draftRefFor, orderRefFor } from './assistedApplicationAutomation.js';
+import { gateSubmitDispatch } from './assistedApplicationSendLimits.js';
 import { SWISS_EGRESS, enqueueLocalDispatch, requiresSwissEgress, swissRunnerOnline } from './assistedApplicationSwissRunner.js';
 import { buildCandidateAutomationEmail, buildOwnerAutomationEmail } from './assistedApplicationAutomationEmails.js';
 import {
@@ -262,6 +263,12 @@ async function refund({ db, orderId, effect, flow, nowMs, deps }) {
   const issue = deps.issueRefund || (await import('./assistedApplicationAdminCore.js')).issueAssistedApplicationRefund;
   try {
     const result = await issue(db, { orderId, submissionNotes: `Rimborso automatico: ${effect.reason || 'annuncio chiuso'} prima dell'invio.` }, 'automation');
+    // «Paga dopo»: the card was never charged. Nothing is refunded, so nothing is announced as refunded, and
+    // the order closes quietly (the charge was cancelled by the refund call).
+    if (result?.body?.nothingToRefund) {
+      await orderRef.set({ automationRefund: { ...previous, status: 'not_charged', closedAt: nowMs }, automationRefundDueAt: null }, { merge: true });
+      return { ok: true, skipped: 'nothing_to_refund' };
+    }
     await orderRef.set({ automationRefund: { ...previous, status: 'refunded', refundedAt: nowMs }, automationRefundDueAt: null }, { merge: true });
     const notified = effect.notify
       ? await sendAutomationEmail({ db, orderId, effect: { type: 'email', kind: effect.notify }, flow, nowMs, deps })
@@ -291,6 +298,11 @@ export async function runAutomationEffect(context, deps = {}) {
   const { db, orderId, effect, flow } = context;
   switch (effect.type) {
     case 'dispatch':
+      // A send over a daily limit does not leave: the flow waits (assistedApplicationSendLimits.js), no attempt used.
+      if (effect.mode === 'submit') {
+        const gate = await (deps.sendLimitGate || gateSubmitDispatch)({ db, orderId, flow, nowMs: context.nowMs || Date.now() });
+        if (gate.wait) return { ok: true, deferred: 'send_limit', ...(gate.cause ? { cause: gate.cause, until: gate.until } : {}) };
+      }
       // A Swiss-egress order never goes back to GitHub's network: the portal refuses it there.
       if (requiresSwissEgress(flow)) {
         return (deps.enqueueLocal || enqueueLocalDispatch)({

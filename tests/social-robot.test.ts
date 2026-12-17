@@ -44,6 +44,7 @@ import {
   DEFAULT_TIMEOUTS,
   DEFAULT_TIKTOK_MUSIC_MODE,
   acceptsInstagramImageUpload,
+  ensureAiLabel,
   extractTikTokAuthenticatedUsername,
   findFirst,
   hasVisibleDialogLoading,
@@ -1829,4 +1830,39 @@ describe('workflows', () => {
       expect(commit?.run, workflow).not.toContain('ledger push skipped (non-fatal)');
     }
   });
+});
+
+describe('ensureAiLabel: the nearest-ancestor guess', () => {
+  // A page with no switch named after the label: only the group around the label text can lead to a switch.
+  const none = { count: async () => 0, nth: () => none, isVisible: async () => false };
+  const switchesIn = (aria: Array<'true' | 'false'>) => {
+    const clicks: number[] = [];
+    const nodes = aria.map((checked, index) => ({
+      isVisible: async () => true,
+      getAttribute: async () => checked,
+      click: async () => { clicks.push(index); },
+      count: async () => 1,
+    }));
+    return { clicks, group: { count: async () => nodes.length, nth: (i: number) => nodes[i] } };
+  };
+  const pageWith = (group: unknown) => ({
+    getByRole: () => none,
+    // the label text (and, with no group around it, the expander text) matches nothing but its own group
+    getByText: () => ({ ...none, locator: () => ({ locator: () => group }) }),
+  });
+  const ctx = (page: unknown) => ({ page: page as never, platform: 'instagram', step: { set() {}, get: () => 'ai-label' } as never, snap: async () => {}, guard: async () => {}, timeout: 50 });
+
+  it('stops with an error, and clicks nothing, when the nearest group holds more than one switch', async () => {
+    const { clicks, group } = switchesIn(['false', 'false']);
+    await expect(ensureAiLabel({ ...ctx(pageWith(group)), required: true })).rejects.toThrow(/more than one switch/);
+    // even when the label is optional: the first of several could be another setting
+    await expect(ensureAiLabel({ ...ctx(pageWith(group)), required: false })).rejects.toMatchObject({ errorClass: 'ai-label-missing' });
+    expect(clicks).toEqual([]);
+  }, 30_000);
+
+  it('uses the only switch of the nearest group', async () => {
+    const { clicks, group } = switchesIn(['true']);
+    await expect(ensureAiLabel({ ...ctx(pageWith(group)), required: true })).resolves.toBe('already-on');
+    expect(clicks).toEqual([]);
+  }, 30_000);
 });

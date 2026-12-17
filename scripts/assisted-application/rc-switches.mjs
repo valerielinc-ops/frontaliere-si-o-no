@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * rc-switches.mjs — read and set the Remote Config switches of the assisted
- * application: PDF rendering, dossier layout, candidate DOCX use, and agent
- * navigation.
+ * application: PDF rendering, dossier layout, candidate DOCX use, agent
+ * navigation and plan reuse.
  *
  * Touches ONLY those parameters. Of a switch that exists it replaces the
  * top-level default value and nothing else: what the parameter has (conditional
@@ -37,6 +37,7 @@ import { pathToFileURL } from 'node:url';
 import { INPLACE_KEY, docxInPlaceMode } from '../../functions/src/assistedApplicationDocxInPlace.js';
 import { RENDERER_KEY, pdfRendererMode } from '../../functions/src/assistedApplicationPdfRenderer.js';
 import { stageRcParamValue, updateRcTemplateWithEtag } from '../lib/remote-config-admin.mjs';
+import { PLAN_REUSE_KEY, planReuseEnabled } from '../../functions/src/assistedApplicationPlanReuse.js';
 import { DOSSIER_KEY, dossierMode } from './lib/dossier.mjs';
 import { AGENT_NAVIGATION_KEY, agentNavigationEnabled } from './lib/portal/agent.mjs';
 
@@ -69,6 +70,11 @@ export const RC_SWITCHES = {
     description: '"off" restores the legacy single-page assisted-application fallback (default: on).',
     values: ['on', 'off'],
     read: (value) => agentNavigationEnabled({ [AGENT_NAVIGATION_KEY]: value }) ? 'on' : 'off',
+  },
+  [PLAN_REUSE_KEY]: {
+    description: '"on" reuses the stored plan of a form the order already planned (default: off).',
+    values: ['off', 'on'],
+    read: (value) => planReuseEnabled({ [PLAN_REUSE_KEY]: value }) ? 'on' : 'off',
   },
 };
 

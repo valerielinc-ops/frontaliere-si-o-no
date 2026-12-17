@@ -14,6 +14,7 @@ const RENDERER = 'ASSISTED_APPLICATION_PDF_RENDERER';
 const DOSSIER = 'ASSISTED_APPLICATION_DOSSIER_MODE';
 const INPLACE = 'ASSISTED_APPLICATION_DOCX_INPLACE';
 const NAVIGATION = 'ASSISTED_APPLICATION_AGENT_NAVIGATION';
+const PLAN_REUSE = 'ASSISTED_APPLICATION_PLAN_REUSE';
 const RC_URL = `https://firebaseremoteconfig.googleapis.com/v1/projects/${RC_PROJECT_ID}/remoteConfig`;
 
 // An invented service account: the key is never used, the token exchange is replaced.
@@ -93,7 +94,7 @@ describe('the table of the switches', () => {
   const keys = Object.keys(RC_SWITCHES);
 
   it('holds the assisted keys the loader exports to the runner and never masks', () => {
-    expect(keys).toEqual([RENDERER, DOSSIER, INPLACE, NAVIGATION]);
+    expect(keys).toEqual([RENDERER, DOSSIER, INPLACE, NAVIGATION, PLAN_REUSE]);
     expect([...PLAIN_WORD_RC_KEYS].sort()).toEqual([
       ...keys,
       'DECISION_USE_PORTAL_PAGE',
@@ -102,6 +103,7 @@ describe('the table of the switches', () => {
       'TIKTOK_VIDEO_CREATIVE_MODE',
       'JOB_ALERT_CANDIDATE_INDEX_MODE',
       'JOB_EMAIL_RANKING_IMPRESSIONS_MODE',
+      'SOCIAL_EXPLAINER_VOICE_PROVIDER',
     ].sort());
     for (const key of keys) expect((RC_TO_ENV as Record<string, string[]>)[key], key).toContain(key);
   });
@@ -111,6 +113,7 @@ describe('the table of the switches', () => {
     expect(RC_SWITCHES[DOSSIER].values).toEqual(expect.arrayContaining(['separate', 'single']));
     expect(RC_SWITCHES[INPLACE].values).toEqual(expect.arrayContaining(['off', 'on']));
     expect(RC_SWITCHES[NAVIGATION].values).toEqual(['on', 'off']);
+    expect(RC_SWITCHES[PLAN_REUSE].values).toEqual(['off', 'on']);
     for (const key of keys) {
       const { values, read } = RC_SWITCHES[key];
       // A value the runner would read as something else must not be offered: it would be set and ignored.
@@ -149,6 +152,7 @@ describe('status', () => {
       `${DOSSIER}: "single" -> single`,
       `${INPLACE}: "yes" -> off (the value is not one of: off | on)`,
       `${NAVIGATION}: absent -> on (default, parameter absent)`,
+      `${PLAN_REUSE}: absent -> off (default, parameter absent)`,
     ]);
     expect(rc.calls.map((call) => [call.method, call.url])).toEqual([['GET', RC_URL]]);
   });
@@ -164,6 +168,7 @@ describe('status', () => {
       `${DOSSIER}: no literal default -> separate (default, no value)`,
       `${INPLACE}: " ON " -> on (the value is not one of: off | on)`,
       `${NAVIGATION}: absent -> on (default, parameter absent)`,
+      `${PLAN_REUSE}: absent -> off (default, parameter absent)`,
     ]);
   });
 
@@ -184,6 +189,7 @@ describe('status', () => {
       `${DOSSIER}: absent -> separate (default, parameter absent)`,
       `${INPLACE}: absent -> off (default, parameter absent)`,
       `${NAVIGATION}: absent -> on (default, parameter absent)`,
+      `${PLAN_REUSE}: absent -> off (default, parameter absent)`,
     ]);
   });
 });
@@ -263,6 +269,7 @@ describe('set', () => {
       `${DOSSIER}: "single" -> single`,
       `${INPLACE}: absent -> off (default, parameter absent)`,
       `${NAVIGATION}: absent -> on (default, parameter absent)`,
+      `${PLAN_REUSE}: absent -> off (default, parameter absent)`,
     ]);
     expect(result.err).toEqual([]);
   });
@@ -474,6 +481,7 @@ globalThis.fetch = async (url, init = {}) => {
         `${DOSSIER}: absent -> separate (default, parameter absent)`,
         `${INPLACE}: "on" -> on`,
         `${NAVIGATION}: absent -> on (default, parameter absent)`,
+        `${PLAN_REUSE}: absent -> off (default, parameter absent)`,
       ]);
       const printed = result.stdout + result.stderr;
       expect(printed).not.toContain('ya29.invented-access-token');

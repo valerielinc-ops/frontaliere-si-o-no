@@ -1068,7 +1068,7 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           'applicantName', 'applicantEmail', 'applicantPhone',
           'cvStorageKey', 'cvFileName', 'coverLetterStorageKey',
-          'cvUploadedAt', 'candidateFacts',
+          'cvUploadedAt', 'candidateFacts', 'candidateLinks',
           'consentVersion', 'consentedAt', 'submissionStatus', 'submittedAt', 'updatedAt',
         ])
         // Asked with the CV (owner decision 2026-11-09): permit, passport and nationality; since 2026-11-10 also
@@ -1087,6 +1087,12 @@ service cloud.firestore {
             && request.resource.data.candidateFacts.get('noticePeriod', '') in ['', 'immediate', '1_month', '2_months', '3_months']
             && request.resource.data.candidateFacts.get('salaryExpectation', '') is string
             && request.resource.data.candidateFacts.get('salaryExpectation', '').size() <= 40))
+        // Optional links given with the CV (LinkedIn, GitHub, a site, publications): at most five. The server
+        // checks each address again before using it (functions/src/lib/candidateLinks.js).
+        && (!request.resource.data.keys().hasAny(['candidateLinks'])
+          || request.resource.data.candidateLinks == null
+          || (request.resource.data.candidateLinks is list
+            && request.resource.data.candidateLinks.size() <= 5))
         // v2 names the employer's terms accepted on the candidate's behalf; v3 (2026-11-11) adds the express request
         // to start at once and the acknowledgement of Terms 6.5 (no refund once started); v1 and v2 stay valid.
         && ((resource.data.consentVersion == null
@@ -1136,6 +1142,12 @@ service cloud.firestore {
           || (resource.data.submissionStatus == 'awaiting_upload'
             && request.resource.data.submissionStatus == 'ready_for_manual_submission'));
       allow delete: if false;
+    }
+
+    // «Paga dopo» (pay when the application is sent): the saved card's token, the SumUp customer and the charge
+    // checkouts of an order. Admin SDK only; a candidate (or the panel) never reads or writes them.
+    match /assisted_application_payment_secrets/{orderId} {
+      allow read, write: if false;
     }
 
     // Application concierge parent entitlement. Candidate state changes go

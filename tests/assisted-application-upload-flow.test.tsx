@@ -287,6 +287,75 @@ describe('assisted application consent and CV upload flow', () => {
     }));
   });
 
+  it('keeps the optional links closed, flags a wrong one on its row and stores only the good ones with the CV', async () => {
+    orderData = paidOrder({ consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 } });
+    const user = userEvent.setup();
+    const { container } = render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.fileCta'] });
+    const title = screen.getByText(itCore['jobBoard.assisted.links.title'], { selector: 'summary' });
+    expect((title.closest('details') as HTMLDetailsElement).open).toBe(false);
+    await user.click(title);
+    for (let row = 0; row < 6; row += 1) {
+      const add = screen.queryByRole('button', { name: itCore['jobBoard.assisted.links.add'] });
+      if (add) await user.click(add);
+    }
+    const inputs = screen.getAllByPlaceholderText(itCore['jobBoard.assisted.links.placeholder']);
+    expect(inputs).toHaveLength(5);
+    expect(screen.queryByRole('button', { name: itCore['jobBoard.assisted.links.add'] })).toBeNull();
+    await user.type(inputs[0], 'linkedin.com/in/maria-rossi');
+    await user.type(inputs[1], 'http://127.0.0.1/admin');
+    await user.type(inputs[2], 'github.com/maria-rossi');
+    expect(await screen.findByText(itCore['jobBoard.assisted.links.error.not_public'])).toBeTruthy();
+    expect((screen.getAllByRole('combobox').find((select) => (select as HTMLSelectElement).value === 'github') as HTMLSelectElement).value).toBe('github');
+
+    fireEvent.change(container.querySelector('#assisted-application-cv-input') as HTMLInputElement, {
+      target: { files: [new File(['pdf data'], 'cv.pdf', { type: 'application/pdf' })] },
+    });
+    await waitFor(() => expect(mocks.uploadBytes).toHaveBeenCalledOnce());
+    expect(mocks.updateDoc).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({
+      candidateLinks: [
+        { url: 'https://linkedin.com/in/maria-rossi', type: 'linkedin' },
+        { url: 'https://github.com/maria-rossi', type: 'github' },
+      ],
+    }));
+  });
+
+  it('writes no links at all for a candidate who gave none', async () => {
+    orderData = paidOrder({ consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 } });
+    const { container } = render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.fileCta'] });
+    fireEvent.change(container.querySelector('#assisted-application-cv-input') as HTMLInputElement, {
+      target: { files: [new File(['pdf data'], 'cv.pdf', { type: 'application/pdf' })] },
+    });
+    await waitFor(() => expect(mocks.uploadBytes).toHaveBeenCalledOnce());
+    expect(mocks.updateDoc.mock.calls.every(([, data]) => !('candidateLinks' in data))).toBe(true);
+  });
+
+  it('takes the links back: saved once, removed and saved again writes an empty list', async () => {
+    orderData = paidOrder({ consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 } });
+    const user = userEvent.setup();
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.fileCta'] });
+    await user.click(screen.getByText(itCore['jobBoard.assisted.links.title'], { selector: 'summary' }));
+    const addLink = screen.queryByRole('button', { name: itCore['jobBoard.assisted.links.add'] });
+    if (addLink) await user.click(addLink);
+    await user.type(screen.getAllByPlaceholderText(itCore['jobBoard.assisted.links.placeholder'])[0], 'github.com/maria-rossi');
+    const name = screen.getByLabelText(itCore['jobBoard.assisted.name']) as HTMLInputElement;
+    if (!name.value) await user.type(name, 'Maria Rossi');
+    const email = screen.getByLabelText(itCore['jobBoard.assisted.email']) as HTMLInputElement;
+    if (!email.value) await user.type(email, 'maria.rossi@example.test');
+    await user.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.saveData'] }));
+    await waitFor(() => expect(mocks.updateDoc).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({
+      candidateLinks: [{ url: 'https://github.com/maria-rossi', type: 'github' }],
+    })));
+
+    await user.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.links.remove'].replace('{n}', '1') }));
+    const writes = mocks.updateDoc.mock.calls.length;
+    await user.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.saveData'] }));
+    await waitFor(() => expect(mocks.updateDoc.mock.calls.length).toBe(writes + 1));
+    expect(mocks.updateDoc).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ candidateLinks: [] }));
+  });
+
   it('asks the two legal facts of an order whose permit, passport and nationality predate them', async () => {
     orderData = paidOrder({
       consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 },

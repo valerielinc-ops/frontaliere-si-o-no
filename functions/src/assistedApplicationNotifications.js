@@ -1562,7 +1562,8 @@ export async function runAssistedApplicationNotificationSweep({ db, nowMs = Date
       continue;
     }
     const notifications = order.notifications || {};
-    const paidAtMs = timestampMillis(order.paidAt);
+    // A card-registered order has no `paidAt` yet: its clock starts when the card was registered.
+    const paidAtMs = timestampMillis(order.paidAt) || timestampMillis(order.authorizedAt);
     const intro = notifications[NOTIFICATION_KEYS.customerIntro];
 
     const introMissing = notificationNeedsRetry(intro, nowMs);

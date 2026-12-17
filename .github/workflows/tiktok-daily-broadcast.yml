@@ -72,7 +72,15 @@ jobs:
         if: inputs.dry_run != true && inputs.dry_run != 'true'
         run: >-
           node scripts/load-rc-env.mjs
-          --only-env=SOCIAL_ROBOT_PUBLISHING_MODE,SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED,GA4_PROPERTY_ID,R2_BUCKET,R2_S3_ENDPOINT,R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY,SOCIAL_COPY_EXPERIMENT_CONFIG
+          --only-env=SOCIAL_EXPLAINER_MODE,SOCIAL_ROBOT_PUBLISHING_MODE,SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED,GA4_PROPERTY_ID,R2_BUCKET,R2_S3_ENDPOINT,R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY,SOCIAL_COPY_EXPERIMENT_CONFIG
+
+      # SOCIAL_EXPLAINER_MODE=live: the explainer video workflow
+      # (social-explainer-video.yml) publishes in place of this one on the
+      # schedule. The gate only sets SOCIAL_EXPLAINER_REPLACES_LEGACY; a manual
+      # dispatch is never silenced. Rollback = SOCIAL_EXPLAINER_MODE=off in RC.
+      - name: Stand down when the explainer video replaces this workflow
+        if: github.event_name == 'schedule'
+        run: node scripts/lib/social-explainer-mode.mjs --gate-legacy
 
       - name: Warn when the owner-approved browser route is disabled
         if: inputs.dry_run != true && inputs.dry_run != 'true' && (env.SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED != 'true' || env.SOCIAL_ROBOT_PUBLISHING_MODE == 'off')
@@ -80,14 +88,14 @@ jobs:
 
       - name: Compute assemble-jobs cache key
         id: assemble_cache_key
-        if: env.ONLY != 'article' && env.ONLY != 'border' && (inputs.dry_run == true || inputs.dry_run == 'true' || (env.SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED == 'true' && env.SOCIAL_ROBOT_PUBLISHING_MODE != 'off'))
+        if: (env.ONLY != 'article' && env.ONLY != 'border' && (inputs.dry_run == true || inputs.dry_run == 'true' || (env.SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED == 'true' && env.SOCIAL_ROBOT_PUBLISHING_MODE != 'off'))) && env.SOCIAL_EXPLAINER_REPLACES_LEGACY != 'true'
         uses: ./.github/actions/assemble-jobs-cache-key
         with:
           args: --active-only --no-summaries
 
       - name: Restore assemble-jobs cache
         id: assemble_cache
-        if: env.ONLY != 'article' && env.ONLY != 'border' && (inputs.dry_run == true || inputs.dry_run == 'true' || (env.SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED == 'true' && env.SOCIAL_ROBOT_PUBLISHING_MODE != 'off')) && steps.assemble_cache_key.outputs.key != ''
+        if: (env.ONLY != 'article' && env.ONLY != 'border' && (inputs.dry_run == true || inputs.dry_run == 'true' || (env.SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED == 'true' && env.SOCIAL_ROBOT_PUBLISHING_MODE != 'off')) && steps.assemble_cache_key.outputs.key != '') && env.SOCIAL_EXPLAINER_REPLACES_LEGACY != 'true'
         uses: actions/cache/restore@v6
         with:
           path: .cache/assemble-jobs
@@ -95,11 +103,11 @@ jobs:
 
       - name: Assemble jobs dataset
         id: assemble
-        if: env.ONLY != 'article' && env.ONLY != 'border' && (inputs.dry_run == true || inputs.dry_run == 'true' || (env.SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED == 'true' && env.SOCIAL_ROBOT_PUBLISHING_MODE != 'off'))
+        if: (env.ONLY != 'article' && env.ONLY != 'border' && (inputs.dry_run == true || inputs.dry_run == 'true' || (env.SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED == 'true' && env.SOCIAL_ROBOT_PUBLISHING_MODE != 'off'))) && env.SOCIAL_EXPLAINER_REPLACES_LEGACY != 'true'
         run: node scripts/assemble-jobs-dataset.mjs --active-only --no-summaries
 
       - name: Save assemble-jobs cache
-        if: env.ONLY != 'article' && env.ONLY != 'border' && steps.assemble.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && steps.assemble_cache.outputs.cache-hit != 'true'
+        if: env.ONLY != 'article' && env.ONLY != 'border' && steps.assemble.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && steps.assemble_cache.outputs.cache-hit != 'true' && env.SOCIAL_EXPLAINER_REPLACES_LEGACY != 'true'
         continue-on-error: true
         uses: actions/cache/save@v6
         with:
@@ -107,7 +115,7 @@ jobs:
           key: assemble-jobs-${{ runner.os }}-${{ steps.assemble_cache_key.outputs.key }}
 
       - name: Post to TikTok browser queue
-        if: inputs.dry_run != true && inputs.dry_run != 'true' && env.SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED == 'true' && env.SOCIAL_ROBOT_PUBLISHING_MODE != 'off'
+        if: inputs.dry_run != true && inputs.dry_run != 'true' && env.SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED == 'true' && env.SOCIAL_ROBOT_PUBLISHING_MODE != 'off' && env.SOCIAL_EXPLAINER_REPLACES_LEGACY != 'true'
         env:
           DRY_RUN: ${{ inputs.dry_run == true || inputs.dry_run == 'true' || (github.event_name == 'schedule' && env.APPROVAL_TRUSTED_SCHEDULE != 'true') }}
           ALLOW_SIDE_EFFECT: ${{ github.event_name != 'schedule' || env.APPROVAL_TRUSTED_SCHEDULE == 'true' }}
@@ -130,7 +138,7 @@ jobs:
           npx --no-install tsx scripts/post-to-tiktok.mjs "${ARGS[@]}"
 
       - name: Commit TikTok browser queue
-        if: success() && inputs.dry_run != true && inputs.dry_run != 'true' && env.SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED == 'true' && env.SOCIAL_ROBOT_PUBLISHING_MODE != 'off' && (github.event_name != 'schedule' || env.APPROVAL_TRUSTED_SCHEDULE == 'true')
+        if: (success() && inputs.dry_run != true && inputs.dry_run != 'true' && env.SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED == 'true' && env.SOCIAL_ROBOT_PUBLISHING_MODE != 'off' && (github.event_name != 'schedule' || env.APPROVAL_TRUSTED_SCHEDULE == 'true')) && env.SOCIAL_EXPLAINER_REPLACES_LEGACY != 'true'
         run: |
           set -euo pipefail
           if [ ! -f data/tiktok-queue.json ]; then

@@ -120,6 +120,7 @@ import { CANDIDATE_PROPOSAL_WORKER_SECONDS, declineCandidateApplicationProposal,
 import { CANDIDATE_PROPOSAL_SCHEDULE, CANDIDATE_PROPOSAL_TIME_ZONE } from './src/candidateProposalDeliveryWindow.js';
 import { importVerifiedProfileAnswers, updateConfirmedProfileAnswer } from './src/assistedApplicationAnswerEvidence.js';
 import { authorizeProfileApplicationImport, backfillAuthorizedApplicationCv, importableApplicationCv, deleteCandidateApplicationProfile, deleteImportedProfileCv, downloadImportedProfileCv, hasProfileImportAuthorization, PROFILE_APPLICATION_IMPORT_VERSION, saveCandidateProfileFile } from './src/candidateProfileApplicationImport.js';
+import { candidateLinksHash, saveCandidateLinksToProfile } from './src/assistedApplicationCandidateLinks.js';
 import {
   deleteCandidateProfileCv,
   discardCandidateProfileCvUpload,
@@ -185,6 +186,7 @@ import { sendEmailCascade as sendAssistedApplicationCascade } from './src/emailC
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './src/assistedApplicationCvCheck.js';
 import { getStorage as getAssistedApplicationStorage } from 'firebase-admin/storage';
 import { resolveCvLink as resolveAssistedApplicationFileLink } from './src/publisherApplicationsCore.js';
+import { handleCreateAssistedApplicationCardSetup } from './src/assistedApplicationCardSetup.js';
 import { purgeExpiredApplicationIntents } from './src/applicationIntentRetention.js';
 import {
   handleGetPermanentEmployers,
@@ -2656,6 +2658,36 @@ export const sumupPaymentTestWebhook = onRequest(
   },
 );
 
+// «Paga dopo»: the candidate registers a card (0 € SumUp checkout, 3DS in the payment widget) instead of paying
+// now; 5.99 € is charged once, after the application was sent. Same authentication, CORS and region as the
+// checkout. Remote Config `ASSISTED_APPLICATION_PAY_ON_SUBMISSION` (`on`) gates new registrations only.
+export const createAssistedApplicationCardSetup = onRequest(
+  {
+    region: 'europe-west6',
+    memory: '256MiB',
+    timeoutSeconds: 60,
+    cors: [
+      'https://frontaliereticino.ch',
+      'https://www.frontaliereticino.ch',
+      'https://frontaliere-ticino.web.app',
+      'https://frontaliere-ticino.firebaseapp.com',
+      /^http:\/\/localhost(:\d+)?$/,
+    ],
+  },
+  async (req, res) => {
+    try {
+      const { status, body } = await handleCreateAssistedApplicationCardSetup(req);
+      res.status(status).json(body);
+    } catch (error) {
+      console.error(
+        '[createAssistedApplicationCardSetup]',
+        error instanceof Error ? error.name : 'error',
+      );
+      res.status(500).json({ ok: false, error: 'internal_error' });
+    }
+  },
+);
+
 // SumUp retries webhook delivery, but a callback can still be acknowledged
 // while the provider is processing a later attempt. Re-check recent, unpaid
 // assisted-app checkouts so a provider-confirmed PAID state cannot remain
@@ -3355,6 +3387,13 @@ export const enrichAssistedApplicationProfile = onDocumentWritten(
     if (!after?.exists) return;
     const before = event.data?.before?.exists ? event.data.before.data() : null;
     const data = after.data() || {};
+    // The links given with the CV stay in the profile for the next order (lib/candidateLinks.js).
+    // (A purge sets them to null: that is the order's retention, not the candidate's wish.)
+    if (data.billingMode !== 'application_concierge' && data.userId && Array.isArray(data.candidateLinks)
+      && candidateLinksHash(data.candidateLinks) !== candidateLinksHash(before?.candidateLinks)) {
+      await saveCandidateLinksToProfile({ db: getAdminDb(), userId: data.userId, links: data.candidateLinks })
+        .catch((error) => console.error('[enrichAssistedApplicationProfile] links', event.params.orderId, error instanceof Error ? error.name : 'unknown_error'));
+    }
     if (data.billingMode === 'application_concierge'
       || !data.cvStorageKey || data.cvStorageKey === before?.cvStorageKey) return;
     try {
