@@ -178,7 +178,6 @@ import {
   deriveLocalizedSlug,
 } from './dedicated-crawler-common.mjs';
 import { mergeJobIdentity } from './job-match-key.mjs';
-import { decideLocalizeOnlySkip } from './localize-only-skip.mjs';
 import { stepTiming } from './step-timing.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { selectRetiredSourceProof } from './retired-source-proof.mjs';
@@ -1565,26 +1564,20 @@ export async function runStandardCrawlerPipeline(config) {
   if (authoritativeEmptySnapshot || attributionOnly || onlySpontaneousLeft) {
     console.log(`\n🌐 ${companyLabel}: no active jobs to localize.`);
   } else {
-    // Il passo costa circa 85 s per membro anche senza chiamate AI (CRF_STIMA): si salta solo quando e'
-    // dimostrato un no-op (vedi localize-only-skip.mjs); ogni dubbio lo lascia girare.
+    // Il passo non si salta: provato su slice reali di main non e' un no-op nemmeno con SKIP_AI_TRANSLATION=1 (rimette in
+    // ordine, migra companyKey, deduplica, aggiorna previousSlugs; vedi la PR). Qui se ne misura il tempo.
     stepTiming('step5-localize-start', { jobs: clean.length });
-    const localizeSkip = await decideLocalizeOnlySkip({ jobs: clean, diff, companyKey });
-    if (localizeSkip.skip) {
-      console.log(`\n⏭️ ${companyLabel}: localize-only saltato — ${localizeSkip.reason}.`);
-      stepTiming('step5-localize-skipped', { reason: localizeSkip.reason });
-    } else {
-      console.log(`\n🌐 Running AI localization for ${companyLabel} jobs...`);
-      await runDedicatedBaseCrawler({
-        root,
-        companyKeys: companyKey,
-        disableWorkdayForce: true,
-        localizeExistingOnly: true,
-        forceLocalizationWhenAiEnabledOnly: true,
-        dataJobsPath: DATA_JOBS,
-        ...baseCrawlerOpts,
-      });
-      stepTiming('step5-localize-end', { ran: true, whySkipNot: localizeSkip.reason });
-    }
+    console.log(`\n🌐 Running AI localization for ${companyLabel} jobs...`);
+    await runDedicatedBaseCrawler({
+      root,
+      companyKeys: companyKey,
+      disableWorkdayForce: true,
+      localizeExistingOnly: true,
+      forceLocalizationWhenAiEnabledOnly: true,
+      dataJobsPath: DATA_JOBS,
+      ...baseCrawlerOpts,
+    });
+    stepTiming('step5-localize-end');
   }
 
   // ─── Step 6: Validation ─────────────────────────────────────

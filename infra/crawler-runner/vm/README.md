@@ -189,5 +189,4 @@ e `gs://.../vm/waves/<WAVE_ID>/logs/NN.log`; le uscite shadow dell'entry in `gs:
 - Dentro un gruppo i membri partono in ordine di durata attesa decrescente (LPT, `scripts/ci/crawler-member-durations.json`) e
   mai piu' di `CRAWLER_GROUP_MAX_PARALLEL` senza risultato; `CRAWLER_LPT_LAUNCH=0` riporta tutti subito in ordine di roster.
 - Ogni membro scrive righe `[step-timing] {json}` (passo, ora, ms dall'avvio del processo e dal passo precedente) e, se
-  CloakBrowser parte, `cloakbrowser-launch` con i ms del launch (download incluso). Con `SKIP_AI_TRANSLATION=1` il passo
-  localize-only e' saltato quando nessun annuncio e' nuovo, cambiato o da ritradurre (`CRAWLER_LOCALIZE_ONLY_ALWAYS=1` lo riattiva).
+  CloakBrowser parte, `cloakbrowser-launch` con i ms del launch (download incluso). `step5-localize-start|end` misura il passo localize-only.
