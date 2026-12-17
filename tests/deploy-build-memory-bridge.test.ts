@@ -1,6 +1,6 @@
 // W0-G (F0.10): immediate build-memory interventions that are not the rewrite of the
 // SSG. Swap sized to a TOTAL; explicit heap on every `node` reading dist.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -59,6 +59,119 @@ describe('grow-build-swap.sh sizes the swapfile to a total', () => {
   });
   it('keeps the preflight floor below the target, so a rounding image does not trip it', () => {
     expect(PREFLIGHT_MIN_SWAP_MB).toBeLessThan(12 * 1024);
+  });
+});
+
+describe('grow-build-swap.sh pre-writes the swapfile on a device-mapper root', () => {
+  const dirs: string[] = [];
+  afterEach(() => { for (const d of dirs.splice(0)) fs.rmSync(d, { recursive: true, force: true }); });
+
+  // Commands are fakes on PATH that append every call to one log; `sudo` just runs its args,
+  // so the fakes see exactly what the script asks for. Nothing real is touched.
+  function run(opts: { dm: boolean; imageSwapKb: number; ddFails?: boolean; swapoffFails?: boolean }) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'grow-swap-dm-'));
+    dirs.push(dir);
+    const bin = path.join(dir, 'bin');
+    fs.mkdirSync(bin);
+    fs.mkdirSync(path.join(dir, 'mnt'));
+    const log = path.join(dir, 'calls.log');
+    const meminfo = path.join(dir, 'meminfo');
+    fs.writeFileSync(meminfo, `MemTotal: 16373792 kB\nSwapTotal: ${opts.imageSwapKb} kB\n`);
+    const imageBytes = opts.imageSwapKb * 1024;
+    const fake = (name: string, body: string) => {
+      fs.writeFileSync(path.join(bin, name), `#!/usr/bin/env bash\n${body}\n`, { mode: 0o755 });
+    };
+    fake('sudo', 'echo "sudo $*" >> "$LOG"; exec "$@"');
+    fake('fallocate', 'echo "fallocate $*" >> "$LOG"');
+    fake('dd', `echo "dd $*" >> "$LOG"; ${opts.ddFails ? 'exit 1' : 'exit 0'}`);
+    fake('mkswap', 'echo "mkswap $*" >> "$LOG"');
+    fake('chmod', 'echo "chmod $*" >> "$LOG"');
+    fake('rm', 'echo "rm $*" >> "$LOG"');
+    fake('swapoff', `echo "swapoff $*" >> "$LOG"; ${opts.swapoffFails ? 'exit 1' : 'exit 0'}`);
+    // Listing calls (--show...) are queries and are not logged; only real swapon <file> is.
+    fake('swapon', `
+case "$1" in
+  --show=NAME,TYPE,SIZE)
+    [ "${imageBytes}" -gt 0 ] && echo "/swapfile file ${imageBytes}"
+    echo "/dev/zram0 partition 1073741824"
+    exit 0 ;;
+  --show*|"") exit 0 ;;
+esac
+echo "swapon $*" >> "$LOG"`);
+    fake('findmnt', `echo "${opts.dm ? '/dev/mapper/cow-root' : '/dev/sda1'}"`);
+    fake('df', 'echo "Filesystem 1048576-blocks Used Available Capacity Mounted"; echo "x 100000 1 90000 1% /mnt"');
+    fake('free', 'exit 0');
+    const res = spawnSync('bash', [SCRIPT], {
+      env: {
+        PATH: `${bin}:${process.env.PATH}`,
+        LOG: log,
+        GROW_SWAP_FILE: path.join(dir, 'mnt', 'build-swapfile'),
+        GROW_SWAP_MEMINFO: meminfo,
+      },
+      encoding: 'utf8',
+    });
+    const calls = fs.existsSync(log) ? fs.readFileSync(log, 'utf8').split('\n').filter(Boolean) : [];
+    const real = calls.filter((c) => !c.startsWith('sudo '));
+    return { res, real, out: `${res.stdout}${res.stderr}` };
+  }
+  const idx = (calls: string[], prefix: string) => calls.findIndex((c) => c.startsWith(prefix));
+
+  it('on dm: swaps off the image file swap BEFORE dd, never fallocate, one 12 GiB swapon', () => {
+    const { res, real } = run({ dm: true, imageSwapKb: 3 * 1024 * 1024 });
+    expect(res.status).toBe(0);
+    expect(real.some((c) => c.startsWith('fallocate'))).toBe(false);
+    expect(real.filter((c) => c.startsWith('swapoff'))).toEqual(['swapoff /swapfile']);   // zram untouched
+    expect(idx(real, 'swapoff')).toBeGreaterThanOrEqual(0);
+    expect(idx(real, 'swapoff')).toBeLessThan(idx(real, 'dd '));
+    const dd = real.find((c) => c.startsWith('dd '))!;
+    expect(dd).toContain('if=/dev/zero');
+    expect(dd).toContain('bs=4M');
+    expect(dd).toContain('count=3072');                                                    // 12288 MB
+    expect(dd).toContain('conv=fsync');
+    expect(real.filter((c) => c.startsWith('swapon'))).toHaveLength(1);
+    expect(idx(real, 'dd ')).toBeLessThan(idx(real, 'mkswap'));
+    expect(idx(real, 'mkswap')).toBeLessThan(idx(real, 'swapon'));
+    expect(real.find((c) => c.startsWith('swapon'))).toContain('build-swapfile');
+  });
+
+  it('on dm with an image swap already >= 12 GiB: pre-writes anyway', () => {
+    const { res, real } = run({ dm: true, imageSwapKb: 12 * 1024 * 1024 });
+    expect(res.status).toBe(0);
+    expect(real.some((c) => c.startsWith('dd '))).toBe(true);
+    expect(real.filter((c) => c.startsWith('swapon'))).toHaveLength(1);
+    expect(real.some((c) => c.startsWith('fallocate'))).toBe(false);
+  });
+
+  it('on dm with dd failing: re-enables the previous swap, warns, exits 0', () => {
+    const { res, real, out } = run({ dm: true, imageSwapKb: 3 * 1024 * 1024, ddFails: true });
+    expect(res.status).toBe(0);
+    expect(out).toContain('::warning::');
+    expect(out).toContain('dd');
+    expect(real.filter((c) => c.startsWith('swapon'))).toEqual(['swapon /swapfile']);
+    expect(real.some((c) => c.startsWith('mkswap'))).toBe(false);
+    expect(idx(real, 'swapoff')).toBeLessThan(idx(real, 'swapon'));
+  });
+
+  it('on dm with swapoff failing: no dd, warns, exits 0', () => {
+    const { res, real, out } = run({ dm: true, imageSwapKb: 3 * 1024 * 1024, swapoffFails: true });
+    expect(res.status).toBe(0);
+    expect(out).toContain('::warning::');
+    expect(real.some((c) => c.startsWith('dd '))).toBe(false);
+  });
+
+  it('off dm: fallocate as before, no swapoff, no dd', () => {
+    const { res, real } = run({ dm: false, imageSwapKb: 3 * 1024 * 1024 });
+    expect(res.status).toBe(0);
+    expect(real.find((c) => c.startsWith('fallocate'))).toContain('-l 9216M');
+    expect(real.some((c) => c.startsWith('swapoff'))).toBe(false);
+    expect(real.some((c) => c.startsWith('dd '))).toBe(false);
+    expect(real.filter((c) => c.startsWith('swapon'))).toHaveLength(1);
+  });
+
+  it('off dm with enough image swap: nothing to add, as before', () => {
+    const { res, real } = run({ dm: false, imageSwapKb: 12 * 1024 * 1024 });
+    expect(res.status).toBe(0);
+    expect(real).toEqual([]);
   });
 });
 
