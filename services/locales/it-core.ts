@@ -1521,6 +1521,7 @@ const translations: Record<string, string> = {
  'jobBoard.assisted.review.answerFrom.decision.same_employer_consent': "consenso limitato a questo datore di lavoro",
  'jobBoard.assisted.review.answerFrom.decision.plausible_deduction': "deduzione plausibile dal tuo CV e dall’annuncio",
  'jobBoard.assisted.review.answerDraftEvidence': "Passaggi del CV selezionati per la bozza",
+ 'jobBoard.assisted.review.answerFromMemory': "Tua risposta del {date}: l’abbiamo ripresa perché la domanda è la stessa. Modificala se serve e salva.",
  'jobBoard.assisted.review.answerDraftMissing': "Per completare la risposta, aggiungi",
  'jobBoard.assisted.review.originalPortalQuestion': "Testo originale del portale",
  'jobBoard.assisted.review.yes': "Sì",

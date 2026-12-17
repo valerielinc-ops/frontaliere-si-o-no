@@ -136,6 +136,9 @@ async function purgeAutomationData(bucket, orderRef, orderId, db, order, nowMs) 
   // This copy follows the source order's consent and retention window as well.
   const { purgeCandidateAnswerEvidence } = await import('./assistedApplicationAnswerEvidence.js');
   await purgeCandidateAnswerEvidence({ db, userId: order.userId, orderId, nowMs });
+  // The remembered free-text answers confirmed on this order follow it as well (never what a newer order confirmed).
+  const { purgeAnswerMemoryForOrder } = await import('./assistedApplicationAnswerMemory.js');
+  await purgeAnswerMemoryForOrder({ db, userId: order.userId, orderId });
 }
 
 /**

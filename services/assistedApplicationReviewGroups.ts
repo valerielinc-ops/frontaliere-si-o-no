@@ -9,6 +9,8 @@ export type ReviewQuestionGroup = (typeof REVIEW_GROUP_ORDER)[number];
  * from the platform is already filled in, anything else only the candidate can answer.
  */
 export function questionGroupOf(question: ReviewQuestion): ReviewQuestionGroup {
+  // The candidate's own earlier answer, proposed again: theirs for every application, never «filled in by us».
+  if (question.answerFromMemory) return 'all';
   if (question.group && REVIEW_GROUP_ORDER.includes(question.group)) return question.group;
   return question.answeredByPlatform || question.suggestedAnswer || question.suggested ? 'prepared' : 'only_you';
 }

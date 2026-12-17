@@ -49,6 +49,7 @@ import { extractFields as extractFieldsRaw, registerPortalChannelType } from './
 import { startPortalDiagnostics, portalHandoffReason, portalXhrRateLimit } from './diagnostics.mjs';
 import { applicationContractFromPreflight, applicationContractFromSubmission } from './application-contract.mjs';
 import { NO_PORTAL_KNOWLEDGE, labelsAt, learnedButton } from './knowledge.mjs';
+import { providerFinalButton } from './ats-form-rules.mjs';
 import { createFieldMemory, fieldMemoryMode } from './field-memory.mjs';
 import { comparePlannedValues, presubmitCompareMode } from './presubmit-compare.mjs';
 import { addressAnswerNeedsOwnership, candidateAnswerForField, expectedValueShape, holdsValue, isOpenEndedExperienceEnd, isPermitHistoricalQuestion, ownConsent, planPage, questionTopic, targetEmployerNoOption } from './plan.mjs';
@@ -13424,8 +13425,9 @@ export function pageControls(buttons, known, url, context = null) {
   const applicationOpeners = new Set(inPageApplicationOpeners(context?.snapshot, url).map(portalControlIdentity));
   const applicationButtons = nonApplicationSurface ? [] : buttons.filter((button) =>
     !galleryButtons.has(portalControlIdentity(button)) && !applicationOpeners.has(portalControlIdentity(button)));
-  const submit = nonApplicationSurface ? null : findButton(applicationButtons, SUBMIT_RE);
   const usualNext = nonApplicationSurface ? null : findButton(applicationButtons, NEXT_RE);
+  // A recognized ATS's own send wording the shared pattern misses, only when no step button is on the page (ats-form-rules.mjs).
+  const submit = nonApplicationSurface ? null : findButton(applicationButtons, SUBMIT_RE) || (usualNext ? null : providerFinalButton(url, applicationButtons));
   const taughtNext = nonApplicationSurface || submit || usualNext ? null : learned.next;
   const taughtSubmit = nonApplicationSurface ? null : learned.submit;
   return {

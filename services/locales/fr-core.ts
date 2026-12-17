@@ -1459,6 +1459,7 @@ const frCore: Record<string, string> = {
  'jobBoard.assisted.review.answerFrom.decision.same_employer_consent': "consentement limité à cet employeur",
  'jobBoard.assisted.review.answerFrom.decision.plausible_deduction': "déduction plausible à partir de votre CV et de l’annonce",
  'jobBoard.assisted.review.answerDraftEvidence': "Extraits du CV choisis pour le brouillon",
+ 'jobBoard.assisted.review.answerFromMemory': "Votre réponse du {date} : nous l’avons reprise car la question est la même. Modifiez-la si besoin, puis enregistrez.",
  'jobBoard.assisted.review.answerDraftMissing': "Pour compléter la réponse, ajoutez",
  'jobBoard.assisted.review.originalPortalQuestion': "Texte original du portail",
  'jobBoard.assisted.review.yes': "Oui",
