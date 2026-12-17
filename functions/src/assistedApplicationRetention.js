@@ -12,7 +12,7 @@ import { getStorage } from 'firebase-admin/storage';
 import { ASSISTED_APPLICATIONS_COLLECTION, FOLLOWUP_DOC_ID, PORTAL_ACCOUNTS_DOC_ID } from './assistedApplicationConstants.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
 import { SUBMISSION_DOC_ID } from './assistedApplicationSubmissionGuard.js';
-import { chargeIsOpen, purgePaymentSecrets } from './assistedApplicationSubmissionCharge.js';
+import { chargeIsOpen, closeUnsentCharge, purgePaymentSecrets } from './assistedApplicationSubmissionCharge.js';
 
 export const ASSISTED_APPLICATION_RETENTION_DAYS = 90;
 
@@ -182,8 +182,20 @@ export async function purgeExpiredAssistedApplicationFiles(
       continue;
     }
 
-    // «Paga dopo»: while a charge is due, running or uncertain, the order (and its card) is kept.
-    if (chargeIsOpen(order)) { skipped += 1; continue; }
+    // «Paga dopo»: while a charge of a SENT order is due, running or uncertain, the order (and its card) is kept.
+    // An order that was never sent past the retention term owes nothing: the charge is closed (card off) and the
+    // purge goes on. A charge running or of unknown outcome is never closed here (closeUnsentCharge says no).
+    if (chargeIsOpen(order)) {
+      let closed = false;
+      if (order.submissionStatus !== 'submitted') {
+        try {
+          closed = await closeUnsentCharge({ db: firestore, orderId: snapshot.id, reason: 'retention_expired', nowMs });
+        } catch (error) {
+          console.error('[purgeExpiredAssistedApplicationFiles] charge close failed', snapshot.id, error?.name, error?.status ?? '');
+        }
+      }
+      if (!closed) { skipped += 1; continue; }
+    }
 
     try {
       // The transaction fences answer-ledger writers before this run deletes

@@ -171,6 +171,25 @@ describe('createAssistedApplicationCardSetup', () => {
     expect(memory.read(`assisted_applications/${ORDER}`)!.paymentStatus).toBe('pending');
     expect((await call()).status).toBe(200);
   });
+
+  it('logs the failed step with the order id, error name and status only (never the message, token or customer)', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const { call, sumup } = setup();
+      sumup.client.createCustomer.mockRejectedValueOnce(Object.assign(new Error('secret-body tok_leak person@example.test'), { name: 'SumUpError', status: 503 }));
+      expect((await call()).status).toBe(502);
+      expect(logged).toHaveBeenCalledWith('[assistedApplicationCardSetup] create customer failed', ORDER, 'SumUpError', 503);
+      sumup.client.createSetupCheckout.mockRejectedValueOnce(Object.assign(new Error('down'), { name: 'SumUpError', status: 500 }));
+      expect((await call()).status).toBe(502);
+      expect(logged).toHaveBeenCalledWith('[assistedApplicationCardSetup] create setup checkout failed', ORDER, 'SumUpError', 500);
+      const text = JSON.stringify(logged.mock.calls);
+      expect(text).not.toContain('tok_leak');
+      expect(text).not.toContain('person@example.test');
+      expect(text).not.toContain(sumUpCustomerIdFor(USER));
+    } finally {
+      logged.mockRestore();
+    }
+  });
 });
 
 describe('applyCardSetupCheckout', () => {

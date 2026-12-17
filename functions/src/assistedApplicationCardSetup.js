@@ -53,6 +53,11 @@ export async function isPayOnSubmissionEnabled(read = getRemoteConfigValue) {
   }
 }
 
+/** One line per failed step: name and HTTP status only, never a response body, token, e-mail or customer reference. */
+function logSetupFailure(step, orderId, error) {
+  console.error(`[assistedApplicationCardSetup] ${step} failed`, orderId, error?.name, error?.status ?? '');
+}
+
 /** The SumUp customer of a candidate: derived from the uid, never the uid itself. */
 export function sumUpCustomerIdFor(userId) {
   return `fc_${createHash('sha256').update(`assisted-application-customer:${String(userId)}`).digest('hex').slice(0, 40)}`;
@@ -159,13 +164,15 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
     let checkout;
     try {
       checkout = await sumup.retrieveCheckout(existing.checkoutId);
-    } catch {
+    } catch (error) {
+      logSetupFailure('retrieve checkout', orderId, error);
       return reply(502, { ok: false, error: 'card_setup_unavailable' });
     }
     const status = String(checkout?.status || '').toUpperCase();
     const parsed = parseSumUpCheckoutReference(checkout?.checkout_reference);
     if (checkout?.id !== existing.checkoutId || parsed?.kind !== SUMUP_REFERENCE_KINDS.SETUP
       || parsed.entityId !== orderId || parsed.attempt !== Number(existing.attempt)) {
+      logSetupFailure('checkout reference check', orderId, { name: 'ReferenceMismatch' });
       return reply(502, { ok: false, error: 'card_setup_unavailable' });
     }
     if (status === 'PENDING') return reply(200, { ok: true, paymentProvider: sumupCore.SUMUP_PAYMENT_PROVIDER, checkoutId: existing.checkoutId, orderId, status: 'pending' });
@@ -205,18 +212,24 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
   if (!reserved) return reply(409, { ok: false, error: 'pay_on_submission_unavailable' });
 
   let checkoutId;
+  let step = 'create customer';
   try {
     await sumup.createCustomer({ customerId });
+    step = 'create setup checkout';
     const created = await sumup.createSetupCheckout({
       checkoutReference: sumUpSetupCheckoutReference(orderId, attempt),
       customerId,
       redirectUrl: typeof order.orderPageUrl === 'string' && order.orderPageUrl.startsWith('https://') ? order.orderPageUrl : undefined,
     });
     checkoutId = String(created?.id || '');
-  } catch {
+  } catch (error) {
+    logSetupFailure(step, orderId, error);
     return reply(502, { ok: false, error: 'card_setup_unavailable' });
   }
-  if (!checkoutId) return reply(502, { ok: false, error: 'card_setup_unavailable' });
+  if (!checkoutId) {
+    logSetupFailure('create setup checkout (no id)', orderId, { name: 'MissingCheckoutId' });
+    return reply(502, { ok: false, error: 'card_setup_unavailable' });
+  }
 
   const published = await firestore.runTransaction(async (transaction) => {
     const current = await transaction.get(orderRef);
@@ -324,7 +337,7 @@ export async function applyCardSetupCheckout(checkout, { db: dbOption = defaultD
 
   if (verdict.kind === 'authorized' && ['order_not_payable', 'limit_reached'].includes(outcome)) {
     // A card registered for nothing: switch it off right away (best effort).
-    try { await sumup.deactivateCard({ customerId, token: verdict.token }); } catch { /* the token never reached our records */ }
+    try { await sumup.deactivateCard({ customerId, token: verdict.token }); } catch (error) { logSetupFailure('deactivate unrecorded card', orderId, error); }
   }
   return { handled: true, target: 'card_setup', outcome, paymentStatus: 'unpaid' };
 }
