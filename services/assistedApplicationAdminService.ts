@@ -270,6 +270,10 @@ export interface AssistedApplicationAdminOrder {
   copyVariant?: string;
   layoutVariant?: string;
   paymentStatus: string;
+  /** `on_submission` = card registered, charged after the send; absent = paid at checkout. */
+  paymentOption?: string | null;
+  /** `submissionCharge.status` of a send-then-pay order (`held`, `unknown` and `failed` need the owner). */
+  submissionChargeStatus?: string | null;
   amountTotal: number | null;
   currency: string;
   paidAt: string | null;
@@ -582,11 +586,15 @@ export interface AssistedApplicationSendStatsWindow {
   families: AssistedApplicationSendStatsRow[];
   byPaymentOption: Array<{ option: string; orders: number; sent: number; stuck: number }>;
   chargeFailed: number;
+  chargeHeld: number;
+  chargeUnknown: number;
 }
 
 export interface AssistedApplicationSendStats {
   generatedAt: number;
   maxAgeDays: number;
+  /** The read hit its cap: the sums do not cover every order. */
+  partial: boolean;
   windows: { week: AssistedApplicationSendStatsWindow; month: AssistedApplicationSendStatsWindow };
 }
 

@@ -60,7 +60,7 @@ describe('sends per portal', () => {
     nowMs: NOW,
     orders: [
       { order: { submissionStatus: 'submitted', paymentStatus: 'paid', paidAt: NOW - 30 * HOUR, submittedAt: NOW - 24 * HOUR }, flow: { state: 'submitted', submittedVia: 'portal', history: [] }, draft: { channel: { type: 'workday', label: 'Workday' } } },
-      { order: { submissionStatus: 'in_progress', paymentStatus: 'paid', paidAt: NOW - 30 * HOUR, paymentOption: 'dopo_invio' }, flow: { state: 'owner_takeover', heldBy: ['charge_failed'], history: [] }, draft: { channel: { type: 'workday', label: 'Workday' } } },
+      { order: { submissionStatus: 'in_progress', paymentStatus: 'paid', paidAt: NOW - 30 * HOUR, paymentOption: 'on_submission' }, flow: { state: 'owner_takeover', heldBy: ['charge_failed'], history: [] }, draft: { channel: { type: 'workday', label: 'Workday' } } },
     ],
   });
 
@@ -73,7 +73,7 @@ describe('sends per portal', () => {
     expect(card.textContent).toContain('Addebito rifiutato (1)');
     expect(card.textContent).toContain('6 h');
     expect(screen.getByText(/Addebiti rifiutati/).parentElement?.textContent).toContain('Addebiti rifiutati: 1');
-    expect(screen.getByText(/dopo_invio/)).toBeTruthy();
+    expect(screen.getByText('A candidatura inviata')).toBeTruthy();
   });
 
   it('switches between 30 days and 7 days', () => {
@@ -82,6 +82,23 @@ describe('sends per portal', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ultimi 7 giorni' }));
     expect(screen.getByRole('button', { name: 'Ultimi 7 giorni' }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByTestId('assisted-application-send-stats-workday')).toBeTruthy();
+  });
+
+  it('warns that the numbers are partial when the read was capped, and only then', () => {
+    const { unmount } = render(<SendStatsView stats={buildSendStats({ orders: [], nowMs: NOW, partial: true })} />);
+    expect(screen.getByTestId('assisted-application-send-stats-partial').textContent).toContain('Numeri parziali');
+    unmount();
+    render(<SendStatsView stats={buildSendStats({ orders: [], nowMs: NOW })} />);
+    expect(screen.queryByTestId('assisted-application-send-stats-partial')).toBeNull();
+  });
+
+  it('shows the charges that wait for a decision or are uncertain', () => {
+    const held = buildSendStats({ nowMs: NOW, orders: [
+      { order: { submissionStatus: 'submitted', paymentStatus: 'charge_failed', paymentOption: 'on_submission', authorizedAt: NOW - 30 * HOUR, submittedAt: NOW - 24 * HOUR, submissionCharge: { status: 'held' } }, flow: { state: 'submitted', submittedVia: 'portal', history: [] }, draft: { channel: { type: 'workday', label: 'Workday' } } },
+    ] });
+    render(<SendStatsView stats={held} />);
+    expect(screen.getByText(/Addebiti rifiutati/).parentElement?.textContent).toContain('da decidere: 1');
+    expect(screen.getByText(/Addebiti rifiutati/).parentElement?.textContent).toContain('esito incerto: 0');
   });
 
   it('says so when the period is empty', () => {

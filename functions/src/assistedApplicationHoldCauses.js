@@ -60,6 +60,8 @@ const CAUSES = Object.freeze({
   cv_unavailable: ['CV non leggibile', 'Chiedi al candidato un nuovo CV, poi «Riprendi automazione»'],
   requirement_context_changed: ['Requisiti dell’annuncio cambiati', '«Rigenera»'],
   charge_failed: ['Addebito rifiutato', 'Scrivi al candidato per un altro metodo di pagamento, poi «Riprendi automazione»'],
+  charge_held: ['Addebito da decidere', 'Apri l’ordine e decidi tu come chiudere l’addebito: l’invio è già partito'],
+  charge_unknown: ['Esito dell’addebito incerto', 'Controlla sul provider di pagamento se l’addebito è andato a buon fine prima di fare altro'],
   // Sends of unknown outcome: checked before anything is sent again.
   portal_ambiguous: ['Invio al portale con esito incerto', CHECK_RECEIVED],
   portal_antibot_ambiguous: ['Invio incerto: antibot del portale', CHECK_RECEIVED],
@@ -182,6 +184,25 @@ export function causeByKey(key) {
   return Object.hasOwn(CAUSES, key) ? known(key) : holdCause(key);
 }
 
+/**
+ * What is wrong with the charge of a send-then-pay order, from `submissionCharge.status` (`held`, `unknown`,
+ * `failed`) or the payment status `charge_failed`; null while the charge is on its way or went through
+ * (`not_due`, `scheduled`, `charging`, `retry_wait`, `succeeded`) and for an order paid at checkout.
+ * @returns {'failed'|'held'|'unknown'|null}
+ */
+export function chargeIssueOf(order, flow = null) {
+  if (order?.paymentStatus === 'refunded') return null;
+  const status = String(order?.submissionChargeStatus ?? order?.submissionCharge?.status ?? '');
+  if (status === 'held') return 'held';
+  if (status === 'unknown') return 'unknown';
+  if (status === 'failed') return 'failed';
+  // A charge that is scheduled, running, waiting for its retry or done is on its way, whatever the payment status says.
+  if (status) return null;
+  if (order?.paymentStatus === 'charge_failed') return 'failed';
+  const held = Array.isArray(flow?.heldBy) ? flow.heldBy : [];
+  return held.includes('charge_failed') ? 'failed' : null;
+}
+
 const TERMINAL_STATUSES = new Set(['submitted', 'refunded', 'withdrawn']);
 const ROBOT_STATES = new Set(['drafting', 'regenerating', 'submitting']);
 const CANDIDATE_STATES = new Set(['candidate_review', 'needs_candidate_action', 'candidate_handoff']);
@@ -196,6 +217,9 @@ const SELF_SETTLING_HOLDS = new Set(['fact_check_not_acknowledged', 'posting_clo
 export function stuckCauseFor(order) {
   const status = String(order?.submissionStatus || '');
   const flow = order?.automation?.flow ?? order?.flow ?? null;
+  // A charge the owner has to look at stays in the queue even after the application left.
+  const charge = chargeIssueOf(order, flow);
+  if (charge && status !== 'refunded') return causeByKey(`charge_${charge}`);
   if (status === 'refunded' || status === 'submitted' || status === 'withdrawn') return null;
   if (flow?.state && TERMINAL_STATUSES.has(flow.state)) return null;
   if (status === 'blocked') return causeByKey('blocked_by_owner');
@@ -205,7 +229,6 @@ export function stuckCauseFor(order) {
     return causeByKey('not_started');
   }
   const held = Array.isArray(flow.heldBy) ? flow.heldBy : [];
-  if (held.includes('charge_failed')) return causeByKey('charge_failed');
   if (ROBOT_STATES.has(flow.state)) return null;
   switch (flow.state) {
     case 'operator_expedited_review':

@@ -10,7 +10,7 @@
  * history never entered `owner_takeover`.
  */
 
-import { stuckCauseFor } from './assistedApplicationHoldCauses.js';
+import { chargeIssueOf, stuckCauseFor } from './assistedApplicationHoldCauses.js';
 import { totalRunStats } from './assistedApplicationRunStats.js';
 
 export const SEND_STATS_WINDOWS_DAYS = Object.freeze({ week: 7, month: 30 });
@@ -74,17 +74,20 @@ function addSent(row, flow) {
 
 /**
  * @param {object} args
- * @param {Array<{order: object, flow?: object|null, draft?: object|null}>} args.orders paid orders of the last 90 days
+ * @param {Array<{order: object, flow?: object|null, draft?: object|null}>} args.orders active orders of the last 90 days
  * @param {number} [args.nowMs]
+ * @param {boolean} [args.partial] the read hit its cap: the sums cover only part of the orders
  */
-export function buildSendStats({ orders, nowMs = Date.now() }) {
+export function buildSendStats({ orders, nowMs = Date.now(), partial = false }) {
   const items = (orders || []).map(({ order, flow, draft }) => {
     const submissionStatus = String(order?.submissionStatus || '');
     return {
       order: order || {},
       flow: flow || null,
       draft: draft || null,
-      paidMs: millisOf(order?.paidAt),
+      // When the order started to count: the card registered for a send-then-pay order (authorizedAt, its charge comes
+      // after the send), else the payment, else the creation.
+      paidMs: millisOf(order?.authorizedAt) || millisOf(order?.paidAt) || millisOf(order?.createdAt),
       sentMs: submissionStatus === 'submitted' ? millisOf(order?.submittedAt) || millisOf(order?.updatedAt) : 0,
       submissionStatus,
     };
@@ -104,7 +107,7 @@ export function buildSendStats({ orders, nowMs = Date.now() }) {
     const totalRun = [];
     const totalCauses = new Map();
     const payment = new Map();
-    let chargeFailed = 0;
+    const charges = { failed: 0, held: 0, unknown: 0 };
 
     for (const item of items) {
       const sentInWindow = item.sentMs >= since;
@@ -123,11 +126,14 @@ export function buildSendStats({ orders, nowMs = Date.now() }) {
         }
       }
       if (paidInWindow) {
-        const option = String(item.order.paymentOption || '').replace(/[^a-z0-9_-]/gi, '').toLowerCase().slice(0, 30) || 'subito';
+        // Absent or `now` = paid at checkout («subito»); `on_submission` = card registered, charged after the send.
+        const rawOption = String(item.order.paymentOption || '').replace(/[^a-z0-9_-]/gi, '').toLowerCase().slice(0, 30);
+        const option = !rawOption || rawOption === 'now' ? 'subito' : rawOption;
         const entry = payment.get(option) || { option, orders: 0, sent: 0, stuck: 0 };
         entry.orders += 1;
-        const cause = item.submissionStatus === 'submitted' ? null : stuckCauseFor({
-          submissionStatus: item.submissionStatus, hasCv: Boolean(item.order.cvStorageKey), candidateStaleArchivedAt: item.order.candidateStaleArchivedAt,
+        const cause = stuckCauseFor({
+          ...item.order,
+          submissionStatus: item.submissionStatus, hasCv: Boolean(item.order.cvStorageKey),
           automation: { flow: item.flow },
         });
         if (item.submissionStatus === 'submitted') entry.sent += 1;
@@ -141,8 +147,8 @@ export function buildSendStats({ orders, nowMs = Date.now() }) {
           }
         }
         payment.set(option, entry);
-        const held = Array.isArray(item.flow?.heldBy) ? item.flow.heldBy : [];
-        if (held.includes('charge_failed') || item.order.paymentStatus === 'charge_failed') chargeFailed += 1;
+        const chargeKind = chargeIssueOf(item.order, item.flow);
+        if (chargeKind) charges[chargeKind] += 1;
       }
     }
 
@@ -159,8 +165,10 @@ export function buildSendStats({ orders, nowMs = Date.now() }) {
       totals,
       families,
       byPaymentOption: [...payment.values()].sort((a, b) => b.orders - a.orders),
-      chargeFailed,
+      chargeFailed: charges.failed,
+      chargeHeld: charges.held,
+      chargeUnknown: charges.unknown,
     };
   }
-  return { generatedAt: nowMs, maxAgeDays: SEND_STATS_MAX_AGE_DAYS, windows };
+  return { generatedAt: nowMs, maxAgeDays: SEND_STATS_MAX_AGE_DAYS, partial: partial === true, windows };
 }

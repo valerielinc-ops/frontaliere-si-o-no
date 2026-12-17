@@ -73,7 +73,7 @@ export function CauseQueue({
   );
 }
 
-const PAYMENT_OPTION_LABELS: Record<string, string> = { subito: 'Subito' };
+const PAYMENT_OPTION_LABELS: Record<string, string> = { subito: 'Subito', on_submission: 'A candidatura inviata' };
 
 function paymentOptionLabel(option: string): string {
   return PAYMENT_OPTION_LABELS[option] || option;
@@ -138,6 +138,11 @@ export function SendStatsView({ stats }: { stats: AssistedApplicationSendStats }
           </button>
         ))}
       </div>
+      {stats.partial && (
+        <p role="status" className="rounded-stripe border border-warning-border bg-warning-subtle px-3 py-2 text-sm text-warning" data-testid="assisted-application-send-stats-partial">
+          Numeri parziali: gli ordini degli ultimi {stats.maxAgeDays} giorni sono più del limite di lettura, quindi i totali qui sotto non li contano tutti.
+        </p>
+      )}
       <FamilyCard row={view.totals} highlight />
       {view.families.length === 0 ? (
         <p className="text-sm text-subtle">Nessun invio né ordine fermo nel periodo.</p>
@@ -154,7 +159,10 @@ export function SendStatsView({ stats }: { stats: AssistedApplicationSendStats }
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-sm text-body"><strong>Addebiti rifiutati</strong>: {view.chargeFailed}</p>
+        <p className="mt-2 text-sm text-body">
+          <strong>Addebiti rifiutati</strong>: {view.chargeFailed}
+          {(view.chargeHeld > 0 || view.chargeUnknown > 0) && <> · <strong>da decidere</strong>: {view.chargeHeld} · <strong>esito incerto</strong>: {view.chargeUnknown}</>}
+        </p>
       </section>
       <p className="text-xs text-muted">
         Le inviate sono contate nel periodo in cui sono partite, gli ordini fermi in quello in cui sono stati pagati. «Senza intervento» = inviata dal robot (portale o e-mail) senza che l’ordine sia mai passato dalle tue mani. Calcolo sugli ultimi {stats.maxAgeDays} giorni, aggiornato {new Date(stats.generatedAt).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}.
