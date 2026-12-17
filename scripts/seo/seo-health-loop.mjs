@@ -30,7 +30,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   SITE_ORIGIN,
-  SITE_HOST,
   absoluteHttpUrl,
   comparableUrl,
   deterministicSample,
@@ -52,6 +51,7 @@ import {
   fetchErrorPaths,
   resolveZoneId,
   DEFAULT_ZONE_NAME,
+  CF_ANALYTICS_MAX_ROWS,
 } from '../lib/cf-analytics.mjs';
 import { classifySurface, isSynthesizedByEdge } from '../lib/cf-error-surface.mjs';
 
@@ -562,7 +562,24 @@ export function summarizeCloudflareProbeCoverage({ total5xx = 0, paths = [], pro
   };
 }
 
-async function collectCloudflare({ fetchImpl = fetch, timeoutMs = DEFAULT_TIMEOUT_MS, errorSample = DEFAULT_ERROR_SAMPLE } = {}) {
+function publicSeoPaths(origin, graph) {
+  const paths = new Set(['/', '/robots.txt']);
+  for (const urls of [graph.files, graph.entries]) {
+    for (const { url } of urls) {
+      const parsed = new URL(url);
+      if (parsed.origin === origin) paths.add(parsed.pathname);
+    }
+  }
+  return paths;
+}
+
+function cloudflareRequestOrigin(host) {
+  if (typeof host !== 'string' || !host || /[\s/@\\?#]/.test(host)) return null;
+  const url = `https://${host}/`;
+  return URL.canParse(url) ? new URL(url).origin : null;
+}
+
+async function collectCloudflare({ origin, seoPaths, fetchImpl, timeoutMs, errorSample }) {
   const startedAt = new Date().toISOString();
   if (!process.env.CF_API_TOKEN) {
     return {
@@ -586,21 +603,36 @@ async function collectCloudflare({ fetchImpl = fetch, timeoutMs = DEFAULT_TIMEOU
       process.env.CF_ZONE_ID,
       fetchImpl,
     );
+    const window = { hours: 23, until: new Date(), fetchImpl };
     const [diagnostics, paths] = await Promise.all([
-      fetchErrorDiagnostics(process.env.CF_API_TOKEN, zoneId, { hours: 23, fetchImpl }),
-      fetchErrorPaths(process.env.CF_API_TOKEN, zoneId, { hours: 23, minStatus: 500, limit: 10_000, fetchImpl }),
+      fetchErrorDiagnostics(process.env.CF_API_TOKEN, zoneId, window),
+      fetchErrorPaths(process.env.CF_API_TOKEN, zoneId, { ...window, minStatus: 500 }),
     ]);
     const total5xx = diagnostics.reduce((sum, row) => sum + Number(row.count || 0), 0);
-    const topPaths = [...paths].sort((a, b) => Number(b.count || 0) - Number(a.count || 0)).slice(0, finitePositive(errorSample, DEFAULT_ERROR_SAMPLE));
+    const seoRows = [];
+    let outOfScope5xx = 0;
+    for (const row of paths) {
+      const requestOrigin = cloudflareRequestOrigin(row.host);
+      if (!requestOrigin || typeof row.path !== 'string' || !row.path.startsWith('/')) continue;
+      if (requestOrigin === origin && seoPaths.has(row.path)) seoRows.push(row);
+      else outOfScope5xx += Number(row.count || 0);
+    }
+    const topPaths = seoRows.sort((a, b) => Number(b.count || 0) - Number(a.count || 0)).slice(0, finitePositive(errorSample, DEFAULT_ERROR_SAMPLE));
     const probes = await mapConcurrent(topPaths, 4, async (row) => {
-      const host = row.host || SITE_HOST;
-      const url = absoluteHttpUrl(`https://${host}${row.path || '/'}`);
-      if (!url) return { ...row, probeStatus: 0, probeError: 'invalid Cloudflare URL' };
+      const url = `${origin}${row.path}`;
       const response = await fetchWithRetry(url, { fetchImpl, timeoutMs });
       return { ...row, url, probeStatus: response.status, probeError: response.error || null, attempts: response.attempts };
     });
     const confirmedPersistent = probes.filter((row) => Number(row.probeStatus) >= 500);
-    const coverage = summarizeCloudflareProbeCoverage({ total5xx, paths, probes });
+    // Only attributed rows can leave SEO coverage. Gaps between the two
+    // analytics queries and rows without a valid authority/path stay unknown.
+    const path5xx = paths.reduce((sum, row) => sum + Number(row.count || 0), 0);
+    const coverage = summarizeCloudflareProbeCoverage({
+      total5xx: Math.max(total5xx, path5xx) - outOfScope5xx,
+      paths: seoRows,
+      probes,
+    });
+    const truncated = paths.length >= CF_ANALYTICS_MAX_ROWS || diagnostics.length >= CF_ANALYTICS_MAX_ROWS;
     const bySurface = {};
     for (const row of paths) {
       const surface = classifySurface({ host: row.host, path: row.path });
@@ -614,6 +646,8 @@ async function collectCloudflare({ fetchImpl = fetch, timeoutMs = DEFAULT_TIMEOU
       available: true,
       total5xx,
       synthesized5xx: diagnostics.filter(isSynthesizedByEdge).reduce((sum, row) => sum + Number(row.count || 0), 0),
+      outOfScope5xx,
+      truncated,
       sampledPath5xx: coverage.sampledPath5xx,
       transient5xx: coverage.transient5xx,
       unverified5xx: coverage.unverified5xx,
@@ -772,11 +806,10 @@ async function reportIssueIfNeeded(report) {
   try {
     const { createGithubIssue, resolveGithubIssue } = await import('../lib/github-issue-creator.mjs');
     if (!report.findings.actionable.length) {
-      // Resolve only after a genuinely green observation.  A degraded source,
-      // a transient finding, or a first clean run must not close an issue.
       const canResolve = Boolean(
         report.recovery?.previousActionable
-        && report.findings.observed.length === 0,
+        && report.findings.observed.length === 0
+        && report.recovery.cleanObservation,
       );
       if (!canResolve) return { attempted: false, persisted: false };
       const result = resolveGithubIssue(
@@ -788,7 +821,7 @@ async function reportIssueIfNeeded(report) {
             : undefined,
         },
       );
-      return { attempted: true, persisted: Boolean(result), resolved: Boolean(result) };
+      return { attempted: true, persisted: result?.persisted === true, resolved: result?.persisted === true };
     }
     const result = await createGithubIssue({
       title: SEO_HEALTH_ISSUE_TITLE,
@@ -832,23 +865,25 @@ export async function runSeoHealthLoop({
     maxSitemaps: opts.maxSitemaps,
   });
   const pageAudit = await probePages(graph.entries, { fetchImpl: cycleFetch, timeoutMs: opts.timeoutMs, sample: opts.sample, jobSample: opts.jobSample, origin: opts.origin });
-  const cloudflare = collectAnalytics ? await collectCloudflare({ fetchImpl: cycleFetch, timeoutMs: opts.timeoutMs, errorSample: opts.errorSample }) : { source: sourceResult({ name: 'cloudflare-analytics', skipped: true, error: 'disabled for this run' }), available: false, confirmedPersistent: [], paths: [], diagnostics: [] };
+  const origin = new URL(opts.origin).origin;
+  const seoPaths = publicSeoPaths(origin, graph);
+  const cloudflare = collectAnalytics ? await collectCloudflare({ origin, seoPaths, fetchImpl: cycleFetch, timeoutMs: opts.timeoutMs, errorSample: opts.errorSample }) : { source: sourceResult({ name: 'cloudflare-analytics', skipped: true, error: 'disabled for this run' }), available: false, confirmedPersistent: [], paths: [], diagnostics: [] };
   const ga4 = collectAnalytics ? await collectGa4({ fetchImpl: cycleFetch, days: opts.ga4Days }) : { source: sourceResult({ name: 'ga4', skipped: true, error: 'disabled for this run' }), available: false, pages: [], lowEngagement: [] };
   const repository = collectRepositorySignals(root);
 
   const cfFindings = cloudflare.confirmedPersistent.map((row) => ({
     code: 'cloudflare-5xx-persistent',
-    url: row.url || `https://${row.host}${row.path}`,
+    url: row.url,
     detail: `edge=${row.status} count=${row.count} live=${row.probeStatus} surface=${classifySurface({ host: row.host, path: row.path })}`,
   }));
   const unresolved5xx = Number(cloudflare.unresolved5xx || 0);
-  if (unresolved5xx > 0) {
+  if (unresolved5xx > 0 || cloudflare.truncated) {
     // Keep sampled-out/unprobed evidence visible and degraded, but leave issue
     // ownership with cf-5xx-monitor until a live edge failure is confirmed.
     cfFindings.push({
       code: 'cloudflare-5xx-unverified',
       url: 'source:cloudflare-5xx-unverified',
-      detail: `count=${unresolved5xx} sampled-out-or-unprobed; no live recovery asserted`,
+      detail: `count=${unresolved5xx} sampled-out-or-unprobed truncated=${Boolean(cloudflare.truncated)}; no live recovery asserted`,
     });
   }
   const sourceFindings = [];
@@ -875,9 +910,17 @@ export async function runSeoHealthLoop({
   ]);
   const previousState = readJson(statePath, {});
   const nextState = advanceFindingStreaks(previousState, allFindings, now);
-  nextState.cleanRuns = allFindings.length === 0 ? Number(previousState.cleanRuns || 0) + 1 : 0;
+  const transient5xxCount = Number(cloudflare.transient5xx || 0);
+  const cleanObservation = allFindings.length === 0
+    && transient5xxCount === 0
+    && Object.values(sources).every((source) => source?.available === true);
+  nextState.cleanRuns = cleanObservation ? Number(previousState.cleanRuns || 0) + 1 : 0;
   const actionable = actionableStreaks(nextState, opts.findingThreshold).filter(isSeoIssueActionable);
   nextState.lastActionable = actionable.length > 0;
+  const previousActionable = Boolean(previousState.pendingIssueRecovery ?? previousState.lastActionable);
+  // A transient or incomplete window can interrupt the streak without
+  // resolving the issue. Keep recovery pending until GitHub confirms closure.
+  nextState.pendingIssueRecovery = previousActionable || nextState.lastActionable;
   const actionableKeys = new Set(actionable.map((finding) => `${finding.code}|${finding.url}`));
   const demandPhase = phaseStatus(allFindings, ['source-unavailable', 'gsc-state-stale'], actionableKeys, (finding) => finding.code === 'gsc-state-stale' || finding.url === 'source:ga4' || finding.url === 'source:gsc-ctr-monitor');
   const demandOpportunities = {
@@ -890,10 +933,9 @@ export async function runSeoHealthLoop({
     demandPhase.observed = demandOpportunityCount;
   }
   const resiliencePhase = phaseStatus(allFindings, ['cloudflare-5xx-persistent', 'cloudflare-5xx-unverified', 'news-sitemap-invalid', 'source-unavailable'], actionableKeys, (finding) => finding.code !== 'source-unavailable' || finding.url === 'source:cloudflare-analytics');
-  const transient5xxCount = Number(cloudflare.transient5xx || 0);
-  if (resiliencePhase.status === 'pass' && Number(cloudflare.total5xx || 0) > 0) {
+  if (resiliencePhase.status === 'pass' && transient5xxCount > 0) {
     resiliencePhase.status = 'degraded';
-    resiliencePhase.observed = Number(cloudflare.total5xx || 0);
+    resiliencePhase.observed = transient5xxCount;
   }
   const report = {
     schemaVersion: 1,
@@ -948,6 +990,8 @@ export async function runSeoHealthLoop({
       cloudflare: {
         total5xx: cloudflare.total5xx,
         synthesized5xx: cloudflare.synthesized5xx ?? null,
+        outOfScope5xx: cloudflare.outOfScope5xx ?? null,
+        truncated: cloudflare.truncated ?? null,
         sampledPath5xx: cloudflare.sampledPath5xx ?? null,
         transient5xx: transient5xxCount > 0 ? transient5xxCount : 0,
         unverified5xx: cloudflare.unverified5xx ?? null,
@@ -964,10 +1008,16 @@ export async function runSeoHealthLoop({
       threshold: opts.findingThreshold,
       observed: allFindings,
       actionable,
-      recoveredSincePreviousRun: Object.keys(previousState.findings || {}).filter((key) => !nextState.findings[key]),
+      recoveredSincePreviousRun: Object.entries(previousState.findings || {}).filter(([key, finding]) => {
+        if (nextState.findings[key]) return false;
+        if (finding.code !== 'cloudflare-5xx-persistent') return true;
+        const url = URL.canParse(finding.url) ? new URL(finding.url) : null;
+        return cleanObservation && url?.origin === origin && seoPaths.has(url.pathname);
+      }).map(([key]) => key),
     },
     recovery: {
-      previousActionable: Boolean(previousState.lastActionable),
+      previousActionable,
+      cleanObservation,
       automatic: opts.autoCorrection ? [
         'Il workflow esegue la riconciliazione del compat store 404 tramite resolver + floor guard + PRUNE_404_STRICT=1.',
         'Il workflow committa e dispatcha il deploy solo quando cambiano gli shard compat, con retry di push.',
@@ -984,6 +1034,7 @@ export async function runSeoHealthLoop({
   report.issue = opts.dryRun
     ? { attempted: false, persisted: false, skipped: 'dry-run' }
     : await reportIssueIfNeeded(report);
+  if (report.issue.resolved) nextState.pendingIssueRecovery = false;
   report.exitCode = actionable.length ? 1 : 0;
 
   // A dry-run must remain ephemeral, but its report is still the observable
