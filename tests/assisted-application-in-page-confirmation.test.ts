@@ -65,6 +65,11 @@ describe('in-page confirmation after the final click', () => {
     'La tua domanda è stata inviata con successo ?',
     'Nel caso in cui la tua domanda è stata inviata per errore, scrivici.',
     'Qualora la tua domanda è stata inviata per errore, scrivici.',
+    'Probabilmente la tua domanda è stata inviata',
+    'Forse la tua domanda è stata inviata',
+    'Presumibilmente la sua domanda è stata ricevuta',
+    'A quanto pare la tua domanda è stata inviata',
+    'Grazie, probabilmente la tua domanda è stata inviata',
   ];
 
   // The in-page rule's older, unanchored German reader («bewerbung wurde … abgeschickt») still reads these;
@@ -72,6 +77,7 @@ describe('in-page confirmation after the final click', () => {
   const NOT_SENT_RUNNER_ONLY = [
     'Ihre Bewerbung wurde abgeschickt?',
     'Falls Ihre Bewerbung wurde abgeschickt, melden Sie sich.',
+    'Vielleicht: Ihre Bewerbung wurde abgeschickt',
     'Wir wissen nicht, ob Ihre Bewerbung wurde abgeschickt.',
   ];
 

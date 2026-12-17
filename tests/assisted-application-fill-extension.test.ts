@@ -373,6 +373,7 @@ describe('fill extension: patterns', () => {
       'Pagina iniziale\nLa tua domanda è stata inviata.',
       'Zum Hauptinhalt Startseite Deine Bewerbung wurde erfolgreich abgeschickt. Vielen Dank!',
       'Ihre Bewerbung wurde abgeschickt.',
+      'Grazie Anna, la tua domanda è stata inviata.',
     ]) expect(F.CONFIRM_RE.test(text), text).toBe(true);
     for (const text of [
       'Non possiamo garantire che la tua domanda è stata inviata.',
@@ -385,6 +386,12 @@ describe('fill extension: patterns', () => {
       'Ihre Bewerbung wurde abgeschickt ?',
       'Nel caso in cui la tua domanda è stata inviata per errore, scrivici.',
       'Falls Ihre Bewerbung wurde abgeschickt, melden Sie sich.',
+      'Probabilmente la tua domanda è stata inviata',
+      'Forse la tua domanda è stata inviata',
+      'Presumibilmente la sua domanda è stata ricevuta',
+      'A quanto pare la tua domanda è stata inviata',
+      'Grazie, probabilmente la tua domanda è stata inviata',
+      'Vielleicht: Ihre Bewerbung wurde abgeschickt',
     ]) expect(F.CONFIRM_RE.test(text), text).toBe(false);
   });
 
