@@ -1726,12 +1726,12 @@
     },
     {
       "id": "liebherr-5e55de4d6e3b",
-      "slug": "test-technician-temporary-contract-6-months-m-w-x-liebherr-bulle",
+      "slug": "tecnico-collaudatore-contratto-temporaneo-di-6-mesi-m-w-x-liebherr-bulle",
       "slugByLocale": {
         "fr": "test-technician-temporary-contract-6-months-m-w-x-liebherr-bulle",
-        "it": "test-technician-temporary-contract-6-months-m-w-x-liebherr-bulle",
+        "it": "tecnico-collaudatore-contratto-temporaneo-di-6-mesi-m-w-x-liebherr-bulle",
         "en": "test-technician-temporary-contract-6-months-m-w-x-liebherr-bulle",
-        "de": "test-technician-temporary-contract-6-months-m-w-x-liebherr-bulle"
+        "de": "pruftechniker-befristeter-vertrag-fur-6-monate-m-w-x-liebherr-bulle"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -1791,6 +1791,12 @@
       "previousSlugsByLocale": {
         "en": [
           "test-technician-temporary-contract-6-months-m-f-x-liebherr-bulle"
+        ],
+        "it": [
+          "test-technician-temporary-contract-6-months-m-w-x-liebherr-bulle"
+        ],
+        "de": [
+          "test-technician-temporary-contract-6-months-m-w-x-liebherr-bulle"
         ]
       },
       "previousSlugs": [
@@ -1820,11 +1826,11 @@
     },
     {
       "id": "liebherr-ce4ca6962470",
-      "slug": "technicien-de-banc-d-essai-developpement-contrat-a-duree-determinee-de-6-mois-h-f-x",
+      "slug": "tecnico-di-banco-prova-sviluppo-contratto-a-tempo-determinato-di-6-mesi-m-f-x-liebherr-bulle",
       "slugByLocale": {
         "en": "technicien-de-banc-d-essai-developpement-contrat-a-duree-determinee-de-6-mois-h-f-x",
-        "it": "technicien-de-banc-d-essai-developpement-contrat-a-duree-determinee-de-6-mois-h-f-x",
-        "de": "technicien-de-banc-d-essai-developpement-contrat-a-duree-determinee-de-6-mois-h-f-x",
+        "it": "tecnico-di-banco-prova-sviluppo-contratto-a-tempo-determinato-di-6-mesi-m-f-x-liebherr-bulle",
+        "de": "prufstandstechniker-entwicklung-befristeter-vertrag-fur-6-monate-m-w-x-liebherr-bulle",
         "fr": "technicien-de-banc-d-essai-developpement-contrat-a-duree-determinee-de-6-mois-h-f-x"
       },
       "company": "Liebherr",
@@ -1890,16 +1896,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:02:46.028Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:02:46.028Z"
+      "firstSeenAt": "2026-12-16T21:02:46.028Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-de-banc-d-essai-developpement-contrat-a-duree-determinee-de-6-mois-h-f-x"
+        ],
+        "de": [
+          "technicien-de-banc-d-essai-developpement-contrat-a-duree-determinee-de-6-mois-h-f-x"
+        ]
+      }
     },
     {
       "id": "liebherr-f0788824a5b4",
-      "slug": "technicien-de-banc-d-essai-developpement-h-f-x-liebherr-bulle",
+      "slug": "essai-bench-technician-sviluppo-m-f-x-liebherr-bulle",
       "slugByLocale": {
         "fr": "technicien-de-banc-d-essai-developpement-h-f-x-liebherr-bulle",
-        "it": "technicien-de-banc-d-essai-developpement-h-f-x-liebherr-bulle",
-        "en": "technicien-de-banc-d-essai-developpement-h-f-x-liebherr-bulle",
-        "de": "technicien-de-banc-d-essai-developpement-h-f-x-liebherr-bulle"
+        "it": "essai-bench-technician-sviluppo-m-f-x-liebherr-bulle",
+        "en": "essai-bench-technician-development-m-f-x-liebherr-bulle",
+        "de": "essai-bench-techniker-entwicklung-m-w-x-liebherr-bulle"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -1964,7 +1978,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:02:45.818Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:02:45.818Z"
+      "firstSeenAt": "2026-12-16T21:02:45.818Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-de-banc-d-essai-developpement-h-f-x-liebherr-bulle"
+        ],
+        "en": [
+          "technicien-de-banc-d-essai-developpement-h-f-x-liebherr-bulle"
+        ],
+        "de": [
+          "technicien-de-banc-d-essai-developpement-h-f-x-liebherr-bulle"
+        ]
+      }
     },
     {
       "id": "liebherr-c86a59f10fda",
@@ -2042,12 +2067,12 @@
     },
     {
       "id": "liebherr-2814a867184c",
-      "slug": "aftermarket-business-development-manager-gas-m-f-x-liebherr-bulle",
+      "slug": "gestione-dello-sviluppo-aziendale-aftermarket-gas-m-f-x-liebherr-bulle",
       "slugByLocale": {
         "en": "aftermarket-business-development-manager-gas-m-f-x-liebherr-bulle",
-        "it": "aftermarket-business-development-manager-gas-m-f-x-liebherr-bulle",
+        "it": "gestione-dello-sviluppo-aziendale-aftermarket-gas-m-f-x-liebherr-bulle",
         "de": "aftermarket-business-development-manager-gas-m-f-x-liebherr-bulle",
-        "fr": "aftermarket-business-development-manager-gas-m-f-x-liebherr-bulle"
+        "fr": "directeur-du-developpement-commercial-apres-vente-gaz-h-f-x-liebherr-bulle"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -2112,14 +2137,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:02:45.449Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:02:45.449Z"
+      "firstSeenAt": "2026-12-16T21:02:45.449Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aftermarket-business-development-manager-gas-m-f-x-liebherr-bulle"
+        ],
+        "fr": [
+          "aftermarket-business-development-manager-gas-m-f-x-liebherr-bulle"
+        ]
+      }
     },
     {
       "id": "liebherr-5b3a2d152efa",
-      "slug": "polymecanicien-h-f-x-fabrication-de-composants-liebherr-bulle",
+      "slug": "produzione-di-componenti-in-plastica-m-f-x-liebherr-bulle-4a8c04",
       "slugByLocale": {
         "fr": "polymecanicien-h-f-x-fabrication-de-composants-liebherr-bulle",
-        "it": "polymecanicien-h-f-x-fabrication-de-composants-liebherr-bulle",
+        "it": "produzione-di-componenti-in-plastica-m-f-x-liebherr-bulle-4a8c04",
         "en": "polymecanicien-h-f-x-fabrication-de-composants-liebherr-bulle",
         "de": "polymecanicien-h-f-x-fabrication-de-composants-liebherr-bulle"
       },
@@ -2186,16 +2219,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:02:45.277Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-26T09:47:08.345Z"
+      "firstSeenAt": "2026-10-26T09:47:08.345Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polymecanicien-h-f-x-fabrication-de-composants-liebherr-bulle"
+        ]
+      }
     },
     {
       "id": "liebherr-122f276c08bf",
-      "slug": "operateur-regleur-cnc-h-f-x-liebherr-bulle",
+      "slug": "regolatore-di-cnc-m-f-x-liebherr-bulle",
       "slugByLocale": {
         "fr": "operateur-regleur-cnc-h-f-x-liebherr-bulle",
-        "it": "operateur-regleur-cnc-h-f-x-liebherr-bulle",
-        "en": "operateur-regleur-cnc-h-f-x-liebherr-bulle",
-        "de": "operateur-regleur-cnc-h-f-x-liebherr-bulle"
+        "it": "regolatore-di-cnc-m-f-x-liebherr-bulle",
+        "en": "cnc-regulator-m-f-x-liebherr-bulle",
+        "de": "cnc-regler-m-w-x-liebherr-bulle"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -2260,16 +2298,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:02:45.073Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:02:45.073Z"
+      "firstSeenAt": "2026-12-16T21:02:45.073Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operateur-regleur-cnc-h-f-x-liebherr-bulle"
+        ],
+        "en": [
+          "operateur-regleur-cnc-h-f-x-liebherr-bulle"
+        ],
+        "de": [
+          "operateur-regleur-cnc-h-f-x-liebherr-bulle"
+        ]
+      }
     },
     {
       "id": "liebherr-4761c6a6b703",
-      "slug": "technicien-qualite-lfh-h-f-x-liebherr-bulle",
+      "slug": "tecnologia-di-qualita-lfh-m-f-x-liebherr-bulle",
       "slugByLocale": {
         "fr": "technicien-qualite-lfh-h-f-x-liebherr-bulle",
-        "it": "technicien-qualite-lfh-h-f-x-liebherr-bulle",
-        "en": "technicien-qualite-lfh-h-f-x-liebherr-bulle",
-        "de": "technicien-qualite-lfh-h-f-x-liebherr-bulle"
+        "it": "tecnologia-di-qualita-lfh-m-f-x-liebherr-bulle",
+        "en": "quality-technician-lfh-m-f-x-liebherr-bulle",
+        "de": "qualitatstechniker-lfh-m-w-x-liebherr-bulle"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -2334,16 +2383,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:02:44.891Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:02:44.891Z"
+      "firstSeenAt": "2026-12-16T21:02:44.891Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-qualite-lfh-h-f-x-liebherr-bulle"
+        ],
+        "en": [
+          "technicien-qualite-lfh-h-f-x-liebherr-bulle"
+        ],
+        "de": [
+          "technicien-qualite-lfh-h-f-x-liebherr-bulle"
+        ]
+      }
     },
     {
       "id": "liebherr-1de28bce9e5c",
-      "slug": "quality-controller-h-f-x-liebherr-bulle",
+      "slug": "regolatore-di-qualita-m-f-x-liebherr-bulle",
       "slugByLocale": {
         "fr": "quality-controller-h-f-x-liebherr-bulle",
-        "it": "quality-controller-h-f-x-liebherr-bulle",
+        "it": "regolatore-di-qualita-m-f-x-liebherr-bulle",
         "en": "quality-controller-h-f-x-liebherr-bulle",
-        "de": "quality-controller-h-f-x-liebherr-bulle"
+        "de": "qualitat-controller-h-f-x-liebherr-bulle"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -2408,16 +2468,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:02:44.674Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:02:44.674Z"
+      "firstSeenAt": "2026-12-16T21:02:44.674Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "quality-controller-h-f-x-liebherr-bulle"
+        ],
+        "de": [
+          "quality-controller-h-f-x-liebherr-bulle"
+        ]
+      }
     },
     {
       "id": "liebherr-0dbdf59fde76",
-      "slug": "quality-specialist-methods-tools-h-f-x-liebherr-bulle",
+      "slug": "specialista-qualita-metodi-e-strumenti-m-f-x-liebherr-bulle",
       "slugByLocale": {
         "fr": "quality-specialist-methods-tools-h-f-x-liebherr-bulle",
-        "it": "quality-specialist-methods-tools-h-f-x-liebherr-bulle",
+        "it": "specialista-qualita-metodi-e-strumenti-m-f-x-liebherr-bulle",
         "en": "quality-specialist-methods-tools-h-f-x-liebherr-bulle",
-        "de": "quality-specialist-methods-tools-h-f-x-liebherr-bulle"
+        "de": "qualitatsspezialist-methoden-tools-m-w-d-liebherr-bulle"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -2484,16 +2552,24 @@
       "validThrough": "2027-03-16T21:02:44.486Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T21:02:44.486Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "quality-specialist-methods-tools-h-f-x-liebherr-bulle"
+        ],
+        "de": [
+          "quality-specialist-methods-tools-h-f-x-liebherr-bulle"
+        ]
+      }
     },
     {
       "id": "liebherr-5aee7447aab7",
-      "slug": "young-talent-production-systems-h-f-x-liebherr-bulle",
+      "slug": "giovani-talenti-sistemi-di-produzione-m-f-x-liebherr-bulle",
       "slugByLocale": {
         "fr": "young-talent-production-systems-h-f-x-liebherr-bulle",
-        "it": "young-talent-production-systems-h-f-x-liebherr-bulle",
+        "it": "giovani-talenti-sistemi-di-produzione-m-f-x-liebherr-bulle",
         "en": "young-talent-production-systems-h-f-x-liebherr-bulle",
-        "de": "young-talent-production-systems-h-f-x-liebherr-bulle"
+        "de": "nachwuchstalente-produktionssysteme-m-w-d-liebherr-bulle"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -2560,7 +2636,15 @@
       "validThrough": "2027-03-16T21:02:44.283Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T21:02:44.283Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "young-talent-production-systems-h-f-x-liebherr-bulle"
+        ],
+        "de": [
+          "young-talent-production-systems-h-f-x-liebherr-bulle"
+        ]
+      }
     },
     {
       "id": "liebherr-3189f11d4fdf",
@@ -6941,12 +7025,12 @@
     },
     {
       "id": "liebherr-e6bfd57611aa",
-      "slug": "monteur-terrassement-h-f-liebherr-daillens",
+      "slug": "assemblaggio-movimento-terra-m-f-liebherr-daillens",
       "slugByLocale": {
         "fr": "monteur-terrassement-h-f-liebherr-daillens",
-        "it": "monteur-terrassement-h-f-liebherr-daillens",
-        "en": "monteur-terrassement-h-f-liebherr-daillens",
-        "de": "monteur-terrassement-h-f-liebherr-daillens"
+        "it": "assemblaggio-movimento-terra-m-f-liebherr-daillens",
+        "en": "earthmoving-assembler-m-f-liebherr-daillens",
+        "de": "erdbewegungsaggregat-m-w-liebherr-daillens"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -7011,7 +7095,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:02:31.380Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:02:31.380Z"
+      "firstSeenAt": "2026-12-16T21:02:31.380Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteur-terrassement-h-f-liebherr-daillens"
+        ],
+        "en": [
+          "monteur-terrassement-h-f-liebherr-daillens"
+        ],
+        "de": [
+          "monteur-terrassement-h-f-liebherr-daillens"
+        ]
+      }
     },
     {
       "id": "liebherr-b6b9e6683f5e",

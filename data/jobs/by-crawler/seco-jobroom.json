@@ -17700,11 +17700,11 @@
     },
     {
       "id": "seco-jobroom-c40a4053-0818-483a-a78b-6175a83e6bb8",
-      "slug": "specialista-junior-in-reporting-regolamentare-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
+      "slug": "specialista-junior-in-segnalazioni-regolamentari-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
       "slugByLocale": {
-        "it": "specialista-junior-in-reporting-regolamentare-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
-        "en": "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
         "de": "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
+        "it": "specialista-junior-in-segnalazioni-regolamentari-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
+        "en": "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
         "fr": "specialiste-junior-du-reporting-reglementaire-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
       },
       "slugDisambiguator": "c40a4053",
@@ -17774,7 +17774,8 @@
       "previousSlugsByLocale": {
         "it": [
           "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
-          "specialista-di-relazioni-regolamentari-junior-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
+          "specialista-di-relazioni-regolamentari-junior-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
+          "specialista-junior-in-reporting-regolamentare-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
         ],
         "fr": [
           "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
@@ -17784,7 +17785,8 @@
       "previousSlugs": [
         "specialiste-subalterne-en-rapports-reglementaires-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
         "specialista-di-relazioni-regolamentari-junior-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
-        "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
+        "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
+        "specialista-junior-in-reporting-regolamentare-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
       ],
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 4818
@@ -18112,9 +18114,9 @@
       "id": "seco-jobroom-deb2e8e0-3b02-490a-ae89-157f441603de",
       "slug": "carpentiere-afc-100-a-tempo-indeterminato-m-f-d-adecco-sion-deb2e8e0",
       "slugByLocale": {
-        "it": "carpentiere-afc-100-a-tempo-indeterminato-m-f-d-adecco-sion-deb2e8e0",
-        "en": "qualified-carpenter-cfc-100-permanent-m-f-d-adecco-sion-deb2e8e0",
         "de": "charpentier-cfc-100-cdi-h-f-d-adecco-sion-deb2e8e0",
+        "it": "carpentiere-afc-100-a-tempo-indeterminato-m-f-d-adecco-sion-deb2e8e0",
+        "en": "carpenter-with-swiss-federal-vet-diploma-100-permanent-m-f-d-adecco-sion-deb2e8e0",
         "fr": "charpentier-cfc-100-cdi-h-f-d-adecco-sion-deb2e8e0"
       },
       "slugDisambiguator": "deb2e8e0",
@@ -18164,10 +18166,14 @@
       "previousSlugsByLocale": {
         "it": [
           "charpentier-cfc-100-cdi-h-f-d-adecco-sion-deb2e8e0"
+        ],
+        "en": [
+          "qualified-carpenter-cfc-100-permanent-m-f-d-adecco-sion-deb2e8e0"
         ]
       },
       "previousSlugs": [
-        "charpentier-cfc-100-cdi-h-f-d-adecco-sion-deb2e8e0"
+        "charpentier-cfc-100-cdi-h-f-d-adecco-sion-deb2e8e0",
+        "qualified-carpenter-cfc-100-permanent-m-f-d-adecco-sion-deb2e8e0"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,

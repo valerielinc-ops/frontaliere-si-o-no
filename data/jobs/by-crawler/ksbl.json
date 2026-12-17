@@ -2414,10 +2414,10 @@
     },
     {
       "id": "ksbl-2645baa1cf64",
-      "slug": "mpa-ambulatorium-universitare-innere-medizin-a-ksbl-liestal",
+      "slug": "mpa-ambulatorium-universitarian-medicina-interna-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "mpa-ambulatorium-universitare-innere-medizin-a-ksbl-liestal",
-        "it": "mpa-ambulatorium-universitare-innere-medizin-a-ksbl-liestal",
+        "it": "mpa-ambulatorium-universitarian-medicina-interna-a-kantonsspital-baselland-ksbl-liestal",
         "en": "mpa-ambulatorium-universitare-innere-medizin-a-ksbl-liestal",
         "fr": "mpa-ambulatorium-universitare-innere-medizin-a-ksbl-liestal"
       },
@@ -2481,7 +2481,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:02:58.740Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:02:58.740Z"
+      "firstSeenAt": "2026-12-16T21:02:58.740Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mpa-ambulatorium-universitare-innere-medizin-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-867fc57f0823",
@@ -2659,12 +2664,12 @@
     },
     {
       "id": "ksbl-bc92e10568db",
-      "slug": "mitarbeiterin-collaboratore-trice-zentrallager-logistik-a-kantonsspital-baselland-ksbl-liestal",
+      "slug": "addetta-o-alla-logistica-del-magazzino-centrale-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-zentrallager-logistik-a-ksbl-liestal",
-        "it": "mitarbeiterin-collaboratore-trice-zentrallager-logistik-a-kantonsspital-baselland-ksbl-liestal",
-        "en": "mitarbeiterin-mitarbeiter-zentrallager-logistik-a-ksbl-liestal",
-        "fr": "mitarbeiterin-mitarbeiter-zentrallager-logistik-a-ksbl-liestal"
+        "it": "addetta-o-alla-logistica-del-magazzino-centrale-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "employee-central-warehouse-logistics-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "logistique-de-l-entrepot-central-des-employes-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -2711,11 +2716,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-zentrallager-logistik-a-ksbl-liestal",
+          "mitarbeiterin-collaboratore-trice-zentrallager-logistik-a-kantonsspital-baselland-ksbl-liestal"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-zentrallager-logistik-a-ksbl-liestal"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-zentrallager-logistik-a-ksbl-liestal"
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-zentrallager-logistik-a-ksbl-liestal"
+        "mitarbeiterin-mitarbeiter-zentrallager-logistik-a-ksbl-liestal",
+        "mitarbeiterin-collaboratore-trice-zentrallager-logistik-a-kantonsspital-baselland-ksbl-liestal"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -2918,7 +2931,7 @@
       "slug": "dipl-stazione-privata-a-kantonsspital-baselland-ksbl-liestal-0dd83d04fc",
       "slugByLocale": {
         "it": "dipl-stazione-privata-a-kantonsspital-baselland-ksbl-liestal-0dd83d04fc",
-        "en": "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal-5oe3vx",
+        "en": "dipl-nursing-professional-private-station-a-kantonsspital-baselland-ksbl-liestal",
         "de": "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal-5oe3vx",
         "fr": "dipl-poste-prive-de-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal"
       },
@@ -2965,7 +2978,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-nursing-professional-private-station-a-kantonsspital-baselland-ksbl-liestal",
         "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal",
         "dipl-stazione-privata-a-kantonsspital-baselland-ksbl-liestal"
       ],
@@ -2976,7 +2988,8 @@
         ],
         "en": [
           "dipl-nursing-professional-private-station-a-kantonsspital-baselland-ksbl-liestal",
-          "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal"
+          "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal",
+          "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal-5oe3vx"
         ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal"
@@ -7117,10 +7130,10 @@
     },
     {
       "id": "ksbl-1b6c1c8d1761",
-      "slug": "fage-a-kantonsspital-baselland-ksbl-liestal-8d5d445dc5",
+      "slug": "assco-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "fage-a-ksbl-liestal",
-        "it": "fage-a-kantonsspital-baselland-ksbl-liestal-8d5d445dc5",
+        "it": "assco-a-kantonsspital-baselland-ksbl-liestal",
         "en": "fage-a-ksbl-liestal",
         "fr": "fage-a-ksbl-liestal"
       },
@@ -7186,11 +7199,13 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-19T10:23:52.062Z",
       "previousSlugs": [
-        "fage-a-ksbl-liestal"
+        "fage-a-ksbl-liestal",
+        "fage-a-kantonsspital-baselland-ksbl-liestal-8d5d445dc5"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fage-a-ksbl-liestal"
+          "fage-a-ksbl-liestal",
+          "fage-a-kantonsspital-baselland-ksbl-liestal-8d5d445dc5"
         ]
       }
     },
@@ -7359,10 +7374,10 @@
     },
     {
       "id": "ksbl-0e8cee3df5ef",
-      "slug": "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c",
+      "slug": "assco-a-kantonsspital-baselland-ksbl-liestal-1c25cb",
       "slugByLocale": {
         "de": "fage-a-ksbl-liestal-f908ii",
-        "it": "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c",
+        "it": "assco-a-kantonsspital-baselland-ksbl-liestal-1c25cb",
         "en": "fage-a-ksbl-liestal",
         "fr": "fage-a-ksbl-liestal"
       },
@@ -7414,11 +7429,13 @@
           "fage-a-ksbl-liestal"
         ],
         "it": [
-          "fage-a-ksbl-liestal"
+          "fage-a-ksbl-liestal",
+          "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c"
         ]
       },
       "previousSlugs": [
-        "fage-a-ksbl-liestal"
+        "fage-a-ksbl-liestal",
+        "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -8354,12 +8371,12 @@
     },
     {
       "id": "ksbl-d99b6999942d",
-      "slug": "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-hamatologie-a-ksbl-liestal",
+      "slug": "dipl-infermieristica-professionale-dipl-infermiera-oncologia-e-ematologia-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-hamatologie-a-ksbl-liestal",
-        "it": "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-hamatologie-a-ksbl-liestal",
-        "en": "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-hamatologie-a-ksbl-liestal",
-        "fr": "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-hamatologie-a-ksbl-liestal"
+        "it": "dipl-infermieristica-professionale-dipl-infermiera-oncologia-e-ematologia-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "dipl-nursing-professional-dipl-nurse-oncology-hematology-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "dipl-professionnels-des-soins-infirmiers-dipl-infirmiere-oncologie-et-hematologie-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -8421,16 +8438,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:02:37.325Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:02:37.325Z"
+      "firstSeenAt": "2026-12-16T21:02:37.325Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-hamatologie-a-ksbl-liestal"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-hamatologie-a-ksbl-liestal"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-hamatologie-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-f079f0165b59",
-      "slug": "wms-praktikum-2027-projektmanagement-unternehmensprozesse-a-ksbl-liestal",
+      "slug": "wms-internship-2027-project-management-corporate-processs-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "wms-praktikum-2027-projektmanagement-unternehmensprozesse-a-ksbl-liestal",
-        "it": "wms-praktikum-2027-projektmanagement-unternehmensprozesse-a-ksbl-liestal",
-        "en": "wms-praktikum-2027-projektmanagement-unternehmensprozesse-a-ksbl-liestal",
-        "fr": "wms-praktikum-2027-projektmanagement-unternehmensprozesse-a-ksbl-liestal"
+        "it": "wms-internship-2027-project-management-corporate-processs-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "wms-internship-2027-project-management-corporate-processes-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "stage-du-sge-2027-gestion-de-projet-et-processus-ministeriels-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -8492,16 +8520,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:02:37.059Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:02:37.059Z"
+      "firstSeenAt": "2026-12-16T21:02:37.059Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wms-praktikum-2027-projektmanagement-unternehmensprozesse-a-ksbl-liestal"
+        ],
+        "en": [
+          "wms-praktikum-2027-projektmanagement-unternehmensprozesse-a-ksbl-liestal"
+        ],
+        "fr": [
+          "wms-praktikum-2027-projektmanagement-unternehmensprozesse-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-1e663d2e097b",
-      "slug": "stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal",
+      "slug": "station-manager-centre-for-oncology-haematology-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal",
-        "it": "stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal",
+        "it": "station-manager-centre-for-oncology-haematology-a-kantonsspital-baselland-ksbl-liestal",
         "en": "stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal",
-        "fr": "stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal"
+        "fr": "directeur-de-station-centre-d-oncologie-et-d-hematologie-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -8563,16 +8602,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:02:36.789Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:02:36.789Z"
+      "firstSeenAt": "2026-12-16T21:02:36.789Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal"
+        ],
+        "fr": [
+          "stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-95279965920f",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal",
+      "slug": "dipl-stazione-privata-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal",
-        "it": "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal",
+        "it": "dipl-stazione-privata-a-kantonsspital-baselland-ksbl-liestal",
         "en": "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal"
+        "fr": "dipl-poste-prive-de-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal-6303d1"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -8634,16 +8681,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T21:02:36.522Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-10T13:25:57.911Z"
+      "firstSeenAt": "2026-07-10T13:25:57.911Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-privatstation-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-ef670429c36f",
-      "slug": "mpa-universitares-zentrum-bewegungsapparat-a-ksbl-liestal",
+      "slug": "mpa-university-center-apparato-muscoloscheletrico-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "mpa-universitares-zentrum-bewegungsapparat-a-ksbl-liestal",
-        "it": "mpa-universitares-zentrum-bewegungsapparat-a-ksbl-liestal",
-        "en": "mpa-universitares-zentrum-bewegungsapparat-a-ksbl-liestal",
-        "fr": "mpa-universitares-zentrum-bewegungsapparat-a-ksbl-liestal"
+        "it": "mpa-university-center-apparato-muscoloscheletrico-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "mpa-university-center-musculoskeletal-apparatus-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "mpa-university-center-appareil-musculo-squelettique-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -8705,16 +8760,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:02:36.245Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:02:36.245Z"
+      "firstSeenAt": "2026-12-16T21:02:36.245Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mpa-universitares-zentrum-bewegungsapparat-a-ksbl-liestal"
+        ],
+        "en": [
+          "mpa-universitares-zentrum-bewegungsapparat-a-ksbl-liestal"
+        ],
+        "fr": [
+          "mpa-universitares-zentrum-bewegungsapparat-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-ce7e4d869412",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-zentrum-herz-gefass-thorax-a-ksbl-liestal",
+      "slug": "dipl-infermieristica-centro-cuore-vessel-thorax-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-zentrum-herz-gefass-thorax-a-ksbl-liestal",
-        "it": "dipl-pflegefachfrau-pflegefachmann-zentrum-herz-gefass-thorax-a-ksbl-liestal",
-        "en": "dipl-pflegefachfrau-pflegefachmann-zentrum-herz-gefass-thorax-a-ksbl-liestal",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-zentrum-herz-gefass-thorax-a-ksbl-liestal"
+        "it": "dipl-infermieristica-centro-cuore-vessel-thorax-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "dipl-nursing-specialist-centre-heart-vessel-thorax-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "centre-specialise-en-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -8776,7 +8842,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:02:35.980Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:02:35.980Z"
+      "firstSeenAt": "2026-12-16T21:02:35.980Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-zentrum-herz-gefass-thorax-a-ksbl-liestal"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-zentrum-herz-gefass-thorax-a-ksbl-liestal"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-zentrum-herz-gefass-thorax-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-4699ecaa7b94",
@@ -9550,9 +9627,9 @@
     },
     {
       "id": "ksbl-13ae243aa0f9",
-      "slug": "formazione-professionale-expert-expert-ips-a-kantonsspital-baselland-ksbl-liestal-dd3d51a09e",
+      "slug": "formazione-professionale-expert-expert-ips-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
-        "it": "formazione-professionale-expert-expert-ips-a-kantonsspital-baselland-ksbl-liestal-dd3d51a09e",
+        "it": "formazione-professionale-expert-expert-ips-a-kantonsspital-baselland-ksbl-liestal",
         "en": "vocational-trainer-expert-expert-ips-a-kantonsspital-baselland-ksbl-liestal",
         "de": "berufsbildnerin-berufsbildner-expertin-experte-ips-a-ksbl-liestal",
         "fr": "entraineur-professionnel-expert-expert-ips-a-kantonsspital-baselland-ksbl-liestal"
@@ -9601,12 +9678,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "berufsbildnerin-berufsbildner-expertin-experte-ips-a-ksbl-liestal",
-        "formazione-professionale-expert-expert-ips-a-kantonsspital-baselland-ksbl-liestal"
+        "formazione-professionale-expert-expert-ips-a-kantonsspital-baselland-ksbl-liestal-dd3d51a09e"
       ],
       "previousSlugsByLocale": {
         "it": [
           "berufsbildnerin-berufsbildner-expertin-experte-ips-a-ksbl-liestal",
-          "formazione-professionale-expert-expert-ips-a-kantonsspital-baselland-ksbl-liestal"
+          "formazione-professionale-expert-expert-ips-a-kantonsspital-baselland-ksbl-liestal-dd3d51a09e"
         ],
         "en": [
           "berufsbildnerin-berufsbildner-expertin-experte-ips-a-ksbl-liestal"
