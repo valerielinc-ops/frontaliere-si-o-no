@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "id": "lever-standard",
+  "provider": "lever",
+  "source": "hand-built from the public structure of a standard lever form; no values, no employer",
+  "pageUrl": "https://jobs.lever.co/<slug>/<id>/apply",
+  "fields": [
+    {
+      "kind": "file",
+      "label": "Resume/CV",
+      "name": "resume",
+      "required": true,
+      "accept": ".pdf,.doc,.docx",
+      "expect": "upload:cv"
+    },
+    {
+      "kind": "text",
+      "label": "Full name",
+      "name": "name",
+      "required": true,
+      "expect": "identity:fullName"
+    },
+    {
+      "kind": "text",
+      "inputType": "email",
+      "label": "Email",
+      "name": "email",
+      "required": true,
+      "expect": "identity:email"
+    },
+    {
+      "kind": "text",
+      "inputType": "tel",
+      "label": "Phone",
+      "name": "phone",
+      "required": true,
+      "expect": "identity:phone"
+    },
+    {
+      "kind": "text",
+      "label": "Current location",
+      "name": "location",
+      "required": true,
+      "expect": "answer:Lugano"
+    },
+    {
+      "kind": "text",
+      "label": "Current company",
+      "name": "org",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "text",
+      "label": "LinkedIn URL",
+      "name": "urls[LinkedIn]",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "text",
+      "label": "GitHub URL",
+      "name": "urls[GitHub]",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "text",
+      "label": "Portfolio URL",
+      "name": "urls[Portfolio]",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "textarea",
+      "label": "Additional information",
+      "name": "comments",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "radio",
+      "label": "Will you now or in the future require visa sponsorship?",
+      "name": "cards[#][field#]",
+      "required": true,
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "expect": "ask"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "Submit application"
+    }
+  ]
+}

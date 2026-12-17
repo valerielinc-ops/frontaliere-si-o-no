@@ -23,6 +23,7 @@ import { documentsHeldAsked, yesOption } from '../../../../functions/src/lib/doc
 import { civilStatusCode, civilStatusCodes, civilStatusOption, isCivilStatusField } from '../../../../functions/src/lib/personalFacts.js';
 import { isIdentityEmailConfirmation } from '../../../../functions/src/lib/identityEmail.js';
 import { shapeFits } from './value-shape.mjs';
+import { withStandardFields } from './ats-form-rules.mjs';
 import {
   explicitLanguageEntries,
   explicitLanguageEntry,
@@ -815,6 +816,8 @@ const PHONE_CODE_FIELD_RE = new RegExp([
   // only as the complete field label, not merely before prose punctuation.
   String.raw`\b(?:phone|telephone|tel(?:ephone)?|telefon|t[ée]l[ée]phone|telefono|cellulare|natel)\b`,
   String.raw`^\s*handy(?:\s+(?:nummer|telefon|nr\.?))?\s*[:*]?\s*$`,
+  // The German compound captions («Telefonnummer», «Handynummer»): \btelefon\b does not see inside a compound.
+  String.raw`\b(?:telefon|mobiltelefon|handy)(?:nummer|nr\.?)(?![\p{L}])`,
   String.raw`\bmobile\s+(?:number|phone|nummer)\b`,
   String.raw`\bmobil(?:nummer|telefon)\b`,
   String.raw`^\s*(?:mobile|mobil)\s*[:*]?\s*$`,
@@ -2933,7 +2936,8 @@ export function holdsValue(field) {
  */
 export async function planPage({ snapshot, candidate, candidateLocale, codex, reuse = null }) {
   const fields = snapshot.fields.filter((field) => field.inputType !== 'password');
-  const guard = (raw) => guardPlan(raw, fields, candidate, { errors: snapshot.errors });
+  // The standard fields of the eight common ATSs the model left alone are added before the guards judge the plan (ats-form-rules.mjs).
+  const guard = (raw) => guardPlan(withStandardFields(raw, { snapshot, candidate, answerFor: candidateAnswerForField }), fields, candidate, { errors: snapshot.errors });
   const systemPrompt = planSystemPrompt(candidateLocale);
   const payload = planPayload({ snapshot, candidate });
   const ask = () => codex({
