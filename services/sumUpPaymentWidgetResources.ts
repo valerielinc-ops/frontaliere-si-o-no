@@ -1,5 +1,12 @@
 const SUMUP_SDK_SRC = 'https://gateway.sumup.com/gateway/ecom/card/v2/sdk.js';
 const SUMUP_GATEWAY_ORIGIN = 'https://gateway.sumup.com';
+// The widget talks to these hosts as well; the offer opens them early, before the card form is on screen.
+const SUMUP_PRECONNECT_ORIGINS = [
+  SUMUP_GATEWAY_ORIGIN,
+  'https://api.sumup.com',
+  'https://js.sumup.com',
+  'https://static.sumup.com',
+] as const;
 const SUMUP_GOOGLE_PAY_MERCHANT_ID_RC_KEY = 'SUMUP_GOOGLE_PAY_MERCHANT_ID';
 const SUMUP_GOOGLE_PAY_MERCHANT_NAME = 'Frontaliere Ticino';
 const SUMUP_GOOGLE_PAY_CONFIG_TIMEOUT_MS = 1500;
@@ -11,16 +18,21 @@ export interface SumUpGooglePayOptions {
 
 let sdkPromise: Promise<void> | null = null;
 let googlePayMerchantIdPromise: Promise<string> | null = null;
+// Set once the Google Pay lookup has finished: the form uses it when it is there, and never waits for it.
+let googlePayResolved: { options: SumUpGooglePayOptions } | null = null;
 
 function ensureSumUpPreconnect() {
-  if (typeof document === 'undefined'
-    || document.querySelector('link[data-sumup-preconnect="true"]')) return;
-
-  const link = document.createElement('link');
-  link.rel = 'preconnect';
-  link.href = SUMUP_GATEWAY_ORIGIN;
-  link.dataset.sumupPreconnect = 'true';
-  document.head.appendChild(link);
+  if (typeof document === 'undefined') return;
+  for (const origin of SUMUP_PRECONNECT_ORIGINS) {
+    if (document.querySelector(`link[data-sumup-preconnect="${origin}"]`)) continue;
+    const link = document.createElement('link');
+    link.rel = 'preconnect';
+    link.href = origin;
+    // The gateway serves the SDK and the card iframe, which load with CORS and credentials off.
+    if (origin !== SUMUP_GATEWAY_ORIGIN) link.crossOrigin = 'anonymous';
+    link.dataset.sumupPreconnect = origin;
+    document.head.appendChild(link);
+  }
 }
 
 function loadSumUpSdk(): Promise<void> {
@@ -70,6 +82,13 @@ function loadGooglePayMerchantId(): Promise<string> {
 }
 
 async function loadSumUpGooglePayOptions(): Promise<SumUpGooglePayOptions | undefined> {
+  const options = await lookupSumUpGooglePayOptions();
+  // Only a key that was found is kept: a read that came back empty (Remote Config not ready) is asked again.
+  if (options) googlePayResolved = { options };
+  return options;
+}
+
+async function lookupSumUpGooglePayOptions(): Promise<SumUpGooglePayOptions | undefined> {
   if (typeof window === 'undefined') return undefined;
   let timeoutId: number | undefined;
   try {
@@ -97,10 +116,16 @@ export async function loadSumUpPaymentWidgetResources(): Promise<{
   googlePay?: SumUpGooglePayOptions;
 }> {
   ensureSumUpPreconnect();
-  const [, googlePay] = await Promise.all([
-    loadSumUpSdk(),
-    loadSumUpGooglePayOptions(),
-  ]);
+  // The lookup starts now, in parallel with the SDK, but the card form does not wait for it: a slow Remote
+  // Config read used to hold the form back up to 1.5 s. When the key is not there yet, the form is mounted
+  // without the Google Pay button and is on screen already.
+  const lookup = googlePayResolved
+    ? Promise.resolve(googlePayResolved.options)
+    : loadSumUpGooglePayOptions().catch(() => undefined);
+  await loadSumUpSdk();
+  // What has arrived by now is used; a read still on the network is left behind (`race` keeps the lookup only
+  // when it has already settled).
+  const googlePay = await Promise.race([lookup, Promise.resolve(undefined)]);
   return { googlePay };
 }
 

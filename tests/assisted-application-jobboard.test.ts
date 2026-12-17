@@ -254,7 +254,8 @@ describe('assisted application JobBoard handoff', () => {
     // Any SumUp response that shows the payment was sent protects it from the late verdict.
     expect(jobBoardSource).toMatch(/if \(isAssistedPaymentStartedResponse\(type\)\) assistedPaymentStartedRef\.current = true;/);
     expect(jobBoardSource).toContain("trackAssistedApplicationEvent('assisted_application_checkout_ready'");
-    expect(jobBoardSource.match(/onReady=\{handleSumUpReady\}/g)).toHaveLength(2);
+    // The classic widget, the unified one, and the two-option card panel.
+    expect(jobBoardSource.match(/onReady=\{handleSumUpReady\}/g)).toHaveLength(3);
   });
 
   it('warms the checkout only where the paid offer is available, at idle and on the first press of Candidati', () => {

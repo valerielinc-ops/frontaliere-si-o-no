@@ -38,7 +38,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { employerCapKey } from '../../functions/src/lib/employerCap.js';
 import { isKnownAggregatorDomain } from './known-aggregator-domains.mjs';
-import { SPONTANEOUS_APPLICATION_RE } from './spontaneous-application.mjs';
+import { SPONTANEOUS_APPLICATION_RE, isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
 
 export const SPONTANEOUS_CHANNELS_SCHEMA_VERSION = 1;
 export const CHANNEL_STATUS = Object.freeze({ PENDING: 'pending', ACTIVE: 'active', INACTIVE: 'inactive' });
@@ -265,6 +265,74 @@ export function recordSpontaneousChannel(entry, { buffer = defaultBuffer } = {})
     seenInFeed: winner.seenInFeed || loser.seenInFeed,
   });
   return true;
+}
+
+/**
+ * Annota come avvistamento una voce spontanea nel formato di un annuncio. E'
+ * l'unico punto che traduce un annuncio in avvistamento: lo usano sia
+ * `mergeAndDeduplicate` sia `runStandardCrawlerPipeline` (via
+ * `divertSpontaneousJobs`). `seenInFeed` e' vero solo per le voci del feed di
+ * questo giro. Restituisce true se la voce e' stata annotata.
+ */
+export function recordSpontaneousJob(job, { sourceCrawler, seenInFeed = true, buffer = defaultBuffer } = {}) {
+  return recordSpontaneousChannel({
+    company: job?.company,
+    companyKey: job?.companyKey,
+    title: job?.title,
+    url: job?.url,
+    location: job?.location,
+    sourceCrawler,
+    seenInFeed,
+  }, { buffer });
+}
+
+/**
+ * Toglie da un elenco di annunci le voci con titolo spontaneo e le annota nel
+ * canale. Non tocca gli oggetti ne' l'ordine di quelli che restano.
+ * `isSeenInFeed(job)` dice se la voce viene dal feed di questo giro (default: si').
+ * @returns {{kept: object[], diverted: Array<{job: object, recorded: boolean}>, channels: number}}
+ *   `channels`: datori distinti annotati dal crawler in questo giro (buffer incluso).
+ */
+export function divertSpontaneousJobs(jobs, { sourceCrawler, isSeenInFeed = () => true, buffer = defaultBuffer } = {}) {
+  const kept = [];
+  const diverted = [];
+  for (const job of Array.isArray(jobs) ? jobs : []) {
+    if (!isSpontaneousApplicationTitle(job?.title)) {
+      kept.push(job);
+      continue;
+    }
+    diverted.push({
+      job,
+      recorded: recordSpontaneousJob(job, { sourceCrawler, seenInFeed: Boolean(isSeenInFeed(job)), buffer }),
+    });
+  }
+  const channels = diverted.length > 0
+    ? pendingSpontaneousSightings({ sourceCrawler, buffer }).length
+    : 0;
+  return { kept, diverted, channels };
+}
+
+export const SPONTANEOUS_PROOF_REASON = 'spontaneous-application-channel';
+
+/**
+ * Prova per la protezione sui cali: solo gli annunci rimossi che (a) hanno un
+ * titolo spontaneo e (b) corrispondono a una voce tolta e registrata nel canale.
+ * Un calo vero nello stesso giro non ha questa prova e resta sotto la
+ * verifica alla fonte. Il formato e' quello di `housekeepingProof`.
+ */
+export function buildSpontaneousHousekeepingProof(removedJobs = [], diverted = [], keyOfJob = (job) => job?.url) {
+  const keys = new Set();
+  for (const { job, recorded } of diverted) {
+    if (!recorded) continue;
+    for (const key of [keyOfJob(job), job?.url]) if (key) keys.add(key);
+  }
+  if (keys.size === 0) return [];
+  return (Array.isArray(removedJobs) ? removedJobs : [])
+    .filter((job) => job?.slug
+      && typeof job.url === 'string' && job.url.trim()
+      && isSpontaneousApplicationTitle(job.title)
+      && (keys.has(keyOfJob(job)) || keys.has(job.url)))
+    .map((job) => ({ job, reason: SPONTANEOUS_PROOF_REASON, definitive: true }));
 }
 
 /** Avvistamenti non ancora scritti, di un crawler o di tutti. */

@@ -1,0 +1,27 @@
+{
+  "companyKey": "work24-com",
+  "companyName": "work24.com ag",
+  "companyHost": "work24.com",
+  "verifiedEmployerDomain": "work24.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.work24.com/fuer-stellensuchende/jobs/"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 160,
+  "sampleTitles": [
+    "Rangierdienstmitarbeiter/in in Hägendorf 4600 Olten per sofort oder nach Vereinbarung",
+    "Elektriker (m/w/d) in Winterthur gesucht 8404 Winterthur per sofort oder nach Vereinbarung",
+    "Fassadenmonteur/in (m/w/d) – Deine Chance im Metallbau 8580 Amriswil per sofort oder nach Vereinbarung",
+    "Rangierdienstmitarbeiter/in in Hägendorf 4600 Olten per sofort oder nach Vereinbarung",
+    "Produktionsmitarbeiter/in 8590 Romanshorn per sofort oder nach Vereinbarung"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-17T12:40:49.364Z",
+  "candidateKey": "work24-com@rorschach"
+}

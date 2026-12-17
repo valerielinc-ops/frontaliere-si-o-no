@@ -3356,3 +3356,17 @@ main.seo-static-content .fuel-map-ssr-description {
     [data-ft-article-reading] [data-ft-article-body] { padding-inline: 3px; }
   }
 }
+
+/* Compact SumUp card form (offer and order page). SumUp's markers (`data-sumup-id`) are stable names; if they
+   change these rules match nothing and the form is SumUp's own. The card logos stay. Measured in the sandbox
+   on 17-12-2026: 297 px instead of 490 px at 390 px of width, expiry and security code side by side at 320 px. */
+.sumup-compact [data-sumup-id="widget__container"] { padding: 12px 12px 4px !important; }
+.sumup-compact [data-sumup-id="widget_header__title"] { display: none !important; }
+.sumup-compact [data-sumup-id="widget_header__icon"] { height: 24px !important; margin: 0 0 8px !important; }
+.sumup-compact [data-sumup-id="widget_header__icon"] img { height: 22px !important; width: auto !important; }
+.sumup-compact [data-sumup-id^="hostedfield--"] { height: auto !important; min-height: 0 !important; margin: 0 0 10px !important; padding: 0 !important; }
+.sumup-compact fieldset:has(> [data-sumup-id^="hostedfield--cardholder_expira"]) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  column-gap: 10px !important;
+}
