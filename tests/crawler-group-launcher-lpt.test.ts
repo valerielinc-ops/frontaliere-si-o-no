@@ -5,6 +5,9 @@ import {
   loadGroupPlan,
   loadMemberDurations,
   lptOrder,
+  runGroup,
+  stripRelayEnv,
+  stripRelayLines,
 } from '../scripts/ci/crawler-group-launcher.mjs';
 import { _resetStepTiming, stepTiming } from '../scripts/lib/step-timing.mjs';
 
@@ -55,6 +58,19 @@ describe('ordine di lancio LPT', () => {
 });
 
 describe('finestra di lancio', () => {
+  it('rimuove lo slot privato dal corpo di lancio generato per stadt-chur', () => {
+    const relay = loadGroupPlan('14').members.find((entry: { slug: string }) => entry.slug === 'stadt-chur');
+    expect(relay?.launch.run).toContain("export CRAWLER_LAUNCH_RELAY_SLOT='relay-stadt-chur.lock'");
+    expect(stripRelayLines(relay!.launch.run)).not.toContain('CRAWLER_LAUNCH_RELAY_SLOT');
+    expect(stripRelayEnv(relay!.launch.env ?? {})).not.toHaveProperty('CRAWLER_LAUNCH_RELAY_SLOT');
+  });
+
+  it('runGroup passa il corpo di lancio a stripRelayLines nella finestra', () => {
+    expect(runGroup.toString()).toMatch(
+      /launchInWindow\(\{\s*members:\s*launchOrder,\s*windowSize,\s*launch:\s*\(member\)\s*=>\s*execute\(member\.launch,\s*\{[^\n]*\brun:\s*stripRelayLines\(member\.launch\.run\)/u,
+    );
+  });
+
   it('non tiene mai piu\' di `windowSize` membri senza risultato e lancia nell\'ordine dato', async () => {
     const finishAfter: Record<string, number> = { b: 5, e: 2, d: 3, a: 1, c: 1 };
     const launchedAt: Record<string, number> = {};

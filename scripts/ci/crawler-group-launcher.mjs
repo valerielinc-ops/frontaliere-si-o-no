@@ -547,6 +547,10 @@ export async function runGroup({
   const launchOrder = lptEnabled ? lptOrder(activeMembers) : activeMembers;
   const memberStateDir = path.join(tempDir, 'crawler-generation', `group-${groupId}`);
   const windowSize = lptEnabled ? Number.parseInt(baseEnv.CRAWLER_GROUP_MAX_PARALLEL, 10) : NaN;
+  // Ogni membro passa per stripRelayLines, che rimuove l'export dello slot privato del relay.
+  // Con l'ambiente del runner privo di slot relay, tutti i worker usano quindi
+  // il pool condiviso e la finestra conta ogni membro.
+  // Se il launcher mantenesse lo slot privato, la finestra dovrebbe escludere quei membri.
   const launchedWindow = await launchInWindow({
     members: launchOrder,
     windowSize,
