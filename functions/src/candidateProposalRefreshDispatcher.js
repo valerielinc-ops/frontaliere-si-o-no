@@ -14,6 +14,18 @@ export const CANDIDATE_PROPOSAL_REFRESH_GLOBAL_LEASE_MS = (CANDIDATE_PROPOSAL_WO
 
 const PROFILE_COLLECTION = 'user_cv_profiles';
 
+/** @typedef {number | (() => number)} CandidateProposalClock */
+
+/**
+ * @typedef {Omit<Partial<Parameters<typeof runCandidateApplicationProposal>[0]>, 'now'> & {
+ *   db: Parameters<typeof runCandidateApplicationProposal>[0]['db'],
+ *   run?: (args: Parameters<typeof runCandidateApplicationProposal>[0]) => ReturnType<typeof runCandidateApplicationProposal>,
+ *   now?: CandidateProposalClock,
+ *   batchSize?: number,
+ *   leaseMs?: number,
+ * }} CandidateProposalRefreshDispatcherOptions
+ */
+
 function readClock(now) {
   const value = typeof now === 'function' ? now() : now;
   if (!Number.isSafeInteger(value) || value < 0) throw new Error('candidate_proposal_invalid_clock');
@@ -82,6 +94,7 @@ function nextBatch(expired, pending, batchSize) {
  * Drains a bounded batch from the durable profile state. The global lease
  * prevents overlapping scheduler invocations, and the existing per-profile
  * lease remains the authority for each worker claim.
+ * @param {CandidateProposalRefreshDispatcherOptions} options
  */
 export async function dispatchCandidateProposalRefreshBatch({
   db,
