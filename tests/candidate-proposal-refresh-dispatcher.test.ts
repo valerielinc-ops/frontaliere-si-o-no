@@ -19,6 +19,18 @@ function matches(record: Record<string, any> | undefined, path: string, operator
   return false;
 }
 
+function cloneFirestoreValue(value: any): any {
+  if (value && typeof value === 'object' && typeof value.toMillis === 'function') {
+    const millis = value.toMillis();
+    return { toMillis: () => millis };
+  }
+  if (Array.isArray(value)) return value.map(cloneFirestoreValue);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, nested]) => [key, cloneFirestoreValue(nested)]));
+  }
+  return value;
+}
+
 function proposalProfile(userId: string, status: 'pending' | 'working' | 'done' = 'pending', patch = {}) {
   return {
     userId,
@@ -35,7 +47,7 @@ function proposalProfile(userId: string, status: 'pending' | 'working' | 'done' 
 
 function makeDb(seed: Record<string, Record<string, any>>) {
   const records = new Map<string, Map<string, Record<string, any>>>();
-  const profileRecords = new Map(Object.entries(seed).map(([id, value]) => [id, structuredClone(value)]));
+  const profileRecords = new Map(Object.entries(seed).map(([id, value]) => [id, cloneFirestoreValue(value)]));
   records.set('user_cv_profiles', profileRecords);
   let transactionChain = Promise.resolve();
 
@@ -49,7 +61,7 @@ function makeDb(seed: Record<string, Record<string, any>>) {
         id: reference.id,
         ref: reference,
         exists: value !== undefined,
-        data: () => structuredClone(value),
+        data: () => cloneFirestoreValue(value),
       };
     };
     const query = (filters: Array<[string, string, unknown]> = [], sort?: [string, 'asc' | 'desc'], take = Infinity) => ({
@@ -88,18 +100,18 @@ function makeDb(seed: Record<string, Record<string, any>>) {
             return {
               id: reference.id,
               exists: value !== undefined,
-              data: () => structuredClone(value),
+              data: () => cloneFirestoreValue(value),
             };
           },
           set: (reference: { collection: string; id: string }, value: Record<string, any>) => {
             const target = records.get(reference.collection) || new Map();
-            target.set(reference.id, structuredClone(value));
+            target.set(reference.id, cloneFirestoreValue(value));
             records.set(reference.collection, target);
           },
           update: (reference: { collection: string; id: string }, patch: Record<string, any>) => {
             const target = records.get(reference.collection) || new Map();
             const current = target.get(reference.id) || {};
-            target.set(reference.id, { ...current, ...structuredClone(patch) });
+            target.set(reference.id, { ...current, ...cloneFirestoreValue(patch) });
             records.set(reference.collection, target);
           },
           delete: (reference: { collection: string; id: string }) => records.get(reference.collection)?.delete(reference.id),
@@ -108,9 +120,9 @@ function makeDb(seed: Record<string, Record<string, any>>) {
         release();
       }
     },
-    read: (collectionName: string, id: string) => structuredClone(records.get(collectionName)?.get(id)),
+    read: (collectionName: string, id: string) => cloneFirestoreValue(records.get(collectionName)?.get(id)),
     list: (collectionName: string) => [...(records.get(collectionName) || new Map()).entries()]
-      .map(([id, value]) => [id, structuredClone(value)] as const),
+      .map(([id, value]) => [id, cloneFirestoreValue(value)] as const),
   };
   return db;
 }
@@ -149,9 +161,7 @@ it('makes overlapping ticks a fast no-op while the global lease is held', async 
   const db = makeDb(Object.fromEntries(Array.from({ length: 6 }, (_, index) => [
     `owner-${index}`, proposalProfile(`owner-${index}`),
   ])));
-  let enter!: () => void;
   let unblock!: () => void;
-  const entered = new Promise<void>(resolve => { enter = resolve; });
   const blocked = new Promise<void>(resolve => { unblock = resolve; });
   let active = 0;
   let peak = 0;
@@ -160,7 +170,6 @@ it('makes overlapping ticks a fast no-op while the global lease is held', async 
     active += 1;
     peak = Math.max(peak, active);
     enteredCount += 1;
-    if (enteredCount === CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE) enter();
     await blocked;
     active -= 1;
     return { status: 'done', proposed: false, emailed: false };
@@ -226,6 +235,31 @@ it('retires a stale ineligible request transactionally and does not select it on
     acquired: true, scanned: 0, processed: 0,
   });
   expect(run).toHaveBeenCalledOnce();
+});
+
+it.each([
+  ['NaN', Number.NaN],
+  ['Timestamp-like value', { toMillis: () => now - 100 }],
+])('retires an unchanged malformed %s schedule without leaving it pending', async (_label, scheduledAt) => {
+  const db = makeDb({
+    malformed: proposalProfile('malformed', 'pending', {
+      proposalRefresh: { scheduledAt, attempts: 0, status: 'pending' },
+    }),
+  });
+  const run = vi.fn();
+
+  await expect(dispatchCandidateProposalRefreshBatch({ db, run, now })).resolves.toMatchObject({
+    acquired: true, scanned: 1, processed: 0, stale: 1,
+  });
+  const retired = db.read('user_cv_profiles', 'malformed')?.proposalRefresh;
+  expect(retired.status).toBe('failed');
+  if (typeof scheduledAt === 'number') expect(Number.isNaN(retired.scheduledAt)).toBe(true);
+  else expect(retired.scheduledAt.toMillis()).toBe(now - 100);
+  expect(run).not.toHaveBeenCalled();
+
+  await expect(dispatchCandidateProposalRefreshBatch({ db, run, now: now + 5 * 60_000 })).resolves.toMatchObject({
+    acquired: true, scanned: 0,
+  });
 });
 
 it('keeps failed profiles pending, continues peers, and retries them on a later scheduler tick', async () => {

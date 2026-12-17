@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { CONCIERGE_ELIGIBILITY_VERSION, normalizeConciergeJobRecord, preflightExistingCvEligibility } from './applicationConciergeEligibility.js';
 import { conciergeMatchingWork, explicitlyClosedJob, fetchConciergeJobIndex, rankConciergeJobs, rankingFeaturesForJob } from './applicationConciergeMatching.js';
 import { APPLICATION_CONCIERGE_MATCHING_VERSION, APPLICATION_CONCIERGE_SERVICES_COLLECTION } from './applicationConciergeConstants.js';
@@ -212,6 +213,14 @@ export function isCandidateProposalRefreshEligible(profile, userId) {
   return canRefreshProfile(profile, userId);
 }
 
+function sameProposalSchedule(current, observed) {
+  if (Object.is(current, observed)) return true;
+  const currentMillis = current instanceof Date ? current.getTime() : current?.toMillis?.();
+  const observedMillis = observed instanceof Date ? observed.getTime() : observed?.toMillis?.();
+  if (Number.isSafeInteger(currentMillis) && currentMillis === observedMillis) return true;
+  return isDeepStrictEqual(current, observed);
+}
+
 export async function retireIneligibleCandidateProposalRefresh({
   db, userId, scheduledAt, now = Date.now, force = false,
 }) {
@@ -219,7 +228,7 @@ export async function retireIneligibleCandidateProposalRefresh({
   return db.runTransaction(async tx => {
     const profile = (await tx.get(ref)).data();
     const refresh = profile?.proposalRefresh;
-    if (refresh?.scheduledAt !== scheduledAt || !['pending', 'working'].includes(refresh.status)
+    if (!sameProposalSchedule(refresh?.scheduledAt, scheduledAt) || !['pending', 'working'].includes(refresh.status)
       || (refresh.status === 'working' && refresh.leaseUntil > now())) return false;
     if (!force && canRefreshProfile(profile, userId)) return false;
     const proposalRefresh = {
