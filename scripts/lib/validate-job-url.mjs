@@ -338,9 +338,13 @@ async function readResponseText(response, setCleanup, deadlineSignal) {
  * @param {number} [options.timeoutMs]    - Request timeout
  * @param {string} [options.userAgent]    - User-Agent header
  * @param {string} [options.id]           - Pass-through job ID for result
+ * @param {(url: string, html: string) => Promise<{ confidence: number|null }|null>} [options.closedHint]
+ *   Optional (default: absent, behaviour unchanged). Asked only for a page the rules call open; an answer is
+ *   a suspicion carried apart in `modelHint` / `modelConfidence`, never a verdict. Only the crawler callers
+ *   pass it (scripts/lib/job-classifier.mjs `closedHint`); this module reads no environment for it.
  * @returns {Promise<ValidationResult>}
  */
-export async function validateJobUrl(rawUrl, { timeoutMs, userAgent, id } = {}) {
+export async function validateJobUrl(rawUrl, { timeoutMs, userAgent, id, closedHint } = {}) {
   // A scheme-less row (`med-ipersonal.ch/jobs/1`) reaches here since #7721/#7758
   // claimed it back from the keyless fallback. Fetched as-is it throws on the
   // SHAPE and lands in the `network-error` fail-open branch: a "still live"
@@ -469,6 +473,15 @@ export async function validateJobUrl(rawUrl, { timeoutMs, userAgent, id } = {}) 
         return { id, valid: true, status: res.status, reason: 'authwall' };
       }
 
+      // Model check (shadow|on, off by default): a page the rules call open that still hints at a closure.
+      // The verdict stays `valid: true`: a model judgement must never remove a posting, here or through
+      // cleanup-jobs / the publish-time check, which act on `valid: false` only. The suspicion travels in
+      // `modelHint` / `modelConfidence`, which no removal branch reads (tests/job-classifier.test.ts).
+      const suspicion = typeof closedHint === 'function' ? await Promise.resolve(closedHint(url, text)).catch(() => null) : null;
+      if (suspicion) {
+        return { id, valid: true, status: res.status, reason: 'ok', modelHint: 'closed', modelConfidence: suspicion.confidence };
+      }
+
       return { id, valid: true, status: res.status, reason: 'ok' };
     } catch (err) {
       // Fail-open on network/timeout errors
@@ -512,7 +525,7 @@ export function isFreshProtected(job, freshHours) {
  * @param {string} [options.userAgent]     - User-Agent header
  * @returns {Promise<ValidationResult[]>}
  */
-export async function validateJobUrls(jobs, { concurrency, timeoutMs, userAgent } = {}) {
+export async function validateJobUrls(jobs, { concurrency, timeoutMs, userAgent, closedHint } = {}) {
   const maxConcurrency = concurrency || DEFAULT_CONCURRENCY;
   const results = [];
   let index = 0;
@@ -526,6 +539,7 @@ export async function validateJobUrls(jobs, { concurrency, timeoutMs, userAgent 
         timeoutMs,
         userAgent,
         id: job.id,
+        closedHint,
       });
     }
   }

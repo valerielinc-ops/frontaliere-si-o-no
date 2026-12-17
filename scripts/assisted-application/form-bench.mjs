@@ -47,7 +47,7 @@ export async function main(argv = process.argv.slice(2), { out = (text) => conso
     const snapshot = JSON.parse(readFileSync(positionals[0], 'utf8'));
     const redact = String(values.redact || '').split(',').map((item) => item.trim()).filter(Boolean);
     const made = anonymizeSnapshot(snapshot, { id: values.id, provider: values.provider || '', redact });
-    const problems = assertAnonymous(made, { blocklist: loadBlocklist(values.blocklist) });
+    const problems = assertAnonymous(made, { blocklist: loadBlocklist(values.blocklist), redact });
     if (problems.length) throw new Error(`not anonymous, nothing written: ${problems.slice(0, 8).join('; ')}`);
     const text = `${JSON.stringify(made, null, 2)}\n`;
     if (!values.out) { out(text.trimEnd()); return made; }

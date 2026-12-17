@@ -466,7 +466,9 @@ describe('runPool', () => {
 
   it('un worker che non aspetta mai la rete non tiene il ciclo di eventi in un\'unica catena di microtask', async () => {
     let timerRanAt = -1;
-    setTimeout(() => { timerRanAt = processed; }, 0);
+    // setImmediate, non setTimeout(…, 0): quest'ultimo aspetta almeno 1 ms e su una macchina veloce i 200
+    // elementi finiscono prima. Un macrotask gia' in coda parte al primo giro ceduto da runPool (setImmediate).
+    setImmediate(() => { timerRanAt = processed; });
     let processed = 0;
     // Lavoro puramente sincrono, come il post-processing con le pagine in cache.
     await runPool(Array.from({ length: 200 }, (_, i) => i), async () => { processed += 1; }, { concurrency: 8 });
