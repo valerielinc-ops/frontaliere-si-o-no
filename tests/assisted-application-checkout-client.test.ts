@@ -1,7 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  ASSISTED_CHECKOUT_WARM_INTERVAL_MS,
+  checkAssistedApplicationFit,
   createAssistedApplicationCheckout,
   getAssistedApplicationCheckoutErrorCode,
+  isAssistedPaymentStartedResponse,
+  shouldReplacePaymentWithFitVerdict,
+  warmAssistedApplicationCheckout,
 } from '../services/assistedApplicationCheckout';
 
 const fetchMock = vi.fn(async () => ({
@@ -158,5 +163,78 @@ describe('assisted application checkout client idempotency', () => {
       uid: 'user-client-fit-second',
       getIdToken: vi.fn(async () => 'good-token'),
     })).resolves.toBeDefined();
+  });
+});
+
+describe('assisted application fit verdict on the client', () => {
+  const user = { getIdToken: vi.fn(async () => 'good-token') };
+  const fitInput = { jobId: 'job-client-1', jobUrl: input.jobUrl, jobTitle: input.jobTitle, companyName: input.companyName };
+
+  it('returns the bounded public gaps of an incompatible verdict', async () => {
+    fetchMock.mockImplementationOnce(async () => ({
+      ok: true,
+      json: async () => ({
+        ok: true,
+        status: 'incompatible',
+        gaps: [{ requirement: 'German B2', quote: 'German B2 required', status: 'missing', private: 'drop me' }],
+      }),
+    }));
+    await expect(checkAssistedApplicationFit(fitInput, user)).resolves.toEqual({
+      status: 'incompatible',
+      gaps: [{ requirement: 'German B2', quote: 'German B2 required', status: 'missing' }],
+    });
+    const init = fetchMock.mock.calls.at(-1)?.[1] as RequestInit;
+    expect(String(fetchMock.mock.calls.at(-1)?.[0])).toMatch(/\/checkAssistedApplicationFit$/);
+    expect(init.headers).toMatchObject({ Authorization: 'Bearer good-token' });
+  });
+
+  it('never throws and never blocks: errors, rate limits and doubt are unverified', async () => {
+    fetchMock.mockImplementationOnce(async () => { throw new Error('offline'); });
+    await expect(checkAssistedApplicationFit(fitInput, user)).resolves.toEqual({ status: 'unverified', gaps: [] });
+    fetchMock.mockImplementationOnce(async () => ({ ok: false, status: 429, json: async () => ({ ok: false, error: 'too_many_requests' }) }));
+    await expect(checkAssistedApplicationFit(fitInput, user)).resolves.toEqual({ status: 'unverified', gaps: [] });
+    fetchMock.mockImplementationOnce(async () => ({ ok: true, json: async () => ({ ok: true, status: 'unverified', gaps: [] }) }));
+    await expect(checkAssistedApplicationFit(fitInput, user)).resolves.toEqual({ status: 'unverified', gaps: [] });
+    await expect(checkAssistedApplicationFit(fitInput, { getIdToken: async () => { throw new Error('auth'); } }))
+      .resolves.toEqual({ status: 'unverified', gaps: [] });
+  });
+
+  it('replaces the payment form only while the payment has not started', () => {
+    expect(shouldReplacePaymentWithFitVerdict('incompatible', false)).toBe(true);
+    expect(shouldReplacePaymentWithFitVerdict('incompatible', true)).toBe(false);
+    expect(shouldReplacePaymentWithFitVerdict('compatible', false)).toBe(false);
+    expect(shouldReplacePaymentWithFitVerdict('unverified', false)).toBe(false);
+    for (const type of ['sent', 'auth-screen', 'success']) expect(isAssistedPaymentStartedResponse(type)).toBe(true);
+    for (const type of ['invalid', 'fail', 'error']) expect(isAssistedPaymentStartedResponse(type)).toBe(false);
+  });
+});
+
+describe('assisted application checkout warm-up', () => {
+  const storage = new Map<string, string>();
+
+  beforeEach(() => {
+    storage.clear();
+    vi.stubGlobal('window', {
+      sessionStorage: { getItem: (key: string) => storage.get(key) ?? null, setItem: (key: string, value: string) => { storage.set(key, value); } },
+    });
+    vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15', webdriver: false });
+  });
+
+  it('pings the function with a no-cors GET, at most once every 10 minutes', () => {
+    const start = 4_000_000_000_000;
+    expect(warmAssistedApplicationCheckout(start)).toBe(true);
+    expect(warmAssistedApplicationCheckout(start + 1000)).toBe(false);
+    expect(warmAssistedApplicationCheckout(start + ASSISTED_CHECKOUT_WARM_INTERVAL_MS - 1)).toBe(false);
+    expect(warmAssistedApplicationCheckout(start + ASSISTED_CHECKOUT_WARM_INTERVAL_MS)).toBe(true);
+    const pings = fetchMock.mock.calls.filter(([url]) => String(url).endsWith('/createAssistedApplicationCheckout'));
+    expect(pings).toHaveLength(2);
+    expect(pings[0][1]).toMatchObject({ method: 'GET', mode: 'no-cors', credentials: 'omit' });
+  });
+
+  it('stays quiet for bots', () => {
+    vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', webdriver: false });
+    fetchMock.mockClear();
+    expect(warmAssistedApplicationCheckout(4_100_000_000_000)).toBe(false);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

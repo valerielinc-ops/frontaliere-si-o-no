@@ -257,6 +257,9 @@ export const ASSISTED_APPLICATION_EVENT_NAMES = [
   'checkout_resumed',
   'checkout_completed',
   'checkout_failed',
+  // Milliseconds from the open offer to the payment widget ready (`ready_ms`), of the checkout function alone
+  // (`function_ms`) and from the checkout start (`checkout_ms`).
+  'assisted_application_checkout_ready',
   'consent_confirmed',
   'cv_upload_started',
   'cv_upload_completed',

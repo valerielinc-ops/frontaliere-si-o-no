@@ -15,6 +15,9 @@ export const CREATE_CONSULTING_CHECKOUT_URL = `${FUNCTIONS_BASE}/createConsultin
 /** Stripe Checkout Session creation for the €2.99 assisted-application flow. */
 export const CREATE_ASSISTED_APPLICATION_CHECKOUT_URL = `${FUNCTIONS_BASE}/createAssistedApplicationCheckout`;
 
+/** CV-vs-posting fit analysis of an open paid offer; the checkout only reads its cached verdict. */
+export const CHECK_ASSISTED_APPLICATION_FIT_URL = `${FUNCTIONS_BASE}/checkAssistedApplicationFit`;
+
 /** Authenticated endpoint that re-checks and resumes an unpaid assisted application. */
 export const RESUME_ASSISTED_APPLICATION_PAYMENT_URL = `${FUNCTIONS_BASE}/resumeAssistedApplicationPayment`;
 

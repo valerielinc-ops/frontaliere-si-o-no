@@ -1178,6 +1178,15 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Owner-private cache of the CV-vs-posting fit verdict (and the hourly analysis counter) of the
+    // one-off assisted application. Admin SDK only; deleted with the account.
+    match /assisted_application_fit_checks/{uid} {
+      allow read, write: if false;
+      match /verdicts/{postingHash} {
+        allow read, write: if false;
+      }
+    }
+
     // Per-ad analytics counters (views, apply clicks). Public increment like
     // job_views/article_views; owner reads aggregates in the dashboard.
     match /publisher_job_events/{jobId} {
