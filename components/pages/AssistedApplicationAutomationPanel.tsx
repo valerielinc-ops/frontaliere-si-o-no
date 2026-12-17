@@ -14,6 +14,7 @@ import { sentSummaryIt } from '@/services/assistedApplicationSentRecord';
 import { normalizeExternalJobDetailUrl } from '@/services/jobApplicationDestination';
 import { useAdminConfirm } from '@/components/admin/ui/AdminConfirmDialog';
 import { isCaptchaPortalHold, portalRetryDueAt } from '../../functions/src/assistedApplicationPortalRetryPolicy.js';
+import { isAssistedApplicationOrderActive } from '../../functions/src/assistedApplicationConstants.js';
 
 /**
  * Owner view of the automated assisted application for one order: flow
@@ -527,7 +528,7 @@ export default function AssistedApplicationAutomationPanel({
   const repairingFacts = (flow?.heldBy || []).some((held) => ['fact_check', 'fact_check_not_acknowledged'].includes(held));
   // Not blocking: words echoed from the posting, filler phrases, a letter out of 150-380 words.
   const advisories = draft?.factCheck?.advisories || [];
-  const canUpload = order.paymentStatus === 'paid' && ['awaiting_upload', 'ready_for_manual_submission', 'in_progress', 'blocked'].includes(order.submissionStatus);
+  const canUpload = isAssistedApplicationOrderActive(order) && ['awaiting_upload', 'ready_for_manual_submission', 'in_progress', 'blocked'].includes(order.submissionStatus);
 
   return (
     <details className="mt-4 rounded-stripe border border-edge bg-surface-alt p-4">

@@ -57,7 +57,9 @@ function fixture(orders: Record<string, unknown>[], flow?: ReturnType<typeof own
     pages.push(size);
     return { docs: docs.slice(offset, offset + size) };
   }
-  const where = vi.fn(() => query);
+  // The fixture orders all sit under `paid`; the other active states (card registered, failed charge) have none here.
+  const emptyQuery = { orderBy: () => emptyQuery, select: () => emptyQuery, startAfter: () => emptyQuery, limit: () => ({ docs: [] }) };
+  const where = vi.fn((_field: string, _operator: string, status: string) => (status === 'paid' ? query : emptyQuery));
   const doc = vi.fn(() => ({ set }));
   const db = {
     collection: vi.fn((name: string) => {
@@ -203,7 +205,10 @@ describe('assisted application SLA report I/O', () => {
     );
     const gh = vi.fn();
     const report = await runReport(parseArgs(['--json'], {}), { ...dependencies, nowMs: now, gh });
-    expect(dependencies.where).toHaveBeenCalledWith('paymentStatus', '==', 'paid');
+    // One equality query per active payment status keeps the single-field index (no composite one needed).
+    expect(dependencies.where.mock.calls).toEqual([
+      ['paymentStatus', '==', 'paid'], ['paymentStatus', '==', 'authorized'], ['paymentStatus', '==', 'charge_failed'],
+    ]);
     expect(dependencies.query.orderBy).toHaveBeenCalledWith('document-id');
     const fields = dependencies.query.select.mock.calls.flat();
     expect(fields).toContain('paymentProvider');

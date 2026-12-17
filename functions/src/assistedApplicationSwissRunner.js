@@ -25,7 +25,7 @@
  * opaque order ids, modes, rounds and times are stored; nothing personal.
  */
 
-import { ASSISTED_APPLICATIONS_COLLECTION } from './assistedApplicationConstants.js';
+import { ASSISTED_APPLICATIONS_COLLECTION, canStartAssistedApplicationWork } from './assistedApplicationConstants.js';
 
 export const SWISS_EGRESS = 'ch';
 export const SWISS_EGRESS_COUNTRY = 'CH';
@@ -130,7 +130,7 @@ export function swissRunnerAvailability(heartbeats, nowMs = Date.now()) {
  */
 export function localDispatchStaleReason(item, flow, order) {
   if (!item || !LOCAL_MODES.has(item.mode)) return 'request_invalid';
-  if (!order || order.paymentStatus !== 'paid') return 'order_not_paid';
+  if (!order || !canStartAssistedApplicationWork(order)) return 'order_not_paid';
   if (order.withdrawnAt || order.purgingAt || order.purgedAt) return 'order_closed';
   if (['submitted', 'withdrawn', 'refunded'].includes(order.submissionStatus)) return 'order_closed';
   if (['pending', 'succeeded', 'refunded'].includes(order.refundStatus)) return 'refund';

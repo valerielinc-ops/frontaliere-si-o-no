@@ -45,6 +45,8 @@ import {
   ASSISTED_APPLICATION_ADMIN_STATUS_SET,
   ASSISTED_APPLICATION_ORDER_ID_RE,
   hasAssistedApplicationConsent,
+  isAssistedApplicationOrderActive,
+  canStartAssistedApplicationWork,
 } from './assistedApplicationConstants.js';
 
 export { ASSISTED_APPLICATION_ADMIN_STATUSES };
@@ -273,7 +275,7 @@ const CANDIDATE_SUBMITTED_STATUSES = new Set([
 function candidatePageStateFor(order) {
   const submissionStatus = statusFor(order);
   if (CANDIDATE_SUBMITTED_STATUSES.has(submissionStatus)) return 'submitted';
-  if (order?.paymentStatus === 'paid') return 'paid';
+  if (isAssistedApplicationOrderActive(order)) return 'paid';
   if (order?.paymentStatus === 'failed' || order?.paymentStatus === 'refunded') return 'error';
   return 'pending';
 }
@@ -338,7 +340,7 @@ export async function handleListAssistedApplications(db, status = null, billingM
       if (data.billingMode !== billingMode) return false;
     } else if (data.billingMode === 'application_concierge') return false;
     const submissionStatus = statusFor(data);
-    const isPaidOrder = data.paymentStatus === 'paid';
+    const isPaidOrder = isAssistedApplicationOrderActive(data);
     const isRefundedOrder = submissionStatus === 'refunded' && data.paymentStatus === 'refunded';
     return (status ? submissionStatus === status : ASSISTED_APPLICATION_ADMIN_STATUSES.includes(submissionStatus))
       && (isPaidOrder || isRefundedOrder);
@@ -438,7 +440,7 @@ async function handleTransition(db, raw, adminEmail) {
       const current = snapshot.data() || {};
       automated = Boolean(current.automationState);
       const fromStatus = statusFor(current);
-      if (current.paymentStatus !== 'paid') {
+      if (!isAssistedApplicationOrderActive(current)) {
         throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
       }
       if (current.refundStatus === 'pending') {
@@ -930,7 +932,7 @@ function assertReopenEligibility({ order, flow, draft, submission, orderId, mark
   }
   if (previous?.status === 'pending') throw new AssistedApplicationAdminError('reopen_in_progress', 409);
   if (order.billingMode === 'application_concierge') throw new AssistedApplicationAdminError('concierge_reopen_not_supported', 409);
-  if (order.paymentStatus !== 'paid') throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
+  if (!canStartAssistedApplicationWork(order)) throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
   if (order.submissionStatus !== 'withdrawn' || !order.withdrawnAt || flow?.state !== 'withdrawn') {
     throw new AssistedApplicationAdminError('reopen_unavailable', 409);
   }
@@ -1093,7 +1095,7 @@ async function handleOwnerCvUpload(db, raw, adminEmail) {
   const snapshot = await orderRef.get();
   if (!snapshot.exists) throw new AssistedApplicationAdminError('order_not_found', 404);
   const current = snapshot.data() || {};
-  if (current.paymentStatus !== 'paid') throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
+  if (!canStartAssistedApplicationWork(current)) throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
   if (!OWNER_UPLOAD_STATUSES.has(statusFor(current))) throw new AssistedApplicationAdminError('invalid_transition', 409);
   const bucket = getStorage().bucket(STORAGE_BUCKET);
   await bucket.file(key).save(buffer, { contentType: CV_CONTENT_TYPES[type], resumable: false });
