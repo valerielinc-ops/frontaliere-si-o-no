@@ -38,6 +38,7 @@ import { uploadCarouselSlides, uploadCarouselVideo } from './lib/social-carousel
 import { resolveSocialExplainerMode, resolveSocialStoryMode } from './lib/social-explainer-mode.mjs';
 import { buildArticleSource, loadArticlePrompt } from './lib/social-explainer-script-article.mjs';
 import { ALARM_TITLE, addDays, runExplainer } from './lib/social-explainer-run.mjs';
+import { createModelCaller } from './lib/social-explainer-model-calls.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -77,6 +78,29 @@ export async function loadVideoKit(kitDir = KIT_DIR) {
   };
 }
 
+/**
+ * Publication and update dates of the published articles (`articles.json`, one request for the whole run): the video
+ * says «today», so the article's age is an input of the script. Absent (the index cannot be read) = unknown dates, and
+ * the checks that need them say so instead of guessing.
+ */
+let articleDatesPromise = null;
+export function loadArticleDates({ fetchImpl = fetch, base = ARTICLES_API_BASE } = {}) {
+  articleDatesPromise ??= (async () => {
+    try {
+      const response = await fetchImpl(`${base}/articles.json`, { headers: { 'user-agent': USER_AGENT, accept: 'application/json' }, signal: AbortSignal.timeout(30_000) });
+      if (!response.ok) return new Map();
+      const list = await response.json();
+      const entries = Array.isArray(list) ? list : Object.values(list?.articles ?? {});
+      return new Map(entries.filter((e) => e?.id).map((e) => [String(e.id), { publishedAt: String(e.date ?? '').slice(0, 10) || null, updatedAt: String(e.updatedAt ?? '').slice(0, 10) || null }]));
+    } catch {
+      return new Map();
+    }
+  })();
+  return articleDatesPromise;
+}
+/** Test seam: forget the dates read in this process. */
+export function resetArticleDates() { articleDatesPromise = null; }
+
 export async function fetchArticleSource(pick) {
   const apiPath = articleBodyApiPath(pick.path);
   if (!apiPath) return null;
@@ -85,12 +109,20 @@ export async function fetchArticleSource(pick) {
     signal: AbortSignal.timeout(20_000),
   });
   if (!response.ok) return null;
-  return buildArticleSource(await response.json());
+  const source = buildArticleSource(await response.json());
+  if (!source) return null;
+  const id = String(pick.path || '').split('/').filter(Boolean)[1];
+  const dates = (await loadArticleDates()).get(id);
+  return { ...source, publishedAt: dates?.publishedAt ?? null, updatedAt: dates?.updatedAt ?? null };
 }
 
-/** The model call of the article scripts: the project router, Codex first, behind its own budget. */
-export function makeArticleGenerator({ day, env = process.env, log = console.log, load = () => import('./lib/ai-models.mjs'), reserve = null }) {
+/**
+ * The model call of the article scripts: the project router, Codex first, behind its own budget, with a time limit per
+ * call and for the whole script (social-explainer-model-calls.mjs).
+ */
+export function makeArticleGenerator({ day, env = process.env, log = console.log, load = () => import('./lib/ai-models.mjs'), reserve = null, now = Date.now, limits } = {}) {
   let codexAllowed = null;
+  let caller = null;
   return async function generate(messages, meta = {}) {
     const { callLLM, AI_MODELS } = await load();
     if (codexAllowed === null) {
@@ -108,19 +140,8 @@ export function makeArticleGenerator({ day, env = process.env, log = console.log
         log(`⚠️  budget Codex non verificabile (${String(error.message).slice(0, 120)}): uso le riserve del router`);
       }
     }
-    const modelUsedRef = {};
-    const reviewing = meta.purpose === 'verify';
-    const text = await callLLM(messages, {
-      temperature: reviewing ? 0 : 0.3,
-      maxTokens: reviewing ? 6000 : 3500,
-      jsonMode: true,
-      timeout: 300_000,
-      maxRetriesPerModel: 1,
-      modelUsedRef,
-      ...(codexAllowed ? {} : { excludeModels: [AI_MODELS.CODEX_CLI_PRIMARY] }),
-    });
-    log(`🤖 ${meta.slug ?? ''} giro ${meta.round ?? 0}${reviewing ? ' (revisione del senso)' : ''}: ${modelUsedRef.model ?? 'modello sconosciuto'}`);
-    return text;
+    caller ??= createModelCaller({ callLLM, codexModel: AI_MODELS.CODEX_CLI_PRIMARY, codexAllowed: () => codexAllowed === true, now, ...(limits ? { limits } : {}), log });
+    return caller(messages, meta);
   };
 }
 
@@ -130,10 +151,8 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
   const queue = (channel) => loadQueue(queuePathFor(root, channel));
   let ga4Rows;
   let jobIndex;
-  const rows = async (reportDay) => {
-    if (ga4Rows === undefined) ga4Rows = await fetchGa4PageReport(reportDay);
-    return ga4Rows;
-  };
+  // one request for the run even when the article and the job ask together (they are prepared at the same time)
+  const rows = (reportDay) => (ga4Rows ??= fetchGa4PageReport(reportDay));
   return {
     // every video also as a story: off | dry | live (Remote Config SOCIAL_STORY_MODE, default off)
     storyMode: resolveSocialStoryMode(env),

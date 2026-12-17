@@ -11,6 +11,11 @@ Il video parla a chi vive in Italia e lavora in Ticino: questo contesto è già 
 
 Nel dubbio NON dare "sostenuta".
 
+ATTUALITÀ. Sopra la FONTE trovi OGGI, la data di PUBBLICAZIONE dell'articolo e, se c'è, quella dell'ultimo aggiornamento. Il video esce oggi e racconta l'articolo al presente. Giudica l'articolo intero, non una frase:
+- "attuale": il fatto centrale vale ancora oggi. Le guide che restano valide e citano la data di una legge o di una regola in vigore («dal 17 luglio 2023», «i nuovi frontalieri dal 2024», «dal 1 gennaio 2026») sono attuali, anche se la data è passata.
+- "superata": il fatto centrale è una notizia il cui momento è già passato a OGGI: una consultazione che «termina il 9 ottobre», una scadenza già trascorsa, un evento o una chiusura che si sono già svolti, una misura «in arrivo» che ora è in vigore o è stata ritirata. Raccontarlo oggi al presente o al futuro sarebbe falso.
+Nel dubbio fra i due scegli "superata" se la data che regge il fatto è anteriore a OGGI, "attuale" se è una regola che continua a valere.
+
 Per ogni affermazione scrivi:
 - "citazione": una copia LETTERALE, parola per parola e senza modifiche, di UN passaggio della FONTE (al massimo 200 caratteri) che la sostiene, o che mostra la condizione o la contraddizione. Per "sostenuta" è obbligatoria: se non riesci a copiare un passaggio che la sostiene, il verdetto non è "sostenuta". Se non c'è nessun passaggio, "".
 - "correzione": per "non sostenuta" e "condizione mancante", come va corretta la frase usando solo la fonte (una frase). Per "sostenuta" "".
@@ -23,5 +28,7 @@ Un gancio non sostenuto dalla fonte non può essere scelto, qualunque punteggio 
 
 Rispondi SOLO con un oggetto JSON valido, senza testo prima o dopo e senza blocchi di codice, con tutte le affermazioni e tutti i ganci, nell'ordine ricevuto:
 {"affermazioni": [{"n": 1, "verdetto": "sostenuta", "citazione": "…", "correzione": ""}, …],
- "ganci": [{"g": 0, "verdetto": "sostenuta", "citazione": "…", "concretezza": 2, "posta": 3, "sorpresa": 1}, …]}
+ "ganci": [{"g": 0, "verdetto": "sostenuta", "citazione": "…", "concretezza": 2, "posta": 3, "sorpresa": 1}, …],
+ "attualita": {"verdetto": "attuale", "motivo": "una frase", "citazione": "passaggio LETTERALE della FONTE con la data o il fatto che decide (anche vuoto)"}}
+Il campo "attualita" è obbligatorio quando sopra la FONTE c'è OGGI.
 Nei valori stringa non usare il carattere " : per le citazioni interne usa «guillemet».
