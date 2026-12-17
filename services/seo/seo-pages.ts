@@ -3442,9 +3442,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  // «Incolla link»: no structured data on purpose. The page sells a service for postings of other sites, which
- // are never ours to describe as JobPosting; it ships noindex until PASTE_LINK_APPLICATION is switched on.
+ // are never ours to describe as JobPosting. Title and description are the same strings the page sets at runtime
+ // (jobBoard.pasteLink.seo* in the core locales), so the crawled head and the hydrated head agree.
  pasteLinkApplication: {
- title: 'Candidati con un link a un annuncio in Svizzera',
+ title: 'Candidati a un annuncio con un link | Frontaliere Ticino',
  h1: 'Candidati a un annuncio con un link',
  description: 'Incolla il link di un annuncio di lavoro in Svizzera: lo leggiamo, ti mostriamo i dati e, se vuoi, prepariamo la candidatura per 2,99 €.',
  keywords: 'candidarsi con un link, annuncio di lavoro Svizzera, candidatura assistita, candidatura da link',
@@ -3454,7 +3455,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  pasteLinkApplicationEn: {
- title: 'Apply to a Swiss job with a link | Frontaliere Ticino',
+ title: 'Apply to a job with a link | Frontaliere Ticino',
  h1: 'Apply to a job with a link',
  description: 'Paste the link of a job posting in Switzerland: we read it, show you the details and, if you want, prepare the application for €2.99.',
  keywords: 'apply with a link, job posting Switzerland, assisted application, application from a link',
@@ -3464,7 +3465,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  pasteLinkApplicationDe: {
- title: 'Mit einem Link auf eine Stelle in der Schweiz bewerben',
+ title: 'Mit einem Link bewerben | Frontaliere Ticino',
  h1: 'Mit einem Link bewerben',
  description: 'Füge den Link einer Stellenanzeige in der Schweiz ein: Wir lesen sie, zeigen dir die Daten und bereiten auf Wunsch die Bewerbung für 2,99 € vor.',
  keywords: 'mit Link bewerben, Stellenanzeige Schweiz, unterstützte Bewerbung, Bewerbung per Link',
@@ -3474,7 +3475,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  pasteLinkApplicationFr: {
- title: 'Postuler avec un lien à une offre en Suisse',
+ title: 'Postuler avec un lien | Frontaliere Ticino',
  h1: 'Postuler avec un lien',
  description: 'Colle le lien d’une offre d’emploi en Suisse : nous la lisons, te montrons les données et, si tu veux, préparons la candidature pour 2,99 €.',
  keywords: 'postuler avec un lien, offre d’emploi Suisse, candidature assistée, candidature depuis un lien',

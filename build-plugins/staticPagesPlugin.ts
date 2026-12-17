@@ -2073,9 +2073,6 @@ function jobboardLocaleForPath(urlPath: string): HpSeoLocale | null {
 // so there is no orphaned content to restore. Left untouched — different situation, not this class.
 const NOINDEX_CANONICAL_PATHS = new Set([
  '/servizi-partner/', '/en/partner-services/', '/de/partner-dienste/', '/fr/services-partenaires/',
- // «Incolla link» (PASTE_LINK_APPLICATION, off by default): the page is not linked and not indexed until the
- // owner switches the product on; that change removes these four paths from this set.
- '/candidati-con-un-link/', '/en/apply-with-a-link/', '/de/mit-link-bewerben/', '/fr/postuler-avec-un-lien/',
 ]);
 
 // Pages that should NOT load the SPA bundle — they serve as pure static HTML
