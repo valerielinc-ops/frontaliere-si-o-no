@@ -1,5 +1,6 @@
 import { expect, it, vi } from 'vitest';
 import { PROFILE_APPLICATION_IMPORT_VERSION } from '../functions/src/candidateProfileApplicationImport.js';
+import { queueCandidateApplicationProposals } from '../functions/src/candidateApplicationProposals.js';
 import {
   CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE,
   CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK,
@@ -238,6 +239,7 @@ it('retires a stale ineligible request transactionally and does not select it on
 });
 
 it.each([
+  ['Infinity', Number.POSITIVE_INFINITY],
   ['NaN', Number.NaN],
   ['Timestamp-like value', { toMillis: () => now - 100 }],
 ])('retires an unchanged malformed %s schedule without leaving it pending', async (_label, scheduledAt) => {
@@ -246,20 +248,65 @@ it.each([
       proposalRefresh: { scheduledAt, attempts: 0, status: 'pending' },
     }),
   });
-  const run = vi.fn();
+  const run = vi.fn(async ({ db: currentDb, userId, scheduledAt }) => {
+    await currentDb.runTransaction(async (tx: any) => tx.update(currentDb.collection('user_cv_profiles').doc(userId), {
+      proposalRefresh: { scheduledAt, attempts: 1, status: 'done' },
+    }));
+    return { status: 'done', proposed: false, emailed: false };
+  });
 
   await expect(dispatchCandidateProposalRefreshBatch({ db, run, now })).resolves.toMatchObject({
     acquired: true, scanned: 1, processed: 0, stale: 1,
   });
   const retired = db.read('user_cv_profiles', 'malformed')?.proposalRefresh;
   expect(retired.status).toBe('failed');
-  if (typeof scheduledAt === 'number') expect(Number.isNaN(retired.scheduledAt)).toBe(true);
+  if (typeof scheduledAt === 'number') expect(Object.is(retired.scheduledAt, scheduledAt)).toBe(true);
   else expect(retired.scheduledAt.toMillis()).toBe(now - 100);
   expect(run).not.toHaveBeenCalled();
 
-  await expect(dispatchCandidateProposalRefreshBatch({ db, run, now: now + 5 * 60_000 })).resolves.toMatchObject({
-    acquired: true, scanned: 0,
+  const nextSchedule = now + 5 * 60_000;
+  await expect(queueCandidateApplicationProposals({ db, scheduledAt: nextSchedule, now: () => nextSchedule })).resolves.toEqual({
+    queued: 1, failed: 0,
   });
+  expect(db.read('user_cv_profiles', 'malformed')?.proposalRefresh).toMatchObject({
+    scheduledAt: nextSchedule, status: 'pending', attempts: 0,
+  });
+  await expect(dispatchCandidateProposalRefreshBatch({ db, run, now: nextSchedule })).resolves.toMatchObject({
+    acquired: true, scanned: 1, processed: 1,
+  });
+  expect(run).toHaveBeenCalledOnce();
+});
+
+it('normalizes a numeric dispatcher clock while retiring an expired ineligible profile', async () => {
+  const seed = {
+    'a-deleting': proposalProfile('a-deleting', 'working', { profileDeletionPending: true }),
+    ...Object.fromEntries(Array.from({ length: 4 }, (_, index) => [
+      `b-ready-${index}`, proposalProfile(`b-ready-${index}`, 'working'),
+    ])),
+  };
+  const db = makeDb(seed);
+  const run = vi.fn(async ({ db: currentDb, userId, scheduledAt }) => {
+    await currentDb.runTransaction(async (tx: any) => tx.update(currentDb.collection('user_cv_profiles').doc(userId), {
+      proposalRefresh: { scheduledAt, attempts: 2, status: 'done' },
+    }));
+    return { status: 'done', proposed: false, emailed: false };
+  });
+
+  await expect(dispatchCandidateProposalRefreshBatch({ db, run, now })).resolves.toMatchObject({
+    acquired: true, scanned: 4, processed: 3, failed: 0, stale: 1,
+  });
+  expect(db.read('user_cv_profiles', 'a-deleting')).toMatchObject({
+    profileDeletionPending: true,
+    applicationImportAuthorization: { version: PROFILE_APPLICATION_IMPORT_VERSION },
+    proposalRefresh: { scheduledAt: now - 100, status: 'failed' },
+  });
+  expect(run).toHaveBeenCalledTimes(3);
+  expect(db.read('user_cv_profiles', 'b-ready-3')?.proposalRefresh.status).toBe('working');
+
+  await expect(dispatchCandidateProposalRefreshBatch({ db, run, now: now + 5 * 60_000 })).resolves.toMatchObject({
+    acquired: true, scanned: 1, processed: 1, failed: 0,
+  });
+  expect(run).toHaveBeenCalledTimes(4);
 });
 
 it('keeps failed profiles pending, continues peers, and retries them on a later scheduler tick', async () => {

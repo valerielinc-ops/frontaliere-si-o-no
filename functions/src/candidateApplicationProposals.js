@@ -242,6 +242,7 @@ export async function retireIneligibleCandidateProposalRefresh({
 }
 
 export async function queueCandidateApplicationProposals({ db, scheduledAt, now = Date.now }) {
+  if (!Number.isSafeInteger(scheduledAt)) throw new Error('candidate_proposal_invalid_schedule');
   const profiles = await db.collection('user_cv_profiles')
     .where('applicationImportAuthorization.version', '==', PROFILE_APPLICATION_IMPORT_VERSION).get();
   const stats = { queued: 0, failed: 0 };
@@ -253,7 +254,7 @@ export async function queueCandidateApplicationProposals({ db, scheduledAt, now 
           const profile = (await tx.get(snapshot.ref)).data();
           if (!canRefreshProfile(profile, snapshot.id)) return false;
           const current = profile.proposalRefresh;
-          if ((current?.scheduledAt ?? 0) >= scheduledAt
+          if ((Number.isSafeInteger(current?.scheduledAt) && current.scheduledAt >= scheduledAt)
             || (current?.status === 'working' && current.leaseUntil > now())) return false;
 
           tx.update(snapshot.ref, { proposalRefresh: { scheduledAt, attempts: 0, status: 'pending' } });

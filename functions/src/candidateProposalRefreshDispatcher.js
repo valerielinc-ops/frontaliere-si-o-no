@@ -20,6 +20,12 @@ function readClock(now) {
   return value;
 }
 
+function normalizedClock(now) {
+  const clock = () => readClock(now);
+  readClock(clock);
+  return clock;
+}
+
 async function acquireGlobalLease({ db, now, leaseMs }) {
   const ref = db.collection(CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK)
     .doc(CANDIDATE_PROPOSAL_REFRESH_DISPATCH_LOCK_ID);
@@ -89,12 +95,13 @@ export async function dispatchCandidateProposalRefreshBatch({
     || !Number.isSafeInteger(leaseMs) || leaseMs < CANDIDATE_PROPOSAL_WORKER_SECONDS * 1000) {
     throw new Error('candidate_proposal_dispatch_bounds_invalid');
   }
-  const lease = await acquireGlobalLease({ db, now, leaseMs });
+  const clock = normalizedClock(now);
+  const lease = await acquireGlobalLease({ db, now: clock, leaseMs });
   if (!lease) return { acquired: false, scanned: 0, processed: 0, failed: 0, stale: 0 };
 
   try {
     const [expired, pending] = await Promise.all([
-      expiredWorkerProfiles(db, now, batchSize),
+      expiredWorkerProfiles(db, clock, batchSize),
       pendingProfiles(db, batchSize),
     ]);
     const batch = nextBatch(expired, pending, batchSize);
@@ -106,7 +113,7 @@ export async function dispatchCandidateProposalRefreshBatch({
       if (!Number.isSafeInteger(scheduledAt)) {
         try {
           await retireIneligibleCandidateProposalRefresh({
-            db, userId: snapshot.id, scheduledAt, now, force: true,
+            db, userId: snapshot.id, scheduledAt, now: clock, force: true,
           });
         } catch {
           stats.failed += 1;
@@ -117,7 +124,7 @@ export async function dispatchCandidateProposalRefreshBatch({
       }
       if (!isCandidateProposalRefreshEligible(profile, snapshot.id)) {
         try {
-          await retireIneligibleCandidateProposalRefresh({ db, userId: snapshot.id, scheduledAt, now });
+          await retireIneligibleCandidateProposalRefresh({ db, userId: snapshot.id, scheduledAt, now: clock });
         } catch {
           stats.failed += 1;
           return;
@@ -126,13 +133,13 @@ export async function dispatchCandidateProposalRefreshBatch({
         return;
       }
       try {
-        const result = await run({ db, userId: snapshot.id, scheduledAt, deliver, now });
+        const result = await run({ db, userId: snapshot.id, scheduledAt, deliver, now: clock });
         stats.processed += 1;
         if (result.status === 'stale' || result.status === 'busy') stats.stale += 1;
         if (result.status === 'failed') stats.failed += 1;
         if (result.status === 'stale') {
           try {
-            await retireIneligibleCandidateProposalRefresh({ db, userId: snapshot.id, scheduledAt, now });
+            await retireIneligibleCandidateProposalRefresh({ db, userId: snapshot.id, scheduledAt, now: clock });
           } catch {
             stats.failed += 1;
           }
