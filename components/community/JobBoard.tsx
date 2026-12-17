@@ -37,6 +37,9 @@ import { resolveJobApplicationUrl } from '@/services/jobApplicationDestination';
 import { CompanyDossierCard } from '@/components/community/CompanyDossierCard';
 import { JobPreApplyChecklist, type ATSApplicationFormSnapshot } from '@/components/community/JobPreApplyChecklist';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
+import {
+ isSpontaneousJob, spontaneousCheckoutErrorKey, spontaneousCheckoutFields, useSpontaneousApplicationsEnabled,
+} from '@/services/spontaneousApplications';
 import type { CantonJobsData, CityJobsData, SwissBubbleMapCopy } from '@/components/community/SwissBubbleMap';
 import { JobDetailLinkedInPeopleButton } from '@/components/community/JobDetailPresentation';
 import { openJobAlertForm, requestJobAlertOpen } from '@/services/jobAlertOpenSignal';
@@ -60,6 +63,7 @@ const JobMatchAlertCta = lazyRetry(() => import('@/components/community/JobMatch
 const JobBoardFilterAlertCta = lazyRetry(() => import('@/components/community/JobBoardFilterAlertCta'));
 import type { JobBoardFilterAlertHandoff } from '@/components/community/JobBoardFilterAlertCta';
 const AssistedApplicationOffer = lazyRetry(() => import('@/components/community/AssistedApplicationOffer'));
+const SpontaneousChannelsSection = lazyRetry(() => import('@/components/community/SpontaneousChannelsSection'));
 const CandidateProposalJobPanel = lazyRetry(() => import('@/components/community/CandidateProposalJobPanel'));
 const SumUpPaymentWidget = lazyRetry(() => import('@/components/community/SumUpPaymentWidget'));
 const AssistedApplicationCardPanel = lazyRetry(() => import('@/components/community/AssistedApplicationCardPanel'));
@@ -3034,6 +3038,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // responded.
  const [appliedJobId, setAppliedJobId] = useState<string | null>(null);
  const [assistedApplicationJob, setAssistedApplicationJob] = useState<JobListing | null>(null);
+ // «Candidature spontanee»: off by default; while off nothing of it is rendered or loaded.
+ const spontaneousApplicationsEnabled = useSpontaneousApplicationsEnabled();
  // Why the paid offer is open: the assisted-application experiment arm, or the
  // fallback of a rewarded Offerwall that could not load.
  const [assistedOfferSource, setAssistedOfferSource] = useState<'experiment' | 'offerwall_fallback'>('experiment');
@@ -8469,6 +8475,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
   });
  };
 
+ // «Candidatura spontanea»: the job of a channel enters the same paid offer an ordinary job uses (it never joins the list).
+ const handleSpontaneousApply = (job: Record<string, unknown>) => {
+  if (!assistedOfferAvailable) return;
+  invalidateAssistedCheckout();
+  setAssistedOfferSource('experiment');
+  applicationOfferOpenRef.current = true;
+  setAssistedApplicationJob(job as unknown as JobListing);
+ };
+
  const handleAssistedPaid = () => {
   const job = assistedApplicationJob;
   if (!job || !assistedOfferAvailable) return;
@@ -8572,6 +8587,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     firstSeenAt: String(job.firstSeenAt || '').trim() || null,
     sector: String(job.sector || '').trim() || null,
     category: String(job.category || '').trim() || null,
+    ...spontaneousCheckoutFields(job),
     experimentVariant: assistedApplicationVariant === 'assisted_application' ? 'assisted_application' : 'offerwall_fallback',
     copyVariant: assistedApplicationCopyVariant,
     ...(assistedApplicationLayoutExperimentActive ? { layoutVariant: assistedApplicationLayoutVariant } : {}),
@@ -8630,9 +8646,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
    const missingRequirement = errorCode === 'assisted_application_incompatible'
     ? checkoutError.details?.gaps?.[0]?.requirement || checkoutError.details?.gaps?.[0]?.quote
     : '';
+   const spontaneousErrorKey = isSpontaneousJob(job) ? spontaneousCheckoutErrorKey(errorCode) : null;
    setAssistedCheckoutError(missingRequirement
     ? `${t('jobBoard.assisted.fitBlocked')} ${missingRequirement}`
-    : t('jobBoard.assisted.checkoutError'));
+    : t(spontaneousErrorKey || 'jobBoard.assisted.checkoutError'));
    const failureReason = errorCode === 'assisted_application_auth_required'
     ? 'auth_required'
     : 'session_creation_failed';
@@ -8694,6 +8711,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
   }
   if (!assistedOfferAvailable || !authUser?.getIdToken) return;
   const job = assistedApplicationJob;
+  // A spontaneous application has no posting to compare the CV with.
+  if (isSpontaneousJob(job)) return;
   const fitKey = `${String(job.id)}:${authUser.uid || 'anonymous'}`;
   if (assistedFitRequestedRef.current === fitKey) return;
   assistedFitRequestedRef.current = fitKey;
@@ -9565,6 +9584,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
    />
  </Suspense>
  ) : null;
+
+ // The list view has no offer host of its own: a spontaneous application opens the same offer here.
+ const spontaneousOfferJsx = assistedApplicationJob && isSpontaneousJob(assistedApplicationJob) ? assistedApplicationOfferJsx : null;
 
  const rewardedApplicationOfferJsx = !activeSumUpPayment && rewardedApplicationJob && assistedApplicationVariant === 'rewarded_ad' ? (
   <Suspense fallback={applicationOfferCodeLoadingJsx}>
@@ -12689,6 +12711,18 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  )}
 
+ {spontaneousApplicationsEnabled && companySlugFilter && companyDisplayName && (
+ <Suspense fallback={null}>
+ <SpontaneousChannelsSection
+ mode="company"
+ company={companyDisplayName}
+ companyKey={companyFollowJob?.companyKey ?? null}
+ offerAvailable={assistedOfferAvailable}
+ onApply={handleSpontaneousApply}
+ />
+ </Suspense>
+ )}
+
  {/* ─── Search & Filters ─── */}
  <div className="space-y-3">
  {/* Hero search bar */}
@@ -12897,6 +12931,14 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </button>
  )}
  </div>
+
+ {/* «Candidature spontanee»: a filter off by default, apart from the job list (they are not openings). */}
+ {spontaneousApplicationsEnabled && !companySlugFilter && (
+ <Suspense fallback={null}>
+ <SpontaneousChannelsSection mode="search" query={searchQuery} offerAvailable={assistedOfferAvailable} onApply={handleSpontaneousApply} />
+ </Suspense>
+ )}
+ {spontaneousOfferJsx}
 
  {/* Expandable filter panel — uses max-h transition to prevent CLS */}
  <div className={`transition-[max-height,opacity] duration-200 ease-out overflow-hidden ${filtersExpanded ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'}`}>

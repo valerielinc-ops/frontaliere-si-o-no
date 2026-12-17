@@ -22,6 +22,8 @@
 import { isRateLimitStatus, parseRetryAfterMs } from './lib/retryAfter.js';
 import { JOB_ACTIVE_IDS_URL, fetchJobPosting, fetchPublicPage, fetchWorkdayPosting, htmlToText } from './assistedApplicationAiJob.js';
 import { fetchActiveJobIdIndex, JOB_ID_RE } from './assistedApplicationActiveJobIndex.js';
+import { spontaneousChannelGone } from './assistedApplicationSpontaneous.js';
+import { isSpontaneousJobId } from './lib/spontaneousApplication.js';
 
 function normalizeForMatch(text = '') {
   if (typeof text !== 'string') return '';
@@ -410,6 +412,8 @@ const MAX_HTML = 1_500_000;
 
 async function datasetGone(jobId, fetchImpl) {
   const requestedId = String(jobId || '');
+  // A spontaneous application is not in the vacancies' index: its official channel is the published file.
+  if (isSpontaneousJobId(requestedId)) return spontaneousChannelGone(requestedId, fetchImpl);
   if (!JOB_ID_RE.test(requestedId)) return false;
   const activeIds = await fetchActiveJobIdIndex(JOB_ACTIVE_IDS_URL, { fetchImpl });
   return activeIds !== null && !activeIds.has(requestedId);
