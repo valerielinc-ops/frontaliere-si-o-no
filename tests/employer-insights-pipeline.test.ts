@@ -786,6 +786,16 @@ describe('employer insights technical deduplication', () => {
       .toThrow('event query truncated');
     expect(() => assertCompleteEventCoverage({ rowsReturned: 9, totalRows: 10, truncated: false }))
       .toThrow('event query incomplete');
+    expect(() => assertCompleteEventCoverage({ rowsReturned: 0, totalRows: null, truncated: false }))
+      .toThrow('event query row coverage is unavailable');
+    expect(() => assertCompleteEventCoverage({ rowsReturned: '0', totalRows: 0, truncated: false }))
+      .toThrow('event query row coverage is unavailable');
+    expect(() => assertCompleteEventCoverage({ rowsReturned: 0, truncated: false }))
+      .toThrow('event query row coverage is unavailable');
+    expect(() => assertCompleteEventCoverage({ totalRows: 0, truncated: false }))
+      .toThrow('event query row coverage is unavailable');
+    expect(() => assertCompleteEventCoverage(null))
+      .toThrow('event query coverage unavailable');
     expect(() => assertCompleteEventCoverage({ rowsReturned: 10, totalRows: 10, truncated: false }))
       .not.toThrow();
     expect(() => buildInsightsDocuments({
@@ -794,6 +804,12 @@ describe('employer insights technical deduplication', () => {
       window: WINDOW,
       queryCoverage: { rowsReturned: 9, totalRows: 10, truncated: false },
     })).toThrow('event query incomplete');
+    expect(() => buildInsightsDocuments({
+      eventRows: [event()],
+      catalog: buildIdentityCatalog([job()]),
+      window: WINDOW,
+      queryCoverage: null,
+    })).toThrow('event query coverage unavailable');
   });
 
   it('keeps views and clicks separate from the emission id in grouped rows', () => {
