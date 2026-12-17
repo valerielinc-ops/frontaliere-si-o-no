@@ -334,6 +334,7 @@ import {
  createAssistedApplicationCardSetup,
  useAssistedApplicationPayOnSubmission,
 } from '@/services/assistedApplicationPayOnSubmission';
+import { createCardSetupLookahead } from '@/services/assistedApplicationCardSetupLookahead';
 import {
  ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
  getAssistedApplicationCardSetupErrorCode,
@@ -3086,7 +3087,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const [cardSetup, setCardSetup] = useState<{ orderId: string; checkoutId: string } | null>(null);
  const [cardSetupFailed, setCardSetupFailed] = useState(false);
  const [payLaterBlock, setPayLaterBlock] = useState<PayOnSubmissionBlock | null>(null);
- const cardSetupInFlightRef = useRef<string | null>(null);
+ // The option as the candidate last chose it (updated on the click, not on the next render): a registration that
+ // was prepared ahead acts on the screen only if this is the second option when its answer arrives.
+ const assistedPayOptionRef = useRef<AssistedApplicationPaymentOption>('now');
+ const cardSetupLookaheadRef = useRef(createCardSetupLookahead());
  // The candidate has sent the payment: a late "incompatible" fit verdict no longer interrupts it.
  const assistedPaymentStartedRef = useRef(false);
  // Offer open -> checkout start -> payment widget ready, for `assisted_application_checkout_ready`.
@@ -3105,10 +3109,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
   setAssistedCheckoutRedirect(null);
   setSumUpPaymentBusy(false);
   setAssistedPayOption('now');
+  assistedPayOptionRef.current = 'now';
   setCardSetup(null);
   setCardSetupFailed(false);
   setPayLaterBlock(null);
-  cardSetupInFlightRef.current = null;
+  cardSetupLookaheadRef.current.reset();
  }, []);
  const [jobDetailPromptCategory, setJobDetailPromptCategory] = useState<string | null>(null);
  useEffect(() => {
@@ -8841,46 +8846,46 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }, [activeSumUpPayment, t]);
 
  // The registration form: created the first time it is needed, and prepared ahead when the pointer or the
- // focus reaches the second option. Repeating the call returns the same open checkout.
+ // focus reaches the second option. The look-ahead only downloads and prepares (one request per order, no
+ // order created, nothing counted toward the open-orders limit): what it finds acts on the screen only once the
+ // second option is the chosen one (`assistedPayOptionRef`). See assistedApplicationCardSetupLookahead.ts.
  const prepareCardSetup = useCallback(async () => {
   const payment = activeSumUpPayment;
   if (!payment || !payOnSubmissionFlag.enabled || payLaterBlock || !authUser?.getIdToken) return;
-  if (cardSetup?.orderId === payment.orderId || cardSetupInFlightRef.current === payment.orderId) return;
-  const { orderId, requestVersion } = payment;
-  cardSetupInFlightRef.current = orderId;
-  setCardSetupFailed(false);
-  try {
-   const result = await createAssistedApplicationCardSetup({ orderId, locale }, authUser);
-   if (assistedCheckoutRequestVersionRef.current !== requestVersion) return;
-   if (result.status === 'authorized' || !result.checkoutId) {
-    // The card of this order is registered already: nothing left to pay here.
-    completeSumUpOrder(payment, 'on_submission');
-    return;
-   }
-   setCardSetup({ orderId, checkoutId: result.checkoutId });
-  } catch (error) {
-   if (assistedCheckoutRequestVersionRef.current !== requestVersion) return;
-   const code = getAssistedApplicationCardSetupErrorCode(error);
-   trackAssistedApplicationEvent('checkout_failed', {
-    ...payment.eventContext,
-    payment_provider: 'sumup',
-    payment_option: 'on_submission',
-    reason: 'card_setup_failed',
-    error_code: code,
-   });
-   const block = payOnSubmissionBlockFor(code);
-   if (block) {
-    setPayLaterBlock(block);
-    setAssistedPayOption('now');
-   } else {
-    setCardSetupFailed(true);
-   }
-  } finally {
-   if (cardSetupInFlightRef.current === orderId) cardSetupInFlightRef.current = null;
-  }
+  await cardSetupLookaheadRef.current.prepare({
+   orderId: payment.orderId,
+   requestVersion: payment.requestVersion,
+   hasForm: cardSetup?.orderId === payment.orderId,
+   create: (orderId) => createAssistedApplicationCardSetup({ orderId, locale }, authUser),
+   isStale: (version) => assistedCheckoutRequestVersionRef.current !== version,
+   chosen: () => assistedPayOptionRef.current === 'on_submission',
+   onStart: () => setCardSetupFailed(false),
+   onForm: (orderId, checkoutId) => setCardSetup({ orderId, checkoutId }),
+   // The card of this order is registered already: nothing left to pay here.
+   onRegistered: () => completeSumUpOrder(payment, 'on_submission'),
+   onFailure: (error) => {
+    const code = getAssistedApplicationCardSetupErrorCode(error);
+    trackAssistedApplicationEvent('checkout_failed', {
+     ...payment.eventContext,
+     payment_provider: 'sumup',
+     payment_option: 'on_submission',
+     reason: 'card_setup_failed',
+     error_code: code,
+    });
+    const block = payOnSubmissionBlockFor(code);
+    if (block) {
+     setPayLaterBlock(block);
+     assistedPayOptionRef.current = 'now';
+     setAssistedPayOption('now');
+    } else {
+     setCardSetupFailed(true);
+    }
+   },
+  });
  }, [activeSumUpPayment, authUser, cardSetup, completeSumUpOrder, locale, payLaterBlock, payOnSubmissionFlag.enabled]);
 
  const selectAssistedPayOption = useCallback((option: AssistedApplicationPaymentOption) => {
+  assistedPayOptionRef.current = option;
   setAssistedPayOption(option);
   setAssistedCheckoutError(null);
   if (option === 'on_submission') void prepareCardSetup();

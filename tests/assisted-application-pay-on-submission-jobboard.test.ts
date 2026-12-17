@@ -65,4 +65,17 @@ describe('JobBoard, two ways to pay', () => {
     expect(invalidate).toContain('setCardSetup(null);');
     expect(invalidate).toContain('setPayLaterBlock(null);');
   });
+
+  it('prepares the registration ahead without acting on the screen: the look-ahead keeps its answer aside until the option is chosen', () => {
+    const prepare = between('const prepareCardSetup = useCallback(', 'const selectAssistedPayOption');
+    expect(prepare).toContain('cardSetupLookaheadRef.current.prepare({');
+    expect(prepare).toContain("chosen: () => assistedPayOptionRef.current === 'on_submission'");
+    // The confirmation goes through the look-ahead, never straight from the hover handler.
+    expect(prepare).toContain("onRegistered: () => completeSumUpOrder(payment, 'on_submission')");
+    const select = between('const selectAssistedPayOption = useCallback(', 'The order may be created');
+    expect(select).toContain('assistedPayOptionRef.current = option;');
+    expect(source).toContain('onPrepare: () => { void prepareCardSetup(); }');
+    const invalidate = between('const invalidateAssistedCheckout = useCallback(', 'const [jobDetailPromptCategory');
+    expect(invalidate).toContain('cardSetupLookaheadRef.current.reset();');
+  });
 });
