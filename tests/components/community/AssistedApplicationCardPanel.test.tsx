@@ -1,0 +1,191 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import type { ComponentProps } from 'react';
+
+vi.mock('@/services/i18n', () => ({
+  useTranslation: () => ({
+    t: (key: string, values?: Record<string, string>) => (values ? `${key}|${Object.values(values).join('|')}` : key),
+  }),
+}));
+
+vi.mock('@/services/assistedApplicationExperiment', () => ({
+  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
+}));
+
+const firebaseMocks = vi.hoisted(() => ({ getConfigValue: vi.fn() }));
+vi.mock('@/services/firebase', () => firebaseMocks);
+
+import AssistedApplicationCardPanel from '@/components/community/AssistedApplicationCardPanel';
+
+type MountOptions = {
+  checkoutId: string;
+  amount: string;
+  showFooter: boolean;
+  showSubmitButton?: boolean;
+  implicitCardConsent?: boolean;
+  googlePay?: unknown;
+  onResponse: (type: string, body: unknown) => void;
+  onLoad?: () => void;
+};
+
+const submit = vi.fn();
+const unmount = vi.fn();
+const mount = vi.fn((_options: MountOptions) => ({ unmount, submit }));
+
+function renderPanel(overrides: Partial<ComponentProps<typeof AssistedApplicationCardPanel>> = {}) {
+  const props: ComponentProps<typeof AssistedApplicationCardPanel> = {
+    option: 'now',
+    checkoutId: 'checkout-now',
+    locale: 'it',
+    onResponse: vi.fn(),
+    onError: vi.fn(),
+    onClose: vi.fn(),
+    onSubmitStart: vi.fn(),
+    ...overrides,
+  };
+  const view = render(<AssistedApplicationCardPanel {...props} />);
+  return { props, ...view };
+}
+
+// The widget loads the SDK and reads the Google Pay key before mounting: a few ticks of the event loop.
+async function settle() {
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  });
+}
+
+async function formOnScreen() {
+  await settle();
+  act(() => mount.mock.calls[mount.mock.calls.length - 1][0].onLoad?.());
+}
+
+beforeEach(() => {
+  firebaseMocks.getConfigValue.mockResolvedValue('merchant-test');
+  (window as unknown as { SumUpCard: { mount: typeof mount } }).SumUpCard = { mount };
+});
+
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+  delete (window as unknown as { SumUpCard?: unknown }).SumUpCard;
+});
+
+describe('AssistedApplicationCardPanel', () => {
+  it('draws its own pay button and hides SumUp\'s button and footer', async () => {
+    renderPanel();
+    await formOnScreen();
+
+    expect(mount).toHaveBeenCalledWith(expect.objectContaining({
+      checkoutId: 'checkout-now',
+      amount: '2.99',
+      showSubmitButton: false,
+      showFooter: false,
+    }));
+    expect(mount.mock.calls[0][0]).not.toHaveProperty('implicitCardConsent');
+    expect(screen.getByTestId('assisted-application-card-submit')).toHaveTextContent('jobBoard.assisted.card.payCta|2,99');
+    expect(screen.getByText('jobBoard.assisted.card.payNote')).toBeInTheDocument();
+  });
+
+  it('waits for the form before the button works, then submits exactly once however many times it is pressed', async () => {
+    const { props } = renderPanel();
+    const button = screen.getByTestId('assisted-application-card-submit');
+    expect(button).toBeDisabled();
+
+    await formOnScreen();
+    expect(button).toBeEnabled();
+    fireEvent.click(button);
+    fireEvent.click(button);
+    fireEvent.click(button);
+
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(props.onSubmitStart).toHaveBeenCalledTimes(1);
+    expect(button).toBeDisabled();
+    expect(button).toHaveAttribute('aria-busy', 'true');
+  });
+
+  it('lets the card be corrected after SumUp reports invalid data, and says what to check', async () => {
+    renderPanel();
+    await formOnScreen();
+    fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+
+    act(() => mount.mock.calls[0][0].onResponse('invalid', {}));
+
+    expect(screen.getByTestId('assisted-application-card-error')).toHaveTextContent('jobBoard.assisted.card.errorInvalidPay');
+    expect(screen.getByTestId('assisted-application-card-submit')).toBeEnabled();
+    fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+    expect(submit).toHaveBeenCalledTimes(2);
+    expect(screen.queryByTestId('assisted-application-card-error')).toBeNull();
+  });
+
+  it('registers a card at 0 €: no Google Pay, no «save for future payments» switch, the authorization text', async () => {
+    renderPanel({ option: 'on_submission', checkoutId: 'checkout-setup' });
+    await formOnScreen();
+
+    const options = mount.mock.calls[0][0];
+    expect(options).toMatchObject({
+      checkoutId: 'checkout-setup',
+      amount: '0.00',
+      implicitCardConsent: true,
+      showSubmitButton: false,
+      showFooter: false,
+    });
+    expect(options).not.toHaveProperty('googlePay');
+    expect(screen.getByTestId('assisted-application-card-submit')).toHaveTextContent('jobBoard.assisted.card.registerCta');
+    expect(screen.getByText(/^jobBoard\.assisted\.card\.registerNote\|5,99/)).toBeInTheDocument();
+  });
+
+  it('points to «Salva per pagamenti futuri» when the registration comes back invalid', async () => {
+    renderPanel({ option: 'on_submission', checkoutId: 'checkout-setup' });
+    await formOnScreen();
+    fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+
+    act(() => mount.mock.calls[0][0].onResponse('invalid', {}));
+
+    expect(screen.getByTestId('assisted-application-card-error'))
+      .toHaveTextContent('jobBoard.assisted.card.errorInvalidRegister');
+  });
+
+  it('passes every SumUp response on, and re-enables the button after a failure', async () => {
+    const { props } = renderPanel();
+    await formOnScreen();
+    fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+
+    act(() => mount.mock.calls[0][0].onResponse('sent', {}));
+    act(() => mount.mock.calls[0][0].onResponse('fail', {}));
+
+    expect(props.onResponse).toHaveBeenCalledWith('sent', {});
+    expect(props.onResponse).toHaveBeenCalledWith('fail', {});
+    expect(screen.getByTestId('assisted-application-card-submit')).toBeEnabled();
+  });
+
+  it('shows a skeleton of the form\'s height, never a second form, while the registration is prepared', async () => {
+    const { rerender, props } = renderPanel({ option: 'on_submission', checkoutId: null });
+
+    const skeleton = screen.getByTestId('assisted-application-card-panel');
+    expect(skeleton.className).toMatch(/min-h-\[594px\]/);
+    expect(skeleton.className).toMatch(/min-\[390px\]:min-h-\[496px\]/);
+    expect(screen.queryByTestId('assisted-application-card-submit')).toBeNull();
+    expect(mount).not.toHaveBeenCalled();
+
+    rerender(<AssistedApplicationCardPanel {...props} option="on_submission" checkoutId="checkout-setup" />);
+    await formOnScreen();
+    expect(mount).toHaveBeenCalledTimes(1);
+
+    // Back to the first option: the registration form is taken down before the other is mounted.
+    rerender(<AssistedApplicationCardPanel {...props} option="now" checkoutId="checkout-now" />);
+    await settle();
+    expect(unmount).toHaveBeenCalledTimes(1);
+    expect(mount).toHaveBeenCalledTimes(2);
+  });
+
+  it('offers a retry when the registration could not be prepared', () => {
+    const onRetry = vi.fn();
+    renderPanel({ option: 'on_submission', checkoutId: null, prepareFailed: true, onRetry });
+
+    fireEvent.click(screen.getByRole('button', { name: 'jobBoard.assisted.checkoutRetry' }));
+
+    expect(screen.getByRole('alert')).toHaveTextContent('jobBoard.assisted.checkoutError');
+    expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+});

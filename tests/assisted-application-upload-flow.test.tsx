@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import itCore from '@/services/locales/it-core';
 import AssistedApplicationUpload from '@/components/community/AssistedApplicationUpload';
@@ -21,8 +21,12 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/components/community/SumUpPaymentWidget', () => ({
-  default: ({ checkoutId, onClose }: { checkoutId: string; onClose: () => void }) => (
-    <div role="dialog" aria-label="SumUp"><span>{checkoutId}</span><button onClick={onClose}>Chiudi SumUp</button></div>
+  default: ({ checkoutId, amountCents, onClose }: { checkoutId: string; amountCents?: number; onClose: () => void }) => (
+    <div role="dialog" aria-label="SumUp">
+      <span>{checkoutId}</span>
+      <span data-testid="sumup-amount-cents">{amountCents}</span>
+      <button onClick={onClose}>Chiudi SumUp</button>
+    </div>
   ),
 }));
 
@@ -363,6 +367,59 @@ describe('assisted application consent and CV upload flow', () => {
     render(<AssistedApplicationUpload orderId="order-completion-reopen" />);
     await screen.findByRole('button', { name: itCore['jobBoard.assisted.confirmConsent'] });
     expect(completionCount()).toBe(1);
+  });
+
+  it('treats a registered card as "nothing to pay today", and does not count it as revenue', async () => {
+    orderData = paidOrder({ paymentStatus: 'authorized', paymentOption: 'on_submission' });
+    render(<AssistedApplicationUpload orderId="order-card-registered" />);
+
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.confirmConsent'] });
+    expect(screen.getByText(/Carta registrata: oggi non devi pagare nulla/)).toHaveTextContent('5,99');
+    expect(screen.queryByText(itCore['jobBoard.assisted.paidConfirmed'])).toBeNull();
+    expect(screen.queryByTestId('assisted-application-charge-failed')).toBeNull();
+    expect(mocks.trackEvent.mock.calls.some(([event]) => event === 'checkout_completed')).toBe(false);
+  });
+
+  it('offers a 5,99 € payment on an order whose charge after sending failed', async () => {
+    orderData = paidOrder({
+      paymentStatus: 'charge_failed',
+      paymentOption: 'on_submission',
+      submissionStatus: 'submitted',
+      paymentProvider: 'sumup',
+    });
+    mocks.fetch.mockResolvedValue({ ok: true, status: 200, json: async () => ({
+      ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-fee', orderId: ORDER_ID,
+    }) });
+    const user = userEvent.setup();
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+
+    const notice = await screen.findByTestId('assisted-application-charge-failed');
+    expect(notice).toHaveTextContent('5,99');
+    await user.click(within(notice).getByRole('button', { name: /Paga/ }));
+
+    expect(await screen.findByRole('dialog', { name: 'SumUp' })).toHaveTextContent('sumup-fee');
+    expect(screen.getByTestId('sumup-amount-cents')).toHaveTextContent('599');
+    expect(mocks.fetch).toHaveBeenCalledWith(
+      expect.stringContaining('/resumeAssistedApplicationPayment'),
+      expect.objectContaining({ method: 'POST', body: JSON.stringify({ orderId: ORDER_ID }) }),
+    );
+  });
+
+  it('does not open the 2,99 € form while the server is still confirming a card just registered', async () => {
+    window.history.replaceState({}, '', `/?assisted_application_order_id=${ORDER_ID}`);
+    orderData = paidOrder({
+      paymentStatus: 'pending',
+      submissionStatus: 'awaiting_payment',
+      paymentProvider: 'sumup',
+      cardSetup: { status: 'pending' },
+    });
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+
+    await screen.findByText(itCore['jobBoard.assisted.pending']);
+    await waitFor(() => expect(mocks.getDoc).toHaveBeenCalled());
+    expect(mocks.fetch).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog', { name: 'SumUp' })).toBeNull();
+    window.history.replaceState({}, '', '/');
   });
 
   it('does not ask again when the order already contains a valid mandate', async () => {
