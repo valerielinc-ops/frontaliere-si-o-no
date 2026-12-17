@@ -983,7 +983,6 @@
         "fr": "specialiste-en-communication-administration-numerique-suisse-confederazione-svizzera-bern"
       },
       "id": "confederazione-ticino-f4aa9decc5d1",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "currency": "CHF",
@@ -1214,7 +1213,6 @@
         "fr": "fachspezialist-in-gremienmanagement-digitale-verwaltung-schweiz-confederazione-bern"
       },
       "id": "confederazione-ticino-16da1440bf4d",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "currency": "CHF",
@@ -1599,7 +1597,6 @@
         "fr": "projektleiter-in-e-id-vertrauensinfrastruktur-digitale-verwaltung-schweiz-confederazione-bern"
       },
       "id": "confederazione-ticino-31655d743b3b",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-in-e-id-vertrauensinfrastruktur-digitale-verwaltung-schweiz-confederazione-bern",
@@ -2454,7 +2451,6 @@
         "fr": "expert-e-senior-en-architecture-d-entreprise-administration-numerique-suisse-confederazione-svizzera-bern"
       },
       "id": "confederazione-ticino-7787a653d925",
-      "needsRetranslation": true,
       "salaryMin": 113000,
       "salaryMax": 192000,
       "currency": "CHF",
@@ -5147,8 +5143,7 @@
         "en": [
           "mitarbeiter-in-gebaudebetrieb-confederazione-thun",
           "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-thun-4skau8",
-          "building-operations-employee-confederazione-svizzera-thun",
-          "building-operations-employee-swiss-armed-forces-vtg-thun"
+          "building-operations-employee-confederazione-svizzera-thun"
         ],
         "de": [
           "mitarbeiter-in-gebaudebetrieb-confederazione-thun",
@@ -5264,7 +5259,8 @@
         ],
         "en": [
           "luftfahrzeugmechaniker-in-lufttransport-confederazione-payerne",
-          "aircraft-mechanic-air-transport-confederazione-svizzera-payerne"
+          "aircraft-mechanic-air-transport-confederazione-svizzera-payerne",
+          "luftfahrzeugmechaniker-in-lufttransport-swiss-armed-forces-vtg-payerne-emkh40"
         ],
         "fr": [
           "luftfahrzeugmechaniker-in-lufttransport-confederazione-payerne",
@@ -5917,8 +5913,8 @@
       },
       "slugByLocale": {
         "de": "flugzeugmechaniker-in-swiss-armed-forces-vtg-payerne-wo8cds",
-        "it": "meccanico-a-aeronautico-a-confederazione-svizzera-payerne",
-        "en": "aircraft-mechanic-confederazione-svizzera-payerne",
+        "it": "meccanico-a-aeronautico-a-swiss-armed-forces-vtg-payerne",
+        "en": "aircraft-mechanic-swiss-armed-forces-vtg-payerne",
         "fr": "mecanicien-ne-d-avion-swiss-armed-forces-vtg-payerne"
       },
       "id": "confederazione-ticino-53244d95b281",
@@ -5926,8 +5922,7 @@
         "it": [
           "flugzeugmechaniker-in-confederazione-svizzera-payerne",
           "flugzeugmechaniker-in-confederazione-payerne",
-          "flugzeugmechaniker-in-swiss-armed-forces-vtg-payerne-wo8cds",
-          "meccanico-a-aeronautico-a-swiss-armed-forces-vtg-payerne"
+          "flugzeugmechaniker-in-swiss-armed-forces-vtg-payerne-wo8cds"
         ],
         "de": [
           "flugzeugmechaniker-in-confederazione-payerne",
@@ -5935,27 +5930,23 @@
         ],
         "en": [
           "flugzeugmechaniker-in-confederazione-svizzera-payerne",
-          "aircraft-mechanic-confederazione-svizzera-payerne",
           "flugzeugmechaniker-in-swiss-armed-forces-vtg-payerne-wo8cds",
-          "aircraft-mechanic-swiss-armed-forces-vtg-payerne"
+          "aircraft-mechanic-confederazione-svizzera-payerne"
         ],
         "fr": [
           "flugzeugmechaniker-in-confederazione-svizzera-payerne",
           "mecanicien-ne-d-aeronefs-confederazione-svizzera-payerne",
           "flugzeugmechaniker-in-swiss-armed-forces-vtg-payerne-wo8cds",
-          "mecanicien-ne-d-avion-confederazione-svizzera-payerne",
-          "mecanicien-ne-d-avion-swiss-armed-forces-vtg-payerne"
+          "mecanicien-ne-d-avion-confederazione-svizzera-payerne"
         ]
       },
       "previousSlugs": [
         "flugzeugmechaniker-in-confederazione-payerne",
         "flugzeugmechaniker-in-confederazione-svizzera-payerne",
-        "aircraft-mechanic-confederazione-svizzera-payerne",
         "mecanicien-ne-d-aeronefs-confederazione-svizzera-payerne",
         "flugzeugmechaniker-in-swiss-armed-forces-vtg-payerne-wo8cds",
         "mecanicien-ne-d-avion-confederazione-svizzera-payerne",
-        "meccanico-a-aeronautico-a-swiss-armed-forces-vtg-payerne",
-        "aircraft-mechanic-swiss-armed-forces-vtg-payerne"
+        "aircraft-mechanic-confederazione-svizzera-payerne"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -6052,7 +6043,8 @@
         ],
         "en": [
           "zeitoffizier-in-zugfuhrer-in-confederazione-kloten",
-          "time-officer-platoon-leader-confederazione-svizzera-kloten"
+          "time-officer-platoon-leader-confederazione-svizzera-kloten",
+          "zeitoffizier-in-zugfuhrer-in-swiss-armed-forces-vtg-kloten-1ivha0"
         ],
         "fr": [
           "zeitoffizier-in-zugfuhrer-in-confederazione-kloten",
@@ -6392,7 +6384,8 @@
         ],
         "fr": [
           "mitarbeiter-in-personen-und-objektschutz-mitholz-confederazione-kandergrund",
-          "collaborateur-trice-de-la-protection-des-personnes-et-des-biens-a-mitholz-confederazione-svizzera-kandergrund"
+          "collaborateur-trice-de-la-protection-des-personnes-et-des-biens-a-mitholz-confederazione-svizzera-kandergrund",
+          "mitarbeiter-in-personen-und-objektschutz-mitholz-swiss-armed-forces-vtg-kandergrund-piwd62"
         ],
         "de": [
           "mitarbeiter-in-personen-und-objektschutz-mitholz-confederazione-kandergrund"
@@ -7412,11 +7405,13 @@
         ],
         "en": [
           "hochschulpraktikant-in-armeeseelsorge-confederazione-bern",
-          "university-intern-army-chaplaincy-confederazione-svizzera-bern"
+          "university-intern-army-chaplaincy-confederazione-svizzera-bern",
+          "hochschulpraktikant-in-armeeseelsorge-swiss-armed-forces-vtg-bern-t7wiql"
         ],
         "fr": [
           "hochschulpraktikant-in-armeeseelsorge-confederazione-bern",
-          "stagiaire-universitaire-aupres-de-l-aumonerie-de-l-armee-confederazione-svizzera-bern"
+          "stagiaire-universitaire-aupres-de-l-aumonerie-de-l-armee-confederazione-svizzera-bern",
+          "hochschulpraktikant-in-armeeseelsorge-swiss-armed-forces-vtg-bern-t7wiql"
         ],
         "de": [
           "hochschulpraktikant-in-armeeseelsorge-confederazione-bern"
@@ -7579,7 +7574,8 @@
       "firstSeenAt": "2026-08-26T10:14:03.689Z",
       "previousSlugsByLocale": {
         "it": [
-          "panzermechatroniker-in-schwere-raupenfahrzeuge-confederazione-hinwil"
+          "panzermechatroniker-in-schwere-raupenfahrzeuge-confederazione-hinwil",
+          "panzermechatroniker-in-schwere-raupenfahrzeuge-swiss-armed-forces-vtg-hinwil-dmomu6"
         ],
         "en": [
           "armored-vehicle-mechatronics-technician-heavy-tracked-vehicles-confederazione-svizzera-hinwil",
@@ -7768,8 +7764,7 @@
         "it": [
           "automobil-mechatroniker-in-nutzfahrzeuge-confederazione-dubendorf",
           "automobil-mechatroniker-in-nutzfahrzeuge-swiss-armed-forces-vtg-dubendorf-1o2574",
-          "meccatronico-a-d-automobili-per-veicoli-commerciali-confederazione-svizzera-dubendorf",
-          "meccatronico-a-automobilistico-a-per-veicoli-commerciali-swiss-armed-forces-vtg-dubendorf-7c6715"
+          "meccatronico-a-d-automobili-per-veicoli-commerciali-confederazione-svizzera-dubendorf"
         ],
         "en": [
           "automobil-mechatroniker-in-nutzfahrzeuge-confederazione-dubendorf",
@@ -7782,8 +7777,7 @@
         "fr": [
           "automobil-mechatroniker-in-nutzfahrzeuge-confederazione-dubendorf",
           "automobil-mechatroniker-in-nutzfahrzeuge-swiss-armed-forces-vtg-dubendorf-1o2574",
-          "mecatronicien-ne-d-automobiles-vehicules-utilitaires-confederazione-svizzera-dubendorf",
-          "mecatronicien-ne-d-automobiles-vehicules-utilitaires-swiss-armed-forces-vtg-dubendorf-7c6715"
+          "mecatronicien-ne-d-automobiles-vehicules-utilitaires-confederazione-svizzera-dubendorf"
         ]
       },
       "previousSlugs": [
@@ -7867,11 +7861,13 @@
         ],
         "en": [
           "kernprozessmanager-in-fahigkeitsplaner-in-istar-confederazione-bern",
-          "core-process-manager-capability-planner-istar-confederazione-svizzera-bern"
+          "core-process-manager-capability-planner-istar-confederazione-svizzera-bern",
+          "kernprozessmanager-in-fahigkeitsplaner-in-istar-swiss-armed-forces-vtg-bern-p8zcl3"
         ],
         "fr": [
           "kernprozessmanager-in-fahigkeitsplaner-in-istar-confederazione-bern",
-          "gestionnaire-des-processus-cles-planificateur-trice-des-capacites-istar-confederazione-svizzera-bern"
+          "gestionnaire-des-processus-cles-planificateur-trice-des-capacites-istar-confederazione-svizzera-bern",
+          "kernprozessmanager-in-fahigkeitsplaner-in-istar-swiss-armed-forces-vtg-bern-p8zcl3"
         ],
         "de": [
           "kernprozessmanager-in-fahigkeitsplaner-in-istar-confederazione-bern"
@@ -8021,7 +8017,7 @@
       },
       "slugByLocale": {
         "de": "fachspezialist-in-sozialberater-in-swiss-armed-forces-vtg-bern-0uzdb5",
-        "it": "specialista-consulente-sociale-confederazione-svizzera-bern",
+        "it": "specialista-consulente-sociale-swiss-armed-forces-vtg-bern",
         "en": "subject-matter-specialist-social-counselor-swiss-armed-forces-vtg-bern",
         "fr": "specialiste-conseiller-ere-social-e-swiss-armed-forces-vtg-bern"
       },
@@ -8050,8 +8046,7 @@
       "previousSlugsByLocale": {
         "it": [
           "fachspezialist-in-sozialberater-in-confederazione-bern",
-          "fachspezialist-in-sozialberater-in-swiss-armed-forces-vtg-bern-0uzdb5",
-          "specialista-consulente-sociale-swiss-armed-forces-vtg-bern"
+          "fachspezialist-in-sozialberater-in-swiss-armed-forces-vtg-bern-0uzdb5"
         ],
         "en": [
           "fachspezialist-in-sozialberater-in-confederazione-bern",
@@ -8061,7 +8056,8 @@
         ],
         "fr": [
           "fachspezialist-in-sozialberater-in-confederazione-bern",
-          "specialiste-conseiller-ere-social-e-confederazione-svizzera-bern"
+          "specialiste-conseiller-ere-social-e-confederazione-svizzera-bern",
+          "fachspezialist-in-sozialberater-in-swiss-armed-forces-vtg-bern-0uzdb5"
         ],
         "de": [
           "fachspezialist-in-sozialberater-in-confederazione-bern"
@@ -8072,8 +8068,7 @@
         "subject-matter-specialist-social-advisor-confederazione-svizzera-bern",
         "specialiste-conseiller-ere-social-e-confederazione-svizzera-bern",
         "fachspezialist-in-sozialberater-in-swiss-armed-forces-vtg-bern-0uzdb5",
-        "subject-matter-specialist-social-counselor-confederazione-svizzera-bern",
-        "specialista-consulente-sociale-swiss-armed-forces-vtg-bern"
+        "subject-matter-specialist-social-counselor-confederazione-svizzera-bern"
       ]
     },
     {
@@ -8437,7 +8432,7 @@
       },
       "slugByLocale": {
         "de": "netzwerktechniker-in-swiss-armed-forces-vtg-sion",
-        "it": "tecnico-a-di-rete-confederazione-svizzera-sion",
+        "it": "tecnico-a-di-rete-swiss-armed-forces-vtg-sion",
         "en": "network-technician-swiss-armed-forces-vtg-sion",
         "fr": "technicien-ne-reseau-swiss-armed-forces-vtg-sion"
       },
@@ -8447,8 +8442,7 @@
           "netzwerktechniker-in-confederazione-svizzera-sion",
           "netzwerktechniker-in-confederazione-sion",
           "netzwerktechniker-in-swiss-armed-forces-vtg-sion-81k3np",
-          "network-technician-confederazione-svizzera-sion",
-          "network-technician-swiss-armed-forces-vtg-sion"
+          "network-technician-confederazione-svizzera-sion"
         ],
         "de": [
           "netzwerktechniker-in-confederazione-svizzera-sion",
@@ -8459,15 +8453,13 @@
           "netzwerktechniker-in-confederazione-svizzera-sion",
           "netzwerktechniker-in-confederazione-sion",
           "netzwerktechniker-in-swiss-armed-forces-vtg-sion-81k3np",
-          "technicien-ne-reseau-confederazione-svizzera-sion",
-          "technicien-ne-reseau-swiss-armed-forces-vtg-sion"
+          "technicien-ne-reseau-confederazione-svizzera-sion"
         ],
         "it": [
           "netzwerktechniker-in-confederazione-svizzera-sion",
           "netzwerktechniker-in-confederazione-sion",
           "netzwerktechniker-in-swiss-armed-forces-vtg-sion-81k3np",
-          "netzwerktechniker-in-swiss-armed-forces-vtg-sion",
-          "tecnico-a-di-rete-swiss-armed-forces-vtg-sion"
+          "netzwerktechniker-in-swiss-armed-forces-vtg-sion"
         ]
       },
       "previousSlugs": [
@@ -8476,8 +8468,7 @@
         "netzwerktechniker-in-swiss-armed-forces-vtg-sion-81k3np",
         "network-technician-confederazione-svizzera-sion",
         "technicien-ne-reseau-confederazione-svizzera-sion",
-        "netzwerktechniker-in-swiss-armed-forces-vtg-sion",
-        "tecnico-a-di-rete-swiss-armed-forces-vtg-sion"
+        "netzwerktechniker-in-swiss-armed-forces-vtg-sion"
       ],
       "salaryMin": 71000,
       "salaryMax": 107500,
@@ -8660,7 +8651,8 @@
         ],
         "fr": [
           "chef-in-stab-armeelogistikcenter-hinwil-confederazione-hinwil",
-          "chef-cheffe-d-etat-major-du-centre-logistique-de-l-armee-de-hinwil-confederazione-svizzera-hinwil"
+          "chef-cheffe-d-etat-major-du-centre-logistique-de-l-armee-de-hinwil-confederazione-svizzera-hinwil",
+          "chef-in-stab-armeelogistikcenter-hinwil-swiss-armed-forces-vtg-hinwil-pxnutu"
         ],
         "de": [
           "chef-in-stab-armeelogistikcenter-hinwil-confederazione-hinwil"
@@ -8807,8 +8799,7 @@
           "ubermittlungstelematiker-in-confederazione-svizzera-othmarsingen",
           "ubermittlungstelematiker-in-confederazione-othmarsingen",
           "ubermittlungstelematiker-in-swiss-armed-forces-vtg-othmarsingen-rwvgij",
-          "transmission-telematics-specialist-confederazione-svizzera-othmarsingen-ag",
-          "transmission-telematics-specialist-swiss-armed-forces-vtg-othmarsingen"
+          "transmission-telematics-specialist-confederazione-svizzera-othmarsingen-ag"
         ],
         "de": [
           "ubermittlungstelematiker-in-confederazione-svizzera-othmarsingen",
@@ -8818,15 +8809,13 @@
           "ubermittlungstelematiker-in-confederazione-svizzera-othmarsingen",
           "ubermittlungstelematiker-in-confederazione-othmarsingen",
           "ubermittlungstelematiker-in-swiss-armed-forces-vtg-othmarsingen-rwvgij",
-          "telematicien-ne-en-transmission-confederazione-svizzera-othmarsingen-ag",
-          "telematicien-ne-en-transmission-swiss-armed-forces-vtg-othmarsingen"
+          "telematicien-ne-en-transmission-confederazione-svizzera-othmarsingen-ag"
         ],
         "it": [
           "ubermittlungstelematiker-in-confederazione-svizzera-othmarsingen",
           "ubermittlungstelematiker-in-confederazione-othmarsingen",
           "ubermittlungstelematiker-in-swiss-armed-forces-vtg-othmarsingen-rwvgij",
-          "tecnico-a-di-telematica-delle-trasmissioni-confederazione-svizzera-othmarsingen-ag",
-          "telematico-a-delle-trasmissioni-swiss-armed-forces-vtg-othmarsingen"
+          "tecnico-a-di-telematica-delle-trasmissioni-confederazione-svizzera-othmarsingen-ag"
         ]
       },
       "previousSlugs": [
@@ -8933,8 +8922,7 @@
         "en": [
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-ruti-confederazione-ruti",
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-ruti-swiss-armed-forces-vtg-ruti-zh-igaoil",
-          "doctor-recruitment-at-the-ruti-recruitment-center-confederazione-svizzera-ruti",
-          "doctor-recruitment-at-the-ruti-recruitment-center-swiss-armed-forces-vtg-ruti-zh"
+          "doctor-recruitment-at-the-ruti-recruitment-center-confederazione-svizzera-ruti"
         ],
         "de": [
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-ruti-confederazione-ruti"
@@ -8942,8 +8930,7 @@
         "fr": [
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-ruti-confederazione-ruti",
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-ruti-swiss-armed-forces-vtg-ruti-zh-igaoil",
-          "recrutement-de-docteurs-au-centre-de-recrutement-de-ruti-confederazione-svizzera-ruti",
-          "recrutement-de-docteurs-au-centre-de-recrutement-de-ruti-swiss-armed-forces-vtg-ruti-zh"
+          "recrutement-de-docteurs-au-centre-de-recrutement-de-ruti-confederazione-svizzera-ruti"
         ]
       },
       "previousSlugs": [
@@ -9023,22 +9010,19 @@
         "it": [
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-mels-confederazione-mels",
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-mels-swiss-armed-forces-vtg-mels-2y6w0o",
-          "medico-a-addetto-a-al-reclutamento-presso-il-centro-di-reclutamento-di-mels-confederazione-svizzera-mels",
-          "dottor-recruitment-al-mels-recruitment-center-swiss-armed-forces-vtg-mels"
+          "medico-a-addetto-a-al-reclutamento-presso-il-centro-di-reclutamento-di-mels-confederazione-svizzera-mels"
         ],
         "en": [
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-mels-confederazione-mels",
           "physician-for-recruitment-at-the-mels-recruitment-center-confederazione-svizzera-mels",
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-mels-swiss-armed-forces-vtg-mels-2y6w0o",
-          "doctor-recruitment-at-mels-recruitment-center-confederazione-svizzera-mels-2ac1c4",
-          "doctor-recruitment-at-mels-recruitment-center-swiss-armed-forces-vtg-mels"
+          "doctor-recruitment-at-mels-recruitment-center-confederazione-svizzera-mels-2ac1c4"
         ],
         "fr": [
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-mels-confederazione-mels",
           "medecin-pour-le-recrutement-au-centre-de-recrutement-de-mels-confederazione-svizzera-mels",
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-mels-swiss-armed-forces-vtg-mels-2y6w0o",
-          "recrutement-de-docteurs-au-centre-de-recrutement-mels-confederazione-svizzera-mels-2ac1c4",
-          "recrutement-de-docteurs-au-centre-de-recrutement-mels-swiss-armed-forces-vtg-mels"
+          "recrutement-de-docteurs-au-centre-de-recrutement-mels-confederazione-svizzera-mels-2ac1c4"
         ],
         "de": [
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-mels-confederazione-mels"

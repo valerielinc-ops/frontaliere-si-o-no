@@ -1202,7 +1202,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-zimmerin-fur-neubauten-und-sanierungen-sursee-luzern-sta-ch",
@@ -1241,7 +1240,6 @@
       "validThrough": "2027-03-14T23:49:38.291Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.291Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -1905,7 +1903,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-zimmerin-fur-holzbauprojekte-baden-aargau-sta-ch",
@@ -1944,7 +1941,6 @@
       "validThrough": "2027-03-15T23:49:38.287Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.287Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -2182,7 +2178,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-zimmerin-fur-holzbauprojekte-luzern-luzern-sta-ch",
@@ -2218,7 +2213,6 @@
       "validThrough": "2027-03-14T23:49:38.286Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.286Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -4713,7 +4707,7 @@
       "slugByLocale": {
         "it": "saldatore-trice-per-produzione-su-misura-sta-personal-ag-uster",
         "en": "welder-for-custom-manufacturing-sta-personal-ag-uster",
-        "de": "schweisser-in-fur-kundenspezifische-fertigung-sta-personal-ag-uster",
+        "de": "schweisser-in-fur-kundenspezifische-fertigung-uster-zurich-sta-ch",
         "fr": "soudeur-euse-pour-la-fabrication-sur-mesure-sta-personal-ag-uster"
       },
       "company": "STA Personal AG",
@@ -4758,7 +4752,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "schweisser-in-fur-kundenspezifische-fertigung-uster-zurich-sta-ch"
+          "schweisser-in-fur-kundenspezifische-fertigung-sta-personal-ag-uster"
         ],
         "it": [
           "schweisser-in-fur-kundenspezifische-fertigung-uster-zurich-sta-ch",
@@ -5303,7 +5297,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "schreiner-in-monteur-fur-selbststandige-einsatze-in-luzern-luzern-luzern-sta-ch",
@@ -5339,7 +5332,6 @@
       "validThrough": "2027-03-10T23:49:38.267Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.267Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -14905,7 +14897,7 @@
       "slugByLocale": {
         "it": "falegname-per-allestimenti-interni-e-montaggio-sta-personal-ag-uster",
         "en": "carpenter-for-interior-finishing-and-installation-sta-personal-ag-uster-zurich",
-        "de": "schreiner-in-fur-innenausbau-und-montage-sta-personal-ag-uster",
+        "de": "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch",
         "fr": "menuisier-iere-pour-l-amenagement-interieur-et-le-montage-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
@@ -14950,7 +14942,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch"
+          "schreiner-in-fur-innenausbau-und-montage-sta-personal-ag-uster"
         ],
         "it": [
           "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch",
@@ -14965,7 +14957,8 @@
       },
       "previousSlugs": [
         "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch",
-        "schreiner-in-per-innenausbau-e-montage-sta-personal-ag-uster"
+        "schreiner-in-per-innenausbau-e-montage-sta-personal-ag-uster",
+        "schreiner-in-fur-innenausbau-und-montage-sta-personal-ag-uster"
       ],
       "firstSeenAt": "2026-12-08T22:15:03.045Z",
       "salaryMin": 73500,
@@ -17570,7 +17563,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "schreiner-in-fur-cnc-und-produktionsarbeiten-luzern-luzern-sta-ch",
@@ -17606,7 +17598,6 @@
       "validThrough": "2027-03-09T23:49:38.194Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.194Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -19963,7 +19954,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "schreiner-in-als-montageprofi-baden-aargau-sta-ch",
@@ -20002,7 +19992,6 @@
       "validThrough": "2027-03-15T23:49:38.180Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.180Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -21901,7 +21890,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "schreiner-in-projektleiter-in-zofingen-aargau-sta-ch"
@@ -21931,8 +21919,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T23:49:38.169Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:49:38.169Z",
-      "retranslationAttempts": 1
+      "firstSeenAt": "2026-12-16T23:49:38.169Z"
     },
     {
       "id": "sta-5ce3e63da805",
@@ -22476,9 +22463,9 @@
       "description": "Magst du selbstständige Arbeit in einem abwechslungsreichen Umfeld? Der Betrieb betreut Projekte von der Planung bis zur Abnahme. Dabei kommst du auch mit Kunden und Lieferanten in direkten Kontakt. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Sanitäre Installationen in Um- und Neubauten EFH & MFH\n- Verantwortung der zugeteilten Projekte bis Bauabnahme\n- Je nach Eignung und Interesse: Service- und Reparaturarbeiten\nAnforderungen\n- Abgeschlossene Ausbildung als Sanitärinstallateur/-in EFZ\n- Führerausweis Kat. B\n- Flexible, zuverlässige und qualitätsbewusste Persönlichkeit\n- Freude an selbständiger Arbeit in abwechslungsreichem Tätigkeitsgebiet\n- Freude an der Arbeit in einem kleinen Team, dem persönlichen Kontakt mit\n- Lieferanten und Kunden\nAngebot\n- Weiterbildungs- und Entwicklungsmöglichkeiten\n- Zeitgemässe Anstellungsbedingungen und Sozialleistungen\n- Eigenes Fahrzeug\n- Viel Eigenverantwortung und Kommunikation auf Augenhöhe",
       "descriptionByLocale": {
         "de": "Beschreibung\n\nMagst du selbstständige Arbeit in einem abwechslungsreichen Umfeld? Der Betrieb betreut Projekte von der Planung bis zur Abnahme. Dabei kommst du auch mit Kunden und Lieferanten in direkten Kontakt. Für unseren Auftraggeber suchen wir eine/n\n\nTätigkeiten\n\n- Sanitäre Installationen in Um- und Neubauten EFH & MFH\n- Verantwortung der zugeteilten Projekte bis Bauabnahme\n- Je nach Eignung und Interesse: Service- und Reparaturarbeiten\n\nAnforderungen\n\n- Abgeschlossene Ausbildung als Sanitärinstallateur/-in EFZ\n- Führerausweis Kat. B\n- Flexible, zuverlässige und qualitätsbewusste Persönlichkeit\n- Freude an selbständiger Arbeit in abwechslungsreichem Tätigkeitsgebiet\n- Freude an der Arbeit in einem kleinen Team, dem persönlichen Kontakt mit Lieferanten und Kunden\n\nAngebot\n\n- Weiterbildungs- und Entwicklungsmöglichkeiten\n- Zeitgemässe Anstellungsbedingungen und Sozialleistungen\n- Eigenes Fahrzeug\n- Viel Eigenverantwortung und Kommunikation auf Augenhöhe",
-        "it": "Descrizione\n\nTi piace lavorare in autonomia in un ambiente vario? L'azienda segue i progetti dalla pianificazione fino al collaudo. Avrai anche contatti diretti con clienti e fornitori. Per il nostro cliente cerchiamo un/una\n\nAttività\n\n- Installazioni sanitarie in ristrutturazioni e nuove costruzioni di case unifamiliari e plurifamiliari EFH & MFH\n- Responsabilità dei progetti assegnati fino al collaudo dell'opera\n- A seconda delle attitudini e degli interessi: lavori di assistenza e riparazione\n\nRequisiti\n\n- Formazione completata come installatore/installatrice di impianti sanitari EFZ\n- Patente di guida cat. B\n- Persona flessibile, affidabile e attenta alla qualità\n- Piacere per il lavoro autonomo in un ambito di attività vario\n- Piacere di lavorare in un piccolo team e di avere contatti personali con fornitori e clienti\n\nOfferta\n\n- Opportunità di formazione continua e sviluppo\n- Condizioni di lavoro e prestazioni sociali al passo con i tempi\n- Veicolo proprio\n- Ampia autonomia e comunicazione alla pari",
-        "en": "Description\n\nDo you enjoy independent work in a varied environment? The company oversees projects from planning through acceptance. In this role, you will also have direct contact with customers and suppliers. We are looking for a\n\nDuties\n\n- Plumbing installations in renovations and new builds, single-family and multi-family homes\n- Responsibility for assigned projects through to building acceptance\n- Depending on aptitude and interest: service and repair work\n\nRequirements\n\n- Completed training as a plumbing installer EFZ\n- Category B driver's license\n- Flexible, reliable and quality-conscious personality\n- Enjoyment of independent work in a varied field of activity\n- Enjoyment of working in a small team and of personal contact with suppliers and customers\n\nOffer\n\n- Training and development opportunities\n- Timely conditions of employment and social benefits\n- Own vehicle\n- Much personal responsibility and communication at eye level",
-        "fr": "Description\n\nAimez-vous travailler de manière autonome dans un environnement varié ? L’entreprise prend en charge des projets de la planification jusqu’à la réception. Vous êtes également en contact direct avec les clients et les fournisseurs. Pour le compte de notre client, nous recherchons un/e\n\nActivités\n\n- Installations sanitaires dans des rénovations et des constructions neuves de maisons individuelles et d’immeubles collectifs\n- Responsabilité des projets attribués jusqu’à la réception des travaux\n- Selon vos aptitudes et vos intérêts : travaux de service et de réparation\n\nExigences\n\n- Formation achevée d’installateur/-trice sanitaire avec CFC\n- Permis de conduire catégorie B\n- Personnalité flexible, fiable et soucieuse de la qualité\n- Goût pour le travail autonome dans un domaine d’activité varié\n- Goût pour le travail au sein d’une petite équipe et pour les contacts personnels avec les fournisseurs et les clients\n\nOffre\n\n- Possibilités de formation et de perfectionnement\n- Conditions d'emploi et prestations sociales en temps voulu\n- Véhicules propres\n- Beaucoup de responsabilités personnelles et de communication au niveau des yeux"
+        "it": "Descrizione\n\nTi piace lavorare in autonomia in un ambiente variegato? L'azienda segue i progetti dalla pianificazione fino al collaudo. Inoltre, entrerai in contatto diretto con clienti e fornitori. Per conto del nostro committente cerchiamo un/a\n\nMansioni\n\n- Installazioni sanitarie in ristrutturazioni e nuove costruzioni di case unifamiliari e plurifamiliari\n- Responsabilità dei progetti assegnati fino al collaudo dei lavori\n- In base alle competenze e agli interessi: lavori di assistenza e riparazione\n\nRequisiti\n\n- Formazione completata come installatore/installatrice sanitario/a EFZ\n- Patente di guida cat. B\n- Persona flessibile, affidabile e attenta alla qualità\n- Piacere di lavorare in autonomia in un ambito di attività variegato\n- Piacere di lavorare in un piccolo team e di avere contatti personali con fornitori e clienti\n\nOfferta\n\n- Possibilità di formazione continua e di sviluppo\n- Condizioni di impiego e prestazioni sociali al passo con i tempi\n- Veicolo proprio\n- Molto senso di responsabilità e comunicazione alla pari",
+        "en": "Description\n\nDo you enjoy working independently in a varied environment? The company manages projects from planning through acceptance. You also have direct contact with customers and suppliers. We are looking for a\n\nDuties\n\n- Plumbing installations in renovations and new builds, single-family and multi-family homes\n- Responsibility for assigned projects through to building acceptance\n- Depending on suitability and interest: service and repair work\n\nRequirements\n\n- Completed training as a plumbing installer EFZ\n- Category B driving licence\n- Flexible, reliable and quality-conscious personality\n- Enjoys working independently in a varied field\n- Enjoys working in a small team and having personal contact with suppliers and customers\n\nOffer\n\n- Further training and development opportunities\n- Modern employment conditions and benefits\n- Own vehicle\n- A great deal of personal responsibility and communication on equal terms",
+        "fr": "Description\n\nVous aimez travailler de manière autonome dans un environnement varié ? L’entreprise accompagne les projets de la planification jusqu’à la réception. Vous êtes également en contact direct avec la clientèle et les fournisseurs. Pour le compte de notre client, nous recherchons un/e\n\nActivités\n\n- Installations sanitaires dans des rénovations et des constructions neuves de maisons individuelles et d’immeubles collectifs\n- Responsabilité des projets attribués jusqu’à la réception des travaux\n- Selon vos aptitudes et vos intérêts : travaux de service et de réparation\n\nExigences\n\n- Formation achevée d’installateur/trice sanitaire CFC\n- Permis de conduire cat. B\n- Personnalité flexible, fiable et soucieuse de la qualité\n- Plaisir à travailler de manière autonome dans un domaine d’activité varié\n- Le plaisir de travailler au sein d’une petite équipe et d’être en contact personnel avec les fournisseurs et les clients\n\nOffre\n\n- Possibilités de formation continue et de développement\n- Conditions d’engagement modernes et prestations sociales\n- Véhicule personnel\n- Une grande autonomie et une communication d’égal à égal"
       },
       "location": "Zofingen, Aargau",
       "canton": "AG",
@@ -22544,7 +22531,7 @@
       "validThrough": "2027-03-10T23:49:38.166Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.166Z",
-      "retranslationAttempts": 1,
+      "retranslationAttempts": 2,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -22873,7 +22860,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "sanitarinstallateur-in-fur-serviceeinsatze-zofingen-aargau-sta-ch",
@@ -22912,7 +22898,6 @@
       "validThrough": "2027-03-13T23:49:38.164Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.164Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -22966,7 +22951,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "sanitarinstallateur-in-fur-serviceeinsatze-kulm-aargau-sta-ch",
@@ -23005,7 +22989,6 @@
       "validThrough": "2027-03-13T23:49:38.163Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.163Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -23059,7 +23042,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "sanitarinstallateur-in-fur-neu-und-umbauten-luzern-luzern-sta-ch",
@@ -23095,7 +23077,6 @@
       "validThrough": "2027-03-10T23:49:38.161Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.161Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -23149,7 +23130,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "sanitarinstallateur-in-fur-schiffbau-und-schiffstechnik-luzern-luzern-sta-ch",
@@ -23185,7 +23165,6 @@
       "validThrough": "2027-03-10T23:49:38.161Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.161Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -23509,7 +23488,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "sanitarinstallateur-in-fur-montage-und-service-lenzburg-aargau-sta-ch",
@@ -23545,7 +23523,6 @@
       "validThrough": "2027-03-09T23:49:38.159Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.159Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -23689,7 +23666,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "sanitarinstallateur-in-als-bereichsleiter-in-sanitar-zofingen-aargau-sta-ch",
@@ -23728,7 +23704,6 @@
       "validThrough": "2027-03-13T23:49:38.158Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.158Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -24232,7 +24207,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-in-fur-vielseitige-metallbearbeitung-schaffhausen-schaffhausen-sta",
@@ -24268,7 +24242,6 @@
       "validThrough": "2027-03-09T23:49:38.155Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.155Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -24322,7 +24295,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-in-fur-warmebehandlung-und-fugetechnik-wil-sg-st-gallen-sta-ch",
@@ -24361,7 +24333,6 @@
       "validThrough": "2027-03-09T23:49:38.155Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.155Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -24415,7 +24386,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-in-fur-roboteranlagen-kulm-aargau-sta-ch",
@@ -24454,7 +24424,6 @@
       "validThrough": "2027-03-14T23:49:38.154Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.154Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -25140,7 +25109,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-in-fur-cnc-frasmaschinen-hinwil-zurich-sta-ch",
@@ -25179,7 +25147,6 @@
       "validThrough": "2027-03-09T23:49:38.149Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.149Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -25319,7 +25286,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-in-fur-cnc-abkantpressen-bulach-zurich-sta-ch",
@@ -25358,7 +25324,6 @@
       "validThrough": "2027-03-14T23:49:38.148Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.148Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -25768,7 +25733,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-in-montage-fur-hightech-anlagen-hochdorf-luzern-sta-ch",
@@ -25807,7 +25771,6 @@
       "validThrough": "2027-03-10T23:49:38.145Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.145Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -26037,7 +26000,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-in-instandhaltung-fur-festanstellung-solothurn-solothurn-sta-ch",
@@ -26073,7 +26035,6 @@
       "validThrough": "2027-03-13T23:49:38.144Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.144Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -26734,7 +26695,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-in-cnc-fertigung-fur-kunststoffteile-solothurn-solothurn-sta-ch",
@@ -26770,7 +26730,6 @@
       "validThrough": "2027-03-09T23:49:38.140Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.140Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -26824,7 +26783,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-in-cnc-fertigung-fur-langdrehmaschinen-langenthal-bern-sta-ch",
@@ -26863,7 +26821,6 @@
       "validThrough": "2027-03-08T23:49:38.140Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.140Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -27007,7 +26964,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-lenzburg-aargau-sta-ch",
@@ -27046,7 +27002,6 @@
       "validThrough": "2027-03-08T23:49:38.139Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.139Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -27186,7 +27141,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-in-cnc-fertigung-als-cnc-schleifer-langenthal-bern-sta-ch",
@@ -27225,7 +27179,6 @@
       "validThrough": "2027-03-09T23:49:38.138Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.138Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -28353,7 +28306,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-fur-warmebehandlung-und-loten-wil-sg-st-gallen-sta-ch",
@@ -28392,7 +28344,6 @@
       "validThrough": "2027-03-09T23:49:38.132Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.132Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -28446,7 +28397,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-fur-technischen-unterhalt-weinfelden-thurgau-sta-ch",
@@ -28485,7 +28435,6 @@
       "validThrough": "2027-03-09T23:49:38.131Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.131Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -28893,7 +28842,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-fur-roboteranlagen-kulm-aargau-sta-ch",
@@ -28932,7 +28880,6 @@
       "validThrough": "2027-03-14T23:49:38.129Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.129Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -30134,7 +30081,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-fur-innovative-projekte-baden-aargau-sta-ch",
@@ -30173,7 +30119,6 @@
       "validThrough": "2027-03-15T23:49:38.116Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.116Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -30227,7 +30172,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-fur-komplettmontage-medizinischer-gerate-dietikon-zurich-sta-ch",
@@ -30266,7 +30210,6 @@
       "validThrough": "2027-03-14T23:49:38.116Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.116Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -31021,7 +30964,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-fur-cnc-fertigung-weinfelden-thurgau-sta-ch",
@@ -31060,7 +31002,6 @@
       "validThrough": "2027-03-15T23:49:38.111Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.111Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -31546,7 +31487,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-fur-cnc-dreh-und-frasmaschinen-winterthur-zurich-sta-ch",
@@ -31585,7 +31525,6 @@
       "validThrough": "2027-03-09T23:49:38.108Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.108Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -32612,7 +32551,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-als-montagemechaniker-zofingen-aargau-sta-ch",
@@ -32651,7 +32589,6 @@
       "validThrough": "2027-03-14T23:49:38.101Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:49:38.101Z",
-      "retranslationAttempts": 1,
       "translationHoldReleasedAt": "2026-12-17T09:50:10.097Z"
     },
     {
@@ -33413,7 +33350,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-servicetechniker-in-fur-werkzeugmaschinen-kreuzlingen-thurgau-sta-ch"
@@ -33449,8 +33385,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T23:49:38.097Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:49:38.097Z",
-      "retranslationAttempts": 1
+      "firstSeenAt": "2026-12-16T23:49:38.097Z"
     },
     {
       "id": "sta-6069d0cf8e87",
@@ -33669,7 +33604,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-servicetechniker-in-fur-technischen-service-zurich-zurich-sta-ch"
@@ -33702,8 +33636,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T23:49:38.095Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:49:38.095Z",
-      "retranslationAttempts": 1
+      "firstSeenAt": "2026-12-16T23:49:38.095Z"
     },
     {
       "id": "sta-09e9c516a274",
@@ -33930,7 +33863,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-servicetechniker-in-fur-pumpensysteme-frauenfeld-thurgau-sta-ch"
@@ -34266,7 +34198,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -35915,7 +35846,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-montage-fur-maschinenrevisionen-arbon-thurgau-sta-ch"
@@ -37423,7 +37353,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-montage-fur-anlagenmodule-zurich-zurich-sta-ch"
@@ -38039,7 +37968,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -38112,7 +38040,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
           "polymechaniker-in-instandhaltung-mit-vielseitigem-aufgabengebiet-wil-sg-st-gallen-sta-ch"
@@ -39196,7 +39123,7 @@
       "slugByLocale": {
         "it": "meccanico-a-polivalente-manutenzione-di-impianti-sta-personal-ag-weinfelden",
         "en": "polymechanic-maintenance-and-plant-servicing-sta-personal-ag-weinfelden",
-        "de": "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden",
+        "de": "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-weinfelden-thurgau-sta-ch",
         "fr": "polymecanicien-ne-maintenance-et-entretien-des-installations-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
@@ -39241,7 +39168,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-weinfelden-thurgau-sta-ch"
+          "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden"
         ],
         "it": [
           "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-weinfelden-thurgau-sta-ch",
@@ -39330,7 +39257,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-instandhaltung-fur-technische-anlagen-bulach-zurich-sta-ch"
@@ -39504,7 +39430,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-instandhaltung-fur-technische-anlagen-lenzburg-aargau-sta-ch"
@@ -39588,7 +39513,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-instandhaltung-fur-prozessanlagen-baden-aargau-sta-ch"
@@ -40040,7 +39964,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-instandhaltung-fur-krananlagen-solothurn-solothurn-sta-ch"
@@ -40668,7 +40591,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-instandhaltung-fur-anlagenunterhalt-olten-solothurn-sta-ch"
@@ -40752,7 +40674,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-instandhaltung-fur-anlagenunterhalt-oensingen-solothurn-sta-ch"
@@ -40836,7 +40757,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-instandhaltung-fur-anlagenservice-dielsdorf-zurich-sta-ch"
@@ -41549,7 +41469,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
           "polymechaniker-in-cnc-fertigung-mit-teamfuhrung-lenzburg-aargau-sta-ch"
@@ -42940,7 +42859,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
           "polymechaniker-in-cnc-fertigung-mit-hypermill-hinwil-zurich-sta-ch"
@@ -43696,7 +43614,7 @@
       "slugByLocale": {
         "it": "meccanico-a-polivalente-produzione-cnc-con-controllo-fanuc-sta-personal-ag-uster",
         "en": "polymechanic-cnc-manufacturing-with-fanuc-control-system-sta-personal-ag-uster",
-        "de": "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-sta-personal-ag-uster",
+        "de": "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch",
         "fr": "polymecanicien-ne-usinage-cnc-avec-commande-fanuc-sta-personal-ag-uster"
       },
       "company": "STA Personal AG",
@@ -43741,7 +43659,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-sta-personal-ag-uster"
         ],
         "it": [
           "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch"
@@ -43754,7 +43672,8 @@
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch"
+        "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch",
+        "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-sta-personal-ag-uster"
       ],
       "firstSeenAt": "2026-12-08T22:15:02.974Z",
       "salaryMin": 73500,
@@ -44016,7 +43935,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
           "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerungen-affoltern-am-albis-zurich-sta-ch"
@@ -45705,7 +45623,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-zerspanung-lenzburg-aargau-sta-ch"
@@ -46318,7 +46235,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-produktion-wil-sg-st-gallen-sta-ch"
@@ -46982,7 +46898,7 @@
       "slugByLocale": {
         "it": "meccanico-a-polivalente-produzione-cnc-di-componenti-singoli-di-precisione-sta-personal-ag-winterthur",
         "en": "polymechanic-cnc-production-for-precision-custom-parts-sta-personal-ag-winterthur-zurich",
-        "de": "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-sta-personal-ag-winterthur",
+        "de": "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch",
         "fr": "polymecanicien-ne-usinage-cnc-de-pieces-unitaires-de-precision-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
@@ -47027,7 +46943,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-sta-personal-ag-winterthur"
         ],
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch",
@@ -47042,7 +46958,8 @@
       },
       "previousSlugs": [
         "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch",
-        "polymechaniker-in-cnc-fertigung-per-prazise-einzelteile-sta-personal-ag-winterthur"
+        "polymechaniker-in-cnc-fertigung-per-prazise-einzelteile-sta-personal-ag-winterthur",
+        "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-sta-personal-ag-winterthur"
       ],
       "firstSeenAt": "2026-12-08T22:15:02.965Z",
       "salaryMin": 73500,
@@ -47537,7 +47454,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-produzione-cnc-con-mastercam-sta-personal-ag-winterthur",
         "en": "polymechanic-cnc-production-for-mastercam-sta-personal-ag-winterthur-zurich",
-        "de": "polymechaniker-in-cnc-fertigung-fur-mastercam-sta-personal-ag-winterthur",
+        "de": "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch",
         "fr": "polymecanicien-ne-usinage-cnc-sur-mastercam-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
@@ -47582,7 +47499,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-mastercam-sta-personal-ag-winterthur"
         ],
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch",
@@ -47597,7 +47514,8 @@
       },
       "previousSlugs": [
         "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch",
-        "polymechaniker-in-cnc-fertigung-per-mastercam-sta-personal-ag-winterthur"
+        "polymechaniker-in-cnc-fertigung-per-mastercam-sta-personal-ag-winterthur",
+        "polymechaniker-in-cnc-fertigung-fur-mastercam-sta-personal-ag-winterthur"
       ],
       "firstSeenAt": "2026-12-08T22:15:02.963Z",
       "salaryMin": 73500,
@@ -47761,7 +47679,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-langdrehmaschinen-lenzburg-aargau-sta-ch"
@@ -47935,7 +47852,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-langdrehmaschinen-langenthal-bern-sta-ch"
@@ -48019,7 +47935,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-kunststoffteile-solothurn-solothurn-sta-ch"
@@ -48458,7 +48373,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-fraszentren-winterthur-zurich-sta-ch"
@@ -48816,7 +48730,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-frasanlagen-rapperswil-jona-st-gallen-sta-ch"
@@ -49174,7 +49087,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-fanuc-steuerungen-lenzburg-aargau-sta-ch"
@@ -49434,7 +49346,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-wil-sg-st-gallen-sta-ch"
@@ -49782,7 +49693,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-dreh-und-frasarbeiten-lenzburg-aargau-sta-ch"
@@ -49946,7 +49856,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-digitale-produktion-zurich-zurich-sta-ch"
@@ -50737,7 +50646,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-biegeanlagen-wil-sg-st-gallen-sta-ch"
@@ -50915,7 +50823,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-automatisierte-anlagen-lenzburg-aargau-sta-ch"
@@ -51624,7 +51531,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-5-achs-bearbeitung-langenthal-bern-sta-ch"
@@ -51890,7 +51796,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-3-achsen-anlagen-olten-solothurn-sta-ch"
@@ -53032,7 +52937,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
           "polymechaniker-in-cnc-fertigung-frasen-mit-cam-programmierung-wil-sg-st-gallen-sta-ch"
@@ -53113,7 +53017,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-frasen-fur-3-bis-5-achsen-schaffhausen-schaffhausen-sta-ch"
@@ -53372,7 +53275,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -55150,7 +55052,7 @@
       "slugByLocale": {
         "it": "elettricista-di-montaggio-per-un-impiego-fisso-vario-sta-personal-ag-frauenfeld",
         "en": "assembly-electrician-for-a-varied-permanent-position-sta-personal-ag-frauenfeld-thurgau",
-        "de": "montage-elektriker-in-fur-vielseitige-festanstellung-sta-personal-ag-frauenfeld",
+        "de": "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch",
         "fr": "electricien-ne-de-montage-pour-un-poste-fixe-varie-sta-personal-ag-frauenfeld-thurgau"
       },
       "company": "STA Personal AG",
@@ -55195,7 +55097,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch"
+          "montage-elektriker-in-fur-vielseitige-festanstellung-sta-personal-ag-frauenfeld"
         ],
         "it": [
           "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch",
@@ -55210,7 +55112,8 @@
       },
       "previousSlugs": [
         "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch",
-        "montage-elektriker-in-per-vielseitige-festanstellung-sta-personal-ag-frauenfeld"
+        "montage-elektriker-in-per-vielseitige-festanstellung-sta-personal-ag-frauenfeld",
+        "montage-elektriker-in-fur-vielseitige-festanstellung-sta-personal-ag-frauenfeld"
       ],
       "firstSeenAt": "2026-12-08T22:15:02.948Z",
       "salaryMin": 67000,
@@ -55722,7 +55625,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "montage-elektriker-in-fur-serviceeinsatze-wil-sg-st-gallen-sta-ch"
@@ -56068,7 +55970,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "montage-elektriker-in-fur-neu-und-umbauten-sursee-luzern-sta-ch"
@@ -57480,7 +57381,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "montage-elektriker-in-fur-elektroprojekte-zurich-zurich-sta-ch"
@@ -57651,7 +57551,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "montage-elektriker-in-fur-baukrane-schaffhausen-schaffhausen-sta-ch"
@@ -59949,7 +59848,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-zugangs-und-sicherheitssysteme-zurich-zurich-sta-ch"
@@ -60118,7 +60016,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-werkstattarbeiten-hinwil-zurich-sta-ch"
@@ -60292,7 +60189,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-werkstatt-und-reparaturarbeiten-zurich-zurich-sta-ch"
@@ -61535,7 +61431,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-turen-und-tore-hinwil-zurich-sta-ch"
@@ -62164,7 +62059,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-toranlagen-und-antriebssysteme-willisau-luzern-sta-ch"
@@ -62338,7 +62232,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-tig-schweissen-baden-aargau-sta-ch"
@@ -62790,7 +62683,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-spezialprojekte-langenthal-bern-sta-ch"
@@ -64020,7 +63912,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-montagearbeiten-im-stahl-und-metallbau-hinwil-zurich-sta-ch"
@@ -65076,7 +64967,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-montage-und-grossbauteile-winterthur-zurich-sta-ch"
@@ -65250,7 +65140,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-montage-im-glas-und-metallbau-kulm-aargau-sta-ch"
@@ -65334,7 +65223,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-metallkonstruktionen-und-brandschutzturen-zurich-zurich-sta-ch"
@@ -65681,7 +65569,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-kranmontage-und-wartung-schaffhausen-schaffhausen-sta-ch"
@@ -66748,7 +66635,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-fahrzeugausbau-und-spezialanfertigungen-winterthur-zurich-sta-ch"
@@ -66832,7 +66718,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-edelstahl-und-rohrleitungsmontage-wil-sg-st-gallen-sta-ch"
@@ -67362,7 +67247,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-brandschutzturen-und-schliesstechnik-uster-zurich-sta-ch"
@@ -68068,7 +67952,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-anspruchsvolle-schweisskonstruktionen-schaffhausen-schaffhausen-sta-ch"
@@ -69031,7 +68914,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-als-leiter-fertigung-hochdorf-luzern-sta-ch"
@@ -69909,7 +69791,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "maler-in-mit-kundenmalerei-und-servicefahrzeug-zurich-zurich-sta-ch"
@@ -70521,7 +70402,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "maler-in-fur-umbauten-baden-aargau-sta-ch"
@@ -70605,7 +70485,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "maler-in-fur-serviceeinsatze-baden-aargau-sta-ch"
@@ -71134,7 +71013,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "maler-in-fur-innen-und-fassadenarbeiten-zurich-zurich-sta-ch"
@@ -71391,7 +71269,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "maler-in-fur-innen-und-aussenarbeiten-uster-zurich-sta-ch"
@@ -72356,7 +72233,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "maler-in-projektleiter-in-mit-projektverantwortung-dietikon-zurich-sta-ch"
@@ -72400,7 +72276,7 @@
       "slugByLocale": {
         "it": "pittore-project-manager-per-progetti-di-espansione-sta-personal-ag-dielsdorf-zurich",
         "en": "painter-project-manager-for-expansion-projects-sta-personal-ag-dielsdorf-zurich",
-        "de": "maler-in-projektleiter-in-fur-ausbauprojekte-sta-personal-ag-dielsdorf",
+        "de": "maler-in-projektleiter-in-fur-ausbauprojekte-dielsdorf-zurich-sta-ch",
         "fr": "peintre-chef-de-projet-pour-projets-d-expansion-sta-personal-ag-dielsdorf-zurich"
       },
       "company": "STA Personal AG",
@@ -72445,7 +72321,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "maler-in-projektleiter-in-fur-ausbauprojekte-dielsdorf-zurich-sta-ch"
+          "maler-in-projektleiter-in-fur-ausbauprojekte-sta-personal-ag-dielsdorf"
         ],
         "it": [
           "maler-in-projektleiter-in-fur-ausbauprojekte-dielsdorf-zurich-sta-ch",
@@ -72470,7 +72346,8 @@
         "peintre-responsable-de-projet-pour-des-projets-de-second-uvre-sta-personal-ag-dielsdorf-zurich",
         "maler-in-responsabile-di-progetto-per-ausbauprojekte-sta-personal-ag-dielsdorf",
         "maler-in-project-manager-fur-ausbauprojekte-sta-personal-ag-dielsdorf-zurich",
-        "maler-in-chef-de-projet-fur-ausbauprojekte-sta-personal-ag-dielsdorf-zurich"
+        "maler-in-chef-de-projet-fur-ausbauprojekte-sta-personal-ag-dielsdorf-zurich",
+        "maler-in-projektleiter-in-fur-ausbauprojekte-sta-personal-ag-dielsdorf"
       ],
       "firstSeenAt": "2026-11-20T10:18:34.442Z",
       "salaryMin": 101500,
@@ -72897,7 +72774,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-mit-viel-eigenverantwortung-zofingen-aargau-sta-ch"
@@ -73157,7 +73033,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-mit-teamleitung-dietikon-zurich-sta-ch"
@@ -73597,7 +73472,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-mit-lagerbewirtschaftung-winterthur-zurich-sta-ch"
@@ -73681,7 +73555,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-mit-lagerverantwortung-dietikon-zurich-sta-ch"
@@ -73941,7 +73814,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-mit-entwicklungsperspektive-dietikon-zurich-sta-ch"
@@ -74111,7 +73983,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-fur-versand-und-zollabwicklung-schaffhausen-schaffhausen-sta-ch"
@@ -74192,7 +74063,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-mit-allrounderfunktion-aarau-aargau-sta-ch"
@@ -74276,7 +74146,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-fur-industrielle-logistik-bulach-zurich-sta-ch"
@@ -74360,7 +74229,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-fur-lager-und-warenprozesse-rapperswil-jona-st-gallen-sta-ch"
@@ -74994,7 +74862,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-fuhrung-und-sap-zurich-zurich-sta-ch"
@@ -76132,7 +75999,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "landmaschinenmechaniker-in-fur-service-und-reparaturarbeiten-dielsdorf-zurich-sta-ch"
@@ -76216,7 +76082,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "landmaschinenmechaniker-in-fur-spezialfahrzeuge-zurich-zurich-sta-ch"
@@ -76297,7 +76162,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "landmaschinenmechaniker-in-fur-prozessanlagen-und-fordertechnik-baden-aargau-sta-ch"
@@ -76381,7 +76245,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "landmaschinenmechaniker-in-fur-reparatur-und-technischen-unterhalt-zurich-zurich-sta-ch"
@@ -76933,7 +76796,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-macchine-agricole-per-manutenzione-e-impianti-di-produzione-sta-personal-ag-weinfelden",
         "en": "agricultural-machinery-mechanic-for-maintenance-and-production-facilities-sta-personal-ag-weinfelden",
-        "de": "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-sta-personal-ag-weinfelden",
+        "de": "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-weinfelden-thurgau",
         "fr": "mecanicien-ne-en-machines-agricoles-pour-la-maintenance-et-les-installations-de-production-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
@@ -76978,7 +76841,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-weinfelden-thurgau"
+          "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-sta-personal-ag-weinfelden"
         ],
         "it": [
           "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-weinfelden-thurgau",
@@ -77330,7 +77193,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "landmaschinenmechaniker-in-fur-instandhaltung-wil-sg-st-gallen-sta-ch"
@@ -77500,7 +77362,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "landmaschinenmechaniker-in-fur-industrielle-instandhaltung-lenzburg-aargau-sta-ch"
@@ -77680,7 +77541,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "landmaschinenmechaniker-in-fur-festanstellung-oensingen-solothurn-sta-ch"
@@ -78225,7 +78085,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "landmaschinenmechaniker-in-als-monteur-in-fur-baukrane-schaffhausen-schaffhausen-sta-ch"
@@ -79202,7 +79061,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "konstrukteur-in-mit-3d-cad-und-entwicklung-weinfelden-thurgau-sta-ch"
@@ -79286,7 +79144,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "konstrukteur-in-fur-werkzeugbau-schaffhausen-schaffhausen-sta-ch"
@@ -81048,7 +80905,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "heizungsinstallateur-in-fur-neubau-und-renovierungen-sursee-luzern-sta-ch"
@@ -81132,7 +80988,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "heizungsinstallateur-in-fur-sanierungen-und-serviceeinsatze-aarau-aargau-sta-ch"
@@ -81302,7 +81157,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "heizungsinstallateur-in-fur-neu-und-umbauprojekte-luzern-luzern-sta-ch"
@@ -81469,7 +81323,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "heizungsinstallateur-in-fur-montage-und-inbetriebnahme-sursee-luzern-sta-ch"
@@ -81649,7 +81502,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "heizungsinstallateur-in-fur-festanstellung-zofingen-aargau-sta-ch"
@@ -81733,7 +81585,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "heizungsinstallateur-in-fur-festanstellung-lenzburg-aargau-sta-ch"
@@ -82614,7 +82465,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "haustechnikpraktiker-in-heizung-fur-heizungsmontagen-aarau-aargau-sta-ch"
@@ -83303,7 +83153,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-fur-unterhaltsarbeiten-affoltern-am-albis-zurich-sta-ch"
@@ -84222,7 +84071,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-per-orticoltura-e-manutenzione-sta-personal-ag-horgen",
         "en": "gardener-for-landscaping-and-maintenance-sta-personal-ag-horgen-zurich",
-        "de": "gartner-in-fur-gartenbau-und-pflege-sta-personal-ag-horgen",
+        "de": "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch",
         "fr": "jardinier-iere-en-horticulture-et-entretien-sta-personal-ag-horgen-zurich"
       },
       "company": "STA Personal AG",
@@ -84267,7 +84116,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch"
+          "gartner-in-fur-gartenbau-und-pflege-sta-personal-ag-horgen"
         ],
         "it": [
           "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch",
@@ -84282,7 +84131,8 @@
       },
       "previousSlugs": [
         "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch",
-        "gartner-in-per-gartenbau-e-pflege-sta-personal-ag-horgen"
+        "gartner-in-per-gartenbau-e-pflege-sta-personal-ag-horgen",
+        "gartner-in-fur-gartenbau-und-pflege-sta-personal-ag-horgen"
       ],
       "firstSeenAt": "2026-12-08T22:15:02.863Z",
       "salaryMin": 73500,
@@ -84403,7 +84253,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-per-giardinaggio-e-paesaggistica-sta-personal-ag-baden",
         "en": "gardener-for-landscaping-sta-personal-ag-baden-aargau",
-        "de": "gartner-in-fur-garten-und-landschaftsbau-sta-personal-ag-baden",
+        "de": "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch",
         "fr": "jardinier-iere-en-amenagement-paysager-sta-personal-ag-baden-aargau"
       },
       "company": "STA Personal AG",
@@ -84448,7 +84298,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch"
+          "gartner-in-fur-garten-und-landschaftsbau-sta-personal-ag-baden"
         ],
         "it": [
           "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch",
@@ -84463,7 +84313,8 @@
       },
       "previousSlugs": [
         "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch",
-        "gartner-in-per-garten-e-landschaftsbau-sta-personal-ag-baden"
+        "gartner-in-per-garten-e-landschaftsbau-sta-personal-ag-baden",
+        "gartner-in-fur-garten-und-landschaftsbau-sta-personal-ag-baden"
       ],
       "firstSeenAt": "2026-12-08T22:15:02.862Z",
       "salaryMin": 62000,
@@ -84537,7 +84388,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-fur-baumaschinen-und-erdarbeiten-horgen-zurich-sta-ch"
@@ -85288,7 +85138,7 @@
       "slugByLocale": {
         "it": "caposquadra-con-responsabilita-del-team-sta-personal-ag-dietikon",
         "en": "gardener-foreperson-with-team-responsibility-sta-personal-ag-dietikon",
-        "de": "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon",
+        "de": "gartner-in-vorarbeiter-in-mit-teamverantwortung-dietikon-zurich-sta-ch",
         "fr": "jardinier-iere-chef-cheffe-d-equipe-responsable-d-une-equipe-sta-personal-ag-dietikon"
       },
       "company": "STA Personal AG",
@@ -85333,7 +85183,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-vorarbeiter-in-mit-teamverantwortung-dietikon-zurich-sta-ch"
+          "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon"
         ],
         "it": [
           "gartner-in-vorarbeiter-in-mit-teamverantwortung-dietikon-zurich-sta-ch",
@@ -85825,7 +85675,7 @@
       "slugByLocale": {
         "it": "giardiniere-caposquadra-con-responsabilita-in-cantiere-sta-personal-ag-bulach-zurich",
         "en": "gardener-foreman-with-construction-site-responsibility-sta-personal-ag-bulach-zurich",
-        "de": "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-sta-personal-ag-bulach",
+        "de": "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-bulach-zurich-sta-ch",
         "fr": "jardinier-chef-charge-de-chantier-sta-personal-ag-bulach-zurich"
       },
       "company": "STA Personal AG",
@@ -85870,7 +85720,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-bulach-zurich-sta-ch"
+          "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-sta-personal-ag-bulach"
         ],
         "it": [
           "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-bulach-zurich-sta-ch",
@@ -88095,7 +87945,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-cura-delle-piante-sta-personal-ag-bulach",
         "en": "gardener-landscaping-with-plant-care-sta-personal-ag-bulach-zurich",
-        "de": "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-sta-personal-ag-bulach",
+        "de": "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch",
         "fr": "jardinier-iere-amenagement-paysager-avec-entretien-des-plantes-sta-personal-ag-bulach-zurich"
       },
       "company": "STA Personal AG",
@@ -88140,7 +87990,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-sta-personal-ag-bulach"
         ],
         "it": [
           "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch",
@@ -88155,7 +88005,8 @@
       },
       "previousSlugs": [
         "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch",
-        "gartner-in-garten-e-landschaftsbau-con-pflanzenpflege-sta-personal-ag-bulach"
+        "gartner-in-garten-e-landschaftsbau-con-pflanzenpflege-sta-personal-ag-bulach",
+        "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-sta-personal-ag-bulach"
       ],
       "firstSeenAt": "2026-12-08T22:15:02.848Z",
       "salaryMin": 73500,
@@ -90027,7 +89878,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-garten-und-landschaftsbau-mit-eigenverantwortung-affoltern-am-albis-zurich-sta"
@@ -90686,7 +90536,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-per-la-realizzazione-di-campi-sportivi-sta-personal-ag-pfaffikon",
         "en": "gardener-sports-field-construction-sta-personal-ag-pfaffikon-zurich",
-        "de": "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-sta-personal-ag-pfaffikon",
+        "de": "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch",
         "fr": "jardinier-iere-amenagement-paysager-pour-la-construction-de-terrains-de-sport-sta-personal-ag-pfaffikon-zurich"
       },
       "company": "STA Personal AG",
@@ -90731,7 +90581,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-sta-personal-ag-pfaffikon"
         ],
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch",
@@ -90746,7 +90596,8 @@
       },
       "previousSlugs": [
         "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch",
-        "gartner-in-garten-e-landschaftsbau-per-sportplatzbau-sta-personal-ag-pfaffikon"
+        "gartner-in-garten-e-landschaftsbau-per-sportplatzbau-sta-personal-ag-pfaffikon",
+        "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-sta-personal-ag-pfaffikon"
       ],
       "firstSeenAt": "2026-12-08T22:15:02.841Z",
       "salaryMin": 73500,
@@ -91172,7 +91023,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-unterhalt-luzern-luzern-sta-ch"
@@ -91298,7 +91148,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-nuove-realizzazioni-e-modifiche-sta-personal-ag-horgen",
         "en": "gardener-landscaping-for-new-installations-and-redesigns-sta-personal-ag-horgen-zurich",
-        "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-sta-personal-ag-horgen",
+        "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch",
         "fr": "jardinier-iere-amenagement-paysager-pour-de-nouvelles-installations-et-des-reamenagements-sta-personal-ag-horgen-zurich"
       },
       "company": "STA Personal AG",
@@ -91343,7 +91193,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-sta-personal-ag-horgen"
         ],
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch",
@@ -91358,7 +91208,8 @@
       },
       "previousSlugs": [
         "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch",
-        "gartner-in-garten-e-landschaftsbau-per-neuanlagen-e-umanderungen-sta-personal-ag-horgen"
+        "gartner-in-garten-e-landschaftsbau-per-neuanlagen-e-umanderungen-sta-personal-ag-horgen",
+        "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-sta-personal-ag-horgen"
       ],
       "firstSeenAt": "2026-12-08T22:15:02.839Z",
       "salaryMin": 73500,
@@ -91520,7 +91371,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-hochdorf-luzern-sta-ch"
@@ -91694,7 +91544,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-sursee-luzern-sta-ch"
@@ -91733,7 +91582,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-sta-personal-ag-weinfelden",
         "en": "gardener-garden-and-landscape-construction-for-new-installations-sta-personal-ag-weinfelden-thurgau",
-        "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-sta-personal-ag-weinfelden",
+        "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch",
         "fr": "jardinier-jardiniere-amenagement-de-jardins-et-paysager-pour-de-nouvelles-installations-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
@@ -91778,7 +91627,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-sta-personal-ag-weinfelden"
         ],
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch",
@@ -91793,7 +91642,8 @@
       },
       "previousSlugs": [
         "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch",
-        "gartner-in-garten-e-landschaftsbau-per-neuanlagen-sta-personal-ag-weinfelden"
+        "gartner-in-garten-e-landschaftsbau-per-neuanlagen-sta-personal-ag-weinfelden",
+        "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-sta-personal-ag-weinfelden"
       ],
       "firstSeenAt": "2026-12-08T22:15:02.839Z",
       "salaryMin": 57500,
@@ -91945,7 +91795,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-sta-personal-ag-frauenfeld",
         "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-frauenfeld-thurgau-sta-ch"
@@ -93969,7 +93818,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-garten-und-schwimmbauprojekte-meilen-zurich-sta"
@@ -94008,7 +93856,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-la-realizzazione-di-giardini-sta-personal-ag-kreuzlingen",
         "en": "gardener-garden-and-landscape-construction-for-garden-projects-sta-personal-ag-kreuzlingen-thurgau",
-        "de": "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-sta-personal-ag-kreuzlingen",
+        "de": "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch",
         "fr": "jardinier-jardiniere-amenagement-paysager-pour-la-creation-de-jardins-sta-personal-ag-kreuzlingen-thurgau"
       },
       "company": "STA Personal AG",
@@ -94053,7 +93901,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-sta-personal-ag-kreuzlingen"
         ],
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch",
@@ -94068,7 +93916,8 @@
       },
       "previousSlugs": [
         "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch",
-        "gartner-in-garten-e-landschaftsbau-per-gartenanlagen-sta-personal-ag-kreuzlingen"
+        "gartner-in-garten-e-landschaftsbau-per-gartenanlagen-sta-personal-ag-kreuzlingen",
+        "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-sta-personal-ag-kreuzlingen"
       ],
       "firstSeenAt": "2026-12-08T22:15:02.832Z",
       "salaryMin": 57500,
@@ -95304,7 +95153,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fahrzeugschlosser-in-fur-spezialprojekte-langenthal-bern-sta-ch"
@@ -95654,7 +95502,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fahrzeugschlosser-in-fur-fahrzeugaufbau-und-spezialanfertigungen-winterthur-zurich-sta-ch"
@@ -96264,7 +96111,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-mit-vielseitiger-servicetatigkeit-zurich-zurich-sta-ch"
@@ -99594,7 +99440,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-mit-abwechslungsreichen-projekten-affoltern-am-albis-zurich-sta-ch"
@@ -101344,7 +101189,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-verdrahtung-und-montage-zurich-zurich-sta-ch"
@@ -101525,7 +101369,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-unterhalt-und-storungsbehebung-weinfelden-thurgau-sta-ch"
@@ -101701,7 +101544,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-umbauprojekte-baden-aargau-sta-ch"
@@ -103036,7 +102878,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-spezialanlagen-betriebselektriker-in-baden-aargau-sta-ch"
@@ -103809,7 +103650,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-serviceeinsatze-wil-sg-st-gallen-sta-ch"
@@ -104327,7 +104167,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-serviceauftrage-und-kleininstallationen-zurich-zurich-sta-ch"
@@ -104659,7 +104498,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-servicearbeiten-einsatz-bis-ende-2027-zofingen-aargau-sta-ch"
@@ -106316,7 +106154,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-service-und-reparaturen-appenzell-appenzell-innerrhoden-sta-ch"
@@ -106656,7 +106493,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-service-und-installation-zurich-zurich-sta-ch"
@@ -108747,7 +108583,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-neu-und-umbauten-sursee-luzern-sta-ch"
@@ -110130,7 +109965,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-moderne-produktionsanlagen-schaffhausen-schaffhausen-sta-ch"
@@ -110641,7 +110475,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-ladenbauprojekte-wil-sg-st-gallen-sta-ch"
@@ -111752,7 +111585,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-industrielle-maschinenmontage-arbon-thurgau-sta-ch"
@@ -111928,7 +111760,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-industriebaustellen-zurich-zurich-sta-ch"
@@ -112111,7 +111942,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-industrie-und-wohnbauten-zurich-zurich-sta-ch"
@@ -113165,7 +112995,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-festanstellung-baden-aargau-sta-ch"
@@ -113675,7 +113504,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-elektrotechnische-anlagen-zurich-zurich-sta-ch"
@@ -115056,7 +114884,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-baukrane-schaffhausen-schaffhausen-sta-ch"
@@ -115970,16 +115797,16 @@
       "title": "Elektroinstallateur/in als Servicetechniker/in",
       "titleByLocale": {
         "de": "Elektroinstallateur/in als Servicetechniker/in",
-        "it": "Installatore/trice elettrico/a/in come Tecnico/a di servizio",
-        "en": "Electrical Installer als Service Technician",
-        "fr": "Installateur/trice électricien/ne als Technicien/ne de service"
+        "it": "Installatore elettrico come tecnico di assistenza",
+        "en": "Electrical Installer as a Service Technician",
+        "fr": "Installateur électricien en tant que technicien de service"
       },
       "description": "Störungen werden selbstständig vor Ort erkannt und behoben. Der Betrieb bietet eine abwechslungsreiche Tätigkeit mit viel Eigenverantwortung. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Störungen bei Kundschaft eigenständig diagnostizieren und beheben\n- Serviceaufträge direkt vor Ort ausführen\n- Technische Massnahmen im Kontakt mit Kundschaft realisieren\nAnforderungen\n- Abgeschlossene Lehre als Elektroinstallateur/in\n- Selbständig und systematisch im Serviceeinsatz arbeiten\n- Freude am direkten Austausch mit Kundinnen und Kunden\nAngebot\n- Vielseitige Einsätze im technischen Kundendienst\n- Hohe Eigenverantwortung im Arbeitsalltag\n- Möglichkeiten zur fachlichen Weiterentwicklung",
       "descriptionByLocale": {
-        "de": "Störungen werden selbstständig vor Ort erkannt und behoben. Der Betrieb bietet eine abwechslungsreiche Tätigkeit mit viel Eigenverantwortung. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Störungen bei Kundschaft eigenständig diagnostizieren und beheben\n- Serviceaufträge direkt vor Ort ausführen\n- Technische Massnahmen im Kontakt mit Kundschaft realisieren\nAnforderungen\n- Abgeschlossene Lehre als Elektroinstallateur/in\n- Selbständig und systematisch im Serviceeinsatz arbeiten\n- Freude am direkten Austausch mit Kundinnen und Kunden\nAngebot\n- Vielseitige Einsätze im technischen Kundendienst\n- Hohe Eigenverantwortung im Arbeitsalltag\n- Möglichkeiten zur fachlichen Weiterentwicklung",
-        "it": "I disordini sono rilevati in modo indipendente e corretti in loco. L'azienda offre una variegata attività con un sacco di responsabilità personale. Per il nostro cliente stiamo cercando un\nAttività\n- Diagnosi e risoluzione dei disturbi del cliente indipendentemente\n- Eseguire gli ordini di servizio direttamente sul sito\n- Attuazione di misure tecniche a contatto con i clienti\nRequisiti\n- Apprendistato completo come installatore elettrico\n- Lavorare in modo indipendente e sistematico in servizio\n- Godere di uno scambio diretto con i clienti\nOfferta\n- Assegnazioni versatili nel servizio clienti tecnico\n- Alta responsabilità personale nel lavoro quotidiano\n- Opportunità di sviluppo professionale",
-        "en": "Disturbances are independently detected and corrected on site. The company offers a varied activity with a lot of personal responsibility. For our client we are looking for a\nActivities\n- Diagnosing and resolving customer disorders independently\n- Carry out service orders directly on site\n- Implement technical measures in contact with customers\nRequirements\n- Completed apprenticeship as electrical installer\n- Working independently and systematically in service\n- Enjoying a direct exchange with customers\nOffer\n- Versatile assignments in technical customer service\n- High personal responsibility in everyday work\n- Opportunities for professional development",
-        "fr": "Les perturbations sont détectées et corrigées indépendamment sur place. L'entreprise offre une activité variée avec beaucoup de responsabilité personnelle. Pour notre client, nous cherchons\nActivités\n- Diagnostic et résolution des troubles du client indépendamment\n- Effectuer des commandes de service directement sur place\n- Mettre en œuvre des mesures techniques en contact avec les clients\nExigences\n- Apprentissage terminé en tant qu'installateur électrique\n- Travail indépendant et systématique en service\n- Profitez d'un échange direct avec les clients\nOffre\n- Affectations polyvalentes en service technique à la clientèle\n- Haute responsabilité personnelle dans le travail quotidien\n- Possibilités de perfectionnement professionnel"
+        "de": "Beschreibung\n\nStörungen werden selbstständig vor Ort erkannt und behoben. Der Betrieb bietet eine abwechslungsreiche Tätigkeit mit viel Eigenverantwortung. Für unseren Auftraggeber suchen wir eine/n\n\nTätigkeiten\n\n- Störungen bei Kundschaft eigenständig diagnostizieren und beheben\n- Serviceaufträge direkt vor Ort ausführen\n- Technische Massnahmen im Kontakt mit Kundschaft realisieren\n\nAnforderungen\n\n- Abgeschlossene Lehre als Elektroinstallateur/in\n- Selbständig und systematisch im Serviceeinsatz arbeiten\n- Freude am direkten Austausch mit Kundinnen und Kunden\n\nAngebot\n\n- Vielseitige Einsätze im technischen Kundendienst\n- Hohe Eigenverantwortung im Arbeitsalltag\n- Möglichkeiten zur fachlichen Weiterentwicklung",
+        "it": "Descrizione\n\nI guasti vengono individuati e risolti autonomamente sul posto. L'azienda offre un'attività varia con molta responsabilità personale. Per conto del nostro committente cerchiamo un/una\n\nAttività\n\n- Diagnosticare e risolvere autonomamente i guasti presso la clientela\n- Eseguire gli interventi di assistenza direttamente sul posto\n- Realizzare interventi tecnici a contatto con la clientela\n\nRequisiti\n\n- Apprendistato completato come installatore/installatrice elettrico/a\n- Lavorare in modo autonomo e sistematico negli interventi di assistenza\n- Piacere nel dialogo diretto con la clientela\n\nOfferta\n\n- Interventi diversificati nel servizio tecnico alla clientela\n- Elevata responsabilità personale nella quotidianità lavorativa\n- Possibilità di crescita professionale",
+        "en": "Description\n\nFaults are identified and resolved independently on site. The company offers varied work with a high degree of personal responsibility. For our client, we are looking for a\n\nDuties\n\n- Independently diagnose and resolve faults at customers’ premises\n- Carry out service orders directly on site\n- Implement technical measures in contact with customers\n\nRequirements\n\n- Completed apprenticeship as an electrical installer\n- Work independently and systematically on service calls\n- Enjoy direct interaction with customers\n\nOffer\n\n- Versatile assignments in technical customer service\n- A high degree of personal responsibility in day-to-day work\n- Opportunities for professional development",
+        "fr": "Description\n\nLes pannes sont détectées et résolues de manière autonome sur place. Le poste offre une activité variée avec beaucoup d’autonomie. Pour notre donneur d’ordre, nous recherchons une personne\n\nActivités\n\n- Diagnostiquer et résoudre de manière autonome les pannes chez la clientèle\n- Effectuer les interventions de service directement sur place\n- Mettre en œuvre des mesures techniques au contact de la clientèle\n\nExigences\n\n- Apprentissage achevé d’installateur/trice-électricien/ne\n- Travailler de manière autonome et systématique lors des interventions de service\n- Plaisir à échanger directement avec les clientes et les clients\n\nOffre\n\n- Interventions variées dans le service clientèle technique\n- Grande autonomie et responsabilité au quotidien\n- Possibilités de perfectionnement professionnel"
       },
       "location": "Zürich, Zürich",
       "canton": "ZH",
@@ -116067,7 +115894,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T23:49:37.520Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T10:00:56.811Z"
+      "firstSeenAt": "2026-11-06T10:00:56.811Z",
+      "retranslationAttempts": 1
     },
     {
       "id": "sta-363dd64cbae5",
@@ -117595,7 +117423,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-teamleiter-in-mit-bauleitung-und-eigenverantwortung-zurich-zurich"
@@ -119084,7 +118911,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatikmonteur-in-fur-schaltanlagenbau-luzern-luzern-sta-ch"
@@ -119165,7 +118991,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatikmonteur-in-fur-schaltanlagenbau-solothurn-solothurn-sta-ch"
@@ -120832,7 +120657,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-werkzeugmaschinen-kreuzlingen-thurgau-sta-ch"
@@ -121006,7 +120830,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-verteilungen-und-montage-appenzell-appenzell-innerrhoden-sta-ch"
@@ -121090,7 +120913,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-verpackungsanlagen-munchwilen-tg-thurgau-sta-ch"
@@ -121264,7 +121086,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-technischen-service-zurich-zurich-sta-ch"
@@ -121790,7 +121611,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-steuerungen-und-schaltschranke-zug-zug-sta-ch"
@@ -121826,7 +121646,7 @@
       "slugByLocale": {
         "it": "tecnico-a-di-automazione-per-la-tecnica-di-comando-e-azionamento-sta-personal-ag-weinfelden",
         "en": "automation-technician-for-control-and-drive-technology-sta-personal-ag-weinfelden",
-        "de": "automatiker-in-fur-steuerungs-und-antriebstechnik-sta-personal-ag-weinfelden",
+        "de": "automatiker-in-fur-steuerungs-und-antriebstechnik-weinfelden-thurgau-sta-ch",
         "fr": "automaticien-ne-en-technique-de-commande-et-d-entrainement-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
@@ -121871,7 +121691,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "automatiker-in-fur-steuerungs-und-antriebstechnik-weinfelden-thurgau-sta-ch"
+          "automatiker-in-fur-steuerungs-und-antriebstechnik-sta-personal-ag-weinfelden"
         ],
         "it": [
           "automatiker-in-fur-steuerungs-und-antriebstechnik-weinfelden-thurgau-sta-ch",
@@ -121961,7 +121781,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-steuergeruste-zofingen-aargau-sta-ch"
@@ -122505,7 +122324,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-service-und-inbetriebnahmen-winterthur-zurich-sta-ch"
@@ -122859,7 +122677,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-schaltschrankbau-lenzburg-aargau-sta-ch"
@@ -123671,7 +123488,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-schaltanlagen-und-steuerungen-lenzburg-aargau-sta-ch"
@@ -124565,7 +124381,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-medizintechnische-gerate-dietikon-zurich-sta-ch"
@@ -124739,7 +124554,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-maschinenverdrahtung-arbon-thurgau-sta-ch"
@@ -124909,7 +124723,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-internationalen-service-zurich-zurich-sta-ch"
@@ -125796,7 +125609,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-instandhaltung-und-sps-weinfelden-thurgau-sta-ch"
@@ -126235,7 +126047,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-industrielle-pumpensysteme-frauenfeld-thurgau-sta-ch"
@@ -126319,7 +126130,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-industrielle-instandhaltung-schaffhausen-schaffhausen-sta-ch"
@@ -126568,7 +126378,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-festanstellungen-zofingen-aargau-sta-ch"
@@ -127100,7 +126909,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-elektrofertigung-und-gerateprufung-zurich-zurich-sta-ch"
@@ -127181,7 +126989,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-elektromaschinen-service-luzern-luzern-sta-ch"
@@ -127442,7 +127249,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-cnc-und-werkzeugmaschinen-schaffhausen-schaffhausen-sta-ch"
@@ -127613,7 +127419,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-baugerate-und-mietmaschinen-sursee-luzern-sta-ch"
@@ -127697,7 +127502,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-automatisierungs-und-roboteranlagen-weinfelden-thurgau-sta-ch"
@@ -127781,7 +127585,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-automationsprojekteals-teilprojektleiter-hochdorf-luzern-sta-ch"
@@ -130156,7 +129959,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-mit-mig-mag-wig-schweissen-schaffhausen-schaffhausen-sta-ch"
@@ -130282,7 +130084,7 @@
       "slugByLocale": {
         "it": "costruttore-costruttrice-di-impianti-e-apparecchi-con-lavorazione-dei-metalli-e-saldatura-mag-sta-personal-ag-oensingen",
         "en": "plant-and-equipment-fabricator-specializing-in-metalwork-and-mag-welding-sta-personal-ag-oensingen-solothurn",
-        "de": "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-sta-personal-ag-oensingen",
+        "de": "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch",
         "fr": "constructeur-d-installations-et-d-appareils-constructrice-d-installations-et-d-appareils-specialise-e-dans-le-travail-du"
       },
       "company": "STA Personal AG",
@@ -130327,7 +130129,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch"
+          "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-sta-personal-ag-oensingen"
         ],
         "it": [
           "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch",
@@ -130342,7 +130144,8 @@
       },
       "previousSlugs": [
         "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch",
-        "anlagen-e-apparatebauer-in-con-metall-e-mag-schweissen-sta-personal-ag-oensingen"
+        "anlagen-e-apparatebauer-in-con-metall-e-mag-schweissen-sta-personal-ag-oensingen",
+        "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-sta-personal-ag-oensingen"
       ],
       "firstSeenAt": "2026-12-08T22:15:02.728Z",
       "salaryMin": 68500,
@@ -131038,7 +130841,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-mit-chromstahl-schweissen-stans-nidwalden-sta-ch"
@@ -131212,7 +131014,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-warmebehandlung-wil-sg-st-gallen-sta-ch"
@@ -131476,7 +131277,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-spezialprojekte-langenthal-bern-sta-ch"
@@ -131560,7 +131360,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-tig-schweissen-baden-aargau-sta-ch"
@@ -132834,7 +132633,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-montageeinsatze-stans-nidwalden-sta-ch"
@@ -133004,7 +132802,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-montage-und-maschinenbedienung-winterthur-zurich-sta-ch"
@@ -133043,7 +132840,7 @@
       "slugByLocale": {
         "it": "costruttore-costruttrice-di-impianti-e-apparecchi-per-il-montaggio-e-la-lavorazione-dei-metalli-sta-personal-ag-bulach",
         "en": "plant-and-equipment-fabricator-for-assembly-and-metalworking-sta-personal-ag-bulach",
-        "de": "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-sta-personal-ag-bulach",
+        "de": "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-bulach-zurich-sta-ch",
         "fr": "constructeur-d-installations-et-d-appareils-constructrice-d-installations-et-d-appareils-pour-le-montage-et-le-travail"
       },
       "company": "STA Personal AG",
@@ -133088,7 +132885,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-bulach-zurich-sta-ch"
+          "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-sta-personal-ag-bulach"
         ],
         "it": [
           "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-bulach-zurich-sta-ch",
@@ -134150,7 +133947,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-festanstellung-entlebuch-luzern-sta-ch"
@@ -134682,7 +134478,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-cnc-abkanten-bulach-zurich-sta-ch"
@@ -134852,7 +134647,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-blechverarbeitung-und-tig-schweissen-zug-zug-sta-ch"
@@ -134933,7 +134727,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-chromnickelstahl-und-aluminium-zofingen-aargau-sta-ch"
@@ -135197,7 +134990,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-blechbearbeitung-zofingen-aargau-sta-ch"
@@ -135281,7 +135073,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-blechbearbeitung-hochdorf-luzern-sta-ch"
@@ -135455,7 +135246,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-sta-personal-ag-baden",
         "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-sta-personal-ag-baden-2c95ac9a76",
@@ -136797,7 +136587,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-garten-und-landschaftsbau-temporar-aarau-aargau-sta-ch"
@@ -136881,7 +136670,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-zimmerin-fur-tollen-temporaren-einsatz-willisau-luzern-sta-ch"
@@ -136965,7 +136753,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-zimmerin-fur-umbau-und-innenausbau-zofingen-aargau-sta-ch"
@@ -137049,7 +136836,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-zimmerin-fur-holzbauprojekte-temporar-zofingen-aargau-sta-ch"
@@ -137133,7 +136919,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-zimmerin-fur-spannenden-temporaren-einsatz-zofingen-aargau-sta-ch"
@@ -137217,7 +137002,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-zimmerin-fur-holzbau-und-innenausbauarbeiten-luzern-luzern-sta-ch"
@@ -137298,7 +137082,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-zimmerin-fur-holzbauprojekte-im-try-amp-hire-zofingen-aargau-sta-ch"
@@ -137382,7 +137165,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-zimmerin-fur-abwechslungsreiche-holzbauprojekte-luzern-luzern-sta-ch"
@@ -137553,7 +137335,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "schreinerpraktiker-in-fur-service-und-montagearbeiten-zurich-zurich-sta-ch"
@@ -137634,7 +137415,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-fur-gartenunterhalt-und-bepflanzung-egerkingen-solothurn-sta-ch"
@@ -137812,7 +137592,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "maler-in-fur-privatkunden-und-fassadenarbeiten-dietikon-zurich-sta-ch"
@@ -137896,7 +137675,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-bekannte-firma-aus-der-region-gesucht-zofingen"
@@ -137977,7 +137755,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-zofingen-aargau-sta-ch"
@@ -138061,7 +137838,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-aussenanlagen-olten-solothurn-sta-ch"
@@ -138231,7 +138007,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-tankanlagen-mo-und-demontagen-luzern-luzern-sta-ch"
@@ -139089,7 +138864,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-schweizweite-aussenmontage-hochdorf-luzern-sta-ch"
@@ -139173,7 +138947,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-revisionsarbeiten-lenzburg-aargau-sta-ch"
@@ -139347,7 +139120,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-anspruchsvolle-schweissarbeiten-in-der-werkstatt-sursee-luzern-sta-ch"
@@ -139512,7 +139284,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-fur-wareneingang-stans-nidwalden-sta-ch"
@@ -139776,7 +139547,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "industrielackierer-in-fur-pulverbeschichtung-und-sandstrahlen-rheinfelden-aargau-sta-ch"
@@ -140131,7 +139901,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-im-raum-neuheim-zug-zug"
@@ -140297,7 +140066,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-schweissarbeiten-und-montage-luzern-luzern-sta-ch"
@@ -140554,7 +140322,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "heizungsinstallateur-in-fur-heizungsanlagen-luzern-luzern-sta-ch"
@@ -141376,17 +141143,17 @@
       "companyDomain": "sta.jobs",
       "title": "Maler/in für Einsatz im schönen Sörenberg",
       "titleByLocale": {
-        "it": "Maler/in per Einsatz im schönen Sörenberg",
+        "it": "Imbianchino/a per un impiego nella splendida Sörenberg",
         "en": "Painter for work in beautiful Sörenberg",
         "de": "Maler/in für Einsatz im schönen Sörenberg",
         "fr": "Peintre pour une mission dans le magnifique Sörenberg"
       },
       "description": "Du arbeitest bei Privatkundschaft und setzt Neubauten sowie Renovationen sauber um. Lackier- und Spritzarbeiten gehören ebenso dazu wie dekorative Oberflächen. Der Betrieb bietet dir vielseitige Aufgaben und gute Anstellungsbedingungen. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Kundenmalerarbeiten bei Privatkundschaft\n- Neubau- und Renovationsobjekte\n- Lackier- und Spritzarbeiten\n- Dekorative Arbeiten\nAnforderungen\n- Abgeschlossene Lehre als Maler/in\n- Fundierte Berufspraxis\n- Exakte und speditive Arbeitsweise\n- Kundenfreundliches Auftreten\n- Führerausweis B von Vorteil\nAngebot\nEin vielseitiges Aufgabenspektrum in einem familiär geführten Betrieb sowie gute Anstellungsbedingungen sind nur zwei der Gründe, sich für diese Unternehmung zu entscheiden.",
       "descriptionByLocale": {
-        "it": "Designazione delle merci\n\nLavori presso clienti privati e realizzi in modo pulito nuovi edifici e ristrutturazioni. Lavori di verniciatura e verniciatura nonché superfici decorative fanno parte di questo. L'azienda offre compiti di versatile e buone condizioni di lavoro. Per il nostro cliente stiamo cercando un\n\nAttività\n\n- Lavori di pittura dei clienti presso clienti privati\n- Oggetti nuovi e di ristrutturazione\n- Pittura e spruzzatura\n- Lavori decorativi\n\nRequisiti\n\n- Completato l'insegnamento come pittore\n- Pratica professionale fondata\n- Metodi di lavoro precisi e specifici\n- Comportamento di tipo \"cliente\"\n- Vantaggio del passaggio B del conducente\n\nOfferta\n\n- Una vasta gamma di compiti in un'azienda a conduzione familiare e buone condizioni di lavoro sono solo due dei motivi per scegliere questa azienda.",
-        "en": "Description\n\nYou work at private customers and cleanly implement new buildings and renovations. Paint and spray work as well as decorative surfaces are part of this. The company offers you versatile tasks and good employment conditions. For our client we are looking for a\n\nActivities\n\n- Customer painting work at private customers\n- New and renovation objects\n- Painting and spraying\n- Decorative works\n\nRequirements\n\n- Completed teaching as a painter\n- Well-founded professional practice\n- Exact and specific working methods\n- Customer-friendly behaviour\n- Driver's pass B advantage\n\nOffer\n\n- A wide range of tasks in a family-run company and good employment conditions are just two of the reasons for choosing this company.",
-        "de": "Du arbeitest bei Privatkundschaft und setzt Neubauten sowie Renovationen sauber um. Lackier- und Spritzarbeiten gehören ebenso dazu wie dekorative Oberflächen. Der Betrieb bietet dir vielseitige Aufgaben und gute Anstellungsbedingungen. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Kundenmalerarbeiten bei Privatkundschaft\n- Neubau- und Renovationsobjekte\n- Lackier- und Spritzarbeiten\n- Dekorative Arbeiten\nAnforderungen\n- Abgeschlossene Lehre als Maler/in\n- Fundierte Berufspraxis\n- Exakte und speditive Arbeitsweise\n- Kundenfreundliches Auftreten\n- Führerausweis B von Vorteil\nAngebot\nEin vielseitiges Aufgabenspektrum in einem familiär geführten Betrieb sowie gute Anstellungsbedingungen sind nur zwei der Gründe, sich für diese Unternehmung zu entscheiden.",
-        "fr": "Désignation des marchandises\n\nVous travaillez chez des clients privés et vous implémentez de nouveaux bâtiments et rénovations. Peinture et pulvérisation ainsi que des surfaces décoratives font partie de cette. L'entreprise vous offre des tâches polyvalentes et de bonnes conditions d'emploi.\n\nActivités\n\n- Travaux de peinture auprès de clients privés\n- Objets neufs et de rénovation\n- Peinture et pulvérisation\n- Ouvrages décoratifs\n\nBesoins\n\n- Enseignement achevé comme peintre\n- Pratique professionnelle bien fondée\n- Méthodes de travail exactes et spécifiques\n- Comportement favorable aux clients\n- Avantage du conducteur en dessous de B\n\nOffre\n\n- Une large gamme de tâches dans une entreprise familiale et de bonnes conditions d'emploi ne sont que deux des raisons pour lesquelles cette entreprise est choisie."
+        "it": "Descrizione\n\nLavori presso clienti privati e realizzi a regola d’arte nuove costruzioni e ristrutturazioni. I lavori di verniciatura e a spruzzo fanno parte delle tue mansioni, così come le finiture decorative. L’azienda ti offre mansioni variegate e buone condizioni di impiego. Per conto del nostro cliente cerchiamo un/una\n\nMansioni\n\n- Lavori di pittura presso clienti privati\n- Nuove costruzioni e ristrutturazioni\n- Lavori di verniciatura e a spruzzo\n- Lavori decorativi\n\nRequisiti\n\n- Apprendistato completato come imbianchino/a\n- Solida esperienza professionale\n- Metodo di lavoro preciso ed efficiente\n- Atteggiamento cordiale nei confronti della clientela\n- Patente di guida categoria B preferibile\n\nOfferta\n\n- Un ventaglio di mansioni variegato in un’azienda a conduzione familiare e buone condizioni di impiego sono solo due dei motivi per scegliere questa azienda.",
+        "en": "Description\n\nYou work for private clients and carry out new-build and renovation projects with care. Painting and spray-painting work are part of the role, as are decorative finishes. The company offers you varied tasks and good employment conditions. We are looking for a\n\nDuties\n\n- Painting work for private clients\n- New-build and renovation projects\n- Painting and spray-painting work\n- Decorative work\n\nRequirements\n\n- Completed apprenticeship as a painter\n- Solid professional experience\n- Accurate and efficient working style\n- Customer-friendly manner\n- Category B driver's license is an advantage\n\nOffer\n\n- A varied range of responsibilities in a family-run business, as well as good employment conditions, are just two reasons to choose this company.",
+        "de": "Beschreibung\n\nDu arbeitest bei Privatkundschaft und setzt Neubauten sowie Renovationen sauber um. Lackier- und Spritzarbeiten gehören ebenso dazu wie dekorative Oberflächen. Der Betrieb bietet dir vielseitige Aufgaben und gute Anstellungsbedingungen. Für unseren Auftraggeber suchen wir eine/n\n\nTätigkeiten\n\n- Kundenmalerarbeiten bei Privatkundschaft\n- Neubau- und Renovationsobjekte\n- Lackier- und Spritzarbeiten\n- Dekorative Arbeiten\n\nAnforderungen\n\n- Abgeschlossene Lehre als Maler/in\n- Fundierte Berufspraxis\n- Exakte und speditive Arbeitsweise\n- Kundenfreundliches Auftreten\n- Führerausweis B von Vorteil\n\nAngebot\n\n- Ein vielseitiges Aufgabenspektrum in einem familiär geführten Betrieb sowie gute Anstellungsbedingungen sind nur zwei der Gründe, sich für diese Unternehmung zu entscheiden.",
+        "fr": "Description\n\nVous travaillez chez des particuliers et réalisez avec soin des constructions neuves ainsi que des rénovations. Les travaux de laquage et de peinture au pistolet font également partie de vos tâches, tout comme les revêtements décoratifs. L’entreprise vous propose des tâches variées et de bonnes conditions d’engagement. Pour notre mandant, nous recherchons un/e\n\nActivités\n\n- Travaux de peinture chez des particuliers\n- Projets de construction neuve et de rénovation\n- Travaux de peinture et de pulvérisation\n- Travaux décoratifs\n\nExigences\n\n- Apprentissage achevé de peintre\n- Expérience professionnelle approfondie\n- Méthode de travail précise et efficace\n- Attitude orientée vers la clientèle\n- Permis de conduire de catégorie B, un atout\n\nOffre\n\n- Un éventail varié de tâches au sein d’une entreprise à gestion familiale, ainsi que de bonnes conditions d’emploi, ne sont que deux des raisons de choisir cette entreprise."
       },
       "location": "Willisau, Luzern",
       "canton": "LU",
@@ -141451,7 +141218,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T23:49:37.287Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "retranslationAttempts": 1
     },
     {
       "id": "sta-8ab264d8830e",
@@ -141594,7 +141362,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatikmonteur-in-fur-schaltschrankbau-willisau-luzern-sta-ch"
@@ -141941,7 +141708,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "allrounder-in-ausbaugewerbe-fur-die-produktion-luzern-luzern-sta-ch"
@@ -142196,7 +141962,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-fur-montage-und-qualitatskontrolle-winterthur-zurich-sta-ch"
@@ -142280,7 +142045,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-kundengarten-luzern-luzern-sta-ch"
@@ -142901,7 +142665,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "schreiner-in-fur-oberflachenbehandlung-sursee-luzern-sta-ch"
@@ -143335,7 +143098,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-in-als-cnc-schleifer-langenthal-bern-sta-ch"
@@ -143853,7 +143615,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "heizungsinstallateur-in-fur-umbauten-und-serviceeinsatze-luzern-luzern-sta-ch"
@@ -143934,7 +143695,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "industrielackierer-in-hilfsarbeiter-in-fur-spritzwerk-luzern-luzern-sta-ch"
@@ -144015,7 +143775,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "industrielackierer-in-fur-langfristiger-temporarer-einsatz-luzern-luzern-sta-ch"
@@ -144096,7 +143855,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-hilfsarbeiter-in-fur-gartenpflege-und-neuanlagen-egerkingen-solothurn-sta-ch"
@@ -144180,7 +143938,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-vorarbeiter-in-fur-moderne-gartenbauprojekte-luzern-luzern-sta-ch"
@@ -144512,7 +144269,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-robotikprojekte-bulach-zurich-sta-ch"
@@ -144596,7 +144352,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-zimmerin-fur-holzbauarbeiten-willisau-luzern-sta-ch"
@@ -144766,7 +144521,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
           "zimmermann-zimmerin-holzbau-vorarbeiter-in-willisau-luzern-sta-ch"
@@ -145633,7 +145387,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "allrounder-in-ausbaugewerbe-fur-baugraben-kulm-aargau-sta-ch"
@@ -146326,7 +146079,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "maler-in-fur-neubauten-und-renovationen-luzern-luzern-sta-ch"
@@ -146497,7 +146249,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "industrielackierer-in-hilfsarbeiter-in-fur-den-mobelbereich-zug-zug-sta-ch"
@@ -147207,7 +146958,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "schreinerpraktiker-in-fur-fenstermontage-schwyz-schwyz-sta-ch"
@@ -147466,7 +147216,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "schreiner-in-fur-montage-von-holzelementen-willisau-luzern-sta-ch"
@@ -147820,7 +147569,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-fur-produktionsanlagen-zurich-zurich-sta-ch"
@@ -148158,7 +147906,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-fur-garten-und-landschaftsbau-luzern-luzern-sta-ch"
@@ -148239,7 +147986,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-hilfsarbeiter-in-fur-winterarbeiten-langenthal-bern-sta-ch"
@@ -148763,7 +148509,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "schreinerpraktiker-in-fur-oberflachenbearbeitung-sursee-luzern-sta-ch"
@@ -149287,7 +149032,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "maler-in-fur-lackierarbeiten-olten-solothurn-sta-ch"
@@ -151238,7 +150982,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "maler-in-fur-malerarbeiten-in-wohnungen-luzern-luzern-sta-ch"
@@ -151274,7 +151017,7 @@
       "slugByLocale": {
         "it": "cercasi-addetto-a-alla-logistica-con-esperienza-per-try-hire-sta-personal-ag-zofingen",
         "en": "logistician-with-experience-wanted-for-try-hire-sta-personal-ag-zofingen",
-        "de": "logistiker-in-mit-erfahrung-fur-try-hire-gesucht-sta-personal-ag-zofingen",
+        "de": "logistiker-in-mit-erfahrung-fur-try-amp-hire-gesucht-zofingen-aargau-sta-ch",
         "fr": "logisticien-ne-experimente-e-recherche-e-pour-try-hire-sta-personal-ag-zofingen"
       },
       "company": "STA Personal AG",
@@ -151319,7 +151062,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "logistiker-in-mit-erfahrung-fur-try-amp-hire-gesucht-zofingen-aargau-sta-ch"
+          "logistiker-in-mit-erfahrung-fur-try-hire-gesucht-sta-personal-ag-zofingen"
         ],
         "it": [
           "logistiker-in-mit-erfahrung-fur-try-amp-hire-gesucht-zofingen-aargau-sta-ch",
@@ -151767,7 +151510,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-plattenbelage-zug-zug-sta-ch"
@@ -152290,7 +152032,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-service-und-storungsbehebung-willisau-luzern-sta-ch"
@@ -152550,7 +152291,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "schreiner-in-fur-montageeinsatze-baden-aargau-sta-ch"
@@ -152634,7 +152374,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-mag-schweissarbeiten-in-der-werkstatt-sursee-luzern-sta-ch"
@@ -152718,7 +152457,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-netzwerkinstallationen-baden-aargau-sta-ch"
