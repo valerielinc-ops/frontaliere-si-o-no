@@ -116,7 +116,9 @@ pubblica la storia (`lib/instagram-story.mjs`).
   il flusso rifiuta il video senza (`ai-disclosure-missing`, prima di aprire il
   browser).
 - **`dry`**: arriva fino a «Share», screenshot `ready-to-publish`, poi «Cancel»
-  (nessuna bozza). **`live`**: preme «Share» **una** volta; conferma solo con una
+  (nessuna bozza); in `dry` prova i soli video del kit (traccia `video.explainer`,
+  anche se la voce di coda non ha ancora `story: true`), mai un Reel legacy
+  dell'esperimento che ha un `video` ma non nasce per una storia. **`live`**: preme «Share» **una** volta; conferma solo con una
   prova visibile (un toast, o una storia nuova in
   `latest/posts/active_stories` rispetto all'elenco letto prima). Un clic senza
   prova è `unconfirmed` **solo per il canale storie**: nessun secondo clic, i post

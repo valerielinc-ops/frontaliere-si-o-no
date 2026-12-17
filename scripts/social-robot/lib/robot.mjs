@@ -259,6 +259,16 @@ export function storyVideoOf(entry) {
   return { ...entry.video, aiDisclosureInVideo: declared };
 }
 
+/**
+ * Whether the queue entry is a video of the explainer kit (its metadata carries the kit's trace). The legacy Reels of
+ * the experiment workflow also carry a `video`, but they were never made for a story: only the kit's videos are
+ * rehearsed with `SOCIAL_STORY_MODE=dry`, where the queue entry is still unmarked.
+ */
+export function isExplainerEntry(entry) {
+  const trace = entry?.video?.explainer;
+  return Boolean(trace) && typeof trace === 'object' && !Array.isArray(trace);
+}
+
 /** The fields of the verified video a later story needs: the URL, its signature, and what it declares. */
 export function storyPlanVideo(video) {
   const plan = {};
@@ -441,13 +451,13 @@ export async function runRobot(deps) {
    * deduplicated issue, and leaves the post and the next posts alone. A press
    * without proof holds only the story channel.
    *
-   * @param {{ queueId: string, video: object, story: boolean, files?: string[], source: 'post'|'recovery' }} spec
+   * @param {{ queueId: string, video: object, story: boolean, explainer?: boolean, files?: string[], source: 'post'|'recovery' }} spec
    * @returns {Promise<boolean>} whether the browser was opened (the caller paces the next action)
    */
-  const attemptStoryUnsafe = async ({ queueId, video, story, files = null, source }) => {
+  const attemptStoryUnsafe = async ({ queueId, video, story, explainer = false, files = null, source }) => {
     const record = (result) => { storyResults.push({ channel: STORY_CHANNEL, queueId, source, ...result }); };
     if (!storyEnabled || !video) return false;
-    if (!(story === true || storyMode === 'dry')) {
+    if (!(story === true || (storyMode === 'dry' && explainer === true))) {
       log.log(`⏭️  ${STORY_CHANNEL}: ${queueId} has no story mark in the queue (story-not-marked)`);
       record({ outcome: 'skipped', reason: 'story-not-marked' });
       return false;
@@ -825,7 +835,7 @@ export async function runRobot(deps) {
             ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
           });
           if (channel === 'instagram' && entry.video) {
-            await attemptStory({ queueId: entry.id, video: storyVideoOf(entry), story: entry.story === true, files, source: 'post' });
+            await attemptStory({ queueId: entry.id, video: storyVideoOf(entry), story: entry.story === true, explainer: isExplainerEntry(entry), files, source: 'post' });
           }
         } else if (res.status === 'dry-run') {
           postsThisRun += 1;
@@ -849,7 +859,7 @@ export async function runRobot(deps) {
             ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
           });
           if (channel === 'instagram' && entry.video) {
-            await attemptStory({ queueId: entry.id, video: storyVideoOf(entry), story: entry.story === true, files, source: 'post' });
+            await attemptStory({ queueId: entry.id, video: storyVideoOf(entry), story: entry.story === true, explainer: isExplainerEntry(entry), files, source: 'post' });
           }
         } else {
           throw new RobotError('unexpected', `flow returned status "${res.status}"`);

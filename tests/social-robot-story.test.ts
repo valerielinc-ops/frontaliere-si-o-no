@@ -8,7 +8,11 @@ import YAML from 'yaml';
 
 import { RC_TO_ENV } from '../scripts/load-rc-env.mjs';
 import { buildExplainerQueueEntry } from '../scripts/lib/social-explainer-publish.mjs';
-import { buildQueueEntry, parseLedger } from '../scripts/lib/social-publish-queue.mjs';
+import { groupPostedLedgerForAutomation } from '../scripts/lib/instagram-community-automation.mjs';
+import { buildQueueEntry, parseLedger, SOCIAL_CHANNELS } from '../scripts/lib/social-publish-queue.mjs';
+import { SOCIAL_PUBLISH_DAILY_CAPS, socialPublishReservationKey } from '../scripts/lib/social-publish-reservations.mjs';
+import { buildSocialRobotDeliverySnapshot } from '../scripts/lib/social-robot-delivery-health.mjs';
+import { CHANNELS as READINESS_CHANNELS } from '../scripts/lib/social-readiness.mjs';
 import { applyConfirmation, parseConfirmArgs } from '../scripts/social-robot/confirm.mjs';
 import {
   MAX_STORIES_PER_DAY,
@@ -27,7 +31,7 @@ import {
   resolveStoryMode,
   storyAppeared,
 } from '../scripts/social-robot/lib/instagram-story.mjs';
-import { ghConfirmDispatcher, gitMainReader, issueTitleFor, runRobot, storyVideoOf } from '../scripts/social-robot/lib/robot.mjs';
+import { ghConfirmDispatcher, gitMainReader, isExplainerEntry, issueTitleFor, runRobot, storyVideoOf } from '../scripts/social-robot/lib/robot.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const NOW = Date.parse('2026-12-18T09:30:00Z');
@@ -194,6 +198,34 @@ describe('story after the post', () => {
     expect(h.calls.dispatch.map((d) => d.channel)).toEqual(['instagram']);
     expect((h.journal().attempts[0] as Record<string, any>).storyPlan).toBeUndefined();
     expect(storyRows(h.journal())[0]).toMatchObject({ outcome: 'dry-run' });
+  });
+
+  it('in dry mode rehearses a kit video the queue has not marked yet, but never a legacy Reel that carries a video', async () => {
+    const unmarked = explainer({ story: false });
+    expect(unmarked.story).toBeUndefined();
+    expect(isExplainerEntry(unmarked)).toBe(true);
+    const marked = harness({ queue: { pending: [unmarked] } });
+    const rehearsed = await runRobot(marked.deps({ storyMode: 'dry' }));
+    expect(rehearsed.storyResults).toEqual([expect.objectContaining({ outcome: 'dry-run' })]);
+
+    // the legacy Reel of the experiment workflow: a video, but no kit trace and no story mark
+    const legacy = buildQueueEntry({
+      channel: 'instagram',
+      kind: 'reel',
+      day: '2026-12-18',
+      caption: 'reel 2026-12-18\n\n#frontalieri',
+      imageUrls: ['https://cdn.frontaliereticino.ch/images/social/video/reel-2026-12-18.jpg'],
+      video: { ...VIDEO },
+      ledgerEntries: [{ id: 'reel-slug-2026-12-18', kind: 'reel', url: 'https://frontaliereticino.ch/a/', day: '2026-12-18' }],
+      now: NOW,
+    });
+    expect(isExplainerEntry(legacy)).toBe(false);
+    const other = harness({ queue: { pending: [legacy] } });
+    const out = await runRobot(other.deps({ storyMode: 'dry' }));
+    expect(out.results[0]).toMatchObject({ outcome: 'published' });
+    expect(out.storyResults).toEqual([expect.objectContaining({ outcome: 'skipped', reason: 'story-not-marked' })]);
+    expect(other.calls.flow.map((c) => c.channel)).toEqual(['instagram']);
+    expect(storyRows(other.journal())).toEqual([]);
   });
 
   it('a dry run of the robot (not publishing) rehearses the story too, and never presses', async () => {
@@ -535,5 +567,57 @@ describe('story ledger and confirmation workflow', () => {
     expect(reader.readLedger(STORY_CHANNEL)).toEqual({ schemaVersion: 1, posted: [] });
     expect(() => reader.readLedger('instagram')).toThrow(/posted ledger/);
     expect(fs.existsSync(path.join(ROOT, 'data/instagram-story-posted.json'))).toBe(true);
+  });
+});
+
+// What the story channel must NOT change in its neighbours (the sibling files of the delivery chain, checked one by one)
+describe('the story channel next to the post channel', () => {
+  it('a story that failed, stayed unconfirmed or lost its confirmation never changes the health of the post channel', async () => {
+    const flow: Flow = async (channel, entry, files, opts) => {
+      if (channel === STORY_CHANNEL) throw new RobotError('confirmation-missing', 'no toast and no new story', { step: 'confirmation', pressed: true });
+      return okFlow(channel, entry, files, opts);
+    };
+    const h = harness({ flow });
+    const out = await runRobot(h.deps({ dispatchConfirm: async (args: Record<string, unknown>) => ({ ok: args.channel !== STORY_CHANNEL }) }));
+    expect(out.storyResults[0]).toMatchObject({ outcome: 'unconfirmed' });
+    // the robot hands the delivery snapshot only the post rows, and the snapshot filters by channel on top of that
+    expect(out.results.every((r: { channel: string }) => r.channel === 'instagram')).toBe(true);
+    expect(out.confirmationRetries.every((r: { channel: string }) => r.channel === 'instagram')).toBe(true);
+    const snapshot = (results: unknown[]) => buildSocialRobotDeliverySnapshot({
+      startedAt: new Date(NOW), recordedAt: new Date(NOW + 60_000), mode: 'live', dryRun: false,
+      channels: [{ channel: 'instagram', state: 'eligible' }],
+      results, confirmationRetries: out.confirmationRetries,
+      queues: { instagram: { schemaVersion: 1, pending: [] } }, ledgers: { instagram: { schemaVersion: 1, posted: [] } },
+    });
+    const clean = snapshot(out.results).channels[0];
+    expect(clean).toMatchObject({ channel: 'instagram', outcome: 'published', publishedCount: 1, confirmationDispatchFailureCount: 0 });
+    // even a story row that strayed into the list does not count as an Instagram result
+    const strayed = snapshot([...out.results, ...out.storyResults]).channels[0];
+    expect(strayed).toEqual(clean);
+    // and the story is not a delivery channel: a snapshot cannot name it, so it cannot make the post channel look idle
+    expect(SOCIAL_CHANNELS).not.toContain(STORY_CHANNEL);
+    expect(READINESS_CHANNELS).not.toContain(STORY_CHANNEL);
+  });
+
+  it('the robot cap of 2 stories a day sits inside the shared Instagram story cap, with keys apart from the post', () => {
+    expect(SOCIAL_PUBLISH_DAILY_CAPS.instagramStory).toBe(6);
+    expect(MAX_STORIES_PER_DAY).toBeLessThanOrEqual(SOCIAL_PUBLISH_DAILY_CAPS.instagramStory);
+    expect(socialPublishReservationKey('instagram', 'story', 'article-2026-12-18')).toBe('instagram:story:article-2026-12-18');
+    expect(socialPublishReservationKey('instagram', 'story', 'article-2026-12-18'))
+      .not.toBe(socialPublishReservationKey('instagram', 'post', 'article-2026-12-18'));
+  });
+
+  it('a confirmed story row carries nothing the community automation or the story insights would pick up', () => {
+    const root = tempDir();
+    fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+    applyConfirmation({ root, channel: 'instagram', queueId: 'article-2026-12-18', confirmedAt: '2026-12-18T09:40:00Z', evidence: 'toast: story shared', fallbackLedgerEntries: [], story: true });
+    const rows = JSON.parse(fs.readFileSync(path.join(root, 'data', 'instagram-story-posted.json'), 'utf8')).posted;
+    // the follow-up story of the community automation is chosen by `followUpFormat` and the insights by `storyId`: neither is here
+    for (const row of rows) {
+      expect(row).not.toHaveProperty('followUpFormat');
+      expect(row).not.toHaveProperty('storyId');
+      expect(row).not.toHaveProperty('mediaId');
+    }
+    expect(groupPostedLedgerForAutomation({ posted: rows }).every((group: { followUpFormat?: string }) => !String(group.followUpFormat || '').startsWith('story-'))).toBe(true);
   });
 });
