@@ -1,0 +1,236 @@
+import { describe, expect, it, vi } from 'vitest';
+import { randomBytes } from 'node:crypto';
+import { planPage } from '../scripts/assisted-application/lib/portal/plan.mjs';
+import {
+  PLAN_REUSE_DOC_ID,
+  PLAN_REUSE_TTL_MS,
+  anonymizedPageAddress,
+  createPlanReuse,
+  planReuseEnabled,
+  planReuseId,
+  planReuseStore,
+} from '../functions/src/assistedApplicationPlanReuse.js';
+
+const NOW = 1_800_000_000_000;
+const SECRET = randomBytes(32);
+const DAY = 86_400_000;
+
+// One Firestore document per order and id, enough for the store.
+function fakeDb() {
+  const docs: Record<string, unknown> = {};
+  const db = {
+    collection: () => ({
+      doc: (orderId: string) => ({
+        collection: () => ({
+          doc: (id: string) => {
+            const key = `${orderId}/${id}`;
+            return {
+              get: async () => ({ data: () => docs[key] }),
+              set: async (value: unknown) => { docs[key] = value; },
+            };
+          },
+        }),
+      }),
+    }),
+  };
+  return { db, docs };
+}
+
+const field = (over = {}) => ({ id: 'f1', kind: 'text', label: 'Nome', required: true, ...over });
+const snapshot = (fields: unknown[] = [field()], extra = {}) => ({
+  url: 'https://jobs.example.test/apply/12345/form', title: 'Candidati', fields, ...extra,
+});
+const candidate = (over = {}) => ({
+  identity: { fullName: 'Anna Prova' },
+  profile: {},
+  answers: {},
+  job: { title: 'Magazziniere', company: 'Esempio SA' },
+  ...over,
+});
+const plan = {
+  actions: [{ fieldId: 'f1', action: 'fill', value: 'Anna', document: 'none', source: 'identity', evidence: '' }],
+  missingRequired: [],
+};
+
+function setup({ model = 'model-a', nowMs = NOW } = {}) {
+  const { db, docs } = fakeDb();
+  const make = (opts: Record<string, unknown> = {}) => createPlanReuse({
+    store: planReuseStore({ db, orderId: 'order1', key: SECRET, nowMs: () => nowMs }),
+    secret: SECRET, model, nowMs: () => nowMs, ...opts,
+  });
+  const codex = vi.fn(async (): Promise<unknown> => structuredClone(plan));
+  return { db, docs, make, codex };
+}
+const run = (reuse: unknown, codex: unknown, over: Record<string, unknown> = {}) => planPage({
+  snapshot: snapshot(), candidate: candidate(), candidateLocale: 'it', codex, reuse, ...over,
+} as never);
+
+describe('plan reuse', () => {
+  it('is off unless the switch says on', () => {
+    expect(planReuseEnabled({})).toBe(false);
+    expect(planReuseEnabled({ ASSISTED_APPLICATION_PLAN_REUSE: 'yes' })).toBe(false);
+    expect(planReuseEnabled({ ASSISTED_APPLICATION_PLAN_REUSE: ' ON ' })).toBe(true);
+  });
+
+  it('without reuse, asks the model every time', async () => {
+    const { codex } = setup();
+    await run(null, codex);
+    await run(null, codex);
+    expect(codex).toHaveBeenCalledTimes(2);
+  });
+
+  it('the same form costs no model call and gives the same plan', async () => {
+    const { make, codex } = setup();
+    const first = await run(make(), codex);
+    const reuse = make();
+    const second = await run(reuse, codex);
+    expect(codex).toHaveBeenCalledTimes(1);
+    expect(second).toEqual(first);
+    expect(reuse.stats()).toMatchObject({ reused: 1, callsAvoided: 1, modelCalls: 0 });
+  });
+
+  it('keeps the plan encrypted and without the candidate in clear', async () => {
+    const { make, codex, docs } = setup();
+    await run(make(), codex);
+    const stored = JSON.stringify(docs[`order1/${PLAN_REUSE_DOC_ID}`]);
+    expect(stored).not.toContain('Anna');
+    expect(stored).not.toContain('Magazziniere');
+    expect(stored).not.toContain('jobs.example.test');
+  });
+
+  const selectField = (options: string[]) => snapshot([field({ kind: 'select', options })]);
+  it.each([
+    ['an option more', { snapshot: selectField(['a', 'b']) }, { snapshot: selectField(['a', 'b', 'c']) }],
+    ['a label changed', {}, { snapshot: snapshot([field({ label: 'Cognome' })]) }],
+    ['a field turned optional', {}, { snapshot: snapshot([field({ required: false })]) }],
+    ['a limit changed', {}, { snapshot: snapshot([field({ maxLength: 10 })]) }],
+    ['a fact changed', {}, { candidate: candidate({ identity: { fullName: 'Anna Altra' } }) }],
+    ['another posting', {}, { candidate: candidate({ job: { title: 'Autista', company: 'Esempio SA' } }) }],
+    ['another page', {}, { snapshot: { ...snapshot(), url: 'https://jobs.example.test/apply/other/step2' } }],
+    ['another locale (prompt)', {}, { candidateLocale: 'de' }],
+  ])('%s: plans again', async (_name, first, second) => {
+    const { make, codex } = setup();
+    await run(make(), codex, first);
+    const reuse = make();
+    await run(reuse, codex, second);
+    expect(codex).toHaveBeenCalledTimes(2);
+    expect(reuse.stats().reused).toBe(0);
+  });
+
+  it('another model plans again', async () => {
+    const a = setup({ model: 'model-a' });
+    await run(a.make(), a.codex);
+    await run(a.make({ model: 'model-b' }), a.codex);
+    expect(a.codex).toHaveBeenCalledTimes(2);
+  });
+
+  it('another rules version or prompt gives another key', () => {
+    const base = { secret: SECRET, url: snapshot().url, payload: { form: { fields: [] }, candidate: {} }, systemPrompt: 's', schema: {}, model: 'm', nowMs: NOW };
+    const id = (over = {}) => planReuseId({ ...base, ...over });
+    expect(id()).toBe(id());
+    expect(id({ rulesVersion: 2 })).not.toBe(id({ rulesVersion: 1 }));
+    expect(id({ systemPrompt: 't' })).not.toBe(id());
+  });
+
+  it('another day plans again (age rules count against today)', async () => {
+    const a = setup();
+    await run(a.make(), a.codex);
+    await run(a.make({ nowMs: () => NOW + DAY + 1000 }), a.codex);
+    expect(a.codex).toHaveBeenCalledTimes(2);
+  });
+
+  it('a page with portal errors is never reused nor stored', async () => {
+    const { make, codex, docs } = setup();
+    const withErrors = { snapshot: snapshot([field({ invalid: true })], { errors: ['Valore non valido'] }) };
+    const reuse = make();
+    await run(reuse, codex, withErrors);
+    await run(reuse, codex, withErrors);
+    expect(codex).toHaveBeenCalledTimes(2);
+    expect(reuse.stats()).toMatchObject({ bypassed: 2, reused: 0 });
+    expect(docs[`order1/${PLAN_REUSE_DOC_ID}`]).toBeUndefined();
+    // A stored plan of the clean form is not used for the rejected one either.
+    await run(make(), codex);
+    await run(make(), codex, withErrors);
+    expect(codex).toHaveBeenCalledTimes(4);
+  });
+
+  it('drops a stored plan after 14 days', async () => {
+    const a = setup();
+    await run(a.make(), a.codex);
+    const reuse = createPlanReuse({
+      store: planReuseStore({ db: a.db, orderId: 'order1', key: SECRET, nowMs: () => NOW + PLAN_REUSE_TTL_MS + 1 }),
+      secret: SECRET, model: 'model-a', nowMs: () => NOW,
+    });
+    await run(reuse, a.codex);
+    expect(a.codex).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not share plans between orders', async () => {
+    const a = setup();
+    await run(a.make(), a.codex);
+    const other = createPlanReuse({
+      store: planReuseStore({ db: a.db, orderId: 'order2', key: SECRET, nowMs: () => NOW }),
+      secret: SECRET, model: 'model-a', nowMs: () => NOW,
+    });
+    await run(other, a.codex);
+    expect(a.codex).toHaveBeenCalledTimes(2);
+  });
+
+  it('discards a stored plan the guards of today no longer accept, and plans again', async () => {
+    const { make, codex } = setup();
+    await run(make(), codex);
+    const reuse = make();
+    // The guard answers differently from when the plan was stored (a rule changed).
+    const changedGuard = vi.fn(() => ({ actions: [], missingRequired: [{ fieldId: 'f1' }] }));
+    await planPage({
+      snapshot: snapshot(), candidate: candidate(), candidateLocale: 'it', codex,
+      reuse: { plan: (args: Record<string, unknown>) => reuse.plan({ ...args, guard: changedGuard } as never) },
+    } as never);
+    expect(changedGuard).toHaveBeenCalledTimes(2); // the stored plan, then the fresh one
+    expect(codex).toHaveBeenCalledTimes(2);
+    expect(reuse.stats()).toMatchObject({ discarded: 1, reused: 0, modelCalls: 1 });
+  });
+
+  it('discards a stored plan that is not a plan of the schema', async () => {
+    const { db, docs } = fakeDb();
+    const store = planReuseStore({ db, orderId: 'order1', key: SECRET, nowMs: () => NOW });
+    const reuse = createPlanReuse({ store, secret: SECRET, model: 'm', nowMs: () => NOW });
+    const schema = { type: 'object', required: ['actions'], properties: { actions: { type: 'array' } }, additionalProperties: false };
+    const args = {
+      url: snapshot().url, payload: { form: { fields: [] }, candidate: {} }, fields: [], errors: [], systemPrompt: 's', schema,
+      guard: (raw: unknown) => ({ seen: raw }),
+    };
+    await reuse.plan({ ...args, ask: async () => ({ actions: [] }) });
+    // Tamper: the same key now holds an answer that no longer fits the schema.
+    const entries = (docs[`order1/${PLAN_REUSE_DOC_ID}`] as { entries: Record<string, { enc: unknown }> }).entries;
+    const [id] = Object.keys(entries);
+    await store.put(id, { raw: { actions: 'oops' }, guarded: 'whatever' });
+    const ask = vi.fn(async () => ({ actions: [] }));
+    await reuse.plan({ ...args, ask });
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(reuse.stats()).toMatchObject({ discarded: 1, reused: 0 });
+  });
+
+  it('a store that fails never stops the plan', async () => {
+    const codex = vi.fn(async () => structuredClone(plan));
+    const store = { get: async () => { throw new Error('down'); }, put: async () => { throw new Error('down'); } };
+    const reuse = createPlanReuse({ store, secret: SECRET, model: 'm' });
+    await expect(run(reuse, codex)).resolves.toMatchObject({ actions: expect.any(Array) });
+  });
+
+  it('keeps only the newest entries', async () => {
+    const { db, docs } = fakeDb();
+    let now = NOW;
+    const store = planReuseStore({ db, orderId: 'order1', key: SECRET, nowMs: () => now });
+    for (let i = 0; i < 40; i += 1) { now += 1; await store.put(`id${i}`, { raw: {}, guarded: 'x' }); }
+    const entries = (docs[`order1/${PLAN_REUSE_DOC_ID}`] as { entries: Record<string, unknown> }).entries;
+    expect(Object.keys(entries)).toHaveLength(30);
+    expect(entries.id39).toBeTruthy();
+    expect(entries.id0).toBeUndefined();
+  });
+
+  it('anonymizes the page address', () => {
+    expect(anonymizedPageAddress('https://Jobs.Example.test/apply/12345/Form?x=1#y')).toBe('jobs.example.test/apply/*/form');
+    expect(anonymizedPageAddress('nope')).toBe('');
+  });
+});

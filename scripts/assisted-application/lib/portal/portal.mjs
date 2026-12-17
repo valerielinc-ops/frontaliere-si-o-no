@@ -12495,6 +12495,7 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
       candidate,
       candidateLocale: ctx.candidateLocale,
       codex: ctx.codex,
+      reuse: ctx.planReuse || null,
     });
     if (!securityFields.length) return planned;
     const secActions = [];
@@ -12711,6 +12712,7 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
       candidate,
       candidateLocale: ctx.candidateLocale,
       codex: ctx.codex,
+      reuse: ctx.planReuse || null,
     });
     registrationReplans += 1;
   }
@@ -16571,6 +16573,7 @@ export async function submitViaPortal(ctx) {
           candidate: candidateWithRecordedAnswers(ctx.candidate, planned),
           candidateLocale: ctx.candidateLocale,
           codex: ctx.codex,
+          reuse: ctx.planReuse || null,
         });
 
         // This synthetic action is executed by applyActions below, which resolves
