@@ -119,3 +119,23 @@ bash scripts/dev/install-swiss-runner.sh uninstall
 
 Marked orders then wait in the queue. After 20 minutes the sweep holds them for the owner with
 `portal:swiss_runner_offline`. They are never sent from GitHub.
+
+## Form test bench
+
+Anonymous cases of form structure (`tests/fixtures/form-bench/*.json`: kinds, labels, options, required, order, the
+buttons; no value, id, person or employer) and a command that runs the real page planner over all of them with an
+invented candidate:
+
+```bash
+node scripts/assisted-application/form-bench.mjs run                 # no model: what the code answers alone
+node scripts/assisted-application/form-bench.mjs run --json
+CODEX_AUTH_BROKER_SOCKET=… node scripts/assisted-application/form-bench.mjs run --model real   # by hand only
+node scripts/assisted-application/form-bench.mjs anonymize saved-snapshot.json --id lever-1 \
+  --redact "Employer,Role title" --blocklist "$(git rev-parse --git-path info/pii-blocklist.txt)" --out tests/fixtures/form-bench
+```
+
+The report counts, per case, the fields **right**, **empty** (left blank or asked when the candidate's data answers
+them), **wrong** (an answer where the case expects none, or another value) and **blocked** (what the model proposed and
+a guard dropped). `anonymize` writes a case without `expect`; whoever reviews it adds, per field, `identity:<fact>`,
+`answer:<text>`, `upload:cv|cover_letter`, `check`, `empty` or `ask`. The rules for Greenhouse, Lever, Ashby, Workable,
+SmartRecruiters, Personio, Teamtailor and Recruitee are in `lib/portal/ats-form-rules.mjs`.

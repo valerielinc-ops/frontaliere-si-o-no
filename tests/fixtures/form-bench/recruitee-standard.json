@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "recruitee-standard",
+  "provider": "recruitee",
+  "source": "hand-built from the public structure of a standard recruitee form; no values, no employer",
+  "pageUrl": "https://tenant.recruitee.com/o/<slug>/c/new",
+  "fields": [
+    {
+      "kind": "text",
+      "label": "Full name",
+      "name": "candidate[name]",
+      "required": true,
+      "expect": "identity:fullName"
+    },
+    {
+      "kind": "text",
+      "inputType": "email",
+      "label": "Email",
+      "name": "candidate[email]",
+      "required": true,
+      "expect": "identity:email"
+    },
+    {
+      "kind": "text",
+      "inputType": "tel",
+      "label": "Phone",
+      "name": "candidate[phone]",
+      "required": true,
+      "expect": "identity:phone"
+    },
+    {
+      "kind": "file",
+      "label": "Resume",
+      "name": "candidate[cv]",
+      "required": true,
+      "expect": "upload:cv"
+    },
+    {
+      "kind": "file",
+      "label": "Cover letter",
+      "name": "candidate[cover_letter]",
+      "required": false,
+      "expect": "upload:cover_letter"
+    },
+    {
+      "kind": "select",
+      "label": "How did you find us?",
+      "name": "#",
+      "required": false,
+      "options": [
+        "Job board",
+        "Our website",
+        "Social media",
+        "Referral"
+      ],
+      "expect": "empty"
+    },
+    {
+      "kind": "checkbox",
+      "label": "I agree to the processing of my personal data",
+      "name": "candidate[consent]",
+      "required": true,
+      "expect": "check"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "Submit application"
+    }
+  ]
+}
