@@ -657,6 +657,7 @@ const PORTAL_STOPS = {
 // whatsapp (#11161): a retry completes the order when the channel has a PastaHR https link (the
 // candidate gets it by e-mail, with the steps); any other WhatsApp channel stops here again.
 const PORTAL_STOP_HINTS = {
+  account_busy: 'Il candidato non deve fare nulla e non è partito nulla: il robot riprova da solo (5 minuti, poi 30 minuti, poi 2 ore) appena l’altra candidatura libera l’account. Non serve inviare a mano né premere «Riprova l’invio automatico».',
   application_region_unsupported: 'Il candidato non deve fare nulla e non è partito nulla: la run si è fermata sulla pagina dell’annuncio, prima del modulo. Il blocco dipende dall’indirizzo IP del runner, quindi da ora l’ordine parte solo dal runner svizzero e riproviamo automaticamente da lì. Per chiudere subito, dalla coda premi «Compila con l’estensione» da una connessione svizzera.',
   captcha: 'Il candidato non deve fare nulla. Dalla coda premi «Compila con l’estensione»: si apre il portale con link, risposte e documenti già pronti. Se compare il CAPTCHA, risolvilo tu nella scheda e premi tu il pulsante d’invio; l’estensione non risolve i CAPTCHA e non invia da sola.',
   captcha_provider_unavailable: 'Il candidato non deve fare nulla. Dalla coda premi «Compila con l’estensione»: si apre il portale con link, risposte e documenti già pronti. Se compare il CAPTCHA, risolvilo tu nella scheda e premi tu il pulsante d’invio; l’estensione non risolve i CAPTCHA e non invia da sola.',
@@ -716,7 +717,8 @@ export function describeTakeover({ reason, stage, attempts, portalAutoRetryAt })
       reason: normalizedReason === 'transport:codex_usage_limit' || normalizedReason === 'transport:codex_broker_unavailable'
         ? 'il servizio Codex AI ha raggiunto temporaneamente il limite d’uso o non era disponibile'
         : normalizedReason.startsWith('transport:') ? 'i provider email non hanno accettato l’invio'
-          : normalizedReason === 'portal:application_region_unsupported' ? `l’invio sul portale si è fermato: ${PORTAL_STOPS.application_region_unsupported}`
+          : normalizedReason === 'portal:account_busy' ? `l’invio sul portale è in attesa: ${PORTAL_STOPS.account_busy}`
+            : normalizedReason === 'portal:application_region_unsupported' ? `l’invio sul portale si è fermato: ${PORTAL_STOPS.application_region_unsupported}`
             : 'la connessione al portale non è riuscita',
       hint: `La candidatura resta in coda. Riproveremo automaticamente ${formatDeadline(portalAutoRetryAt, 'it')} e i tentativi proseguiranno mentre l’annuncio è disponibile. Non serve intervenire sulla singola candidatura.`,
       detail: '',

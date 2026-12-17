@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { createMemoryFirestore } from './helpers/memoryFirestore';
 
@@ -110,6 +111,25 @@ describe('one order at a time', () => {
     // A dead run's lease expires by itself.
     now += 100 * 60 * 1000;
     expect(await one.reserve(HOST)).toMatchObject({ status: 'reserved' });
+  });
+
+  it('a lease document carries a TTL field and the index file declares it', async () => {
+    const store = seeded();
+    await storeFor(store, 'o1', ON, () => 5000).reserve(HOST);
+    const lease = store.read(`assisted_application_identities/u1/portal_account_leases/${hostKey(HOST)}`)!;
+    expect(lease.expires_at).toBeInstanceOf(Date);
+    expect(lease.expires_at.getTime()).toBeGreaterThan(lease.expiresAt);
+    const indexes = JSON.parse(readFileSync(new URL('../firestore.indexes.json', import.meta.url), 'utf8'));
+    expect(indexes.fieldOverrides.find((o: any) => o.collectionGroup === 'portal_account_leases' && o.fieldPath === 'expires_at')).toMatchObject({ ttl: true, indexes: [] });
+  });
+
+  it('the owner e-mail names a busy account, with or without a scheduled retry', async () => {
+    const { describeTakeover } = await import('../functions/src/assistedApplicationAutomationEmails.js');
+    for (const portalAutoRetryAt of [Date.now() + 600_000, 0]) {
+      const text = describeTakeover({ reason: 'portal:account_busy', stage: 'submit', attempts: 1, portalAutoRetryAt });
+      expect(text.reason).toContain('stesso candidato');
+      expect(text.hint).not.toContain('Dalla coda completa tu');
+    }
   });
 
   it('a lease covers a whole run: the longest run plus five minutes', async () => {
@@ -261,6 +281,36 @@ describe('«already applied» only for the same posting', () => {
     expect(scopeHistoryFindingToJob({ status: 'already_applied', matchedBy: 'portal_confirmation' }, { listPage: true, text, job: nurse })).toEqual(freed);
     // One shared word is not half of the title.
     expect(scope('Le mie candidature\nInfermiere di sala operatoria', { title: 'Infermiere diplomato pronto soccorso' })).toEqual(freed);
+  });
+
+  it('a list is complete only on proof: a page command among the controls keeps the finding', () => {
+    const rn = { title: 'Registered Nurse' };
+    // The exact case of the review.
+    expect(scope('Other role', rn, { controls: ['Next'] })).toBe(uncertain);
+    const text = 'Le mie candidature\nMagazziniere con patente — inviata';
+    for (const control of ['Avanti', 'Pagina successiva', 'Weiter', 'Nächste Seite', 'Suivant', 'Page suivante', 'Mehr anzeigen', 'Carica altro', 'Voir plus', 'Show all', 'More', 'Altro']) {
+      expect(scope(text, nurse, { controls: [control] }), control).toBe(uncertain);
+    }
+    for (const arrow of ['›', '»', '>', '→', ' › ']) expect(scope(text, nurse, { controls: [arrow] }), arrow).toBe(uncertain);
+    // Numbered pages, whatever their aria-label.
+    expect(scope(text, nurse, { controls: ['1', '2', '3'] })).toBe(uncertain);
+    expect(scope(text, nurse, { controls: ['2'] })).toBe(uncertain);
+    expect(scope(text, nurse, { controls: ['Vai alla pagina successiva'] })).toBe(uncertain);
+  });
+
+  it('a count above the rows seen keeps the finding; a complete list with no command still frees the order', () => {
+    const rows = 'Le mie candidature\nMagazziniere con patente — inviata\nAutista C1 — inviata';
+    expect(scope(`${rows}\n1–2 di 23`, nurse)).toBe(uncertain);
+    expect(scope(`${rows}\n10 von 23`, nurse)).toBe(uncertain);
+    expect(scope(`${rows}\n23 applications`, nurse)).toBe(uncertain);
+    expect(scope(`${rows}\n23 candidatures`, nurse)).toBe(uncertain);
+    expect(scope(`${rows}\nTotale: 23`, nurse)).toBe(uncertain);
+    // No recognised row at all: nothing proves the list was read.
+    expect(scope('Le mie candidature', nurse)).toBe(uncertain);
+    expect(scope('', nurse)).toBe(uncertain);
+    // Complete, with controls that are not page commands.
+    expect(scope(rows, nurse, { controls: ['Esci', 'Profilo', 'Aiuto'] })).toEqual(freed);
+    expect(scope(`${rows}\n2 candidature`, nurse, { controls: [] })).toEqual(freed);
   });
 
   it('keeps the finding on any doubt', () => {

@@ -65,6 +65,8 @@ function depositExtras({ db, orderId, userId, key, nowMs }) {
         const expiresAt = now + Math.max(1000, Number(ttlMs) || PORTAL_DEPOSIT_LEASE_TTL_MS);
         transaction.set(leaseRef, {
           owner: me, host: normalizedHost, expiresAt,
+          // Firestore TTL (firestore.indexes.json): a lease left by a killed run, on a host that never comes back, goes away a day after it expires.
+          expires_at: new Date(expiresAt + 24 * 60 * 60 * 1000),
           acquiredAt: current && String(current.owner) === me ? Number(current.acquiredAt) || now : now,
         });
         // The operation in progress on this account is now this order's: the next code or reset reaches it.

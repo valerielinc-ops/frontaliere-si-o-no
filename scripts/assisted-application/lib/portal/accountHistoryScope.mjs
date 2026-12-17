@@ -11,8 +11,10 @@
  * articles and prepositions left out, gender suffixes cut), in any language the draft knows the title in, or its
  * reference number, keeps the page's own verdict.
  *
- * Pure. Conservative on every doubt: no title to compare (fewer than two significant words in any known title), a
- * text cut short, a paginated list («show more»), or a page that is not the list leave the finding as the page produced it.
+ * Pure. Conservative on every doubt: the list counts as complete only on proof (see `historyIsComplete`): at least one
+ * recognised row, no page command among the controls («Next», «›», «1 2 3», «show more»…), no count above the rows seen.
+ * No title to compare (fewer than two significant words in any known title), a text cut short or a page that is not the
+ * list leave the finding as the page produced it.
  */
 
 // accountApplicationDuplicate's own text is capped at 60 000 characters (applicationHistoryText): beyond that a row may be missing.
@@ -35,6 +37,18 @@ const STOPWORDS = new Set([
 ]);
 // A list that does not show every row: its text proves nothing about the missing ones.
 const PAGINATED_RE = /(?:show\s+more|load\s+more|view\s+more|see\s+more|mehr\s+(?:anzeigen|laden)|weitere\s+(?:anzeigen|laden|ergebnisse)|(?:n[äa]chste|vorherige)\s+seite|afficher\s+plus|voir\s+plus|charger\s+plus|page\s+suivante|mostra\s+(?:altro|altre|di\s+pi[uù])|carica\s+(?:altro|altre|di\s+pi[uù])|vedi\s+(?:altro|altre|di\s+pi[uù])|pagina\s+(?:successiva|seguente)|\bpage\s+\d+\s+(?:of|de|di|von)\s+\d+|\bpagina\s+\d+\s+di\s+\d+|\bseite\s+\d+\s+von\s+\d+|\b\d+\s*[-–]\s*\d+\s+(?:of|de|di|von)\s+\d+)/iu;
+
+// A control that moves through the list or unfolds more of it, on its own or with a page word («Next page», «Weiter»).
+const PAGE_COMMAND_RE = /(?:^|\b)(?:next|more|older|forward|avanti|success\w*|prossim\w*|altro|altre|altri|weiter|mehr|n[aä]chste\w*|suivant\w*|plus|siguiente|seguente|load|carica|charger|laden|show\s+all|view\s+all|see\s+all|mostra\s+tutt\w*|alle\s+anzeigen|voir\s+tout|tout\s+afficher)(?:\b|$)/iu;
+const ARROW_ONLY_RE = /^[\s›»>→▸▶❯⟩⟫»…⋯.]+$/u;
+// «1–10 of 23», «10 von 23», «sur 23», «23 applications», «total: 23»: the number the portal says exist.
+const COUNT_PHRASES = [
+  /\b(?:of|von|di|de|sur|su)\s+(\d{1,6})\b/giu,
+  /\b(\d{1,6})\s+(?:applications?|candidatur[ae]s?|bewerbungen|candidatures?|results?|risultati|ergebnisse|r[eé]sultats?|entries|righe|eintr[aä]ge|postings?|annunci|stellen)\b/giu,
+  /\b(?:total(?:e)?|gesamt|insgesamt)\s*:?\s*(\d{1,6})\b/giu,
+];
+// Lines that title the list or count its pages, not one of its rows.
+const LIST_HEADING_RE = /^(?:le\s+mie\s+candidature|candidature|my\s+applications?|applications?|meine\s+bewerbungen|bewerbungen|mes\s+candidatures|candidatures?|storico|history|verlauf|historique)\b/iu;
 
 const fold = (value) => String(value ?? '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
@@ -87,18 +101,53 @@ export function historyNamesPosting(text, job) {
   });
 }
 
+/** The rows of the history text: its lines with something of a title, not the list's own heading. */
+function historyRows(text) {
+  return String(text ?? '').split(/\n+/).map((row) => row.trim())
+    .filter((row) => row && !LIST_HEADING_RE.test(fold(row)) && significantWords(row).length);
+}
+
+/** Whether a control (its text, label or aria-label) is a page command, or the controls a numbered page sequence. */
+export function hasPageCommand(controls = []) {
+  const texts = (controls || []).map((control) => String(control ?? '').trim()).filter(Boolean);
+  if (texts.some((text) => ARROW_ONLY_RE.test(text) || PAGE_COMMAND_RE.test(fold(text)))) return true;
+  const numbered = new Set(texts.filter((text) => /^\d{1,3}$/.test(text)));
+  return numbered.size >= 2 || [...numbered].some((number) => Number(number) > 1);
+}
+
+/** The largest number of entries the page says there are, 0 when it says nothing. */
+function declaredCount(text) {
+  let largest = 0;
+  for (const pattern of COUNT_PHRASES) {
+    for (const match of String(text ?? '').matchAll(pattern)) largest = Math.max(largest, Number(match[1]) || 0);
+  }
+  return largest;
+}
+
+/**
+ * The list is shown whole only on proof: at least one recognised row, no page command, no count above the rows seen,
+ * no «page 1 of 3» or «show more» in the text. Anything else is a list that may go on past what was read.
+ */
+export function historyIsComplete({ text = '', controls = [] } = {}) {
+  const body = String(text || '');
+  const rows = historyRows(body);
+  if (!rows.length) return false;
+  if (hasPageCommand(controls) || PAGINATED_RE.test(body)) return false;
+  return declaredCount(body) <= rows.length;
+}
+
 /**
  * @param {{status:string, matchedBy?:string}|null} finding what accountApplicationDuplicate found on the page
  * @param {{listPage:boolean, text:string, controls?:string[], job:object|null}} context `listPage`: the page is the
- *   account's list of applications (not the posting's own page); `controls`: the texts of its buttons and links
- *   («show more»); `job`: the order's posting, only for a shared account
+ *   account's list of applications (not the posting's own page); `controls`: the texts, labels and aria-labels of its
+ *   buttons and links («Next»); `job`: the order's posting, only for a shared account
  */
 export function scopeHistoryFindingToJob(finding, { listPage = false, text = '', controls = [], job = null } = {}) {
   if (!finding || !job || !listPage) return finding;
   if (finding.status !== 'already_applied' && finding.status !== 'uncertain_application_history') return finding;
   const body = String(text || '');
   if (body.length >= TEXT_CAP) return finding;
-  if (PAGINATED_RE.test(`${body}\n${(controls || []).join('\n')}`)) return finding;
+  if (!historyIsComplete({ text: body, controls })) return finding;
   // Every known title needs enough words to be told from another: with fewer than two, nothing is compared.
   const sets = titleWordSets(job);
   if (!sets.length || sets.some((words) => words.length < 2)) return finding;

@@ -11848,10 +11848,10 @@ export function accountApplicationDuplicate(snapshot, { allowCandidateHome = fal
   return null;
 }
 
-/** What the page's buttons and links say (a list that offers «show more» is not shown whole). */
+/** What the page's buttons and links say (a list that offers «Next» or «show more» is not shown whole). */
 function controlTexts(snapshot) {
   return [...(snapshot?.buttons || []), ...(snapshot?.links || [])]
-    .map((control) => control?.text || control?.label || control?.ariaLabel || '').filter(Boolean);
+    .flatMap((control) => [control?.text, control?.label, control?.ariaLabel, control?.title]).filter(Boolean);
 }
 
 function isApplicationHistoryPage(snapshot) {
