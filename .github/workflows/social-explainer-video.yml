@@ -1,0 +1,243 @@
+name: Social Explainer Video
+
+# Explainer videos for Instagram (Reel) and TikTok, in place of the slide
+# carousels and Reels (scripts/post-social-explainer.mjs). Each content is built
+# ONCE and queued, in one commit, on both platforms for the Playwright robot
+# (scripts/social-robot/), which keeps its own caps: 2 posts a day per platform,
+# 1 per run, windows 11:30 and 18:30 Zurich.
+#
+# CADENCE — identical to the slide posters this replaces, on both platforms:
+#   every day but Monday   article + job            (08:20 UTC)
+#   Monday                 border (07:05) + article (08:20)
+# The Monday 07:05 cron builds the border video alone, as the weekly carousel
+# did; the daily cron then finds it queued and builds only the article. The
+# third cron is the RECOVERY pass: the very same command, a no-op for every
+# content that is already queued or published, a retry for one that is not
+# (GitHub's crons are often hours late and a failed run must not cost a day).
+#
+# THE SWITCH is Remote Config SOCIAL_EXPLAINER_MODE (off | dry | live, default
+# off), see scripts/lib/social-explainer-mode.mjs:
+#   off   scheduled runs exit at the gate; the slide posters run as before.
+#   dry   builds the video as an artifact only; slides keep publishing.
+#   live  builds, uploads to R2 and queues; the three slide workflows
+#         (instagram-daily-broadcast, tiktok-daily-broadcast,
+#         instagram-reel-experiment) stand down on their schedules.
+# A video that cannot be built is NEVER replaced by slides: the run fails, one
+# deduplicated issue ("Robot social: video explainer non generato") is raised
+# and the recovery pass retries. Rollback = SOCIAL_EXPLAINER_MODE=off.
+#
+# workflow_dispatch defaults to dry_run=true: build only, upload an artifact
+# (mp4, cover, script) and queue nothing.
+
+on:
+  schedule:
+    - cron: '20 8 * * *'  # daily: article + job (Monday: article, after the border)
+    - cron: '5 7 * * 1'   # Monday: weekly border video, before the daily run
+    - cron: '5 10 * * *'  # recovery pass, same command, idempotent
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Comma list of contents to build: article, job, border. Empty = the day''s plan.'
+        required: false
+        default: ''
+        type: string
+      date:
+        description: 'GA4 report day (YYYY-MM-DD). Empty = yesterday.'
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: 'Build only and upload an artifact (no R2 upload, no queue entry)'
+        required: false
+        default: 'true'
+        type: choice
+        options: ['true', 'false']
+
+concurrency:
+  group: social-explainer-video
+  cancel-in-progress: false
+
+permissions:
+  contents: write  # commit data/instagram-queue.json + data/tiktok-queue.json
+  issues: write
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Two videos (Chrome frames + TTS + ffmpeg) plus up to nine model calls for
+    # the article script; a cold run also downloads Chrome and the voice model.
+    timeout-minutes: 60
+    env:
+      # The Monday 07:05 cron builds the border alone; every other trigger
+      # follows the plan of the day unless the dispatch names contents.
+      ONLY: ${{ github.event.inputs.only || (github.event.schedule == '5 7 * * 1' && 'border' || '') }}
+      REPORT_DATE: ${{ github.event.inputs.date || '' }}
+      DISPATCH_DRY_RUN: ${{ github.event.inputs.dry_run || '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare Firebase credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          test -n "$FIREBASE_SERVICE_ACCOUNT_JSON"
+          echo "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+
+      - name: Load the explainer switch from Remote Config
+        run: node scripts/load-rc-env.mjs --only-env=SOCIAL_EXPLAINER_MODE,SOCIAL_EXPLAINER_VOICE_PROVIDER
+
+      - name: Gate on SOCIAL_EXPLAINER_MODE
+        run: node scripts/lib/social-explainer-mode.mjs --gate-run
+
+      - name: Load secrets from Remote Config
+        if: env.SOCIAL_EXPLAINER_RUN == 'true'
+        run: node scripts/load-rc-env.mjs
+
+      # ── Kit dependencies (scripts/social-video, its own lockfile) ─────────
+      - name: Install video kit dependencies
+        if: env.SOCIAL_EXPLAINER_RUN == 'true'
+        run: npm ci --prefix scripts/social-video
+
+      # Chrome for the frames and the voice model (~1.2 GB): downloaded once,
+      # restored by lockfile hash afterwards.
+      - name: Restore Chrome and model cache
+        if: env.SOCIAL_EXPLAINER_RUN == 'true'
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cache/puppeteer
+            ~/.cache/ms-playwright
+            scripts/social-video/.cache
+          key: social-video-assets-${{ runner.os }}-${{ hashFiles('scripts/social-video/package-lock.json') }}
+          restore-keys: |
+            social-video-assets-${{ runner.os }}-
+
+      - name: Install ffmpeg
+        if: env.SOCIAL_EXPLAINER_RUN == 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y ffmpeg
+          ffmpeg -version | head -n 1
+
+      # ── Article scripts: the project's text router, Codex Luna first ──────
+      - uses: ./.github/actions/setup-omniroute
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.ONLY != 'job' && env.ONLY != 'border'
+
+      - id: setup_claude_haiku_fallback
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.ONLY != 'job' && env.ONLY != 'border'
+        uses: ./.github/actions/setup-claude-haiku-fallback
+        with:
+          codex_auth_json: ${{ secrets.CODEX_AUTH_JSON }}
+
+      # ── Job video: the active jobs dataset (cached like the slide posters) ─
+      - name: Compute assemble-jobs cache key
+        id: assemble_cache_key
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.ONLY != 'article' && env.ONLY != 'border'
+        uses: ./.github/actions/assemble-jobs-cache-key
+        with:
+          args: --active-only --no-summaries
+
+      - name: Restore assemble-jobs cache
+        id: assemble_cache
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.ONLY != 'article' && env.ONLY != 'border' && steps.assemble_cache_key.outputs.key != ''
+        uses: actions/cache/restore@v6
+        with:
+          path: .cache/assemble-jobs
+          key: assemble-jobs-${{ runner.os }}-${{ steps.assemble_cache_key.outputs.key }}
+
+      - name: Assemble jobs dataset
+        id: assemble
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.ONLY != 'article' && env.ONLY != 'border'
+        run: node scripts/assemble-jobs-dataset.mjs --active-only --no-summaries
+
+      - name: Save assemble-jobs cache
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.ONLY != 'article' && env.ONLY != 'border' && steps.assemble.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && steps.assemble_cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: .cache/assemble-jobs
+          key: assemble-jobs-${{ runner.os }}-${{ steps.assemble_cache_key.outputs.key }}
+
+      # NB: each flag is appended with an `if`, never with `[ c ] && ARGS+=…`.
+      # continue-on-error: the contents that WERE built must still be
+      # committed below; the run is failed at the end instead.
+      - name: Build the videos and queue them
+        id: build
+        if: env.SOCIAL_EXPLAINER_RUN == 'true'
+        continue-on-error: true
+        env:
+          CODEX_AUTH_BROKER_SOCKET: ${{ steps.setup_claude_haiku_fallback.outputs.codex_auth_broker_socket }}
+          OUT_DIR: ${{ runner.temp }}/social-explainer
+        run: |
+          set -euo pipefail
+          ARGS=("--out=$OUT_DIR")
+          if [ "$SOCIAL_EXPLAINER_LIVE" != "true" ]; then ARGS+=(--dry-run); fi
+          if [ -n "$ONLY" ]; then ARGS+=("--only=$ONLY"); fi
+          if [ -n "$REPORT_DATE" ]; then ARGS+=("--date=$REPORT_DATE"); fi
+          npx --no-install tsx scripts/post-social-explainer.mjs "${ARGS[@]}"
+
+      - name: Close the Codex auth broker
+        if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && env.ONLY != 'job' && env.ONLY != 'border'
+        continue-on-error: true
+        env:
+          CODEX_AUTH_BROKER_SOCKET: ${{ steps.setup_claude_haiku_fallback.outputs.codex_auth_broker_socket }}
+        run: |
+          if [ -z "$CODEX_AUTH_BROKER_SOCKET" ] || [ ! -S "$CODEX_AUTH_BROKER_SOCKET" ]; then
+            exit 0
+          fi
+          node .github/actions/setup-claude-haiku-fallback/codex-auth-broker.mjs \
+            --cleanup --socket "$CODEX_AUTH_BROKER_SOCKET" \
+            || echo "::warning::Codex auth broker cleanup did not complete"
+
+      # A proof (dry run, mode dry, manual): the mp4, the cover and the script
+      # of each content, for the owner to watch before switching to live.
+      - name: Upload the proof artifact
+        if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: social-explainer-${{ github.run_id }}
+          path: ${{ runner.temp }}/social-explainer
+          retention-days: 14
+          if-no-files-found: ignore
+
+      # The queue entries are written by the build step; this commit is the
+      # only publication point. Both platforms' queues travel in ONE commit.
+      - name: Commit the queue entries
+        if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && env.SOCIAL_EXPLAINER_LIVE == 'true'
+        run: |
+          set -euo pipefail
+          files=()
+          for f in data/instagram-queue.json data/tiktok-queue.json; do
+            if [ -f "$f" ]; then files+=("$f"); fi
+          done
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "no queue file written — nothing to commit"; exit 0
+          fi
+          git add "${files[@]}"
+          if git diff --cached --quiet; then
+            echo "no queue changes"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(social): queue explainer videos for Instagram and TikTok [skip ci]"
+          rc_exports="$(env -u GITHUB_ENV node scripts/load-rc-env.mjs --only-env=GITHUB_PAT)"
+          eval "$rc_exports"
+          # Fail the workflow if the queue cannot be persisted: a green run with
+          # a lost queue entry hides a missing post.
+          bash scripts/lib/git-push-with-retry.sh \
+            --max-attempts 20 \
+            --stash-dirty
+
+      - name: Fail the run when a content was not built
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && steps.build.outcome == 'failure'
+        run: |
+          echo "::error::At least one explainer video was not built (see the build step). The recovery pass retries it."
+          exit 1

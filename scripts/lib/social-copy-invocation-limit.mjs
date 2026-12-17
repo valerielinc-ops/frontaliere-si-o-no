@@ -118,3 +118,21 @@ export function reserveSocialCopyFreeFallbackInvocation(options = {}) {
     document: SOCIAL_COPY_FREE_FALLBACK_INVOCATION_DOCUMENT,
   });
 }
+
+export const SOCIAL_EXPLAINER_CODEX_INVOCATION_DOCUMENT = 'social-explainer-script';
+/**
+ * One reservation per ARTICLE explainer script (one a day, seven a week) plus
+ * a small margin for the days a recovery run writes a second one. A retry or
+ * the recovery pass of the same day reuses its reservation: the id is the day,
+ * not the run. The pack's own two-per-week budget is a separate document.
+ */
+export const SOCIAL_EXPLAINER_CODEX_INVOCATION_LIMIT = 10;
+
+/** Codex budget of the explainer article scripts (rolling seven days, idempotent per id). */
+export function reserveSocialExplainerCodexInvocation(options = {}) {
+  return reserveSocialCopyInvocation({
+    ...options,
+    limit: options.limit ?? SOCIAL_EXPLAINER_CODEX_INVOCATION_LIMIT,
+    document: SOCIAL_EXPLAINER_CODEX_INVOCATION_DOCUMENT,
+  });
+}

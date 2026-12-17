@@ -342,7 +342,7 @@ export function formatDayIt(day) {
 // have: the caption itself is never a clickable link, so every carousel
 // caption ends with the same "link in bio" note instead of a URL.
 
-const CAROUSEL_HASHTAGS = {
+export const CAROUSEL_HASHTAGS = {
   job: '#frontalieri #ticino #lavoro #svizzera #offertedilavoro',
   article: '#frontalieri #ticino #svizzera #italia #lavoro',
   border: '#frontalieri #ticino #dogane #traffico #confine',
@@ -411,7 +411,7 @@ function normalizeTikTokHashtag(value) {
   return clean ? `#${clean}` : null;
 }
 
-function tiktokHashtags(kind, hashtags) {
+export function tiktokHashtags(kind, hashtags) {
   const source = Array.isArray(hashtags) ? hashtags : TIKTOK_HASHTAGS[kind] || TIKTOK_HASHTAGS.article;
   return [...new Set(source.map(normalizeTikTokHashtag).filter(Boolean))].slice(0, 6);
 }

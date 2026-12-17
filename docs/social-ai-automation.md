@@ -459,6 +459,40 @@ After this PR is merged, the main-branch source-change trigger generates the
 initial pack and opens a separate protected data PR automatically. Until that
 PR passes the required checks and merges, deterministic copy remains active.
 
+## Explainer videos (Instagram Reel and TikTok)
+
+With Remote Config `SOCIAL_EXPLAINER_MODE=live` (`off` | `dry` | `live`, default
+`off`) the `social-explainer-video.yml` workflow replaces the slide carousels and
+Reels at the same rhythm. One video per content is built once and queued on both
+platforms in a single commit; the browser robot publishes it within its existing
+caps (two posts a day per platform, one per run). Monday publishes the weekly
+border video and the article video, every other day the article and the job
+video. The creative variant is `explainer-v1`. Rollback is `SOCIAL_EXPLAINER_MODE=off`.
+
+- **Scripts** (`scripts/lib/social-explainer-*.mjs`). The article script is
+  written by the project's standard text router (Codex first, the router's own
+  reserves behind it, one Firestore reservation per article-day in the
+  `social-explainer-script` budget, ten per rolling seven days) from the
+  published article body only. The job and border scripts are deterministic, from
+  the day's GA4 ranking and the week's border waits; salaries are spoken only when
+  the employer reported them.
+- **Blocking fact check.** Every number, percentage, amount, date, time, article
+  of law, acronym and institution name in the spoken text and on the cards must be
+  in the source (spelling-insensitive: `1.250` = `1250` = «milleduecentocinquanta»,
+  `80%` = «ottanta per cento»). A rejected article script is sent back to the model
+  with the exact errors twice, then the next ranked article is tried (three at
+  most), then the run fails. Nothing unverified is built.
+- **No slide fallback.** A video that cannot be built raises one deduplicated
+  issue and is retried by the recovery cron; the slides are not published instead.
+- **Disclosure.** The video carries a synthetic voice: the robot switches on each
+  platform's AI-generated-content label before publishing and the caption says
+  «Voce sintetica». The `social-explainer-script` and robot details are in
+  `scripts/social-robot/README.md`.
+- **Measurement.** Ledger rows and queue video metadata carry `creativeVariant:
+  explainer-v1`; the UTM content is `explainer-v1--<id>`. The GA4 copy-pack
+  attribution brief joins on copy templates, which explainers do not use, so
+  explainer sessions are read from the UTM content, not from that brief.
+
 ## Editorial and measurement rules
 
 - Keep factual claims in publisher-rendered content sourced from the site's

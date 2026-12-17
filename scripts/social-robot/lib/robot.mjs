@@ -81,6 +81,7 @@ const NEXT_STEP = {
   challenge: 'Il proprietario apre il profilo (`node scripts/social-robot/run.mjs --login`) e supera la verifica della piattaforma. Il robot resta in pausa sulla piattaforma per 12 ore.',
   'confirmation-missing': 'Controllare a mano sul profilo se il post è online. Se sì, registrarlo con `gh workflow run social-robot-confirm.yml` (input del journal); se no, aggiungere `resolvedAt` alla riga `unconfirmed` del journal del robot (o cancellarla). Il robot non ripubblica questo post da solo e resta fermo su questa piattaforma finché la riga non è risolta.',
   'selector-missing': 'Confrontare screenshot e HTML della diagnosi con i selettori di `scripts/social-robot/lib/flows.mjs`, aggiornarli e coprirli in `scripts/social-robot/robot-e2e.mjs`.',
+  'ai-label-missing': 'Il video explainer ha voce sintetica e la piattaforma non mostra (o non attiva) l\'etichetta «contenuto generato con IA»: il robot non pubblica senza e ritenta al giro successivo, finché la voce in coda scade (36 h). Confrontare screenshot e HTML della diagnosi con `ensureAiLabel` in `scripts/social-robot/lib/flows.mjs`. Per pubblicare comunque senza etichetta, a decisione del proprietario: `SOCIAL_ROBOT_AI_LABEL_REQUIRED=false` nell\'ambiente del robot.',
   'ui-loading-timeout': 'La UI della piattaforma è rimasta in caricamento oltre il limite: la issue viene commentata come errore transitorio e il robot ritenta al giro successivo; non trattarlo come un selettore rotto.',
   'interstitial-unknown': 'Confrontare screenshot e HTML della diagnosi con gli interstitial registrati in `scripts/social-robot/lib/flows.mjs`; aggiungere un’azione esplicitamente sicura e uno scenario E2E prima di riprovare.',
   'upload-unsupported': 'La pagina non accetta foto: verificare il flusso di caricamento dal web della piattaforma.',
@@ -493,6 +494,7 @@ export async function runRobot(deps) {
             confirmDispatched: false,
             ...(res.music ? { music: res.music } : {}),
             ...(res.creativeVariant ? { creativeVariant: res.creativeVariant } : {}),
+            ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
           };
           journal.attempts.push(attempt);
           journalStore.save(journal);
@@ -538,6 +540,7 @@ export async function runRobot(deps) {
             confirmDispatched: dispatched.ok,
             ...(res.music ? { music: res.music } : {}),
             ...(res.creativeVariant ? { creativeVariant: res.creativeVariant } : {}),
+            ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
           });
         } else if (res.status === 'dry-run') {
           postsThisRun += 1;
@@ -548,6 +551,7 @@ export async function runRobot(deps) {
             outcome: 'dry-run',
             ...(res.music ? { music: res.music } : {}),
             ...(res.creativeVariant ? { creativeVariant: res.creativeVariant } : {}),
+            ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
           });
           journalStore.save(journal);
           log.log(`🧪 ${channel}: ${entry.id} ready at the publish button (not pressed) — screenshot in ${displayPath(diagnostics)}`);
@@ -557,6 +561,7 @@ export async function runRobot(deps) {
             queueId: entry.id,
             ...(res.music ? { music: res.music } : {}),
             ...(res.creativeVariant ? { creativeVariant: res.creativeVariant } : {}),
+            ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
           });
         } else {
           throw new RobotError('unexpected', `flow returned status "${res.status}"`);

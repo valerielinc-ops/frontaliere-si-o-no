@@ -436,6 +436,13 @@ export const RC_TO_ENV = {
   SOCIAL_ROBOT_PUBLISHING_MODE:       ['SOCIAL_ROBOT_PUBLISHING_MODE'],
   // Legacy switch still controls the robot's non-publishing features.
   SOCIAL_ROBOT_MODE:                   ['SOCIAL_ROBOT_MODE'],
+  // Explainer-video pipeline switch (off | dry | live, default off): `live`
+  // replaces the slide carousels/Reels on their schedules. See
+  // scripts/lib/social-explainer-mode.mjs. Values < 6 chars: never masked.
+  SOCIAL_EXPLAINER_MODE:               ['SOCIAL_EXPLAINER_MODE'],
+  // Voice engine of the explainer videos (e.g. `fixture`, a provider id). A
+  // plain word, listed in PLAIN_WORD_RC_KEYS so it is never masked in logs.
+  SOCIAL_EXPLAINER_VOICE_PROVIDER:     ['SOCIAL_EXPLAINER_VOICE_PROVIDER'],
 
   // CODEX_AUTH_JSON lives in Remote Config but is deliberately NOT mapped,
   // the one exception to "every secret in RC is mapped here" (DECISIONS.md
@@ -710,6 +717,7 @@ export const PLAIN_WORD_RC_KEYS = new Set([
   'ASSISTED_APPLICATION_DOCX_INPLACE',
   'ASSISTED_APPLICATION_AGENT_NAVIGATION',
   'TIKTOK_VIDEO_CREATIVE_MODE',
+  'SOCIAL_EXPLAINER_VOICE_PROVIDER',
   // Rollout words of the job-alert perf switches (`shadow`, `manifest`): masking
   // them would turn every such word in the run's log into `***`.
   'JOB_ALERT_CANDIDATE_INDEX_MODE',
