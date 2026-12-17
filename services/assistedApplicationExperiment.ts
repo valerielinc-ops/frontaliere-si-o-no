@@ -277,6 +277,8 @@ export const ASSISTED_APPLICATION_EVENT_NAMES = [
   'paste_link_submitted',
   'paste_link_preview_accepted',
   'paste_link_preview_rejected',
+  // A link to the page was clicked; `placement` says from where (offer card, footer menu, concierge page, job list).
+  'paste_link_entry_clicked',
 ] as const;
 
 const ANONYMOUS_DISTINCT_ID_KEY = 'frontaliere_assisted_application_distinct_id';

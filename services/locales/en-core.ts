@@ -1004,6 +1004,7 @@ const enCore: Record<string, string> = {
  'jobBoard.pasteLink.callout.title': 'Already have a posting in mind?',
  'jobBoard.pasteLink.callout.body': 'Paste the link of a posting in Switzerland and have the application prepared for €2.99.',
  'jobBoard.pasteLink.callout.cta': 'Apply with a link',
+ 'jobBoard.pasteLink.offerLine': 'Found a job posting elsewhere? Paste the link ({price})',
  'jobBoard.concierge.landingBadge': 'Automation + personal control for 30 days',
  'jobBoard.concierge.priceNote': 'one-off payment · no renewal',
  'jobBoard.concierge.howItWorksTitle': 'From search to submission, with automation and control',

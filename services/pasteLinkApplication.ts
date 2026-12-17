@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type MouseEvent } from 'react';
 import { getPublicConfigValue } from './firebase';
+import { useLocale } from './i18n';
+import { getPasteLinkApplicationPath } from './router';
 
 /** «Incolla link»: `on` links the page and opens its endpoints; the server reads the same key. Off by default. */
 export const PASTE_LINK_APPLICATION_RC_KEY = 'PASTE_LINK_APPLICATION';
@@ -21,6 +23,39 @@ export function usePasteLinkApplicationEnabled(): boolean {
     return () => { cancelled = true; };
   }, []);
   return enabled;
+}
+
+/** Where a link to the page sits: one value per surface, sent as `placement` on the GA4 click event. */
+export type PasteLinkPlacement = 'concierge_page' | 'job_list' | 'offer_card' | 'footer_menu';
+
+/** The click, through the same funnel event shape as the page itself. The module loads on click: no weight on pages that never show a link. */
+export function trackPasteLinkEntryClick(placement: PasteLinkPlacement): Promise<void> {
+  return import('./assistedApplicationExperiment')
+    .then(({ trackAssistedApplicationEvent }) => {
+      trackAssistedApplicationEvent('paste_link_entry_clicked', {
+        variant: 'control', jobId: 'paste_link', companyId: 'paste_link', source: 'paste_link', placement, details: placement,
+      });
+    })
+    .catch(() => { /* telemetry never blocks the candidate */ });
+}
+
+/**
+ * What every link to the page needs: the switch (off until Remote Config says `on`, so nothing renders and nothing is
+ * linked), the path in the current language and a click handler that records the click before a plain navigation
+ * (at most 400 ms; modified clicks open as usual).
+ */
+export function usePasteLinkEntry(placement: PasteLinkPlacement) {
+  const enabled = usePasteLinkApplicationEnabled();
+  const [locale] = useLocale();
+  const href = getPasteLinkApplicationPath(locale);
+  const onClick = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
+    const tracked = trackPasteLinkEntryClick(placement);
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    void Promise.race([tracked, new Promise<void>((resolve) => { setTimeout(resolve, 400); })])
+      .then(() => { window.location.assign(href); });
+  }, [placement, href]);
+  return { enabled, href, onClick };
 }
 
 const PENDING_LINK_KEY = 'paste_link_pending';

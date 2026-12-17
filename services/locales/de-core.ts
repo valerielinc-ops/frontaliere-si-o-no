@@ -1007,6 +1007,7 @@ const deCore: Record<string, string> = {
  'jobBoard.pasteLink.callout.title': 'Du hast schon eine Anzeige im Kopf?',
  'jobBoard.pasteLink.callout.body': 'Füge den Link einer Anzeige in der Schweiz ein und lass die Bewerbung für 2,99 € vorbereiten.',
  'jobBoard.pasteLink.callout.cta': 'Mit Link bewerben',
+ 'jobBoard.pasteLink.offerLine': 'Stelle woanders gefunden? Füge den Link ein ({price})',
  'jobBoard.concierge.landingBadge': 'Automatisierung + persönliche Kontrolle für 30 Tage',
  'jobBoard.concierge.priceNote': 'einmalige Zahlung · keine Verlängerung',
  'jobBoard.concierge.howItWorksTitle': 'Von der Suche bis zum Versand – automatisiert und kontrolliert',

@@ -234,6 +234,7 @@ setDefaultConsent();
 // SEO helpers live in hooks/seoHelpers.ts — shared between App.tsx and extracted hooks.
 import { updateMetaTags, trackSectionView } from '@/hooks/seoHelpers';
 import { useTranslation, getCantonI18nParams } from '@/services/i18n';
+import { PasteLinkFooterLink } from '@/components/community/PasteLinkLine';
 // Static-page path builders for footer SEO cross-links (Layer 2A — internal linking).
 import { buildFuelTodayPath } from '@/build-plugins/fuelDailyData';
 import { buildCurrentWeekPath, WEEKLY_EMPLOYERS_LOCALE_PREFIX, WEEKLY_EMPLOYERS_SECTION } from '@/build-plugins/weeklyEmployersData';
@@ -4191,6 +4192,8 @@ const App: React.FC = () => {
  {t('footer.morningDashboard')}
  </a>
  <span className="text-edge">·</span>
+ {/* «Incolla link»: renders only while PASTE_LINK_APPLICATION is on, after the first paint. */}
+ <PasteLinkFooterLink />
  </div>
  </section>
  <section aria-labelledby="footer-guides-links" className="rounded-md border border-edge/70 bg-surface p-4">

@@ -1007,6 +1007,7 @@ const frCore: Record<string, string> = {
  'jobBoard.pasteLink.callout.title': 'Tu as déjà une offre en tête ?',
  'jobBoard.pasteLink.callout.body': 'Colle le lien d’une offre en Suisse et fais préparer la candidature pour 2,99 €.',
  'jobBoard.pasteLink.callout.cta': 'Postuler avec un lien',
+ 'jobBoard.pasteLink.offerLine': 'Vous avez trouvé une annonce ailleurs ? Collez le lien ({price})',
  'jobBoard.concierge.landingBadge': 'Automatisation + contrôle personnel pendant 30 jours',
  'jobBoard.concierge.priceNote': 'paiement unique · sans renouvellement',
  'jobBoard.concierge.howItWorksTitle': 'De la recherche à l’envoi, avec automatisation et contrôle',

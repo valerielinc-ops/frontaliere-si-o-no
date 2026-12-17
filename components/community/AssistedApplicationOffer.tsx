@@ -5,6 +5,7 @@ import { useLocale, useTranslation } from '@/services/i18n';
 import { getApplicationConciergePath } from '@/services/router';
 import { useApplicationContactsPromise } from '@/services/applicationContactsPromise';
 import { AssistedApplicationLegalLinks } from '@/components/community/AssistedApplicationLegalLinks';
+import { PasteLinkOfferLine } from '@/components/community/PasteLinkLine';
 import { AssistedApplicationActionSlotContext } from '@/components/community/assistedApplicationActionSlot';
 import { useApplicationOfferAdClearance } from '@/components/community/useApplicationOfferAdClearance';
 import { useApplicationOfferBackdropDismiss } from '@/components/community/useApplicationOfferBackdropDismiss';
@@ -429,6 +430,9 @@ export default function AssistedApplicationOffer({
     </fieldset>
   ) : null;
 
+  // «Incolla link»: out of the way of the payment, so never while a payment form is on screen or a checkout is starting.
+  const showPasteLinkLine = !paymentWidget && !paidLoading;
+
   const twoOptionsBody = (
     <div className="flex min-w-0 flex-col gap-3 pb-2 md:grid md:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] md:items-stretch md:gap-6" data-testid="assisted-application-two-options">
       {/* On a phone both columns dissolve into one stack, ordered with `order`; from `md` they are two columns. */}
@@ -527,6 +531,7 @@ export default function AssistedApplicationOffer({
           {t('jobBoard.assisted.disclaimer')} <AssistedApplicationLegalLinks />
         </p>
       </details>
+      {showPasteLinkLine && <PasteLinkOfferLine price={currentPrice} className="order-10 md:col-span-2" />}
     </div>
   );
 
@@ -721,6 +726,7 @@ export default function AssistedApplicationOffer({
               {t('jobBoard.assisted.disclaimer')} <AssistedApplicationLegalLinks />
             </p>
           </details>
+          {showPasteLinkLine && <PasteLinkOfferLine price={currentPrice} className="order-5 md:col-span-2" />}
         </div>
         )}
       </div>
