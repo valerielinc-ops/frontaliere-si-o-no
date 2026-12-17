@@ -477,6 +477,9 @@ describe('Share to', () => {
     expect(storyAppeared({ ids: [], empty: true }, { ids: [], empty: false })).toBe(true);
     expect(storyAppeared({ ids: [], empty: true }, { ids: [], empty: true })).toBe(false);
     expect(storyAppeared(null, { ids: ['a'], empty: false })).toBe(false);
+    // a list that could not be read proves nothing, before or after
+    expect(storyAppeared({ ids: [], empty: false, unreadable: true }, { ids: ['a'], empty: false })).toBe(false);
+    expect(storyAppeared({ ids: [], empty: true }, { ids: ['a'], empty: false, unreadable: true })).toBe(false);
   });
 });
 

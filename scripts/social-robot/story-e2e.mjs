@@ -11,8 +11,10 @@
  * state. The Italian variant uses the strings the flow guesses for the Italian
  * UI. Variants, selected by the query string of the composer URL:
  *   confirm=toast|list|both|none   what the page shows after «Share»
- *   long=1                         the video is refused («too long»)
+ *   (always)                       while the Page is ticked the video is «too long» (Facebook's 30 s), as on the real page
+ *   long=1                         the video is refused («too long») even for Instagram only
  *   sticky=1                       the Page row cannot be unticked
+ *   reel=on                        the «share as a Facebook reel» switch is on
  *   dialog=unknown                 a dialog the robot does not know, on load
  *   discard=dialog|unknown         «Cancel» asks something (known / unknown)
  *   login=1                        a redirect to the login page
@@ -56,6 +58,7 @@ function composerPage(query) {
     sticky: query.get('sticky') === '1',
     discard: query.get('discard') || '',
     dialog: query.get('dialog') || '',
+    reelOn: query.get('reel') === 'on',
     t,
   };
   const dialog = cfg.dialog === 'unknown'
@@ -78,6 +81,7 @@ function composerPage(query) {
 <div class="abs" style="left:900px;top:100px"><div id="tab-fb">${t.fbTab}</div><div id="tab-ig">${t.igTab}</div><div>Frontaliere Ticino</div></div>
 <button id="share" class="abs" style="left:700px;top:600px" disabled>${t.share}</button>
 <button id="cancel" class="abs" style="left:600px;top:600px">${t.cancel}</button>
+<div class="abs" style="left:24px;top:420px"><span>Allow your story to be shared as a reel to Facebook</span><input id="reel" type="checkbox" role="switch" aria-label="Allow your story to be shared as a reel to Facebook"></div>
 <div id="toasts" class="abs" style="left:24px;top:640px"></div>
 ${dialog}
 <div id="dlg" role="dialog" class="abs" style="left:300px;top:300px;background:#fff;border:1px solid #888;z-index:9" hidden></div>
@@ -87,15 +91,18 @@ const $ = (id) => document.getElementById(id);
 let page = true, ig = true, ready = false, shared = false;
 const post = (url, body) => fetch(url, { method: 'POST', body: JSON.stringify(body || {}) });
 const render = () => {
-  $('trigger').textContent = page && ig ? 'Frontaliere Ticino ' + t.and + ' frontaliereticino' : (ig ? 'frontaliereticino' : (page ? 'Frontaliere Ticino' : ''));
+  // separate nodes and zero-width spaces, as in the real trigger
+  const span = (text) => '<span>' + text + '</span>';
+  $('trigger').innerHTML = (page && ig ? span('Frontaliere Ticino') + ' ' + span(t.and) + ' ' + span('frontaliereticino') : (ig ? span('frontaliereticino') : (page ? span('Frontaliere Ticino') : ''))) + '<span>\u200b</span>';
   $('row-page').setAttribute('aria-checked', String(page)); $('row-ig').setAttribute('aria-checked', String(ig));
   $('tab-fb').hidden = !page;
-  $('share').disabled = !(ready && !cfg.long && (page || ig)) || shared;
+  $('err').hidden = !(ready && (cfg.long || page));
+  $('share').disabled = !(ready && !cfg.long && !page && ig) || shared;
 };
 $('add').addEventListener('click', () => $('file').click());
 $('file').addEventListener('change', () => {
   $('status').textContent = t.processing;
-  setTimeout(() => { $('status').textContent = ''; $('card').hidden = false; if (cfg.long) $('err').hidden = false; ready = true; render(); }, 300);
+  setTimeout(() => { $('status').textContent = ''; $('card').hidden = false; ready = true; render(); }, 300);
 });
 $('trigger').addEventListener('click', () => { $('menu').hidden = !$('menu').hidden; });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('menu').hidden = true; });
@@ -119,6 +126,7 @@ $('share').addEventListener('click', async () => {
     const el = document.createElement('div'); el.setAttribute('role', 'alert'); el.textContent = t.toast; $('toasts').appendChild(el);
   }
 });
+if (cfg.reelOn) $('reel').checked = true;
 render();
 `);
 }
@@ -213,6 +221,10 @@ export async function runStoryScenarios({ tab, base, state, work, files, human, 
   check(r.error?.errorClass === 'login-required', `a login page is login-required (${r.error?.errorClass || r.result?.status})`);
   r = await run('story-checkpoint', { dryRun: true, query: 'checkpoint=1' });
   check(r.error?.errorClass === 'challenge', `a checkpoint is a challenge (${r.error?.errorClass || r.result?.status})`);
+
+  before = { shares: story.shares.length };
+  r = await run('story-facebook-reel-on', { dryRun: false, query: 'reel=on' });
+  check(r.error?.errorClass === 'story-selection' && /reel/.test(r.error.message) && story.shares.length === before.shares, 'a «share as a Facebook reel» switch that is on stops the press');
 
   before = { accepts: story.accepts, shares: story.shares.length };
   r = await run('story-unknown-dialog', { dryRun: false, query: 'dialog=unknown' });
