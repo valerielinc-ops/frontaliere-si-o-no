@@ -14,6 +14,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { LOCALE_EDITORIAL } from '@/build-plugins/editorialContent';
 import {
+  NOT_OPEN_YET,
   PASTE_LINK_ITALIAN_PATH,
   PASTE_LINK_LINKED_PATHS,
   isPasteLinkStaticPage,
@@ -76,6 +77,27 @@ describe('«Candidati con un link»: own static body, in all four languages', ()
       for (const para of LOCALE_EDITORIAL[locale] ?? []) {
         expect(text, para.slice(0, 40)).not.toContain(para.slice(0, 60));
       }
+    });
+  }
+
+  // While PASTE_LINK_APPLICATION is off the page is indexable but the service is closed: the text says so and
+  // does not claim, in the present tense, that an application can be started here. The PR that turns the switch
+  // on removes NOT_OPEN_YET and restores the present-tense copy; it also edits this block.
+  const PRESENT_TENSE_CLAIMS: Record<PasteLinkLocale, string[]> = {
+    it: ['Da qui ti candidi', 'Incolli il link', 'Controlli i dati', 'Paghi 2,99', 'Il prezzo è di', 'Va bene la pagina'],
+    en: ['From here you apply', 'You paste the link', 'You check the details', 'You pay €2.99', 'The price is', 'works, on an employer'],
+    de: ['Von hier aus bewirbst du dich', 'Du fügst den Link', 'Du prüfst die gelesenen', 'Du zahlst 2,99', 'Der Preis beträgt', 'Die öffentliche Seite einer einzelnen Anzeige für eine Stelle in der Schweiz funktioniert'],
+    fr: ['Depuis ici, tu postules', 'Tu colles le lien', 'Tu vérifies les données', 'Tu paies 2,99', 'Le prix est de', 'convient, sur le site'],
+  };
+
+  for (const locale of LOCALES) {
+    it(`${locale}: says first that the service is not open yet and claims nothing in the present tense`, () => {
+      const blocks = renderPasteLinkEditorial(locale);
+      expect(NOT_OPEN_YET[locale].length).toBeGreaterThan(30);
+      expect(blocks[0]).toBe(NOT_OPEN_YET[locale]);
+      expect(blocks[1]).toMatch(/^<h2/);
+      const text = plain(blocks);
+      for (const phrase of PRESENT_TENSE_CLAIMS[locale]) expect(text, phrase).not.toContain(phrase);
     });
   }
 
