@@ -1056,7 +1056,12 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
         click: async () => { clicked += 1; },
       }),
     });
-    const posting = { postingUrl, applyUrl, selectedPostingRoutePairVerified: false };
+    const posting = {
+      postingUrl,
+      applyUrl,
+      selectedPostingRoutePairVerified: false,
+      selectedSuccessFactorsRouteCandidate: true,
+    };
     await expect(runAction(makePage(applyUrl) as any, act({ ref: 'e23', action: 'click' }), {}, { posting }))
       .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
     await expect(runAction(makePage(applyUrl, 'Address autocomplete and company lookup') as any,
@@ -1076,7 +1081,15 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     await expect(runAction(mismatchPublicPage, act({ ref: '', action: 'goto', value: mismatchTarget }), {}, {
       snapshot: mismatchLink, posting,
     })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
-    expect(navigated).toBe('');
+    const exactApplyContinue = `- link "Continue" [ref=e34]:\n  - /url: ${applyUrl}`;
+    await expect(runAction(mismatchGotoPage, act({ ref: '', action: 'goto', value: applyUrl }), {}, {
+      snapshot: exactApplyContinue, posting,
+    })).resolves.toMatchObject({ ok: false, error: 'application_entry_unavailable' });
+    const exactApplyCta = `- link "Apply now" [ref=e35]:\n  - /url: ${applyUrl}`;
+    await expect(runAction(mismatchGotoPage, act({ ref: '', action: 'goto', value: applyUrl }), {}, {
+      snapshot: exactApplyCta, posting, allowApplicationEntry: true,
+    })).resolves.toMatchObject({ ok: true, navigation: true, applicationEntry: true });
+    expect(navigated).toBe(applyUrl);
     expect(clicked).toBe(1);
   });
 

@@ -931,6 +931,15 @@ function selectedRouteAddressMatches(target, currentUrl, posting = {}) {
   });
 }
 
+function selectedApplyRouteAddressMatches(target, currentUrl, posting = {}) {
+  const destination = safeUrl(target, currentUrl);
+  const selected = safeUrl(posting.applyUrl);
+  return Boolean(destination && selected && !selected.hash && !destination.hash
+    && destination.origin === selected.origin
+    && destination.pathname.replace(/\/+$/u, '') === selected.pathname.replace(/\/+$/u, '')
+    && destination.search === selected.search);
+}
+
 function decodedPathSegments(url) {
   return String(url?.pathname || '').split('/').filter(Boolean).map((segment) => {
     try { return decodeURIComponent(segment).toLowerCase(); }
@@ -955,11 +964,12 @@ function isSuccessFactorsApplicationContinuation(url, posting = {}) {
 function isBoundSuccessFactorsSearchTarget(target, currentUrl, posting = {}, { allowExplicitSignIn = false } = {}) {
   const destination = safeUrl(target, currentUrl);
   if (!destination) return false;
-  if (selectedRouteAddressMatches(target, currentUrl, posting)) return false;
+  if (posting?.selectedPostingRoutePairVerified === true
+    && selectedRouteAddressMatches(target, currentUrl, posting)) return false;
   if (allowExplicitSignIn && isSuccessFactorsAuthenticationContinuation(destination)) return false;
   // Application continuations require the normal Apply entry checks below;
   // path shape alone cannot authorize an application handoff.
-  if (isSuccessFactorsApplicationContinuation(destination)) return false;
+  if (isSuccessFactorsApplicationContinuation(destination, posting)) return false;
   const pathSegmentIsUnboundDiscovery = destination.pathname.split('/').some((segment) => {
     let decoded = segment;
     try { decoded = decodeURIComponent(segment); } catch { decoded = segment; }
@@ -1163,11 +1173,19 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
       ));
       const selectedRouteAddress = target
         && selectedRouteAddressMatches(target.href, page.url(), posting);
+      const selectedVerifiedRouteAddress = Boolean(posting?.selectedPostingRoutePairVerified === true
+        && selectedRouteAddress);
       const explicitSignInContinuation = Boolean(target && explicitSignInLabel
         && isSuccessFactorsAuthenticationContinuation(target));
       const applicationContinuationTarget = target
         && isSuccessFactorsApplicationContinuation(safeUrl(target.href, page.url()), posting);
-      if (applicationContinuationTarget && !selectedRouteAddress
+      if (posting?.selectedSuccessFactorsRouteCandidate === true
+        && posting?.selectedPostingRoutePairVerified !== true && selectedRouteAddress
+        && !(selectedApplyRouteAddressMatches(target.href, page.url(), posting)
+          && applicationEntry && allowApplicationEntry)) {
+        return { ok: false, error: 'application_entry_unavailable' };
+      }
+      if (applicationContinuationTarget && !selectedVerifiedRouteAddress
         && !(applicationEntry && allowApplicationEntry)) {
         return { ok: false, error: 'application_entry_unavailable' };
       }
@@ -1194,7 +1212,7 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
       if (applicationEntry && !allowApplicationEntry) return { ok: false, error: 'application_entry_unavailable' };
       if (posting?.publicAlertOnly === true
         && !(applicationEntry && allowApplicationEntry) && !selectedPostingReturn
-        && !selectedRouteAddress && !explicitSignInContinuation) {
+        && !selectedVerifiedRouteAddress && !explicitSignInContinuation) {
         return { ok: false, error: 'public_alert_only' };
       }
       await page.goto(visibleHref || target.href, { waitUntil: 'domcontentloaded', timeout: ACTION_TIMEOUT_MS * 10 });
@@ -1233,9 +1251,16 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
       && !isFinalActionName(info.name, info);
     const selectedRouteAddress = clickDestination
       && selectedRouteAddressMatches(clickDestination, boundPageUrl, posting);
+    const selectedVerifiedRouteAddress = Boolean(posting?.selectedPostingRoutePairVerified === true
+      && selectedRouteAddress);
     const applicationContinuationTarget = clickDestination
       && isSuccessFactorsApplicationContinuation(safeUrl(clickDestination, boundPageUrl), posting);
-    if (applicationContinuationTarget && !selectedRouteAddress && !namedApplicationEntry) {
+    if (posting?.selectedSuccessFactorsRouteCandidate === true
+      && posting?.selectedPostingRoutePairVerified !== true && selectedRouteAddress
+      && !(selectedApplyRouteAddressMatches(clickDestination, boundPageUrl, posting) && namedApplicationEntry)) {
+      return { ok: false, error: 'application_entry_unavailable' };
+    }
+    if (applicationContinuationTarget && !selectedVerifiedRouteAddress && !namedApplicationEntry) {
       return { ok: false, error: 'application_entry_unavailable' };
     }
     const selectedPairedRoute = clickDestination
@@ -1251,7 +1276,7 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
     if (isBoundSuccessFactorsSearchAction(action, info, posting, boundPageUrl)) {
       return { ok: false, error: 'unbound_successfactors_search' };
     }
-    const selectedRouteNavigation = action.action === 'click' && Boolean(info.leaves) && selectedRouteAddress;
+    const selectedRouteNavigation = action.action === 'click' && Boolean(info.leaves) && selectedVerifiedRouteAddress;
     if (posting?.publicAlertOnly === true && !namedApplicationEntry) {
       if (!explicitSignInContinuation && !selectedRouteNavigation) return { ok: false, error: 'public_alert_only' };
     }
