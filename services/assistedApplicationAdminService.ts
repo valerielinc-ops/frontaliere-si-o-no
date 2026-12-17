@@ -160,6 +160,8 @@ export interface AssistedApplicationAutomationView {
     draftFailureKind?: string | null;
     heldBy: string[];
     heldSince?: number | null;
+    /** Waiting for a daily send limit of the portal or the employer: nothing sent yet, it restarts by itself at `until`. */
+    sendWait?: { cause: 'portal_daily_limit' | 'employer_daily_limit' | 'portal_pause' | null; until: number | null; since: number | null } | null;
     /** Why the Swiss runner did not take the run, with the last summary of its doctor (checks on the runner's Mac). */
     swissRunnerOffline?: {
       at: number | null;

@@ -119,6 +119,10 @@ const CAUSES = Object.freeze({
   question_localization_unavailable: ['Traduzione delle domande non disponibile', WAIT_AUTO],
   application_region_unsupported: ['Portale chiuso alla rete del runner', 'L’ordine parte ora dal runner svizzero: tieni acceso il suo Mac'],
   swiss_runner_offline: ['Runner svizzero non attivo', `Accendi il Mac del runner, poi ${RETRY}`],
+  // Waiting for a daily send limit (assistedApplicationSendLimits.js): flow.sendWait.cause, not a hold; nobody is told.
+  portal_daily_limit: ['Limite giornaliero del portale', 'Nessuna: l’invio riparte da solo all’ora indicata'],
+  employer_daily_limit: ['Limite giornaliero del datore', 'Nessuna: l’invio riparte da solo all’ora indicata'],
+  portal_pause: ['Pausa fra due invii sullo stesso portale', 'Nessuna: l’invio riparte da solo all’ora indicata'],
   portal_rate_limited: ['Portale in limite di richieste (HTTP 429)', WAIT_AUTO],
   codex_usage_limit: ['Quota AI esaurita', WAIT_AUTO],
   codex_broker_unavailable: ['Servizio AI non raggiungibile', WAIT_AUTO],
