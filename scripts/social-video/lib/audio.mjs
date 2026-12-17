@@ -1,0 +1,111 @@
+// Colonna sonora: voce (con 0,3 s di silenzio iniziale) + effetti sonori agganciati
+// agli eventi + musica opzionale con ducking, poi loudnorm a due passaggi.
+// L'audio NON passa dal renderer (che alzerebbe il livello di ~3 dB): si renderizza
+// il video muto e si fa il mux con ffmpeg; il livello si misura sull'MP4 finale.
+import { readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ffmpeg, measureLoudness } from './media.mjs';
+import { run } from './hf.mjs';
+import { writeWav } from './wav.mjs';
+
+export const LEAD_SILENCE_SEC = 0.3;
+export const SFX_SR = 44100;
+export const SFX_BASE_GAIN = 0.2; // ≈ -14 dB rispetto al picco normalizzato dei campioni → ben sotto la voce
+export const MUSIC_BELOW_VOICE_DB = 19;
+const SFX_DIR = fileURLToPath(new URL('../assets/sfx/', import.meta.url));
+const FF = process.env.FFMPEG_BIN || 'ffmpeg';
+
+/** Voce → WAV 48 kHz mono con `LEAD_SILENCE_SEC` di silenzio davanti e `tailSec` in coda. */
+export async function padVoice(inWav, outWav, { tailSec = 1.4 } = {}) {
+  await ffmpeg(['-y', '-i', inWav, '-af', `aresample=48000,aformat=channel_layouts=mono,adelay=${Math.round(LEAD_SILENCE_SEC * 1000)}:all=1,apad=pad_dur=${tailSec}`, '-c:a', 'pcm_s16le', outWav]);
+}
+
+export function readWavMono(file) {
+  const b = readFileSync(file);
+  let off = 12; let fmt = null; let data = null;
+  while (off + 8 <= b.length) {
+    const id = b.toString('ascii', off, off + 4); const size = b.readUInt32LE(off + 4);
+    if (id === 'fmt ') fmt = { sr: b.readUInt32LE(off + 12), ch: b.readUInt16LE(off + 10), bits: b.readUInt16LE(off + 22) };
+    if (id === 'data') { data = b.subarray(off + 8, off + 8 + size); break; }
+    off += 8 + size + (size % 2);
+  }
+  if (!fmt || !data || fmt.bits !== 16 || fmt.ch !== 1) throw new Error(`WAV non supportato (serve PCM16 mono): ${file}`);
+  const out = new Float32Array(data.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = data.readInt16LE(i * 2) / 32768;
+  return { sr: fmt.sr, samples: out };
+}
+
+const sfxCache = new Map();
+export function loadSfx(name, dir = SFX_DIR) {
+  const key = `${dir}/${name}`;
+  if (!sfxCache.has(key)) sfxCache.set(key, readWavMono(path.join(dir, `${name}.wav`)));
+  return sfxCache.get(key);
+}
+
+/** Mescola gli effetti sonori in una traccia mono PCM16 a 44,1 kHz lunga `durationSec`. */
+export function renderSfxTrack(events, durationSec, { dir = SFX_DIR, baseGain = SFX_BASE_GAIN } = {}) {
+  const out = new Float32Array(Math.ceil(durationSec * SFX_SR));
+  let placed = 0;
+  for (const e of events) {
+    const s = loadSfx(e.name, dir);
+    const at = Math.round(e.t * SFX_SR);
+    const g = baseGain * (e.gain ?? 1);
+    if (at < 0 || at >= out.length) continue;
+    for (let i = 0; i < s.samples.length && at + i < out.length; i++) out[at + i] += s.samples[i] * g;
+    placed++;
+  }
+  // limitatore dolce: niente picchi oltre ±0,9 anche con effetti sovrapposti
+  for (let i = 0; i < out.length; i++) out[i] = Math.tanh(out[i] * 1.1) / Math.tanh(1.1) * 0.9;
+  return { samples: out, placed };
+}
+
+async function loudnormMeasure(input, filterPre, target) {
+  const af = `${filterPre ? `${filterPre},` : ''}loudnorm=I=${target.I}:TP=${target.TP}:LRA=11:print_format=json`;
+  const r = await run(FF, ['-hide_banner', '-nostdin', ...input, '-af', af, '-f', 'null', '-'], { timeoutMs: 300000 });
+  const a = r.stderr.lastIndexOf('{');
+  const b = r.stderr.indexOf('}', a);
+  if (a < 0 || b < 0) throw new Error(`loudnorm: nessun JSON di misura: ${r.stderr.slice(-300)}`);
+  return JSON.parse(r.stderr.slice(a, b + 1));
+}
+
+/**
+ * Colonna sonora finale in AAC dentro l'MP4 (video copiato, faststart).
+ * @param {{videoPath:string, voicePadded:string, sfxEvents:object[], durationSec:number, outPath:string, workDir:string, music?:string|null, targetLufs?:number}} o
+ * @returns {Promise<{loudness:{integratedLufs:number,truePeakDb:number}, attempts:number, sfxPlaced:number, music:boolean}>}
+ */
+export async function muxAudio({ videoPath, voicePadded, sfxEvents, durationSec, outPath, workDir, music = null, targetLufs = -14 }) {
+  const sfx = renderSfxTrack(sfxEvents, durationSec);
+  const sfxWav = path.join(workDir, 'sfx-track.wav');
+  writeWav(sfxWav, sfx.samples, SFX_SR);
+
+  // misura la voce per posizionare la musica 19 dB sotto
+  let musicGainDb = 0;
+  const inputs = ['-i', voicePadded, '-i', sfxWav];
+  if (music) {
+    const vm = await measureLoudness(voicePadded);
+    const mm = await measureLoudness(music);
+    musicGainDb = vm.integratedLufs - MUSIC_BELOW_VOICE_DB - mm.integratedLufs;
+    inputs.push('-stream_loop', '-1', '-i', music);
+  }
+  const graph = music
+    ? `[0:a]aresample=48000,asplit=2[v][vs];[1:a]aresample=48000[s];[2:a]aresample=48000,volume=${musicGainDb.toFixed(2)}dB[m0];[m0][vs]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=350[md];[v][s][md]amix=inputs=3:normalize=0:duration=first,acompressor=threshold=0.1:ratio=2.5:attack=5:release=120,alimiter=limit=0.4:attack=3:release=60:level=disabled,atrim=0:${durationSec},asetpts=PTS-STARTPTS[mix]`
+    : '[0:a]aresample=48000[v];[1:a]aresample=48000[s];[v][s]amix=inputs=2:normalize=0:duration=first,acompressor=threshold=0.1:ratio=2.5:attack=5:release=120,alimiter=limit=0.4:attack=3:release=60:level=disabled,atrim=0:' + durationSec + ',asetpts=PTS-STARTPTS[mix]';
+  const mixWav = path.join(workDir, 'mix.wav');
+  await ffmpeg(['-y', ...inputs, '-filter_complex', graph, '-map', '[mix]', '-c:a', 'pcm_s16le', '-ar', '48000', mixWav]);
+
+  let attempt = 0; let target = { I: targetLufs, TP: -2 }; let last = null;
+  while (attempt < 3) {
+    attempt++;
+    const m = await loudnormMeasure(['-i', mixWav], '', target);
+    const af = `loudnorm=I=${target.I}:TP=${target.TP}:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+    await ffmpeg(['-y', '-i', videoPath, '-i', mixWav, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-af', af, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '1', '-movflags', '+faststart', '-shortest', outPath]);
+    last = await measureLoudness(outPath);
+    const dI = last.integratedLufs - targetLufs;
+    if (Math.abs(dI) <= 0.5 && last.truePeakDb <= -1.2) break;
+    target = { I: target.I - dI, TP: Math.min(target.TP, -1.5) - (last.truePeakDb > -1.2 ? 0.8 : 0) };
+  }
+  return { loudness: last, attempts: attempt, sfxPlaced: sfx.placed, music: Boolean(music) };
+}
+
+export { writeFileSync };

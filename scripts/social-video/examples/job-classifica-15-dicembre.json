@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "lavori-piu-cliccati-15-dicembre",
+  "kind": "job",
+  "day": "2026-12-15",
+  "sourceUrl": "https://frontaliereticino.ch/cerca-lavoro-ticino/",
+  "sourceLabel": "frontaliereticino.ch · annunci più cliccati, 15 dicembre 2026",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Quali lavori in Ticino hanno attirato più frontalieri? Ecco la classifica degli annunci più cliccati del quindici dicembre.",
+      "show": { "kicker": "LAVORO IN TICINO", "title": "I 5 annunci più cliccati di oggi" },
+      "emphasis": ["classifica", "cliccati"]
+    },
+    {
+      "type": "ranking",
+      "say": "Partiamo dal fondo. Al quinto posto c'è Casa Santa Elisabetta, che cerca un educatore sociale: venti visualizzazioni. Al quarto, l'Ente Ospedaliero Cantonale cerca un ausiliario di ristorazione: ventitré. Terzo e secondo posto a pari merito, con ventiquattro.",
+      "show": {
+        "title": "Gli annunci più cliccati",
+        "items": [
+          { "rank": 1, "title": "Operatori settore animazione", "subtitle": "LIS – Lugano Istituti Sociali", "value": "34 visite" },
+          { "rank": 2, "title": "Addetti servizi alla casa", "subtitle": "LIS – Lugano Istituti Sociali", "value": "24 visite" },
+          { "rank": 3, "title": "Impiegato d'amministrazione", "subtitle": "Città di Lugano", "value": "24 visite" },
+          { "rank": 4, "title": "Ausiliario/a ristorazione", "subtitle": "EOC – Ente Ospedaliero Cantonale", "value": "23 visite" },
+          { "rank": 5, "title": "Educatore sociale", "subtitle": "Casa Santa Elisabetta", "value": "20 visite" }
+        ]
+      },
+      "emphasis": ["quinto", "quarto"]
+    },
+    {
+      "type": "number",
+      "say": "In cima, con trentaquattro visualizzazioni, un lavoro nel settore dell'animazione per anziani e persone fragili.",
+      "show": { "label": "visite per l'annuncio al primo posto", "value": 34, "unit": "visite", "note": "Operatori settore animazione" },
+      "emphasis": ["trentaquattro", "primo"]
+    },
+    {
+      "type": "document",
+      "say": "A cercare personale è LIS, Lugano Istituti Sociali. Per questo lavoro si guardano i requisiti dichiarati nell'annuncio.",
+      "show": { "title": "Come leggere l'offerta", "lines": ["Requisiti dichiarati nell'annuncio", "Sede di lavoro e orario indicati"], "stamp": "DA LEGGERE" },
+      "emphasis": ["requisiti"]
+    },
+    {
+      "type": "follow",
+      "say": "Ogni giorno raccogliamo le offerte che interessano di più ai frontalieri. Seguici per non perdere la classifica.",
+      "show": { "text": "Segui per la classifica di domani" },
+      "emphasis": ["ogni", "giorno"]
+    },
+    {
+      "type": "outro",
+      "say": "Quale di questi annunci ti interessa di più? Dimmelo nei commenti e trovi tutte le offerte sul sito.",
+      "show": { "question": "Quale ti interessa di più?", "cta": "Cerca lavoro in Ticino", "next": ["Annunci di oggi", "Stipendi in Ticino"] },
+      "emphasis": ["interessa"]
+    }
+  ],
+  "caption": "Gli annunci di lavoro più cliccati dai frontalieri il 15/12/2026, in una classifica rapida. Consulta la posizione dal link in bio.",
+  "hashtags": ["frontalieri", "ticino", "svizzera", "lavoroinsvizzera", "offertedilavoro", "cercalavoro"]
+}
