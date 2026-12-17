@@ -1158,7 +1158,12 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     const applicationCaseSnapshot = `- link "Continue" [ref=e61]:\n  - /url: ${applicationCaseVariant}`;
     await expect(runAction(gotoPage, act({ ref: '', action: 'goto', value: applicationCaseVariant }), {}, {
       snapshot: applicationCaseSnapshot, posting,
-    })).resolves.toMatchObject({ ok: true, navigation: true });
+    })).resolves.toMatchObject({ ok: false, error: 'application_entry_unavailable' });
+    const ownedCaseVariant = `${applicationCaseVariant}&entry=posting-cta`;
+    await expect(runAction(gotoPage, act({ ref: '', action: 'goto', value: ownedCaseVariant }), {}, {
+      snapshot: `- link "Applica" [ref=e62]:\n  - /url: ${ownedCaseVariant}`,
+      posting, allowApplicationEntry: true,
+    })).resolves.toMatchObject({ ok: true, navigation: true, applicationEntry: true });
     let applicationClicks = 0;
     const applicationClickPage: any = {
       url: () => postingUrl,
@@ -1171,11 +1176,85 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     await expect(runAction(applicationClickPage, act({ ref: 'e63', action: 'click' }), {}, { posting }))
       .resolves.toMatchObject({ ok: true });
     expect(applicationClicks).toBe(1);
+    const unboundApplicationTargets = [
+      'https://career5.successfactors.eu/career?company=3397177P&career_ns=job_application&career_job_req_id=5253',
+      'https://career5.successfactors.eu/career?company=3397177P&career_ns=job_application',
+      'https://career5.successfactors.eu/career?company=3397177P&career_ns=job_application&career_job_req_id=5252&career_job_req_id=5253',
+      'https://career5.successfactors.eu/career?company=3397177P&career_ns=job_application&career_job_req_id=unknown',
+    ];
+    for (const [index, target] of unboundApplicationTargets.entries()) {
+      const snapshot = `- link "Continue" [ref=e${index + 64}]:\n  - /url: ${target}`;
+      await expect(runAction(gotoPage, act({ ref: '', action: 'goto', value: target }), {}, {
+        snapshot, posting,
+      })).resolves.toMatchObject({ ok: false, error: 'application_entry_unavailable' });
+      const applicationTargetClickPage: any = {
+        url: () => postingUrl,
+        locator: () => ({
+          evaluate: async () => ({ name: 'Continue', button: true, tag: 'a', href: target,
+            leaves: true, submits: false, inForm: false, formAction: '' }),
+          click: async () => { applicationClicks += 1; },
+        }),
+      };
+      await expect(runAction(applicationTargetClickPage, act({ ref: `e${index + 64}`, action: 'click' }), {}, { posting }))
+        .resolves.toMatchObject({ ok: false, error: 'application_entry_unavailable' });
+    }
+    expect(applicationClicks).toBe(1);
+
+    const ownedApplicationTarget = 'https://career5.successfactors.eu/career?career_ns=job_application&company=3397177P&career_job_req_id=5252&entry=posting-cta';
+    const ownedApplicationSnapshot = `- link "Applica" [ref=e70]:\n  - /url: ${ownedApplicationTarget}`;
+    await expect(runAction(gotoPage, act({ ref: '', action: 'goto', value: ownedApplicationTarget }), {}, {
+      snapshot: ownedApplicationSnapshot, posting, allowApplicationEntry: true,
+    })).resolves.toMatchObject({ ok: true, navigation: true, applicationEntry: true });
+    const ownedApplicationClickPage: any = {
+      url: () => postingUrl,
+      locator: () => ({
+        evaluate: async () => ({ name: 'Applica', button: true, tag: 'a', href: ownedApplicationTarget,
+          leaves: true, submits: false, inForm: false, formAction: '' }),
+        click: async () => { applicationClicks += 1; },
+      }),
+    };
+    await expect(runAction(ownedApplicationClickPage, act({ ref: 'e70', action: 'click' }), {}, {
+      posting, allowApplicationEntry: true,
+    })).resolves.toMatchObject({ ok: true, applicationEntry: true });
+    expect(applicationClicks).toBe(2);
+
+    const mismatchedOwnedApplicationTargets = [
+      'https://career5.successfactors.eu/career?company=3397177P&career_ns=job_application&career_job_req_id=5253&entry=posting-cta',
+      'https://career5.successfactors.eu/career?company=DifferentTenant&career_ns=job_application&career_job_req_id=5252&entry=posting-cta',
+      'https://career6.successfactors.eu/career?company=3397177P&career_ns=job_application&career_job_req_id=5252&entry=posting-cta',
+      'https://career5.successfactors.eu/career?company=3397177P&career_ns=job_application&career_job_req_id=5252&career_job_req_id=5252&entry=posting-cta',
+    ];
+    for (const [index, target] of mismatchedOwnedApplicationTargets.entries()) {
+      await expect(runAction(gotoPage, act({ ref: '', action: 'goto', value: target }), {}, {
+        snapshot: `- link "Applica" [ref=e${index + 72}]:\n  - /url: ${target}`,
+        posting, allowApplicationEntry: true,
+      })).resolves.toMatchObject({ ok: false, error: 'application_entry_unavailable' });
+    }
+
+    const unverifiedPosting = { ...posting, selectedPostingRoutePairVerified: false,
+      selectedSuccessFactorsRouteCandidate: true };
+    await expect(runAction(gotoPage, act({ ref: '', action: 'goto', value: applyUrl }), {}, {
+      snapshot: exactApplicationSnapshot, posting: unverifiedPosting,
+    })).resolves.toMatchObject({ ok: false, error: 'application_entry_unavailable' });
+    await expect(runAction(gotoPage, act({ ref: '', action: 'goto', value: applyUrl }), {}, {
+      snapshot: `- link "Applica" [ref=e71]:\n  - /url: ${applyUrl}`,
+      posting: unverifiedPosting, allowApplicationEntry: true,
+    })).resolves.toMatchObject({ ok: true, navigation: true, applicationEntry: true });
+
+    const unparsedSelectedPosting = {
+      ...unverifiedPosting,
+      applyUrl: 'https://jobs.skyguide.ch/talentcommunity/apply/5252',
+      requirementId: '5252',
+    };
+    await expect(runAction(gotoPage, act({ ref: '', action: 'goto', value: ownedApplicationTarget }), {}, {
+      snapshot: ownedApplicationSnapshot, posting: unparsedSelectedPosting, allowApplicationEntry: true,
+    })).resolves.toMatchObject({ ok: false, error: 'application_entry_unavailable' });
+
     const nonSuccessFactorsTarget = 'https://partner.example.test/career?career_ns=job_listing_summary&navBarLevel=JOB_SEARCH';
     await expect(runAction(gotoPage, act({ ref: '', action: 'goto', value: nonSuccessFactorsTarget }), {}, {
       snapshot: `- link "Continue" [ref=e62]:\n  - /url: ${nonSuccessFactorsTarget}`, posting,
     })).resolves.toMatchObject({ ok: true, navigation: true });
-    expect(navigated).toEqual([applyUrl, applicationCaseVariant, nonSuccessFactorsTarget]);
+    expect(navigated).toEqual([applyUrl, ownedCaseVariant, ownedApplicationTarget, applyUrl, nonSuccessFactorsTarget]);
   });
 
   it.each(['Research jobs', 'Finder jobs'])

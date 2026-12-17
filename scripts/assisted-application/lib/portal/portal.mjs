@@ -79,7 +79,7 @@ import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenant
 import { POSTING_BINDING_STATUS, resolvePostingBinding } from './posting-binding.mjs';
 import { installPortalReplayFence } from './replay-fence.mjs';
 import { isBlankPageUrl } from './navigation-url.mjs';
-import { SUCCESS_FACTORS_HOST_RE } from './ats-recognize.mjs';
+import { SUCCESS_FACTORS_HOST_RE, successFactorsHasUnprovenVacancySelector, successFactorsModuleIdentity } from './ats-recognize.mjs';
 import { supportingDocumentRole } from './document-role.mjs';
 import { pageFingerprint, pageReader } from './page-decision.mjs';
 import { accountAfterRejectedPassword, reserveOrBusyHandoff } from './accountDeposit.mjs';
@@ -938,40 +938,6 @@ function hasResendVerificationControl(snapshot = {}) {
   return Boolean(findButton(snapshot.buttons || [], RESEND_VERIFICATION_RE)
     || (snapshot.links || []).some((link) => [link.text, link.label, link.ariaLabel, link.title]
       .some((value) => RESEND_VERIFICATION_RE.test(String(value || '')))));
-}
-
-// The resolver proves career_job_req_id. No native evidence equates job or
-// jobid to that requisition, even when the values look numerically identical.
-function successFactorsHasUnprovenVacancySelector(url) {
-  return [...url.searchParams.keys()].some((key) => /^(?:job|jobid)$/i.test(key));
-}
-
-function successFactorsModuleIdentity(url) {
-  if (!url || !isSuccessFactorsPortalUrl(url) || url.username || url.password || url.hash
-    || successFactorsHasUnprovenVacancySelector(url)
-    // `/careers` is the module path some tenants publish in their own «Apply» links
-
-    || !['/career', '/careers'].includes(url.pathname.replace(/\/+$/, ''))) return null;
-  const valuesFor = (key) => [...url.searchParams.entries()]
-    .filter(([name]) => name.toLowerCase() === key)
-    .map(([, value]) => value);
-  const company = valuesFor('company');
-  const requisition = valuesFor('career_job_req_id');
-  const namespace = valuesFor('career_ns');
-  if (!(company.length === 1 && /^[a-z0-9][a-z0-9 _-]{0,99}$/i.test(company[0])
-    && requisition.length === 1 && /^[0-9]{1,20}$/.test(requisition[0])
-    // Older SuccessFactors job routes omit career_ns; an explicit requisition
-    // still makes that /career URL the application module. A present value
-    // must remain the application namespace, and duplicates stay ambiguous.
-    && (namespace.length === 0
-      || (namespace.length === 1 && namespace[0].toLowerCase() === 'job_application')))) return null;
-  return {
-    origin: url.origin,
-    path: url.pathname.replace(/\/+$/, ''),
-    company: company[0].toLowerCase(),
-    requisition: requisition[0],
-    namespace: namespace[0]?.toLowerCase() || 'job_application',
-  };
 }
 
 function isSuccessFactorsModuleRoute(url) {

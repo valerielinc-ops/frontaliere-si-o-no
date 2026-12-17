@@ -27,7 +27,7 @@ import { isOperationalDefaultValue } from '../../../../functions/src/assistedApp
 import { KNOCK_OUT, PREFER_NOT, SENSITIVE, answeredByCandidate, asksAttachedDocument, birthDateAnswerMatches, candidateAnswerForField, candidateAnswerForQuestion, candidateRules, evidenceInData, evidenceSupports, isAddressLikeQuestion, knownAnswer, knownValuesOf, nativeLanguageAnswerMatches, nativeLanguageKnown, ownStatusAnswer, permitBooleanOptionLabel, questionFromLabel, questionTopic } from './plan.mjs';
 import { boundedPortalContext, normalizedPortalContext, portalQuestionKey } from './question-key.mjs';
 import { allowAgentApplicationEntryClickInPage, installAgentFinalClickLockInPage, installFinalFormGuardCaptureInPage, releaseAgentFinalClickLockInPage } from './form-contract.mjs';
-import { recognizeAts, SUCCESS_FACTORS_HOST_RE } from './ats-recognize.mjs';
+import { recognizeAts, SUCCESS_FACTORS_HOST_RE, successFactorsModuleIdentity } from './ats-recognize.mjs';
 import { applicationDestinationDiversionHint } from './stages.mjs';
 import { isBlankPageUrl } from './navigation-url.mjs';
 import { PORTAL_STOP_HINTS } from '../../../../functions/src/lib/portalStopCodes.js';
@@ -964,6 +964,36 @@ function isSuccessFactorsJobSearchNamespaceRoute(url) {
     || navBarLevels[0] === 'job_search';
 }
 
+function isSuccessFactorsApplicationModuleRoute(url) {
+  if (!url || !SUCCESS_FACTORS_HOST_RE.test(url.hostname)
+    || !['/career', '/careers'].includes(url.pathname.replace(/\/+$/, ''))) return false;
+  const valuesFor = (key) => [...url.searchParams.entries()]
+    .filter(([name]) => name.toLowerCase() === key)
+    .map(([, value]) => value.trim().toLowerCase());
+  const namespaces = valuesFor('career_ns');
+  const requisitions = valuesFor('career_job_req_id');
+  if (namespaces.length > 1 || requisitions.length > 1) return true;
+  if (namespaces.length === 1) return !['job_listing', 'job_listing_summary'].includes(namespaces[0]);
+  return requisitions.length > 0;
+}
+
+function successFactorsModuleIdentityMatches(first, second) {
+  return Boolean(first && second && first.origin === second.origin
+    && first.company === second.company && first.requisition === second.requisition);
+}
+
+function isUnboundSuccessFactorsApplicationModuleTarget(target, currentUrl, posting = {}, { applicationEntryAllowed = false } = {}) {
+  const destination = safeUrl(target, currentUrl);
+  if (!isSuccessFactorsApplicationModuleRoute(destination)) return false;
+  const selectedApply = safeUrl(posting.applyUrl);
+  const selectedIdentity = successFactorsModuleIdentity(selectedApply);
+  const destinationIdentity = successFactorsModuleIdentity(destination);
+  const identityMatches = successFactorsModuleIdentityMatches(selectedIdentity, destinationIdentity);
+  if (posting?.selectedPostingRoutePairVerified === true
+    && selectedApplyRouteAddressMatches(target, currentUrl, posting) && identityMatches) return false;
+  return !(applicationEntryAllowed && identityMatches);
+}
+
 function isSuccessFactorsAuthenticationContinuation(url) {
   const segments = decodedPathSegments(url);
   return segments.some((segment, index) => SUCCESS_FACTORS_AUTH_CONTINUATION_SEGMENTS.has(segment)
@@ -1222,6 +1252,9 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
         && isBoundSuccessFactorsSearchTarget(target.href, page.url(), posting, { allowExplicitSignIn: explicitSignInContinuation })) {
         return { ok: false, error: 'unbound_successfactors_search' };
       }
+      if (target && isUnboundSuccessFactorsApplicationModuleTarget(target.href, page.url(), posting, {
+        applicationEntryAllowed: applicationEntry && allowApplicationEntry,
+      })) return { ok: false, error: 'application_entry_unavailable' };
       if (!target || (!visibleHref && !selectedPostingReturn)) {
         return { ok: false, error: 'goto_target_not_in_snapshot' };
       }
@@ -1290,6 +1323,10 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
       && isBoundSuccessFactorsSearchTarget(clickDestination, boundPageUrl, posting, { allowExplicitSignIn: explicitSignInContinuation })) {
       return { ok: false, error: 'unbound_successfactors_search' };
     }
+    if ((action.action === 'click' || enterSubmitsForm) && clickDestination
+      && isUnboundSuccessFactorsApplicationModuleTarget(clickDestination, boundPageUrl, posting, {
+        applicationEntryAllowed: namedApplicationEntry && allowApplicationEntry,
+      })) return { ok: false, error: 'application_entry_unavailable' };
     if (isBoundSuccessFactorsSearchAction(action, info, posting, boundPageUrl)) {
       return { ok: false, error: 'unbound_successfactors_search' };
     }
