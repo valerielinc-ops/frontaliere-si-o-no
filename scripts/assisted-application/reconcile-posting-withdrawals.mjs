@@ -41,6 +41,7 @@ import {
   sendMayHaveLeft,
 } from '../../functions/src/assistedApplicationEmployerWithdrawal.js';
 import { readConciergeSlot, releaseConciergeSlot } from '../../functions/src/assistedApplicationWithdrawal.js';
+import { isAssistedApplicationOrderActive } from '../../functions/src/assistedApplicationConstants.js';
 
 export const POSTING_WITHDRAWAL_RECONCILE_VERSION = 'posting-withdrawal-v1';
 export const CONCIERGE_SLOT_RECONCILE_VERSION = 'posting-withdrawal-slot-v1';
@@ -69,7 +70,7 @@ function timeOf(value) {
 
 /** Why an order is not reconciled, or '' when it is eligible (pure: the transaction re-reads every input). */
 export function postingWithdrawalBlocker({ order = {}, flow = {}, draft = null, submission = {}, closure = null }) {
-  if (order.paymentStatus !== 'paid') return 'not_paid';
+  if (!isAssistedApplicationOrderActive(order)) return 'not_paid';
   if (order.withdrawnAt || ['submitted', 'withdrawn', 'refunded'].includes(order.submissionStatus)) return 'settled';
   if (['pending', 'succeeded', 'refunded'].includes(order.refundStatus) || order.automationRefund?.status) return 'refund_on_record';
   if (order.retentionPurgingAt || order.retentionPurgedAt || order.retentionPayloadPurgedAt) return 'purged';

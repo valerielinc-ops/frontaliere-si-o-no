@@ -1,5 +1,5 @@
 import { getAuth } from 'firebase-admin/auth';
-import { ASSISTED_APPLICATIONS_COLLECTION, hasAssistedApplicationConsent } from './assistedApplicationConstants.js';
+import { ASSISTED_APPLICATIONS_COLLECTION, hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from './assistedApplicationConstants.js';
 import { isAssistedApplicationCvKey } from './assistedApplicationCvCheck.js';
 
 const SIGNED_URL_TTL_MS = 10 * 60 * 1000;
@@ -34,7 +34,7 @@ export async function handleGetAssistedApplicationCvUrl(req, deps) {
 
   const order = orderSnapshot.data() || {};
   if (order.userId !== decoded.uid) return { status: 403, body: { ok: false, error: 'forbidden' } };
-  if (order.paymentStatus !== 'paid' || !hasAssistedApplicationConsent(order)) {
+  if (!isAssistedApplicationOrderActive(order) || !hasAssistedApplicationConsent(order)) {
     return { status: 403, body: { ok: false, error: 'order_not_ready' } };
   }
 

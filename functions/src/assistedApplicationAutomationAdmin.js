@@ -51,6 +51,7 @@ import { followupRefFor } from './assistedApplicationFollowup.js';
 import { portalApplicationContractView } from './lib/portalApplicationContract.js';
 import { forwardAssistedApplicationInboundByOwner } from './assistedApplicationInbound.js';
 import { assignUnmatchedMessage, unmatchedForAdmin } from './assistedApplicationUnmatchedInbox.js';
+import { sanitizeRunnerDoctor } from './assistedApplicationSwissRunner.js';
 
 export const AUTOMATION_ADMIN_ACTIONS = new Set([
   'automationStart',
@@ -71,6 +72,7 @@ export const AUTOMATION_ADMIN_ACTIONS = new Set([
   'automationMarkSubmitted',
   'automationVerificationLink',
   'automationForwardInbound',
+  'automationAssignInbound',
 ]);
 
 const OWNER_FLAGS = new Set(['fact_check', 'no_posting', 'channel_unknown', 'legitimacy']);
@@ -216,6 +218,12 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
       draftFailureKind: flow.draftFailureKind || null,
       heldBy: flow.heldBy || [],
       heldSince: flow.heldSince || null,
+      // Why the Swiss runner did not take the run, and what its doctor reported (assistedApplicationFlow.js).
+      swissRunnerOffline: flow.swissRunnerOffline ? {
+        at: Number(flow.swissRunnerOffline.at) || null,
+        reason: flow.swissRunnerOffline.reason || null,
+        doctor: sanitizeRunnerDoctor(flow.swissRunnerOffline.doctor),
+      } : null,
       candidateStaleArchivedAt: flow.candidateStaleArchivedAt || null,
       // Why a withdrawn order was withdrawn (assistedApplicationEmployerWithdrawal.js), and the posting's proof.
       withdrawnReason: flow.withdrawnReason || null,

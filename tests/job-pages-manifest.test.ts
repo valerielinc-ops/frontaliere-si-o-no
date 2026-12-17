@@ -54,7 +54,8 @@ function job(i: number, overrides: Record<string, unknown> = {}) {
     title: 'Infermiere diplomato',
     titleByLocale: {},
     description: 'Cerchiamo infermiere.',
-    company: 'EOC',
+    // Un datore per annuncio: qui si misurano classifica e pre-filtro, non il tetto per datore (tests/employer-cap.test.ts).
+    company: `Ospedale ${i}`,
     category: 'sanità',
     sector: 'healthcare',
     location: 'Lugano',

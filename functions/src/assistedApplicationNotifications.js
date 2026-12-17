@@ -29,8 +29,10 @@ import { sendEmailCascade, PROVIDERS, isProviderConfigured } from './emailCascad
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
   ASSISTED_APPLICATION_PAYMENT_RECOVERY_COLLECTION,
+  ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES,
   ASSISTED_APPLICATION_PRICE_EUR_CENTS,
   hasNoRefundAfterStartConsent,
+  isAssistedApplicationOrderActive,
 } from './assistedApplicationConstants.js';
 import { checkAssistedApplicationCv } from './assistedApplicationCvCheck.js';
 import { assistedEmailTracking, conciergeEmailTracking, hasTerminalDeliveryEvidence } from './assistedApplicationEmailEvents.js';
@@ -1412,8 +1414,9 @@ export function notificationNeedsRetry(entry, nowMs = Date.now()) {
   return entry.status === 'sending' && nowMs - (timestampMillis(entry.claimedAt) || 0) >= CLAIM_TTL_MS;
 }
 
+/** «Paid» here means the order can be worked on: charged, or card registered for an `on_submission` order. */
 export function isPaid(order) {
-  return order?.paymentStatus === 'paid';
+  return isAssistedApplicationOrderActive(order);
 }
 
 /** Send the payment-time pair: customer intro (or recovery copy) + owner notice. */
@@ -1547,12 +1550,13 @@ export async function handleAssistedApplicationOrderWritten(
  */
 export async function runAssistedApplicationNotificationSweep({ db, nowMs = Date.now() } = {}) {
   const snapshot = await db.collection(ASSISTED_APPLICATIONS_COLLECTION)
-    .where('paymentStatus', '==', 'paid')
+    .where('paymentStatus', 'in', [...ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES])
     .get();
   const summary = { intros: 0, reminders: 0, failed: 0, skipped: 0 };
 
   for (const doc of snapshot.docs || []) {
     const order = doc.data() || {};
+    if (!isAssistedApplicationOrderActive(order)) continue;
     if (order.billingMode === 'application_concierge') {
       summary.skipped += 1;
       continue;

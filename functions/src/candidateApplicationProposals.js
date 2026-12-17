@@ -7,17 +7,48 @@ import { loadCandidateAnswerEvidence } from './assistedApplicationAnswerEvidence
 import { fetchActiveJobIdIndex } from './assistedApplicationActiveJobIndex.js';
 import { JOB_ACTIVE_IDS_URL } from './assistedApplicationAiJob.js';
 import { readAssistedPublicJob } from './assistedApplicationJobCard.js';
-import { ASSISTED_APPLICATIONS_COLLECTION } from './assistedApplicationConstants.js';
+import { ASSISTED_APPLICATIONS_COLLECTION, isAssistedApplicationOrderActive } from './assistedApplicationConstants.js';
 import { hasProfileImportAuthorization, PROFILE_APPLICATION_IMPORT_VERSION } from './candidateProfileApplicationImport.js';
 import { candidateJobIdentityUrl as jobIdentityUrl, isCandidateProposalId } from './candidateProposalLink.js';
+import { createEmployerLedger } from './lib/employerCap.js';
+import { timestampMillis } from './applicationConciergeConstants.js';
 
 const MAX_ELIGIBILITY_CHECKS_PER_PASS = 12;
 export const CANDIDATE_PROPOSAL_WORKER_SECONDS = 540;
 const WORKER_LEASE_MS = CANDIDATE_PROPOSAL_WORKER_SECONDS * 1000 + 60_000;
 const MAX_REFRESH_ATTEMPTS = 3;
+const EMPLOYER_CAP_WINDOW_MS = 30 * 86_400_000;
+
+/**
+ * Posti gia' occupati per datore negli ultimi 30 giorni: la proposta in corso,
+ * quelle inviate per e-mail (non scartate) e le candidature accettate e pagate.
+ * Un annuncio conta una volta sola anche se compare in piu' elenchi.
+ */
+export function candidateEmployerLedger(profileRecord, orders, nowMs) {
+  const ledger = createEmployerLedger();
+  const countedJobs = new Set();
+  const declined = profileRecord?.declinedApplicationProposals || {};
+  const since = nowMs - EMPLOYER_CAP_WINDOW_MS;
+  const take = (jobId, job, at) => {
+    if (!jobId || countedJobs.has(jobId) || !(at > since)) return;
+    countedJobs.add(jobId);
+    ledger.add(job);
+  };
+  const proposals = [profileRecord?.currentApplicationProposal,
+    ...Object.values(profileRecord?.emailedApplicationProposals || {})];
+  for (const proposal of proposals) {
+    if (proposal && !declined[proposal.proposalId]) take(proposal.jobId, proposal, Number(proposal.verifiedAt));
+  }
+  for (const order of orders || []) {
+    if (order?.paymentStatus === 'paid') {
+      take(order.jobId, { company: order.companyName }, timestampMillis(order.paidAt ?? order.createdAt));
+    }
+  }
+  return { ledger, countedJobs };
+}
 
 export function candidateApplicationFeedback(orders, previousFeedback) {
-  const chosen = orders.filter(order => order.paymentStatus === 'paid'
+  const chosen = orders.filter(order => isAssistedApplicationOrderActive(order)
     && (order.jobId || order.jobUrl)).map(order => ({
     jobId: order.jobId,
     jobUrl: order.jobUrl,
@@ -57,6 +88,10 @@ export async function selectCandidateApplicationProposal({
   const { feedback, excludes } = candidateApplicationFeedback(orders, [
     ...previousFeedback, ...Object.values(profileRecord.declinedApplicationProposals || {}),
   ]);
+  // Tetto per datore: chi ha gia' il massimo di proposte aperte o accettate non
+  // entra nel ranking, quindi non consuma controlli di idoneita'. Un annuncio
+  // gia' contato resta ammesso, cosi' la proposta in corso non si perde.
+  const { ledger: employerLedger, countedJobs } = candidateEmployerLedger(profileRecord, orders, nowMs);
   const readAnswers = await loadCandidateAnswerEvidence({ db, profileRecord, userId, nowMs });
   const candidateAnswerEvidence = readAnswers({}, { purpose: 'matching' }).answerEvidence;
   const ranked = rankConciergeJobs({
@@ -66,7 +101,8 @@ export async function selectCandidateApplicationProposal({
     matchSignals: { candidateAnswerEvidence },
     feedback,
     nowMs,
-    include: (job, url) => Boolean(job.id && job.title && job.company && jobIdentityUrl(url) && !excludes(job, url)),
+    include: (job, url) => Boolean(job.id && job.title && job.company && jobIdentityUrl(url) && !excludes(job, url)
+      && (countedJobs.has(job.id) || employerLedger.room(job))),
   });
   const distinctUrls = new Set();
   const distinctIds = new Set();

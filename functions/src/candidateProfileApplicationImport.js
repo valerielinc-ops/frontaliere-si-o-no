@@ -3,6 +3,7 @@ import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
 import {
   ASSISTED_APPLICATION_ORDER_ID_RE, ASSISTED_APPLICATIONS_COLLECTION, hasAssistedApplicationConsent,
+  isAssistedApplicationOrderActive,
 } from './assistedApplicationConstants.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET, detectCvFileType } from './assistedApplicationCvCheck.js';
 
@@ -18,7 +19,7 @@ const MAX_CV_BYTES = 5 * 1024 * 1024;
 
 export function importableApplicationCv(order, userId, orderId) {
   if (!userId || typeof orderId !== 'string' || !ASSISTED_APPLICATION_ORDER_ID_RE.test(orderId) || order?.userId !== userId
-    || order.billingMode === 'application_concierge' || order.paymentStatus !== 'paid'
+    || order.billingMode === 'application_concierge' || !isAssistedApplicationOrderActive(order)
     || !hasAssistedApplicationConsent(order) || order.retentionPurgingAt != null
     || order.retentionPurgedAt != null) return null;
 
