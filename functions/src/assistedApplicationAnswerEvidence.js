@@ -430,6 +430,30 @@ function semantics(question, answer, nowMs = Date.now()) {
   if (MOBILITY_QUESTION.test(label) && /\b(?:residen\w*|relocat\w*|trasfer\w*|wohnsitz|umzug|domicil\w*|demenag\w*)\b/.test(text)) return { category: 'mobility', unit, scope: 'job' };
   return null;
 }
+/**
+ * Whether a confirmed answer to this question is kept in the candidate's profile and offered again on their
+ * next applications (`candidate`), stays with this posting (`job`) or is not kept (null). The review page
+ * groups its questions by it; the rule that decides is the one the profile save applies (`semantics`).
+ * Without an answer (`undefined`) the rule is applied to a typical value of the question's type (a birth date,
+ * "Yes", a number, the first option, a word): the scope of the kind of question, no rule of its own.
+ */
+export function candidateAnswerScope(question, answer, nowMs = Date.now()) {
+  try {
+    const described = descriptor(question);
+    if (!described) return null;
+    const value = answer !== undefined ? answer : typicalAnswer(described, nowMs);
+    return (value !== null && semantics(described, value, nowMs)?.scope) || null;
+  } catch {
+    return null;
+  }
+}
+function typicalAnswer(question, nowMs) {
+  if (question.type === 'date') return new Date(nowMs - 30 * 365.25 * 864e5).toISOString().slice(0, 10);
+  if (question.type === 'yes_no') return 'Yes';
+  if (question.type === 'number') return '3';
+  if (question.type === 'choice') return question.options?.[0] ?? null;
+  return 'x';
+}
 function retained(order, nowMs) {
   if (!order || order.retentionPurgingAt != null || order.retentionPurgedAt != null || order.retentionPayloadPurgedAt != null) return false;
   const due = retentionPurgeDueAt(order);

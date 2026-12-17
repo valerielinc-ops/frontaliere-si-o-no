@@ -163,6 +163,7 @@ import { runAutomationEffect } from './src/assistedApplicationAutomationEffects.
 import { orderWithSalaryEstimate } from './src/assistedApplicationJobCard.js';
 import { handleAssistedApplicationReview, sendReviewResponse } from './src/assistedApplicationReview.js';
 import { runFollowupSweep } from './src/assistedApplicationFollowupSweep.js';
+import { STYLE_LINT_KEY, styleLintMode } from './src/assistedApplicationStyleLint.js';
 import { runRendererCheck } from './src/assistedApplicationRendererCheck.js';
 import { isNewlyProcessedInterviewInvite, prepareInterviewPack } from './src/assistedApplicationInterviewPrep.js';
 import { handleAssistedApplicationEmailCv } from './src/assistedApplicationEmailCv.js';
@@ -4065,6 +4066,8 @@ export const sweepAssistedApplicationFollowups = onSchedule(
         db: getAdminDb(),
         codex: (request) => codexStructured(request),
         sendCascade: (emails, options) => sendAssistedApplicationCascade(emails, options),
+        // Advisory style check of the follow-ups: "off" unless Remote Config says "shadow" or "on".
+        readStyleMode: async () => styleLintMode({ [STYLE_LINT_KEY]: await getRemoteConfigValue(STYLE_LINT_KEY) }),
       });
       if (summary.processed) console.log('[sweepAssistedApplicationFollowups]', JSON.stringify(summary.results));
     } catch (error) {
