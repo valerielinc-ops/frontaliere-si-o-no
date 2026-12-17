@@ -650,7 +650,9 @@ async function describe(locator) {
     const name = (control.getAttribute('aria-label') || control.innerText || control.value || control.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
     const title = (control.getAttribute('title') || '').replace(/\s+/g, ' ').trim().slice(0, 120);
     const tag = element.tagName.toLowerCase();
-    const form = control.closest('form');
+    // `form` also resolves controls associated through `form="id"` when the
+    // control sits outside the form's DOM subtree.
+    const form = control.form || control.closest('form');
     const submits = Boolean(form) && ((control.tagName === 'BUTTON' && (control.getAttribute('type') || 'submit').toLowerCase() === 'submit') || (control.tagName === 'INPUT' && control.type === 'submit'));
     const formAction = String(control.formAction || control.getAttribute('formaction') || form?.action || '');
     const authForm = Boolean(form && [...form.querySelectorAll('input, textarea')].some((field) => {
@@ -664,7 +666,7 @@ async function describe(locator) {
       : '';
     const href = control.tagName === 'A' ? control.getAttribute('href') || '' : '';
     const context = [...new Set([
-      control.closest('form')?.innerText || control.closest('form')?.textContent,
+      form?.innerText || form?.textContent,
       control.closest('[role="dialog"], [aria-modal="true"]')?.innerText
         || control.closest('[role="dialog"], [aria-modal="true"]')?.textContent,
       control.closest('[role="banner"], header, footer')?.innerText
@@ -678,11 +680,24 @@ async function describe(locator) {
       .map((id) => element.ownerDocument.getElementById(id)?.textContent || '');
     const labelName = [...(element.labels || []), ...labelledBy.map((text) => ({ textContent: text }))]
       .map((label) => label.textContent || '').join(' ').replace(/\s+/g, ' ').trim().slice(0, 200);
+    // Only a marked semantic owner can add sibling text. Generic wrappers may
+    // contain a separate Company fieldset next to an unrelated Search button.
+    const semanticOwner = control.closest('fieldset, [role="group"], [role="radiogroup"], [role="search"], [aria-label], [aria-labelledby]');
+    const lookupOwner = semanticOwner;
+    const lookupOwnerText = lookupOwner
+      ? [lookupOwner.getAttribute?.('aria-label') || '', lookupOwner.getAttribute?.('name') || '',
+        lookupOwner.querySelector?.('legend')?.textContent || '', lookupOwner.innerText || lookupOwner.textContent || '']
+        .filter(Boolean).join(' ')
+      : '';
+    const lookupContext = [name, title, labelName, control.getAttribute('placeholder') || '', lookupOwnerText]
+      .filter(Boolean).join(' ').replace(/\s+/g, ' ').trim().slice(0, 500);
     const actionContext = `${name} ${title} ${labelName} ${formContext} ${context}`;
     return {
       name,
       title,
       labelName,
+      placeholder: control.getAttribute('placeholder') || '',
+      lookupContext,
       otp: otpFieldRe.test([
         control.getAttribute('aria-label') || '',
         control.getAttribute('name') || '',
@@ -893,25 +908,42 @@ function safeUrl(value, base = '') {
 }
 
 function isBoundSuccessFactorsSearchTarget(target, currentUrl, posting = {}) {
-  if (posting?.selectedPostingRoutePairVerified !== true) return false;
   const destination = safeUrl(target, currentUrl);
-  // Search-route blocking applies only on an origin attested by the selected
-  // posting/apply pair; visible targets on unrelated hosts keep their owner.
-  const selectedOrigins = [posting.postingUrl, posting.applyUrl]
-    .map((value) => safeUrl(value)?.origin)
-    .filter(Boolean);
-  if (!destination || !selectedOrigins.includes(destination.origin)) return false;
-  return destination.pathname.split('/').some((segment) => {
+  if (!destination) return false;
+  const hasSearchSegment = destination.pathname.split('/').some((segment) => {
     try { return decodeURIComponent(segment).toLowerCase() === 'search'; }
     catch { return segment.toLowerCase() === 'search'; }
   });
+  if (!hasSearchSegment) return false;
+  if (posting?.selectedPostingRoutePairVerified === true) return true;
+  // A mismatched/unverified route pair can still leave the browser on its
+  // candidate native posting or application surface. Do not let either
+  // ambiguous surface navigate into a search route.
+  return isPotentialSuccessFactorsApplySurface(currentUrl, posting, false)
+    || isPotentialSuccessFactorsPublicSurface(currentUrl, posting);
 }
 
-const SUCCESS_FACTORS_JOB_SEARCH_ACTION_RE = /(?:(?:\bsearch|\bfind)\b.{0,100}\b(?:jobs?|vacanc(?:y|ies)|positions?|openings?)\b|(?:jobs?|vacanc(?:y|ies)|positions?|openings?)\s+search\b|(?:jobs?|stellen|jobangebote)\s+suchen\b|\b(?:job\s*search|jobsuche|stellensuche)\b|(?:recherche|rechercher)\b.{0,100}\b(?:offres?|emplois?|postes?)\b|(?:cercare|cerca|ricerca)\b.{0,100}\b(?:lavor[oi]|offert[ae]?|posizion[ei]|annunc(?:io|i))\b|buscar\b.{0,100}\b(?:ofertas?|empleos?|trabajos?)\b|(?:pesquisar|procurar)\b.{0,100}\b(?:vagas?|empregos?|ofertas?)\b)/iu;
-const GENERIC_SEARCH_ACTION_RE = /^(?:search|suche|suchen|recherche|rechercher|cerca|cercare|ricerca|buscar|busca|pesquisar)$/iu;
-const VACANCY_SEARCH_CONTEXT_RE = /(?:(?:\bsearch|\bfind|\bsuche|\bsuchen|\brecherche|\brechercher|\bcerca|\bcercare|\bricerca|\bbuscar|\bpesquisar|\bprocurar)\b.{0,100}\b(?:jobs?|vacanc(?:y|ies)|positions?|openings?|stellen\w*|arbeitspl[aä]tze?|offres?|emplois?|postes?|lavor[oi]|offert[ae]?|posizion[ei]|annunc(?:io|i)|ofertas?|empleos?|trabajos?|vagas?|empregos?)\b|\b(?:jobs?|vacanc(?:y|ies)|positions?|openings?|stellen\w*|arbeitspl[aä]tze?|offres?|emplois?|postes?|lavor[oi]|offert[ae]?|posizion[ei]|annunc(?:io|i)|ofertas?|empleos?|trabajos?|vagas?|empregos?)\b.{0,100}\b(?:search|find|suche|suchen|recherche|rechercher|cerca|cercare|ricerca|buscar|pesquisar|procurar|filters?|results?)\b)/iu;
-const NON_JOB_LOOKUP_ENTITY_RE = /(?:^|[^\p{L}\p{N}])(?:companies|company|employers?|organisations?|organizations?|addresses?|streets?|postal|zip|cities|city|towns?|municipalities|countries|universities|schools|institutions|azienda|aziende|societ[aà]|dator[ei]\s+di\s+lavor[oi]|indirizz[oi]|cap|citt[aà]|comun[ei]|organizzazion[ei]|firma|unternehmen|arbeitgeber|adresse|anschrift|stra(?:ß|ss)e|plz|ort|st[aä]dte?|land|unternehmen|organisation|entreprise|soci[eé]t[eé]|employeurs?|rue|code\s+postal|ville|commune|organisation|[eé]tablissement|empresa|empleadores?|direcci[oó]n|domicilio|c[oó]digo\s+postal|ciudad|calle|organizaci[oó]n|empregadores?|endere[cç]o|morada|cep|cidade|rua|organiza[cç][aã]o)(?:$|[^\p{L}\p{N}])/iu;
-const LOOKUP_CONTEXT_RE = /(?:^|[^\p{L}\p{N}])(?:search|lookup|look\s+up|find|autocomplete|auto-complete|select|choose|suche|suchen|recherche|rechercher|chercher|cerca|cercare|ricerca|buscar|b[uú]squeda|busca|pesquisar|procurar)(?:$|[^\p{L}\p{N}])/iu;
+const SUCCESS_FACTORS_JOB_SEARCH_ACTION_RE = /(?:(?:\bsearch|\bfind(?:e|en)?)\b.{0,100}\b(?:jobs?|stellen\w*|arbeitspl[aä]tze?|careers?|karrieren?|carri[eè]res?|carrier[ae]|carreras?|carreiras?|vacanc(?:y|ies)|positions?|openings?)\b|(?:jobs?|vacanc(?:y|ies)|positions?|openings?)\s+search\b|(?:jobs?|stellen|karrieren?|stellenangebot(?:e)?|jobangebote)\s+suchen\b|\b(?:job\s*search|jobsuche|stellensuche)\b|(?:\brecherche|\brechercher|\bchercher|\btrouver)\b.{0,100}\b(?:offres?|emplois?|postes?|carri[eè]res?)\b|(?:cercare|cerca|ricerca|trova|trovare)\b.{0,100}\b(?:lavor[oi]|carrier[ae]|offert[ae]?|posizion[ei]|annunc(?:io|i))\b|(?:buscar|busca|encontrar)\b.{0,100}\b(?:ofertas?|empleos?|trabajos?|carreras?)\b|(?:pesquisar|procurar|encontre|encontrar)\b.{0,100}\b(?:vagas?|empregos?|trabalhos?|carreiras?|ofertas?)\b)/iu;
+const GENERIC_SEARCH_ACTION_RE = /^(?:search|suche|suchen|recherche|rechercher|chercher|cerca|cercare|ricerca|buscar|busca|pesquisar)$/iu;
+const VACANCY_SEARCH_CONTEXT_RE = /(?:(?:\bsearch|\bfind|\bfinde|\bfinden|\bsuche|\bsuchen|\brecherche|\brechercher|\bchercher|\btrouve|\btrouver|\bcerca|\bcercare|\bricerca|\btrova|\btrovare|\bbuscar|\bbusca|\bpesquisar|\bprocurar|\bencontre|\bencontrar)\b.{0,100}\b(?:jobs?|careers?|karrieren?|carri[eè]res?|carrier[ae]|carreras?|carreiras?|vacanc(?:y|ies)|positions?|openings?|stellen\w*|arbeitspl[aä]tze?|offres?|emplois?|postes?|lavor[oi]|offert[ae]?|posizion[ei]|annunc(?:io|i)|ofertas?|empleos?|trabajos?|vagas?|empregos?|trabalhos?)\b|\b(?:jobs?|careers?|karrieren?|carri[eè]res?|carrier[ae]|carreras?|carreiras?|vacanc(?:y|ies)|positions?|openings?|stellen\w*|arbeitspl[aä]tze?|offres?|emplois?|postes?|lavor[oi]|offert[ae]?|posizion[ei]|annunc(?:io|i)|ofertas?|empleos?|trabajos?|vagas?|empregos?|trabalhos?)\b.{0,100}\b(?:search|find|finde|finden|suche|suchen|recherche|rechercher|chercher|trouve|trouver|cerca|cercare|ricerca|trova|trovare|buscar|pesquisar|procurar|encontre|encontrar|busca|filters?|results?)\b)/iu;
+const NON_JOB_LOOKUP_ENTITY_RE = /(?:^|[^\p{L}\p{N}])(?:companies|company|employers?|organisations?|organizations?|address(?:es)?|streets?|postal|zip|cities|city|towns?|municipalities|countries|universities|schools|institutions|profiles?|histor(?:y|ies)|azienda|aziende|societ[aà]|dator[ei]\s+di\s+lavor[oi]|indirizz[oi]|cap|citt[aà]|comun[ei]|organizzazion[ei]|firm(?:a|en)|unternehmen|arbeitgeber|adress(?:e|en|es)|anschriften?|stra(?:ß|ss)e[n]?|plz|ort|st[aä]dte?|land|organisation|entreprises?|soci[eé]t[eé]s?|employeurs?|rues?|codes?\s+post(?:al|aux)|villes?|communes?|[eé]tablissements?|empresas?|empleadores?|direcci[oó]n(?:es)?|domicilios?|c[oó]digos?\s+postal(?:es)?|ciudades?|calles?|organizaci[oó]nes?|empregadores?|endere[cç]os?|moradas?|ceps?|cidades?|ruas?|organiza[cç][aã]o(?:es)?)(?:$|[^\p{L}\p{N}])/iu;
+const LOOKUP_CONTEXT_RE = /(?:^|[^\p{L}\p{N}])(?:search|lookup|look\s+up|find|finden|finde|autocomplete|auto-complete|select|choose|suche|suchen|recherche|rechercher|chercher|trouve|trouver|cerca|cercare|ricerca|trova|trovare|buscar|encontrar|b[uú]squeda|busca|pesquisar|procurar)(?:$|[^\p{L}\p{N}])/iu;
+const VACANCY_ENTITY_RE = /(?:^|[^\p{L}\p{N}])(?:jobs?|careers?|karrieren?|carri[eè]res?|carrier[ae]|carreras?|carreiras?|vacanc(?:y|ies)|positions?|openings?|stellen\w*|arbeitspl[aä]tze?|offres?|emplois?|postes?|lavor[oi]|offert[ae]?|posizion[ei]|annunc(?:io|i)|ofertas?|empleos?|trabajos?|vagas?|empregos?|trabalhos?)(?:$|[^\p{L}\p{N}])/iu;
+
+function hasScopedNonJobLookupEvidence(info = {}) {
+  const context = String(info?.lookupContext || '').normalize('NFKC')
+    .replace(/\p{Cf}/gu, '').replace(/\s+/gu, ' ').trim();
+  return Boolean(context && NON_JOB_LOOKUP_ENTITY_RE.test(context)
+    && LOOKUP_CONTEXT_RE.test(context) && !VACANCY_ENTITY_RE.test(context)
+    && !VACANCY_SEARCH_CONTEXT_RE.test(context));
+}
+
+function isGenericSearchActionLabel(value) {
+  const label = String(value || '').normalize('NFKC').replace(/\p{Cf}/gu, '')
+    .replace(/\s+/gu, ' ').trim()
+    .replace(/^[\s:;,!?¿¡.…-]+|[\s:;,!?¿¡.…-]+$/gu, '').trim();
+  return GENERIC_SEARCH_ACTION_RE.test(label);
+}
 
 function isPotentialSuccessFactorsApplySurface(currentUrl, posting = {}, pairVerified = false) {
   const current = safeUrl(currentUrl);
@@ -951,7 +983,11 @@ function isBoundSuccessFactorsSearchAction(action, info = {}, posting = {}, curr
   const potentialApplySurface = isPotentialSuccessFactorsApplySurface(currentUrl, posting, pairVerified);
   const potentialPublicSurface = isPotentialSuccessFactorsPublicSurface(currentUrl, posting);
   const potentialSearchSurface = isPotentialSuccessFactorsSearchSurface(currentUrl, posting);
-  const isBoundSearchSurface = pairVerified && isBoundSuccessFactorsSearchTarget(currentUrl, currentUrl, posting);
+  const currentOrigin = safeUrl(currentUrl)?.origin;
+  const selectedRouteOrigins = [posting.postingUrl, posting.applyUrl]
+    .map((value) => safeUrl(value)?.origin).filter(Boolean);
+  const isBoundSearchSurface = pairVerified && selectedRouteOrigins.includes(currentOrigin)
+    && isBoundSuccessFactorsSearchTarget(currentUrl, currentUrl, posting);
   const isPublicVacancySurface = posting.publicAlertOnly === true
     || (pairVerified && isSelectedPostingReturnTarget(currentUrl, currentUrl, posting))
     || isBoundSearchSurface || potentialPublicSurface || potentialSearchSurface;
@@ -965,23 +1001,43 @@ function isBoundSuccessFactorsSearchAction(action, info = {}, posting = {}, curr
   const normalizeIntent = value => String(value || '').normalize('NFKC')
     .replace(/\p{Cf}/gu, '').replace(/\s+/gu, ' ').trim()
     .replace(/^[\s:;,!?¿¡.…-]+|[\s:;,!?¿¡.…-]+$/gu, '').trim();
-  const names = [info.name, info.labelName, info.title].map(normalizeIntent).filter(Boolean);
-  const contexts = [info.formContext, info.context].map(normalizeIntent).filter(Boolean);
+  const names = [info.name, info.labelName, info.title, info.placeholder].map(normalizeIntent).filter(Boolean);
+  const lookupContexts = [info.lookupContext].map(normalizeIntent).filter(Boolean);
   const hasExplicitSearchIntent = values => values.some((value) => SUCCESS_FACTORS_JOB_SEARCH_ACTION_RE.test(value));
   const hasGenericSearchName = names.some((name) => GENERIC_SEARCH_ACTION_RE.test(name));
-  const hasVacancySearchContext = contexts.some((value) => VACANCY_SEARCH_CONTEXT_RE.test(value));
-  const hasNonJobLookupContext = contexts.some((value) => NON_JOB_LOOKUP_ENTITY_RE.test(value) && LOOKUP_CONTEXT_RE.test(value));
+  const hasVacancySearchContext = lookupContexts.some((value) => VACANCY_SEARCH_CONTEXT_RE.test(value));
+  const hasNonJobLookupContext = hasScopedNonJobLookupEvidence(info);
+  const hasMixedLookupContext = lookupContexts.some((value) => hasNonJobLookupContext
+    && VACANCY_ENTITY_RE.test(value));
   // Search History/Profile stays distinct. A bare label is blocked on a public
   // selected route, when its owner context identifies job search, or when an
   // application route has no evidence that the lookup belongs to another entity.
   const hasJobSearchIntent = hasExplicitSearchIntent(names)
-    || (hasGenericSearchName && (isPublicVacancySurface || hasExplicitSearchIntent(contexts)
-      || hasVacancySearchContext || ((potentialApplySurface || isAmbiguousBoundSurface) && !hasNonJobLookupContext)));
+    || (hasGenericSearchName && (hasExplicitSearchIntent(lookupContexts)
+      || hasVacancySearchContext || hasMixedLookupContext
+      || ((isPublicVacancySurface || potentialApplySurface || isAmbiguousBoundSurface)
+        && !hasNonJobLookupContext)));
   if (action.action === 'click' && info.button === true && hasJobSearchIntent) return true;
-  const isSearchControl = info.inputType === 'search' || ['searchbox', 'combobox'].includes(info.role);
+  const isSearchControl = info.inputType === 'search' || info.role === 'searchbox';
+  const unownedSearchControl = action.action === 'press' && action.value === 'Enter' && isSearchControl
+    && (isPublicVacancySurface || potentialApplySurface || isAmbiguousBoundSurface)
+    && !hasScopedNonJobLookupEvidence(info);
   return action.action === 'press' && action.value === 'Enter'
-    && (hasJobSearchIntent
-      || ((info.inForm === true || isSearchControl) && hasExplicitSearchIntent(contexts)));
+    && (hasJobSearchIntent || unownedSearchControl
+      || ((info.inForm === true || isSearchControl) && hasExplicitSearchIntent(lookupContexts)));
+}
+
+function isSelectedBoundRouteTarget(target, currentUrl, posting = {}) {
+  if (posting?.selectedPostingRoutePairVerified !== true) return false;
+  const destination = safeUrl(target, currentUrl);
+  if (!destination || destination.hash) return false;
+  return [posting.postingUrl, posting.applyUrl].some((value) => {
+    const selected = safeUrl(value);
+    return Boolean(selected && !selected.hash
+      && destination.origin === selected.origin
+      && destination.pathname.replace(/\/+$/u, '') === selected.pathname.replace(/\/+$/u, '')
+      && destination.search === selected.search);
+  });
 }
 
 function isSelectedPostingReturnTarget(target, currentUrl, posting = {}) {
@@ -1034,14 +1090,29 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
       const visibleHref = target && visibleTargets.get(safeAgentUrl(target.href));
       const selectedPostingReturn = target
         && isSelectedPostingReturnTarget(target.href, page.url(), posting);
-      const link = target && snapshotLinkEntries(snapshot)
-        .find((entry) => safeAgentUrl(entry.href) === safeAgentUrl(target.href));
-      if (link && isBoundSuccessFactorsSearchAction(
-        { action: 'click' }, { name: link.label, button: true }, posting, page.url(),
-      )) {
+      const matchingLinks = target ? snapshotLinkEntries(snapshot)
+        .filter((entry) => safeAgentUrl(entry.href) === safeAgentUrl(target.href)) : [];
+      const matchingLinkRecords = await Promise.all(matchingLinks.map(async (entry) => ({
+        entry,
+        info: entry.ref && typeof page.locator === 'function'
+          ? await describe(page.locator(`aria-ref=${entry.ref}`)).catch(() => null)
+          : null,
+      })));
+      const link = matchingLinkRecords[0]?.entry || null;
+      const linkHasVacancyIntent = matchingLinkRecords.some(({ entry, info }) => isBoundSuccessFactorsSearchAction(
+        { action: 'click' }, { ...info, name: entry.label, button: true }, posting, page.url(),
+      ));
+      if (linkHasVacancyIntent) {
         return { ok: false, error: 'unbound_successfactors_search' };
       }
-      if (target && !selectedPostingReturn && isBoundSuccessFactorsSearchTarget(target.href, page.url(), posting)) {
+      const selectedPairedRoute = target
+        && isSelectedBoundRouteTarget(target.href, page.url(), posting);
+      const explicitlyOwnedLookup = matchingLinkRecords.length > 0 && matchingLinkRecords.every(({ entry, info }) => (
+        hasScopedNonJobLookupEvidence({ lookupContext: entry.label })
+        || (isGenericSearchActionLabel(entry.label) && hasScopedNonJobLookupEvidence(info))
+      ));
+      if (target && !selectedPairedRoute && !explicitlyOwnedLookup
+        && isBoundSuccessFactorsSearchTarget(target.href, page.url(), posting)) {
         return { ok: false, error: 'unbound_successfactors_search' };
       }
       if (!target || (!visibleHref && !selectedPostingReturn)) {
@@ -1081,9 +1152,13 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
       && info.inForm && (info.tag === 'input' || info.inList);
     const clickDestination = info.href || ((info.submits || enterSubmitsForm) ? info.formAction : '');
     const boundPageUrl = typeof page.url === 'function' ? page.url() : '';
-    const selectedPostingReturn = clickDestination
-      && isSelectedPostingReturnTarget(clickDestination, boundPageUrl, posting);
-    if ((action.action === 'click' || enterSubmitsForm) && clickDestination && !selectedPostingReturn
+    const selectedPairedRoute = clickDestination
+      && isSelectedBoundRouteTarget(clickDestination, boundPageUrl, posting);
+    const ownedNonJobSearchDestination = (action.action === 'click' || enterSubmitsForm)
+      && clickDestination && hasScopedNonJobLookupEvidence(info)
+      && isBoundSuccessFactorsSearchTarget(clickDestination, boundPageUrl, posting);
+    if ((action.action === 'click' || enterSubmitsForm) && clickDestination && !selectedPairedRoute
+      && !ownedNonJobSearchDestination
       && isBoundSuccessFactorsSearchTarget(clickDestination, boundPageUrl, posting)) {
       return { ok: false, error: 'unbound_successfactors_search' };
     }
@@ -1097,7 +1172,8 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
     if (posting?.publicAlertOnly === true && !namedApplicationEntry) {
       return { ok: false, error: 'public_alert_only' };
     }
-    const refused = refusal(action, info, { reservedButtons, navigationEnabled, allowApplicationEntry });
+    const refusalInfo = ownedNonJobSearchDestination ? { ...info, nonApplicationForm: true } : info;
+    const refused = refusal(action, refusalInfo, { reservedButtons, navigationEnabled, allowApplicationEntry });
     if (refused) return { ok: false, error: refused };
     const value = String(action.value || '');
     let uploaded = 0;

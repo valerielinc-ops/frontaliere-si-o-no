@@ -193,10 +193,80 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     });
     expect(searchSegmentReturn).toMatchObject({ ok: true, navigation: true });
     expect(navigated).toContain(searchSegmentPostingUrl);
-    const unrelatedOriginSearch = '- link "Partner search" [ref=e11]:\n  - /url: https://partner.example.test/search';
-    await expect(runAction(page, act({ ref: '', action: 'goto', value: 'https://partner.example.test/search' }), {}, {
-      snapshot: unrelatedOriginSearch, posting,
+    const searchApplyUrl = 'https://jobs.skyguide.ch/search/apply/123456';
+    const searchApplySnapshot = `- link "Apply now" [ref=e17]:\n  - /url: ${searchApplyUrl}`;
+    await expect(runAction(recoveryPage, act({ ref: '', action: 'goto', value: searchApplyUrl }), {}, {
+      snapshot: searchApplySnapshot,
+      posting: { ...posting, applyUrl: searchApplyUrl },
+      allowApplicationEntry: true,
+    })).resolves.toMatchObject({ ok: true, navigation: true, applicationEntry: true });
+    const neutralCrossOriginSearch = '- link "Open results" [ref=e13]:\n  - /url: https://partner.example.test/search?q=Pilot%20123456';
+    await expect(runAction(page, act({ ref: '', action: 'goto', value: 'https://partner.example.test/search?q=Pilot%20123456' }), {}, {
+      snapshot: neutralCrossOriginSearch, posting,
+    })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    const unrelatedOriginDetail = '- link "Open posting" [ref=e12]:\n  - /url: https://partner.example.test/positions/123456';
+    await expect(runAction(page, act({ ref: '', action: 'goto', value: 'https://partner.example.test/positions/123456' }), {}, {
+      snapshot: unrelatedOriginDetail, posting,
     })).resolves.toMatchObject({ ok: true, navigation: true });
+    const companyDirectory = '- link "Search company directory" [ref=e14]:\n  - /url: https://partner.example.test/search?type=company';
+    await expect(runAction(page, act({ ref: '', action: 'goto', value: 'https://partner.example.test/search?type=company' }), {}, {
+      snapshot: companyDirectory, posting,
+    })).resolves.toMatchObject({ ok: true, navigation: true });
+    const fieldset = {
+      innerText: 'Company', textContent: 'Company', getAttribute: () => null,
+      querySelector: (selector: string) => selector === 'legend' ? { textContent: 'Company' } : null,
+    };
+    const companySearchAnchor: any = {
+      tagName: 'A', innerText: 'Search', textContent: 'Search', value: '', type: '', id: '',
+      parentElement: fieldset, labels: [], ownerDocument: { getElementById: () => null },
+      getAttribute: (name: string) => name === 'href' ? 'https://partner.example.test/search?type=company' : null,
+      closest: (selector: string) => {
+        if (selector.startsWith('button, a,')) return companySearchAnchor;
+        if (selector.startsWith('fieldset,')) return fieldset;
+        return null;
+      },
+      matches: () => false,
+    };
+    const companyFieldsetPage: any = {
+      ...page,
+      locator: () => ({ evaluate: async (read: (element: any) => unknown) => read(companySearchAnchor) }),
+    };
+    const fieldsetSearchSnapshot = '- link "Search" [ref=e36]:\n  - /url: https://partner.example.test/search?type=company';
+    await expect(runAction(companyFieldsetPage, act({ ref: '', action: 'goto', value: 'https://partner.example.test/search?type=company' }), {}, {
+      snapshot: fieldsetSearchSnapshot, posting,
+    })).resolves.toMatchObject({ ok: true, navigation: true });
+    const mixedFieldset: any = { ...fieldset, innerText: 'Company jobs', textContent: 'Company jobs' };
+    const mixedSearchAnchor = { ...companySearchAnchor, parentElement: mixedFieldset,
+      closest: (selector: string) => selector.startsWith('button, a,') ? mixedSearchAnchor
+        : selector.startsWith('fieldset,') ? mixedFieldset : null };
+    const mixedFieldsetPage: any = {
+      ...page,
+      locator: () => ({ evaluate: async (read: (element: any) => unknown) => read(mixedSearchAnchor) }),
+    };
+    await expect(runAction(mixedFieldsetPage, act({ ref: '', action: 'goto', value: 'https://partner.example.test/search?type=company' }), {}, {
+      snapshot: fieldsetSearchSnapshot, posting,
+    })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    const linksBeforeDuplicates = navigated.length;
+    const companyLink = '- link "Search company directory" [ref=e40]:\n  - /url: https://partner.example.test/search?type=company';
+    const vacancyLink = '- link "Search Jobs" [ref=e41]:\n  - /url: https://partner.example.test/search?type=company';
+    for (const snapshot of [`${companyLink}\n${vacancyLink}`, `${vacancyLink}\n${companyLink}`]) {
+      await expect(runAction(page, act({ ref: '', action: 'goto', value: 'https://partner.example.test/search?type=company' }), {}, {
+        snapshot, posting,
+      })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    }
+    expect(navigated).toHaveLength(linksBeforeDuplicates);
+    const mixedCompanySearch = '- link "Search company jobs" [ref=e15]:\n  - /url: https://partner.example.test/search?type=company';
+    await expect(runAction(page, act({ ref: '', action: 'goto', value: 'https://partner.example.test/search?type=company' }), {}, {
+      snapshot: mixedCompanySearch, posting,
+    })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    for (const [label, target] of [
+      ['Search History', 'https://partner.example.test/search/history'],
+      ['Search Profile', 'https://partner.example.test/search/profile'],
+    ]) {
+      const snapshot = `- link "${label}" [ref=e16]:\n  - /url: ${target}`;
+      await expect(runAction(page, act({ ref: '', action: 'goto', value: target }), {}, { snapshot, posting }))
+        .resolves.toMatchObject({ ok: true, navigation: true });
+    }
     await expect(runAction(recoveryPage, act({ ref: '', action: 'goto', value: 'https://jobs.skyguide.ch/job/other/654321' }), {}, {
       snapshot: '', posting,
     })).resolves.toMatchObject({ ok: false, error: 'goto_target_not_in_snapshot' });
@@ -245,6 +315,82 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     };
     await expect(runAction(searchFormPage, act({ ref: 'e2', action: 'click' }), {}, { posting }))
       .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    const neutralExternalLinkPage: any = {
+      ...page,
+      locator: () => ({
+        evaluate: async () => ({
+          name: 'Open results', button: true, tag: 'a', href: 'https://partner.example.test/search?q=Pilot%20123456',
+          leaves: true, submits: false, inForm: false, formAction: '',
+        }),
+        click: async () => { clicked.push('neutral-search-link'); },
+      }),
+    };
+    await expect(runAction(neutralExternalLinkPage, act({ ref: 'e18', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    const neutralExternalSubmitter: any = {
+      ...searchSubmitter,
+      formAction: 'https://partner.example.test/search?q=Pilot%20123456',
+      innerText: 'Open results',
+      textContent: 'Open results',
+    };
+    const neutralExternalFormPage: any = {
+      ...page,
+      locator: () => ({
+        evaluate: async (read: (element: any) => unknown) => read(neutralExternalSubmitter),
+        click: async () => { clicked.push('neutral-search-form'); },
+      }),
+    };
+    await expect(runAction(neutralExternalFormPage, act({ ref: 'e19', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    const localLookupDestination = 'https://partner.example.test/search?type=company';
+    const lookupPage = (info: Record<string, unknown>) => ({
+      ...page,
+      url: () => applyUrl,
+      locator: () => ({
+        evaluate: async () => ({
+          name: 'Search', button: true, tag: 'a', leaves: true, inForm: false, submits: false,
+          formAction: '', ...info,
+        }),
+        click: async () => { clicked.push('owned-lookup'); },
+      }),
+    });
+    await expect(runAction(lookupPage({ href: localLookupDestination, lookupContext: 'Search company' }) as any,
+      act({ ref: 'e29', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: true });
+    await expect(runAction(lookupPage({ href: localLookupDestination, lookupContext: 'Search company job openings' }) as any,
+      act({ ref: 'e29', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    const ownedSearchSubmitter = {
+      ...neutralExternalSubmitter,
+      formAction: localLookupDestination,
+      innerText: 'Search',
+      textContent: 'Search',
+    };
+    const ownedSearchFormPage: any = {
+      ...page,
+      url: () => applyUrl,
+      locator: () => ({
+        evaluate: async () => ({
+          name: 'Search', lookupContext: 'Search address autocomplete', button: true, tag: 'button',
+          href: '', leaves: false, submits: true, inForm: true, formAction: ownedSearchSubmitter.formAction,
+        }),
+        click: async () => { clicked.push('owned-search-submit'); },
+      }),
+    };
+    await expect(runAction(ownedSearchFormPage, act({ ref: 'e30', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: true });
+    const mixedSearchFormPage: any = {
+      ...ownedSearchFormPage,
+      locator: () => ({
+        evaluate: async () => ({
+          name: 'Search', lookupContext: 'Search address autocomplete jobs', button: true, tag: 'button',
+          href: '', leaves: false, submits: true, inForm: true, formAction: ownedSearchSubmitter.formAction,
+        }),
+        click: async () => { clicked.push('mixed-search-submit'); },
+      }),
+    };
+    await expect(runAction(mixedSearchFormPage, act({ ref: 'e31', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
     let enterPressed = false;
     const searchComboPage: any = {
       ...page,
@@ -266,7 +412,7 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
         evaluate: async () => ({
           name: 'Keyword', button: false, tag: 'input', inputType: 'text',
           editable: true, inList: true, inForm: true, submits: false,
-          formAction: postingUrl, formContext: 'Keyword   Location   Search Jobs',
+          formAction: postingUrl, formContext: 'Keyword   Location   Search Jobs', lookupContext: 'Keyword Location Search Jobs',
         }),
         press: async () => { enterPressed = true; },
       }),
@@ -294,7 +440,7 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
         evaluate: async () => ({
           name: 'Keyword', button: false, tag: 'input', inputType: 'search', role: 'searchbox',
           editable: true, inList: true, inForm: false, submits: false,
-          context: 'Search Jobs and locations',
+          lookupContext: 'Search Jobs and locations',
         }),
         press: async () => { keywordEnterPressed = true; },
       }),
@@ -308,7 +454,7 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
         evaluate: async () => ({
           name: 'Keyword', button: false, tag: 'input', inputType: 'search', role: 'searchbox',
           editable: true, inList: true, inForm: false, submits: false,
-          context: 'Search Profile history',
+          lookupContext: 'Search Profile history',
         }),
         press: async () => { keywordEnterPressed = true; },
       }),
@@ -316,7 +462,28 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     await expect(runAction(unrelatedSearchBoxPage, act({ ref: 'e15', action: 'press', value: 'Enter' }), {}, { posting }))
       .resolves.toMatchObject({ ok: true });
     expect(keywordEnterPressed).toBe(true);
-    expect(clicked).toEqual([]);
+    const unownedSearchInput = (placeholder: string) => ({
+      ...page,
+      url: () => applyUrl,
+      locator: () => ({
+        evaluate: async () => ({
+          name: 'Keyword', placeholder, button: false, tag: 'input', inputType: 'search', role: 'searchbox',
+          editable: true, inList: true, inForm: true, submits: false, formAction: '', lookupContext: placeholder,
+        }),
+        press: async () => { keywordEnterPressed = true; },
+      }),
+    });
+    keywordEnterPressed = false;
+    for (const placeholder of ['Search', 'Keyword']) {
+      await expect(runAction(unownedSearchInput(placeholder), act({ ref: 'e32', action: 'press', value: 'Enter' }), {}, { posting }))
+        .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    }
+    expect(keywordEnterPressed).toBe(false);
+    const publicUnownedSearchInput = { ...unownedSearchInput('Keyword'), url: () => postingUrl };
+    await expect(runAction(publicUnownedSearchInput, act({ ref: 'e35', action: 'press', value: 'Enter' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    expect(keywordEnterPressed).toBe(false);
+    expect(clicked).toEqual(['owned-lookup', 'owned-search-submit']);
 
     const alertPage: any = {
       ...page,
@@ -344,7 +511,7 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     await expect(runAction(alertJsPage, act({ ref: 'e7', action: 'click' }), {}, {
       posting: { ...posting, publicAlertOnly: true },
     })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
-    expect(clicked).toEqual([]);
+    expect(clicked).toEqual(['owned-lookup', 'owned-search-submit']);
     const alertFieldActions: string[] = [];
     const alertFieldPage: any = {
       ...page,
@@ -389,17 +556,107 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     expect(applyClicked).toBe(true);
   });
 
+  it('uses the associated form owner for external submit buttons and Enter controls', async () => {
+    const applyUrl = 'https://jobs.skyguide.ch/talentcommunity/apply/123456';
+    const searchUrl = 'https://partner.example.test/search?q=Pilot%20123456';
+    const form = {
+      id: 'search-form', action: applyUrl, innerText: 'Application form', textContent: 'Application form',
+      querySelectorAll: () => [], getAttribute: () => null,
+    };
+    const makeControl = (tagName: string, type: string, overrides: Record<string, unknown> = {}) => {
+      const control: any = {
+        tagName, type, form, formAction: tagName === 'BUTTON' ? searchUrl : '', value: '', id: 'external-control',
+        innerText: 'Continue', textContent: 'Continue', labels: [], ownerDocument: { getElementById: () => null },
+        getAttribute: (name: string) => name === 'type' ? type : name === 'formaction' && tagName === 'BUTTON' ? searchUrl : null,
+        closest: (selector: string) => selector.startsWith('button, a,') ? control : null,
+        matches: () => false,
+        ...overrides,
+      };
+      return control;
+    };
+    let buttonClicked = false;
+    const externalButton = makeControl('BUTTON', 'submit');
+    const buttonPage: any = {
+      url: () => applyUrl,
+      locator: () => ({
+        evaluate: async (read: (element: any) => unknown) => read(externalButton),
+        click: async () => { buttonClicked = true; },
+      }),
+    };
+    const posting = {
+      postingUrl: 'https://jobs.skyguide.ch/job/pilot/123456', applyUrl,
+      selectedPostingRoutePairVerified: true,
+    };
+    await expect(runAction(buttonPage, act({ ref: 'e50', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    expect(buttonClicked).toBe(false);
+
+    let inputPressed = false;
+    const externalInput = makeControl('INPUT', 'text', {
+      form: { ...form, action: searchUrl, innerText: 'Application form', textContent: 'Application form' },
+      formAction: '', innerText: '', textContent: '',
+      getAttribute: (name: string) => name === 'type' ? 'text' : null,
+    });
+    const inputPage: any = {
+      ...buttonPage,
+      locator: () => ({
+        evaluate: async (read: (element: any) => unknown) => read(externalInput),
+        press: async () => { inputPressed = true; },
+      }),
+    };
+    await expect(runAction(inputPage, act({ ref: 'e51', action: 'press', value: 'Enter' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    expect(inputPressed).toBe(false);
+  });
+
+  it.each(['Country', 'Title'])('allows Enter on an application-owned %s combobox', async (name) => {
+    let pressed = false;
+    const page: any = {
+      url: () => 'https://jobs.skyguide.ch/talentcommunity/apply/123456',
+      locator: () => ({
+        evaluate: async () => ({
+          name, button: false, tag: 'input', inputType: 'text', role: 'combobox',
+          editable: true, inList: true, inForm: true, submits: false,
+          formAction: 'https://jobs.skyguide.ch/talentcommunity/apply/123456',
+          lookupContext: name, applicationForm: true, nonApplicationForm: false,
+        }),
+        press: async () => { pressed = true; },
+      }),
+    };
+    await expect(runAction(page, act({ ref: 'e52', action: 'press', value: 'Enter' }), {}, {
+      posting: {
+        postingUrl: 'https://jobs.skyguide.ch/job/pilot/123456',
+        applyUrl: 'https://jobs.skyguide.ch/talentcommunity/apply/123456',
+        selectedPostingRoutePairVerified: true,
+      },
+    })).resolves.toMatchObject({ ok: true });
+    expect(pressed).toBe(true);
+  });
+
   it.each([
     'Search Jobs',
     'sEaRcH JoBs',
     'Search Jobs alerts',
     'Jobs suchen',
+    'Stellenangebote suchen',
+    'Finden Stellenangebote',
+    'Finde Stellenangebote',
     'Rechercher les offres',
+    'Trouver un emploi',
     'Cerca lavoro',
+    'Trova lavoro',
+    'Trovare lavoro',
     'Cerca annunci',
     'Buscar empleos',
+    'Buscar trabajo',
+    'Busca trabajo',
+    'Encontrar trabajo',
+    'Encontrar empleo',
     'Pesquisar vagas',
     'Procurar empregos',
+    'Procurar trabalho',
+    'Finde Jobs',
+    'Encontre emprego',
   ])('blocks a destination-less localized search action on the verified SuccessFactors posting: %s', async (label) => {
     const postingUrl = 'https://jobs.skyguide.ch/job/pilot/123456';
     let clicked = false;
@@ -424,23 +681,23 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
   });
 
   it.each([
-    { name: 'Search', context: 'Job search tools' },
-    { name: 'Job Search', context: '' },
-    { name: 'Jobsuche', context: '' },
-    { name: 'Stellensuche', context: '' },
-    { name: 'Suchen', context: 'Stellenangebote und Filter' },
-    { name: 'Recherche', context: "Recherche des offres d'emploi" },
-    { name: 'Cerca', context: 'Cerca lavoro' },
-    { name: 'Search', title: 'Search jobs', context: '' },
-    { name: 'Search', labelName: 'Job Search', context: '' },
-  ])('blocks localized or context-bound search controls: $name', async ({ name, title = '', labelName = '', context }) => {
+    { name: 'Search', lookupContext: 'Job search tools' },
+    { name: 'Job Search', lookupContext: '' },
+    { name: 'Jobsuche', lookupContext: '' },
+    { name: 'Stellensuche', lookupContext: '' },
+    { name: 'Suchen', lookupContext: 'Stellenangebote und Filter' },
+    { name: 'Recherche', lookupContext: "Recherche des offres d'emploi" },
+    { name: 'Cerca', lookupContext: 'Cerca lavoro' },
+    { name: 'Search', title: 'Search jobs', lookupContext: '' },
+    { name: 'Search', labelName: 'Job Search', lookupContext: '' },
+  ])('blocks localized or context-bound search controls: $name', async ({ name, title = '', labelName = '', lookupContext }) => {
     const postingUrl = 'https://jobs.skyguide.ch/job/pilot/123456';
     let clicked = false;
     const page: any = {
       url: () => postingUrl,
       locator: () => ({
         evaluate: async () => ({
-          name, title, labelName, context, button: true, tag: 'button', href: '', leaves: false,
+          name, title, labelName, lookupContext, button: true, tag: 'button', href: '', leaves: false,
           submits: false, inForm: false, formAction: '',
         }),
         click: async () => { clicked = true; },
@@ -464,7 +721,7 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
         locator: () => ({
           evaluate: async () => ({
             name, button: true, tag: 'button', href: '', leaves: false,
-            submits: false, inForm: false, formAction: '', context: '', formContext: '',
+            submits: false, inForm: false, formAction: '', lookupContext: '', context: 'Address autocomplete', formContext: 'Address autocomplete',
           }),
           click: async () => { clicked = true; },
         }),
@@ -484,11 +741,11 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     const applyUrl = 'https://jobs.skyguide.ch/talentcommunity/apply/123456';
     const posting = { postingUrl, applyUrl, selectedPostingRoutePairVerified: true };
     let clicked = 0;
-    const makePage = (url: string, context = '') => ({
+    const makePage = (url: string, lookupContext = '', formContext = '') => ({
       url: () => url,
       locator: () => ({
         evaluate: async () => ({
-          name: 'Search', context, button: true, tag: 'button', href: '', leaves: false,
+          name: 'Search', lookupContext, formContext, context: formContext, button: true, tag: 'button', href: '', leaves: false,
           submits: false, inForm: true, formAction: '',
         }),
         click: async () => { clicked += 1; },
@@ -499,6 +756,12 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     await expect(runAction(makePage(applyUrl, 'Address autocomplete and company lookup') as any,
       act({ ref: 'e21', action: 'click' }), {}, { posting }))
       .resolves.toMatchObject({ ok: true });
+    await expect(runAction(makePage(applyUrl, 'Search', 'Address autocomplete and company lookup') as any,
+      act({ ref: 'e21', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    await expect(runAction(makePage(applyUrl, 'Company lookup and Job search') as any,
+      act({ ref: 'e21', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
     await expect(runAction(makePage(applyUrl, 'Job filter options') as any,
       act({ ref: 'e21', action: 'click' }), {}, { posting }))
       .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
@@ -527,21 +790,37 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
   });
 
   it.each([
-    { name: 'Cerca', context: 'Cerca azienda' },
-    { name: 'Ricerca', context: 'Ricerca indirizzo' },
-    { name: 'Suche', context: 'Suche Unternehmen' },
-    { name: 'Recherche', context: 'Recherche adresse' },
-    { name: 'Rechercher', context: 'Rechercher code postal' },
-    { name: 'Buscar', context: 'Buscar empresa' },
-    { name: 'Pesquisar', context: 'Pesquisar endereço' },
-    { name: 'Cerca', context: 'Cerca città e CAP' },
-  ])('allows a localized non-job lookup on the selected application form: $context', async ({ name, context }) => {
+    { name: 'Cerca', lookupContext: 'Cerca azienda' },
+    { name: 'Cerca', lookupContext: 'Cerca aziende' },
+    { name: 'Ricerca', lookupContext: 'Ricerca indirizzo' },
+    { name: 'Ricerca', lookupContext: 'Ricerca indirizzi' },
+    { name: 'Suche', lookupContext: 'Suche Unternehmen' },
+    { name: 'Suche', lookupContext: 'Suche Firmen' },
+    { name: 'Suche', lookupContext: 'Suche Adressen' },
+    { name: 'Suche', lookupContext: 'Suche Anschriften' },
+    { name: 'Search', lookupContext: 'Finden Sie eine Firma' },
+    { name: 'Search', lookupContext: 'Firma finden' },
+    { name: 'Recherche', lookupContext: 'Recherche adresse' },
+    { name: 'Recherche', lookupContext: 'Recherche adresses' },
+    { name: 'Recherche', lookupContext: 'Recherche entreprises' },
+    { name: 'Chercher', lookupContext: 'Chercher adresses' },
+    { name: 'Search', lookupContext: 'Trouver une entreprise' },
+    { name: 'Buscar', lookupContext: 'Buscar empresa' },
+    { name: 'Buscar', lookupContext: 'Buscar empresas' },
+    { name: 'Buscar', lookupContext: 'Buscar direcciones' },
+    { name: 'Search', lookupContext: 'Encontrar una empresa' },
+    { name: 'Search', lookupContext: 'Trova un’azienda' },
+    { name: 'Pesquisar', lookupContext: 'Pesquisar endereço' },
+    { name: 'Pesquisar', lookupContext: 'Pesquisar endereços' },
+    { name: 'Pesquisar', lookupContext: 'Pesquisar empresas' },
+    { name: 'Cerca', lookupContext: 'Cerca città e CAP' },
+  ])('allows a localized non-job lookup on the selected application form: $lookupContext', async ({ name, lookupContext }) => {
     let clicked = false;
     const page: any = {
       url: () => 'https://jobs.skyguide.ch/talentcommunity/apply/123456',
       locator: () => ({
         evaluate: async () => ({
-          name, context, button: true, tag: 'button', href: '', leaves: false,
+          name, lookupContext, button: true, tag: 'button', href: '', leaves: false,
           submits: false, inForm: true, formAction: '',
         }),
         click: async () => { clicked = true; },
@@ -558,16 +837,17 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
   });
 
   it.each([
-    { name: 'Cerca', context: 'Cerca offerte di lavoro' },
-    { name: 'Suche', context: 'Suche Stellenangebote' },
-    { name: 'Recherche', context: "Recherche des offres d'emploi" },
-  ])('still blocks localized vacancy search from an application route: $context', async ({ name, context }) => {
+    { name: 'Cerca', lookupContext: 'Cerca offerte di lavoro' },
+    { name: 'Suche', lookupContext: 'Suche Stellenangebote' },
+    { name: 'Recherche', lookupContext: "Recherche des offres d'emploi" },
+    { name: 'Chercher', lookupContext: 'Chercher un emploi' },
+  ])('still blocks localized vacancy search from an application route: $lookupContext', async ({ name, lookupContext }) => {
     let clicked = false;
     const page: any = {
       url: () => 'https://jobs.skyguide.ch/talentcommunity/apply/123456',
       locator: () => ({
         evaluate: async () => ({
-          name, context, button: true, tag: 'button', href: '', leaves: false,
+          name, lookupContext, button: true, tag: 'button', href: '', leaves: false,
           submits: false, inForm: true, formAction: '',
         }),
         click: async () => { clicked = true; },
@@ -583,15 +863,139 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     expect(clicked).toBe(false);
   });
 
+  it('derives non-job lookup ownership from the control group, not a separate form section', async () => {
+    const posting = {
+      postingUrl: 'https://jobs.skyguide.ch/job/pilot/123456',
+      applyUrl: 'https://jobs.skyguide.ch/talentcommunity/apply/123456',
+      selectedPostingRoutePairVerified: true,
+    };
+    const makePage = (groupText: string, formText = 'Application form') => {
+      const form = {
+        id: 'application-form',
+        action: posting.applyUrl,
+        innerText: formText,
+        textContent: formText,
+        querySelectorAll: () => [],
+        getAttribute: () => null,
+      };
+      const group = {
+        innerText: groupText,
+        textContent: groupText,
+        getAttribute: () => null,
+        querySelector: () => null,
+      };
+      const control: any = {
+        tagName: 'BUTTON',
+        type: 'button',
+        value: '',
+        id: 'lookup-control',
+        innerText: 'Search',
+        textContent: 'Search',
+        parentElement: group,
+        labels: [],
+        ownerDocument: { getElementById: () => null },
+        getAttribute: (name: string) => name === 'type' ? 'button' : null,
+        closest: (selector: string) => {
+          if (selector.startsWith('button, a,')) return control;
+          if (selector === 'form') return form;
+          if (selector.startsWith('fieldset,')) return group;
+          return null;
+        },
+        matches: () => false,
+      };
+      let clicked = false;
+      return {
+        url: () => posting.applyUrl,
+        locator: () => ({
+          evaluate: async (read: (element: any) => unknown) => read(control),
+          click: async () => { clicked = true; },
+        }),
+        wasClicked: () => clicked,
+      };
+    };
+
+    const separateSection = makePage('Search', 'Application form · Address autocomplete and company lookup');
+    await expect(runAction(separateSection as any, act({ ref: 'e27', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    expect(separateSection.wasClicked()).toBe(false);
+
+    const localLookupGroup = makePage('Search company lookup');
+    await expect(runAction(localLookupGroup as any, act({ ref: 'e27', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: true });
+    expect(localLookupGroup.wasClicked()).toBe(true);
+
+    const mixedGroup = makePage('Search company lookup and job vacancies');
+    await expect(runAction(mixedGroup as any, act({ ref: 'e27', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    expect(mixedGroup.wasClicked()).toBe(false);
+  });
+
+  it('does not borrow lookup evidence from a sibling fieldset through a generic wrapper', async () => {
+    const posting = {
+      postingUrl: 'https://jobs.skyguide.ch/job/pilot/123456',
+      applyUrl: 'https://jobs.skyguide.ch/talentcommunity/apply/123456',
+      selectedPostingRoutePairVerified: true,
+    };
+    const siblingFieldset = { innerText: 'Company lookup', textContent: 'Company lookup', getAttribute: () => null };
+    let clicked = false;
+    const wrapper = { innerText: 'Company lookup Search', textContent: 'Company lookup Search', children: [siblingFieldset] };
+    const control: any = {
+      tagName: 'BUTTON', type: 'button', value: '', id: 'detached-search',
+      innerText: 'Search', textContent: 'Search', parentElement: wrapper,
+      labels: [], ownerDocument: { getElementById: () => null }, getAttribute: () => null,
+      closest: (selector: string) => selector.startsWith('button, a,') ? control : null,
+      matches: () => false,
+    };
+    const page: any = {
+      url: () => posting.applyUrl,
+      locator: () => ({
+        evaluate: async (read: (element: any) => unknown) => read(control),
+        click: async () => { clicked = true; },
+      }),
+    };
+    await expect(runAction(page, act({ ref: 'e42', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    expect(clicked).toBe(false);
+  });
+
+  it.each([
+    'Search company careers',
+    'Search company Karriere',
+    'Search company carrière',
+    'Search company carriera',
+    'Search company carrera',
+    'Search company carreira',
+  ])('keeps localized career intent fail-closed despite nearby company context: %s', async (lookupContext) => {
+    let clicked = false;
+    const page: any = {
+      url: () => 'https://redirect.example.test/account',
+      locator: () => ({
+        evaluate: async () => ({
+          name: 'Search', lookupContext, button: true, tag: 'button', href: '', leaves: false,
+          submits: false, inForm: true, formAction: '',
+        }),
+        click: async () => { clicked = true; },
+      }),
+    };
+    await expect(runAction(page, act({ ref: 'e43', action: 'click' }), {}, {
+      posting: {
+        postingUrl: 'https://jobs.skyguide.ch/job/pilot/123456',
+        applyUrl: 'https://jobs.skyguide.ch/talentcommunity/apply/123456',
+        selectedPostingRoutePairVerified: true,
+      },
+    })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    expect(clicked).toBe(false);
+  });
+
   it('fails closed on ambiguous generic Search when the SuccessFactors route pair is unverified', async () => {
     const postingUrl = 'https://jobs.skyguide.ch/job/pilot/654321';
     const applyUrl = 'https://jobs.skyguide.ch/talentcommunity/apply/123456';
     let clicked = 0;
-    const makePage = (url: string, context = '') => ({
+    const makePage = (url: string, lookupContext = '') => ({
       url: () => url,
       locator: () => ({
         evaluate: async () => ({
-          name: 'Search', context, button: true, tag: 'button', href: '', leaves: false,
+          name: 'Search', lookupContext, button: true, tag: 'button', href: '', leaves: false,
           submits: false, inForm: true, formAction: '',
         }),
         click: async () => { clicked += 1; },
@@ -606,6 +1010,18 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     await expect(runAction(makePage('https://jobs.skyguide.ch/search?q=123456') as any,
       act({ ref: 'e23', action: 'click' }), {}, { posting }))
       .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    const mismatchTarget = 'https://partner.example.test/search?q=Pilot%20123456';
+    const mismatchLink = `- link "Continue" [ref=e33]:\n  - /url: ${mismatchTarget}`;
+    let navigated = '';
+    const mismatchGotoPage: any = { url: () => applyUrl, goto: async (target: string) => { navigated = target; } };
+    await expect(runAction(mismatchGotoPage, act({ ref: '', action: 'goto', value: mismatchTarget }), {}, {
+      snapshot: mismatchLink, posting,
+    })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    const mismatchPublicPage: any = { url: () => postingUrl, goto: async (target: string) => { navigated = target; } };
+    await expect(runAction(mismatchPublicPage, act({ ref: '', action: 'goto', value: mismatchTarget }), {}, {
+      snapshot: mismatchLink, posting,
+    })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    expect(navigated).toBe('');
     expect(clicked).toBe(1);
   });
 
@@ -677,6 +1093,32 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
       expect(navigated).toBe('');
     });
 
+  it.each([
+    { label: 'Busca trabajo', target: 'https://partner.example.test/vacantes/123456' },
+    { label: 'Finde Jobs', target: 'https://partner.example.test/positions/123456' },
+    { label: 'Encontre emprego', target: 'https://partner.example.test/jobs/123456' },
+  ])('blocks localized vacancy actions on non-search destinations after redirect: $label', async ({ label, target }) => {
+    let clicked = false;
+    const page: any = {
+      url: () => 'https://redirect.example.test/account',
+      locator: () => ({
+        evaluate: async () => ({
+          name: label, button: true, tag: 'a', href: target, leaves: true,
+          submits: false, inForm: false, formAction: '',
+        }),
+        click: async () => { clicked = true; },
+      }),
+    };
+    await expect(runAction(page, act({ ref: 'e37', action: 'click' }), {}, {
+      posting: {
+        postingUrl: 'https://jobs.skyguide.ch/job/pilot/123456',
+        applyUrl: 'https://jobs.skyguide.ch/talentcommunity/apply/123456',
+        selectedPostingRoutePairVerified: true,
+      },
+    })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    expect(clicked).toBe(false);
+  });
+
   it('keeps the verified search-action guard active after a redirect changes the current host', async () => {
     let clicked = false;
     const page: any = {
@@ -700,23 +1142,51 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
   });
 
   it.each([
-    { name: 'Search', context: '', expected: 'unbound_successfactors_search', clicked: false },
-    { name: 'Recherche', context: 'Recherche adresse autocomplete', expected: '', clicked: true },
-    { name: 'Suche', context: 'Suche Unternehmen lookup', expected: '', clicked: true },
-    { name: 'Cerca', context: 'Cerca offerte di lavoro', expected: 'unbound_successfactors_search', clicked: false },
-  ])('keeps generic controls fail-closed across ambiguous redirects while honoring lookup ownership: $context', async ({ name, context, expected, clicked }) => {
+    { name: 'Search', lookupContext: '', expected: 'unbound_successfactors_search', clicked: false },
+    { name: 'Recherche', lookupContext: 'Recherche adresse autocomplete', expected: '', clicked: true },
+    { name: 'Suche', lookupContext: 'Suche Unternehmen lookup', expected: '', clicked: true },
+    { name: 'Cerca', lookupContext: 'Cerca offerte di lavoro', expected: 'unbound_successfactors_search', clicked: false },
+  ])('keeps generic controls fail-closed across ambiguous redirects while honoring lookup ownership: $lookupContext', async ({ name, lookupContext, expected, clicked }) => {
     let wasClicked = false;
     const page: any = {
       url: () => 'https://redirect.example.test/account',
       locator: () => ({
         evaluate: async () => ({
-          name, context, button: true, tag: 'button', href: '', leaves: false,
+          name, lookupContext, button: true, tag: 'button', href: '', leaves: false,
           submits: false, inForm: true, formAction: '',
         }),
         click: async () => { wasClicked = true; },
       }),
     };
     const result = await runAction(page, act({ ref: 'e26', action: 'click' }), {}, {
+      posting: {
+        postingUrl: 'https://jobs.skyguide.ch/job/pilot/123456',
+        applyUrl: 'https://jobs.skyguide.ch/talentcommunity/apply/123456',
+        selectedPostingRoutePairVerified: true,
+      },
+    });
+    if (expected) expect(result).toMatchObject({ ok: false, error: expected });
+    else expect(result).toMatchObject({ ok: true });
+    expect(wasClicked).toBe(clicked);
+  });
+
+  it.each([
+    { name: 'Search', lookupContext: '', expected: 'unbound_successfactors_search', clicked: false },
+    { name: 'Recherche', lookupContext: 'Recherche adresse autocomplete', expected: '', clicked: true },
+    { name: 'Cerca', lookupContext: 'Cerca offerte di lavoro', expected: 'unbound_successfactors_search', clicked: false },
+  ])('uses local ownership on a third-party search redirect: $lookupContext', async ({ name, lookupContext, expected, clicked }) => {
+    let wasClicked = false;
+    const page: any = {
+      url: () => 'https://redirect.example.test/search?q=Pilot%20123456',
+      locator: () => ({
+        evaluate: async () => ({
+          name, lookupContext, button: true, tag: 'button', href: '', leaves: false,
+          submits: false, inForm: true, formAction: '',
+        }),
+        click: async () => { wasClicked = true; },
+      }),
+    };
+    const result = await runAction(page, act({ ref: 'e34', action: 'click' }), {}, {
       posting: {
         postingUrl: 'https://jobs.skyguide.ch/job/pilot/123456',
         applyUrl: 'https://jobs.skyguide.ch/talentcommunity/apply/123456',
