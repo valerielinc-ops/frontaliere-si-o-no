@@ -15,6 +15,7 @@
  *   AA_PORTAL_E2E_FOCUS=workday-tenant node scripts/assisted-application/portal-e2e.mjs
  *   AA_PORTAL_E2E_FOCUS=workday-tenant-smoke node scripts/assisted-application/portal-e2e.mjs
  *   AA_PORTAL_E2E_FOCUS=agent-navigation node scripts/assisted-application/portal-e2e.mjs
+ *   AA_PORTAL_E2E_FOCUS=adecco-terms-unknown node scripts/assisted-application/portal-e2e.mjs
  *
  * posting → sign-in page → "Konto erstellen" → register (two passwords, the
  * required consent, a newsletter box left alone) → "check your e-mail" →
@@ -232,8 +233,76 @@ async function createWorkdayTlsFixture(directory) {
   }
 }
 
+function safeFixtureArrayLength(value) {
+  return Array.isArray(value) ? value.length : 0;
+}
+
+function safeFixtureCounter(value) {
+  return Number.isSafeInteger(value) && value > 0 ? value : 0;
+}
+
+export function countFakeApplicationSubmissionSinks(portal) {
+  const { state = {}, coop = {}, successFactorsCustom = {}, umantis = {}, workday = {} } = portal || {};
+  return [
+    safeFixtureArrayLength(state.applications),
+    safeFixtureArrayLength(state.widgetApplications),
+    safeFixtureCounter(state.agentFinalClicks),
+    safeFixtureCounter(state.agentUnboundSubmissions),
+    safeFixtureCounter(state.gravityApplication?.submissions),
+    safeFixtureArrayLength(state.rhbApplications),
+    safeFixtureArrayLength(state.sixApplications),
+    safeFixtureCounter(state.summarySubmissions),
+    safeFixtureCounter(state.registrationRequests),
+    safeFixtureCounter(state.adeccoTermsTitleUnknown?.submitAttempts),
+    safeFixtureArrayLength(coop.applications),
+    safeFixtureArrayLength(coop.applicationPrivacySubmissions),
+    safeFixtureArrayLength(successFactorsCustom.applications),
+    safeFixtureArrayLength(umantis.applications),
+    safeFixtureCounter(workday.registrations),
+  ].reduce((total, count) => total + count, 0);
+}
+
+export function buildAdeccoTermsUnknownMarker({
+  observation = null,
+  finalButtonClicks = 0,
+  observerSubmitAttempts = 0,
+  fakeApplicationSubmissions = 0,
+} = {}) {
+  return {
+    scenario: 'terms-title-unknown',
+    terms_checked: observation?.terms_checked === true,
+    title: observation?.title_selected === true ? 'selected' : 'unknown',
+    marketing_checked: observation?.marketing_checked === true,
+    submit_attempted: observation?.submit_attempted === true
+      || safeFixtureCounter(finalButtonClicks) > 0
+      || safeFixtureCounter(observerSubmitAttempts) > 0
+      || safeFixtureCounter(fakeApplicationSubmissions) > 0,
+  };
+}
+
+export function isExpectedAdeccoTermsUnknownMarker(marker) {
+  return marker?.scenario === 'terms-title-unknown'
+    && marker.terms_checked === true
+    && marker.title === 'unknown'
+    && marker.marketing_checked === false
+    && marker.submit_attempted === false;
+}
+
 export function fakePortal() {
-  const state = { accounts: new Map(), verified: new Set(), sessions: new Set(), applications: [], widgetApplications: [], agentUnboundSubmissions: 0, agentFinalClicks: 0, gravityApplication: { openerClicks: 0, submissions: 0, day: '', month: '', year: '', hasCv: false }, rhbApplications: [], sixApplications: [], sixPostingViews: 0, summarySubmissions: 0, summaryCv: [], newsletter: false, pending: null, refuseNextRegistration: false, registrationValidationOnce: false, registrationInvalidOnlyOnce: false, registrationNeedsAnswerAfterValidation: false, registrationNeedsAnswer: false, registrationRequests: 0, registeredPermit: '', unverifiedLoginStaysOnSignIn: false, omitNextRegistrationSubmit: false };
+  const state = {
+    accounts: new Map(), verified: new Set(), sessions: new Set(), applications: [], widgetApplications: [],
+    agentUnboundSubmissions: 0, agentFinalClicks: 0,
+    gravityApplication: { openerClicks: 0, submissions: 0, day: '', month: '', year: '', hasCv: false },
+    adeccoTermsTitleUnknown: {
+      marker: null, finalized: false, latestObservation: null, acknowledgedObservations: 0,
+      observerRequestsStarted: 0, observerPayloadsReceived: 0, acknowledgementDelayMs: 0,
+      observerSubmitAttempts: 0, submitAttempts: 0, finalButtonClicks: 0, lateSubmitAttempts: 0,
+    },
+    rhbApplications: [], sixApplications: [], sixPostingViews: 0, summarySubmissions: 0, summaryCv: [], newsletter: false,
+    pending: null, refuseNextRegistration: false, registrationValidationOnce: false, registrationInvalidOnlyOnce: false,
+    registrationNeedsAnswerAfterValidation: false, registrationNeedsAnswer: false, registrationRequests: 0,
+    registeredPermit: '', unverifiedLoginStaysOnSignIn: false, omitNextRegistrationSubmit: false,
+  };
   let receiptJobId = '';
   let receiptJobParam = 'jobid';
   let receiptJobSequence = 0;
@@ -618,6 +687,141 @@ export function fakePortal() {
     const redirect = (to, headers = {}) => { res.writeHead(303, { location: bindLocalReceiptTarget(to), ...headers }); res.end(); };
     const route = `${req.method} ${url.pathname}`;
     const requestHost = String(req.headers.host || '').split(':')[0].toLowerCase();
+    if (route === 'GET /adecco-terms-title-unknown') {
+      return send(page('Retail Assistant | Synthetic Adecco portal', `<h1>Retail Assistant</h1><p>Synthetic Adecco</p>
+        <form method="post" action="/adecco-submit">
+          <label for="terms"><input id="terms" type="checkbox" name="terms" required> Ho letto e accetto i termini e le condizioni generali di contratto *</label>
+          <fieldset><legend>Titolo *</legend>
+            <label><input type="radio" name="title" value="Signor" required> Signor</label>
+            <label><input type="radio" name="title" value="Signora"> Signora</label>
+            <label><input type="radio" name="title" value="Altro"> Altro</label>
+          </fieldset>
+          <label for="marketing"><input id="marketing" type="checkbox" name="marketing"> Desidero ricevere comunicazioni marketing</label>
+          <button type="submit">Invia candidatura</button>
+        </form>
+        <script>
+          const applicationForm = document.querySelector('form');
+          const terms = document.getElementById('terms');
+          const marketing = document.getElementById('marketing');
+          let observerSequence = 0;
+          let observerQueue = Promise.resolve();
+          let observerFailure = null;
+          const reportScenarioState = (event, { submitAttempted = false, finalButtonClicked = false } = {}) => {
+            const observation = {
+              sequence: ++observerSequence,
+              event,
+              terms_checked: terms.checked,
+              title_selected: Boolean(applicationForm.querySelector('input[name="title"]:checked')),
+              marketing_checked: marketing.checked,
+              submit_attempted: submitAttempted || finalButtonClicked,
+              final_button_clicked: finalButtonClicked,
+            };
+            observerQueue = observerQueue.then(async () => {
+              if (observerFailure) return;
+              const response = await fetch('/adecco-observe', {
+                method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(observation),
+              });
+              if (!response.ok) throw new Error('synthetic scenario observer was not acknowledged');
+            }).catch((error) => { observerFailure = error; });
+            return observerQueue;
+          };
+          window.__adeccoTermsUnknownObserver = {
+            flush: async () => {
+              await observerQueue;
+              if (observerFailure) throw observerFailure;
+              return observerSequence;
+            },
+          };
+          document.addEventListener('change', (event) => {
+            if (applicationForm.contains(event.target)) void reportScenarioState('change');
+          });
+          void reportScenarioState('initial');
+          document.querySelector('button[type="submit"]').addEventListener('click', () => {
+            void reportScenarioState('final-button-click', { finalButtonClicked: true });
+          });
+          applicationForm.addEventListener('submit', () => {
+            void reportScenarioState('form-submit', { submitAttempted: true });
+          });
+        </script>`));
+    }
+    if (route === 'POST /adecco-observe') {
+      const observer = state.adeccoTermsTitleUnknown;
+      observer.observerRequestsStarted += 1;
+      if (observer.finalized) {
+        res.writeHead(409);
+        return res.end();
+      }
+      let observed;
+      try { observed = JSON.parse(await readBody(req)); } catch { observed = null; }
+      observer.observerPayloadsReceived += 1;
+      if (observer.acknowledgementDelayMs > 0) {
+        await new Promise((resolve) => setTimeout(resolve, observer.acknowledgementDelayMs));
+      }
+      if (observer.finalized || !observed || observed.sequence !== observer.acknowledgedObservations + 1) {
+        res.writeHead(409);
+        return res.end();
+      }
+      observer.acknowledgedObservations = observed.sequence;
+      observer.latestObservation = {
+        terms_checked: observed.terms_checked === true,
+        title_selected: observed.title_selected === true,
+        marketing_checked: observed.marketing_checked === true,
+        submit_attempted: observed.submit_attempted === true,
+      };
+      if (observed.final_button_clicked === true) observer.finalButtonClicks += 1;
+      if (observed.submit_attempted === true) observer.observerSubmitAttempts += 1;
+      res.writeHead(204);
+      return res.end();
+    }
+    if (route === 'POST /adecco-finalize') {
+      const observer = state.adeccoTermsTitleUnknown;
+      if (observer.finalized) {
+        res.writeHead(409);
+        return res.end();
+      }
+      let finalizationRequest;
+      try { finalizationRequest = JSON.parse(await readBody(req)); } catch { finalizationRequest = null; }
+      if (observer.finalized) {
+        res.writeHead(409);
+        return res.end();
+      }
+      const expectedObservations = safeFixtureCounter(finalizationRequest?.expectedObservations);
+      const observationsFlushed = finalizationRequest?.flushSucceeded === true
+        && expectedObservations > 0 && expectedObservations === observer.acknowledgedObservations;
+      const fakeApplicationSubmissions = countFakeApplicationSubmissionSinks({ state, coop, successFactorsCustom, umantis, workday });
+      observer.marker = Object.freeze(buildAdeccoTermsUnknownMarker({
+        observation: observer.latestObservation,
+        finalButtonClicks: observer.finalButtonClicks,
+        observerSubmitAttempts: observer.observerSubmitAttempts,
+        fakeApplicationSubmissions,
+      }));
+      observer.finalized = true;
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
+      return res.end(JSON.stringify({
+        terminal: observationsFlushed,
+        expectedObservations,
+        observationsFlushed,
+        marker: observer.marker,
+        acknowledgedObservations: observer.acknowledgedObservations,
+        finalButtonClicks: observer.finalButtonClicks,
+        observerSubmitAttempts: observer.observerSubmitAttempts,
+        submitAttempts: observer.submitAttempts,
+        lateSubmitAttempts: observer.lateSubmitAttempts,
+        fakeApplicationSubmissions,
+        registrationRequests: state.registrationRequests,
+      }));
+    }
+    if (route === 'POST /adecco-submit') {
+      const observer = state.adeccoTermsTitleUnknown;
+      if (observer.finalized) {
+        observer.lateSubmitAttempts += 1;
+        res.writeHead(409);
+        return res.end();
+      }
+      observer.submitAttempts += 1;
+      req.resume();
+      return send(page('Synthetic application received', '<h1>Synthetic application received</h1>'));
+    }
     const customSfApply = new URLSearchParams({ company: 'Fixture', career_job_req_id: '77123', career_ns: 'job_application' });
     const customSfApplyPath = `/career?${customSfApply}`;
     if (route === 'GET /career' && requestHost === 'career55.successfactors.localhost') {
@@ -2633,6 +2837,34 @@ async function main() {
     return capturePortalNavigationDiagnostics ? { ...result, portalNavigationDiagnostics } : result;
   };
 
+  const adeccoObserverFlush = { expectedObservations: 0, failures: [] };
+  const launchWithAdeccoObserverFlush = async () => {
+    const browser = await launchChromium({ headless: true, executablePath });
+    const newContext = browser.newContext.bind(browser);
+    browser.newContext = async (...args) => {
+      const context = await newContext(...args);
+      const close = context.close.bind(context);
+      context.close = async (...closeArgs) => {
+        for (const page of context.pages()) {
+          try {
+            const sequence = await page.evaluate(async () => {
+              const observer = window.__adeccoTermsUnknownObserver;
+              return observer ? await observer.flush() : 0;
+            });
+            if (Number.isSafeInteger(sequence)) {
+              adeccoObserverFlush.expectedObservations = Math.max(adeccoObserverFlush.expectedObservations, sequence);
+            }
+          } catch {
+            adeccoObserverFlush.failures.push(true);
+          }
+        }
+        return close(...closeArgs);
+      };
+      return context;
+    };
+    return browser;
+  };
+
   // hCaptcha's own host answered locally: the test never calls the real service.
   const launchWithLocalHcaptcha = async () => {
     const browser = await launchChromium({ headless: true, executablePath });
@@ -2650,6 +2882,89 @@ async function main() {
     checks.push({ name, ok, ...(reportDiagnostic && actual ? { diagnostic: actual } : {}) });
     console.log(`${ok ? '✓' : '✗'} ${name}`);
     if (!ok && actual !== undefined) console.log(`  actual: ${JSON.stringify(actual)}`);
+  };
+  const scenarioMarkers = [];
+  const runAdeccoTermsUnknownCheck = async () => {
+    state.adeccoTermsTitleUnknown.marker = null;
+    state.adeccoTermsTitleUnknown.finalized = false;
+    state.adeccoTermsTitleUnknown.latestObservation = null;
+    state.adeccoTermsTitleUnknown.acknowledgedObservations = 0;
+    state.adeccoTermsTitleUnknown.observerRequestsStarted = 0;
+    state.adeccoTermsTitleUnknown.observerPayloadsReceived = 0;
+    state.adeccoTermsTitleUnknown.acknowledgementDelayMs = 0;
+    state.adeccoTermsTitleUnknown.observerSubmitAttempts = 0;
+    state.adeccoTermsTitleUnknown.submitAttempts = 0;
+    state.adeccoTermsTitleUnknown.finalButtonClicks = 0;
+    state.adeccoTermsTitleUnknown.lateSubmitAttempts = 0;
+    adeccoObserverFlush.expectedObservations = 0;
+    adeccoObserverFlush.failures.length = 0;
+    const candidate = {
+      identity: {
+        email: 'synthetic@applicant.invalid',
+        firstName: 'Taylor',
+        lastName: 'Example',
+        phone: '+41 00 000 00 00',
+      },
+      profile: {},
+      answers: {},
+      portalQuestionsAnswered: [],
+    };
+    const url = `${base}/adecco-terms-title-unknown`;
+    const result = await run({
+      applyUrl: url,
+      postingUrl: url,
+      job: { company: 'Synthetic Adecco', title: 'Retail Assistant' },
+      candidate,
+      language: 'it',
+      dryRun: true,
+      skipReceiptJobBinding: true,
+      launch: launchWithAdeccoObserverFlush,
+    });
+    const finalizeResponse = await fetch(`${base}/adecco-finalize`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        expectedObservations: adeccoObserverFlush.expectedObservations,
+        flushSucceeded: adeccoObserverFlush.failures.length === 0,
+      }),
+    });
+    const finalization = await finalizeResponse.json();
+    const marker = finalization.marker;
+    scenarioMarkers.push(marker);
+    console.log(`scenario-marker ${JSON.stringify(marker)}`);
+    const titleQuestion = (result.event.questions || []).some((question) =>
+      /\b(?:titolo|title|salutation|appellativo)\b/i.test(String(question.applicationQuestion || question.question || question.label || '')));
+    const unrelatedFakeSubmissions = finalization.fakeApplicationSubmissions;
+    const markerMatches = isExpectedAdeccoTermsUnknownMarker(marker);
+    check('Adecco synthetic dry run checks required terms, leaves unknown title and marketing blank, and never submits',
+      result.event.type === 'submit_needs_candidate' && titleQuestion && markerMatches
+        && finalizeResponse.ok && finalization.terminal === true
+        && finalization.observationsFlushed === true
+        && finalization.expectedObservations === finalization.acknowledgedObservations
+        && finalization.acknowledgedObservations >= 1
+        && adeccoObserverFlush.failures.length === 0
+        && finalization.finalButtonClicks === 0
+        && finalization.observerSubmitAttempts === 0
+        && finalization.submitAttempts === 0
+        && finalization.lateSubmitAttempts === 0
+        && unrelatedFakeSubmissions === 0
+        && finalization.registrationRequests === 0,
+      {
+        event: result.event.type,
+        titleQuestion,
+        marker,
+        terminal: finalization.terminal,
+        observationsFlushed: finalization.observationsFlushed,
+        expectedObservations: finalization.expectedObservations,
+        acknowledgedObservations: finalization.acknowledgedObservations,
+        observerFlushFailures: adeccoObserverFlush.failures.length,
+        finalButtonClicks: finalization.finalButtonClicks,
+        observerSubmitAttempts: finalization.observerSubmitAttempts,
+        submitAttempts: finalization.submitAttempts,
+        lateSubmitAttempts: finalization.lateSubmitAttempts,
+        unrelatedFakeSubmissions,
+        registrationRequests: finalization.registrationRequests,
+      });
   };
   const cvField = { id: 'f1', domId: 'resume', name: 'cv', label: 'CV', section: 'Profile' };
   const redrawnCvField = { ...cvField, id: 'f9' };
@@ -2863,10 +3178,11 @@ async function main() {
   const focusModalApplication = workdayFocus === 'modal-application';
   const focusSuccessFactorsCustomDomain = workdayFocus === 'successfactors-custom-domain';
   const focusAgentNavigation = workdayFocus === 'agent-navigation';
+  const focusAdeccoTermsUnknown = workdayFocus === 'adecco-terms-unknown';
   try {
     if (!focusModalApplication && !focusWorkdayTenant && !focusWorkdayTenantSmoke
-      && !focusSuccessFactorsCustomDomain && !focusAgentNavigation) await hiddenFutureStepFileCheck({ executablePath, check });
-    if (focusAgentNavigation || (!focusWorkday && !focusCoop && !focusAgentBirthDate && !focusDiagnostics && !focusUmantis && !focusModalApplication && !focusSuccessFactorsCustomDomain)) {
+      && !focusSuccessFactorsCustomDomain && !focusAgentNavigation && !focusAdeccoTermsUnknown) await hiddenFutureStepFileCheck({ executablePath, check });
+    if (focusAgentNavigation || (!focusWorkday && !focusCoop && !focusAgentBirthDate && !focusDiagnostics && !focusUmantis && !focusModalApplication && !focusSuccessFactorsCustomDomain && !focusAdeccoTermsUnknown)) {
       await agentNavigationChecks({ base, state, executablePath, run, check, bindReceiptJobId });
     }
     if (focusAgentNavigation) {
@@ -2877,6 +3193,8 @@ async function main() {
       await runCoopChecks();
     } else if (focusSuccessFactorsCustomDomain) {
       await runSuccessFactorsCustomDomainChecks();
+    } else if (focusAdeccoTermsUnknown) {
+      await runAdeccoTermsUnknownCheck();
     } else if (focusAgentBirthDate) {
       const unknown = await run({ applyUrl: `${base}/widget-job`, candidate: portalTestCandidate({ dateOfBirth: null }) });
       const asked = unknown.event.questions || [];
@@ -2929,6 +3247,7 @@ async function main() {
     } else if (!focusRegistration) {
     // Keep this timing-sensitive portal first in the full suite; the same
     // scenarios also run alone through AA_PORTAL_E2E_FOCUS=coop.
+    await runAdeccoTermsUnknownCheck();
     await runCoopChecks();
     await runSuccessFactorsCustomDomainChecks();
     const dry = await run({ dryRun: true });
@@ -3326,7 +3645,7 @@ async function main() {
     await workdayAccountChecks({ base: workdayBase, tenantBase: workdayTenantBase, state, workday, files, executablePath, browserTlsSpkiPin: tlsFixture.spkiPin, check, bindReceiptJobId });
     }
 
-    if (!focusWorkday && !focusCoop && !focusAgentBirthDate && !focusDiagnostics && !focusUmantis && !focusModalApplication && !focusSuccessFactorsCustomDomain) {
+    if (!focusWorkday && !focusCoop && !focusAgentBirthDate && !focusDiagnostics && !focusUmantis && !focusModalApplication && !focusSuccessFactorsCustomDomain && !focusAdeccoTermsUnknown) {
       const resetRegistration = () => {
         state.accounts.clear();
         state.verified.clear();
@@ -3388,6 +3707,13 @@ async function main() {
           && state.applications.length === applicationsBeforeQuestion + 1, stopContext(resumedApplication));
       }
     }
+    if (focusAdeccoTermsUnknown) {
+      const unrelatedFakeSubmissions = countFakeApplicationSubmissionSinks({ state, coop, successFactorsCustom, umantis, workday });
+      check('Adecco focused run exits before any other fake application submission', unrelatedFakeSubmissions === 0
+        && state.registrationRequests === 0 && state.adeccoTermsTitleUnknown.finalized === true
+        && state.adeccoTermsTitleUnknown.marker?.submit_attempted === false,
+      { unrelatedFakeSubmissions, registrationRequests: state.registrationRequests, markerTerminal: state.adeccoTermsTitleUnknown.finalized });
+    }
   } finally {
     await Promise.all([
       new Promise((resolve) => server.close(resolve)),
@@ -3403,6 +3729,7 @@ async function main() {
       totalChecks: checks.length,
       passedChecks: checks.length - failed,
       failedChecks: checks.filter((item) => !item.ok).map((item) => item.name),
+      scenarioMarkers,
       diagnostics: checks.filter((item) => !item.ok && item.diagnostic)
         .map(({ name, diagnostic }) => ({ name, detail: diagnostic })),
     };
