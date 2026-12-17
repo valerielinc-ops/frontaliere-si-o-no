@@ -460,7 +460,8 @@ export function buildReviewPayload({ order, orderId = '', flow, draft, round, co
     // An empty field is classified by the kind of question (no answer yet to read the rule on).
     const portable = candidateAnswerScope(question, hasShown(shown) ? shown : undefined, nowMs) === 'candidate';
     const grouped = { ...view, group: reviewQuestionGroup({ value: shown, portable,
-      byPlatform: Boolean(defaults[question.id] || view.suggestedAnswer || view.suggested) }),
+      byPlatform: Boolean(defaults[question.id] || view.suggestedAnswer || view.suggested) && !view.answerFromMemory,
+      remembered: Boolean(view.answerFromMemory) }),
       ...(portable ? { savesToProfile: true } : {}) };
     if (question.id !== 'work_permit') return grouped;
     const { options, value } = permitQuestionView(view.options, answers.work_permit);

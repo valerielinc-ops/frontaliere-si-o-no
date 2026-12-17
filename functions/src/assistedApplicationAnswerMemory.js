@@ -124,7 +124,7 @@ function validEntries(memory, userId) {
 /**
  * The proposals for the questions of a review page: `{ [questionId]: { answer, savedAt } }`. Only the
  * candidate's own entries, in the page's language, for a question that is eligible, that the candidate has not
- * answered yet and that the answer fits (the same rule the page checks while they type).
+ * answered differently and that the answer fits (the same rule the page checks while they type).
  */
 export function answerMemoryProposals({ memory, userId, questions, locale, order = null, draft = null, answers = {}, nowMs = Date.now() } = {}) {
   const entries = validEntries(memory, String(userId || '').trim());
@@ -132,9 +132,12 @@ export function answerMemoryProposals({ memory, userId, questions, locale, order
   const out = {};
   for (const question of Array.isArray(questions) ? questions : []) {
     const id = String(question?.id ?? '');
-    if (!id || String(answers?.[id] ?? '').trim()) continue;
+    if (!id) continue;
     const key = answerMemoryKey(question, { locale, order, draft });
     const entry = key && entries[key];
+    // A question the candidate has answered differently is theirs now; the same answer, saved, keeps its origin.
+    const given = String(answers?.[id] ?? '').trim();
+    if (given && given !== entry?.answer) continue;
     if (!entry || entry.savedAt > nowMs || !validateAnswer(entry.answer, { ...question, required: false }).ok) continue;
     out[id] = { answer: entry.answer, savedAt: entry.savedAt };
   }

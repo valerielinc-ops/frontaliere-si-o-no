@@ -217,6 +217,32 @@ describe('the review page and the answer memory', () => {
     const { body } = await open(ORDER_B);
     expect(body.questions[0]).toMatchObject({ id: 'about_you_again', suggestedAnswer: 'Lavoro con metodo.', answerFromMemory: { savedAt: T0 } });
     expect(body.answers.about_you_again || '').toBe('');
+    // The candidate wrote it: «valid for all», never «filled in by us», and no platform label.
+    expect(body.questions[0]).toMatchObject({ group: 'all' });
+    expect(body.questions[0]).not.toHaveProperty('answeredByPlatform');
+    expect(body.questions[0]).not.toHaveProperty('answerProvenance');
+  });
+
+  it('keeps the origin and the group once the remembered answer is saved on the other order', async () => {
+    await saveAnswer(ORDER_A, 'Lavoro con metodo.');
+    const { body } = await open(ORDER_B);
+    expect(await handleAssistedApplicationReview({ method: 'POST', body: { t: token(ORDER_B), action: 'answers',
+      answers: { about_you_again: 'Lavoro con metodo.' }, answerQuestionSnapshots: body.answerQuestionSnapshots } }, deps(true))).toMatchObject({ status: 200 });
+    const saved = await open(ORDER_B);
+    expect(saved.body.answers.about_you_again).toBe('Lavoro con metodo.');
+    expect(saved.body.questions[0]).toMatchObject({ group: 'all', answerFromMemory: { savedAt: T0 } });
+    // A changed answer is confirmed again: the memory now holds the new text, and the page still shows it as theirs.
+    await handleAssistedApplicationReview({ method: 'POST', body: { t: token(ORDER_B), action: 'answers',
+      answers: { about_you_again: 'Una risposta diversa.' }, answerQuestionSnapshots: saved.body.answerQuestionSnapshots } }, deps(true));
+    expect(Object.values(memoryOf().entries as Record<string, any>).map((entry) => entry.answer)).toEqual(['Una risposta diversa.']);
+    expect((await open(ORDER_B)).body.questions[0]).toMatchObject({ group: 'all', suggestedAnswer: 'Una risposta diversa.' });
+  });
+
+  it('with the switch off the page is as before: no group from the memory, no origin', async () => {
+    await saveAnswer(ORDER_A, 'Lavoro con metodo.');
+    const { body } = await open(ORDER_B, false);
+    expect(body.questions[0]).toMatchObject({ group: 'only_you' });
+    expect(body.questions[0]).not.toHaveProperty('answerFromMemory');
   });
 
   it('never proposes it to another candidate', async () => {
