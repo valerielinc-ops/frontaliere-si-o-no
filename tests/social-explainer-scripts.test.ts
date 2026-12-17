@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 
-import { validateScriptFacts } from '../scripts/lib/social-explainer-facts.mjs';
+import { checkMapColours, checkShowSay, validateScriptFacts } from '../scripts/lib/social-explainer-facts.mjs';
 import {
   buildHourlyRanking,
   isCalmWeek,
@@ -30,7 +30,7 @@ import {
   loadArticlePrompt,
   parseModelScript,
 } from '../scripts/lib/social-explainer-script-article.mjs';
-import { buildBorderScript, spokenCrossing, spokenWait } from '../scripts/lib/social-explainer-script-border.mjs';
+import { buildBorderScript, mapColourSentence, spokenCrossing, spokenWait } from '../scripts/lib/social-explainer-script-border.mjs';
 import {
   buildJobScript,
   describeJob,
@@ -812,6 +812,36 @@ describe('border script: the peak hour', () => {
       const shown = JSON.stringify(script.scenes.map((s: any) => s.show));
       expect(shown).not.toMatch(/"value":0[,}]|"value":"0 |: 0 min|"0 min"/);
     }
+  });
+
+  it('the map names only a colour it really draws, the hottest one of the week', () => {
+    const map = sceneOf('map');
+    const tones = new Set(map.show.pins.map((p: any) => p.tone));
+    expect(tones.has('warn')).toBe(true);
+    expect(map.say).toMatch(/in arancione i valichi con più coda/i);
+    expect(map.say).not.toMatch(/rosso|verde/i);
+    expect(checkMapColours(map, 'map')).toEqual([]);
+    // a week with a real red crossing says red; one with only green pins says no colour at all
+    const worse = rank(historyDir({ ...BUSY_WEEK, 'chiasso-brogeda': { 7: [11, 20], 11: [0.4, 2] } }));
+    const red = buildBorderScript(input(worse)).script.scenes.find((s: any) => s.type === 'map');
+    expect(red.show.pins.some((p: any) => p.tone === 'bad')).toBe(true);
+    expect(red.say).toMatch(/in rosso i valichi con più coda/i);
+    expect(checkMapColours(red, 'map')).toEqual([]);
+    expect(mapColourSentence([{ tone: 'ok' }, { tone: 'ok' }])).not.toMatch(/verde|arancione|rosso/i);
+  });
+
+  it('the colour check: a named colour needs a pin of that tone, «tutti verdi» needs all green, other colours are refused', () => {
+    const pins = (...tones: string[]) => tones.map((tone, i) => ({ place: `p${i}`, tone }));
+    const map = (say: string, ...tones: string[]) => ({ type: 'map', say, show: { title: 't', pins: pins(...tones) } });
+    expect(checkMapColours(map('In arancione i valichi con più coda.', 'warn', 'ok'), 'm')).toEqual([]);
+    expect(checkMapColours(map('Più è rosso più è lunga la coda.', 'warn', 'ok'), 'm')[0]).toMatch(/nomina il rosso/);
+    expect(checkMapColours(map('In verde i valichi calmi.', 'warn', 'warn'), 'm')[0]).toMatch(/nomina il verde/);
+    expect(checkMapColours(map('Sono tutti verdi.', 'ok', 'warn'), 'm').join(' ')).toMatch(/tutti verdi/);
+    expect(checkMapColours(map('Sono tutti verdi.', 'ok', 'ok'), 'm')).toEqual([]);
+    expect(checkMapColours(map('In giallo i valichi lenti.', 'warn'), 'm')[0]).toMatch(/giallo/);
+    // reaches the blocking validator
+    const script = { scenes: [map('Più è rosso più è lunga la coda.', 'warn', 'ok')] };
+    expect(checkShowSay(script).join(' ')).toMatch(/nomina il rosso/);
   });
 
   it('a pin for a wait under a minute carries no number', () => {

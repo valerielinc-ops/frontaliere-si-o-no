@@ -336,6 +336,32 @@ const stringsOf = (node) => (node && typeof node === 'object'
   ? Object.values(node).flatMap(stringsOf)
   : typeof node === 'string' ? [node] : []);
 
+// A colour the voice names on a map is a colour the map draws: ok green, warn orange, bad red (the kit's tones).
+const COLOUR_WORDS = [
+  [/(?<![\p{L}])verd[ei](?![\p{L}])/iu, 'ok', 'verde'],
+  [/(?<![\p{L}])arancion[ei](?![\p{L}])/iu, 'warn', 'arancione'],
+  [/(?<![\p{L}])ross[oaie](?![\p{L}])/iu, 'bad', 'rosso'],
+];
+const OTHER_COLOURS = /(?<![\p{L}])(?:giall[oaie]|blu|viola|azzurr[oaie]|grigi[oaie]|ner[oaie]|bianc[oaih]+|rosa|marrone)(?![\p{L}])/iu;
+
+/**
+ * On a map scene, the colours the voice names must be tones present on the pins; «tutti verdi» needs every pin green.
+ * @returns {string[]}
+ */
+export function checkMapColours(scene, label) {
+  if (scene?.type !== 'map' || !Array.isArray(scene.show?.pins)) return [];
+  const say = String(scene.say ?? '');
+  const tones = new Set(scene.show.pins.map((pin) => pin?.tone ?? 'ok'));
+  const errors = [];
+  for (const [pattern, tone, word] of COLOUR_WORDS) {
+    if (pattern.test(say) && !tones.has(tone)) errors.push(`${label}: la voce nomina il ${word} ma nessun segnaposto della mappa è di quel colore (${[...tones].join(', ')}): di' solo i colori che si vedono.`);
+  }
+  const other = OTHER_COLOURS.exec(say);
+  if (other) errors.push(`${label}: la voce nomina il colore «${other[0]}», che la mappa non usa (solo verde, arancione, rosso).`);
+  if (/tutti verdi/i.test(say) && [...tones].some((tone) => tone !== 'ok')) errors.push(`${label}: la voce dice «tutti verdi» ma la mappa ha segnaposto non verdi.`);
+  return errors;
+}
+
 /**
  * What the card shows must be what the voice says, scene by scene:
  *  - a shown value of 0 is never right (a wait under a minute is «< 1 min»);
@@ -346,6 +372,7 @@ const stringsOf = (node) => (node && typeof node === 'object'
 export function checkShowSay(script) {
   const errors = [];
   (script?.scenes ?? []).forEach((scene, index) => {
+    errors.push(...checkMapColours(scene, `scena ${index + 1} (${scene?.type})`));
     if (!VALUE_SCENES.has(scene?.type)) return;
     const label = `scena ${index + 1} (${scene.type})`;
     const say = String(scene.say ?? '');

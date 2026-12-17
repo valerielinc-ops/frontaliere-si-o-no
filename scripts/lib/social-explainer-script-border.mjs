@@ -68,6 +68,21 @@ export function spokenCrossing(slug, displayName) {
   return { short, full: entry.full ?? short, town: entry.town ?? short, map: entry.map === undefined ? null : entry.map };
 }
 
+/** The colour the kit draws for a tone (ok green, warn orange, bad red): what the voice may name. */
+export const TONE_COLOR_WORD = Object.freeze({ ok: 'verde', warn: 'arancione', bad: 'rosso' });
+const TONE_RANK = Object.freeze({ ok: 0, warn: 1, bad: 2 });
+
+/**
+ * What the map says about colour, true for THIS week's pins: the hottest colour that is really on the map. When
+ * every pin is green there is no colour to name, and the sentence says nothing about it.
+ */
+export function mapColourSentence(pins) {
+  const hottest = pins.reduce((best, pin) => (TONE_RANK[pin.tone] > TONE_RANK[best] ? pin.tone : best), 'ok');
+  return hottest === 'ok'
+    ? "Sulla mappa, i valichi dove si aspetta di più all'ora peggiore."
+    : `Sulla mappa, in ${TONE_COLOR_WORD[hottest]} i valichi con più coda.`;
+}
+
 export function waitTone(minutes) {
   if (minutes < 3) return 'ok';
   if (minutes < 8) return 'warn';
@@ -163,7 +178,7 @@ function buildPeakScenes({ rows, namesOf, weekStart }) {
     { type: 'hook', say: hook.say, show: { kicker: hook.kicker, title: hook.title } },
     {
       type: 'map',
-      say: `Sulla mappa, più è rosso più è lunga la coda.${shared ? ` ${shared.count} su ${rows.length} toccano il massimo ${spokenHour(shared.hour)}.` : ''}`,
+      say: `${mapColourSentence(pins)}${shared ? ` ${shared.count} su ${rows.length} toccano il massimo ${spokenHour(shared.hour)}.` : ''}`,
       show: { title: 'Ora di punta, giorni feriali', pins },
     },
     {
