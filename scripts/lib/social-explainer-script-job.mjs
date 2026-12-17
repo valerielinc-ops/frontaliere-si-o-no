@@ -22,6 +22,7 @@ import { createHash } from 'node:crypto';
 
 import {
   capitalizeFirst,
+  countWords,
   firstWords,
   fitWords,
   shortJobRole,
@@ -29,7 +30,7 @@ import {
   speakablePlace,
   speakable,
 } from './social-explainer-speech.mjs';
-import { scriptEnvelope } from './social-explainer-script.mjs';
+import { SCRIPT_WORDS, scriptEnvelope } from './social-explainer-script.mjs';
 
 const SITE_URL = 'https://frontaliereticino.ch';
 const ORDINALS = Object.freeze(['primo', 'secondo', 'terzo', 'quarto', 'quinto']);
@@ -84,11 +85,11 @@ const FOLLOWS = Object.freeze([
   'Cerchi lavoro oltreconfine? Segui il profilo, ogni giorno una nuova classifica.',
 ]);
 const OUTROS = Object.freeze([
-  { question: 'Quale di queste ti interessa?', say: 'Quale di queste offerte ti interessa? Scrivilo nei commenti. Le trovi tutte sul sito, link in bio.' },
-  { question: 'Che lavoro cerchi tu?', say: 'Tu che lavoro cerchi? Dimmelo nei commenti. Le offerte complete sono sul sito, link in bio.' },
-  { question: 'Quale posto ti ha sorpreso?', say: 'Quale posto ti ha sorpreso di più? Dimmelo nei commenti. Gli annunci li trovi con il link in bio.' },
-  { question: 'Lo mandi a chi cerca lavoro?', say: 'Conosci qualcuno che cerca lavoro? Mandagli questo video. Tutte le offerte sono sul sito, link in bio.' },
-  { question: 'Qual è il tuo settore?', say: 'In che settore lavori tu? Scrivilo nei commenti. Le offerte complete le trovi sul sito, link in bio.' },
+  { question: 'Quale di queste ti interessa?', say: 'Quale di queste offerte ti interessa? Scrivilo nei commenti.' },
+  { question: 'Che lavoro cerchi tu?', say: 'Tu che lavoro cerchi? Dimmelo nei commenti.' },
+  { question: 'Quale posto ti ha sorpreso?', say: 'Quale posto ti ha sorpreso di più? Dimmelo nei commenti.' },
+  { question: 'Lo mandi a chi cerca lavoro?', say: 'Conosci qualcuno che cerca lavoro? Mandagli questo video.' },
+  { question: 'Qual è il tuo settore?', say: 'In che settore lavori tu? Scrivilo nei commenti.' },
 ]);
 
 // ── salary ─────────────────────────────────────────────────────────────────
@@ -177,11 +178,12 @@ function subtitleOf(item) {
 /** The employer name often says the place already («Aziende Industriali di Lugano»): then «a Lugano» is dropped. */
 const placeInCompany = (item) => Boolean(item.place) && item.spokenCompany.toLowerCase().includes(item.place.toLowerCase());
 
-const placePhrase = (item) => (item.place ? `, a ${item.place}` : '');
-
-/** One countdown line: «Quinto: operatore di produzione, a Lugano.» — no agreement to get wrong. */
-function countdownLine(rank, item) {
-  return `${capitalizeFirst(ORDINALS[rank - 1])}: ${item.role}${placePhrase(item)}.`;
+/**
+ * One countdown line: «Quinto: operatore di produzione.» — the place stays on the card; no agreement to get wrong.
+ * `withPlace` adds «, a Lugano», only when the script would otherwise be too short.
+ */
+function countdownLine(rank, item, withPlace = false) {
+  return `${capitalizeFirst(ORDINALS[rank - 1])}: ${item.role}${withPlace && item.place ? `, a ${item.place}` : ''}.`;
 }
 
 /** A sentence about the winner that never mis-agrees in gender. */
@@ -229,7 +231,7 @@ export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YES
     const holder = salary.item;
     scenes.push({
       type: 'number',
-      say: `Eccolo, al ${ORDINALS[rank - 1]} posto: ${holder.role}${placePhrase(holder)}. Lo stipendio dichiarato arriva fino a ${salary.thousands} mila franchi l'anno.`,
+      say: `Eccolo, al ${ORDINALS[rank - 1]} posto: ${holder.role}. Lo stipendio dichiarato arriva fino a ${salary.thousands} mila franchi l'anno.`,
       show: {
         label: 'Stipendio dichiarato, fino a',
         value: salary.rounded,
@@ -257,7 +259,7 @@ export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YES
 
   scenes.push({
     type: 'document',
-    say: `In cima c'è questo annuncio. ${winnerSentence(winner, day)} È quello che ha raccolto più visite${yesterday ? ' ieri' : ' sul sito'}.`,
+    say: `${winnerSentence(winner, day)} È il più visto${yesterday ? ' ieri' : ' sul sito'}.`,
     show: {
       title: fitWords(capitalizeFirst(winner.role), 40),
       lines: [winner.spokenCompany, winner.place && !placeInCompany(winner) && `a ${winner.place}`].filter(Boolean).map((l) => fitWords(l, 64)),
@@ -267,7 +269,7 @@ export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YES
   if (winner.views > 0 && yesterday) {
     scenes.push({
       type: 'number',
-      say: `Il primo posto ha avuto ${winner.views} visite ieri. Più di tutti gli altri annunci.`,
+      say: `Il primo posto ha avuto ${winner.views} visite ieri.`,
       show: { label: 'Visite ieri al primo posto', value: winner.views, unit: 'visite' },
     });
   }
@@ -275,7 +277,7 @@ export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YES
   const podium = ranked.slice(0, 3);
   scenes.push({
     type: 'recap',
-    say: `In breve, il podio: ${podium.map((item) => item.role).join(', ')}.`.replace(/, ([^,]+)\.$/u, ' e $1.'),
+    say: 'In breve, ecco il podio da ricordare.',
     show: {
       title: 'Il podio',
       rows: podium.map((item, i) => ({ badge: String(i + 1), text: capitalizeFirst(firstWords(item.role, 4)) })),
@@ -283,6 +285,26 @@ export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YES
   });
   const outro = pick(OUTROS, day, 'job-outro');
   scenes.push({ type: 'outro', say: outro.say, show: { question: outro.question, cta: 'Tutte le offerte: link in bio' } });
+
+  // The base script is short on purpose (every video must fit in a story). When the picks have very short roles it can
+  // fall under the minimum: give back, one at a time, what the base left out, and stop as soon as it is long enough.
+  const total = () => scenes.reduce((sum, scene) => sum + countWords(scene.say), 0);
+  const enough = SCRIPT_WORDS.min + 12;
+  const sceneOf = (type) => scenes.find((scene) => scene.type === type);
+  const giveBack = [
+    () => { const r = sceneOf('ranking'); r.say = [intro, ...[...ranked.keys()].reverse().map((i) => countdownLine(i + 1, ranked[i], true))].join(' '); },
+    () => { const d = sceneOf('document'); d.say = `In cima c'è questo annuncio. ${d.say}`; },
+    () => { const o = sceneOf('outro'); o.say = `${o.say} Le offerte complete sono sul sito, link in bio.`; },
+    () => { const d = sceneOf('document'); d.say = `${d.say} Lo trovi sul sito.`; },
+    () => { const f = sceneOf('follow'); f.say = `${f.say} Domani una nuova classifica.`; },
+    () => { const r = sceneOf('recap'); r.say = `In breve, il podio: ${podium.map((item) => item.role).join(', ')}.`.replace(/, ([^,]+)\.$/u, ' e $1.'); },
+  ];
+  for (const restore of giveBack) {
+    if (total() >= enough) break;
+    const snapshot = scenes.map((scene) => scene.say);
+    restore();
+    if (total() > SCRIPT_WORDS.max || scenes.some((scene) => countWords(scene.say) > MAX_SAY_WORDS)) scenes.forEach((scene, i) => { scene.say = snapshot[i]; });
+  }
 
   for (const scene of scenes) {
     const count = scene.say.trim().split(/\s+/u).length;

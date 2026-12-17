@@ -31,6 +31,7 @@ import {
   tiktokUrl,
 } from './tiktok-links.mjs';
 import {
+  EXPLAINER_TRACE_KEYS,
   buildQueueEntry,
   isConfirmedInLedger,
   isPublishedForKindDay,
@@ -48,13 +49,54 @@ const CAMPAIGNS = Object.freeze({
   tiktok: { article: TIKTOK_CAMPAIGN_ARTICLE, job: TIKTOK_CAMPAIGN_JOB, border: TIKTOK_CAMPAIGN_BORDER },
 });
 
+const text = (value) => {
+  if (typeof value !== 'string' && typeof value !== 'number') return null;
+  const clean = String(value).replace(/\s+/g, ' ').trim();
+  return clean && clean.length <= 120 ? clean : null;
+};
+
+/**
+ * One line on how the checks of a built video went: `ok · 14/14 bloccanti` plus
+ * the advisory checks that did not pass. `null` when the kit gave no report.
+ */
+export function summarizeChecks(qa) {
+  if (!qa || !Array.isArray(qa.checks) || qa.checks.length === 0) return null;
+  const blocking = qa.checks.filter((c) => !c?.advisory);
+  const passed = blocking.filter((c) => c?.ok).length;
+  const advisoryFailed = qa.checks.filter((c) => c?.advisory && c?.ok === false).length;
+  return `${qa.ok === false || passed < blocking.length ? 'non ok' : 'ok'} · ${passed}/${blocking.length} bloccanti${advisoryFailed ? ` · ${advisoryFailed} avvisi` : ''}`;
+}
+
+/**
+ * What identifies HOW a video was made, read from what `buildExplainer` returned
+ * (the kit fills what it knows; whatever is absent is `null`): kit version, voice
+ * and its direction, the hook's motif and type, and the outcome of the checks.
+ * Written to the queue, the ledger and the slot record to compare videos later.
+ *
+ * @param {{ video?: object, script?: object }} input
+ * @returns {Record<string, string|null>}
+ */
+export function explainerTrace({ video = {}, script = null } = {}) {
+  const voice = video?.voice;
+  const trace = {
+    kitVersion: text(video?.kitVersion ?? video?.kit?.version ?? video?.qa?.kitVersion),
+    voiceId: text(video?.voiceId ?? (typeof voice === 'string' ? voice : voice?.id) ?? video?.qa?.voice),
+    voiceDirection: text(video?.voiceDirection ?? voice?.direction ?? voice?.directionVersion ?? video?.qa?.voiceDirection),
+    hookMotif: text(video?.hookMotif ?? video?.qa?.hookMotif ?? script?.scenes?.[0]?.show?.motif),
+    hookType: text(video?.hookType ?? video?.qa?.hookType),
+    qaOutcome: text(video?.qaOutcome ?? summarizeChecks(video?.qa)),
+  };
+  return Object.fromEntries(EXPLAINER_TRACE_KEYS.map((key) => [key, trace[key] ?? null]));
+}
+
 /** Creative metadata copied into every ledger row, per channel. */
-export function explainerLedgerFields(channel) {
+export function explainerLedgerFields(channel, trace = null) {
   const common = {
     creativeId: EXPLAINER_VARIANT,
     creativeBaseId: 'explainer',
     creativeVariant: EXPLAINER_VARIANT,
     creativeLabel: EXPLAINER_LABEL,
+    ...Object.fromEntries(EXPLAINER_TRACE_KEYS.map((key) => [key, trace?.[key] ?? null])),
   };
   if (channel === 'instagram') {
     return {
@@ -62,7 +104,8 @@ export function explainerLedgerFields(channel) {
       creativeObjective: 'follow',
       primaryMetric: 'follows',
       engagementMechanic: 'profile-follow',
-      hookType: 'question-or-myth',
+      // the Instagram cohorts already group on hookType: until the kit reports the real one, keep the legacy value
+      hookType: trace?.hookType ?? 'question-or-myth',
       attentionMechanic: 'animated-explainer',
       engagementLoop: 'follow-then-comment',
       followUpFormat: 'none',
@@ -92,14 +135,14 @@ function taggedUrl(channel, url, kind, id) {
  * @param {{ channel: 'instagram'|'tiktok', kind: 'article'|'job'|'border', day: string,
  *   items: Array<{ id: string, url: string, views?: number }> }} input
  */
-export function buildExplainerLedgerEntries({ channel, kind, day, items }) {
+export function buildExplainerLedgerEntries({ channel, kind, day, items, trace = null }) {
   return items.map((item) => ({
     id: item.id,
     kind,
     url: taggedUrl(channel, item.url, kind, item.id),
     day,
     ...(Number.isFinite(item.views) ? { views: item.views } : {}),
-    ...explainerLedgerFields(channel),
+    ...explainerLedgerFields(channel, trace),
   }));
 }
 
@@ -154,17 +197,19 @@ export function buildExplainerCaption({ channel, script, lines = [] }) {
  *   coverUrl: string, video: { url: string, bytes: number, sha256: string, durationMs: number, width: number, height: number },
  *   ledgerEntries: object[], now?: number|Date }} input
  */
-export function buildExplainerQueueEntry({ channel, kind, day, caption, coverUrl, video, ledgerEntries, now }) {
-  return buildQueueEntry({
+export function buildExplainerQueueEntry({ channel, kind, day, caption, coverUrl, video, ledgerEntries, trace = null, story = false, now }) {
+  const entry = buildQueueEntry({
     channel,
     kind,
     day,
     caption,
     imageUrls: [coverUrl],
-    video: { ...video, creativeVariant: EXPLAINER_VARIANT },
+    video: { ...video, creativeVariant: EXPLAINER_VARIANT, ...(trace ? { explainer: trace } : {}) },
     ledgerEntries,
     ...(now === undefined ? {} : { now }),
   });
+  // `story: true` marks the video as also meant for a story (SOCIAL_STORY_MODE=live); a reader that does not know it ignores it
+  return story ? { ...entry, story: true } : entry;
 }
 
 /**

@@ -8,10 +8,12 @@ import YAML from 'yaml';
 import { PLAIN_WORD_RC_KEYS, RC_TO_ENV } from '../scripts/load-rc-env.mjs';
 import {
   DEFAULT_SOCIAL_EXPLAINER_MODE,
+  DEFAULT_SOCIAL_STORY_MODE,
   explainerReplacesLegacy,
   gateLegacy,
   gateRun,
   resolveSocialExplainerMode,
+  resolveSocialStoryMode,
 } from '../scripts/lib/social-explainer-mode.mjs';
 import {
   aiLabelOptions,
@@ -49,6 +51,16 @@ describe('SOCIAL_EXPLAINER_MODE', () => {
     expect(RC_TO_ENV.SOCIAL_EXPLAINER_MODE).toEqual(['SOCIAL_EXPLAINER_MODE']);
     expect(RC_TO_ENV.SOCIAL_EXPLAINER_VOICE_PROVIDER).toEqual(['SOCIAL_EXPLAINER_VOICE_PROVIDER']);
     expect(PLAIN_WORD_RC_KEYS.has('SOCIAL_EXPLAINER_VOICE_PROVIDER')).toBe(true);
+  });
+
+  it('SOCIAL_STORY_MODE: off by default, only off | dry | live, loaded from Remote Config', () => {
+    expect(DEFAULT_SOCIAL_STORY_MODE).toBe('off');
+    for (const value of [undefined, '', 'maybe', 'true']) expect(resolveSocialStoryMode({ SOCIAL_STORY_MODE: value } as never)).toBe('off');
+    expect(resolveSocialStoryMode({ SOCIAL_STORY_MODE: ' Live ' } as never)).toBe('live');
+    expect(resolveSocialStoryMode({ SOCIAL_STORY_MODE: 'dry' } as never)).toBe('dry');
+    expect(RC_TO_ENV.SOCIAL_STORY_MODE).toEqual(['SOCIAL_STORY_MODE']);
+    // off / dry / live are under six characters: the loader never masks them, like SOCIAL_EXPLAINER_MODE
+    expect(PLAIN_WORD_RC_KEYS.has('SOCIAL_STORY_MODE')).toBe(false);
   });
 
   it('the legacy workflows stand down on a SCHEDULE with live, and only then', () => {

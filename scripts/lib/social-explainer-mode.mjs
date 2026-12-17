@@ -39,6 +39,26 @@ export function resolveSocialExplainerMode(env = process.env) {
 }
 
 /**
+ * SOCIAL_STORY_MODE (Remote Config, off | dry | live, default off): every explainer video also goes out as a story
+ * (60 s at most). The queue entry and the slot record of the video carry `story: true`; the robot flow that posts the
+ * story is a separate piece of work and ignores nothing it does not know.
+ *
+ *   off   nothing changes: no `story` field anywhere.
+ *   dry   the slot record says `story: true` and the video must fit in a story (duration check); the queue entry
+ *         stays as it is, so nothing can reach a story.
+ *   live  as dry, and the queue entry carries `story: true` too.
+ */
+export const SOCIAL_STORY_MODES = Object.freeze(['off', 'dry', 'live']);
+export const DEFAULT_SOCIAL_STORY_MODE = 'off';
+export const SOCIAL_STORY_MODE_ENV = 'SOCIAL_STORY_MODE';
+
+/** @returns {'off'|'dry'|'live'} */
+export function resolveSocialStoryMode(env = process.env) {
+  const raw = String(env?.[SOCIAL_STORY_MODE_ENV] ?? '').trim().toLowerCase();
+  return SOCIAL_STORY_MODES.includes(raw) ? /** @type {any} */ (raw) : DEFAULT_SOCIAL_STORY_MODE;
+}
+
+/**
  * Whether a legacy slide workflow must stand down. Only scheduled runs defer:
  * a manual dispatch stays a deliberate owner action and is never silenced.
  *

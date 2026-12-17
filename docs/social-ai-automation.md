@@ -498,6 +498,20 @@ video. The creative variant is `explainer-v1`. Rollback is `SOCIAL_EXPLAINER_MOD
   the queues. When one platform already has the slot, the recovery pass queues the
   missing one from that record: same url, same sha256, same script, nothing rebuilt
   or re-uploaded.
+- **Stories.** Every video also goes out as a story (60 s): at most 145 spoken words, set in one file
+  (`scripts/lib/social-explainer-limits.json`). With Remote Config `SOCIAL_STORY_MODE` (`off` | `dry` |
+  `live`, default `off`) the slot record (`dry`, `live`) and the queue entry (`live`) carry `story: true`;
+  the robot ignores it until its story flow exists. A built video longer than 58 s fails when the switch
+  is not `off`.
+- **Traceability.** The queue video metadata (`video.explainer`), every ledger row and the
+  slot record carry `kitVersion`, `voiceId`, `voiceDirection`, `hookMotif`, `hookType` and a short
+  `qaOutcome` of the checks, read from what `buildExplainer` returns and `null` where the kit says
+  nothing. Existing readers (GA4 attribution, Insights, the robot) ignore the new keys; the Instagram
+  `hookType` keeps its legacy value until the kit reports the real one.
+- **One path.** `tests/social-explainer-single-path.test.ts` fails when a social script other than the
+  kit imports a speech synthesiser or composes a voiced video. The old slide / `answer-voice-v1`
+  files are listed there as exceptions with a removal date. Procedure for every change:
+  `.agents/skills/social-explainer/SKILL.md`.
 - **Voices.** Free options only (local models with a commercial licence or free tiers
   that allow commercial use); the single paid exception is OpenAI. The workflow
   depends on no fal.ai, ElevenLabs, MiniMax, Together or Mistral key: the voice
@@ -508,6 +522,22 @@ video. The creative variant is `explainer-v1`. Rollback is `SOCIAL_EXPLAINER_MOD
   `80%` = «ottanta per cento»). A rejected article script is sent back to the model
   with the exact errors twice, then the next ranked article is tried (three at
   most), then the run fails. Nothing unverified is built.
+- **Meaning check (articles, blocking).** The fact validator proves that numbers,
+  dates and acronyms are in the source, not that a sentence still means what the
+  source says. After it passes, a second model call, separate from the writer's and
+  blind to its reasoning, receives the source and the numbered claims (every factual
+  sentence of the voice and every statement on a card; questions, invitations to
+  follow and the outro are excluded by rule) and rules on each: `sostenuta`,
+  `non sostenuta` or `condizione mancante`, with a literal quotation. The code checks
+  that the quotation is really in the source (normalised, at least 14 characters);
+  if it is not, the claim counts as `non sostenuta`. Every verdict other than
+  `sostenuta` goes back to the writer as an error of the existing correction round.
+  An unavailable provider, an invalid reply (asked once more) or the missing
+  reviewer stop the video: there is no silent pass. Writing and reviewing share one
+  Codex reservation and one ceiling of 18 model calls per run. The same call scores
+  the three hooks (concreteness, stakes, surprise) and the best hook the source
+  supports opens the video (the writer's choice wins ties). Verdicts are saved in
+  `meaning.json` of the proof artifact and in the slot record.
 - **No slide fallback.** A video that cannot be built raises one deduplicated
   issue and is retried by the recovery cron; the slides are not published instead.
 - **Disclosure.** The video carries a synthetic voice: the robot switches on each

@@ -24,12 +24,13 @@ import { buildArticleScript } from './social-explainer-script-article.mjs';
 import { buildJobScript, describeJob } from './social-explainer-script-job.mjs';
 import { buildBorderScript } from './social-explainer-script-border.mjs';
 import { validateScriptFacts } from './social-explainer-facts.mjs';
-import { validateScriptStructure } from './social-explainer-script.mjs';
+import { VIDEO_LIMITS, validateScriptStructure } from './social-explainer-script.mjs';
 import {
   EXPLAINER_VARIANT,
   buildExplainerCaption,
   buildExplainerLedgerEntries,
   buildExplainerQueueEntry,
+  explainerTrace,
   recentSourceIds,
   slotStatus,
 } from './social-explainer-publish.mjs';
@@ -95,6 +96,7 @@ async function scriptForArticle({ deps, day, now, log }) {
     day,
     fetchSource: deps.article.fetchSource,
     generate: deps.article.generate,
+    verify: deps.article.verify,
     prompt: deps.article.prompt,
     log,
   });
@@ -102,6 +104,7 @@ async function scriptForArticle({ deps, day, now, log }) {
   return {
     script: result.script,
     attempts: result.attempts,
+    meaning: result.meaning,
     sourceText: result.source.text,
     allowedNumbers: [],
     ledgerItems: [{ id: pick.slug, url: `${SITE_URL}${pick.path}/`, views: pick.views }],
@@ -208,12 +211,23 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
     log(`✖ ${kind}-${slotDay}: video non costruito: ${error.message}`);
     return { ...base, status: 'failed', reason: `video: ${error.message}`, errors: [error.message] };
   }
-  await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts });
-  log(`🎬 ${kind}-${slotDay}: ${video.durationMs} ms, ${video.bytes} byte, voce ${video.voice ?? '?'}`);
+  // Every video also goes out as a story, which takes 60 s at most: with the story switch on, a longer video is a
+  // failure of the script (fix the cause), never a trimmed or silently skipped story.
+  const storyMode = deps.storyMode ?? 'off';
+  if (storyMode !== 'off' && video.durationMs > VIDEO_LIMITS.storyMaxSeconds * 1000) {
+    const reason = `video: dura ${(video.durationMs / 1000).toFixed(1)} s, oltre i ${VIDEO_LIMITS.storyMaxSeconds} s di una storia`;
+    log(`✖ ${kind}-${slotDay}: ${reason}`);
+    await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts, meaning: built.meaning });
+    return { ...base, status: 'failed', reason, errors: [reason] };
+  }
+  await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts, meaning: built.meaning });
+  log(`🎬 ${kind}-${slotDay}: ${video.durationMs} ms, ${video.bytes} byte, voce ${video.voice?.id ?? video.voice ?? '?'}`);
 
   if (!live) return { ...base, status: 'built', outDir, video, script: built.script };
 
   const channels = [];
+  // how this video was made (kit, voice and direction, hook, outcome of the checks): null where the kit says nothing
+  const trace = explainerTrace({ video, script: built.script });
   const record = {
     version: 1,
     kind,
@@ -223,6 +237,10 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
     ledgerItems: built.ledgerItems,
     lines: built.lines ?? [],
     video: { bytes: video.bytes, sha256: video.sha256, durationMs: video.durationMs, width: video.width, height: video.height },
+    trace,
+    ...(storyMode !== 'off' ? { story: true } : {}),
+    // the verdicts of the meaning check (articles only): what the source says about every claim of the video
+    ...(built.meaning ? { meaning: built.meaning } : {}),
     urls: {},
   };
   try {
@@ -235,7 +253,7 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
       // written before the queue entry: a failure from here on is recovered with this very video
       record.urls[channel] = { video: videoUrl, cover: coverUrl };
       deps.manifest?.save?.(record);
-      const ledgerEntries = buildExplainerLedgerEntries({ channel, kind, day: slotDay, items: built.ledgerItems });
+      const ledgerEntries = buildExplainerLedgerEntries({ channel, kind, day: slotDay, items: built.ledgerItems, trace });
       const caption = buildExplainerCaption({ channel, script: built.script, lines: built.lines });
       const entry = buildExplainerQueueEntry({
         channel,
@@ -247,6 +265,8 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
           url: videoUrl, bytes: video.bytes, sha256: video.sha256, durationMs: video.durationMs, width: video.width, height: video.height,
         },
         ledgerEntries,
+        trace,
+        story: storyMode === 'live',
         now,
       });
       deps.enqueue(channel, entry, now);
@@ -273,7 +293,9 @@ async function reuseVideo({ base, kind, slotDay, manifest, reusable, missing, de
         caption: buildExplainerCaption({ channel, script: manifest.script, lines: manifest.lines }),
         coverUrl: urls.cover,
         video: { url: urls.video, ...manifest.video },
-        ledgerEntries: buildExplainerLedgerEntries({ channel, kind, day: slotDay, items: manifest.ledgerItems }),
+        ledgerEntries: buildExplainerLedgerEntries({ channel, kind, day: slotDay, items: manifest.ledgerItems, trace: manifest.trace ?? null }),
+        trace: manifest.trace ?? null,
+        story: deps.storyMode === 'live',
         now,
       });
       deps.enqueue(channel, entry, now);

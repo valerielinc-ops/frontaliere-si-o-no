@@ -8,6 +8,8 @@
  * so that it can fail early, with errors a model can act on, and so its tests
  * need no kit on disk. The kit validates again at build time.
  */
+import { readFileSync } from 'node:fs';
+
 import { countWords } from './social-explainer-speech.mjs';
 
 export const EXPLAINER_SCRIPT_VERSION = 1;
@@ -16,11 +18,16 @@ export const EXPLAINER_KINDS = Object.freeze(['article', 'job', 'border']);
 export const SCENE_TYPES = Object.freeze([
   'hook', 'number', 'compare', 'percent', 'date', 'steps', 'document', 'map', 'ranking', 'follow', 'recap', 'outro',
 ]);
-/** Words pronounced in the whole video (contract: 110–200). */
-export const SCRIPT_WORDS = Object.freeze({ min: 110, max: 200 });
+/**
+ * The length of a video lives in ONE file (social-explainer-limits.json): every video is also a story, 60 s at most.
+ * The kit's contract allows more (110–200 words); this is the stricter limit of the pipeline.
+ */
+export const VIDEO_LIMITS = Object.freeze(JSON.parse(readFileSync(new URL('./social-explainer-limits.json', import.meta.url), 'utf8')));
+/** Words pronounced in the whole video. */
+export const SCRIPT_WORDS = Object.freeze({ min: VIDEO_LIMITS.spokenWords.min, max: VIDEO_LIMITS.spokenWords.max });
 export const SCENES_RANGE = Object.freeze({ min: 6, max: 10 });
 /** Article scripts are written to a tighter target than the contract allows. */
-export const ARTICLE_WORDS = Object.freeze({ min: 120, max: 190 });
+export const ARTICLE_WORDS = Object.freeze({ min: VIDEO_LIMITS.articleMinSpokenWords, max: VIDEO_LIMITS.spokenWords.max });
 export const ARTICLE_MIN_DISTINCT_TYPES = 5;
 export const MAX_SENTENCE_WORDS = 24;
 /** What an article video must be: a hook of at most 10 words, sentences of at most 14, 8–9 scenes, a big number. */
@@ -157,7 +164,9 @@ export function validateScriptStructure(script, { words = SCRIPT_WORDS, minDisti
   if (scenes.slice(1, -1).some((s) => s?.type === 'hook' || s?.type === 'outro')) errors.push('hook e outro compaiono una sola volta, all\'inizio e alla fine');
 
   const total = scriptWordCount(script);
-  if (total < words.min || total > words.max) errors.push(`il parlato deve avere da ${words.min} a ${words.max} parole (ora ${total})`);
+  if (total < words.min || total > words.max) {
+    errors.push(`il parlato deve avere da ${words.min} a ${words.max} parole (ora ${total})${total > words.max ? `: oltre ${words.max} il video supera i ${VIDEO_LIMITS.storyMaxSeconds} secondi e non entra in una storia` : ''}`);
+  }
   const distinct = new Set(scenes.map((s) => s?.type)).size;
   if (distinct < minDistinctTypes) errors.push(`servono almeno ${minDistinctTypes} tipi di scena diversi (ora ${distinct})`);
 

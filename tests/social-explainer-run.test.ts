@@ -152,6 +152,7 @@ function makeWorld({ ga = true, kitFails = false, scriptFails = false } = {}) {
   const built: string[] = [];
   const uploads: string[] = [];
   const manifests = new Map<string, any>();
+  const saved: Record<string, any>[] = [];
   const alarm = { raise: vi.fn(async () => {}), resolve: vi.fn(async () => {}) };
   const buildExplainer = vi.fn(async (script: { id: string }, { outDir }: { outDir: string }) => {
     if (kitFails) throw new Error('chrome did not start');
@@ -167,12 +168,13 @@ function makeWorld({ ga = true, kitFails = false, scriptFails = false } = {}) {
     toJpeg: async () => Buffer.from('jpg'),
     uploadVideo: async (_f: string, { channel, keyPrefix }: { channel: string; keyPrefix: string }) => { uploads.push(`${channel}/${keyPrefix}.mp4`); return `https://cdn.frontaliereticino.ch/images/social/${channel}/${keyPrefix}.mp4`; },
     uploadCover: async (_b: Buffer, { channel, keyPrefix }: { channel: string; keyPrefix: string }) => `https://cdn.frontaliereticino.ch/images/social/${channel}/${keyPrefix}-0.jpg`,
-    saveArtifacts: async () => {},
+    saveArtifacts: async (payload: object) => { saved.push(payload); },
     article: {
       prompt: 'P',
       candidates: async () => (ga ? [{ slug: 'art-1', path: '/articoli-frontaliere/art-1', title: 'A', views: 9 }] : []),
       fetchSource: async () => ({ title: 'A', text: 'x'.repeat(500) }),
       generate: async () => { if (scriptFails) throw new Error('down'); return '{}'; },
+      verify: async () => { throw new Error('reviewer not wired in this fixture'); },
     },
     job: {
       viewsSource: 'ga4-yesterday',
@@ -198,7 +200,7 @@ function makeWorld({ ga = true, kitFails = false, scriptFails = false } = {}) {
     },
     alarm,
   };
-  return { dir, files, ledgers, built, uploads, manifests, alarm, deps, buildExplainer };
+  return { dir, files, ledgers, built, uploads, manifests, saved, alarm, deps, buildExplainer };
 }
 
 const run = (world: ReturnType<typeof makeWorld>, opts: Record<string, unknown> = {}) => runExplainer({
@@ -222,6 +224,108 @@ describe('a live run queues one video on both platforms', () => {
     }
     expect(world.alarm.resolve).toHaveBeenCalledWith({ title: ALARM_TITLE });
     expect(world.alarm.raise).not.toHaveBeenCalled();
+  });
+
+  describe('every video also as a story (SOCIAL_STORY_MODE)', () => {
+    const queued = (world: ReturnType<typeof makeWorld>) => ['instagram', 'tiktok'].map((c) => loadQueue(world.files[c]).pending[0]);
+
+    it('off (the default): no story field in the queue nor in the record', async () => {
+      const world = makeWorld();
+      await run(world);
+      for (const entry of queued(world)) expect(entry).not.toHaveProperty('story');
+      expect(world.manifests.get('job-2026-12-16')).not.toHaveProperty('story');
+    });
+
+    it('dry: the record says story, the queue entry does not', async () => {
+      const world = makeWorld();
+      (world.deps as any).storyMode = 'dry';
+      await run(world);
+      expect(world.manifests.get('job-2026-12-16').story).toBe(true);
+      for (const entry of queued(world)) expect(entry).not.toHaveProperty('story');
+    });
+
+    it('live: the record and both queue entries say story, and the queue stays readable as before', async () => {
+      const world = makeWorld();
+      (world.deps as any).storyMode = 'live';
+      await run(world);
+      expect(world.manifests.get('job-2026-12-16').story).toBe(true);
+      for (const entry of queued(world)) {
+        expect(entry.story).toBe(true);
+        expect(entry).toMatchObject({ id: 'job-2026-12-16', kind: 'job', video: { creativeVariant: 'explainer-v1' } });
+      }
+    });
+
+    it('a recovered platform gets the story field from the live switch, on the same video', async () => {
+      const world = makeWorld();
+      (world.deps as any).storyMode = 'live';
+      await run(world);
+      fs.writeFileSync(world.files.tiktok, JSON.stringify({ schemaVersion: 1, pending: [] }));
+      await run(world);
+      expect(world.built).toHaveLength(1);
+      expect(loadQueue(world.files.tiktok).pending[0].story).toBe(true);
+    });
+
+    it('a video longer than a story fails with the switch on, and never when it is off', async () => {
+      const long = makeWorld();
+      (long.deps as any).storyMode = 'dry';
+      long.buildExplainer.mockImplementation(async (_s: unknown, { outDir }: { outDir: string }) => ({ videoPath: path.join(outDir, 'v.mp4'), coverPath: path.join(outDir, 'c.png'), durationMs: 59500, width: 1080, height: 1920, bytes: 1000, sha256: 'b'.repeat(64), voice: 'fixture' }));
+      const result = await run(long);
+      expect(result.ok).toBe(false);
+      expect(result.results[0].reason).toMatch(/oltre i 58 s di una storia/);
+      expect(loadQueue(long.files.instagram).pending).toHaveLength(0);
+
+      const off = makeWorld();
+      off.buildExplainer.mockImplementation(async (_s: unknown, { outDir }: { outDir: string }) => ({ videoPath: path.join(outDir, 'v.mp4'), coverPath: path.join(outDir, 'c.png'), durationMs: 59500, width: 1080, height: 1920, bytes: 1000, sha256: 'b'.repeat(64), voice: 'fixture' }));
+      expect((await run(off)).ok).toBe(true);
+    });
+  });
+
+  it('the traceability of the video lands in the queue, the ledger and the record, and is null where the kit says nothing', async () => {
+    const world = makeWorld();
+    world.buildExplainer.mockImplementation(async (_s: unknown, { outDir }: { outDir: string }) => ({
+      videoPath: path.join(outDir, 'v.mp4'), coverPath: path.join(outDir, 'c.png'), durationMs: 51000, width: 1080, height: 1920, bytes: 1000, sha256: 'b'.repeat(64),
+      voice: { provider: 'supertonic', id: 'M1' }, kitVersion: '1.2.0', qa: { ok: true, checks: [{ name: 'lufs', ok: true }, { name: 'asr', ok: true }] },
+    }));
+    await run(world);
+    const record = world.manifests.get('job-2026-12-16');
+    expect(record.trace).toMatchObject({ kitVersion: '1.2.0', voiceId: 'M1', voiceDirection: null, qaOutcome: 'ok · 2/2 bloccanti' });
+    for (const channel of ['instagram', 'tiktok']) {
+      const [entry] = loadQueue(world.files[channel]).pending;
+      expect(entry.video.explainer).toMatchObject({ kitVersion: '1.2.0', voiceId: 'M1' });
+      expect(entry.ledgerEntries[0]).toMatchObject({ kitVersion: '1.2.0', voiceId: 'M1', hookMotif: null });
+    }
+  });
+
+  it('an article video keeps the verdicts of the meaning check in the proof artifact and in the record of the slot', async () => {
+    const prompt = fs.readFileSync(new URL('../scripts/lib/social-explainer-article-prompt.md', import.meta.url), 'utf8');
+    const text = /FONTE DELL'ESEMPIO:\n([\s\S]*?)\n\nCOPIONE DELL'ESEMPIO:/.exec(prompt)![1];
+    const raw = /COPIONE DELL'ESEMPIO:\n([\s\S]*)$/.exec(prompt)![1];
+    const passage = text.split(/\n+/).find((l) => l.length > 40)!.slice(0, 90);
+    const world = makeWorld();
+    world.deps.article.fetchSource = async () => ({ title: 'Bonus bici', text });
+    world.deps.article.generate = async () => raw;
+    world.deps.article.verify = async (messages: { content: string }[]) => {
+      const user = messages[1].content;
+      const claims = [...user.matchAll(/^\s*\[(\d+)\] \((?:voce|card)\)/gm)].map((m) => Number(m[1]));
+      return JSON.stringify({
+        affermazioni: claims.map((n) => ({ n, verdetto: 'sostenuta', citazione: passage, correzione: '' })),
+        ganci: [0, 1, 2].map((g) => ({ g, verdetto: 'sostenuta', citazione: passage, concretezza: 1, posta: 1, sorpresa: 1 })),
+      });
+    };
+    const result = await run(world, { only: 'article' });
+    expect(result.results[0]).toMatchObject({ status: 'queued' });
+    const artifact = world.saved.at(-1);
+    expect(artifact.meaning.claims.length).toBeGreaterThan(8);
+    expect(artifact.meaning.claims.every((c: { verdetto: string }) => c.verdetto === 'sostenuta')).toBe(true);
+    expect(world.manifests.get('article-2026-12-16').meaning.modelCalls).toBe(2);
+  });
+
+  it('an article whose meaning check cannot run produces no video and raises the alarm', async () => {
+    const world = makeWorld();
+    const result = await run(world, { only: 'article' });
+    expect(result.results[0]).toMatchObject({ status: 'failed' });
+    expect(world.buildExplainer).not.toHaveBeenCalled();
+    expect(world.alarm.raise).toHaveBeenCalled();
   });
 
   it('the recovery pass is idempotent: a second run builds, uploads and queues nothing', async () => {

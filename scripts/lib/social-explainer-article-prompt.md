@@ -16,7 +16,7 @@ Un buon gancio:
 - parte da un fatto della FONTE, ha MASSIMO 10 PAROLE e si capisce in 3 secondi;
 - NON è una domanda generica: mai «Sai che…?», «Ti sei mai chiesto…?», «Vuoi sapere…?», «Ecco…», «Oggi parliamo di…».
 
-## Passo 2 — le scene (da 8 a 9, 120-190 parole di parlato in tutto)
+## Passo 2 — le scene (da 8 a 9, {{MIN_WORDS}}-{{MAX_WORDS}} parole di parlato in tutto: il video deve stare sotto i {{STORY_SECONDS}} secondi, perché esce anche come storia; oltre {{MAX_WORDS}} parole il copione viene scartato)
 1. `hook`: il gancio scelto.
 2. Almeno un NUMERO GRANDE: una scena `number` (o `percent`) con il dato più importante della fonte, un importo, un tetto, una percentuale.
 3. Da 2 a 3 altri FATTI della fonte, ciascuno in una scena propria e di un tipo diverso dalle altre.
@@ -25,6 +25,9 @@ Un buon gancio:
 6. Una scena `recap` con il riepilogo.
 7. Ultima scena `outro`: una domanda a cui si risponde in UNA o DUE PAROLE («Hai già la bici elettrica?», «Quale scegli?»), non «cosa ne pensi?», più l'invito a leggere l'articolo completo sul sito (link in bio).
 Usa almeno 5 TIPI di scena diversi e non ripetere lo stesso tipo due volte di seguito.
+
+## Dopo la scrittura
+Un secondo revisore, che non vede il tuo lavoro, rilegge OGNI frase della voce e di ogni card contro la fonte e boccia quelle che usano il numero giusto ma dicono altro: soggetto diverso, condizione tolta («solo per i nuovi frontalieri», «entro 20 km», «con la franchigia minima», «fino a un tetto»), nesso di causa non scritto, aggiunte come «il resto lo regola l'Italia». Quando un dato vale a una condizione, dì la condizione nella stessa frase. Non aggiungere nulla che la fonte non dica. Sceglierà lui, fra i tre ganci, quello più concreto, con più posta in gioco e più sorprendente tra quelli che la fonte sostiene: scrivili tutti e tre buoni e veri.
 
 ## Tipi di scena e campo `show`
 Limiti di lunghezza della card, in CARATTERI (contati sul testo che scrivi): se li superi il video non si fa.

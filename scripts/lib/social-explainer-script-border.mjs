@@ -19,13 +19,12 @@
 import { CALM_BELOW_MINUTES } from './social-explainer-border-hours.mjs';
 import { speakable, countWords } from './social-explainer-speech.mjs';
 import { rotationIndex } from './social-explainer-script-job.mjs';
-import { scriptEnvelope } from './social-explainer-script.mjs';
+import { SCRIPT_WORDS, scriptEnvelope } from './social-explainer-script.mjs';
 
 const SITE_URL = 'https://frontaliereticino.ch';
 const ORDINALS = Object.freeze(['primo', 'secondo', 'terzo', 'quarto', 'quinto']);
 const MONTH_NAMES = Object.freeze(['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']);
 const MAX_ROWS = 5;
-const MAX_SAY_WORDS = 48;
 
 /** «2026-12-10» → «10 dicembre» (and the year when asked). */
 export function italianDate(iso, { year = false } = {}) {
@@ -49,7 +48,7 @@ export const SPOKEN_CROSSINGS = Object.freeze({
   'ronago-novazzano': { map: 'Novazzano' },
   'drezzo-pedrinate': { map: 'Pedrinate' },
   gaggiolo: { short: 'Gaggiolo', full: 'Gaggiolo, fra Cantello e Stabio', map: 'Gaggiolo' },
-  'san-pietro': { short: 'San Pietro', full: 'San Pietro, fra Clivio e Stabio', map: 'Stabio' },
+  'san-pietro': { short: 'San Pietro', full: 'San Pietro, fra Clivio e Stabio', map: 'San Pietro' },
   'rodero-stabio': { map: null },
   'clivio-ligornetto': { map: null },
   'saltrio-arzo': { map: 'Mendrisio' },
@@ -107,18 +106,18 @@ export function shownWait(avg) {
 }
 
 const HOOKS = Object.freeze([
-  (t) => ({ title: `A che ora evitare ${t}?`, kicker: 'DOGANE DEL TICINO', say: `A che ora conviene non passare da ${t}? Ho guardato l'ora di punta di ogni valico, nei giorni feriali.` }),
-  (t) => ({ title: `L'ora peggiore per ${t}`, kicker: 'ORA DI PUNTA', say: `Qual è l'ora peggiore per passare da ${t}? I dati della settimana lo dicono, valico per valico.` }),
-  (t) => ({ title: `Quando evitare ${t}?`, kicker: 'DOGANE DEL TICINO', say: `Quando conviene evitare la dogana di ${t}? Ecco gli orari da segnarsi, dai dati degli ultimi giorni.` }),
+  (t) => ({ title: `A che ora evitare ${t}?`, kicker: 'DOGANE DEL TICINO', say: `A che ora conviene non passare da ${t}? Ho guardato ogni valico.` }),
+  (t) => ({ title: `L'ora peggiore per ${t}`, kicker: 'ORA DI PUNTA', say: `Qual è l'ora peggiore per passare da ${t}? Lo dicono i dati della settimana.` }),
+  (t) => ({ title: `Quando evitare ${t}?`, kicker: 'DOGANE DEL TICINO', say: `Quando conviene evitare la dogana di ${t}? Ecco gli orari da segnarsi.` }),
 ]);
 const FOLLOWS = Object.freeze([
-  'Segui il profilo: ogni lunedì ti dico a che ora conviene evitare i valichi del Ticino.',
-  'Se passi il confine ogni giorno, segui il profilo: ogni lunedì gli orari da evitare in dogana.',
-  'Segui il profilo e non perdi più tempo in coda: ogni lunedì gli orari peggiori dei valichi.',
+  'Segui il profilo: ogni lunedì ti dico quando evitare i valichi.',
+  'Passi il confine ogni giorno? Segui il profilo: ogni lunedì gli orari da evitare.',
+  'Segui il profilo e perdi meno tempo in coda: ogni lunedì gli orari peggiori.',
 ]);
 const OUTROS = Object.freeze([
-  { question: 'Da quale valico passi tu?', say: 'Da quale valico passi tu? Scrivilo nei commenti. Le attese di oggi le trovi sul sito, link in bio.' },
-  { question: 'A che ora parti tu di solito?', say: 'A che ora parti tu di solito? Dimmelo nei commenti. Le attese di oggi sono sul sito, link in bio.' },
+  { question: 'Da quale valico passi tu?', say: 'Da quale valico passi tu? Scrivilo nei commenti.' },
+  { question: 'A che ora parti tu di solito?', say: 'A che ora parti tu di solito? Dimmelo nei commenti.' },
 ]);
 
 const factsLine = (r, names) => [
@@ -148,20 +147,10 @@ function sharedPeak(rows) {
   return count >= 3 ? { hour, count } : null;
 }
 
-/** Spoken names for the countdown: the long form where the 48-word scene limit allows it. */
+/** The countdown says crossing, hour and minutes only: where the crossing sits stays on the screen. */
 function countdownSay(rows, namesOf) {
-  const line = (rank, r, useFull) => {
-    const names = namesOf(r);
-    return `${ORDINALS[rank - 1][0].toUpperCase()}${ORDINALS[rank - 1].slice(1)}: ${useFull ? names.full : names.short}, ${spokenHour(r.worst.hour)}, ${spokenWait(r.worst.avg)}.`;
-  };
-  const full = rows.map(() => false);
-  const compose = () => `Dal ${ORDINALS[rows.length - 1]} al primo. ${[...rows].reverse().map((r, i) => line(rows.length - i, r, full[rows.length - 1 - i])).join(' ')}`;
-  for (let i = 0; i < rows.length; i += 1) {
-    if (namesOf(rows[i]).full === namesOf(rows[i]).short) continue;
-    full[i] = true;
-    if (countWords(compose()) > MAX_SAY_WORDS - 2) full[i] = false;
-  }
-  return compose();
+  const line = (rank, r) => `${upperFirst(ORDINALS[rank - 1])}: ${namesOf(r).short}, ${spokenHour(r.worst.hour)}, ${spokenWait(r.worst.avg)}.`;
+  return `Dal ${ORDINALS[rows.length - 1]} al primo. ${[...rows].reverse().map((r, i) => line(rows.length - i, r)).join(' ')}`;
 }
 
 function buildPeakScenes({ rows, namesOf, weekStart }) {
@@ -174,7 +163,7 @@ function buildPeakScenes({ rows, namesOf, weekStart }) {
     { type: 'hook', say: hook.say, show: { kicker: hook.kicker, title: hook.title } },
     {
       type: 'map',
-      say: `Sulla mappa, i valichi ticinesi dove si aspetta di più all'ora peggiore. Più è rosso, più è lunga la coda.${shared ? ` ${shared.count} su ${rows.length} toccano il massimo ${spokenHour(shared.hour)}.` : ''}`,
+      say: `Sulla mappa, più è rosso più è lunga la coda.${shared ? ` ${shared.count} su ${rows.length} toccano il massimo ${spokenHour(shared.hour)}.` : ''}`,
       show: { title: 'Ora di punta, giorni feriali', pins },
     },
     {
@@ -193,7 +182,7 @@ function buildPeakScenes({ rows, namesOf, weekStart }) {
   const focus = comparable ?? top;
   const focusNames = namesOf(focus);
   const best = focus.best;
-  const peakSentence = `A ${focusNames.full}, ${peakSpoken(focus.worst)}, si aspettano in media ${spokenWait(focus.worst.avg)}, con punte fino a ${Math.round(focus.worst.max)} minuti.`;
+  const peakSentence = `A ${focusNames.short}, ${peakSpoken(focus.worst)}, si aspettano ${spokenWait(focus.worst.avg)}.`;
   if (comparable) {
     scenes.push({
       type: 'compare',
@@ -218,11 +207,11 @@ function buildPeakScenes({ rows, namesOf, weekStart }) {
   }
 
   const tip = best
-    ? `Se puoi, evita ${avoidSpoken(focus.worst)} a ${focusNames.short}: ${spokenHour(best.hour)} ${isUnderOne(best.avg) ? 'la coda quasi non c\'è' : `si aspettano ${spokenWait(best.avg)}`}.`
-    : `Se puoi, evita ${avoidSpoken(focus.worst)} a ${focusNames.short}.`;
+    ? `Evita ${avoidSpoken(focus.worst)} a ${focusNames.short}: ${spokenHour(best.hour)} ${isUnderOne(best.avg) ? 'la coda quasi non c\'è' : `si aspettano ${spokenWait(best.avg)}`}.`
+    : `Evita ${avoidSpoken(focus.worst)} a ${focusNames.short}.`;
   scenes.push({
     type: 'steps',
-    say: `Il consiglio. ${tip} E prima di partire guarda l'attesa in diretta sul sito.`,
+    say: `Il consiglio. ${tip} Prima di partire, guarda l'attesa in diretta.`,
     show: {
       title: 'Cosa fare',
       items: [
@@ -259,13 +248,13 @@ function buildCalmScenes({ rows, namesOf, weekStart }) {
   if (!isUnderOne(top.worst.avg)) {
     scenes.push({
       type: 'number',
-      say: `Il picco più alto è a ${topNames.full}, ${spokenHour(top.worst.hour)}: ${spokenWait(top.worst.avg)} in media, con punte fino a ${Math.round(top.worst.max)} minuti.`,
+      say: `Il picco più alto è a ${topNames.short}, ${spokenHour(top.worst.hour)}: ${spokenWait(top.worst.avg)} in media, con punte fino a ${Math.round(top.worst.max)} minuti.`,
       show: { label: `${topNames.short} alle ${clock(top.worst.hour)}`, value: whole(top.worst.avg), unit: 'min' },
     });
   } else {
     scenes.push({
       type: 'document',
-      say: `Il picco più alto della settimana? A ${topNames.full}, ${spokenHour(top.worst.hour)}, e anche lì si aspetta ${spokenWait(top.worst.avg)} in media.`,
+      say: `Il picco più alto della settimana? A ${topNames.short}, ${spokenHour(top.worst.hour)}, e anche lì si aspetta ${spokenWait(top.worst.avg)} in media.`,
       show: { title: 'Picco della settimana', lines: [`${topNames.short}, alle ${clock(top.worst.hour)}`, 'Attesa media sotto 1 minuto'] },
     });
   }
@@ -294,6 +283,12 @@ export function buildBorderScript({ hourly, displayName, pagePath, weekStart, we
   const variant = calm ? 'calm' : 'peak';
   const { scenes: body, shared } = calm ? buildCalmScenes({ rows, namesOf, weekStart }) : buildPeakScenes({ rows, namesOf, weekStart });
 
+  // the story limit is hard: if the script is long (long crossing names), the map loses its second sentence
+  const total = () => body.reduce((n, scene) => n + countWords(scene.say), 0) + countWords(FOLLOWS[rotationIndex(weekStart, 'border-follow', FOLLOWS.length)]) + countWords(OUTROS[rotationIndex(weekStart, 'border-outro', OUTROS.length)].say);
+  if (total() > SCRIPT_WORDS.max - 4) {
+    const map = body.find((scene) => scene.type === 'map');
+    if (map) map.say = map.say.replace(/\s*\d+ su \d+ toccano il massimo[^.]*\./u, '');
+  }
   const follow = FOLLOWS[rotationIndex(weekStart, 'border-follow', FOLLOWS.length)];
   const outro = OUTROS[rotationIndex(weekStart, 'border-outro', OUTROS.length)];
   const scenes = [

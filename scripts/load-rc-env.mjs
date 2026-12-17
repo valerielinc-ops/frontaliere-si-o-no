@@ -443,6 +443,9 @@ export const RC_TO_ENV = {
   // Voice engine of the explainer videos (e.g. `fixture`, a provider id). A
   // plain word, listed in PLAIN_WORD_RC_KEYS so it is never masked in logs.
   SOCIAL_EXPLAINER_VOICE_PROVIDER:     ['SOCIAL_EXPLAINER_VOICE_PROVIDER'],
+  // Every explainer video also as a story (off | dry | live, default off): the
+  // queue entry and the slot record carry `story: true`. Values < 6 chars.
+  SOCIAL_STORY_MODE:                   ['SOCIAL_STORY_MODE'],
 
   // CODEX_AUTH_JSON lives in Remote Config but is deliberately NOT mapped,
   // the one exception to "every secret in RC is mapped here" (DECISIONS.md

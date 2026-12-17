@@ -11,7 +11,17 @@ import {
   zurichHour,
 } from '../scripts/lib/social-explainer-border-hours.mjs';
 import {
+  buildMeaningMessages,
+  extractClaims,
+  isFactualSentence,
+  loadMeaningPrompt,
+  parseMeaningResponse,
+  quoteInSource,
+  splitSentences,
+} from '../scripts/lib/social-explainer-meaning-check.mjs';
+import {
   ExplainerScriptError,
+  MAX_MODEL_CALLS,
   buildArticleMessages,
   buildArticleScript,
   buildArticleSource,
@@ -27,7 +37,7 @@ import {
   reportedYearlySalary,
   rotationIndex,
 } from '../scripts/lib/social-explainer-script-job.mjs';
-import { scriptEnvelope, validateScriptStructure } from '../scripts/lib/social-explainer-script.mjs';
+import { VIDEO_LIMITS, scriptEnvelope, scriptWordCount, validateScriptStructure } from '../scripts/lib/social-explainer-script.mjs';
 import { firstWords, shortJobRole } from '../scripts/lib/social-explainer-speech.mjs';
 
 // ───────────────────────── article ─────────────────────────
@@ -176,15 +186,245 @@ describe('article editorial rules, one by one', () => {
   });
 });
 
+/**
+ * A fake reviewer. By default every claim is «sostenuta», with a literal passage of the source as its quotation;
+ * `claim(n, claimText)` and `hook(g)` override single verdicts. It records what it was shown.
+ */
+function fakeReviewer(source: { text: string }, { claim = () => null, hook = () => null, raw = null }: { claim?: (n: number, text: string) => object | null; hook?: (g: number) => object | null; raw?: string[] | null } = {}) {
+  const passage = source.text.split(/\n+/).find((l) => l.length > 40)!.slice(0, 90);
+  const seen: { content: string }[][] = [];
+  const queue = raw ? [...raw] : null;
+  const verify = vi.fn(async (messages: { content: string }[]) => {
+    seen.push(messages);
+    if (queue) return queue.shift() ?? queue[0];
+    const user = messages[1].content;
+    const claims = [...user.matchAll(/^\s*\[(\d+)\] \((?:voce|card)\) (.*)$/gm)].map((m) => ({ n: Number(m[1]), text: m[2] }));
+    const hooks = [...user.matchAll(/^\[G(\d)\] /gm)].map((m) => Number(m[1]));
+    return JSON.stringify({
+      affermazioni: claims.map((c) => ({ n: c.n, verdetto: 'sostenuta', citazione: passage, correzione: '', ...(claim(c.n, c.text) ?? {}) })),
+      ganci: hooks.map((g) => ({ g, verdetto: 'sostenuta', citazione: passage, concretezza: 2, posta: 2, sorpresa: 2, ...(hook(g) ?? {}) })),
+    });
+  });
+  return { verify, seen, passage };
+}
+
+describe('meaning check: which sentences are claims', () => {
+  const { model } = promptExample();
+  const script = scriptOf(model);
+
+  it('splits sentences without breaking «art. 9» or decimals', () => {
+    expect(splitSentences('Vale l\'art. 9 della legge. Costa 487,20 franchi. Poi basta.')).toEqual(["Vale l'art. 9 della legge.", 'Costa 487,20 franchi.', 'Poi basta.']);
+  });
+
+  it('leaves out questions, invitations to follow and the closing scene, deterministically', () => {
+    expect(isFactualSentence('Hai già la bici elettrica?')).toBe(false);
+    expect(isFactualSentence('Seguimi per capire quali bonus non perdere.')).toBe(false);
+    expect(isFactualSentence('Leggi l\'articolo completo sul sito.')).toBe(false);
+    expect(isFactualSentence('Trovi il link in bio.')).toBe(false);
+    expect(isFactualSentence('Il bonus vale 450 franchi.')).toBe(true);
+    const claims = extractClaims(script);
+    const types = new Set(claims.map((c: { scene: number }) => script.scenes[c.scene - 1].type));
+    expect(types.has('follow')).toBe(false);
+    expect(types.has('outro')).toBe(false);
+    expect(claims.every((c: { text: string }) => !c.text.endsWith('?'))).toBe(true);
+  });
+
+  it('numbers the sentences of the voice AND the statements of the cards', () => {
+    const claims = extractClaims(script);
+    expect(claims.map((c: { n: number }) => c.n)).toEqual(claims.map((_: unknown, i: number) => i + 1));
+    expect(claims.some((c: { channel: string }) => c.channel === 'voce')).toBe(true);
+    expect(claims.some((c: { channel: string; text: string }) => c.channel === 'card' && /450/.test(c.text))).toBe(true);
+  });
+});
+
+describe('meaning check: the reviewer\'s answer', () => {
+  const { source, model } = promptExample();
+  const script = scriptOf(model);
+  const claims = extractClaims(script);
+  const hooks = model.hooks;
+
+  it('is asked with the source, the numbered claims and the three hooks — and nothing of the writer\'s work', () => {
+    const messages = buildMeaningMessages({ prompt: loadMeaningPrompt(), source, claims, hooks, script });
+    expect(messages).toHaveLength(2);
+    expect(messages[1].content).toContain('FONTE:');
+    expect(messages[1].content).toContain(`SCENA ${claims[0].scene}`);
+    expect(messages[1].content).toContain('  [1] (');
+    expect(messages[1].content).toContain('CONTESTO (voce): ');
+    expect(messages[1].content).toContain('[G2] ');
+    expect(messages[1].content).not.toContain('"summary"');
+    expect(messages[1].content).not.toContain('hookChoice');
+    const prompt = loadMeaningPrompt();
+    for (const word of ['sostenuta', 'non sostenuta', 'condizione mancante', 'LETTERALE', 'concretezza', 'posta', 'sorpresa']) expect(prompt).toContain(word);
+  });
+
+  it('a quotation counts only if it is really in the source (normalised), and is not trivially short', () => {
+    const text = 'Il bonus può arrivare a 450 franchi: la domanda va presentata entro il 31 ottobre 2027.';
+    expect(quoteInSource('IL BONUS PUÒ ARRIVARE A 450 FRANCHI', text)).toBe(true);
+    expect(quoteInSource('il bonus puo arrivare a 450   franchi', text)).toBe(true);
+    expect(quoteInSource('il bonus arriva sempre a 450 franchi', text)).toBe(false);
+    expect(quoteInSource('450 franchi', text)).toBe(false);
+  });
+
+  it('rejects a reply that is not JSON, lacks a claim, has an unknown verdict or no hook scores', () => {
+    const ok = (extra = {}) => JSON.stringify({
+      affermazioni: claims.map((c: { n: number }) => ({ n: c.n, verdetto: 'sostenuta', citazione: 'x', correzione: '' })),
+      ganci: [0, 1, 2].map((g) => ({ g, verdetto: 'sostenuta', citazione: 'x', concretezza: 1, posta: 1, sorpresa: 1 })),
+      ...extra,
+    });
+    expect(parseMeaningResponse(ok(), { claims, hooks }).value).toBeTruthy();
+    expect(parseMeaningResponse('boh', { claims, hooks }).error).toMatch(/JSON/);
+    expect(parseMeaningResponse(JSON.stringify({ affermazioni: [] }), { claims, hooks }).error).toMatch(/non ha risposto/);
+    expect(parseMeaningResponse(ok({ affermazioni: claims.map((c: { n: number }) => ({ n: c.n, verdetto: 'forse', citazione: '' })) }), { claims, hooks }).error).toMatch(/verdetto non valido/);
+    expect(parseMeaningResponse(ok({ ganci: [] }), { claims, hooks }).error).toMatch(/ganci/);
+  });
+});
+
+describe('meaning check in the article loop', () => {
+  const { source, raw, model } = promptExample();
+  const candidates = [{ slug: 'alfa', path: '/articoli-frontaliere/alfa', title: 'alfa', views: 9 }];
+  const run = (verify: unknown, generate = vi.fn(async () => raw), extra = {}) => buildArticleScript({
+    candidates, recent: new Set(), day: '2026-12-16', fetchSource: async () => source, generate, verify, ...extra,
+  } as never);
+
+  it('a script whose every claim is supported passes, with the verdicts kept for the record', async () => {
+    const reviewer = fakeReviewer(source);
+    const result = await run(reviewer.verify);
+    expect(result.meaning.claims.length).toBeGreaterThan(8);
+    expect(result.meaning.claims.every((c: { verdetto: string; citazione: string }) => c.verdetto === 'sostenuta' && c.citazione)).toBe(true);
+    expect(result.meaning.modelCalls).toBe(2);
+    expect(result.attempts[0].meaning.hooks).toHaveLength(3);
+  });
+
+  it('the reviewer is a separate call from the writer\'s, and the writer\'s call never carries the verdicts of another script', async () => {
+    const reviewer = fakeReviewer(source);
+    const generate = vi.fn(async () => raw);
+    await run(reviewer.verify, generate);
+    expect(generate).toHaveBeenCalledTimes(1);
+    expect(reviewer.verify).toHaveBeenCalledTimes(1);
+    expect(reviewer.verify.mock.calls[0][1]).toMatchObject({ purpose: 'verify' });
+    expect((generate.mock.calls[0] as unknown[])[1]).toMatchObject({ purpose: 'write' });
+  });
+
+  it('«condizione mancante» goes back to the writer as an error of the same correction round, then passes', async () => {
+    const answers = [
+      (n: number, text: string) => (/450/.test(text) && n === 2 ? { verdetto: 'condizione mancante', citazione: 'x', correzione: 'Il tetto vale solo per chi ha la residenza nel comune.' } : null),
+      () => null,
+    ];
+    let round = 0;
+    const base = fakeReviewer(source, { claim: (n, t) => answers[Math.min(round, 1)](n, t) });
+    const verify = vi.fn(async (m: { content: string }[], meta: object) => { const r = await base.verify(m, meta as never); round += 1; return r; });
+    const writer: string[] = [];
+    const generate = vi.fn(async (messages: { content: string }[]) => { writer.push(messages.at(-1)!.content); return raw; });
+    const claims = extractClaims(scriptOf(model));
+    expect(claims.find((c: { n: number }) => c.n === 2)).toBeTruthy();
+    const result = await run(verify, generate);
+    expect(generate).toHaveBeenCalledTimes(2);
+    expect(verify).toHaveBeenCalledTimes(2);
+    expect(writer[1]).toMatch(/senso, scena \d+ \((?:voce|card)\): «.*» è condizione mancante/);
+    expect(writer[1]).toMatch(/Correzione: Il tetto vale solo per chi ha la residenza/);
+    expect(result.attempts.map((a: { ok: boolean }) => a.ok)).toEqual([false, true]);
+  });
+
+  it('a «sostenuta» verdict with an invented quotation counts as «non sostenuta»', async () => {
+    const reviewer = fakeReviewer(source, { claim: (n) => (n === 3 ? { citazione: 'Il bonus si perde sempre dopo il primo anno di utilizzo.' } : null) });
+    const generate = vi.fn(async () => raw);
+    const failure = await run(reviewer.verify, generate, { maxArticles: 1 }).catch((e: Error) => e);
+    expect(failure).toBeInstanceOf(ExplainerScriptError);
+    expect(generate).toHaveBeenCalledTimes(3);
+    const errors = (failure as ExplainerScriptError).attempts.flatMap((a: { errors: string[] }) => a.errors).join('\n');
+    expect(errors).toMatch(/la citazione data non è nella fonte/);
+  });
+
+  it('a reviewer that is down means no video: the error is raised, nothing passes', async () => {
+    const failure = await run(vi.fn(async () => { throw new Error('quota'); })).catch((e: Error) => e);
+    expect(failure).toBeInstanceOf(ExplainerScriptError);
+    expect((failure as Error).message).toMatch(/revisore del senso non disponibile/);
+  });
+
+  it('an invalid reply is asked once more; a second invalid reply stops the video', async () => {
+    const good = fakeReviewer(source);
+    const calls = vi.fn()
+      .mockResolvedValueOnce('non è json')
+      .mockImplementation((m: { content: string }[], meta: object) => good.verify(m, meta as never));
+    const result = await run(calls);
+    expect(calls).toHaveBeenCalledTimes(2);
+    expect(result.meaning.modelCalls).toBe(3);
+    const stuck = await run(vi.fn(async () => 'ancora no')).catch((e: Error) => e);
+    expect(stuck).toBeInstanceOf(ExplainerScriptError);
+    expect((stuck as Error).message).toMatch(/controllo del senso non riuscito/);
+  });
+
+  it('there is no video without a reviewer', async () => {
+    const failure = await run(undefined).catch((e: Error) => e);
+    expect(failure).toBeInstanceOf(ExplainerScriptError);
+    expect((failure as Error).message).toMatch(/controllo del senso non configurato/);
+  });
+
+  it('writing and reviewing are counted together against one ceiling', async () => {
+    expect(MAX_MODEL_CALLS).toBe(18);
+    const reviewer = fakeReviewer(source, { claim: () => ({ verdetto: 'non sostenuta', citazione: '', correzione: 'no' }) });
+    const generate = vi.fn(async () => raw);
+    const failure = await run(reviewer.verify, generate, { maxModelCalls: 5 }).catch((e: Error) => e);
+    expect(failure).toBeInstanceOf(ExplainerScriptError);
+    expect((failure as Error).message).toMatch(/tetto di invocazioni del modello raggiunto \(5\)/);
+    expect(generate.mock.calls.length + reviewer.verify.mock.calls.length).toBe(5);
+  });
+
+  it('the reviewer picks the best supported hook: concrete, something to win or lose, surprising', async () => {
+    const better = 1; // «Perdi 450 franchi se aspetti il 31 ottobre.» (the writer chose 2)
+    expect(model.hookChoice).not.toBe(better);
+    const reviewer = fakeReviewer(source, { hook: (g) => (g === better ? { concretezza: 3, posta: 3, sorpresa: 3 } : g === model.hookChoice ? { concretezza: 0, posta: 1, sorpresa: 0 } : null) });
+    const result = await run(reviewer.verify);
+    expect(result.hooks).toMatchObject({ choice: better, swapped: true });
+    expect(result.script.scenes[0].say).toBe(model.hooks[better]);
+    expect(result.script.scenes[0].show.title).toBe(model.hooks[better]);
+    expect(result.meaning.hookChoice).toMatchObject({ writer: model.hookChoice, final: better, swapped: true });
+  });
+
+  it('a better-scored hook that breaks the hook rules once swapped in (no stakes) is skipped', async () => {
+    const reviewer = fakeReviewer(source, { hook: (g) => (g === 0 ? { concretezza: 3, posta: 3, sorpresa: 3 } : null) }); // «Il bonus bici non è per tutti.»
+    const result = await run(reviewer.verify);
+    expect(result.hooks.choice).not.toBe(0);
+    expect(result.script.scenes[0].say).not.toBe(model.hooks[0]);
+  });
+
+  it('a hook the source does not support is never chosen, whatever its score', async () => {
+    const bait = (model.hookChoice + 1) % 3;
+    const reviewer = fakeReviewer(source, { hook: (g) => (g === bait ? { verdetto: 'non sostenuta', concretezza: 3, posta: 3, sorpresa: 3 } : null) });
+    const result = await run(reviewer.verify);
+    expect(result.hooks.choice).not.toBe(bait);
+  });
+
+  it('a tie keeps the writer\'s own hook', async () => {
+    const result = await run(fakeReviewer(source).verify);
+    expect(result.hooks).toMatchObject({ choice: model.hookChoice, swapped: false });
+    expect(result.script.scenes[0].say).toBe(model.hooks[model.hookChoice]);
+  });
+
+  it('when the writer\'s hook is not supported the video opens with a supported one, with no correction round', async () => {
+    const reviewer = fakeReviewer(source, {
+      claim: (n, text) => (n === 1 || text === model.hooks[model.hookChoice] ? { verdetto: 'non sostenuta', citazione: '', correzione: 'no' } : null),
+      hook: (g) => (g === model.hookChoice ? { verdetto: 'non sostenuta' } : null),
+    });
+    const generate = vi.fn(async () => raw);
+    const result = await run(reviewer.verify, generate);
+    expect(generate).toHaveBeenCalledTimes(1);
+    expect(result.hooks.swapped).toBe(true);
+    expect(result.hooks.choice).not.toBe(model.hookChoice);
+  });
+});
+
 describe('article selection, correction rounds and fall-through', () => {
   const { source, raw, model } = promptExample();
+  const reviewer = fakeReviewer(source);
+  const verify = reviewer.verify;
   const candidates = ['alfa', 'beta', 'gamma', 'delta'].map((slug, i) => ({ slug, path: `/articoli-frontaliere/${slug}`, title: slug, views: 100 - i }));
   const fetchSource = async () => source;
   const invented = JSON.stringify({ ...model, scenes: model.scenes.map((s: any, i: number) => (i === 1 ? { ...s, say: 'Il bonus vale 77 franchi. Lo puoi chiedere una sola volta ogni 5 anni.', show: { ...s.show, value: 77 } } : s)) });
 
   it('writes the script of the best article that was not used in the last 30 days', async () => {
     const generate = vi.fn(async () => raw);
-    const result = await buildArticleScript({ candidates, recent: new Set(['alfa']), day: '2026-12-16', fetchSource, generate });
+    const result = await buildArticleScript({ candidates, recent: new Set(['alfa']), day: '2026-12-16', fetchSource, generate, verify });
     expect(result.pick.slug).toBe('beta');
     expect(result.script.sourceUrl).toBe('https://frontaliereticino.ch/articoli-frontaliere/beta/');
     expect(result.script.kind).toBe('article');
@@ -200,7 +440,7 @@ describe('article selection, correction rounds and fall-through', () => {
       seen.push(messages.at(-1)!.content);
       return answers.shift()!;
     });
-    const result = await buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource, generate });
+    const result = await buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource, generate, verify });
     expect(result.pick.slug).toBe('alfa');
     expect(generate).toHaveBeenCalledTimes(2);
     expect(seen[1]).toMatch(/77/);
@@ -213,14 +453,14 @@ describe('article selection, correction rounds and fall-through', () => {
       calls.push(meta.slug);
       return meta.slug === 'alfa' ? invented : raw;
     });
-    const result = await buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource, generate });
+    const result = await buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource, generate, verify });
     expect(calls).toEqual(['alfa', 'alfa', 'alfa', 'beta']);
     expect(result.pick.slug).toBe('beta');
   });
 
   it('stops after 3 articles and raises an error: nothing unverified is ever returned', async () => {
     const generate = vi.fn(async () => invented);
-    const failure = await buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource, generate }).catch((e) => e);
+    const failure = await buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource, generate, verify }).catch((e) => e);
     expect(failure).toBeInstanceOf(ExplainerScriptError);
     expect(generate).toHaveBeenCalledTimes(9);
     expect(failure.message).toMatch(/alfa, beta, gamma/);
@@ -230,7 +470,7 @@ describe('article selection, correction rounds and fall-through', () => {
   it('skips an unreadable article without using one of the three tries', async () => {
     const generate = vi.fn(async () => raw);
     const result = await buildArticleScript({
-      candidates, recent: new Set(), day: '2026-12-16', generate,
+      candidates, recent: new Set(), day: '2026-12-16', generate, verify,
       fetchSource: async (pick: { slug: string }) => (pick.slug === 'alfa' ? null : source),
     });
     expect(result.pick.slug).toBe('beta');
@@ -238,13 +478,13 @@ describe('article selection, correction rounds and fall-through', () => {
 
   it('errors out when every candidate was used already', async () => {
     await expect(buildArticleScript({
-      candidates, recent: new Set(candidates.map((c) => c.slug)), day: '2026-12-16', fetchSource, generate: async () => '{}',
+      candidates, recent: new Set(candidates.map((c) => c.slug)), day: '2026-12-16', fetchSource, generate: async () => '{}', verify,
     })).rejects.toThrow(/nessun articolo candidato/);
   });
 
   it('errors out, without trying other articles, when no model is available', async () => {
     const generate = vi.fn(async () => { throw new Error('no provider'); });
-    await expect(buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource, generate })).rejects.toThrow(/nessun modello/);
+    await expect(buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource, generate, verify })).rejects.toThrow(/nessun modello/);
     expect(generate).toHaveBeenCalledTimes(1);
   });
 });
@@ -389,6 +629,17 @@ describe('job script', () => {
     }
   });
 
+  it('every day of the rotation stays inside the story limit (at most 145 spoken words, one config file)', () => {
+    for (const viewsSource of ['ga4-yesterday', 'popularity']) {
+      for (let d = 1; d <= 30; d += 1) {
+        const day = `2026-11-${String(d).padStart(2, '0')}`;
+        const words = scriptWordCount(buildJobScript({ items, day, viewsSource }).script);
+        expect(words, `${day} ${viewsSource}`).toBeLessThanOrEqual(VIDEO_LIMITS.spokenWords.max);
+        expect(words, `${day} ${viewsSource}`).toBeGreaterThanOrEqual(VIDEO_LIMITS.spokenWords.min);
+      }
+    }
+  });
+
   it('needs at least three jobs', () => {
     expect(() => buildJobScript({ items: items.slice(0, 2), day: '2026-12-16' })).toThrow(/almeno 3/);
   });
@@ -503,6 +754,18 @@ describe('border script: the peak hour', () => {
     expect(validateScriptFacts(built.script, built.factsSheet, { allowedNumbers: built.allowedNumbers }).errors).toEqual([]);
   });
 
+  it('stays inside the story limit on every weekly rotation, with 3, 4 or 5 crossings', () => {
+    for (let week = 0; week < 40; week += 1) {
+      const weekStart = new Date(Date.UTC(2026, 0, 5 + 7 * week)).toISOString().slice(0, 10);
+      for (const take of [3, 4, 5]) {
+        const b = buildBorderScript(input(hourly.slice(0, take), { weekStart }));
+        const words = scriptWordCount(b.script);
+        expect(words, `${weekStart} x${take}`).toBeLessThanOrEqual(VIDEO_LIMITS.spokenWords.max);
+        expect(validateScriptStructure(b.script).errors, `${weekStart} x${take}`).toEqual([]);
+      }
+    }
+  });
+
   it('opens on the worst crossing\'s town', () => {
     expect(built.script.scenes[0].say).toMatch(/Chiasso/);
     expect(built.script.scenes[0].show.title.length).toBeLessThanOrEqual(64);
@@ -522,7 +785,8 @@ describe('border script: the peak hour', () => {
     expect(compare.show.title).toBe('San Pietro');
     expect(compare.show.left).toMatchObject({ value: 5, unit: 'min' });
     expect(compare.show.right).toMatchObject({ value: 2, unit: 'min', label: 'Alle 15:00' });
-    expect(compare.say).toMatch(/San Pietro, fra Clivio e Stabio/);
+    expect(compare.say).toMatch(/A San Pietro, tra le 16/); // where the crossing sits stays on the screen, not in the voice
+    expect(compare.say).not.toMatch(/Clivio|punte/);
     expect(compare.say).toMatch(/tra le 16 e le 18/);
   });
 
@@ -558,7 +822,7 @@ describe('border script: the peak hour', () => {
 
   it('gives a data-derived tip: the hours to avoid and the hour that is calm', () => {
     const tip = sceneOf('steps');
-    expect(tip.say).toMatch(/evita la fascia tra le 16 e le 18 a San Pietro/);
+    expect(tip.say).toMatch(/Evita la fascia tra le 16 e le 18 a San Pietro/);
     expect(tip.say).toMatch(/alle 15 si aspettano 2 minuti/);
     expect(tip.show.items[0]).toMatch(/Evita 16:00–18:00 a San Pietro/);
   });

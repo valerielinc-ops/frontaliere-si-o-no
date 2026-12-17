@@ -125,6 +125,9 @@ export const SOCIAL_EXPLAINER_CODEX_INVOCATION_DOCUMENT = 'social-explainer-scri
  * a small margin for the days a recovery run writes a second one. A retry or
  * the recovery pass of the same day reuses its reservation: the id is the day,
  * not the run. The pack's own two-per-week budget is a separate document.
+ * The meaning reviewer's calls share that day's reservation (one model closure)
+ * and are counted with the writer's against MAX_MODEL_CALLS of the article
+ * script, so a day never costs more than that ceiling.
  */
 export const SOCIAL_EXPLAINER_CODEX_INVOCATION_LIMIT = 10;
 

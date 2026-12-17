@@ -35,7 +35,7 @@ import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { loadJobIndex, loadJobSections, loadLedger } from './lib/social-post-utils.mjs';
 import { enqueuePost, ledgerPathFor, loadQueue, queuePathFor } from './lib/social-publish-queue.mjs';
 import { uploadCarouselSlides, uploadCarouselVideo } from './lib/social-carousel-upload.mjs';
-import { resolveSocialExplainerMode } from './lib/social-explainer-mode.mjs';
+import { resolveSocialExplainerMode, resolveSocialStoryMode } from './lib/social-explainer-mode.mjs';
 import { buildArticleSource, loadArticlePrompt } from './lib/social-explainer-script-article.mjs';
 import { ALARM_TITLE, addDays, runExplainer } from './lib/social-explainer-run.mjs';
 
@@ -107,16 +107,17 @@ export function makeArticleGenerator({ day, env = process.env, log = console.log
       }
     }
     const modelUsedRef = {};
+    const reviewing = meta.purpose === 'verify';
     const text = await callLLM(messages, {
-      temperature: 0.3,
-      maxTokens: 3500,
+      temperature: reviewing ? 0 : 0.3,
+      maxTokens: reviewing ? 6000 : 3500,
       jsonMode: true,
       timeout: 300_000,
       maxRetriesPerModel: 1,
       modelUsedRef,
       ...(codexAllowed ? {} : { excludeModels: [AI_MODELS.CODEX_CLI_PRIMARY] }),
     });
-    log(`🤖 ${meta.slug ?? ''} giro ${meta.round ?? 0}: ${modelUsedRef.model ?? 'modello sconosciuto'}`);
+    log(`🤖 ${meta.slug ?? ''} giro ${meta.round ?? 0}${reviewing ? ' (revisione del senso)' : ''}: ${modelUsedRef.model ?? 'modello sconosciuto'}`);
     return text;
   };
 }
@@ -132,6 +133,8 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
     return ga4Rows;
   };
   return {
+    // every video also as a story: off | dry | live (Remote Config SOCIAL_STORY_MODE, default off)
+    storyMode: resolveSocialStoryMode(env),
     ledger,
     queue,
     enqueue: (channel, entry, now) => enqueuePost(queuePathFor(root, channel), entry, now),
@@ -142,10 +145,11 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
     },
     uploadVideo: (file, { channel, keyPrefix }) => uploadCarouselVideo(readFileSync(file), { channel, keyPrefix }),
     uploadCover: (buffer, { channel, keyPrefix }) => uploadCarouselSlides([buffer], { channel, keyPrefix })[0],
-    saveArtifacts: ({ outDir, script, attempts }) => {
+    saveArtifacts: ({ outDir, script, attempts, meaning }) => {
       mkdirSync(outDir, { recursive: true });
       writeFileSync(path.join(outDir, 'script.json'), `${JSON.stringify(script, null, 2)}\n`);
       if (attempts) writeFileSync(path.join(outDir, 'attempts.json'), `${JSON.stringify(attempts, null, 2)}\n`);
+      if (meaning) writeFileSync(path.join(outDir, 'meaning.json'), `${JSON.stringify(meaning, null, 2)}\n`);
     },
     article: {
       prompt: loadArticlePrompt(),
@@ -154,7 +158,12 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
         return report ? rankCandidates(report).articles : [];
       },
       fetchSource: fetchArticleSource,
-      generate: makeArticleGenerator({ day, env, log }),
+      // ONE model closure: the writer and the meaning reviewer share the day's Codex reservation, and the run's
+      // call ceiling (MAX_MODEL_CALLS) counts both
+      ...(() => {
+        const model = makeArticleGenerator({ day, env, log });
+        return { generate: model, verify: model };
+      })(),
     },
     job: {
       // the report day is yesterday's GA4: the script may say «ieri»
