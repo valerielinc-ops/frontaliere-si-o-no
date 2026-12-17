@@ -41,6 +41,25 @@ type FustFixture = {
   details: FustFixtureDetail[];
 };
 type FustFallback = { workplace: string; canton: string };
+type FustDiagnosticReport = {
+  recordCount: number;
+  records: Array<{
+    record: number;
+    metadataOutcome: string;
+    attempts: Array<{
+      attempt: number;
+      httpStatusCode: number | null;
+      httpStatusClass: string;
+      finalHostClass: string;
+      mimeClass: string;
+      transportClass: string;
+      parseClass: string;
+      outcome: string;
+    }>;
+  }>;
+  attemptOutcomes: Record<string, number>;
+  metadataOutcomes: Record<string, number>;
+};
 type SummaryObservation = { total: number; removedJobs: object[] };
 type SliceObservation = { key: string; jobs: object[]; options: { skipShrinkGuard: boolean } };
 type VerifiedObservation = {
@@ -52,6 +71,42 @@ type VerifiedObservation = {
 const fixture = JSON.parse(
   fs.readFileSync(path.resolve(import.meta.dirname, 'fixtures', 'fust-detail-pages.json'), 'utf8')
 ) as FustFixture;
+
+function responseWithFinalUrl(
+  body: string,
+  {
+    status = 200,
+    finalUrl = fixture.details[0].url,
+    contentType = 'text/html; charset=utf-8',
+  }: { status?: number; finalUrl?: string; contentType?: string } = {},
+) {
+  const response = new Response(body, {
+    status,
+    headers: contentType ? { 'content-type': contentType } : {},
+  });
+  Object.defineProperty(response, 'url', { configurable: true, value: finalUrl });
+  return response;
+}
+
+async function captureFustDiagnosticReport(operation: () => Promise<unknown>) {
+  const lines: string[] = [];
+  const spy = vi.spyOn(console, 'log').mockImplementation((...args) => {
+    lines.push(args.map(String).join(' '));
+  });
+  let error: unknown;
+  try {
+    await operation();
+  } catch (caught) {
+    error = caught;
+  } finally {
+    spy.mockRestore();
+  }
+  const line = lines.find((value) => value.startsWith('[fust-detail-diagnostics] '));
+  const report = line
+    ? JSON.parse(line.slice('[fust-detail-diagnostics] '.length)) as FustDiagnosticReport
+    : null;
+  return { error, report, lines };
+}
 
 describe('Fust authoritative discovery', () => {
   it('publishes canonical feed URLs only through the explicit detail contract', () => {
@@ -212,7 +267,10 @@ describe('Fust authoritative discovery', () => {
         return new Response(JSON.stringify({ total: 4, jobs }), { status: 200 });
       }
       const html = detailByUrl.get(url);
-      return new Response(html || 'not found', { status: html ? 200 : 404 });
+      return responseWithFinalUrl(html || 'not found', {
+        status: html ? 200 : 404,
+        finalUrl: url,
+      });
     };
 
     const discovery = await fetchFustJobUrls({ fetchImpl });
@@ -222,10 +280,137 @@ describe('Fust authoritative discovery', () => {
     expect(discovery.droppedMalformedUrl).toBe(0);
     expect(discovery.droppedDuplicateIdentity).toBe(0);
     expect(discovery.workplaceCount).toBe(4);
+    expect(discovery.detailDiagnostics).toHaveLength(4);
+    expect(discovery.detailDiagnostics.every((record) => record.metadataOutcome === 'resolved')).toBe(true);
+    expect(discovery.detailDiagnostics.every((record) => record.attempts.length === 1)).toBe(true);
     for (const detail of fixture.details) {
       expect(discovery.seedMetaByUrl[detail.url].location).toBe(detail.workplace);
       expect(discovery.seedMetaByUrl[detail.url].canton).toBe(detail.canton);
       expect(discovery.seedMetaByUrl[detail.url].sourceId).toMatch(/^101\d+$/);
+    }
+  });
+
+  it('classifies each detail attempt without logging source identifiers or parsing untrusted responses', async () => {
+    const attemptsByUrl = new Map<string, number>();
+    const fetchImpl = async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.includes('/public/v1/medium/1000103/jobs?')) {
+        return new Response(JSON.stringify({ total: 4, jobs: fixture.api.jobs.slice(0, 4) }), { status: 200 });
+      }
+      const index = fixture.details.findIndex((detail) => detail.url === url);
+      const attempt = (attemptsByUrl.get(url) || 0) + 1;
+      attemptsByUrl.set(url, attempt);
+      if (index === 0) {
+        if (attempt > 1) {
+          return responseWithFinalUrl('<html></html>', { status: 503, finalUrl: url });
+        }
+        return responseWithFinalUrl('<html><body>synthetic parse miss</body></html>', { finalUrl: url });
+      }
+      if (index === 1) {
+        if (attempt > 1) {
+          return responseWithFinalUrl('<html></html>', { status: 302, finalUrl: url });
+        }
+        return responseWithFinalUrl(fixture.details[index].html, {
+          finalUrl: url,
+          contentType: 'application/json',
+        });
+      }
+      if (index === 2) {
+        if (attempt > 1) {
+          return responseWithFinalUrl('<html></html>', { status: 403, finalUrl: url });
+        }
+        return responseWithFinalUrl(fixture.details[index].html, {
+          finalUrl: 'https://redirected.invalid/private/path?token=synthetic-secret',
+        });
+      }
+      return responseWithFinalUrl('<html></html>', {
+        status: attempt === 1 ? 404 : 429,
+        finalUrl: attempt === 1 ? '' : url,
+      });
+    };
+
+    const captured = await captureFustDiagnosticReport(() => fetchFustJobUrls({ fetchImpl }));
+    expect(captured.error).toMatchObject({ message: 'Fust workplace invariant failed: enriched 0/4 canonical details.' });
+    expect(captured.report).not.toBeNull();
+    const report = captured.report!;
+    expect(report.recordCount).toBe(4);
+    expect(report.records.map(({ record }) => record)).toEqual([1, 2, 3, 4]);
+    expect(report.records.every(({ attempts }) => attempts.length === 2)).toBe(true);
+    expect(report.records[0].attempts[0]).toMatchObject({
+      httpStatusCode: 200, httpStatusClass: '2xx', finalHostClass: 'expected', mimeClass: 'html',
+      transportClass: 'response', parseClass: 'miss', outcome: 'parse_miss',
+    });
+    expect(report.records[0].attempts[1]).toMatchObject({
+      httpStatusCode: 503, httpStatusClass: '5xx', finalHostClass: 'expected', mimeClass: 'html',
+      parseClass: 'not_attempted', outcome: 'http_status',
+    });
+    expect(report.records[1].attempts[0]).toMatchObject({
+      httpStatusCode: 200, httpStatusClass: '2xx', finalHostClass: 'expected', mimeClass: 'non-html',
+      parseClass: 'not_attempted', outcome: 'mime_non_html',
+    });
+    expect(report.records[2].attempts[0]).toMatchObject({
+      httpStatusCode: 200, httpStatusClass: '2xx', finalHostClass: 'non-target', mimeClass: 'html',
+      parseClass: 'not_attempted', outcome: 'final_host_non_target',
+    });
+    expect(report.records[3].attempts[0]).toMatchObject({
+      httpStatusCode: 404, httpStatusClass: '4xx', finalHostClass: 'unavailable', mimeClass: 'html',
+      parseClass: 'not_attempted', outcome: 'http_status',
+    });
+    expect(report.records[1].attempts[1]).toMatchObject({
+      httpStatusCode: 302, httpStatusClass: '3xx', finalHostClass: 'expected', mimeClass: 'html',
+      parseClass: 'not_attempted', outcome: 'http_status',
+    });
+    expect(report.records[2].attempts[1]).toMatchObject({
+      httpStatusCode: 403, httpStatusClass: '4xx', finalHostClass: 'expected', mimeClass: 'html',
+      parseClass: 'not_attempted', outcome: 'http_status',
+    });
+    expect(report.records[3].attempts[1]).toMatchObject({
+      httpStatusCode: 429, httpStatusClass: '4xx', finalHostClass: 'expected', mimeClass: 'html',
+      parseClass: 'not_attempted', outcome: 'http_status',
+    });
+    expect(report.attemptOutcomes).toMatchObject({
+      parse_miss: 1,
+      http_status: 5,
+      mime_non_html: 1,
+      final_host_non_target: 1,
+    });
+    expect(report.metadataOutcomes).toEqual({ not_enriched: 4 });
+    const serialized = JSON.stringify(report);
+    expect(serialized).not.toContain('jobs.fust.ch');
+    expect(serialized).not.toContain('redirected.invalid');
+    expect(serialized).not.toContain('synthetic-secret');
+    expect(serialized).not.toContain('synthetic parse miss');
+    expect(serialized).not.toContain(fixture.api.jobs[0].title);
+  });
+
+  it('classifies network rejection and bounded timeout on both configured attempts', async () => {
+    const previousTimeout = process.env.JOBS_CRAWLER_TIMEOUT_MS;
+    process.env.JOBS_CRAWLER_TIMEOUT_MS = '5';
+    let detailCalls = 0;
+    let timeoutSignal: AbortSignal | undefined;
+    try {
+      const fetchImpl = async (input: string | URL | Request, options?: RequestInit) => {
+        if (String(input).includes('/public/v1/medium/1000103/jobs?')) {
+          return new Response(JSON.stringify({ total: 1, jobs: [fixture.api.jobs[0]] }), { status: 200 });
+        }
+        detailCalls += 1;
+        if (detailCalls === 1) throw new Error('synthetic raw network detail');
+        timeoutSignal = options?.signal as AbortSignal | undefined;
+        return new Promise<never>(() => {});
+      };
+      const captured = await captureFustDiagnosticReport(() => fetchFustJobUrls({ fetchImpl }));
+      expect(captured.error).toMatchObject({ message: 'Fust workplace invariant failed: enriched 0/1 canonical details.' });
+      expect(detailCalls).toBe(2);
+      expect(timeoutSignal?.aborted).toBe(true);
+      expect(captured.report?.records[0].attempts).toMatchObject([
+        { transportClass: 'network_error', outcome: 'network_error', parseClass: 'not_attempted' },
+        { transportClass: 'timeout', outcome: 'timeout', parseClass: 'not_attempted' },
+      ]);
+      expect(JSON.stringify(captured.report)).not.toContain('synthetic raw network detail');
+      expect(captured.lines.join('\n')).not.toContain('synthetic raw network detail');
+    } finally {
+      if (previousTimeout === undefined) delete process.env.JOBS_CRAWLER_TIMEOUT_MS;
+      else process.env.JOBS_CRAWLER_TIMEOUT_MS = previousTimeout;
     }
   });
 
@@ -261,9 +446,9 @@ describe('Fust authoritative discovery', () => {
     let observedSignal: AbortSignal | undefined;
     try {
       await expect(fetchFustJobUrls({
-        fetchImpl: async (_url, options) => {
-          observedSignal = options?.signal;
-          return new Promise(() => {});
+        fetchImpl: async (_url: string | URL | Request, options?: RequestInit): Promise<Response> => {
+          observedSignal = options?.signal ?? undefined;
+          return new Promise<Response>(() => {});
         },
         enrichDetails: false,
       })).rejects.toMatchObject({ name: 'TimeoutError' });
@@ -283,8 +468,11 @@ describe('Fust authoritative discovery', () => {
           : job);
         return new Response(JSON.stringify({ total: 4, jobs }), { status: 200 });
       }
-      const html = detailByUrl.get(url);
-      return new Response(html || 'not found', { status: html ? 200 : 404 });
+      const detail = fixture.details.find((item) => item.url === url);
+      return responseWithFinalUrl(detail?.html || 'not found', {
+        status: detail ? 200 : 404,
+        finalUrl: url,
+      });
     };
 
     const discovery = await fetchFustJobUrls({ fetchImpl, enrichDetails: false });
@@ -347,8 +535,9 @@ describe('Fust authoritative discovery', () => {
         return new Response(JSON.stringify({ total: 4, jobs: fixture.api.jobs.slice(0, 4) }), { status: 200 });
       }
       const detail = fixture.details.find((item) => item.url === url);
-      return new Response(detail?.html || 'not found', {
+      return responseWithFinalUrl(detail?.html || 'not found', {
         status: detail && detail !== fixture.details[3] ? 200 : 404,
+        finalUrl: url,
       });
     };
     await expect(fetchFustJobUrls({ fetchImpl }))
@@ -615,10 +804,12 @@ describe('Fust post-crawl reconciliation', () => {
       urls: [],
       seedMetaByUrl: {},
       apiTotal: 0,
+      droppedNonCh: 0,
       droppedMalformedUrl: 0,
       droppedDuplicateIdentity: 0,
       workplaceCount: 0,
       unknownCantonFallbacks: [],
+      detailDiagnostics: [],
     };
     const before = snapshotJobSlugs(prior);
     const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fust-empty-confirmation-'));
@@ -689,16 +880,18 @@ describe('Fust post-crawl reconciliation', () => {
       urls: [],
       seedMetaByUrl: {},
       apiTotal: 0,
+      droppedNonCh: 0,
       droppedMalformedUrl: 0,
       droppedDuplicateIdentity: 0,
       workplaceCount: 0,
       unknownCantonFallbacks: [],
+      detailDiagnostics: [],
     };
     const before = snapshotJobSlugs(prior);
     let slice = [...prior];
     const archive = vi.fn(async () => prior.length);
     const writeSlice = vi.fn(async (_key: string, jobs: object[]) => { slice = [...jobs] as typeof prior; });
-    const writeSummary = vi.fn(async () => {});
+    const writeSummary = vi.fn(async (_summary: unknown) => {});
     const writeScratch = vi.fn(() => []);
     const assemble = vi.fn(async () => {});
     // readSummary simulates the live remote read: it ignores this process's
@@ -742,11 +935,12 @@ describe('Fust post-crawl reconciliation', () => {
     const prior = [crawled[0]];
     const discovery = {
       urls: [], seedMetaByUrl: {}, apiTotal: 0, droppedMalformedUrl: 0,
-      droppedDuplicateIdentity: 0, workplaceCount: 0, unknownCantonFallbacks: [],
+      droppedNonCh: 0, droppedDuplicateIdentity: 0, workplaceCount: 0, unknownCantonFallbacks: [],
+      detailDiagnostics: [],
     };
     const archive = vi.fn(async () => prior.length);
     const writeSlice = vi.fn(async () => {});
-    const writeSummary = vi.fn(async () => {});
+    const writeSummary = vi.fn(async (_summary: unknown) => {});
     const writeScratch = vi.fn(() => []);
     const assemble = vi.fn(async () => {});
 
@@ -785,7 +979,8 @@ describe('Fust post-crawl reconciliation', () => {
     const prior = [crawled[0]];
     const discovery = {
       urls: [], seedMetaByUrl: {}, apiTotal: 0, droppedMalformedUrl: 0,
-      droppedDuplicateIdentity: 0, workplaceCount: 0, unknownCantonFallbacks: [],
+      droppedNonCh: 0, droppedDuplicateIdentity: 0, workplaceCount: 0, unknownCantonFallbacks: [],
+      detailDiagnostics: [],
     };
     let summaryState: Record<string, unknown> | null = null;
     let slice = [...prior];
