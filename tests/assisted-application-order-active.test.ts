@@ -102,6 +102,16 @@ describe('canStartAssistedApplicationWork', () => {
     }
     expect(isAssistedApplicationOrderActive({ paymentStatus: 'charge_failed', paymentOption: ON_SUBMISSION, submissionStatus: 'submitted' })).toBe(true);
   });
+
+  it('a card-registered order whose charge was cancelled (not_due) is still handled but never started or resumed', () => {
+    const cancelled = { paymentStatus: 'authorized', paymentOption: ON_SUBMISSION, submissionStatus: 'withdrawn', submissionCharge: { status: 'not_due', reason: 'withdrawn' } };
+    expect(isAssistedApplicationOrderActive(cancelled)).toBe(true);
+    expect(canStartAssistedApplicationWork(cancelled)).toBe(false);
+    const open = { ...cancelled, submissionStatus: 'awaiting_upload', submissionCharge: { status: 'scheduled' } };
+    expect(canStartAssistedApplicationWork(open)).toBe(true);
+    // A paid order is never affected by the marker of an earlier charge story.
+    expect(canStartAssistedApplicationWork({ paymentStatus: 'paid', submissionCharge: { status: 'not_due' } })).toBe(true);
+  });
 });
 
 describe('a failed charge after sending: followed, never restarted', () => {
@@ -217,6 +227,7 @@ const CONCIERGE = 'servizio concierge (application_concierge_services), altra co
 const REVENUE = 'ricavi / conversioni / riconciliazione dei pagamenti';
 const PAID_COMPARISONS: Record<string, { count: number; why: string }> = {
   'components/community/ApplicationConciergePortal.tsx': { count: 2, why: CONCIERGE },
+  'components/community/AssistedApplicationUpload.tsx': { count: 1, why: `${REVENUE} (l'acquisto si conta all'incasso: una carta registrata non è un ricavo)` },
   'components/pages/UserProfile.tsx': { count: 1, why: `${CONCIERGE} (scorciatoia dal profilo)` },
   'firestore.rules': { count: 1, why: 'la regola condivisa: isAssistedApplicationOrderActive (stessa del helper JS)' },
   'storage.rules': { count: 2, why: 'la regola condivisa assistedApplicationOrderActive + caricamento CV del concierge' },
@@ -235,6 +246,7 @@ const PAID_COMPARISONS: Record<string, { count: number; why: string }> = {
   'functions/src/assistedApplicationCheckout.js': { count: 17, why: `${PAYMENT_ONLY} (creazione e ripresa del checkout)` },
   'functions/src/assistedApplicationConstants.js': { count: 1, why: 'il helper stesso' },
   'functions/src/assistedApplicationPaymentRecovery.js': { count: 6, why: PAYMENT_ONLY },
+  'functions/src/assistedApplicationSubmissionCharge.js': { count: 2, why: `${PAYMENT_ONLY} (addebito «paga dopo»: un ordine già pagato in altro modo non si addebita, la carta si spegne)` },
   'functions/src/assistedApplicationSumupWebhook.js': { count: 2, why: `${PAYMENT_ONLY} (webhook SumUp)` },
   'functions/src/metaConversionsApi.js': { count: 1, why: `${REVENUE} (conversione Meta del concierge)` },
   'functions/src/sumupPaymentTest.js': { count: 1, why: `${PAYMENT_ONLY} (prova pagamento SumUp)` },

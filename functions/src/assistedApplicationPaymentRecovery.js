@@ -74,8 +74,18 @@ function paymentProviderFor(order) {
   return '';
 }
 
+/**
+ * «Paga dopo»: the fee of a `charge_failed` order is paid with a normal 5.99 € checkout from the order page.
+ * It is not an abandoned cart (no reminders: the one e-mail is sent by the charge) but it is resumable.
+ */
+function isFailedChargeOrder(order) {
+  return order?.paymentOption === 'on_submission' && order.paymentStatus === 'charge_failed';
+}
+
 function isPendingPaymentOrder(order) {
   if (!order || order.billingMode === 'application_concierge') return false;
+  // A card registered for a later charge, or a failed charge, is not an abandoned cart.
+  if (order.paymentStatus === 'authorized' || order.paymentStatus === 'charge_failed') return false;
   const paymentFailureReason = String(order.paymentFailureReason || '');
   const recoverablePaymentState = order.paymentStatus === 'pending'
     || VALID_PAYMENT_FAILURES.has(paymentFailureReason);
@@ -355,8 +365,8 @@ async function renewSumUpCheckout({ db, orderId, order, nowMs, createSumUp = cre
         || checkoutIdFor(current) !== checkoutIdFor(order)) return { status: 'in_progress' };
       transaction.set(ref, {
         paymentProvider: SUMUP_PAYMENT_PROVIDER,
-        paymentStatus: 'pending',
-        submissionStatus: 'awaiting_payment',
+        // A failed charge stays `charge_failed` (and sent): only its checkout is replaced.
+        ...(isFailedChargeOrder(current) ? {} : { paymentStatus: 'pending', submissionStatus: 'awaiting_payment' }),
         sumupCheckoutId: checkoutId,
         checkoutAttempt: reservation.checkoutAttempt,
         checkoutExpiresAt: null,
@@ -412,6 +422,8 @@ export async function inspectPendingAssistedApplicationPayment({
         if (current.paymentStatus === 'paid') return { status: 'paid' };
         if (current.paymentProvider !== SUMUP_PAYMENT_PROVIDER || current.sumupCheckoutId !== checkoutId
           || current.paymentStatus === 'refunded' || current.checkoutSessionStatus === 'creating') return { status: 'in_progress' };
+        // A failed charge keeps its state: the same checkout is offered again for the candidate's next card.
+        if (isFailedChargeOrder(current)) return { status: 'open' };
         transaction.set(ref, { paymentStatus: 'pending', submissionStatus: 'awaiting_payment',
           checkoutSessionStatus: 'open', paymentFailureReason: null, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
         return { status: 'open' };
@@ -720,11 +732,13 @@ export async function handleResumeAssistedApplicationPayment(
   if (order.paymentStatus === 'paid') {
     return { status: 200, body: { ok: true, status: 'paid', orderId, url: buildOrderPageUrl(order, orderId) } };
   }
-  if (!isPendingPaymentOrder(order) && !VALID_PAYMENT_FAILURES.has(String(order.paymentFailureReason || ''))) {
+  const failedCharge = isFailedChargeOrder(order) && Boolean(order.sumupCheckoutId);
+  if (!failedCharge && !isPendingPaymentOrder(order) && !VALID_PAYMENT_FAILURES.has(String(order.paymentFailureReason || ''))) {
     return { status: 409, body: { ok: false, error: 'payment_not_resumable' } };
   }
   if (!validJobForRecovery(order)) return { status: 409, body: { ok: false, error: 'invalid_job' } };
-  if (await postingClosed({ db, orderId, order })) {
+  // The application is already sent: a posting that closed since changes nothing about the fee owed.
+  if (!failedCharge && await postingClosed({ db, orderId, order })) {
     return { status: 409, body: { ok: false, error: 'job_unavailable' } };
   }
 

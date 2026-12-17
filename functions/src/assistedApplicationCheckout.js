@@ -189,11 +189,20 @@ function shouldIgnoreAssistedApplicationWebhook(currentOrder, sessionId, payment
     200,
   );
   if (currentSessionId && sessionId && currentSessionId !== sessionId) return true;
-  if (currentOrder.submissionStatus === 'ready_for_manual_submission') return true;
+  if (currentOrder.submissionStatus === 'ready_for_manual_submission' && !payOnSubmissionOpen(currentOrder)) return true;
   // A hosted checkout can contain multiple payment attempts. A failed
   // attempt must remain upgradeable when a later callback for the same
   // checkout confirms payment.
   return ['paid', 'refunded'].includes(currentOrder.paymentStatus);
+}
+
+/**
+ * «Paga dopo»: a card is registered (`authorized`) or its charge failed (`charge_failed`) and the fee is not paid
+ * yet. Such an order is still worked on and must never be sent back to `awaiting_payment` / `failed` by a late
+ * or negative callback of its 2.99 € checkout; a confirmed payment, though, always wins (the fee is paid).
+ */
+function payOnSubmissionOpen(order) {
+  return order?.paymentOption === 'on_submission' && ['authorized', 'charge_failed'].includes(order?.paymentStatus);
 }
 
 function metadataForOrder(order, userId) {
@@ -1138,13 +1147,20 @@ export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, t
         : paymentConfirmed
           ? 'completed'
           : 'pending';
+    const openOnSubmission = payOnSubmissionOpen(currentOrder);
+    // Not confirmed as paid, whichever way (expired, failed, mismatch, still pending): the order is left alone.
+    const notPaid = isExpired || isAsyncFailed || amountMismatch || currencyMismatch || !paymentConfirmed;
+    if (openOnSubmission && notPaid) return;
     // A late negative callback must not cancel a replacement lease acquired
     // after the callback's initial read. Confirmed payments still win.
     if (currentOrder?.checkoutSessionStatus === 'creating' && paymentStatus !== 'paid') return;
     if (shouldIgnoreAssistedApplicationWebhook(currentOrder, obj.id, paymentProvider)) return;
     const update = {
       paymentStatus,
-      submissionStatus: paymentStatus === 'paid' ? 'awaiting_upload' : 'awaiting_payment',
+      // An order already worked on (card registered, charge failed) keeps its stage when its fee is paid.
+      submissionStatus: paymentStatus === 'paid'
+        ? (openOnSubmission ? currentOrder.submissionStatus || 'awaiting_upload' : 'awaiting_upload')
+        : 'awaiting_payment',
       checkoutSessionStatus,
       ...providerUpdate,
       amountTotal: typeof obj.amount_total === 'number' ? obj.amount_total : null,
@@ -1154,6 +1170,10 @@ export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, t
       ...(paymentStatus === 'paid'
         ? { paidAt: ts, paymentFailureReason: null }
         : paymentFailureReason ? { paymentFailureReason } : {}),
+      // The 5.99 € checkout of a failed charge was paid: the charge story is over (an `authorized` order keeps
+      // `chargePending` so the charge cycle closes it and switches the card off).
+      ...(!notPaid && openOnSubmission && currentOrder.paymentStatus === 'charge_failed'
+        ? { submissionCharge: { status: 'paid_after_failure', paidAfterFailureAt: Date.now() } } : {}),
     };
     transaction.set(orderRef, update, { merge: true });
   });

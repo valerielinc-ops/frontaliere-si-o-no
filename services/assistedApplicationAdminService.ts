@@ -160,6 +160,8 @@ export interface AssistedApplicationAutomationView {
     draftFailureKind?: string | null;
     heldBy: string[];
     heldSince?: number | null;
+    /** Waiting for a daily send limit of the portal or the employer: nothing sent yet, it restarts by itself at `until`. */
+    sendWait?: { cause: 'portal_daily_limit' | 'employer_daily_limit' | 'portal_pause' | null; until: number | null; since: number | null } | null;
     /** Why the Swiss runner did not take the run, with the last summary of its doctor (checks on the runner's Mac). */
     swissRunnerOffline?: {
       at: number | null;
@@ -274,8 +276,17 @@ export interface AssistedApplicationAdminOrder {
   paymentStatus: string;
   /** `on_submission` = card registered, charged after the send; absent = paid at checkout. */
   paymentOption?: string | null;
-  /** `submissionCharge.status` of a send-then-pay order (`held`, `unknown` and `failed` need the owner). */
-  submissionChargeStatus?: string | null;
+  /** The charge of a send-then-pay order: `status` `held`, `unknown` and `failed` need the owner; `reason` says why it is held. */
+  submissionCharge?: {
+    status: string | null;
+    attempt: number;
+    reason: string | null;
+    lastError: string | null;
+    dueAt: number | null;
+    chargedAt: number | null;
+  } | null;
+  authorizedAt?: string | null;
+  duplicatePayment?: boolean;
   amountTotal: number | null;
   currency: string;
   paidAt: string | null;

@@ -23,6 +23,8 @@ export const SUMUP_SANDBOX_API_KEY_RC_KEY = 'SUMUP_SANDBOX_API_KEY';
 export const SUMUP_SANDBOX_MERCHANT_CODE_RC_KEY = 'SUMUP_SANDBOX_MERCHANT_CODE';
 export const SUMUP_SANDBOX_WEBHOOK_URL_RC_KEY = 'SUMUP_SANDBOX_PAYMENT_TEST_WEBHOOK_URL';
 export const SUMUP_PAYMENT_PROVIDER = 'sumup';
+/** `purpose` of the 0 € checkout that registers a card for later charges (SumUp recurring payments). */
+export const SUMUP_SETUP_PURPOSE = 'SETUP_RECURRING_PAYMENT';
 export const SUMUP_ENVIRONMENTS = Object.freeze({
   PRODUCTION: 'production',
   SANDBOX: 'sandbox',
@@ -202,6 +204,9 @@ async function createSumUpCheckout(
     hostedCheckout = false,
     validUntil = null,
     environment = SUMUP_ENVIRONMENTS.PRODUCTION,
+    // «Paga dopo»: a saved-card checkout belongs to a SumUp customer; the 0 € registration says why it exists.
+    customerId = null,
+    purpose = null,
   },
   read = getRemoteConfigValue,
 ) {
@@ -209,7 +214,9 @@ async function createSumUpCheckout(
   const reference = boundedString(checkoutReference, 64);
   if (!reference) throw new Error('sumup_checkout_reference_invalid');
   const normalizedAmount = Number(amountCents);
-  if (!Number.isSafeInteger(normalizedAmount) || normalizedAmount <= 0) {
+  // Only a card registration is free; every other checkout needs a positive amount.
+  const registration = purpose === SUMUP_SETUP_PURPOSE;
+  if (!Number.isSafeInteger(normalizedAmount) || normalizedAmount < 0 || (normalizedAmount === 0 && !registration)) {
     throw new Error('sumup_checkout_amount_invalid');
   }
   let result;
@@ -227,6 +234,8 @@ async function createSumUpCheckout(
         ...(redirectUrl ? { redirect_url: redirectUrl } : {}),
         return_url: webhookUrl,
         ...(hostedCheckout ? { hosted_checkout: { enabled: true } } : {}),
+        ...(customerId ? { customer_id: customerId } : {}),
+        ...(purpose ? { purpose } : {}),
       },
     });
   } catch (error) {
@@ -319,5 +328,97 @@ export async function refundSumUpTransaction(
   return sumUpRequest(
     `/v0.1/me/refund/${encodeURIComponent(id)}`,
     { apiKey, method: 'POST' },
+  );
+}
+
+
+/**
+ * «Paga dopo» (assistedApplicationCardSetup.js / assistedApplicationSubmissionCharge.js). SumUp customers, saved
+ * cards and the charge on a saved card. The ids of the customer, the card token and the charge checkouts never go
+ * in a log or an error: these functions throw only SumUpApiError(status) or a fixed code.
+ */
+
+/**
+ * Create the SumUp customer; one that already exists (409) is the same customer, not an error. Only the
+ * `customer_id` (derived from the uid, never the uid itself) goes to SumUp: no e-mail, no name.
+ */
+export async function createSumUpCustomer({ customerId }, read = getRemoteConfigValue) {
+  const { apiKey } = await sumUpCredentials(read);
+  const id = boundedString(customerId, 100);
+  if (!id) throw new Error('sumup_customer_id_missing');
+  try {
+    await sumUpRequest('/v0.1/customers', {
+      apiKey,
+      method: 'POST',
+      body: { customer_id: id },
+    });
+    return { created: true };
+  } catch (error) {
+    if (error instanceof SumUpApiError && error.status === 409) return { created: false };
+    throw error;
+  }
+}
+
+/** The 0 € checkout that registers a card (3DS in the widget); the reference is per attempt and deterministic. */
+export async function createSumUpCardSetupCheckout(
+  { checkoutReference, customerId, redirectUrl },
+  read = getRemoteConfigValue,
+) {
+  return createSumUpCheckout({
+    checkoutReference,
+    redirectUrl,
+    amountCents: 0,
+    description: 'Candidatura assistita: registrazione carta',
+    hostedCheckout: false,
+    customerId,
+    purpose: SUMUP_SETUP_PURPOSE,
+  }, read);
+}
+
+/** The checkout of one charge on the saved card; the reference is per attempt, so a retry is a new checkout. */
+export async function createSumUpSavedCardChargeCheckout(
+  { checkoutReference, customerId, amountCents },
+  read = getRemoteConfigValue,
+) {
+  return createSumUpCheckout({
+    checkoutReference,
+    amountCents,
+    description: 'Candidatura assistita',
+    hostedCheckout: false,
+    customerId,
+  }, read);
+}
+
+/**
+ * The charge: PUT the saved card on a checkout. `status: PAID` comes back at once; a declined card is HTTP 200
+ * with `status: FAILED`, and repeating the PUT on that checkout starts ANOTHER attempt, so the caller must read
+ * the checkout first and never repeat it (assistedApplicationSubmissionCharge.js).
+ */
+export async function chargeSumUpCheckoutWithSavedCard(
+  { checkoutId, token, customerId },
+  read = getRemoteConfigValue,
+) {
+  const { apiKey } = await sumUpCredentials(read);
+  const id = boundedString(checkoutId, 200);
+  if (!id || !token || !customerId) throw new Error('sumup_saved_card_charge_invalid');
+  return sumUpRequest(`/v0.1/checkouts/${encodeURIComponent(id)}`, {
+    apiKey,
+    method: 'PUT',
+    body: {
+      payment_type: 'card',
+      token,
+      customer_id: customerId,
+      credentials_on_file: { initiator: 'merchant', usage: 'recurring' },
+    },
+  });
+}
+
+/** Turn the saved card off at SumUp. */
+export async function deactivateSumUpPaymentInstrument({ customerId, token }, read = getRemoteConfigValue) {
+  const { apiKey } = await sumUpCredentials(read);
+  if (!customerId || !token) throw new Error('sumup_payment_instrument_missing');
+  return sumUpRequest(
+    `/v0.1/customers/${encodeURIComponent(customerId)}/payment-instruments/${encodeURIComponent(token)}`,
+    { apiKey, method: 'DELETE' },
   );
 }

@@ -54,6 +54,8 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  ASSISTED_APPLICATION_LAYOUT_VARIANT: 'variant_7',
  // The server uses the same safe default when its provider switch is absent.
  ASSISTED_APPLICATION_PAYMENT_PROVIDER: 'stripe',
+ // «Paga dopo»: off until the owner switches it on in Remote Config; the server reads the same key.
+ ASSISTED_APPLICATION_PAY_ON_SUBMISSION: 'off',
  ASSISTED_APPLICATION_PRICE_VARIANT: 'control',
  // Candidate answer AI check: disabled locally and until the Remote Config
  // rollout is explicitly activated. The server applies the same fail-closed

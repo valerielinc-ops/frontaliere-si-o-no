@@ -291,9 +291,10 @@ export function loadJobSections() {
  * returns an empty Map and the caller must skip the job slot rather than
  * guessing.
  *
+ * @param {{ root?: string }} [opts] the checkout to read (default: this one); tests pass a small fixture root
  * @returns {Map<string, object>}
  */
-export function loadJobIndex() {
+export function loadJobIndex({ root = ROOT } = {}) {
   /** @type {Map<string, object>} */
   const index = new Map();
   const add = (slug, job) => {
@@ -307,13 +308,13 @@ export function loadJobIndex() {
     }
   };
   try {
-    const assembled = path.join(ROOT, 'data', 'jobs.json');
+    const assembled = path.join(root, 'data', 'jobs.json');
     if (existsSync(assembled)) {
       const parsed = readJsonFile(assembled);
       ingest(Array.isArray(parsed) ? parsed : parsed.jobs);
       return index;
     }
-    const dir = path.join(ROOT, 'data', 'jobs', 'by-crawler');
+    const dir = path.join(root, 'data', 'jobs', 'by-crawler');
     if (existsSync(dir)) {
       for (const file of listSliceFileNames(dir)) {
         try {
@@ -342,7 +343,7 @@ export function formatDayIt(day) {
 // have: the caption itself is never a clickable link, so every carousel
 // caption ends with the same "link in bio" note instead of a URL.
 
-const CAROUSEL_HASHTAGS = {
+export const CAROUSEL_HASHTAGS = {
   job: '#frontalieri #ticino #lavoro #svizzera #offertedilavoro',
   article: '#frontalieri #ticino #svizzera #italia #lavoro',
   border: '#frontalieri #ticino #dogane #traffico #confine',
@@ -411,7 +412,7 @@ function normalizeTikTokHashtag(value) {
   return clean ? `#${clean}` : null;
 }
 
-function tiktokHashtags(kind, hashtags) {
+export function tiktokHashtags(kind, hashtags) {
   const source = Array.isArray(hashtags) ? hashtags : TIKTOK_HASHTAGS[kind] || TIKTOK_HASHTAGS.article;
   return [...new Set(source.map(normalizeTikTokHashtag).filter(Boolean))].slice(0, 6);
 }

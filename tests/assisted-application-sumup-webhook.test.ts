@@ -120,6 +120,33 @@ describe('SumUp assisted-application webhook', () => {
     expect(mocks.handleAssistedApplicationWebhookEvent).not.toHaveBeenCalled();
   });
 
+  it('routes a card-registration checkout to the card setup, never to the payment path (a 0 € amount is no mismatch)', async () => {
+    const { createMemoryFirestore } = await import('./helpers/memoryFirestore');
+    const { sumUpCustomerIdFor } = await import('../functions/src/assistedApplicationCardSetup.js');
+    const memory = createMemoryFirestore({ 'assisted_applications/order-1': {
+      userId: 'user-1', paymentProvider: 'sumup', paymentStatus: 'pending', sumupCheckoutId: 'pay-1',
+      cardSetup: { checkoutId: 'setup-1', attempt: 1, status: 'pending' },
+    } });
+    const checkout = {
+      id: 'setup-1', checkout_reference: 'order-1~setup~1', amount: 0, currency: 'EUR', status: 'PAID',
+      customer_id: sumUpCustomerIdFor('user-1'), mandate: { status: 'active' }, payment_instrument: { token: 'tok_x' },
+    };
+    mocks.db.mockReturnValue(memory.db);
+    expect(await applyAssistedApplicationSumUpCheckout(checkout)).toMatchObject({ handled: true, target: 'card_setup', paymentStatus: 'unpaid' });
+    expect(mocks.handleAssistedApplicationWebhookEvent).not.toHaveBeenCalled();
+    expect(memory.read('assisted_applications/order-1')).toMatchObject({ paymentStatus: 'authorized', cardSetup: { status: 'authorized' } });
+    // The same callback twice changes nothing.
+    expect(await applyAssistedApplicationSumUpCheckout(checkout)).toMatchObject({ handled: true, outcome: 'already_authorized' });
+    expect(memory.list('assisted_applications/order-1/events/')).toHaveLength(1);
+  });
+
+  it('leaves the settling of a charge checkout to the charge cycle', async () => {
+    mocks.db.mockReturnValue(makeDb({ paymentProvider: 'sumup', sumupCheckoutId: 'pay-1', paymentStatus: 'authorized' }));
+    const result = await applyAssistedApplicationSumUpCheckout({ id: 'charge-1', checkout_reference: 'order-1~charge~1', amount: 5.99, currency: 'EUR', status: 'PAID' });
+    expect(result).toMatchObject({ handled: false });
+    expect(mocks.handleAssistedApplicationWebhookEvent).not.toHaveBeenCalled();
+  });
+
   it('keeps the replacement reservation intact when a late expiry callback arrives', async () => {
     mocks.db.mockReturnValue(makeDb({ paymentProvider: 'sumup', sumupCheckoutId: 'expired', paymentStatus: 'pending', checkoutSessionStatus: 'creating' }));
     expect(await applyAssistedApplicationSumUpCheckout({ id: 'expired', checkout_reference: 'order-1', status: 'EXPIRED' }))
