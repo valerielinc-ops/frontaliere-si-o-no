@@ -87,6 +87,7 @@ import {
   runConsultingPaidNoticeSweep,
 } from './src/consultingCore.js';
 import { handleCheckAssistedApplicationFit, handleCreateAssistedApplicationCheckout } from './src/assistedApplicationCheckout.js';
+import { handlePreviewExternalPosting } from './src/assistedApplicationExternalPreview.js';
 import { handleListMyAssistedApplications } from './src/assistedApplicationCandidateStatus.js';
 import {
   handleAssistedApplicationSumUpWebhook,
@@ -2359,6 +2360,26 @@ export const checkAssistedApplicationFit = onRequest(
         '[checkAssistedApplicationFit]',
         error instanceof Error ? error.message : String(error),
       );
+      res.status(500).json({ ok: false, error: 'internal_error' });
+    }
+  },
+);
+
+// «Incolla link»: reads the posting a candidate pasted (public pages only, one protection against internal
+// addresses) and answers what the page can say before paying. Closed unless PASTE_LINK_APPLICATION is `on`.
+export const previewExternalPosting = onRequest(
+  {
+    region: 'europe-west6',
+    memory: '512MiB',
+    timeoutSeconds: 90,
+    cors: ASSISTED_APPLICATION_CHECKOUT_CORS,
+  },
+  async (req, res) => {
+    try {
+      const { status, body } = await handlePreviewExternalPosting(req);
+      res.status(status).json(body);
+    } catch (error) {
+      console.error('[previewExternalPosting]', error instanceof Error ? error.message : String(error));
       res.status(500).json({ ok: false, error: 'internal_error' });
     }
   },

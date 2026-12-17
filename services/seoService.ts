@@ -11,7 +11,7 @@ import { localizeArticlePageIdentity } from './seo/article-page-identity';
  */
 
 import { getLocale, setLocale, t, getCantonI18nParams, loadLocalePageChunk, loadArticleBody, getLoadedArticleBody, type Locale } from './i18n';
-import { parsePath, buildPath, buildAllLocalePaths, ensureArticleSlugData, isArticleRouteAvailableInLocale, ensureJobSlugEntriesLoaded, getJobMetaForSlug, getApplicationConciergePath, isApplicationConciergePath, type AppRoute } from './router';
+import { parsePath, buildPath, buildAllLocalePaths, ensureArticleSlugData, isArticleRouteAvailableInLocale, ensureJobSlugEntriesLoaded, getJobMetaForSlug, getApplicationConciergePath, isApplicationConciergePath, getPasteLinkApplicationPath, isPasteLinkApplicationPath, type AppRoute } from './router';
 import { ALL_GLOSSARY_TERM_IDS, ALL_BORDER_CROSSING_IDS } from './router';
 import { fetchAllJobs, fetchJobDetailData, fetchJobsForCanton } from './jobsService';
 import { JOB_CANTON_MANIFEST_PATH, resolveCantonShardKey, type CantonShardManifest } from './jobCantonShards';
@@ -1762,6 +1762,20 @@ function isLocaleChunkLoaded(locale: Locale): boolean {
  return !italianFallbacks.has(value);
 }
 
+/** «Incolla link»: head of its page. No structured data: a posting of another site is never ours to describe. */
+function buildPasteLinkSeoMetadata(locale: Locale): SEOMetadata {
+ const title = t('jobBoard.pasteLink.seoTitle');
+ const description = t('jobBoard.pasteLink.seoDescription');
+ return {
+  title,
+  description,
+  keywords: t('jobBoard.pasteLink.seoKeywords'),
+  ogTitle: title,
+  ogDescription: description,
+  canonicalPath: getPasteLinkApplicationPath(locale),
+ };
+}
+
 function buildApplicationConciergeSeoMetadata(locale: Locale): SEOMetadata {
  const canonicalPath = getApplicationConciergePath(locale);
  const title = t('jobBoard.concierge.seoTitle');
@@ -1808,9 +1822,13 @@ export async function updateMetaTags(section: string): Promise<void> {
  // leave the previous page's head in place while that locale chunk loads.
  const { route, locale: pathLocale } = parsePath(pathnameSnapshot);
  const searchParams = new URLSearchParams(window.location.search || '');
+ const isPasteLinkEntry = isPasteLinkApplicationPath(pathnameSnapshot);
  const isApplicationConciergeEntry = (isApplicationConciergePath(pathnameSnapshot)
   || searchParams.get('application_concierge') === '1')
   && !searchParams.get('application_concierge_service_id');
+ // Both pages have a head of their own (translated keys, no section lookup).
+ const hasOwnSeoEntry = isApplicationConciergeEntry || isPasteLinkEntry;
+ const ownEntryPath = (lang: Locale) => (isPasteLinkEntry ? getPasteLinkApplicationPath(lang) : getApplicationConciergePath(lang));
  const isApplicationConciergeService = Boolean(searchParams.get('application_concierge_service_id'));
 
  // Static-overlay pages ship authoritative title, description, canonical,
@@ -1856,7 +1874,9 @@ export async function updateMetaTags(section: string): Promise<void> {
  if (typeof document !== 'undefined' && document.documentElement.lang !== locale) {
  document.documentElement.lang = locale;
  }
- const metadata: SEOMetadata = isApplicationConciergeEntry
+ const metadata: SEOMetadata = isPasteLinkEntry
+  ? buildPasteLinkSeoMetadata(locale)
+  : isApplicationConciergeEntry
   ? buildApplicationConciergeSeoMetadata(locale)
   : baseMetadata;
  // For static-overlay routes (recency landings, today landings, fuel-daily,
@@ -1865,13 +1885,13 @@ export async function updateMetaTags(section: string): Promise<void> {
  // `{ activeTab: 'job-board', staticOverlay: true }` — the specific landing
  // slug is not stored in AppRoute. Use `window.location.pathname` directly
  // so og:url and canonical reflect the actual page URL.
- const localePath = isApplicationConciergeEntry
- ? getApplicationConciergePath(locale)
+ const localePath = hasOwnSeoEntry
+ ? ownEntryPath(locale)
  : route.staticOverlay
  ? window.location.pathname
  : buildPath(route, locale);
- const canonicalLocalePath = isApplicationConciergeEntry
- ? getApplicationConciergePath(locale)
+ const canonicalLocalePath = hasOwnSeoEntry
+ ? ownEntryPath(locale)
  : withTrailingSlashPath(localePath);
  const directEmployerRouteDisabled = isDirectEmployerSeoPath(canonicalLocalePath)
   && !(await isDirectEmployerRuntimeEnabled());
@@ -1968,7 +1988,7 @@ export async function updateMetaTags(section: string): Promise<void> {
  const legalSeo = sectionKey === 'privacy' || sectionKey === 'terms' || sectionKey === 'data-deletion'
  ? (await import('./legal/documents')).buildLegalSeo(sectionKey, locale) : null;
  if (updateEpoch !== seoUpdateEpoch || window.location.pathname !== pathnameSnapshot) return;
- const localizedSeoContent = isApplicationConciergeEntry
+ const localizedSeoContent = hasOwnSeoEntry
  ? { title: metadata.title, description: metadata.description, keywords: metadata.keywords }
  : pharmacyMetadata
  ? pharmacyMetadata
@@ -1995,7 +2015,7 @@ export async function updateMetaTags(section: string): Promise<void> {
 
  // The static article renderer falls back from the true blog-meta title to
  // the social title, never to the generic SEO title. Keep hydration identical.
- const baseMetaTitle = isApplicationConciergeEntry
+ const baseMetaTitle = hasOwnSeoEntry
  ? localizedSeoContent.title
  : jobSeo
  ? jobSeo.title
@@ -2008,7 +2028,7 @@ export async function updateMetaTags(section: string): Promise<void> {
  : isBlogArticle
  ? (metadata.ogTitle || metadata.title)
  : localizedSeoContent.title);
- const baseMetaDescription = isApplicationConciergeEntry
+ const baseMetaDescription = hasOwnSeoEntry
  ? localizedSeoContent.description
  : jobSeo
  ? jobSeo.description
@@ -2197,7 +2217,7 @@ export async function updateMetaTags(section: string): Promise<void> {
  updateHreflangTags(
   route,
   '',
-  isApplicationConciergeEntry ? (lang) => getApplicationConciergePath(lang) : undefined,
+  hasOwnSeoEntry ? (lang) => ownEntryPath(lang) : undefined,
  );
 
  // Update structured data if provided, always include breadcrumbs

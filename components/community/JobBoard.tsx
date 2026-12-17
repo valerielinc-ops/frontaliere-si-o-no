@@ -37,6 +37,7 @@ import { resolveJobApplicationUrl } from '@/services/jobApplicationDestination';
 import { CompanyDossierCard } from '@/components/community/CompanyDossierCard';
 import { JobPreApplyChecklist, type ATSApplicationFormSnapshot } from '@/components/community/JobPreApplyChecklist';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
+import PasteLinkCallout from '@/components/community/PasteLinkCallout';
 import {
  isSpontaneousJob, spontaneousCheckoutErrorKey, spontaneousCheckoutFields, useSpontaneousApplicationsEnabled,
 } from '@/services/spontaneousApplications';
@@ -12679,6 +12680,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  ) : (
  listingHero
  )}
+
+ {/* «Incolla link»: a short box, only while PASTE_LINK_APPLICATION is on. */}
+ {!companySlugFilter && <div className="empty:hidden"><PasteLinkCallout surface="job_list" /></div>}
 
  {companySlugFilter && companyDisplayName && (
  <div

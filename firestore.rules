@@ -1217,6 +1217,10 @@ service cloud.firestore {
       match /verdicts/{postingHash} {
         allow read, write: if false;
       }
+      // «Incolla link»: the postings of other sites pasted by the owner, kept for the checkout. Admin SDK only.
+      match /external_postings/{jobId} {
+        allow read, write: if false;
+      }
     }
 
     // Per-ad analytics counters (views, apply clicks). Public increment like
