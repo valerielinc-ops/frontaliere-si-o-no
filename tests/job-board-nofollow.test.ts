@@ -77,9 +77,12 @@ describe('JobBoard outbound ATS links carry nofollow', () => {
     // to follow: the nofollow invariant now holds by construction. Guard both
     // halves: the CTA stays a hrefless button, and any anchor that ever takes
     // the class back must carry nofollow again.
-    expect(source).toMatch(
-      /<button\s+type="button"\s+className="hybrid-ab-cta"\s+onClick=\{\(\) => handleApply\(selectedJob\)\}/,
-    );
+    // Other handlers may sit between className and onClick (#21978 added onPointerDown/onFocus that warm the
+    // checkout): what must hold is a <button type="button"> with no href whose click is handleApply(selectedJob).
+    const ctaButton = /<button\s+type="button"\s+className="hybrid-ab-cta"((?:\s+[A-Za-z]+=\{[^{}]*\})*?)\s*>/.exec(source);
+    expect(ctaButton, 'the apply CTA must stay a <button type="button" className="hybrid-ab-cta">').not.toBeNull();
+    expect(ctaButton![1]).not.toMatch(/\bhref\s*=/);
+    expect(ctaButton![1]).toMatch(/\bonClick=\{\(\) => handleApply\(selectedJob\)\}/);
     const ctaAnchors = anchors.filter((tag) => /className="hybrid-ab-cta"/.test(tag));
     for (const tag of ctaAnchors) expect(tag).toMatch(REL_PATTERN);
     // The programmatic hand-off opens the ATS without leaking the opener or

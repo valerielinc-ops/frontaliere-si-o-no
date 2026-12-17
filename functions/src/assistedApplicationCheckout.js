@@ -31,6 +31,10 @@ import { localeFromSiteUrl } from './assistedApplicationNotifications.js';
 import {
   EXTERNAL_JOB_SOURCE, externalCheckoutFields, isExternalPostingId, isPasteLinkEnabled, readExternalPosting,
 } from './assistedApplicationExternalPosting.js';
+import {
+  isSpontaneousApplicationsEnabled, readSpontaneousChannel, spontaneousAlreadyApplied, spontaneousCheckoutFields,
+} from './assistedApplicationSpontaneous.js';
+import { SPONTANEOUS_APPLICATION_KIND, isSpontaneousJobId } from './lib/spontaneousApplication.js';
 
 export const ASSISTED_APPLICATION_PRODUCT = 'assisted_application';
 export const ASSISTED_APPLICATION_PRICE_CENTS = ASSISTED_APPLICATION_PRICE_EUR_CENTS;
@@ -139,6 +143,10 @@ function canonicalCheckoutOrder(order) {
     jobUrl: order.jobUrl,
     companyName: order.companyName,
     experimentVariant: order.experimentVariant,
+    // A spontaneous application is a different purchase for each desired role; an ordinary order keeps its shape.
+    ...(order.applicationKind === SPONTANEOUS_APPLICATION_KIND
+      ? { applicationKind: order.applicationKind, desiredRole: order.desiredRole, desiredArea: order.desiredArea || '' }
+      : {}),
   };
 }
 
@@ -357,6 +365,19 @@ export async function handleCreateAssistedApplicationCheckout(req) {
   if (!userId || !requestKey) {
     return { status: 400, body: { ok: false, error: 'invalid_request_key' } };
   }
+  // Spontaneous application: the channel comes from the published file, never from the browser's word. The switch
+  // is read here, so with it off (or the file unreadable) nothing below differs from an ordinary checkout.
+  let spontaneousFields = null;
+  if (!proposalCheckout && (body.applicationKind === SPONTANEOUS_APPLICATION_KIND || isSpontaneousJobId(body.jobId))) {
+    if (!(await isSpontaneousApplicationsEnabled())) return { status: 404, body: { ok: false, error: 'spontaneous_unavailable' } };
+    const lookup = await readSpontaneousChannel(body.jobId);
+    if (lookup.status !== 'open') return { status: 409, body: { ok: false, error: 'spontaneous_channel_unavailable' } };
+    const guessedLocale = VALID_LOCALES.has(body.locale) ? body.locale : (localeFromSiteUrl(boundedString(body.successUrl, 1000)) || 'it');
+    const resolved = spontaneousCheckoutFields(lookup.channel, body, guessedLocale);
+    if (!resolved.ok) return { status: resolved.status, body: { ok: false, error: resolved.error } };
+    body = resolved.body;
+    spontaneousFields = resolved.fields;
+  }
   if (proposalCheckout) {
     const siteOrigin = 'https://frontaliereticino.ch';
     const siteRedirect = value => {
@@ -422,6 +443,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
     layoutVariant: VALID_LAYOUT_VARIANTS.has(body.layoutVariant) ? body.layoutVariant : 'control',
     ...(VALID_PRICE_VARIANTS.has(body.priceVariant) ? { priceVariant: body.priceVariant } : {}),
   };
+  if (spontaneousFields) Object.assign(order, spontaneousFields);
   const successUrl = boundedString(body.successUrl, 1000);
   const cancelUrl = boundedString(body.cancelUrl, 1000);
   const locale = VALID_LOCALES.has(body.locale) ? body.locale : (localeFromSiteUrl(successUrl) || 'it');
@@ -593,6 +615,20 @@ export async function handleCreateAssistedApplicationCheckout(req) {
   const acceptedConcierge = concierge.value;
   if (acceptedConcierge) {
     return { status: 409, body: { ok: false, error: 'application_concierge_proposal_already_accepted', ...acceptedConcierge } };
+  }
+
+  // «Già candidato»: the same employer's spontaneous channel, in the last six months, with the fee paid or the card kept.
+  if (spontaneousFields && !paidOrderAlreadyExists) {
+    let already = null;
+    try {
+      already = await spontaneousAlreadyApplied({
+        firestore, collectionName: ASSISTED_APPLICATIONS_COLLECTION, userId, jobId: order.jobId, requestKeyHash,
+      });
+    } catch (error) {
+      console.warn('[assistedApplicationCheckout] spontaneous history unavailable', error instanceof Error ? error.message : String(error));
+      return { status: 503, body: { ok: false, error: 'spontaneous_history_unavailable' } };
+    }
+    if (already) return { status: 409, body: { ok: false, error: 'spontaneous_already_applied' } };
   }
 
   if (!paidOrderAlreadyExists && proposalCheckout) {
@@ -1022,6 +1058,8 @@ export async function handleCheckAssistedApplicationFit(req, { preflight = prefl
   }
 
   const unverified = (reason) => ({ status: 200, body: { ok: true, status: 'unverified', reason, gaps: [] } });
+  // A spontaneous application has no posting to compare the CV with.
+  if (isSpontaneousJobId(job.id)) return unverified('spontaneous_application');
   try {
     const { verdict, cvHash } = await readCachedFitVerdict({ db: firestore, userId, job });
     if (verdict) return { status: 200, body: { ok: true, ...verdict, cached: true } };

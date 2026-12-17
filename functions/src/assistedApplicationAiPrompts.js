@@ -340,8 +340,22 @@ export const DOCUMENTS_SCHEMA = OBJ({
   whyCompany: S(),
 });
 
-export function documentsSystemPrompt(letterLanguage) {
+/** Appended only for an unsolicited application: there is no posting, so nothing may refer to one. */
+const SPONTANEOUS_RULES = `
+
+This is an UNSOLICITED application (application.kind "spontaneous"): the employer has published no opening, and the "posting" is only the desired role the candidate typed plus, in the excerpt, the employer's public page. Therefore:
+- Write that the candidate applies spontaneously for the role in application.desiredRole (and in application.desiredArea when it is given). Never refer to a posting, an advertisement, a vacancy, "your offer", a reference number or an application deadline; never write that the employer is looking for someone.
+- First paragraph: the desired role and why this employer, tied only to something the public page of the employer literally says (its activity, values or fields of work). When the excerpt says nothing usable about the employer, write no claim about it.
+- Middle: the 2-4 most relevant experiences of the profile for the desired role, with the profile's exact numbers. "requirements" and "matches" are empty: do not invent any.
+- Last paragraph: the request for a conversation, and that the candidate would like to be kept in mind for a suitable position.`;
+
+export function documentsSystemPrompt(letterLanguage, { spontaneous = false } = {}) {
   const language = LANGUAGE_NAMES[letterLanguage] || LANGUAGE_NAMES.it;
+  const rules = documentsRules(language);
+  return spontaneous ? `${rules}${SPONTANEOUS_RULES}` : rules;
+}
+
+function documentsRules(language) {
   return `You write a job application on behalf of the candidate, in the first person. A human operator and the candidate review it before anything is sent.
 
 Write ALL texts in ${language}, formal register (Lei / Sie / vous / you):
@@ -384,7 +398,7 @@ Writing rules:
  *   fact gate did not find in the previous version of these texts, for the one repair (draft.mjs). Never
  *   among the candidate's feedback: those are the candidate's own words, and back a fact.
  */
-export function documentsUserText({ candidateName, candidateType = 'qualified', profile, requirements, matches, answers, candidateNotes = '', feedback, posting, postingExcerpt, language = 'it', factCheckFindings = [], candidateEvidenceAtoms = null, candidateLinkPages = [], styleFindings = [] }) {
+export function documentsUserText({ candidateName, candidateType = 'qualified', profile, requirements, matches, answers, candidateNotes = '', feedback, posting, postingExcerpt, language = 'it', factCheckFindings = [], candidateEvidenceAtoms = null, candidateLinkPages = [], styleFindings = [], spontaneous = null }) {
   const authorizedAtoms = filterAuthorizedEvidenceAtoms(candidateEvidenceAtoms);
   const status = profile?.permitStatus || '';
   const payload = {
@@ -399,6 +413,7 @@ export function documentsUserText({ candidateName, candidateType = 'qualified', 
     requirements: (requirements?.requirements || []).map((item, index) => ({ index, ...item })),
     matches: matches || [],
     posting,
+    ...(spontaneous ? { application: { kind: 'spontaneous', desiredRole: spontaneous.desiredRole || '', ...(spontaneous.desiredArea ? { desiredArea: spontaneous.desiredArea } : {}) } } : {}),
     candidateFeedbackOnPreviousVersions: (feedback || []).map((item) => item.text).filter(Boolean),
     ...(Array.isArray(authorizedAtoms) && authorizedAtoms.length ? { candidateEvidenceAtoms: authorizedAtoms } : {}),
     ...(factCheckFindings.length ? { factCheckFindings } : {}),

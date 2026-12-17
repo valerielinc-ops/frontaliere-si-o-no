@@ -129,6 +129,8 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  ENABLE_JOB_ALERTS: 'false',
  // Personalization: personalized job sorting based on behavior + profile data
  ENABLE_JOB_PERSONALIZATION: 'false',
+ // Candidatura spontanea: off until the owner switches it on in Remote Config; the server reads the same key.
+ SPONTANEOUS_APPLICATIONS: 'off',
  // Exact-job application-intent ranking; off on missing RC and fetch failure.
  APPLICATION_INTENT_RANKING_ENABLED: 'false',
  // E2: Calculator paywall modal (soft paywall — PDF report capture after

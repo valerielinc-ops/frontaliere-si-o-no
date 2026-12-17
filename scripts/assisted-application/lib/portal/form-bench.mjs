@@ -14,7 +14,7 @@
  *
  * Pure apart from the lazy import of the planner; no network, no files.
  */
-import { recognizeAts } from './ats-recognize.mjs';
+import { recognizeAts, SUCCESS_FACTORS_HOST_RE } from './ats-recognize.mjs';
 
 export const CASE_SCHEMA = 1;
 const MAX_TEXT = 200;
@@ -26,6 +26,9 @@ const URL_RE = /\b(?:https?:\/\/|www\.)[^\s<>"']*[^\s<>"'.,;:)!?]/giu;
 const UUID_RE = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/giu;
 const PHONE_RE = /(?<![\p{L}\p{N}])\+?\d[\d\s().\-/]{7,}\d(?![\p{L}\p{N}])/gu;
 const LONG_DIGITS_RE = /\d{5,}/gu;
+// A file name (a CV the page lists, an upload's caption) names its owner: «cv_mario_rossi.pdf» → «file.pdf». A name with
+// spaces is cut at its last word; the `--redact` terms and assertAnonymous cover the rest.
+const FILE_NAME_RE = /[^\s/\\"|:*?,;]+\.(pdf|docx?|odt|rtf|txt|png|jpe?g|gif|webp|heic|bmp|tiff?|svg)(?![\p{L}\p{N}])/giu;
 
 const escapeRe = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
 
@@ -36,7 +39,8 @@ export function scrubText(value, { redact = [] } = {}) {
     text = text.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(term)}(?![\\p{L}\\p{N}])`, 'giu'), '<redacted>');
   }
   return text.replace(EMAIL_RE, '<email>').replace(URL_RE, '<url>').replace(UUID_RE, '<id>')
-    .replace(PHONE_RE, '<phone>').replace(LONG_DIGITS_RE, '<n>').slice(0, MAX_TEXT);
+    .replace(PHONE_RE, '<phone>').replace(LONG_DIGITS_RE, '<n>')
+    .replace(FILE_NAME_RE, (_match, extension) => `file.${extension.toLowerCase()}`).slice(0, MAX_TEXT);
 }
 
 /** `job_application[answers_attributes][0][question_8123456]` → `job_application[answers_attributes][#][question_#]`. */
@@ -53,13 +57,46 @@ const pathSegment = (raw) => {
   return /^(?:\d+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/iu.test(segment) ? '<id>' : '<slug>';
 };
 
-/** The address of the page reduced to its shape: an ATS host stays, an employer's host and every slug go. */
+// Labels of a provider's host that name a region, a role or a shared service, never one employer.
+const GENERIC_HOST_LABEL_RE = /^(?:www|apply|jobs?|boards?|job-boards?|careers?|career\d*|recruit(?:ing)?|portal|app|eu\d*|us\d*|wd\d+|en|de|fr|it)$/u;
+
+/**
+ * The host of an ATS page without its tenant: «acme-sa.wd3.myworkdayjobs.com» → «tenant.wd3.myworkdayjobs.com». The provider's
+ * own domain stays (the shortest tail of the host that still recognizes the same provider), every other label becomes `tenant`.
+ * A host the recognizer knows only from the path, or not at all, is the employer's own: `employer.example`.
+ */
+export function scrubHost(url) {
+  const labels = url.hostname.toLowerCase().split('.');
+  // The tenant label(s) that come before the provider's own domain: generic ones stay, any other becomes one `tenant`.
+  const withoutTenant = (tailLength) => {
+    const head = [];
+    for (const label of labels.slice(0, labels.length - tailLength)) {
+      if (GENERIC_HOST_LABEL_RE.test(label)) head.push(label);
+      else if (head.at(-1) !== 'tenant') head.push('tenant');
+    }
+    return [...head, ...labels.slice(labels.length - tailLength)].join('.');
+  };
+  // SuccessFactors is not in the recognizer's host rules; its own pattern names the provider's domain.
+  const successFactors = SUCCESS_FACTORS_HOST_RE.exec(url.hostname);
+  if (successFactors) return withoutTenant(successFactors[0].replace(/^\./u, '').split('.').length);
+  const provider = recognizeAts({ pageUrl: url.href }).provider;
+  if (!provider) return 'employer.example';
+  // Recognized by the path alone (the same route on any host): the host is the employer's.
+  if (recognizeAts({ pageUrl: `https://employer.example${url.pathname}${url.search}` }).provider === provider) return 'employer.example';
+  for (let keep = 2; keep <= labels.length; keep += 1) {
+    const tail = labels.slice(-keep).join('.');
+    const known = [tail, `tenant.${tail}`].some((host) => recognizeAts({ pageUrl: `https://${host}${url.pathname}${url.search}` }).provider === provider);
+    if (known) return withoutTenant(keep);
+  }
+  return 'employer.example';
+}
+
+/** The address of the page reduced to its shape: an ATS host keeps its provider domain, never the tenant; every slug goes. */
 export function scrubUrl(value) {
   let url;
   try { url = new URL(String(value || '')); } catch { return ''; }
-  const known = recognizeAts({ pageUrl: url.href }).provider ? url.hostname.replace(/^(?!apply\.)[^.]+\.(?=(?:jobs\.)?(?:personio|recruitee|teamtailor|workable)\.)/u, 'tenant.') : 'employer.example';
   const path = url.pathname.split('/').filter(Boolean).map(pathSegment).join('/');
-  return `https://${known}/${path}`;
+  return `https://${scrubHost(url)}/${path}`;
 }
 
 const KINDS = new Set(['text', 'textarea', 'select', 'radio', 'checkbox', 'file', 'listbox', 'date', 'number']);
@@ -67,10 +104,11 @@ const KINDS = new Set(['text', 'textarea', 'select', 'radio', 'checkbox', 'file'
 function anonymousField(field, options) {
   const kind = KINDS.has(field?.kind) ? field.kind : 'text';
   const optionLabels = Array.isArray(field?.options)
-    ? field.options.map((option) => scrubText(typeof option === 'string' ? option : option?.label, options)).filter(Boolean).slice(0, MAX_OPTIONS)
+    ? field.options.map((option) => scrubText(typeof option === 'string' ? option : option?.label, options)).filter(Boolean).slice(0, options.maxOptions || MAX_OPTIONS)
     : [];
   const name = scrubName(field?.name);
   const context = scrubText(field?.context || field?.description, options);
+  const section = scrubText(field?.section, options);
   return {
     kind,
     ...(field?.inputType && /^[a-z]{2,12}$/u.test(String(field.inputType)) ? { inputType: field.inputType } : {}),
@@ -81,6 +119,8 @@ function anonymousField(field, options) {
     ...(kind === 'file' && field?.accept ? { accept: scrubText(field.accept, options) } : {}),
     ...(Number.isInteger(field?.maxLength) && field.maxLength > 0 ? { maxLength: field.maxLength } : {}),
     ...(context ? { context } : {}),
+    ...(section ? { section } : {}),
+    ...(field?.search === true ? { search: true } : {}),
   };
 }
 
@@ -89,8 +129,8 @@ function anonymousField(field, options) {
  * @param {{id: string, provider?: string, redact?: string[], source?: string}} meta
  * @returns {object} a case, without any expectation: whoever reviews it adds `expect` to the fields
  */
-export function anonymizeSnapshot(snapshot, { id, provider = '', redact = [], source = 'anonymized snapshot' } = {}) {
-  const options = { redact };
+export function anonymizeSnapshot(snapshot, { id, provider = '', redact = [], source = 'anonymized snapshot', maxFields = Infinity, maxOptions = MAX_OPTIONS, maxButtons = Infinity } = {}) {
+  const options = { redact, maxOptions };
   const recognized = recognizeAts({ pageUrl: snapshot?.url || '' }).provider;
   return {
     schema: CASE_SCHEMA,
@@ -99,19 +139,35 @@ export function anonymizeSnapshot(snapshot, { id, provider = '', redact = [], so
     source: scrubText(source, options),
     pageUrl: scrubUrl(snapshot?.url),
     fields: (snapshot?.fields || []).filter((field) => field?.inputType !== 'hidden' && field?.chrome !== true && field?.disabled !== true)
-      .map((field) => anonymousField(field, options)),
+      .slice(0, maxFields).map((field) => anonymousField(field, options)),
     buttons: (snapshot?.buttons || []).filter((button) => button?.chrome !== true)
-      .map((button) => ({ text: scrubText(button?.text, options), ...(button?.disabled ? { disabled: true } : {}) })).filter((button) => button.text),
+      .map((button) => ({ text: scrubText(button?.text, options), ...(button?.disabled ? { disabled: true } : {}) })).filter((button) => button.text).slice(0, maxButtons),
   };
 }
 
+// A text as letters and digits only, lower case, no accents: «Acme-SA», «ACME S.A.» and «acmesa» are the same word.
+const fold = (value) => String(value ?? '').normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+const foldedTokens = (value) => String(value ?? '').normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+// Under four characters a folded term would sit inside half the words («sa», «ag»): it must be a whole word instead.
+const MIN_SUBSTRING_TERM = 4;
+
 /**
- * What stays in a case that must be anonymous. `blocklist` are RegExps (the clone's PII blocklist lines).
- * @returns {string[]} one line per problem; empty when the case is clean
+ * What stays in a case that must be anonymous. `redact` are the terms the case was cleaned of (employer, role, person): none
+ * of them may be left anywhere, the address and the paths included, in any spelling that only differs in case, accents or separators.
+ * @returns {string[]} one line per problem; empty when the case is clean (a redact term is named by its number, never printed)
  */
-export function assertAnonymous(caseObject, { blocklist = [] } = {}) {
+export function assertAnonymous(caseObject, { blocklist = [], redact = [] } = {}) {
   const problems = [];
+  const terms = redact.map((term) => String(term || '').trim()).map((term) => ({ folded: fold(term), whole: term.length < MIN_SUBSTRING_TERM }))
+    .map((term, index) => ({ ...term, index, whole: term.whole || term.folded.length < MIN_SUBSTRING_TERM }))
+    .filter((term) => term.folded.length >= 2);
   const walk = (value, where) => {
+    if (typeof value === 'string') {
+      terms.forEach((term) => {
+        const found = term.whole ? foldedTokens(value).includes(term.folded) : fold(value).includes(term.folded);
+        if (found) problems.push(`${where}: redact term #${term.index + 1}`);
+      });
+    }
     if (where.endsWith('.pageUrl')) {
       // The one address a case keeps is its shape (scrubUrl is idempotent on it); anything else is a real address.
       if (typeof value === 'string' && scrubUrl(value) !== value) problems.push(`${where}: url`);
@@ -120,6 +176,8 @@ export function assertAnonymous(caseObject, { blocklist = [] } = {}) {
       for (const [name, pattern] of checks) {
         if (new RegExp(pattern.source, pattern.flags.replace('g', '')).test(value)) problems.push(`${where}: ${name}`);
       }
+      // The only file name a case may hold is the placeholder scrubText leaves.
+      if ([...value.matchAll(FILE_NAME_RE)].some((found) => !/^file\.[a-z0-9]+$/u.test(found[0]))) problems.push(`${where}: file name`);
       if (/\/Users\/|\/home\//u.test(value)) problems.push(`${where}: local path`);
       for (const pattern of blocklist) if (pattern.test(value)) problems.push(`${where}: blocklist`);
     } else if (Array.isArray(value)) value.forEach((item, index) => walk(item, `${where}[${index}]`));
@@ -142,6 +200,8 @@ export function caseToSnapshot(caseObject) {
       label: field.label,
       ...(field.name ? { name: field.name } : {}),
       ...(field.context ? { context: field.context } : {}),
+      ...(field.section ? { section: field.section } : {}),
+      ...(field.search ? { search: true } : {}),
       required: field.required === true,
       value: '',
       ...(field.kind === 'checkbox' ? { checked: false } : {}),
@@ -210,10 +270,13 @@ export function judgePlan(caseObject, raw, final, candidate) {
     else if (expected.kind === 'upload') outcome = action.action === 'upload' && action.document === expected.document ? 'right' : 'wrong';
     else if (expected.kind === 'check') outcome = action.action === 'check' ? 'right' : 'wrong';
     else outcome = norm(action.value) === norm(expected.value) ? 'right' : 'wrong';
-    return { field: id, label: field.label, outcome, blocked, rewritten, ...(action ? { action: action.action, value: action.action === 'upload' ? action.document : String(action.value ?? '').slice(0, 60) } : {}) };
+    return { field: id, label: field.label, outcome, blocked, rewritten, asked: asked && !action, ...(action ? { action: action.action, value: action.action === 'upload' ? action.document : String(action.value ?? '').slice(0, 60) } : {}) };
   });
   const count = (outcome) => rows.filter((row) => row.outcome === outcome).length;
-  return { id: caseObject.id, provider: caseObject.provider, right: count('right'), empty: count('empty'), wrong: count('wrong'), unjudged: count('unjudged'), blocked: rows.filter((row) => row.blocked).length, rewritten: rows.filter((row) => row.rewritten).length, fields: rows };
+  // Whatever the expectations, who answered what: the rules filled it, the rules put it to the candidate, or it is left to the model.
+  const filled = rows.filter((row) => row.action).length;
+  const asking = rows.filter((row) => row.asked).length;
+  return { id: caseObject.id, provider: caseObject.provider, rules: { filled, asked: asking, left: rows.length - filled - asking }, right: count('right'), empty: count('empty'), wrong: count('wrong'), unjudged: count('unjudged'), blocked: rows.filter((row) => row.blocked).length, rewritten: rows.filter((row) => row.rewritten).length, fields: rows };
 }
 
 /**
@@ -227,7 +290,18 @@ export async function runCase(caseObject, { candidate, codexFor, candidateLocale
   const inner = codexFor(caseObject, snapshot);
   const codex = async (request) => { raw = await inner(request); return raw; };
   const final = await planPage({ snapshot, candidate, candidateLocale, codex });
-  return judgePlan(caseObject, raw, final, candidate);
+  return { ...judgePlan(caseObject, raw, final, candidate), finalButton: await finalButtonOf(snapshot) };
+}
+
+/** What the runner's own button reading makes of the case's buttons: `submit` (final), `next` (a step) or `none`. */
+export async function finalButtonOf(snapshot) {
+  try {
+    const { pageControls } = await import('./portal.mjs');
+    const controls = pageControls(snapshot.buttons, null, snapshot.url, { snapshot });
+    return controls?.submit ? 'submit' : controls?.next ? 'next' : 'none';
+  } catch {
+    return 'none';
+  }
 }
 
 /** Every case, in the order given; the totals add up the fields judged. */
@@ -236,7 +310,16 @@ export async function runBench(cases, options) {
   const results = [];
   for (const caseObject of cases) results.push(await runCase(caseObject, { ...options, candidate }));
   const total = (key) => results.reduce((sum, result) => sum + result[key], 0);
-  return { cases: results, totals: { right: total('right'), empty: total('empty'), wrong: total('wrong'), blocked: total('blocked'), rewritten: total('rewritten'), unjudged: total('unjudged') } };
+  const rule = (key) => results.reduce((sum, result) => sum + result.rules[key], 0);
+  const buttons = (kind) => results.filter((result) => result.finalButton === kind).length;
+  return {
+    cases: results,
+    totals: {
+      right: total('right'), empty: total('empty'), wrong: total('wrong'), blocked: total('blocked'), rewritten: total('rewritten'), unjudged: total('unjudged'),
+      rules: { filled: rule('filled'), asked: rule('asked'), left: rule('left') },
+      finalButton: { submit: buttons('submit'), next: buttons('next'), none: buttons('none') },
+    },
+  };
 }
 
 /** No model: what the code answers alone (identity, consents, own facts) and what it asks. */
@@ -259,11 +342,13 @@ export function formatReport(report) {
   const lines = [];
   for (const result of report.cases) {
     lines.push(`${result.id} [${result.provider}] right ${result.right} · empty ${result.empty} · wrong ${result.wrong} · blocked ${result.blocked} · rewritten ${result.rewritten}${result.unjudged ? ` · unjudged ${result.unjudged}` : ''}`);
+    lines.push(`  rules: filled ${result.rules.filled} · asked ${result.rules.asked} · left to the model ${result.rules.left} · final button ${result.finalButton}`);
     for (const row of result.fields.filter((item) => item.outcome === 'empty' || item.outcome === 'wrong' || item.blocked || item.rewritten)) {
       lines.push(`  ${row.outcome}${row.blocked ? '+blocked' : ''}${row.rewritten ? '+rewritten' : ''}: ${row.label}${row.value ? ` → ${row.value}` : ''}`);
     }
   }
   const t = report.totals;
   lines.push(`TOTAL right ${t.right} · empty ${t.empty} · wrong ${t.wrong} · blocked ${t.blocked} · rewritten ${t.rewritten} · unjudged ${t.unjudged}`);
+  lines.push(`RULES filled ${t.rules.filled} · asked ${t.rules.asked} · left to the model ${t.rules.left} · final button: submit ${t.finalButton.submit} · next ${t.finalButton.next} · none ${t.finalButton.none}`);
   return lines.join('\n');
 }
