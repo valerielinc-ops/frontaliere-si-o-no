@@ -5148,6 +5148,7 @@ export async function dropOverwrittenLocs(
   const DROP_CLOSED = 7;
   const DROP_REASONS: Record<number, string> = {
     [DROP_NOINDEX]: 'noindex',
+    [DROP_MISSING]: 'assente',
     [DROP_NONCANON]: 'canonical diverso',
     [DROP_REDIRECT]: 'redirect',
     [DROP_MISSING_CANONICAL]: 'canonical assente',

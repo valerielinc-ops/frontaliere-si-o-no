@@ -850,6 +850,11 @@ describe('reconcileSitemapJobsWithDist — foreign-owned active URLs (BUILD_LOCA
     expect(await run({ locs: [DE_ACTIVE], allowlist: [DE_ACTIVE] })).toEqual([DE_ACTIVE]);
   });
 
+  it('keeps an allowlisted foreign URL that has no local file at all', async () => {
+    expect(fs.existsSync(pageFile(DE_ACTIVE))).toBe(false);
+    expect(await run({ locs: [DE_ACTIVE], allowlist: [DE_ACTIVE] })).toEqual([DE_ACTIVE]);
+  });
+
   it('still drops a foreign URL that is not in the allowlist', async () => {
     writePage(DE_ACTIVE, noindexBridge(`${BASE}/de/jobs-in-basel/`));
     writePage(DE_OTHER, noindexBridge(`${BASE}/de/jobs-in-basel/`));
