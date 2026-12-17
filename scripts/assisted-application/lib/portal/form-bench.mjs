@@ -104,7 +104,7 @@ const KINDS = new Set(['text', 'textarea', 'select', 'radio', 'checkbox', 'file'
 function anonymousField(field, options) {
   const kind = KINDS.has(field?.kind) ? field.kind : 'text';
   const optionLabels = Array.isArray(field?.options)
-    ? field.options.map((option) => scrubText(typeof option === 'string' ? option : option?.label, options)).filter(Boolean).slice(0, options.maxOptions || MAX_OPTIONS)
+    ? field.options.map((option) => scrubText(typeof option === 'string' ? option : option?.label, options)).filter(Boolean).slice(0, options.maxOptions ?? MAX_OPTIONS)
     : [];
   const name = scrubName(field?.name);
   const context = scrubText(field?.context || field?.description, options);
@@ -293,14 +293,14 @@ export async function runCase(caseObject, { candidate, codexFor, candidateLocale
   return { ...judgePlan(caseObject, raw, final, candidate), finalButton: await finalButtonOf(snapshot) };
 }
 
-/** What the runner's own button reading makes of the case's buttons: `submit` (final), `next` (a step) or `none`. */
+/** What the runner's own button reading makes of the case's buttons: `submit` (final), `next` (a step) or `none`; `error` when the reading itself failed (not the same as no button). */
 export async function finalButtonOf(snapshot) {
   try {
     const { pageControls } = await import('./portal.mjs');
     const controls = pageControls(snapshot.buttons, null, snapshot.url, { snapshot });
     return controls?.submit ? 'submit' : controls?.next ? 'next' : 'none';
   } catch {
-    return 'none';
+    return 'error';
   }
 }
 
@@ -317,7 +317,7 @@ export async function runBench(cases, options) {
     totals: {
       right: total('right'), empty: total('empty'), wrong: total('wrong'), blocked: total('blocked'), rewritten: total('rewritten'), unjudged: total('unjudged'),
       rules: { filled: rule('filled'), asked: rule('asked'), left: rule('left') },
-      finalButton: { submit: buttons('submit'), next: buttons('next'), none: buttons('none') },
+      finalButton: { submit: buttons('submit'), next: buttons('next'), none: buttons('none'), error: buttons('error') },
     },
   };
 }
@@ -349,6 +349,6 @@ export function formatReport(report) {
   }
   const t = report.totals;
   lines.push(`TOTAL right ${t.right} · empty ${t.empty} · wrong ${t.wrong} · blocked ${t.blocked} · rewritten ${t.rewritten} · unjudged ${t.unjudged}`);
-  lines.push(`RULES filled ${t.rules.filled} · asked ${t.rules.asked} · left to the model ${t.rules.left} · final button: submit ${t.finalButton.submit} · next ${t.finalButton.next} · none ${t.finalButton.none}`);
+  lines.push(`RULES filled ${t.rules.filled} · asked ${t.rules.asked} · left to the model ${t.rules.left} · final button: submit ${t.finalButton.submit} · next ${t.finalButton.next} · none ${t.finalButton.none}${t.finalButton.error ? ` · error ${t.finalButton.error}` : ''}`);
   return lines.join('\n');
 }
