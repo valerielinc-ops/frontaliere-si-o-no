@@ -135,10 +135,23 @@ pubblica la storia (`lib/instagram-story.mjs`).
   Storie attive). Se c'è, `gh workflow run social-robot-confirm.yml -f channel=instagram -f story=true -f queue_id=<id> -f confirmed_at=<ISO>`;
   se non c'è, aggiungere `resolvedAt` alla riga del journal. Finché la riga resta
   aperta il robot non pubblica altre storie.
+- **Prova a secco dal vivo (17-12-2026, Mac agenti, codice di questo ramo)**: il flusso
+  carica l'MP4 da 53 s, aspetta «Processing media» (circa 30 s), legge «Share to» (solo
+  `frontaliereticino`), controlla che l'interruttore «Share your story as a Facebook
+  reel» sia spento, fotografa `ready-to-publish`, preme «Cancel», risponde al dialogo
+  reale «Leave Page? Your changes will be lost…» con «Discard Changes» e arriva alla home
+  di Business Suite senza bozze; `active_stories` è letto con lo stato vuoto «No activity
+  during this date range». Non è stato premuto «Share».
 - **Limiti**: ricognizione e selettori sono dell'interfaccia **inglese**; le
-  stringhe italiane sono dedotte e provate solo su pagine finte. La conferma dopo
-  «Share» e la finestra di scarto di «Cancel» non erano ancora state osservate dal
-  vivo: la prima storia `live` può finire `unconfirmed`.
+  stringhe italiane sono dedotte e provate solo su pagine finte. Dopo «Share» il
+  toast e la riga in `active_stories` **non sono mai stati osservati dal vivo**: la
+  prima storia `live` può finire `unconfirmed` (e va guardata a mano). Business Suite
+  conta 0:55 per un video di 53,3 s: il tetto di 58 s del kit lascia pochissimo
+  margine sul limite di circa 60 s. Con la Pagina Facebook selezionata Business Suite
+  giudica il video con i 30 s di Facebook («Video is too long»): è per questo che il
+  verdetto conta solo dopo che la Pagina è stata tolta. Su `active_stories` compare un
+  annuncio modale («The Posts and stories tab is now called Content») che il flusso
+  non tocca: si legge la lista da sotto.
 
 ## Interruttore (Firebase Remote Config)
 

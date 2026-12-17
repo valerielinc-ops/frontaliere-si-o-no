@@ -49,10 +49,11 @@ the same content, in the same window:
   `data/instagram-story-posted.json`, 2 a day; a story error never changes the
   post; a press without proof is `unconfirmed` for stories only; a missed story
   is retried for 24 hours, then it expires (one deduplicated issue).
-- **State**: written 2026-12-17 from a read-only survey of the real composer.
-  The confirmation shown after «Share» and the Italian interface were not yet
-  observed; the first `live` story may be `unconfirmed` until it is checked by
-  hand.
+- **State**: written 2026-12-17 from a survey of the real composer and a dry run on
+  the agents' Mac (up to «Share», discarded, nothing posted). The confirmation shown
+  after «Share» and the Italian interface were not yet observed; the first `live`
+  story may be `unconfirmed` until it is checked by hand. Business Suite counts
+  0:55 for a 53.3 s file, so keep the video under the kit's 58 s limit.
 
 ## When to use it
 

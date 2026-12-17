@@ -72,6 +72,7 @@ export const STORY_RX = Object.freeze({
   menuHeading: /^(?:post to facebook and instagram|pubblica su facebook e instagram|condividi su facebook e instagram)$/i,
   share: ANY_OF('Share', 'Condividi'),
   cancel: ANY_OF('Cancel', 'Annulla'),
+  discardQuestion: /leave page|your changes will be lost|discard (?:this|the|your|changes)|unsaved|abbandonare la pagina|le modifiche (?:andranno|verranno) perse|scartare (?:questa|la) storia/i,
   discard: ANY_OF('Discard', 'Discard changes', 'Leave', 'Leave page', 'Scarta', 'Elimina', 'Esci'),
   busy: /^(?:processing media|uploading media|elaborazione(?: del)? (?:file|contenuti multimediali)|caricamento(?: del)? (?:file|contenuti multimediali))/i,
   mediaCard: /\b1080\s*[×x]\s*1920\b/,
@@ -149,6 +150,8 @@ async function readShareTo(page) {
     if (!heading) return null;
     const hb = heading.b;
     const below = leaves
+      // the real page repeats the label «Share to» (a visually hidden twin): it is never part of the value
+      .filter(({ text }) => !headingRx.test(text))
       .filter(({ b }) => b.top >= hb.bottom - 4 && b.top <= hb.bottom + 90 && b.left >= hb.left - 8 && b.left < hb.left + 520)
       .sort((x, y) => x.b.top - y.b.top || x.b.left - y.b.left);
     if (!below.length) return null;
@@ -352,26 +355,41 @@ async function waitForToast(page, { timeout, guard }) {
   }
 }
 
-/** Dry-run exit: leave the composer without sharing. A confirmation dialog is answered only with a known discard label. */
+/**
+ * Dry-run exit: leave the composer without sharing. On the real page «Cancel»
+ * leaves the composer for Business Suite's home. A question that keeps the
+ * composer on screen is answered only if it is about discarding the story and
+ * has a known discard button; any other dialog (an announcement on the page it
+ * lands on included) is not touched.
+ */
 async function discardComposer(page, { step, snap, guard }) {
   step.set('story-discard');
   const cancel = await findFirst([page.getByRole('button', { name: STORY_RX.cancel })], { timeout: DEFAULT_TIMEOUTS.optional });
   if (!cancel) return { discarded: false, how: 'no Cancel button' };
   await clickChecked(page, cancel, { step, snap, label: 'story composer Cancel' });
-  await sleep(800);
-  const dialog = await findFirst([page.locator('[role="dialog"], [role="alertdialog"]')], { timeout: 1_500 });
-  if (dialog) {
-    const discard = await findFirst([dialog.getByRole('button', { name: STORY_RX.discard })], { timeout: 1_000 });
-    if (!discard) {
-      await snap('story-discard-unknown-dialog');
-      throw new RobotError('interstitial-unknown', `the composer asked something the robot does not know: "${normalize(await dialog.innerText().catch(() => '')).slice(0, 200)}"`, { step: 'story-discard' });
+  const inComposer = () => /story_composer/.test(page.url());
+  const deadline = Date.now() + 4_000;
+  while (inComposer() && Date.now() < deadline) {
+    const dialog = await findFirst([page.locator('[role="dialog"], [role="alertdialog"]')], { timeout: 400 });
+    // the page may have left the composer while the dialog was being looked up: a dialog of the page it lands on is not ours
+    if (dialog && !inComposer()) break;
+    if (dialog) {
+      const question = normalize(await dialog.innerText().catch(() => '')).slice(0, 200);
+      await snap('story-discard-dialog');
+      const discard = STORY_RX.discardQuestion.test(question)
+        ? await findFirst([dialog.getByRole('button', { name: STORY_RX.discard })], { timeout: 1_000 })
+        : null;
+      if (!discard) {
+        throw new RobotError('interstitial-unknown', `the composer asked something the robot does not know: "${question}"`, { step: 'story-discard' });
+      }
+      await clickChecked(page, discard, { step, snap, label: 'story composer discard' });
+      await sleep(500);
+      return { discarded: true, how: `Cancel + discard (${question})` };
     }
-    await clickChecked(page, discard, { step, snap, label: 'story composer discard' });
-    await sleep(500);
-    return { discarded: true, how: 'Cancel + discard' };
+    await sleep(200);
   }
   await guard();
-  return { discarded: true, how: 'Cancel' };
+  return { discarded: true, how: inComposer() ? 'Cancel (still on the composer)' : 'Cancel (left the composer)' };
 }
 
 /**

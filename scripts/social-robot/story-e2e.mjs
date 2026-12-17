@@ -15,6 +15,7 @@
  *   long=1                         the video is refused («too long») even for Instagram only
  *   sticky=1                       the Page row cannot be unticked
  *   reel=on                        the «share as a Facebook reel» switch is on
+ *   home=announce                  the page «Cancel» lands on shows an announcement with a «Leave» button
  *   dialog=unknown                 a dialog the robot does not know, on load
  *   discard=dialog|unknown         «Cancel» asks something (known / unknown)
  *   login=1                        a redirect to the login page
@@ -59,6 +60,7 @@ function composerPage(query) {
     discard: query.get('discard') || '',
     dialog: query.get('dialog') || '',
     reelOn: query.get('reel') === 'on',
+    home: query.get('home') === 'announce',
     t,
   };
   const dialog = cfg.dialog === 'unknown'
@@ -112,11 +114,11 @@ const dialog = (title, buttons) => { const d = $('dlg'); d.innerHTML = '<p>' + t
 $('cancel').addEventListener('click', () => {
   if (cfg.discard === 'dialog') {
     dialog(t.discardTitle, [['d-discard', t.discard], ['d-keep', t.keep]]);
-    $('d-discard').addEventListener('click', () => { post('/api/bs/discard'); $('dlg').hidden = true; });
+    $('d-discard').addEventListener('click', async () => { await post('/api/bs/discard'); $('dlg').hidden = true; location.href = '/bs/latest/home'; });
     $('d-keep').addEventListener('click', () => { $('dlg').hidden = true; });
   } else if (cfg.discard === 'unknown') {
     dialog('Something unrelated', [['d-maybe', 'Maybe']]);
-  } else { post('/api/bs/cancel'); }
+  } else { post('/api/bs/cancel').then(() => { location.href = '/bs/latest/home' + (cfg.home ? '?announce=1' : ''); }); }
 });
 if ($('accept')) $('accept').addEventListener('click', () => post('/api/bs/accept'));
 $('share').addEventListener('click', async () => {
@@ -149,6 +151,10 @@ export function storyRoute(url, send, state) {
     return send(200, composerPage(url.searchParams)), true;
   }
   if (route === '/latest/posts/active_stories') return send(200, activeStoriesPage(state, url.searchParams)), true;
+  if (route === '/latest/home') {
+    // Cancel lands here; an announcement on this page has a button that looks like a discard, and must stay untouched
+    return send(200, shell('Business Suite', url.searchParams.get('announce') ? '<div role="dialog"><p>What is new in Business Suite</p><button id="leave" onclick="fetch(\'/api/bs/home-leave\',{method:\'POST\',body:\'{}\'})">Leave</button></div>' : '<h1>Home</h1>')), true;
+  }
   if (route === '/login/') return send(200, shell('Log in to Facebook', '<form><input name="email"><input name="pass" type="password"><button>Log in</button></form>')), true;
   if (route === '/checkpoint/') return send(200, shell('Security check', '<h1>Confirm it\'s you</h1>')), true;
   return false;
@@ -163,6 +169,7 @@ export function storyPost(pathname, data, state) {
   if (pathname === '/api/bs/cancel') state.cancels += 1;
   if (pathname === '/api/bs/discard') state.discards += 1;
   if (pathname === '/api/bs/accept') state.accepts += 1;
+  if (pathname === '/api/bs/home-leave') state.homeLeaves = (state.homeLeaves || 0) + 1;
 }
 
 const VIDEO = { url: 'https://cdn.frontaliereticino.ch/images/social/video/reel-2026-12-18.mp4', bytes: 8, sha256: 'a'.repeat(64), durationMs: 52_000, width: 1080, height: 1920 };
@@ -235,6 +242,10 @@ export async function runStoryScenarios({ tab, base, state, work, files, human, 
   check(r.result?.status === 'dry-run' && story.discards === before.discards + 1, 'a known discard confirmation after «Cancel» is answered with «Discard»');
   r = await run('story-discard-unknown', { dryRun: true, query: 'discard=unknown' });
   check(r.error?.errorClass === 'interstitial-unknown', 'an unknown question after «Cancel» stops the flow');
+
+  before = { cancels: story.cancels };
+  r = await run('story-cancel-lands-on-announcement', { dryRun: true, query: 'home=announce' });
+  check(r.result?.status === 'dry-run' && /left the composer/.test(r.result.discarded) && !story.homeLeaves, `an announcement on the page «Cancel» lands on is never clicked (${r.result?.discarded || r.error?.message})`);
 
   console.log('Instagram Story, Business Suite (it)');
   before = { shares: story.shares.length };
