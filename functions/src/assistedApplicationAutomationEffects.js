@@ -30,6 +30,7 @@ import { buildCandidateAutomationEmail, buildOwnerAutomationEmail } from './assi
 import {
   buildReviewPageUrl,
   customerEmailFor,
+  isPayLater,
   resolveOrderLocale,
   sendOrderNotification,
 } from './assistedApplicationNotifications.js';
@@ -187,6 +188,8 @@ async function sendAutomationEmail({ db, orderId, effect, flow, nowMs, deps }) {
       postalSubmission: flow.postalSubmission?.enabled === true,
       reason: effect.reason || flow.heldBy?.[0],
       price: formatPrice(order, locale),
+      // «Paga dopo»: nothing charged, so nothing «not refunded» or «refunded» in the words.
+      payLater: isPayLater(order),
       // Which Terms 6.5 the candidate accepted: the withdrawn posting's e-mail cites that one.
       noRefundAfterStartConsent: hasNoRefundAfterStartConsent(order),
     });
@@ -262,9 +265,15 @@ async function refund({ db, orderId, effect, flow, nowMs, deps }) {
   }
   const issue = deps.issueRefund || (await import('./assistedApplicationAdminCore.js')).issueAssistedApplicationRefund;
   try {
-    const result = await issue(db, { orderId, submissionNotes: `Rimborso automatico: ${effect.reason || 'annuncio chiuso'} prima dell'invio.` }, 'automation');
-    // «Paga dopo»: the card was never charged. Nothing is refunded, so nothing is announced as refunded, and
-    // the order closes quietly (the charge was cancelled by the refund call).
+    const result = await issue(db, {
+      orderId,
+      submissionNotes: `Rimborso automatico: ${effect.reason || 'annuncio chiuso'} prima dell'invio.`,
+      // Read only by a «paga dopo» order, whose closure e-mail says why (assistedApplicationNotifications.js).
+      closureReason: effect.reason || 'posting_closed',
+    }, 'automation');
+    // «Paga dopo»: the card was never charged. Nothing is refunded and nothing is announced as refunded: the
+    // order closes (the charge was cancelled by the refund call) and the order trigger sends the one «non ti è
+    // stato addebitato nulla» e-mail, with the reason recorded on the order.
     if (result?.body?.nothingToRefund) {
       await orderRef.set({ automationRefund: { ...previous, status: 'not_charged', closedAt: nowMs }, automationRefundDueAt: null }, { merge: true });
       return { ok: true, skipped: 'nothing_to_refund' };

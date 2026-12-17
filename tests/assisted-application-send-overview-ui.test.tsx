@@ -70,6 +70,8 @@ describe('sends per portal', () => {
     expect(within(card).getByText('Workday')).toBeTruthy();
     expect(card.textContent).toContain('Inviate1');
     expect(card.textContent).toContain('Senza intervento1');
+    // The robot's column: what went out through the portal.
+    expect(card.textContent).toContain('Robot1');
     expect(card.textContent).toContain('Addebito rifiutato (1)');
     expect(card.textContent).toContain('6 h');
     expect(screen.getByText(/Addebiti rifiutati/).parentElement?.textContent).toContain('Addebiti rifiutati: 1');

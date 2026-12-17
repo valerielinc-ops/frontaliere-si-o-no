@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-16T16:39:08.714Z",
+  "assembledAt": "2026-12-17T12:14:50.384Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -101135,7 +101135,6 @@
       },
       "startDate": "2028-02-13",
       "endDate": "2028-02-13",
-      "startTime": "15:00",
       "category": "Event",
       "venue": "Lausanne",
       "comune": "Lausanne",
@@ -101148,7 +101147,11 @@
         "lng": 6.6003676
       },
       "recurring": false,
-      "sourceDescriptionHash": "42efcdb0f12415829ea0abe221633e385de1197db80711ff8abeb141d44cad9a"
+      "organizer": {
+        "@type": "Organization",
+        "name": "Live Nation FranceLinks:www.livenation.frwww.vaudoisearena.ch/"
+      },
+      "sourceDescriptionHash": "5dd48cfbcb5005096ef23206341bc7c4fbc3cc170a293a490127739fac731ff5"
     },
     {
       "id": "myswitzerland:a724b1b313df4756a29b47cab3f44b67",
@@ -143418,7 +143421,6 @@
       },
       "startDate": "2027-02-22",
       "endDate": "2027-02-23",
-      "startTime": "20:00",
       "category": "Event",
       "venue": "Lugano",
       "comune": "Lugano",
@@ -162325,14 +162327,13 @@
         "de": "Machen Sie mit! Vom Sandkorn zur nachhaltigen Stadt",
         "fr": "Entrez en matière! Du grain de sable à la ville durable"
       },
-      "startDate": "2026-09-08",
+      "startDate": "2026-12-10",
       "endDate": "2026-12-18",
-      "startTime": "07:30",
-      "category": "Exhibition",
-      "venue": "Université de Genève - Uni Carl Vogt",
+      "category": "Event",
+      "venue": "Ginevra",
       "comune": "Genève",
       "canton": "GE",
-      "url": "https://www.myswitzerland.com/en-ch/experiences/events/entrez-en-matiere-du-grain-de-sable-a-la-ville-durable/",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/entriamo-nel-vivo-da-un-granello-di-sabbia-alla-citta-sostenibile/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
@@ -162340,7 +162341,14 @@
         "lng": 6.1361914
       },
       "recurring": true,
-      "sourceDescriptionHash": "f7a6b7ec638a3f617f139cf411121a45302f95de6642948c3bc4b34ce00918d2"
+      "sourceDescriptionHash": "f7a6b7ec638a3f617f139cf411121a45302f95de6642948c3bc4b34ce00918d2",
+      "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "entriamo-nel-vivo-da-un-granello-di-sabbia-alla-2026-09-08"
+        }
+      ]
     },
     {
       "id": "myswitzerland:a69b2edecbec46fd9a8429932b3e398b",
@@ -172993,23 +173001,22 @@
       "title": "SkyTri Crans-Montana",
       "titleByLocale": {
         "it": "SkyTri Crans-Montana",
-        "en": "SKy",
-        "de": "Skirltri Crans-Montana",
-        "fr": "Ciel"
+        "en": "SkyTri Crans-Montana",
+        "de": "SkyTri Crans-Montana",
+        "fr": "SkyTri Crans-Montana"
       },
       "startDate": "2027-06-05",
       "endDate": "2027-06-06",
-      "startTime": "02:00",
-      "category": "Sports",
-      "venue": "Place d'Ycoor",
+      "category": "Event",
+      "venue": "Crans-Montana",
       "comune": "Crans-Montana",
       "canton": "VS",
-      "url": "https://www.myswitzerland.com/de-ch/erlebnisse/veranstaltungen/skytri-crans-montana/",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/skytri-crans-montana/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
-        "lat": 46.3112855,
-        "lng": 7.4799802
+        "lat": 46.3425654,
+        "lng": 7.498439
       },
       "recurring": true,
       "sourceDescriptionHash": "766d975ee12fdae1d8410ff1df9de778400bd21fb277359361ecd1e8d8c15c15"
@@ -279827,7 +279834,7 @@
       "venue": "Appenzell",
       "comune": "Appenzell",
       "canton": "AI",
-      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/spaziergang-kunstlandschaft-appenzell/",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/spaziergang-kunstlandschaft-appenzell/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
@@ -289756,6 +289763,402 @@
       },
       "recurring": false,
       "sourceDescriptionHash": "4d7ad489590e7e62d624f4af5939a35913e78947ec9d303a72708e03e34eacfb"
+    },
+    {
+      "id": "myswitzerland:a995f1ad1ce24715ac0503d27e5b3cea",
+      "title": "Lawrence Fields Supersonic Trio",
+      "titleByLocale": {
+        "it": "Lawrence Fields Supersonic Trio",
+        "en": "Lawrence Fields Supersonic Trio",
+        "de": "Lawrence Fields Supersonic Trio",
+        "fr": "Lawrence Fields Supersonic Trio"
+      },
+      "startDate": "2027-01-19",
+      "endDate": "2027-01-19",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/lawrence-fields-supersonic-trio/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3888209,
+        "lng": 8.518645
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Lawrence Fields"
+        },
+        {
+          "name": "Branford Marsalis"
+        },
+        {
+          "@type": "PerformingGroup",
+          "name": "Supersonic Trio"
+        },
+        {
+          "name": "Christian McBride"
+        }
+      ],
+      "sourceDescriptionHash": "75786c55e1dcacaa3c4cdab4b63931d5dbe54b9830f6b70e6e50cfa32ea5ca21"
+    },
+    {
+      "id": "myswitzerland:a93877d0fd534afabeab13172b3f4bf1",
+      "title": "HOUSEFORLIFE « After Santa »",
+      "titleByLocale": {
+        "it": "HOUSEFORLIFE « After Santa »",
+        "en": "HOUSEFORLIFE « After Santa »",
+        "de": "HOUSEFORLIFE « After Santa »",
+        "fr": "HOUSEFORLIFE « After Santa »"
+      },
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-26",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/houseforlife-after-santa/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5209365,
+        "lng": 6.6311121
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "House-Beats"
+        },
+        {
+          "name": "Bässen"
+        },
+        {
+          "name": "Follow Me"
+        },
+        {
+          "name": "Dan Cariati"
+        }
+      ],
+      "sourceDescriptionHash": "d21e60a37115dd6aace1c43de14d40c418b18f7d6d33edf2be816597d16c1d1a"
+    },
+    {
+      "id": "myswitzerland:a926e1ac5adb4a35b8b50c343956031f",
+      "title": "BiblioWeekend : la pollinisation par les abeilles",
+      "titleByLocale": {
+        "it": "BiblioWeekend : la pollinisation par les abeilles",
+        "en": "BiblioWeekend : la pollinisation par les abeilles",
+        "de": "BiblioWeekend : la pollinisation par les abeilles",
+        "fr": "BiblioWeekend : la pollinisation par les abeilles"
+      },
+      "startDate": "2027-03-14",
+      "endDate": "2027-03-14",
+      "category": "Event",
+      "venue": "Chambésy",
+      "comune": "Genève",
+      "canton": "GE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/biblioweekend-la-pollinisation-par-les-abeilles/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2275694,
+        "lng": 6.1468444
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "39179702a0f171d197c619d13d7521049c1812688cd10d20d8028e870b2674dd"
+    },
+    {
+      "id": "myswitzerland:a8ffe8acd90a43ea87bceab300d02fc9",
+      "title": "Nina Cachelin: “But do you make a living doing that?”",
+      "titleByLocale": {
+        "it": "Nina Cachelin: “But do you make a living doing that?”",
+        "en": "Nina Cachelin: “But do you make a living doing that?”",
+        "de": "Nina Cachelin: „Aber verdienst du damit deinen Lebensunterhalt?“",
+        "fr": "Nina Cachelin - Mais tu gagnes ta vie avec ça?"
+      },
+      "startDate": "2027-02-04",
+      "endDate": "2027-02-06",
+      "category": "Event",
+      "venue": "Vevey",
+      "comune": "Vevey",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/nina-cachelin-but-do-you-make-a-living-doing-that/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.460901,
+        "lng": 6.8424059
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "37afe5f09d5c197b0806dd7499a4869bbed90178308779c61f13bca5c37a6bbf"
+    },
+    {
+      "id": "myswitzerland:a8cde059f85f4d838f808aee760be73a",
+      "title": "Les quatuors de Beethoven 3",
+      "titleByLocale": {
+        "it": "Les quatuors de Beethoven 3",
+        "en": "Les quatuors de Beethoven 3",
+        "de": "Les quatuors de Beethoven 3",
+        "fr": "Les quatuors de Beethoven 3"
+      },
+      "startDate": "2027-05-16",
+      "endDate": "2027-05-16",
+      "category": "Event",
+      "venue": "Geneva",
+      "comune": "Genève",
+      "canton": "GE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/les-quatuors-de-beethoven-3/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.1867381,
+        "lng": 6.1589184
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "bdc5460b09607c0404610f554d9b27a58cb1cadf5eb43ea9c880ee926eb9b5e3"
+    },
+    {
+      "id": "myswitzerland:a8b79fd5ec854a32bc5b00da2f38d74b",
+      "title": "Storytelling Carpet \"Constellations\" (in German)",
+      "titleByLocale": {
+        "it": "Storytelling Carpet \"Constellations\" (in German)",
+        "en": "Storytelling Carpet \"Constellations\" (in German)",
+        "de": "Erzählteppich «Constellations»",
+        "fr": "Le tapis aux histoires \"Constellations\" (en allemand)"
+      },
+      "startDate": "2027-01-24",
+      "endDate": "2027-04-25",
+      "category": "Event",
+      "venue": "Riehen",
+      "comune": "Riehen",
+      "canton": "BS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/storytelling-carpet-constellations-in-german/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.587166,
+        "lng": 7.6508354
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "e666ea0ddab08a76834d88a10523d1207376da229f5bf6f4a413c0a2c5186b88"
+    },
+    {
+      "id": "myswitzerland:a82526087ab4462ba3fd13c553188f03",
+      "title": "Jahresabschluss-Apéro der ig-zwb",
+      "titleByLocale": {
+        "it": "Jahresabschluss-Apéro der ig-zwb",
+        "en": "Year-End Apéro of ig-zwb",
+        "de": "Jahresabschluss-Apéro der ig-zwb",
+        "fr": "Apéro de clôture de l'année de l'ig-zwb"
+      },
+      "startDate": "2026-12-28",
+      "endDate": "2026-12-28",
+      "category": "Event",
+      "venue": "Unterbäch",
+      "comune": "Unterbäch",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/jahresabschluss-apero-der-ig-zwb/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2610512,
+        "lng": 7.7834065
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "763e40466de89aaecb0d0c6366291caf881a9b12175ce54a86ba734350860daa"
+    },
+    {
+      "id": "myswitzerland:a80665d909264e6d9e077968eef71c38",
+      "title": "OKWOK",
+      "titleByLocale": {
+        "it": "OKWOK",
+        "en": "OKWOK",
+        "de": "OKWOK",
+        "fr": "OKWOK"
+      },
+      "startDate": "2027-02-25",
+      "endDate": "2027-02-25",
+      "category": "Event",
+      "venue": "Sion / Sitten",
+      "comune": "Sion",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/okwok/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2283929,
+        "lng": 7.3624633
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "afa8939a2f72243f8cffb126e1216ce629d89c8cadb1555cf20b834caa263068"
+    },
+    {
+      "id": "myswitzerland:a784e2e71f59415580be17af73357a1d",
+      "title": "Bourse aux vieux jouets",
+      "titleByLocale": {
+        "it": "Bourse aux vieux jouets",
+        "en": "Bourse aux vieux jouets",
+        "de": "Bourse aux vieux jouets",
+        "fr": "Bourse aux vieux jouets"
+      },
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-07",
+      "category": "Event",
+      "venue": "Granges-Paccot",
+      "comune": "Granges-Paccot",
+      "canton": "FR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/bourse-aux-vieux-jouets/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8244095,
+        "lng": 7.1525511
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "5736c9c739d595cdf9ec40106e9c634130f968aaeb77b2a255f2eab15d2a6572"
+    },
+    {
+      "id": "myswitzerland:a68d38656ce940e383218c015e20bc98",
+      "title": "Viotti",
+      "titleByLocale": {
+        "it": "Viotti",
+        "en": "Viotti",
+        "de": "Viotti",
+        "fr": "Viotti"
+      },
+      "startDate": "2027-05-29",
+      "endDate": "2027-05-29",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/viotti/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3659895,
+        "lng": 8.5379695
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Orchesters"
+      },
+      "sourceDescriptionHash": "2861e094240fcb69421fe636e51aa93422f7862e499a7f480d1111c5112d3137"
+    },
+    {
+      "id": "myswitzerland:a68693ca1a2a43999ce8b37823e5348a",
+      "title": "Vous avez dit « mauvaises herbes » ?",
+      "titleByLocale": {
+        "it": "Vous avez dit « mauvaises herbes » ?",
+        "en": "Vous avez dit « mauvaises herbes » ?",
+        "de": "Vous avez dit « mauvaises herbes » ?",
+        "fr": "Vous avez dit « mauvaises herbes » ?"
+      },
+      "startDate": "2027-07-07",
+      "endDate": "2027-07-07",
+      "category": "Event",
+      "venue": "Chambésy",
+      "comune": "Genève",
+      "canton": "GE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/vous-avez-dit-mauvaises-herbes/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2275694,
+        "lng": 6.1468444
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "41df7fbd340b078c61aaf68f4347ebac2675d7f271c3e3e85facff6682175bbc"
+    },
+    {
+      "id": "myswitzerland:a64bbfd3545847f7930e29b99e22385c",
+      "title": "Celtic day in Cergnement",
+      "titleByLocale": {
+        "it": "Celtic day in Cergnement",
+        "en": "Celtic day in Cergnement",
+        "de": "Keltischer Tag in Cergnement",
+        "fr": "Journée Celtique à Cergnement"
+      },
+      "startDate": "2027-03-21",
+      "endDate": "2027-03-21",
+      "category": "Event",
+      "venue": "Gryon",
+      "comune": "Gryon",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/celtic-day-in-cergnement/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2825834,
+        "lng": 7.0998655
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2d139efb598abf0438df47b5f5f1c53b232c067a7ad7206df5136ca45e04cca2"
+    },
+    {
+      "id": "myswitzerland:a62855d81e434577b644ab6e4cf609f2",
+      "title": "Fest der Chöre Frauenfeld 2027",
+      "titleByLocale": {
+        "it": "Fest der Chöre Frauenfeld 2027",
+        "en": "Fest der Chöre Frauenfeld 2027",
+        "de": "Fest der Chöre Frauenfeld 2027",
+        "fr": "Fest der Chöre Frauenfeld 2027"
+      },
+      "startDate": "2027-09-10",
+      "endDate": "2027-09-12",
+      "category": "Event",
+      "venue": "Frauenfeld",
+      "comune": "Frauenfeld",
+      "canton": "TG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/fest-der-choere-frauenfeld-2027/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5561679,
+        "lng": 8.8983308
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Terminen"
+        },
+        {
+          "name": "Themen"
+        },
+        {
+          "name": "Menschen"
+        }
+      ],
+      "sourceDescriptionHash": "a545acb752f4d4d883c59e11e2ab97d23ec1edb6faa6a44e7333014ef16662b3"
+    },
+    {
+      "id": "myswitzerland:a5b2ef51a33b431298983fed982fab60",
+      "title": "Journeys in Voice and Harmony: Viral vocal explorations with James Rose (GB)",
+      "titleByLocale": {
+        "it": "Journeys in Voice and Harmony: Viral vocal explorations with James Rose (GB)",
+        "en": "Journeys in Voice and Harmony: Viral vocal explorations with James Rose (GB)",
+        "de": "Journeys in Voice and Harmony: Viral vocal explorations with James Rose (GB)",
+        "fr": "Journeys in Voice and Harmony: Viral vocal explorations with James Rose (GB)"
+      },
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-24",
+      "category": "Event",
+      "venue": "Riehen",
+      "comune": "Riehen",
+      "canton": "BS",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/journeys-in-voice-and-harmony-viral-vocal-explorations-with-james-rose-gb/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.582659,
+        "lng": 7.652434
+      },
+      "recurring": true,
+      "performer": {
+        "name": "James Rose"
+      },
+      "sourceDescriptionHash": "0d71be38492b774aa5b729e9fddd43ea65072d57fe3643b4ae8089b7c5f01f18"
     }
   ]
 }

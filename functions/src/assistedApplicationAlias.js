@@ -330,6 +330,9 @@ export async function removeOrderAlias({ db, order, orderId = '', cf = cloudflar
     if (row.ruleId) await cf.deleteRule(row.ruleId);
     const { purgeUnmatchedForCandidate } = await import('./assistedApplicationUnmatchedInbox.js');
     await purgeUnmatchedForCandidate({ db, bucket, userId });
+    // The candidate's portal accounts and leases go with the identity (assistedApplicationPortalDeposit.js).
+    const { deleteCandidateDeposit } = await import('./assistedApplicationPortalDeposit.js');
+    await deleteCandidateDeposit({ db, userId });
     await aliasRef.set({ scope: 'candidate', status: 'taken', candidateHash: candidateHash(userId), takenAt: nowMs });
     await db.collection(IDENTITIES_COLLECTION).doc(userId).delete();
     return true;

@@ -65,7 +65,7 @@ import { reconcileSubmissionReceipt } from './assistedApplicationReceiptReconcil
 import {
   APPLICATION_EXISTS_PROOF_KIND, APPLICATION_EXISTS_REASON, applicationExistsEvidenceOf, decideApplicationExistsReconciliation, sendOutcomeUnconfirmed,
 } from './lib/applicationExistsReconciliation.js';
-import { PORTAL_ACCOUNTS_DOC_ID } from './assistedApplicationConstants.js';
+import { portalAccountsSnapshotFor } from './assistedApplicationPortalDeposit.js';
 import { readAmbiguousSendOpen } from './assistedApplicationAmbiguousSend.js';
 import { verifySubmissionReceipt } from './lib/submissionReceiptContract.js';
 import { GITHUB_API, getRepoConfig } from './githubProxy.js';
@@ -820,7 +820,7 @@ export async function settleFromApplicationExists({ db, orderId, evidence, round
   const orderRef = orderRefFor(db, orderId);
   const [orderSnapshot, flowSnapshot, draftSnapshot, accountsSnapshot, submissionSnapshot, eventsSnapshot] = await Promise.all([
     orderRef.get(), flowRefFor(db, orderId).get(), draftRefFor(db, orderId).get(),
-    orderRef.collection('automation').doc(PORTAL_ACCOUNTS_DOC_ID).get(),
+    portalAccountsSnapshotFor({ db, orderId, view: 'all' }),
     submissionRefFor(db, orderId).get(),
     orderRef.collection('automation_events').where('type', '==', 'submit_failed').where('round', '==', Number(round) || 1).get(),
   ]);
