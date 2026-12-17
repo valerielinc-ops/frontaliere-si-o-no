@@ -11,6 +11,10 @@
  *
  *   node scripts/social-robot/confirm.mjs --channel=instagram --queue-id=article-2026-10-03 \
  *     --confirmed-at=2026-10-04T08:41:00Z [--evidence="Post condiviso"] [--ledger-entries='[...]']
+ *
+ * With `--story` (channel instagram) the robot saw the Instagram STORY of that content: the queue is not touched
+ * (the post already left it) and one row goes into data/instagram-story-posted.json, keyed by the queue id of the
+ * post. The post's own ledger row is never changed. A second confirmation of the same id changes nothing.
  */
 import { realpathSync } from 'node:fs';
 import path from 'node:path';
@@ -19,8 +23,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { appendLedger, loadLedger } from '../lib/social-post-utils.mjs';
 import { enrichInstagramCreativeLedgerEntry } from '../lib/instagram-creative.mjs';
 import {
+  ROBOT_LEDGER_VIA,
   SOCIAL_CHANNELS,
   confirmQueueEntry,
+  isConfirmedInLedger,
   ledgerPathFor,
   loadQueue,
   queuePathFor,
@@ -30,6 +36,7 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
 const POSTED_TRIM_LIMIT = 1000;
+export const STORY_LEDGER_FILE = 'instagram-story-posted.json';
 const QUEUE_ID_RE = /^(?:article|job|border|reel)-\d{4}-\d{2}-\d{2}$/;
 
 export function parseConfirmArgs(argv) {
@@ -49,11 +56,34 @@ export function parseConfirmArgs(argv) {
     }
     fallbackLedgerEntries = parsed;
   }
-  return { channel, queueId, confirmedAt, evidence: get('evidence'), fallbackLedgerEntries };
+  const storyFlag = get('story').toLowerCase() === 'true' || argv.includes('--story');
+  if (storyFlag && channel !== 'instagram') throw new Error('--story applies to the instagram channel only');
+  return { channel, queueId, confirmedAt, evidence: get('evidence'), fallbackLedgerEntries, story: storyFlag };
+}
+
+/** One story row, written once per queue id; the queue and the post's ledger stay as they are. */
+export function applyStoryConfirmation({ root = ROOT, queueId, confirmedAt, evidence }) {
+  const ledgerPath = path.join(root, 'data', STORY_LEDGER_FILE);
+  const ledger = loadLedger(ledgerPath);
+  if (isConfirmedInLedger(ledger, queueId)) return { ledgerEntries: [], alreadyConfirmed: true, source: 'story-ledger', queue: null };
+  const [, sourceKind, day] = /^([a-z]+)-(\d{4}-\d{2}-\d{2})$/.exec(queueId) ?? [];
+  const row = {
+    id: queueId,
+    kind: 'story',
+    sourceKind,
+    day,
+    ts: new Date(confirmedAt).toISOString(),
+    queueId,
+    via: ROBOT_LEDGER_VIA,
+    ...(evidence ? { robotEvidence: String(evidence).slice(0, 200) } : {}),
+  };
+  appendLedger(ledgerPath, [row], POSTED_TRIM_LIMIT);
+  return { ledgerEntries: [row], alreadyConfirmed: false, source: 'story', queue: null };
 }
 
 /** Apply the confirmation to the queue and ledger files under `root`. */
-export function applyConfirmation({ root = ROOT, channel, queueId, confirmedAt, evidence, fallbackLedgerEntries }) {
+export function applyConfirmation({ root = ROOT, channel, queueId, confirmedAt, evidence, fallbackLedgerEntries, story = false }) {
+  if (story) return applyStoryConfirmation({ root, queueId, confirmedAt, evidence });
   const queuePath = queuePathFor(root, channel);
   const ledgerPath = ledgerPathFor(root, channel);
   const result = confirmQueueEntry({
@@ -88,8 +118,8 @@ if (invokedDirectly) {
     const args = parseConfirmArgs(process.argv.slice(2));
     const res = applyConfirmation(args);
     console.log(res.alreadyConfirmed
-      ? `ℹ️  ${args.channel}/${args.queueId} already in the ledger — nothing added`
-      : `✅ ${args.channel}/${args.queueId}: ${res.ledgerEntries.length} ledger entr${res.ledgerEntries.length === 1 ? 'y' : 'ies'} from the ${res.source}`);
+      ? `ℹ️  ${args.channel}${args.story ? ' story' : ''}/${args.queueId} already in the ledger — nothing added`
+      : `✅ ${args.channel}${args.story ? ' story' : ''}/${args.queueId}: ${res.ledgerEntries.length} ledger entr${res.ledgerEntries.length === 1 ? 'y' : 'ies'} from the ${res.source}`);
   } catch (err) {
     console.error(`❌ confirm: ${err.message}`);
     process.exit(1);

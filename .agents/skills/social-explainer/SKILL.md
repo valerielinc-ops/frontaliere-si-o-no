@@ -13,8 +13,8 @@ description: >-
 Since the owner's decision of 2026-12-17 every video on Instagram and TikTok is
 a spoken explainer, at the rhythm the slides had (Monday: border + article;
 other days: article + job; two posts a day per platform), with no approval of
-the single post. **Every video goes out as a post and as a story.** Status of
-the stories: in preparation, until the robot flow for stories is active (see
+the single post. **Every video goes out as a post and as a story** on Instagram
+(Business Suite); TikTok has no story on the web, so it gets the post only (see
 «Stories» below). This skill is the only procedure for them. There is no other
 path: no other script synthesises a voice or composes a video with a voice.
 
@@ -30,11 +30,30 @@ qualifications go on the screen (the border countdown says crossing, hour and
 minutes; where the crossing sits is on the card).
 
 The Remote Config switch `SOCIAL_STORY_MODE` (`off` | `dry` | `live`, default
-`off`) marks the video as a story: with `dry` the slot record carries
-`story: true` and a video longer than 58 s fails; with `live` the queue entry
-carries `story: true` too. The Playwright flow that posts the story is a
-separate piece of work: until it is active the robot ignores the field and
-nothing reaches a story.
+`off`; the only switch) marks the video as a story: with `dry` the slot record
+carries `story: true` and a video longer than 58 s fails; with `live` the queue
+entry carries `story: true` too, and the robot posts the story after the Reel of
+the same content, in the same window:
+
+- **Where**: Instagram only, through Meta Business Suite
+  (`scripts/social-robot/lib/instagram-story.mjs`). instagram.com has no story
+  for a video, TikTok has none at all: no emulator and no workaround.
+- **AI disclosure**: the Business Suite composer has no AI label, so the
+  disclosure is a visible line INSIDE the video, added by the kit, and the video
+  record carries `aiDisclosureInVideo: true` (manifest, queue entry). A `live`
+  story of a video whose record does not say it is refused (`ai-disclosure-missing`).
+  When you change the kit, the line and the flag change together.
+- **Never a Facebook story**: the flow unticks the Facebook Page in «Share to»
+  and presses «Share» only when it reads back that Instagram is the only target.
+- **Failures**: its own journal channel `instagram-story`, its own ledger
+  `data/instagram-story-posted.json`, 2 a day; a story error never changes the
+  post; a press without proof is `unconfirmed` for stories only; a missed story
+  is retried for 24 hours, then it expires (one deduplicated issue).
+- **State**: written 2026-12-17 from a survey of the real composer and a dry run on
+  the agents' Mac (up to «Share», discarded, nothing posted). The confirmation shown
+  after «Share» and the Italian interface were not yet observed; the first `live`
+  story may be `unconfirmed` until it is checked by hand. Business Suite counts
+  0:55 for a 53.3 s file, so keep the video under the kit's 58 s limit.
 
 ## When to use it
 

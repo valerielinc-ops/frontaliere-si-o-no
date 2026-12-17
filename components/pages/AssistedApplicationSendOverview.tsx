@@ -97,9 +97,10 @@ function FamilyCard({ row, highlight = false }: { row: AssistedApplicationSendSt
   return (
     <article className={`rounded-stripe border p-3 ${highlight ? 'border-accent-border bg-accent-subtle/30' : 'border-edge bg-surface'}`} data-testid={`assisted-application-send-stats-${row.family}`}>
       <h4 className="text-sm font-semibold text-strong">{row.label}</h4>
-      <dl className="mt-2 grid grid-cols-3 gap-x-3 gap-y-2 sm:grid-cols-6">
+      <dl className="mt-2 grid grid-cols-3 gap-x-3 gap-y-2 sm:grid-cols-7">
         <Figure label="Inviate" value={row.sent} />
         <Figure label="Senza intervento" value={row.automatic} />
+        <Figure label="Robot" value={row.portal} />
         <Figure label="A mano" value={row.manual} />
         <Figure label="Con estensione" value={row.extension} />
         <Figure label="Via e-mail" value={row.email} />

@@ -26,6 +26,8 @@ import { saveCachedJobQuestions } from './lib/preharvest.mjs';
 import { maskValues, personalValuesOf, runKeyFrom } from './lib/secure-run.mjs';
 import { portalAccountStore } from './lib/portal/account.mjs';
 import { portalKnowledgeStore } from './lib/portal/knowledge.mjs';
+import { createPlanReuse, planReuseEnabled, planReuseStore } from '../../functions/src/assistedApplicationPlanReuse.js';
+import { CODEX_FALLBACK_MODEL } from '../lib/codex-fallback-contract.mjs';
 import { candidateValues, portalPassRecord, redactStopReport } from './lib/portal/stop-report.mjs';
 import { dedupePortalQuestions, portalQuestionKey, readPortalRequirements } from './lib/portal/portal.mjs';
 import { persistLivePortalRequirementsDetailed } from './lib/portal/merge-live-requirements.mjs';
@@ -286,8 +288,14 @@ async function main() {
   try {
     const { sendEmailCascade } = await import('../../functions/src/emailCascade.js');
     const { requestCodexBrokerJson } = await import('../lib/ai-models.mjs');
+    // A form this order already planned skips the model call (off unless the switch says "on").
+    const planReuse = planReuseEnabled() ? createPlanReuse({
+      store: planReuseStore({ db, orderId, key: runKey }), secret: runKey, model: CODEX_FALLBACK_MODEL,
+      log: (line) => console.log(`[assisted-application] ${line}`),
+    }) : null;
     const event = await submitApplication({
       order, orderId, flow: executionFlow, draft: submitDraft, cvBuffer, cvType, bucket, runKey, sendCascade: sendEmailCascade,
+      planReuse,
       dryRun,
       submissionGuard: dryRun ? null : submissionGuard(db, orderId, round, { answerSourceGuard }),
       codex: process.env.CODEX_AUTH_BROKER_SOCKET ? (request) => requestCodexBrokerJson(request) : null,
@@ -302,6 +310,10 @@ async function main() {
         db, orderRef, draft: submitDraft, flow: executionFlow, ...preparedPhoto,
       }),
     });
+    if (planReuse) {
+      const { reused, callsAvoided, modelCalls, discarded, bypassed } = planReuse.stats();
+      summary(`mode=${mode} round=${round} plan reuse: reused=${reused} calls_avoided=${callsAvoided} model_calls=${modelCalls} discarded=${discarded} bypassed=${bypassed}`);
+    }
     // Refresh an existing question's live type/catalogue before the backend
     // consumes this event. A superseded run cannot replace the current draft.
     if (!dryRun && event.type === 'submit_needs_candidate'

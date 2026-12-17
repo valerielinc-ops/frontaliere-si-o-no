@@ -90,6 +90,71 @@ ledger e nei metadati del video.
 - Nessun suono di tendenza sui video parlati (`explainer-v1` è tra i creativi
   «parlati» di `flows.mjs`).
 
+## Storie Instagram (`SOCIAL_STORY_MODE`)
+
+Decisione del proprietario del 17-12-2026: ogni video parlato esce come post/Reel
+**e** come storia Instagram. Con `SOCIAL_STORY_MODE` (Remote Config, `off` | `dry` |
+`live`, default `off`, l'unico interruttore) il robot, subito dopo il Reel dello
+stesso contenuto e nella stessa finestra, apre **Meta Business Suite**
+(`business.facebook.com/latest/story_composer/`, stesso profilo del robot) e
+pubblica la storia (`lib/instagram-story.mjs`).
+
+- **Perché Business Suite**: ricognizione dal vivo del 17-12-2026. instagram.com
+  da desktop non ha «Storia» nel menu Crea; da mobile accetta solo immagini
+  (`image/avif,image/jpeg,image/png`: un MP4 viene ignorato in silenzio) e nessun
+  foglio di condivisione offre «aggiungi alla storia». Il compositore di Business
+  Suite accetta `video/*` fino a circa 60 s (53 s accettato, 62 s «Video is too
+  long»).
+- **TikTok non ha storie** sul web, in nessun percorso: niente emulatore, niente
+  aggiramenti. TikTok riceve solo il post.
+- **Solo Instagram**: «Share to» parte con la Pagina Facebook **e** Instagram
+  selezionati (e su Facebook il limite è 30 s). Il flusso toglie la Pagina, rilegge
+  lo stato e non preme se non resta selezionato **solo** `frontaliereticino`
+  (`story-selection`); mai una storia Facebook.
+- **Etichetta IA**: nel compositore non esiste. La dichiarazione è scritta nel video
+  (il kit) e la voce di coda deve avere `aiDisclosureInVideo: true` (campo della voce, dalla traccia del kit); in `live`
+  il flusso rifiuta il video senza (`ai-disclosure-missing`, prima di aprire il
+  browser).
+- **`dry`**: arriva fino a «Share», screenshot `ready-to-publish`, poi «Cancel»
+  (nessuna bozza); in `dry` prova i soli video del kit (traccia `video.explainer`,
+  anche se la voce di coda non ha ancora `story: true`), mai un Reel legacy
+  dell'esperimento che ha un `video` ma non nasce per una storia. **`live`**: preme «Share» **una** volta; conferma solo con una
+  prova visibile (un toast, o una storia nuova in
+  `latest/posts/active_stories` rispetto all'elenco letto prima). Un clic senza
+  prova è `unconfirmed` **solo per il canale storie**: nessun secondo clic, i post
+  continuano.
+- **Registri**: canale del journal `instagram-story` (riga propria), ledger
+  `data/instagram-story-posted.json` (una riga per id di coda, scritta da
+  `social-robot-confirm.yml` con `story=true`, stessa coda di concorrenza
+  `instagram-daily-broadcast`). Il post non viene mai toccato.
+- **Cadenza**: al massimo 2 storie al giorno dal robot, dentro il tetto condiviso
+  di 6 (prenotazione Firestore, gruppo `story`); una storia non uscita viene
+  ritentata nelle finestre successive per 24 ore (al massimo 3 errori), poi scade;
+  una sola issue deduplicata «Robot social: pubblicazione storia Instagram non
+  riuscita». Errori senza rimedio (`story-rejected`, `story-too-long`,
+  `ai-disclosure-missing`) non vengono ritentati.
+- **Se una storia resta `unconfirmed`**: guardare in Business Suite (Contenuti →
+  Storie attive). Se c'è, `gh workflow run social-robot-confirm.yml -f channel=instagram -f story=true -f queue_id=<id> -f confirmed_at=<ISO>`;
+  se non c'è, aggiungere `resolvedAt` alla riga del journal. Finché la riga resta
+  aperta il robot non pubblica altre storie.
+- **Prova a secco dal vivo (17-12-2026, Mac agenti, codice di questo ramo)**: il flusso
+  carica l'MP4 da 53 s, aspetta «Processing media» (circa 30 s), legge «Share to» (solo
+  `frontaliereticino`), controlla che l'interruttore «Share your story as a Facebook
+  reel» sia spento, fotografa `ready-to-publish`, preme «Cancel», risponde al dialogo
+  reale «Leave Page? Your changes will be lost…» con «Discard Changes» e arriva alla home
+  di Business Suite senza bozze; `active_stories` è letto con lo stato vuoto «No activity
+  during this date range». Non è stato premuto «Share».
+- **Limiti**: ricognizione e selettori sono dell'interfaccia **inglese**; le
+  stringhe italiane sono dedotte e provate solo su pagine finte. Dopo «Share» il
+  toast e la riga in `active_stories` **non sono mai stati osservati dal vivo**: la
+  prima storia `live` può finire `unconfirmed` (e va guardata a mano). Business Suite
+  conta 0:55 per un video di 53,3 s: il tetto di 58 s del kit lascia pochissimo
+  margine sul limite di circa 60 s. Con la Pagina Facebook selezionata Business Suite
+  giudica il video con i 30 s di Facebook («Video is too long»): è per questo che il
+  verdetto conta solo dopo che la Pagina è stata tolta. Su `active_stories` compare un
+  annuncio modale («The Posts and stories tab is now called Content») che il flusso
+  non tocca: si legge la lista da sotto.
+
 ## Interruttore (Firebase Remote Config)
 
 `SOCIAL_ROBOT_PUBLISHING_MODE` controlla i poster e i click di pubblicazione:
@@ -293,7 +358,14 @@ Config durante la finestra del launch agent.
   coda MP4.
 - `tests/social-explainer-*.test.ts`: copioni (article/job/border), validatore dei
   fatti, interruttore e workflow vecchi, coda e ledger, passaggio di recupero.
+- `tests/social-robot-story.test.ts`: storie (tetto, idempotenza, rifiuto senza
+  dichiarazione IA, Pagina Facebook selezionata, recupero entro 24 ore, conferma).
 - `node scripts/social-robot/robot-e2e.mjs` (workflow `social-robot-e2e.yml`):
   i flussi Playwright, inclusi dry-run e publish simulato del Reel, su pagine
   locali che imitano Instagram e TikTok, inclusa l'etichetta IA dei video explainer
   (presente, dietro «Mostra altro», con conferma, già attiva, assente, bloccata).
+  Le storie (`story-e2e.mjs`) girano su pagine che imitano Business Suite: selezione
+  solo Instagram riletta dopo aver tolto la Pagina, prova con toast o con la lista
+  delle storie attive, clic senza prova, «too long», video senza dichiarazione IA,
+  muro di login, dialoghi sconosciuti, inglese e italiano, e un `runRobot` con post
+  e storia nella stessa corsa.
