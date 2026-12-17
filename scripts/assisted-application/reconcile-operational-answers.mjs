@@ -11,6 +11,7 @@ import { getFirestoreDb } from '../lib/firestore-admin.mjs';
 import { transition } from '../../functions/src/assistedApplicationFlow.js';
 import { OPERATIONAL_DEFAULTS_VERSION } from '../../functions/src/assistedApplicationOperationalAnswers.js';
 import { orderSalaryEstimatePatch } from '../../functions/src/assistedApplicationJobCard.js';
+import { ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES, isAssistedApplicationOrderActive } from '../../functions/src/assistedApplicationConstants.js';
 
 const WAITING_STATES = ['needs_candidate_action', 'candidate_review'];
 
@@ -40,24 +41,28 @@ export async function reconcileOperationalAnswers({ db, apply = false, nowMs = D
  */
 async function backfillSalaryEstimates({ db, apply, nowMs, salaryEstimate, counts }) {
   const patches = new Map();
-  let cursor;
-  do {
-    let query = db.collection('assisted_applications').where('paymentStatus', '==', 'paid').orderBy('__name__').limit(100);
-    if (cursor) query = query.startAfter(cursor);
-    const page = await query.get();
-    if (!page.docs.length) break;
-    for (const doc of page.docs) {
-      const order = doc.data();
-      if (Number(order.salaryMax) > 0 || ['submitted', 'withdrawn'].includes(order.submissionStatus)) continue;
-      const patch = await Promise.resolve(salaryEstimate(order)).catch(() => null);
-      if (!patch) continue;
-      counts.salaryEstimated++;
-      patches.set(doc.id, patch);
-      if (apply) await doc.ref.set({ ...patch, salaryEstimateCheckedAt: nowMs }, { merge: true });
-    }
-    cursor = page.docs.at(-1);
-    if (page.docs.length < 100) break;
-  } while (cursor);
+  // One equality query per active status keeps the existing single-field index.
+  for (const paymentStatus of ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES) {
+    let cursor;
+    do {
+      let query = db.collection('assisted_applications').where('paymentStatus', '==', paymentStatus).orderBy('__name__').limit(100);
+      if (cursor) query = query.startAfter(cursor);
+      const page = await query.get();
+      if (!page.docs.length) break;
+      for (const doc of page.docs) {
+        const order = doc.data();
+        if (!isAssistedApplicationOrderActive(order)) continue;
+        if (Number(order.salaryMax) > 0 || ['submitted', 'withdrawn'].includes(order.submissionStatus)) continue;
+        const patch = await Promise.resolve(salaryEstimate(order)).catch(() => null);
+        if (!patch) continue;
+        counts.salaryEstimated++;
+        patches.set(doc.id, patch);
+        if (apply) await doc.ref.set({ ...patch, salaryEstimateCheckedAt: nowMs }, { merge: true });
+      }
+      cursor = page.docs.at(-1);
+      if (page.docs.length < 100) break;
+    } while (cursor);
+  }
   return patches;
 }
 
@@ -71,7 +76,7 @@ async function reconcileState({ db, apply, nowMs, salaryPatches, state, counts }
     if (!page.docs.length) break;
     for (const doc of page.docs) {
       counts.scanned++;
-      if (doc.data().paymentStatus !== 'paid' || doc.data().refundStatus === 'pending') continue;
+      if (!isAssistedApplicationOrderActive(doc.data()) || doc.data().refundStatus === 'pending') continue;
       // A dry run reads the order as the backfill would leave it.
       const salaryPatch = apply ? null : salaryPatches.get(doc.id);
       const outcome = await db.runTransaction(async transaction => {
@@ -79,7 +84,7 @@ async function reconcileState({ db, apply, nowMs, salaryPatches, state, counts }
           transaction.get(doc.ref), transaction.get(doc.ref.collection('automation').doc('flow')), transaction.get(doc.ref.collection('ai_drafts').doc('current')),
         ]);
         const order = { ...orderDoc.data(), ...(salaryPatch || {}) };
-        if (order?.paymentStatus !== 'paid' || order.refundStatus === 'pending') return null;
+        if (!isAssistedApplicationOrderActive(order) || order.refundStatus === 'pending') return null;
         const flow = flowDoc.data();
         // A later portal step may create another wait on this same order.
         // Deduplicate the wait episode, not every future use of this policy.

@@ -7,7 +7,7 @@ import { loadCandidateAnswerEvidence } from './assistedApplicationAnswerEvidence
 import { fetchActiveJobIdIndex } from './assistedApplicationActiveJobIndex.js';
 import { JOB_ACTIVE_IDS_URL } from './assistedApplicationAiJob.js';
 import { readAssistedPublicJob } from './assistedApplicationJobCard.js';
-import { ASSISTED_APPLICATIONS_COLLECTION } from './assistedApplicationConstants.js';
+import { ASSISTED_APPLICATIONS_COLLECTION, isAssistedApplicationOrderActive } from './assistedApplicationConstants.js';
 import { hasProfileImportAuthorization, PROFILE_APPLICATION_IMPORT_VERSION } from './candidateProfileApplicationImport.js';
 import { candidateJobIdentityUrl as jobIdentityUrl, isCandidateProposalId } from './candidateProposalLink.js';
 
@@ -17,7 +17,7 @@ const WORKER_LEASE_MS = CANDIDATE_PROPOSAL_WORKER_SECONDS * 1000 + 60_000;
 const MAX_REFRESH_ATTEMPTS = 3;
 
 export function candidateApplicationFeedback(orders, previousFeedback) {
-  const chosen = orders.filter(order => order.paymentStatus === 'paid'
+  const chosen = orders.filter(order => isAssistedApplicationOrderActive(order)
     && (order.jobId || order.jobUrl)).map(order => ({
     jobId: order.jobId,
     jobUrl: order.jobUrl,

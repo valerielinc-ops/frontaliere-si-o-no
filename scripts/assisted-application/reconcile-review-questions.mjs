@@ -54,6 +54,7 @@ import { withPlatformSuggestions, withoutPlatformSuggestions } from '../../funct
 import { cvAnswerable, draftCvAnswers } from './lib/cv-answers.mjs';
 import { decisionAnswerable, draftDecisionAnswers } from './lib/decision-answers.mjs';
 import { releasesWait } from './reconcile-operational-answers.mjs';
+import { isAssistedApplicationOrderActive } from '../../functions/src/assistedApplicationConstants.js';
 
 // needs_candidate_action: a portal step held by questions of the draft resumes the submission once the
 // platform answers them (the tick's `resolved_candidate_answers`), as a review goes on.
@@ -112,7 +113,7 @@ const candidateAnswerState = flow => ({ answers: answerMap(flow?.answers), quest
 
 /** An order whose current draft the reconciliation may touch: paid, in review, the draft of the round. */
 function reviewDraftOf({ order, flow, draft }) {
-  if (order?.paymentStatus !== 'paid' || order.refundStatus === 'pending') return false;
+  if (!isAssistedApplicationOrderActive(order) || order.refundStatus === 'pending') return false;
   if (SETTLED_SUBMISSIONS.has(order.submissionStatus)) return false;
   if (!REVIEW_QUESTION_STATES.includes(flow?.state)) return false;
   return Boolean(draft && Array.isArray(draft.questions) && Number(draft.round) === (Number(flow.round) || 1));

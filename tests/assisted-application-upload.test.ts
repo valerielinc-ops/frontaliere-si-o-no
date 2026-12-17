@@ -13,7 +13,7 @@ const storageRules = readFileSync(resolve(repoRoot, 'storage.rules'), 'utf8');
 describe('assisted application post-payment upload', () => {
   it('keeps the browser flow consent-first and never requests a download URL', () => {
     expect(uploadSource).toContain("useState(false)");
-    expect(uploadSource).toContain("paymentStatus !== 'paid'");
+    expect(uploadSource).toContain('!isAssistedApplicationOrderActive(order)');
     expect(uploadSource).toContain("consentVersion: ASSISTED_APPLICATION_CONSENT_VERSION");
     expect(uploadSource).toContain("trackAssistedApplicationEvent('consent_confirmed'");
     expect(uploadSource).toContain("trackAssistedApplicationEvent('cv_upload_started'");
@@ -44,7 +44,7 @@ describe('assisted application post-payment upload', () => {
     expect(block).toContain('allow get:');
     expect(block).toContain('allow list: if false;');
     expect(block).toContain('allow create: if false;');
-    expect(block).toContain("resource.data.paymentStatus == 'paid'");
+    expect(block).toContain('isAssistedApplicationOrderActive(resource.data)');
     expect(block).toContain('request.resource.data.paymentStatus == resource.data.paymentStatus');
     expect(block).toContain("'consentVersion', 'consentedAt'");
     expect(block).toContain("'submittedAt'");
@@ -59,7 +59,7 @@ describe('assisted application post-payment upload', () => {
     const block = directRules(matchBlock(storageRules, 'match /assisted-application-uploads/{orderId}/{file}'));
 
     expect(block).toContain('request.auth != null');
-    expect(block).toContain(".data.paymentStatus == 'paid'");
+    expect(block).toContain('assistedApplicationOrderActive(orderId)');
     expect(block).toContain(".data.consentVersion in ['assisted-application-v1', 'assisted-application-v2', 'assisted-application-v3']");
     expect(block).toContain('.data.consentedAt is timestamp');
     expect(block).toContain('allow read: if false;');

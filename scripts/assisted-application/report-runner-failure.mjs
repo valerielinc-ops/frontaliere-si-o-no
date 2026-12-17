@@ -2,7 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import { getFirestoreDb } from '../lib/firestore-admin.mjs';
-import { ASSISTED_APPLICATION_ORDER_ID_RE } from '../../functions/src/assistedApplicationConstants.js';
+import { ASSISTED_APPLICATION_ORDER_ID_RE, isAssistedApplicationOrderActive } from '../../functions/src/assistedApplicationConstants.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from '../../functions/src/assistedApplicationCvCheck.js';
 import { verifySubmissionReceipt } from '../../functions/src/lib/submissionReceiptContract.js';
 import { confirmedNotSentRecord, isUnconfirmedSubmission } from '../../functions/src/assistedApplicationSubmissionGuard.js';
@@ -23,7 +23,7 @@ export async function reportRunnerFailure({ db, orderId, mode, round, runId, sta
     const flow = flowDoc.data();
     if (previous.exists) return { reported: false, reason: 'already_reported' };
     const expected = mode === 'submit' ? ['submitting'] : ['drafting', 'regenerating'];
-    if (order?.paymentStatus !== 'paid' || order.withdrawnAt || order.retentionPurgedAt
+    if (!isAssistedApplicationOrderActive(order) || order.withdrawnAt || order.retentionPurgedAt
       || ['submitted', 'withdrawn', 'refunded'].includes(order.submissionStatus) || ['pending', 'succeeded', 'refunded'].includes(order.refundStatus)
       || !expected.includes(flow?.state) || Number(flow.round || 1) !== round
       || Number(flow.dispatch?.requestedAt || 0) > startedAt) return { reported: false, reason: 'superseded' };

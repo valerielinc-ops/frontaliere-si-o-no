@@ -11,6 +11,7 @@ import { dedupePortalQuestions, portalQuestionKey } from './portal.mjs';
 import { mergeRequiredDocuments, requiredDocumentLabelKey, requiredDocumentsOf } from '../../../../functions/src/assistedApplicationExtraDocuments.js';
 import { privacySemanticIdentifierFields } from '../../../../functions/src/lib/applicationConsent.js';
 import { isUnconfirmedSubmission } from '../../../../functions/src/assistedApplicationSubmissionGuard.js';
+import { isAssistedApplicationOrderActive } from '../../../../functions/src/assistedApplicationConstants.js';
 
 const label = question => String(question?.applicationQuestion || question?.question || '').replace(/\s*\*\s*$/, '').trim().replace(/\s+/g, ' ');
 const PROVENANCE_KEYS = ['portalNativeContract', 'originalNativeContract', 'ownConsentText', 'ownConsentQuestionLabels',
@@ -134,7 +135,7 @@ export async function persistLivePortalRequirementsDetailed({ db, orderRef, expe
         || !context.execution?.id || context.execution.id !== flow?.executionId) return 'execution_superseded';
     }
     if (Number(flow?.round) !== round || flow?.state !== 'submitting') return 'flow_not_submitting';
-    if (order?.paymentStatus !== 'paid' || ['pending', 'succeeded', 'refunded'].includes(order?.refundStatus)
+    if (!isAssistedApplicationOrderActive(order) || ['pending', 'succeeded', 'refunded'].includes(order?.refundStatus)
       || order?.withdrawnAt || order?.retentionPurgedAt || submission.withdrawnAt
       || ['sent', 'submitted', 'withdrawn', 'refunded'].includes(order?.submissionStatus)) return 'order_closed';
     if (Number(draft?.round) !== round || draft?.status !== 'ready') return 'draft_not_ready';

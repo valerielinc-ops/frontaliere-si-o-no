@@ -1,6 +1,6 @@
 /** Only fresh, uniquely observed native contracts may retire a legacy portal hold. */
 import { createHash } from 'node:crypto';
-import { hasAssistedApplicationConsent } from '../../../../functions/src/assistedApplicationConstants.js';
+import { hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from '../../../../functions/src/assistedApplicationConstants.js';
 import { retentionPurgeDueAt, talentPoolConsentActive } from '../../../../functions/src/assistedApplicationRetention.js';
 import { candidateAnswerHistoryRecordForQuestionId, candidateAnswerProjectionDiagnostics, candidateAnswersForQuestions, candidateWithEdits, ORDER_QUESTION_ANSWER_EVIDENCE_VERSION } from '../../../../functions/src/assistedApplicationCandidateEdits.js';
 import { roundWasSent, transition } from '../../../../functions/src/assistedApplicationFlow.js';
@@ -58,7 +58,7 @@ export function legacyPortalContractEligible({ order, flow, draft, submission = 
   const eligibilityFlow = flow?.__answerContextLoaded
     && flow?.orderQuestionAnswersEvidenceVersion !== ORDER_QUESTION_ANSWER_EVIDENCE_VERSION
     ? { ...flow, answers: {}, questionAnswers: flow.questionAnswers || {} } : flow;
-  return order?.paymentStatus === 'paid' && hasAssistedApplicationConsent(order)
+  return isAssistedApplicationOrderActive(order) && hasAssistedApplicationConsent(order)
     && !order.withdrawnAt && !order.retentionPurgingAt && !order.retentionPurgedAt && !order.retentionPayloadPurgedAt
     && (talentPoolConsentActive(order) || (purgeAt != null && purgeAt > nowMs))
     && !['pending', 'succeeded', 'refunded'].includes(order.refundStatus)

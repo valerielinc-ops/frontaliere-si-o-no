@@ -6,7 +6,7 @@ import {
 } from './assistedApplicationEmployerResponse.js';
 import { getAdminDb } from './newsletterResendWebhookCore.js';
 import { verifyCaller } from './stripePublisherCore.js';
-import { ASSISTED_APPLICATIONS_COLLECTION } from './assistedApplicationConstants.js';
+import { ASSISTED_APPLICATIONS_COLLECTION, isAssistedApplicationOrderActive } from './assistedApplicationConstants.js';
 import { CANDIDATE_ACTION_STATES, candidateStatusForAssistedApplication } from './assistedApplicationCandidateStatusCore.js';
 import { EMPLOYER_WITHDRAWAL_REASON } from './assistedApplicationEmployerWithdrawal.js';
 import { flowRefFor } from './assistedApplicationAutomation.js';
@@ -118,7 +118,7 @@ async function serializeCandidateApplication(db, doc, order, getSecret) {
 }
 
 /**
- * Lists only the caller's paid assisted applications. A concierge proposal
+ * Lists only the caller's active (paid or card-registered) assisted applications. A concierge proposal
  * becomes a row here only after acceptance creates its paid child order.
  * The response is an explicit public projection: it never includes CV keys,
  * candidate contact details, internal notes, or automation payloads.
@@ -148,7 +148,7 @@ export async function handleListMyAssistedApplications(
   const eligible = (snapshot.docs || [])
     .map((doc) => ({ doc, order: doc.data() || {} }))
     .filter(({ order }) => order.userId === decoded.uid
-      && (order.paymentStatus === 'paid'
+      && (isAssistedApplicationOrderActive(order)
         || order.paymentStatus === 'refunded'
         || order.submissionStatus === 'refunded'));
   const applications = (await Promise.all(eligible.map(({ doc, order }) => (

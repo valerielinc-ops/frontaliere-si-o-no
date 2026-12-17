@@ -2,7 +2,7 @@
 import { provenOptionalOperationalPortalQuestion } from './lib/portalNativeContract.js';
 import { candidateAnswersForQuestions, candidateQuestionAnswerKey, candidateWithEdits, isUnknownAnswer,
   validatedCandidateAnswerForQuestion } from './assistedApplicationCandidateEdits.js';
-import { hasAssistedApplicationConsent } from './assistedApplicationConstants.js';
+import { hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from './assistedApplicationConstants.js';
 import { operationalQuestionTopic, operationalAnswerReadyForDiscovery, withOperationalQuestionAnswers } from './assistedApplicationOperationalAnswers.js';
 import { platformDefaultAnswer } from './assistedApplicationPlatformDefaults.js';
 import { isUnconfirmedSubmission } from './assistedApplicationSubmissionGuard.js';
@@ -20,7 +20,7 @@ export function portalCodeChanged(flow, version) {
 export function portalRecoveryDefinitelyUnsent({ order, flow, draft, submission = {}, version }) {
   const round = Number(flow?.round) || 1;
   const send = submission[`r${round}`];
-  return portalCodeChanged(flow, version) && order?.paymentStatus === 'paid'
+  return portalCodeChanged(flow, version) && isAssistedApplicationOrderActive(order)
     && !order.withdrawnAt && !order.retentionPurgingAt && !order.retentionPurgedAt && !order.retentionPayloadPurgedAt
     && !['submitted', 'withdrawn', 'refunded'].includes(order.submissionStatus)
     && !['pending', 'succeeded', 'refunded'].includes(order.refundStatus)
@@ -51,7 +51,7 @@ export function portalQuestionHoldsDefinitelyUnsent({ order, flow, draft, submis
     && ids.length > 0 && ids.every(Boolean) && new Set(ids).size === ids.length
     && flow.heldBy?.length === ids.length && flow.heldBy.every((held, index) => held === `question:${ids[index]}`)
     && flow.portalCodeVersion !== version && flow.portalRecoveryVersion !== version && receiptVersion !== version
-    && order?.paymentStatus === 'paid' && hasAssistedApplicationConsent(order)
+    && isAssistedApplicationOrderActive(order) && hasAssistedApplicationConsent(order)
     && retentionAllowed === true
     && !order.withdrawnAt && !order.retentionPurgingAt && !order.retentionPurgedAt && !order.retentionPayloadPurgedAt
     && !['submitted', 'withdrawn', 'refunded'].includes(order.submissionStatus)

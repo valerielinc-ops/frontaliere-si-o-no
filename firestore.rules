@@ -22,6 +22,20 @@ service cloud.firestore {
         && request.auth.uid == 'aAqGpXr2mUQNQlio3gCxut4bBzH3';
     }
 
+    // An assisted-application order that can be worked on: charged (`paid`), or an
+    // `on_submission` order whose card is registered (`authorized`), or whose charge
+    // after sending failed (`charge_failed`, only once the application was sent).
+    // Same rule as isAssistedApplicationOrderActive() in
+    // functions/src/assistedApplicationConstants.js and as storage.rules.
+    function isAssistedApplicationOrderActive(order) {
+      return order.paymentStatus == 'paid'
+        || ('paymentOption' in order && order.paymentOption == 'on_submission'
+          && (order.paymentStatus == 'authorized'
+            || (order.paymentStatus == 'charge_failed'
+              && (('submissionStatus' in order && order.submissionStatus == 'submitted')
+                || ('submittedAt' in order && order.submittedAt != null)))));
+    }
+
     // Doc-id identity, and why both sides carry `.lower()` (#6681, follow-up of
     // #6670).
     //
@@ -1046,7 +1060,7 @@ service cloud.firestore {
       allow create: if false;
       allow update: if isSignedIn()
         && request.auth.uid == resource.data.userId
-        && resource.data.paymentStatus == 'paid'
+        && isAssistedApplicationOrderActive(resource.data)
         && resource.data.orderId == orderId
         && request.resource.data.userId == resource.data.userId
         && request.resource.data.orderId == orderId
