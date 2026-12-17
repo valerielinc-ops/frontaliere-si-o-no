@@ -26,9 +26,16 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 
 import {
+  CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE,
+  CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE,
   MONITOR_OWNED_CLOSE_TITLE_RE,
   closingRefFor,
 } from '../scripts/lib/pr-body-generator-contract.mjs';
+import {
+  ISSUE_TITLE_PREFIX,
+  functionReconcile,
+  titleFor,
+} from '../scripts/cloud-function-error-issue-sync.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MONITOR_WORKFLOW = '.github/workflows/crawler-health-monitor.yml';
@@ -75,6 +82,27 @@ describe('closingRefFor sulle issue di un monitor', () => {
     expect(res.line).toBe('Addresses #10945');
     expect(res.aggregate).toBe(false);
     expect(res.reason).toMatch(/monitor/);
+  });
+
+  it('emette Addresses per il titolo prodotto dal monitor Cloud Function Errors', () => {
+    const title = titleFor({ name: 'processcandidateproposalrefresh' });
+    expect(CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source).toBe(`^${ISSUE_TITLE_PREFIX}`);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(closingRefFor({ number: 21891, title, body: '', labels: [] })).toMatchObject({
+      line: 'Addresses #21891', keyword: 'Addresses', aggregate: false,
+    });
+
+    const completeMeasurement = {
+      functions: [],
+      window: { hours: 24, to: '2026-12-17T08:00:00.000Z' },
+      complete: true,
+      minErrors: 5,
+    };
+    const reconcile = functionReconcile(completeMeasurement);
+    expect(reconcile.confirmations).toBe(1);
+    expect(reconcile.verdictFor({ title })).toMatchObject({ clean: true, complete: true });
+    expect(functionReconcile({ ...completeMeasurement, complete: false })
+      .verdictFor({ title })).toMatchObject({ clean: false, complete: false });
   });
 
   it('lascia Closes alla stessa issue con un titolo ordinario', async () => {
@@ -137,8 +165,8 @@ describe('accoppiamento con il closer di crawler-health-monitor.yml', () => {
     expect(
       source,
       `Closes su issue [crawler-health]: il closer del monitor («${closer!.name}») `
-        + 'e MONITOR_OWNED_CLOSE_TITLE_RE non selezionano più lo stesso prefisso.',
-    ).toBe(MONITOR_OWNED_CLOSE_TITLE_RE.source);
+        + 'e CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE non selezionano più lo stesso prefisso.',
+    ).toBe(CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source);
 
     const wf = await monitorWorkflow();
     expect(

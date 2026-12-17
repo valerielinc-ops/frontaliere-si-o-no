@@ -1,10 +1,10 @@
 {
   "key": "servicekuhn-ch",
   "label": "servicekuhn",
-  "generatedAt": "2026-12-08T21:21:31.972Z",
-  "total": 2,
-  "discovered": 2,
-  "parsed": 2,
+  "generatedAt": "2026-12-17T22:32:00.092Z",
+  "total": 3,
+  "discovered": 3,
+  "parsed": 3,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "servicekuhn-ch",
@@ -12,7 +12,7 @@
       "https://servicekuhn.ch/jobs/"
     ],
     "phase": "detail",
-    "pages": 3,
+    "pages": 4,
     "httpStatuses": [
       {
         "status": 200,
@@ -25,6 +25,10 @@
       {
         "status": 200,
         "url": "https://servicekuhn.ch/jobs/automobil-diagnostiker/"
+      },
+      {
+        "status": 200,
+        "url": "https://servicekuhn.ch/jobs/automobil-mechaniker-im-ruhestand/"
       }
     ],
     "listingTerminalStatus": 200,
@@ -35,26 +39,71 @@
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 2,
-  "detailCandidates": 2,
+  "written": 3,
+  "detailCandidates": 3,
   "detailGone": 0,
   "detailRejected": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
-  "updatedCount": 0,
+  "newCount": 1,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 14413,
-  "avgDurationMs": 14413,
+  "unchangedCount": 0,
+  "durationMs": 12787,
+  "avgDurationMs": 12787,
   "durationHistory": [
-    14413
+    12787
   ],
-  "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "newJobs": [
+    {
+      "id": "servicekuhn-ch-ddd8bb17d2f0",
+      "slug": "automechaniker-in-im-ruhestand-teilzeit-im-stundenlohn-thalwil-zh-servicekuhn-ch-ch",
+      "company": "servicekuhn",
+      "companyKey": "servicekuhn-ch",
+      "companyDomain": "servicekuhn.ch",
+      "title": "Automechaniker/in im Ruhestand, Teilzeit im Stundenlohn",
+      "location": "Thalwil, ZH",
+      "canton": "ZH",
+      "url": "https://servicekuhn.ch/jobs/automobil-mechaniker-im-ruhestand/",
+      "source": "servicekuhn Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-17T22:31:50.729Z",
+      "addressLocality": "Thalwil",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8800",
+      "streetAddress": "Alte Landstrasse 48",
+      "category": "Altro",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-12",
+      "postedDate": "2026-12-12",
+      "postingDateSource": "reported",
+      "applyUrl": "https://servicekuhn.ch/jobs/automobil-mechaniker-im-ruhestand/",
+      "needsRetranslation": true,
+      "salaryMin": 73500,
+      "salaryMax": 111500,
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-12T22:31:50.729Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-17T22:31:50.729Z",
+      "_qualityScore": 88,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 16,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [
     {
       "id": "servicekuhn-ch-efe18a462422",
       "slug": "diagnostico-a-automobilistico-a-specializzazione-porsche-100-servicekuhn-thalwil",
@@ -67,7 +116,7 @@
       "url": "https://servicekuhn.ch/jobs/automobil-diagnostiker/",
       "source": "servicekuhn Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:20.843Z",
+      "crawledAt": "2026-12-17T22:31:50.725Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -86,11 +135,12 @@
       "postingDateSource": "reported",
       "applyUrl": "https://servicekuhn.ch/jobs/automobil-diagnostiker/",
       "firstSeenAt": "2026-11-26T09:35:09.855Z",
+      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:21:20.843Z",
+      "validThrough": "2027-01-16T22:31:50.725Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -112,7 +162,7 @@
       "url": "https://servicekuhn.ch/jobs/automobil-mechatroniker/",
       "source": "servicekuhn Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:20.842Z",
+      "crawledAt": "2026-12-17T22:31:50.720Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -131,11 +181,12 @@
       "postingDateSource": "reported",
       "applyUrl": "https://servicekuhn.ch/jobs/automobil-mechatroniker/",
       "firstSeenAt": "2026-10-23T21:26:57.459Z",
+      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:21:20.842Z",
+      "validThrough": "2027-01-16T22:31:50.720Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -146,5 +197,7 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "063de9f813dc09a54fe30fba8b22eab96f8f0aa0"
 }

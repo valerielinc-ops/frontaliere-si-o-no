@@ -215,37 +215,44 @@
     "slugByLocale": {
       "it": "i-dipendenti-nelle-postazioni-di-pulizia-nei-fine-settimana-e-nei-giorni-festivi-m-f-d-il-20-universitatsklinik-balgrist",
       "en": "employee-housekeeping-stations-on-weekends-and-public-holidays-m-f-d-20-universitatsklinik-balgrist-zurich",
-      "de": "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20",
+      "de": "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20-72ca1034",
       "fr": "stations-d-entretien-des-employes-les-week-ends-et-jours-feries-h-f-d-20-universitatsklinik-balgrist-zurich"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-06T21:34:39.149Z",
     "previousSlugs": [
-      "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20",
-      "mitarbeiterin-collaboratore-trice-hauswirtschaft-stationen-am-wochenende-e-feiertage-m-w-d-20-universitatsklinik-balgrist-zurich"
+      "mitarbeiterin-collaboratore-trice-hauswirtschaft-stationen-am-wochenende-e-feiertage-m-w-d-20-universitatsklinik-balgrist-zurich",
+      "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20",
-        "mitarbeiterin-collaboratore-trice-hauswirtschaft-stationen-am-wochenende-e-feiertage-m-w-d-20-universitatsklinik-balgrist-zurich"
+        "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20-72ca1034",
+        "mitarbeiterin-collaboratore-trice-hauswirtschaft-stationen-am-wochenende-e-feiertage-m-w-d-20-universitatsklinik-balgrist-zurich",
+        "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20"
       ],
       "en": [
         "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20"
       ],
       "fr": [
         "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20"
+      ],
+      "de": [
+        "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20-72ca1034"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20": "ZH",
-        "mitarbeiterin-collaboratore-trice-hauswirtschaft-stationen-am-wochenende-e-feiertage-m-w-d-20-universitatsklinik-balgrist-zurich": "ZH"
+        "mitarbeiterin-collaboratore-trice-hauswirtschaft-stationen-am-wochenende-e-feiertage-m-w-d-20-universitatsklinik-balgrist-zurich": "ZH",
+        "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20-72ca1034": "ZH"
       },
       "en": {
         "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20": "ZH"
       },
       "fr": {
         "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20": "ZH"
+      },
+      "de": {
+        "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20-72ca1034": "ZH"
       }
     },
     "postalCode": "8001",
@@ -8861,7 +8868,8 @@
         "fachperson-gesundheit-m-w-d-50-100-balgrist-zurich-1801408b",
         "professionista-della-salute-m-f-d-80-100-universitatsklinik-balgrist-zurich",
         "health-professional-m-f-d-80-100-universitatsklinik-balgrist-zurich",
-        "professionnels-de-la-sante-h-f-d-80-100-universitatsklinik-balgrist-zurich"
+        "professionnels-de-la-sante-h-f-d-80-100-universitatsklinik-balgrist-zurich",
+        "fachperson-gesundheit-m-w-d-80-100-balgrist-zurich-fbe500bf"
       ],
       "fr": [
         "fachperson-gesundheit-m-w-d-50-100-balgrist-zurich-3aa1556e",
@@ -10038,6 +10046,7 @@
       ],
       "en": [
         "radiologiefachfrau-radiologiefachmann-m-w-d-40-100-balgrist-zurich-6d1335b7",
+        "radiology-specialist-m-f-d-40-100-universitatsklinik-balgrist-zurich-7bfda202",
         "radiologiefachfrau-radiologiefachmann-m-w-d-40-100-balgrist-zurich",
         "radiology-specialist-m-f-d-40-100-universitatsklinik-balgrist-zurich"
       ],
@@ -10047,7 +10056,8 @@
         "radiologiefachfrau-radiologiefachmann-m-w-d-40-100-balgrist-zurich"
       ],
       "de": [
-        "radiology-specialist-m-f-d-40-100-universitatsklinik-balgrist-zurich"
+        "radiology-specialist-m-f-d-40-100-universitatsklinik-balgrist-zurich",
+        "radiologiefachfrau-radiologiefachmann-m-w-d-40-100-balgrist-zurich-6d1335b7"
       ]
     },
     "postalCode": "8008",
