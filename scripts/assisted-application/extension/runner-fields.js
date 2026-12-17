@@ -332,7 +332,7 @@ function nativeQuestionText(value, counter = null) {
   // Umantis places the shared question and required marker in the caption
   // column, separate from the individual option labels in the control column.
   // Zoho Recruit places them in `.crc-form-row` (`label.crm-from-label` + `.crc-form-field`).
-  const QUESTION_GROUP_SELECTOR = '.form_content_row, .crc-form-row:not(.crc-form-sec), fieldset, [role="group"], [role="radiogroup"], .field, .form-group, .application-question, li';
+  const QUESTION_GROUP_SELECTOR = '.form_content_row, .crc-form-row:not(.crc-form-sec), .formControl, fieldset, [role="group"], [role="radiogroup"], .field, .form-group, .application-question, li';
   const QUESTION_LABEL_SELECTOR = '.form_content_row > .form_content_left_boundary > .form_content_left, legend, .label, .question, h1, h2, h3, h4, [role="heading"], label, [class*="label"], [class*="question"], [class*="title"]';
   const DATE_QUESTION_SELECTOR = '[ui5-date-picker], [data-scope="date-picker"][data-part="root"]';
   const QUESTION_CONTROL_SELECTOR = `input, select, textarea, [role="combobox"], [role="radio"], [role="checkbox"], button[aria-haspopup="listbox"], [role="button"][aria-haspopup="listbox"], ${DATE_QUESTION_SELECTOR}`;
@@ -614,11 +614,13 @@ function nativeQuestionText(value, counter = null) {
     const umantisMarker = group?.matches('.form_content_row')
       && group.querySelector(':scope > .form_content_left_boundary > .form_content_left > .form_content_label_mustsign');
     if (umantisMarker && clean(umantisMarker.textContent) === '*' && oneQuestionGroup(group, element)) return true;
-    for (const groupLabel of ownedGroupLabels(group, QUESTION_LABEL_SELECTOR, element)) {
-      if (!groupLabel.contains(element)
-        && clean(groupLabel.innerText || groupLabel.textContent) === labelText) labels.add(groupLabel);
-    }
     const REQUIRED_MARKER_ONLY = /^(?:\*|\(?\s*(?:erforderlich|pflichtfeld|required|mandatory|obbligatorio|obligatoire|obligatorisch)\s*\)?)$/i;
+    const singleGroup = Boolean(group && oneQuestionGroup(group, element));
+    for (const groupLabel of ownedGroupLabels(group, QUESTION_LABEL_SELECTOR, element)) {
+      if (groupLabel.contains(element)) continue;
+      const text = clean(groupLabel.innerText || groupLabel.textContent);
+      if (text === labelText || (singleGroup && REQUIRED_MARKER_ONLY.test(text))) labels.add(groupLabel);
+    }
     const marker = (node, adjacent = false) => {
       if (node.nodeType === 1 && (node.hasAttribute('data-required') || hasAriaRequired(node))) return true;
       const text = clean(node.innerText || node.textContent);
@@ -634,7 +636,7 @@ function nativeQuestionText(value, counter = null) {
         || (inline || !adjacent) && /required|mandatory|pflichtfeld/i.test(className)
         || (inline || !adjacent) && /\*/.test(pseudo.replace(/["']/g, ''));
     };
-    if ([...labels].some(marker)) return true;
+    if ([...labels].some((node) => marker(node))) return true;
     return [...labels].some((label) => ['previousSibling', 'nextSibling'].some((direction) => {
       let sibling = label[direction];
       while (sibling?.nodeType === 3 && !clean(sibling.textContent)) sibling = sibling[direction];
@@ -1473,12 +1475,16 @@ function nativeQuestionText(value, counter = null) {
     const dateMs = Date.parse(submittedDate + 'T00:00:00Z');
     const committedDate = submittedDate && Number.isFinite(dateMs)
       && new Date(dateMs).toISOString().slice(0, 10) === submittedDate ? submittedDate : '';
+    const docuwareDropdown = tag === 'input' && type === 'text'
+      && element.classList.contains('autocomplete')
+      && Boolean(element.closest('.formControl')?.querySelector('button.ac-button'));
     const field = {
       id: idFor(element),
-      kind: type === 'checkbox' ? 'checkbox' : type === 'file' ? 'file' : tag === 'select' ? 'select' : tag === 'textarea' ? 'textarea' : element.getAttribute('role') === 'combobox' ? 'combobox' : 'text',
+      kind: type === 'checkbox' ? 'checkbox' : type === 'file' ? 'file' : tag === 'select' ? 'select' : tag === 'textarea' ? 'textarea' : (element.getAttribute('role') === 'combobox' || docuwareDropdown) ? 'combobox' : 'text',
       ...dialogMeta(element),
       inputType: umantisDate ? 'date' : fieldInputType,
       ...(umantisDate ? { widget: 'umantis-date', dateTrigger } : {}),
+      ...(docuwareDropdown ? { widget: 'docuware-autocomplete', selectLike: true } : {}),
       form: formOf(element),
       formId: element.form || element.closest('form') ? idFor(element.form || element.closest('form')) : '',
       domId: element.id || '',
@@ -1510,7 +1516,7 @@ function nativeQuestionText(value, counter = null) {
     if (tag === 'select') {
       field.options = [...element.options].filter(option => !option.matches(':disabled') && !option.closest('optgroup:disabled')).map(option => nativeOption(option, element));
     }
-    if (field.kind === 'combobox') {
+    if (field.kind === 'combobox' && field.widget !== 'docuware-autocomplete') {
       // jQuery UI selectmenu renders a visible span around a hidden native
       // select. Its exact native/menu ownership exposes the full catalogue.
       const nativeId = element.classList.contains('ui-selectmenu-button') && element.id.endsWith('-button')
@@ -1824,10 +1830,15 @@ function nativeQuestionText(value, counter = null) {
     if (!name || name.length > 60) return false;
     if (SUBMIT_DIV_STRONG_RE.test(name)) return true;
     const form = element.closest('form');
-    return SUBMIT_DIV_BARE_RE.test(name) && Boolean(form?.querySelector('input[type="file"]'));
+    return SUBMIT_DIV_BARE_RE.test(name) && Boolean((form || document)?.querySelector('input[type="file"]'));
   };
+  const formSubmitOutsideForm = (element) => !element.closest('form')
+    && (element.classList.contains('formSubmit')
+      || (element.id === 'submit' && element.classList.contains('ui-button')))
+    && Boolean(document.querySelector('.formControl, input[type="file"]'));
   const submitControlShape = (element) => submitControlTag(element) && !element.matches(BUTTONS)
-    && Boolean(element.closest('form')) && looksClickable(element) && submitControlText(element);
+    && (Boolean(element.closest('form')) || formSubmitOutsideForm(element))
+    && looksClickable(element) && submitControlText(element);
   const submitControlCandidate = (element) => submitControlShape(element)
     // The innermost control: a wrapper that holds a real button/input or another candidate is not the control.
     && !element.querySelector(BUTTONS)
@@ -1969,7 +1980,7 @@ function nativeQuestionText(value, counter = null) {
     const context = vacancyContext(element);
     return context ? { vacancyContext: context } : {};
   };
-  const candidateButtons = [...new Set([...document.querySelectorAll(`${BUTTONS}, form div, form span, form p, form li, form a`)]
+  const candidateButtons = [...new Set([...document.querySelectorAll(`${BUTTONS}, form div, form span, form p, form li, form a, span.formSubmit, .ui-button[id="submit"]`)]
     .filter((element) => element.matches(BUTTONS) || submitControlCandidate(element)))]
     .filter((element) => (visible(element) && !underClickFilter(element) && !behindModal(element) && element.getAttribute('aria-haspopup') !== 'listbox')
       && (actionControl(element) || !element.matches(BUTTONS)))
@@ -2005,7 +2016,8 @@ function nativeQuestionText(value, counter = null) {
       // the document context is explicit.
       context: clean([...new Set([sectionContext(element), zoneText(element), buttonAccessibleLabel(element)].filter(Boolean))].join(' · ')),
       fileContext: fileContext(element),
-      disabled: Boolean(element.disabled) || element.getAttribute('aria-disabled') === 'true',
+      disabled: Boolean(element.disabled) || element.getAttribute('aria-disabled') === 'true'
+        || element.classList.contains('ui-state-disabled'),
       href: element.tagName === 'A' && /^https?:/.test(element.href || '') ? element.href : '',
       formId: element.form || element.closest('form') ? idFor(element.form || element.closest('form')) : '',
       ...(isSiteChromeControl(element) || pinpointFormChrome(element) ? { chrome: true } : {}),

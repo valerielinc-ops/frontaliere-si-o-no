@@ -1525,6 +1525,38 @@ export async function applyActions(page, fields, actions, files, {
             ? list.getByRole('option', { name: selectedLabel, exact: true }).first()
             : frame.getByRole('option', { name: selectedLabel, exact: true }).first();
           await option.click({ timeout: 6000 });
+        } else if (field.widget === 'docuware-autocomplete') {
+          const frame = page.frames()[field.frame || 0] || page.mainFrame();
+          const trigger = locator.locator(
+            'xpath=ancestor::*[contains(concat(" ", normalize-space(@class), " "), " formControl ")][1]//button[contains(concat(" ", normalize-space(@class), " "), " ac-button ")]',
+          ).first();
+          await trigger.click({ timeout: ACTION_TIMEOUT_MS });
+          const list = frame.locator('.dw-autocomplete ul.select-list:visible').last();
+          await list.waitFor({ state: 'visible', timeout: 4000 });
+          const items = list.locator('li:visible');
+          await items.first().waitFor?.({ state: 'visible', timeout: 2500 }).catch(() => {});
+          const entries = await readOwnedListEntries(items);
+          const labels = entries.map(({ label }) => label);
+          const exact = entries.find(({ label }) => normalizedChoice(label) === normalizedChoice(action.value));
+          selectedLabel = exact?.label || (isNationalityField(field.label)
+            ? nationalityOptionLabel(action.value, labels, nationalityFieldLanguage(field.label))
+            : isResidenceCountryField(field)
+              ? residenceCountryOptionLabel(action.value, labels)
+              : '');
+          const chosen = selectedLabel
+            ? entries.find(({ label }) => normalizedChoice(label) === normalizedChoice(selectedLabel))
+            : null;
+          if (!chosen) {
+            await trigger.press('Escape').catch(() => {});
+            throw new Error('option_not_found');
+          }
+          await items.nth(chosen.index).click({ timeout: ACTION_TIMEOUT_MS });
+          await locator.press('Tab').catch(() => {});
+          const committed = await locator.inputValue().catch(() => '');
+          if (normalizedChoice(committed) !== normalizedChoice(chosen.label)) throw new Error('choice_not_registered');
+          results.push({ fieldId: field.id, ok: true });
+          await pause();
+          continue;
         } else if (field.selectLike) {
           selectedLabel = await chooseInOwnedList(page, field, locator, action.value);
         } else {
