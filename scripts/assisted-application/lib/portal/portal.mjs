@@ -51,6 +51,7 @@ import { applicationContractFromPreflight, applicationContractFromSubmission } f
 import { NO_PORTAL_KNOWLEDGE, labelsAt, learnedButton } from './knowledge.mjs';
 import { providerFinalButton } from './ats-form-rules.mjs';
 import { createFieldMemory, fieldMemoryMode } from './field-memory.mjs';
+import { recordFormStructure } from './form-structure.mjs';
 import { comparePlannedValues, presubmitCompareMode } from './presubmit-compare.mjs';
 import { addressAnswerNeedsOwnership, candidateAnswerForField, expectedValueShape, holdsValue, isOpenEndedExperienceEnd, isPermitHistoricalQuestion, ownConsent, planPage, questionTopic, targetEmployerNoOption } from './plan.mjs';
 import { publicValueShape, readbackShape, reportedValueShape } from './value-shape.mjs';
@@ -14864,6 +14865,7 @@ export async function submitViaPortal(ctx) {
       // #17132 tried to click through it): the retry ladder owns that one.
       if (!['captcha', 'captcha_provider_unavailable', 'application_region_unsupported', 'portal_rate_limited', 'account_busy'].includes(reason)) {
         const seen = await extractFields(page, NAVIGATION).catch(() => null);
+        recordFormStructure(evidence, seen, ctx);
         // Only the stable name of the binding guard goes public; its inputs stay in the encrypted evidence.
         const bindingGuard = reason === 'posting_unbound'
           ? evidence.steps.findLast?.((entry) => entry?.bindingDiagnostics)?.bindingDiagnostics?.guard
@@ -16240,6 +16242,7 @@ export async function submitViaPortal(ctx) {
         ...stageEntryProvenance(page.url()), job: ctx.job, url: page.url(),
       });
       evidence.steps.push({ step, url: page.url(), fields: snapshot.fields.length, errors: snapshot.errors || [] });
+      recordFormStructure(evidence, snapshot, ctx);
       log(`portal step ${step}: ${snapshot.fields.length} fields`);
       if (snapshot.captcha) return await handoff('captcha');
       const applicationExistsStop = await holdPortalApplicationExists();
