@@ -23,7 +23,7 @@ import { isAutomationAgent, isCrawlerVisitorAgent } from './lib/returnVisit.js';
 import {
   cleanPostingUrl, cleanText, externalPostingId, externalPostingIdentity, isLoginWallHost, isPastDate,
   isPasteLinkEnabled, jobPostingsFromHtml, postingFieldsFromJsonLd, readPostingWithModel, storeExternalPosting,
-  takeExternalPreview, countryCodeOf, placeText,
+  takeExternalPreview, countryCodeOf, placeText, siteNameFromHtml,
 } from './assistedApplicationExternalPosting.js';
 
 export const EXTERNAL_PAGE_MAX_REDIRECTS = 3;
@@ -141,9 +141,15 @@ async function readWorkdayPosting(url, { fetchImpl, resolve }) {
   if (posting.gone) return { gone: true, page };
   const info = posting.info || {};
   const country = info.country && typeof info.country === 'object' ? (info.country.alpha2Code || info.country.descriptor) : info.country;
-  const location = placeText([info.location], 200);
-  // Workday's «Zurich, Switzerland»: a place that names its country says it.
-  const named = countryCodeOf(location.split(',').pop());
+  let location = placeText([info.location], 200);
+  // Workday's «Zurich, Switzerland»: a place that names its country says it, when the country field is empty.
+  const namesSwitzerland = (place) => String(place).split(/\s+[-–—]\s+|[,|]/).some((part) => countryCodeOf(part) === 'CH');
+  let code = countryCodeOf(country) || (namesSwitzerland(location) ? 'CH' : '');
+  if (code !== 'CH') {
+    // A posting open in several places, one of them in Switzerland, is Swiss: that place is the one shown.
+    const swiss = (Array.isArray(info.additionalLocations) ? info.additionalLocations : []).map((place) => placeText([place], 200)).find(namesSwitzerland);
+    if (swiss) { location = swiss; code = 'CH'; }
+  }
   return {
     gone: false,
     page,
@@ -151,7 +157,7 @@ async function readWorkdayPosting(url, { fetchImpl, resolve }) {
       title: cleanText(info.title, 300),
       company: cleanText(posting.organization, 200) || readableWorkdayTenant(url),
       location,
-      country: countryCodeOf(country) || (named === 'CH' ? 'CH' : ''),
+      country: code,
       validThrough: '',
     },
   };
@@ -212,6 +218,7 @@ export async function handlePreviewExternalPosting(req, deps = {}) {
   let fields;
   let readBy;
   let state;
+  let siteName = '';
   if (workday) {
     finalUrl = cleanPostingUrl(pastedUrl) || pastedUrl;
     if (workday.gone || postingSaysClosed({ page: workday.page })) return rejected('closed');
@@ -231,6 +238,7 @@ export async function handlePreviewExternalPosting(req, deps = {}) {
     finalUrl = cleanPostingUrl(page.finalUrl) || pastedUrl;
     if (isLoginWallHost(new URL(finalUrl).hostname)) return rejected('login_required');
     if (finalUrl.length > 500) return rejected('too_long');
+    siteName = siteNameFromHtml(page.html);
 
     // One posting, from its JSON-LD or, without it, from a model that may only copy what the page says.
     const { postings, hasItemList } = jobPostingsFromHtml(page.html);
@@ -257,9 +265,10 @@ export async function handlePreviewExternalPosting(req, deps = {}) {
     if (state.page.code === 'listing_page') return rejected('list_page');
   }
   if (!fields.title) return rejected('unreadable');
-  // An employer the page does not name is the site's own name: the daily limit per employer then holds per site.
+  // An employer the page does not name is the site's own name (og:site_name, else the host): the daily limit per
+  // employer then holds per site.
   const host = new URL(finalUrl).hostname.replace(/^www\./, '');
-  const company = fields.company || host;
+  const company = fields.company || siteName || host;
 
   const country = countryCodeOf(fields.country);
   if (country && country !== 'CH') return rejected('not_switzerland');

@@ -181,6 +181,25 @@ export function placeText(parts, max = 200) {
   return kept.join(', ').slice(0, max);
 }
 
+/**
+ * The site's own name for itself, when a posting names no employer: `<meta property="og:site_name">`, as clean
+ * text. Empty when the page has none, or when it is only an address or a host (it would say nothing more than the
+ * host the caller falls back to). One site gives one name to all its postings, so the per-employer limits that
+ * count by this name keep counting per site.
+ */
+export function siteNameFromHtml(html) {
+  const tags = String(html || '').slice(0, 300_000).match(/<meta\b[^>]*>/gi) || [];
+  for (const tag of tags) {
+    const attributes = new Map();
+    for (const match of tag.matchAll(/([^\s"'<>/=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) attributes.set(match[1].toLowerCase(), match[2] ?? match[3] ?? '');
+    if (!/^og:site_name$/i.test(attributes.get('property') || attributes.get('name') || '')) continue;
+    const name = cleanText(attributes.get('content'), 200);
+    if (!name || /^[a-z][a-z0-9+.-]*:\/\//i.test(name) || /^(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:[/:?#]\S*)?$/i.test(name)) continue;
+    return name;
+  }
+  return '';
+}
+
 /** The fields of one JobPosting node, as bounded text. */
 export function postingFieldsFromJsonLd(node) {
   const organization = asList(node?.hiringOrganization)[0];
@@ -193,14 +212,16 @@ export function postingFieldsFromJsonLd(node) {
       country: countryCodeOf(address.addressCountry),
     };
   });
-  const first = places[0] || { locality: '', region: '', country: '' };
+  // A posting open in several places that includes one in Switzerland is a Swiss posting: its place is the Swiss one
+  // (the first). With none in Switzerland the first place speaks, and the first foreign country says where it is.
+  const swiss = places.find((place) => place.country === 'CH');
+  const shown = swiss || places[0] || { locality: '', region: '', country: '' };
   const countries = places.map((place) => place.country).filter(Boolean);
   return {
     title: cleanText(node?.title ?? node?.name, 300),
     company,
-    location: placeText([first.locality, first.region], 200),
-    // One place outside Switzerland among others does not make the posting Swiss.
-    country: countries.length && countries.every((code) => code === 'CH') ? 'CH' : (countries.find((code) => code !== 'CH') || ''),
+    location: placeText([shown.locality, shown.region], 200),
+    country: swiss ? 'CH' : (countries.find((code) => code !== 'CH') || ''),
     validThrough: cleanText(node?.validThrough, 40),
   };
 }
