@@ -77,7 +77,7 @@ export async function loadVideoKit(kitDir = KIT_DIR) {
   };
 }
 
-async function fetchArticleSource(pick) {
+export async function fetchArticleSource(pick) {
   const apiPath = articleBodyApiPath(pick.path);
   if (!apiPath) return null;
   const response = await fetch(`${ARTICLES_API_BASE}/${apiPath}`, {

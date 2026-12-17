@@ -99,6 +99,8 @@ async function scriptForArticle({ deps, day, now, log }) {
     generate: deps.article.generate,
     verify: deps.article.verify,
     prompt: deps.article.prompt,
+    // the day's ceiling of model calls (writer + reviewer); absent = the default of buildArticleScript
+    maxModelCalls: deps.article.maxModelCalls,
     log,
   });
   const pick = result.pick;

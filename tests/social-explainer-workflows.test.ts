@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import YAML from 'yaml';
 
 import { PLAIN_WORD_RC_KEYS, RC_TO_ENV } from '../scripts/load-rc-env.mjs';
+import { queuePathFor } from '../scripts/lib/social-publish-queue.mjs';
 import {
   DEFAULT_SOCIAL_EXPLAINER_MODE,
   DEFAULT_SOCIAL_STORY_MODE,
@@ -205,7 +206,10 @@ describe('social-explainer-video.yml', () => {
   it('commits both queues in one commit, with credentials loaded before the push', () => {
     const commit = step('social-explainer-video.yml', /Commit the queue entries/);
     expect(commit.if).toContain("env.SOCIAL_EXPLAINER_LIVE == 'true'");
-    expect(commit.run).toContain('data/instagram-queue.json data/tiktok-queue.json');
+    // the paths the workflow commits are the ones the code writes: take them from queuePathFor, not from a literal
+    // that points at the live queue files
+    const queueFiles = ['instagram', 'tiktok'].map((channel) => path.relative(ROOT, queuePathFor(ROOT, channel)));
+    expect(commit.run).toContain(queueFiles.join(' '));
     expect(commit.run).toContain('[skip ci]');
     const run = commit.run as string;
     expect(run.indexOf('load-rc-env.mjs --only-env=GITHUB_PAT')).toBeGreaterThan(-1);

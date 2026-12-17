@@ -35,6 +35,10 @@ const TITLE_DECIDERS: Record<string, Entry> = {
     calls: 1,
     why: 'la CLI `--resolve` riceve solo `--title`: un passo `if: success()` chiude il titolo stabile del suo reporter',
   },
+  'scripts/post-social-explainer.mjs': {
+    calls: 1,
+    why: 'l\'allarme dei video explainer apre (exactTitle) e, a un giro senza errori, chiude il proprio titolo stabile ALARM_TITLE: nessun numero viene mai valutato, la issue si riconosce solo dal titolo',
+  },
   'scripts/cf-observability-audit.mjs': {
     calls: 1,
     why: 'audit settimanale di Workers Logs: un controllo tornato verde chiude il proprio titolo stabile, con exactTitle',

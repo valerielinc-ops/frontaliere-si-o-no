@@ -20,7 +20,7 @@ import {
   slotStatus,
 } from '../scripts/lib/social-explainer-publish.mjs';
 import { buildQueueEntry, enqueuePost, loadQueue, upsertPending } from '../scripts/lib/social-publish-queue.mjs';
-import { createAlarm, createDeps, loadVideoKit, main, parseArgs, resolveInvocation } from '../scripts/post-social-explainer.mjs';
+import { createAlarm, createDeps, fetchArticleSource, loadVideoKit, main, parseArgs, resolveInvocation } from '../scripts/post-social-explainer.mjs';
 
 // ───────────────────────── cadence ─────────────────────────
 
@@ -507,6 +507,107 @@ describe('a live run queues one video on both platforms', () => {
     expect(world.buildExplainer).toHaveBeenCalledTimes(1);
     expect(loadQueue(world.files.instagram).pending[0].video.sha256).toBe('b'.repeat(64));
     expect(loadQueue(world.files.tiktok).pending[0].video.sha256).toBe('b'.repeat(64));
+  });
+
+  describe('partial failures: one platform, one source, one ceiling', () => {
+    const queued = (world: ReturnType<typeof makeWorld>, channel: string) => loadQueue(world.files[channel]).pending;
+    const failing = (world: ReturnType<typeof makeWorld>, channel: string) => {
+      const real = world.deps.enqueue;
+      let armed = true;
+      world.deps.enqueue = (c: string, entry: object, now: number) => { if (armed && c === channel) { armed = false; throw new Error(`${channel} queue is read-only`); } return real(c, entry, now); };
+    };
+
+    for (const [broken, other] of [['tiktok', 'instagram'], ['instagram', 'tiktok']] as const) {
+      it(`the record is written but the ${broken} queue fails: the recovery reuses the same video and completes only ${broken}`, async () => {
+        const world = makeWorld();
+        failing(world, broken);
+        const first = await run(world);
+        expect(first.results[0]).toMatchObject({ status: 'failed' });
+        expect(first.results[0].reason).toMatch(/coda/);
+        expect(world.alarm.raise).toHaveBeenCalledTimes(1);
+        // the record exists, with the urls of what was already uploaded
+        expect(Object.keys(world.manifests.get('job-2026-12-16').urls).length).toBeGreaterThan(0);
+        const uploadsBefore = world.uploads.length;
+        const otherBefore = JSON.stringify(queued(world, other));
+
+        const second = await run(world);
+        expect(second.results[0]).toMatchObject({ status: 'queued', reused: true });
+        expect(world.buildExplainer).toHaveBeenCalledTimes(1);          // the same video: never rebuilt
+        expect(world.uploads.length).toBeLessThanOrEqual(uploadsBefore + 1);
+        expect(queued(world, broken)).toHaveLength(1);                  // completed
+        expect(queued(world, other)).toHaveLength(1);                   // no twin
+        // what the other platform already held is untouched (instagram is queued first: tiktok has nothing yet when instagram fails)
+        if (otherBefore !== '[]') expect(JSON.stringify(queued(world, other))).toBe(otherBefore);
+        expect(queued(world, broken)[0].video.sha256).toBe('b'.repeat(64));
+        expect(queued(world, other)[0].video.sha256).toBe('b'.repeat(64));
+        for (const channel of ['instagram', 'tiktok']) expect(queued(world, channel)[0].ledgerEntries).toHaveLength(5);
+        // and a third run has nothing left to do
+        const third = await run(world);
+        expect(third.results[0]).toMatchObject({ status: 'skipped' });
+        expect(queued(world, 'instagram')).toHaveLength(1);
+        expect(queued(world, 'tiktok')).toHaveLength(1);
+      });
+    }
+
+    it('a source that answers 200 with malformed JSON fails the article only: the job of the day goes on', async () => {
+      const world = makeWorld();
+      world.deps.article.fetchSource = fetchArticleSource;
+      const generate = vi.fn(async () => '{}');
+      world.deps.article.generate = generate;
+      vi.stubGlobal('fetch', vi.fn(async () => new Response('{"title": "Bonus", "body": <html>', { status: 200, headers: { 'content-type': 'application/json' } })));
+      try {
+        const result = await run(world, { only: 'article,job' });
+        const byKind = Object.fromEntries(result.results.map((r: { kind: string }) => [r.kind, r]));
+        expect(byKind.article).toMatchObject({ status: 'failed' });
+        expect(byKind.article.reason).toMatch(/testo leggibile/);
+        expect(byKind.job).toMatchObject({ status: 'queued' });
+        expect(generate).not.toHaveBeenCalled();
+        expect(world.alarm.raise).toHaveBeenCalledTimes(1);
+        expect(queued(world, 'instagram').map((e: { kind: string }) => e.kind)).toEqual(['job']);
+        expect(queued(world, 'tiktok').map((e: { kind: string }) => e.kind)).toEqual(['job']);
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+
+    const exampleArticle = () => {
+      const prompt = fs.readFileSync(new URL('../scripts/lib/social-explainer-article-prompt.md', import.meta.url), 'utf8');
+      return { text: /FONTE DELL'ESEMPIO:\n([\s\S]*?)\n\nCOPIONE DELL'ESEMPIO:/.exec(prompt)![1], raw: /COPIONE DELL'ESEMPIO:\n([\s\S]*)$/.exec(prompt)![1] };
+    };
+
+    it('the ceiling of model calls reached while WRITING: no further call, the article fails, the job goes on', async () => {
+      const world = makeWorld();
+      const generate = vi.fn(async () => '{"non": "un copione"}');
+      const verify = vi.fn(async () => '{}');
+      Object.assign(world.deps.article, { generate, verify, maxModelCalls: 2 });
+      const result = await run(world, { only: 'article,job' });
+      const byKind = Object.fromEntries(result.results.map((r: { kind: string }) => [r.kind, r]));
+      expect(generate).toHaveBeenCalledTimes(2);
+      expect(verify).not.toHaveBeenCalled();
+      expect(byKind.article).toMatchObject({ status: 'failed' });
+      expect(byKind.article.reason).toMatch(/tetto di invocazioni del modello raggiunto \(2\)/);
+      expect(byKind.job).toMatchObject({ status: 'queued' });
+      expect(world.buildExplainer).toHaveBeenCalledTimes(1); // only the job's video
+      expect(queued(world, 'instagram').map((e: { kind: string }) => e.kind)).toEqual(['job']);
+    });
+
+    it('the ceiling reached during the MEANING CHECK: no further call, no video from the article, the job goes on', async () => {
+      const { text, raw } = exampleArticle();
+      const world = makeWorld();
+      world.deps.article.fetchSource = async () => ({ title: 'Bonus bici', text });
+      const generate = vi.fn(async () => raw);
+      const verify = vi.fn(async () => 'non è JSON'); // an invalid reply: one retry is allowed, the ceiling forbids it
+      Object.assign(world.deps.article, { generate, verify, maxModelCalls: 2 });
+      const result = await run(world, { only: 'article,job' });
+      const byKind = Object.fromEntries(result.results.map((r: { kind: string }) => [r.kind, r]));
+      expect(generate).toHaveBeenCalledTimes(1);
+      expect(verify).toHaveBeenCalledTimes(1);
+      expect(byKind.article).toMatchObject({ status: 'failed' });
+      expect(byKind.article.reason).toMatch(/tetto di invocazioni del modello raggiunto \(2\)/);
+      expect(byKind.job).toMatchObject({ status: 'queued' });
+      expect(world.buildExplainer).toHaveBeenCalledTimes(1);
+      expect(queued(world, 'tiktok').map((e: { kind: string }) => e.kind)).toEqual(['job']);
+    });
   });
 
   it('Monday: border first, then the article, each in its own slot', async () => {

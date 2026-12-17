@@ -8,6 +8,7 @@ import {
   buildHourlyRanking,
   isCalmWeek,
   peakProfile,
+  readWeekdayCells,
   zurichHour,
 } from '../scripts/lib/social-explainer-border-hours.mjs';
 import {
@@ -16,6 +17,7 @@ import {
   isFactualSentence,
   loadMeaningPrompt,
   parseMeaningResponse,
+  ruleOnMeaning,
   quoteInSource,
   splitSentences,
 } from '../scripts/lib/social-explainer-meaning-check.mjs';
@@ -263,6 +265,29 @@ describe('meaning check: the reviewer\'s answer', () => {
     expect(quoteInSource('il bonus puo arrivare a 450   franchi', text)).toBe(true);
     expect(quoteInSource('il bonus arriva sempre a 450 franchi', text)).toBe(false);
     expect(quoteInSource('450 franchi', text)).toBe(false);
+  });
+
+  it('a valid literal quotation does not save a claim the reviewer calls «non sostenuta» (a negation turned round, for one)', () => {
+    const text = 'La scelta è definitiva per tutta la durata dell’attività ininterrotta come frontaliere: non la riaprono il cambio di datore di lavoro o di Cantone, né la variazione del reddito.';
+    const quote = 'non la riaprono il cambio di datore di lavoro o di Cantone';
+    expect(quoteInSource(quote, text)).toBe(true);
+    const claim = { n: 1, scene: 7, channel: 'voce', text: 'Cambiare datore di lavoro riapre la scelta sanitaria.' };
+    const answer = (verdetto: string, citazione: string) => ({ n: 1, verdetto, citazione, correzione: 'Cambiare datore di lavoro non riapre la scelta.' });
+    const ruled = (verdetto: string, citazione: string) => ruleOnMeaning({
+      parsed: { claims: [answer(verdetto, citazione)], hooks: [] }, claims: [claim], source: { text },
+    });
+    // a real quotation and the verdict «non sostenuta»: refused, and the error goes back to the writer with the quotation
+    const refused = ruled('non sostenuta', quote);
+    expect(refused.claims[0].ok).toBe(false);
+    expect(refused.errors).toHaveLength(1);
+    expect(refused.errors[0]).toContain('Cambiare datore di lavoro riapre la scelta sanitaria.');
+    expect(refused.errors[0]).toContain(`La fonte dice: «${quote}»`);
+    expect(refused.errors[0]).toContain('non sostenuta');
+    // the same for «condizione mancante»
+    expect(ruled('condizione mancante', quote).errors).toHaveLength(1);
+    // «sostenuta» with a made-up quotation is refused too; only «sostenuta» + a real quotation passes
+    expect(ruled('sostenuta', 'Cambiare datore di lavoro riapre sempre la scelta sanitaria').errors[0]).toMatch(/la citazione data non è nella fonte/);
+    expect(ruled('sostenuta', quote).errors).toEqual([]);
   });
 
   it('rejects a reply that is not JSON, lacks a claim, has an unknown verdict or no hook scores', () => {
@@ -708,6 +733,35 @@ describe('border hours: UTC history → Zurich working hours', () => {
     expect(zurichHour('2026-12-10', 7)).toMatchObject({ hour: 8, weekday: 4 });
     expect(zurichHour('2026-07-10', 7)).toMatchObject({ hour: 9, weekday: 5 });
     expect(zurichHour('2026-12-10', 23)).toMatchObject({ hour: 0, weekday: 5, date: '2026-12-11' });
+  });
+
+  it('the return to winter time (end of October) does not move the peak or invent an hour', () => {
+    // 2026-10-25, a Sunday: 00:00 UTC is 02:00 summer time, 01:00 UTC is 02:00 winter time: the same local hour twice
+    expect(zurichHour('2026-10-25', 0)).toMatchObject({ hour: 2, weekday: 7 });
+    expect(zurichHour('2026-10-25', 1)).toMatchObject({ hour: 2, weekday: 7 });
+    expect(zurichHour('2026-10-25', 2)).toMatchObject({ hour: 3, weekday: 7 });
+    expect(zurichHour('2026-10-23', 6)).toMatchObject({ hour: 8 }); // still summer time
+    expect(zurichHour('2026-10-26', 7)).toMatchObject({ hour: 8 }); // winter time: an hour later in UTC
+    // a peak at 08:00 local every working day: UTC 6 before the change, UTC 7 after; the doubled 02:00 of the Sunday
+    // (and everything else that Sunday) is weekend and never counts
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'border-dst-'));
+    const cell = (avg: number) => ({ min: 0, avg, max: avg + 2, samples: 3 });
+    const day = (date: string, cells: Record<number, number>) => {
+      const hours = Array.from({ length: 24 }, (_, h) => (cells[h] === undefined ? null : cell(cells[h])));
+      fs.writeFileSync(path.join(dir, `${date}.json`), JSON.stringify({ date, perCrossing: { gaggiolo: hours } }));
+    };
+    day('2026-10-23', { 6: 5, 11: 1 });                // Friday, summer time: 08:00 and 13:00
+    day('2026-10-24', { 6: 30 });                      // Saturday
+    day('2026-10-25', { 0: 40, 1: 40, 6: 40, 7: 40 }); // Sunday of the change: two 02:00 cells, all weekend
+    for (const date of ['2026-10-26', '2026-10-27', '2026-10-28', '2026-10-29']) day(date, { 7: 5, 12: 1 }); // winter time
+    const [first] = buildHourlyRanking({ historyDir: dir, todayIso: '2026-10-30' });
+    expect(first.worst).toMatchObject({ hour: 8, days: 5, samples: 15 });
+    expect(first.worst.avg).toBeCloseTo(5, 5);
+    expect(first.worst.max).toBe(7);
+    expect(first.best).toMatchObject({ hour: 13, days: 5 });
+    const hours = readWeekdayCells(dir, '2026-10-30').get('gaggiolo')!;
+    expect(hours.has(2)).toBe(false);
+    expect([...hours.keys()].sort((x, y) => x - y)).toEqual([8, 13]);
   });
 
   it('uses working days only: a busy weekend does not move the peak', () => {

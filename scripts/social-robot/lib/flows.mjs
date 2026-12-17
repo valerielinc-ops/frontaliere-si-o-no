@@ -855,12 +855,26 @@ async function switchIsOn(control) {
   return control.isChecked().catch(() => false);
 }
 
-function aiLabelSwitchCandidates(page, labelRx) {
-  const near = (text) => text.locator('xpath=ancestor::*[.//*[@role="switch"] or .//input[@type="checkbox"]][1]').locator('[role="switch"], input[type="checkbox"]');
+/**
+ * The switches the AI-label text points at: by accessible name first, then the switches inside the nearest ancestor of
+ * the label text. That last guess is only safe when the ancestor holds exactly ONE switch: with several, the first one
+ * could be any other setting. `state.ambiguous` is set when the nearest ancestor holds more than one, and that
+ * candidate then matches nothing: the caller stops with an error instead of clicking the first.
+ */
+function aiLabelSwitchCandidates(page, labelRx, state = { ambiguous: false }) {
+  const nearest = page.getByText(labelRx).locator('xpath=ancestor::*[.//*[@role="switch"] or .//input[@type="checkbox"]][1]').locator('[role="switch"], input[type="checkbox"]');
+  const near = {
+    count: async () => {
+      const n = await nearest.count();
+      if (n > 1) { state.ambiguous = true; return 0; }
+      return n;
+    },
+    nth: (index) => nearest.nth(index),
+  };
   return [
     page.getByRole('switch', { name: labelRx }),
     page.getByRole('checkbox', { name: labelRx }),
-    near(page.getByText(labelRx)),
+    near,
   ];
 }
 
@@ -878,7 +892,14 @@ export async function ensureAiLabel({ page, platform, step, snap, guard, timeout
   // A rendered switch first: an `attached` match could be a control hidden
   // inside the collapsed section, which cannot be clicked. Only after the
   // expander has been tried is a visually hidden native input accepted.
-  const look = (wait, state = 'visible') => findFirst(aiLabelSwitchCandidates(page, labelRx), { guard, timeout: wait, state });
+  const ambiguity = { ambiguous: false };
+  const look = (wait, state = 'visible') => findFirst(aiLabelSwitchCandidates(page, labelRx, ambiguity), { guard, timeout: wait, state });
+  const refuseAmbiguous = async () => {
+    if (!ambiguity.ambiguous) return;
+    await snap('ai-label-ambiguous');
+    // never click «the first» of several switches: it could be any other setting, so this stops even when the label is optional
+    throw new RobotError('ai-label-missing', `${platform} “AI-generated content” label: the nearest group holds more than one switch, not clicking the first (ambiguous layout)`, { step: 'ai-label' });
+  };
   let control = await look(DEFAULT_TIMEOUTS.optional);
   if (!control) {
     // The setting sits behind an expander: «Show more» (TikTok) / «Advanced settings» (Instagram).
@@ -890,6 +911,7 @@ export async function ensureAiLabel({ page, platform, step, snap, guard, timeout
     ], { page, platform, step, snap, guard, timeout: DEFAULT_TIMEOUTS.optional, label: `${platform} settings expander` });
     control = await look(Math.min(timeout, 8_000)) || await look(0, 'attached');
   }
+  if (!control) await refuseAmbiguous();
   if (!control) {
     await snap('ai-label-missing');
     if (required) {

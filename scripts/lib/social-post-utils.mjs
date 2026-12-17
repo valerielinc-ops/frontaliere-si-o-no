@@ -291,9 +291,10 @@ export function loadJobSections() {
  * returns an empty Map and the caller must skip the job slot rather than
  * guessing.
  *
+ * @param {{ root?: string }} [opts] the checkout to read (default: this one); tests pass a small fixture root
  * @returns {Map<string, object>}
  */
-export function loadJobIndex() {
+export function loadJobIndex({ root = ROOT } = {}) {
   /** @type {Map<string, object>} */
   const index = new Map();
   const add = (slug, job) => {
@@ -307,13 +308,13 @@ export function loadJobIndex() {
     }
   };
   try {
-    const assembled = path.join(ROOT, 'data', 'jobs.json');
+    const assembled = path.join(root, 'data', 'jobs.json');
     if (existsSync(assembled)) {
       const parsed = readJsonFile(assembled);
       ingest(Array.isArray(parsed) ? parsed : parsed.jobs);
       return index;
     }
-    const dir = path.join(ROOT, 'data', 'jobs', 'by-crawler');
+    const dir = path.join(root, 'data', 'jobs', 'by-crawler');
     if (existsSync(dir)) {
       for (const file of listSliceFileNames(dir)) {
         try {
