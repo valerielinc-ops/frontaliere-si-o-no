@@ -36,6 +36,7 @@ import { ASSISTED_APPLICATION_AUDIT_SUBCOLLECTION, ASSISTED_APPLICATIONS_COLLECT
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { currentPendingPortalAccount, currentRecoveringPortalAccount, exactPortalVerificationUrl, MAX_PORTAL_VERIFICATION_URL, pendingAccountForCode, portalAccountForNotice, recoveringPortalAccountForReset } from './assistedApplicationPortalSites.js';
 import { aliasTarget } from './assistedApplicationAlias.js';
+import { orderUsesCandidateDeposit, portalAccountsFor } from './assistedApplicationPortalDeposit.js';
 import { candidateOrderFacts, mirrorQueueForward, queueUnmatchedMessage, UNMATCHED_COLLECTION, unmatchedRawKey } from './assistedApplicationUnmatchedInbox.js';
 import { citedMessageIds, resolveInboundOrder } from './assistedApplicationInboundMatch.js';
 import { applyAutomationEvent, AUTOMATION_SUBCOLLECTION, confirmSubmissionByEmployer, FLOW_DOC_ID } from './assistedApplicationAutomation.js';
@@ -1370,7 +1371,14 @@ const PROCESSING_STALE_MS = 10 * 60 * 1000;
  */
 async function portalAccountsForOrder(orderRef) {
   const snapshot = await orderRef.collection('automation').doc(PORTAL_ACCOUNTS_DOC_ID).get();
-  return snapshot.data() || {};
+  const own = snapshot.data() || {};
+  // An order on the candidate's own address may keep its accounts in the candidate's deposit: the entries whose
+  // operation (a code, a verification, a reset) this order has in progress.
+  if (!orderRef.firestore) return own;
+  const order = (await orderRef.get()).data() || {};
+  return orderUsesCandidateDeposit(order)
+    ? portalAccountsFor({ db: orderRef.firestore, orderId: orderRef.id, order, view: 'operation' })
+    : own;
 }
 
 function portalAccountMessageIsCurrent(candidate, receivedAt) {

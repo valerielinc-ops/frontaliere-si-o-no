@@ -16,8 +16,11 @@ import { createMemoryFirestore } from './helpers/memoryFirestore';
 import { canStartAssistedApplicationWork } from '../functions/src/assistedApplicationConstants.js';
 import {
   CHARGE_ATTEMPT_OFFSETS_MS,
+  chargeReleasable,
   closeUnsentCharge,
+  declineHeldCharge,
   purgePaymentSecrets,
+  releaseHeldCharge,
   runSubmissionChargeCycle,
 } from '../functions/src/assistedApplicationSubmissionCharge.js';
 
@@ -444,5 +447,72 @@ describe('«paga dopo»: the charge after the application was sent', () => {
       expect(await purgePaymentSecrets({ db: failing.db, orderId: 'order-1', sumup: sumup.client })).toEqual({ deleted: true });
       expect(secretsOf(failing.memory)).toBeUndefined();
     });
+  });
+});
+
+describe('«paga dopo»: the owner decides on a held charge', () => {
+  const heldWhatsapp = async () => {
+    const seeded = seed('order-1', authorizedOrder(), { state: 'submitted', submittedVia: 'whatsapp' });
+    const sumup = fakeSumUp('paid');
+    await cycle(seeded.db, sumup.client);
+    expect(orderOf(seeded.memory).submissionCharge).toMatchObject({ status: 'held', reason: 'submitted_via_whatsapp' });
+    return { ...seeded, sumup };
+  };
+
+  it('«Addebita» sends a held WhatsApp order back to the cycle, which charges it once, with no hold on the proof of sending', async () => {
+    const { memory, db, sumup } = await heldWhatsapp();
+    expect(chargeReleasable(orderOf(memory))).toBe(true);
+    expect(await releaseHeldCharge({ db, orderId: 'order-1', actorEmail: 'owner@example.test', nowMs: NOW })).toMatchObject({ ok: true, released: true });
+    expect(orderOf(memory)).toMatchObject({ chargePending: true, submissionCharge: { status: 'scheduled', ownerApproved: true } });
+    // Asking again changes nothing.
+    expect(await releaseHeldCharge({ db, orderId: 'order-1', actorEmail: 'owner@example.test', nowMs: NOW })).toMatchObject({ ok: true, already: true });
+    expect(sumup.calls.puts).toHaveLength(0);
+    await cycle(db, sumup.client, NOW + 1000);
+    await cycle(db, sumup.client, NOW + 2000);
+    expect(sumup.calls.puts).toHaveLength(1);
+    expect(orderOf(memory)).toMatchObject({ paymentStatus: 'paid', submissionCharge: { status: 'succeeded' } });
+    expect(eventTypes(memory)).toEqual(expect.arrayContaining(['charge_held', 'charge_released', 'charge_succeeded']));
+    expect(await releaseHeldCharge({ db, orderId: 'order-1', actorEmail: 'owner@example.test', nowMs: NOW })).toMatchObject({ ok: true, already: true });
+  });
+
+  it('«Addebita» is never possible for an application that was not sent', async () => {
+    for (const status of ['awaiting_upload', 'ready_for_manual_submission', 'in_progress', 'refunded', 'withdrawn']) {
+      const { memory, db } = seed('order-1', authorizedOrder({ submissionStatus: status, submissionCharge: { status: 'held', reason: 'submitted_via_whatsapp' } }));
+      expect(chargeReleasable(orderOf(memory))).toBe(false);
+      expect(await releaseHeldCharge({ db, orderId: 'order-1', actorEmail: 'owner@example.test', nowMs: NOW })).toEqual({ ok: false, error: 'not_submitted' });
+      expect(orderOf(memory).submissionCharge.status).toBe('held');
+    }
+    const missing = seed();
+    expect(await releaseHeldCharge({ db: missing.db, orderId: 'nope', actorEmail: 'o@example.test', nowMs: NOW })).toEqual({ ok: false, error: 'order_not_found' });
+  });
+
+  it('«Addebita» refuses a hold that is not about the proof of sending (a rejected request, an unknown outcome)', async () => {
+    for (const reason of ['provider_rejected_400', 'charge_outcome_unknown', 'authorization_missing', 'checkout_mismatch']) {
+      const { memory, db } = seed('order-1', authorizedOrder({ submissionCharge: { status: 'held', reason } }));
+      expect(chargeReleasable(orderOf(memory))).toBe(false);
+      expect(await releaseHeldCharge({ db, orderId: 'order-1', actorEmail: 'owner@example.test', nowMs: NOW })).toEqual({ ok: false, error: 'charge_not_releasable' });
+    }
+  });
+
+  it('«Non addebitare» closes the charge for good, switches the card off and is idempotent', async () => {
+    const { memory, db, sumup } = await heldWhatsapp();
+    expect(await declineHeldCharge({ db, orderId: 'order-1', actorEmail: 'owner@example.test', nowMs: NOW, sumup: sumup.client })).toMatchObject({ ok: true, declined: true });
+    expect(orderOf(memory)).toMatchObject({ paymentStatus: 'authorized', chargePending: false, submissionCharge: { status: 'not_due', reason: 'owner_declined' } });
+    expect(sumup.calls.deactivated).toEqual(['tok_test_1']);
+    expect(await declineHeldCharge({ db, orderId: 'order-1', actorEmail: 'owner@example.test', nowMs: NOW, sumup: sumup.client })).toMatchObject({ ok: true, already: true });
+    expect(sumup.calls.deactivated).toHaveLength(1);
+    await cycle(db, sumup.client, NOW + 1000);
+    expect(sumup.calls.puts).toHaveLength(0);
+    expect(eventTypes(memory).filter((type: string) => type === 'charge_not_due')).toHaveLength(1);
+    // Once declined it cannot be released from the panel.
+    expect(await releaseHeldCharge({ db, orderId: 'order-1', actorEmail: 'owner@example.test', nowMs: NOW })).toEqual({ ok: false, error: 'charge_not_held' });
+  });
+
+  it('«Non addebitare» does not touch a charge that is running, waiting for a retry or of unknown outcome', async () => {
+    for (const status of ['charging', 'retry_wait', 'unknown', 'scheduled']) {
+      const { memory, db } = seed('order-1', authorizedOrder({ submissionCharge: { status } }));
+      expect(await declineHeldCharge({ db, orderId: 'order-1', actorEmail: 'owner@example.test', nowMs: NOW, sumup: fakeSumUp().client })).toEqual({ ok: false, error: 'charge_not_held' });
+      expect(orderOf(memory).submissionCharge.status).toBe(status);
+    }
   });
 });

@@ -133,6 +133,9 @@ export const ASSISTED_APPLICATION_EVENT_TYPES = Object.freeze([
   'charge_held',
   'charge_not_due',
   'duplicate_payment_detected',
+  // The owner's two decisions on a held charge and her refund of a double payment (the panel).
+  'charge_released',
+  'duplicate_payment_refunded',
   // Automated flow (assistedApplicationAutomation.js): one entry per transition,
   // plus the owner's edits of the AI draft and a CV she uploads for the customer.
   'automation_transition',

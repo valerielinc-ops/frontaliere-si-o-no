@@ -179,6 +179,8 @@ export const RC_TO_ENV = {
   ASSISTED_APPLICATION_DOCX_INPLACE: ['ASSISTED_APPLICATION_DOCX_INPLACE'],
   // "off" restores the legacy single-page assisted-application fallback (default: on).
   ASSISTED_APPLICATION_AGENT_NAVIGATION: ['ASSISTED_APPLICATION_AGENT_NAVIGATION'],
+  // "on": the candidate's own address and ONE portal account per candidate and portal, shared by their orders (default: off).
+  ASSISTED_APPLICATION_CANDIDATE_IDENTITY: ['ASSISTED_APPLICATION_CANDIDATE_IDENTITY'],
   // "on" reuses the stored plan of a form the order already planned (default: off).
   ASSISTED_APPLICATION_PLAN_REUSE: ['ASSISTED_APPLICATION_PLAN_REUSE'],
   // Decision model (functions/src/lib/decisionModel.js): OpenAI Decisions key, the global switch ("1" allows

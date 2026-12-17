@@ -36,7 +36,7 @@ import { deleteStored } from './assistedApplicationCvCommit.js';
 import { draftRefFor, flowRefFor } from './assistedApplicationAutomation.js';
 import { isUnconfirmedSubmission, submissionRefFor } from './assistedApplicationSubmissionGuard.js';
 import { runAutomationEffect } from './assistedApplicationAutomationEffects.js';
-import { closeUnsentCharge } from './assistedApplicationSubmissionCharge.js';
+import { chargeReleasable, closeUnsentCharge, declineHeldCharge, releaseHeldCharge } from './assistedApplicationSubmissionCharge.js';
 import { readRendererCheck } from './assistedApplicationRendererCheck.js';
 import { buildSendStats, SEND_STATS_MAX_AGE_DAYS, SEND_STATS_WINDOWS_DAYS } from './assistedApplicationSendStats.js';
 import { handleDecisionStats } from './assistedApplicationDecisionStats.js';
@@ -245,7 +245,16 @@ function serializeOrder(doc, cvUrl) {
         dueAt: Number(data.submissionCharge?.dueAt) || null,
         chargedAt: Number(data.submissionCharge?.chargedAt) || null,
       },
-      duplicatePayment: Boolean(data.duplicatePayment),
+      // What the candidate accepted (the amount of the single charge) and what the owner may do about the charge.
+      authorizedAmountCents: Number.isSafeInteger(data.paymentAuthorization?.amountCents) ? data.paymentAuthorization.amountCents : null,
+      chargeReleasable: chargeReleasable(data),
+      // A payment taken twice: the owner refunds the second one (`refundDuplicate`), once.
+      duplicatePayment: data.duplicatePayment ? {
+        source: boundedString(data.duplicatePayment.source, 40) || null,
+        amountCents: Number.isSafeInteger(data.duplicatePayment.amountCents) ? data.duplicatePayment.amountCents : null,
+        refundable: Boolean(data.duplicatePayment.transactionId) && !data.duplicatePayment.refund,
+        refundStatus: boundedString(data.duplicatePayment.refund?.status, 20) || null,
+      } : null,
     } : {}),
     applicantName: optionalString(data.applicantName, 200) || null,
     applicantEmail: optionalString(data.applicantEmail, 320) || null,
@@ -742,6 +751,8 @@ async function closeAuthorizedOrderWithoutRefund(db, orderRef, orderId, order, r
       refundedAt: timestamp,
       statusChangedAt: timestamp,
       updatedAt: timestamp,
+      // Why it closed, for the «non ti è stato addebitato nulla» e-mail (the order trigger sends it, once).
+      notChargedReason: boundedString(raw.closureReason, 60) || null,
       ...(notes ? { submissionNotes: notes } : {}),
     }, { merge: true });
     transaction.set(orderRef.collection('events').doc(), buildAssistedApplicationEvent('refund_issued', {
@@ -1245,11 +1256,73 @@ async function handleOwnerCvUpload(db, raw, adminEmail) {
   return { status: 200, body: { ok: true, orderId, detectedType: type } };
 }
 
+const PAY_LATER_ERRORS = Object.freeze({
+  order_not_found: 404, not_pay_later: 409, not_submitted: 409, charge_not_held: 409, charge_not_releasable: 409,
+});
+
+/** «Addebita 5,99 €» / «Non addebitare»: the owner's answer on a held charge, idempotent, recorded in the order's events. */
+async function handleChargeDecision(db, raw, adminEmail, decision) {
+  const orderId = boundedString(raw.orderId, 200);
+  if (!orderId) throw new AssistedApplicationAdminError('invalid_input', 400);
+  const result = await (decision === 'release' ? releaseHeldCharge : declineHeldCharge)({ db, orderId, actorEmail: adminEmail });
+  if (!result.ok) throw new AssistedApplicationAdminError(result.error, PAY_LATER_ERRORS[result.error] || 409);
+  return { status: 200, body: { ok: true, orderId, ...(result.already ? { alreadyDecided: true } : {}), chargeDecision: decision } };
+}
+
+/**
+ * «Rimborsa»: the second payment of an order that was paid twice (the checkout next to the card charge). SumUp's
+ * refund has no idempotency key, so the request is written BEFORE it is sent and a request whose outcome is not
+ * known is never sent again from here: the owner looks at the provider.
+ */
+async function handleRefundDuplicate(db, raw, adminEmail) {
+  const orderId = boundedString(raw.orderId, 200);
+  if (!orderId) throw new AssistedApplicationAdminError('invalid_input', 400);
+  const orderRef = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
+  const reserved = await db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(orderRef);
+    if (!snapshot.exists) throw new AssistedApplicationAdminError('order_not_found', 404);
+    const duplicate = (snapshot.data() || {}).duplicatePayment;
+    if (!duplicate) throw new AssistedApplicationAdminError('no_duplicate_payment', 409);
+    if (duplicate.refund?.status === 'refunded') return { already: true };
+    if (duplicate.refund) throw new AssistedApplicationAdminError('refund_in_progress', 409);
+    const transactionId = boundedString(duplicate.transactionId, 200);
+    if (!transactionId) throw new AssistedApplicationAdminError('payment_reference_missing', 409);
+    transaction.set(orderRef, {
+      duplicatePayment: { refund: { status: 'requested', requestedAt: Date.now() } },
+      updatedAt: FieldValue.serverTimestamp(),
+    }, { merge: true });
+    return { transactionId, amountCents: duplicate.amountCents ?? null };
+  });
+  if (reserved.already) return { status: 200, body: { ok: true, orderId, alreadyRefunded: true } };
+  try {
+    await refundSumUpTransaction(reserved.transactionId);
+  } catch (error) {
+    // A refusal that is certain (4xx but 409/429) frees the request; anything else may have reached SumUp.
+    if (error instanceof SumUpApiError && error.status >= 400 && error.status < 500 && ![409, 429].includes(error.status)) {
+      await orderRef.set({ duplicatePayment: { refund: null } }, { merge: true });
+    }
+    console.error('[manageAssistedApplicationAdmin] duplicate payment refund failed', orderId);
+    return { status: 502, body: { ok: false, error: 'payment_refund_failed' } };
+  }
+  await db.runTransaction(async (transaction) => {
+    transaction.set(orderRef, {
+      duplicatePayment: { refund: { status: 'refunded', refundedAt: Date.now() } },
+      updatedAt: FieldValue.serverTimestamp(),
+    }, { merge: true });
+    transaction.set(orderRef.collection('events').doc(`duplicate-payment-refunded-${boundedString(reserved.transactionId, 60)}`.slice(0, 120)),
+      buildAssistedApplicationEvent('duplicate_payment_refunded', { actorEmail: adminEmail, amountCents: reserved.amountCents }));
+  });
+  return { status: 200, body: { ok: true, orderId, refundedDuplicate: true } };
+}
+
 async function handleMutate(db, req, adminEmail) {
   const raw = req.body && typeof req.body === 'object' ? req.body : {};
   const action = boundedString(raw.action, 80);
   if (action === 'candidateView') return handleCandidateView(db, raw);
   if (action === 'refund') return handleRefund(db, raw, adminEmail);
+  if (action === 'chargeRelease') return handleChargeDecision(db, raw, adminEmail, 'release');
+  if (action === 'chargeDecline') return handleChargeDecision(db, raw, adminEmail, 'decline');
+  if (action === 'refundDuplicate') return handleRefundDuplicate(db, raw, adminEmail);
   if (action === 'uploadCv') return handleOwnerCvUpload(db, raw, adminEmail);
   if (action === 'reopenAfterWithdrawal') return handleOwnerCvReplacementAfterWithdrawal(db, raw, adminEmail);
   if (AUTOMATION_ADMIN_ACTIONS.has(action)) {
