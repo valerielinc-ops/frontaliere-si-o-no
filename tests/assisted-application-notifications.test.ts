@@ -701,7 +701,8 @@ describe('the «inviata» e-mail and the candidate’s documents', () => {
   });
 
   it('sends the «inviata» e-mail with no contacts saved yet: the search comes after it', async () => {
-    store['order-1'] = submitted();
+    store['order-1'] = submitted({ automationState: 'submitted', cvUploadedAt: new Date(NOW - 10 * DAY) });
+    store['order-1/automation/flow'] = { state: 'submitted', round: 1 };
     const contactsOn = vi.fn(async () => true);
     const reviewSecret = async () => 'contacts-test-secret-0123456789abcdef0123456789';
     const result = await handleAssistedApplicationOrderWritten(paidOrder({ submissionStatus: 'in_progress' }), store['order-1'], 'order-1', { db, nowMs: NOW, contactsOn, reviewSecret });
