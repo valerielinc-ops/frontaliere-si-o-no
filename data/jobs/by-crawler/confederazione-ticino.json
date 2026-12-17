@@ -5935,8 +5935,8 @@
       },
       "slugByLocale": {
         "de": "flugzeugmechaniker-in-swiss-armed-forces-vtg-payerne-wo8cds",
-        "it": "meccanico-a-aeronautico-a-swiss-armed-forces-vtg-payerne",
-        "en": "aircraft-mechanic-swiss-armed-forces-vtg-payerne",
+        "it": "meccanico-a-aeronautico-a-confederazione-svizzera-payerne",
+        "en": "aircraft-mechanic-confederazione-svizzera-payerne",
         "fr": "mecanicien-ne-d-avion-swiss-armed-forces-vtg-payerne"
       },
       "id": "confederazione-ticino-53244d95b281",
@@ -5944,7 +5944,8 @@
         "it": [
           "flugzeugmechaniker-in-confederazione-svizzera-payerne",
           "flugzeugmechaniker-in-confederazione-payerne",
-          "flugzeugmechaniker-in-swiss-armed-forces-vtg-payerne-wo8cds"
+          "flugzeugmechaniker-in-swiss-armed-forces-vtg-payerne-wo8cds",
+          "meccanico-a-aeronautico-a-swiss-armed-forces-vtg-payerne"
         ],
         "de": [
           "flugzeugmechaniker-in-confederazione-payerne",
@@ -5953,7 +5954,8 @@
         "en": [
           "flugzeugmechaniker-in-confederazione-svizzera-payerne",
           "flugzeugmechaniker-in-swiss-armed-forces-vtg-payerne-wo8cds",
-          "aircraft-mechanic-confederazione-svizzera-payerne"
+          "aircraft-mechanic-confederazione-svizzera-payerne",
+          "aircraft-mechanic-swiss-armed-forces-vtg-payerne"
         ],
         "fr": [
           "flugzeugmechaniker-in-confederazione-svizzera-payerne",
@@ -5970,7 +5972,9 @@
         "flugzeugmechaniker-in-swiss-armed-forces-vtg-payerne-wo8cds",
         "aircraft-mechanic-confederazione-svizzera-payerne",
         "mecanicien-ne-d-avion-swiss-armed-forces-vtg-payerne",
-        "mecanicien-ne-d-avion-confederazione-svizzera-payerne"
+        "mecanicien-ne-d-avion-confederazione-svizzera-payerne",
+        "meccanico-a-aeronautico-a-swiss-armed-forces-vtg-payerne",
+        "aircraft-mechanic-swiss-armed-forces-vtg-payerne"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -8042,7 +8046,7 @@
       },
       "slugByLocale": {
         "de": "fachspezialist-in-sozialberater-in-swiss-armed-forces-vtg-bern-0uzdb5",
-        "it": "specialista-consulente-sociale-swiss-armed-forces-vtg-bern",
+        "it": "specialista-consulente-sociale-confederazione-svizzera-bern",
         "en": "subject-matter-specialist-social-counselor-swiss-armed-forces-vtg-bern",
         "fr": "specialiste-conseiller-ere-social-e-swiss-armed-forces-vtg-bern"
       },
@@ -8071,7 +8075,8 @@
       "previousSlugsByLocale": {
         "it": [
           "fachspezialist-in-sozialberater-in-confederazione-bern",
-          "fachspezialist-in-sozialberater-in-swiss-armed-forces-vtg-bern-0uzdb5"
+          "fachspezialist-in-sozialberater-in-swiss-armed-forces-vtg-bern-0uzdb5",
+          "specialista-consulente-sociale-swiss-armed-forces-vtg-bern"
         ],
         "en": [
           "fachspezialist-in-sozialberater-in-confederazione-bern",
@@ -8093,7 +8098,8 @@
         "subject-matter-specialist-social-advisor-confederazione-svizzera-bern",
         "specialiste-conseiller-ere-social-e-confederazione-svizzera-bern",
         "fachspezialist-in-sozialberater-in-swiss-armed-forces-vtg-bern-0uzdb5",
-        "subject-matter-specialist-social-counselor-confederazione-svizzera-bern"
+        "subject-matter-specialist-social-counselor-confederazione-svizzera-bern",
+        "specialista-consulente-sociale-swiss-armed-forces-vtg-bern"
       ]
     },
     {
@@ -8457,7 +8463,7 @@
       },
       "slugByLocale": {
         "de": "netzwerktechniker-in-swiss-armed-forces-vtg-sion",
-        "it": "tecnico-a-di-rete-swiss-armed-forces-vtg-sion",
+        "it": "tecnico-a-di-rete-confederazione-svizzera-sion",
         "en": "network-technician-swiss-armed-forces-vtg-sion",
         "fr": "technicien-ne-reseau-swiss-armed-forces-vtg-sion"
       },
@@ -8486,7 +8492,8 @@
           "netzwerktechniker-in-confederazione-svizzera-sion",
           "netzwerktechniker-in-confederazione-sion",
           "netzwerktechniker-in-swiss-armed-forces-vtg-sion-81k3np",
-          "netzwerktechniker-in-swiss-armed-forces-vtg-sion"
+          "netzwerktechniker-in-swiss-armed-forces-vtg-sion",
+          "tecnico-a-di-rete-swiss-armed-forces-vtg-sion"
         ]
       },
       "previousSlugs": [
@@ -8497,7 +8504,8 @@
         "network-technician-swiss-armed-forces-vtg-sion",
         "technicien-ne-reseau-swiss-armed-forces-vtg-sion",
         "network-technician-confederazione-svizzera-sion",
-        "technicien-ne-reseau-confederazione-svizzera-sion"
+        "technicien-ne-reseau-confederazione-svizzera-sion",
+        "tecnico-a-di-rete-swiss-armed-forces-vtg-sion"
       ],
       "salaryMin": 71000,
       "salaryMax": 107500,

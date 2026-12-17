@@ -2227,12 +2227,12 @@
     },
     {
       "id": "emil-frey-aa028edc38cf",
-      "slug": "information-data-engineer-emil-frey-zurich",
+      "slug": "ingegnere-dell-informazione-dei-dati-emil-frey-zurich",
       "slugByLocale": {
-        "it": "information-data-engineer-emil-frey-zurich",
+        "it": "ingegnere-dell-informazione-dei-dati-emil-frey-zurich",
         "en": "information-data-engineer-emil-frey-zurich",
         "de": "information-data-engineer-emil-frey-zurich",
-        "fr": "information-data-engineer-emil-frey-zurich"
+        "fr": "ingenieur-information-donnees-emil-frey-zurich"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -2294,7 +2294,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-15T23:25:52.221Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 2
+      "retranslationAttempts": 2,
+      "previousSlugsByLocale": {
+        "it": [
+          "information-data-engineer-emil-frey-zurich"
+        ],
+        "fr": [
+          "information-data-engineer-emil-frey-zurich"
+        ]
+      }
     },
     {
       "id": "emil-frey-3e3a6ffd8274",
@@ -3454,12 +3462,12 @@
     },
     {
       "id": "emil-frey-061c940a09c4",
-      "slug": "customer-care-dealer-support-specialist-60-emil-frey-glattbrugg",
+      "slug": "specialista-del-servizio-clienti-e-del-supporto-ai-concessionari-60-emil-frey-glattbrugg",
       "slugByLocale": {
-        "it": "customer-care-dealer-support-specialist-60-emil-frey-glattbrugg",
+        "it": "specialista-del-servizio-clienti-e-del-supporto-ai-concessionari-60-emil-frey-glattbrugg",
         "en": "customer-care-dealer-support-specialist-60-emil-frey-glattbrugg",
         "de": "customer-care-dealer-support-specialist-60-emil-frey-glattbrugg",
-        "fr": "customer-care-dealer-support-specialist-60-emil-frey-glattbrugg"
+        "fr": "specialiste-du-service-client-et-du-support-aux-concessionnaires-60-emil-frey-glattbrugg"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -3521,7 +3529,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T23:25:52.150Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "customer-care-dealer-support-specialist-60-emil-frey-glattbrugg"
+        ],
+        "fr": [
+          "customer-care-dealer-support-specialist-60-emil-frey-glattbrugg"
+        ]
+      }
     },
     {
       "id": "emil-frey-3151d05b3c3c",

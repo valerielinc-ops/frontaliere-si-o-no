@@ -35593,7 +35593,7 @@
       "slugByLocale": {
         "de": "schreiner-m-w-bern-be-yellowshark-ch",
         "it": "falegname-m-f-yellowshark-ag-bern",
-        "en": "carpenter-m-f-yellowshark-ag-bern-bfne3r",
+        "en": "carpenter-m-f-yellowshark-ag-bern",
         "fr": "menuisier-h-f-yellowshark-ag-bern"
       },
       "company": "yellowshark AG",
@@ -35649,7 +35649,7 @@
           "schreiner-m-w-bern-be-yellowshark-ch",
           "carpenter-m-f-yellowshark-ag-bern-be",
           "schreiner-m-w-d-yellowshark-ag-bern",
-          "carpenter-m-f-yellowshark-ag-bern"
+          "carpenter-m-f-yellowshark-ag-bern-bfne3r"
         ],
         "fr": [
           "schreiner-m-w-bern-be-yellowshark-ch",
@@ -35667,7 +35667,7 @@
         "charpentier-m-w-d-yellowshark-ag-bern",
         "charpentier-h-f-yellowshark-ag-bern-be",
         "menuisier-h-f-yellowshark-ag-bern-be",
-        "carpenter-m-f-yellowshark-ag-bern"
+        "carpenter-m-f-yellowshark-ag-bern-bfne3r"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -35949,7 +35949,7 @@
       "slugByLocale": {
         "de": "plattenleger-m-w-luzern-lu-yellowshark-ch",
         "it": "m-f-yellowshark-ag-luzern-lu-5608b2",
-        "en": "m-f-yellowshark-ag-luzern-lu-bhxacv",
+        "en": "m-f-yellowshark-ag-luzern-lu",
         "fr": "h-f-yellowshark-ag-luzern-lu-5608b2"
       },
       "company": "yellowshark AG",
@@ -36027,7 +36027,8 @@
           "panel-layer-m-f-yellowshark-ag-luzern-lu",
           "m-f-yellowshark-ag-luzern",
           "plattenleger-m-w-luzern-lu-yellowshark-ch",
-          "m-f-yellowshark-ag-luzern-lu"
+          "m-f-yellowshark-ag-luzern-lu",
+          "m-f-yellowshark-ag-luzern-lu-bhxacv"
         ],
         "de": [
           "plattenleger-m-w-yellowshark-ag-luzern",
@@ -36057,7 +36058,8 @@
         "h-f-yellowshark-ag-luzern-lu-489333",
         "h-f-yellowshark-ag-luzern",
         "h-f-yellowshark-ag-luzern-lu",
-        "plattenleger-m-w-luzern-lu-yellowshark-ch"
+        "plattenleger-m-w-luzern-lu-yellowshark-ch",
+        "m-f-yellowshark-ag-luzern-lu-bhxacv"
       ]
     },
     {
@@ -54233,7 +54235,7 @@
       "slugByLocale": {
         "de": "schaler-m-w-aarau-ag-yellowshark-ch",
         "it": "shell-m-f-yellowshark-ag-aarau-ag",
-        "en": "shell-m-f-yellowshark-ag-aarau-bfmt9k",
+        "en": "shell-m-f-yellowshark-ag-aarau",
         "fr": "shell-h-f-yellowshark-ag-aarau-ag"
       },
       "company": "yellowshark AG",
@@ -54286,7 +54288,7 @@
         ],
         "en": [
           "schaler-m-w-aarau-ag-yellowshark-ch",
-          "shell-m-f-yellowshark-ag-aarau"
+          "shell-m-f-yellowshark-ag-aarau-bfmt9k"
         ],
         "fr": [
           "schaler-m-w-aarau-ag-yellowshark-ch",
@@ -54296,7 +54298,8 @@
       "previousSlugs": [
         "schaler-m-w-aarau-ag-yellowshark-ch",
         "shell-m-f-yellowshark-ag-aarau",
-        "shell-h-f-yellowshark-ag-aarau"
+        "shell-h-f-yellowshark-ag-aarau",
+        "shell-m-f-yellowshark-ag-aarau-bfmt9k"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -68490,7 +68493,7 @@
       "slugByLocale": {
         "de": "zimmermann-m-w-chur-gr-yellowshark-ch",
         "it": "zimmermann-m-f-yellowshark-ag-chur-310236850c",
-        "en": "zimmermann-m-f-yellowshark-ag-chur-bgtlhi",
+        "en": "zimmermann-m-f-yellowshark-ag-chur",
         "fr": "zimmermann-h-f-yellowshark-ag-chur"
       },
       "company": "yellowshark AG",
@@ -68542,7 +68545,8 @@
         ],
         "en": [
           "zimmermann-m-w-chur-gr-yellowshark-ch",
-          "zimmermann-m-f-yellowshark-ag-chur"
+          "zimmermann-m-f-yellowshark-ag-chur",
+          "zimmermann-m-f-yellowshark-ag-chur-bgtlhi"
         ],
         "fr": [
           "zimmermann-m-w-chur-gr-yellowshark-ch"
@@ -68551,7 +68555,8 @@
       "previousSlugs": [
         "zimmermann-m-w-chur-gr-yellowshark-ch",
         "zimmermann-m-f-yellowshark-ag-chur",
-        "zimmermann-m-f-yellowshark-ag-chur-e0cb92c582"
+        "zimmermann-m-f-yellowshark-ag-chur-e0cb92c582",
+        "zimmermann-m-f-yellowshark-ag-chur-bgtlhi"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -80166,8 +80171,8 @@
       "id": "yellowshark-9da4e4539cd0",
       "slug": "carpenter-m-f-yellowshark-ag-chur-gr",
       "slugByLocale": {
-        "it": "carpenter-m-f-yellowshark-ag-chur-09f90e8313",
-        "en": "carpenter-m-f-yellowshark-ag-chur-bgtjv1",
+        "it": "carpenter-m-f-yellowshark-ag-chur-gr",
+        "en": "carpenter-m-f-yellowshark-ag-chur",
         "de": "schreiner-m-w-chur-gr-yellowshark-ch",
         "fr": "charpentier-h-f-yellowshark-ag-chur-gr"
       },
@@ -80215,15 +80220,17 @@
       "previousSlugs": [
         "schreiner-m-w-chur-gr-yellowshark-ch",
         "schreiner-m-w-yellowshark-ag-chur-021aa76bcb",
-        "carpenter-m-f-yellowshark-ag-chur"
+        "carpenter-m-f-yellowshark-ag-chur-09f90e8313",
+        "carpenter-m-f-yellowshark-ag-chur-bgtjv1"
       ],
       "previousSlugsByLocale": {
         "it": [
           "schreiner-m-w-chur-gr-yellowshark-ch",
-          "schreiner-m-w-yellowshark-ag-chur-021aa76bcb"
+          "schreiner-m-w-yellowshark-ag-chur-021aa76bcb",
+          "carpenter-m-f-yellowshark-ag-chur-09f90e8313"
         ],
         "en": [
-          "carpenter-m-f-yellowshark-ag-chur"
+          "carpenter-m-f-yellowshark-ag-chur-bgtjv1"
         ]
       },
       "firstSeenAt": "2026-09-24T00:09:46.446Z",
@@ -80442,7 +80449,7 @@
       "slug": "mason-m-f-yellowshark-ag-aarau-8a5b56ac3e",
       "slugByLocale": {
         "it": "mason-m-f-yellowshark-ag-aarau-8a5b56ac3e",
-        "en": "mason-m-f-yellowshark-ag-aarau-bhxaa9",
+        "en": "mason-m-f-yellowshark-ag-aarau",
         "de": "maurer-m-w-aarau-ag-yellowshark-ch",
         "fr": "mason-h-f-yellowshark-ag-aarau"
       },
@@ -80490,7 +80497,8 @@
       "previousSlugs": [
         "maurer-m-w-aarau-ag-yellowshark-ch",
         "mason-m-f-yellowshark-ag-aarau",
-        "mason-m-f-yellowshark-ag-aarau-017a8fed56"
+        "mason-m-f-yellowshark-ag-aarau-017a8fed56",
+        "mason-m-f-yellowshark-ag-aarau-bhxaa9"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -80500,7 +80508,7 @@
         ],
         "en": [
           "maurer-m-w-aarau-ag-yellowshark-ch",
-          "mason-m-f-yellowshark-ag-aarau"
+          "mason-m-f-yellowshark-ag-aarau-bhxaa9"
         ],
         "fr": [
           "maurer-m-w-aarau-ag-yellowshark-ch"
@@ -80622,7 +80630,7 @@
       "id": "yellowshark-d9cbf8426714",
       "slug": "lavoratori-di-legno-m-f-yellowshark-ag-chur",
       "slugByLocale": {
-        "it": "lavoratori-di-legno-m-f-yellowshark-ag-chur-7671502e97",
+        "it": "lavoratori-di-legno-m-f-yellowshark-ag-chur",
         "en": "woodworkers-m-f-yellowshark-ag-chur",
         "de": "holzbau-arbeiter-m-w-chur-gr-yellowshark-ch",
         "fr": "travailleurs-du-bois-h-f-yellowshark-ag-chur"
@@ -80674,14 +80682,16 @@
         "lavoratori-di-legno-m-f-yellowshark-ag-chur-a7115cd9fc",
         "lavoratori-di-legno-m-f-yellowshark-ag-chur-gr",
         "woodworkers-m-f-yellowshark-ag-chur-gr",
-        "travailleurs-du-bois-h-f-yellowshark-ag-chur-gr"
+        "travailleurs-du-bois-h-f-yellowshark-ag-chur-gr",
+        "lavoratori-di-legno-m-f-yellowshark-ag-chur-7671502e97"
       ],
       "previousSlugsByLocale": {
         "it": [
           "holzbau-arbeiter-m-w-chur-gr-yellowshark-ch",
           "lavoratori-di-legno-m-f-yellowshark-ag-chur-acea61c279",
           "lavoratori-di-legno-m-f-yellowshark-ag-chur-a7115cd9fc",
-          "lavoratori-di-legno-m-f-yellowshark-ag-chur-gr"
+          "lavoratori-di-legno-m-f-yellowshark-ag-chur-gr",
+          "lavoratori-di-legno-m-f-yellowshark-ag-chur-7671502e97"
         ],
         "en": [
           "holzbau-arbeiter-m-w-chur-gr-yellowshark-ch",
@@ -81061,7 +81071,7 @@
       "id": "yellowshark-bc35bba5baa7",
       "slug": "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz-sz",
       "slugByLocale": {
-        "it": "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz-69102d244f",
+        "it": "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz-sz",
         "en": "roofing-and-construction-equipment-m-f-yellowshark-ag-schwyz-sz",
         "de": "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch",
         "fr": "equipement-de-toiture-et-de-construction-h-f-yellowshark-ag-schwyz-sz"
@@ -81115,13 +81125,15 @@
         "materiel-de-toiture-et-de-construction-h-f-yellowshark-ag-schwyz-sz",
         "equipement-de-toiture-et-de-construction-h-f-yellowshark-ag-schwyz",
         "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch",
-        "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch-bgtm4u"
+        "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch-bgtm4u",
+        "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz-69102d244f"
       ],
       "previousSlugsByLocale": {
         "it": [
           "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz-sz-01cb0d",
           "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz",
-          "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch"
+          "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch",
+          "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz-69102d244f"
         ],
         "en": [
           "roofing-and-construction-equipment-m-f-yellowshark-ag-schwyz-sz-01cb0d",
@@ -85075,7 +85087,7 @@
       "id": "yellowshark-ee45addeb702",
       "slug": "installatore-di-riscaldamento-m-f-yellowshark-ag-sarnen-ow",
       "slugByLocale": {
-        "it": "installatore-di-riscaldamento-m-f-yellowshark-ag-sarnen-5324d804ee",
+        "it": "installatore-di-riscaldamento-m-f-yellowshark-ag-sarnen-ow",
         "en": "heating-installer-m-f-yellowshark-ag-sarnen-ow",
         "de": "heizungsmonteur-m-w-sarnen-ow-yellowshark-ch",
         "fr": "installateur-de-chauffage-h-f-yellowshark-ag-sarnen-ow"
@@ -85123,12 +85135,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "heizungsmonteur-m-w-sarnen-ow-yellowshark-ch",
-        "heizungsmonteur-m-w-yellowshark-ag-sarnen"
+        "heizungsmonteur-m-w-yellowshark-ag-sarnen",
+        "installatore-di-riscaldamento-m-f-yellowshark-ag-sarnen-5324d804ee"
       ],
       "previousSlugsByLocale": {
         "it": [
           "heizungsmonteur-m-w-sarnen-ow-yellowshark-ch",
-          "heizungsmonteur-m-w-yellowshark-ag-sarnen"
+          "heizungsmonteur-m-w-yellowshark-ag-sarnen",
+          "installatore-di-riscaldamento-m-f-yellowshark-ag-sarnen-5324d804ee"
         ],
         "en": [
           "heizungsmonteur-m-w-yellowshark-ag-sarnen"
@@ -88741,7 +88755,7 @@
       "id": "yellowshark-68fd45f98d31",
       "slug": "mason-m-f-yellowshark-ag-zurich-zh",
       "slugByLocale": {
-        "it": "mason-m-f-yellowshark-ag-zurich-3f7b43ecf1",
+        "it": "mason-m-f-yellowshark-ag-zurich-zh",
         "en": "mason-m-f-yellowshark-ag-zurich-bgu8h1",
         "de": "maurer-m-w-zurich-zh-yellowshark-ch",
         "fr": "mason-h-f-yellowshark-ag-zurich"
@@ -88789,11 +88803,13 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "maurer-m-w-zurich-zh-yellowshark-ch",
-        "mason-m-f-yellowshark-ag-zurich"
+        "mason-m-f-yellowshark-ag-zurich",
+        "mason-m-f-yellowshark-ag-zurich-3f7b43ecf1"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "maurer-m-w-zurich-zh-yellowshark-ch"
+          "maurer-m-w-zurich-zh-yellowshark-ch",
+          "mason-m-f-yellowshark-ag-zurich-3f7b43ecf1"
         ],
         "en": [
           "maurer-m-w-zurich-zh-yellowshark-ch",
@@ -88910,7 +88926,7 @@
       "id": "yellowshark-e16daa87b9ed",
       "slug": "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug",
       "slugByLocale": {
-        "it": "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-7d008a9cd5",
+        "it": "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug",
         "en": "crane-operator-upper-rotary-crane-m-f-yellowshark-ag-zug",
         "de": "kranfuhrer-oberdrehkran-m-w-zug-zg-yellowshark-ch",
         "fr": "grue-rotative-superieure-operateur-de-grue-h-f-yellowshark-ag-zug"
@@ -88963,14 +88979,16 @@
         "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-621200d55d",
         "crane-operator-upper-rotary-crane-m-f-yellowshark-ag-zug-zg",
         "grue-tournante-superieure-operateur-de-grue-h-f-yellowshark-ag-zug-zg",
-        "grue-tournante-superieure-operateur-de-grue-h-f-yellowshark-ag-zug"
+        "grue-tournante-superieure-operateur-de-grue-h-f-yellowshark-ag-zug",
+        "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-7d008a9cd5"
       ],
       "previousSlugsByLocale": {
         "it": [
           "kranfuhrer-oberdrehkran-m-w-yellowshark-ag-zug-fbdb0ab524",
           "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-zg",
           "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-621200d55d",
-          "kranfuhrer-oberdrehkran-m-w-zug-zg-yellowshark-ch"
+          "kranfuhrer-oberdrehkran-m-w-zug-zg-yellowshark-ch",
+          "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-7d008a9cd5"
         ],
         "en": [
           "kranfuhrer-oberdrehkran-m-w-zug-zg-yellowshark-ch",
@@ -89090,7 +89108,7 @@
       "id": "yellowshark-1bcd0c20a164",
       "slug": "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-sarnen-ow",
       "slugByLocale": {
-        "it": "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-sarnen-0b4d12d315",
+        "it": "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-sarnen-ow",
         "en": "roofing-and-construction-equipment-m-f-yellowshark-ag-sarnen-ow",
         "de": "dachdecker-bauspengler-m-w-sarnen-ow-yellowshark-ch",
         "fr": "materiel-de-toiture-et-de-construction-h-f-yellowshark-ag-sarnen-ow"
@@ -89142,14 +89160,16 @@
         "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-sarnen-ow-2",
         "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-sarnen-00adc199f6",
         "equipement-de-toiture-et-de-construction-h-f-yellowshark-ag-sarnen-ow",
-        "dachdecker-bauspengler-m-w-yellowshark-ag-sarnen-b4319d8353"
+        "dachdecker-bauspengler-m-w-yellowshark-ag-sarnen-b4319d8353",
+        "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-sarnen-0b4d12d315"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dachdecker-bauspengler-m-w-sarnen-ow-yellowshark-ch",
           "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-sarnen-ow-2",
           "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-sarnen-00adc199f6",
-          "dachdecker-bauspengler-m-w-yellowshark-ag-sarnen-b4319d8353"
+          "dachdecker-bauspengler-m-w-yellowshark-ag-sarnen-b4319d8353",
+          "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-sarnen-0b4d12d315"
         ],
         "en": [
           "dachdecker-bauspengler-m-w-d-yellowshark-ag-sarnen",
