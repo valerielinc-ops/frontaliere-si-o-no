@@ -50,6 +50,7 @@ import { decryptJson, runKeyFrom } from './lib/evidenceCrypto.js';
 import { followupRefFor } from './assistedApplicationFollowup.js';
 import { portalApplicationContractView } from './lib/portalApplicationContract.js';
 import { forwardAssistedApplicationInboundByOwner } from './assistedApplicationInbound.js';
+import { assignUnmatchedMessage, unmatchedForAdmin } from './assistedApplicationUnmatchedInbox.js';
 
 export const AUTOMATION_ADMIN_ACTIONS = new Set([
   'automationStart',
@@ -179,6 +180,7 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
   const inPlaceKey = draft?.tailoredCv?.inplace?.status === 'ready' ? draft.tailoredCv.inplace.docxKey : null;
   const [letterUrl, tailoredCvUrl, inPlaceUrl, sent] = await Promise.all([signed(draft?.coverLetterPdfKey), signed(draft?.tailoredCv?.pdfKey), signed(inPlaceKey), sentView(draft?.sent, signed)]);
   const order = orderSnapshot.data() || {};
+  const unmatchedInbox = await unmatchedForAdmin(db, order.candidateAlias?.scope === 'candidate' ? order.userId : '').catch(() => []);
   const communicationLocale = await resolveAnswerCommunicationLocale({ db, order }) || 'it';
   const nowMs = Date.now();
   const orderAnswerContext = orderQuestionAnswerContext({ orderId, order, flow, draft, nowMs });
@@ -198,6 +200,7 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
     .map(([id, answer]) => [id, { value: String(answer.value ?? ''), provenance: platformAnswerProvenance(answer), ...(answer.principle ? { principle: answer.principle } : {}) }]));
   return {
     inbox,
+    unmatchedInbox,
     candidateAlias: orderSnapshot.data()?.candidateAlias?.address || null,
     accounts,
     followup,
@@ -753,6 +756,15 @@ export async function handleAutomationAdminAction(db, raw, adminEmail, deps) {
         if (code === 'owner_review_not_pending') throw new AutomationAdminError(code, 409);
         throw error;
       }
+    }
+    case 'automationAssignInbound': {
+      // A message of the candidate's own address that could belong to several orders: this one.
+      const messageId = clean(raw.messageId, 200);
+      if (!messageId) throw new AutomationAdminError('invalid_input');
+      if (!deps.bucket) throw new AutomationAdminError('assign_unavailable', 503);
+      const result = await assignUnmatchedMessage({ db, bucket: deps.bucket, messageId, orderId, adminEmail, nowMs });
+      if (!result.ok) throw new AutomationAdminError(result.error || 'assign_failed', result.error === 'unmatched_message_not_found' ? 404 : 409);
+      return result;
     }
     case 'automationMarkSubmitted': {
       // The fill extension saw the portal's confirmation, or Valerie says so.

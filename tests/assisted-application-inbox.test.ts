@@ -72,9 +72,10 @@ describe('order alias', () => {
     // No usable name (missing, or no Latin letter): the random shape as before.
     expect(newAliasLocalPart(bytes, '')).toMatch(/^c-[a-z2-9]{10}$/);
     expect(newAliasLocalPart(bytes, '李 小龙')).toMatch(/^c-[a-z2-9]{10}$/);
-    // Both shapes resolve; the bare name (the guessable form) does not.
+    // The per-order shapes resolve. The bare name is the candidate's own address (lib/candidateAddress.js):
+    // it has the shape, but only a row of a candidate gives it an owner, so it never reaches a per-order alias.
     expect(aliasLocalPart(`luigi.prova.bcde@${ALIAS_DOMAIN}`)).toBe('luigi.prova.bcde');
-    expect(aliasLocalPart(`luigi.prova@${ALIAS_DOMAIN}`)).toBe('');
+    expect(aliasLocalPart(`luigi.prova@${ALIAS_DOMAIN}`)).toBe('luigi.prova');
     expect(aliasLocalPart(`luigi.prova.bcd1@${ALIAS_DOMAIN}`)).toBe('');
   });
 

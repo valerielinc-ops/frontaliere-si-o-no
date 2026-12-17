@@ -389,7 +389,8 @@ async function classifyStopIntent(subject, message, patterns, prefix = null) {
 // The reply is forwarded to the human inbox as always.
 export const ASSISTED_CV_MAX_BYTES = 9 * 1024 * 1024;
 
-// Order aliases of the automated assisted application (nome.cognome.xxxx@ALIAS_DOMAIN, or c-xxxxxxxxxx@ without a name):
+// Aliases of the automated assisted application (nome.cognome.xxxx@ALIAS_DOMAIN per order, c-xxxxxxxxxx@ without a name,
+// or the candidate's own nome.cognome@):
 // every message goes to assistedApplicationInbound, which classifies it and
 // forwards it to the candidate. Handled BEFORE the auto-reply filter (an ATS
 // acknowledgement is automatic by nature) and never forwarded to the human
@@ -401,9 +402,15 @@ export const ASSISTED_INBOUND_TIMEOUT_MS = 25_000;
 
 export function isAssistedAlias(address) {
   const value = String(address || '').toLowerCase();
-  // Same shapes as functions/src/assistedApplicationAlias.js: c-xxxxxxxxxx or nome.cognome.xxxx.
-  return value.split('@')[0].length <= 40
-    && /^(?:c-[a-z2-9]{10}|[a-z]+(?:-[a-z]+)*(?:\.[a-z]+(?:-[a-z]+)*){0,3}\.[a-z2-9]{4})@candidature\.frontaliereticino\.ch$/.test(value);
+  const [local, domain, ...rest] = value.split('@');
+  if (rest.length || domain !== ASSISTED_ALIAS_DOMAIN) return false;
+  // Same shapes as functions/src/assistedApplicationAlias.js: c-xxxxxxxxxx or nome.cognome.xxxx (per order),
+  // or the candidate's own mario.rossi / mario.rossi2 (functions/src/lib/candidateAddress.js, at most 17 characters).
+  // tests/cf-email-worker-stop-reply-handler.test.ts compares this with both.
+  return (local.length <= 40
+    && /^(?:c-[a-z2-9]{10}|[a-z]+(?:-[a-z]+)*(?:\.[a-z]+(?:-[a-z]+)*){0,3}\.[a-z2-9]{4})$/.test(local))
+    || (local.length <= 17
+      && /^[a-z]+(?:-[a-z]+)*\.[a-z]+(?:-[a-z]+)*(?:[2-9]|[1-9][0-9]{1,2})?$/.test(local));
 }
 
 /** A reply the CV endpoint can take whole: any content type, within its size limit (unknown size: read and see). */
