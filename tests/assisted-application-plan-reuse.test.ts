@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { randomBytes } from 'node:crypto';
 import { planPage } from '../scripts/assisted-application/lib/portal/plan.mjs';
 import {
+  MAX_DOC_CHARS,
   PLAN_REUSE_DOC_ID,
   PLAN_REUSE_TTL_MS,
   anonymizedPageAddress,
@@ -20,7 +21,15 @@ const DAY = 86_400_000;
 // One Firestore document per order and id, enough for the store.
 function fakeDb() {
   const docs: Record<string, unknown> = {};
+  const counts = { transactions: 0 };
   const db = {
+    runTransaction: async (work: (tx: unknown) => Promise<unknown>) => {
+      counts.transactions += 1;
+      return work({
+        get: (ref: { get: () => unknown }) => ref.get(),
+        set: (ref: { set: (value: unknown) => unknown }, value: unknown) => ref.set(value),
+      });
+    },
     collection: () => ({
       doc: (orderId: string) => ({
         collection: () => ({
@@ -35,7 +44,7 @@ function fakeDb() {
       }),
     }),
   };
-  return { db, docs };
+  return { db, docs, counts };
 }
 
 const field = (over = {}) => ({ id: 'f1', kind: 'text', label: 'Nome', required: true, ...over });
@@ -201,9 +210,10 @@ describe('plan reuse', () => {
     const [id] = Object.keys(entries);
     await store.put(id, { raw: { actions: 'oops' }, guarded: 'whatever' });
     const ask = vi.fn(async () => ({ actions: [] }));
-    await reuse.plan({ ...args, ask });
+    const nextRun = createPlanReuse({ store, secret: SECRET, model: 'm', nowMs: () => NOW });
+    await nextRun.plan({ ...args, ask });
     expect(ask).toHaveBeenCalledTimes(1);
-    expect(reuse.stats()).toMatchObject({ discarded: 1, reused: 0 });
+    expect(nextRun.stats()).toMatchObject({ discarded: 1, reused: 0 });
   });
 
   it('a store that fails never stops the plan', async () => {
@@ -224,9 +234,87 @@ describe('plan reuse', () => {
     expect(entries.id0).toBeUndefined();
   });
 
+  it('twin steps with the same fields and another title are two plans', async () => {
+    const { make, codex } = setup();
+    await run(make(), codex, { snapshot: { ...snapshot(), title: 'Esperienza 1' } });
+    await run(make(), codex, { snapshot: { ...snapshot(), title: 'Esperienza 2' } });
+    expect(codex).toHaveBeenCalledTimes(2);
+    await run(make(), codex, { snapshot: { ...snapshot(), title: 'Esperienza 1' } });
+    expect(codex).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ['?step=2 against ?step=1', '/apply/form?step=1', '/apply/form?step=2'],
+    ['a step in the fragment', '/apply/form#/step/2', '/apply/form#/step/3'],
+    ['a short number in the path', '/apply/1/form', '/apply/2/form'],
+    ['a step segment', '/apply/step-1', '/apply/step-2'],
+  ])('%s: two plans', async (_name, first, second) => {
+    const { make, codex } = setup();
+    const at = (path: string) => ({ snapshot: { ...snapshot(), url: `https://jobs.example.test${path}` } });
+    await run(make(), codex, at(first));
+    await run(make(), codex, at(second));
+    expect(codex).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ['a session in the query', '/apply/form?sid=aaa111', '/apply/form?sid=bbb222'],
+    ['a long id in the path', '/apply/12345678/form', '/apply/87654321/form'],
+    ['a token in the fragment', '/apply/form#access_token=abc', '/apply/form#access_token=def'],
+    ['a step parameter in another order', '/apply/form?step=2&lang=it', '/apply/form?lang=de&step=2'],
+  ])('%s: one plan', async (_name, first, second) => {
+    const { make, codex } = setup();
+    const at = (path: string) => ({ snapshot: { ...snapshot(), url: `https://jobs.example.test${path}` } });
+    await run(make(), codex, at(first));
+    await run(make(), codex, at(second));
+    expect(codex).toHaveBeenCalledTimes(1);
+  });
+
+  it('the same page coming back in a run is planned again; in the next run it is reused', async () => {
+    const { make, codex } = setup();
+    const round = make();
+    await run(round, codex);
+    await run(round, codex);
+    await run(round, codex);
+    expect(codex).toHaveBeenCalledTimes(3);
+    expect(round.stats()).toMatchObject({ reused: 0, repeated: 2, modelCalls: 3 });
+    const next = make();
+    await run(next, codex);
+    expect(codex).toHaveBeenCalledTimes(3);
+    expect(next.stats().reused).toBe(1);
+    // A page reused from the store counts as seen too.
+    await run(next, codex);
+    expect(codex).toHaveBeenCalledTimes(4);
+  });
+
+  it('writes in a transaction', async () => {
+    const { db, counts } = fakeDb();
+    const store = planReuseStore({ db, orderId: 'order1', key: SECRET, nowMs: () => NOW });
+    await store.put('a', { raw: {}, guarded: 'x' });
+    await store.put('b', { raw: {}, guarded: 'x' });
+    expect(counts.transactions).toBe(2);
+  });
+
+  it('drops the oldest plans to stay under the size limit, and stores none that exceeds it alone', async () => {
+    const { db, docs } = fakeDb();
+    let now = NOW;
+    const store = planReuseStore({ db, orderId: 'order1', key: SECRET, nowMs: () => now });
+    const size = () => JSON.stringify(docs[`order1/${PLAN_REUSE_DOC_ID}`]).length;
+    for (let i = 0; i < 6; i += 1) { now += 1; await store.put(`id${i}`, { raw: { pad: 'x'.repeat(200_000) }, guarded: 'x' }); }
+    const entries = Object.keys((docs[`order1/${PLAN_REUSE_DOC_ID}`] as { entries: object }).entries);
+    expect(size()).toBeLessThanOrEqual(MAX_DOC_CHARS);
+    expect(entries).toEqual(['id5', 'id4']);
+    // One plan that is too big by itself: nothing is written, the others stay.
+    now += 1;
+    expect(await store.put('huge', { raw: { pad: 'x'.repeat(600_000) }, guarded: 'x' })).toBe(false);
+    expect(Object.keys((docs[`order1/${PLAN_REUSE_DOC_ID}`] as { entries: object }).entries)).toEqual(['id5', 'id4']);
+    expect(await store.get('id5')).toBeTruthy();
+  });
+
   it('anonymizes the page address', () => {
     expect(anonymizedPageAddress('https://Jobs.Example.test/apply/12345/Form?x=1#y')).toBe('jobs.example.test/apply/*/form');
     expect(anonymizedPageAddress('nope')).toBe('');
+    expect(anonymizedPageAddress('https://jobs.example.test/apply/2/step-3/abcdef123456?sid=zzz&step=2#/section/4'))
+      .toBe('jobs.example.test/apply/2/step-3/*?step=2#/section/4');
   });
 });
 

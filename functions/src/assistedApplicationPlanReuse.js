@@ -24,6 +24,8 @@ export const PLAN_REUSE_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 /** Bump it when a guard or the way a plan is read changes in a way the guard-result check could not see. */
 export const PLAN_REUSE_RULES_VERSION = 1;
 const MAX_ENTRIES = 30;
+// Firestore stops at 1 MiB a document: the older plans go first, well before that (length of the JSON).
+export const MAX_DOC_CHARS = 700_000;
 
 /** Off unless the switch says "on": an absent or unknown value never reuses a plan. */
 export function planReuseEnabled(env = process.env) {
@@ -42,13 +44,31 @@ export function canonicalJson(value) {
   return JSON.stringify(value ?? null);
 }
 
-/** Host and path of a page with the segments that name a posting, a session or a token replaced by `*`. */
+// What names a step of a multi-page form, in the path, the query or the fragment.
+const STEP_WORD = String.raw`(?:step|page|section|stage|part|phase|tab|screen|view|schritt|seite|abschnitt|etape|étape|passo|pagina|sezione|fase)`;
+const STEP_NAME_RE = new RegExp(STEP_WORD, 'i');
+
+/** A path segment or value: a step name or a short number stays, an id, a session or a token becomes `*`. */
+function addressPart(part, max = 24) {
+  const text = String(part).toLowerCase();
+  if (/^\d{1,2}$/.test(text) || (STEP_NAME_RE.test(text) && text.length <= 24)) return text;
+  return /\d/.test(text) || text.length > max ? '*' : text;
+}
+
+/**
+ * The address of a page as far as it tells one step from another: host, path (ids, sessions and tokens replaced
+ * by `*`, short numbers and step names kept), the query parameters and the fragment that name a step.
+ */
 export function anonymizedPageAddress(url) {
   let parsed;
   try { parsed = new URL(url); } catch { return ''; }
-  const path = parsed.pathname.split('/').filter(Boolean)
-    .map((segment) => (/\d/.test(segment) || segment.length > 24 ? '*' : segment.toLowerCase())).join('/');
-  return `${parsed.hostname.toLowerCase()}/${path}`;
+  const path = parsed.pathname.split('/').filter(Boolean).map((segment) => addressPart(segment)).join('/');
+  const query = [...parsed.searchParams.entries()]
+    .filter(([name]) => STEP_NAME_RE.test(name))
+    .map(([name, value]) => `${name.toLowerCase()}=${addressPart(value, 40)}`).sort().join('&');
+  const fragment = STEP_NAME_RE.test(parsed.hash)
+    ? parsed.hash.slice(1).replace(/[^/&?=#]+/g, (part) => addressPart(part)) : '';
+  return `${parsed.hostname.toLowerCase()}/${path}${query ? `?${query}` : ''}${fragment ? `#${fragment}` : ''}`;
 }
 
 /** The facts the plan was made from: the candidate without the posting, and the posting apart. */
@@ -63,6 +83,9 @@ export function planReuseId({ secret, url, payload, systemPrompt, schema, model,
   const components = {
     page: anonymizedPageAddress(url),
     fields: sha(canonicalJson(payload?.form?.fields || [])),
+    // Whatever else the model reads of the page (its title...): twin steps with the same fields differ here.
+    page_text: sha(canonicalJson(Object.fromEntries(Object.entries(payload?.form || {})
+      .filter(([name]) => name !== 'fields' && name !== 'url')))),
     facts: sha(canonicalJson(facts)),
     // The age-threshold rules count against today's date: the age in whole years, not the day.
     age: Number.isInteger(age) ? age : null,
@@ -151,13 +174,23 @@ export function planReuseStore({ db, orderId, key, nowMs = () => Date.now() }) {
       if (!entry?.enc || !(Number(entry.expiresAt) > nowMs())) return null;
       try { return decryptJson(entry.enc, key); } catch { return null; }
     },
+    /** Adds one plan, newest first, keeping the document under MAX_DOC_CHARS; a plan that alone exceeds it is not stored. */
     async put(id, payload) {
       const now = nowMs();
-      const kept = Object.entries((await ref.get()).data()?.entries || {})
-        .filter(([otherId, entry]) => otherId !== id && Number(entry?.expiresAt) > now);
-      kept.push([id, { at: now, expiresAt: now + PLAN_REUSE_TTL_MS, enc: encryptJson(payload, key) }]);
-      kept.sort((a, b) => Number(b[1].at) - Number(a[1].at));
-      await ref.set({ entries: Object.fromEntries(kept.slice(0, MAX_ENTRIES)) });
+      const fresh = { at: now, expiresAt: now + PLAN_REUSE_TTL_MS, enc: encryptJson(payload, key) };
+      if (JSON.stringify({ entries: { [id]: fresh } }).length > MAX_DOC_CHARS) return false;
+      await db.runTransaction(async (transaction) => {
+        const others = Object.entries((await transaction.get(ref)).data()?.entries || {})
+          .filter(([otherId, entry]) => otherId !== id && Number(entry?.expiresAt) > now)
+          .sort((a, b) => Number(b[1].at) - Number(a[1].at));
+        const kept = [[id, fresh]];
+        for (const other of others.slice(0, MAX_ENTRIES - 1)) {
+          if (JSON.stringify({ entries: Object.fromEntries([...kept, other]) }).length > MAX_DOC_CHARS) break;
+          kept.push(other);
+        }
+        transaction.set(ref, { entries: Object.fromEntries(kept) });
+      });
+      return true;
     },
   };
 }
@@ -167,7 +200,9 @@ export function planReuseStore({ db, orderId, key, nowMs = () => Date.now() }) {
  * when the same form was planned before, else from `ask`; the counters are for the run's summary.
  */
 export function createPlanReuse({ store, secret, model, nowMs = () => Date.now(), log = () => {} }) {
-  const stats = { reused: 0, modelCalls: 0, discarded: 0, bypassed: 0 };
+  const stats = { reused: 0, modelCalls: 0, discarded: 0, bypassed: 0, repeated: 0 };
+  // The keys planned in this run: a page that comes back within it was not settled by its first plan.
+  const seen = new Set();
   const digestOf = (guarded) => sha(canonicalJson(JSON.parse(JSON.stringify(guarded))));
   return {
     stats: () => ({ ...stats, callsAvoided: stats.reused }),
@@ -179,8 +214,14 @@ export function createPlanReuse({ store, secret, model, nowMs = () => Date.now()
         return guard(await ask());
       }
       const id = planReuseId({ secret, url, payload, systemPrompt, schema, model, age });
+      const again = seen.has(id);
+      seen.add(id);
+      if (again) {
+        stats.repeated += 1;
+        log('plan reuse: the same page came back in this run, planning again');
+      }
       let stored = null;
-      try { stored = await store.get(id); } catch { stored = null; }
+      try { stored = again ? null : await store.get(id); } catch { stored = null; }
       if (stored) {
         try {
           if (matchesSchema(stored.raw, schema)
