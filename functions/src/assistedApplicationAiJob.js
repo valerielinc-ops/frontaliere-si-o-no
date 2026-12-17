@@ -17,6 +17,7 @@ import { isIP } from 'node:net';
 import { ACTIVE_JOB_IDS_FILE_NAME, JOB_ID_RE } from './assistedApplicationActiveJobIndex.js';
 import { guardPosting } from './lib/postingGuard.js';
 import { isExternalPostingId } from './lib/externalPostingId.js';
+import { successFactorsModuleIdentity } from './lib/successFactorsRouteIdentity.js';
 
 export const JOB_DATA_BASE = 'https://cdn.frontaliereticino.ch/data';
 export const JOB_DETAIL_BASE = `${JOB_DATA_BASE}/job-detail`;
@@ -397,23 +398,19 @@ export function successFactorsApplyUrlFromAnchors(html) {
       continue;
     }
     if (url.protocol !== 'https:' || url.username || url.password || !SUCCESSFACTORS_HOST_RE.test(url.hostname)) continue;
-    const path = url.pathname.replace(/\/+$/, '');
-    if (path !== '/career' && path !== '/careers') continue;
     const valuesFor = (key) => [...url.searchParams.entries()].filter(([name]) => name.toLowerCase() === key).map(([, value]) => value);
     const namespace = valuesFor('career_ns');
-    const requisition = valuesFor('career_job_req_id');
-    const company = valuesFor('company');
     if (namespace.length > 1) return '';
     if (namespace.length !== 1 || namespace[0].toLowerCase() !== 'job_application') continue;
-    // From here the anchor is an application module. Anything the runner's module identity refuses (a fragment,
-    // an explicit port) must leave the whole page unresolved, never be skipped: a skipped module of another
-    // requisition would stop making the page ambiguous.
+    // From here the anchor is an application module. Anything the shared identity parser refuses (a fragment,
+    // unproven job/jobid selector, or malformed requisition) must leave the whole page unresolved, never be
+    // skipped: a skipped module of another requisition would stop making the page ambiguous.
     if (url.hash || url.port) return '';
-    if (requisition.length !== 1 || !/^[0-9]{1,20}$/.test(requisition[0])) return '';
-    if (company.length !== 1 || !/^[a-z0-9][a-z0-9 _-]{0,99}$/i.test(company[0])) return '';
+    const moduleIdentity = successFactorsModuleIdentity(url);
+    if (!moduleIdentity) return '';
     const text = htmlToText(match[3]);
     if (APPLY_LABEL_RE.test(text) && !APPLY_LATER_LABEL_RE.test(text)) labelled = true;
-    modules.set(`${url.origin}${path}|${company[0].toLowerCase()}|${requisition[0]}`, url.href);
+    modules.set(`${moduleIdentity.origin}${moduleIdentity.path}|${moduleIdentity.company}|${moduleIdentity.requisition}`, url.href);
   }
   return labelled && modules.size === 1 ? [...modules.values()][0] : '';
 }

@@ -3,6 +3,19 @@
  * This module is pure: it reads only supplied URLs/markup and performs no I/O.
  */
 import { refineRecognition } from './ats-recognize-refine.mjs';
+import {
+  SUCCESS_FACTORS_HOST_RE,
+  successFactorsApplicationRouteCandidate,
+  successFactorsHasUnprovenVacancySelector,
+  successFactorsModuleIdentity,
+} from '../../../../functions/src/lib/successFactorsRouteIdentity.js';
+
+export {
+  SUCCESS_FACTORS_HOST_RE,
+  successFactorsApplicationRouteCandidate,
+  successFactorsHasUnprovenVacancySelector,
+  successFactorsModuleIdentity,
+};
 
 export const ATS_BOARD_HOSTS = Object.freeze([
   {
@@ -1119,8 +1132,6 @@ function matchesPostingLink(value, text, job = {}) {
   const title = normalized(job.title);
   return title.length >= 8 && normalized(`${url.pathname} ${text}`).includes(title);
 }
-
-export const SUCCESS_FACTORS_HOST_RE = /(?:^|\.)(?:successfactors\.(?:com|eu|localhost)|sapsf\.(?:com|eu)|jobs\.sap\.com)$/i;
 
 function sameHostSearchUrl(pageUrl, job = {}) {
   try {

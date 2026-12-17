@@ -79,7 +79,7 @@ import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenant
 import { POSTING_BINDING_STATUS, resolvePostingBinding } from './posting-binding.mjs';
 import { installPortalReplayFence } from './replay-fence.mjs';
 import { isBlankPageUrl } from './navigation-url.mjs';
-import { SUCCESS_FACTORS_HOST_RE } from './ats-recognize.mjs';
+import { SUCCESS_FACTORS_HOST_RE, successFactorsApplicationRouteCandidate, successFactorsHasUnprovenVacancySelector, successFactorsModuleIdentity } from './ats-recognize.mjs';
 import { supportingDocumentRole } from './document-role.mjs';
 import { pageFingerprint, pageReader } from './page-decision.mjs';
 import { accountAfterRejectedPassword, reserveOrBusyHandoff } from './accountDeposit.mjs';
@@ -940,40 +940,6 @@ function hasResendVerificationControl(snapshot = {}) {
       .some((value) => RESEND_VERIFICATION_RE.test(String(value || '')))));
 }
 
-// The resolver proves career_job_req_id. No native evidence equates job or
-// jobid to that requisition, even when the values look numerically identical.
-function successFactorsHasUnprovenVacancySelector(url) {
-  return [...url.searchParams.keys()].some((key) => /^(?:job|jobid)$/i.test(key));
-}
-
-function successFactorsModuleIdentity(url) {
-  if (!url || !isSuccessFactorsPortalUrl(url) || url.username || url.password || url.hash
-    || successFactorsHasUnprovenVacancySelector(url)
-    // `/careers` is the module path some tenants publish in their own «Apply» links
-
-    || !['/career', '/careers'].includes(url.pathname.replace(/\/+$/, ''))) return null;
-  const valuesFor = (key) => [...url.searchParams.entries()]
-    .filter(([name]) => name.toLowerCase() === key)
-    .map(([, value]) => value);
-  const company = valuesFor('company');
-  const requisition = valuesFor('career_job_req_id');
-  const namespace = valuesFor('career_ns');
-  if (!(company.length === 1 && /^[a-z0-9][a-z0-9 _-]{0,99}$/i.test(company[0])
-    && requisition.length === 1 && /^[0-9]{1,20}$/.test(requisition[0])
-    // Older SuccessFactors job routes omit career_ns; an explicit requisition
-    // still makes that /career URL the application module. A present value
-    // must remain the application namespace, and duplicates stay ambiguous.
-    && (namespace.length === 0
-      || (namespace.length === 1 && namespace[0].toLowerCase() === 'job_application')))) return null;
-  return {
-    origin: url.origin,
-    path: url.pathname.replace(/\/+$/, ''),
-    company: company[0].toLowerCase(),
-    requisition: requisition[0],
-    namespace: namespace[0]?.toLowerCase() || 'job_application',
-  };
-}
-
 function isSuccessFactorsModuleRoute(url) {
   return Boolean(successFactorsModuleIdentity(url));
 }
@@ -1038,6 +1004,29 @@ function sameSuccessFactorsTenantContinuation(sourceUrl, targetUrl) {
     if (requisition.length && requisition[0] !== source.requisition) return false;
     if (namespace.length && namespace[0].toLowerCase() !== source.namespace) return false;
     return hasBoundIdentity;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Preserve a fail-closed guard scope when a SuccessFactors route candidate is
+ * ambiguous. This is not entry proof: mismatched IDs remain unknown, but a
+ * cross-host redirect must not erase the selected application route context.
+ */
+export function isPotentialSuccessFactorsRouteCandidate({ applyUrl, postingUrl } = {}) {
+  try {
+    const apply = new URL(String(applyUrl || ''));
+    if (!isSecureOrLocalhostUrl(apply) || apply.username || apply.password || apply.hash) return false;
+    if (successFactorsApplicationRouteCandidate(apply)) return true;
+    const applyId = /^\/talentcommunity\/apply\/([^/]+)\/?$/iu.exec(apply.pathname)?.[1];
+    if (!applyId) return false;
+    if (isSuccessFactorsPortalUrl(apply)) return true;
+    const posting = new URL(String(postingUrl || ''));
+    if (!isSecureOrLocalhostUrl(posting) || posting.username || posting.password || posting.hash
+      || posting.origin !== apply.origin) return false;
+    const postingId = /^(?:\/[a-zA-Z0-9%._-]+)?\/job\/[^/]+\/([^/]+)\/?$/iu.exec(posting.pathname)?.[1];
+    return Boolean(postingId);
   } catch {
     return false;
   }
@@ -2608,14 +2597,34 @@ function expectedPostingIdentity({ applyUrl = '', postingUrl = '', sourceProtoco
 }
 
 function controlPostingIdentity(control) {
-  const direct = POSTING_ID_FIELDS.flatMap((field) => {
-    const value = control?.[field];
+  const direct = [];
+  const seenFieldNames = new Set();
+  for (const [key, value] of Object.entries(control || {})) {
+    const field = POSTING_ID_FIELDS.find((candidate) => candidate.toLowerCase() === key.toLowerCase());
+    if (!field) continue;
+    const canonicalName = field.toLowerCase();
+    if (seenFieldNames.has(canonicalName)) return null;
+    seenFieldNames.add(canonicalName);
+    if (value === null || value === undefined || value === '') continue;
     const explicit = normalizedPostingIdentity(value);
-    return explicit ? [explicit] : postingIdentityMarkers(value);
-  });
+    if (explicit) direct.push(explicit);
+    else {
+      const extracted = postingIdentityMarkers(value);
+      if (!extracted.length) return null;
+      direct.push(...extracted);
+    }
+  }
   const context = [control?.vacancyContext, control?.section, control?.context].flatMap(postingIdentityMarkers);
   const markers = [...new Set([...direct, ...context].map(normalizedPostingIdentity).filter(Boolean))];
   return markers.length > 1 ? null : markers[0] || '';
+}
+
+function applicationEntryIdentityMatchesPosting(control, context = {}) {
+  const identity = controlPostingIdentity(control);
+  if (identity === null) return false;
+  if (!identity) return true;
+  const expectedIdentity = expectedPostingIdentity(context);
+  return Boolean(expectedIdentity && identity === expectedIdentity);
 }
 
 /**
@@ -2650,9 +2659,9 @@ function applicationEntryBelongsToPosting(control, {
   sourceProtocol = null,
   job = {},
 } = {}) {
+  if (!applicationEntryIdentityMatchesPosting(control, { applyUrl, postingUrl, sourceProtocol, job })) return false;
   const identity = controlPostingIdentity(control);
   const expectedIdentity = expectedPostingIdentity({ applyUrl, postingUrl, sourceProtocol, job });
-  if (identity === null || (identity && identity !== expectedIdentity)) return false;
   const href = String(control?.href || '').trim();
   if (href && samePortalRoute(href, applyUrl, applyUrl)) {
     try {
@@ -2886,6 +2895,7 @@ function isSuccessFactorsCustomPostingRoute(snapshot = {}, context = {}) {
 }
 
 function successFactorsCustomPostingControlBelongs(control, snapshot, context = {}) {
+  if (!applicationEntryIdentityMatchesPosting(control, context)) return false;
   const href = String(control?.href || '').trim();
   const moduleBound = successFactorsPostingRouteBound({
     targetUrl: context.applyUrl,
@@ -2926,6 +2936,7 @@ function successFactorsCustomPostingEntries(snapshot, context) {
   ].filter((control) => control?.ariaHidden !== true && control?.behindDialog !== true);
   const candidates = controls.filter((control) => !control?.disabled
     && startsApplication(control?.text || control?.label)
+    && applicationEntryIdentityMatchesPosting(control, context)
     && !socialApplicationEntry(control));
   // Career Site Builder also uses a button named "Bewerben" as a menu toggle.
   // Leave that existing disclosure flow to its stricter menu-owner checks.
@@ -2974,7 +2985,9 @@ export function applicationEntryControls(snapshot = {}, context = {}) {
   const controls = [
     ...(Array.isArray(snapshot.buttons) ? snapshot.buttons : []),
     ...(Array.isArray(snapshot.links) ? snapshot.links : []),
-  ].filter((control) => control?.ariaHidden !== true && control?.behindDialog !== true);
+  ].filter((control) => control?.ariaHidden !== true && control?.behindDialog !== true
+    && (!startsApplication(control?.text || control?.label)
+      || applicationEntryIdentityMatchesPosting(control, context)));
   // A third-party sign-in («Apply with LinkedIn») cannot be completed by the
   // runner. A social item of an opened Apply menu is never an entry, and an
   // own entry always wins over a social one that merely comes first.
@@ -15906,10 +15919,28 @@ export async function submitViaPortal(ctx) {
               || workdayJobRoute(ctx.applyUrl)?.requisitionSlug || portalJobKey(ctx.applyUrl, sourceProtocol) || ''),
             postingUrl: ctx.postingUrl || '',
             applyUrl: ctx.applyUrl || '',
+            // A paired public detail/apply route proves the selected SuccessFactors
+            // vacancy. It lets the agent reject same-host generic search routes
+            // even when the model supplies a visible href or form submit.
+            selectedPostingRoutePairVerified: isSuccessFactorsPostingEntry({
+              applyUrl: ctx.applyUrl,
+              postingUrl: ctx.postingUrl || ctx.postingRouteProof?.postingUrl || '',
+              postingRouteProof: ctx.postingRouteProof,
+            }),
+            selectedSuccessFactorsRouteCandidate: isPotentialSuccessFactorsRouteCandidate({
+              applyUrl: ctx.applyUrl,
+              postingUrl: ctx.postingUrl || ctx.postingRouteProof?.postingUrl || '',
+            }),
             spontaneous: isSpontaneousJob(ctx.job),
             diversionHint: applicationDiversionHint({ ...current, text: await pageText(page) }, diversionOptionsOf(ctx.job)),
             // The page IS the application page the posting itself names (declared apply URL) and asks for the position.
             designatedApplicationPage: isDesignatedGenericApplicationForm({ ...current, url: page.url() }, declaredApplyUrlsOf(ctx.job)),
+          },
+          publicAlertOnlyForPage: async targetPage => {
+            const targetSnapshot = await extractFields(targetPage, NAVIGATION).catch(() => null);
+            if (!targetSnapshot) return true;
+            return Boolean((targetSnapshot?.fields || []).length > 0
+              && publicJobDetailFieldsAreOnlyAlert(targetSnapshot));
           },
           reservedButtons,
           stopForAccountSurface: reservedButtons?.length ? null : shouldHandOffAccountSurface,

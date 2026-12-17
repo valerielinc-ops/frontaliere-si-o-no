@@ -1148,10 +1148,25 @@ describe('SuccessFactors anchor resolver and runner module identity agree', () =
     expect(successFactorsApplyUrlFromAnchors(page(`${clean}&career_ns=job_application`))).toBe('');
   });
 
+  it.each(['job', 'jobid'])('accepts a %s selector only when it matches the parsed requisition', (selector) => {
+    const matching = `${clean}&${selector}=4723`;
+    const conflicting = `${clean}&${selector}=4724`;
+    expect(successFactorsApplyUrlFromAnchors(page(matching))).toBe(matching);
+    expect(successFactorsApplyUrlFromAnchors(page(conflicting))).toBe('');
+  });
+
+  it('keeps duplicate or unknown vacancy selectors fail-closed', () => {
+    expect(successFactorsApplyUrlFromAnchors(page(`${clean}&job=4723&jobid=4723`))).toBe('');
+    expect(successFactorsApplyUrlFromAnchors(page(`${clean}&job=4723&Job=4723`))).toBe('');
+    expect(successFactorsApplyUrlFromAnchors(page(`${clean}&job=unknown`))).toBe('');
+  });
+
   it.each([
     clean,
     clean.replace('/careers', '/career'),
     clean.replace('ExampleP1', 'Example P1'),
+    `${clean}&job=4723`,
+    `${clean}&jobid=4723`,
   ])('every URL the resolver accepts is a module the runner can bind: %s', (url) => {
     const accepted = successFactorsApplyUrlFromAnchors(page(url));
     expect(accepted).not.toBe('');
