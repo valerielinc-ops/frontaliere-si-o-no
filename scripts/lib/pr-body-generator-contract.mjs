@@ -27,13 +27,12 @@ import { realpathSync } from 'node:fs';
  *      run). Il generatore emetteva `Closes` incondizionatamente → PR ROSSA IN
  *      PARTENZA. Successo reale due volte nello stesso giorno: #5848 e #5862.
  *
- *   3. `Closes` SU UNA ISSUE CHE UN MONITOR CHIUDE DA SÉ. Una issue
- *      `[crawler-health] <slug>: …` si chiude sulla MISURA, non sul merge:
- *      lo step «Close recovered crawler-health issues» di
- *      `crawler-health-monitor.yml` la risolve quando `data/crawler-health.json`
- *      dà `healthy`. `Closes` la chiudeva al merge del fix, prima che un crawl
- *      lo avesse eseguito; il monitor la riapriva alla misura dopo e il fixer
- *      ripartiva (2026-10-02/03: #10945, #10947, #10948, #11089).
+ *   3. `Closes` SU UNA ISSUE CHE UN MONITOR CHIUDE DA SÉ. Le issue
+ *      `[crawler-health] <slug>: …` si chiudono quando la misura del crawler
+ *      torna `healthy`; `Cloud Function error: <name>` si chiudono dopo una
+ *      lettura Cloud Logging completa e pulita. `Closes` prima del merge della
+ *      misura anticipa la prova e il monitor può riaprire la issue e rilanciare
+ *      il fixer (2026-10-02/03: #10945, #10947, #10948, #11089).
  *
  * La regola di aggregazione NON è riscritta qui: `isAggregate` arriva da
  * `scripts/ci/check-issue-already-resolved.mjs`, che è la stessa sorgente che
@@ -104,17 +103,21 @@ function labelNames(labels) {
 
 /**
  * Titoli delle issue che un monitor chiude da sé sulla misura, e che quindi un
- * merge non deve chiudere. Oggi una sola famiglia: `[crawler-health] <slug>: …`,
- * aperta e risolta da `crawler-health-monitor.yml` (step «Close recovered
- * crawler-health issues», che seleziona le aperte con lo stesso prefisso).
- * `tests/pr-body-closing-ref-monitor.test.ts` lega questa regex al filtro di
- * quello step: se lo step sparisce o cambia prefisso, il test diventa rosso.
+ * merge non deve chiudere. Le famiglie attive sono `[crawler-health] <slug>: …`,
+ * risolta da `crawler-health-monitor.yml`, e `Cloud Function error: <name>`,
+ * risolta da `cloud-function-error-issue-sync.mjs` dopo una lettura completa e
+ * pulita. `tests/pr-body-closing-ref-monitor.test.ts` lega ogni prefisso al
+ * relativo closer così `Addresses` non può diventare orfano.
  *
  * Si estende a un'altra famiglia SOLO quando il suo closer chiude davvero:
  * con `Addresses` e un closer che non chiude, la issue resterebbe aperta per
  * sempre.
  */
-export const MONITOR_OWNED_CLOSE_TITLE_RE = /^\[crawler-health\] /;
+export const CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE = /^\[crawler-health\] /;
+export const CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE = /^Cloud Function error: /;
+export const MONITOR_OWNED_CLOSE_TITLE_RE = new RegExp(
+  `^(?:${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
+);
 
 /**
  * La riga di chiusura che il generatore DEVE scrivere per questa issue:
@@ -171,10 +174,9 @@ export function closingRefFor(issue) {
       number: num,
       aggregate: false,
       reason:
-        'issue di un monitor che la chiude da sé sulla misura `healthy` '
-        + '(crawler-health-monitor.yml, step Close recovered crawler-health issues): '
-        + '`Closes` la chiuderebbe al merge, prima che un crawl abbia eseguito il fix; '
-        + 'il monitor la riaprirebbe.',
+        'issue di un monitor che la chiude da sé dopo una misura pulita '
+        + '(crawler-health oppure Cloud Function Errors Monitor): '
+        + '`Closes` la chiuderebbe al merge, prima che il monitor abbia misurato il codice corretto.',
     };
   }
 
