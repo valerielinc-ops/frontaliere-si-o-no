@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useId, useRef, useState, type MouseEvent, type MutableRefObject, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { AlertCircle, CreditCard, Loader2, ShieldCheck, X } from 'lucide-react';
 import { useTranslation, type Locale } from '@/services/i18n';
@@ -19,6 +19,10 @@ interface SumUpMountOptions {
   locale: string;
   country: 'CH';
   showFooter: boolean;
+  /** The page has its own pay button: SumUp's is hidden and the instance gets `submit()`. */
+  showSubmitButton?: boolean;
+  /** Present in the library, not documented: registers the card without SumUp's «save for future payments» switch. */
+  implicitCardConsent?: boolean;
   googlePay?: {
     merchantId: string;
     merchantName: string;
@@ -29,6 +33,7 @@ interface SumUpMountOptions {
 
 interface SumUpCardInstance {
   unmount?: () => void;
+  submit?: () => void;
 }
 
 interface SumUpCardApi {
@@ -55,7 +60,31 @@ export interface SumUpPaymentWidgetProps {
   onRetry?: () => void;
   /** The card form is on screen (SumUp `onLoad`). */
   onReady?: () => void;
+  /**
+   * `register`: a 0 € checkout that only saves the card (no Google Pay, no «save for future payments» switch).
+   * Default `pay`.
+   */
+  mode?: 'pay' | 'register';
+  /**
+   * The caller draws its own pay button: SumUp's button and footer are hidden and `submit` here calls the
+   * form's `submit()`. Used by the two-option offer; the error, retry and loading lines are then the caller's.
+   */
+  submitRef?: MutableRefObject<(() => void) | null>;
+  /** Title of the embedded frame; default «Choose a payment method». */
+  heading?: string;
+  /** Rendered under the card form of an embedded form with its own pay button (button, notes, errors). */
+  footer?: ReactNode;
+  /**
+   * Shortens SumUp's card form (one row for expiry and security code, no second title) with the `.sumup-compact`
+   * rules in index.css. If SumUp renames its markers the rules match nothing and the form stays as SumUp draws it.
+   */
+  compact?: boolean;
 }
+
+// Heights SumUp's form took on a phone when measured (17-12-2026): the skeleton holds the same height so the
+// page does not jump when the form appears (594 px up to 389 px of width, 496 px above; 300 px compact).
+const OWN_SUBMIT_FORM_HEIGHT_CLASS = 'min-h-[594px] min-[390px]:min-h-[496px]';
+const COMPACT_FORM_HEIGHT_CLASS = 'min-h-[300px]';
 
 /**
  * Embedded SumUp payment form shared by assisted applications and concierge.
@@ -76,7 +105,13 @@ export default function SumUpPaymentWidget({
   embedded = false,
   onRetry,
   onReady,
+  mode = 'pay',
+  submitRef,
+  heading,
+  footer,
+  compact = false,
 }: SumUpPaymentWidgetProps) {
+  const ownSubmit = Boolean(embedded && submitRef);
   const { t } = useTranslation();
   const generatedId = useId();
   const containerId = `sumup-card-${generatedId.replace(/:/g, '')}`;
@@ -122,6 +157,7 @@ export default function SumUpPaymentWidget({
     let cancelled = false;
     let card: SumUpCardInstance | null = null;
     setSdkLoading(true);
+    if (submitRef) submitRef.current = null;
 
     void loadSumUpPaymentWidgetResources()
       .then(({ googlePay }) => {
@@ -131,12 +167,15 @@ export default function SumUpPaymentWidget({
         card = sumUpCard.mount({
           id: containerId,
           checkoutId,
-          amount: (amountCents / 100).toFixed(2),
+          amount: (mode === 'register' ? 0 : amountCents / 100).toFixed(2),
           currency: 'EUR',
           locale: SUMUP_LOCALE[locale],
           country: 'CH',
-          showFooter: true,
-          ...(googlePay ? { googlePay } : {}),
+          showFooter: !ownSubmit,
+          ...(ownSubmit ? { showSubmitButton: false } : {}),
+          ...(mode === 'register' ? { implicitCardConsent: true } : {}),
+          // Saving a card is not a payment: no Google Pay on the registration.
+          ...(googlePay && mode === 'pay' ? { googlePay } : {}),
           onResponse: (type, body) => {
             if (!cancelled) responseRef.current(type, body);
           },
@@ -146,6 +185,7 @@ export default function SumUpPaymentWidget({
             readyRef.current?.();
           },
         });
+        if (submitRef) submitRef.current = () => { card?.submit?.(); };
       })
       .catch((error: unknown) => {
         if (!cancelled) {
@@ -156,9 +196,10 @@ export default function SumUpPaymentWidget({
 
     return () => {
       cancelled = true;
+      if (submitRef) submitRef.current = null;
       card?.unmount?.();
     };
-  }, [amountCents, checkoutId, containerId, locale]);
+  }, [amountCents, checkoutId, containerId, locale, mode, ownSubmit, submitRef]);
 
   const handleBackdropMouseDown = (event: MouseEvent<HTMLDivElement>) => {
     if (!busy && event.target === event.currentTarget) onClose();
@@ -179,13 +220,13 @@ export default function SumUpPaymentWidget({
         aria-describedby={embedded ? undefined : descriptionId}
         aria-busy={sdkLoading || busy}
         className={embedded
-          ? 'w-full min-w-0 rounded-stripe border border-edge bg-surface-alt p-2.5 sm:p-3'
+          ? 'w-full min-w-0 rounded-stripe border border-edge bg-surface-alt p-2 sm:p-3'
           : 'relative flex max-h-[min(760px,calc(100dvh-1rem))] w-full max-w-lg flex-col overflow-hidden rounded-t-xl border border-edge bg-surface shadow-stripe-lg sm:max-h-[calc(100dvh-3rem)] sm:rounded-stripe'}
       >
         {embedded ? (
           <header className="mb-2 flex min-w-0 items-center gap-2">
             <CreditCard className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-            <h3 className="font-display text-sm font-semibold text-heading">{t('jobBoard.assisted.paymentMethods')}</h3>
+            <h3 className="font-display text-sm font-semibold text-heading">{heading || t('jobBoard.assisted.paymentMethods')}</h3>
             <span className="ml-auto text-xs font-medium text-subtle">SumUp</span>
           </header>
         ) : (
@@ -225,8 +266,11 @@ export default function SumUpPaymentWidget({
         )}
 
         <div className={embedded ? 'min-h-0' : 'min-h-0 flex-1 overflow-y-auto px-4 pb-5 pt-4 sm:px-6 sm:pb-6'}>
-          <div className={embedded ? 'rounded-stripe border border-edge bg-surface p-2.5 sm:p-3' : 'rounded-stripe border border-edge bg-surface-alt p-3 sm:p-4'}>
-            <div className="relative min-h-[240px]" aria-busy={sdkLoading}>
+          <div className={ownSubmit
+            ? 'overflow-hidden rounded-stripe bg-surface'
+            : embedded ? 'rounded-stripe border border-edge bg-surface p-2.5 sm:p-3' : 'rounded-stripe border border-edge bg-surface-alt p-3 sm:p-4'}
+          >
+            <div className={ownSubmit ? `relative ${sdkLoading ? (compact ? COMPACT_FORM_HEIGHT_CLASS : OWN_SUBMIT_FORM_HEIGHT_CLASS) : ''}` : 'relative min-h-[240px]'} aria-busy={sdkLoading}>
               {sdkLoading && (
                 <div
                   className="absolute inset-0 space-y-3 rounded-stripe bg-surface-alt p-3"
@@ -240,12 +284,16 @@ export default function SumUpPaymentWidget({
               )}
               <div
                 id={containerId}
-                className={sdkLoading ? 'min-h-[240px] opacity-0' : 'min-h-[240px] opacity-100 transition-opacity duration-200'}
+                className={(compact ? 'sumup-compact ' : '') + (ownSubmit
+                  ? (sdkLoading ? 'opacity-0' : 'opacity-100 transition-opacity duration-200')
+                  : sdkLoading ? 'min-h-[240px] opacity-0' : 'min-h-[240px] opacity-100 transition-opacity duration-200')}
               />
             </div>
           </div>
 
-          {error && (
+          {ownSubmit && footer}
+
+          {!ownSubmit && error && (
             <div
               role="alert"
               aria-live="assertive"
@@ -256,7 +304,7 @@ export default function SumUpPaymentWidget({
             </div>
           )}
 
-          {error && onRetry && (
+          {!ownSubmit && error && onRetry && (
             <button
               type="button"
               onClick={onRetry}
@@ -268,21 +316,21 @@ export default function SumUpPaymentWidget({
             </button>
           )}
 
-          {(sdkLoading || busy) && (
+          {!ownSubmit && (sdkLoading || busy) && (
             <p role="status" aria-live="polite" className="mt-4 flex items-center justify-center gap-2 rounded-stripe bg-accent-subtle/40 px-3 py-2.5 text-sm text-subtle">
               <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
               {t('jobBoard.assisted.paidLoading')}
             </p>
           )}
 
-          <div className="mt-3 flex items-start gap-2 border-t border-edge pt-3 text-xs leading-relaxed text-muted">
+          {!ownSubmit && <div className="mt-3 flex items-start gap-2 border-t border-edge pt-3 text-xs leading-relaxed text-muted">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
             <p>
               <span className="font-semibold text-subtle">SumUp</span>
               {' · '}
               {t('jobBoard.assisted.priceNote')}
             </p>
-          </div>
+          </div>}
         </div>
       </div>
     </div>

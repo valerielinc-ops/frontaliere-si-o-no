@@ -84,11 +84,13 @@ describe('load-rc-env shouldMaskRcValue', () => {
 
   it('exempts the known plain-word switches and nothing else', () => {
     expect([...PLAIN_WORD_RC_KEYS].sort()).toEqual([
+      'APPLICATION_CONTACTS',
       'ASSISTED_APPLICATION_AGENT_NAVIGATION',
       'ASSISTED_APPLICATION_DOCX_INPLACE',
       'ASSISTED_APPLICATION_DOSSIER_MODE',
       'ASSISTED_APPLICATION_PDF_RENDERER',
       'ASSISTED_APPLICATION_PLAN_REUSE',
+      'ASSISTED_APPLICATION_STYLE_LINT',
       'DECISION_USE_CRAWLER',
       'DECISION_USE_INBOX',
       'DECISION_USE_PORTAL_PAGE',

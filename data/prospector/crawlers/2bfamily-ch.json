@@ -1,0 +1,23 @@
+{
+  "companyKey": "2bfamily-ch",
+  "companyName": "2B-Visions AG",
+  "companyHost": "2bfamily.ch",
+  "verifiedEmployerDomain": "2bfamily.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.2bfamily.ch/jobs/offene-stellen/kochkoechin-bistro-live-weinfelden"
+  ],
+  "detailTemplate": "/jobs/offene-stellen/kochkoechin-bistro-live-weinfelden",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Koch:Köchin Bistro Live"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-17T12:52:47.136Z",
+  "candidateKey": "2b-visions@weinfelden"
+}
