@@ -2381,7 +2381,6 @@ export async function collectSpecListingRows(spec, runtime, validateUrl) {
     // direct response unless it proves that it contains more vacancies.
     if (spec.rescueOnPartialListing === true
       && candidates.length > 0
-      && !page.servedFromResidentialStore
       && runtime.disableWafProxy !== true
       && typeof runtime.browserFetchImpl === 'function') {
       const browserBody = await tryBrowserRescue(effectiveSeedUrl, runtime);

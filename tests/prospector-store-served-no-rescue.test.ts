@@ -11,7 +11,7 @@ import {
 } from '../scripts/lib/residential-store-gate.mjs';
 import { clearPoliteFetchStateForTests, politeFetch } from '../scripts/lib/prospector/polite-fetch.mjs';
 import { createSpecUrlPolicy } from '../scripts/lib/prospector/public-fetch-policy.mjs';
-import { runSpecInProduction } from '../scripts/lib/prospector/spec-crawler.mjs';
+import { fetchRuntimePage, runSpecInProduction } from '../scripts/lib/prospector/spec-crawler.mjs';
 
 // A page served from the residential page-store was read by a residential IP: when its listing is empty the
 // clean-IP rescue (Jina, browser) from the VM cannot see more, so it must not be attempted. Without the store,
@@ -164,7 +164,7 @@ describe('empty listing rescue and the residential page-store', () => {
     expect(h.jinaFetchImpl).toHaveBeenCalledTimes(1);
   });
 
-  it('the partial-listing browser rescue is skipped on a complete-store page and kept without the store', async () => {
+  it('the partial-listing browser rescue is kept on a complete-store page: the store may hold only a subset of the vacancies', async () => {
     const partialSpec = { ...SPEC, rescueOnEmptyListing: false, rescueOnPartialListing: true, sampleVacancyCount: 3 };
     const makeNetwork = () => vi.fn(async (input: string) => {
       const url = String(input);
@@ -186,7 +186,7 @@ describe('empty listing rescue and the residential page-store', () => {
     setResidentialStoreGate(gate());
     const withStore = vi.fn(async () => LISTING);
     await run(makeNetwork(), withStore);
-    expect(withStore).not.toHaveBeenCalled();
+    expect(withStore).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -216,5 +216,41 @@ describe('the store-served signal comes from the residential layer, not from the
     const served = await fetched(SEED);
     expect(await served.text()).toBe('listing');
     expect(isCompleteStoreResponse(served)).toBe(false);
+  });
+
+  it('the flag survives the real path: stored redirect chain, withNetworkTimeout adapter and fetchRuntimePage', async () => {
+    const entries = [
+      buildPageStoreEntry({ method: 'GET', url: `${SITE}/robots.txt`, status: 404, text: '', contentType: 'text/html' }),
+      buildPageStoreEntry({ method: 'GET', url: `${SITE}/jobs/acme-old`, status: 301, text: '', contentType: 'text/html', location: SEED }),
+      buildPageStoreEntry({ method: 'GET', url: SEED, status: 200, text: 'listing', contentType: 'text/html' }),
+    ];
+    writePageStoreFiles({ stageDir: dir, member: 'acme-example', family: 'http', fetchedAt: FETCHED_AT, complete: true, requests: 3, entries });
+    setResidentialStoreGate(gate());
+    const urlPolicy = policy();
+    const network = vi.fn(async () => plain(SEED, 'from network'));
+    const runtime = { fetchImpl: network, sleepImpl: async () => {}, retries: 0 };
+
+    const page = await fetchRuntimePage(`${SITE}/jobs/acme-old`, urlPolicy, runtime as never);
+
+    expect(page).toMatchObject({ ok: true, body: 'listing', servedFromResidentialStore: true });
+    expect(network).not.toHaveBeenCalled();
+    await urlPolicy.dispatcher.close();
+  });
+
+  it('a redirect read from the store that lands on a page the store lacks is not flagged', async () => {
+    const entries = [
+      buildPageStoreEntry({ method: 'GET', url: `${SITE}/robots.txt`, status: 404, text: '', contentType: 'text/html' }),
+      buildPageStoreEntry({ method: 'GET', url: `${SITE}/jobs/acme-old`, status: 301, text: '', contentType: 'text/html', location: SEED }),
+    ];
+    writePageStoreFiles({ stageDir: dir, member: 'acme-example', family: 'http', fetchedAt: FETCHED_AT, complete: true, requests: 2, entries });
+    setResidentialStoreGate(gate());
+    const urlPolicy = policy();
+    const network = vi.fn(async () => plain(SEED, 'from network'));
+
+    const page = await fetchRuntimePage(`${SITE}/jobs/acme-old`, urlPolicy, { fetchImpl: network, sleepImpl: async () => {}, retries: 0 } as never);
+
+    expect(page.body).toBe('from network');
+    expect(page).not.toHaveProperty('servedFromResidentialStore');
+    await urlPolicy.dispatcher.close();
   });
 });
