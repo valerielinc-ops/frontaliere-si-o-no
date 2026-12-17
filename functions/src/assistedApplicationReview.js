@@ -48,6 +48,7 @@ import { getReviewTokenSecret, verifyReviewToken } from './assistedApplicationRe
 import { talentPoolConsentActive } from './assistedApplicationRetention.js';
 import { answerConfirmationSnapshotsFor, answerOriginsForQuestions, loadRunnerAnswerContext, orderQuestionAnswerContext, resolveAnswerCommunicationLocale } from './assistedApplicationAnswerEvidence.js';
 import { answerContractRequiredDetails, normalizeAnswerCommunicationLocale } from './assistedApplicationAnswerConfirmation.js';
+import { answerMemoryProposals, loadAnswerMemory, rememberFreeAnswers } from './assistedApplicationAnswerMemory.js';
 import { answerRevision, answerRevisionsFor, answerRevisionText, candidateEditFlow, candidateEditSnapshot, candidateReviewFlow, candidateVisibleAnswers, sameCandidateEditSnapshot } from './assistedApplicationEditSnapshot.js';
 import { ORDER_QUESTION_ANSWER_EVIDENCE_VERSION } from './assistedApplicationCandidateEdits.js';
 import { followupRefFor } from './assistedApplicationFollowup.js';
@@ -404,7 +405,7 @@ export function sendReviewResponse(res, { status, body, file, noStore }) {
 }
 
 export function buildReviewPayload({ order, orderId = '', flow, draft, round, coverLetterUrl, tailoredCvUrl = null, inPlaceCvUrl = null, originalCvUrl = null, documentUrls = {}, keptDocuments = null, submission = {}, answerEvidence = [],
-  communicationLocale = order?.locale || 'it', editSnapshotSecret = '', nowMs = Date.now(), visibleAnswers = null }) {
+  communicationLocale = order?.locale || 'it', editSnapshotSecret = '', nowMs = Date.now(), visibleAnswers = null, answerMemory = null }) {
   const locale = normalizeAnswerCommunicationLocale(communicationLocale)
     || normalizeAnswerCommunicationLocale(order?.locale) || 'it';
   const current = Number(flow?.round) || 1;
@@ -424,8 +425,15 @@ export function buildReviewPayload({ order, orderId = '', flow, draft, round, co
   const visibleQuestions = askedQuestions;
   const answerOrigins = answerOriginsForQuestions({ questions: askedQuestions, answers, answerEvidence, flow: candidateFlow });
   const confirmationFlow = { ...candidateFlow, answerOrigins };
+  // The candidate's own earlier answer to the same general question (assistedApplicationAnswerMemory.js): a proposal
+  // already filled in and editable, with its origin; never for a question that has an answer, a CV proposal or a platform one.
+  const remembered = answerMemory
+    ? answerMemoryProposals({ memory: answerMemory, userId: order?.userId, questions: visibleQuestions, locale, order, draft, answers, nowMs })
+    : {};
   const questions = visibleQuestions.map((question) => {
     const view = { ...questionView(question, nowMs, draft?.factSources?.text || ''),
+      ...(remembered[question.id] && !defaults[question.id] && !String(question.suggestedAnswer ?? '').trim()
+        ? { suggestedAnswer: remembered[question.id].answer, answerFromMemory: { savedAt: remembered[question.id].savedAt } } : {}),
       ...(defaults[question.id] ? { answeredByPlatform: true, answerProvenance: platformAnswerProvenance(defaults[question.id]) } : {}),
       // An answer the CV gives (owner decisions 2026-11-10) is shown as the proposal it is, with the CV
       // passages it rests on; a plausible description has none of its own.
@@ -1016,10 +1024,12 @@ export async function handleAssistedApplicationReview(req, deps) {
       ]);
       // One projection for what the page shows and for the revisions its save is compared with.
       const visibleAnswers = candidateVisibleAnswers({ orderId, order, flow, draft, runnerContext, nowMs });
+      const answerMemory = deps.answerMemory === true && draft?.questions?.length
+        ? await loadAnswerMemory({ db: deps.db, userId: order?.userId }) : null;
       const payload = buildReviewPayload({ order, orderId, flow: reviewFlow, draft, round, coverLetterUrl, tailoredCvUrl, inPlaceCvUrl, originalCvUrl, documentUrls, keptDocuments, submission,
         answerEvidence: runnerContext.answerEvidence,
         communicationLocale: normalizeAnswerCommunicationLocale(runnerContext.communicationLocale)
-          || normalizeAnswerCommunicationLocale(order?.locale) || 'it', editSnapshotSecret: authorization.reviewSecret, nowMs, visibleAnswers });
+          || normalizeAnswerCommunicationLocale(order?.locale) || 'it', editSnapshotSecret: authorization.reviewSecret, nowMs, visibleAnswers, answerMemory });
       return { status: 200, body: { ...payload,
         // What each shown answer is stored as now: the save tells a newer answer from another tab
         // apart from a technical write, which never touches these values.
@@ -1204,6 +1214,14 @@ export async function handleAssistedApplicationReview(req, deps) {
         answerQuestionSnapshots: suppliedSnapshots, answerSnapshotQuestions: visibleQuestions, confirmedAnswerOrigins: confirmedOrigins,
         answerSuggestionDismissals, nowMs, answerActor: 'candidate', communicationLocale, requireAnswerContracts: deps.requireAnswerContracts === true,
         readAnswers: storedAnswers });
+      // A convenience, never a condition of the save: a failure here leaves the answers saved.
+      if (deps.answerMemory === true) {
+        try {
+          await rememberFreeAnswers({ db: deps.db, orderId, order, questions: visibleQuestions, answers, locale: communicationLocale, draft, nowMs });
+        } catch (error) {
+          console.warn('[assistedApplicationReview] answer memory not saved', orderId, String(error?.message || error).slice(0, 120));
+        }
+      }
     }
     const postalPacket = flow?.postalSubmission?.enabled === true
       ? postalPacketReadiness({ order, orderId, flow, draft })

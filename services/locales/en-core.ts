@@ -1405,6 +1405,7 @@ const enCore: Record<string, string> = {
  'jobBoard.assisted.review.answerFrom.decision.same_employer_consent': "consent limited to this employer",
  'jobBoard.assisted.review.answerFrom.decision.plausible_deduction': "plausible deduction from your CV and the job ad",
  'jobBoard.assisted.review.answerDraftEvidence': "CV passages selected for this draft",
+ 'jobBoard.assisted.review.answerFromMemory': "Your answer from {date}: we reused it because the question is the same. Edit it if needed, then save.",
  'jobBoard.assisted.review.answerDraftMissing': "To complete the answer, add",
  'jobBoard.assisted.review.originalPortalQuestion': "Portal original text",
  'jobBoard.assisted.review.yes': "Yes",

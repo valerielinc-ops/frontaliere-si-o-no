@@ -103,6 +103,8 @@ export interface ReviewQuestion {
   /** Optional answer draft with CV passages selected by the generator; never saved until the candidate saves it. */
   suggestedAnswer?: string | null;
   answerEvidence?: string[];
+  /** The proposal is the candidate's own answer to the same general question on an earlier application (savedAt: ms). */
+  answerFromMemory?: { savedAt: number };
   /** One fact the CV does not contain and the candidate can add to complete the draft. */
   answerMissingDetail?: string | null;
   /** The rule checked as the candidate types (functions/src/lib/answerRules.js). */

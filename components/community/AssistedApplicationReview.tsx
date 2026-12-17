@@ -58,6 +58,14 @@ function formatDeadline(ms: number | null, locale: string): string {
   }
 }
 
+function formatSavedDate(ms: number, locale: string): string {
+  try {
+    return new Intl.DateTimeFormat(INTL[locale] || 'it-CH', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Zurich' }).format(new Date(ms));
+  } catch {
+    return new Date(ms).toISOString().slice(0, 10);
+  }
+}
+
 function CopyButton({ value, label }: { value: string; label: string }) {
   const [copied, setCopied] = useState(false);
   return (
@@ -173,7 +181,12 @@ function QuestionField({ question, value, onChange, disabled, error, locale, sav
           aria-invalid={error ? true : undefined}
         />
       )}
-      {question.suggestedAnswer && !savedAnswer && showingSuggestion && !question.answeredByPlatform && (
+      {question.answerFromMemory && showingSuggestion && (
+        <span role="note" className="mt-1 block text-xs font-normal text-subtle" data-answer-provenance="memory">
+          {t('jobBoard.assisted.review.answerFromMemory', { date: formatSavedDate(question.answerFromMemory.savedAt, locale) })}
+        </span>
+      )}
+      {question.suggestedAnswer && !savedAnswer && showingSuggestion && !question.answeredByPlatform && !question.answerFromMemory && (
         <span className="mt-1 block text-xs font-normal text-subtle">{t('jobBoard.assisted.review.answerDraftNotice')}</span>
       )}
       {question.answerEvidence?.length && showingSuggestion ? (
