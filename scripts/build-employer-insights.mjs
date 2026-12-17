@@ -254,27 +254,37 @@ function unwrapList(raw) {
   return [];
 }
 
-export function loadJsonJobs() {
+function* iterateJsonJobs() {
   const monolith = ['data/jobs.json', 'public/data/jobs.json']
     .map((relative) => path.join(ROOT, relative))
     .find((candidate) => fs.existsSync(candidate));
-  if (monolith) return unwrapList(readJsonFile(monolith));
+  if (monolith) {
+    yield* unwrapList(readJsonFile(monolith));
+    return;
+  }
 
   const directories = [
     path.join(ROOT, 'data', 'jobs', 'by-crawler'),
     path.join(ROOT, 'data', 'jobs', 'expired', 'by-crawler'),
   ];
-  const jobs = [];
+  let count = 0;
   for (const directory of directories) {
     if (!fs.existsSync(directory)) continue;
     for (const file of fs.readdirSync(directory).filter((name) => name.endsWith('.json')).sort()) {
       // Agency jobs held out of publication for translation live in the
       // slices but never in the assembled dataset this fallback stands in for.
-      try { jobs.push(...excludeHeldFromPublication(unwrapList(JSON.parse(fs.readFileSync(path.join(directory, file), 'utf8'))))); } catch { /* one broken slice is residual input */ }
+      try {
+        const jobs = excludeHeldFromPublication(unwrapList(JSON.parse(fs.readFileSync(path.join(directory, file), 'utf8'))));
+        count += jobs.length;
+        yield* jobs;
+      } catch { /* one broken slice is residual input */ }
     }
   }
-  if (!jobs.length) throw new Error('job dataset not found');
-  return jobs;
+  if (!count) throw new Error('job dataset not found');
+}
+
+export function loadJsonJobs() {
+  return [...iterateJsonJobs()];
 }
 
 export function loadCompanyRegistry() {
@@ -285,6 +295,16 @@ export function loadCompanyRegistry() {
   } catch { return []; }
 }
 
+// Keep only the fields used for identity resolution and the emitted reports.
+// Copy only fields present in the input so a sparse newer record does not
+// erase information carried by an older record for the same stable job ID.
+const INSIGHTS_JOB_FIELDS = [
+  'companyKey', 'company', 'companySlug', 'companySlugs', 'previousCompanySlugs',
+  'previousCompanySlugsByLocale', 'slug', 'slugByLocale', 'previousSlugs',
+  'previousSlugsByLocale', 'title', 'titleByLocale', 'canton', 'location',
+  'status', 'statusAtEvent', 'currentStatus', 'statusHistory',
+];
+
 function mergeJobs(jobs) {
   const byId = new Map();
   for (const raw of jobs || []) {
@@ -292,23 +312,26 @@ function mergeJobs(jobs) {
     const canonicalSlug = normalizeText(raw.slug) || normalizeText(raw.slugByLocale?.it);
     const id = normalizeText(raw.id || raw.jobId || raw.providerId) || `${normalizeAlias(raw.companyKey || raw.company)}:${normalizeAlias(canonicalSlug)}`;
     if (!id || id.endsWith(':')) continue;
+    const job = { id };
+    for (const key of INSIGHTS_JOB_FIELDS) {
+      if (Object.hasOwn(raw, key)) job[key] = raw[key];
+    }
     const previous = byId.get(id);
     if (!previous) {
-      byId.set(id, { ...raw, id });
+      byId.set(id, job);
       continue;
     }
     // Read-side union of two in-memory copies of the same job: built as a
     // fresh object so no persisted job's slug fields are mutated (#5157 guard).
     byId.set(id, {
       ...previous,
-      ...raw,
-      id,
+      ...job,
       previousSlugs: [...new Set([...(previous.previousSlugs || []), ...(raw.previousSlugs || [])])],
       slugByLocale: { ...(previous.slugByLocale || {}), ...(raw.slugByLocale || {}) },
       previousSlugsByLocale: { ...(previous.previousSlugsByLocale || {}), ...(raw.previousSlugsByLocale || {}) },
     });
   }
-  return [...byId.values()];
+  return byId.values();
 }
 
 function jobAliases(job) {
@@ -375,7 +398,7 @@ export function buildIdentityCatalog(inputJobs = [], inputCompanies = []) {
   }
 
   for (const sourceJob of jobs) {
-    const jobId = normalizeText(sourceJob.id || sourceJob.jobId || sourceJob.providerId) || `${normalizeAlias(sourceJob.companyKey || sourceJob.company)}:${normalizeAlias(sourceJob.slug)}`;
+    const jobId = sourceJob.id;
     const companyKey = normalizeAlias(sourceJob.companyKey || sourceJob.company);
     if (!jobId || !companyKey) continue;
     const job = {
@@ -422,7 +445,7 @@ export function buildIdentityCatalog(inputJobs = [], inputCompanies = []) {
 
 /** Compatibility name for scripts that used the old loader during diagnosis. */
 export function loadJobMaps() {
-  return buildIdentityCatalog(loadJsonJobs(), loadCompanyRegistry());
+  return buildIdentityCatalog(iterateJsonJobs(), loadCompanyRegistry());
 }
 
 function field(row, name, index) {
@@ -543,7 +566,10 @@ function compareTechnicalDuplicateRows(candidate, current) {
  * no provider identifier is an emission-id substitute.
  */
 export function collapseTechnicalDuplicates(inputRows = []) {
-  const rows = inputRows.map(normalizeEventRow);
+  return collapseNormalizedTechnicalDuplicates(inputRows.map(normalizeEventRow));
+}
+
+function collapseNormalizedTechnicalDuplicates(rows) {
   const keptByKey = new Map();
   const kept = [];
   const removedRows = [];
@@ -557,7 +583,7 @@ export function collapseTechnicalDuplicates(inputRows = []) {
     const dedupKey = row.emissionId ? `emission:${row.emissionId}` : '';
     if (!dedupKey) {
       dedupUnavailable += count;
-      kept.push({ ...row, observed: count });
+      kept.push(row);
       observed += count;
       continue;
     }
@@ -835,8 +861,8 @@ export function aggregateEmployerEvents(inputRows = [], { catalog, window, sourc
   const invalidTimestampRows = normalizedRows.filter((row) => !row.timestamp);
   const windowRows = normalizedRows
     .filter((row) => row.timestamp && inWindow(row.timestamp, effectiveWindow));
-  const deduped = collapseTechnicalDuplicates(windowRows);
-  const invalidTimestampDeduped = collapseTechnicalDuplicates(invalidTimestampRows);
+  const deduped = collapseNormalizedTechnicalDuplicates(windowRows);
+  const invalidTimestampDeduped = collapseNormalizedTechnicalDuplicates(invalidTimestampRows);
   const states = new Map();
   const residuals = residualLedger();
   for (const sourceRow of invalidTimestampDeduped.rows) {
@@ -1499,8 +1525,8 @@ function d18AggregateSourceRows(inputRows, {
   const invalidTimestampRows = normalized.filter((row) => !row.timestamp);
   const outsideWindowRows = normalized.filter((row) => row.timestamp && !isWithinD18Window(row.timestamp, requestedWindow));
   const windowRows = normalized.filter((row) => row.timestamp && isWithinD18Window(row.timestamp, requestedWindow));
-  const invalidTimestampDeduped = collapseTechnicalDuplicates(invalidTimestampRows);
-  const deduped = collapseTechnicalDuplicates(windowRows);
+  const invalidTimestampDeduped = collapseNormalizedTechnicalDuplicates(invalidTimestampRows);
+  const deduped = collapseNormalizedTechnicalDuplicates(windowRows);
   const surfaceLedger = d18SurfaceLedger();
   const addRawSurface = (row, amount) => d18SurfaceAmount(surfaceLedger, d18Surface(row), 'rawObserved', amount);
   for (const row of [...invalidTimestampRows, ...windowRows]) addRawSurface(row, row.observed);
@@ -2917,11 +2943,16 @@ export async function queryGa4EventRows(
     includeCurrentDate,
   });
   const queryHash = sha256(stableJson({ ...firstBody, offset: 0 }));
-  const rawRows = [];
+  const rows = [];
   let totalRows = null;
   let offset = 0;
   let pages = 0;
   let dataLossFromOtherRow = false;
+  let returned = 0;
+  let identityRows = 0;
+  let identityObserved = 0;
+  let emissionRows = 0;
+  let emissionIdObserved = 0;
 
   while (true) {
     const data = await report({
@@ -2938,7 +2969,18 @@ export async function queryGa4EventRows(
     }
     dataLossFromOtherRow ||= data?.metadata?.dataLossFromOtherRow === true;
     const pageRows = Array.isArray(data?.rows) ? data.rows : [];
-    rawRows.push(...pageRows);
+    for (const row of normalizeGa4EventRows(pageRows, { includeEmissionId })) {
+      rows.push(row);
+      returned += row.observed;
+      if (row.employerKey) {
+        identityRows += 1;
+        identityObserved += row.observed;
+      }
+      if (row.emissionId) {
+        emissionRows += 1;
+        emissionIdObserved += row.observed;
+      }
+    }
     pages += 1;
     offset += pageRows.length;
 
@@ -2947,13 +2989,7 @@ export async function queryGa4EventRows(
     if (totalRows === null && pageRows.length < pageSize) break;
   }
 
-  totalRows ??= rawRows.length;
-  const rows = normalizeGa4EventRows(rawRows, { includeEmissionId });
-  const returned = rows.reduce((sum, row) => sum + row.observed, 0);
-  const identityRows = rows.filter((row) => row.employerKey);
-  const identityObserved = identityRows.reduce((sum, row) => sum + row.observed, 0);
-  const emissionRows = rows.filter((row) => row.emissionId);
-  const emissionIdObserved = emissionRows.reduce((sum, row) => sum + row.observed, 0);
+  totalRows ??= offset;
   const firstCompleteIdentityAt = includeEmissionId
     ? findFirstCompleteGa4IdentityAt(rows, window)
     : undefined;
@@ -2970,12 +3006,12 @@ export async function queryGa4EventRows(
       pages,
       truncated: dataLossFromOtherRow || rows.length < totalRows,
       dataLossFromOtherRow,
-      identityRows: identityRows.length,
+      identityRows,
       identityObserved,
       emissionIdDimensionRequested: includeEmissionId,
-      emissionIdRows: emissionRows.length,
+      emissionIdRows: emissionRows,
       emissionIdObserved,
-      emissionIdMissingRows: Math.max(0, rows.length - emissionRows.length),
+      emissionIdMissingRows: Math.max(0, rows.length - emissionRows),
       emissionIdMissingObserved: Math.max(0, returned - emissionIdObserved),
       ...(includeEmissionId ? { firstCompleteIdentityAt } : {}),
       queryHash,
@@ -3040,15 +3076,18 @@ function scopeGa4EmissionEvidence(result, window) {
  */
 export async function queryGa4EmissionEvidence(window, options = {}) {
   const queryOptions = { ...options, includeEmissionId: true };
-  const initial = scopeGa4EmissionEvidence(
-    await queryGa4EventRows(window, queryOptions),
-    window,
-  );
-  const firstCompleteIdentityAt = initial.coverage?.firstCompleteIdentityAt;
-  const firstCompleteTime = Date.parse(firstCompleteIdentityAt || '');
-  const requestedFrom = Date.parse(window?.from || '');
-  if (!Number.isFinite(firstCompleteTime) || !Number.isFinite(requestedFrom) || firstCompleteTime <= requestedFrom) {
-    return { result: initial, window };
+  let firstCompleteIdentityAt;
+  {
+    const initial = scopeGa4EmissionEvidence(
+      await queryGa4EventRows(window, queryOptions),
+      window,
+    );
+    firstCompleteIdentityAt = initial.coverage?.firstCompleteIdentityAt;
+    const firstCompleteTime = Date.parse(firstCompleteIdentityAt || '');
+    const requestedFrom = Date.parse(window?.from || '');
+    if (!Number.isFinite(firstCompleteTime) || !Number.isFinite(requestedFrom) || firstCompleteTime <= requestedFrom) {
+      return { result: initial, window };
+    }
   }
 
   const narrowedWindow = d18ReportWindow({
@@ -3648,6 +3687,12 @@ async function writeDocuments(docs) {
   return result.documentsWritten;
 }
 
+function reportHeap(phase) {
+  const { heapUsed, rss } = process.memoryUsage();
+  const mib = (bytes) => Math.round(bytes / (1024 * 1024));
+  console.log(`Employer Insights memory (${phase}): heap=${mib(heapUsed)} MiB, rss=${mib(rss)} MiB`);
+}
+
 async function main() {
   const source = arg('--source', null);
   if (!source) throw new Error('--source is required (posthog or ga4)');
@@ -3657,7 +3702,7 @@ async function main() {
   if (replayPath && (arg('--to', null) || arg('--from', null) || arg('--days', null))) {
     throw new Error('--replay uses the frozen window from the replay payload');
   }
-  const replay = replayPath ? loadEmployerInsightsReplay(replayPath, source) : null;
+  let replay = replayPath ? loadEmployerInsightsReplay(replayPath, source) : null;
   const runMode = replay ? 'replay' : 'live';
   const d18JsonOutputPath = arg('--d18-json-out', null);
   const d18IncludeApplications = hasFlag('--d18-include-applications');
@@ -3722,12 +3767,16 @@ async function main() {
     }
   }
 
-  const catalog = buildIdentityCatalog(loadJsonJobs(), loadCompanyRegistry());
-  const applicationRecords = replay
+  let catalog = loadJobMaps();
+  reportHeap('catalog ready');
+  let applicationRecords = replay
     ? replay.applicationRecords
     : hasFlag('--apply') ? await loadApplicationRecords() : null;
   const windows = replay ? [['primary', primaryWindow]] : [['primary', primaryWindow], ...[...additional.entries()]];
-  const builds = [];
+  let docs = [];
+  let primaryCoverage;
+  let primaryResultForD18 = null;
+  const additionalByCompany = new Map();
   for (const [label, window] of windows) {
     const queried = replay
       ? replay.sources[source]
@@ -3742,15 +3791,10 @@ async function main() {
     if (!replay && source === 'ga4' && queried.coverage.identityObserved <= 0) {
       throw new Error(`GA4 employer identity feed unavailable for ${window.from} → ${window.to}`);
     }
+    reportHeap(`${label} query ready`);
     const evidence = hasFlag('--apply')
       ? aggregateApplicationEvidence(applicationRecords, { window, catalog })
       : emptyApplicationEvidence();
-    builds.push({ label, window, queried, evidence });
-  }
-
-  const primary = builds[0];
-  const additionalByCompany = new Map();
-  for (const { label, window, queried, evidence } of builds.slice(1)) {
     const documents = buildInsightsDocuments({
       eventRows: queried.rows,
       catalog,
@@ -3761,35 +3805,33 @@ async function main() {
       queryCoverage: queried.coverage,
       onlyCompanyKey: arg('--company', null),
     });
-    for (const document of documents) {
-      if (!additionalByCompany.has(document.companyKey)) additionalByCompany.set(document.companyKey, {});
-      additionalByCompany.get(document.companyKey)[label] = selectWindowSummary(document);
+    if (label === 'primary') {
+      docs = documents;
+      primaryCoverage = queried.coverage;
+      if (d18JsonOutputPath && !replay) primaryResultForD18 = queried;
+    } else {
+      for (const document of documents) {
+        if (!additionalByCompany.has(document.companyKey)) additionalByCompany.set(document.companyKey, {});
+        additionalByCompany.get(document.companyKey)[label] = selectWindowSummary(document);
+      }
     }
+    reportHeap(`${label} aggregation ready`);
   }
-  const docs = buildInsightsDocuments({
-    eventRows: primary.queried.rows,
-    catalog,
-    window: primary.window,
-    applicationEvidence: primary.evidence,
-    generatedAt: now,
-    source,
-    queryCoverage: primary.queried.coverage,
-    onlyCompanyKey: arg('--company', null),
-  });
   for (const document of docs) {
     const views = additionalByCompany.get(document.companyKey);
     if (views && Object.keys(views).length) document.additionalWindows = views;
   }
 
+  let d18Payload;
   if (d18JsonOutputPath) {
-    const d18Window = d18ReportWindow(primary.window);
+    const d18Window = d18ReportWindow(primaryWindow);
     let d18EvidenceWindow = replay?.measurementWindow
       || (source === 'ga4' ? d18LiveEvidenceWindow(d18Window, now) : d18CurrentEvidenceWindow(d18Window))
       || d18Window;
-    let d18Ga4Result = replay ? replay.sources.ga4 || null : source === 'ga4' ? primary.queried : null;
+    let d18Ga4Result = replay ? replay.sources.ga4 || null : source === 'ga4' ? primaryResultForD18 : null;
     let d18Ga4EvidenceResult = null;
     let d18Ga4EvidenceUnavailableReason = null;
-    let d18PosthogResult = replay ? replay.sources.posthog || null : source === 'posthog' ? primary.queried : null;
+    let d18PosthogResult = replay ? replay.sources.posthog || null : source === 'posthog' ? primaryResultForD18 : null;
     let ga4UnavailableReason = 'GA4 query non eseguita';
     let posthogUnavailableReason = 'PostHog backup non interrogato';
 
@@ -3846,7 +3888,8 @@ async function main() {
       : d18IncludeApplications && !Array.isArray(applicationRecords)
       ? await loadApplicationRecords()
       : applicationRecords;
-    const d18Payload = buildD18PayloadFromQuerySnapshots({
+    reportHeap('D18 queries ready');
+    d18Payload = buildD18PayloadFromQuerySnapshots({
       window: d18Window,
       generatedAt: now,
       catalog,
@@ -3863,12 +3906,22 @@ async function main() {
       ga4EvidenceUnavailableReason: d18Ga4EvidenceUnavailableReason,
       measurementWindow: replay ? d18EvidenceWindow : d18Window,
     });
+  }
+  // The output payloads own their summaries. Release source rows and raw
+  // application records and the catalog before serializing the output.
+  catalog = null;
+  primaryResultForD18 = null;
+  replay = null;
+  applicationRecords = null;
+  if (d18Payload) {
+    reportHeap('D18 payload validated');
     const d18Artifact = boundD18Artifact(d18Payload);
     writeJsonAtomically(d18JsonOutputPath, d18Artifact, { space: 0 });
     console.log(`D18 JSON written to ${d18JsonOutputPath}.`);
     console.log(`D18 regimes: GA4 ${d18Payload.sourceRegimes.ga4.status}; PostHog ${d18Payload.sourceRegimes.posthog.status}.`);
     console.log(`D18 evidence: ${d18Payload.evidence.status} (${runMode}); GA4 emission_id ${d18Payload.evidence.ga4.emissionId.status}.`);
     if (d18Payload.evidence.blockers.length) console.log(`D18 blockers: ${d18Payload.evidence.blockers.join(' | ')}`);
+    d18Payload = null;
   }
 
   const jsonOutputPath = arg('--json-out', null);
@@ -3877,14 +3930,14 @@ async function main() {
       documents: docs,
       generatedAt: now,
       source,
-      window: primary.window,
-      queryCoverage: primary.queried.coverage,
+      window: primaryWindow,
+      queryCoverage: primaryCoverage,
     });
     writeJsonAtomically(jsonOutputPath, payload);
     console.log(`Dry-run JSON written to ${jsonOutputPath}.`);
   }
 
-  console.log(`Built insights for ${docs.length} companies (window ${primary.window.from} → ${primary.window.to}).`);
+  console.log(`Built insights for ${docs.length} companies (window ${primaryWindow.from} → ${primaryWindow.to}).`);
   console.log(`Coverage: observed ${docs[0]?.coverage.observed || 0}, attributed ${docs[0]?.coverage.attributed || 0}, residual ${docs[0]?.coverage.residualTotal || 0}, technical duplicates removed ${docs[0]?.coverage.technicalDuplicatesRemoved || 0}.`);
   const sample = arg('--company', null) ? docs.find((doc) => doc.companyKey === normalizeAlias(arg('--company'))) : docs[0];
   if (sample) console.log('SAMPLE:', JSON.stringify(sample, null, 1).slice(0, 1800));

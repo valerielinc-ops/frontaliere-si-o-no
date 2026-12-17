@@ -779,6 +779,44 @@ describe('allow-list sparse: il codice caricato deve essere materializzato', () 
     expect(allowListsVerified).toBeGreaterThanOrEqual(30);
   }, TIMEOUT);
 
+  it('nessuna allow-list sparse lascia fuori codice che il job carica o apre per nome', () => {
+    // Prima di questo test il verifier girava solo da riga di comando: #21511 ha
+    // fatto importare a `locale-router.js` `build-plugins/shared/weeklyEmployersRoutes.mjs`
+    // e le allow-list di `post-deploy-validate-dist.yml` (fast-gate) e di
+    // `license-audit.yml` non lo materializzavano. Il primo ha tenuto rosse 5 run
+    // consecutive di `deploy-publish.yml` (ERR_MODULE_NOT_FOUND nello step
+    // "Build non-IT sitemap family bridge evidence"), con la CI della PR verde.
+    // Ora l'import che esce da un'allow-list rende rossa la PR che lo introduce.
+    const { allowListProblems } = verifyCheckoutProfiles();
+    expect(allowListProblems).toEqual([]);
+  }, TIMEOUT);
+
+  it('il fast-gate del publisher materializza tutto il codice che carica, non solo i suoi entry point', () => {
+    const doc = YAML.parse(
+      fs.readFileSync(path.join(WF_DIR, 'post-deploy-validate-dist.yml'), 'utf8'),
+      { logLevel: 'silent' },
+    );
+    const checkout = doc.jobs['fast-gate'].steps.find((st: any) => String(st?.uses).startsWith('actions/checkout@'));
+    const lines = String(checkout.with['sparse-checkout']).split('\n').map((l: string) => l.trim()).filter(Boolean);
+    const entries = [
+      'scripts/ci/publisher-fast-gate.mjs',
+      'scripts/ci/build-sitemap-family-bridge-evidence.mjs',
+    ];
+    expect(uncoveredAllowListCode(lines, entries, { cone: false })).toEqual([]);
+
+    // L'elenco che ha rotto 5 run (49551857795 ... 49795011763): stesso job
+    // senza le due righe aggiunte da #21904. Il guard deve nominarle entrambe.
+    const OLD_FAST_GATE_LIST = lines.filter((l: string) => ![
+      'build-plugins/shared/weeklyEmployersRoutes.mjs',
+      'scripts/lib/retired-job-postings.mjs',
+    ].includes(l.replace(/^\//, '')));
+    expect(OLD_FAST_GATE_LIST.length).toBe(lines.length - 2);
+    expect(uncoveredAllowListCode(OLD_FAST_GATE_LIST, entries, { cone: false }).sort()).toEqual([
+      'build-plugins/shared/weeklyEmployersRoutes.mjs',
+      'scripts/lib/retired-job-postings.mjs',
+    ]);
+  }, TIMEOUT);
+
   it('decide la corrispondenza con git, sintassi non-cone e cone', () => {
     const paths = ['scripts/x.mjs', 'scripts/ci/y.mjs', 'nested/scripts/z.mjs', 'build-plugins/a.mjs', 'root.json'];
     // non-cone: `scripts/` vale a ogni profondita', una negazione ancorata toglie.

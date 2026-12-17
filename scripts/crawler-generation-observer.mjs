@@ -461,6 +461,12 @@ async function prepareGitSource(repository, manifests, sentinel) {
       },
     };
   } catch (error) {
+    // The reason code is all the report carries; the git stderr (credentials stripped) is what
+    // makes a `source_fetch_failed` diagnosable from the run log.
+    const stderr = typeof error?.stderr === 'string' ? error.stderr : '';
+    const detail = (stderr.trim() || String(error?.message ?? error)).replace(/\s*\r?\n\s*/g, ' | ')
+      .replace(/(https?:\/\/)[^\s/@]+@/gi, '$1***@').slice(-600);
+    process.stderr.write(`crawler-generation-observer: source preparation failed (${error?.code ?? 'git'}): ${detail}\n`);
     return {
       status: 'infrastructure_error',
       sourceCommit: null,

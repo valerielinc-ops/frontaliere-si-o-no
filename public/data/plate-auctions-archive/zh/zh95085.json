@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "zh-43932",
+      "sourceKey": "ZH",
+      "sourceRecordId": "43932",
+      "canton": "Zurigo",
+      "platePrefix": "ZH",
+      "plateNumber": "95085",
+      "normalizedPlate": "ZH95085",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 1560,
+      "bidCount": 62,
+      "endsAt": "2026-12-16T18:00:00.000Z",
+      "closedAt": "2026-12-16T18:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion.stva.zh.ch/de/?plate_sub_type=&plate_type=car",
+      "officialDetailUrl": "https://www.auktion.stva.zh.ch/de/auction/43932",
+      "sourceFetchedAt": "2026-12-16T17:16:07.241Z",
+      "lastVerifiedAt": "2026-12-16T17:16:07.241Z",
+      "firstSeenAt": "2026-12-10T14:31:06.000Z",
+      "lastSeenAt": "2026-12-16T17:16:07.241Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "dbe5cd6aba0f"
+    }
+  ]
+}

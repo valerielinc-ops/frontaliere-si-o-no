@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "sh-69985",
+      "sourceKey": "SH",
+      "sourceRecordId": "69985",
+      "canton": "Sciaffusa",
+      "platePrefix": "SH",
+      "plateNumber": "21177",
+      "normalizedPlate": "SH21177",
+      "listingType": "auction",
+      "vehicleType": "trailer",
+      "auctionStatus": "closed",
+      "currentBidChf": 100,
+      "bidCount": 0,
+      "endsAt": "2026-12-16T21:00:00.000Z",
+      "closedAt": "2026-12-16T21:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion-stva.sh.ch/de/",
+      "officialDetailUrl": "https://www.auktion-stva.sh.ch/de/auction/69985",
+      "sourceFetchedAt": "2026-12-16T17:14:37.202Z",
+      "lastVerifiedAt": "2026-12-16T17:14:37.202Z",
+      "firstSeenAt": "2026-12-10T14:29:38.283Z",
+      "lastSeenAt": "2026-12-16T17:14:37.202Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "669f8ef9c4e9"
+    }
+  ]
+}

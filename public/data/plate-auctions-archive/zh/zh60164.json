@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "zh-43923",
+      "sourceKey": "ZH",
+      "sourceRecordId": "43923",
+      "canton": "Zurigo",
+      "platePrefix": "ZH",
+      "plateNumber": "60164",
+      "normalizedPlate": "ZH60164",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 1080,
+      "bidCount": 45,
+      "endsAt": "2026-12-16T18:00:00.000Z",
+      "closedAt": "2026-12-16T18:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion.stva.zh.ch/de/?plate_sub_type=&plate_type=car",
+      "officialDetailUrl": "https://www.auktion.stva.zh.ch/de/auction/43923",
+      "sourceFetchedAt": "2026-12-16T17:16:07.241Z",
+      "lastVerifiedAt": "2026-12-16T17:16:07.241Z",
+      "firstSeenAt": "2026-12-10T14:31:06.000Z",
+      "lastSeenAt": "2026-12-16T17:16:07.241Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "fc67a7d14050"
+    }
+  ]
+}

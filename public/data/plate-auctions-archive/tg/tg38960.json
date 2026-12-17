@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109900",
+      "sourceKey": "TG",
+      "sourceRecordId": "109900",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "38960",
+      "normalizedPlate": "TG38960",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 600,
+      "bidCount": 0,
+      "endsAt": "2026-12-16T18:00:00.000Z",
+      "closedAt": "2026-12-16T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109900",
+      "sourceFetchedAt": "2026-12-15T10:07:09.160Z",
+      "lastVerifiedAt": "2026-12-15T10:07:09.160Z",
+      "firstSeenAt": "2026-12-03T07:18:22.940Z",
+      "lastSeenAt": "2026-12-15T10:07:09.160Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "eb56a8bbecb4"
+    }
+  ]
+}

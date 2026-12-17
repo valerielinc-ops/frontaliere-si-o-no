@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "zh-43916",
+      "sourceKey": "ZH",
+      "sourceRecordId": "43916",
+      "canton": "Zurigo",
+      "platePrefix": "ZH",
+      "plateNumber": "39360",
+      "normalizedPlate": "ZH39360",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 1260,
+      "bidCount": 28,
+      "endsAt": "2026-12-16T18:00:00.000Z",
+      "closedAt": "2026-12-16T18:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion.stva.zh.ch/de/?plate_sub_type=&plate_type=car",
+      "officialDetailUrl": "https://www.auktion.stva.zh.ch/de/auction/43916",
+      "sourceFetchedAt": "2026-12-16T17:16:07.241Z",
+      "lastVerifiedAt": "2026-12-16T17:16:07.241Z",
+      "firstSeenAt": "2026-12-10T14:31:06.000Z",
+      "lastSeenAt": "2026-12-16T17:16:07.241Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "6bbe7a175e34"
+    }
+  ]
+}

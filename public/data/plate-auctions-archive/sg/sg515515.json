@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "sg-6774",
+      "sourceKey": "SG",
+      "sourceRecordId": "6774",
+      "canton": "San Gallo",
+      "platePrefix": "SG",
+      "plateNumber": "515515",
+      "normalizedPlate": "SG515515",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 710,
+      "startingPriceChf": 300,
+      "bidCount": 11,
+      "minimumIncrementChf": 10,
+      "endsAt": "2026-12-16T18:30:00.000Z",
+      "closedAt": "2026-12-16T18:30:00.000Z",
+      "officialAuctionUrl": "https://egov.stva.sg.ch/ecari-auction/ui/app/init",
+      "officialDetailUrl": "https://egov.stva.sg.ch/ecari-auction/ui/app/details/app?id=6774",
+      "sourceFetchedAt": "2026-12-16T17:14:37.198Z",
+      "lastVerifiedAt": "2026-12-16T17:14:37.198Z",
+      "firstSeenAt": "2026-12-09T20:53:57.143Z",
+      "lastSeenAt": "2026-12-16T17:14:37.198Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "a971e6fc4176"
+    }
+  ]
+}

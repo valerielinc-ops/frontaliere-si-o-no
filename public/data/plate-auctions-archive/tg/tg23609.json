@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-110074",
+      "sourceKey": "TG",
+      "sourceRecordId": "110074",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "23609",
+      "normalizedPlate": "TG23609",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 600,
+      "bidCount": 1,
+      "endsAt": "2026-12-16T18:00:00.000Z",
+      "closedAt": "2026-12-16T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110074",
+      "sourceFetchedAt": "2026-12-16T17:15:11.918Z",
+      "lastVerifiedAt": "2026-12-16T17:15:11.918Z",
+      "firstSeenAt": "2026-12-09T20:54:28.871Z",
+      "lastSeenAt": "2026-12-16T17:15:11.918Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "0b6b480b2bbd"
+    }
+  ]
+}

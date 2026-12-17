@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109898",
+      "sourceKey": "TG",
+      "sourceRecordId": "109898",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "22316",
+      "normalizedPlate": "TG22316",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 600,
+      "bidCount": 1,
+      "endsAt": "2026-12-16T18:00:00.000Z",
+      "closedAt": "2026-12-16T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109898",
+      "sourceFetchedAt": "2026-12-16T17:15:11.918Z",
+      "lastVerifiedAt": "2026-12-16T17:15:11.918Z",
+      "firstSeenAt": "2026-12-03T07:18:22.940Z",
+      "lastSeenAt": "2026-12-16T17:15:11.918Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "40dbb1cd0833"
+    }
+  ]
+}
