@@ -22,7 +22,7 @@ function matches(record: Record<string, any> | undefined, path: string, operator
 function proposalProfile(userId: string, status: 'pending' | 'working' | 'done' = 'pending', patch = {}) {
   return {
     userId,
-    applicationImportAuthorization: { version: PROFILE_APPLICATION_IMPORT_VERSION },
+    applicationImportAuthorization: { version: PROFILE_APPLICATION_IMPORT_VERSION, confirmedAt: now - 100 },
     proposalRefresh: {
       scheduledAt: now - 100,
       attempts: status === 'working' ? 1 : 0,
@@ -167,13 +167,16 @@ it('makes overlapping ticks a fast no-op while the global lease is held', async 
   });
 
   const first = dispatchCandidateProposalRefreshBatch({ db, run, now });
-  await entered;
-  await expect(dispatchCandidateProposalRefreshBatch({ db, run, now })).resolves.toEqual({
-    acquired: false, scanned: 0, processed: 0, failed: 0, stale: 0,
-  });
-  expect(run).toHaveBeenCalledTimes(CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE);
-  expect(peak).toBe(CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE);
-  unblock();
+  try {
+    await vi.waitFor(() => expect(enteredCount).toBe(CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE), { timeout: 1_000 });
+    await expect(dispatchCandidateProposalRefreshBatch({ db, run, now })).resolves.toEqual({
+      acquired: false, scanned: 0, processed: 0, failed: 0, stale: 0,
+    });
+    expect(run).toHaveBeenCalledTimes(CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE);
+    expect(peak).toBe(CANDIDATE_PROPOSAL_REFRESH_BATCH_SIZE);
+  } finally {
+    unblock();
+  }
   await expect(first).resolves.toMatchObject({ acquired: true, scanned: 4, processed: 4 });
 });
 
