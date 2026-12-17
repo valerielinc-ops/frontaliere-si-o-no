@@ -42,6 +42,12 @@ const DIRECT_CRAWLER_BROWSER_FILES = [
   'scripts/lib/ticino-comuni-crawler.mjs',
 ];
 
+// Gradini voluti che aprono Chromium semplice: l'unico `launchChromium(` ammesso, nel solo ramo del gradino indicato.
+// Il resto del file deve comunque passare da `launchStealthOrChromium` (alten: gradino `browser-primary`).
+const DELIBERATE_PLAIN_CHROMIUM_TIER: Record<string, RegExp> = {
+  'scripts/update-alten-jobs.mjs': /if \(tier === 'chromium-plain'\) \{\s*return launchChromium\(/g,
+};
+
 beforeEach(() => {
   process.env.JOBS_CRAWLER_RETRY_BASE_MS = '0';
 });
@@ -261,7 +267,10 @@ describe('createBrowser user agent', () => {
 describe('direct crawler launch coverage', () => {
   it('routes every direct crawler browser through the CloakBrowser-aware entrypoint', () => {
     for (const relativePath of DIRECT_CRAWLER_BROWSER_FILES) {
-      const source = readFileSync(resolve(process.cwd(), relativePath), 'utf8');
+      const raw = readFileSync(resolve(process.cwd(), relativePath), 'utf8');
+      const allowed = DELIBERATE_PLAIN_CHROMIUM_TIER[relativePath];
+      if (allowed) expect(raw.match(allowed)?.length, `${relativePath}: un solo gradino chromium-plain`).toBe(1);
+      const source = allowed ? raw.replace(allowed, 'if (tier === "chromium-plain") { return PLAIN_TIER(') : raw;
       expect(source, relativePath).not.toMatch(/\blaunchChromium\s*\(/);
       expect(source, relativePath).toMatch(/\blaunchStealthOrChromium\s*\(/);
       expect(source, relativePath).toMatch(/purpose:\s*['"]crawler['"]/);

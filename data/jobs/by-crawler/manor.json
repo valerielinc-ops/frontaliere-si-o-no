@@ -4831,9 +4831,9 @@
       "slug": "head-of-retail-media-100-manor-ag-basel-a1284369e4",
       "slugByLocale": {
         "it": "head-of-retail-media-100-manor-ag-basel-a1284369e4",
-        "en": "manor-head-of-retail-media-100-basel",
-        "de": "manor-head-of-retail-media-100-basel",
-        "fr": "manor-head-of-retail-media-100-basel"
+        "en": "manor-head-of-retail-media-100-basel-0r202q",
+        "de": "manor-head-of-retail-media-100-basel-0r202q",
+        "fr": "manor-head-of-retail-media-100-basel-0r202q"
       },
       "titleByLocale": {
         "en": "Head of Retail Media 100%",
@@ -4864,20 +4864,19 @@
       "firstSeenAt": "2026-09-04T13:38:05.738Z",
       "previousSlugsByLocale": {
         "en": [
-          "manor-head-of-retail-media-100-basel-0r202q"
+          "manor-head-of-retail-media-100-basel"
         ],
         "de": [
-          "manor-head-of-retail-media-100-basel-0r202q"
+          "manor-head-of-retail-media-100-basel"
         ],
         "fr": [
-          "manor-head-of-retail-media-100-basel-0r202q"
+          "manor-head-of-retail-media-100-basel"
         ],
         "it": [
           "manor-head-of-retail-media-100-basel"
         ]
       },
       "previousSlugs": [
-        "manor-head-of-retail-media-100-basel-0r202q",
         "manor-head-of-retail-media-100-basel"
       ]
     },
@@ -8517,12 +8516,12 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-trice-in-service-60-manor-ag-emmen",
+      "slug": "addetto-a-al-servizio-60-manor-ag-emmen",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-service-60-manor-ag-emmen",
-        "en": "manor-mitarbeiter-in-service-60-emmen",
+        "it": "addetto-a-al-servizio-60-manor-ag-emmen",
+        "en": "service-employee-60-manor-ag-emmen",
         "de": "manor-mitarbeiter-in-service-60-emmen",
-        "fr": "manor-mitarbeiter-in-service-60-emmen"
+        "fr": "employe-e-de-service-60-manor-ag-emmen-8fea84"
       },
       "titleByLocale": {
         "it": "Addetto/a al servizio 60%",
@@ -8531,7 +8530,6 @@
         "fr": "Employé·e de service 60%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-01e74ed2309c",
       "salaryMin": 41400,
       "salaryMax": 51900,
@@ -8554,9 +8552,19 @@
       "firstSeenAt": "2026-11-17T08:44:46.154Z",
       "previousSlugsByLocale": {
         "it": [
+          "manor-mitarbeiter-in-service-60-emmen",
+          "collaboratore-trice-in-service-60-manor-ag-emmen"
+        ],
+        "en": [
+          "manor-mitarbeiter-in-service-60-emmen"
+        ],
+        "fr": [
           "manor-mitarbeiter-in-service-60-emmen"
         ]
-      }
+      },
+      "previousSlugs": [
+        "collaboratore-trice-in-service-60-manor-ag-emmen"
+      ]
     },
     {
       "title": "Responsable secteur (Charcuterie & Fromages) 100%",
@@ -8753,7 +8761,6 @@
         "fr": "Collaborateur·rice en logistique 100%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-cd18620ab6f0",
       "salaryMin": 69500,
       "salaryMax": 106000,
