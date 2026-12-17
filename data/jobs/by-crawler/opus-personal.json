@@ -1028,7 +1028,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "hochbauzeichner-in-efz-region-sg-st-gallen-opus-personal-ch",
         "disegnatore-trice-edile-efz-opus-personal-ag-zweigniederlassung-altdorf-sg-st-gallen",
@@ -2431,7 +2430,7 @@
       "slugByLocale": {
         "it": "ponteggiatore-trice-opus-personal-ag-zweigniederlassung-altdorf-luzern",
         "en": "scaffolder-opus-personal-ag-zweigniederlassung-altdorf-luzern",
-        "de": "polybauer-in-opus-personal-ag-zweigniederlassung-altdorf-luzern",
+        "de": "polybauer-in-lu-luzern-opus-personal-ch",
         "fr": "monteur-monteuse-d-echafaudages-opus-personal-ag-zweigniederlassung-altdorf-luzern"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
@@ -2518,7 +2517,7 @@
         ],
         "de": [
           "polybauer-in-region-lu-luzern-opus-personal-ch",
-          "polybauer-in-lu-luzern-opus-personal-ch"
+          "polybauer-in-opus-personal-ag-zweigniederlassung-altdorf-luzern"
         ],
         "fr": [
           "polybatisseur-euse-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern",
@@ -9250,7 +9249,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-mechaniker-maschinenbediener-konventionell-a-efz-100-be-bern-opus"
@@ -9950,12 +9948,12 @@
     },
     {
       "id": "opus-personal-764a5d86310a",
-      "slug": "schaler-in-lu-luzern-opus-personal-ch",
+      "slug": "casseriere-a-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
       "slugByLocale": {
         "de": "schaler-in-lu-luzern-opus-personal-ch",
-        "it": "schaler-in-lu-luzern-opus-personal-ch",
-        "en": "schaler-in-lu-luzern-opus-personal-ch",
-        "fr": "schaler-in-lu-luzern-opus-personal-ch"
+        "it": "casseriere-a-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
+        "en": "formworker-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
+        "fr": "coffreur-euse-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -10001,7 +9999,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -10018,7 +10015,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:18:06.299Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:18:06.299Z"
+      "firstSeenAt": "2026-12-16T23:18:06.299Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schaler-in-lu-luzern-opus-personal-ch"
+        ],
+        "en": [
+          "schaler-in-lu-luzern-opus-personal-ch"
+        ],
+        "fr": [
+          "schaler-in-lu-luzern-opus-personal-ch"
+        ]
+      }
     },
     {
       "id": "opus-personal-90c318d24d61",
@@ -11740,12 +11748,12 @@
     },
     {
       "id": "opus-personal-ef1a0d65d0f9",
-      "slug": "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch",
+      "slug": "pittore-trice-m-f-d-a-tempo-determinato-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
       "slugByLocale": {
         "de": "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch",
-        "it": "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch",
-        "en": "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch",
-        "fr": "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch"
+        "it": "pittore-trice-m-f-d-a-tempo-determinato-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
+        "en": "painter-m-f-d-temporary-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
+        "fr": "peintre-h-f-d-temporaire-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -11791,7 +11799,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -11808,7 +11815,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:18:06.283Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:18:06.283Z"
+      "firstSeenAt": "2026-12-16T23:18:06.283Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch"
+        ],
+        "en": [
+          "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch"
+        ],
+        "fr": [
+          "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch"
+        ]
+      }
     },
     {
       "id": "opus-personal-251e5eb31bd8",

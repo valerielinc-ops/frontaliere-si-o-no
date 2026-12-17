@@ -41,6 +41,8 @@ export const PUBLIC_CONFIG_KEYS = [
   // Google-issued public merchant identifier required by the SumUp widget's
   // Google Pay button; unlike a payment/API secret it must reach the browser.
   'SUMUP_GOOGLE_PAY_MERCHANT_ID',
+  // Candidatura spontanea: `on` shows the channels and opens the order; the server reads the same key. Off by default.
+  'SPONTANEOUS_APPLICATIONS',
   // Legacy jobgate-v4 controls are retained for cached clients; Remote Config
   // pins these clients to Spotlight after v5 ships.
   'JOBGATE_EXPERIMENT_ARMS',

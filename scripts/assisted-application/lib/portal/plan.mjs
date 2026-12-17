@@ -2068,6 +2068,25 @@ export function valueFitsField(field, value, candidate = null) {
  * known value win over the planner in the wrong control. Without it the field
  * is decided as any other (the planner's value if it fits, else a question).
  */
+// A second, middle or other name is not the one the identity holds.
+const OPTIONAL_IDENTITY_SECONDARY_NAME_RE = /\b(?:middle[\s_-]*names?|(?:second[oa]?|seconde|zweit\w*|weitere\w*|deuxi[èe]me|autres?|altri|segundo)[\s_-]*(?:nome|nomi|name|names|vorname\w*|pr[ée]noms?|nombre\w*))\b/i;
+
+/**
+ * An optional field the rules also answer from the identity: the candidate's own phone, e-mail, first or last name, however
+ * the page captions it («firstName», «email», «Cellulare»). Free-text fields only, never one that belongs to another person
+ * (referee, emergency contact, employer), never a second name, never what the portal already shows.
+ */
+function isOptionalIdentityAnswer(field, answer) {
+  if (answer?.source !== 'identity' || !String(answer.value ?? '').trim()) return false;
+  if (isChoiceField(field) || isCheckboxField(field) || isFileField(field) || field?.options?.length) return false;
+  const label = String(field?.label || '');
+  if (OPTIONAL_IDENTITY_SECONDARY_NAME_RE.test(label)) return false;
+  if (NON_CANDIDATE_NAME_RE.test(`${label} ${[field?.context, field?.section, field?.autocomplete].filter(Boolean).join(' ')}`)) return false;
+  return questionTopic(label, field?.context || '', field) === 'phone'
+    || FIRST_NAME_FIELD_RE.test(label) || LAST_NAME_FIELD_RE.test(label) || isPairedLastNameField(field)
+    || (IDENTITY_EMAIL_RE.test(label) && expectedValueShape(field) === 'email');
+}
+
 export function candidateAnswerForField(candidate, field, options = {}) {
   const known = rawCandidateAnswerForField(candidate, field, options);
   if (!known || known.value === undefined || known.value === null || !String(known.value).trim()) return known;
@@ -2812,7 +2831,7 @@ export function guardPlan(plan, fields, candidate = null, { errors = [] } = {}) 
       && phoneFieldRequiresDigitsOnly(field, errors)
       && Boolean(String(field.value || '').trim())
       && /\D/.test(String(field.value || '').trim());
-    if ((!effectiveRequired(field) && !exactHistoricalPermitAnswer && !phoneDigitsRecovery) || answered.has(field.id)
+    if ((!effectiveRequired(field) && !exactHistoricalPermitAnswer && !phoneDigitsRecovery && !isOptionalIdentityAnswer(field, answer)) || answered.has(field.id)
       || (holdsValue(field) && !exactHistoricalPermitAnswer && !phoneDigitsRecovery)
       || (rejectedActionFields.has(field.id) && !exactHistoricalPermitAnswer)) continue;
     if (!answer) continue;

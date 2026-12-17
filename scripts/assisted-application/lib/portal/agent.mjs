@@ -275,7 +275,7 @@ export async function waitForAiSnapshot(page, { wait = false, deadline = Infinit
   return null;
 }
 
-async function settledApplicationEntryUrl(page) {
+async function settledApplicationEntryUrl(page, { spontaneous = false } = {}) {
   if (!page || page.isClosed?.()) return '';
   if (isBlankPageUrl(page.url()) && typeof page.waitForURL === 'function') {
     await page.waitForURL(url => !isBlankPageUrl(url.href), {
@@ -290,7 +290,7 @@ async function settledApplicationEntryUrl(page) {
     page.title?.().catch(() => '') || '',
     aiSnapshot(page).catch(() => ''),
   ]);
-  return applicationDestinationDiversionHint({ title, url: current, text: snapshot }) ? '' : current;
+  return applicationDestinationDiversionHint({ title, url: current, text: snapshot }, { spontaneous }) ? '' : current;
 }
 
 /** Preserve link targets and useful refs, omit bare images, and cut to SNAPSHOT_CHARS. */
@@ -1561,9 +1561,9 @@ export async function completeWithAgent({
       });
       if (result.ok && result.applicationEntry) {
         enteredApplicationEntry = true;
-        enteredApplicationEntryUrl = await settledApplicationEntryUrl(activePage) || enteredApplicationEntryUrl;
+        enteredApplicationEntryUrl = await settledApplicationEntryUrl(activePage, { spontaneous: posting?.spontaneous === true }) || enteredApplicationEntryUrl;
       } else if (result.ok && continuesApplication) {
-        enteredApplicationEntryUrl = await settledApplicationEntryUrl(activePage) || enteredApplicationEntryUrl;
+        enteredApplicationEntryUrl = await settledApplicationEntryUrl(activePage, { spontaneous: posting?.spontaneous === true }) || enteredApplicationEntryUrl;
       }
       if (result.error === 'language_answer_requires_candidate') {
         const contextText = boundedPortalContext(action.context);
