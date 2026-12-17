@@ -13,11 +13,16 @@ const mocks = vi.hoisted(() => ({
   track: vi.fn(),
   pathFor: vi.fn(),
   localeReads: vi.fn(),
+  readThrows: false,
 }));
 
 vi.mock('@/services/firebase', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/firebase')>()),
-  getPublicConfigValue: vi.fn(async (key: string) => (key === 'PASTE_LINK_APPLICATION' ? mocks.switchValue : null)),
+  getPublicConfigValue: vi.fn((key: string) => {
+    if (key !== 'PASTE_LINK_APPLICATION') return Promise.resolve(null);
+    if (mocks.readThrows) throw new Error('no config');
+    return Promise.resolve(mocks.switchValue);
+  }),
 }));
 vi.mock('@/services/router', async (importOriginal) => {
   const original = await importOriginal<typeof import('@/services/router')>();
@@ -86,6 +91,7 @@ function renderOffer(overrides: Partial<ComponentProps<typeof AssistedApplicatio
 }
 
 beforeEach(() => {
+  mocks.readThrows = false;
   mocks.switchValue = 'on';
   mocks.locale = 'it';
 });
@@ -111,8 +117,8 @@ describe('«Incolla link»: links to the page', () => {
   });
 
   it('counts a Remote Config read that throws as «off»', async () => {
-    const firebase = await import('@/services/firebase');
-    vi.mocked(firebase.getPublicConfigValue).mockImplementationOnce(() => { throw new Error('no config'); });
+    // Every place reads the switch on its own: the read throws for all of them, not just for the first.
+    mocks.readThrows = true;
     const { container } = renderAll();
     await settle();
     expect(container.querySelector('a')).toBeNull();
