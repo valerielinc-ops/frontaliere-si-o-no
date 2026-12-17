@@ -75849,20 +75849,20 @@
       "lastAttemptAt": "2026-10-08T19:18:56.765Z"
     },
     "pub-KNYO6oOYvTLgNlOBR6oA-lugano|it|de": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-11-30T10:26:03.178Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:18.432Z",
       "source": "7e4a4f52dd07",
       "rung": "codex"
     },
     "pub-KNYO6oOYvTLgNlOBR6oA-lugano|it|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-11-30T10:26:04.352Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:23.611Z",
       "source": "7e4a4f52dd07",
       "rung": "codex"
     },
     "pub-KNYO6oOYvTLgNlOBR6oA-lugano|it|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-11-30T10:26:10.529Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:31.307Z",
       "source": "7e4a4f52dd07",
       "rung": "codex"
     },
@@ -179607,7 +179607,9 @@
     },
     "luks-c8b8f26dfcae|de|it": {
       "attempts": 1,
-      "lastAttemptAt": "2026-10-14T01:00:00.457Z"
+      "lastAttemptAt": "2026-12-17T18:43:42.385Z",
+      "source": "96cc6e7e4e00",
+      "rung": "codex"
     },
     "luks-f08b80743581|de|it": {
       "attempts": 1,
@@ -210885,8 +210887,8 @@
       "source": "66d5a85ab380"
     },
     "posta-svizzera-centro-regionale-73ba3d131b6f|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-01T17:39:15.884Z",
+      "attempts": 6,
+      "lastAttemptAt": "2026-12-17T18:43:25.382Z",
       "source": "30a3697c37f7",
       "rung": "codex"
     },
@@ -210896,8 +210898,8 @@
       "source": "66d5a85ab380"
     },
     "posta-svizzera-centro-regionale-73ba3d131b6f|de|fr": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-01T17:39:30.794Z",
+      "attempts": 6,
+      "lastAttemptAt": "2026-12-17T18:43:29.601Z",
       "source": "30a3697c37f7",
       "rung": "codex"
     },
@@ -278780,14 +278782,14 @@
       "rung": "codex"
     },
     "pub-iu5Qo4qyPN7JVgJYb9bZ-chiasso|it|de": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-11-30T10:26:24.023Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-17T18:43:18.432Z",
       "source": "c17ac14c7151",
       "rung": "codex"
     },
     "pub-iu5Qo4qyPN7JVgJYb9bZ-chiasso|it|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-11-30T10:26:04.352Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-17T18:43:23.611Z",
       "source": "c17ac14c7151",
       "rung": "codex"
     },
@@ -278822,8 +278824,8 @@
       "rung": "codex"
     },
     "pub-iu5Qo4qyPN7JVgJYb9bZ-chiasso|it|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-11-30T10:26:10.529Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-17T18:43:31.308Z",
       "source": "c17ac14c7151",
       "rung": "codex"
     },
@@ -569246,10 +569248,10 @@
       "rung": "codex"
     },
     "implenia-9dff3905c177|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:37:38.687Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:35.192Z",
       "source": "1e968dd13524",
-      "rung": "myMemory"
+      "rung": "unserved"
     },
     "kanton-zuerich-933a20d9397d|de|it": {
       "attempts": 1,
@@ -569786,8 +569788,8 @@
       "rung": "codex"
     },
     "equans-8cabbda6892a|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:38:44.359Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:33.608Z",
       "source": "6cf33961ae4f",
       "rung": "unserved"
     },
@@ -570128,8 +570130,8 @@
       "rung": "codex"
     },
     "bithawk-ch-6ef8dac54f59|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:39:35.135Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:25.382Z",
       "source": "c8f68eaf7fbd",
       "rung": "codex"
     },
@@ -570182,10 +570184,10 @@
       "rung": "codex"
     },
     "bithawk-ch-3932b1fac3fb|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:39:36.395Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:33.341Z",
       "source": "75c2a1ff08c1",
-      "rung": "myMemory"
+      "rung": "unserved"
     },
     "bithawk-ch-c22a54eec7ea|de|en": {
       "attempts": 1,
@@ -570248,10 +570250,10 @@
       "rung": "codex"
     },
     "bithawk-ch-6a2c8c2bba9a|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:39:41.730Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:35.870Z",
       "source": "75ff7a90eeab",
-      "rung": "myMemory"
+      "rung": "unserved"
     },
     "zfv-unternehmungen-3e1ea3ca94f0|de|fr": {
       "attempts": 1,
@@ -570266,8 +570268,8 @@
       "rung": "codex"
     },
     "zfv-unternehmungen-aea0ee36c28b|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:39:42.517Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:29.602Z",
       "source": "70f7c69ced6f",
       "rung": "codex"
     },
@@ -570284,8 +570286,8 @@
       "rung": "codex"
     },
     "zfv-unternehmungen-aea0ee36c28b|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:39:47.904Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:42.386Z",
       "source": "70f7c69ced6f",
       "rung": "codex"
     },
@@ -570362,10 +570364,10 @@
       "rung": "codex"
     },
     "luks-114882ba5f43|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:39:53.359Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:33.858Z",
       "source": "1762c05abbb4",
-      "rung": "myMemory"
+      "rung": "unserved"
     },
     "pemsa-dce913623fec|it|fr": {
       "attempts": 1,
@@ -570446,8 +570448,8 @@
       "rung": "codex"
     },
     "spital-thurgau-64528f527bf5|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:40:11.310Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:36.375Z",
       "source": "0426b199856a",
       "rung": "unserved"
     },
@@ -570596,14 +570598,14 @@
       "rung": "codex"
     },
     "spital-thurgau-6b54f7b4029e|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:40:39.652Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:42.386Z",
       "source": "71a4c137b472",
       "rung": "codex"
     },
     "spital-thurgau-d621c2b0744e|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:40:44.034Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:36.979Z",
       "source": "6db9e8c4e131",
       "rung": "unserved"
     },
@@ -570620,8 +570622,8 @@
       "rung": "codex"
     },
     "spital-thurgau-6b54f7b4029e|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:40:44.520Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:29.602Z",
       "source": "71a4c137b472",
       "rung": "codex"
     },
@@ -570638,8 +570640,8 @@
       "rung": "codex"
     },
     "spital-thurgau-6b54f7b4029e|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:40:44.618Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:38.780Z",
       "source": "71a4c137b472",
       "rung": "codex"
     },
@@ -570686,14 +570688,14 @@
       "rung": "codex"
     },
     "company-6f1ei0|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:40:52.862Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:38.781Z",
       "source": "6347b8d8ca27",
       "rung": "codex"
     },
     "company-p7kjnv|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:40:52.862Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:35.417Z",
       "source": "f37bd0e92f60",
       "rung": "codex"
     },
@@ -570770,8 +570772,8 @@
       "rung": "codex"
     },
     "company-p7kjnv|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:41:02.566Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:29.603Z",
       "source": "f37bd0e92f60",
       "rung": "codex"
     },
@@ -570800,8 +570802,8 @@
       "rung": "codex"
     },
     "company-p7kjnv|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-17T14:41:04.089Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-17T18:43:41.441Z",
       "source": "f37bd0e92f60",
       "rung": "codex"
     },
@@ -574673,6 +574675,18 @@
       "attempts": 1,
       "lastAttemptAt": "2026-12-17T14:48:13.748Z",
       "source": "0bc36bd76af7",
+      "rung": "codex"
+    },
+    "clienia-ag-d44a7b0b7b7b|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-17T18:43:25.382Z",
+      "source": "f2c621631310",
+      "rung": "codex"
+    },
+    "clienia-ag-d44a7b0b7b7b|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-17T18:43:29.598Z",
+      "source": "f2c621631310",
       "rung": "codex"
     }
   }
