@@ -17,17 +17,19 @@ const authorized: AssistedApplicationCardSetupResult = { ok: true, orderId: 'ord
 const pending: AssistedApplicationCardSetupResult = { ok: true, orderId: 'order-1', checkoutId: 'setup-1', status: 'pending' } as AssistedApplicationCardSetupResult;
 
 function setup(initiallyChosen = false) {
-  const state = { chosen: initiallyChosen, version: 1 };
+  // `form` is the page's state: the order whose registration form is on screen (set by `onForm`, as in the page).
+  const state = { chosen: initiallyChosen, version: 1, form: null as string | null };
   const lookahead = createCardSetupLookahead();
   const create = vi.fn();
-  const onForm = vi.fn();
+  const onFormSpy = vi.fn();
+  const onForm = (orderId: string, checkoutId: string) => { state.form = orderId; onFormSpy(orderId, checkoutId); };
   const onRegistered = vi.fn();
   const onFailure = vi.fn();
   const onStart = vi.fn();
   const call = (): Promise<void> => lookahead.prepare({
     orderId: 'order-1',
     requestVersion: 1,
-    hasForm: false,
+    hasForm: state.form === 'order-1',
     create,
     isStale: (version) => state.version !== version,
     chosen: () => state.chosen,
@@ -36,7 +38,7 @@ function setup(initiallyChosen = false) {
     onFailure,
     onStart,
   } satisfies CardSetupLookaheadCall);
-  return { state, lookahead, create, onForm, onRegistered, onFailure, onStart, call };
+  return { state, lookahead, create, onForm: onFormSpy, onRegistered, onFailure, onStart, call };
 }
 
 describe('card registration look-ahead', () => {
@@ -97,12 +99,27 @@ describe('card registration look-ahead', () => {
     const focus = t.call();
     answer.resolve(pending);
     await Promise.all([hover, focus]);
-    await t.call(); // the choice afterwards
+    await t.call(); // the choice afterwards: the form is on screen, nothing is asked again
 
     expect(t.create).toHaveBeenCalledTimes(1);
     expect(t.onForm).toHaveBeenCalledTimes(1);
     expect(t.onForm).toHaveBeenCalledWith('order-1', 'setup-1');
     expect(t.onRegistered).not.toHaveBeenCalled();
+  });
+
+  it('when the form is taken down (registration failed or expired), a new choice asks again', async () => {
+    const t = setup(false);
+    t.create.mockResolvedValue(pending);
+
+    await t.call();
+    expect(t.create).toHaveBeenCalledTimes(1);
+
+    t.state.form = null; // the page drops the form
+    t.state.chosen = true;
+    await t.call();
+
+    expect(t.create).toHaveBeenCalledTimes(2);
+    expect(t.onForm).toHaveBeenCalledTimes(2);
   });
 
   it('a failure ahead of the choice is silent and the choice asks again; a failure after it is reported', async () => {
