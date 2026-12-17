@@ -57,7 +57,7 @@ export function familyOf(draft) {
 
 function emptyRow(family, label) {
   return {
-    family, label, sent: 0, automatic: 0, manual: 0, extension: 0, email: 0, other: 0,
+    family, label, sent: 0, automatic: 0, portal: 0, manual: 0, extension: 0, email: 0, other: 0,
     medianPayToSendMs: null, medianRunMs: null, inputTokens: 0, outputTokens: 0, tokenOrders: 0, topCauses: [],
   };
 }
@@ -66,10 +66,14 @@ function addSent(row, flow) {
   const channel = sendChannelOf(flow);
   row.sent += 1;
   if (AUTOMATIC_CHANNELS.has(channel) && !hadOwnerTakeover(flow)) row.automatic += 1;
+  // One column per send: the columns always add up to `sent` (portal = the robot through the employer's portal).
+  // `automatic` is another cut: robot sends (portal or e-mail) that never went through the owner. A robot send the
+  // owner took over stays in «portal» (or «email») and is left out of `automatic`.
   if (channel === 'owner') row.manual += 1;
   else if (channel === 'owner_extension') row.extension += 1;
   else if (channel === 'email') row.email += 1;
-  else if (channel !== 'portal') row.other += 1;
+  else if (channel === 'portal') row.portal += 1;
+  else row.other += 1;
 }
 
 /**

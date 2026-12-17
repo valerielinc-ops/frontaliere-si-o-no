@@ -20,7 +20,10 @@ import {
   ASSISTED_APPLICATION_ADMIN_STATUSES,
   fetchAssistedApplicationCandidateView,
   fetchAssistedApplicationAdminData,
+  declineAssistedApplicationCharge,
   refundAssistedApplication,
+  refundAssistedApplicationDuplicate,
+  releaseAssistedApplicationCharge,
   updateAssistedApplicationStatus,
   type AssistedApplicationCandidateView,
   type AssistedApplicationAdminOrder,
@@ -34,6 +37,7 @@ import {
 import { REPLAY_PRIVATE_ATTRS, REPLAY_PRIVATE_CLASS } from '@/services/replayPrivacy';
 import { NEXT_STEP_GROUP_LABELS, nextStepFor, type NextStep, type NextStepGroup } from '@/services/assistedApplicationNextStep';
 import { pdfRendererLine, type PdfRendererTone } from '@/services/assistedApplicationPdfRendererStatus';
+import { formatEuroCents, paymentToneClass, paymentViewFor } from '@/services/assistedApplicationPaymentView';
 import { replaceAdminQuery } from '@/components/admin/lib/adminNavigation';
 import { useAdminConfirm } from '@/components/admin/ui/AdminConfirmDialog';
 import CandidateEmails from './AssistedApplicationCandidateEmails';
@@ -118,6 +122,11 @@ function CandidatePageStateIcon({ state }: { state: AssistedApplicationCandidate
   return <CheckCircle2 size={15} aria-hidden="true" />;
 }
 
+// A registered card (paga dopo) opens the same page as a payment, but nothing was paid yet.
+function candidatePageLabel(view: AssistedApplicationCandidateView): string {
+  return view.pageState === 'paid' && view.paymentStatus === 'authorized' ? 'Carta registrata, non ancora pagato' : CANDIDATE_PAGE_STATE_LABELS[view.pageState];
+}
+
 function candidatePageMessage(view: AssistedApplicationCandidateView): string {
   if (view.pageState === 'pending') {
     return 'La pagina dell’utente mostra che il pagamento è ancora in attesa di conferma.';
@@ -149,7 +158,7 @@ function CandidateStatusPreview({ view }: { view: AssistedApplicationCandidateVi
         </div>
         <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${CANDIDATE_PAGE_STATE_STYLES[view.pageState]}`}>
           <CandidatePageStateIcon state={view.pageState} />
-          {CANDIDATE_PAGE_STATE_LABELS[view.pageState]}
+          {candidatePageLabel(view)}
         </span>
       </div>
       <p className="mt-3 text-sm leading-relaxed text-body">{candidatePageMessage(view)}</p>
@@ -251,6 +260,53 @@ function DataRow({ label, children, className = '' }: { label: string; children:
     <div className={`min-w-0 ${className}`}>
       <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</dt>
       <dd className="mt-1 break-words text-sm text-body">{children}</dd>
+    </div>
+  );
+}
+
+const PAYMENT_ACTION_BUTTON = 'inline-flex min-h-11 items-center gap-2 rounded-stripe border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60';
+
+/** The payment of one order: option, amount, state of the charge, and the owner's answers where one is due. */
+function PaymentCell({ order, busy, pendingAction, onDecide }: {
+  order: AssistedApplicationAdminOrder;
+  busy: boolean;
+  pendingAction: string | null;
+  onDecide: (action: 'release' | 'decline' | 'refundDuplicate') => void;
+}) {
+  const view = paymentViewFor(order);
+  const spinner = (action: string) => (pendingAction === `${order.orderId}:${action}` ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : null);
+  return (
+    <div data-testid={`assisted-application-payment-${order.orderId}`}>
+      <span className="font-semibold text-strong">{view.amount}</span>
+      <span className="ml-2 text-xs text-muted">{view.option}</span>
+      <span className={`mt-0.5 block text-xs font-semibold ${paymentToneClass(view.tone)}`}>{view.status}</span>
+      {view.detail && <span className="mt-0.5 block text-xs text-subtle">{view.detail}</span>}
+      {order.paymentOption !== 'on_submission' && <span className="mt-0.5 block text-xs text-subtle">{formatDate(order.paidAt)}</span>}
+      {(view.canRelease || view.canDecline) && (
+        <div className="mt-2 flex flex-wrap gap-2">
+          {view.canRelease && (
+            <button type="button" onClick={() => onDecide('release')} disabled={busy} className={`${PAYMENT_ACTION_BUTTON} border-accent bg-accent text-on-accent hover:bg-accent-hover`}>
+              {spinner('release')}Addebita {view.amount}
+            </button>
+          )}
+          {view.canDecline && (
+            <button type="button" onClick={() => onDecide('decline')} disabled={busy} className={`${PAYMENT_ACTION_BUTTON} border-edge text-subtle hover:border-accent hover:text-link`}>
+              {spinner('decline')}Non addebitare
+            </button>
+          )}
+        </div>
+      )}
+      {view.duplicate && (
+        <div className="mt-2 rounded-stripe border border-warning-border bg-warning-subtle/60 px-2 py-2 text-xs text-body">
+          <strong>{view.duplicate.label}</strong>
+          {view.duplicate.note && <span className="mt-0.5 block text-subtle">{view.duplicate.note}</span>}
+          {view.duplicate.canRefund && (
+            <button type="button" onClick={() => onDecide('refundDuplicate')} disabled={busy} className={`${PAYMENT_ACTION_BUTTON} mt-2 border-danger-border text-danger hover:bg-danger-subtle`}>
+              {spinner('refundDuplicate')}Rimborsa {formatEuroCents(order.duplicatePayment?.amountCents ?? null, order.currency)}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -435,7 +491,17 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
 
   const refund = async (order: AssistedApplicationAdminOrder) => {
     if (pendingAction) return;
-    const confirmed = await requestConfirmation({
+    // A «paga dopo» order that has not gone out was never charged: there is nothing to refund, the order just closes.
+    const unCharged = order.paymentOption === 'on_submission' && order.paymentStatus === 'authorized';
+    const confirmed = await requestConfirmation(unCharged ? {
+      title: 'Chiudi senza addebito',
+      what: `Stai per chiudere l’ordine di ${order.applicantName || 'questa candidatura'} senza inviarla.`,
+      impact: 'Non è stato addebitato nulla e non si addebiterà: la carta viene disattivata, l’ordine risulta chiuso e l’automazione si ferma. Il candidato riceve una e-mail con scritto che non gli è stato addebitato nulla.',
+      input: `ordine=${order.orderId}`,
+      expectedDuration: 'meno di 1 min',
+      confirmLabel: 'Chiudi senza addebito',
+      confirmVariant: 'danger',
+    } : {
       title: 'Avvia rimborso',
       what: `Stai per avviare il rimborso di ${paymentLabel(order)} per ${order.applicantName || 'questa candidatura'}.`,
       impact: 'Modifica il pagamento e marca l’ordine come rimborsato; l’automazione si ferma.',
@@ -451,10 +517,70 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
     try {
       await refundAssistedApplication(user, order.orderId, (notesByOrder[order.orderId] || '').trim());
       trackAssistedApplicationEvent('refund_issued', orderEventContext(order));
-      setMessage({ ok: true, text: 'Rimborso avviato e ordine marcato come rimborsato.' });
+      setMessage({ ok: true, text: unCharged ? 'Ordine chiuso senza addebito: la carta è disattivata.' : 'Rimborso avviato e ordine marcato come rimborsato.' });
       await loadOrders(true);
     } catch (error) {
       setMessage({ ok: false, text: error instanceof Error ? error.message : 'Rimborso non riuscito.' });
+    } finally {
+      setPendingAction(null);
+    }
+  };
+
+  // «Paga dopo»: the owner's answers on a held charge, and the refund of a double payment. Each asks first, each is
+  // idempotent on the server and written in the order's events.
+  const decideOnPayment = async (
+    order: AssistedApplicationAdminOrder,
+    action: 'release' | 'decline' | 'refundDuplicate',
+  ) => {
+    if (pendingAction) return;
+    const view = paymentViewFor(order);
+    const amount = action === 'refundDuplicate' ? formatEuroCents(order.duplicatePayment?.amountCents ?? null, order.currency) : view.amount;
+    const texts = {
+      release: {
+        title: `Addebita ${amount}`,
+        what: `Stai per addebitare ${amount} sulla carta registrata da ${order.applicantName || 'questo candidato'}, per una candidatura che risulta inviata.`,
+        impact: 'L’ordine torna al ciclo di addebito: ha gli stessi controlli e al massimo tre tentativi. Quando l’addebito riesce il candidato riceve la ricevuta.',
+        confirmLabel: `Addebita ${amount}`,
+        variant: 'danger' as const,
+        done: 'Addebito riaperto: il prossimo ciclo lo esegue.',
+      },
+      decline: {
+        title: 'Non addebitare',
+        what: `Stai per chiudere senza addebito l’ordine di ${order.applicantName || 'questo candidato'}: la candidatura è partita ma non gli viene chiesto nulla.`,
+        impact: 'L’addebito risulta «non dovuto», la carta viene disattivata. Non si può riaprire da questa coda.',
+        confirmLabel: 'Non addebitare',
+        variant: 'danger' as const,
+        done: 'Addebito chiuso: nulla verrà addebitato e la carta è disattivata.',
+      },
+      refundDuplicate: {
+        title: `Rimborsa ${amount}`,
+        what: `Stai per rimborsare ${amount}: il secondo pagamento di un ordine pagato due volte.`,
+        impact: 'Chiede al provider il rimborso di quella sola transazione; la richiesta è registrata prima dell’invio e non si ripete.',
+        confirmLabel: `Rimborsa ${amount}`,
+        variant: 'danger' as const,
+        done: 'Rimborso del pagamento doppio richiesto.',
+      },
+    }[action];
+    const confirmed = await requestConfirmation({
+      title: texts.title,
+      what: texts.what,
+      impact: texts.impact,
+      input: `ordine=${order.orderId}`,
+      expectedDuration: 'meno di 1 min',
+      confirmLabel: texts.confirmLabel,
+      confirmVariant: texts.variant,
+    });
+    if (!confirmed) return;
+    setPendingAction(`${order.orderId}:${action}`);
+    setMessage(null);
+    try {
+      if (action === 'release') await releaseAssistedApplicationCharge(user, order.orderId);
+      else if (action === 'decline') await declineAssistedApplicationCharge(user, order.orderId);
+      else await refundAssistedApplicationDuplicate(user, order.orderId);
+      setMessage({ ok: true, text: texts.done });
+      await loadOrders(true);
+    } catch (error) {
+      setMessage({ ok: false, text: error instanceof Error ? error.message : 'Operazione non riuscita.' });
     } finally {
       setPendingAction(null);
     }
@@ -469,7 +595,7 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
             <UserCheck size={20} className="text-accent" aria-hidden="true" />
             Coda candidature assistite
           </h2>
-          <p className="mt-1 text-sm text-muted">Tutti gli ordini pagati: i materiali arrivano dalla pagina dell’ordine o come risposta all’email di Valerie.</p>
+          <p className="mt-1 text-sm text-muted">Tutti gli ordini, pagati o con carta registrata («paga dopo»): i materiali arrivano dalla pagina dell’ordine o come risposta all’email di Valerie.</p>
         </div>
         <button
           type="button"
@@ -575,8 +701,12 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
                     </div>
                   </DataRow>
                   <DataRow label="Pagamento">
-                    <span className="font-semibold text-strong">{paymentLabel(order)}</span>
-                    <span className="mt-0.5 block text-xs text-subtle">{order.paymentStatus || '—'} · {formatDate(order.paidAt)}</span>
+                    <PaymentCell
+                      order={order}
+                      busy={pendingAction !== null}
+                      pendingAction={pendingAction}
+                      onDecide={(action) => { void decideOnPayment(order, action); }}
+                    />
                   </DataRow>
                   <DataRow label="Mandato e CV">
                     <span className={order.consentVersion && order.consentedAt ? 'text-success' : 'text-danger'}>
@@ -613,7 +743,7 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
 
                 {options.length > 0 && (
                   <details className="mt-4 border-t border-edge pt-4">
-                    <summary className="cursor-pointer text-sm font-semibold text-subtle">Gestione manuale e rimborso</summary>
+                    <summary className="cursor-pointer text-sm font-semibold text-subtle">Gestione manuale e {order.paymentOption === 'on_submission' && order.paymentStatus === 'authorized' ? 'chiusura' : 'rimborso'}</summary>
                     <div className="mt-3 space-y-3">
                     <label className="block text-sm font-medium text-body">
                       Nota audit (obbligatoria per bloccare)
@@ -651,7 +781,7 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
                           className="inline-flex items-center gap-2 rounded-stripe border border-danger-border px-3 py-2 text-sm font-semibold text-danger transition-colors hover:bg-danger-subtle disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           {pendingAction === `${order.orderId}:refund` ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <RotateCcw size={14} aria-hidden="true" />}
-                          Avvia rimborso
+                          {order.paymentOption === 'on_submission' && order.paymentStatus === 'authorized' ? 'Chiudi senza addebito' : 'Avvia rimborso'}
                         </button>
                       )}
                     </div>
