@@ -27,7 +27,7 @@ import { isOperationalDefaultValue } from '../../../../functions/src/assistedApp
 import { KNOCK_OUT, PREFER_NOT, SENSITIVE, answeredByCandidate, asksAttachedDocument, birthDateAnswerMatches, candidateAnswerForField, candidateAnswerForQuestion, candidateRules, evidenceInData, evidenceSupports, isAddressLikeQuestion, knownAnswer, knownValuesOf, nativeLanguageAnswerMatches, nativeLanguageKnown, ownStatusAnswer, permitBooleanOptionLabel, questionFromLabel, questionTopic } from './plan.mjs';
 import { boundedPortalContext, normalizedPortalContext, portalQuestionKey } from './question-key.mjs';
 import { allowAgentApplicationEntryClickInPage, installAgentFinalClickLockInPage, installFinalFormGuardCaptureInPage, releaseAgentFinalClickLockInPage } from './form-contract.mjs';
-import { recognizeAts } from './ats-recognize.mjs';
+import { recognizeAts, SUCCESS_FACTORS_HOST_RE } from './ats-recognize.mjs';
 import { applicationDestinationDiversionHint } from './stages.mjs';
 import { isBlankPageUrl } from './navigation-url.mjs';
 import { PORTAL_STOP_HINTS } from '../../../../functions/src/lib/portalStopCodes.js';
@@ -733,6 +733,7 @@ async function describe(locator) {
 
 /** Why the action must not run on this element; final application clicks remain runner-owned. */
 const FINAL_SEND_VERB_RE = /(submit|send|senden|absenden|abschicken|abschlie(ß|ss)en|invia|inoltra|envoy|soumettre|finish|finali[sz]e|fertig|complete|conclud|termina)/i;
+const APPLICATION_ENTRY_LABEL_RE = /\b(?:apply\w*|applica(?:\s+(?:ora|adesso|subito))?|bewerb\w*|candida\w*|postul\w*)\b/iu;
 const NAVIGATIONAL_APPLICATION_RE = /^(?:apply(?:\s+(?:now|manually|online|here|for this (?:job|role|position|vacancy)|to (?:this )?(?:job|role|position|vacancy)|on (?:company|employer) (?:site|website)|with (?:an )?account))?|postuler(?:\s+(?:maintenant|manuellement|en ligne|(?:à|pour) cette (?:offre|annonce)|(?:à|pour) ce poste))?|(?:jetzt\s+|auf\s+(?:den|diesen)\s+job\s+|auf\s+(?:die|diese)\s+stelle\s+|f(?:ü|ue)r\s+(?:den|diesen)\s+job\s+|f(?:ü|ue)r\s+diese\s+stelle\s+)?bewerben(?:\s+(?:sie sich(?: jetzt)?|manuell|für diese stelle|auf diese stelle|auf den job))?|candidati(?:\s+(?:ora|manualmente|(?:per|a) quest[ao] (?:posizione|offerta|lavoro|annuncio)))?|candidarsi(?:\s+(?:ora|manualmente|(?:per|a) quest[ao] (?:posizione|offerta|lavoro|annuncio)))?|compila(?:re)?(?:\s+la\s+candidatura)?\s+manualmente|applica(?:\s+(?:ora|per questa offerta))?|postul(?:ar|er)(?:\s+(?:ahora|manualmente|a esta oferta))?|rellenar(?:\s+la\s+solicitud)?\s+manualmente|solicitar\s+manualmente|start(?:\s+(?:the\s+)?application))\W*$/iu;
 
 function isFinalActionName(name, info = {}) {
@@ -786,7 +787,7 @@ export function refusal(action, info, { reservedButtons = [], navigationEnabled 
       && INTERMEDIATE_SUBMIT_RE.test(info.name)
       && !APPLICATION_ACTION_RE.test(info.name);
     const advance = NEXT_RE.test(info.name) && !isFinalActionName(info.name, info);
-    const applicationVerb = /\b(?:apply|bewerb|candida|postul)\w*\b/iu.test(info.name);
+    const applicationVerb = APPLICATION_ENTRY_LABEL_RE.test(info.name);
     const applicationLink = navigationEnabled && allowApplicationEntry && Boolean(info.leaves)
       && !info.inForm && applicationVerb && !isFinalActionName(info.name, info);
     const navigationEntry = navigationEnabled && allowApplicationEntry && !info.inForm
@@ -947,6 +948,22 @@ function decodedPathSegments(url) {
   });
 }
 
+function isSuccessFactorsJobSearchNamespaceRoute(url) {
+  if (!url || !SUCCESS_FACTORS_HOST_RE.test(url.hostname)) return false;
+  const markerValues = new Map([['career_ns', []], ['navbarlevel', []]]);
+  for (const [rawKey, value] of url.searchParams.entries()) {
+    const key = rawKey.toLowerCase();
+    if (markerValues.has(key)) markerValues.get(key).push(value.trim().toLowerCase());
+  }
+  const careerNamespaces = markerValues.get('career_ns');
+  const navBarLevels = markerValues.get('navbarlevel');
+  // Key comparison is case-insensitive, but duplicate marker keys (including
+  // mixed-case duplicates) leave route ownership ambiguous and fail closed.
+  if (careerNamespaces.length > 1 || navBarLevels.length > 1) return true;
+  return ['job_listing', 'job_listing_summary'].includes(careerNamespaces[0])
+    || navBarLevels[0] === 'job_search';
+}
+
 function isSuccessFactorsAuthenticationContinuation(url) {
   const segments = decodedPathSegments(url);
   return segments.some((segment, index) => SUCCESS_FACTORS_AUTH_CONTINUATION_SEGMENTS.has(segment)
@@ -975,7 +992,7 @@ function isBoundSuccessFactorsSearchTarget(target, currentUrl, posting = {}, { a
     try { decoded = decodeURIComponent(segment); } catch { decoded = segment; }
     return SUCCESS_FACTORS_UNBOUND_DISCOVERY_PATH_SEGMENTS.has(decoded.toLowerCase());
   });
-  if (!pathSegmentIsUnboundDiscovery) return false;
+  if (!pathSegmentIsUnboundDiscovery && !isSuccessFactorsJobSearchNamespaceRoute(destination)) return false;
   if (posting?.selectedPostingRoutePairVerified === true
     || posting?.selectedSuccessFactorsRouteCandidate === true) return true;
   // A mismatched/unverified route pair can still leave the browser on its
@@ -1168,7 +1185,7 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
           .some((label) => isExplicitSignInNavigationLabel(label))
       ));
       const applicationEntry = matchingLinkRecords.length > 0 && matchingLinkRecords.every(({ entry }) => (
-        /\b(?:apply|bewerb|candida|postul)\w*\b/iu.test(entry.label)
+        APPLICATION_ENTRY_LABEL_RE.test(entry.label)
         && !isFinalActionName(entry.label)
       ));
       const selectedRouteAddress = target
@@ -1247,7 +1264,7 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
       && isSuccessFactorsAuthenticationContinuation(safeUrl(clickDestination, boundPageUrl)));
     const namedApplicationEntry = action.action === 'click' && navigationEnabled && allowApplicationEntry
       && !info.inForm && Boolean(info.leaves)
-      && /\b(?:apply|bewerb|candida|postul)\w*\b/iu.test(info.name)
+      && APPLICATION_ENTRY_LABEL_RE.test(info.name)
       && !isFinalActionName(info.name, info);
     const selectedRouteAddress = clickDestination
       && selectedRouteAddressMatches(clickDestination, boundPageUrl, posting);
@@ -1286,7 +1303,7 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
     const value = String(action.value || '');
     let uploaded = 0;
     const applicationEntryClick = action.action === 'click' && navigationEnabled && allowApplicationEntry && !info.inForm
-      && /\b(?:apply|bewerb|candida|postul)\w*\b/iu.test(info.name) && !isFinalActionName(info.name, info);
+      && APPLICATION_ENTRY_LABEL_RE.test(info.name) && !isFinalActionName(info.name, info);
     if (applicationEntryClick) {
       const allowed = await locator.evaluate(allowAgentApplicationEntryClickInPage).catch(() => false);
       if (!allowed) return { ok: false, error: 'application_entry_unavailable' };

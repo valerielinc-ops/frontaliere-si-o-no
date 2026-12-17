@@ -1085,12 +1085,97 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     await expect(runAction(mismatchGotoPage, act({ ref: '', action: 'goto', value: applyUrl }), {}, {
       snapshot: exactApplyContinue, posting,
     })).resolves.toMatchObject({ ok: false, error: 'application_entry_unavailable' });
-    const exactApplyCta = `- link "Apply now" [ref=e35]:\n  - /url: ${applyUrl}`;
-    await expect(runAction(mismatchGotoPage, act({ ref: '', action: 'goto', value: applyUrl }), {}, {
-      snapshot: exactApplyCta, posting, allowApplicationEntry: true,
-    })).resolves.toMatchObject({ ok: true, navigation: true, applicationEntry: true });
+    for (const label of ['Apply now', 'Applica']) {
+      const exactApplyCta = `- link "${label}" [ref=e35]:\n  - /url: ${applyUrl}`;
+      await expect(runAction(mismatchGotoPage, act({ ref: '', action: 'goto', value: applyUrl }), {}, {
+        snapshot: exactApplyCta, posting, allowApplicationEntry: true,
+      })).resolves.toMatchObject({ ok: true, navigation: true, applicationEntry: true });
+    }
+    let clickReads = 0;
+    let appClicked = false;
+    const mismatchClickPage: any = {
+      url: () => applyUrl,
+      locator: () => ({
+        evaluate: async () => ++clickReads === 1 ? {
+          name: 'Applica', button: true, tag: 'a', href: applyUrl, leaves: true,
+          submits: false, inForm: false, formAction: '', editable: false, inList: false,
+        } : true,
+        click: async () => { appClicked = true; },
+      }),
+    };
+    await expect(runAction(mismatchClickPage, act({ ref: 'e35', action: 'click' }), {}, {
+      posting,
+    })).resolves.toMatchObject({ ok: false, error: 'application_entry_unavailable' });
+    expect(appClicked).toBe(false);
+    clickReads = 0;
+    await expect(runAction(mismatchClickPage, act({ ref: 'e35', action: 'click' }), {}, {
+      posting, allowApplicationEntry: true,
+    })).resolves.toMatchObject({ ok: true, applicationEntry: true });
+    expect(appClicked).toBe(true);
     expect(navigated).toBe(applyUrl);
     expect(clicked).toBe(1);
+  });
+
+  it('blocks SuccessFactors career listing namespaces while preserving the selected application route', async () => {
+    const postingUrl = 'https://career5.successfactors.eu/career?company=3397177P&career_ns=job_listing&career_job_req_id=5252';
+    const applyUrl = 'https://career5.successfactors.eu/career?company=3397177P&career_ns=job_application&career_job_req_id=5252';
+    const posting = { postingUrl, applyUrl, selectedPostingRoutePairVerified: true };
+    const listingTargets = [
+      'https://career5.successfactors.eu/career?company=3397177P&career_ns=job_listing_summary&navBarLevel=JOB_SEARCH',
+      'https://career5.successfactors.eu/career?company=3397177P&career_ns=job_listing',
+      'https://career5.successfactors.eu/career?company=3397177P&Career_Ns=JOB_LISTING_SUMMARY',
+      'https://career5.successfactors.eu/career?company=3397177P&navBarLevel=JOB_SEARCH',
+      'https://career5.successfactors.eu/career?company=3397177P&career_ns=job_application&Career_Ns=job_listing',
+      'https://career5.successfactors.eu/career?company=3397177P&navBarLevel=JOB_SEARCH&NavBarLevel=JOB_APPLICATION',
+    ];
+    const navigated: string[] = [];
+    let clicks = 0;
+    const gotoPage: any = { url: () => postingUrl, goto: async (url: string) => { navigated.push(url); } };
+    for (const [index, target] of listingTargets.entries()) {
+      const snapshot = `- link "Continue" [ref=e${index + 50}]:\n  - /url: ${target}`;
+      await expect(runAction(gotoPage, act({ ref: '', action: 'goto', value: target }), {}, {
+        snapshot, posting,
+      })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+      const clickPage: any = {
+        url: () => postingUrl,
+        locator: () => ({
+          evaluate: async () => ({ name: 'Continue', button: true, tag: 'a', href: target,
+            leaves: true, submits: false, inForm: false, formAction: '' }),
+          click: async () => { clicks += 1; },
+        }),
+      };
+      await expect(runAction(clickPage, act({ ref: `e${index + 50}`, action: 'click' }), {}, { posting }))
+        .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+    }
+    expect(navigated).toEqual([]);
+    expect(clicks).toBe(0);
+
+    const exactApplicationSnapshot = `- link "Continue" [ref=e60]:\n  - /url: ${applyUrl}`;
+    await expect(runAction(gotoPage, act({ ref: '', action: 'goto', value: applyUrl }), {}, {
+      snapshot: exactApplicationSnapshot, posting,
+    })).resolves.toMatchObject({ ok: true, navigation: true });
+    const applicationCaseVariant = applyUrl.replace('career_ns=job_application', 'Career_Ns=JOB_APPLICATION');
+    const applicationCaseSnapshot = `- link "Continue" [ref=e61]:\n  - /url: ${applicationCaseVariant}`;
+    await expect(runAction(gotoPage, act({ ref: '', action: 'goto', value: applicationCaseVariant }), {}, {
+      snapshot: applicationCaseSnapshot, posting,
+    })).resolves.toMatchObject({ ok: true, navigation: true });
+    let applicationClicks = 0;
+    const applicationClickPage: any = {
+      url: () => postingUrl,
+      locator: () => ({
+        evaluate: async () => ({ name: 'Continue', button: true, tag: 'a', href: applyUrl,
+          leaves: true, submits: false, inForm: false, formAction: '' }),
+        click: async () => { applicationClicks += 1; },
+      }),
+    };
+    await expect(runAction(applicationClickPage, act({ ref: 'e63', action: 'click' }), {}, { posting }))
+      .resolves.toMatchObject({ ok: true });
+    expect(applicationClicks).toBe(1);
+    const nonSuccessFactorsTarget = 'https://partner.example.test/career?career_ns=job_listing_summary&navBarLevel=JOB_SEARCH';
+    await expect(runAction(gotoPage, act({ ref: '', action: 'goto', value: nonSuccessFactorsTarget }), {}, {
+      snapshot: `- link "Continue" [ref=e62]:\n  - /url: ${nonSuccessFactorsTarget}`, posting,
+    })).resolves.toMatchObject({ ok: true, navigation: true });
+    expect(navigated).toEqual([applyUrl, applicationCaseVariant, nonSuccessFactorsTarget]);
   });
 
   it.each(['Research jobs', 'Finder jobs'])
