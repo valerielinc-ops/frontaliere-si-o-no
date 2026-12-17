@@ -192,7 +192,7 @@ export function causeByKey(key) {
  */
 export function chargeIssueOf(order, flow = null) {
   if (order?.paymentStatus === 'refunded') return null;
-  const status = String(order?.submissionChargeStatus ?? order?.submissionCharge?.status ?? '');
+  const status = String(order?.submissionCharge?.status ?? '');
   if (status === 'held') return 'held';
   if (status === 'unknown') return 'unknown';
   if (status === 'failed') return 'failed';
@@ -201,6 +201,36 @@ export function chargeIssueOf(order, flow = null) {
   if (order?.paymentStatus === 'charge_failed') return 'failed';
   const held = Array.isArray(flow?.heldBy) ? flow.heldBy : [];
   return held.includes('charge_failed') ? 'failed' : null;
+}
+
+// Why a charge is `held` (`submissionCharge.reason`, written by assistedApplicationSubmissionCharge.js): the owner
+// reads the motive, not just «Addebito da decidere». A motive not listed keeps the generic cause.
+const CHARGE_CHECK = 'Controlla l’ordine e il checkout sul provider di pagamento prima di decidere';
+const CHARGE_HOLD_REASONS = Object.freeze({
+  submitted_via_whatsapp: ['Addebito trattenuto: inviata via WhatsApp', 'Non abbiamo prova che sia partita: decidi tu se addebitare'],
+  submitted_via_postal: ['Addebito trattenuto: spedita per posta', 'La spedisce il candidato e non abbiamo prova: decidi tu se addebitare'],
+  authorization_missing: ['Addebito trattenuto: consenso all’importo mancante', 'Il consenso non è valido: non addebitare, scrivi al candidato'],
+  ambiguous_submit: ['Addebito trattenuto: invio con esito incerto', 'Verifica se l’invio è avvenuto (vedi l’invio incerto) prima di addebitare'],
+  receipt_needs_review: ['Addebito trattenuto: ricevuta da rivedere', 'Controlla la ricevuta d’invio, poi decidi'],
+  flow_not_submitted: ['Addebito trattenuto: il flusso non risulta inviato', 'Controlla lo stato dell’automazione: l’ordine risulta inviato ma il flusso no'],
+  submission_unconfirmed: ['Addebito trattenuto: invio non confermato', 'Verifica se l’invio è avvenuto prima di addebitare'],
+  charge_outcome_unknown: ['Addebito trattenuto: esito incerto da oltre un giorno', 'Controlla sul provider se l’addebito è andato a buon fine; non rilanciarlo a mano senza guardare'],
+  provider_unavailable: ['Addebito trattenuto: provider non raggiungibile', 'Riprova più tardi o controlla il provider di pagamento'],
+  checkout_mismatch: ['Addebito trattenuto: checkout non corrispondente', CHARGE_CHECK],
+  charge_amount_mismatch: ['Addebito trattenuto: importo non corrispondente', CHARGE_CHECK],
+  unexpected_checkout_state: ['Addebito trattenuto: stato del checkout inatteso', CHARGE_CHECK],
+  card_missing: ['Addebito trattenuto: carta non trovata', 'La carta registrata non c’è più: scrivi al candidato per un altro metodo'],
+  charge_state_inconsistent: ['Addebito trattenuto: stato incoerente', CHARGE_CHECK],
+  attempts_exhausted: ['Addebito trattenuto: tentativi esauriti', CHARGE_CHECK],
+});
+
+/** The specific cause of a `held` charge from its reason, or null (the caller falls back to the generic one). */
+export function chargeHoldCause(order) {
+  const reason = String(order?.submissionCharge?.reason ?? '').replace(/^closed_/, '');
+  const entry = Object.hasOwn(CHARGE_HOLD_REASONS, reason) ? CHARGE_HOLD_REASONS[reason]
+    : /^provider_rejected_\d{3}$/.test(reason) ? ['Addebito trattenuto: richiesta rifiutata dal provider', CHARGE_CHECK]
+      : null;
+  return entry ? { key: `charge_held:${reason}`, label: entry[0], action: entry[1], known: true } : null;
 }
 
 const TERMINAL_STATUSES = new Set(['submitted', 'refunded', 'withdrawn']);
@@ -219,7 +249,7 @@ export function stuckCauseFor(order) {
   const flow = order?.automation?.flow ?? order?.flow ?? null;
   // A charge the owner has to look at stays in the queue even after the application left.
   const charge = chargeIssueOf(order, flow);
-  if (charge && status !== 'refunded') return causeByKey(`charge_${charge}`);
+  if (charge && status !== 'refunded') return (charge === 'held' && chargeHoldCause(order)) || causeByKey(`charge_${charge}`);
   if (status === 'refunded' || status === 'submitted' || status === 'withdrawn') return null;
   if (flow?.state && TERMINAL_STATUSES.has(flow.state)) return null;
   if (status === 'blocked') return causeByKey('blocked_by_owner');

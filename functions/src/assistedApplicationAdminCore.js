@@ -229,14 +229,12 @@ function serializeOrder(doc, cvUrl) {
     ...(boundedString(data.priceVariant, 80) ? { priceVariant: boundedString(data.priceVariant, 80) } : {}),
     paymentStatus: boundedString(data.paymentStatus, 40),
     paymentOption: boundedString(data.paymentOption, 40) || null,
-    submissionChargeStatus: boundedString(data.submissionCharge?.status, 20) || null,
     amountTotal: amountFor(data),
     currency: boundedString(data.currency || 'eur', 12).toUpperCase(),
     paymentProvider: boundedString(data.paymentProvider || 'stripe', 40) || 'stripe',
     paidAt: timestampToIso(data.paidAt),
     // «Paga dopo»: the panel sees why an order is waiting for, held from, or past its charge.
     ...(data.paymentOption ? {
-      paymentOption: boundedString(data.paymentOption, 40),
       authorizedAt: timestampToIso(data.authorizedAt),
       submissionCharge: {
         status: boundedString(data.submissionCharge?.status, 40) || null,

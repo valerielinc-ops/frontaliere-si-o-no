@@ -96,6 +96,16 @@ describe('every motive an order can be held for has a label', () => {
     expect(causeByKey('charge_unknown')).toMatchObject({ known: true, label: 'Esito dell’addebito incerto' });
   });
 
+  it('says why a charge is held, in the words of the reason the charge writes', () => {
+    const held = (reason: string) => stuckCauseFor(orderOf({ state: 'submitted' }, { submissionStatus: 'submitted', paymentOption: 'on_submission', paymentStatus: 'authorized', submissionCharge: { status: 'held', reason } }));
+    expect(held('submitted_via_postal')).toMatchObject({ known: true, label: 'Addebito trattenuto: spedita per posta' });
+    expect(held('authorization_missing')).toMatchObject({ known: true, label: 'Addebito trattenuto: consenso all’importo mancante' });
+    expect(held('provider_rejected_422')).toMatchObject({ known: true });
+    expect(held('closed_withdrawn')?.key).toBe('charge_held');
+    expect(held('a_motive_nobody_labelled')?.key).toBe('charge_held');
+    expect(held('submitted_via_postal')?.action.trim()).not.toBe('');
+  });
+
   it('reads the held charge the payment PR will produce', () => {
     expect(holdCause('charge_failed')).toMatchObject({ known: true, label: 'Addebito rifiutato' });
   });
@@ -149,17 +159,17 @@ describe('the stuck cause of an order', () => {
 
   it('keeps a held, unknown or failed charge in the queue, also after the application left', () => {
     const charged = (status: string, extra: Record<string, unknown> = {}) => orderOf(
-      { state: 'submitted' }, { submissionStatus: 'submitted', paymentOption: 'on_submission', paymentStatus: 'charge_failed', submissionChargeStatus: status, ...extra },
+      { state: 'submitted' }, { submissionStatus: 'submitted', paymentOption: 'on_submission', paymentStatus: 'charge_failed', submissionCharge: { status }, ...extra },
     );
     expect(stuckCauseFor(charged('held'))?.label).toBe('Addebito da decidere');
     expect(stuckCauseFor(charged('unknown'))?.label).toBe('Esito dell’addebito incerto');
     expect(stuckCauseFor(charged('failed'))?.label).toBe('Addebito rifiutato');
     expect(stuckCauseFor(orderOf({ state: 'submitted' }, { submissionStatus: 'submitted', submissionCharge: { status: 'held' } }))?.key).toBe('charge_held');
     for (const status of ['not_due', 'scheduled', 'charging', 'retry_wait', 'succeeded']) {
-      expect(stuckCauseFor(orderOf({ state: 'submitted' }, { submissionStatus: 'submitted', paymentStatus: 'paid', submissionChargeStatus: status })), status).toBeNull();
+      expect(stuckCauseFor(orderOf({ state: 'submitted' }, { submissionStatus: 'submitted', paymentStatus: 'paid', submissionCharge: { status } })), status).toBeNull();
     }
     // A refunded order is closed whatever its charge said.
-    expect(stuckCauseFor(orderOf(null, { submissionStatus: 'refunded', paymentStatus: 'refunded', submissionChargeStatus: 'held' }))).toBeNull();
+    expect(stuckCauseFor(orderOf(null, { submissionStatus: 'refunded', paymentStatus: 'refunded', submissionCharge: { status: 'held' } }))).toBeNull();
     const groups = groupStuckByCause([charged('held'), charged('held'), charged('unknown')], NOW);
     expect(groups.map((group) => [group.label, group.count])).toEqual([['Addebito da decidere', 2], ['Esito dell’addebito incerto', 1]]);
   });
