@@ -79,7 +79,7 @@ import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenant
 import { POSTING_BINDING_STATUS, resolvePostingBinding } from './posting-binding.mjs';
 import { installPortalReplayFence } from './replay-fence.mjs';
 import { isBlankPageUrl } from './navigation-url.mjs';
-import { SUCCESS_FACTORS_HOST_RE, successFactorsHasUnprovenVacancySelector, successFactorsModuleIdentity } from './ats-recognize.mjs';
+import { SUCCESS_FACTORS_HOST_RE, successFactorsApplicationRouteCandidate, successFactorsHasUnprovenVacancySelector, successFactorsModuleIdentity } from './ats-recognize.mjs';
 import { supportingDocumentRole } from './document-role.mjs';
 import { pageFingerprint, pageReader } from './page-decision.mjs';
 import { accountAfterRejectedPassword, reserveOrBusyHandoff } from './accountDeposit.mjs';
@@ -1018,7 +1018,7 @@ export function isPotentialSuccessFactorsRouteCandidate({ applyUrl, postingUrl }
   try {
     const apply = new URL(String(applyUrl || ''));
     if (!isSecureOrLocalhostUrl(apply) || apply.username || apply.password || apply.hash) return false;
-    if (isSuccessFactorsModuleRoute(apply)) return true;
+    if (successFactorsApplicationRouteCandidate(apply)) return true;
     const applyId = /^\/talentcommunity\/apply\/([^/]+)\/?$/iu.exec(apply.pathname)?.[1];
     if (!applyId) return false;
     if (isSuccessFactorsPortalUrl(apply)) return true;

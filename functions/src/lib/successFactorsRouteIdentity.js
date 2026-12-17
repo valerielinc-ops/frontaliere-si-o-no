@@ -17,6 +17,33 @@ export function successFactorsHasUnprovenVacancySelector(url) {
     || !/^[0-9]{1,20}$/.test(requisitions[0]) || selectors[0] !== requisitions[0];
 }
 
+/**
+ * Recognize a possible application module for guard scoping, without proving
+ * vacancy ownership. Malformed, conflicting, and duplicate identity markers
+ * intentionally remain candidates so callers can fail closed; only
+ * successFactorsModuleIdentity may authorize a selected route.
+ */
+export function successFactorsApplicationRouteCandidate(url) {
+  const secureOrLocalhost = url?.protocol === 'https:'
+    || (url?.protocol === 'http:' && /(?:^|\.)localhost$/iu.test(url.hostname));
+  if (!url || !secureOrLocalhost || !SUCCESS_FACTORS_HOST_RE.test(url.hostname)
+    || url.username || url.password || url.hash) return false;
+  let pathname;
+  try {
+    pathname = decodeURIComponent(url.pathname).toLowerCase().replace(/\/+$/u, '');
+  } catch {
+    return false;
+  }
+  if (!['/career', '/careers'].includes(pathname)) return false;
+
+  const namespaces = valuesFor(url, 'career_ns').map((value) => value.trim().toLowerCase());
+  const requisitions = valuesFor(url, 'career_job_req_id');
+  const selectors = [...url.searchParams.keys()].filter((name) => /^(?:job|jobid)$/iu.test(name));
+  if (namespaces.length > 1 || requisitions.length > 0 || selectors.length > 0) return true;
+  if (namespaces.length === 0) return false;
+  return !['job_listing', 'job_listing_summary'].includes(namespaces[0]);
+}
+
 export function successFactorsModuleIdentity(url) {
   const secureOrLocalhost = url?.protocol === 'https:'
     || (url?.protocol === 'http:' && /(?:^|\.)localhost$/iu.test(url.hostname));

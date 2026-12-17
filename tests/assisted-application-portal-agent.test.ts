@@ -22,7 +22,7 @@ import {
   withAgentFieldProvenance,
 } from '../scripts/assisted-application/lib/portal/agent.mjs';
 import { isoDates, knownAnswer, knownValuesOf, planSystemPrompt } from '../scripts/assisted-application/lib/portal/plan.mjs';
-import { candidateForForm, machineLabel } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { candidateForForm, isPotentialSuccessFactorsRouteCandidate, machineLabel } from '../scripts/assisted-application/lib/portal/portal.mjs';
 
 const act = (action: Record<string, string>) => ({ ref: 'e5', action: 'click', value: '', document: 'none', question: '', answer: '', source: 'widget', ...action });
 const turn = (status: string, actions: any[] = [], questions: any[] = []) => ({ status, reason: '', advanceRef: '', actions, questions });
@@ -1040,6 +1040,51 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
       lookupContext: 'Search company directory' }), act({ ref: 'e54', action: 'click' }), {}, { posting }))
       .resolves.toMatchObject({ ok: true });
     expect(clicks).toBe(1);
+  });
+
+  it('keeps ambiguous SuccessFactors module routes fail-closed for search clicks and listing navigation', async () => {
+    const postingUrl = 'https://jobs.skyguide.ch/job/pilot/5252';
+    const applyUrls = [
+      'https://career55.sapsf.eu/career?company=synthetic&career_ns=job_application&career_job_req_id=5252&job=5253',
+      'https://career55.sapsf.eu/career?company=synthetic&career_ns=job_application&job=5252',
+      'https://career55.sapsf.eu/career?company=synthetic&career_ns=job_application&career_job_req_id=5252&career_job_req_id=5252',
+    ];
+    const listingUrl = 'https://career55.sapsf.eu/career?company=synthetic&career_ns=job_listing&navBarLevel=JOB_SEARCH';
+    const listingSnapshot = `- link "Continue" [ref=e91]:\n  - /url: ${listingUrl}`;
+
+    for (const applyUrl of applyUrls) {
+      const posting = {
+        postingUrl,
+        applyUrl,
+        selectedPostingRoutePairVerified: false,
+        selectedSuccessFactorsRouteCandidate: isPotentialSuccessFactorsRouteCandidate({ applyUrl, postingUrl }),
+      };
+      expect(posting.selectedSuccessFactorsRouteCandidate).toBe(true);
+
+      const pageFor = (name: string) => {
+        let clicks = 0;
+        let navigated = '';
+        const page: any = {
+          url: () => applyUrl,
+          goto: async (target: string) => { navigated = target; },
+          locator: () => ({
+            evaluate: async () => ({ name, button: true, tag: 'a', href: listingUrl,
+              leaves: true, submits: false, inForm: false, formAction: '' }),
+            click: async () => { clicks += 1; },
+          }),
+        };
+        return { page, clicked: () => clicks, navigated: () => navigated };
+      };
+      const clickPage = pageFor('Search jobs');
+      await expect(runAction(clickPage.page, act({ ref: 'e92', action: 'click' }), {}, { posting }))
+        .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+      const gotoPage = pageFor('Continue');
+      await expect(runAction(gotoPage.page, act({ ref: '', action: 'goto', value: listingUrl }), {}, {
+        snapshot: listingSnapshot, posting,
+      })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+      expect(clickPage.clicked()).toBe(0);
+      expect(gotoPage.navigated()).toBe('');
+    }
   });
 
   it('fails closed on ambiguous generic Search when the SuccessFactors route pair is unverified', async () => {

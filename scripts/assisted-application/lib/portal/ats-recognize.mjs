@@ -5,12 +5,14 @@
 import { refineRecognition } from './ats-recognize-refine.mjs';
 import {
   SUCCESS_FACTORS_HOST_RE,
+  successFactorsApplicationRouteCandidate,
   successFactorsHasUnprovenVacancySelector,
   successFactorsModuleIdentity,
 } from '../../../../functions/src/lib/successFactorsRouteIdentity.js';
 
 export {
   SUCCESS_FACTORS_HOST_RE,
+  successFactorsApplicationRouteCandidate,
   successFactorsHasUnprovenVacancySelector,
   successFactorsModuleIdentity,
 };
