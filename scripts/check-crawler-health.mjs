@@ -102,11 +102,10 @@
  * Missing summary (site issue 11069): a crawler-group member that exits
  * non-zero never gets its summary onto `main` (the group commit only carries
  * the members whose crawl succeeded). The generation ledger
- * (`data/crawler-generation-ledger.jsonl`) and the roster
- * (`scripts/ci/crawler-generation-roster.json`) prove the generation ran; a
- * member absent from a generation in which its siblings published is recorded
- * as an aborted run with cause `summary-missing` instead of a repeat of its
- * last published summary — see `applyGenerationSummaryAbsence`.
+ * (`data/crawler-generation-ledger.jsonl`) records the members selected for
+ * each generation. An expected member absent from a generation in which an
+ * expected sibling published is recorded as `summary-missing`. See
+ * `applyGenerationSummaryAbsence`.
  */
 
 import { promises as fs } from 'node:fs';
@@ -116,6 +115,7 @@ import { CORPUS_ACCOUNT_PAUSED } from './ci/lib/corpus-account-pause.mjs';
 import { isGitHubRemote } from './lib/corpus-identity.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { isSliceFile } from './lib/crawler-slice-files.mjs';
+import { validateCrawlerGenerationLedgerEntry } from './lib/crawler-generation-ledger.mjs';
 import { buildScheda } from './lib/monitor-scheda.mjs';
 import {
   CRAWLER_FETCH_FAILURE_OUTCOMES,
@@ -445,6 +445,7 @@ async function inspectCrawler(slug) {
     assembledAt,
     generatedAt,
     jobCount,
+    publishedJobCount: Number.isSafeInteger(summary?.total) ? summary.total : null,
     activeJobCount,
     discovered,
     written,
@@ -569,6 +570,7 @@ function corpusObservationFromPayloads(slug, data, summary) {
     assembledAt,
     generatedAt,
     jobCount: summaryTotal,
+    publishedJobCount: summaryTotal,
     activeJobCount,
     discovered,
     written,
@@ -693,7 +695,7 @@ export const SUMMARY_MISSING_ABORT_KIND = 'summary-missing';
  * monitor exactly as it was before this signal existed.
  *
  * @param {string} raw
- * @returns {Array<{group:string, checkedAt:string, callerRepository:string|null, callerRunId:string|null, callerRunAttempt:number|null}>}
+ * @returns {Array<{group:string, checkedAt:string, callerRepository:string|null, callerRunId:string|null, callerRunAttempt:number|null, expectedCrawlerIds:string[]|null}>}
  */
 export function parseCrawlerGenerationLedger(raw) {
   if (typeof raw !== 'string' || raw.length === 0) return [];
@@ -702,15 +704,19 @@ export function parseCrawlerGenerationLedger(raw) {
     if (line.trim().length === 0) continue;
     let entry;
     try { entry = JSON.parse(line); } catch { continue; }
-    if (!entry || typeof entry !== 'object') continue;
-    if (typeof entry.group !== 'string' || entry.group.length === 0) continue;
-    if (typeof entry.checkedAt !== 'string' || !Number.isFinite(Date.parse(entry.checkedAt))) continue;
+    if (!validateCrawlerGenerationLedgerEntry(entry).valid) continue;
+    // Keep v1 entries as time boundaries. Only v2 records with an intact
+    // roster attest which members were selected for the run.
+    const expectedCrawlerIds = entry.schemaVersion === 2 && !entry.reasons.includes('invalid_expected_roster')
+      ? entry.expectedCrawlerIds
+      : null;
     entries.push({
       group: entry.group,
       checkedAt: entry.checkedAt,
       callerRepository: typeof entry.callerRepository === 'string' ? entry.callerRepository : null,
       callerRunId: typeof entry.callerRunId === 'string' ? entry.callerRunId : null,
       callerRunAttempt: Number.isInteger(entry.callerRunAttempt) ? entry.callerRunAttempt : null,
+      expectedCrawlerIds,
     });
   }
   return entries;
@@ -731,11 +737,10 @@ export function parseCrawlerGenerationLedger(raw) {
  * witness of "the group ran". For each group take its newest ledger entry E
  * and the one before it, P: the summaries of generation E are exactly those
  * with `generatedAt` in (P.checkedAt, E.checkedAt] (group runs hold a lease,
- * so generations never overlap). When at least one member published inside
- * that window — the group commit did land, so the absence is specific to the
- * member — every member whose newest summary is not newer than P.checkedAt is
- * replaced by an ABORTED observation (`earlyExit`, 0 jobs, cause
- * `summary-missing`) whose freshness is E.checkedAt. A new generation is a new
+ * so generations never overlap). Require the ledger to attest the selected
+ * members and at least one of them to have published inside that window.
+ * An expected member without a summary for E receives an aborted observation
+ * (`earlyExit`, 0 jobs, `summary-missing`) at E.checkedAt. A new generation is a new
  * observation and advances the streak; the same generation seen again is a
  * repeat, exactly as for a published summary.
  *
@@ -768,19 +773,22 @@ export function applyGenerationSummaryAbsence(observations, { groups, ledgerEntr
       .sort((a, b) => Date.parse(a.checkedAt) - Date.parse(b.checkedAt));
     if (entries.length < 2) continue;
     const latest = entries[entries.length - 1];
+    if (!Array.isArray(latest.expectedCrawlerIds)) continue;
+    const expectedIds = new Set(latest.expectedCrawlerIds);
+    const expectedMembers = members.filter((slug) => expectedIds.has(slug));
     const latestAt = Date.parse(latest.checkedAt);
     const previous = entries.slice(0, -1).reverse().find((entry) => Date.parse(entry.checkedAt) < latestAt);
     if (!previous) continue;
     const previousAt = Date.parse(previous.checkedAt);
 
     const generatedAtOf = (slug) => Date.parse(bySlug.get(slug)?.generatedAt ?? '');
-    const publishedInGeneration = members.filter((slug) => {
+    const publishedInGeneration = expectedMembers.filter((slug) => {
       const at = generatedAtOf(slug);
       return Number.isFinite(at) && at > previousAt && at <= latestAt;
     });
     if (publishedInGeneration.length === 0) continue;
 
-    for (const slug of members) {
+    for (const slug of expectedMembers) {
       const observation = bySlug.get(slug);
       if (!observation) continue;
       const at = generatedAtOf(slug);
@@ -811,6 +819,7 @@ export function applyGenerationSummaryAbsence(observations, { groups, ledgerEntr
           callerRunAttempt: latest.callerRunAttempt,
           lastSummaryAt: observation.generatedAt ?? null,
           publishedMembers: publishedInGeneration.length,
+          membershipAttested: true,
         },
       });
     }
@@ -944,6 +953,17 @@ export const TRANSPORT_ABORT_STALE_FLOOR_MS = TRANSPORT_ABORT_STALE_FLOOR_DAYS *
 function nextCrawlerState(prev, observation, nowIso, nowMs) {
   const previous = prev && typeof prev === 'object' ? prev : {};
   const hadPriorState = Boolean(prev);
+  const legacyAbsence = previous._lastObservedSummaryMissing?.membershipAttested !== true
+    ? previous._lastObservedSummaryMissing
+    : null;
+  const recoveryAfter = previous._summaryMissingRecoveryAfter
+    ?? legacyAbsence?.lastSummaryAt
+    ?? legacyAbsence?.checkedAt
+    ?? null;
+  // The aggregate counters could contain any number of v1 inferences. Start
+  // counting again from actual summaries or absences with attested membership.
+  const priorEmptyRuns = legacyAbsence ? 0 : (previous.consecutiveEmptyRuns ?? 0);
+  const priorEmptyOkRuns = legacyAbsence ? 0 : (previous.consecutiveEmptyOkRuns ?? 0);
   const lastObservedJobs = observation.jobCount;
 
   const hasDiscoveredSignal =
@@ -1137,6 +1157,7 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
         || previous._authoritativeEmptySnapshot === true;
   const isRepeatObservation =
     hadPriorState &&
+    !legacyAbsence &&
     freshnessAt !== null &&
     freshnessAt !== undefined &&
     previous._lastObservedFreshnessAt !== null &&
@@ -1162,10 +1183,10 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
     rateLimitSeriesAgeMs <= TRANSPORT_ABORT_STALE_FLOOR_MS;
 
   const consecutiveEmptyRuns = isRepeatObservation || skippedByCooldown || rateLimitedCooldown
-    ? (previous.consecutiveEmptyRuns ?? 0)
+    ? priorEmptyRuns
     : lastObservedJobs > 0 || emptyOk
       ? 0
-      : (previous.consecutiveEmptyRuns ?? 0) + 1;
+      : priorEmptyRuns + 1;
 
   // Unlike `consecutiveEmptyRuns` above, this counts EVERY empty observation
   // — emptyOk included — resetting only when jobs actually come back. It is
@@ -1178,10 +1199,10 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   // Same repeat-observation guard applies: a re-observed stale summary is not
   // a new empty-ok run.
   const consecutiveEmptyOkRuns = isRepeatObservation || skippedByCooldown
-    ? (previous.consecutiveEmptyOkRuns ?? 0)
+    ? priorEmptyOkRuns
     : lastObservedJobs > 0
       ? 0
-      : (previous.consecutiveEmptyOkRuns ?? 0) + 1;
+      : priorEmptyOkRuns + 1;
   // `autoFilteredEmpty`/`filteredEmptyOutcome` prove that this run reached the
   // source and observed candidates before the crawler's geographic filter
   // removed them. A regional crawler can therefore remain legitimately empty
@@ -1225,8 +1246,13 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   // "Successful" = slice carries non-zero jobs. We use the freshness timestamp
   // (summary preferred, by-crawler fallback) so the value survives CI
   // checkouts cleanly.
+  const recoveryObserved = !summaryMissing
+    && observation.earlyExit !== true
+    && Date.parse(observation.generatedAt ?? '') > Date.parse(recoveryAfter ?? '')
+    && (observation.publishedJobCount > 0 || (emptyOk && sourceWasObservedWithProof));
+  const pendingRecovery = recoveryAfter !== null && !recoveryObserved;
   const lastSuccessfulRunAt =
-    lastObservedJobs > 0
+    lastObservedJobs > 0 && !pendingRecovery
       ? freshnessAt
       : (previous.lastSuccessfulRunAt ?? null);
 
@@ -1349,6 +1375,11 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
     reason = null;
   }
 
+  if (status === 'healthy' && pendingRecovery) {
+    status = 'unknown';
+    reason = 'waiting for a new published summary after discarding an absence streak without per-generation membership';
+  }
+
   return {
     state: {
       lastSuccessfulRunAt,
@@ -1383,6 +1414,7 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
       _lastObservedCodeCommit: observedCodeCommit(observation),
       _abortedRun: abortedRun,
       _lastObservedSummaryMissing: summaryMissing,
+      ...(pendingRecovery ? { _summaryMissingRecoveryAfter: recoveryAfter } : {}),
     },
     reason,
     status,
@@ -1438,13 +1470,13 @@ async function main() {
 
   const recoveryCandidates = siteObservations
     .filter((observation) => {
-      const { status } = nextCrawlerState(
+      const { state, status } = nextCrawlerState(
         prevCrawlers[observation.slug],
         observation,
         nowIso,
         nowMs,
       );
-      return status === 'stale' || status === 'broken';
+      return status === 'stale' || status === 'broken' || Boolean(state._summaryMissingRecoveryAfter);
     })
     .map(({ slug }) => slug);
   const corpusObservations = await inspectCorpusRecoveryBatch(
@@ -1460,7 +1492,7 @@ async function main() {
       nowIso,
       nowMs,
     );
-    if (evaluation.status === 'stale' || evaluation.status === 'broken') {
+    if (evaluation.status === 'stale' || evaluation.status === 'broken' || evaluation.state._summaryMissingRecoveryAfter) {
       const corpusObservation = corpusObservations.get(slug);
       observation = selectNewestCrawlerObservation(
         siteObservation,

@@ -46,10 +46,13 @@ export function isCloudRunCaller(value) {
 const LEDGER_COMMIT_RE = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/;
 const LEDGER_HASH_RE = /^sha256:[a-f0-9]{64}$/;
 const LEDGER_REASON_SET = new Set(GROUP_MANIFEST_REASON_CODES);
-const LEDGER_KEYS = [
+const LEDGER_CRAWLER_ID_RE = /^[a-z0-9][a-z0-9._-]{0,127}$/;
+const LEDGER_V1_KEYS = [
   'schemaVersion', 'group', 'generationToken', 'callerRepository', 'callerRunId', 'callerRunAttempt',
   'checkedAt', 'remoteCommit', 'manifestDigest', 'valid', 'reasons', 'digest',
 ];
+
+const LEDGER_V2_KEYS = [...LEDGER_V1_KEYS, 'expectedCrawlerIds'];
 
 function exactKeys(value, keys) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
@@ -80,9 +83,23 @@ export function createCrawlerGenerationLedgerEntry(manifest) {
 }
 
 export function validateCrawlerGenerationLedgerEntry(entry) {
-  if (!exactKeys(entry, LEDGER_KEYS)) return { valid: false, errors: ['unsupported_schema'] };
+  const version = entry?.schemaVersion;
+  if (version !== 1 && version !== 2) {
+    return { valid: false, errors: ['unsupported_schema_version'] };
+  }
+  if (!exactKeys(entry, version === 1 ? LEDGER_V1_KEYS : LEDGER_V2_KEYS)) {
+    return { valid: false, errors: ['unsupported_schema'] };
+  }
   const errors = [];
-  if (entry.schemaVersion !== 1) errors.push('unsupported_schema_version');
+  if (version === 2) {
+    const ids = entry.expectedCrawlerIds;
+    if (!Array.isArray(ids)
+        || ids.some((id) => typeof id !== 'string' || !LEDGER_CRAWLER_ID_RE.test(id))
+        || new Set(ids).size !== ids.length
+        || (entry.valid === true && ids.length === 0)) {
+      errors.push('invalid_expected_crawler_ids');
+    }
+  }
   if (!isCrawlerGroupId(entry.group)) errors.push('invalid_group');
   if (entry.generationToken !== null && !isCrawlerGenerationToken(entry.generationToken)) errors.push('invalid_generation_token');
   if (!isCrawlerCallerRepository(entry.callerRepository)) errors.push('invalid_caller_repository');
