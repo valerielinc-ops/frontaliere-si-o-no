@@ -24,7 +24,7 @@
  * Lavora a righe e in latin1 (byte per byte): un file non UTF-8 o un archivio non viene alterato fuori dalle
  * righe con segreti. Esce non zero a ogni errore: chi lo lancia NON deve caricare il file originale.
  */
-import fs from 'node:fs';
+import fs, { realpathSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -153,7 +153,9 @@ async function main(argv) {
   process.stderr.write(`redact-secrets: ${changed} file riscritti\n`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// Guard canonico (tests/entrypoint-guard-identity.test.ts): identita' del modulo via realpath, non suffisso del path.
+// Inline e non `isInvokedDirectly` perche' il file viaggia da solo nell'immagine e sulla VM, senza scripts/lib.
+if (process.argv[1] && pathToFileURL(realpathSync(process.argv[1])).href === import.meta.url) {
   main(process.argv.slice(2)).catch((error) => {
     process.stderr.write(`redact-secrets: ERRORE: ${error.message}\n`);
     process.exit(1);
