@@ -43,6 +43,7 @@ import { asksHeldStatus, isPermitField, permitLabel, permitOptions, permitStatus
 import { civilStatusCode, civilStatusOptions, cvPersonalFacts, isSalutation, personalFieldLabel, salutationFor, salutationGenderFromName, salutationOptions } from './lib/personalFacts.js';
 import { hasCompleteLanguageList, hasExplicitLanguageSection, isLanguageAbilityQuestion, isLanguageNameOnly, languageCodesIn, languageExplicitlyAbsent } from './lib/languageFacts.js';
 import { isIdentityEmailConfirmation } from './lib/identityEmail.js';
+import { candidateLinkFields } from './lib/candidateLinks.js';
 import { candidateAddressStatements, candidateAddressTopics, candidateStatementsOf, ownedAddressTwinFields, platformCandidateFacts, platformQuestionTopic, platformSalutationGender, withCandidateAddress } from './assistedApplicationPlatformDefaults.js';
 import { isMatcherExperienceQuestion, verifiedCvAnswers } from './assistedApplicationCvAnswers.js';
 import { verifiedDecisionAnswers } from './assistedApplicationDecisionAnswers.js';
@@ -1230,6 +1231,13 @@ export function candidateWithEdits({ order, draft, flow, locale: requestedLocale
     && (profile.languagesExplicitList === true || hasExplicitLanguageSection(draft?.factSources?.text));
   if (has(overrides, 'location')) profile.location = overrides.location;
   if (has(overrides, 'linkedin')) profile.linkedin = overrides.linkedin;
+  // The links given with the CV (lib/candidateLinks.js): the candidate's own word on a form, above the CV's
+  // and below a correction made on the review page.
+  const links = candidateLinkFields(order?.candidateLinks);
+  if (!has(overrides, 'linkedin') && links.linkedin) profile.linkedin = links.linkedin;
+  if (links.website) profile.website = links.website;
+  if (links.github) profile.github = links.github;
+  if (links.publications) profile.publications = links.publications;
   // What the candidate stated in their reply to the concierge e-mail (assistedApplicationCandidateReply.js):
   // their own word, above the CV and the platform's rules, below a correction they make here afterwards.
   const statements = candidateStatementsOf(order);

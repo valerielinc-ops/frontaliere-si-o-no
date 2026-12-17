@@ -219,6 +219,8 @@ export async function purgeExpiredAssistedApplicationFiles(
         lastEmployerReplyCategory: null,
         // Start date, workload and languages the candidate stated by e-mail (assistedApplicationCandidateReply.js).
         candidateStatements: null,
+        // The links given with the CV (lib/candidateLinks.js) go with it.
+        candidateLinks: null,
         retentionPurgingAt: null,
         retentionPurgedAt: FieldValue.serverTimestamp(),
         updatedAt: FieldValue.serverTimestamp(),

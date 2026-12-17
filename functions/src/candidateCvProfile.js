@@ -487,7 +487,7 @@ export async function editCandidateCvFields({ db, userId, action, field, value, 
     const current = (await tx.get(ref)).data();
     if (current?.userId !== userId || !current.profile) return { updated: false };
     if (action === 'delete_all') {
-      tx.update(ref, { profile: FieldValue.delete(), cvFieldDecisions: FieldValue.delete(), cvFamilyMemberDecisions: FieldValue.delete(), cvDataDeletedAt: nowMs, status: 'needs_review' });
+      tx.update(ref, { profile: FieldValue.delete(), cvFieldDecisions: FieldValue.delete(), cvFamilyMemberDecisions: FieldValue.delete(), candidateLinks: FieldValue.delete(), cvDataDeletedAt: nowMs, status: 'needs_review' });
       return { updated: true };
     }
     if (!Object.hasOwn(current.profile, field)) return { updated: false };
