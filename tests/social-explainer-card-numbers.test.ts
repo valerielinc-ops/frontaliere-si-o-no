@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 
-import body from '../packages/articles/content/blog-body/it/netto-single-paga-ticino-2026';
 import { validateScriptFacts } from '../scripts/lib/social-explainer-facts.mjs';
-import { buildArticleSource, tidyForDisplay, withHook } from '../scripts/lib/social-explainer-script-article.mjs';
+import { tidyForDisplay, withHook } from '../scripts/lib/social-explainer-script-article.mjs';
+import source from './__fixtures__/social-explainer-netto-single-paga-ticino-source.json';
 import example from './fixtures/social-explainer-article-run-50174480965.json';
 
 it('normalizes text in nested card fields and preserves structured values', () => {
@@ -35,10 +35,27 @@ it('preserves years, dates, times, versions, article numbers, codes and Italian 
     'Versione 2.5 CHF',
     'Art. 12345 e articolo 9a',
     'Codici 730, B2, A2, ZH148200 e B2.5 (CHF 148200B)',
-    'CAP 20100',
+    'CAP 20100 e CAP 12 345 CHF',
     '1,1%, 2,5 CHF, 1.250 CHF, CHF 148.200 e € 148.200,50',
   ];
   expect(tidyForDisplay(lines)).toEqual(lines);
+});
+
+it('uses a dot for Swiss currency groups written with either apostrophe', () => {
+  expect(tidyForDisplay("CHF 1’234 e CHF 148'200")).toBe('CHF 1.234 e CHF 148.200');
+});
+
+it('uses a comma for decimals after a currency', () => {
+  expect(tidyForDisplay('CHF 1.5')).toBe('CHF 1,5');
+});
+
+it('uses a comma for decimals before magnitude words', () => {
+  const amounts = ['mila', 'milione', 'milioni', 'miliardi'].map((unit) => `1.5 ${unit}`);
+  expect(tidyForDisplay(amounts)).toEqual(amounts.map((amount) => amount.replace('.', ',')));
+});
+
+it('uses dots for currency groups separated by spaces, including narrow spaces', () => {
+  expect(tidyForDisplay(['12 345 CHF', '12\u202f345 CHF', '12\u00a0345 CHF'])).toEqual(Array(3).fill('12.345 CHF'));
 });
 
 it('formats a replacement hook card while keeping its spoken wording', () => {
@@ -49,9 +66,6 @@ it('formats a replacement hook card while keeping its spoken wording', () => {
 });
 
 it('preserves the source facts and the spoken text of the complete script from run 50174480965', () => {
-  const translations = Object.fromEntries(Object.entries(body).map(([key, value]) => [key.split('.').at(-1), value]));
-  const source = buildArticleSource({ translations })!;
-  expect(source).toBeTruthy();
   const normalized = {
     ...example,
     scenes: example.scenes.map((scene) => ({ ...scene, show: tidyForDisplay(scene.show) })),
@@ -61,6 +75,7 @@ it('preserves the source facts and the spoken text of the complete script from r
   expect(normalized.scenes[7].show.rows?.[1].text).toBe('Aliquota 1,1%, cap CHF 148.200');
   const before = validateScriptFacts(example, source.text);
   const after = validateScriptFacts(normalized, source.text);
+  expect(before.checked).toBe(49);
   expect(before.errors).toEqual([]);
   expect(after).toEqual(before);
 });

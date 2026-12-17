@@ -291,11 +291,12 @@ function tidyForVoice(scenes) {
   }));
 }
 
-const CARD_NUMBER = /(?<![\p{L}\p{N}_]|\d[.,:/’'-])\d+(?:[.,]\d+)?(?![\p{N}]|[.,:/’'-]\d)/gu;
+const CARD_NUMBER = /(?<![\p{L}\p{N}_]|\d[.,:/’'-])(?:[1-9]\d{0,2}(?:[ ’'\u00a0\u202f]\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)(?!\p{N}|[.,:/’'-]\d)/gu;
 const CARD_CURRENCY = '(?:CHF|franc(?:o|hi)|€|eur[oi]?)';
 const CURRENCY_BEFORE = new RegExp(`(?<![\\p{L}\\p{N}_])${CARD_CURRENCY}\\s*[+−-]?$`, 'iu');
 const CURRENCY_AFTER = new RegExp(`^\\s*${CARD_CURRENCY}(?![\\p{L}\\p{N}_])`, 'iu');
 const MEASUREMENT_AFTER = /^\s*(?:%|(?:km(?:\/h|[²³])?|m(?:[²³]|\/s)?|cm[²³]?|mm|kg|g|mg|ml|l|kWh|°[CF]|second[oi]|minut[oi]|or[ae]|giorn[oi]|mes[ei]|ann[oi])(?![\p{L}\p{N}_]))/iu;
+const MAGNITUDE_AFTER = /^\s+(?:mila|milion[ei]|miliard[oi])(?![\p{L}\p{N}_])/iu;
 const IDENTIFIER_BEFORE = /(?<![\p{L}\p{N}_])(?:CAP|codice|art(?:icol[oi])?|v|versione?|release|ore|data)\.?\s*$/iu;
 
 /** Italian display spelling for quantities in card text, preserving structured values. */
@@ -305,14 +306,14 @@ export function tidyForDisplay(show) {
       const before = show.slice(0, offset);
       const after = show.slice(offset + number.length);
       if (IDENTIFIER_BEFORE.test(before)) return number;
-      const currencyAfter = CURRENCY_AFTER.test(after);
+      const currency = CURRENCY_AFTER.test(after) || (CURRENCY_BEFORE.test(before) && !/^[\p{L}_]/u.test(after));
+      if (currency && /[ ’'\u00a0\u202f]/u.test(number)) return number.replace(/[ ’'\u00a0\u202f]/gu, '.');
       // The facts parser reads 1.250 as thousands, but 0.125 as a decimal.
       if (number.includes('.') && !/^(?!0\.)\d{1,3}\.\d{3}$/u.test(number)
-          && (currencyAfter || MEASUREMENT_AFTER.test(after))) {
+          && (currency || MEASUREMENT_AFTER.test(after) || MAGNITUDE_AFTER.test(after))) {
         return number.replace('.', ',');
       }
-      if (/^[1-9]\d{4,}$/u.test(number)
-          && (currencyAfter || (CURRENCY_BEFORE.test(before) && !/^[\p{L}_]/u.test(after)))) {
+      if (currency && /^[1-9]\d{4,}$/u.test(number)) {
         return number.replace(/\B(?=(\d{3})+(?!\d))/gu, '.'); // same grouping as the kit's fmtNum
       }
       return number;
