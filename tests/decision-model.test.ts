@@ -1,0 +1,217 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  DECISION_BREAKER_THRESHOLD,
+  DECISION_SHADOW_TTL_MS,
+  DECISION_USES,
+  decide,
+  decisionThreshold,
+  parseDecisionMode,
+  resetDecisionModelState,
+} from '../functions/src/lib/decisionModel.js';
+
+const KEY = 'sk-invented-key-0000';
+const TOKEN = 'cf-invented-token-0000';
+const QUESTIONS = [
+  {
+    name: 'state', type: 'choice', instructions: 'What does this page show?',
+    options: [
+      { value: 'submitted', description: 'The employer has the application' },
+      { value: 'form', description: 'A form to fill in' },
+      { value: 'review', description: 'A last check before sending' },
+      { value: 'error', description: 'Refused or a field is wrong' },
+    ],
+  },
+  { name: 'sent', type: 'predicate', instructions: 'Has the employer received it?' },
+];
+const ON = { DECISION_USE_PORTAL_PAGE: 'on', DECISION_API_ENABLED: '1', DECISION_API_KEY: KEY, CF_API_TOKEN: TOKEN, CF_ACCOUNT_ID: 'acct1' };
+
+const openAiOk = (choice = 'form', confidence = 0.97, probability = 0.02) => ({
+  answers: [{ name: 'state', choice, confidence }, { name: 'sent', probability }],
+});
+const clefOk = (choice = 'form', confidence = 0.95, noul = 0.03) => ({
+  success: true, result: { answers: { state: { choice, confidence }, sent: { noul } } },
+});
+const reply = (body: unknown, status = 200) => ({ ok: status < 400, status, json: async () => body });
+
+type Call = { url: string; init: any };
+function network(handlers: { openai?: () => any; clef?: () => any }) {
+  const calls: Call[] = [];
+  const fetchImpl = vi.fn(async (url: string, init: any) => {
+    calls.push({ url, init });
+    const handler = String(url).includes('openai') ? handlers.openai : handlers.clef;
+    if (!handler) throw new Error('unexpected network');
+    return handler();
+  });
+  return { calls, fetchImpl };
+}
+const run = (config: Record<string, string>, deps: Record<string, unknown>, extra: Record<string, unknown> = {}) => decide(
+  { text: 'Bozza salvata. Lettera di motivazione* Continua', questions: QUESTIONS, use: 'portal_page', locale: 'it', ...extra },
+  { config, readRemote: async () => '', ...deps },
+);
+
+beforeEach(() => { resetDecisionModelState(); vi.spyOn(console, 'warn').mockImplementation(() => {}); });
+afterEach(() => vi.restoreAllMocks());
+
+describe('decide: answers', () => {
+  it('answers each question with confidence and provider from OpenAI', async () => {
+    const net = network({ openai: () => reply(openAiOk('form', 0.97, 0.02)) });
+    const out = await run(ON, { fetchImpl: net.fetchImpl });
+    expect(out.state).toEqual({ answer: 'form', confidence: 0.97, provider: 'openai' });
+    expect(out.sent).toEqual({ answer: false, confidence: 0.98, provider: 'openai' });
+    expect(net.calls).toHaveLength(1);
+    expect(net.calls[0].init.headers.Authorization).toBe(`Bearer ${KEY}`);
+  });
+
+  it('uses the reserve once when OpenAI errors', async () => {
+    const net = network({ openai: () => reply({}, 500), clef: () => reply(clefOk('review', 0.9, 0.9)) });
+    const out = await run(ON, { fetchImpl: net.fetchImpl });
+    expect(out.state).toEqual({ answer: 'review', confidence: 0.9, provider: 'clef' });
+    expect(out.sent.answer).toBe(true);
+    expect(net.calls.map((call) => call.url.includes('openai'))).toEqual([true, false]);
+    expect(net.calls[1].url).toContain('/accounts/acct1/ai/run/@cf/cloudflare/clef');
+  });
+
+  it('uses the reserve when OpenAI times out, and when it invents an option', async () => {
+    const timeout = Object.assign(new Error('x'), { name: 'TimeoutError' });
+    const slow = network({ openai: () => { throw timeout; }, clef: () => reply(clefOk()) });
+    expect((await run(ON, { fetchImpl: slow.fetchImpl })).state.provider).toBe('clef');
+    resetDecisionModelState();
+    const invented = network({ openai: () => reply(openAiOk('maybe')), clef: () => reply(clefOk()) });
+    expect((await run(ON, { fetchImpl: invented.fetchImpl })).state.provider).toBe('clef');
+  });
+
+  it('is null, never an error, when both providers fail', async () => {
+    const net = network({ openai: () => { throw new Error('boom'); }, clef: () => reply({}, 503) });
+    const out = await run(ON, { fetchImpl: net.fetchImpl });
+    expect(out).toEqual({ state: { answer: null, reason: 'provider_unavailable' }, sent: { answer: null, reason: 'provider_unavailable' } });
+    expect(net.calls).toHaveLength(2);
+  });
+
+  it('is null below the threshold of the use and the language, and keeps the answer above it', async () => {
+    const net = network({ openai: () => reply(openAiOk('form', 0.6, 0.5)) });
+    const out = await run(ON, { fetchImpl: net.fetchImpl });
+    expect(out.state).toMatchObject({ answer: null, reason: 'below_threshold', confidence: 0.6 });
+    const lowered = await run(ON, { fetchImpl: net.fetchImpl, threshold: 0.5 });
+    expect(lowered.state.answer).toBe('form');
+    expect(decisionThreshold('portal_page', 'de')).toBeGreaterThan(0.5);
+    expect(decisionThreshold('portal_page', 'zz')).toBe(decisionThreshold('portal_page', 'it'));
+  });
+
+  it('sends the options in the order the caller wrote them, call after call', async () => {
+    const net = network({ openai: () => reply(openAiOk()), clef: () => reply(clefOk()) });
+    await run(ON, { fetchImpl: net.fetchImpl });
+    await run(ON, { fetchImpl: net.fetchImpl });
+    const orders = net.calls.map((call) => JSON.parse(call.init.body).questions[0].choices.map((choice: any) => choice.value));
+    expect(orders[0]).toEqual(['submitted', 'form', 'review', 'error']);
+    expect(orders[1]).toEqual(orders[0]);
+    const clef = network({ openai: () => reply({}, 500), clef: () => reply(clefOk()) });
+    await run(ON, { fetchImpl: clef.fetchImpl });
+    expect(Object.keys(JSON.parse(clef.calls[1].init.body).questions.state.criteria)).toEqual(['submitted', 'form', 'review', 'error']);
+  });
+
+  it('opens the circuit of a provider after repeated failures and skips it for a while', async () => {
+    let now = 1_000_000;
+    const net = network({ openai: () => reply({}, 500), clef: () => reply(clefOk()) });
+    for (let i = 0; i < DECISION_BREAKER_THRESHOLD; i += 1) await run(ON, { fetchImpl: net.fetchImpl, now: () => now });
+    net.calls.length = 0;
+    await run(ON, { fetchImpl: net.fetchImpl, now: () => now + 1_000 });
+    expect(net.calls.map((call) => call.url.includes('openai'))).toEqual([false]);
+    net.calls.length = 0;
+    await run(ON, { fetchImpl: net.fetchImpl, now: () => now + 120_000 });
+    expect(net.calls[0].url).toContain('openai');
+  });
+});
+
+describe('decide: switches', () => {
+  it('off (the default) never touches the network', async () => {
+    const net = network({});
+    for (const config of [{ ...ON, DECISION_USE_PORTAL_PAGE: 'off' }, { ...ON, DECISION_USE_PORTAL_PAGE: '' }, { ...ON, DECISION_USE_PORTAL_PAGE: 'whatever' }]) {
+      expect((await run(config, { fetchImpl: net.fetchImpl })).state).toEqual({ answer: null, reason: 'off' });
+    }
+    expect(net.fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('is off, with no call, when the global switch is not 1, the use is unknown or the questions are bad', async () => {
+    const net = network({});
+    expect((await run({ ...ON, DECISION_API_ENABLED: '0' }, { fetchImpl: net.fetchImpl })).state.reason).toBe('disabled');
+    expect((await run(ON, { fetchImpl: net.fetchImpl }, { use: 'nope' })).state.reason).toBe('unknown_use');
+    expect((await run(ON, { fetchImpl: net.fetchImpl }, { questions: [{ name: 'x', type: 'choice', instructions: 'q', options: [{ value: 'a', description: 'A' }] }] }))).toEqual({ x: { answer: null, reason: 'invalid_questions' } });
+    expect(net.fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('shadow asks the model, records it, and does not change the outcome', async () => {
+    const net = network({ openai: () => reply(openAiOk('form', 0.99, 0.01)) });
+    const records: any[] = [];
+    const shadowSink = async (batch: any[]) => { records.push(...batch); };
+    const now = () => Date.UTC(2026, 11, 17);
+    const out = await run({ ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' }, { fetchImpl: net.fetchImpl, shadowSink, now }, { rules: { state: 'submitted', sent: true } });
+    expect(out).toEqual({ state: { answer: null, reason: 'shadow' }, sent: { answer: null, reason: 'shadow' } });
+    expect(net.calls).toHaveLength(1);
+    expect(records).toHaveLength(2);
+    expect(records[0]).toMatchObject({ use: 'portal_page', locale: 'it', question: 'state', rules_outcome: 'submitted', model_outcome: 'form', confidence: 0.99, provider: 'openai' });
+    expect(records[1]).toMatchObject({ question: 'sent', rules_outcome: 'true', model_outcome: 'false' });
+    expect(records[0].expires_at.getTime() - records[0].created_at.getTime()).toBe(DECISION_SHADOW_TTL_MS);
+    expect(records[0].text_hash).toMatch(/^[0-9a-f]{24}$/);
+    expect(JSON.stringify(records)).not.toContain('Lettera di motivazione');
+  });
+
+  it('shadow records a failure and survives a sink that throws', async () => {
+    const net = network({ openai: () => reply({}, 500), clef: () => reply({}, 500) });
+    const records: any[] = [];
+    await run({ ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' }, { fetchImpl: net.fetchImpl, shadowSink: async (batch: any[]) => { records.push(...batch); } });
+    expect(records[0]).toMatchObject({ provider: 'none', model_outcome: null, failure: 'http_500' });
+    const out = await run({ ...ON, DECISION_USE_PORTAL_PAGE: 'shadow' }, { fetchImpl: net.fetchImpl, shadowSink: async () => { throw new Error('down'); } });
+    expect(out.state.reason).toBe('shadow');
+  });
+
+  it('declares the uses and reads modes defensively', () => {
+    expect(Object.keys(DECISION_USES)).toEqual(['portal_page', 'inbox', 'crawler']);
+    expect(['on', ' SHADOW ', 'off', '', undefined, 'yes'].map(parseDecisionMode)).toEqual(['on', 'shadow', 'off', 'off', 'off', 'off']);
+  });
+});
+
+describe('decide: what leaves and what is logged', () => {
+  it('cleans the text before it leaves and refuses an empty or too long one', async () => {
+    const net = network({ openai: () => reply(openAiOk()) });
+    await run(ON, { fetchImpl: net.fetchImpl }, {
+      text: 'Grazie Anna Beispiel, ti scriviamo a anna.beispiel@example.test o al +41 79 000 11 22. Continua',
+      known: { name: 'Anna Beispiel' },
+    });
+    const sent = String(JSON.parse(net.calls[0].init.body).input);
+    expect(sent).toContain('Grazie');
+    for (const leaked of ['Anna', 'Beispiel', 'example.test', '000 11 22']) expect(sent).not.toContain(leaked);
+    expect((await run(ON, { fetchImpl: net.fetchImpl }, { text: '   ' })).state.reason).toBe('empty_text');
+    expect((await run(ON, { fetchImpl: net.fetchImpl }, { text: 'a '.repeat(DECISION_USES.portal_page.maxChars) })).state.reason).toBe('text_too_long');
+    expect(net.fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it('logs neither a key nor a text, even when everything fails', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const net = network({ openai: () => { throw new Error(`failed with ${KEY} and the page text`); }, clef: () => reply({ error: TOKEN }, 401) });
+    await run(ON, { fetchImpl: net.fetchImpl }, { text: 'Testo riservato della pagina' });
+    const logged = JSON.stringify([...warn.mock.calls, ...log.mock.calls, ...error.mock.calls]);
+    expect(logged).toContain('decision_model');
+    for (const secret of [KEY, TOKEN, 'Testo riservato']) expect(logged).not.toContain(secret);
+  });
+
+  it('reads the key from the environment, then from Remote Config, and is null without one', async () => {
+    const net = network({ openai: () => reply(openAiOk()) });
+    const fromEnv = await decide(
+      { text: 'Bozza', questions: QUESTIONS, use: 'portal_page' },
+      { env: { ...ON }, fetchImpl: net.fetchImpl, readRemote: async () => '' },
+    );
+    expect(fromEnv.state.provider).toBe('openai');
+    const remote: Record<string, string> = { ...ON };
+    const fromRemote = await decide(
+      { text: 'Bozza', questions: QUESTIONS, use: 'portal_page' },
+      { env: {}, fetchImpl: net.fetchImpl, readRemote: async (name: string) => remote[name] || '' },
+    );
+    expect(fromRemote.state.provider).toBe('openai');
+    const none = network({});
+    const noKey = await run({ DECISION_USE_PORTAL_PAGE: 'on', DECISION_API_ENABLED: '1' }, { fetchImpl: none.fetchImpl });
+    expect(noKey.state.reason).toBe('provider_unavailable');
+    expect(none.fetchImpl).not.toHaveBeenCalled();
+  });
+});
