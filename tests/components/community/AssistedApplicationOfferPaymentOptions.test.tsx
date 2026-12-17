@@ -178,4 +178,25 @@ describe('AssistedApplicationOffer, two ways to pay', () => {
     expect(later).toHaveTextContent('5,99');
     expect(later).not.toHaveTextContent('jobBoard.assisted.discount');
   });
+
+  it('opens with the focus on the title (no ring on the close button), and keeps the pay slot in the fixed bar', () => {
+    renderOffer();
+
+    const title = screen.getByRole('heading', { level: 2 });
+    expect(title).toHaveAttribute('tabindex', '-1');
+    expect(document.activeElement).toBe(title);
+    const bar = screen.getByTestId('assisted-application-offer-actions');
+    expect(bar.querySelector('[data-testid="assisted-application-pay-slot"]')).not.toBeNull();
+    // Today row, then the pay button's place, then «apply alone».
+    expect(bar.textContent).toContain('jobBoard.assisted.bar.today');
+    expect(bar.querySelector('[data-testid="assisted-application-offer-external"]')).not.toBeNull();
+  });
+
+  it('on a phone sums up title, company and place on two lines and keeps the prices', () => {
+    renderOffer();
+
+    expect(screen.getByTestId('assisted-application-job-summary')).toHaveTextContent('Acme · Mendrisio');
+    expect(screen.getByTestId('assisted-application-option-now')).toHaveTextContent('2,99');
+    expect(screen.getByTestId('assisted-application-option-on_submission')).toHaveTextContent('5,99');
+  });
 });

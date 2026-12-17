@@ -17,6 +17,7 @@ const firebaseMocks = vi.hoisted(() => ({ getConfigValue: vi.fn() }));
 vi.mock('@/services/firebase', () => firebaseMocks);
 
 import AssistedApplicationCardPanel from '@/components/community/AssistedApplicationCardPanel';
+import { AssistedApplicationActionSlotContext } from '@/components/community/assistedApplicationActionSlot';
 
 type MountOptions = {
   checkoutId: string;
@@ -163,8 +164,7 @@ describe('AssistedApplicationCardPanel', () => {
     const { rerender, props } = renderPanel({ option: 'on_submission', checkoutId: null });
 
     const skeleton = screen.getByTestId('assisted-application-card-panel');
-    expect(skeleton.className).toMatch(/min-h-\[594px\]/);
-    expect(skeleton.className).toMatch(/min-\[390px\]:min-h-\[496px\]/);
+    expect(skeleton.className).toMatch(/min-h-\[340px\]/);
     expect(screen.queryByTestId('assisted-application-card-submit')).toBeNull();
     expect(mount).not.toHaveBeenCalled();
 
@@ -187,5 +187,46 @@ describe('AssistedApplicationCardPanel', () => {
 
     expect(screen.getByRole('alert')).toHaveTextContent('jobBoard.assisted.checkoutError');
     expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it('draws the pay button in the bar slot when the offer has one, and keeps the note under the form', async () => {
+    const slot = document.createElement('div');
+    document.body.appendChild(slot);
+    render(
+      <AssistedApplicationActionSlotContext.Provider value={slot}>
+        <AssistedApplicationCardPanel option="on_submission" checkoutId="checkout-setup" locale="it" onResponse={vi.fn()} onError={vi.fn()} onClose={vi.fn()} />
+      </AssistedApplicationActionSlotContext.Provider>,
+    );
+    // Disabled and readable while SumUp is not ready.
+    expect(slot.querySelector('[data-testid="assisted-application-card-submit"]')).toBeDisabled();
+    expect(slot).toHaveTextContent('jobBoard.assisted.card.preparing');
+
+    await formOnScreen();
+
+    const button = slot.querySelector('[data-testid="assisted-application-card-submit"]') as HTMLButtonElement;
+    expect(button).toBeEnabled();
+    expect(button).toHaveTextContent('jobBoard.assisted.card.registerCta');
+    // One button only, and the authorisation note stays right under the card fields.
+    expect(screen.getAllByTestId('assisted-application-card-submit')).toHaveLength(1);
+    expect(screen.getByTestId('assisted-application-card-note')).toHaveTextContent('jobBoard.assisted.card.registerNote');
+    slot.remove();
+  });
+
+  it('marks the SumUp form as compact and brings the form into view on invalid fields and on 3-D Secure', async () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    renderPanel();
+    await formOnScreen();
+    expect(mount.mock.calls[0][0]).toBeDefined();
+    expect(document.querySelector('.sumup-compact')).not.toBeNull();
+
+    scrollIntoView.mockClear();
+    act(() => mount.mock.calls[0][0].onResponse('invalid', {}));
+    expect(scrollIntoView).toHaveBeenCalled();
+
+    scrollIntoView.mockClear();
+    act(() => mount.mock.calls[0][0].onResponse('auth-screen', {}));
+    expect(scrollIntoView).toHaveBeenCalled();
+    delete (Element.prototype as unknown as { scrollIntoView?: unknown }).scrollIntoView;
   });
 });

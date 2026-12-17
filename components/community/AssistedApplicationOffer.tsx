@@ -1,9 +1,10 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight, Check, FileText, Loader2, Shield, X } from 'lucide-react';
 import { useLocale, useTranslation } from '@/services/i18n';
 import { getApplicationConciergePath } from '@/services/router';
 import { AssistedApplicationLegalLinks } from '@/components/community/AssistedApplicationLegalLinks';
+import { AssistedApplicationActionSlotContext } from '@/components/community/assistedApplicationActionSlot';
 import { useApplicationOfferAdClearance } from '@/components/community/useApplicationOfferAdClearance';
 import { useApplicationOfferBackdropDismiss } from '@/components/community/useApplicationOfferBackdropDismiss';
 import {
@@ -101,6 +102,8 @@ export default function AssistedApplicationOffer({
   const shownOptionsJobsRef = useRef(new Set<string>());
   const paymentRegionRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const [actionSlot, setActionSlot] = useState<HTMLElement | null>(null);
   const { t } = useTranslation();
   const [locale] = useLocale();
   const priceDisclosure = useAssistedApplicationPriceDisclosure();
@@ -215,6 +218,13 @@ export default function AssistedApplicationOffer({
     };
   }, [embedded, onClose]);
 
+  // The two-option window opens with the focus on its title (not on the close button, which would draw a ring on it).
+  useEffect(() => {
+    if (twoOptions) titleRef.current?.focus({ preventScroll: true });
+    // Only when the window opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const hasPaymentWidget = Boolean(paymentWidget);
   useEffect(() => {
     // The two-option layout keeps the title and the choice in view: moving focus to the form would scroll
@@ -231,7 +241,7 @@ export default function AssistedApplicationOffer({
       ref={closeButtonRef}
       type="button"
       onClick={onClose}
-      autoFocus
+      autoFocus={!twoOptions}
       className="absolute right-0 top-[-0.375rem] inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-stripe text-muted transition-colors hover:bg-surface-raised hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
       aria-label={t('common.close')}
       data-testid="assisted-application-offer-close"
@@ -309,8 +319,14 @@ export default function AssistedApplicationOffer({
   const jobDetailsContent = jobDetails ? (
     <>
               <h3 className="font-display text-base font-semibold leading-tight text-heading sm:text-lg">{jobTitle}</h3>
-              <p className="mt-1 text-xs font-medium text-subtle sm:text-sm">{companyName}</p>
-              <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
+              <p className={'mt-1 text-xs font-medium text-subtle sm:text-sm' + (twoOptions ? ' hidden md:block' : '')}>{companyName}</p>
+              {twoOptions && (
+                // On a phone: title, company and place on two lines, the prices stay in view.
+                <p className="mt-0.5 break-words text-xs font-medium text-subtle md:hidden" data-testid="assisted-application-job-summary">
+                  {[companyName, jobDetails.location].filter(Boolean).join(' · ')}
+                </p>
+              )}
+              <dl className={'mt-3 grid grid-cols-2 gap-x-3 gap-y-2' + (twoOptions ? ' hidden md:grid' : '')}>
                 {([
                   ['jobBoard.assisted.jobLocation', jobDetails.location],
                   ['jobBoard.assisted.jobSalary', jobDetails.salary],
@@ -430,7 +446,12 @@ export default function AssistedApplicationOffer({
       </div>
       <div className="contents md:flex md:min-w-0 md:flex-col md:gap-3">
         <header className="relative min-w-0 pr-11">
-          <h2 id="assisted-application-offer-title" className="font-display text-xl font-semibold leading-tight text-heading sm:text-2xl">
+          <h2
+            id="assisted-application-offer-title"
+            ref={titleRef}
+            tabIndex={-1}
+            className="font-display text-xl font-semibold leading-tight text-heading focus:outline-none sm:text-2xl"
+          >
             {t(copyKey('title'))}
           </h2>
           {closeButton}
@@ -444,7 +465,9 @@ export default function AssistedApplicationOffer({
           className="order-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           data-testid="assisted-application-unified-payment"
         >
-          {paymentWidget || (error ? (
+          {paymentWidget ? (
+            <AssistedApplicationActionSlotContext.Provider value={actionSlot}>{paymentWidget}</AssistedApplicationActionSlotContext.Provider>
+          ) : (error ? (
             <div className="space-y-2 rounded-stripe border border-danger/20 bg-danger-subtle px-3 py-3">
               <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">{error}</p>
               <button
@@ -465,14 +488,15 @@ export default function AssistedApplicationOffer({
           ))}
         </div>
         <div
-          className="sticky bottom-0 z-10 order-8 -mx-4 border-t border-edge bg-surface px-4 pb-[calc(env(safe-area-inset-bottom,0px)+0.375rem)] pt-2 sm:-mx-5 sm:px-5 md:mx-0 md:mt-auto md:px-0 md:pb-1.5"
+          className="sticky bottom-0 z-10 order-8 -mx-4 border-t border-edge bg-surface px-4 pb-[calc(env(safe-area-inset-bottom,0px)+0.375rem)] pt-2 sm:-mx-5 sm:px-5 md:mx-0 md:mt-auto md:px-0 md:pb-1.5 [@media(max-height:480px)]:static"
           data-testid="assisted-application-offer-actions"
         >
-          <p className="text-center text-sm leading-snug text-body" data-testid="assisted-application-today">
+          <p className="text-center text-[13px] leading-tight text-body sm:text-sm" data-testid="assisted-application-today">
             {t('jobBoard.assisted.bar.today')}{' '}
             <strong className="font-semibold text-heading">{selectedOption === 'now' ? currentPrice : todayZero}</strong>
             {selectedOption === 'on_submission' && t('jobBoard.assisted.bar.later', { amount: laterPrice })}
           </p>
+          <div ref={setActionSlot} className="mt-1.5 empty:hidden" data-testid="assisted-application-pay-slot" />
           <button
             type="button"
             onClick={onChooseExternal}

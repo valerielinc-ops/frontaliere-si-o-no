@@ -938,6 +938,7 @@ const frCore: Record<string, string> = {
  'jobBoard.assisted.card.payCta': 'Payer {amount}',
  'jobBoard.assisted.card.registerCta': 'Commander avec obligation de payer',
  'jobBoard.assisted.card.processing': 'En attente de confirmation…',
+ 'jobBoard.assisted.card.preparing': 'Préparation du formulaire…',
  'jobBoard.assisted.card.payNote': 'Après le paiement, nous te demanderons ton CV et les informations nécessaires.',
  'jobBoard.assisted.card.registerNote': 'Tu autorises un seul prélèvement de {amount} sur cette carte, une fois la candidature envoyée. Si elle ne part pas ou si tu te retires avant, tu ne paies rien.',
  'jobBoard.assisted.card.errorInvalidPay': 'Vérifie les données de la carte et réessaie.',

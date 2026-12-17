@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AlertCircle, CreditCard, Loader2 } from 'lucide-react';
 import { useTranslation, type Locale } from '@/services/i18n';
 import SumUpPaymentWidget from '@/components/community/SumUpPaymentWidget';
+import { AssistedApplicationActionSlotContext } from '@/components/community/assistedApplicationActionSlot';
 import { ASSISTED_APPLICATION_PRICE_EUR_CENTS } from '@/services/assistedApplicationExperiment';
 import {
   ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
@@ -27,11 +29,13 @@ export interface AssistedApplicationCardPanelProps {
   prepareFailed?: boolean;
 }
 
-const OPTION_HEIGHT_CLASS = 'min-h-[594px] min-[390px]:min-h-[496px]';
+// Height of the compact SumUp form (~297 px plus the frame): the page does not jump when it appears.
+const OPTION_HEIGHT_CLASS = 'min-h-[340px]';
 
 /**
- * One card form at a time, with our own pay button under it: «Paga 2,99 €» for the immediate payment,
+ * One card form at a time, with our own pay button: «Paga 2,99 €» for the immediate payment,
  * «Ordina con obbligo di pagare» for the registration of a card charged only after the application is sent.
+ * The button is drawn in the offer's fixed bottom bar (always on screen) when there is one, else under the form.
  */
 export default function AssistedApplicationCardPanel({
   option,
@@ -50,6 +54,8 @@ export default function AssistedApplicationCardPanel({
   const { t } = useTranslation();
   const submitRef = useRef<(() => void) | null>(null);
   const submittingRef = useRef(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const actionSlot = useContext(AssistedApplicationActionSlotContext);
   const [loaded, setLoaded] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
@@ -69,16 +75,26 @@ export default function AssistedApplicationCardPanel({
     setLocalError(null);
   }, [checkoutId, option]);
 
+  // The fields SumUp marks in red are brought into view (the button sits in the bar, away from them).
+  const showForm = () => {
+    rootRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+  };
+
   const handleResponse = useCallback((type: string, body: unknown) => {
     if (type === 'invalid') {
       submittingRef.current = false;
       setSubmitting(false);
       setLocalError(t(registering ? 'jobBoard.assisted.card.errorInvalidRegister' : 'jobBoard.assisted.card.errorInvalidPay'));
+      showForm();
+    } else if (type === 'auth-screen') {
+      // The bank's 3-D Secure step opens inside the form: show it (the bar would otherwise hide its button).
+      showForm();
     } else if (type === 'fail' || type === 'error') {
       submittingRef.current = false;
       setSubmitting(false);
     }
     onResponse(type, body);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onResponse, registering, t]);
 
   const handleReady = useCallback(() => {
@@ -94,19 +110,57 @@ export default function AssistedApplicationCardPanel({
     setLocalError(null);
     onSubmitStart?.();
     submitRef.current();
+    showForm();
   };
 
   const message = localError || error;
   const waiting = submitting || busy;
   const heading = t(registering ? 'jobBoard.assisted.card.registerTitle' : 'jobBoard.assisted.card.payTitle');
 
+  const ctaLabel = registering
+    ? t('jobBoard.assisted.card.registerCta')
+    : t('jobBoard.assisted.card.payCta', { amount: payAmount });
+  const payButton = (
+    <button
+      type="button"
+      onClick={submit}
+      disabled={!checkoutId || !loaded || waiting}
+      aria-busy={waiting || (Boolean(checkoutId) && !loaded)}
+      className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-2 text-base font-semibold text-on-accent shadow-stripe-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+      data-testid="assisted-application-card-submit"
+    >
+      {(waiting || !loaded) && !prepareFailed && <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
+      {waiting
+        ? t('jobBoard.assisted.card.processing')
+        : !loaded && !prepareFailed
+          ? t('jobBoard.assisted.card.preparing')
+          : ctaLabel}
+    </button>
+  );
+  // In the bar when the offer has one; otherwise right under the form.
+  const noteText = registering
+    ? t('jobBoard.assisted.card.registerNote', { amount: laterAmount })
+    : t('jobBoard.assisted.card.payNote');
+  // On a desktop the note under the form can fall below the fold; there it also sits above the button in the bar.
+  const placedButton = actionSlot
+    ? createPortal(
+      <>
+        <p className="mb-1.5 hidden text-center text-xs leading-snug text-subtle md:block" data-testid="assisted-application-card-note-bar">{noteText}</p>
+        {payButton}
+      </>,
+      actionSlot,
+    )
+    : null;
+
+  const note = (
+    <p className={'mt-2 text-xs leading-snug text-subtle' + (actionSlot ? ' md:hidden' : '')} data-testid="assisted-application-card-note">
+      {noteText}
+    </p>
+  );
+
   if (!checkoutId) {
     return (
-      <div
-        className={`w-full min-w-0 rounded-stripe border border-edge bg-surface-alt p-2 sm:p-3 ${OPTION_HEIGHT_CLASS}`}
-        data-testid="assisted-application-card-panel"
-        data-option={option}
-      >
+      <div ref={rootRef} className={`w-full min-w-0 rounded-stripe border border-edge bg-surface-alt p-2 sm:p-3 ${OPTION_HEIGHT_CLASS}`} data-testid="assisted-application-card-panel" data-option={option}>
         <div className="mb-2 flex min-w-0 items-center gap-2">
           <CreditCard className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
           <h3 className="font-display text-sm font-semibold text-heading">{heading}</h3>
@@ -133,18 +187,20 @@ export default function AssistedApplicationCardPanel({
             <div className="h-11 w-full animate-pulse rounded-stripe bg-surface-raised motion-reduce:animate-none" aria-hidden="true" />
           </div>
         )}
+        {placedButton}
       </div>
     );
   }
 
   return (
-    <div data-testid="assisted-application-card-panel" data-option={option}>
+    <div ref={rootRef} data-testid="assisted-application-card-panel" data-option={option}>
       <SumUpPaymentWidget
         key={`${option}:${checkoutId}`}
         checkoutId={checkoutId}
         locale={locale}
         mode={registering ? 'register' : 'pay'}
         embedded
+        compact
         submitRef={submitRef}
         heading={heading}
         onResponse={handleResponse}
@@ -165,29 +221,12 @@ export default function AssistedApplicationCardPanel({
                 <p>{message}</p>
               </div>
             )}
-            <button
-              type="button"
-              onClick={submit}
-              disabled={!loaded || waiting}
-              aria-busy={waiting}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-2 text-sm font-semibold text-on-accent shadow-stripe-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-              data-testid="assisted-application-card-submit"
-            >
-              {waiting && <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
-              {waiting
-                ? t('jobBoard.assisted.card.processing')
-                : registering
-                  ? t('jobBoard.assisted.card.registerCta')
-                  : t('jobBoard.assisted.card.payCta', { amount: payAmount })}
-            </button>
-            <p className="mt-2 text-xs leading-snug text-subtle">
-              {registering
-                ? t('jobBoard.assisted.card.registerNote', { amount: laterAmount })
-                : t('jobBoard.assisted.card.payNote')}
-            </p>
+            {actionSlot ? null : payButton}
+            {note}
           </div>
         )}
       />
+      {placedButton}
     </div>
   );
 }

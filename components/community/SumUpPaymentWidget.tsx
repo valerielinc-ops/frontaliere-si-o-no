@@ -74,11 +74,17 @@ export interface SumUpPaymentWidgetProps {
   heading?: string;
   /** Rendered under the card form of an embedded form with its own pay button (button, notes, errors). */
   footer?: ReactNode;
+  /**
+   * Shortens SumUp's card form (one row for expiry and security code, no second title) with the `.sumup-compact`
+   * rules in index.css. If SumUp renames its markers the rules match nothing and the form stays as SumUp draws it.
+   */
+  compact?: boolean;
 }
 
 // Heights SumUp's form took on a phone when measured (17-12-2026): the skeleton holds the same height so the
-// page does not jump when the form appears (594 px up to 389 px of width, 496 px above).
+// page does not jump when the form appears (594 px up to 389 px of width, 496 px above; 300 px compact).
 const OWN_SUBMIT_FORM_HEIGHT_CLASS = 'min-h-[594px] min-[390px]:min-h-[496px]';
+const COMPACT_FORM_HEIGHT_CLASS = 'min-h-[300px]';
 
 /**
  * Embedded SumUp payment form shared by assisted applications and concierge.
@@ -103,6 +109,7 @@ export default function SumUpPaymentWidget({
   submitRef,
   heading,
   footer,
+  compact = false,
 }: SumUpPaymentWidgetProps) {
   const ownSubmit = Boolean(embedded && submitRef);
   const { t } = useTranslation();
@@ -263,7 +270,7 @@ export default function SumUpPaymentWidget({
             ? 'overflow-hidden rounded-stripe bg-surface'
             : embedded ? 'rounded-stripe border border-edge bg-surface p-2.5 sm:p-3' : 'rounded-stripe border border-edge bg-surface-alt p-3 sm:p-4'}
           >
-            <div className={ownSubmit ? `relative ${sdkLoading ? OWN_SUBMIT_FORM_HEIGHT_CLASS : ''}` : 'relative min-h-[240px]'} aria-busy={sdkLoading}>
+            <div className={ownSubmit ? `relative ${sdkLoading ? (compact ? COMPACT_FORM_HEIGHT_CLASS : OWN_SUBMIT_FORM_HEIGHT_CLASS) : ''}` : 'relative min-h-[240px]'} aria-busy={sdkLoading}>
               {sdkLoading && (
                 <div
                   className="absolute inset-0 space-y-3 rounded-stripe bg-surface-alt p-3"
@@ -277,9 +284,9 @@ export default function SumUpPaymentWidget({
               )}
               <div
                 id={containerId}
-                className={ownSubmit
+                className={(compact ? 'sumup-compact ' : '') + (ownSubmit
                   ? (sdkLoading ? 'opacity-0' : 'opacity-100 transition-opacity duration-200')
-                  : sdkLoading ? 'min-h-[240px] opacity-0' : 'min-h-[240px] opacity-100 transition-opacity duration-200'}
+                  : sdkLoading ? 'min-h-[240px] opacity-0' : 'min-h-[240px] opacity-100 transition-opacity duration-200')}
               />
             </div>
           </div>

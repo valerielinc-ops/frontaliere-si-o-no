@@ -1116,6 +1116,7 @@ export default function AssistedApplicationUpload({
           locale={locale}
           amountCents={chargeFailed ? ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS : ASSISTED_APPLICATION_PRICE_EUR_CENTS}
           title={t('jobBoard.assisted.paymentTitle')}
+          compact
           onResponse={handleSumUpResponse}
           onError={() => {
             setSumUpPaymentError(t('jobBoard.assisted.paymentResumeError'));

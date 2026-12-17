@@ -938,6 +938,7 @@ const deCore: Record<string, string> = {
  'jobBoard.assisted.card.payCta': '{amount} bezahlen',
  'jobBoard.assisted.card.registerCta': 'Zahlungspflichtig bestellen',
  'jobBoard.assisted.card.processing': 'Warte auf Bestätigung…',
+ 'jobBoard.assisted.card.preparing': 'Formular wird vorbereitet…',
  'jobBoard.assisted.card.payNote': 'Nach der Zahlung bitten wir dich um deinen Lebenslauf und die nötigen Angaben.',
  'jobBoard.assisted.card.registerNote': 'Du erlaubst eine einzige Belastung von {amount} auf dieser Karte, sobald die Bewerbung versendet ist. Geht sie nicht raus oder ziehst du dich vorher zurück, zahlst du nichts.',
  'jobBoard.assisted.card.errorInvalidPay': 'Prüfe die Kartendaten und versuche es erneut.',
