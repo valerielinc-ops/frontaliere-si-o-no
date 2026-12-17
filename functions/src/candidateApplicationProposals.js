@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { CONCIERGE_ELIGIBILITY_VERSION, normalizeConciergeJobRecord, preflightExistingCvEligibility } from './applicationConciergeEligibility.js';
 import { conciergeMatchingWork, explicitlyClosedJob, fetchConciergeJobIndex, rankConciergeJobs, rankingFeaturesForJob } from './applicationConciergeMatching.js';
 import { APPLICATION_CONCIERGE_MATCHING_VERSION, APPLICATION_CONCIERGE_SERVICES_COLLECTION } from './applicationConciergeConstants.js';
@@ -208,7 +209,40 @@ function canRefreshProfile(profile, userId) {
     && profile.profileDeletionPending !== true && hasProfileImportAuthorization(profile);
 }
 
-export async function queueCandidateApplicationProposals({ db, scheduledAt }) {
+export function isCandidateProposalRefreshEligible(profile, userId) {
+  return canRefreshProfile(profile, userId);
+}
+
+function sameProposalSchedule(current, observed) {
+  if (Object.is(current, observed)) return true;
+  const currentMillis = current instanceof Date ? current.getTime() : current?.toMillis?.();
+  const observedMillis = observed instanceof Date ? observed.getTime() : observed?.toMillis?.();
+  if (Number.isSafeInteger(currentMillis) && currentMillis === observedMillis) return true;
+  return isDeepStrictEqual(current, observed);
+}
+
+export async function retireIneligibleCandidateProposalRefresh({
+  db, userId, scheduledAt, now = Date.now, force = false,
+}) {
+  const ref = db.collection('user_cv_profiles').doc(userId);
+  return db.runTransaction(async tx => {
+    const profile = (await tx.get(ref)).data();
+    const refresh = profile?.proposalRefresh;
+    if (!sameProposalSchedule(refresh?.scheduledAt, scheduledAt) || !['pending', 'working'].includes(refresh.status)
+      || (refresh.status === 'working' && refresh.leaseUntil > now())) return false;
+    if (!force && canRefreshProfile(profile, userId)) return false;
+    const proposalRefresh = {
+      attempts: Number.isSafeInteger(refresh.attempts) ? refresh.attempts : 0,
+      status: 'failed',
+    };
+    if (refresh.scheduledAt !== undefined) proposalRefresh.scheduledAt = refresh.scheduledAt;
+    tx.update(ref, { proposalRefresh });
+    return true;
+  });
+}
+
+export async function queueCandidateApplicationProposals({ db, scheduledAt, now = Date.now }) {
+  if (!Number.isSafeInteger(scheduledAt)) throw new Error('candidate_proposal_invalid_schedule');
   const profiles = await db.collection('user_cv_profiles')
     .where('applicationImportAuthorization.version', '==', PROFILE_APPLICATION_IMPORT_VERSION).get();
   const stats = { queued: 0, failed: 0 };
@@ -218,8 +252,11 @@ export async function queueCandidateApplicationProposals({ db, scheduledAt }) {
       try {
         const queued = await db.runTransaction(async tx => {
           const profile = (await tx.get(snapshot.ref)).data();
-          if (!canRefreshProfile(profile, snapshot.id)
-            || (profile.proposalRefresh?.scheduledAt ?? 0) >= scheduledAt) return false;
+          if (!canRefreshProfile(profile, snapshot.id)) return false;
+          const current = profile.proposalRefresh;
+          if ((Number.isSafeInteger(current?.scheduledAt) && current.scheduledAt >= scheduledAt)
+            || (current?.status === 'working' && current.leaseUntil > now())) return false;
+
           tx.update(snapshot.ref, { proposalRefresh: { scheduledAt, attempts: 0, status: 'pending' } });
           return true;
         });
