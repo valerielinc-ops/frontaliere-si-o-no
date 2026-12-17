@@ -191,9 +191,11 @@ export function extractFacts(rawText, { decorative = false } = {}) {
 
   // 4) digit numbers (and whether a percent follows)
   for (const match of [...text.matchAll(DIGITS)]) {
-    const value = parseDigits(match[1]);
+    let value = parseDigits(match[1]);
     if (!Number.isFinite(value)) continue;
     const after = text.slice(match.index + match[0].length, match.index + match[0].length + 12);
+    // «64 mila franchi» is 64000, the figure a source writes as 64'000 or 64005.
+    if (value < 1000 && /^\s+mila\b/iu.test(after)) value *= 1000;
     facts.numbers.push({ key: numberKey(value), raw: match[0], percent: PERCENT_AFTER.test(after) });
   }
 
@@ -212,7 +214,10 @@ export function extractFacts(rawText, { decorative = false } = {}) {
     const after = text.slice(afterIndex, afterIndex + 12);
     let finalValue = value;
     let consumed = 0;
-    if (/^(milion[ei]|miliard[oi])$/u.test(next) && value < 1000) {
+    if (next === 'mila' && value < 1000) {
+      finalValue = value * 1000;
+      consumed = 1;
+    } else if (/^(milion[ei]|miliard[oi])$/u.test(next) && value < 1000) {
       finalValue = value * (next.startsWith('milion') ? 1_000_000 : 1_000_000_000);
       consumed = 1;
     }
@@ -303,9 +308,84 @@ export function unsupportedClaims(claims, source) {
   return missing;
 }
 
+// ───────────────────────── screen vs voice ─────────────────────────
+
+const SAY_ONE = /(?<![\p{L}])(?:un|uno)\s+(?:minut[oi]|franc[oi]|giorn[oi]|mes[ei])(?![\p{L}])|(?<![\p{L}])(?:all'una|un'ora)(?![\p{L}])/iu;
+const SAY_LESS_THAN_ONE = /\bmeno di (?:un|uno|1)\s+minut[oi]\b/iu;
+const SHOW_LESS_THAN_ONE = /<\s*1\b|\bmeno di (?:un|uno|1)\b/iu;
+const ZERO_VALUE = /^\D{0,6}0(?:[.,]0+)?(?![\d.,])/u;
+const VALUE_SCENES = new Set(['number', 'compare', 'ranking', 'map']);
+
+/** The value fields of a scene: what the card shows as a number, with where it is. */
+function shownValueFields(scene) {
+  const show = scene?.show ?? {};
+  const fields = [];
+  if (scene?.type === 'number') fields.push({ where: 'value', raw: show.value, unit: show.unit });
+  if (scene?.type === 'compare') {
+    fields.push({ where: 'left.value', raw: show.left?.value, unit: show.left?.unit });
+    fields.push({ where: 'right.value', raw: show.right?.value, unit: show.right?.unit });
+  }
+  if (scene?.type === 'ranking') (show.items ?? []).forEach((item, i) => fields.push({ where: `items[${i}].value`, raw: item?.value }));
+  // A map is a picture of the countdown that follows it: its pins are checked for «0» and «< 1 min»,
+  // not for being read out one by one (the ranking scene says every number).
+  if (scene?.type === 'map') (show.pins ?? []).forEach((pin, i) => fields.push({ where: `pins[${i}].value`, raw: pin?.value, silent: true }));
+  return fields.filter((f) => f.raw !== undefined && f.raw !== null && f.raw !== '');
+}
+
+const stringsOf = (node) => (node && typeof node === 'object'
+  ? Object.values(node).flatMap(stringsOf)
+  : typeof node === 'string' ? [node] : []);
+
+/**
+ * What the card shows must be what the voice says, scene by scene:
+ *  - a shown value of 0 is never right (a wait under a minute is «< 1 min»);
+ *  - «meno di un minuto» aloud needs «< 1 min» (or the same words) on screen, and vice versa;
+ *  - every number shown in a value field (minutes, francs, hours) is spoken in that scene.
+ * @returns {string[]} errors, empty when screen and voice agree
+ */
+export function checkShowSay(script) {
+  const errors = [];
+  (script?.scenes ?? []).forEach((scene, index) => {
+    if (!VALUE_SCENES.has(scene?.type)) return;
+    const label = `scena ${index + 1} (${scene.type})`;
+    const say = String(scene.say ?? '');
+    const fields = shownValueFields(scene);
+    const spoken = extractFacts(say, { decorative: true });
+    const spokenNumbers = spoken.numbers.map((n) => Number(n.key));
+    const spokenHours = spoken.times.map((t) => Number(t.slice(0, 2)));
+
+    const showLess = stringsOf(scene.show).some((t) => SHOW_LESS_THAN_ONE.test(t));
+    const sayLess = SAY_LESS_THAN_ONE.test(say);
+    if (sayLess && !showLess) errors.push(`${label}: la voce dice «meno di un minuto» ma lo schermo non lo dice: scrivi «< 1 min» al posto di un numero.`);
+    if (showLess && !sayLess) errors.push(`${label}: lo schermo dice «< 1 min» ma la voce no: di' «meno di un minuto».`);
+
+    for (const field of fields) {
+      const text = typeof field.raw === 'number' ? String(field.raw) : String(field.raw);
+      if (typeof field.raw === 'number' ? field.raw === 0 : ZERO_VALUE.test(text)) {
+        errors.push(`${label} · ${field.where}: lo schermo mostra «0»; per un'attesa sotto il minuto scrivi «< 1 min» e di' «meno di un minuto».`);
+        continue;
+      }
+      if (SHOW_LESS_THAN_ONE.test(text) || field.silent) continue;
+      const shown = extractFacts(text, { decorative: true });
+      const needed = [
+        ...shown.numbers.map((n) => Number(n.key)),
+        ...shown.times.map((t) => Number(t.slice(0, 2))),
+      ].filter((n) => n >= 1);
+      for (const value of needed) {
+        // «un minuto» / «un'ora» is how a voice says 1
+        const matched = spokenNumbers.some((n) => Math.abs(n - value) < 0.51) || spokenHours.includes(value)
+          || (value === 1 && SAY_ONE.test(say));
+        if (!matched) errors.push(`${label} · ${field.where}: lo schermo mostra «${text}» ma la voce non dice ${value}.`);
+      }
+    }
+  });
+  return errors;
+}
+
 // ───────────────────────── script traversal ─────────────────────────
 
-const SKIP_KEYS = new Set(['type', 'rank', 'decimals', 'wrong', 'tone']);
+// `badge` is the position marker of a recap row («1», «2»), not a fact.
+const SKIP_KEYS = new Set(['type', 'rank', 'decimals', 'wrong', 'tone', 'badge']);
 const DECORATIVE_KEYS = new Set(['kicker', 'stamp', 'badge', 'cta']);
 
 /**
@@ -384,5 +464,8 @@ export function validateScriptFacts(script, sourceText, { allowedNumbers = [] } 
     }
   }
   const errors = unsupported.map((u) => `${u.type} «${u.claim}» (${u.where}) non compare nella fonte: toglilo o sostituiscilo con un dato che c'è.`);
-  return { ok: unsupported.length === 0, checked, errors, unsupported };
+  // What the screen shows must be what the voice says (a «0» on screen against «meno di un minuto» aloud).
+  const mismatches = checkShowSay(script);
+  errors.push(...mismatches);
+  return { ok: unsupported.length === 0 && mismatches.length === 0, checked, errors, unsupported, mismatches };
 }

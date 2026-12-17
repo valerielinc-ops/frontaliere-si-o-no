@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  checkShowSay,
   extractFacts,
   parseItalianNumberWord,
   validateScriptFacts,
@@ -155,5 +156,28 @@ describe('speech helpers', () => {
     expect(speakPercentages('Il 25%')).toBe('Il 25 per cento');
     expect(stripThousandsSeparators("1.250 e 12 500 e 1'250")).toBe('1250 e 12500 e 1250');
     expect(speakable('Dal 1.250 al 12 500 CHF, il 25% & più')).toBe('Dal 1250 al 12500 CHF, il 25 per cento e più');
+  });
+});
+
+describe('«mila» and what the screen shows against what the voice says', () => {
+  it('reads «64 mila» and «sessantaquattro mila» as 64000', () => {
+    const keys = (text: string) => extractFacts(text).numbers.map((n: { key: string }) => Number(n.key));
+    expect(keys('Si arriva fino a 64 mila franchi.')).toContain(64000);
+    expect(keys('Si arriva fino a sessantaquattro mila franchi.')).toContain(64000);
+  });
+
+  const scene = (say: string, show: object, type = 'number') => ({ scenes: [{ type, say, show }] });
+
+  it('rejects a «0» on screen, in either direction of «meno di un minuto»', () => {
+    expect(checkShowSay(scene('Attesa: meno di un minuto.', { label: 'Attesa', value: 0, unit: 'min' })).join(' ')).toMatch(/mostra «0»/);
+    expect(checkShowSay(scene('Attesa: meno di un minuto.', { label: 'Attesa', value: 5, unit: 'min' })).join(' ')).toMatch(/lo schermo non lo dice/);
+    expect(checkShowSay(scene('Attesa: 5 minuti.', { label: 'Attesa', value: 5, unit: 'min', note: '< 1 min' })).join(' ')).toMatch(/la voce no/);
+    expect(checkShowSay(scene('Attesa: meno di un minuto.', { label: 'Attesa', value: 5, unit: 'min', note: 'Alle 07:00: meno di un minuto' })).join(' ')).not.toMatch(/non lo dice/);
+  });
+
+  it('every number drawn is also spoken; «un minuto» is a spoken 1', () => {
+    expect(checkShowSay(scene('Si aspettano 5 minuti.', { label: 'Attesa', value: 7, unit: 'min' })).join(' ')).toMatch(/non dice 7/);
+    expect(checkShowSay(scene('Si aspetta un minuto.', { label: 'Attesa', value: 1, unit: 'min' }))).toEqual([]);
+    expect(checkShowSay(scene('Si aspettano 5 minuti.', { label: 'Attesa', value: 5, unit: 'min' }))).toEqual([]);
   });
 });

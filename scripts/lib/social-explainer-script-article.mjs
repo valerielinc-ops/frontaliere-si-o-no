@@ -22,8 +22,9 @@ import { fileURLToPath } from 'node:url';
 
 import { stripCodeFences } from './llm-json-repair.mjs';
 import { stripThousandsSeparators } from './social-explainer-speech.mjs';
-import { validateScriptFacts } from './social-explainer-facts.mjs';
+import { foldText, validateScriptFacts } from './social-explainer-facts.mjs';
 import {
+  ARTICLE_EDITORIAL,
   ARTICLE_MIN_DISTINCT_TYPES,
   ARTICLE_WORDS,
   scriptEnvelope,
@@ -158,13 +159,61 @@ function shortLabel(title) {
   return `frontaliereticino.ch · ${cut}`;
 }
 
+const normalizeSentence = (text) => foldText(String(text ?? '')).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+/** The three hooks written before the script, and the one chosen: it must open the video, word for word. */
+export function checkHooks(hooks, hookChoice, script) {
+  const errors = [];
+  if (!Array.isArray(hooks) || hooks.length !== 3 || !hooks.every((h) => typeof h === 'string' && h.trim().length > 0)) {
+    return ['servono esattamente 3 ganci scritti prima del copione (campo «hooks»)'];
+  }
+  if (new Set(hooks.map(normalizeSentence)).size !== 3) errors.push('i 3 ganci devono essere diversi tra loro');
+  if (!Number.isInteger(hookChoice) || hookChoice < 0 || hookChoice > 2) return [...errors, '«hookChoice» deve essere 0, 1 o 2'];
+  const opening = script?.scenes?.[0]?.say;
+  if (normalizeSentence(opening) !== normalizeSentence(hooks[hookChoice])) {
+    errors.push('la prima scena deve dire il gancio scelto (hooks[hookChoice]), parola per parola');
+  }
+  return errors;
+}
+
+const TOPIC_STOP = new Set(['seguimi', 'segui', 'profilo', 'ogni', 'giorno', 'giorni', 'video', 'minuto', 'regola', 'regole', 'sempre', 'prima', 'altro', 'altre', 'tutto', 'tutti', 'senza', 'quando', 'cosa', 'cose', 'perdere', 'perdi', 'frontaliere', 'frontalieri', 'svizzera', 'spiegata', 'spiegate']);
+const SECOND_PERSON_ONLY = /(?<![\p{L}])(?:voi|vi|vostr[oaie]|seguiteci|scrivete|ditemi|commentate|iscrivetevi|guardate|ricordatevi|lei|suo|sua|suoi|sue|segua|scriva|guardi|ricordi)(?![\p{L}])/iu;
+const OUTRO_OPEN_ENDED = /^\s*(?:perch[eé]|come mai|cosa ne pensi|che ne pensi|cosa pensi|che cosa pensi|raccontaci|dimmi|qual è la tua opinione)(?![\p{L}])/iu;
+
+/** Editorial rules that need the source text or the whole script: the follow's reason, one voice, a closed outro question. */
+export function checkArticleEditorial(script, source) {
+  const errors = [];
+  const scenes = script?.scenes ?? [];
+  const folded = foldText(source?.text ?? '');
+  const follow = scenes.find((s) => s?.type === 'follow');
+  if (follow) {
+    const words = foldText(`${follow.say} ${follow.show?.text ?? ''}`).split(/[^a-z0-9]+/).filter((w) => w.length >= 5 && !TOPIC_STOP.has(w));
+    const tied = words.some((w) => folded.includes(w.slice(0, 5)));
+    if (!tied) errors.push('la scena follow deve dare un motivo legato al tema di questo articolo, con le sue parole (non «segui il profilo» e basta)');
+  }
+  scenes.forEach((scene, index) => {
+    const found = SECOND_PERSON_ONLY.exec(`${scene?.say ?? ''}`);
+    if (found) errors.push(`scena ${index + 1}: la voce parla sempre al «tu» (trovato «${found[0]}»): niente «voi» e niente «Lei»`);
+  });
+  const outro = scenes.at(-1);
+  if (outro?.type === 'outro') {
+    const question = String(outro.show?.question ?? '');
+    if (OUTRO_OPEN_ENDED.test(question)) errors.push('la domanda finale deve avere una risposta in una o due parole, non «cosa ne pensi?»');
+    if (question.trim().split(/\s+/u).length > 9) errors.push('la domanda finale è troppo lunga: al massimo 9 parole');
+  }
+  return errors;
+}
+
 /** Everything a candidate script must satisfy, structure first, then the facts. */
-export function checkArticleScript(script, source) {
-  const structure = validateScriptStructure(script, { words: ARTICLE_WORDS, minDistinctTypes: ARTICLE_MIN_DISTINCT_TYPES, editorial: true });
+export function checkArticleScript(script, source, { hooks, hookChoice } = {}) {
+  const structure = validateScriptStructure(script, { words: ARTICLE_WORDS, minDistinctTypes: ARTICLE_MIN_DISTINCT_TYPES, editorial: ARTICLE_EDITORIAL });
   const facts = validateScriptFacts(script, source.text);
+  const hookErrors = checkHooks(hooks, hookChoice, script);
+  const editorial = checkArticleEditorial(script, source);
+  const errors = [...hookErrors, ...structure.errors, ...editorial, ...facts.errors];
   return {
-    ok: structure.ok && facts.ok,
-    errors: [...structure.errors, ...facts.errors],
+    ok: errors.length === 0,
+    errors,
     words: structure.words,
     checkedClaims: facts.checked,
   };
@@ -208,14 +257,14 @@ export async function writeScriptForArticle({ pick, source, day, prompt, generat
       scenes: tidyForVoice(parsed.value.scenes),
       summary: String(parsed.value.summary ?? '').replace(/\s+/g, ' ').trim().slice(0, 160),
     };
-    const verdict = checkArticleScript(script, source);
+    const verdict = checkArticleScript(script, source, { hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice });
     attempts.push({ slug: pick.slug, round, ok: verdict.ok, errors: verdict.errors, words: verdict.words, checkedClaims: verdict.checkedClaims });
     if (verdict.ok) {
       log(`✅ ${pick.slug} giro ${round}: copione valido (${verdict.words} parole, ${verdict.checkedClaims} dati verificati)`);
-      return { ok: true, script, attempts };
+      return { ok: true, script, attempts, hooks: { options: parsed.value.hooks, choice: parsed.value.hookChoice } };
     }
     log(`↩️  ${pick.slug} giro ${round}: ${verdict.errors.length} errori (${verdict.errors[0]})`);
-    previous = JSON.stringify({ summary: script.summary, scenes: parsed.value.scenes });
+    previous = JSON.stringify({ hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, summary: script.summary, scenes: parsed.value.scenes });
     errors = verdict.errors;
   }
   return { ok: false, attempts };
@@ -249,7 +298,7 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
     tried += 1;
     const result = await writeScriptForArticle({ pick, source, day, prompt, generate, maxCorrections, log });
     allAttempts.push(...result.attempts);
-    if (result.ok) return { script: result.script, pick, source, attempts: allAttempts };
+    if (result.ok) return { script: result.script, pick, source, attempts: allAttempts, hooks: result.hooks };
     if (result.unavailable) {
       throw new ExplainerScriptError('nessun modello di testo disponibile per scrivere il copione', { attempts: allAttempts });
     }

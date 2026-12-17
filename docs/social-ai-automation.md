@@ -476,6 +476,32 @@ video. The creative variant is `explainer-v1`. Rollback is `SOCIAL_EXPLAINER_MOD
   published article body only. The job and border scripts are deterministic, from
   the day's GA4 ranking and the week's border waits; salaries are spoken only when
   the employer reported them.
+- **Border video: the peak hour.** The weekly video tells at which hour each Ticino
+  crossing is worst on working days, not the flat 24-hour average. The history
+  cells in `data/border-wait-history` are indexed by the UTC hour (the scheduler
+  runs on a UTC runner), so `social-explainer-border-hours.mjs` converts each cell
+  to Europe/Zurich date by date (winter +1, summer +2) before saying an hour; only
+  cells with at least 4 readings on 3 distinct working days count. With no
+  crossing above 3 minutes on average the video is the shorter, honest «settimana
+  tranquilla» variant.
+- **Job video.** Short, neutral role names (no contest names, employers, workload
+  or «(m/f/d)»); spontaneous applications and generic calls never reach the
+  podium; the hook is the declared salary when at least one offer reports one
+  («fino a N mila», rounded down); «ieri» is spoken only when the views come from
+  yesterday's GA4, otherwise «sul nostro sito». At least eight hook variants
+  rotate on a hash of the day.
+- **Screen = voice.** `checkShowSay` is part of the fact check: a value drawn as
+  «0» is rejected, «meno di un minuto» aloud needs «< 1 min» on screen (and the
+  reverse), and every number drawn in a value field is also spoken in the scene.
+- **Partial recovery reuses the video.** Each built video leaves a record in
+  `data/social-explainer/<kind>-<day>.json` (script, hashes, R2 urls), committed with
+  the queues. When one platform already has the slot, the recovery pass queues the
+  missing one from that record: same url, same sha256, same script, nothing rebuilt
+  or re-uploaded.
+- **Voices.** Free options only (local models with a commercial licence or free tiers
+  that allow commercial use); the single paid exception is OpenAI. The workflow
+  depends on no fal.ai, ElevenLabs, MiniMax, Together or Mistral key: the voice
+  provider is the Remote Config value `SOCIAL_EXPLAINER_VOICE_PROVIDER`.
 - **Blocking fact check.** Every number, percentage, amount, date, time, article
   of law, acronym and institution name in the spoken text and on the cards must be
   in the source (spelling-insensitive: `1.250` = `1250` = «milleduecentocinquanta»,

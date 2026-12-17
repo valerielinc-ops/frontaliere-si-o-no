@@ -22,7 +22,7 @@
  * connects it to GA4, the corpus API, the model router, the video kit, R2 and
  * the queue files.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -157,6 +157,8 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
       generate: makeArticleGenerator({ day, env, log }),
     },
     job: {
+      // the report day is yesterday's GA4: the script may say «ieri»
+      viewsSource: 'ga4-yesterday',
       candidates: async (reportDay) => {
         const report = await rows(reportDay);
         jobIndex ??= loadJobIndex();
@@ -168,13 +170,17 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
     border: {
       weekStart: (todayIso) => computeWeekWindow(todayIso).weekStart,
       week: async (todayIso) => {
-        const { computeRanking } = await import('./lib/border-wait-ranking.mjs');
+        const { buildHourlyRanking } = await import('./lib/social-explainer-border-hours.mjs');
         const { BORDER_WAIT_CROSSINGS, BORDER_CROSSING_DISPLAY, isTicinoCrossing, buildOggiPath } = await import('../build-plugins/borderWaitData.ts');
         const { weekStart, weekEnd } = computeWeekWindow(todayIso);
-        const ranking = computeRanking(path.join(root, 'data', 'border-wait-history'), todayIso)
-          .filter((r) => BORDER_WAIT_CROSSINGS.includes(r.slug) && isTicinoCrossing(r.slug));
+        // the peak hour of each Ticino crossing on working days, in Zurich time
+        const hourly = buildHourlyRanking({
+          historyDir: path.join(root, 'data', 'border-wait-history'),
+          todayIso,
+          include: (slug) => BORDER_WAIT_CROSSINGS.includes(slug) && isTicinoCrossing(slug),
+        });
         return {
-          ranking,
+          hourly,
           weekStart,
           weekEnd,
           displayName: (slug) => BORDER_CROSSING_DISPLAY[slug] || slug,
@@ -182,7 +188,32 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
         };
       },
     },
+    manifest: createManifestStore({ dir: path.join(root, 'data', 'social-explainer') }),
     alarm: createAlarm({ env, log }),
+  };
+}
+
+/**
+ * The record of a built video (script, hashes, R2 urls), one file per slot. The
+ * recovery pass reads it to fill a missing platform with the SAME video, even
+ * after the other platform's queue entry has been published and removed. Files
+ * older than `keepDays` are dropped when a new one is written.
+ */
+export function createManifestStore({ dir, keepDays = 60 }) {
+  const file = (kind, slotDay) => path.join(dir, `${kind}-${slotDay}.json`);
+  return {
+    load(kind, slotDay) {
+      try { return JSON.parse(readFileSync(file(kind, slotDay), 'utf8')); } catch { return null; }
+    },
+    save(record) {
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(file(record.kind, record.slotDay), `${JSON.stringify(record, null, 2)}\n`);
+      const cutoff = Date.parse(record.slotDay) - keepDays * 86400000;
+      for (const name of readdirSync(dir)) {
+        const day = /(\d{4}-\d{2}-\d{2})\.json$/.exec(name)?.[1];
+        if (day && Date.parse(day) < cutoff) rmSync(path.join(dir, name), { force: true });
+      }
+    },
   };
 }
 

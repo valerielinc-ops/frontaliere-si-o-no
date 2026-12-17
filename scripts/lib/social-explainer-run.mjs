@@ -123,13 +123,13 @@ async function scriptForJob({ deps, day, now, log }) {
   }
   if (skipped) log(`↪️  job: saltate ${skipped} offerte già usate negli ultimi 30 giorni`);
   if (items.length < 3) throw new Error(`servono almeno 3 offerte non ancora usate (trovate ${items.length})`);
-  const built = buildJobScript({ items, day });
+  const built = buildJobScript({ items, day, viewsSource: deps.job.viewsSource });
   return {
     script: built.script,
     sourceText: built.factsSheet,
     allowedNumbers: built.allowedNumbers,
     ledgerItems: items.map((i) => ({ id: i.slug, url: `${SITE_URL}${i.path}/`, views: i.views })),
-    lines: items.map((i, n) => `${n + 1}. ${i.shownTitle}${i.company ? ` — ${i.company}` : ''}`),
+    lines: items.slice(0, 5).map((i, n) => `${n + 1}. ${i.shownRole}${i.shownCompany ? ` — ${i.shownCompany}` : ''}`),
   };
 }
 
@@ -140,8 +140,8 @@ async function scriptForBorder({ deps, todayIso }) {
     script: built.script,
     sourceText: built.factsSheet,
     allowedNumbers: built.allowedNumbers,
-    ledgerItems: [{ id: week.weekStart, url: `${SITE_URL}${week.pagePath(week.ranking[0].slug)}` }],
-    lines: week.ranking.slice(0, 5).map((r, n) => `${n + 1}. ${week.displayName(r.slug)} — ${Math.round(r.avgMinutes)} min`),
+    ledgerItems: [{ id: week.weekStart, url: `${SITE_URL}${week.pagePath(week.hourly[0].slug)}` }],
+    lines: built.rows.map((r, n) => `${n + 1}. ${week.displayName(r.slug).replace(/\s*\([^)]*\)/u, '')} — ${String(r.worst.hour).padStart(2, '0')}:00, ${r.worst.avg < 1 ? '< 1' : Math.round(r.worst.avg)} min`),
   };
 }
 
@@ -171,6 +171,15 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
     const why = statuses.map((s) => `${s.channel}: ${s.status === 'published' ? 'già pubblicato' : 'già in coda'}`).join(', ');
     log(`ℹ️  ${kind}-${slotDay}: niente da fare (${why})`);
     return { ...base, status: 'skipped', reason: why };
+  }
+
+  // A slot that already has its video (queued or published on one platform, or built and not yet queued) is filled
+  // from THAT video: same url, same sha256, same script. A second build would be a different video and, for an
+  // article, possibly a different article.
+  const manifest = live ? deps.manifest?.load?.(kind, slotDay) : null;
+  const reusable = manifest ? Object.values(manifest.urls ?? {}).find((u) => u?.video && u?.cover) : null;
+  if (live && manifest && reusable) {
+    return reuseVideo({ base, kind, slotDay, manifest, reusable, missing, deps, now, log });
   }
 
   let built;
@@ -205,6 +214,17 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
   if (!live) return { ...base, status: 'built', outDir, video, script: built.script };
 
   const channels = [];
+  const record = {
+    version: 1,
+    kind,
+    slotDay,
+    builtAt: new Date(now).toISOString(),
+    script: built.script,
+    ledgerItems: built.ledgerItems,
+    lines: built.lines ?? [],
+    video: { bytes: video.bytes, sha256: video.sha256, durationMs: video.durationMs, width: video.width, height: video.height },
+    urls: {},
+  };
   try {
     const cover = await deps.toJpeg(video.coverPath);
     for (const channel of missing) {
@@ -212,6 +232,9 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
       const videoUrl = await deps.uploadVideo(video.videoPath, { channel, keyPrefix });
       const coverUrl = await deps.uploadCover(cover, { channel, keyPrefix });
       if (!videoUrl || !coverUrl) throw new Error(`upload su R2 non riuscito per ${channel}`);
+      // written before the queue entry: a failure from here on is recovered with this very video
+      record.urls[channel] = { video: videoUrl, cover: coverUrl };
+      deps.manifest?.save?.(record);
       const ledgerEntries = buildExplainerLedgerEntries({ channel, kind, day: slotDay, items: built.ledgerItems });
       const caption = buildExplainerCaption({ channel, script: built.script, lines: built.lines });
       const entry = buildExplainerQueueEntry({
@@ -235,6 +258,33 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
   }
   log(`✅ ${kind}-${slotDay}: in coda su ${channels.join(' e ')} (${EXPLAINER_VARIANT})`);
   return { ...base, status: 'queued', channels, outDir };
+}
+
+/** Fill the platforms that miss a slot from the video the slot already has. */
+async function reuseVideo({ base, kind, slotDay, manifest, reusable, missing, deps, now, log }) {
+  const channels = [];
+  try {
+    for (const channel of missing) {
+      const urls = manifest.urls[channel]?.video && manifest.urls[channel]?.cover ? manifest.urls[channel] : reusable;
+      const entry = buildExplainerQueueEntry({
+        channel,
+        kind,
+        day: slotDay,
+        caption: buildExplainerCaption({ channel, script: manifest.script, lines: manifest.lines }),
+        coverUrl: urls.cover,
+        video: { url: urls.video, ...manifest.video },
+        ledgerEntries: buildExplainerLedgerEntries({ channel, kind, day: slotDay, items: manifest.ledgerItems }),
+        now,
+      });
+      deps.enqueue(channel, entry, now);
+      channels.push(channel);
+    }
+  } catch (error) {
+    log(`✖ ${kind}-${slotDay}: consegna in coda non riuscita: ${error.message}`);
+    return { ...base, status: 'failed', reason: `coda: ${error.message}`, errors: [error.message], channels };
+  }
+  log(`♻️  ${kind}-${slotDay}: lo stesso video (${String(manifest.video.sha256).slice(0, 12)}) in coda su ${channels.join(' e ')}`);
+  return { ...base, status: 'queued', channels, reused: true, sha256: manifest.video.sha256 };
 }
 
 // ───────────────────────── the run ─────────────────────────

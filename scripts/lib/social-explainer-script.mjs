@@ -23,6 +23,61 @@ export const SCENES_RANGE = Object.freeze({ min: 6, max: 10 });
 export const ARTICLE_WORDS = Object.freeze({ min: 120, max: 190 });
 export const ARTICLE_MIN_DISTINCT_TYPES = 5;
 export const MAX_SENTENCE_WORDS = 24;
+/** What an article video must be: a hook of at most 10 words, sentences of at most 14, 8–9 scenes, a big number. */
+export const ARTICLE_EDITORIAL = Object.freeze({
+  hookMaxWords: 10,
+  sentenceMaxWords: 14,
+  sceneCount: Object.freeze({ min: 8, max: 9 }),
+  requireBigNumber: true,
+});
+
+/** Longest strings the video kit lays out (scripts/social-video/lib/script-schema.mjs, LIMITS). */
+export const KIT_LIMITS = Object.freeze({
+  sayWords: { min: 3, max: 48 },
+  'hook.title': 64, 'hook.kicker': 28,
+  'steps.title': 40, 'steps.items': 60,
+  'compare.label': 20, 'compare.unit': 8, 'compare.title': 40,
+  'ranking.title': 40, 'ranking.itemTitle': 34, 'ranking.subtitle': 34, 'ranking.value': 14,
+  'map.title': 40, 'map.value': 14,
+  'recap.title': 40, 'recap.badge': 12, 'recap.text': 52,
+  'follow.text': 70, 'outro.question': 60, 'outro.cta': 40,
+  'number.label': 40, 'number.unit': 8, 'number.note': 60,
+  'percent.label': 40, 'percent.restLabel': 32, 'date.label': 40,
+  'document.title': 40, 'document.line': 64, 'document.stamp': 16, 'hook.option': 22,
+});
+
+/** Length errors against the kit's limits, so a too-long label fails here and not at render time. */
+export function kitLimitErrors(scene, label) {
+  const errors = [];
+  const check = (value, key, what) => {
+    if (typeof value === 'string' && [...value.trim()].length > KIT_LIMITS[key]) errors.push(`${label}: ${what} troppo lungo (${[...value.trim()].length} > ${KIT_LIMITS[key]}): «${value}»`);
+  };
+  const show = scene.show ?? {};
+  const words = countWords(scene.say);
+  if (words < KIT_LIMITS.sayWords.min || words > KIT_LIMITS.sayWords.max) errors.push(`${label}: il parlato di una scena ha da ${KIT_LIMITS.sayWords.min} a ${KIT_LIMITS.sayWords.max} parole (ora ${words})`);
+  switch (scene.type) {
+    case 'hook': check(show.title, 'hook.title', 'title'); check(show.kicker, 'hook.kicker', 'kicker'); (show.options ?? []).forEach((o) => check(o, 'hook.option', 'option')); break;
+    case 'steps': check(show.title, 'steps.title', 'title'); (show.items ?? []).forEach((i) => check(i, 'steps.items', 'item')); break;
+    case 'compare':
+      check(show.title, 'compare.title', 'title');
+      for (const side of [show.left, show.right]) { check(side?.label, 'compare.label', 'label'); check(side?.unit, 'compare.unit', 'unit'); }
+      break;
+    case 'ranking':
+      check(show.title, 'ranking.title', 'title');
+      (show.items ?? []).forEach((i) => { check(i.title, 'ranking.itemTitle', 'title'); check(i.subtitle, 'ranking.subtitle', 'subtitle'); check(i.value, 'ranking.value', 'value'); });
+      break;
+    case 'map': check(show.title, 'map.title', 'title'); (show.pins ?? []).forEach((p) => check(p.value, 'map.value', 'value')); break;
+    case 'recap': check(show.title, 'recap.title', 'title'); (show.rows ?? []).forEach((r) => { check(r.badge, 'recap.badge', 'badge'); check(r.text, 'recap.text', 'text'); }); break;
+    case 'follow': check(show.text, 'follow.text', 'text'); break;
+    case 'outro': check(show.question, 'outro.question', 'question'); check(show.cta, 'outro.cta', 'cta'); break;
+    case 'percent': check(show.label, 'percent.label', 'label'); check(show.restLabel, 'percent.restLabel', 'restLabel'); break;
+    case 'date': check(show.label, 'date.label', 'label'); break;
+    case 'document': check(show.title, 'document.title', 'title'); (show.lines ?? []).forEach((l) => check(l, 'document.line', 'line')); check(show.stamp, 'document.stamp', 'stamp'); break;
+    case 'number': check(show.label, 'number.label', 'label'); check(show.unit, 'number.unit', 'unit'); check(show.note, 'number.note', 'note'); break;
+    default: break;
+  }
+  return errors;
+}
 
 const text = (value) => typeof value === 'string' && value.trim().length > 0;
 const finite = (value) => typeof value === 'number' && Number.isFinite(value);
@@ -38,10 +93,14 @@ const SHOW_CHECKS = Object.freeze({
   date: (s) => (finite(s.day) && text(s.month) && finite(s.year) ? null : 'date richiede day, month (nome del mese) e year'),
   steps: (s) => (text(s.title) && list(s.items, 2, 4) && s.items.every(text) ? null : 'steps richiede title e 2-4 items'),
   document: (s) => (text(s.title) && list(s.lines, 1, 3) && s.lines.every(text) ? null : 'document richiede title e 1-3 lines'),
-  map: (s) => (text(s.title) && list(s.pins, 1, 8) && s.pins.every((p) => text(p?.place)) ? null : 'map richiede title e pins con place'),
-  ranking: (s) => (text(s.title) && list(s.items, 1, 5) && s.items.every((i) => Number.isInteger(i?.rank) && text(i?.title)) ? null : 'ranking richiede title e items con rank intero e title'),
+  map: (s) => (text(s.title) && list(s.pins, 1, 6) && s.pins.every((p) => text(p?.place)) ? null : 'map richiede title e da 1 a 6 pins con place'),
+  ranking: (s) => {
+    if (!(text(s.title) && list(s.items, 2, 5) && s.items.every((i) => Number.isInteger(i?.rank) && text(i?.title)))) return 'ranking richiede title e da 2 a 5 items con rank intero e title';
+    const ranks = s.items.map((i) => i.rank).sort((a, b) => a - b);
+    return ranks.every((r, i) => r === i + 1) ? null : `ranking: i rank di una scena sono 1..${s.items.length} senza salti (una classifica intera per scena)`;
+  },
   follow: (s) => (text(s.text) ? null : 'follow.text mancante'),
-  recap: (s) => (text(s.title) && list(s.rows, 1, 5) && s.rows.every((r) => text(r?.badge) && text(r?.text)) ? null : 'recap richiede title e rows con badge e text'),
+  recap: (s) => (text(s.title) && list(s.rows, 2, 4) && s.rows.every((r) => text(r?.badge) && text(r?.text)) ? null : 'recap richiede title e rows con badge e text'),
   outro: (s) => (text(s.question) && text(s.cta) ? null : 'outro richiede question e cta'),
 });
 
@@ -54,7 +113,10 @@ export function scriptWordCount(script) {
   return (script?.scenes ?? []).reduce((sum, scene) => sum + countWords(scene?.say), 0);
 }
 
-const HOOK_QUESTION_OR_MYTH = /\?|\b(falso|falsa|mito|smentit\w*|non è vero|non è così|sbagliat\w*|errore|errori|davvero|credi|pensi)\b/iu;
+/** A hook that works: it puts money or a deadline at stake, or denies a belief. */
+const HOOK_STAKES = /\d|(?<![\p{L}])(?:franchi|franco|chf|euro|soldi|stipendio|stipendi|tasse|imposta|imposte|multa|perdi|perdere|rischi|rischio|pagare|paghi|paghi|costa|costo|scadenza|scade|scadono|entro|giorni|mesi|anni|ore|falso|falsa|mito|non è vero|non è così|non serve|non devi|non basta|sbagli|sbagliato|sbagliata|errore|errori|in realtà|invece|davvero|nessuno|nessuna|mai)(?![\p{L}])/iu;
+/** Openers that say nothing: they are the questions every video starts with. */
+const HOOK_GENERIC = /^\s*(?:sai|sapevi|ti sei mai chiesto|ti sei mai chiesta|hai mai|vuoi sapere|vuoi scoprire|scopri|oggi parliamo|in questo video|ciao|benvenuti|ecco|parliamo)(?![\p{L}])/iu;
 
 /**
  * Structural validation of a script.
@@ -88,6 +150,7 @@ export function validateScriptStructure(script, { words = SCRIPT_WORDS, minDisti
       const problem = SHOW_CHECKS[scene.type](scene.show);
       if (problem) errors.push(`${label} (${scene.type}): ${problem}`);
     }
+    errors.push(...kitLimitErrors(scene, `${label} (${scene.type})`));
   });
   if (scenes[0] && scenes[0].type !== 'hook') errors.push('la prima scena deve essere di tipo hook');
   if (scenes.length && scenes[scenes.length - 1].type !== 'outro') errors.push("l'ultima scena deve essere di tipo outro");
@@ -99,10 +162,20 @@ export function validateScriptStructure(script, { words = SCRIPT_WORDS, minDisti
   if (distinct < minDistinctTypes) errors.push(`servono almeno ${minDistinctTypes} tipi di scena diversi (ora ${distinct})`);
 
   if (editorial) {
+    const rules = typeof editorial === 'object' ? editorial : {};
+    const hookMax = rules.hookMaxWords ?? 18;
+    const sentenceMax = rules.sentenceMaxWords ?? MAX_SENTENCE_WORDS;
     const hook = scenes[0];
     if (hook?.type === 'hook') {
-      if (!HOOK_QUESTION_OR_MYTH.test(String(hook.say))) errors.push('il gancio (prima scena) deve aprire con una domanda o una smentita');
-      if (countWords(hook.say) > 18) errors.push('il gancio deve stare nei primi 5 secondi: al massimo 18 parole');
+      if (!HOOK_STAKES.test(String(hook.say))) errors.push('il gancio (prima scena) deve smentire una convinzione o mettere in gioco soldi o una scadenza: una domanda generica non basta');
+      if (HOOK_GENERIC.test(String(hook.say))) errors.push('il gancio non può aprire con una formula generica («Sai che…», «Ecco…», «Hai mai…»): parti dal fatto');
+      if (countWords(hook.say) > hookMax) errors.push(`il gancio deve stare nei primi 4 secondi: al massimo ${hookMax} parole (ora ${countWords(hook.say)})`);
+    }
+    if (rules.sceneCount && (scenes.length < rules.sceneCount.min || scenes.length > rules.sceneCount.max)) {
+      errors.push(`servono da ${rules.sceneCount.min} a ${rules.sceneCount.max} scene (ora ${scenes.length})`);
+    }
+    if (rules.requireBigNumber && !scenes.some((s) => s?.type === 'number' || s?.type === 'percent')) {
+      errors.push('manca un numero grande: serve almeno una scena «number» o «percent» con il dato principale della fonte');
     }
     const followAt = scenes.findIndex((s) => s?.type === 'follow');
     if (followAt < 0) errors.push('manca la scena follow («segui» con un motivo) a metà video');
@@ -111,7 +184,7 @@ export function validateScriptStructure(script, { words = SCRIPT_WORDS, minDisti
     if (outro?.type === 'outro' && !/\?\s*$/.test(String(outro.show?.question ?? ''))) errors.push('outro.question deve essere una domanda (finisce con «?»)');
     scenes.forEach((scene, index) => {
       for (const sentence of spokenSentences(scene?.say)) {
-        if (countWords(sentence) > MAX_SENTENCE_WORDS) errors.push(`scena ${index + 1}: frase troppo lunga per essere parlata (${countWords(sentence)} parole): «${sentence.slice(0, 60)}…»`);
+        if (countWords(sentence) > sentenceMax) errors.push(`scena ${index + 1}: frase troppo lunga per essere parlata (${countWords(sentence)} parole, al massimo ${sentenceMax}): «${sentence.slice(0, 60)}…»`);
       }
     });
   }

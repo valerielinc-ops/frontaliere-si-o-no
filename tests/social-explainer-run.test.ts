@@ -151,6 +151,7 @@ function makeWorld({ ga = true, kitFails = false, scriptFails = false } = {}) {
   const ledgers: Record<string, { schemaVersion: number; posted: object[] }> = { instagram: { schemaVersion: 1, posted: [] }, tiktok: { schemaVersion: 1, posted: [] } };
   const built: string[] = [];
   const uploads: string[] = [];
+  const manifests = new Map<string, any>();
   const alarm = { raise: vi.fn(async () => {}), resolve: vi.fn(async () => {}) };
   const buildExplainer = vi.fn(async (script: { id: string }, { outDir }: { outDir: string }) => {
     if (kitFails) throw new Error('chrome did not start');
@@ -174,21 +175,30 @@ function makeWorld({ ga = true, kitFails = false, scriptFails = false } = {}) {
       generate: async () => { if (scriptFails) throw new Error('down'); return '{}'; },
     },
     job: {
+      viewsSource: 'ga4-yesterday',
       candidates: async () => jobPicks,
-      record: (slug: string) => ({ slug, titleByLocale: { it: `Impiegato ${slug}` }, company: 'Azienda SA', addressLocality: 'Lugano' }),
+      record: (slug: string) => ({ slug, titleByLocale: { it: `Operatore di produzione ${slug.replace('job-', '')}` }, company: 'Azienda SA', addressLocality: 'Lugano' }),
     },
     border: {
       weekStart: (todayIso: string) => addDays(todayIso, -7),
       week: async (todayIso: string) => ({
-        ranking: [['a', 0.5], ['b', 4], ['c', 8], ['d', 14]].map(([slug, avgMinutes]) => ({ slug, avgMinutes })),
+        hourly: [['chiasso-brogeda', 8, 6, 12, 1.2], ['gaggiolo', 16, 5, 9, 1.6], ['ponte-tresa', 7, 4, 8, 1.4], ['san-pietro', 16, 4, 7, 1.5]].map(([slug, hour, avg, max, bestAvg]) => ({
+          slug,
+          worst: { hour, avg, max, samples: 5, days: 5, windowFrom: hour, windowTo: (hour as number) + 1 },
+          best: { hour: (hour as number) - 1, avg: bestAvg, max: 3, samples: 5, days: 5 },
+        })),
         weekStart: addDays(todayIso, -7), weekEnd: addDays(todayIso, -1),
-        displayName: (s: string) => ({ a: 'Chiasso', b: 'Stabio', c: 'Gaggiolo', d: 'Ponte Tresa' } as Record<string, string>)[s],
+        displayName: (s: string) => ({ 'chiasso-brogeda': 'Chiasso Brogeda', gaggiolo: 'Gaggiolo (Cantello-Stabio)', 'ponte-tresa': 'Ponte Tresa', 'san-pietro': 'San Pietro (Clivio-Stabio)' } as Record<string, string>)[s],
         pagePath: (s: string) => `/traffico-dogane/${s}/oggi/`,
       }),
     },
+    manifest: {
+      load: (kind: string, slotDay: string) => manifests.get(`${kind}-${slotDay}`) ?? null,
+      save: (record: { kind: string; slotDay: string }) => { manifests.set(`${record.kind}-${record.slotDay}`, JSON.parse(JSON.stringify(record))); },
+    },
     alarm,
   };
-  return { dir, files, ledgers, built, uploads, alarm, deps, buildExplainer };
+  return { dir, files, ledgers, built, uploads, manifests, alarm, deps, buildExplainer };
 }
 
 const run = (world: ReturnType<typeof makeWorld>, opts: Record<string, unknown> = {}) => runExplainer({
@@ -244,12 +254,50 @@ describe('a live run queues one video on both platforms', () => {
     expect(loadQueue(world.files.tiktok).pending).toHaveLength(1);
   });
 
+  it('a missing platform gets THE SAME video: same url, same sha, same script, nothing rebuilt', async () => {
+    const world = makeWorld();
+    await run(world);
+    const first = loadQueue(world.files.instagram).pending[0];
+    // TikTok lost its entry; the other platform already published: its queue entry is gone, only the ledger remains
+    fs.writeFileSync(world.files.tiktok, JSON.stringify({ schemaVersion: 1, pending: [] }));
+    world.ledgers.instagram.posted.push({ id: 'job-1', kind: 'job', day: '2026-12-16', queueId: 'job-2026-12-16' });
+    fs.writeFileSync(world.files.instagram, JSON.stringify({ schemaVersion: 1, pending: [] }));
+    world.buildExplainer.mockClear();
+    world.uploads.length = 0;
+    const again = await run(world);
+    expect(again.results[0]).toMatchObject({ status: 'queued', channels: ['tiktok'], reused: true });
+    expect(world.buildExplainer).not.toHaveBeenCalled();
+    expect(world.uploads).toEqual([]);
+    const [entry] = loadQueue(world.files.tiktok).pending;
+    expect(entry.video.sha256).toBe(first.video.sha256);
+    expect(entry.video.bytes).toBe(first.video.bytes);
+    expect(entry.video.url).toBe(world.manifests.get('job-2026-12-16').urls.tiktok.video);
+    expect(entry.ledgerEntries.map((e: { id: string }) => e.id)).toEqual(first.ledgerEntries.map((e: { id: string }) => e.id));
+    expect(entry.caption).toContain(first.caption.split('\n')[0]);
+  });
+
+  it('a run that dies between the two uploads is completed from the record, not rebuilt', async () => {
+    const world = makeWorld();
+    const realUpload = world.deps.uploadVideo;
+    let calls = 0;
+    world.deps.uploadVideo = async (...args: Parameters<typeof realUpload>) => { calls += 1; if (calls === 2) throw new Error('r2 down'); return realUpload(...args); };
+    const broken = await run(world);
+    expect(broken.results[0]).toMatchObject({ status: 'failed' });
+    expect(world.buildExplainer).toHaveBeenCalledTimes(1);
+    world.deps.uploadVideo = realUpload;
+    const fixed = await run(world);
+    expect(fixed.results[0]).toMatchObject({ status: 'queued', reused: true });
+    expect(world.buildExplainer).toHaveBeenCalledTimes(1);
+    expect(loadQueue(world.files.instagram).pending[0].video.sha256).toBe('b'.repeat(64));
+    expect(loadQueue(world.files.tiktok).pending[0].video.sha256).toBe('b'.repeat(64));
+  });
+
   it('Monday: border first, then the article, each in its own slot', async () => {
     const world = makeWorld();
     world.deps.article.generate = async () => { throw new Error('model down'); };
     const result = await run(world, { todayIso: '2026-12-14', only: null });
     expect(result.results.map((r: { kind: string }) => r.kind)).toEqual(['border', 'article']);
-    expect(result.results[0]).toMatchObject({ status: 'queued', slotDay: '2026-12-07' });
+    expect(result.results[0], JSON.stringify(result.results[0].errors ?? result.results[0].reason)).toMatchObject({ status: 'queued', slotDay: '2026-12-07' });
     expect(loadQueue(world.files.instagram).pending[0].id).toBe('border-2026-12-07');
   });
 });

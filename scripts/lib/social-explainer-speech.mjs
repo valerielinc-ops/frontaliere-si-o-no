@@ -129,3 +129,89 @@ export function speakablePlace(location) {
 export function countWords(text) {
   return (String(text ?? '').match(/[\p{L}\p{N}][\p{L}\p{N}'’.,%/-]*/gu) || []).length;
 }
+
+// ───────────────────────── job role: short, neutral, whole words ─────────────────────────
+
+/** Postings that are not a real vacancy: spontaneous applications, talent pools, generic calls. */
+const NOT_A_VACANCY = /\b(?:candidature?\s+spontane\w*|candidatura\s+spontanea|autocandidatur\w*|spontanbewerbung\w*|initiativbewerbung\w*|talent\s*pool|pool\s+di\s+candidat\w*|banca\s+dati\s+candidat\w*|elenco\s+(?:di\s+)?idone\w*|graduatoria)\b/iu;
+const CONTEST_PREFIX = /^(?:bando\s+di\s+)?concors[oi]\s+(?:generale|pubblico|interno|esterno)?\s*(?:\d{4})?\s*[:\-–—]?\s*/iu;
+const EMPLOYER_TAIL = /\s+(?:presso|per\s+conto\s+di|bei|chez|alla|all['’]|al\s+servizio|dell['’]|del(?:la)?\s+(?:ufficio|dipartimento|servizio|sezione))\b.*$/iu;
+const WORKLOAD_TAIL = /\s*(?:\(?\b\d{1,3}\s*(?:[-–—]\s*\d{1,3}\s*)?%\)?|\b\d{1,3}\s*(?:[-–—]\s*\d{1,3}\s*)?per\s+cento)\s*$/iu;
+
+/** Feminine heads with their masculine pair, and the adjective endings that follow them. */
+const FEMININE_PAIR = Object.freeze({
+  impiegata: 'impiegato', operaia: 'operaio', cuoca: 'cuoco', infermiera: 'infermiere', segretaria: 'segretario',
+  addetta: 'addetto', collaboratrice: 'collaboratore', commessa: 'commesso', magazziniera: 'magazziniere',
+  cameriera: 'cameriere', parrucchiera: 'parrucchiere', educatrice: 'educatore', insegnante: null,
+  responsabile: null, tecnica: 'tecnico', ingegnera: 'ingegnere', avvocata: 'avvocato', contabile: null,
+});
+const ADJECTIVE_PAIR = /^(\p{L}+?)(iva|ica|ata|osa)$/iu;
+const MASCULINE_HEAD = /^(?:\p{L}+(?:ore|iere|ario|aio|ico|tto|llo|nzo|iso|ato))$|^(?:aiuto|operaio|cuoco|commesso|autista|magazziniere|apprendista)$/iu;
+const NOT_MASCULINE = /^(?:autista|apprendista|ragioniere)$/iu;
+
+/** Sentence-case Italian titles read mid-sentence in lower case; «Compliance Officer» keeps its capitals. */
+function lowerFirst(word, rest) {
+  const sentenceCase = rest.every((w) => !/^\p{Lu}\p{Ll}/u.test(w));
+  return sentenceCase && /^\p{Lu}\p{Ll}/u.test(word) ? word[0].toLowerCase() + word.slice(1) : word;
+}
+
+/**
+ * The job as a short role, or null when the posting is not a real vacancy.
+ *  - no «Concorso generale 2026», no «Candidature spontanee per…»;
+ *  - no «presso l'Ufficio…», no workload («80%»), at most `maxWords` whole words;
+ *  - `masculine` says whether «un <role>» is safe; otherwise use a colon
+ *    construction, and `neutral` pairs a feminine title with its masculine one
+ *    («impiegata o impiegato amministrativo»).
+ * @returns {{ role: string, neutral: string, masculine: boolean } | null}
+ */
+export function shortJobRole(title, { maxWords = 6 } = {}) {
+  // the workload («80-100%», «al 60%») is dropped before the percentage is spelled out
+  const unloaded = String(title ?? '').replace(/\s*[([]?\s*(?:(?:al|dal)\s+)?\d{1,3}\s*(?:[-–—]\s*\d{1,3}\s*)?%\s*[)\]]?/giu, ' ');
+  const base = speakableJobTitle(unloaded, { maxChars: 120, minKeep: 10 });
+  if (!base || NOT_A_VACANCY.test(base)) return null;
+  let t = base
+    .replace(CONTEST_PREFIX, '')
+    .replace(EMPLOYER_TAIL, '')
+    .replace(WORKLOAD_TAIL, '')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s,;:–—-]+|[\s,;:–—-]+$/gu, '');
+  let words = t.split(' ').filter(Boolean);
+  if (words.length > maxWords) words = words.slice(0, maxWords);
+  t = dropDanglingWords(words.join(' ')).replace(/[,;:\s-]+$/u, '');
+  if (t.length < 4 || NOT_A_VACANCY.test(t)) return null;
+  const parts = t.split(' ');
+  const head = parts[0].toLowerCase();
+  parts[0] = lowerFirst(parts[0], parts.slice(1));
+  const role = parts.join(' ');
+  let neutral = role;
+  if (Object.hasOwn(FEMININE_PAIR, head) && FEMININE_PAIR[head]) {
+    const rest = parts.slice(1).map((word, i) => {
+      const match = i === 0 ? ADJECTIVE_PAIR.exec(word) : null;
+      return match ? `${match[1]}${{ iva: 'ivo', ica: 'ico', ata: 'ato', osa: 'oso' }[match[2].toLowerCase()]}` : word;
+    });
+    neutral = [`${head} o ${FEMININE_PAIR[head]}`, ...rest].join(' ');
+  }
+  const masculine = !Object.hasOwn(FEMININE_PAIR, head) && MASCULINE_HEAD.test(head) && !NOT_MASCULINE.test(head) && !head.endsWith('a');
+  return { role, neutral, masculine };
+}
+
+/** A text cut at whole words to fit `maxChars`, never with an ellipsis. */
+export function fitWords(text, maxChars) {
+  let t = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if ([...t].length <= maxChars) return t;
+  const words = t.split(' ');
+  while (words.length > 1 && [...words.join(' ')].length > maxChars) words.pop();
+  t = dropDanglingWords(words.join(' ')).replace(/[,;:·•|\s-]+$/u, '');
+  return [...t].length <= maxChars ? t : '';
+}
+
+export function capitalizeFirst(text) {
+  const t = String(text ?? '');
+  return t ? t[0].toUpperCase() + t.slice(1) : t;
+}
+
+/** The first `count` words of a text, never ending on «e», «di»… and without an ellipsis. */
+export function firstWords(text, count) {
+  const words = String(text ?? '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  return dropDanglingWords(words.slice(0, count).join(' ')).replace(/[,;:\s-]+$/u, '');
+}

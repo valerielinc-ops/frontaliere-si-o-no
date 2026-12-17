@@ -215,8 +215,10 @@ jobs:
         run: |
           set -euo pipefail
           files=()
-          for f in data/instagram-queue.json data/tiktok-queue.json; do
-            if [ -f "$f" ]; then files+=("$f"); fi
+          # the queues, plus the record of each built video: the recovery pass fills a
+          # missing platform from it with the SAME video
+          for f in data/instagram-queue.json data/tiktok-queue.json data/social-explainer; do
+            if [ -e "$f" ]; then files+=("$f"); fi
           done
           if [ ${#files[@]} -eq 0 ]; then
             echo "no queue file written — nothing to commit"; exit 0
