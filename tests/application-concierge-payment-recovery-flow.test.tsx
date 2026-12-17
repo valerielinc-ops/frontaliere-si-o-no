@@ -16,7 +16,7 @@ vi.mock('@/components/community/SignupPromptModal', () => ({
   default: ({ intent }: { intent: string }) => <div role="dialog" aria-label="Signup prompt">{intent}</div>,
   requestConciergeAccessLink: mocks.accessLink,
 }));
-vi.mock('@/services/firebase', () => ({ getApp: async () => ({}) }));
+vi.mock('@/services/firebase', () => ({ getApp: async () => ({}), getPublicConfigValue: vi.fn(async () => '') }));
 vi.mock('firebase/auth', () => ({ getAuth: () => mocks.auth, sendEmailVerification: mocks.sendVerification }));
 vi.mock('@/services/applicationConciergeCheckout', () => ({ createApplicationConciergeCheckout: mocks.checkout }));
 vi.mock('@/services/analyticsProxy', () => ({ Analytics: {

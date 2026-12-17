@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, lazy, Suspense } fro
 import type { ReactNode } from 'react';
 import { ArrowRight, BriefcaseBusiness, CheckCircle2, ChevronDown, Clock3, FileText, Loader2, Plus, ShieldCheck, Sparkles, Target, UploadCloud, X, XCircle } from 'lucide-react';
 import { useLocale, useTranslation } from '@/services/i18n';
+import { useApplicationContactsPromise } from '@/services/applicationContactsPromise';
 import { conciergeServiceHref, conciergeProposalJobHref } from '@/services/applicationConciergeNavigation';
 import { Analytics } from '@/services/analyticsProxy';
 import { REPLAY_PRIVATE_ATTRS, REPLAY_PRIVATE_CLASS } from '@/services/replayPrivacy';
@@ -16,6 +17,7 @@ import SumUpPaymentWidget from '@/components/community/SumUpPaymentWidget';
 import SignupPromptModal, { requestConciergeAccessLink } from '@/components/community/SignupPromptModal';
 import ResidenceLocationInput from '@/components/community/ResidenceLocationInput';
 import { AssistedApplicationLegalLinks } from '@/components/community/AssistedApplicationLegalLinks';
+import PasteLinkCallout from '@/components/community/PasteLinkCallout';
 import { AssistedApplicationCandidateFacts, candidateFactsComplete, cleanCandidateFacts, type CandidateFacts } from '@/components/community/AssistedApplicationCandidateFacts';
 import {
   openApplicationConciergeChildReview,
@@ -176,6 +178,7 @@ export default function ApplicationConciergePortal({
 }: ApplicationConciergePortalProps) {
   const { t } = useTranslation();
   const [locale] = useLocale();
+  const contactsPromise = useApplicationContactsPromise();
   const formattedPrice = useMemo(
     () => new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(APPLICATION_CONCIERGE_PRICE_EUR_CENTS / 100),
     [locale],
@@ -971,6 +974,7 @@ export default function ApplicationConciergePortal({
                 </div>
                 {displayError && <p role="alert" className="mt-4 text-sm font-medium text-danger">{displayError}</p>}
                 <p className="mt-5 max-w-2xl text-xs leading-5 text-subtle">{t('jobBoard.concierge.disclosure')}</p>
+                <div className="mt-5 max-w-2xl empty:hidden"><PasteLinkCallout surface="concierge" /></div>
               </div>
               <div className="border-t border-edge bg-surface p-6 sm:p-10 lg:border-l lg:border-t-0">
                 <div className="flex items-start justify-between gap-4">
@@ -1004,6 +1008,9 @@ export default function ApplicationConciergePortal({
               <Benefit icon={<FileText size={20} />} title={t('jobBoard.concierge.benefitTailoredTitle')} text={t('jobBoard.concierge.benefitTailoredText')} />
               <Benefit icon={<ShieldCheck size={20} />} title={t('jobBoard.concierge.benefitApprovalTitle')} text={t('jobBoard.concierge.benefitApprovalText')} />
             </ul>
+            {contactsPromise ? (
+              <p className="mt-6 text-sm leading-6 text-subtle" data-testid="concierge-contacts-promise">{t('jobBoard.assisted.benefit.contacts')}</p>
+            ) : null}
           </section>
 
           <section className="rounded-3xl border border-edge bg-surface p-6 sm:p-9" aria-labelledby="concierge-included-title">

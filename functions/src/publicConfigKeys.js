@@ -23,6 +23,8 @@ export const PUBLIC_CONFIG_KEYS = [
   // «Paga dopo»: `on` shows the pay-when-sent choice; the server reads the same key. Off by default.
   'ASSISTED_APPLICATION_PAY_ON_SUBMISSION',
   'ASSISTED_APPLICATION_PRICE_VARIANT',
+  // «Incolla link»: `on` opens the page and its endpoints; the server reads the same key. Off by default.
+  'PASTE_LINK_APPLICATION',
   'ASSISTED_APPLICATION_OFFERWALL_FALLBACK',
   'ARTICLE_DETAIL_ATF_AD_TEST_VARIANT',
   'AUTHGATE_HEADLINE_VARIANT',
@@ -41,6 +43,8 @@ export const PUBLIC_CONFIG_KEYS = [
   // Google-issued public merchant identifier required by the SumUp widget's
   // Google Pay button; unlike a payment/API secret it must reach the browser.
   'SUMUP_GOOGLE_PAY_MERCHANT_ID',
+  // Candidatura spontanea: `on` shows the channels and opens the order; the server reads the same key. Off by default.
+  'SPONTANEOUS_APPLICATIONS',
   // Legacy jobgate-v4 controls are retained for cached clients; Remote Config
   // pins these clients to Spotlight after v5 ships.
   'JOBGATE_EXPERIMENT_ARMS',

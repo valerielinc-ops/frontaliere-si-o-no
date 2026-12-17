@@ -57,6 +57,8 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  // «Paga dopo»: off until the owner switches it on in Remote Config; the server reads the same key.
  ASSISTED_APPLICATION_PAY_ON_SUBMISSION: 'off',
  ASSISTED_APPLICATION_PRICE_VARIANT: 'control',
+ // «Incolla link» (pay 2.99 € for a posting of another site): off until the owner switches it on; the server reads the same key.
+ PASTE_LINK_APPLICATION: 'off',
  // Candidate answer AI check: disabled locally and until the Remote Config
  // rollout is explicitly activated. The server applies the same fail-closed
  // gate; this value only describes the allowlisted client activation state.
@@ -127,6 +129,8 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  ENABLE_JOB_ALERTS: 'false',
  // Personalization: personalized job sorting based on behavior + profile data
  ENABLE_JOB_PERSONALIZATION: 'false',
+ // Candidatura spontanea: off until the owner switches it on in Remote Config; the server reads the same key.
+ SPONTANEOUS_APPLICATIONS: 'off',
  // Exact-job application-intent ranking; off on missing RC and fetch failure.
  APPLICATION_INTENT_RANKING_ENABLED: 'false',
  // E2: Calculator paywall modal (soft paywall — PDF report capture after

@@ -618,7 +618,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "real-estate-amp-expansion-specialist-1217-meyrin-visilabgroup-ch-ch",
@@ -649,7 +648,10 @@
       "validThrough": "2027-03-16T22:53:34.387Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T22:53:34.387Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 3,
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 6534,
+      "needsRetranslation": true
     },
     {
       "id": "visilabgroup-ch-e58752d7cd92",

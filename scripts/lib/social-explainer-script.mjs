@@ -57,7 +57,7 @@ export const KIT_LIMITS = Object.freeze({
 export function kitLimitErrors(scene, label) {
   const errors = [];
   const check = (value, key, what) => {
-    if (typeof value === 'string' && [...value.trim()].length > KIT_LIMITS[key]) errors.push(`${label}: ${what} troppo lungo (${[...value.trim()].length} > ${KIT_LIMITS[key]}): «${value}»`);
+    if (typeof value === 'string' && [...value.trim()].length > KIT_LIMITS[key]) errors.push(`${label}: ${what} troppo lungo (${[...value.trim()].length} > ${KIT_LIMITS[key]}): «${value}»; riscrivilo in al più ${KIT_LIMITS[key]} caratteri (un nome lungo si abbrevia: «Villa Principe Leopoldo» → «Villa Leopoldo»)`);
   };
   const show = scene.show ?? {};
   const words = countWords(scene.say);
@@ -120,10 +120,37 @@ export function scriptWordCount(script) {
   return (script?.scenes ?? []).reduce((sum, scene) => sum + countWords(scene?.say), 0);
 }
 
-/** A hook that works: it puts money or a deadline at stake, or denies a belief. */
-const HOOK_STAKES = /\d|(?<![\p{L}])(?:franchi|franco|chf|euro|soldi|stipendio|stipendi|tasse|imposta|imposte|multa|perdi|perdere|rischi|rischio|pagare|paghi|paghi|costa|costo|scadenza|scade|scadono|entro|giorni|mesi|anni|ore|falso|falsa|mito|non è vero|non è così|non serve|non devi|non basta|sbagli|sbagliato|sbagliata|errore|errori|in realtà|invece|davvero|nessuno|nessuna|mai)(?![\p{L}])/iu;
+/**
+ * A hook that works. The check is a vocabulary check, so the vocabulary is data: the validator and the writer's prompt
+ * both read these lists (the prompt shows them, the validator builds its patterns from them), never a copy.
+ */
+export const HOOK_STAKE_WORDS = Object.freeze([
+  'franchi', 'franco', 'chf', 'euro', 'soldi', 'stipendio', 'stipendi', 'tasse', 'imposta', 'imposte', 'multa', 'perdi', 'perdere',
+  'rischi', 'rischio', 'pagare', 'paghi', 'costa', 'costo', 'scadenza', 'scade', 'scadono', 'entro', 'giorni', 'mesi', 'anni', 'ore',
+  'falso', 'falsa', 'mito', 'non è vero', 'non è così', 'non serve', 'non devi', 'non basta', 'sbagli', 'sbagliato', 'sbagliata',
+  'errore', 'errori', 'in realtà', 'invece', 'davvero', 'nessuno', 'nessuna', 'mai',
+]);
 /** Openers that say nothing: they are the questions every video starts with. */
-const HOOK_GENERIC = /^\s*(?:sai|sapevi|ti sei mai chiesto|ti sei mai chiesta|hai mai|vuoi sapere|vuoi scoprire|scopri|oggi parliamo|in questo video|ciao|benvenuti|ecco|parliamo)(?![\p{L}])/iu;
+export const HOOK_GENERIC_OPENERS = Object.freeze([
+  'sai', 'sapevi', 'ti sei mai chiesto', 'ti sei mai chiesta', 'hai mai', 'vuoi sapere', 'vuoi scoprire', 'scopri', 'oggi parliamo',
+  'in questo video', 'ciao', 'benvenuti', 'ecco', 'parliamo',
+]);
+/** One example the validator accepts and one it refuses (the tests run both through the validator: they cannot drift). */
+export const HOOK_EXAMPLES = Object.freeze({
+  accepted: 'Perdi 450 franchi se aspetti il 31 ottobre.',
+  refused: 'Sai che il bonus bici ha una scadenza?',
+  refusedBecause: 'apre con una formula generica («Sai che…?»)',
+  refusedNoStakes: 'Il bonus bici non è per tutti.',
+  refusedNoStakesBecause: 'non contiene né una cifra né una parola della lista: il controllo non la riconosce come posta in gioco',
+});
+const wordsPattern = (words) => words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+const HOOK_STAKES = new RegExp(`\\d|(?<![\\p{L}])(?:${wordsPattern(HOOK_STAKE_WORDS)})(?![\\p{L}])`, 'iu');
+const HOOK_GENERIC = new RegExp(`^\\s*(?:${wordsPattern(HOOK_GENERIC_OPENERS)})(?![\\p{L}])`, 'iu');
+
+/** The hook rules in the words of the validator: the error messages and the prompt both use them. */
+export const HOOK_STAKES_RULE = `il gancio (prima scena) deve smentire una convinzione o mettere in gioco soldi o una scadenza: contiene una cifra oppure una di queste parole: ${HOOK_STAKE_WORDS.join(', ')}`;
+export const hookMatchesStakes = (say) => HOOK_STAKES.test(String(say ?? ''));
+export const hookIsGeneric = (say) => HOOK_GENERIC.test(String(say ?? ''));
 
 /**
  * Structural validation of a script.
@@ -176,8 +203,8 @@ export function validateScriptStructure(script, { words = SCRIPT_WORDS, minDisti
     const sentenceMax = rules.sentenceMaxWords ?? MAX_SENTENCE_WORDS;
     const hook = scenes[0];
     if (hook?.type === 'hook') {
-      if (!HOOK_STAKES.test(String(hook.say))) errors.push('il gancio (prima scena) deve smentire una convinzione o mettere in gioco soldi o una scadenza: una domanda generica non basta');
-      if (HOOK_GENERIC.test(String(hook.say))) errors.push('il gancio non può aprire con una formula generica («Sai che…», «Ecco…», «Hai mai…»): parti dal fatto');
+      if (!hookMatchesStakes(hook.say)) errors.push(`scena 1: ${HOOK_STAKES_RULE} (una domanda generica non basta)`);
+      if (hookIsGeneric(hook.say)) errors.push(`scena 1: il gancio non può aprire con una formula generica (${HOOK_GENERIC_OPENERS.slice(0, 6).map((w) => `«${w}…»`).join(', ')}): parti dal fatto`);
       if (countWords(hook.say) > hookMax) errors.push(`il gancio deve stare nei primi 4 secondi: al massimo ${hookMax} parole (ora ${countWords(hook.say)})`);
     }
     if (rules.sceneCount && (scenes.length < rules.sceneCount.min || scenes.length > rules.sceneCount.max)) {
@@ -198,6 +225,55 @@ export function validateScriptStructure(script, { words = SCRIPT_WORDS, minDisti
     });
   }
   return { ok: errors.length === 0, errors, words: total };
+}
+
+// ───────────────────────── the same thing said twice ─────────────────────────
+
+/** Words that carry no content when two sentences are compared. */
+const REPEAT_STOP = new Set(['il', 'lo', 'la', 'le', 'gli', 'un', 'una', 'uno', 'di', 'del', 'dei', 'della', 'delle', 'dello', 'degli', 'a', 'al', 'ai', 'alla', 'alle', 'allo', 'agli', 'da', 'dal', 'dai', 'dalla', 'dalle', 'in', 'nel', 'nei', 'nella', 'nelle', 'per', 'con', 'su', 'sul', 'sui', 'sulla', 'sulle', 'tra', 'fra', 'e', 'o', 'ma', 'che', 'non', 'si', 'ti', 'tu', 'è', 'sono', 'ha', 'hanno', 'durante', 'anche', 'poi', 'come', 'se', 'più', 'solo']);
+export const REPEAT_RULE = Object.freeze({
+  /** Scenes this far apart (or closer) must not say the same thing. */
+  sceneDistance: 2,
+  /** Shared content words, at least, for two sentences to count as the same sentence. */
+  minShared: 4,
+  /** Share of the shorter sentence's content words that the other one repeats. */
+  minOverlap: 0.6,
+  /** Scenes that may take the data up again: the summary and the closing invitation. */
+  exemptTypes: Object.freeze(['recap', 'outro', 'follow']),
+});
+
+const contentWords = (sentence) => new Set(
+  foldForCompare(sentence).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !REPEAT_STOP.has(w)),
+);
+function foldForCompare(text) {
+  return String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+/**
+ * Near-identical sentences in near scenes («Circa 140 dipendenti senza lavoro per quattro mesi.» then «Circa 140
+ * dipendenti restano senza lavoro durante la chiusura.»): the video would say the same thing twice. The recap may take
+ * the data up again, so it, the follow and the outro are not compared. Returns the errors, one per pair.
+ */
+export function checkRepeatedSentences(script) {
+  const scenes = script?.scenes ?? [];
+  const errors = [];
+  const sentences = scenes.map((scene, index) => (REPEAT_RULE.exemptTypes.includes(scene?.type)
+    ? []
+    : spokenSentences(scene?.say).map((text) => ({ index, text, words: contentWords(text) }))));
+  for (let i = 0; i < scenes.length; i += 1) {
+    for (let j = i + 1; j < scenes.length && j - i <= REPEAT_RULE.sceneDistance; j += 1) {
+      for (const a of sentences[i]) {
+        for (const b of sentences[j]) {
+          const shared = [...a.words].filter((w) => b.words.has(w));
+          const smaller = Math.min(a.words.size, b.words.size);
+          if (shared.length >= REPEAT_RULE.minShared && smaller > 0 && shared.length / smaller >= REPEAT_RULE.minOverlap) {
+            errors.push(`scena ${j + 1}: ripete quasi parola per parola la scena ${i + 1} («${a.text}» / «${b.text}»): ogni scena dice una cosa nuova, riscrivi la scena ${j + 1} con un altro fatto della fonte`);
+          }
+        }
+      }
+    }
+  }
+  return errors;
 }
 
 /** The envelope shared by every kind of script (the scenes are added by the caller). */

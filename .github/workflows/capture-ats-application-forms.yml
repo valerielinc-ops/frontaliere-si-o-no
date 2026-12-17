@@ -39,6 +39,15 @@ jobs:
           ATS_FORM_CAPTURE_TIMEOUT_MS: 20000
         run: npm run jobs:capture-ats-application-forms
 
+      # Candidature spontanee: ricontrolla i canali dovuti (un massimo per giro, una richiesta alla volta, a ritmo
+      # basso) e ripubblica i file. Stesso schedule e stesso commit dei dati del workflow: pagine pubbliche di
+      # datori, nessuna dipendenza dagli annunci. Un guasto qui non deve fermare il commit dei form ATS.
+      - name: Verify the spontaneous-application channels
+        continue-on-error: true
+        run: |
+          node scripts/verify-spontaneous-channels.mjs --max 20
+          node scripts/publish-spontaneous-channels.mjs
+
       - name: Prepare Firebase credentials for main push
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
@@ -55,9 +64,11 @@ jobs:
       - name: Load main-push credential from Remote Config
         run: node scripts/load-rc-env.mjs --only-env=GITHUB_PAT
 
-      - name: Commit updated form snapshots and retry state
-        run: >-
-          bash scripts/lib/git-commit-data.sh
-          --extra-only
-          "Capture public ATS application forms"
-          data/ats-application-forms.json
+      - name: Commit updated form snapshots, retry state and spontaneous channels
+        run: |
+          paths=(data/ats-application-forms.json)
+          for path in data/spontaneous-channels.json public/data/spontaneous-channels.json; do
+            if [ -f "$path" ]; then paths+=("$path"); fi
+          done
+          if [ -d data/spontaneous-channels/by-crawler ]; then paths+=(data/spontaneous-channels/by-crawler); fi
+          bash scripts/lib/git-commit-data.sh --extra-only "Capture public ATS application forms and spontaneous-application channels" "${paths[@]}"

@@ -145,6 +145,49 @@ export function alignWords(script, timed, { duration, silences = [], snap = 0.4 
   };
 }
 
+/**
+ * Voce con testo PARLATO diverso da quello mostrato («64 mila» → «sessantaquattro mila»): si allineano le parole
+ * parlate alla trascrizione e i tempi tornano sulle parole MOSTRATE (i sottotitoli restano con le cifre).
+ * @param {{text:string,norm:string,scene:number,idx:number}[]} shown  scriptWords(scenes)
+ * @param {{index:number, tokens:{spoken:string, shownIndex:number}[]}[]} speech  una voce per scena (index = scena)
+ * @returns {{words: object[], stats: object, spokenNorms: string[]}}  stesso formato di alignWords (parole mostrate)
+ */
+export function alignSpoken(shown, speech, timed, opts) {
+  const items = [];
+  const forms = []; // una parola attesa per «gruppo» di parole parlate della stessa parola mostrata: forme valide = mostrata o parlata
+  const sceneIds = [...new Set(shown.map((w) => w.scene))];
+  for (const sc of sceneIds) {
+    const sp = speech.find((x) => x.index === sc);
+    if (!sp) throw new Error(`speech: manca la scena ${sc}`);
+    const inScene = shown.filter((w) => w.scene === sc);
+    const base = inScene[0].idx;
+    const seen = new Set();
+    let run = null; // gruppo corrente: parole parlate consecutive della stessa parola mostrata
+    const flush = () => { if (run) { forms.push({ alts: [...(run.first ? [[normToken(inScene[run.shownIndex].text)]] : []), run.spoken].filter((a) => a.length && a.every(Boolean)), shown: inScene[run.shownIndex].text }); run = null; } };
+    for (const tok of sp.tokens) {
+      if (tok.shownIndex >= inScene.length) throw new Error(`speech: shownIndex ${tok.shownIndex} fuori dalla scena ${sc} (${inScene.length} parole)`);
+      if (!run || run.shownIndex !== tok.shownIndex) { flush(); run = { shownIndex: tok.shownIndex, first: !seen.has(tok.shownIndex), spoken: [] }; }
+      seen.add(tok.shownIndex);
+      for (const part of String(tok.spoken).split(/\s+/u).filter(Boolean)) {
+        const norm = normToken(part);
+        if (norm) { items.push({ text: part, norm, scene: sc, shown: base + tok.shownIndex }); run.spoken.push(norm); }
+      }
+    }
+    flush();
+    for (let k = 0; k < inScene.length; k++) if (!seen.has(k)) throw new Error(`speech: la parola mostrata «${inScene[k].text}» (scena ${sc}) non ha nessuna parola parlata`);
+  }
+  const al = alignWords(items, timed, opts);
+  const byShown = new Map();
+  al.words.forEach((w, k) => {
+    const key = items[k].shown;
+    const cur = byShown.get(key);
+    if (!cur) byShown.set(key, { start: w.start, end: w.end, how: w.how });
+    else { cur.start = Math.min(cur.start, w.start); cur.end = Math.max(cur.end, w.end); if (w.how === 'match') cur.how = 'match'; }
+  });
+  const words = shown.map((w) => { const r = byShown.get(w.idx); return { text: w.text, scene: w.scene, start: r.start, end: r.end, how: r.how }; });
+  return { words, stats: al.stats, spokenNorms: items.map((i) => i.norm), forms };
+}
+
 export function speechSegments(silences, duration, minSpeech = 0.12) {
   const sil = [...silences].sort((x, y) => x.start - y.start);
   const out = [];

@@ -30494,7 +30494,7 @@
       "slugByLocale": {
         "de": "gipser-m-w-schwyz-sz-yellowshark-ch",
         "it": "plaster-m-f-yellowshark-ag-schwyz-sz-8e71cd",
-        "en": "plaster-m-f-yellowshark-ag-schwyz-sz",
+        "en": "plaster-m-f-yellowshark-ag-schwyz-sz-bhx8we",
         "fr": "plaquette-h-f-yellowshark-ag-schwyz-sz-8e71cd"
       },
       "company": "yellowshark AG",
@@ -30568,7 +30568,8 @@
         "en": [
           "plaster-m-f-yellowshark-ag-schwyz",
           "plasterer-m-f-yellowshark-ag-schwyz",
-          "gipser-m-w-schwyz-sz-yellowshark-ch"
+          "gipser-m-w-schwyz-sz-yellowshark-ch",
+          "plaster-m-f-yellowshark-ag-schwyz-sz"
         ],
         "fr": [
           "plaquette-m-w-d-yellowshark-ag-schwyz",
@@ -30586,7 +30587,8 @@
         "plaquette-m-w-d-yellowshark-ag-schwyz",
         "gipser-m-w-d-yellowshark-ag-schwyz",
         "plaquette-h-f-yellowshark-ag-schwyz",
-        "plaquette-h-f-yellowshark-ag-schwyz-sz"
+        "plaquette-h-f-yellowshark-ag-schwyz-sz",
+        "gipser-m-w-schwyz-sz-yellowshark-ch"
       ]
     },
     {
@@ -30936,14 +30938,12 @@
       "firstSeenAt": "2026-09-28T21:58:25.621Z",
       "previousSlugsByLocale": {
         "it": [
-          "roofing-piano-tetto-ripido-m-f-yellowshark-ag-st-gallen-sg",
           "dachdecker-flach-steildach-m-w-d-yellowshark-ag-st-gallen",
           "roofing-piano-tetto-ripido-m-f-yellowshark-ag-st-gallen-sg-dfc17a",
           "roofing-piano-tetto-ripido-m-f-yellowshark-ag-st-gallen",
           "dachdecker-flach-steildach-m-w-st-gallen-sg-yellowshark-ch"
         ],
         "en": [
-          "roofing-flat-steep-roof-m-f-yellowshark-ag-st-gallen-sg",
           "roofing-flat-steep-roof-m-f-yellowshark-ag-st-gallen-sg-dfc17a",
           "roofing-flat-steep-roof-m-f-yellowshark-ag-st-gallen",
           "dachdecker-flach-steildach-m-w-st-gallen-sg-yellowshark-ch"
@@ -30952,22 +30952,18 @@
           "dachdecker-flach-steildach-m-w-st-gallen-sg-yellowshark-ch-bgtk1w"
         ],
         "fr": [
-          "toit-plat-toit-escarpe-h-f-yellowshark-ag-st-gallen-sg",
           "toit-plat-toit-escarpe-h-f-yellowshark-ag-st-gallen-sg-dfc17a",
           "toit-plat-toit-escarpe-h-f-yellowshark-ag-st-gallen",
           "dachdecker-flach-steildach-m-w-st-gallen-sg-yellowshark-ch"
         ]
       },
       "previousSlugs": [
-        "roofing-piano-tetto-ripido-m-f-yellowshark-ag-st-gallen-sg",
         "dachdecker-flach-steildach-m-w-d-yellowshark-ag-st-gallen",
         "roofing-piano-tetto-ripido-m-f-yellowshark-ag-st-gallen-sg-dfc17a",
         "roofing-piano-tetto-ripido-m-f-yellowshark-ag-st-gallen",
-        "roofing-flat-steep-roof-m-f-yellowshark-ag-st-gallen-sg",
         "roofing-flat-steep-roof-m-f-yellowshark-ag-st-gallen-sg-dfc17a",
         "roofing-flat-steep-roof-m-f-yellowshark-ag-st-gallen",
         "dachdecker-flach-steildach-m-w-st-gallen-sg-yellowshark-ch-bgtk1w",
-        "toit-plat-toit-escarpe-h-f-yellowshark-ag-st-gallen-sg",
         "toit-plat-toit-escarpe-h-f-yellowshark-ag-st-gallen-sg-dfc17a",
         "toit-plat-toit-escarpe-h-f-yellowshark-ag-st-gallen"
       ]
@@ -35668,10 +35664,10 @@
         "carpenter-m-f-yellowshark-ag-bern-be",
         "falegname-m-f-yellowshark-ag-bern-be",
         "schreiner-m-w-d-yellowshark-ag-bern",
-        "carpenter-m-f-yellowshark-ag-bern-bfne3r",
         "charpentier-m-w-d-yellowshark-ag-bern",
         "charpentier-h-f-yellowshark-ag-bern-be",
-        "menuisier-h-f-yellowshark-ag-bern-be"
+        "menuisier-h-f-yellowshark-ag-bern-be",
+        "carpenter-m-f-yellowshark-ag-bern-bfne3r"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -36026,12 +36022,13 @@
           "plattenleger-m-w-luzern-lu-yellowshark-ch"
         ],
         "en": [
-          "m-f-yellowshark-ag-luzern-lu",
           "m-w-d-yellowshark-ag-luzern",
           "plattenleger-m-w-d-yellowshark-ag-luzern",
           "panel-layer-m-f-yellowshark-ag-luzern-lu",
           "m-f-yellowshark-ag-luzern",
-          "plattenleger-m-w-luzern-lu-yellowshark-ch"
+          "plattenleger-m-w-luzern-lu-yellowshark-ch",
+          "m-f-yellowshark-ag-luzern-lu",
+          "m-f-yellowshark-ag-luzern-lu-bhxacv"
         ],
         "de": [
           "plattenleger-m-w-yellowshark-ag-luzern",
@@ -36060,7 +36057,9 @@
         "carreleur-h-f-yellowshark-ag-luzern-lu",
         "h-f-yellowshark-ag-luzern-lu-489333",
         "h-f-yellowshark-ag-luzern",
-        "h-f-yellowshark-ag-luzern-lu"
+        "h-f-yellowshark-ag-luzern-lu",
+        "plattenleger-m-w-luzern-lu-yellowshark-ch",
+        "m-f-yellowshark-ag-luzern-lu-bhxacv"
       ]
     },
     {
@@ -43708,7 +43707,6 @@
         "it": [
           "schreiner-m-w-yellowshark-ag-zurich-04561e2ee8",
           "carpenter-m-f-yellowshark-ag-zurich-zh-9349ae",
-          "carpenter-m-f-yellowshark-ag-zurich-zh",
           "carpenter-m-f-yellowshark-ag-zurich",
           "schreiner-m-w-zurich-zh-yellowshark-ch"
         ],
@@ -43718,7 +43716,6 @@
         "fr": [
           "schreiner-m-w-d-yellowshark-ag-zurich",
           "charpentier-h-f-yellowshark-ag-zurich-zh-9349ae",
-          "charpentier-h-f-yellowshark-ag-zurich-zh",
           "charpentier-h-f-yellowshark-ag-zurich",
           "schreiner-m-w-zurich-zh-yellowshark-ch"
         ]
@@ -43726,11 +43723,9 @@
       "previousSlugs": [
         "schreiner-m-w-yellowshark-ag-zurich-04561e2ee8",
         "carpenter-m-f-yellowshark-ag-zurich-zh-9349ae",
-        "carpenter-m-f-yellowshark-ag-zurich-zh",
         "carpenter-m-f-yellowshark-ag-zurich",
         "schreiner-m-w-d-yellowshark-ag-zurich",
         "charpentier-h-f-yellowshark-ag-zurich-zh-9349ae",
-        "charpentier-h-f-yellowshark-ag-zurich-zh",
         "charpentier-h-f-yellowshark-ag-zurich"
       ]
     },
@@ -49475,7 +49470,6 @@
       "firstSeenAt": "2026-09-28T21:58:25.585Z",
       "previousSlugsByLocale": {
         "it": [
-          "m-f-yellowshark-ag-aarau-ag",
           "m-f-yellowshark-ag-aarau-ag-9a73fe",
           "piastrellista-m-f-yellowshark-ag-aarau",
           "m-f-yellowshark-ag-aarau",
@@ -49496,7 +49490,6 @@
         ]
       },
       "previousSlugs": [
-        "m-f-yellowshark-ag-aarau-ag",
         "m-f-yellowshark-ag-aarau-ag-9a73fe",
         "piastrellista-m-f-yellowshark-ag-aarau",
         "m-f-yellowshark-ag-aarau",
@@ -52560,7 +52553,7 @@
       "id": "yellowshark-de3a79a831c8",
       "slug": "installatore-sanitario-riscaldamento-m-f-yellowshark-ag-sarnen-ow",
       "slugByLocale": {
-        "de": "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch",
+        "de": "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-bgtmug",
         "it": "installatore-sanitario-riscaldamento-m-f-yellowshark-ag-sarnen-ow",
         "en": "sanitary-heating-installer-m-f-yellowshark-ag-sarnen-ow",
         "fr": "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen-ow"
@@ -52623,7 +52616,7 @@
           "sanitary-heating-installer-m-f-yellowshark-ag-sarnen-ow-027408"
         ],
         "de": [
-          "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-bgtmug"
+          "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch"
         ],
         "fr": [
           "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch",
@@ -52641,7 +52634,6 @@
         "sanitary-heating-installer-m-f-yellowshark-ag-sarnen-ow-f4fc9e",
         "sanitary-heating-installer-m-f-yellowshark-ag-sarnen",
         "sanitary-heating-installer-m-f-yellowshark-ag-sarnen-ow-027408",
-        "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-bgtmug",
         "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen-ow-f4fc9e",
         "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen",
         "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen-ow-027408"
@@ -54306,8 +54298,8 @@
       "previousSlugs": [
         "schaler-m-w-aarau-ag-yellowshark-ch",
         "shell-m-f-yellowshark-ag-aarau",
-        "shell-m-f-yellowshark-ag-aarau-bfmt9k",
-        "shell-h-f-yellowshark-ag-aarau"
+        "shell-h-f-yellowshark-ag-aarau",
+        "shell-m-f-yellowshark-ag-aarau-bfmt9k"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -58712,27 +58704,21 @@
       "firstSeenAt": "2026-09-28T21:58:25.637Z",
       "previousSlugsByLocale": {
         "it": [
-          "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-liestal-bl",
           "gruista-gru-a-rotazione-superiore-m-f-yellowshark-ag-liestal-bl",
           "kranfuhrer-oberdrehkran-m-w-liestal-bl-yellowshark-ch"
         ],
         "en": [
-          "crane-operator-upper-rotary-crane-m-f-yellowshark-ag-liestal-bl",
           "crane-operator-upper-slewing-crane-m-f-yellowshark-ag-liestal-bl",
           "kranfuhrer-oberdrehkran-m-w-liestal-bl-yellowshark-ch"
         ],
         "fr": [
-          "grue-tournante-superieure-operateur-de-grue-h-f-yellowshark-ag-liestal-bl",
           "conducteur-de-grue-grue-superieure-h-f-yellowshark-ag-liestal-bl",
           "kranfuhrer-oberdrehkran-m-w-liestal-bl-yellowshark-ch"
         ]
       },
       "previousSlugs": [
-        "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-liestal-bl",
         "gruista-gru-a-rotazione-superiore-m-f-yellowshark-ag-liestal-bl",
-        "crane-operator-upper-rotary-crane-m-f-yellowshark-ag-liestal-bl",
         "crane-operator-upper-slewing-crane-m-f-yellowshark-ag-liestal-bl",
-        "grue-tournante-superieure-operateur-de-grue-h-f-yellowshark-ag-liestal-bl",
         "conducteur-de-grue-grue-superieure-h-f-yellowshark-ag-liestal-bl"
       ]
     },
@@ -62714,9 +62700,9 @@
       "title": "Sachbearbeiter/in Finanzen (m/w)",
       "titleByLocale": {
         "de": "Sachbearbeiter/in Finanzen (m/w)",
-        "it": "Sachbearbeiter/in Finanzen (m/w)",
-        "en": "Sachbearbeiter/in Finanzen (m/w)",
-        "fr": "Sachbearbeiter/in Finanzen (m/w)"
+        "it": "Impiegato/a amministrativo/a nel settore finanziario (m/f)",
+        "en": "Finance Clerk (m/f)",
+        "fr": "Employé administratif / Employée administrative en finances (h/f)"
       },
       "description": "09.12.2026\nSachbearbeiter/in Finanzen (m/w)\n9200 Gossau SG\nBuchhaltung\n- Festanstellung\nOffice\nLohnband\n75'000 - 85'000 CHF\n01\nZukünftiger Arbeitgeber\nFür unseren Kunden suchen wir eine engagierte und motivierte Persönlichkeit als Sachbearbeiter/in Finanzen (m/w). Unser Auftraggeber ist ein erfolgreiches und etabliertes Schweizer Unternehmen, das für Qualität, Zuverlässigkeit und eine professionelle Arbeitsweise steht. Sie erwartet eine abwechslungsreiche und verantwortungsvolle Tätigkeit in einem dynamischen Umfeld, in dem Sie Ihre Fachkenntnisse einbringen und sich fachlich weiterentwickeln können. Wenn Sie gerne selbständig arbeiten, Verantwortung übernehmen und Freude an Zahlen haben, freuen wir uns auf Ihre Bewerbungsunterlagen.\n02\nIhre Aufgabe\n– Bearbeitung von Kreditoren- und Debitorenbuchhaltung inklusive Zahlungsabwicklung\n– Erstellung von Monats- und Jahresabschlüssen\n– Erstellung von Mehrwertsteuerabrechnungen\n– Mitwirkung bei Budgetplanung, Forecasts und finanziellen Analysen\n– Du bearbeitest interne und externe Anfragen\n03\nBenefits\n- Beteiligung an externen Weiterbildungen\n- Flache Hierarchien\n- Flexible Arbeitszeitgestaltung\n- Fortschrittliche Anstellungsbedingungen\n- Moderner Arbeitsplatz\n- Verantwortungsvolle Tätigkeiten\n04\nIhr Profil\n– Erfolgreich abgeschlossene Ausbildung im Finanz- und Rechnungswesen\n– Erste Berufserfahrung in vergleichbarer Position erforderlich\n– Fliessende Deutschkenntnisse sowie gute Englischkenntnisse werden erwartet\n– Sicherer Umgang mit SAP und MS Office\n– Zahlenaffinität sowie vernetztes und analytisches Denken\n05\nWissenswertes\n– Eine abwechslungsreiche und verantwortungsvolle Tätigkeit im Finanzbereich\n– Flexible Arbeitszeitmodelle\n– Flache Hierarchien ermöglichen direkte Kommunikation und schnelle Entscheidungen\n– Internationale Zusammenarbeit und grenzüberschreitende Finanzprozesse\n– Ein kollegiales und wertschätzendes Arbeitsumfeld\nStelle weiterempfehlen\nJetzt bewerben\nAnsprechpartner\nT\nE-Mail\nZum Team\nBewerbungsprozess\n01\nEinreichen deiner Bewerbung in 10 Minuten\n02\nPrüfung der Unterlagen\n03\nRückmeldung innerhalb von 5 Tagen\nJob-Ticker\nErhalten Sie die neusten Jobangebote direkt in Ihr Postfach.\nSpontanbewerbung\nSie ergreifen die Initiative, wir prüfen passende Stellenangebote.\nVORHERIGER JOB\nNÄCHSTER JOB\nHaben wir Ihr Interesse geweckt?\nSenden Sie Ihre Bewerbung in 3 einfachen Schritten.\nJetzt bewerben",
       "descriptionByLocale": {
@@ -62751,7 +62737,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-finanzen-m-w-gossau-sg-sg-yellowshark-ch"
@@ -68559,7 +68544,9 @@
           "zimmermann-m-f-yellowshark-ag-chur-e0cb92c582"
         ],
         "en": [
-          "zimmermann-m-w-chur-gr-yellowshark-ch"
+          "zimmermann-m-w-chur-gr-yellowshark-ch",
+          "zimmermann-m-f-yellowshark-ag-chur",
+          "zimmermann-m-f-yellowshark-ag-chur-bgtlhi"
         ],
         "fr": [
           "zimmermann-m-w-chur-gr-yellowshark-ch"
@@ -68568,7 +68555,8 @@
       "previousSlugs": [
         "zimmermann-m-w-chur-gr-yellowshark-ch",
         "zimmermann-m-f-yellowshark-ag-chur",
-        "zimmermann-m-f-yellowshark-ag-chur-e0cb92c582"
+        "zimmermann-m-f-yellowshark-ag-chur-e0cb92c582",
+        "zimmermann-m-f-yellowshark-ag-chur-bgtlhi"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -69501,9 +69489,9 @@
       "title": "Sachbearbeiter/in Finanz- und Rechnungswesen (m/w) 80-100%",
       "titleByLocale": {
         "de": "Sachbearbeiter/in Finanz- und Rechnungswesen (m/w) 80-100%",
-        "it": "Sachbearbeiter/in Finanz- e Rechnungswesen (m/w) 80-100%",
-        "en": "Sachbearbeiter/in Finanz- und Rechnungswesen (m/w) 80-100%",
-        "fr": "Sachbearbeiter/in Finanz- und Rechnungswesen (m/w) 80-100%"
+        "it": "Impiegato/a amministrativo/a nel settore finanziario e contabile (m/f) 80-100%",
+        "en": "Finance and Accounting Clerk (m/f) 80-100%",
+        "fr": "Employé·e administratif·ve en finance et comptabilité (h/f) 80-100%"
       },
       "description": "15.12.2026\nSachbearbeiter/in Finanz- und Rechnungswesen (m/w) 80-100%\n5242 Birr\nBuchhaltung\n- Festanstellung\nOffice\nLohnband\n85'000 - 95'000 CHF\n01\nZukünftiger Arbeitgeber\nFür unseren Kunden, ein etabliertes Unternehmen im industriellen Umfeld, suchen wir eine zuverlässige Persönlichkeit zur Verstärkung des Finanzteams. In dieser abwechslungsreichen Funktion übernehmen Sie zentrale Aufgaben in der Debitoren-, Kreditoren- und Finanzbuchhaltung und stellen eine korrekte sowie termingerechte Abwicklung der täglichen Finanzprozesse sicher.\n02\nIhre Aufgabe\n– Verarbeitung und Verbuchung von Kreditorenrechnungen und Debitorenbuchhaltung\n– Prüfung, Verbuchung und Abwicklung der Mehrwertsteuer auf Eingangsrechnungen\n– Erfassung und Verbuchung von Kassenbewegungen sowie Prüfung und Abstimmung der Kreditkartenabrechnungen.\n– Selbständige Erstellung von Monats- und Jahresabschlüssen\n– Betreuung und Ansprechpartner für externe Fachstelle\n03\nBenefits\n- Beteiligung an externen Weiterbildungen\n- Flache Hierarchien\n- Flexible Arbeitszeitgestaltung\n- Fortschrittliche Anstellungsbedingungen\n- Moderner Arbeitsplatz\n04\nIhr Profil\n– Erfolgreich abgeschlossene kaufmännische Grundausbildung mit Weiterbildung im Finanz- und Rechnungswesen\n– Mindestens fünf Jahre Erfahrung in einer ähnlichen Position\n– Sehr gute Deutsch- und Englischkenntnisse\n– Sichere Anwenderkenntnisse in ERP-Systemen\n– Zuverlässige Persönlichkeit mit ausgeprägtem Zahlenverständnis und Verantwortungsbewusstsein\n05\nWissenswertes\n– Aktive Unterstützung bei fachlichen Weiterbildungen und persönlicher Entwicklung\n– Moderner Arbeitsplatz und zeitgemässe Arbeitsbedingungen\n– Flexible Arbeitszeitmodelle\n– Kollegiales und wertschätzendes Arbeitsumfeld\n– Enge Zusammenarbeit mit internen und externen Fachstellen\nStelle weiterempfehlen\nJetzt bewerben\nAnsprechpartner\nT\nE-Mail\nZum Team\nBewerbungsprozess\n01\nEinreichen deiner Bewerbung in 10 Minuten\n02\nPrüfung der Unterlagen\n03\nRückmeldung innerhalb von 5 Tagen\nJob-Ticker\nErhalten Sie die neusten Jobangebote direkt in Ihr Postfach.\nSpontanbewerbung\nSie ergreifen die Initiative, wir prüfen passende Stellenangebote.\nVORHERIGER JOB\nNÄCHSTER JOB\nHaben wir Ihr Interesse geweckt?\nSenden Sie Ihre Bewerbung in 3 einfachen Schritten.\nJetzt bewerben",
       "descriptionByLocale": {
@@ -69538,7 +69526,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-finanz-und-rechnungswesen-m-w-80-100-birr-ag-yellowshark-ch"
@@ -74125,8 +74112,8 @@
       "slug": "it-support-ingegnere-microsoft-cloud-m-w-80-100-yellowshark-ag-st-gallen",
       "slugByLocale": {
         "it": "it-support-ingegnere-microsoft-cloud-m-w-80-100-yellowshark-ag-st-gallen",
-        "en": "it-support-engineer-8211-microsoft-038-cloud-m-w-80-100-st-gallen-sg-yellowshark-ch",
-        "de": "it-support-engineer-8211-microsoft-038-cloud-m-w-80-100-st-gallen-sg-yellowshark-ch",
+        "en": "it-support-engineer-8211-microsoft-038-cloud-m-w-80-100-st-gallen-sg-yellowshark-ch-biiamh",
+        "de": "it-support-engineer-8211-microsoft-038-cloud-m-w-80-100-st-gallen-sg-yellowshark-ch-biiamh",
         "fr": "it-support-ingenieur-microsoft-cloud-m-w-80-100-yellowshark-ag-st-gallen"
       },
       "company": "yellowshark AG",
@@ -74171,8 +74158,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "it-support-engineer-8211-microsoft-038-cloud-m-w-80-100-st-gallen-sg-yellowshark-ch",
-        "it-support-engineer-8211-microsoft-038-cloud-m-w-80-100-st-gallen-sg-yellowshark-ch-biiamh"
+        "it-support-engineer-8211-microsoft-038-cloud-m-w-80-100-st-gallen-sg-yellowshark-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -74182,10 +74168,10 @@
           "it-support-engineer-8211-microsoft-038-cloud-m-w-80-100-st-gallen-sg-yellowshark-ch"
         ],
         "en": [
-          "it-support-engineer-8211-microsoft-038-cloud-m-w-80-100-st-gallen-sg-yellowshark-ch-biiamh"
+          "it-support-engineer-8211-microsoft-038-cloud-m-w-80-100-st-gallen-sg-yellowshark-ch"
         ],
         "de": [
-          "it-support-engineer-8211-microsoft-038-cloud-m-w-80-100-st-gallen-sg-yellowshark-ch-biiamh"
+          "it-support-engineer-8211-microsoft-038-cloud-m-w-80-100-st-gallen-sg-yellowshark-ch"
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.508Z",
@@ -78319,8 +78305,8 @@
       "slug": "it-modern-workplace-ingegnere-microsoft-intune-and-client-management-m-w-80-100-yellowshark-ag-aarau",
       "slugByLocale": {
         "it": "it-modern-workplace-ingegnere-microsoft-intune-and-client-management-m-w-80-100-yellowshark-ag-aarau",
-        "en": "it-modern-workplace-engineer-8211-microsoft-intune-and-client-management-m-w-80-100-aarau",
-        "de": "it-modern-workplace-engineer-8211-microsoft-intune-and-client-management-m-w-80-100-aarau",
+        "en": "it-modern-workplace-engineer-8211-microsoft-intune-and-client-management-m-w-80-100-aarau-biiami",
+        "de": "it-modern-workplace-engineer-8211-microsoft-intune-and-client-management-m-w-80-100-aarau-biiami",
         "fr": "it-modern-workplace-ingenieur-microsoft-intune-and-client-management-m-w-80-100-yellowshark-ag-aarau"
       },
       "company": "yellowshark AG",
@@ -78365,8 +78351,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "it-modern-workplace-engineer-8211-microsoft-intune-and-client-management-m-w-80-100-aarau",
-        "it-modern-workplace-engineer-8211-microsoft-intune-and-client-management-m-w-80-100-aarau-biiami"
+        "it-modern-workplace-engineer-8211-microsoft-intune-and-client-management-m-w-80-100-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -78376,10 +78361,10 @@
           "it-modern-workplace-engineer-8211-microsoft-intune-and-client-management-m-w-80-100-aarau"
         ],
         "en": [
-          "it-modern-workplace-engineer-8211-microsoft-intune-and-client-management-m-w-80-100-aarau-biiami"
+          "it-modern-workplace-engineer-8211-microsoft-intune-and-client-management-m-w-80-100-aarau"
         ],
         "de": [
-          "it-modern-workplace-engineer-8211-microsoft-intune-and-client-management-m-w-80-100-aarau-biiami"
+          "it-modern-workplace-engineer-8211-microsoft-intune-and-client-management-m-w-80-100-aarau"
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.517Z",
@@ -78409,7 +78394,7 @@
       "slugByLocale": {
         "it": "it-modern-workplace-and-it-cloud-ingegnere-citrix-m365-and-vdi-m-w-80-100-yellowshark-ag-dubendorf",
         "en": "it-modern-workplace-and-it-cloud-engineer-citrix-m365-and-vdi-m-w-80-100-yellowshark-ag-dubendorf",
-        "de": "it-modern-workplace-and-it-cloud-engineer-8211-citrix-m365-and-vdi-m-w-80-100-dubendorf-zh",
+        "de": "it-modern-workplace-and-it-cloud-engineer-8211-citrix-m365-and-vdi-m-w-80-100-dubendorf-zh-biiamj",
         "fr": "it-modern-workplace-and-it-cloud-ingenieur-citrix-m365-and-vdi-m-w-80-100-yellowshark-ag-dubendorf"
       },
       "company": "yellowshark AG",
@@ -78454,8 +78439,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "it-modern-workplace-and-it-cloud-engineer-8211-citrix-m365-and-vdi-m-w-80-100-dubendorf-zh",
-        "it-modern-workplace-and-it-cloud-engineer-8211-citrix-m365-and-vdi-m-w-80-100-dubendorf-zh-biiamj"
+        "it-modern-workplace-and-it-cloud-engineer-8211-citrix-m365-and-vdi-m-w-80-100-dubendorf-zh"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -78465,7 +78449,7 @@
           "it-modern-workplace-and-it-cloud-engineer-8211-citrix-m365-and-vdi-m-w-80-100-dubendorf-zh"
         ],
         "de": [
-          "it-modern-workplace-and-it-cloud-engineer-8211-citrix-m365-and-vdi-m-w-80-100-dubendorf-zh-biiamj"
+          "it-modern-workplace-and-it-cloud-engineer-8211-citrix-m365-and-vdi-m-w-80-100-dubendorf-zh"
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.532Z",
@@ -79920,7 +79904,7 @@
       "slugByLocale": {
         "it": "zimmermann-m-f-yellowshark-ag-bern-f37df61401",
         "en": "zimmermann-m-f-yellowshark-ag-bern",
-        "de": "zimmermann-m-w-bern-be-yellowshark-ch",
+        "de": "zimmermann-m-w-bern-be-yellowshark-ch-bhxqo5",
         "fr": "zimmermann-h-f-yellowshark-ag-bern"
       },
       "company": "yellowshark AG",
@@ -79970,8 +79954,7 @@
         "zimmermann-m-f-yellowshark-ag-bern",
         "zimmermann-m-f-yellowshark-ag-bern-0d6580bfd0",
         "zimmermann-m-f-yellowshark-ag-bern-bhxqo5",
-        "zimmermann-m-w-bern-be-yellowshark-ch-bgtlhh",
-        "zimmermann-m-w-bern-be-yellowshark-ch-bhxqo5"
+        "zimmermann-m-w-bern-be-yellowshark-ch-bgtlhh"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -79986,7 +79969,7 @@
         ],
         "de": [
           "zimmermann-m-w-bern-be-yellowshark-ch-bgtlhh",
-          "zimmermann-m-w-bern-be-yellowshark-ch-bhxqo5"
+          "zimmermann-m-w-bern-be-yellowshark-ch"
         ],
         "fr": [
           "zimmermann-m-w-bern-be-yellowshark-ch"
@@ -80237,15 +80220,13 @@
       "previousSlugs": [
         "schreiner-m-w-chur-gr-yellowshark-ch",
         "schreiner-m-w-yellowshark-ag-chur-021aa76bcb",
-        "carpenter-m-f-yellowshark-ag-chur-bgtjv1",
-        "carpenter-m-f-yellowshark-ag-chur-gr",
-        "carpenter-m-f-yellowshark-ag-chur-09f90e8313"
+        "carpenter-m-f-yellowshark-ag-chur-09f90e8313",
+        "carpenter-m-f-yellowshark-ag-chur-bgtjv1"
       ],
       "previousSlugsByLocale": {
         "it": [
           "schreiner-m-w-chur-gr-yellowshark-ch",
           "schreiner-m-w-yellowshark-ag-chur-021aa76bcb",
-          "carpenter-m-f-yellowshark-ag-chur-gr",
           "carpenter-m-f-yellowshark-ag-chur-09f90e8313"
         ],
         "en": [
@@ -81195,7 +81176,7 @@
       "slugByLocale": {
         "it": "zimmermann-m-f-yellowshark-ag-st-gallen",
         "en": "zimmermann-m-w-d-yellowshark-ag-st-gallen",
-        "de": "zimmermann-m-w-st-gallen-sg-yellowshark-ch",
+        "de": "zimmermann-m-w-st-gallen-sg-yellowshark-ch-bgu683",
         "fr": "zimmermann-m-w-d-yellowshark-ag-st-gallen"
       },
       "company": "yellowshark AG",
@@ -81244,8 +81225,7 @@
         "zimmermann-m-f-yellowshark-ag-st-gallen",
         "zimmermann-h-f-yellowshark-ag-st-gallen",
         "zimmermann-m-w-yellowshark-ag-st-gallen",
-        "zimmermann-m-w-d-yellowshark-ag-st-gallen",
-        "zimmermann-m-w-st-gallen-sg-yellowshark-ch-bgu683"
+        "zimmermann-m-w-d-yellowshark-ag-st-gallen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -81257,7 +81237,7 @@
         "de": [
           "zimmermann-m-w-yellowshark-ag-st-gallen",
           "zimmermann-m-w-d-yellowshark-ag-st-gallen",
-          "zimmermann-m-w-st-gallen-sg-yellowshark-ch-bgu683"
+          "zimmermann-m-w-st-gallen-sg-yellowshark-ch"
         ],
         "fr": [
           "zimmermann-h-f-yellowshark-ag-st-gallen"
@@ -89000,7 +88980,6 @@
         "crane-operator-upper-rotary-crane-m-f-yellowshark-ag-zug-zg",
         "grue-tournante-superieure-operateur-de-grue-h-f-yellowshark-ag-zug-zg",
         "grue-tournante-superieure-operateur-de-grue-h-f-yellowshark-ag-zug",
-        "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug",
         "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-7d008a9cd5"
       ],
       "previousSlugsByLocale": {
@@ -89009,7 +88988,6 @@
           "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-zg",
           "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-621200d55d",
           "kranfuhrer-oberdrehkran-m-w-zug-zg-yellowshark-ch",
-          "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug",
           "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-7d008a9cd5"
         ],
         "en": [

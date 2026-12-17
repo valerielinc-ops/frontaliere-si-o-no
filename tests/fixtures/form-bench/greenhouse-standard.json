@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "id": "greenhouse-standard",
+  "provider": "greenhouse",
+  "source": "hand-built from the public structure of a standard greenhouse form; no values, no employer",
+  "pageUrl": "https://boards.greenhouse.io/<slug>/jobs/<id>",
+  "fields": [
+    {
+      "kind": "text",
+      "label": "First Name",
+      "name": "first_name",
+      "required": true,
+      "expect": "identity:firstName"
+    },
+    {
+      "kind": "text",
+      "label": "Last Name",
+      "name": "last_name",
+      "required": true,
+      "expect": "identity:lastName"
+    },
+    {
+      "kind": "text",
+      "inputType": "email",
+      "label": "Email",
+      "name": "email",
+      "required": true,
+      "expect": "identity:email"
+    },
+    {
+      "kind": "text",
+      "inputType": "tel",
+      "label": "Phone",
+      "name": "phone",
+      "required": false,
+      "expect": "identity:phone"
+    },
+    {
+      "kind": "file",
+      "label": "Resume/CV",
+      "name": "resume",
+      "required": true,
+      "accept": ".pdf,.doc,.docx",
+      "expect": "upload:cv"
+    },
+    {
+      "kind": "file",
+      "label": "Cover Letter",
+      "name": "cover_letter",
+      "required": false,
+      "accept": ".pdf,.doc,.docx",
+      "expect": "upload:cover_letter"
+    },
+    {
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "name": "question_#",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "text",
+      "label": "Website",
+      "name": "question_#",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "select",
+      "label": "Are you legally authorized to work in the country where this role is based?",
+      "name": "question_#",
+      "required": true,
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "expect": "ask"
+    },
+    {
+      "kind": "text",
+      "label": "How did you hear about this job?",
+      "name": "question_#",
+      "required": false,
+      "expect": "empty"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "Submit Application"
+    }
+  ]
+}

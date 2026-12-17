@@ -3,7 +3,9 @@ import { createPortal } from 'react-dom';
 import { ArrowUpRight, Check, FileText, Loader2, Shield, X } from 'lucide-react';
 import { useLocale, useTranslation } from '@/services/i18n';
 import { getApplicationConciergePath } from '@/services/router';
+import { useApplicationContactsPromise } from '@/services/applicationContactsPromise';
 import { AssistedApplicationLegalLinks } from '@/components/community/AssistedApplicationLegalLinks';
+import { PasteLinkOfferLine } from '@/components/community/PasteLinkLine';
 import { AssistedApplicationActionSlotContext } from '@/components/community/assistedApplicationActionSlot';
 import { useApplicationOfferAdClearance } from '@/components/community/useApplicationOfferAdClearance';
 import { useApplicationOfferBackdropDismiss } from '@/components/community/useApplicationOfferBackdropDismiss';
@@ -113,6 +115,7 @@ export default function AssistedApplicationOffer({
   const copyKey = (part: 'title' | 'body') => `jobBoard.assisted.copy.handled_for_you.${part}`;
   const hiringText = t('jobBoard.assisted.benefit.hiringText');
   const zeroSpamText = t('jobBoard.assisted.benefit.zeroSpam');
+  const contactsPromise = useApplicationContactsPromise();
   const priceLocale = ({ it: 'it-IT', en: 'en-IE', de: 'de-DE', fr: 'fr-FR' } as Record<string, string>)[locale]
     || locale;
   const formatPrice = (cents: number) => new Intl.NumberFormat(priceLocale, {
@@ -250,7 +253,7 @@ export default function AssistedApplicationOffer({
     </button>
   );
 
-  const benefitsPanel = layoutVariant === 'proposal_5' ? (
+  const benefitsBase = layoutVariant === 'proposal_5' ? (
     <div className="grid grid-cols-2 divide-x divide-edge rounded-xl border border-edge bg-surface-raised py-2.5" data-testid="assisted-application-benefits">
       <div className="flex min-w-0 items-center gap-2 px-2.5 sm:px-3">
         <span className="font-display text-2xl font-semibold leading-none tracking-tight text-accent">3×</span>
@@ -292,6 +295,16 @@ export default function AssistedApplicationOffer({
       </p>
     </div>
   );
+
+  // One line, the same in the four arms and for both options; off leaves the benefits as they were.
+  const benefitsPanel = contactsPromise ? (
+    <>
+      {benefitsBase}
+      <p className="mt-2 text-xs leading-snug text-subtle" data-testid="assisted-application-contacts-promise">
+        {t('jobBoard.assisted.benefit.contacts')}
+      </p>
+    </>
+  ) : benefitsBase;
 
   const pricePresentation = unifiedCheckout || promotion ? (
     <p
@@ -417,6 +430,9 @@ export default function AssistedApplicationOffer({
     </fieldset>
   ) : null;
 
+  // «Incolla link»: out of the way of the payment, so never while a payment form is on screen or a checkout is starting.
+  const showPasteLinkLine = !paymentWidget && !paidLoading;
+
   const twoOptionsBody = (
     <div className="flex min-w-0 flex-col gap-3 pb-2 md:grid md:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] md:items-stretch md:gap-6" data-testid="assisted-application-two-options">
       {/* On a phone both columns dissolve into one stack, ordered with `order`; from `md` they are two columns. */}
@@ -515,6 +531,7 @@ export default function AssistedApplicationOffer({
           {t('jobBoard.assisted.disclaimer')} <AssistedApplicationLegalLinks />
         </p>
       </details>
+      {showPasteLinkLine && <PasteLinkOfferLine price={currentPrice} className="order-10 md:col-span-2" />}
     </div>
   );
 
@@ -709,6 +726,7 @@ export default function AssistedApplicationOffer({
               {t('jobBoard.assisted.disclaimer')} <AssistedApplicationLegalLinks />
             </p>
           </details>
+          {showPasteLinkLine && <PasteLinkOfferLine price={currentPrice} className="order-5 md:col-span-2" />}
         </div>
         )}
       </div>

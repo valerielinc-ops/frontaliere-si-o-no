@@ -96,6 +96,10 @@ export interface ReviewQuestion {
   type: 'text' | 'yes_no' | 'choice' | 'number' | 'date';
   options: string[];
   required: boolean;
+  /** The group of the review page (assistedApplicationReviewGroups.js): decided by the server from what it holds. */
+  group?: 'only_you' | 'all' | 'prepared';
+  /** The answer is kept in the candidate's profile and offered again on their next applications. */
+  savesToProfile?: boolean;
   /** Earliest accepted date (YYYY-MM-DD) for a start-date question, else null. */
   minDate?: string | null;
   /** Proposed start date shown in the empty field (saved only by the candidate). */
@@ -103,6 +107,8 @@ export interface ReviewQuestion {
   /** Optional answer draft with CV passages selected by the generator; never saved until the candidate saves it. */
   suggestedAnswer?: string | null;
   answerEvidence?: string[];
+  /** The proposal is the candidate's own answer to the same general question on an earlier application (savedAt: ms). */
+  answerFromMemory?: { savedAt: number };
   /** One fact the CV does not contain and the candidate can add to complete the draft. */
   answerMissingDetail?: string | null;
   /** The rule checked as the candidate types (functions/src/lib/answerRules.js). */

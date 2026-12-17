@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "id": "smartrecruiters-standard",
+  "provider": "smartrecruiters",
+  "source": "hand-built from the public structure of a standard smartrecruiters form; no values, no employer",
+  "pageUrl": "https://jobs.smartrecruiters.com/<slug>/<id>-<slug>",
+  "fields": [
+    {
+      "kind": "text",
+      "label": "First name",
+      "name": "firstName",
+      "required": true,
+      "expect": "identity:firstName"
+    },
+    {
+      "kind": "text",
+      "label": "Last name",
+      "name": "lastName",
+      "required": true,
+      "expect": "identity:lastName"
+    },
+    {
+      "kind": "text",
+      "inputType": "email",
+      "label": "Email",
+      "name": "email",
+      "required": true,
+      "expect": "identity:email"
+    },
+    {
+      "kind": "text",
+      "inputType": "email",
+      "label": "Confirm your email",
+      "name": "confirmEmail",
+      "required": true,
+      "expect": "identity:email"
+    },
+    {
+      "kind": "text",
+      "inputType": "tel",
+      "label": "Phone number",
+      "name": "phoneNumber",
+      "required": false,
+      "expect": "identity:phone"
+    },
+    {
+      "kind": "text",
+      "label": "City",
+      "name": "city",
+      "required": true,
+      "expect": "answer:Lugano"
+    },
+    {
+      "kind": "file",
+      "label": "Resume",
+      "name": "resume",
+      "required": true,
+      "accept": ".pdf,.doc,.docx",
+      "expect": "upload:cv"
+    },
+    {
+      "kind": "textarea",
+      "label": "Message to the hiring team",
+      "name": "message",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "checkbox",
+      "label": "I acknowledge the privacy policy",
+      "name": "consent",
+      "required": true,
+      "expect": "check"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "I'm interested"
+    },
+    {
+      "text": "Submit"
+    }
+  ]
+}

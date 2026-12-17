@@ -8,6 +8,7 @@
 
 import { JOB_ID_RE } from './assistedApplicationActiveJobIndex.js';
 import { candidateJobIdentityUrl } from './candidateProposalLink.js';
+import { isExternalPostingId } from './lib/externalPostingId.js';
 
 const JOB_DETAIL_BASE = 'https://cdn.frontaliereticino.ch/data/job-detail';
 const LOGO_BASE = 'https://cdn.frontaliereticino.ch';
@@ -87,7 +88,8 @@ function normalizedBaseSalary(value) {
  */
 async function readJobDetail(order, fetchImpl) {
   const jobId = String(order?.jobId || '').trim();
-  if (!JOB_ID_RE.test(jobId)) return { detail: null };
+  // A posting pasted as a link has no published detail: nothing to ask the CDN.
+  if (!JOB_ID_RE.test(jobId) || isExternalPostingId(jobId)) return { detail: null };
   const response = await fetchImpl(`${JOB_DETAIL_BASE}/${encodeURIComponent(jobId)}.json`, {
     headers: { Accept: 'application/json' },
     signal: timeoutSignal(),
@@ -146,6 +148,15 @@ async function resolveCompanyLogo(order, fetchImpl) {
     logoLookupCache.set(key, lookup);
   }
   return logoLookupCache.get(key);
+}
+
+/** Resolve a verified company logo for email cards without fetching job details. */
+export async function resolveAssistedCompanyLogo(order, fetchImpl = fetch) {
+  try {
+    return await resolveCompanyLogo(order, fetchImpl);
+  } catch {
+    return '';
+  }
 }
 
 function detailSalaryFields(detail) {
@@ -221,7 +232,8 @@ export async function orderSalaryEstimatePatch(order, { fetchImpl = fetch, stric
  * @returns {Promise<'estimated'|'unavailable'|null>}
  */
 export async function ensureOrderSalaryEstimate({ order, write, fetchImpl = fetch, nowMs = Date.now() }) {
-  if (!order || typeof order !== 'object' || !JOB_ID_RE.test(String(order.jobId || '').trim())) return null;
+  if (!order || typeof order !== 'object' || !JOB_ID_RE.test(String(order.jobId || '').trim())
+    || isExternalPostingId(order.jobId)) return null;
   if (finitePositiveNumber(order.salaryMax) || order.salaryEstimateCheckedAt) return null;
   // A network or server failure throws before anything is written: the order stays retryable.
   const patch = await orderSalaryEstimatePatch(order, { fetchImpl, strict: true });

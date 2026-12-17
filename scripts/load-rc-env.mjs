@@ -185,6 +185,12 @@ export const RC_TO_ENV = {
   ASSISTED_APPLICATION_CANDIDATE_IDENTITY: ['ASSISTED_APPLICATION_CANDIDATE_IDENTITY'],
   // "on" reuses the stored plan of a form the order already planned (default: off).
   ASSISTED_APPLICATION_PLAN_REUSE: ['ASSISTED_APPLICATION_PLAN_REUSE'],
+  // Notes on how each portal's controls take a value (field-memory.mjs) and the comparison before the final button
+  // (presubmit-compare.mjs): "off" (default) | "shadow" (records, changes nothing) | "on".
+  ASSISTED_APPLICATION_FIELD_MEMORY: ['ASSISTED_APPLICATION_FIELD_MEMORY'],
+  ASSISTED_APPLICATION_PRESUBMIT_COMPARE: ['ASSISTED_APPLICATION_PRESUBMIT_COMPARE'],
+  // "shadow" measures the machine-like phrases of the letters and changes nothing, "on" asks for one rewrite (default: off).
+  ASSISTED_APPLICATION_STYLE_LINT: ['ASSISTED_APPLICATION_STYLE_LINT'],
   // Decision model (functions/src/lib/decisionModel.js): OpenAI Decisions key, the global switch ("1" allows
   // any call) and one switch per use, "off" (default) | "shadow" | "on". The reserve reads CF_API_TOKEN / CF_ACCOUNT_ID below.
   DECISION_API_KEY:               ['DECISION_API_KEY'],
@@ -192,6 +198,10 @@ export const RC_TO_ENV = {
   DECISION_USE_PORTAL_PAGE:       ['DECISION_USE_PORTAL_PAGE'],
   DECISION_USE_INBOX:             ['DECISION_USE_INBOX'],
   DECISION_USE_CRAWLER:           ['DECISION_USE_CRAWLER'],
+  // Crawler use: the tasks asked of the model (comma list of spontaneous, closed, language, category, crossborder;
+  // default empty) and the calls per process (default 200). scripts/lib/job-classifier.mjs.
+  DECISION_CRAWLER_TASKS:         ['DECISION_CRAWLER_TASKS'],
+  DECISION_CRAWLER_MAX_CALLS:     ['DECISION_CRAWLER_MAX_CALLS'],
   NEWSLETTER_SECRET:              ['NEWSLETTER_SECRET'],
   NEWSLETTER_FROM:                ['NEWSLETTER_FROM'],
   // Weekly newsletter perf switches (perf-plan email senders). All optional; absent =
@@ -734,10 +744,15 @@ export const PLAIN_WORD_RC_KEYS = new Set([
   'ASSISTED_APPLICATION_AGENT_NAVIGATION',
   'APPLICATION_CONTACTS',
   'ASSISTED_APPLICATION_PLAN_REUSE',
+  'ASSISTED_APPLICATION_FIELD_MEMORY',
+  'ASSISTED_APPLICATION_PRESUBMIT_COMPARE',
+  'ASSISTED_APPLICATION_STYLE_LINT',
   // "shadow" is six characters: masked, every such word in the job's logs would read `***`.
   'DECISION_USE_PORTAL_PAGE',
   'DECISION_USE_INBOX',
   'DECISION_USE_CRAWLER',
+  // A word list («closed,language»): masked, each of those words would read `***` in every log.
+  'DECISION_CRAWLER_TASKS',
   'TIKTOK_VIDEO_CREATIVE_MODE',
   'SOCIAL_EXPLAINER_VOICE_PROVIDER',
   // Rollout words of the job-alert perf switches (`shadow`, `manifest`): masking

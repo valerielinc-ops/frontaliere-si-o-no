@@ -87,7 +87,7 @@ export function slotStatuses(deps, { kind, slotDay }) {
 
 // ───────────────────────── script per kind ─────────────────────────
 
-async function scriptForArticle({ deps, day, now, log }) {
+async function scriptForArticle({ deps, day, todayIso, now, log }) {
   const candidates = await deps.article.candidates(day);
   if (!candidates?.length) throw new Error(`nessun dato GA4 per ${day}: nessun articolo candidato`);
   const recent = usedSources(deps, 'article', now, day);
@@ -95,6 +95,8 @@ async function scriptForArticle({ deps, day, now, log }) {
     candidates,
     recent,
     day,
+    // the run date: the writer and the reviewer are told it, and a past deadline told as current stops the article
+    today: todayIso,
     fetchSource: deps.article.fetchSource,
     generate: deps.article.generate,
     verify: deps.article.verify,
@@ -161,13 +163,19 @@ function checkScript(kind, built) {
   return { ok: structure.ok && facts.ok, errors: [...structure.errors, ...facts.errors] };
 }
 
-// ───────────────────────── one content ─────────────────────────
+// ───────────────────────── one content, in three stages ─────────────────────────
+//
+//   prepare   slot status, recovery from a saved video, voice guard, the SCRIPT   (the article waits for the network)
+//   build     the kit makes the video                                              (Chrome, ffmpeg and the voice: CPU)
+//   deliver   upload, queue entries, record                                        (in the planned order)
+//
+// runExplainer overlaps them: the article's script is written while the video of another content is built, one kit
+// build at a time, and the contents are delivered in the planned order. runKind chains the three for one content.
 
-/**
- * @returns {Promise<{ kind: string, slotDay: string, status: 'queued'|'built'|'skipped'|'failed',
- *   reason?: string, channels?: string[], outDir?: string, errors?: string[], attempts?: object[] }>}
- */
-export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = Date.now(), log = () => {} }) {
+/** A stage that stops the content: the result the caller reports. */
+const stop = (result) => ({ stop: result });
+
+async function prepareKind({ kind, day, todayIso, live, deps, now, log }) {
   const slotDay = kind === 'border' ? deps.border.weekStart(todayIso) : day;
   const base = { kind, slotDay };
   const { statuses, missing } = slotStatuses(deps, { kind, slotDay });
@@ -176,7 +184,7 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
   if (live && missing.length === 0) {
     const why = statuses.map((s) => `${s.channel}: ${s.status === 'published' ? 'già pubblicato' : 'già in coda'}`).join(', ');
     log(`ℹ️  ${kind}-${slotDay}: niente da fare (${why})`);
-    return { ...base, status: 'skipped', reason: why };
+    return stop({ ...base, status: 'skipped', reason: why });
   }
 
   // A slot that already has its video (queued or published on one platform, or built and not yet queued) is filled
@@ -185,14 +193,14 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
   const manifest = live ? deps.manifest?.load?.(kind, slotDay) : null;
   const reusable = manifest ? Object.values(manifest.urls ?? {}).find((u) => u?.video && u?.cover) : null;
   if (live && manifest && reusable) {
-    return reuseVideo({ base, kind, slotDay, manifest, reusable, missing, deps, now, log });
+    return { reuse: { base, kind, slotDay, manifest, reusable, missing, deps, now, log } };
   }
 
   // Level 1 of the voice guard: no real voice provider, nothing is built (not even the script: no model call is spent)
   const voiceProblem = voiceProviderProblem({ provider: deps.voice?.provider, allowFixture: deps.voice?.allowFixture === true, live: deps.voice?.live === true || live });
   if (voiceProblem) {
     log(`✖ ${kind}-${slotDay}: ${voiceProblem}`);
-    return { ...base, status: 'failed', reason: `voce: ${voiceProblem}`, errors: [voiceProblem] };
+    return stop({ ...base, status: 'failed', reason: `voce: ${voiceProblem}`, errors: [voiceProblem] });
   }
 
   let built;
@@ -200,26 +208,31 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
     built = await SCRIPT_BUILDERS[kind]({ deps, day, todayIso, now, log });
   } catch (error) {
     log(`✖ ${kind}-${slotDay}: copione non generato: ${error.message}`);
-    return { ...base, status: 'failed', reason: `copione: ${error.message}`, errors: [error.message], attempts: error.attempts };
+    return stop({ ...base, status: 'failed', reason: `copione: ${error.message}`, errors: [error.message], attempts: error.attempts });
   }
   const verdict = checkScript(kind, built);
   if (!verdict.ok) {
     log(`✖ ${kind}-${slotDay}: copione non valido:\n   ${verdict.errors.join('\n   ')}`);
-    return { ...base, status: 'failed', reason: 'copione non valido', errors: verdict.errors };
+    return stop({ ...base, status: 'failed', reason: 'copione non valido', errors: verdict.errors });
   }
+  return { ctx: { base, kind, slotDay, built, missing, deps, live, now, log } };
+}
 
+async function buildKindVideo({ ctx, outRoot }) {
+  const { base, kind, slotDay, built, deps, log } = ctx;
   const outDir = path.join(outRoot, `${kind}-${slotDay}`);
   let video;
   try {
     const kit = await deps.loadKit();
     const kitCheck = kit.validateExplainerScript?.(built.script);
     if (kitCheck && kitCheck.ok === false) {
-      return { ...base, status: 'failed', reason: 'il kit video rifiuta il copione', errors: kitCheck.errors };
+      return stop({ ...base, status: 'failed', reason: 'il kit video rifiuta il copione', errors: kitCheck.errors });
     }
-    video = await kit.buildExplainer(built.script, { outDir, synthesize: kit.synthesizeExplainerVoice, log });
+    // the kit reads the voice provider (SOCIAL_EXPLAINER_VOICE_PROVIDER) from the SAME environment the guard checked
+    video = await kit.buildExplainer(built.script, { outDir, synthesize: kit.synthesizeExplainerVoice, log, ...(deps.env ? { env: deps.env } : {}) });
   } catch (error) {
     log(`✖ ${kind}-${slotDay}: video non costruito: ${error.message}`);
-    return { ...base, status: 'failed', reason: `video: ${error.message}`, errors: [error.message] };
+    return stop({ ...base, status: 'failed', reason: `video: ${error.message}`, errors: [error.message] });
   }
   // Level 2: whatever the kit returned, a video with a fixture voice, no passed re-transcription or no AI disclosure
   // in the picture is never uploaded nor queued
@@ -228,7 +241,7 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
     const reason = `video senza voce verificata: ${refused.join('; ')}`;
     log(`✖ ${kind}-${slotDay}: ${reason}`);
     await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts, meaning: built.meaning });
-    return { ...base, status: 'failed', reason, errors: refused };
+    return stop({ ...base, status: 'failed', reason, errors: refused });
   }
   // Every video also goes out as a story, which takes 60 s at most: with the story switch on, a longer video is a
   // failure of the script (fix the cause), never a trimmed or silently skipped story.
@@ -237,11 +250,16 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
     const reason = `video: dura ${(video.durationMs / 1000).toFixed(1)} s, oltre i ${VIDEO_LIMITS.storyMaxSeconds} s di una storia`;
     log(`✖ ${kind}-${slotDay}: ${reason}`);
     await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts, meaning: built.meaning });
-    return { ...base, status: 'failed', reason, errors: [reason] };
+    return stop({ ...base, status: 'failed', reason, errors: [reason] });
   }
   await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts, meaning: built.meaning });
   log(`🎬 ${kind}-${slotDay}: ${video.durationMs} ms, ${video.bytes} byte, voce ${video.voice?.id ?? video.voice ?? '?'}`);
+  return { video, outDir };
+}
 
+async function deliverKind({ ctx, video, outDir, now }) {
+  const { base, kind, slotDay, built, missing, deps, live, log } = ctx;
+  const storyMode = deps.storyMode ?? 'off';
   if (!live) return { ...base, status: 'built', outDir, video, script: built.script };
 
   const channels = [];
@@ -300,6 +318,25 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
   return { ...base, status: 'queued', channels, outDir };
 }
 
+/** A stage that threw something nobody planned for: one failed content, never a stopped run. */
+const unexpected = (kind, slotDay, error, log) => {
+  log(`✖ ${kind}-${slotDay}: errore imprevisto: ${error?.message ?? error}`);
+  return { kind, slotDay, status: 'failed', reason: `imprevisto: ${error?.message ?? error}`, errors: [String(error?.message ?? error)] };
+};
+
+/**
+ * @returns {Promise<{ kind: string, slotDay: string, status: 'queued'|'built'|'skipped'|'failed',
+ *   reason?: string, channels?: string[], outDir?: string, errors?: string[], attempts?: object[] }>}
+ */
+export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = Date.now(), log = () => {} }) {
+  const prepared = await prepareKind({ kind, day, todayIso, live, deps, now, log });
+  if (prepared.stop) return prepared.stop;
+  if (prepared.reuse) return reuseVideo(prepared.reuse);
+  const built = await buildKindVideo({ ctx: prepared.ctx, outRoot });
+  if (built.stop) return built.stop;
+  return deliverKind({ ctx: prepared.ctx, video: built.video, outDir: built.outDir, now });
+}
+
 /** Fill the platforms that miss a slot from the video the slot already has. */
 async function reuseVideo({ base, kind, slotDay, manifest, reusable, missing, deps, now, log }) {
   const channels = [];
@@ -335,15 +372,50 @@ async function reuseVideo({ base, kind, slotDay, manifest, reusable, missing, de
  * @param {{ mode: 'off'|'dry'|'live', dryRun?: boolean, only?: string|null, day: string,
  *   todayIso: string, outRoot: string, deps: object, now?: number, log?: Function }} opts
  *   `day` is the GA4 report day (article/job); `todayIso` the run date (border week, Monday rule).
+ *
+ * The contents are PREPARED together (the article's script waits for the network and the model, the job's and the
+ * border's are instant), BUILT one at a time as soon as each script is ready (the kit takes the CPU: Chrome, ffmpeg
+ * and the voice), and DELIVERED in the planned order, so the queue order is the one of the cadence. An error in one
+ * content is that content's failure, never the run's.
  */
 export async function runExplainer({ mode, dryRun = false, only = null, day, todayIso, outRoot, deps, now = Date.now(), log = console.log }) {
   const live = mode === 'live' && !dryRun;
   const kinds = plannedKinds({ todayIso, only });
   log(`─── Explainer video — day ${day}, oggi ${todayIso}, contenuti: ${kinds.join(', ')} — ${live ? 'LIVE (in coda)' : 'prova, solo artifact'} ───`);
+  const slotOf = (kind) => (kind === 'border' ? deps.border.weekStart(todayIso) : day);
+
+  const prepared = kinds.map((kind) => prepareKind({ kind, day, todayIso, live, deps, now, log })
+    .catch((error) => stop(unexpected(kind, slotOf(kind), error, log))));
+
+  // one kit build at a time: the next waits for the previous, whoever is ready first goes first
+  let kitFree = Promise.resolve();
+  const built = kinds.map((kind, index) => prepared[index].then(async (stage) => {
+    if (stage.stop || stage.reuse) return stage;
+    const turn = kitFree;
+    let release;
+    kitFree = new Promise((resolve) => { release = resolve; });
+    await turn;
+    try {
+      const result = await buildKindVideo({ ctx: stage.ctx, outRoot });
+      return result.stop ? result : { ...stage, ...result };
+    } catch (error) {
+      return stop(unexpected(kind, stage.ctx.slotDay, error, log));
+    } finally {
+      release();
+    }
+  }));
+
   const results = [];
-  for (const kind of kinds) {
-    // eslint-disable-next-line no-await-in-loop -- one kit build at a time: Chrome and ffmpeg are heavy
-    results.push(await runKind({ kind, day, todayIso, live, outRoot, deps, now, log }));
+  for (let index = 0; index < kinds.length; index += 1) {
+    // eslint-disable-next-line no-await-in-loop -- delivered in the planned order
+    const stage = await built[index];
+    if (stage.stop) { results.push(stage.stop); continue; }
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      results.push(stage.reuse ? await reuseVideo(stage.reuse) : await deliverKind({ ctx: stage.ctx, video: stage.video, outDir: stage.outDir, now }));
+    } catch (error) {
+      results.push(unexpected(kinds[index], slotOf(kinds[index]), error, log));
+    }
   }
   const failed = results.filter((r) => r.status === 'failed');
   if (live) {

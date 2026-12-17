@@ -1,19 +1,25 @@
 #!/usr/bin/env node
 /**
- * Pianificazione delle ondate crawler a fasce (Cloud Run Jobs).
+ * Pianificazione delle ondate crawler (VM spot e Cloud Run Jobs): cadenza giornaliera, fasce solo per override.
  *
- * Fasce per rango di annunci osservati (`_lastObservedJobs` in
- * data/crawler-health.json): i primi 100 ogni giorno, 101-300 ogni 2 giorni, il
- * resto ogni 4. Il membro e' "dovuto" quando la sua ultima freschezza
- * osservata (`_lastObservedFreshnessAt`) ha almeno `intervallo - 4 h`.
+ * Cadenza: dal 17-12-2026 TUTTI i membri sono giornalieri (24 h). Fino al 16-12 valevano fasce per rango di annunci
+ * osservati (`_lastObservedJobs` in data/crawler-health.json: primi 100 ogni giorno, 101-300 ogni 2, resto ogni 4); la
+ * misura (CRF_STIMA) ha mostrato che portare tutti a 24 h costa circa 3,7 CHF/mese di VM in piu' (l'ondata e' dominata
+ * da code e costi fissi, non dal numero di membri). Le fasce 2 e 4 restano definite ma non sono piu' assegnate dal rango:
+ * si ottengono solo con un override in `crawler-wave-tiers.json` (valvola per rallentare un membro).
+ * Il membro e' "dovuto" quando la sua ultima freschezza osservata (`_lastObservedFreshnessAt`) ha almeno
+ * `intervallo - DUE_SLACK_HOURS`. La freschezza e' l'ora in cui il GRUPPO chiude (non quella dell'avvio dell'ondata):
+ * con ondate di 4-6 h un gruppo che chiude alle 02:00-05:00Z ha 16-19 h alle 21:00Z del giorno dopo. Con la slack
+ * precedente (4 h, soglia 20 h) quei membri NON erano dovuti e tornavano a giorni alterni; con 8 h (soglia 16 h)
+ * lo sono, e un membro appena fatto dalla stessa ondata (retry della notte: 0-8 h) non lo e' mai.
  *
  * Aggiungere un crawler NON richiede di toccare il file delle fasce: un membro assente riceve la fascia
- * calcolata dal rango o, senza annunci osservati, quella da 4 giorni (`tierOf`); il file non puo' invece
+ * calcolata (la 1, giornaliera) o, in mancanza, `DEFAULT_TIER` (`tierOf`); il file non puo' invece
  * avere voci di membri che nel roster non ci sono piu' (lo verifica `tests/crawler-wave-plan.test.ts`).
  *
  * La decisione e' calcolata a runtime e non scrive stato. `crawler-wave-tiers.json`
- * e' un file DERIVATO (`--regen-tiers`): fotografa le fasce; i membri nuovi, non
- * ancora nel file, ricevono la fascia calcolata al momento.
+ * e' un file DERIVATO (`--regen-tiers`): fotografa le fasce (oggi tutte la 1) e conserva gli override; i
+ * membri nuovi, non ancora nel file, ricevono la fascia calcolata al momento.
  *
  * Regole che tengono in piedi il resto del sistema:
  * - un gruppo ha sempre almeno un membro dovuto, altrimenti non scrive la sua
@@ -54,11 +60,18 @@ export const TIERS_PATH = path.join(__dirname, 'crawler-wave-tiers.json');
 export const HEALTH_PATH = path.join(REPO_ROOT, 'data', 'crawler-health.json');
 
 export const TIER_DEFINITIONS = Object.freeze([
-  { tier: 1, upTo: 100, intervalHours: 24 },
-  { tier: 2, upTo: 300, intervalHours: 48 },
-  { tier: 4, upTo: Infinity, intervalHours: 96 },
+  { tier: 1, upTo: Infinity, intervalHours: 24 },
+  // fasce 2 e 4: `upTo: 0` = mai assegnate dal rango, solo con un override del file delle fasce
+  { tier: 2, upTo: 0, intervalHours: 48 },
+  { tier: 4, upTo: 0, intervalHours: 96 },
 ]);
-export const DUE_SLACK_HOURS = 4;
+/** Fascia di un membro senza voce nel file ne' rango calcolato: giornaliera (stessa regola di crawler-gate-window.mjs). */
+export const DEFAULT_TIER = 1;
+/**
+ * Margine sotto l'intervallo: un membro e' dovuto da `intervallo - DUE_SLACK_HOURS`. Deve coprire la durata
+ * dell'ondata (4-6 h stimate per 728 membri; resumeWithinHours della VM = 8): vedi il commento di testa.
+ */
+export const DUE_SLACK_HOURS = 8;
 const HOUR_MS = 3_600_000;
 
 /** Backoff dei membri rotti: da quante esecuzioni vuote consecutive, ogni quante raddoppia, moltiplicatore massimo, tetto in ore. */
@@ -92,7 +105,7 @@ export function healthKeyOf(member) {
   return member.slice ? path.basename(member.slice, '.json') : member.crawlerId;
 }
 
-/** Rank members by observed jobs (desc), ties by key, and assign the tier. */
+/** Rank members by observed jobs (desc), ties by key, and assign the tier (today every rank lands in tier 1: see TIER_DEFINITIONS). */
 export function computeTiers(health, keys) {
   const crawlers = health?.crawlers ?? {};
   const ranked = [...new Set(keys)].sort((a, b) => {
@@ -114,7 +127,7 @@ export function regenerateTiers({ health, previous = null, now = new Date(), rep
   const keys = allRosterMembers({ repoRoot }).map(healthKeyOf);
   return {
     generatedAt: now.toISOString(),
-    rule: 'rank by _lastObservedJobs: top 100 -> 1 day, 101-300 -> 2 days, rest -> 4 days',
+    rule: 'every roster member -> 1 day (24 h); tiers 2 and 4 only via overrides',
     tiers: packTiers(computeTiers(health, keys)),
     overrides: previous?.overrides ?? {},
   };
@@ -197,7 +210,7 @@ export function tierOf(key, tiersDoc, computedTiers) {
     if (!VALID_TIERS.has(override)) throw new Error(`override della fascia di ${key}: ${JSON.stringify(override)} non ammesso (${[...VALID_TIERS].join('/')})`);
     return override;
   }
-  return expandTiers(tiersDoc)[key] ?? computedTiers[key] ?? 4;
+  return expandTiers(tiersDoc)[key] ?? computedTiers[key] ?? DEFAULT_TIER;
 }
 
 /**

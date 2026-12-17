@@ -13,6 +13,7 @@
  */
 
 import { checkDraftFacts } from './assistedApplicationAiDraftCore.js';
+import { lintStyle, styleLintPass } from './assistedApplicationStyleLint.js';
 import { draftRefFor, flowRefFor, isAutomationEnabled, orderRefFor } from './assistedApplicationAutomation.js';
 import { candidateWithEdits, factSourcesNow } from './assistedApplicationCandidateEdits.js';
 import { buildCandidateAutomationEmail } from './assistedApplicationAutomationEmails.js';
@@ -92,7 +93,7 @@ const DRAFT_NEEDS_MS = 300_000;
 const WRITE_MARGIN_MS = 15_000;
 
 /** Codex drafts follow-up n; the candidate gets it with the 12-hour clock. */
-async function draftFollowup({ db, orderId, context, nowMs, codex, sendCascade, getSecret, timeLeft = () => Infinity }) {
+async function draftFollowup({ db, orderId, context, nowMs, codex, sendCascade, getSecret, timeLeft = () => Infinity, styleMode = 'off' }) {
   const { order, followup, draft, flow } = context;
   const n = Number(followup.sent || 0) + 1;
   const language = draft.language || 'it';
@@ -104,7 +105,7 @@ async function draftFollowup({ db, orderId, context, nowMs, codex, sendCascade, 
   // name, so a figure only the posting gives is not the candidate's.
   // With the candidate's permit status of now (decision 8).
   const sources = { ...factSourcesNow({ order, draft, flow }), order: `${draft.factSources?.order || ''}\n${appliedOn}\n${days}` };
-  const write = async (factCheckFindings = [], timeoutMs = FOLLOWUP_TIMEOUT_MS) => {
+  const write = async (factCheckFindings = [], timeoutMs = FOLLOWUP_TIMEOUT_MS, styleFindings = []) => {
     const raw = await codex({
       systemPrompt: followupSystemPrompt(language, n),
       userText: followupUserText({
@@ -118,6 +119,7 @@ async function draftFollowup({ db, orderId, context, nowMs, codex, sendCascade, 
         evidence: (draft.matches || []).filter((item) => item.status === 'met' && item.evidence).slice(0, 4).map((item) => item.evidence),
         postingExcerpt: draft.factSources?.posting || '',
         factCheckFindings,
+        styleFindings,
       }),
       schema: FOLLOWUP_SCHEMA,
       name: 'followup',
@@ -135,7 +137,22 @@ async function draftFollowup({ db, orderId, context, nowMs, codex, sendCascade, 
     const again = await write(findings, REPAIR_TIMEOUT_MS).catch(() => null);
     if (again && !again.violations.length && again.facts.ok) ({ body, violations, facts } = again);
   }
-  const pending = { n, body, subject: replySubject(followup.subject), createdAt: nowMs, deadlineAt: nowMs + FOLLOWUP_REVIEW_MS, attempts: 0 };
+  // Machine-like phrases (assistedApplicationStyleLint.js): advisory, never a reason to hold a follow-up. One
+  // rewrite at most, kept only when it has fewer findings and the fact gate still passes it; a failure keeps the first.
+  let styleLint = null;
+  if (styleMode !== 'off' && !violations.length && facts.ok && timeLeft() >= REPAIR_TIMEOUT_MS + WRITE_MARGIN_MS) {
+    const issuesOf = (version) => lintStyle({ texts: { followup: version.body }, language, previous: previous ? [previous] : [] }).issues;
+    const pass = await styleLintPass({
+      mode: styleMode,
+      current: { body, violations, facts },
+      issuesOf,
+      rewrite: (issues) => write([], REPAIR_TIMEOUT_MS, issues),
+      acceptable: (version) => !version.violations.length && version.facts.ok,
+    });
+    ({ body, violations, facts } = pass.version);
+    styleLint = pass.report;
+  }
+  const pending = { n, body, subject: replySubject(followup.subject), createdAt: nowMs, deadlineAt: nowMs + FOLLOWUP_REVIEW_MS, attempts: 0, ...(styleLint ? { styleLint } : {}) };
   if (violations.length || !facts.ok) {
     // Not sendable as written: kept for the owner queue, never sent.
     await update(db, orderId, followup, { state: 'stopped', stopReason: violations[0] || 'fact_check', pending, dueAt: null }, { event: 'held', n, reason: violations.join(',') || 'fact_check' }, nowMs, null);
@@ -273,7 +290,7 @@ export function followupReviewPayload({ order, draft, followup, n }) {
   };
 }
 
-async function processFollowup({ db, orderId, nowMs, codex, sendCascade, getSecret, timeLeft = () => Infinity }) {
+async function processFollowup({ db, orderId, nowMs, codex, sendCascade, getSecret, timeLeft = () => Infinity, styleMode = 'off' }) {
   const context = await loadContext(db, orderId);
   const { order, followup } = context;
   if (!followup || ['done', 'stopped'].includes(followup.state)) {
@@ -294,7 +311,7 @@ async function processFollowup({ db, orderId, nowMs, codex, sendCascade, getSecr
   if (followup.state === 'scheduled') {
     // No time left for a first writing and its repair: nothing is written, the follow-up stays due.
     if (timeLeft() < DRAFT_NEEDS_MS) return { ok: true, deferred: 'sweep_budget' };
-    return draftFollowup({ db, orderId, context, nowMs, codex, sendCascade, getSecret, timeLeft });
+    return draftFollowup({ db, orderId, context, nowMs, codex, sendCascade, getSecret, timeLeft, styleMode });
   }
   if (followup.state === 'awaiting_candidate') return sendFollowup({ db, orderId, nowMs, sendCascade, by: 'deadline' });
   if (followup.state === 'sending' && nowMs - Number(followup.sendingSince || 0) > SENDING_STALE_MS) {
@@ -310,15 +327,17 @@ async function processFollowup({ db, orderId, nowMs, codex, sendCascade, getSecr
  *   clock?:()=>number, budgetMs?:number}} deps clock: the time that passes while the sweep runs (tests pass
  *   their own); budgetMs: what the sweep may take in all
  */
-export async function runFollowupSweep({ db, nowMs = Date.now(), codex, sendCascade, getSecret = getReviewTokenSecret, isEnabled = isAutomationEnabled, limit = 5, clock = Date.now, budgetMs = SWEEP_BUDGET_MS }) {
+export async function runFollowupSweep({ db, nowMs = Date.now(), codex, sendCascade, getSecret = getReviewTokenSecret, isEnabled = isAutomationEnabled, limit = 5, clock = Date.now, budgetMs = SWEEP_BUDGET_MS, readStyleMode = async () => 'off' }) {
   if (!(await isEnabled())) return { skipped: 'flag_off' };
+  // Advisory switch (ASSISTED_APPLICATION_STYLE_LINT): a read that fails means off.
+  const styleMode = await Promise.resolve(readStyleMode()).catch(() => 'off');
   const deadline = clock() + budgetMs;
   const timeLeft = () => deadline - clock();
   const snapshot = await db.collection(ASSISTED_APPLICATIONS_COLLECTION).where('followupDueAt', '<=', nowMs).limit(limit).get();
   const results = [];
   for (const doc of snapshot.docs || []) {
     try {
-      results.push({ orderId: doc.id, ...(await processFollowup({ db, orderId: doc.id, nowMs, codex, sendCascade, getSecret, timeLeft })) });
+      results.push({ orderId: doc.id, ...(await processFollowup({ db, orderId: doc.id, nowMs, codex, sendCascade, getSecret, timeLeft, styleMode })) });
     } catch (error) {
       console.warn('[followupSweep]', doc.id, error instanceof Error ? error.message.slice(0, 120) : String(error));
       results.push({ orderId: doc.id, ok: false, error: 'exception' });

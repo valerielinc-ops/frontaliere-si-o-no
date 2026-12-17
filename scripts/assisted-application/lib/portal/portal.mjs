@@ -37,6 +37,7 @@ import { browserEngine, isStealthBrowser, launchStealthOrChromium } from '../../
 import { fachkraftApplicationFromPosting, fachkraftApplicationUrl, fachkraftPostingUrl, sameFachkraftApplicationRoute } from '../../../lib/fachkraft-application-route.mjs';
 import { challengeState, passChallenge } from '../../../lib/challenge-pass.mjs';
 import { inPageConfirmation, inPageConfirmationText } from './in-page-confirmation.mjs';
+import { isSpontaneousOrder as isSpontaneousJob } from '../../../../functions/src/lib/spontaneousApplication.js';
 import { EXPAND_ALL_RE, applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, gravityFormsSubmissionOutcome, inPageApplicationOpeners, isApplicationRegionUnsupported, isApplicationRouteBound, isDesignatedGenericApplicationForm, portalJobKey } from './stages.mjs';
 import { BRASSRING_HOME_WITH_PRELOAD_RE, brassRingActiveFields, isBrassRingPrivacyGateText, sameBrassRingPostingAddress } from './brass-ring-route.mjs';
 import { COVER_LETTER_DOCUMENT_CONTEXT_RE, COVER_LETTER_DOCUMENT_TERMS, CV_DOCUMENT_CONTEXT_RE, CV_DOCUMENT_TERMS } from './document-labels.mjs';
@@ -49,6 +50,10 @@ import { extractFields as extractFieldsRaw, registerPortalChannelType } from './
 import { startPortalDiagnostics, portalHandoffReason, portalXhrRateLimit } from './diagnostics.mjs';
 import { applicationContractFromPreflight, applicationContractFromSubmission } from './application-contract.mjs';
 import { NO_PORTAL_KNOWLEDGE, labelsAt, learnedButton } from './knowledge.mjs';
+import { providerFinalButton } from './ats-form-rules.mjs';
+import { createFieldMemory, fieldMemoryMode } from './field-memory.mjs';
+import { recordFormStructure } from './form-structure.mjs';
+import { comparePlannedValues, presubmitCompareMode } from './presubmit-compare.mjs';
 import { addressAnswerNeedsOwnership, candidateAnswerForField, expectedValueShape, holdsValue, isOpenEndedExperienceEnd, isPermitHistoricalQuestion, ownConsent, planPage, questionTopic, targetEmployerNoOption } from './plan.mjs';
 import { publicValueShape, readbackShape, reportedValueShape } from './value-shape.mjs';
 import { registerCookieSessionRecovery } from './cookie-session.mjs';
@@ -74,7 +79,7 @@ import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenant
 import { POSTING_BINDING_STATUS, resolvePostingBinding } from './posting-binding.mjs';
 import { installPortalReplayFence } from './replay-fence.mjs';
 import { isBlankPageUrl } from './navigation-url.mjs';
-import { SUCCESS_FACTORS_HOST_RE } from './ats-recognize.mjs';
+import { SUCCESS_FACTORS_HOST_RE, successFactorsApplicationRouteCandidate, successFactorsHasUnprovenVacancySelector, successFactorsModuleIdentity } from './ats-recognize.mjs';
 import { supportingDocumentRole } from './document-role.mjs';
 import { pageFingerprint, pageReader } from './page-decision.mjs';
 import { accountAfterRejectedPassword, reserveOrBusyHandoff } from './accountDeposit.mjs';
@@ -169,7 +174,9 @@ function verifiedUmantisApplicantContext(stageContext, currentUrl) {
     const posting = new URL(String(stageContext.postingUrl));
     const current = new URL(String(currentUrl || ''));
     if (!isUmantisUrl(application.href) || !isUmantisUrl(posting.href) || !isUmantisUrl(current.href)
-      || application.username || application.password || posting.username || posting.password || current.username || current.password
+      || application.username || application.password || application.hash
+      || posting.username || posting.password || posting.hash
+      || current.username || current.password || current.hash
       || !isUmantisPostingEntry({ applyUrl: application.href, postingUrl: posting.href })
       || current.origin !== application.origin
       || current.pathname.replace(/\/+$/, '').toLowerCase() !== application.pathname.replace(/\/+$/, '').toLowerCase()
@@ -849,6 +856,7 @@ export function profileSectionQuestionsOwnedByCv(candidate, questions) {
 
 const POPUP_WAIT_TIMEOUT_MS = 60_000;
 const POPUP_GRACE_MS = 6_000;
+const UMANTIS_APPLICATION_MOUNT_TIMEOUT_MS = 20_000;
 // Scans that only look for buttons, a CAPTCHA or a login never open listboxes (see extractFields).
 const NAVIGATION = { listboxOptions: false };
 // Keep the portal loop below the workflow job ceiling so a slow or redrawing
@@ -932,40 +940,6 @@ function hasResendVerificationControl(snapshot = {}) {
       .some((value) => RESEND_VERIFICATION_RE.test(String(value || '')))));
 }
 
-// The resolver proves career_job_req_id. No native evidence equates job or
-// jobid to that requisition, even when the values look numerically identical.
-function successFactorsHasUnprovenVacancySelector(url) {
-  return [...url.searchParams.keys()].some((key) => /^(?:job|jobid)$/i.test(key));
-}
-
-function successFactorsModuleIdentity(url) {
-  if (!url || !isSuccessFactorsPortalUrl(url) || url.username || url.password || url.hash
-    || successFactorsHasUnprovenVacancySelector(url)
-    // `/careers` is the module path some tenants publish in their own «Apply» links
-
-    || !['/career', '/careers'].includes(url.pathname.replace(/\/+$/, ''))) return null;
-  const valuesFor = (key) => [...url.searchParams.entries()]
-    .filter(([name]) => name.toLowerCase() === key)
-    .map(([, value]) => value);
-  const company = valuesFor('company');
-  const requisition = valuesFor('career_job_req_id');
-  const namespace = valuesFor('career_ns');
-  if (!(company.length === 1 && /^[a-z0-9][a-z0-9 _-]{0,99}$/i.test(company[0])
-    && requisition.length === 1 && /^[0-9]{1,20}$/.test(requisition[0])
-    // Older SuccessFactors job routes omit career_ns; an explicit requisition
-    // still makes that /career URL the application module. A present value
-    // must remain the application namespace, and duplicates stay ambiguous.
-    && (namespace.length === 0
-      || (namespace.length === 1 && namespace[0].toLowerCase() === 'job_application')))) return null;
-  return {
-    origin: url.origin,
-    path: url.pathname.replace(/\/+$/, ''),
-    company: company[0].toLowerCase(),
-    requisition: requisition[0],
-    namespace: namespace[0]?.toLowerCase() || 'job_application',
-  };
-}
-
 function isSuccessFactorsModuleRoute(url) {
   return Boolean(successFactorsModuleIdentity(url));
 }
@@ -1030,6 +1004,29 @@ function sameSuccessFactorsTenantContinuation(sourceUrl, targetUrl) {
     if (requisition.length && requisition[0] !== source.requisition) return false;
     if (namespace.length && namespace[0].toLowerCase() !== source.namespace) return false;
     return hasBoundIdentity;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Preserve a fail-closed guard scope when a SuccessFactors route candidate is
+ * ambiguous. This is not entry proof: mismatched IDs remain unknown, but a
+ * cross-host redirect must not erase the selected application route context.
+ */
+export function isPotentialSuccessFactorsRouteCandidate({ applyUrl, postingUrl } = {}) {
+  try {
+    const apply = new URL(String(applyUrl || ''));
+    if (!isSecureOrLocalhostUrl(apply) || apply.username || apply.password || apply.hash) return false;
+    if (successFactorsApplicationRouteCandidate(apply)) return true;
+    const applyId = /^\/talentcommunity\/apply\/([^/]+)\/?$/iu.exec(apply.pathname)?.[1];
+    if (!applyId) return false;
+    if (isSuccessFactorsPortalUrl(apply)) return true;
+    const posting = new URL(String(postingUrl || ''));
+    if (!isSecureOrLocalhostUrl(posting) || posting.username || posting.password || posting.hash
+      || posting.origin !== apply.origin) return false;
+    const postingId = /^(?:\/[a-zA-Z0-9%._-]+)?\/job\/[^/]+\/([^/]+)\/?$/iu.exec(posting.pathname)?.[1];
+    return Boolean(postingId);
   } catch {
     return false;
   }
@@ -1358,23 +1355,44 @@ function umantisPostingAddressFromApplication(value) {
   return route ? `${route.origin}/Vacancies/${route.vacancyId}/Description/${route.stepId}` : '';
 }
 
-function umantisVacancyRoute(value) {
+function umantisVacancyRouteEvidence(value) {
   try {
     const url = new URL(String(value || ''));
     if (!isUmantisUrl(url.href)) return null;
     const vacancyId = /^\/vacancies\/(\d+)(?:\/|$)/i.exec(url.pathname)?.[1] || '';
-    return vacancyId ? { origin: url.origin, vacancyId } : null;
+    return vacancyId ? {
+      origin: url.origin,
+      vacancyId,
+      trusted: !url.username && !url.password && !url.hash,
+    } : null;
+  } catch {
+    return null;
+  }
+}
+
+function umantisVacancyRoute(value) {
+  const route = umantisVacancyRouteEvidence(value);
+  return route?.trusted ? { origin: route.origin, vacancyId: route.vacancyId } : null;
+}
+
+function umantisPostingVacancyRoute(value) {
+  try {
+    const url = new URL(String(value || ''));
+    if (url.username || url.password || url.hash || !isUmantisUrl(url.href)) return null;
+    const match = /^\/vacancies\/(\d+)(?:\/description(?:\/(\d+))?)?\/?$/i.exec(url.pathname);
+    return match ? { origin: url.origin, vacancyId: match[1], stepId: match[2] || null } : null;
   } catch {
     return null;
   }
 }
 
 function hasConflictingUmantisVacancyRoute(applyUrl, candidates) {
-  const application = umantisVacancyRoute(applyUrl);
+  const application = umantisVacancyRouteEvidence(applyUrl);
   if (!application) return false;
+  if (!application.trusted) return true;
   return candidates.some((candidate) => {
-    const route = umantisVacancyRoute(candidate);
-    return route && (route.origin !== application.origin || route.vacancyId !== application.vacancyId);
+    const route = umantisVacancyRouteEvidence(candidate);
+    return route && (!route.trusted || route.origin !== application.origin || route.vacancyId !== application.vacancyId);
   });
 }
 
@@ -1403,7 +1421,8 @@ function isUmantisPostingEntry({ applyUrl, postingUrl } = {}) {
   try {
     const apply = new URL(String(applyUrl || ''));
     const posting = new URL(String(postingUrl || ''));
-    if (!isUmantisUrl(apply.href)) return false;
+    if (apply.username || apply.password || apply.hash || posting.username || posting.password || posting.hash
+      || !isUmantisUrl(apply.href) || !isUmantisUrl(posting.href)) return false;
     const applyId = /\/vacancies\/(\d+)\/application(?:\/|$)/i.exec(apply.pathname)?.[1];
     const postingId = /\/vacancies\/(\d+)(?:\/description(?:\/[^/]+)?)?\/?$/i.exec(posting.pathname)?.[1];
     return apply.origin === posting.origin && Boolean(applyId && postingId && applyId === postingId);
@@ -1421,7 +1440,8 @@ function umantisApplicationEntryUrl({ applyUrl, postingUrl } = {}) {
   try {
     const apply = new URL(String(applyUrl || ''));
     const posting = new URL(String(postingUrl || ''));
-    if (!isUmantisUrl(apply.href) || !isUmantisUrl(posting.href)
+    if (apply.username || apply.password || apply.hash || posting.username || posting.password || posting.hash
+      || !isUmantisUrl(apply.href) || !isUmantisUrl(posting.href)
       || apply.origin !== posting.origin
       || apply.pathname.replace(/\/+$/, '') !== posting.pathname.replace(/\/+$/, '')) return '';
     const match = /^\/vacancies\/(\d+)\/description\/(\d+)\/?$/i.exec(posting.pathname);
@@ -2577,14 +2597,34 @@ function expectedPostingIdentity({ applyUrl = '', postingUrl = '', sourceProtoco
 }
 
 function controlPostingIdentity(control) {
-  const direct = POSTING_ID_FIELDS.flatMap((field) => {
-    const value = control?.[field];
+  const direct = [];
+  const seenFieldNames = new Set();
+  for (const [key, value] of Object.entries(control || {})) {
+    const field = POSTING_ID_FIELDS.find((candidate) => candidate.toLowerCase() === key.toLowerCase());
+    if (!field) continue;
+    const canonicalName = field.toLowerCase();
+    if (seenFieldNames.has(canonicalName)) return null;
+    seenFieldNames.add(canonicalName);
+    if (value === null || value === undefined || value === '') continue;
     const explicit = normalizedPostingIdentity(value);
-    return explicit ? [explicit] : postingIdentityMarkers(value);
-  });
+    if (explicit) direct.push(explicit);
+    else {
+      const extracted = postingIdentityMarkers(value);
+      if (!extracted.length) return null;
+      direct.push(...extracted);
+    }
+  }
   const context = [control?.vacancyContext, control?.section, control?.context].flatMap(postingIdentityMarkers);
   const markers = [...new Set([...direct, ...context].map(normalizedPostingIdentity).filter(Boolean))];
   return markers.length > 1 ? null : markers[0] || '';
+}
+
+function applicationEntryIdentityMatchesPosting(control, context = {}) {
+  const identity = controlPostingIdentity(control);
+  if (identity === null) return false;
+  if (!identity) return true;
+  const expectedIdentity = expectedPostingIdentity(context);
+  return Boolean(expectedIdentity && identity === expectedIdentity);
 }
 
 /**
@@ -2619,9 +2659,9 @@ function applicationEntryBelongsToPosting(control, {
   sourceProtocol = null,
   job = {},
 } = {}) {
+  if (!applicationEntryIdentityMatchesPosting(control, { applyUrl, postingUrl, sourceProtocol, job })) return false;
   const identity = controlPostingIdentity(control);
   const expectedIdentity = expectedPostingIdentity({ applyUrl, postingUrl, sourceProtocol, job });
-  if (identity === null || (identity && identity !== expectedIdentity)) return false;
   const href = String(control?.href || '').trim();
   if (href && samePortalRoute(href, applyUrl, applyUrl)) {
     try {
@@ -2855,6 +2895,7 @@ function isSuccessFactorsCustomPostingRoute(snapshot = {}, context = {}) {
 }
 
 function successFactorsCustomPostingControlBelongs(control, snapshot, context = {}) {
+  if (!applicationEntryIdentityMatchesPosting(control, context)) return false;
   const href = String(control?.href || '').trim();
   const moduleBound = successFactorsPostingRouteBound({
     targetUrl: context.applyUrl,
@@ -2895,6 +2936,7 @@ function successFactorsCustomPostingEntries(snapshot, context) {
   ].filter((control) => control?.ariaHidden !== true && control?.behindDialog !== true);
   const candidates = controls.filter((control) => !control?.disabled
     && startsApplication(control?.text || control?.label)
+    && applicationEntryIdentityMatchesPosting(control, context)
     && !socialApplicationEntry(control));
   // Career Site Builder also uses a button named "Bewerben" as a menu toggle.
   // Leave that existing disclosure flow to its stricter menu-owner checks.
@@ -2943,7 +2985,9 @@ export function applicationEntryControls(snapshot = {}, context = {}) {
   const controls = [
     ...(Array.isArray(snapshot.buttons) ? snapshot.buttons : []),
     ...(Array.isArray(snapshot.links) ? snapshot.links : []),
-  ].filter((control) => control?.ariaHidden !== true && control?.behindDialog !== true);
+  ].filter((control) => control?.ariaHidden !== true && control?.behindDialog !== true
+    && (!startsApplication(control?.text || control?.label)
+      || applicationEntryIdentityMatchesPosting(control, context)));
   // A third-party sign-in («Apply with LinkedIn») cannot be completed by the
   // runner. A social item of an opened Apply menu is never an entry, and an
   // own entry always wins over a social one that merely comes first.
@@ -3455,6 +3499,161 @@ async function awaitWorkdayApplicationMount(page, snapshot) {
     current = await extractFields(page, NAVIGATION).catch(() => current);
   }
   return current;
+}
+
+function umantisApplicationRouteForContext(stageContext = {}) {
+  const applicationUrl = stageContext.applicationUrl
+    || umantisApplicationEntryUrl(stageContext)
+    || stageContext.applyUrl;
+  const route = umantisApplicationNewRoute(applicationUrl);
+  if (!route || stageContext?.postingEntry !== true) return null;
+
+  const applyEvidence = umantisVacancyRouteEvidence(stageContext.applyUrl);
+  if (applyEvidence && !applyEvidence.trusted) return null;
+
+  const applyRoute = umantisApplicationNewRoute(stageContext.applyUrl);
+  if (applyRoute && (applyRoute.origin !== route.origin
+    || applyRoute.vacancyId !== route.vacancyId || applyRoute.stepId !== route.stepId)) return null;
+
+  const postingValue = String(stageContext.postingUrl || '').trim();
+  if (!postingValue) return null;
+  const postingRoute = umantisPostingVacancyRoute(postingValue);
+  if (postingRoute) {
+    if (postingRoute.origin !== route.origin || postingRoute.vacancyId !== route.vacancyId
+      || (postingRoute.stepId && postingRoute.stepId !== route.stepId)) return null;
+  } else if (isUmantisUrl(postingValue) || stageContext.allowSingleExternalApplicationEntry !== true) {
+    return null;
+  }
+  return { applicationUrl: new URL(String(applicationUrl)).href, ...route };
+}
+
+function umantisContextClaimsApplicationRoute(stageContext = {}) {
+  return [stageContext.applicationUrl, stageContext.applyUrl, umantisApplicationEntryUrl(stageContext)]
+    .some(looksLikeUmantisApplicationNewPath);
+}
+
+function umantisSelectedPostingPageBound(url, stageContext = {}, expected) {
+  if (!expected || stageContext?.postingEntry !== true || !stageContext.postingUrl) return false;
+  try {
+    const current = new URL(String(url || ''));
+    const posting = new URL(String(stageContext.postingUrl || ''));
+    if (current.username || current.password || current.hash || posting.username || posting.password || posting.hash) return false;
+    const postingRoute = umantisPostingVacancyRoute(posting.href);
+    if (postingRoute) {
+      if (postingRoute.origin !== expected.origin || postingRoute.vacancyId !== expected.vacancyId
+        || (postingRoute.stepId && postingRoute.stepId !== expected.stepId)) return false;
+    } else if (isUmantisUrl(posting.href) || stageContext.allowSingleExternalApplicationEntry !== true) {
+      return false;
+    }
+    return samePostingAddress(current.href, posting.href);
+  } catch {
+    return false;
+  }
+}
+
+function umantisApplicationMountRouteBound(url, stageContext) {
+  const current = umantisApplicationNewRoute(url);
+  const expected = umantisApplicationRouteForContext(stageContext);
+  return Boolean(current && expected
+    && current.origin === expected.origin
+    && current.vacancyId === expected.vacancyId
+    && current.stepId === expected.stepId);
+}
+
+function umantisApplicationFormMounted(snapshot) {
+  const fields = Array.isArray(snapshot?.fields) ? snapshot.fields : [];
+  const fieldsByForm = new Map();
+  for (const field of fields) {
+    if (!Number.isSafeInteger(field?.form) || field.form < 0) continue;
+    const key = `${Number(field?.frame) || 0}:${field.form}`;
+    const group = fieldsByForm.get(key) || [];
+    group.push(field);
+    fieldsByForm.set(key, group);
+  }
+  const hasApplicantForm = [...fieldsByForm.values()].some((group) => {
+    const hasEmail = group.some((field) => field?.inputType === 'email' || field?.autocomplete === 'email'
+      || isIdentityEmailCaption(umantisIdentityCaption(field)));
+    const hasGivenName = group.some((field) => field?.autocomplete === 'given-name'
+      || UMANTIS_APPLICANT_IDENTITY_RE.givenName.test(umantisIdentityCaption(field)));
+    const hasFamilyName = group.some((field) => field?.autocomplete === 'family-name'
+      || UMANTIS_APPLICANT_IDENTITY_RE.familyName.test(umantisIdentityCaption(field)));
+    return hasEmail && hasGivenName && hasFamilyName && hasApplicationForm({ fields: group });
+  });
+  return hasApplicantForm || umantisApplicationStepMounted(snapshot);
+}
+
+/**
+ * The first Application/New step can ask only for the CV, and Umantis may render
+ * a control outside any <form>. Once the address is bound to the selected
+ * vacancy, a visible non-chrome application field (an upload, or a set of
+ * fields hasApplicationForm() accepts) is a mounted step. A password anywhere
+ * on the page, disabled or not, is a sign-in hint unless it provably sits in
+ * the same numbered form (same frame) as a visible upload: fields without a
+ * form cannot be attributed, so they never vouch for or against a password.
+ */
+function umantisApplicationStepMounted(snapshot) {
+  const all = Array.isArray(snapshot?.fields) ? snapshot.fields : [];
+  const passwords = all.filter((field) => field?.inputType === 'password');
+  const fields = all.filter((field) => field && !field.chrome && !field.disabled
+    && !['hidden', 'submit', 'button', 'reset', 'image'].includes(String(field.inputType || '').toLowerCase()));
+  if (passwords.length) {
+    const formKey = (field) => (Number.isSafeInteger(field.form) && field.form >= 0
+      ? `${Number(field.frame) || 0}:${field.form}` : null);
+    const uploadForms = new Set();
+    for (const field of fields) {
+      const key = formKey(field);
+      if (key && (field.kind === 'file' || field.inputType === 'file')) uploadForms.add(key);
+    }
+    if (!passwords.every((field) => uploadForms.has(formKey(field)))) return false;
+  }
+  return hasApplicationForm({ ...snapshot, fields });
+}
+
+function looksLikeUmantisApplicationNewPath(value) {
+  try {
+    const url = new URL(String(value || ''));
+    return isUmantisUrl(url.href) && /^\/vacancies\/\d+\/application\/new(?:\/|$)/i.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
+async function awaitUmantisApplicationMount(page, snapshot, stageContext, { pendingEntry = false } = {}) {
+  let current = snapshot;
+  const currentUrl = page.url();
+  const expected = umantisApplicationRouteForContext(stageContext);
+  const currentRoute = umantisApplicationNewRoute(currentUrl);
+  if (!currentRoute) {
+    const contextClaimsApplication = umantisContextClaimsApplicationRoute(stageContext);
+    const unboundApplicationPath = looksLikeUmantisApplicationNewPath(currentUrl);
+    if (!contextClaimsApplication) {
+      return { status: unboundApplicationPath ? 'route_unbound' : 'not_applicable', snapshot: current };
+    }
+    if (!pendingEntry && umantisSelectedPostingPageBound(currentUrl, stageContext, expected)) {
+      return { status: 'not_applicable', snapshot: current };
+    }
+    return { status: 'route_unbound', snapshot: current };
+  }
+  if (!expected || !umantisApplicationMountRouteBound(currentUrl, stageContext)) {
+    return { status: 'route_unbound', snapshot: current };
+  }
+  if (umantisApplicationFormMounted(current)) return { status: 'ready', snapshot: current };
+
+  for (let waited = 0; waited < UMANTIS_APPLICATION_MOUNT_TIMEOUT_MS
+    && !umantisApplicationFormMounted(current); waited += 1000) {
+    await page.waitForTimeout(1000);
+    if (!umantisApplicationMountRouteBound(page.url(), stageContext)) {
+      return { status: 'route_unbound', snapshot: current };
+    }
+    current = await extractFields(page, NAVIGATION).catch(() => current);
+    if (!umantisApplicationMountRouteBound(page.url(), stageContext)) {
+      return { status: 'route_unbound', snapshot: current };
+    }
+  }
+  return {
+    status: umantisApplicationFormMounted(current) ? 'ready' : 'timeout',
+    snapshot: current,
+  };
 }
 
 /**
@@ -4737,6 +4936,14 @@ function declaredApplyUrlsOf(job) {
   return Array.isArray(job?.declaredApplyUrls) ? job.declaredApplyUrls.filter((url) => typeof url === 'string' && url) : [];
 }
 
+/**
+ * What the diversion checks (stages.mjs) know of the order: the pages its posting names and, for a spontaneous
+ * application only, that a talent pool or an unsolicited-application form is the destination, not a diversion.
+ */
+function diversionOptionsOf(job) {
+  return { designatedUrls: declaredApplyUrlsOf(job), spontaneous: isSpontaneousJob(job) };
+}
+
 async function openApplicationForm(context, page, snapshot, stageContext = null) {
   // Keep provenance separate from URL binding. A posting can legitimately
   // open a generic ATS form that names neither the role nor the employer, but
@@ -4843,7 +5050,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     url: page.url(),
     pageHeadings: await postingMainHeadings(page),
     text: await pageText(page).catch(() => String(current?.text || '')),
-  }, { designatedUrls: declaredApplyUrlsOf(stageContext?.job) });
+  }, diversionOptionsOf(stageContext?.job));
   const hasPostApplicationEntryEvidence = async (current, {
     brassRingEntryProven = brassRingApplicationEntryProven,
     followedControlSignature = '',
@@ -5055,6 +5262,11 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     const cookieStatus = ['none', 'dismissed', 'unresolved'].includes(cookies.status) ? cookies.status : 'unresolved';
     reportNavigation({ hop: hop + 1, phase: 'cookie_check', cookieStatus, controls: applicationControls, ownedEntries, entryResolution });
     if (cookies.status === 'unresolved') return result({ handoff: 'cookie_preferences_unresolved' });
+    const initialUmantisMount = await awaitUmantisApplicationMount(page, snapshot, stageContext);
+    snapshot = initialUmantisMount.snapshot;
+    if (initialUmantisMount.status === 'route_unbound' || initialUmantisMount.status === 'timeout') {
+      return result({ handoff: 'application_stage_unknown' });
+    }
     let workdayStage = null;
     if (stageContext && isWorkdayTenantUrl(stageContext.applyUrl)) {
       workdayStage = applicationStage({ ...snapshot, text: await pageText(page) }, {
@@ -5259,6 +5471,13 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     }
     if (!await ensurePortalChallenge()) return result({ handoff: 'captcha' });
     snapshot = await extractFields(page, NAVIGATION);
+    const postEntryUmantisMount = await awaitUmantisApplicationMount(page, snapshot, stageContext, {
+      pendingEntry: followedApplicationEntryThisHop,
+    });
+    snapshot = postEntryUmantisMount.snapshot;
+    if (postEntryUmantisMount.status === 'route_unbound' || postEntryUmantisMount.status === 'timeout') {
+      return result({ handoff: 'application_stage_unknown' });
+    }
     const landedWorkdayRoute = workdayJobRoute(page.url());
     if (followedApplicationEntryThisHop && landedWorkdayRoute && isWorkdayTenantUrl(page.url())
       && !isWorkdayTenantUrl(stageContext?.applyUrl) && !await currentApplicationDiversion(snapshot)) {
@@ -7241,6 +7460,9 @@ function isGenericFormChromeSegment(segment) {
 }
 
 function formRoleHeadingStatus(formText, job = {}) {
+  // A spontaneous application names no posting: the employer's form heading is its own («Initiativbewerbung»),
+  // not another role's, and the desired role the candidate typed is not printed on it.
+  if (isSpontaneousJob(job)) return 'unknown';
   const candidates = jobTitleCandidates(job);
   if (!candidates.length) return 'unknown';
   // Skip a few leading account and navigation headings so the role can still
@@ -13256,8 +13478,9 @@ export function pageControls(buttons, known, url, context = null) {
   const applicationOpeners = new Set(inPageApplicationOpeners(context?.snapshot, url).map(portalControlIdentity));
   const applicationButtons = nonApplicationSurface ? [] : buttons.filter((button) =>
     !galleryButtons.has(portalControlIdentity(button)) && !applicationOpeners.has(portalControlIdentity(button)));
-  const submit = nonApplicationSurface ? null : findButton(applicationButtons, SUBMIT_RE);
   const usualNext = nonApplicationSurface ? null : findButton(applicationButtons, NEXT_RE);
+  // A recognized ATS's own send wording the shared pattern misses, only when no step button is on the page (ats-form-rules.mjs).
+  const submit = nonApplicationSurface ? null : findButton(applicationButtons, SUBMIT_RE) || (usualNext ? null : providerFinalButton(url, applicationButtons));
   const taughtNext = nonApplicationSurface || submit || usualNext ? null : learned.next;
   const taughtSubmit = nonApplicationSurface ? null : learned.submit;
   return {
@@ -14694,6 +14917,7 @@ export async function submitViaPortal(ctx) {
       // #17132 tried to click through it): the retry ladder owns that one.
       if (!['captcha', 'captcha_provider_unavailable', 'application_region_unsupported', 'portal_rate_limited', 'account_busy'].includes(reason)) {
         const seen = await extractFields(page, NAVIGATION).catch(() => null);
+        recordFormStructure(evidence, seen, ctx);
         // Only the stable name of the binding guard goes public; its inputs stay in the encrypted evidence.
         const bindingGuard = reason === 'posting_unbound'
           ? evidence.steps.findLast?.((entry) => entry?.bindingDiagnostics)?.bindingDiagnostics?.guard
@@ -15299,7 +15523,7 @@ export async function submitViaPortal(ctx) {
       const text = await pageText(page).catch(() => '');
       const diversionHint = applicationDestinationDiversionHint({
         ...transitionSnapshot, title, url: targetUrl, pageHeadings: await postingMainHeadings(page), text,
-      }, { designatedUrls: declaredApplyUrlsOf(ctx.job) });
+      }, diversionOptionsOf(ctx.job));
       applicationEntryUrl = applicationEntryUrlAfterTransition({
         applicationEntryUrl,
         sourceUrl: sameOriginAuthTransition ? applicationEntryUrl : sourceUrl,
@@ -15607,6 +15831,8 @@ export async function submitViaPortal(ctx) {
     let agentCalls = 0;
     const agentDeadline = Date.now() + AGENT_MAX_RUNTIME_MS;
     const autonomousNavigation = agentNavigationEnabled();
+    // How each portal's controls take a value, and the last look before the final button: off unless their switches say so.
+    const fieldMemory = createFieldMemory({ store: ctx.knowledge?.fieldMemory || null, memoryMode: fieldMemoryMode(), compareMode: presubmitCompareMode(), log });
     let finalPostingRecoveryUsed = false;
     let successFactorsEntryReopens = 0;
     const agentTried = new Set();
@@ -15693,9 +15919,28 @@ export async function submitViaPortal(ctx) {
               || workdayJobRoute(ctx.applyUrl)?.requisitionSlug || portalJobKey(ctx.applyUrl, sourceProtocol) || ''),
             postingUrl: ctx.postingUrl || '',
             applyUrl: ctx.applyUrl || '',
-            diversionHint: applicationDiversionHint({ ...current, text: await pageText(page) }, { designatedUrls: declaredApplyUrlsOf(ctx.job) }),
+            // A paired public detail/apply route proves the selected SuccessFactors
+            // vacancy. It lets the agent reject same-host generic search routes
+            // even when the model supplies a visible href or form submit.
+            selectedPostingRoutePairVerified: isSuccessFactorsPostingEntry({
+              applyUrl: ctx.applyUrl,
+              postingUrl: ctx.postingUrl || ctx.postingRouteProof?.postingUrl || '',
+              postingRouteProof: ctx.postingRouteProof,
+            }),
+            selectedSuccessFactorsRouteCandidate: isPotentialSuccessFactorsRouteCandidate({
+              applyUrl: ctx.applyUrl,
+              postingUrl: ctx.postingUrl || ctx.postingRouteProof?.postingUrl || '',
+            }),
+            spontaneous: isSpontaneousJob(ctx.job),
+            diversionHint: applicationDiversionHint({ ...current, text: await pageText(page) }, diversionOptionsOf(ctx.job)),
             // The page IS the application page the posting itself names (declared apply URL) and asks for the position.
             designatedApplicationPage: isDesignatedGenericApplicationForm({ ...current, url: page.url() }, declaredApplyUrlsOf(ctx.job)),
+          },
+          publicAlertOnlyForPage: async targetPage => {
+            const targetSnapshot = await extractFields(targetPage, NAVIGATION).catch(() => null);
+            if (!targetSnapshot) return true;
+            return Boolean((targetSnapshot?.fields || []).length > 0
+              && publicJobDetailFieldsAreOnlyAlert(targetSnapshot));
           },
           reservedButtons,
           stopForAccountSurface: reservedButtons?.length ? null : shouldHandOffAccountSurface,
@@ -15907,7 +16152,7 @@ export async function submitViaPortal(ctx) {
         url: page.url(),
         pageHeadings: await postingMainHeadings(page),
         text: await pageText(page).catch(() => ''),
-      }, { designatedUrls: declaredApplyUrlsOf(ctx.job) });
+      }, diversionOptionsOf(ctx.job));
       if (destinationDiversion) {
         if (diversionRetry) return { result: await handoff('posting_unbound') };
         const retryHint = hint === 'posting_mismatch' ? 'application_stage_unknown' : 'posting_mismatch';
@@ -16068,6 +16313,7 @@ export async function submitViaPortal(ctx) {
         ...stageEntryProvenance(page.url()), job: ctx.job, url: page.url(),
       });
       evidence.steps.push({ step, url: page.url(), fields: snapshot.fields.length, errors: snapshot.errors || [] });
+      recordFormStructure(evidence, snapshot, ctx);
       log(`portal step ${step}: ${snapshot.fields.length} fields`);
       if (snapshot.captcha) return await handoff('captcha');
       const applicationExistsStop = await holdPortalApplicationExists();
@@ -16077,14 +16323,14 @@ export async function submitViaPortal(ctx) {
       let agentSubmitRefForPage = '';
       agentSubmitRefForPage = retainedAgentSubmitRef;
       const currentText = await pageText(page);
-      const diversionHint = applicationDiversionHint({ ...snapshot, text: currentText }, { designatedUrls: declaredApplyUrlsOf(ctx.job) });
+      const diversionHint = applicationDiversionHint({ ...snapshot, text: currentText }, diversionOptionsOf(ctx.job));
       const destinationDiversionHint = applicationDestinationDiversionHint({
         ...snapshot,
         title: await page.title().catch(() => ''),
         url: page.url(),
         pageHeadings: await postingMainHeadings(page),
         text: currentText,
-      }, { designatedUrls: declaredApplyUrlsOf(ctx.job) });
+      }, diversionOptionsOf(ctx.job));
       const currentAccountSurface = authPageKind(snapshot) !== 'none' || snapshot.passwordVisible === true || Boolean(codeField(snapshot));
       const currentApplicationSurface = hasApplicationSurface(snapshot, {
         pageUrl: page.url(), postingUrl, applyUrl: ctx.applyUrl, postingMatch: evidence.postingMatch,
@@ -16717,7 +16963,7 @@ export async function submitViaPortal(ctx) {
         const shown = (action) => isChoice(action) && Boolean(tidy(action.value)) && tidy(fieldOf(action)?.value) === tidy(action.value);
         const choices = actions.filter((action) => isChoice(action) && !shown(action));
         const applyBoundActions = async (pendingActions, options = {}) => {
-          const applyOptions = { errors: snapshot.errors, ...options };
+          const applyOptions = { errors: snapshot.errors, ...await fieldMemory.applyOptions(page.url()), ...options };
           if (!isWorkdayTenantUrl(ctx.applyUrl)) {
             return { results: await applyActions(page, snapshot.fields, pendingActions, ctx.files, applyOptions), handoff: '' };
           }
@@ -16839,6 +17085,7 @@ export async function submitViaPortal(ctx) {
         }
         evidence.steps.at(-1).actions = actions.map(({ fieldId, action, source, document }) => ({ fieldId, action, source, document }));
         evidence.steps.at(-1).failures = results.filter((result) => !result.ok);
+        fieldMemory.afterApply({ url: page.url(), fields: snapshot.fields, actions, results, epoch: pageEpoch });
         for (const result of results) {
           const suggestions = result?.optionDiagnostics?.suggestions;
           const failed = snapshot.fields.find((item) => item.id === result?.fieldId);
@@ -17126,6 +17373,7 @@ export async function submitViaPortal(ctx) {
         // Still the same page: the form refused a value. A correction by the
         // planner, one by the agent (it reads the page's own messages), then the owner.
         stuckOnPage = pageSignature(page, snapshot) === before ? stuckOnPage + 1 : 0;
+        await fieldMemory.afterTransition({ snapshot, moved: movedToNextPage });
         if (stuckOnPage >= 2) {
           const agent = await runAgent(snapshot, 'refused');
           const liveSnapshot = await extractFields(page, NAVIGATION).catch(() => snapshot);
@@ -17238,7 +17486,7 @@ export async function submitViaPortal(ctx) {
         url: page.url(),
         pageHeadings: await postingMainHeadings(page),
         text: finalText,
-      }, { designatedUrls: declaredApplyUrlsOf(ctx.job) });
+      }, diversionOptionsOf(ctx.job));
       const finalBindingValid = finalBinding.status === POSTING_BINDING_STATUS.BOUND && !finalDiversionHint;
       if (!finalBindingValid) {
         // Which guard decided, for every portal: the form matcher's own, or the one of the final binding.
@@ -17352,6 +17600,14 @@ export async function submitViaPortal(ctx) {
           return await handoff('portal_required_fields_unfilled');
         }
       }
+      // The values this page was filled with against what it shows now (presubmit-compare.mjs): a required or sensitive
+      // field that still differs after a correction stops the send, in dry runs too.
+      const compared = await comparePlannedValues({
+        mode: fieldMemory.compareMode, epoch: pageEpoch, url: page.url(), memory: fieldMemory, evidence, log,
+        extract: () => extractFields(page),
+        apply: (fields, actions, methodFor) => applyActions(page, fields, actions, ctx.files, { methodFor }),
+      });
+      if (compared.blocked) return await handoff('portal_field_value_mismatch');
       if (ctx.dryRun || ctx.preReadOnly) {
         if (ctx.portalReplay !== true) evidence.dryRunScreenshot = (await page.screenshot({ fullPage: true })).toString('base64');
         evidence.finalButton = { label: final.label, by: final.by };

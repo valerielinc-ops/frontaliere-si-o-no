@@ -31,9 +31,10 @@ const LOCAL_SUFFIX = /(^|\.)(localhost|local|internal|intranet|lan|home|corp|goo
  * The address the candidate typed, as an https URL, or the reason it cannot be one.
  * «linkedin.com/in/x» gets its https://; an explicit http:// is taken as a typo for https://; any other scheme,
  * a login in the address, a port, an IP address or an internal name is refused.
+ * `maxLength` is for the callers whose address is longer than a profile link (a posting's address with its query).
  * @returns {{url:string, type:string} | {error:'empty'|'invalid'|'not_https'|'not_public'|'too_long'}}
  */
-export function normalizeCandidateLinkUrl(raw) {
+export function normalizeCandidateLinkUrl(raw, { maxLength = MAX_CANDIDATE_LINK_LENGTH } = {}) {
   const text = String(raw ?? '').trim();
   if (!text) return { error: 'empty' };
   if (/\s/.test(text)) return { error: 'invalid' };
@@ -56,7 +57,7 @@ export function normalizeCandidateLinkUrl(raw) {
   if (!/^[a-z0-9.-]+$/.test(host) && !host.startsWith('xn--') && !/[^\x00-\x7f]/.test(host)) return { error: 'invalid' };
   url.hash = '';
   const href = url.href.replace(/\/$/, '');
-  if (href.length > MAX_CANDIDATE_LINK_LENGTH) return { error: 'too_long' };
+  if (href.length > maxLength) return { error: 'too_long' };
   return { url: href, type: candidateLinkTypeOfHost(host) };
 }
 

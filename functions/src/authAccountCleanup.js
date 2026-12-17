@@ -36,7 +36,9 @@ import {
 } from './applicationIntentPrivacy.js';
 import { eraseJobEmailAffinityProfile } from './lib/jobEmailAffinityStore.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
-import { ASSISTED_FIT_CHECKS_COLLECTION, ASSISTED_FIT_VERDICTS_SUBCOLLECTION } from './assistedApplicationConstants.js';
+import {
+  ASSISTED_EXTERNAL_POSTINGS_SUBCOLLECTION, ASSISTED_FIT_CHECKS_COLLECTION, ASSISTED_FIT_VERDICTS_SUBCOLLECTION,
+} from './assistedApplicationConstants.js';
 
 const DELETE_PAGE_SIZE = 450;
 const SUBSCRIBER_UID_FIELDS = Object.freeze(['user_id', 'userId', 'uid', 'auth_uid']);
@@ -274,16 +276,18 @@ export async function isDeletedEmailAccount(db, rawEmail) {
   ));
 }
 
-/** The owner-private fit verdicts and analysis counter of the one-off assisted application. */
+/** The owner-private fit verdicts, pasted postings and counters of the one-off assisted application. */
 async function deleteAssistedFitChecks(db, uid) {
   const parent = db.collection(ASSISTED_FIT_CHECKS_COLLECTION).doc(uid);
-  for (;;) {
-    const page = await parent.collection(ASSISTED_FIT_VERDICTS_SUBCOLLECTION).limit(DELETE_PAGE_SIZE).get();
-    if (page.empty) break;
-    const batch = db.batch();
-    for (const docSnap of page.docs) batch.delete(docSnap.ref);
-    await batch.commit();
-    if (page.size < DELETE_PAGE_SIZE) break;
+  for (const subcollection of [ASSISTED_FIT_VERDICTS_SUBCOLLECTION, ASSISTED_EXTERNAL_POSTINGS_SUBCOLLECTION]) {
+    for (;;) {
+      const page = await parent.collection(subcollection).limit(DELETE_PAGE_SIZE).get();
+      if (page.empty) break;
+      const batch = db.batch();
+      for (const docSnap of page.docs) batch.delete(docSnap.ref);
+      await batch.commit();
+      if (page.size < DELETE_PAGE_SIZE) break;
+    }
   }
   await parent.delete();
 }

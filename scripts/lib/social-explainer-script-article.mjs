@@ -35,10 +35,16 @@ import {
   ARTICLE_EDITORIAL,
   ARTICLE_MIN_DISTINCT_TYPES,
   ARTICLE_WORDS,
+  HOOK_EXAMPLES,
+  HOOK_GENERIC_OPENERS,
+  HOOK_STAKE_WORDS,
+  KIT_LIMITS,
   VIDEO_LIMITS,
+  checkRepeatedSentences,
   scriptEnvelope,
   validateScriptStructure,
 } from './social-explainer-script.mjs';
+import { checkScriptFreshness, sourceFreshnessProblems } from './social-explainer-freshness.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const ARTICLE_PROMPT_PATH = path.join(__dirname, 'social-explainer-article-prompt.md');
@@ -66,12 +72,46 @@ export class ExplainerScriptError extends Error {
   }
 }
 
-/** The prompt file, read once. */
+/** The outro question is at most this many words (checkArticleEditorial) — one constant for the check and the prompt. */
+export const OUTRO_QUESTION_MAX_WORDS = 9;
+
+/**
+ * Everything the validator applies that the writer must know from the first call, as {{PLACEHOLDER}} values: each is
+ * read from the constant the validator itself reads, so the prompt cannot drift from the check.
+ */
+export function promptValues() {
+  const values = {
+    MIN_WORDS: ARTICLE_WORDS.min,
+    MAX_WORDS: ARTICLE_WORDS.max,
+    STORY_SECONDS: VIDEO_LIMITS.storyMaxSeconds,
+    SENTENCE_MAX_WORDS: ARTICLE_EDITORIAL.sentenceMaxWords,
+    HOOK_MAX_WORDS: ARTICLE_EDITORIAL.hookMaxWords,
+    SCENES_MIN: ARTICLE_EDITORIAL.sceneCount.min,
+    SCENES_MAX: ARTICLE_EDITORIAL.sceneCount.max,
+    MIN_TYPES: ARTICLE_MIN_DISTINCT_TYPES,
+    SAY_MIN: KIT_LIMITS.sayWords.min,
+    SAY_MAX: KIT_LIMITS.sayWords.max,
+    OUTRO_QUESTION_WORDS: OUTRO_QUESTION_MAX_WORDS,
+    HOOK_GENERIC_LIST: HOOK_GENERIC_OPENERS.slice(0, 7).map((w) => `«${w}…»`).join(', '),
+    HOOK_STAKE_LIST: HOOK_STAKE_WORDS.map((w) => `«${w}»`).join(', '),
+    HOOK_ACCEPTED: HOOK_EXAMPLES.accepted,
+    HOOK_REFUSED: HOOK_EXAMPLES.refused,
+    HOOK_REFUSED_BECAUSE: HOOK_EXAMPLES.refusedBecause,
+    HOOK_REFUSED_NO_STAKES: HOOK_EXAMPLES.refusedNoStakes,
+    HOOK_REFUSED_NO_STAKES_BECAUSE: HOOK_EXAMPLES.refusedNoStakesBecause,
+  };
+  for (const [key, limit] of Object.entries(KIT_LIMITS)) if (typeof limit === 'number') values[`L:${key}`] = limit;
+  return values;
+}
+
+/** The prompt file, with every {{PLACEHOLDER}} filled from the validator's own constants; an unknown one is an error. */
 export function loadArticlePrompt(file = ARTICLE_PROMPT_PATH) {
-  return readFileSync(file, 'utf8').trim()
-    .replaceAll('{{MIN_WORDS}}', String(ARTICLE_WORDS.min))
-    .replaceAll('{{MAX_WORDS}}', String(ARTICLE_WORDS.max))
-    .replaceAll('{{STORY_SECONDS}}', String(VIDEO_LIMITS.storyMaxSeconds));
+  const values = promptValues();
+  const text = readFileSync(file, 'utf8').trim().replace(/\{\{([A-Za-z_:.]+)\}\}/g, (whole, key) => {
+    if (!(key in values)) throw new Error(`segnaposto sconosciuto nel prompt dell'articolo: ${whole}`);
+    return String(values[key]);
+  });
+  return text;
 }
 
 // ───────────────────────── the source text ─────────────────────────
@@ -131,11 +171,46 @@ export function buildArticleSource(payload, { maxChars = SOURCE_MAX_CHARS } = {}
 
 // ───────────────────────── prompting ─────────────────────────
 
-export function buildArticleMessages({ prompt, source, previous = null, errors = [] }) {
+/** The day the video comes out and the dates of the article, as the writer is told them (nothing when unknown). */
+export function whenLine(when) {
+  if (!when?.today) return '';
+  const published = when.publishedAt ? `pubblicato il ${when.publishedAt}${when.updatedAt ? `, aggiornato il ${when.updatedAt}` : ''}` : 'data di pubblicazione non nota';
+  return `OGGI è ${when.today}. L'articolo è ${published}. Non raccontare come presente o futuro ciò che a OGGI è già passato.\n\n`;
+}
+
+/**
+ * The scenes an error list is about: a Set of 1-based numbers, or null when some error is about the script as a whole
+ * (word count, scene types, the summary): those need the whole script again.
+ */
+export function errorScenes(errors) {
+  const scenes = new Set();
+  for (const error of errors) {
+    const match = /scena\s+(\d+)/iu.exec(error) || (/^(?:il gancio|la prima scena)/iu.test(error) ? [null, '1'] : null);
+    if (!match) return null;
+    scenes.add(Number(match[1]));
+  }
+  return scenes.size ? scenes : null;
+}
+
+/** At most this many scenes are corrected one by one; more means the script is rewritten. */
+export const MAX_PATCH_SCENES = 2;
+
+export function buildArticleMessages({ prompt, source, previous = null, errors = [], when = null, patchScenes = null }) {
   const messages = [
     { role: 'system', content: prompt },
-    { role: 'user', content: `FONTE (articolo di frontaliereticino.ch):\n\n${source.text}\n\nScrivi il copione.` },
+    { role: 'user', content: `${whenLine(when)}FONTE (articolo di frontaliereticino.ch):\n\n${source.text}\n\nScrivi il copione.` },
   ];
+  if (previous && errors.length && patchScenes?.length) {
+    const numbers = patchScenes.join(' e ');
+    messages.push(
+      { role: 'assistant', content: typeof previous === 'string' ? previous : JSON.stringify(previous) },
+      {
+        role: 'user',
+        content: `Il copione NON ha superato il controllo automatico, ma gli errori riguardano ${patchScenes.length === 1 ? 'una sola scena' : 'due scene'}: la ${numbers}. Il resto va bene e resta com'è.\n\nErrori da correggere:\n${errors.map((e) => `- ${e}`).join('\n')}\n\nRispondi SOLO con le scene corrette, nel formato {"correzioni": [{"scena": ${patchScenes[0]}, "type": "…", "say": "…", "show": {…}}]} (un oggetto per scena ${numbers}, con la scena intera: type, say e show). Se correggi la scena 1 il gancio cambia: aggiungi anche "hooks" (i tre ganci) e "hookChoice". Rispetta tutti i limiti del prompt, compresi i caratteri delle card.`,
+      },
+    );
+    return messages;
+  }
   if (previous && errors.length) {
     messages.push(
       { role: 'assistant', content: typeof previous === 'string' ? previous : JSON.stringify(previous) },
@@ -161,6 +236,39 @@ export function parseModelScript(raw) {
   } catch (error) {
     return { error: `JSON non valido (${String(error.message).slice(0, 80)})` };
   }
+}
+
+/**
+ * The scene corrections of a patch answer merged into the previous script (as the model wrote it).
+ * @returns {{ value: object }|{ error: string }}
+ */
+export function applyScenePatch(raw, previousValue, patchScenes) {
+  // a model that ignores the format and answers with the whole script is accepted as a whole script
+  const whole = parseModelScript(raw);
+  if (whole.value) return whole;
+  const cleaned = stripCodeFences(String(raw ?? ''));
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  let data;
+  try { data = JSON.parse(cleaned.slice(start, end + 1)); } catch (error) { return { error: `JSON non valido (${String(error.message).slice(0, 80)})` }; }
+  const fixes = Array.isArray(data?.correzioni) ? data.correzioni : null;
+  if (!fixes?.length) return { error: 'la risposta non ha l\'elenco «correzioni»' };
+  const scenes = previousValue.scenes.map((scene) => ({ ...scene }));
+  const touched = new Set();
+  for (const fix of fixes) {
+    const n = Number(fix?.scena);
+    if (!Number.isInteger(n) || n < 1 || n > scenes.length || !patchScenes.includes(n)) return { error: `la correzione riguarda la scena ${fix?.scena ?? '?'}, che non era da correggere (solo ${patchScenes.join(', ')})` };
+    if (!fix?.say || !fix?.show || typeof fix.show !== 'object') return { error: `la correzione della scena ${n} non ha «say» e «show» interi` };
+    scenes[n - 1] = { type: String(fix.type ?? scenes[n - 1].type), say: fix.say, show: fix.show };
+    touched.add(n);
+  }
+  const missing = patchScenes.filter((n) => !touched.has(n));
+  if (missing.length) return { error: `mancano le correzioni delle scene ${missing.join(', ')}` };
+  let hooks = Array.isArray(data.hooks) ? data.hooks : [...previousValue.hooks];
+  let hookChoice = Number.isInteger(data.hookChoice) ? data.hookChoice : previousValue.hookChoice;
+  // the opening scene IS the chosen hook: when only the scene was corrected, the hook follows it
+  if (touched.has(1) && !Array.isArray(data.hooks)) hooks = hooks.map((h, i) => (i === hookChoice ? String(scenes[0].say).replace(/\s+/g, ' ').trim() : h));
+  return { value: { ...previousValue, scenes, hooks, hookChoice } };
 }
 
 /** `say` is read aloud: thousands separators out (1.250 → 1250) so a voice does not stumble. */
@@ -219,21 +327,24 @@ export function checkArticleEditorial(script, source) {
   if (outro?.type === 'outro') {
     const question = String(outro.show?.question ?? '');
     if (OUTRO_OPEN_ENDED.test(question)) errors.push('la domanda finale deve avere una risposta in una o due parole, non «cosa ne pensi?»');
-    if (question.trim().split(/\s+/u).length > 9) errors.push('la domanda finale è troppo lunga: al massimo 9 parole');
+    if (question.trim().split(/\s+/u).length > OUTRO_QUESTION_MAX_WORDS) errors.push(`la domanda finale è troppo lunga: al massimo ${OUTRO_QUESTION_MAX_WORDS} parole`);
   }
   return errors;
 }
 
 /** Everything a candidate script must satisfy, structure first, then the facts. */
-export function checkArticleScript(script, source, { hooks, hookChoice } = {}) {
+export function checkArticleScript(script, source, { hooks, hookChoice, today = null, publishedAt = null } = {}) {
   const structure = validateScriptStructure(script, { words: ARTICLE_WORDS, minDistinctTypes: ARTICLE_MIN_DISTINCT_TYPES, editorial: ARTICLE_EDITORIAL });
   const facts = validateScriptFacts(script, source.text);
   const hookErrors = checkHooks(hooks, hookChoice, script);
   const editorial = checkArticleEditorial(script, source);
-  const errors = [...hookErrors, ...structure.errors, ...editorial, ...facts.errors];
+  const repeated = checkRepeatedSentences(script);
+  const stale = today ? checkScriptFreshness(script, { today, publishedAt, sourceText: source.text }) : [];
+  const errors = [...stale, ...hookErrors, ...structure.errors, ...editorial, ...repeated, ...facts.errors];
   return {
     ok: errors.length === 0,
     errors,
+    stale: stale.length > 0,
     words: structure.words,
     checkedClaims: facts.checked,
   };
@@ -268,10 +379,10 @@ export function withHook(script, hooks, index) {
  * @returns {Promise<{ errors: string[], script: object, hooks: { options: string[], choice: number, swapped: boolean },
  *   meaning: object }>} `errors` are what the writer must fix; `script` may have a better hook swapped in
  */
-export async function reviewMeaning({ script, source, hooks, hookChoice, slug, round, verify, prompt, budget, log = () => {} }) {
+export async function reviewMeaning({ script, source, hooks, hookChoice, slug, round, verify, prompt, budget, when = null, log = () => {} }) {
   if (typeof verify !== 'function') throw new ExplainerScriptError('controllo del senso non configurato: il video non si produce senza');
   const claims = extractClaims(script);
-  const messages = buildMeaningMessages({ prompt, source, claims, hooks, script });
+  const messages = buildMeaningMessages({ prompt, source, claims, hooks, script, when });
   let parsed;
   let reason = '';
   for (let attempt = 0; attempt <= MAX_REVIEW_RETRIES; attempt += 1) {
@@ -282,12 +393,25 @@ export async function reviewMeaning({ script, source, hooks, hookChoice, slug, r
     } catch (error) {
       throw new ExplainerScriptError(`revisore del senso non disponibile: ${String(error.message).slice(0, 160)}`);
     }
-    parsed = parseMeaningResponse(raw, { claims, hooks });
+    parsed = parseMeaningResponse(raw, { claims, hooks, requireFreshness: Boolean(when?.today) });
     if (!parsed.error) break;
     reason = parsed.error;
     log(`⚠️  ${slug} giro ${round}: ${parsed.error}${attempt < MAX_REVIEW_RETRIES ? ', richiedo' : ''}`);
   }
   if (parsed.error) throw new ExplainerScriptError(`controllo del senso non riuscito: ${reason}`);
+
+  // The article may be a news item whose moment has passed: it is dropped whole, with no correction round (the writer
+  // cannot make an old consultation current), and the next article of the ranking is tried.
+  const freshness = parsed.value.freshness;
+  if (freshness?.verdetto === 'superata') {
+    return {
+      superseded: true,
+      errors: [`notizia superata: ${freshness.motivo || 'il fatto centrale è già passato'}`],
+      script,
+      hooks: { options: hooks, choice: hookChoice, swapped: false },
+      meaning: { calls: budget.used, freshness, claims: [], hooks: [], hookChoice: { writer: hookChoice, final: hookChoice, swapped: false } },
+    };
+  }
 
   const ruled = ruleOnMeaning({ parsed: parsed.value, claims, source });
   // The best supported hook opens the video; the writer's own choice wins ties. A hook that fails the deterministic
@@ -300,7 +424,7 @@ export async function reviewMeaning({ script, source, hooks, hookChoice, slug, r
     if (index === hookChoice) break;
     const candidate = withHook(script, hooks, index);
     if (!candidate) continue;
-    const check = checkArticleScript(candidate, source, { hooks, hookChoice: index });
+    const check = checkArticleScript(candidate, source, { hooks, hookChoice: index, today: when?.today ?? null, publishedAt: when?.publishedAt ?? null });
     if (!check.ok) continue;
     finalScript = candidate;
     choice = index;
@@ -318,6 +442,7 @@ export async function reviewMeaning({ script, source, hooks, hookChoice, slug, r
     claims: ruled.claims.map(({ n, scene, channel, text, verdetto, citazione, correzione, motivo }) => ({ n, scene, channel, text, verdetto, citazione, correzione, motivo })),
     hooks: ruled.hooks.map((h, i) => ({ g: i, text: hooks[i], verdetto: h.verdetto, ok: h.ok, citazione: h.citazione, concretezza: h.concretezza, posta: h.posta, sorpresa: h.sorpresa, punti: h.punti })),
     hookChoice: { writer: hookChoice, final: choice, swapped },
+    ...(freshness ? { freshness } : {}),
   };
   return { errors, script: finalScript, hooks: { options: hooks, choice, swapped }, meaning };
 }
@@ -326,26 +451,36 @@ export async function reviewMeaning({ script, source, hooks, hookChoice, slug, r
  * Write and validate the script of ONE article: first draft plus up to
  * `maxCorrections` corrections. Never throws for a rejected script.
  *
- * @returns {Promise<{ ok: true, script: object, attempts: object[] }|{ ok: false, attempts: object[] }>}
+ * A correction asks for the WHOLE script again only when the errors are about the script as a whole or about more than
+ * MAX_PATCH_SCENES scenes; otherwise the model is asked for just those scenes, which is faster and cannot break the
+ * rest.
+ *
+ * @returns {Promise<{ ok: true, script: object, attempts: object[] }|{ ok: false, attempts: object[], unavailable?: boolean, superseded?: boolean }>}
  */
-export async function writeScriptForArticle({ pick, source, day, prompt, generate, verify, meaningPrompt = loadMeaningPrompt(), budget = createCallBudget(), maxCorrections = MAX_CORRECTION_ROUNDS, attempts = [], log = () => {} }) {
-  let previous = null;
+export async function writeScriptForArticle({ pick, source, day, prompt, generate, verify, meaningPrompt = loadMeaningPrompt(), budget = createCallBudget(), maxCorrections = MAX_CORRECTION_ROUNDS, attempts = [], when = null, log = () => {} }) {
+  let previous = null; // the model's last answer, as sent back to it
+  let previousValue = null; // the same, parsed (scenes, hooks, hookChoice)
   let errors = [];
+  let patchScenes = null;
+  const today = when?.today ?? null;
+  const publishedAt = when?.publishedAt ?? null;
   for (let round = 0; round <= maxCorrections; round += 1) {
-    const messages = buildArticleMessages({ prompt, source, previous, errors });
+    const messages = buildArticleMessages({ prompt, source, previous, errors, when, patchScenes });
     let raw;
     budget.take(`copione di ${pick.slug}`);
     try {
-      raw = await generate(messages, { slug: pick.slug, round, purpose: 'write' });
+      raw = await generate(messages, { slug: pick.slug, round, purpose: patchScenes ? 'patch' : 'write' });
     } catch (error) {
       attempts.push({ slug: pick.slug, round, ok: false, errors: [`modello non disponibile: ${String(error.message).slice(0, 160)}`] });
       log(`⚠️  ${pick.slug} giro ${round}: modello non disponibile (${String(error.message).slice(0, 120)})`);
       return { ok: false, attempts, unavailable: true };
     }
-    const parsed = parseModelScript(raw);
+    const parsed = patchScenes ? applyScenePatch(raw, previousValue, patchScenes) : parseModelScript(raw);
     if (parsed.error) {
       errors = [parsed.error];
       previous = String(raw ?? '').slice(0, 6000);
+      patchScenes = null; // a patch that cannot be read: the next round writes the whole script again
+      previousValue = null;
       attempts.push({ slug: pick.slug, round, ok: false, errors });
       log(`↩️  ${pick.slug} giro ${round}: ${parsed.error}`);
       continue;
@@ -360,15 +495,27 @@ export async function writeScriptForArticle({ pick, source, day, prompt, generat
       scenes: tidyForVoice(parsed.value.scenes),
       summary: String(parsed.value.summary ?? '').replace(/\s+/g, ' ').trim().slice(0, 160),
     };
-    const verdict = checkArticleScript(script, source, { hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice });
+    const verdict = checkArticleScript(script, source, { hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, today, publishedAt });
     const attempt = { slug: pick.slug, round, ok: verdict.ok, errors: verdict.errors, words: verdict.words, checkedClaims: verdict.checkedClaims };
     attempts.push(attempt);
+    // an old news item told as current cannot be corrected by rewording it: the article is dropped, the next one is tried
+    if (verdict.stale) {
+      log(`⏭️  ${pick.slug} giro ${round}: notizia scaduta (${verdict.errors.find((e) => e.includes('notizia scaduta')).slice(0, 140)})`);
+      return { ok: false, attempts, superseded: true };
+    }
+    const keep = JSON.stringify({ hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, summary: script.summary, scenes: parsed.value.scenes });
     if (verdict.ok) {
       // the fact validator passed: now the meaning (a number in the right place, with its condition)
       const review = await reviewMeaning({
-        script, source, hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, slug: pick.slug, round, verify, prompt: meaningPrompt, budget, log,
+        script, source, hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, slug: pick.slug, round, verify, prompt: meaningPrompt, budget, when, log,
       });
       attempt.meaning = review.meaning;
+      if (review.superseded) {
+        attempt.ok = false;
+        attempt.errors = review.errors;
+        log(`⏭️  ${pick.slug} giro ${round}: ${review.errors[0].slice(0, 160)}`);
+        return { ok: false, attempts, superseded: true };
+      }
       if (review.errors.length === 0) {
         log(`✅ ${pick.slug} giro ${round}: copione valido (${verdict.words} parole, ${verdict.checkedClaims} dati verificati, ${review.meaning.claims.length} affermazioni sostenute dalla fonte${review.hooks.swapped ? `, gancio ${review.hooks.choice} al posto del ${parsed.value.hookChoice}` : ''})`);
         return { ok: true, script: review.script, attempts, hooks: review.hooks, meaning: review.meaning };
@@ -376,13 +523,16 @@ export async function writeScriptForArticle({ pick, source, day, prompt, generat
       attempt.ok = false;
       attempt.errors = review.errors;
       log(`↩️  ${pick.slug} giro ${round}: il senso non regge in ${review.errors.length} punti (${review.errors[0].slice(0, 140)})`);
-      previous = JSON.stringify({ hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, summary: script.summary, scenes: parsed.value.scenes });
       errors = review.errors;
-      continue;
+    } else {
+      log(`↩️  ${pick.slug} giro ${round}: ${verdict.errors.length} errori (${verdict.errors[0].slice(0, 160)})`);
+      errors = verdict.errors;
     }
-    log(`↩️  ${pick.slug} giro ${round}: ${verdict.errors.length} errori (${verdict.errors[0]})`);
-    previous = JSON.stringify({ hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, summary: script.summary, scenes: parsed.value.scenes });
-    errors = verdict.errors;
+    previous = keep;
+    previousValue = { hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, summary: script.summary, scenes: parsed.value.scenes };
+    const scenes = errorScenes(errors);
+    patchScenes = scenes && scenes.size <= MAX_PATCH_SCENES ? [...scenes].sort((a, b) => a - b) : null;
+    if (patchScenes) log(`✂️  ${pick.slug}: correzione delle sole scene ${patchScenes.join(', ')}`);
   }
   return { ok: false, attempts };
 }
@@ -390,15 +540,20 @@ export async function writeScriptForArticle({ pick, source, day, prompt, generat
 /**
  * Walk the ranking: the first unused article whose script passes wins.
  *
+ * An article is skipped, without using one of the `maxArticles` tries and without a model call, when its own text tells
+ * a deadline that is already past (a news item whose moment has gone); one whose script or reviewer says the central
+ * fact is superseded is dropped the same way, after the calls already spent.
+ *
  * @param {{ candidates: object[], recent: Set<string>, day: string,
- *   fetchSource: (pick: object) => Promise<{title:string,text:string}|null>,
- *   generate: (messages: object[], meta: object) => Promise<string>,
+ *   fetchSource: (pick: object) => Promise<{title:string,text:string,publishedAt?:string,updatedAt?:string}|null>,
+ *   generate: (messages: object[], meta: object) => Promise<string>, today?: string|null,
  *   prompt?: string, maxArticles?: number, maxCorrections?: number, log?: Function }} opts
  */
-export async function buildArticleScript({ candidates, recent, day, fetchSource, generate, verify, prompt = loadArticlePrompt(), meaningPrompt = loadMeaningPrompt(), maxArticles = MAX_ARTICLES, maxCorrections = MAX_CORRECTION_ROUNDS, maxModelCalls = MAX_MODEL_CALLS, log = () => {} }) {
+export async function buildArticleScript({ candidates, recent, day, fetchSource, generate, verify, today = null, prompt = loadArticlePrompt(), meaningPrompt = loadMeaningPrompt(), maxArticles = MAX_ARTICLES, maxCorrections = MAX_CORRECTION_ROUNDS, maxModelCalls = MAX_MODEL_CALLS, log = () => {} }) {
   const allAttempts = [];
   const budget = createCallBudget(maxModelCalls);
   let tried = 0;
+  let superseded = 0;
   for (const pick of candidates || []) {
     if (recent.has(pick.slug)) continue;
     if (tried >= maxArticles) break;
@@ -413,26 +568,38 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
       allAttempts.push({ slug: pick.slug, round: 0, ok: false, errors: ['articolo non leggibile o troppo corto'] });
       continue; // an unreadable article does not use one of the three tries
     }
+    const when = today ? { today, publishedAt: source.publishedAt ?? null, updatedAt: source.updatedAt ?? null } : null;
+    if (when) {
+      const past = sourceFreshnessProblems(source.text, { today, publishedAt: when.publishedAt });
+      if (past.length) {
+        const why = `notizia scaduta: «${past[0].phrase}» (${past[0].date}, oggi è ${today})`;
+        log(`⏭️  ${pick.slug}: ${why}`);
+        allAttempts.push({ slug: pick.slug, round: 0, ok: false, superseded: true, errors: [why] });
+        superseded += 1;
+        continue; // a stale article does not use one of the three tries and costs no model call
+      }
+    }
     tried += 1;
     const articleAttempts = [];
     let result;
     try {
-      result = await writeScriptForArticle({ pick, source, day, prompt, generate, verify, meaningPrompt, budget, maxCorrections, attempts: articleAttempts, log });
+      result = await writeScriptForArticle({ pick, source, day, prompt, generate, verify, meaningPrompt, budget, maxCorrections, attempts: articleAttempts, when, log });
     } catch (error) {
       // a reviewer that is down or incoherent stops the run: keep what was tried for the artifact
       if (error instanceof ExplainerScriptError) error.attempts = [...allAttempts, ...articleAttempts];
       throw error;
     }
     allAttempts.push(...result.attempts);
-    if (result.ok) return { script: result.script, pick, source, attempts: allAttempts, hooks: result.hooks, meaning: { ...result.meaning, modelCalls: budget.used } };
+    if (result.ok) return { script: result.script, pick, source, attempts: allAttempts, hooks: result.hooks, meaning: { ...result.meaning, modelCalls: budget.used }, ...(when ? { when } : {}) };
     if (result.unavailable) {
       throw new ExplainerScriptError('nessun modello di testo disponibile per scrivere il copione', { attempts: allAttempts });
     }
+    if (result.superseded) { superseded += 1; tried -= 1; } // dropped for age, not for quality: the try is given back
   }
   const slugs = [...new Set(allAttempts.map((a) => a.slug))];
   throw new ExplainerScriptError(
     tried === 0
-      ? 'nessun articolo candidato non ancora usato con testo leggibile'
+      ? `nessun articolo candidato non ancora usato con testo leggibile${superseded ? ` e attuale (${superseded} scartati perché la notizia è superata)` : ''}`
       : `nessun copione ha superato il controllo sui fatti (articoli provati: ${slugs.join(', ')})`,
     { attempts: allAttempts },
   );

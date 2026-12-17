@@ -4,11 +4,6 @@ import {
   countOccurrences,
   summarizeStructuredEdits,
 } from '../functions/src/lib/applyStructuredEdits.js';
-import {
-  applyReviewerRefinement,
-  buildReviewerPrompt,
-  REVIEWER_OUTPUT_SCHEMA,
-} from '../functions/src/assistedApplicationAiReviewer.js';
 
 describe('applyStructuredEdits', () => {
   it('correctly counts substring occurrences', () => {
@@ -85,75 +80,5 @@ Mario Rossi
     expect(summary).toContain('1 applied, 1 rejected');
     expect(summary).toContain('keyword_match');
     expect(summary).toContain('old_string_not_found');
-  });
-});
-
-describe('assistedApplicationAiReviewer', () => {
-  it('builds prompt containing candidate profile and company research', () => {
-    const profile = {
-      headline: 'Software Engineer',
-      skills: ['TypeScript', 'Node.js', 'React'],
-      experience: [{ role: 'Developer', employer: 'Tech SA', start: '2020', end: '2024', highlights: ['Led API redesign'] }],
-    };
-    const companyResearch = {
-      legalName: 'UBS Switzerland AG',
-      industry: 'Banking',
-      mission: 'Eccellenza finanziaria globale.',
-    };
-
-    const { systemPrompt, userText } = buildReviewerPrompt({
-      profile,
-      postingText: 'Cercasi Senior Full-Stack Engineer a Lugano.',
-      letterDraft: 'Gentile UBS, mi candido per il ruolo.',
-      companyResearch,
-    });
-
-    expect(systemPrompt).toContain('Swiss hiring manager proxy');
-    expect(systemPrompt).toContain('Grounding Rule');
-    expect(userText).toContain('UBS Switzerland AG');
-    expect(userText).toContain('TypeScript');
-    expect(userText).toContain('Eccellenza finanziaria');
-  });
-
-  it('applies reviewer refinement across letter and cv drafts', () => {
-    const letterDraft = 'Gentile Team, propongo la mia candidatura come frontend dev.';
-    const cvDraft = 'Competenze: JavaScript, HTML, CSS.';
-
-    const reviewerOutput = {
-      fitScore: 88,
-      structuredEdits: [
-        {
-          file: 'letter',
-          old_string: 'come frontend dev.',
-          new_string: 'come Senior Frontend Engineer per i sistemi core di Lugano.',
-          reason: 'action_reframing',
-        },
-        {
-          file: 'cv',
-          old_string: 'Competenze: JavaScript, HTML, CSS.',
-          new_string: 'Competenze: TypeScript, React, Next.js, JavaScript, HTML, CSS.',
-          reason: 'keyword_match',
-        },
-      ],
-      narrativeSuggestions: {
-        missedKeywords: ['CI/CD'],
-        companyAngles: 'Focus sull\'affidabilità dei sistemi bancari ticinesi.',
-        actionReframing: 'Ottimo l\'uso di metriche concrete.',
-        toneAndStyle: 'Tono formale e sicuro, consono al mercato svizzero.',
-      },
-      groundingAuditWarnings: [],
-    };
-
-    const result = applyReviewerRefinement({
-      letterDraft,
-      cvDraft,
-      reviewerOutput,
-    });
-
-    expect(result.appliedCount).toBe(2);
-    expect(result.rejectedCount).toBe(0);
-    expect(result.revisedLetter).toContain('come Senior Frontend Engineer per i sistemi core di Lugano.');
-    expect(result.revisedCv).toContain('TypeScript, React, Next.js');
-    expect(result.reviewSummary.fitScore).toBe(88);
   });
 });

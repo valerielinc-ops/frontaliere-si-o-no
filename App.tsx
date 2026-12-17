@@ -147,6 +147,7 @@ const ConsultingPage = lazyRetry(() => import('@/components/pages/ConsultingPage
 const PressKit = lazyRetry(() => import('@/components/pages/PressKit'));
 const JobBoard = lazyRetry(() => import('@/components/community/JobBoard'));
 const ApplicationConciergePortal = lazyRetry(() => import('@/components/community/ApplicationConciergePortal'));
+const PasteLinkApplicationPage = lazyRetry(() => import('@/components/community/PasteLinkApplicationPage'));
 const GptJobBoardBootstrap = React.lazy(() => import('@/components/shared/GptJobBoardBootstrap'));
 const PlateAuctionsPage = lazyRetry(() => import('@/components/pages/PlateAuctionsPage').then(m => ({ default: m.PlateAuctionsPage })));
 const FooterWeather = lazyRetry(() => import('@/components/shared/FooterWeather'));
@@ -233,6 +234,7 @@ setDefaultConsent();
 // SEO helpers live in hooks/seoHelpers.ts — shared between App.tsx and extracted hooks.
 import { updateMetaTags, trackSectionView } from '@/hooks/seoHelpers';
 import { useTranslation, getCantonI18nParams } from '@/services/i18n';
+import { PasteLinkFooterLink } from '@/components/community/PasteLinkLine';
 // Static-page path builders for footer SEO cross-links (Layer 2A — internal linking).
 import { buildFuelTodayPath } from '@/build-plugins/fuelDailyData';
 import { buildCurrentWeekPath, WEEKLY_EMPLOYERS_LOCALE_PREFIX, WEEKLY_EMPLOYERS_SECTION } from '@/build-plugins/weeklyEmployersData';
@@ -241,7 +243,7 @@ import { buildHealthPremiumsCantonPath } from '@/build-plugins/shared/healthPrem
 import { HUB_SLUGS as SEO_HUB_SLUGS, FOOTER_TOP_SECTORS as SEO_FOOTER_TOP_SECTORS, FOOTER_TOP_CITIES as SEO_FOOTER_TOP_CITIES, HUB_SECTORS as SEO_HUB_SECTORS, hubSlugFor as seoHubSlugFor, svizzeraArticlesArchiveBasePaths as seoSvizzeraArticlesArchiveBasePaths, type HubLocale as SeoHubLocale } from '@/build-plugins/seoHubsData';
 import { resolveCantonSection as resolveSeoCantonSection, legacyTiSectionRoot } from '@/build-plugins/shared/cantonSection';
 import { SECTOR_HUB_KEYS, buildSectorHubPath, type SectorHubKey } from '@/build-plugins/shared/jobSectorPaths';
-import { pushRoute, buildPath, getSeoSection, AppRoute, parsePath, isApplicationConciergePath } from '@/services/router';
+import { pushRoute, buildPath, getSeoSection, AppRoute, parsePath, isApplicationConciergePath, isPasteLinkApplicationPath } from '@/services/router';
 import type { ActiveTab, CalcolatoreSubTab, ConfrontiSubTab, FiscoSubTab, GuidaSubTab, VitaSubTab, StatsSubTab, BlogArticleId, GlossaryTermId } from '@/services/router';
 import {
   afterRootCrossfade,
@@ -3394,7 +3396,14 @@ const App: React.FC = () => {
  // 1400) so the v4 cascade can't pin it to 7xl. Inner list view self-caps
  // (max-w-6xl), so only the rail'd detail/gate views use the full width.
  <div className="max-xlw:max-w-7xl xlw:max-w-none mx-auto">
- {(typeof window !== 'undefined' && (() => {
+ {typeof window !== 'undefined' && isPasteLinkApplicationPath(window.location.pathname) ? (
+ <PasteLinkApplicationPage
+  authUser={authUser}
+  authLoading={authLoading || newsletterAutologinInFlight}
+  onRequireAuth={() => void googleSignIn()}
+  locationSearch={locationSearch}
+ />
+ ) : (typeof window !== 'undefined' && (() => {
   const searchParams = new URLSearchParams(locationSearch);
   return Boolean(searchParams.get('application_concierge_service_id'))
    || searchParams.get('application_concierge') === '1'
@@ -4183,6 +4192,8 @@ const App: React.FC = () => {
  {t('footer.morningDashboard')}
  </a>
  <span className="text-edge">·</span>
+ {/* «Incolla link»: renders only while PASTE_LINK_APPLICATION is on, after the first paint. */}
+ <PasteLinkFooterLink />
  </div>
  </section>
  <section aria-labelledby="footer-guides-links" className="rounded-md border border-edge/70 bg-surface p-4">

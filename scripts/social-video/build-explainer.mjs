@@ -16,15 +16,16 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validateExplainerScript, normalizeScript } from './lib/script-schema.mjs';
 import { synthesizeExplainerVoice } from './lib/tts.mjs';
-import { alignWords, scriptWords } from './lib/align.mjs';
+import { alignSpoken, alignWords, scriptWords } from './lib/align.mjs';
 import { composeExplainer, FPS, WIDTH, HEIGHT, TAIL_SEC } from './lib/compose.mjs';
 import { LEAD_SILENCE_SEC, muxAudio, padVoice } from './lib/audio.mjs';
-import { detectSilences, extractFrame, ffmpeg, probe } from './lib/media.mjs';
+import { detectSilences, probe } from './lib/media.mjs';
 import { runHyperframes } from './lib/hf.mjs';
 import { transcribe } from './lib/asr.mjs';
+import { runTranscriptionChecks } from './lib/asr-checks.mjs';
 import { CONFIG, kitVersion } from './lib/config.mjs';
-import { runDomChecks } from './lib/dom-qa.mjs';
-import { checkChartProportions, checkTranscription, planCadence, runHyperframesCheck, runVideoChecks, summarize } from './lib/qa.mjs';
+import { coverShotProblem, runDomChecks } from './lib/dom-qa.mjs';
+import { checkChartProportions, planCadence, runHyperframesCheck, runVideoChecks, summarize } from './lib/qa.mjs';
 
 const KIT = fileURLToPath(new URL('./', import.meta.url));
 const noop = () => {};
@@ -43,14 +44,15 @@ function writeProject(dir, html) {
   writeFileSync(path.join(dir, 'package.json'), `${JSON.stringify({ name: 'project', private: true, type: 'module' }, null, 2)}\n`);
 }
 
+/** Numero di worker: intero ≥ 1, stessa regola per la variabile d'ambiente e per `opts.workers`. */
+export function parseWorkers(value, label) {
+  const workers = typeof value === 'string' && value.trim() === '' ? NaN : Number(value);
+  if (!Number.isInteger(workers) || workers < 1) throw new Error(`${label} non valido: «${value}» (intero da 1 in su)`);
+  return workers;
+}
+
 export function defaultWorkers(env = process.env) {
-  if (env.SOCIAL_EXPLAINER_WORKERS) {
-    const workers = Number(env.SOCIAL_EXPLAINER_WORKERS);
-    if (!Number.isInteger(workers) || workers < 1) {
-      throw new Error(`SOCIAL_EXPLAINER_WORKERS non valido: «${env.SOCIAL_EXPLAINER_WORKERS}» (intero da 1 in su)`);
-    }
-    return workers;
-  }
+  if (env.SOCIAL_EXPLAINER_WORKERS) return parseWorkers(env.SOCIAL_EXPLAINER_WORKERS, 'SOCIAL_EXPLAINER_WORKERS');
   return Math.max(2, Math.min(4, Math.floor(os.cpus().length / 2)));
 }
 
@@ -75,11 +77,13 @@ export async function buildExplainer(script, opts = {}) {
   // 1) voce
   let t = Date.now();
   log(`voce: ${s.scenes.length} scene`);
-  const voice = await synthesize(s.scenes.map((x, i) => ({ index: i, text: x.say })), { voiceId, outDir: work, env });
+  const voice = await synthesize(s.scenes.map((x, i) => ({ index: i, text: x.say, type: x.type })), { voiceId, outDir: work, env });
   if (!voice?.wavPath || !(voice.durationMs > 0)) throw new Error('synthesize: manca wavPath/durationMs');
   const padded = path.join(work, 'voice-padded.wav');
   await padVoice(voice.wavPath, padded, { tailSec: TAIL_SEC + 0.2 });
   lap('voce', t);
+  const vt = voice.diagnostics?.timingMs;
+  if (vt) log(`tempi voce: ${r2(times.voce)} s (sintesi ${r2(vt.synth / 1000)} s, trascrizione delle prese ${r2(vt.asr / 1000)} s${voice.diagnostics.asr?.engine ? ` con ${voice.diagnostics.asr.engine}` : ''}, intonazione ${r2((vt.intonation ?? 0) / 1000)} s)`);
 
   // 2) parole con tempi: del provider se ci sono, altrimenti trascrizione
   t = Date.now();
@@ -88,7 +92,9 @@ export async function buildExplainer(script, opts = {}) {
   if (!timed) { timed = await transcribe(padded, { dir: path.join(work, 'asr-voice'), env }); timingSource = 'asr'; }
   const voiceDur = voice.durationMs / 1000 + LEAD_SILENCE_SEC;
   const silences = await detectSilences(padded);
-  const aligned = alignWords(scriptWords(s.scenes), timed, { duration: voiceDur, silences });
+  const shownWords = scriptWords(s.scenes);
+  // voce con testo parlato diverso dal mostrato: si allinea il parlato, i tempi tornano sulle parole dei sottotitoli
+  const aligned = voice.speech?.length ? alignSpoken(shownWords, voice.speech, timed, { duration: voiceDur, silences }) : alignWords(shownWords, timed, { duration: voiceDur, silences });
   const duration = Math.ceil((aligned.words[aligned.words.length - 1].end + TAIL_SEC) * FPS) / FPS;
   log(`allineamento: ${aligned.stats.matched}/${aligned.stats.script} parole (${timingSource}), durata ${r2(duration)} s`);
   lap('allineamento', t);
@@ -108,20 +114,16 @@ export async function buildExplainer(script, opts = {}) {
   // 5) render del video muto
   t = Date.now();
   const silent = path.join(work, 'video-silent.mp4');
-  const workers = opts.workers ?? defaultWorkers(env);
+  const workers = opts.workers === undefined ? defaultWorkers(env) : parseWorkers(opts.workers, 'opts.workers');
   const rr = await runHyperframes(['render', '--quality', 'standard', '--workers', String(workers), '--fps', String(FPS), '-o', silent, '--quiet'], { cwd: proj, env, timeoutMs: 1800000 });
   if (rr.code !== 0 || !existsSync(silent)) throw new Error(`render fallito (exit ${rr.code}): ${(rr.stderr || rr.stdout).slice(-600)}`);
   lap('render', t);
   log(`render: ${times.render} s (${workers} worker)`);
 
-  // 6) audio + mux
+  // 6) audio + mux, e in parallelo i controlli sul DOM e lo scatto della copertina (dipendono solo dal progetto, non dal video finito)
   t = Date.now();
   mkdirSync(out, { recursive: true });
   const videoPath = path.join(out, `${s.id}.mp4`);
-  const mux = await muxAudio({ videoPath: silent, voicePadded: padded, sfxEvents: comp.sfx, durationSec: duration, outPath: videoPath, workDir: work, music });
-  lap('audio', t);
-
-  // 7) copertina dal gancio
   const hookBeats = comp.plan.scenes[0].beats;
   const lastOpt = Array.isArray(hookBeats.optIn) ? Math.max(...hookBeats.optIn) : 0;
   const lastWord = Array.isArray(hookBeats.words) && hookBeats.words.length ? Math.max(...hookBeats.words) : 0;
@@ -132,22 +134,33 @@ export async function buildExplainer(script, opts = {}) {
   const motifBest = Math.max(0, ...['win', 'light', 'stamps', 'drops', 'arrive'].flatMap((k) => [mo[k]].flat()).filter((x) => Number.isFinite(x) && x < hookEnd - 0.4));
   const coverT = Math.min(hookEnd - 0.2, Math.max(1.2, lastWord + 0.5, lastOpt + 1.0, motifBest + 0.3));
   const coverPath = path.join(out, `${s.id}-cover.jpg`);
-  const dom = await runDomChecks(proj, { plan: comp.plan, script: s, coverT, coverPath, env });
-  if (!dom.coverOk) await extractFrame(videoPath, coverT, coverPath);
+  const timedStep = async (key, fn) => { const t1 = Date.now(); try { return await fn(); } finally { times[key] = r2((Date.now() - t1) / 1000); } };
+  const [mux, dom] = await Promise.all([
+    timedStep('audio', () => muxAudio({ videoPath: silent, voicePadded: padded, sfxEvents: comp.sfx, durationSec: duration, outPath: videoPath, workDir: work, music })),
+    timedStep('dom', () => runDomChecks(proj, { plan: comp.plan, script: s, coverT, coverPath, env })),
+  ]);
+  // niente ripiego sul fotogramma del video (può contenere i sottotitoli): se lo scatto dal DOM non c'è, errore bloccante
+  const coverProblem = coverShotProblem(dom, { exists: existsSync(coverPath), bytes: existsSync(coverPath) ? statSync(coverPath).size : 0 });
+  if (coverProblem) throw new Error(coverProblem);
+  log(`audio + controlli DOM in parallelo: ${r2((Date.now() - t) / 1000)} s (audio ${times.audio} s, DOM ${times.dom} s)`);
 
-  // 8) controlli
+  // 8) controlli sul video finito: i filmati (ffmpeg) e la trascrizione (Parakeet) in parallelo, senza toglierne nessuno
   t = Date.now();
-  const vc = await runVideoChecks(videoPath, { fps: FPS });
+  const fixture = voice.provider === 'fixture';
+  const forms = aligned.forms
+    ? aligned.forms.map((f, i) => ({ ...f, at: aligned.forms.length === aligned.words.length ? aligned.words[i].start : undefined }))
+    : shownWords.map((w) => w.norm);
+  const [vc, tr] = await Promise.all([
+    timedStep('controlliVideo', () => runVideoChecks(videoPath, { fps: FPS })),
+    fixture ? null : timedStep('trascrizione', () => runTranscriptionChecks({ forms, words: aligned.words, videoPath, workDir: work, env })),
+  ]);
   const checks = [hfCheck, ...dom.checks, ...vc.checks, checkChartProportions(comp.charts)];
   const cadence = planCadence(comp.events, { from: 0.3, to: comp.plan.outro.start });
   checks.push({ name: 'cadenza eventi (piano)', ok: cadence.ok, advisory: true, detail: `buco massimo ${cadence.worstGapSec} s, un evento maggiore ogni ${cadence.perMajorSec} s`, ...cadence });
-  if (voice.provider === 'fixture') {
-    checks.push({ name: 'ritrascrizione', ok: true, advisory: true, skipped: true, detail: `non eseguita (provider ${voice.provider}: segnale sintetico, non parlato)` });
-  } else {
-    const words = await transcribe(videoPath, { dir: path.join(work, 'asr-final'), env });
-    checks.push(checkTranscription(scriptWords(s.scenes).map((w) => w.norm), words));
-  }
+  if (fixture) checks.push({ name: 'ritrascrizione', ok: true, advisory: true, skipped: true, detail: `non eseguita (provider ${voice.provider}: segnale sintetico, non parlato)` });
+  else checks.push(...tr.checks);
   lap('qa', t);
+  log(`tempi: voce ${times.voce} s, allineamento ${times.allineamento} s, check ${times.check} s, render ${times.render} s, audio ${times.audio} s, DOM ${times.dom} s, filmati ${times.controlliVideo} s, trascrizione ${times.trascrizione ?? 0} s${tr?.asr?.secondOpinion ? ' (con secondo parere Whisper)' : ''}, controlli in parallelo ${times.qa} s`);
   const qa = {
     ...summarize(checks), id: s.id, provider: voice.provider, voice: voice.voice, timingSource, alignment: aligned.stats,
     renderSeconds: times.render, timings: times, totalSeconds: r2((Date.now() - t0) / 1000),
@@ -159,6 +172,8 @@ export async function buildExplainer(script, opts = {}) {
   };
   qa.kitVersion = kitVersion(); qa.hookMotif = comp.plan.scenes[0].data?.motif ?? null; qa.hookType = (comp.plan.scenes[0].data?.n ?? 0) > 0 ? 'quiz' : 'titolo';
   qa.voiceDirection = { version: CONFIG.voice.direction.version, style: CONFIG.voice.direction.style }; qa.coverT = r2(coverT);
+  qa.asr = tr?.asr ?? null; // motore e tempi della trascrizione del video finito (primario, eventuale secondo parere)
+  qa.voiceAsr = voice.diagnostics?.asr ?? null; // motore della trascrizione delle prese durante la sintesi
   const { report: _drop, ...hfLite } = hfCheck;
   qa.checks = qa.checks.map((c) => (c === hfCheck ? hfLite : c));
   writeFileSync(path.join(out, `${s.id}-qa.json`), `${JSON.stringify(qa, null, 2)}\n`);
