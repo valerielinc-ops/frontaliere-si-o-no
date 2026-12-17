@@ -24,6 +24,7 @@ import {
 } from './assistedApplicationConstants.js';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { dispatchAgentWorkflow, draftRefFor, orderRefFor } from './assistedApplicationAutomation.js';
+import { gateSubmitDispatch } from './assistedApplicationSendLimits.js';
 import { SWISS_EGRESS, enqueueLocalDispatch, requiresSwissEgress, swissRunnerOnline } from './assistedApplicationSwissRunner.js';
 import { buildCandidateAutomationEmail, buildOwnerAutomationEmail } from './assistedApplicationAutomationEmails.js';
 import {
@@ -291,6 +292,11 @@ export async function runAutomationEffect(context, deps = {}) {
   const { db, orderId, effect, flow } = context;
   switch (effect.type) {
     case 'dispatch':
+      // A send over a daily limit does not leave: the flow waits (assistedApplicationSendLimits.js), no attempt used.
+      if (effect.mode === 'submit') {
+        const gate = await (deps.sendLimitGate || gateSubmitDispatch)({ db, orderId, flow, nowMs: context.nowMs || Date.now() });
+        if (gate.wait) return { ok: true, deferred: 'send_limit', ...(gate.cause ? { cause: gate.cause, until: gate.until } : {}) };
+      }
       // A Swiss-egress order never goes back to GitHub's network: the portal refuses it there.
       if (requiresSwissEgress(flow)) {
         return (deps.enqueueLocal || enqueueLocalDispatch)({
