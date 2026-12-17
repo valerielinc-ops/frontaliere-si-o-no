@@ -26,7 +26,10 @@ import {
   isAuthoritativeEmptySnapshot,
   markAuthoritativeEmptySnapshot,
 } from './authoritative-empty-snapshot.mjs';
-import { hotelcareerEmptyEmployerPageEvidence } from './hotelcareer-employer-page.mjs';
+import {
+  createResidentialRecordRuntime,
+  hotelcareerEmptyEmployerPageEvidence,
+} from './hotelcareer-employer-page.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -261,4 +264,18 @@ export async function fetchAllBlattersHotelJobs({ fetchListings = fetchJobListin
 
   console.log(`\n📋 Total Blatter's Arosa Hotel jobs discovered: ${jobs.length}`);
   return copySpecFetchMetadata(jobs, listings || []);
+}
+
+/**
+ * Crawl of the residential recorder (registry `scripts/residential/members.json`, family `http`): same
+ * contract as `crawlVereinaklostersForResidentialStore` — the Mac records the plain-GET requests Hotelcareer
+ * serves to a residential IP, with the Jina and browser rescues off, and the VM replays them from the store.
+ */
+export async function crawlBlattersHotelForResidentialStore() {
+  const record = createResidentialRecordRuntime();
+  const jobs = await fetchAllBlattersHotelJobs({
+    fetchListings: () => fetchJobListings({ runtime: record.runtime }),
+  });
+  record.assertClean();
+  return jobs;
 }

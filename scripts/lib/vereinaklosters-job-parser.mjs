@@ -25,7 +25,10 @@ import {
   isAuthoritativeEmptySnapshot,
   markAuthoritativeEmptySnapshot,
 } from './authoritative-empty-snapshot.mjs';
-import { hotelcareerEmptyEmployerPageEvidence } from './hotelcareer-employer-page.mjs';
+import {
+  createResidentialRecordRuntime,
+  hotelcareerEmptyEmployerPageEvidence,
+} from './hotelcareer-employer-page.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -201,14 +204,14 @@ export async function fetchPrimaryJobListings({
   return rows;
 }
 
-async function fetchSecondaryJobListings() {
+async function fetchSecondaryJobListings({ runtime = {} } = {}) {
   // Hotelcareer's Akamai fence has outlived the bounded direct/Jina/browser
   // rescue. local-job is a public regional board that currently republishes
   // Vereina's live Serneus vacancies with full detail pages; the generic
   // prospector still filters the employer and validates every detail before
   // anything can be published. Only consulted when the employer page did not
   // prove a zero itself (see fetchAllVereinaklostersJobs).
-  return runSpecInProduction(VEREINAKLOSTERS_SECONDARY_SPEC);
+  return runSpecInProduction(VEREINAKLOSTERS_SECONDARY_SPEC, runtime);
 }
 
 /**
@@ -347,4 +350,23 @@ export async function fetchAllVereinaklostersJobs({
   if (secondaryListings) return copySpecFetchMetadata(secondaryJobs, secondaryListings);
   if (secondaryError) throw secondaryError;
   return [];
+}
+
+/**
+ * Crawl of the residential recorder (registry `scripts/residential/members.json`, family `http`).
+ *
+ * GCP egress receives Hotelcareer's challenge (Jina and CloakBrowser both fail), a residential Mac gets the
+ * page with a plain GET. The Mac runs this same crawl with the browser and Jina rescues off and records
+ * its requests; the VM then reads them from the store before the network (`residential-store-gate.mjs`),
+ * so neither rescue is reached. A page that is not served cleanly aborts the recording (see
+ * `createResidentialRecordRuntime`): a challenge is never stored as the employer's page.
+ */
+export async function crawlVereinaklostersForResidentialStore() {
+  const record = createResidentialRecordRuntime();
+  const jobs = await fetchAllVereinaklostersJobs({
+    primaryFetchImpl: () => fetchPrimaryJobListings({ runtime: record.runtime }),
+    secondaryFetchImpl: () => fetchSecondaryJobListings({ runtime: record.runtime }),
+  });
+  record.assertClean();
+  return jobs;
 }
