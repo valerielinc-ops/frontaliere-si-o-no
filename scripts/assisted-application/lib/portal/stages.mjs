@@ -13,8 +13,8 @@ const REVIEW_PATH_RE = /^(?:application\/|application)?(?:review|preview|summary
 const PROFILE_CONTINUATION_RE = /(?:already submitted your personal information|(?:account|profile|personal information) (?:has been |was |is )?(?:created|saved|updated)).{0,300}(?:application|apply|review|continue)/i;
 const NOT_SUBMITTED_APPLICATION_RE = new RegExp([
   String.raw`\bapplication\b.{0,120}\b(?:(?:has|was|is)(?:\s+(?:not|n['’]t)|n['’]t)\s+(?:been\s+)?(?:submitted|sent|received|completed)|not\s+(?:yet\s+)?(?:submitted|sent|received|completed))\b`,
-  String.raw`\bbewerbung\b.{0,120}\b(?:nicht|noch nicht)\b.{0,60}\b(?:eingereicht|gesendet|übermittelt|abgeschickt|abgeschlossen)\b`,
-  String.raw`\bcandidatura\b.{0,120}\bnon\b.{0,60}\b(?:inviata|presentata|trasmessa|completata)\b`,
+  String.raw`\bbewerbung\b.{0,120}\b(?:nicht|noch nicht)\b.{0,60}\b(?:eingereicht|gesendet|übermittelt|abgeschickt|abgesendet|versendet|abgeschlossen)\b`,
+  String.raw`\b(?:candidatura|domanda)\b.{0,120}\bnon\b.{0,60}\b(?:inviata|inoltrata|presentata|trasmessa|completata)\b`,
   String.raw`\bcandidature\b.{0,120}\bn['’](?:a pas été|est pas)(?=$|[^\p{L}\p{N}]).{0,60}\b(?:envoyée|soumise|transmise|terminée)(?=$|[^\p{L}\p{N}])`,
 ].join('|'), 'iu');
 const INCOMPLETE_APPLICATION_RE = new RegExp([

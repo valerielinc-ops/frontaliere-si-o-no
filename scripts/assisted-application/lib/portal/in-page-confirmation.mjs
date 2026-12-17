@@ -14,7 +14,7 @@ import { CONFIRM_RE, REFUSED_RE, SUBMIT_RE, hasNewValidationText } from './fill.
 
 // What CONFIRM_RE does not read: the confirmations of employer pages that speak without «your/la tua» before the
 // noun (it is the shared vocabulary, extended here, never copied).
-const IN_PAGE_CONFIRM_EXTRA_RE = /(?:candidatura\s+(?:è|e['’]|e)\s+stata\s+(?:correttamente\s+)?(?:inviata|inoltrata|ricevuta)|grazie\s+per\s+(?:esserti|esservi|essersi)\s+candidat[oae]|bewerbung\s+wurde\s+(?:erfolgreich\s+)?(?:gesendet|übermittelt|versendet|abgeschickt|eingereicht)|vielen\s+dank\s+für\s+(?:ihre|deine)\s+bewerbung|candidature\s+a\s+bien\s+été\s+(?:envoyée|transmise|reçue)|merci\s+(?:de|d['’]\s*)avoir\s+postulé|thank\s+you\s+for\s+(?:applying|your\s+application)|(?:your\s+)?application\s+(?:has\s+been|was)\s+(?:successfully\s+)?(?:submitted|sent|received))/iu;
+const IN_PAGE_CONFIRM_EXTRA_RE = /(?:candidatura\s+(?:è|e['’]|e)\s+stata\s+(?:correttamente\s+)?(?:inviata|inoltrata|ricevuta)|grazie\s+per\s+(?:esserti|esservi|essersi)\s+candidat[oae]|bewerbung\s+wurde\s+(?:erfolgreich\s+)?(?:gesendet|übermittelt|versendet|abgeschickt|abgesendet|eingereicht)|vielen\s+dank\s+für\s+(?:ihre|deine)\s+bewerbung|candidature\s+a\s+bien\s+été\s+(?:envoyée|transmise|reçue)|merci\s+(?:de|d['’]\s*)avoir\s+postulé|thank\s+you\s+for\s+(?:applying|your\s+application)|(?:your\s+)?application\s+(?:has\s+been|was)\s+(?:successfully\s+)?(?:submitted|sent|received))/iu;
 // Contact and application forms that confirm the SEND («Ihre Nachricht wurde erfolgreich gesendet», STA): past
 // tense only, with Unicode word edges (`\b` does not see accents). Futures («wird gesendet», «sera envoyé»),
 // conditionals and negations («konnte nicht gesendet werden») have no past participle after «wurde/a été/è stato»,
@@ -22,7 +22,7 @@ const IN_PAGE_CONFIRM_EXTRA_RE = /(?:candidatura\s+(?:è|e['’]|e)\s+stata\s+(?
 const EDGE_L = '(?<![\\p{L}\\p{N}])';
 const EDGE_R = '(?![\\p{L}\\p{N}])';
 const MESSAGE_SENT_RE = new RegExp(`${EDGE_L}(?:`
-  + '(?:ihre|deine)\\s+(?:nachricht|bewerbung)\\s+wurde\\s+(?:erfolgreich\\s+)?(?:gesendet|versendet|übermittelt|abgeschickt)'
+  + '(?:ihre|deine)\\s+(?:nachricht|bewerbung)\\s+wurde\\s+(?:erfolgreich\\s+)?(?:gesendet|versendet|übermittelt|abgeschickt|abgesendet)'
   + '|(?:erfolgreich\\s+(?:gesendet|versendet|übermittelt))'
   + '|vielen\\s+dank\\s+für\\s+(?:ihre|deine)\\s+(?:nachricht|bewerbung)'
   + '|votre\\s+message\\s+a\\s+bien\\s+été\\s+(?:envoyé|transmis)e?'
