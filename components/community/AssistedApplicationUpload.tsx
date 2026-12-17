@@ -274,7 +274,8 @@ export default function AssistedApplicationUpload({
       }
       if (isAssistedApplicationOrderActive(data)) {
         setStatus('paid');
-        if (!paymentCompletionTracked.current) {
+        // A registered card is not revenue: the purchase is counted when the fee is charged (5.99 €), not before.
+        if (data.paymentStatus === 'paid' && !paymentCompletionTracked.current) {
           paymentCompletionTracked.current = true;
           trackAssistedApplicationCompletionOnce(orderId, {
             ...orderEventContext(data),

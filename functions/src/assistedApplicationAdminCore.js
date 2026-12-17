@@ -36,6 +36,7 @@ import { deleteStored } from './assistedApplicationCvCommit.js';
 import { draftRefFor, flowRefFor } from './assistedApplicationAutomation.js';
 import { isUnconfirmedSubmission, submissionRefFor } from './assistedApplicationSubmissionGuard.js';
 import { runAutomationEffect } from './assistedApplicationAutomationEffects.js';
+import { closeUnsentCharge } from './assistedApplicationSubmissionCharge.js';
 import { readRendererCheck } from './assistedApplicationRendererCheck.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
 import { MAX_CV_IMAGE_INPUT_BYTES, normalizeUploadedCvBuffer } from './lib/imageCvToPdf.js';
@@ -230,6 +231,20 @@ function serializeOrder(doc, cvUrl) {
     currency: boundedString(data.currency || 'eur', 12).toUpperCase(),
     paymentProvider: boundedString(data.paymentProvider || 'stripe', 40) || 'stripe',
     paidAt: timestampToIso(data.paidAt),
+    // «Paga dopo»: the panel sees why an order is waiting for, held from, or past its charge.
+    ...(data.paymentOption ? {
+      paymentOption: boundedString(data.paymentOption, 40),
+      authorizedAt: timestampToIso(data.authorizedAt),
+      submissionCharge: {
+        status: boundedString(data.submissionCharge?.status, 40) || null,
+        attempt: Number(data.submissionCharge?.attempt) || 0,
+        reason: boundedString(data.submissionCharge?.reason, 80) || null,
+        lastError: boundedString(data.submissionCharge?.lastError, 80) || null,
+        dueAt: Number(data.submissionCharge?.dueAt) || null,
+        chargedAt: Number(data.submissionCharge?.chargedAt) || null,
+      },
+      duplicatePayment: Boolean(data.duplicatePayment),
+    } : {}),
     applicantName: optionalString(data.applicantName, 200) || null,
     applicantEmail: optionalString(data.applicantEmail, 320) || null,
     applicantPhone: optionalString(data.applicantPhone, 80) || null,
@@ -662,6 +677,12 @@ async function handleRefund(db, raw, adminEmail) {
   }
   if (order.paymentStatus === 'refunded' || order.submissionStatus === 'refunded') {
     return { status: 200, body: { ok: true, orderId, submissionStatus: 'refunded', alreadyRefunded: true } };
+  }
+  // «Paga dopo»: before the charge nothing was taken, so there is nothing to refund. The pending charge is
+  // cancelled (nothing will be charged, the card is switched off) and the caller is told in so many words.
+  if (order.paymentOption === 'on_submission' && order.paymentStatus === 'authorized' && order.submissionStatus !== 'submitted') {
+    await closeUnsentCharge({ db, orderId, reason: 'refund_requested' });
+    return { status: 200, body: { ok: true, orderId, nothingToRefund: true, paymentStatus: 'authorized', submissionStatus: statusFor(order) } };
   }
   if (order.paymentStatus !== 'paid') {
     throw new AssistedApplicationAdminError('payment_not_refundable', 409);

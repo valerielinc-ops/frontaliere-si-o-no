@@ -217,6 +217,7 @@ const CONCIERGE = 'servizio concierge (application_concierge_services), altra co
 const REVENUE = 'ricavi / conversioni / riconciliazione dei pagamenti';
 const PAID_COMPARISONS: Record<string, { count: number; why: string }> = {
   'components/community/ApplicationConciergePortal.tsx': { count: 2, why: CONCIERGE },
+  'components/community/AssistedApplicationUpload.tsx': { count: 1, why: `${REVENUE} (l'acquisto si conta all'incasso: una carta registrata non è un ricavo)` },
   'components/pages/UserProfile.tsx': { count: 1, why: `${CONCIERGE} (scorciatoia dal profilo)` },
   'firestore.rules': { count: 1, why: 'la regola condivisa: isAssistedApplicationOrderActive (stessa del helper JS)' },
   'storage.rules': { count: 2, why: 'la regola condivisa assistedApplicationOrderActive + caricamento CV del concierge' },

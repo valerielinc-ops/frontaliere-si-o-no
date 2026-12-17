@@ -184,6 +184,7 @@ import { sendEmailCascade as sendAssistedApplicationCascade } from './src/emailC
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './src/assistedApplicationCvCheck.js';
 import { getStorage as getAssistedApplicationStorage } from 'firebase-admin/storage';
 import { resolveCvLink as resolveAssistedApplicationFileLink } from './src/publisherApplicationsCore.js';
+import { handleCreateAssistedApplicationCardSetup } from './src/assistedApplicationCardSetup.js';
 import { purgeExpiredApplicationIntents } from './src/applicationIntentRetention.js';
 import {
   handleGetPermanentEmployers,
@@ -2649,6 +2650,36 @@ export const sumupPaymentTestWebhook = onRequest(
       console.error(
         '[sumupPaymentTestWebhook]',
         error instanceof Error ? error.message : String(error),
+      );
+      res.status(500).json({ ok: false, error: 'internal_error' });
+    }
+  },
+);
+
+// «Paga dopo»: the candidate registers a card (0 € SumUp checkout, 3DS in the payment widget) instead of paying
+// now; 5.99 € is charged once, after the application was sent. Same authentication, CORS and region as the
+// checkout. Remote Config `ASSISTED_APPLICATION_PAY_ON_SUBMISSION` (`on`) gates new registrations only.
+export const createAssistedApplicationCardSetup = onRequest(
+  {
+    region: 'europe-west6',
+    memory: '256MiB',
+    timeoutSeconds: 60,
+    cors: [
+      'https://frontaliereticino.ch',
+      'https://www.frontaliereticino.ch',
+      'https://frontaliere-ticino.web.app',
+      'https://frontaliere-ticino.firebaseapp.com',
+      /^http:\/\/localhost(:\d+)?$/,
+    ],
+  },
+  async (req, res) => {
+    try {
+      const { status, body } = await handleCreateAssistedApplicationCardSetup(req);
+      res.status(status).json(body);
+    } catch (error) {
+      console.error(
+        '[createAssistedApplicationCardSetup]',
+        error instanceof Error ? error.name : 'error',
       );
       res.status(500).json({ ok: false, error: 'internal_error' });
     }

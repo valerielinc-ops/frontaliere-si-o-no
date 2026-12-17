@@ -74,6 +74,7 @@ import { getRemoteConfigValue } from './remoteConfigSecrets.js';
 import { loadRunnerAnswerContext, orderQuestionAnswerContext } from './assistedApplicationAnswerEvidence.js';
 import { candidateAnswerHistoryState, ORDER_QUESTION_ANSWER_EVIDENCE_VERSION } from './assistedApplicationCandidateEdits.js';
 import { holdUnservedLocalDispatches } from './assistedApplicationSwissRunner.js';
+import { closeUnsentCharge, runSubmissionChargeCycle } from './assistedApplicationSubmissionCharge.js';
 
 import { AUTOMATION_FLAG_KEY, parseAutomationFlag } from './assistedApplicationAutomationFlag.js';
 export { AUTOMATION_FLAG_KEY, parseAutomationFlag } from './assistedApplicationAutomationFlag.js';
@@ -1156,12 +1157,15 @@ export async function sweepStaleCandidateOrders({ db, runEffect, nowMs = Date.no
     try {
       const order = doc.data() || {};
       if (!isAssistedApplicationOrderActive(order) || order.cvStorageKey || order.automationState || order.candidateStaleArchivedAt) continue;
-      const paidMs = orderTimestampMs(order.paidAt);
+      // A card-registered («paga dopo») order has no `paidAt`: its clock starts when the card was registered.
+      const paidMs = orderTimestampMs(order.paidAt) || orderTimestampMs(order.authorizedAt);
       if (!paidMs || nowMs - paidMs < CANDIDATE_STALE_ARCHIVE_AFTER_MS) continue;
       await doc.ref.set({
         candidateStaleArchivedAt: nowMs,
         automationUpdatedAt: FieldValue.serverTimestamp(),
       }, { merge: true });
+      // Archived without ever being sent: nothing will be charged, the card goes off.
+      if (order.paymentOption === 'on_submission') await closeUnsentCharge({ db, orderId: doc.id, reason: 'stale_archived', nowMs });
       cvArchived += 1;
     } catch (error) {
       failed += 1;
@@ -1229,6 +1233,16 @@ export async function runAutomationSweep({ db, runEffect, nowMs = Date.now(), po
       summary.failed += 1;
       console.error('[assistedApplicationAutomation] refund retry failed for order', doc.id, error instanceof Error ? error.message : String(error));
     }
+  }
+  // «Paga dopo»: the orders that went out are charged once, those that never will are closed, cards switched
+  // off. Before the posting looks below, which can take most of this sweep's time. Never throws.
+  try {
+    const charges = await runSubmissionChargeCycle({ db, nowMs });
+    if (charges.errors) summary.failed += charges.errors;
+    if (charges.charged) summary.charges = charges.charged;
+  } catch (error) {
+    summary.failed += 1;
+    console.error('[assistedApplicationAutomation] submission charge cycle failed', error instanceof Error ? error.message : String(error));
   }
   // The ads of the orders about to be reminded, looked at together before any tick (closedPostingsAmong).
   const closedPostings = postingClosed

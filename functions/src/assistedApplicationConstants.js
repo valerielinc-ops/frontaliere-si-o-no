@@ -78,6 +78,18 @@ export function canStartAssistedApplicationWork(order) {
   return isAssistedApplicationOrderActive(order) && order.paymentStatus !== 'charge_failed';
 }
 
+/**
+ * «Paga dopo» (pay when the application is sent). The 2.99 € at checkout becomes 5.99 € charged once, on the
+ * saved card, after the application went out. Remote Config `ASSISTED_APPLICATION_PAY_ON_SUBMISSION` (`on`,
+ * anything else is off) only gates NEW card registrations: orders already authorized are charged either way.
+ */
+export const ASSISTED_APPLICATION_PAY_ON_SUBMISSION_RC_KEY = 'ASSISTED_APPLICATION_PAY_ON_SUBMISSION';
+export const ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS = 599;
+/** Orders a candidate may hold authorized and not yet sent at the same time. */
+export const ASSISTED_APPLICATION_ON_SUBMISSION_MAX_OPEN = 2;
+/** Card token and SumUp customer of an authorized order: Admin SDK only (`allow read, write: if false`). */
+export const ASSISTED_APPLICATION_PAYMENT_SECRETS_COLLECTION = 'assisted_application_payment_secrets';
+
 /** Keep each pending order bound to the amount its checkout originally quoted. */
 export function assistedApplicationExpectedAmountCents(order) {
   const expected = Number(order?.expectedAmountCents);
@@ -109,6 +121,14 @@ export const ASSISTED_APPLICATION_EVENT_TYPES = Object.freeze([
   'manual_submission_completed',
   'manual_submission_blocked',
   'refund_issued',
+  // «Paga dopo» (assistedApplicationSubmissionCharge.js): card registered, the charge after sending, and why not.
+  'payment_authorized',
+  'charge_succeeded',
+  'charge_attempt_failed',
+  'charge_failed',
+  'charge_held',
+  'charge_not_due',
+  'duplicate_payment_detected',
   // Automated flow (assistedApplicationAutomation.js): one entry per transition,
   // plus the owner's edits of the AI draft and a CV she uploads for the customer.
   'automation_transition',
