@@ -178,6 +178,80 @@ describe('flushSpontaneousChannels', () => {
   });
 });
 
+describe('lastSeenAt e titoli multipli', () => {
+  const setup = () => {
+    const dir = path.join(tmpRoot(), 'by-crawler');
+    return { dir, file: path.join(dir, 'clinica-esempio.json'), buffer: createSightingBuffer() };
+  };
+  const readRecord = (file: string) => JSON.parse(fs.readFileSync(file, 'utf8')).channels[0];
+
+  it('lastSeenAt si imposta al primo avvistamento dal feed e si aggiorna solo se ha piu\' di 7 giorni', () => {
+    const { dir, file, buffer } = setup();
+    recordSpontaneousChannel(sighting(), { buffer });
+    flushSpontaneousChannels('clinica-esempio', { dir, now: NOW, buffer });
+    expect(readRecord(file).lastSeenAt).toBe(NOW.toISOString());
+    const before = fs.readFileSync(file, 'utf8');
+
+    recordSpontaneousChannel(sighting(), { buffer });
+    expect(flushSpontaneousChannels('clinica-esempio', { dir, now: daysAfter(NOW.toISOString(), 7), buffer }).written).toBe(false);
+    expect(fs.readFileSync(file, 'utf8')).toBe(before);
+
+    const later = daysAfter(NOW.toISOString(), 8);
+    recordSpontaneousChannel(sighting(), { buffer });
+    expect(flushSpontaneousChannels('clinica-esempio', { dir, now: later, buffer }).written).toBe(true);
+    expect(readRecord(file).lastSeenAt).toBe(later.toISOString());
+    expect(readRecord(file).firstSeenAt).toBe(NOW.toISOString());
+  });
+
+  it('una voce ripresa dalla slice e non vista nel feed entra nel canale con lastSeenAt vuoto e non lo aggiorna', () => {
+    const { dir, file, buffer } = setup();
+    recordSpontaneousChannel(sighting({ seenInFeed: false }), { buffer });
+    flushSpontaneousChannels('clinica-esempio', { dir, now: NOW, buffer });
+    expect(readRecord(file)).toMatchObject({ employerKey: 'clinica-esempio-sa', lastSeenAt: null, status: CHANNEL_STATUS.PENDING });
+
+    recordSpontaneousChannel(sighting({ seenInFeed: false }), { buffer });
+    expect(flushSpontaneousChannels('clinica-esempio', { dir, now: daysAfter(NOW.toISOString(), 30), buffer }).written).toBe(false);
+    expect(readRecord(file).lastSeenAt).toBeNull();
+
+    recordSpontaneousChannel(sighting(), { buffer });
+    flushSpontaneousChannels('clinica-esempio', { dir, now: daysAfter(NOW.toISOString(), 31), buffer });
+    expect(readRecord(file).lastSeenAt).toBe(daysAfter(NOW.toISOString(), 31).toISOString());
+  });
+
+  it('un datore con piu\' voci per ruolo e regione: un solo record, il titolo piu\' generico, sempre lo stesso', () => {
+    const { dir, file, buffer } = setup();
+    const titles: Array<[string, string]> = [
+      ['Spontanbewerbung Kundenberater Region Bern', 'https://jobs.clinica-esempio.example/apply/1'],
+      ['Spontanbewerbung', 'https://jobs.clinica-esempio.example/apply/9'],
+      ['Spontanbewerbung Kundenberater Region Tessin', 'https://jobs.clinica-esempio.example/apply/2'],
+    ];
+    for (const [title, url] of titles) recordSpontaneousChannel(sighting({ title, url }), { buffer });
+    flushSpontaneousChannels('clinica-esempio', { dir, now: NOW, buffer });
+    expect(readRecord(file).url).toBe('https://jobs.clinica-esempio.example/apply/9');
+    expect(readRecord(file).titleLang).toBe('de');
+
+    // solo titoli per ruolo: vince sempre lo stesso, qualunque sia l'ordine del feed
+    const a = createSightingBuffer();
+    const b = createSightingBuffer();
+    const roles = titles.filter(([title]) => title !== 'Spontanbewerbung');
+    for (const [title, url] of roles) recordSpontaneousChannel(sighting({ title, url }), { buffer: a });
+    for (const [title, url] of [...roles].reverse()) recordSpontaneousChannel(sighting({ title, url }), { buffer: b });
+    expect(pendingSpontaneousSightings({ buffer: a })[0].url).toBe(pendingSpontaneousSightings({ buffer: b })[0].url);
+  });
+
+  it('i giri successivi non cambiano il link ne\' riscrivono il file, anche se il feed alterna i titoli', () => {
+    const { dir, file, buffer } = setup();
+    recordSpontaneousChannel(sighting({ title: 'Spontanbewerbung Pflege Bern', url: 'https://jobs.clinica-esempio.example/apply/2' }), { buffer });
+    flushSpontaneousChannels('clinica-esempio', { dir, now: NOW, buffer });
+    const before = fs.readFileSync(file, 'utf8');
+    for (const [title, url] of [['Spontanbewerbung Pflege Basel', 'https://jobs.clinica-esempio.example/apply/1'], ['Spontanbewerbung', 'https://jobs.clinica-esempio.example/apply/0']]) {
+      recordSpontaneousChannel(sighting({ title, url }), { buffer });
+      expect(flushSpontaneousChannels('clinica-esempio', { dir, now: daysAfter(NOW.toISOString(), 2), buffer }).written).toBe(false);
+    }
+    expect(fs.readFileSync(file, 'utf8')).toBe(before);
+  });
+});
+
 describe('verifica e scadenza', () => {
   const pending = {
     employerKey: 'clinica-esempio-sa',
@@ -186,6 +260,7 @@ describe('verifica e scadenza', () => {
     verifyFailures: 0,
     lastCheckedAt: null,
     lastVerifiedAt: null,
+    lastSeenAt: null as string | null,
   };
 
   it('200 con una pagina che parla di candidatura spontanea = active', async () => {
@@ -196,12 +271,44 @@ describe('verifica e scadenza', () => {
       status: CHANNEL_STATUS.ACTIVE,
       lastVerifiedAt: NOW.toISOString(),
       verifyFailures: 0,
+      evidence: 'page',
     });
   });
 
-  it('una pagina senza candidatura spontanea o un 404 sono fallimenti veri', async () => {
-    expect((await verifyChannelUrl(pending.url, { fetchImpl: async () => htmlResponse(200, '<h1>Home</h1>', pending.url) })).outcome).toBe('failed');
-    expect((await verifyChannelUrl(pending.url, { fetchImpl: async () => htmlResponse(404, 'x', pending.url) })).outcome).toBe('failed');
+  it('una pagina che non menziona la candidatura spontanea (JavaScript, login) e\' inconcludente, non un fallimento', async () => {
+    const shell = '<html><body><div id="root"></div><script src="/app.js"></script></body></html>';
+    expect(await verifyChannelUrl(pending.url, { fetchImpl: async () => htmlResponse(200, shell, pending.url) }))
+      .toMatchObject({ outcome: 'inconclusive', reason: 'page-without-mention' });
+    expect((await verifyChannelUrl(pending.url, { fetchImpl: async () => htmlResponse(200, '<title>Karrierechancen: Anmelden</title>', 'https://career2.successfactors.eu/career?x=1') })).outcome).toBe('inconclusive');
+  });
+
+  it.each([401, 403])('HTTP %i e\' inconcludente', async (status) => {
+    expect(await verifyChannelUrl(pending.url, { fetchImpl: async () => htmlResponse(status, 'x', pending.url) }))
+      .toMatchObject({ outcome: 'inconclusive' });
+  });
+
+  it.each([400, 404, 410])('HTTP %i e\' una prova negativa', async (status) => {
+    expect(await verifyChannelUrl(pending.url, { fetchImpl: async () => htmlResponse(status, 'x', pending.url) }))
+      .toMatchObject({ outcome: 'failed', reason: `http-${status}` });
+  });
+
+  it('un redirect alla home del dominio e\' una prova negativa; la home rimasta home no', async () => {
+    const toHome = async () => htmlResponse(200, 'Benvenuti', 'https://jobs.clinica-esempio.example/');
+    expect(await verifyChannelUrl(pending.url, { fetchImpl: toHome })).toMatchObject({ outcome: 'failed', reason: 'redirect-to-home' });
+    const homeStays = 'https://jobs.clinica-esempio.example/';
+    expect((await verifyChannelUrl(homeStays, { fetchImpl: async () => htmlResponse(200, 'Candidatura spontanea', homeStays) })).outcome).toBe('ok');
+  });
+
+  it.each([
+    ['it', 'Questa offerta non e\' piu\' disponibile. Candidatura spontanea'],
+    ['it', 'Offerta chiusa'],
+    ['de', 'Diese Stelle ist leider nicht mehr verfügbar. Spontanbewerbung'],
+    ['fr', 'Cette offre n\'est plus disponible. Candidature spontanée'],
+    ['en', 'This position has been filled. Spontaneous application'],
+    ['en', 'The job is no longer available'],
+  ])('una pagina che dice offerta chiusa (%s) e\' una prova negativa', async (_lang, text) => {
+    expect(await verifyChannelUrl(pending.url, { fetchImpl: async () => htmlResponse(200, `<p>${text}</p>`, pending.url) }))
+      .toMatchObject({ outcome: 'failed', reason: 'offer-closed' });
   });
 
   it('un redirect verso un aggregatore o fuori da https non vale', async () => {
@@ -226,9 +333,50 @@ describe('verifica e scadenza', () => {
     expect(twice).toMatchObject({ status: CHANNEL_STATUS.INACTIVE, verifyFailures: 2 });
   });
 
+  it('inconcludente + voce vista nel feed da non piu\' di 21 giorni = active con evidenza feed', () => {
+    const seen = { ...pending, lastSeenAt: daysAfter(NOW.toISOString(), -21).toISOString() };
+    expect(applyVerification(seen, { outcome: 'inconclusive', reason: 'page-without-mention' }, { now: NOW })).toMatchObject({
+      status: CHANNEL_STATUS.ACTIVE,
+      evidence: 'feed',
+      lastVerifiedAt: NOW.toISOString(),
+      verifyFailures: 0,
+    });
+  });
+
+  it('inconcludente + avvistamento piu\' vecchio di 21 giorni (o mai visto nel feed) = pending, non pubblicato e non un fallimento', () => {
+    const stale = { ...pending, status: CHANNEL_STATUS.ACTIVE, evidence: 'feed', verifyFailures: 0, lastSeenAt: new Date(daysAfter(NOW.toISOString(), -22)).toISOString() };
+    const demoted = applyVerification(stale, { outcome: 'inconclusive', reason: 'page-without-mention' }, { now: NOW });
+    expect(demoted).toMatchObject({ status: CHANNEL_STATUS.PENDING, evidence: null, verifyFailures: 0 });
+    const neverSeen = applyVerification(pending, { outcome: 'inconclusive', reason: 'page-without-mention' }, { now: NOW });
+    expect(neverSeen).toMatchObject({ status: CHANNEL_STATUS.PENDING, verifyFailures: 0 });
+    expect(buildCompactChannels([{ channels: [demoted, neverSeen] }]).count).toBe(0);
+  });
+
+  it('due inconcludenti non portano mai a inactive; due prove negative si', () => {
+    let record: Record<string, unknown> = { ...pending };
+    for (let i = 0; i < 4; i += 1) record = applyVerification(record as typeof pending, { outcome: 'inconclusive', reason: 'x' }, { now: daysAfter(NOW.toISOString(), i) });
+    expect(record).toMatchObject({ status: CHANNEL_STATUS.PENDING, verifyFailures: 0 });
+    const failed = { outcome: 'failed' as const, reason: 'http-404' };
+    record = applyVerification(record as typeof pending, failed, { now: daysAfter(NOW.toISOString(), 5) });
+    record = applyVerification(record as typeof pending, failed, { now: daysAfter(NOW.toISOString(), 6) });
+    expect(record).toMatchObject({ status: CHANNEL_STATUS.INACTIVE, verifyFailures: 2 });
+  });
+
+  it('scadenza dopo un esito inconcludente: aspetta un nuovo avvistamento o 30 giorni; con evidenza feed ricontrolla dopo 7', () => {
+    const checked = NOW.toISOString();
+    const inconclusive = { ...pending, lastCheckedAt: checked, lastOutcome: 'inconclusive', lastSeenAt: daysAfter(checked, -30).toISOString() };
+    expect(isVerificationDue(inconclusive, { now: daysAfter(checked, 2) })).toBe(false);
+    expect(isVerificationDue({ ...inconclusive, lastSeenAt: daysAfter(checked, 1).toISOString() }, { now: daysAfter(checked, 2) })).toBe(true);
+    expect(isVerificationDue(inconclusive, { now: daysAfter(checked, 30) })).toBe(true);
+    const viaFeed = { ...inconclusive, status: CHANNEL_STATUS.ACTIVE, evidence: 'feed', lastSeenAt: checked };
+    expect(isVerificationDue(viaFeed, { now: daysAfter(checked, 6) })).toBe(false);
+    expect(isVerificationDue(viaFeed, { now: daysAfter(checked, 7) })).toBe(true);
+    expect(isVerificationDue({ ...viaFeed, evidence: 'page' }, { now: daysAfter(checked, 7) })).toBe(false);
+  });
+
   it('scadenza: pending subito, active dopo 30 giorni, dopo un fallimento dopo 24 ore, inactive mai', () => {
     expect(isVerificationDue(pending, { now: NOW })).toBe(true);
-    const active = { ...pending, status: CHANNEL_STATUS.ACTIVE, lastVerifiedAt: NOW.toISOString(), lastCheckedAt: NOW.toISOString() };
+    const active = { ...pending, status: CHANNEL_STATUS.ACTIVE, evidence: 'page', lastOutcome: 'ok', lastVerifiedAt: NOW.toISOString(), lastCheckedAt: NOW.toISOString() };
     expect(isVerificationDue(active, { now: daysAfter(NOW.toISOString(), 29) })).toBe(false);
     expect(isVerificationDue(active, { now: daysAfter(NOW.toISOString(), 30) })).toBe(true);
     const failedOnce = { ...active, verifyFailures: 1 };
@@ -266,7 +414,8 @@ describe('file compatto', () => {
   const rec = (overrides: Record<string, unknown>) => ({
     employerKey: 'alfa-sa', companyKey: 'alfa', company: 'Alfa SA', url: 'https://alfa.example/spontanea', canton: 'TI',
     location: '', titleLang: 'it', sourceCrawler: 'a', firstSeenAt: NOW.toISOString(), lastVerifiedAt: NOW.toISOString(),
-    status: CHANNEL_STATUS.ACTIVE, verifyFailures: 0, lastCheckedAt: NOW.toISOString(), ...overrides,
+    status: CHANNEL_STATUS.ACTIVE, verifyFailures: 0, lastCheckedAt: NOW.toISOString(),
+    evidence: 'page', lastSeenAt: NOW.toISOString(), ...overrides,
   });
 
   it('un record per datore, solo canali active, senza campi interni', () => {
@@ -277,6 +426,22 @@ describe('file compatto', () => {
     expect(compact.count).toBe(1);
     expect(compact.channels[0]).toMatchObject({ employerKey: 'alfa-sa', sourceCrawler: 'a', status: 'active' });
     expect(compact.channels[0]).not.toHaveProperty('verifyFailures');
+  });
+
+  it('porta evidence e lastSeenAt, cosi\' il sito decide; la conferma della pagina batte l\'evidenza del feed', () => {
+    const seen = daysAfter(NOW.toISOString(), -2).toISOString();
+    const compact = buildCompactChannels([
+      { channels: [rec({ employerKey: 'solo-feed-sa', evidence: 'feed', lastSeenAt: seen }), rec({ evidence: 'feed', sourceCrawler: 'b', lastSeenAt: seen })] },
+      { channels: [rec({ sourceCrawler: 'a', evidence: 'page', lastVerifiedAt: '2027-01-01T00:00:00.000Z' })] },
+    ]);
+    expect(compact.channels.map((c: { employerKey: string; evidence: string; lastSeenAt: string | null }) => [c.employerKey, c.evidence, c.lastSeenAt])).toEqual([
+      ['alfa-sa', 'page', NOW.toISOString()],
+      ['solo-feed-sa', 'feed', seen],
+    ]);
+  });
+
+  it('un canale active per feed senza data di avvistamento non si pubblica', () => {
+    expect(buildCompactChannels([{ channels: [rec({ evidence: 'feed', lastSeenAt: null })] }]).count).toBe(0);
   });
 
   it('lo script scrive il file compatto e non sostituisce un file pubblicato con uno vuoto per assenza di sidecar', async () => {
@@ -401,8 +566,21 @@ describe('i crawler: la voce spontanea va al canale e non fra i posti', () => {
 
     expect(result.merged.map((j: { title: string }) => j.title)).toEqual(['Infermiere 80%']);
     expect(pendingSpontaneousSightings()).toEqual([
-      expect.objectContaining({ employerKey: 'casa-esempio-sa', url: 'https://careers.casa-esempio.example/job/a1' }),
+      expect.objectContaining({ employerKey: 'casa-esempio-sa', url: 'https://careers.casa-esempio.example/job/a1', seenInFeed: true }),
     ]);
+
+    // Stessa voce, ma gia' nella slice salvata e assente dal feed di questo giro: entra nel
+    // canale senza essere stata vista nel feed, quindi lastSeenAt resta vuoto.
+    resetSpontaneousSightings();
+    const stored = job('Candidatura spontanea', 'a1');
+    const merged = mergeAndDeduplicate([stored], [job('Infermiere 80%', 'a2')], cfg);
+    expect(merged.merged.map((j: { title: string }) => j.title)).toEqual(['Infermiere 80%']);
+    expect(pendingSpontaneousSightings()).toEqual([
+      expect.objectContaining({ employerKey: 'casa-esempio-sa', seenInFeed: false }),
+    ]);
+    const dir = path.join(tmpRoot(), 'by-crawler');
+    flushSpontaneousChannels('casa-esempio', { dir, now: NOW });
+    expect(JSON.parse(fs.readFileSync(path.join(dir, 'casa-esempio.json'), 'utf8')).channels[0]).toMatchObject({ lastSeenAt: null, status: CHANNEL_STATUS.PENDING });
     delete process.env.SLUG_REGISTRY_PATH_OVERRIDE;
   });
 });

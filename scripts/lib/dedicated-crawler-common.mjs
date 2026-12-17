@@ -10359,6 +10359,9 @@ export function mergeAndDeduplicate(existingJobs, incomingJobs, qualityCfg, opti
         url: job?.url,
         location: job?.location,
         sourceCrawler: resolveJobCompanyKey(job),
+        // An entry already in the stored slice that this run's feed did not carry is
+        // still a channel, but it was not seen in the feed: lastSeenAt stays empty.
+        seenInFeed: seenIncoming.has(mergeFingerprint(job)) || job?.crawledAt === nowIsoTs,
       });
     }
     for (const reason of new Set(reasons)) {

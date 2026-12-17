@@ -20,10 +20,15 @@
  *  - un sidecar non si riduce mai per assenza: una voce che non compare piu' nel
  *    feed non la toglie nessuno, la toglie solo la verifica (due fallite =
  *    `inactive`), quindi un feed vuoto o guasto non cancella niente;
- *  - la verifica (https 200 + pagina che parla di candidatura spontanea) si fa
- *    ogni 30 giorni, una richiesta alla volta e a ritmo basso. Un errore di
- *    rete, un 429 o un 5xx non contano come fallimento: la causa e' transitoria
- *    e si ritenta dopo 24 ore.
+ *  - la verifica (https 200, host ammesso dopo i redirect) si fa ogni 30 giorni,
+ *    una richiesta alla volta e a ritmo basso. Una pagina che conferma vale
+ *    `active` con evidenza `page`; una pagina che non dice ne' si' ne' no
+ *    (JavaScript, login, 401/403) e' `inconclusive`: vale `active` con evidenza
+ *    `feed` solo se il crawler ha visto la voce nel feed del datore da non piu'
+ *    di 21 giorni (`lastSeenAt`), altrimenti resta `pending`. Solo le prove
+ *    negative vere (404/410 e altri 4xx, redirect fuori host o alla home, pagina
+ *    che dice l'offerta chiusa) sono `failed`, e due = `inactive`. Rete, 429 e
+ *    5xx sono transitori: non contano e si ritenta dopo 24 ore.
  *
  * Il modulo non importa nulla di pesante (solo fs/path e due piccoli moduli di
  * libreria): lo raggiungono anche il writer di slice e il codice comune dei
@@ -43,6 +48,15 @@ export const VERIFY_INTERVAL_DAYS = 30;
 export const MAX_FAILED_VERIFICATIONS = 2;
 /** Attesa prima di ritentare dopo un esito negativo o transitorio. */
 export const VERIFY_RETRY_AFTER_HOURS = 24;
+/** `lastSeenAt` si riscrive solo se quello salvato ha piu' di tanti giorni: niente riscritture a ogni giro. */
+export const LAST_SEEN_REFRESH_DAYS = 7;
+/**
+ * Una pagina che non conferma (JavaScript, login) vale `active` solo se il
+ * crawler ha visto la voce nel feed del datore da non piu' di tanti giorni.
+ */
+export const FEED_EVIDENCE_MAX_AGE_DAYS = 21;
+/** Un canale `active` per sola evidenza del feed si ricontrolla piu' spesso. */
+const FEED_EVIDENCE_RECHECK_DAYS = LAST_SEEN_REFRESH_DAYS;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
@@ -94,6 +108,22 @@ const SPONTANEOUS_PAGE_RE = new RegExp(
 /** True se il testo di una pagina parla di candidatura spontanea. */
 export function pageMentionsSpontaneousApplication(text = '') {
   return SPONTANEOUS_PAGE_RE.test(String(text || ''));
+}
+
+/** Pagina che dice di per se' che l'offerta e' chiusa o non piu' disponibile (it/de/fr/en): prova negativa. */
+const OFFER_CLOSED_RE = new RegExp([
+  /non\s+(?:è|e'?)\s+pi(?:ù|u'?)\s+disponibile|non\s+pi(?:ù|u'?)\s+disponibile/,
+  /offerta\s+(?:chiusa|scaduta|non\s+pi(?:ù|u'?)\s+attiva)|annuncio\s+(?:chiuso|scaduto)|posizione\s+(?:chiusa|già\s+coperta)/,
+  /nicht\s+mehr\s+(?:verfügbar|aktuell|online)|stelle\s+(?:ist\s+)?(?:bereits\s+)?besetzt/,
+  /(?:anzeige|ausschreibung|stellenanzeige)\s+(?:ist\s+)?(?:abgelaufen|beendet|geschlossen)/,
+  /(?:n['’]est|n['’]êtes)\s+plus\s+disponible|offre\s+(?:expirée|close|n['’]est\s+plus)|poste\s+(?:déjà\s+)?pourvu|annonce\s+(?:expirée|close)/,
+  /no\s+longer\s+(?:available|accepting\s+applications|active)/,
+  /(?:position|job|vacancy|posting)\s+(?:has\s+been\s+|is\s+)?(?:filled|closed|expired)|this\s+(?:position|job|offer)\s+(?:is\s+)?(?:closed|expired)/,
+].map((re) => re.source).join('|'), 'i');
+
+/** True se il testo dice che l'offerta e' chiusa. */
+export function pageSaysOfferClosed(text = '') {
+  return OFFER_CLOSED_RE.test(String(text || ''));
 }
 
 /** Lingua del titolo di una voce spontanea, dal vocabolario che l'ha riconosciuta ('' se non lo si capisce). */
@@ -172,7 +202,30 @@ export function normalizeSighting(entry = {}) {
     titleLang: /^(?:it|en|de|fr)$/.test(String(entry.titleLang || '')) ? String(entry.titleLang) : titleLangOf(title),
     title,
     sourceCrawler,
+    // false = voce ripresa dalla slice gia' salvata e non dal feed di questo giro
+    seenInFeed: entry.seenInFeed !== false,
   };
+}
+
+/**
+ * Quanto un titolo e' specifico: i caratteri che restano tolto il vocabolario
+ * della candidatura spontanea («Candidatura spontanea» = 0, «Spontanbewerbung
+ * als Assistenzarzt» = piu'). Fra i titoli dello stesso datore si preferisce il
+ * piu' generico.
+ */
+export function titleSpecificity(title = '') {
+  return String(title || '')
+    .replace(SPONTANEOUS_APPLICATION_RE, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim().length;
+}
+
+/** Ordine totale e stabile fra due avvistamenti dello stesso datore: vince il primo. */
+function isPreferredSighting(a, b) {
+  const bySpecificity = titleSpecificity(a.title) - titleSpecificity(b.title);
+  if (bySpecificity !== 0) return bySpecificity < 0;
+  if (a.url !== b.url) return a.url < b.url;
+  return a.title <= b.title;
 }
 
 // ── Avvistamenti in memoria ──────────────────────────────────────────────
@@ -187,19 +240,30 @@ export function createSightingBuffer() {
 /**
  * Annota una voce spontanea scartata. Non scrive nulla: la scrittura la fa
  * `flushSpontaneousChannels`. Per lo stesso crawler e datore tiene un solo
- * avvistamento (a parita' vince l'URL minore, cosi' l'esito non dipende
- * dall'ordine del feed). Restituisce true se la voce e' stata annotata.
+ * avvistamento (titolo piu' generico, poi URL minore). `seenInFeed: false`
+ * segna una voce che arriva dalla slice gia' salvata e non dal feed del giro: non
+ * aggiorna `lastSeenAt`. Restituisce true se la voce e' stata annotata.
  */
 export function recordSpontaneousChannel(entry, { buffer = defaultBuffer } = {}) {
   const sighting = normalizeSighting(entry);
   if (!sighting) return false;
   const key = `${sighting.sourceCrawler}\u0000${sighting.employerKey}`;
   const previous = buffer.get(key);
-  if (!previous || sighting.url < previous.url) {
-    buffer.set(key, previous ? { ...sighting, canton: sighting.canton || previous.canton } : sighting);
-  } else if (!previous.canton && sighting.canton) {
-    previous.canton = sighting.canton;
+  if (!previous) {
+    buffer.set(key, sighting);
+    return true;
   }
+  // Un solo avvistamento per datore: il titolo piu' generico, poi l'URL minore, cosi'
+  // l'esito non dipende dall'ordine del feed. La prova «visto nel feed» si somma.
+  const winner = isPreferredSighting(sighting, previous) ? sighting : previous;
+  const loser = winner === sighting ? previous : sighting;
+  buffer.set(key, {
+    ...winner,
+    canton: winner.canton || loser.canton,
+    location: winner.location || loser.location,
+    titleLang: winner.titleLang || loser.titleLang,
+    seenInFeed: winner.seenInFeed || loser.seenInFeed,
+  });
   return true;
 }
 
@@ -243,9 +307,16 @@ function isRecheckAgeReached(record, nowMs) {
 
 /**
  * Fonde gli avvistamenti nei record esistenti. Non toglie mai un record per
- * assenza. Un record `inactive` rivisto nel feed con lo stesso link torna
- * `pending` solo se l'ultimo controllo ha piu' di 30 giorni; con un link
- * diverso riparte da `pending`.
+ * assenza e non cambia il link di un datore gia' noto (niente alternanza fra i
+ * titoli per ruolo di un giro e dell'altro): il link cambia solo se il record era
+ * `inactive` e il feed ne mostra uno diverso.
+ *
+ * `lastSeenAt` dice «il crawler ha letto questa voce dal feed del datore» e si
+ * aggiorna solo con un avvistamento dal feed (`seenInFeed`), e solo se quello
+ * salvato ha piu' di 7 giorni: i sidecar non si riscrivono a ogni giro. Una voce
+ * ripresa dalla slice gia' salvata lascia `lastSeenAt` com'e' (vuoto, se nuova).
+ * Un record `inactive` rivisto nel feed con lo stesso link torna `pending` solo
+ * se l'ultimo controllo ha piu' di 30 giorni.
  */
 export function mergeSightingsIntoChannels(existing, sightings, { now = new Date() } = {}) {
   const nowIso = toIso(now);
@@ -265,23 +336,39 @@ export function mergeSightingsIntoChannels(existing, sightings, { now = new Date
         titleLang: sighting.titleLang,
         sourceCrawler: sighting.sourceCrawler,
         firstSeenAt: nowIso,
+        lastSeenAt: sighting.seenInFeed ? nowIso : null,
         lastCheckedAt: null,
         lastVerifiedAt: null,
+        lastOutcome: null,
+        evidence: null,
         verifyFailures: 0,
         status: CHANNEL_STATUS.PENDING,
       });
       changed = true;
       continue;
     }
-    if (previous.status === CHANNEL_STATUS.INACTIVE) {
-      if (previous.url !== sighting.url) {
-        Object.assign(previous, {
-          url: sighting.url, lastCheckedAt: null, lastVerifiedAt: null, verifyFailures: 0, status: CHANNEL_STATUS.PENDING,
-        });
+    if (sighting.seenInFeed) {
+      const seen = Date.parse(previous.lastSeenAt || '');
+      if (!Number.isFinite(seen) || nowMs - seen > LAST_SEEN_REFRESH_DAYS * DAY_MS) {
+        previous.lastSeenAt = nowIso;
         changed = true;
-      } else if (isRecheckAgeReached(previous, nowMs)) {
-        Object.assign(previous, { verifyFailures: 0, status: CHANNEL_STATUS.PENDING });
-        changed = true;
+      }
+      if (previous.status === CHANNEL_STATUS.INACTIVE) {
+        if (previous.url !== sighting.url) {
+          Object.assign(previous, {
+            url: sighting.url,
+            lastCheckedAt: null,
+            lastVerifiedAt: null,
+            lastOutcome: null,
+            evidence: null,
+            verifyFailures: 0,
+            status: CHANNEL_STATUS.PENDING,
+          });
+          changed = true;
+        } else if (isRecheckAgeReached(previous, nowMs)) {
+          Object.assign(previous, { verifyFailures: 0, status: CHANNEL_STATUS.PENDING });
+          changed = true;
+        }
       }
     }
     for (const field of ['canton', 'location', 'titleLang']) {
@@ -324,21 +411,42 @@ export function flushSpontaneousChannels(sourceCrawler, {
 
 // ── Verifica ─────────────────────────────────────────────────────────────
 
-/** True se il canale va (ri)verificato adesso. */
+/**
+ * True se il canale va (ri)verificato adesso. Dopo un esito `failed` o transitorio
+ * si ritenta dopo 24 ore. Un canale `pending` per esito inconcludente si
+ * ricontrolla solo quando il crawler lo rivede nel feed (o dopo 30 giorni): la
+ * pagina non e' cambiata, e' cambiata la prova. Un canale `active` per sola
+ * evidenza del feed si ricontrolla ogni 7 giorni, uno confermato dalla pagina ogni 30.
+ */
 export function isVerificationDue(record, { now = new Date() } = {}) {
   if (!record || record.status === CHANNEL_STATUS.INACTIVE) return false;
   const nowMs = Date.parse(toIso(now));
   const checked = Date.parse(record.lastCheckedAt || '');
   if (!Number.isFinite(checked)) return true;
-  const failedOrTransient = (Number(record.verifyFailures) || 0) > 0 || record.status === CHANNEL_STATUS.PENDING;
-  const wait = failedOrTransient ? VERIFY_RETRY_AFTER_HOURS * HOUR_MS : VERIFY_INTERVAL_DAYS * DAY_MS;
-  return nowMs - checked >= wait;
+  const age = nowMs - checked;
+  if ((Number(record.verifyFailures) || 0) > 0 || record.lastOutcome === 'failed' || record.lastOutcome === 'transient') {
+    return age >= VERIFY_RETRY_AFTER_HOURS * HOUR_MS;
+  }
+  if (record.status === CHANNEL_STATUS.PENDING) {
+    const seen = Date.parse(record.lastSeenAt || '');
+    if (Number.isFinite(seen) && seen > checked) return true;
+    return age >= VERIFY_INTERVAL_DAYS * DAY_MS;
+  }
+  if (record.evidence === 'feed') return age >= FEED_EVIDENCE_RECHECK_DAYS * DAY_MS;
+  return age >= VERIFY_INTERVAL_DAYS * DAY_MS;
 }
 
 /**
- * Una verifica: https 200 sul link (dopo i redirect: ancora https, ancora non
- * un aggregatore) e una pagina che parla di candidatura spontanea.
- * @returns {Promise<{outcome: 'ok'|'failed'|'transient', reason: string}>}
+ * Una verifica sul link del canale. Esiti:
+ *  - `ok`: https 200, host ancora ammesso dopo i redirect e una pagina che parla
+ *    di candidatura spontanea;
+ *  - `inconclusive`: la pagina non dice ne' si' ne' no (disegnata con JavaScript,
+ *    login, 401/403, altri 2xx/3xx): non e' una prova contro il canale;
+ *  - `failed`: solo prove negative vere: 404/410 e altri 4xx diversi da 401, 403 e
+ *    429; redirect fuori dagli host ammessi o alla home del dominio; una pagina
+ *    che dice che l'offerta e' chiusa;
+ *  - `transient`: rete, timeout, 429, 5xx: non conta, si ritenta.
+ * @returns {Promise<{outcome: 'ok'|'inconclusive'|'failed'|'transient', reason: string}>}
  */
 export async function verifyChannelUrl(url, { fetchImpl = globalThis.fetch, userAgent = DEFAULT_USER_AGENT, timeoutMs = FETCH_TIMEOUT_MS } = {}) {
   if (!normalizeChannelUrl(url)) return { outcome: 'failed', reason: 'url-not-allowed' };
@@ -356,25 +464,55 @@ export async function verifyChannelUrl(url, { fetchImpl = globalThis.fetch, user
   }
   const status = Number(response?.status);
   if (status === 429 || status >= 500) return { outcome: 'transient', reason: `http-${status}` };
-  if (status !== 200) return { outcome: 'failed', reason: `http-${status || 'unknown'}` };
+  if (status === 401 || status === 403) return { outcome: 'inconclusive', reason: `http-${status}` };
+  if (status >= 400) return { outcome: 'failed', reason: `http-${status}` };
   const finalUrl = String(response?.url || url);
-  if (!normalizeChannelUrl(finalUrl)) return { outcome: 'failed', reason: 'redirect-not-allowed' };
+  const finalAllowed = normalizeChannelUrl(finalUrl);
+  if (!finalAllowed) return { outcome: 'failed', reason: 'redirect-not-allowed' };
+  if (isDomainHome(finalAllowed) && !isDomainHome(normalizeChannelUrl(url))) return { outcome: 'failed', reason: 'redirect-to-home' };
+  if (status !== 200) return { outcome: 'inconclusive', reason: `http-${status || 'unknown'}` };
   let body = '';
   try {
     body = String(await response.text()).slice(0, MAX_BODY_CHARS);
   } catch {
     return { outcome: 'transient', reason: 'body-unreadable' };
   }
-  if (!pageMentionsSpontaneousApplication(body)) return { outcome: 'failed', reason: 'page-without-spontaneous-application' };
+  if (pageSaysOfferClosed(body)) return { outcome: 'failed', reason: 'offer-closed' };
+  if (!pageMentionsSpontaneousApplication(body)) return { outcome: 'inconclusive', reason: 'page-without-mention' };
   return { outcome: 'ok', reason: 'verified' };
 }
 
-/** Applica l'esito di una verifica a un record (nuovo oggetto). */
+function isDomainHome(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    return parsed.pathname.replace(/\/+$/, '') === '' && !parsed.search;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Applica l'esito di una verifica a un record (nuovo oggetto).
+ *  - `ok` -> `active`, evidenza `page`;
+ *  - `inconclusive` -> `active` con evidenza `feed` se il crawler ha visto la voce nel
+ *    feed da non piu' di 21 giorni, altrimenti `pending` (non si pubblica, non e'
+ *    un fallimento);
+ *  - `failed` -> un fallimento in piu'; due = `inactive`;
+ *  - `transient` -> solo `lastCheckedAt`.
+ */
 export function applyVerification(record, verdict, { now = new Date() } = {}) {
   const nowIso = toIso(now);
-  const next = { ...record, lastCheckedAt: nowIso };
+  const nowMs = Date.parse(nowIso);
+  const next = { ...record, lastCheckedAt: nowIso, lastOutcome: verdict.outcome };
   if (verdict.outcome === 'ok') {
-    return { ...next, status: CHANNEL_STATUS.ACTIVE, lastVerifiedAt: nowIso, verifyFailures: 0 };
+    return { ...next, status: CHANNEL_STATUS.ACTIVE, evidence: 'page', lastVerifiedAt: nowIso, verifyFailures: 0 };
+  }
+  if (verdict.outcome === 'inconclusive') {
+    const seen = Date.parse(record.lastSeenAt || '');
+    if (Number.isFinite(seen) && nowMs - seen <= FEED_EVIDENCE_MAX_AGE_DAYS * DAY_MS) {
+      return { ...next, status: CHANNEL_STATUS.ACTIVE, evidence: 'feed', lastVerifiedAt: nowIso, verifyFailures: 0 };
+    }
+    return { ...next, status: CHANNEL_STATUS.PENDING, evidence: null };
   }
   if (verdict.outcome === 'failed') {
     const failures = (Number(record.verifyFailures) || 0) + 1;
@@ -404,7 +542,7 @@ export async function verifyDueChannels({
   write = true,
 } = {}) {
   if (!dir) throw new TypeError('verifyDueChannels: dir is required');
-  const summary = { checked: 0, ok: 0, failed: 0, transient: 0, inactivated: 0, files: 0, results: [] };
+  const summary = { checked: 0, ok: 0, inconclusive: 0, failed: 0, transient: 0, inactivated: 0, files: 0, results: [] };
   let files = [];
   try {
     files = fs.readdirSync(dir).filter((name) => name.endsWith('.json')).sort();
@@ -458,12 +596,19 @@ export function buildCompactChannels(sidecars) {
     for (const record of Array.isArray(sidecar?.channels) ? sidecar.channels : []) {
       if (record?.status !== CHANNEL_STATUS.ACTIVE || !record.employerKey) continue;
       if (!normalizeChannelUrl(record.url)) continue;
+      const evidence = record.evidence === 'feed' ? 'feed' : 'page';
+      // Evidenza del feed senza una data di avvistamento non e' evidenza.
+      if (evidence === 'feed' && !record.lastSeenAt) continue;
+      const candidate = { ...record, evidence };
       const current = best.get(record.employerKey);
       const wins = !current
-        || String(record.lastVerifiedAt || '') > String(current.lastVerifiedAt || '')
-        || (String(record.lastVerifiedAt || '') === String(current.lastVerifiedAt || '')
-          && String(record.sourceCrawler) < String(current.sourceCrawler));
-      if (wins) best.set(record.employerKey, record);
+        // la conferma della pagina vale piu' dell'avvistamento nel feed
+        || (candidate.evidence === 'page' && current.evidence === 'feed')
+        || (candidate.evidence === current.evidence
+          && (String(record.lastVerifiedAt || '') > String(current.lastVerifiedAt || '')
+            || (String(record.lastVerifiedAt || '') === String(current.lastVerifiedAt || '')
+              && String(record.sourceCrawler) < String(current.sourceCrawler))));
+      if (wins) best.set(record.employerKey, candidate);
     }
   }
   const channels = [...best.values()]
@@ -478,6 +623,10 @@ export function buildCompactChannels(sidecars) {
       titleLang: r.titleLang || '',
       sourceCrawler: r.sourceCrawler,
       firstSeenAt: r.firstSeenAt,
+      // `page`: la pagina del datore parla di candidatura spontanea; `feed`: la pagina non lo dice
+      // (JavaScript, login) ma il crawler ha letto la voce dal feed del datore alla data `lastSeenAt`.
+      evidence: r.evidence,
+      lastSeenAt: r.lastSeenAt || null,
       lastVerifiedAt: r.lastVerifiedAt,
       status: r.status,
     }));

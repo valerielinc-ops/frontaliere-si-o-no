@@ -267,12 +267,32 @@ drop used to lose is now kept as its own dataset:
   credentials is refused.
 - **No shrink by absence**: a sidecar is only extended or updated. A feed that is
   empty or broken removes nothing; only verification can turn a record `inactive`.
-- **Verification** (`scripts/verify-spontaneous-channels.mjs`): https 200 and a page
-  that talks about spontaneous applications, rechecked every 30 days, one request
-  at a time at a low rate. Two failed verifications = `inactive`; a network error,
-  429 or 5xx is transient (not counted, retried after 24 h).
+- **Verification** (`scripts/verify-spontaneous-channels.mjs`), one request at a time at
+  a low rate. A page rendered with JavaScript or behind a login cannot confirm
+  anything, so the outcome has four values: `ok` (https 200, host still allowed after
+  the redirects, the page talks about spontaneous applications -> `active`, evidence
+  `page`); `inconclusive` (200 without the mention, 401/403: `active` with evidence
+  `feed` only if the crawler read the entry from the employer's feed at most 21 days
+  ago (`lastSeenAt`), otherwise `pending`, never published and never counted as a
+  failure); `failed` (only true negative proof: 404/410 and other 4xx except
+  401/403/429, a redirect outside the allowed hosts or to the domain home, a page that
+  says the offer is closed; two = `inactive`); `transient` (network, 429, 5xx: not
+  counted, retried after 24 h). A page-confirmed channel is rechecked every 30 days, a
+  feed-only one every 7.
+- **`lastSeenAt`** is set when the crawler reads the entry from the feed and rewritten
+  only if the stored value is older than 7 days. An entry that `mergeAndDeduplicate`
+  drops from the stored slice without the feed carrying it this run still becomes a
+  channel (`pending`) with `lastSeenAt` empty.
+- **One record per employer**: the most generic title wins (then the smallest URL); an
+  existing record keeps its link, so a feed that alternates role titles never rewrites
+  the file.
 - **Publication**: the same script rebuilds `data/spontaneous-channels.json`, one
-  compact record per employer, `active` only, no generation timestamp.
+  compact record per employer, `active` only, with `evidence` (`page`|`feed`) and
+  `lastSeenAt` so the site can decide; no generation timestamp.
+- **Not covered yet**: crawlers that go through `runStandardCrawlerPipeline`
+  (`crawler-template.mjs`) and do not drop the entry themselves publish it as a job and
+  never reach the drop points above (they merge with `mergePreserveLocaleData`, not
+  `mergeAndDeduplicate`).
 - **Delivery contract**: `git-commit-data.sh` commits only the crawler's own sidecar
   (`JOBS_SLICE_FILE`), `crawler-runner-closure.mjs` downloads it for the group
   members, and the shadow output of `crawler-entry.sh` collects it. The assembly
