@@ -1159,7 +1159,7 @@ export function buildInsightsDocuments({
   if (!catalog) throw new Error('identity catalog required');
   if (!window?.from || !window?.to) throw new Error('explicit window required');
   assertEmployerInsightsSource(source);
-  if (queryCoverage) assertCompleteEventCoverage(queryCoverage);
+  if (queryCoverage !== undefined) assertCompleteEventCoverage(queryCoverage);
   const aggregate = aggregateEmployerEvents(eventRows, { catalog, window, source });
   const evidence = Array.isArray(applicationEvidence)
     ? aggregateApplicationEvidence(applicationEvidence, { catalog, window })
@@ -2741,8 +2741,8 @@ export function assertCompleteEventCoverage(coverage) {
   if (coverage.truncated !== false) {
     throw new Error('employer insights event query completeness is not proven');
   }
-  const rowsReturned = Number(coverage.rowsReturned ?? coverage.returnedRows);
-  const totalRows = Number(coverage.totalRows);
+  const rowsReturned = coverage.rowsReturned;
+  const totalRows = coverage.totalRows;
   if (!Number.isSafeInteger(rowsReturned) || rowsReturned < 0
     || !Number.isSafeInteger(totalRows) || totalRows < 0) {
     throw new Error('employer insights event query row coverage is unavailable');
