@@ -393,6 +393,8 @@ export default function AssistedApplicationUpload({
       firestoreModule.doc(firestore, 'assisted_applications', orderId),
       data,
     );
+    // What is stored now decides whether an empty list must still be written (to take links back).
+    if (Array.isArray(data.candidateLinks)) orderHasLinks.current = data.candidateLinks.length > 0;
   }, [orderId]);
 
   const handleResumePayment = useCallback(async (source: 'automatic' | 'manual' = 'manual') => {

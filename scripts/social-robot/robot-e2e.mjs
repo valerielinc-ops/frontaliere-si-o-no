@@ -29,6 +29,11 @@
  *     cookie banner whose custom element is defined late, one that appears on
  *     the Post hover, one with a zero-size host and fixed shadow content, one
  *     that blocks the optional Post now click, or one with a closed shadow root;
+ *   - the Instagram Story of a video through look-alike Meta Business Suite pages
+ *     (story-e2e.mjs): Instagram-only selection read back after unticking the
+ *     Page, toast / active-stories proof, a press without proof, too long, no AI
+ *     declaration, login wall, unknown dialogs, English and Italian, and the
+ *     post + story of one runRobot() run;
  *   - one whole runRobot() publish through the persistent profile: the confirm
  *     dispatch happens after the confirmation, never in a dry run.
  */
@@ -42,6 +47,7 @@ import { openProfile } from './lib/browser.mjs';
 import { emptyJournal } from './lib/cadence.mjs';
 import { FLOWS, RobotError, captureDiagnostics, stepTracker } from './lib/flows.mjs';
 import { runRobot } from './lib/robot.mjs';
+import { runStoryScenarios, storyPost, storyRoute, storyState } from './story-e2e.mjs';
 
 const CAPTION = '📰 I 5 articoli più letti di ieri su frontaliereticino.ch\n\n1. Uno — 10 visualizzazioni\n2. Due — 8 visualizzazioni\n\n#frontalieri #ticino';
 const normalized = (text) => String(text || '').replace(/\s+/g, ' ').trim();
@@ -333,7 +339,7 @@ const tiktokUploadShell = () => page('TikTok Studio', `
 <main><div aria-label="Loading">TikTok Studio</div><script id="__Creator_Center_Context__" type="application/json">${JSON.stringify({ user: { uniqueId: 'frontaliereticino' } })}</script></main>`);
 
 function fakePlatforms() {
-  const state = { igShares: [], igReels: [], igKeepEditingClicks: 0, igDiscardClicks: 0, ttPosts: [] };
+  const state = { igShares: [], igReels: [], igKeepEditingClicks: 0, igDiscardClicks: 0, ttPosts: [], story: storyState() };
   let shellRetryPending = true;
   const server = http.createServer((req, res) => {
     const send = (status, body, type = 'text/html; charset=utf-8', headers = {}) => {
@@ -350,11 +356,13 @@ function fakePlatforms() {
         if (req.url === '/api/ig/keep-editing') state.igKeepEditingClicks += 1;
         if (req.url === '/api/ig/discard-post') state.igDiscardClicks += 1;
         if (req.url === '/api/tt/post') state.ttPosts.push(data);
+        storyPost(req.url, data, state.story);
         send(200, '{}', 'application/json');
       });
       return;
     }
     const url = new URL(req.url, 'http://x');
+    if (storyRoute(url, send, state.story)) return;
     switch (url.pathname) {
       case '/ig/': return send(200, instagramPage());
       case '/ig-meta-account-ready/': return send(200, instagramPage({ metaAccountReady: true }));
@@ -766,6 +774,8 @@ async function main() {
     check(dispatched[0].sharesAtDispatch === shares + 1 && dispatched[0].queueId === entry.id, 'the dispatch follows the confirmed share of that entry');
     out = await robot('publish', 'live', `${base}/ig/`);
     check(out.results[0].outcome === 'empty' && state.igShares.length === shares + 1, 'the same entry is never pressed twice');
+
+    await runStoryScenarios({ tab, base, state, work, files: videoFiles, human, timeouts, check });
 
     console.log('\n✅ social robot e2e: all scenarios passed');
   } finally {
