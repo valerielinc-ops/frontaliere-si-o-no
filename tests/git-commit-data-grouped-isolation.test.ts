@@ -2,10 +2,11 @@
 import { describe, expect, it } from 'vitest';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { chmodSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { loadGroupPlan, runGroup, STEP } from '../scripts/ci/crawler-group-launcher.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const SCRIPT_PATH = resolve(ROOT, 'scripts/lib/git-commit-data.sh');
@@ -804,7 +805,7 @@ exec ${JSON.stringify(process.execPath)} "$@"
     }
   });
 
-  it('publishes a group batch after blobless ownership prefetch', () => {
+  it('publishes a group batch after blobless ownership prefetch only in commit mode', async () => {
     const { originDir, repoDir: seed } = initClonePair();
     const root = mkdtempSync(join(tmpdir(), 'gcd-grouped-blobless-'));
     const runner = join(root, 'runner');
@@ -815,7 +816,18 @@ exec ${JSON.stringify(process.execPath)} "$@"
     const fixtureEnv = { ...process.env, GIT_ALLOW_PROTOCOL: 'file' };
     const git = (cwd: string, ...args: string[]) =>
       execFileSync('git', args, { cwd, env: fixtureEnv, encoding: 'utf8' }).trim();
-    const scriptEnv = { GIT_ALLOW_PROTOCOL: 'file', DATA_PIPELINE_LEASE: '0', PREFETCH_REMOTE: 'origin' };
+    const scriptEnv = {
+      PATH: process.env.PATH ?? '',
+      GIT_ALLOW_PROTOCOL: 'file',
+      GIT_TERMINAL_PROMPT: '0',
+      DATA_PIPELINE_LEASE: '0',
+      PREFETCH_REMOTE: 'origin',
+      GOOGLE_APPLICATION_CREDENTIALS: '',
+      GH_TOKEN: '',
+      GITHUB_TOKEN: '',
+      GITHUB_PAT: '',
+      APP_TOKEN: '',
+    };
     const writeSlice = (dir: string, path: string, crawlerKey: string, jobs: Array<{ url: string }>) =>
       writeFileSync(join(dir, path), `${JSON.stringify({ crawlerKey, jobs })}\n`);
 
@@ -832,6 +844,7 @@ exec ${JSON.stringify(process.execPath)} "$@"
       git(runner, 'checkout', '-q', 'main');
       git(runner, 'config', 'user.email', 'test@example.com');
       git(runner, 'config', 'user.name', 'Test');
+      symlinkSync(join(ROOT, 'scripts'), join(runner, 'scripts'), 'dir');
 
       writeSlice(runner, ownSlice, 'a', [competingJob, newJob]);
       const deferred = deferGroupCommit(runner, root, 'a', [], GENERATION_TOKEN, scriptEnv);
@@ -848,11 +861,45 @@ exec ${JSON.stringify(process.execPath)} "$@"
       const missingOwnershipBlobs = () =>
         git(runner, 'rev-list', '--objects', '--missing=print', 'origin/main:data/jobs/by-crawler')
           .split('\n').filter((line) => line.startsWith('?'));
+
+      // Reuse the generated G24 commit step through the same runGroup function
+      // as the CLI. The synthetic descriptor replaces the crawler, and the
+      // remaining steps keep the fixture independent of external services.
+      const group24 = loadGroupPlan('24');
+      const noOp = { run: ':' };
+      const plan = {
+        ...group24,
+        members: [{ ...group24.members[0], launch: noOp, result: noOp }],
+        sharedLauncher: { ...noOp, name: STEP.sharedLauncher },
+        aggregate: { run: 'echo wait_outcome=success >> "$GITHUB_OUTPUT"' },
+        commit: { ...group24.commit, run: `exec > "$RUNNER_TEMP/commit.log" 2>&1\n${group24.commit.run}` },
+        finalizer: { ...noOp, env: { CRAWLER_GENERATION_EXPECTED_CRAWLERS: '[]' } },
+        ledger: noOp,
+        failGate: noOp,
+      };
+      const run = (mode: 'shadow' | 'commit') => runGroup({
+        group: '24',
+        mode,
+        waveId: '9001',
+        token: GENERATION_TOKEN,
+        stateDir: root,
+        workDir: runner,
+        env: scriptEnv,
+        plan,
+      });
+      const receiptPath = join(root, 'crawler-generation/receipts/a.json');
+      const shadow = await run('shadow');
+      expect(shadow.ok).toBe(true);
+      expect(shadow.commit).toBeNull();
+      expect(existsSync(receiptPath)).toBe(false);
+      expect(git(originDir, 'rev-parse', 'main')).toBe(remoteBase);
       expect(missingOwnershipBlobs()).toEqual([`?${competingBlob}`]);
 
-      const batch = commitGroup(runner, root, scriptEnv);
-      const log = `${batch.stdout}${batch.stderr}`;
-      expect(batch.status, log).toBe(0);
+      const delivery = await run('commit');
+      const logPath = join(root, 'commit.log');
+      const log = existsSync(logPath) ? readFileSync(logPath, 'utf8') : '';
+      expect(delivery.commit, log).toBe(0);
+      expect(delivery.ok, log).toBe(true);
       expect(log).toContain('prefetch-missing-blobs: 1 blobs under data/jobs/by-crawler fetched in one request');
       expect(log).toContain('ownership-view prepared');
       expect(missingOwnershipBlobs()).toEqual([]);
@@ -861,7 +908,7 @@ exec ${JSON.stringify(process.execPath)} "$@"
       expect(git(originDir, 'rev-parse', 'main^')).toBe(remoteBase);
       expect(JSON.parse(git(originDir, 'show', `main:${ownSlice}`))).toEqual({ crawlerKey: 'a', jobs: [newJob] });
       expect(git(originDir, 'rev-parse', `main:${competingSlice}`)).toBe(competingBlob);
-      const receipt = JSON.parse(readFileSync(join(root, 'crawler-generation/receipts/a.json'), 'utf8'));
+      const receipt = JSON.parse(readFileSync(receiptPath, 'utf8'));
       expect(receipt).toMatchObject({
         generationToken: GENERATION_TOKEN,
         crawlerId: 'a',
