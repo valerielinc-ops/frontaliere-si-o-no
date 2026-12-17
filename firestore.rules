@@ -1204,6 +1204,12 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Opposition list of «Chi contattare in azienda»: hashes of name and company of people who asked not to appear
+    // (functions/src/applicationContactsStore.js). Admin SDK only.
+    match /application_contacts_exclusions/{key} {
+      allow read, write: if false;
+    }
+
     // Owner-private cache of the CV-vs-posting fit verdict (and the hourly analysis counter) of the
     // one-off assisted application. Admin SDK only; deleted with the account.
     match /assisted_application_fit_checks/{uid} {
