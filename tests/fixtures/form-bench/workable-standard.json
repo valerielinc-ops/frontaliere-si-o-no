@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "id": "workable-standard",
+  "provider": "workable",
+  "source": "hand-built from the public structure of a standard workable form; no values, no employer",
+  "pageUrl": "https://apply.workable.com/<slug>/j/<id>/apply",
+  "fields": [
+    {
+      "kind": "text",
+      "label": "First name",
+      "name": "firstname",
+      "required": true,
+      "expect": "identity:firstName"
+    },
+    {
+      "kind": "text",
+      "label": "Last name",
+      "name": "lastname",
+      "required": true,
+      "expect": "identity:lastName"
+    },
+    {
+      "kind": "text",
+      "inputType": "email",
+      "label": "Email",
+      "name": "email",
+      "required": true,
+      "expect": "identity:email"
+    },
+    {
+      "kind": "text",
+      "label": "Headline",
+      "name": "headline",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "text",
+      "inputType": "tel",
+      "label": "Phone",
+      "name": "phone",
+      "required": true,
+      "expect": "identity:phone"
+    },
+    {
+      "kind": "text",
+      "label": "Address",
+      "name": "address",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "file",
+      "label": "Photo",
+      "name": "avatar",
+      "required": false,
+      "accept": "image/*",
+      "expect": "empty"
+    },
+    {
+      "kind": "file",
+      "label": "Resume",
+      "name": "resume",
+      "required": true,
+      "accept": ".pdf,.doc,.docx",
+      "expect": "upload:cv"
+    },
+    {
+      "kind": "textarea",
+      "label": "Summary",
+      "name": "summary",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "textarea",
+      "label": "Cover letter",
+      "name": "cover_letter",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "checkbox",
+      "label": "I have read and accept the privacy policy",
+      "name": "consent",
+      "required": true,
+      "expect": "check"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "Submit application"
+    }
+  ]
+}

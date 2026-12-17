@@ -2,6 +2,8 @@
  * ATS host/extraction hints adapted from freehire (MIT, Copyright (c) 2026 freehire contributors).
  * This module is pure: it reads only supplied URLs/markup and performs no I/O.
  */
+import { refineRecognition } from './ats-recognize-refine.mjs';
+
 export const ATS_BOARD_HOSTS = Object.freeze([
   {
     "host": "greenhouse.io",
@@ -1139,7 +1141,13 @@ function sameHostSearchUrl(pageUrl, job = {}) {
 }
 
 /** Detect a supported ATS route or ATS links embedded in a custom careers site. */
-export function recognizeAts({ pageUrl = '', html = '', snapshot = '', job = {} } = {}) {
+export function recognizeAts(input = {}) {
+  const result = recognizeAtsBase(input);
+  const refined = refineRecognition(result, input.pageUrl);
+  return refined ? { ...result, ...refined } : result;
+}
+
+function recognizeAtsBase({ pageUrl = '', html = '', snapshot = '', job = {} } = {}) {
   const links = [...htmlLinks(html), ...absoluteUrls(`${html}\n${snapshot}`).map(href => ({ href, text: '' }))];
   const urlCandidates = [pageUrl, ...links.map(link => link.href)].filter(Boolean);
   let recognized = null;
