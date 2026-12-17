@@ -185,6 +185,8 @@ export const RC_TO_ENV = {
   ASSISTED_APPLICATION_CANDIDATE_IDENTITY: ['ASSISTED_APPLICATION_CANDIDATE_IDENTITY'],
   // "on" reuses the stored plan of a form the order already planned (default: off).
   ASSISTED_APPLICATION_PLAN_REUSE: ['ASSISTED_APPLICATION_PLAN_REUSE'],
+  // "shadow" measures the machine-like phrases of the letters and changes nothing, "on" asks for one rewrite (default: off).
+  ASSISTED_APPLICATION_STYLE_LINT: ['ASSISTED_APPLICATION_STYLE_LINT'],
   // Decision model (functions/src/lib/decisionModel.js): OpenAI Decisions key, the global switch ("1" allows
   // any call) and one switch per use, "off" (default) | "shadow" | "on". The reserve reads CF_API_TOKEN / CF_ACCOUNT_ID below.
   DECISION_API_KEY:               ['DECISION_API_KEY'],
@@ -738,6 +740,7 @@ export const PLAIN_WORD_RC_KEYS = new Set([
   'ASSISTED_APPLICATION_AGENT_NAVIGATION',
   'APPLICATION_CONTACTS',
   'ASSISTED_APPLICATION_PLAN_REUSE',
+  'ASSISTED_APPLICATION_STYLE_LINT',
   // "shadow" is six characters: masked, every such word in the job's logs would read `***`.
   'DECISION_USE_PORTAL_PAGE',
   'DECISION_USE_INBOX',
