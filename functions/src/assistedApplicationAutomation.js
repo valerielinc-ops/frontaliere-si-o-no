@@ -36,6 +36,7 @@ import {
   CV_PORTRAIT_RECOVERY_MAX_ATTEMPTS,
   CV_PORTRAIT_RECOVERY_VERSION,
   isAssistedApplicationOrderActive,
+  canStartAssistedApplicationWork,
 } from './assistedApplicationConstants.js';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { isAssistedApplicationCvKey } from './assistedApplicationCvCheck.js';
@@ -281,7 +282,7 @@ export function isCvReady(order) {
 }
 
 export function automationEligibility(order, orderId) {
-  if (!order || !isAssistedApplicationOrderActive(order)) return { eligible: false, reason: 'not_paid' };
+  if (!order || !canStartAssistedApplicationWork(order)) return { eligible: false, reason: 'not_paid' };
   if (!STARTABLE_STATUSES.has(order.submissionStatus)) return { eligible: false, reason: 'order_closed' };
   if (order.refundStatus === 'pending') return { eligible: false, reason: 'refund_in_progress' };
   if (!isAssistedApplicationCvKey(orderId, order.cvStorageKey)) return { eligible: false, reason: 'cv_missing' };
@@ -299,7 +300,7 @@ export async function reconcileFactRepairSchedule({ db, orderId, apply = false }
     ]);
     const order = orderSnapshot.data() || {};
     const flow = flowSnapshot.data() || {};
-    if (!isAssistedApplicationOrderActive(order) || !STARTABLE_STATUSES.has(order.submissionStatus)
+    if (!canStartAssistedApplicationWork(order) || !STARTABLE_STATUSES.has(order.submissionStatus)
       || order.refundStatus === 'pending' || !needsFactRepair(flow) || order.automationDueAt === 1) return { changed: false };
     if (apply) transaction.set(orderRef, { automationDueAt: 1 }, { merge: true });
     return { changed: true };
@@ -396,7 +397,7 @@ export async function scheduleDispatchRecovery({ db, orderId, nowMs = Date.now()
     ]);
     const order = orderSnapshot.data() || {};
     const flow = flowSnapshot.data() || {};
-    if (!isAssistedApplicationOrderActive(order) || !STARTABLE_STATUSES.has(order.submissionStatus)
+    if (!canStartAssistedApplicationWork(order) || !STARTABLE_STATUSES.has(order.submissionStatus)
       || !['drafting', 'regenerating', 'submitting'].includes(flow.state)
       || order.withdrawnAt || order.purgingAt || order.purgedAt
       || order.submissionStatus === 'submitted' || order.submissionStatus === 'withdrawn'

@@ -11,7 +11,7 @@ import { getFirestoreDb } from '../lib/firestore-admin.mjs';
 import { transition } from '../../functions/src/assistedApplicationFlow.js';
 import { OPERATIONAL_DEFAULTS_VERSION } from '../../functions/src/assistedApplicationOperationalAnswers.js';
 import { orderSalaryEstimatePatch } from '../../functions/src/assistedApplicationJobCard.js';
-import { ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES, isAssistedApplicationOrderActive } from '../../functions/src/assistedApplicationConstants.js';
+import { ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES, isAssistedApplicationOrderActive, canStartAssistedApplicationWork } from '../../functions/src/assistedApplicationConstants.js';
 
 const WAITING_STATES = ['needs_candidate_action', 'candidate_review'];
 
@@ -76,7 +76,7 @@ async function reconcileState({ db, apply, nowMs, salaryPatches, state, counts }
     if (!page.docs.length) break;
     for (const doc of page.docs) {
       counts.scanned++;
-      if (!isAssistedApplicationOrderActive(doc.data()) || doc.data().refundStatus === 'pending') continue;
+      if (!canStartAssistedApplicationWork(doc.data()) || doc.data().refundStatus === 'pending') continue;
       // A dry run reads the order as the backfill would leave it.
       const salaryPatch = apply ? null : salaryPatches.get(doc.id);
       const outcome = await db.runTransaction(async transaction => {
@@ -84,7 +84,7 @@ async function reconcileState({ db, apply, nowMs, salaryPatches, state, counts }
           transaction.get(doc.ref), transaction.get(doc.ref.collection('automation').doc('flow')), transaction.get(doc.ref.collection('ai_drafts').doc('current')),
         ]);
         const order = { ...orderDoc.data(), ...(salaryPatch || {}) };
-        if (!isAssistedApplicationOrderActive(order) || order.refundStatus === 'pending') return null;
+        if (!canStartAssistedApplicationWork(order) || order.refundStatus === 'pending') return null;
         const flow = flowDoc.data();
         // A later portal step may create another wait on this same order.
         // Deduplicate the wait episode, not every future use of this policy.

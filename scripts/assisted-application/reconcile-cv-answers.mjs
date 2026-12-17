@@ -23,7 +23,7 @@ import { candidateWithEdits } from '../../functions/src/assistedApplicationCandi
 import { CV_ANSWERS_VERSION } from '../../functions/src/assistedApplicationCvAnswers.js';
 import { cvAnswerable, draftCvAnswers } from './lib/cv-answers.mjs';
 import { releasesWait } from './reconcile-operational-answers.mjs';
-import { isAssistedApplicationOrderActive } from '../../functions/src/assistedApplicationConstants.js';
+import { canStartAssistedApplicationWork } from '../../functions/src/assistedApplicationConstants.js';
 
 const WAITING_STATES = ['needs_candidate_action', 'candidate_review'];
 const ANSWER_FIELDS = ['suggestedAnswer', 'answerEvidence', 'answerKind', 'answerMissingDetail'];
@@ -63,7 +63,7 @@ export async function reconcileCvAnswers({ db, codex, apply = false, nowMs = Dat
         if (orderPrefixes.length && !orderPrefixes.some((prefix) => doc.id.startsWith(prefix))) continue;
         report.scanned++;
         const order = doc.data();
-        if (!isAssistedApplicationOrderActive(order) || order.refundStatus === 'pending') continue;
+        if (!canStartAssistedApplicationWork(order) || order.refundStatus === 'pending') continue;
         const flowRef = doc.ref.collection('automation').doc('flow');
         const draftRef = doc.ref.collection('ai_drafts').doc('current');
         const [flowDoc, draftDoc] = await Promise.all([flowRef.get(), draftRef.get()]);

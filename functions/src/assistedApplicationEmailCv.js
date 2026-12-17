@@ -27,7 +27,7 @@
 
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
-import { ASSISTED_APPLICATIONS_COLLECTION, ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES, isAssistedApplicationOrderActive } from './assistedApplicationConstants.js';
+import { ASSISTED_APPLICATIONS_COLLECTION, ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES, canStartAssistedApplicationWork } from './assistedApplicationConstants.js';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { CANDIDATE_REPLIES_SUBCOLLECTION } from './assistedApplicationCandidateReply.js';
 import { resolveCvAttachmentFromEmail } from './lib/imageCvToPdf.js';
@@ -96,7 +96,7 @@ export function candidateNotesFrom(text) {
 
 /** An order still open for the candidate: active (paid or card registered), not refunded, not sent yet. */
 function isOpenOrder(order) {
-  return isAssistedApplicationOrderActive(order) && WAITING_STATUSES.has(order.submissionStatus)
+  return canStartAssistedApplicationWork(order) && WAITING_STATUSES.has(order.submissionStatus)
     && !order.refundedAt && order.refundStatus !== 'pending' && !order.retentionPurgedAt;
 }
 

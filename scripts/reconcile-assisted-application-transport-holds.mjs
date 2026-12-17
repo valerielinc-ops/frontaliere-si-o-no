@@ -5,7 +5,7 @@ import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { getFirestoreDb } from './lib/firestore-admin.mjs';
 import { roundWasSent } from '../functions/src/assistedApplicationFlow.js';
 import { legacyTransportHoldReason } from '../functions/src/assistedApplicationTransportRetryPolicy.js';
-import { isAssistedApplicationOrderActive } from '../functions/src/assistedApplicationConstants.js';
+import { canStartAssistedApplicationWork } from '../functions/src/assistedApplicationConstants.js';
 
 export const TRANSPORT_RECOVERY_VERSION = 'transport-recovery-v1';
 
@@ -27,7 +27,7 @@ export async function reconcileTransportHolds({ db, apply = false, nowMs = Date.
         const order = orderDoc.data();
         const flow = flowDoc.data();
         const draft = draftDoc.data();
-        if (!isAssistedApplicationOrderActive(order) || order.withdrawnAt || order.retentionPurgedAt || ['submitted', 'withdrawn', 'refunded'].includes(order.submissionStatus)
+        if (!canStartAssistedApplicationWork(order) || order.withdrawnAt || order.retentionPurgedAt || ['submitted', 'withdrawn', 'refunded'].includes(order.submissionStatus)
           || ['pending', 'succeeded', 'refunded'].includes(order.refundStatus)) return false;
         const reason = legacyTransportHoldReason({ flow, draft, submission: submissionDoc.data() });
         if (!reason || draft?.status !== 'ready' || Number(draft.round) !== Number(flow.round || 1) || !roundWasSent(flow)) return false;

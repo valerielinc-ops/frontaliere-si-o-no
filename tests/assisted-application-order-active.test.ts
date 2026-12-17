@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import {
   ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES,
   ASSISTED_APPLICATION_PAYMENT_OPTIONS,
+  canStartAssistedApplicationWork,
   isAssistedApplicationOrderActive,
 } from '../functions/src/assistedApplicationConstants.js';
 import { automationEligibility } from '../functions/src/assistedApplicationAutomation.js';
@@ -80,6 +81,47 @@ describe('isAssistedApplicationOrderActive', () => {
     expect([...ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES]).toEqual(['paid', 'authorized', 'charge_failed']);
     expect(Object.isFrozen(ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES)).toBe(true);
     expect(ASSISTED_APPLICATION_PAYMENT_OPTIONS).toEqual({ NOW: 'now', ON_SUBMISSION: 'on_submission' });
+  });
+});
+
+describe('canStartAssistedApplicationWork', () => {
+  it('only paid and card-registered orders may start or resume work', () => {
+    expect(canStartAssistedApplicationWork({ paymentStatus: 'paid' })).toBe(true);
+    expect(canStartAssistedApplicationWork({ paymentStatus: 'paid', paymentOption: ON_SUBMISSION })).toBe(true);
+    expect(canStartAssistedApplicationWork({ paymentStatus: 'authorized', paymentOption: ON_SUBMISSION })).toBe(true);
+    for (const order of [
+      { paymentStatus: 'authorized' },
+      { paymentStatus: 'pending' }, { paymentStatus: 'failed' }, { paymentStatus: 'refunded' }, {}, null, undefined,
+    ]) expect(canStartAssistedApplicationWork(order)).toBe(false);
+  });
+
+  it('a failed charge stays handled (active) but never starts or resumes work', () => {
+    for (const extra of [{ submissionStatus: 'submitted' }, { submittedAt: 1 }, { submissionStatus: 'withdrawn', submittedAt: 1 }]) {
+      const failed = { paymentStatus: 'charge_failed', paymentOption: ON_SUBMISSION, ...extra };
+      expect(canStartAssistedApplicationWork(failed)).toBe(false);
+    }
+    expect(isAssistedApplicationOrderActive({ paymentStatus: 'charge_failed', paymentOption: ON_SUBMISSION, submissionStatus: 'submitted' })).toBe(true);
+  });
+});
+
+describe('a failed charge after sending: followed, never restarted', () => {
+  const failedCharge = (overrides: Record<string, unknown> = {}) => order({
+    paymentStatus: 'charge_failed', paymentOption: ON_SUBMISSION, submissionStatus: 'in_progress', submittedAt: 1, ...overrides,
+  });
+
+  it('does not start the automation, nor resume a portal recovery or a Swiss runner request', () => {
+    expect(automationEligibility(failedCharge(), ORDER_ID).eligible).toBe(false);
+    expect(automationEligibility(failedCharge(), ORDER_ID).reason).toBe('not_paid');
+    const item = { mode: 'submit', round: 1, requestedAt: 5 };
+    const flow = { state: 'submitting', round: 1, dispatch: { requestedAt: 5 } };
+    expect(localDispatchStaleReason(item, flow, failedCharge())).toBe('order_not_paid');
+    const held = { round: 1, state: 'needs_candidate_action', heldBy: [], portalCodeVersion: 'old' };
+    expect(portalRecoveryDefinitelyUnsent({ order: failedCharge(), flow: held, draft: {}, version: 'new' })).toBe(false);
+  });
+
+  it('still lets the candidate and the notifications follow it', () => {
+    expect(isPaid(failedCharge({ submissionStatus: 'submitted' }))).toBe(true);
+    expect(canWithdrawApplication({ order: failedCharge({ submissionStatus: 'submitted' }), flow: { state: 'candidate_review' } })).toBe(false);
   });
 });
 
@@ -200,6 +242,45 @@ const PAID_COMPARISONS: Record<string, { count: number; why: string }> = {
   'scripts/lib/payments-health-data.mjs': { count: 2, why: REVENUE },
 };
 
+// Where a failed charge after sending must still be followed (status, answers, notifications, withdrawal, checks
+// after sending, document rechecks, the panel).
+const HANDLED_FILES = [
+  'components/community/AssistedApplicationUpload.tsx',
+  'components/pages/AssistedApplicationAutomationPanel.tsx',
+  'functions/src/assistedApplicationAdminCore.js',
+  'functions/src/assistedApplicationAutomation.js',
+  'functions/src/assistedApplicationCandidateStatus.js',
+  'functions/src/assistedApplicationCvUrl.js',
+  'functions/src/assistedApplicationDocumentRecheck.js',
+  'functions/src/assistedApplicationNotifications.js',
+  'functions/src/assistedApplicationWithdrawal.js',
+  'functions/src/candidateApplicationProposals.js',
+  'functions/src/candidateProfileApplicationImport.js',
+  'scripts/assisted-application/lib/final-review-ambiguous-reconciliation.mjs',
+  'scripts/assisted-application/reconcile-operational-answers.mjs',
+  'scripts/assisted-application/reconcile-posting-withdrawals.mjs',
+  'scripts/assisted-application/report-runner-failure.mjs',
+  'scripts/assisted-application/sla-report.mjs',
+  'scripts/assisted-application/verify-portal.mjs',
+  'scripts/recover-assisted-application-orders.mjs',
+];
+// Where work starts or resumes (automation, draft, runner, recovery, CV upload, reopening).
+const START_FILES = [
+  'functions/src/assistedApplicationAdminCore.js',
+  'functions/src/assistedApplicationAutomation.js',
+  'functions/src/assistedApplicationEmailCv.js',
+  'functions/src/assistedApplicationPortalRecoveryPolicy.js',
+  'functions/src/assistedApplicationSwissRunner.js',
+  'functions/src/candidateCvProfile.js',
+  'scripts/assisted-application/lib/portal/merge-live-requirements.mjs',
+  'scripts/assisted-application/lib/portal/question-contract-reconciliation.mjs',
+  'scripts/assisted-application/reconcile-cv-answers.mjs',
+  'scripts/assisted-application/reconcile-draft-failures.mjs',
+  'scripts/assisted-application/reconcile-operational-answers.mjs',
+  'scripts/assisted-application/reconcile-review-questions.mjs',
+  'scripts/reconcile-assisted-application-transport-holds.mjs',
+];
+
 const COMPARISONS = [
   /paymentStatus\s*(?:===|!==|==|!=)\s*'paid'/g,
   /'paid'\s*(?:===|!==|==|!=)\s*[\w.?]*paymentStatus/g,
@@ -232,6 +313,16 @@ describe('inventory of the remaining payment === paid comparisons', () => {
       if (count) found[relative(repoRoot, file)] = count;
     }
     expect(found).toEqual(Object.fromEntries(Object.entries(PAID_COMPARISONS).map(([file, { count }]) => [file, count])));
+    // The two controls: «still handled» (isAssistedApplicationOrderActive) and «may start or resume work»
+    // (canStartAssistedApplicationWork). A file may use either one; new files must be added to the right list.
+    const controls: Record<string, string[]> = { handled: [], start: [] };
+    for (const file of files) {
+      if (file.endsWith('assistedApplicationConstants.js') || file.endsWith('.rules')) continue; // the rules have their own parity test
+      const text = readFileSync(file, 'utf8').replace(/^import[\s\S]*?from '[^']+';$/gm, '');
+      if (/\bisAssistedApplicationOrderActive\(/.test(text)) controls.handled.push(relative(repoRoot, file));
+      if (/\bcanStartAssistedApplicationWork\(/.test(text)) controls.start.push(relative(repoRoot, file));
+    }
+    expect({ handled: controls.handled.sort(), start: controls.start.sort() }).toEqual({ handled: HANDLED_FILES, start: START_FILES });
     for (const { why } of Object.values(PAID_COMPARISONS)) expect(why.length).toBeGreaterThan(10);
   });
 });

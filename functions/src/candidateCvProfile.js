@@ -15,7 +15,7 @@ import { randomUUID } from 'node:crypto';
 import { getAdminDb } from './newsletterResendWebhookCore.js';
 import { extractCvText, MAX_CV_SOURCE_BYTES } from './assistedApplicationAiDocuments.js';
 import { detectCvFileType, ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
-import { ASSISTED_APPLICATION_ORDER_ID_RE, ASSISTED_APPLICATIONS_COLLECTION, hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from './assistedApplicationConstants.js';
+import { ASSISTED_APPLICATION_ORDER_ID_RE, ASSISTED_APPLICATIONS_COLLECTION, hasAssistedApplicationConsent, canStartAssistedApplicationWork } from './assistedApplicationConstants.js';
 import { CV_PROFILE_PARSER_VERSION } from './candidateCvProfileContract.js';
 
 export { CV_PROFILE_PARSER_VERSION } from './candidateCvProfileContract.js';
@@ -817,7 +817,7 @@ export async function reuseCandidateProfileCvForAssistedApplication({
   if (!orderSnapshot.exists) throw new Error('assisted_application_order_not_found');
   const order = orderSnapshot.data() || {};
   if (String(order.userId || '') !== uid) throw new Error('assisted_application_not_owned');
-  if (!isAssistedApplicationOrderActive(order)) throw new Error('assisted_application_payment_required');
+  if (!canStartAssistedApplicationWork(order)) throw new Error('assisted_application_payment_required');
   if (!hasAssistedApplicationConsent(order)) throw new Error('assisted_application_consent_required');
   if (!assistedApplicationAcceptsCv(order)) {
     throw new Error('assisted_application_intake_closed');
@@ -923,7 +923,7 @@ export async function reuseCandidateProfileCvForAssistedApplication({
       if (!latestOrderSnapshot.exists) throw new Error('assisted_application_order_not_found');
       const latestOrder = latestOrderSnapshot.data() || {};
       if (String(latestOrder.userId || '') !== uid) throw new Error('assisted_application_not_owned');
-      if (!isAssistedApplicationOrderActive(latestOrder)) throw new Error('assisted_application_payment_required');
+      if (!canStartAssistedApplicationWork(latestOrder)) throw new Error('assisted_application_payment_required');
       if (!hasAssistedApplicationConsent(latestOrder)) throw new Error('assisted_application_consent_required');
       if (!assistedApplicationAcceptsCv(latestOrder)) {
         throw new Error('assisted_application_intake_closed');

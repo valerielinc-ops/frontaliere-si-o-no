@@ -53,7 +53,8 @@ function assistedApplicationWasSubmitted(order) {
 }
 
 /**
- * The single answer to «can this order be worked on?». Replaces `paymentStatus === 'paid'` wherever it decides
+ * The single answer to «must this order still be handled?» (status, answers, notifications, withdrawal, the
+ * checks after sending). Replaces `paymentStatus === 'paid'` wherever it decides
  * whether to work an order; the payment collection code (checkout, webhooks, recovery, refunds, revenue) keeps
  * reading `paymentStatus` itself. storage.rules and firestore.rules repeat the same rule.
  */
@@ -63,6 +64,15 @@ export function isAssistedApplicationOrderActive(order) {
   if (order?.paymentOption !== ASSISTED_APPLICATION_PAYMENT_OPTIONS.ON_SUBMISSION) return false;
   if (status === 'authorized') return true;
   return status === 'charge_failed' && assistedApplicationWasSubmitted(order);
+}
+
+/**
+ * «May new work start or resume on this order?» (automation, draft, runner, CV upload, reopening). Narrower than
+ * isAssistedApplicationOrderActive(): an order whose charge failed after sending is still followed, but nothing
+ * is started or resumed on it, so only `paid` and `authorized` (card registered) qualify.
+ */
+export function canStartAssistedApplicationWork(order) {
+  return isAssistedApplicationOrderActive(order) && order.paymentStatus !== 'charge_failed';
 }
 
 /** Keep each pending order bound to the amount its checkout originally quoted. */

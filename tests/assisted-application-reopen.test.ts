@@ -97,10 +97,25 @@ describe('owner CV replacement after candidate withdrawal', () => {
     expect(mocks.saves).toHaveLength(1);
   });
 
+  it('reopens a withdrawn on_submission order whose card is registered', async () => {
+    const store = database(withdrawnOrder({ paymentOption: 'on_submission', paymentStatus: 'authorized' }));
+    mocks.getAdminDb.mockReturnValue(store.db);
+    mocks.files.set(OLD_CV, Buffer.from('%PDF-1.4\nold', 'utf8'));
+    const result = await handleAssistedApplicationAdmin(request({
+      action: 'reopenAfterWithdrawal', orderId: ORDER, authorizedOrderId: ORDER,
+      reopenRequestId: 'eliana-cv-20261105', reopenReason: 'Sostituzione autorizzata del CV.',
+      fileName: 'updated.pdf', contentBase64: CV_BASE64,
+    }));
+    expect(result).toMatchObject({ status: 200, body: { ok: true, alreadyReopened: false, submissionStatus: 'in_progress' } });
+  });
+
   it('refuses active, concierge, sent and uncertain orders', async () => {
     const cases: Array<[Record<string, unknown>, Record<string, Record<string, unknown>> | undefined, string]> = [
       [{ paymentStatus: 'paid', submissionStatus: 'in_progress' }, undefined, 'reopen_unavailable'],
       [withdrawnOrder({ billingMode: 'application_concierge' }), undefined, 'concierge_reopen_not_supported'],
+      // A failed charge after sending: the order is still followed, but no new work restarts on it.
+      [withdrawnOrder({ paymentOption: 'on_submission', paymentStatus: 'charge_failed', submittedAt: 1 }), undefined, 'payment_not_confirmed'],
+      [withdrawnOrder({ paymentOption: 'on_submission', paymentStatus: 'charge_failed' }), undefined, 'payment_not_confirmed'],
       [withdrawnOrder(), { [`assisted_applications/${ORDER}/ai_drafts/current`]: { sent: { at: T0 } } }, 'already_submitted'],
       [withdrawnOrder(), { [`assisted_applications/${ORDER}/automation/submission`]: { withdrawnAt: T0, r2: { state: 'sending', channel: 'email', startedAt: T0 } } }, 'submission_unconfirmed'],
     ];
