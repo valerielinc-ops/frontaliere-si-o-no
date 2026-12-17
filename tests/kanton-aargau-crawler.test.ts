@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import {
   fetchAllKantonAargauJobs,
   parseAgJobsApi,
@@ -327,6 +327,100 @@ describe('Kanton Aargau crawler parser', () => {
       vi.spyOn(console, 'log').mockImplementation(() => {});
       serve((url) => (isApi(url) ? new Response(api()) : new Response('<html><body><p>Seite nicht gefunden</p></body></html>')));
       await expect(fetchAllKantonAargauJobs()).rejects.toThrow(/has no ad body/);
+    });
+
+    // Invented board: `count` vacancies, the page of every id in `gone` answers
+    // `status`, the others serve the fixture ad.
+    const board = (count: number) => JSON.stringify({
+      total: count,
+      jobs: Array.from({ length: count }, (_, i) => ({
+        id: `9000${i}`,
+        title: `Sachbearbeiter Testamt ${i} 80%`,
+        links: { directlink: `https://jobs.ag.ch/offene-stellen/test-stelle-${i}/00000000-0000-4000-8000-00000000000${i}` },
+        attributes: { '20': ['Aarau'], '40': ['80%'] },
+      })),
+    });
+    const serveBoard = (count: number, gone: number[], status = 404) => serve((url) => {
+      if (isApi(url)) return new Response(board(count));
+      const idx = gone.find((i) => url.includes(`/test-stelle-${i}/`));
+      return idx === undefined ? new Response(detailHtml) : new Response('Not found', { status });
+    });
+
+    it('excludes a vacancy whose page answers 404 and publishes the other nine (1 of 10)', async () => {
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      serveBoard(10, [4]);
+      const jobs = await fetchAllKantonAargauJobs();
+      expect(jobs).toHaveLength(9);
+      expect(jobs.some((job: { url: string }) => job.url.includes('/test-stelle-4/'))).toBe(false);
+      // Logged with id and URL, and counted for the crawler summary.
+      expect(warn.mock.calls.some(([line]) => String(line).includes('90004') && String(line).includes('/test-stelle-4/'))).toBe(true);
+      expect(jobs.detailDrop).toEqual({ candidates: 10, gone: 1, rejected: 0, dropped: 1 });
+    });
+
+    it('treats HTTP 410 like 404', async () => {
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+      vi.spyOn(console, 'warn').mockImplementation(() => {});
+      serveBoard(10, [0], 410);
+      expect(await fetchAllKantonAargauJobs()).toHaveLength(9);
+    });
+
+    it('does not mark a complete board with detailDrop', async () => {
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+      serve((url) => (isApi(url) ? new Response(api()) : new Response(detailHtml)));
+      const jobs = await fetchAllKantonAargauJobs();
+      expect(jobs.detailDrop).toBeUndefined();
+    });
+
+    it('keeps the 404 exclusion at the ceiling (3 of 20 = 15%) and fails above it (4 of 20)', async () => {
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+      vi.spyOn(console, 'warn').mockImplementation(() => {});
+      serveBoard(20, [1, 2, 3]);
+      expect(await fetchAllKantonAargauJobs()).toHaveLength(17);
+      vi.unstubAllGlobals();
+      serveBoard(20, [1, 2, 3, 4]);
+      await expect(fetchAllKantonAargauJobs()).rejects.toThrow(/4\/20 vacancy pages answer 404\/410/);
+    });
+
+    it('fails when the source answers 404 to every vacancy page, and stops reading early', async () => {
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+      vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const fetchMock = serveBoard(10, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+      await expect(fetchAllKantonAargauJobs()).rejects.toThrow(/2\/10 vacancy pages answer 404\/410/);
+      // API + 2 pages: the run stops at the first excess, it does not walk the board.
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+    });
+
+    it('keeps a persistent 503 on one vacancy page fatal (not a closed vacancy)', async () => {
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+      vi.spyOn(console, 'warn').mockImplementation(() => {});
+      serveBoard(10, [3], 503);
+      const err = await fetchAllKantonAargauJobs().then(() => null, (e) => e);
+      expect(err).toBeInstanceOf(Error);
+      expect(err.status).toBe(503);
+      expect(err.message).toMatch(/HTTP 503 from https:\/\/jobs\.ag\.ch\//);
+    });
+
+    it('keeps a persistent 429 fatal', async () => {
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+      vi.spyOn(console, 'warn').mockImplementation(() => {});
+      for (const status of [429]) {
+        vi.unstubAllGlobals();
+        serveBoard(10, [3], status);
+        await expect(fetchAllKantonAargauJobs()).rejects.toMatchObject({ status });
+      }
+    });
+
+    it('keeps a 200 page without ad body fatal even when another page is 404', async () => {
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+      vi.spyOn(console, 'warn').mockImplementation(() => {});
+      serve((url) => {
+        if (isApi(url)) return new Response(board(10));
+        if (url.includes('/test-stelle-2/')) return new Response('Not found', { status: 404 });
+        if (url.includes('/test-stelle-5/')) return new Response('<html><body><p>Seite nicht gefunden</p></body></html>');
+        return new Response(detailHtml);
+      });
+      await expect(fetchAllKantonAargauJobs()).rejects.toThrow(/vacancy 90005 has no ad body/);
     });
 
     it('publishes every vacancy with its page body when the board is complete', async () => {

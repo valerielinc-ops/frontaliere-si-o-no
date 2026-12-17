@@ -14,6 +14,28 @@ import { DETAIL_FAILURE_RATIO_THRESHOLD } from './detail-failure-reuse-policy.mj
 export const DETAIL_DROP_ADVISORY_RATIO = DETAIL_FAILURE_RATIO_THRESHOLD;
 export const DETAIL_DROP_ADVISORY_MIN_CANDIDATES = 10;
 
+/**
+ * HTTP statuses that prove a vacancy page no longer exists (not found / gone).
+ * Everything else (5xx, 403, 429, network errors) says nothing about the
+ * vacancy and stays a hard failure for the caller.
+ */
+export const DETAIL_GONE_STATUS = new Set([404, 410]);
+
+/**
+ * Whether a detail-page fetch error is a definitive «this vacancy is gone»:
+ * a 404/410 that was not retried (the shared transport only retries transient
+ * statuses) and is not an anti-bot fence answering 404.
+ *
+ * @param {unknown} error
+ * @returns {boolean}
+ */
+export function isDetailPageGone(error) {
+  const status = Number(error?.status);
+  return DETAIL_GONE_STATUS.has(status)
+    && error?.retryable !== true
+    && !error?.antiBotExhausted;
+}
+
 const finite = (value) => {
   if (typeof value === 'number') return Number.isInteger(value) ? value : null;
   if (typeof value !== 'string' || value.trim() === '') return null;

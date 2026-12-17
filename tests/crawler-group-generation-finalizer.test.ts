@@ -279,9 +279,169 @@ describe('crawler group generation finalizer', () => {
     writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'noop', fixture.initial));
     const before = fs.readFileSync(path.join(fixture.work, fixture.slice));
     fs.renameSync(fixture.remote, `${fixture.remote}.offline`);
-    const manifest = finalizeCrawlerGroup({ ...baseInput(fixture), waitOutcome: 'failure' });
+    const manifest = finalizeCrawlerGroup({
+      ...baseInput(fixture), waitOutcome: 'failure', log: () => {}, remoteFetch: { sleep: () => {} },
+    });
     expect(manifest.reasons).toEqual(expect.arrayContaining(['wait_failed', 'remote_fetch_failed']));
     expect(fs.readFileSync(path.join(fixture.work, fixture.slice))).toEqual(before);
+  });
+
+  describe('remote main fetch', () => {
+    function pushedReceipt(fixture: ReturnType<typeof fixtureRepository>) {
+      fs.writeFileSync(path.join(fixture.work, fixture.slice), '{"jobs":[{"id":"pushed"}]}\n');
+      git(fixture.work, ['add', fixture.slice]);
+      git(fixture.work, ['commit', '-m', 'crawler']);
+      const commit = git(fixture.work, ['rev-parse', 'HEAD']);
+      git(fixture.work, ['push', 'origin', 'main']);
+      writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'pushed', commit));
+      return commit;
+    }
+
+    function pushUnrelatedCommits(fixture: ReturnType<typeof fixtureRepository>, count: number) {
+      const other = path.join(fixture.root, 'other');
+      execFileSync('git', ['clone', '--branch', 'main', fixture.remote, other]);
+      git(other, ['config', 'user.name', 'Other']);
+      git(other, ['config', 'user.email', 'other@example.invalid']);
+      for (let index = 0; index < count; index += 1) {
+        fs.writeFileSync(path.join(other, `unrelated-${index}.txt`), `${index}\n`);
+        git(other, ['add', '.']);
+        git(other, ['commit', '-m', `unrelated ${index}`]);
+      }
+      git(other, ['push', 'origin', 'main']);
+    }
+
+    it('retries a fetch that fails once and then succeeds, without weakening the verdict', () => {
+      const fixture = fixtureRepository();
+      pushedReceipt(fixture);
+      fs.renameSync(fixture.remote, `${fixture.remote}.offline`);
+      const logged: string[] = [];
+      const waits: number[] = [];
+
+      const manifest = finalizeCrawlerGroup({
+        ...baseInput(fixture),
+        log: (line: string) => logged.push(line),
+        remoteFetch: {
+          backoffMs: [7, 9],
+          sleep: (ms: number) => { waits.push(ms); fs.renameSync(`${fixture.remote}.offline`, fixture.remote); },
+        },
+      });
+
+      expect(manifest.valid).toBe(true);
+      expect(manifest.reasons).toEqual([]);
+      expect(waits).toEqual([7]);
+      expect(logged.filter((line) => line.includes('remote fetch failed'))).toHaveLength(1);
+      expect(logged.some((line) => /remote fetch ok .*attempt=2\/3/.test(line))).toBe(true);
+    });
+
+    it('keeps remote_fetch_failed after bounded attempts and records the step, attempts and git stderr', () => {
+      const fixture = fixtureRepository();
+      pushedReceipt(fixture);
+      fs.renameSync(fixture.remote, `${fixture.remote}.offline`);
+      const logged: string[] = [];
+      const waits: number[] = [];
+
+      const manifest = finalizeCrawlerGroup({
+        ...baseInput(fixture),
+        log: (line: string) => logged.push(line),
+        remoteFetch: { backoffMs: [3, 4], sleep: (ms: number) => { waits.push(ms); } },
+      });
+
+      expect(manifest.valid).toBe(false);
+      expect(manifest.reasons).toContain('remote_fetch_failed');
+      expect(validateGroupTerminalManifest(manifest).valid).toBe(true);
+      expect(waits).toEqual([3, 4]);
+      const attempts = logged.filter((line) => line.includes('remote fetch failed'));
+      expect(attempts).toHaveLength(3);
+      expect(attempts[0]).toMatch(/attempt=1\/3 after \d+ms: exit=\d+; git: .*(does not appear to be a git repository|fatal)/);
+      expect(logged.some((line) => line.includes('step=remote_fetch failed') && line.includes('group=01'))).toBe(true);
+      const [entry] = readCrawlerGenerationLedger(fixture.work, 'data/crawler-generation-ledger.jsonl');
+      expect(entry.valid).toBe(false);
+    });
+
+    it('reports a timed-out fetch as a timeout and still fails closed', () => {
+      const fixture = fixtureRepository();
+      pushedReceipt(fixture);
+      const logged: string[] = [];
+
+      const manifest = finalizeCrawlerGroup({
+        ...baseInput(fixture),
+        log: (line: string) => logged.push(line),
+        remoteFetch: { attemptTimeoutMs: 1, maxAttempts: 2, backoffMs: [0], sleep: () => {} },
+      });
+
+      expect(manifest.valid).toBe(false);
+      expect(manifest.reasons).toContain('remote_fetch_failed');
+      expect(logged.filter((line) => line.includes('remote fetch failed') && line.includes('timed out'))).toHaveLength(2);
+    });
+
+    it('stops retrying when the total fetch budget is spent', () => {
+      const fixture = fixtureRepository();
+      pushedReceipt(fixture);
+      fs.renameSync(fixture.remote, `${fixture.remote}.offline`);
+      let clock = 0;
+      const logged: string[] = [];
+
+      const manifest = finalizeCrawlerGroup({
+        ...baseInput(fixture),
+        log: (line: string) => logged.push(line),
+        remoteFetch: {
+          totalBudgetMs: 100, backoffMs: [60, 60], now: () => clock, sleep: (ms: number) => { clock += ms; },
+        },
+      });
+
+      expect(manifest.reasons).toContain('remote_fetch_failed');
+      expect(logged.filter((line) => line.includes('remote fetch failed'))).toHaveLength(2);
+    });
+
+    it('deepens the fetch until a receipt commit older than the first depth becomes reachable', () => {
+      const fixture = fixtureRepository();
+      pushedReceipt(fixture);
+      pushUnrelatedCommits(fixture, 6);
+      const logged: string[] = [];
+
+      const shallowOnly = finalizeCrawlerGroup({
+        ...baseInput(fixture), log: () => {}, remoteFetch: { depths: [2] },
+      });
+      expect(shallowOnly.valid).toBe(false);
+      expect(shallowOnly.reasons).toContain('receipt_commit_not_ancestor');
+
+      const manifest = finalizeCrawlerGroup({
+        ...baseInput(fixture),
+        checkedAt: '2026-08-31T08:01:00.000Z',
+        log: (line: string) => logged.push(line),
+        remoteFetch: { depths: [2, 20] },
+      });
+
+      expect(manifest.valid).toBe(true);
+      expect(manifest.reasons).toEqual([]);
+      expect(logged.some((line) => line.includes('depth=2') && line.includes('deepening'))).toBe(true);
+      expect(logged.some((line) => /remote fetch ok depth=20 /.test(line))).toBe(true);
+    });
+
+    it('does not deepen when the first fetch already reaches the receipt commits', () => {
+      const fixture = fixtureRepository();
+      pushedReceipt(fixture);
+      const logged: string[] = [];
+
+      const manifest = finalizeCrawlerGroup({
+        ...baseInput(fixture), log: (line: string) => logged.push(line), remoteFetch: { depths: [2, 20] },
+      });
+
+      expect(manifest.valid).toBe(true);
+      expect(logged.filter((line) => line.includes('remote fetch ok'))).toHaveLength(1);
+      expect(logged.some((line) => line.includes('deepening'))).toBe(false);
+    });
+
+    it('never writes credentials from git stderr or the error text into the log', async () => {
+      const { redactForLog } = await import('../scripts/crawler-group-generation-finalizer.mjs');
+      const token = `ghp_${'a1B2'.repeat(6)}`;
+      const redacted = redactForLog(
+        `fatal: unable to access 'https://x-access-token:${token}@github.com/o/r.git/' ${token} github_pat_${'Z9'.repeat(12)}`,
+      );
+      expect(redacted).not.toContain(token);
+      expect(redacted).not.toContain('github_pat_');
+      expect(redacted).toContain('https://***@github.com/o/r.git/');
+    });
   });
 
   it.each(['failure', 'cancelled'])('preserves the terminal job status %s and fails closed', (waitOutcome) => {
