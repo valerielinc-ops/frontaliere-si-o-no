@@ -250,7 +250,11 @@ describe('previewExternalPosting: what is refused before paying', () => {
       expect(response).toEqual(rejectedWith('login_required'));
       expect(seen).toEqual([]);
     }
-    expect((await runPreview('https://jobs.example.ch/a', { 'https://jobs.example.ch/a': { status: 403 } })).response).toEqual(rejectedWith('login_required'));
+    expect((await runPreview('https://jobs.example.ch/a', { 'https://jobs.example.ch/a': { status: 401 } })).response).toEqual(rejectedWith('login_required'));
+  });
+
+  it('reads a 403 as a block of the visitor, not as a request to sign in', async () => {
+    expect((await runPreview('https://jobs.example.ch/a', { 'https://jobs.example.ch/a': { status: 403 } })).response).toEqual(rejectedWith('unreadable'));
   });
 
   it('reads a page without structured data through the model, which may only copy what the page says', async () => {
@@ -436,6 +440,162 @@ describe('the catalogue slug shard', () => {
     const fn = (site as any).jobSlugShardKey || (site as any).slugShardKey || Object.values(site).find((value) => typeof value === 'function');
     expect(typeof fn).toBe('function');
     for (const slug of slugs) expect(jobSlugShardKeyOf(slug)).toBe(fn(slug));
+  });
+});
+
+describe('previewExternalPosting: a Workday posting, read from Workday\'s JSON', () => {
+  const postingUrl = 'https://acme-retail.wd3.myworkdayjobs.com/en-US/Careers/job/Zurich/Synthetic-Analyst_JR100200';
+  const apiUrl = 'https://acme-retail.wd3.myworkdayjobs.com/wday/cxs/acme-retail/Careers/job/Zurich/Synthetic-Analyst_JR100200';
+  const shell = '<html><body><div id="root"></div></body></html>';
+  const workdayFetch = (answer: { status?: number; body?: unknown }, seen: string[] = []) => vi.fn(async (url: string) => {
+    seen.push(url);
+    return new Response(JSON.stringify(answer.body ?? {}), { status: answer.status ?? 200, headers: { 'content-type': 'application/json' } });
+  });
+  const info = (extra: Record<string, unknown> = {}) => ({
+    jobPostingInfo: {
+      title: 'Synthetic Analyst', location: 'Zurich', country: { descriptor: 'Switzerland', alpha2Code: 'CH' },
+      jobDescription: '<p>Synthetic role.</p>', canApply: true, posted: true, ...extra,
+    },
+    hiringOrganization: { name: 'Acme Retail Schweiz AG' },
+  });
+  const run = (fetchImpl: any, url = postingUrl) => runPreview(url, { [url]: { body: shell } }, { fetchImpl, resolve: async () => PUBLIC });
+
+  it('accepts an open posting with its title, employer, place and country', async () => {
+    const seen: string[] = [];
+    const { response } = await run(workdayFetch({ body: info() }, seen));
+    expect(seen).toEqual([apiUrl]);
+    expect((response.body as any).posting).toMatchObject({
+      source: 'external', title: 'Synthetic Analyst', company: 'Acme Retail Schweiz AG', location: 'Zurich', jobUrl: postingUrl, state: 'open',
+    });
+    const kept = Object.values(store['assisted_application_fit_checks/user-42/external_postings'] || {});
+    expect(kept).toHaveLength(1);
+    expect(kept[0]).toMatchObject({ jobTitle: 'Synthetic Analyst', companyName: 'Acme Retail Schweiz AG', readBy: 'workday' });
+  });
+
+  it('names the employer after the tenant when Workday gives none, and the host is not needed for the country', async () => {
+    const body = { jobPostingInfo: info().jobPostingInfo };
+    const { response } = await run(workdayFetch({ body }));
+    expect((response.body as any).posting).toMatchObject({ company: 'Acme Retail', state: 'open' });
+  });
+
+  it('reads the country from a place that names it when Workday has no country field', async () => {
+    const body = info({ country: undefined, location: 'Zurich, Switzerland' });
+    expect((await run(workdayFetch({ body }))).response).toMatchObject({ body: { status: 'accepted' } });
+  });
+
+  it('refuses a posting that Workday no longer has, or that takes no applications', async () => {
+    expect((await run(workdayFetch({ status: 404, body: { message: 'not found: Job_Posting_Anchor_ID' } }))).response).toEqual(rejectedWith('closed'));
+    expect((await run(workdayFetch({ body: info({ canApply: false }) }))).response).toEqual(rejectedWith('closed'));
+    expect((await run(workdayFetch({ body: info({ posted: false }) }))).response).toEqual(rejectedWith('closed'));
+  });
+
+  it('refuses a posting outside Switzerland, and one whose country is not told', async () => {
+    const abroad = info({ country: { descriptor: 'Italy', alpha2Code: 'IT' }, location: 'Milano' });
+    expect((await run(workdayFetch({ body: abroad }))).response).toEqual(rejectedWith('not_switzerland'));
+    const unknown = info({ country: undefined, location: 'Zurich' });
+    expect((await run(workdayFetch({ body: unknown }))).response).toEqual(rejectedWith('country_unknown'));
+  });
+
+  it('takes a posting listing another place in Switzerland as Swiss, and shows that place', async () => {
+    const abroadFirst = info({ country: { descriptor: 'France', alpha2Code: 'FR' }, location: 'Argenteuil', additionalLocations: ['Lyon, France', 'Kemptthal, Switzerland'] });
+    const { response } = await run(workdayFetch({ body: abroadFirst }));
+    expect((response.body as any).posting).toMatchObject({ source: 'external', location: 'Kemptthal, Switzerland' });
+    const noneSwiss = info({ country: { descriptor: 'France', alpha2Code: 'FR' }, location: 'Argenteuil', additionalLocations: ['Lyon, France'] });
+    expect((await run(workdayFetch({ body: noneSwiss }))).response).toEqual(rejectedWith('not_switzerland'));
+    const swissFirst = info({ additionalLocations: ['Lyon, France'] });
+    expect(((await run(workdayFetch({ body: swissFirst }))).response.body as any).posting).toMatchObject({ location: 'Zurich' });
+  });
+
+  it('refuses a posting the user already applied to through us', async () => {
+    store.assisted_applications = { 'order-old': { userId: 'user-42', jobUrl: postingUrl, paymentStatus: 'paid', status: 'paid', companyName: 'Acme Retail Schweiz AG' } };
+    expect((await run(workdayFetch({ body: info() }))).response).toEqual(rejectedWith('already_applied'));
+  });
+
+  it('keeps the protection against internal addresses: nothing is fetched when the host resolves to one', async () => {
+    const fetchImpl = workdayFetch({ body: info() });
+    const { runPreview: _unused, ...rest } = { runPreview };
+    void rest;
+    const { handlePreviewExternalPosting } = await import('../functions/src/assistedApplicationExternalPreview.js');
+    const { readPublicPage } = await import('../functions/src/assistedApplicationCandidateLinks.js');
+    const response = await handlePreviewExternalPosting(previewRequest(postingUrl) as any, {
+      db: () => makeDb(), readFlag: async () => true, findCatalogJob: async () => null, now: () => NOW,
+      fetchImpl, resolve: async () => [{ address: '10.1.2.3', family: 4 }],
+      readPage: (start: string, options: any) => readPublicPage(start, { ...options, resolve: async () => [{ address: '10.1.2.3', family: 4 }], requestImpl: fakeRequest({}).impl }),
+    } as any);
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(response.body).toMatchObject({ status: 'rejected' });
+  });
+
+  it('falls back to the page when Workday\'s JSON says nothing', async () => {
+    const { response } = await run(workdayFetch({ status: 500, body: {} }));
+    expect(response).toEqual(rejectedWith('unreadable'));
+  });
+});
+
+describe('previewExternalPosting: the text of the page', () => {
+  it('reads numeric character references, Windows-1252 included (ostjob.ch «80 &#150; 100%»)', async () => {
+    const page = jobLd({ title: 'Mitarbeiter Lager 80 &#150; 100%', hiringOrganization: { name: 'M&#252;ller &#x26; Co. &#8211; Lager' } });
+    const { response } = await runPreview('https://jobs.example.ch/a', { 'https://jobs.example.ch/a': { body: page } });
+    expect((response.body as any).posting).toMatchObject({ title: 'Mitarbeiter Lager 80 – 100%', company: 'Müller & Co. – Lager' });
+  });
+
+  it('says a place once when locality and region are the same name', async () => {
+    const same = jobLd({ jobLocation: { '@type': 'Place', address: { addressLocality: 'Stans', addressRegion: 'Stans', addressCountry: 'CH' } } });
+    expect((await runPreview('https://jobs.example.ch/a', { 'https://jobs.example.ch/a': { body: same } })).response.body).toMatchObject({ posting: { location: 'Stans' } });
+    const differs = jobLd({ jobLocation: { '@type': 'Place', address: { addressLocality: 'Stans', addressRegion: 'Nidwalden', addressCountry: 'CH' } } });
+    expect((await runPreview('https://jobs.example.ch/b', { 'https://jobs.example.ch/b': { body: differs } })).response.body).toMatchObject({ posting: { location: 'Stans, Nidwalden' } });
+  });
+
+  const withSiteName = (html: string, content: string, attribute = 'property') => html.replace('<head>', `<head><meta ${attribute}="og:site_name" content="${content}">`);
+  const unnamed = (extra: Record<string, unknown> = {}) => jobLd({ hiringOrganization: { '@type': 'Organization', name: '' }, ...extra });
+
+  it('names an employer the posting leaves out after the site\'s og:site_name, then after its host', async () => {
+    const pages = {
+      'https://jobs.example-group.ch/a': { body: withSiteName(unnamed(), 'Example Group AG') },
+      'https://jobs.example-group.ch/b': { body: withSiteName(unnamed({ title: 'Magazziniere' }), 'Example Group AG', 'name') },
+      'https://jobs.example-group.ch/c': { body: unnamed() },
+    };
+    const first = await runPreview('https://jobs.example-group.ch/a', pages);
+    const second = await runPreview('https://jobs.example-group.ch/b', pages);
+    // Two postings of one site give one name, so what counts applications by employer keeps counting per site.
+    expect((first.response.body as any).posting.company).toBe('Example Group AG');
+    expect((second.response.body as any).posting.company).toBe('Example Group AG');
+    expect((await runPreview('https://jobs.example-group.ch/c', pages)).response.body).toMatchObject({ posting: { company: 'jobs.example-group.ch' } });
+  });
+
+  it('keeps the employer the posting names over the site name, and drops a site name that is empty, an address or a host', async () => {
+    const named = await runPreview('https://jobs.example.ch/a', { 'https://jobs.example.ch/a': { body: withSiteName(jobLd(), 'Example Group AG') } });
+    expect((named.response.body as any).posting.company).toBe('Esempio Logistica SA');
+    for (const content of ['', '   ', 'https://jobs.example.ch/', 'jobs.example.ch', 'www.example.ch/jobs']) {
+      const { response } = await runPreview('https://jobs.example.ch/a', { 'https://jobs.example.ch/a': { body: withSiteName(unnamed(), content) } });
+      expect((response.body as any).posting.company).toBe('jobs.example.ch');
+    }
+  });
+
+  it('names the employer after the site also when the model read the page', async () => {
+    const page = `<html><head><meta property="og:site_name" content="Example Group AG"></head><body><h1>Magazziniere</h1><p>Cerchiamo un magazziniere a Mendrisio. ${'Compiti del ruolo. '.repeat(25)}</p></body></html>`;
+    const generate = vi.fn(async () => ({ status: 200, body: { ok: true, text: JSON.stringify({ kind: 'posting', title: 'Magazziniere', company: '', location: 'Mendrisio', country: 'CH', closed: false }) } }));
+    const { response } = await runPreview('https://jobs.example.ch/m', { 'https://jobs.example.ch/m': { body: page } }, { generate });
+    expect((response.body as any).posting).toMatchObject({ title: 'Magazziniere', company: 'Example Group AG' });
+  });
+
+  it('takes a posting open in several places as Swiss when one of them is, and shows the Swiss place', async () => {
+    const place = (locality: string, addressCountry: string) => ({ '@type': 'Place', address: { addressLocality: locality, addressCountry } });
+    const mixed = jobLd({ jobLocation: [place('Argenteuil', 'FR'), place('Kemptthal', 'CH'), place('Vernier', 'CH')] });
+    const { response } = await runPreview('https://jobs.example.com/a', { 'https://jobs.example.com/a': { body: mixed } });
+    expect((response.body as any).posting).toMatchObject({ location: 'Kemptthal' });
+    const none = jobLd({ jobLocation: [place('Argenteuil', 'FR'), place('Lyon', 'FR')] });
+    expect((await runPreview('https://jobs.example.ch/b', { 'https://jobs.example.ch/b': { body: none } })).response).toEqual(rejectedWith('not_switzerland'));
+    const { postingFieldsFromJsonLd } = await import('../functions/src/assistedApplicationExternalPosting.js');
+    expect(postingFieldsFromJsonLd({ title: 'X', jobLocation: [place('Argenteuil', 'FR'), place('Lyon', 'DE')] })).toMatchObject({ country: 'FR', location: 'Argenteuil' });
+    expect(postingFieldsFromJsonLd({ title: 'X', jobLocation: [place('Kemptthal', 'CH'), place('Argenteuil', 'FR')] })).toMatchObject({ country: 'CH', location: 'Kemptthal' });
+  });
+
+  it('decodes references as a browser does, and never leaves a control character', async () => {
+    const { cleanText, decodeNumericReferences } = await import('../functions/src/assistedApplicationExternalPosting.js');
+    expect(decodeNumericReferences('&#146; &#x2019; &#8364; &#128; &#129; &#65;')).toBe('’ ’ € €   A');
+    expect(cleanText('a&#0;b&#x7f;c&#99999999;d&#xD800;e')).toBe('a b c d e');
+    expect(cleanText('Stans&#44; Stans')).toBe('Stans, Stans');
   });
 });
 

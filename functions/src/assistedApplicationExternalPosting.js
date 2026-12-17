@@ -88,10 +88,31 @@ export function isLoginWallHost(hostname) {
 
 // ── The text of the page ───────────────────────────────────────────────────
 
+// HTML reads the numeric references 128-159 as Windows-1252 (`&#150;` is an en dash, `&#146;` a right quote),
+// not as the C1 controls Unicode puts there; the five codes Windows-1252 leaves empty read as a space.
+const WINDOWS_1252 = {
+  128: '€', 130: '‚', 131: 'ƒ', 132: '„', 133: '…', 134: '†', 135: '‡', 136: 'ˆ', 137: '‰', 138: 'Š', 139: '‹', 140: 'Œ',
+  142: 'Ž', 145: '‘', 146: '’', 147: '“', 148: '”', 149: '•', 150: '–', 151: '—', 152: '˜', 153: '™', 154: 'š', 155: '›',
+  156: 'œ', 158: 'ž', 159: 'Ÿ',
+};
+
+function characterOfReference(code) {
+  if (!Number.isInteger(code) || code < 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff)) return ' ';
+  if (code >= 128 && code <= 159) return WINDOWS_1252[code] || ' ';
+  return String.fromCodePoint(code);
+}
+
+/** Decimal and hexadecimal character references (`&#150;`, `&#x2013;`), as a browser reads them. */
+export function decodeNumericReferences(text) {
+  return String(text ?? '')
+    .replace(/&#x([0-9a-f]{1,8});/gi, (_, hex) => characterOfReference(Number.parseInt(hex, 16)))
+    .replace(/&#(\d{1,8});/g, (_, decimal) => characterOfReference(Number.parseInt(decimal, 10)));
+}
+
 /** Text taken from a page: no markup, no control characters, one line, bounded. */
 export function cleanText(value, max = 300) {
   const text = typeof value === 'string' || typeof value === 'number' ? String(value) : '';
-  return text
+  return decodeNumericReferences(text)
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'")
     .replace(/&lt;/gi, '<').replace(/&gt;/gi, '>')
@@ -143,6 +164,42 @@ export function jobPostingsFromHtml(html) {
   return { postings, hasItemList };
 }
 
+/**
+ * A place from its parts («Stans», «Nidwalden»), each said once: employers fill locality and region with the same
+ * name when the town is its own canton or district («Stans, Stans», «Herisau, Herisau»).
+ */
+export function placeText(parts, max = 200) {
+  const seen = new Set();
+  const kept = [];
+  for (const part of parts) {
+    const text = cleanText(part, max);
+    const key = fold(text);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    kept.push(text);
+  }
+  return kept.join(', ').slice(0, max);
+}
+
+/**
+ * The site's own name for itself, when a posting names no employer: `<meta property="og:site_name">`, as clean
+ * text. Empty when the page has none, or when it is only an address or a host (it would say nothing more than the
+ * host the caller falls back to). One site gives one name to all its postings, so the per-employer limits that
+ * count by this name keep counting per site.
+ */
+export function siteNameFromHtml(html) {
+  const tags = String(html || '').slice(0, 300_000).match(/<meta\b[^>]*>/gi) || [];
+  for (const tag of tags) {
+    const attributes = new Map();
+    for (const match of tag.matchAll(/([^\s"'<>/=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) attributes.set(match[1].toLowerCase(), match[2] ?? match[3] ?? '');
+    if (!/^og:site_name$/i.test(attributes.get('property') || attributes.get('name') || '')) continue;
+    const name = cleanText(attributes.get('content'), 200);
+    if (!name || /^[a-z][a-z0-9+.-]*:\/\//i.test(name) || /^(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:[/:?#]\S*)?$/i.test(name)) continue;
+    return name;
+  }
+  return '';
+}
+
 /** The fields of one JobPosting node, as bounded text. */
 export function postingFieldsFromJsonLd(node) {
   const organization = asList(node?.hiringOrganization)[0];
@@ -155,14 +212,16 @@ export function postingFieldsFromJsonLd(node) {
       country: countryCodeOf(address.addressCountry),
     };
   });
-  const first = places[0] || { locality: '', region: '', country: '' };
+  // A posting open in several places that includes one in Switzerland is a Swiss posting: its place is the Swiss one
+  // (the first). With none in Switzerland the first place speaks, and the first foreign country says where it is.
+  const swiss = places.find((place) => place.country === 'CH');
+  const shown = swiss || places[0] || { locality: '', region: '', country: '' };
   const countries = places.map((place) => place.country).filter(Boolean);
   return {
     title: cleanText(node?.title ?? node?.name, 300),
     company,
-    location: cleanText([first.locality, first.region].filter(Boolean).join(', '), 200),
-    // One place outside Switzerland among others does not make the posting Swiss.
-    country: countries.length && countries.every((code) => code === 'CH') ? 'CH' : (countries.find((code) => code !== 'CH') || ''),
+    location: placeText([shown.locality, shown.region], 200),
+    country: swiss ? 'CH' : (countries.find((code) => code !== 'CH') || ''),
     validThrough: cleanText(node?.validThrough, 40),
   };
 }

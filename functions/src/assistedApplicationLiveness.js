@@ -408,6 +408,101 @@ export function applyControlsFromHtml(html) {
   return controls;
 }
 
+const VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+const OPEN_TAG_RE = /<([a-z][a-z0-9-]*)\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gi;
+const ATTRIBUTE_RE = /([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
+
+function attributesOf(source = '') {
+  const attributes = new Map();
+  for (const match of source.matchAll(ATTRIBUTE_RE)) {
+    const name = match[1].toLowerCase();
+    if (!attributes.has(name)) attributes.set(name, match[2] ?? match[3] ?? match[4] ?? '');
+  }
+  return attributes;
+}
+
+/**
+ * Phenom People's career sites (a platform, not an employer: every tenant prints the same markup) put the
+ * closure card of an expired posting in EVERY posting page, hidden by a CSS class that only their script flips
+ * («We're sorry… the job you are trying to apply for has been filled.», read 2026-12-17 on open postings of
+ * three employers; the removed ones answer 410). The page names that view itself: `ph-page-state="expired"`
+ * (the open view is `exists`) or the static widget `job-expire-view`, and carries the posting's own state in
+ * `phApp.ddo.jobDetail` (`status`, `hits`, `data.job`).
+ *   'exists'  the state holds the posting, 'absent' it says there is none, 'unknown' no such state on the page.
+ */
+function phenomPostingState(html) {
+  const detail = /"jobDetail"\s*:\s*\{([\s\S]{0,400})/.exec(html)?.[1];
+  if (detail === undefined) return 'unknown';
+  const status = /"status"\s*:\s*(\d+)/.exec(detail)?.[1];
+  const hits = /"hits"\s*:\s*(\d+)/.exec(detail)?.[1];
+  if (status === undefined && hits === undefined) return 'unknown';
+  if ((status !== undefined && Number(status) !== 200) || (hits !== undefined && Number(hits) === 0)) return 'absent';
+  return /"data"\s*:\s*\{\s*"job"\s*:\s*\{/.test(detail) ? 'exists' : 'unknown';
+}
+
+const isPhenomExpiredView = (attributes) => /^expired$/i.test(attributes.get('ph-page-state') || '')
+  || /^job-expire-view(?:-default)?$/i.test(attributes.get('original-view') || attributes.get('data-static-widget-id') || '');
+
+/** What the page itself declares as a view that is not shown: the `hidden` attribute, an inline `display:none`. */
+const isDeclaredHidden = (attributes) => attributes.has('hidden') && attributes.get('hidden') !== 'until-found'
+  || /(?:^|;)\s*display\s*:\s*none\b/i.test(attributes.get('style') || '');
+
+/** `html` without the element opened at `start` (its tag is `tag`), or null when the element never closes. */
+function withoutElementAt(html, start, openEnd, tag) {
+  const tagRe = new RegExp(`<(/?)${tag}\\b(?:[^>"']|"[^"]*"|'[^']*')*>`, 'gi');
+  tagRe.lastIndex = openEnd;
+  let depth = 1;
+  for (let match = tagRe.exec(html); match; match = tagRe.exec(html)) {
+    if (match[1]) depth -= 1;
+    else if (!/\/>$/.test(match[0])) depth += 1;
+    if (depth === 0) return match.index + match[0].length;
+  }
+  return null;
+}
+
+/**
+ * The page as a visitor sees it, for the closure check: without the views the page declares hidden (the
+ * `hidden` attribute, an inline `display:none`), and without Phenom's expired view unless Phenom's own state
+ * says the posting is not there. A visible closure card still counts, on any site; a posting that merely
+ * carries a JobPosting in its markup is not enough to say it is open (sites leave it on closed postings).
+ */
+export function withoutHiddenViews(rawHtml) {
+  const html = String(rawHtml || '');
+  const phenomExists = phenomPostingState(html) !== 'absent';
+  let kept = '';
+  let cursor = 0;
+  OPEN_TAG_RE.lastIndex = 0;
+  for (let open = OPEN_TAG_RE.exec(html); open; open = OPEN_TAG_RE.exec(html)) {
+    const tag = open[1].toLowerCase();
+    if (VOID_TAGS.has(tag) || open.index < cursor || /\/$/.test(open[2])) continue;
+    if (/^(?:script|style)$/.test(tag)) {
+      // Their content is not markup.
+      const close = new RegExp(`</${tag}\\s*>`, 'gi');
+      close.lastIndex = OPEN_TAG_RE.lastIndex;
+      const end = close.exec(html);
+      if (end) OPEN_TAG_RE.lastIndex = end.index + end[0].length;
+      continue;
+    }
+    const attributes = attributesOf(open[2]);
+    if (!isDeclaredHidden(attributes) && !(phenomExists && isPhenomExpiredView(attributes))) continue;
+    const end = withoutElementAt(html, open.index, OPEN_TAG_RE.lastIndex, tag);
+    if (end === null) continue;
+    kept += html.slice(cursor, open.index);
+    cursor = end;
+    OPEN_TAG_RE.lastIndex = end;
+  }
+  return cursor === 0 ? html : kept + html.slice(cursor);
+}
+
+/**
+ * The text and the apply controls of a posting page, as classifyLiveness reads them: the one place that turns
+ * an employer's HTML into a closure verdict's input (the gate, the pasted-link preview).
+ */
+export function livenessPageFromHtml(html) {
+  const visible = withoutHiddenViews(html);
+  return { bodyText: htmlToText(visible), applyControls: applyControlsFromHtml(visible), locale: pageLanguageFromHtml(String(html || '')) };
+}
+
 const TIMEOUT_MS = 12_000;
 const MAX_HTML = 1_500_000;
 
@@ -448,9 +543,7 @@ export async function checkPostingLiveness({ order, posting, fetchImpl = fetch, 
           status: response.status,
           requestedUrl: url,
           finalUrl: response.url || url,
-          bodyText: htmlToText(html),
-          applyControls: applyControlsFromHtml(html),
-          locale: pageLanguageFromHtml(html),
+          ...livenessPageFromHtml(html),
           retryAfter: response.headers?.get?.('retry-after') || '',
         });
       } else {
