@@ -116610,7 +116610,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "installateur-trice-electricien-ne-en-tant-que-technicien-ne-de-service-sta-personal-ag-zurich-zurich",
         "installateur-trice-electricien-ne-comme-technicien-ne-de-service-sta-personal-ag-zurich-zurich",
@@ -116671,8 +116670,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T23:49:37.520Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T10:00:56.811Z",
-      "retranslationAttempts": 1
+      "firstSeenAt": "2026-11-06T10:00:56.811Z"
     },
     {
       "id": "sta-363dd64cbae5",
@@ -173853,7 +173851,7 @@
       "id": "sta-a707fb4d2222",
       "slug": "installatore-trice-elettrico-a-in-per-industrie-e-gewerbeinstallationen-sta-personal-ag-zurich",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-per-industrie-e-gewerbeinstallationen-sta-personal-ag-zurich",
+        "it": "installatore-elettrico-per-impianti-industriali-e-commerciali-sta-personal-ag-zurich-cbcada9ccb",
         "en": "elektroinstallateur-in-fur-industrie-und-gewerbeinstallationen-sta-personal-ag-zurich",
         "de": "elektroinstallateur-in-fur-industrie-und-gewerbeinstallationen-zurich-zurich-sta-ch",
         "fr": "elektroinstallateur-in-fur-industrie-und-gewerbeinstallationen-sta-personal-ag-zurich"
@@ -173913,13 +173911,11 @@
         "electrical-installer-for-industrial-and-commercial-installations-sta-personal-ag-zurich",
         "installateur-installatrice-electrique-pour-les-installations-industrielles-et-commerciales-sta-personal-ag-zurich",
         "electrical-installer-for-industrial-and-commercial-installations-sta-personal-ag-zurich-zurich",
-        "installateur-electrique-pour-installations-industrielles-et-commerciales-sta-personal-ag-zurich-zurich",
-        "installatore-elettrico-per-impianti-industriali-e-commerciali-sta-personal-ag-zurich-cbcada9ccb"
+        "installateur-electrique-pour-installations-industrielles-et-commerciales-sta-personal-ag-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-industrie-und-gewerbeinstallationen-zurich-zurich-sta-ch",
-          "installatore-elettrico-per-impianti-industriali-e-commerciali-sta-personal-ag-zurich-cbcada9ccb"
+          "elektroinstallateur-in-fur-industrie-und-gewerbeinstallationen-zurich-zurich-sta-ch"
         ],
         "en": [
           "industrial-and-commercial-electrical-installers-sta-personal-ag-zurich-zurich",
