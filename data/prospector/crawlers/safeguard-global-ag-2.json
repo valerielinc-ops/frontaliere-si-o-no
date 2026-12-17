@@ -1,0 +1,27 @@
+{
+  "companyKey": "safeguard-global-ag-2",
+  "companyName": "Safeguard Global AG",
+  "companyHost": "app.loxo.co",
+  "verifiedEmployerDomain": "safeguardglobal.com",
+  "platform": "loxo.co",
+  "mode": "template",
+  "seedUrls": [
+    "https://app.loxo.co/safeguard-global-recruiting"
+  ],
+  "detailTemplate": "/job/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 9,
+  "sampleTitles": [
+    "Business Development Representative",
+    "SAP Consultant – Service Supply Chain",
+    "International Market Manager",
+    "Parkingeye - Senior QA Test Engineer",
+    "Field Project Manager"
+  ],
+  "canton": "FR",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-17T12:59:35.374Z",
+  "candidateKey": "safeguard-global@zurich"
+}
