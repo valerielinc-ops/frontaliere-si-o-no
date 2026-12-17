@@ -1,3 +1,8 @@
+import COMPANIES from '../../data/crawler-companies-auto.json' with { type: 'json' };
+import MUNICIPALITIES from '../../data/canton-municipalities.json' with { type: 'json' };
+import { SWISS_CANTONS } from './crawler-location-config.mjs';
+import { escapeRegExpLiteral } from './escape-regexp.mjs';
+
 /**
  * Standing "spontaneous application" entries that ATS feeds list next to real
  * vacancies (`Spontanbewerbung`, `Initiativbewerbung`, `Candidatura spontanea`,
@@ -16,12 +21,28 @@ export const SPONTANEOUS_APPLICATION_PHRASE_RE =
   /\b(?:spontan|initiativ|blind)\s*bewerbung|candidatur[ae]\s+spontan|postulation\s+spontan|(?:spontaneous|unsolicited)\s+application/i;
 
 const TALENT_POOL = /(?:talent(?:\s+|[-–])?pool|talent\s+community|vivier\s+de\s+talents?|bacino\s+di\s+talenti)/;
-const RECRUITING_ROLE = /(?:managers?|management|specialists?|sp[eé]cialistes?|specialist[aei]|spezialist(?:in|en)?|coordinators?|coordinateurs?|coordinatrices?|coordinat(?:ore|rice|ori)|koordinator(?:in|en)?|partners?|leads?|heads?|recruit(?:er(?:in|s)?|ment)|recruteur(?:s|ses)?|consultants?|consultantes?|consulent[ei]|berat(?:er(?:in)?|ung)|advisors?|advisers?|conseill(?:er|ère)s?|analysts?|analystes?|analist[ai]|analystin|owners?|responsabil[ei]|responsables?|charg[eé]e?s?|referent[ei]?|r[eé]f[eé]rentes?|leiter(?:in)?|leitung|beauftragte[rn]?|dirett(?:ore|rice)|direct(?:eur|rice)s?)/;
-const ROLE_QUALIFIER = /(?:senior|junior|assistant|assistante|assistente|assistenz|associate|executive|global|regional|hr|rh|talent\s+acquisition|recruiting)\s+/;
-const TALENT_POOL_TITLE = String.raw`(?:^|[-–:|()])\s*${TALENT_POOL.source}(?=$|[\s\-–:|()])(?![\s\-–:|()]*(?:${ROLE_QUALIFIER.source})*${RECRUITING_ROLE.source}\b)`;
+const LOCATION_NAMES = Object.values(MUNICIPALITIES.cantons)
+  .flatMap(({ municipalities, aliases = [] }) => [...municipalities, ...aliases])
+  .concat(Object.values(SWISS_CANTONS).flatMap(({ names }) => names))
+  .filter((name) => name.split(/\s+/).length <= 2);
+const locations = [...new Set(LOCATION_NAMES.map((name) => name.toLowerCase()))]
+  .map(escapeRegExpLiteral).join('|');
+const employers = [...new Set(COMPANIES.map(({ name }) => name.toLowerCase()))]
+  .map(escapeRegExpLiteral).join('|');
+
+const YEAR = /(?:19|20)\d{2}/;
+const GENERIC_LABEL = /(?:future\s+opportunities|opportunit[eé]s\s+futures|candidature\s+spontan[eé]e|initiativbewerbung|(?:general|open)\s+application)/;
+const GENDER_MARKER = /\([mfwdhx](?:\s*[/|*]\s*[mfwdhx]){1,3}\)/;
+const SEPARATOR = /(?:\s*[-–:|/]\s*|\s+)/;
+const METADATA = String.raw`(?:${SEPARATOR.source}(?:${YEAR.source}|${GENERIC_LABEL.source})|\s*${GENDER_MARKER.source})*`;
+const PREFIX = String.raw`(?:(?:${employers})(?:\s+${YEAR.source})?\s*[-–:|/]\s*)?`;
+const TALENT_POOL_TITLE = String.raw`^\s*${PREFIX}${TALENT_POOL.source}${METADATA}(?:${SEPARATOR.source}(?:${locations})${METADATA})?\s*$`;
+
+// A named role in a pool title cannot be rescued by a trailing spontaneous label.
+const STANDALONE_APPLICATION = String.raw`^(?![\s\S]*\b${TALENT_POOL.source}\b)([\s\S]*?)(?:${SPONTANEOUS_APPLICATION_PHRASE_RE.source})`;
 
 export const SPONTANEOUS_APPLICATION_RE = new RegExp(
-  `${SPONTANEOUS_APPLICATION_PHRASE_RE.source}|${TALENT_POOL_TITLE}`,
+  `${TALENT_POOL_TITLE}|${STANDALONE_APPLICATION}`,
   'i',
 );
 

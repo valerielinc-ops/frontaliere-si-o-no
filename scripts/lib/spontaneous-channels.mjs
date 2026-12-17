@@ -215,7 +215,7 @@ export function normalizeSighting(entry = {}) {
  */
 export function titleSpecificity(title = '') {
   return String(title || '')
-    .replace(SPONTANEOUS_APPLICATION_RE, ' ')
+    .replace(SPONTANEOUS_APPLICATION_RE, '$1 ')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim().length;
 }

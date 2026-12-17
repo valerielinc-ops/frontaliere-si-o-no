@@ -215,7 +215,7 @@ const QUESTIONS = Object.freeze({
   spontaneous: Object.freeze({
     name: 'spontaneous',
     type: 'predicate',
-    instructions: 'Is this posting a standing spontaneous or general application (an open invitation to apply, a talent pool, with no concrete vacancy for a defined role) rather than a concrete job opening?',
+    instructions: 'Is this posting a standing spontaneous or general application (an open invitation to apply, a talent pool, with no concrete vacancy for a defined role) rather than a concrete job opening? A talent pool or talent community for a named role is a concrete opening, even for ongoing hiring. Return false for titles such as “Talent pool – maintenance technician” and “Talent Community Bern – elevator mechanic”.',
   }),
   closed: Object.freeze({
     name: 'closed',

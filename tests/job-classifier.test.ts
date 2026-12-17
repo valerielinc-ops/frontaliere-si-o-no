@@ -408,14 +408,17 @@ describe('spontaneous application titles', () => {
     'Blindbewerbung',
     'Spontaneous application',
     'Unsolicited application',
-    'Vivier de talent - Technicien de maintenance 5x8',
-    'Talent pool operations internship (m/w/d)',
-    '  TALENT COMMUNITY | Engineering',
-    'Logistique – Vivier de talents',
+    'EPFL 2026 : Talent Community / Future Opportunities',
+    'Talent Pool',
+    'Talent Pool Zürich',
+    'Talent Community Ticino',
+    'Vivier de talents',
+    'Vivier de talents Genève',
+    'Bacino di talenti',
     'Talentpool (m/w/d)',
-    'Produktion: Talent Pool',
-    'Technik (Talent-Pool)',
-    'Produzione - Bacino di talenti',
+    'Talent Pool – future opportunities',
+    'Talent Community / Initiativbewerbung',
+    'Sonova | Talent-Pool St. Moritz 2026 (m/w/d) : open application',
   ])('recognizes the application container in %s', (title) => {
     expect(isSpontaneousApplicationTitle(title)).toBe(true);
   });
@@ -433,6 +436,18 @@ describe('spontaneous application titles', () => {
     'Bacino di talenti – Coordinatrice',
     'Responsabile del bacino di talenti',
     'Software Engineer supporting the talent pool',
+    'Talent Pool - Operations Internship (m/w/d)',
+    'Vivier de talent - Technicien de maintenance 5x8',
+    ...['Bern', 'St.Gallen', 'Chur', 'Luzern', 'Basel', 'Zürich'].map(
+      (city) => `Talent Community ${city} - Aufzug Monteur/Reparateur/Servicetechniker (m/w/d)`,
+    ),
+    'Talentpool Pflegefachperson HF 80-100%',
+    'Talent pool: Software Engineer',
+    'Talent Pool Zürich – Analyst / Initiativbewerbung',
+    'Software Engineer : Talent Pool',
+    'Logistique – Vivier de talents',
+    'Sonova Engineer | Talent Pool',
+    'Talent Pool Zürich Engineer',
   ])('keeps the vacancy %s', (title) => {
     expect(isSpontaneousApplicationTitle(title)).toBe(false);
   });
