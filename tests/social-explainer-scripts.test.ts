@@ -399,7 +399,9 @@ describe('meaning check in the article loop', () => {
     const better = 1; // «Perdi 450 franchi se aspetti il 31 ottobre.» (the writer chose 2)
     expect(model.hookChoice).not.toBe(better);
     const reviewer = fakeReviewer(source, { hook: (g) => (g === better ? { concretezza: 3, posta: 3, sorpresa: 3 } : g === model.hookChoice ? { concretezza: 0, posta: 1, sorpresa: 0 } : null) });
-    const wrongOpening = JSON.stringify({ ...model, scenes: [{ ...model.scenes[0], say: 'testo da ignorare' }, ...model.scenes.slice(1)] });
+    const hooks = [...model.hooks];
+    hooks[better] = `  ${hooks[better].replace('450 franchi', '450  franchi\n')}  `;
+    const wrongOpening = JSON.stringify({ ...model, hooks, scenes: [{ ...model.scenes[0], say: 'testo da ignorare' }, ...model.scenes.slice(1)] });
     const result = await run(reviewer.verify, vi.fn(async () => wrongOpening));
     expect(result.attempts[0].errors).toEqual([]);
     expect(result.hooks).toMatchObject({ choice: better, swapped: true });

@@ -12,7 +12,8 @@
  * 10 min for one call, bounded by the broker's 600 s cap, and up to 32 min
  * across calls. On timeout or exhaustion the free reserves take over.
  * Writing and review can take up to six calls and share a 40 min wall-clock
- * cap, leaving 8 min for reserves if Codex uses its full budget.
+ * cap. If Codex uses all 32 min, reserves have at most 8 min (40 minus 32)
+ * across writing and review. This is a time limit, with no minimum number of reserve calls.
  */
 
 export const MODEL_CALL_LIMITS = Object.freeze({

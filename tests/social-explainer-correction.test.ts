@@ -194,6 +194,20 @@ describe('a correction of one or two scenes asks for just those scenes', () => {
     expect(result.attempts[0].errors).toEqual([]);
   });
 
+  it('normalizes whitespace in the chosen hook for a draft and a partial correction', async () => {
+    const chosen = model.hooks[model.hookChoice];
+    const spaced = `  ${chosen.replace('bonus bici', 'bonus  bici\n')}  `;
+    const hooks = [...model.hooks];
+    hooks[model.hookChoice] = spaced;
+    const draft = JSON.stringify({ ...model, hooks });
+    const result = await run(vi.fn(async () => draft));
+    expect(result.script.scenes[0].say).toBe(chosen);
+    expect(result.attempts[0].errors).toEqual([]);
+
+    const patch = JSON.stringify({ correzioni: [{ scena: 1, type: 'hook', show: model.scenes[0].show }], hooks, hookChoice: model.hookChoice });
+    expect(applyScenePatch(patch, model, [1]).value.scenes[0].say).toBe(chosen);
+  });
+
   it('rejects a chosen hook without stakes and logs it alongside the scene-two repeat', async () => {
     const hook = 'Parliamo del bonus per le biciclette elettriche.';
     const scenes = model.scenes.map((scene: any, i: number) => i === 1 ? { ...scene, say: hook } : scene);

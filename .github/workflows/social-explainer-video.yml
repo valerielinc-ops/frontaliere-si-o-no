@@ -65,10 +65,10 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    # Dry runs 50142356111 and 50163636937: setup takes 10–11.5 min.
-    # Allow 40 min for the article script (the job video builds in parallel),
-    # about 8 min for the article video and 3 min for delivery and cleanup.
-    # The resulting 62.5 min leave 17.5 min of margin for a cold or slow runner.
+    # Budget: 11.5 min setup + 40 min article script + 11.7 min article video
+    # (measured in run 50142356111) + 3 min for delivery and cleanup = 66.2 min.
+    # The job video builds in parallel with the script (7 min in run 50163636937).
+    # The 80 min timeout leaves 13.8 min of margin.
     timeout-minutes: 80
     env:
       # The Monday 07:05 cron builds the border alone; every other trigger

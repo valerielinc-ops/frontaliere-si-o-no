@@ -223,12 +223,14 @@ export function buildArticleMessages({ prompt, source, previous = null, errors =
   return messages;
 }
 
+const normalizeHook = (hook) => String(hook).replace(/\s+/g, ' ').trim();
+
 function copyChosenHook(value) {
   const { scenes, hooks, hookChoice } = value;
   const first = scenes[0];
   const hook = Array.isArray(hooks) && Number.isInteger(hookChoice) ? hooks[hookChoice] : null;
   if (String(first?.type ?? '').trim() === 'hook' && typeof hook === 'string') {
-    scenes[0] = { ...first, say: hook };
+    scenes[0] = { ...first, say: normalizeHook(hook) };
   }
   return value;
 }
@@ -377,10 +379,10 @@ export function createCallBudget(max = MAX_MODEL_CALLS) {
 
 /** The script with another hook as its opening: the voice says it and the card shows it. */
 export function withHook(script, hooks, index) {
-  const text = String(hooks[index] ?? '').trim();
+  const text = normalizeHook(hooks[index] ?? '');
   const first = script.scenes[0];
   if (!text || text.length > 64 || first?.type !== 'hook') return null;
-  return { ...script, scenes: [{ ...first, say: hooks[index], show: { ...first.show, title: text } }, ...script.scenes.slice(1)] };
+  return { ...script, scenes: [{ ...first, say: text, show: { ...first.show, title: text } }, ...script.scenes.slice(1)] };
 }
 
 /**
