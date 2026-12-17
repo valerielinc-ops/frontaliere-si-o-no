@@ -297,8 +297,32 @@ export async function completeLocalDispatch({ db, orderId, key, runnerId, outcom
   });
 }
 
+/**
+ * The doctor's summary a runner carries in its heartbeat (scripts/dev/swiss-runner-doctor.mjs): whether anything
+ * blocks it, the first (most upstream) blocker as an id and one path-free line, and when it was checked. Anything
+ * else is dropped; null when there is nothing usable.
+ * @returns {{ok:boolean, firstBlock:{id:string, summary:string}|null, checkedAt:number}|null}
+ */
+export function sanitizeRunnerDoctor(doctor) {
+  if (!doctor || typeof doctor !== 'object') return null;
+  const checkedAt = Number(doctor.checkedAt);
+  if (!(checkedAt > 0)) return null;
+  const block = doctor.firstBlock && typeof doctor.firstBlock === 'object' ? doctor.firstBlock : null;
+  const id = block ? String(block.id || '').replace(/[^a-z_]/g, '').slice(0, 32) : '';
+  const firstBlock = id ? { id, summary: String(block.summary || '').replace(/\s+/g, ' ').trim().slice(0, 140) } : null;
+  return { ok: doctor.ok === true && !firstBlock, firstBlock, checkedAt };
+}
+
+/** The doctor summary of the runner that signalled last, for the owner's view of an offline hold. */
+export function swissRunnerDoctorHint(heartbeats) {
+  const latest = (Array.isArray(heartbeats) ? heartbeats : [])
+    .filter(beat => beat && typeof beat === 'object' && Number(beat.at) > 0)
+    .sort((a, b) => Number(b.at) - Number(a.at))[0];
+  return sanitizeRunnerDoctor(latest?.doctor);
+}
+
 /** The runner's heartbeat: what it saw of its exit, whether it takes work, what it runs now. */
-export async function writeRunnerHeartbeat({ db, runnerId, nowMs = Date.now(), egressCountry = null, eligible = false, reason = null, busy = null, version = null, codeAt = null }) {
+export async function writeRunnerHeartbeat({ db, runnerId, nowMs = Date.now(), egressCountry = null, eligible = false, reason = null, busy = null, version = null, codeAt = null, doctor = null }) {
   const id = String(runnerId || '').trim();
   if (!id) throw new Error('runner_id_missing');
   await localRunnerRefFor(db, id).set({
@@ -310,6 +334,8 @@ export async function writeRunnerHeartbeat({ db, runnerId, nowMs = Date.now(), e
     busy: busy && busy.orderId ? { orderId: String(busy.orderId), key: String(busy.key || ''), since: Number(busy.since) || nowMs } : null,
     version: version ? String(version).slice(0, 64) : null,
     codeAt: Number(codeAt) > 0 ? Number(codeAt) : null,
+    // Only when the runner brought one: an older runner's heartbeat leaves the stored summary alone.
+    ...(sanitizeRunnerDoctor(doctor) ? { doctor: sanitizeRunnerDoctor(doctor) } : {}),
   }, { merge: true });
   return { ok: true };
 }
@@ -436,7 +462,9 @@ export async function holdUnservedLocalDispatches({ db, nowMs = Date.now(), appl
   summary.due = due.length + unfinished.length;
   if (!summary.due) return summary;
   const runners = await db.collection(LOCAL_RUNNERS_COLLECTION).limit(RUNNER_SCAN_LIMIT).get();
-  const availability = swissRunnerAvailability((runners.docs || []).map(doc => doc.data()), nowMs);
+  const heartbeats = (runners.docs || []).map(doc => doc.data());
+  const availability = swissRunnerAvailability(heartbeats, nowMs);
+  const doctor = availability.online ? null : swissRunnerDoctorHint(heartbeats);
   if (availability.online) {
     // The runner came back before the flow was held: the request is its work again.
     for (const doc of unfinished) {
@@ -478,7 +506,7 @@ export async function holdUnservedLocalDispatches({ db, nowMs = Date.now(), appl
       result = await applyEvent({
         db,
         orderId: String(item.orderId || ref.id),
-        event: { type: SWISS_RUNNER_OFFLINE_REASON, reason: availability.reason, round: Number(item.round) || 1, requestedAt: Number(item.requestedAt) || 0 },
+        event: { type: SWISS_RUNNER_OFFLINE_REASON, reason: availability.reason, round: Number(item.round) || 1, requestedAt: Number(item.requestedAt) || 0, ...(doctor ? { doctor } : {}) },
         actor: 'swiss-runner-watch',
         runEffect,
         nowMs,

@@ -318,9 +318,13 @@ import { isAdsConsentGranted, onAdsConsentChange } from '@/services/adsConsent';
 import { preloadRewardedWebAd } from '@/services/rewardedWebAd';
 import { takeOfferwallResume } from '@/services/offerwallRecovery';
 import {
+ checkAssistedApplicationFit,
  createAssistedApplicationCheckout,
  ensureAssistedApplicationAuth,
  getAssistedApplicationCheckoutErrorCode,
+ isAssistedPaymentStartedResponse,
+ shouldReplacePaymentWithFitVerdict,
+ warmAssistedApplicationCheckout,
  type AssistedApplicationCheckoutError,
  type AssistedApplicationCheckoutResult,
 } from '@/services/assistedApplicationCheckout';
@@ -3063,9 +3067,18 @@ const JobBoard: React.FC<JobBoardProps> = ({
  } | null>(null);
  const [assistedCheckoutRedirect, setAssistedCheckoutRedirect] = useState<{ jobId: string; url: string } | null>(null);
  const [sumUpPaymentBusy, setSumUpPaymentBusy] = useState(false);
+ // The candidate has sent the payment: a late "incompatible" fit verdict no longer interrupts it.
+ const assistedPaymentStartedRef = useRef(false);
+ // Offer open -> checkout start -> payment widget ready, for `assisted_application_checkout_ready`.
+ const assistedOfferOpenedAtRef = useRef<{ jobId: string; at: number } | null>(null);
+ const assistedCheckoutTimingRef = useRef<{ requestVersion: number; startedAt: number; functionMs: number | null } | null>(null);
+ const assistedReadyReportedRef = useRef<string | null>(null);
+ const assistedFitRequestedRef = useRef<string | null>(null);
+ const assistedSumUpWarmedAtRef = useRef(0);
  const invalidateAssistedCheckout = useCallback(() => {
   assistedCheckoutRequestVersionRef.current += 1;
   assistedCheckoutInFlightRef.current = false;
+  assistedPaymentStartedRef.current = false;
   setAssistedCheckoutBusy(false);
   setAssistedCheckoutError(null);
   setSumUpPayment(null);
@@ -8448,6 +8461,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
   assistedCheckoutInFlightRef.current = true;
   preloadSumUpPaymentWidget();
   setAssistedCheckoutBusy(true);
+  assistedPaymentStartedRef.current = false;
+  assistedCheckoutTimingRef.current = { requestVersion, startedAt: performance.now(), functionMs: null };
   setAssistedCheckoutError(null);
   setSumUpPayment(null);
   setAssistedCheckoutRedirect(null);
@@ -8504,6 +8519,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   }
   try {
    const currentPath = `${window.location.origin}${window.location.pathname}`;
+   const functionStartedAt = performance.now();
    const result: AssistedApplicationCheckoutResult = await createAssistedApplicationCheckout({
     jobId: String(job.id),
     companyId: String(job.companyKey || job.company || 'unknown'),
@@ -8532,6 +8548,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
     cancelUrl: currentPath,
    }, user);
    if (!isCurrentRequest()) return;
+   if (assistedCheckoutTimingRef.current?.requestVersion === requestVersion) {
+    assistedCheckoutTimingRef.current.functionMs = Math.round(performance.now() - functionStartedAt);
+   }
    if ('resumePaidOrder' in result && result.resumePaidOrder === true) {
     assistedCheckoutInFlightRef.current = false;
     setAssistedCheckoutBusy(false);
@@ -8629,6 +8648,84 @@ const JobBoard: React.FC<JobBoardProps> = ({
   unifiedAssistedCheckout,
  ]);
 
+ // When the offer opens: the time base of `assisted_application_checkout_ready`, and the fit of the CV
+ // to the posting, asked in parallel with the checkout (which no longer waits for the AI). An
+ // `incompatible` verdict removes the payment form only while no payment has started.
+ useEffect(() => {
+  if (!assistedApplicationJob) {
+   assistedOfferOpenedAtRef.current = null;
+   assistedFitRequestedRef.current = null;
+   return;
+  }
+  if (assistedOfferOpenedAtRef.current?.jobId !== String(assistedApplicationJob.id)) {
+   assistedOfferOpenedAtRef.current = { jobId: String(assistedApplicationJob.id), at: performance.now() };
+  }
+  if (!assistedOfferAvailable || !authUser?.getIdToken) return;
+  const job = assistedApplicationJob;
+  const fitKey = `${String(job.id)}:${authUser.uid || 'anonymous'}`;
+  if (assistedFitRequestedRef.current === fitKey) return;
+  assistedFitRequestedRef.current = fitKey;
+  void checkAssistedApplicationFit({
+   jobId: String(job.id),
+   jobUrl: String(job.url || job.applyUrl || ''),
+   jobTitle: sanitizeJobTitle(jobDisplayTitle(job)),
+   companyName: String(job.company || ''),
+  }, authUser).then((verdict) => {
+   if (assistedFitRequestedRef.current !== fitKey) return;
+   if (!shouldReplacePaymentWithFitVerdict(verdict.status, assistedPaymentStartedRef.current)) return;
+   assistedCheckoutRequestVersionRef.current += 1;
+   assistedCheckoutInFlightRef.current = false;
+   setAssistedCheckoutBusy(false);
+   setSumUpPayment(null);
+   setSumUpPaymentBusy(false);
+   setAssistedCheckoutRedirect(null);
+   const requirement = verdict.gaps[0]?.requirement || verdict.gaps[0]?.quote;
+   setAssistedCheckoutError(requirement
+    ? `${t('jobBoard.assisted.fitBlocked')} ${requirement}`
+    : t('jobBoard.assisted.checkoutError'));
+   trackAssistedApplicationEvent('checkout_failed', {
+    ...assistedApplicationJobContext(job, assistedApplicationVariant),
+    price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+    reason: 'fit_incompatible_before_payment',
+    error_code: 'assisted_application_incompatible',
+   });
+  });
+ }, [assistedApplicationJob, assistedOfferAvailable, authUser]);
+
+ // Wake the checkout function and the SumUp resources before "Candidati" is pressed: when the detail
+ // of a job with an available paid offer opens (idle) and at the first pointerdown/focus on the button.
+ const warmAssistedCheckout = useCallback(() => {
+  if (assistedApplicationVariant !== 'assisted_application' || shouldBypassAssistedApplicationExperiment || !selectedJob) return;
+  const applyMode = (selectedJob as { applyMode?: string }).applyMode;
+  if (applyMode === 'in_house' || applyMode === 'forward_email') return;
+  warmAssistedApplicationCheckout();
+  const now = Date.now();
+  if (assistedSumUpWarmedAtRef.current && now - assistedSumUpWarmedAtRef.current < 10 * 60 * 1000) return;
+  assistedSumUpWarmedAtRef.current = now;
+  if (assistedApplicationPaymentProviderReady && assistedApplicationPaymentProvider === 'sumup') {
+   void preloadSumUpPaymentWidget('sumup');
+  }
+ }, [
+  assistedApplicationPaymentProvider,
+  assistedApplicationPaymentProviderReady,
+  assistedApplicationVariant,
+  selectedJob,
+  shouldBypassAssistedApplicationExperiment,
+ ]);
+ useEffect(() => {
+  if (!isJobDetailView || !selectedJob) return undefined;
+  const idleWindow = window as Window & {
+   requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+   cancelIdleCallback?: (handle: number) => void;
+  };
+  if (typeof idleWindow.requestIdleCallback === 'function') {
+   const handle = idleWindow.requestIdleCallback(warmAssistedCheckout, { timeout: 4000 });
+   return () => idleWindow.cancelIdleCallback?.(handle);
+  }
+  const timer = window.setTimeout(warmAssistedCheckout, 1500);
+  return () => window.clearTimeout(timer);
+ }, [isJobDetailView, selectedJob?.id, warmAssistedCheckout]);
+
  const retryUnifiedCheckout = () => {
   const job = assistedApplicationJob;
   if (!job || !assistedOfferAvailable || assistedCheckoutBusy) return;
@@ -8648,6 +8745,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  const handleSumUpResponse = useCallback((type: string) => {
   if (!activeSumUpPayment || activeSumUpPayment.requestVersion !== assistedCheckoutRequestVersionRef.current) return;
+  if (isAssistedPaymentStartedResponse(type)) assistedPaymentStartedRef.current = true;
   if (type === 'success') {
    setSumUpPaymentBusy(true);
    const returnUrl = new URL(activeSumUpPayment.successUrl, window.location.origin);
@@ -8667,6 +8765,23 @@ const JobBoard: React.FC<JobBoardProps> = ({
    });
   }
  }, [activeSumUpPayment, t]);
+
+ const handleSumUpReady = useCallback(() => {
+  if (!activeSumUpPayment || activeSumUpPayment.requestVersion !== assistedCheckoutRequestVersionRef.current) return;
+  if (assistedReadyReportedRef.current === activeSumUpPayment.checkoutId) return;
+  assistedReadyReportedRef.current = activeSumUpPayment.checkoutId;
+  const now = performance.now();
+  const opened = assistedOfferOpenedAtRef.current;
+  const timing = assistedCheckoutTimingRef.current?.requestVersion === activeSumUpPayment.requestVersion
+   ? assistedCheckoutTimingRef.current : null;
+  trackAssistedApplicationEvent('assisted_application_checkout_ready', {
+   ...activeSumUpPayment.eventContext,
+   payment_provider: 'sumup',
+   ...(opened?.jobId === activeSumUpPayment.jobId ? { ready_ms: Math.round(now - opened.at) } : {}),
+   ...(timing ? { checkout_ms: Math.round(now - timing.startedAt) } : {}),
+   ...(timing?.functionMs != null ? { function_ms: timing.functionMs } : {}),
+  });
+ }, [activeSumUpPayment]);
 
  const handleSumUpWidgetError = useCallback((error: unknown) => {
   if (!activeSumUpPayment || activeSumUpPayment.requestVersion !== assistedCheckoutRequestVersionRef.current) return;
@@ -9015,7 +9130,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap gap-2">
  <button
  type="button"
- onClick={() => handleApply(selectedJob)}
+ onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)}
  className="inline-flex items-center gap-2 px-3 py-2 min-h-[44px] text-xs font-medium text-muted hover:text-strong transition-colors"
  >
  {t('jobBoard.applied.reopen')}
@@ -9253,6 +9368,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     locale={locale}
     onResponse={handleSumUpResponse}
     onError={handleSumUpWidgetError}
+    onReady={handleSumUpReady}
     onClose={closeSumUpPayment}
     error={assistedCheckoutError}
     busy={sumUpPaymentBusy}
@@ -9279,6 +9395,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
        locale={locale}
        onResponse={handleSumUpResponse}
        onError={handleSumUpWidgetError}
+       onReady={handleSumUpReady}
        onClose={closeSumUpPayment}
        onRetry={retryUnifiedCheckout}
        error={assistedCheckoutError}
@@ -11593,7 +11710,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <button
   type="button"
  className="hybrid-ab-cta"
- onClick={() => handleApply(selectedJob)}
+ onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)}
  >
  {t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.apply')}
  </button>
@@ -11990,7 +12107,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  className="lg:hidden rounded-2xl border border-edge bg-surface p-4 space-y-3"
  >
  <button
- onClick={() => handleApply(selectedJob)}
+ onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)}
  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] text-base font-semibold font-display bg-accent hover:bg-accent-hover text-on-accent rounded-lg transition-colors"
  >
  <ArrowUpRight className="w-4 h-4" />
@@ -12078,7 +12195,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  height={28}
  loading="lazy"
  onError={handleCompanyLogoError} /> ) : ( <Building2 className="w-4 h-4 text-muted" /> )} </div> <div className="min-w-0"> <h3 className="text-sm font-bold font-display text-heading">{t('jobBoard.companyHeading')}</h3> <p className="text-sm text-subtle mt-1"> {selectedJob.company} · {selectedJob.location} ({selectedJob.canton}) </p> <p className="text-sm text-muted mt-2"> {/* BLOCK-B: Regionalize for national expansion — currently hardcodes Ticino/Tessin text */} Frontaliere Ticino ha scovato questa opportunità nel monitoraggio aziende. </p> </div> </div> </a> <div className="flex flex-wrap gap-3 pt-1">
- <button onClick={() => handleApply(selectedJob)} className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] text-sm font-semibold font-display bg-accent hover:bg-accent-hover text-on-accent rounded-lg transition-colors" >
+ <button onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)} className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] text-sm font-semibold font-display bg-accent hover:bg-accent-hover text-on-accent rounded-lg transition-colors" >
  <ArrowUpRight className="w-4 h-4" />
  {t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.apply')}
  </button>
@@ -12118,7 +12235,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </section>
  )}
- </article> <aside className="hidden lg:block lg:col-span-4"> <div className="sticky top-20 space-y-4"> <Callout status="accent" icon={<Briefcase size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.snapshotTitle')} </div> <div className="mt-3 space-y-2 text-xs text-subtle"> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.location')}</span> <div className="text-right"> <div className="font-semibold font-display text-strong"> {locationSnapshot?.locality || selectedJob.location} </div> {locationSnapshot?.postalCode && ( <div className="text-[11px] text-muted leading-tight mt-0.5"> {t('jobBoard.snapshot.postalCode')}: {locationSnapshot.postalCode} </div> )} </div> </div> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.contract')}</span> <span className="font-semibold font-display text-strong"> {t(contractTranslationKey(selectedJob))} </span> </div> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.published')}</span> <span className="font-semibold font-display text-strong">{daysSincePosted(selectedJob.displayPostingDate)}</span> </div> {locationSnapshot?.crossings && locationSnapshot.crossings.length > 0 && ( <div className="pt-2 border-t border-edge/60"> <div className="mb-1.5 text-xs font-semibold font-display uppercase tracking-wide text-muted"> {t('jobBoard.snapshot.borderCrossings')} </div> <div className="space-y-1"> {locationSnapshot.crossings.map((crossing) => ( <a key={crossing.id} href={buildPath({ activeTab: 'guida', guidaSubTab: 'border', borderCrossing: crossing.id, }, locale)} className="flex items-center justify-between gap-2 rounded-lg px-2 py-2.5 min-h-[44px] lg:min-h-0 lg:py-1.5 bg-surface-alt hover:bg-surface-raised/50 text-body transition-colors" > <span className="font-medium font-display leading-tight">{crossing.name}</span> <ArrowUpRight className="w-3 h-3 text-muted" /> </a> ))} </div> </div> )} </div> </Callout> {canonicalContent.process.length > 0 && timelineSections.length === 0 && ( <Callout status="info" icon={<Calendar size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.process} </div> <ul className="mt-2 space-y-1.5 pl-4 list-disc marker:text-info "> {canonicalContent.process.map((item, i) => ( <li key={i} className="text-sm leading-relaxed text-subtle">{item}</li> ))} </ul> </Callout> )} <Callout status="success" icon={<Users size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.adviceTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.adviceDescription')} </p> <button onClick={() => handleApply(selectedJob)} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display bg-success-strong hover:bg-success-strong-hover text-on-accent rounded-lg" > {t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.adviceCta')} </button> </Callout> {relatedSearches.length > 0 && ( <Callout status="accent" icon={<Search size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.keywords} </div> <div className="mt-2 flex flex-wrap gap-2"> {relatedSearches.map((keyword, i) => { const searchHref = buildPath({ activeTab: 'job-board' as any, jobBoardCanton: JOB_BOARD_CANTON_AGGREGATE, jobSlug: buildSearchSlug(keyword, locale) }, locale); return ( <a key={i} href={searchHref} onClick={(e) => { e.preventDefault(); navigateToRelatedSearch(keyword); }} className="text-xs px-2.5 py-1.5 min-h-[44px] inline-flex items-center rounded-full bg-accent-subtle text-accent border border-accent-border" > {keyword} </a> ); })} </div> </Callout> )} {salaryEstimateWidget} {sectorContextWidget} <Suspense fallback={null}><PartnerRecommendations context="jobs" maxCards={1} /></Suspense> {isDesktopLg && ( <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_SIDEBAR.slot} adFormat={AD_SLOTS.JOBDETAIL_SIDEBAR.format} fullWidthResponsive className="mt-2" /> )}<Callout status="accent" icon={<Mail size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.publishTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.publishDescription', cantonI18n)} </p> <button onClick={onPostJob} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display border border-accent-border text-accent rounded-lg hover:bg-accent-subtle" > {t('jobBoard.publishCta')} </button> </Callout> </div> </aside> </div> {/* ── Right Rail (desktop xl only) ── */} <aside className={RAIL_ASIDE_CLASS_X}> <Suspense fallback={null}><ArticleRailAdStack side="right" onEmptyResolved={onRightEmptyResolved} /></Suspense> </aside> </div> {/* AdSense — job detail end multiplex */} <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.slot} adFormat={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.format} className="mt-6 mb-4" /> {relatedJobs.length > 0 && ( <section className="rounded-2xl border border-edge bg-surface p-5"> <h2 className="text-lg font-bold font-display text-heading mb-4">{t('jobBoard.relatedTitle')}</h2> <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"> {relatedJobs.flatMap((job, relIdx) => { const jobLogo = companyLogoUrl(job); const card = ( <div key={buildListingDedupKey(job)} className="relative"> <button onClick={() => { if (selectedJob) { Analytics.trackJobMatchSimilarClick(selectedJob.slug || '', job.slug || '', describeSimilarJobMatchReason(selectedJob, job), relIdx); } openDetail(job); }} className="block w-full h-full text-left rounded-xl border border-edge p-3 pr-12 hover:border-accent-border hover:bg-surface-raised/40 transition-colors" > <div className="flex items-start gap-3"> <div className="w-12 h-12 rounded-lg bg-surface-raised flex items-center justify-center overflow-hidden border border-edge shrink-0"> {jobLogo ? ( <img src={jobLogo} alt={`Logo ${job.company}`} className="w-8 h-8 object-contain" width={32} height={32} loading="lazy" onError={handleCompanyLogoError} />
+ </article> <aside className="hidden lg:block lg:col-span-4"> <div className="sticky top-20 space-y-4"> <Callout status="accent" icon={<Briefcase size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.snapshotTitle')} </div> <div className="mt-3 space-y-2 text-xs text-subtle"> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.location')}</span> <div className="text-right"> <div className="font-semibold font-display text-strong"> {locationSnapshot?.locality || selectedJob.location} </div> {locationSnapshot?.postalCode && ( <div className="text-[11px] text-muted leading-tight mt-0.5"> {t('jobBoard.snapshot.postalCode')}: {locationSnapshot.postalCode} </div> )} </div> </div> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.contract')}</span> <span className="font-semibold font-display text-strong"> {t(contractTranslationKey(selectedJob))} </span> </div> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.published')}</span> <span className="font-semibold font-display text-strong">{daysSincePosted(selectedJob.displayPostingDate)}</span> </div> {locationSnapshot?.crossings && locationSnapshot.crossings.length > 0 && ( <div className="pt-2 border-t border-edge/60"> <div className="mb-1.5 text-xs font-semibold font-display uppercase tracking-wide text-muted"> {t('jobBoard.snapshot.borderCrossings')} </div> <div className="space-y-1"> {locationSnapshot.crossings.map((crossing) => ( <a key={crossing.id} href={buildPath({ activeTab: 'guida', guidaSubTab: 'border', borderCrossing: crossing.id, }, locale)} className="flex items-center justify-between gap-2 rounded-lg px-2 py-2.5 min-h-[44px] lg:min-h-0 lg:py-1.5 bg-surface-alt hover:bg-surface-raised/50 text-body transition-colors" > <span className="font-medium font-display leading-tight">{crossing.name}</span> <ArrowUpRight className="w-3 h-3 text-muted" /> </a> ))} </div> </div> )} </div> </Callout> {canonicalContent.process.length > 0 && timelineSections.length === 0 && ( <Callout status="info" icon={<Calendar size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.process} </div> <ul className="mt-2 space-y-1.5 pl-4 list-disc marker:text-info "> {canonicalContent.process.map((item, i) => ( <li key={i} className="text-sm leading-relaxed text-subtle">{item}</li> ))} </ul> </Callout> )} <Callout status="success" icon={<Users size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.adviceTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.adviceDescription')} </p> <button onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display bg-success-strong hover:bg-success-strong-hover text-on-accent rounded-lg" > {t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.adviceCta')} </button> </Callout> {relatedSearches.length > 0 && ( <Callout status="accent" icon={<Search size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.keywords} </div> <div className="mt-2 flex flex-wrap gap-2"> {relatedSearches.map((keyword, i) => { const searchHref = buildPath({ activeTab: 'job-board' as any, jobBoardCanton: JOB_BOARD_CANTON_AGGREGATE, jobSlug: buildSearchSlug(keyword, locale) }, locale); return ( <a key={i} href={searchHref} onClick={(e) => { e.preventDefault(); navigateToRelatedSearch(keyword); }} className="text-xs px-2.5 py-1.5 min-h-[44px] inline-flex items-center rounded-full bg-accent-subtle text-accent border border-accent-border" > {keyword} </a> ); })} </div> </Callout> )} {salaryEstimateWidget} {sectorContextWidget} <Suspense fallback={null}><PartnerRecommendations context="jobs" maxCards={1} /></Suspense> {isDesktopLg && ( <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_SIDEBAR.slot} adFormat={AD_SLOTS.JOBDETAIL_SIDEBAR.format} fullWidthResponsive className="mt-2" /> )}<Callout status="accent" icon={<Mail size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.publishTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.publishDescription', cantonI18n)} </p> <button onClick={onPostJob} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display border border-accent-border text-accent rounded-lg hover:bg-accent-subtle" > {t('jobBoard.publishCta')} </button> </Callout> </div> </aside> </div> {/* ── Right Rail (desktop xl only) ── */} <aside className={RAIL_ASIDE_CLASS_X}> <Suspense fallback={null}><ArticleRailAdStack side="right" onEmptyResolved={onRightEmptyResolved} /></Suspense> </aside> </div> {/* AdSense — job detail end multiplex */} <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.slot} adFormat={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.format} className="mt-6 mb-4" /> {relatedJobs.length > 0 && ( <section className="rounded-2xl border border-edge bg-surface p-5"> <h2 className="text-lg font-bold font-display text-heading mb-4">{t('jobBoard.relatedTitle')}</h2> <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"> {relatedJobs.flatMap((job, relIdx) => { const jobLogo = companyLogoUrl(job); const card = ( <div key={buildListingDedupKey(job)} className="relative"> <button onClick={() => { if (selectedJob) { Analytics.trackJobMatchSimilarClick(selectedJob.slug || '', job.slug || '', describeSimilarJobMatchReason(selectedJob, job), relIdx); } openDetail(job); }} className="block w-full h-full text-left rounded-xl border border-edge p-3 pr-12 hover:border-accent-border hover:bg-surface-raised/40 transition-colors" > <div className="flex items-start gap-3"> <div className="w-12 h-12 rounded-lg bg-surface-raised flex items-center justify-center overflow-hidden border border-edge shrink-0"> {jobLogo ? ( <img src={jobLogo} alt={`Logo ${job.company}`} className="w-8 h-8 object-contain" width={32} height={32} loading="lazy" onError={handleCompanyLogoError} />
  ) : (
  <Building2 className="w-5 h-5 text-muted" />
  )}

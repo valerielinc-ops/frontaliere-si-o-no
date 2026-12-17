@@ -158,6 +158,12 @@ export interface AssistedApplicationAutomationView {
     draftFailureKind?: string | null;
     heldBy: string[];
     heldSince?: number | null;
+    /** Why the Swiss runner did not take the run, with the last summary of its doctor (checks on the runner's Mac). */
+    swissRunnerOffline?: {
+      at: number | null;
+      reason: string | null;
+      doctor: { ok: boolean; firstBlock: { id: string; summary: string } | null; checkedAt: number } | null;
+    } | null;
     candidateStaleArchivedAt?: number | null;
     /** `posting_withdrawn_by_employer` when the employer withdrew the posting (no refund, Terms 6.5). */
     withdrawnReason?: string | null;

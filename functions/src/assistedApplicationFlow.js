@@ -56,6 +56,7 @@ import {
   SWISS_EGRESS,
   SWISS_RUNNER_OFFLINE_REASON,
   SWISS_RUNNER_OFFLINE_REASONS,
+  sanitizeRunnerDoctor,
   requiresSwissEgress,
   swissEgressMark,
 } from './assistedApplicationSwissRunner.js';
@@ -1253,7 +1254,9 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
         next.heldBy = [`portal:${SWISS_RUNNER_OFFLINE_REASON}`];
         next.portalAutoRetryAt = null;
       }
-      next.swissRunnerOffline = { at: nowMs, reason: offlineReason, mode, round: current.round };
+      // What the runner's doctor last saw (assistedApplicationSwissRunner.js sanitizeRunnerDoctor): shown to the owner.
+      const doctor = sanitizeRunnerDoctor(event.doctor);
+      next.swissRunnerOffline = { at: nowMs, reason: offlineReason, mode, round: current.round, ...(doctor ? { doctor } : {}) };
       // The owner hears it at once (one message per round): only they can bring the runner back.
       effects = [{
         type: 'email', kind: 'owner_takeover', reason: SWISS_RUNNER_OFFLINE_REASON, stage: mode,
