@@ -26,9 +26,9 @@ export function candidateLinksHash(links) {
   return list.length ? createHash('sha256').update(JSON.stringify(list)).digest('hex').slice(0, 16) : '';
 }
 
-const fail = (code) => Object.assign(new Error(code), { code });
+const fail = (code, status = 0) => Object.assign(new Error(code), { code, ...(status ? { status } : {}) });
 
-function pinnedGet(url, pinned, { requestImpl, signal }) {
+function pinnedGet(url, pinned, { requestImpl, signal, maxBytes = LINK_PAGE_MAX_BYTES }) {
   return new Promise((accept, reject) => {
     const req = requestImpl(url, {
       method: 'GET', agent: false, signal, servername: url.hostname,
@@ -50,9 +50,9 @@ function pinnedGet(url, pinned, { requestImpl, signal }) {
       }
       if (status !== 200 || !READABLE_CONTENT_TYPE.test(String(headers['content-type'] || ''))
         || (headers['content-encoding'] && headers['content-encoding'] !== 'identity')
-        || Number(headers['content-length']) > LINK_PAGE_MAX_BYTES) {
+        || Number(headers['content-length']) > maxBytes) {
         response.destroy?.();
-        reject(fail('link_page_unreadable'));
+        reject(fail('link_page_unreadable', status));
         return;
       }
       const chunks = [];
@@ -60,7 +60,7 @@ function pinnedGet(url, pinned, { requestImpl, signal }) {
       response.on('error', reject);
       response.on('data', (chunk) => {
         bytes += chunk.length;
-        if (bytes > LINK_PAGE_MAX_BYTES) { req.destroy(fail('link_page_too_large')); return; }
+        if (bytes > maxBytes) { req.destroy(fail('link_page_too_large')); return; }
         chunks.push(chunk);
       });
       response.on('end', () => accept({ status, headers, body: Buffer.concat(chunks) }));
@@ -71,33 +71,43 @@ function pinnedGet(url, pinned, { requestImpl, signal }) {
 }
 
 /**
- * The text of one public page, or null. Every hop is checked again: https, a public name, and every address
- * the name resolves to public.
+ * One public page as it came, or throws a coded error (`link_page_unreadable` with the HTTP `status` when the
+ * server answered one, `link_page_too_large`, `link_page_not_public`, `link_page_redirects`). The one protection
+ * against internal addresses of every external page we read for a candidate: every hop is checked again (https, a
+ * public name, every address the name resolves to public) and the connection goes to the address checked.
+ * @returns {Promise<{html:string, finalUrl:string}>}
  */
-export async function readCandidateLinkPage(startUrl, {
+export async function readPublicPage(startUrl, {
   resolve = lookup, requestImpl = request, signal = AbortSignal.timeout(LINK_PAGE_TIMEOUT_MS),
+  maxRedirects = LINK_PAGE_MAX_REDIRECTS, maxBytes = LINK_PAGE_MAX_BYTES,
 } = {}) {
-  try {
-    let current = String(startUrl || '');
-    for (let hop = 0; hop <= LINK_PAGE_MAX_REDIRECTS; hop += 1) {
-      if (!isFetchablePublicUrl(current)) return null;
-      const url = new URL(current);
-      if (url.port) return null;
-      const addresses = await resolve(url.hostname, { all: true });
-      if (!addresses.length || addresses.some((entry) => isPrivateAddress(entry.address))) return null;
-      const result = await pinnedGet(url, addresses[0], { requestImpl, signal });
-      if (result.status >= 300 && result.status < 400) {
-        if (!result.headers.location) return null;
-        current = new URL(result.headers.location, url).href;
-        continue;
-      }
-      const text = htmlToText(result.body.toString('utf8')).replace(/\s+/g, ' ').trim().slice(0, LINK_PAGE_MAX_CHARS);
-      return text || null;
+  let current = String(startUrl || '');
+  for (let hop = 0; hop <= maxRedirects; hop += 1) {
+    if (!isFetchablePublicUrl(current)) throw fail('link_page_not_public');
+    const url = new URL(current);
+    if (url.port) throw fail('link_page_not_public');
+    const addresses = await resolve(url.hostname, { all: true });
+    if (!addresses.length || addresses.some((entry) => isPrivateAddress(entry.address))) throw fail('link_page_not_public');
+    const result = await pinnedGet(url, addresses[0], { requestImpl, signal, maxBytes });
+    if (result.status >= 300 && result.status < 400) {
+      if (!result.headers.location) throw fail('link_page_unreadable', result.status);
+      current = new URL(result.headers.location, url).href;
+      continue;
     }
+    return { html: result.body.toString('utf8'), finalUrl: url.href };
+  }
+  throw fail('link_page_redirects');
+}
+
+/** The text of one public page, or null: nothing read is nothing said. */
+export async function readCandidateLinkPage(startUrl, options = {}) {
+  try {
+    const { html } = await readPublicPage(startUrl, options);
+    return htmlToText(html).replace(/\s+/g, ' ').trim().slice(0, LINK_PAGE_MAX_CHARS) || null;
   } catch {
     // Nothing read is nothing said: the letter is written without the page.
+    return null;
   }
-  return null;
 }
 
 /**

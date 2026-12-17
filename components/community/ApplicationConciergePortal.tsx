@@ -16,6 +16,7 @@ import SumUpPaymentWidget from '@/components/community/SumUpPaymentWidget';
 import SignupPromptModal, { requestConciergeAccessLink } from '@/components/community/SignupPromptModal';
 import ResidenceLocationInput from '@/components/community/ResidenceLocationInput';
 import { AssistedApplicationLegalLinks } from '@/components/community/AssistedApplicationLegalLinks';
+import PasteLinkCallout from '@/components/community/PasteLinkCallout';
 import { AssistedApplicationCandidateFacts, candidateFactsComplete, cleanCandidateFacts, type CandidateFacts } from '@/components/community/AssistedApplicationCandidateFacts';
 import {
   openApplicationConciergeChildReview,
@@ -971,6 +972,7 @@ export default function ApplicationConciergePortal({
                 </div>
                 {displayError && <p role="alert" className="mt-4 text-sm font-medium text-danger">{displayError}</p>}
                 <p className="mt-5 max-w-2xl text-xs leading-5 text-subtle">{t('jobBoard.concierge.disclosure')}</p>
+                <div className="mt-5 max-w-2xl empty:hidden"><PasteLinkCallout surface="concierge" /></div>
               </div>
               <div className="border-t border-edge bg-surface p-6 sm:p-10 lg:border-l lg:border-t-0">
                 <div className="flex items-start justify-between gap-4">

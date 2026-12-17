@@ -22,6 +22,7 @@
 import { isRateLimitStatus, parseRetryAfterMs } from './lib/retryAfter.js';
 import { JOB_ACTIVE_IDS_URL, fetchJobPosting, fetchPublicPage, fetchWorkdayPosting, htmlToText } from './assistedApplicationAiJob.js';
 import { fetchActiveJobIdIndex, JOB_ID_RE } from './assistedApplicationActiveJobIndex.js';
+import { isExternalPostingId } from './lib/externalPostingId.js';
 
 function normalizeForMatch(text = '') {
   if (typeof text !== 'string') return '';
@@ -411,6 +412,8 @@ const MAX_HTML = 1_500_000;
 async function datasetGone(jobId, fetchImpl) {
   const requestedId = String(jobId || '');
   if (!JOB_ID_RE.test(requestedId)) return false;
+  // A posting pasted as a link was never in our dataset: its absence from the index says nothing.
+  if (isExternalPostingId(requestedId)) return false;
   const activeIds = await fetchActiveJobIdIndex(JOB_ACTIVE_IDS_URL, { fetchImpl });
   return activeIds !== null && !activeIds.has(requestedId);
 }
