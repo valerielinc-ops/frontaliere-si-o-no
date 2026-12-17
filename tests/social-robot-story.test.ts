@@ -483,6 +483,30 @@ describe('recovery within 24 hours', () => {
     expect(h.calls.issues.length).toBeLessThanOrEqual(2);
   });
 
+  it.each(['story-facebook-option', 'story-read-failed'])('%s stops before Share: an error row (not unconfirmed), no hold, tried again at the next round', async (errorClass) => {
+    let failures = 1;
+    const flow: Flow = async (channel, entry, files, opts) => {
+      if (channel === STORY_CHANNEL && failures > 0) {
+        failures -= 1;
+        throw new RobotError(errorClass as never, 'the «share as a Facebook reel» switch cannot be read (draft discarded)', { step: 'story-facebook-option' });
+      }
+      return okFlow(channel, entry, files, opts);
+    };
+    const h = harness({ flow });
+    const first = await runRobot(h.deps());
+    expect(first.results[0]).toMatchObject({ outcome: 'published' });
+    expect(first.storyResults).toEqual([expect.objectContaining({ outcome: 'error', errorClass })]);
+    expect(storyRows(h.journal())[0]).toMatchObject({ outcome: 'error', errorClass, message: expect.stringContaining('cannot be read') });
+    expect(storyRows(h.journal())[0].final).not.toBe(true);
+    // nothing was pressed: the reservation is released, there is no unconfirmed row, and the channel is not held
+    expect(h.calls.updates.map((u) => u.action)).toEqual(['published', 'released']);
+    expect(storyRows(h.journal()).some((r) => r.outcome === 'unconfirmed')).toBe(false);
+    h.advance(7 * HOUR);
+    const next = await runRobot(h.deps({ reader: emptyReader }));
+    expect(next.storyResults).toEqual([expect.objectContaining({ outcome: 'published', source: 'recovery' })]);
+    expect(h.calls.dispatch.filter((d) => d.channel === STORY_CHANNEL)).toHaveLength(1);
+  });
+
   it('does not recover in a dry run or with the switch on dry', async () => {
     const h = harness({ flow: failingFirst() });
     await runRobot(h.deps());

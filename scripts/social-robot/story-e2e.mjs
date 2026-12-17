@@ -14,7 +14,13 @@
  *   (always)                       while the Page is ticked the video is «too long» (Facebook's 30 s), as on the real page
  *   long=1                         the video is refused («too long») even for Instagram only
  *   sticky=1                       the Page row cannot be unticked
- *   reel=on                        the «share as a Facebook reel» switch is on
+ *   reel=on                        the «share as a Facebook reel» switch is on, and a click turns it off
+ *   reel=stuck                     it is on and a click does not change it
+ *   reel=absent                    there is no such switch on the page
+ *   reel=late                      the switch appears 1.2 s after the page loaded (off)
+ *   reel=unreadable                the switch exists but says nothing about whether it is on (no checked, no aria-checked)
+ *   reel=mixed                     the switch says aria-checked="mixed"
+ *   reel=throws                    reading the controls of the page raises an error
  *   home=announce                  the page «Cancel» lands on shows an announcement with a «Leave» button
  *   dialog=unknown                 a dialog the robot does not know, on load
  *   discard=dialog|unknown         «Cancel» asks something (known / unknown)
@@ -48,7 +54,7 @@ const shell = (title, body, script = '') => `<!doctype html><html><head><meta ch
 <style>body{margin:0;font:14px sans-serif}.abs{position:absolute}</style></head><body>${body}<script>${script}</script></body></html>`;
 
 export function storyState() {
-  return { shares: [], cancels: 0, discards: 0, accepts: 0, composerLoads: 0, stories: [], nextId: 1 };
+  return { shares: [], cancels: 0, discards: 0, accepts: 0, composerLoads: 0, stories: [], nextId: 1, reelChanges: [] };
 }
 
 function composerPage(query) {
@@ -59,7 +65,7 @@ function composerPage(query) {
     sticky: query.get('sticky') === '1',
     discard: query.get('discard') || '',
     dialog: query.get('dialog') || '',
-    reelOn: query.get('reel') === 'on',
+    reel: query.get('reel') || '',
     home: query.get('home') === 'announce',
     t,
   };
@@ -83,7 +89,7 @@ function composerPage(query) {
 <div class="abs" style="left:900px;top:100px"><div id="tab-fb">${t.fbTab}</div><div id="tab-ig">${t.igTab}</div><div>Frontaliere Ticino</div></div>
 <button id="share" class="abs" style="left:700px;top:600px" disabled>${t.share}</button>
 <button id="cancel" class="abs" style="left:600px;top:600px">${t.cancel}</button>
-<div class="abs" style="left:24px;top:420px"><span>Allow your story to be shared as a reel to Facebook</span><input id="reel" type="checkbox" role="switch" aria-label="Allow your story to be shared as a reel to Facebook"></div>
+<div id="reel-box" class="abs" style="left:24px;top:420px"></div>
 <div id="toasts" class="abs" style="left:24px;top:640px"></div>
 ${dialog}
 <div id="dlg" role="dialog" class="abs" style="left:300px;top:300px;background:#fff;border:1px solid #888;z-index:9" hidden></div>
@@ -123,12 +129,33 @@ $('cancel').addEventListener('click', () => {
 if ($('accept')) $('accept').addEventListener('click', () => post('/api/bs/accept'));
 $('share').addEventListener('click', async () => {
   shared = true; render();
-  await post('/api/bs/share', { pageSelected: page, igSelected: ig, confirm: cfg.confirm });
+  await post('/api/bs/share', { pageSelected: page, igSelected: ig, confirm: cfg.confirm, reelOn: !!($('reel') && $('reel').checked) });
   if (cfg.confirm === 'toast' || cfg.confirm === 'both') {
     const el = document.createElement('div'); el.setAttribute('role', 'alert'); el.textContent = t.toast; $('toasts').appendChild(el);
   }
 });
-if (cfg.reelOn) $('reel').checked = true;
+// the «share as a Facebook reel» switch, as the real page has it: an input[type=checkbox][role=switch] labelled by aria-label
+const LABEL = 'Allow your story to be shared as a reel to Facebook';
+const mountReel = () => {
+  const box = $('reel-box');
+  if (cfg.reel === 'unreadable' || cfg.reel === 'mixed') {
+    box.innerHTML = '<span>' + LABEL + '</span><div id="reel" role="switch" aria-label="' + LABEL + '"' + (cfg.reel === 'mixed' ? ' aria-checked="mixed"' : '') + '>switch</div>';
+    return;
+  }
+  box.innerHTML = '<span>' + LABEL + '</span><input id="reel" type="checkbox" role="switch" aria-label="' + LABEL + '">';
+  const reel = $('reel');
+  if (cfg.reel === 'on' || cfg.reel === 'stuck') reel.checked = true;
+  if (cfg.reel === 'stuck') reel.addEventListener('click', (e) => e.preventDefault());
+  reel.addEventListener('change', () => post('/api/bs/reel', { checked: reel.checked }));
+};
+if (cfg.reel === 'late') setTimeout(mountReel, 1200); else if (cfg.reel !== 'absent') mountReel();
+if (cfg.reel === 'throws') {
+  const query = Document.prototype.querySelectorAll;
+  Document.prototype.querySelectorAll = function (selector) {
+    if (String(selector).includes('role="switch"')) throw new Error('the page refuses to list its controls');
+    return query.call(this, selector);
+  };
+}
 render();
 `);
 }
@@ -166,6 +193,7 @@ export function storyPost(pathname, data, state) {
     state.shares.push(data);
     if (data.confirm === 'list' || data.confirm === 'both') state.stories.push(`s${state.nextId++}`);
   }
+  if (pathname === '/api/bs/reel') state.reelChanges.push(data.checked === true);
   if (pathname === '/api/bs/cancel') state.cancels += 1;
   if (pathname === '/api/bs/discard') state.discards += 1;
   if (pathname === '/api/bs/accept') state.accepts += 1;
@@ -176,7 +204,7 @@ const VIDEO = { url: 'https://cdn.frontaliereticino.ch/images/social/video/reel-
 
 export async function runStoryScenarios({ tab, base, state, work, files, human, timeouts, check }) {
   const story = state.story;
-  const t = { ...timeouts, share: 8_000, activeStories: 6_000 };
+  const t = { ...timeouts, share: 8_000, activeStories: 6_000, option: 3_000 };
   const url = (query = '') => `${base}/bs/latest/story_composer/${query ? `?${query}` : ''}`;
   const activeStoriesUrl = `${base}/bs/latest/posts/active_stories`;
   const run = async (label, { query = '', dryRun, video = { ...VIDEO, aiDisclosureInVideo: true } }) => {
@@ -229,9 +257,37 @@ export async function runStoryScenarios({ tab, base, state, work, files, human, 
   r = await run('story-checkpoint', { dryRun: true, query: 'checkpoint=1' });
   check(r.error?.errorClass === 'challenge', `a checkpoint is a challenge (${r.error?.errorClass || r.result?.status})`);
 
+  // The «share as a Facebook reel» switch: three outcomes, and a read that fails is never «off».
+  before = { shares: story.shares.length, changes: story.reelChanges.length };
+  r = await run('story-facebook-reel-off', { dryRun: false, query: 'confirm=toast' });
+  check(r.result?.status === 'published' && r.result.facebookReelOption === 'off' && story.reelChanges.length === before.changes && story.shares.at(-1).reelOn === false, `a switch that is off is left alone and the story goes out (${r.result?.facebookReelOption || r.error?.message})`);
+
+  before = { shares: story.shares.length, changes: story.reelChanges.length };
+  r = await run('story-facebook-reel-on', { dryRun: false, query: 'reel=on&confirm=toast' });
+  check(r.result?.status === 'published' && r.result.facebookReelOption === 'turned-off' && story.reelChanges.slice(before.changes).join() === 'false' && story.shares.length === before.shares + 1 && story.shares.at(-1).reelOn === false, `a switch that is on is turned off, read again, and only then does Share go (${r.result?.facebookReelOption || r.error?.message})`);
+
   before = { shares: story.shares.length };
-  r = await run('story-facebook-reel-on', { dryRun: false, query: 'reel=on' });
-  check(r.error?.errorClass === 'story-selection' && /reel/.test(r.error.message) && story.shares.length === before.shares, 'a «share as a Facebook reel» switch that is on stops the press');
+  r = await run('story-facebook-reel-late', { dryRun: true, query: 'reel=late' });
+  check(r.result?.status === 'dry-run' && r.result.facebookReelOption === 'off', `a switch that renders a moment late is waited for (${r.result?.facebookReelOption || r.error?.message})`);
+
+  const stops = [
+    ['stuck', 'a switch that stays on after the click', /second read says "on"/],
+    ['absent', 'a switch that is not on the page', /not on the composer/],
+    ['unreadable', 'a switch that does not say whether it is on', /cannot be read/],
+    ['mixed', 'a switch that says aria-checked="mixed"', /cannot be read/],
+    ['throws', 'a page that refuses to be read', /cannot be read/],
+  ];
+  for (const [variant, what, message] of stops) {
+    for (const dryRun of [false, true]) {
+      before = { shares: story.shares.length, cancels: story.cancels };
+      r = await run(`story-facebook-reel-${variant}${dryRun ? '-dry' : ''}`, { dryRun, query: `reel=${variant}` });
+      check(
+        r.error?.errorClass === 'story-facebook-option' && r.error.pressed === false && message.test(r.error.message)
+          && story.shares.length === before.shares && story.cancels === before.cancels + 1 && /draft discarded/.test(r.error.message),
+        `${what} stops ${dryRun ? 'a dry run' : 'a live story'} before Share, unpressed, with the draft discarded (${r.error?.errorClass || r.result?.status}: ${r.error?.message?.slice(0, 90)})`,
+      );
+    }
+  }
 
   before = { accepts: story.accepts, shares: story.shares.length };
   r = await run('story-unknown-dialog', { dryRun: false, query: 'dialog=unknown' });
