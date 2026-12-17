@@ -263,6 +263,12 @@ async function refund({ db, orderId, effect, flow, nowMs, deps }) {
   const issue = deps.issueRefund || (await import('./assistedApplicationAdminCore.js')).issueAssistedApplicationRefund;
   try {
     const result = await issue(db, { orderId, submissionNotes: `Rimborso automatico: ${effect.reason || 'annuncio chiuso'} prima dell'invio.` }, 'automation');
+    // «Paga dopo»: the card was never charged. Nothing is refunded, so nothing is announced as refunded, and
+    // the order closes quietly (the charge was cancelled by the refund call).
+    if (result?.body?.nothingToRefund) {
+      await orderRef.set({ automationRefund: { ...previous, status: 'not_charged', closedAt: nowMs }, automationRefundDueAt: null }, { merge: true });
+      return { ok: true, skipped: 'nothing_to_refund' };
+    }
     await orderRef.set({ automationRefund: { ...previous, status: 'refunded', refundedAt: nowMs }, automationRefundDueAt: null }, { merge: true });
     const notified = effect.notify
       ? await sendAutomationEmail({ db, orderId, effect: { type: 'email', kind: effect.notify }, flow, nowMs, deps })

@@ -276,8 +276,17 @@ export interface AssistedApplicationAdminOrder {
   paymentStatus: string;
   /** `on_submission` = card registered, charged after the send; absent = paid at checkout. */
   paymentOption?: string | null;
-  /** `submissionCharge.status` of a send-then-pay order (`held`, `unknown` and `failed` need the owner). */
-  submissionChargeStatus?: string | null;
+  /** The charge of a send-then-pay order: `status` `held`, `unknown` and `failed` need the owner; `reason` says why it is held. */
+  submissionCharge?: {
+    status: string | null;
+    attempt: number;
+    reason: string | null;
+    lastError: string | null;
+    dueAt: number | null;
+    chargedAt: number | null;
+  } | null;
+  authorizedAt?: string | null;
+  duplicatePayment?: boolean;
   amountTotal: number | null;
   currency: string;
   paidAt: string | null;

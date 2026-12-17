@@ -1144,6 +1144,12 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // «Paga dopo» (pay when the application is sent): the saved card's token, the SumUp customer and the charge
+    // checkouts of an order. Admin SDK only; a candidate (or the panel) never reads or writes them.
+    match /assisted_application_payment_secrets/{orderId} {
+      allow read, write: if false;
+    }
+
     // Application concierge parent entitlement. Candidate state changes go
     // through the authenticated Cloud Function so proposal acceptance can be
     // checked and materialized atomically; direct client writes stay closed.

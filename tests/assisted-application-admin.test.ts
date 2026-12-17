@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { directRules, matchBlock } from './helpers/firestoreRulesBlock';
+import { canStartAssistedApplicationWork } from '../functions/src/assistedApplicationConstants.js';
 
 const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const firestoreRules = readFileSync(resolve(repoRoot, 'firestore.rules'), 'utf8');
@@ -96,11 +97,14 @@ function makeDb(initial: Record<string, any> = {}, meta: Record<string, any> | n
       if (name === 'meta' && meta) {
         return { doc: (id: string) => ({ id, get: async () => ({ id, exists: meta[id] != null, data: () => meta[id] }) }) };
       }
+      if (name === 'assisted_application_payment_secrets') {
+        return { doc: (id: string) => ({ id, get: async () => ({ id, exists: false, data: () => undefined }), set: async () => {} }) };
+      }
       if (name !== 'assisted_applications') throw new Error(`unexpected collection ${name}`);
       return applicationCollection;
     },
-    async runTransaction(callback: (transaction: any) => Promise<void>) {
-      await callback({
+    async runTransaction(callback: (transaction: any) => Promise<any>) {
+      return callback({
         get: (ref: any) => ref.get(),
         set: (ref: any, data: any, options?: { merge?: boolean }) => ref.set(data, options),
       });
@@ -483,6 +487,58 @@ describe('handleAssistedApplicationAdmin', () => {
     expect(refunded).toMatchObject({ status: 200, body: { ok: true, orderId: 'blocked', submissionStatus: 'refunded', refundId: 're_assisted_1' } });
     expect(database.store.assisted_applications.blocked).toMatchObject({ paymentStatus: 'refunded', submissionStatus: 'refunded' });
     expect(database.events.blocked[0].data).toMatchObject({ eventType: 'refund_issued', refundId: 're_assisted_1' });
+  });
+
+  it('closes a card-registered order not yet sent like a refunded one, without moving or writing any money', async () => {
+    const database = makeDb({
+      later: {
+        paymentProvider: 'sumup', paymentOption: 'on_submission', paymentStatus: 'authorized', submissionStatus: 'awaiting_upload',
+        chargePending: true, submissionCharge: { status: 'scheduled' },
+      },
+    });
+    mocks.getAdminDb.mockReturnValue(database.db);
+
+    const request1 = () => handleAssistedApplicationAdmin(request({
+      method: 'POST',
+      body: { action: 'refund', orderId: 'later', submissionNotes: 'Il candidato ci ha ripensato.' },
+    }));
+    const result = await request1();
+
+    expect(result).toMatchObject({ status: 200, body: { ok: true, orderId: 'later', nothingToRefund: true, submissionStatus: 'refunded' } });
+    expect(mocks.refundSumUpTransaction).not.toHaveBeenCalled();
+    expect(signedStripe.refunds.create).not.toHaveBeenCalled();
+    const order = database.store.assisted_applications.later;
+    expect(order).toMatchObject({
+      paymentStatus: 'authorized', submissionStatus: 'refunded', refundStatus: 'completed', chargePending: false,
+      submissionCharge: { status: 'not_due', reason: 'refund_requested' },
+    });
+    expect(order.refundId ?? order.sumupRefundId ?? order.stripeRefundId).toBeUndefined();
+    expect(database.events.later.map((e: any) => e.data.eventType)).toEqual(expect.arrayContaining(['charge_not_due', 'refund_issued']));
+    expect(database.events.later.find((e: any) => e.data.eventType === 'refund_issued').data).toMatchObject({ moneyMoved: false, refundId: null, toStatus: 'refunded' });
+    // Nothing may start on it any more, and repeating the request changes nothing.
+    expect(canStartAssistedApplicationWork(order)).toBe(false);
+    expect(await request1()).toMatchObject({ status: 200, body: { alreadyRefunded: true } });
+    expect(database.events.later.filter((e: any) => e.data.eventType === 'refund_issued')).toHaveLength(1);
+  });
+
+  it('does not close the order while its charge may be running', async () => {
+    const database = makeDb({
+      busy: { paymentProvider: 'sumup', paymentOption: 'on_submission', paymentStatus: 'authorized', submissionStatus: 'awaiting_upload', chargePending: true, submissionCharge: { status: 'charging' } },
+    });
+    mocks.getAdminDb.mockReturnValue(database.db);
+    const result = await handleAssistedApplicationAdmin(request({ method: 'POST', body: { action: 'refund', orderId: 'busy', submissionNotes: 'x' } }));
+    expect(result).toMatchObject({ status: 409, body: { error: 'charge_in_progress' } });
+    expect(database.store.assisted_applications.busy.submissionStatus).toBe('awaiting_upload');
+  });
+
+  it('keeps refusing the refund of a card-registered order that was already sent (the charge decides)', async () => {
+    const database = makeDb({
+      sent: { paymentProvider: 'sumup', paymentOption: 'on_submission', paymentStatus: 'authorized', submissionStatus: 'submitted', chargePending: true },
+    });
+    mocks.getAdminDb.mockReturnValue(database.db);
+    const result = await handleAssistedApplicationAdmin(request({ method: 'POST', body: { action: 'refund', orderId: 'sent', submissionNotes: 'x' } }));
+    expect(result).toMatchObject({ status: 409 });
+    expect(database.store.assisted_applications.sent.chargePending).toBe(true);
   });
 
   it('requires a parent-service refund for a concierge order', async () => {

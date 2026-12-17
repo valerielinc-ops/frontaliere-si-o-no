@@ -116,6 +116,8 @@ describe('owner CV replacement after candidate withdrawal', () => {
       // A failed charge after sending: the order is still followed, but no new work restarts on it.
       [withdrawnOrder({ paymentOption: 'on_submission', paymentStatus: 'charge_failed', submittedAt: 1 }), undefined, 'payment_not_confirmed'],
       [withdrawnOrder({ paymentOption: 'on_submission', paymentStatus: 'charge_failed' }), undefined, 'payment_not_confirmed'],
+      // «Paga dopo»: the charge was cancelled with the withdrawal (not_due, card off): reopening would send it for free.
+      [withdrawnOrder({ paymentOption: 'on_submission', paymentStatus: 'authorized', chargePending: false, submissionCharge: { status: 'not_due', reason: 'withdrawn' } }), undefined, 'payment_not_confirmed'],
       [withdrawnOrder(), { [`assisted_applications/${ORDER}/ai_drafts/current`]: { sent: { at: T0 } } }, 'already_submitted'],
       [withdrawnOrder(), { [`assisted_applications/${ORDER}/automation/submission`]: { withdrawnAt: T0, r2: { state: 'sending', channel: 'email', startedAt: T0 } } }, 'submission_unconfirmed'],
     ];

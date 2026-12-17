@@ -289,6 +289,30 @@ async function deleteAssistedFitChecks(db, uid) {
 }
 
 /**
+ * «Paga dopo»: the saved card (token, SumUp customer) of every order of the deleted account. The card is switched
+ * off first; one with a charge still due or running keeps its secrets until the charge ends (the order's
+ * retention purge then erases them). Never throws past a failed card: the account cleanup is retried as a whole.
+ */
+export async function cleanupPaymentSecretsForDeletedUser(uid, injectedDb, { sumup } = {}) {
+  const userId = typeof uid === 'string' ? uid.trim() : '';
+  if (!userId) return { erased: 0, kept: 0 };
+  const db = injectedDb || getFirestore();
+  const { ASSISTED_APPLICATION_PAYMENT_SECRETS_COLLECTION } = await import('./assistedApplicationConstants.js');
+  const { purgePaymentSecrets } = await import('./assistedApplicationSubmissionCharge.js');
+  const snapshot = await db.collection(ASSISTED_APPLICATION_PAYMENT_SECRETS_COLLECTION).where('userId', '==', userId).get();
+  let erased = 0;
+  let kept = 0;
+  let cardStillOn = false;
+  for (const doc of snapshot.docs || []) {
+    const result = await purgePaymentSecrets({ db, orderId: doc.id, ...(sumup ? { sumup } : {}) });
+    if (result.deleted) erased += 1;
+    else { kept += 1; if (result.reason === 'card_still_on') cardStillOn = true; }
+  }
+  if (cardStillOn) throw new Error('payment_card_still_on');
+  return { erased, kept };
+}
+
+/**
  * @param {string} uid
  * @param {import('firebase-admin/firestore').Firestore} [injectedDb]
  * @returns {Promise<{deletedSavedJobs: number, deletedCvProfile: boolean}>}
@@ -415,7 +439,7 @@ export async function tombstoneEmailKeyedSubscribers(rawEmail, db, { newsletterS
  * @param {import('firebase-admin/firestore').Firestore} [injectedDb]
  * @returns {Promise<{deletedSavedJobs: number, tombstonedNewsletter: boolean, tombstonedJobAlert: boolean, deletedPetitionSignature: boolean, tombstonedApplicationIntents: number, deletedApplicationIntentReminderDeliveries: number, tombstonedApplicationIntentAccount: boolean}>}
  */
-export async function cleanupUserDataForDeletedAccount(user, injectedDb, { newsletterSecret } = {}) {
+export async function cleanupUserDataForDeletedAccount(user, injectedDb, { newsletterSecret, sumup } = {}) {
   const db = injectedDb || getFirestore();
  const { uid, email } = user || {};
  // Persist the account-deletion barrier before unlinking browser consent tokens.
@@ -437,5 +461,7 @@ export async function cleanupUserDataForDeletedAccount(user, injectedDb, { newsl
  const candidateCvFiles = await cleanupCandidateCvFilesForDeletedUser(uid, db);
  const saved = await cleanupSavedJobsForDeletedUser(uid, db);
  const petition = await cleanupPetitionSignatureForDeletedUser(uid, db);
- return { ...saved, ...candidateCvFiles, ...subscribers, ...petition, ...applicationIntent, metaAdsConsentDeviceLinksRemoved: metaAdsConsentDeviceLinks };
+ // Last: a SumUp outage must not hold back the rest of the erasure (the cleanup is retried as a whole).
+ const paymentSecrets = await cleanupPaymentSecretsForDeletedUser(uid, db, { sumup });
+ return { ...saved, ...candidateCvFiles, paymentSecrets, ...subscribers, ...petition, ...applicationIntent, metaAdsConsentDeviceLinksRemoved: metaAdsConsentDeviceLinks };
 }
