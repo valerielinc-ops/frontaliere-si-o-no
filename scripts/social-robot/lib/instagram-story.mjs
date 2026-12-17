@@ -132,27 +132,33 @@ async function assertNoUnknownDialog(page, { step, snap }) {
 }
 
 /**
- * The Share-to trigger: the first leaf text that names an account, below the
- * «Share to» heading. Geometry, not class names: Meta's classes are hashed.
+ * The Share-to trigger: the first LINE of text below the «Share to» heading,
+ * all its fragments joined («Frontaliere Ticino» + «and» + «frontaliereticino»
+ * may be separate nodes). Geometry, not class names: Meta's classes are hashed.
  * Returns the text and the centre of its box, or null.
  */
 async function readShareTo(page) {
-  return page.evaluate(({ headingSource, accountSource }) => {
+  return page.evaluate(({ headingSource }) => {
     const headingRx = new RegExp(headingSource, 'i');
-    const accountRx = new RegExp(accountSource, 'i');
+    const clean = (text) => (text || '').replace(/[\u200b\u200e\u200f\ufeff]/g, '').replace(/\s+/g, ' ').trim();
     const visible = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
-    const leaves = [...document.querySelectorAll('body *')].filter((el) => el.children.length === 0 && visible(el) && (el.textContent || '').trim());
-    const heading = leaves.find((el) => headingRx.test((el.textContent || '').trim()));
+    const leaves = [...document.querySelectorAll('body *')]
+      .filter((el) => el.children.length === 0 && visible(el) && clean(el.textContent))
+      .map((el) => ({ b: el.getBoundingClientRect(), text: clean(el.textContent) }));
+    const heading = leaves.find(({ text }) => headingRx.test(text));
     if (!heading) return null;
-    const hb = heading.getBoundingClientRect();
-    const rows = leaves
-      .map((el) => ({ el, b: el.getBoundingClientRect(), text: (el.textContent || '').replace(/\s+/g, ' ').replace(/[\u200b\u200e\u200f]/g, '').trim() }))
-      .filter(({ b, text }) => accountRx.test(text) && b.top >= hb.bottom - 4 && b.top <= hb.bottom + 140 && b.left < 760)
-      .sort((a, b) => a.b.top - b.b.top);
-    if (!rows.length) return null;
-    const { b, text } = rows[0];
-    return { text, x: b.left + b.width / 2, y: b.top + b.height / 2, headingBottom: hb.bottom };
-  }, { headingSource: STORY_RX.shareTo.source, accountSource: 'frontaliere' });
+    const hb = heading.b;
+    const below = leaves
+      .filter(({ b }) => b.top >= hb.bottom - 4 && b.top <= hb.bottom + 90 && b.left >= hb.left - 8 && b.left < hb.left + 520)
+      .sort((x, y) => x.b.top - y.b.top || x.b.left - y.b.left);
+    if (!below.length) return null;
+    const line = below.filter(({ b }) => Math.abs(b.top - below[0].b.top) < 10).sort((x, y) => x.b.left - y.b.left);
+    const left = Math.min(...line.map(({ b }) => b.left));
+    const right = Math.max(...line.map(({ b }) => b.right));
+    const top = Math.min(...line.map(({ b }) => b.top));
+    const bottom = Math.max(...line.map(({ b }) => b.bottom));
+    return { text: line.map(({ text }) => text).join(' '), x: (left + right) / 2, y: (top + bottom) / 2, headingBottom: hb.bottom, left: hb.left };
+  }, { headingSource: STORY_RX.shareTo.source });
 }
 
 /**
@@ -180,15 +186,16 @@ async function untickFacebookPage(page, { handle, trigger, guard, timeout }) {
   const heading = await openShareToMenu(page, trigger, { guard, timeout });
   const hb = await heading.boundingBox();
   if (!hb) throw new RobotError('selector-missing', 'the Share-to menu has no box', { step: 'story-share-to' });
-  const row = await page.evaluate(({ top, wanted }) => {
+  const row = await page.evaluate(({ top, left, wanted }) => {
+    const clean = (text) => (text || '').replace(/[\u200b\u200e\u200f\ufeff]/g, '').replace(/\s+/g, ' ').trim();
     const visible = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
-    const leaves = [...document.querySelectorAll('body *')].filter((el) => el.children.length === 0 && visible(el) && (el.textContent || '').trim());
-    const rows = leaves
-      .map((el) => ({ b: el.getBoundingClientRect(), text: (el.textContent || '').replace(/\s+/g, ' ').replace(/[\u200b\u200e\u200f]/g, '').trim() }))
-      .filter(({ b, text }) => b.top > top && b.top < top + 200 && b.left < 760 && /frontaliere/i.test(text) && text.toLowerCase() !== wanted)
+    const rows = [...document.querySelectorAll('body *')]
+      .filter((el) => el.children.length === 0 && visible(el) && clean(el.textContent))
+      .map((el) => ({ b: el.getBoundingClientRect(), text: clean(el.textContent) }))
+      .filter(({ b, text }) => b.top > top && b.top < top + 220 && Math.abs(b.left - left) < 420 && /frontaliere/i.test(text) && text.toLowerCase() !== wanted)
       .sort((a, b) => a.b.top - b.b.top);
     return rows[0] ? { x: rows[0].b.left + rows[0].b.width / 2, y: rows[0].b.top + rows[0].b.height / 2, text: rows[0].text } : null;
-  }, { top: hb.y + hb.height - 2, wanted: handle.toLowerCase() });
+  }, { top: hb.y + hb.height - 2, left: hb.x, wanted: handle.toLowerCase() });
   if (!row) throw new RobotError('story-selection', 'the Facebook Page row of the Share-to menu was not found', { step: 'story-share-to' });
   await page.mouse.click(row.x, row.y);
   await sleep(600);
@@ -227,9 +234,26 @@ export async function ensureInstagramOnly({ page, handle = DEFAULT_STORY_HANDLE,
   return { shareTo: trigger.text.slice(0, 80) };
 }
 
+/**
+ * «Allow your story to be shared as a reel to Facebook»: only meaningful with
+ * the Page selected, but a switch that is on would be a Facebook publication.
+ * Read, never changed: if it is on, the robot does not press.
+ */
+async function assertNoFacebookReelOption(page, { step, snap }) {
+  const on = await page.evaluate(() => [...document.querySelectorAll('input[type="checkbox"], [role="switch"]')].some((el) => {
+    const label = `${el.getAttribute('aria-label') || ''} ${el.closest('label')?.textContent || ''}`;
+    const checked = el.checked === true || el.getAttribute('aria-checked') === 'true';
+    return checked && /reel/i.test(label) && /facebook/i.test(label);
+  })).catch(() => false);
+  if (on) {
+    await snap('story-facebook-reel-option-on');
+    throw new RobotError('story-selection', 'the option to share the story as a Facebook reel is on: the robot does not press', { step: step.get() });
+  }
+}
+
 /** An error Meta shows next to the media: too long, unsupported, upload failed. */
-async function assertNoMediaError(page, { step, snap }) {
-  if (await textVisible(page, STORY_RX.tooLong)) {
+async function assertNoMediaError(page, { step, snap, tooLong = true }) {
+  if (tooLong && await textVisible(page, STORY_RX.tooLong)) {
     await snap('story-too-long');
     throw new RobotError('story-too-long', 'Business Suite says the video is too long for a story', { step: step.get() });
   }
@@ -239,12 +263,18 @@ async function assertNoMediaError(page, { step, snap }) {
   }
 }
 
-async function waitForMedia(page, { timeout, guard, step, snap }) {
+/**
+ * `tooLong: false` while the Facebook Page is still ticked: Business Suite then
+ * judges the video by the 30 s of a Facebook story and shows «Video is too long»
+ * for a 53 s video that Instagram takes. The verdict counts only once Instagram
+ * is the only destination (see waitForNoTooLong).
+ */
+async function waitForMedia(page, { timeout, guard, step, snap, tooLong = true }) {
   step.set('story-processing');
   const deadline = Date.now() + timeout;
   for (;;) {
     await guard();
-    await assertNoMediaError(page, { step, snap });
+    await assertNoMediaError(page, { step, snap, tooLong });
     const busy = await textVisible(page, STORY_RX.busy);
     const card = await textVisible(page, STORY_RX.mediaCard);
     if (!busy && card) return;
@@ -255,7 +285,26 @@ async function waitForMedia(page, { timeout, guard, step, snap }) {
   }
 }
 
-/** What `active_stories` shows now: story ids when rows expose them, and whether the empty state is on. */
+/** With Instagram as the only destination the composer drops the Facebook 30 s verdict; one that stays is the real one. */
+async function waitForNoTooLong(page, { timeout, guard, step, snap }) {
+  step.set('story-processing');
+  const deadline = Date.now() + Math.min(timeout, 6_000);
+  while (await textVisible(page, STORY_RX.tooLong)) {
+    await guard();
+    if (Date.now() >= deadline) {
+      await snap('story-too-long');
+      throw new RobotError('story-too-long', 'Business Suite says the video is too long for an Instagram story', { step: 'story-processing' });
+    }
+    await sleep(400);
+  }
+  await assertNoMediaError(page, { step, snap });
+}
+
+/**
+ * What `active_stories` shows now: story ids when rows expose them (else the
+ * first characters of each row), whether the empty state is on, and whether the
+ * list could be read at all. An unreadable list never counts as proof.
+ */
 export async function readActiveStories(page, { url = BUSINESS_SUITE_ACTIVE_STORIES, guard, step, timeout = DEFAULT_TIMEOUTS.ui } = {}) {
   step?.set?.('story-active-stories');
   await page.goto(url, { waitUntil: 'domcontentloaded' });
@@ -263,23 +312,27 @@ export async function readActiveStories(page, { url = BUSINESS_SUITE_ACTIVE_STOR
   const deadline = Date.now() + timeout;
   for (;;) {
     const snapshot = await page.evaluate(() => {
-      const ids = [...document.querySelectorAll('[aria-label^="Select item with ID"], [aria-label*="item with ID" i], [data-story-id]')]
-        .map((el) => (el.getAttribute('aria-label') || '').match(/ID\s*([\w-]+)/i)?.[1] || el.getAttribute('data-story-id') || '')
+      const idOf = (el) => (el.getAttribute('aria-label') || '').match(/ID\s*([\w-]+)/i)?.[1] || el.getAttribute('data-story-id') || '';
+      const ids = [...document.querySelectorAll('[aria-label*="item with ID" i], [data-story-id]')].map(idOf).filter(Boolean);
+      const rows = [...document.querySelectorAll('[role="row"], tr')]
+        .map((el) => (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60))
         .filter(Boolean);
-      return { ids: [...new Set(ids)], text: (document.body?.innerText || '').replace(/\s+/g, ' ') };
+      return { ids: [...new Set(ids)], rows: [...new Set(rows)].slice(0, 60), text: (document.body?.innerText || '').replace(/\s+/g, ' ') };
     }).catch(() => null);
     if (snapshot) {
       const empty = STORY_RX.noActivity.test(snapshot.text);
-      if (snapshot.ids.length > 0 || empty) return { ids: snapshot.ids, empty };
+      if (snapshot.ids.length > 0) return { ids: snapshot.ids, empty: false, unreadable: false };
+      if (empty) return { ids: [], empty: true, unreadable: false };
+      if (snapshot.rows.length > 1) return { ids: snapshot.rows.map((row) => `row:${row}`), empty: false, unreadable: false };
     }
-    if (Date.now() >= deadline) throw new RobotError('ui-loading-timeout', 'the list of active stories did not load', { step: 'story-active-stories' });
+    if (Date.now() >= deadline) return { ids: [], empty: false, unreadable: true };
     await sleep(500);
   }
 }
 
-/** A story that was not in the list before and is now. */
+/** A story that was not in the list before and is now. Neither list may be unreadable. */
 export function storyAppeared(before, after) {
-  if (!before || !after) return false;
+  if (!before || !after || before.unreadable || after.unreadable) return false;
   const known = new Set(before.ids);
   if (after.ids.some((id) => !known.has(id))) return true;
   return before.empty === true && after.empty === false;
@@ -381,13 +434,13 @@ export async function instagramStoryFlow({
   }
   await chooser.setFiles(files);
   await human.pause();
-  await waitForMedia(page, { timeout: t.upload, guard, step, snap });
+  await waitForMedia(page, { timeout: t.upload, guard, step, snap, tooLong: false });
   await assertNoUnknownDialog(page, { step, snap });
 
   const destination = await ensureInstagramOnly({ page, handle: targetUsername, step, snap, guard, timeout: t.ui });
   await human.pause();
-  await waitForMedia(page, { timeout: t.upload, guard, step, snap });
-  await assertNoMediaError(page, { step, snap });
+  await waitForMedia(page, { timeout: t.upload, guard, step, snap, tooLong: false });
+  await waitForNoTooLong(page, { timeout: t.ui, guard, step, snap });
   await assertNoUnknownDialog(page, { step, snap });
 
   step.set('story-share-button');
@@ -408,6 +461,7 @@ export async function instagramStoryFlow({
     await snap('story-share-to-changed');
     throw new RobotError('story-selection', 'the Share-to state changed before the press: not Instagram only', { step: 'story-share-button' });
   }
+  await assertNoFacebookReelOption(page, { step, snap });
   await snap('ready-to-publish');
   if (dryRun) {
     const left = await discardComposer(page, { step, snap, guard });
