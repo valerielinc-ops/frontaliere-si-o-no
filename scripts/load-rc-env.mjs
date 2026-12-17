@@ -179,6 +179,8 @@ export const RC_TO_ENV = {
   ASSISTED_APPLICATION_DOCX_INPLACE: ['ASSISTED_APPLICATION_DOCX_INPLACE'],
   // "off" restores the legacy single-page assisted-application fallback (default: on).
   ASSISTED_APPLICATION_AGENT_NAVIGATION: ['ASSISTED_APPLICATION_AGENT_NAVIGATION'],
+  // "on": the candidate's own address and ONE portal account per candidate and portal, shared by their orders (default: off).
+  ASSISTED_APPLICATION_CANDIDATE_IDENTITY: ['ASSISTED_APPLICATION_CANDIDATE_IDENTITY'],
   // Decision model (functions/src/lib/decisionModel.js): OpenAI Decisions key, the global switch ("1" allows
   // any call) and one switch per use, "off" (default) | "shadow" | "on". The reserve reads CF_API_TOKEN / CF_ACCOUNT_ID below.
   DECISION_API_KEY:               ['DECISION_API_KEY'],

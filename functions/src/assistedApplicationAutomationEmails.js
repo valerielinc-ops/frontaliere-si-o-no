@@ -647,6 +647,7 @@ const PORTAL_STOPS = {
   rejected: 'il portale ha rifiutato l’invio automatico',
   application_region_unsupported: 'il portale ha bloccato le candidature dalla regione della connessione del runner (geolocalizza l’indirizzo IP del runner, non il candidato)',
   portal_rate_limited: 'il portale ha limitato temporaneamente le richieste (HTTP 429): nulla è stato inviato',
+  account_busy: 'un’altra candidatura dello stesso candidato sta usando il suo account su questo portale: il robot riprova più tardi',
   swiss_runner_offline: 'il portale accetta solo connessioni svizzere e nessun runner svizzero attivo ha preso la run',
   portal_needs_candidate: 'il robot non è riuscito a completare una pagina del portale',
   posting_mismatch: 'il modulo aperto dal link non nomina né l’azienda né il ruolo dell’annuncio: il robot non compila un modulo che potrebbe essere di un altro posto (se lo screenshot mostra quello giusto, «Riprova l’invio automatico» va avanti)',

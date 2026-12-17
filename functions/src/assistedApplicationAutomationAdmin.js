@@ -30,7 +30,7 @@ import { cvChoiceOf, cvToSend } from './assistedApplicationDocxInPlace.js';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { sendOutcomeUnconfirmedFor } from './lib/applicationExistsReconciliation.js';
 import { readAmbiguousSendOpen } from './assistedApplicationAmbiguousSend.js';
-import { PORTAL_ACCOUNTS_DOC_ID } from './assistedApplicationConstants.js';
+import { portalAccountsRefFor, portalAccountsSnapshotFor } from './assistedApplicationPortalDeposit.js';
 import {
   AUTOMATION_SUBCOLLECTION,
   applyAutomationEvent,
@@ -124,7 +124,7 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
     orderRefFor(db, orderId).collection('inbox').orderBy('receivedAt', 'desc').limit(10).get(),
     // Pending owner reviews stay visible even after newer messages arrive.
     orderRefFor(db, orderId).collection('inbox').where('ownerReviewStatus', '==', 'pending').limit(100).get(),
-    orderRefFor(db, orderId).collection(AUTOMATION_SUBCOLLECTION).doc(PORTAL_ACCOUNTS_DOC_ID).get(),
+    portalAccountsSnapshotFor({ db, orderId, view: 'all' }),
     followupRefFor(db, orderId).get(),
     orderRefFor(db, orderId).get(),
     submissionRefFor(db, orderId).get(),
@@ -723,7 +723,7 @@ export async function handleAutomationAdminAction(db, raw, adminEmail, deps) {
       // created on the alias. Who looked and when is recorded; the password
       // itself is only returned, never stored in clear or logged.
       const host = clean(raw.host, 200).toLowerCase();
-      const ref = orderRefFor(db, orderId).collection(AUTOMATION_SUBCOLLECTION).doc(PORTAL_ACCOUNTS_DOC_ID);
+      const ref = await portalAccountsRefFor({ db, orderId });
       const [key, entry] = Object.entries((await ref.get()).data() || {}).find(([, value]) => value?.host === host) || [];
       if (!entry?.passwordEnc) throw new AutomationAdminError('no_account', 404);
       const rawKey = deps.runKey ? await deps.runKey() : '';

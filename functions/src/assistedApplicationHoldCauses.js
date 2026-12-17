@@ -120,6 +120,7 @@ const CAUSES = Object.freeze({
   application_region_unsupported: ['Portale chiuso alla rete del runner', 'L’ordine parte ora dal runner svizzero: tieni acceso il suo Mac'],
   swiss_runner_offline: ['Runner svizzero non attivo', `Accendi il Mac del runner, poi ${RETRY}`],
   portal_rate_limited: ['Portale in limite di richieste (HTTP 429)', WAIT_AUTO],
+  account_busy: ['Un’altra candidatura dello stesso candidato usa il suo account sul portale', WAIT_AUTO],
   codex_usage_limit: ['Quota AI esaurita', WAIT_AUTO],
   codex_broker_unavailable: ['Servizio AI non raggiungibile', WAIT_AUTO],
   email_provider_unavailable: ['Provider e-mail non disponibile', WAIT_AUTO],
