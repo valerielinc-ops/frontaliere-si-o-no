@@ -3,6 +3,8 @@
 // primi 6 s, poi ogni 1,5 s. Ordine di lettura: da sinistra a destra, dall'alto.
 //   node scripts/social-video/tools/contact-sheet.mjs <video.mp4> <mosaico.png> [colonne=8] [larghezza-cella=216] [--first=8]
 // Con --first=N il mosaico è solo dei primi N secondi, un fotogramma ogni 0,5 s (revisione del gancio).
+import { realpathSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { probe, ffmpeg } from '../lib/media.mjs';
 
 export function sheetTimes(duration, { head = 6, headStep = 0.5, step = 1.5 } = {}) {
@@ -30,7 +32,7 @@ export async function contactSheet(video, out, { cols = 8, cellW = 216, firstSec
   return { times, cols, rows, cellW, cellH };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const argv = process.argv.slice(2);
   const first = Number((argv.find((a) => a.startsWith('--first=')) ?? '').slice(8)) || 0;
   const [video, out, cols, cellW] = argv.filter((a) => !a.startsWith('--'));

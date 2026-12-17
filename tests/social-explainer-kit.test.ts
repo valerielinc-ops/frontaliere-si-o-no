@@ -36,6 +36,7 @@ import { fmtNum, decimalsOf } from '../scripts/social-video/lib/scenes.mjs';
 import { compareFinals, checkCoverTitle, checkStorySafe, checkAiDisclosure, GRID_CROP } from '../scripts/social-video/lib/dom-qa.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { CONFIG, validateExplainerConfig, loadExplainerConfig, kitVersion, canonicalJson } from '../scripts/social-video/lib/config.mjs';
+import { defaultWorkers } from '../scripts/social-video/build-explainer.mjs';
 
 const KIT = new URL('../scripts/social-video/', import.meta.url);
 const example = (n: string) => JSON.parse(readFileSync(new URL(`examples/${n}.json`, KIT), 'utf8'));
@@ -702,5 +703,15 @@ describe('v2.4: numero e unità non si separano a capo riga', () => {
     const c = composeExplainer(s, fakeAligned(s));
     expect(c.html).toContain(`<span class="wd">64${NBSP}mila</span>`);
     expect(c.plan.scenes[0].beats.words.length).toBe(5);
+  });
+});
+
+describe('processi di render', () => {
+  it('accetta un intero positivo e rifiuta ogni altro valore', () => {
+    expect(defaultWorkers({ SOCIAL_EXPLAINER_WORKERS: '3' })).toBe(3);
+    for (const bad of ['abc', '0', '-1', '1.5']) {
+      expect(() => defaultWorkers({ SOCIAL_EXPLAINER_WORKERS: bad }), bad).toThrow(/SOCIAL_EXPLAINER_WORKERS non valido/);
+    }
+    expect(defaultWorkers({})).toBeGreaterThanOrEqual(2);
   });
 });

@@ -10,7 +10,7 @@
 // Se un controllo bloccante fallisce lancia un Error con l'elenco e scrive comunque
 // qa.json nella cartella di uscita. Dettagli: README.md.
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -44,7 +44,13 @@ function writeProject(dir, html) {
 }
 
 export function defaultWorkers(env = process.env) {
-  if (env.SOCIAL_EXPLAINER_WORKERS) return Number(env.SOCIAL_EXPLAINER_WORKERS);
+  if (env.SOCIAL_EXPLAINER_WORKERS) {
+    const workers = Number(env.SOCIAL_EXPLAINER_WORKERS);
+    if (!Number.isInteger(workers) || workers < 1) {
+      throw new Error(`SOCIAL_EXPLAINER_WORKERS non valido: «${env.SOCIAL_EXPLAINER_WORKERS}» (intero da 1 in su)`);
+    }
+    return workers;
+  }
   return Math.max(2, Math.min(4, Math.floor(os.cpus().length / 2)));
 }
 
@@ -187,7 +193,7 @@ function parseArgs(argv) {
   return a;
 }
 
-if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const a = parseArgs(process.argv.slice(2));
   if (!a.script || !a.out) {
     console.error('uso: node scripts/social-video/build-explainer.mjs --script=<file.json> --out=<cartella> [--music=<file>] [--voice=<id>]');
