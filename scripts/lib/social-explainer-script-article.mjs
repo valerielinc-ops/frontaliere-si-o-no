@@ -291,6 +291,40 @@ function tidyForVoice(scenes) {
   }));
 }
 
+const CARD_NUMBER = /(?<![\p{L}\p{N}_]|\d[.,:/’'-])\d+(?:[.,]\d+)?(?![\p{N}]|[.,:/’'-]\d)/gu;
+const CARD_CURRENCY = '(?:CHF|franc(?:o|hi)|€|eur[oi]?)';
+const CURRENCY_BEFORE = new RegExp(`(?<![\\p{L}\\p{N}_])${CARD_CURRENCY}\\s*[+−-]?$`, 'iu');
+const CURRENCY_AFTER = new RegExp(`^\\s*${CARD_CURRENCY}(?![\\p{L}\\p{N}_])`, 'iu');
+const MEASUREMENT_AFTER = /^\s*(?:%|(?:km(?:\/h|[²³])?|m(?:[²³]|\/s)?|cm[²³]?|mm|kg|g|mg|ml|l|kWh|°[CF]|second[oi]|minut[oi]|or[ae]|giorn[oi]|mes[ei]|ann[oi])(?![\p{L}\p{N}_]))/iu;
+const IDENTIFIER_BEFORE = /(?<![\p{L}\p{N}_])(?:CAP|codice|art(?:icol[oi])?|v|versione?|release|ore|data)\.?\s*$/iu;
+
+/** Italian display spelling for quantities in card text, preserving structured values. */
+export function tidyForDisplay(show) {
+  if (typeof show === 'string') {
+    return show.replace(CARD_NUMBER, (number, offset) => {
+      const before = show.slice(0, offset);
+      const after = show.slice(offset + number.length);
+      if (IDENTIFIER_BEFORE.test(before)) return number;
+      const currencyAfter = CURRENCY_AFTER.test(after);
+      // The facts parser reads 1.250 as thousands, but 0.125 as a decimal.
+      if (number.includes('.') && !/^(?!0\.)\d{1,3}\.\d{3}$/u.test(number)
+          && (currencyAfter || MEASUREMENT_AFTER.test(after))) {
+        return number.replace('.', ',');
+      }
+      if (/^[1-9]\d{4,}$/u.test(number)
+          && (currencyAfter || (CURRENCY_BEFORE.test(before) && !/^[\p{L}_]/u.test(after)))) {
+        return number.replace(/\B(?=(\d{3})+(?!\d))/gu, '.'); // same grouping as the kit's fmtNum
+      }
+      return number;
+    });
+  }
+  if (Array.isArray(show)) return show.map(tidyForDisplay);
+  if (show && typeof show === 'object') {
+    return Object.fromEntries(Object.entries(show).map(([key, value]) => [key, tidyForDisplay(value)]));
+  }
+  return show;
+}
+
 function shortLabel(title) {
   const t = String(title ?? '').replace(/\s+/g, ' ').trim();
   if (!t) return 'frontaliereticino.ch';
@@ -382,7 +416,7 @@ export function withHook(script, hooks, index) {
   const text = normalizeHook(hooks[index] ?? '');
   const first = script.scenes[0];
   if (!text || text.length > 64 || first?.type !== 'hook') return null;
-  return { ...script, scenes: [{ ...first, say: text, show: { ...first.show, title: text } }, ...script.scenes.slice(1)] };
+  return { ...script, scenes: [{ ...first, say: text, show: { ...first.show, title: tidyForDisplay(text) } }, ...script.scenes.slice(1)] };
 }
 
 /**
@@ -507,7 +541,8 @@ export async function writeScriptForArticle({ pick, source, day, prompt, generat
         sourceUrl: `${SITE_URL}${pick.path}/`,
         sourceLabel: shortLabel(source.title || pick.title),
       }),
-      scenes: copyChosenHook({ ...parsed.value, scenes: tidyForVoice(parsed.value.scenes) }).scenes,
+      scenes: copyChosenHook({ ...parsed.value, scenes: tidyForVoice(parsed.value.scenes) }).scenes
+        .map((scene) => ({ ...scene, show: tidyForDisplay(scene.show) })),
       summary: String(parsed.value.summary ?? '').replace(/\s+/g, ' ').trim().slice(0, 160),
     };
     const verdict = checkArticleScript(script, source, { hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, today, publishedAt });
