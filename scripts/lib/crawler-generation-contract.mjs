@@ -407,6 +407,9 @@ export function createGroupTerminalManifest(input) {
   const remoteSliceOids = input.remoteSliceOids && typeof input.remoteSliceOids === 'object'
     ? input.remoteSliceOids
     : {};
+  const remoteCommit = typeof input.remoteCommit === 'string' && COMMIT_RE.test(input.remoteCommit)
+    ? input.remoteCommit
+    : null;
   const slices = [];
   const sliceOwners = new Set();
   for (const receipt of acceptedReceipts) {
@@ -417,16 +420,15 @@ export function createGroupTerminalManifest(input) {
       }
       sliceOwners.add(file.path);
       const slice = sliceFromReceipt(file, receipt.crawlerId, receipt.commit, remoteSliceOids);
-      if (!slice.persisted) reasons.push('slice_hash_mismatch');
+      // An unavailable remote tip prevents comparison; `remote_fetch_failed`
+      // carries that failure without misreporting every slice as a mismatch.
+      if (remoteCommit !== null && !slice.persisted) reasons.push('slice_hash_mismatch');
       slices.push(slice);
     }
   }
   slices.sort((left, right) => compareCodePoint(left.path, right.path));
 
   if (input.waitOutcome !== 'success') reasons.push('wait_failed');
-  const remoteCommit = typeof input.remoteCommit === 'string' && COMMIT_RE.test(input.remoteCommit)
-    ? input.remoteCommit
-    : null;
   if (remoteCommit === null) reasons.push('remote_fetch_failed');
   const normalizedReasons = normalizeReasons(reasons);
   const payload = {

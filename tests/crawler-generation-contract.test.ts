@@ -155,6 +155,18 @@ describe('crawler generation contracts', () => {
     expect(validateGroupTerminalManifest(manifest).valid).toBe(true);
   });
 
+  it('does not report a slice mismatch when the remote tip could not be read', () => {
+    const manifest = createGroupTerminalManifest({
+      group: '01', generationToken: '9001-2', callerRepository, callerRunId: '1001', callerRunAttempt: 1,
+      waitOutcome: 'success', checkedAt, remoteRepository, remoteRef: 'refs/heads/main', remoteCommit: null,
+      expectedCrawlerIds: [crawlerId('01')], expectedPrimarySlices: { [crawlerId('01')]: slicePath('01') },
+      receipts: [receipt()], remoteSliceOids: {},
+    });
+
+    expect(manifest.reasons).toEqual(['remote_fetch_failed']);
+    expect(validateGroupTerminalManifest(manifest)).toEqual({ valid: true, errors: [] });
+  });
+
   describe('member grain: a failed crawl is not a lost receipt', () => {
     const members = Array.from({ length: 10 }, (_, index) => `member-${String(index).padStart(2, '0')}`);
     const memberSlice = (id: string) => `data/jobs/by-crawler/${id}.json`;

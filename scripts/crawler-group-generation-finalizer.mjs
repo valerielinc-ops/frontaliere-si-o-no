@@ -23,8 +23,11 @@ import {
   validateCrawlerGenerationReceipt,
 } from './lib/crawler-generation-receipt.mjs';
 import { isCrawlerGenerationToken } from './lib/crawler-generation-token.mjs';
+import { fetchWithRetry } from './lib/transient-fetch.mjs';
 
 const GIT_TIMEOUT_MS = 30_000;
+const REMOTE_MAIN_FETCH_RETRIES = 3;
+const REMOTE_MAIN_FETCH_RETRY_BASE_MS = 250;
 export const CRAWLER_GENERATION_LEDGER_PATH = 'data/crawler-generation-ledger.jsonl';
 
 function safeLedgerPath(cwd, requestedPath = CRAWLER_GENERATION_LEDGER_PATH) {
@@ -194,6 +197,37 @@ function runGit(cwd, args, encoding = 'utf8') {
   });
 }
 
+function gitFailureText(error) {
+  const stderr = Buffer.isBuffer(error?.stderr) ? error.stderr.toString('utf8') : String(error?.stderr ?? '');
+  return `${error?.message ?? ''}\n${stderr}\n${error?.signal ?? ''}`;
+}
+
+/** Retry only identifiable transient transport failures; timeouts and unknown errors fail closed. */
+function isTransientRemoteGitFetchFailure(error) {
+  const detail = gitFailureText(error);
+  if (error?.signal || /\b(?:ETIMEDOUT|timeout|timed out|SIGTERM)\b/iu.test(detail)) return false;
+  return /\b(?:EAI_AGAIN|ENOTFOUND|ECONNRESET|ECONNREFUSED|EPIPE|ENETUNREACH|EHOSTUNREACH|EAGAIN|UND_ERR_[A-Z0-9_]+)\b/iu.test(detail)
+    || /could not resolve host|temporary failure in name resolution|connection reset by peer|connection refused|could not connect to server|failed to connect|remote end hung up unexpectedly|early eof|curl 56|(?:HTTP\/\d(?:\.\d)?\s*|returned error:\s*)(?:408|425|429|500|502|503|504)\b/iu.test(detail);
+}
+
+async function fetchRemoteMain(cwd, remoteName) {
+  await fetchWithRetry(
+    () => runGit(cwd, ['fetch', '--no-tags', '--depth=2000', remoteName, 'main']),
+    {
+      retries: REMOTE_MAIN_FETCH_RETRIES,
+      retryBaseMs: REMOTE_MAIN_FETCH_RETRY_BASE_MS,
+      isTransient: isTransientRemoteGitFetchFailure,
+      onTransientFailure: (_error, { attempt, maxRetries }) => {
+        const status = attempt < maxRetries
+          ? `retry ${attempt + 1}/${maxRetries}`
+          : `retry budget exhausted after ${maxRetries + 1} attempts`;
+        process.stderr.write(`[crawler-generation-finalizer] transient origin/main fetch failure; ${status}\n`);
+      },
+    },
+  );
+  return runGit(cwd, ['rev-parse', `${remoteName}/main`]).trim();
+}
+
 function commitFile(cwd, commit, filePath) {
   const listing = runGit(cwd, ['ls-tree', '-z', commit, '--', filePath], null);
   if (listing.length === 0) return { state: 'absent', blobOid: null };
@@ -273,7 +307,7 @@ function loadReceipts(receiptsDir, expectedCrawlerIds, generationToken, reasons)
 }
 
 /** Build a report from exact private-index receipts; the stale worktree is deliberately ignored. */
-export function finalizeCrawlerGroup(input) {
+export async function finalizeCrawlerGroup(input) {
   const expectedCrawlers = Array.isArray(input.expectedCrawlers) ? [...input.expectedCrawlers] : [];
   const expectedCrawlerIds = expectedCrawlers.map((entry) => entry?.crawlerId);
   const expectedPrimarySlices = Object.fromEntries(expectedCrawlers.flatMap((entry) => (
@@ -288,20 +322,32 @@ export function finalizeCrawlerGroup(input) {
   let manifest;
   try {
     receipts = loadReceipts(input.receiptsDir, expectedCrawlerIds, input.generationToken, additionalReasons);
-    runGit(input.cwd, ['fetch', '--no-tags', '--depth=2000', input.remoteName, 'main']);
-    remoteCommit = runGit(input.cwd, ['rev-parse', `${input.remoteName}/main`]).trim();
+  } catch {
+    additionalReasons.push('receipt_invalid');
+  }
 
-    for (const receipt of receipts) {
-      if (!receiptMatchesCommit(input.cwd, receipt)) additionalReasons.push('receipt_blob_mismatch');
-      if (!receiptIsAncestor(input.cwd, receipt, remoteCommit)) additionalReasons.push('receipt_commit_not_ancestor');
-      for (const file of receipt.files) {
-        if (file.path.startsWith('data/jobs/by-crawler/') && file.path.endsWith('.json')) {
-          remoteSliceOids[file.path] = commitFile(input.cwd, remoteCommit, file.path).blobOid;
+  try {
+    remoteCommit = await fetchRemoteMain(input.cwd, input.remoteName);
+  } catch (error) {
+    additionalReasons.push('remote_fetch_failed');
+    const failureClass = isTransientRemoteGitFetchFailure(error) ? 'transient retries exhausted' : 'non-retryable';
+    process.stderr.write(`[crawler-generation-finalizer] origin/main fetch failed (${failureClass}); manifest remains invalid\n`);
+  }
+
+  if (remoteCommit !== null) {
+    try {
+      for (const receipt of receipts) {
+        if (!receiptMatchesCommit(input.cwd, receipt)) additionalReasons.push('receipt_blob_mismatch');
+        if (!receiptIsAncestor(input.cwd, receipt, remoteCommit)) additionalReasons.push('receipt_commit_not_ancestor');
+        for (const file of receipt.files) {
+          if (file.path.startsWith('data/jobs/by-crawler/') && file.path.endsWith('.json')) {
+            remoteSliceOids[file.path] = commitFile(input.cwd, remoteCommit, file.path).blobOid;
+          }
         }
       }
+    } catch {
+      additionalReasons.push('manifest_internal_error');
     }
-  } catch {
-    additionalReasons.push(remoteCommit === null ? 'remote_fetch_failed' : 'manifest_internal_error');
   }
 
   try {
@@ -359,7 +405,7 @@ function requiredEnv(name) {
   return value;
 }
 
-export function runCrawlerGroupGenerationFinalizerCli() {
+export async function runCrawlerGroupGenerationFinalizerCli() {
   const expectedCrawlers = JSON.parse(requiredEnv('CRAWLER_GENERATION_EXPECTED_CRAWLERS'));
   const runnerTemp = requiredEnv('RUNNER_TEMP');
   const group = requiredEnv('CRAWLER_GENERATION_GROUP');
@@ -381,7 +427,7 @@ export function runCrawlerGroupGenerationFinalizerCli() {
       Array.isArray(expectedCrawlers) ? expectedCrawlers.map((entry) => entry?.crawlerId) : [],
     )
     : {};
-  const manifest = finalizeCrawlerGroup({
+  const manifest = await finalizeCrawlerGroup({
     cwd: process.cwd(),
     group,
     generationToken: requiredEnv('CRAWLER_GENERATION_TOKEN'),
@@ -404,10 +450,8 @@ export function runCrawlerGroupGenerationFinalizerCli() {
 }
 
 if ((() => { try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })()) {
-  try {
-    runCrawlerGroupGenerationFinalizerCli();
-  } catch (error) {
+  runCrawlerGroupGenerationFinalizerCli().catch((error) => {
     process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
     process.exitCode = 1;
-  }
+  });
 }

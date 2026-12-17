@@ -50,6 +50,40 @@ function receiptFor(
   });
 }
 
+async function withGitFetchFailure<T>(
+  root: string,
+  { failures, message }: { failures: number; message: string },
+  operation: () => Promise<T>,
+) {
+  const wrapperDir = path.join(root, 'git-wrapper');
+  const counterPath = path.join(root, 'git-fetch-attempts');
+  fs.mkdirSync(wrapperDir);
+  const quote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
+  const wrapperPath = path.join(wrapperDir, 'git');
+  fs.writeFileSync(wrapperPath, `#!/bin/sh
+if [ "$1" = fetch ]; then
+  attempts=0
+  if [ -f ${quote(counterPath)} ]; then attempts=$(cat ${quote(counterPath)}); fi
+  attempts=$((attempts + 1))
+  printf '%s\\n' "$attempts" > ${quote(counterPath)}
+  if [ "$attempts" -le ${failures} ]; then
+    printf '%s\\n' ${quote(`fatal: unable to access 'https://github.com/example/repo.git/': ${message}`)} >&2
+    exit 128
+  fi
+fi
+PATH=\${PATH#*:} exec git "$@"
+`, { mode: 0o700 });
+  const originalPath = process.env.PATH;
+  process.env.PATH = `${wrapperDir}:${originalPath ?? ''}`;
+  try {
+    const result = await operation();
+    return { result, attempts: Number(fs.readFileSync(counterPath, 'utf8').trim()) };
+  } finally {
+    if (originalPath === undefined) delete process.env.PATH;
+    else process.env.PATH = originalPath;
+  }
+}
+
 function baseInput(fixture: ReturnType<typeof fixtureRepository>) {
   return {
     cwd: fixture.work, group: '01', generationToken: '9001-2',
@@ -62,7 +96,7 @@ function baseInput(fixture: ReturnType<typeof fixtureRepository>) {
 }
 
 describe('crawler group generation finalizer', () => {
-  it('preserves the Nestlé slice when a current group-23 sibling has no receipt', () => {
+  it('preserves the Nestlé slice when a current group-23 sibling has no receipt', async () => {
     const fixture = fixtureRepository();
     const workflow = fs.readFileSync(
       path.join(process.cwd(), '.github/workflows/crawler-group-23-logic.yml'),
@@ -91,7 +125,7 @@ describe('crawler group generation finalizer', () => {
       'nestle',
     ));
 
-    const manifest = finalizeCrawlerGroup({
+    const manifest = await finalizeCrawlerGroup({
       ...baseInput(fixture),
       group: '23',
       generationToken,
@@ -111,11 +145,11 @@ describe('crawler group generation finalizer', () => {
     expect(manifest.verifiedCrawlers).toBe(1);
   });
 
-  it('appends a digest-bound durable record without replacing prior runs', () => {
+  it('appends a digest-bound durable record without replacing prior runs', async () => {
     const fixture = fixtureRepository();
     writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'noop', fixture.initial));
-    const first = finalizeCrawlerGroup(baseInput(fixture));
-    const second = finalizeCrawlerGroup({ ...baseInput(fixture), checkedAt: '2026-08-31T08:01:00.000Z' });
+    const first = await finalizeCrawlerGroup(baseInput(fixture));
+    const second = await finalizeCrawlerGroup({ ...baseInput(fixture), checkedAt: '2026-08-31T08:01:00.000Z' });
     const entries = readCrawlerGenerationLedger(fixture.work, 'data/crawler-generation-ledger.jsonl');
     expect(entries).toHaveLength(2);
     expect(entries[0]).toEqual(createCrawlerGenerationLedgerEntry(first));
@@ -124,13 +158,13 @@ describe('crawler group generation finalizer', () => {
     expect(entries[0].manifestDigest).not.toBe(entries[1].manifestDigest);
   });
 
-  it('blocks readiness but still returns a diagnostic manifest after ledger history fails validation', () => {
+  it('blocks readiness but still returns a diagnostic manifest after ledger history fails validation', async () => {
     const fixture = fixtureRepository();
     const ledger = path.join(fixture.work, 'data/crawler-generation-ledger.jsonl');
     fs.mkdirSync(path.dirname(ledger), { recursive: true });
     fs.writeFileSync(ledger, '{broken}\n');
     writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'noop', fixture.initial));
-    const manifest = finalizeCrawlerGroup(baseInput(fixture));
+    const manifest = await finalizeCrawlerGroup(baseInput(fixture));
     expect(manifest.valid).toBe(false);
     expect(manifest.reasons).toContain('ledger_persistence_failed');
     expect(validateGroupTerminalManifest(manifest).valid).toBe(true);
@@ -141,7 +175,7 @@ describe('crawler group generation finalizer', () => {
     expect(validateCrawlerGenerationLedgerEntry(diagnosticEntry)).toEqual({ valid: true, errors: [] });
     expect(fs.readFileSync(ledger, 'utf8')).toBe('{broken}\n');
   });
-  it('verifies the receipt commit and remote tip while ignoring a deliberately stale workspace', () => {
+  it('verifies the receipt commit and remote tip while ignoring a deliberately stale workspace', async () => {
     const fixture = fixtureRepository();
     fs.writeFileSync(path.join(fixture.work, fixture.slice), '{"jobs":[{"id":"pushed"}]}\n');
     git(fixture.work, ['add', fixture.slice]);
@@ -152,7 +186,7 @@ describe('crawler group generation finalizer', () => {
     fs.writeFileSync(path.join(fixture.work, fixture.slice), '{"jobs":[{"id":"stale-worktree"}]}\n');
     const before = fs.readFileSync(path.join(fixture.work, fixture.slice));
 
-    const manifest = finalizeCrawlerGroup(baseInput(fixture));
+    const manifest = await finalizeCrawlerGroup(baseInput(fixture));
 
     expect(manifest.valid).toBe(true);
     expect(manifest.slices[0]).toMatchObject({ path: fixture.slice, crawlerId: 'acme', receiptCommit: pushedCommit, persisted: true });
@@ -160,7 +194,7 @@ describe('crawler group generation finalizer', () => {
     expect(fs.readFileSync(path.join(fixture.work, fixture.slice))).toEqual(before);
   });
 
-  it('covers full multi-file receipts and records explicit absence without inventing a slice', () => {
+  it('covers full multi-file receipts and records explicit absence without inventing a slice', async () => {
     const fixture = fixtureRepository();
     const secondSlice = 'data/jobs/by-crawler/acme-extra.json';
     const absentSlice = 'data/jobs/by-crawler/acme-retired.json';
@@ -170,7 +204,7 @@ describe('crawler group generation finalizer', () => {
     git(fixture.work, ['push', 'origin', 'main']);
     writeReceipt(fixture, receiptFor(fixture, [fixture.slice, secondSlice, absentSlice]));
 
-    const manifest = finalizeCrawlerGroup(baseInput(fixture));
+    const manifest = await finalizeCrawlerGroup(baseInput(fixture));
 
     expect(manifest.valid).toBe(true);
     expect(manifest.slices.map((slice: { path: string }) => slice.path)).toEqual([fixture.slice, secondSlice, absentSlice].sort());
@@ -190,16 +224,16 @@ describe('crawler group generation finalizer', () => {
       git(fixture.work, ['commit', '-m', 'failed push candidate']);
       writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'failed'));
     }, 'receipt_failed'],
-  ])('fails closed for %s receipt', (_label, arrange, reason) => {
+  ])('fails closed for %s receipt', async (_label, arrange, reason) => {
     const fixture = fixtureRepository();
     arrange(fixture);
-    const manifest = finalizeCrawlerGroup(baseInput(fixture));
+    const manifest = await finalizeCrawlerGroup(baseInput(fixture));
     expect(manifest.valid).toBe(false);
     expect(manifest.reasons).toContain(reason);
     expect(validateGroupTerminalManifest(manifest).valid).toBe(true);
   });
 
-  it('detects a later remote mutation of a receipt-owned slice', () => {
+  it('detects a later remote mutation of a receipt-owned slice', async () => {
     const fixture = fixtureRepository();
     writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'noop', fixture.initial));
     const other = path.join(fixture.root, 'other');
@@ -211,12 +245,12 @@ describe('crawler group generation finalizer', () => {
     git(other, ['commit', '-m', 'concurrent mutation']);
     git(other, ['push', 'origin', 'main']);
 
-    const manifest = finalizeCrawlerGroup(baseInput(fixture));
+    const manifest = await finalizeCrawlerGroup(baseInput(fixture));
     expect(manifest.valid).toBe(false);
     expect(manifest.reasons).toContain('slice_hash_mismatch');
   });
 
-  it('rejects a forged receipt whose claimed base is not the commit parent', () => {
+  it('rejects a forged receipt whose claimed base is not the commit parent', async () => {
     const fixture = fixtureRepository();
     fs.writeFileSync(path.join(fixture.work, fixture.slice), '{"jobs":[{"id":"pushed"}]}\n');
     git(fixture.work, ['add', fixture.slice]);
@@ -226,17 +260,17 @@ describe('crawler group generation finalizer', () => {
     const { digest: _digest, ...payload } = { ...real, remoteBaseCommit: 'f'.repeat(40) };
     writeReceipt(fixture, { ...payload, digest: digestDocument(payload) });
 
-    const manifest = finalizeCrawlerGroup(baseInput(fixture));
+    const manifest = await finalizeCrawlerGroup(baseInput(fixture));
 
     expect(manifest.valid).toBe(false);
     expect(manifest.reasons).toContain('receipt_blob_mismatch');
   });
 
-  it('rejects a valid receipt copied from a different generation directory', () => {
+  it('rejects a valid receipt copied from a different generation directory', async () => {
     const fixture = fixtureRepository();
     writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'noop', fixture.initial, '9001-1'));
 
-    const manifest = finalizeCrawlerGroup(baseInput(fixture));
+    const manifest = await finalizeCrawlerGroup(baseInput(fixture));
 
     expect(manifest.valid).toBe(false);
     expect(manifest.reasons).toEqual(expect.arrayContaining(['receipt_invalid', 'receipt_missing']));
@@ -244,25 +278,25 @@ describe('crawler group generation finalizer', () => {
     expect(manifest.receiptEvidence).toEqual([]);
   });
 
-  it('rejects a legacy receipt with no generation token in the token-bound finalizer', () => {
+  it('rejects a legacy receipt with no generation token in the token-bound finalizer', async () => {
     const fixture = fixtureRepository();
     const current = receiptFor(fixture, [fixture.slice], 'noop', fixture.initial);
     const { digest: _digest, generationToken: _generationToken, ...legacyPayload } = current;
     const legacy = { ...legacyPayload, schemaVersion: 1 };
     writeReceipt(fixture, { ...legacy, digest: digestDocument(legacy) });
 
-    const manifest = finalizeCrawlerGroup(baseInput(fixture));
+    const manifest = await finalizeCrawlerGroup(baseInput(fixture));
 
     expect(manifest.valid).toBe(false);
     expect(manifest.reasons).toEqual(expect.arrayContaining(['receipt_invalid', 'receipt_missing']));
     expect(manifest.verifiedCrawlers).toBe(0);
   });
 
-  it('tags a group dispatched without its own generation token distinctly from a bad receipt', () => {
+  it('tags a group dispatched without its own generation token distinctly from a bad receipt', async () => {
     const fixture = fixtureRepository();
     writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'noop', fixture.initial));
 
-    const manifest = finalizeCrawlerGroup({ ...baseInput(fixture), generationToken: null });
+    const manifest = await finalizeCrawlerGroup({ ...baseInput(fixture), generationToken: null });
 
     expect(manifest.valid).toBe(false);
     expect(manifest.reasons).toContain('generation_token_missing');
@@ -274,21 +308,54 @@ describe('crawler group generation finalizer', () => {
     expect(validateCrawlerGenerationLedgerEntry(entry)).toEqual({ valid: true, errors: [] });
   });
 
-  it('records wait and bounded non-interactive fetch failures without changing data', () => {
+  it('records wait and bounded non-interactive fetch failures without changing data', async () => {
     const fixture = fixtureRepository();
     writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'noop', fixture.initial));
     const before = fs.readFileSync(path.join(fixture.work, fixture.slice));
     fs.renameSync(fixture.remote, `${fixture.remote}.offline`);
-    const manifest = finalizeCrawlerGroup({ ...baseInput(fixture), waitOutcome: 'failure' });
+    const manifest = await finalizeCrawlerGroup({ ...baseInput(fixture), waitOutcome: 'failure' });
     expect(manifest.reasons).toEqual(expect.arrayContaining(['wait_failed', 'remote_fetch_failed']));
+    expect(manifest.reasons).not.toContain('slice_hash_mismatch');
     expect(fs.readFileSync(path.join(fixture.work, fixture.slice))).toEqual(before);
   });
 
-  it.each(['failure', 'cancelled'])('preserves the terminal job status %s and fails closed', (waitOutcome) => {
+  it('recovers the finalizer after a transient remote fetch failure', async () => {
     const fixture = fixtureRepository();
     writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'noop', fixture.initial));
 
-    const manifest = finalizeCrawlerGroup({ ...baseInput(fixture), waitOutcome });
+    const { result: manifest, attempts } = await withGitFetchFailure(
+      fixture.root,
+      { failures: 1, message: 'Could not resolve host: github.com' },
+      () => finalizeCrawlerGroup(baseInput(fixture)),
+    );
+
+    expect(attempts).toBe(2);
+    expect(manifest.valid).toBe(true);
+    expect(manifest.reasons).toEqual([]);
+    expect(manifest.slices[0]).toMatchObject({ path: fixture.slice, persisted: true });
+  });
+
+  it('does not retry a remote fetch timeout or turn it into a valid manifest', async () => {
+    const fixture = fixtureRepository();
+    writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'noop', fixture.initial));
+
+    const { result: manifest, attempts } = await withGitFetchFailure(
+      fixture.root,
+      { failures: 3, message: 'Operation timed out' },
+      () => finalizeCrawlerGroup(baseInput(fixture)),
+    );
+
+    expect(attempts).toBe(1);
+    expect(manifest.valid).toBe(false);
+    expect(manifest.reasons).toContain('remote_fetch_failed');
+    expect(manifest.reasons).not.toContain('slice_hash_mismatch');
+  });
+
+  it.each(['failure', 'cancelled'])('preserves the terminal job status %s and fails closed', async (waitOutcome) => {
+    const fixture = fixtureRepository();
+    writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'noop', fixture.initial));
+
+    const manifest = await finalizeCrawlerGroup({ ...baseInput(fixture), waitOutcome });
 
     expect(manifest.waitOutcome).toBe(waitOutcome);
     expect(manifest.valid).toBe(false);
@@ -371,7 +438,7 @@ describe('member crawl outcomes', () => {
     expect(memberCrawlStateDir('/runner/temp', '23')).toBe('/runner/temp/crawler-generation/group-23');
   });
 
-  it('threads the outcomes into the manifest and persists a wait_failed-only ledger record', () => {
+  it('threads the outcomes into the manifest and persists a wait_failed-only ledger record', async () => {
     const fixture = fixtureRepository();
     writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'noop', fixture.initial));
     const expectedCrawlers = [
@@ -395,11 +462,11 @@ describe('member crawl outcomes', () => {
     };
     gammaReceipt();
 
-    const today = finalizeCrawlerGroup(input);
+    const today = await finalizeCrawlerGroup(input);
     expect(today.reasons).toEqual(['receipt_missing', 'wait_failed']);
 
     const dir = stateDir({ 'acme.crawl-exit': '0\n', 'beta.crawl-exit': '1\n', 'gamma.crawl-exit': '0\n' });
-    const manifest = finalizeCrawlerGroup({
+    const manifest = await finalizeCrawlerGroup({
       ...input, memberCrawlOutcomes: readMemberCrawlOutcomes(dir, expectedCrawlers.map((entry) => entry.crawlerId)),
     });
     expect(manifest.reasons).toEqual(['wait_failed']);
@@ -410,8 +477,8 @@ describe('member crawl outcomes', () => {
 
     // A succeeded crawl without receipt stays a delivery loss.
     const lost = stateDir({ 'acme.crawl-exit': '0\n', 'beta.crawl-exit': '0\n', 'gamma.crawl-exit': '0\n' });
-    expect(finalizeCrawlerGroup({
+    expect((await finalizeCrawlerGroup({
       ...input, memberCrawlOutcomes: readMemberCrawlOutcomes(lost, expectedCrawlers.map((entry) => entry.crawlerId)),
-    }).reasons).toEqual(['receipt_missing', 'wait_failed']);
+    })).reasons).toEqual(['receipt_missing', 'wait_failed']);
   });
 });
