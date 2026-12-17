@@ -7,6 +7,7 @@ import {
   type AssistedApplicationSendStatsRow,
 } from '@/services/assistedApplicationAdminService';
 import { groupStuckByCause } from '../../functions/src/assistedApplicationHoldCauses.js';
+import { FieldFailuresPanel } from './AssistedApplicationFieldFailures';
 
 type AuthLike = Parameters<typeof fetchAssistedApplicationSendStats>[0];
 
@@ -191,6 +192,7 @@ export function SendStatsPanel({ user }: { user: AuthLike }) {
   };
 
   return (
+    <>
     <details
       className="rounded-stripe border border-edge bg-surface p-4"
       onToggle={(event) => { if ((event.currentTarget as HTMLDetailsElement).open && !stats && !loading) void load(); }}
@@ -211,5 +213,7 @@ export function SendStatsPanel({ user }: { user: AuthLike }) {
         {!stats && loading && <p role="status" className="text-sm text-subtle">Calcolo in corso…</p>}
       </div>
     </details>
+    <FieldFailuresPanel user={user} />
+    </>
   );
 }

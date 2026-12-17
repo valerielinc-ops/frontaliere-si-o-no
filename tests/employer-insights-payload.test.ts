@@ -172,6 +172,50 @@ describe('employer insights payload UI', () => {
     expect(html).not.toMatch(/Click per candidarsi[\s\S]{0,240}>0<|Click per candidarsi[\s\S]{0,240}>0<\/span>/);
   });
 
+  it('renders an unattributed company as unknown instead of zero when event residuals remain', () => {
+    const html = render({
+      ...basePayload,
+      totals: {
+        ...basePayload.totals,
+        views: 0,
+        profileViews: 0,
+        applyClicks: 0,
+        applyClickUsers: 0,
+        adsCount: 0,
+      },
+      ads: [{
+        ...basePayload.ads[0],
+        views: 0,
+        applyClicks: 0,
+        eventsObserved: 0,
+        applications: 3,
+        applicationsStatus: 'observed',
+      }],
+      trend: [],
+      profileTrend: [],
+      coverage: {
+        ...basePayload.coverage,
+        status: 'observed',
+        companyStatus: 'unknown',
+        observed: 11,
+        attributed: 4,
+        residualTotal: 7,
+        residuals: { unknown_job_alias: 7 },
+      },
+    });
+
+    expect(html).toContain('non disponibile');
+    expect(html).toContain('copertura parziale');
+    expect(html).toContain('Il dettaglio per annuncio non è disponibile');
+    expect(html).not.toContain('Fixture ad');
+    expect(html).toContain('302 registrate');
+    expect(html).not.toContain('zero osservato');
+    expect(html).toMatch(/<p[^>]*>Tasso di interesse<\/p><p[^>]*>—<\/p>/);
+    expect(html).toMatch(/<dt[^>]*>Tasso di interesse<\/dt><dd[^>]*>—<\/dd>/);
+    expect(html).not.toMatch(/Click per candidarsi[\s\S]{0,240}>0<|Visualizzazioni annunci[\s\S]{0,240}>0<\/p>/);
+    expect(html).not.toContain('insights-trend-heading');
+  });
+
   it('has no consumer path that calculates or renders lost', () => {
     expect(render(basePayload)).not.toMatch(/lost|candidati lasciati sul tavolo|Persone interessate/i);
     const consumerSource = `${employerPageSource}\n${employerTypeSource}`;

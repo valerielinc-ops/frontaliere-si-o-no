@@ -204,8 +204,15 @@ describe('SEO builder noindex guards', () => {
       expect(source).toContain('if (!isRetainedActiveBridgePath(crossLocaleBridge)) continue;');
       expect(source).toContain('jobsSeoHtmlCacheKey(locale, canonicalPathForReuse)');
       expect(source).toContain("const crossLocaleBridgePath = buildCanonicalJobDetailPath(baseLocale, 'TI', foreignSlug)");
-      expect(source).toContain('const legacyRel = buildCanonicalJobDetailPath(locale, job, job.slug, jobCanton)');
-      expect(source).toContain("const legacyTIRel = buildCanonicalJobDetailPath(locale, 'TI', job.slug)");
+      // The same-section and cross-canton legacy writers build the path once
+      // (shared builder), derive the dist-relative key from it, and consult the
+      // active-owner admission with that exact path before writing.
+      expect(source).toContain('const legacyPath = buildCanonicalJobDetailPath(locale, job, job.slug, jobCanton);');
+      expect(source).toContain(String.raw`const legacyRel = legacyPath.replace(/^\/+|\/+$/g, '');`);
+      expect(source).toContain('sourceOwners?.admitsPhysicalBridge(legacyPath, job) !== false');
+      expect(source).toContain("const legacyTIPath = buildCanonicalJobDetailPath(locale, 'TI', job.slug);");
+      expect(source).toContain(String.raw`const legacyTIRel = legacyTIPath.replace(/^\/+|\/+$/g, '');`);
+      expect(source).toContain('const admitsLegacyTI = sourceOwners?.admitsPhysicalBridge(legacyTIPath, job) !== false;');
 
       const previousSlugPlanStart = source.indexOf('const PREVIOUS_SLUG_BRIDGE_YIELD_INTERVAL');
       const previousSlugLocaleGate = source.indexOf('if (!shouldEmitLocale(locale)) continue;', previousSlugPlanStart);
@@ -254,8 +261,26 @@ describe('SEO builder noindex guards', () => {
       expect(block).not.toContain("'expired-soft-landing-legacy-locale'");
       expect(block).not.toContain('writeSoftLandingPage(legacyRel');
       expect(block).not.toContain("registerIncrementalPage(locale, legacyRel, 'legacy-slug-bridge'");
-      // Exactly one soft-landing write per (slug, locale): the canonical relPath.
-      expect(block.match(/writeSoftLandingPage\(/g)).toHaveLength(1);
+      // Exactly one soft-landing WRITE per (slug, locale): the canonical relPath.
+      // The only other call is the check-only probe (empty html, trailing
+      // `true`) that sibling-locale builds use to run the writer's collision
+      // checks for offensive-alias targets; the writer returns before queuing
+      // anything when `checkOnly` is set.
+      const calls = [...block.matchAll(/writeSoftLandingPage\(relPath\.slice\(1\), ([^,]*), [^,]*, locale(?:, (true))?\)/g)];
+      // Every call targets the canonical relPath, none a legacy path.
+      expect(calls).toHaveLength(block.match(/writeSoftLandingPage\(/g)!.length);
+      expect(calls.filter((call) => !call[2])).toHaveLength(1);
+      expect(calls.filter((call) => call[2]).every((call) => call[1] === "''")).toBe(true);
+      const writerStart = block.indexOf('const writeSoftLandingPage = ');
+      const writerEnd = block.indexOf('\n };', writerStart);
+      const writer = block.slice(writerStart, writerEnd);
+      expect(writerStart).toBeGreaterThan(-1);
+      expect(writerEnd).toBeGreaterThan(writerStart);
+      expect(writer).toContain('checkOnly = false');
+      expect(writer.indexOf('if (checkOnly) return true;')).toBeGreaterThan(-1);
+      expect(writer.indexOf('if (checkOnly) return true;')).toBeLessThan(writer.indexOf('_qw(safeTargets.indexPath'));
+      // Worker-recovered legacy paths are skipped before any write.
+      expect(block).toContain('if (expiredPathRecoveredByWorker(locale, slug, relPath, __slArchiveRoute(locale))) continue;');
     });
 
     it('non-IT cross-canton legacy-TI paths stay absent and claimed against stale mirrors', () => {
@@ -264,8 +289,11 @@ describe('SEO builder noindex guards', () => {
       const block = source.slice(start, end);
       expect(start).toBeGreaterThan(-1);
       expect(end).toBeGreaterThan(start);
-      const nonItStart = block.indexOf("if (locale !== 'it' && !activeJobDirs.has(legacyTIKey)) {");
-      const itBranchStart = block.indexOf('} else if (!activeJobDirs.has(legacyTIKey))', nonItStart);
+      // The branches are gated by the active-owner admission: a path another
+      // owner claims is neither written nor marked by this job.
+      expect(block).toContain('const admitsLegacyTI = sourceOwners?.admitsPhysicalBridge(legacyTIPath, job) !== false;');
+      const nonItStart = block.indexOf("if (admitsLegacyTI && locale !== 'it' && !activeJobDirs.has(legacyTIKey)) {");
+      const itBranchStart = block.indexOf('} else if (admitsLegacyTI && !activeJobDirs.has(legacyTIKey))', nonItStart);
       const nonItBranch = block.slice(nonItStart, itBranchStart);
       expect(nonItStart).toBeGreaterThan(-1);
       expect(itBranchStart).toBeGreaterThan(nonItStart);
@@ -275,8 +303,14 @@ describe('SEO builder noindex guards', () => {
     });
 
     it('cross-locale mirrors skip legacy-TI paths the Worker recovers', () => {
-      const helper = source.slice(source.indexOf('const legacyTiPathRecoveredByWorker'), source.indexOf('let crossLocaleExpiredCount = 0;'));
-      expect(helper).toContain('return nativeJobPathRecoveredByWorker(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug);');
+      const helperStart = source.indexOf('const legacyTiPathRecoveredByWorker');
+      const helper = source.slice(helperStart, source.indexOf('\n };', helperStart));
+      expect(helperStart).toBeGreaterThan(-1);
+      // Same decision function, now also given the active-owner admission so a
+      // Worker recovery is only assumed when the redirect is provably admitted.
+      expect(helper).toMatch(
+        /return nativeJobPathRecoveredByWorker\(\s*locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, activeOwnerAdmission \?\? undefined,\s*\);/,
+      );
       expect(source.match(/legacyTiPathRecoveredByWorker\(baseLocale, foreignSlug, relPath\)/g)).toHaveLength(2);
       // Explicit previousSlugs are durable producer ownership claims. They
       // deliberately override the generic Worker-recovery guard below, while
