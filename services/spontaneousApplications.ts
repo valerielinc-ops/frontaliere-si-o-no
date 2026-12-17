@@ -51,6 +51,7 @@ function parseChannels(data: unknown, nowMs: number): SpontaneousChannel[] {
     && isSpontaneousJobId((record as SpontaneousChannel).id)
     && typeof (record as SpontaneousChannel).company === 'string' && (record as SpontaneousChannel).company
     && /^https:\/\//i.test(String((record as SpontaneousChannel).url || ''))
+    && /^(?:it|en|de|fr)$/.test(String((record as SpontaneousChannel).titleLang || ''))
     && isSpontaneousChannelFresh(record, nowMs)));
 }
 
@@ -93,13 +94,21 @@ export function channelsOfCompany(channels: SpontaneousChannel[], names: { compa
   return channels.filter((channel) => (key && channel.companyKey === key) || (name && normalizeName(channel.company) === name));
 }
 
-/** The channels whose company contains every word of the search. An empty search matches all. */
+/**
+ * The channels that match every word of the search. A word of 2-3 letters must be a whole word of the company or
+ * the place («ag» is not «Magazzino»); from 4 letters it is the start of a word. A canton code («TI») finds the
+ * channels of that canton. An empty search matches all.
+ */
 export function channelsMatchingQuery(channels: SpontaneousChannel[], query: string): SpontaneousChannel[] {
   const words = normalizeName(query).split(' ').filter(Boolean);
   if (!words.length) return channels;
   return channels.filter((channel) => {
-    const haystack = normalizeName(`${channel.company} ${channel.location}`);
-    return words.every((word) => haystack.includes(word));
+    const own = normalizeName(`${channel.company} ${channel.location}`).split(' ').filter(Boolean);
+    const canton = normalizeName(channel.canton);
+    return words.every((word) => (
+      (canton !== '' && word === canton)
+      || (word.length <= 3 ? own.includes(word) : own.some((candidate) => candidate.startsWith(word)))
+    ));
   });
 }
 

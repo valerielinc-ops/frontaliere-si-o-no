@@ -14,7 +14,7 @@ import {
   isSpontaneousApplicationsEnabled, parsePublishedChannels, readSpontaneousChannel, resetSpontaneousChannelsCache,
   spontaneousAlreadyApplied, spontaneousCheckoutFields, spontaneousChannelGone,
 } from '../functions/src/assistedApplicationSpontaneous.js';
-import { buildPublicChannels, publishPublicChannels } from '../scripts/lib/spontaneous-channels-public.mjs';
+import { buildPublicChannels, channelLanguage, publishPublicChannels } from '../scripts/lib/spontaneous-channels-public.mjs';
 import { applicationDestinationDiversionHint, applicationDiversionHint } from '../scripts/assisted-application/lib/portal/stages.mjs';
 import { documentsSystemPrompt, documentsUserText } from '../functions/src/assistedApplicationAiPrompts.js';
 import {
@@ -100,6 +100,17 @@ describe('public copy of the channels', () => {
   it('leaves the copy alone when the source cannot be read', () => {
     expect(publishPublicChannels(root)).toMatchObject({ written: false, reason: 'source_unreadable' });
   });
+  it('always names a language: the recorded one, else the title\'s, else an unambiguous canton\'s, else leaves the channel out', () => {
+    expect(channelLanguage({ titleLang: 'de', canton: 'TI' })).toBe('de');
+    expect(channelLanguage({ titleLang: '', title: 'Initiativbewerbung', canton: 'TI' })).toBe('de');
+    expect(channelLanguage({ titleLang: 'xx', canton: 'TI' })).toBe('it');
+    expect(channelLanguage({ titleLang: '', canton: 'ge' })).toBe('fr');
+    expect(channelLanguage({ titleLang: '', canton: 'ZH' })).toBe('de');
+    for (const canton of ['BE', 'FR', 'VS', 'GR', '', 'ZZ']) expect(channelLanguage({ titleLang: '', canton })).toBe('');
+    const result = buildPublicChannels({ channels: [compact({ titleLang: '', canton: 'TI' }), compact({ employerKey: 'x', titleLang: '', canton: 'BE' })] });
+    expect(result.channels.map((channel: any) => channel.titleLang)).toEqual(['it']);
+    expect(result.count).toBe(1);
+  });
   it('is a copy outside the job data: nothing is written under data/jobs', () => {
     writeSource([compact()]);
     publishPublicChannels(root);
@@ -142,6 +153,12 @@ describe('server: the official channel', () => {
     expect(result.body.salaryMin).toBeUndefined();
     expect(result.fields).toMatchObject({ applicationKind: 'spontaneous', desiredRole: 'Infermiere', desiredArea: 'Cure', employerLanguage: 'it' });
   });
+  it('skips a published channel without a language: it is not offered', () => {
+    const withoutLanguage = { ...published().channels[0], id: spontaneousJobId('no-lang'), titleLang: '' };
+    const channels = [published().channels[0], withoutLanguage];
+    const parsed = parsePublishedChannels({ version: 1, count: 2, channels });
+    expect([...parsed!.keys()]).toEqual([ID]);
+  });
   it('needs the role', () => {
     expect(spontaneousCheckoutFields(published().channels[0], { desiredRole: ' ' }, 'it')).toMatchObject({ ok: false, status: 400, error: 'spontaneous_role_required' });
   });
@@ -164,6 +181,22 @@ describe('server: already applied = same employer, spontaneous, last six months'
     expect(await ask([{ ...base, submissionStatus: 'refunded' }])).toBeNull();
     expect(await ask([{ ...base, paymentStatus: 'pending' }])).toBeNull();
     expect(await ask([{ ...base, checkoutRequestKeyHash: 'h' }], { requestKeyHash: 'h' })).toBeNull();
+  });
+  it('charge_failed counts only once the sending is proven: it is the charge after the send that failed', async () => {
+    const failedCharge = { ...base, paymentOption: 'on_submission', paymentStatus: 'charge_failed' };
+    expect(await ask([{ ...failedCharge, submissionStatus: 'submitted' }])).toEqual({ orderId: 'o0' });
+    expect(await ask([{ ...failedCharge, submittedAt: iso(20) }])).toEqual({ orderId: 'o0' });
+    expect(await ask([failedCharge])).toBeNull();
+    expect(await ask([{ ...failedCharge, submissionStatus: 'awaiting_upload' }])).toBeNull();
+  });
+  it('a «Subito» payment that failed or was abandoned does not block a new checkout', async () => {
+    expect(await ask([{ ...base, paymentStatus: 'failed' }])).toBeNull();
+    expect(await ask([{ ...base, paymentStatus: 'pending' }])).toBeNull();
+    expect(await ask([{ ...base, paymentStatus: 'failed', paymentOption: 'on_submission' }])).toBeNull();
+  });
+  it('an open «a candidatura inviata» order is already applied, a «Subito» authorization is not an application', async () => {
+    expect(await ask([{ ...base, paymentOption: 'on_submission', paymentStatus: 'authorized' }])).toEqual({ orderId: 'o0' });
+    expect(await ask([{ ...base, paymentStatus: 'authorized' }])).toBeNull();
   });
   it('counts a registered card («a candidatura inviata») only while the application can still be sent or was sent', async () => {
     const later = { ...base, paymentOption: 'on_submission', paymentStatus: 'authorized' };

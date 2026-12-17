@@ -11,8 +11,31 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spontaneousJobId } from '../../functions/src/lib/spontaneousChannelId.js';
+import { titleLangOf } from './spontaneous-channels.mjs';
 
 export const PUBLIC_CHANNELS_SCHEMA_VERSION = 1;
+
+const LANGUAGES = new Set(['it', 'en', 'de', 'fr']);
+// Cantons whose language is not in doubt. The bilingual and trilingual ones (BE, FR, VS, GR) are left out:
+// guessing would write a letter to the employer in the wrong language, so such a channel stays unpublished.
+const CANTON_LANGUAGE = Object.freeze({
+  TI: 'it', GE: 'fr', VD: 'fr', NE: 'fr', JU: 'fr',
+  ZH: 'de', LU: 'de', UR: 'de', SZ: 'de', OW: 'de', NW: 'de', GL: 'de', ZG: 'de', SO: 'de',
+  BS: 'de', BL: 'de', SH: 'de', AR: 'de', AI: 'de', SG: 'de', AG: 'de', TG: 'de',
+});
+
+/**
+ * The language of a channel, always one of it/en/de/fr: the one recorded, else the one the entry's title says
+ * (`titleLangOf`), else the canton's when it has only one. '' when none of them is certain: the channel is
+ * then left out (never the candidate's language, which says nothing about the employer's).
+ */
+export function channelLanguage(record) {
+  const recorded = String(record?.titleLang || '');
+  if (LANGUAGES.has(recorded)) return recorded;
+  const fromTitle = titleLangOf(record?.title || '');
+  if (LANGUAGES.has(fromTitle)) return fromTitle;
+  return CANTON_LANGUAGE[String(record?.canton || '').toUpperCase()] || '';
+}
 
 export function publicChannelsPath(root) {
   return path.join(root, 'public', 'data', 'spontaneous-channels.json');
@@ -26,6 +49,8 @@ export function buildPublicChannels(compact) {
     if (!record || record.status !== 'active') continue;
     const id = spontaneousJobId(record.employerKey);
     if (!id || seen.has(id) || !record.company || !record.url) continue;
+    const titleLang = channelLanguage(record);
+    if (!titleLang) continue;
     seen.add(id);
     channels.push({
       id,
@@ -34,7 +59,7 @@ export function buildPublicChannels(compact) {
       url: String(record.url),
       canton: String(record.canton || ''),
       location: String(record.location || ''),
-      titleLang: String(record.titleLang || ''),
+      titleLang,
       evidence: record.evidence === 'feed' ? 'feed' : 'page',
       lastSeenAt: record.lastSeenAt || null,
       lastVerifiedAt: record.lastVerifiedAt || null,

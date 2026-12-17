@@ -9,6 +9,7 @@
  */
 
 import { JOB_DATA_BASE } from './assistedApplicationAiJob.js';
+import { isAssistedApplicationOrderActive } from './assistedApplicationConstants.js';
 import {
   SPONTANEOUS_APPLICATIONS_RC_KEY,
   SPONTANEOUS_APPLICATION_KIND,
@@ -22,11 +23,10 @@ import {
 
 export const SPONTANEOUS_CHANNELS_FILE_NAME = 'spontaneous-channels.json';
 export const SPONTANEOUS_CHANNELS_URL = `${JOB_DATA_BASE}/${SPONTANEOUS_CHANNELS_FILE_NAME}`;
+const LETTER_LANGUAGES = new Set(['it', 'en', 'de', 'fr']);
 const MAX_FILE_BYTES = 2_000_000;
 const CACHE_MS = 5 * 60_000;
 const DAY_MS = 24 * 60 * 60 * 1000;
-/** Pagamento che fa di un ordine una candidatura che conta per «già candidato». */
-const COUNTING_PAYMENT_STATUSES = new Set(['paid', 'authorized', 'charge_failed']);
 const ENDED_SUBMISSION_STATUSES = new Set(['refunded', 'withdrawn']);
 
 /** `on` apre la candidatura spontanea; ogni dubbio (lettura che fallisce, altro valore) la lascia chiusa. */
@@ -47,6 +47,8 @@ export function parsePublishedChannels(data) {
   for (const record of data.channels) {
     if (!record || !isSpontaneousJobId(record.id) || !record.company || !/^https:\/\//i.test(String(record.url || ''))) return null;
     if (channels.has(record.id)) return null;
+    // A channel always names its language (it/en/de/fr): the publisher derives it, else leaves the channel out.
+    if (!LETTER_LANGUAGES.has(record.titleLang)) continue;
     channels.set(record.id, record);
   }
   return channels;
@@ -136,7 +138,7 @@ export function spontaneousCheckoutFields(channel, body, locale) {
       desiredRole,
       ...(desiredArea ? { desiredArea } : {}),
       // The employer's language, for the letter: the page of its channel is written in it.
-      ...(['it', 'de', 'fr', 'en'].includes(channel.titleLang) ? { employerLanguage: channel.titleLang } : {}),
+      employerLanguage: channel.titleLang,
     },
   };
 }
@@ -159,7 +161,10 @@ export async function spontaneousAlreadyApplied({ firestore, collectionName, use
     const order = doc.data() || {};
     if (order.applicationKind !== SPONTANEOUS_APPLICATION_KIND || String(order.jobId || '') !== String(jobId)) continue;
     if (requestKeyHash && order.checkoutRequestKeyHash === requestKeyHash) continue;
-    if (!COUNTING_PAYMENT_STATUSES.has(order.paymentStatus) || ENDED_SUBMISSION_STATUSES.has(order.submissionStatus)) continue;
+    // The one rule of «this order is a real application»: `paid`; `authorized` only «a candidatura inviata»;
+    // `charge_failed` only once the sending is proven. `pending` and `failed` (a «Subito» payment that failed or
+    // was abandoned) never count.
+    if (!isAssistedApplicationOrderActive(order) || ENDED_SUBMISSION_STATUSES.has(order.submissionStatus)) continue;
     // «A candidatura inviata» (`on_submission`): a registered card whose order was closed without sending applied to nobody.
     if (order.paymentOption === 'on_submission' && order.submissionStatus !== 'submitted'
       && (order.candidateStaleArchivedAt || order.submissionCharge?.status === 'not_due')) continue;

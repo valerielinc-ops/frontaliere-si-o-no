@@ -19,7 +19,7 @@ vi.mock('@/services/firebase', () => ({
 }));
 
 import SpontaneousChannelsSection from '@/components/community/SpontaneousChannelsSection';
-import { resetSpontaneousChannelsRequest, spontaneousCheckoutFields, spontaneousJobFromChannel } from '@/services/spontaneousApplications';
+import { channelsMatchingQuery, resetSpontaneousChannelsRequest, spontaneousCheckoutFields, spontaneousJobFromChannel } from '@/services/spontaneousApplications';
 import { spontaneousJobId } from '../../../functions/src/lib/spontaneousChannelId.js';
 
 const recent = () => new Date(Date.now() - 3 * 86_400_000).toISOString();
@@ -102,6 +102,31 @@ describe('SpontaneousChannelsSection', () => {
     expect(link.getAttribute('href')).toBe('https://demo-ag.example/lavora-con-noi/');
     expect(link.getAttribute('rel')).toContain('noopener');
   });
+});
+
+describe('search words', () => {
+  const list = [
+    { ...channel('demo-ag', 'Demo AG'), location: 'Lugano' },
+    { ...channel('magazzini-sa', 'Magazzini SA'), location: 'Bellinzona' },
+    { ...channel('nord-gmbh', 'Nord GmbH'), canton: 'ZH', location: 'Zurigo' },
+  ] as any[];
+  const names = (query: string) => channelsMatchingQuery(list, query).map((item) => item.company);
+  it('a word of 2-3 letters is a whole word of the company or the place', () => {
+    expect(names('ag')).toEqual(['Demo AG']);
+    expect(names('sa')).toEqual(['Magazzini SA']);
+    expect(names('lug')).toEqual([]);
+  });
+  it('from 4 letters it is the start of a word', () => {
+    expect(names('maga')).toEqual(['Magazzini SA']);
+    expect(names('azzini')).toEqual([]);
+    expect(names('lugan')).toEqual(['Demo AG']);
+  });
+  it('a canton code finds the channels of that canton', () => {
+    expect(names('TI')).toEqual(['Demo AG', 'Magazzini SA']);
+    expect(names('zh')).toEqual(['Nord GmbH']);
+    expect(names('ti lugano')).toEqual(['Demo AG']);
+  });
+  it('an empty search matches all', () => { expect(names('  ')).toHaveLength(3); });
 });
 
 describe('checkout fields', () => {
