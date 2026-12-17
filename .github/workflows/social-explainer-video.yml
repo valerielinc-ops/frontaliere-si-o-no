@@ -105,17 +105,22 @@ jobs:
         if: env.SOCIAL_EXPLAINER_RUN == 'true'
         run: npm ci --prefix scripts/social-video
 
-      # Chrome for the frames and the voice model (~1.2 GB): downloaded once,
-      # restored by lockfile hash afterwards.
+      # Chrome for the frames and the voice model (~1.2 GB): downloaded once and
+      # restored by key. The save is a separate step AFTER the build (below): with
+      # a single `actions/cache` the cache would be saved only if the whole job
+      # succeeded, so one failed video would cost the whole download the next day.
+      # The key follows what decides the content: the kit lockfile (Chrome and
+      # onnxruntime), the model manifest (revision + SHA-256) and the Praat manifest.
       - name: Restore Chrome and model cache
+        id: video_cache
         if: env.SOCIAL_EXPLAINER_RUN == 'true'
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             ~/.cache/puppeteer
             ~/.cache/ms-playwright
             scripts/social-video/.cache
-          key: social-video-assets-${{ runner.os }}-${{ hashFiles('scripts/social-video/package-lock.json') }}
+          key: social-video-assets-${{ runner.os }}-${{ hashFiles('scripts/social-video/package-lock.json', 'scripts/social-video/lib/tts-providers/supertonic/model-manifest.json', 'scripts/social-video/lib/tts-providers/supertonic/praat-manifest.json') }}
           restore-keys: |
             social-video-assets-${{ runner.os }}-
 
@@ -183,6 +188,26 @@ jobs:
           if [ -n "$ONLY" ]; then ARGS+=("--only=$ONLY"); fi
           if [ -n "$REPORT_DATE" ]; then ARGS+=("--date=$REPORT_DATE"); fi
           npx --no-install tsx scripts/post-social-explainer.mjs "${ARGS[@]}"
+
+      # Save the cache even when a video failed, but ONLY if the voice model is
+      # really there and verified (size + SHA-256 of every file, offline): never
+      # a half-downloaded cache.
+      - name: Verify the voice model cache
+        id: model_verify
+        if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && steps.video_cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: node scripts/social-video/tools/verify-model-cache.mjs
+
+      - name: Save Chrome and model cache
+        if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && steps.video_cache.outputs.cache-hit != 'true' && steps.model_verify.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.cache/puppeteer
+            ~/.cache/ms-playwright
+            scripts/social-video/.cache
+          key: social-video-assets-${{ runner.os }}-${{ hashFiles('scripts/social-video/package-lock.json', 'scripts/social-video/lib/tts-providers/supertonic/model-manifest.json', 'scripts/social-video/lib/tts-providers/supertonic/praat-manifest.json') }}
 
       - name: Close the Codex auth broker
         if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && env.ONLY != 'job' && env.ONLY != 'border'

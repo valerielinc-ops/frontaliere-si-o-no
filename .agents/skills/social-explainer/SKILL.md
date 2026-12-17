@@ -103,16 +103,41 @@ Never put a threshold, a voice or a theme in a script of the pipeline: they
 live in the kit's configuration. The kit's own code is not changed from a task
 about a single video; read `scripts/social-video/README.md` first.
 
+## The voice
+
+The production voice is **Supertonic 3, voice M4, level «molto espressiva»**
+(provider `supertonic`, local ONNX model, free, no Python). It is the kit's
+`voice` block in `scripts/social-video/config/explainer.json`; Remote Config only
+switches the provider (`SOCIAL_EXPLAINER_VOICE_PROVIDER=supertonic`), it never
+holds the voice settings. What matters when you touch a script:
+
+- The voice says a different text from the one on screen: numbers, dates,
+  percentages, francs and acronyms are spoken in words («64 mila» → «sessantaquattro
+  mila»), the subtitles keep the digits. The map is `lib/speech-it.mjs`; a name or
+  acronym said wrong is fixed in its `DEFAULT_LEXICON`, never by rewording the script.
+- No fallback voice: a missing or corrupt model, or a failed transcription, stops the
+  build (the recovery pass retries). `fixture` is a test signal and is refused.
+- The model weights are BigScience OpenRAIL-M: the machine-generated disclosure
+  («Voce generata con IA», in the picture) is a licence obligation, not a style
+  choice. Praat (GPL-3, where the direction uses it) is an external executable,
+  downloaded into the cache and never committed or distributed.
+- The workflow caches the model by the hash of its manifest and saves the cache
+  after the build even when a video failed, but only if the model is complete.
+
 ## Trying a change
 
-1. Locally, no publication: `SOCIAL_EXPLAINER_VOICE_PROVIDER=<provider> npx tsx scripts/post-social-explainer.mjs --only=job --dry-run`
+1. Locally, no publication: `SOCIAL_EXPLAINER_VOICE_PROVIDER=supertonic npx tsx scripts/post-social-explainer.mjs --only=job --dry-run`
    (without a real provider the run stops before building; for a look at the layout only, add
    `--allow-fixture-voice`: a synthetic signal, refused when `SOCIAL_EXPLAINER_LIVE=true`)
-   (needs the sparse checkout of `scripts/social-video`, Chrome and ffmpeg) or
-   the example scripts of the kit with `node scripts/social-video/build-explainer.mjs
+   (needs the sparse checkout of `scripts/social-video`, `npm ci --prefix scripts/social-video`
+   — never without its install scripts, `onnxruntime-node` needs them — Chrome and ffmpeg) or
+   the example scripts of the kit with `SOCIAL_EXPLAINER_VOICE_PROVIDER=supertonic node scripts/social-video/build-explainer.mjs
    --script=<file.json> --out=<dir>`. The article writer and the reviewer need the
    project's text router (Codex broker); without it use a throwaway local model
    only to look at the output, never to ship.
+   The first run downloads the voice model (~400 MB, SHA-256 checked, into the git-ignored
+   `scripts/social-video/.cache`); `SUPERTONIC_OFFLINE=1` forbids the network. To hear only the
+   voice, without composing a video: `node scripts/social-video/tools/tts-supertonic.mjs --script <script.json> --out <dir>`.
 2. Tests: `npx vitest run tests/social-explainer-*.test.ts` (scripts, facts,
    run, workflows, single path) and the contract tests that name the files you
    touched.
@@ -168,7 +193,7 @@ do not declare a winner on one post (see `social-content`, Measurement).
 
 - Numbers, dates, amounts or claims that are not in the source.
 - The voice or the likeness of a real person; third-party brands, logos or
-  music. The voice is synthetic and the caption says so («Voce sintetica»).
+  music. The voice is synthetic (Supertonic M4) and the caption and the picture say so («Voce sintetica», «Voce generata con IA»).
 - Paid voice services. Free options only (local models with a commercial
   licence, free tiers that allow commercial use); the only paid exception is
   OpenAI. No fal.ai, ElevenLabs, MiniMax, Together, Mistral keys.

@@ -9,7 +9,7 @@
 // Un provider può restituire anche `speech[]` ({index, shown, tokens:[{spoken, shownIndex}]}): il testo
 // PARLATO differisce da quello mostrato (numeri in lettere) e la mappa riporta i tempi sui sottotitoli.
 //
-// COME SI AGGANCIA UN PROVIDER HTTP (quello definitivo arriva dalla gara):
+// COME SI AGGANCIA UN PROVIDER (quello di produzione è `supertonic`, vedi il README del kit):
 //   1. crea `lib/tts-providers/<nome>.mjs` con `export default async function
 //      synthesize(segments, { voiceId, outDir, env, signal })`;
 //   2. restituisce lo stesso oggetto di cui sopra: `wavPath` = WAV su disco

@@ -91,6 +91,25 @@ function findFile(root, name, depth = 6) {
   return null;
 }
 
+/** Dimensione minima (byte) di una copertina plausibile: sotto, il file è vuoto o troncato. */
+export const COVER_MIN_BYTES = 1000;
+
+/**
+ * Decisione sulla copertina dopo lo scatto dal DOM: funzione pura (nessun Chrome, nessun disco).
+ * Il ripiego sul fotogramma del video è vietato (può contenere i sottotitoli): senza lo scatto dal DOM,
+ * con il file assente o troppo piccolo, la build si ferma.
+ * @param {{coverOk?: boolean, checks?: {name?: string, detail?: string}[]}|null|undefined} dom risultato di runDomChecks
+ * @param {{ exists: boolean, bytes?: number }} file stato del file della copertina
+ * @returns {string|null} il motivo del blocco, o null se la copertina è valida
+ */
+export function coverShotProblem(dom, { exists, bytes = 0 } = {}) {
+  const why = (dom?.checks ?? []).filter((c) => c && c.ok !== true).map((c) => `${c.name}: ${c.detail}`).join('; ');
+  if (!dom || dom.coverOk !== true) return `copertina non scattata dal DOM${why ? ` (${why})` : ''}`;
+  if (!exists) return 'copertina non scattata dal DOM: file mancante';
+  if (!(bytes >= COVER_MIN_BYTES)) return `copertina non scattata dal DOM: file troppo piccolo (${bytes} byte)`;
+  return null;
+}
+
 export function resolveBrowser(env = process.env) {
   if (env.PUPPETEER_EXECUTABLE_PATH && existsSync(env.PUPPETEER_EXECUTABLE_PATH)) return env.PUPPETEER_EXECUTABLE_PATH;
   const roots = [env.HYPERFRAMES_CACHE_DIR && path.join(env.HYPERFRAMES_CACHE_DIR, 'chrome'), path.join(os.homedir(), '.cache', 'hyperframes', 'chrome'), path.join(os.homedir(), '.cache', 'puppeteer')].filter(Boolean);

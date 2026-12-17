@@ -23,7 +23,7 @@ import { detectSilences, ffmpeg, probe } from './lib/media.mjs';
 import { runHyperframes } from './lib/hf.mjs';
 import { transcribe } from './lib/asr.mjs';
 import { CONFIG, kitVersion } from './lib/config.mjs';
-import { runDomChecks } from './lib/dom-qa.mjs';
+import { coverShotProblem, runDomChecks } from './lib/dom-qa.mjs';
 import { checkChartProportions, checkTranscription, planCadence, runHyperframesCheck, runVideoChecks, summarize } from './lib/qa.mjs';
 
 const KIT = fileURLToPath(new URL('./', import.meta.url));
@@ -137,9 +137,8 @@ export async function buildExplainer(script, opts = {}) {
   const coverPath = path.join(out, `${s.id}-cover.jpg`);
   const dom = await runDomChecks(proj, { plan: comp.plan, script: s, coverT, coverPath, env });
   // niente ripiego sul fotogramma del video (può contenere i sottotitoli): se lo scatto dal DOM non c'è, errore bloccante
-  if (!dom.coverOk || !existsSync(coverPath) || statSync(coverPath).size < 1000) {
-    throw new Error(`copertina non scattata dal DOM: ${dom.checks.map((c) => `${c.name}: ${c.detail}`).join('; ') || 'file mancante'}`);
-  }
+  const coverProblem = coverShotProblem(dom, { exists: existsSync(coverPath), bytes: existsSync(coverPath) ? statSync(coverPath).size : 0 });
+  if (coverProblem) throw new Error(coverProblem);
 
   // 8) controlli
   t = Date.now();
