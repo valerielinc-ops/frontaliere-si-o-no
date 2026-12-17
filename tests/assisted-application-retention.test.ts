@@ -112,6 +112,7 @@ beforeEach(() => {
       submittedAt: { toMillis: () => NOW - 91 * DAY },
       cvStorageKey: 'assisted-application-uploads/submitted_old/cv.pdf',
       coverLetterStorageKey: 'assisted-application-uploads/submitted_old/letter.docx',
+      candidateLinks: [{ url: 'https://github.com/maria-rossi', type: 'github' }],
     },
     refunded_old: {
       paymentStatus: 'refunded',
@@ -178,6 +179,8 @@ describe('purgeExpiredAssistedApplicationFiles', () => {
     expect(orders.submitted_old.cvStorageKey).toBeNull();
     expect(orders.submitted_old.coverLetterStorageKey).toBeNull();
     expect(orders.submitted_old.retentionPurgedAt).toBe('__server_timestamp__');
+    // The links given with the CV go with it.
+    expect(orders.submitted_old.candidateLinks).toBeNull();
     expect(orders.refunded_old.cvStorageKey).toBeNull();
     expect(orders.abandoned_old.cvStorageKey).toBeNull();
     expect(orders.abandoned_old.cvUploadedAt).toBeNull();

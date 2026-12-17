@@ -1961,6 +1961,8 @@ export function candidateForForm({ identity, profile = {}, answers = {}, draft =
       address,
       linkedin: profile.linkedin || '',
       website: profile.website || '',
+      github: profile.github || '',
+      publications: profile.publications || '',
     },
     profile: {
       headline: profile.headline || '',
