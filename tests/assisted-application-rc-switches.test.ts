@@ -102,6 +102,7 @@ describe('the table of the switches', () => {
       'TIKTOK_VIDEO_CREATIVE_MODE',
       'JOB_ALERT_CANDIDATE_INDEX_MODE',
       'JOB_EMAIL_RANKING_IMPRESSIONS_MODE',
+      'SOCIAL_EXPLAINER_VOICE_PROVIDER',
     ].sort());
     for (const key of keys) expect((RC_TO_ENV as Record<string, string[]>)[key], key).toContain(key);
   });

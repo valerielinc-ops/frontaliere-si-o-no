@@ -54,6 +54,42 @@ aggiungere `"resolvedAt": "<ora ISO>"` alla riga, o cancellarla.
 Questo è solo il recupero di un errore del browser, non un passaggio della
 gestione ordinaria dei contenuti.
 
+## Video explainer (sostituiscono caroselli e Reel)
+
+Con `SOCIAL_EXPLAINER_MODE=live` (Remote Config, `off` | `dry` | `live`, default
+`off`) il workflow `social-explainer-video.yml` costruisce **una volta** il video
+di ogni contenuto (`scripts/post-social-explainer.mjs`, kit video in
+`scripts/social-video/`) e lo mette in coda su **entrambe** le piattaforme con la
+stessa voce `article-<giorno>` / `job-<giorno>` / `border-<lunedì>` dei caroselli:
+Instagram lo pubblica come Reel (la voce ha `video`, quindi `instagramFlow` sceglie
+già il flusso Reel), TikTok come MP4. La variante creativa è `explainer-v1` nel
+ledger e nei metadati del video.
+
+- **Cadenza identica a oggi**: lunedì border + article, gli altri giorni article +
+  job; al massimo 2 post al giorno per piattaforma, 1 per finestra (i cap di
+  `lib/cadence.mjs` non cambiano). I tre workflow vecchi
+  (`instagram-daily-broadcast`, `tiktok-daily-broadcast`,
+  `instagram-reel-experiment`) in `live` escono sui loro cron senza mettere nulla in
+  coda; un dispatch a mano non viene silenziato. Ritorno indietro: `off`.
+- **Nessun ripiego sulle slide**: se un video non si costruisce il run fallisce,
+  si apre (una sola, deduplicata) la issue «Robot social: video explainer non
+  generato» e il passaggio di recupero del workflow riprova. Non c'è approvazione a
+  mano.
+- **Etichetta «contenuto generato con IA»**: per le sole voci `explainer-v1`
+  `ensureAiLabel` (`lib/flows.mjs`) la attiva prima del click di pubblicazione —
+  TikTok Studio (sotto «Mostra altro», con la conferma «Attiva») e, dove l'account
+  la offre, Instagram («Impostazioni avanzate»). L'esito (`on`, `already-on`,
+  `missing`) va nell'evidenza (`ai-label=...`) e nel journal (`aiLabel`). Se su
+  TikTok il controllo non c'è o non si accende, il flusso si ferma **prima** di
+  premere (`ai-label-missing`, nessun `unconfirmed`, nessuna pausa della
+  piattaforma, issue deduplicata): la voce viene ritentata a ogni finestra finché
+  scade (36 h). Su Instagram l'assenza del controllo non blocca e viene
+  registrata. `SOCIAL_ROBOT_AI_LABEL_REQUIRED=false|true` nell'ambiente del robot
+  cambia il default di entrambe (decisione del proprietario: pubblicare senza
+  etichetta ha un costo di policy).
+- Nessun suono di tendenza sui video parlati (`explainer-v1` è tra i creativi
+  «parlati» di `flows.mjs`).
+
 ## Interruttore (Firebase Remote Config)
 
 `SOCIAL_ROBOT_PUBLISHING_MODE` controlla i poster e i click di pubblicazione:
@@ -255,6 +291,9 @@ Config durante la finestra del launch agent.
   marcatura solo dopo la conferma, issue su errore, interruttore, plist.
 - `tests/instagram-reel.test.ts`: tre trattamenti, card verticali, metadati e
   coda MP4.
+- `tests/social-explainer-*.test.ts`: copioni (article/job/border), validatore dei
+  fatti, interruttore e workflow vecchi, coda e ledger, passaggio di recupero.
 - `node scripts/social-robot/robot-e2e.mjs` (workflow `social-robot-e2e.yml`):
   i flussi Playwright, inclusi dry-run e publish simulato del Reel, su pagine
-  locali che imitano Instagram e TikTok.
+  locali che imitano Instagram e TikTok, inclusa l'etichetta IA dei video explainer
+  (presente, dietro «Mostra altro», con conferma, già attiva, assente, bloccata).

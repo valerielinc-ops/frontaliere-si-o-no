@@ -93,6 +93,7 @@ describe('load-rc-env shouldMaskRcValue', () => {
       'DECISION_USE_PORTAL_PAGE',
       'JOB_ALERT_CANDIDATE_INDEX_MODE',
       'JOB_EMAIL_RANKING_IMPRESSIONS_MODE',
+      'SOCIAL_EXPLAINER_VOICE_PROVIDER',
       'TIKTOK_VIDEO_CREATIVE_MODE',
     ]);
   });

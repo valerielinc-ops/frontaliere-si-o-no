@@ -15,6 +15,17 @@ capabilities, and platform grants. All thirteen upstream skills are
 project-versioned; the source revision and license are recorded in
 docs/third-party/instagram-agent-skill/UPSTREAM.md.
 
+## Videos on Instagram and TikTok
+
+Every Instagram and TikTok video is a spoken explainer built by the pipeline
+described in `.agents/skills/social-explainer/SKILL.md` (owner decision of
+2026-12-17: the explainer replaces carousels, slide Reels and the spoken
+«risposta a voce», at the same rhythm, without approval of the single post).
+Create, change, try or diagnose a video only through that skill. When
+`SOCIAL_EXPLAINER_MODE` is `live`, the scheduled slide posters stand down and
+the weekly copy pack below does not drive those videos: the article prompt, the
+job and border modules and the kit do.
+
 ## Editorial contract
 
 - Write in natural Italian for people who live or work between Italy and
@@ -43,6 +54,9 @@ docs/third-party/instagram-agent-skill/UPSTREAM.md.
   Firebase assignment rules while editing copy.
 
 ## Automation contract
+
+Valid for the posts that are not explainer videos (Facebook, LinkedIn,
+Telegram, and Instagram and TikTok while the explainer mode is `off` or `dry`).
 
 The weekly Codex workflow uses the repurpose guidance to turn the sanitized
 published-topic inventory into specific editorial angles, then generates a

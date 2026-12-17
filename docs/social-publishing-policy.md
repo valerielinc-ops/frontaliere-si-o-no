@@ -2,6 +2,16 @@
 
 Owner decision, 2026-11-11.
 
+## Spoken explainer videos (owner decision, 2026-12-17)
+
+- On Instagram and TikTok the spoken explainer videos replace the carousels, the slide Reels and the spoken «risposta a voce», at the same rhythm as before (Monday border + article; other days article + job; two posts a day per platform). The single post is not approved by hand: the blocking checks (script structure, facts, meaning of every claim, kit checks) are the approval.
+- The voice is the male Supertonic voice. Only free options are allowed (local models with a commercial licence, or free tiers that allow commercial use); the single paid exception is OpenAI. No fal.ai, ElevenLabs, MiniMax, Together or other per-use voice services.
+- The video is labelled as AI-generated on each platform and the caption says «Voce sintetica».
+- Switch: Remote Config `SOCIAL_EXPLAINER_MODE` (`off` | `dry` | `live`). In `live` the scheduled slide workflows stand down; `off` brings them back. The old path stays as a fast rollback for 30 days from activation, then a dedicated PR removes it.
+- Every video goes out as a post AND as a story (owner decision, 2026-12-17). A story takes 60 seconds at most, so every script has at most 145 spoken words (about 52 s at the voice's pace, under 58 s with the pauses): the limit lives in ONE file, `scripts/lib/social-explainer-limits.json`, and a longer script is rejected by the validator. Status: **stories are in preparation**. The queue entry and the slot record already carry `story: true` behind the Remote Config switch `SOCIAL_STORY_MODE` (`off` | `dry` | `live`, default `off`), but nothing posts a story until the robot flow for stories exists and is switched on; the robot ignores the field today.
+- A video that does not pass its checks is not published and is not replaced by slides: the recovery pass retries, then one issue opens.
+- The only procedure to create, change, try or diagnose these videos is `.agents/skills/social-explainer/SKILL.md`.
+
 ## Selected publishers
 
 - Instagram posts and Reels use the existing authenticated browser publisher and its web UI.
