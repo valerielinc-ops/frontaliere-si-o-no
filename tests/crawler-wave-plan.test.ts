@@ -125,6 +125,154 @@ describe('membri dovuti di un gruppo', () => {
   });
 });
 
+describe('freshness delle osservazioni generation-ledger summary-missing', () => {
+  const publishedAt = new Date(NOW.getTime() - 9 * 24 * 3_600_000).toISOString();
+  const recentAt = hoursAgo(1);
+  const summaryMissing = (generatedAt: string | null = publishedAt, membershipAttested: boolean | null = true) => ({
+    _lastObservedFreshnessAt: recentAt,
+    _lastObservedFreshnessSource: 'generation-ledger',
+    _lastObservedAbortKind: 'summary-missing',
+    ...(membershipAttested === null ? {} : { _lastObservedSummaryMissing: { membershipAttested } }),
+    _lastObservedGeneratedAt: generatedAt,
+  });
+  const makeHealth = (plan: ReturnType<typeof loadGroupPlan>, overrides: Record<string, object> = {}) => ({
+    crawlers: Object.fromEntries(plan.members.map((member) => {
+      const key = healthKeyOf(member);
+      return [key, {
+        _lastObservedJobs: 3,
+        _lastObservedEmptyOk: false,
+        _lastObservedFreshnessAt: recentAt,
+        _lastObservedFreshnessSource: 'summary',
+        _lastObservedGeneratedAt: recentAt,
+        ...(overrides[key] ?? {}),
+      }];
+    })),
+  });
+  const tiersFor = (plan: ReturnType<typeof loadGroupPlan>, tierOverrides: Record<string, number> = {}) => ({
+    tiers: Object.fromEntries(plan.members.map((member) => [healthKeyOf(member), tierOverrides[healthKeyOf(member)] ?? 1])),
+    overrides: {},
+  });
+
+  it('pianifica swatchgroup in group 06 sulla summary pubblicata, non sul receipt del ledger', () => {
+    const plan = loadGroupPlan('06');
+    const swatchgroup = plan.members.find((member) => member.slug === 'swatchgroup');
+    expect(swatchgroup).toBeDefined();
+    const key = healthKeyOf(swatchgroup!);
+    const health = makeHealth(plan, { [key]: summaryMissing() });
+    const before = structuredClone(health);
+
+    const result = planGroup({ group: '06', plan, health, tiersDoc: tiersFor(plan), now: NOW });
+
+    expect(result.due).toEqual(['swatchgroup']);
+    expect(result.forced).toBeNull();
+    expect(health).toEqual(before); // planning non riscrive la prova di assenza o i dati del crawler
+  });
+
+  it('usa la stessa regola per un crawler non Swatch, senza eccezioni per nome o gruppo', () => {
+    const plan = loadGroupPlan('02');
+    const target = plan.members.find((member) => !/swatch/iu.test(member.slug));
+    expect(target).toBeDefined();
+    const key = healthKeyOf(target!);
+    const result = planGroup({
+      group: '02', plan, health: makeHealth(plan, { [key]: summaryMissing() }),
+      tiersDoc: tiersFor(plan), now: NOW,
+    });
+    expect(result.due).toContain(target!.slug);
+    expect(result.forced).toBeNull();
+  });
+
+  it('freschezza generata assente resta unknown e quindi dovuta', () => {
+    const plan = loadGroupPlan('06');
+    const swatchgroup = plan.members.find((member) => member.slug === 'swatchgroup')!;
+    const key = healthKeyOf(swatchgroup);
+    const result = planGroup({
+      group: '06', plan, health: makeHealth(plan, { [key]: summaryMissing(null) }),
+      tiersDoc: tiersFor(plan), now: NOW,
+    });
+    expect(result.due).toContain('swatchgroup');
+    expect(result.forced).toBeNull();
+  });
+
+  it('membership non attestata o assente non usa né il receipt né una generatedAt ambigua come freshness', () => {
+    const plan = loadGroupPlan('06');
+    const swatchgroup = plan.members.find((member) => member.slug === 'swatchgroup')!;
+    const key = healthKeyOf(swatchgroup);
+    for (const membership of [false, null]) {
+      const result = planGroup({
+        group: '06', plan,
+        // Entrambi i timestamp sono recenti: solo trattare l'identità come unknown rende il target due.
+        health: makeHealth(plan, { [key]: summaryMissing(recentAt, membership) }),
+        tiersDoc: tiersFor(plan), now: NOW,
+      });
+      expect(result.due, `membershipAttested=${String(membership)}`).toContain('swatchgroup');
+      expect(result.forced).toBeNull();
+    }
+  });
+
+  it('una summary recente empty-ok resta fresca e il cooldown futuro continua a sopprimere il target', () => {
+    const plan = loadGroupPlan('06');
+    const target = plan.members.find((member) => member.slug === 'swatchgroup')!;
+    const witness = plan.members.find((member) => member.slug !== target.slug)!;
+    const targetKey = healthKeyOf(target);
+    const witnessKey = healthKeyOf(witness);
+    const health = makeHealth(plan, {
+      [targetKey]: { _lastObservedEmptyOk: true, _lastObservedJobs: 0 },
+      [witnessKey]: { _lastObservedFreshnessAt: hoursAgo(30), _lastObservedGeneratedAt: hoursAgo(30) },
+    });
+    const result = planGroup({ group: '06', plan, health, tiersDoc: tiersFor(plan), now: NOW });
+    expect(result.due).toContain(witness.slug);
+    expect(result.due).not.toContain(target.slug);
+    expect(result.forced).toBeNull();
+
+    const cooled = makeHealth(plan, {
+      [targetKey]: {
+        ...summaryMissing(),
+        status: 'rate-limited-cooldown',
+        _lastObservedRateLimit: { nextAttemptAfter: new Date(NOW.getTime() + 3_600_000).toISOString() },
+      },
+      [witnessKey]: { _lastObservedFreshnessAt: hoursAgo(30), _lastObservedGeneratedAt: hoursAgo(30) },
+    });
+    const cooldownResult = planGroup({ group: '06', plan, health: cooled, tiersDoc: tiersFor(plan), now: NOW });
+    expect(cooldownResult.due).toContain(witness.slug);
+    expect(cooldownResult.due).not.toContain(target.slug);
+    expect(cooldownResult.skipped.find((item: { slug: string }) => item.slug === target.slug)?.reason).toBe('cooldown');
+    expect(cooldownResult.forced).toBeNull();
+  });
+
+  it('mantiene gli intervalli tier 1/2/4 e il backoff sulla summary pubblicata', () => {
+    const plan = loadGroupPlan('02');
+    const [target, witness] = plan.members;
+    const targetKey = healthKeyOf(target);
+    const witnessKey = healthKeyOf(witness);
+    for (const tier of [1, 2, 4]) {
+      const result = planGroup({
+        group: '02', plan,
+        health: makeHealth(plan, {
+          [targetKey]: { ...summaryMissing(hoursAgo(30)), status: 'broken', consecutiveEmptyRuns: 0 },
+          [witnessKey]: { _lastObservedFreshnessAt: hoursAgo(120), _lastObservedGeneratedAt: hoursAgo(120) },
+        }),
+        tiersDoc: tiersFor(plan, { [targetKey]: tier }), now: NOW,
+      });
+      expect(result.due).toContain(witness.slug);
+      expect(result.due.includes(target.slug), `tier ${tier}`).toBe(tier === 1);
+      expect(result.forced).toBeNull();
+    }
+
+    const backoff = planGroup({
+      group: '02', plan,
+      health: makeHealth(plan, {
+        [targetKey]: { ...summaryMissing(hoursAgo(72)), status: 'broken', consecutiveEmptyRuns: 10 },
+        [witnessKey]: { _lastObservedFreshnessAt: hoursAgo(120), _lastObservedGeneratedAt: hoursAgo(120) },
+      }),
+      tiersDoc: tiersFor(plan), now: NOW,
+    });
+    expect(backoff.due).toContain(witness.slug);
+    expect(backoff.due).not.toContain(target.slug);
+    expect(backoff.skipped.find((item: { slug: string }) => item.slug === target.slug)?.reason).toBe('backoff');
+    expect(backoff.forced).toBeNull();
+  });
+});
+
 describe('cadenza giornaliera: la freschezza e\' l\'ora di chiusura del gruppo, non l\'avvio dell\'ondata', () => {
   const WAVE_START = new Date('2026-12-17T21:00:00Z');
   const NEXT_WAVE = new Date('2026-12-18T21:00:00Z');

@@ -117,8 +117,8 @@ import {
   expireApplicationConciergeServices,
 } from './src/applicationConciergeCore.js';
 import { sendCandidateProposalEmail, setCandidateProposalEmail, unsubscribeCandidateProposalEmail } from './src/candidateProposalEmail.js';
-import { CANDIDATE_PROPOSAL_WORKER_SECONDS, declineCandidateApplicationProposal, queueCandidateApplicationProposals,
-  runCandidateApplicationProposal } from './src/candidateApplicationProposals.js';
+import { declineCandidateApplicationProposal, queueCandidateApplicationProposals } from './src/candidateApplicationProposals.js';
+import { dispatchCandidateProposalRefreshBatch } from './src/candidateProposalRefreshDispatcher.js';
 import { CANDIDATE_PROPOSAL_SCHEDULE, CANDIDATE_PROPOSAL_TIME_ZONE } from './src/candidateProposalDeliveryWindow.js';
 import { importVerifiedProfileAnswers, updateConfirmedProfileAnswer } from './src/assistedApplicationAnswerEvidence.js';
 import { authorizeProfileApplicationImport, backfillAuthorizedApplicationCv, importableApplicationCv, deleteCandidateApplicationProfile, deleteImportedProfileCv, downloadImportedProfileCv, hasProfileImportAuthorization, PROFILE_APPLICATION_IMPORT_VERSION, saveCandidateProfileFile } from './src/candidateProfileApplicationImport.js';
@@ -3740,22 +3740,19 @@ export const refreshCandidateProposals = onSchedule(
   },
 );
 
-export const processCandidateProposalRefresh = onDocumentWritten(
-  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: CANDIDATE_PROPOSAL_WORKER_SECONDS,
-    retry: true, concurrency: 1, maxInstances: 4, document: 'user_cv_profiles/{userId}' },
-  async event => {
-    const scheduledAt = event.data?.after?.data()?.proposalRefresh?.scheduledAt;
-    const previous = event.data?.before?.data()?.proposalRefresh?.scheduledAt;
-    if (!Number.isSafeInteger(scheduledAt) || scheduledAt === previous) return;
+export const dispatchCandidateProposalRefreshOutbox = onSchedule(
+  { region: 'europe-west6', schedule: 'every 5 minutes', timeZone: CANDIDATE_PROPOSAL_TIME_ZONE,
+    memory: '512MiB', timeoutSeconds: 540, retryCount: 2, concurrency: 1, maxInstances: 3 },
+  async () => {
     const db = getAdminDb();
-    const stats = await runCandidateApplicationProposal({
-      db, userId: event.params.userId, scheduledAt,
+    const stats = await dispatchCandidateProposalRefreshBatch({
+      db,
       deliver: args => sendCandidateProposalEmail({
         ...args, db,
         unsubscribeBase: 'https://europe-west6-frontaliere-ticino.cloudfunctions.net/candidateProposalUnsubscribe/',
       }),
     });
-    if (stats.status !== 'stale') console.log('[processCandidateProposalRefresh]', stats);
+    console.log('[dispatchCandidateProposalRefreshOutbox]', stats);
   },
 );
 
