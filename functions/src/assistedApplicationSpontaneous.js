@@ -160,6 +160,9 @@ export async function spontaneousAlreadyApplied({ firestore, collectionName, use
     if (order.applicationKind !== SPONTANEOUS_APPLICATION_KIND || String(order.jobId || '') !== String(jobId)) continue;
     if (requestKeyHash && order.checkoutRequestKeyHash === requestKeyHash) continue;
     if (!COUNTING_PAYMENT_STATUSES.has(order.paymentStatus) || ENDED_SUBMISSION_STATUSES.has(order.submissionStatus)) continue;
+    // «A candidatura inviata» (`on_submission`): a registered card whose order was closed without sending applied to nobody.
+    if (order.paymentOption === 'on_submission' && order.submissionStatus !== 'submitted'
+      && (order.candidateStaleArchivedAt || order.submissionCharge?.status === 'not_due')) continue;
     const at = millisOf(order.createdAt);
     if (at === null || nowMs - at <= SPONTANEOUS_REAPPLY_DAYS * DAY_MS) return { orderId: String(doc.id) };
   }

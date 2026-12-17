@@ -165,6 +165,14 @@ describe('server: already applied = same employer, spontaneous, last six months'
     expect(await ask([{ ...base, paymentStatus: 'pending' }])).toBeNull();
     expect(await ask([{ ...base, checkoutRequestKeyHash: 'h' }], { requestKeyHash: 'h' })).toBeNull();
   });
+  it('counts a registered card («a candidatura inviata») only while the application can still be sent or was sent', async () => {
+    const later = { ...base, paymentOption: 'on_submission', paymentStatus: 'authorized' };
+    expect(await ask([later])).toEqual({ orderId: 'o0' });
+    expect(await ask([{ ...later, submissionStatus: 'submitted', submissionCharge: { status: 'charging' } }])).toEqual({ orderId: 'o0' });
+    expect(await ask([{ ...later, submissionCharge: { status: 'not_due' } }])).toBeNull();
+    expect(await ask([{ ...later, candidateStaleArchivedAt: iso(2) }])).toBeNull();
+    expect(await ask([{ ...later, paymentStatus: 'charge_failed', submissionStatus: 'submitted' }])).toEqual({ orderId: 'o0' });
+  });
 });
 
 describe('robot: protections against talent pool and unsolicited applications', () => {
