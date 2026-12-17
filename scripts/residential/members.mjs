@@ -35,9 +35,18 @@
  * `gs://<bucket>/residential/<member>/` con `latest.json` per ultimo, codici di
  * uscita 0 ok / 3 challenge / 4 copia incompleta / 5 upload / 1 altro.
  *
+ * Host primario per famiglia (`FAMILY_HOSTS`): il ruolo del launcher e' per macchina (`--role`), ma una
+ * famiglia puo' preferire UNA macchina (oggi `workday` sul Mac principale, dove l'IP non riceve i 429 che il
+ * Mac agenti riceve dal CGNAT dell'operatore). Il registro la dichiara; `--roles --host <etichetta>` la
+ * traduce in un ruolo per membro. Chi non e' nella tabella (alten, famiglia `http`) segue il ruolo della
+ * macchina, come prima.
+ *
  * CLI (usata dal launcher; stampa errori su stderr ed esce 1 se il registro non e' valido):
- *   node scripts/residential/members.mjs --list     `<member>\t<fetcher>` per riga
+ *   node scripts/residential/members.mjs --list     `<member>\t<fetcher>` per riga (formato FISSO: il launcher vecchio lo legge)
  *   node scripts/residential/members.mjs --sparse   unione dei pattern sparse, uno per riga
+ *   node scripts/residential/members.mjs --roles --host <etichetta>
+ *       `<member>\t<primary|secondary|->\t<ore|->` per riga, nell'ordine di --list. Il ruolo `-` = decide il
+ *       ruolo della macchina; le ore sono il limite di freschezza di un secondary (`-` = quello del launcher).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -88,6 +97,25 @@ export const FAMILY_SPARSE = Object.freeze({
   // Prospector e SBB caricano gli stessi moduli comuni; la spec del membro sta nella sua riga del registro.
   http: Object.freeze([...CRAWL_RUNTIME_SPARSE]),
 });
+
+/**
+ * Preferenza di host per famiglia. `primaryHost` e' l'etichetta della macchina (`RESIDENTIAL_HOST`, es. da
+ * `residential-fetch install --host`) che scarica sempre; ogni altra macchina e' secondary per quella famiglia e
+ * salta un membro con copia piu' giovane di `secondaryFreshHours`.
+ *
+ * Perche' 26 ore (workday): il secondary (Mac agenti, 06:00Z) gira 45 minuti PRIMA del primario (06:45Z) e il
+ * primario scarica una volta al giorno (`DEFAULT_REFRESH_HOURS` 20 salta il giro serale delle 18:45Z). La copia
+ * che il secondary vede ha ~21-23 h alle 06:00Z e ~11 h alle 18:00Z: con 26 h non anticipa mai il primario. Se
+ * il primario salta la mattina (Mac spento) la copia alle 18:00Z ha ~35 h, oltre le 26: il secondary ci prova
+ * prima dell'ondata delle 21:00Z (lo store e' leggibile dalla VM fino a 36 h, `RESIDENTIAL_DEFAULT_MAX_AGE_MS`).
+ * Un valore piu' basso (8 h, il default del launcher) farebbe scaricare il secondary alle 06:00Z: e' il 429.
+ */
+export const FAMILY_HOSTS = Object.freeze({
+  workday: Object.freeze({ primaryHost: 'mac-principale', secondaryFreshHours: 26 }),
+});
+
+const HOST_LABEL_RE = /^[a-z0-9][a-z0-9-]{0,40}$/;
+export const SECONDARY_FRESH_HOURS_RANGE = Object.freeze({ min: 1, max: 168 });
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_MEMBERS_FILE = path.join(here, 'members.json');
@@ -219,16 +247,59 @@ export function unionSparse(members) {
   return [...new Set(members.flatMap((entry) => entry.sparse))];
 }
 
+/** Valida una tabella di preferenze di host (stesso contratto di `FAMILY_HOSTS`); lancia con tutti i problemi. */
+export function validateFamilyHosts(table = FAMILY_HOSTS) {
+  const problems = [];
+  for (const [family, pref] of Object.entries(table)) {
+    if (!FAMILY_RE.test(family)) problems.push(`famiglia "${family}": nome non valido`);
+    if (typeof pref?.primaryHost !== 'string' || !HOST_LABEL_RE.test(pref.primaryHost)) problems.push(`famiglia "${family}": primaryHost non valido`);
+    const hours = pref?.secondaryFreshHours;
+    const { min, max } = SECONDARY_FRESH_HOURS_RANGE;
+    if (!Number.isInteger(hours) || hours < min || hours > max) problems.push(`famiglia "${family}": secondaryFreshHours deve essere un intero ${min}..${max}`);
+  }
+  if (problems.length) throw new Error(problems.join('; '));
+  return table;
+}
+
+/**
+ * Ruolo per membro di una macchina. `role: null` = la famiglia non ha preferenze, decide il ruolo della
+ * macchina; `secondaryFreshHours` e' valorizzato solo per un secondary di una famiglia con preferenza.
+ * @param {Array<{ member: string, family?: string }>} members
+ * @param {string} host etichetta della macchina (`[a-z0-9-]`)
+ * @returns {Array<{ member: string, role: 'primary' | 'secondary' | null, secondaryFreshHours: number | null }>}
+ */
+export function memberRoles(members, host, table = FAMILY_HOSTS) {
+  if (typeof host !== 'string' || !HOST_LABEL_RE.test(host)) throw new Error(`etichetta host non valida: ${JSON.stringify(host)} (ammessi a-z, 0-9 e "-")`);
+  validateFamilyHosts(table);
+  return members.map((entry) => {
+    const pref = entry.family !== undefined && Object.hasOwn(table, entry.family) ? table[entry.family] : null;
+    if (!pref) return { member: entry.member, role: null, secondaryFreshHours: null };
+    if (pref.primaryHost === host) return { member: entry.member, role: 'primary', secondaryFreshHours: null };
+    return { member: entry.member, role: 'secondary', secondaryFreshHours: pref.secondaryFreshHours };
+  });
+}
+
 function main(argv) {
   const mode = argv[0];
-  if (mode !== '--list' && mode !== '--sparse') {
-    console.error('uso: members.mjs --list | --sparse');
+  const usage = 'uso: members.mjs --list | --sparse | --roles --host <etichetta>';
+  if (mode !== '--list' && mode !== '--sparse' && mode !== '--roles') {
+    console.error(usage);
     return 64;
+  }
+  let host = null;
+  if (mode === '--roles') {
+    if (argv.length !== 3 || argv[1] !== '--host') {
+      console.error(usage);
+      return 64;
+    }
+    host = argv[2];
   }
   try {
     const members = loadResidentialMembers();
     if (mode === '--list') for (const entry of members) console.log(`${entry.member}\t${entry.fetcher}`);
-    else for (const pattern of unionSparse(members)) console.log(pattern);
+    else if (mode === '--roles') {
+      for (const row of memberRoles(members, host)) console.log(`${row.member}\t${row.role ?? '-'}\t${row.secondaryFreshHours ?? '-'}`);
+    } else for (const pattern of unionSparse(members)) console.log(pattern);
     return 0;
   } catch (error) {
     console.error(`registro dei membri non valido: ${error.message}`);
