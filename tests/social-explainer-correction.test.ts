@@ -7,6 +7,7 @@ import {
   ARTICLE_PROMPT_PATH,
   MAX_PATCH_SCENES,
   applyScenePatch,
+  parseModelScript,
   buildArticleMessages,
   buildArticleScript,
   checkArticleScript,
@@ -31,7 +32,7 @@ function promptExample() {
   const prompt = loadArticlePrompt();
   const source = /FONTE DELL'ESEMPIO:\n([\s\S]*?)\n\nCOPIONE DELL'ESEMPIO:/.exec(prompt)![1];
   const raw = /COPIONE DELL'ESEMPIO:\n([\s\S]*)$/.exec(prompt)![1];
-  return { prompt, source: { title: 'Bonus bici elettrica di Valdombra', text: source }, raw, model: JSON.parse(raw) };
+  return { prompt, source: { title: 'Bonus bici elettrica di Valdombra', text: source }, raw, model: parseModelScript(raw).value };
 }
 const envelope = () => scriptEnvelope({ kind: 'article', day: '2026-12-16', sourceUrl: 'https://frontaliereticino.ch/articoli-frontaliere/x/', sourceLabel: 'x' });
 const scene = (type: string, say: string) => ({ type, say, show: {} });
@@ -184,8 +185,61 @@ describe('a correction of one or two scenes asks for just those scenes', () => {
       ganci: [...user.matchAll(/^\[G(\d)\] /gm)].map((m) => ({ g: Number(m[1]), verdetto: 'sostenuta', citazione: passage, concretezza: 2, posta: 2, sorpresa: 2 })),
     });
   });
-  const run = (generate: unknown) => buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource: async () => source, generate, verify } as never);
+  const run = (generate: unknown, log = (_line: string) => {}) => buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource: async () => source, generate, verify, log } as never);
   const fix = { correzioni: [{ scena: 3, type: 'percent', say: model.scenes[2].say, show: model.scenes[2].show }] };
+
+  it('copies the chosen hook even when the writer says something else in scene one', async () => {
+    const result = await run(vi.fn(async () => withScene(0, { say: 'testo da ignorare' })));
+    expect(result.script.scenes[0].say).toBe(model.hooks[model.hookChoice]);
+    expect(result.attempts[0].errors).toEqual([]);
+  });
+
+  it('normalizes whitespace in the chosen hook for a draft and a partial correction', async () => {
+    const chosen = model.hooks[model.hookChoice];
+    const spaced = `  ${chosen.replace('bonus bici', 'bonus  bici\n')}  `;
+    const hooks = [...model.hooks];
+    hooks[model.hookChoice] = spaced;
+    const draft = JSON.stringify({ ...model, hooks });
+    const result = await run(vi.fn(async () => draft));
+    expect(result.script.scenes[0].say).toBe(chosen);
+    expect(result.attempts[0].errors).toEqual([]);
+
+    const patch = JSON.stringify({ correzioni: [{ scena: 1, type: 'hook', show: model.scenes[0].show }], hooks, hookChoice: model.hookChoice });
+    expect(applyScenePatch(patch, model, [1]).value.scenes[0].say).toBe(chosen);
+  });
+
+  it('rejects a chosen hook without stakes and logs it alongside the scene-two repeat', async () => {
+    const hook = 'Parliamo del bonus per le biciclette elettriche.';
+    const scenes = model.scenes.map((scene: any, i: number) => i === 1 ? { ...scene, say: hook } : scene);
+    const broken = JSON.stringify({ ...model, hooks: [...model.hooks.slice(0, 2), hook], scenes });
+    const logs: string[] = [];
+    const answers = [broken, raw];
+    const result = await run(vi.fn(async () => answers.shift()!), (line) => logs.push(line));
+    expect(result.attempts.map((attempt: { ok: boolean }) => attempt.ok)).toEqual([false, true]);
+    const failed = logs.find((line) => line.includes('giro 0:'))!;
+    expect(failed).toContain('mettere in gioco soldi o una scadenza');
+    expect(failed).toContain('scena 2: ripete quasi parola per parola la scena 1');
+    expect(failed).not.toContain('hooks[hookChoice]');
+  });
+
+  it('validates length and facts on the copied hook and bounds the round log', async () => {
+    const hook = 'Perdi 777 franchi se aspetti fino al 31 ottobre perché dopo questa data anche se hai già comprato la bici il Comune non versa il bonus.';
+    const broken = JSON.stringify({ ...model, hooks: [...model.hooks.slice(0, 2), hook], scenes: [
+      model.scenes[0],
+      { ...model.scenes[1], say: 'Voi pagate 888 franchi.', show: { value: 999, label: longLabel } },
+      ...model.scenes.slice(2),
+    ] });
+    const logs: string[] = [];
+    const answers = [broken, raw];
+    const result = await run(vi.fn(async () => answers.shift()!), (line) => logs.push(line));
+    const errors: string[] = result.attempts[0].errors;
+    expect(errors.some((error) => error.includes('il gancio deve stare nei primi 4 secondi'))).toBe(true);
+    expect(errors.some((error) => error.includes('777') && error.includes('scena 1'))).toBe(true);
+    expect(errors.length).toBeGreaterThan(5);
+    const printed = logs.find((line) => line.includes('giro 0:'))!.split(' errori (')[1].slice(0, -1).split(' | ');
+    expect(printed).toEqual([...new Set(errors)].slice(0, 5).map((error) => error.slice(0, 160)));
+    expect(result.attempts[1].ok).toBe(true);
+  });
 
   it('one scene over its limit: the second call asks only for that scene and the rest of the script is kept', async () => {
     const seen: Array<{ messages: { role: string; content: string }[]; purpose: string }> = [];
@@ -241,9 +295,9 @@ describe('a correction of one or two scenes asks for just those scenes', () => {
     expect(seen[2]).toMatch(/non era da correggere/);
   });
 
-  it('the opening scene corrected: the chosen hook follows it', () => {
+  it('the opening scene corrected: it follows the chosen hook', () => {
     const previous = { hooks: [...model.hooks], hookChoice: 2, summary: 's', scenes: model.scenes };
-    const patch = applyScenePatch(JSON.stringify({ correzioni: [{ scena: 1, type: 'hook', say: 'Perdi 450 franchi dopo il 31 ottobre.', show: { kicker: 'BONUS BICI', title: 'Dopo il 31 ottobre, niente bonus' } }] }), previous, [1]);
+    const patch = applyScenePatch(JSON.stringify({ correzioni: [{ scena: 1, type: 'hook', say: 'testo da ignorare', show: { kicker: 'BONUS BICI', title: 'Dopo il 31 ottobre, niente bonus' } }], hooks: [...model.hooks.slice(0, 2), 'Perdi 450 franchi dopo il 31 ottobre.'], hookChoice: 2 }), previous, [1]);
     expect(patch.value.hooks[2]).toBe('Perdi 450 franchi dopo il 31 ottobre.');
     expect(patch.value.hooks[0]).toBe(model.hooks[0]);
     expect(patch.value.scenes[0].say).toBe('Perdi 450 franchi dopo il 31 ottobre.');
@@ -260,7 +314,7 @@ describe('a correction of one or two scenes asks for just those scenes', () => {
   it('after a hook error on the first scene the prompt already carried the vocabulary: the patch can be asked for scene 1 alone', async () => {
     const generic = JSON.stringify({ ...model, hooks: [model.hooks[0], model.hooks[1], 'Sai che il bonus bici ha una scadenza?'], scenes: model.scenes.map((s: any, i: number) => (i === 0 ? { ...s, say: 'Sai che il bonus bici ha una scadenza?' } : s)) });
     const seen: string[] = [];
-    const answers = [generic, JSON.stringify({ correzioni: [{ scena: 1, type: 'hook', say: model.hooks[2], show: model.scenes[0].show }] })];
+    const answers = [generic, JSON.stringify({ correzioni: [{ scena: 1, type: 'hook', say: 'testo da ignorare', show: model.scenes[0].show }], hooks: model.hooks, hookChoice: model.hookChoice })];
     const result = await run(vi.fn(async (messages: { content: string }[]) => { seen.push(messages.at(-1)!.content); return answers.shift()!; }));
     expect(seen[1]).toMatch(/una sola scena: la 1/);
     expect(result.script.scenes[0].say).toBe(model.hooks[2]);

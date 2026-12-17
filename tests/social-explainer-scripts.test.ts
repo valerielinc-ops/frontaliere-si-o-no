@@ -49,7 +49,7 @@ function promptExample() {
   const prompt = loadArticlePrompt();
   const source = /FONTE DELL'ESEMPIO:\n([\s\S]*?)\n\nCOPIONE DELL'ESEMPIO:/.exec(prompt)![1];
   const json = /COPIONE DELL'ESEMPIO:\n([\s\S]*)$/.exec(prompt)![1];
-  return { prompt, source: { title: 'Bonus bici elettrica di Valdombra', text: source }, raw: json, model: JSON.parse(json) };
+  return { prompt, source: { title: 'Bonus bici elettrica di Valdombra', text: source }, raw: json, model: parseModelScript(json).value };
 }
 
 const envelope = (day = '2026-12-16') => scriptEnvelope({ kind: 'article', day, sourceUrl: 'https://frontaliereticino.ch/articoli-frontaliere/x/', sourceLabel: 'x' });
@@ -399,7 +399,11 @@ describe('meaning check in the article loop', () => {
     const better = 1; // «Perdi 450 franchi se aspetti il 31 ottobre.» (the writer chose 2)
     expect(model.hookChoice).not.toBe(better);
     const reviewer = fakeReviewer(source, { hook: (g) => (g === better ? { concretezza: 3, posta: 3, sorpresa: 3 } : g === model.hookChoice ? { concretezza: 0, posta: 1, sorpresa: 0 } : null) });
-    const result = await run(reviewer.verify);
+    const hooks = [...model.hooks];
+    hooks[better] = `  ${hooks[better].replace('450 franchi', '450  franchi\n')}  `;
+    const wrongOpening = JSON.stringify({ ...model, hooks, scenes: [{ ...model.scenes[0], say: 'testo da ignorare' }, ...model.scenes.slice(1)] });
+    const result = await run(reviewer.verify, vi.fn(async () => wrongOpening));
+    expect(result.attempts[0].errors).toEqual([]);
     expect(result.hooks).toMatchObject({ choice: better, swapped: true });
     expect(result.script.scenes[0].say).toBe(model.hooks[better]);
     expect(result.script.scenes[0].show.title).toBe(model.hooks[better]);

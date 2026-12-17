@@ -12,7 +12,7 @@ Puoi dire solo ciò che la FONTE dice. Ogni numero, data, percentuale, importo, 
 - `say` e `show` dicono la stessa cosa: se la voce dice «450 franchi», la card mostra 450 CHF, non un altro numero.
 
 ## Passo 1 — tre ganci, prima del copione
-Scrivi PRIMA tre ganci diversi (campo `hooks`), poi scegli il più forte (`hookChoice`: 0, 1 o 2). Il gancio scelto è la prima frase del video, parola per parola.
+Scrivi PRIMA tre ganci diversi (campo `hooks`), poi scegli il più forte (`hookChoice`: 0, 1 o 2). Il codice copia il gancio scelto nel parlato della prima scena. Ometti `say` nella scena `hook` e scrivi la seconda scena senza ripetere il gancio.
 Un buon gancio:
 - smentisce una convinzione oppure mette in gioco soldi o una scadenza;
 - parte da un fatto della FONTE, ha MASSIMO {{HOOK_MAX_WORDS}} PAROLE e si capisce in 3 secondi;
@@ -49,11 +49,11 @@ Limiti di lunghezza della card, in CARATTERI: il controllo li applica uno per un
 - `follow` { "text": "invito a seguire con il motivo, max {{L:follow.text}}" }
 - `recap` { "title": "In breve", "rows": [{"badge": "1 (max {{L:recap.badge}})", "text": "max {{L:recap.text}}"}] (da 2 a 4 righe) }
 - `outro` { "question": "la domanda, finisce con ?, max {{L:outro.question}} caratteri e al massimo {{OUTRO_QUESTION_WORDS}} parole", "cta": "Articolo completo: link in bio (max {{L:outro.cta}})" }
-Non usare `map` né `ranking`: servono ai video di altri formati. Ogni scena ha `say` (testo parlato, anche nei sottotitoli, da {{SAY_MIN}} a {{SAY_MAX}} parole) e `show` (cosa compare nella card): non ripetere nel `show` lo stesso testo del `say`, mostra il dato essenziale.
+Non usare `map` né `ranking`: servono ai video di altri formati. Ogni scena dopo il gancio ha `say` (testo parlato, anche nei sottotitoli, da {{SAY_MIN}} a {{SAY_MAX}} parole) e `show` (cosa compare nella card): non ripetere nel `show` lo stesso testo del `say`, mostra il dato essenziale. Anche la scena `hook` ha `show`, coerente con il gancio scelto.
 
 ## Risposta
 Rispondi SOLO con un oggetto JSON valido, senza testo prima o dopo e senza blocchi di codice:
-{"hooks": ["gancio 0", "gancio 1", "gancio 2"], "hookChoice": 0, "summary": "una frase di al massimo 140 caratteri, solo con dati della fonte", "scenes": [{"type": "hook", "say": "…", "show": {…}}, …]}
+{"hooks": ["gancio 0", "gancio 1", "gancio 2"], "hookChoice": 0, "summary": "una frase di al massimo 140 caratteri, solo con dati della fonte", "scenes": [{"type": "hook", "show": {…}}, …]}
 Nei valori stringa non usare il carattere " : per le citazioni usa «guillemet».
 
 ## ESEMPIO DI FORMA (fatti inventati: non riusarli mai, né come numeri né come frasi)
@@ -65,7 +65,7 @@ Il Comune di Valdombra paga un bonus a chi compra una bicicletta elettrica per a
 
 COPIONE DELL'ESEMPIO:
 {"hooks": ["Il bonus bici vale 450 franchi, ma non per tutti.", "Perdi 450 franchi se aspetti il 31 ottobre.", "Chiedi il bonus bici dopo il 31 ottobre? Niente soldi."], "hookChoice": 2, "summary": "Il bonus bici elettrica di Valdombra: importo, tetto, scadenza e requisiti per chi vive fuori Comune.", "scenes": [
-{"type": "hook", "say": "Chiedi il bonus bici dopo il 31 ottobre? Niente soldi.", "show": {"kicker": "BONUS BICI", "title": "Dopo il 31 ottobre, niente bonus"}},
+{"type": "hook", "show": {"kicker": "BONUS BICI", "title": "Dopo il 31 ottobre, niente bonus"}},
 {"type": "number", "say": "Il bonus vale 450 franchi. Lo puoi chiedere una sola volta ogni 5 anni.", "show": {"label": "Bonus bici elettrica", "value": 450, "unit": "CHF", "note": "Una volta ogni 5 anni"}},
 {"type": "percent", "say": "Attenzione al tetto. Il bonus non supera il 30 per cento del prezzo di acquisto.", "show": {"value": 30, "label": "Tetto sul prezzo della bici"}},
 {"type": "date", "say": "La domanda scade il 31 ottobre 2027. Dopo quella data il bonus non viene pagato.", "show": {"day": 31, "month": "ottobre", "year": 2027, "label": "Scadenza della domanda"}},

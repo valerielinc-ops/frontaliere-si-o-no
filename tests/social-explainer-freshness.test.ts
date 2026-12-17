@@ -18,6 +18,7 @@ import {
   buildArticleScript,
   checkArticleScript,
   loadArticlePrompt,
+  parseModelScript,
   whenLine,
 } from '../scripts/lib/social-explainer-script-article.mjs';
 import { scriptEnvelope } from '../scripts/lib/social-explainer-script.mjs';
@@ -126,7 +127,7 @@ function promptExample() {
   const prompt = loadArticlePrompt();
   const source = /FONTE DELL'ESEMPIO:\n([\s\S]*?)\n\nCOPIONE DELL'ESEMPIO:/.exec(prompt)![1];
   const raw = /COPIONE DELL'ESEMPIO:\n([\s\S]*)$/.exec(prompt)![1];
-  return { source: { title: 'Bonus bici elettrica di Valdombra', text: source }, raw, model: JSON.parse(raw) };
+  return { source: { title: 'Bonus bici elettrica di Valdombra', text: source }, raw, model: parseModelScript(raw).value };
 }
 const candidates = ['alfa', 'beta', 'gamma'].map((slug, i) => ({ slug, path: `/articoli-frontaliere/${slug}`, title: slug, views: 90 - i }));
 

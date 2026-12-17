@@ -1,35 +1,28 @@
 /**
  * social-explainer-model-calls.mjs — how long the article script may take.
  *
- * Measured on the first real run (Social Explainer Video, run 50142356111, dry run, 17 December 2026): the script of
- * the article took 30 minutes and the job was cut by the 60-minute limit. Codex Luna (codex-cli/gpt-6-luna, the owner's
- * first model) answered in 3:38, 2:12, 4:28 and 3:22 (longest completed call 4:28), and one call was stuck for 10:00
- * until the broker's own timeout. The reserves (free chain behind Codex) answered in 0:24 to 1:00 once a working one
- * was reached; walking the chain to the first working one took 3:50.
+ * Dry runs on 17 December 2026:
+ * - 50142356111: Codex Luna Max completed calls in 2:12, 3:22, 3:38 and 4:28.
+ *   One call reached the broker's 600 s timeout. The article script took 30 min.
+ * - 50163636937: the writer hit the 6 min caller deadline (358143 ms logged).
+ *   Reserves failed four rounds and the 22 min script cap stopped the article.
+ *   The job video completed in 7 min while the writer was running.
  *
- * WHY `timeout: 300_000` DID NOTHING FOR CODEX. The router (scripts/lib/ai-models.mjs) gives a Codex call the execution
- * budget `_codexFallbackTimeoutMs`: CODEX_CLI_TIMEOUT_MS from the environment or its own 600 s ceiling, and only a caller
- * ABSOLUTE deadline (`deadlineMs`) can make it shorter; `opts.timeout` is read by the HTTP providers and the Claude CLI,
- * never by the Codex lane. The hard cap printed in the log («hard cap 1500s») is the router's own backstop, sized from
- * the same 600 s. So the only per-call limit a caller can set on Codex is `deadlineMs`, and that is what is used here.
- *
- * THE POLICY (numbers in MODEL_CALL_LIMITS):
- *   - Codex stays the FIRST model, as the owner decided;
- *   - one Codex call has `codexCallMs`: 6 min, 1.3 times the longest completed call;
- *   - the script as a whole may spend `codexTotalMs` of Codex time: 15 min (three to four calls of the measured length);
- *   - past either limit Codex is off for the rest of the script and the router's reserves answer, each call with
- *     `reserveCallMs`; the router itself also switches its Codex lane off after a timeout, for the rest of the process;
- *   - the whole script has `scriptTotalMs`: 22 min. Past it no model is called and the article fails (the job video of
- *     the day is built meanwhile and goes on).
+ * Codex Luna Max stays first. The absolute deadline (deadlineMs) allows up to
+ * 10 min for one call, bounded by the broker's 600 s cap, and up to 32 min
+ * across calls. On timeout or exhaustion the free reserves take over.
+ * Writing and review can take up to six calls and share a 40 min wall-clock
+ * cap. If Codex uses all 32 min, reserves have at most 8 min (40 minus 32)
+ * across writing and review. This is a time limit, with no minimum number of reserve calls.
  */
 
 export const MODEL_CALL_LIMITS = Object.freeze({
-  codexCallMs: 6 * 60_000,
-  codexTotalMs: 15 * 60_000,
+  codexCallMs: 10 * 60_000,
+  codexTotalMs: 32 * 60_000,
   reserveCallMs: 5 * 60_000,
   /** What one request to a reserve provider may take (their own timeouts apply inside the chain walk). */
   reserveRequestMs: 150_000,
-  scriptTotalMs: 22 * 60_000,
+  scriptTotalMs: 40 * 60_000,
 });
 
 export class ScriptTimeError extends Error {
