@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-17T04:25:30.034Z",
+  "generatedAt": "2026-12-17T05:20:44.496Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -82746,6 +82746,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T17:28:14.742Z"
     },
+    "guidle:AU3AyVi::e40d7373e64a0196e7c64ed36cc9fcb991dc2ed9fc2e0b4a370e76a296bcfa2b": {
+      "id": "guidle:AU3AyVi",
+      "sourceDescriptionHash": "e40d7373e64a0196e7c64ed36cc9fcb991dc2ed9fc2e0b4a370e76a296bcfa2b",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: The Bandits; comune: Tuggen; cantone: SZ; categoria: Pop generalmente; data: 2026-12-18; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: The Bandits; comune: Tuggen; cantone: SZ; categoria: Pop generalmente; data: 2026-12-18; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: The Bandits; municipality: Tuggen; canton: SZ; category: Pop generalmente; date: 2026-12-18; time: 20:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: The Bandits; gemeinde: Tuggen; kanton: SZ; kategorie: Pop generalmente; datum: 2026-12-18; uhrzeit: 20:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: The Bandits; commune: Tuggen; canton: SZ; catégorie: Pop generalmente; date: 2026-12-18; heure: 20:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-17T05:16:24.881Z"
+    },
     "guidle:AU44cSS::548c95215762d96c20f4d6356971f0efbe35cb3062a3b9bc5f5c109fe1916a10": {
       "id": "guidle:AU44cSS",
       "sourceDescriptionHash": "548c95215762d96c20f4d6356971f0efbe35cb3062a3b9bc5f5c109fe1916a10",
@@ -90207,6 +90221,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-18T06:16:11.468Z"
+    },
+    "guidle:AxaqkTf::f2eda4e8d258515f4d8c6154bbf9cb07095c1dd5aa01683cfcdb564df624395e": {
+      "id": "guidle:AxaqkTf",
+      "sourceDescriptionHash": "f2eda4e8d258515f4d8c6154bbf9cb07095c1dd5aa01683cfcdb564df624395e",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Après-Ski-Bar Alpen Chic; cantone: GR; categoria: Freestyle; data: 2027-02-27; ora: 15:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Après-Ski-Bar Alpen Chic; cantone: GR; categoria: Freestyle; data: 2027-02-27; ora: 15:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Après-Ski-Bar Alpen Chic; canton: GR; category: Freestyle; date: 2027-02-27; time: 15:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Après-Ski-Bar Alpen Chic; kanton: GR; kategorie: Freestyle; datum: 2027-02-27; uhrzeit: 15:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Après-Ski-Bar Alpen Chic; canton: GR; catégorie: Freestyle; date: 2027-02-27; heure: 15:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-17T05:16:30.652Z"
     },
     "guidle:AXAVnhp::62b29c7efe14605adb9f0f5cb8cfe88dcd5ff5fb28021903f2b24fa9daea7b08": {
       "id": "guidle:AXAVnhp",
@@ -238235,15 +238263,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AU3AyVi::e40d7373e64a0196e7c64ed36cc9fcb991dc2ed9fc2e0b4a370e76a296bcfa2b": {
-      "id": "guidle:AU3AyVi",
-      "sourceDescriptionHash": "e40d7373e64a0196e7c64ed36cc9fcb991dc2ed9fc2e0b4a370e76a296bcfa2b",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-17T04:20:41.887Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:Au5Gw9M::9de4cd9000d794b260c584970a4b36ca6575737aab43cc7ddab3a51b56602eac": {
       "id": "guidle:Au5Gw9M",
       "sourceDescriptionHash": "9de4cd9000d794b260c584970a4b36ca6575737aab43cc7ddab3a51b56602eac",
@@ -238727,15 +238746,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-16T08:24:46.204Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AxaqkTf::f2eda4e8d258515f4d8c6154bbf9cb07095c1dd5aa01683cfcdb564df624395e": {
-      "id": "guidle:AxaqkTf",
-      "sourceDescriptionHash": "f2eda4e8d258515f4d8c6154bbf9cb07095c1dd5aa01683cfcdb564df624395e",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-17T04:17:06.479Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
