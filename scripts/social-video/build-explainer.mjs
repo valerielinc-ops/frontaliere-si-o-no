@@ -150,7 +150,7 @@ export async function buildExplainer(script, opts = {}) {
     checks.push({ name: 'ritrascrizione', ok: true, advisory: true, skipped: true, detail: `non eseguita (provider ${voice.provider}: segnale sintetico, non parlato)` });
   } else {
     const words = await transcribe(videoPath, { dir: path.join(work, 'asr-final'), env });
-    checks.push(checkTranscription(aligned.spokenNorms ?? shownWords.map((w) => w.norm), words));
+    checks.push(checkTranscription(aligned.forms ?? shownWords.map((w) => w.norm), words));
   }
   lap('qa', t);
   const qa = {

@@ -1,6 +1,6 @@
 // @ts-nocheck — test portati dal modulo voce (node:test → vitest); moduli .mjs senza tipi.
 // Regressione sul campione APPROVATO (M4 «molto espressiva»): stessi testi, velocità, semi e stile → stesse forme d'onda del campione di riferimento
-// (generato in Python con numpy). Richiede modello e campione in cache (scripts/social-video/.cache/…): senza, il test si salta.
+// (generato in Python con numpy). Richiede modello e campioni in cache (scripts/social-video/.cache/…): senza, i test si saltano.
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -13,8 +13,10 @@ import { readWav, trim } from '../scripts/social-video/lib/tts-providers/superto
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REF = JSON.parse(readFileSync(path.join(HERE, 'fixtures/social-explainer-voice/approved-M4-molto-espressiva.json'), 'utf8'));
 const modelDir = defaultCacheDir(process.env);
-// Il campione approvato (WAV prima dell'intonazione, 2,6 MB) NON è in git: sta nella cache del kit, accanto al modello.
-const REF_WAV = path.join(modelDir, '..', 'supertonic-reference', 'approved-M4-molto-espressiva-pre-intonation.wav');
+// I campioni approvati (WAV prima dell'intonazione 2,6 MB, mp3) NON sono in git: stanno nella cache del kit, accanto al modello.
+const REFDIR = path.join(modelDir, '..', 'supertonic-reference');
+const REF_WAV = path.join(REFDIR, 'approved-M4-molto-espressiva-pre-intonation.wav');
+const REF_MP3 = path.join(REFDIR, 'approved-M4-molto-espressiva-script.mp3');
 const have = existsSync(path.join(modelDir, 'onnx/vocoder.onnx')) && existsSync(REF_WAV);
 
 async function engine() {
@@ -51,4 +53,26 @@ test('riferimenti approvati: misure registrate coerenti con gli obiettivi di pro
   const m = REF.measuresApproved;
   assert.ok(Math.abs(m.f0_sd - 5.4) <= 0.4); assert.ok(m.utmos >= 3.65); assert.ok(m.sim >= 0.95); assert.ok(m.wpm >= 165 && m.wpm <= 185);
   assert.equal(REF.units.length, 16);
+});
+
+// Il ritocco approvato: parlato PRIMA di Praat + Praat 7.0.03 ×1,25 = il campione che il proprietario ha ascoltato (mp3, a meno di codifica e guadagno).
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync } from 'node:fs';
+import os from 'node:os';
+import { ensurePraat, expandPitch } from '../scripts/social-video/lib/tts-providers/supertonic/praat.mjs';
+import { estimateF0, f0Stats } from '../scripts/social-video/lib/tts-providers/supertonic/f0.mjs';
+let praatBin = null; try { praatBin = process.env.PRAAT_BIN ? process.env.PRAAT_BIN : (await ensurePraat({ cacheDir: modelDir, offline: true })).bin; } catch { /* binario assente: test saltato */ }
+let hasFfmpeg = true; try { execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' }); } catch { hasFfmpeg = false; }
+test('Praat ×1,25 sul parlato approvato riproduce il campione approvato (correlazione e F0 5,4 ± 0,4)', { skip: !praatBin || !hasFfmpeg || !existsSync(REF_WAV) || !existsSync(REF_MP3), timeout: 120000 }, async () => {
+  const pre = readWav(REF_WAV);
+  const post = await expandPitch(pre.samples, pre.sampleRate, { factor: 1.25, floor: 70, ceil: 450, bin: praatBin });
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'st-reg-')); const wav = path.join(dir, 'ref.wav');
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', REF_MP3, '-ac', '1', '-ar', String(pre.sampleRate), wav]);
+  const ref = readWav(wav).samples;
+  // il mp3 ha un ritardo di codifica di pochi ms: cerco il migliore fra -60..+60 ms con un passo grossolano su un tratto centrale, poi lo uso su tutto
+  const seg = post.subarray(300000, 340000); let best = -2;
+  for (let off = -2600; off <= 2600; off += 4) { const s = 300000 + off; if (s < 0) continue; const c = ncc(seg, ref.subarray(s, s + seg.length)); if (c > best) best = c; }
+  assert.ok(best > 0.97, `correlazione con il campione approvato ${best.toFixed(4)}`);
+  const sd = f0Stats(estimateF0(post, pre.sampleRate).f0).sdSemitones;
+  assert.ok(Math.abs(sd - 5.4) <= 0.4, `F0 std ${sd.toFixed(2)} semitoni`);
 });

@@ -115,8 +115,18 @@ holds the voice settings. What matters when you touch a script:
   percentages, francs and acronyms are spoken in words («64 mila» → «sessantaquattro
   mila»), the subtitles keep the digits. The map is `lib/speech-it.mjs`; a name or
   acronym said wrong is fixed in its `DEFAULT_LEXICON`, never by rewording the script.
-- No fallback voice: a missing or corrupt model, or a failed transcription, stops the
-  build (the recovery pass retries). `fixture` is a test signal and is refused.
+- No fallback voice: a missing or corrupt model, a missing Praat binary, or a failed
+  transcription, stops the build (the recovery pass retries). `fixture` is a test signal
+  and is refused. Praat 7.0.03 (GPL-3, external executable, never committed) is downloaded
+  by the CI run into the cache with a SHA-256 check; locally the agents must not fetch from
+  github.com: use `gh release download v7.0.03 --repo praat/praat.github.io --pattern <file>`
+  and `PRAAT_BIN` (the error message spells it out).
+- The pace is not fixed: the voice takes the slowest rhythm between 155 and 172 words/min
+  that keeps the finished video under 58 s. A script that is too long for 172 fails the
+  duration check instead of being rushed further: shorten the script, never the voice.
+- The transcription check accepts, for each word, the shown form or the spoken one (even
+  fused or split: «SSN» = «esse esse enne», «LAMal» = «la mal»); the 90% threshold is
+  unchanged and a really mispronounced word, acronyms included, still lowers it.
 - The model weights are BigScience OpenRAIL-M: the machine-generated disclosure
   («Voce generata con IA», in the picture) is a licence obligation, not a style
   choice. Praat (GPL-3, where the direction uses it) is an external executable,

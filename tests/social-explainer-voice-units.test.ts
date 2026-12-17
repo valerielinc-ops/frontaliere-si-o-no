@@ -64,7 +64,7 @@ test('config: preset di livello, override, validazione', () => {
   const c = resolveConfig({}, {});
   assert.equal(c.voiceId, 'M4'); assert.equal(c.level, 'molto-espressiva');
   assert.deepEqual(c.styleMix.map((p) => [p.voice, p.weight]), [['M4', 0.55], ['M1', 0.45]]);
-  assert.equal(c.steps, 12); assert.equal(c.takes, 6); assert.equal(c.accentDb, 3.5); assert.deepEqual(c.intonation, { engine: 'none', factor: 1 });
+  assert.equal(c.steps, 12); assert.equal(c.takes, 6); assert.equal(c.accentDb, 3.5); assert.deepEqual(c.intonation, { engine: 'praat', factor: 1.25, floor: 70, ceil: 450 });
   const e = resolveConfig({ direction: { params: { level: 'espressiva', takes: 4, asrTakes: 2, targetWpm: 170 } } }, { voiceId: 'M2' });
   assert.equal(e.voiceId, 'M2'); assert.equal(e.takes, 4); assert.equal(e.styleMix[0].voice, 'M2'); assert.equal(e.targetWpm, 170);
   assert.equal(resolveConfig({ direction: { params: { styleMix: [{ voice: 'M4', weight: 1 }] } } }).styleMix.length, 1);
@@ -148,10 +148,12 @@ test('semi: deterministici, diversi per testo, 7 di passo come nel campione appr
   const s = unitSeeds('Ciao', 4); assert.deepEqual(s.map((v, i) => v - s[0] - 7 * i), [0, 0, 0, 0]);
 });
 
-test('configurazione: l\'intonazione PSOLA è spenta di default e si accende solo esplicitamente', () => {
-  assert.equal(resolveConfig({}).intonation.engine, 'none');
-  const on = resolveConfig({ direction: { params: { intonation: { engine: 'psola-js', factor: 1.1 } } } });
-  assert.deepEqual(on.intonation, { engine: 'psola-js', factor: 1.1 });
+test('configurazione: l\'intonazione è Praat 1,25 di default; spegnerla è una scelta esplicita; motori ignoti = errore', () => {
+  assert.equal(resolveConfig({}).intonation.engine, 'praat');
+  assert.equal(resolveConfig({}, { level: 'espressiva' }).intonation.factor, 1.2);
+  assert.equal(resolveConfig({ direction: { params: { intonation: { engine: 'none' } } } }).intonation.engine, 'none');
+  assert.throws(() => resolveConfig({ direction: { params: { intonation: { engine: 'psola-js' } } } }), /intonation\.engine/u);
+  assert.throws(() => resolveConfig({ direction: { params: { intonation: { floor: 500, ceil: 450 } } } }), /floor/u);
 });
 
 test('allineamento a blocchi: attribuisce le parole ritrovate al testo giusto anche con testi ripetuti', async () => {
@@ -169,4 +171,20 @@ test('budget delle prese: oltre il tempo di audio massimo si scende, mai sotto m
   const c = resolveConfig({ direction: { params: { takes: 6, minTakes: 3, takeBudgetAudioSec: 240 } } });
   const takesFor = (sec) => Math.max(Math.min(c.minTakes, c.takes), Math.min(c.takes, Math.floor(c.takeBudgetAudioSec / sec)));
   assert.equal(takesFor(30), 6); assert.equal(takesFor(50), 4); assert.equal(takesFor(59), 4); assert.equal(takesFor(200), 3);
+});
+
+test('readWav: PCM 32 bit anche con intestazione EXTENSIBLE (quella che scrive Praat) e float32', () => {
+  const mk = (extensible, tag, bits, write) => {
+    const n = 3; const bytes = bits / 8; const fmtSize = extensible ? 40 : 16; const buf = Buffer.alloc(12 + 8 + fmtSize + 8 + n * bytes);
+    buf.write('RIFF', 0); buf.writeUInt32LE(buf.length - 8, 4); buf.write('WAVE', 8); buf.write('fmt ', 12); buf.writeUInt32LE(fmtSize, 16);
+    buf.writeUInt16LE(extensible ? 0xFFFE : tag, 20); buf.writeUInt16LE(1, 22); buf.writeUInt32LE(44100, 24); buf.writeUInt32LE(44100 * bytes, 28); buf.writeUInt16LE(bytes, 32); buf.writeUInt16LE(bits, 34);
+    if (extensible) { buf.writeUInt16LE(22, 36); buf.writeUInt16LE(bits, 38); buf.writeUInt32LE(4, 40); buf.writeUInt16LE(tag, 44); }
+    const d = 20 + fmtSize; buf.write('data', d); buf.writeUInt32LE(n * bytes, d + 4);
+    [0.5, -0.25, 0.125].forEach((v, i) => write(buf, d + 8 + i * bytes, v)); return buf;
+  };
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'st-wav-'));
+  for (const [name, buf] of [['i32x', mk(true, 1, 32, (b, o, v) => b.writeInt32LE(Math.round(v * 2147483648), o))], ['i32', mk(false, 1, 32, (b, o, v) => b.writeInt32LE(Math.round(v * 2147483648), o))], ['f32', mk(false, 3, 32, (b, o, v) => b.writeFloatLE(v, o))], ['f32x', mk(true, 3, 32, (b, o, v) => b.writeFloatLE(v, o))]]) {
+    const f = path.join(dir, `${name}.wav`); writeFileSync(f, buf); const r = readWav(f);
+    assert.deepEqual(Array.from(r.samples), [0.5, -0.25, 0.125], name); assert.equal(r.sampleRate, 44100);
+  }
 });

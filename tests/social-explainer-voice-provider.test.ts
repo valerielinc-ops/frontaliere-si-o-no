@@ -9,6 +9,7 @@ import synthesize, { planScript } from '../scripts/social-video/lib/tts-provider
 import { resolveConfig } from '../scripts/social-video/lib/tts-providers/supertonic/config.mjs';
 import { readWav } from '../scripts/social-video/lib/tts-providers/supertonic/audio.mjs';
 import { ModelError } from '../scripts/social-video/lib/tts-providers/supertonic/model.mjs';
+import { PraatError } from '../scripts/social-video/lib/tts-providers/supertonic/praat.mjs';
 
 const SR = 44100;
 function fakeEngine({ failOn } = {}) {
@@ -45,7 +46,7 @@ test('provider: contratto del kit, ritmo, pause, mappa e file su disco', async (
   assert.ok(Math.abs(wav.samples.length / SR * 1000 - res.durationMs) < 5);
   assert.equal(res.scenes.length, 3); for (let i = 1; i < 3; i++) assert.ok(res.scenes[i].startMs > res.scenes[i - 1].endMs, 'pausa fra scene');
   const d = res.diagnostics;
-  assert.ok(d.wpmShown >= 165 && d.wpmShown <= 185, `ritmo ${d.wpmShown}`);
+  assert.equal(d.pace.wpm, 155); assert.equal(d.pace.auto, true); assert.ok(Math.abs(d.wpmShown - d.pace.wpm) <= 8, `ritmo ${d.wpmShown} contro obiettivo ${d.pace.wpm}`); assert.deepEqual(d.warnings, []);
   assert.deepEqual(res.speech[1].shown.slice(0, 2), ['Primo:', 'Chiasso']); assert.ok(res.speech[1].spoken.includes('Chiàsso Brògeda'));
   assert.equal(res.speech[1].tokens.find((t) => t.spoken === 'cinque').shownIndex, 5);
   const j = JSON.parse(readFileSync(path.join(outDir, 'voice-supertonic.json'), 'utf8')); assert.equal(j.units.length, d.units.length);
@@ -71,12 +72,26 @@ test('provider: con più prese la trascrizione è la condizione di scelta (la pr
 });
 
 test('provider: errori espliciti, nessun ripiego', async () => {
-  const cfg = { voice: { direction: { params: { takes: 1, asrTakes: 1 } } } };
+  const cfg = { voice: { direction: { params: { takes: 1, asrTakes: 1, intonation: { engine: 'none' } } } } };
   await assert.rejects(synthesize(SEGS, { outDir: tmp(), config: cfg, deps: { engine: fakeEngine({ failOn: (t) => /Chiasso Brogeda|Chiàsso Brògeda/u.test(t) }), transcribe: heardPerfect } }), /ORT ha fallito/u);
   await assert.rejects(synthesize([{ index: 0, text: 'Vale § 5 al mese' }], { outDir: tmp(), config: cfg, deps: { engine: fakeEngine(), transcribe: heardPerfect } }), /non supportato/u);
   await assert.rejects(synthesize(SEGS, { outDir: tmp(), voiceId: 'Z9', config: cfg, deps: { engine: fakeEngine() } }), /sconosciuta/u);
   await assert.rejects(synthesize([], { outDir: tmp(), deps: { engine: fakeEngine() } }), /nessun testo/u);
   await assert.rejects(synthesize(SEGS, { outDir: tmp(), env: { SUPERTONIC_MODEL_DIR: path.join(tmp(), 'vuota'), SUPERTONIC_OFFLINE: '1' }, config: cfg }), (e) => e instanceof ModelError && e.code === 'MISSING');
-  const noAsr = { voice: { direction: { params: { takes: 2, asrTakes: 2 } } } };
+  const noAsr = { voice: { direction: { params: { takes: 2, asrTakes: 2, intonation: { engine: 'none' } } } } };
   await assert.rejects(synthesize(SEGS, { outDir: tmp(), env: { SUPERTONIC_ASR_MODULE: '/non/esiste.mjs' }, config: noAsr, deps: { engine: fakeEngine() } }), /ASR/u);
+});
+
+test('provider: intonazione Praat di default — chiamata una volta sul parlato intero; se Praat manca o fallisce, errore e nessun file', async () => {
+  const cfgP = { voice: { direction: { params: { takes: 1, asrTakes: 1 } } } };
+  let calls = 0; let seenBin = null; let ensured = 0;
+  const outDir = tmp();
+  const res = await synthesize(SEGS, { outDir, config: cfgP, deps: { engine: fakeEngine(), transcribe: heardPerfect, ensurePraat: async () => { ensured++; return { bin: '/finto/praat' }; }, expandPitch: async (x, sr, o) => { calls++; seenBin = o.bin; assert.equal(o.factor, 1.25); assert.equal(o.floor, 70); assert.equal(o.ceil, 450); return x.map((v) => v * 0.5); } } });
+  assert.equal(calls, 1); assert.equal(ensured, 1); assert.equal(seenBin, '/finto/praat'); assert.ok(res.durationMs > 0);
+  const missing = tmp();
+  await assert.rejects(synthesize(SEGS, { outDir: missing, config: cfgP, deps: { engine: fakeEngine(), transcribe: heardPerfect, ensurePraat: async () => { throw new PraatError('Praat assente', 'MISSING'); } } }), /Praat assente/u);
+  assert.ok(!existsSync(path.join(missing, 'voice-supertonic.wav')));
+  const failed = tmp();
+  await assert.rejects(synthesize(SEGS, { outDir: failed, config: cfgP, deps: { engine: fakeEngine(), transcribe: heardPerfect, ensurePraat: async () => ({ bin: 'x' }), expandPitch: async () => { throw new PraatError('boom', 'RUN'); } } }), /boom/u);
+  assert.ok(!existsSync(path.join(failed, 'voice-supertonic.wav')));
 });

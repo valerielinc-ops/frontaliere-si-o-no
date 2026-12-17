@@ -106,9 +106,22 @@ ripieghi: modello mancante o con hash sbagliato, errore del runtime o dell'ASR =
   `41'834`, `5,3%`), date, orari, franchi, sigle e luoghi difficili, con la mappa verso le
   parole mostrate. Un nome o una sigla da dire a modo si aggiunge a `DEFAULT_LEXICON`.
 - **Regia** (`lib/tts-providers/supertonic/direction.mjs`): unità e ruoli (`hook`, `q`, `lead`,
-  `key`, `punch`, `cta`, `body`), pause e ritmo sul bersaglio 165–185 parole/min. Le prese
-  (`takes`) sono deterministiche (stesso testo + stessa configurazione = stesso audio) e si
-  sceglie con la trascrizione (`lib/asr.mjs`, una sola chiamata) come condizione.
+  `key`, `punch`, `cta`, `body`); le unità di al più 3 parole («Terzo:») si uniscono alla
+  successiva; velocità per frase al massimo 1,4. Le prese (`takes`) sono deterministiche
+  (stesso testo + stessa configurazione = stesso audio) e si sceglie con la trascrizione
+  (`lib/asr.mjs`, una sola chiamata) come condizione.
+- **Ritmo adattivo**: la voce non corre senza motivo. Il ritmo obiettivo (parole mostrate al
+  minuto, pause comprese) è il più lento fra 155 e 172 che tiene il video finito sotto 58 s
+  (`wpmRange`, `maxVideoSec`, `videoOverheadSec` = ciò che il kit aggiunge alla voce);
+  `targetWpm` numerico lo disattiva. Se nemmeno a 172 entra, la diagnosi lo dice e la
+  durata massima del kit blocca il video.
+- **Ritrascrizione**: ogni parola attesa vale con la forma MOSTRATA o con quella PARLATA,
+  anche fusa o spezzata («SSN» = «esse esse enne», «LAMal» = «la mal», «64» =
+  «sessantaquattro»), sia nella scelta delle prese sia nel controllo bloccante sul video
+  (`lib/forms-match.mjs`). Soglia 90% invariata, nessuna parola esclusa dal conteggio: una
+  parola sbagliata davvero, sigle comprese, abbassa il punteggio. Sigle: `ASL`, `IRPEF`,
+  `INPS`, `TILO` come parole; `SSN`, `AVS`, `LPP` sillabate (tabella in
+  `tests/social-explainer-voice-forms.test.ts`).
 - **Configurazione**: blocco `voice` di `config/explainer.json` (voce M1–M5/F1–F5, `level`
   `espressiva|molto-espressiva`, `steps`, `takes`, `targetWpm`, `roles`, `pauses`,
   `intonation`…), validato da `lib/config.mjs` all'avvio. `direction.version` deve essere
@@ -135,9 +148,17 @@ ripieghi: modello mancante o con hash sbagliato, errore del runtime o dell'ASR =
   disattivabile ed è verificato dal controllo bloccante sul DOM. Non ridistribuire i pesi.
 - **Codice del motore** (derivato dagli esempi Supertone): MIT; la nota di copyright resta in
   testa a `lib/tts-providers/supertonic/engine.mjs`.
-- **Praat** (se la regia usa `intonation.engine: "praat"`): GPL-3. Si usa come **eseguibile
-  separato, non distribuito**: scaricato in `.cache` con verifica di hash, mai nel repository
-  né nel pacchetto. Il kit lo invoca come processo esterno e non ne include il codice.
+- **Praat 7.0.03** (`intonation.engine: "praat"`, predefinito; `"none"` solo per test: la voce
+  che esce non è quella approvata): GPL-3. Si usa come **eseguibile separato, non
+  distribuito**: `praat-manifest.json` fissa URL ufficiali e SHA-256 (archivio e binario), il
+  binario va in `.cache/supertonic-3/praat-7.0.03/`, mai nel repository né in un artifact.
+  Il kit lo invoca come processo esterno e non ne include il codice. In CI
+  (`GITHUB_ACTIONS`) lo scarica da github.com con verifica dell'hash; **in locale il fetch
+  diretto è vietato dalle regole del workspace**: se manca in cache l'errore spiega il
+  comando `gh release download v7.0.03 --repo praat/praat.github.io --pattern <file>` (poi
+  estrarre in cache, oppure `PRAAT_BIN=/percorso/Praat`). Senza Praat non si produce nessuna
+  voce (nessun ripiego). Il verificatore della cache (`tools/verify-model-cache.mjs`) controlla
+  modello e Praat.
 - `onnxruntime-node` (MIT) scarica a `npm ci` i binari nativi della propria piattaforma:
   `npm ci --prefix scripts/social-video` non va eseguito con `--ignore-scripts`.
 

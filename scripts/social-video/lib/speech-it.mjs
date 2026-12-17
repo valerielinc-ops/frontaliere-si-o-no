@@ -17,7 +17,7 @@ const LETTERS = { A: 'a', B: 'bi', C: 'ci', D: 'di', E: 'e', F: 'effe', G: 'gi',
 /** Sigle e nomi da dire a modo. Chiave = parola esatta (maiuscole comprese), senza punteggiatura. Valore = come si pronuncia. */
 export const DEFAULT_LEXICON = {
   // sigle lette come parola
-  IRPEF: 'irpef', INPS: 'inps', INAIL: 'inail', IVA: 'iva', TILO: 'tilo', ISEE: 'isee', FIFA: 'fifa', NAF: 'naf', SEM: 'sem', LAMal: 'la mal', LAINS: 'la ins', LAA: 'elle a a',
+  ASL: 'asl', IRPEF: 'irpef', INPS: 'inps', INAIL: 'inail', IVA: 'iva', TILO: 'tilo', ISEE: 'isee', FIFA: 'fifa', NAF: 'naf', SEM: 'sem', LAMal: 'la mal', LAINS: 'la ins', LAA: 'elle a a',
   // sigle sillabate (anche quelle che la regola generale sillaberebbe: qui l'eccezione è esplicita)
   AVS: 'a vu esse', LPP: 'elle pi pi', AI: 'a i', AD: 'a di', UE: 'u e', CCT: 'ci ci ti', AFC: 'a effe ci', UFAS: 'ufas', SUVA: 'suva',
   // valuta
@@ -97,7 +97,7 @@ function spellAcronym(core, sep) { return [...core].map((c) => LETTERS[c] ?? c.t
 
 function wordCore(core, opts, ctx) {
   const lex = opts.lexicon;
-  const el = /^(\p{L}{1,4}['’])(\d.*)$/u.exec(core); // l'80% → l' + ottanta per cento
+  const el = /^(\p{L}{1,5}['’])(\d.*|\p{Lu}{2,6})$/u.exec(core); // l'80% → l' + ottanta per cento; dell'AVS → dell' + a vu esse
   if (el && !Object.hasOwn(lex, core)) return `${el[1]}${wordCore(el[2], opts, ctx)}`.replace(/(['’])\s+/u, '$1');
   if (Object.hasOwn(lex, core)) return lex[core];
   const num = numericCore(core, ctx);

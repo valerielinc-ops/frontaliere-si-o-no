@@ -1,6 +1,7 @@
 // Controlli bloccanti del contratto «explainer-v1». Le funzioni di calcolo sono
 // PURE (testabili senza rete né Chrome); i «run*» chiamano ffmpeg/HyperFrames.
 import { transcriptCoverage, normToken, tokenize } from './align.mjs';
+import { matchForms } from './forms-match.mjs';
 import { CARD } from './scenes.mjs';
 import { detectSilences, grayFrames, isFaststart, measureLoudness, probe } from './media.mjs';
 import { runHyperframes } from './hf.mjs';
@@ -151,9 +152,17 @@ export function checkFlashes(stats) {
   return mkCheck('lampeggi', stats.worstPerSec <= LIMITS.flashesPerSecMax * 2, `massimo ${stats.worstPerSec} salti di luminanza in 1 s (limite ${LIMITS.flashesPerSecMax * 2})`, { worst: stats.worstPerSec });
 }
 
-export function checkTranscription(scriptWordsNorm, transcript) {
-  const t = (transcript ?? []).map((w) => normToken(w.text)).filter(Boolean);
-  const cov = transcriptCoverage(scriptWordsNorm, t);
+export function checkTranscription(expected, transcript) {
+  // l'ASR scrive «80%» dove il copione dice «80 per cento»: il simbolo vale le due parole dette
+  const t = (transcript ?? []).flatMap((w) => (/%/u.test(String(w.text)) ? [normToken(w.text), 'per', 'cento'] : [normToken(w.text)])).filter(Boolean);
+  // parole attese con PIÙ forme valide (mostrata o parlata, anche fusa o spezzata): «SSN» = «esse esse enne», «LAMal» = «la mal»
+  if (expected.length && typeof expected[0] === 'object') {
+    const { matched, count } = matchForms(expected, t);
+    const ratio = expected.length ? count / expected.length : 1;
+    const missed = expected.filter((_, i) => !matched[i]).map((x) => x.shown ?? x.alts[0].join(' '));
+    return mkCheck('ritrascrizione', ratio >= LIMITS.asrMinCoverage, `${round(ratio * 100, 1)}% delle parole ritrovate (minimo ${LIMITS.asrMinCoverage * 100}%)${missed.length ? `; non ritrovate: ${missed.slice(0, 12).join(', ')}` : ''}`, { coverage: ratio, missed });
+  }
+  const cov = transcriptCoverage(expected, t);
   const ratio = typeof cov === 'number' ? cov : cov.coverage ?? cov.ratio ?? 0;
   return mkCheck('ritrascrizione', ratio >= LIMITS.asrMinCoverage, `${round(ratio * 100, 1)}% delle parole ritrovate (minimo ${LIMITS.asrMinCoverage * 100}%)`, { coverage: ratio });
 }

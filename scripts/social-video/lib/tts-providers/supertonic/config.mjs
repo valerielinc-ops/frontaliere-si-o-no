@@ -3,9 +3,12 @@ import { LEVELS, PAUSES, ROLES } from './direction.mjs';
 
 export const DEFAULTS = Object.freeze({
   level: 'molto-espressiva', steps: 12, takes: 6, minTakes: 3, takeBudgetAudioSec: 240, asrTakes: 6, threads: 4, noise: 1,
-  targetWpm: 175, wpmWindow: [165, 185], rhythmTolerance: 0.06,
+  // ritmo: `targetWpm: null` = automatico, il più lento di `wpmRange` che tiene il video finito sotto `maxVideoSec`
+  // (`videoOverheadSec` = ciò che il kit aggiunge alla voce: attacco 0,3 s + coda 1,3 s + bordi della voce + margine); un numero fisso lo disattiva
+  targetWpm: null, wpmRange: [155, 172], maxVideoSec: 58, videoOverheadSec: 1.75, wpmWindow: [150, 177], rhythmTolerance: 0.06,
   selection: { f0: 0.6, sim: 0.25, dur: 0.15 }, // pesi della scelta fra le prese: intonazione, trascrizione, vicinanza alla durata target
   accentRoles: ['key'], language: 'it', seedSalt: 0,
+  mergeMinWords: 3, rescalePauses: true, lexicon: {}, keepPreIntonation: false, keepTakes: false, // solo diagnosi: salva anche il parlato prima di Praat
   sceneGapSec: 0.28, leadSec: 0.12, tailSec: 0.35,
 });
 export const SUPPORTED_VOICES = ['M1', 'M2', 'M3', 'M4', 'M5', 'F1', 'F2', 'F3', 'F4', 'F5'];
@@ -56,12 +59,18 @@ function validate(c) {
   if (!(Number.isInteger(c.minTakes) && c.minTakes >= 1 && c.minTakes <= c.takes)) bad('minTakes intero 1–takes');
   if (!(c.takeBudgetAudioSec >= 30)) bad('takeBudgetAudioSec ≥ 30');
   if (!(Number.isInteger(c.asrTakes) && c.asrTakes >= 1 && c.asrTakes <= c.takes)) bad('asrTakes 1–takes');
-  if (!(c.targetWpm >= 120 && c.targetWpm <= 230)) bad('targetWpm 120–230');
-  if (!(c.wpmWindow[0] < c.wpmWindow[1])) bad('wpmWindow');
-  if (!(c.targetWpm >= c.wpmWindow[0] && c.targetWpm <= c.wpmWindow[1])) bad('targetWpm fuori da wpmWindow');
+  if (!Number.isInteger(c.mergeMinWords) || c.mergeMinWords < 0 || c.mergeMinWords > 6) bad('mergeMinWords intero 0–6');
+  if (c.targetWpm !== null && !(c.targetWpm >= 120 && c.targetWpm <= 230)) bad('targetWpm null (automatico) oppure 120–230');
+  if (!Array.isArray(c.wpmWindow) || !(c.wpmWindow[0] < c.wpmWindow[1])) bad('wpmWindow');
+  if (!Array.isArray(c.wpmRange) || !(c.wpmRange[0] >= 120 && c.wpmRange[0] < c.wpmRange[1] && c.wpmRange[1] <= 230)) bad('wpmRange [min,max] fra 120 e 230');
+  if (c.targetWpm !== null && !(c.targetWpm >= c.wpmWindow[0] && c.targetWpm <= c.wpmWindow[1])) bad('targetWpm fuori da wpmWindow');
+  if (c.targetWpm === null && !(c.wpmRange[0] >= c.wpmWindow[0] && c.wpmRange[1] <= c.wpmWindow[1])) bad('wpmRange fuori da wpmWindow');
+  if (!(c.maxVideoSec >= 30 && c.maxVideoSec <= 59)) bad('maxVideoSec 30–59');
+  if (!(c.videoOverheadSec >= 1 && c.videoOverheadSec <= 5)) bad('videoOverheadSec 1–5');
   if (!Array.isArray(c.styleMix) || !c.styleMix.length) bad('styleMix');
   for (const p of c.styleMix) { if (!SUPPORTED_VOICES.includes(p.voice) || !(p.weight > 0)) bad(`styleMix voce/peso: ${JSON.stringify(p)}`); }
   if (!(c.intonation.factor >= 1 && c.intonation.factor <= 1.6)) bad('intonation.factor 1–1,6');
-  if (!['psola-js', 'none'].includes(c.intonation.engine)) bad('intonation.engine psola-js|none');
+  if (!['praat', 'none'].includes(c.intonation.engine)) bad('intonation.engine praat|none');
+  if (!(c.intonation.floor >= 40 && c.intonation.floor < c.intonation.ceil && c.intonation.ceil <= 800)) bad('intonation.floor/ceil (Hz) incoerenti');
   for (const [r, d] of Object.entries(c.roles)) { if (!(d.rate > 0.3 && d.rate < 3) || !(d.speed[0] >= 0.7 && d.speed[1] <= 2 && d.speed[0] < d.speed[1])) bad(`ruolo ${r}`); }
 }

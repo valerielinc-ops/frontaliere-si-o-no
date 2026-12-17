@@ -9,11 +9,12 @@ import { pathToFileURL } from 'node:url';
 import { toSpeech } from '../speech-it.mjs';
 import { ensureModel, MANIFEST } from './supertonic/model.mjs';
 import { SupertonicEngine } from './supertonic/engine.mjs';
-import { splitUnits, roleOf, pauseKind, engineText, planRhythm, DIRECTION_VERSION } from './supertonic/direction.mjs';
+import { splitUnits, mergeShortUnits, roleOf, pauseKind, engineText, planRhythm, chooseWpm, DIRECTION_VERSION } from './supertonic/direction.mjs';
 import { resolveConfig } from './supertonic/config.mjs';
 import { concat, longestInternalGap, peak, silence, trim, writeWav16 } from './supertonic/audio.mjs';
-import { estimateF0, expandIntonation, f0Stats } from './supertonic/psola.mjs';
-import { similarityAligned } from './supertonic/compare.mjs';
+import { estimateF0, f0Stats } from './supertonic/f0.mjs';
+import { ensurePraat, expandPitch } from './supertonic/praat.mjs';
+import { similarityAlignedForms, unitFormItems } from './supertonic/compare.mjs';
 
 export const PROVIDER = 'supertonic';
 export const ORT_VERSION = '1.31.1';
@@ -44,8 +45,8 @@ export function planScript(segments, cfg, lexicon) {
   const segs = normalizeSegments(segments); const units = [];
   segs.forEach((seg, si) => {
     const type = seg.type ?? (si === 0 ? 'hook' : si === segs.length - 1 ? 'outro' : 'free');
-    const sp = toSpeech(seg.text, { lexicon });
-    const us = splitUnits(sp);
+    const sp = toSpeech(seg.text, { lexicon: { ...(cfg.lexicon ?? {}), ...(lexicon ?? {}) } });
+    const us = mergeShortUnits(splitUnits(sp), cfg.mergeMinWords);
     us.forEach((u, i) => {
       const role = roleOf(u, i, us.length, { type: type === 'hook' ? 'hook' : SEGMENT_TYPES_END.has(type) ? type : 'free', first: i === 0 && si === 0, last: i === us.length - 1 && (si === segs.length - 1 || SEGMENT_TYPES_END.has(type)) });
       const kind = pauseKind(u.text);
@@ -77,6 +78,9 @@ export default async function synthesize(segments, { voiceId, outDir, env = proc
     const ort = deps.ort ?? await loadOrt();
     engine = await SupertonicEngine.create({ ort, modelDir: model.dir, threads: Number(env.SUPERTONIC_THREADS ?? cfg.threads) });
   }
+  // Praat (eseguibile separato) si risolve PRIMA della sintesi lunga: se manca o ha l'hash sbagliato si sa subito, e non c'è ripiego
+  const usePraat = cfg.intonation.engine === 'praat' && cfg.intonation.factor > 1;
+  const praat = usePraat ? await (deps.ensurePraat ?? ensurePraat)({ cacheDir: cfg.modelDir ?? env.SUPERTONIC_MODEL_DIR, env, fetchImpl: deps.fetch, log }) : null;
   tick('load', t);
   const style = engine.mixStyle(cfg.styleMix.map((p) => ({ voice: p.voice, weight: p.weight })));
   const sr = engine.sampleRate;
@@ -86,7 +90,9 @@ export default async function synthesize(segments, { voiceId, outDir, env = proc
   const rolesPerUnit = units.map((u) => cfg.roles[u.role]);
   const pauseBefore = units.map((u, i) => (i === 0 ? 0 : u.pauseBefore)); const pauseAfter = units.map((u, i) => (i === units.length - 1 ? 0 : u.pauseAfter + (u.lastInScene ? cfg.sceneGapSec : 0)));
   const naturalPred = []; for (const u of units) naturalPred.push(await engine.predictDuration(u.engineText, style, cfg.language));
-  const plan = planRhythm(units, rolesPerUnit, { targetWpm: cfg.targetWpm, pauseBefore, pauseAfter, natural: naturalPred });
+  // ritmo obiettivo: automatico = il più lento fra wpmRange che tiene il video sotto maxVideoSec (vedi chooseWpm)
+  const pace = chooseWpm(units.reduce((a, u) => a + u.shown, 0), cfg);
+  const plan = planRhythm(units, rolesPerUnit, { targetWpm: pace.wpm, pauseBefore, pauseAfter, natural: naturalPred });
 
   // numero di prese deterministico dal copione: il costo cresce con (prese × durata); oltre il budget si scende fino a `minTakes`
   const nTakes = Math.max(Math.min(cfg.minTakes, cfg.takes), Math.min(cfg.takes, Math.floor(cfg.takeBudgetAudioSec / plan.total)));
@@ -139,12 +145,18 @@ export default async function synthesize(segments, { voiceId, outDir, env = proc
     const asrWav = path.join(asrDir, 'candidates.wav'); writeWav16(asrWav, concat(parts), sr);
     const words = await transcribe(asrWav, { dir: asrDir, language: cfg.language, env, engine: cfg.asrEngine });
     if (!Array.isArray(words) || !words.length) throw new Error('supertonic: la trascrizione delle prese non ha restituito parole');
-    const sims = similarityAligned(batch.map((b) => b.c.unit.text), words.map((w) => w.text).join(' '));
+    // ogni parola vale con la forma parlata o con quella mostrata («esse esse enne» / «SSN», «la mal» / «LAMal»): vedi forms-match.mjs
+    const sims = similarityAlignedForms(batch.map((b) => unitFormItems(b.c.unit.tokens, b.c.unit.shownWords)), words.map((w) => w.text).join(' '));
     batch.forEach((b, k) => { b.x.sim = sims[k]; });
     diagnosticsAsr = { words: words.length, takes: batch.length, audioSec: r3(batch.reduce((a, b) => a + b.x.w.length / sr + GAP, 0.6)) };
   }
   tick('asr', t);
 
+  if (cfg.keepTakes) { // solo diagnosi: tutte le prese su disco con le loro misure
+    const td = path.join(outDir, 'takes'); mkdirSync(td, { recursive: true }); const meta = [];
+    cands.forEach((c, i) => c.takes.forEach((x, k) => { const f = `u${i}-t${k}.wav`; writeWav16(path.join(td, f), x.w, sr); meta.push({ file: f, unit: i, take: k, seed: x.seed, dur: x.dur, f0sd: x.f0sd, f0voiced: x.f0voiced, peak: x.peak, gap: x.gap, durDev: x.durDev, ok: x.ok, sim: x.sim ?? null, speed: c.speed }); }));
+    writeFileSync(path.join(td, 'takes.json'), JSON.stringify(meta));
+  }
   // scelta della presa: la trascrizione è la condizione, poi intonazione/durata
   const chosen = [];
   for (const c of cands) {
@@ -162,7 +174,7 @@ export default async function synthesize(segments, { voiceId, outDir, env = proc
   const gaps = cands.map((c, i) => (i === 0 ? 0 : Math.max(0.04, pauseBefore[i] + pauseAfter[i - 1])));
   const speechSum = chosen.reduce((a, x) => a + x.w.length / sr, 0); const gapSum = gaps.reduce((a, b) => a + b, 0);
   const totalShownWords = units.reduce((a, u) => a + u.shown, 0);
-  const gapScale = gapSum > 0 ? clamp((60 * totalShownWords / cfg.targetWpm - speechSum) / gapSum, 0.35, 1.8) : 1;
+  const gapScale = gapSum > 0 && cfg.rescalePauses ? clamp((60 * totalShownWords / pace.wpm - speechSum) / gapSum, 0.35, 1.8) : 1;
   const lead = silence(cfg.leadSec, sr); parts.push(lead); pos += lead.length;
   cands.forEach((c, i) => {
     if (i > 0) { const g = silence(gaps[i] * gapScale, sr); parts.push(g); pos += g.length; }
@@ -171,7 +183,8 @@ export default async function synthesize(segments, { voiceId, outDir, env = proc
   });
   let voice = concat(parts);
   t = Date.now();
-  if (cfg.intonation.engine === 'psola-js' && cfg.intonation.factor > 1) voice = expandIntonation(voice, sr, cfg.intonation.factor);
+  if (praat && cfg.keepPreIntonation) writeWav16(path.join(outDir, 'voice-supertonic.pre-intonation.wav'), voice, sr);
+  if (praat) voice = await (deps.expandPitch ?? expandPitch)(voice, sr, { ...cfg.intonation, bin: praat.bin });
   tick('intonation', t);
   const tailPad = silence(cfg.tailSec, sr); voice = concat([voice, tailPad]);
   const pk = peak(voice); if (pk > 0.97) voice = voice.map((v) => (v * 0.97) / pk);
@@ -188,15 +201,16 @@ export default async function synthesize(segments, { voiceId, outDir, env = proc
   const f0 = f0Stats(estimateF0(voice, sr).f0);
   const wpmShown = totalShown / speechWindow * 60;
   const warnings = [];
+  if (!pace.fits) warnings.push(`il video non entra in ${cfg.maxVideoSec} s nemmeno a ${pace.wpm} parole/min (serve ${pace.needWpm}): stima ${pace.estVideoSec} s`);
   if (wpmShown < cfg.wpmWindow[0] || wpmShown > cfg.wpmWindow[1]) warnings.push(`ritmo ${Math.round(wpmShown)} parole/min fuori da ${cfg.wpmWindow.join('–')}`);
   const lowSim = chosen.filter((x) => (x.sim ?? 1) < 0.8).length; if (lowSim) warnings.push(`${lowSim} unità con trascrizione < 80%`);
   const cpu = process.cpuUsage(cpu0);
   const diagnostics = {
     direction: DIRECTION_VERSION, level: cfg.level, styleMix: cfg.styleMix, steps: cfg.steps, takes: nTakes, takesConfigured: cfg.takes, asrTakes, intonation: cfg.intonation,
-    gapScale: r3(gapScale), wpmShown: Math.round(wpmShown * 10) / 10, wpmSpoken: Math.round(totalSpoken / speechWindow * 600) / 10, f0SdSemitones: r3(f0.sdSemitones), durationSec: r3(durSec),
+    pace, gapScale: r3(gapScale), wpmShown: Math.round(wpmShown * 10) / 10, wpmSpoken: Math.round(totalSpoken / speechWindow * 600) / 10, f0SdSemitones: r3(f0.sdSemitones), durationSec: r3(durSec),
     timingMs: { ...timing, total: Date.now() - t0 }, cpuSec: r3((cpu.user + cpu.system) / 1e6), threads: Number(env.SUPERTONIC_THREADS ?? cfg.threads), onnxruntime: ORT_VERSION, modelRevision: MANIFEST.revision,
     warnings, asr: diagnosticsAsr,
-    units: cands.map((c, i) => ({ role: c.unit.role, text: c.unit.text, speed: r3(c.speed), targetSec: r3(c.target), durSec: r3(chosen[i].w.length / sr), seed: chosen[i].seed, sim: chosen[i].sim === undefined ? null : r3(chosen[i].sim), f0sd: r3(chosen[i].f0sd), probes: c.probes })),
+    units: cands.map((c, i) => ({ startSec: r3(timeline[i].start), endSec: r3(timeline[i].end), role: c.unit.role, text: c.unit.text, speed: r3(c.speed), targetSec: r3(c.target), durSec: r3(chosen[i].w.length / sr), seed: chosen[i].seed, sim: chosen[i].sim === undefined ? null : r3(chosen[i].sim), f0sd: r3(chosen[i].f0sd), probes: c.probes })),
   };
   writeFileSync(path.join(outDir, 'voice-supertonic.json'), `${JSON.stringify({ scenes: sceneTimes, ...diagnostics }, null, 1)}\n`);
   return {

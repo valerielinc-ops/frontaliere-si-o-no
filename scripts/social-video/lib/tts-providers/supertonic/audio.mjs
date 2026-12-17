@@ -11,17 +11,17 @@ export function encodeWav16(samples, sampleRate) {
 }
 export const writeWav16 = (file, samples, sr) => writeFileSync(file, encodeWav16(samples, sr));
 
-/** Legge WAV PCM16 o float32 (mono o stereo → mono). */
+/** Legge WAV PCM16, PCM32 o float32 (mono o stereo → mono). */
 export function readWav(file) {
   const b = readFileSync(file); let off = 12; let fmt = null;
   while (off + 8 <= b.length) {
     const id = b.toString('ascii', off, off + 4); const size = b.readUInt32LE(off + 4);
-    if (id === 'fmt ') fmt = { tag: b.readUInt16LE(off + 8), ch: b.readUInt16LE(off + 10), sr: b.readUInt32LE(off + 12), bits: b.readUInt16LE(off + 22) };
+    if (id === 'fmt ') fmt = { tag: (b.readUInt16LE(off + 8) === 0xFFFE && size >= 26) ? b.readUInt16LE(off + 8 + 24) : b.readUInt16LE(off + 8), ch: b.readUInt16LE(off + 10), sr: b.readUInt32LE(off + 12), bits: b.readUInt16LE(off + 22) };
     if (id === 'data') {
       const bytes = fmt.bits / 8; const frames = Math.floor(Math.min(size, b.length - off - 8) / (bytes * fmt.ch)); const x = new Float32Array(frames);
       for (let i = 0; i < frames; i++) {
         let a = 0;
-        for (let c = 0; c < fmt.ch; c++) { const p = off + 8 + (i * fmt.ch + c) * bytes; a += fmt.bits === 16 ? b.readInt16LE(p) / 32768 : fmt.bits === 32 && fmt.tag === 3 ? b.readFloatLE(p) : NaN; }
+        for (let c = 0; c < fmt.ch; c++) { const p = off + 8 + (i * fmt.ch + c) * bytes; a += fmt.bits === 16 ? b.readInt16LE(p) / 32768 : fmt.bits === 24 && fmt.tag === 1 ? b.readIntLE(p, 3) / 8388608 : fmt.bits === 32 && fmt.tag === 3 ? b.readFloatLE(p) : fmt.bits === 32 && fmt.tag === 1 ? b.readInt32LE(p) / 2147483648 : NaN; }
         x[i] = a / fmt.ch;
       }
       return { samples: x, sampleRate: fmt.sr };

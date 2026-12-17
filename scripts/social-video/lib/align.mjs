@@ -154,6 +154,7 @@ export function alignWords(script, timed, { duration, silences = [], snap = 0.4 
  */
 export function alignSpoken(shown, speech, timed, opts) {
   const items = [];
+  const forms = []; // una parola attesa per «gruppo» di parole parlate della stessa parola mostrata: forme valide = mostrata o parlata
   const sceneIds = [...new Set(shown.map((w) => w.scene))];
   for (const sc of sceneIds) {
     const sp = speech.find((x) => x.index === sc);
@@ -161,14 +162,18 @@ export function alignSpoken(shown, speech, timed, opts) {
     const inScene = shown.filter((w) => w.scene === sc);
     const base = inScene[0].idx;
     const seen = new Set();
+    let run = null; // gruppo corrente: parole parlate consecutive della stessa parola mostrata
+    const flush = () => { if (run) { forms.push({ alts: [...(run.first ? [[normToken(inScene[run.shownIndex].text)]] : []), run.spoken].filter((a) => a.length && a.every(Boolean)), shown: inScene[run.shownIndex].text }); run = null; } };
     for (const tok of sp.tokens) {
       if (tok.shownIndex >= inScene.length) throw new Error(`speech: shownIndex ${tok.shownIndex} fuori dalla scena ${sc} (${inScene.length} parole)`);
+      if (!run || run.shownIndex !== tok.shownIndex) { flush(); run = { shownIndex: tok.shownIndex, first: !seen.has(tok.shownIndex), spoken: [] }; }
       seen.add(tok.shownIndex);
       for (const part of String(tok.spoken).split(/\s+/u).filter(Boolean)) {
         const norm = normToken(part);
-        if (norm) items.push({ text: part, norm, scene: sc, shown: base + tok.shownIndex });
+        if (norm) { items.push({ text: part, norm, scene: sc, shown: base + tok.shownIndex }); run.spoken.push(norm); }
       }
     }
+    flush();
     for (let k = 0; k < inScene.length; k++) if (!seen.has(k)) throw new Error(`speech: la parola mostrata «${inScene[k].text}» (scena ${sc}) non ha nessuna parola parlata`);
   }
   const al = alignWords(items, timed, opts);
@@ -180,7 +185,7 @@ export function alignSpoken(shown, speech, timed, opts) {
     else { cur.start = Math.min(cur.start, w.start); cur.end = Math.max(cur.end, w.end); if (w.how === 'match') cur.how = 'match'; }
   });
   const words = shown.map((w) => { const r = byShown.get(w.idx); return { text: w.text, scene: w.scene, start: r.start, end: r.end, how: r.how }; });
-  return { words, stats: al.stats, spokenNorms: items.map((i) => i.norm) };
+  return { words, stats: al.stats, spokenNorms: items.map((i) => i.norm), forms };
 }
 
 export function speechSegments(silences, duration, minSpeech = 0.12) {

@@ -23,10 +23,10 @@
         "asrTakes": 6,
         "threads": 4,
         "noise": 1,
-        "targetWpm": 175,
+        "targetWpm": null,
         "wpmWindow": [
-          165,
-          185
+          150,
+          177
         ],
         "rhythmTolerance": 0.06,
         "roles": {
@@ -34,7 +34,7 @@
             "rate": 1.14,
             "speed": [
               0.9,
-              1.65
+              1.4
             ],
             "pauseBefore": 0
           },
@@ -42,7 +42,7 @@
             "rate": 1.02,
             "speed": [
               0.9,
-              1.65
+              1.4
             ],
             "pauseBefore": 0
           },
@@ -50,7 +50,7 @@
             "rate": 1.0,
             "speed": [
               0.9,
-              1.65
+              1.4
             ],
             "pauseBefore": 0
           },
@@ -58,7 +58,7 @@
             "rate": 0.92,
             "speed": [
               0.85,
-              1.65
+              1.4
             ],
             "pauseBefore": 0
           },
@@ -82,7 +82,7 @@
             "rate": 1.02,
             "speed": [
               0.9,
-              1.65
+              1.4
             ],
             "pauseBefore": 0.22
           }
@@ -108,9 +108,22 @@
           "dur": 0.15
         },
         "intonation": {
-          "engine": "none",
-          "factor": 1
-        }
+          "engine": "praat",
+          "factor": 1.25,
+          "floor": 70,
+          "ceil": 450
+        },
+        "mergeMinWords": 3,
+        "rescalePauses": true,
+        "lexicon": {},
+        "minTakes": 3,
+        "takeBudgetAudioSec": 240,
+        "wpmRange": [
+          155,
+          172
+        ],
+        "maxVideoSec": 58,
+        "videoOverheadSec": 1.75
       }
     }
   },
