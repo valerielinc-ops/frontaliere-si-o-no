@@ -93,6 +93,7 @@ import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/
 import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey } from './editorialContent';
 import { isSectionPageOwnedPath } from './shared/sectionPageOwnership';
 import { renderSpaTabEditorial, resolveSpaTabStaticPage, spaTabLocaleSeo } from './shared/spaTabStaticContent';
+import { isPasteLinkStaticPage, renderPasteLinkEditorial } from './shared/pasteLinkStaticContent';
 import { renderCorrectionsEditorial } from './shared/correctionsEditorial';
 import { buildCorrezioniSeo } from '../services/seo/seo-correzioni';
 import type { CorrectionsLocale } from '../services/editorialCorrections';
@@ -2073,9 +2074,6 @@ function jobboardLocaleForPath(urlPath: string): HpSeoLocale | null {
 // so there is no orphaned content to restore. Left untouched — different situation, not this class.
 const NOINDEX_CANONICAL_PATHS = new Set([
  '/servizi-partner/', '/en/partner-services/', '/de/partner-dienste/', '/fr/services-partenaires/',
- // «Incolla link» (PASTE_LINK_APPLICATION, off by default): the page is not linked and not indexed until the
- // owner switches the product on; that change removes these four paths from this set.
- '/candidati-con-un-link/', '/en/apply-with-a-link/', '/de/mit-link-bewerben/', '/fr/postuler-avec-un-lien/',
 ]);
 
 // Pages that should NOT load the SPA bundle — they serve as pure static HTML
@@ -4230,6 +4228,10 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const spaTabEditorial = spaTabId && (locale === 'it' || locale === 'en' || locale === 'de' || locale === 'fr')
  ? renderSpaTabEditorial(spaTabId, locale)
  : null;
+ // «Candidati con un link»: its own text (price, sign-in, accepted links), never the generic fallback.
+ const pasteLinkEditorial = isPasteLinkStaticPage(sourcePathForContent) && (locale === 'it' || locale === 'en' || locale === 'de' || locale === 'fr')
+ ? renderPasteLinkEditorial(locale)
+ : null;
  const authorEditorial = renderAuthorEditorial(sourcePathForContent, locale as 'it' | 'en' | 'de' | 'fr');
  if (legalPage) {
  editorialBlocks.push(...renderLegalEditorial(legalPage, locale as 'it' | 'en' | 'de' | 'fr'));
@@ -4241,6 +4243,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  editorialBlocks.push(...buildMethodologyEditorial(locale as MethodologyLocale, esc));
  } else if (spaTabEditorial) {
  editorialBlocks.push(...spaTabEditorial);
+ } else if (pasteLinkEditorial) {
+ editorialBlocks.push(...pasteLinkEditorial);
  } else if (sectionKey && SECTION_EDITORIAL[sectionKey]?.[locale]) {
  editorialBlocks.push(...SECTION_EDITORIAL[sectionKey][locale]);
  // SECTION_EDITORIAL short-circuits the `else if` chain that would

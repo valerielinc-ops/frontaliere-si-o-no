@@ -3442,7 +3442,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  // «Incolla link»: no structured data on purpose. The page sells a service for postings of other sites, which
- // are never ours to describe as JobPosting; it ships noindex until PASTE_LINK_APPLICATION is switched on.
+ // are never ours to describe as JobPosting. Title and description are the same strings the page sets at runtime
+ // (jobBoard.pasteLink.seo* in the core locales), so the crawled head and the hydrated head agree.
  pasteLinkApplication: {
  title: 'Candidati con un link a un annuncio in Svizzera',
  h1: 'Candidati a un annuncio con un link',
