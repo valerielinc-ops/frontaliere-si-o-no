@@ -75,6 +75,8 @@ import { buildBridgeBreadcrumbLd, JOBS_SECTION_LABEL } from './shared/bridgeBrea
 import { renderBridgePageProse } from './shared/bridgePageProse';
 import { getSafeDistPageTargets, isDistPathOverFilesystemLimits, isSafeDistPath } from './shared/distPathSafety';
 import { JOB_ORPHAN_NOINDEX_BRIDGE_MARKER } from './shared/jobOrphanNoindexBridgeMarker.mjs';
+import { getJobSitemapAllowlist } from './shared/buildSignals';
+import { shouldEmitLocale } from './shared/localeEmitFilter';
 import type { Locale } from '../services/i18n';
 import { SECTION_LEGACY_TI } from './shared/cantonSection';
 
@@ -392,6 +394,9 @@ export function jobOrphanBridgePlugin(
       let skippedExpiredToWorker = 0;
       let skippedFilesystemLimitPaths = 0;
       let skippedUnsafeDistPaths = 0;
+      let skippedForeignLocale = 0;
+      let skippedActiveRoute = 0;
+      const activeJobUrls = getJobSitemapAllowlist();
       const start = Date.now();
 
       for (const entry of file.orphans) {
@@ -407,6 +412,12 @@ export function jobOrphanBridgePlugin(
           skippedExpiredToWorker++;
           continue;
         }
+        // Each shard owns only its locale's pages; a foreign bridge in this
+        // dist can otherwise remove the owning shard's live URL from sitemap.
+        if (!shouldEmitLocale(entry.locale)) {
+          skippedForeignLocale++;
+          continue;
+        }
         // Reserved company-hub namespace guard (issue #2976, 5th call site) —
         // must run before path/collision checks: it depends on entry.slug /
         // entry.kind, not on dist/ state.
@@ -416,6 +427,13 @@ export function jobOrphanBridgePlugin(
         }
 
         const orphanPath = buildOrphanPath(entry);
+        // Source-level ownership covers every locale even when its HTML is
+        // absent in this shard. Compare full URLs so other canton routes keep
+        // their legitimate orphan bridges.
+        if (activeJobUrls?.has(`${BASE_URL}${orphanPath}`)) {
+          skippedActiveRoute++;
+          continue;
+        }
         if (isDistPathOverFilesystemLimits(orphanPath)) {
           skippedFilesystemLimitPaths++;
           continue;
@@ -456,7 +474,7 @@ export function jobOrphanBridgePlugin(
 
       const dur = ((Date.now() - start) / 1000).toFixed(1);
       console.log(
-        `\x1b[36m[job-orphan-bridge]\x1b[0m emitted ${emitted} bridge files (${file.orphans.length - skippedExpiredToWorker - skippedCollision - skippedNamespaceGuard - skippedFilesystemLimitPaths - skippedUnsafeDistPaths} pages, ${skippedExpiredToWorker} expired left to the Worker 301, ${skippedCollision} skipped due to live-page collision, ${skippedNamespaceGuard} skipped due to reserved company-hub namespace) in ${dur}s`,
+        `\x1b[36m[job-orphan-bridge]\x1b[0m emitted ${emitted} bridge files (${file.orphans.length - skippedExpiredToWorker - skippedCollision - skippedNamespaceGuard - skippedFilesystemLimitPaths - skippedUnsafeDistPaths - skippedForeignLocale - skippedActiveRoute} pages, ${skippedExpiredToWorker} expired left to the Worker 301, ${skippedCollision} skipped due to live-page collision, ${skippedNamespaceGuard} skipped due to reserved company-hub namespace, ${skippedForeignLocale} foreign locale, ${skippedActiveRoute} active route) in ${dur}s`,
       );
       if (skippedFilesystemLimitPaths > 0) {
         console.warn(`[job-orphan-bridge] skipped ${skippedFilesystemLimitPaths} paths over filesystem limits`);
