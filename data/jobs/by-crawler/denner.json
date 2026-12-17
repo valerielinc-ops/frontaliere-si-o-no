@@ -8036,7 +8036,7 @@
       "slugByLocale": {
         "it": "venditore-denner-biel-bienne-916e21",
         "en": "shop-assistant-denner-biel-bienne-916e21",
-        "de": "verkaufer-in-denner-biel-bienne",
+        "de": "verkaufer-in-denner-c310c0",
         "fr": "vendeur-denner-biel-bienne-916e21"
       },
       "company": "Denner",
@@ -8093,7 +8093,7 @@
       "previousSlugsByLocale": {
         "de": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-c310c0"
+          "verkaufer-in-denner-biel-bienne"
         ],
         "it": [
           "verkaufer-in-denner-12",
@@ -8118,8 +8118,7 @@
         "verkaufer-in-denner-giwqst",
         "verkaufer-in-denner-7",
         "verkaufer-in-denner-g2dpcm",
-        "verkaufer-in-denner-5",
-        "verkaufer-in-denner-c310c0"
+        "verkaufer-in-denner-5"
       ],
       "firstSeenAt": "2026-07-10T23:02:40.827Z",
       "salaryMin": 77500,
@@ -8151,7 +8150,7 @@
       "slugByLocale": {
         "it": "venditore-trice-denner-worb",
         "en": "salesperson-denner-worb-675a07",
-        "de": "verkaufer-in-denner-k5mgo5",
+        "de": "verkaufer-in-denner",
         "fr": "vendeur-euse-denner-worb-675a07"
       },
       "company": "Denner",
@@ -8245,8 +8244,7 @@
         ],
         "de": [
           "verkaufer-in-denner-worb",
-          "verkaufer-in-denner-k5mgo5",
-          "verkaufer-in-denner"
+          "verkaufer-in-denner-k5mgo5"
         ],
         "fr": [
           "vendeur-euse-denner-worb",
@@ -8283,7 +8281,7 @@
       "slugByLocale": {
         "it": "vice-responsabile-di-filiale-denner-nidau",
         "en": "deputy-branch-manager-denner-nidau",
-        "de": "stv-filialleiter-in-denner-nidau",
+        "de": "stv-filialleiter-in-denner",
         "fr": "responsable-adjoint-e-de-filiale-denner-nidau"
       },
       "company": "Denner",
@@ -8355,9 +8353,8 @@
           "stv-filialleiter-in-denner-nidau"
         ],
         "de": [
-          "stv-filialleiter-in-denner-nidau",
-          "stv-filialleiter-in-denner",
-          "stv-filialleiter-in-denner-ci8hvj"
+          "stv-filialleiter-in-denner-ci8hvj",
+          "stv-filialleiter-in-denner-nidau"
         ],
         "fr": [
           "stv-filialleiter-in-denner-nidau"
@@ -14853,7 +14850,7 @@
         "fr": "Vendeur·se"
       },
       "slugByLocale": {
-        "de": "verkaufer-in-denner-9d0cuj",
+        "de": "verkaufer-in-denner",
         "it": "venditore-venditrice-denner-worb",
         "en": "salesperson-denner-worb",
         "fr": "vendeur-euse-denner-worb"
@@ -14910,17 +14907,17 @@
       "crawledAt": "2026-12-16T22:27:31.309Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner"
         ],
         "de": [
-          "verkaufer-in-denner"
+          "verkaufer-in-denner-9d0cuj"
         ]
       },
       "previousSlugs": [
-        "verkaufer-in-denner"
+        "verkaufer-in-denner",
+        "verkaufer-in-denner-9d0cuj"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -16131,7 +16128,6 @@
       "crawledAt": "2026-12-16T22:27:30.543Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "stv-filialleiter-in-denner"
@@ -22117,7 +22113,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-denner-schlieren",
         "en": "salesperson-denner-schlieren",
-        "de": "verkaufer-in-denner-schlieren-muhd0h",
+        "de": "verkaufer-in-denner-schlieren",
         "fr": "vendeur-se-denner-schlieren"
       },
       "company": "Denner",
@@ -22174,7 +22170,7 @@
       "previousSlugsByLocale": {
         "de": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-schlieren"
+          "verkaufer-in-denner-schlieren-muhd0h"
         ],
         "it": [
           "verkaufer-in-denner",
@@ -22193,7 +22189,8 @@
       "previousSlugs": [
         "verkaufer-in-denner-5",
         "verkaufer-in-denner",
-        "verkaufer-in-denner-schlieren"
+        "verkaufer-in-denner-schlieren",
+        "verkaufer-in-denner-schlieren-muhd0h"
       ],
       "firstSeenAt": "2026-07-10T23:02:40.827Z",
       "salaryMin": 83000,
@@ -22384,7 +22381,6 @@
       "crawledAt": "2026-12-16T22:27:27.535Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
@@ -22482,7 +22478,6 @@
       "crawledAt": "2026-12-16T22:27:27.531Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
@@ -22798,7 +22793,6 @@
       "crawledAt": "2026-12-16T22:27:27.301Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
@@ -24307,7 +24301,6 @@
       "crawledAt": "2026-12-16T22:27:26.474Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "assistent-in-filialleitung-denner"
