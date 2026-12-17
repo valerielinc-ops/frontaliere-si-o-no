@@ -14,7 +14,7 @@
  */
 import { UA, HOST_DELAY_MS, FETCH_TIMEOUT_MS } from './config.mjs';
 import { normalizeHost } from './registrable.mjs';
-import { isStoreFronted, markStoreFronted, residentialStoreServes } from '../residential-store-gate.mjs';
+import { isCompleteStoreResponse, isStoreFronted, markStoreFronted, residentialStoreServes } from '../residential-store-gate.mjs';
 import { RETRYABLE_STATUS, parseRetryAfterMs, transportErrorKind } from '../transient-fetch.mjs';
 import {
   createSpecUrlPolicy,
@@ -452,6 +452,9 @@ async function fetchOnce(url, opts) {
     url: effectiveUrl,
     body,
     host: effectiveHost,
+    // The final response came out of a complete residential page-store: it was read from a clean residential IP,
+    // so a clean-IP rescue (Jina, browser) from this runner cannot do better.
+    ...(isCompleteStoreResponse(res) ? { servedFromResidentialStore: true } : {}),
     ...(opts.captureHeaders?.length
       ? { headers: Object.fromEntries(opts.captureHeaders.map((name) => [name, res.headers?.get?.(name) ?? null])) }
       : {}),
