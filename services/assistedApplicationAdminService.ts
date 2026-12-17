@@ -551,3 +551,47 @@ export async function uploadAssistedApplicationCv(
     body: JSON.stringify({ action: 'uploadCv', orderId, fileName: file.name, contentBase64: await fileToBase64(file) }),
   });
 }
+
+export interface AssistedApplicationSendStatsRow {
+  family: string;
+  label: string;
+  sent: number;
+  /** Sent by the robot (portal or e-mail) with no `owner_takeover` in the flow's history. */
+  automatic: number;
+  manual: number;
+  extension: number;
+  email: number;
+  other: number;
+  medianPayToSendMs: number | null;
+  medianRunMs: number | null;
+  inputTokens: number;
+  outputTokens: number;
+  tokenOrders: number;
+  topCauses: Array<{ key: string; label: string; count: number }>;
+}
+
+export interface AssistedApplicationSendStatsWindow {
+  days: number;
+  totals: AssistedApplicationSendStatsRow;
+  families: AssistedApplicationSendStatsRow[];
+  byPaymentOption: Array<{ option: string; orders: number; sent: number; stuck: number }>;
+  chargeFailed: number;
+}
+
+export interface AssistedApplicationSendStats {
+  generatedAt: number;
+  maxAgeDays: number;
+  windows: { week: AssistedApplicationSendStatsWindow; month: AssistedApplicationSendStatsWindow };
+}
+
+/** «Invii per portale»: sums computed by the server over the last 90 days and kept for a few minutes. */
+export async function fetchAssistedApplicationSendStats(
+  user: AuthLike | null | undefined,
+  { refresh = false }: { refresh?: boolean } = {},
+): Promise<AssistedApplicationSendStats> {
+  const url = new URL(ASSISTED_APPLICATION_ADMIN_ENDPOINT);
+  url.searchParams.set('view', 'sendStats');
+  if (refresh) url.searchParams.set('refresh', '1');
+  const data = await requestAdmin(user, { method: 'GET', url: url.toString() });
+  return data.stats as AssistedApplicationSendStats;
+}

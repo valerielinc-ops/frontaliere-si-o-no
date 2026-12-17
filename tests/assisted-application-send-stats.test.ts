@@ -1,0 +1,224 @@
+// functions/src/assistedApplicationSendStats.js and its endpoint: «Invii per portale» on invented orders.
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { buildSendStats, medianOf, millisOf } from '../functions/src/assistedApplicationSendStats.js';
+import { appendRunStats, sanitizeRunStats, totalRunStats } from '../functions/src/assistedApplicationRunStats.js';
+
+const NOW = Date.UTC(2026, 11, 17, 9, 0, 0);
+const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
+
+type Spec = {
+  family?: string; label?: string; via?: string; takeover?: boolean; paidDaysAgo: number; sentDaysAgo?: number;
+  heldBy?: string[]; state?: string; paymentOption?: string; runStats?: unknown[]; paymentStatus?: string;
+};
+
+function item(spec: Spec) {
+  const paidAt = NOW - spec.paidDaysAgo * DAY;
+  const sent = spec.sentDaysAgo !== undefined;
+  return {
+    order: {
+      submissionStatus: sent ? 'submitted' : 'in_progress',
+      paymentStatus: spec.paymentStatus || 'paid',
+      paidAt: new Date(paidAt),
+      ...(sent ? { submittedAt: { toMillis: () => NOW - (spec.sentDaysAgo as number) * DAY } } : {}),
+      cvStorageKey: 'x',
+      ...(spec.paymentOption ? { paymentOption: spec.paymentOption } : {}),
+    },
+    flow: {
+      state: sent ? 'submitted' : (spec.state || 'owner_takeover'),
+      heldBy: spec.heldBy || [],
+      ...(spec.via ? { submittedVia: spec.via } : {}),
+      history: spec.takeover ? [{ at: paidAt, event: 'submit_handoff', state: 'owner_takeover' }] : [{ at: paidAt, event: 'start', state: 'submitting' }],
+      ...(spec.runStats ? { runStats: spec.runStats } : {}),
+    },
+    draft: spec.family ? { channel: { type: spec.family, label: spec.label || spec.family } } : null,
+  };
+}
+
+const orders = [
+  // Workday: 2 by the robot, one of them after a takeover, 1 by hand, 1 with the extension.
+  item({ family: 'workday', label: 'Workday', via: 'portal', paidDaysAgo: 3, sentDaysAgo: 2, runStats: [{ phase: 'draft', ms: 600000 }, { phase: 'submit', ms: 120000 }] }),
+  item({ family: 'workday', label: 'Workday', via: 'portal', takeover: true, paidDaysAgo: 10, sentDaysAgo: 9 }),
+  item({ family: 'workday', label: 'Workday', via: 'owner', paidDaysAgo: 12, sentDaysAgo: 10 }),
+  item({ family: 'workday', label: 'Workday', via: 'owner_extension', paidDaysAgo: 20, sentDaysAgo: 19 }),
+  // E-mail: one sent by the robot, a month and a half ago (out of both windows).
+  item({ family: 'email', label: 'E-mail', via: 'email', paidDaysAgo: 3, sentDaysAgo: 3 }),
+  item({ family: 'email', label: 'E-mail', via: 'email', paidDaysAgo: 50, sentDaysAgo: 45 }),
+  // Stuck: two on a CAPTCHA and one on an ambiguous send, a charge refused on a later payment option.
+  item({ family: 'workday', label: 'Workday', paidDaysAgo: 4, heldBy: ['portal:captcha'] }),
+  item({ family: 'workday', label: 'Workday', paidDaysAgo: 6, heldBy: ['portal:captcha'] }),
+  item({ family: 'workday', label: 'Workday', paidDaysAgo: 8, heldBy: ['portal_ambiguous'], paymentOption: 'dopo_invio' }),
+  item({ family: 'umantis', label: 'Abacus Umantis', paidDaysAgo: 2, heldBy: ['charge_failed'], paymentOption: 'dopo_invio', paymentStatus: 'paid' }),
+  // Still in the robot's hands: not a stop.
+  item({ family: 'umantis', label: 'Abacus Umantis', paidDaysAgo: 1, state: 'submitting' }),
+  // Sent without any draft on record.
+  item({ via: 'owner', paidDaysAgo: 5, sentDaysAgo: 1 }),
+];
+
+describe('send statistics per portal family', () => {
+  const stats = buildSendStats({ orders, nowMs: NOW });
+  const month = stats.windows.month;
+  const week = stats.windows.week;
+  const row = (window: typeof month, family: string) => window.families.find((entry) => entry.family === family)!;
+
+  it('counts what left, how, and without a hand on it, per family', () => {
+    expect(row(month, 'workday')).toMatchObject({ sent: 4, automatic: 1, manual: 1, extension: 1, email: 0 });
+    expect(row(month, 'email')).toMatchObject({ sent: 1, automatic: 1, email: 1 });
+    // A send with no draft on record is kept, under a family of its own.
+    expect(row(month, 'unknown')).toMatchObject({ label: 'Non classificato', sent: 1, manual: 1, automatic: 0 });
+    expect(month.totals).toMatchObject({ sent: 6, automatic: 2, manual: 2, extension: 1, email: 1 });
+  });
+
+  it('keeps the two windows apart: the 45-day-old send counts in neither', () => {
+    expect(week.totals.sent).toBe(3);
+    expect(week.totals.sent).toBeLessThan(month.totals.sent);
+    expect(row(week, 'workday')).toMatchObject({ sent: 1, automatic: 1 });
+    expect(row(week, 'email').sent).toBe(1);
+  });
+
+  it('ranks the three first causes of the orders still stuck, per family and in total', () => {
+    expect(row(month, 'workday').topCauses).toEqual([
+      { key: 'captcha', label: 'CAPTCHA sul portale', count: 2 },
+      { key: 'portal_ambiguous', label: 'Invio al portale con esito incerto', count: 1 },
+    ]);
+    expect(row(month, 'umantis').topCauses).toEqual([{ key: 'charge_failed', label: 'Addebito rifiutato', count: 1 }]);
+    expect(row(month, 'umantis').sent).toBe(0);
+    expect(month.totals.topCauses.map((cause) => cause.key)).toEqual(['captcha', 'charge_failed', 'portal_ambiguous']);
+    // The order the robot is working on is no stop.
+    expect(month.totals.topCauses.reduce((sum, cause) => sum + cause.count, 0)).toBe(4);
+  });
+
+  it('measures the median time from payment to send', () => {
+    // Workday: 1, 1, 2, 1 days; the unclassified send: 4 days.
+    expect(row(month, 'workday').medianPayToSendMs).toBe(DAY);
+    expect(row(month, 'unknown').medianPayToSendMs).toBe(4 * DAY);
+    expect(row(month, 'umantis').medianPayToSendMs).toBeNull();
+    expect(medianOf([1, 3])).toBe(2);
+    expect(medianOf([])).toBeNull();
+  });
+
+  it('splits by payment option (absent = subito) and counts the refused charges', () => {
+    expect(month.byPaymentOption).toEqual(expect.arrayContaining([
+      { option: 'subito', orders: 9, sent: 6, stuck: 2 },
+      { option: 'dopo_invio', orders: 2, sent: 0, stuck: 2 },
+    ]));
+    expect(month.chargeFailed).toBe(1);
+    expect(week.chargeFailed).toBe(1);
+  });
+
+  it('sums the robot time and AI use the runner reported', () => {
+    expect(row(month, 'workday').medianRunMs).toBe(720000);
+    expect(row(month, 'workday').tokenOrders).toBe(0);
+  });
+
+  it('carries no personal data: no order ids, names or addresses in the sums', () => {
+    const text = JSON.stringify(stats);
+    expect(text).not.toMatch(/@|orderId|applicant/);
+  });
+
+  it('reads a Firestore Timestamp, a Date, an ISO string and a number alike', () => {
+    expect(millisOf({ toMillis: () => 5 })).toBe(5);
+    expect(millisOf(new Date(7))).toBe(7);
+    expect(millisOf('1970-01-01T00:00:00.009Z')).toBe(9);
+    expect(millisOf(11)).toBe(11);
+    expect(millisOf(null)).toBe(0);
+  });
+
+  it('is empty, not broken, with no orders', () => {
+    const empty = buildSendStats({ orders: [], nowMs: NOW });
+    expect(empty.windows.month.totals.sent).toBe(0);
+    expect(empty.windows.month.families).toEqual([]);
+    expect(empty.windows.week.byPaymentOption).toEqual([]);
+  });
+});
+
+describe('the compact stats of a runner phase', () => {
+  it('keeps only a known phase with a bounded duration, and tokens only as a pair', () => {
+    expect(sanitizeRunStats({ phase: 'draft', ms: 1234.4, provider: 'codex' })).toEqual({ phase: 'draft', ms: 1234, provider: 'codex' });
+    expect(sanitizeRunStats({ phase: 'submit', ms: 10, inputTokens: 5, outputTokens: 7 })).toEqual({ phase: 'submit', ms: 10, inputTokens: 5, outputTokens: 7 });
+    expect(sanitizeRunStats({ phase: 'submit', ms: 10, inputTokens: 5 })).toEqual({ phase: 'submit', ms: 10 });
+    expect(sanitizeRunStats({ phase: 'other', ms: 10 })).toBeNull();
+    expect(sanitizeRunStats({ phase: 'draft', ms: -1 })).toBeNull();
+    expect(sanitizeRunStats({ phase: 'draft', ms: 'abc' })).toBeNull();
+    expect(sanitizeRunStats(null)).toBeNull();
+    expect(sanitizeRunStats({ phase: 'draft', ms: 99 * 3600 * 1000 })?.ms).toBe(6 * 3600 * 1000);
+    expect(sanitizeRunStats({ phase: 'draft', ms: 1, provider: 'a b@c.example!' })?.provider).toBe('abc.example');
+  });
+
+  it('appends to the flow, the last twelve only, and ignores an untrustworthy report', () => {
+    expect(appendRunStats({}, { phase: 'draft', ms: 5 })).toEqual([{ phase: 'draft', ms: 5 }]);
+    expect(appendRunStats({}, { phase: 'bogus', ms: 5 })).toBeNull();
+    let flow: Record<string, unknown> = {};
+    for (let index = 0; index < 15; index += 1) flow = { runStats: appendRunStats(flow, { phase: 'submit', ms: index }) };
+    expect((flow.runStats as unknown[]).length).toBe(12);
+    expect((flow.runStats as Array<{ ms: number }>)[0].ms).toBe(3);
+  });
+
+  it('totals the phases of a flow, tokens only where reported', () => {
+    expect(totalRunStats({ runStats: [{ phase: 'draft', ms: 100, inputTokens: 10, outputTokens: 4 }, { phase: 'submit', ms: 50 }] }))
+      .toEqual({ phases: 2, ms: 150, inputTokens: 10, outputTokens: 4, tokenPhases: 1 });
+    expect(totalRunStats(null)).toMatchObject({ phases: 0, ms: 0 });
+  });
+});
+
+describe('the send-stats endpoint reads a bounded set and keeps the result for a few minutes', () => {
+  afterEach(() => { vi.resetModules(); });
+
+  async function load() {
+    vi.resetModules();
+    vi.doMock('firebase-admin/storage', () => ({ getStorage: () => ({ bucket: () => ({}) }) }));
+    const core = await import('../functions/src/assistedApplicationAdminCore.js');
+    return core;
+  }
+
+  function fakeDb(docs: Array<{ id: string; data: Record<string, unknown>; flow?: Record<string, unknown>; draft?: Record<string, unknown> }>) {
+    const queries: unknown[][] = [];
+    const reads = { flow: 0, draft: 0 };
+    const subdoc = (id: string, kind: 'flow' | 'draft') => ({
+      get: async () => {
+        reads[kind] += 1;
+        const found = docs.find((entry) => entry.id === id);
+        const data = kind === 'flow' ? found?.flow : found?.draft;
+        return { exists: Boolean(data), data: () => data };
+      },
+    });
+    const db = {
+      collection: () => ({
+        where: (...args: unknown[]) => { queries.push(args); return { limit: (limit: number) => { queries.push(['limit', limit]); return { get: async () => ({ docs: docs.map((entry) => ({ id: entry.id, data: () => entry.data })) }) }; } }; },
+        doc: (id: string) => ({
+          collection: (name: string) => ({ doc: () => subdoc(id, name === 'automation' ? 'flow' : 'draft') }),
+        }),
+      }),
+    };
+    return { db, queries, reads };
+  }
+
+  const paid = (daysAgo: number, extra: Record<string, unknown> = {}) => ({ paymentStatus: 'paid', paidAt: { toMillis: () => NOW - daysAgo * DAY }, submissionStatus: 'in_progress', ...extra });
+
+  it('queries only the last 90 days, reads details only for orders that can count, and caches', async () => {
+    const { handleSendStats, resetSendStatsCache } = await load();
+    resetSendStatsCache();
+    const { db, queries, reads } = fakeDb([
+      { id: 'a1', data: paid(3), flow: { state: 'owner_takeover', heldBy: ['portal:captcha'], history: [] }, draft: { channel: { type: 'workday', label: 'Workday' } } },
+      { id: 'a2', data: paid(60) },
+      { id: 'a3', data: paid(5, { billingMode: 'application_concierge' }) },
+    ]);
+    const first = await handleSendStats(db, { nowMs: NOW });
+    expect(first.status).toBe(200);
+    expect(first.body.cached).toBe(false);
+    expect(first.body.stats.windows.month.families[0]).toMatchObject({ family: 'workday', topCauses: [{ key: 'captcha', count: 1 }] });
+    const [field, op, bound] = queries[0] as [string, string, { toMillis: () => number }];
+    expect([field, op, bound.toMillis()]).toEqual(['paidAt', '>=', NOW - 90 * DAY]);
+    expect(queries[1]).toEqual(['limit', 1000]);
+    // Only a1 counts: a2 is older than 30 days and unsent, a3 is a concierge order.
+    expect(reads).toEqual({ flow: 1, draft: 1 });
+
+    const second = await handleSendStats(db, { nowMs: NOW + 2 * 60 * 1000 });
+    expect(second.body.cached).toBe(true);
+    expect(reads).toEqual({ flow: 1, draft: 1 });
+    const refreshed = await handleSendStats(db, { nowMs: NOW + 2 * 60 * 1000, refresh: true });
+    expect(refreshed.body.cached).toBe(false);
+    const expired = await handleSendStats(db, { nowMs: NOW + 8 * 60 * 1000 });
+    expect(expired.body.cached).toBe(false);
+  });
+});
