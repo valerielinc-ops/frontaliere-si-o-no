@@ -8152,10 +8152,10 @@
     },
     {
       "id": "equans-f9cf9d36cc81",
-      "slug": "empfangsmitarbeiter-in-zurich-oerlikon-equans-zurich",
+      "slug": "addetto-a-alla-reception-zurich-oerlikon-equans-switzerland-zurich",
       "slugByLocale": {
         "de": "empfangsmitarbeiter-in-zurich-oerlikon-equans-zurich",
-        "it": "empfangsmitarbeiter-in-zurich-oerlikon-equans-zurich",
+        "it": "addetto-a-alla-reception-zurich-oerlikon-equans-switzerland-zurich",
         "en": "empfangsmitarbeiter-in-zurich-oerlikon-equans-zurich",
         "fr": "empfangsmitarbeiter-in-zurich-oerlikon-equans-zurich"
       },
@@ -8219,7 +8219,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:25:03.564Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:25:03.564Z"
+      "firstSeenAt": "2026-12-16T23:25:03.564Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "empfangsmitarbeiter-in-zurich-oerlikon-equans-zurich"
+        ]
+      }
     },
     {
       "id": "equans-f383f9d81355",
@@ -8630,12 +8635,12 @@
     },
     {
       "id": "equans-0e705e5a65c6",
-      "slug": "collaboratore-trice-sicherheit-empfang-equans-switzerland-zurich",
+      "slug": "addetto-a-alla-sicurezza-e-alla-reception-equans-switzerland-zurich",
       "slugByLocale": {
         "de": "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich",
-        "it": "collaboratore-trice-sicherheit-empfang-equans-switzerland-zurich",
-        "en": "associate-sicherheit-empfang-equans-switzerland-zurich",
-        "fr": "collaborateur-trice-sicherheit-empfang-equans-switzerland-zurich"
+        "it": "addetto-a-alla-sicurezza-e-alla-reception-equans-switzerland-zurich",
+        "en": "security-reception-staff-member-equans-switzerland-zurich",
+        "fr": "personnel-de-securite-et-d-accueil-equans-switzerland-zurich"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -8683,17 +8688,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich"
+          "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich",
+          "collaboratore-trice-sicherheit-empfang-equans-switzerland-zurich"
         ],
         "en": [
-          "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich"
+          "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich",
+          "associate-sicherheit-empfang-equans-switzerland-zurich"
         ],
         "fr": [
-          "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich"
+          "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich",
+          "collaborateur-trice-sicherheit-empfang-equans-switzerland-zurich"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich"
+        "mitarbeiter-in-sicherheit-amp-empfang-equans-zurich",
+        "collaboratore-trice-sicherheit-empfang-equans-switzerland-zurich",
+        "associate-sicherheit-empfang-equans-switzerland-zurich",
+        "collaborateur-trice-sicherheit-empfang-equans-switzerland-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -8794,12 +8805,12 @@
     },
     {
       "id": "equans-d810a82ad465",
-      "slug": "housekeeper-in-alten-aarau-regione-equans-switzerland-baden",
+      "slug": "custode-regione-olten-aarau-equans-switzerland-baden",
       "slugByLocale": {
         "de": "hauswart-in-region-olten-aarau-equans-baden",
-        "it": "housekeeper-in-alten-aarau-regione-equans-switzerland-baden",
+        "it": "custode-regione-olten-aarau-equans-switzerland-baden",
         "en": "housekeeper-in-alten-aarau-region-equans-switzerland-baden",
-        "fr": "menage-dans-la-region-alten-aarau-equans-switzerland-baden"
+        "fr": "agent-e-d-exploitation-region-d-olten-aarau-equans-switzerland-baden"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -8864,15 +8875,21 @@
       "firstSeenAt": "2026-12-16T23:25:03.516Z",
       "previousSlugsByLocale": {
         "it": [
-          "hauswart-in-region-olten-aarau-equans-baden"
+          "hauswart-in-region-olten-aarau-equans-baden",
+          "housekeeper-in-alten-aarau-regione-equans-switzerland-baden"
         ],
         "en": [
           "hauswart-in-region-olten-aarau-equans-baden"
         ],
         "fr": [
-          "hauswart-in-region-olten-aarau-equans-baden"
+          "hauswart-in-region-olten-aarau-equans-baden",
+          "menage-dans-la-region-alten-aarau-equans-switzerland-baden"
         ]
-      }
+      },
+      "previousSlugs": [
+        "housekeeper-in-alten-aarau-regione-equans-switzerland-baden",
+        "menage-dans-la-region-alten-aarau-equans-switzerland-baden"
+      ]
     },
     {
       "id": "equans-20aebf3f58d6",
@@ -9526,12 +9543,12 @@
     },
     {
       "id": "equans-244a39e3a6d5",
-      "slug": "teamleiter-in-facility-management-equans-basel",
+      "slug": "responsabile-del-team-di-facility-management-equans-switzerland-basel",
       "slugByLocale": {
         "de": "teamleiter-in-facility-management-equans-basel",
-        "it": "teamleiter-in-facility-management-equans-basel",
-        "en": "teamleiter-in-facility-management-equans-basel",
-        "fr": "teamleiter-in-facility-management-equans-basel"
+        "it": "responsabile-del-team-di-facility-management-equans-switzerland-basel",
+        "en": "team-leader-facility-management-equans-switzerland-basel",
+        "fr": "responsable-d-equipe-en-gestion-des-installations-equans-switzerland-basel"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -9593,7 +9610,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T23:25:03.459Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:25:03.459Z"
+      "firstSeenAt": "2026-12-16T23:25:03.459Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-facility-management-equans-basel"
+        ],
+        "en": [
+          "teamleiter-in-facility-management-equans-basel"
+        ],
+        "fr": [
+          "teamleiter-in-facility-management-equans-basel"
+        ]
+      }
     },
     {
       "id": "equans-5f5b304d8ee6",
@@ -9675,12 +9703,12 @@
     },
     {
       "id": "equans-f4563542a006",
-      "slug": "abteilungsleiter-in-luftung-klima-equans-luzern",
+      "slug": "responsabile-di-reparto-ventilazione-climatizzazione-equans-switzerland-luzern",
       "slugByLocale": {
         "de": "abteilungsleiter-in-luftung-klima-equans-luzern",
-        "it": "abteilungsleiter-in-luftung-klima-equans-luzern",
-        "en": "abteilungsleiter-in-luftung-klima-equans-luzern",
-        "fr": "abteilungsleiter-in-luftung-klima-equans-luzern"
+        "it": "responsabile-di-reparto-ventilazione-climatizzazione-equans-switzerland-luzern",
+        "en": "department-head-ventilation-air-conditioning-equans-switzerland-luzern",
+        "fr": "responsable-du-departement-ventilation-climatisation-equans-switzerland-luzern"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -9742,7 +9770,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T23:25:03.441Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:25:03.441Z"
+      "firstSeenAt": "2026-12-16T23:25:03.441Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "abteilungsleiter-in-luftung-klima-equans-luzern"
+        ],
+        "en": [
+          "abteilungsleiter-in-luftung-klima-equans-luzern"
+        ],
+        "fr": [
+          "abteilungsleiter-in-luftung-klima-equans-luzern"
+        ]
+      }
     },
     {
       "id": "equans-6c470503fc2e",
@@ -9988,12 +10027,12 @@
     },
     {
       "id": "equans-f7132764e32c",
-      "slug": "responsabile-di-progetto-heizung-kalte-equans-switzerland-winterthur",
+      "slug": "responsabile-di-progetto-riscaldamento-raffreddamento-equans-switzerland-winterthur",
       "slugByLocale": {
         "de": "projektleiter-in-heizung-kalte-equans-winterthur",
-        "it": "responsabile-di-progetto-heizung-kalte-equans-switzerland-winterthur",
-        "en": "project-manager-heizung-kalte-equans-switzerland-winterthur",
-        "fr": "chef-de-projet-heizung-kalte-equans-switzerland-winterthur"
+        "it": "responsabile-di-progetto-riscaldamento-raffreddamento-equans-switzerland-winterthur",
+        "en": "project-manager-heating-cooling-equans-switzerland-winterthur",
+        "fr": "chef-fe-de-projet-chauffage-froid-equans-switzerland-winterthur"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -10041,17 +10080,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-in-heizung-kalte-equans-winterthur"
+          "projektleiter-in-heizung-kalte-equans-winterthur",
+          "responsabile-di-progetto-heizung-kalte-equans-switzerland-winterthur"
         ],
         "en": [
-          "projektleiter-in-heizung-kalte-equans-winterthur"
+          "projektleiter-in-heizung-kalte-equans-winterthur",
+          "project-manager-heizung-kalte-equans-switzerland-winterthur"
         ],
         "fr": [
-          "projektleiter-in-heizung-kalte-equans-winterthur"
+          "projektleiter-in-heizung-kalte-equans-winterthur",
+          "chef-de-projet-heizung-kalte-equans-switzerland-winterthur"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-heizung-kalte-equans-winterthur"
+        "projektleiter-in-heizung-kalte-equans-winterthur",
+        "responsabile-di-progetto-heizung-kalte-equans-switzerland-winterthur",
+        "project-manager-heizung-kalte-equans-switzerland-winterthur",
+        "chef-de-projet-heizung-kalte-equans-switzerland-winterthur"
       ],
       "salaryMin": 113500,
       "salaryMax": 172000,
@@ -10404,12 +10449,12 @@
     },
     {
       "id": "equans-8a1f5f0a2de7",
-      "slug": "vorarbeiter-in-gruppenchef-in-kabelbau-80-100-br-e-br-kabelzugmonteur-80-100-equans-switzerland-thusis",
+      "slug": "caposquadra-responsabile-del-gruppo-costruzione-cavi-80-100-br-e-br-montatore-di-cavi-80-100-equans-switzerland-thusis",
       "slugByLocale": {
         "de": "vorarbeiter-in-gruppenchef-in-kabelbau-80-100-br-und-br-kabelzugmonteur-80-100-equans",
-        "it": "vorarbeiter-in-gruppenchef-in-kabelbau-80-100-br-e-br-kabelzugmonteur-80-100-equans-switzerland-thusis",
-        "en": "vorarbeiter-in-gruppenchef-in-kabelbau-80-100-br-und-br-kabelzugmonteur-80-100-equans",
-        "fr": "vorarbeiter-in-gruppenchef-in-kabelbau-80-100-br-und-br-kabelzugmonteur-80-100-equans"
+        "it": "caposquadra-responsabile-del-gruppo-costruzione-cavi-80-100-br-e-br-montatore-di-cavi-80-100-equans-switzerland-thusis",
+        "en": "cable-construction-foreman-group-leader-80-100-br-and-br-cable-pulling-installer-80-100-equans-switzerland-thusis",
+        "fr": "contremaitre-chef-fe-d-equipe-construction-de-cables-80-100-br-et-br-monteur-euse-de-tirage-de-cables-80-100-equans"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -10457,11 +10502,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "vorarbeiter-in-gruppenchef-in-kabelbau-80-100-br-und-br-kabelzugmonteur-80-100-equans",
+          "vorarbeiter-in-gruppenchef-in-kabelbau-80-100-br-e-br-kabelzugmonteur-80-100-equans-switzerland-thusis"
+        ],
+        "en": [
+          "vorarbeiter-in-gruppenchef-in-kabelbau-80-100-br-und-br-kabelzugmonteur-80-100-equans"
+        ],
+        "fr": [
           "vorarbeiter-in-gruppenchef-in-kabelbau-80-100-br-und-br-kabelzugmonteur-80-100-equans"
         ]
       },
       "previousSlugs": [
-        "vorarbeiter-in-gruppenchef-in-kabelbau-80-100-br-und-br-kabelzugmonteur-80-100-equans"
+        "vorarbeiter-in-gruppenchef-in-kabelbau-80-100-br-und-br-kabelzugmonteur-80-100-equans",
+        "vorarbeiter-in-gruppenchef-in-kabelbau-80-100-br-e-br-kabelzugmonteur-80-100-equans-switzerland-thusis"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,

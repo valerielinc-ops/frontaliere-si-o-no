@@ -8516,12 +8516,12 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-trice-in-service-60-manor-ag-emmen",
+      "slug": "addetto-a-al-servizio-60-manor-ag-emmen",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-service-60-manor-ag-emmen",
-        "en": "manor-mitarbeiter-in-service-60-emmen",
+        "it": "addetto-a-al-servizio-60-manor-ag-emmen",
+        "en": "service-employee-60-manor-ag-emmen",
         "de": "manor-mitarbeiter-in-service-60-emmen",
-        "fr": "manor-mitarbeiter-in-service-60-emmen"
+        "fr": "employe-e-de-service-60-manor-ag-emmen-8fea84"
       },
       "titleByLocale": {
         "it": "Addetto/a al servizio 60%",
@@ -8552,9 +8552,19 @@
       "firstSeenAt": "2026-11-17T08:44:46.154Z",
       "previousSlugsByLocale": {
         "it": [
+          "manor-mitarbeiter-in-service-60-emmen",
+          "collaboratore-trice-in-service-60-manor-ag-emmen"
+        ],
+        "en": [
+          "manor-mitarbeiter-in-service-60-emmen"
+        ],
+        "fr": [
           "manor-mitarbeiter-in-service-60-emmen"
         ]
-      }
+      },
+      "previousSlugs": [
+        "collaboratore-trice-in-service-60-manor-ag-emmen"
+      ]
     },
     {
       "title": "Responsable secteur (Charcuterie & Fromages) 100%",

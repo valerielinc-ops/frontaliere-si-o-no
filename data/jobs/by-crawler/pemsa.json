@@ -119,14 +119,23 @@
       },
       "slugByLocale": {
         "it": "tecnico-dell-assistenza-post-vendita-nel-settore-della-protezione-antincendio-m-f-d-pemsa-geneve",
-        "en": "tecnico-dell-assistenza-post-vendita-nel-settore-della-protezione-antincendio-m-f-d-pemsa-geneve",
-        "de": "tecnico-dell-assistenza-post-vendita-nel-settore-della-protezione-antincendio-m-f-d-pemsa-geneve",
-        "fr": "tecnico-dell-assistenza-post-vendita-nel-settore-della-protezione-antincendio-m-f-d-pemsa-geneve"
+        "en": "after-sales-service-technician-in-the-fire-protection-sector-m-f-d-pemsa-geneve",
+        "de": "kundendiensttechniker-im-bereich-brandschutz-m-w-d-pemsa-geneve",
+        "fr": "technicien-du-service-apres-vente-dans-le-secteur-de-la-protection-incendie-h-f-d-pemsa-geneve"
       },
       "id": "pemsa-dce913623fec",
       "previousSlugsByLocale": {
         "it": [
           "tecnico-dell-amp-8217-assistenza-post-vendita-nel-settore-della-protezione-antincendio-m-f-d-pemsa-geneve"
+        ],
+        "en": [
+          "tecnico-dell-assistenza-post-vendita-nel-settore-della-protezione-antincendio-m-f-d-pemsa-geneve"
+        ],
+        "de": [
+          "tecnico-dell-assistenza-post-vendita-nel-settore-della-protezione-antincendio-m-f-d-pemsa-geneve"
+        ],
+        "fr": [
+          "tecnico-dell-assistenza-post-vendita-nel-settore-della-protezione-antincendio-m-f-d-pemsa-geneve"
         ]
       },
       "previousSlugs": [
@@ -4549,9 +4558,9 @@
       },
       "slugByLocale": {
         "it": "ponteggista-pemsa-locarno",
-        "en": "ponteggista-pemsa-locarno",
-        "de": "ponteggista-pemsa-locarno",
-        "fr": "ponteggista-pemsa-locarno"
+        "en": "scaffolder-pemsa-locarno",
+        "de": "gerustbauer-pemsa-locarno",
+        "fr": "echafaudeur-pemsa-locarno"
       },
       "id": "pemsa-14a608f5c6d3",
       "salaryMin": 61000,
@@ -4585,7 +4594,18 @@
       "streetAddress": "Via Stazione 4",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "ponteggista-pemsa-locarno"
+        ],
+        "de": [
+          "ponteggista-pemsa-locarno"
+        ],
+        "fr": [
+          "ponteggista-pemsa-locarno"
+        ]
+      }
     },
     {
       "title": "GESSATORE / INTONACATORE",
@@ -16041,9 +16061,9 @@
       },
       "slugByLocale": {
         "it": "saldatore-tubista-pemsa-lugano-1a7cc67111",
-        "en": "saldatore-tubista-pemsa-lugano-uq96lw",
-        "de": "saldatore-tubista-pemsa-lugano-uq96lw",
-        "fr": "saldatore-tubista-pemsa-lugano-uq96lw"
+        "en": "saldatore-tubista-pemsa-lugano",
+        "de": "saldatore-tubista-pemsa-lugano",
+        "fr": "saldatore-tubista-pemsa-lugano"
       },
       "id": "pemsa-a4ed741e0c2c",
       "salaryMin": 55500,
@@ -16064,13 +16084,13 @@
       "firstSeenAt": "2026-09-08T13:41:50.002Z",
       "previousSlugsByLocale": {
         "en": [
-          "saldatore-tubista-pemsa-lugano"
+          "saldatore-tubista-pemsa-lugano-uq96lw"
         ],
         "de": [
-          "saldatore-tubista-pemsa-lugano"
+          "saldatore-tubista-pemsa-lugano-uq96lw"
         ],
         "fr": [
-          "saldatore-tubista-pemsa-lugano"
+          "saldatore-tubista-pemsa-lugano-uq96lw"
         ],
         "it": [
           "saldatore-tubista-pemsa-lugano-uq96lw",

@@ -153,12 +153,12 @@
     },
     {
       "id": "bithawk-ch-fac12159f648",
-      "slug": "senior-system-engineer-im-bereich-operation-80-100-sursee-luzern-bithawk-ch-ch",
+      "slug": "ingegnere-di-sistema-senior-nell-ambito-delle-operazioni-80-100-bithawk-ag-sursee-luzern",
       "slugByLocale": {
         "de": "senior-system-engineer-im-bereich-operation-80-100-sursee-luzern-bithawk-ch-ch",
-        "it": "senior-system-engineer-im-bereich-operation-80-100-sursee-luzern-bithawk-ch-ch",
+        "it": "ingegnere-di-sistema-senior-nell-ambito-delle-operazioni-80-100-bithawk-ag-sursee-luzern",
         "en": "senior-system-engineer-im-bereich-operation-80-100-sursee-luzern-bithawk-ch-ch",
-        "fr": "senior-system-engineer-im-bereich-operation-80-100-sursee-luzern-bithawk-ch-ch"
+        "fr": "ingenieur-systeme-senior-dans-le-domaine-des-operations-80-100-bithawk-ag-sursee-luzern"
       },
       "company": "BitHawk AG",
       "companyKey": "bithawk-ch",
@@ -220,16 +220,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-15T23:32:51.858Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:51.858Z"
+      "firstSeenAt": "2026-12-16T23:32:51.858Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-system-engineer-im-bereich-operation-80-100-sursee-luzern-bithawk-ch-ch"
+        ],
+        "fr": [
+          "senior-system-engineer-im-bereich-operation-80-100-sursee-luzern-bithawk-ch-ch"
+        ]
+      }
     },
     {
       "id": "bithawk-ch-c22a54eec7ea",
-      "slug": "teamleader-workplace-enduser-support-80-100-sursee-luzern-bithawk-ch-ch",
+      "slug": "responsabile-del-team-workplace-e-supporto-agli-utenti-finali-80-100-bithawk-ag-sursee-luzern",
       "slugByLocale": {
         "de": "teamleader-workplace-enduser-support-80-100-sursee-luzern-bithawk-ch-ch",
-        "it": "teamleader-workplace-enduser-support-80-100-sursee-luzern-bithawk-ch-ch",
-        "en": "teamleader-workplace-enduser-support-80-100-sursee-luzern-bithawk-ch-ch",
-        "fr": "teamleader-workplace-enduser-support-80-100-sursee-luzern-bithawk-ch-ch"
+        "it": "responsabile-del-team-workplace-e-supporto-agli-utenti-finali-80-100-bithawk-ag-sursee-luzern",
+        "en": "team-leader-workplace-end-user-support-80-100-bithawk-ag-sursee-luzern",
+        "fr": "responsable-d-equipe-environnement-de-travail-et-support-aux-utilisateurs-finaux-80-100-bithawk-ag-sursee-luzern"
       },
       "company": "BitHawk AG",
       "companyKey": "bithawk-ch",
@@ -291,7 +299,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T23:32:51.856Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:51.856Z"
+      "firstSeenAt": "2026-12-16T23:32:51.856Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleader-workplace-enduser-support-80-100-sursee-luzern-bithawk-ch-ch"
+        ],
+        "en": [
+          "teamleader-workplace-enduser-support-80-100-sursee-luzern-bithawk-ch-ch"
+        ],
+        "fr": [
+          "teamleader-workplace-enduser-support-80-100-sursee-luzern-bithawk-ch-ch"
+        ]
+      }
     },
     {
       "id": "bithawk-ch-6ef8dac54f59",
@@ -300,7 +319,7 @@
         "de": "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-sursee-luzern",
         "it": "senior-system-ingegnere-compute-storage-virtualisierung-e-backup-80-100-bithawk-ag-sursee",
         "en": "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-bithawk-ag-sursee",
-        "fr": "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-bithawk-ag-sursee"
+        "fr": "ingenieur-systeme-senior-en-calcul-et-stockage-virtualisation-et-sauvegarde-80-100-bithawk-ag-sursee-luzern"
       },
       "company": "BitHawk AG",
       "companyKey": "bithawk-ch",
@@ -350,6 +369,9 @@
       "previousSlugsByLocale": {
         "it": [
           "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-sursee-luzern"
+        ],
+        "fr": [
+          "senior-system-engineer-compute-storage-virtualisierung-und-backup-80-100-bithawk-ag-sursee"
         ]
       },
       "previousSlugs": [

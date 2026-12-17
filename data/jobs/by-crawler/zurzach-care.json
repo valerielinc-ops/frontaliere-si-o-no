@@ -5196,8 +5196,8 @@
       "slugByLocale": {
         "de": "medizinische-r-praxisassistent-in-mpa-labor-und-rontgen-60-zurzach-care-bad-zurzach",
         "it": "medizinische-r-praxisassistent-in-mpa-labor-e-rontgen-60-zurzach-care-bad-zurzach",
-        "en": "medizinische-r-praxisassistent-in-mpa-labor-und-rontgen-60-zurzach-care-bad-zurzach",
-        "fr": "medizinische-r-praxisassistent-in-mpa-labor-und-rontgen-60-zurzach-care-bad-zurzach"
+        "en": "medical-practice-assistant-mpa-laboratory-and-x-ray-60-zurzach-care-bad-zurzach",
+        "fr": "assistant-e-medical-e-mpa-laboratoire-et-radiologie-60-zurzach-care-bad-zurzach"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -5244,6 +5244,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "medizinische-r-praxisassistent-in-mpa-labor-und-rontgen-60-zurzach-care-bad-zurzach"
+        ],
+        "en": [
+          "medizinische-r-praxisassistent-in-mpa-labor-und-rontgen-60-zurzach-care-bad-zurzach"
+        ],
+        "fr": [
           "medizinische-r-praxisassistent-in-mpa-labor-und-rontgen-60-zurzach-care-bad-zurzach"
         ]
       },
@@ -5379,12 +5385,12 @@
     },
     {
       "id": "zurzach-care-5ea402fa7eca",
-      "slug": "werkstudent-in-in-der-assistenz-der-geschaftsfuhrung-50-zurzach-care-baden",
+      "slug": "studente-studentessa-lavoratore-lavoratrice-nell-assistenza-alla-direzione-aziendale-50-zurzach-care-baden",
       "slugByLocale": {
         "de": "werkstudent-in-in-der-assistenz-der-geschaftsfuhrung-50-zurzach-care-baden",
-        "it": "werkstudent-in-in-der-assistenz-der-geschaftsfuhrung-50-zurzach-care-baden",
-        "en": "werkstudent-in-in-der-assistenz-der-geschaftsfuhrung-50-zurzach-care-baden",
-        "fr": "werkstudent-in-in-der-assistenz-der-geschaftsfuhrung-50-zurzach-care-baden"
+        "it": "studente-studentessa-lavoratore-lavoratrice-nell-assistenza-alla-direzione-aziendale-50-zurzach-care-baden",
+        "en": "working-student-in-executive-management-assistance-50-zurzach-care-baden",
+        "fr": "etudiant-e-salarie-e-en-assistance-de-la-direction-50-zurzach-care-baden"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -5446,7 +5452,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T23:22:54.810Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:22:54.810Z"
+      "firstSeenAt": "2026-12-16T23:22:54.810Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "werkstudent-in-in-der-assistenz-der-geschaftsfuhrung-50-zurzach-care-baden"
+        ],
+        "en": [
+          "werkstudent-in-in-der-assistenz-der-geschaftsfuhrung-50-zurzach-care-baden"
+        ],
+        "fr": [
+          "werkstudent-in-in-der-assistenz-der-geschaftsfuhrung-50-zurzach-care-baden"
+        ]
+      }
     },
     {
       "id": "zurzach-care-ba3e0a32739d",

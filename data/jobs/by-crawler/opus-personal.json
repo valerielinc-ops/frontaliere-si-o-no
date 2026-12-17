@@ -9948,12 +9948,12 @@
     },
     {
       "id": "opus-personal-764a5d86310a",
-      "slug": "schaler-in-lu-luzern-opus-personal-ch",
+      "slug": "casseriere-a-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
       "slugByLocale": {
         "de": "schaler-in-lu-luzern-opus-personal-ch",
-        "it": "schaler-in-lu-luzern-opus-personal-ch",
-        "en": "schaler-in-lu-luzern-opus-personal-ch",
-        "fr": "schaler-in-lu-luzern-opus-personal-ch"
+        "it": "casseriere-a-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
+        "en": "formworker-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
+        "fr": "coffreur-euse-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -10015,7 +10015,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:18:06.299Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:18:06.299Z"
+      "firstSeenAt": "2026-12-16T23:18:06.299Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schaler-in-lu-luzern-opus-personal-ch"
+        ],
+        "en": [
+          "schaler-in-lu-luzern-opus-personal-ch"
+        ],
+        "fr": [
+          "schaler-in-lu-luzern-opus-personal-ch"
+        ]
+      }
     },
     {
       "id": "opus-personal-90c318d24d61",
@@ -11737,12 +11748,12 @@
     },
     {
       "id": "opus-personal-ef1a0d65d0f9",
-      "slug": "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch",
+      "slug": "pittore-trice-m-f-d-a-tempo-determinato-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
       "slugByLocale": {
         "de": "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch",
-        "it": "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch",
-        "en": "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch",
-        "fr": "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch"
+        "it": "pittore-trice-m-f-d-a-tempo-determinato-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
+        "en": "painter-m-f-d-temporary-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
+        "fr": "peintre-h-f-d-temporaire-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -11804,7 +11815,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:18:06.283Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:18:06.283Z"
+      "firstSeenAt": "2026-12-16T23:18:06.283Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch"
+        ],
+        "en": [
+          "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch"
+        ],
+        "fr": [
+          "maler-in-m-w-d-temporar-lu-luzern-opus-personal-ch"
+        ]
+      }
     },
     {
       "id": "opus-personal-251e5eb31bd8",

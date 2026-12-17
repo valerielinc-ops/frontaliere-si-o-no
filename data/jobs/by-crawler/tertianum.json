@@ -2961,8 +2961,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-hauswirtschaft-tertianum-schlieren",
         "it": "collaboratore-trice-hauswirtschaft-tertianum-schlieren",
-        "en": "mitarbeiter-in-hauswirtschaft-tertianum-schlieren",
-        "fr": "mitarbeiter-in-hauswirtschaft-tertianum-schlieren"
+        "en": "housekeeping-employee-tertianum-schlieren",
+        "fr": "employe-e-en-intendance-tertianum-schlieren"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -3009,6 +3009,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-hauswirtschaft-tertianum-schlieren"
+        ],
+        "en": [
+          "mitarbeiter-in-hauswirtschaft-tertianum-schlieren"
+        ],
+        "fr": [
           "mitarbeiter-in-hauswirtschaft-tertianum-schlieren"
         ]
       },
@@ -3876,8 +3882,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-hauswirtschaft-tertianum-pfaffikon",
         "it": "collaboratore-trice-hauswirtschaft-tertianum-pfaffikon",
-        "en": "mitarbeiter-in-hauswirtschaft-tertianum-pfaffikon",
-        "fr": "mitarbeiter-in-hauswirtschaft-tertianum-pfaffikon"
+        "en": "housekeeping-employee-tertianum-pfaffikon",
+        "fr": "employe-e-en-intendance-tertianum-pfaffikon"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -3924,6 +3930,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-hauswirtschaft-tertianum-pfaffikon"
+        ],
+        "en": [
+          "mitarbeiter-in-hauswirtschaft-tertianum-pfaffikon"
+        ],
+        "fr": [
           "mitarbeiter-in-hauswirtschaft-tertianum-pfaffikon"
         ]
       },
@@ -4147,12 +4159,12 @@
     },
     {
       "id": "tertianum-788c19c2ec70",
-      "slug": "fachfrau-mann-betriebsunterhalt-tertianum-dubendorf",
+      "slug": "specialista-in-manutenzione-aziendale-tertianum-dubendorf",
       "slugByLocale": {
         "de": "fachfrau-mann-betriebsunterhalt-tertianum-dubendorf",
-        "it": "fachfrau-mann-betriebsunterhalt-tertianum-dubendorf",
-        "en": "fachfrau-mann-betriebsunterhalt-tertianum-dubendorf",
-        "fr": "fachfrau-mann-betriebsunterhalt-tertianum-dubendorf"
+        "it": "specialista-in-manutenzione-aziendale-tertianum-dubendorf",
+        "en": "facility-maintenance-specialist-tertianum-dubendorf",
+        "fr": "agent-e-d-exploitation-tertianum-dubendorf"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -4228,7 +4240,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-16T23:12:54.456Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:12:54.456Z"
+      "firstSeenAt": "2026-12-16T23:12:54.456Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-mann-betriebsunterhalt-tertianum-dubendorf"
+        ],
+        "en": [
+          "fachfrau-mann-betriebsunterhalt-tertianum-dubendorf"
+        ],
+        "fr": [
+          "fachfrau-mann-betriebsunterhalt-tertianum-dubendorf"
+        ]
+      }
     },
     {
       "id": "tertianum-45881ff7136e",
@@ -10383,12 +10406,12 @@
     },
     {
       "id": "tertianum-c949ad0e4b8f",
-      "slug": "pflegehelfer-in-srk-tertianum-bern",
+      "slug": "ausiliario-a-di-cura-srk-tertianum-bern",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-tertianum-bern",
-        "it": "pflegehelfer-in-srk-tertianum-bern",
-        "en": "pflegehelfer-in-srk-tertianum-bern",
-        "fr": "pflegehelfer-in-srk-tertianum-bern"
+        "it": "ausiliario-a-di-cura-srk-tertianum-bern",
+        "en": "nursing-assistant-srk-tertianum-bern",
+        "fr": "auxiliaire-de-sante-crs-tertianum-bern"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -10450,7 +10473,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:12:24.247Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:12:24.247Z"
+      "firstSeenAt": "2026-12-16T23:12:24.247Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-tertianum-bern"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-tertianum-bern"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-tertianum-bern"
+        ]
+      }
     },
     {
       "id": "tertianum-00f8464e8d14",
@@ -13454,8 +13488,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-empfang-administration-tertianum-zurich",
         "it": "collaboratore-trice-empfang-administration-tertianum-zurich",
-        "en": "mitarbeiter-in-empfang-administration-tertianum-zurich",
-        "fr": "mitarbeiter-in-empfang-administration-tertianum-zurich"
+        "en": "reception-administration-employee-tertianum-zurich",
+        "fr": "employe-e-de-reception-administration-tertianum-zurich"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -13502,6 +13536,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-empfang-administration-tertianum-zurich"
+        ],
+        "en": [
+          "mitarbeiter-in-empfang-administration-tertianum-zurich"
+        ],
+        "fr": [
           "mitarbeiter-in-empfang-administration-tertianum-zurich"
         ]
       },
@@ -13726,12 +13766,12 @@
     },
     {
       "id": "tertianum-5e4f11a3641f",
-      "slug": "dipl-pflegefachperson-hf-rai-supervisor-in-60-100-tertianum-luzern",
+      "slug": "infermiere-a-diplomato-a-hf-rai-supervisor-a-60-100-tertianum-luzern",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-rai-supervisor-in-60-100-tertianum-luzern",
-        "it": "dipl-pflegefachperson-hf-rai-supervisor-in-60-100-tertianum-luzern",
-        "en": "dipl-pflegefachperson-hf-rai-supervisor-in-60-100-tertianum-luzern",
-        "fr": "dipl-pflegefachperson-hf-rai-supervisor-in-60-100-tertianum-luzern"
+        "it": "infermiere-a-diplomato-a-hf-rai-supervisor-a-60-100-tertianum-luzern",
+        "en": "qualified-nursing-professional-hf-rai-supervisor-60-100-tertianum-luzern",
+        "fr": "infirmier-ere-diplome-e-es-superviseur-e-rai-60-100-tertianum-luzern"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -13793,7 +13833,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:12:08.517Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:12:08.517Z"
+      "firstSeenAt": "2026-12-16T23:12:08.517Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-rai-supervisor-in-60-100-tertianum-luzern"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-rai-supervisor-in-60-100-tertianum-luzern"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-rai-supervisor-in-60-100-tertianum-luzern"
+        ]
+      }
     },
     {
       "id": "tertianum-2af43c36a15c",
@@ -14570,12 +14621,12 @@
     },
     {
       "id": "tertianum-0441fdeab7b0",
-      "slug": "pflegehelfer-in-srk-tertianum-liestal",
+      "slug": "ausiliario-a-di-cura-srk-tertianum-liestal",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-tertianum-liestal",
-        "it": "pflegehelfer-in-srk-tertianum-liestal",
-        "en": "pflegehelfer-in-srk-tertianum-liestal",
-        "fr": "pflegehelfer-in-srk-tertianum-liestal"
+        "it": "ausiliario-a-di-cura-srk-tertianum-liestal",
+        "en": "nursing-assistant-srk-tertianum-liestal",
+        "fr": "auxiliaire-de-sante-crs-tertianum-liestal"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -14637,7 +14688,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:12:04.616Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:12:04.616Z"
+      "firstSeenAt": "2026-12-16T23:12:04.616Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-tertianum-liestal"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-tertianum-liestal"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-tertianum-liestal"
+        ]
+      }
     },
     {
       "id": "tertianum-d59bad4a49bb",
@@ -15133,8 +15195,8 @@
       "slugByLocale": {
         "de": "lernende-r-kauffrau-mann-start-august-2027-tertianum-orpund",
         "it": "apprendista-kauffrau-mann-start-august-2027-tertianum-orpund",
-        "en": "lernende-r-kauffrau-mann-start-august-2027-tertianum-orpund",
-        "fr": "lernende-r-kauffrau-mann-start-august-2027-tertianum-orpund"
+        "en": "commercial-apprentice-starting-august-2027-tertianum-orpund",
+        "fr": "apprenti-e-employe-e-de-commerce-debut-en-aout-2027-tertianum-orpund"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -15181,6 +15243,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lernende-r-kauffrau-mann-start-august-2027-tertianum-orpund"
+        ],
+        "en": [
+          "lernende-r-kauffrau-mann-start-august-2027-tertianum-orpund"
+        ],
+        "fr": [
           "lernende-r-kauffrau-mann-start-august-2027-tertianum-orpund"
         ]
       },
@@ -19633,10 +19701,10 @@
     },
     {
       "id": "tertianum-864fa6f48140",
-      "slug": "kochin-koch-efz-tertianum-zurich",
+      "slug": "cuoca-cuoco-afc-tertianum-zurich",
       "slugByLocale": {
         "de": "kochin-koch-efz-tertianum-zurich",
-        "it": "kochin-koch-efz-tertianum-zurich",
+        "it": "cuoca-cuoco-afc-tertianum-zurich",
         "en": "kochin-koch-efz-tertianum-zurich",
         "fr": "kochin-koch-efz-tertianum-zurich"
       },
@@ -19700,7 +19768,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:39.992Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:39.992Z"
+      "firstSeenAt": "2026-12-16T23:11:39.992Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-efz-tertianum-zurich"
+        ]
+      }
     },
     {
       "id": "tertianum-a3522cb79d33",
@@ -19708,8 +19781,8 @@
       "slugByLocale": {
         "de": "fachfrau-mann-hauswirtschaft-mit-funktion-berufsbildung-tertianum-zurich",
         "it": "fachfrau-mann-hauswirtschaft-con-funktion-berufsbildung-tertianum-zurich",
-        "en": "fachfrau-mann-hauswirtschaft-mit-funktion-berufsbildung-tertianum-zurich",
-        "fr": "fachfrau-mann-hauswirtschaft-mit-funktion-berufsbildung-tertianum-zurich"
+        "en": "housekeeping-specialist-with-vocational-training-responsibilities-tertianum-zurich",
+        "fr": "specialiste-en-economie-domestique-avec-fonction-de-formation-professionnelle-tertianum-zurich"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -19756,6 +19829,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-hauswirtschaft-mit-funktion-berufsbildung-tertianum-zurich"
+        ],
+        "en": [
+          "fachfrau-mann-hauswirtschaft-mit-funktion-berufsbildung-tertianum-zurich"
+        ],
+        "fr": [
           "fachfrau-mann-hauswirtschaft-mit-funktion-berufsbildung-tertianum-zurich"
         ]
       },

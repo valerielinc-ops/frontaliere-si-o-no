@@ -1514,7 +1514,7 @@
       "slugByLocale": {
         "de": "chef-de-rang-80-100-zfv-unternehmungen-zurich",
         "it": "chef-de-rang-80-100-zfv-unternehmungen-zurich",
-        "en": "chef-de-rang-80-100-zfv-unternehmungen-zurich",
+        "en": "station-waiter-80-100-zfv-unternehmungen-zurich",
         "fr": "chef-de-rang-80-100-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
@@ -1577,7 +1577,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-13T23:33:10.762Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:33:10.762Z"
+      "firstSeenAt": "2026-12-16T23:33:10.762Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "chef-de-rang-80-100-zfv-unternehmungen-zurich"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-32985f8a8005",
@@ -1731,12 +1736,12 @@
     },
     {
       "id": "zfv-unternehmungen-b83706caf228",
-      "slug": "digital-platform-manager-in-zfv-unternehmungen-zurich",
+      "slug": "responsabile-della-piattaforma-digitale-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "digital-platform-manager-in-zfv-unternehmungen-zurich",
-        "it": "digital-platform-manager-in-zfv-unternehmungen-zurich",
+        "it": "responsabile-della-piattaforma-digitale-zfv-unternehmungen-zurich",
         "en": "digital-platform-manager-in-zfv-unternehmungen-zurich",
-        "fr": "digital-platform-manager-in-zfv-unternehmungen-zurich"
+        "fr": "responsable-de-plateforme-numerique-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -1798,7 +1803,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T23:33:09.595Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:33:09.595Z"
+      "firstSeenAt": "2026-12-16T23:33:09.595Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "digital-platform-manager-in-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
+          "digital-platform-manager-in-zfv-unternehmungen-zurich"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-d505b80961cd",
@@ -4428,12 +4441,12 @@
     },
     {
       "id": "zfv-unternehmungen-3e1ea3ca94f0",
-      "slug": "kuchenchef-in-zfv-unternehmungen-winterthur",
+      "slug": "chef-di-cucina-zfv-unternehmungen-winterthur",
       "slugByLocale": {
         "de": "kuchenchef-in-zfv-unternehmungen-winterthur",
-        "it": "kuchenchef-in-zfv-unternehmungen-winterthur",
-        "en": "kuchenchef-in-zfv-unternehmungen-winterthur",
-        "fr": "kuchenchef-in-zfv-unternehmungen-winterthur"
+        "it": "chef-di-cucina-zfv-unternehmungen-winterthur",
+        "en": "head-chef-zfv-unternehmungen-winterthur",
+        "fr": "chef-fe-de-cuisine-zfv-unternehmungen-winterthur"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -4495,7 +4508,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T23:32:53.771Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:53.771Z"
+      "firstSeenAt": "2026-12-16T23:32:53.771Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kuchenchef-in-zfv-unternehmungen-winterthur"
+        ],
+        "en": [
+          "kuchenchef-in-zfv-unternehmungen-winterthur"
+        ],
+        "fr": [
+          "kuchenchef-in-zfv-unternehmungen-winterthur"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-e8941c0832ad",
@@ -4762,12 +4786,12 @@
     },
     {
       "id": "zfv-unternehmungen-351611004074",
-      "slug": "collaboratore-trice-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz",
+      "slug": "addetto-a-ai-servizi-domestici-80-zfv-unternehmungen-bad-ragaz",
       "slugByLocale": {
         "de": "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz",
-        "it": "collaboratore-trice-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz",
-        "en": "associate-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz",
-        "fr": "collaborateur-trice-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz"
+        "it": "addetto-a-ai-servizi-domestici-80-zfv-unternehmungen-bad-ragaz",
+        "en": "housekeeping-staff-member-80-zfv-unternehmungen-bad-ragaz",
+        "fr": "employe-e-en-intendance-80-zfv-unternehmungen-bad-ragaz"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -4815,17 +4839,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz"
+          "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz",
+          "collaboratore-trice-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz"
         ],
         "en": [
-          "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz"
+          "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz",
+          "associate-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz"
         ],
         "fr": [
-          "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz"
+          "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz",
+          "collaborateur-trice-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz"
+        "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz",
+        "collaboratore-trice-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz",
+        "associate-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz",
+        "collaborateur-trice-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz"
       ],
       "salaryMin": 49600,
       "salaryMax": 62400,
@@ -4847,12 +4877,12 @@
     },
     {
       "id": "zfv-unternehmungen-2a1c6077f746",
-      "slug": "collaboratore-trice-hauswirtschaft-80-100-zfv-unternehmungen-zurich",
+      "slug": "addetto-a-ai-servizi-domestici-80-100-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "mitarbeiter-in-hauswirtschaft-80-100-zfv-unternehmungen-zurich",
-        "it": "collaboratore-trice-hauswirtschaft-80-100-zfv-unternehmungen-zurich",
-        "en": "mitarbeiter-in-hauswirtschaft-80-100-zfv-unternehmungen-zurich",
-        "fr": "collaborateur-trice-hauswirtschaft-80-100-zfv-unternehmungen-zurich"
+        "it": "addetto-a-ai-servizi-domestici-80-100-zfv-unternehmungen-zurich",
+        "en": "housekeeping-employee-80-100-zfv-unternehmungen-zurich",
+        "fr": "employe-e-en-intendance-80-100-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -4900,14 +4930,21 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-hauswirtschaft-80-100-zfv-unternehmungen-zurich"
+          "mitarbeiter-in-hauswirtschaft-80-100-zfv-unternehmungen-zurich",
+          "collaboratore-trice-hauswirtschaft-80-100-zfv-unternehmungen-zurich"
         ],
         "fr": [
+          "mitarbeiter-in-hauswirtschaft-80-100-zfv-unternehmungen-zurich",
+          "collaborateur-trice-hauswirtschaft-80-100-zfv-unternehmungen-zurich"
+        ],
+        "en": [
           "mitarbeiter-in-hauswirtschaft-80-100-zfv-unternehmungen-zurich"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-hauswirtschaft-80-100-zfv-unternehmungen-zurich"
+        "mitarbeiter-in-hauswirtschaft-80-100-zfv-unternehmungen-zurich",
+        "collaboratore-trice-hauswirtschaft-80-100-zfv-unternehmungen-zurich",
+        "collaborateur-trice-hauswirtschaft-80-100-zfv-unternehmungen-zurich"
       ],
       "salaryMin": 73000,
       "salaryMax": 91500,
@@ -6499,12 +6536,12 @@
     },
     {
       "id": "zfv-unternehmungen-3c28ceeb399c",
-      "slug": "spezialist-in-unternehmenssekretariat-80-100-zfv-unternehmungen-zurich",
+      "slug": "specialista-di-segreteria-aziendale-80-100-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "spezialist-in-unternehmenssekretariat-80-100-zfv-unternehmungen-zurich",
-        "it": "spezialist-in-unternehmenssekretariat-80-100-zfv-unternehmungen-zurich",
-        "en": "spezialist-in-unternehmenssekretariat-80-100-zfv-unternehmungen-zurich",
-        "fr": "spezialist-in-unternehmenssekretariat-80-100-zfv-unternehmungen-zurich"
+        "it": "specialista-di-segreteria-aziendale-80-100-zfv-unternehmungen-zurich",
+        "en": "corporate-secretariat-specialist-80-100-zfv-unternehmungen-zurich",
+        "fr": "specialiste-du-secretariat-d-entreprise-80-100-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -6566,7 +6603,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T23:32:43.252Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.252Z"
+      "firstSeenAt": "2026-12-16T23:32:43.252Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-in-unternehmenssekretariat-80-100-zfv-unternehmungen-zurich"
+        ],
+        "en": [
+          "spezialist-in-unternehmenssekretariat-80-100-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
+          "spezialist-in-unternehmenssekretariat-80-100-zfv-unternehmungen-zurich"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-a7eb88fe9133",
@@ -6652,12 +6700,12 @@
     },
     {
       "id": "zfv-unternehmungen-0bc41309e92a",
-      "slug": "supporter-in-pos-systeme-zfv-unternehmungen-zurich",
+      "slug": "addetto-a-al-supporto-dei-sistemi-pos-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "supporter-in-pos-systeme-zfv-unternehmungen-zurich",
-        "it": "supporter-in-pos-systeme-zfv-unternehmungen-zurich",
+        "it": "addetto-a-al-supporto-dei-sistemi-pos-zfv-unternehmungen-zurich",
         "en": "supporter-in-pos-systeme-zfv-unternehmungen-zurich",
-        "fr": "supporter-in-pos-systeme-zfv-unternehmungen-zurich"
+        "fr": "specialiste-du-support-des-systemes-pos-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -6719,7 +6767,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T23:32:42.479Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:42.479Z"
+      "firstSeenAt": "2026-12-16T23:32:42.479Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "supporter-in-pos-systeme-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
+          "supporter-in-pos-systeme-zfv-unternehmungen-zurich"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-32900f5fe15c",
