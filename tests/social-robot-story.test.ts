@@ -27,7 +27,7 @@ import {
   resolveStoryMode,
   storyAppeared,
 } from '../scripts/social-robot/lib/instagram-story.mjs';
-import { ghConfirmDispatcher, gitMainReader, issueTitleFor, runRobot } from '../scripts/social-robot/lib/robot.mjs';
+import { ghConfirmDispatcher, gitMainReader, issueTitleFor, runRobot, storyVideoOf } from '../scripts/social-robot/lib/robot.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const NOW = Date.parse('2026-12-18T09:30:00Z');
@@ -58,7 +58,8 @@ function explainer({ day = '2026-12-18', kind = 'article', story = true, aiDiscl
     day,
     caption: `${kind} ${day}\n\n#frontalieri`,
     coverUrl: `https://cdn.frontaliereticino.ch/images/social/video/${kind}-${day}.jpg`,
-    video: { ...VIDEO, ...(aiDisclosureInVideo === 'omit' ? {} : { aiDisclosureInVideo }) },
+    video: { ...VIDEO },
+    trace: aiDisclosureInVideo === 'omit' ? null : { aiDisclosureInVideo },
     ledgerEntries: [{ id: `${kind}-slug-${day}`, kind, url: 'https://frontaliereticino.ch/a/', day }],
     story,
     now: NOW,
@@ -236,16 +237,15 @@ describe('the AI disclosure written in the video', () => {
     expect(declaresAiDisclosureInVideo(undefined)).toBe(false);
   });
 
-  it('survives the queue: only a literal true is kept in the video metadata', () => {
-    expect(explainer().video).toMatchObject({ aiDisclosureInVideo: true });
-    expect(explainer({ aiDisclosureInVideo: 'omit' }).video).not.toHaveProperty('aiDisclosureInVideo');
-    const coerced = buildQueueEntry({
-      channel: 'instagram', kind: 'article', day: '2026-12-18', caption: 'x',
-      imageUrls: ['https://cdn.frontaliereticino.ch/images/social/video/a.jpg'],
-      video: { ...VIDEO, aiDisclosureInVideo: 'true' },
-      ledgerEntries: [], now: NOW,
-    });
-    expect(coerced.video).not.toHaveProperty('aiDisclosureInVideo');
+  it('reads the disclosure from the queue entry the kit trace fills, and only a literal true counts', () => {
+    expect(explainer().aiDisclosureInVideo).toBe(true);
+    expect(explainer({ aiDisclosureInVideo: 'omit' })).not.toHaveProperty('aiDisclosureInVideo');
+    expect(storyVideoOf(explainer())).toMatchObject({ url: VIDEO.url, aiDisclosureInVideo: true });
+    expect(storyVideoOf(explainer({ aiDisclosureInVideo: false })).aiDisclosureInVideo).toBe(false);
+    expect(storyVideoOf(explainer({ aiDisclosureInVideo: 'omit' })).aiDisclosureInVideo).toBe(false);
+    // the copy inside the video metadata says the same thing
+    expect(storyVideoOf({ video: { ...VIDEO, explainer: { aiDisclosureInVideo: true } } }).aiDisclosureInVideo).toBe(true);
+    expect(storyVideoOf({ aiDisclosureInVideo: 'true', video: { ...VIDEO } }).aiDisclosureInVideo).toBe(false);
   });
 });
 

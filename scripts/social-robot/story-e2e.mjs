@@ -258,7 +258,8 @@ export async function runStoryScenarios({ tab, base, state, work, files, human, 
   const entry = buildExplainerQueueEntry({
     channel: 'instagram', kind: 'article', day: '2026-12-18', caption: 'Spiegazione parlata',
     coverUrl: 'https://cdn.frontaliereticino.ch/images/social/video/article-2026-12-18.jpg',
-    video: { ...VIDEO, aiDisclosureInVideo: true },
+    video: { ...VIDEO },
+    trace: { aiDisclosureInVideo: true },
     ledgerEntries: [{ id: 'uno', kind: 'article', url: 'https://frontaliereticino.ch/x/', day: '2026-12-18' }],
     story: true,
   });

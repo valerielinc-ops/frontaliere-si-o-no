@@ -112,7 +112,7 @@ pubblica la storia (`lib/instagram-story.mjs`).
   lo stato e non preme se non resta selezionato **solo** `frontaliereticino`
   (`story-selection`); mai una storia Facebook.
 - **Etichetta IA**: nel compositore non esiste. La dichiarazione è scritta nel video
-  (il kit) e il record del video deve avere `aiDisclosureInVideo: true`; in `live`
+  (il kit) e la voce di coda deve avere `aiDisclosureInVideo: true` (campo della voce, dalla traccia del kit); in `live`
   il flusso rifiuta il video senza (`ai-disclosure-missing`, prima di aprire il
   browser).
 - **`dry`**: arriva fino a «Share», screenshot `ready-to-publish`, poi «Cancel»

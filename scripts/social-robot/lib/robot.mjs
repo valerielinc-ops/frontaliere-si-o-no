@@ -89,7 +89,7 @@ const NEXT_STEP = {
   'confirmation-missing': 'Controllare a mano sul profilo se il post è online. Se sì, registrarlo con `gh workflow run social-robot-confirm.yml` (input del journal); se no, aggiungere `resolvedAt` alla riga `unconfirmed` del journal del robot (o cancellarla). Il robot non ripubblica questo post da solo e resta fermo su questa piattaforma finché la riga non è risolta.',
   'selector-missing': 'Confrontare screenshot e HTML della diagnosi con i selettori di `scripts/social-robot/lib/flows.mjs`, aggiornarli e coprirli in `scripts/social-robot/robot-e2e.mjs`.',
   'ai-label-missing': 'Il video explainer ha voce sintetica e la piattaforma non mostra (o non attiva) l\'etichetta «contenuto generato con IA»: il robot non pubblica senza e ritenta al giro successivo, finché la voce in coda scade (36 h). Confrontare screenshot e HTML della diagnosi con `ensureAiLabel` in `scripts/social-robot/lib/flows.mjs`. Per pubblicare comunque senza etichetta, a decisione del proprietario: `SOCIAL_ROBOT_AI_LABEL_REQUIRED=false` nell\'ambiente del robot.',
-  'ai-disclosure-missing': 'La storia Instagram di Business Suite non ha un controllo per l\'etichetta IA: la dichiarazione sta scritta nel video e il suo record deve avere `video.aiDisclosureInVideo: true`. Il robot non pubblica la storia di un video senza quella dichiarazione (il post non è toccato). Correggere il kit/il record del video; non c\'è un interruttore per aggirare il controllo.',
+  'ai-disclosure-missing': 'La storia Instagram di Business Suite non ha un controllo per l\'etichetta IA: la dichiarazione sta scritta nel video e la voce di coda deve avere `aiDisclosureInVideo: true` (la riempie la traccia del kit). Il robot non pubblica la storia di un video senza quella dichiarazione (il post non è toccato). Correggere il kit/il record del video; non c\'è un interruttore per aggirare il controllo.',
   'story-too-long': 'Una storia dura al massimo 60 secondi: il video della coda è più lungo (o Business Suite lo rifiuta come «too long»). Accorciare il copione, mai la storia. Il post non è toccato; la storia non viene ritentata.',
   'story-rejected': 'Business Suite ha rifiutato il file della storia (formato o caricamento). Il post non è toccato. Confrontare screenshot e HTML della diagnosi.',
   'story-selection': 'Il compositore della storia non permette di lasciare selezionato solo l\'account Instagram (la Pagina Facebook resta spuntata, o lo stato letto non è quello atteso): il robot non preme Share. Confrontare screenshot e HTML con `ensureInstagramOnly` in `scripts/social-robot/lib/instagram-story.mjs`.',
@@ -247,6 +247,16 @@ export function ghConfirmDispatcher({ ghBin = 'gh', exec = execFileSync, repo = 
       return { ok: false, reason: String(err.stderr || err.message).split('\n').filter(Boolean).slice(-1)[0] || 'gh failed' };
     }
   };
+}
+
+/**
+ * The video a story is made from: the verified MP4 plus what the queue entry says about the AI disclosure written in
+ * the picture (`entry.aiDisclosureInVideo`, from the kit's trace; the same value sits in `video.explainer`). Only a
+ * literal `true` counts; the story composer has no AI label control, so nothing else can stand in for it.
+ */
+export function storyVideoOf(entry) {
+  const declared = entry?.aiDisclosureInVideo === true || entry?.video?.explainer?.aiDisclosureInVideo === true;
+  return { ...entry.video, aiDisclosureInVideo: declared };
 }
 
 /** The fields of the verified video a later story needs: the URL, its signature, and what it declares. */
@@ -476,7 +486,7 @@ export async function runRobot(deps) {
     try {
       // Declared before any download or browser step: a live story of a video that does not say it is AI-voiced never starts, and takes no slot of the shared cap.
       if (!storyDry && !declaresAiDisclosureInVideo(video)) {
-        throw new RobotError('ai-disclosure-missing', 'the video record does not declare aiDisclosureInVideo: true', { step: 'story-precheck' });
+        throw new RobotError('ai-disclosure-missing', 'the queue entry does not declare aiDisclosureInVideo: true', { step: 'story-precheck' });
       }
       if (!storyDry) {
         const reservation = (await socialPublishReservations.reserveBatch({
@@ -765,7 +775,7 @@ export async function runRobot(deps) {
             ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
             // What a later window needs to post the story: the queue entry leaves the queue once the post is confirmed.
             ...(storyEnabled && storyMode === 'live' && channel === 'instagram' && entry.video && entry.story === true
-              ? { storyPlan: { video: storyPlanVideo(entry.video) } }
+              ? { storyPlan: { video: storyPlanVideo(storyVideoOf(entry)) } }
               : {}),
           };
           journal.attempts.push(attempt);
@@ -815,7 +825,7 @@ export async function runRobot(deps) {
             ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
           });
           if (channel === 'instagram' && entry.video) {
-            await attemptStory({ queueId: entry.id, video: entry.video, story: entry.story === true, files, source: 'post' });
+            await attemptStory({ queueId: entry.id, video: storyVideoOf(entry), story: entry.story === true, files, source: 'post' });
           }
         } else if (res.status === 'dry-run') {
           postsThisRun += 1;
@@ -839,7 +849,7 @@ export async function runRobot(deps) {
             ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
           });
           if (channel === 'instagram' && entry.video) {
-            await attemptStory({ queueId: entry.id, video: entry.video, story: entry.story === true, files, source: 'post' });
+            await attemptStory({ queueId: entry.id, video: storyVideoOf(entry), story: entry.story === true, files, source: 'post' });
           }
         } else {
           throw new RobotError('unexpected', `flow returned status "${res.status}"`);
