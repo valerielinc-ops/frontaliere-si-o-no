@@ -32,6 +32,7 @@ import { applicationDestinationDiversionHint } from './stages.mjs';
 import { isBlankPageUrl } from './navigation-url.mjs';
 import { PORTAL_STOP_HINTS } from '../../../../functions/src/lib/portalStopCodes.js';
 import { isCaptchaQuestion } from '../../../../functions/src/lib/captchaQuestion.js';
+import { isExplicitSignInNavigationLabel } from './account.mjs';
 
 const LIST = (items) => ({ type: 'array', items });
 const OBJ = (properties) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
@@ -911,17 +912,52 @@ const SUCCESS_FACTORS_UNBOUND_DISCOVERY_PATH_SEGMENTS = new Set([
   'search', 'find', 'jobs', 'careers', 'openings', 'vacancies', 'positions',
 ]);
 
-function isBoundSuccessFactorsSearchTarget(target, currentUrl, posting = {}) {
+const SUCCESS_FACTORS_AUTH_CONTINUATION_SEGMENTS = new Set([
+  'login', 'signin', 'sign-in', 'sign_in', 'createaccount', 'create-account', 'register',
+]);
+const SUCCESS_FACTORS_JOB_ROUTE_SEGMENTS = new Set([
+  'job', 'jobs', 'career', 'careers', 'position', 'positions', 'vacancy', 'vacancies', 'opening', 'openings',
+]);
+
+function selectedRouteAddressMatches(target, currentUrl, posting = {}) {
   const destination = safeUrl(target, currentUrl);
   if (!destination) return false;
-  const selectedRoute = [posting.postingUrl, posting.applyUrl].some((value) => {
+  return [posting.postingUrl, posting.applyUrl].some((value) => {
     const selected = safeUrl(value);
     return Boolean(selected && !selected.hash && !destination.hash
       && destination.origin === selected.origin
       && destination.pathname.replace(/\/+$/u, '') === selected.pathname.replace(/\/+$/u, '')
       && destination.search === selected.search);
   });
-  if (selectedRoute) return false;
+}
+
+function decodedPathSegments(url) {
+  return String(url?.pathname || '').split('/').filter(Boolean).map((segment) => {
+    try { return decodeURIComponent(segment).toLowerCase(); }
+    catch { return segment.toLowerCase(); }
+  });
+}
+
+function isSuccessFactorsAuthenticationContinuation(url) {
+  const segments = decodedPathSegments(url);
+  return segments.some((segment, index) => SUCCESS_FACTORS_AUTH_CONTINUATION_SEGMENTS.has(segment)
+    && segments.slice(0, index).some((parent) => SUCCESS_FACTORS_JOB_ROUTE_SEGMENTS.has(parent)));
+}
+
+function isSuccessFactorsApplicationContinuation(url) {
+  const segments = decodedPathSegments(url);
+  return segments.some((segment, index) => segment === 'apply'
+    && segments.slice(0, index).some((parent) => SUCCESS_FACTORS_JOB_ROUTE_SEGMENTS.has(parent)));
+}
+
+function isBoundSuccessFactorsSearchTarget(target, currentUrl, posting = {}, { allowExplicitSignIn = false } = {}) {
+  const destination = safeUrl(target, currentUrl);
+  if (!destination) return false;
+  if (selectedRouteAddressMatches(target, currentUrl, posting)) return false;
+  if (allowExplicitSignIn && isSuccessFactorsAuthenticationContinuation(destination)) return false;
+  // Application continuations require the normal Apply entry checks below;
+  // path shape alone cannot authorize an application handoff.
+  if (isSuccessFactorsApplicationContinuation(destination)) return false;
   const pathSegmentIsUnboundDiscovery = destination.pathname.split('/').some((segment) => {
     let decoded = segment;
     try { decoded = decodeURIComponent(segment); } catch { decoded = segment; }
@@ -1115,6 +1151,24 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
           : null,
       })));
       const link = matchingLinkRecords[0]?.entry || null;
+      const explicitSignInLabel = matchingLinkRecords.length > 0 && matchingLinkRecords.every(({ entry, info }) => (
+        [entry.label, info?.name, info?.labelName, info?.title]
+          .some((label) => isExplicitSignInNavigationLabel(label))
+      ));
+      const applicationEntry = matchingLinkRecords.length > 0 && matchingLinkRecords.every(({ entry }) => (
+        /\b(?:apply|bewerb|candida|postul)\w*\b/iu.test(entry.label)
+        && !isFinalActionName(entry.label)
+      ));
+      const selectedRouteAddress = target
+        && selectedRouteAddressMatches(target.href, page.url(), posting);
+      const explicitSignInContinuation = Boolean(target && explicitSignInLabel
+        && isSuccessFactorsAuthenticationContinuation(target));
+      const applicationContinuationTarget = target
+        && isSuccessFactorsApplicationContinuation(safeUrl(target.href, page.url()));
+      if (applicationContinuationTarget && !selectedRouteAddress
+        && !(applicationEntry && allowApplicationEntry)) {
+        return { ok: false, error: 'application_entry_unavailable' };
+      }
       const linkHasVacancyIntent = matchingLinkRecords.some(({ entry, info }) => isBoundSuccessFactorsSearchAction(
         { action: 'click' }, { ...info, name: entry.label, button: true }, posting, page.url(),
       ));
@@ -1128,18 +1182,17 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
         || (isGenericSearchActionLabel(entry.label) && hasScopedNonJobLookupEvidence(info))
       ));
       if (target && !selectedPairedRoute && !explicitlyOwnedLookup
-        && isBoundSuccessFactorsSearchTarget(target.href, page.url(), posting)) {
+        && isBoundSuccessFactorsSearchTarget(target.href, page.url(), posting, { allowExplicitSignIn: explicitSignInContinuation })) {
         return { ok: false, error: 'unbound_successfactors_search' };
       }
       if (!target || (!visibleHref && !selectedPostingReturn)) {
         return { ok: false, error: 'goto_target_not_in_snapshot' };
       }
-      const applicationEntry = Boolean(link && /\b(?:apply|bewerb|candida|postul)\w*\b/iu.test(link.label)
-        && !isFinalActionName(link.label));
       if (link && isFinalActionName(link.label)) return { ok: false, error: 'final_submit_reserved' };
       if (applicationEntry && !allowApplicationEntry) return { ok: false, error: 'application_entry_unavailable' };
       if (posting?.publicAlertOnly === true
-        && !(applicationEntry && allowApplicationEntry) && !selectedPostingReturn) {
+        && !(applicationEntry && allowApplicationEntry) && !selectedPostingReturn
+        && !selectedRouteAddress && !explicitSignInContinuation) {
         return { ok: false, error: 'public_alert_only' };
       }
       await page.goto(visibleHref || target.href, { waitUntil: 'domcontentloaded', timeout: ACTION_TIMEOUT_MS * 10 });
@@ -1168,6 +1221,21 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
       && info.inForm && (info.tag === 'input' || info.inList);
     const clickDestination = info.href || ((info.submits || enterSubmitsForm) ? info.formAction : '');
     const boundPageUrl = typeof page.url === 'function' ? page.url() : '';
+    const explicitSignInLabel = [info.name, info.labelName, info.title]
+      .some((label) => isExplicitSignInNavigationLabel(label));
+    const explicitSignInContinuation = Boolean(clickDestination && explicitSignInLabel
+      && isSuccessFactorsAuthenticationContinuation(safeUrl(clickDestination, boundPageUrl)));
+    const namedApplicationEntry = action.action === 'click' && navigationEnabled && allowApplicationEntry
+      && !info.inForm && Boolean(info.leaves)
+      && /\b(?:apply|bewerb|candida|postul)\w*\b/iu.test(info.name)
+      && !isFinalActionName(info.name, info);
+    const selectedRouteAddress = clickDestination
+      && selectedRouteAddressMatches(clickDestination, boundPageUrl, posting);
+    const applicationContinuationTarget = clickDestination
+      && isSuccessFactorsApplicationContinuation(safeUrl(clickDestination, boundPageUrl));
+    if (applicationContinuationTarget && !selectedRouteAddress && !namedApplicationEntry) {
+      return { ok: false, error: 'application_entry_unavailable' };
+    }
     const selectedPairedRoute = clickDestination
       && isSelectedBoundRouteTarget(clickDestination, boundPageUrl, posting);
     const ownedNonJobSearchDestination = (action.action === 'click' || enterSubmitsForm)
@@ -1175,18 +1243,14 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
       && isBoundSuccessFactorsSearchTarget(clickDestination, boundPageUrl, posting);
     if ((action.action === 'click' || enterSubmitsForm) && clickDestination && !selectedPairedRoute
       && !ownedNonJobSearchDestination
-      && isBoundSuccessFactorsSearchTarget(clickDestination, boundPageUrl, posting)) {
+      && isBoundSuccessFactorsSearchTarget(clickDestination, boundPageUrl, posting, { allowExplicitSignIn: explicitSignInContinuation })) {
       return { ok: false, error: 'unbound_successfactors_search' };
     }
     if (isBoundSuccessFactorsSearchAction(action, info, posting, boundPageUrl)) {
       return { ok: false, error: 'unbound_successfactors_search' };
     }
-    const namedApplicationEntry = action.action === 'click' && navigationEnabled && allowApplicationEntry
-      && !info.inForm && Boolean(info.leaves)
-      && /\b(?:apply|bewerb|candida|postul)\w*\b/iu.test(info.name)
-      && !isFinalActionName(info.name, info);
     if (posting?.publicAlertOnly === true && !namedApplicationEntry) {
-      return { ok: false, error: 'public_alert_only' };
+      if (!explicitSignInContinuation && !selectedRouteAddress) return { ok: false, error: 'public_alert_only' };
     }
     const refusalInfo = ownedNonJobSearchDestination ? { ...info, nonApplicationForm: true } : info;
     const refused = refusal(action, refusalInfo, { reservedButtons, navigationEnabled, allowApplicationEntry });

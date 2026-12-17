@@ -175,6 +175,28 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
     expect(navigated).toEqual([]);
 
+    for (const label of ['Sign in', 'Anmelden', 'Connexion', 'Accedi']) {
+      const signInTarget = 'https://partner.example.test/careers/login';
+      const signInSnapshot = `- link "${label}" [ref=e55]:\n  - /url: ${signInTarget}`;
+      await expect(runAction(page, act({ ref: '', action: 'goto', value: signInTarget }), {}, {
+        snapshot: signInSnapshot, posting,
+      })).resolves.toMatchObject({ ok: true, navigation: true });
+    }
+    const neutralCareersLogin = 'https://partner.example.test/careers/login';
+    await expect(runAction(page, act({ ref: '', action: 'goto', value: neutralCareersLogin }), {}, {
+      snapshot: `- link "Open account" [ref=e56]:\n  - /url: ${neutralCareersLogin}`, posting,
+    })).resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+
+    const applicationContinuation = 'https://partner.example.test/jobs/123456/apply';
+    await expect(runAction(page, act({ ref: '', action: 'goto', value: applicationContinuation }), {}, {
+      snapshot: `- link "Continue" [ref=e57]:\n  - /url: ${applicationContinuation}`,
+      posting, allowApplicationEntry: true,
+    })).resolves.toMatchObject({ ok: false, error: 'application_entry_unavailable' });
+    await expect(runAction(page, act({ ref: '', action: 'goto', value: applicationContinuation }), {}, {
+      snapshot: `- link "Apply now" [ref=e58]:\n  - /url: ${applicationContinuation}`,
+      posting, allowApplicationEntry: true,
+    })).resolves.toMatchObject({ ok: true, navigation: true, applicationEntry: true });
+
     const recoveryPage: any = {
       ...page,
       url: () => 'https://jobs.skyguide.ch/search?q=123456',
