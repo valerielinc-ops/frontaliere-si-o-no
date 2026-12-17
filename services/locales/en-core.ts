@@ -895,6 +895,7 @@ const enCore: Record<string, string> = {
  'jobBoard.assisted.copy.handled_for_you.body': 'Leave this application to us: we prepare the materials from your CV, send them to you for approval and submit them when the company’s process allows it.',
  'jobBoard.assisted.benefit.hiringText': 'higher chances of getting hired',
  'jobBoard.assisted.benefit.zeroSpam': 'No application spam to your personal email',
+ 'jobBoard.assisted.benefit.contacts': 'After sending, we point out who to contact at the company, if public names exist',
  'jobBoard.assisted.benefit.tailoredCv': 'Tailored CV',
  'jobBoard.assisted.benefit.coverLetter': 'Targeted cover letter',
  'jobBoard.assisted.benefit.adaptedData': 'Details tailored to the role',

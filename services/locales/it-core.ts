@@ -934,6 +934,7 @@ const translations: Record<string, string> = {
  'jobBoard.assisted.copy.handled_for_you.body': 'Affidaci questa candidatura: prepariamo i materiali con il tuo CV, te li mandiamo da approvare e li inviamo noi quando il processo dell’azienda lo consente.',
  'jobBoard.assisted.benefit.hiringText': 'maggiori possibilità di essere assunto',
  'jobBoard.assisted.benefit.zeroSpam': 'Zero spam sulla tua email personale',
+ 'jobBoard.assisted.benefit.contacts': 'Dopo l’invio ti indichiamo chi contattare in azienda, se ci sono nomi pubblici',
  'jobBoard.assisted.benefit.tailoredCv': 'CV su misura',
  'jobBoard.assisted.benefit.coverLetter': 'Lettera mirata',
  'jobBoard.assisted.benefit.adaptedData': 'Dati adattati alla posizione',

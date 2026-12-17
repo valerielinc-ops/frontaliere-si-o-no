@@ -898,6 +898,7 @@ const deCore: Record<string, string> = {
  'jobBoard.assisted.copy.handled_for_you.body': 'Überlass uns diese Bewerbung: Wir erstellen die Unterlagen aus deinem Lebenslauf, schicken sie dir zur Freigabe und reichen sie ein, wenn es der Prozess des Unternehmens zulässt.',
  'jobBoard.assisted.benefit.hiringText': 'höhere Chancen auf eine Einstellung',
  'jobBoard.assisted.benefit.zeroSpam': 'Kein Bewerbungs-Spam an deine private E-Mail',
+ 'jobBoard.assisted.benefit.contacts': 'Nach dem Versand nennen wir dir, wen du im Unternehmen kontaktieren kannst, sofern es öffentliche Namen gibt',
  'jobBoard.assisted.benefit.tailoredCv': 'Individueller Lebenslauf',
  'jobBoard.assisted.benefit.coverLetter': 'Passendes Anschreiben',
  'jobBoard.assisted.benefit.adaptedData': 'Angaben auf die Stelle abgestimmt',

@@ -898,6 +898,7 @@ const frCore: Record<string, string> = {
  'jobBoard.assisted.copy.handled_for_you.body': 'Confiez-nous cette candidature : nous préparons les documents à partir de votre CV, vous les envoyons pour validation et les transmettons lorsque le processus de l’entreprise le permet.',
  'jobBoard.assisted.benefit.hiringText': 'plus de chances d’être recruté',
  'jobBoard.assisted.benefit.zeroSpam': 'Aucun spam de candidature sur votre e-mail personnel',
+ 'jobBoard.assisted.benefit.contacts': 'Après l’envoi, nous t’indiquons qui contacter dans l’entreprise, s’il existe des noms publics',
  'jobBoard.assisted.benefit.tailoredCv': 'CV personnalisé',
  'jobBoard.assisted.benefit.coverLetter': 'Lettre ciblée',
  'jobBoard.assisted.benefit.adaptedData': 'Informations adaptées au poste',
