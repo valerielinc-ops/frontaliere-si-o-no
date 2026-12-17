@@ -6876,9 +6876,13 @@ async function main(runtimeOptions = {}) {
     const jobsToValidate = merged.filter((j) => insertedFpSet.has(fingerprintJob(j)));
     if (jobsToValidate.length > 0) {
       console.log(`🔗 Validating URLs for ${jobsToValidate.length} newly inserted jobs…`);
+      // The model's closing hint (scripts/lib/job-classifier.mjs) is asked only when the switch is shadow|on.
+      const closedHint = jobClassifierActive()
+        ? await import('./job-classifier.mjs').then((m) => m.closedHint()).catch(() => undefined)
+        : undefined;
       const validationResults = await validateJobUrls(
         jobsToValidate.map((j) => ({ id: j.id || fingerprintJob(j), url: j.url })),
-        { concurrency: MAX_CONCURRENCY, timeoutMs: REQUEST_TIMEOUT_MS }
+        { concurrency: MAX_CONCURRENCY, timeoutMs: REQUEST_TIMEOUT_MS, closedHint }
       );
       const invalidIds = new Set();
       for (const vr of validationResults) {

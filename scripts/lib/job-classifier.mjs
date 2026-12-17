@@ -373,7 +373,8 @@ function setHint(job, name, value) {
 /**
  * Ask one text its questions, through the cache and the cap.
  * Returns `{ [name]: value|null }` for the questions answered or already
- * known (null = known to give nothing), and `skipped`/`asked`/`cached` counts.
+ * known (null = known to give nothing), and `skipped`/`asked`/`cached` counts
+ * (calls: one call carries every pending question of the text).
  */
 async function ask({ text, entries, locale, ref, settings, options }) {
   const cache = cacheOf(options);
@@ -393,10 +394,10 @@ async function ask({ text, entries, locale, ref, settings, options }) {
     } else pending.push(entry);
   }
   if (!pending.length) return { known, confidence, asked: 0, cached, skipped: 0 };
-  if (!takeCall(settings, now)) return { known, confidence, asked: 0, cached, skipped: pending.length };
+  if (!takeCall(settings, now)) return { known, confidence, asked: 0, cached, skipped: 1 };
 
   const model = await loadDecisionModel();
-  if (!model?.decide) return { known, confidence, asked: 0, cached, skipped: pending.length };
+  if (!model?.decide) return { known, confidence, asked: 0, cached, skipped: 1 };
   const rules = Object.fromEntries(pending.map((entry) => [entry.question.name, entry.rule]));
   const answers = await model.decide(
     { text, questions: pending.map((entry) => entry.question), use: CLASSIFIER_USE, locale, rules },
@@ -537,4 +538,20 @@ export async function classifyClosedPage({ url = '', html = '', crawler = '' } =
   } catch {
     return { closed: null, confidence: null, reason: 'error' };
   }
+}
+
+/**
+ * The closing-check hint for `validateJobUrl` / `validateJobUrls` (`options.closedHint`). Only the crawler
+ * callers build it, after their own check of `DECISION_USE_CRAWLER`: validate-job-url.mjs reads no switch and
+ * imports nothing from here, because it also serves the jobs that send e-mail. An answer is a suspicion
+ * (`{ confidence }`), never a verdict: the validator keeps `valid: true` and carries it apart.
+ *
+ * @param {object} [options] same as `classifyClosedPage` (`env`, `fetchImpl`, `shadowSink`, `cache`) plus `crawler`
+ * @returns {(url: string, html: string) => Promise<{ confidence: number|null }|null>}
+ */
+export function closedHint(options = {}) {
+  return async (url, html) => {
+    const verdict = await classifyClosedPage({ url, html, crawler: options.crawler }, options);
+    return verdict.closed === true ? { confidence: verdict.confidence } : null;
+  };
 }

@@ -11,7 +11,7 @@ import { createSightingBuffer, pendingSpontaneousSightings, recordSpontaneousCha
 import { resetDecisionModelState } from '../functions/src/lib/decisionModel.js';
 
 const {
-  classifierSettings, classifyClosedPage, classifyJobs, openQuestions, resetClassifierState, setClassifierCache,
+  classifierSettings, classifyClosedPage, classifyJobs, closedHint, openQuestions, resetClassifierState, setClassifierCache,
 } = classifier;
 
 const KEY = 'sk-invented-key-0000';
@@ -130,7 +130,7 @@ describe('off: nothing happens', () => {
 
   it('classifyClosedPage asks nothing and the URL check is unchanged', async () => {
     const net = modelDouble({ closed: true });
-    expect(await classifyClosedPage({ url: 'https://x.example/', html: '<p>closed</p>' }, { env: {}, fetchImpl: net.fetchImpl })).toEqual({ closed: null, reason: 'off' });
+    expect(await classifyClosedPage({ url: 'https://x.example/', html: '<p>closed</p>' }, { env: {}, fetchImpl: net.fetchImpl })).toEqual({ closed: null, confidence: null, reason: 'off' });
     expect(net.fetchImpl).not.toHaveBeenCalled();
   });
 });
@@ -282,7 +282,7 @@ describe('closed', () => {
     const sink = vi.fn(async () => {});
     const net = modelDouble({ closed: true });
     expect(await classifyClosedPage({ url: 'https://x.example/a', html: page }, { env: ENV({ DECISION_USE_CRAWLER: 'shadow' }), fetchImpl: net.fetchImpl, shadowSink: sink }))
-      .toEqual({ closed: null, reason: 'shadow' });
+      .toEqual({ closed: null, confidence: null, reason: 'shadow' });
     expect(sink).toHaveBeenCalledTimes(1);
     expect((await classifyClosedPage({ url: 'https://x.example/b', html: `${page} ` }, { env: ENV(), fetchImpl: net.fetchImpl })).closed).toBe(true);
     const calls = net.fetchImpl.mock.calls.length;
@@ -290,7 +290,7 @@ describe('closed', () => {
     expect(net.fetchImpl.mock.calls.length).toBe(calls);
   });
 
-  it('validateJobUrl: off keeps «ok»; on keeps the posting valid and carries the suspicion apart', async () => {
+  it('validateJobUrl: without closedHint nothing is read or asked; with it the posting stays valid and the suspicion travels apart', async () => {
     const net = modelDouble({ closed: true });
     const original = globalThis.fetch;
     vi.stubGlobal('fetch', vi.fn(async (url: string, init: { body?: string }) => {
@@ -298,26 +298,37 @@ describe('closed', () => {
       return new Response(page, { status: 200, headers: { 'content-type': 'text/html' } });
     }));
     try {
-      vi.stubEnv('DECISION_USE_CRAWLER', 'off');
-      expect(await validateJobUrl('https://careers.invented.example/jobs/1', { id: 'a' })).toMatchObject({ valid: true, reason: 'ok' });
-      expect(net.fetchImpl).not.toHaveBeenCalled();
+      // the switch is on, but the caller passes no hint: the e-mail jobs are in this case
       for (const [name, value] of Object.entries(ENV())) vi.stubEnv(name, value);
-      const suspected = await validateJobUrl('https://careers.invented.example/jobs/1', { id: 'a' });
+      expect(await validateJobUrl('https://careers.invented.example/jobs/1', { id: 'a' })).toEqual({
+        id: 'a', valid: true, status: 200, reason: 'ok',
+      });
+      expect(net.fetchImpl).not.toHaveBeenCalled();
+      const hint = closedHint({ env: ENV() });
+      const suspected = await validateJobUrl('https://careers.invented.example/jobs/1', { id: 'a', closedHint: hint });
       expect(suspected).toEqual({
         id: 'a', valid: true, status: 200, reason: 'ok', modelHint: 'closed', modelConfidence: 0.98,
       });
       // what cleanup-jobs and the publish-time check both do with the results of validateJobUrls: they act on `valid: false` only
-      const [checked] = await validateJobUrls([{ id: 'a', url: 'https://careers.invented.example/jobs/1' }]);
+      const [checked] = await validateJobUrls([{ id: 'a', url: 'https://careers.invented.example/jobs/1' }], { closedHint: hint });
       expect(checked.valid === false).toBe(false);
       expect(checked.definitive).toBeUndefined();
-      vi.stubEnv('DECISION_USE_CRAWLER', 'shadow');
+      // shadow: the hint answers nothing, the result is the plain «ok»
       resetClassifierState();
       setClassifierCache(null);
-      expect(await validateJobUrl('https://careers.invented.example/jobs/2', { id: 'b' })).toMatchObject({ valid: true, reason: 'ok' });
+      const shadowHint = closedHint({ env: ENV({ DECISION_USE_CRAWLER: 'shadow' }), shadowSink: vi.fn(async () => {}) });
+      expect(await validateJobUrl('https://careers.invented.example/jobs/2', { id: 'b', closedHint: shadowHint })).toEqual({
+        id: 'b', valid: true, status: 200, reason: 'ok',
+      });
     } finally {
       vi.unstubAllEnvs();
       vi.stubGlobal('fetch', original);
     }
+  });
+
+  it('validate-job-url.mjs reads no environment and imports nothing from the classifier', () => {
+    const source = readFileSync(new URL('../scripts/lib/validate-job-url.mjs', import.meta.url), 'utf8');
+    expect(source).not.toMatch(/DECISION_|job-classifier/u);
   });
 });
 
