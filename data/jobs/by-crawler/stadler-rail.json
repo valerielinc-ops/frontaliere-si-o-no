@@ -255,7 +255,7 @@
       "slug": "reclutamento-stadler-rail-frauenfeld-bfc0ab65ed",
       "slugByLocale": {
         "it": "reclutamento-stadler-rail-frauenfeld-bfc0ab65ed",
-        "en": "recruiting-stadler-rail-ch",
+        "en": "recruiting-stadler-rail-frauenfeld",
         "de": "einstellung-stadler-rail-frauenfeld",
         "fr": "recrutement-stadler-rail-frauenfeld"
       },
@@ -302,7 +302,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "recruiting-stadler-rail-frauenfeld"
+          "recruiting-stadler-rail-ch"
         ],
         "it": [
           "recruiting-stadler-rail-ch",
@@ -323,8 +323,7 @@
         "recruiting-stadler-rail-ch",
         "reclutamento-stadler-rail-frauenfeld",
         "reclutamento-stadler-rail-frauenfeld-f3e625a7a4",
-        "recruiting-stadler-rail-ch-4",
-        "recruiting-stadler-rail-frauenfeld"
+        "recruiting-stadler-rail-ch-4"
       ],
       "firstSeenAt": "2026-10-27T09:40:41.667Z",
       "salaryMin": 57500,
@@ -3470,7 +3469,7 @@
       "slug": "reclutamento-stadler-rail-bussnang",
       "slugByLocale": {
         "it": "reclutamento-stadler-rail-bussnang",
-        "en": "recruiting-stadler-rail-ch",
+        "en": "recruiting-stadler-rail-bussnang",
         "de": "einstellung-stadler-rail-bussnang",
         "fr": "recrutement-stadler-rail-bussnang"
       },
@@ -3517,7 +3516,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "recruiting-stadler-rail-bussnang"
+          "recruiting-stadler-rail-ch"
         ],
         "it": [
           "recruiting-stadler-rail-ch-3"
@@ -3531,7 +3530,7 @@
       },
       "previousSlugs": [
         "recruiting-stadler-rail-ch-3",
-        "recruiting-stadler-rail-bussnang"
+        "recruiting-stadler-rail-ch"
       ],
       "firstSeenAt": "2026-10-27T09:40:41.667Z",
       "salaryMin": 57500,
@@ -13853,12 +13852,12 @@
     },
     {
       "id": "stadler-rail-0a0625b003ad",
-      "slug": "recruiting-stadler-rail-ch-6",
+      "slug": "reclutamento-stadler-rail-wallisellen-8ce47d",
       "slugByLocale": {
         "en": "recruiting-stadler-rail-ch",
-        "it": "recruiting-stadler-rail-ch-6",
-        "de": "recruiting-stadler-rail-ch-6",
-        "fr": "recruiting-stadler-rail-ch-6"
+        "it": "reclutamento-stadler-rail-wallisellen-8ce47d",
+        "de": "einstellung-stadler-rail-wallisellen-8ce47d",
+        "fr": "recrutement-stadler-rail-wallisellen-8ce47d"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -13920,16 +13919,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:40:38.091Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-27T09:40:41.667Z"
+      "firstSeenAt": "2026-10-27T09:40:41.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "recruiting-stadler-rail-ch-6"
+        ],
+        "de": [
+          "recruiting-stadler-rail-ch-6"
+        ],
+        "fr": [
+          "recruiting-stadler-rail-ch-6"
+        ]
+      },
+      "previousSlugs": [
+        "recruiting-stadler-rail-ch-6"
+      ]
     },
     {
       "id": "stadler-rail-29a35e2ce1c2",
-      "slug": "engineering-manager-rail-perception-systems-stadler-rail-ch",
+      "slug": "responsabile-dell-ingegneria-sistemi-di-percezione-ferroviaria-stadler-rail-wallisellen",
       "slugByLocale": {
         "en": "engineering-manager-rail-perception-systems-stadler-rail-ch",
-        "it": "engineering-manager-rail-perception-systems-stadler-rail-ch",
-        "de": "engineering-manager-rail-perception-systems-stadler-rail-ch",
-        "fr": "engineering-manager-rail-perception-systems-stadler-rail-ch"
+        "it": "responsabile-dell-ingegneria-sistemi-di-percezione-ferroviaria-stadler-rail-wallisellen",
+        "de": "engineering-manager-wahrnehmungssysteme-fur-den-schienenverkehr-stadler-rail-wallisellen",
+        "fr": "gestionnaire-d-ingenierie-systemes-de-perception-ferroviaire-stadler-rail-wallisellen"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -13974,7 +13987,6 @@
       "requirementsByLocale": {
         "en": []
       },
-      "needsRetranslation": true,
       "salaryMin": 113500,
       "salaryMax": 172000,
       "salarySource": "estimated",
@@ -13992,7 +14004,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:40:27.128Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:40:27.128Z"
+      "firstSeenAt": "2026-12-16T21:40:27.128Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "engineering-manager-rail-perception-systems-stadler-rail-ch"
+        ],
+        "de": [
+          "engineering-manager-rail-perception-systems-stadler-rail-ch"
+        ],
+        "fr": [
+          "engineering-manager-rail-perception-systems-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-1e5bea45dc78",
@@ -14069,7 +14092,7 @@
       "id": "stadler-rail-0a139bfe92c5",
       "slug": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2",
       "slugByLocale": {
-        "en": "software-engineer-ato-automatic-train-operation-stadler-rail-ch",
+        "en": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-3qlscb",
         "it": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2",
         "de": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2",
         "fr": "software-engineer-ato-automatic-train-operation-stadler-rail-ch-2"
@@ -14134,16 +14157,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:40:06.078Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:40:06.078Z"
+      "firstSeenAt": "2026-12-16T21:40:06.078Z",
+      "previousSlugs": [
+        "software-engineer-ato-automatic-train-operation-stadler-rail-ch"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "software-engineer-ato-automatic-train-operation-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-331844ca60c1",
-      "slug": "customer-service-manager-in-bahnbranche-signaltechnik-stadler-rail-ch",
+      "slug": "responsabile-del-servizio-clienti-nel-settore-ferroviario-tecnica-di-segnalamento-stadler-rail-wallisellen",
       "slugByLocale": {
         "de": "customer-service-manager-in-bahnbranche-signaltechnik-stadler-rail-ch",
-        "it": "customer-service-manager-in-bahnbranche-signaltechnik-stadler-rail-ch",
-        "en": "customer-service-manager-in-bahnbranche-signaltechnik-stadler-rail-ch",
-        "fr": "customer-service-manager-in-bahnbranche-signaltechnik-stadler-rail-ch"
+        "it": "responsabile-del-servizio-clienti-nel-settore-ferroviario-tecnica-di-segnalamento-stadler-rail-wallisellen",
+        "en": "customer-service-manager-railway-industry-signaling-technology-stadler-rail-wallisellen",
+        "fr": "responsable-du-service-client-dans-le-secteur-ferroviaire-technique-de-signalisation-stadler-rail-wallisellen"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -14188,7 +14219,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -14206,16 +14236,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:39:55.645Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:39:55.645Z"
+      "firstSeenAt": "2026-12-16T21:39:55.645Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "customer-service-manager-in-bahnbranche-signaltechnik-stadler-rail-ch"
+        ],
+        "en": [
+          "customer-service-manager-in-bahnbranche-signaltechnik-stadler-rail-ch"
+        ],
+        "fr": [
+          "customer-service-manager-in-bahnbranche-signaltechnik-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-c2c0cd49d0b5",
-      "slug": "brandschutzingenieur-in-fahrzeug-moderniserung-stadler-rail-ch",
+      "slug": "ingegnere-ingegnera-antincendio-per-la-modernizzazione-dei-veicoli-stadler-rail-frauenfeld",
       "slugByLocale": {
         "de": "brandschutzingenieur-in-fahrzeug-moderniserung-stadler-rail-ch",
-        "it": "brandschutzingenieur-in-fahrzeug-moderniserung-stadler-rail-ch",
-        "en": "brandschutzingenieur-in-fahrzeug-moderniserung-stadler-rail-ch",
-        "fr": "brandschutzingenieur-in-fahrzeug-moderniserung-stadler-rail-ch"
+        "it": "ingegnere-ingegnera-antincendio-per-la-modernizzazione-dei-veicoli-stadler-rail-frauenfeld",
+        "en": "fire-safety-engineer-vehicle-modernization-stadler-rail-frauenfeld",
+        "fr": "ingenieur-e-en-protection-incendie-modernisation-des-vehicules-stadler-rail-frauenfeld"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -14260,7 +14301,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -14278,7 +14318,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:39:44.965Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:39:44.965Z"
+      "firstSeenAt": "2026-12-16T21:39:44.965Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "brandschutzingenieur-in-fahrzeug-moderniserung-stadler-rail-ch"
+        ],
+        "en": [
+          "brandschutzingenieur-in-fahrzeug-moderniserung-stadler-rail-ch"
+        ],
+        "fr": [
+          "brandschutzingenieur-in-fahrzeug-moderniserung-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-3f6884657cba",

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "mobiliar-fdc0cd0867a3",
-      "slug": "versicherungs-e-vorsorgeberater-m-w-d-agenzia-generale-aarau-die-mobiliar-aarau",
+      "slug": "consulente-assicurativo-e-previdenziale-m-f-d-agenzia-generale-aarau-die-mobiliar-aarau",
       "slugByLocale": {
         "de": "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-aarau-mobiliar-ch",
-        "it": "versicherungs-e-vorsorgeberater-m-w-d-agenzia-generale-aarau-die-mobiliar-aarau",
-        "en": "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-aarau-mobiliar-ch",
-        "fr": "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-aarau-mobiliar-ch"
+        "it": "consulente-assicurativo-e-previdenziale-m-f-d-agenzia-generale-aarau-die-mobiliar-aarau",
+        "en": "insurance-and-pension-advisor-m-f-d-general-agency-aarau-die-mobiliar-aarau",
+        "fr": "conseiller-en-assurance-et-pension-h-f-d-agence-generale-aarau-die-mobiliar-aarau"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -67,14 +67,21 @@
         ]
       },
       "sfJobId": "1458444074",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-aarau-mobiliar-ch",
+          "versicherungs-e-vorsorgeberater-m-w-d-agenzia-generale-aarau-die-mobiliar-aarau"
+        ],
+        "en": [
+          "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-aarau-mobiliar-ch"
+        ],
+        "fr": [
           "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-aarau-mobiliar-ch"
         ]
       },
       "previousSlugs": [
-        "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-aarau-mobiliar-ch"
+        "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-aarau-mobiliar-ch",
+        "versicherungs-e-vorsorgeberater-m-w-d-agenzia-generale-aarau-die-mobiliar-aarau"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -99,12 +106,12 @@
     },
     {
       "id": "mobiliar-28b7f520f205",
-      "slug": "verantwortlicher-forschungspartnerschaften-w-m-d-die-mobiliar-bern",
+      "slug": "partenariati-di-ricerca-responsabili-m-f-d-die-mobiliar-bern",
       "slugByLocale": {
         "de": "verantwortlicher-forschungspartnerschaften-w-m-d-mobiliar-ch",
-        "it": "verantwortlicher-forschungspartnerschaften-w-m-d-die-mobiliar-bern",
-        "en": "verantwortlicher-forschungspartnerschaften-w-m-d-die-mobiliar-bern",
-        "fr": "verantwortlicher-forschungspartnerschaften-w-m-d-die-mobiliar-bern"
+        "it": "partenariati-di-ricerca-responsabili-m-f-d-die-mobiliar-bern",
+        "en": "responsible-research-partnerships-m-f-d-die-mobiliar-bern",
+        "fr": "partenariats-de-recherche-responsables-h-f-d-die-mobiliar-bern"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -167,11 +174,19 @@
       "sfJobId": "1458413874",
       "previousSlugsByLocale": {
         "it": [
-          "verantwortlicher-forschungspartnerschaften-w-m-d-mobiliar-ch"
+          "verantwortlicher-forschungspartnerschaften-w-m-d-mobiliar-ch",
+          "verantwortlicher-forschungspartnerschaften-w-m-d-die-mobiliar-bern"
+        ],
+        "en": [
+          "verantwortlicher-forschungspartnerschaften-w-m-d-die-mobiliar-bern"
+        ],
+        "fr": [
+          "verantwortlicher-forschungspartnerschaften-w-m-d-die-mobiliar-bern"
         ]
       },
       "previousSlugs": [
-        "verantwortlicher-forschungspartnerschaften-w-m-d-mobiliar-ch"
+        "verantwortlicher-forschungspartnerschaften-w-m-d-mobiliar-ch",
+        "verantwortlicher-forschungspartnerschaften-w-m-d-die-mobiliar-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -196,12 +211,12 @@
     },
     {
       "id": "mobiliar-b6bf55cdab74",
-      "slug": "sachbearbeiter-leistungen-berufliche-previdenza-zweisprachig-de-fr-m-w-d-die-mobiliar-nyon",
+      "slug": "addetto-a-alle-richieste-di-indennita-per-pensioni-aziendali-bilingue-tedesco-francese-m-f-d-die-mobiliar-nyon",
       "slugByLocale": {
         "de": "sachbearbeiter-leistungen-berufliche-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
-        "it": "sachbearbeiter-leistungen-berufliche-previdenza-zweisprachig-de-fr-m-w-d-die-mobiliar-nyon",
-        "en": "sachbearbeiter-leistungen-berufliche-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
-        "fr": "sachbearbeiter-leistungen-berufliche-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch"
+        "it": "addetto-a-alle-richieste-di-indennita-per-pensioni-aziendali-bilingue-tedesco-francese-m-f-d-die-mobiliar-nyon",
+        "en": "personnel-occupational-pension-services-bilingual-de-fr-m-f-d-die-mobiliar-nyon",
+        "fr": "personnel-des-services-de-retraite-professionnelle-bilingue-de-fr-h-f-d-die-mobiliar-nyon"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -258,14 +273,21 @@
         ]
       },
       "sfJobId": "1458444774",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sachbearbeiter-leistungen-berufliche-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
+          "sachbearbeiter-leistungen-berufliche-previdenza-zweisprachig-de-fr-m-w-d-die-mobiliar-nyon"
+        ],
+        "en": [
+          "sachbearbeiter-leistungen-berufliche-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch"
+        ],
+        "fr": [
           "sachbearbeiter-leistungen-berufliche-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-leistungen-berufliche-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch"
+        "sachbearbeiter-leistungen-berufliche-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
+        "sachbearbeiter-leistungen-berufliche-previdenza-zweisprachig-de-fr-m-w-d-die-mobiliar-nyon"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -752,12 +774,12 @@
     },
     {
       "id": "mobiliar-d83c13eb5d7f",
-      "slug": "it-architekt-w-m-d-mobiliar-ch",
+      "slug": "architetto-it-m-f-d-die-mobiliar-bern",
       "slugByLocale": {
         "de": "it-architekt-w-m-d-mobiliar-ch",
-        "it": "it-architekt-w-m-d-mobiliar-ch",
-        "en": "it-architekt-w-m-d-mobiliar-ch",
-        "fr": "it-architekt-w-m-d-mobiliar-ch"
+        "it": "architetto-it-m-f-d-die-mobiliar-bern",
+        "en": "it-architect-m-f-d-die-mobiliar-bern",
+        "fr": "architecte-informatique-h-f-d-die-mobiliar-bern"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -839,7 +861,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:47:24.727Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:24.727Z"
+      "firstSeenAt": "2026-12-16T22:47:24.727Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-architekt-w-m-d-mobiliar-ch"
+        ],
+        "en": [
+          "it-architekt-w-m-d-mobiliar-ch"
+        ],
+        "fr": [
+          "it-architekt-w-m-d-mobiliar-ch"
+        ]
+      }
     },
     {
       "id": "mobiliar-35a9972bc586",
@@ -1314,8 +1347,8 @@
       "slugByLocale": {
         "de": "schadenmitarbeiter-w-m-d-generalagentur-rapperswil-glarus-mobiliar-ch",
         "it": "schadenmitarbeiter-m-w-d-agenzia-generale-rapperswil-glarus-die-mobiliar-rapperswil",
-        "en": "schadenmitarbeiter-w-m-d-generalagentur-rapperswil-glarus-mobiliar-ch",
-        "fr": "schadenmitarbeiter-w-m-d-generalagentur-rapperswil-glarus-mobiliar-ch"
+        "en": "claims-employee-m-f-d-general-agency-rapperswil-glarus-die-mobiliar-rapperswil",
+        "fr": "employe-des-reclamations-h-f-d-agence-generale-rapperswil-glarus-die-mobiliar-rapperswil"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -1378,9 +1411,14 @@
         ]
       },
       "sfJobId": "1458414274",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schadenmitarbeiter-w-m-d-generalagentur-rapperswil-glarus-mobiliar-ch"
+        ],
+        "en": [
+          "schadenmitarbeiter-w-m-d-generalagentur-rapperswil-glarus-mobiliar-ch"
+        ],
+        "fr": [
           "schadenmitarbeiter-w-m-d-generalagentur-rapperswil-glarus-mobiliar-ch"
         ]
       },
@@ -1506,12 +1544,12 @@
     },
     {
       "id": "mobiliar-d15a3a6be92a",
-      "slug": "fachspezialist-makler-service-center-w-m-d-mobiliar-ch",
+      "slug": "specialista-centro-di-servizio-broker-m-f-d-die-mobiliar-zurich",
       "slugByLocale": {
         "de": "fachspezialist-makler-service-center-w-m-d-mobiliar-ch",
-        "it": "fachspezialist-makler-service-center-w-m-d-mobiliar-ch",
-        "en": "fachspezialist-makler-service-center-w-m-d-mobiliar-ch",
-        "fr": "fachspezialist-makler-service-center-w-m-d-mobiliar-ch"
+        "it": "specialista-centro-di-servizio-broker-m-f-d-die-mobiliar-zurich",
+        "en": "specialist-broker-service-center-m-f-d-die-mobiliar-zurich",
+        "fr": "centre-de-services-de-courtiers-specialises-h-f-d-die-mobiliar-zurich"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -1589,7 +1627,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:47:19.843Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:19.843Z"
+      "firstSeenAt": "2026-12-16T22:47:19.843Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-makler-service-center-w-m-d-mobiliar-ch"
+        ],
+        "en": [
+          "fachspezialist-makler-service-center-w-m-d-mobiliar-ch"
+        ],
+        "fr": [
+          "fachspezialist-makler-service-center-w-m-d-mobiliar-ch"
+        ]
+      }
     },
     {
       "id": "mobiliar-70a63c42712b",
@@ -4378,12 +4427,12 @@
     },
     {
       "id": "mobiliar-e6ddbe3456b5",
-      "slug": "teamleiter-technische-verwaltung-pensionskasse-mobiliar-w-m-d-mobiliar-ch",
+      "slug": "team-leader-amministrazione-tecnica-pension-fund-mobiliar-m-f-d-die-mobiliar-bern",
       "slugByLocale": {
         "de": "teamleiter-technische-verwaltung-pensionskasse-mobiliar-w-m-d-mobiliar-ch",
-        "it": "teamleiter-technische-verwaltung-pensionskasse-mobiliar-w-m-d-mobiliar-ch",
-        "en": "teamleiter-technische-verwaltung-pensionskasse-mobiliar-w-m-d-mobiliar-ch",
-        "fr": "teamleiter-technische-verwaltung-pensionskasse-mobiliar-w-m-d-mobiliar-ch"
+        "it": "team-leader-amministrazione-tecnica-pension-fund-mobiliar-m-f-d-die-mobiliar-bern",
+        "en": "team-leader-technical-administration-pension-fund-mobiliar-m-f-d-die-mobiliar-bern",
+        "fr": "chef-d-equipe-administration-technique-caisse-de-retraite-mobiliar-h-f-d-die-mobiliar-bern"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -4463,16 +4512,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:47:01.760Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:01.760Z"
+      "firstSeenAt": "2026-12-16T22:47:01.760Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-technische-verwaltung-pensionskasse-mobiliar-w-m-d-mobiliar-ch"
+        ],
+        "en": [
+          "teamleiter-technische-verwaltung-pensionskasse-mobiliar-w-m-d-mobiliar-ch"
+        ],
+        "fr": [
+          "teamleiter-technische-verwaltung-pensionskasse-mobiliar-w-m-d-mobiliar-ch"
+        ]
+      }
     },
     {
       "id": "mobiliar-7dbc2901e83a",
-      "slug": "fachspezialist-private-previdenza-zweisprachig-de-fr-m-w-d-die-mobiliar-nyon",
+      "slug": "specialista-in-pensioni-private-bilingue-tedesco-francese-m-f-d-die-mobiliar-nyon",
       "slugByLocale": {
         "de": "fachspezialist-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
-        "it": "fachspezialist-private-previdenza-zweisprachig-de-fr-m-w-d-die-mobiliar-nyon",
-        "en": "fachspezialist-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
-        "fr": "fachspezialist-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch"
+        "it": "specialista-in-pensioni-private-bilingue-tedesco-francese-m-f-d-die-mobiliar-nyon",
+        "en": "specialist-private-provision-bilingual-de-fr-m-f-d-die-mobiliar-nyon",
+        "fr": "specialiste-fourniture-privee-bilingue-de-fr-h-f-d-die-mobiliar-nyon"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -4531,14 +4591,21 @@
         ]
       },
       "sfJobId": "1458425674",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "fachspezialist-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
+          "fachspezialist-private-previdenza-zweisprachig-de-fr-m-w-d-die-mobiliar-nyon"
+        ],
+        "en": [
+          "fachspezialist-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch"
+        ],
+        "fr": [
           "fachspezialist-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch"
         ]
       },
       "previousSlugs": [
-        "fachspezialist-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch"
+        "fachspezialist-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
+        "fachspezialist-private-previdenza-zweisprachig-de-fr-m-w-d-die-mobiliar-nyon"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -4731,12 +4798,12 @@
     },
     {
       "id": "mobiliar-d05872a8cc86",
-      "slug": "fachspezialist-vertragsmanagement-private-previdenza-zweisprachig-de-fr-m-w-d-die-mobiliar-nyon",
+      "slug": "specialista-in-gestione-contrattuale-per-la-previdenza-pensionistica-privata-bilingue-tedesco-francese-m-f-d-die",
       "slugByLocale": {
         "de": "fachspezialist-vertragsmanagement-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
-        "it": "fachspezialist-vertragsmanagement-private-previdenza-zweisprachig-de-fr-m-w-d-die-mobiliar-nyon",
-        "en": "fachspezialist-vertragsmanagement-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
-        "fr": "fachspezialist-vertragsmanagement-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch"
+        "it": "specialista-in-gestione-contrattuale-per-la-previdenza-pensionistica-privata-bilingue-tedesco-francese-m-f-d-die",
+        "en": "specialist-contract-management-private-provision-bilingual-de-fr-m-f-d-die-mobiliar-nyon",
+        "fr": "specialiste-en-gestion-des-contrats-disposition-privee-bilingue-de-fr-h-f-d-die-mobiliar-nyon"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -4795,14 +4862,21 @@
         ]
       },
       "sfJobId": "1458437574",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "fachspezialist-vertragsmanagement-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
+          "fachspezialist-vertragsmanagement-private-previdenza-zweisprachig-de-fr-m-w-d-die-mobiliar-nyon"
+        ],
+        "en": [
+          "fachspezialist-vertragsmanagement-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch"
+        ],
+        "fr": [
           "fachspezialist-vertragsmanagement-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch"
         ]
       },
       "previousSlugs": [
-        "fachspezialist-vertragsmanagement-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch"
+        "fachspezialist-vertragsmanagement-private-vorsorge-zweisprachig-de-fr-w-m-d-mobiliar-ch",
+        "fachspezialist-vertragsmanagement-private-previdenza-zweisprachig-de-fr-m-w-d-die-mobiliar-nyon"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -4827,12 +4901,12 @@
     },
     {
       "id": "mobiliar-68390142aeba",
-      "slug": "regressspezialist-w-m-d-die-mobiliar-xpertcenter-ag",
+      "slug": "specialista-del-rapporto-m-f-d-die-mobiliar-xpertcenter-ag",
       "slugByLocale": {
         "de": "regressspezialist-w-m-d-mobiliar-ch",
-        "it": "regressspezialist-w-m-d-die-mobiliar-xpertcenter-ag",
-        "en": "regressspezialist-w-m-d-die-mobiliar-xpertcenter-ag",
-        "fr": "regressspezialist-w-m-d-die-mobiliar-xpertcenter-ag"
+        "it": "specialista-del-rapporto-m-f-d-die-mobiliar-xpertcenter-ag",
+        "en": "recourse-specialist-m-f-d-die-mobiliar-xpertcenter-ag",
+        "fr": "specialiste-des-recours-h-f-d-die-mobiliar-xpertcenter-ag"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -4896,11 +4970,19 @@
       "sfJobId": "1458404974",
       "previousSlugsByLocale": {
         "it": [
-          "regressspezialist-w-m-d-mobiliar-ch"
+          "regressspezialist-w-m-d-mobiliar-ch",
+          "regressspezialist-w-m-d-die-mobiliar-xpertcenter-ag"
+        ],
+        "en": [
+          "regressspezialist-w-m-d-die-mobiliar-xpertcenter-ag"
+        ],
+        "fr": [
+          "regressspezialist-w-m-d-die-mobiliar-xpertcenter-ag"
         ]
       },
       "previousSlugs": [
-        "regressspezialist-w-m-d-mobiliar-ch"
+        "regressspezialist-w-m-d-mobiliar-ch",
+        "regressspezialist-w-m-d-die-mobiliar-xpertcenter-ag"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -5404,7 +5486,6 @@
           "jurist-legal-case-management-w-m-d-mobiliar-ch": "BE"
         }
       },
-      "needsRetranslation": true,
       "salaryMin": 78500,
       "salaryMax": 134500,
       "salarySource": "estimated",

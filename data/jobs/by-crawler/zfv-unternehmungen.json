@@ -676,12 +676,12 @@
     },
     {
       "id": "zfv-unternehmungen-756b5ff2bd5a",
-      "slug": "betriebstournant-e-30-40-zfv-unternehmungen-allschwil",
+      "slug": "operatore-turistico-operativo-e-30-40-zfv-unternehmungen-allschwil",
       "slugByLocale": {
         "de": "betriebstournant-e-30-40-zfv-unternehmungen-allschwil",
-        "it": "betriebstournant-e-30-40-zfv-unternehmungen-allschwil",
-        "en": "betriebstournant-e-30-40-zfv-unternehmungen-allschwil",
-        "fr": "betriebstournant-e-30-40-zfv-unternehmungen-allschwil"
+        "it": "operatore-turistico-operativo-e-30-40-zfv-unternehmungen-allschwil",
+        "en": "operating-tour-operator-e-30-40-zfv-unternehmungen-allschwil",
+        "fr": "tour-operateur-e-30-40-zfv-unternehmungen-allschwil"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -743,14 +743,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T23:33:15.029Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:33:15.029Z"
+      "firstSeenAt": "2026-12-16T23:33:15.029Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebstournant-e-30-40-zfv-unternehmungen-allschwil"
+        ],
+        "en": [
+          "betriebstournant-e-30-40-zfv-unternehmungen-allschwil"
+        ],
+        "fr": [
+          "betriebstournant-e-30-40-zfv-unternehmungen-allschwil"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-8318e5bba4cf",
-      "slug": "betriebstournant-e-50-zfv-unternehmungen-zurich",
+      "slug": "operatore-turistico-operativo-e-50-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "betriebstournant-e-50-zfv-unternehmungen-zurich",
-        "it": "betriebstournant-e-50-zfv-unternehmungen-zurich",
+        "it": "operatore-turistico-operativo-e-50-zfv-unternehmungen-zurich",
         "en": "betriebstournant-e-50-zfv-unternehmungen-zurich",
         "fr": "betriebstournant-e-50-zfv-unternehmungen-zurich"
       },
@@ -814,7 +825,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T23:33:14.644Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-08T09:19:40.110Z"
+      "firstSeenAt": "2026-10-08T09:19:40.110Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebstournant-e-50-zfv-unternehmungen-zurich"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-020d1ef4fd0a",
@@ -904,8 +920,8 @@
       "slugByLocale": {
         "de": "buffet-mitarbeiter-in-40-zfv-unternehmungen-bern",
         "it": "buffet-collaboratore-trice-40-zfv-unternehmungen-bern",
-        "en": "buffet-mitarbeiter-in-40-zfv-unternehmungen-bern",
-        "fr": "buffet-mitarbeiter-in-40-zfv-unternehmungen-bern"
+        "en": "buffet-associate-40-zfv-unternehmungen-bern",
+        "fr": "buffet-collaborateur-trice-40-zfv-unternehmungen-bern"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -952,8 +968,6 @@
         "de": []
       },
       "previousSlugs": [
-        "buffet-associate-40-zfv-unternehmungen-bern",
-        "buffet-collaborateur-trice-40-zfv-unternehmungen-bern",
         "buffet-mitarbeiter-in-40-zfv-unternehmungen-bern"
       ],
       "previousSlugsByLocale": {
@@ -961,10 +975,10 @@
           "buffet-mitarbeiter-in-40-zfv-unternehmungen-bern"
         ],
         "en": [
-          "buffet-associate-40-zfv-unternehmungen-bern"
+          "buffet-mitarbeiter-in-40-zfv-unternehmungen-bern"
         ],
         "fr": [
-          "buffet-collaborateur-trice-40-zfv-unternehmungen-bern"
+          "buffet-mitarbeiter-in-40-zfv-unternehmungen-bern"
         ]
       },
       "salaryMin": 27400,
@@ -1069,8 +1083,8 @@
       "slugByLocale": {
         "de": "buffet-mitarbeiter-in-80-zfv-unternehmungen-zurich",
         "it": "buffet-collaboratore-trice-80-zfv-unternehmungen-zurich",
-        "en": "buffet-mitarbeiter-in-80-zfv-unternehmungen-zurich",
-        "fr": "buffet-mitarbeiter-in-80-zfv-unternehmungen-zurich"
+        "en": "buffet-associate-80-zfv-unternehmungen-zurich",
+        "fr": "buffet-collaborateur-trice-80-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -1118,6 +1132,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "buffet-mitarbeiter-in-80-zfv-unternehmungen-zurich"
+        ],
+        "en": [
+          "buffet-mitarbeiter-in-80-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
           "buffet-mitarbeiter-in-80-zfv-unternehmungen-zurich"
         ]
       },
@@ -1637,10 +1657,10 @@
     },
     {
       "id": "zfv-unternehmungen-9a12665edccb",
-      "slug": "cuisinier-ere-zfv-unternehmungen-lausanne-ecublens",
+      "slug": "fornello-zfv-unternehmungen-lausanne-ecublens",
       "slugByLocale": {
         "fr": "cuisinier-ere-zfv-unternehmungen-lausanne-ecublens",
-        "it": "cuisinier-ere-zfv-unternehmungen-lausanne-ecublens",
+        "it": "fornello-zfv-unternehmungen-lausanne-ecublens",
         "en": "cuisinier-ere-zfv-unternehmungen-lausanne-ecublens",
         "de": "cuisinier-ere-zfv-unternehmungen-lausanne-ecublens"
       },
@@ -1703,7 +1723,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-12T23:33:10.001Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-13T09:25:14.531Z"
+      "firstSeenAt": "2026-10-13T09:25:14.531Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cuisinier-ere-zfv-unternehmungen-lausanne-ecublens"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-b83706caf228",
@@ -1931,12 +1956,12 @@
     },
     {
       "id": "zfv-unternehmungen-efd948fadba5",
-      "slug": "hilfskochin-hilfskoch-zfv-unternehmungen-zurich",
+      "slug": "assistente-cuoco-assistente-cuoco-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "hilfskochin-hilfskoch-zfv-unternehmungen-zurich",
-        "it": "hilfskochin-hilfskoch-zfv-unternehmungen-zurich",
-        "en": "hilfskochin-hilfskoch-zfv-unternehmungen-zurich",
-        "fr": "hilfskochin-hilfskoch-zfv-unternehmungen-zurich"
+        "it": "assistente-cuoco-assistente-cuoco-zfv-unternehmungen-zurich",
+        "en": "assistant-cook-assistant-cook-zfv-unternehmungen-zurich",
+        "fr": "cuisinier-adjoint-cuisinier-adjoint-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -1998,16 +2023,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-13T23:33:08.391Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:33:08.391Z"
+      "firstSeenAt": "2026-12-16T23:33:08.391Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hilfskochin-hilfskoch-zfv-unternehmungen-zurich"
+        ],
+        "en": [
+          "hilfskochin-hilfskoch-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
+          "hilfskochin-hilfskoch-zfv-unternehmungen-zurich"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-b284045c76fd",
-      "slug": "hilfskochin-hilfskoch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern",
+      "slug": "assistente-cuoco-80-100-4-giorni-a-settimana-zfv-unternehmungen-bern",
       "slugByLocale": {
         "de": "hilfskochin-hilfskoch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern",
-        "it": "hilfskochin-hilfskoch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern",
-        "en": "hilfskochin-hilfskoch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern",
-        "fr": "hilfskochin-hilfskoch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern"
+        "it": "assistente-cuoco-80-100-4-giorni-a-settimana-zfv-unternehmungen-bern",
+        "en": "assistant-cook-80-100-4-days-per-week-zfv-unternehmungen-bern",
+        "fr": "chef-adjoint-80-100-4-jours-par-semaine-zfv-unternehmungen-bern"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -2069,16 +2105,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:33:07.997Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:33:07.997Z"
+      "firstSeenAt": "2026-12-16T23:33:07.997Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hilfskochin-hilfskoch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern"
+        ],
+        "en": [
+          "hilfskochin-hilfskoch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern"
+        ],
+        "fr": [
+          "hilfskochin-hilfskoch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-f8b50f93a574",
-      "slug": "kochin-koch-zfv-unternehmungen-winterthur",
+      "slug": "cucinare-cucinare-zfv-unternehmungen-winterthur",
       "slugByLocale": {
         "de": "kochin-koch-zfv-unternehmungen-winterthur",
-        "it": "kochin-koch-zfv-unternehmungen-winterthur",
-        "en": "kochin-koch-zfv-unternehmungen-winterthur",
-        "fr": "kochin-koch-zfv-unternehmungen-winterthur"
+        "it": "cucinare-cucinare-zfv-unternehmungen-winterthur",
+        "en": "cook-cook-zfv-unternehmungen-winterthur",
+        "fr": "cuire-cuire-zfv-unternehmungen-winterthur"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -2139,16 +2186,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-13T23:33:07.606Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-zfv-unternehmungen-winterthur"
+        ],
+        "en": [
+          "kochin-koch-zfv-unternehmungen-winterthur"
+        ],
+        "fr": [
+          "kochin-koch-zfv-unternehmungen-winterthur"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-517d824f3fa0",
-      "slug": "kochin-koch-zfv-unternehmungen-zurich",
+      "slug": "cucinare-cucinare-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "kochin-koch-zfv-unternehmungen-zurich",
-        "it": "kochin-koch-zfv-unternehmungen-zurich",
-        "en": "kochin-koch-zfv-unternehmungen-zurich",
-        "fr": "kochin-koch-zfv-unternehmungen-zurich"
+        "it": "cucinare-cucinare-zfv-unternehmungen-zurich",
+        "en": "cook-cook-zfv-unternehmungen-zurich-f246f6",
+        "fr": "cuire-cuire-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -2196,20 +2254,21 @@
       },
       "previousSlugs": [
         "kochin-koch-zfv-unternehmungen-zurich-32b4f25782",
-        "cucinare-cucinare-zfv-unternehmungen-zurich",
         "cook-cook-zfv-unternehmungen-zurich",
         "cuisiniere-cuisiniere-zfv-unternehmungen-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
           "kochin-koch-zfv-unternehmungen-zurich-32b4f25782",
-          "cucinare-cucinare-zfv-unternehmungen-zurich"
+          "kochin-koch-zfv-unternehmungen-zurich"
         ],
         "en": [
-          "cook-cook-zfv-unternehmungen-zurich"
+          "cook-cook-zfv-unternehmungen-zurich",
+          "kochin-koch-zfv-unternehmungen-zurich"
         ],
         "fr": [
-          "cuisiniere-cuisiniere-zfv-unternehmungen-zurich"
+          "cuisiniere-cuisiniere-zfv-unternehmungen-zurich",
+          "kochin-koch-zfv-unternehmungen-zurich"
         ]
       },
       "salaryMin": 73000,
@@ -2394,12 +2453,12 @@
     },
     {
       "id": "zfv-unternehmungen-e94702d1946b",
-      "slug": "kochin-koch-chef-de-partie-80-zfv-unternehmungen-zurich",
+      "slug": "cucina-capo-de-partie-80-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "kochin-koch-chef-de-partie-80-zfv-unternehmungen-zurich",
-        "it": "kochin-koch-chef-de-partie-80-zfv-unternehmungen-zurich",
-        "en": "kochin-koch-chef-de-partie-80-zfv-unternehmungen-zurich",
-        "fr": "kochin-koch-chef-de-partie-80-zfv-unternehmungen-zurich"
+        "it": "cucina-capo-de-partie-80-zfv-unternehmungen-zurich",
+        "en": "cook-chief-de-partie-80-zfv-unternehmungen-zurich",
+        "fr": "cuisiniere-chef-de-partie-80-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -2461,7 +2520,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:33:04.869Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:33:04.869Z"
+      "firstSeenAt": "2026-12-16T23:33:04.869Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-chef-de-partie-80-zfv-unternehmungen-zurich"
+        ],
+        "en": [
+          "kochin-koch-chef-de-partie-80-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
+          "kochin-koch-chef-de-partie-80-zfv-unternehmungen-zurich"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-548e5a36b106",
@@ -2887,12 +2957,12 @@
     },
     {
       "id": "zfv-unternehmungen-722dc90d5489",
-      "slug": "kochin-koch-80-100-zfv-unternehmungen-bern",
+      "slug": "cucinare-cucinare-80-100-zfv-unternehmungen-bern",
       "slugByLocale": {
         "de": "kochin-koch-80-100-zfv-unternehmungen-bern",
-        "it": "kochin-koch-80-100-zfv-unternehmungen-bern",
-        "en": "kochin-koch-80-100-zfv-unternehmungen-bern",
-        "fr": "kochin-koch-80-100-zfv-unternehmungen-bern"
+        "it": "cucinare-cucinare-80-100-zfv-unternehmungen-bern",
+        "en": "cook-cook-80-100-zfv-unternehmungen-bern",
+        "fr": "cuisiniere-80-100-zfv-unternehmungen-bern"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -2954,7 +3024,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:33:02.557Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:33:02.557Z"
+      "firstSeenAt": "2026-12-16T23:33:02.557Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-80-100-zfv-unternehmungen-bern"
+        ],
+        "en": [
+          "kochin-koch-80-100-zfv-unternehmungen-bern"
+        ],
+        "fr": [
+          "kochin-koch-80-100-zfv-unternehmungen-bern"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-d3f7c7d6e04e",
@@ -2962,7 +3043,7 @@
       "slugByLocale": {
         "it": "cucinare-cucinare-zfv-unternehmungen-zurich-e61cd47669",
         "en": "cook-cook-zfv-unternehmungen-zurich",
-        "de": "kochin-koch-zfv-unternehmungen-zurich",
+        "de": "kochin-koch-80-100-zfv-unternehmungen-zurich",
         "fr": "cuisiniere-cuisiniere-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
@@ -3009,7 +3090,8 @@
       "previousSlugs": [
         "kochin-koch-zfv-unternehmungen-zurich",
         "kochin-koch-80-100-zfv-unternehmungen-zurich",
-        "cucinare-cucinare-zfv-unternehmungen-zurich"
+        "cucinare-cucinare-zfv-unternehmungen-zurich",
+        "kochin-koch-zfv-unternehmungen-zurich-68w3bu"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3022,6 +3104,10 @@
         ],
         "fr": [
           "kochin-koch-zfv-unternehmungen-zurich"
+        ],
+        "de": [
+          "kochin-koch-zfv-unternehmungen-zurich",
+          "kochin-koch-zfv-unternehmungen-zurich-68w3bu"
         ]
       },
       "firstSeenAt": "2026-07-30T22:12:46.008Z",
@@ -3044,12 +3130,12 @@
     },
     {
       "id": "zfv-unternehmungen-7c1b9b755dd9",
-      "slug": "kochin-koch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern",
+      "slug": "cucina-80-100-4-giorni-a-settimana-zfv-unternehmungen-bern",
       "slugByLocale": {
         "de": "kochin-koch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern",
-        "it": "kochin-koch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern",
-        "en": "kochin-koch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern",
-        "fr": "kochin-koch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern"
+        "it": "cucina-80-100-4-giorni-a-settimana-zfv-unternehmungen-bern",
+        "en": "cook-80-100-4-days-per-week-zfv-unternehmungen-bern",
+        "fr": "cuisson-80-100-4-jours-par-semaine-zfv-unternehmungen-bern"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -3111,7 +3197,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:33:01.361Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:33:01.361Z"
+      "firstSeenAt": "2026-12-16T23:33:01.361Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern"
+        ],
+        "en": [
+          "kochin-koch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern"
+        ],
+        "fr": [
+          "kochin-koch-80-100-4-tage-pro-woche-zfv-unternehmungen-bern"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-f39e700c8290",
@@ -4509,10 +4606,10 @@
     },
     {
       "id": "zfv-unternehmungen-278ab064ade2",
-      "slug": "management-praktikant-in-zfv-unternehmungen-zurich",
+      "slug": "tirocinante-in-management-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "management-praktikant-in-zfv-unternehmungen-zurich",
-        "it": "management-praktikant-in-zfv-unternehmungen-zurich",
+        "it": "tirocinante-in-management-zfv-unternehmungen-zurich",
         "en": "management-praktikant-in-zfv-unternehmungen-zurich",
         "fr": "management-praktikant-in-zfv-unternehmungen-zurich"
       },
@@ -4539,7 +4636,6 @@
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
       "crawledAt": "2026-12-16T23:32:52.971Z",
-      "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Flüelastrasse 51",
@@ -4576,7 +4672,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T23:32:52.971Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-19T09:48:32.017Z"
+      "firstSeenAt": "2026-11-19T09:48:32.017Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "management-praktikant-in-zfv-unternehmungen-zurich"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-9784b0ca162d",
@@ -4667,8 +4768,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz",
         "it": "collaboratore-trice-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz",
-        "en": "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz",
-        "fr": "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz"
+        "en": "associate-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz",
+        "fr": "collaborateur-trice-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -4717,6 +4818,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz"
+        ],
+        "en": [
+          "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz"
+        ],
+        "fr": [
+          "mitarbeiter-in-hauswirtschaft-80-zfv-unternehmungen-bad-ragaz"
         ]
       },
       "previousSlugs": [
@@ -4747,7 +4854,7 @@
         "de": "mitarbeiter-in-hauswirtschaft-80-100-zfv-unternehmungen-zurich",
         "it": "collaboratore-trice-hauswirtschaft-80-100-zfv-unternehmungen-zurich",
         "en": "mitarbeiter-in-hauswirtschaft-80-100-zfv-unternehmungen-zurich",
-        "fr": "mitarbeiter-in-hauswirtschaft-80-100-zfv-unternehmungen-zurich"
+        "fr": "collaborateur-trice-hauswirtschaft-80-100-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -4795,6 +4902,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-hauswirtschaft-80-100-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
           "mitarbeiter-in-hauswirtschaft-80-100-zfv-unternehmungen-zurich"
         ]
       },
@@ -5069,7 +5179,7 @@
         "de": "office-mitarbeiter-in-60-100-zfv-unternehmungen-bern",
         "it": "office-collaboratore-trice-60-100-zfv-unternehmungen-bern",
         "en": "office-mitarbeiter-in-60-100-zfv-unternehmungen-bern",
-        "fr": "office-mitarbeiter-in-60-100-zfv-unternehmungen-bern"
+        "fr": "office-collaborateur-trice-60-100-zfv-unternehmungen-bern"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -5117,6 +5227,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "office-mitarbeiter-in-60-100-zfv-unternehmungen-bern"
+        ],
+        "fr": [
           "office-mitarbeiter-in-60-100-zfv-unternehmungen-bern"
         ]
       },
@@ -5256,7 +5369,6 @@
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
       "crawledAt": "2026-12-16T23:32:49.520Z",
-      "needsRetranslation": true,
       "addressLocality": "Adliswil",
       "postalCode": "8134",
       "streetAddress": "Soodmattenstrasse 2 / 4 / 10",
@@ -5386,12 +5498,12 @@
     },
     {
       "id": "zfv-unternehmungen-87933750a1ac",
-      "slug": "receptionist-in-zfv-unternehmungen-zurich",
+      "slug": "addetto-a-alla-reception-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "receptionist-in-zfv-unternehmungen-zurich",
-        "it": "receptionist-in-zfv-unternehmungen-zurich",
+        "it": "addetto-a-alla-reception-zfv-unternehmungen-zurich",
         "en": "receptionist-in-zfv-unternehmungen-zurich",
-        "fr": "receptionist-in-zfv-unternehmungen-zurich"
+        "fr": "receptionniste-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -5453,7 +5565,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-13T23:32:48.690Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T23:01:47.469Z"
+      "firstSeenAt": "2026-09-19T23:01:47.469Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "receptionist-in-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
+          "receptionist-in-zfv-unternehmungen-zurich"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-4d7d60dfa3d3",

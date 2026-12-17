@@ -22805,7 +22805,6 @@
           "• Abgeschlossene Verkaufsausbildung; Berufserfahrung in Heim-/Unterhaltungselektronik von Vorteil"
         ]
       },
-      "needsRetranslation": true,
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
@@ -23405,7 +23404,6 @@
           "• Abgeschlossene Verkaufsausbildung; Berufserfahrung in Heim-/Unterhaltungselektronik von Vorteil"
         ]
       },
-      "needsRetranslation": true,
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
@@ -23501,7 +23499,6 @@
           "• Abgeschlossene Verkaufsausbildung; Berufserfahrung in Heim-/Unterhaltungselektronik von Vorteil"
         ]
       },
-      "needsRetranslation": true,
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
@@ -23533,12 +23530,12 @@
     },
     {
       "id": "interdiscount-fe16bae4-686",
-      "slug": "gestionnaire-du-commerce-de-detail-cfc-conception-et-realisation-d-experiences-d-achat-interdiscount-delemont",
+      "slug": "swc-retail-manager-progettazione-e-realizzazione-di-esperienze-di-approvvigionamento-interdiscount-delemont",
       "slugByLocale": {
         "fr": "gestionnaire-du-commerce-de-detail-cfc-34-conception-et-realisation-d-39-experiences-d-39",
-        "it": "gestionnaire-du-commerce-de-detail-cfc-conception-et-realisation-d-experiences-d-achat-interdiscount-delemont",
-        "en": "gestionnaire-du-commerce-de-detail-cfc-34-conception-et-realisation-d-39-experiences-d-39",
-        "de": "gestionnaire-du-commerce-de-detail-cfc-34-conception-et-realisation-d-39-experiences-d-39"
+        "it": "swc-retail-manager-progettazione-e-realizzazione-di-esperienze-di-approvvigionamento-interdiscount-delemont",
+        "en": "swc-retail-manager-designation-and-realization-of-procurement-experiences-interdiscount-delemont",
+        "de": "swc-retail-manager-bezeichnung-und-realisierung-von-einkaufserfahrungen-interdiscount-delemont"
       },
       "company": "Interdiscount",
       "companyKey": "interdiscount",
@@ -23600,11 +23597,19 @@
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-du-commerce-de-detail-cfc-34-conception-et-realisation-d-39-experiences-d-39",
+          "gestionnaire-du-commerce-de-detail-cfc-conception-et-realisation-d-experiences-d-achat-interdiscount-delemont"
+        ],
+        "en": [
+          "gestionnaire-du-commerce-de-detail-cfc-34-conception-et-realisation-d-39-experiences-d-39"
+        ],
+        "de": [
           "gestionnaire-du-commerce-de-detail-cfc-34-conception-et-realisation-d-39-experiences-d-39"
         ]
       },
       "previousSlugs": [
-        "gestionnaire-du-commerce-de-detail-cfc-34-conception-et-realisation-d-39-experiences-d-39"
+        "gestionnaire-du-commerce-de-detail-cfc-34-conception-et-realisation-d-39-experiences-d-39",
+        "gestionnaire-du-commerce-de-detail-cfc-conception-et-realisation-d-experiences-d-achat-interdiscount-delemont"
       ],
       "salaryMin": 72000,
       "salaryMax": 110500,
@@ -23626,12 +23631,12 @@
     },
     {
       "id": "interdiscount-3f32d48e-dd3",
-      "slug": "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-interdiscount-allschwil",
+      "slug": "specialista-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-interdiscount-allschwil",
       "slugByLocale": {
         "de": "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount",
-        "it": "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-interdiscount-allschwil",
-        "en": "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount",
-        "fr": "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount"
+        "it": "specialista-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-interdiscount-allschwil",
+        "en": "retail-specialist-efz-creating-shopping-experiences-interdiscount-allschwil",
+        "fr": "specialiste-du-commerce-de-detail-cfc-concevoir-des-experiences-d-achat-interdiscount-allschwil"
       },
       "company": "Interdiscount",
       "companyKey": "interdiscount",
@@ -23690,15 +23695,22 @@
       },
       "postalCode": "4123",
       "streetAddress": "Allschwil",
-      "needsRetranslation": true,
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
+          "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount",
+          "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-interdiscount-allschwil"
+        ],
+        "en": [
+          "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount"
+        ],
+        "fr": [
           "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount"
         ]
       },
       "previousSlugs": [
-        "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount"
+        "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount",
+        "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-interdiscount-allschwil"
       ],
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -23784,7 +23796,6 @@
           "• Abgeschlossene Verkaufsausbildung; Berufserfahrung in Heim-/Unterhaltungselektronik von Vorteil"
         ]
       },
-      "needsRetranslation": true,
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
@@ -23819,7 +23830,7 @@
         "de": "applikationsmanager-in-professional-sap-erp-interdiscount-jegenstorf",
         "it": "applikationsmanager-in-professional-sap-erp-interdiscount-jegenstorf",
         "en": "applikationsmanager-in-professional-sap-erp-interdiscount-jegenstorf",
-        "fr": "applikationsmanager-in-professional-sap-erp-interdiscount-jegenstorf"
+        "fr": "gestionnaire-d-applications-en-erp-sap-professionnel-interdiscount-jegenstorf"
       },
       "company": "Interdiscount",
       "companyKey": "interdiscount",
@@ -23902,16 +23913,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:46:48.358Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:46:48.358Z"
+      "firstSeenAt": "2026-12-16T22:46:48.358Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "applikationsmanager-in-professional-sap-erp-interdiscount-jegenstorf"
+        ]
+      }
     },
     {
       "id": "interdiscount-47cc4c39-d94",
-      "slug": "sachbearbeiter-in-after-sales-service-kundensupport-warenhandling-interdiscount-jegenstorf",
+      "slug": "addetto-al-servizio-post-vendita-assistenza-clienti-e-gestione-merci-interdiscount-jegenstorf",
       "slugByLocale": {
         "de": "sachbearbeiter-in-after-sales-service-kundensupport-amp-warenhandling-interdiscount",
-        "it": "sachbearbeiter-in-after-sales-service-kundensupport-warenhandling-interdiscount-jegenstorf",
-        "en": "sachbearbeiter-in-after-sales-service-kundensupport-warenhandling-interdiscount-jegenstorf",
-        "fr": "sachbearbeiter-in-after-sales-service-kundensupport-warenhandling-interdiscount-jegenstorf"
+        "it": "addetto-al-servizio-post-vendita-assistenza-clienti-e-gestione-merci-interdiscount-jegenstorf",
+        "en": "clerk-in-after-sales-service-customer-support-goods-handling-interdiscount-jegenstorf",
+        "fr": "employe-e-au-service-apres-vente-au-support-client-et-a-la-manutention-des-marchandises-interdiscount-jegenstorf"
       },
       "company": "Interdiscount",
       "companyKey": "interdiscount",
@@ -23974,15 +23990,22 @@
           "• Belastbare, flexible und teamfähige Persönlichkeit"
         ]
       },
-      "needsRetranslation": true,
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-after-sales-service-kundensupport-amp-warenhandling-interdiscount"
+          "sachbearbeiter-in-after-sales-service-kundensupport-amp-warenhandling-interdiscount",
+          "sachbearbeiter-in-after-sales-service-kundensupport-warenhandling-interdiscount-jegenstorf"
+        ],
+        "en": [
+          "sachbearbeiter-in-after-sales-service-kundensupport-warenhandling-interdiscount-jegenstorf"
+        ],
+        "fr": [
+          "sachbearbeiter-in-after-sales-service-kundensupport-warenhandling-interdiscount-jegenstorf"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-after-sales-service-kundensupport-amp-warenhandling-interdiscount"
+        "sachbearbeiter-in-after-sales-service-kundensupport-amp-warenhandling-interdiscount",
+        "sachbearbeiter-in-after-sales-service-kundensupport-warenhandling-interdiscount-jegenstorf"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,

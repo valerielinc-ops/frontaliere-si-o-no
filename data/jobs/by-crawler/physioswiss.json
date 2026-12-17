@@ -2102,7 +2102,7 @@
       "slugByLocale": {
         "it": "co-direzione-physio-30-100-in-kusnacht-physio-swiss-dubendorf",
         "en": "co-direction-physio-30-100-in-kusnacht-physio-swiss-dubendorf",
-        "de": "co-leitung-physio-30-100-in-kusnacht-8600-dubendorf-physioswiss-ch",
+        "de": "co-leitung-physio-30-100-in-kusnacht-physio-swiss-dubendorf",
         "fr": "co-direction-physio-30-100-a-kusnacht-physio-swiss-dubendorf"
       },
       "company": "Physio swiss",
@@ -2155,6 +2155,9 @@
           "co-leitung-physio-30-100-in-kusnacht-8600-dubendorf-physioswiss-ch"
         ],
         "fr": [
+          "co-leitung-physio-30-100-in-kusnacht-8600-dubendorf-physioswiss-ch"
+        ],
+        "de": [
           "co-leitung-physio-30-100-in-kusnacht-8600-dubendorf-physioswiss-ch"
         ]
       },
@@ -2707,7 +2710,7 @@
       "slugByLocale": {
         "it": "fisioterapista-a-80-100-physio-swiss-st-gallen",
         "en": "physiotherapist-a-80-100-physio-swiss-st-gallen",
-        "de": "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch",
+        "de": "physiotherapeut-in-a-80-100-physio-swiss-st-gallen",
         "fr": "physiotherapeute-en-a-80-100-physio-swiss-st-gallen"
       },
       "company": "Physio swiss",
@@ -2753,15 +2756,14 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-a-80-100-physio-swiss-st-gallen"
+          "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch"
         ],
         "it": [
           "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch"
         ]
       },
       "previousSlugs": [
-        "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch",
-        "physiotherapeut-in-a-80-100-physio-swiss-st-gallen"
+        "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch"
       ],
       "firstSeenAt": "2026-10-29T14:41:46.657Z",
       "salaryMin": 57500,
@@ -3294,7 +3296,7 @@
       "slugByLocale": {
         "it": "dipl-terapeuta-fisica-nel-40-100-a-bellach-so-physio-swiss-bellach-47fd5f4dc3",
         "en": "certified-physiotherapist-40-100-in-bellach-so-physio-swiss-bellach",
-        "de": "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512",
+        "de": "dipl-physiotherapeut-in-40-100-in-bellach-so-physio-swiss-bellach",
         "fr": "dipl-physiotherapeute-dans-40-100-a-bellach-so-physio-swiss-bellach"
       },
       "company": "Physio swiss",
@@ -3340,7 +3342,7 @@
       "previousSlugsByLocale": {
         "de": [
           "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-physioswiss-ch",
-          "dipl-physiotherapeut-in-40-100-in-bellach-so-physio-swiss-bellach"
+          "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512"
         ],
         "it": [
           "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512",
@@ -3351,8 +3353,7 @@
       "previousSlugs": [
         "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512",
         "dipl-terapeuta-fisica-nel-40-100-a-bellach-so-physio-swiss-bellach",
-        "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-physioswiss-ch",
-        "dipl-physiotherapeut-in-40-100-in-bellach-so-physio-swiss-bellach"
+        "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-physioswiss-ch"
       ],
       "firstSeenAt": "2026-10-29T14:41:46.654Z",
       "salaryMin": 68500,
@@ -11117,9 +11118,9 @@
       "slug": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
       "slugByLocale": {
         "it": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
-        "en": "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
+        "en": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau",
         "de": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "fr": "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
+        "fr": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -11163,17 +11164,18 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+        "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
+        "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss"
         ],
         "en": [
-          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+          "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau"
         ],
         "fr": [
-          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+          "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
         ]
       },
       "firstSeenAt": "2026-12-02T15:23:09.589Z",
@@ -12146,7 +12148,7 @@
       "slugByLocale": {
         "it": "fisioterapeuta-physio-swiss-hasliberg-hohfluh",
         "en": "physiotherapist-m-f-physio-swiss-hasliberg-hohfluh",
-        "de": "physiotherapeut-in-6083-hasliberg-hohfluh-physioswiss-ch",
+        "de": "physiotherapeut-in-physio-swiss-hasliberg-hohfluh",
         "fr": "physiotherapeute-physio-swiss-hasliberg-hohfluh"
       },
       "company": "Physio swiss",
@@ -12192,7 +12194,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-physio-swiss-hasliberg-hohfluh"
+          "physiotherapeut-in-6083-hasliberg-hohfluh-physioswiss-ch"
         ],
         "it": [
           "physiotherapeut-in-6083-hasliberg-hohfluh-physioswiss-ch",
@@ -14699,7 +14701,7 @@
       "slugByLocale": {
         "it": "fisio-30-100-in-kusnacht-physio-swiss-dubendorf",
         "en": "physiotherapist-30-100-in-kusnacht-physio-swiss-dubendorf",
-        "de": "physio-30-100-in-kusnacht-8600-dubendorf-physioswiss-ch",
+        "de": "physio-30-100-in-kusnacht-physio-swiss-dubendorf",
         "fr": "physio-30-100-a-kusnacht-physio-swiss-dubendorf"
       },
       "company": "Physio swiss",
@@ -14748,6 +14750,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "physio-30-100-in-kusnacht-8600-dubendorf-physioswiss-ch"
+        ],
+        "de": [
           "physio-30-100-in-kusnacht-8600-dubendorf-physioswiss-ch"
         ]
       },
@@ -15663,7 +15668,7 @@
       "slugByLocale": {
         "it": "physiotherapeut-in-physio-swiss-st-gallen",
         "en": "physiotherapeut-in-physio-swiss-st-gallen",
-        "de": "physiotherapeut-in-9007-st-gallen-physioswiss-ch",
+        "de": "physiotherapeut-in-physio-swiss-st-gallen",
         "fr": "physiotherapeut-in-physio-swiss-st-gallen"
       },
       "company": "Physio swiss",
@@ -15709,15 +15714,14 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-physio-swiss-st-gallen"
+          "physiotherapeut-in-9007-st-gallen-physioswiss-ch"
         ],
         "it": [
           "physiotherapeut-in-9007-st-gallen-physioswiss-ch"
         ]
       },
       "previousSlugs": [
-        "physiotherapeut-in-9007-st-gallen-physioswiss-ch",
-        "physiotherapeut-in-physio-swiss-st-gallen"
+        "physiotherapeut-in-9007-st-gallen-physioswiss-ch"
       ],
       "firstSeenAt": "2026-10-29T14:41:46.645Z",
       "salaryMin": 57500,
@@ -16081,7 +16085,7 @@
       "slugByLocale": {
         "it": "fisioterapista-ricercato-60-80-physio-swiss-8280-kreuzlingen",
         "en": "physiotherapist-sought-60-80-physio-swiss-8280-kreuzlingen",
-        "de": "physiotherapeutin-gesucht-60-80-8280-kreuzlingen-physioswiss-ch",
+        "de": "physiotherapeutin-gesucht-60-80-physio-swiss-kreuzlingen",
         "fr": "physiotherapeute-recherche-60-80-physio-swiss-8280-kreuzlingen"
       },
       "company": "Physio swiss",
@@ -16127,7 +16131,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeutin-gesucht-60-80-physio-swiss-kreuzlingen"
+          "physiotherapeutin-gesucht-60-80-8280-kreuzlingen-physioswiss-ch"
         ],
         "it": [
           "physiotherapeutin-gesucht-60-80-8280-kreuzlingen-physioswiss-ch",
@@ -16506,7 +16510,7 @@
       "slugByLocale": {
         "it": "fisioterapista-physio-swiss-6460-altdorf",
         "en": "physiotherapeut-in-physio-swiss-altdorf",
-        "de": "physiotherapeut-in-6460-altdorf-physioswiss-ch",
+        "de": "physiotherapeut-in-physio-swiss-altdorf",
         "fr": "physiotherapeut-in-physio-swiss-altdorf"
       },
       "company": "Physio swiss",
@@ -16551,7 +16555,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-physio-swiss-altdorf"
+          "physiotherapeut-in-6460-altdorf-physioswiss-ch"
         ],
         "it": [
           "physiotherapeut-in-6460-altdorf-physioswiss-ch",
@@ -16673,7 +16677,7 @@
       "slugByLocale": {
         "it": "terapeuta-fisica-nel-70-100-ricercato-physio-swiss-9014-st-gallen",
         "en": "physiotherapist-70-100-wanted-physio-swiss-9014-st-gallen",
-        "de": "physiotherapeut-in-70-100-gesucht-9014-st-gallen-physioswiss-ch",
+        "de": "physiotherapeut-in-70-100-gesucht-physio-swiss-st-gallen",
         "fr": "physiotherapeute-dans-70-a-100-recherche-physio-swiss-9014-st-gallen"
       },
       "company": "Physio swiss",
@@ -16719,7 +16723,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-70-100-gesucht-physio-swiss-st-gallen"
+          "physiotherapeut-in-70-100-gesucht-9014-st-gallen-physioswiss-ch"
         ],
         "it": [
           "physiotherapeut-in-70-100-gesucht-9014-st-gallen-physioswiss-ch",
@@ -17099,7 +17103,7 @@
       "slugByLocale": {
         "it": "fisioterapista-con-specializzazione-in-fisioterapia-del-pavimento-pelvico-60-80-physio-swiss-8152-opfikon",
         "en": "physiotherapist-with-focus-on-pelvic-floor-physiotherapy-60-80-physio-swiss-8152-opfikon",
-        "de": "physiotherapeut-in-mit-schwerpunkt-beckenbodenphysiotherapie-60-80-8152-opfikon",
+        "de": "physiotherapeut-in-mit-schwerpunkt-beckenbodenphysiotherapie-60-80-physio-swiss-opfikon",
         "fr": "physiotherapeute-en-mettant-l-accent-sur-la-physiotherapie-pelvienne-au-sol-60-80-physio-swiss-8152-opfikon"
       },
       "company": "Physio swiss",
@@ -17145,7 +17149,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-mit-schwerpunkt-beckenbodenphysiotherapie-60-80-physio-swiss-opfikon"
+          "physiotherapeut-in-mit-schwerpunkt-beckenbodenphysiotherapie-60-80-8152-opfikon"
         ],
         "it": [
           "physiotherapeut-in-mit-schwerpunkt-beckenbodenphysiotherapie-60-80-8152-opfikon",
@@ -17351,7 +17355,7 @@
       "slugByLocale": {
         "it": "fisioterapista-physio-swiss-8038-zurich",
         "en": "self-employed-physiotherapist-physio-swiss-8038-zurich",
-        "de": "selbststandiger-physiotherapeut-8038-zurich-physioswiss-ch",
+        "de": "selbststandiger-physiotherapeut-physio-swiss-zurich",
         "fr": "physiotherapeute-independant-physio-swiss-8038-zurich"
       },
       "company": "Physio swiss",
@@ -17397,7 +17401,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "selbststandiger-physiotherapeut-physio-swiss-zurich"
+          "selbststandiger-physiotherapeut-8038-zurich-physioswiss-ch"
         ],
         "it": [
           "selbststandiger-physiotherapeut-8038-zurich-physioswiss-ch",
@@ -17695,7 +17699,7 @@
       "slugByLocale": {
         "it": "physio-murten-gmbh-sta-cercando-fisioterapista-40-100-physio-swiss-physio-murten-gmbh",
         "en": "physio-murten-gmbh-is-looking-for-physiotherapist-40-100-physio-swiss-physio-murten-gmbh",
-        "de": "physio-murten-gmbh-sucht-physiotherapeutin-40-100-physio-murten-gmbh-physioswiss-ch",
+        "de": "physio-murten-gmbh-sucht-physiotherapeutin-40-100-physio-swiss-murten",
         "fr": "physio-murten-gmbh-recherche-un-physiotherapeute-40-100-physio-swiss-physio-murten-gmbh"
       },
       "company": "Physio swiss",
@@ -17740,7 +17744,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physio-murten-gmbh-sucht-physiotherapeutin-40-100-physio-swiss-murten"
+          "physio-murten-gmbh-sucht-physiotherapeutin-40-100-physio-murten-gmbh-physioswiss-ch"
         ],
         "it": [
           "physio-murten-gmbh-sucht-physiotherapeutin-40-100-physio-murten-gmbh-physioswiss-ch",
@@ -18293,7 +18297,7 @@
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-80-100-come-sostituzione-per-congedo-di-maternita-o-con-assunzione-a-tempo-indeterminato",
         "en": "dipl-physical-therapist-80-100-as-a-pregnancy-representative-or-in-permanent-employment-physio-swiss-7302-landquart",
-        "de": "dipl-physiotherapeutin-80-100-als-schwangerschaftsvertretung-oder-in-festanstellung-7302",
+        "de": "dipl-physiotherapeutin-80-100-als-schwangerschaftsvertretung-oder-in-festanstellung-physio-swiss-landquart",
         "fr": "dipl-physiotherapeute-80-100-comme-representant-de-grossesse-ou-en-emploi-permanent-physio-swiss-7302-landquart"
       },
       "company": "Physio swiss",
@@ -18339,7 +18343,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "dipl-physiotherapeutin-80-100-als-schwangerschaftsvertretung-oder-in-festanstellung-physio-swiss-landquart"
+          "dipl-physiotherapeutin-80-100-als-schwangerschaftsvertretung-oder-in-festanstellung-7302"
         ],
         "it": [
           "dipl-physiotherapeutin-80-100-als-schwangerschaftsvertretung-oder-in-festanstellung-7302",
@@ -18777,7 +18781,7 @@
       "slugByLocale": {
         "it": "fisioterapista-60-100-per-nuovo-e-moderno-studio-a-wildegg-ag-physio-swiss-5103-wildegg",
         "en": "physiotherapist-60-100-for-a-new-modern-practice-in-wildegg-ag-physio-swiss-5103-wildegg",
-        "de": "physiotherapeut-in-60-100-fur-neue-moderne-praxis-in-wildegg-ag-5103-wildegg-physioswiss",
+        "de": "physiotherapeut-in-60-100-fur-neue-moderne-praxis-in-wildegg-ag-physio-swiss-wildegg",
         "fr": "physiotherapeute-60-100-pour-un-nouveau-cabinet-moderne-a-wildegg-ag-physio-swiss-5103-wildegg"
       },
       "company": "Physio swiss",
@@ -18823,7 +18827,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-60-100-fur-neue-moderne-praxis-in-wildegg-ag-physio-swiss-wildegg"
+          "physiotherapeut-in-60-100-fur-neue-moderne-praxis-in-wildegg-ag-5103-wildegg-physioswiss"
         ],
         "it": [
           "physiotherapeut-in-60-100-fur-neue-moderne-praxis-in-wildegg-ag-5103-wildegg-physioswiss",
@@ -18866,7 +18870,7 @@
       "slugByLocale": {
         "it": "lavorare-secondo-i-vostri-desideri-physio-swiss-belp",
         "en": "work-according-to-your-wishes-physio-swiss-belp",
-        "de": "arbeiten-ganz-nach-deinen-wunschen-3123-belp-physioswiss-ch",
+        "de": "arbeiten-ganz-nach-deinen-wunschen-physio-swiss-belp",
         "fr": "travaillez-selon-vos-souhaits-physio-swiss-belp"
       },
       "company": "Physio swiss",
@@ -18916,6 +18920,9 @@
       "previousSlugsByLocale": {
         "it": [
           "arbeiten-ganz-nach-deinen-wunschen-3123-belp-physioswiss-ch"
+        ],
+        "de": [
+          "arbeiten-ganz-nach-deinen-wunschen-3123-belp-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-11-09T09:55:54.151Z",
@@ -18943,7 +18950,7 @@
       "slugByLocale": {
         "it": "cercasi-fisioterapista-physio-swiss-grabs",
         "en": "physiotherapist-wanted-physio-swiss-grabs",
-        "de": "physiotherapeut-in-gesucht-9472-grabs-physioswiss-ch",
+        "de": "physiotherapeut-in-gesucht-physio-swiss-grabs",
         "fr": "physiotherapeute-recherche-physio-swiss-grabs"
       },
       "company": "Physio swiss",
@@ -18992,6 +18999,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "physiotherapeut-in-gesucht-9472-grabs-physioswiss-ch"
+        ],
+        "de": [
           "physiotherapeut-in-gesucht-9472-grabs-physioswiss-ch"
         ]
       },
@@ -19186,7 +19196,7 @@
       "slugByLocale": {
         "it": "cercasi-fisioterapista-indipendente-physio-swiss-3600-thun",
         "en": "self-employed-physiotherapist-wanted-physio-swiss-3600-thun",
-        "de": "selbstandige-r-physiotherapeut-in-gesucht-3600-thun-physioswiss-ch",
+        "de": "selbstandige-r-physiotherapeut-in-gesucht-physio-swiss-thun",
         "fr": "physiotherapeute-independant-e-recherche-e-physio-swiss-3600-thun"
       },
       "company": "Physio swiss",
@@ -19232,7 +19242,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "selbstandige-r-physiotherapeut-in-gesucht-physio-swiss-thun"
+          "selbstandige-r-physiotherapeut-in-gesucht-3600-thun-physioswiss-ch"
         ],
         "it": [
           "selbstandige-r-physiotherapeut-in-gesucht-3600-thun-physioswiss-ch",
@@ -19529,7 +19539,7 @@
       "slugByLocale": {
         "it": "gestione-gruppo-terapia-medicina-interna-80-100-physio-swiss-8091-zurich",
         "en": "group-management-therapy-internal-medicine-80-100-physio-swiss-8091-zurich",
-        "de": "gruppenleitung-therapie-innere-medizin-80-100-8091-zurich-physioswiss-ch",
+        "de": "gruppenleitung-therapie-innere-medizin-80-100-physio-swiss-zurich",
         "fr": "gestion-de-groupe-therapie-medecine-interne-80-100-physio-swiss-8091-zurich"
       },
       "company": "Physio swiss",
@@ -19575,7 +19585,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gruppenleitung-therapie-innere-medizin-80-100-physio-swiss-zurich"
+          "gruppenleitung-therapie-innere-medizin-80-100-8091-zurich-physioswiss-ch"
         ],
         "it": [
           "gruppenleitung-therapie-innere-medizin-80-100-8091-zurich-physioswiss-ch"
@@ -19588,8 +19598,7 @@
         ]
       },
       "previousSlugs": [
-        "gruppenleitung-therapie-innere-medizin-80-100-8091-zurich-physioswiss-ch",
-        "gruppenleitung-therapie-innere-medizin-80-100-physio-swiss-zurich"
+        "gruppenleitung-therapie-innere-medizin-80-100-8091-zurich-physioswiss-ch"
       ],
       "firstSeenAt": "2026-12-15T19:11:56.314Z",
       "salaryMin": 73500,
@@ -19616,7 +19625,7 @@
       "slugByLocale": {
         "it": "fisioterapista-20-100-presso-il-centro-per-anziani-rotacher-a-dietlikon-physio-swiss-8600-dubendorf",
         "en": "physiotherapist-20-100-at-rotacher-retirement-center-in-dietlikon-physio-swiss-8600-dubendorf",
-        "de": "physiotherapeut-in-20-100-im-alterszentrum-rotacher-in-dietlikon-8600-dubendorf",
+        "de": "physiotherapeut-in-20-100-im-alterszentrum-rotacher-in-dietlikon-physio-swiss-dubendorf",
         "fr": "physiotherapeute-en-20-100-au-centre-d-age-rotacher-de-dietlikon-physio-swiss-8600-dubendorf"
       },
       "company": "Physio swiss",
@@ -19662,7 +19671,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-20-100-im-alterszentrum-rotacher-in-dietlikon-physio-swiss-dubendorf"
+          "physiotherapeut-in-20-100-im-alterszentrum-rotacher-in-dietlikon-8600-dubendorf"
         ],
         "it": [
           "physiotherapeut-in-20-100-im-alterszentrum-rotacher-in-dietlikon-8600-dubendorf",
@@ -20189,7 +20198,7 @@
       "slugByLocale": {
         "it": "fisioterapista-50-90-dal-1-aprile-2027-physio-swiss-8213-neunkirch",
         "en": "physiotherapist-50-90-as-of-april-1-2027-physio-swiss-8213-neunkirch",
-        "de": "physiotherapeut-in-50-90-per-01-04-2027-8213-neunkirch-physioswiss-ch",
+        "de": "physiotherapeut-in-50-90-per-01-04-2027-physio-swiss-neunkirch",
         "fr": "physiotherapeute-dans-50-90-au-01-04-2027-physio-swiss-8213-neunkirch"
       },
       "company": "Physio swiss",
@@ -20235,7 +20244,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "physiotherapeut-in-50-90-per-01-04-2027-physio-swiss-neunkirch"
+          "physiotherapeut-in-50-90-per-01-04-2027-8213-neunkirch-physioswiss-ch"
         ],
         "it": [
           "physiotherapeut-in-50-90-per-01-04-2027-8213-neunkirch-physioswiss-ch",
@@ -20273,12 +20282,12 @@
     },
     {
       "id": "physioswiss-c1d33b819b5e",
-      "slug": "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon",
+      "slug": "lavoro-a-ruschlikon-fisioterapista-con-spirito-sportivo-80-100-physio-swiss-8803-ruschlikon",
       "slugByLocale": {
         "de": "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-8803-ruschlikon",
-        "it": "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon",
-        "en": "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon",
-        "fr": "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon"
+        "it": "lavoro-a-ruschlikon-fisioterapista-con-spirito-sportivo-80-100-physio-swiss-8803-ruschlikon",
+        "en": "work-in-ruschlikon-physiotherapist-with-a-sporting-spirit-80-100-physio-swiss-8803-ruschlikon",
+        "fr": "travailler-a-ruschlikon-physiotherapeute-avec-un-esprit-sportif-80-100-physio-swiss-8803-ruschlikon"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -20323,14 +20332,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-8803-ruschlikon"
+          "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-8803-ruschlikon",
+          "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon"
+        ],
+        "en": [
+          "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon"
+        ],
+        "fr": [
+          "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon"
         ]
       },
       "previousSlugs": [
-        "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-8803-ruschlikon"
+        "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-8803-ruschlikon",
+        "arbeiten-in-ruschlikon-physiotherapeut-in-mit-sportsgeist-80-100-physio-swiss-ruschlikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -20430,12 +20446,12 @@
     },
     {
       "id": "physioswiss-b3ae6a32f8aa",
-      "slug": "physiotherapeute-a-50-100-a-monthey-physio-swiss-monthey",
+      "slug": "fisioterapista-a-50-100-a-monthey-physio-swiss-1870-monthey",
       "slugByLocale": {
         "fr": "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch",
-        "it": "physiotherapeute-a-50-100-a-monthey-physio-swiss-monthey",
-        "en": "physiotherapeute-a-50-100-a-monthey-physio-swiss-monthey",
-        "de": "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch"
+        "it": "fisioterapista-a-50-100-a-monthey-physio-swiss-1870-monthey",
+        "en": "physiotherapist-at-50-100-in-monthey-physio-swiss-1870-monthey",
+        "de": "physiotherapeut-bei-50-100-in-monthey-physio-swiss-1870-monthey"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -20482,11 +20498,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch",
+          "physiotherapeute-a-50-100-a-monthey-physio-swiss-monthey"
+        ],
+        "en": [
+          "physiotherapeute-a-50-100-a-monthey-physio-swiss-monthey"
+        ],
+        "de": [
           "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch"
         ]
       },
       "previousSlugs": [
-        "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch"
+        "physiotherapeute-a-50-100-a-monthey-1870-monthey-physioswiss-ch",
+        "physiotherapeute-a-50-100-a-monthey-physio-swiss-monthey"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,

@@ -10,7 +10,7 @@
         "de": "head-bim-digital-construction-ice-w-m-d-implenia-ch",
         "it": "head-bim-digital-construction-ice-w-m-d-implenia-ch",
         "en": "head-bim-digital-construction-ice-w-m-d-implenia-ch",
-        "fr": "head-bim-digital-construction-ice-w-m-d-implenia-ch"
+        "fr": "tete-bim-construction-numerique-ice-h-f-d-implenia-glattpark-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -72,7 +72,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:11:44.303Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:44.303Z"
+      "firstSeenAt": "2026-12-16T23:11:44.303Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "head-bim-digital-construction-ice-w-m-d-implenia-ch"
+        ]
+      }
     },
     {
       "id": "implenia-6757e4009d22",
@@ -735,7 +740,7 @@
       "id": "implenia-d0ca2c2701bf",
       "slug": "project-manager-contatto-centro-trasformazione-m-f-d-winterthur-80-100-implenia-winterthur-roter-turm",
       "slugByLocale": {
-        "it": "project-manager-contatto-centro-trasformazione-m-f-d-winterthur-80-100-implenia-winterthur-roter-turm",
+        "it": "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm",
         "en": "project-manager-contact-center-transformation-m-f-d-winterthur-80-100-implenia-winterthur-roter-turm",
         "de": "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-ch",
         "fr": "gestionnaire-de-projet-centre-de-contact-transformation-h-f-d-winterthur-80-100-implenia-winterthur-roter-turm"
@@ -784,14 +789,13 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-ch",
-        "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm",
         "project-manager-contatto-centro-trasformazione-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm"
       ],
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-ch",
-          "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm",
-          "project-manager-contatto-centro-trasformazione-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm"
+          "project-manager-contatto-centro-trasformazione-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm",
+          "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm"
         ],
         "en": [
           "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-ch"
@@ -1129,12 +1133,12 @@
     },
     {
       "id": "implenia-1c44368039fa",
-      "slug": "standortleiter-wohnimmobilien-m-w-d-luzern-80-100-implenia-ch",
+      "slug": "responsabile-del-sito-immobiliare-residenziale-m-f-d-lucerna-80-100-implenia-zihlmattweg-46-postfach-6002-luzern",
       "slugByLocale": {
         "de": "standortleiter-wohnimmobilien-m-w-d-luzern-80-100-implenia-ch",
-        "it": "standortleiter-wohnimmobilien-m-w-d-luzern-80-100-implenia-ch",
-        "en": "standortleiter-wohnimmobilien-m-w-d-luzern-80-100-implenia-ch",
-        "fr": "standortleiter-wohnimmobilien-m-w-d-luzern-80-100-implenia-ch"
+        "it": "responsabile-del-sito-immobiliare-residenziale-m-f-d-lucerna-80-100-implenia-zihlmattweg-46-postfach-6002-luzern",
+        "en": "site-manager-residential-real-estate-m-f-d-lucerne-80-100-implenia-zihlmattweg-46-postfach-6002-luzern",
+        "fr": "site-manager-immobilier-residentiel-h-f-d-lucerne-80-100-implenia-zihlmattweg-46-postfach-6002-luzern"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -1196,7 +1200,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:40.428Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:40.428Z"
+      "firstSeenAt": "2026-12-16T23:11:40.428Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "standortleiter-wohnimmobilien-m-w-d-luzern-80-100-implenia-ch"
+        ],
+        "en": [
+          "standortleiter-wohnimmobilien-m-w-d-luzern-80-100-implenia-ch"
+        ],
+        "fr": [
+          "standortleiter-wohnimmobilien-m-w-d-luzern-80-100-implenia-ch"
+        ]
+      }
     },
     {
       "id": "implenia-bb1e544b4819",
@@ -1368,12 +1383,12 @@
     },
     {
       "id": "implenia-d8e3405f0787",
-      "slug": "junior-geologe-w-m-d-implenia-ch",
+      "slug": "geologo-junior-m-f-d-implenia-glattpark-opfikon",
       "slugByLocale": {
         "de": "junior-geologe-w-m-d-implenia-ch",
-        "it": "junior-geologe-w-m-d-implenia-ch",
-        "en": "junior-geologe-w-m-d-implenia-ch",
-        "fr": "junior-geologe-w-m-d-implenia-ch"
+        "it": "geologo-junior-m-f-d-implenia-glattpark-opfikon",
+        "en": "junior-geologist-m-f-d-implenia-glattpark-opfikon",
+        "fr": "geologue-junior-h-f-d-implenia-glattpark-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -1435,7 +1450,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:11:39.493Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:39.493Z"
+      "firstSeenAt": "2026-12-16T23:11:39.493Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "junior-geologe-w-m-d-implenia-ch"
+        ],
+        "en": [
+          "junior-geologe-w-m-d-implenia-ch"
+        ],
+        "fr": [
+          "junior-geologe-w-m-d-implenia-ch"
+        ]
+      }
     },
     {
       "id": "implenia-72fc39ae5301",
@@ -1664,12 +1690,12 @@
     },
     {
       "id": "implenia-94c5d8b18be5",
-      "slug": "projektleiter-digitales-bauen-m-w-d-80-100-gisikon-implenia-gisikon",
+      "slug": "project-manager-digital-building-m-f-d-80-100-gisikon-implenia-gisikon",
       "slugByLocale": {
         "de": "projektleiter-digitales-bauen-w-m-d-80-100-gisikon-implenia-ch",
-        "it": "projektleiter-digitales-bauen-m-w-d-80-100-gisikon-implenia-gisikon",
+        "it": "project-manager-digital-building-m-f-d-80-100-gisikon-implenia-gisikon",
         "en": "projektleiter-digitales-bauen-w-m-d-80-100-gisikon-implenia-ch",
-        "fr": "projektleiter-digitales-bauen-w-m-d-80-100-gisikon-implenia-ch"
+        "fr": "gestionnaire-de-projet-digital-building-h-f-d-80-100-gisikon-implenia-gisikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -1717,11 +1743,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-digitales-bauen-w-m-d-80-100-gisikon-implenia-ch",
+          "projektleiter-digitales-bauen-m-w-d-80-100-gisikon-implenia-gisikon"
+        ],
+        "fr": [
           "projektleiter-digitales-bauen-w-m-d-80-100-gisikon-implenia-ch"
         ]
       },
       "previousSlugs": [
-        "projektleiter-digitales-bauen-w-m-d-80-100-gisikon-implenia-ch"
+        "projektleiter-digitales-bauen-w-m-d-80-100-gisikon-implenia-ch",
+        "projektleiter-digitales-bauen-m-w-d-80-100-gisikon-implenia-gisikon"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -2971,7 +3002,6 @@
         "it-business-partner-m-w-d-opfikon-80-100-implenia-ch"
       ],
       "firstSeenAt": "2026-10-30T09:49:12.675Z",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -2991,12 +3021,12 @@
     },
     {
       "id": "implenia-eb06422232bb",
-      "slug": "chef-de-projet-implenia-ch",
+      "slug": "leader-del-progetto-implenia-crissier",
       "slugByLocale": {
         "fr": "chef-de-projet-implenia-ch",
-        "it": "chef-de-projet-implenia-ch",
-        "en": "chef-de-projet-implenia-ch",
-        "de": "chef-de-projet-implenia-ch"
+        "it": "leader-del-progetto-implenia-crissier",
+        "en": "project-leader-implenia-crissier",
+        "de": "projektleiter-implenia-crissier"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -3058,16 +3088,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:11:34.723Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:34.723Z"
+      "firstSeenAt": "2026-12-16T23:11:34.723Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-projet-implenia-ch"
+        ],
+        "en": [
+          "chef-de-projet-implenia-ch"
+        ],
+        "de": [
+          "chef-de-projet-implenia-ch"
+        ]
+      }
     },
     {
       "id": "implenia-5015a2c7b343",
-      "slug": "senior-bewirtschaftungsspezialist-m-w-d-regionaleinsatz-80-implenia-ch",
+      "slug": "senior-management-specialist-m-f-d-operazioni-regionali-80-implenia-bern",
       "slugByLocale": {
         "de": "senior-bewirtschaftungsspezialist-m-w-d-regionaleinsatz-80-implenia-ch",
-        "it": "senior-bewirtschaftungsspezialist-m-w-d-regionaleinsatz-80-implenia-ch",
-        "en": "senior-bewirtschaftungsspezialist-m-w-d-regionaleinsatz-80-implenia-ch",
-        "fr": "senior-bewirtschaftungsspezialist-m-w-d-regionaleinsatz-80-implenia-ch"
+        "it": "senior-management-specialist-m-f-d-operazioni-regionali-80-implenia-bern",
+        "en": "senior-management-specialist-m-f-d-regional-operations-80-implenia-bern",
+        "fr": "specialiste-de-la-haute-gestion-h-f-d-operations-regionales-80-implenia-bern"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -3122,15 +3163,18 @@
       "previousSlugsByLocale": {
         "it": [
           "senior-bewirtschaftungsspezialist-m-w-d-regionaleinsatz-80-90-implenia-ch",
-          "specialista-di-gestione-senior-m-f-d-operazioni-regionali-80-90-implenia-bern"
+          "specialista-di-gestione-senior-m-f-d-operazioni-regionali-80-90-implenia-bern",
+          "senior-bewirtschaftungsspezialist-m-w-d-regionaleinsatz-80-implenia-ch"
         ],
         "en": [
           "senior-bewirtschaftungsspezialist-m-w-d-regionaleinsatz-80-90-implenia-ch",
-          "senior-management-specialist-m-f-d-regional-operations-80-90-implenia-bern"
+          "senior-management-specialist-m-f-d-regional-operations-80-90-implenia-bern",
+          "senior-bewirtschaftungsspezialist-m-w-d-regionaleinsatz-80-implenia-ch"
         ],
         "fr": [
           "senior-bewirtschaftungsspezialist-m-w-d-regionaleinsatz-80-90-implenia-ch",
-          "specialiste-principal-de-la-gestion-h-f-d-operations-regionales-80-90-implenia-bern"
+          "specialiste-principal-de-la-gestion-h-f-d-operations-regionales-80-90-implenia-bern",
+          "senior-bewirtschaftungsspezialist-m-w-d-regionaleinsatz-80-implenia-ch"
         ],
         "de": [
           "senior-bewirtschaftungsspezialist-m-w-d-regionaleinsatz-80-90-implenia-ch"
@@ -3392,7 +3436,7 @@
         "de": "payroll-generalist-m-w-d-60-opfikon-implenia-ch",
         "it": "payroll-generalist-m-w-d-60-opfikon-implenia-ch",
         "en": "payroll-generalist-m-w-d-60-opfikon-implenia-ch",
-        "fr": "payroll-generalist-m-w-d-60-opfikon-implenia-ch"
+        "fr": "generaliste-de-la-paie-h-f-d-60-opfikon-implenia-glattpark-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -3454,7 +3498,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:11:33.380Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:33.380Z"
+      "firstSeenAt": "2026-12-16T23:11:33.380Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "payroll-generalist-m-w-d-60-opfikon-implenia-ch"
+        ]
+      }
     },
     {
       "id": "implenia-b8be687ef351",
@@ -3866,7 +3915,7 @@
       "slug": "costruzione-di-legname-m-f-d-80-100-implenia-rumlang",
       "slugByLocale": {
         "it": "costruzione-di-legname-m-f-d-80-100-implenia-rumlang",
-        "en": "foreman-timber-construction-m-f-d-80-100-implenia-rumlang-u2ewf3",
+        "en": "foreman-timber-construction-m-f-d-80-100-implenia-rumlang",
         "de": "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch",
         "fr": "construction-de-bois-de-contremaitre-m-f-d-80-100-implenia-rumlang"
       },
@@ -3917,8 +3966,7 @@
         "costruzione-di-legname-da-calcolatore-senior-m-f-d-80-100-implenia-rumlang",
         "senior-kalkulator-holzbau-m-w-d-80-100-implenia-ch",
         "calcolatrice-senior-costruzioni-in-legno-lun-vended-g-80-100-implenia-rumlang",
-        "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch",
-        "foreman-timber-construction-m-f-d-80-100-implenia-rumlang"
+        "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3929,7 +3977,7 @@
           "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch"
         ],
         "en": [
-          "foreman-timber-construction-m-f-d-80-100-implenia-rumlang"
+          "foreman-timber-construction-m-f-d-80-100-implenia-rumlang-u2ewf3"
         ],
         "fr": [
           "senior-kalkulator-holzbau-m-w-d-80-100-implenia-ch"
@@ -4006,7 +4054,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "polier-holzbau-m-w-d-80-100-implenia-ch"

@@ -74,7 +74,6 @@
         ]
       },
       "firstSeenAt": "2026-06-10T07:52:28.351Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -1642,8 +1641,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T23:25:52.252Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-41d78910a42f",
@@ -2126,7 +2124,6 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:25:52.159Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -5540,8 +5537,8 @@
       "slugByLocale": {
         "de": "automechaniker-classic-cars-und-youngtimer-emil-frey-safenwil",
         "it": "automechaniker-classic-cars-e-youngtimer-emil-frey-safenwil",
-        "en": "automechaniker-classic-cars-und-youngtimer-emil-frey-safenwil",
-        "fr": "automechaniker-classic-cars-und-youngtimer-emil-frey-safenwil"
+        "en": "auto-mechanics-classic-cars-and-youngtimers-emil-frey-safenwil",
+        "fr": "auto-mecanique-classic-cars-et-youngtimers-emil-frey-safenwil"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -5591,6 +5588,12 @@
       "previousSlugsByLocale": {
         "it": [
           "automechaniker-classic-cars-und-youngtimer-emil-frey-safenwil"
+        ],
+        "en": [
+          "automechaniker-classic-cars-und-youngtimer-emil-frey-safenwil"
+        ],
+        "fr": [
+          "automechaniker-classic-cars-und-youngtimer-emil-frey-safenwil"
         ]
       },
       "previousSlugs": [
@@ -5616,12 +5619,12 @@
     },
     {
       "id": "emil-frey-a592d87453af",
-      "slug": "sachbearbeiter-disposition-emil-frey-safenwil",
+      "slug": "disposizione-dell-agente-emil-frey-safenwil",
       "slugByLocale": {
         "de": "sachbearbeiter-disposition-emil-frey-safenwil",
-        "it": "sachbearbeiter-disposition-emil-frey-safenwil",
-        "en": "sachbearbeiter-disposition-emil-frey-safenwil",
-        "fr": "sachbearbeiter-disposition-emil-frey-safenwil"
+        "it": "disposizione-dell-agente-emil-frey-safenwil",
+        "en": "agent-disposition-emil-frey-safenwil",
+        "fr": "decision-du-mandataire-emil-frey-safenwil"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -5683,7 +5686,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:25:52.007Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:25:52.007Z"
+      "firstSeenAt": "2026-12-16T23:25:52.007Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-disposition-emil-frey-safenwil"
+        ],
+        "en": [
+          "sachbearbeiter-disposition-emil-frey-safenwil"
+        ],
+        "fr": [
+          "sachbearbeiter-disposition-emil-frey-safenwil"
+        ]
+      }
     },
     {
       "id": "emil-frey-9a8002c51493",
@@ -5770,12 +5784,12 @@
     },
     {
       "id": "emil-frey-00822428dbe9",
-      "slug": "spezialist-teile-zubehor-emil-frey-safenwil",
+      "slug": "parti-e-accessori-speciali-emil-frey-safenwil",
       "slugByLocale": {
         "de": "spezialist-teile-zubehor-emil-frey-safenwil",
-        "it": "spezialist-teile-zubehor-emil-frey-safenwil",
-        "en": "spezialist-teile-zubehor-emil-frey-safenwil",
-        "fr": "spezialist-teile-zubehor-emil-frey-safenwil"
+        "it": "parti-e-accessori-speciali-emil-frey-safenwil",
+        "en": "specialist-parts-accessories-emil-frey-safenwil",
+        "fr": "pieces-et-accessoires-specialises-emil-frey-safenwil"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -5821,20 +5835,15 @@
       "requirementsByLocale": {
         "de": []
       },
-      "previousSlugs": [
-        "parti-e-accessori-speciali-emil-frey-safenwil",
-        "specialist-parts-accessories-emil-frey-safenwil",
-        "pieces-et-accessoires-specialises-emil-frey-safenwil"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "parti-e-accessori-speciali-emil-frey-safenwil"
+          "spezialist-teile-zubehor-emil-frey-safenwil"
         ],
         "en": [
-          "specialist-parts-accessories-emil-frey-safenwil"
+          "spezialist-teile-zubehor-emil-frey-safenwil"
         ],
         "fr": [
-          "pieces-et-accessoires-specialises-emil-frey-safenwil"
+          "spezialist-teile-zubehor-emil-frey-safenwil"
         ]
       },
       "salaryMin": 62000,
@@ -6290,10 +6299,10 @@
     },
     {
       "id": "emil-frey-328caeb5abc1",
-      "slug": "carrosserielackierer-in-efz-emil-frey-st-gallen",
+      "slug": "carrosserielackierer-in-cfc-emil-frey-st-gallen",
       "slugByLocale": {
         "de": "carrosserielackierer-in-efz-emil-frey-st-gallen",
-        "it": "carrosserielackierer-in-efz-emil-frey-st-gallen",
+        "it": "carrosserielackierer-in-cfc-emil-frey-st-gallen",
         "en": "carrosserielackierer-in-efz-emil-frey-st-gallen",
         "fr": "carrosserielackierer-in-efz-emil-frey-st-gallen"
       },
@@ -6358,7 +6367,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T23:25:51.963Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:25:51.963Z"
+      "firstSeenAt": "2026-12-16T23:25:51.963Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "carrosserielackierer-in-efz-emil-frey-st-gallen"
+        ]
+      }
     },
     {
       "id": "emil-frey-bcf693337295",
@@ -6595,7 +6609,6 @@
           "client-experience-manager-zonenleiter-region-tessin-ostschweiz-emil-frey-safenwil": "AG"
         }
       },
-      "needsRetranslation": true,
       "salaryMin": 85500,
       "salaryMax": 129500,
       "salarySource": "estimated",
@@ -6692,7 +6705,7 @@
         "de": "product-network-manager-emil-frey-harkingen",
         "it": "product-network-manager-emil-frey-harkingen",
         "en": "product-network-manager-emil-frey-harkingen",
-        "fr": "product-network-manager-emil-frey-harkingen"
+        "fr": "gestionnaire-de-produits-et-de-reseaux-emil-frey-harkingen"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -6755,7 +6768,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T23:25:51.940Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:25:51.940Z"
+      "firstSeenAt": "2026-12-16T23:25:51.940Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "product-network-manager-emil-frey-harkingen"
+        ]
+      }
     },
     {
       "id": "emil-frey-62bb0908af1b",
@@ -6922,12 +6940,12 @@
     },
     {
       "id": "emil-frey-5c1adc808d47",
-      "slug": "mitarbeiterin-empfang-administration-20-40-emil-frey-ebikon",
+      "slug": "ricevimento-amministrazione-dei-dipendenti-20-40-emil-frey-ebikon",
       "slugByLocale": {
         "de": "mitarbeiterin-empfang-administration-20-40-emil-frey-ebikon",
-        "it": "mitarbeiterin-empfang-administration-20-40-emil-frey-ebikon",
-        "en": "mitarbeiterin-empfang-administration-20-40-emil-frey-ebikon",
-        "fr": "mitarbeiterin-empfang-administration-20-40-emil-frey-ebikon"
+        "it": "ricevimento-amministrazione-dei-dipendenti-20-40-emil-frey-ebikon",
+        "en": "employee-reception-administration-20-40-emil-frey-ebikon",
+        "fr": "reception-administration-des-employes-20-40-emil-frey-ebikon"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -6989,7 +7007,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:25:51.834Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:25:51.834Z"
+      "firstSeenAt": "2026-12-16T23:25:51.834Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiterin-empfang-administration-20-40-emil-frey-ebikon"
+        ],
+        "en": [
+          "mitarbeiterin-empfang-administration-20-40-emil-frey-ebikon"
+        ],
+        "fr": [
+          "mitarbeiterin-empfang-administration-20-40-emil-frey-ebikon"
+        ]
+      }
     },
     {
       "id": "emil-frey-19bc092df171",
@@ -7073,12 +7102,12 @@
     },
     {
       "id": "emil-frey-bd34431fd341",
-      "slug": "mecatronicien-cienne-d-automobile-emil-frey-marly",
+      "slug": "mechatronician-macchina-donna-emil-frey-marly",
       "slugByLocale": {
         "fr": "mecatronicien-cienne-d-automobile-emil-frey-marly",
-        "it": "mecatronicien-cienne-d-automobile-emil-frey-marly",
-        "en": "mecatronicien-cienne-d-automobile-emil-frey-marly",
-        "de": "mecatronicien-cienne-d-automobile-emil-frey-marly"
+        "it": "mechatronician-macchina-donna-emil-frey-marly",
+        "en": "mechatronician-automobile-woman-emil-frey-marly",
+        "de": "mechatronikerin-automobilfrau-emil-frey-marly"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7140,7 +7169,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:25:51.789Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:25:51.789Z"
+      "firstSeenAt": "2026-12-16T23:25:51.789Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecatronicien-cienne-d-automobile-emil-frey-marly"
+        ],
+        "en": [
+          "mecatronicien-cienne-d-automobile-emil-frey-marly"
+        ],
+        "de": [
+          "mecatronicien-cienne-d-automobile-emil-frey-marly"
+        ]
+      }
     },
     {
       "id": "emil-frey-f0a87f461b0a",

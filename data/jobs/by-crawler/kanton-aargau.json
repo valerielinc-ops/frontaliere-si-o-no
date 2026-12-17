@@ -4439,8 +4439,8 @@
       "slugByLocale": {
         "de": "projektleiterin-projektleiter-digitale-transformation-und-business-analyse-80-100-kanton",
         "it": "projektleiterin-projektleiter-digitale-transformation-e-business-analyse-80-100-kanton-aargau-aarau",
-        "en": "projektleiterin-projektleiter-digitale-transformation-und-business-analyse-80-100-kanton",
-        "fr": "projektleiterin-projektleiter-digitale-transformation-und-business-analyse-80-100-kanton"
+        "en": "project-manager-project-manager-digital-transformation-and-business-analysis-80-100-kanton-aargau-aarau",
+        "fr": "gestionnaire-de-projet-gestionnaire-de-projet-transformation-numerique-et-analyse-des-activites-80-100-kanton-aargau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -4491,6 +4491,12 @@
       "department": "Generalsekretariat BVU",
       "previousSlugsByLocale": {
         "it": [
+          "projektleiterin-projektleiter-digitale-transformation-und-business-analyse-80-100-kanton"
+        ],
+        "en": [
+          "projektleiterin-projektleiter-digitale-transformation-und-business-analyse-80-100-kanton"
+        ],
+        "fr": [
           "projektleiterin-projektleiter-digitale-transformation-und-business-analyse-80-100-kanton"
         ]
       },
@@ -4685,12 +4691,12 @@
     },
     {
       "id": "kanton-aargau-571f1a09f308",
-      "slug": "mittelschullehrperson-deutsch-100-kanton-aargau-ch",
+      "slug": "scuola-secondaria-insegnante-tedesco-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "mittelschullehrperson-deutsch-100-kanton-aargau-ch",
-        "it": "mittelschullehrperson-deutsch-100-kanton-aargau-ch",
-        "en": "mittelschullehrperson-deutsch-100-kanton-aargau-ch",
-        "fr": "mittelschullehrperson-deutsch-100-kanton-aargau-ch"
+        "it": "scuola-secondaria-insegnante-tedesco-100-kanton-aargau-aarau",
+        "en": "secondary-school-teacher-german-100-kanton-aargau-aarau",
+        "fr": "professeur-d-ecole-secondaire-allemand-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -4753,16 +4759,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-17T01:19:55.905Z"
+      "firstSeenAt": "2026-12-17T01:19:55.905Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mittelschullehrperson-deutsch-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "mittelschullehrperson-deutsch-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "mittelschullehrperson-deutsch-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-3412c5d70c94",
-      "slug": "museumstechnikerin-museumstechniker-30-40-kanton-aargau-ch",
+      "slug": "tecnico-museo-30-40-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "museumstechnikerin-museumstechniker-30-40-kanton-aargau-ch",
-        "it": "museumstechnikerin-museumstechniker-30-40-kanton-aargau-ch",
-        "en": "museumstechnikerin-museumstechniker-30-40-kanton-aargau-ch",
-        "fr": "museumstechnikerin-museumstechniker-30-40-kanton-aargau-ch"
+        "it": "tecnico-museo-30-40-kanton-aargau-aarau",
+        "en": "museum-technician-30-40-kanton-aargau-aarau",
+        "fr": "technicien-du-musee-30-40-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -4825,7 +4842,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-17T01:19:55.459Z"
+      "firstSeenAt": "2026-12-17T01:19:55.459Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "museumstechnikerin-museumstechniker-30-40-kanton-aargau-ch"
+        ],
+        "en": [
+          "museumstechnikerin-museumstechniker-30-40-kanton-aargau-ch"
+        ],
+        "fr": [
+          "museumstechnikerin-museumstechniker-30-40-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-1f1bcbd8529e",
@@ -4833,8 +4861,8 @@
       "slugByLocale": {
         "de": "fachberaterin-fachberater-siedlungsentwicklung-und-ortsbild-80-kanton-aargau-ch",
         "it": "fachberaterin-fachberater-siedlungsentwicklung-e-ortsbild-80-kanton-aargau-aarau",
-        "en": "fachberaterin-fachberater-siedlungsentwicklung-und-ortsbild-80-kanton-aargau-ch",
-        "fr": "fachberaterin-fachberater-siedlungsentwicklung-und-ortsbild-80-kanton-aargau-ch"
+        "en": "specialist-advisor-specialist-advisor-settlement-development-and-townscape-80-kanton-aargau-aarau",
+        "fr": "conseiller-specialise-conseiller-specialise-developpement-des-etablissements-et-urbanisation-80-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -4886,6 +4914,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachberaterin-fachberater-siedlungsentwicklung-und-ortsbild-80-kanton-aargau-ch"
+        ],
+        "en": [
+          "fachberaterin-fachberater-siedlungsentwicklung-und-ortsbild-80-kanton-aargau-ch"
+        ],
+        "fr": [
+          "fachberaterin-fachberater-siedlungsentwicklung-und-ortsbild-80-kanton-aargau-ch"
         ]
       },
       "previousSlugs": [
@@ -4910,12 +4944,12 @@
     },
     {
       "id": "kanton-aargau-8d21a9c42404",
-      "slug": "prorektorin-prorektor-80-100-nicht-aufteilbar-kanton-aargau-ch",
+      "slug": "prorettore-80-100-non-divisibile-kanton-aargau-brugg-und-aussenstandorte",
       "slugByLocale": {
         "de": "prorektorin-prorektor-80-100-nicht-aufteilbar-kanton-aargau-ch",
-        "it": "prorektorin-prorektor-80-100-nicht-aufteilbar-kanton-aargau-ch",
-        "en": "prorektorin-prorektor-80-100-nicht-aufteilbar-kanton-aargau-ch",
-        "fr": "prorektorin-prorektor-80-100-nicht-aufteilbar-kanton-aargau-ch"
+        "it": "prorettore-80-100-non-divisibile-kanton-aargau-brugg-und-aussenstandorte",
+        "en": "prorector-80-100-non-divisible-kanton-aargau-brugg-und-aussenstandorte",
+        "fr": "prorecteur-80-100-non-divisible-kanton-aargau-brugg-und-aussenstandorte"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -4978,7 +5012,18 @@
       "streetAddress": "Brugg und Aussenstandorte",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-17T01:19:54.423Z"
+      "firstSeenAt": "2026-12-17T01:19:54.423Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "prorektorin-prorektor-80-100-nicht-aufteilbar-kanton-aargau-ch"
+        ],
+        "en": [
+          "prorektorin-prorektor-80-100-nicht-aufteilbar-kanton-aargau-ch"
+        ],
+        "fr": [
+          "prorektorin-prorektor-80-100-nicht-aufteilbar-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-93fb6790374c",
@@ -5067,8 +5112,8 @@
       "slugByLocale": {
         "de": "fachspezialistin-fachspezialist-entwicklung-und-gemeinden-80-100-kanton-aargau-ch",
         "it": "fachspezialistin-fachspezialist-entwicklung-e-gemeinden-80-100-kanton-aargau-aarau",
-        "en": "fachspezialistin-fachspezialist-entwicklung-und-gemeinden-80-100-kanton-aargau-ch",
-        "fr": "fachspezialistin-fachspezialist-entwicklung-und-gemeinden-80-100-kanton-aargau-ch"
+        "en": "specialist-specialist-development-and-communities-80-100-kanton-aargau-aarau",
+        "fr": "specialiste-developpement-des-specialistes-et-communautes-80-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5120,6 +5165,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachspezialistin-fachspezialist-entwicklung-und-gemeinden-80-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "fachspezialistin-fachspezialist-entwicklung-und-gemeinden-80-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "fachspezialistin-fachspezialist-entwicklung-und-gemeinden-80-100-kanton-aargau-ch"
         ]
       },
       "previousSlugs": [
@@ -5144,12 +5195,12 @@
     },
     {
       "id": "kanton-aargau-8b4b6e45bf2f",
-      "slug": "mittelschullehrperson-philosophie-25-kanton-aargau-ch",
+      "slug": "professore-di-scuola-secondaria-filosofia-25-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "mittelschullehrperson-philosophie-25-kanton-aargau-ch",
-        "it": "mittelschullehrperson-philosophie-25-kanton-aargau-ch",
-        "en": "mittelschullehrperson-philosophie-25-kanton-aargau-ch",
-        "fr": "mittelschullehrperson-philosophie-25-kanton-aargau-ch"
+        "it": "professore-di-scuola-secondaria-filosofia-25-kanton-aargau-aarau",
+        "en": "secondary-school-teacher-philosophy-25-kanton-aargau-aarau",
+        "fr": "professeur-d-ecole-secondaire-philosophie-25-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5212,16 +5263,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-17T01:19:52.941Z"
+      "firstSeenAt": "2026-12-17T01:19:52.941Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mittelschullehrperson-philosophie-25-kanton-aargau-ch"
+        ],
+        "en": [
+          "mittelschullehrperson-philosophie-25-kanton-aargau-ch"
+        ],
+        "fr": [
+          "mittelschullehrperson-philosophie-25-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-2b54aa6faf1f",
-      "slug": "fachspezialistin-fachspezialist-pflege-ambulant-80-100-kanton-aargau-ch",
+      "slug": "specialista-special-care-ambulant-80-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "fachspezialistin-fachspezialist-pflege-ambulant-80-100-kanton-aargau-ch",
-        "it": "fachspezialistin-fachspezialist-pflege-ambulant-80-100-kanton-aargau-ch",
-        "en": "fachspezialistin-fachspezialist-pflege-ambulant-80-100-kanton-aargau-ch",
-        "fr": "fachspezialistin-fachspezialist-pflege-ambulant-80-100-kanton-aargau-ch"
+        "it": "specialista-special-care-ambulant-80-100-kanton-aargau-aarau",
+        "en": "specialist-specialist-care-ambulant-80-100-kanton-aargau-aarau",
+        "fr": "specialiste-soins-specialises-ambulant-80-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5284,16 +5346,27 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-17T01:19:52.503Z"
+      "firstSeenAt": "2026-12-17T01:19:52.503Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialistin-fachspezialist-pflege-ambulant-80-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "fachspezialistin-fachspezialist-pflege-ambulant-80-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "fachspezialistin-fachspezialist-pflege-ambulant-80-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-060afc3ffb56",
-      "slug": "mittelschullehrperson-informatik-70-75-kanton-aargau-ch",
+      "slug": "insegnante-di-scuola-secondaria-scienza-informatica-70-75-kanton-aargau-stein-ag",
       "slugByLocale": {
         "de": "mittelschullehrperson-informatik-70-75-kanton-aargau-ch",
-        "it": "mittelschullehrperson-informatik-70-75-kanton-aargau-ch",
-        "en": "mittelschullehrperson-informatik-70-75-kanton-aargau-ch",
-        "fr": "mittelschullehrperson-informatik-70-75-kanton-aargau-ch"
+        "it": "insegnante-di-scuola-secondaria-scienza-informatica-70-75-kanton-aargau-stein-ag",
+        "en": "secondary-school-teacher-computer-science-70-75-kanton-aargau-stein-ag",
+        "fr": "professeur-d-ecole-secondaire-informatique-70-75-kanton-aargau-stein-ag"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5356,7 +5429,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-17T01:19:52.027Z"
+      "firstSeenAt": "2026-12-17T01:19:52.027Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mittelschullehrperson-informatik-70-75-kanton-aargau-ch"
+        ],
+        "en": [
+          "mittelschullehrperson-informatik-70-75-kanton-aargau-ch"
+        ],
+        "fr": [
+          "mittelschullehrperson-informatik-70-75-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-76f2a564d853",
@@ -5469,7 +5553,6 @@
         "de": "Spannende Aufgaben warten:\n• Mitverantwortung bei der Führung der Gärtnerei inkl. Gewährleistung der Sicherheit und eines geordneten Betriebsablaufes\n• Betreuung und Überwachung der zugeteilten, meist ungelernten männlichen Gefangenen aus unterschiedlichen Herkunftsländern\n• Anbau und teilweise Weiterverarbeitung verschiedener Gemüsesorten\n• Wirtschaftliche, termingerechte und den Qualitätsanforderungen entsprechende Abwicklung von (Produktions-) Aufträgen, Verarbeitung und Verpackung verschiedener Produkte aus Kunststoff, Metall und anderen Materialien\n• Leisten von Wochenenddiensten (ca. 15 Wochenende pro Jahr)\n\nWas Sie mitbringen:\n• Abgeschlossene Berufslehre (EFZ) im grünen oder handwerklichen Bereich. Wir freuen uns über motivierte, lernbereite Handwerkerinnen / Handwerker aus anderen Berufsfeldern, die bereit sind, sich in die vielseitigen Aufgaben der Gärtnerei einzuarbeiten\n• Eidg. Fachausweis als Fachfrau / Fachmann für Justizvollzug oder die Bereitschaft, einen solchen berufsbegleitend zu erwerben\n• Gute kommunikative Fähigkeiten, Toleranz und Freude am Umgang mit Menschen unterschiedlicher Herkunft. Mündliche Kenntnisse in einer Fremdsprache (E/F/S/I) von Vorteil, jedoch nicht zwingend erforderlich\n• Robuste Gesundheit, Belastbarkeit, Selbstständigkeit, Zuverlässigkeit sowie Kritik- und Konfliktfähigkeit\n• Mindestalter: 28 Jahre, einwandfreier Leumund (aktueller Straf- und Betreibungsregisterauszug)\n\nIhr Arbeitsumfeld\n\nIn der Justizvollzugsanstalt Lenzburg werden Personen betreut, die zu einer Freiheitsstrafe oder zu einer Verwahrungsmassnahme verurteilt worden sind. Das Angebot umfasst 380 Vollzugsplätze für den geschlossenen Vollzug, Untersuchungshaft und Kurzstrafen.\n\nBenefits\nGesund bleiben\n• Ganzheitliches Betriebliches Gesundheitsmanagement zur Förderung von körperlichem, psychischem und sozialem Wohlbefinden\n• Verschiedene Sportangebote\nFair bezahlt\n• Gleicher Lohn für gleiche Arbeit\n• Dienstaltersgeschenk nach 15 Jahren\nVorwärtskommen\n• Vielfältige Weiterentwicklungsmöglichkeiten inkl. internem Bildungsangebot mit über 180 Seminaren\n• Beteiligung an den Kosten von externen Weiterbildungen nach Absprache\n\n• Pensum: 80 - 100%\n• Anstellung: unbefristet\n• Abteilung: Amt für Justizvollzug\n• Arbeitsort: Lenzburg",
         "fr": "Des tâches passionnantes attendent :\n• Coresponsabilité dans la gestion du jardin incl. Assurer la sécurité et le bon fonctionnement\n• Soins et supervision des détenus masculins, pour la plupart non qualifiés, originaires de différents pays d ' origine\n• Culture et transformation partielle de divers légumes\n• Manipulation économique, rapide et conforme à la qualité des commandes (de production), du traitement et de l'emballage de divers produits en plastique, métal et autres matériaux\n• Services de fin de semaine (environ 15 week-ends par an)\n\nCe que vous apportez:\n• Achevé l'apprentissage professionnel (EFZ) dans le secteur du vert ou de l'artisanat. Nous sommes heureux de la motivation, prêt à apprendre artisans / artisans d'autres domaines professionnels qui sont prêts à se familiariser avec les tâches polyvalentes de la pépinière\n• Oui. Carte professionnelle en tant que spécialiste / professionnel pour le système pénitentiaire ou la volonté d'acquérir un tel emploi à temps partiel\n• Bonnes aptitudes à la communication, à la tolérance et à la joie face aux personnes d'origines différentes. La connaissance verbale dans une langue étrangère (E/F/S/I) est avantageuse, mais non obligatoire\n• Santé robuste, résilience, indépendance, fiabilité et capacité de critiquer et de conflit\n• Âge minimum: 28 ans, bonne réputation (extrait courant du registre pénal et de l'exécution)\n\nVotre environnement de travail\n\nLa prison de Lenzburg s ' occupe des personnes condamnées à une peine d ' emprisonnement ou à une mesure privative de liberté. L ' offre comprend 380 lieux de détention pour les détenus fermés, la détention provisoire et les peines de courte durée.\n\nAvantages\nRestez en bonne santé\n• Gestion holistique de la santé au travail pour promouvoir le bien-être physique, mental et social\n• Diverses activités sportives\nJustement payé\n• Égalité de rémunération pour un travail égal\n• Don d'ancienneté après 15 ans\nAller de l'avant\n• Diverses possibilités de développement, y compris l'éducation interne, avec plus de 180 séminaires\n• Participation aux coûts de la formation externe par accord\n\n• Pensum: 80 - 100%\n• Emploi: indéfini\n• Département: Administration pénitentiaire\n• Lieu de travail: Lenzburg"
       },
-      "needsRetranslation": true,
       "location": "Lenzburg",
       "canton": "AG",
       "url": "https://jobs.ag.ch/offene-stellen/fachperson-justizvollzug-gewerbe/d739d678-33c4-4b1d-b595-d6900f586758",
@@ -5550,7 +5633,6 @@
         "de": "Spannende Aufgaben warten:\n• Beratung auf Augenhöhe : Sie sind direkter Ansprechpartner für Betriebe und unterstützen sie bei allen wesentlichen Fragen rund um den Obst- und Beerenbau\n• Wissen teilen und bewegen : Sie planen und leiten Weiterbildungsangebote und machen aktuelle Fachinfos praxisnah und verständlich\n• Innovation vorantreiben : Ob Sortenwahl, neue Anbausysteme oder moderner Pflanzenschutz – Sie bearbeiten aktuelle Themen und bringen Ihre eigenen Ideen ein, um den Sektor weiterzuentwickeln\n• Vernetzung leben : Sie arbeiten eng mit Forschungsinstitutionen, Behörden und Fachorganisationen zusammen und schlagen die Brücke zwischen Theorie und Praxis\n• Daten mit Sinn nutzen : Sie koordinieren Erhebungen und werten Fachdaten so aus, dass sie einen echten Mehrwert für die Produktion bieten\n\nWas Sie mitbringen:\n• Ihr Fundament : Ein abgeschlossenes Hochschul- oder Fachhochschulstudium in Agronomie, Hortikultur oder einem verwandten Bereich\n• Ihre Expertise : Sie kennen sich im Obst- und Beerenbau bestens aus und wissen, wo der Schuh in der Praxis drückt\n• Ihre Art : Sie kommunizieren sicher, sind gerne unter Menschen und haben Freude daran, Wissen zu vermitteln\n• Ihre Arbeitsweise : Sie arbeiten strukturiert und zuverlässig, lieben es aber gleichzeitig, sich eigenständig in neue Themen zu vertiefen und Dinge aktiv mitzugestalten\n• Ihre Motivation : Sie suchen eine abwechslungsreiche Mischung aus Büro, Feld und direktem Austausch mit den Produzenten\n\nDer Aargau ist ein wichtiger und vielseitiger Agrarkanton. Als Landwirtschaftliches Zentrum Liebegg setzen wir uns für eine unternehmerische und nachhaltig produzierende Landwirtschaft sowie für eine hohe Kompetenz in den Bereichen Hauswirtschaft und Ernährung ein. Unsere Kernaufgabe ist der Wissenstransfer in Berufsbildung, Weiterbildung, Beratung und im Vollzug in spezifischen Bereichen. Unser umfassendes Bildungs- und Beratungsangebot stellt den Menschen in den Mittelpunkt und lässt Raum für persönliche Begegnungen. Werden Sie Teil der Liebegger Familie!\n\nBenefits\nFlexibel arbeiten\n• Teilzeit (fast) immer möglich\n• In der Regel rund 3 bezahlte Brückentage pro Jahr\n• Möglichkeit, die Ferien um bis zu 10 Tage zu erweitern\n• Flexibles Arbeiten wie z.B. im Homeoffice\nFairsichert\n• 16 Wochen Mutterschaftsurlaub mit vollem Lohn\n• 2 Wochen Vaterschaftsurlaub mit vollem Lohn\n• Wir übernehmen 60% der PK-Beträge\n\n• Pensum: 80 - 100%\n• Anstellung: unbefristet\n• Abteilung: Landwirtschaftliches Zentrum Liebegg\n• Arbeitsort: Gränichen",
         "fr": "Des tâches passionnantes attendent :\n• Conseil au niveau des yeux: Vous êtes le contact direct pour les entreprises et les soutenir dans toutes les questions essentielles concernant la culture des fruits et des baies\n• Partage et transfert des connaissances: Vous planifiez et dirigez des offres d'enseignement complémentaire et rendez l'information spécialisée actuelle pratique et compréhensible\n• Encourager l'innovation : sélection de variétés, nouveaux systèmes de culture ou protection des cultures modernes – Vous travaillez sur des sujets actuels et apportez vos propres idées pour développer le secteur\n• Réseautage vivant : Ils travaillent en étroite collaboration avec des institutions de recherche, des autorités et des organisations spécialisées et établissent un pont entre théorie et pratique.\n• Utilisation de données ayant une signification: Ils coordonnent les enquêtes et évaluent les données spécialisées de manière à offrir une réelle valeur ajoutée à la production.\n\nCe que vous apportez:\n• Votre Fondation : Diplôme universitaire ou technique en agronomie, horticulture ou domaine connexe\n• Votre expertise: Vous êtes bien tourné dans la culture des fruits et des baies et savez où les presses de chaussures en pratique\n• Votre type: Vous communiquez en toute sécurité, aimez être parmi les gens et profiter de la communication des connaissances\n• Vous travaillez de manière structurée et fiable, mais en même temps aimez vous plonger dans de nouveaux sujets et façonner activement les choses\n• Votre motivation: Vous recherchez un mélange varié de bureau, de terrain et d'échange direct avec les producteurs\n\nL'Argovie est un canton agricole important et polyvalent. En tant que centre agricole Liebegg, nous sommes engagés dans une agriculture entrepreneuriale et durable ainsi qu'un haut niveau de compétence dans les domaines de l'entretien ménager et de la nutrition. Notre tâche principale est le transfert des connaissances en matière de formation professionnelle, de perfectionnement, de conseil et d'application dans des domaines spécifiques. Notre offre complète d'éducation et de conseil met les gens en premier et laisse place à des rencontres personnelles. Devenez membre de la famille Liebegger !\n\nAvantages\nTravail flexible\n• Temps partiel (presque) toujours possible\n• Environ 3 jours de pont payés par an\n• Possibilité de prolonger les vacances jusqu'à 10 jours\n• Travail flexible comme dans le bureau à domicile\nJustement sécurisé\n• 16 semaines de congé de maternité à plein salaire\n• 2 semaines de congé de paternité à plein salaire\n• Nous prenons plus de 60% des montants PK\n\n• Pensum: 80 - 100%\n• Emploi: indéfini\n• Département: Centre agricole Liebegg\n• Lieu de travail: Gränichen"
       },
-      "needsRetranslation": true,
       "location": "Gränichen",
       "canton": "AG",
       "url": "https://jobs.ag.ch/offene-stellen/fachspezialistin-fachspezialist-obst-und-beerenbau/cdc61948-a946-41af-bd4e-a51f23acea3f",
@@ -5605,12 +5687,12 @@
     },
     {
       "id": "kanton-aargau-12d3d947e722",
-      "slug": "leiterin-leiter-sektion-betriebliche-bildung-80-100-kanton-aargau-aarau",
+      "slug": "capo-capo-sezione-lavoro-istruzione-80-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "leiterin-leiter-sektion-betriebliche-bildung-80-100-kanton-aargau-ch",
-        "it": "leiterin-leiter-sektion-betriebliche-bildung-80-100-kanton-aargau-aarau",
-        "en": "leiterin-leiter-sektion-betriebliche-bildung-80-100-kanton-aargau-ch",
-        "fr": "leiterin-leiter-sektion-betriebliche-bildung-80-100-kanton-aargau-ch"
+        "it": "capo-capo-sezione-lavoro-istruzione-80-100-kanton-aargau-aarau",
+        "en": "head-head-section-workplace-education-80-100-kanton-aargau-aarau",
+        "fr": "chef-chef-de-section-education-sur-le-lieu-de-travail-80-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5660,11 +5742,19 @@
       "department": "Abteilung Berufsbildung und Mittelschule",
       "previousSlugsByLocale": {
         "it": [
+          "leiterin-leiter-sektion-betriebliche-bildung-80-100-kanton-aargau-ch",
+          "leiterin-leiter-sektion-betriebliche-bildung-80-100-kanton-aargau-aarau"
+        ],
+        "en": [
+          "leiterin-leiter-sektion-betriebliche-bildung-80-100-kanton-aargau-ch"
+        ],
+        "fr": [
           "leiterin-leiter-sektion-betriebliche-bildung-80-100-kanton-aargau-ch"
         ]
       },
       "previousSlugs": [
-        "leiterin-leiter-sektion-betriebliche-bildung-80-100-kanton-aargau-ch"
+        "leiterin-leiter-sektion-betriebliche-bildung-80-100-kanton-aargau-ch",
+        "leiterin-leiter-sektion-betriebliche-bildung-80-100-kanton-aargau-aarau"
       ],
       "salaryMin": 85500,
       "salaryMax": 129500,
@@ -5685,12 +5775,12 @@
     },
     {
       "id": "kanton-aargau-ca33bbcf7e9a",
-      "slug": "fachmitarbeiterin-fachmitarbeiter-koordinationsstelle-statuswechsel-s-80-100-kanton-aargau",
+      "slug": "specialista-ufficio-di-coordinamento-specialistico-modifica-dello-stato-s-80-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "fachmitarbeiterin-fachmitarbeiter-koordinationsstelle-statuswechsel-s-80-100-kanton-aargau",
-        "it": "fachmitarbeiterin-fachmitarbeiter-koordinationsstelle-statuswechsel-s-80-100-kanton-aargau",
-        "en": "fachmitarbeiterin-fachmitarbeiter-koordinationsstelle-statuswechsel-s-80-100-kanton-aargau",
-        "fr": "fachmitarbeiterin-fachmitarbeiter-koordinationsstelle-statuswechsel-s-80-100-kanton-aargau"
+        "it": "specialista-ufficio-di-coordinamento-specialistico-modifica-dello-stato-s-80-100-kanton-aargau-aarau",
+        "en": "specialist-specialist-coordination-office-status-change-s-80-100-kanton-aargau-aarau",
+        "fr": "bureau-de-coordination-des-specialistes-changement-de-statut-s-80-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5753,7 +5843,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-17T01:19:49.688Z"
+      "firstSeenAt": "2026-12-17T01:19:49.688Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachmitarbeiterin-fachmitarbeiter-koordinationsstelle-statuswechsel-s-80-100-kanton-aargau"
+        ],
+        "en": [
+          "fachmitarbeiterin-fachmitarbeiter-koordinationsstelle-statuswechsel-s-80-100-kanton-aargau"
+        ],
+        "fr": [
+          "fachmitarbeiterin-fachmitarbeiter-koordinationsstelle-statuswechsel-s-80-100-kanton-aargau"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-f4e58e54255a",
@@ -5781,7 +5882,6 @@
         "de": "Spannende Aufgaben warten:\n• Infrastrukturplanung: Mitarbeit bei Planung und Dokumentation von Projekten (z. B. Strassen, Entwässerung, Kunstbauten)\n• BIM-Methodik : Mitwirkung bei der Entwicklung der BIM-Planung, insbesondere Modellierung und Attribuierung von 3D-Modellen\n• Kontinuierliche Weiterbildung: Eigenständige Aneignung, Dokumentation und Umsetzung aktueller Best Practices in Modellierungs- und Kollaborationssoftware\n• Ausbildung & Team: Unterstützung bei der Ausbildung von Lernenden Zeichner/in EFZ Ingenieurbau, Mitwirkung beim Recruiting und bei Teamevents\n• Prozessoptimierung: Weiterentwicklung von Bürostandards und Abläufen in der klassischen und BIM-Planung\n\nWas Sie mitbringen:\n• Abschluss als Zeichner/in EFZ Fachrichtung Ingenieurbau (vorzugsweise mit Erfahrung im Infrastrukturbau)\n• Mindestens 2 Jahre Berufserfahrung als Zeichner/in in einem Ingenieurbüro oder gleichwertigem Betrieb\n• Interesse und Neugier an der neuen BIM-Planungsmethode und deren Weiterentwicklung\n• Selbstständige, proaktive Arbeitsweise mit der Motivation für kontinuierliche Entwicklung und Verbesserung\n• Logisches und abstraktes Denkvermögen und guter Ordnungssinn\n\nIm Departement Bau, Verkehr und Umwelt entwickeln wir den vielfältigen Lebensraum Aargau in den Bereichen Raum, Energie, Umwelt und Mobilität aktiv weiter – heute und für zukünftige Generationen.\nVon der Grünpflege bis zum Winterdienst, von der Neugestaltung von Ortsdurchfahrten bis zum innovativen Verkehrsmanagement und den Planungen von neuen, sicheren und umweltverträglichen Verkehrsanlagen – in der Abteilung Tiefbau stellen wir Bau, Unterhalt und Betrieb des über 1'150 km langen Kantonsstrassennetzes sowie den Ausbau des mehr als 950 km umfassenden Veloroutennetzes sicher.\n\nBenefits\nGesund bleiben\n• Ganzheitliches Betriebliches Gesundheitsmanagement zur Förderung von körperlichem, psychischem und sozialem Wohlbefinden\n• Verschiedene Sportangebote\nVorwärtskommen\n• Vielfältige Weiterentwicklungsmöglichkeiten inkl. internem Bildungsangebot mit über 180 Seminaren\n• Beteiligung an den Kosten von externen Weiterbildungen nach Absprache\nFairsichert\n• 16 Wochen Mutterschaftsurlaub mit vollem Lohn\n• 2 Wochen Vaterschaftsurlaub mit vollem Lohn\n• Wir übernehmen rund 60 % der PK-Beiträge\n\n• Pensum: 50 - 80%\n• Anstellung: unbefristet\n• Abteilung: Abteilung Tiefbau\n• Arbeitsort: Aarau",
         "fr": "Des tâches passionnantes attendent :\n• Planification des infrastructures: participation à la planification et à la documentation des projets (par exemple, routes, drainage, bâtiments d'art)\n• Méthodologie BIM: Participation à l'élaboration de la planification BIM, en particulier modélisation et attribution de modèles 3D\n• Formation continue: acquisition, documentation et mise en œuvre indépendantes des meilleures pratiques en matière de modélisation et de logiciels de collaboration\n• Formation et équipe: soutien à la formation des apprentis draftsmen/in EFZ Ingenieurbau, participation au recrutement et aux événements d'équipe\n• Optimisation des processus: Développement des normes et des processus de bureau dans la planification classique et BIM\n\nCe que vous apportez:\n• Diplôme de dessinateur/ingénieur en EFZ (de préférence avec expérience dans la construction d'infrastructures)\n• Au moins 2 années d'expérience professionnelle en tant que dessinateur dans un bureau d'ingénierie ou un équivalent\n• Intérêt et curiosité pour la nouvelle méthode de planification BIM et son développement ultérieur\n• Méthode de travail indépendante et proactive, motivée par le développement et l'amélioration continus\n• Pensée logique et abstraite et bon sens de l'ordre\n\nAu ministère de la Construction, des Transports et de l'Environnement, nous développons activement la diversité de l'habitat Argovie dans les domaines de l'espace, de l'énergie, de l'environnement et de la mobilité – aujourd'hui et pour les générations futures.\nDe l'entretien écologique au service d'hiver, de la refonte des passages locaux à la gestion innovante du trafic et la planification de nouvelles installations de transport sûres et respectueuses de l'environnement – dans le département du génie civil, nous assurons la construction, l'entretien et l'exploitation du réseau routier cantonal, long de plus de 1'150 km, ainsi que l'expansion du réseau velorout de plus de 950 km.\n\nAvantages\nRestez en bonne santé\n• Gestion holistique de la santé au travail pour promouvoir le bien-être physique, mental et social\n• Diverses activités sportives\nAller de l'avant\n• Diverses possibilités de développement, y compris l'éducation interne, avec plus de 180 séminaires\n• Participation aux coûts de la formation externe par accord\nJustement sécurisé\n• 16 semaines de congé de maternité à plein salaire\n• 2 semaines de congé de paternité à plein salaire\n• Nous couvrons environ 60% des contributions PK\n\n• Pensum: 50 - 80 %\n• Emploi: indéfini\n• Département: Département du génie civil\n• Lieu de travail: Aarau"
       },
-      "needsRetranslation": true,
       "location": "Aarau",
       "canton": "AG",
       "url": "https://jobs.ag.ch/offene-stellen/zeichnerin-zeichner-infrastrukturbau-50/beda6832-fa85-48b9-ba53-3ef13fd6ed0e",
@@ -5836,12 +5936,12 @@
     },
     {
       "id": "kanton-aargau-659f608d1433",
-      "slug": "sachbearbeiterin-sachbearbeiter-koordinationsstelle-statuswechsel-s-60-100-kanton-aargau",
+      "slug": "personale-personale-coordinamento-ufficio-cambio-stato-s-60-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-koordinationsstelle-statuswechsel-s-60-100-kanton-aargau",
-        "it": "sachbearbeiterin-sachbearbeiter-koordinationsstelle-statuswechsel-s-60-100-kanton-aargau",
-        "en": "sachbearbeiterin-sachbearbeiter-koordinationsstelle-statuswechsel-s-60-100-kanton-aargau",
-        "fr": "sachbearbeiterin-sachbearbeiter-koordinationsstelle-statuswechsel-s-60-100-kanton-aargau"
+        "it": "personale-personale-coordinamento-ufficio-cambio-stato-s-60-100-kanton-aargau-aarau",
+        "en": "personnel-personnel-coordination-office-status-change-s-60-100-kanton-aargau-aarau",
+        "fr": "bureau-de-coordination-du-personnel-changement-de-statut-s-60-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5904,7 +6004,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-17T01:19:48.728Z"
+      "firstSeenAt": "2026-12-17T01:19:48.728Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-koordinationsstelle-statuswechsel-s-60-100-kanton-aargau"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-koordinationsstelle-statuswechsel-s-60-100-kanton-aargau"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-koordinationsstelle-statuswechsel-s-60-100-kanton-aargau"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-6711b915b767",
@@ -5932,7 +6043,6 @@
         "de": "Spannende Aufgaben warten:\n• Grüne Oasen gestalten und pflegen: Du kümmerst dich um die fachgerechte Pflege und den Schnitt von Bäumen, Sträuchern und Grünflächen, damit alles in voller Pracht erblüht\n• Strassenbau-Spezialist: Du setzt Bau- und Belagsarbeiten an den Kantonsstrassen präzise um und trägst so zu einer reibungslosen Infrastruktur bei\n• Bereit für den Wintereinsatz: Im Winterdienst packst du gemäss Pikettplanung an und sorgst dafür, dass die Strassen sicher und befahrbar bleiben\n• Sicherheit geht vor: Durch das korrekte Signalisieren von Baustellen sorgst du dafür, dass alle Arbeiten reibungslos und sicher ablaufen\n\nWas du mitbringst:\n• Abgeschlossene handwerkliche Ausbildung als Forstwart/in, Fachperson Betriebsunterhalt, Gartenbauer/in, Strassenbauer/in, Maurer/in oder vergleichbar\n• Führerausweis Kategorie B zwingend\n• Hohe Eigenverantwortung mit Flair für handwerkliche Arbeiten\n• Für den Winter- und Pikettdienst ist ein PW und Wohnsitz in der Region Voraussetzung (maximal 30 Minuten)\n• Idealerweise Fahrausweis C1 E, oder die Bereitschaft diesen zu erlangen\n\nIm Departement Bau, Verkehr und Umwelt entwickeln wir den vielfältigen Lebensraum Aargau in den Bereichen Raum, Energie, Umwelt und Mobilität aktiv weiter – heute und für zukünftige Generationen.\nVon der Grünpflege bis zum Winterdienst, von der Neugestaltung von Ortsdurchfahrten bis zum innovativen Verkehrsmanagement und den Planungen von neuen, sicheren und umweltverträglichen Verkehrsanlagen – in der Abteilung Tiefbau stellen wir Bau, Unterhalt und Betrieb des über 1'150 km langen Kantonsstrassennetzes sowie den Ausbau des mehr als 950 km umfassenden Veloroutennetzes sicher.\n\nBenefits\nGesund bleiben\n• Ganzheitliches Betriebliches Gesundheitsmanagement zur Förderung von körperlichem, psychischem und sozialem Wohlbefinden\n• Verschiedene Sportangebote\nFair bezahlt\n• Gleicher Lohn für gleiche Arbeit\n• Dienstaltersgeschenk nach 15 Jahren\nVorwärtskommen\n• Vielfältige Weiterentwicklungsmöglichkeiten inkl. internem Bildungsangebot mit über 180 Seminaren\n• Beteiligung an den Kosten von externen Weiterbildungen nach Absprache\n\n• Pensum: 80 - 100%\n• Anstellung: unbefristet\n• Abteilung: Abteilung Tiefbau\n• Arbeitsort: Oftringen",
         "fr": "Des tâches passionnantes attendent :\n• Conception et entretien des oasis vertes : Vous prenez soin du soin professionnel et de la coupe d'arbres, d'arbustes et de zones vertes, afin que tout fleurisse dans la gloire\n• Spécialiste de la construction routière: Vous réalisez des travaux de construction et de surface sur les routes cantonales précisément et contribuez ainsi à une infrastructure en douceur\n• Prêt pour l'hiver: Pendant le service d'hiver, vous abordez le problème selon la planification de pikett et assurez que les routes restent sûres et passables.\n• La sécurité vient en premier: En signalant correctement les chantiers, vous assurez que tout le travail est lisse et sûr.\n\nCe que vous apportez :\n• Formation à l'artisanat en tant que gardien de forêt, entretien professionnel, horticole, constructeur de routes, maçon ou équivalent\n• Permis de conduire de catégorie B obligatoire\n• Haute responsabilité personnelle avec flair pour le travail d'artisanat\n• Pour le service d'hiver et de pikett une voiture et une résidence dans la région est une exigence (maximum 30 minutes)\n• Idéalement, billet C1 E, ou la volonté de l'obtenir\n\nAu ministère de la Construction, des Transports et de l'Environnement, nous développons activement la diversité de l'habitat Argovie dans les domaines de l'espace, de l'énergie, de l'environnement et de la mobilité – aujourd'hui et pour les générations futures.\nDe l'entretien écologique au service d'hiver, de la refonte des passages locaux à la gestion innovante du trafic et la planification de nouvelles installations de transport sûres et respectueuses de l'environnement – dans le département du génie civil, nous assurons la construction, l'entretien et l'exploitation du réseau routier cantonal, long de plus de 1'150 km, ainsi que l'expansion du réseau velorout de plus de 950 km.\n\nAvantages\nRestez en bonne santé\n• Gestion holistique de la santé au travail pour promouvoir le bien-être physique, mental et social\n• Diverses activités sportives\nJustement payé\n• Égalité de rémunération pour un travail égal\n• Don d'ancienneté après 15 ans\nAller de l'avant\n• Diverses possibilités de développement, y compris l'éducation interne, avec plus de 180 séminaires\n• Participation aux coûts de la formation externe par accord\n\n• Pensum: 80 - 100%\n• Emploi: indéfini\n• Département: Département du génie civil\n• Lieu de travail: Ostringen"
       },
-      "needsRetranslation": true,
       "location": "Oftringen",
       "canton": "AG",
       "url": "https://jobs.ag.ch/offene-stellen/handwerkerin-handwerker/7c053c63-dc26-4ebe-9f2c-2b418b9a8daf",
@@ -6013,7 +6123,6 @@
         "de": "Spannende Aufgaben warten:\n• Vorbereiten von Verhandlungen und Aufarbeiten der behandelten Geschäfte\n• Akten lesen, rechtliche Abklärungen treffen und Protokollierung von Verhandlungen\n• Dokumente vorbereiten (Protokolle, Vergleiche, Berechnungstabellen etc.)\n• Redaktion der Urteile - im Dispositiv - mit Begründung\n• Teilnahme (mit Protokollierung) an Verhandlungen, Anhörungen, Augenscheinen etc.\n\nWas Sie mitbringen:\n• Abgeschlossenes juristisches Studium (lic. iur./ MLaw) oder kurz vor dem Abschluss\n• Interesse und Fähigkeit, sich lösungsorientiert mit komplexen juristischen Fragestellungen auseinanderzusetzen\n• Exakte, speditive, zuverlässige und selbständige Arbeitsweise und gute redaktionelle Fähigkeiten\n• Rasche Auffassungsgabe\n• Gerichts-, Verwaltungs- oder Anwaltspraxis von Vorteil\n\nDie Gerichte fällen tagtäglich Urteile in den verschiedensten Rechtsgebieten.\n\nIm Fokus steht eine effiziente und bürgernahe Justiz für ein friedliches Miteinander im Kanton Aargau.\n\nMehr über das Bezirksgericht Baden erfahren\n\nBenefits\nFair bezahlt\n• Gleicher Lohn für gleiche Arbeit\n• Dienstaltersgeschenk nach 15 Jahren\nVorwärtskommen\n• Vielfältige Weiterentwicklungsmöglichkeiten inkl. internem Bildungsangebot mit über 180 Seminaren\n• Beteiligung an den Kosten von externen Weiterbildungen nach Absprache\nFairsichert\n• 16 Wochen Mutterschaftsurlaub mit vollem Lohn\n• 2 Wochen Vaterschaftsurlaub mit vollem Lohn\n• Wir übernehmen rund 60 % der PK-Beiträge\n\n• Pensum: 80 - 100%\n• Anstellung: befristet\n• Abteilung: Bezirksgericht Baden\n• Arbeitsort: Baden",
         "fr": "Des tâches passionnantes attendent :\n• Préparation des négociations et traitement des opérations traitées\n• Lecture de dossiers, clarifications juridiques et enregistrement des négociations\n• Préparer des documents (protocoles, comparaisons, tableaux de calcul, etc.)\n• L'édition des jugements - dans le dispositif, - avec le raisonnement\n• Participation (avec enregistrement) aux négociations, aux audiences, aux inspections, etc.\n\nCe que vous apportez:\n• Diplôme de droit (lic. iur./MLaw) ou peu avant l'obtention du diplôme\n• Intérêt et capacité de traiter les questions juridiques complexes de manière orientée vers la solution\n• Un travail précis, tourné vers l'avenir, fiable et indépendant et de bonnes compétences rédactionnelles\n• Compréhension rapide\n• Pratiques juridiques, administratives ou juridiques bénéfiques\n\nLes tribunaux rendent des jugements tous les jours dans un large éventail de domaines du droit.\n\nL'accent est mis sur un système de justice efficace et respectueux des citoyens pour la coexistence pacifique dans le canton d'Argovie.\n\nEn savoir plus sur le tribunal de district de Baden\n\nAvantages\nJustement payé\n• Égalité de rémunération pour un travail égal\n• Don d'ancienneté après 15 ans\nAller de l'avant\n• Diverses possibilités de développement, y compris l'éducation interne, avec plus de 180 séminaires\n• Participation aux coûts de la formation externe par accord\nJustement sécurisé\n• 16 semaines de congé de maternité à plein salaire\n• 2 semaines de congé de paternité à plein salaire\n• Nous couvrons environ 60% des contributions PK\n\n• Pensum: 80 - 100%\n• Emploi temporaire\n• Département: Tribunal de district de Baden\n• Lieu de travail: Baden"
       },
-      "needsRetranslation": true,
       "location": "Baden",
       "canton": "AG",
       "url": "https://jobs.ag.ch/offene-stellen/rechtspraktikantin-rechtspraktikant/7165a700-7927-417a-8224-80fe395cc30b",
@@ -6068,12 +6177,12 @@
     },
     {
       "id": "kanton-aargau-13ecdf835296",
-      "slug": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
+      "slug": "interno-legale-interno-legale-100-kanton-aargau-aarau-60db6d",
       "slugByLocale": {
         "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-        "it": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
-        "en": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
-        "fr": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3"
+        "it": "interno-legale-interno-legale-100-kanton-aargau-aarau-60db6d",
+        "en": "legal-intern-legal-intern-100-kanton-aargau-aarau-60db6d",
+        "fr": "stage-juridique-stage-juridique-100-kanton-aargau-aarau-60db6d"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6136,16 +6245,30 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-07-04T11:08:20.236Z"
+      "firstSeenAt": "2026-07-04T11:08:20.236Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3"
+        ],
+        "en": [
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3"
+        ],
+        "fr": [
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3"
+        ]
+      },
+      "previousSlugs": [
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3"
+      ]
     },
     {
       "id": "kanton-aargau-b141bdae2e26",
-      "slug": "praktikum-im-bereich-nachhaltigkeit-80-100-kanton-aargau-ch",
+      "slug": "stage-nel-campo-della-sostenibilita-80-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "praktikum-im-bereich-nachhaltigkeit-80-100-kanton-aargau-ch",
-        "it": "praktikum-im-bereich-nachhaltigkeit-80-100-kanton-aargau-ch",
-        "en": "praktikum-im-bereich-nachhaltigkeit-80-100-kanton-aargau-ch",
-        "fr": "praktikum-im-bereich-nachhaltigkeit-80-100-kanton-aargau-ch"
+        "it": "stage-nel-campo-della-sostenibilita-80-100-kanton-aargau-aarau",
+        "en": "internship-in-the-field-of-sustainability-80-100-kanton-aargau-aarau",
+        "fr": "stages-dans-le-domaine-de-la-durabilite-80-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6208,16 +6331,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-17T01:19:46.851Z"
+      "firstSeenAt": "2026-12-17T01:19:46.851Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikum-im-bereich-nachhaltigkeit-80-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "praktikum-im-bereich-nachhaltigkeit-80-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "praktikum-im-bereich-nachhaltigkeit-80-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-113c181e406a",
-      "slug": "kaufmannische-praktikantin-kaufmannischer-praktikant-80-100-kanton-aargau-ch",
+      "slug": "interno-commerciale-interno-commerciale-80-100-kanton-aargau-baden",
       "slugByLocale": {
         "de": "kaufmannische-praktikantin-kaufmannischer-praktikant-80-100-kanton-aargau-ch",
-        "it": "kaufmannische-praktikantin-kaufmannischer-praktikant-80-100-kanton-aargau-ch",
-        "en": "kaufmannische-praktikantin-kaufmannischer-praktikant-80-100-kanton-aargau-ch",
-        "fr": "kaufmannische-praktikantin-kaufmannischer-praktikant-80-100-kanton-aargau-ch"
+        "it": "interno-commerciale-interno-commerciale-80-100-kanton-aargau-baden",
+        "en": "commercial-intern-commercial-intern-80-100-kanton-aargau-baden",
+        "fr": "stagiaire-commercial-stagiaire-commercial-80-100-kanton-aargau-baden"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6280,7 +6414,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-17T01:19:46.341Z"
+      "firstSeenAt": "2026-12-17T01:19:46.341Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kaufmannische-praktikantin-kaufmannischer-praktikant-80-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "kaufmannische-praktikantin-kaufmannischer-praktikant-80-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "kaufmannische-praktikantin-kaufmannischer-praktikant-80-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-844c10485ff3",
@@ -6308,7 +6453,6 @@
         "de": "Spannende Aufgaben warten:\n• Einblick in die verschiedenen Bereiche der Spezialkulturen (Wein, Gemüse, Beeren und Obstbau)\n• Praktische Mitarbeit bei Beratungsanfragen und bei der Organisation von Kursen\n• Mitarbeit beim Schädlingsmonitoring\n• Erfassung, Auswertung und Analyse von Daten\n• Mitarbeit bei der Aufbereitung von Fachinformationen / Newslettern\n• Einblick in das Praxisversuchswesen und in spannende Projekte (z.B. Bewässerung)\n\nWas Sie mitbringen:\n• Laufendes oder abgeschlossenes Studium (ETH, FH, HF) im Bereich Agronomie, Hortikultur, Umweltwissenschaften, o.ä.\n• Freude bei der Mitgestaltung und der Projektarbeit\n• Begeisterungsfähig, kommunikativ und teamfähig\n\nDer Aargau ist ein wichtiger und vielseitiger Agrarkanton. Als Landwirtschaftliches Zentrum Liebegg setzen wir uns für eine unternehmerische und nachhaltig produzierende Landwirtschaft sowie für eine hohe Kompetenz in den Bereichen Hauswirtschaft und Ernährung ein. Unsere Kernaufgabe ist der Wissenstransfer in Berufsbildung, Weiterbildung, Beratung und im Vollzug in spezifischen Bereichen. Unser umfassendes Bildungs- und Beratungsangebot stellt den Menschen in den Mittelpunkt und lässt Raum für persönliche Begegnungen. Werden Sie Teil der Liebegger Familie!\n\nBenefits\nFlexibel arbeiten\n• Teilzeit (fast) immer möglich\n• In der Regel rund 3 bezahlte Brückentage pro Jahr\n• Möglichkeit, die Ferien um bis zu 10 Tage zu erweitern\n• Flexibles Arbeiten wie z.B. im Homeoffice\nFairsichert\n• 16 Wochen Mutterschaftsurlaub mit vollem Lohn\n• 2 Wochen Vaterschaftsurlaub mit vollem Lohn\n• Wir übernehmen 60% der PK-Beträge\n\n• Pensum: 80 - 100%\n• Anstellung: befristet\n• Abteilung: Landwirtschaftliches Zentrum Liebegg\n• Arbeitsort: Gränichen",
         "fr": "Des tâches passionnantes attendent :\n• Regard sur les différentes zones de cultures spéciales (vins, légumes, baies et fruits)\n• Assistance pratique en matière de consultation et d'organisation des cours\n• Coopération en matière de surveillance des parasites\n• Collecte, évaluation et analyse des données\n• Coopération dans la préparation des informations spécialisées / newsletters\n• Regard sur l'expérimentation pratique et les projets passionnants (par exemple l'irrigation)\n\nCe que vous apportez:\n• Études en cours ou achevées (ETH, FH, HF) dans le domaine de l'agronomie, de l'horticulture, des sciences de l'environnement, etc.\n• Joy en co-création et travail de projet\n• Être enthousiaste, communicatif et capable de travailler en équipe\n\nL'Argovie est un canton agricole important et polyvalent. En tant que centre agricole Liebegg, nous sommes engagés dans une agriculture entrepreneuriale et durable ainsi qu'un haut niveau de compétence dans les domaines de l'entretien ménager et de la nutrition. Notre tâche principale est le transfert des connaissances en matière de formation professionnelle, de perfectionnement, de conseil et d'application dans des domaines spécifiques. Notre offre complète d'éducation et de conseil met les gens en premier et laisse place à des rencontres personnelles. Devenez membre de la famille Liebegger !\n\nAvantages\nTravail flexible\n• Temps partiel (presque) toujours possible\n• Environ 3 jours de pont payés par an\n• Possibilité de prolonger les vacances jusqu'à 10 jours\n• Travail flexible comme dans le bureau à domicile\nJustement sécurisé\n• 16 semaines de congé de maternité à plein salaire\n• 2 semaines de congé de paternité à plein salaire\n• Nous prenons plus de 60% des montants PK\n\n• Pensum: 80 - 100%\n• Emploi temporaire\n• Département: Centre agricole Liebegg\n• Lieu de travail: Gränichen"
       },
-      "needsRetranslation": true,
       "location": "Gränichen",
       "canton": "AG",
       "url": "https://jobs.ag.ch/offene-stellen/praktikantin-praktikant-spezialkulturen/ce3ea5e6-a94c-4bb8-a19d-922b6f000332",
@@ -6369,8 +6513,8 @@
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-zivil-und-strafkanzlei-100-kanton-aargau-ch",
         "it": "sachbearbeiterin-sachbearbeiter-zivil-e-strafkanzlei-100-kanton-aargau-bremgarten",
-        "en": "sachbearbeiterin-sachbearbeiter-zivil-und-strafkanzlei-100-kanton-aargau-ch",
-        "fr": "sachbearbeiterin-sachbearbeiter-zivil-und-strafkanzlei-100-kanton-aargau-ch"
+        "en": "clerk-clerk-civil-and-criminal-law-firm-100-kanton-aargau-bremgarten",
+        "fr": "commis-commis-cabinet-d-avocats-civils-et-criminels-100-kanton-aargau-bremgarten"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6422,6 +6566,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiterin-sachbearbeiter-zivil-und-strafkanzlei-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-zivil-und-strafkanzlei-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-zivil-und-strafkanzlei-100-kanton-aargau-ch"
         ]
       },
       "previousSlugs": [
@@ -6446,12 +6596,12 @@
     },
     {
       "id": "kanton-aargau-e56f6c4a01f4",
-      "slug": "sachbearbeiterin-sachbearbeiter-geschafte-100-kanton-aargau-ch",
+      "slug": "personale-personale-aziende-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-geschafte-100-kanton-aargau-ch",
-        "it": "sachbearbeiterin-sachbearbeiter-geschafte-100-kanton-aargau-ch",
-        "en": "sachbearbeiterin-sachbearbeiter-geschafte-100-kanton-aargau-ch",
-        "fr": "sachbearbeiterin-sachbearbeiter-geschafte-100-kanton-aargau-ch"
+        "it": "personale-personale-aziende-100-kanton-aargau-aarau",
+        "en": "personnel-personnel-businesses-100-kanton-aargau-aarau",
+        "fr": "entreprises-du-personnel-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6514,7 +6664,18 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-17T01:19:44.868Z"
+      "firstSeenAt": "2026-12-17T01:19:44.868Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-geschafte-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-geschafte-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-geschafte-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-f60a3fd2cd8d",
@@ -6869,9 +7030,9 @@
     },
     {
       "id": "kanton-aargau-1a55b48e5020",
-      "slug": "interno-interno-culture-speciali-60-100-kanton-aargau-granichen-48b413d8b4",
+      "slug": "interno-interno-culture-speciali-60-100-kanton-aargau-granichen",
       "slugByLocale": {
-        "it": "interno-interno-culture-speciali-60-100-kanton-aargau-granichen-48b413d8b4",
+        "it": "interno-interno-culture-speciali-60-100-kanton-aargau-granichen",
         "en": "intern-intern-special-cultures-60-100-kanton-aargau-granichen",
         "de": "praktikantin-praktikant-spezialkulturen-60-100-kanton-aargau-ch",
         "fr": "stage-stage-cultures-speciales-60-100-kanton-aargau-granichen"
@@ -6922,12 +7083,12 @@
       "department": "Landwirtschaftliches Zentrum Liebegg",
       "previousSlugs": [
         "praktikantin-praktikant-spezialkulturen-60-100-kanton-aargau-ch",
-        "interno-interno-culture-speciali-60-100-kanton-aargau-granichen"
+        "interno-interno-culture-speciali-60-100-kanton-aargau-granichen-48b413d8b4"
       ],
       "previousSlugsByLocale": {
         "it": [
           "praktikantin-praktikant-spezialkulturen-60-100-kanton-aargau-ch",
-          "interno-interno-culture-speciali-60-100-kanton-aargau-granichen"
+          "interno-interno-culture-speciali-60-100-kanton-aargau-granichen-48b413d8b4"
         ],
         "en": [
           "praktikantin-praktikant-spezialkulturen-60-100-kanton-aargau-ch"
@@ -7778,9 +7939,9 @@
     },
     {
       "id": "kanton-aargau-478830ef47c2",
-      "slug": "artigiano-artigiano-100-kanton-aargau-oftringen-c3db4c9c9a",
+      "slug": "artigiano-artigiano-100-kanton-aargau-oftringen",
       "slugByLocale": {
-        "it": "artigiano-artigiano-100-kanton-aargau-oftringen-c3db4c9c9a",
+        "it": "artigiano-artigiano-100-kanton-aargau-oftringen",
         "en": "craftsman-craftsman-100-kanton-aargau-oftringen",
         "de": "handwerkerin-handwerker-100-kanton-aargau-ch",
         "fr": "artisan-artisan-100-kanton-aargau-oftringen"
@@ -7835,7 +7996,7 @@
         "artigiano-artigiano-100-kanton-aargau-oftringen-b693ddb6",
         "craftsman-craftsman-100-kanton-aargau-oftringen-a2dc3b1a",
         "artisan-artisan-100-kanton-aargau-oftringen-a8da6476",
-        "artigiano-artigiano-100-kanton-aargau-oftringen"
+        "artigiano-artigiano-100-kanton-aargau-oftringen-c3db4c9c9a"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7844,7 +8005,7 @@
           "artigiano-artigiano-100-kanton-aargau-oftringen-b693ddb6",
           "craftsman-craftsman-100-kanton-aargau-oftringen-a2dc3b1a",
           "artisan-artisan-100-kanton-aargau-oftringen-a8da6476",
-          "artigiano-artigiano-100-kanton-aargau-oftringen"
+          "artigiano-artigiano-100-kanton-aargau-oftringen-c3db4c9c9a"
         ],
         "en": [
           "handwerkerin-handwerker-100-kanton-aargau-ch"
@@ -8229,9 +8390,9 @@
     },
     {
       "id": "kanton-aargau-ff8558a99374",
-      "slug": "special-prisoners-commercio-100-kanton-aargau-lenzburg-326735b82b",
+      "slug": "special-prisoners-commercio-100-kanton-aargau-lenzburg",
       "slugByLocale": {
-        "it": "special-prisoners-commercio-100-kanton-aargau-lenzburg-326735b82b",
+        "it": "special-prisoners-commercio-100-kanton-aargau-lenzburg",
         "en": "specialist-prisoners-trade-100-kanton-aargau-lenzburg",
         "de": "fachperson-justizvollzug-gewerbe-100-kanton-aargau-ch",
         "fr": "commerce-des-detenus-specialises-100-kanton-aargau-lenzburg"
@@ -8283,12 +8444,12 @@
       "department": "Amt für Justizvollzug",
       "previousSlugs": [
         "fachperson-justizvollzug-gewerbe-100-kanton-aargau-ch",
-        "special-prisoners-commercio-100-kanton-aargau-lenzburg"
+        "special-prisoners-commercio-100-kanton-aargau-lenzburg-326735b82b"
       ],
       "previousSlugsByLocale": {
         "it": [
           "fachperson-justizvollzug-gewerbe-100-kanton-aargau-ch",
-          "special-prisoners-commercio-100-kanton-aargau-lenzburg"
+          "special-prisoners-commercio-100-kanton-aargau-lenzburg-326735b82b"
         ],
         "en": [
           "fachperson-justizvollzug-gewerbe-100-kanton-aargau-ch"

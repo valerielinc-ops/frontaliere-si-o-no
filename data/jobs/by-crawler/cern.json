@@ -4050,10 +4050,10 @@
     },
     {
       "id": "cern-120db1bf504c",
-      "slug": "technician-for-regulatory-compliance-of-cooling-ventilation-en-cv-ces-2026-245-ld-cern",
+      "slug": "tecnico-per-la-conformita-regolamentare-della-ventilazione-di-raffreddamento-en-cv-ces-2026-245-ld-cern-geneva-geneva",
       "slugByLocale": {
         "en": "technician-for-regulatory-compliance-of-cooling-ventilation-en-cv-ces-2026-245-ld-cern",
-        "it": "technician-for-regulatory-compliance-of-cooling-ventilation-en-cv-ces-2026-245-ld-cern",
+        "it": "tecnico-per-la-conformita-regolamentare-della-ventilazione-di-raffreddamento-en-cv-ces-2026-245-ld-cern-geneva-geneva",
         "de": "technician-for-regulatory-compliance-of-cooling-ventilation-en-cv-ces-2026-245-ld-cern",
         "fr": "technician-for-regulatory-compliance-of-cooling-ventilation-en-cv-ces-2026-245-ld-cern"
       },
@@ -4118,16 +4118,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.763Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.763Z"
+      "firstSeenAt": "2026-12-16T23:32:43.763Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technician-for-regulatory-compliance-of-cooling-ventilation-en-cv-ces-2026-245-ld-cern"
+        ]
+      }
     },
     {
       "id": "cern-966ff6de010f",
-      "slug": "administrative-student-programme-2027-2-cern-geneva-ge-switzerland",
+      "slug": "programma-degli-studenti-amministrativi-2027-2-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "administrative-student-programme-2027-2-cern-geneva-ge-switzerland",
-        "it": "administrative-student-programme-2027-2-cern-geneva-ge-switzerland",
-        "de": "administrative-student-programme-2027-2-cern-geneva-ge-switzerland",
-        "fr": "administrative-student-programme-2027-2-cern-geneva-ge-switzerland"
+        "it": "programma-degli-studenti-amministrativi-2027-2-cern-geneva-ge-switzerland",
+        "de": "administratives-studentenprogramm-2027-2-cern-geneva-ge-switzerland",
+        "fr": "programme-des-etudiants-administratifs-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4190,16 +4195,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.760Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.760Z"
+      "firstSeenAt": "2026-12-16T23:32:43.760Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "administrative-student-programme-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "administrative-student-programme-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "administrative-student-programme-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-1690be7e8d67",
-      "slug": "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland",
+      "slug": "programma-dottorale-per-studenti-2027-2-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland",
-        "it": "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland",
-        "de": "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland",
-        "fr": "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland"
+        "it": "programma-dottorale-per-studenti-2027-2-cern-geneva-ge-switzerland",
+        "de": "doktorandenprogramm-2027-2-cern-geneva-ge-switzerland",
+        "fr": "programme-pour-etudiants-au-doctorat-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4262,7 +4278,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.757Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.757Z"
+      "firstSeenAt": "2026-12-16T23:32:43.757Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "doctoral-student-programme-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-7787d62c7726",
@@ -4270,8 +4297,8 @@
       "slugByLocale": {
         "en": "technical-studentship-material-surface-science-2027-2-cern-geneva-ge-switzerland",
         "it": "technical-studentship-material-surface-science-2027-2-cern-geneva-ge-switzerland",
-        "de": "technical-studentship-material-surface-science-2027-2-cern-geneva-ge-switzerland",
-        "fr": "technical-studentship-material-surface-science-2027-2-cern-geneva-ge-switzerland"
+        "de": "technisches-studium-material-oberflachenwissenschaft-2027-2-cern-geneva-ge-switzerland",
+        "fr": "etudiants-techniques-sciences-des-materiaux-et-de-la-surface-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4334,16 +4361,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.754Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.754Z"
+      "firstSeenAt": "2026-12-16T23:32:43.754Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "technical-studentship-material-surface-science-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "technical-studentship-material-surface-science-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-b28240117375",
-      "slug": "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland",
+      "slug": "studentship-tecnica-fisica-applicata-2027-2-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland",
-        "it": "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland",
-        "de": "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland",
-        "fr": "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland"
+        "it": "studentship-tecnica-fisica-applicata-2027-2-cern-geneva-ge-switzerland",
+        "de": "technisches-studium-angewandte-physik-2027-2-cern-geneva-ge-switzerland",
+        "fr": "stage-technique-physique-appliquee-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4406,16 +4441,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.752Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.752Z"
+      "firstSeenAt": "2026-12-16T23:32:43.752Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "technical-studentship-applied-physics-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-0dee26d9afb3",
-      "slug": "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland",
+      "slug": "tecnico-studentship-it-matematica-robotica-2027-2-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland",
-        "it": "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland",
-        "de": "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland",
-        "fr": "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland"
+        "it": "tecnico-studentship-it-matematica-robotica-2027-2-cern-geneva-ge-switzerland",
+        "de": "technisches-studium-it-mathematik-robotik-2027-2-cern-geneva-ge-switzerland",
+        "fr": "etudiants-techniques-it-mathematiques-et-robotique-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4478,16 +4524,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.750Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.750Z"
+      "firstSeenAt": "2026-12-16T23:32:43.750Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "technical-studentship-it-mathematics-robotics-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-e43ddb1dd029",
-      "slug": "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland",
+      "slug": "studentship-tecnica-ingegneria-elettrica-elettronica-2027-2-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland",
-        "it": "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland",
-        "de": "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland",
-        "fr": "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland"
+        "it": "studentship-tecnica-ingegneria-elettrica-elettronica-2027-2-cern-geneva-ge-switzerland",
+        "de": "technisches-studium-elektrotechnik-elektronik-2027-2-cern-geneva-ge-switzerland",
+        "fr": "etudiant-technique-genie-electrique-electronique-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4550,7 +4607,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.748Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.748Z"
+      "firstSeenAt": "2026-12-16T23:32:43.748Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "technical-studentship-electrical-electronics-engineering-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-5e2abe795986",
@@ -4578,7 +4646,6 @@
         "de": "Die Elektrische Gruppe der Abteilung Engineering ( EN-EL ) ist für den Betrieb, die Instandhaltung und die Arbeiten am elektrischen Netz des CERN verantwortlich. Innerhalb der Elektrischen Gruppe werden Sie in der Sektion Elektrisches Projektmanagement (EPM) tätig sein, die für die Verwaltung von Projekten im Zusammenhang mit dem elektrischen Übertragungs- und Verteilnetz des CERN sowie mit der Stromversorgung künftiger wissenschaftlicher Infrastrukturen verantwortlich ist.\nDas Einstein Telescope ( ET ) ist eine geplante unterirdische Anlage für ein Gravitationswellenobservatorium der dritten Generation. Aufbauend auf dem Erfolg von Advanced Virgo und Advanced LIGO, mit denen verschmelzende Schwarze Löcher und Neutronensterne nachgewiesen wurden, wird ET eine deutlich höhere Empfindlichkeit aufweisen. Dies wird durch 10-km-Interferometerarme (gegenüber 3km bei Virgo), eine Tiefe von 150-300 Metern unter der Erde und neue Technologien wie die kryogene Kühlung der Optiken auf rund 15K, Quantentechniken zur Verringerung von Lichtfluktuationen und fortschrittliche Systeme zur Rauschunterdrückung erreicht. ET wird die Erforschung der Gravitationswellen des Universums bis zurück in die kosmischen Dunklen Zeitalter ermöglichen und Einblicke in die Grundlagenphysik und Kosmologie bieten.\nDas ET-Projekt befindet sich derzeit in der „Studien“-Phase und wird nach seiner Genehmigung als Ausführungsprojekt fortgeführt.\nIhre Aufgaben\nAls Elektroingenieur/in unterstützen Sie den Auftrag der Gruppe EN-EL und beteiligen sich an den Studien zum elektrischen Netz und zur Infrastruktur des Einstein Telescope.\nZu Ihren Hauptaufgaben gehören:\n\n• Festlegung der elektrischen Anforderungen gemeinsam mit den Nutzern und Erstellung der elektrischen Lastenliste.\n\n• Erstellung von Spezifikationen und Berichten zum konzeptionellen Entwurf.\n\n• Entwicklung und Verwendung von Modellen der HV-, MV- und LV-Netze des Teleskops mithilfe kommerziell verfügbarer Softwareanwendungen zur Durchführung verschiedener Untersuchungen des elektrischen Systems, etwa Lastfluss-, Kurzschluss-, transiente Stabilitäts- und Oberschwingungsanalysen usw.\n\n• Erstellung der Einlinienschaltbilder für Übertragung und Verteilung, von Ausfallszenarien und Lösungen für die Notstromversorgung sowohl für oberirdische als auch für unterirdische Anlagen.\n\n• Mitwirkung an der Untersuchung eines möglichen Einsatzes von Energiespeichern, Netzregelung, FACTS und Gleichstromnetzen.\nZu den weiteren Aufgaben gehören:\n\n• Bereitstellung der erforderlichen Angaben und Unterstützung bei der Vorbereitung des Netzanschlusses.\n\n• Durchführung von Erhebungen/ Durchführung von Messungen an den bestehenden elektrischen Systemen des CERN (oberirdisch und unterirdisch) sowie gegebenenfalls an ähnlichen Teleskopanlagen weltweit, um für die Studien nützliche Informationen zu beschaffen.\n\n• Unterstützung bei der Erstellung von Mengenermittlungen und Kostenschätzungen (CAPEX und OPEX).\n\n• Festlegung und Überprüfung der Anforderungen an die elektrischen Systeme sowie Abstimmung mit den übrigen Mitgliedern des Studienteams zur 3D-Modellierung der elektrischen Infrastruktur, damit diese in das Gesamtmodell und die Bauarbeiten integriert werden kann.\n\n• Mitwirkung an der (technologischen) Untersuchung neuer Technologien im Bereich der elektrischen Verteilung, die im Projekt eingesetzt werden könnten.\nWeitere Informationen hier .\nIhr Profil\n\n• Erfahrung in der Entwicklung und Verwendung von Modellen für Hoch-, Mittel- und Niederspannungsnetze.\n\n• Erfahrung in der konzeptionellen Planung der elektrischen Installationen in Industrieanlagen.\n\n• Berufserfahrung im Bereich elektrischer Netzstudien ist von Vorteil.\n\n• Erfahrung mit dem Prozess der Kostenschätzung wäre von Vorteil.\nFähigkeiten\n\n• Kenntnisse und Wertschätzung der Reinraumanwendung wären von Vorteil.\n\n• Kenntnisse in der Planung unterirdischer Anlagen wären von Vorteil.\n\n• Innovative, lösungsorientierte Einstellung.\n\n• Die Bereitschaft, mehrere Entwurfsiterationen zu durchlaufen und umzusetzen, um die frühe Entwicklungsphase des Projekts zu unterstützen.\n\n• Mündliche und schriftliche Englischkenntnisse sowie die Bereitschaft, Französisch zu lernen.\nVoraussetzungen:\n\n• Sie besitzen die Staatsangehörigkeit eines CERN-Mitgliedstaats oder assoziierten Mitgliedstaats.\n\n• Sie haben einen beruflichen Hintergrund im Bereich Elektrotechnik (oder einem verwandten Fachgebiet) und verfügen entweder über:\n• einen Masterabschluss und 2 bis 6 Jahre Berufserfahrung nach dem Abschluss;\n\n• oder einen Doktortitel und höchstens 3 Jahre Berufserfahrung nach dem Abschluss.\n\n• Sie hatten noch nie zuvor einen CERN-Fellow- oder Graduate-Vertrag.\n\nBewerbungsschluss: 13.12.2026 um 23:59 MEZ.\nVertragsdauer: 24 Monate, mit einer möglichen Verlängerung auf maximal 36 Monate.\nArbeitszeit: 40 Stunden pro Woche\nArbeitsmodell: vollständig vor Ort\nGeplanter Eintrittstermin: 1. Februar 2027\nDiese Position umfasst:\n\n• Arbeit in Strahlenbereichen.\n\n• Einsätze in unterirdischen Anlagen.\n\n• Ein gültiger Führerschein.\n\n• Arbeit während der Nacht, an Sonntagen und an gesetzlichen Feiertagen, wenn es die Bedürfnisse der Organisation erfordern.\nStellenreferenz: EN-EL-EPM-2026-170-GRAP\nArbeitsgebiet: Elektrotechnik\nReferenzfunktion: 200030 - Elektroingenieur/in\n\nAllgemeine Leistungen\n\n• Ein monatliches Nettostipendium von entweder 6372 oder 7004 Schweizer Franken, abhängig von Ihrem Abschluss.\n\n• 30 Tage bezahlter Urlaub pro Jahr sowie 2 Wochen jährliche Schließzeit.\n\n• Versicherungsschutz durch das umfassende Krankenversicherungssystem von CERN (für Sie selbst, Ihre Ehepartnerin oder Ihren Ehepartner und Ihre Kinder) sowie Mitgliedschaft in der CERN-Pensionskasse.\n\n• Monatliche Familien-, Kinder- und Säuglingszulagen, abhängig von Ihren individuellen Umständen.\n\n• Ein Umzugspaket (Einrichtungsbeihilfe und Reisekosten), abhängig von Ihren individuellen Umständen.\n\n• Möglichkeit, Ihren Vertrag auf bis zu 36 Monate zu verlängern.\n\n• Berufsbegleitende und formelle Schulungen, einschließlich Sprachkurse.\nÜberblick über CERN - Entdecken Sie eine Welt, in der das Unmögliche möglich wird!\nBei CERN, der Europäischen Organisation für Kernforschung, werden die Grenzen von Wissenschaft und Technologie verschoben. Bahnbrechende Arbeit bringt nicht nur Physikerinnen und Physiker zusammen, sondern auch vielfältige Fachkräfte aus den Bereichen Ingenieurwesen, Technik, Wissenschaft und Verwaltung. Gemeinsam wird ein Umfeld geschaffen, in dem Innovation und Zusammenarbeit gedeihen.\nJeden Tag ergeben sich spannende neue Herausforderungen und Möglichkeiten, einen Beitrag zu Spitzenforschung zu leisten, die das Verständnis des Universums prägt. Diesen Herausforderungen wird mit den vielfältigen Perspektiven in den Teams begegnet. So wird sichergestellt, dass jeder Beitrag geschätzt und ein gemeinsames Gefühl der Zugehörigkeit und Zielstrebigkeit gefördert wird. Vielfalt ist seit der Gründung ein zentraler Wert von CERN und bleibt für seine Mission und seinen anhaltenden Erfolg von zentraler Bedeutung.\nWenn Sie bereit sind, Teil einer dynamischen, inklusiven Gemeinschaft zu werden, die die Grenzen des Wissens verschiebt, ist CERN der Ort, an dem sich Ihre Neugier und Ihre Fähigkeiten entfalten können. Werden Sie Teil der Mission, aufzudecken, was im Herzen des Universums liegt! MACHEN SIE MIT!\nWeitere Informationen über uns finden Sie hier: careers.cern",
         "fr": "Le Groupe Électricité du Département Ingénierie ( EN-EL ) est responsable de l’exploitation, de la maintenance et des travaux sur le réseau électrique du CERN. Au sein du Groupe Électricité, vous rejoindrez la Section de gestion des projets électriques (EPM), responsable de la gestion des projets liés au réseau de transport et de distribution électrique du CERN et à l’alimentation électrique des futures infrastructures scientifiques.\nL’Einstein Telescope ( ET ) est un projet d’installation souterraine destinée à accueillir un observatoire d’ondes gravitationnelles de troisième génération. S’appuyant sur le succès d’Advanced Virgo et d’Advanced LIGO, qui ont détecté des fusions de trous noirs et d’étoiles à neutrons, ET offrira une sensibilité bien supérieure. Celle-ci sera obtenue grâce à des bras d’interféromètre de 10km (contre 3km pour Virgo), à une profondeur de 150-300 mètres sous terre et à de nouvelles technologies telles que le refroidissement cryogénique des optiques à environ 15K, des techniques quantiques visant à réduire les fluctuations lumineuses et des systèmes avancés de réduction du bruit. ET permettra d’explorer les ondes gravitationnelles de l’Univers jusqu’aux âges sombres cosmologiques, offrant ainsi des éclairages sur la physique fondamentale et la cosmologie.\nLe projet ET est actuellement en phase d’« étude » et passera à un projet d’exécution après son approbation.\nVos responsabilités\nEn tant qu’ingénieur électricien, vous soutiendrez la mission du groupe EN-EL en participant aux études du réseau électrique et de l’infrastructure électrique de l’Einstein Telescope.\nVos principales tâches comprendront :\n\n• Définir les exigences électriques avec les utilisateurs et produire la liste des charges électriques.\n\n• Préparer les spécifications et les rapports de conception conceptuelle.\n\n• Développer et utiliser des modèles des réseaux HT, MT et BT du télescope à l’aide de logiciels disponibles dans le commerce afin de réaliser diverses études des systèmes électriques, telles que les calculs de flux de puissance, les calculs de court-circuit, les études de stabilité transitoire, l’analyse harmonique, etc.\n\n• Préparer les schémas unifilaires de transport et de distribution, les scénarios de modes de défaillance et les solutions d’alimentation électrique de secours pour les installations en surface et souterraines.\n\n• Contribuer à l’étude du déploiement potentiel de solutions de stockage d’énergie, de contrôle du réseau, de FACTS et de réseaux à courant continu.\nLes tâches supplémentaires comprendront :\n\n• Fournir les éléments requis et contribuer à la préparation du raccordement au réseau.\n\n• Réaliser des relevés / effectuer des mesures sur les systèmes électriques existants du CERN (en surface et souterrains) et sur d’autres installations télescopiques similaires dans le monde, selon les besoins, afin de recueillir les informations utiles aux études.\n\n• Contribuer à la préparation des bordereaux de quantités et des estimations de coûts (CAPEX et OPEX).\n\n• Définir et examiner les exigences relatives aux systèmes électriques et coordonner avec les autres membres de l’équipe d’étude la modélisation 3D de l’infrastructure électrique en vue de son intégration au modèle global et aux travaux de génie civil.\n\n• Contribuer à l’étude (technologique) des nouvelles technologies dans le domaine de la distribution électrique qui pourraient être déployées dans le cadre du projet.\nPlus d’informations ici .\nVotre profil\n\n• Expérience dans le développement et l’utilisation de modèles de réseaux haute tension, moyenne tension et basse tension.\n\n• Expérience dans la conception conceptuelle des installations électriques sur des sites industriels.\n\n• Une expérience professionnelle préalable dans le domaine des études de réseaux électriques constitue un atout.\n\n• Une expérience dans l’élaboration d’estimations de coûts serait un avantage.\nCompétences\n\n• Une connaissance / une bonne compréhension des applications en salle blanche constituerait un avantage.\n\n• La connaissance de la conception des installations souterraines constituerait un atout.\n\n• Attitude innovante en matière de résolution de problèmes.\n\n• Esprit permettant de mener plusieurs itérations de conception afin de soutenir le développement du projet à un stade précoce.\n\n• Anglais parlé et écrit, avec un engagement à apprendre le français.\nCritères d’admissibilité :\n\n• Vous avez la nationalité d’un État membre ou d’un État membre associé du CERN.\n\n• Vous avez une expérience professionnelle en génie électrique (ou dans un domaine connexe) et êtes titulaire soit :\n• d’un master et avez 2 à 6 ans d’expérience professionnelle après l’obtention du diplôme ;\n\n• soit d’un doctorat et avez au maximum 3 ans d’expérience professionnelle après l’obtention du diplôme.\n\n• Vous n’avez encore jamais bénéficié d’un contrat de boursier ou de diplômé du CERN.\n\nDate limite de candidature : 13/12/2026 à 23:59 CET.\nDurée du contrat : 24 mois, avec une prolongation possible jusqu’à 36 mois maximum.\nHoraires de travail : 40 heures par semaine\nFlexibilité du poste : entièrement sur site\nDate de début souhaitée : 1er février 2027\nCe poste implique :\n\n• Travail dans des zones irradiées.\n\n• Interventions dans des installations souterraines.\n\n• Un permis de conduire valide.\n\n• Travail de nuit, les dimanches et les jours fériés officiels, lorsque les besoins de l’Organisation l’exigent.\nRéférence du poste : EN-EL-EPM-2026-170-GRAP\nDomaine d’activité : génie électrique\nPoste de référence : 200030 - Ingénieur électricien\n\nAvantages globaux\n\n• Une allocation mensuelle nette de 6372 ou 7004 francs suisses par mois, selon votre diplôme.\n\n• 30 jours de congés payés par an, plus 2 semaines de fermeture annuelle.\n\n• Couverture par le régime d’assurance maladie complet du CERN (pour vous, votre conjoint et vos enfants) et affiliation à la Caisse de pension du CERN.\n\n• Allocations mensuelles pour la famille, les enfants et les nourrissons, selon votre situation personnelle.\n\n• Un forfait de relocalisation (allocation d’installation et frais de déplacement), selon votre situation personnelle.\n\n• Possibilité de prolonger votre contrat jusqu’à 36 mois.\n\n• Formation sur le lieu de travail et formation structurée, y compris des cours de langue.\nPrésentation du CERN - Découvrez un monde où l’impossible devient possible !\nAu CERN, l’Organisation européenne pour la recherche nucléaire, nous repoussons les frontières de la science et de la technologie. Nos travaux novateurs réunissent non seulement des physiciens, mais aussi des professionnels aux profils variés issus de domaines de l’ingénierie, techniques, scientifiques et administratifs. Ensemble, nous cultivons un environnement propice à l’innovation et à la collaboration.\nChaque jour, nous relevons de nouveaux défis passionnants et saisissons des occasions de contribuer à la recherche de pointe qui façonne notre compréhension de l’Univers. Nous relevons ces défis grâce à la diversité des points de vue au sein de nos équipes, en veillant à ce que chaque contribution soit valorisée et en renforçant notre sentiment commun d’inclusion et de sens. La diversité est une valeur fondamentale du CERN depuis sa fondation et reste au cœur de notre mission et de notre réussite continue.\nSi vous souhaitez faire partie d’une communauté dynamique et inclusive qui repousse les limites du savoir, le CERN est l’endroit où votre curiosité et vos compétences pourront s’épanouir. Prenez part à notre mission pour découvrir ce qui se trouve au cœur de l’Univers ! PARTICIPEZ !\nPour en savoir plus sur nous : careers.cern"
       },
-      "needsRetranslation": true,
       "location": "Geneva, GENEVA, Switzerland",
       "canton": "GE",
       "url": "https://jobs.smartrecruiters.com/CERN/744000166308209-electrical-engineer-for-einstein-telescope-en-el-epm-2026-170-grap-?oga=true",
@@ -4633,12 +4700,12 @@
     },
     {
       "id": "cern-dc5749393b16",
-      "slug": "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland",
+      "slug": "studentship-tecnica-generale-ingegneria-civile-2027-2-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland",
-        "it": "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland",
-        "de": "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland",
-        "fr": "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland"
+        "it": "studentship-tecnica-generale-ingegneria-civile-2027-2-cern-geneva-ge-switzerland",
+        "de": "technisches-studium-general-bauingenieurwesen-2027-2-cern-geneva-ge-switzerland",
+        "fr": "etudiants-techniques-general-genie-civil-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4701,16 +4768,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.744Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.744Z"
+      "firstSeenAt": "2026-12-16T23:32:43.744Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "technical-studentship-general-civil-engineering-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-47f55728c6af",
-      "slug": "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland",
+      "slug": "studentship-tecnica-ingegneria-meccanica-2027-2-cern-geneva-ge-switzerland",
       "slugByLocale": {
         "en": "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland",
-        "it": "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland",
-        "de": "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland",
-        "fr": "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland"
+        "it": "studentship-tecnica-ingegneria-meccanica-2027-2-cern-geneva-ge-switzerland",
+        "de": "technisches-studium-maschinenbau-2027-2-cern-geneva-ge-switzerland",
+        "fr": "etudiants-techniques-genie-mecanique-2027-2-cern-geneva-ge-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4773,16 +4851,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.743Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.743Z"
+      "firstSeenAt": "2026-12-16T23:32:43.743Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "de": [
+          "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland"
+        ],
+        "fr": [
+          "technical-studentship-mechanical-engineering-2027-2-cern-geneva-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-0848577d0890",
-      "slug": "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva",
+      "slug": "medico-applicato-per-simulazioni-sottovuoto-te-vsc-vsm-2026-189-grap-cern-geneva-geneva-switzerland",
       "slugByLocale": {
         "en": "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva",
-        "it": "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva",
-        "de": "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva",
-        "fr": "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva"
+        "it": "medico-applicato-per-simulazioni-sottovuoto-te-vsc-vsm-2026-189-grap-cern-geneva-geneva-switzerland",
+        "de": "angewandter-physiker-fur-vakuumsimulationen-te-vsc-vsm-2026-189-grap-cern-geneva-geneva-switzerland",
+        "fr": "physicien-applique-aux-simulations-sous-vide-te-vsc-vsm-2026-189-grap-cern-geneva-geneva-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4845,14 +4934,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T23:32:43.741Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.741Z"
+      "firstSeenAt": "2026-12-16T23:32:43.741Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva"
+        ],
+        "de": [
+          "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva"
+        ],
+        "fr": [
+          "applied-physicist-for-vacuum-simulations-te-vsc-vsm-2026-189-grap-cern-geneva-geneva"
+        ]
+      }
     },
     {
       "id": "cern-e7241ec1171e",
-      "slug": "experienced-industrial-electrical-technician-en-el-mo-2026-164-ld-cern-geneva-geneva",
+      "slug": "tecnico-elettrico-industriale-esperto-en-el-mo-2026-164-ld-cern-geneva-geneva-switzerland",
       "slugByLocale": {
         "en": "experienced-industrial-electrical-technician-en-el-mo-2026-164-ld-cern-geneva-geneva",
-        "it": "experienced-industrial-electrical-technician-en-el-mo-2026-164-ld-cern-geneva-geneva",
+        "it": "tecnico-elettrico-industriale-esperto-en-el-mo-2026-164-ld-cern-geneva-geneva-switzerland",
         "de": "experienced-industrial-electrical-technician-en-el-mo-2026-164-ld-cern-geneva-geneva",
         "fr": "experienced-industrial-electrical-technician-en-el-mo-2026-164-ld-cern-geneva-geneva"
       },
@@ -4917,7 +5017,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T23:32:43.739Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-27T22:17:23.762Z"
+      "firstSeenAt": "2026-07-27T22:17:23.762Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "experienced-industrial-electrical-technician-en-el-mo-2026-164-ld-cern-geneva-geneva"
+        ]
+      }
     },
     {
       "id": "cern-e8e006993754",
@@ -4993,10 +5098,10 @@
     },
     {
       "id": "cern-9f739ded659a",
-      "slug": "junior-electrical-systems-asset-manager-en-el-mo-2026-253-grae-cern-geneva-geneva",
+      "slug": "gestione-patrimoniale-dei-sistemi-elettrici-junior-en-el-mo-2026-253-grae-cern-geneva-geneva-switzerland",
       "slugByLocale": {
         "en": "junior-electrical-systems-asset-manager-en-el-mo-2026-253-grae-cern-geneva-geneva",
-        "it": "junior-electrical-systems-asset-manager-en-el-mo-2026-253-grae-cern-geneva-geneva",
+        "it": "gestione-patrimoniale-dei-sistemi-elettrici-junior-en-el-mo-2026-253-grae-cern-geneva-geneva-switzerland",
         "de": "junior-electrical-systems-asset-manager-en-el-mo-2026-253-grae-cern-geneva-geneva",
         "fr": "junior-electrical-systems-asset-manager-en-el-mo-2026-253-grae-cern-geneva-geneva"
       },
@@ -5017,7 +5122,6 @@
         "de": "Die Ingenieurabteilung (EN) schiebt die Grenzen der Technologie zurück, damit Physiker ihre Forschung durchführen können. Innerhalb der Gruppe Elektrotechnik (EL) der EN-Abteilung treten Sie der Abteilung Wartung und Betrieb (MO) bei, die das elektrische Verteilungsnetz des CERN betreibt und wartet.\n Ihre Verantwortung\n\n• Beitrag zum Management von elektrischen Geräten während ihres gesamten Lebenszyklus, von der Beschaffung und Installation bis hin zu Wartungsaktivitäten.\n\n• Lieferverträge für Niederspannungsschalttafeln verwalten: Abstimmung mit Lieferanten und Nachverfolgung von Bestellungen, Lieferungen, Gewährleistungen und After-Sales-Services.\n\n• Ausarbeitung technischer Spezifikationen und Ausschreibungsunterlagen und Mitwirkung an den entsprechenden Beschaffungstätigkeiten.\n\n• Beitrag zur Definition und Verbesserung von Gerätedatenmodellen im CERN Computerised Maintenance Management System (CMMS), damit technische Informationen, Zeichnungen und eingebaute Dokumentationen organisiert und auf dem neuesten Stand gehalten werden.\n\n• Koordinieren und Nachverfolgen von Erhebungen vor Ort, von der Datenerhebung und -verifizierung bis hin zur Verarbeitung und Aktualisierung der entsprechenden Informationen im CMMS.\n\n• Arbeiten Sie mit Wartungsmanagern zusammen, um präventive und korrektive Wartungsaktivitäten im CMMS zu definieren, einschließlich Wartungsaufgabenplänen, Standardarbeitsaufträgen, erforderlichen Ressourcen und Ersatzteilen.\n\n• Unterstützen Sie Ingenieure, Techniker und Auftragnehmer bei der Nutzung des CMMS durch Schulungen, Benutzerhandbücher und technische Unterstützung.\n\n• Beitrag zur Entwicklung von Dashboards und KPIs, die Wartungsaktivitäten, die Leistung der Ausrüstung und die Datenqualität überwachen.\n\n• Arbeiten Sie mit dem Asset Management-Team zusammen, um Gerätedaten und Arbeitsmanagementprozesse in allen Gerätefamilien im CMMS zu verbessern und zu harmonisieren.\n Mehr Informationen hier.\n Dein Profil\n\n• Gute Kenntnisse von elektrischen Anlagen wie Transformatoren und MV / LV Schaltanlagen.\n\n• Erste Erfahrungen mit oder ein starkes Interesse an Computerised Maintenance Management Systems (CMMS).\n\n• Gutes Verständnis von Projektmanagement- und Beschaffungsprozessen.\n\n• Vertrautheit mit technischen Dokumentationen, Spezifikationen und technischen Zeichnungen.\n Fähigkeiten\n\n• Starkes Interesse an elektrischen Geräten, ihrem Lebenszyklus und Wartungsprozessen.\n\n• Interesse an Beschaffung und Vertragsmanagement, mit der Fähigkeit, effektiv mit verschiedenen Stakeholdern zu kommunizieren und Verpflichtungen zu verfolgen.\n\n• Lernbereitschaft und Beitrag zur Verbesserung bestehender Methoden und Prozesse.\n\n• Strukturierter Arbeitsansatz mit starker Liebe zum Detail.\n\n• Gute organisatorische Fähigkeiten, mit der Fähigkeit, Aufgaben zu priorisieren und Verantwortlichkeiten zu verwalten.\n\n• Positive und kooperative Einstellung, mit starker Teamarbeit und Kommunikationsfähigkeiten.\n\n• Gesprochen und geschrieben Englisch oder Französisch, mit der Verpflichtung, die andere Sprache zu lernen.\n Förderkriterien:\n\n• Sie sind Staatsangehöriger eines CERN-Mitglieds oder assoziierten Mitgliedstaats.\n\n• Bis zum Bewerbungsschluss verfügen Sie über maximal zwei Jahre Berufserfahrung seit dem Abschluss in Elektrotechnik (oder einem verwandten Bereich) und Ihre höchste Bildungsqualifikation ist entweder ein Bachelor- oder Master-Abschluss.\n\n• Sie hatten noch nie einen CERN-Stipendiaten- oder Absolventenvertrag.\n\n• Bewerber ohne Hochschulabschluss sind nicht förderfähig.\n\n• Bewerber mit einem PhD sind nicht förderfähig.\n\nArbeitsabschluss: 05.01.2027 um 23:59 Uhr MEZ.\n Vertragsdauer: 24 Monate, mit einer möglichen Verlängerung auf maximal 36 Monate.\n Arbeitszeit: 40 Stunden pro Woche\n Arbeitsplatzflexibilität: Vollständig vor Ort\n Startdatum: 01-März-2027\n Diese Position umfasst:\n\n• Arbeiten in Strahlungsgebieten.\n\n• Eingriffe in unterirdische Anlagen.\n\n• Ein gültiger Führerschein.\n Arbeitsnummer: EN-EL-MO-2026-253-GRAE\n Arbeitsgebiet: Elektrotechnik\n Benchmark-Job: 200030 - Elektroingenieur\n\nGlobale Vorteile\n\n• Ein monatliches Nettostipendium von entweder 5266 oder 5793 Schweizer Franken pro Monat, abhängig von Ihrem Abschluss.\n\n• 30 Tage bezahlter Urlaub pro Jahr plus 2 Wochen jährliche Schließung.\n\n• Deckung durch die umfassende Krankenversicherung des CERN (für Sie, Ihren Ehepartner und Ihre Kinder) und die Mitgliedschaft in der CERN-Pensionskasse.\n\n• Familien-, Kinder- und Säuglingszulagen, abhängig von Ihren individuellen Umständen.\n\n• Ein Umzugspaket (Installationszuschuss und Reisekosten), abhängig von Ihren individuellen Umständen.\n\n• Möglichkeit, Ihren Vertrag bis zu 36 Monate zu verlängern.\n\n• On-the-job und formale Ausbildung einschließlich Sprachunterricht.\n Überblick über CERN - Entdecken Sie eine Welt, in der das Unmögliche möglich gemacht wird!\n Bei CERN, der Europäischen Organisation für Kernforschung, erweitern wir die Grenzen von Wissenschaft und Technologie. Unsere bahnbrechende Arbeit bringt nicht nur Physiker, sondern auch eine Vielzahl von Fachleuten aus den Bereichen Ingenieurwesen, Technik, Wissenschaft und Verwaltung zusammen. Gemeinsam fördern wir ein Umfeld, in dem Innovation und Zusammenarbeit gedeihen.\n Jeden Tag stehen wir vor spannenden neuen Herausforderungen und Möglichkeiten, einen Beitrag zur Spitzenforschung zu leisten, die unser Verständnis des Universums prägt. Wir begegnen diesen Herausforderungen durch die vielfältigen Perspektiven in unseren Teams, stellen sicher, dass jeder Beitrag wertgeschätzt wird und fördern unser gemeinsames Gefühl von Inklusion und Zweck. Vielfalt ist seit ihrer Gründung ein zentraler Wert des CERN und bleibt für unsere Mission und unseren anhaltenden Erfolg von zentraler Bedeutung.\n Wenn Sie bereit sind, Teil einer dynamischen, integrativen Gemeinschaft zu sein, die die Grenzen des Wissens überschreitet, ist CERN der Ort, an dem Ihre Neugier und Ihre Fähigkeiten gedeihen können. Seien Sie Teil unserer Mission, das aufzudecken, was im Herzen des Universums liegt! TEIL!\n Mehr Informationen über uns, hier: careers.cern",
         "fr": "Le département d'ingénierie (EN) repousse les limites de la technologie afin que les physiciens puissent mener leurs recherches. Au sein du groupe Electrical Engineering (EL) du département EN, vous rejoindrez la section Maintenance et fonctionnement (MO), qui exploite et entretient le réseau de distribution électrique du CERN.\n Vos responsabilités\n\n• Contribuer à la gestion du matériel électrique tout au long de son cycle de vie, de l'approvisionnement et de l'installation aux activités d'entretien.\n\n• Gérer les contrats d'approvisionnement pour les tableaux à basse tension : coordonner avec les fournisseurs et assurer le suivi des commandes, des livraisons, des garanties et des services après-vente.\n\n• Préparer les spécifications techniques et les documents d'appel d'offres et contribuer aux activités d'approvisionnement correspondantes.\n\n• Contribuer à la définition et à l'amélioration des modèles de données d'équipement dans le système informatisé de gestion de la maintenance (CMMS) du CERN, de manière à ce que les informations techniques, les dessins et la documentation telle que construite soient organisés et tenus à jour.\n\n• Coordonner et suivre les enquêtes sur place, depuis la collecte et la vérification des données jusqu'au traitement et à la mise à jour de l'information correspondante dans le SGCM.\n\n• Collaborer avec les gestionnaires de l'entretien pour définir les activités d'entretien préventif et correctif dans le SGCM, y compris les plans des tâches d'entretien, les ordres de travail normalisés, les ressources requises et les pièces de rechange.\n\n• Aider les ingénieurs, les techniciens et les entrepreneurs à utiliser le SMCM par la formation, les guides d'utilisation et l'assistance technique.\n\n• Contribuer à l'élaboration de tableaux de bord et d'IPK qui surveillent les activités d'entretien, la performance de l'équipement et la qualité des données.\n\n• Collaborer avec l'équipe de gestion d'actifs afin d'améliorer et d'harmoniser les données sur les équipements et les processus de gestion du travail dans les familles d'équipements du CMMS.\n Plus d'informations ici .\n Votre profil\n\n• Bonne connaissance des actifs électriques tels que les transformateurs et les commutateurs MV/LV.\n\n• Première expérience ou intérêt pour les systèmes informatisés de gestion de la maintenance (CMMS).\n\n• Bonne compréhension des processus de gestion de projet et d'approvisionnement.\n\n• Connaissance de la documentation technique, des spécifications et des dessins techniques.\n Compétences\n\n• Un vif intérêt pour l'équipement électrique, son cycle de vie et ses processus d'entretien.\n\n• Intérêt pour la gestion des achats et des marchés, avec la capacité de communiquer efficacement avec les différentes parties prenantes et le suivi des engagements.\n\n• Volonté d'apprendre et d'aider à améliorer les méthodes et les processus existants.\n\n• Approche structurée du travail, avec une grande attention aux détails.\n\n• Bonnes compétences organisationnelles, avec la capacité de prioriser les tâches et de gérer les responsabilités.\n\n• Une attitude positive et collaborative, avec de solides compétences en travail d'équipe et en communication.\n\n• Parlé et écrit anglais ou français, avec un engagement à apprendre l'autre langue.\n Critères d'éligibilité:\n\n• Vous êtes ressortissant d'un État membre ou associé du CERN .\n\n• À la date limite d'inscription, vous disposez d'un maximum de deux ans d'expérience professionnelle depuis votre diplôme en génie électrique/industriel (ou dans un domaine connexe) et votre plus haute qualification d'études est soit un baccalauréat ou une maîtrise.\n\n• Vous n'avez jamais eu de CERN ni de contrat d'études supérieures.\n\n• Les candidats sans diplôme universitaire ne sont pas admissibles.\n\n• Les candidats ayant un doctorat ne sont pas admissibles.\n\nDate de clôture de l'emploi: 05.01.2027 à 23:59 CET.\n Durée du contrat : 24 mois, avec possibilité de prolongation jusqu'à 36 mois maximum.\n Heures de travail: 40 heures par semaine\n Flexibilité de l'emploi: Entièrement sur place\n Date cible de début : 1er mars-2027\n Cette position implique:\n\n• Travail dans les zones de rayonnement.\n\n• Interventions dans des installations souterraines.\n\n• Un permis de conduire valide.\n Référence de l'emploi: EN-EL-MO-2026-253-GRAE\n Domaine de travail: Génie électrique\n Travail de référence : 200030 - Ingénieur électrique\n\nAvantages globaux\n\n• Une allocation mensuelle nette de 5266 ou 5793 francs suisses par mois selon votre diplôme.\n\n• 30 jours de congé payé par an plus 2 semaines de fermeture annuelle.\n\n• Couverture par le régime complet d'assurance maladie du CERN (pour vous-même, votre conjoint et vos enfants) et affiliation à la caisse de retraite du CERN.\n\n• Allocations mensuelles pour la famille, l'enfant et l'enfant selon votre situation personnelle.\n\n• Une trousse de réinstallation (subvention d'installation et frais de déplacement) selon votre situation personnelle.\n\n• Possibilité de prolonger votre contrat jusqu'à 36 mois.\n\n• Formation en cours d'emploi et formation formelle, y compris cours de langues.\n Aperçu du CERN - Découvrez un monde où l'impossible est rendu possible !\n Au CERN, l'Organisation européenne pour la recherche nucléaire, nous repoussons les frontières de la science et de la technologie. Notre travail novateur rassemble non seulement des physiciens, mais aussi un large éventail de professionnels des domaines de l'ingénierie, technique, scientifique et administratif. Ensemble, nous favorisons un environnement où l'innovation et la collaboration prospèrent.\n Chaque jour, nous faisons face à de nouveaux défis passionnants et à de nouvelles occasions de contribuer à la recherche de pointe qui façonne notre compréhension de l'univers. Nous relevons ces défis grâce aux diverses perspectives au sein de nos équipes, en veillant à ce que chaque contribution soit valorisée et à ce que notre sens commun de l'inclusion et de l'objectif soit déterminé. La diversité est une valeur fondamentale du CERN depuis sa fondation, et elle demeure au cœur de notre mission et de notre succès continu.\n Si vous êtes prêt à faire partie d'une communauté dynamique et inclusive qui repousse les limites du savoir, le CERN est l'endroit où votre curiosité et vos compétences peuvent prospérer. Faites partie de notre mission de découvrir ce qui est au cœur de l'univers ! S'il vous plaît !\n Plus d'informations sur nous, ici: carriers.cern"
       },
-      "needsRetranslation": true,
       "location": "Geneva, GENEVA, Switzerland",
       "canton": "GE",
       "url": "https://jobs.smartrecruiters.com/CERN/744000166385956-junior-electrical-systems-asset-manager-en-el-mo-2026-253-grae-?oga=true",
@@ -5062,7 +5166,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T23:32:43.735Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-13T21:20:09.340Z"
+      "firstSeenAt": "2026-11-13T21:20:09.340Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "junior-electrical-systems-asset-manager-en-el-mo-2026-253-grae-cern-geneva-geneva"
+        ]
+      }
     },
     {
       "id": "cern-d61ae9aadc3d",
@@ -5162,7 +5271,6 @@
         "de": "Treten Sie der Gruppe Experimental Area des CERN bei und tragen Sie zur Entwicklung von Beamlines und Einrichtungen für die nächste Generation von Fixed-Target-Experimenten bei. Das Projekt, das Sie unterstützen werden, heißt NA60+.\nSie führen Strahlstudien durch, simulieren Protonen- und Ionenstrahlen und die damit verbundenen Hintergründe und führen Abschirmoptimierungsberechnungen durch. In enger Zusammenarbeit mit Beamline-Experten und Service- und Ausrüstungsgruppen werden Sie technische Beiträge zur Gestaltung zukünftiger Versuchsanlagen leisten.\nIhre Aufgaben:\n\n• Durchführung von Beam-Untersuchungen für die sekundären Beamlinien des CERN North Area.\n\n• Entwickeln Sie detaillierte Simulationen von Protonen- und Ionenstrahlen und zugehörigen Hintergründen für das zukünftige NA60+ Experiment.\n\n• Bewerten und optimieren Sie die Abschirmung für die kommende NA61-LE-Beamline durch detaillierte Simulationen unter Verwendung des FLUKA Monte Carlo-Codes.\n\n• Arbeiten Sie mit Service- und Ausrüstungsgruppen zusammen, um die Designanforderungen des NA60 + -Experiments zu informieren.\n\n• Beitrag zur technischen Dokumentation des Projekts und Präsentation der Ergebnisse bei technischen und Projekttreffen.\n\n• Diese Rolle umfasst die Verantwortung der Teamaufsicht.\nMehr Informationen hier.\nIhr Profil:\n\n• Erfahrung in der Durchführung von Physiksimulationen.\n\n• Erfahrung beim Verfassen technischer Dokumentation.\nFähigkeiten:\n\n• Kenntnisse in mindestens einem der folgenden Monte-Carlo- und Beschleunigeroptikcodes: Geant4, FLUKA, BDSIM, MADx, Xsuite.\n\n• Gute analytische und problemlösende Fähigkeiten.\n\n• Fähigkeit, effektiv in einem kollaborativen und internationalen Umfeld zu arbeiten.\n\n• Englisch gesprochen und geschrieben, mit der Verpflichtung, Französisch zu lernen.\nFörderkriterien:\n\n• Sie sind Staatsangehöriger eines CERN-Mitglieds oder assoziierten Mitgliedstaats.\n\n• Sie haben einen beruflichen Hintergrund in Applied Physics, Accelerator Physics (oder einem verwandten Bereich) und haben entweder:\n• einen Master-Abschluss mit 2 bis 6 Jahren Berufserfahrung nach dem Abschluss;\n\n• oder einen Doktortitel mit nicht mehr als 3 Jahren Berufserfahrung nach dem Abschluss.\n\n• Sie hatten noch nie einen CERN-Stipendiaten- oder Absolventenvertrag.\n\nAbschlussdatum des Auftrags: 10.01.2027 um 23:59 Uhr MEZ.\nVertragsdauer: 24 Monate, mit einer möglichen Verlängerung auf maximal 36 Monate.\nArbeitszeit: 40 Stunden pro Woche\nArbeitsplatzflexibilität: Vollständig vor Ort\nStartdatum: 01-März-2027\nDiese Position umfasst:\n\n• Arbeiten in Strahlungsgebieten.\n\n• Eingriffe in unterirdische Anlagen.\n\n• Exposition gegenüber elektromagnetischen Feldern unter bestimmten Expositionsbedingungen.\nAngesichts der mit dieser Position verbundenen beruflichen Gesundheitsrisiken muss der ausgewählte Kandidat eine ärztliche Zulassung erhalten, bevor ein Vertragsangebot bestätigt wird.\nArbeitsnummer: BE-EA-LE-2026-180-GRAP\nArbeitsgebiet: Angewandte Physik\nBenchmark-Job: 200140 - Angewandter Physiker\n\nGlobale Vorteile\n\n• Ein monatliches Nettostipendium von entweder 6372 oder 7004 Schweizer Franken pro Monat, abhängig von Ihrem Abschluss.\n\n• 30 Tage bezahlter Urlaub pro Jahr plus 2 Wochen jährliche Schließung.\n\n• Deckung durch die umfassende Krankenversicherung des CERN (für Sie, Ihren Ehepartner und Ihre Kinder) und die Mitgliedschaft in der CERN-Pensionskasse.\n\n• Familien-, Kinder- und Säuglingszulagen, abhängig von Ihren individuellen Umständen.\n\n• Ein Umzugspaket (Installationszuschuss und Reisekosten), abhängig von Ihren individuellen Umständen.\n\n• Möglichkeit, Ihren Vertrag bis zu 36 Monate zu verlängern.\n\n• On-the-job und formale Ausbildung einschließlich Sprachunterricht.\nÜberblick über CERN - Entdecken Sie eine Welt, in der das Unmögliche möglich gemacht wird!\nBei CERN, der Europäischen Organisation für Kernforschung, erweitern wir die Grenzen von Wissenschaft und Technologie. Unsere bahnbrechende Arbeit bringt nicht nur Physiker zusammen, sondern auch eine Vielzahl von Fachleuten aus den Bereichen Ingenieurwesen, Technik, Wissenschaft und Verwaltung. Gemeinsam fördern wir ein Umfeld, in dem Innovation und Zusammenarbeit gedeihen.\nJeden Tag stehen wir vor spannenden neuen Herausforderungen und Möglichkeiten, einen Beitrag zur Spitzenforschung zu leisten, die unser Verständnis des Universums prägt. Wir begegnen diesen Herausforderungen durch die vielfältigen Perspektiven in unseren Teams, stellen sicher, dass jeder Beitrag wertgeschätzt wird und fördern unser gemeinsames Gefühl von Inklusion und Zweck. Vielfalt ist seit ihrer Gründung ein zentraler Wert des CERN und bleibt für unsere Mission und unseren anhaltenden Erfolg von zentraler Bedeutung.\nWenn Sie bereit sind, Teil einer dynamischen, integrativen Gemeinschaft zu sein, die die Grenzen des Wissens überschreitet, ist CERN der Ort, an dem Ihre Neugier und Ihre Fähigkeiten gedeihen können. Seien Sie Teil unserer Mission, das aufzudecken, was im Herzen des Universums liegt! TEIL!\nMehr Informationen über uns, hier: careers.cern",
         "fr": "Rejoignez le groupe Espace expérimental du CERN et contribuez au développement de lignes de faisceaux et d'installations pour la prochaine génération d'expériences à cible fixe. Le projet que vous soutiendrez s'appelle NA60+.\nVous effectuerez des études de faisceaux, simulerez des faisceaux de protons et d'ions et leurs fonds associés, et effectuerez des calculs d'optimisation de blindage. En travaillant en étroite collaboration avec des experts en faisceaux et des groupes de services et d'équipement, vous fournirez une contribution technique à la conception des futures installations expérimentales.\nVos responsabilités :\n\n• Effectuer des études de faisceaux pour les lignes secondaires de la zone nord du CERN.\n\n• Élaborer des simulations détaillées des faisceaux de protons et d'ions et des milieux associés pour la future expérience NA60+.\n\n• Évaluer et optimiser le blindage pour la prochaine ligne de faisceau NA61-LE grâce à des simulations détaillées utilisant le code FLUKA Monte Carlo.\n\n• Collaborer avec des groupes de service et d'équipement pour informer les exigences de conception de l'expérience NA60+.\n\n• Contribuer à la documentation technique du projet et présenter ses conclusions aux réunions techniques et aux réunions du projet.\n\n• Ce rôle comprend les responsabilités de supervision de l'équipe.\nPlus d'informations ici .\nVotre profil:\n\n• Expérience de simulations physiques.\n\n• Expérience en rédaction de documents techniques.\nCompétences :\n\n• Connaissance d'au moins un des codes suivants Monte-Carlo et accélérateur optique : Geant4, FLUKA, BDSIM, MADx, Xsuite.\n\n• Bonnes compétences d'analyse et de résolution de problèmes.\n\n• Capacité de travailler efficacement dans un environnement collaboratif et international.\n\n• Anglais parlé et écrit, avec un engagement à apprendre le français.\nCritères d'éligibilité:\n\n• Vous êtes ressortissant d'un État membre du CERN ou d'un État membre associé .\n\n• Vous avez une formation professionnelle en Physique Appliquée, Physique Accélérateur (ou un domaine connexe) et avez :\n• une maîtrise de 2 à 6 ans d'expérience professionnelle après l'obtention du diplôme;\n\n• ou d'un doctorat d'une durée maximale de 3 ans d'expérience professionnelle après l'obtention du diplôme.\n\n• Vous n'avez jamais eu de CERN ni de contrat d'études supérieures.\n\nDate de clôture de l'emploi: 10.01.2027 à 23:59 CET.\nDurée du contrat : 24 mois, avec possibilité de prolongation jusqu'à 36 mois maximum.\nHeures de travail: 40 heures par semaine\nFlexibilité du travail: Entièrement sur place\nDate cible de début : 1er mars-2027\nCette position implique:\n\n• Travail dans les zones de rayonnement.\n\n• Interventions dans des installations souterraines.\n\n• Exposition aux champs électromagnétiques dans certaines conditions d'exposition.\nCompte tenu des risques pour la santé au travail associés à ce poste, le candidat sélectionné doit obtenir une attestation médicale avant de confirmer une offre de contrat.\nRéférence professionnelle: BE-EA-LE-2026-180-GRAP\nDomaine de travail: Physique appliquée\nTravail de référence : 200140 - Médecin appliqué\n\nAvantages globaux\n\n• Une allocation mensuelle nette de 6372 ou 7004 francs suisses par mois selon votre diplôme.\n\n• 30 jours de congé payé par an plus 2 semaines de fermeture annuelle.\n\n• Couverture par le régime général d'assurance maladie du CERN (pour vous-même, votre conjoint et vos enfants) et affiliation à la Caisse de retraite du CERN.\n\n• Allocations mensuelles pour la famille, l'enfant et l'enfant selon votre situation personnelle.\n\n• Une trousse de réinstallation (subvention d'installation et frais de déplacement) selon votre situation personnelle.\n\n• Possibilité de prolonger votre contrat jusqu'à 36 mois.\n\n• Formation en cours d'emploi et formation formelle, y compris cours de langues.\nAperçu du CERN - Découvrez un monde où l'impossible est rendu possible !\nAu CERN, l'Organisation européenne pour la recherche nucléaire, nous repoussons les frontières de la science et de la technologie. Notre travail novateur rassemble non seulement des physiciens, mais aussi des professionnels de l'ingénierie, de la technique, de la science et de l'administration. Ensemble, nous favorisons un environnement où l'innovation et la collaboration prospèrent.\nChaque jour, nous faisons face à de nouveaux défis passionnants et à de nouvelles occasions de contribuer à la recherche de pointe qui façonne notre compréhension de l'univers. Nous relevons ces défis grâce aux diverses perspectives au sein de nos équipes, en veillant à ce que chaque contribution soit valorisée et à ce que notre sens commun de l'inclusion et de l'objectif soit déterminé. La diversité est une valeur fondamentale du CERN depuis sa fondation, et elle demeure au cœur de notre mission et de notre succès continu.\nSi vous êtes prêt à faire partie d'une communauté dynamique et inclusive qui repousse les limites du savoir, le CERN est l'endroit où votre curiosité et vos compétences peuvent prospérer. Faites partie de notre mission de découvrir ce qui est au cœur de l'univers ! S'il vous plaît !\nPlus d'informations sur nous, ici: carriers.cern"
       },
-      "needsRetranslation": true,
       "location": "Geneva, GENEVA, Switzerland",
       "canton": "GE",
       "url": "https://jobs.smartrecruiters.com/CERN/744000166878669-applied-physicist-be-ea-le-2026-180-grap-?oga=true",
@@ -5730,11 +5838,11 @@
     },
     {
       "id": "cern-4596070be75e",
-      "slug": "system-integration-and-commissioning-expert-ep-atl-daq-2026-247-ld-cern-geneva-geneva",
+      "slug": "integrazione-del-sistema-e-esperto-della-commissione-ep-atl-daq-2026-247-ld-cern-geneva-geneva-switzerland",
       "slugByLocale": {
         "en": "system-integration-and-commissioning-expert-ep-atl-daq-2026-247-ld-cern-geneva-geneva",
-        "it": "system-integration-and-commissioning-expert-ep-atl-daq-2026-247-ld-cern-geneva-geneva",
-        "de": "system-integration-and-commissioning-expert-ep-atl-daq-2026-247-ld-cern-geneva-geneva",
+        "it": "integrazione-del-sistema-e-esperto-della-commissione-ep-atl-daq-2026-247-ld-cern-geneva-geneva-switzerland",
+        "de": "experte-fur-systemintegration-und-inbetriebnahme-ep-atl-daq-2026-247-ld-cern-geneva-geneva-switzerland",
         "fr": "system-integration-and-commissioning-expert-ep-atl-daq-2026-247-ld-cern-geneva-geneva"
       },
       "company": "CERN",
@@ -5798,7 +5906,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T23:32:43.705Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.705Z"
+      "firstSeenAt": "2026-12-16T23:32:43.705Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "system-integration-and-commissioning-expert-ep-atl-daq-2026-247-ld-cern-geneva-geneva"
+        ],
+        "de": [
+          "system-integration-and-commissioning-expert-ep-atl-daq-2026-247-ld-cern-geneva-geneva"
+        ]
+      }
     },
     {
       "id": "cern-eaa7a058e1a6",
@@ -5879,7 +5995,7 @@
         "en": "applied-physicist-fcc-ee-and-lep3-sy-rf-br-2026-195-grap-cern-geneva-geneva-switzerland",
         "it": "applied-physicist-fcc-ee-and-lep3-sy-rf-br-2026-195-grap-cern-geneva-geneva-switzerland",
         "de": "applied-physicist-fcc-ee-and-lep3-sy-rf-br-2026-195-grap-cern-geneva-geneva-switzerland",
-        "fr": "applied-physicist-fcc-ee-and-lep3-sy-rf-br-2026-195-grap-cern-geneva-geneva-switzerland"
+        "fr": "medecin-applique-fac-ee-et-lep3-sy-rf-br-2026-195-grap-cern-geneva-geneva-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -5942,14 +6058,19 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T23:32:43.700Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.700Z"
+      "firstSeenAt": "2026-12-16T23:32:43.700Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "applied-physicist-fcc-ee-and-lep3-sy-rf-br-2026-195-grap-cern-geneva-geneva-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-0be3b06d975d",
-      "slug": "technician-electromechanical-equipment-te-msc-ncm-2026-279-grae-cern-geneva-geneva",
+      "slug": "tecnico-apparecchiature-elettromeccaniche-te-msc-ncm-2026-279-grae-cern-geneva-geneva-switzerland",
       "slugByLocale": {
         "en": "technician-electromechanical-equipment-te-msc-ncm-2026-279-grae-cern-geneva-geneva",
-        "it": "technician-electromechanical-equipment-te-msc-ncm-2026-279-grae-cern-geneva-geneva",
+        "it": "tecnico-apparecchiature-elettromeccaniche-te-msc-ncm-2026-279-grae-cern-geneva-geneva-switzerland",
         "de": "technician-electromechanical-equipment-te-msc-ncm-2026-279-grae-cern-geneva-geneva",
         "fr": "technician-electromechanical-equipment-te-msc-ncm-2026-279-grae-cern-geneva-geneva"
       },
@@ -6014,7 +6135,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T23:32:43.697Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.697Z"
+      "firstSeenAt": "2026-12-16T23:32:43.697Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technician-electromechanical-equipment-te-msc-ncm-2026-279-grae-cern-geneva-geneva"
+        ]
+      }
     },
     {
       "id": "cern-af30dd8f889d",
@@ -6167,7 +6293,7 @@
         "en": "state-relations-junior-officer-sr-se-nms-2026-277-grae-cern-geneva-geneva-switzerland",
         "it": "state-relations-junior-officer-sr-se-nms-2026-277-grae-cern-geneva-geneva-switzerland",
         "de": "state-relations-junior-officer-sr-se-nms-2026-277-grae-cern-geneva-geneva-switzerland",
-        "fr": "state-relations-junior-officer-sr-se-nms-2026-277-grae-cern-geneva-geneva-switzerland"
+        "fr": "agent-auxiliaire-charge-des-relations-avec-l-etat-sr-se-nms-2026-277-grae-cern-geneva-geneva-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -6230,7 +6356,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T23:32:43.686Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:32:43.686Z"
+      "firstSeenAt": "2026-12-16T23:32:43.686Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "state-relations-junior-officer-sr-se-nms-2026-277-grae-cern-geneva-geneva-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-342459d0e5e3",
@@ -6330,7 +6461,6 @@
         "de": "Einleitung\nAls Mechanical Design Technical Engineer im Bereich Supraleitende Magnettechnologie werden Sie zum mechanischen Design und zur Entwicklung neuartiger supraleitender Magnete, Demonstratoren, Prototypen und zugehöriger Werkzeuge beitragen. In enger Zusammenarbeit mit Ingenieuren und anderen technischen Spezialisten übersetzen Sie technische Anforderungen und innovative Magnetkonzepte in detaillierte mechanische Entwürfe und praktische Fertigungs- und Montagelösungen.\nSie übernehmen die Verantwortung für die Entwicklung und Optimierung von mechanischen Komponenten und Baugruppen, von ersten Designstudien bis hin zu Prototyping, Fertigung und Montage. Ihre Arbeit wird zu Forschungs- und Entwicklungsaktivitäten für zukünftige Teilchenbeschleuniger beitragen.\nFunktionen\n\n• Entwicklung und Umsetzung mechanischer Konstruktionslösungen für supraleitende Magnetdemonstratoren, Prototypen und zugehörige Werkzeuge, die funktionale und technische Anforderungen in detaillierte Designs umsetzen.\n\n• Erstellen und validieren Sie 3D-CAD-Modelle und detaillierte 2D-Herstellungs- und Montagezeichnungen, um deren technische Konsistenz und Eignung für Fertigung und Montage zu gewährleisten.\n\n• Führen Sie die erforderlichen technischen Bewertungen und Berechnungen durch, die für die mechanische Konstruktion relevant sind, gegebenenfalls in Zusammenarbeit mit anderen technischen Spezialisten.\n\n• Beitrag zur Definition und Optimierung von mechanischen Schnittstellen, Montagekonzepten und Fertigungslösungen unter Berücksichtigung von Integrationsbeschränkungen und praktischen Werkstattanforderungen.\n\n• Befolgen Sie die Herstellung und Montage von Prototypen und Werkzeugen, bieten Sie technische Anleitung und lösen Sie designbezogene Probleme.\n\n• Arbeiten Sie mit Kollegen zusammen, die an mechanischen, elektromagnetischen und anderen Simulationen beteiligt sind, liefern Sie geeignete CAD-Modelle und integrieren Sie relevante Ergebnisse in den Entwurfsprozess.\n\n• Bereiten Sie technische Unterlagen und Spezifikationen vor und tragen Sie zur technischen Definition von Komponenten und Ausrüstung für die Beschaffung bei.\n\n• Verwalten und pflegen Sie CAD-Modelle und die dazugehörige technische Dokumentation in den relevanten Product Lifecycle Management (PLM) Systemen.\n\nBachelor-Abschluss oder gleichwertige einschlägige Erfahrung im Bereich Maschinenbau oder einem verwandten Bereich.\n\nErfahrung:\n\n• Nachgewiesene Erfahrung in der mechanischen Konstruktion und Entwicklung von Komponenten, Ausrüstungen oder mechanischen Baugruppen, vorzugsweise in einer technischen oder F & E-Umgebung.\n\n• Kenntnisse in CATIA oder einer ähnlichen modernen 3D-CAD-Software, einschließlich der Entwicklung komplexer 3D-Modelle und detaillierter 2D-Fertigungs- und Montagezeichnungen.\n\n• Erfahrung in der Übersetzung technischer Anforderungen in mechanische Konstruktionslösungen unter Berücksichtigung von Herstellungsverfahren, Montagebeschränkungen und mechanischen Toleranzen.\n\n• Kenntnisse und praktische Anwendung der mechanischen Dimensionierung und Tolerierung, einschließlich ISO-GPS-Normen.\n\n• Erfahrung mit Product Lifecycle Management (PLM) Systemen und dem Management von technischen Modellen und Zeichnungen (z.B. PLM, Enovia, SmarTeam).\n\n• Wissen über supraleitende Magnetkonstruktion und Technologien wäre ein Gewinn.\nTechnische Kompetenzen:\n\n• Design und Analyse von mechanischen Strukturen.\n\n• Montage von mechanischen Strukturen und Ausrüstung.\n\n• Herstellung von 2D-Zeichnungen und 3D-Modellen.\n\n• Kenntnisse und Anwendung von mechanischen Messtechniken.\n\n• Kenntnisse und Anwendung von Herstellungsmethoden und Arbeitsvorbereitung.\nVerhaltenskompetenzen:\n\n• Arbeiten in Teams: gut in Gruppen arbeiten und sich leicht in ein Team einfügen; vollständig teilnehmen und eine aktive Rolle bei Teamaktivitäten übernehmen.\n\n• Nachweis der Rechenschaftspflicht: gewissenhaft und zuverlässig arbeiten; Versprechen halten.\n\n• Flexibilität demonstrieren: schnelle und einfallsreiche Anpassung an sich verändernde Prioritäten und Anforderungen.\n\n• Lernen und Teilen von Wissen: Wissen und Fachwissen frei und bereitwillig mit anderen teilen; andere coachen, um den Wissenstransfer zu gewährleisten.\nSprachkenntnisse:\nGesprochen und geschrieben Englisch oder Französisch, mit der Verpflichtung, die andere Sprache zu lernen.\n\nFörderfähigkeit und Stichtag:\nVielfalt ist seit ihrer Gründung ein integraler Bestandteil der Mission des CERN und ist ein fester Wert der Organisation. Die Beschäftigung einer vielfältigen Belegschaft ist zentral für unseren Erfolg. Wir begrüßen Bewerbungen aus allen Mitgliedstaaten und assoziierten Mitgliedstaaten.\nDiese freie Stelle wird so schnell wie möglich besetzt, und Anträge sollten uns normalerweise spätestens am 05.01.2027 um 23:59 Uhr MEZ erreichen.\nBeschäftigungsbedingungen\nVertragsart: Befristeter Vertrag (5 Jahre). Unter bestimmten Bedingungen können Inhaber von befristeten Verträgen eine unbefristete Position beantragen.\nArbeitszeit: 40 Stunden pro Woche\nArbeitsplatzflexibilität: Vollständig vor Ort\nDiese Position umfasst:\n\n• Ein gültiger Führerschein.\n\n• Bereitschaftsdienst, wenn es nach den Bedürfnissen der Organisation erforderlich ist.\nJob Grade: 4-5\nBerufsbezeichnung: TE-MSC-SMT-2026-241-LD\nArbeitsgebiet: Maschinenbau\nBenchmark Job Title: Maschinenbauingenieur\n\nGlobale Vorteile\n\n• Ein wettbewerbsfähiges Gehalt (steuerfrei), das im Einklang mit Ihrer jahrelangen relevanten Erfahrung steigt.\n\n• 30 Tage bezahlter Urlaub pro Jahr plus 2 Wochen jährliche Schließung.\n\n• Deckung durch die umfassende Krankenversicherung des CERN (für Sie, Ihren Ehepartner und Ihre Kinder) und die Mitgliedschaft in der CERN-Pensionskasse.\n\n• Familien-, Kinder- und Säuglingszulagen, abhängig von Ihren individuellen Umständen.\n\n• Ein Umzugspaket (Installationszuschuss, Umzug, Reisekosten) abhängig von Ihren individuellen Umständen.\n\n• Möglichkeit, Ihren Vertrag bis zu 8 Jahre zu verlängern + Anspruch auf unbefristete Vertragsdauer.\nÜberblick über CERN - Entdecken Sie eine Welt, in der das Unmögliche möglich gemacht wird!\nBei CERN, der Europäischen Organisation für Kernforschung, erweitern wir die Grenzen von Wissenschaft und Technologie. Unsere bahnbrechende Arbeit bringt nicht nur Physiker, sondern auch eine Vielzahl von Fachleuten aus den Bereichen Ingenieurwesen, Technik, Wissenschaft und Verwaltung zusammen. Gemeinsam fördern wir ein Umfeld, in dem Innovation und Zusammenarbeit gedeihen.\nJeden Tag stehen wir vor spannenden neuen Herausforderungen und Möglichkeiten, einen Beitrag zur Spitzenforschung zu leisten, die unser Verständnis des Universums prägt. Wir begegnen diesen Herausforderungen durch die vielfältigen Perspektiven in unseren Teams, stellen sicher, dass jeder Beitrag wertgeschätzt wird und fördern unser gemeinsames Gefühl von Inklusion und Zweck. Vielfalt ist seit ihrer Gründung ein zentraler Wert des CERN und bleibt für unsere Mission und unseren anhaltenden Erfolg von zentraler Bedeutung.\nWenn Sie bereit sind, Teil einer dynamischen, integrativen Gemeinschaft zu sein, die die Grenzen des Wissens überschreitet, ist CERN der Ort, an dem Ihre Neugier und Ihre Fähigkeiten gedeihen können. Seien Sie Teil unserer Mission, das aufzudecken, was im Herzen des Universums liegt! TEIL!\nMehr Informationen über uns, hier: careers.cern",
         "fr": "Présentation\nEn tant qu'ingénieur technique en conception mécanique dans la section Technologie de l'aimant supraconducteur, vous contribuerez à la conception mécanique et au développement de nouveaux aimants supraconducteurs, démonstrateurs, prototypes et outils associés. En étroite collaboration avec des ingénieurs et d'autres spécialistes techniques, vous traduireez les exigences techniques et les concepts d'aimant innovants en conceptions mécaniques détaillées et en solutions pratiques de fabrication et d'assemblage.\nVous assumerez la responsabilité du développement et de l'optimisation des composants mécaniques et des assemblages, des études de conception initiales jusqu'au prototypage, à la fabrication et au montage. Vos travaux contribueront aux activités de recherche et de développement pour les futurs accélérateurs de particules.\nFonctions\n\n• Développer et mettre en œuvre des solutions de conception mécanique pour les démonstrateurs d'aimants supraconducteurs, les prototypes et les outils associés, transformant les exigences fonctionnelles et techniques en conceptions détaillées.\n\n• Produire et valider des modèles CAO 3D et des dessins détaillés de fabrication et d'assemblage 2D, assurant leur cohérence technique et leur aptitude à la fabrication et au montage.\n\n• Effectuer les évaluations techniques et les calculs nécessaires pour la conception mécanique, en collaboration avec d'autres spécialistes techniques, le cas échéant.\n\n• Contribuer à la définition et à l'optimisation des interfaces mécaniques, des concepts d'assemblage et des solutions de fabrication, en tenant compte des contraintes d'intégration et des exigences pratiques des ateliers.\n\n• Suivre la fabrication et l'assemblage de prototypes et d'outils, fournir des conseils techniques et résoudre les problèmes liés à la conception.\n\n• Collaborer avec les collègues impliqués dans les simulations mécaniques, électromagnétiques et autres, fournir des modèles CAO appropriés et intégrer les résultats pertinents dans le processus de conception.\n\n• Préparer la documentation technique et les spécifications, et contribuer à la définition technique des composants et du matériel pour l'approvisionnement.\n\n• Gérer et tenir à jour les modèles CAO et la documentation technique connexe dans les systèmes de gestion du cycle de vie des produits.\n\nBaccalauréat ou expérience pertinente équivalente dans le domaine du génie mécanique ou un domaine connexe.\n\nExpérience :\n\n• Expérience démontrée dans la conception mécanique et le développement de composants, d'équipements ou d'ensembles mécaniques, de préférence dans un environnement technique ou de R-D.\n\n• Connaissance de CATIA ou d'un logiciel CAO 3D moderne similaire, incluant le développement de modèles 3D complexes et des dessins détaillés de fabrication et d'assemblage 2D.\n\n• Expérience dans la traduction des exigences techniques en solutions de conception mécanique, en tenant compte des méthodes de fabrication, des contraintes d'assemblage et des tolérances mécaniques.\n\n• Connaissance et application pratique des dimensions mécaniques et du tolérance, y compris les normes ISO-GPS.\n\n• Expérience des systèmes de gestion du cycle de vie des produits et de la gestion des modèles et dessins d'ingénierie (p. ex. PLM, Enovia, SmarTeam).\n\n• La connaissance de la construction d'aimants supraconducteurs et des technologies serait un atout.\nCompétences techniques:\n\n• Conception et analyse des structures mécaniques.\n\n• Assemblage de structures et d'équipements mécaniques.\n\n• Production de dessins 2D et de modèles 3D.\n\n• Connaissance et application des techniques de mesure mécanique.\n\n• Connaissance et application des méthodes de fabrication et préparation du travail.\nCompétences comportementales :\n\n• Travailler en équipe : bien travailler en groupe et s'intégrer facilement dans une équipe; participer pleinement et jouer un rôle actif dans les activités de l'équipe.\n\n• Démontrer la responsabilité : travailler consciencieusement et de manière fiable; tenir les promesses.\n\n• Démontrer la souplesse : s'adapter rapidement et avec ressources à l'évolution des priorités et des besoins.\n\n• Apprentissage et partage des connaissances : partage des connaissances et de l'expertise librement et volontairement avec les autres; coaching des autres pour assurer le transfert des connaissances.\nCompétences linguistiques :\nParlé et écrit anglais ou français, avec un engagement à apprendre l'autre langue.\n\nAdmissibilité et date de clôture:\nLa diversité fait partie intégrante de la mission du CERN depuis sa fondation et constitue une valeur établie pour l'Organisation. Notre réussite repose sur l'emploi d'une main-d'oeuvre diversifiée. Nous accueillons favorablement les candidatures de tous les États membres et États membres associés .\nCette vacance sera comblée dès que possible, et les candidatures devraient normalement nous parvenir au plus tard le 05.01.2027 à 23:59 CET .\nConditions d'emploi\nType de contrat: Contrat à durée limitée (5 ans). Sous réserve de certaines conditions, les titulaires de contrats à durée limitée peuvent demander un poste indéfini.\nHeures de travail: 40 heures par semaine\nFlexibilité de l'emploi : Entièrement sur place\nCette position implique:\n\n• Un permis de conduire valide.\n\n• Obligation de disponibilité, lorsque les besoins de l ' Organisation l ' exigent.\nNiveau d'emploi: 4-5\nRéférence professionnelle: TE-MSC-SMT-2026-241-LD\nDomaine de travail: Génie mécanique\nTitre du poste-repère: Ingénieur technique mécanique\n\nAvantages globaux\n\n• Un salaire compétitif (sans impôt), en hausse en fonction de vos années d'expérience pertinente.\n\n• 30 jours de congé payé par an plus 2 semaines de fermeture annuelle.\n\n• Couverture par le régime complet d'assurance maladie du CERN (pour vous-même, votre conjoint et vos enfants) et affiliation à la caisse de retraite du CERN.\n\n• Allocations mensuelles pour la famille, l'enfant et l'enfant selon votre situation personnelle.\n\n• Un forfait de réinstallation (subvention d'installation, déménagement, frais de déplacement) selon votre situation personnelle.\n\n• Possibilité de prolonger votre contrat jusqu'à 8 ans + éligibilité à un contrat de durée indéterminée.\nAperçu du CERN - Découvrez un monde où l'impossible est rendu possible !\nAu CERN, l'Organisation européenne pour la recherche nucléaire, nous repoussons les frontières de la science et de la technologie. Notre travail novateur rassemble non seulement des physiciens, mais aussi un large éventail de professionnels des domaines de l'ingénierie, technique, scientifique et administratif. Ensemble, nous favorisons un environnement où l'innovation et la collaboration prospèrent.\nChaque jour, nous faisons face à de nouveaux défis passionnants et à de nouvelles occasions de contribuer à la recherche de pointe qui façonne notre compréhension de l'univers. Nous relevons ces défis grâce aux diverses perspectives au sein de nos équipes, en veillant à ce que chaque contribution soit valorisée et à ce que notre sens commun de l'inclusion et de l'objectif soit déterminé. La diversité est une valeur fondamentale du CERN depuis sa fondation, et elle demeure au cœur de notre mission et de notre succès continu.\nSi vous êtes prêt à faire partie d'une communauté dynamique et inclusive qui repousse les limites du savoir, le CERN est l'endroit où votre curiosité et vos compétences peuvent prospérer. Faites partie de notre mission de découvrir ce qui est au cœur de l'univers ! S'il vous plaît !\nPlus d'informations sur nous, ici: carriers.cern"
       },
-      "needsRetranslation": true,
       "location": "Geneva, GENEVA, Switzerland",
       "canton": "GE",
       "url": "https://jobs.smartrecruiters.com/CERN/744000167401925-mechanical-design-technical-engineer-te-msc-smt-2026-241-ld-?oga=true",
@@ -6555,7 +6685,6 @@
         "de": "Einleitung:\nAls Angewandter Physiker treten Sie der ATLAS-Computing-Sektion bei, die für die Entwicklung, den Betrieb, die Wartung und zukünftige Upgrades der Tier-0- und Rucio-Datenverarbeitungs- / Managementsysteme für das ATLAS-Experiment verantwortlich ist. Sie sind verantwortlich für die Wartung, den Betrieb und die Weiterentwicklung des ATLAS Tier-0-Systems, die Überwachung aller Aspekte der zentralen Datenverarbeitung für das ATLAS-Experiment und die Bereitstellung hochwertiger Datenprodukte für die Analyse und Suche nach neuen Entdeckungen.\nDie ATLAS Tier-0 ist die zentrale Drehscheibe der ATLAS Offline-Computing-Infrastruktur, die für die zeitnahe Rekonstruktion, Registrierung und Archivierung von rohen Detektordaten sowie deren Verteilung an Tier-1- und Tier-2-Zentren weltweit verantwortlich ist. Es unterstützt auch wesentliche Datenaufbereitungsaktivitäten, einschließlich Detektorkalibrierung, Ausrichtung und Datenqualitätsüberwachung.\nSeine entscheidende Rolle in der ATLAS-Datenverarbeitungskette erfordert einen zuverlässigen, kontinuierlichen Betrieb, eine schnelle Problemlösung und flexible Unterstützung, um die sich entwickelnden Bedürfnisse des Experiments und seiner Kunden und Benutzer zu erfüllen.\nFunktionen:\n\n• Nehmen Sie als Teil eines kleinen Expertenteams eine führende Rolle beim Betrieb, der Wartung und der Weiterentwicklung des Tier-0-Systems ein, um die Anforderungen des ATLAS-Experiments zu erfüllen, mit dem Ziel, der Physikgemeinschaft Daten von ausgezeichneter Qualität zu liefern. Dazu gehört auch der Beitrag zu allen operativen Aspekten der zentralen Tier-0-Datenverarbeitung und -verarbeitung.\n\n• Engagieren Sie sich mit einer breiten und vielfältigen Gemeinschaft von Stakeholdern und Kunden (einschließlich CERN IT und ATLAS Trigger / DAQ, Software und Computing, Datenvorbereitung, Physik und Detektoren), um ihre Datenverarbeitungsanforderungen zu verstehen und sie in Lösungen zu übersetzen, die im Tier-0-System implementiert sind.\n\n• Beitrag zur Wartung und Entwicklung der Tier-0-Software-Suite als Reaktion auf sich ändernde Anforderungen sowie zur Entwicklung von Anwendungen, Tools und Schnittstellen, die den Betrieb unterstützen.\n\n• Übernehmen Sie eine führende Rolle bei der Vorbereitung und Inbetriebnahme des Tier-0-Systems für die HL-LHC-Ära. Dazu gehören Aktivitäten wie die Inbetriebnahme von Kalibrierungs- und Ausrichtungsworkflows für die neuen oder aufgerüsteten Detektoren, die Implementierung neuer Datenverarbeitungs- und Datenmanagementstrategien (mit CERN IT, Trigger/DAQ, Rucio), die Erkundung möglicher Synergien mit dem ATLAS Grid Production System sowie die Entwicklung und Inbetriebnahme innovativer Workflows zur Optimierung der Nutzung von Rechenressourcen (CPU, Speicher, Speicher).\n\nMaster-Abschluss oder PhD oder gleichwertige einschlägige Erfahrung im Bereich der Large-Scale Computing-System Operations / Physik, Datenverarbeitung oder einem verwandten Bereich.\nErfahrung:\n\n• Erfahrung in der Entwicklung und dem Betrieb von großtechnischen Datenverarbeitungssystemen für wissenschaftliche Experimente oder in vergleichbaren industriellen Umgebungen.\n\n• Erfahrung in der Unterstützung einer vielfältigen Gemeinschaft von Interessengruppen, einschließlich der Priorisierung und Abwägung konkurrierender Anforderungen.\n\n• Bewährte Kenntnisse in Python, SQL-basierten Datenbanken und Git zur Versionskontrolle.\n\n• Vertrautheit mit Web-Interface-Entwicklungstechnologien (HTML, JavaScript und CSS), einschließlich Backend-Frameworks.\n\n• Die Kenntnis der Kalibrieranforderungen und Verfahren für Experimente in der Teilchenphysik wäre von Vorteil.\n\n• Das Verständnis von Konfigurationsmanagement- und Orchestrierungstools (z. B. Puppet und Kubernetes) wird als Vorteil angesehen.\nTechnische Kompetenzen:\n\n• Architektur und Design von IKT-Systemen: insbesondere von physikalischen Datenverarbeitungs- und Analyserahmen.\n\n• Überprüfung und Optimierung von IKT-Architekturen und -Designs.\n\n• Simulation, Design und Entwicklung von Datenverarbeitungs- und Analyse-Workflows.\n\n• Konzeption, Gestaltung und Entwicklung von Benutzererfahrungen und -schnittstellen.\n\n• Entwicklung von Anwendungssoftware.\nVerhaltenskompetenzen:\n\n• Ergebnisse erzielen: einen strukturierten und organisierten Ansatz für die Arbeit; in der Lage sein, Prioritäten zu setzen und Aufgaben unter Berücksichtigung der Ergebnisse zu planen.\n\n• Effektiv kommunizieren: einen proaktiven Ansatz zur Lösung von Differenzen demonstrieren; Konfliktfragen konstruktiv angehen.\n\n• Nachweis der Rechenschaftspflicht: gewissenhaft und zuverlässig arbeiten; Versprechen halten.\n\n• Probleme lösen: Komplexe Probleme lösen, indem sie in überschaubare Komponenten zerlegt werden.\n\n• Arbeiten in Teams: Aufbau und Pflege konstruktiver und effektiver Arbeitsbeziehungen.\nSprachkenntnisse:\n\n• Englisch gesprochen und geschrieben, mit der Verpflichtung, Französisch zu lernen.\n\nFörderfähigkeit und Stichtag:\nVielfalt ist seit ihrer Gründung ein integraler Bestandteil der Mission des CERN und ist ein fester Wert der Organisation. Die Beschäftigung einer vielfältigen Belegschaft ist zentral für unseren Erfolg. Wir begrüßen Bewerbungen aus allen Mitgliedstaaten und assoziierten Mitgliedstaaten.\nDiese freie Stelle wird so schnell wie möglich besetzt, und Anträge sollten uns normalerweise spätestens bis zum 22.12.2026 um 23:59 Uhr MEZ erreichen.\nBeschäftigungsbedingungen:\nVertragsart: Befristeter Vertrag (5 Jahre). Unter bestimmten Bedingungen können Inhaber von befristeten Verträgen eine unbefristete Position beantragen.\nArbeitszeit: 40 Stunden pro Woche\nArbeitsplatzflexibilität: Hybrid\nDiese Position umfasst:\n\n• Arbeiten in den Nächten, Sonntagen und offiziellen Feiertagen, wenn es die Bedürfnisse der Organisation erfordern.\n\n• Bereitschaftsdienst, wenn es nach den Bedürfnissen der Organisation erforderlich ist.\nJob Grade: 6-7\nBerufsbezeichnung: EP-ATL-CO-2026-226-LD\nArbeitsgebiet: Angewandte Physik\nBenchmark Job Titel: Angewandter Physiker\n\nGlobale Vorteile\n\n• Ein wettbewerbsfähiges Gehalt (steuerfrei), das im Einklang mit Ihrer jahrelangen relevanten Erfahrung steigt.\n\n• 30 Tage bezahlter Urlaub pro Jahr plus 2 Wochen jährliche Schließung.\n\n• Deckung durch die umfassende Krankenversicherung des CERN (für Sie, Ihren Ehepartner und Ihre Kinder) und die Mitgliedschaft in der CERN-Pensionskasse.\n\n• Familien-, Kinder- und Säuglingszulagen, abhängig von Ihren individuellen Umständen.\n\n• Ein Umzugspaket (Installationszuschuss, Umzug, Reisekosten) abhängig von Ihren individuellen Umständen.\n\n• Möglichkeit, Ihren Vertrag bis zu 8 Jahre zu verlängern + Anspruch auf unbefristete Vertragsdauer.\nÜberblick über CERN - Entdecken Sie eine Welt, in der das Unmögliche möglich gemacht wird!\nBei CERN, der Europäischen Organisation für Kernforschung, erweitern wir die Grenzen von Wissenschaft und Technologie. Unsere bahnbrechende Arbeit bringt nicht nur Physiker zusammen, sondern auch eine Vielzahl von Fachleuten aus den Bereichen Ingenieurwesen, Technik, Wissenschaft und Verwaltung. Gemeinsam fördern wir ein Umfeld, in dem Innovation und Zusammenarbeit gedeihen.\nJeden Tag stehen wir vor spannenden neuen Herausforderungen und Möglichkeiten, einen Beitrag zur Spitzenforschung zu leisten, die unser Verständnis des Universums prägt. Wir begegnen diesen Herausforderungen durch die vielfältigen Perspektiven in unseren Teams, stellen sicher, dass jeder Beitrag wertgeschätzt wird und fördern unser gemeinsames Gefühl von Inklusion und Zweck. Vielfalt ist seit ihrer Gründung ein zentraler Wert des CERN und bleibt für unsere Mission und unseren anhaltenden Erfolg von zentraler Bedeutung.\nWenn Sie bereit sind, Teil einer dynamischen, integrativen Gemeinschaft zu sein, die die Grenzen des Wissens überschreitet, ist CERN der Ort, an dem Ihre Neugier und Ihre Fähigkeiten gedeihen können. Seien Sie Teil unserer Mission, das aufzudecken, was im Herzen des Universums liegt! TEIL!\nMehr Informationen über uns, hier: careers.cern",
         "fr": "Introduction:\nEn tant que Physicien Appliquée, vous rejoindrez la Section Informatique ATLAS, qui est responsable du développement, de l'exploitation, de la maintenance et des mises à niveau futures des systèmes de traitement/gestion des données Tier-0 et Rucio pour l'expérience ATLAS. Vous serez en charge de la maintenance, du fonctionnement et de l'évolution du système Tier-0 ATLAS, de la supervision de tous les aspects du traitement et du traitement centraux des données pour l'expérience ATLAS, et de la fourniture aux physiciens ATLAS de produits de données de haute qualité pour l'analyse et la recherche de nouvelles découvertes.\nLe Tier-0 d'ATLAS est le centre central de l'infrastructure informatique hors ligne d'ATLAS, responsable de la reconstruction rapide, de l'enregistrement et de l'archivage des données brutes de détecteurs, ainsi que de sa distribution aux centres Tier-1 et Tier-2 dans le monde entier. Il soutient également les activités essentielles de préparation des données, notamment l'étalonnage des détecteurs, l'alignement et la surveillance de la qualité des données.\nSon rôle essentiel dans la chaîne de traitement de données ATLAS exige un fonctionnement fiable, continu, une résolution rapide des problèmes et un soutien souple pour répondre aux besoins en évolution de l'Expérience et de ses clients et utilisateurs.\nFonctions:\n\n• Prendre un rôle de premier plan, dans le cadre d'une petite équipe d'experts, dans l'exploitation, la maintenance et l'évolution du système Tier-0 pour répondre aux besoins de l'expérience ATLAS, dans le but de fournir à la communauté physique des données d'excellente qualité. Cela inclut la contribution à tous les aspects opérationnels du traitement et du traitement des données de niveau 0 central.\n\n• Faire appel à une vaste et diversifiée communauté d'intervenants et de clients (y compris le CERN IT et les communautés ATLAS Trigger/DAQ, Software and Computing, Data Preparation, Physics and Detector) pour comprendre leurs besoins en traitement des données et les traduire en solutions mises en œuvre dans le système Tier-0.\n\n• Contribuer à la maintenance et au développement de la suite logicielle Tier-0 en réponse à l'évolution des besoins, ainsi qu'au développement d'applications, d'outils et d'interfaces qui soutiennent son fonctionnement.\n\n• Jouer un rôle de premier plan dans la préparation et la mise en service du système Tier-0 pour l'ère HL-LHC. Cela comprend des activités telles que la mise en service de workflows d'étalonnage et d'alignement pour les nouveaux détecteurs ou les détecteurs améliorés; la mise en œuvre de nouvelles stratégies de traitement et de gestion des données (avec CERN IT, Trigger/DAQ, Rucio); l'exploration de synergies possibles avec le système de production de grilles ATLAS; et le développement et la mise en service de workflows innovants pour optimiser l'utilisation des ressources informatiques (CPU, mémoire, stockage).\n\nMaîtrise ou doctorat ou expérience équivalente pertinente dans le domaine de l'informatique à grande échelle-exploitation du système / physique, traitement des données ou un domaine connexe.\nExpérience :\n\n• Expérience dans le développement et le fonctionnement de systèmes de traitement de données à grande échelle pour des expériences scientifiques ou dans des environnements industriels comparables.\n\n• Expérience de soutien à une communauté diversifiée d'intervenants, y compris l'établissement de priorités et l'équilibre des exigences concurrentes.\n\n• Compétence éprouvée dans les bases de données Python, SQL et Git pour le contrôle des versions.\n\n• Familiarité avec les technologies de développement d'interface web (HTML, JavaScript et CSS), y compris les cadres de backend.\n\n• La connaissance des exigences et des procédures d'étalonnage pour les expériences de physique des particules serait un avantage.\n\n• La compréhension des outils de gestion de configuration et d'orchestration (p. ex. Puppet et Kubernetes) est considérée comme un avantage.\nCompétences techniques:\n\n• Architecture et conception des systèmes TIC: en particulier des cadres de traitement et d'analyse des données de physique.\n\n• Vérification et optimisation des architectures et des conceptions TIC.\n\n• Simulation, conception et développement des processus de traitement et d'analyse des données.\n\n• Conception, conception et développement d'expériences et d'interfaces utilisateur.\n\n• Développement de logiciels d'application.\nCompétences comportementales :\n\n• Atteindre des résultats: avoir une approche structurée et organisée du travail; être en mesure de fixer des priorités et de planifier des tâches en tenant compte des résultats.\n\n• Communiquer efficacement : démontrer une approche proactive pour résoudre les différends; aborder les questions de conflit de façon constructive.\n\n• Démontrer la responsabilité : travailler consciencieusement et de manière fiable; tenir les promesses.\n\n• Résoudre les problèmes : résoudre les problèmes complexes en les décomposant en composants gérables.\n\n• Travailler en équipe : établir et maintenir des relations de travail constructives et efficaces.\nCompétences linguistiques :\n\n• Anglais parlé et écrit, avec un engagement à apprendre le français.\n\nAdmissibilité et date de clôture:\nLa diversité fait partie intégrante de la mission du CERN depuis sa fondation et constitue une valeur établie pour l'Organisation. Notre réussite repose sur l'emploi d'une main-d'oeuvre diversifiée. Nous accueillons favorablement les candidatures de tous les États membres et États membres associés .\nCe poste sera pourvu dès que possible, et les candidatures devraient normalement nous parvenir au plus tard le 22.12.2026 à 23:59 CET.\nConditions d'emploi:\nType de contrat: Contrat à durée limitée (5 ans). Sous réserve de certaines conditions, les titulaires de contrats à durée limitée peuvent demander un emploi pour une durée indéterminée.\nHeures de travail: 40 heures par semaine\nFlexibilité de l'emploi : hybride\nCette position implique:\n\n• Travailler pendant les nuits, les dimanches et les jours fériés officiels, lorsque les besoins de l ' Organisation l ' exigent.\n\n• Obligation de disponibilité, lorsque les besoins de l ' Organisation l ' exigent.\nNiveau d'emploi: 6-7\nRéférence professionnelle: EP-ATL-CO-2026-226-LD\nDomaine de travail: Physique appliquée\nTitre du poste-repère : Médecin appliqué\n\nAvantages globaux\n\n• Un salaire concurrentiel (sans impôt), en hausse en fonction de vos années d'expérience pertinente.\n\n• 30 jours de congé payé par an plus 2 semaines de fermeture annuelle.\n\n• Couverture par le régime général d'assurance maladie du CERN (pour vous-même, votre conjoint et vos enfants) et affiliation à la Caisse de retraite du CERN.\n\n• Allocations mensuelles pour la famille, l'enfant et l'enfant selon votre situation personnelle.\n\n• Un forfait de réinstallation (subvention d'installation, déménagement, frais de déplacement) selon votre situation personnelle.\n\n• Possibilité de prolonger votre contrat jusqu'à 8 ans + éligibilité à un contrat de durée indéterminée.\nAperçu du CERN - Découvrez un monde où l'impossible est rendu possible !\nAu CERN, l'Organisation européenne pour la recherche nucléaire, nous repoussons les frontières de la science et de la technologie. Notre travail novateur rassemble non seulement des physiciens, mais aussi des professionnels de l'ingénierie, de la technique, de la science et de l'administration. Ensemble, nous favorisons un environnement où l'innovation et la collaboration prospèrent.\nChaque jour, nous faisons face à de nouveaux défis passionnants et à de nouvelles occasions de contribuer à la recherche de pointe qui façonne notre compréhension de l'univers. Nous relevons ces défis grâce aux diverses perspectives au sein de nos équipes, en veillant à ce que chaque contribution soit valorisée et à ce que notre sens commun de l'inclusion et de l'objectif soit déterminé. La diversité est une valeur fondamentale du CERN depuis sa fondation, et elle demeure au cœur de notre mission et de notre succès continu.\nSi vous êtes prêt à faire partie d'une communauté dynamique et inclusive qui repousse les limites du savoir, le CERN est l'endroit où votre curiosité et vos compétences peuvent prospérer. Faites partie de notre mission de découvrir ce qui est au cœur de l'univers ! S'il vous plaît !\nPlus d'informations sur nous, ici: carriers.cern"
       },
-      "needsRetranslation": true,
       "location": "Geneva, GENEVA, Switzerland",
       "canton": "GE",
       "url": "https://jobs.smartrecruiters.com/CERN/744000167483039-applied-physicist-atlas-tier-0-operations-and-coordination-ep-atl-co-2026-226-ld-?oga=true",

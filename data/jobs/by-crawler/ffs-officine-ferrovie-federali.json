@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "sbb-d41e69a0ff78",
-      "slug": "fachspezialist-in-schaden-ffs-officine-ferrovie-federali-ostermundigen",
+      "slug": "specialista-sinistri-ffs-officine-ferrovie-federali-ostermundigen",
       "slugByLocale": {
-        "it": "fachspezialist-in-schaden-ffs-officine-ferrovie-federali-ostermundigen",
-        "en": "fachspezialist-in-schaden-ffs-officine-ferrovie-federali-ostermundigen",
+        "it": "specialista-sinistri-ffs-officine-ferrovie-federali-ostermundigen",
+        "en": "claims-specialist-ffs-officine-ferrovie-federali-ostermundigen",
         "de": "fachspezialist-in-schaden-ffs-officine-ferrovie-federali-ostermundigen",
-        "fr": "fachspezialist-in-schaden-ffs-officine-ferrovie-federali-ostermundigen"
+        "fr": "specialiste-des-sinistres-ffs-officine-ferrovie-federali-ostermundigen"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -81,7 +81,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/fachspezialist-in-schaden/acdda2db-d7fe-4c96-85b6-d4cb1132cb37",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.607Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -103,16 +102,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T23:10:54.607Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.607Z"
+      "firstSeenAt": "2026-12-16T23:10:54.607Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-schaden-ffs-officine-ferrovie-federali-ostermundigen"
+        ],
+        "en": [
+          "fachspezialist-in-schaden-ffs-officine-ferrovie-federali-ostermundigen"
+        ],
+        "fr": [
+          "fachspezialist-in-schaden-ffs-officine-ferrovie-federali-ostermundigen"
+        ]
+      }
     },
     {
       "id": "sbb-9d83aa3e308a",
-      "slug": "schienentaxateur-in-ffs-officine-ferrovie-federali-hagendorf",
+      "slug": "perito-a-ferroviario-a-ffs-officine-ferrovie-federali-hagendorf",
       "slugByLocale": {
-        "it": "schienentaxateur-in-ffs-officine-ferrovie-federali-hagendorf",
-        "en": "schienentaxateur-in-ffs-officine-ferrovie-federali-hagendorf",
+        "it": "perito-a-ferroviario-a-ffs-officine-ferrovie-federali-hagendorf",
+        "en": "rail-infrastructure-valuer-ffs-officine-ferrovie-federali-hagendorf",
         "de": "schienentaxateur-in-ffs-officine-ferrovie-federali-hagendorf",
-        "fr": "schienentaxateur-in-ffs-officine-ferrovie-federali-hagendorf"
+        "fr": "expert-e-en-evaluation-ferroviaire-ffs-officine-ferrovie-federali-hagendorf"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -183,7 +193,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/schienentaxateur-in/6aaf8914-f0d8-442f-ba34-8ed826fdd753",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:55.845Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -205,16 +214,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T23:10:55.845Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:55.845Z"
+      "firstSeenAt": "2026-12-16T23:10:55.845Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schienentaxateur-in-ffs-officine-ferrovie-federali-hagendorf"
+        ],
+        "en": [
+          "schienentaxateur-in-ffs-officine-ferrovie-federali-hagendorf"
+        ],
+        "fr": [
+          "schienentaxateur-in-ffs-officine-ferrovie-federali-hagendorf"
+        ]
+      }
     },
     {
       "id": "sbb-3a7327411b54",
-      "slug": "cyber-security-architekt-rollmaterial-m-w-d-ffs-officine-ferrovie-federali-bern",
+      "slug": "cyber-security-architect-rolling-stock-m-f-d-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "cyber-security-architekt-rollmaterial-m-w-d-ffs-officine-ferrovie-federali-bern",
+        "it": "cyber-security-architect-rolling-stock-m-f-d-ffs-officine-ferrovie-federali-bern",
         "en": "cyber-security-architekt-rollmaterial-m-w-d-ffs-officine-ferrovie-federali-bern",
         "de": "cyber-security-architekt-rollmaterial-m-w-d-ffs-officine-ferrovie-federali-bern",
-        "fr": "cyber-security-architekt-rollmaterial-m-w-d-ffs-officine-ferrovie-federali-bern"
+        "fr": "cyber-security-architect-rolling-stock-h-f-d-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -311,16 +331,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T23:10:54.505Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.505Z"
+      "firstSeenAt": "2026-12-16T23:10:54.505Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cyber-security-architekt-rollmaterial-m-w-d-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "cyber-security-architekt-rollmaterial-m-w-d-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-326c166b5586",
-      "slug": "bauingenieur-in-come-responsabile-di-progetto-bruckenbau-ffs-officine-ferrovie-federali-bern",
+      "slug": "ingegnere-civile-come-capo-progetto-nella-costruzione-di-ponti-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "bauingenieur-in-come-responsabile-di-progetto-bruckenbau-ffs-officine-ferrovie-federali-bern",
-        "en": "bauingenieur-in-als-projektleiter-in-bruckenbau-ffs-officine-ferrovie-federali-bern",
+        "it": "ingegnere-civile-come-capo-progetto-nella-costruzione-di-ponti-ffs-officine-ferrovie-federali-bern",
+        "en": "civil-engineer-as-bridge-construction-project-manager-ffs-officine-ferrovie-federali-bern",
         "de": "bauingenieur-in-als-projektleiter-in-bruckenbau-ffs-officine-ferrovie-federali-bern",
-        "fr": "bauingenieur-in-als-projektleiter-in-bruckenbau-ffs-officine-ferrovie-federali-bern"
+        "fr": "ingenieur-e-civil-e-en-tant-que-chef-fe-de-projet-dans-la-construction-de-ponts-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -391,14 +419,21 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/bauingenieur-in-als-projektleiter-in-brueckenbau/9d572366-3b8d-477a-bfb6-b5a7ff276915",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.254Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "bauingenieur-in-als-projektleiter-in-bruckenbau-ffs-officine-ferrovie-federali-bern",
+          "bauingenieur-in-come-responsabile-di-progetto-bruckenbau-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "bauingenieur-in-als-projektleiter-in-bruckenbau-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
           "bauingenieur-in-als-projektleiter-in-bruckenbau-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
-        "bauingenieur-in-als-projektleiter-in-bruckenbau-ffs-officine-ferrovie-federali-bern"
+        "bauingenieur-in-als-projektleiter-in-bruckenbau-ffs-officine-ferrovie-federali-bern",
+        "bauingenieur-in-come-responsabile-di-progetto-bruckenbau-ffs-officine-ferrovie-federali-bern"
       ],
       "salaryMin": 113000,
       "salaryMax": 192000,
@@ -425,12 +460,12 @@
     },
     {
       "id": "sbb-d9f66ab79bba",
-      "slug": "bauingenieur-in-come-responsabile-di-progetto-genio-civile-con-schwerpunkt-wasserbau-ffs-officine-ferrovie-federali-bern",
+      "slug": "ingegnere-civile-come-capo-progetto-nel-settore-dell-ingegneria-civile-con-specializzazione-in-ingegneria-idraulica-ffs",
       "slugByLocale": {
-        "it": "bauingenieur-in-come-responsabile-di-progetto-genio-civile-con-schwerpunkt-wasserbau-ffs-officine-ferrovie-federali-bern",
-        "en": "bauingenieur-in-als-projektleiter-in-tiefbau-mit-schwerpunkt-wasserbau-ffs-officine-ferrovie-federali-bern",
+        "it": "ingegnere-civile-come-capo-progetto-nel-settore-dell-ingegneria-civile-con-specializzazione-in-ingegneria-idraulica-ffs",
+        "en": "civil-engineer-as-civil-engineering-project-manager-with-a-focus-on-hydraulic-engineering-ffs-officine-ferrovie-federali",
         "de": "bauingenieur-in-als-projektleiter-in-tiefbau-mit-schwerpunkt-wasserbau-ffs-officine-ferrovie-federali-bern",
-        "fr": "bauingenieur-in-als-projektleiter-in-tiefbau-mit-schwerpunkt-wasserbau-ffs-officine-ferrovie-federali-bern"
+        "fr": "ingenieur-e-civil-e-en-tant-que-chef-fe-de-projet-en-genie-civil-avec-specialisation-en-genie-hydraulique-ffs-officine"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -496,14 +531,21 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/bauingenieur-in-als-projektleiter-in-tiefbau-mit-schwerpunkt-wasserbau/8d934956-b2e5-49b3-a62d-347c6f36d49c",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.254Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "bauingenieur-in-als-projektleiter-in-tiefbau-mit-schwerpunkt-wasserbau-ffs-officine-ferrovie-federali-bern",
+          "bauingenieur-in-come-responsabile-di-progetto-genio-civile-con-schwerpunkt-wasserbau-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "bauingenieur-in-als-projektleiter-in-tiefbau-mit-schwerpunkt-wasserbau-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
           "bauingenieur-in-als-projektleiter-in-tiefbau-mit-schwerpunkt-wasserbau-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
-        "bauingenieur-in-als-projektleiter-in-tiefbau-mit-schwerpunkt-wasserbau-ffs-officine-ferrovie-federali-bern"
+        "bauingenieur-in-als-projektleiter-in-tiefbau-mit-schwerpunkt-wasserbau-ffs-officine-ferrovie-federali-bern",
+        "bauingenieur-in-come-responsabile-di-progetto-genio-civile-con-schwerpunkt-wasserbau-ffs-officine-ferrovie-federali-bern"
       ],
       "salaryMin": 113000,
       "salaryMax": 192000,
@@ -535,7 +577,7 @@
         "it": "facility-manager-in-ffs-officine-ferrovie-federali-zug",
         "en": "facility-manager-in-ffs-officine-ferrovie-federali-zug",
         "de": "facility-manager-in-ffs-officine-ferrovie-federali-zug",
-        "fr": "facility-manager-in-ffs-officine-ferrovie-federali-zug"
+        "fr": "responsable-des-installations-ffs-officine-ferrovie-federali-zug"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -606,7 +648,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/facility-manager-in/579573e0-a74e-44d8-ae97-80eb0278d5fe",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.617Z",
-      "needsRetranslation": true,
       "salaryMin": 114500,
       "salaryMax": 195000,
       "salarySource": "estimated",
@@ -628,16 +669,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T23:10:54.617Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.617Z"
+      "firstSeenAt": "2026-12-16T23:10:54.617Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "facility-manager-in-ffs-officine-ferrovie-federali-zug"
+        ]
+      }
     },
     {
       "id": "sbb-7a78e7eae525",
-      "slug": "responsabile-di-progetto-sicherungsanlagen-ffs-officine-ferrovie-federali-bern",
+      "slug": "responsabile-di-progetto-impianti-di-sicurezza-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "responsabile-di-progetto-sicherungsanlagen-ffs-officine-ferrovie-federali-bern",
-        "en": "projektleiter-in-sicherungsanlagen-ffs-officine-ferrovie-federali-bern",
+        "it": "responsabile-di-progetto-impianti-di-sicurezza-ffs-officine-ferrovie-federali-bern",
+        "en": "project-manager-for-security-systems-ffs-officine-ferrovie-federali-bern",
         "de": "projektleiter-in-sicherungsanlagen-ffs-officine-ferrovie-federali-bern",
-        "fr": "projektleiter-in-sicherungsanlagen-ffs-officine-ferrovie-federali-bern"
+        "fr": "chef-fe-de-projet-systemes-de-securite-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -708,14 +754,21 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/projektleiter-in-sicherungsanlagen/6a056de5-7215-4468-b898-b31450ec32f8",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:55.144Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-sicherungsanlagen-ffs-officine-ferrovie-federali-bern",
+          "responsabile-di-progetto-sicherungsanlagen-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "projektleiter-in-sicherungsanlagen-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
           "projektleiter-in-sicherungsanlagen-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-sicherungsanlagen-ffs-officine-ferrovie-federali-bern"
+        "projektleiter-in-sicherungsanlagen-ffs-officine-ferrovie-federali-bern",
+        "responsabile-di-progetto-sicherungsanlagen-ffs-officine-ferrovie-federali-bern"
       ],
       "salaryMin": 113000,
       "salaryMax": 192000,
@@ -745,9 +798,9 @@
       "slug": "tecnico-a-di-manutenzione-meccanica-ffs-officine-ferrovie-federali-bellinzona",
       "slugByLocale": {
         "it": "tecnico-a-di-manutenzione-meccanica-ffs-officine-ferrovie-federali-bellinzona",
-        "en": "tecnico-a-di-manutenzione-meccanica-ffs-officine-ferrovie-federali-bellinzona",
-        "de": "tecnico-a-di-manutenzione-meccanica-ffs-officine-ferrovie-federali-bellinzona",
-        "fr": "tecnico-a-di-manutenzione-meccanica-ffs-officine-ferrovie-federali-bellinzona"
+        "en": "technician-a-di-maintenance-meccanica-ffs-officine-ferrovie-federali-bellinzona",
+        "de": "techniker-a-di-wartung-meccanica-ffs-officine-ferrovie-federali-bellinzona",
+        "fr": "technicien-a-di-maintenance-meccanica-ffs-officine-ferrovie-federali-bellinzona"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -844,16 +897,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T23:10:56.187Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:56.187Z"
+      "firstSeenAt": "2026-12-16T23:10:56.187Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "tecnico-a-di-manutenzione-meccanica-ffs-officine-ferrovie-federali-bellinzona"
+        ],
+        "de": [
+          "tecnico-a-di-manutenzione-meccanica-ffs-officine-ferrovie-federali-bellinzona"
+        ],
+        "fr": [
+          "tecnico-a-di-manutenzione-meccanica-ffs-officine-ferrovie-federali-bellinzona"
+        ]
+      }
     },
     {
       "id": "sbb-2b275ae0cdeb",
       "slug": "tecnico-a-manutentore-di-impianti-tecnici-degli-edifici-ffs-officine-ferrovie-federali-bellinzona",
       "slugByLocale": {
         "it": "tecnico-a-manutentore-di-impianti-tecnici-degli-edifici-ffs-officine-ferrovie-federali-bellinzona",
-        "en": "tecnico-a-manutentore-di-impianti-tecnici-degli-edifici-ffs-officine-ferrovie-federali-bellinzona",
-        "de": "tecnico-a-manutentore-di-impianti-tecnici-degli-edifici-ffs-officine-ferrovie-federali-bellinzona",
-        "fr": "tecnico-a-manutentore-di-impianti-tecnici-degli-edifici-ffs-officine-ferrovie-federali-bellinzona"
+        "en": "building-services-maintenance-technician-ffs-officine-ferrovie-federali-bellinzona",
+        "de": "techniker-in-fur-die-wartung-von-gebaudetechnischen-anlagen-ffs-officine-ferrovie-federali-bellinzona",
+        "fr": "technicien-ne-de-maintenance-des-installations-techniques-des-batiments-ffs-officine-ferrovie-federali-bellinzona"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -929,7 +993,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/tecnico-a-manutentore-di-impianti-tecnici-degli-edifici/ba9e6a53-303a-4734-a33b-551a7c9df864",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:56.187Z",
-      "needsRetranslation": true,
       "salaryMin": 51500,
       "salaryMax": 88000,
       "salarySource": "estimated",
@@ -951,16 +1014,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T23:10:56.187Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:56.187Z"
+      "firstSeenAt": "2026-12-16T23:10:56.187Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "tecnico-a-manutentore-di-impianti-tecnici-degli-edifici-ffs-officine-ferrovie-federali-bellinzona"
+        ],
+        "de": [
+          "tecnico-a-manutentore-di-impianti-tecnici-degli-edifici-ffs-officine-ferrovie-federali-bellinzona"
+        ],
+        "fr": [
+          "tecnico-a-manutentore-di-impianti-tecnici-degli-edifici-ffs-officine-ferrovie-federali-bellinzona"
+        ]
+      }
     },
     {
       "id": "sbb-35c66f268477",
-      "slug": "spezialist-in-fachstelle-video-e-graffiti-ffs-officine-ferrovie-federali-bern",
+      "slug": "specialista-dell-ufficio-specializzato-video-e-graffiti-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "spezialist-in-fachstelle-video-e-graffiti-ffs-officine-ferrovie-federali-bern",
-        "en": "spezialist-in-fachstelle-video-und-graffiti-ffs-officine-ferrovie-federali-bern",
+        "it": "specialista-dell-ufficio-specializzato-video-e-graffiti-ffs-officine-ferrovie-federali-bern",
+        "en": "specialist-in-the-video-and-graffiti-unit-ffs-officine-ferrovie-federali-bern",
         "de": "spezialist-in-fachstelle-video-und-graffiti-ffs-officine-ferrovie-federali-bern",
-        "fr": "spezialist-in-fachstelle-video-und-graffiti-ffs-officine-ferrovie-federali-bern"
+        "fr": "specialiste-service-specialise-video-et-graffitis-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -1031,14 +1105,21 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/spezialist-in-fachstelle-video-und-graffiti/45ad86b4-c978-4110-b92d-2ed36afff8eb",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:55.956Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "spezialist-in-fachstelle-video-und-graffiti-ffs-officine-ferrovie-federali-bern",
+          "spezialist-in-fachstelle-video-e-graffiti-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "spezialist-in-fachstelle-video-und-graffiti-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
           "spezialist-in-fachstelle-video-und-graffiti-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
-        "spezialist-in-fachstelle-video-und-graffiti-ffs-officine-ferrovie-federali-bern"
+        "spezialist-in-fachstelle-video-und-graffiti-ffs-officine-ferrovie-federali-bern",
+        "spezialist-in-fachstelle-video-e-graffiti-ffs-officine-ferrovie-federali-bern"
       ],
       "salaryMin": 73000,
       "salaryMax": 124500,
@@ -1065,11 +1146,11 @@
     },
     {
       "id": "sbb-9922bc4bc4e9",
-      "slug": "gestionnaire-de-production-ffs-officine-ferrovie-federali-bern",
+      "slug": "responsabile-della-produzione-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "gestionnaire-de-production-ffs-officine-ferrovie-federali-bern",
-        "en": "gestionnaire-de-production-ffs-officine-ferrovie-federali-bern",
-        "de": "gestionnaire-de-production-ffs-officine-ferrovie-federali-bern",
+        "it": "responsabile-della-produzione-ffs-officine-ferrovie-federali-bern",
+        "en": "production-manager-ffs-officine-ferrovie-federali-bern",
+        "de": "produktionsleiter-ffs-officine-ferrovie-federali-bern",
         "fr": "gestionnaire-de-production-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -1167,15 +1248,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T23:10:54.667Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.667Z"
+      "firstSeenAt": "2026-12-16T23:10:54.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gestionnaire-de-production-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "gestionnaire-de-production-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "gestionnaire-de-production-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-e0474dfd3668",
-      "slug": "chef-fe-de-team-assistance-clientele-ffs-officine-ferrovie-federali-bern",
+      "slug": "team-leader-assistenza-clienti-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "chef-fe-de-team-assistance-clientele-ffs-officine-ferrovie-federali-bern",
-        "en": "chef-fe-de-team-assistance-clientele-ffs-officine-ferrovie-federali-bern",
-        "de": "chef-fe-de-team-assistance-clientele-ffs-officine-ferrovie-federali-bern",
+        "it": "team-leader-assistenza-clienti-ffs-officine-ferrovie-federali-bern",
+        "en": "team-leader-customer-support-ffs-officine-ferrovie-federali-bern",
+        "de": "teamleiter-kundensupport-ffs-officine-ferrovie-federali-bern",
         "fr": "chef-fe-de-team-assistance-clientele-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -1274,7 +1366,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T23:10:54.422Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.422Z"
+      "firstSeenAt": "2026-12-16T23:10:54.422Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-team-assistance-clientele-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "chef-fe-de-team-assistance-clientele-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "chef-fe-de-team-assistance-clientele-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-ae7c8382e0e7",
@@ -1359,7 +1462,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/sap-enterprise-architect-ai-und-integration-m-w-d/bb04075b-9c81-46b1-829d-56bd04527099",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:55.777Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "sap-enterprise-architect-ai-und-integration-m-w-d-ffs-officine-ferrovie-federali-bern"
@@ -1393,12 +1495,12 @@
     },
     {
       "id": "sbb-e5f88efe85bd",
-      "slug": "lokfuhrer-kat-b100-cargo-ffs-officine-ferrovie-federali-bern",
+      "slug": "autista-cat-b100-cargo-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "lokfuhrer-kat-b100-cargo-ffs-officine-ferrovie-federali-bern",
-        "en": "lokfuhrer-kat-b100-cargo-ffs-officine-ferrovie-federali-bern",
+        "it": "autista-cat-b100-cargo-ffs-officine-ferrovie-federali-bern",
+        "en": "train-driver-cat-b100-cargo-ffs-officine-ferrovie-federali-bern",
         "de": "lokfuhrer-kat-b100-cargo-ffs-officine-ferrovie-federali-bern",
-        "fr": "lokfuhrer-kat-b100-cargo-ffs-officine-ferrovie-federali-bern"
+        "fr": "conducteur-de-train-cat-b100-cargo-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -1490,15 +1592,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T23:10:54.762Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.762Z"
+      "firstSeenAt": "2026-12-16T23:10:54.762Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lokfuhrer-kat-b100-cargo-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "lokfuhrer-kat-b100-cargo-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "lokfuhrer-kat-b100-cargo-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-4bfc21de7e84",
-      "slug": "responsable-de-mandats-entretien-voie-ferree-ffs-officine-ferrovie-federali-saint-maurice",
+      "slug": "responsabile-della-manutenzione-ferroviaria-ffs-officine-ferrovie-federali-saint-maurice",
       "slugByLocale": {
-        "it": "responsable-de-mandats-entretien-voie-ferree-ffs-officine-ferrovie-federali-saint-maurice",
-        "en": "responsable-de-mandats-entretien-voie-ferree-ffs-officine-ferrovie-federali-saint-maurice",
-        "de": "responsable-de-mandats-entretien-voie-ferree-ffs-officine-ferrovie-federali-saint-maurice",
+        "it": "responsabile-della-manutenzione-ferroviaria-ffs-officine-ferrovie-federali-saint-maurice",
+        "en": "manager-of-railway-maintenance-ffs-officine-ferrovie-federali-saint-maurice",
+        "de": "leiter-der-eisenbahninstandhaltung-ffs-officine-ferrovie-federali-saint-maurice",
         "fr": "responsable-de-mandats-entretien-voie-ferree-ffs-officine-ferrovie-federali-saint-maurice"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -1596,7 +1709,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T23:10:55.758Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:55.758Z"
+      "firstSeenAt": "2026-12-16T23:10:55.758Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-mandats-entretien-voie-ferree-ffs-officine-ferrovie-federali-saint-maurice"
+        ],
+        "en": [
+          "responsable-de-mandats-entretien-voie-ferree-ffs-officine-ferrovie-federali-saint-maurice"
+        ],
+        "de": [
+          "responsable-de-mandats-entretien-voie-ferree-ffs-officine-ferrovie-federali-saint-maurice"
+        ]
+      }
     },
     {
       "id": "sbb-4e365994695a",
@@ -1697,11 +1821,11 @@
     },
     {
       "id": "sbb-10afeb59c258",
-      "slug": "diagnosticien-ne-materiel-roulant-ffs-officine-ferrovie-federali-bern",
+      "slug": "sistema-diagnostico-di-rotolamento-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "diagnosticien-ne-materiel-roulant-ffs-officine-ferrovie-federali-bern",
-        "en": "diagnosticien-ne-materiel-roulant-ffs-officine-ferrovie-federali-bern",
-        "de": "diagnosticien-ne-materiel-roulant-ffs-officine-ferrovie-federali-bern",
+        "it": "sistema-diagnostico-di-rotolamento-ffs-officine-ferrovie-federali-bern",
+        "en": "diagnostician-rolling-stock-ffs-officine-ferrovie-federali-bern",
+        "de": "diagnostiker-fahrzeuge-ffs-officine-ferrovie-federali-bern",
         "fr": "diagnosticien-ne-materiel-roulant-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -1799,16 +1923,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T23:10:54.505Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.505Z"
+      "firstSeenAt": "2026-12-16T23:10:54.505Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "diagnosticien-ne-materiel-roulant-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "diagnosticien-ne-materiel-roulant-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "diagnosticien-ne-materiel-roulant-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-9445ad6ca93b",
-      "slug": "responsabile-di-progetto-bahntechnik-schwerpunkt-niederspannung-e-telekommunikation-ffs-officine-ferrovie-federali-bern",
+      "slug": "responsabile-di-progetto-nel-settore-della-tecnologia-ferroviaria-con-specializzazione-in-bassa-tensione-e",
       "slugByLocale": {
-        "it": "responsabile-di-progetto-bahntechnik-schwerpunkt-niederspannung-e-telekommunikation-ffs-officine-ferrovie-federali-bern",
-        "en": "projektleiter-in-bahntechnik-schwerpunkt-niederspannung-und-telekommunikation-ffs-officine-ferrovie-federali-bern",
+        "it": "responsabile-di-progetto-nel-settore-della-tecnologia-ferroviaria-con-specializzazione-in-bassa-tensione-e",
+        "en": "project-manager-in-railway-technology-with-a-focus-on-low-voltage-and-telecommunications-ffs-officine-ferrovie-federali",
         "de": "projektleiter-in-bahntechnik-schwerpunkt-niederspannung-und-telekommunikation-ffs-officine-ferrovie-federali-bern",
-        "fr": "projektleiter-in-bahntechnik-schwerpunkt-niederspannung-und-telekommunikation-ffs-officine-ferrovie-federali-bern"
+        "fr": "chef-fe-de-projet-en-technologie-ferroviaire-specialisation-basse-tension-et-telecommunications-ffs-officine-ferrovie"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -1889,14 +2024,21 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/projektleiter-in-bahntechnik-schwerpunkt-niederspannung-und-telekommunikation/4c8fa7f7-c866-49d7-98b6-7a10dc5996e9",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:55.051Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-bahntechnik-schwerpunkt-niederspannung-und-telekommunikation-ffs-officine-ferrovie-federali-bern",
+          "responsabile-di-progetto-bahntechnik-schwerpunkt-niederspannung-e-telekommunikation-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "projektleiter-in-bahntechnik-schwerpunkt-niederspannung-und-telekommunikation-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
           "projektleiter-in-bahntechnik-schwerpunkt-niederspannung-und-telekommunikation-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-bahntechnik-schwerpunkt-niederspannung-und-telekommunikation-ffs-officine-ferrovie-federali-bern"
+        "projektleiter-in-bahntechnik-schwerpunkt-niederspannung-und-telekommunikation-ffs-officine-ferrovie-federali-bern",
+        "responsabile-di-progetto-bahntechnik-schwerpunkt-niederspannung-e-telekommunikation-ffs-officine-ferrovie-federali-bern"
       ],
       "salaryMin": 113000,
       "salaryMax": 192000,
@@ -1923,12 +2065,12 @@
     },
     {
       "id": "sbb-af165d2e01c4",
-      "slug": "sachbearbeiter-in-accounting-ffs-officine-ferrovie-federali-bern",
+      "slug": "addetto-a-alla-contabilita-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "sachbearbeiter-in-accounting-ffs-officine-ferrovie-federali-bern",
-        "en": "sachbearbeiter-in-accounting-ffs-officine-ferrovie-federali-bern",
+        "it": "addetto-a-alla-contabilita-ffs-officine-ferrovie-federali-bern",
+        "en": "accounting-clerk-ffs-officine-ferrovie-federali-bern",
         "de": "sachbearbeiter-in-accounting-ffs-officine-ferrovie-federali-bern",
-        "fr": "sachbearbeiter-in-accounting-ffs-officine-ferrovie-federali-bern"
+        "fr": "gestionnaire-comptabilite-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -2004,7 +2146,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/sachbearbeiter-in-accounting/328423ee-2c01-4130-b767-6972ff28e850",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:55.758Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -2026,16 +2167,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T23:10:55.758Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:55.758Z"
+      "firstSeenAt": "2026-12-16T23:10:55.758Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-accounting-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "sachbearbeiter-in-accounting-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "sachbearbeiter-in-accounting-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-c6451613e729",
-      "slug": "quereinstieg-lokfuhrer-in-rangier-bern-ffs-officine-ferrovie-federali-bern",
+      "slug": "riqualificazione-professionale-come-macchinista-per-manovre-a-berna-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "quereinstieg-lokfuhrer-in-rangier-bern-ffs-officine-ferrovie-federali-bern",
-        "en": "quereinstieg-lokfuhrer-in-rangier-bern-ffs-officine-ferrovie-federali-bern",
+        "it": "riqualificazione-professionale-come-macchinista-per-manovre-a-berna-ffs-officine-ferrovie-federali-bern",
+        "en": "career-change-to-train-driver-shunting-in-bern-ffs-officine-ferrovie-federali-bern",
         "de": "quereinstieg-lokfuhrer-in-rangier-bern-ffs-officine-ferrovie-federali-bern",
-        "fr": "quereinstieg-lokfuhrer-in-rangier-bern-ffs-officine-ferrovie-federali-bern"
+        "fr": "reconversion-professionnelle-conducteur-conductrice-de-train-de-man-uvre-a-berne-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -2106,7 +2258,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/quereinstieg-lokfuehrer-in-rangier-bern/1f8d64bc-b287-4fba-9d24-6f02d57acf05",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:55.379Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -2128,15 +2279,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T23:10:55.379Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:55.379Z"
+      "firstSeenAt": "2026-12-16T23:10:55.379Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "quereinstieg-lokfuhrer-in-rangier-bern-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "quereinstieg-lokfuhrer-in-rangier-bern-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "quereinstieg-lokfuhrer-in-rangier-bern-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-81e7055fcad0",
-      "slug": "chef-fe-de-team-conducteurs-vehicules-moteurs-ffs-officine-ferrovie-federali-bern",
+      "slug": "team-leader-drivers-veicoli-a-motore-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "chef-fe-de-team-conducteurs-vehicules-moteurs-ffs-officine-ferrovie-federali-bern",
-        "en": "chef-fe-de-team-conducteurs-vehicules-moteurs-ffs-officine-ferrovie-federali-bern",
-        "de": "chef-fe-de-team-conducteurs-vehicules-moteurs-ffs-officine-ferrovie-federali-bern",
+        "it": "team-leader-drivers-veicoli-a-motore-ffs-officine-ferrovie-federali-bern",
+        "en": "team-leader-drivers-motor-vehicles-ffs-officine-ferrovie-federali-bern",
+        "de": "teamleiter-fahrer-kraftfahrzeuge-ffs-officine-ferrovie-federali-bern",
         "fr": "chef-fe-de-team-conducteurs-vehicules-moteurs-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -2229,15 +2391,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T23:10:54.422Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.422Z"
+      "firstSeenAt": "2026-12-16T23:10:54.422Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-team-conducteurs-vehicules-moteurs-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "chef-fe-de-team-conducteurs-vehicules-moteurs-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "chef-fe-de-team-conducteurs-vehicules-moteurs-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-ee17b64cfdae",
-      "slug": "specialiste-de-la-man-uvre-en-reconversion-professionnelle-ffs-officine-ferrovie-federali-biel-bienne",
+      "slug": "specialista-nella-conversione-del-lavoro-ffs-officine-ferrovie-federali-biel-bienne",
       "slugByLocale": {
-        "it": "specialiste-de-la-man-uvre-en-reconversion-professionnelle-ffs-officine-ferrovie-federali-biel-bienne",
-        "en": "specialiste-de-la-man-uvre-en-reconversion-professionnelle-ffs-officine-ferrovie-federali-biel-bienne",
-        "de": "specialiste-de-la-man-uvre-en-reconversion-professionnelle-ffs-officine-ferrovie-federali-biel-bienne",
+        "it": "specialista-nella-conversione-del-lavoro-ffs-officine-ferrovie-federali-biel-bienne",
+        "en": "specialist-in-labour-conversion-ffs-officine-ferrovie-federali-biel-bienne",
+        "de": "spezialist-fur-arbeitskonversion-ffs-officine-ferrovie-federali-biel-bienne",
         "fr": "specialiste-de-la-man-uvre-en-reconversion-professionnelle-ffs-officine-ferrovie-federali-biel-bienne"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -2330,7 +2503,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T23:10:55.886Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-17T21:52:15.452Z"
+      "firstSeenAt": "2026-08-17T21:52:15.452Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "specialiste-de-la-man-uvre-en-reconversion-professionnelle-ffs-officine-ferrovie-federali-biel-bienne"
+        ],
+        "en": [
+          "specialiste-de-la-man-uvre-en-reconversion-professionnelle-ffs-officine-ferrovie-federali-biel-bienne"
+        ],
+        "de": [
+          "specialiste-de-la-man-uvre-en-reconversion-professionnelle-ffs-officine-ferrovie-federali-biel-bienne"
+        ]
+      }
     },
     {
       "id": "sbb-9e2d81a78f73",
@@ -2453,12 +2637,12 @@
     },
     {
       "id": "sbb-6209f900d203",
-      "slug": "automatiker-in-o-installatore-trice-elettrico-a-in-bahnstrom-ffs-officine-ferrovie-federali-bern",
+      "slug": "specialista-in-automazione-o-installatore-installatrice-elettricista-per-l-alimentazione-ferroviaria-ffs-officine",
       "slugByLocale": {
-        "it": "automatiker-in-o-installatore-trice-elettrico-a-in-bahnstrom-ffs-officine-ferrovie-federali-bern",
-        "en": "automatiker-in-oder-elektroinstallateur-in-bahnstrom-ffs-officine-ferrovie-federali-bern",
+        "it": "specialista-in-automazione-o-installatore-installatrice-elettricista-per-l-alimentazione-ferroviaria-ffs-officine",
+        "en": "automation-technician-or-electrical-installation-engineer-for-railway-power-supply-ffs-officine-ferrovie-federali-bern",
         "de": "automatiker-in-oder-elektroinstallateur-in-bahnstrom-ffs-officine-ferrovie-federali-bern",
-        "fr": "automatiker-in-oder-elektroinstallateur-in-bahnstrom-ffs-officine-ferrovie-federali-bern"
+        "fr": "automaticien-ne-ou-installateur-trice-electricien-ne-courant-ferroviaire-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -2529,14 +2713,21 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/automatiker-in-oder-elektroinstallateur-in-bahnstrom/ad35bc9b-4826-4d3a-a8c3-275399da1cb1",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.182Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "automatiker-in-oder-elektroinstallateur-in-bahnstrom-ffs-officine-ferrovie-federali-bern",
+          "automatiker-in-o-installatore-trice-elettrico-a-in-bahnstrom-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "automatiker-in-oder-elektroinstallateur-in-bahnstrom-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
           "automatiker-in-oder-elektroinstallateur-in-bahnstrom-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
-        "automatiker-in-oder-elektroinstallateur-in-bahnstrom-ffs-officine-ferrovie-federali-bern"
+        "automatiker-in-oder-elektroinstallateur-in-bahnstrom-ffs-officine-ferrovie-federali-bern",
+        "automatiker-in-o-installatore-trice-elettrico-a-in-bahnstrom-ffs-officine-ferrovie-federali-bern"
       ],
       "salaryMin": 73000,
       "salaryMax": 124500,
@@ -2563,12 +2754,12 @@
     },
     {
       "id": "sbb-b2d00acd611b",
-      "slug": "monteur-in-fahrleitung-b100-e-triebfahrzeugfuhrer-in-ffs-officine-ferrovie-federali-bern",
+      "slug": "installatore-installatrice-di-catenarie-b100-e-macchinista-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "monteur-in-fahrleitung-b100-e-triebfahrzeugfuhrer-in-ffs-officine-ferrovie-federali-bern",
-        "en": "monteur-in-fahrleitung-b100-und-triebfahrzeugfuhrer-in-ffs-officine-ferrovie-federali-bern",
+        "it": "installatore-installatrice-di-catenarie-b100-e-macchinista-ffs-officine-ferrovie-federali-bern",
+        "en": "catenary-fitter-b100-and-train-driver-ffs-officine-ferrovie-federali-bern",
         "de": "monteur-in-fahrleitung-b100-und-triebfahrzeugfuhrer-in-ffs-officine-ferrovie-federali-bern",
-        "fr": "monteur-in-fahrleitung-b100-und-triebfahrzeugfuhrer-in-ffs-officine-ferrovie-federali-bern"
+        "fr": "monteur-monteuse-de-catenaires-b100-et-conducteur-conductrice-de-locomotive-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -2644,14 +2835,21 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/monteur-in-fahrleitung-b100-und-triebfahrzeugfuehrer-in/749239ef-eda9-4b47-94c9-a0fa2721d40a",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.812Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "monteur-in-fahrleitung-b100-und-triebfahrzeugfuhrer-in-ffs-officine-ferrovie-federali-bern",
+          "monteur-in-fahrleitung-b100-e-triebfahrzeugfuhrer-in-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "monteur-in-fahrleitung-b100-und-triebfahrzeugfuhrer-in-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
           "monteur-in-fahrleitung-b100-und-triebfahrzeugfuhrer-in-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
-        "monteur-in-fahrleitung-b100-und-triebfahrzeugfuhrer-in-ffs-officine-ferrovie-federali-bern"
+        "monteur-in-fahrleitung-b100-und-triebfahrzeugfuhrer-in-ffs-officine-ferrovie-federali-bern",
+        "monteur-in-fahrleitung-b100-e-triebfahrzeugfuhrer-in-ffs-officine-ferrovie-federali-bern"
       ],
       "salaryMin": 73000,
       "salaryMax": 124500,
@@ -2681,7 +2879,7 @@
       "slug": "addetto-a-alla-pianificazione-gbm-ffs-officine-ferrovie-federali-bern-87c44b7cf8",
       "slugByLocale": {
         "it": "addetto-a-alla-pianificazione-gbm-ffs-officine-ferrovie-federali-bern-87c44b7cf8",
-        "en": "disponent-in-gbm-ffs-officine-ferrovie-federali-bern",
+        "en": "gbm-dispatcher-ffs-officine-ferrovie-federali-bern-8b73f3",
         "de": "disponent-in-gbm-ffs-officine-ferrovie-federali-bern",
         "fr": "planificateur-rice-gbm-ffs-officine-ferrovie-federali-bern"
       },
@@ -2754,6 +2952,9 @@
         ],
         "fr": [
           "disponent-in-gbm-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "disponent-in-gbm-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
@@ -2785,12 +2986,12 @@
     },
     {
       "id": "sbb-a45d140a9a49",
-      "slug": "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-bern",
+      "slug": "operatore-operatrice-nel-settore-dell-energia-mercati-dell-energia-elettrica-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-bern",
+        "it": "operatore-operatrice-nel-settore-dell-energia-mercati-dell-energia-elettrica-ffs-officine-ferrovie-federali-bern",
         "en": "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-bern",
         "de": "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-bern",
-        "fr": "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-bern"
+        "fr": "negociant-e-en-energie-marches-de-l-electricite-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -2888,15 +3089,23 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T23:10:54.572Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.572Z"
+      "firstSeenAt": "2026-12-16T23:10:54.572Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-52b469958df8",
-      "slug": "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-bern",
+      "slug": "elettricita-trader-mercati-elettrici-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-bern",
-        "en": "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-bern",
-        "de": "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-bern",
+        "it": "elettricita-trader-mercati-elettrici-ffs-officine-ferrovie-federali-bern",
+        "en": "electricity-trader-electricity-markets-ffs-officine-ferrovie-federali-bern",
+        "de": "stromhandler-strommarkte-ffs-officine-ferrovie-federali-bern",
         "fr": "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -2994,16 +3203,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T23:10:54.813Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.813Z"
+      "firstSeenAt": "2026-12-16T23:10:54.813Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-52d1b84a474e",
-      "slug": "responsabile-di-progetto-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-bern",
+      "slug": "responsabile-di-progetto-rappresentanza-del-committente-impianti-tecnici-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "responsabile-di-progetto-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-bern",
-        "en": "projektleiter-in-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-bern",
+        "it": "responsabile-di-progetto-rappresentanza-del-committente-impianti-tecnici-ffs-officine-ferrovie-federali-bern",
+        "en": "project-manager-client-representative-for-technical-systems-ffs-officine-ferrovie-federali-bern",
         "de": "projektleiter-in-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-bern",
-        "fr": "projektleiter-in-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-bern"
+        "fr": "chef-fe-de-projet-representation-du-maitre-d-ouvrage-installations-techniques-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -3079,14 +3299,21 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/projektleiter-in-bauherrenvertretung-technische-anlagen/6460215e-5678-438d-b520-4d30f02d2307",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:55.051Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-bern",
+          "responsabile-di-progetto-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "projektleiter-in-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
           "projektleiter-in-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-bern"
+        "projektleiter-in-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-bern",
+        "responsabile-di-progetto-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-bern"
       ],
       "salaryMin": 113000,
       "salaryMax": 192000,
@@ -3116,8 +3343,8 @@
       "slug": "contremaitre-voies-ferrees-h-f-d-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
         "it": "contremaitre-voies-ferrees-h-f-d-ffs-officine-ferrovie-federali-bern",
-        "en": "contremaitre-voies-ferrees-h-f-d-ffs-officine-ferrovie-federali-bern",
-        "de": "contremaitre-voies-ferrees-h-f-d-ffs-officine-ferrovie-federali-bern",
+        "en": "railway-foreman-m-f-d-ffs-officine-ferrovie-federali-bern",
+        "de": "eisenbahnvorarbeiter-m-w-d-ffs-officine-ferrovie-federali-bern",
         "fr": "contremaitre-voies-ferrees-h-f-d-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -3210,16 +3437,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T23:10:54.453Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.453Z"
+      "firstSeenAt": "2026-12-16T23:10:54.453Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "contremaitre-voies-ferrees-h-f-d-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "contremaitre-voies-ferrees-h-f-d-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-7e3abc7ff49f",
-      "slug": "responsabile-produktion-leichte-instandhaltung-ffs-officine-ferrovie-federali-bern",
+      "slug": "responsabile-della-produzione-manutenzione-leggera-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "responsabile-produktion-leichte-instandhaltung-ffs-officine-ferrovie-federali-bern",
-        "en": "leiter-in-produktion-leichte-instandhaltung-ffs-officine-ferrovie-federali-bern",
+        "it": "responsabile-della-produzione-manutenzione-leggera-ffs-officine-ferrovie-federali-bern",
+        "en": "head-of-production-light-maintenance-ffs-officine-ferrovie-federali-bern",
         "de": "leiter-in-produktion-leichte-instandhaltung-ffs-officine-ferrovie-federali-bern",
-        "fr": "leiter-in-produktion-leichte-instandhaltung-ffs-officine-ferrovie-federali-bern"
+        "fr": "responsable-de-la-production-maintenance-legere-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -3295,14 +3530,21 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/leiter-in-produktion-leichte-instandhaltung/18696b26-c8ac-4fb9-9baa-ba235507d08e",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.721Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-produktion-leichte-instandhaltung-ffs-officine-ferrovie-federali-bern",
+          "responsabile-produktion-leichte-instandhaltung-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "leiter-in-produktion-leichte-instandhaltung-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
           "leiter-in-produktion-leichte-instandhaltung-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
-        "leiter-in-produktion-leichte-instandhaltung-ffs-officine-ferrovie-federali-bern"
+        "leiter-in-produktion-leichte-instandhaltung-ffs-officine-ferrovie-federali-bern",
+        "responsabile-produktion-leichte-instandhaltung-ffs-officine-ferrovie-federali-bern"
       ],
       "salaryMin": 113000,
       "salaryMax": 192000,
@@ -3329,11 +3571,11 @@
     },
     {
       "id": "sbb-3cb5b9316c1c",
-      "slug": "mecanicien-ne-installations-de-securite-ferroviaires-ffs-officine-ferrovie-federali-bern",
+      "slug": "attrezzature-per-la-sicurezza-ferroviaria-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "mecanicien-ne-installations-de-securite-ferroviaires-ffs-officine-ferrovie-federali-bern",
-        "en": "mecanicien-ne-installations-de-securite-ferroviaires-ffs-officine-ferrovie-federali-bern",
-        "de": "mecanicien-ne-installations-de-securite-ferroviaires-ffs-officine-ferrovie-federali-bern",
+        "it": "attrezzature-per-la-sicurezza-ferroviaria-ffs-officine-ferrovie-federali-bern",
+        "en": "railway-safety-equipment-ffs-officine-ferrovie-federali-bern",
+        "de": "eisenbahnsicherheitsausrustung-ffs-officine-ferrovie-federali-bern",
         "fr": "mecanicien-ne-installations-de-securite-ferroviaires-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -3421,7 +3663,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T23:10:54.762Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.762Z"
+      "firstSeenAt": "2026-12-16T23:10:54.762Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-ne-installations-de-securite-ferroviaires-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "mecanicien-ne-installations-de-securite-ferroviaires-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "mecanicien-ne-installations-de-securite-ferroviaires-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-b7eb504d5fcd",
@@ -3623,12 +3876,12 @@
     },
     {
       "id": "sbb-628d61a6d020",
-      "slug": "fahrleitungsmonteur-in-schlosser-in-mechaniker-in-netzelektriker-in-installatore-trice-elettrico-a-in-ffs-officine-ferrovie-federali-bern",
+      "slug": "installatore-installatrice-di-catenarie-fabbro-a-meccanico-a-elettricista-di-rete-installatore-installatrice-elettrico-a",
       "slugByLocale": {
-        "it": "fahrleitungsmonteur-in-schlosser-in-mechaniker-in-netzelektriker-in-installatore-trice-elettrico-a-in-ffs-officine-ferrovie-federali-bern",
-        "en": "fahrleitungsmonteur-in-schlosser-in-mechaniker-in-netzelektriker-in-elektroinstallateur-in-ffs-officine-ferrovie-federali-bern",
+        "it": "installatore-installatrice-di-catenarie-fabbro-a-meccanico-a-elettricista-di-rete-installatore-installatrice-elettrico-a",
+        "en": "catenary-installer-fitter-mechanic-network-electrician-electrical-installer-ffs-officine-ferrovie-federali-bern",
         "de": "fahrleitungsmonteur-in-schlosser-in-mechaniker-in-netzelektriker-in-elektroinstallateur-in-ffs-officine-ferrovie-federali-bern",
-        "fr": "fahrleitungsmonteur-in-schlosser-in-mechaniker-in-netzelektriker-in-elektroinstallateur-in-ffs-officine-ferrovie-federali-bern"
+        "fr": "monteur-monteuse-de-catenaires-serrurier-serruriere-mecanicien-mecanicienne-electricien-electricienne-de-reseau"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -3699,14 +3952,21 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/fahrleitungsmonteur-in-schlosser-in-mechaniker-in-netzelektriker-in-elektroinstallateur-in/8a6eeaa7-1eaa-404c-83df-3c4ce4513ee0",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.666Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "fahrleitungsmonteur-in-schlosser-in-mechaniker-in-netzelektriker-in-elektroinstallateur-in-ffs-officine-ferrovie-federali-bern",
+          "fahrleitungsmonteur-in-schlosser-in-mechaniker-in-netzelektriker-in-installatore-trice-elettrico-a-in-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "fahrleitungsmonteur-in-schlosser-in-mechaniker-in-netzelektriker-in-elektroinstallateur-in-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
           "fahrleitungsmonteur-in-schlosser-in-mechaniker-in-netzelektriker-in-elektroinstallateur-in-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
-        "fahrleitungsmonteur-in-schlosser-in-mechaniker-in-netzelektriker-in-elektroinstallateur-in-ffs-officine-ferrovie-federali-bern"
+        "fahrleitungsmonteur-in-schlosser-in-mechaniker-in-netzelektriker-in-elektroinstallateur-in-ffs-officine-ferrovie-federali-bern",
+        "fahrleitungsmonteur-in-schlosser-in-mechaniker-in-netzelektriker-in-installatore-trice-elettrico-a-in-ffs-officine-ferrovie-federali-bern"
       ],
       "salaryMin": 73000,
       "salaryMax": 124500,
@@ -3738,7 +3998,7 @@
         "it": "facility-manager-in-ffs-officine-ferrovie-federali-bern",
         "en": "facility-manager-in-ffs-officine-ferrovie-federali-bern",
         "de": "facility-manager-in-ffs-officine-ferrovie-federali-bern",
-        "fr": "facility-manager-in-ffs-officine-ferrovie-federali-bern"
+        "fr": "responsable-des-installations-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -3809,7 +4069,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/facility-manager-in/a22e4e6d-dd24-44bf-84c7-665b227628d5",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.629Z",
-      "needsRetranslation": true,
       "salaryMin": 113000,
       "salaryMax": 192000,
       "salarySource": "estimated",
@@ -3831,16 +4090,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T23:10:54.629Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.629Z"
+      "firstSeenAt": "2026-12-16T23:10:54.629Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "facility-manager-in-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-0b70275dbe32",
-      "slug": "planer-in-fahrzeugplanung-80-100-ffs-officine-ferrovie-federali-bern",
+      "slug": "progettista-pianificazione-veicoli-80-100-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "planer-in-fahrzeugplanung-80-100-ffs-officine-ferrovie-federali-bern",
-        "en": "planer-in-fahrzeugplanung-80-100-ffs-officine-ferrovie-federali-bern",
+        "it": "progettista-pianificazione-veicoli-80-100-ffs-officine-ferrovie-federali-bern",
+        "en": "vehicle-planning-planner-80-100-ffs-officine-ferrovie-federali-bern",
         "de": "planer-in-fahrzeugplanung-80-100-ffs-officine-ferrovie-federali-bern",
-        "fr": "planer-in-fahrzeugplanung-80-100-ffs-officine-ferrovie-federali-bern"
+        "fr": "planificateur-trice-en-planification-de-vehicules-80-100-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -3916,7 +4180,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/planer-in-fahrzeugplanung-80/bddcc2f5-8c2a-4df7-b901-288e98a183df",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.905Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -3938,16 +4201,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T23:10:54.905Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.905Z"
+      "firstSeenAt": "2026-12-16T23:10:54.905Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "planer-in-fahrzeugplanung-80-100-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "planer-in-fahrzeugplanung-80-100-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "planer-in-fahrzeugplanung-80-100-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-fffe4cf8475a",
       "slug": "capoprogetto-m-f-d-tecnica-di-comando-e-controllo-ferroviario-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
         "it": "capoprogetto-m-f-d-tecnica-di-comando-e-controllo-ferroviario-ffs-officine-ferrovie-federali-bern",
-        "en": "capoprogetto-m-f-d-tecnica-di-comando-e-controllo-ferroviario-ffs-officine-ferrovie-federali-bern",
-        "de": "capoprogetto-m-f-d-tecnica-di-comando-e-controllo-ferroviario-ffs-officine-ferrovie-federali-bern",
-        "fr": "capoprogetto-m-f-d-tecnica-di-comando-e-controllo-ferroviario-ffs-officine-ferrovie-federali-bern"
+        "en": "m-f-d-project-manager-rail-control-and-control-technique-ffs-officine-ferrovie-federali-bern",
+        "de": "m-w-d-projektmanager-bahnsteuerung-und-steuerungstechnik-ffs-officine-ferrovie-federali-bern",
+        "fr": "h-f-d-gestionnaire-de-projet-controle-ferroviaire-et-technique-de-controle-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -4044,16 +4318,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T23:10:54.336Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.336Z"
+      "firstSeenAt": "2026-12-16T23:10:54.336Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "capoprogetto-m-f-d-tecnica-di-comando-e-controllo-ferroviario-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "capoprogetto-m-f-d-tecnica-di-comando-e-controllo-ferroviario-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "capoprogetto-m-f-d-tecnica-di-comando-e-controllo-ferroviario-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-13ef3177944d",
-      "slug": "gruppenfuhrer-intervention-ffs-officine-ferrovie-federali-bern",
+      "slug": "intervento-leader-di-gruppo-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "gruppenfuhrer-intervention-ffs-officine-ferrovie-federali-bern",
-        "en": "gruppenfuhrer-intervention-ffs-officine-ferrovie-federali-bern",
+        "it": "intervento-leader-di-gruppo-ffs-officine-ferrovie-federali-bern",
+        "en": "group-leader-intervention-ffs-officine-ferrovie-federali-bern",
         "de": "gruppenfuhrer-intervention-ffs-officine-ferrovie-federali-bern",
-        "fr": "gruppenfuhrer-intervention-ffs-officine-ferrovie-federali-bern"
+        "fr": "intervention-du-chef-de-groupe-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -4150,16 +4435,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T23:10:54.684Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.684Z"
+      "firstSeenAt": "2026-12-16T23:10:54.684Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gruppenfuhrer-intervention-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "gruppenfuhrer-intervention-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "gruppenfuhrer-intervention-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-a44c1ac63917",
-      "slug": "schichtleiter-in-cleaning-ffs-officine-ferrovie-federali-bern",
+      "slug": "capo-turno-cleaning-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "schichtleiter-in-cleaning-ffs-officine-ferrovie-federali-bern",
-        "en": "schichtleiter-in-cleaning-ffs-officine-ferrovie-federali-bern",
+        "it": "capo-turno-cleaning-ffs-officine-ferrovie-federali-bern",
+        "en": "shift-leader-cleaning-ffs-officine-ferrovie-federali-bern",
         "de": "schichtleiter-in-cleaning-ffs-officine-ferrovie-federali-bern",
-        "fr": "schichtleiter-in-cleaning-ffs-officine-ferrovie-federali-bern"
+        "fr": "chef-d-equipe-cleaning-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -4251,16 +4547,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T23:10:55.800Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:55.800Z"
+      "firstSeenAt": "2026-12-16T23:10:55.800Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schichtleiter-in-cleaning-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "schichtleiter-in-cleaning-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "schichtleiter-in-cleaning-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-1af5ff61e7ea",
       "slug": "responsabile-angebotsmanagement-80-in-stansstad-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
         "it": "responsabile-angebotsmanagement-80-in-stansstad-ffs-officine-ferrovie-federali-bern",
-        "en": "leiter-in-angebotsmanagement-80-in-stansstad-ffs-officine-ferrovie-federali-bern",
+        "en": "head-of-product-management-80-in-stansstad-ffs-officine-ferrovie-federali-bern",
         "de": "leiter-in-angebotsmanagement-80-in-stansstad-ffs-officine-ferrovie-federali-bern",
-        "fr": "leiter-in-angebotsmanagement-80-in-stansstad-ffs-officine-ferrovie-federali-bern"
+        "fr": "responsable-de-la-gestion-des-offres-80-a-stansstad-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -4301,9 +4608,14 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/leiter-in-angebotsmanagement-in-stansstad/781a2d3e-fbd7-4118-bc0c-e0c34264ad57",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.721Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-angebotsmanagement-80-in-stansstad-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "leiter-in-angebotsmanagement-80-in-stansstad-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
           "leiter-in-angebotsmanagement-80-in-stansstad-ffs-officine-ferrovie-federali-bern"
         ]
       },
@@ -4335,11 +4647,11 @@
     },
     {
       "id": "sbb-2a9e8221d60a",
-      "slug": "responsable-de-production-maintenance-legere-ffs-officine-ferrovie-federali-bern",
+      "slug": "direttore-di-produzione-manutenzione-leggera-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "responsable-de-production-maintenance-legere-ffs-officine-ferrovie-federali-bern",
-        "en": "responsable-de-production-maintenance-legere-ffs-officine-ferrovie-federali-bern",
-        "de": "responsable-de-production-maintenance-legere-ffs-officine-ferrovie-federali-bern",
+        "it": "direttore-di-produzione-manutenzione-leggera-ffs-officine-ferrovie-federali-bern",
+        "en": "production-manager-light-maintenance-ffs-officine-ferrovie-federali-bern",
+        "de": "produktionsleiter-lichtwartung-ffs-officine-ferrovie-federali-bern",
         "fr": "responsable-de-production-maintenance-legere-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -4437,15 +4749,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T23:10:55.758Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:55.758Z"
+      "firstSeenAt": "2026-12-16T23:10:55.758Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-production-maintenance-legere-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "responsable-de-production-maintenance-legere-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "responsable-de-production-maintenance-legere-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-f5fcacccebed",
-      "slug": "pilote-de-locomotive-cat-b100-deja-forme-e-m-f-d-ffs-officine-ferrovie-federali-bern",
+      "slug": "cat-locomotiva-pilota-b100-gia-formato-m-f-d-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "pilote-de-locomotive-cat-b100-deja-forme-e-m-f-d-ffs-officine-ferrovie-federali-bern",
-        "en": "pilote-de-locomotive-cat-b100-deja-forme-e-m-f-d-ffs-officine-ferrovie-federali-bern",
-        "de": "pilote-de-locomotive-cat-b100-deja-forme-e-m-f-d-ffs-officine-ferrovie-federali-bern",
+        "it": "cat-locomotiva-pilota-b100-gia-formato-m-f-d-ffs-officine-ferrovie-federali-bern",
+        "en": "cat-locomotive-pilot-b100-already-formed-m-f-d-ffs-officine-ferrovie-federali-bern",
+        "de": "katzenlokomotivpilot-b100-bereits-gebildet-m-w-d-ffs-officine-ferrovie-federali-bern",
         "fr": "pilote-de-locomotive-cat-b100-deja-forme-e-m-f-d-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -4543,16 +4866,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T23:10:54.847Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.847Z"
+      "firstSeenAt": "2026-12-16T23:10:54.847Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pilote-de-locomotive-cat-b100-deja-forme-e-m-f-d-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "pilote-de-locomotive-cat-b100-deja-forme-e-m-f-d-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "pilote-de-locomotive-cat-b100-deja-forme-e-m-f-d-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-db9b4d93b43d",
-      "slug": "ausfuhrungsprojektleiter-in-ffs-officine-ferrovie-federali-olten",
+      "slug": "responsabile-del-progetto-esecutivo-ffs-officine-ferrovie-federali-olten",
       "slugByLocale": {
-        "it": "ausfuhrungsprojektleiter-in-ffs-officine-ferrovie-federali-olten",
-        "en": "ausfuhrungsprojektleiter-in-ffs-officine-ferrovie-federali-olten",
+        "it": "responsabile-del-progetto-esecutivo-ffs-officine-ferrovie-federali-olten",
+        "en": "construction-project-manager-ffs-officine-ferrovie-federali-olten",
         "de": "ausfuhrungsprojektleiter-in-ffs-officine-ferrovie-federali-olten",
-        "fr": "ausfuhrungsprojektleiter-in-ffs-officine-ferrovie-federali-olten"
+        "fr": "chef-cheffe-de-projet-d-execution-ffs-officine-ferrovie-federali-olten"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -4618,7 +4952,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/ausfuehrungsprojektleiter-in/23f0f9c3-0701-47f9-814a-929ae5e016f5",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.074Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -4640,15 +4973,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T23:10:54.074Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.074Z"
+      "firstSeenAt": "2026-12-16T23:10:54.074Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ausfuhrungsprojektleiter-in-ffs-officine-ferrovie-federali-olten"
+        ],
+        "en": [
+          "ausfuhrungsprojektleiter-in-ffs-officine-ferrovie-federali-olten"
+        ],
+        "fr": [
+          "ausfuhrungsprojektleiter-in-ffs-officine-ferrovie-federali-olten"
+        ]
+      }
     },
     {
       "id": "sbb-2dbfae61410e",
-      "slug": "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-bern",
+      "slug": "capo-dei-trasporti-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-bern",
-        "en": "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-bern",
-        "de": "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-bern",
+        "it": "capo-dei-trasporti-ffs-officine-ferrovie-federali-bern",
+        "en": "head-of-shift-transport-ffs-officine-ferrovie-federali-bern",
+        "de": "leiter-schichtverkehr-ffs-officine-ferrovie-federali-bern",
         "fr": "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -4741,16 +5085,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T23:10:54.422Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.422Z"
+      "firstSeenAt": "2026-12-16T23:10:54.422Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-67e3b4e180b4",
-      "slug": "schichtleiter-in-transport-ffs-officine-ferrovie-federali-biel-bienne",
+      "slug": "capo-turno-transport-ffs-officine-ferrovie-federali-biel-bienne",
       "slugByLocale": {
-        "it": "schichtleiter-in-transport-ffs-officine-ferrovie-federali-biel-bienne",
-        "en": "schichtleiter-in-transport-ffs-officine-ferrovie-federali-biel-bienne",
+        "it": "capo-turno-transport-ffs-officine-ferrovie-federali-biel-bienne",
+        "en": "shift-leader-transport-ffs-officine-ferrovie-federali-biel-bienne",
         "de": "schichtleiter-in-transport-ffs-officine-ferrovie-federali-biel-bienne",
-        "fr": "schichtleiter-in-transport-ffs-officine-ferrovie-federali-biel-bienne"
+        "fr": "chef-d-equipe-transport-ffs-officine-ferrovie-federali-biel-bienne"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -4842,15 +5197,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T23:10:55.800Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:55.800Z"
+      "firstSeenAt": "2026-12-16T23:10:55.800Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schichtleiter-in-transport-ffs-officine-ferrovie-federali-biel-bienne"
+        ],
+        "en": [
+          "schichtleiter-in-transport-ffs-officine-ferrovie-federali-biel-bienne"
+        ],
+        "fr": [
+          "schichtleiter-in-transport-ffs-officine-ferrovie-federali-biel-bienne"
+        ]
+      }
     },
     {
       "id": "sbb-2bbfda9bd119",
-      "slug": "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-bern",
+      "slug": "attuazione-del-responsabile-del-progetto-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-bern",
-        "en": "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-bern",
-        "de": "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-bern",
+        "it": "attuazione-del-responsabile-del-progetto-ffs-officine-ferrovie-federali-bern",
+        "en": "project-manager-implementation-ffs-officine-ferrovie-federali-bern",
+        "de": "projektmanager-implementierung-ffs-officine-ferrovie-federali-bern",
         "fr": "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -4943,16 +5309,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T23:10:54.370Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.370Z"
+      "firstSeenAt": "2026-12-16T23:10:54.370Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-172dcce864cf",
       "slug": "responsabile-di-progetto-ingegneria-civile-ffs-officine-ferrovie-federali-bern-e48b95a350",
       "slugByLocale": {
         "it": "responsabile-di-progetto-ingegneria-civile-ffs-officine-ferrovie-federali-bern-e48b95a350",
-        "en": "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-bern",
+        "en": "civil-engineering-project-manager-ffs-officine-ferrovie-federali-bern",
         "de": "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-bern",
-        "fr": "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-bern"
+        "fr": "chef-cheffe-de-projet-en-genie-civil-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -5028,11 +5405,16 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/projektleiter-in-ingenieurbau/793e3e7d-525b-45ae-92ea-06bb81262d33",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:55.079Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-bern",
           "responsabile-di-progetto-ingegneria-civile-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
@@ -5064,12 +5446,12 @@
     },
     {
       "id": "sbb-916df1f7b4a3",
-      "slug": "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-zurich",
+      "slug": "macchinista-di-manovra-cat-a40-ffs-officine-ferrovie-federali-zurich",
       "slugByLocale": {
-        "it": "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-zurich",
-        "en": "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-zurich",
+        "it": "macchinista-di-manovra-cat-a40-ffs-officine-ferrovie-federali-zurich",
+        "en": "train-driver-shunting-cat-a40-ffs-officine-ferrovie-federali-zurich",
         "de": "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-zurich",
-        "fr": "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-zurich"
+        "fr": "conducteur-conductrice-de-train-de-man-uvre-cat-a40-ffs-officine-ferrovie-federali-zurich"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -5140,7 +5522,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/lokfuehrer-in-rangier-kat-a40/5f278353-0646-4720-9379-4ff63ed3405f",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.762Z",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -5162,16 +5543,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T23:10:54.762Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.762Z"
+      "firstSeenAt": "2026-12-16T23:10:54.762Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-zurich"
+        ],
+        "en": [
+          "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-zurich"
+        ],
+        "fr": [
+          "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-zurich"
+        ]
+      }
     },
     {
       "id": "sbb-296746a46a4b",
-      "slug": "quereinsteiger-in-lokfuhrer-in-100-ffs-officine-ferrovie-federali-bern",
+      "slug": "personale-neoassunto-macchinista-100-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "quereinsteiger-in-lokfuhrer-in-100-ffs-officine-ferrovie-federali-bern",
-        "en": "quereinsteiger-in-lokfuhrer-in-100-ffs-officine-ferrovie-federali-bern",
+        "it": "personale-neoassunto-macchinista-100-ffs-officine-ferrovie-federali-bern",
+        "en": "career-changer-train-driver-100-ffs-officine-ferrovie-federali-bern",
         "de": "quereinsteiger-in-lokfuhrer-in-100-ffs-officine-ferrovie-federali-bern",
-        "fr": "quereinsteiger-in-lokfuhrer-in-100-ffs-officine-ferrovie-federali-bern"
+        "fr": "changement-de-carriere-conducteur-conductrice-de-train-100-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -5262,7 +5654,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/quereinsteiger-in-lokfuehrer-in/9fb69f08-e04f-4c08-a967-3fda08fa2ca0",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:55.174Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -5284,13 +5675,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T23:10:55.174Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:55.174Z"
+      "firstSeenAt": "2026-12-16T23:10:55.174Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "quereinsteiger-in-lokfuhrer-in-100-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "quereinsteiger-in-lokfuhrer-in-100-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "quereinsteiger-in-lokfuhrer-in-100-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-82ec3a447471",
-      "slug": "anlagenverantwortliche-r-fahrbahn-ffs-officine-ferrovie-federali-zurich",
+      "slug": "impianto-responsabile-r-roadway-ffs-officine-ferrovie-federali-zurich",
       "slugByLocale": {
-        "it": "anlagenverantwortliche-r-fahrbahn-ffs-officine-ferrovie-federali-zurich",
+        "it": "impianto-responsabile-r-roadway-ffs-officine-ferrovie-federali-zurich",
         "en": "anlagenverantwortliche-r-fahrbahn-ffs-officine-ferrovie-federali-zurich",
         "de": "anlagenverantwortliche-r-fahrbahn-ffs-officine-ferrovie-federali-zurich",
         "fr": "anlagenverantwortliche-r-fahrbahn-ffs-officine-ferrovie-federali-zurich"
@@ -5385,7 +5787,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T23:10:54.074Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-05T21:47:41.154Z"
+      "firstSeenAt": "2026-11-05T21:47:41.154Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "anlagenverantwortliche-r-fahrbahn-ffs-officine-ferrovie-federali-zurich"
+        ]
+      }
     },
     {
       "id": "sbb-1b03bb58bc7f",
@@ -5506,9 +5913,9 @@
       "slug": "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
         "it": "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-bern",
-        "en": "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-bern",
-        "de": "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-bern",
-        "fr": "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-bern"
+        "en": "capoteam-revision-it-and-digital-transformation-ffs-officine-ferrovie-federali-bern",
+        "de": "capoteam-revision-it-und-digitale-transformation-ffs-officine-ferrovie-federali-bern",
+        "fr": "revision-capoteam-it-et-transformation-numerique-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -5605,15 +6012,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T23:10:54.336Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.336Z"
+      "firstSeenAt": "2026-12-16T23:10:54.336Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-c9ad4cc76d07",
-      "slug": "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-bern",
+      "slug": "team-leader-controllo-computer-e-trasformazione-digitale-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-bern",
-        "en": "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-bern",
-        "de": "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-bern",
+        "it": "team-leader-controllo-computer-e-trasformazione-digitale-ffs-officine-ferrovie-federali-bern",
+        "en": "team-leader-computer-audit-and-digital-transformation-ffs-officine-ferrovie-federali-bern",
+        "de": "teamleiter-computer-audit-und-digitale-transformation-ffs-officine-ferrovie-federali-bern",
         "fr": "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -5711,15 +6129,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T23:10:54.336Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.336Z"
+      "firstSeenAt": "2026-12-16T23:10:54.336Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-be3bdc16a782",
-      "slug": "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-bern",
+      "slug": "audit-operativo-del-team-leader-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-bern",
-        "en": "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-bern",
-        "de": "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-bern",
+        "it": "audit-operativo-del-team-leader-ffs-officine-ferrovie-federali-bern",
+        "en": "team-leader-operational-audit-ffs-officine-ferrovie-federali-bern",
+        "de": "teamleiter-operational-audit-ffs-officine-ferrovie-federali-bern",
         "fr": "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -5817,7 +6246,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T23:10:54.370Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.370Z"
+      "firstSeenAt": "2026-12-16T23:10:54.370Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-5a7b1c8d2be1",
@@ -5927,12 +6367,12 @@
     },
     {
       "id": "sbb-0976f9a68089",
-      "slug": "teamleiter-in-it-revision-e-digitale-transformation-ffs-officine-ferrovie-federali-bern",
+      "slug": "responsabile-del-team-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "teamleiter-in-it-revision-e-digitale-transformation-ffs-officine-ferrovie-federali-bern",
-        "en": "teamleiter-in-it-revision-und-digitale-transformation-ffs-officine-ferrovie-federali-bern",
+        "it": "responsabile-del-team-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-bern",
+        "en": "team-leader-it-audit-and-digital-transformation-ffs-officine-ferrovie-federali-bern",
         "de": "teamleiter-in-it-revision-und-digitale-transformation-ffs-officine-ferrovie-federali-bern",
-        "fr": "teamleiter-in-it-revision-und-digitale-transformation-ffs-officine-ferrovie-federali-bern"
+        "fr": "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-bern-bed2af"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -6008,14 +6448,21 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/teamleiter-in-it-revision-und-digitale-transformation/9e3f9420-93df-4cc2-943e-004acdbde52f",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:56.106Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "teamleiter-in-it-revision-und-digitale-transformation-ffs-officine-ferrovie-federali-bern",
+          "teamleiter-in-it-revision-e-digitale-transformation-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "teamleiter-in-it-revision-und-digitale-transformation-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
           "teamleiter-in-it-revision-und-digitale-transformation-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
-        "teamleiter-in-it-revision-und-digitale-transformation-ffs-officine-ferrovie-federali-bern"
+        "teamleiter-in-it-revision-und-digitale-transformation-ffs-officine-ferrovie-federali-bern",
+        "teamleiter-in-it-revision-e-digitale-transformation-ffs-officine-ferrovie-federali-bern"
       ],
       "salaryMin": 73000,
       "salaryMax": 124500,
@@ -6042,12 +6489,12 @@
     },
     {
       "id": "sbb-8fe69e34820a",
-      "slug": "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-bern",
+      "slug": "responsabile-del-team-operational-audit-ffs-officine-ferrovie-federali-bern-cb54f3",
       "slugByLocale": {
-        "it": "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-bern",
-        "en": "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-bern",
+        "it": "responsabile-del-team-operational-audit-ffs-officine-ferrovie-federali-bern-cb54f3",
+        "en": "operational-audit-team-leader-ffs-officine-ferrovie-federali-bern",
         "de": "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-bern",
-        "fr": "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-bern"
+        "fr": "responsable-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -6123,7 +6570,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/teamleiter-in-operational-audit/a1a26619-ef70-4b14-93b8-678d96aa9c2d",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:56.122Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -6145,16 +6591,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T23:10:56.122Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:56.122Z"
+      "firstSeenAt": "2026-12-16T23:10:56.122Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-e46828b43bd9",
-      "slug": "responsabile-di-progetto-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-bern",
+      "slug": "responsabile-di-progetto-impianti-tecnici-impianti-elettrici-50hz-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "responsabile-di-progetto-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-bern",
-        "en": "projektleiter-in-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-bern",
+        "it": "responsabile-di-progetto-impianti-tecnici-impianti-elettrici-50hz-ffs-officine-ferrovie-federali-bern",
+        "en": "project-manager-for-technical-systems-electrical-systems-50hz-ffs-officine-ferrovie-federali-bern",
         "de": "projektleiter-in-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-bern",
-        "fr": "projektleiter-in-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-bern"
+        "fr": "chef-fe-de-projet-installations-techniques-installations-electriques-50-hz-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -6230,14 +6687,21 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/projektleiter-in-technische-anlagen-elektroanlagen-50hz/c5500c9b-a87c-486b-b54f-1028bd8c7a2c",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:55.144Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-bern",
+          "responsabile-di-progetto-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "projektleiter-in-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
           "projektleiter-in-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-bern"
+        "projektleiter-in-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-bern",
+        "responsabile-di-progetto-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-bern"
       ],
       "salaryMin": 113000,
       "salaryMax": 192000,
@@ -6374,12 +6838,12 @@
     },
     {
       "id": "sbb-e47a3f0b0f45",
-      "slug": "teamleiter-in-baustellensicherheit-ffs-officine-ferrovie-federali-bern",
+      "slug": "responsabile-del-team-sicurezza-in-cantiere-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "teamleiter-in-baustellensicherheit-ffs-officine-ferrovie-federali-bern",
-        "en": "teamleiter-in-baustellensicherheit-ffs-officine-ferrovie-federali-bern",
+        "it": "responsabile-del-team-sicurezza-in-cantiere-ffs-officine-ferrovie-federali-bern",
+        "en": "team-leader-site-safety-ffs-officine-ferrovie-federali-bern",
         "de": "teamleiter-in-baustellensicherheit-ffs-officine-ferrovie-federali-bern",
-        "fr": "teamleiter-in-baustellensicherheit-ffs-officine-ferrovie-federali-bern"
+        "fr": "chef-fe-d-equipe-securite-sur-les-chantiers-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -6455,7 +6919,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/teamleiter-in-baustellensicherheit/50ab57d9-ee0f-4ce2-bd8d-851da268c2e0",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:56.102Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -6477,16 +6940,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T23:10:56.102Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:56.102Z"
+      "firstSeenAt": "2026-12-16T23:10:56.102Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-baustellensicherheit-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "teamleiter-in-baustellensicherheit-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "teamleiter-in-baustellensicherheit-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-9cf544b90e3b",
-      "slug": "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-bern",
+      "slug": "responsabile-del-team-direzione-lavori-gestione-lavori-area-specialistica-rete-di-cavi-regione-est-ffs-officine-ferrovie",
       "slugByLocale": {
-        "it": "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-bern",
-        "en": "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-bern",
+        "it": "responsabile-del-team-direzione-lavori-gestione-lavori-area-specialistica-rete-di-cavi-regione-est-ffs-officine-ferrovie",
+        "en": "team-leader-construction-management-site-management-cable-network-department-eastern-region-ffs-officine-ferrovie",
         "de": "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-bern",
-        "fr": "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-bern"
+        "fr": "chef-fe-d-equipe-direction-des-travaux-conduite-des-travaux-domaine-specialise-reseau-de-cables-region-est-ffs-officine"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -6562,7 +7036,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/teamleiter-in-bauleitung-baufuehrung-fachbereich-kabelnetz-region-ost/911610c7-2f8a-4ed7-be8e-d8a8a7221b4c",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:56.058Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -6584,7 +7057,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T23:10:56.058Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:56.058Z"
+      "firstSeenAt": "2026-12-16T23:10:56.058Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-78c06f1cb8c1",
@@ -6691,9 +7175,9 @@
       "slug": "specialista-corrente-di-trazione-m-f-d-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
         "it": "specialista-corrente-di-trazione-m-f-d-ffs-officine-ferrovie-federali-bern",
-        "en": "specialista-corrente-di-trazione-m-f-d-ffs-officine-ferrovie-federali-bern",
-        "de": "specialista-corrente-di-trazione-m-f-d-ffs-officine-ferrovie-federali-bern",
-        "fr": "specialista-corrente-di-trazione-m-f-d-ffs-officine-ferrovie-federali-bern"
+        "en": "traction-current-specialist-m-f-d-ffs-officine-ferrovie-federali-bern",
+        "de": "traktionsstromspezialist-m-w-d-ffs-officine-ferrovie-federali-bern",
+        "fr": "specialiste-courant-de-traction-h-f-d-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -6790,16 +7274,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T23:10:55.846Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:55.846Z"
+      "firstSeenAt": "2026-12-16T23:10:55.846Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "specialista-corrente-di-trazione-m-f-d-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "specialista-corrente-di-trazione-m-f-d-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "specialista-corrente-di-trazione-m-f-d-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-4af1effe5c45",
-      "slug": "fachspezialist-in-fahrstrom-ffs-officine-ferrovie-federali-bern",
+      "slug": "specialista-in-corrente-di-trazione-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "fachspezialist-in-fahrstrom-ffs-officine-ferrovie-federali-bern",
-        "en": "fachspezialist-in-fahrstrom-ffs-officine-ferrovie-federali-bern",
+        "it": "specialista-in-corrente-di-trazione-ffs-officine-ferrovie-federali-bern",
+        "en": "traction-current-specialist-ffs-officine-ferrovie-federali-bern",
         "de": "fachspezialist-in-fahrstrom-ffs-officine-ferrovie-federali-bern",
-        "fr": "fachspezialist-in-fahrstrom-ffs-officine-ferrovie-federali-bern"
+        "fr": "specialiste-courant-de-traction-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -6875,7 +7370,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/fachspezialist-in-fahrstrom/f599d570-ac6d-4124-91ee-756fe8649fb0",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.583Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -6897,7 +7391,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T23:10:54.583Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.583Z"
+      "firstSeenAt": "2026-12-16T23:10:54.583Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-fahrstrom-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "fachspezialist-in-fahrstrom-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "fachspezialist-in-fahrstrom-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-cc113fa55112",
@@ -6906,7 +7411,7 @@
         "it": "fachspezialist-in-operational-excellence-ffs-officine-ferrovie-federali-bern",
         "en": "fachspezialist-in-operational-excellence-ffs-officine-ferrovie-federali-bern",
         "de": "fachspezialist-in-operational-excellence-ffs-officine-ferrovie-federali-bern",
-        "fr": "fachspezialist-in-operational-excellence-ffs-officine-ferrovie-federali-bern"
+        "fr": "specialiste-de-l-excellence-operationnelle-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -6982,7 +7487,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/fachspezialist-in-operational-excellence/65224880-da1c-44ed-92b2-332ee033c237",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.607Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -7004,13 +7508,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T23:10:54.607Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.607Z"
+      "firstSeenAt": "2026-12-16T23:10:54.607Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "fachspezialist-in-operational-excellence-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-e602759adc7f",
-      "slug": "kaizen-coach-m-w-d-ffs-officine-ferrovie-federali-basel",
+      "slug": "allenatore-kaizen-m-f-d-ffs-officine-ferrovie-federali-basel",
       "slugByLocale": {
-        "it": "kaizen-coach-m-w-d-ffs-officine-ferrovie-federali-basel",
+        "it": "allenatore-kaizen-m-f-d-ffs-officine-ferrovie-federali-basel",
         "en": "kaizen-coach-m-w-d-ffs-officine-ferrovie-federali-basel",
         "de": "kaizen-coach-m-w-d-ffs-officine-ferrovie-federali-basel",
         "fr": "kaizen-coach-m-w-d-ffs-officine-ferrovie-federali-basel"
@@ -7105,15 +7614,20 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T23:10:54.721Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-04T09:24:21.694Z"
+      "firstSeenAt": "2026-11-04T09:24:21.694Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kaizen-coach-m-w-d-ffs-officine-ferrovie-federali-basel"
+        ]
+      }
     },
     {
       "id": "sbb-77e63b6a9e3d",
-      "slug": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern-a73f28eef9",
+      "slug": "polizia-polizia-con-la-polizia-dei-trasporti-ffs-tpo-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern-a73f28eef9",
-        "en": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern",
-        "de": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern",
+        "it": "polizia-polizia-con-la-polizia-dei-trasporti-ffs-tpo-ffs-officine-ferrovie-federali-bern",
+        "en": "policeman-police-officer-with-the-transport-police-sbb-tpo-ffs-officine-ferrovie-federali-bern",
+        "de": "polizist-polizist-bei-der-verkehrspolizei-sbb-tpo-ffs-officine-ferrovie-federali-bern",
         "fr": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -7213,21 +7727,29 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:10:54.905Z",
       "previousSlugs": [
-        "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern"
+        "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern",
+        "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern-a73f28eef9"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern",
+          "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern-a73f28eef9"
+        ],
+        "en": [
+          "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
           "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern"
         ]
       }
     },
     {
       "id": "sbb-5e41d51bb02e",
-      "slug": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern-171d8e89dc",
+      "slug": "polizia-polizia-con-la-polizia-dei-trasporti-ffs-tpo-ffs-officine-ferrovie-federali-bern-c9b666",
       "slugByLocale": {
-        "it": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern-171d8e89dc",
-        "en": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern",
-        "de": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern",
+        "it": "polizia-polizia-con-la-polizia-dei-trasporti-ffs-tpo-ffs-officine-ferrovie-federali-bern-c9b666",
+        "en": "policeman-police-officer-with-the-transport-police-sbb-tpo-ffs-officine-ferrovie-federali-bern-c9b666",
+        "de": "polizist-polizist-bei-der-verkehrspolizei-sbb-tpo-ffs-officine-ferrovie-federali-bern-c9b666",
         "fr": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -7327,21 +7849,29 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:10:54.905Z",
       "previousSlugs": [
-        "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern"
+        "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern",
+        "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern-171d8e89dc"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern",
+          "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern-171d8e89dc"
+        ],
+        "en": [
+          "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
           "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern"
         ]
       }
     },
     {
       "id": "sbb-0f8d04eb6e6a",
-      "slug": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern-82dee57e73",
+      "slug": "polizia-polizia-con-la-polizia-dei-trasporti-ffs-tpo-ffs-officine-ferrovie-federali-bern-087c29",
       "slugByLocale": {
-        "it": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern-82dee57e73",
-        "en": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern",
-        "de": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern",
+        "it": "polizia-polizia-con-la-polizia-dei-trasporti-ffs-tpo-ffs-officine-ferrovie-federali-bern-087c29",
+        "en": "policeman-police-officer-with-the-transport-police-sbb-tpo-ffs-officine-ferrovie-federali-bern-087c29",
+        "de": "polizist-polizist-bei-der-verkehrspolizei-sbb-tpo-ffs-officine-ferrovie-federali-bern-087c29",
         "fr": "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -7441,10 +7971,18 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:10:54.905Z",
       "previousSlugs": [
-        "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern"
+        "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern",
+        "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern-82dee57e73"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern",
+          "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern-82dee57e73"
+        ],
+        "en": [
+          "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
           "policier-policiere-aupres-de-la-police-des-transports-cff-tpo-ffs-officine-ferrovie-federali-bern"
         ]
       }
@@ -7646,12 +8184,12 @@
     },
     {
       "id": "sbb-5631f203af0b",
-      "slug": "installatore-trice-elettrico-a-in-elektroniker-in-elektromechaniker-in-im-frequenzumformerwerk-ffs-officine-ferrovie-federali-kerzers",
+      "slug": "installatore-trice-elettrico-a-elettronico-a-elettromeccanico-a-nell-impianto-di-convertitori-di-frequenza-ffs-officine",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-elektroniker-in-elektromechaniker-in-im-frequenzumformerwerk-ffs-officine-ferrovie-federali-kerzers",
-        "en": "elektroinstallateur-in-elektroniker-in-elektromechaniker-in-im-frequenzumformerwerk-ffs-officine-ferrovie-federali-kerzers",
+        "it": "installatore-trice-elettrico-a-elettronico-a-elettromeccanico-a-nell-impianto-di-convertitori-di-frequenza-ffs-officine",
+        "en": "electrical-installer-electrician-electromechanic-in-the-frequency-converter-plant-ffs-officine-ferrovie-federali-kerzers",
         "de": "elektroinstallateur-in-elektroniker-in-elektromechaniker-in-im-frequenzumformerwerk-ffs-officine-ferrovie-federali-kerzers",
-        "fr": "elektroinstallateur-in-elektroniker-in-elektromechaniker-in-im-frequenzumformerwerk-ffs-officine-ferrovie-federali-kerzers"
+        "fr": "installateur-installatrice-electricien-ne-electricien-ne-electromecanicien-ne-dans-l-usine-de-convertisseurs-de"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -7717,14 +8255,21 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/elektroinstallateur-in-elektroniker-in-elektromechaniker-in-im-frequenzumformerwerk/780e3afa-1346-434f-a62c-8eef9845093b",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.562Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-elektroniker-in-elektromechaniker-in-im-frequenzumformerwerk-ffs-officine-ferrovie-federali-kerzers",
+          "installatore-trice-elettrico-a-in-elektroniker-in-elektromechaniker-in-im-frequenzumformerwerk-ffs-officine-ferrovie-federali-kerzers"
+        ],
+        "en": [
+          "elektroinstallateur-in-elektroniker-in-elektromechaniker-in-im-frequenzumformerwerk-ffs-officine-ferrovie-federali-kerzers"
+        ],
+        "fr": [
           "elektroinstallateur-in-elektroniker-in-elektromechaniker-in-im-frequenzumformerwerk-ffs-officine-ferrovie-federali-kerzers"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-elektroniker-in-elektromechaniker-in-im-frequenzumformerwerk-ffs-officine-ferrovie-federali-kerzers"
+        "elektroinstallateur-in-elektroniker-in-elektromechaniker-in-im-frequenzumformerwerk-ffs-officine-ferrovie-federali-kerzers",
+        "installatore-trice-elettrico-a-in-elektroniker-in-elektromechaniker-in-im-frequenzumformerwerk-ffs-officine-ferrovie-federali-kerzers"
       ],
       "salaryMin": 73000,
       "salaryMax": 124500,
@@ -7751,12 +8296,12 @@
     },
     {
       "id": "sbb-ce4b724e4c63",
-      "slug": "unterhaltsfachmann-frau-von-gleisanlagen-80-100-in-sarnen-ffs-officine-ferrovie-federali-bern",
+      "slug": "specialista-nella-manutenzione-di-impianti-ferroviari-80-100-a-sarnen-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "unterhaltsfachmann-frau-von-gleisanlagen-80-100-in-sarnen-ffs-officine-ferrovie-federali-bern",
-        "en": "unterhaltsfachmann-frau-von-gleisanlagen-80-100-in-sarnen-ffs-officine-ferrovie-federali-bern",
+        "it": "specialista-nella-manutenzione-di-impianti-ferroviari-80-100-a-sarnen-ffs-officine-ferrovie-federali-bern",
+        "en": "track-maintenance-specialist-80-100-in-sarnen-ffs-officine-ferrovie-federali-bern",
         "de": "unterhaltsfachmann-frau-von-gleisanlagen-80-100-in-sarnen-ffs-officine-ferrovie-federali-bern",
-        "fr": "unterhaltsfachmann-frau-von-gleisanlagen-80-100-in-sarnen-ffs-officine-ferrovie-federali-bern"
+        "fr": "specialiste-de-l-entretien-femme-des-systemes-de-voie-80-100-a-sarnen-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -7822,7 +8367,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/unterhaltsfachmann-frau-von-gleisanlagen-in-sarnen/62be0b3a-90e2-4ca0-a95e-957df7a0d699",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:56.194Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -7844,16 +8388,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T23:10:56.194Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:56.194Z"
+      "firstSeenAt": "2026-12-16T23:10:56.194Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "unterhaltsfachmann-frau-von-gleisanlagen-80-100-in-sarnen-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "unterhaltsfachmann-frau-von-gleisanlagen-80-100-in-sarnen-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "unterhaltsfachmann-frau-von-gleisanlagen-80-100-in-sarnen-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-9996cb62a653",
-      "slug": "lokfuhrer-in-der-kat-b-80-100-ffs-officine-ferrovie-federali-bern",
+      "slug": "macchinista-di-categoria-b-80-100-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "lokfuhrer-in-der-kat-b-80-100-ffs-officine-ferrovie-federali-bern",
-        "en": "lokfuhrer-in-der-kat-b-80-100-ffs-officine-ferrovie-federali-bern",
+        "it": "macchinista-di-categoria-b-80-100-ffs-officine-ferrovie-federali-bern",
+        "en": "train-driver-cat-b-80-100-ffs-officine-ferrovie-federali-bern",
         "de": "lokfuhrer-in-der-kat-b-80-100-ffs-officine-ferrovie-federali-bern",
-        "fr": "lokfuhrer-in-der-kat-b-80-100-ffs-officine-ferrovie-federali-bern"
+        "fr": "conducteur-conductrice-de-train-de-la-cat-b-80-100-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -7944,7 +8499,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/lokfuehrer-in-der-kat-b-80/abb15e30-7f9c-488d-a338-dc3a37eba1ad",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:54.728Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -7966,7 +8520,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T23:10:54.728Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:10:54.728Z"
+      "firstSeenAt": "2026-12-16T23:10:54.728Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lokfuhrer-in-der-kat-b-80-100-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "lokfuhrer-in-der-kat-b-80-100-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "lokfuhrer-in-der-kat-b-80-100-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-ecfaf9c7dc8a",
@@ -8715,8 +9280,8 @@
       "slug": "pilote-de-locomotive-cat-b100-deja-forme-h-f-d-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
         "it": "pilote-de-locomotive-cat-b100-deja-forme-h-f-d-ffs-officine-ferrovie-federali-bern",
-        "en": "pilote-de-locomotive-cat-b100-deja-forme-h-f-d-ffs-officine-ferrovie-federali-bern",
-        "de": "pilote-de-locomotive-cat-b100-deja-forme-h-f-d-ffs-officine-ferrovie-federali-bern",
+        "en": "cat-locomotive-pilot-b100-already-formed-m-f-d-ffs-officine-ferrovie-federali-bern-4d4ca9",
+        "de": "katzenlokomotivpilot-b100-bereits-gebildet-m-w-d-ffs-officine-ferrovie-federali-bern-4d4ca9",
         "fr": "pilote-de-locomotive-cat-b100-deja-forme-h-f-d-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -8805,7 +9370,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T23:10:54.829Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-23T09:31:02.666Z"
+      "firstSeenAt": "2026-11-23T09:31:02.666Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "pilote-de-locomotive-cat-b100-deja-forme-h-f-d-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "pilote-de-locomotive-cat-b100-deja-forme-h-f-d-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-122eb67550a0",
@@ -9013,11 +9586,11 @@
     },
     {
       "id": "sbb-4122dc288ac1",
-      "slug": "specialiste-de-man-uvre-ai40-deja-forme-ffs-officine-ferrovie-federali-bern",
+      "slug": "ai40-specialista-di-manovra-gia-addestrato-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "specialiste-de-man-uvre-ai40-deja-forme-ffs-officine-ferrovie-federali-bern",
-        "en": "specialiste-de-man-uvre-ai40-deja-forme-ffs-officine-ferrovie-federali-bern",
-        "de": "specialiste-de-man-uvre-ai40-deja-forme-ffs-officine-ferrovie-federali-bern",
+        "it": "ai40-specialista-di-manovra-gia-addestrato-ffs-officine-ferrovie-federali-bern",
+        "en": "ai40-manoeuvre-specialist-already-trained-ffs-officine-ferrovie-federali-bern",
+        "de": "ai40-manover-spezialist-bereits-ausgebildet-ffs-officine-ferrovie-federali-bern",
         "fr": "specialiste-de-man-uvre-ai40-deja-forme-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -9115,7 +9688,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T23:10:55.956Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-23T09:31:50.683Z"
+      "firstSeenAt": "2026-11-23T09:31:50.683Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "specialiste-de-man-uvre-ai40-deja-forme-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "specialiste-de-man-uvre-ai40-deja-forme-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "specialiste-de-man-uvre-ai40-deja-forme-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-5d032bf671ba",
@@ -9299,7 +9883,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/product-manager-m-w-d-plattform-und-technologien/b330222b-ea3d-4a85-9fce-463f556e13d4",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-16T23:10:55.001Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "product-manager-m-w-d-plattform-und-technologien-ffs-officine-ferrovie-federali-bern"
@@ -9722,9 +10305,9 @@
       "slug": "responsabile-di-progetto-ingegneria-civile-ffs-officine-ferrovie-federali-bern-edfe57ddfb",
       "slugByLocale": {
         "it": "responsabile-di-progetto-ingegneria-civile-ffs-officine-ferrovie-federali-bern-edfe57ddfb",
-        "en": "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-bern",
+        "en": "project-manager-ingenieurbau-ffs-officine-ferrovie-federali-bern",
         "de": "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-bern",
-        "fr": "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-bern"
+        "fr": "chef-de-projet-ingenieurbau-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -9795,6 +10378,12 @@
         "it": [
           "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-bern",
           "responsabile-di-progetto-ingegneria-civile-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
@@ -10438,9 +11027,9 @@
     },
     {
       "id": "sbb-c1abdec3fdbb",
-      "slug": "quereinstieg-sicherheitswarter-in-sicherheitschef-in-ffs-officine-ferrovie-federali-bern",
+      "slug": "cambio-carriera-sicherheitswarter-in-sicherheitschef-in-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "quereinstieg-sicherheitswarter-in-sicherheitschef-in-ffs-officine-ferrovie-federali-bern",
+        "it": "cambio-carriera-sicherheitswarter-in-sicherheitschef-in-ffs-officine-ferrovie-federali-bern",
         "en": "quereinstieg-sicherheitswarter-in-sicherheitschef-in-ffs-officine-ferrovie-federali-bern",
         "de": "quereinstieg-sicherheitswarter-in-sicherheitschef-in-ffs-officine-ferrovie-federali-bern",
         "fr": "quereinstieg-sicherheitswarter-in-sicherheitschef-in-ffs-officine-ferrovie-federali-bern"
@@ -10541,7 +11130,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T23:10:55.627Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T08:20:35.531Z"
+      "firstSeenAt": "2026-11-17T08:20:35.531Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "quereinstieg-sicherheitswarter-in-sicherheitschef-in-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-318efd3fd54b",
@@ -17162,7 +17756,7 @@
       "slugByLocale": {
         "it": "cambio-carriera-lokfuhrer-in-rangier-ffs-officine-ferrovie-federali-ticino-495f5220b8",
         "en": "career-change-to-train-driver-in-shunting-ffs-officine-ferrovie-federali-ticino",
-        "de": "quereinstieg-lokfuhrer-in-rangier-ffs-officine-ferrovie-federali-ticino",
+        "de": "quereinstieg-lokfuhrer-in-rangier-ffs-officine-ferrovie-federali-basel",
         "fr": "reconversion-en-conducteur-rice-de-locomotive-de-man-uvre-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -17201,7 +17795,7 @@
       "crawledAt": "2026-12-08T21:37:15.466Z",
       "previousSlugsByLocale": {
         "de": [
-          "quereinstieg-lokfuhrer-in-rangier-ffs-officine-ferrovie-federali-basel"
+          "quereinstieg-lokfuhrer-in-rangier-ffs-officine-ferrovie-federali-ticino"
         ],
         "it": [
           "quereinstieg-lokfuhrer-in-rangier-ffs-officine-ferrovie-federali-ticino",
@@ -18211,9 +18805,9 @@
     },
     {
       "id": "sbb-99fc33ab0c8f",
-      "slug": "addetto-a-alla-pianificazione-gbm-ffs-officine-ferrovie-federali-bern-e46b6bce5f",
+      "slug": "addetto-a-alla-pianificazione-gbm-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "addetto-a-alla-pianificazione-gbm-ffs-officine-ferrovie-federali-bern-e46b6bce5f",
+        "it": "addetto-a-alla-pianificazione-gbm-ffs-officine-ferrovie-federali-bern",
         "en": "gbm-dispatcher-ffs-officine-ferrovie-federali-bern",
         "de": "disponent-in-gbm-ffs-officine-ferrovie-federali-bern",
         "fr": "planificateur-rice-gbm-ffs-officine-ferrovie-federali-bern"
@@ -18282,7 +18876,7 @@
       "previousSlugsByLocale": {
         "it": [
           "disponent-in-gbm-ffs-officine-ferrovie-federali-bern",
-          "addetto-a-alla-pianificazione-gbm-ffs-officine-ferrovie-federali-bern"
+          "addetto-a-alla-pianificazione-gbm-ffs-officine-ferrovie-federali-bern-e46b6bce5f"
         ],
         "fr": [
           "disponent-in-gbm-ffs-officine-ferrovie-federali-bern"
@@ -18293,7 +18887,7 @@
       },
       "previousSlugs": [
         "disponent-in-gbm-ffs-officine-ferrovie-federali-bern",
-        "addetto-a-alla-pianificazione-gbm-ffs-officine-ferrovie-federali-bern"
+        "addetto-a-alla-pianificazione-gbm-ffs-officine-ferrovie-federali-bern-e46b6bce5f"
       ],
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-16T23:10:56.304Z"
@@ -18383,7 +18977,7 @@
       "slugByLocale": {
         "it": "lead-web-application-ingegnere-m-w-d-ffs-officine-ferrovie-federali-bern",
         "en": "lead-web-application-engineer-m-w-d-ffs-officine-ferrovie-federali-bern",
-        "de": "lead-web-application-engineer-m-w-d-ffs-officine-ferrovie-federali-ticino",
+        "de": "lead-web-application-engineer-m-w-d-ffs-officine-ferrovie-federali-bern",
         "fr": "lead-web-application-ingenieur-m-w-d-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -18422,7 +19016,7 @@
       "crawledAt": "2026-12-08T21:37:16.238Z",
       "previousSlugsByLocale": {
         "de": [
-          "lead-web-application-engineer-m-w-d-ffs-officine-ferrovie-federali-bern"
+          "lead-web-application-engineer-m-w-d-ffs-officine-ferrovie-federali-ticino"
         ],
         "it": [
           "lead-web-application-engineer-m-w-d-ffs-officine-ferrovie-federali-bern",
@@ -18550,7 +19144,7 @@
       "slugByLocale": {
         "it": "responsabile-della-rete-specialista-del-traffico-ferroviario-ffs-officine-ferrovie-federali-ticino",
         "en": "network-manager-rail-transport-specialist-ffs-officine-ferrovie-federali-ticino",
-        "de": "netzleiter-in-spezialist-in-bahnverkehr-ffs-officine-ferrovie-federali-ticino",
+        "de": "netzleiter-in-spezialist-in-bahnverkehr-ffs-officine-ferrovie-federali-bern",
         "fr": "responsable-de-reseau-specialiste-du-trafic-ferroviaire-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -18589,7 +19183,7 @@
       "crawledAt": "2026-12-08T21:37:16.435Z",
       "previousSlugsByLocale": {
         "de": [
-          "netzleiter-in-spezialist-in-bahnverkehr-ffs-officine-ferrovie-federali-bern"
+          "netzleiter-in-spezialist-in-bahnverkehr-ffs-officine-ferrovie-federali-ticino"
         ],
         "it": [
           "netzleiter-in-spezialist-in-bahnverkehr-ffs-officine-ferrovie-federali-ticino",
@@ -19225,7 +19819,7 @@
       "slugByLocale": {
         "it": "senior-talent-source-m-f-d-ffs-officine-ferrovie-federali-bern",
         "en": "senior-talent-sourcer-m-w-d-ffs-officine-ferrovie-federali-ticino",
-        "de": "senior-talent-sourcer-m-w-d-ffs-officine-ferrovie-federali-ticino",
+        "de": "senior-talent-sourcer-m-w-d-ffs-officine-ferrovie-federali-bern",
         "fr": "source-senior-talent-h-f-d-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -19264,7 +19858,7 @@
       "crawledAt": "2026-12-08T21:37:16.845Z",
       "previousSlugsByLocale": {
         "de": [
-          "senior-talent-sourcer-m-w-d-ffs-officine-ferrovie-federali-bern"
+          "senior-talent-sourcer-m-w-d-ffs-officine-ferrovie-federali-ticino"
         ],
         "it": [
           "senior-talent-sourcer-m-w-d-ffs-officine-ferrovie-federali-bern",
@@ -19305,9 +19899,9 @@
     },
     {
       "id": "sbb-9f7170b550ec",
-      "slug": "specialista-responsabile-di-progetto-nell-ambito-del-programma-bzu-attuazione-della-lhand-m-f-d-ffs-officine-ferrovie-federali-0be420fc5f",
+      "slug": "specialista-responsabile-di-progetto-nell-ambito-del-programma-bzu-attuazione-della-lhand-m-f-d-ffs-officine-ferrovie",
       "slugByLocale": {
-        "it": "specialista-responsabile-di-progetto-nell-ambito-del-programma-bzu-attuazione-della-lhand-m-f-d-ffs-officine-ferrovie-federali-0be420fc5f",
+        "it": "specialista-responsabile-di-progetto-nell-ambito-del-programma-bzu-attuazione-della-lhand-m-f-d-ffs-officine-ferrovie",
         "en": "specialist-project-leader-under-the-bzu-programme-lhand-implementation-m-f-d-ffs-officine-ferrovie-federali-ticino",
         "de": "spezialist-projektleiter-im-rahmen-des-bzu-programms-lhand-umsetzung-m-w-d-ffs-officine-ferrovie-federali-ticino",
         "fr": "specialiste-chef-de-projet-dans-le-cadre-du-programme-bzu-mise-en-uvre-de-la-lhand-h-f-d-ffs-officine-ferrovie-federali-ticino"
@@ -19353,7 +19947,7 @@
         "it": [
           "specialiste-chef-de-projet-dans-le-cadre-du-programme-bzu-mise-en-uvre-de-la-lhand-h-f-d-ffs-officine-ferrovie-federali-ticino",
           "specialiste-chef-de-projet-dans-le-cadre-du-programme-bzu-mise-en-uvre-de-la-lhand-h-f-d-ffs-officine-ferrovie-federali-bern",
-          "specialista-responsabile-di-progetto-nell-ambito-del-programma-bzu-attuazione-della-lhand-m-f-d-ffs-officine-ferrovie"
+          "specialista-responsabile-di-progetto-nell-ambito-del-programma-bzu-attuazione-della-lhand-m-f-d-ffs-officine-ferrovie-federali-0be420fc5f"
         ],
         "en": [
           "specialiste-chef-de-projet-dans-le-cadre-du-programme-bzu-mise-en-uvre-de-la-lhand-h-f-d-ffs-officine-ferrovie-federali-ticino"
@@ -19365,7 +19959,7 @@
       "previousSlugs": [
         "specialiste-chef-de-projet-dans-le-cadre-du-programme-bzu-mise-en-uvre-de-la-lhand-h-f-d-ffs-officine-ferrovie-federali-ticino",
         "specialiste-chef-de-projet-dans-le-cadre-du-programme-bzu-mise-en-uvre-de-la-lhand-h-f-d-ffs-officine-ferrovie-federali-bern",
-        "specialista-responsabile-di-progetto-nell-ambito-del-programma-bzu-attuazione-della-lhand-m-f-d-ffs-officine-ferrovie"
+        "specialista-responsabile-di-progetto-nell-ambito-del-programma-bzu-attuazione-della-lhand-m-f-d-ffs-officine-ferrovie-federali-0be420fc5f"
       ],
       "firstSeenAt": "2026-11-17T21:29:54.160Z",
       "salaryMin": 113000,
@@ -19806,7 +20400,7 @@
       "slugByLocale": {
         "it": "specialista-in-logistica-dei-trasporti-ffs-officine-ferrovie-federali-ticino",
         "en": "transport-logistics-specialist-ffs-officine-ferrovie-federali-ticino",
-        "de": "transportlogistiker-in-ffs-officine-ferrovie-federali-ticino",
+        "de": "transportlogistiker-in-ffs-officine-ferrovie-federali-bern",
         "fr": "logisticien-logisticienne-des-transports-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -19845,7 +20439,7 @@
       "crawledAt": "2026-12-08T21:37:17.247Z",
       "previousSlugsByLocale": {
         "de": [
-          "transportlogistiker-in-ffs-officine-ferrovie-federali-bern"
+          "transportlogistiker-in-ffs-officine-ferrovie-federali-ticino"
         ],
         "it": [
           "transportlogistiker-in-ffs-officine-ferrovie-federali-ticino",
@@ -23435,7 +24029,7 @@
       "slugByLocale": {
         "it": "cambio-carriera-kundenbegleiter-in-per-frequenzerfassung-ffs-officine-ferrovie-federali-ticino-da42d5da60",
         "en": "career-change-to-customer-attendant-for-frequency-data-collection-ffs-officine-ferrovie-federali-ticino",
-        "de": "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-ffs-officine-ferrovie-federali-ticino",
+        "de": "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-ffs-officine-ferrovie-federali-luzern",
         "fr": "reconversion-professionnelle-accompagnateur-rice-de-clientele-pour-le-releve-de-frequentation-ffs-officine-ferrovie"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -23474,7 +24068,7 @@
       "crawledAt": "2026-12-08T21:37:19.833Z",
       "previousSlugsByLocale": {
         "de": [
-          "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-ffs-officine-ferrovie-federali-luzern"
+          "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-ffs-officine-ferrovie-federali-ticino"
         ],
         "it": [
           "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-ffs-officine-ferrovie-federali-ticino",
@@ -24044,7 +24638,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-pianificazione-del-trasporto-merci-ffs-officine-ferrovie-federali-olten",
         "en": "freight-transport-dispatcher-ffs-officine-ferrovie-federali-olten",
-        "de": "disponent-in-guterverkehr-ffs-officine-ferrovie-federali-ticino",
+        "de": "disponent-in-guterverkehr-ffs-officine-ferrovie-federali-olten",
         "fr": "dispatcheur-dispatcheuse-du-transport-de-marchandises-ffs-officine-ferrovie-federali-olten"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -24083,7 +24677,7 @@
       "crawledAt": "2026-12-08T21:37:20.456Z",
       "previousSlugsByLocale": {
         "de": [
-          "disponent-in-guterverkehr-ffs-officine-ferrovie-federali-olten"
+          "disponent-in-guterverkehr-ffs-officine-ferrovie-federali-ticino"
         ],
         "it": [
           "disponent-in-guterverkehr-ffs-officine-ferrovie-federali-ticino",
@@ -24744,7 +25338,7 @@
       "slugByLocale": {
         "it": "ingresso-laterale-come-macchinista-di-treni-di-cantiere-con-esperienza-artigianale-ffs-officine-ferrovie-federali-55da95",
         "en": "career-change-construction-train-driver-with-practical-experience-ffs-officine-ferrovie-federali-ticino-55da95",
-        "de": "quereinstieg-lokfuhrer-in-bauzug-mit-handwerklicher-erfahrung-ffs-officine-ferrovie-federali-ticino",
+        "de": "quereinstieg-lokfuhrer-in-bauzug-mit-handwerklicher-erfahrung-ffs-officine-ferrovie-federali-olten",
         "fr": "reconversion-en-tant-que-conducteur-rice-de-train-de-chantier-avec-experience-dans-le-domaine-artisanal-ffs-55da95"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -24783,7 +25377,7 @@
       "crawledAt": "2026-12-08T21:37:20.864Z",
       "previousSlugsByLocale": {
         "de": [
-          "quereinstieg-lokfuhrer-in-bauzug-mit-handwerklicher-erfahrung-ffs-officine-ferrovie-federali-olten"
+          "quereinstieg-lokfuhrer-in-bauzug-mit-handwerklicher-erfahrung-ffs-officine-ferrovie-federali-ticino"
         ],
         "it": [
           "quereinstieg-lokfuhrer-in-bauzug-mit-handwerklicher-erfahrung-ffs-officine-ferrovie-federali-ticino",
@@ -26736,7 +27330,7 @@
       "slugByLocale": {
         "it": "personale-neoassunto-come-addetto-a-alla-sicurezza-responsabile-della-sicurezza-nei-cantieri-ffs-officine-ferrovie",
         "en": "career-changer-as-a-safety-officer-head-of-safety-on-construction-sites-ffs-officine-ferrovie-federali-ticino",
-        "de": "quereinsteiger-in-als-sicherheitswarter-in-sicherheitschef-in-baustellen-ffs-officine-ferrovie-federali-ticino",
+        "de": "quereinsteiger-in-als-sicherheitswarter-in-sicherheitschef-in-baustellen-ffs-officine-ferrovie-federali-solothurn",
         "fr": "changement-de-carriere-agent-agente-de-securite-chef-cheffe-de-la-securite-sur-les-chantiers-ffs-officine-ferrovie"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -26775,7 +27369,7 @@
       "crawledAt": "2026-12-08T21:37:22.275Z",
       "previousSlugsByLocale": {
         "de": [
-          "quereinsteiger-in-als-sicherheitswarter-in-sicherheitschef-in-baustellen-ffs-officine-ferrovie-federali-solothurn"
+          "quereinsteiger-in-als-sicherheitswarter-in-sicherheitschef-in-baustellen-ffs-officine-ferrovie-federali-ticino"
         ],
         "it": [
           "quereinsteiger-in-als-sicherheitswarter-in-sicherheitschef-in-baustellen-ffs-officine-ferrovie-federali-ticino",
@@ -26998,7 +27592,7 @@
       "slugByLocale": {
         "it": "tecnico-a-di-diagnostica-e-ricerca-guasti-tecnico-a-della-messa-in-servizio-ffs-officine-ferrovie-federali-ticino",
         "en": "troubleshooting-diagnostician-commissioning-specialist-ffs-officine-ferrovie-federali-ticino",
-        "de": "diagnostiker-in-storungssuche-inbetriebsetzer-in-ffs-officine-ferrovie-federali-ticino",
+        "de": "diagnostiker-in-storungssuche-inbetriebsetzer-in-ffs-officine-ferrovie-federali-winterthur",
         "fr": "diagnosticien-ne-en-recherche-de-pannes-technicien-ne-de-mise-en-service-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -27037,7 +27631,7 @@
       "crawledAt": "2026-12-08T21:37:22.553Z",
       "previousSlugsByLocale": {
         "de": [
-          "diagnostiker-in-storungssuche-inbetriebsetzer-in-ffs-officine-ferrovie-federali-winterthur"
+          "diagnostiker-in-storungssuche-inbetriebsetzer-in-ffs-officine-ferrovie-federali-ticino"
         ],
         "it": [
           "diagnostiker-in-storungssuche-inbetriebsetzer-in-ffs-officine-ferrovie-federali-ticino",
@@ -27424,7 +28018,7 @@
         "it": "gestione-dell-applicazione-dell-operatore-ffs-officine-ferrovie-federali-ticino",
         "en": "operator-application-manager-ffs-officine-ferrovie-federali-ticino",
         "de": "betreiberanwendungsmanager-ffs-officine-ferrovie-federali-ticino",
-        "fr": "gestionnaire-des-demandes-d-exploitation-ffs-officine-ferrovie-federali-ticino"
+        "fr": "gestionnaire-des-demandes-d-exploitation-m-w-d-ffs-officine-ferrovie-federali-yverdon-les-bains"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -27464,7 +28058,7 @@
         "fr": [
           "gestionnaire-des-demandes-d-exploitation-h-f-d-ffs-officine-ferrovie-federali-ticino",
           "gestionnaire-des-demandes-d-exploitation-h-f-d-ffs-officine-ferrovie-federali-yverdon-les-bains",
-          "gestionnaire-des-demandes-d-exploitation-m-w-d-ffs-officine-ferrovie-federali-yverdon-les-bains"
+          "gestionnaire-des-demandes-d-exploitation-ffs-officine-ferrovie-federali-ticino"
         ],
         "it": [
           "gestionnaire-des-demandes-d-exploitation-h-f-d-ffs-officine-ferrovie-federali-ticino",
@@ -27480,7 +28074,7 @@
       "previousSlugs": [
         "gestionnaire-des-demandes-d-exploitation-h-f-d-ffs-officine-ferrovie-federali-ticino",
         "gestionnaire-des-demandes-d-exploitation-h-f-d-ffs-officine-ferrovie-federali-yverdon-les-bains",
-        "gestionnaire-des-demandes-d-exploitation-m-w-d-ffs-officine-ferrovie-federali-yverdon-les-bains"
+        "gestionnaire-des-demandes-d-exploitation-ffs-officine-ferrovie-federali-ticino"
       ],
       "firstSeenAt": "2026-11-24T09:22:28.765Z",
       "salaryMin": 97500,
@@ -29823,7 +30417,7 @@
       "slugByLocale": {
         "it": "cambio-carriera-sicherheitswarter-in-sicherheitschef-in-ffs-officine-ferrovie-federali-ticino-83250a1c8d",
         "en": "career-changer-as-safety-watchperson-safety-chief-ffs-officine-ferrovie-federali-ticino-bec13a",
-        "de": "quereinstieg-sicherheitswarter-in-sicherheitschef-in-ffs-officine-ferrovie-federali-ticino",
+        "de": "quereinstieg-sicherheitswarter-in-sicherheitschef-in-ffs-officine-ferrovie-federali-zurich",
         "fr": "reconversion-comme-surveillant-e-de-securite-chef-fe-de-securite-ffs-officine-ferrovie-federali-ticino-bec13a"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -29862,7 +30456,7 @@
       "crawledAt": "2026-12-08T21:37:24.359Z",
       "previousSlugsByLocale": {
         "de": [
-          "quereinstieg-sicherheitswarter-in-sicherheitschef-in-ffs-officine-ferrovie-federali-zurich"
+          "quereinstieg-sicherheitswarter-in-sicherheitschef-in-ffs-officine-ferrovie-federali-ticino"
         ],
         "it": [
           "quereinstieg-sicherheitswarter-in-sicherheitschef-in-ffs-officine-ferrovie-federali-ticino",

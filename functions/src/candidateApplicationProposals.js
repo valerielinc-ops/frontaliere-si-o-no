@@ -40,8 +40,9 @@ export function candidateEmployerLedger(profileRecord, orders, nowMs) {
     if (proposal && !declined[proposal.proposalId]) take(proposal.jobId, proposal, Number(proposal.verifiedAt));
   }
   for (const order of orders || []) {
-    if (order?.paymentStatus === 'paid') {
-      take(order.jobId, { company: order.companyName }, timestampMillis(order.paidAt ?? order.createdAt));
+    // An application paid at sending (card registered, not yet charged) takes one of the employer's places too.
+    if (isAssistedApplicationOrderActive(order)) {
+      take(order.jobId, { company: order.companyName }, timestampMillis(order.paidAt ?? order.authorizedAt ?? order.createdAt));
     }
   }
   return { ledger, countedJobs };

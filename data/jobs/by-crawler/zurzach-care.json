@@ -6155,12 +6155,12 @@
     },
     {
       "id": "zurzach-care-58242abb992b",
-      "slug": "case-managerin-case-manager-deutschschweiz-70-100-zurzach-care-zurich",
+      "slug": "case-manager-case-manager-svizzera-tedesca-70-100-zurzach-care-zurich",
       "slugByLocale": {
         "de": "case-managerin-case-manager-deutschschweiz-70-100-zurzach-care-zurich",
-        "it": "case-managerin-case-manager-deutschschweiz-70-100-zurzach-care-zurich",
-        "en": "case-managerin-case-manager-deutschschweiz-70-100-zurzach-care-zurich",
-        "fr": "case-managerin-case-manager-deutschschweiz-70-100-zurzach-care-zurich"
+        "it": "case-manager-case-manager-svizzera-tedesca-70-100-zurzach-care-zurich",
+        "en": "case-manager-case-manager-german-speaking-switzerland-70-100-zurzach-care-zurich",
+        "fr": "gestionnaire-de-cas-gestionnaire-de-cas-suisse-germanophone-70-100-zurzach-care-zurich"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6222,7 +6222,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T23:22:51.090Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:22:51.090Z"
+      "firstSeenAt": "2026-12-16T23:22:51.090Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "case-managerin-case-manager-deutschschweiz-70-100-zurzach-care-zurich"
+        ],
+        "en": [
+          "case-managerin-case-manager-deutschschweiz-70-100-zurzach-care-zurich"
+        ],
+        "fr": [
+          "case-managerin-case-manager-deutschschweiz-70-100-zurzach-care-zurich"
+        ]
+      }
     },
     {
       "id": "zurzach-care-33e06bf30da7",
@@ -6402,7 +6413,7 @@
         "de": "job-coachin-job-coach-70-100-zurzach-care-zurich",
         "it": "job-coachin-job-coach-70-100-zurzach-care-zurich",
         "en": "job-coachin-job-coach-70-100-zurzach-care-zurich",
-        "fr": "job-coachin-job-coach-70-100-zurzach-care-zurich"
+        "fr": "entraineur-d-emploi-70-100-zurzach-care-zurich"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6464,7 +6475,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:22:49.945Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:22:49.945Z"
+      "firstSeenAt": "2026-12-16T23:22:49.945Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "job-coachin-job-coach-70-100-zurzach-care-zurich"
+        ]
+      }
     },
     {
       "id": "zurzach-care-a02c7f43f5bc",

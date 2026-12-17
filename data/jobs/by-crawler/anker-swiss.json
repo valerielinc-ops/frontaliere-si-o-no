@@ -2316,9 +2316,9 @@
     },
     {
       "id": "anker-swiss-67268016467f",
-      "slug": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-9dd8f36547",
+      "slug": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-9dd8f36547",
+        "it": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern",
         "en": "electrical-installer-100-anker-swiss-ticino-ag-bern-67268016",
         "de": "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016",
         "fr": "installateur-electrique-100-anker-swiss-ticino-ag-bern-67268016"
@@ -2373,7 +2373,7 @@
         "elektroinstallateur-100-anker-swiss-ticino-ag-bern-b09eb685",
         "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8efce68c",
         "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016",
-        "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern"
+        "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-9dd8f36547"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2382,8 +2382,8 @@
           "elektroinstallateur-100-anker-swiss-ticino-ag-bern-bc124d31",
           "elektroinstallateur-100-anker-swiss-ticino-ag-bern-b09eb685",
           "elektroinstallateur-100-anker-swiss-ticino-ag-bern-8efce68c",
-          "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern",
-          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016"
+          "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016",
+          "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-bern-9dd8f36547"
         ],
         "en": [
           "elektroinstallateur-100-anker-swiss-ticino-ag-bern-67268016"
@@ -4554,9 +4554,9 @@
       "slug": "metalcostruttore-100-anker-swiss-ticino-ag-mendrisio-4b6335b0",
       "slugByLocale": {
         "it": "metalcostruttore-100-anker-swiss-ticino-ag-mendrisio-4b6335b0",
-        "en": "metalcostruttore-100-anker-swiss-ticino-ag-mendrisio-4b6335b0",
-        "de": "metalcostruttore-100-anker-swiss-ticino-ag-mendrisio-4b6335b0",
-        "fr": "metalcostruttore-100-anker-swiss-ticino-ag-mendrisio-4b6335b0"
+        "en": "metalconstructor-100-anker-swiss-ticino-ag-mendrisio-4b6335b0",
+        "de": "metallkonstruktor-100-anker-swiss-ticino-ag-mendrisio-4b6335b0",
+        "fr": "constructeur-metallique-100-anker-swiss-ticino-ag-mendrisio-4b6335b0"
       },
       "slugDisambiguator": "4b6335b0",
       "company": "Anker Swiss Ticino AG",
@@ -4607,6 +4607,15 @@
         "it": [
           "metalcostruttore-100-anker-swiss-ticino-ag-mendrisio-715ead67",
           "metalcostruttore-100-anker-swiss-ticino-ag-mendrisio-50213766"
+        ],
+        "en": [
+          "metalcostruttore-100-anker-swiss-ticino-ag-mendrisio-4b6335b0"
+        ],
+        "de": [
+          "metalcostruttore-100-anker-swiss-ticino-ag-mendrisio-4b6335b0"
+        ],
+        "fr": [
+          "metalcostruttore-100-anker-swiss-ticino-ag-mendrisio-4b6335b0"
         ]
       },
       "previousSlugs": [
@@ -9974,12 +9983,12 @@
     },
     {
       "id": "anker-swiss-6a5096fd0dc5",
-      "slug": "plattenleger-100-anker-swiss-ticino-ag-bern-6a5096fd",
+      "slug": "piastre-100-anker-swiss-ticino-ag-bern-6a5096fd",
       "slugByLocale": {
         "de": "plattenleger-100-anker-swiss-ticino-ag-bern-6a5096fd",
-        "it": "plattenleger-100-anker-swiss-ticino-ag-bern-6a5096fd",
-        "en": "plattenleger-100-anker-swiss-ticino-ag-bern-6a5096fd",
-        "fr": "plattenleger-100-anker-swiss-ticino-ag-bern-6a5096fd"
+        "it": "piastre-100-anker-swiss-ticino-ag-bern-6a5096fd",
+        "en": "plates-100-anker-swiss-ticino-ag-bern-6a5096fd",
+        "fr": "plaques-100-anker-swiss-ticino-ag-bern-6a5096fd"
       },
       "slugDisambiguator": "6a5096fd",
       "company": "Anker Swiss Ticino AG",
@@ -10040,7 +10049,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:31:18.034Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-16T09:34:52.084Z"
+      "firstSeenAt": "2026-11-16T09:34:52.084Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "plattenleger-100-anker-swiss-ticino-ag-bern-6a5096fd"
+        ],
+        "en": [
+          "plattenleger-100-anker-swiss-ticino-ag-bern-6a5096fd"
+        ],
+        "fr": [
+          "plattenleger-100-anker-swiss-ticino-ag-bern-6a5096fd"
+        ]
+      }
     },
     {
       "id": "anker-swiss-7144af462a43",
@@ -10636,9 +10656,9 @@
     },
     {
       "id": "anker-swiss-9dd88a6fdf75",
-      "slug": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
+      "slug": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s",
       "slugByLocale": {
-        "it": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
+        "it": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s",
         "en": "electronics-assembler-installation-electrician-electrical-installer-100-anker-swiss-ticino-ag-s-9dd88a6f",
         "de": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
         "fr": "monteur-en-electronique-electricien-de-montage-installateur-electricien-100-anker-swiss-ticino-ag-s-9dd88a6f"
@@ -10688,7 +10708,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s"
+          "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
         ],
         "en": [
           "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
@@ -10698,8 +10718,7 @@
         ]
       },
       "previousSlugs": [
-        "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
-        "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s"
+        "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
       ],
       "firstSeenAt": "2026-12-03T09:32:09.163Z",
       "salaryMin": 67000,
@@ -12928,12 +12947,12 @@
     },
     {
       "id": "anker-swiss-c37a60872612",
-      "slug": "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-c37a6087",
+      "slug": "piastre-100-anker-swiss-ticino-ag-biel-bienne-c37a6087",
       "slugByLocale": {
         "de": "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-c37a6087",
-        "it": "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-c37a6087",
-        "en": "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-c37a6087",
-        "fr": "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-c37a6087"
+        "it": "piastre-100-anker-swiss-ticino-ag-biel-bienne-c37a6087",
+        "en": "plates-100-anker-swiss-ticino-ag-biel-bienne-c37a6087",
+        "fr": "plaques-100-anker-swiss-ticino-ag-biel-bienne-c37a6087"
       },
       "slugDisambiguator": "c37a6087",
       "company": "Anker Swiss Ticino AG",
@@ -12994,7 +13013,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:31:18.005Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-21T21:43:48.423Z"
+      "firstSeenAt": "2026-11-21T21:43:48.423Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-c37a6087"
+        ],
+        "en": [
+          "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-c37a6087"
+        ],
+        "fr": [
+          "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-c37a6087"
+        ]
+      }
     },
     {
       "id": "anker-swiss-8f0fda970c75",
@@ -16912,12 +16942,12 @@
     },
     {
       "id": "anker-swiss-03b17bf160dc",
-      "slug": "spengler-100-anker-swiss-ticino-ag-seon-03b17bf1",
+      "slug": "lattoniere-100-anker-swiss-ticino-ag-seon-03b17bf1",
       "slugByLocale": {
         "de": "spengler-100-anker-swiss-ticino-ag-seon-03b17bf1",
-        "it": "spengler-100-anker-swiss-ticino-ag-seon-03b17bf1",
-        "en": "spengler-100-anker-swiss-ticino-ag-seon-03b17bf1",
-        "fr": "spengler-100-anker-swiss-ticino-ag-seon-03b17bf1"
+        "it": "lattoniere-100-anker-swiss-ticino-ag-seon-03b17bf1",
+        "en": "sheet-metal-worker-100-anker-swiss-ticino-ag-seon-03b17bf1",
+        "fr": "ferblantier-ere-100-anker-swiss-ticino-ag-seon-03b17bf1"
       },
       "slugDisambiguator": "03b17bf1",
       "company": "Anker Swiss Ticino AG",
@@ -16964,7 +16994,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -16981,16 +17010,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:31:17.942Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:31:17.942Z"
+      "firstSeenAt": "2026-12-16T21:31:17.942Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spengler-100-anker-swiss-ticino-ag-seon-03b17bf1"
+        ],
+        "en": [
+          "spengler-100-anker-swiss-ticino-ag-seon-03b17bf1"
+        ],
+        "fr": [
+          "spengler-100-anker-swiss-ticino-ag-seon-03b17bf1"
+        ]
+      }
     },
     {
       "id": "anker-swiss-879b99f7f2e5",
-      "slug": "plattenleger-100-anker-swiss-ticino-ag-zurich-879b99f7",
+      "slug": "piastre-100-anker-swiss-ticino-ag-zurich-879b99f7",
       "slugByLocale": {
         "de": "plattenleger-100-anker-swiss-ticino-ag-zurich-879b99f7",
-        "it": "plattenleger-100-anker-swiss-ticino-ag-zurich-879b99f7",
-        "en": "plattenleger-100-anker-swiss-ticino-ag-zurich-879b99f7",
-        "fr": "plattenleger-100-anker-swiss-ticino-ag-zurich-879b99f7"
+        "it": "piastre-100-anker-swiss-ticino-ag-zurich-879b99f7",
+        "en": "plates-100-anker-swiss-ticino-ag-zurich-879b99f7",
+        "fr": "plaques-100-anker-swiss-ticino-ag-zurich-879b99f7"
       },
       "slugDisambiguator": "879b99f7",
       "company": "Anker Swiss Ticino AG",
@@ -17053,16 +17093,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:31:17.940Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:31:17.940Z"
+      "firstSeenAt": "2026-12-16T21:31:17.940Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "plattenleger-100-anker-swiss-ticino-ag-zurich-879b99f7"
+        ],
+        "en": [
+          "plattenleger-100-anker-swiss-ticino-ag-zurich-879b99f7"
+        ],
+        "fr": [
+          "plattenleger-100-anker-swiss-ticino-ag-zurich-879b99f7"
+        ]
+      }
     },
     {
       "id": "anker-swiss-b673563824f3",
-      "slug": "schreiner-100-anker-swiss-ticino-ag-kleindottingen-b6735638",
+      "slug": "carpentiere-100-anker-swiss-ticino-ag-kleindottingen-b6735638",
       "slugByLocale": {
         "de": "schreiner-100-anker-swiss-ticino-ag-kleindottingen-b6735638",
-        "it": "schreiner-100-anker-swiss-ticino-ag-kleindottingen-b6735638",
-        "en": "schreiner-100-anker-swiss-ticino-ag-kleindottingen-b6735638",
-        "fr": "schreiner-100-anker-swiss-ticino-ag-kleindottingen-b6735638"
+        "it": "carpentiere-100-anker-swiss-ticino-ag-kleindottingen-b6735638",
+        "en": "carpenters-100-anker-swiss-ticino-ag-kleindottingen-b6735638",
+        "fr": "charpentiers-100-anker-swiss-ticino-ag-kleindottingen-b6735638"
       },
       "slugDisambiguator": "b6735638",
       "company": "Anker Swiss Ticino AG",
@@ -17125,16 +17176,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:31:17.938Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:31:17.938Z"
+      "firstSeenAt": "2026-12-16T21:31:17.938Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-100-anker-swiss-ticino-ag-kleindottingen-b6735638"
+        ],
+        "en": [
+          "schreiner-100-anker-swiss-ticino-ag-kleindottingen-b6735638"
+        ],
+        "fr": [
+          "schreiner-100-anker-swiss-ticino-ag-kleindottingen-b6735638"
+        ]
+      }
     },
     {
       "id": "anker-swiss-06af7aa89593",
-      "slug": "fassadenbauer-gipser-trockenbauer-100-anker-swiss-ticino-ag-gisikon-06af7aa8",
+      "slug": "facade-costruttori-asciugatori-gesso-100-anker-swiss-ticino-ag-gisikon-06af7aa8",
       "slugByLocale": {
         "de": "fassadenbauer-gipser-trockenbauer-100-anker-swiss-ticino-ag-gisikon-06af7aa8",
-        "it": "fassadenbauer-gipser-trockenbauer-100-anker-swiss-ticino-ag-gisikon-06af7aa8",
-        "en": "fassadenbauer-gipser-trockenbauer-100-anker-swiss-ticino-ag-gisikon-06af7aa8",
-        "fr": "fassadenbauer-gipser-trockenbauer-100-anker-swiss-ticino-ag-gisikon-06af7aa8"
+        "it": "facade-costruttori-asciugatori-gesso-100-anker-swiss-ticino-ag-gisikon-06af7aa8",
+        "en": "facade-builders-gypsum-dryers-100-anker-swiss-ticino-ag-gisikon-06af7aa8",
+        "fr": "fabriques-secheuses-de-gypse-100-anker-swiss-ticino-ag-gisikon-06af7aa8"
       },
       "slugDisambiguator": "06af7aa8",
       "company": "Anker Swiss Ticino AG",
@@ -17197,16 +17259,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:31:17.936Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:31:17.936Z"
+      "firstSeenAt": "2026-12-16T21:31:17.936Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fassadenbauer-gipser-trockenbauer-100-anker-swiss-ticino-ag-gisikon-06af7aa8"
+        ],
+        "en": [
+          "fassadenbauer-gipser-trockenbauer-100-anker-swiss-ticino-ag-gisikon-06af7aa8"
+        ],
+        "fr": [
+          "fassadenbauer-gipser-trockenbauer-100-anker-swiss-ticino-ag-gisikon-06af7aa8"
+        ]
+      }
     },
     {
       "id": "anker-swiss-91e9307d48ec",
-      "slug": "kranfuhrer-100-anker-swiss-ticino-ag-meilen-91e9307d",
+      "slug": "operatore-di-gru-100-anker-swiss-ticino-ag-meilen-91e9307d",
       "slugByLocale": {
         "de": "kranfuhrer-100-anker-swiss-ticino-ag-meilen-91e9307d",
-        "it": "kranfuhrer-100-anker-swiss-ticino-ag-meilen-91e9307d",
-        "en": "kranfuhrer-100-anker-swiss-ticino-ag-meilen-91e9307d",
-        "fr": "kranfuhrer-100-anker-swiss-ticino-ag-meilen-91e9307d"
+        "it": "operatore-di-gru-100-anker-swiss-ticino-ag-meilen-91e9307d",
+        "en": "crane-operator-100-anker-swiss-ticino-ag-meilen-91e9307d",
+        "fr": "operateur-de-grue-100-anker-swiss-ticino-ag-meilen-91e9307d"
       },
       "slugDisambiguator": "91e9307d",
       "company": "Anker Swiss Ticino AG",
@@ -17269,7 +17342,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:31:17.933Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:31:17.933Z"
+      "firstSeenAt": "2026-12-16T21:31:17.933Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kranfuhrer-100-anker-swiss-ticino-ag-meilen-91e9307d"
+        ],
+        "en": [
+          "kranfuhrer-100-anker-swiss-ticino-ag-meilen-91e9307d"
+        ],
+        "fr": [
+          "kranfuhrer-100-anker-swiss-ticino-ag-meilen-91e9307d"
+        ]
+      }
     },
     {
       "id": "anker-swiss-aa9f1e4ed30c",

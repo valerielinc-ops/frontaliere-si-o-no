@@ -1518,12 +1518,12 @@
     },
     {
       "id": "schindler-54d16fad7afd",
-      "slug": "reparateur-in-m-w-d-80-100-schindler-steinach",
+      "slug": "tecnico-riparatore-m-f-d-80-100-schindler-steinach",
       "slugByLocale": {
         "de": "reparateur-in-m-w-d-80-100-schindler-steinach",
-        "it": "reparateur-in-m-w-d-80-100-schindler-steinach",
-        "en": "reparateur-in-m-w-d-80-100-schindler-steinach",
-        "fr": "reparateur-in-m-w-d-80-100-schindler-steinach"
+        "it": "tecnico-riparatore-m-f-d-80-100-schindler-steinach",
+        "en": "repair-technician-m-f-d-80-100-schindler-steinach",
+        "fr": "technicien-de-reparation-h-f-d-80-100-schindler-steinach"
       },
       "company": "Schindler",
       "companyKey": "schindler",
@@ -1568,7 +1568,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -1587,7 +1586,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:48:08.297Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:48:08.297Z"
+      "firstSeenAt": "2026-12-16T22:48:08.297Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reparateur-in-m-w-d-80-100-schindler-steinach"
+        ],
+        "en": [
+          "reparateur-in-m-w-d-80-100-schindler-steinach"
+        ],
+        "fr": [
+          "reparateur-in-m-w-d-80-100-schindler-steinach"
+        ]
+      }
     },
     {
       "id": "schindler-7233ff8b0202",
@@ -4653,12 +4663,12 @@
     },
     {
       "id": "schindler-17e4aa6691d9",
-      "slug": "studium-karriere-starte-bei-uns-im-backoffice-60-80-schindler-oberentfelden",
+      "slug": "study-career-inizia-con-noi-nel-backoffice-60-80-schindler-oberentfelden",
       "slugByLocale": {
         "de": "studium-karriere-starte-bei-uns-im-backoffice-60-80-schindler-oberentfelden",
-        "it": "studium-karriere-starte-bei-uns-im-backoffice-60-80-schindler-oberentfelden",
-        "en": "studium-karriere-starte-bei-uns-im-backoffice-60-80-schindler-oberentfelden",
-        "fr": "studium-karriere-starte-bei-uns-im-backoffice-60-80-schindler-oberentfelden"
+        "it": "study-career-inizia-con-noi-nel-backoffice-60-80-schindler-oberentfelden",
+        "en": "study-career-start-with-us-in-the-backoffice-60-80-schindler-oberentfelden",
+        "fr": "study-career-commencez-avec-nous-dans-le-backoffice-60-80-schindler-oberentfelden"
       },
       "company": "Schindler",
       "companyKey": "schindler",
@@ -4721,7 +4731,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:47:53.640Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:53.640Z"
+      "firstSeenAt": "2026-12-16T22:47:53.640Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "studium-karriere-starte-bei-uns-im-backoffice-60-80-schindler-oberentfelden"
+        ],
+        "en": [
+          "studium-karriere-starte-bei-uns-im-backoffice-60-80-schindler-oberentfelden"
+        ],
+        "fr": [
+          "studium-karriere-starte-bei-uns-im-backoffice-60-80-schindler-oberentfelden"
+        ]
+      }
     },
     {
       "id": "schindler-351089cd8ec1",
@@ -6642,12 +6663,12 @@
     },
     {
       "id": "schindler-90f07ef73287",
-      "slug": "verkaufsspezialist-in-servicevertrage-m-w-d-80-100-schindler-oberentfelden",
+      "slug": "specialista-vendite-per-contratti-di-assistenza-m-f-d-80-100-schindler-oberentfelden",
       "slugByLocale": {
         "de": "verkaufsspezialist-in-servicevertrage-m-w-d-80-100-schindler-oberentfelden",
-        "it": "verkaufsspezialist-in-servicevertrage-m-w-d-80-100-schindler-oberentfelden",
-        "en": "verkaufsspezialist-in-servicevertrage-m-w-d-80-100-schindler-oberentfelden",
-        "fr": "verkaufsspezialist-in-servicevertrage-m-w-d-80-100-schindler-oberentfelden"
+        "it": "specialista-vendite-per-contratti-di-assistenza-m-f-d-80-100-schindler-oberentfelden",
+        "en": "sales-specialist-for-service-contracts-m-f-d-80-100-schindler-oberentfelden",
+        "fr": "specialiste-des-ventes-de-contrats-de-service-h-f-d-80-100-schindler-oberentfelden"
       },
       "company": "Schindler",
       "companyKey": "schindler",
@@ -6692,7 +6713,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 74000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -6711,7 +6731,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:47:44.314Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:44.314Z"
+      "firstSeenAt": "2026-12-16T22:47:44.314Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsspezialist-in-servicevertrage-m-w-d-80-100-schindler-oberentfelden"
+        ],
+        "en": [
+          "verkaufsspezialist-in-servicevertrage-m-w-d-80-100-schindler-oberentfelden"
+        ],
+        "fr": [
+          "verkaufsspezialist-in-servicevertrage-m-w-d-80-100-schindler-oberentfelden"
+        ]
+      }
     },
     {
       "id": "schindler-dec1b0e88212",
@@ -8777,12 +8808,12 @@
     },
     {
       "id": "schindler-74cb1cbaec33",
-      "slug": "senior-payroll-specialist-m-w-d-80-100-schwerpunkt-internationale-payroll-schindler-ebikon",
+      "slug": "specialista-senior-in-buste-paga-m-f-d-80-100-specializzato-in-buste-paga-internazionali-schindler-ebikon",
       "slugByLocale": {
         "de": "senior-payroll-specialist-m-w-d-80-100-schwerpunkt-internationale-payroll-schindler-ebikon",
-        "it": "senior-payroll-specialist-m-w-d-80-100-schwerpunkt-internationale-payroll-schindler-ebikon",
+        "it": "specialista-senior-in-buste-paga-m-f-d-80-100-specializzato-in-buste-paga-internazionali-schindler-ebikon",
         "en": "senior-payroll-specialist-m-w-d-80-100-schwerpunkt-internationale-payroll-schindler-ebikon",
-        "fr": "senior-payroll-specialist-m-w-d-80-100-schwerpunkt-internationale-payroll-schindler-ebikon"
+        "fr": "specialiste-principal-e-de-la-paie-h-f-d-80-100-specialisation-en-paie-internationale-schindler-ebikon"
       },
       "company": "Schindler",
       "companyKey": "schindler",
@@ -8827,7 +8858,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 96000,
       "salaryMax": 146000,
       "salarySource": "estimated",
@@ -8846,7 +8876,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:47:33.402Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:33.402Z"
+      "firstSeenAt": "2026-12-16T22:47:33.402Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-payroll-specialist-m-w-d-80-100-schwerpunkt-internationale-payroll-schindler-ebikon"
+        ],
+        "fr": [
+          "senior-payroll-specialist-m-w-d-80-100-schwerpunkt-internationale-payroll-schindler-ebikon"
+        ]
+      }
     },
     {
       "id": "schindler-e13a72226ed6",
@@ -8949,10 +8987,10 @@
     },
     {
       "id": "schindler-20ddbde33561",
-      "slug": "reparaturtechniker-in-in-der-region-aarau-m-w-d-80-100-schindler-oberentfelden",
+      "slug": "tecnico-riparatore-nella-regione-di-aarau-m-f-d-80-100-schindler-oberentfelden",
       "slugByLocale": {
         "de": "reparaturtechniker-in-in-der-region-aarau-m-w-d-80-100-schindler-oberentfelden",
-        "it": "reparaturtechniker-in-in-der-region-aarau-m-w-d-80-100-schindler-oberentfelden",
+        "it": "tecnico-riparatore-nella-regione-di-aarau-m-f-d-80-100-schindler-oberentfelden",
         "en": "reparaturtechniker-in-in-der-region-aarau-m-w-d-80-100-schindler-oberentfelden",
         "fr": "reparaturtechniker-in-in-der-region-aarau-m-w-d-80-100-schindler-oberentfelden"
       },
@@ -8999,7 +9037,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -9018,7 +9055,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T22:47:32.598Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:32.598Z"
+      "firstSeenAt": "2026-12-16T22:47:32.598Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reparaturtechniker-in-in-der-region-aarau-m-w-d-80-100-schindler-oberentfelden"
+        ]
+      }
     },
     {
       "id": "schindler-fad00c711f39",
@@ -9271,7 +9313,7 @@
       "slug": "responsabile-del-consenso-ai-cookie-schindler-sion",
       "slugByLocale": {
         "it": "responsabile-del-consenso-ai-cookie-schindler-sion",
-        "en": "cookie-consent-manager-schindler-sion-qcokaf",
+        "en": "cookie-consent-manager-schindler-sion",
         "de": "cookie-einwilligungsmanager-schindler-sion",
         "fr": "gestionnaire-de-consentements-pour-les-cookies-schindler-sion"
       },
@@ -9331,7 +9373,7 @@
           "montatore-polimeccanico-cfc-elevatore-per-2027-schindler-sion"
         ],
         "en": [
-          "cookie-consent-manager-schindler-sion"
+          "cookie-consent-manager-schindler-sion-qcokaf"
         ]
       },
       "previousSlugs": [
@@ -9343,7 +9385,7 @@
         "polymechanisches-cfc-elevator-mounter-learning-fur-2027-schindler-sion",
         "polymechanische-fckw-aufzugshalterung-fur-2027-schindler-sion",
         "montatore-polimeccanico-cfc-elevatore-per-2027-schindler-sion",
-        "cookie-consent-manager-schindler-sion"
+        "cookie-consent-manager-schindler-sion-qcokaf"
       ],
       "firstSeenAt": "2026-08-24T21:32:06.358Z",
       "previousSlugCantonByLocale": {
@@ -9467,7 +9509,7 @@
       "slugByLocale": {
         "fr": "gestionnaire-de-consentements-pour-les-cookies-schindler-bussigny",
         "it": "responsabile-del-consenso-ai-cookie-schindler-bussigny",
-        "en": "cookie-consent-manager-schindler-bussigny-qcnbsr",
+        "en": "cookie-consent-manager-schindler-bussigny",
         "de": "cookie-einwilligungsmanager-schindler-bussigny"
       },
       "company": "Schindler",
@@ -9525,7 +9567,7 @@
           "swc-trade-apprendimento-dei-dipendenti-per-2027-schindler-bussigny"
         ],
         "en": [
-          "cookie-consent-manager-schindler-bussigny"
+          "cookie-consent-manager-schindler-bussigny-qcnbsr"
         ]
       },
       "previousSlugs": [
@@ -9536,7 +9578,7 @@
         "gestionnaire-de-consentements-pour-les-cookies-schindler-bussigny",
         "swc-trade-apprendimento-dei-dipendenti-per-2027-schindler-bussigny",
         "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler-bussigny",
-        "cookie-consent-manager-schindler-bussigny"
+        "cookie-consent-manager-schindler-bussigny-qcnbsr"
       ],
       "firstSeenAt": "2026-08-24T21:32:05.582Z",
       "previousSlugCantonByLocale": {
@@ -10003,10 +10045,10 @@
     },
     {
       "id": "schindler-51356bb97097",
-      "slug": "global-content-lead-m-f-d-100-schindler-ebikon",
+      "slug": "contenuto-globale-piombo-m-f-d-100-schindler-ebikon",
       "slugByLocale": {
         "en": "global-content-lead-m-f-d-100-schindler-ebikon",
-        "it": "global-content-lead-m-f-d-100-schindler-ebikon",
+        "it": "contenuto-globale-piombo-m-f-d-100-schindler-ebikon",
         "de": "global-content-lead-m-f-d-100-schindler-ebikon",
         "fr": "global-content-lead-m-f-d-100-schindler-ebikon"
       },
@@ -10071,7 +10113,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:47:28.017Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:28.017Z"
+      "firstSeenAt": "2026-12-16T22:47:28.017Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-content-lead-m-f-d-100-schindler-ebikon"
+        ]
+      }
     },
     {
       "id": "schindler-61fda241e82a",
@@ -10079,8 +10126,8 @@
       "slugByLocale": {
         "en": "brand-lead-m-f-d-100-schindler-ebikon",
         "it": "brand-lead-m-f-d-100-schindler-ebikon",
-        "de": "brand-lead-m-f-d-100-schindler-ebikon",
-        "fr": "brand-lead-m-f-d-100-schindler-ebikon"
+        "de": "markenfuhrer-m-w-d-100-schindler-ebikon",
+        "fr": "marque-plomb-h-f-d-100-schindler-ebikon"
       },
       "company": "Schindler",
       "companyKey": "schindler",
@@ -10143,16 +10190,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:47:27.634Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:27.634Z"
+      "firstSeenAt": "2026-12-16T22:47:27.634Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "brand-lead-m-f-d-100-schindler-ebikon"
+        ],
+        "fr": [
+          "brand-lead-m-f-d-100-schindler-ebikon"
+        ]
+      }
     },
     {
       "id": "schindler-e566b173c8d1",
-      "slug": "global-internal-communications-lead-m-f-d-100-schindler-ebikon",
+      "slug": "le-comunicazioni-interne-globali-portano-m-f-d-100-schindler-ebikon",
       "slugByLocale": {
         "en": "global-internal-communications-lead-m-f-d-100-schindler-ebikon",
-        "it": "global-internal-communications-lead-m-f-d-100-schindler-ebikon",
-        "de": "global-internal-communications-lead-m-f-d-100-schindler-ebikon",
-        "fr": "global-internal-communications-lead-m-f-d-100-schindler-ebikon"
+        "it": "le-comunicazioni-interne-globali-portano-m-f-d-100-schindler-ebikon",
+        "de": "globale-interne-kommunikation-fuhren-m-w-d-100-schindler-ebikon",
+        "fr": "global-communications-internes-responsable-h-f-d-100-schindler-ebikon"
       },
       "company": "Schindler",
       "companyKey": "schindler",
@@ -10215,7 +10270,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:47:27.209Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:27.209Z"
+      "firstSeenAt": "2026-12-16T22:47:27.209Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-internal-communications-lead-m-f-d-100-schindler-ebikon"
+        ],
+        "de": [
+          "global-internal-communications-lead-m-f-d-100-schindler-ebikon"
+        ],
+        "fr": [
+          "global-internal-communications-lead-m-f-d-100-schindler-ebikon"
+        ]
+      }
     },
     {
       "id": "schindler-890fb4cbf462",

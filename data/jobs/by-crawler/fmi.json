@@ -3304,7 +3304,7 @@
       "slugByLocale": {
         "it": "professionista-hf-fh-90-spitaler-fmi-ag-unterseen",
         "en": "care-professional-hf-fh-90-spitaler-fmi-ag-unterseen",
-        "de": "pflegefachperson-hf-fh-90-fmi-unterseen",
+        "de": "pflegefachperson-hf-fh-90-spitaler-fmi-ag-unterseen",
         "fr": "professionnel-de-soins-hf-fh-90-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
@@ -3351,7 +3351,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "pflegefachperson-hf-fh-90-spitaler-fmi-ag-unterseen"
+          "pflegefachperson-hf-fh-90-fmi-unterseen"
         ],
         "it": [
           "pflegefachperson-hf-fh-90-fmi-unterseen",
@@ -4499,7 +4499,7 @@
       "slugByLocale": {
         "it": "professionista-hf-30-50-spitaler-fmi-ag-frutigen",
         "en": "care-professional-hf-30-50-spitaler-fmi-ag-frutigen",
-        "de": "pflegefachperson-hf-30-50-fmi-frutigen",
+        "de": "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen",
         "fr": "professionnel-de-soins-hf-30-50-spitaler-fmi-ag-frutigen"
       },
       "company": "Spitäler fmi AG",
@@ -4546,7 +4546,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen"
+          "pflegefachperson-hf-30-50-fmi-frutigen"
         ],
         "it": [
           "pflegefachperson-hf-30-50-fmi-frutigen",
@@ -4670,12 +4670,12 @@
     },
     {
       "id": "fmi-c9f72ddc0f29",
-      "slug": "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen",
+      "slug": "assistente-medico-assistente-medico-radiologia-100-spitaler-fmi-ag-unterseen",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen",
-        "it": "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen",
-        "en": "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen",
-        "fr": "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen"
+        "it": "assistente-medico-assistente-medico-radiologia-100-spitaler-fmi-ag-unterseen",
+        "en": "assistant-doctor-assistant-doctor-radiology-100-spitaler-fmi-ag-unterseen",
+        "fr": "assistant-medecin-assistant-medecin-radiologie-100-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -4737,16 +4737,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:58:54.660Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:58:54.660Z"
+      "firstSeenAt": "2026-12-16T22:58:54.660Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-radiologie-100-fmi-unterseen"
+        ]
+      }
     },
     {
       "id": "fmi-937971870c14",
-      "slug": "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen",
+      "slug": "impieghi-individuali-assistente-alla-cura-nel-pool-di-assistenza-spitaler-fmi-ag-unterseen",
       "slugByLocale": {
         "de": "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen",
-        "it": "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen",
-        "en": "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen",
-        "fr": "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen"
+        "it": "impieghi-individuali-assistente-alla-cura-nel-pool-di-assistenza-spitaler-fmi-ag-unterseen",
+        "en": "individual-assignments-care-assistant-in-the-care-pool-spitaler-fmi-ag-unterseen",
+        "fr": "missions-individuelles-assistant-e-soignant-e-dans-le-pool-de-soins-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -4765,7 +4776,6 @@
         "en": "Your responsibilities\n\n• Deployment in various departments\n\n• Professional care for our patients\n\n• Competence appropriate assumption of tasks and responsibility\n\nYour skills\n\n• completed training as an assistant:in health and social care, nursing assistant:in or nursing assistant:in SRK\n\n• raised, empathetic and trustworthy personality\n\n• Professional and dutiful care and care of patients\n\n• Very good knowledge of German\n\n• Attractive employment conditions: Our employment conditions are based on the GAV Bern hospitals and clinics. In various areas, we exceed the GAV standards and reward, for example, in the case of seniority gifts, the 2-year and 5-year seniority with Fridays.\n\n• Family, leisure and work (you): We offer you attractive working (time) models, the purchase of unpaid leave or the opportunity to work part-time in all areas, including in the squad. We are happy to respond to individual needs.\n\n• Working with quality of life (you): Working with a view to a unique mountain world? A bath in the lake at work? Unlimited outdoor activities on days off? Is it your desire to live and work in a great tourism and recreational region? We fulfill it to you!\n\n• Transparent wage system: Our wage system is transparent and based on wage bands that take into account the requirements of the respective function. Your individual qualifications, achievements and experience will be considered in the classification.\n\nFor questions about the job, please contact Myriam Anderes, Head of Care Pool.\n\nAbout us\n\nThe hospital fmi AG with over 1,600 employees includes the two acute hospitals Interlaken and Frutigen, the psychiatry of hospital fmi AG, the health center in Meiringen, the senior centers in Frutigen and Interlaken, the emergency service with 5 locations, the walk-in clinic in Interlaken and various practices. As a modern hospital group, we provide outpatient and inpatient, multidisciplinary medical and psychiatric care in the eastern and central Bernese Oberland.\n\nLocation: Spital Interlaken\n\nThe hospitals fmi AG include the acute hospitals Interlaken and Frutigen, the health center Meiringen, the senior parks Frutigen and Weissenau, the ambulance service and the walk-in clinic in the Bernese Oberland.",
         "fr": "Vos responsabilités\n\n• Déploiement dans divers départements\n\n• Soins professionnels pour nos patients\n\n• Compétences et responsabilités\n\nVos compétences\n\n• Formation complétée comme assistante:en santé et en soins sociaux, assistante infirmière:en ou assistante infirmière:en SRK\n\n• personnalité élevée, empathique et digne de confiance\n\n• Soins et soins professionnels et dus aux patients\n\n• Très bonne connaissance de l'allemand\n\n• Conditions d'emploi attrayantes: Nos conditions d'emploi sont basées sur les hôpitaux et cliniques GAV Bern. Dans divers domaines, nous dépassons les normes et récompenses du GAV, par exemple, dans le cas des cadeaux d'ancienneté, l'ancienneté de 2 ans et 5 ans avec les vendredis.\n\n• Famille, loisirs et travail (vous): Nous vous proposons des modèles attrayants de travail (temps), l'achat de congés non payés ou la possibilité de travailler à temps partiel dans tous les domaines, y compris dans l'équipe. Nous sommes heureux de répondre aux besoins individuels.\n\n• Travailler avec la qualité de vie (vous): Travailler en vue d'un monde montagneux unique? Un bain dans le lac au travail ? Activités extérieures illimitées en jours de congé? Est-ce votre désir de vivre et de travailler dans une grande région touristique et récréative? Nous vous l'accomplissons !\n\n• Système de rémunération transparent: Notre système de rémunération est transparent et fondé sur des fourchettes de rémunération qui tiennent compte des exigences de la fonction respective. Vos qualifications, réalisations et expérience individuelles seront prises en compte dans la classification.\n\nPour toute question concernant le travail, veuillez contacter Myriam Anderses, chef de la piscine de soins.\n\nSur nous\n\nL'hôpital fmi AG avec plus de 1600 employés comprend les deux hôpitaux actifs Interlaken et Frutigen, la psychiatrie de l'hôpital fmi AG, le centre de santé à Meiringen, les centres seniors à Frutigen et Interlaken, le service d'urgence avec 5 emplacements, la clinique de marche à Interlaken et diverses pratiques. En tant que groupe hospitalier moderne, nous fournissons des soins ambulatoires et hospitaliers, médicaux multidisciplinaires et psychiatriques dans l'Oberland bernois de l'est et du centre.\n\nLieu: Spital Interlaken\n\nLes hôpitaux fmi AG comprennent les hôpitaux actifs Interlaken et Frutigen, le centre de santé Meiringen, les parcs seniors Frutigen et Weissenau, le service d'ambulance et la clinique ambulatoire dans l'Oberland bernois."
       },
-      "needsRetranslation": true,
       "location": "Unterseen",
       "canton": "BE",
       "url": "https://jobs.spitalfmi.ch/offene-stellen/individuelle-einsaetze-pflegeassistent-in-im-pflegepool/46d2469d-a24d-4d02-9d47-b8d7877555b2",
@@ -4809,14 +4819,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:58:51.667Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:58:51.667Z"
+      "firstSeenAt": "2026-12-16T22:58:51.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen"
+        ],
+        "en": [
+          "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen"
+        ],
+        "fr": [
+          "individuelle-einsatze-pflegeassistent-in-im-pflegepool-fmi-unterseen"
+        ]
+      }
     },
     {
       "id": "fmi-386eb466f7a3",
-      "slug": "wohngruppenleitung-80-100-fmi-frutigen",
+      "slug": "gestione-del-gruppo-residenziale-80-100-spitaler-fmi-ag-frutigen",
       "slugByLocale": {
         "de": "wohngruppenleitung-80-100-fmi-frutigen",
-        "it": "wohngruppenleitung-80-100-fmi-frutigen",
+        "it": "gestione-del-gruppo-residenziale-80-100-spitaler-fmi-ag-frutigen",
         "en": "wohngruppenleitung-80-100-fmi-frutigen",
         "fr": "wohngruppenleitung-80-100-fmi-frutigen"
       },
@@ -4880,16 +4901,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:58:48.678Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-05-26T22:50:23.609Z"
+      "firstSeenAt": "2026-05-26T22:50:23.609Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wohngruppenleitung-80-100-fmi-frutigen"
+        ]
+      }
     },
     {
       "id": "fmi-de11d306469e",
-      "slug": "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen",
+      "slug": "specialista-sala-di-recupero-della-salute-clinica-diurna-40-spitaler-fmi-ag-unterseen",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen",
-        "it": "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen",
-        "en": "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen",
-        "fr": "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen"
+        "it": "specialista-sala-di-recupero-della-salute-clinica-diurna-40-spitaler-fmi-ag-unterseen",
+        "en": "specialist-health-recovery-room-day-clinic-40-spitaler-fmi-ag-unterseen",
+        "fr": "specialiste-salle-de-recuperation-de-la-sante-clinique-de-jour-40-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -4951,16 +4977,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:58:45.679Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:58:45.679Z"
+      "firstSeenAt": "2026-12-16T22:58:45.679Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-aufwachraum-tagesklinik-40-fmi-unterseen"
+        ]
+      }
     },
     {
       "id": "fmi-413a8025d87b",
-      "slug": "stv-responsabile-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-spitaler-fmi-ag-unterseen",
+      "slug": "vice-responsabile-contabilita-finanziaria-esperto-a-finanziario-a-80-100-spitaler-fmi-ag-unterseen",
       "slugByLocale": {
         "de": "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen",
-        "it": "stv-responsabile-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-spitaler-fmi-ag-unterseen",
-        "en": "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen",
-        "fr": "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen"
+        "it": "vice-responsabile-contabilita-finanziaria-esperto-a-finanziario-a-80-100-spitaler-fmi-ag-unterseen",
+        "en": "deputy-head-of-financial-accounting-finance-specialist-80-100-spitaler-fmi-ag-unterseen",
+        "fr": "responsable-adjoint-e-de-la-comptabilite-financiere-expert-e-financier-iere-80-100-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -4979,7 +5016,6 @@
         "en": "Your responsibilities\n\n• Deputy Head of Financial Accounting\n\n• Support in the technical and personnel management of financial accounting\n\n• Technical responsibility of subdivisions of financial accounting\n\n• Cooperation in all areas of financial accounting, as well as adjacent areas of controlling and invoicing\n\n• Support and partial responsibility for financial statements and audits\n\n• Optimization and further development of processes, policies and tools\n\n• Participation or management of projects for digitalization and automation in the financial sector\n\n• Participation in vocational training and processing of various business management topics\n\n• Responsible for client accounting and vocational training (commercial training)\n\nYour skills\n\n• Swiss Federal Financial and Accounting Professional Card or equivalent training\n\n• At least 5 years of professional experience in a comparable function\n\n• In-depth knowledge of financial accounting and independent preparation of financial statements (OR, Swiss GAAP FER)\n\n• Very good knowledge of asset accounting and financial transaction analysis\n\n• Experience in dealing with auditors and in optimizing financial processes\n\n• Secure handling of common accounting systems (preferably Microsoft Business Central) and Microsoft Office applications\n\n• Training and further education: Training or further education projects, which are also in the operational interest, we support extremely generously, because the professional and personal development of our employees is very important to us. This also applies to the staffing of cadres, because we prefer internal staffing.\n\n• Family, leisure and work (you): We offer you attractive working (time) models, the purchase of unpaid leave or the opportunity to work part-time in all areas, including in the squad. We are happy to respond to individual needs.\n\n• Working with quality of life (you): Working with a view to a unique mountain world? A bath in the lake at work? Unlimited outdoor activities on days off? Is it your desire to live and work in a great tourism and recreational region? We fulfill it to you!\n\n• Friendly working atmosphere (you): New employees already feel it on the first working day: With us you will be welcomed and supported. Even in everyday life you openly approach each other, greet each other and like to help. We are proud of the way employees treat each other and take care of it.\n\nFor any questions, please contact Antoine Essoungou Bony Malong, Head of Financial Accounting.\n\nAbout us\n\nThe hospital fmi AG with over 1,600 employees includes the two acute hospitals Interlaken and Frutigen, the psychiatry of hospital fmi AG, the health center in Meiringen, the senior centers in Frutigen and Interlaken, the emergency service with 5 locations, the walk-in clinic in Interlaken and various practices. As a modern hospital group, we provide outpatient and inpatient, multidisciplinary medical and psychiatric care in the eastern and central Bernese Oberland.\n\nLocation: Spital Interlaken\n\nThe hospitals fmi AG include the acute hospitals Interlaken and Frutigen, the health center Meiringen, the senior parks Frutigen and Weissenau, the ambulance service and the walk-in clinic in the Bernese Oberland.",
         "fr": "Vos responsabilités\n\n• Chef adjoint de la comptabilité financière\n\n• Appui à la gestion technique et de personnel de la comptabilité financière\n\n• Responsabilité technique des subdivisions de la comptabilité financière\n\n• Coopération dans tous les domaines de la comptabilité financière, ainsi que dans les domaines adjacents du contrôle et de la facturation\n\n• Appui et responsabilité partielle des états financiers et des audits\n\n• Optimisation et perfectionnement des processus, politiques et outils\n\n• Participation ou gestion de projets de numérisation et d'automatisation dans le secteur financier\n\n• Participation à la formation professionnelle et au traitement de divers thèmes de gestion des entreprises\n\n• Responsable de la comptabilité client et de la formation professionnelle (formation commerciale)\n\nVos compétences\n\n• Swiss Federal Financial and Accounting Professional Card ou formation équivalente\n\n• Au moins 5 ans d'expérience professionnelle dans une fonction comparable\n\n• Connaissance approfondie de la comptabilité financière et établissement indépendant des états financiers (OU, Swiss GAAP FER)\n\n• Très bonne connaissance de la comptabilité d'actifs et de l'analyse des transactions financières\n\n• Expérience dans le traitement des auditeurs et dans l'optimisation des processus financiers\n\n• Gestion sécurisée des systèmes comptables communs (de préférence Microsoft Business Central) et des applications Microsoft Office\n\n• Formation et formation continue: des projets de formation ou de formation continue, qui sont également dans l'intérêt opérationnel, nous soutenons extrêmement généreusement, parce que le développement professionnel et personnel de nos employés est très important pour nous. Cela s'applique également à la dotation des cadres, parce que nous préférons la dotation interne.\n\n• Famille, loisirs et travail (vous): Nous vous proposons des modèles attrayants de travail (temps), l'achat de congés non payés ou la possibilité de travailler à temps partiel dans tous les domaines, y compris dans l'équipe. Nous sommes heureux de répondre aux besoins individuels.\n\n• Travailler avec la qualité de vie (vous): Travailler en vue d'un monde montagneux unique? Un bain dans le lac au travail ? Activités extérieures illimitées en jours de congé? Est-ce votre désir de vivre et de travailler dans une grande région touristique et récréative? Nous vous l'accomplissons !\n\n• Ambiance de travail amicale (vous): Les nouveaux employés le ressentent déjà le premier jour de travail: avec nous vous serez accueillis et soutenus. Même dans la vie quotidienne, vous vous approchez ouvertement les uns des autres, vous vous saluez et vous aimez aider. Nous sommes fiers de la façon dont les employés se traitent et s'en occupent.\n\nPour toute question, veuillez contacter Antoine Essoungou Bony Malong, responsable de la comptabilité financière.\n\nSur nous\n\nL'hôpital fmi AG avec plus de 1600 employés comprend les deux hôpitaux actifs Interlaken et Frutigen, la psychiatrie de l'hôpital fmi AG, le centre de santé à Meiringen, les centres seniors à Frutigen et Interlaken, le service d'urgence avec 5 emplacements, la clinique de marche à Interlaken et diverses pratiques. En tant que groupe hospitalier moderne, nous fournissons des soins ambulatoires et hospitaliers, médicaux multidisciplinaires et psychiatriques dans l'Oberland bernois de l'est et du centre.\n\nLieu: Spital Interlaken\n\nLes hôpitaux fmi AG comprennent les hôpitaux actifs Interlaken et Frutigen, le centre de santé Meiringen, les parcs seniors Frutigen et Weissenau, le service d'ambulance et la clinique ambulatoire dans l'Oberland bernois."
       },
-      "needsRetranslation": true,
       "location": "Unterseen",
       "canton": "BE",
       "url": "https://jobs.spitalfmi.ch/offene-stellen/stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen/fcdd43f1-8358-48ab-8232-f5ab988b6bf2",
@@ -5008,11 +5044,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen",
+          "stv-responsabile-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-spitaler-fmi-ag-unterseen"
+        ],
+        "en": [
+          "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen"
+        ],
+        "fr": [
           "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen"
         ]
       },
       "previousSlugs": [
-        "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen"
+        "stv-leiter-in-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-fmi-unterseen",
+        "stv-responsabile-finanzbuchhaltung-fachexperte-fachexpertin-finanzen-80-100-spitaler-fmi-ag-unterseen"
       ],
       "salaryMin": 113000,
       "salaryMax": 192000,
@@ -5035,12 +5079,12 @@
     },
     {
       "id": "fmi-0d3ae49a7ded",
-      "slug": "kauffrau-kaufmann-sekretariat-direktions-e-pflegesekretariat-80-100-spitaler-fmi-ag-unterseen",
+      "slug": "impiegato-a-commerciale-segreteria-segreteria-di-direzione-e-di-assistenza-infermieristica-80-100-spitaler-fmi-ag",
       "slugByLocale": {
         "de": "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen",
-        "it": "kauffrau-kaufmann-sekretariat-direktions-e-pflegesekretariat-80-100-spitaler-fmi-ag-unterseen",
-        "en": "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen",
-        "fr": "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen"
+        "it": "impiegato-a-commerciale-segreteria-segreteria-di-direzione-e-di-assistenza-infermieristica-80-100-spitaler-fmi-ag",
+        "en": "merchant-merchant-secretariat-management-and-care-secretariat-80-100-spitaler-fmi-ag-unterseen",
+        "fr": "secretariat-merchant-secretariat-merchant-gestion-et-soins-80-100-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -5059,7 +5103,6 @@
         "en": "Your responsibilities\n\n• Varied turntable function for internal and external customers\n\n• Administrative and organizational tasks incl. Scheduling for relieving the management and nursing staff\n\n• Clever coordination of different work in consultation with the Kauffrau Secretariat Education and CV trainees\n\n• Supporting the processes around employees, students and trainees\n\n• Professional correspondence\n\n• Organization and participation in events and training events\n\nYour skills\n\n• Commercial vocational degree, ideally in health care and\nseveral years of professional experience in a comparable field of work\n\n• Service-oriented personality, empathetic and reliable\n\n• Oral and written stilsicher in the German language\n\n• Organizational talent, resilience in dealing with working peaks\n\n• Teamwork, pleasure in dealing with contact persons in different areas\n\n• Good office skills, willingness to work with digital tools\n\n• Training and further education: Training or further education projects, which are also in the operational interest, we support extremely generously, because the professional and personal development of our employees is very important to us. This also applies to the staffing of cadres, because we prefer internal staffing.\n\n• Attractive employment conditions: Our employment conditions are based on the GAV Bern hospitals and clinics. In various areas, we exceed the GAV standards and reward, for example, in the case of seniority gifts, the 2-year and 5-year seniority with Fridays.\n\n• Family, leisure and work (you): We offer you attractive working (time) models, the purchase of unpaid leave or the opportunity to work part-time in all areas, including in the squad. We are happy to respond to individual needs.\n\n• Working with quality of life (you): Working with a view to a unique mountain world? A bath in the lake at work? Unlimited outdoor activities on days off? Is it your desire to live and work in a great tourism and recreational region? We fulfill it to you!\n\nFor questions about the job, please contact Luzia Schmid, Head of Care (CNO).\n\nAbout us\n\nThe hospital fmi AG with over 1,600 employees includes the two acute hospitals Interlaken and Frutigen, the psychiatry of hospital fmi AG, the health center in Meiringen, the senior centers in Frutigen and Interlaken, the emergency service with 5 locations, the walk-in clinic in Interlaken and various practices. As a modern hospital group, we provide outpatient and inpatient, multidisciplinary medical and psychiatric care in the eastern and central Bernese Oberland.\n\nLocation: Spital Interlaken\n\nThe hospitals fmi AG include the acute hospitals Interlaken and Frutigen, the health center Meiringen, the senior parks Frutigen and Weissenau, the ambulance service and the walk-in clinic in the Bernese Oberland.",
         "fr": "Vos responsabilités\n\n• Fonction de platine variée pour les clients internes et externes\n\n• Tâches administratives et organisationnelles, y compris Calendrier pour soulager le personnel de gestion et de soins infirmiers\n\n• Coordination intelligente des différents travaux en consultation avec les stagiaires du Secrétariat de Kauffrau\n\n• Soutenir les processus entourant les employés, les étudiants et les stagiaires\n\n• Correspondance professionnelle\n\n• Organisation et participation à des manifestations et manifestations de formation\n\nVos compétences\n\n• Diplôme professionnel commercial, idéalement en soins de santé et\nplusieurs années d'expérience professionnelle dans un domaine de travail comparable\n\n• Personnalité orientée vers le service, empathie et fiabilité\n\n• Stilsicher oral et écrit en langue allemande\n\n• Le talent organisationnel, la résilience face aux pics de travail\n\n• Travail d'équipe, plaisir à traiter avec des personnes de contact dans différents domaines\n\n• Bonnes compétences de bureau, volonté de travailler avec des outils numériques\n\n• Formation et formation continue: des projets de formation ou de formation continue, qui sont également dans l'intérêt opérationnel, nous soutenons extrêmement généreusement, parce que le développement professionnel et personnel de nos employés est très important pour nous. Cela s'applique également à la dotation des cadres, parce que nous préférons la dotation interne.\n\n• Conditions d'emploi attrayantes: Nos conditions d'emploi sont basées sur les hôpitaux et cliniques GAV Bern. Dans divers domaines, nous dépassons les normes et récompenses du GAV, par exemple, dans le cas des cadeaux d'ancienneté, l'ancienneté de 2 ans et 5 ans avec les vendredis.\n\n• Famille, loisirs et travail (vous): Nous vous proposons des modèles attrayants de travail (temps), l'achat de congés non payés ou la possibilité de travailler à temps partiel dans tous les domaines, y compris dans l'équipe. Nous sommes heureux de répondre aux besoins individuels.\n\n• Travailler avec la qualité de vie (vous): Travailler en vue d'un monde montagneux unique? Un bain dans le lac au travail ? Activités extérieures illimitées en jours de congé? Est-ce votre désir de vivre et de travailler dans une grande région touristique et récréative? Nous vous l'accomplissons !\n\nPour toute question concernant le poste, veuillez contacter Luzia Schmid, responsable des soins (CNO).\n\nSur nous\n\nL'hôpital fmi AG avec plus de 1600 employés comprend les deux hôpitaux actifs Interlaken et Frutigen, la psychiatrie de l'hôpital fmi AG, le centre de santé à Meiringen, les centres seniors à Frutigen et Interlaken, le service d'urgence avec 5 emplacements, la clinique de marche à Interlaken et diverses pratiques. En tant que groupe hospitalier moderne, nous fournissons des soins ambulatoires et hospitaliers, médicaux multidisciplinaires et psychiatriques dans l'Oberland bernois de l'est et du centre.\n\nLieu: Spital Interlaken\n\nLes hôpitaux fmi AG comprennent les hôpitaux actifs Interlaken et Frutigen, le centre de santé Meiringen, les parcs seniors Frutigen et Weissenau, le service d'ambulance et la clinique ambulatoire dans l'Oberland bernois."
       },
-      "needsRetranslation": true,
       "location": "Unterseen",
       "canton": "BE",
       "url": "https://jobs.spitalfmi.ch/offene-stellen/kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat/4f361800-e13d-4fef-a50c-92f1005cafa3",
@@ -5088,11 +5131,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen",
+          "kauffrau-kaufmann-sekretariat-direktions-e-pflegesekretariat-80-100-spitaler-fmi-ag-unterseen"
+        ],
+        "en": [
+          "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen"
+        ],
+        "fr": [
           "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen"
         ]
       },
       "previousSlugs": [
-        "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen"
+        "kauffrau-kaufmann-sekretariat-direktions-und-pflegesekretariat-80-100-fmi-unterseen",
+        "kauffrau-kaufmann-sekretariat-direktions-e-pflegesekretariat-80-100-spitaler-fmi-ag-unterseen"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -5139,7 +5190,6 @@
         "de": "Dein Aufgabengebiet\n\n• Betreuung und Behandlung von Menschen mit vielfältigen medizinischen Anliegen in einem lebhaften, anspruchsvollen und touristisch geprägten alpinen Einzugsgebiet\n\n• Fachgerechte Versorgung von Patientinnen und Patienten aller Altersgruppen und Nationalitäten in unterschiedlichsten akuten und notfallmedizinischen Situationen\n\n• Selbstständige und eigenverantwortliche Gestaltung des Arbeitsalltags in enger interprofessioneller Zusammenarbeit mit der Akutpflegestation und weiteren Fachbereichen\n\nDeine Kompetenzen\n\n• Nachdiplomstudium als Expert:in Notfallpflege oder Pflegefachfrau/mann mit IMC Weiterbildung und Erfahrung Notfall\n\n• belastbare,selbstädnige und teamfähige Persönlichkeit mit ausgeprägtem Verantwortungsbewusstsein, hoher Motivation und empathischen Auftreten\n\n• Freude an der aktiven MItgestaltung von Arbeitsprozessen, sowie Interesse an fachlichen und organisatorischen Herausforderungen\n\n• Fremdsprachenkenntnisse sind von Vorteil\n\n• Tolle Zusammenarbeit aller Berufsgruppen: Alle reden von interdisziplinärer und berufsgruppenübergreifender Zusammenarbeit - wir tun es auch! Projekte und Arbeitsgruppen werden bewusst interdisziplinär und -professionell zusammengestellt. Und auch den informellen Austausch zwischen Berufsgruppen fördern wir bewusst durch verschiedene Aktivitäten.\n\n• Familie, Freizeit und Beruf (Du): Wir bieten dir attraktive Arbeits(zeit-)modelle, den Bezug von unbezahltem Urlaub oder die Möglichkeit zur Teilzeitarbeit in allen Bereichen, auch im Kader. Auf individuelle Bedürfnisse gehen wir gerne ein.\n\n• Arbeiten mit Lebensqualität (Du): Arbeiten mit Blick auf eine einmalige Bergwelt? Ein Bad im See am Feierabend? Unbegrenzte Outdoor-Aktivitäten an freien Tagen? Ist es dein Wunsch, in einer grossartigen Tourismus- und Erholungsregion zu leben und zu arbeiten? Wir erfüllen ihn dir!\n\n• Freundliches Arbeitsklima (Du): Neue Mitarbeitende spüren es schon am ersten Arbeitstag: Bei uns wirst du willkommen geheissen und unterstützt. Auch im Alltag geht man offen aufeinander zu, grüsst einander und hilft gerne. Wir sind stolz auf diesen Umgang der Mitarbeitenden untereinander und tragen Sorge dazu.\n\nFür Fragen zur Stelle wende dich gerne an Karin Völkel, Leiterin Pflege Frutigen.\n\nÜber uns\n\nZur Spitäler fmi AG mit über 1'600 Mitarbeitenden gehören die beiden Akutspitäler Interlaken und Frutigen, die Psychiatrie der Spitäler fmi AG, das Gesundheitszentrum in Meiringen, die Seniorenzentren in Frutigen und Interlaken, der Rettungsdienst mit 5 Standorten, die Walk-in-Clinic in Interlaken sowie verschiedene Praxen. Als moderne Spitalgruppe gewährleisten wir die ambulante und stationäre, multidisziplinäre medizinische und psychiatrische Versorgung im östlichen und zentralen Berner Oberland.\n\nStandort: Spital Frutigen\n\nZur Spitäler fmi AG gehören die Akutspitäler Interlaken und Frutigen, das Gesundheitszentrum Meiringen, die Seniorenparks Frutigen und Weissenau, der Rettungsdienst und die Walk-in-Clinic im Berner Oberland.",
         "fr": "Vos responsabilités\n\n• soins et le traitement de personnes avec des préoccupations médicales diverses dans un\nbassin alpin difficile et touristique\n\n• Soins professionnels pour les patients de tous groupes d'âge et de toutes nationalités dans une grande variété de situations médicales aiguës et d'urgence\n\n• Conception indépendante et autoresponsable du travail quotidien en interprofessionnel étroit\ncoopération avec l'unité de soins actifs et\nAutres domaines de compétence\n\nVos compétences\n\n• Études supérieures en tant qu'expert: en soins d'urgence ou spécialiste des soins infirmiers avec formation et perfectionnement IMC\nExpérience d'urgence\n\n• personnalité résiliente, indépendante et capable d'équipe avec un sens prononcé des responsabilités, une motivation élevée et une apparence empathique\n\n• Profitez de la participation active des processus de travail, ainsi que l'intérêt pour les défis professionnels et organisationnels\n\n• Les compétences linguistiques sont un avantage\n\n• Grande coopération de tous les groupes professionnels: Tout le monde parle de coopération interdisciplinaire et interprofessionnelle - nous le faisons aussi! Les projets et les groupes de travail sont délibérément regroupés de manière interdisciplinaire et professionnelle. Et nous promouvons consciemment l'échange informel entre les groupes professionnels par le biais de diverses activités.\n\n• Famille, loisirs et travail (vous): Nous vous proposons des modèles attrayants de travail (temps), l'achat de congés non payés ou la possibilité de travailler à temps partiel dans tous les domaines, y compris dans l'équipe. Nous sommes heureux de répondre aux besoins individuels.\n\n• Travailler avec la qualité de vie (vous): Travailler en vue d'un monde montagneux unique? Un bain dans le lac au travail ? Activités extérieures illimitées en jours de congé? Est-ce votre désir de vivre et de travailler dans une grande région touristique et récréative? Nous vous l'accomplissons !\n\n• Ambiance de travail amicale (vous): Les nouveaux employés le ressentent déjà le premier jour de travail : avec nous vous serez accueillis et soutenus. Même dans la vie quotidienne, vous vous approchez ouvertement les uns des autres, vous vous saluez et vous aimez aider. Nous sommes fiers de la façon dont les employés se traitent et s'en occupent.\n\nPour toute question au sujet de l'emploi, veuillez contacter Karin Völkel, Chef de Care Frutigen.\n\nÀ propos de nous\n\nL'hôpital fmi AG avec plus de 1600 employés comprend les deux hôpitaux actifs Interlaken et Frutigen, la psychiatrie de l'hôpital fmi AG, le centre de santé à Meiringen, les centres seniors à Frutigen et Interlaken, le service d'urgence avec 5 emplacements, la clinique de marche à Interlaken et diverses pratiques. En tant que groupe hospitalier moderne, nous fournissons des soins ambulatoires et hospitaliers, médicaux multidisciplinaires et psychiatriques dans l'Oberland bernois de l'est et du centre.\n\nLieu: Hôpital Frutigen\n\nLes hôpitaux fmi AG comprennent les hôpitaux actifs Interlaken et Frutigen, le centre de santé Meiringen, les parcs seniors Frutigen et Weissenau, le service d'ambulance et la clinique ambulatoire dans l'Oberland bernois."
       },
-      "needsRetranslation": true,
       "location": "Frutigen",
       "canton": "BE",
       "url": "https://jobs.spitalfmi.ch/offene-stellen/expert-in-notfallpflege-dipl-pflegefachperson-mit-imc-ausbildung/a4715f37-d24e-421d-9dd1-96b5a303e803",
@@ -5195,12 +5245,12 @@
     },
     {
       "id": "fmi-edacb2834687",
-      "slug": "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen",
+      "slug": "vicedirettore-vicedirettrice-di-reparto-del-centro-di-emergenza-alpina-di-interlaken-80-100-spitaler-fmi-ag-unterseen",
       "slugByLocale": {
         "de": "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen",
-        "it": "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen",
-        "en": "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen",
-        "fr": "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen"
+        "it": "vicedirettore-vicedirettrice-di-reparto-del-centro-di-emergenza-alpina-di-interlaken-80-100-spitaler-fmi-ag-unterseen",
+        "en": "deputy-head-of-station-alpine-emergency-centre-interlaken-80-100-spitaler-fmi-ag-unterseen",
+        "fr": "chef-fe-de-service-adjoint-e-du-centre-d-urgence-alpin-d-interlaken-80-100-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -5219,7 +5269,6 @@
         "en": "Your responsibilities\n\n• You support and represent the station management in personnel, organizational and operational management tasks.\n\n• You take on independently defined responsibilities and tasks.\n\n• You work actively in emergency care and support your colleagues in demanding everyday work.\n\n• You are committed to efficient processes and constructive interprofessional cooperation.\n\n• As a person responsible for the day, you coordinate the operational operation and are the central contact person for internal and external partners.\n\n• You promote a positive team culture and support employees and students in their development.\n\n• You actively shape change processes, participate in projects and support the implementation of nurturing and organizational concepts.\n\nYour skills\n\n• Closed NDS HF as dipl. Expert: in Emergency Care\n\n• Several years of professional experience in emergency care\n\n• Interest in management tasks and personal development\n\n• Leadership experience or a corresponding further education are advantageous\n\n• Interest in project management, process optimization and ideally Lean Healthcare\n\n• Strong social and communication skills\n\n• Independent, solution-oriented and responsible working method\n\n• Enjoyment of interprofessional cooperation at eye level\n\n• Openness to change and motivation to contribute new ideas\n\n• Good English skills in dealing with our international patients:\n\n• Attractive employment conditions: Our employment conditions are based on the GAV Bern hospitals and clinics. In various areas, we exceed the GAV standards and reward, for example, in the case of seniority gifts, the 2-year and 5-year seniority with Fridays.\n\n• Great cooperation of all professional groups: Everyone talks about interdisciplinary and cross-professional cooperation - we do it too! Projects and working groups are deliberately put together in an interdisciplinary and professional manner. And we also consciously promote the informal exchange between professional groups through various activities.\n\n• Family, leisure and work (you): We offer you attractive working (time) models, the purchase of unpaid leave or the opportunity to work part-time in all areas, including in the squad. We are happy to respond to individual needs.\n\n• Working with quality of life (you): Working with a view to a unique mountain world? A bath in the lake at work? Unlimited outdoor activities on days off? Is it your desire to live and work in a great tourism and recreational region? We fulfill it to you!\n\nFor questions about the job, please contact Ms. Ines Feldmann, Station Manager Care Emergency.\n\nAbout us\n\nThe hospital fmi AG with over 1,600 employees includes the two acute hospitals Interlaken and Frutigen, the psychiatry of hospital fmi AG, the health center in Meiringen, the senior centers in Frutigen and Interlaken, the emergency service with 5 locations, the walk-in clinic in Interlaken and various practices. As a modern hospital group, we provide outpatient and inpatient, multidisciplinary medical and psychiatric care in the eastern and central Bernese Oberland.\n\nLocation: Spital Interlaken\n\nThe hospitals fmi AG include the acute hospitals Interlaken and Frutigen, the health center Meiringen, the senior parks Frutigen and Weissenau, the ambulance service and the walk-in clinic in the Bernese Oberland.",
         "fr": "Vos responsabilités\n\n• Vous soutenez et représentez la direction de la station dans les tâches de gestion du personnel, de l'organisation et de l'exploitation.\n\n• Vous assumez des responsabilités et des tâches définies de façon indépendante.\n\n• Vous travaillez activement dans les soins d'urgence et aidez vos collègues à exiger un travail quotidien.\n\n• Vous êtes engagé dans des processus efficaces et une coopération interprofessionnelle constructive.\n\n• En tant que personne responsable de la journée, vous coordonnez l'opération opérationnelle et êtes la personne-ressource centrale pour les partenaires internes et externes.\n\n• Vous faites la promotion d'une culture d'équipe positive et aidez les employés et les étudiants dans leur développement.\n\n• Vous façonnez activement les processus de changement, participez à des projets et soutenez la mise en œuvre de concepts d'éducation et d'organisation.\n\nVos compétences\n\n• Fermé NDS HF en dipl. Expert: en soins d'urgence\n\n• Plusieurs années d'expérience professionnelle en soins d'urgence\n\n• Intérêt pour les tâches de gestion et le développement personnel\n\n• Une expérience de leadership ou une formation complémentaire correspondante sont avantageuses\n\n• Intérêt pour la gestion de projet, l'optimisation des processus et idéalement Lean Healthcare\n\n• Compétences sociales et de communication fortes\n\n• Méthode de travail indépendante, axée sur la solution et responsable\n\n• Appréciation de la coopération interprofessionnelle au niveau des yeux\n\n• Ouverture au changement et motivation pour apporter de nouvelles idées\n\n• Bonnes compétences en anglais dans le traitement de nos patients internationaux:\n\n• Conditions d'emploi attrayantes: Nos conditions d'emploi sont basées sur les hôpitaux et cliniques GAV Bern. Dans divers domaines, nous dépassons les normes et récompenses du GAV, par exemple, dans le cas des cadeaux d'ancienneté, l'ancienneté de 2 ans et 5 ans avec les vendredis.\n\n• Grande coopération de tous les groupes professionnels: Tout le monde parle de coopération interdisciplinaire et interprofessionnelle - nous le faisons aussi! Les projets et les groupes de travail sont délibérément regroupés de manière interdisciplinaire et professionnelle. Et nous promouvons consciemment l'échange informel entre les groupes professionnels par le biais de diverses activités.\n\n• Famille, loisirs et travail (vous): Nous vous proposons des modèles attrayants de travail (temps), l'achat de congés non payés ou la possibilité de travailler à temps partiel dans tous les domaines, y compris dans l'équipe. Nous sommes heureux de répondre aux besoins individuels.\n\n• Travailler avec la qualité de vie (vous): Travailler en vue d'un monde montagneux unique? Un bain dans le lac au travail ? Activités extérieures illimitées en jours de congé? Est-ce votre désir de vivre et de travailler dans une grande région touristique et récréative? Nous vous l'accomplissons !\n\nPour toute question au sujet du poste, veuillez communiquer avec Mme Ines Feldmann, gestionnaire des services d'urgence.\n\nSur nous\n\nL'hôpital fmi AG avec plus de 1600 employés comprend les deux hôpitaux actifs Interlaken et Frutigen, la psychiatrie de l'hôpital fmi AG, le centre de santé à Meiringen, les centres seniors à Frutigen et Interlaken, le service d'urgence avec 5 emplacements, la clinique de marche à Interlaken et diverses pratiques. En tant que groupe hospitalier moderne, nous fournissons des soins ambulatoires et hospitaliers, médicaux multidisciplinaires et psychiatriques dans l'Oberland bernois de l'est et du centre.\n\nLieu: Spital Interlaken\n\nLes hôpitaux fmi AG comprennent les hôpitaux actifs Interlaken et Frutigen, le centre de santé Meiringen, les parcs seniors Frutigen et Weissenau, le service d'ambulance et la clinique ambulatoire dans l'Oberland bernois."
       },
-      "needsRetranslation": true,
       "location": "Unterseen",
       "canton": "BE",
       "url": "https://jobs.spitalfmi.ch/offene-stellen/stv-stationsleiter-in-alpines-notfallzentrum-interlaken/4a07245e-090c-4a5b-ab2d-f0312ef91e52",
@@ -5263,16 +5312,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:58:33.701Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:58:33.701Z"
+      "firstSeenAt": "2026-12-16T22:58:33.701Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen"
+        ],
+        "en": [
+          "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen"
+        ],
+        "fr": [
+          "stv-stationsleiter-in-alpines-notfallzentrum-interlaken-80-100-fmi-unterseen"
+        ]
+      }
     },
     {
       "id": "fmi-90afb38a8127",
-      "slug": "dipl-physiotherapeut-in-60-100-fmi-frutigen",
+      "slug": "fisioterapista-diplomato-a-60-100-spitaler-fmi-ag-frutigen",
       "slugByLocale": {
         "de": "dipl-physiotherapeut-in-60-100-fmi-frutigen",
-        "it": "dipl-physiotherapeut-in-60-100-fmi-frutigen",
-        "en": "dipl-physiotherapeut-in-60-100-fmi-frutigen",
-        "fr": "dipl-physiotherapeut-in-60-100-fmi-frutigen"
+        "it": "fisioterapista-diplomato-a-60-100-spitaler-fmi-ag-frutigen",
+        "en": "qualified-physiotherapist-60-100-spitaler-fmi-ag-frutigen",
+        "fr": "oui-physiotherapeute-dans-60-100-spitaler-fmi-ag-frutigen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -5291,7 +5351,6 @@
         "en": "Your responsibilities\n\n• Treatment of outpatient and inpatient patients with complaints from all specialist areas\n\n• support customers in medical training therapy MTT\n\n• Completion of their tasks largely independently in an open-minded team with various interfaces to the medical profession and care\n\nYour skills\n\n• Dipl. Physical therapist: with in-depth expertise and experience in the acute hospital and outpatient area\n\n• Independent, flexible and responsible as well as team capable personality\n\n• Very good communication skills\n\n• Training and further education: Training or further education projects, which are also in the operational interest, we support extremely generously, because the professional and personal development of our employees is very important to us. This also applies to the staffing of cadres, because we prefer internal staffing.\n\n• Great cooperation of all professional groups: Everyone talks about interdisciplinary and cross-professional cooperation - we do it too! Projects and working groups are deliberately put together in an interdisciplinary and professional manner. And we also consciously promote the informal exchange between professional groups through various activities.\n\n• Family, leisure and work (you): We offer you attractive working (time) models, the purchase of unpaid leave or the opportunity to work part-time in all areas, including in the squad. We are happy to respond to individual needs.\n\n• Working with quality of life (you): Working with a view to a unique mountain world? A bath in the lake at work? Unlimited outdoor activities on days off? Is it your desire to live and work in a great tourism and recreational region? We fulfill it to you!\n\nIf you have any questions, please contact Katharina Kuttenberger, Head of Physiotherapy Frutigen.\n\nAbout us\n\nThe hospital fmi AG with over 1,600 employees includes the two acute hospitals Interlaken and Frutigen, the psychiatry of hospital fmi AG, the health center in Meiringen, the senior centers in Frutigen and Interlaken, the emergency service with 5 locations, the walk-in clinic in Interlaken and various practices. As a modern hospital group, we provide outpatient and inpatient, multidisciplinary medical and psychiatric care in the eastern and central Bernese Oberland.\n\nLocation: Hospital Frutigen\n\nThe hospitals fmi AG include the acute hospitals Interlaken and Frutigen, the health center Meiringen, the senior parks Frutigen and Weissenau, the ambulance service and the walk-in clinic in the Bernese Oberland.",
         "fr": "Vos responsabilités\n\n• Traitement des patients ambulatoires et hospitalisés ayant des plaintes de tous les secteurs spécialisés\n\n• soutenir les clients en thérapie de formation médicale MTT\n\n• Achèvement de leurs tâches en grande partie indépendamment dans une équipe ouverte avec différentes interfaces avec la profession médicale et les soins\n\nVos compétences\n\n• Dipl. Physiothérapeute : avec une expertise et une expérience approfondies dans le domaine de l'hôpital aigu et des consultations externes\n\n• Personnalité indépendante, flexible et responsable ainsi que capable d'équipe\n\n• Très bonnes compétences en communication\n\n• Formation et formation continue: des projets de formation ou de formation continue, qui sont également dans l'intérêt opérationnel, nous soutenons extrêmement généreusement, parce que le développement professionnel et personnel de nos employés est très important pour nous. Cela s'applique également à la dotation des cadres, parce que nous préférons la dotation interne.\n\n• Grande coopération de tous les groupes professionnels: Tout le monde parle de coopération interdisciplinaire et interprofessionnelle - nous le faisons aussi! Les projets et les groupes de travail sont délibérément regroupés de manière interdisciplinaire et professionnelle. Et nous promouvons consciemment l'échange informel entre les groupes professionnels par le biais de diverses activités.\n\n• Famille, loisirs et travail (vous): Nous vous proposons des modèles attrayants de travail (temps), l'achat de congés non payés ou la possibilité de travailler à temps partiel dans tous les domaines, y compris dans l'équipe. Nous sommes heureux de répondre aux besoins individuels.\n\n• Travailler avec la qualité de vie (vous): Travailler en vue d'un monde montagneux unique? Un bain dans le lac au travail ? Activités extérieures illimitées en jours de congé? Est-ce votre désir de vivre et de travailler dans une grande région touristique et récréative? Nous vous l'accomplissons !\n\nSi vous avez des questions, veuillez contacter Katharina Kuttenberger, responsable de la physiothérapie Frutigen.\n\nSur nous\n\nL'hôpital fmi AG avec plus de 1600 employés comprend les deux hôpitaux actifs Interlaken et Frutigen, la psychiatrie de l'hôpital fmi AG, le centre de santé à Meiringen, les centres seniors à Frutigen et Interlaken, le service d'urgence avec 5 emplacements, la clinique de marche à Interlaken et diverses pratiques. En tant que groupe hospitalier moderne, nous fournissons des soins ambulatoires et hospitaliers, médicaux multidisciplinaires et psychiatriques dans l'Oberland bernois de l'est et du centre.\n\nLieu: Hôpital Frutigen\n\nLes hôpitaux fmi AG comprennent les hôpitaux actifs Interlaken et Frutigen, le centre de santé Meiringen, les parcs seniors Frutigen et Weissenau, le service d'ambulance et la clinique ambulatoire dans l'Oberland bernois."
       },
-      "needsRetranslation": true,
       "location": "Frutigen",
       "canton": "BE",
       "url": "https://jobs.spitalfmi.ch/offene-stellen/dipl-physiotherapeut-in/122c17f6-653f-4fd1-ac25-dea6d72345ab",
@@ -5335,7 +5394,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:58:30.713Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:58:30.713Z"
+      "firstSeenAt": "2026-12-16T22:58:30.713Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-physiotherapeut-in-60-100-fmi-frutigen"
+        ],
+        "en": [
+          "dipl-physiotherapeut-in-60-100-fmi-frutigen"
+        ],
+        "fr": [
+          "dipl-physiotherapeut-in-60-100-fmi-frutigen"
+        ]
+      }
     },
     {
       "id": "fmi-084f2cedcd42",
