@@ -81,13 +81,21 @@ const SENSITIVE_LABEL = /e-?mail|phone|telefon|cellul|mobile|handy|natel|birth|g
 const DATE_LABEL = /date|datum|\bdata\b|geburt|nascita|naissance|birth/i;
 const PHONE_LABEL = /phone|telefon|cellul|mobile|handy|natel/i;
 
-/** A required field, or one of the kinds a wrong value costs the candidate dearly. */
-export function isSensitiveEntry(entry) {
-  return entry.required
-    || ['email', 'tel', 'date'].includes(entry.inputType)
+/** One of the kinds a wrong value costs the candidate dearly: contact, dates, permit, pay, address, consents. */
+export function isSensitiveKind(entry) {
+  return ['email', 'tel', 'date'].includes(entry.inputType)
     || (entry.kind === 'checkbox' && entry.action === 'check')
     || SENSITIVE_LABEL.test(entry.rawLabel || entry.label);
 }
+
+/** A required field, or a sensitive kind. */
+export function isSensitiveEntry(entry) {
+  return Boolean(entry.required) || isSensitiveKind(entry);
+}
+
+// A free text (a motivation, a note) loses nothing that matters when a portal cuts it; a short answer does.
+const FREE_TEXT_CHARS = 100;
+const isFreeText = (entry) => entry.multiline || String(entry.value).length >= FREE_TEXT_CHARS;
 
 const findOption = (options, text) => {
   const wanted = alnum(text);
@@ -158,7 +166,10 @@ export function compareEntry(entry, field) {
   // A portal that cuts a text at its declared limit shows the wanted text cut exactly there: either at the limit or at the sentence end
   // fitToLength (fill.mjs) keeps. A start that is merely a start of the wanted text is not the cut.
   if (entry.maxLength && String(entry.value).length > entry.maxLength
-    && [String(entry.value).slice(0, entry.maxLength), fitToLength(entry.value, entry.maxLength)].some((cut) => squash(cut) === seen)) return same;
+    && [String(entry.value).slice(0, entry.maxLength), fitToLength(entry.value, entry.maxLength)].some((cut) => squash(cut) === seen)) {
+    // Cut to a limit, an address, a name or a number loses what it said and a person looks; a long free text, even required, is normal.
+    return isFreeText(entry) && !isSensitiveKind(entry) ? same : different('cut_at_limit');
+  }
   const a = alnum(wanted);
   const b = alnum(seen);
   const wantedWords = words(wanted);

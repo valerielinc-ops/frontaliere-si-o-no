@@ -83,7 +83,7 @@ describe('menus, boxes and text', () => {
     expect(compareEntry(entry({ value: 'Via  Esempio, 1' }), shown({ value: 'via esempio 1' })).status).toBe('same');
     expect(compareEntry(entry({ value: 'Zürich' }), shown({ value: 'Zurich' })).status).toBe('same');
     const long = 'Prima frase. Seconda frase molto lunga che il portale taglia.';
-    expect(compareEntry(entry({ value: long, maxLength: 14 }), shown({ value: 'Prima frase.' })).status).toBe('same');
+    expect(compareEntry(entry({ value: long, maxLength: 14, kind: 'textarea', multiline: true }), shown({ value: 'Prima frase.' })).status).toBe('same');
     expect(compareEntry(entry({ value: 'Lugano' }), shown({ value: 'Bellinzona' })).status).toBe('different');
   });
 
@@ -105,7 +105,7 @@ describe('menus, boxes and text', () => {
     expect(compareEntry(entry({ value: 'Via Esempio 1, 6900 Lugano' }), shown({ value: 'Via Esempio 1' }))).toEqual({ status: 'unknown', reason: 'shown_shorter' });
     // A limit of the portal's own is still the same.
     const long = 'Prima frase. Seconda frase molto lunga che il portale taglia.';
-    expect(compareEntry(entry({ value: long, maxLength: 14 }), shown({ value: 'Prima frase.' })).status).toBe('same');
+    expect(compareEntry(entry({ value: long, maxLength: 14, kind: 'textarea', multiline: true }), shown({ value: 'Prima frase.' })).status).toBe('same');
   });
 
   it('compares numbers by value', () => {
@@ -163,9 +163,22 @@ describe('a part or an extension of the wanted value is never the same', () => {
 
   it('a text cut shorter than its limit is not the cut at the limit', () => {
     const e = entry({ value: 'Via Roma 10', maxLength: 5 });
-    // The two cuts the runner and a portal make: sharp at the limit, or at a word end as fitToLength (fill.mjs) does.
-    expect(compareEntry(e, shown({ value: 'Via R' })).status).toBe('same');
-    expect(compareEntry(e, shown({ value: 'Via' })).status).toBe('same');
+    // The two cuts the runner and a portal make: sharp at the limit, or at a word end as fitToLength (fill.mjs) does. On a short
+    // answer (an address, a name, a number) it is a loss of what it said: different, so a person looks when it is required.
+    expect(compareEntry(e, shown({ value: 'Via R' }))).toEqual({ status: 'different', reason: 'cut_at_limit' });
+    expect(compareEntry(e, shown({ value: 'Via' }))).toEqual({ status: 'different', reason: 'cut_at_limit' });
+    const required = entry({ label: 'via', rawLabel: 'Via', name: 'street', value: 'Via Roma 10', maxLength: 5, required: true });
+    expect(compareWanted([required], [shown({ label: 'Via', name: 'street', value: 'Via' })]).blocking).toHaveLength(1);
+    // A long free text cut at its limit is normal, required or not: no block and no warning.
+    const motivation = Array.from({ length: 80 }, (_, index) => `parola${index}`).join(' ') + '.';
+    const free = entry({ label: 'motivazione', rawLabel: 'Motivazione', name: 'why', kind: 'textarea', multiline: true, value: motivation, maxLength: 500, required: true });
+    const cutShown = shown({ label: 'Motivazione', name: 'why', kind: 'textarea', value: motivation.slice(0, 500) });
+    expect(compareEntry(free, cutShown).status).toBe('same');
+    const outcome = compareWanted([free], [cutShown]);
+    expect(outcome.blocking).toHaveLength(0);
+    expect(outcome.warnings).toHaveLength(0);
+    // The same cut on a sensitive kind of text is a loss again.
+    expect(compareEntry({ ...free, inputType: 'email', kind: 'text' }, shown({ value: motivation.slice(0, 500) })).status).toBe('different');
     // Anything else is not the cut: longer than the limit, or shorter than either cut.
     expect(compareEntry(e, shown({ value: 'Via Ro' })).status).toBe('different');
     expect(compareEntry(e, shown({ value: 'Vi' })).status).toBe('different');
