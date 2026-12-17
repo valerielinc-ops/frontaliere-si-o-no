@@ -110,7 +110,9 @@ jobs:
       # a single `actions/cache` the cache would be saved only if the whole job
       # succeeded, so one failed video would cost the whole download the next day.
       # The key follows what decides the content: the kit lockfile (Chrome and
-      # onnxruntime), the model manifest (revision + SHA-256) and the Praat manifest.
+      # onnxruntime), the model manifest (revision + SHA-256), the Praat manifest and
+      # the transcription manifest (Parakeet + Whisper): a cache saved before
+      # Parakeet existed has a different key, so an exact hit can never skip it.
       - name: Restore Chrome and model cache
         id: video_cache
         if: env.SOCIAL_EXPLAINER_RUN == 'true'
@@ -120,10 +122,21 @@ jobs:
             ~/.cache/puppeteer
             ~/.cache/ms-playwright
             ~/.cache/hyperframes/chrome
+            ~/.cache/hyperframes/parakeet
+            ~/.cache/hyperframes/optional
+            ~/.cache/hyperframes/whisper
             scripts/social-video/.cache
-          key: social-video-assets-${{ runner.os }}-${{ hashFiles('scripts/social-video/package-lock.json', 'scripts/social-video/lib/tts-providers/supertonic/model-manifest.json', 'scripts/social-video/lib/tts-providers/supertonic/praat-manifest.json') }}
+          key: social-video-assets-${{ runner.os }}-${{ hashFiles('scripts/social-video/package-lock.json', 'scripts/social-video/lib/tts-providers/supertonic/model-manifest.json', 'scripts/social-video/lib/tts-providers/supertonic/praat-manifest.json', 'scripts/social-video/lib/asr-manifest.json') }}
           restore-keys: |
             social-video-assets-${{ runner.os }}-
+
+      # Parakeet (primary transcription engine for every check: it hears every sentence
+      # in seconds, Whisper small skips whole sentences) and its sherpa-onnx runtime.
+      # Idempotent: a restored cache makes this a no-op. Whisper stays a second opinion and
+      # is installed by HyperFrames only if a check ever needs it.
+      - name: Install the Parakeet transcription model
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && steps.video_cache.outputs.cache-hit != 'true'
+        run: scripts/social-video/node_modules/.bin/hyperframes models install parakeet
 
       - name: Install ffmpeg
         if: env.SOCIAL_EXPLAINER_RUN == 'true'
@@ -192,10 +205,11 @@ jobs:
 
       # Save the cache even when a video failed, but ONLY if everything in it is
       # really there and verified, offline: the voice model (size + SHA-256 of
-      # every file), Praat (SHA-256) and the headless Chrome (the executable exists
-      # and answers `--version`): never a half-downloaded cache, because the exact
+      # every file), Praat (SHA-256), the headless Chrome (the executable exists
+      # and answers `--version`) and the transcription models (Parakeet with its
+      # runtime, size + SHA-256; Whisper only if present): never a half-downloaded cache, because the exact
       # restore does not check it again.
-      - name: Verify the voice model, Praat and Chrome cache
+      - name: Verify the voice model, Praat, Chrome and transcription cache
         id: model_verify
         if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && steps.video_cache.outputs.cache-hit != 'true'
         continue-on-error: true
@@ -210,8 +224,11 @@ jobs:
             ~/.cache/puppeteer
             ~/.cache/ms-playwright
             ~/.cache/hyperframes/chrome
+            ~/.cache/hyperframes/parakeet
+            ~/.cache/hyperframes/optional
+            ~/.cache/hyperframes/whisper
             scripts/social-video/.cache
-          key: social-video-assets-${{ runner.os }}-${{ hashFiles('scripts/social-video/package-lock.json', 'scripts/social-video/lib/tts-providers/supertonic/model-manifest.json', 'scripts/social-video/lib/tts-providers/supertonic/praat-manifest.json') }}
+          key: social-video-assets-${{ runner.os }}-${{ hashFiles('scripts/social-video/package-lock.json', 'scripts/social-video/lib/tts-providers/supertonic/model-manifest.json', 'scripts/social-video/lib/tts-providers/supertonic/praat-manifest.json', 'scripts/social-video/lib/asr-manifest.json') }}
 
       - name: Close the Codex auth broker
         if: always() && env.SOCIAL_EXPLAINER_RUN == 'true' && env.ONLY != 'job' && env.ONLY != 'border'

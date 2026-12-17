@@ -148,7 +148,9 @@ export default async function synthesize(segments, { voiceId, outDir, env = proc
     // ogni parola vale con la forma parlata o con quella mostrata («esse esse enne» / «SSN», «la mal» / «LAMal»): vedi forms-match.mjs
     const sims = similarityAlignedForms(batch.map((b) => unitFormItems(b.c.unit.tokens, b.c.unit.shownWords)), words.map((w) => w.text).join(' '));
     batch.forEach((b, k) => { b.x.sim = sims[k]; });
-    diagnosticsAsr = { words: words.length, takes: batch.length, audioSec: r3(batch.reduce((a, b) => a + b.x.w.length / sr + GAP, 0.6)) };
+    // il motore usato si legge dalla risposta (transcribe di asr.mjs lo verifica); un transcribe iniettato che non lo dice conta come configurato
+    if (words.engine && words.engine !== cfg.asrEngine) throw new Error(`supertonic: motore ASR diverso dal richiesto (chiesto ${cfg.asrEngine}, usato ${words.engine})`);
+    diagnosticsAsr = { engine: words.engine ?? cfg.asrEngine, model: words.model ?? null, seconds: words.seconds ?? null, words: words.length, takes: batch.length, audioSec: r3(batch.reduce((a, b) => a + b.x.w.length / sr + GAP, 0.6)) };
   }
   tick('asr', t);
 

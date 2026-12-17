@@ -188,7 +188,7 @@ describe('social-explainer-video.yml', () => {
   it('saves the Chrome and model cache after the build, even when a video failed, but only if the model is verified', () => {
     const file = 'social-explainer-video.yml';
     const restore = step(file, /Restore Chrome and model cache/);
-    const verify = step(file, /Verify the voice model, Praat and Chrome cache/);
+    const verify = step(file, /Verify the voice model, Praat, Chrome and transcription cache/);
     const save = step(file, /Save Chrome and model cache/);
     const build = step(file, /Build the videos/);
     const w = (x: Step) => (x as { with?: { key?: string; path?: string } }).with ?? {};
@@ -199,6 +199,15 @@ describe('social-explainer-video.yml', () => {
     expect(w(save).path).toContain('scripts/social-video/.cache');
     // the Chrome HyperFrames renders with lives in ~/.cache/hyperframes/chrome: it must be inside the saved paths it is verified against
     expect(w(save).path).toContain('~/.cache/hyperframes/chrome');
+    // Parakeet (primary transcription engine), its sherpa-onnx runtime and Whisper (second opinion) are saved too, and the key
+    // changes with their manifest: a cache saved before Parakeet existed can never be an exact hit
+    for (const dir of ['parakeet', 'optional', 'whisper']) expect(w(save).path).toContain(`~/.cache/hyperframes/${dir}`);
+    expect(String(w(restore).key)).toContain('asr-manifest.json');
+    const install = step(file, /Install the Parakeet transcription model/);
+    expect(install.run).toContain('hyperframes models install parakeet');
+    expect(indexOfStep(file, install)).toBeGreaterThan(indexOfStep(file, restore));
+    expect(indexOfStep(file, install)).toBeLessThan(indexOfStep(file, build));
+    expect(install.if).toContain("steps.video_cache.outputs.cache-hit != 'true'");
     // order: restore → build → verify → save
     expect(indexOfStep(file, restore)).toBeLessThan(indexOfStep(file, build));
     expect(indexOfStep(file, verify)).toBeGreaterThan(indexOfStep(file, build));

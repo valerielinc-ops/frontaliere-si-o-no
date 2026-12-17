@@ -7,6 +7,8 @@
 //     tokens: [{ spoken:"Fino", shownIndex:0 }, …, { spoken:"sessantaquattro", shownIndex:2 }, …, { spoken:"franchi.", shownIndex:4 }] }
 // `shownIndex` indicizza `shownWords` (le parole del sottotitolo, divise sugli spazi come fa il kit).
 // Funzione pura, nessuna dipendenza, nessun LLM.
+import { abbreviationKey, ABBREVIATIONS } from './abbreviations.mjs';
+
 
 const UNITS = ['zero', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove', 'dieci', 'undici', 'dodici', 'tredici', 'quattordici', 'quindici', 'sedici', 'diciassette', 'diciotto', 'diciannove'];
 const TENS = { 2: 'venti', 3: 'trenta', 4: 'quaranta', 5: 'cinquanta', 6: 'sessanta', 7: 'settanta', 8: 'ottanta', 9: 'novanta' };
@@ -20,6 +22,8 @@ export const DEFAULT_LEXICON = {
   ASL: 'asl', IRPEF: 'irpef', INPS: 'inps', INAIL: 'inail', IVA: 'iva', TILO: 'tilo', ISEE: 'isee', FIFA: 'fifa', NAF: 'naf', SEM: 'sem', LAMal: 'la mal', LAINS: 'la ins', LAA: 'elle a a',
   // sigle sillabate (anche quelle che la regola generale sillaberebbe: qui l'eccezione è esplicita)
   AVS: 'a vu esse', LPP: 'elle pi pi', AI: 'a i', AD: 'a di', UE: 'u e', CCT: 'ci ci ti', AFC: 'a effe ci', UFAS: 'ufas', SUVA: 'suva',
+  // abbreviazioni con il punto DENTRO la parola (quelle col punto finale sono in abbreviations.mjs)
+  'Dott.ssa': 'dottoressa', 'Dr.ssa': 'dottoressa', 'Sig.ra': 'signora',
   // valuta
   CHF: 'franchi', Fr: 'franchi', 'Fr.': 'franchi', '€': 'euro', EUR: 'euro',
   // luoghi e nomi difficili (accento tonico esplicito dove l'italiano lo sbaglia)
@@ -135,6 +139,13 @@ export function toSpeech(text, opts = {}) {
       push(numericCore(next.core, {}), i + 1, lead, '');
       push('franchi', i, '', next.trail);
       i += 1; continue;
+    }
+    // abbreviazione col punto: «St. Moritz» → «San Moritz». Il punto non chiude la frase (niente pausa né intonazione di fine frase)
+    const abbrKey = trail.startsWith('.') && !Object.hasOwn(o.lexicon, `${core}.`) ? abbreviationKey(`${core}.`) : null;
+    if (abbrKey && (abbrKey !== 'n' || (next !== null && /^\d/u.test(next.core)))) {
+      const word = ABBREVIATIONS[abbrKey];
+      push(/^\p{Lu}/u.test(core) ? `${word[0].toUpperCase()}${word.slice(1)}` : word, i, lead, trail.slice(1));
+      continue;
     }
     const ctx = { day: next !== null && MONTHS.includes(next.core.toLowerCase()), afterPermesso: prev === 'permesso' || prev === 'permessi' };
     push(core === '' ? '' : wordCore(core, o, ctx), i, lead, trail);

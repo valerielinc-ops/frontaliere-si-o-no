@@ -7,7 +7,7 @@ export const DEFAULTS = Object.freeze({
   // (`videoOverheadSec` = ciò che il kit aggiunge alla voce: attacco 0,3 s + coda 1,3 s + bordi della voce + margine); un numero fisso lo disattiva
   targetWpm: null, wpmRange: [163, 172], maxVideoSec: 58, videoOverheadSec: 1.75, wpmWindow: [158, 177], rhythmTolerance: 0.06,
   selection: { f0: 0.6, sim: 0.25, dur: 0.15 }, // pesi della scelta fra le prese: intonazione, trascrizione, vicinanza alla durata target
-  accentRoles: ['key'], language: 'it', seedSalt: 0,
+  accentRoles: ['key'], language: 'it', asrEngine: 'parakeet', seedSalt: 0,
   mergeMinWords: 3, rescalePauses: true, lexicon: {}, keepPreIntonation: false, keepTakes: false, // solo diagnosi: salva anche il parlato prima di Praat
   sceneGapSec: 0.28, leadSec: 0.12, tailSec: 0.35,
 });
@@ -65,6 +65,7 @@ function validate(c) {
   if (!Array.isArray(c.wpmRange) || !(c.wpmRange[0] >= 120 && c.wpmRange[0] < c.wpmRange[1] && c.wpmRange[1] <= 230)) bad('wpmRange [min,max] fra 120 e 230');
   if (c.targetWpm !== null && !(c.targetWpm >= c.wpmWindow[0] && c.targetWpm <= c.wpmWindow[1])) bad('targetWpm fuori da wpmWindow');
   if (c.targetWpm === null && !(c.wpmRange[0] >= c.wpmWindow[0] && c.wpmRange[1] <= c.wpmWindow[1])) bad('wpmRange fuori da wpmWindow');
+  if (!['parakeet', 'whisper'].includes(c.asrEngine)) bad('asrEngine parakeet|whisper (il primo è il motore primario; «auto» non si usa: sceglierebbe Whisper)');
   if (!(c.maxVideoSec >= 30 && c.maxVideoSec <= 59)) bad('maxVideoSec 30–59');
   if (!(c.videoOverheadSec >= 1 && c.videoOverheadSec <= 5)) bad('videoOverheadSec 1–5');
   if (!Array.isArray(c.styleMix) || !c.styleMix.length) bad('styleMix');
