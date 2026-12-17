@@ -823,10 +823,16 @@ const PHONE_CODE_FIELD_RE = new RegExp([
   String.raw`^\s*(?:mobile|mobil)\s*[:*]?\s*$`,
 ].join('|'), 'iu');
 const PHONE_COUNTRY_CODE_LABEL_RE = /\b(?:(?:country(?:\/region)?|nazione|paese|pays|land)\s+(?:phone\s+|calling\s+)?(?:code|codice|indicativo|vorwahl|prefix|prefisso)|prefisso\s+(?:internazionale|telefonico|telefono)|indicatif\s+(?:t[ée]l[ée]phonique|international)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|phone[\s_-]*prefix|l(?:ä|ae)ndervorwahl|landesvorwahl|telefonvorwahl)\b/i;
-// «Phone Number (Include Country Code)» asks for the whole number: a hint that the number carries its prefix is no
-// prefix field (the hint says include/inkl./avec/con, never «select the code»).
-const PHONE_INCLUSION_HINT_RE = /\(\s*(?:please\s+)?(?:incl(?:ude|uding|uded|\.)?|inkl(?:usive|\.)?|mit|avec|con|compres[oa]|y compris)\b[^)]*\)/gi;
-const withoutPhoneInclusionHint = (text) => String(text || '').replace(PHONE_INCLUSION_HINT_RE, ' ').replace(/\s+/g, ' ').trim();
+// «Phone Number (with Country Code)», «Telefonnummer inkl. Vorwahl», «Téléphone avec indicatif»: a label that names the
+// NUMBER and then says the prefix is part of it asks for the whole number, not for the prefix. A label that names only the
+// prefix («Country code», «Prefisso internazionale», «Vorwahl», «Phone country code») stays a prefix field.
+const PHONE_NUMBER_WORD_RE = /(?<![\p{L}])(?:phone|telephone|mobile|cell(?:ular)?|handy|natel|portable|telefon\w*|cellulare|t[ée]l[ée]phone|telefono)(?![\p{L}])/iu;
+const PHONE_INCLUSION_HINT_RE = /[(（［[]?\s*(?:please\s+)?(?:including|included|include|incl(?:\.|(?![\p{L}]))|inkl(?:usive|\.|(?![\p{L}]))|with|mit|avec|con|compres[oa]|y compris|comprenant)[\s:,-]*(?:the\s+|der\s+|das\s+|le\s+|il\s+|l['’])?(?:international\s+|calling\s+|dial(?:ing)?\s+|country\s+|phone\s+|telefon\s+|land(?:es)?\s*)*(?:country[\s_-]*code|calling[\s_-]*code|dial(?:ing)?[\s_-]*code|(?:international\s+)?(?:prefix|prefisso(?:\s+(?:internazionale|telefonico))?)|(?:l(?:ä|ae)nder|landes)?vorwahl|indicatif(?:\s+(?:t[ée]l[ée]phonique|international|pays))?|code\s+pays)[^)）\]］]*[)）\]］]?/giu;
+const withoutPhoneInclusionHint = (text) => {
+  const label = String(text || '').replace(/\s+/g, ' ').trim();
+  const stripped = label.replace(PHONE_INCLUSION_HINT_RE, ' ').replace(/\s+/g, ' ').trim();
+  return stripped !== label && PHONE_NUMBER_WORD_RE.test(stripped) ? stripped : label;
+};
 
 function isPhoneCountryQuestion(value, context = '', metadata = {}) {
   const label = withoutPhoneInclusionHint(value);
@@ -974,7 +980,7 @@ export function questionTopic(label, context = '', metadata = {}) {
   if (DATE_OF_BIRTH_RE.test(text) || nativeBirthDate || partBirthDate) return 'birth_date';
   if (isPhoneCountryQuestion(text, context, metadata)) return 'phone_country';
   if (PHONE_COUNTRY_CODE_LABEL_RE.test(withoutPhoneInclusionHint(text))) return '';
-  if (PHONE_CODE_FIELD_RE.test(text)) return 'phone';
+  if (PHONE_CODE_FIELD_RE.test(withoutPhoneInclusionHint(text))) return 'phone';
   const ageTopic = ageQuestionTopic(text);
   if (ageTopic) return ageTopic;
   const addressTopic = addressQuestionTopic(text, context, metadata);
@@ -1543,9 +1549,27 @@ function isNoLanguageAnswer(value) {
   return NO_LANGUAGE_OPTION_RE.test(comparableAnswer(value));
 }
 const FIRST_NAME_FIELD_RE = /\b(?:first[\s_-]*name|given[\s_-]*name|forename|vorname|pr[ée]nom|nome|nombre)\b/i;
-// A second or middle name is not the first name: «Secondo nome», «Zweiter Vorname», «Deuxième prénom» stay with the model or the candidate.
-const MIDDLE_NAME_FIELD_RE = /\b(?:middle[\s_-]*names?|(?:second[oa]?|seconde|zweit\w*|weitere\w*|deuxi[èe]me|autres?|altri|segundo)[\s_-]*(?:nome|nomi|name|names|vorname\w*|pr[ée]noms?|nombre\w*))\b/i;
-const isFirstNameLabel = (label) => FIRST_NAME_FIELD_RE.test(label) && !MIDDLE_NAME_FIELD_RE.test(label);
+// A second, middle or other given name is never the first name: «Secondo nome», «Zweiter Vorname», «Second given name»,
+// «Additional given name», «weitere Vornamen», «altri nomi», «autres prénoms». The one source of this reading: the runner's
+// other rules (optional identity fields) use this function too.
+const SECOND_NAME_RE = /(?<![\p{L}])(?:middle|second(?:o|a|e)?|zweit\w*|deuxi[èe]me|segundo|others?|additional|further|weitere\w*|altri|altro|autres?|zus[äa]tzlich\w*|aggiuntiv\w*|suppl[ée]mentaires?)[\s_-]*(?:(?:given|first|christian)[\s_-]*)?(?:names?|nome|nomi|vornamen?|vorname\w*|pr[ée]noms?|nombre\w*)(?![\p{L}])/iu;
+const OPTIONAL_WORD_RE = /(?<![\p{L}])(?:optional|if any|if applicable|if present|facoltativ\w*|opzional\w*|falls vorhanden|wenn vorhanden|optionnel\w*|le cas [ée]ch[ée]ant|s['’]il y en a)(?![\p{L}])/iu;
+/**
+ * Whether a caption asks for a second, middle or other given name. A second name that only appears in a parenthesis
+ * («First Name (Middle Name Optional)») or in an optional tail («First name, middle name if any») does not make the field
+ * one: it stays the first name. «First and middle name» in one field is a second-name field: not safe to fill by rule.
+ */
+export function isSecondNameLabel(label) {
+  const plain = String(label ?? '').replace(/[（［]/g, '(').replace(/[）］]/g, ')')
+    .replace(/\([^)]*\)?/g, ' ').replace(/\[[^\]]*\]?/g, ' ').replace(/\s+/g, ' ').trim();
+  const found = SECOND_NAME_RE.exec(plain);
+  if (!found) return false;
+  const before = plain.slice(0, found.index);
+  const after = plain.slice(found.index + found[0].length);
+  const separated = /[,;/&+–—-]\s*(?:(?:and|und|et|e|y)\s+)?$/iu.test(before);
+  return !(OPTIONAL_WORD_RE.test(after) && FIRST_NAME_FIELD_RE.test(before) && separated);
+}
+const isFirstNameLabel = (label) => FIRST_NAME_FIELD_RE.test(label) && !isSecondNameLabel(label);
 const LAST_NAME_FIELD_RE = /\b(?:last[\s_-]*name|surname|family[\s_-]*name|nachname|nom[\s_-]*de[\s_-]*famille|cognome|apellido)\b/i;
 const BARE_FIRST_NAME_FIELD_RE = /^first$/i;
 const BARE_LAST_NAME_FIELD_RE = /^last$/i;
@@ -2042,7 +2066,7 @@ export function expectedValueShape(field) {
   if (['password', 'file', 'search', 'url', 'number', 'hidden'].includes(inputType)) return '';
   const label = String(field.label || '');
   const bare = questionFromLabel(label);
-  if (isFirstNameLabel(label) || BARE_FIRST_NAME_FIELD_RE.test(bare)
+  if (FIRST_NAME_FIELD_RE.test(label) || isSecondNameLabel(label) || BARE_FIRST_NAME_FIELD_RE.test(bare)
     || LAST_NAME_FIELD_RE.test(label) || BARE_LAST_NAME_FIELD_RE.test(bare)
     || isPairedLastNameField(field)
     || FULL_NAME_FIELD_RE.test(label)) {
@@ -2200,7 +2224,7 @@ function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit
   // second field is still the applicant's email; never substitute it into a
   // field owned by a referee, emergency contact, or another person.
   else if (isTextEmailInput && IDENTITY_EMAIL_RE.test(label) && !otherPersonField) identityValue = identity.email || '';
-  else if (PHONE_CODE_FIELD_RE.test(label) && !PHONE_COUNTRY_CODE_LABEL_RE.test(withoutPhoneInclusionHint(label)) && !otherPersonField) identityValue = identity.phone || '';
+  else if (PHONE_CODE_FIELD_RE.test(withoutPhoneInclusionHint(label)) && !PHONE_COUNTRY_CODE_LABEL_RE.test(withoutPhoneInclusionHint(label)) && !otherPersonField) identityValue = identity.phone || '';
   else if (/\blinkedin\b/i.test(label) && !otherPersonField) identityValue = identity.linkedin || '';
   else if (isTextLinkInput && !otherPersonField) {
     const caption = label.replace(/[*:]/g, ' ').replace(/\s+/g, ' ').trim();
