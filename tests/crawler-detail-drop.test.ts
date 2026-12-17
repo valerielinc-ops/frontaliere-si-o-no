@@ -5,6 +5,7 @@ import {
   detailDropAdvisoryReason,
   detailDropFromSummary,
   detailDropSummaryFields,
+  isDetailPageGone,
 } from '../scripts/lib/crawler-detail-drop.mjs';
 import { nextCrawlerState } from '../scripts/check-crawler-health.mjs';
 
@@ -124,5 +125,22 @@ describe('Coop detail-drop summary channel', () => {
     expect(state.status).toBe('broken');
     expect(state.lastFailureReason).toContain('aborted before publishing');
     expect(state.lastFailureReason).toContain('source-extraction-failed');
+  });
+});
+
+describe('isDetailPageGone', () => {
+  it('accepts a definitive 404 or 410', () => {
+    expect(isDetailPageGone({ status: 404, retryable: false })).toBe(true);
+    expect(isDetailPageGone({ status: 410 })).toBe(true);
+  });
+
+  it('rejects every other status, a retryable one, an anti-bot fence and non-HTTP errors', () => {
+    for (const status of [200, 400, 401, 403, 429, 500, 503]) {
+      expect(isDetailPageGone({ status })).toBe(false);
+    }
+    expect(isDetailPageGone({ status: 404, retryable: true })).toBe(false);
+    expect(isDetailPageGone({ status: 404, antiBotExhausted: true })).toBe(false);
+    expect(isDetailPageGone(new Error('fetch failed'))).toBe(false);
+    expect(isDetailPageGone(null)).toBe(false);
   });
 });
