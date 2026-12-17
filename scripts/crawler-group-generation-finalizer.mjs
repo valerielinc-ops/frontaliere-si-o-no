@@ -25,6 +25,7 @@ import {
 import { isCrawlerGenerationToken } from './lib/crawler-generation-token.mjs';
 
 const GIT_TIMEOUT_MS = 30_000;
+const REMOTE_MAIN_FETCH_TIMEOUT_MS = 120_000;
 export const CRAWLER_GENERATION_LEDGER_PATH = 'data/crawler-generation-ledger.jsonl';
 
 function safeLedgerPath(cwd, requestedPath = CRAWLER_GENERATION_LEDGER_PATH) {
@@ -183,12 +184,12 @@ export function memberCrawlStateDir(runnerTemp, group) {
   return path.join(runnerTemp, 'crawler-generation', `group-${group}`);
 }
 
-function runGit(cwd, args, encoding = 'utf8') {
+function runGit(cwd, args, encoding = 'utf8', timeoutMs = GIT_TIMEOUT_MS) {
   return execFileSync('git', args, {
     cwd,
     encoding,
     stdio: ['ignore', 'pipe', 'pipe'],
-    timeout: GIT_TIMEOUT_MS,
+    timeout: timeoutMs,
     killSignal: 'SIGTERM',
     env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
   });
@@ -288,7 +289,12 @@ export function finalizeCrawlerGroup(input) {
   let manifest;
   try {
     receipts = loadReceipts(input.receiptsDir, expectedCrawlerIds, input.generationToken, additionalReasons);
-    runGit(input.cwd, ['fetch', '--no-tags', '--depth=2000', input.remoteName, 'main']);
+    runGit(
+      input.cwd,
+      ['fetch', '--no-tags', '--depth=2000', input.remoteName, 'main'],
+      'utf8',
+      REMOTE_MAIN_FETCH_TIMEOUT_MS,
+    );
     remoteCommit = runGit(input.cwd, ['rev-parse', `${input.remoteName}/main`]).trim();
 
     for (const receipt of receipts) {
