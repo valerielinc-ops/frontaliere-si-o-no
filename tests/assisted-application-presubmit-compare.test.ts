@@ -87,6 +87,21 @@ describe('menus, boxes and text', () => {
     expect(compareEntry(entry({ value: 'Lugano' }), shown({ value: 'Bellinzona' })).status).toBe('different');
   });
 
+  it('a portal that shows more than was wanted is the same value; one that shows less is not', () => {
+    // More: it added something.
+    expect(compareEntry(entry({ value: 'Via Esempio 1' }), shown({ value: 'Via Esempio 1, 6900 Lugano' })).status).toBe('same');
+    // Less, a piece gone at the start or in the middle: different.
+    expect(compareEntry(entry({ value: 'mario.rossi@example.test' }), shown({ value: 'ario.rossi@example.test' }))).toEqual({ status: 'different', reason: 'value_shorter' });
+    expect(compareEntry(entry({ value: 'Via Esempio 1' }), shown({ value: 'Via 1' }))).toEqual({ status: 'different', reason: 'value_shorter' });
+    // Less than half left: different even when it is the start.
+    expect(compareEntry(entry({ value: 'Via Esempio 1, 6900 Lugano' }), shown({ value: 'Via' }))).toEqual({ status: 'different', reason: 'value_shorter' });
+    // Whole leading words, at least half left: only reported.
+    expect(compareEntry(entry({ value: 'Via Esempio 1, 6900 Lugano' }), shown({ value: 'Via Esempio 1' }))).toEqual({ status: 'unknown', reason: 'shown_shorter' });
+    // A limit of the portal's own is still the same.
+    const long = 'Prima frase. Seconda frase molto lunga che il portale taglia.';
+    expect(compareEntry(entry({ value: long, maxLength: 14 }), shown({ value: 'Prima frase.' })).status).toBe('same');
+  });
+
   it('compares numbers by value', () => {
     expect(compareEntry(entry({ inputType: 'number', value: '5500' }), shown({ value: '5500.00' })).status).toBe('same');
     expect(compareEntry(entry({ inputType: 'number', value: '5500' }), shown({ value: '5000' })).status).toBe('different');

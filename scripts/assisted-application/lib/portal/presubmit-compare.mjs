@@ -148,12 +148,28 @@ export function compareEntry(entry, field) {
   if (wanted === seen || alnum(wanted) === alnum(seen)) return same;
   // A portal cuts a text at its limit (fill.mjs fitToLength does the same on our side): what it shows begins the wanted text.
   if (entry.maxLength && wanted.length > entry.maxLength && wanted.startsWith(seen)) return same;
-  // A mask or a suffix the portal adds around the value (a prefix, a unit, a city after the street).
   const a = alnum(wanted);
   const b = alnum(seen);
-  if (a && b && (a.includes(b) || b.includes(a))) return same;
+  // The portal added something around the value (a prefix, a unit, a city after the street): what was wanted is all there.
+  if (a && b.includes(a)) return same;
+  // The portal shows LESS than was wanted. A piece missing at the start or in the middle («ario.rossi» for «mario.rossi»), or
+  // less than half left, is a different value; a cut that keeps whole leading words («Via Esempio 1» of «Via Esempio 1, 6900
+  // Lugano») may be a display limit: reported, never blocking.
+  const wantedWords = words(wanted);
+  const shownWords = words(seen);
+  if (b && b.length < a.length && (a.includes(b) || isSubsequence(shownWords, wantedWords))) {
+    const leadingWords = shownWords.every((word, index) => word === wantedWords[index]);
+    return leadingWords && b.length * 2 >= a.length ? unknown('shown_shorter') : different('value_shorter');
+  }
   return different('value_differs');
 }
+
+const words = (value) => squash(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const isSubsequence = (small, big) => {
+  let at = 0;
+  for (const word of big) if (word === small[at]) at += 1;
+  return at === small.length;
+};
 
 /**
  * @param {Array<object>} wantedEntries entries from field-memory afterApply

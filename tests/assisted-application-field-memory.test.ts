@@ -157,6 +157,35 @@ describe('a run with the memory on', () => {
   });
 });
 
+describe('a store that fails once', () => {
+  it('gets the lost notes again at the next write, once, and a second failure drops them', async () => {
+    const written: any[] = [];
+    let failures = 1;
+    const store = {
+      load: async () => ({ methods: [] }),
+      record: async (_host: string, delta: any) => { if (failures > 0) { failures -= 1; throw new Error('down'); } written.push(delta); },
+    };
+    const memory = createFieldMemory({ store: store as any, memoryMode: 'on' });
+    const note = (round: number) => {
+      memory.afterApply({ url: URL_A, fields: [cityField], actions: [{ fieldId: 'f2', action: 'fill', value: 'Lugano' }], results: [{ fieldId: 'f2', ok: true, method: 'fill' }], epoch: round });
+      return memory.afterTransition({ snapshot: { fields: [] }, moved: true });
+    };
+    await note(1); // fails, kept
+    await note(2); // carries the first note and writes
+    expect(written).toHaveLength(1);
+    expect(written[0].methods.reduce((sum: number, entry: any) => sum + entry.ok, 0)).toBe(2);
+
+    // Down for good: the notes of the first failed write are carried once, then dropped, never piling up.
+    failures = 99;
+    await note(3);
+    await note(4);
+    failures = 0;
+    await note(5);
+    expect(written).toHaveLength(2);
+    expect(written[1].methods.reduce((sum: number, entry: any) => sum + entry.ok, 0)).toBe(1);
+  });
+});
+
 describe('findSameField', () => {
   it('finds the control again by kind, label and name, and refuses a doubtful match', () => {
     const target = { kind: 'text', label: 'città di residenza', name: 'city' };

@@ -12,7 +12,7 @@ const URL_FORM = 'https://jobs.example-portal.test/apply/step-1';
 const CITY = 'Mendrisio';
 const PHONE = '+41 79 555 01 23';
 
-const PAGE = `<!doctype html><html><body><form id="f" onsubmit="return false">
+const PAGE = `<!doctype html><html><head><meta charset="utf-8"></head><body><form id="f" onsubmit="return false">
   <label for="city">Città di residenza</label><input id="city" name="city" type="text" required>
   <label for="phone">Telefono</label><input id="phone" name="phone" type="tel" required>
   <label for="privacy">Accetto la privacy</label><input id="privacy" name="privacy" type="checkbox">
@@ -36,7 +36,7 @@ beforeAll(async () => {
   browser = await launchChromium({ headless: true });
   const context = await browser.newContext();
   page = await context.newPage();
-  await page.route('https://jobs.example-portal.test/**', (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: PAGE }));
+  await page.route('https://jobs.example-portal.test/**', (route: any) => route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: PAGE }));
 }, 120_000);
 
 afterAll(async () => { await browser?.close(); });

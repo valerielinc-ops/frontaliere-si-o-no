@@ -220,13 +220,29 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
     bucket.set(key, entry);
   };
 
+  // What a write that failed carries to the next flush: once. Written twice without success it is dropped, so a store that stays down
+  // never makes the run's memory grow.
+  const requeued = new Map(); // host -> payload
+
   const flush = async () => {
     if (!store || (!remembering && !comparing)) return;
-    for (const [host, pendingDelta] of [...deltas]) {
+    const hosts = new Set([...deltas.keys(), ...requeued.keys()]);
+    for (const host of hosts) {
+      const pendingDelta = deltas.get(host);
+      const carried = requeued.get(host);
       deltas.delete(host);
-      const payload = { methods: [...pendingDelta.methods.values()], failures: [...pendingDelta.failures.values()] };
+      requeued.delete(host);
+      const payload = {
+        methods: [...(carried?.methods || []), ...(pendingDelta ? pendingDelta.methods.values() : [])],
+        failures: [...(carried?.failures || []), ...(pendingDelta ? pendingDelta.failures.values() : [])],
+      };
       if (!payload.methods.length && !payload.failures.length) continue;
-      await store.record(host, payload, now()).catch((error) => log(`field memory not saved: ${String(error?.message || error).slice(0, 80)}`));
+      try {
+        await store.record(host, payload, now());
+      } catch (error) {
+        log(`field memory not saved${carried ? '' : ', will retry'}: ${String(error?.message || error).slice(0, 80)}`);
+        if (!carried) requeued.set(host, payload);
+      }
     }
   };
 
