@@ -74,6 +74,12 @@ export default function PasteLinkApplicationPage({
   const [redirectUrl, setRedirectUrl] = useState<string | null>(null);
   const [actionSlot, setActionSlot] = useState<HTMLElement | null>(null);
   const checkoutRunRef = useRef(0);
+  // Each check has a number and remembers its link: an answer for another link, or for a check that is over, is dropped.
+  const previewRunRef = useRef(0);
+  const linkRef = useRef(link);
+  linkRef.current = link;
+  const inputRef = useRef<HTMLInputElement>(null);
+  const focusInputRef = useRef(false);
   const awaitingSignInRef = useRef(Boolean(readPendingPasteLink()));
   const orderId = readPasteLinkOrderId(locationSearch);
 
@@ -95,11 +101,26 @@ export default function PasteLinkApplicationPage({
     setRedirectUrl(null);
   }, []);
 
-  const changeLink = () => {
+  /** Forget the preview, the order under way, the checkout and the card form: whatever was payable is no longer. */
+  const dropPreview = useCallback(() => {
+    previewRunRef.current += 1;
+    setChecking(false);
     resetPayment();
     setPosting(null);
     setMessage(null);
+  }, [resetPayment]);
+
+  // «Not this one?»: the field comes back with the old link selected, the focus in it, and nothing payable left.
+  const changeLink = () => {
+    focusInputRef.current = true;
+    dropPreview();
   };
+  useEffect(() => {
+    if (posting || !focusInputRef.current || !inputRef.current) return;
+    focusInputRef.current = false;
+    inputRef.current.focus();
+    inputRef.current.select();
+  }, [posting, switchState]);
 
   const startCheckout = useCallback(async (found: ExternalPostingPreview) => {
     if (!authUser?.getIdToken) return;
@@ -153,9 +174,7 @@ export default function PasteLinkApplicationPage({
   }, [authUser, t]);
 
   const checkLink = useCallback(async (value: string) => {
-    setMessage(null);
-    resetPayment();
-    setPosting(null);
+    dropPreview();
     if (!signedIn) {
       savePendingPasteLink(value);
       awaitingSignInRef.current = true;
@@ -165,7 +184,10 @@ export default function PasteLinkApplicationPage({
     awaitingSignInRef.current = false;
     setNeedsSignIn(false);
     setChecking(true);
+    const run = previewRunRef.current;
     const result = await previewExternalPosting(value, authUser);
+    // The link was changed (or the check dropped) while the server was reading: that answer is for another link.
+    if (run !== previewRunRef.current || value !== linkRef.current.trim()) return;
     setChecking(false);
     if (result.status === 'accepted') {
       clearPendingPasteLink();
@@ -188,7 +210,7 @@ export default function PasteLinkApplicationPage({
       setNeedsSignIn(true);
     }
     setMessage(t(`jobBoard.pasteLink.error.${result.code}`));
-  }, [authUser, resetPayment, signedIn, startCheckout, t]);
+  }, [authUser, dropPreview, signedIn, startCheckout, t]);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -262,6 +284,7 @@ export default function PasteLinkApplicationPage({
         <p className="text-sm text-subtle sm:text-base">{t('jobBoard.pasteLink.subtitle')}</p>
       </header>
 
+      {!posting && (
       <form onSubmit={submit} className="mt-6 space-y-2" noValidate>
         <label htmlFor="paste-link-input" className="block text-sm font-semibold text-heading">{t('jobBoard.pasteLink.linkLabel')}</label>
         <input
@@ -271,8 +294,13 @@ export default function PasteLinkApplicationPage({
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
+          ref={inputRef}
           value={link}
-          onChange={(event) => setLink(event.target.value)}
+          onChange={(event) => {
+            // Any edit makes the preview shown (and what is payable with it) stale.
+            if (posting || payment || checking) dropPreview();
+            setLink(event.target.value);
+          }}
           placeholder={t('jobBoard.pasteLink.linkPlaceholder')}
           aria-describedby="paste-link-help"
           className="min-h-[44px] w-full rounded-stripe border border-edge bg-surface px-3 py-2 text-base text-heading placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -289,6 +317,7 @@ export default function PasteLinkApplicationPage({
           {checking ? t('jobBoard.pasteLink.checking') : t('jobBoard.pasteLink.check')}
         </button>
       </form>
+      )}
 
       {needsSignIn && (
         <div className="mt-4 space-y-2 rounded-stripe border border-edge bg-surface-alt px-3 py-3" role="status" data-testid="paste-link-sign-in">
