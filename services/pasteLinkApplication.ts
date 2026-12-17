@@ -17,9 +17,13 @@ export function usePasteLinkApplicationEnabled(): boolean {
   const [enabled, setEnabled] = useState(false);
   useEffect(() => {
     let cancelled = false;
-    getPublicConfigValue(PASTE_LINK_APPLICATION_RC_KEY)
-      .then((value) => { if (!cancelled) setEnabled(String(value ?? '').trim().toLowerCase() === 'on'); })
-      .catch(() => { if (!cancelled) setEnabled(false); });
+    try {
+      Promise.resolve(getPublicConfigValue(PASTE_LINK_APPLICATION_RC_KEY))
+        .then((value) => { if (!cancelled) setEnabled(String(value ?? '').trim().toLowerCase() === 'on'); })
+        .catch(() => { if (!cancelled) setEnabled(false); });
+    } catch {
+      // A read that cannot even start counts as «off».
+    }
     return () => { cancelled = true; };
   }, []);
   return enabled;
@@ -40,12 +44,12 @@ export function trackPasteLinkEntryClick(placement: PasteLinkPlacement): Promise
 }
 
 /**
- * What every link to the page needs: the switch (off until Remote Config says `on`, so nothing renders and nothing is
- * linked), the path in the current language and a click handler that records the click before a plain navigation
- * (at most 400 ms; modified clicks open as usual).
+ * What a link to the page needs once the switch is `on`: the path in the current language and a click handler that
+ * records the click before a plain navigation (at most 400 ms; modified clicks open as usual). Call it only from a
+ * component that is rendered after `usePasteLinkApplicationEnabled()` is true: with the switch off nothing here runs
+ * (no locale read, no path).
  */
 export function usePasteLinkEntry(placement: PasteLinkPlacement) {
-  const enabled = usePasteLinkApplicationEnabled();
   const [locale] = useLocale();
   const href = getPasteLinkApplicationPath(locale);
   const onClick = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
@@ -55,7 +59,7 @@ export function usePasteLinkEntry(placement: PasteLinkPlacement) {
     void Promise.race([tracked, new Promise<void>((resolve) => { setTimeout(resolve, 400); })])
       .then(() => { window.location.assign(href); });
   }, [placement, href]);
-  return { enabled, href, onClick };
+  return { href, onClick };
 }
 
 const PENDING_LINK_KEY = 'paste_link_pending';

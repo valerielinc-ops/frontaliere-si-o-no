@@ -1,15 +1,18 @@
 import { ArrowUpRight, Link2 } from 'lucide-react';
 import { useTranslation } from '@/services/i18n';
-import { usePasteLinkEntry } from '@/services/pasteLinkApplication';
+import { usePasteLinkApplicationEnabled, usePasteLinkEntry } from '@/services/pasteLinkApplication';
 
 /**
  * A short box that points to «Incolla link» from the concierge page and from the job list. It shows nothing
  * until PASTE_LINK_APPLICATION is `on`, so with the switch off no page links to the product.
  */
 export default function PasteLinkCallout({ surface }: { surface: 'concierge' | 'job_list' }) {
-  const { enabled, href, onClick } = usePasteLinkEntry(surface === 'concierge' ? 'concierge_page' : 'job_list');
+  return usePasteLinkApplicationEnabled() ? <PasteLinkCalloutBox surface={surface} /> : null;
+}
+
+function PasteLinkCalloutBox({ surface }: { surface: 'concierge' | 'job_list' }) {
+  const { href, onClick } = usePasteLinkEntry(surface === 'concierge' ? 'concierge_page' : 'job_list');
   const { t } = useTranslation();
-  if (!enabled) return null;
   return (
     <a
       href={href}

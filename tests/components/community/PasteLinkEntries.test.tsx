@@ -11,15 +11,27 @@ const mocks = vi.hoisted(() => ({
   switchValue: 'off' as string | null,
   locale: 'it' as 'it' | 'en' | 'de' | 'fr',
   track: vi.fn(),
+  pathFor: vi.fn(),
+  localeReads: vi.fn(),
 }));
 
 vi.mock('@/services/firebase', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/firebase')>()),
   getPublicConfigValue: vi.fn(async (key: string) => (key === 'PASTE_LINK_APPLICATION' ? mocks.switchValue : null)),
 }));
+vi.mock('@/services/router', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@/services/router')>();
+  return {
+    ...original,
+    getPasteLinkApplicationPath: (...args: Parameters<typeof original.getPasteLinkApplicationPath>) => {
+      mocks.pathFor(...args);
+      return original.getPasteLinkApplicationPath(...args);
+    },
+  };
+});
 vi.mock('@/services/i18n', () => ({
   getLocale: () => mocks.locale,
-  useLocale: () => [mocks.locale],
+  useLocale: () => { mocks.localeReads(); return [mocks.locale]; },
   useTranslation: () => ({
     t: (key: string, values?: Record<string, string>) => Object.entries(values || {}).reduce(
       (text, [name, value]) => text.replaceAll(`{${name}}`, value),
@@ -85,6 +97,22 @@ afterEach(() => {
 describe('«Incolla link»: links to the page', () => {
   it.each([['off'], ['ON-ISH'], [''], [null]])('renders nothing while the switch is %j', async (value) => {
     mocks.switchValue = value;
+    const { container } = renderAll();
+    await settle();
+    expect(container.querySelector('a')).toBeNull();
+  });
+
+  it('runs nothing of the page link while the switch is off: no path computed, no locale read', async () => {
+    mocks.switchValue = 'off';
+    renderAll();
+    await settle();
+    expect(mocks.pathFor).not.toHaveBeenCalled();
+    expect(mocks.localeReads).not.toHaveBeenCalled();
+  });
+
+  it('counts a Remote Config read that throws as «off»', async () => {
+    const firebase = await import('@/services/firebase');
+    vi.mocked(firebase.getPublicConfigValue).mockImplementationOnce(() => { throw new Error('no config'); });
     const { container } = renderAll();
     await settle();
     expect(container.querySelector('a')).toBeNull();
