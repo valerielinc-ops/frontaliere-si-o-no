@@ -77,18 +77,30 @@ function nameWords(name) {
   return words;
 }
 
-/** Whether the folded text holds the person: first and last name together, in either order. */
-function namesPerson(folded, words) {
+/** The ways a page may write the person: first and last name together, in either order. */
+function nameForms(words) {
   const first = words[0];
   const last = words[words.length - 1];
-  const forms = new Set([words.join(' '), [last, ...words.slice(0, -1)].join(' '), `${first} ${last}`, `${last} ${first}`]);
-  const haystack = wrap(folded);
-  return [...forms].some((form) => haystack.includes(wrap(form)));
+  return [...new Set([words.join(' '), [last, ...words.slice(0, -1)].join(' '), `${first} ${last}`, `${last} ${first}`])];
 }
+
+/** Word positions where the phrase starts in the folded text. */
+function phraseStarts(tokens, phrase) {
+  const parts = phrase.split(' ');
+  const starts = [];
+  for (let index = 0; index + parts.length <= tokens.length; index += 1) {
+    if (parts.every((part, offset) => tokens[index + offset] === part)) starts.push(index);
+  }
+  return starts;
+}
+
+/** A role counts for a person only when one of its occurrences starts this many words from one of the name's. */
+export const ROLE_NEAR_NAME_WORDS = 15;
 
 /**
  * Whether a page backs a proposed person. Everything is read from the page text WE fetched: the full name (first
- * and last name together, either order), the company's name and the role as the page words it.
+ * and last name together, either order), the company's name anywhere on the page, and the role as the page words it,
+ * starting within 15 words of the name (before or after).
  * @returns {{ok:boolean, reason?:string}}
  */
 export function pageNamesPerson({ text, name, company, role }) {
@@ -99,11 +111,16 @@ export function pageNamesPerson({ text, name, company, role }) {
   const core = companyCore(company);
   if (core.length < 3) return { ok: false, reason: 'company_unverifiable' };
   if (!wrap(folded).includes(wrap(core))) return { ok: false, reason: 'company_not_on_page' };
-  if (!namesPerson(folded, words)) return { ok: false, reason: 'name_not_on_page' };
+  const tokens = folded.split(' ');
+  const nameStarts = nameForms(words).flatMap((form) => phraseStarts(tokens, form));
+  if (!nameStarts.length) return { ok: false, reason: 'name_not_on_page' };
   const foldedRole = foldText(role);
   if (foldedRole.length < 2 || foldedRole.length > ROLE_MAX_CHARS) return { ok: false, reason: 'role_invalid' };
-  if (!wrap(folded).includes(wrap(foldedRole))) return { ok: false, reason: 'role_not_on_page' };
-  return { ok: true };
+  const roleStarts = phraseStarts(tokens, foldedRole);
+  if (!roleStarts.length) return { ok: false, reason: 'role_not_on_page' };
+  // On a page with many people, the role of one must not be taken for another's: it has to sit next to the name.
+  const near = roleStarts.some((roleStart) => nameStarts.some((nameStart) => Math.abs(roleStart - nameStart) <= ROLE_NEAR_NAME_WORDS));
+  return near ? { ok: true } : { ok: false, reason: 'role_not_near_name' };
 }
 
 const HR_ROLE_RE = /(?:^| )(?:hr|rh|human resources?|risorse umane|ressources humaines|recruit\w*|talent|personal\w*|people (?:and|culture|ops|operations))(?: |$)/;
