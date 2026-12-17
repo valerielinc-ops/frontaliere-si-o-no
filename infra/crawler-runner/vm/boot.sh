@@ -1,7 +1,7 @@
 #!/bin/bash
 # Bootstrap della VM spot `crawler-vm` (Container-Optimized OS). Lanciato dal metadata
 # `startup-script` come unita' systemd transiente (`crawler-wave.service`), a ogni avvio:
-#   1. scarica da gs://<bucket>/vm/ config.json, run-wave.mjs, report-fault.{sh,mjs};
+#   1. scarica da gs://<bucket>/vm/ config.json, run-wave.mjs, redact-secrets.mjs, report-fault.{sh,mjs};
 #   2. fa il pull dell'immagine crawler indicata (per digest) in config.json;
 #   3. esegue l'orchestratore nell'immagine stessa, col socket di docker;
 #   4. a orchestratore finito (ondata completa, niente da fare o errore) spegne la VM.
@@ -52,7 +52,7 @@ fetch() { # oggetto destinazione
   done
 }
 
-for f in config.json run-wave.mjs report-fault.sh report-fault.mjs; do
+for f in config.json run-wave.mjs redact-secrets.mjs report-fault.sh report-fault.mjs; do
   fetch "vm/$f" "$STATE/vm/$f" || { log "download di vm/$f fallito"; exit 10; }
 done
 STAGE=image

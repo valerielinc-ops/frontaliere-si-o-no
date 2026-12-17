@@ -58,6 +58,39 @@ if [ -z "$target_repo" ]; then
   exit 1
 fi
 
+# Environment channel (MAIN_PUSH_AUTH_CHANNEL=env, set by the crawler runner,
+# infra/crawler-runner/crawler-entry.sh): the credential already travels as an
+# `http.https://github.com/.extraheader` entry of GIT_CONFIG_COUNT/KEY_n/VALUE_n.
+# Never write it into the remote URL: `git remote set-url` puts the token in
+# argv, and git's performance trace (GIT_TRACE_PERFORMANCE) records every argv
+# and `git remote-https origin <url>` line (the crawler logs uploaded to GCS
+# carried the PAT that way). The remote stays credential-less and there is no
+# checkout-persisted header to clear in that runner. Fail closed when the
+# header is missing so a push never goes out unauthenticated or as another
+# identity.
+if [ "${MAIN_PUSH_AUTH_CHANNEL:-}" = env ]; then
+  env_header=0
+  env_count="${GIT_CONFIG_COUNT:-0}"
+  case "$env_count" in ''|*[!0-9]*) env_count=0 ;; esac
+  env_index=0
+  while [ "$env_index" -lt "$env_count" ]; do
+    env_key="GIT_CONFIG_KEY_${env_index}"
+    env_value="GIT_CONFIG_VALUE_${env_index}"
+    case "${!env_key:-}" in
+      http.https://github.com/.extraheader)
+        case "${!env_value:-}" in [Aa][Uu][Tt][Hh][Oo][Rr][Ii][Zz][Aa][Tt][Ii][Oo][Nn]:*) env_header=1 ;; *) env_header=0 ;; esac
+        ;;
+    esac
+    env_index=$((env_index + 1))
+  done
+  if [ "$env_header" != 1 ]; then
+    echo "::error::MAIN_PUSH_AUTH_CHANNEL=env but GIT_CONFIG_* carries no AUTHORIZATION extraheader for https://github.com/; refusing to push without an explicit credential." >&2
+    exit 1
+  fi
+  git remote set-url origin "https://github.com/${target_repo}.git"
+  exit 0
+fi
+
 # actions/checkout persists AUTHORIZATION: basic <GITHUB_TOKEN> as an
 # extraheader. That header wins over credentials embedded in the remote URL,
 # so a rewrite that leaves it in place silently pushes back as

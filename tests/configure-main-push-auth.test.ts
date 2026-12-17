@@ -378,3 +378,73 @@ describe('checkout credential removal outside configure-main-push-auth.sh', () =
     expect(bare, bare.join('\n')).toEqual([]);
   });
 });
+
+describe('configure-main-push-auth.sh with MAIN_PUSH_AUTH_CHANNEL=env (crawler runner)', () => {
+  const HEADER_KEY = 'http.https://github.com/.extraheader';
+  const run = (repoDir: string, env: Record<string, string>) =>
+    execFileSync('bash', [SCRIPT_PATH], {
+      cwd: repoDir,
+      env: { PATH: process.env.PATH ?? '', HOME: repoDir, GITHUB_PAT: PAT_TOKEN, ...env },
+      encoding: 'utf8',
+      stdio: 'pipe',
+    });
+
+  it('keeps origin credential-less: the token travels only in the GIT_CONFIG_* extraheader, never in a URL or argv', () => {
+    const repoDir = initRepo('https://github.com/owner-a/repo-a.git');
+    try {
+      run(repoDir, {
+        MAIN_PUSH_AUTH_CHANNEL: 'env',
+        GIT_CONFIG_COUNT: '1',
+        GIT_CONFIG_KEY_0: HEADER_KEY,
+        GIT_CONFIG_VALUE_0: 'AUTHORIZATION: basic ZmFrZTpmYWtl',
+      });
+      expect(originUrl(repoDir)).toBe('https://github.com/owner-a/repo-a.git');
+      expect(readFileSync(join(repoDir, '.git', 'config'), 'utf8')).not.toContain(PAT_TOKEN);
+    } finally {
+      rmSync(repoDir, { recursive: true, force: true });
+    }
+  });
+
+  it('removes a credential an earlier call left in the origin URL', () => {
+    const repoDir = initRepo('https://x-access-token:stale-token@github.com/owner-a/repo-a.git');
+    try {
+      run(repoDir, {
+        MAIN_PUSH_AUTH_CHANNEL: 'env',
+        GIT_CONFIG_COUNT: '2',
+        GIT_CONFIG_KEY_0: 'core.pager',
+        GIT_CONFIG_VALUE_0: 'cat',
+        GIT_CONFIG_KEY_1: HEADER_KEY,
+        GIT_CONFIG_VALUE_1: 'Authorization: basic ZmFrZTpmYWtl',
+      });
+      expect(originUrl(repoDir)).toBe('https://github.com/owner-a/repo-a.git');
+    } finally {
+      rmSync(repoDir, { recursive: true, force: true });
+    }
+  });
+
+  it('fails closed when the environment carries no AUTHORIZATION extraheader for github.com', () => {
+    for (const env of [
+      {},
+      { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: HEADER_KEY, GIT_CONFIG_VALUE_0: 'X-Other: value' },
+      { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'http.https://example.com/.extraheader', GIT_CONFIG_VALUE_0: 'AUTHORIZATION: basic ZmFrZTpmYWtl' },
+    ]) {
+      const repoDir = initRepo('https://github.com/owner-a/repo-a.git');
+      try {
+        expect(() => run(repoDir, { MAIN_PUSH_AUTH_CHANNEL: 'env', ...env })).toThrow(/no AUTHORIZATION extraheader/);
+        expect(originUrl(repoDir)).toBe('https://github.com/owner-a/repo-a.git');
+      } finally {
+        rmSync(repoDir, { recursive: true, force: true });
+      }
+    }
+  });
+
+  it('without the variable the historical behaviour is unchanged (token in the origin URL for CI)', () => {
+    const repoDir = initRepo('https://github.com/owner-a/repo-a.git');
+    try {
+      run(repoDir, {});
+      expect(originUrl(repoDir)).toBe(`https://x-access-token:${PAT_TOKEN}@github.com/owner-a/repo-a.git`);
+    } finally {
+      rmSync(repoDir, { recursive: true, force: true });
+    }
+  });
+});

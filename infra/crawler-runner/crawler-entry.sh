@@ -64,10 +64,30 @@ metadata_token() {
   curl -fsS -H 'Metadata-Flavor: Google' \
     'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token' | jq -r .access_token
 }
-gcs_put() { # file object content-type
+# BEGIN upload-redazione
+# Ogni file caricato nel bucket passa dal filtro di redact-secrets.mjs (credenziali in URL, header
+# Authorization, token GitHub, valori letterali delle variabili segrete): una traccia diagnostica di git o
+# l'errore di un crawler non possono piu' portare un segreto fuori dal task. Se il filtro fallisce il file NON
+# viene caricato (fail-closed). Unica eccezione: gli archivi .tgz, che non si filtrano a flusso e vanno
+# impacchettati con pack_logs (filtro sulla cartella PRIMA di tar) o contengono solo dati pubblici del sito.
+REDACT_SECRETS="${CRAWLER_REDACT_SECRETS:-/opt/crawler-runner/redact-secrets.mjs}"
+gcs_put_raw() { # file object content-type: carica cosi' com'e' (solo per gcs_put)
   curl -fsS -X POST -H "Authorization: Bearer $(metadata_token)" -H "Content-Type: ${3:-application/octet-stream}" \
     --data-binary "@$1" "https://storage.googleapis.com/upload/storage/v1/b/$BUCKET/o?uploadType=media&name=$2" >/dev/null
 }
+gcs_put() { # file object content-type
+  local clean rc=0
+  case "$2" in *.tgz) gcs_put_raw "$1" "$2" "${3:-}"; return ;; esac
+  clean="$(mktemp "$RUNNER_TEMP/upload-clean.XXXXXX")" || return 1
+  if env -u NODE_OPTIONS node "$REDACT_SECRETS" < "$1" > "$clean"; then gcs_put_raw "$clean" "$2" "${3:-}" || rc=$?; else rc=1; log "filtro delle credenziali fallito: $2 NON caricato"; fi
+  rm -f "$clean"
+  return "$rc"
+}
+pack_logs() { # destinazione.tgz: oscura le credenziali nei log del task e poi li impacchetta (niente tar se il filtro fallisce)
+  env -u NODE_OPTIONS node "$REDACT_SECRETS" --in-place "$RUNNER_TEMP/crawler-generation" 2>/dev/null \
+    && tar -czf "$1" -C "$RUNNER_TEMP" "crawler-generation" 2>/dev/null
+}
+# END upload-redazione
 gcs_get() { # object file
   curl -fsS -H "Authorization: Bearer $(metadata_token)" \
     "https://storage.googleapis.com/storage/v1/b/$BUCKET/o/$(printf '%s' "$1" | jq -sRr @uri)?alt=media" -o "$2"
@@ -95,6 +115,23 @@ cg_read() { # memory.peak|memory.current: cgroup v2, altrimenti il corrispondent
   cat "/sys/fs/cgroup/$1" 2>/dev/null || cat "/sys/fs/cgroup/$v1" 2>/dev/null || echo n/d
 }
 SITE_URL="https://github.com/valerielinc-ops/frontaliere-si-o-no.git"
+# BEGIN git-auth
+# Autenticazione di git senza che il token compaia in un argv o in un URL: un `extraheader` per github.com
+# passato dall'AMBIENTE (GIT_CONFIG_COUNT/KEY_n/VALUE_n, git >= 2.31), la stessa forma di actions/checkout.
+# Ne' `git remote set-url` ne' `git push <url>` portano il PAT, quindi non lo vedono ne' la traccia delle
+# prestazioni di git (GIT_TRACE_PERFORMANCE registra l'argv di ogni comando) ne' `ps`. Non scrive su disco:
+# .git/config resta senza credenziali. MAIN_PUSH_AUTH_CHANNEL=env dice a scripts/lib/configure-main-push-auth.sh
+# (chiamato da git-commit-data.sh a ogni push) di non riscrivere origin con il token.
+crawler_git_auth_env() { # PAT [prefisso-url, default https://github.com/]
+  local basic idx scope="${2:-https://github.com/}"
+  basic="$(printf 'x-access-token:%s' "$1" | base64 | tr -d '\n')"
+  idx="${GIT_CONFIG_COUNT:-0}"
+  export "GIT_CONFIG_KEY_${idx}=http.${scope}.extraheader"
+  export "GIT_CONFIG_VALUE_${idx}=AUTHORIZATION: basic ${basic}"
+  export GIT_CONFIG_COUNT=$((idx + 1))
+  export MAIN_PUSH_AUTH_CHANNEL=env
+}
+# END git-auth
 retry() { local n=0; until "$@"; do n=$((n + 1)); [ "$n" -ge 3 ] && return 1; log "tentativo $n fallito: $*; riprovo tra $((n * 30))s"; sleep $((n * 30)); done; }
 TREE="$RUNNER_TEMP/tree.txt"
 CLONE_T0=$(date +%s)
@@ -109,8 +146,10 @@ git config advice.detachedHead false
 git config gc.auto 0
 git config maintenance.auto false
 git config fetch.writeCommitGraph false
-# Diagnosi dei tempi di git (opt-in): CRAWLER_RUNNER_GIT_TRACE=1 salva la traccia delle prestazioni di ogni
-# comando git del task (anche quelli lanciati dal finalizzatore) e la carica nel bucket a fine task.
+# Diagnosi dei tempi di git (opt-in, solo per diagnosi): CRAWLER_RUNNER_GIT_TRACE=1 salva la traccia delle
+# prestazioni di ogni comando git del task (anche quelli lanciati dal finalizzatore) e la carica nel bucket a
+# fine task. La traccia registra gli argv, ma il token non ne ha piu' (crawler_git_auth_env) e il file passa
+# comunque dal filtro delle credenziali in gcs_put.
 if [ "${CRAWLER_RUNNER_GIT_TRACE:-0}" = 1 ]; then export GIT_TRACE_PERFORMANCE="$RUNNER_TEMP/git-perf.log"; fi
 git sparse-checkout init --no-cone
 # Giro 0: solo lo strumento della chiusura, il workflow del gruppo e package.json.
@@ -183,7 +222,9 @@ mkdir -p .cache data/translation-cache
 
 if [ "$MODE" = commit ]; then
   [ -n "${GITHUB_PAT:-}" ] || die "GITHUB_PAT assente da Remote Config: nessun crawler parte (modo commit)" 3
-  git remote set-url origin "https://x-access-token:${GITHUB_PAT}@github.com/valerielinc-ops/frontaliere-si-o-no.git"
+  # Il remoto resta senza credenziali (SITE_URL): il PAT passa solo dall'ambiente, mai da un argv o da un URL.
+  git remote set-url origin "$SITE_URL"
+  crawler_git_auth_env "$GITHUB_PAT"
   export GH_TOKEN="$GITHUB_PAT" GH_REPO="valerielinc-ops/frontaliere-si-o-no"
   export DATA_PIPELINE_LEASE=1            # lease globale dentro git-commit-data.sh; niente DATA_PIPELINE_LEASE_AUTH => modo Firestore/ADC
   age=$(( $(date +%s) - $(git log -1 --format=%ct HEAD) ))
@@ -268,7 +309,7 @@ if [ "$MODE" = shadow ]; then
   # slice, summary, scaduti e ricevute dei membri dovuti; i log del gruppo.
   ( cd "$WORK/site" && git status --porcelain --untracked-files=all -- data | awk '{print $2}' | grep -E '^data/(jobs/by-crawler|jobs/expired/by-crawler|jobs-crawler-summaries)/' > "$OUT/changed-paths.txt" || true )
   ( cd "$WORK/site" && tar -czf "$OUT/data.tgz" -T "$OUT/changed-paths.txt" 2>/dev/null || true )
-  tar -czf "$OUT/state.tgz" -C "$RUNNER_TEMP" "crawler-generation" 2>/dev/null || true
+  pack_logs "$OUT/state.tgz" || true
   cp "$RUNNER_TEMP/wave-plan-$GROUP.json" "$RUNNER_TEMP/time-$GROUP.txt" "$RUNNER_TEMP/gaps-$GROUP.json" "$RUNNER_TEMP/closure-$GROUP.json" "$OUT/" 2>/dev/null || true
   printf '{"group":"%s","waveId":"%s","numericId":"%s","siteCommit":"%s","exit":%s,"durationSeconds":%s,"maxRssKb":"%s","cgroupPeakBytes":"%s","checkoutPeakBytes":"%s","cloneSeconds":%s,"gapsExit":%s}\n' \
     "$GROUP" "$WAVE_ID" "$WAVE_NUMERIC_ID" "$WAVE_SITE_COMMIT" "$RUN_EXIT" "$RUN_SECONDS" "$MAX_RSS_KB" "$CGROUP_PEAK" "$PEAK_CHECKOUT" "$CLONE_SECONDS" "$GAPS_EXIT" > "$OUT/result.json"
@@ -277,7 +318,7 @@ if [ "$MODE" = shadow ]; then
   done
 else
   [ -s "$AI_CACHE_PATH" ] && gcs_put "$AI_CACHE_PATH" "cache/jobs-ai-cache.json" application/json || true
-  tar -czf "$RUNNER_TEMP/state.tgz" -C "$RUNNER_TEMP" "crawler-generation" 2>/dev/null && gcs_put "$RUNNER_TEMP/state.tgz" "commit-logs/$WAVE_ID/$GROUP/state.tgz" || true
+  pack_logs "$RUNNER_TEMP/state.tgz" && gcs_put "$RUNNER_TEMP/state.tgz" "commit-logs/$WAVE_ID/$GROUP/state.tgz" || true
 fi
 
 [ -s "$RUNNER_TEMP/git-perf.log" ] && gcs_put "$RUNNER_TEMP/git-perf.log" "$([ "$MODE" = shadow ] && echo shadow || echo commit-logs)/$WAVE_ID/$GROUP/git-perf.log" text/plain || true
