@@ -11848,6 +11848,12 @@ export function accountApplicationDuplicate(snapshot, { allowCandidateHome = fal
   return null;
 }
 
+/** What the page's buttons and links say (a list that offers «show more» is not shown whole). */
+function controlTexts(snapshot) {
+  return [...(snapshot?.buttons || []), ...(snapshot?.links || [])]
+    .map((control) => control?.text || control?.label || control?.ariaLabel || '').filter(Boolean);
+}
+
 function isApplicationHistoryPage(snapshot) {
   const headings = [snapshot?.title, snapshot?.heading,
     ...(snapshot?.headings || []).map((heading) => typeof heading === 'string' ? heading : heading?.text || heading?.label || '')]
@@ -11929,7 +11935,7 @@ export async function inspectRecoveredApplicationHistory({
   }
   // `job`: only for an account shared by several orders, whose list also names other postings (accountHistoryScope.mjs).
   const finding = scopeHistoryFindingToJob(accountApplicationDuplicate(historyView, { allowCandidateHome: navigatedCandidateHome }),
-    { listPage: isApplicationHistoryPage(historyView), text: historyView?.text, job });
+    { listPage: isApplicationHistoryPage(historyView), text: historyView?.text, controls: controlTexts(historyView), job });
   return { finding, historyView, navigatedCandidateHome };
 }
 
@@ -14722,7 +14728,7 @@ export async function submitViaPortal(ctx) {
       const visibleText = await applicationHistoryText(page).catch(() => '');
       visibleView = visibleText ? { ...view, text: visibleText } : view;
       const visibleFinding = scopeHistoryFindingToJob(accountApplicationDuplicate(visibleView),
-        { listPage: isApplicationHistoryPage(visibleView), text: visibleView?.text, job: sharedAccountJob });
+        { listPage: isApplicationHistoryPage(visibleView), text: visibleView?.text, controls: controlTexts(visibleView), job: sharedAccountJob });
       if (visibleFinding?.status === 'already_applied') {
         evidence.accountRecovery = { applicationCheck: visibleFinding };
         return handoff('account_application_already_applied');

@@ -26,8 +26,12 @@ import { portalAccountHostKey } from './lib/applicationExistsReconciliation.js';
 export const PORTAL_DEPOSIT_IDENTITIES_COLLECTION = 'assisted_application_identities';
 export const PORTAL_DEPOSIT_SCOPE_FIELD = 'portalAccountsScope';
 export const PORTAL_DEPOSIT_LEASES_COLLECTION = 'portal_account_leases';
-/** A run lasts at most 90 minutes (PORTAL_RUN_MAX_RUNTIME_MS); its lease is renewed at every login page it meets. */
-export const PORTAL_DEPOSIT_LEASE_TTL_MS = 45 * 60 * 1000;
+/**
+ * A run lasts at most PORTAL_RUN_MAX_RUNTIME_MS (90 minutes, scripts/assisted-application/lib/portal/portal.mjs, which
+ * this module cannot import: the runner imports it): the lease covers a whole run plus 5 minutes, and is renewed at
+ * every login page. tests/assisted-application-account-per-candidate.test.ts fails if the two drift apart.
+ */
+export const PORTAL_DEPOSIT_LEASE_TTL_MS = (90 + 5) * 60 * 1000;
 /** The runner's switch, read from the environment the Remote Config loader fills (scripts/load-rc-env.mjs). */
 export const PORTAL_DEPOSIT_FLAG = 'ASSISTED_APPLICATION_CANDIDATE_IDENTITY';
 

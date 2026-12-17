@@ -10,7 +10,7 @@ vi.mock('../functions/src/remoteConfigSecrets.js', () => ({
 const { hostKey, portalAccountStore } = await import('../scripts/assisted-application/lib/portal/account.mjs');
 const { accountAfterRejectedPassword, reserveOrBusyHandoff } = await import('../scripts/assisted-application/lib/portal/accountDeposit.mjs');
 const { scopeHistoryFindingToJob } = await import('../scripts/assisted-application/lib/portal/accountHistoryScope.mjs');
-const { candidateDepositRef, portalAccountsFor, portalAccountsScopeFor, deleteCandidateDeposit } = await import('../functions/src/assistedApplicationPortalDeposit.js');
+const { PORTAL_DEPOSIT_LEASE_TTL_MS, candidateDepositRef, portalAccountsFor, portalAccountsScopeFor, deleteCandidateDeposit } = await import('../functions/src/assistedApplicationPortalDeposit.js');
 const { candidateOrderFacts } = await import('../functions/src/assistedApplicationUnmatchedInbox.js');
 const { resolveInboundOrder } = await import('../functions/src/assistedApplicationInboundMatch.js');
 const { claimedByPortalAccount } = await import('../functions/src/assistedApplicationInbound.js');
@@ -108,8 +108,21 @@ describe('one order at a time', () => {
     await one.release();
     expect(await two.reserve(HOST)).toMatchObject({ status: 'reserved' });
     // A dead run's lease expires by itself.
-    now += 60 * 60 * 1000;
+    now += 100 * 60 * 1000;
     expect(await one.reserve(HOST)).toMatchObject({ status: 'reserved' });
+  });
+
+  it('a lease covers a whole run: the longest run plus five minutes', async () => {
+    const { PORTAL_RUN_MAX_RUNTIME_MS } = await import('../scripts/assisted-application/lib/portal/portal.mjs');
+    expect(PORTAL_DEPOSIT_LEASE_TTL_MS).toBe(PORTAL_RUN_MAX_RUNTIME_MS + 5 * 60 * 1000);
+    const store = seeded();
+    let now = 1000;
+    await storeFor(store, 'o1', ON, () => now).reserve(HOST);
+    // At the very end of a longest run another order still finds it taken.
+    now += PORTAL_RUN_MAX_RUNTIME_MS;
+    expect(await storeFor(store, 'o2', ON, () => now).reserve(HOST)).toMatchObject({ status: 'busy' });
+    now += 5 * 60 * 1000;
+    expect(await storeFor(store, 'o2', ON, () => now).reserve(HOST)).toMatchObject({ status: 'reserved' });
   });
 
   it('a busy account is a handoff that comes back later, on the short transport ladder', async () => {
@@ -224,30 +237,47 @@ describe('the deposit goes with the identity', () => {
 });
 
 describe('«already applied» only for the same posting', () => {
-  const job = { title: 'Contabile senior', titleByLocale: { de: 'Buchhalter/in' }, requisitionId: 'REQ-4471' };
-  const listPage = { listPage: true, job };
   const uncertain = { status: 'uncertain_application_history', matchedBy: 'application_list' };
+  const freed = { status: 'no_application_found', matchedBy: 'other_postings_only' };
+  const scope = (text: string, job: any, extra: Record<string, unknown> = {}) => scopeHistoryFindingToJob(uncertain, { listPage: true, text, job, ...extra });
+  const nurse = {
+    title: 'Infermiere/a diplomato/a 80-100% (m/f)',
+    titleByLocale: { de: 'Dipl. Pflegefachfrau/-mann HF 80-100% (m/w/d)', fr: 'Infirmier/ière diplômé/e 80-100% (h/f)' },
+  };
 
-  it('a list that names other postings only is no sign of this one', () => {
-    const text = 'Le mie candidature\nMagazziniere — inviata\nAutista C1 — inviata';
-    expect(scopeHistoryFindingToJob(uncertain, { ...listPage, text })).toEqual({ status: 'no_application_found', matchedBy: 'other_postings_only' });
-    expect(scopeHistoryFindingToJob({ status: 'already_applied', matchedBy: 'portal_confirmation' }, { ...listPage, text: `${text}\nYou have already applied` }))
-      .toEqual({ status: 'no_application_found', matchedBy: 'other_postings_only' });
+  it('a row that only writes the title differently still names this posting (it, de, fr)', () => {
+    expect(scope('Le mie candidature\nInfermiere diplomato — inviata', nurse)).toBe(uncertain);
+    expect(scope('Le mie candidature\nInfermiera diplomata 100% — inviata', { title: nurse.title })).toBe(uncertain);
+    expect(scope('Meine Bewerbungen\nDipl. Pflegefachmann HF — übermittelt', { title: nurse.titleByLocale.de })).toBe(uncertain);
+    expect(scope('Mes candidatures\nInfirmière diplômée — envoyée', { title: nurse.titleByLocale.fr })).toBe(uncertain);
+    // The portal lists it in another language than the order's main one: the draft knows that title too.
+    expect(scope('Meine Bewerbungen\nPflegefachmann HF Dipl. — übermittelt', nurse)).toBe(uncertain);
+    expect(scope('Le mie candidature\nRichiesta REQ-4471', { ...nurse, requisitionId: 'REQ-4471' })).toBe(uncertain);
   });
 
-  it('a list that names this posting (title or reference) stays as the portal said', () => {
-    expect(scopeHistoryFindingToJob(uncertain, { ...listPage, text: 'Le mie candidature\nContabile senior — inviata' })).toBe(uncertain);
-    expect(scopeHistoryFindingToJob(uncertain, { ...listPage, text: 'Meine Bewerbungen\nBuchhalter/in — übermittelt' })).toBe(uncertain);
-    expect(scopeHistoryFindingToJob(uncertain, { ...listPage, text: 'Le mie candidature\nRichiesta REQ-4471' })).toBe(uncertain);
+  it('a list with really different postings frees the order', () => {
+    const text = 'Le mie candidature\nMagazziniere con patente — inviata\nAutista C1 — inviata';
+    expect(scope(text, nurse)).toEqual(freed);
+    expect(scopeHistoryFindingToJob({ status: 'already_applied', matchedBy: 'portal_confirmation' }, { listPage: true, text, job: nurse })).toEqual(freed);
+    // One shared word is not half of the title.
+    expect(scope('Le mie candidature\nInfermiere di sala operatoria', { title: 'Infermiere diplomato pronto soccorso' })).toEqual(freed);
   });
 
-  it('keeps the finding on any doubt: not a list, no job, no title, or a text cut short', () => {
+  it('keeps the finding on any doubt', () => {
     const text = 'Le mie candidature\nMagazziniere — inviata';
-    expect(scopeHistoryFindingToJob(uncertain, { listPage: false, text, job })).toBe(uncertain);
-    expect(scopeHistoryFindingToJob(uncertain, { listPage: true, text, job: null })).toBe(uncertain);
-    expect(scopeHistoryFindingToJob(uncertain, { listPage: true, text, job: { title: '' } })).toBe(uncertain);
-    expect(scopeHistoryFindingToJob(uncertain, { listPage: true, text: text.padEnd(60_000, ' x'), job })).toBe(uncertain);
-    expect(scopeHistoryFindingToJob({ status: 'no_application_found' }, { ...listPage, text })).toEqual({ status: 'no_application_found' });
-    expect(scopeHistoryFindingToJob(null, { ...listPage, text })).toBeNull();
+    // A title of one significant word cannot be told from another.
+    expect(scope(text, { title: 'Cuoco/a (m/f) 100%' })).toBe(uncertain);
+    expect(scope(text, { title: 'Cuoco/a', titleByLocale: { de: 'Koch/Köchin' } })).toBe(uncertain);
+    // A paginated list is not shown whole.
+    expect(scope(`${text}\nMostra altro`, nurse)).toBe(uncertain);
+    expect(scope(`${text}\n1-10 of 34`, nurse)).toBe(uncertain);
+    expect(scope(text, nurse, { controls: ['Show more'] })).toBe(uncertain);
+    // Not a list, no job, no title, a text cut short.
+    expect(scopeHistoryFindingToJob(uncertain, { listPage: false, text, job: nurse })).toBe(uncertain);
+    expect(scope(text, null)).toBe(uncertain);
+    expect(scope(text, { title: '' })).toBe(uncertain);
+    expect(scope(text.padEnd(60_000, ' x'), nurse)).toBe(uncertain);
+    expect(scopeHistoryFindingToJob({ status: 'no_application_found' }, { listPage: true, text, job: nurse })).toEqual({ status: 'no_application_found' });
+    expect(scopeHistoryFindingToJob(null, { listPage: true, text, job: nurse })).toBeNull();
   });
 });
