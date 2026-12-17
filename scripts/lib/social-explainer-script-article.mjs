@@ -206,7 +206,7 @@ export function buildArticleMessages({ prompt, source, previous = null, errors =
       { role: 'assistant', content: typeof previous === 'string' ? previous : JSON.stringify(previous) },
       {
         role: 'user',
-        content: `Il copione NON ha superato il controllo automatico, ma gli errori riguardano ${patchScenes.length === 1 ? 'una sola scena' : 'due scene'}: la ${numbers}. Il resto va bene e resta com'è.\n\nErrori da correggere:\n${errors.map((e) => `- ${e}`).join('\n')}\n\nRispondi SOLO con le scene corrette, nel formato {"correzioni": [{"scena": ${patchScenes[0]}, "type": "…", "say": "…", "show": {…}}]} (un oggetto per scena ${numbers}, con la scena intera: type, say e show). Se correggi la scena 1 il gancio cambia: aggiungi anche "hooks" (i tre ganci) e "hookChoice". Rispetta tutti i limiti del prompt, compresi i caratteri delle card.`,
+        content: `Il copione NON ha superato il controllo automatico, ma gli errori riguardano ${patchScenes.length === 1 ? 'una sola scena' : 'due scene'}: la ${numbers}. Il resto va bene e resta com'è.\n\nErrori da correggere:\n${errors.map((e) => `- ${e}`).join('\n')}\n\nRispondi SOLO con le scene corrette, nel formato {"correzioni": [{"scena": ${patchScenes[0]}, "type": "…", "say": "…", "show": {…}}]} (un oggetto per scena ${numbers}, con type, say e show). Per la scena 1 di tipo hook ometti say e aggiungi "hooks" (i tre ganci) e "hookChoice": il codice copia il gancio scelto. Rispetta tutti i limiti del prompt, compresi i caratteri delle card.`,
       },
     );
     return messages;
@@ -223,6 +223,16 @@ export function buildArticleMessages({ prompt, source, previous = null, errors =
   return messages;
 }
 
+function copyChosenHook(value) {
+  const { scenes, hooks, hookChoice } = value;
+  const first = scenes[0];
+  const hook = Array.isArray(hooks) && Number.isInteger(hookChoice) ? hooks[hookChoice] : null;
+  if (String(first?.type ?? '').trim() === 'hook' && typeof hook === 'string') {
+    scenes[0] = { ...first, say: hook };
+  }
+  return value;
+}
+
 /** Parse the model's answer; returns { value } or { error }. */
 export function parseModelScript(raw) {
   const cleaned = stripCodeFences(String(raw ?? ''));
@@ -232,7 +242,7 @@ export function parseModelScript(raw) {
   try {
     const value = JSON.parse(cleaned.slice(start, end + 1));
     if (!value || typeof value !== 'object' || !Array.isArray(value.scenes)) return { error: 'il JSON non ha l\'elenco «scenes»' };
-    return { value };
+    return { value: copyChosenHook(value) };
   } catch (error) {
     return { error: `JSON non valido (${String(error.message).slice(0, 80)})` };
   }
@@ -258,17 +268,16 @@ export function applyScenePatch(raw, previousValue, patchScenes) {
   for (const fix of fixes) {
     const n = Number(fix?.scena);
     if (!Number.isInteger(n) || n < 1 || n > scenes.length || !patchScenes.includes(n)) return { error: `la correzione riguarda la scena ${fix?.scena ?? '?'}, che non era da correggere (solo ${patchScenes.join(', ')})` };
-    if (!fix?.say || !fix?.show || typeof fix.show !== 'object') return { error: `la correzione della scena ${n} non ha «say» e «show» interi` };
-    scenes[n - 1] = { type: String(fix.type ?? scenes[n - 1].type), say: fix.say, show: fix.show };
+    const type = String(fix.type ?? scenes[n - 1].type);
+    if ((!(n === 1 && type.trim() === 'hook') && !fix.say) || !fix.show || typeof fix.show !== 'object') return { error: `la correzione della scena ${n} non ha «say» e «show» interi` };
+    scenes[n - 1] = { type, say: fix.say, show: fix.show };
     touched.add(n);
   }
   const missing = patchScenes.filter((n) => !touched.has(n));
   if (missing.length) return { error: `mancano le correzioni delle scene ${missing.join(', ')}` };
-  let hooks = Array.isArray(data.hooks) ? data.hooks : [...previousValue.hooks];
-  let hookChoice = Number.isInteger(data.hookChoice) ? data.hookChoice : previousValue.hookChoice;
-  // the opening scene IS the chosen hook: when only the scene was corrected, the hook follows it
-  if (touched.has(1) && !Array.isArray(data.hooks)) hooks = hooks.map((h, i) => (i === hookChoice ? String(scenes[0].say).replace(/\s+/g, ' ').trim() : h));
-  return { value: { ...previousValue, scenes, hooks, hookChoice } };
+  const hooks = Array.isArray(data.hooks) ? data.hooks : previousValue.hooks;
+  const hookChoice = Number.isInteger(data.hookChoice) ? data.hookChoice : previousValue.hookChoice;
+  return { value: copyChosenHook({ ...previousValue, scenes, hooks, hookChoice }) };
 }
 
 /** `say` is read aloud: thousands separators out (1.250 → 1250) so a voice does not stumble. */
@@ -288,6 +297,10 @@ function shortLabel(title) {
 }
 
 const normalizeSentence = (text) => foldText(String(text ?? '')).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+function roundErrors(errors) {
+  return [...new Set(errors)].slice(0, 5).map((error) => error.slice(0, 160)).join(' | ');
+}
 
 /** The three hooks written before the script, and the one chosen: it must open the video, word for word. */
 export function checkHooks(hooks, hookChoice, script) {
@@ -367,7 +380,7 @@ export function withHook(script, hooks, index) {
   const text = String(hooks[index] ?? '').trim();
   const first = script.scenes[0];
   if (!text || text.length > 64 || first?.type !== 'hook') return null;
-  return { ...script, scenes: [{ ...first, say: text, show: { ...first.show, title: text } }, ...script.scenes.slice(1)] };
+  return { ...script, scenes: [{ ...first, say: hooks[index], show: { ...first.show, title: text } }, ...script.scenes.slice(1)] };
 }
 
 /**
@@ -482,7 +495,7 @@ export async function writeScriptForArticle({ pick, source, day, prompt, generat
       patchScenes = null; // a patch that cannot be read: the next round writes the whole script again
       previousValue = null;
       attempts.push({ slug: pick.slug, round, ok: false, errors });
-      log(`↩️  ${pick.slug} giro ${round}: ${parsed.error}`);
+      log(`↩️  ${pick.slug} giro ${round}: ${roundErrors(errors)}`);
       continue;
     }
     const script = {
@@ -492,7 +505,7 @@ export async function writeScriptForArticle({ pick, source, day, prompt, generat
         sourceUrl: `${SITE_URL}${pick.path}/`,
         sourceLabel: shortLabel(source.title || pick.title),
       }),
-      scenes: tidyForVoice(parsed.value.scenes),
+      scenes: copyChosenHook({ ...parsed.value, scenes: tidyForVoice(parsed.value.scenes) }).scenes,
       summary: String(parsed.value.summary ?? '').replace(/\s+/g, ' ').trim().slice(0, 160),
     };
     const verdict = checkArticleScript(script, source, { hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, today, publishedAt });
@@ -500,7 +513,7 @@ export async function writeScriptForArticle({ pick, source, day, prompt, generat
     attempts.push(attempt);
     // an old news item told as current cannot be corrected by rewording it: the article is dropped, the next one is tried
     if (verdict.stale) {
-      log(`⏭️  ${pick.slug} giro ${round}: notizia scaduta (${verdict.errors.find((e) => e.includes('notizia scaduta')).slice(0, 140)})`);
+      log(`⏭️  ${pick.slug} giro ${round}: notizia scaduta (${roundErrors(verdict.errors)})`);
       return { ok: false, attempts, superseded: true };
     }
     const keep = JSON.stringify({ hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, summary: script.summary, scenes: parsed.value.scenes });
@@ -513,7 +526,7 @@ export async function writeScriptForArticle({ pick, source, day, prompt, generat
       if (review.superseded) {
         attempt.ok = false;
         attempt.errors = review.errors;
-        log(`⏭️  ${pick.slug} giro ${round}: ${review.errors[0].slice(0, 160)}`);
+        log(`⏭️  ${pick.slug} giro ${round}: ${roundErrors(review.errors)}`);
         return { ok: false, attempts, superseded: true };
       }
       if (review.errors.length === 0) {
@@ -522,10 +535,10 @@ export async function writeScriptForArticle({ pick, source, day, prompt, generat
       }
       attempt.ok = false;
       attempt.errors = review.errors;
-      log(`↩️  ${pick.slug} giro ${round}: il senso non regge in ${review.errors.length} punti (${review.errors[0].slice(0, 140)})`);
+      log(`↩️  ${pick.slug} giro ${round}: il senso non regge in ${review.errors.length} punti (${roundErrors(review.errors)})`);
       errors = review.errors;
     } else {
-      log(`↩️  ${pick.slug} giro ${round}: ${verdict.errors.length} errori (${verdict.errors[0].slice(0, 160)})`);
+      log(`↩️  ${pick.slug} giro ${round}: ${verdict.errors.length} errori (${roundErrors(verdict.errors)})`);
       errors = verdict.errors;
     }
     previous = keep;
