@@ -29,6 +29,10 @@ import http from 'node:http';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+// Filtro condiviso delle credenziali (infra/crawler-runner/redact-secrets.mjs). Sulla VM boot.sh lo scarica accanto a
+// questo file (vm/redact-secrets.mjs, pubblicato da deploy.sh); nel repo sta una cartella sopra.
+const { redactSecrets } = await import('./redact-secrets.mjs').catch(() => import('../redact-secrets.mjs'));
+
 export const GROUP_IDS = Object.freeze(Array.from({ length: 25 }, (_, i) => String(i + 1).padStart(2, '0')));
 export const WAVE_ID_RE = /^crawler-wave-[a-z0-9]{5}$/u;
 const COMMIT_RE = /^[0-9a-f]{40}$/u;
@@ -405,7 +409,8 @@ export function makeDocker(socketPath = '/var/run/docker.sock') {
     inspect: (id) => request('GET', `/containers/${id}/json`),
     remove: (id) => request('DELETE', `/containers/${id}?force=1`),
     async logs(id, tail = 4000) {
-      return demuxDockerLogs(await request('GET', `/containers/${id}/logs?stdout=1&stderr=1&tail=${tail}`, undefined, { raw: true }));
+      // Ogni log del container passa dal filtro delle credenziali PRIMA di essere classificato o caricato nel bucket.
+      return redactSecrets(demuxDockerLogs(await request('GET', `/containers/${id}/logs?stdout=1&stderr=1&tail=${tail}`, undefined, { raw: true })));
     },
   };
 }

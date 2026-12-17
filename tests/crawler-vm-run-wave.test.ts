@@ -14,6 +14,7 @@ import {
   isComplete,
   main,
   makeBootRecorder,
+  makeDocker,
   makeStateWriter,
   markInterrupted,
   memoryBytes,
@@ -479,5 +480,31 @@ describe('traccia su GCS di ogni boot (vm/boots/)', () => {
   it('boot.sh: sintassi valida e traccia di uscita nominata -boot.json', () => {
     const script = fs.readFileSync(path.join(__dirname, '../infra/crawler-runner/vm/boot.sh'), 'utf8');
     expect(script).toContain('name=vm%2Fboots%2F${BOOT_STAMP}-boot.json');
+  });
+});
+
+describe('log del container sulla VM: le credenziali non arrivano al bucket', () => {
+  it('makeDocker().logs oscura token e URL con credenziali prima di restituire il testo (classificazione e upload)', async () => {
+    const http = await import('node:http');
+    const dir = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'dk-'));
+    const socket = path.join(dir, 'docker.sock');
+    const leaked = 'ghp_FAKEtestToken0123456789abcdefABCDEF';
+    const text = `[crawler-entry 10:00:00Z] avvio\nfatal: unable to access 'https://x-access-token:${leaked}@github.com/o/r.git/'\nAuthorization: Basic ${Buffer.from(`x-access-token:${leaked}`).toString('base64')}\n`;
+    const header = Buffer.alloc(8);
+    header[0] = 1;
+    header.writeUInt32BE(Buffer.byteLength(text), 4);
+    const server = http.createServer((_req, res) => res.end(Buffer.concat([header, Buffer.from(text)])));
+    await new Promise<void>((resolve) => server.listen(socket, resolve));
+    try {
+      const out = await makeDocker(socket).logs('abc');
+      expect(out).toContain('[crawler-entry 10:00:00Z] avvio');
+      expect(out).toContain('https://x-access-token:[REDACTED]@github.com/o/r.git/');
+      expect(out).not.toContain(leaked);
+      expect(out).not.toContain('FAKEtestToken');
+      expect(out).not.toContain(Buffer.from(`x-access-token:${leaked}`).toString('base64'));
+    } finally {
+      await new Promise((resolve) => server.close(resolve));
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
