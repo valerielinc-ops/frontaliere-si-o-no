@@ -1,0 +1,23 @@
+{
+  "companyKey": "festland-ch",
+  "companyName": "Festland AG",
+  "companyHost": "festland.ch",
+  "verifiedEmployerDomain": "festland.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.festland.ch/jobs/digital-design-director"
+  ],
+  "detailTemplate": "/jobs/digital-design-director",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Digital Design Director"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-17T12:41:49.658Z",
+  "candidateKey": "festland@st-gallen"
+}

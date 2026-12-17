@@ -36,6 +36,7 @@ import {
   MAX_PHOTO_BYTES, PHOTO_TYPES, jpegIsWhole, photoAdvice, rebuildInPlaceDocx, rebuildTailoredCvPdf, supersededPhotoPdf, tailoredCvCarriesPhoto, tailoredCvChanges,
   tailoredCvDocumentFor,
 } from './assistedApplicationTailoredCvPdf.js';
+import { reviewQuestionGroup } from './assistedApplicationReviewGroups.js';
 import { CvCommitError, commitRebuild, deleteStored, rebuildCvToCommit, saveAnswersWithCv } from './assistedApplicationCvCommit.js';
 import { DOCX_CONTENT_TYPE, cvChoiceOf, cvToSend, inPlaceReady } from './assistedApplicationDocxInPlace.js';
 import { renderCvDocx, renderLetterDocx } from './assistedApplicationDocx.js';
@@ -46,7 +47,7 @@ import { candidateWithEdits, factSourcesNow, fieldView, formAnswersWithEdits, pl
 import { withRegisteredCandidateEmail } from './assistedApplicationDocumentIdentity.js';
 import { getReviewTokenSecret, verifyReviewToken } from './assistedApplicationReviewToken.js';
 import { talentPoolConsentActive } from './assistedApplicationRetention.js';
-import { answerConfirmationSnapshotsFor, answerOriginsForQuestions, loadRunnerAnswerContext, orderQuestionAnswerContext, resolveAnswerCommunicationLocale } from './assistedApplicationAnswerEvidence.js';
+import { answerConfirmationSnapshotsFor, answerOriginsForQuestions, candidateAnswerScope, loadRunnerAnswerContext, orderQuestionAnswerContext, resolveAnswerCommunicationLocale } from './assistedApplicationAnswerEvidence.js';
 import { answerContractRequiredDetails, normalizeAnswerCommunicationLocale } from './assistedApplicationAnswerConfirmation.js';
 import { answerMemoryProposals, loadAnswerMemory, rememberFreeAnswers } from './assistedApplicationAnswerMemory.js';
 import { answerRevision, answerRevisionsFor, answerRevisionText, candidateEditFlow, candidateEditSnapshot, candidateReviewFlow, candidateVisibleAnswers, sameCandidateEditSnapshot } from './assistedApplicationEditSnapshot.js';
@@ -453,10 +454,18 @@ export function buildReviewPayload({ order, orderId = '', flow, draft, round, co
       ...(defaults[question.id] && !isCvAnswerDefault(defaults[question.id]) && !isDecisionAnswerDefault(defaults[question.id])
         && String(defaults[question.id].value ?? '').trim() && !String(question.suggestedAnswer ?? '').trim()
         ? { suggestedAnswer: defaults[question.id].value } : {}) };
-    if (question.id !== 'work_permit') return view;
+    // The group of the review page (assistedApplicationReviewGroups.js): from what the server holds, not from what the candidate types.
+    const hasShown = (value) => Array.isArray(value) ? value.length > 0 : String(value ?? '').trim() !== '';
+    const shown = String(answers[question.id] ?? '').trim() ? answers[question.id] : view.suggestedAnswer || view.suggested || '';
+    // An empty field is classified by the kind of question (no answer yet to read the rule on).
+    const portable = candidateAnswerScope(question, hasShown(shown) ? shown : undefined, nowMs) === 'candidate';
+    const grouped = { ...view, group: reviewQuestionGroup({ value: shown, portable,
+      byPlatform: Boolean(defaults[question.id] || view.suggestedAnswer || view.suggested) }),
+      ...(portable ? { savesToProfile: true } : {}) };
+    if (question.id !== 'work_permit') return grouped;
     const { options, value } = permitQuestionView(view.options, answers.work_permit);
     answers.work_permit = value;
-    return { ...view, options };
+    return { ...grouped, options };
   });
   const openRequired = questions.filter((question) => question.required
     && (!String(answers[question.id] ?? '').trim() || !requiredPortalConsentAffirmed(question, answers[question.id])));

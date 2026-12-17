@@ -1,0 +1,33 @@
+{
+  "companyKey": "seerestaurant-steinbock-ch",
+  "companyName": "RuMa Gastro GmbH",
+  "companyHost": "seerestaurant-steinbock.ch",
+  "verifiedEmployerDomain": "seerestaurant-steinbock.ch",
+  "platform": "",
+  "mode": "free-text",
+  "seedUrls": [
+    "https://seerestaurant-steinbock.ch/"
+  ],
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": false,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Restaurantfachfrau/-mann 100% und Aushilfen",
+    "Köchin/Koch 100% und Aushilfen",
+    "Sous Chef/in 100%"
+  ],
+  "canton": "SG",
+  "freeTextContractVersion": 1,
+  "sourceLocation": {
+    "location": "Rapperswil SG",
+    "addressLocality": "Rapperswil SG",
+    "addressRegion": "SG",
+    "addressCountry": "CH",
+    "postalCode": "8640"
+  },
+  "permanentApplications": [],
+  "sourceLang": "de",
+  "learnedAt": "2026-12-17T12:40:38.135Z",
+  "candidateKey": "ruma-gastro@rapperswil-sg"
+}
