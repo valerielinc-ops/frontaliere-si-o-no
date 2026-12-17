@@ -9,7 +9,7 @@ import {
 import { _resetStepTiming, stepTiming } from '../scripts/lib/step-timing.mjs';
 
 const member = (slug: string) => ({ slug });
-const durations = (members: Record<string, number>, median = 3) => ({ members, median });
+const durations = (members: Record<string, number>) => ({ members });
 const slugs = (list: Array<{ slug: string }>) => list.map((m) => m.slug);
 
 describe('ordine di lancio LPT', () => {
@@ -18,29 +18,30 @@ describe('ordine di lancio LPT', () => {
     expect(slugs(order)).toEqual(['b', 'e', 'd', 'a', 'c']);
   });
 
-  it('un membro senza durata vale la mediana del file (non finisce ne\' primo ne\' per forza ultimo)', () => {
-    const order = lptOrder([member('a'), member('nuovo'), member('c')], durations({ a: 1, c: 9 }, 5));
-    expect(slugs(order)).toEqual(['c', 'nuovo', 'a']);
+  it('un membro assente dal file conta come breve e segue il roster dopo i lunghi', () => {
+    const order = lptOrder([member('a'), member('nuovo'), member('c'), member('d')], durations({ a: 9, c: 12 }));
+    expect(slugs(order)).toEqual(['c', 'a', 'nuovo', 'd']);
   });
 
   it('senza file dei suggerimenti l\'ordine resta quello del roster', () => {
     const none = loadMemberDurations('/percorso/che/non/esiste.json');
-    expect(none).toEqual({ members: {}, median: 0 });
+    expect(none).toEqual({ members: {} });
     expect(slugs(lptOrder([member('x'), member('y'), member('z')], none))).toEqual(['x', 'y', 'z']);
   });
 
-  it('il file committed copre quasi tutto il roster e non ha valori assurdi', () => {
+  it('il file committed nomina solo membri del roster, con valori da lunghi e non assurdi', () => {
     const hints = loadMemberDurations();
-    const roster = GROUP_IDS.flatMap((group: string) => slugs(loadGroupPlan(group).members));
-    const covered = roster.filter((slug: string) => slug in hints.members).length;
-    expect(roster.length).toBeGreaterThan(700);
-    expect(covered / roster.length).toBeGreaterThan(0.95);
+    const roster = new Set(GROUP_IDS.flatMap((group: string) => slugs(loadGroupPlan(group).members)));
+    expect(roster.size).toBeGreaterThan(700);
+    const named = Object.keys(hints.members);
+    expect(named.length).toBeGreaterThan(10);
+    for (const slug of named) expect(roster.has(slug), slug).toBe(true);
     for (const value of Object.values(hints.members) as number[]) {
-      expect(value).toBeGreaterThan(0);
+      expect(value).toBeGreaterThanOrEqual(8);
       expect(value).toBeLessThan(120);
     }
     // locarno-film-festival: i 40 minuti misurati erano un download, non il crawl
-    expect(hints.members['locarno-film-festival']).toBeLessThan(5);
+    expect(named).not.toContain('locarno-film-festival');
   });
 
   it('il gruppo 15 parte dal membro piu\' lungo del file, non dal primo del roster', () => {

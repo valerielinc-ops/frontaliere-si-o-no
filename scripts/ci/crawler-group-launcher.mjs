@@ -101,26 +101,25 @@ export function capGroupParallelism(env) {
 export const MEMBER_DURATIONS_PATH = path.join(__dirname, 'crawler-member-durations.json');
 
 /**
- * Durate attese in minuti per slug (`crawler-member-durations.json`) e la loro mediana, per i membri nuovi.
- * Un file mancante o illeggibile e' un suggerimento assente: l'ordine resta quello del roster.
+ * Durate attese in minuti dei soli membri lunghi (`crawler-member-durations.json`, 8 minuti o piu'): un membro
+ * assente conta come breve. Un file mancante o illeggibile e' un suggerimento assente: l'ordine resta quello del roster.
  */
 export function loadMemberDurations(file = MEMBER_DURATIONS_PATH) {
   try {
-    const members = JSON.parse(fs.readFileSync(file, 'utf8')).members ?? {};
-    const values = Object.values(members).filter((value) => Number.isFinite(value)).sort((a, b) => a - b);
-    return { members, median: values.length ? values[Math.floor(values.length / 2)] : 0 };
+    return { members: JSON.parse(fs.readFileSync(file, 'utf8')).members ?? {} };
   } catch {
-    return { members: {}, median: 0 };
+    return { members: {} };
   }
 }
 
 /**
  * Membri dal piu' lungo al piu' corto (a parita' l'ordine del roster, sort stabile). Con tre slot in un
  * gruppo di 30 membri, lanciare i lunghi per primi evita che uno da 40 minuti parta per ultimo e prolunghi il
- * gruppo di quasi tutta la sua durata (simulatore CRF, validato a -2,5% su hu3f0: -0,8 CHF al mese a 728 membri).
+ * gruppo di quasi tutta la sua durata (simulatore CRF con la durata di tutti i membri, validato a -2,5% su hu3f0:
+ * -0,8 CHF al mese a 728 membri; il file committed ha i soli 25 lunghi, dove sta quasi tutto il guadagno: non misurato).
  */
 export function lptOrder(members, durations = loadMemberDurations()) {
-  const weight = (member) => (Number.isFinite(durations.members?.[member.slug]) ? durations.members[member.slug] : durations.median ?? 0);
+  const weight = (member) => (Number.isFinite(durations.members?.[member.slug]) ? durations.members[member.slug] : 0);
   return members
     .map((member, index) => ({ member, index, weight: weight(member) }))
     .sort((a, b) => b.weight - a.weight || a.index - b.index)
