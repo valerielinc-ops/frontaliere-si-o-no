@@ -988,6 +988,80 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     expect(clicked).toBe(false);
   });
 
+  it('does not let an aria-labeled wrapper own a sibling Search link, but accepts explicit lookup groups', async () => {
+    const posting = {
+      postingUrl: 'https://jobs.skyguide.ch/job/pilot/123456',
+      applyUrl: 'https://jobs.skyguide.ch/talentcommunity/apply/123456',
+      selectedPostingRoutePairVerified: true,
+    };
+    const makePage = (ownerKind: 'aria-label-wrapper' | 'aria-labelledby-wrapper' | 'fieldset' | 'role-group') => {
+      // Mirrors the review fixture: <div aria-label="Company lookup"><fieldset>…</fieldset><a href="/search">Search</a></div>.
+      const fieldset = {
+        innerText: 'Company Company name', textContent: 'Company Company name',
+        getAttribute: () => null,
+        querySelector: () => ({ textContent: 'Company' }),
+      };
+      const wrapper = {
+        innerText: 'Company lookup Company Company name Search',
+        textContent: 'Company lookup Company Company name Search',
+        getAttribute: (name: string) => name === 'aria-label' && ownerKind === 'aria-label-wrapper'
+          ? 'Company lookup'
+          : name === 'aria-labelledby' && ownerKind === 'aria-labelledby-wrapper'
+            ? 'company-lookup-heading' : null,
+        querySelector: () => null,
+      };
+      const group = {
+        innerText: 'Company lookup Search',
+        textContent: 'Company lookup Search',
+        getAttribute: (name: string) => name === 'role' ? 'group' : name === 'aria-label' ? 'Company lookup' : null,
+        querySelector: () => null,
+      };
+      let clicked = false;
+      const control: any = {
+        tagName: 'A', type: '', value: '', id: 'company-search',
+        innerText: 'Search', textContent: 'Search', parentElement: wrapper,
+        labels: [], ownerDocument: { getElementById: () => ({ textContent: 'Company lookup' }) },
+        getAttribute: (name: string) => name === 'href' ? '/search' : null,
+        closest: (selector: string) => {
+          if (selector.startsWith('button, a,')) return control;
+          if (selector === 'form') return null;
+          if (selector.startsWith('fieldset,')) {
+            if (ownerKind === 'fieldset') return fieldset;
+            if (ownerKind === 'role-group') return group;
+            if (ownerKind === 'aria-label-wrapper' && selector.includes('[aria-label]')) return wrapper;
+            if (ownerKind === 'aria-labelledby-wrapper' && selector.includes('[aria-labelledby]')) return wrapper;
+          }
+          return null;
+        },
+        matches: () => false,
+      };
+      return {
+        page: {
+          url: () => posting.applyUrl,
+          locator: () => ({
+            evaluate: async (read: (element: any) => unknown) => read(control),
+            click: async () => { clicked = true; },
+          }),
+        },
+        wasClicked: () => clicked,
+      };
+    };
+
+    for (const ownerKind of ['aria-label-wrapper', 'aria-labelledby-wrapper'] as const) {
+      const page = makePage(ownerKind);
+      await expect(runAction(page.page as any, act({ ref: 'e43', action: 'click' }), {}, { posting }))
+        .resolves.toMatchObject({ ok: false, error: 'unbound_successfactors_search' });
+      expect(page.wasClicked()).toBe(false);
+    }
+
+    for (const ownerKind of ['fieldset', 'role-group'] as const) {
+      const page = makePage(ownerKind);
+      await expect(runAction(page.page as any, act({ ref: 'e44', action: 'click' }), {}, { posting }))
+        .resolves.toMatchObject({ ok: true });
+      expect(page.wasClicked()).toBe(true);
+    }
+  });
+
   it.each([
     'Search company careers',
     'Search company Karriere',

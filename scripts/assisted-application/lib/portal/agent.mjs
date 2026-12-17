@@ -681,9 +681,9 @@ async function describe(locator) {
       .map((id) => element.ownerDocument.getElementById(id)?.textContent || '');
     const labelName = [...(element.labels || []), ...labelledBy.map((text) => ({ textContent: text }))]
       .map((label) => label.textContent || '').join(' ').replace(/\s+/g, ' ').trim().slice(0, 200);
-    // Only a marked semantic owner can add sibling text. Generic wrappers may
-    // contain a separate Company fieldset next to an unrelated Search button.
-    const semanticOwner = control.closest('fieldset, [role="group"], [role="radiogroup"], [role="search"], [aria-label], [aria-labelledby]');
+    // Only a fieldset or explicit semantic role can own sibling lookup text.
+    // An aria label on an arbitrary wrapper does not associate its separate controls.
+    const semanticOwner = control.closest('fieldset, [role="group"], [role="radiogroup"], [role="search"]');
     const lookupOwner = semanticOwner;
     const lookupOwnerText = lookupOwner
       ? [lookupOwner.getAttribute?.('aria-label') || '', lookupOwner.getAttribute?.('name') || '',
