@@ -1441,6 +1441,7 @@ const deCore: Record<string, string> = {
  'jobBoard.assisted.review.answerFrom.decision.same_employer_consent': "Einwilligung nur für diesen Arbeitgeber",
  'jobBoard.assisted.review.answerFrom.decision.plausible_deduction': "plausible Ableitung aus Lebenslauf und Stelleninserat",
  'jobBoard.assisted.review.answerDraftEvidence': "Für den Entwurf ausgewählte CV-Auszüge",
+ 'jobBoard.assisted.review.answerFromMemory': "Deine Antwort vom {date}: Wir haben sie übernommen, weil die Frage dieselbe ist. Ändere sie bei Bedarf und speichere.",
  'jobBoard.assisted.review.answerDraftMissing': "Um die Antwort zu vervollständigen, ergänze",
  'jobBoard.assisted.review.originalPortalQuestion': "Originaltext des Portals",
  'jobBoard.assisted.review.yes': "Ja",

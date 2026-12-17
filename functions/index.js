@@ -17,6 +17,7 @@ import { sendNewsletterWelcomeEmail } from './src/newsletterWelcomeEmail.js';
 import { handleSendCalculatorReport } from './src/sendCalculatorReport.js';
 import { getNewsletterSecrets, getRemoteConfigValue, getAutologinPolicyConfig, getNewsletterTokenPolicyConfig } from './src/remoteConfigSecrets.js';
 import { answerContractRequired } from './src/assistedApplicationAnswerConfirmation.js';
+import { answerMemoryEnabled } from './src/assistedApplicationAnswerMemory.js';
 import { handleChatbotInference } from './src/chatbotInference.js';
 import { handleLinkedInCallback } from './src/linkedinAuthCallback.js';
 import { handleJobAlertUnsubscribe } from './src/jobAlertUnsubscribe.js';
@@ -4039,6 +4040,8 @@ export const assistedApplicationReview = onRequest(
         signUrl: (key) => resolveAssistedApplicationFileLink(key),
         checkAnswers: (input) => checkAssistedApplicationAnswers(input),
         requireAnswerContracts: req.method === 'POST' ? await answerContractRequired(getRemoteConfigValue) : false,
+        // The candidate's own free-text answers, offered again on a compatible question: off unless Remote Config says on.
+        answerMemory: await answerMemoryEnabled(getRemoteConfigValue),
         // A follow-up the candidate sends right away (af1 link).
         sendCascade: async (emails, options) => {
           await bridgeEmailCascadeCredentialsToEnv();
