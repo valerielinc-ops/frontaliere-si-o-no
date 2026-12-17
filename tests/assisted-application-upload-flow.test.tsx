@@ -331,6 +331,31 @@ describe('assisted application consent and CV upload flow', () => {
     expect(mocks.updateDoc.mock.calls.every(([, data]) => !('candidateLinks' in data))).toBe(true);
   });
 
+  it('takes the links back: saved once, removed and saved again writes an empty list', async () => {
+    orderData = paidOrder({ consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 } });
+    const user = userEvent.setup();
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.fileCta'] });
+    await user.click(screen.getByText(itCore['jobBoard.assisted.links.title'], { selector: 'summary' }));
+    const addLink = screen.queryByRole('button', { name: itCore['jobBoard.assisted.links.add'] });
+    if (addLink) await user.click(addLink);
+    await user.type(screen.getAllByPlaceholderText(itCore['jobBoard.assisted.links.placeholder'])[0], 'github.com/maria-rossi');
+    const name = screen.getByLabelText(itCore['jobBoard.assisted.name']) as HTMLInputElement;
+    if (!name.value) await user.type(name, 'Maria Rossi');
+    const email = screen.getByLabelText(itCore['jobBoard.assisted.email']) as HTMLInputElement;
+    if (!email.value) await user.type(email, 'maria.rossi@example.test');
+    await user.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.saveData'] }));
+    await waitFor(() => expect(mocks.updateDoc).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({
+      candidateLinks: [{ url: 'https://github.com/maria-rossi', type: 'github' }],
+    })));
+
+    await user.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.links.remove'].replace('{n}', '1') }));
+    const writes = mocks.updateDoc.mock.calls.length;
+    await user.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.saveData'] }));
+    await waitFor(() => expect(mocks.updateDoc.mock.calls.length).toBe(writes + 1));
+    expect(mocks.updateDoc).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ candidateLinks: [] }));
+  });
+
   it('asks the two legal facts of an order whose permit, passport and nationality predate them', async () => {
     orderData = paidOrder({
       consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 },
