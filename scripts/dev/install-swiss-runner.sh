@@ -10,6 +10,9 @@
 #                                                    print the plist install would write, loading nothing
 #   bash scripts/dev/install-swiss-runner.sh run       one cycle (what launchd runs)
 #   bash scripts/dev/install-swiss-runner.sh status    launch agent state and the last log lines
+#   bash scripts/dev/install-swiss-runner.sh doctor [--json]
+#                                                    what is broken, in the order the work flows (swiss-runner-doctor.mjs):
+#                                                    exit 0 without blockers, 1 with blockers; read-only
 #   bash scripts/dev/install-swiss-runner.sh uninstall unload and remove the plist (the runner stops taking work)
 #
 # --checkout: the site checkout the runner executes (default: the checkout holding this script). Its root
@@ -269,6 +272,11 @@ cmd_status() {
   return 0
 }
 
+cmd_doctor() {
+  command -v node >/dev/null 2>&1 || { echo '✖ node non trovato nel PATH' >&2; return 1; }
+  exec node "$script_dir/swiss-runner-doctor.mjs" --site "$site" --sa "$sa_file" --log "$log_file" --plist "$plist" --label "$label" "$@"
+}
+
 cmd_uninstall() {
   uid=$(/usr/bin/id -u)
   /bin/launchctl bootout "gui/$uid/$label" >/dev/null 2>&1 || true
@@ -281,6 +289,7 @@ case "${1:-}" in
   print-plist) shift; out=$(/usr/bin/mktemp -d)/plist && write_plist "$out" "$@" && /bin/cat "$out" && /bin/rm -rf "$(/usr/bin/dirname "$out")" ;;
   run) cmd_run ;;
   status) cmd_status ;;
+  doctor) shift; cmd_doctor "$@" ;;
   uninstall) cmd_uninstall ;;
-  *) echo "usage: $0 install [--checkout PATH] [--headed] | print-plist [...] | run | status | uninstall" >&2; exit 2 ;;
+  *) echo "usage: $0 install [--checkout PATH] [--headed] | print-plist [...] | run | status | doctor [--json] | uninstall" >&2; exit 2 ;;
 esac
