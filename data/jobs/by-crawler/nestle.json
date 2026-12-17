@@ -1501,12 +1501,12 @@
     },
     {
       "id": "nestle-1466616633",
-      "slug": "ingenieur-e-projet-nestle-ch",
+      "slug": "ingegnere-di-progetto-nestle-romont",
       "slugByLocale": {
         "fr": "ingenieur-e-projet-nestle-ch",
-        "it": "ingenieur-e-projet-nestle-ch",
-        "en": "ingenieur-e-projet-nestle-ch",
-        "de": "ingenieur-e-projet-nestle-ch"
+        "it": "ingegnere-di-progetto-nestle-romont",
+        "en": "project-engineer-nestle-romont",
+        "de": "projektingenieur-nestle-romont"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -1568,7 +1568,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:03:37.140Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-23T11:58:01.909Z"
+      "firstSeenAt": "2026-09-23T11:58:01.909Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieur-e-projet-nestle-ch"
+        ],
+        "en": [
+          "ingenieur-e-projet-nestle-ch"
+        ],
+        "de": [
+          "ingenieur-e-projet-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1458795133",
@@ -7042,12 +7053,12 @@
     },
     {
       "id": "nestle-1466922233",
-      "slug": "responsable-maintenance-fill-pack-nestle-ch",
+      "slug": "manutenzione-responsabile-fill-pack-nestle-orbe",
       "slugByLocale": {
         "fr": "responsable-maintenance-fill-pack-nestle-ch",
-        "it": "responsable-maintenance-fill-pack-nestle-ch",
+        "it": "manutenzione-responsabile-fill-pack-nestle-orbe",
         "en": "responsable-maintenance-fill-pack-nestle-ch",
-        "de": "responsable-maintenance-fill-pack-nestle-ch"
+        "de": "verantwortliche-wartung-fill-pack-nestle-orbe"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -7109,7 +7120,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:03:01.406Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T21:03:01.406Z"
+      "firstSeenAt": "2026-12-16T21:03:01.406Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-maintenance-fill-pack-nestle-ch"
+        ],
+        "de": [
+          "responsable-maintenance-fill-pack-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1462682133",
@@ -7281,12 +7300,12 @@
     },
     {
       "id": "nestle-1466987033",
-      "slug": "packaging-intern-nestle-ch",
+      "slug": "packaging-tirocinante-nestle-konolfingen",
       "slugByLocale": {
         "en": "packaging-intern-nestle-ch",
-        "it": "packaging-intern-nestle-ch",
-        "de": "packaging-intern-nestle-ch",
-        "fr": "packaging-intern-nestle-ch"
+        "it": "packaging-tirocinante-nestle-konolfingen",
+        "de": "packaging-praktikant-nestle-konolfingen",
+        "fr": "packaging-stagiaire-nestle-konolfingen"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -7347,7 +7366,18 @@
       "streetAddress": "Konolfingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:02:59.707Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "packaging-intern-nestle-ch"
+        ],
+        "de": [
+          "packaging-intern-nestle-ch"
+        ],
+        "fr": [
+          "packaging-intern-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1378325933",

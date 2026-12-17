@@ -10185,7 +10185,6 @@
         "postdoctoral-position-in-labor-urban-politics-and-public-policy-eth-zurich-ch"
       ],
       "firstSeenAt": "2026-12-15T22:14:03.258Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -10269,7 +10268,6 @@
         "doctoral-position-in-housing-urban-politics-and-public-policy-eth-zurich-ch"
       ],
       "firstSeenAt": "2026-12-15T22:14:02.859Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -11024,12 +11022,12 @@
     },
     {
       "id": "eth-zurich-cc639cbf425a",
-      "slug": "ict-system-spezialist-in-m-w-d-eth-zurich-ch-2",
+      "slug": "specialista-di-sistemi-ict-m-f-d-eth-zurich-zurich-6e972e",
       "slugByLocale": {
         "de": "ict-system-spezialist-in-m-w-d-eth-zurich-ch",
-        "it": "ict-system-spezialist-in-m-w-d-eth-zurich-ch-2",
-        "en": "ict-system-spezialist-in-m-w-d-eth-zurich-ch-2",
-        "fr": "ict-system-spezialist-in-m-w-d-eth-zurich-ch-2"
+        "it": "specialista-di-sistemi-ict-m-f-d-eth-zurich-zurich-6e972e",
+        "en": "ict-systems-specialist-m-f-d-eth-zurich-zurich",
+        "fr": "specialiste-des-systemes-tic-h-f-d-eth-zurich-zurich-6e972e"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11072,7 +11070,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -11092,7 +11089,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:19:34.440Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-05-10T21:32:48.978Z"
+      "firstSeenAt": "2026-05-10T21:32:48.978Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-system-spezialist-in-m-w-d-eth-zurich-ch-2"
+        ],
+        "en": [
+          "ict-system-spezialist-in-m-w-d-eth-zurich-ch-2"
+        ],
+        "fr": [
+          "ict-system-spezialist-in-m-w-d-eth-zurich-ch-2"
+        ]
+      },
+      "previousSlugs": [
+        "ict-system-spezialist-in-m-w-d-eth-zurich-ch-2"
+      ]
     },
     {
       "id": "eth-zurich-a5566a086abe",
@@ -11100,8 +11111,8 @@
       "slugByLocale": {
         "en": "postdoctoral-researcher-digital-mental-health-and-precision-interventions-eth-zurich-ch",
         "it": "postdoctoral-researcher-digital-mental-health-and-precision-interventions-eth-zurich-ch",
-        "de": "postdoctoral-researcher-digital-mental-health-and-precision-interventions-eth-zurich-ch",
-        "fr": "postdoctoral-researcher-digital-mental-health-and-precision-interventions-eth-zurich-ch"
+        "de": "postdoktorandin-digitale-psychische-gesundheit-und-prazisionsinterventionen-eth-zurich-singapore",
+        "fr": "chercheur-postdoctoral-interventions-numeriques-en-sante-mentale-et-precision-eth-zurich-singapore"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11161,7 +11172,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:34.038Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:34.038Z"
+      "firstSeenAt": "2026-12-16T22:19:34.038Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "postdoctoral-researcher-digital-mental-health-and-precision-interventions-eth-zurich-ch"
+        ],
+        "fr": [
+          "postdoctoral-researcher-digital-mental-health-and-precision-interventions-eth-zurich-ch"
+        ]
+      }
     },
     {
       "id": "eth-zurich-237aaf760d81",
@@ -11234,12 +11253,12 @@
     },
     {
       "id": "eth-zurich-c9d983e5a4dc",
-      "slug": "postdoctoral-researcher-dense-and-green-cities-eth-zurich-ch",
+      "slug": "ricercatore-post-dottorato-dense-e-green-cities-eth-zurich-singapore",
       "slugByLocale": {
         "en": "postdoctoral-researcher-dense-and-green-cities-eth-zurich-ch",
-        "it": "postdoctoral-researcher-dense-and-green-cities-eth-zurich-ch",
-        "de": "postdoctoral-researcher-dense-and-green-cities-eth-zurich-ch",
-        "fr": "postdoctoral-researcher-dense-and-green-cities-eth-zurich-ch"
+        "it": "ricercatore-post-dottorato-dense-e-green-cities-eth-zurich-singapore",
+        "de": "postdoktorandin-dichte-und-grune-stadte-eth-zurich-singapore",
+        "fr": "chercheur-postdoctoral-dense-et-villes-vertes-eth-zurich-singapore"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11299,16 +11318,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:33.209Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:33.209Z"
+      "firstSeenAt": "2026-12-16T22:19:33.209Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-researcher-dense-and-green-cities-eth-zurich-ch"
+        ],
+        "de": [
+          "postdoctoral-researcher-dense-and-green-cities-eth-zurich-ch"
+        ],
+        "fr": [
+          "postdoctoral-researcher-dense-and-green-cities-eth-zurich-ch"
+        ]
+      }
     },
     {
       "id": "eth-zurich-d626300dbabe",
-      "slug": "collaboration-manager-hpc-and-ai-for-industry-eth-zurich-ch",
+      "slug": "gestione-della-collaborazione-hpc-e-ai-per-l-industria-eth-zurich-lugano",
       "slugByLocale": {
         "en": "collaboration-manager-hpc-and-ai-for-industry-eth-zurich-ch",
-        "it": "collaboration-manager-hpc-and-ai-for-industry-eth-zurich-ch",
+        "it": "gestione-della-collaborazione-hpc-e-ai-per-l-industria-eth-zurich-lugano",
         "de": "collaboration-manager-hpc-and-ai-for-industry-eth-zurich-ch",
-        "fr": "collaboration-manager-hpc-and-ai-for-industry-eth-zurich-ch"
+        "fr": "gestionnaire-de-collaboration-hpc-et-ai-pour-l-industrie-eth-zurich-lugano"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11370,16 +11400,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:32.758Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:32.758Z"
+      "firstSeenAt": "2026-12-16T22:19:32.758Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaboration-manager-hpc-and-ai-for-industry-eth-zurich-ch"
+        ],
+        "fr": [
+          "collaboration-manager-hpc-and-ai-for-industry-eth-zurich-ch"
+        ]
+      }
     },
     {
       "id": "eth-zurich-7a069004a8ec",
-      "slug": "business-and-operations-manager-in-weiterbildung-m-w-d-eth-zurich-ch",
+      "slug": "responsabile-delle-attivita-aziendali-e-operative-per-la-formazione-continua-m-f-d-eth-zurich-zurich",
       "slugByLocale": {
         "de": "business-and-operations-manager-in-weiterbildung-m-w-d-eth-zurich-ch",
-        "it": "business-and-operations-manager-in-weiterbildung-m-w-d-eth-zurich-ch",
+        "it": "responsabile-delle-attivita-aziendali-e-operative-per-la-formazione-continua-m-f-d-eth-zurich-zurich",
         "en": "business-and-operations-manager-in-weiterbildung-m-w-d-eth-zurich-ch",
-        "fr": "business-and-operations-manager-in-weiterbildung-m-w-d-eth-zurich-ch"
+        "fr": "responsable-des-activites-et-des-operations-de-formation-continue-h-f-d-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11422,7 +11460,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -11442,16 +11479,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:32.304Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:32.304Z"
+      "firstSeenAt": "2026-12-16T22:19:32.304Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-and-operations-manager-in-weiterbildung-m-w-d-eth-zurich-ch"
+        ],
+        "fr": [
+          "business-and-operations-manager-in-weiterbildung-m-w-d-eth-zurich-ch"
+        ]
+      }
     },
     {
       "id": "eth-zurich-1b5cefbfbcc3",
-      "slug": "postdoctoral-position-in-plant-ecology-eth-zurich-ch",
+      "slug": "posizione-post-dottorale-in-ecologia-vegetale-eth-zurich-zurich",
       "slugByLocale": {
         "en": "postdoctoral-position-in-plant-ecology-eth-zurich-ch",
-        "it": "postdoctoral-position-in-plant-ecology-eth-zurich-ch",
-        "de": "postdoctoral-position-in-plant-ecology-eth-zurich-ch",
-        "fr": "postdoctoral-position-in-plant-ecology-eth-zurich-ch"
+        "it": "posizione-post-dottorale-in-ecologia-vegetale-eth-zurich-zurich",
+        "de": "postdoc-stelle-in-der-pflanzenokologie-eth-zurich-zurich",
+        "fr": "position-postdoctorale-en-ecologie-vegetale-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11513,16 +11558,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:31.895Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:31.895Z"
+      "firstSeenAt": "2026-12-16T22:19:31.895Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-in-plant-ecology-eth-zurich-ch"
+        ],
+        "de": [
+          "postdoctoral-position-in-plant-ecology-eth-zurich-ch"
+        ],
+        "fr": [
+          "postdoctoral-position-in-plant-ecology-eth-zurich-ch"
+        ]
+      }
     },
     {
       "id": "eth-zurich-48dd9ed8254c",
-      "slug": "leitung-geschaftsstelle-school-for-continuing-education-m-w-d-eth-zurich-ch",
+      "slug": "capo-della-scuola-per-la-formazione-continua-m-f-d-eth-zurich-zurich",
       "slugByLocale": {
         "de": "leitung-geschaftsstelle-school-for-continuing-education-m-w-d-eth-zurich-ch",
-        "it": "leitung-geschaftsstelle-school-for-continuing-education-m-w-d-eth-zurich-ch",
+        "it": "capo-della-scuola-per-la-formazione-continua-m-f-d-eth-zurich-zurich",
         "en": "leitung-geschaftsstelle-school-for-continuing-education-m-w-d-eth-zurich-ch",
-        "fr": "leitung-geschaftsstelle-school-for-continuing-education-m-w-d-eth-zurich-ch"
+        "fr": "chef-de-l-ecole-pour-la-formation-continue-h-f-d-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11584,16 +11640,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:31.485Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:31.485Z"
+      "firstSeenAt": "2026-12-16T22:19:31.485Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-geschaftsstelle-school-for-continuing-education-m-w-d-eth-zurich-ch"
+        ],
+        "fr": [
+          "leitung-geschaftsstelle-school-for-continuing-education-m-w-d-eth-zurich-ch"
+        ]
+      }
     },
     {
       "id": "eth-zurich-88569935cbf7",
-      "slug": "geoinformatiker-in-m-w-d-per-la-fachstelle-gis-eth-zurich",
+      "slug": "specialista-in-geoinformatica-m-f-d-per-l-ufficio-specializzato-gis-eth-zurich-zurich",
       "slugByLocale": {
         "de": "geoinformatiker-in-m-w-d-fur-die-fachstelle-gis-eth-zurich-ch",
-        "it": "geoinformatiker-in-m-w-d-per-la-fachstelle-gis-eth-zurich",
-        "en": "geoinformatiker-in-m-w-d-fur-die-fachstelle-gis-eth-zurich-ch",
-        "fr": "geoinformatiker-in-m-w-d-fur-die-fachstelle-gis-eth-zurich-ch"
+        "it": "specialista-in-geoinformatica-m-f-d-per-l-ufficio-specializzato-gis-eth-zurich-zurich",
+        "en": "geoinformatics-specialist-m-f-d-for-the-gis-unit-eth-zurich-zurich",
+        "fr": "geomaticien-ne-h-f-d-pour-le-service-specialise-sig-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11636,14 +11700,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "geoinformatiker-in-m-w-d-fur-die-fachstelle-gis-eth-zurich-ch",
+          "geoinformatiker-in-m-w-d-per-la-fachstelle-gis-eth-zurich"
+        ],
+        "en": [
+          "geoinformatiker-in-m-w-d-fur-die-fachstelle-gis-eth-zurich-ch"
+        ],
+        "fr": [
           "geoinformatiker-in-m-w-d-fur-die-fachstelle-gis-eth-zurich-ch"
         ]
       },
       "previousSlugs": [
-        "geoinformatiker-in-m-w-d-fur-die-fachstelle-gis-eth-zurich-ch"
+        "geoinformatiker-in-m-w-d-fur-die-fachstelle-gis-eth-zurich-ch",
+        "geoinformatiker-in-m-w-d-per-la-fachstelle-gis-eth-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,

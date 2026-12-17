@@ -1485,12 +1485,12 @@
     },
     {
       "id": "ksw-7b46d6a82ae4",
-      "slug": "physiotherapeutin-geriatrie-physiotherapeut-geriatrie-ksw-ch",
+      "slug": "fisioterapista-geriatria-fisioterapista-geriatria-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "physiotherapeutin-geriatrie-physiotherapeut-geriatrie-ksw-ch",
-        "it": "physiotherapeutin-geriatrie-physiotherapeut-geriatrie-ksw-ch",
-        "en": "physiotherapeutin-geriatrie-physiotherapeut-geriatrie-ksw-ch",
-        "fr": "physiotherapeutin-geriatrie-physiotherapeut-geriatrie-ksw-ch"
+        "it": "fisioterapista-geriatria-fisioterapista-geriatria-kantonsspital-winterthur-ksw-winterthur",
+        "en": "physiotherapist-geriatrics-physiotherapist-geriatrics-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "physiotherapeute-geriatrie-physiotherapeute-geriatrie-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -1553,7 +1553,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:36:00.943Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:36:00.943Z"
+      "firstSeenAt": "2026-12-16T22:36:00.943Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeutin-geriatrie-physiotherapeut-geriatrie-ksw-ch"
+        ],
+        "en": [
+          "physiotherapeutin-geriatrie-physiotherapeut-geriatrie-ksw-ch"
+        ],
+        "fr": [
+          "physiotherapeutin-geriatrie-physiotherapeut-geriatrie-ksw-ch"
+        ]
+      }
     },
     {
       "id": "ksw-9c6bacd8658f",
@@ -2555,12 +2566,12 @@
     },
     {
       "id": "ksw-73d184dd34ff",
-      "slug": "pflegefachfrau-pflegefachmann-ksw-ch",
+      "slug": "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "pflegefachfrau-pflegefachmann-ksw-ch",
-        "it": "pflegefachfrau-pflegefachmann-ksw-ch",
-        "en": "pflegefachfrau-pflegefachmann-ksw-ch",
-        "fr": "pflegefachfrau-pflegefachmann-ksw-ch"
+        "it": "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur",
+        "en": "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur-e1369e",
+        "fr": "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur-e1369e"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -2623,13 +2634,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:36:00.937Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-07T15:01:29.118Z"
+      "firstSeenAt": "2026-09-07T15:01:29.118Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachfrau-pflegefachmann-ksw-ch"
+        ],
+        "en": [
+          "pflegefachfrau-pflegefachmann-ksw-ch"
+        ],
+        "fr": [
+          "pflegefachfrau-pflegefachmann-ksw-ch"
+        ]
+      }
     },
     {
       "id": "ksw-7b48cd9262c5",
       "slug": "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur-b274912e42",
       "slugByLocale": {
-        "de": "pflegefachfrau-pflegefachmann-ksw-ch",
+        "de": "pflegefachfrau-pflegefachmann-ksw-ch-bj47on",
         "it": "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur-b274912e42",
         "en": "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur",
         "fr": "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur"
@@ -2681,6 +2703,9 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegefachfrau-pflegefachmann-ksw-ch"
+        ],
+        "de": [
+          "pflegefachfrau-pflegefachmann-ksw-ch"
         ]
       },
       "previousSlugs": [
@@ -2709,7 +2734,7 @@
       "id": "ksw-86fe8153642a",
       "slug": "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur-ed989b",
       "slugByLocale": {
-        "de": "pflegefachfrau-pflegefachmann-ksw-ch",
+        "de": "pflegefachfrau-pflegefachmann-ksw-ch-b6y85y",
         "it": "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur-ed989b",
         "en": "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur-ed989b",
         "fr": "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur-ed989b"
@@ -2763,12 +2788,11 @@
           "pflegefachfrau-pflegefachmann-ksw-ch"
         ],
         "de": [
-          "pflegefachfrau-pflegefachmann-ksw-ch-b6y85y"
+          "pflegefachfrau-pflegefachmann-ksw-ch"
         ]
       },
       "previousSlugs": [
-        "pflegefachfrau-pflegefachmann-ksw-ch",
-        "pflegefachfrau-pflegefachmann-ksw-ch-b6y85y"
+        "pflegefachfrau-pflegefachmann-ksw-ch"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -3292,8 +3316,8 @@
       "slugByLocale": {
         "de": "oberarztin-oberarzt-innere-medizin-und-notfallzentrum-ksw-ch",
         "it": "oberarztin-oberarzt-innere-medizin-e-notfallzentrum-kantonsspital-winterthur-ksw-winterthur",
-        "en": "oberarztin-oberarzt-innere-medizin-und-notfallzentrum-ksw-ch",
-        "fr": "oberarztin-oberarzt-innere-medizin-und-notfallzentrum-ksw-ch"
+        "en": "senior-physician-internal-medicine-and-emergency-center-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "medecin-principal-centre-de-medecine-interne-et-d-urgence-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -3339,9 +3363,14 @@
         "de": []
       },
       "department": "Zentrum für Allgemeine Innere Medizin",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "oberarztin-oberarzt-innere-medizin-und-notfallzentrum-ksw-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-innere-medizin-und-notfallzentrum-ksw-ch"
+        ],
+        "fr": [
           "oberarztin-oberarzt-innere-medizin-und-notfallzentrum-ksw-ch"
         ]
       },
@@ -3452,12 +3481,12 @@
     },
     {
       "id": "ksw-ecaec180e791",
-      "slug": "pflegefachfrau-pflegefachmann-ksw-ch-2",
+      "slug": "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur-91c8d7",
       "slugByLocale": {
-        "de": "pflegefachfrau-pflegefachmann-ksw-ch",
-        "it": "pflegefachfrau-pflegefachmann-ksw-ch-2",
-        "en": "pflegefachfrau-pflegefachmann-ksw-ch-2",
-        "fr": "pflegefachfrau-pflegefachmann-ksw-ch-2"
+        "de": "pflegefachfrau-pflegefachmann-ksw-ch-bjoiz9",
+        "it": "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur-91c8d7",
+        "en": "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur-91c8d7",
+        "fr": "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur-91c8d7"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -3520,13 +3549,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:36:00.936Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-07T15:01:29.118Z"
+      "firstSeenAt": "2026-09-07T15:01:29.118Z",
+      "previousSlugs": [
+        "pflegefachfrau-pflegefachmann-ksw-ch",
+        "pflegefachfrau-pflegefachmann-ksw-ch-2"
+      ],
+      "previousSlugsByLocale": {
+        "de": [
+          "pflegefachfrau-pflegefachmann-ksw-ch"
+        ],
+        "it": [
+          "pflegefachfrau-pflegefachmann-ksw-ch-2"
+        ],
+        "en": [
+          "pflegefachfrau-pflegefachmann-ksw-ch-2"
+        ],
+        "fr": [
+          "pflegefachfrau-pflegefachmann-ksw-ch-2"
+        ]
+      }
     },
     {
       "id": "ksw-748933d9b2d3",
       "slug": "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur-ddb1adf9aa",
       "slugByLocale": {
-        "de": "pflegefachfrau-pflegefachmann-ksw-ch",
+        "de": "pflegefachfrau-pflegefachmann-ksw-ch-bjm16v",
         "it": "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur-ddb1adf9aa",
         "en": "nursing-professional-nursing-professional-kantonsspital-winterthur-ksw-winterthur",
         "fr": "professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-kantonsspital-winterthur-ksw-winterthur"
@@ -3577,6 +3624,9 @@
       "department": "Klinik für Gastroenterologie/Hepatologie",
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachfrau-pflegefachmann-ksw-ch"
+        ],
+        "de": [
           "pflegefachfrau-pflegefachmann-ksw-ch"
         ]
       },
@@ -4082,12 +4132,12 @@
     },
     {
       "id": "ksw-fe96becf6a4e",
-      "slug": "mitarbeiterin-collaboratore-trice-medizinische-administration-e-arztsekretariat-kantonsspital-winterthur-ksw-winterthur",
+      "slug": "amministrazione-medica-e-segreteria-medica-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-medizinische-administration-und-arztsekretariat-ksw-ch",
-        "it": "mitarbeiterin-collaboratore-trice-medizinische-administration-e-arztsekretariat-kantonsspital-winterthur-ksw-winterthur",
-        "en": "mitarbeiterin-mitarbeiter-medizinische-administration-und-arztsekretariat-ksw-ch",
-        "fr": "mitarbeiterin-mitarbeiter-medizinische-administration-und-arztsekretariat-ksw-ch"
+        "it": "amministrazione-medica-e-segreteria-medica-kantonsspital-winterthur-ksw-winterthur",
+        "en": "employee-medical-administration-and-medical-secretariat-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "employe-administration-medicale-et-secretariat-medical-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -4133,14 +4183,21 @@
         "de": []
       },
       "department": "Management Support Klinischer Bereich A",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-medizinische-administration-und-arztsekretariat-ksw-ch",
+          "mitarbeiterin-collaboratore-trice-medizinische-administration-e-arztsekretariat-kantonsspital-winterthur-ksw-winterthur"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-medizinische-administration-und-arztsekretariat-ksw-ch"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-medizinische-administration-und-arztsekretariat-ksw-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-medizinische-administration-und-arztsekretariat-ksw-ch"
+        "mitarbeiterin-mitarbeiter-medizinische-administration-und-arztsekretariat-ksw-ch",
+        "mitarbeiterin-collaboratore-trice-medizinische-administration-e-arztsekretariat-kantonsspital-winterthur-ksw-winterthur"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -4327,12 +4384,12 @@
     },
     {
       "id": "ksw-5dd19e908b12",
-      "slug": "med-praxisassistentin-praxisassistent-o-fachperson-gesundheit-kantonsspital-winterthur-ksw-winterthur",
+      "slug": "assistente-di-studio-medico-o-professionista-sanitario-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "med-praxisassistentin-praxisassistent-oder-fachperson-gesundheit-ksw-ch",
-        "it": "med-praxisassistentin-praxisassistent-o-fachperson-gesundheit-kantonsspital-winterthur-ksw-winterthur",
-        "en": "med-praxisassistentin-praxisassistent-oder-fachperson-gesundheit-ksw-ch",
-        "fr": "med-praxisassistentin-praxisassistent-oder-fachperson-gesundheit-ksw-ch"
+        "it": "assistente-di-studio-medico-o-professionista-sanitario-kantonsspital-winterthur-ksw-winterthur",
+        "en": "med-practice-assistant-practice-assistant-or-health-specialist-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "medicament-assistant-de-pratique-assistant-de-pratique-ou-specialiste-de-la-sante-kantonsspital-winterthur-ksw"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -4378,14 +4435,21 @@
         "de": []
       },
       "department": "Klinik für med. Onkologie und Hämatologie",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "med-praxisassistentin-praxisassistent-oder-fachperson-gesundheit-ksw-ch",
+          "med-praxisassistentin-praxisassistent-o-fachperson-gesundheit-kantonsspital-winterthur-ksw-winterthur"
+        ],
+        "en": [
+          "med-praxisassistentin-praxisassistent-oder-fachperson-gesundheit-ksw-ch"
+        ],
+        "fr": [
           "med-praxisassistentin-praxisassistent-oder-fachperson-gesundheit-ksw-ch"
         ]
       },
       "previousSlugs": [
-        "med-praxisassistentin-praxisassistent-oder-fachperson-gesundheit-ksw-ch"
+        "med-praxisassistentin-praxisassistent-oder-fachperson-gesundheit-ksw-ch",
+        "med-praxisassistentin-praxisassistent-o-fachperson-gesundheit-kantonsspital-winterthur-ksw-winterthur"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -4471,7 +4535,6 @@
         ]
       },
       "firstSeenAt": "2026-10-09T21:13:37.622Z",
-      "needsRetranslation": true,
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -4653,12 +4716,12 @@
     },
     {
       "id": "ksw-be487023ead9",
-      "slug": "leiterin-leiter-patientenadministration-kantonsspital-winterthur-ksw-winterthur",
+      "slug": "responsabile-dell-amministrazione-paziente-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "leiterin-leiter-patientenadministration-ksw-ch",
-        "it": "leiterin-leiter-patientenadministration-kantonsspital-winterthur-ksw-winterthur",
-        "en": "leiterin-leiter-patientenadministration-ksw-ch",
-        "fr": "leiterin-leiter-patientenadministration-ksw-ch"
+        "it": "responsabile-dell-amministrazione-paziente-kantonsspital-winterthur-ksw-winterthur",
+        "en": "head-of-patient-administration-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "chef-de-l-administration-des-patients-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -4706,11 +4769,19 @@
       "department": "Patientenadministration",
       "previousSlugsByLocale": {
         "it": [
+          "leiterin-leiter-patientenadministration-ksw-ch",
+          "leiterin-leiter-patientenadministration-kantonsspital-winterthur-ksw-winterthur"
+        ],
+        "en": [
+          "leiterin-leiter-patientenadministration-ksw-ch"
+        ],
+        "fr": [
           "leiterin-leiter-patientenadministration-ksw-ch"
         ]
       },
       "previousSlugs": [
-        "leiterin-leiter-patientenadministration-ksw-ch"
+        "leiterin-leiter-patientenadministration-ksw-ch",
+        "leiterin-leiter-patientenadministration-kantonsspital-winterthur-ksw-winterthur"
       ],
       "salaryMin": 101500,
       "salaryMax": 154000,
@@ -4878,7 +4949,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "department": "Klinik für Kardiologie",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "med-praxisassistentin-med-praxisassistent-ksw-ch"
@@ -6082,12 +6152,12 @@
     },
     {
       "id": "ksw-715ec7c9596d",
-      "slug": "dipl-radiologiefachfrau-radiologiefachmann-hf-in-der-nuklearmedizin-ksw-ch",
+      "slug": "dipl-specialista-di-radiologia-hf-in-medicina-nucleare-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "dipl-radiologiefachfrau-radiologiefachmann-hf-in-der-nuklearmedizin-ksw-ch",
-        "it": "dipl-radiologiefachfrau-radiologiefachmann-hf-in-der-nuklearmedizin-ksw-ch",
-        "en": "dipl-radiologiefachfrau-radiologiefachmann-hf-in-der-nuklearmedizin-ksw-ch",
-        "fr": "dipl-radiologiefachfrau-radiologiefachmann-hf-in-der-nuklearmedizin-ksw-ch"
+        "it": "dipl-specialista-di-radiologia-hf-in-medicina-nucleare-kantonsspital-winterthur-ksw-winterthur",
+        "en": "dipl-radiology-specialist-hf-in-nuclear-medicine-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "dipl-specialiste-de-radiologie-hf-en-medecine-nucleaire-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -6150,7 +6220,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:36:00.928Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:36:00.928Z"
+      "firstSeenAt": "2026-12-16T22:36:00.928Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-radiologiefachfrau-radiologiefachmann-hf-in-der-nuklearmedizin-ksw-ch"
+        ],
+        "en": [
+          "dipl-radiologiefachfrau-radiologiefachmann-hf-in-der-nuklearmedizin-ksw-ch"
+        ],
+        "fr": [
+          "dipl-radiologiefachfrau-radiologiefachmann-hf-in-der-nuklearmedizin-ksw-ch"
+        ]
+      }
     },
     {
       "id": "ksw-f75e645246b6",
@@ -6832,10 +6913,10 @@
     },
     {
       "id": "ksw-71df4a10c3b8",
-      "slug": "abteilungslogistikerin-abteilungslogistiker-kantonsspital-winterthur-ksw-winterthur",
+      "slug": "dipartimento-logistico-dipartimento-logistico-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "abteilungslogistikerin-abteilungslogistiker-ksw-ch",
-        "it": "abteilungslogistikerin-abteilungslogistiker-kantonsspital-winterthur-ksw-winterthur",
+        "it": "dipartimento-logistico-dipartimento-logistico-kantonsspital-winterthur-ksw-winterthur",
         "en": "abteilungslogistikerin-abteilungslogistiker-kantonsspital-winterthur-ksw-winterthur",
         "fr": "abteilungslogistikerin-abteilungslogistiker-kantonsspital-winterthur-ksw-winterthur"
       },
@@ -6885,7 +6966,8 @@
       "department": "Klinik für Anästhesiologie",
       "previousSlugsByLocale": {
         "it": [
-          "abteilungslogistikerin-abteilungslogistiker-ksw-ch"
+          "abteilungslogistikerin-abteilungslogistiker-ksw-ch",
+          "abteilungslogistikerin-abteilungslogistiker-kantonsspital-winterthur-ksw-winterthur"
         ]
       },
       "previousSlugs": [
@@ -7094,7 +7176,7 @@
       "slugByLocale": {
         "it": "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur-3a064c89ca",
         "en": "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur",
-        "de": "pflegefachfrau-pflegefachmann-ksw-ch",
+        "de": "pflegefachfrau-pflegefachmann-ksw-ch-b6fiyt",
         "fr": "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
@@ -7215,7 +7297,8 @@
         "de": [
           "pflegefachfrau-pflegefachmann-kantonsspital-winterthur-ksw-winterthur",
           "pflegefachfrau-pflegefachmann-ksw-ch-b6fiyt",
-          "pflegefachfrau-pflegefachmann-ksw-ch-b6wxjs"
+          "pflegefachfrau-pflegefachmann-ksw-ch-b6wxjs",
+          "pflegefachfrau-pflegefachmann-ksw-ch"
         ],
         "fr": [
           "pflegefachfrau-pflegefachmann-ksw-ch",
@@ -7275,9 +7358,9 @@
     },
     {
       "id": "ksw-ab5a44ff8d11",
-      "slug": "infermieristica-professionale-infermieristica-nel-settore-medico-kantonsspital-winterthur-ksw-winterthur-45ff3f0895",
+      "slug": "infermieristica-professionale-infermieristica-nel-settore-medico-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
-        "it": "infermieristica-professionale-infermieristica-nel-settore-medico-kantonsspital-winterthur-ksw-winterthur-45ff3f0895",
+        "it": "infermieristica-professionale-infermieristica-nel-settore-medico-kantonsspital-winterthur-ksw-winterthur",
         "en": "nursing-professional-nursing-professional-in-the-medical-sector-kantonsspital-winterthur-ksw-winterthur",
         "de": "pflegefachfrau-pflegefachmann-im-medizinischen-bereich-ksw-ch",
         "fr": "professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-dans-le-secteur-medical-kantonsspital-winterthur"
@@ -7334,7 +7417,7 @@
         "infirmiere-dans-le-domaine-medical-kantonsspital-winterthur-ksw-winterthur",
         "nursing-professional-nursing-professional-in-the-medical-pool-kantonsspital-winterthur-ksw-winterthur",
         "professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-dans-la-piscine-medicale-kantonsspital",
-        "infermieristica-professionale-infermieristica-nel-settore-medico-kantonsspital-winterthur-ksw-winterthur"
+        "infermieristica-professionale-infermieristica-nel-settore-medico-kantonsspital-winterthur-ksw-winterthur-45ff3f0895"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7347,7 +7430,7 @@
           "infirmiere-dans-le-domaine-medical-kantonsspital-winterthur-ksw-winterthur",
           "nursing-professional-nursing-professional-in-the-medical-pool-kantonsspital-winterthur-ksw-winterthur",
           "professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-dans-la-piscine-medicale-kantonsspital",
-          "infermieristica-professionale-infermieristica-nel-settore-medico-kantonsspital-winterthur-ksw-winterthur"
+          "infermieristica-professionale-infermieristica-nel-settore-medico-kantonsspital-winterthur-ksw-winterthur-45ff3f0895"
         ]
       },
       "firstSeenAt": "2026-09-19T22:46:39.421Z",
@@ -7453,9 +7536,9 @@
     },
     {
       "id": "ksw-ab995e1a1426",
-      "slug": "specialista-di-radiologia-specialista-di-radiologia-hf-kantonsspital-winterthur-ksw-winterthur-7ce3d93d91",
+      "slug": "specialista-di-radiologia-specialista-di-radiologia-hf-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
-        "it": "specialista-di-radiologia-specialista-di-radiologia-hf-kantonsspital-winterthur-ksw-winterthur-7ce3d93d91",
+        "it": "specialista-di-radiologia-specialista-di-radiologia-hf-kantonsspital-winterthur-ksw-winterthur",
         "en": "radiology-specialist-radiology-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
         "de": "radiologiefachfrau-radiologiefachmann-hf-ksw-ch",
         "fr": "specialiste-en-radiologie-specialiste-en-radiologie-hf-kantonsspital-winterthur-ksw-winterthur"
@@ -7507,7 +7590,7 @@
         "radiologiefachfrau-radiologiefachmann-hf-kantonsspital-winterthur-ksw-winterthur",
         "radiology-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
         "specialiste-en-radiologie-hf-kantonsspital-winterthur-ksw-winterthur",
-        "specialista-di-radiologia-specialista-di-radiologia-hf-kantonsspital-winterthur-ksw-winterthur"
+        "specialista-di-radiologia-specialista-di-radiologia-hf-kantonsspital-winterthur-ksw-winterthur-7ce3d93d91"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7515,7 +7598,7 @@
           "radiologiefachfrau-radiologiefachmann-hf-kantonsspital-winterthur-ksw-winterthur",
           "radiology-specialist-hf-kantonsspital-winterthur-ksw-winterthur",
           "specialiste-en-radiologie-hf-kantonsspital-winterthur-ksw-winterthur",
-          "specialista-di-radiologia-specialista-di-radiologia-hf-kantonsspital-winterthur-ksw-winterthur"
+          "specialista-di-radiologia-specialista-di-radiologia-hf-kantonsspital-winterthur-ksw-winterthur-7ce3d93d91"
         ],
         "en": [
           "radiologiefachfrau-radiologiefachmann-hf-kantonsspital-winterthur-ksw-winterthur"
@@ -7548,9 +7631,9 @@
     },
     {
       "id": "ksw-e5d0dce1fab0",
-      "slug": "specialista-specialista-stoccaggio-operativo-kantonsspital-winterthur-ksw-winterthur-5d66ef8666",
+      "slug": "specialista-specialista-stoccaggio-operativo-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
-        "it": "specialista-specialista-stoccaggio-operativo-kantonsspital-winterthur-ksw-winterthur-5d66ef8666",
+        "it": "specialista-specialista-stoccaggio-operativo-kantonsspital-winterthur-ksw-winterthur",
         "en": "specialist-specialist-operational-storage-kantonsspital-winterthur-ksw-winterthur",
         "de": "fachfrau-fachmann-operationslagerung-ksw-ch",
         "fr": "specialiste-specialiste-stockage-operationnel-kantonsspital-winterthur-ksw-winterthur"
@@ -7602,7 +7685,7 @@
         "surgical-positioning-specialist-kantonsspital-winterthur-ksw-winterthur",
         "specialista-in-posizionamento-operativo-kantonsspital-winterthur-ksw-winterthur",
         "specialiste-en-positionnement-operationnel-kantonsspital-winterthur-ksw-winterthur",
-        "specialista-specialista-stoccaggio-operativo-kantonsspital-winterthur-ksw-winterthur"
+        "specialista-specialista-stoccaggio-operativo-kantonsspital-winterthur-ksw-winterthur-5d66ef8666"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7610,7 +7693,7 @@
           "surgical-positioning-specialist-kantonsspital-winterthur-ksw-winterthur",
           "specialista-in-posizionamento-operativo-kantonsspital-winterthur-ksw-winterthur",
           "specialiste-en-positionnement-operationnel-kantonsspital-winterthur-ksw-winterthur",
-          "specialista-specialista-stoccaggio-operativo-kantonsspital-winterthur-ksw-winterthur"
+          "specialista-specialista-stoccaggio-operativo-kantonsspital-winterthur-ksw-winterthur-5d66ef8666"
         ]
       },
       "firstSeenAt": "2026-09-19T22:46:39.420Z",

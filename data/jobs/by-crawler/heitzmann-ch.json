@@ -9,8 +9,8 @@
       "slugByLocale": {
         "de": "lehrstelle-logistiker-efz-m-w-6105-schachen-luzern-heitzmann-ch-ch",
         "it": "apprendistato-logistiker-cfc-m-w-d-heitzmann-ag-schachen",
-        "en": "lehrstelle-logistiker-efz-m-w-6105-schachen-luzern-heitzmann-ch-ch",
-        "fr": "lehrstelle-logistiker-efz-m-w-6105-schachen-luzern-heitzmann-ch-ch"
+        "en": "apprenticeship-logistics-efz-m-f-heitzmann-ag-6105-schachen-luzern",
+        "fr": "logistique-de-l-apprentissage-efz-h-f-heitzmann-ag-6105-schachen-luzern"
       },
       "company": "Heitzmann AG",
       "companyKey": "heitzmann-ch",
@@ -59,6 +59,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-logistiker-efz-m-w-6105-schachen-luzern-heitzmann-ch-ch"
+        ],
+        "en": [
+          "lehrstelle-logistiker-efz-m-w-6105-schachen-luzern-heitzmann-ch-ch"
+        ],
+        "fr": [
+          "lehrstelle-logistiker-efz-m-w-6105-schachen-luzern-heitzmann-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -84,12 +90,12 @@
     },
     {
       "id": "heitzmann-ch-933c9de2c87c",
-      "slug": "servicetechniker-m-w-d-heitzmann-ag-schachen",
+      "slug": "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern",
       "slugByLocale": {
         "de": "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
-        "it": "servicetechniker-m-w-d-heitzmann-ag-schachen",
-        "en": "servicetechniker-m-w-heitzmann-ag-schachen",
-        "fr": "servicetechniker-m-w-heitzmann-ag-schachen"
+        "it": "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern",
+        "en": "service-technician-m-f-heitzmann-ag-6105-schachen-luzern",
+        "fr": "technicien-de-service-h-f-heitzmann-ag-6105-schachen-luzern"
       },
       "company": "Heitzmann AG",
       "companyKey": "heitzmann-ch",
@@ -137,11 +143,20 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch"
+          "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
+          "servicetechniker-m-w-d-heitzmann-ag-schachen"
+        ],
+        "en": [
+          "servicetechniker-m-w-heitzmann-ag-schachen"
+        ],
+        "fr": [
+          "servicetechniker-m-w-heitzmann-ag-schachen"
         ]
       },
       "previousSlugs": [
-        "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch"
+        "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
+        "servicetechniker-m-w-d-heitzmann-ag-schachen",
+        "servicetechniker-m-w-heitzmann-ag-schachen"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -243,12 +258,12 @@
     },
     {
       "id": "heitzmann-ch-5ce2aaba0c89",
-      "slug": "technischen-support-kundendienst-80-100-6105-schachen-luzern-heitzmann-ch-ch",
+      "slug": "servizio-di-supporto-tecnico-80-100-heitzmann-ag-6105-schachen-luzern",
       "slugByLocale": {
         "de": "technischen-support-kundendienst-80-100-6105-schachen-luzern-heitzmann-ch-ch",
-        "it": "technischen-support-kundendienst-80-100-6105-schachen-luzern-heitzmann-ch-ch",
-        "en": "technischen-support-kundendienst-80-100-6105-schachen-luzern-heitzmann-ch-ch",
-        "fr": "technischen-support-kundendienst-80-100-6105-schachen-luzern-heitzmann-ch-ch"
+        "it": "servizio-di-supporto-tecnico-80-100-heitzmann-ag-6105-schachen-luzern",
+        "en": "technical-support-service-80-100-heitzmann-ag-6105-schachen-luzern",
+        "fr": "service-de-soutien-technique-80-100-heitzmann-ag-6105-schachen-luzern"
       },
       "company": "Heitzmann AG",
       "companyKey": "heitzmann-ch",
@@ -310,7 +325,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:41:33.874Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:41:33.874Z"
+      "firstSeenAt": "2026-12-16T23:41:33.874Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technischen-support-kundendienst-80-100-6105-schachen-luzern-heitzmann-ch-ch"
+        ],
+        "en": [
+          "technischen-support-kundendienst-80-100-6105-schachen-luzern-heitzmann-ch-ch"
+        ],
+        "fr": [
+          "technischen-support-kundendienst-80-100-6105-schachen-luzern-heitzmann-ch-ch"
+        ]
+      }
     },
     {
       "id": "heitzmann-ch-d2b295cef552",
@@ -318,8 +344,8 @@
       "slugByLocale": {
         "de": "junior-projektleiter-in-80-100-6105-schachen-luzern-heitzmann-ch-ch",
         "it": "junior-responsabile-di-progetto-80-100-heitzmann-ag-schachen",
-        "en": "junior-projektleiter-in-80-100-6105-schachen-luzern-heitzmann-ch-ch",
-        "fr": "junior-projektleiter-in-80-100-6105-schachen-luzern-heitzmann-ch-ch"
+        "en": "junior-project-manager-80-100-heitzmann-ag-6105-schachen-luzern",
+        "fr": "junior-chef-de-projet-80-100-heitzmann-ag-6105-schachen-luzern"
       },
       "company": "Heitzmann AG",
       "companyKey": "heitzmann-ch",
@@ -367,6 +393,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "junior-projektleiter-in-80-100-6105-schachen-luzern-heitzmann-ch-ch"
+        ],
+        "en": [
+          "junior-projektleiter-in-80-100-6105-schachen-luzern-heitzmann-ch-ch"
+        ],
+        "fr": [
           "junior-projektleiter-in-80-100-6105-schachen-luzern-heitzmann-ch-ch"
         ]
       },

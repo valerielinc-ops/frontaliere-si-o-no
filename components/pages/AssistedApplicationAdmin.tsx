@@ -39,6 +39,8 @@ import { useAdminConfirm } from '@/components/admin/ui/AdminConfirmDialog';
 import CandidateEmails from './AssistedApplicationCandidateEmails';
 import ApplicationInbox from './AssistedApplicationInbox';
 import AssistedApplicationAutomationPanel from './AssistedApplicationAutomationPanel';
+import { CauseQueue, SendStatsPanel } from './AssistedApplicationSendOverview';
+import { stuckCauseFor } from '../../functions/src/assistedApplicationHoldCauses.js';
 
 type QueueFilter = AssistedApplicationAdminStatus | 'all';
 
@@ -279,6 +281,8 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
   const [pdfRenderer, setPdfRenderer] = useState<AssistedApplicationPdfRendererCheck | null | undefined>(undefined);
   const [filter, setFilter] = useState<QueueFilter>(() => queueFiltersFromQuery().status);
   const [stepFilter, setStepFilter] = useState<NextStepGroup | 'all'>(() => queueFiltersFromQuery().step);
+  // The queue narrowed to one cause (the key of functions/src/assistedApplicationHoldCauses.js), or 'all'.
+  const [causeFilter, setCauseFilter] = useState<string>('all');
   const [notesByOrder, setNotesByOrder] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -347,6 +351,7 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
 
   const selectQueueFilter = (value: string) => {
     const [kind, selected] = value.split(':');
+    setCauseFilter('all');
     const step = kind === 'step' ? selected as NextStepGroup : 'all';
     const status = kind === 'status' ? selected as QueueFilter : 'all';
     setStepFilter(step);
@@ -391,6 +396,7 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
   const visibleOrders = orders
     .filter((order) => filter === 'all' || order.submissionStatus === filter)
     .filter((order) => stepFilter === 'all' || groupOf(order) === stepFilter)
+    .filter((order) => causeFilter === 'all' || stuckCauseFor(order)?.key === causeFilter)
     .map((order, index) => ({ order, index }))
     .sort((a, b) => NEXT_STEP_ORDER.indexOf(groupOf(a.order)) - NEXT_STEP_ORDER.indexOf(groupOf(b.order)) || a.index - b.index)
     .map(({ order }) => order);
@@ -487,6 +493,15 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
           {message.text}
         </div>
       )}
+
+      {!loading && (
+        <CauseQueue
+          orders={orders}
+          selected={causeFilter}
+          onSelect={(key) => { setCauseFilter(key); setStepFilter('all'); setFilter('all'); replaceAdminQuery({ azione: null, stato: null }); }}
+        />
+      )}
+      <SendStatsPanel user={user} />
 
       <label className="flex flex-wrap items-center gap-3 text-sm font-medium text-body">
         Mostra candidature

@@ -1352,5 +1352,12 @@ service cloud.firestore {
     match /social_publish_reservations/{documentId} {
       allow read, write: if false;
     }
+
+    // Shadow measurements of the decision model (functions/src/lib/decisionModel.js):
+    // outcomes and a text fingerprint, never the text. Written by the Admin SDK only;
+    // `expires_at` is a TTL field (30 days).
+    match /decision_shadow/{recordId} {
+      allow read, write: if false;
+    }
   }
 }

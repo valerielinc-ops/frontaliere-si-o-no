@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "swenex-swiss-energy-exchange-ltd-88cff8ffe31f",
-      "slug": "sales-manager-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
+      "slug": "responsabile-vendite-80-100-m-f-d-swenex-swiss-energy-exchange-ltd-kriens",
       "slugByLocale": {
         "de": "sales-manager-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
-        "it": "sales-manager-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
+        "it": "responsabile-vendite-80-100-m-f-d-swenex-swiss-energy-exchange-ltd-kriens",
         "en": "sales-manager-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
-        "fr": "sales-manager-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        "fr": "directeur-des-ventes-80-100-h-f-d-swenex-swiss-energy-exchange-ltd-kriens"
       },
       "company": "swenex - swiss energy exchange Ltd",
       "companyKey": "swenex-swiss-energy-exchange-ltd",
@@ -72,16 +72,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:00.048Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:00.048Z"
+      "firstSeenAt": "2026-12-16T22:19:00.048Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-manager-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        ],
+        "fr": [
+          "sales-manager-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        ]
+      }
     },
     {
       "id": "swenex-swiss-energy-exchange-ltd-8fe340df3305",
-      "slug": "spezialist-in-energiewirtschaft-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
+      "slug": "specialista-del-settore-energetico-80-100-m-f-d-swenex-swiss-energy-exchange-ltd-kriens",
       "slugByLocale": {
         "de": "spezialist-in-energiewirtschaft-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
-        "it": "spezialist-in-energiewirtschaft-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
-        "en": "spezialist-in-energiewirtschaft-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
-        "fr": "spezialist-in-energiewirtschaft-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        "it": "specialista-del-settore-energetico-80-100-m-f-d-swenex-swiss-energy-exchange-ltd-kriens",
+        "en": "energy-industry-specialist-80-100-m-f-d-swenex-swiss-energy-exchange-ltd-kriens",
+        "fr": "specialiste-en-economie-de-l-energie-80-100-h-f-d-swenex-swiss-energy-exchange-ltd-kriens"
       },
       "company": "swenex - swiss energy exchange Ltd",
       "companyKey": "swenex-swiss-energy-exchange-ltd",
@@ -127,7 +135,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -144,7 +151,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:00.046Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:00.046Z"
+      "firstSeenAt": "2026-12-16T22:19:00.046Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-in-energiewirtschaft-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        ],
+        "en": [
+          "spezialist-in-energiewirtschaft-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        ],
+        "fr": [
+          "spezialist-in-energiewirtschaft-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        ]
+      }
     },
     {
       "id": "swenex-swiss-energy-exchange-ltd-4ef220e672d9",
@@ -224,7 +242,7 @@
         "de": "business-application-manager-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
         "it": "business-application-manager-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
         "en": "business-application-manager-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
-        "fr": "business-application-manager-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        "fr": "gestionnaire-des-applications-operationnelles-80-100-h-f-d-swenex-swiss-energy-exchange-ltd-kriens"
       },
       "company": "swenex - swiss energy exchange Ltd",
       "companyKey": "swenex-swiss-energy-exchange-ltd",
@@ -286,16 +304,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:00.042Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:00.042Z"
+      "firstSeenAt": "2026-12-16T22:19:00.042Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "business-application-manager-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        ]
+      }
     },
     {
       "id": "swenex-swiss-energy-exchange-ltd-56f11da163f3",
-      "slug": "teamleitung-human-resources-40-60-kriens-swenex-swiss-energy-exchange-ltd-ch",
+      "slug": "responsabile-del-team-risorse-umane-40-60-swenex-swiss-energy-exchange-ltd-kriens",
       "slugByLocale": {
         "de": "teamleitung-human-resources-40-60-kriens-swenex-swiss-energy-exchange-ltd-ch",
-        "it": "teamleitung-human-resources-40-60-kriens-swenex-swiss-energy-exchange-ltd-ch",
-        "en": "teamleitung-human-resources-40-60-kriens-swenex-swiss-energy-exchange-ltd-ch",
-        "fr": "teamleitung-human-resources-40-60-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        "it": "responsabile-del-team-risorse-umane-40-60-swenex-swiss-energy-exchange-ltd-kriens",
+        "en": "team-management-human-resources-40-60-swenex-swiss-energy-exchange-ltd-kriens",
+        "fr": "responsable-d-equipe-des-ressources-humaines-40-60-swenex-swiss-energy-exchange-ltd-kriens"
       },
       "company": "swenex - swiss energy exchange Ltd",
       "companyKey": "swenex-swiss-energy-exchange-ltd",
@@ -341,7 +364,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 41700,
       "salaryMax": 63600,
       "salarySource": "estimated",
@@ -358,7 +380,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:19:00.040Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:19:00.040Z"
+      "firstSeenAt": "2026-12-16T22:19:00.040Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleitung-human-resources-40-60-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        ],
+        "en": [
+          "teamleitung-human-resources-40-60-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        ],
+        "fr": [
+          "teamleitung-human-resources-40-60-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        ]
+      }
     }
   ]
 }

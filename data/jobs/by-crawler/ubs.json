@@ -1118,12 +1118,12 @@
     },
     {
       "id": "ubs-f5a4597244bd",
-      "slug": "2027-internship-human-resources-zurich-ubs-zurich",
+      "slug": "2027-internship-risorse-umane-zurich-ubs-zurich",
       "slugByLocale": {
         "en": "2027-internship-human-resources-zurich-ubs-zurich",
-        "it": "2027-internship-human-resources-zurich-ubs-zurich",
-        "de": "2027-internship-human-resources-zurich-ubs-zurich",
-        "fr": "2027-internship-human-resources-zurich-ubs-zurich"
+        "it": "2027-internship-risorse-umane-zurich-ubs-zurich",
+        "de": "2027-internship-personalwesen-zurich-ubs-zurich",
+        "fr": "2027-internship-ressources-humaines-zurich-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -1208,14 +1208,25 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-16T22:47:52.782Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:52.782Z"
+      "firstSeenAt": "2026-12-16T22:47:52.782Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "2027-internship-human-resources-zurich-ubs-zurich"
+        ],
+        "de": [
+          "2027-internship-human-resources-zurich-ubs-zurich"
+        ],
+        "fr": [
+          "2027-internship-human-resources-zurich-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-492532c368ea",
-      "slug": "2027-graduate-talent-program-switzerland-real-estate-services-zh-ubs-zurich",
+      "slug": "2027-graduate-talent-program-svizzera-immobili-e-servizi-zh-ubs-zurich",
       "slugByLocale": {
         "en": "2027-graduate-talent-program-switzerland-real-estate-services-zh-ubs-zurich",
-        "it": "2027-graduate-talent-program-switzerland-real-estate-services-zh-ubs-zurich",
+        "it": "2027-graduate-talent-program-svizzera-immobili-e-servizi-zh-ubs-zurich",
         "de": "2027-graduate-talent-program-switzerland-real-estate-services-zh-ubs-zurich",
         "fr": "2027-graduate-talent-program-switzerland-real-estate-services-zh-ubs-zurich"
       },
@@ -1302,7 +1313,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-20T22:47:52.327Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-22T21:17:55.747Z"
+      "firstSeenAt": "2026-10-22T21:17:55.747Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "2027-graduate-talent-program-switzerland-real-estate-services-zh-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-304c0852fd34",
@@ -1408,10 +1424,10 @@
     },
     {
       "id": "ubs-0eb84549aad3",
-      "slug": "2027-graduate-talent-program-procurement-zh-ubs-zurich",
+      "slug": "programma-per-talenti-neolaureati-2027-approvvigionamento-zh-ubs-zurich",
       "slugByLocale": {
         "en": "2027-graduate-talent-program-procurement-zh-ubs-zurich",
-        "it": "2027-graduate-talent-program-procurement-zh-ubs-zurich",
+        "it": "programma-per-talenti-neolaureati-2027-approvvigionamento-zh-ubs-zurich",
         "de": "2027-graduate-talent-program-procurement-zh-ubs-zurich",
         "fr": "2027-graduate-talent-program-procurement-zh-ubs-zurich"
       },
@@ -1466,7 +1482,6 @@
         "categoryRaw": "Corporate services, infrastructure and facilities",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 113000,
       "salaryMax": 198500,
       "salarySource": "estimated",
@@ -1499,16 +1514,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-15T22:47:51.393Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-06T09:15:29.549Z"
+      "firstSeenAt": "2026-10-06T09:15:29.549Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "2027-graduate-talent-program-procurement-zh-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-cc6cca545a03",
-      "slug": "2027-graduate-talent-program-group-accounting-policy-zh-ubs-zurich",
+      "slug": "2027-graduate-talent-program-criteri-di-contabilita-di-gruppo-zh-ubs-zurich",
       "slugByLocale": {
         "en": "2027-graduate-talent-program-group-accounting-policy-zh-ubs-zurich",
-        "it": "2027-graduate-talent-program-group-accounting-policy-zh-ubs-zurich",
-        "de": "2027-graduate-talent-program-group-accounting-policy-zh-ubs-zurich",
-        "fr": "2027-graduate-talent-program-group-accounting-policy-zh-ubs-zurich"
+        "it": "2027-graduate-talent-program-criteri-di-contabilita-di-gruppo-zh-ubs-zurich",
+        "de": "absolventenprogramm-2027-konzernrechnungslegungsgrundsatze-zh-ubs-zurich",
+        "fr": "2027-programme-des-talents-diplomes-politique-comptable-de-groupe-zh-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -1561,7 +1581,6 @@
         "categoryRaw": "Finance",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -1594,7 +1613,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-16T22:47:50.946Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:50.946Z"
+      "firstSeenAt": "2026-12-16T22:47:50.946Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "2027-graduate-talent-program-group-accounting-policy-zh-ubs-zurich"
+        ],
+        "de": [
+          "2027-graduate-talent-program-group-accounting-policy-zh-ubs-zurich"
+        ],
+        "fr": [
+          "2027-graduate-talent-program-group-accounting-policy-zh-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-c28687f67a74",
@@ -8203,8 +8233,8 @@
       "slugByLocale": {
         "it": "proxy-voting-securities-specialista-temporary-ubs-zurich-92c5a533ed",
         "en": "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwaw",
-        "de": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
-        "fr": "proxy-voting-securities-specialist-temporary-ubs-zurich-2"
+        "de": "proxy-voting-securities-specialist-temporary-ubs-zurich-2-uhbwaw",
+        "fr": "proxy-voting-securities-specialist-temporary-ubs-zurich-2-uhbwaw"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -8275,11 +8305,15 @@
         ],
         "de": [
           "proxy-voting-securities-specialist-temporary-ubs-zurich",
-          "proxy-voting-securities-specialist-temporary-ubs-zurich-3"
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-2-uhbwaw"
         ],
         "fr": [
           "proxy-voting-securities-specialist-temporary-ubs-zurich",
-          "proxy-voting-securities-specialist-temporary-ubs-zurich-3"
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-2-uhbwaw"
         ]
       },
       "firstSeenAt": "2026-12-03T21:19:03.882Z",
@@ -8891,7 +8925,7 @@
       "id": "ubs-7f9d6969ca5f",
       "slug": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
       "slugByLocale": {
-        "en": "proxy-voting-securities-specialist-temporary-ubs-zurich",
+        "en": "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav",
         "it": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
         "de": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
         "fr": "proxy-voting-securities-specialist-temporary-ubs-zurich-2"
@@ -8982,11 +9016,11 @@
       "firstSeenAt": "2026-12-03T21:19:03.882Z",
       "previousSlugsByLocale": {
         "en": [
-          "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav"
+          "proxy-voting-securities-specialist-temporary-ubs-zurich"
         ]
       },
       "previousSlugs": [
-        "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav"
+        "proxy-voting-securities-specialist-temporary-ubs-zurich"
       ]
     },
     {
@@ -9458,12 +9492,12 @@
     },
     {
       "id": "ubs-dcb4d7393336",
-      "slug": "emerging-markets-portfolio-manager-fixed-income-ubs-zurich-united-kingdom-united-states",
+      "slug": "gestore-di-portafoglio-per-i-mercati-emergenti-reddito-fisso-ubs-zurigo",
       "slugByLocale": {
         "en": "emerging-markets-portfolio-manager-fixed-income-ubs-zurich-united-kingdom-united-states",
-        "it": "emerging-markets-portfolio-manager-fixed-income-ubs-zurich-united-kingdom-united-states",
-        "de": "emerging-markets-portfolio-manager-fixed-income-ubs-zurich-united-kingdom-united-states",
-        "fr": "emerging-markets-portfolio-manager-fixed-income-ubs-zurich-united-kingdom-united-states"
+        "it": "gestore-di-portafoglio-per-i-mercati-emergenti-reddito-fisso-ubs-zurigo",
+        "de": "portfoliomanager-fur-schwellenlander-anleihen-ubs-zurigo",
+        "fr": "gestionnaire-de-portefeuille-des-marches-emergents-revenu-fixe-ubs-zurigo"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -9516,7 +9550,6 @@
         "categoryRaw": "Portfolio and fund management",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 114500,
       "salaryMax": 203000,
       "salarySource": "estimated",
@@ -9535,16 +9568,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:47:05.977Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:05.977Z"
+      "firstSeenAt": "2026-12-16T22:47:05.977Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "emerging-markets-portfolio-manager-fixed-income-ubs-zurich-united-kingdom-united-states"
+        ],
+        "de": [
+          "emerging-markets-portfolio-manager-fixed-income-ubs-zurich-united-kingdom-united-states"
+        ],
+        "fr": [
+          "emerging-markets-portfolio-manager-fixed-income-ubs-zurich-united-kingdom-united-states"
+        ]
+      }
     },
     {
       "id": "ubs-f4ccc4d28ca2",
-      "slug": "real-estate-portfolio-management-support-12-month-contract-ubs-zurich",
+      "slug": "supporto-per-la-gestione-del-portafoglio-immobiliare-12-mesi-ubs-zurich",
       "slugByLocale": {
         "en": "real-estate-portfolio-management-support-12-month-contract-ubs-zurich",
-        "it": "real-estate-portfolio-management-support-12-month-contract-ubs-zurich",
+        "it": "supporto-per-la-gestione-del-portafoglio-immobiliare-12-mesi-ubs-zurich",
         "de": "real-estate-portfolio-management-support-12-month-contract-ubs-zurich",
-        "fr": "real-estate-portfolio-management-support-12-month-contract-ubs-zurich"
+        "fr": "soutien-a-la-gestion-du-portefeuille-immobilier-contrat-de-12-mois-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -9629,16 +9673,24 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-14T22:47:05.460Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:05.460Z"
+      "firstSeenAt": "2026-12-16T22:47:05.460Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "real-estate-portfolio-management-support-12-month-contract-ubs-zurich"
+        ],
+        "fr": [
+          "real-estate-portfolio-management-support-12-month-contract-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-3c1cab23d180",
-      "slug": "junior-bauherren-vertreter-in-ubs-immobilien-fonds-ubs-zurich-schweiz-nordschweiz",
+      "slug": "junior-builders-rappresentante-in-ubs-fondi-immobiliari-ubs-zurich-schweiz-nordschweiz",
       "slugByLocale": {
         "de": "junior-bauherren-vertreter-in-ubs-immobilien-fonds-ubs-zurich-schweiz-nordschweiz",
-        "it": "junior-bauherren-vertreter-in-ubs-immobilien-fonds-ubs-zurich-schweiz-nordschweiz",
-        "en": "junior-bauherren-vertreter-in-ubs-immobilien-fonds-ubs-zurich-schweiz-nordschweiz",
-        "fr": "junior-bauherren-vertreter-in-ubs-immobilien-fonds-ubs-zurich-schweiz-nordschweiz"
+        "it": "junior-builders-rappresentante-in-ubs-fondi-immobiliari-ubs-zurich-schweiz-nordschweiz",
+        "en": "junior-builders-representative-in-ubs-real-estate-funds-ubs-zurich-schweiz-nordschweiz",
+        "fr": "representant-des-constructeurs-juniors-dans-les-fonds-immobiliers-ubs-ubs-zurich-schweiz-nordschweiz"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -9709,16 +9761,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:47:04.937Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:04.937Z"
+      "firstSeenAt": "2026-12-16T22:47:04.937Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "junior-bauherren-vertreter-in-ubs-immobilien-fonds-ubs-zurich-schweiz-nordschweiz"
+        ],
+        "en": [
+          "junior-bauherren-vertreter-in-ubs-immobilien-fonds-ubs-zurich-schweiz-nordschweiz"
+        ],
+        "fr": [
+          "junior-bauherren-vertreter-in-ubs-immobilien-fonds-ubs-zurich-schweiz-nordschweiz"
+        ]
+      }
     },
     {
       "id": "ubs-e62e06ba920e",
       "slug": "specialista-ipoteche-e-registro-fondiario-80-100-ubs-ticino",
       "slugByLocale": {
         "it": "specialista-ipoteche-e-registro-fondiario-80-100-ubs-ticino",
-        "en": "specialista-ipoteche-e-registro-fondiario-80-100-ubs-ticino",
-        "de": "specialista-ipoteche-e-registro-fondiario-80-100-ubs-ticino",
-        "fr": "specialista-ipoteche-e-registro-fondiario-80-100-ubs-ticino"
+        "en": "mortgage-specialist-and-land-register-80-100-ubs-ticino",
+        "de": "hypothekenspezialist-und-grundbuch-80-100-ubs-ticino",
+        "fr": "specialiste-en-hypotheques-et-registre-foncier-80-100-ubs-ticino"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -9789,7 +9852,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:47:04.443Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:04.443Z"
+      "firstSeenAt": "2026-12-16T22:47:04.443Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "specialista-ipoteche-e-registro-fondiario-80-100-ubs-ticino"
+        ],
+        "de": [
+          "specialista-ipoteche-e-registro-fondiario-80-100-ubs-ticino"
+        ],
+        "fr": [
+          "specialista-ipoteche-e-registro-fondiario-80-100-ubs-ticino"
+        ]
+      }
     },
     {
       "id": "ubs-04941849927c",
@@ -9889,8 +9963,8 @@
       "slugByLocale": {
         "en": "credit-officer-cro-p-c-credit-review-support-ubs-zurich",
         "it": "credit-officer-cro-p-c-credit-review-support-ubs-zurich",
-        "de": "credit-officer-cro-p-c-credit-review-support-ubs-zurich",
-        "fr": "credit-officer-cro-p-c-credit-review-support-ubs-zurich"
+        "de": "kreditsachbearbeiter-cro-sach-und-haftpflichtkreditprufung-und-betreuung-ubs-zurich",
+        "fr": "agent-de-credit-cro-p-c-examen-et-soutien-du-credit-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -9943,7 +10017,6 @@
         "categoryRaw": "Risk",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 113000,
       "salaryMax": 198500,
       "salarySource": "estimated",
@@ -9976,16 +10049,24 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-16T22:47:03.309Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:03.309Z"
+      "firstSeenAt": "2026-12-16T22:47:03.309Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "credit-officer-cro-p-c-credit-review-support-ubs-zurich"
+        ],
+        "fr": [
+          "credit-officer-cro-p-c-credit-review-support-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-a1c892024a0b",
-      "slug": "initiative-lead-product-owner-agentic-smart-client-outreach-sco-ubs-zurich",
+      "slug": "responsabile-dell-iniziativa-e-proprietario-del-prodotto-agentic-smart-client-outreach-sco-ubs-zurich",
       "slugByLocale": {
         "en": "initiative-lead-product-owner-agentic-smart-client-outreach-sco-ubs-zurich",
-        "it": "initiative-lead-product-owner-agentic-smart-client-outreach-sco-ubs-zurich",
-        "de": "initiative-lead-product-owner-agentic-smart-client-outreach-sco-ubs-zurich",
-        "fr": "initiative-lead-product-owner-agentic-smart-client-outreach-sco-ubs-zurich"
+        "it": "responsabile-dell-iniziativa-e-proprietario-del-prodotto-agentic-smart-client-outreach-sco-ubs-zurich",
+        "de": "initiativeleiter-produktverantwortlicher-agentic-smart-client-outreach-sco-ubs-zurich",
+        "fr": "responsable-de-l-initiative-et-proprietaire-du-produit-agent-de-sensibilisation-du-client-intelligent-sco-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -10038,7 +10119,6 @@
         "categoryRaw": "Product Management and Development",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 121500,
       "salaryMax": 206500,
       "salarySource": "estimated",
@@ -10071,7 +10151,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-16T22:47:02.847Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:02.847Z"
+      "firstSeenAt": "2026-12-16T22:47:02.847Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "initiative-lead-product-owner-agentic-smart-client-outreach-sco-ubs-zurich"
+        ],
+        "de": [
+          "initiative-lead-product-owner-agentic-smart-client-outreach-sco-ubs-zurich"
+        ],
+        "fr": [
+          "initiative-lead-product-owner-agentic-smart-client-outreach-sco-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-6c1b2606d2a4",
@@ -10256,10 +10347,10 @@
     },
     {
       "id": "ubs-211cd08c911f",
-      "slug": "strategy-operations-manager-asset-management-coo-ubs-zurich",
+      "slug": "responsabile-strategia-e-operazioni-coo-della-gestione-patrimoniale-ubs-zurich",
       "slugByLocale": {
         "en": "strategy-operations-manager-asset-management-coo-ubs-zurich",
-        "it": "strategy-operations-manager-asset-management-coo-ubs-zurich",
+        "it": "responsabile-strategia-e-operazioni-coo-della-gestione-patrimoniale-ubs-zurich",
         "de": "strategy-operations-manager-asset-management-coo-ubs-zurich",
         "fr": "strategy-operations-manager-asset-management-coo-ubs-zurich"
       },
@@ -10314,7 +10405,6 @@
         "categoryRaw": "Business management, administration and support",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -10347,16 +10437,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-15T22:47:01.348Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-07T15:03:31.407Z"
+      "firstSeenAt": "2026-09-07T15:03:31.407Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "strategy-operations-manager-asset-management-coo-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-240fb3a56028",
-      "slug": "legal-counsel-am-client-coverage-icc-wholesale-sales-marketing-ubs-zurich",
+      "slug": "consigliere-legale-am-copertura-clienti-icc-commercio-all-ingrosso-vendite-e-marketing-ubs-zurich",
       "slugByLocale": {
         "en": "legal-counsel-am-client-coverage-icc-wholesale-sales-marketing-ubs-zurich",
-        "it": "legal-counsel-am-client-coverage-icc-wholesale-sales-marketing-ubs-zurich",
-        "de": "legal-counsel-am-client-coverage-icc-wholesale-sales-marketing-ubs-zurich",
-        "fr": "legal-counsel-am-client-coverage-icc-wholesale-sales-marketing-ubs-zurich"
+        "it": "consigliere-legale-am-copertura-clienti-icc-commercio-all-ingrosso-vendite-e-marketing-ubs-zurich",
+        "de": "rechtsberatung-am-client-coverage-icc-gro-handel-vertrieb-marketing-ubs-zurich",
+        "fr": "conseiller-juridique-am-couverture-client-icc-vente-en-gros-et-marketing-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -10441,7 +10536,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-16T22:47:00.818Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:47:00.818Z"
+      "firstSeenAt": "2026-12-16T22:47:00.818Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "legal-counsel-am-client-coverage-icc-wholesale-sales-marketing-ubs-zurich"
+        ],
+        "de": [
+          "legal-counsel-am-client-coverage-icc-wholesale-sales-marketing-ubs-zurich"
+        ],
+        "fr": [
+          "legal-counsel-am-client-coverage-icc-wholesale-sales-marketing-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-2663bdcd4879",
@@ -10644,7 +10750,7 @@
         "en": "senior-sales-manager-billing-payments-80-100-ubs-plateau-suisse",
         "it": "senior-sales-manager-billing-payments-80-100-ubs-plateau-suisse",
         "de": "senior-sales-manager-billing-payments-80-100-ubs-plateau-suisse",
-        "fr": "senior-sales-manager-billing-payments-80-100-ubs-plateau-suisse"
+        "fr": "directeur-principal-des-ventes-facturation-et-paiements-80-100-ubs-plateau-suisse"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -10697,7 +10803,6 @@
         "categoryRaw": "Client advisory / Relationship management, Product Management and Development, Sales",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 117000,
       "salaryMax": 180000,
       "salarySource": "estimated",
@@ -10716,7 +10821,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:46:59.246Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:46:59.246Z"
+      "firstSeenAt": "2026-12-16T22:46:59.246Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-sales-manager-billing-payments-80-100-ubs-plateau-suisse"
+        ]
+      }
     },
     {
       "id": "ubs-f0c064caf62a",
@@ -10920,12 +11030,12 @@
     },
     {
       "id": "ubs-8ae6645308a1",
-      "slug": "business-manager-personal-banking-valais-80-100-ubs-valais",
+      "slug": "responsabile-commerciale-servizi-bancari-per-privati-vallese-80-100-ubs-valais",
       "slugByLocale": {
         "fr": "business-manager-personal-banking-valais-80-100-ubs-valais",
-        "it": "business-manager-personal-banking-valais-80-100-ubs-valais",
+        "it": "responsabile-commerciale-servizi-bancari-per-privati-vallese-80-100-ubs-valais",
         "en": "business-manager-personal-banking-valais-80-100-ubs-valais",
-        "de": "business-manager-personal-banking-valais-80-100-ubs-valais"
+        "de": "business-manager-privatkundenbank-wallis-80-100-ubs-valais"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -10997,7 +11107,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:46:57.812Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:46:57.812Z"
+      "firstSeenAt": "2026-12-16T22:46:57.812Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-manager-personal-banking-valais-80-100-ubs-valais"
+        ],
+        "de": [
+          "business-manager-personal-banking-valais-80-100-ubs-valais"
+        ]
+      }
     },
     {
       "id": "ubs-02f18977f04f",
@@ -11081,12 +11199,12 @@
     },
     {
       "id": "ubs-c7787cd40af4",
-      "slug": "project-support-fund-migration-80-100-temporary-contract-2-years-ubs-zurich",
+      "slug": "supporto-del-progetto-migrazione-del-fondo-80-100-contratto-temporaneo-2-anni-ubs-zurich",
       "slugByLocale": {
         "en": "project-support-fund-migration-80-100-temporary-contract-2-years-ubs-zurich",
-        "it": "project-support-fund-migration-80-100-temporary-contract-2-years-ubs-zurich",
-        "de": "project-support-fund-migration-80-100-temporary-contract-2-years-ubs-zurich",
-        "fr": "project-support-fund-migration-80-100-temporary-contract-2-years-ubs-zurich"
+        "it": "supporto-del-progetto-migrazione-del-fondo-80-100-contratto-temporaneo-2-anni-ubs-zurich",
+        "de": "projektunterstutzung-fondsmigration-80-100-befristeter-vertrag-2-jahre-ubs-zurich",
+        "fr": "soutien-de-projet-migration-de-fonds-80-100-contrat-temporaire-2-ans-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -11171,7 +11289,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-14T22:46:56.781Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:46:56.781Z"
+      "firstSeenAt": "2026-12-16T22:46:56.781Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "project-support-fund-migration-80-100-temporary-contract-2-years-ubs-zurich"
+        ],
+        "de": [
+          "project-support-fund-migration-80-100-temporary-contract-2-years-ubs-zurich"
+        ],
+        "fr": [
+          "project-support-fund-migration-80-100-temporary-contract-2-years-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-7f6c70e18863",
@@ -11261,7 +11390,7 @@
         "en": "trade-finance-sales-geneva-ubs-geneve",
         "it": "trade-finance-sales-geneva-ubs-geneve",
         "de": "trade-finance-sales-geneva-ubs-geneve",
-        "fr": "trade-finance-sales-geneva-ubs-geneve"
+        "fr": "commerce-finance-ventes-geneve-ubs-geneve"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -11334,16 +11463,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:46:55.843Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:46:55.843Z"
+      "firstSeenAt": "2026-12-16T22:46:55.843Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "trade-finance-sales-geneva-ubs-geneve"
+        ]
+      }
     },
     {
       "id": "ubs-8d843f955771",
-      "slug": "marketing-transformation-project-manager-80-100-ubs-zurich",
+      "slug": "responsabile-di-progetto-per-la-trasformazione-del-marketing-80-100-ubs-zurich",
       "slugByLocale": {
         "en": "marketing-transformation-project-manager-80-100-ubs-zurich",
-        "it": "marketing-transformation-project-manager-80-100-ubs-zurich",
+        "it": "responsabile-di-progetto-per-la-trasformazione-del-marketing-80-100-ubs-zurich",
         "de": "marketing-transformation-project-manager-80-100-ubs-zurich",
-        "fr": "marketing-transformation-project-manager-80-100-ubs-zurich"
+        "fr": "gestionnaire-de-projet-de-transformation-du-marketing-80-100-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -11396,7 +11530,6 @@
         "categoryRaw": "Marketing and Communications",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 114500,
       "salaryMax": 203000,
       "salarySource": "estimated",
@@ -11429,16 +11562,24 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-16T22:46:55.348Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:46:55.348Z"
+      "firstSeenAt": "2026-12-16T22:46:55.348Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "marketing-transformation-project-manager-80-100-ubs-zurich"
+        ],
+        "fr": [
+          "marketing-transformation-project-manager-80-100-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-51a9f79af69a",
-      "slug": "ubs-card-center-senior-network-architect-engineering-project-lead-ubs-zurich",
+      "slug": "ubs-card-center-architetto-di-rete-senior-e-responsabile-di-progetto-di-ingegneria-ubs-zurich",
       "slugByLocale": {
         "en": "ubs-card-center-senior-network-architect-engineering-project-lead-ubs-zurich",
-        "it": "ubs-card-center-senior-network-architect-engineering-project-lead-ubs-zurich",
-        "de": "ubs-card-center-senior-network-architect-engineering-project-lead-ubs-zurich",
-        "fr": "ubs-card-center-senior-network-architect-engineering-project-lead-ubs-zurich"
+        "it": "ubs-card-center-architetto-di-rete-senior-e-responsabile-di-progetto-di-ingegneria-ubs-zurich",
+        "de": "ubs-card-center-senior-netzwerkarchitekt-projektleiter-im-bereich-engineering-ubs-zurich",
+        "fr": "centre-de-cartes-ubs-architecte-reseau-senior-et-chef-de-projet-d-ingenierie-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -11491,7 +11632,6 @@
         "categoryRaw": "Information Technology (IT)",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 113500,
       "salaryMax": 172000,
       "salarySource": "estimated",
@@ -11524,7 +11664,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-16T22:46:54.869Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T22:46:54.869Z"
+      "firstSeenAt": "2026-12-16T22:46:54.869Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ubs-card-center-senior-network-architect-engineering-project-lead-ubs-zurich"
+        ],
+        "de": [
+          "ubs-card-center-senior-network-architect-engineering-project-lead-ubs-zurich"
+        ],
+        "fr": [
+          "ubs-card-center-senior-network-architect-engineering-project-lead-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-adc396146796",
@@ -12031,9 +12182,9 @@
     },
     {
       "id": "ubs-cc12714e46b5",
-      "slug": "2027-stage-group-internal-consulting-zurigo-ubs-zurich-06c698bf45",
+      "slug": "2027-stage-group-internal-consulting-zurigo-ubs-zurich",
       "slugByLocale": {
-        "it": "2027-stage-group-internal-consulting-zurigo-ubs-zurich-06c698bf45",
+        "it": "2027-stage-group-internal-consulting-zurigo-ubs-zurich",
         "en": "2027-internship-group-internal-consulting-zurich-ubs-zurich",
         "de": "2027-internship-group-internal-consulting-zurich-ubs-zurich",
         "fr": "2027-stage-conseil-interne-de-groupe-zurich-ubs-zurich"
@@ -12089,12 +12240,12 @@
       },
       "previousSlugs": [
         "2027-internship-group-internal-consulting-zurich-ubs-zurich",
-        "2027-stage-group-internal-consulting-zurigo-ubs-zurich"
+        "2027-stage-group-internal-consulting-zurigo-ubs-zurich-06c698bf45"
       ],
       "previousSlugsByLocale": {
         "it": [
           "2027-internship-group-internal-consulting-zurich-ubs-zurich",
-          "2027-stage-group-internal-consulting-zurigo-ubs-zurich"
+          "2027-stage-group-internal-consulting-zurigo-ubs-zurich-06c698bf45"
         ],
         "fr": [
           "2027-internship-group-internal-consulting-zurich-ubs-zurich"

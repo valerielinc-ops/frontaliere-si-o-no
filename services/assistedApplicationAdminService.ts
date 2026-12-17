@@ -272,6 +272,10 @@ export interface AssistedApplicationAdminOrder {
   copyVariant?: string;
   layoutVariant?: string;
   paymentStatus: string;
+  /** `on_submission` = card registered, charged after the send; absent = paid at checkout. */
+  paymentOption?: string | null;
+  /** `submissionCharge.status` of a send-then-pay order (`held`, `unknown` and `failed` need the owner). */
+  submissionChargeStatus?: string | null;
   amountTotal: number | null;
   currency: string;
   paidAt: string | null;
@@ -558,4 +562,52 @@ export async function uploadAssistedApplicationCv(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'uploadCv', orderId, fileName: file.name, contentBase64: await fileToBase64(file) }),
   });
+}
+
+export interface AssistedApplicationSendStatsRow {
+  family: string;
+  label: string;
+  sent: number;
+  /** Sent by the robot (portal or e-mail) with no `owner_takeover` in the flow's history. */
+  automatic: number;
+  manual: number;
+  extension: number;
+  email: number;
+  other: number;
+  medianPayToSendMs: number | null;
+  medianRunMs: number | null;
+  inputTokens: number;
+  outputTokens: number;
+  tokenOrders: number;
+  topCauses: Array<{ key: string; label: string; count: number }>;
+}
+
+export interface AssistedApplicationSendStatsWindow {
+  days: number;
+  totals: AssistedApplicationSendStatsRow;
+  families: AssistedApplicationSendStatsRow[];
+  byPaymentOption: Array<{ option: string; orders: number; sent: number; stuck: number }>;
+  chargeFailed: number;
+  chargeHeld: number;
+  chargeUnknown: number;
+}
+
+export interface AssistedApplicationSendStats {
+  generatedAt: number;
+  maxAgeDays: number;
+  /** The read hit its cap: the sums do not cover every order. */
+  partial: boolean;
+  windows: { week: AssistedApplicationSendStatsWindow; month: AssistedApplicationSendStatsWindow };
+}
+
+/** «Invii per portale»: sums computed by the server over the last 90 days and kept for a few minutes. */
+export async function fetchAssistedApplicationSendStats(
+  user: AuthLike | null | undefined,
+  { refresh = false }: { refresh?: boolean } = {},
+): Promise<AssistedApplicationSendStats> {
+  const url = new URL(ASSISTED_APPLICATION_ADMIN_ENDPOINT);
+  url.searchParams.set('view', 'sendStats');
+  if (refresh) url.searchParams.set('refresh', '1');
+  const data = await requestAdmin(user, { method: 'GET', url: url.toString() });
+  return data.stats as AssistedApplicationSendStats;
 }
