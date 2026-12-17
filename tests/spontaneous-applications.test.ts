@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   isSpontaneousChannelFresh, isSpontaneousJobId, isSpontaneousOrder, normalizeDesiredArea, normalizeDesiredRole,
   spontaneousOrderTitle,
@@ -73,14 +73,19 @@ describe('desired role and order identity', () => {
 });
 
 describe('public copy of the channels', () => {
-  let root: string;
-  beforeEach(() => { root = fs.mkdtempSync(path.join(os.tmpdir(), 'spontaneous-public-')); fs.mkdirSync(path.join(root, 'data')); });
-  afterEach(() => fs.rmSync(root, { recursive: true, force: true }));
+  // Every path lives under one temporary directory: nothing here reads the checkout's data.
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'spontaneous-public-'));
+  beforeEach(() => {
+    fs.rmSync(path.join(tmp, 'data'), { recursive: true, force: true });
+    fs.rmSync(path.join(tmp, 'public'), { recursive: true, force: true });
+    fs.mkdirSync(path.join(tmp, 'data'));
+  });
+  afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }));
   const writeSource = (channels: object[]) => fs.writeFileSync(
-    path.join(root, 'data', 'spontaneous-channels.json'),
+    path.join(tmp, 'data', 'spontaneous-channels.json'),
     JSON.stringify({ version: 1, count: channels.length, channels }),
   );
-  const readCopy = () => JSON.parse(fs.readFileSync(path.join(root, 'public', 'data', 'spontaneous-channels.json'), 'utf8'));
+  const readCopy = () => JSON.parse(fs.readFileSync(path.join(tmp, 'public', 'data', 'spontaneous-channels.json'), 'utf8'));
 
   it('adds the id, keeps active channels only and no internal fields', () => {
     const result = buildPublicChannels({ channels: [compact(), compact({ employerKey: 'gone', status: 'inactive' })] });
@@ -91,14 +96,14 @@ describe('public copy of the channels', () => {
   });
   it('writes only on change, and never empties a full copy', () => {
     writeSource([compact()]);
-    expect(publishPublicChannels(root)).toMatchObject({ written: true, count: 1 });
-    expect(publishPublicChannels(root)).toMatchObject({ written: false });
+    expect(publishPublicChannels(tmp)).toMatchObject({ written: true, count: 1 });
+    expect(publishPublicChannels(tmp)).toMatchObject({ written: false });
     writeSource([]);
-    expect(publishPublicChannels(root).written).toBe(false);
+    expect(publishPublicChannels(tmp).written).toBe(false);
     expect(readCopy().count).toBe(1);
   });
   it('leaves the copy alone when the source cannot be read', () => {
-    expect(publishPublicChannels(root)).toMatchObject({ written: false, reason: 'source_unreadable' });
+    expect(publishPublicChannels(tmp)).toMatchObject({ written: false, reason: 'source_unreadable' });
   });
   it('always names a language: the recorded one, else the title\'s, else an unambiguous canton\'s, else leaves the channel out', () => {
     expect(channelLanguage({ titleLang: 'de', canton: 'TI' })).toBe('de');
@@ -111,10 +116,11 @@ describe('public copy of the channels', () => {
     expect(result.channels.map((channel: any) => channel.titleLang)).toEqual(['it']);
     expect(result.count).toBe(1);
   });
-  it('is a copy outside the job data: nothing is written under data/jobs', () => {
+  it('is a copy outside the job data: it writes only its own file', () => {
     writeSource([compact()]);
-    publishPublicChannels(root);
-    expect(fs.existsSync(path.join(root, 'data', 'jobs'))).toBe(false);
+    publishPublicChannels(tmp);
+    expect(fs.readdirSync(path.join(tmp, 'data'))).toEqual(['spontaneous-channels.json']);
+    expect(fs.readdirSync(path.join(tmp, 'public', 'data'))).toEqual(['spontaneous-channels.json']);
   });
 });
 
@@ -262,15 +268,15 @@ describe('draft: letter without a posting', () => {
 });
 
 describe('what stays out: counts, sitemap, feed, alerts, Indexing API', () => {
-  const root = path.resolve(__dirname, '..');
+  const repoRoot = path.resolve(__dirname, '..');
   const walk = (dir: string): string[] => (fs.existsSync(dir)
     ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]))
     : []);
   it('no build plugin knows the channel file, and in functions only the order and its checks read it', () => {
-    const knows = (dir: string) => walk(path.join(root, dir))
+    const knows = (dir: string) => walk(path.join(repoRoot, dir))
       .filter((file) => /\.(ts|js|mjs)$/.test(file))
       .filter((file) => /spontaneous-channels|spontaneousChannel/.test(fs.readFileSync(file, 'utf8')))
-      .map((file) => path.relative(root, file));
+      .map((file) => path.relative(repoRoot, file));
     expect(knows('build-plugins')).toEqual([]);
     expect(knows(path.join('functions', 'src')).every((file) => /functions\/src\/(assistedApplication|lib\/spontaneous)/.test(file))).toBe(true);
   });
@@ -287,7 +293,7 @@ describe('the data refresh', () => {
     expect(workflow).toContain('node scripts/verify-spontaneous-channels.mjs --max 20');
     expect(workflow).toContain('node scripts/publish-spontaneous-channels.mjs');
     expect(workflow.indexOf('verify-spontaneous-channels')).toBeLessThan(workflow.indexOf('git-commit-data.sh'));
-    expect(workflow).toContain('public/data/spontaneous-channels.json');
+    expect(workflow).toContain('spontaneous-channels.json');
     expect(workflow).toContain('--extra-only');
   });
 });

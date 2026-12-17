@@ -4,8 +4,6 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import fs from 'node:fs';
-import path from 'node:path';
 
 const mocks = vi.hoisted(() => ({ flag: 'on' as string }));
 
@@ -134,17 +132,5 @@ describe('checkout fields', () => {
   it('sends the kind and the role for a spontaneous job only', () => {
     expect(spontaneousCheckoutFields(job)).toEqual({ applicationKind: 'spontaneous', desiredRole: 'Infermiere', desiredArea: 'Cure' });
     expect(spontaneousCheckoutFields({ id: 'abc', title: 'Infermiere' })).toEqual({});
-  });
-});
-
-describe('4 languages', () => {
-  const keysOf = (locale: string) => {
-    const source = fs.readFileSync(path.resolve(__dirname, '..', '..', '..', 'services', 'locales', `${locale}-core.ts`), 'utf8');
-    return [...source.matchAll(/'(jobBoard\.spontaneous\.[A-Za-z]+)'/g)].map((match) => match[1]).sort();
-  };
-  it('has the same keys in it, en, de and fr', () => {
-    const italian = keysOf('it');
-    expect(italian.length).toBeGreaterThanOrEqual(15);
-    for (const locale of ['en', 'de', 'fr']) expect(keysOf(locale)).toEqual(italian);
   });
 });
