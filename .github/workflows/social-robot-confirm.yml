@@ -10,6 +10,12 @@ name: Social robot confirm
 # Same concurrency group as the channel's daily poster
 # (instagram-daily-broadcast / tiktok-daily-broadcast): those are the only
 # other writers of the queue file, so the two never race on it.
+#
+# `story: true` is the Instagram STORY of a post the robot already confirmed
+# (Business Suite, scripts/social-robot/lib/instagram-story.mjs): it leaves the
+# queue and the post's ledger row alone and writes one row into
+# data/instagram-story-posted.json. It runs on channel `instagram`, so it shares
+# the instagram-daily-broadcast group with the poster and the post confirmation.
 
 on:
   workflow_dispatch:
@@ -37,6 +43,11 @@ on:
         required: false
         default: ''
         type: string
+      story:
+        description: 'The robot saw the Instagram STORY of this queue id (channel instagram): one row in data/instagram-story-posted.json'
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: ${{ inputs.channel }}-daily-broadcast
@@ -69,6 +80,7 @@ jobs:
             /data/canton-municipalities.json
             /data/instagram-queue.json
             /data/instagram-posted.json
+            /data/instagram-story-posted.json
             /data/tiktok-queue.json
             /data/tiktok-posted.json
           sparse-checkout-cone-mode: false
@@ -93,10 +105,12 @@ jobs:
           CONFIRMED_AT: ${{ inputs.confirmed_at }}
           EVIDENCE: ${{ inputs.evidence }}
           LEDGER_ENTRIES: ${{ inputs.ledger_entries }}
+          STORY: ${{ inputs.story }}
         run: |
           set -euo pipefail
           ARGS=("--channel=$CHANNEL" "--queue-id=$QUEUE_ID" "--confirmed-at=$CONFIRMED_AT" "--evidence=$EVIDENCE")
           if [ -n "$LEDGER_ENTRIES" ]; then ARGS+=("--ledger-entries=$LEDGER_ENTRIES"); fi
+          if [ "$STORY" = "true" ]; then ARGS+=("--story"); fi
           node scripts/social-robot/confirm.mjs "${ARGS[@]}"
 
       - name: Commit queue and ledger
@@ -106,10 +120,11 @@ jobs:
           CONFIRMED_AT: ${{ inputs.confirmed_at }}
           EVIDENCE: ${{ inputs.evidence }}
           LEDGER_ENTRIES: ${{ inputs.ledger_entries }}
+          STORY: ${{ inputs.story }}
         run: |
           set -euo pipefail
           files=()
-          for f in "data/${CHANNEL}-posted.json" "data/${CHANNEL}-queue.json"; do
+          for f in "data/${CHANNEL}-posted.json" "data/${CHANNEL}-queue.json" "data/instagram-story-posted.json"; do
             if [ -f "$f" ]; then files+=("$f"); fi
           done
           if [ ${#files[@]} -eq 0 ]; then
@@ -121,7 +136,8 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(${CHANNEL}): robot-confirmed post ${QUEUE_ID} [skip ci]"
+          KIND=post; if [ "$STORY" = "true" ]; then KIND=story; fi
+          git commit -m "chore(${CHANNEL}): robot-confirmed ${KIND} ${QUEUE_ID} [skip ci]"
           # The local confirmation needs no Remote Config values. Fetch the
           # push credential only after the ledger commit exists.
           rc_exports="$(env -u GITHUB_ENV node scripts/load-rc-env.mjs --only-env=GITHUB_PAT)"
@@ -133,7 +149,7 @@ jobs:
           # file (the failure mode recorded by issue #12852).
           bash scripts/lib/git-push-with-retry.sh \
             --max-attempts 20 \
-            --regenerate-cmd 'ARGS=("--channel=$CHANNEL" "--queue-id=$QUEUE_ID" "--confirmed-at=$CONFIRMED_AT" "--evidence=$EVIDENCE"); if [ -n "$LEDGER_ENTRIES" ]; then ARGS+=("--ledger-entries=$LEDGER_ENTRIES"); fi; node scripts/social-robot/confirm.mjs "${ARGS[@]}"; for f in "data/${CHANNEL}-posted.json" "data/${CHANNEL}-queue.json"; do if [ -f "$f" ]; then git add -- "$f"; fi; done'
+            --regenerate-cmd 'ARGS=("--channel=$CHANNEL" "--queue-id=$QUEUE_ID" "--confirmed-at=$CONFIRMED_AT" "--evidence=$EVIDENCE"); if [ -n "$LEDGER_ENTRIES" ]; then ARGS+=("--ledger-entries=$LEDGER_ENTRIES"); fi; if [ "$STORY" = "true" ]; then ARGS+=("--story"); fi; node scripts/social-robot/confirm.mjs "${ARGS[@]}"; for f in "data/${CHANNEL}-posted.json" "data/${CHANNEL}-queue.json" "data/instagram-story-posted.json"; do if [ -f "$f" ]; then git add -- "$f"; fi; done'
 
       - name: Report failure to GitHub Issues
         if: failure()

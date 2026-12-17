@@ -152,7 +152,8 @@ export class RobotError extends Error {
   /**
    * @param {'login-required'|'challenge'|'selector-missing'|'ui-loading-timeout'|'upload-unsupported'|
    *   'confirmation-missing'|'download'|'browser'|'interstitial-unknown'|
-   *   'cookie-banner-unreachable'|'account-mismatch'|'ai-label-missing'|'unexpected'} errorClass
+   *   'cookie-banner-unreachable'|'account-mismatch'|'ai-label-missing'|'story-rejected'|'story-too-long'|
+   *   'story-selection'|'ai-disclosure-missing'|'unexpected'} errorClass
    * @param {string} message
    * @param {{ step?: string, pressed?: boolean }} [extra]
    */
@@ -495,7 +496,7 @@ async function ensureClickable(page, locator, { step, snap, label, platform, rec
   );
 }
 
-async function clickChecked(page, locator, { step, snap, label = 'control', platform, allowInterstitialRecovery = true }) {
+export async function clickChecked(page, locator, { step, snap, label = 'control', platform, allowInterstitialRecovery = true }) {
   const recovery = { used: !allowInterstitialRecovery };
   await ensureClickable(page, locator, { step, snap, label, platform, recovery, allowInterstitialRecovery });
   try {
