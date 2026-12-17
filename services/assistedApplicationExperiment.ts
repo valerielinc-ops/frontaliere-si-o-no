@@ -260,6 +260,11 @@ export const ASSISTED_APPLICATION_EVENT_NAMES = [
   // Milliseconds from the open offer to the payment widget ready (`ready_ms`), of the checkout function alone
   // (`function_ms`) and from the checkout start (`checkout_ms`).
   'assisted_application_checkout_ready',
+  // «Paga subito» / «solo a candidatura inviata»: the choice shown, the option picked (`payment_option`), and the
+  // order confirmed through the option (card paid, or card registered).
+  'assisted_application_payment_options_shown',
+  'assisted_application_payment_option_selected',
+  'assisted_application_order_confirmed',
   'consent_confirmed',
   'cv_upload_started',
   'cv_upload_completed',
@@ -706,6 +711,7 @@ export function trackAssistedApplicationEvent(
     Analytics.trackExperimentEvent(priceEventName, {
       experiment_id: ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID,
       variant: context.price_variant,
+      ...(typeof context.payment_option === 'string' ? { payment_option: context.payment_option } : {}),
     });
   }
 }
