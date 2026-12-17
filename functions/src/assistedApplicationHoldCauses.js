@@ -103,6 +103,7 @@ const CAUSES = Object.freeze({
   privacy_not_accepted: ['Privacy del portale non accettata', FIX_ROBOT],
   question_label_unreadable: ['Domanda del portale illeggibile', FIX_ROBOT],
   portal_choice_not_registered: ['Scelta non registrata dal portale', FIX_ROBOT],
+  portal_field_value_mismatch: ['Valore mostrato dal portale diverso da quello compilato', FIX_ROBOT],
   profile_section_row_incomplete: ['Riga del profilo sul portale incompleta', FIX_ROBOT],
   portal_reader_failed: ['Lettura del portale non riuscita', FIX_ROBOT],
   upload_failed: ['Caricamento di un file sul portale non riuscito', FIX_ROBOT],

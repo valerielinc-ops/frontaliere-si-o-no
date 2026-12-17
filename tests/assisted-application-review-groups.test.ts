@@ -116,6 +116,31 @@ describe('the rule behind the groups', () => {
 
 const question = (extra: Partial<ReviewQuestion>): ReviewQuestion => ({ id: 'q', question: 'Invented question', why: '', type: 'text', options: [], required: false, ...extra });
 
+describe('the candidate\'s own remembered answer', () => {
+  it('server: is valid for all applications, whatever else says the platform filled it in; without a value it stays only_you', () => {
+    expect(reviewQuestionGroup({ value: 'In my own words', remembered: true })).toBe('all');
+    expect(reviewQuestionGroup({ value: 'In my own words', remembered: true, byPlatform: false })).toBe('all');
+    expect(reviewQuestionGroup({ value: 'In my own words', byPlatform: true })).toBe('prepared');
+    expect(reviewQuestionGroup({ value: '', remembered: true })).toBe('only_you');
+  });
+
+  it('page: is in «valid for all» even when the server group is another or missing, and never «prepared»', () => {
+    const remembered = { answerFromMemory: { savedAt: 1000 }, suggestedAnswer: 'In my own words' };
+    expect(questionGroupOf(question({ ...remembered }))).toBe('all');
+    expect(questionGroupOf(question({ ...remembered, group: 'prepared' }))).toBe('all');
+    expect(questionGroupOf(question({ ...remembered, group: 'only_you', answeredByPlatform: true }))).toBe('all');
+    expect(questionGroupOf(question({ suggestedAnswer: 'In my own words' }))).toBe('prepared');
+    expect(groupReviewQuestions([question({ id: 'a', ...remembered }), question({ id: 'b', group: 'prepared', suggestedAnswer: 'x' })])
+      .map((entry) => [entry.group, entry.questions.map((item) => item.id)])).toEqual([['all', ['a']], ['prepared', ['b']]]);
+  });
+
+  it('the label says «Tua risposta del» in the four languages', () => {
+    for (const core of [itCore, enCore, deCore, frCore]) {
+      expect(String((core as Record<string, string>)['jobBoard.assisted.review.answerFromMemory'] || '')).toContain('{date}');
+    }
+  });
+});
+
 describe('the page groups what the server sent', () => {
   it('uses the group of the server, and for an older server what the fields say', () => {
     expect(questionGroupOf(question({ group: 'all' }))).toBe('all');

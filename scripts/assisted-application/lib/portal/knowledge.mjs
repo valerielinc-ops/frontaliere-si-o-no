@@ -13,7 +13,10 @@
  * candidate data.
  *
  * Server-only collection (no Firestore rule matches it: clients are denied).
+ * How a portal's controls take a value (level 3) lives next to it, in `fieldMemory` (field-memory.mjs).
  */
+
+import { fieldMemoryStore } from './field-memory.mjs';
 
 export const PORTAL_KNOWLEDGE_COLLECTION = 'assisted_application_portal_knowledge';
 // Buttons kept per kind and host, newest first.
@@ -57,6 +60,7 @@ export const NO_PORTAL_KNOWLEDGE = Object.freeze({ finalButtons: [], nextButtons
 export function portalKnowledgeStore({ db }) {
   const ref = (host) => db.collection(PORTAL_KNOWLEDGE_COLLECTION).doc(String(host || 'unknown').toLowerCase().slice(0, 200));
   return {
+    fieldMemory: fieldMemoryStore({ db }),
     async load(host) {
       const snapshot = await ref(host).get();
       const data = snapshot.exists ? snapshot.data() || {} : {};
