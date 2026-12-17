@@ -7,6 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { sceneBounds, normToken } from './align.mjs';
+import { endsSentence } from './abbreviations.mjs';
 import { scenerySvg, sceneryVariant } from './scenery.mjs';
 import { SCENES, CARD, outroMarkup, outroPlan, outroLayout } from './scenes.mjs';
 import { defaultMotif, rankingGroups } from './script-schema.mjs';
@@ -63,7 +64,7 @@ export function isKeyWord(w, emphasis = []) {
   return emphasis.some((e) => { const x = normToken(e); return x && (n === x || (x.length >= 4 && n.startsWith(x))); });
 }
 
-function captionGroups(words) {
+export function captionGroups(words) {
   const groups = [];
   let cur = [];
   const flush = () => { if (cur.length) { groups.push(cur); cur = []; } };
@@ -73,7 +74,7 @@ function captionGroups(words) {
     const text = cur.map((k) => words[k].text).join(' ');
     const fits = fitText(text, { font: FONTS.display700, maxWidth: 612, maxLines: 2, maxSize: 58, minSize: 44 });
     if (fits.truncated || fits.size < 44) { cur.pop(); flush(); cur.push(i); }
-    const end = /[.?!:;]$/u.test(w.text);
+    const end = endsSentence(w.text);
     const comma = /,$/u.test(w.text);
     if (cur.length >= 4 || end || (comma && cur.length >= 2)) flush();
   });
@@ -81,7 +82,7 @@ function captionGroups(words) {
   // niente gruppi da una parola sola (se unibili)
   for (let g = 0; g < groups.length - 1; g++) {
     const a = groups[g], b = groups[g + 1];
-    if (a.length === 1 && !/[.?!:;]$/u.test(words[a[0]].text) && words[a[0]].scene === words[b[0]].scene && a.length + b.length <= 4) {
+    if (a.length === 1 && !endsSentence(words[a[0]].text) && words[a[0]].scene === words[b[0]].scene && a.length + b.length <= 4) {
       const t = [...a, ...b].map((k) => words[k].text).join(' ');
       if (!fitText(t, { font: FONTS.display700, maxWidth: 612, maxLines: 2, maxSize: 58, minSize: 44 }).truncated) { groups.splice(g, 2, [...a, ...b]); g--; }
     }

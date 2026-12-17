@@ -131,6 +131,16 @@ holds the voice settings. What matters when you touch a script:
   script must be heard with the same value in any spelling (`64 mila` = `64.000`), or the
   video stops with the expected and heard value; the sentence is re-transcribed alone once
   before failing. `tools/check-numbers.mjs` re-runs it on a finished video.
+- Transcription for every check is **Parakeet** (NVIDIA Parakeet TDT 0.6B v3 int8 via sherpa-onnx, CC-BY-4.0
+  with attribution kept in the README; weights never committed or redistributed). Whisper small skips whole
+  sentences, so it is only a second opinion, run when Parakeet alone is under 90% or misses a number: a word
+  or number counts if at least one engine heard it near where the script says it. Parakeet starts only
+  WITHOUT `--language`; the engine used is read from the answer and a mismatch stops the build. The engine
+  and timings are in the QA (`qa.asr`). CI installs it with `hyperframes models install parakeet` and the
+  cache key includes `lib/asr-manifest.json`.
+- Abbreviations with a dot (`St.`, `Dr.`, `Sig.`, `art.`, `ca.`, `ecc.`, `n.`) never end a sentence in the
+  voice or the captions; the voice says the spelled-out word («San Moritz»), the caption keeps «St. Moritz»
+  (`lib/abbreviations.mjs`).
 - The model weights are BigScience OpenRAIL-M: the machine-generated disclosure
   («Voce generata con IA», in the picture) is a licence obligation, not a style
   choice. Praat (GPL-3, where the direction uses it) is an external executable,

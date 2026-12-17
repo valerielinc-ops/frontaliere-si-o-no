@@ -3,6 +3,7 @@
 import { transcriptCoverage, normToken, tokenize, similar } from './align.mjs';
 import { matchForms } from './forms-match.mjs';
 import { matchNumbers, numberMentions } from './numbers.mjs';
+import { endsSentence } from './abbreviations.mjs';
 import { CARD } from './scenes.mjs';
 import { detectSilences, grayFrames, isFaststart, measureLoudness, probe } from './media.mjs';
 import { runHyperframes } from './hf.mjs';
@@ -168,35 +169,59 @@ function numberUnits(expected, transcript) {
     const span = expected.slice(m.first, m.last + 1);
     const first = span.flatMap((it) => it.alts[0] ?? []);
     const second = span.flatMap((it) => it.alts[1] ?? it.alts[0] ?? []);
-    items.push({ alts: [[`#${m.values[0]}`], first, second].filter((a) => a.length), shown: span.map((it) => it.shown).join(' ') });
+    items.push({ alts: [[`#${m.values[0]}`], first, second].filter((a) => a.length), shown: span.map((it) => it.shown).join(' '), at: span[0].at });
     weights.push(span.length);
     i = m.last;
   }
-  const words = (transcript ?? []).map((w) => String(w.text));
+  const list = transcript ?? [];
+  const words = list.map((w) => String(w.text));
   const heard = numberMentions(words, { heard: true });
-  const toks = [];
+  const toks = []; const times = [];
+  const put = (tok, t) => { if (tok) { toks.push(tok); times.push(t); } };
   for (let i = 0; i < words.length; i++) {
     const m = heard.find((x) => x.first === i);
-    if (!m) { toks.push(...(/%/u.test(words[i]) ? [normToken(words[i]), 'per', 'cento'] : [normToken(words[i])])); continue; }
-    toks.push(`#${m.values[0]}`);
-    if (/%/u.test(words.slice(m.first, m.last + 1).join(' '))) toks.push('per', 'cento');
+    if (!m) {
+      put(normToken(words[i]), list[i].start);
+      if (/%/u.test(words[i])) { put('per', list[i].start); put('cento', list[i].start); }
+      continue;
+    }
+    put(`#${m.values[0]}`, list[i].start);
+    if (/%/u.test(words.slice(m.first, m.last + 1).join(' '))) { put('per', list[m.last].start); put('cento', list[m.last].start); }
     i = m.last;
   }
-  return { items, weights, tokens: toks.filter(Boolean) };
+  return { items, weights, tokens: toks, times };
 }
 
-export function checkTranscription(expected, transcript) {
+/** Posizione: una parola vale solo se ritrovata vicino al punto in cui il copione la dice (secondi), non in un punto qualsiasi. */
+export const WORD_POSITION_TOLERANCE_SEC = 3;
+
+function matchUnits(u) {
+  const near = (i, j) => !(Number.isFinite(u.items[i].at) && Number.isFinite(u.times[j])) || Math.abs(u.items[i].at - u.times[j]) <= WORD_POSITION_TOLERANCE_SEC;
+  // un numero si confronta ESATTO (64.000 ≠ 34.000): la tolleranza di un refuso vale solo per le parole
+  return matchForms(u.items, u.tokens, { eq: (a, b) => (a.startsWith('#') || b.startsWith('#') ? a === b : similar(a, b)), allow: near });
+}
+
+/**
+ * @param {object[]} expected parole attese (forme) oppure norme in stringa (vecchio uso); con `at` (secondi) la parola vale solo vicino a dove è detta
+ * @param {{text:string,start:number,end:number}[]} transcript trascrizione del motore primario
+ * @param {{ second?: {text:string,start:number,end:number}[], engines?: string }} [opts]
+ *   second: trascrizione del secondo motore (secondo parere): una parola è ritrovata se ALMENO UNO dei due motori l'ha sentita nella sua posizione
+ */
+export function checkTranscription(expected, transcript, { second, engines } = {}) {
   const t = (transcript ?? []).flatMap((w) => (/%/u.test(String(w.text)) ? [normToken(w.text), 'per', 'cento'] : [normToken(w.text)])).filter(Boolean);
   // parole attese con PIÙ forme valide (mostrata o parlata, anche fusa o spezzata): «SSN» = «esse esse enne», «LAMal» = «la mal»
   if (expected.length && typeof expected[0] === 'object') {
     const u = numberUnits(expected, transcript);
-    // un numero si confronta ESATTO (64.000 ≠ 34.000): la tolleranza di un refuso vale solo per le parole
-    const { matched } = matchForms(u.items, u.tokens, { eq: (a, b) => (a.startsWith('#') || b.startsWith('#') ? a === b : similar(a, b)) });
+    const m1 = matchUnits(u).matched;
+    const m2 = second ? matchUnits({ ...numberUnits(expected, second) }).matched : null;
+    const matched = m1.map((x, i) => x || (m2 ? m2[i] : false));
     const total = u.weights.reduce((a, b) => a + b, 0);
-    const count = u.weights.reduce((a, w, i) => a + (matched[i] ? w : 0), 0);
-    const ratio = total ? count / total : 1;
+    const cov = (m) => (total ? u.weights.reduce((a, w, i) => a + (m[i] ? w : 0), 0) / total : 1);
+    const ratio = cov(matched);
     const missed = u.items.filter((_, i) => !matched[i]).map((x) => x.shown ?? x.alts[0].join(' '));
-    return mkCheck('ritrascrizione', ratio >= LIMITS.asrMinCoverage, `${round(ratio * 100, 1)}% delle parole ritrovate (minimo ${LIMITS.asrMinCoverage * 100}%)${missed.length ? `; non ritrovate: ${missed.slice(0, 12).join(', ')}` : ''}`, { coverage: ratio, missed });
+    const tag = engines ? ` [${engines}]` : '';
+    const parts = m2 ? ` (primo motore ${round(cov(m1) * 100, 1)}%, secondo ${round(cov(m2) * 100, 1)}%, insieme ${round(ratio * 100, 1)}%)` : '';
+    return mkCheck('ritrascrizione', ratio >= LIMITS.asrMinCoverage, `${round(ratio * 100, 1)}% delle parole ritrovate (minimo ${LIMITS.asrMinCoverage * 100}%)${tag}${parts}${missed.length ? `; non ritrovate: ${missed.slice(0, 12).join(', ')}` : ''}`, { coverage: ratio, coveragePrimary: cov(m1), ...(m2 ? { coverageSecond: cov(m2) } : {}), missed });
   }
   const cov = transcriptCoverage(expected, t);
   const ratio = typeof cov === 'number' ? cov : cov.coverage ?? cov.ratio ?? 0;
@@ -209,12 +234,13 @@ export function checkTranscription(expected, transcript) {
  * Se manca, la frase che lo contiene viene ritrascritta ISOLATA, una sola volta, prima di bocciare (`retranscribe`).
  * @param {{ words: {text:string,start:number,end:number}[], transcript: {text:string,start:number,end:number}[], retranscribe?: (clip:{from:number,to:number})=>Promise<{text:string,start:number,end:number}[]> }} a
  */
-export async function checkSpokenNumbers({ words, transcript, retranscribe }) {
+export async function checkSpokenNumbers({ words, transcript, second: secondTranscript, retranscribe }) {
   const name = 'numeri parlati = copione (trascrizione)';
   const exp = numberMentions(words.map((w) => w.text)).map((m) => ({ ...m, start: words[m.first].start }));
   if (!exp.length) return mkCheck(name, true, 'nessun numero detto nel copione', { expected: 0 });
   const mk = (list, ts) => numberMentions(list.map((w) => w.text), { heard: true, ambiguous: true }).map((m) => ({ ...m, start: list[m.first].start + (ts ?? 0), end: list[m.last].end + (ts ?? 0) }));
-  const heard = mk(transcript ?? []);
+  // secondo parere: i numeri sentiti da ALMENO UNO dei due motori (ordinati nel tempo)
+  const heard = [...mk(transcript ?? []), ...(secondTranscript ? mk(secondTranscript) : [])].sort((a, b) => a.start - b.start || a.first - b.first);
   const res = matchNumbers(exp, heard);
   const second = new Map(); // indice atteso → numeri sentiti nella seconda trascrizione
   let recovered = 0;
@@ -223,8 +249,8 @@ export async function checkSpokenNumbers({ words, transcript, retranscribe }) {
     // frasi (fino a . ! ? : ;) che contengono i numeri mancanti: una ritrascrizione isolata per frase, mai di più
     const sentenceOf = (wi) => {
       let a = wi; let b = wi;
-      while (a > 0 && !/[.!?:;]["»”']?$/u.test(words[a - 1].text)) a--;
-      while (b < words.length - 1 && !/[.!?:;]["»”']?$/u.test(words[b].text)) b++;
+      while (a > 0 && !endsSentence(words[a - 1].text)) a--;
+      while (b < words.length - 1 && !endsSentence(words[b].text)) b++;
       return [a, b];
     };
     const groups = new Map();

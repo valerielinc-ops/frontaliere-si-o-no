@@ -122,6 +122,25 @@ ripieghi: modello mancante o con hash sbagliato, errore del runtime o dell'ASR =
   parola sbagliata davvero, sigle comprese, abbassa il punteggio. Sigle: `ASL`, `IRPEF`,
   `INPS`, `TILO` come parole; `SSN`, `AVS`, `LPP` sillabate (tabella in
   `tests/social-explainer-voice-forms.test.ts`).
+- **Motori di trascrizione** (`lib/asr.mjs`, `lib/asr-checks.mjs`): **Parakeet** (NVIDIA Parakeet TDT 0.6B v3 int8
+  via sherpa-onnx) è il motore primario ovunque: scelta delle riprese, allineamento, controllo
+  finale e numeri. Sente tutte le frasi in 4-5 s; Whisper small **salta frasi intere** (nella
+  prova su Linux ne ha sentite 84 su 133). **Whisper** resta come secondo parere, e solo quando
+  Parakeet da solo non arriva al 90% o manca un numero: una parola (o un numero) è ritrovata
+  se almeno uno dei due motori l'ha sentita nella sua posizione, cioè in ordine e vicino (±3 s)
+  a dove il copione la dice. Soglia invariata, nessuna parola esclusa. Parakeet parte solo
+  **senza** `--language` (con la lingua HyperFrames passa a Whisper anche con `--engine
+  parakeet`): `transcribeDetailed` legge il motore dalla risposta e, se non è quello chiesto,
+  si ferma; «auto» non si usa. Il motore e i tempi finiscono nel QA (`qa.asr`, `qa.voiceAsr`).
+  Modelli: `hyperframes models install parakeet` (in CI lo fa il workflow); le dimensioni e gli
+  SHA-256 sono in `lib/asr-manifest.json`, verificati prima di salvare la cache.
+- **Abbreviazioni col punto** (`lib/abbreviations.mjs`): `St.`, `Dr.`, `Sig.`, `art.`, `ca.`, `ecc.`,
+  `n.` (davanti a un numero), `pag.`, `tel.`… non chiudono la frase, né nella voce (pausa e
+  intonazione) né nei sottotitoli (niente riga con «St.» da sola) né nella frase di un numero.
+  Il parlato le scioglie: mostrato «St. Moritz», detto «San Moritz».
+- **Tempi per fase** nel log della costruzione: voce (sintesi, trascrizione delle prese,
+  intonazione), allineamento, check, render, audio + controlli DOM in parallelo, controlli sui
+  filmati e trascrizione in parallelo.
 - **Numeri detti** (`lib/numbers.mjs`, controllo bloccante `numeri parlati = copione`,
   SEPARATO dal 90%): ogni numero del copione deve stare nella trascrizione con lo stesso
   valore, qualunque grafia (`64 mila` = `64.000` = `64000` = `sessantaquattromila`,
@@ -168,6 +187,12 @@ ripieghi: modello mancante o con hash sbagliato, errore del runtime o dell'ASR =
   estrarre in cache, oppure `PRAAT_BIN=/percorso/Praat`). Senza Praat non si produce nessuna
   voce (nessun ripiego). Il verificatore della cache (`tools/verify-model-cache.mjs`) controlla
   modello e Praat.
+- **Modelli di trascrizione** (solo per controllare il NOSTRO audio, mai ridistribuiti: si scaricano
+  da Hugging Face nella cache di HyperFrames, non entrano nel repository né negli artifact):
+  - **Parakeet TDT 0.6B v3**: © NVIDIA, licenza **CC-BY-4.0** (richiede l'attribuzione, qui);
+    conversione int8 per sherpa-onnx di csukuangfj (stessa licenza), runtime sherpa-onnx
+    (Apache-2.0). Revisione e SHA-256 in `lib/asr-manifest.json`.
+  - **Whisper small** (pesi OpenAI e whisper.cpp): MIT.
 - `onnxruntime-node` (MIT) scarica a `npm ci` i binari nativi della propria piattaforma:
   `npm ci --prefix scripts/social-video` non va eseguito con `--ignore-scripts`.
 

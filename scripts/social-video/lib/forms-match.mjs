@@ -10,14 +10,16 @@ import { similar } from './align.mjs';
  * @typedef {{ alts: string[][] }} FormItem  una parola attesa: sequenze alternative di token già normalizzati
  * @param {FormItem[]} items parole attese, nell'ordine in cui sono dette
  * @param {string[]} got token della trascrizione, già normalizzati
- * @param {{ eq?: (a:string,b:string)=>boolean, maxSpan?: number }} [opts]
- * @returns {{ matched: boolean[], count: number }}
+ * @param {{ eq?: (a:string,b:string)=>boolean, maxSpan?: number, allow?: (item:number, tokenIndex:number)=>boolean }} [opts]
+ *   allow: restringe DOVE una parola può essere ritrovata (es. entro qualche secondo dal punto in cui è detta)
+ * @returns {{ matched: boolean[], count: number, at: number[] }}  `at[i]` = indice del primo token che ha coperto la parola i (-1 se non ritrovata)
  */
-export function matchForms(items, got, { eq = similar, maxSpan = 8 } = {}) {
+export function matchForms(items, got, { eq = similar, maxSpan = 8, allow } = {}) {
   const n = items.length; const m = got.length;
   /** lunghezze (in token della trascrizione) con cui l'item i si può consumare a partire da j */
   const spans = (i, j) => {
     const out = new Set();
+    if (allow && !allow(i, j)) return [];
     for (const alt of items[i].alts) {
       if (!alt.length) continue;
       if (j + alt.length <= m && alt.every((tok, t) => eq(tok, got[j + t]))) out.add(alt.length);
@@ -46,13 +48,14 @@ export function matchForms(items, got, { eq = similar, maxSpan = 8 } = {}) {
     }
   }
   const matched = new Array(n).fill(false);
+  const at = new Array(n).fill(-1);
   let i = 0; let j = 0;
   while (i < n && j <= m) {
     const best = dp[i][j];
     const k = j < m ? opt[i][j].find((x) => dp[i + 1][j + x] + 1 === best) : undefined;
-    if (k !== undefined) { matched[i] = true; i++; j += k; } else if (dp[i + 1][j] === best) i++; else if (j < m) j++; else break;
+    if (k !== undefined) { matched[i] = true; at[i] = j; i++; j += k; } else if (dp[i + 1][j] === best) i++; else if (j < m) j++; else break;
   }
-  return { matched, count: matched.filter(Boolean).length };
+  return { matched, count: matched.filter(Boolean).length, at };
 }
 
 /** Copertura 0–1 (nessuna parola esclusa). */
