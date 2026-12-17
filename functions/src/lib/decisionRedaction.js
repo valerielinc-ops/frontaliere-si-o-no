@@ -2,7 +2,9 @@
  * decisionRedaction.js — what leaves for a decision model is the page, not the
  * person. Before decisionModel.js sends a text to any provider it strikes out:
  *   - every value the caller knows (name, e-mail, phone, address, birth date,
- *     any value filled into the form), in the forms a page prints it;
+ *     any value filled into the form), in the forms a page prints it, compared
+ *     without accents; the words of a name also when glued to another word
+ *     («Ciao<Surname>,»);
  *   - e-mail addresses, IBANs, Swiss AVS numbers, phone numbers and a birth
  *     date introduced by its label («nato il», «Geburtsdatum»…), known or not.
  * Over-striking is the safe side: a decision never needs the person's data.
@@ -23,6 +25,8 @@ const LETTER_OR_DIGIT = '[\\p{L}\\p{N}]';
 const SEPARATORS = '[\\s.\\-/()]*';
 const NAME_KEYS = new Set(['name', 'fullName', 'firstName', 'lastName', 'givenName', 'familyName']);
 const MIN_KNOWN_LENGTH = 3;
+// A name word is struck out even inside a longer word when it is at least this long: a shorter one would cut common words.
+const MIN_GLUED_NAME_LENGTH = 4;
 
 const EMAIL = /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}/giu;
 const IBAN = /(?<![\p{L}\p{N}])[A-Z]{2}\d{2}(?:[ \u00a0]?[A-Z0-9]{3,4}){3,7}(?![\p{L}\p{N}])/gu;
@@ -61,32 +65,75 @@ function knownEntries(known) {
   return entries;
 }
 
-/** The strings to strike out, longest first, and the digit runs of known phone numbers. */
+/** Letters without their accents; each folded character keeps the span of the original one it came from. */
+function foldedView(text) {
+  let folded = '';
+  const spans = [];
+  let index = 0;
+  for (const character of text) {
+    const plain = character.normalize('NFD').replace(/\p{M}/gu, '');
+    for (let i = 0; i < plain.length; i += 1) spans.push([index, index + character.length]);
+    folded += plain;
+    index += character.length;
+  }
+  return { folded, spans };
+}
+
+const foldAccents = (value) => foldedView(value).folded;
+
+/** Replaces every match of `regex` (written for accent-free text) in `text`, whatever accents the text carries. */
+function replaceFolded(text, regex, replacement) {
+  const { folded, spans } = foldedView(text);
+  let out = '';
+  let last = 0;
+  for (const match of folded.matchAll(regex)) {
+    if (!match[0].length) continue;
+    const from = spans[match.index][0];
+    const to = spans[match.index + match[0].length - 1][1];
+    if (from < last) continue;
+    out += text.slice(last, from) + replacement;
+    last = to;
+  }
+  return out + text.slice(last);
+}
+
+/** The patterns to strike out, longest first, and the digit runs of known phone numbers. */
 function knownPatterns(known) {
-  const strings = new Set();
+  const strings = new Map();
   const phones = new Set();
+  const add = (value, glued = false) => {
+    const folded = foldAccents(value);
+    strings.set(folded, Boolean(strings.get(folded)) || glued);
+  };
   for (const { key, value } of knownEntries(known)) {
     const text = value.normalize('NFC');
     if (text.length < MIN_KNOWN_LENGTH) continue;
-    strings.add(text);
-    for (const date of dateVariants(text)) strings.add(date);
+    add(text);
+    for (const date of dateVariants(text)) add(date);
     const digits = text.replace(/\D/g, '');
     if (digits.length >= 7 && digits.length >= text.replace(/[\s+().\-/]/g, '').length - 1) phones.add(digits.slice(-9));
-    if (NAME_KEYS.has(key) && /\s/.test(text)) {
-      for (const part of text.split(/\s+/)) if (part.length >= MIN_KNOWN_LENGTH && /^\p{L}[\p{L}'’.-]*$/u.test(part)) strings.add(part);
+    if (NAME_KEYS.has(key)) {
+      const parts = /\s/.test(text) ? text.split(/\s+/) : [text];
+      for (const part of parts) {
+        if (part.length >= MIN_KNOWN_LENGTH && /^\p{L}[\p{L}'’.-]*$/u.test(part)) add(part, part.length >= MIN_GLUED_NAME_LENGTH);
+      }
     }
   }
-  const stringRegexes = [...strings]
-    .sort((a, b) => b.length - a.length)
-    .map((value) => new RegExp(
-      `(?<!${LETTER_OR_DIGIT})${escaped(value).replace(/\s+/g, '\\s+')}(?!${LETTER_OR_DIGIT})`,
-      'giu',
-    ));
-  const phoneRegexes = [...phones].map((digits) => new RegExp(
-    `(?<!\\d)(?:\\+|00)?\\d{0,3}${SEPARATORS}${[...digits].join(SEPARATORS)}(?!\\d)`,
-    'gu',
-  ));
-  return [...stringRegexes, ...phoneRegexes];
+  const stringPatterns = [...strings].sort((a, b) => b[0].length - a[0].length)
+    .map(([value, glued]) => ({
+      regex: new RegExp(
+        glued
+          ? escaped(value)
+          : `(?<!${LETTER_OR_DIGIT})${escaped(value).replace(/\s+/g, '\\s+')}(?!${LETTER_OR_DIGIT})`,
+        'giu',
+      ),
+      folded: true,
+    }));
+  const phonePatterns = [...phones].map((digits) => ({
+    regex: new RegExp(`(?<!\\d)(?:\\+|00)?\\d{0,3}${SEPARATORS}${[...digits].join(SEPARATORS)}(?!\\d)`, 'gu'),
+    folded: false,
+  }));
+  return [...stringPatterns, ...phonePatterns];
 }
 
 /**
@@ -103,6 +150,8 @@ export function redactPersonalData(text, known = []) {
     .replace(IBAN, REDACTION.iban)
     .replace(AVS, REDACTION.avs)
     .replace(BIRTH_DATE, (_all, label) => `${label}${REDACTION.birthDate}`);
-  for (const pattern of knownPatterns(known)) out = out.replace(pattern, REDACTION.known);
+  for (const { regex, folded } of knownPatterns(known)) {
+    out = folded ? replaceFolded(out, regex, REDACTION.known) : out.replace(regex, REDACTION.known);
+  }
   return out.replace(PHONE, REDACTION.phone);
 }

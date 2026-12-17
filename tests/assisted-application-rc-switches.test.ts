@@ -97,6 +97,7 @@ describe('the table of the switches', () => {
     expect(keys).toEqual([RENDERER, DOSSIER, INPLACE, NAVIGATION, PLAN_REUSE]);
     expect([...PLAIN_WORD_RC_KEYS].sort()).toEqual([
       ...keys,
+      'APPLICATION_CONTACTS',
       'DECISION_USE_PORTAL_PAGE',
       'DECISION_USE_INBOX',
       'DECISION_USE_CRAWLER',

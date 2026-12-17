@@ -1242,7 +1242,7 @@ const translations: Record<string, string> = {
  'jobBoard.assisted.paidConfirmed': 'Pagamento confermato. Ora puoi inviare il CV e i dati necessari per questo annuncio.',
  'jobBoard.assisted.submittedTitle': 'Candidatura presa in carico',
  'jobBoard.assisted.submittedBody': 'Abbiamo ricevuto il CV e il mandato specifico. Prepariamo in automatico la candidatura e te la mandiamo per email da approvare: hai 12 ore per correggerla, poi la inviamo noi all’azienda, senza che tu debba fare nulla.',
- 'jobBoard.assisted.privacyNotice': `Titolare: Valerie Linc (${PUBLIC_CONTACT_EMAIL}). Il CV e i dati indicati saranno trattati e trasmessi al team autorizzato esclusivamente per questa candidatura e conservati fino a 90 giorni dopo l’invio o il rimborso, salvo obblighi legali o un consenso separato al talent pool. Delle email che ti inviamo su questa candidatura registriamo consegna, aperture e clic, solo per sapere se hai visto la bozza da approvare. Per accesso, rettifica o cancellazione: ${PUBLIC_CONTACT_EMAIL}. Non promettiamo risposta, colloquio o assunzione; il servizio non implica affiliazione con l’azienda.`,
+ 'jobBoard.assisted.privacyNotice': `Titolare: Valerie Linc (${PUBLIC_CONTACT_EMAIL}). Il CV e i dati indicati saranno trattati e trasmessi al team autorizzato esclusivamente per questa candidatura e conservati fino a 90 giorni dopo l’invio o il rimborso, salvo obblighi legali o un consenso separato al talent pool. Delle email che ti inviamo su questa candidatura registriamo consegna, aperture e clic, solo per sapere se hai visto la bozza da approvare. Dopo l’invio possiamo cercare su fonti pubbliche le persone da contattare in azienda e indicartele con il link alla fonte: non scriviamo a nessuno e le conserviamo con l’ordine; chi compare può chiedere di essere escluso a ${PUBLIC_CONTACT_EMAIL}. Per accesso, rettifica o cancellazione: ${PUBLIC_CONTACT_EMAIL}. Non promettiamo risposta, colloquio o assunzione; il servizio non implica affiliazione con l’azienda.`,
  'jobBoard.assisted.privacyNoticeSummary': 'Informativa sul trattamento dei dati',
  'jobBoard.assisted.consent': "Conferisco a Frontaliereticino.ch il mandato, limitato alla posizione {jobTitle} presso {companyName}, di trattare il mio CV e i dati indicati e di inviare la candidatura a mio nome: anche creando, se il portale lo richiede, un account con un indirizzo email dedicato e accettando per mio conto solo le condizioni e l’informativa privacy necessarie a ricevere la candidatura, mai consensi facoltativi. Dichiaro che i dati sono veritieri e miei, e di aver letto Termini e Informativa privacy. Chiedo espressamente che il servizio inizi subito e prendo atto che, una volta avviata la preparazione della candidatura, l’importo non è più rimborsabile e perdo l’eventuale diritto di recesso, come previsto dal punto 6.5 dei Termini.",
  'jobBoard.assisted.termsLink': "Termini del servizio",
@@ -3537,6 +3537,15 @@ Regole:
   'jobBoard.assisted.employerResponse.needsReply': "L’azienda attende una tua risposta.",
   'jobBoard.assisted.employerResponse.timeline': 'Cronologia delle risposte',
   'jobBoard.assisted.employerResponse.emailHint': "Il messaggio completo è nell’email che ti abbiamo inoltrato. Per rispondere all’azienda, rispondi a quell’email.",
+  'jobBoard.assisted.review.contacts.title': "Chi contattare in azienda",
+  'jobBoard.assisted.review.contacts.intro': "Persone citate su pagine pubbliche dell’azienda, con il link alla fonte. Non abbiamo scritto a nessuno: se vuoi, contattale tu.",
+  'jobBoard.assisted.review.contacts.searching': "Stiamo cercando su fonti pubbliche chi potresti contattare. Ricarica la pagina tra qualche minuto.",
+  'jobBoard.assisted.review.contacts.none': "Non abbiamo trovato persone citate su fonti pubbliche.",
+  'jobBoard.assisted.review.contacts.source': "Fonte",
+  'jobBoard.assisted.review.contacts.message': "Messaggio pronto",
+  'jobBoard.assisted.review.contacts.copy': "Copia",
+  'jobBoard.assisted.review.contacts.copied': "Copiato",
+  'jobBoard.assisted.review.contacts.optOut': "Se compari in questo elenco e preferisci di no, scrivi a {email}: ti escludiamo.",
 
 };
 export default translations;

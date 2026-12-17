@@ -70,6 +70,7 @@
  */
 import { createHash } from 'node:crypto';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { parseUmantisListing, decodeEntities, parseSwissDate, umantisListingContract } from './umantis-listing-common.mjs';
 import { slugify, normalizeSpace, stripHtml } from './crawler-template.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -327,7 +328,17 @@ export async function fetchAllKantonStGallenJobs() {
   }
 
   const collectPage = (pageHtml) => {
-    const { entries } = parseUmantisListing(pageHtml);
+    const { entries } = parseUmantisListing(pageHtml, {
+      // Dropped from the vacancies as before; kept apart as the employer's own channel.
+      onSpontaneous: ({ id, title }) => recordSpontaneousChannel({
+        company: KANTON_ST_GALLEN_COMPANY_NAME,
+        companyKey: KANTON_ST_GALLEN_KEY,
+        title,
+        url: `${BASE_URL}/Vacancies/${id}/Description/1`,
+        canton: 'SG',
+        sourceCrawler: KANTON_ST_GALLEN_KEY,
+      }),
+    });
     let added = 0;
     for (const entry of entries) {
       if (seenIds.has(entry.id)) continue;

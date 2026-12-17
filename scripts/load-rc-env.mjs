@@ -179,6 +179,10 @@ export const RC_TO_ENV = {
   ASSISTED_APPLICATION_DOCX_INPLACE: ['ASSISTED_APPLICATION_DOCX_INPLACE'],
   // "off" restores the legacy single-page assisted-application fallback (default: on).
   ASSISTED_APPLICATION_AGENT_NAVIGATION: ['ASSISTED_APPLICATION_AGENT_NAVIGATION'],
+  // «Chi contattare in azienda» after a sent application: "off" (default) | "shadow" (search and save, show nothing) | "on".
+  APPLICATION_CONTACTS: ['APPLICATION_CONTACTS'],
+  // "on": the candidate's own address and ONE portal account per candidate and portal, shared by their orders (default: off).
+  ASSISTED_APPLICATION_CANDIDATE_IDENTITY: ['ASSISTED_APPLICATION_CANDIDATE_IDENTITY'],
   // "on" reuses the stored plan of a form the order already planned (default: off).
   ASSISTED_APPLICATION_PLAN_REUSE: ['ASSISTED_APPLICATION_PLAN_REUSE'],
   // Decision model (functions/src/lib/decisionModel.js): OpenAI Decisions key, the global switch ("1" allows
@@ -732,6 +736,7 @@ export const PLAIN_WORD_RC_KEYS = new Set([
   'ASSISTED_APPLICATION_DOSSIER_MODE',
   'ASSISTED_APPLICATION_DOCX_INPLACE',
   'ASSISTED_APPLICATION_AGENT_NAVIGATION',
+  'APPLICATION_CONTACTS',
   'ASSISTED_APPLICATION_PLAN_REUSE',
   // "shadow" is six characters: masked, every such word in the job's logs would read `***`.
   'DECISION_USE_PORTAL_PAGE',

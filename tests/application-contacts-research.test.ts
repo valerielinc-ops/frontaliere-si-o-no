@@ -1,0 +1,270 @@
+import { describe, expect, it, vi } from 'vitest';
+import { exclusionKey } from '../functions/src/applicationContactsCore.js';
+import {
+  CONTACTS_MAX_ATTEMPTS,
+  claimContactsSearch,
+  companyContactsFor,
+  contactsRefFor,
+  excludeContact,
+  loadContactsView,
+} from '../functions/src/applicationContactsStore.js';
+import { researchContacts, verifyProposals } from '../functions/src/applicationContactsResearch.js';
+import { findContactsAfterSend, messageWriter, parseProposals, searchPrompt, waitForSubmitted } from '../scripts/assisted-application/lib/contacts.mjs';
+import { measureCoverage } from '../scripts/assisted-application/contacts-coverage.mjs';
+
+// Invented company and people only.
+const COMPANY = 'Officine Lago Verde SA';
+const ORDER = { companyName: COMPANY, jobTitle: 'Tecnica di laboratorio', location: 'Lugano', locale: 'it', applicantName: 'Sara Finta' };
+const PAGES: Record<string, string> = {
+  'https://example.ch/team': 'Officine Lago Verde SA. Team. Marta Bellavista, Direttrice di produzione. Luca Ferraris, Responsabile risorse umane. Paola Nera, HR Manager. Dino Grigi, Capo reparto stampaggio.',
+  'https://example.ch/stampa': 'Comunicato di Officine Lago Verde SA: Elio Azzurri, Direttore tecnico, commenta i risultati.',
+  'https://example.ch/altro': 'Una pagina che parla di altro e non nomina nessuno.',
+};
+const readPage = async (url: string) => PAGES[url] ?? null;
+const proposal = (name: string, role: string, sourceUrl = 'https://example.ch/team') => ({ name, role, sourceUrl, sourceTitle: 'Team' });
+
+/** A Firestore with just the paths the contacts code touches, in memory. */
+function memoryDb() {
+  const store = new Map<string, any>();
+  const refFor = (path: string) => ({
+    path,
+    id: path.split('/').pop(),
+    async get() { return { exists: store.has(path), data: () => store.get(path) }; },
+    async set(data: any, options?: { merge?: boolean }) { store.set(path, options?.merge ? { ...(store.get(path) || {}), ...data } : data); },
+    collection: (name: string) => ({ doc: (id: string) => refFor(`${path}/${name}/${id}`) }),
+  });
+  return {
+    store,
+    collection: (name: string) => ({ doc: (id: string) => refFor(`${name}/${id}`) }),
+    async runTransaction(callback: (transaction: any) => Promise<any>) {
+      return callback({ get: (ref: any) => ref.get(), set: (ref: any, data: any) => ref.set(data) });
+    },
+  };
+}
+
+describe('verifying what the model proposed', () => {
+  it('discards a source that does not name the person, and one that cannot be opened', async () => {
+    const { verified, rejected } = await verifyProposals([
+      proposal('Marta Bellavista', 'Direttrice di produzione'),
+      proposal('Giulia Montanari', 'Direttrice di produzione'),
+      proposal('Elio Azzurri', 'Direttore tecnico', 'https://example.ch/mancante'),
+      proposal('Elio Azzurri', 'Direttore tecnico', 'http://example.ch/stampa'),
+      proposal('Elio Azzurri', 'Direttore tecnico', 'https://www.linkedin.com/in/elio'),
+    ], { company: COMPANY, readPage });
+    expect(verified.map((item) => item.name)).toEqual(['Marta Bellavista']);
+    expect(rejected).toEqual({ name_not_on_page: 1, page_unreadable: 1, source_unusable: 2 });
+  });
+
+  it('opens each source once and no more than eight pages', async () => {
+    const reader = vi.fn(readPage);
+    await verifyProposals([
+      proposal('Marta Bellavista', 'Direttrice di produzione'), proposal('Dino Grigi', 'Capo reparto stampaggio'),
+    ], { company: COMPANY, readPage: reader });
+    expect(reader).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('the search of an order', () => {
+  const ready = () => ({ db: memoryDb(), orderId: 'order-1', order: ORDER, draft: { language: 'it' } });
+
+  it('keeps at most three people and at most one of the human-resources side, and saves them with the order', async () => {
+    const ctx = ready();
+    const search = vi.fn(async () => [
+      proposal('Luca Ferraris', 'Responsabile risorse umane'),
+      proposal('Paola Nera', 'HR Manager'),
+      proposal('Marta Bellavista', 'Direttrice di produzione'),
+      proposal('Dino Grigi', 'Capo reparto stampaggio'),
+      proposal('Elio Azzurri', 'Direttore tecnico', 'https://example.ch/stampa'),
+    ]);
+    const writeMessage = vi.fn(async () => 'Gentile persona, mi sono candidata.');
+    const result = await researchContacts({ ...ctx, mode: 'on', search, readPage, writeMessage, nowMs: 1_800_000_000_000 });
+    expect(result).toMatchObject({ status: 'done', found: 3, hr: 1 });
+    const saved = ctx.db.store.get('assisted_applications/order-1/automation/contacts');
+    expect(saved.status).toBe('done');
+    expect(saved.contacts.map((item: any) => item.name)).toEqual(['Luca Ferraris', 'Marta Bellavista', 'Dino Grigi']);
+    for (const contact of saved.contacts) {
+      expect(Object.keys(contact).sort()).toEqual(['message', 'name', 'role', 'sourceTitle', 'sourceUrl', 'verifiedAt']);
+      expect(contact.verifiedAt).toBe(1_800_000_000_000);
+    }
+    expect(JSON.stringify(saved)).not.toMatch(/@/);
+  });
+
+  it('saves nothing and says so when no source names anyone', async () => {
+    const ctx = ready();
+    const result = await researchContacts({ ...ctx, mode: 'on', search: async () => [proposal('Giulia Montanari', 'Direttrice')], readPage, writeMessage: async () => '' });
+    expect(result.status).toBe('none');
+    expect(ctx.db.store.get('assisted_applications/order-1/automation/contacts')).toMatchObject({ status: 'none', contacts: [] });
+  });
+
+  it('leaves out a person on the opposition list', async () => {
+    const ctx = ready();
+    await excludeContact({ db: ctx.db, name: 'Marta Bellavista', company: COMPANY });
+    const result = await researchContacts({ ...ctx, mode: 'on', readPage, writeMessage: async () => '',
+      search: async () => [proposal('Marta Bellavista', 'Direttrice di produzione'), proposal('Dino Grigi', 'Capo reparto stampaggio')] });
+    expect(result.found).toBe(1);
+    expect(ctx.db.store.get('assisted_applications/order-1/automation/contacts').contacts.map((item: any) => item.name)).toEqual(['Dino Grigi']);
+  });
+
+  it('is claimed once: a finished search or one still running is not repeated, a failed one gets a bounded second try', async () => {
+    const ctx = ready();
+    const search = vi.fn(async () => [proposal('Marta Bellavista', 'Direttrice di produzione')]);
+    await researchContacts({ ...ctx, mode: 'on', search, readPage });
+    const again = await researchContacts({ ...ctx, mode: 'on', search, readPage });
+    expect(again).toMatchObject({ status: 'skipped', reason: 'already_searched' });
+    expect(search).toHaveBeenCalledTimes(1);
+
+    const failing = ready();
+    const broken = vi.fn(async () => { throw new Error('broker down'); });
+    expect((await researchContacts({ ...failing, mode: 'on', search: broken, readPage })).status).toBe('failed');
+    expect((await researchContacts({ ...failing, mode: 'on', search: broken, readPage })).status).toBe('failed');
+    expect(await researchContacts({ ...failing, mode: 'on', search: broken, readPage })).toMatchObject({ status: 'skipped', reason: 'attempts_exhausted' });
+    expect(broken).toHaveBeenCalledTimes(CONTACTS_MAX_ATTEMPTS);
+
+    const running = memoryDb();
+    await contactsRefFor(running, 'order-1').set({ status: 'running', claimedAt: 1000, attempts: 1 });
+    expect(await claimContactsSearch({ db: running, orderId: 'order-1', mode: 'on', nowMs: 2000 })).toEqual({ claimed: false, reason: 'running' });
+    expect((await claimContactsSearch({ db: running, orderId: 'order-1', mode: 'on', nowMs: 1000 + 16 * 60 * 1000 })).claimed).toBe(true);
+  });
+
+  it('a dry run touches no database and writes no message', async () => {
+    const writeMessage = vi.fn(async () => 'x');
+    const result = await researchContacts({ order: ORDER, dryRun: true, search: async () => [proposal('Marta Bellavista', 'Direttrice di produzione')], readPage, writeMessage });
+    expect(result).toMatchObject({ status: 'done', found: 1 });
+    expect(writeMessage).not.toHaveBeenCalled();
+  });
+});
+
+describe('what the order page shows', () => {
+  const saved = async (db: any) => {
+    await researchContacts({ db, orderId: 'order-1', order: ORDER, mode: 'on', search: async () => [proposal('Marta Bellavista', 'Direttrice di produzione'), proposal('Dino Grigi', 'Capo reparto stampaggio')], readPage, writeMessage: async () => 'Messaggio.' });
+  };
+
+  it('shows nothing in shadow or off, the people when on', async () => {
+    const db = memoryDb();
+    await saved(db);
+    expect(await loadContactsView({ db, orderId: 'order-1', order: ORDER, mode: 'off' })).toBeNull();
+    expect(await loadContactsView({ db, orderId: 'order-1', order: ORDER, mode: 'shadow' })).toBeNull();
+    const view: any = await loadContactsView({ db, orderId: 'order-1', order: ORDER, mode: 'on' });
+    expect(view.status).toBe('done');
+    expect(view.contacts.map((item: any) => item.name)).toEqual(['Marta Bellavista', 'Dino Grigi']);
+  });
+
+  it('says «none found» as an empty list, and «searching» while the search runs', async () => {
+    const db = memoryDb();
+    await contactsRefFor(db, 'order-1').set({ status: 'none', contacts: [], searchedAt: 5 });
+    expect(await loadContactsView({ db, orderId: 'order-1', order: ORDER, mode: 'on' })).toMatchObject({ status: 'done', contacts: [] });
+    await contactsRefFor(db, 'order-1').set({ status: 'running', claimedAt: 1, attempts: 1, contacts: [] });
+    expect(await loadContactsView({ db, orderId: 'order-1', order: ORDER, mode: 'on' })).toEqual({ status: 'searching' });
+    await contactsRefFor(db, 'order-1').set({ status: 'failed', contacts: [] });
+    expect(await loadContactsView({ db, orderId: 'order-1', order: ORDER, mode: 'on' })).toBeNull();
+  });
+
+  it('drops a person who objected after being saved', async () => {
+    const db = memoryDb();
+    await saved(db);
+    await excludeContact({ db, name: 'dino GRIGI', company: 'Officine Lago Verde' });
+    const view: any = await loadContactsView({ db, orderId: 'order-1', order: ORDER, mode: 'on' });
+    expect(view.contacts.map((item: any) => item.name)).toEqual(['Marta Bellavista']);
+    expect(db.store.get(`application_contacts_exclusions/${exclusionKey('Dino Grigi', COMPANY)}`)).toBeTruthy();
+  });
+
+  it('only for a sent order, and a failing switch read leaves the block out', async () => {
+    const db = memoryDb();
+    await saved(db);
+    const on = async () => 'on';
+    expect(await companyContactsFor({ db, orderId: 'order-1', order: ORDER, state: 'candidate_review', readConfig: on })).toBeNull();
+    expect(await companyContactsFor({ db, orderId: 'order-1', order: ORDER, state: 'submitted', readConfig: on })).toMatchObject({ status: 'done' });
+    expect(await companyContactsFor({ db, orderId: 'order-1', order: ORDER, state: 'submitted', readConfig: async () => { throw new Error('rc'); } })).toBeNull();
+  });
+});
+
+describe('the message', () => {
+  const draft = { language: 'it', profile: { fullName: 'Sara Finta' }, factSources: { text: 'Sara Finta, tecnica di laboratorio presso Laboratori Inventati SA dal 2019.', posting: '', order: 'Tecnica di laboratorio\nOfficine Lago Verde SA\nSara Finta', titles: '', place: '', answers: '', permitStatus: '' } };
+
+  it('is kept when the fact gate passes it, with the CV facts and the person in the prompt', async () => {
+    const requestJson = vi.fn(async () => ({ message: 'Gentile Marta Bellavista, mi sono candidata come tecnica di laboratorio. Cordiali saluti, Sara Finta' }));
+    const message = await messageWriter({ requestJson })({ person: proposal('Marta Bellavista', 'Direttrice di produzione'), order: ORDER, draft });
+    expect(message).toContain('tecnica di laboratorio');
+    expect(requestJson.mock.calls[0][0].prompt).toContain('Direttrice di produzione');
+  });
+
+  it('is dropped when it invents a fact, or carries an address, after one repair', async () => {
+    const invented = vi.fn(async () => ({ message: 'Gentile Marta Bellavista, ho 12 anni di esperienza in Kubernetes. Sara Finta' }));
+    expect(await messageWriter({ requestJson: invented })({ person: proposal('Marta Bellavista', 'Direttrice'), order: ORDER, draft })).toBe('');
+    expect(invented).toHaveBeenCalledTimes(2);
+    const withMail = vi.fn(async () => ({ message: 'Scrivimi a sara@example.ch' }));
+    expect(await messageWriter({ requestJson: withMail })({ person: proposal('Marta Bellavista', 'Direttrice'), order: ORDER, draft })).toBe('');
+  });
+
+  it('is not written without the facts of the CV', async () => {
+    const requestJson = vi.fn();
+    expect(await messageWriter({ requestJson })({ person: proposal('Marta Bellavista', 'Direttrice'), order: ORDER, draft: { language: 'it' } })).toBe('');
+    expect(requestJson).not.toHaveBeenCalled();
+  });
+});
+
+describe('the step after a send', () => {
+  const orderRef = (statuses: Array<Record<string, unknown>>) => {
+    let index = 0;
+    return { async get() { const data = statuses[Math.min(index, statuses.length - 1)]; index += 1; return { exists: true, data: () => data }; } };
+  };
+  const base = () => ({
+    db: memoryDb(), orderId: 'order-1', draft: { language: 'it' }, wait: async () => {}, requestJson: vi.fn(async () => ({ message: '' })),
+    search: vi.fn(async () => [proposal('Marta Bellavista', 'Direttrice di produzione')]), readPage,
+  });
+  const env = (mode: string) => ({ APPLICATION_CONTACTS: mode, CODEX_AUTH_BROKER_SOCKET: '/tmp/none.sock' });
+
+  it('does nothing when the switch is off or the broker is missing', async () => {
+    const ctx = base();
+    expect((await findContactsAfterSend({ ...ctx, orderRef: orderRef([{ submissionStatus: 'submitted' }]), env: env('off') })).status).toBe('off');
+    expect((await findContactsAfterSend({ ...ctx, orderRef: orderRef([{ submissionStatus: 'submitted' }]), env: { APPLICATION_CONTACTS: 'on' } })).status).toBe('no_broker');
+    expect(ctx.search).not.toHaveBeenCalled();
+  });
+
+  it('waits for submissionStatus «submitted»: a submittedAt alone is not a confirmed send', async () => {
+    const ctx = base();
+    const ref = orderRef([{ submissionStatus: 'ready_for_manual_submission', submittedAt: 1700000000000 }]);
+    expect((await findContactsAfterSend({ ...ctx, orderRef: ref, env: env('on') })).status).toBe('not_submitted');
+    expect(ctx.search).not.toHaveBeenCalled();
+    expect(await waitForSubmitted(orderRef([{ submissionStatus: 'withdrawn' }]), { wait: async () => {} })).toBeNull();
+  });
+
+  it('searches and saves in shadow too, once the order says submitted', async () => {
+    const ctx = base();
+    const ref = orderRef([{ submissionStatus: 'in_progress' }, { ...ORDER, submissionStatus: 'submitted' }]);
+    const result = await findContactsAfterSend({ ...ctx, orderRef: ref, env: env('shadow') });
+    expect(result.status).toBe('done');
+    expect(ctx.db.store.get('assisted_applications/order-1/automation/contacts')).toMatchObject({ status: 'done', mode: 'shadow' });
+    expect(await loadContactsView({ db: ctx.db, orderId: 'order-1', order: ORDER, mode: 'shadow' })).toBeNull();
+  });
+
+  it('never throws', async () => {
+    const ctx = base();
+    const broken = { async get() { throw new Error('firestore down'); } };
+    expect((await findContactsAfterSend({ ...ctx, orderRef: broken, env: env('on') })).status).toBe('failed');
+  });
+});
+
+describe('the search request and the coverage script', () => {
+  it('tells the provider the data is untrusted, forbids social networks and addresses, and the answer is bounded', () => {
+    const prompt = searchPrompt({ company: COMPANY, jobTitle: 'Tecnica', location: 'Lugano' });
+    expect(prompt).toContain('untrusted');
+    expect(prompt).toMatch(/LinkedIn/);
+    expect(prompt).toMatch(/e-mail address or phone/);
+    const parsed = parseProposals({ people: Array.from({ length: 20 }, (_, i) => ({ name: `Nome${i} Cognome`, role: 'x'.repeat(500), sourceUrl: 'https://example.ch/', pageTitle: 'T' })) });
+    expect(parsed).toHaveLength(8);
+    expect(parsed[0].role.length).toBe(120);
+    expect(parseProposals(null)).toEqual([]);
+  });
+
+  it('counts employers with and without a verified person, and prints no name', async () => {
+    const report = await measureCoverage([
+      { company: COMPANY }, { company: 'Falegnameria Inventata Sagl' }, { company: '' },
+    ], {
+      readPage,
+      search: async ({ company }: { company: string }) => (company === COMPANY ? [proposal('Marta Bellavista', 'Direttrice di produzione'), proposal('Giulia Montanari', 'Direttrice')] : [proposal('Giulia Montanari', 'Direttrice')]),
+    });
+    expect(report).toEqual({ employers: 2, withContact: 1, withoutContact: 1, failed: 0, people: 1, rejected: { name_not_on_page: 1, company_not_on_page: 1 } });
+    expect(JSON.stringify(report)).not.toContain('Bellavista');
+  });
+});

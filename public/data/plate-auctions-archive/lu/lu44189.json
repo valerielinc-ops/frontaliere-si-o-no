@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "lu-car-high-format-44189",
+      "sourceKey": "LU",
+      "sourceRecordId": "car-high-format-44189",
+      "canton": "Lucerna",
+      "platePrefix": "LU",
+      "plateNumber": "44189",
+      "normalizedPlate": "LU44189",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 1000,
+      "closedAt": "2026-12-17T05:47:05.747Z",
+      "officialAuctionUrl": "https://strassenverkehrsamt.lu.ch/strassenverkehr/fahrzeug/kontrollschilderboerse_wunschkontrollschild",
+      "officialDetailUrl": "https://strassenverkehrsamt.lu.ch/downloads/strassenverkehrsamt/kontrollschilder/wunschschilder.pdf",
+      "sourceFetchedAt": "2026-12-17T05:47:05.747Z",
+      "lastVerifiedAt": "2026-12-17T05:47:05.747Z",
+      "firstSeenAt": "2026-12-03T07:17:46.939Z",
+      "lastSeenAt": "2026-12-17T05:47:05.747Z",
+      "sourceCategory": "fixed-price-high-format",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "46c32f776100"
+    }
+  ]
+}
