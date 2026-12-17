@@ -823,9 +823,13 @@ const PHONE_CODE_FIELD_RE = new RegExp([
   String.raw`^\s*(?:mobile|mobil)\s*[:*]?\s*$`,
 ].join('|'), 'iu');
 const PHONE_COUNTRY_CODE_LABEL_RE = /\b(?:(?:country(?:\/region)?|nazione|paese|pays|land)\s+(?:phone\s+|calling\s+)?(?:code|codice|indicativo|vorwahl|prefix|prefisso)|prefisso\s+(?:internazionale|telefonico|telefono)|indicatif\s+(?:t[ée]l[ée]phonique|international)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|phone[\s_-]*prefix|l(?:ä|ae)ndervorwahl|landesvorwahl|telefonvorwahl)\b/i;
+// «Phone Number (Include Country Code)» asks for the whole number: a hint that the number carries its prefix is no
+// prefix field (the hint says include/inkl./avec/con, never «select the code»).
+const PHONE_INCLUSION_HINT_RE = /\(\s*(?:please\s+)?(?:incl(?:ude|uding|uded|\.)?|inkl(?:usive|\.)?|mit|avec|con|compres[oa]|y compris)\b[^)]*\)/gi;
+const withoutPhoneInclusionHint = (text) => String(text || '').replace(PHONE_INCLUSION_HINT_RE, ' ').replace(/\s+/g, ' ').trim();
 
 function isPhoneCountryQuestion(value, context = '', metadata = {}) {
-  const label = String(value || '');
+  const label = withoutPhoneInclusionHint(value);
   const hasOwner = Object.hasOwn(metadata || {}, 'addressContext');
   const owner = addressContextContract(metadata);
   if (hasOwner && !hasAddressContextOwnership(metadata)) return false;
@@ -882,7 +886,7 @@ export function addressQuestionTopic(text, context = '', metadata = {}) {
   // flattened list of every sibling label, though, so do not let a phone
   // label suppress a real residence address in the same personal section.
   const phoneCodeContext = PHONE_CODE_FIELD_RE.test([surrounding, fieldContext].join(' '))
-    && PHONE_COUNTRY_CODE_LABEL_RE.test(value);
+    && PHONE_COUNTRY_CODE_LABEL_RE.test(withoutPhoneInclusionHint(value));
   // `fieldContext` is a flattened list of sibling labels. A candidate-owned
   // label in that list must not reclassify an emergency/contact-person field
   // as the candidate's own address.
@@ -969,7 +973,7 @@ export function questionTopic(label, context = '', metadata = {}) {
   // A native date control can resolve an otherwise bare birth caption.
   if (DATE_OF_BIRTH_RE.test(text) || nativeBirthDate || partBirthDate) return 'birth_date';
   if (isPhoneCountryQuestion(text, context, metadata)) return 'phone_country';
-  if (PHONE_COUNTRY_CODE_LABEL_RE.test(text)) return '';
+  if (PHONE_COUNTRY_CODE_LABEL_RE.test(withoutPhoneInclusionHint(text))) return '';
   if (PHONE_CODE_FIELD_RE.test(text)) return 'phone';
   const ageTopic = ageQuestionTopic(text);
   if (ageTopic) return ageTopic;
@@ -1539,6 +1543,9 @@ function isNoLanguageAnswer(value) {
   return NO_LANGUAGE_OPTION_RE.test(comparableAnswer(value));
 }
 const FIRST_NAME_FIELD_RE = /\b(?:first[\s_-]*name|given[\s_-]*name|forename|vorname|pr[ée]nom|nome|nombre)\b/i;
+// A second or middle name is not the first name: «Secondo nome», «Zweiter Vorname», «Deuxième prénom» stay with the model or the candidate.
+const MIDDLE_NAME_FIELD_RE = /\b(?:middle[\s_-]*names?|(?:second[oa]?|seconde|zweit\w*|weitere\w*|deuxi[èe]me|autres?|altri|segundo)[\s_-]*(?:nome|nomi|name|names|vorname\w*|pr[ée]noms?|nombre\w*))\b/i;
+const isFirstNameLabel = (label) => FIRST_NAME_FIELD_RE.test(label) && !MIDDLE_NAME_FIELD_RE.test(label);
 const LAST_NAME_FIELD_RE = /\b(?:last[\s_-]*name|surname|family[\s_-]*name|nachname|nom[\s_-]*de[\s_-]*famille|cognome|apellido)\b/i;
 const BARE_FIRST_NAME_FIELD_RE = /^first$/i;
 const BARE_LAST_NAME_FIELD_RE = /^last$/i;
@@ -2035,7 +2042,7 @@ export function expectedValueShape(field) {
   if (['password', 'file', 'search', 'url', 'number', 'hidden'].includes(inputType)) return '';
   const label = String(field.label || '');
   const bare = questionFromLabel(label);
-  if (FIRST_NAME_FIELD_RE.test(label) || BARE_FIRST_NAME_FIELD_RE.test(bare)
+  if (isFirstNameLabel(label) || BARE_FIRST_NAME_FIELD_RE.test(bare)
     || LAST_NAME_FIELD_RE.test(label) || BARE_LAST_NAME_FIELD_RE.test(bare)
     || isPairedLastNameField(field)
     || FULL_NAME_FIELD_RE.test(label)) {
@@ -2186,14 +2193,14 @@ function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit
   const fieldOwnershipContext = [field?.context, field?.section, field?.autocomplete].filter(Boolean).join(' ');
   const otherPersonField = NON_CANDIDATE_NAME_RE.test(`${label} ${fieldOwnershipContext}`);
   let identityValue = '';
-  if ((FIRST_NAME_FIELD_RE.test(label) || BARE_FIRST_NAME_FIELD_RE.test(questionFromLabel(label))) && !otherPersonField) identityValue = identity.firstName || '';
+  if ((isFirstNameLabel(label) || BARE_FIRST_NAME_FIELD_RE.test(questionFromLabel(label))) && !otherPersonField) identityValue = identity.firstName || '';
   else if ((LAST_NAME_FIELD_RE.test(label) || BARE_LAST_NAME_FIELD_RE.test(questionFromLabel(label)) || isPairedLastNameField(field)) && !otherPersonField) identityValue = identity.lastName || '';
   else if (FULL_NAME_FIELD_RE.test(label) && !otherPersonField) identityValue = identity.fullName || '';
   // ATS registration forms can require the same identity email twice. The
   // second field is still the applicant's email; never substitute it into a
   // field owned by a referee, emergency contact, or another person.
   else if (isTextEmailInput && IDENTITY_EMAIL_RE.test(label) && !otherPersonField) identityValue = identity.email || '';
-  else if (PHONE_CODE_FIELD_RE.test(label) && !PHONE_COUNTRY_CODE_LABEL_RE.test(label) && !otherPersonField) identityValue = identity.phone || '';
+  else if (PHONE_CODE_FIELD_RE.test(label) && !PHONE_COUNTRY_CODE_LABEL_RE.test(withoutPhoneInclusionHint(label)) && !otherPersonField) identityValue = identity.phone || '';
   else if (/\blinkedin\b/i.test(label) && !otherPersonField) identityValue = identity.linkedin || '';
   else if (isTextLinkInput && !otherPersonField) {
     const caption = label.replace(/[*:]/g, ' ').replace(/\s+/g, ' ').trim();

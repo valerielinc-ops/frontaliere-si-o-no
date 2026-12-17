@@ -214,3 +214,36 @@ describe('the command', () => {
     expect(() => readFileSync(path.join(dir, 'out2', 'again.json'))).toThrow();
   });
 });
+
+describe('captions that look like a standard field and are not', () => {
+  // Invented form, written to reproduce what the bench measured on real forms: no value, no employer, no person.
+  const caseOf = (id: string, fields: any[]) => ({ schema: 1, id, provider: 'unknown', source: 'invented', pageUrl: 'https://employer.example/apply', fields, buttons: [] });
+  const text = (label: string, expect: string, extra: any = {}) => ({ kind: 'text', label, required: true, expect, ...extra });
+
+  it('a second or middle name is never filled with the first name, in any of the four languages', async () => {
+    const report = await runBench([caseOf('middle-names', [
+      text('First name', 'identity:firstName'),
+      text('Secondo nome', 'ask'),
+      text('Middle name', 'ask'),
+      text('Zweiter Vorname', 'ask'),
+      text('Deuxième prénom', 'ask'),
+      text('Vorname', 'identity:firstName'),
+      text('Prénom', 'identity:firstName'),
+      text('Nome', 'identity:firstName'),
+    ])], { codexFor: noModel });
+    expect(report.cases[0].fields.map((row: any) => [row.label, row.outcome])).toEqual(
+      ['First name', 'Secondo nome', 'Middle name', 'Zweiter Vorname', 'Deuxième prénom', 'Vorname', 'Prénom', 'Nome'].map((label) => [label, 'right']));
+  });
+
+  it('a phone number whose caption says it includes the prefix gets the number, a prefix field still gets the country', async () => {
+    const report = await runBench([caseOf('phone-with-prefix-hint', [
+      text('Phone Number (Include Country Code)', 'identity:phone'),
+      text('Telefonnummer (inkl. Landesvorwahl)', 'identity:phone'),
+      text('Numéro de téléphone (avec indicatif)', 'identity:phone'),
+      text('Country Phone Code', 'answer:Svizzera'),
+      text('Prefisso internazionale', 'answer:Svizzera'),
+    ])], { codexFor: noModel });
+    expect(report.cases[0].fields.map((row: any) => [row.label, row.outcome])).toEqual(
+      ['Phone Number (Include Country Code)', 'Telefonnummer (inkl. Landesvorwahl)', 'Numéro de téléphone (avec indicatif)', 'Country Phone Code', 'Prefisso internazionale'].map((label) => [label, 'right']));
+  });
+});
