@@ -93,6 +93,7 @@ import { compactApplicationContract } from './portal/application-contract.mjs';
 import { enrichProfileResidenceAddress } from './portal/residence-address.mjs';
 import { checkPostingLiveness } from './posting-liveness.mjs';
 import { maskValues, personalValuesOf, storeEvidence } from './secure-run.mjs';
+import { isSpontaneousOrder, spontaneousMatch, spontaneousPostingText, spontaneousRequirements } from './spontaneous-draft.mjs';
 
 const MAX_SOURCE_CHARS = 30_000;
 const MAX_POSTING_EXCERPT = 6_000;
@@ -199,7 +200,11 @@ export async function buildDraft(ctx) {
   const liveness = await checkPostingLiveness({ order, posting: livenessPosting, fetchImpl, resolve: ctx.resolve });
   log('liveness', liveness.page?.result || 'n/a', liveness.page?.code || '', liveness.closed ? 'CLOSED' : '');
   if (liveness.closed) throw new DraftAbort('posting_closed', `posting_closed:${liveness.page?.code || 'dataset'}`);
-  const postingText = posting.text || `${order.jobTitle || ''} — ${order.companyName || ''}`;
+  // A spontaneous application has no posting: the desired role and the employer's public page stand in for it.
+  const spontaneous = isSpontaneousOrder(order);
+  const postingText = spontaneous
+    ? spontaneousPostingText(order, posting)
+    : posting.text || `${order.jobTitle || ''} — ${order.companyName || ''}`;
 
   const reuse = previousDraft?.status === 'ready'
     && previousDraft.cvKey === order.cvStorageKey
@@ -230,7 +235,8 @@ export async function buildDraft(ctx) {
     if (cv.text.length < 80) throw new DraftAbort('draft_failed', `cv_unreadable:${cv.method}`);
     const [profileRaw, requirementsRaw] = qualification ? [qualification.profile, qualification.requirements] : await Promise.all([
       codex({ prompt: codexPrompt(PROFILE_SYSTEM_PROMPT, profileUserText(cv.text)), schema: PROFILE_SCHEMA, timeoutMs: CODEX_TIMEOUT_MS }),
-      codex({
+      // No posting, no requirements to read: nothing is asked of the model for a spontaneous application.
+      spontaneous ? Promise.resolve(null) : codex({
         prompt: codexPrompt(REQUIREMENTS_SYSTEM_PROMPT, requirementsUserText({
           jobTitle: order.jobTitle, companyName: order.companyName, location: posting.location, postingText,
         })),
@@ -239,7 +245,7 @@ export async function buildDraft(ctx) {
       }),
     ]);
     profile = sanitizeProfile(profileRaw, { cvText });
-    requirements = verifyQuotes(sanitizeRequirements(requirementsRaw), postingText);
+    requirements = spontaneous ? spontaneousRequirements(order) : verifyQuotes(sanitizeRequirements(requirementsRaw), postingText);
   }
   // The CV may state a locality and province without spelling out the CAP or
   // country. Resolve those address properties locally before the portal plan
@@ -264,7 +270,7 @@ export async function buildDraft(ctx) {
 
   const locale = candidateLocale(order);
   const language = resolveLetterLanguage(requirements.postingLanguage, order.locale, flow?.feedback);
-  const title = String(posting.titles?.[language] || requirements.roleTitle || order.jobTitle || '').slice(0, 300);
+  const title = String(spontaneous ? order.desiredRole : posting.titles?.[language] || requirements.roleTitle || order.jobTitle || '').slice(0, 300);
   // Apprentice, first job or qualified, and the sector: the CV's sections and the letter's plan follow it.
   const kind = candidateType({ profile, postingTitle: title || order.jobTitle, postingText });
   // The tailored ATS CV needs only the profile and the requirements: it runs
@@ -285,14 +291,14 @@ export async function buildDraft(ctx) {
   const candidateSources = sourceCitations({ cv: cvText, answers: Object.keys(answers).length ? JSON.stringify(answers) : '', notes: candidateNotes,
     corrections: Object.keys(edited.overrides).length ? JSON.stringify(edited.overrides) : '',
     ...(candidateEvidenceText ? { evidenceAtoms: candidateEvidenceText } : {}) });
-  const matchRaw = reuseQualifiedMatch ? qualification.match : await codex({
+  const matchRaw = spontaneous ? null : reuseQualifiedMatch ? qualification.match : await codex({
     prompt: codexPrompt(matchSystemPrompt(locale), matchUserText({
       profile, requirements, answers, candidateNotes, postingExcerpt: postingText, candidateSourceExcerpts: candidateSources.excerpts, candidateEvidenceAtoms,
     })),
     schema: citationSchema(MATCH_SCHEMA, 'matches', 'evidence', candidateSources),
     timeoutMs: CODEX_TIMEOUT_MS,
   });
-  const match = guardMobilityMatch(requirements, sanitizeMatch(resolveCitations(matchRaw, 'matches', 'evidence', candidateSources), requirements.requirements.length, evidenceText),
+  const match = spontaneous ? spontaneousMatch() : guardMobilityMatch(requirements, sanitizeMatch(resolveCitations(matchRaw, 'matches', 'evidence', candidateSources), requirements.requirements.length, evidenceText),
     { profile, sourceText: candidateSourceText, answers, memory: flow?.questionAnswers || {}, locale });
   let requiredDocuments = requiredDocumentsFromRequirements(requirements);
   // A document the posting requires is uploaded, not asked about (owner decision 2026-10-08): «do you hold the
@@ -322,7 +328,8 @@ export async function buildDraft(ctx) {
   const factSources = {
     text: cvText.slice(0, MAX_SOURCE_CHARS),
     posting: postingText.slice(0, MAX_SOURCE_CHARS),
-    order: [order.jobTitle, order.companyName, identity.name, identity.email, identity.phone].join('\n'),
+    order: [order.jobTitle, order.companyName, identity.name, identity.email, identity.phone,
+      ...(spontaneous ? [order.desiredRole, order.desiredArea].filter(Boolean) : [])].join('\n'),
     // The title also as the letter prints it (protected space, an apprenticeship's subject): a name quoted
     // whole, never words that back a job title the candidate claims («tirocinio», «posto»).
     titles: printedTitles(language, title, kind.type).join('\n'),
@@ -347,7 +354,7 @@ export async function buildDraft(ctx) {
    */
   const writeDocuments = async (findings = [], timeoutMs = CODEX_TIMEOUT_MS, styleFindings = []) => {
     const written = sanitizeDocuments(await codex({
-      prompt: codexPrompt(documentsSystemPrompt(language), documentsUserText({
+      prompt: codexPrompt(documentsSystemPrompt(language, { spontaneous }), documentsUserText({
         candidateName: identity.name,
         candidateType: kind.type,
         profile,
@@ -364,6 +371,7 @@ export async function buildDraft(ctx) {
           applicationInstructions: requirements.applicationInstructions,
         },
         postingExcerpt: postingText.slice(0, MAX_POSTING_EXCERPT),
+        ...(spontaneous ? { spontaneous: { desiredRole: order.desiredRole, desiredArea: order.desiredArea || '' } } : {}),
         language,
         factCheckFindings: findings,
         styleFindings,

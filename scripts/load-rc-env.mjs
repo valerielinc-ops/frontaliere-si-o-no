@@ -198,6 +198,10 @@ export const RC_TO_ENV = {
   DECISION_USE_PORTAL_PAGE:       ['DECISION_USE_PORTAL_PAGE'],
   DECISION_USE_INBOX:             ['DECISION_USE_INBOX'],
   DECISION_USE_CRAWLER:           ['DECISION_USE_CRAWLER'],
+  // Crawler use: the tasks asked of the model (comma list of spontaneous, closed, language, category, crossborder;
+  // default empty) and the calls per process (default 200). scripts/lib/job-classifier.mjs.
+  DECISION_CRAWLER_TASKS:         ['DECISION_CRAWLER_TASKS'],
+  DECISION_CRAWLER_MAX_CALLS:     ['DECISION_CRAWLER_MAX_CALLS'],
   NEWSLETTER_SECRET:              ['NEWSLETTER_SECRET'],
   NEWSLETTER_FROM:                ['NEWSLETTER_FROM'],
   // Weekly newsletter perf switches (perf-plan email senders). All optional; absent =
@@ -747,6 +751,8 @@ export const PLAIN_WORD_RC_KEYS = new Set([
   'DECISION_USE_PORTAL_PAGE',
   'DECISION_USE_INBOX',
   'DECISION_USE_CRAWLER',
+  // A word list («closed,language»): masked, each of those words would read `***` in every log.
+  'DECISION_CRAWLER_TASKS',
   'TIKTOK_VIDEO_CREATIVE_MODE',
   'SOCIAL_EXPLAINER_VOICE_PROVIDER',
   // Rollout words of the job-alert perf switches (`shadow`, `manifest`): masking

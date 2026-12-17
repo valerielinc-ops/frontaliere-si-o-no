@@ -66561,7 +66561,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "servicetechniker-in-region-mittelbunden-engadin-tessin-v-zug-malans-9be82af4"
@@ -66587,7 +66586,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "translationHoldSince": "2026-12-16T21:28:23.966Z"
+      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
     },
     {
       "id": "seco-jobroom-9df6e8ff-6c94-42d1-b7c0-3eb09e84a728",
@@ -105613,7 +105612,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-collardi-visp-bfc74e8a"
@@ -105639,7 +105637,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-16T21:28:23.966Z"
+      "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
     },
     {
       "id": "seco-jobroom-bfd34c24-3e54-44ac-8516-828b01403e08",
@@ -175392,7 +175390,6 @@
       "validThrough": "2027-01-12T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
           "elektriker-in-collardi-visp-5e6f82e8"
