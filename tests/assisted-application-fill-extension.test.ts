@@ -649,6 +649,8 @@ describe('fill extension: JOIN steps', () => {
       <label for="web">Website</label><input id="web">
       <label for="pf">Il tuo portfolio</label><input id="pf">
       <label for="pub">Publications</label><input id="pub">
+      <label for="pubde">Veröffentlichungen</label><input id="pubde">
+      <label for="pubae">Veroeffentlichungen</label><input id="pubae">
       <label for="cw">Company website</label><input id="cw">
     </form>`, 'https://careers.example.ch/annunci-lavoro/apply');
     const links = { github: 'https://github.com/maria-rossi', website: 'https://mariarossi.example', publications: 'https://orcid.org/0000-0001' };
@@ -658,6 +660,8 @@ describe('fill extension: JOIN steps', () => {
     expect(value('web')).toBe(links.website);
     expect(value('pf')).toBe(links.website);
     expect(value('pub')).toBe(links.publications);
+    expect(value('pubde')).toBe(links.publications);
+    expect(value('pubae')).toBe(links.publications);
     expect(value('cw')).toBeFalsy();
     expect(value('gh', kit)).toBeFalsy();
   });
