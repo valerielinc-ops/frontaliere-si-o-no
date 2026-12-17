@@ -168,6 +168,7 @@ const SOURCE_RECOVERABLE_CODES = new Set([
   'previous_file_removal_unconfirmed',
   'previous_file_replacement_unavailable',
   'portal_required_fields_unfilled',
+  'portal_field_value_mismatch',
   'portal_final_form_unbound',
   'posting_unbound',
   'portal_reader_failed',

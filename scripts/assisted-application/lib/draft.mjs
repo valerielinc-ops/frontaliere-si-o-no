@@ -111,7 +111,7 @@ const PORTAL_PRE_READ_HANDOFFS = new Set([
   'account_application_history_uncertain', 'account_recovery_timeout', 'account_recovery_rejected',
   'application_form_unreadable', 'application_region_unsupported', 'application_stage_unknown',
   'captcha_present', 'cookie_preferences_unresolved', 'cv_upload_failed', 'planner_unavailable',
-  'portal_choice_not_registered', 'portal_final_form_unbound', 'portal_needs_candidate',
+  'portal_choice_not_registered', 'portal_field_value_mismatch', 'portal_final_form_unbound', 'portal_needs_candidate',
   'portal_question_reduction', 'portal_reader_failed', 'portal_required_fields_unfilled',
   'portal_required_file_unhandled', 'posting_closed', 'posting_mismatch',
   'privacy_not_accepted', 'profile_section_row_fill_failed', 'profile_section_row_incomplete',

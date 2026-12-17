@@ -456,6 +456,43 @@ async function requestAdmin(
   return data as Record<string, unknown>;
 }
 
+export interface AssistedApplicationFieldFailure {
+  host: string;
+  control: string;
+  label: string;
+  cause: string;
+  count: number;
+  lastAt: number;
+}
+
+export interface AssistedApplicationFieldMethodNote {
+  host: string;
+  control: string;
+  method: string;
+  ok: number;
+  fail: number;
+}
+
+export interface AssistedApplicationFieldMemory {
+  failures: AssistedApplicationFieldFailure[];
+  notes: AssistedApplicationFieldMethodNote[];
+  partial: boolean;
+}
+
+/** The runner's notes on the portals' controls: the failing-field queue (most frequent first) and which method kept the value. */
+export async function fetchAssistedApplicationFieldMemory(
+  user: AuthLike | null | undefined,
+): Promise<AssistedApplicationFieldMemory> {
+  const url = new URL(ASSISTED_APPLICATION_ADMIN_ENDPOINT);
+  url.searchParams.set('view', 'fieldMemory');
+  const data = await requestAdmin(user, { method: 'GET', url: url.toString() });
+  return {
+    failures: Array.isArray(data.failures) ? data.failures as AssistedApplicationFieldFailure[] : [],
+    notes: Array.isArray(data.notes) ? data.notes as AssistedApplicationFieldMethodNote[] : [],
+    partial: data.partial === true,
+  };
+}
+
 /** Everything the admin section renders: the queue (newest orders first) and the renderer's last self-check. */
 export async function fetchAssistedApplicationAdminData(
   user: AuthLike | null | undefined,

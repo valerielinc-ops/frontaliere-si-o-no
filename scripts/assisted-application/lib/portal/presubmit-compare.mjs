@@ -1,0 +1,251 @@
+/**
+ * The last look before the final button: for every field the runner filled on this page, the value it wanted against
+ * the value the page shows now.
+ *
+ * Until now the runner only checked that required fields were not EMPTY. Here a field can also be filled with
+ * something else (a date the portal read the other way round, a menu on another option, a box left unticked). The
+ * comparison normalizes what portals change on their own: spaces, case, accents and punctuation, date and phone
+ * formats, the label of an option against its code, the text a portal cuts at its length limit.
+ *
+ * A difference on a required or sensitive field (contact, dates, permit, pay, consents) is corrected once or twice
+ * with another filling method and compared again; if it stays, the send does not start and the cause is
+ * `portal_field_value_mismatch`. A difference on an optional field is only reported. What cannot be decided (a date
+ * that could be read both ways, an option not in the list read) is reported, never blocking.
+ *
+ * Switch ASSISTED_APPLICATION_PRESUBMIT_COMPARE: "off" (default) does nothing; "shadow" compares and records, changes
+ * nothing, blocks nothing; "on" corrects and blocks. The values wanted live in memory for the run; the findings carry
+ * the question's label (cleaned) and a reason code, never a value.
+ */
+
+import { DEFAULT_METHOD, FIELD_METHODS, methodFamily } from './field-methods.mjs';
+import { cleanQuestionLabel, findSameField } from './field-memory.mjs';
+
+export const PRESUBMIT_COMPARE_KEY = 'ASSISTED_APPLICATION_PRESUBMIT_COMPARE';
+export const PORTAL_FIELD_MISMATCH = 'portal_field_value_mismatch';
+const MODES = new Set(['off', 'shadow', 'on']);
+/** Rounds of «correct with another method, compare again» before the send is stopped. */
+export const MAX_CORRECTION_ROUNDS = 2;
+
+export function presubmitCompareMode(env = process.env) {
+  const value = String(env?.[PRESUBMIT_COMPARE_KEY] || 'off').trim().toLowerCase();
+  return MODES.has(value) ? value : 'off';
+}
+
+const squash = (value) => String(value ?? '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
+/** Letters and digits only, accents folded: «Via Esempio, 1» = «via esempio 1». */
+const alnum = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+/** 'YYYY-MM-DD', 'YYYY-MM' or '' for the date forms portals show (ISO, 12.05.1990, 12/05/1990, 12-5-1990, 05/1990). */
+export function dateKey(value) {
+  const text = String(value ?? '').trim();
+  let match = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s].*)?$/.exec(text);
+  if (match) return `${match[1]}-${match[2].padStart(2, '0')}-${match[3].padStart(2, '0')}`;
+  match = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/.exec(text);
+  if (match) return `${match[3]}-${match[2].padStart(2, '0')}-${match[1].padStart(2, '0')}`;
+  match = /^(\d{4})-(\d{1,2})$/.exec(text);
+  if (match) return `${match[1]}-${match[2].padStart(2, '0')}`;
+  match = /^(\d{1,2})[./-](\d{4})$/.exec(text);
+  if (match) return `${match[2]}-${match[1].padStart(2, '0')}`;
+  return '';
+}
+
+/** The same date with day and month read the other way, when both could be either; '' otherwise. */
+const swappedDate = (key) => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
+  if (!match || Number(match[2]) > 12 || Number(match[3]) > 12 || match[2] === match[3]) return '';
+  return `${match[1]}-${match[3]}-${match[2]}`;
+};
+
+/** Digits of a phone number without the international prefix marker and the national zero. */
+export function phoneDigits(value) {
+  let digits = String(value ?? '').replace(/\D/g, '');
+  if (digits.startsWith('00')) digits = digits.slice(2);
+  else if (digits.startsWith('0')) digits = digits.slice(1);
+  return digits;
+}
+
+const phonesMatch = (a, b) => {
+  const left = phoneDigits(a);
+  const right = phoneDigits(b);
+  if (!left || !right) return false;
+  if (left === right) return true;
+  const [short, long] = left.length <= right.length ? [left, right] : [right, left];
+  return short.length >= 7 && long.endsWith(short);
+};
+
+const SENSITIVE_LABEL = /e-?mail|phone|telefon|cellul|mobile|handy|natel|birth|geburt|nascita|naissance|nationalit|nazional|permit|permesso|bewilligung|autorisation|salary|salari|gehalt|lohn|iban|\bahv\b|\bavs\b|address|indirizzo|adresse|stra(?:ss|ß)e|postal|\bplz\b|\bcap\b|consent|consenso|zustimm|einwillig|privacy|datenschutz/i;
+const DATE_LABEL = /date|datum|\bdata\b|geburt|nascita|naissance|birth/i;
+const PHONE_LABEL = /phone|telefon|cellul|mobile|handy|natel/i;
+
+/** A required field, or one of the kinds a wrong value costs the candidate dearly. */
+export function isSensitiveEntry(entry) {
+  return entry.required
+    || ['email', 'tel', 'date'].includes(entry.inputType)
+    || (entry.kind === 'checkbox' && entry.action === 'check')
+    || SENSITIVE_LABEL.test(entry.rawLabel || entry.label);
+}
+
+const resolveOption = (options, text) => {
+  const wanted = alnum(text);
+  if (!wanted) return null;
+  const hit = options.find((option) => alnum(option.label) === wanted || (option.value !== '' && alnum(option.value) === wanted));
+  return hit ? alnum(hit.value !== '' ? hit.value : hit.label) : null;
+};
+
+/**
+ * One field: 'same', 'different' or 'unknown' (cannot be decided from what the page shows).
+ * @returns {{status: 'same'|'different'|'unknown', reason: string}}
+ */
+export function compareEntry(entry, field) {
+  const same = { status: 'same', reason: '' };
+  const different = (reason) => ({ status: 'different', reason });
+  const unknown = (reason) => ({ status: 'unknown', reason });
+  if (entry.kind === 'checkbox') {
+    return Boolean(field.checked) === (entry.action === 'check') ? same : different('choice_differs');
+  }
+  const shown = String(field.value ?? '');
+  const options = entry.options.length ? entry.options : (field.options || []).map((option) => ({ label: String(option?.label ?? option ?? ''), value: String(option?.value ?? '') }));
+  if (!squash(shown)) return different('value_missing');
+
+  if (['select', 'radio', 'listbox', 'combobox'].includes(entry.kind) && options.length) {
+    const wantedOption = resolveOption(options, entry.value);
+    const shownOption = resolveOption(options, shown);
+    if (wantedOption && shownOption) return wantedOption === shownOption ? same : different('option_differs');
+    if (wantedOption && !shownOption) {
+      return alnum(shown).includes(alnum(entry.value)) || alnum(entry.value).includes(alnum(shown)) ? same : unknown('shown_not_in_options');
+    }
+    return unknown('wanted_not_in_options');
+  }
+
+  const dateLike = entry.inputType === 'date' || entry.kind === 'date' || (DATE_LABEL.test(entry.rawLabel || entry.label) && dateKey(entry.value));
+  if (dateLike) {
+    const wantedKey = dateKey(entry.value);
+    const shownKey = dateKey(shown);
+    if (wantedKey && shownKey) {
+      if (wantedKey === shownKey) return same;
+      return swappedDate(wantedKey) === shownKey ? unknown('date_read_both_ways') : different('date_differs');
+    }
+    if (!wantedKey) return unknown('wanted_date_unreadable');
+    return alnum(shown) === alnum(entry.value) ? same : unknown('shown_date_unreadable');
+  }
+
+  if (entry.inputType === 'tel' || PHONE_LABEL.test(entry.rawLabel || entry.label)) {
+    if (phonesMatch(entry.value, shown)) return same;
+    // A phone number the page shows split in prefix and number, or a label that is not a phone: say what we know.
+    return entry.inputType === 'tel' ? different('phone_differs') : unknown('phone_unclear');
+  }
+
+  if (entry.inputType === 'email') return squash(entry.value) === squash(shown) ? same : different('email_differs');
+
+  if (entry.inputType === 'number' || /^(?:numeric|decimal)$/i.test(String(field.inputMode || ''))) {
+    const a = Number(String(entry.value).replace(/[^\d.,-]/g, '').replace(',', '.'));
+    const b = Number(String(shown).replace(/[^\d.,-]/g, '').replace(',', '.'));
+    if (Number.isFinite(a) && Number.isFinite(b)) return a === b ? same : different('number_differs');
+  }
+
+  const wanted = squash(entry.value);
+  const seen = squash(shown);
+  if (wanted === seen || alnum(wanted) === alnum(seen)) return same;
+  // A portal cuts a text at its limit (fill.mjs fitToLength does the same on our side): what it shows begins the wanted text.
+  if (entry.maxLength && wanted.length > entry.maxLength && wanted.startsWith(seen)) return same;
+  // A mask or a suffix the portal adds around the value (a prefix, a unit, a city after the street).
+  const a = alnum(wanted);
+  const b = alnum(seen);
+  if (a && b && (a.includes(b) || b.includes(a))) return same;
+  return different('value_differs');
+}
+
+/**
+ * @param {Array<object>} wantedEntries entries from field-memory afterApply
+ * @param {Array<object>} fields a fresh reading of the page
+ */
+export function compareWanted(wantedEntries, fields) {
+  const blocking = [];
+  const warnings = [];
+  let checked = 0;
+  for (const entry of wantedEntries) {
+    if (!entry.value && entry.kind !== 'checkbox') continue;
+    const field = findSameField(fields, entry);
+    if (!field) continue;
+    checked += 1;
+    const result = compareEntry(entry, field);
+    if (result.status === 'same') continue;
+    const item = { entry, field, reason: result.reason };
+    if (result.status === 'different' && isSensitiveEntry(entry)) blocking.push(item);
+    else warnings.push(item);
+  }
+  return { checked, blocking, warnings };
+}
+
+const publicFinding = (item, values) => ({
+  label: cleanQuestionLabel(item.entry.rawLabel, values) || '(senza etichetta)', reason: item.reason, required: Boolean(item.entry.required),
+});
+
+/** The method to correct a field with at round `round` (1-based): the next ones after the usual, never the one that left the difference. */
+export function correctionMethod(field, round) {
+  const family = methodFamily(field);
+  if (!family) return null;
+  const others = FIELD_METHODS[family].filter((method) => method !== DEFAULT_METHOD[family]);
+  return others[Math.min(round - 1, others.length - 1)];
+}
+
+/**
+ * The comparison before the final button. In "on", corrects and compares again; returns `blocked: true` when a required
+ * or sensitive field still differs, which the caller turns into the stop `portal_field_value_mismatch`.
+ *
+ * @param {{
+ *   mode: string, epoch: number, url: string, memory: ReturnType<import('./field-memory.mjs').createFieldMemory>,
+ *   extract: () => Promise<{fields: object[]}>,
+ *   apply: (fields: object[], actions: object[], methodFor: (field: object) => string|null) => Promise<Array<{fieldId: string, ok: boolean}>>,
+ *   evidence?: object, log?: (line: string) => void,
+ * }} input
+ */
+export async function comparePlannedValues({ mode, epoch, url, memory, extract, apply, evidence = {}, log = () => {} }) {
+  if (mode === 'off') return { blocked: false };
+  const wanted = memory.wantedFor(epoch);
+  if (!wanted.length) return { blocked: false };
+  const values = wanted.map((entry) => entry.value);
+  let snapshot = await extract().catch(() => null);
+  if (!snapshot?.fields) return { blocked: false };
+  let outcome = compareWanted(wanted, snapshot.fields);
+  const firstBlocking = outcome.blocking.map((item) => item.entry);
+  let round = 0;
+  const corrected = new Map(); // `${kind}|${label}` -> method that fixed it
+  while (mode === 'on' && outcome.blocking.length && round < MAX_CORRECTION_ROUNDS) {
+    round += 1;
+    const methods = new Map();
+    const actions = outcome.blocking.map(({ entry, field }) => {
+      const method = correctionMethod(field, round);
+      if (method) methods.set(field.id, method);
+      return { fieldId: field.id, action: entry.action, value: entry.value, source: 'precompare', evidence: '' };
+    });
+    await apply(outcome.blocking.map((item) => item.field), actions, (field) => methods.get(field.id) || null).catch(() => []);
+    for (const { entry, field } of outcome.blocking) corrected.set(`${entry.kind}|${entry.label}`, { method: methods.get(field.id) || '', field });
+    snapshot = await extract().catch(() => snapshot);
+    outcome = compareWanted(wanted, snapshot.fields);
+  }
+  const stillBlocking = new Set(outcome.blocking.map((item) => `${item.entry.kind}|${item.entry.label}`));
+  // What the comparison found teaches the order of methods and fills the work queue.
+  for (const entry of firstBlocking) {
+    const fixed = corrected.get(`${entry.kind}|${entry.label}`);
+    const field = fixed?.field || findSameField(snapshot.fields, entry) || entry;
+    const key = `${entry.kind}|${entry.label}`;
+    memory.noteComparison({ url, field: { ...field, label: entry.rawLabel }, cause: 'value_mismatch' });
+    if (fixed?.method && !stillBlocking.has(key)) memory.noteComparison({ url, field, method: fixed.method, ok: true });
+  }
+  for (const item of outcome.warnings) {
+    memory.noteComparison({ url, field: { ...item.field, label: item.entry.rawLabel }, cause: item.reason === 'value_differs' || item.reason === 'option_differs' ? 'value_differs_optional' : 'value_unclear' });
+  }
+  evidence.presubmitCompare = {
+    mode,
+    checked: outcome.checked,
+    corrected: firstBlocking.length - outcome.blocking.length,
+    blocking: outcome.blocking.map((item) => publicFinding(item, values)),
+    warnings: outcome.warnings.slice(0, 20).map((item) => publicFinding(item, values)),
+  };
+  await memory.flush();
+  if (outcome.blocking.length || outcome.warnings.length) {
+    log(`pre-submit comparison: ${outcome.blocking.length} blocking, ${outcome.warnings.length} reported (${mode})`);
+  }
+  return { blocked: mode === 'on' && outcome.blocking.length > 0, ...evidence.presubmitCompare };
+}

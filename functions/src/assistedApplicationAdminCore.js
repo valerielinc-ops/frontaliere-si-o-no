@@ -38,6 +38,7 @@ import { isUnconfirmedSubmission, submissionRefFor } from './assistedApplication
 import { runAutomationEffect } from './assistedApplicationAutomationEffects.js';
 import { chargeReleasable, closeUnsentCharge, declineHeldCharge, releaseHeldCharge } from './assistedApplicationSubmissionCharge.js';
 import { readRendererCheck } from './assistedApplicationRendererCheck.js';
+import { handleFieldMemoryView } from './assistedApplicationFieldMemoryView.js';
 import { buildSendStats, SEND_STATS_MAX_AGE_DAYS, SEND_STATS_WINDOWS_DAYS } from './assistedApplicationSendStats.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
 import { MAX_CV_IMAGE_INPUT_BYTES, normalizeUploadedCvBuffer } from './lib/imageCvToPdf.js';
@@ -1360,6 +1361,10 @@ export async function handleAssistedApplicationAdmin(req) {
   if (!auth.ok) return { status: auth.status, body: { ok: false, error: auth.error } };
 
   const db = getAdminDb();
+  // The runner's notes on the portals' controls (the failing-field queue): the panel and the fill extension read them here.
+  if (method === 'GET' && boundedString(Array.isArray(req.query?.view) ? req.query.view[0] : req.query?.view, 40) === 'fieldMemory') {
+    return await handleFieldMemoryView(db).catch((error) => transitionErrorResponse(error));
+  }
   try {
     if (method === 'GET' && boundedString(Array.isArray(req.query?.view) ? req.query.view[0] : req.query?.view, 40) === 'sendStats') {
       const refresh = String(Array.isArray(req.query?.refresh) ? req.query.refresh[0] : req.query?.refresh || '') === '1';
