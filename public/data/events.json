@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T19:31:19.800Z",
+  "generatedAt": "2026-12-17T01:27:19.566Z",
   "totalEvents": 20972,
   "events": [
     {
@@ -591504,7 +591504,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Martigny, la Galerie du Bourg ospita un’esposizione che accosta sculture in pietra e vetrate artistiche. Le sculture sono di Gaby Duc, mentre i vetri sono di Gérald Antonin.",
+      "descriptionByLocale": {
+        "it": "A Martigny, la Galerie du Bourg ospita un’esposizione che accosta sculture in pietra e vetrate artistiche. Le sculture sono di Gaby Duc, mentre i vetri sono di Gérald Antonin.",
+        "en": "At the Galerie du Bourg in Martigny, an exhibition brings together stone sculpture and stained glass. Gaby Duc is represented by stone sculptures, while Gérald Antonin contributes stained-glass works.",
+        "de": "In der Galerie du Bourg in Martigny ist eine Ausstellung mit Steinskulpturen und Glasmalereien zu sehen. Die Skulpturen stammen von Gaby Duc, die Glasmalereien von Gérald Antonin.",
+        "fr": "À Martigny, la Galerie du Bourg accueille une exposition associant sculpture sur pierre et vitrail. Les sculptures sont de Gaby Duc, tandis que les vitraux sont de Gérald Antonin."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Aj8wjYB",
@@ -629473,7 +629481,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Bar Venezia, l’appuntamento ricorrente propone musica, ballo e cocktail. È un’occasione dedicata alla festa e al divertimento.",
+      "descriptionByLocale": {
+        "it": "Al Bar Venezia, l’appuntamento ricorrente propone musica, ballo e cocktail. È un’occasione dedicata alla festa e al divertimento.",
+        "en": "Bar Venezia hosts a recurring event featuring music, dancing, and cocktails. It is centered on celebration and enjoyment.",
+        "de": "In der Bar Venezia gehören Musik, Tanz und Cocktails zum wiederkehrenden Angebot. Die Veranstaltung ist dem Feiern und Geniessen gewidmet.",
+        "fr": "Au Bar Venezia, ce rendez-vous récurrent associe musique, danse et cocktails. L’événement est consacré à la fête et au plaisir."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:fete-fin-annee-secheron",
@@ -645009,7 +645025,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro a Berna segue un percorso tra bar rivolto a persone single, per favorire conoscenze con altri partecipanti della zona. I partecipanti vengono suddivisi in piccoli gruppi che si spostano tra diverse tappe e incontrano nuove persone durante la serata.",
+      "descriptionByLocale": {
+        "it": "L’incontro a Berna segue un percorso tra bar rivolto a persone single, per favorire conoscenze con altri partecipanti della zona. I partecipanti vengono suddivisi in piccoli gruppi che si spostano tra diverse tappe e incontrano nuove persone durante la serata.",
+        "en": "In Bern, the gathering follows a bar-hopping format for singles interested in meeting people from the surrounding area away from dating platforms. Participants are placed in small groups and move among different venues, meeting additional people as the evening progresses.",
+        "de": "Die Veranstaltung in Bern ist als Rundgang durch Bars angelegt und richtet sich an Singles, die Menschen aus der Umgebung außerhalb von Dating-Apps kennenlernen möchten. Die Teilnehmenden bilden kleine Gruppen und wechseln zwischen verschiedenen Lokalen, sodass sie im Verlauf des Abends weitere Personen kennenlernen können.",
+        "fr": "À Berne, cette rencontre suit un parcours de bars destiné aux célibataires qui souhaitent faire connaissance avec des personnes des environs en dehors des applications de rencontre. Les participants sont répartis en petits groupes qui passent d’un établissement à l’autre, avec de nouvelles rencontres possibles au fil des étapes."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Awej9aH",
@@ -647542,7 +647566,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Gallus Pub si svolge un appuntamento di karaoke. L’iniziativa ricorre periodicamente.",
+      "descriptionByLocale": {
+        "it": "Al Gallus Pub si svolge un appuntamento di karaoke. L’iniziativa ricorre periodicamente.",
+        "en": "Karaoke takes place at Gallus Pub. The event recurs regularly.",
+        "de": "Im Gallus Pub findet ein Karaokeabend statt. Die Veranstaltung wird regelmäßig wiederholt.",
+        "fr": "Le Gallus Pub accueille une séance de karaoké. Cet événement revient régulièrement."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AjcbrqL",
@@ -652088,7 +652120,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento di musica da festa si svolge al Turbine Theater, a Langnau am Albis. DJ Richi è indicato come interprete.",
+      "descriptionByLocale": {
+        "it": "L’evento di musica da festa si svolge al Turbine Theater, a Langnau am Albis. DJ Richi è indicato come interprete.",
+        "en": "This party-music event takes place at the Turbine Theater in Langnau am Albis. DJ Richi is listed as the performer.",
+        "de": "Die Partyveranstaltung findet im Turbine Theater in Langnau am Albis statt. DJ Richi ist als auftretender Künstler angegeben.",
+        "fr": "Cet événement de musique festive se déroule au Turbine Theater, à Langnau am Albis. DJ Richi est indiqué comme interprète."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:b1806fa714654e19a3833f31da05e94c",
@@ -681547,7 +681587,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Temus club; comune: Agno; cantone: TI; categoria: musica; data: 2027-01-02; ora: 22:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Temus club; comune: Agno; cantone: TI; categoria: musica; data: 2027-01-02; ora: 22:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Temus club; municipality: Agno; canton: TI; category: musica; date: 2027-01-02; time: 22:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Temus club; gemeinde: Agno; kanton: TI; kategorie: musica; datum: 2027-01-02; uhrzeit: 22:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Temus club; commune: Agno; canton: TI; catégorie: musica; date: 2027-01-02; heure: 22:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A1HNpmt",
@@ -683690,7 +683738,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Museo in erba di Lugano si svolge un atelier per bambini dedicato alla composizione creativa. I partecipanti combinano lettere e numeri per realizzare opere non convenzionali.",
+      "descriptionByLocale": {
+        "it": "Al Museo in erba di Lugano si svolge un atelier per bambini dedicato alla composizione creativa. I partecipanti combinano lettere e numeri per realizzare opere non convenzionali.",
+        "en": "Museo in erba in Lugano hosts a children's workshop focused on creative composition. Participants combine letters and numbers to make unconventional works.",
+        "de": "Im Museo in erba in Lugano findet ein Atelier für Kinder statt, bei dem kreatives Gestalten im Mittelpunkt steht. Die Teilnehmenden verbinden Buchstaben und Zahlen zu ungewöhnlichen Werken.",
+        "fr": "Le Museo in erba, à Lugano, accueille un atelier pour enfants consacré à la création. Les participants associent lettres et chiffres pour réaliser des œuvres qui sortent des formes habituelles."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ATRJKkZ",
@@ -862110,7 +862166,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Monthey, l’evento è dedicato alla danza urbana e riunisce artisti provenienti da vari paesi europei. Il programma comprende sfide di danza, laboratori rivolti a persone di ogni età e presentazioni di compagnie di danza.",
+      "descriptionByLocale": {
+        "it": "A Monthey, l’evento è dedicato alla danza urbana e riunisce artisti provenienti da vari paesi europei. Il programma comprende sfide di danza, laboratori rivolti a persone di ogni età e presentazioni di compagnie di danza.",
+        "en": "In Monthey, the programme focuses on urban dance and brings together artists from several European countries. It includes dance contests, workshops for people of all ages and performances by dance groups.",
+        "de": "In Monthey steht die urbane Tanzszene im Mittelpunkt; Künstlerinnen und Künstler aus mehreren europäischen Ländern kommen zusammen. Zum Programm gehören Tanzwettbewerbe, Workshops für verschiedene Altersgruppen und Auftritte von Tanzensembles.",
+        "fr": "À Monthey, la programmation se concentre sur la danse urbaine et rassemble des artistes de plusieurs pays européens. Elle comprend des concours de danse, des ateliers pour tous les âges et des prestations de groupes de danse."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AdG97aY",
