@@ -627,7 +627,7 @@ export async function submitApplication(ctx) {
     });
     // What the follow-ups (7 and 14 days) need and the record of what left; agent.mjs
     // stores them, they never reach the automation event.
-    return { type: 'submit_succeeded', channel: 'email', ...(receiptId ? { receiptId } : {}), followup: { to, subject: payload.subject, messageId: threadMessageId, sentAt: nowMs }, sent: sentRecord };
+    return { type: 'submit_succeeded', channel: 'email', ...(receiptId ? { receiptId } : {}), followup: { to, subject: payload.subject, messageId: threadMessageId, requestedMessageId: messageId, sentAt: nowMs }, sent: sentRecord };
   }
 
   // Portal, wave 1 (no account): the runner fills and submits; CAPTCHA, login

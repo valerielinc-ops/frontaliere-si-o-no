@@ -20,6 +20,7 @@
  */
 
 import { ASSISTED_APPLICATIONS_COLLECTION, FOLLOWUP_DOC_ID } from './assistedApplicationConstants.js';
+import { recordOutboundMail } from './assistedApplicationOutboundMail.js';
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
 export const FOLLOWUP_DAYS = [7, 14];
@@ -42,7 +43,9 @@ export function followupDueAt(submittedAt, n) {
  * Called by the runner when the e-mail application left: follow-up 1 at day 7.
  * The order mirrors the next due time (`followupDueAt`) for the sweep's query.
  */
-export async function scheduleFollowups(db, orderId, { to, subject, messageId, sentAt }) {
+export async function scheduleFollowups(db, orderId, { to, subject, messageId, requestedMessageId, sentAt }) {
+  // What the mail was sent as (its Message-ID is the provider's when we could not set it): the employer's reply is tied to the order by it.
+  await recordOutboundMail(db, orderId, { messageIds: [messageId, requestedMessageId], to, subject, at: sentAt });
   const ref = followupRefFor(db, orderId);
   const dueAt = followupDueAt(sentAt, 1);
   let created = false;

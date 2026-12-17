@@ -170,6 +170,7 @@ import { handleBilingualCvDownload } from './src/bilingualCvGeneration.js';
 import {
   handleAssistedApplicationInbound,
   processAssistedApplicationInbound,
+  forwardUnmatchedInbound,
   runAssistedApplicationInboundForwardSweep,
   readMailerooOutboundMessage,
 } from './src/assistedApplicationInbound.js';
@@ -3942,6 +3943,25 @@ export const processAssistedApplicationInboundMessage = onDocumentCreated(
       runEffect: (context) => runAutomationEffect(context),
     });
     if (!result.skipped) console.log('[processAssistedApplicationInboundMessage]', result.category, result.forwarded);
+  },
+);
+
+// A message on a candidate's own address that two or more of their orders could own
+// (assistedApplicationInboundMatch.js): forwarded to the candidate as it is, then it
+// waits in the queue «da abbinare» of the panel. Nothing else changes by itself.
+export const processAssistedApplicationUnmatchedMessage = onDocumentCreated(
+  { region: 'europe-west6', document: 'assisted_application_unmatched_mail/{messageId}', memory: '512MiB', timeoutSeconds: 120 },
+  async (event) => {
+    await bridgeEmailCascadeCredentialsToEnv();
+    const result = await forwardUnmatchedInbound({
+      db: getAdminDb(),
+      bucket: getAssistedApplicationStorage().bucket(ASSISTED_APPLICATION_STORAGE_BUCKET),
+      messageId: event.params.messageId,
+      runKey: await getRemoteConfigValue('ASSISTED_APPLICATION_RUN_KEY'),
+      sendCascade: (emails, options) => sendAssistedApplicationCascade(emails, options),
+    });
+    // A definite rejection is retried by the sweep below (same limits as an order's message).
+    if (!result.skipped) console.log('[processAssistedApplicationUnmatchedMessage]', result.forwarded);
   },
 );
 
