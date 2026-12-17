@@ -44,7 +44,9 @@ async function main() {
 
   // writeJobsCrawlerSlice always writes the file (empty array clears the slice
   // when the last live ad expires — keeps the slice authoritative, not stale).
-  writeJobsCrawlerSlice(PUBLISHER_SOURCE_KEY, records);
+  // Not a crawl: a paid ad titled like a spontaneous application is the
+  // advertiser's own listing, so it stays out of the channel diversion.
+  writeJobsCrawlerSlice(PUBLISHER_SOURCE_KEY, records, { divertSpontaneous: false });
 
   // Stamp each projected ad with its public URL + projection timestamp so the
   // publisher dashboard can distinguish "In revisione" (live but not yet picked
