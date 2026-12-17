@@ -15,6 +15,8 @@ import path from 'node:path';
 import { guardMobilityMatch } from '../../../functions/src/lib/mobilityRequirements.js';
 import { sourceCitations, citationSchema, resolveCitations } from '../../../functions/src/lib/sourceCitations.js';
 import { repairApplicationDocuments } from './fact-repair.mjs';
+import { previousApplicationTexts } from './style-lint.mjs';
+import { lintStyle, styleLintMode, styleLintPass } from '../../../functions/src/assistedApplicationStyleLint.js';
 import { pdfRendererMode, renderLetterPdf } from '../../../functions/src/assistedApplicationPdfRenderer.js';
 import {
   applicationEmailText,
@@ -111,7 +113,7 @@ const PORTAL_PRE_READ_HANDOFFS = new Set([
   'account_application_history_uncertain', 'account_recovery_timeout', 'account_recovery_rejected',
   'application_form_unreadable', 'application_region_unsupported', 'application_stage_unknown',
   'captcha_present', 'cookie_preferences_unresolved', 'cv_upload_failed', 'planner_unavailable',
-  'portal_choice_not_registered', 'portal_final_form_unbound', 'portal_needs_candidate',
+  'portal_choice_not_registered', 'portal_field_value_mismatch', 'portal_final_form_unbound', 'portal_needs_candidate',
   'portal_question_reduction', 'portal_reader_failed', 'portal_required_fields_unfilled',
   'portal_required_file_unhandled', 'posting_closed', 'posting_mismatch',
   'privacy_not_accepted', 'profile_section_row_fill_failed', 'profile_section_row_incomplete',
@@ -343,7 +345,7 @@ export async function buildDraft(ctx) {
    * The letter, the e-mail and the two short texts, as the fact gate reads them. `findings`: what the gate
    * did not find in the version before, for the one repair.
    */
-  const writeDocuments = async (findings = [], timeoutMs = CODEX_TIMEOUT_MS) => {
+  const writeDocuments = async (findings = [], timeoutMs = CODEX_TIMEOUT_MS, styleFindings = []) => {
     const written = sanitizeDocuments(await codex({
       prompt: codexPrompt(documentsSystemPrompt(language), documentsUserText({
         candidateName: identity.name,
@@ -364,6 +366,7 @@ export async function buildDraft(ctx) {
         postingExcerpt: postingText.slice(0, MAX_POSTING_EXCERPT),
         language,
         factCheckFindings: findings,
+        styleFindings,
         candidateEvidenceAtoms,
         candidateLinkPages: linkPages.pages,
       })),
@@ -416,6 +419,28 @@ export async function buildDraft(ctx) {
     texts = repaired;
     factRepair = { ...factRepair, after: 0, removed: repaired.removed, method: 'verified_paragraphs' };
     log('fact repair', 'unverified claims removed; full fact gate passed');
+  }
+  // Machine-like phrases (ASSISTED_APPLICATION_STYLE_LINT, off by default): advisory, never blocks. One rewrite at
+  // most, kept only when it has fewer findings and the fact gate still passes it; any failure keeps the first.
+  let styleLint = null;
+  const styleMode = styleLintMode();
+  if (styleMode !== 'off' && texts.factCheck.ok && !factRepair?.method) {
+    const previousTexts = await previousApplicationTexts({ db, order, orderId });
+    const issuesOf = (version) => lintStyle({
+      texts: { coverLetter: version.letterBody, emailBody: version.documents.emailBody,
+        motivationShort: version.documents.motivationShort, whyCompany: version.documents.whyCompany },
+      language, previous: previousTexts,
+    }).issues;
+    const pass = await styleLintPass({
+      mode: styleMode,
+      current: texts,
+      issuesOf,
+      rewrite: (issues) => writeDocuments([], REPAIR_TIMEOUT_MS, issues),
+      acceptable: (version) => version.factCheck.ok,
+    });
+    texts = pass.version;
+    styleLint = pass.report;
+    if (styleLint) log('style lint', `${styleLint.mode} ${styleLint.found} → ${styleLint.after ?? '-'}${styleLint.rewritten ? ' rewritten' : ''}`);
   }
   const { documents, letterBody, emailSubject, factCheck } = texts;
   const letterAddress = letterAddressOf(posting, contactPerson);
@@ -734,6 +759,8 @@ export async function buildDraft(ctx) {
     factCheck: { ...factCheck, basis: cvMethod },
     // The one repair of the texts, when the gate asked for it: its warnings before and after.
     ...(factRepair ? { factRepair } : {}),
+    // The advisory style check: counts per kind, never the text.
+    ...(styleLint ? { styleLint } : {}),
     factSources,
     coverLetterPdfKey: pdfKey,
     ats,

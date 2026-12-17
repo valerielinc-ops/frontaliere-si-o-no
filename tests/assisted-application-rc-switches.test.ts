@@ -98,6 +98,9 @@ describe('the table of the switches', () => {
     expect([...PLAIN_WORD_RC_KEYS].sort()).toEqual([
       ...keys,
       'APPLICATION_CONTACTS',
+      'ASSISTED_APPLICATION_FIELD_MEMORY',
+      'ASSISTED_APPLICATION_PRESUBMIT_COMPARE',
+      'ASSISTED_APPLICATION_STYLE_LINT',
       'DECISION_USE_PORTAL_PAGE',
       'DECISION_USE_INBOX',
       'DECISION_USE_CRAWLER',

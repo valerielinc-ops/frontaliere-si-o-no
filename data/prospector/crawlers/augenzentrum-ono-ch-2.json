@@ -1,0 +1,27 @@
+{
+  "companyKey": "augenzentrum-ono-ch-2",
+  "companyName": "Augenzentrum ONO AG",
+  "companyHost": "augenzentrum-ono.ch",
+  "verifiedEmployerDomain": "augenzentrum-ono.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.augenzentrum-ono.ch/offene-stellen/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 9,
+  "sampleTitles": [
+    "Facharzt/-ärztin für Dermatologie & Venerologie",
+    "Orthoptist/in",
+    "Facharzt/-ärztin für Ophthalmologie, spez. Ophthalmochirurgie",
+    "Assistenzarzt/-ärztin Ophthalmologie",
+    "Facharzt/-ärztin für Anästhesie"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-17T12:41:56.115Z",
+  "candidateKey": "augenzentrum-ono@wattwil"
+}

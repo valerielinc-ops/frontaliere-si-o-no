@@ -88,6 +88,8 @@ export interface EmployerApplicationsCoverage {
 export interface EmployerEventsCoverage {
   source?: string | null;
   status?: string;
+  /** Company-level attribution state; global residuals make un-attributed companies unknown. */
+  companyStatus?: string;
   /**
    * Whether the observed counts are provably free of technical duplicates.
    * `status: 'available'` is the only value that proves it; anything else —

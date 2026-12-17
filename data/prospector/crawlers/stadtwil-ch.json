@@ -1,0 +1,25 @@
+{
+  "companyKey": "stadtwil-ch",
+  "companyName": "Soziale Dienste Stadt Wil",
+  "companyHost": "stadtwil.ch",
+  "verifiedEmployerDomain": "stadtwil.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.stadtwil.ch/topics/arbeiten/arbeiten-fuer-die-stadt-wil/offene-stellen"
+  ],
+  "detailTemplate": "/topics/freizeit/ausfluege/grillstellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Grillplatz Känzeli - Nieselberg",
+    "Grillplatz Klausenhütte - Weidliwald Thurau",
+    "Grillplatz Springbrunnen Nieselberg"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-17T12:46:45.542Z",
+  "candidateKey": "soziale-dienste-stadt-wil"
+}
