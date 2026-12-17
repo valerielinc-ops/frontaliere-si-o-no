@@ -286,7 +286,17 @@ export interface AssistedApplicationAdminOrder {
     chargedAt: number | null;
   } | null;
   authorizedAt?: string | null;
-  duplicatePayment?: boolean;
+  /** What the candidate accepted (`paymentAuthorization.amountCents`), the amount of the single charge. */
+  authorizedAmountCents?: number | null;
+  /** The panel may offer «Addebita»: a held charge of a sent application, held for want of proof only. */
+  chargeReleasable?: boolean;
+  /** A payment taken twice: the owner refunds the second one. */
+  duplicatePayment?: {
+    source: string | null;
+    amountCents: number | null;
+    refundable: boolean;
+    refundStatus: string | null;
+  } | null;
   amountTotal: number | null;
   currency: string;
   paidAt: string | null;
@@ -392,6 +402,12 @@ function errorMessage(error: unknown, status: number): string {
     payment_reference_missing: 'Riferimento del pagamento mancante: rimborso non eseguito.',
     already_submitted: 'La candidatura è già stata inviata e non è rimborsabile da questa coda.',
     payment_refund_failed: 'Il provider di pagamento non ha completato il rimborso; nessun dato è stato marcato come rimborsato.',
+    charge_in_progress: 'Un addebito è in corso o con esito incerto: non si chiude da qui. Controlla sul provider di pagamento.',
+    not_pay_later: 'Questo ordine non è un «paga dopo».',
+    not_submitted: 'La candidatura non risulta inviata: non si addebita nulla.',
+    charge_not_held: 'L’addebito non è più trattenuto: ricarica la coda.',
+    charge_not_releasable: 'Questo trattenimento non si risolve con «Addebita»: controlla l’ordine e il provider.',
+    no_duplicate_payment: 'Per questo ordine non risulta un pagamento doppio.',
     invalid_cv_file: 'Il file non è un PDF, DOC o DOCX valido (max 5 MB).',
     reopen_request_conflict: 'La richiesta di riapertura usa un CV diverso da quello già registrato; verifica il file prima di riprovare.',
     reopen_in_progress: 'La sostituzione del CV è già in corso; attendi il controllo del file prima di riprovare.',
@@ -517,6 +533,32 @@ export async function refundAssistedApplication(
   });
 }
 
+/** «Paga dopo», «Addebita»: releases a held charge of an application that went out (idempotent). */
+export async function releaseAssistedApplicationCharge(user: AuthLike | null | undefined, orderId: string): Promise<void> {
+  await requestAdmin(user, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'chargeRelease', orderId }),
+  });
+}
+
+/** «Paga dopo», «Non addebitare»: closes a held charge for good and switches the saved card off (idempotent). */
+export async function declineAssistedApplicationCharge(user: AuthLike | null | undefined, orderId: string): Promise<void> {
+  await requestAdmin(user, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'chargeDecline', orderId }),
+  });
+}
+
+/** Refunds the second payment of an order paid twice (once: the request is recorded before it is sent). */
+export async function refundAssistedApplicationDuplicate(user: AuthLike | null | undefined, orderId: string): Promise<void> {
+  await requestAdmin(user, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'refundDuplicate', orderId }),
+  });
+}
 
 export type AutomationAdminAction =
   | 'automationStart'
@@ -582,6 +624,8 @@ export interface AssistedApplicationSendStatsRow {
   sent: number;
   /** Sent by the robot (portal or e-mail) with no `owner_takeover` in the flow's history. */
   automatic: number;
+  /** Sent by the robot through the employer's portal (`submittedVia: 'portal'`); manual + extension + email + portal + other = sent. */
+  portal: number;
   manual: number;
   extension: number;
   email: number;

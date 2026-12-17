@@ -28,6 +28,7 @@ import {
 import { sendEmailCascade, PROVIDERS, isProviderConfigured } from './emailCascade.js';
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
+  ASSISTED_APPLICATION_PAYMENT_OPTIONS,
   ASSISTED_APPLICATION_PAYMENT_RECOVERY_COLLECTION,
   ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES,
   ASSISTED_APPLICATION_PRICE_EUR_CENTS,
@@ -35,6 +36,8 @@ import {
   isAssistedApplicationOrderActive,
 } from './assistedApplicationConstants.js';
 import { checkAssistedApplicationCv } from './assistedApplicationCvCheck.js';
+import { PAY_LATER_COPY } from './assistedApplicationPaymentCopy.js';
+import { authorizedAmountCents } from './assistedApplicationSubmissionCharge.js';
 import { assistedEmailTracking, conciergeEmailTracking, hasTerminalDeliveryEvidence } from './assistedApplicationEmailEvents.js';
 import { makeMailerooRefOnSent } from './lib/mailerooRef.js';
 import { mintAutologinCode, resolveAutologinPolicy } from './lib/autologinCode.js';
@@ -98,6 +101,10 @@ export const NOTIFICATION_KEYS = Object.freeze({
   ownerMaterialsUploaded: 'owner_materials_uploaded',
   customerSubmitted: 'customer_submitted',
   customerWithdrawn: 'customer_withdrawn',
+  // «Paga dopo»: the three messages about the single charge, each sent once (their own keys, their own state).
+  customerCharged: 'customer_charged',
+  customerChargeFailed: 'customer_charge_failed',
+  customerNotCharged: 'customer_not_charged',
 });
 
 const CUSTOMER_KEYS = new Set([
@@ -107,6 +114,9 @@ const CUSTOMER_KEYS = new Set([
   NOTIFICATION_KEYS.customerMaterialsReceived,
   NOTIFICATION_KEYS.customerSubmitted,
   NOTIFICATION_KEYS.customerWithdrawn,
+  NOTIFICATION_KEYS.customerCharged,
+  NOTIFICATION_KEYS.customerChargeFailed,
+  NOTIFICATION_KEYS.customerNotCharged,
 ]);
 
 function isCustomerAudience(key, audience) {
@@ -320,6 +330,25 @@ function formatPrice(order, locale) {
     return new Intl.NumberFormat(INTL_LOCALE[locale] || 'it-IT', { style: 'currency', currency }).format(cents / 100);
   } catch {
     return `${(cents / 100).toFixed(2)} ${currency}`;
+  }
+}
+
+/** A «paga dopo» order: the card is registered and the fee is charged once, after the application is sent. */
+export function isPayLater(order) {
+  return order?.paymentOption === ASSISTED_APPLICATION_PAYMENT_OPTIONS.ON_SUBMISSION;
+}
+
+/**
+ * What the candidate accepted, never a fixed figure and never the price of a payment made at checkout:
+ * `paymentAuthorization.amountCents`. Without a usable authorization the sentence names «the amount you authorised».
+ */
+function payLaterPrice(order, locale) {
+  const cents = authorizedAmountCents(order);
+  if (cents === null) return (PAY_LATER_COPY[locale] || PAY_LATER_COPY.it).amountFallback;
+  try {
+    return new Intl.NumberFormat(INTL_LOCALE[locale] || 'it-IT', { style: 'currency', currency: 'EUR' }).format(cents / 100);
+  } catch {
+    return `${(cents / 100).toFixed(2)} EUR`;
   }
 }
 
@@ -797,9 +826,14 @@ function orderVars(order, orderId, locale, nowMs) {
     logoUrl: safeHttpsUrl(order?.companyLogo || order?.companyLogoUrl || order?.logoUrl),
     salary,
     contract,
-    price: formatPrice(order, locale),
+    price: isPayLater(order) ? payLaterPrice(order, locale) : formatPrice(order, locale),
     date: formatDate(timestampMillis(order?.submittedAt) || nowMs, locale),
     orderId: String(orderId),
+    // «Paga dopo»: when the candidate accepted, which text, and the charge itself (date and code of the transaction).
+    accepted: formatDate(timestampMillis(order?.paymentAuthorization?.acceptedAt) || timestampMillis(order?.authorizedAt) || nowMs, locale),
+    version: clean(order?.paymentAuthorization?.textVersion, 80),
+    chargedDate: formatDate(timestampMillis(order?.submissionCharge?.chargedAt) || timestampMillis(order?.paidAt) || nowMs, locale),
+    code: clean(order?.sumupTransactionCode || order?.sumupTransactionId, 80),
   };
 }
 
@@ -835,10 +869,35 @@ function footer(copy, vars) {
 const WHATSAPP_CV_STEP = 2;
 
 /**
+ * What a «paga dopo» candidate reads about the charge in the «inviata» e-mail: the receipt when it already went
+ * through, a promise while it is due, a plain word when the owner decides, nothing otherwise. `chargeShown` is true
+ * only when the receipt is in the message: the separate receipt e-mail is then not sent (customer_charged).
+ */
+function payLaterSubmittedBlock(order, vars, pl, { chargeHeld = false } = {}) {
+  const charge = order?.submissionCharge || {};
+  if (order?.paymentStatus === 'paid' && charge.status === 'succeeded' && !charge.duplicate) {
+    const line = fill(vars.code ? pl.submitted.charged : pl.submitted.chargedNoCode, { ...vars, date: vars.chargedDate });
+    return { html: brandInfoCard(pl.submitted.chargedLabel, esc(line)), text: `${pl.submitted.chargedLabel}: ${line}`, chargeShown: true };
+  }
+  if (order?.paymentStatus !== 'authorized') return { html: '', text: '', chargeShown: false };
+  // WhatsApp and post: the candidate sends them, nothing proves they left, the owner decides (assistedApplicationSubmissionCharge.js).
+  const held = chargeHeld || order?.submissionChannel === 'whatsapp' || charge.status === 'held';
+  const line = fill(held ? pl.submitted.held : pl.submitted.pending, vars);
+  return { html: paragraph(esc(line)), text: line, chargeShown: false };
+}
+
+/** Whether the «inviata» e-mail of this order carries the receipt (recorded next to the send, read by the receipt e-mail). */
+export function submittedEmailShowsCharge(order) {
+  return isPayLater(order) && order?.paymentStatus === 'paid' && order?.submissionCharge?.status === 'succeeded' && !order.submissionCharge.duplicate;
+}
+
+/**
  * Build a customer-facing message.
- * @param {'intro'|'recovery'|'reminder'|'received'|'submitted'|'withdrawn'} kind
- * @param {{nowMs?:number, automation?:boolean, reviewUrl?:string, autologin?:object}} [options] reviewUrl: the review page of an
- *   automated order («inviata» only, submittedReviewUrl), where the candidate keeps the documents
+ * @param {'intro'|'recovery'|'reminder'|'received'|'submitted'|'withdrawn'|'charged'|'charge_failed'|'not_charged'} kind
+ *   `charged`, `charge_failed` and `not_charged` exist only for a «paga dopo» order (isPayLater)
+ * @param {{nowMs?:number, automation?:boolean, reviewUrl?:string, autologin?:object, chargeHeld?:boolean}} [options] reviewUrl: the review page of an
+ *   automated order («inviata» only, submittedReviewUrl), where the candidate keeps the documents; chargeHeld: the
+ *   charge of a sent order is held for the owner (WhatsApp, post), so the «inviata» e-mail does not promise it
  * @returns {{subject:string, html:string, text:string, locale:string}}
  */
 export function buildCustomerEmail(kind, order, orderId, {
@@ -846,67 +905,110 @@ export function buildCustomerEmail(kind, order, orderId, {
   automation = false,
   reviewUrl = '',
   autologin = null,
+  chargeHeld = false,
 } = {}) {
   const locale = resolveOrderLocale(order);
   const copy = COPY[locale] || COPY.it;
+  const payLater = isPayLater(order);
+  const pl = payLater ? (PAY_LATER_COPY[locale] || PAY_LATER_COPY.it) : null;
+  if (['charged', 'charge_failed', 'not_charged'].includes(kind) && !payLater) throw new Error(`pay_later_email_for_other_order:${kind}`);
   const vars = orderVars(order, orderId, locale, nowMs);
   const greeting = copy.greeting(clean(order?.applicantName, 80).split(' ')[0] || '');
   const pageUrl = buildAuthenticatedOrderPageUrl(order, orderId, locale, autologin);
   const job = jobBlock(order, copy, vars);
-  const foot = footer(copy, vars);
+  // The data is kept «from the sending or the refund» for a payment at checkout; a registered card has no refund.
+  const foot = footer(payLater ? { ...copy, privacy: pl.privacy } : copy, vars);
   const htmlParts = [paragraph(esc(greeting))];
   const textParts = [greeting];
-  const uploadHtml = () => paragraph(esc(copy.uploadAlt)) + brandButton(pageUrl, copy.uploadCta);
+  const uploadHtml = (alt = copy.uploadAlt) => paragraph(esc(alt)) + brandButton(pageUrl, copy.uploadCta);
   // A WhatsApp application (PastaHR): the «inviata» message is its link and
   // its steps (owner decision 2026-10-03), the candidate sends it from the phone.
   const whatsappUrl = kind === 'submitted' && order?.submissionChannel === 'whatsapp' ? safeHttpsUrl(order?.whatsappApplyUrl) : '';
+  // Section of the «paga dopo» copy that gives the subject, hero and preheader of the three charge messages.
+  let section = null;
+  let chargeShown = false;
+  const payLaterBlock = () => {
+    const block = payLaterSubmittedBlock(order, vars, pl, { chargeHeld });
+    chargeShown = block.chargeShown;
+    if (block.html) { htmlParts.push(block.html); textParts.push(block.text); }
+  };
 
   if (kind === 'intro' || kind === 'recovery') {
-    const lead = kind === 'recovery' ? copy.recoveryLead : copy.introLead;
+    const lead = payLater ? pl.intro.lead : kind === 'recovery' ? copy.recoveryLead : copy.introLead;
     htmlParts.push(paragraph(fillHtml(lead, vars)), job.html);
     textParts.push(fill(lead, vars), job.text);
+    // What was accepted, by whom, under which text: the candidate keeps it in writing.
+    if (payLater) {
+      const auth = `${pl.intro.auth}${vars.version ? ` ${pl.intro.authVersion}` : ''}`;
+      htmlParts.push(brandInfoCard(pl.intro.authLabel, fillHtml(auth, vars)));
+      textParts.push(`${pl.intro.authLabel}\n${fill(auth, vars)}`);
+    }
     htmlParts.push(brandSectionLabel(copy.needLabel), paragraph(esc(copy.needTitle)), brandChecklist(copy.needs));
     textParts.push(copy.needTitle, copy.needs.map((item, index) => `${index + 1}. ${item}`).join('\n'));
     htmlParts.push(brandCallout(`<strong>${esc(copy.replyTitle)}</strong> ${esc(copy.replyBody)}`));
     textParts.push(`${copy.replyTitle} ${copy.replyBody}`);
-    htmlParts.push(uploadHtml());
-    textParts.push(`${copy.uploadAlt}\n${pageUrl}`);
+    const uploadAlt = payLater ? pl.intro.uploadAlt : copy.uploadAlt;
+    htmlParts.push(uploadHtml(uploadAlt));
+    textParts.push(`${uploadAlt}\n${pageUrl}`);
     // With the automated flow on, the promise changes: a draft to approve, 12 h auto-approval.
     // Terms 6.5 of 2026-11-11 apply only when the candidate accepted mandate v3. Concierge children carry the
     // parent service's consent version; the automatic refund guard remains separate in the automation flow.
-    const refundWording = hasNoRefundAfterStartConsent(order)
-      ? copy.refundException
-      : `${automation ? copy.legacyRefundPromiseAuto : copy.legacyRefundPromise} ${copy.legacyRefundException}`;
+    // A «paga dopo» order has nothing to refund: if the application does not go out, nothing is charged.
+    const refundWording = payLater
+      ? pl.intro.notSent
+      : hasNoRefundAfterStartConsent(order)
+        ? copy.refundException
+        : `${automation ? copy.legacyRefundPromiseAuto : copy.legacyRefundPromise} ${copy.legacyRefundException}`;
     const nextBody = `${automation ? copy.nextBodyAuto : copy.nextBody} ${refundWording}`;
     htmlParts.push(brandInfoCard(copy.nextTitle, fillHtml(nextBody, vars)));
     textParts.push(`${copy.nextTitle}\n${fill(nextBody, vars)}`);
-    if (kind === 'recovery') {
+    if (kind === 'recovery' && !payLater) {
       htmlParts.push(paragraph(fillHtml(copy.recoveryOut, vars)));
       textParts.push(fill(copy.recoveryOut, vars));
     }
     htmlParts.push(brandFinePrint(esc(copy.noGuarantee)));
     textParts.push(copy.noGuarantee);
   } else if (kind === 'reminder') {
+    const reminderOut = payLater ? pl.reminderOut : copy.reminderOut;
     htmlParts.push(paragraph(fillHtml(copy.reminderLead, vars)), job.html);
     textParts.push(fill(copy.reminderLead, vars), job.text);
     htmlParts.push(uploadHtml());
     textParts.push(`${copy.uploadAlt}\n${pageUrl}`);
-    htmlParts.push(paragraph(fillHtml(copy.reminderOut, vars)));
-    textParts.push(fill(copy.reminderOut, vars));
+    htmlParts.push(paragraph(fillHtml(reminderOut, vars)));
+    textParts.push(fill(reminderOut, vars));
   } else if (kind === 'received') {
     const receivedLead = automation ? copy.receivedLeadAuto : copy.receivedLead;
     htmlParts.push(paragraph(fillHtml(receivedLead, vars)));
     textParts.push(fill(receivedLead, vars));
   } else if (kind === 'withdrawn') {
     const withdrawnReason = clean(order?.withdrawalReason, 1000);
-    htmlParts.push(paragraph(fillHtml(copy.withdrawnLead, vars)), job.html);
-    textParts.push(fill(copy.withdrawnLead, vars), job.text);
+    const withdrawnLead = payLater ? pl.withdrawn.lead : copy.withdrawnLead;
+    htmlParts.push(paragraph(fillHtml(withdrawnLead, vars)), job.html);
+    textParts.push(fill(withdrawnLead, vars), job.text);
     if (withdrawnReason) {
       htmlParts.push(brandInfoCard(copy.withdrawnReasonLabel, esc(withdrawnReason)));
       textParts.push(`${copy.withdrawnReasonLabel}:\n${withdrawnReason}`);
     }
     htmlParts.push(paragraph(esc(copy.withdrawnNext)));
     textParts.push(copy.withdrawnNext);
+  } else if (kind === 'charged') {
+    section = pl.charged;
+    const rows = [[section.amountLabel, vars.price], [section.dateLabel, vars.chargedDate], ...(vars.code ? [[section.codeLabel, vars.code]] : [])];
+    htmlParts.push(paragraph(fillHtml(section.lead, vars)), job.html);
+    htmlParts.push(brandInfoCard(section.amountLabel, rows.map(([label, value]) => `${esc(label)}: <strong>${esc(value)}</strong>`).join('<br>')));
+    htmlParts.push(paragraph(esc(section.closing)));
+    textParts.push(fill(section.lead, vars), job.text, rows.map(([label, value]) => `${label}: ${value}`).join('\n'), section.closing);
+  } else if (kind === 'charge_failed') {
+    section = pl.chargeFailed;
+    htmlParts.push(paragraph(fillHtml(section.lead, vars)), job.html, paragraph(esc(section.pay)), brandButton(pageUrl, section.cta), paragraph(esc(section.closing)));
+    textParts.push(fill(section.lead, vars), job.text, section.pay, `${section.cta}: ${pageUrl}`, section.closing);
+  } else if (kind === 'not_charged') {
+    // Why the order closed without going out: the order says (the owner's refund of a closed ad, the 30-day wait).
+    section = order?.notChargedReason === 'posting_closed' ? pl.notCharged.postingClosed
+      : order?.notChargedReason === 'candidate_requirements_expired' ? pl.notCharged.expired
+        : pl.notCharged;
+    htmlParts.push(paragraph(fillHtml(section.lead, vars)), job.html);
+    textParts.push(fill(section.lead, vars), job.text);
   } else if (kind === 'submitted' && whatsappUrl) {
     // With the page linked, the candidate sends the CV they choose among their documents there (owner
     // decision 2026-10-03); without it, the step names the CV they gave.
@@ -919,11 +1021,13 @@ export function buildCustomerEmail(kind, order, orderId, {
       htmlParts.push(paragraph(esc(copy.whatsappDocuments)), brandButton(reviewUrl, copy.documentsCta));
       textParts.push(`${copy.whatsappDocuments}\n${copy.documentsCta}: ${reviewUrl}`);
     }
+    if (payLater) payLaterBlock();
     htmlParts.push(paragraph(esc(copy.whatsappNext)), brandFinePrint(esc(copy.noGuarantee)));
     textParts.push(copy.whatsappNext, copy.noGuarantee);
   } else if (kind === 'submitted') {
     htmlParts.push(paragraph(fillHtml(copy.submittedLead, vars)), job.html);
     textParts.push(fill(copy.submittedLead, vars), job.text);
+    if (payLater) payLaterBlock();
     // The page where the documents prepared and sent stay (automated orders).
     if (reviewUrl) {
       htmlParts.push(paragraph(esc(copy.submittedDocuments)), brandButton(reviewUrl, copy.documentsCta));
@@ -942,7 +1046,7 @@ export function buildCustomerEmail(kind, order, orderId, {
     throw new Error(`unknown_assisted_application_email:${kind}`);
   }
 
-  const subjectTemplate = {
+  const subjectTemplate = section ? section.subject : {
     intro: copy.introSubject,
     recovery: copy.recoverySubject,
     reminder: copy.reminderSubject,
@@ -950,6 +1054,13 @@ export function buildCustomerEmail(kind, order, orderId, {
     submitted: whatsappUrl ? copy.whatsappSubject : copy.submittedSubject,
     withdrawn: copy.withdrawnSubject,
   }[kind];
+  const heroTitle = section ? section.hero
+    : payLater && (kind === 'intro' || kind === 'recovery') ? pl.intro.hero
+      : whatsappUrl ? copy.hero.whatsapp : copy.hero[kind];
+  const preheader = section ? section.preheader
+    : payLater && (kind === 'intro' || kind === 'recovery') ? pl.intro.preheader
+      : payLater && kind === 'withdrawn' ? pl.withdrawn.preheader
+        : whatsappUrl ? copy.preheader.whatsapp : copy.preheader[kind];
 
   htmlParts.push(foot.html);
   textParts.push(foot.text);
@@ -957,15 +1068,16 @@ export function buildCustomerEmail(kind, order, orderId, {
     subject: clean(fill(subjectTemplate, vars), 180),
     html: renderBrandedEmail({
       locale,
-      preheader: whatsappUrl ? copy.preheader.whatsapp : copy.preheader[kind],
+      preheader: fill(preheader, vars),
       badge: copy.badge,
-      heroTitle: whatsappUrl ? copy.hero.whatsapp : copy.hero[kind],
+      heroTitle,
       heroSubtitle: `${vars.job} — ${vars.company}`,
       bodyHtml: htmlParts.join(''),
       footerLines: foot.footerLines,
     }),
     text: textParts.join('\n\n'),
     locale,
+    ...(kind === 'submitted' ? { chargeShown } : {}),
   };
 }
 
@@ -1076,6 +1188,8 @@ export function buildOwnerEmail(kind, order, orderId, { nowMs = Date.now(), cust
     : '';
   const jobUrl = safeHttpsUrl(order?.jobUrl);
   const paidAt = timestampMillis(order?.paidAt);
+  // «Paga dopo»: nothing was paid, the owner must not read «pagata» (the amount is the one the candidate accepted).
+  const payLater = isPayLater(order);
   const rows = [
     ['Annuncio', `${vars.job} — ${vars.company}`],
     ['Link annuncio', jobUrl || '—'],
@@ -1083,16 +1197,22 @@ export function buildOwnerEmail(kind, order, orderId, { nowMs = Date.now(), cust
     ['Nome', clean(order?.applicantName, 120) || '—'],
     ['Telefono', clean(order?.applicantPhone, 60) || '—'],
     ['Lingua cliente', locale],
-    ['Pagato', `${vars.price}${paidAt ? ` il ${new Date(paidAt).toISOString().replace('T', ' ').slice(0, 16)} UTC` : ''}`],
+    payLater
+      ? ['Pagamento', `Carta registrata: ${vars.price} una sola volta, dopo l’invio. Non è stato addebitato nulla.`]
+      : ['Pagato', `${vars.price}${paidAt ? ` il ${new Date(paidAt).toISOString().replace('T', ' ').slice(0, 16)} UTC` : ''}`],
     ['CV caricato sul sito', order?.cvStorageKey ? 'sì (scaricalo dalla coda admin)' : 'no'],
     ['Ordine', String(orderId)],
   ];
   const subject = kind === 'materials_uploaded'
     ? `CV caricato — ${vars.job} (${vars.company})`
-    : `Nuova candidatura assistita pagata — ${vars.job} (${vars.company})`;
+    : payLater
+      ? `Nuova candidatura assistita, carta registrata — ${vars.job} (${vars.company})`
+      : `Nuova candidatura assistita pagata — ${vars.job} (${vars.company})`;
   const lead = kind === 'materials_uploaded'
     ? 'Il cliente ha caricato CV e dati dalla pagina dell’ordine. La candidatura è in coda come «Pronta per invio».'
-    : 'Pagamento confermato da Stripe. Al cliente è partita (o sta partendo) l’email da valerie@ con la checklist dei documenti: le sue risposte arrivano nella tua inbox.';
+    : payLater
+      ? 'Carta registrata, nessun addebito: la candidatura si paga una volta sola, dopo l’invio. Al cliente è partita (o sta partendo) l’email da valerie@ con la checklist dei documenti: le sue risposte arrivano nella tua inbox.'
+      : 'Pagamento confermato da Stripe. Al cliente è partita (o sta partendo) l’email da valerie@ con la checklist dei documenti: le sue risposte arrivano nella tua inbox.';
   const todo = kind === 'materials_uploaded'
     ? 'Da fare: scarica il CV dalla coda admin, invia la candidatura e segna «Inviata» (parte in automatico l’email di conferma al cliente).'
     : 'Da fare: quando ricevi i documenti via email, segna «Materiali ricevuti» nella coda admin (ferma il promemoria automatico a 48 h); dopo l’invio segna «Inviata» (parte l’email di conferma al cliente).';
@@ -1105,7 +1225,7 @@ export function buildOwnerEmail(kind, order, orderId, { nowMs = Date.now(), cust
     locale: 'it',
     preheader: lead,
     badge: 'Candidatura assistita · interno',
-    heroTitle: kind === 'materials_uploaded' ? 'CV caricato dal cliente' : 'Nuova candidatura pagata',
+    heroTitle: kind === 'materials_uploaded' ? 'CV caricato dal cliente' : payLater ? 'Nuova candidatura, carta registrata' : 'Nuova candidatura pagata',
     heroSubtitle: `${vars.job} — ${vars.company}`,
     bodyHtml: paragraph(esc(lead))
       + `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;margin:0 0 20px">${htmlRows}</table>`
@@ -1218,7 +1338,8 @@ async function ensureEmailProviders() {
  * @param {(order: object, options?: {autologin?: object|null}) => {subject:string, html:string, text:string}|Promise<{subject:string, html:string, text:string}>} args.build
  * @param {string} [args.recipientOverride] send to this address instead (test mode:
  *   nothing is recorded on the order, so the real send stays possible)
- * @param {object} [args.meta] extra fields recorded next to the send (e.g. variant)
+ * @param {object|((order: object, message: object) => object)} [args.meta] extra fields recorded next to the send
+ *   (e.g. variant); a function reads the order and the message it just built (the «inviata» e-mail records whether it carried the receipt)
  * @param {'customer'|'owner'|null} [args.audience] explicit recipient for keys
  *   outside NOTIFICATION_KEYS (the automated flow's per-round messages)
  * @param {number} [args.nowMs]
@@ -1325,7 +1446,7 @@ export async function sendOrderNotification({ db, orderId, key, build, recipient
     provider: outcome.provider || null,
     messageId: outcome.messageId || null,
     to,
-    ...meta,
+    ...(typeof meta === 'function' ? meta(order, message) : meta),
   });
   return { ok: true, key, to, provider: outcome.provider || null, providerStatus: 'accepted', deliveryStatus: 'unknown' };
 }
@@ -1419,6 +1540,73 @@ export function isPaid(order) {
   return isAssistedApplicationOrderActive(order);
 }
 
+// ── «Paga dopo»: the three messages about the single charge ────────────────────────────────────────────
+//
+// Each one is due for a STATE of the order (below), sent once under its own key by the order trigger (a transition
+// into that state) and by the hourly sweep (the same state, for a send that failed or never ran). The state is
+// checked again inside the claim, so a message never goes to someone for whom it is not true any more: «hai
+// pagato» only after the charge went through, a refused charge only while it is refused, «nessun addebito» only
+// for an order that closed without going out.
+
+const PAY_LATER_EMAILS = Object.freeze({
+  charged: {
+    key: NOTIFICATION_KEYS.customerCharged,
+    due: (order) => isPayLater(order) && order.paymentStatus === 'paid'
+      && order.submissionCharge?.status === 'succeeded' && !order.submissionCharge?.duplicate,
+    at: (order) => timestampMillis(order.submissionCharge?.chargedAt),
+  },
+  charge_failed: {
+    key: NOTIFICATION_KEYS.customerChargeFailed,
+    due: (order) => isPayLater(order) && order.paymentStatus === 'charge_failed' && order.submissionCharge?.status === 'failed',
+    at: (order) => timestampMillis(order.submissionCharge?.failedAt),
+  },
+  not_charged: {
+    key: NOTIFICATION_KEYS.customerNotCharged,
+    due: (order) => isPayLater(order) && order.paymentStatus === 'authorized' && order.submissionStatus === 'refunded',
+    at: (order) => timestampMillis(order.refundedAt),
+  },
+});
+/** The sweep looks only at charges settled this recently: an older order is the owner's, not an automatic send. */
+export const PAY_LATER_EMAIL_WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
+
+/** The «paga dopo» kinds an order entered between `before` and `after`. */
+export function payLaterEmailTransitions(before, after) {
+  return Object.keys(PAY_LATER_EMAILS).filter((kind) => PAY_LATER_EMAILS[kind].due(after || {}) && !PAY_LATER_EMAILS[kind].due(before || {}));
+}
+
+/**
+ * The receipt is not sent as its own e-mail when the «inviata» e-mail already carried it, or is being sent right now
+ * (then the sweep decides later, from what was recorded).
+ */
+function receiptAlreadyInSubmittedEmail(order, nowMs) {
+  const entry = order?.notifications?.[NOTIFICATION_KEYS.customerSubmitted];
+  if (entry?.chargeIncluded === true) return true;
+  return entry?.status === 'sending' && nowMs - (timestampMillis(entry.claimedAt) || 0) < CLAIM_TTL_MS;
+}
+
+async function sendPayLaterEmail({ db, orderId, kind, nowMs }) {
+  const spec = PAY_LATER_EMAILS[kind];
+  return sendOrderNotification({
+    db,
+    orderId,
+    key: spec.key,
+    eligible: (order) => spec.due(order) && (kind !== 'charged' || !receiptAlreadyInSubmittedEmail(order, nowMs)),
+    build: (order, { autologin } = {}) => buildCustomerEmail(kind, order, orderId, { nowMs, autologin }),
+    nowMs,
+  });
+}
+
+/** Whether the sending went through a channel the candidate runs (WhatsApp, post): its charge is held for the owner. */
+async function chargeIsHeldBySubmittedVia(db, orderId) {
+  try {
+    const snapshot = await flowRefFor(db, orderId).get();
+    const via = snapshot.exists ? snapshot.data()?.submittedVia : null;
+    return via === 'whatsapp' || via === 'postal';
+  } catch {
+    return false;
+  }
+}
+
 /** Send the payment-time pair: customer intro (or recovery copy) + owner notice. */
 export async function sendPaidOrderNotifications(
   db,
@@ -1508,14 +1696,17 @@ export async function handleAssistedApplicationOrderWritten(
     if (toStatus === 'submitted') {
       // The page with the documents prepared and sent; no button when it cannot be minted.
       const reviewUrl = await submittedReviewUrl({ db, orderId, order: after, nowMs, getSecret: reviewSecret });
+      const chargeHeld = isPayLater(after) ? await chargeIsHeldBySubmittedVia(db, orderId) : false;
       results.push(await sendOrderNotification({
         db,
         orderId,
         key: NOTIFICATION_KEYS.customerSubmitted,
         build: async (order, { autologin } = {}) => {
           const [cardOrder] = await enrichJobCards([order]);
-          return buildCustomerEmail('submitted', cardOrder, orderId, { nowMs, reviewUrl, autologin });
+          return buildCustomerEmail('submitted', cardOrder, orderId, { nowMs, reviewUrl, autologin, chargeHeld });
         },
+        // Recorded with the send: the receipt e-mail (customer_charged) is not sent when this one carried it.
+        meta: (order, message) => (message?.chargeShown ? { chargeIncluded: true } : {}),
         nowMs,
       }));
     }
@@ -1531,6 +1722,13 @@ export async function handleAssistedApplicationOrderWritten(
         build: (order, { autologin } = {}) => buildCustomerEmail('withdrawn', order, orderId, { nowMs, autologin }),
         nowMs,
       }));
+    }
+  }
+
+  // «Paga dopo»: the charge went through, was refused, or the order closed without going out.
+  if (!conciergeChild) {
+    for (const kind of payLaterEmailTransitions(before, after)) {
+      results.push(await sendPayLaterEmail({ db, orderId, kind, nowMs }));
     }
   }
 
@@ -1562,6 +1760,18 @@ export async function runAssistedApplicationNotificationSweep({ db, nowMs = Date
       continue;
     }
     const notifications = order.notifications || {};
+    // «Paga dopo»: the charge e-mails the trigger missed (a failed send, a crash), for a charge settled recently.
+    for (const kind of Object.keys(PAY_LATER_EMAILS)) {
+      const spec = PAY_LATER_EMAILS[kind];
+      if (!spec.due(order)) continue;
+      // An order without the time of the event is not guessed at (nor an old one): the owner looks at it.
+      const settledAt = spec.at(order);
+      if (!settledAt || nowMs - settledAt > PAY_LATER_EMAIL_WINDOW_MS) continue;
+      if (!notificationNeedsRetry(notifications[spec.key], nowMs)) continue;
+      const result = await sendPayLaterEmail({ db, orderId: doc.id, kind, nowMs });
+      if (result.ok) summary.payLater = (summary.payLater || 0) + 1;
+      else if (!result.skipped) summary.failed += 1;
+    }
     // A card-registered order has no `paidAt` yet: its clock starts when the card was registered.
     const paidAtMs = timestampMillis(order.paidAt) || timestampMillis(order.authorizedAt);
     const intro = notifications[NOTIFICATION_KEYS.customerIntro];

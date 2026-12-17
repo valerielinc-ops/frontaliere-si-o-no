@@ -97,6 +97,8 @@ export function createMemoryFirestore(initial: Record<string, Data> = {}) {
     const ref: any = {
       id,
       path,
+      // Admin SDK references know their Firestore: code that only holds a document reference needs it.
+      get firestore() { return db; },
       async get() {
         const data = docs.get(path);
         return { id, ref, exists: data !== undefined, data: () => (data === undefined ? undefined : structuredClone(data)) };

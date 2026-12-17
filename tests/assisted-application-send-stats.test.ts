@@ -305,4 +305,23 @@ describe('the send-stats endpoint reads a bounded set and keeps the result for a
     const roomy = await handleSendStats(fakeDb(many(999)).db, { nowMs: NOW });
     expect(roomy.body.stats.partial).toBe(false);
   });
+
+  it('has a «Robot» column and every row and total adds up to the sent applications', () => {
+    const stats = buildSendStats({ orders, nowMs: NOW });
+    const columns = (row: any) => row.manual + row.extension + row.email + row.portal + row.other;
+    for (const windowStats of Object.values(stats.windows) as any[]) {
+      for (const row of [...windowStats.families, windowStats.totals]) expect(columns(row)).toBe(row.sent);
+    }
+    const workday = stats.windows.month.families.find((row: any) => row.family === 'workday');
+    expect(workday).toMatchObject({ sent: 4, portal: 2, manual: 1, extension: 1 });
+    expect(stats.windows.month.totals.portal).toBe(2);
+  });
+
+  it('counts a robot send that went through owner_takeover as «Robot», but not as without a hand', () => {
+    const stats = buildSendStats({ nowMs: NOW, orders: [
+      item({ family: 'workday', label: 'Workday', via: 'portal', paidDaysAgo: 3, sentDaysAgo: 2 }),
+      item({ family: 'workday', label: 'Workday', via: 'portal', takeover: true, paidDaysAgo: 4, sentDaysAgo: 3 }),
+    ] });
+    expect(stats.windows.month.totals).toMatchObject({ sent: 2, portal: 2, automatic: 1 });
+  });
 });
