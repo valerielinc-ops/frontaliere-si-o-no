@@ -3816,6 +3816,7 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   // own sidecar, never into this slice. Fail-open: the channel is secondary data.
   try {
     const channels = flushSpontaneousChannels(crawlerKey, { dir: spontaneousChannelsDir(ROOT) });
+    if (channels.reason === 'unreadable') console.warn(`  ⚠️ Spontaneous-application channels for ${crawlerKey}: existing sidecar unreadable, left untouched`);
     if (channels.written) console.log(`  📨 Spontaneous-application channels: ${channels.count} employer(s) in data/spontaneous-channels/by-crawler/${crawlerKey}.json`);
   } catch (err) {
     console.warn(`  ⚠️ Spontaneous-application channels not written for ${crawlerKey}: ${err?.message || err}`);

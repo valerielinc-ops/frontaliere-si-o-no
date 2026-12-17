@@ -56,8 +56,10 @@ export async function run(argv = [], { root = ROOT, fetchImpl = globalThis.fetch
       write: !flags.dryRun,
     });
   }
-  const compact = buildCompactChannels(readAllSidecars(dir));
-  if (!flags.dryRun) {
+  const sidecars = readAllSidecars(dir);
+  const unreadable = sidecars.filter((item) => item.unreadable).map((item) => item.sourceCrawler);
+  const compact = buildCompactChannels(sidecars);
+  if (!flags.dryRun && unreadable.length === 0) {
     const target = spontaneousChannelsAggregatePath(root);
     const next = `${JSON.stringify(compact)}\n`;
     let current = '';
@@ -66,7 +68,11 @@ export async function run(argv = [], { root = ROOT, fetchImpl = globalThis.fetch
     const sidecarsExist = fs.existsSync(dir) && fs.readdirSync(dir).some((name) => name.endsWith('.json'));
     if (next !== current && (compact.count > 0 || sidecarsExist)) fs.writeFileSync(target, next, 'utf8');
   }
-  return { verification, count: compact.count };
+  // Un sidecar illeggibile = aggregato non riscritto (mancherebbero i suoi canali).
+  if (unreadable.length > 0) {
+    console.warn(`⚠️ Spontaneous channels: unreadable sidecar(s) ${unreadable.join(', ')}; aggregate left untouched`);
+  }
+  return { verification, count: compact.count, unreadable };
 }
 
 if (isInvokedDirectly(import.meta.url)) {

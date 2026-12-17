@@ -289,15 +289,32 @@ function drainSightings(sourceCrawler, buffer) {
 
 // ── Sidecar per crawler ──────────────────────────────────────────────────
 
-function readSliceChannels(filePath) {
+/**
+ * Legge un sidecar distinguendo "non esiste" (file nuovo, va bene) da "esiste ma
+ * non si legge" (JSON corrotto, errore di I/O, forma inattesa): nel secondo caso
+ * chi scrive NON deve sostituire il file con i soli dati del giro.
+ */
+function readSliceFile(filePath) {
+  let raw;
+  try {
+    raw = fs.readFileSync(filePath, 'utf8');
+  } catch (err) {
+    if (err?.code === 'ENOENT') return { state: 'missing', channels: [] };
+    return { state: 'unreadable', channels: [] };
+  }
   let parsed;
   try {
-    parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    parsed = JSON.parse(raw);
   } catch {
-    return [];
+    return { state: 'unreadable', channels: [] };
   }
-  const channels = Array.isArray(parsed?.channels) ? parsed.channels : [];
-  return channels.filter((item) => item && typeof item.employerKey === 'string' && item.employerKey);
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.channels)) {
+    return { state: 'unreadable', channels: [] };
+  }
+  return {
+    state: 'ok',
+    channels: parsed.channels.filter((item) => item && typeof item.employerKey === 'string' && item.employerKey),
+  };
 }
 
 function isRecheckAgeReached(record, nowMs) {
@@ -398,8 +415,11 @@ export function flushSpontaneousChannels(sourceCrawler, {
   const sightings = drainSightings(key, buffer);
   if (sightings.length === 0) return { written: false, count: 0, reason: 'no-sightings' };
   const filePath = path.join(dir, `${key}.json`);
-  const existing = readSliceChannels(filePath);
-  const { channels, changed } = mergeSightingsIntoChannels(existing, sightings, { now });
+  const current = readSliceFile(filePath);
+  // File esistente ma illeggibile: lo lasciamo com'e' (riscriverlo con i soli
+  // avvistamenti del giro perderebbe i canali gia' raccolti) e lo segnaliamo.
+  if (current.state === 'unreadable') return { written: false, count: 0, reason: 'unreadable' };
+  const { channels, changed } = mergeSightingsIntoChannels(current.channels, sightings, { now });
   if (!changed) return { written: false, count: channels.length, reason: 'unchanged' };
   writeJsonAtomic(filePath, {
     version: SPONTANEOUS_CHANNELS_SCHEMA_VERSION,
@@ -542,7 +562,7 @@ export async function verifyDueChannels({
   write = true,
 } = {}) {
   if (!dir) throw new TypeError('verifyDueChannels: dir is required');
-  const summary = { checked: 0, ok: 0, inconclusive: 0, failed: 0, transient: 0, inactivated: 0, files: 0, results: [] };
+  const summary = { checked: 0, ok: 0, inconclusive: 0, failed: 0, transient: 0, inactivated: 0, files: 0, unreadable: [], results: [] };
   let files = [];
   try {
     files = fs.readdirSync(dir).filter((name) => name.endsWith('.json')).sort();
@@ -553,7 +573,12 @@ export async function verifyDueChannels({
   for (const name of files) {
     if (summary.checked >= max) break;
     const filePath = path.join(dir, name);
-    const channels = readSliceChannels(filePath);
+    const current = readSliceFile(filePath);
+    if (current.state === 'unreadable') {
+      summary.unreadable.push(name);
+      continue;
+    }
+    const channels = current.channels;
     let dirty = false;
     const updated = [];
     for (const record of channels) {
@@ -633,13 +658,21 @@ export function buildCompactChannels(sidecars) {
   return { version: SPONTANEOUS_CHANNELS_SCHEMA_VERSION, count: channels.length, channels };
 }
 
-/** Legge tutti i sidecar di una cartella. */
+/**
+ * Legge tutti i sidecar di una cartella. Un file che esiste ma non si legge
+ * compare con `unreadable: true` (e nessun canale): chi ricostruisce l'aggregato
+ * non deve pubblicarlo se anche uno solo e' illeggibile.
+ */
 export function readAllSidecars(dir) {
   let files = [];
   try {
     files = fs.readdirSync(dir).filter((name) => name.endsWith('.json')).sort();
-  } catch {
-    return [];
+  } catch (err) {
+    if (err?.code === 'ENOENT') return [];
+    return [{ sourceCrawler: '(directory)', channels: [], unreadable: true }];
   }
-  return files.map((name) => ({ sourceCrawler: name.replace(/\.json$/, ''), channels: readSliceChannels(path.join(dir, name)) }));
+  return files.map((name) => {
+    const { state, channels } = readSliceFile(path.join(dir, name));
+    return { sourceCrawler: name.replace(/\.json$/, ''), channels, unreadable: state === 'unreadable' };
+  });
 }

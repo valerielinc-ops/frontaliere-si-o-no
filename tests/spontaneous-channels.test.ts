@@ -178,6 +178,42 @@ describe('flushSpontaneousChannels', () => {
   });
 });
 
+describe('file di canali illeggibile: mai sostituito con i soli avvistamenti del giro', () => {
+  it('flush lascia com\'e\' un sidecar corrotto e lo segnala; un file mancante invece si crea', () => {
+    const dir = path.join(tmpRoot(), 'by-crawler');
+    fs.mkdirSync(dir, { recursive: true });
+    const file = path.join(dir, 'clinica-esempio.json');
+    fs.writeFileSync(file, '{"version":1,"channels":[{"employerKey":"altro-sa"');
+    const buffer = createSightingBuffer();
+    recordSpontaneousChannel(sighting(), { buffer });
+    expect(flushSpontaneousChannels('clinica-esempio', { dir, now: NOW, buffer })).toMatchObject({ written: false, reason: 'unreadable' });
+    expect(fs.readFileSync(file, 'utf8')).toBe('{"version":1,"channels":[{"employerKey":"altro-sa"');
+    expect(fs.readdirSync(dir)).toEqual(['clinica-esempio.json']);
+
+    // forma inattesa (non e' un oggetto con `channels`): stesso trattamento
+    fs.writeFileSync(file, '[]');
+    recordSpontaneousChannel(sighting(), { buffer });
+    expect(flushSpontaneousChannels('clinica-esempio', { dir, now: NOW, buffer })).toMatchObject({ written: false, reason: 'unreadable' });
+    expect(fs.readFileSync(file, 'utf8')).toBe('[]');
+
+    // senza file e' un crawler nuovo: si scrive
+    fs.rmSync(file);
+    recordSpontaneousChannel(sighting(), { buffer });
+    expect(flushSpontaneousChannels('clinica-esempio', { dir, now: NOW, buffer })).toMatchObject({ written: true });
+  });
+
+  it('la verifica non riscrive un sidecar illeggibile', async () => {
+    const dir = path.join(tmpRoot(), 'by-crawler');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'rotto.json'), 'non json');
+    const fetchImpl = vi.fn();
+    const summary = await verifyDueChannels({ dir, now: NOW, fetchImpl, sleep: async () => {} });
+    expect(summary).toMatchObject({ checked: 0, unreadable: ['rotto.json'] });
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(fs.readFileSync(path.join(dir, 'rotto.json'), 'utf8')).toBe('non json');
+  });
+});
+
 describe('lastSeenAt e titoli multipli', () => {
   const setup = () => {
     const dir = path.join(tmpRoot(), 'by-crawler');
@@ -438,6 +474,32 @@ describe('file compatto', () => {
       ['alfa-sa', 'page', NOW.toISOString()],
       ['solo-feed-sa', 'feed', seen],
     ]);
+  });
+
+  it('readAllSidecars marca un file illeggibile e lo script non riscrive l\'aggregato pubblicato', async () => {
+    const root = tmpRoot();
+    const dir = spontaneousChannelsDir(root);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'a.json'), JSON.stringify({ version: 1, sourceCrawler: 'a', channels: [rec({})] }));
+    fs.writeFileSync(path.join(dir, 'b.json'), '{troncato');
+    expect(readAllSidecars(dir).map((item: { sourceCrawler: string; unreadable: boolean }) => [item.sourceCrawler, item.unreadable])).toEqual([['a', false], ['b', true]]);
+
+    const target = path.join(root, 'data', 'spontaneous-channels.json');
+    fs.writeFileSync(target, '{"count":2,"channels":[]}\n');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const result = await runVerifyScript(['--build-only'], { root });
+      expect(result.unreadable).toEqual(['b']);
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('b'));
+    } finally {
+      warn.mockRestore();
+    }
+    expect(fs.readFileSync(target, 'utf8')).toBe('{"count":2,"channels":[]}\n');
+
+    // ripristinato il file, l'aggregato torna a essere scritto
+    fs.writeFileSync(path.join(dir, 'b.json'), JSON.stringify({ version: 1, sourceCrawler: 'b', channels: [] }));
+    await runVerifyScript(['--build-only'], { root });
+    expect(JSON.parse(fs.readFileSync(target, 'utf8')).count).toBe(1);
   });
 
   it('un canale active per feed senza data di avvistamento non si pubblica', () => {
