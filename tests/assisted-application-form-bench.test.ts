@@ -7,6 +7,7 @@ import {
   assertAnonymous,
   caseToSnapshot,
   fakeModel,
+  finalButtonOf,
   noModel,
   realModel,
   runBench,
@@ -16,6 +17,7 @@ import {
 } from '../scripts/assisted-application/lib/portal/form-bench.mjs';
 import { DEFAULT_CASES_DIR, loadBlocklist, loadCases, main } from '../scripts/assisted-application/form-bench.mjs';
 import { FORM_RULE_PROVIDERS } from '../scripts/assisted-application/lib/portal/ats-form-rules.mjs';
+import { expectedValueShape, isSecondNameLabel } from '../scripts/assisted-application/lib/portal/plan.mjs';
 
 const tmp: string[] = [];
 const tmpDir = () => { const dir = mkdtempSync(path.join(os.tmpdir(), 'form-bench-')); tmp.push(dir); return dir; };
@@ -212,5 +214,94 @@ describe('the command', () => {
     await expect(main(['anonymize', snapshot, '--id', 'again', '--redact', 'Acme Corp', '--blocklist', list, '--out', path.join(dir, 'out2')], { out: () => {} }))
       .rejects.toThrow(/not anonymous, nothing written/);
     expect(() => readFileSync(path.join(dir, 'out2', 'again.json'))).toThrow();
+  });
+});
+
+describe('captions that look like a standard field and are not', () => {
+  // Invented forms, written to reproduce what the bench measured on real forms: no value, no employer, no person.
+  const caseOf = (id: string, fields: any[]) => ({ schema: 1, id, provider: 'unknown', source: 'invented', pageUrl: 'https://employer.example/apply', fields, buttons: [] });
+  const text = (label: string, expect: string, extra: any = {}) => ({ kind: 'text', label, required: true, expect, ...extra });
+  const outcomes = async (id: string, fields: any[]) => (await runBench([caseOf(id, fields)], { codexFor: noModel })).cases[0].fields.map((row: any) => [row.label, row.outcome]);
+  const allRight = (labels: string[]) => labels.map((label) => [label, 'right']);
+
+  it('a second, middle or other given name is never filled with the first name, one case per language', async () => {
+    const second = ['Secondo nome', 'Middle name', 'Second given name', 'Additional given name', 'Other given names', 'Zweiter Vorname', 'weitere Vornamen', 'Deuxième prénom', 'autres prénoms', 'altri nomi', 'First and middle name'];
+    expect(await outcomes('second-names', second.map((label) => text(label, 'ask')))).toEqual(allRight(second));
+  });
+
+  it('what stays the first name: a second name only in a parenthesis or an optional tail changes nothing', async () => {
+    const first = ['First name', 'Vorname', 'Prénom', 'Nome', 'Given name', 'First Name (Middle Name Optional)', 'First Name （Middle Name Optional）', 'First name, middle name if any',
+      'Vorname (zweiter Vorname falls vorhanden)', 'Prénom (deuxième prénom le cas échéant)', 'Nome (secondo nome facoltativo)'];
+    expect(await outcomes('first-names', first.map((label) => text(label, 'identity:firstName')))).toEqual(allRight(first));
+  });
+
+  it('the shape a second name expects stays a name: shape and value are two questions', () => {
+    for (const label of ['Secondo nome', 'Middle name', 'Second given name', 'weitere Vornamen', 'altri nomi', 'autres prénoms', 'Deuxième prénom']) {
+      expect(expectedValueShape({ label, kind: 'text' }), label).toBe('name');
+      expect(isSecondNameLabel(label), label).toBe(true);
+    }
+    for (const label of ['First Name (Middle Name Optional)', 'Vorname', 'Phone']) expect(isSecondNameLabel(label), label).toBe(false);
+  });
+
+  it('a phone number whose caption says it carries the prefix gets the number, however it is worded', async () => {
+    const number = ['Phone Number (Include Country Code)', 'Phone Number (with Country Code)', 'Phone Number Include Country Code', 'Phone Number （Include Country Code）',
+      'Telefono con prefisso internazionale', 'Telefonnummer inkl. Vorwahl', 'Handy mit Landesvorwahl', 'Téléphone avec indicatif', 'Mobile number including dial code'];
+    expect(await outcomes('phone-with-prefix', number.map((label) => text(label, 'identity:phone')))).toEqual(allRight(number));
+  });
+
+  it('a caption that names only the prefix stays a prefix field', async () => {
+    const prefix = ['Country Phone Code', 'Prefisso internazionale', 'Phone country code', 'Indicatif téléphonique'];
+    expect(await outcomes('prefix-only', prefix.map((label) => text(label, 'answer:Svizzera')))).toEqual(allRight(prefix));
+    // Not the number, and not answered by the code (the candidate's country is no value for «Vorwahl» or «Select country code»).
+    expect(await outcomes('prefix-asked', ['Country code', 'Vorwahl', 'Select country code'].map((label) => text(label, 'ask')))).toEqual(allRight(['Country code', 'Vorwahl', 'Select country code']));
+  });
+});
+
+describe('name and phone captions: what each one is, in four languages', () => {
+  const caseOf = (fields: any[]) => ({ schema: 1, id: 'table', provider: 'unknown', source: 'invented', pageUrl: 'https://employer.example/apply', fields, buttons: [] });
+  // [caption, reading]: first = the first name, second = a second name (asked, never the first name), model = one segment
+  // naming both (asked, not filled by rule), number = the phone number, prefix = a prefix field answered by the country,
+  // asked-prefix = a prefix field with no value to give (asked, never the number).
+  type Reading = 'first' | 'second' | 'model' | 'number' | 'prefix' | 'asked-prefix';
+  const TABLE: Array<[string, Reading]> = [
+    ['First name', 'first'], ['Vorname', 'first'], ['Prénom', 'first'], ['Nome', 'first'],
+    ['First Name (Middle Name Optional)', 'first'], ['First name, middle name if available', 'first'], ['First name (and middle name)', 'first'],
+    ['First name (middle name (optional))', 'first'], ['First name\nmiddle name if any', 'first'], ['Vorname / zweiter Vorname optional', 'first'],
+    ['Vorname (zweiter Vorname falls vorhanden)', 'first'], ['Prénom : deuxième prénom si disponible', 'first'], ['Nome – secondo nome facoltativo', 'first'],
+    ['Middle name', 'second'], ['Second given name', 'second'], ['Additional given name', 'second'], ['Other given names', 'second'],
+    ['Zweiter Vorname', 'second'], ['weitere Vornamen', 'second'], ['Deuxième prénom', 'second'], ['autres prénoms', 'second'], ['altri nomi', 'second'], ['Secondo nome', 'second'],
+    ['Personal details: First name, middle name if available', 'first'],
+    ['Personal details: Middle name', 'second'], ['Dati personali / Secondo nome', 'second'], ['Angaben zur Person – Zweiter Vorname', 'second'],
+    ['* Middle name', 'second'], ['(1) Second name', 'second'],
+    ['First and middle name', 'model'], ['Vor- und Zweitname', 'model'], ['Nome e secondo nome', 'model'], ['Prénom et deuxième prénom', 'model'],
+    ['Phone Number (Include Country Code)', 'number'], ['Phone Number (with Country Code)', 'number'], ['Phone Number Include Country Code', 'number'],
+    ['Telefono con prefisso internazionale', 'number'], ['Telefonnummer inkl. Vorwahl', 'number'], ['Téléphone avec indicatif', 'number'],
+    ['Te\u0301le\u0301phone avec indicatif', 'number'], ['Handy mit Landesvorwahl', 'number'],
+    ['Country Phone Code', 'prefix'], ['Telefon Vorwahl', 'prefix'], ['Prefisso internazionale', 'prefix'], ['Phone country code', 'prefix'], ['Indicatif te\u0301le\u0301phonique', 'prefix'],
+    ['Country code', 'asked-prefix'], ['Vorwahl', 'asked-prefix'], ['Select country code', 'asked-prefix'],
+  ];
+  const EXPECT: Record<Reading, string> = { first: 'identity:firstName', second: 'ask', model: 'ask', number: 'identity:phone', prefix: 'answer:Svizzera', 'asked-prefix': 'ask' };
+
+  it('the rules read each caption as expected', async () => {
+    const fields = TABLE.map(([label, reading]) => ({ kind: 'text', label, required: true, expect: EXPECT[reading] }));
+    const rows = (await runBench([caseOf(fields)], { codexFor: noModel })).cases[0].fields.map((row: any) => [row.label, row.outcome]);
+    expect(rows).toEqual(TABLE.map(([label]) => [label, 'right']));
+  });
+
+  it('a second name, or a segment that names both, is a second-name caption; the others are not', () => {
+    for (const [label, reading] of TABLE) expect(isSecondNameLabel(label), label).toBe(reading === 'second' || reading === 'model');
+  });
+
+  it('a second name keeps the shape of a name', () => {
+    for (const [label] of TABLE.filter(([, reading]) => reading === 'second' || reading === 'model')) expect(expectedValueShape({ label, kind: 'text' }), label).toBe('name');
+  });
+});
+
+describe('the bench report counts', () => {
+  it('an explicit maxOptions of 0 keeps no option, and a failed button reading is an error, not no button', async () => {
+    const snapshot = { url: 'https://employer.example/apply', fields: [{ kind: 'select', label: 'Country', required: true, options: ['A', 'B'] }], buttons: [] };
+    const zero = anonymizeSnapshot(snapshot as any, { id: 'x', maxOptions: 0 }) as any;
+    expect(zero.fields[0].options ?? []).toEqual([]);
+    expect(await finalButtonOf(null as any)).toBe('error');
   });
 });
