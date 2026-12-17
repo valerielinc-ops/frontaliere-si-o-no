@@ -74,6 +74,7 @@ import { getRemoteConfigValue } from './remoteConfigSecrets.js';
 import { loadRunnerAnswerContext, orderQuestionAnswerContext } from './assistedApplicationAnswerEvidence.js';
 import { candidateAnswerHistoryState, ORDER_QUESTION_ANSWER_EVIDENCE_VERSION } from './assistedApplicationCandidateEdits.js';
 import { holdUnservedLocalDispatches } from './assistedApplicationSwissRunner.js';
+import { appendRunStats } from './assistedApplicationRunStats.js';
 
 import { AUTOMATION_FLAG_KEY, parseAutomationFlag } from './assistedApplicationAutomationFlag.js';
 export { AUTOMATION_FLAG_KEY, parseAutomationFlag } from './assistedApplicationAutomationFlag.js';
@@ -1453,7 +1454,14 @@ export async function handleRunnerEvent({ db, orderId, eventRef, data, runEffect
     runEffect,
     nowMs,
     expectedRound: round,
-    patchFlow: type === 'submit_succeeded' && data.channel ? () => ({ submittedVia: String(data.channel).slice(0, 40) }) : null,
+    // The channel of a send, and the phase's duration/AI use the runner reported (assistedApplicationRunStats.js).
+    patchFlow: (current) => {
+      const runStats = appendRunStats(current, data.runStats);
+      return {
+        ...(type === 'submit_succeeded' && data.channel ? { submittedVia: String(data.channel).slice(0, 40) } : {}),
+        ...(runStats ? { runStats } : {}),
+      };
+    },
     claimRef: eventRef,
   });
   return result;

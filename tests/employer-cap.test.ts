@@ -231,6 +231,28 @@ describe('candidate proposals employer cap', () => {
     expect(ledger.count({ company: 'Alfa AG' })).toBe(2);
   });
 
+  it('counts an application paid at sending: a registered card (authorized) takes a place, from its authorization', () => {
+    const onSubmission = (jobId: string, companyName: string, extra: Record<string, unknown> = {}) =>
+      ({ paymentStatus: 'authorized', paymentOption: 'on_submission', jobId, companyName, authorizedAt: nowMs - 86_400_000, ...extra });
+    const { ledger, countedJobs } = candidateEmployerLedger(profileRecord, [
+      onSubmission('s1', 'Alfa AG'),
+      // No paidAt yet and no authorizedAt on an older record: the creation time counts.
+      onSubmission('s2', 'Alfa AG', { authorizedAt: undefined, createdAt: nowMs - 2 * 86_400_000 }),
+      // Authorized long ago: outside the 30 days.
+      onSubmission('s-old', 'Alfa AG', { authorizedAt: nowMs - 40 * 86_400_000 }),
+      // A failed charge after sending still occupies the place; before sending it does not.
+      onSubmission('s3', 'Beta SA', { paymentStatus: 'charge_failed', submissionStatus: 'submitted' }),
+      onSubmission('s4', 'Gamma SA', { paymentStatus: 'charge_failed', submissionStatus: 'in_progress' }),
+      // `authorized` without the on_submission option is never trusted.
+      { paymentStatus: 'authorized', jobId: 's5', companyName: 'Delta SA', authorizedAt: nowMs },
+    ], nowMs);
+    expect(ledger.count({ company: 'Alfa AG' })).toBe(2);
+    expect(ledger.count({ company: 'Beta SA' })).toBe(1);
+    expect(ledger.count({ company: 'Gamma SA' })).toBe(0);
+    expect(ledger.count({ company: 'Delta SA' })).toBe(0);
+    expect([...countedJobs].sort()).toEqual(['s1', 's2', 's3']);
+  });
+
   it('does not propose, nor check, an employer that already has 3 places', async () => {
     const evaluate = vi.fn(async () => ({ status: 'compatible', gaps: [] }));
     const { proposal } = await selectCandidateApplicationProposal({

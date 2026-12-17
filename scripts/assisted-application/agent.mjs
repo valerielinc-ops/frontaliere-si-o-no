@@ -141,6 +141,7 @@ async function main() {
   const orderId = String(values.order || '');
   const mode = String(values.mode || '');
   const round = Number(values.round || '1');
+  const runStartedAt = Date.now();
   if (!ASSISTED_APPLICATION_ORDER_ID_RE.test(orderId) || !MODES.has(mode) || !Number.isInteger(round) || round < 1 || round > 20) {
     throw new Error('invalid_arguments');
   }
@@ -194,7 +195,9 @@ async function main() {
   const report = async (event) => {
     // A dry run writes no event: whatever it finds (a closed ad, a question
     // for the candidate) must not move the flow, and the watchdog never sees it.
-    if (!dryRun) await events.add(boundRunnerEvent({ ...event, round, mode, createdAt: Date.now(), runId: process.env.GITHUB_RUN_ID || null }));
+    // How long the phase took (the Codex broker reports no tokens): the server keeps it on the flow (assistedApplicationRunStats.js).
+    const runStats = { phase: mode, ms: Date.now() - runStartedAt, ...(mode === 'draft' ? { provider: 'codex' } : {}) };
+    if (!dryRun) await events.add(boundRunnerEvent({ ...event, runStats, round, mode, createdAt: Date.now(), runId: process.env.GITHUB_RUN_ID || null }));
     summary(`mode=${mode} round=${round} event=${event.type}${event.error ? ` error=${event.error}` : ''}${event.channel ? ` channel=${event.channel}` : ''}`);
   };
 
