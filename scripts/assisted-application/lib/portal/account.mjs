@@ -25,6 +25,7 @@ import { aliasLocalPart } from '../../../../functions/src/assistedApplicationAli
 import { sameSite, exactPortalVerificationUrl, currentPendingPortalAccount, PORTAL_ACCOUNT_NOTICES_CONFIRMING } from '../../../../functions/src/assistedApplicationPortalSites.js';
 import { portalAccountHostKey } from '../../../../functions/src/lib/applicationExistsReconciliation.js';
 import { decryptJson, encryptJson } from '../secure-run.mjs';
+import { depositAwarePortalAccountStore, passwordFingerprint, rejectedFingerprints } from './accountDeposit.mjs';
 
 export const VERIFICATION_TIMEOUT_MS = 10 * 60 * 1000;
 const VERIFICATION_POLL_MS = 10_000;
@@ -463,8 +464,16 @@ export function accountsRefFor(db, orderId) {
  * The account store bound to one order: what submitViaPortal receives as
  * `ctx.accounts` (tests inject their own).
  */
-export function portalAccountStore({ db, orderId, key, mask = () => {}, nowMs = () => Date.now(), sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) }) {
-  const ref = accountsRefFor(db, orderId);
+export function portalAccountStore(options) {
+  return depositAwarePortalAccountStore(options, portalAccountStoreAt);
+}
+
+/**
+ * The same store over one document of accounts: the order's own (`accountsRef` absent) or the candidate's deposit
+ * (accountDeposit.mjs), whose entries also say which order works them (`entryStamp`).
+ */
+export function portalAccountStoreAt({ db, orderId, key, mask = () => {}, nowMs = () => Date.now(), sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), accountsRef = null, entryStamp = () => ({}) }) {
+  const ref = accountsRef || accountsRefFor(db, orderId);
   const inbox = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(String(orderId)).collection('inbox');
   /** The first not-yet-used reset message of this exact recovery request (bound by its request id), or null. */
   const unusedResetMessage = async (account, normalizedHost, since) => {
@@ -512,6 +521,11 @@ export function portalAccountStore({ db, orderId, key, mask = () => {}, nowMs = 
       }
       const { password } = decryptJson(entry.passwordEnc, key);
       mask(password);
+      // A password the portal refused is never typed again (candidate deposit only: the order's own entries carry no list).
+      const refused = rejectedFingerprints(entry);
+      if (refused.size && refused.has(passwordFingerprint(password, key))) {
+        return { email: null, password: null, createdAt: entry.createdAt || null, verifiedAt: entry.verifiedAt || null, status: 'exists_unknown_password' };
+      }
       // A recovery whose reset the portal never confirmed leaves the staged password in place and the one that
       // was valid in `recoveryPrevious`: it is lost to every reader that looks only at `password`.
       let previousPassword = '';
@@ -519,6 +533,7 @@ export function portalAccountStore({ db, orderId, key, mask = () => {}, nowMs = 
         try {
           previousPassword = decryptJson(entry.recoveryPrevious.passwordEnc, key)?.password || '';
           if (previousPassword) mask(previousPassword);
+          if (refused.has(passwordFingerprint(previousPassword, key))) previousPassword = '';
         } catch { previousPassword = ''; }
       }
       // The last password that made a verified sign-in (mark() keeps it): never overwritten by a staged one.
@@ -527,6 +542,7 @@ export function portalAccountStore({ db, orderId, key, mask = () => {}, nowMs = 
         try {
           lastGoodPassword = decryptJson(entry.lastGoodPasswordEnc, key)?.password || '';
           if (lastGoodPassword) mask(lastGoodPassword);
+          if (refused.has(passwordFingerprint(lastGoodPassword, key))) lastGoodPassword = '';
         } catch { lastGoodPassword = ''; }
       }
       return {
@@ -560,6 +576,7 @@ export function portalAccountStore({ db, orderId, key, mask = () => {}, nowMs = 
           createdAt: nowMs(),
           verifiedAt: null,
           lastSignInAt: null,
+          ...entryStamp(),
         },
       }, { merge: true });
     },
@@ -647,6 +664,7 @@ export function portalAccountStore({ db, orderId, key, mask = () => {}, nowMs = 
             recoveryRequestAttempt: attempt,
             recoveryNextAllowedAt: now + RECOVERY_BACKOFF_MS[Math.min(attempt - 1, RECOVERY_BACKOFF_MS.length - 1)],
             recoveryFailure: null,
+            ...entryStamp(),
           },
         }, { merge: true });
         result = { status: 'started', requestId, requestedAt: now, attempt };
