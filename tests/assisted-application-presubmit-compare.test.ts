@@ -88,8 +88,14 @@ describe('menus, boxes and text', () => {
   });
 
   it('a portal that shows more than was wanted is the same value; one that shows less is not', () => {
-    // More: it added something.
-    expect(compareEntry(entry({ value: 'Via Esempio 1' }), shown({ value: 'Via Esempio 1, 6900 Lugano' })).status).toBe('same');
+    // More, the wanted words all there: reported, not blocking.
+    expect(compareEntry(entry({ value: 'Via Esempio 1' }), shown({ value: 'Via Esempio 1, 6900 Lugano' }))).toEqual({ status: 'unknown', reason: 'shown_longer' });
+    expect(compareEntry(entry({ value: 'Via Roma 1' }), shown({ value: 'Via Roma 1 A' }))).toEqual({ status: 'unknown', reason: 'shown_longer' });
+    // More, but another number or letter inside the same characters: different.
+    expect(compareEntry(entry({ value: 'Via Roma 1' }), shown({ value: 'Via Roma 10' }))).toEqual({ status: 'different', reason: 'value_differs' });
+    expect(compareEntry(entry({ value: 'Via Roma 1' }), shown({ value: 'Via Roma 1A' }))).toEqual({ status: 'different', reason: 'value_differs' });
+    // The same words apart from spacing and punctuation stay the same.
+    expect(compareEntry(entry({ value: 'Via Roma 1 A' }), shown({ value: 'via roma, 1a' })).status).toBe('same');
     // Less, a piece gone at the start or in the middle: different.
     expect(compareEntry(entry({ value: 'mario.rossi@example.test' }), shown({ value: 'ario.rossi@example.test' }))).toEqual({ status: 'different', reason: 'value_shorter' });
     expect(compareEntry(entry({ value: 'Via Esempio 1' }), shown({ value: 'Via 1' }))).toEqual({ status: 'different', reason: 'value_shorter' });
@@ -127,6 +133,15 @@ describe('what blocks and what is only reported', () => {
     expect(result.warnings.map((item: any) => item.entry.label)).toEqual(['città', 'note']);
     const required = compareWanted([{ ...wanted[0], required: true }], fields);
     expect(required.blocking.map((item: any) => item.entry.label)).toEqual(['città']);
+  });
+
+  it('«Via Roma 1» shown as «Via Roma 10» on a required field blocks; with the city added it is only reported', () => {
+    const street = entry({ label: 'via', rawLabel: 'Via', name: 'street', value: 'Via Roma 1', required: true });
+    const blocked = compareWanted([street], [shown({ label: 'Via', name: 'street', value: 'Via Roma 10' })]);
+    expect(blocked.blocking).toHaveLength(1);
+    const added = compareWanted([street], [shown({ label: 'Via', name: 'street', value: 'Via Roma 1, 6900 Lugano' })]);
+    expect(added.blocking).toHaveLength(0);
+    expect(added.warnings).toHaveLength(1);
   });
 
   it('a field that is no longer on the page is not compared', () => {

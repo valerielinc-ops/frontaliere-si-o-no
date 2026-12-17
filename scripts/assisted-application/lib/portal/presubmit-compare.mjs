@@ -150,13 +150,14 @@ export function compareEntry(entry, field) {
   if (entry.maxLength && wanted.length > entry.maxLength && wanted.startsWith(seen)) return same;
   const a = alnum(wanted);
   const b = alnum(seen);
-  // The portal added something around the value (a prefix, a unit, a city after the street): what was wanted is all there.
-  if (a && b.includes(a)) return same;
+  const wantedWords = words(wanted);
+  const shownWords = words(seen);
+  // The portal shows MORE (a unit, a city after the street): what was wanted is there as whole words, reported and not blocking.
+  // «Via Roma 1» inside «Via Roma 10» is another number, not the same words.
+  if (a && b.includes(a)) return containsWords(shownWords, wantedWords) ? unknown('shown_longer') : different('value_differs');
   // The portal shows LESS than was wanted. A piece missing at the start or in the middle («ario.rossi» for «mario.rossi»), or
   // less than half left, is a different value; a cut that keeps whole leading words («Via Esempio 1» of «Via Esempio 1, 6900
   // Lugano») may be a display limit: reported, never blocking.
-  const wantedWords = words(wanted);
-  const shownWords = words(seen);
   if (b && b.length < a.length && (a.includes(b) || isSubsequence(shownWords, wantedWords))) {
     const leadingWords = shownWords.every((word, index) => word === wantedWords[index]);
     return leadingWords && b.length * 2 >= a.length ? unknown('shown_shorter') : different('value_shorter');
@@ -165,6 +166,9 @@ export function compareEntry(entry, field) {
 }
 
 const words = (value) => squash(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+/** The words of `small` as a run of consecutive words of `big`. */
+const containsWords = (big, small) => small.length > 0
+  && big.some((_, start) => small.every((word, offset) => big[start + offset] === word));
 const isSubsequence = (small, big) => {
   let at = 0;
   for (const word of big) if (word === small[at]) at += 1;
