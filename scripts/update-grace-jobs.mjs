@@ -50,6 +50,9 @@ import { extractStableJobId } from './lib/job-match-key.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { archiveRemovedJobsToSlice } from './lib/expired-jobs-archive.mjs';
+import { markAuthoritativeEmptySnapshot } from './lib/authoritative-empty-snapshot.mjs';
+import { hotelcareerEmptyEmployerPageEvidence } from './lib/hotelcareer-employer-page.mjs';
+import { withResidentialStore } from './lib/residential-store-gate.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -68,6 +71,7 @@ const COMPANY_DOMAIN = 'gracehotels.com';
 const COMPANY_HOST = 'www.gracehotels.com';
 const HQ = getCompanyDefaults(COMPANY_KEY);
 const CAREERS_URL = 'https://www.hotelcareer.com/jobs/grace-la-margna-st-moritz-120155';
+const CAREERS_PATH = '/jobs/grace-la-margna-st-moritz-120155';
 const LOCALES = ['it', 'en', 'de', 'fr'];
 
 // ──────────────────────────────────────────────────────────────
@@ -801,12 +805,60 @@ export function buildGraceHoteljobSnapshot(html, existing) {
   });
 }
 
-async function fetchGraceHoteljobSnapshot() {
+/**
+ * The `fetch` of the two plain-HTTP sources (Hoteljob profile, Hotelcareer employer page). GCP egress
+ * receives a challenge from hotelcareer.com; a residential Mac does not and records these exact requests
+ * (registry `scripts/residential/members.json`, family `http`), so the VM reads them from the page-store
+ * first (`residential-store-gate.mjs`; a pass-through when no store applies). Resolved per call so a
+ * replaced `globalThis.fetch` (recorder, tests) is seen.
+ */
+function graceHttpFetch() {
+  return withResidentialStore(globalThis.fetch);
+}
+
+async function fetchGraceHoteljobSnapshot({ fetchImpl = graceHttpFetch(), existing } = {}) {
   const url = 'https://hoteljob.ch/company/grace-la-margna-st-moritz';
-  const response = await fetch(url, { signal: AbortSignal.timeout(20000), redirect: 'error' });
+  const response = await fetchImpl(url, { signal: AbortSignal.timeout(20000), redirect: 'error' });
   if (!response.ok) throw new Error(`Grace Hoteljob profile returned HTTP ${response.status}`);
-  const existing = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS);
-  return buildGraceHoteljobSnapshot(await response.text(), existing);
+  return buildGraceHoteljobSnapshot(
+    await response.text(),
+    existing ?? readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS),
+  );
+}
+
+/**
+ * The Hotelcareer employer page, read with a plain GET, as the employer's own «no current openings»
+ * statement. Hoteljob answers an employer without vacancy exactly as an unknown one (`404 No records
+ * found`), so it cannot prove a zero; the employer page can, without a browser. Fail-closed: a challenge,
+ * another employer, an unknown wording or any vacancy signal is NOT a zero (`null`), and the caller keeps
+ * the browser listing as before.
+ *
+ * @returns {Promise<{ state: 'authoritative-empty', evidence: string } | null>}
+ */
+export async function fetchGraceEmployerPageZero({ fetchImpl = graceHttpFetch() } = {}) {
+  const response = await fetchImpl(CAREERS_URL, { signal: AbortSignal.timeout(20000), redirect: 'error' });
+  if (!response.ok) throw new Error(`Grace Hotelcareer profile returned HTTP ${response.status}`);
+  const evidence = hotelcareerEmptyEmployerPageEvidence(await response.text(), CAREERS_PATH);
+  return evidence ? { state: 'authoritative-empty', evidence } : null;
+}
+
+/**
+ * Crawl of the residential recorder (`page-store.mjs`): the same plain-HTTP sequence `main()` runs before
+ * any browser, without the merge and the writes. The recorder has no browser: when neither source gives a
+ * usable answer the recording fails and the store stays `complete:false`.
+ */
+export async function crawlGraceForResidentialStore() {
+  let hoteljobError;
+  try {
+    return await fetchGraceHoteljobSnapshot({ existing: [] });
+  } catch (error) {
+    hoteljobError = error;
+  }
+  const proof = await fetchGraceEmployerPageZero();
+  if (!proof) {
+    throw new Error(`Grace: Hoteljob profile unusable (${hoteljobError.message}) and the Hotelcareer profile does not prove a zero`);
+  }
+  return markAuthoritativeEmptySnapshot([], proof.evidence);
 }
 
 async function main() {
@@ -829,7 +881,16 @@ async function main() {
     jobs = await fetchGraceHoteljobSnapshot();
   } catch (error) {
     console.warn(`Hoteljob profile unavailable: ${error.message}. Checking the Hotelcareer listing.`);
-    const snapshot = await discoverListings();
+    // Plain GET first: the employer page states a zero by itself and needs no browser (a browser cannot
+    // clear the Cloudflare challenge GCP egress receives). Not a proof, or unreachable: the browser listing.
+    let proof = null;
+    try {
+      proof = await fetchGraceEmployerPageZero();
+      if (proof) console.log(`🧩 Source-proven zero: ${proof.evidence}`);
+    } catch (probeError) {
+      console.warn(`Hotelcareer profile plain GET unavailable: ${probeError.message}. Using the browser listing.`);
+    }
+    const snapshot = proof || await discoverListings();
     authoritativeEmptySnapshot = snapshot.state === 'authoritative-empty';
     jobs = authoritativeEmptySnapshot ? [] : await fetchJobDetails(snapshot.listings);
   }

@@ -46,6 +46,32 @@
     "recordUserAgent": "browser"
   },
   {
+    "member": "vereinaklosters",
+    "fetcher": "scripts/residential/page-store.mjs",
+    "family": "http",
+    "hosts": ["hotelcareer.ch", "local-job.ch"],
+    "crawl": { "module": "scripts/lib/vereinaklosters-job-parser.mjs", "export": "crawlVereinaklostersForResidentialStore" },
+    "sparse": ["/data/prospector/crawlers/vereinaklosters.json"],
+    "maxRequests": 40
+  },
+  {
+    "member": "blatters-hotel",
+    "fetcher": "scripts/residential/page-store.mjs",
+    "family": "http",
+    "hosts": ["hotelcareer.ch"],
+    "crawl": { "module": "scripts/lib/blatters-hotel-job-parser.mjs", "export": "crawlBlattersHotelForResidentialStore" },
+    "sparse": ["/data/prospector/crawlers/blatters-hotel.json"],
+    "maxRequests": 40
+  },
+  {
+    "member": "grace-la-margna",
+    "fetcher": "scripts/residential/page-store.mjs",
+    "family": "http",
+    "hosts": ["hoteljob.ch", "hotelcareer.com"],
+    "crawl": { "module": "scripts/update-grace-jobs.mjs", "export": "crawlGraceForResidentialStore" },
+    "maxRequests": 10
+  },
+  {
     "member": "abbott",
     "fetcher": "scripts/residential/workday-store.mjs",
     "family": "workday",

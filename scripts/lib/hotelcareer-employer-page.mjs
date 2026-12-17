@@ -27,11 +27,17 @@
 import { readAttr, readMetaContent, scanStartTags } from './html-attr.mjs';
 import { looksLikeAntiBotChallenge } from './jina-proxy.mjs';
 
-/** Empty-state wording of the jobs box, as served on hotelcareer.ch (German). */
+/**
+ * Empty-state wording of the jobs box: German as served on hotelcareer.ch, English as served on
+ * hotelcareer.com (grace-la-margna, verified live 2026-12-17 — same `companyProfileJobsSmall` markup).
+ */
 export const HOTELCAREER_NO_VACANCY_SENTENCES = Object.freeze([
   'Dieses Unternehmen sucht aktuell nicht nach Verstärkung',
+  'There are no current openings at this company',
 ]);
 
+// Same platform, one employer page per country site (.ch: vereinaklosters, blatters-hotel; .com: grace-la-margna).
+const HOTELCAREER_HOSTS = Object.freeze(['hotelcareer.ch', 'hotelcareer.com']);
 const JOBS_BOX_ID = 'companyProfileJobsSmall';
 // The box is a heading plus one content div; the window only has to cover it.
 const JOBS_BOX_WINDOW = 2000;
@@ -63,7 +69,7 @@ function hotelcareerUrl(rawUrl = '') {
   try {
     const url = new URL(rawUrl);
     const host = url.hostname.toLowerCase();
-    return host === 'hotelcareer.ch' || host.endsWith('.hotelcareer.ch') ? url : null;
+    return HOTELCAREER_HOSTS.some((domain) => host === domain || host.endsWith(`.${domain}`)) ? url : null;
   } catch {
     return null;
   }
@@ -101,6 +107,21 @@ function hasVacancyLink(html, employerPath, baseUrl) {
 }
 
 /**
+ * The count in the profile tab `<li data-js-tab="jobs">…Jobs (N)…</li>`, or 0 when the page has no such
+ * tab (every Hotelcareer employer page without vacancy).
+ *
+ * @param {string} html
+ * @returns {number}
+ */
+function declaredJobsTabCount(html) {
+  const tab = /<li\b[^>]*\bdata-js-tab\s*=\s*["']jobs["'][^>]*>([\s\S]*?)<\/li>/i.exec(html);
+  if (!tab) return 0;
+  const count = /\((\d{1,4})\)/.exec(tab[1].replace(/<[^>]+>/g, ' '));
+  // A jobs tab whose count cannot be read is unknown, never a zero.
+  return count ? Number(count[1]) : Number.POSITIVE_INFINITY;
+}
+
+/**
  * Evidence that a Hotelcareer employer page states it has no open vacancy, or
  * null when the page does not prove it.
  *
@@ -127,7 +148,41 @@ export function hotelcareerEmptyEmployerPageEvidence(html = '', employerPath = '
   if (!sentence) return null;
 
   if (hasVacancyLink(source, expectedPath, canonical.href)) return null;
+  // The profile tab bar declares the total ("Jobs (3)"): a non-zero count next to an empty box is a
+  // contradiction, not a zero. The tab is absent when the employer has no vacancy.
+  if (declaredJobsTabCount(source) > 0) return null;
 
   return `Hotelcareer employer page ${canonical.origin}${canonical.pathname}: `
     + `"${sentence}", no vacancy link below ${expectedPath}/`;
+}
+
+/**
+ * Runtime of the residential recorder (`scripts/residential/page-store.mjs`, family `http`).
+ *
+ * The Mac records exactly the requests the crawler of the member makes, from a residential IP that
+ * Hotelcareer serves. Two things must not happen while recording, because the store would then
+ * describe something the VM must not trust:
+ *   - the third-party clean-IP proxy (Jina) and the browser rescue are off: a challenge is a
+ *     recording failure, never a page to be rescued and replayed as if it were the source;
+ *   - any page the runtime reports as failed (challenge, 4xx/5xx on a vacancy) makes the crawl
+ *     throw, so the store is written `complete:false` (the VM then uses only its hits and the rest
+ *     of the chain stays as it is today) instead of being sealed over a gap.
+ *
+ * @returns {{ runtime: Record<string, any>, failures: Array<{ status?: number, url: string }>, assertClean: () => void }}
+ */
+export function createResidentialRecordRuntime() {
+  const failures = [];
+  return {
+    runtime: {
+      // No `browserFetchImpl`: the rescue chain stops at the direct response.
+      disableWafProxy: true,
+      onPageFetchFailed: (page = {}) => { failures.push({ status: page.status, url: String(page.url || '') }); },
+    },
+    failures,
+    assertClean() {
+      if (failures.length === 0) return;
+      const sample = failures.slice(0, 3).map(({ status, url }) => `${status ?? '?'} ${url}`).join('; ');
+      throw new Error(`residential recording: ${failures.length} page(s) not served cleanly by Hotelcareer (${sample})`);
+    },
+  };
 }
