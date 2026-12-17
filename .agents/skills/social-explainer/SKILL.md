@@ -86,7 +86,9 @@ about a single video; read `scripts/social-video/README.md` first.
 
 ## Trying a change
 
-1. Locally, no publication: `npx tsx scripts/post-social-explainer.mjs --only=job --dry-run`
+1. Locally, no publication: `SOCIAL_EXPLAINER_VOICE_PROVIDER=<provider> npx tsx scripts/post-social-explainer.mjs --only=job --dry-run`
+   (without a real provider the run stops before building; for a look at the layout only, add
+   `--allow-fixture-voice`: a synthetic signal, refused when `SOCIAL_EXPLAINER_LIVE=true`)
    (needs the sparse checkout of `scripts/social-video`, Chrome and ffmpeg) or
    the example scripts of the kit with `node scripts/social-video/build-explainer.mjs
    --script=<file.json> --out=<dir>`. The article writer and the reviewer need the
@@ -112,6 +114,8 @@ recovery pass retries, then one deduplicated issue opens
 | Check | Fails when | What to do |
 |---|---|---|
 | Structure (`validateScriptStructure`) | scene count, words (110-145), sentence length, card field lengths, hook rules | fix the script or the prompt that produced it: cut what the card already shows; never raise the limit |
+| Voice (before building, in `live` and in `dry`) | `SOCIAL_EXPLAINER_VOICE_PROVIDER` missing or `fixture`: the kit would produce a synthetic signal instead of speech | set the provider in Remote Config; never allow the fixture voice in a real run |
+| Voice (before the upload and the queue) | the result has a fixture voice or provider, no PASSED re-transcription, or no `aiDisclosureInVideo: true` | fix the cause in the kit or the provider; the video is not queued |
 | Story duration (story switch not `off`) | the built video lasts more than 58 s | shorten the script (fewer words), never the pauses or the speed |
 | Facts (`validateScriptFacts`) | a number, date, amount, article of law, acronym or name not in the source; screen and voice disagree (a «0» against «meno di un minuto») | fix the cause: the sentence, the source reading, the card. Never edit the source text, never add the number to an allow-list |
 | Meaning (articles) | the reviewer says `non sostenuta` or `condizione mancante`, or its quotation is not in the source | the exact error goes back to the writer for two corrections; if it keeps failing the next article is tried. Fix the prompt if one kind of error repeats |

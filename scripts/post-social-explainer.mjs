@@ -53,6 +53,8 @@ export function parseArgs(argv) {
     date: get('date'),
     out: get('out'),
     dryRun: argv.includes('--dry-run'),
+    // a synthetic voice, for a local look at the layout only: refused whenever SOCIAL_EXPLAINER_LIVE=true
+    allowFixtureVoice: argv.includes('--allow-fixture-voice'),
   };
 }
 
@@ -123,7 +125,7 @@ export function makeArticleGenerator({ day, env = process.env, log = console.log
 }
 
 /** Real dependencies of the run. */
-export function createDeps({ day, outRoot, env = process.env, log = console.log, root = ROOT } = {}) {
+export function createDeps({ day, outRoot, env = process.env, log = console.log, root = ROOT, allowFixtureVoice = false } = {}) {
   const ledger = (channel) => loadLedger(ledgerPathFor(root, channel));
   const queue = (channel) => loadQueue(queuePathFor(root, channel));
   let ga4Rows;
@@ -135,6 +137,8 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
   return {
     // every video also as a story: off | dry | live (Remote Config SOCIAL_STORY_MODE, default off)
     storyMode: resolveSocialStoryMode(env),
+    // the voice guard (social-explainer-voice-guard.mjs): a missing or `fixture` provider builds nothing
+    voice: { provider: String(env.SOCIAL_EXPLAINER_VOICE_PROVIDER ?? '').trim().toLowerCase(), allowFixture: allowFixtureVoice, live: String(env.SOCIAL_EXPLAINER_LIVE ?? '') === 'true' },
     ledger,
     queue,
     enqueue: (channel, entry, now) => enqueuePost(queuePathFor(root, channel), entry, now),
@@ -284,9 +288,13 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     console.log('ℹ️  SOCIAL_EXPLAINER_MODE=off: i video explainer sono spenti, le slide restano come prima.');
     return 0;
   }
+  if (args.allowFixtureVoice && String(env.SOCIAL_EXPLAINER_LIVE ?? '') === 'true') {
+    console.error('✖ --allow-fixture-voice è rifiutato con SOCIAL_EXPLAINER_LIVE=true: in coda non entra mai una voce sintetica.');
+    return 1;
+  }
   const outRoot = path.resolve(args.out || path.join(env.RUNNER_TEMP || ROOT, 'social-explainer'));
   mkdirSync(outRoot, { recursive: true });
-  const deps = createDeps({ day: plan.day, outRoot, env });
+  const deps = createDeps({ day: plan.day, outRoot, env, allowFixtureVoice: args.allowFixtureVoice });
   const result = await runExplainer({
     mode: plan.mode,
     dryRun: plan.dryRun,

@@ -20,7 +20,7 @@ import {
   slotStatus,
 } from '../scripts/lib/social-explainer-publish.mjs';
 import { buildQueueEntry, enqueuePost, loadQueue, upsertPending } from '../scripts/lib/social-publish-queue.mjs';
-import { createAlarm, loadVideoKit, resolveInvocation } from '../scripts/post-social-explainer.mjs';
+import { createAlarm, createDeps, loadVideoKit, main, parseArgs, resolveInvocation } from '../scripts/post-social-explainer.mjs';
 
 // ───────────────────────── cadence ─────────────────────────
 
@@ -145,6 +145,15 @@ describe('dedup and slot status', () => {
 
 // ───────────────────────── the run ─────────────────────────
 
+/** What the kit's buildExplainer returns for a real voice: provider, a passed re-transcription, the AI disclosure proven. */
+const kitResult = (outDir: string, extra: Record<string, unknown> = {}) => ({
+  videoPath: path.join(outDir, 'v.mp4'), coverPath: path.join(outDir, 'c.png'), durationMs: 51000, width: 1080, height: 1920, bytes: 1000, sha256: 'b'.repeat(64),
+  voice: { provider: 'supertonic', id: 'M1' }, aiDisclosureInVideo: true,
+  checksSummary: { ok: true, total: 2, blockingFailed: [], advisoryFailed: [] },
+  qa: { ok: true, checks: [{ name: 'lufs', ok: true }, { name: 'ritrascrizione', ok: true, detail: '97% delle parole ritrovate' }] },
+  ...extra,
+});
+
 function makeWorld({ ga = true, kitFails = false, scriptFails = false } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-run-'));
   const files = { instagram: path.join(dir, 'ig-queue.json'), tiktok: path.join(dir, 'tt-queue.json') } as Record<string, string>;
@@ -157,7 +166,7 @@ function makeWorld({ ga = true, kitFails = false, scriptFails = false } = {}) {
   const buildExplainer = vi.fn(async (script: { id: string }, { outDir }: { outDir: string }) => {
     if (kitFails) throw new Error('chrome did not start');
     built.push(script.id);
-    return { videoPath: path.join(outDir, 'v.mp4'), coverPath: path.join(outDir, 'c.png'), durationMs: 51000, width: 1080, height: 1920, bytes: 1000, sha256: 'b'.repeat(64), voice: 'fixture' };
+    return kitResult(outDir);
   });
   const jobPicks = [1, 2, 3, 4, 5, 6].map((n) => ({ slug: `job-${n}`, path: `/lavoro-ticino/job-${n}`, views: 100 - n }));
   const deps = {
@@ -194,6 +203,8 @@ function makeWorld({ ga = true, kitFails = false, scriptFails = false } = {}) {
         pagePath: (s: string) => `/traffico-dogane/${s}/oggi/`,
       }),
     },
+    // the voice guard: a real provider (the tests of the guard itself change this)
+    voice: { provider: 'supertonic', allowFixture: false } as { provider?: string; allowFixture: boolean; live?: boolean },
     manifest: {
       load: (kind: string, slotDay: string) => manifests.get(`${kind}-${slotDay}`) ?? null,
       save: (record: { kind: string; slotDay: string }) => { manifests.set(`${record.kind}-${record.slotDay}`, JSON.parse(JSON.stringify(record))); },
@@ -268,32 +279,134 @@ describe('a live run queues one video on both platforms', () => {
     it('a video longer than a story fails with the switch on, and never when it is off', async () => {
       const long = makeWorld();
       (long.deps as any).storyMode = 'dry';
-      long.buildExplainer.mockImplementation(async (_s: unknown, { outDir }: { outDir: string }) => ({ videoPath: path.join(outDir, 'v.mp4'), coverPath: path.join(outDir, 'c.png'), durationMs: 59500, width: 1080, height: 1920, bytes: 1000, sha256: 'b'.repeat(64), voice: 'fixture' }));
+      long.buildExplainer.mockImplementation(async (_s: unknown, { outDir }: { outDir: string }) => kitResult(outDir, { durationMs: 59500 }));
       const result = await run(long);
       expect(result.ok).toBe(false);
       expect(result.results[0].reason).toMatch(/oltre i 58 s di una storia/);
       expect(loadQueue(long.files.instagram).pending).toHaveLength(0);
 
       const off = makeWorld();
-      off.buildExplainer.mockImplementation(async (_s: unknown, { outDir }: { outDir: string }) => ({ videoPath: path.join(outDir, 'v.mp4'), coverPath: path.join(outDir, 'c.png'), durationMs: 59500, width: 1080, height: 1920, bytes: 1000, sha256: 'b'.repeat(64), voice: 'fixture' }));
+      off.buildExplainer.mockImplementation(async (_s: unknown, { outDir }: { outDir: string }) => kitResult(outDir, { durationMs: 59500 }));
       expect((await run(off)).ok).toBe(true);
     });
   });
 
-  it('the traceability of the video lands in the queue, the ledger and the record, and is null where the kit says nothing', async () => {
+  it('the traceability of the video, with the AI disclosure, lands in the queue, the ledger and the record', async () => {
     const world = makeWorld();
-    world.buildExplainer.mockImplementation(async (_s: unknown, { outDir }: { outDir: string }) => ({
-      videoPath: path.join(outDir, 'v.mp4'), coverPath: path.join(outDir, 'c.png'), durationMs: 51000, width: 1080, height: 1920, bytes: 1000, sha256: 'b'.repeat(64),
-      voice: { provider: 'supertonic', id: 'M1' }, kitVersion: '1.2.0', qa: { ok: true, checks: [{ name: 'lufs', ok: true }, { name: 'asr', ok: true }] },
+    world.buildExplainer.mockImplementation(async (_s: unknown, { outDir }: { outDir: string }) => kitResult(outDir, {
+      kitVersion: '1.2.0', voiceDirection: { version: 'regia-2', style: 'calma' }, hookMotif: 'queue', hookType: 'quiz',
+      checksSummary: { ok: true, total: 2, blockingFailed: [], advisoryFailed: [] },
     }));
     await run(world);
     const record = world.manifests.get('job-2026-12-16');
-    expect(record.trace).toMatchObject({ kitVersion: '1.2.0', voiceId: 'M1', voiceDirection: null, qaOutcome: 'ok · 2/2 bloccanti' });
+    expect(record.trace).toMatchObject({ kitVersion: '1.2.0', voiceId: 'M1', voiceDirection: 'regia-2/calma', hookMotif: 'queue', hookType: 'quiz', qaOutcome: 'ok · 2/2 superati', aiDisclosureInVideo: true });
+    expect(record.aiDisclosureInVideo).toBe(true);
     for (const channel of ['instagram', 'tiktok']) {
       const [entry] = loadQueue(world.files[channel]).pending;
       expect(entry.video.explainer).toMatchObject({ kitVersion: '1.2.0', voiceId: 'M1' });
-      expect(entry.ledgerEntries[0]).toMatchObject({ kitVersion: '1.2.0', voiceId: 'M1', hookMotif: null });
+      expect(entry.ledgerEntries[0]).toMatchObject({ kitVersion: '1.2.0', voiceId: 'M1', hookMotif: 'queue', aiDisclosureInVideo: true });
+      expect(entry.aiDisclosureInVideo).toBe(true);
     }
+  });
+
+  describe('the voice guard: no fixture voice ever reaches the queue', () => {
+    const queuedCount = (world: ReturnType<typeof makeWorld>) => ['instagram', 'tiktok'].reduce((n, c) => n + loadQueue(world.files[c]).pending.length, 0);
+
+    for (const provider of [undefined, '', 'fixture']) {
+      for (const mode of ['live', 'dry'] as const) {
+        it(`level 1: provider ${JSON.stringify(provider)} in a ${mode} run builds nothing and reports the error`, async () => {
+          const world = makeWorld();
+          world.deps.voice = { provider, allowFixture: false };
+          const result = await run(world, mode === 'dry' ? { dryRun: true, mode: 'dry' } : {});
+          expect(result.ok).toBe(false);
+          expect(result.results[0].reason).toMatch(/^voce: SOCIAL_EXPLAINER_VOICE_PROVIDER/);
+          expect(world.buildExplainer).not.toHaveBeenCalled();
+          expect(world.uploads).toEqual([]);
+          expect(queuedCount(world)).toBe(0);
+          // the same road as every other error: a live run raises the alarm
+          if (mode === 'live') expect(world.alarm.raise).toHaveBeenCalled();
+        });
+      }
+    }
+
+    it('level 1: the fixture voice is possible only with the explicit option, and never live', async () => {
+      const proof = makeWorld();
+      proof.deps.voice = { provider: 'fixture', allowFixture: true };
+      proof.buildExplainer.mockImplementation(async (_s: unknown, { outDir }: { outDir: string }) => kitResult(outDir, { voice: { provider: 'fixture', id: 'fixture' }, aiDisclosureInVideo: false, qa: { ok: true, checks: [] } }));
+      const dry = await run(proof, { dryRun: true, mode: 'dry' });
+      expect(dry.ok).toBe(true);
+      expect(proof.buildExplainer).toHaveBeenCalledTimes(1);
+
+      const live = makeWorld();
+      live.deps.voice = { provider: 'fixture', allowFixture: true };
+      const result = await run(live);
+      expect(result.ok).toBe(false);
+      expect(result.results[0].reason).toMatch(/--allow-fixture-voice/);
+      expect(live.buildExplainer).not.toHaveBeenCalled();
+      expect(queuedCount(live)).toBe(0);
+    });
+
+    it('level 1 runs before the script: no model is called for a run that cannot be built', async () => {
+      const world = makeWorld();
+      world.deps.voice = { provider: undefined, allowFixture: false };
+      const generate = vi.fn(async () => '{}');
+      world.deps.article.generate = generate;
+      await run(world, { only: 'article' });
+      expect(generate).not.toHaveBeenCalled();
+    });
+
+    const refuse = async (result: Record<string, unknown>, reason: RegExp) => {
+      const world = makeWorld();
+      world.buildExplainer.mockImplementation(async (_s: unknown, { outDir }: { outDir: string }) => kitResult(outDir, result));
+      const out = await run(world);
+      expect(out.ok).toBe(false);
+      expect(out.results[0].reason).toMatch(reason);
+      expect(world.uploads).toEqual([]);
+      expect(queuedCount(world)).toBe(0);
+      expect(world.manifests.size).toBe(0);
+      expect(world.alarm.raise).toHaveBeenCalled();
+    };
+
+    it('the entry point: the provider comes from the environment, the fixture option only from the command line, and never with SOCIAL_EXPLAINER_LIVE=true', async () => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-deps-'));
+      const deps = (env: Record<string, string>, allowFixtureVoice = false) => createDeps({ day: '2026-12-16', outRoot: dir, env, root: dir, allowFixtureVoice, log: () => {} }).voice;
+      expect(deps({})).toEqual({ provider: '', allowFixture: false, live: false });
+      expect(deps({ SOCIAL_EXPLAINER_VOICE_PROVIDER: ' Supertonic ', SOCIAL_EXPLAINER_LIVE: 'true' })).toEqual({ provider: 'supertonic', allowFixture: false, live: true });
+      expect(parseArgs([]).allowFixtureVoice).toBe(false);
+      expect(parseArgs(['--allow-fixture-voice']).allowFixtureVoice).toBe(true);
+      const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const code = await main(['--allow-fixture-voice'], { SOCIAL_EXPLAINER_MODE: 'live', SOCIAL_EXPLAINER_LIVE: 'true', GITHUB_EVENT_NAME: 'workflow_dispatch' } as never);
+      expect(code).toBe(1);
+      expect(errors.mock.calls.flat().join(' ')).toMatch(/--allow-fixture-voice è rifiutato con SOCIAL_EXPLAINER_LIVE=true/);
+      errors.mockRestore();
+    });
+
+    it('level 2: a result with the fixture provider, or the fixture voice id, is refused before the upload', async () => {
+      await refuse({ voice: { provider: 'fixture', id: 'fixture' } }, /segnale sintetico/);
+      await refuse({ voice: 'fixture' }, /segnale sintetico/);
+      await refuse({ voice: { provider: 'supertonic', id: 'fixture' } }, /segnale sintetico/);
+    });
+
+    it('level 2: a result whose checks hold no passed re-transcription is refused (missing, skipped or failed)', async () => {
+      await refuse({ qa: { ok: true, checks: [{ name: 'lufs', ok: true }] } }, /non contengono la ritrascrizione/);
+      await refuse({ qa: undefined }, /non contengono la ritrascrizione/);
+      await refuse({ qa: { ok: true, checks: [{ name: 'ritrascrizione', ok: true, advisory: true, skipped: true, detail: 'non eseguita' }] } }, /ritrascrizione non è superata \(saltata\)/);
+      await refuse({ qa: { ok: true, checks: [{ name: 'ritrascrizione', ok: false, detail: '40%' }] } }, /ritrascrizione non è superata \(fallita\)/);
+      await refuse({ checksSummary: { ok: false, total: 2, blockingFailed: ['lufs'], advisoryFailed: [] } }, /controlli bloccanti falliti: lufs/);
+    });
+
+    it('level 2: a result without aiDisclosureInVideo: true is refused', async () => {
+      await refuse({ aiDisclosureInVideo: false }, /aiDisclosureInVideo/);
+      await refuse({ aiDisclosureInVideo: undefined }, /aiDisclosureInVideo/);
+    });
+
+    it('a good result goes through and carries aiDisclosureInVideo in the queue entry and the record', async () => {
+      const world = makeWorld();
+      const out = await run(world);
+      expect(out.ok).toBe(true);
+      for (const channel of ['instagram', 'tiktok']) expect(loadQueue(world.files[channel]).pending[0].aiDisclosureInVideo).toBe(true);
+      expect(world.manifests.get('job-2026-12-16').aiDisclosureInVideo).toBe(true);
+    });
   });
 
   it('an article video keeps the verdicts of the meaning check in the proof artifact and in the record of the slot', async () => {

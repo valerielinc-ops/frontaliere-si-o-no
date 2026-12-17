@@ -114,9 +114,9 @@ describe('traceability of an explainer video', () => {
 
   it('reads what buildExplainer returned and says null for what it did not', () => {
     const full = explainerTrace({ video: { kitVersion: '1.4.0', voice: { provider: 'supertonic', id: 'M1', direction: 'regia-2' }, hookType: 'myth', qa }, script });
-    expect(full).toEqual({ kitVersion: '1.4.0', voiceId: 'M1', voiceDirection: 'regia-2', hookMotif: 'queue', hookType: 'myth', qaOutcome: 'ok · 2/2 bloccanti · 1 avvisi' });
+    expect(full).toEqual({ kitVersion: '1.4.0', voiceId: 'M1', voiceDirection: 'regia-2', hookMotif: 'queue', hookType: 'myth', qaOutcome: 'ok · 2/2 bloccanti · 1 avvisi', aiDisclosureInVideo: null });
     const bare = explainerTrace({ video: {}, script: { scenes: [{ type: 'hook', show: {} }] } });
-    expect(bare).toEqual({ kitVersion: null, voiceId: null, voiceDirection: null, hookMotif: null, hookType: null, qaOutcome: null });
+    expect(bare).toEqual({ kitVersion: null, voiceId: null, voiceDirection: null, hookMotif: null, hookType: null, qaOutcome: null, aiDisclosureInVideo: null });
     expect(Object.keys(bare)).toEqual([...EXPLAINER_TRACE_KEYS]);
   });
 
@@ -150,7 +150,9 @@ describe('traceability of an explainer video', () => {
 
   it('the queue keeps only the known keys and only short strings', () => {
     expect(sanitizeExplainerTrace({ kitVersion: '1', voiceId: 'x'.repeat(500), extra: 'no', hookMotif: 7, voiceDirection: { a: 1 } }))
-      .toEqual({ kitVersion: '1', voiceId: null, voiceDirection: null, hookMotif: '7', hookType: null, qaOutcome: null });
+      .toEqual({ kitVersion: '1', voiceId: null, voiceDirection: null, hookMotif: '7', hookType: null, qaOutcome: null, aiDisclosureInVideo: null });
+    expect(sanitizeExplainerTrace({ aiDisclosureInVideo: true })?.aiDisclosureInVideo).toBe(true);
+    expect(sanitizeExplainerTrace({ aiDisclosureInVideo: 'yes' })?.aiDisclosureInVideo).toBeNull();
     expect(sanitizeExplainerTrace(undefined)).toBeNull();
     expect(sanitizeExplainerTrace([])).toBeNull();
   });

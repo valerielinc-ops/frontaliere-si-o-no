@@ -25,6 +25,7 @@ import { buildJobScript, describeJob } from './social-explainer-script-job.mjs';
 import { buildBorderScript } from './social-explainer-script-border.mjs';
 import { validateScriptFacts } from './social-explainer-facts.mjs';
 import { VIDEO_LIMITS, validateScriptStructure } from './social-explainer-script.mjs';
+import { videoProblems, voiceProviderProblem } from './social-explainer-voice-guard.mjs';
 import {
   EXPLAINER_VARIANT,
   buildExplainerCaption,
@@ -185,6 +186,13 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
     return reuseVideo({ base, kind, slotDay, manifest, reusable, missing, deps, now, log });
   }
 
+  // Level 1 of the voice guard: no real voice provider, nothing is built (not even the script: no model call is spent)
+  const voiceProblem = voiceProviderProblem({ provider: deps.voice?.provider, allowFixture: deps.voice?.allowFixture === true, live: deps.voice?.live === true || live });
+  if (voiceProblem) {
+    log(`✖ ${kind}-${slotDay}: ${voiceProblem}`);
+    return { ...base, status: 'failed', reason: `voce: ${voiceProblem}`, errors: [voiceProblem] };
+  }
+
   let built;
   try {
     built = await SCRIPT_BUILDERS[kind]({ deps, day, todayIso, now, log });
@@ -210,6 +218,15 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
   } catch (error) {
     log(`✖ ${kind}-${slotDay}: video non costruito: ${error.message}`);
     return { ...base, status: 'failed', reason: `video: ${error.message}`, errors: [error.message] };
+  }
+  // Level 2: whatever the kit returned, a video with a fixture voice, no passed re-transcription or no AI disclosure
+  // in the picture is never uploaded nor queued
+  const refused = videoProblems(video, { allowFixture: deps.voice?.allowFixture === true });
+  if (refused.length) {
+    const reason = `video senza voce verificata: ${refused.join('; ')}`;
+    log(`✖ ${kind}-${slotDay}: ${reason}`);
+    await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts, meaning: built.meaning });
+    return { ...base, status: 'failed', reason, errors: refused };
   }
   // Every video also goes out as a story, which takes 60 s at most: with the story switch on, a longer video is a
   // failure of the script (fix the cause), never a trimmed or silently skipped story.
@@ -239,6 +256,7 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
     video: { bytes: video.bytes, sha256: video.sha256, durationMs: video.durationMs, width: video.width, height: video.height },
     trace,
     ...(storyMode !== 'off' ? { story: true } : {}),
+    aiDisclosureInVideo: trace.aiDisclosureInVideo,
     // the verdicts of the meaning check (articles only): what the source says about every claim of the video
     ...(built.meaning ? { meaning: built.meaning } : {}),
     urls: {},

@@ -325,14 +325,14 @@ function validateVideoMetadata(video) {
 }
 
 /** The keys an explainer video carries for later comparison: always these, each a short string or null. */
-export const EXPLAINER_TRACE_KEYS = Object.freeze(['kitVersion', 'voiceId', 'voiceDirection', 'hookMotif', 'hookType', 'qaOutcome']);
+export const EXPLAINER_TRACE_KEYS = Object.freeze(['kitVersion', 'voiceId', 'voiceDirection', 'hookMotif', 'hookType', 'qaOutcome', 'aiDisclosureInVideo']);
 
 /**
  * Traceability of an explainer video (kit version, voice and its direction, hook motif and type, a short outcome of
- * the checks). Nothing else is copied; a missing or odd value is `null`, never a guess. Readers that do not know the
- * object ignore it.
+ * the checks, and whether the AI disclosure is in the picture: the only boolean). Nothing else is copied; a missing or
+ * odd value is `null`, never a guess. Readers that do not know the object ignore it.
  *
- * @returns {Record<string, string|null>|null} null when `trace` is not an object
+ * @returns {Record<string, string|boolean|null>|null} null when `trace` is not an object
  */
 export function sanitizeExplainerTrace(trace) {
   if (!trace || typeof trace !== 'object' || Array.isArray(trace)) return null;
@@ -341,7 +341,7 @@ export function sanitizeExplainerTrace(trace) {
     const text = String(value).replace(/\s+/g, ' ').trim();
     return text && text.length <= 120 ? text : null;
   };
-  return Object.fromEntries(EXPLAINER_TRACE_KEYS.map((key) => [key, clean(trace[key])]));
+  return Object.fromEntries(EXPLAINER_TRACE_KEYS.map((key) => [key, key === 'aiDisclosureInVideo' ? (typeof trace[key] === 'boolean' ? trace[key] : null) : clean(trace[key])]));
 }
 
 export function isExpired(entry, now = Date.now()) {

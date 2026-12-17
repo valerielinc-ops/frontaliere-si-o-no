@@ -67,6 +67,20 @@ export function summarizeChecks(qa) {
   return `${qa.ok === false || passed < blocking.length ? 'non ok' : 'ok'} · ${passed}/${blocking.length} bloccanti${advisoryFailed ? ` · ${advisoryFailed} avvisi` : ''}`;
 }
 
+/** The kit's voice direction is {version, style}: «versione/stile». */
+function directionText(value) {
+  if (value && typeof value === 'object') return text([value.version, value.style].filter(Boolean).join('/'));
+  return text(value);
+}
+
+/** The kit's own summary of the checks ({ ok, total, blockingFailed, advisoryFailed }) as one line. */
+function summarizeChecksSummary(summary) {
+  if (!summary || typeof summary !== 'object' || !Number.isFinite(summary.total)) return null;
+  const failed = Array.isArray(summary.blockingFailed) ? summary.blockingFailed.length : 0;
+  const advisory = Array.isArray(summary.advisoryFailed) ? summary.advisoryFailed.length : 0;
+  return `${summary.ok === false || failed ? 'non ok' : 'ok'} · ${summary.total - failed - advisory}/${summary.total} superati${advisory ? ` · ${advisory} avvisi` : ''}`;
+}
+
 /**
  * What identifies HOW a video was made, read from what `buildExplainer` returned
  * (the kit fills what it knows; whatever is absent is `null`): kit version, voice
@@ -81,10 +95,11 @@ export function explainerTrace({ video = {}, script = null } = {}) {
   const trace = {
     kitVersion: text(video?.kitVersion ?? video?.kit?.version ?? video?.qa?.kitVersion),
     voiceId: text(video?.voiceId ?? (typeof voice === 'string' ? voice : voice?.id) ?? video?.qa?.voice),
-    voiceDirection: text(video?.voiceDirection ?? voice?.direction ?? voice?.directionVersion ?? video?.qa?.voiceDirection),
+    voiceDirection: directionText(video?.voiceDirection ?? voice?.direction ?? voice?.directionVersion ?? video?.qa?.voiceDirection),
     hookMotif: text(video?.hookMotif ?? video?.qa?.hookMotif ?? script?.scenes?.[0]?.show?.motif),
     hookType: text(video?.hookType ?? video?.qa?.hookType),
-    qaOutcome: text(video?.qaOutcome ?? summarizeChecks(video?.qa)),
+    qaOutcome: text(video?.qaOutcome ?? summarizeChecksSummary(video?.checksSummary) ?? summarizeChecks(video?.qa)),
+    aiDisclosureInVideo: typeof video?.aiDisclosureInVideo === 'boolean' ? video.aiDisclosureInVideo : null,
   };
   return Object.fromEntries(EXPLAINER_TRACE_KEYS.map((key) => [key, trace[key] ?? null]));
 }
@@ -209,7 +224,9 @@ export function buildExplainerQueueEntry({ channel, kind, day, caption, coverUrl
     ...(now === undefined ? {} : { now }),
   });
   // `story: true` marks the video as also meant for a story (SOCIAL_STORY_MODE=live); a reader that does not know it ignores it
-  return story ? { ...entry, story: true } : entry;
+  const withStory = story ? { ...entry, story: true } : entry;
+  // the story flow needs to know the AI disclosure is in the picture; null when the kit did not say
+  return typeof trace?.aiDisclosureInVideo === 'boolean' ? { ...withStory, aiDisclosureInVideo: trace.aiDisclosureInVideo } : withStory;
 }
 
 /**

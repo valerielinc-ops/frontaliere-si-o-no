@@ -498,6 +498,12 @@ video. The creative variant is `explainer-v1`. Rollback is `SOCIAL_EXPLAINER_MOD
   the queues. When one platform already has the slot, the recovery pass queues the
   missing one from that record: same url, same sha256, same script, nothing rebuilt
   or re-uploaded.
+- **Voice guard.** Level 1, before building: `SOCIAL_EXPLAINER_VOICE_PROVIDER` missing or `fixture` is an
+  explicit error in `live` and in the workflow's `dry` runs (the fixture voice exists only in tests and with
+  `--allow-fixture-voice`, refused when `SOCIAL_EXPLAINER_LIVE=true`). Level 2, before the upload and the queue:
+  a result with a fixture voice or provider, without a passed re-transcription in its checks, or without
+  `aiDisclosureInVideo: true` is refused. `aiDisclosureInVideo` travels in the queue entry and in the slot
+  record for the story flow. Code: `scripts/lib/social-explainer-voice-guard.mjs`.
 - **Stories.** Every video also goes out as a story (60 s): at most 145 spoken words, set in one file
   (`scripts/lib/social-explainer-limits.json`). With Remote Config `SOCIAL_STORY_MODE` (`off` | `dry` |
   `live`, default `off`) the slot record (`dry`, `live`) and the queue entry (`live`) carry `story: true`;
