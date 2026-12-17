@@ -138,6 +138,7 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
     // every video also as a story: off | dry | live (Remote Config SOCIAL_STORY_MODE, default off)
     storyMode: resolveSocialStoryMode(env),
     // the voice guard (social-explainer-voice-guard.mjs): a missing or `fixture` provider builds nothing
+    env,
     voice: { provider: String(env.SOCIAL_EXPLAINER_VOICE_PROVIDER ?? '').trim().toLowerCase(), allowFixture: allowFixtureVoice, live: String(env.SOCIAL_EXPLAINER_LIVE ?? '') === 'true' },
     ledger,
     queue,

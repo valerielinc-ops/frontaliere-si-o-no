@@ -9,8 +9,10 @@
 // modifica può irrigidire un controllo ma non svuotarlo. Remote Config governa solo gli interruttori
 // (SOCIAL_EXPLAINER_MODE, SOCIAL_EXPLAINER_VOICE_PROVIDER), mai le soglie.
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { resolveConfig as resolveSupertonic } from './tts-providers/supertonic/config.mjs';
+import { DIRECTION_VERSION as SUPERTONIC_DIRECTION } from './tts-providers/supertonic/direction.mjs';
 
 const DIR = new URL('../', import.meta.url);
 export const CONFIG_PATH = fileURLToPath(new URL('config/explainer.json', DIR));
@@ -51,6 +53,20 @@ function checkShape(raw, shape, p, errors) {
   }
 }
 
+/** Blocco `voice`: provider noto, e per `supertonic` parametri validi e versione della regia aggiornata. */
+function validateVoice(v, errors) {
+  if (!v || typeof v !== 'object') return;
+  const prov = v.provider;
+  if (typeof prov === 'string') {
+    if (!/^[a-z][a-z0-9-]{1,30}$/u.test(prov)) errors.push('voice.provider: nome non valido');
+    else if (prov !== 'fixture' && !existsSync(fileURLToPath(new URL(`tts-providers/${prov}.mjs`, import.meta.url)))) errors.push(`voice.provider: «${prov}» non installato (manca lib/tts-providers/${prov}.mjs)`);
+  }
+  if (prov === 'supertonic') {
+    if (v.direction?.version !== SUPERTONIC_DIRECTION) errors.push(`voice.direction.version: «${v.direction?.version}» ≠ regia installata «${SUPERTONIC_DIRECTION}»`);
+    try { resolveSupertonic(v); } catch (e) { errors.push(`voice: ${e.message}`); }
+  }
+}
+
 export function validateExplainerConfig(raw) {
   const errors = [];
   checkShape(raw, SHAPE, '', errors);
@@ -66,6 +82,7 @@ export function validateExplainerConfig(raw) {
       if (o.motif !== null && !MOTIF_NAMES.includes(o.motif)) errors.push(`${q}.motif: null (dal testo) o ${MOTIF_NAMES.join('|')}`);
     }
   } else if (raw && !r) errors.push('rubrics: mancante');
+  validateVoice(raw?.voice, errors);
   const dt = raw?.disclosure?.aiVoiceText;
   if (typeof dt === 'string' && (dt.length > 40 || !/\bIA\b/u.test(dt))) errors.push('disclosure.aiVoiceText: massimo 40 caratteri e deve nominare l\'IA (parola «IA»)');
   if (raw?.schema !== undefined && raw.schema !== 1) errors.push('schema: versione 1 attesa');

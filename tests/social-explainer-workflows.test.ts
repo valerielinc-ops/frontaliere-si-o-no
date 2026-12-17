@@ -180,8 +180,45 @@ describe('social-explainer-video.yml', () => {
   it('installs the kit with its own lockfile, ffmpeg, and caches Chrome and models', () => {
     expect(all.find((s) => s.run?.includes('npm ci --prefix scripts/social-video'))).toBeTruthy();
     expect(all.find((s) => s.run?.includes('apt-get install') && s.run.includes('ffmpeg'))).toBeTruthy();
-    const cache = all.find((s) => s.uses?.startsWith('actions/cache@'))!;
-    expect(String((cache as { with?: { key?: string } }).with?.key)).toContain("hashFiles('scripts/social-video/package-lock.json')");
+    const restore = step('social-explainer-video.yml', /Restore Chrome and model cache/);
+    expect(restore.uses).toMatch(/^actions\/cache\/restore@/);
+    expect(all.find((s) => s.uses?.startsWith('actions/cache@')), 'the single actions/cache saves only when the whole job succeeds').toBeUndefined();
+  });
+
+  it('saves the Chrome and model cache after the build, even when a video failed, but only if the model is verified', () => {
+    const file = 'social-explainer-video.yml';
+    const restore = step(file, /Restore Chrome and model cache/);
+    const verify = step(file, /Verify the voice model, Praat and Chrome cache/);
+    const save = step(file, /Save Chrome and model cache/);
+    const build = step(file, /Build the videos/);
+    const w = (x: Step) => (x as { with?: { key?: string; path?: string } }).with ?? {};
+    // the key: lockfile + model manifest + Praat manifest; the same key and paths on both sides
+    for (const piece of ['scripts/social-video/package-lock.json', 'model-manifest.json', 'praat-manifest.json']) expect(String(w(restore).key)).toContain(piece);
+    expect(w(save).key).toBe(w(restore).key);
+    expect(w(save).path).toBe(w(restore).path);
+    expect(w(save).path).toContain('scripts/social-video/.cache');
+    // the Chrome HyperFrames renders with lives in ~/.cache/hyperframes/chrome: it must be inside the saved paths it is verified against
+    expect(w(save).path).toContain('~/.cache/hyperframes/chrome');
+    // order: restore → build → verify → save
+    expect(indexOfStep(file, restore)).toBeLessThan(indexOfStep(file, build));
+    expect(indexOfStep(file, verify)).toBeGreaterThan(indexOfStep(file, build));
+    expect(indexOfStep(file, save)).toBeGreaterThan(indexOfStep(file, verify));
+    // conditions: always, only for a run that built, never on a hit, never without a verified model
+    expect(save.uses).toMatch(/^actions\/cache\/save@/);
+    expect(save['continue-on-error']).toBe(true);
+    for (const x of [verify, save]) {
+      expect(x.if).toContain('always()');
+      expect(x.if).toContain("env.SOCIAL_EXPLAINER_RUN == 'true'");
+      expect(x.if).toContain("steps.video_cache.outputs.cache-hit != 'true'");
+    }
+    expect(restore.id).toBe('video_cache');
+    expect(verify.id).toBe('model_verify');
+    expect(verify['continue-on-error']).toBe(true);
+    expect(verify.run).toContain('scripts/social-video/tools/verify-model-cache.mjs');
+    expect(verify.run).not.toContain('--no-browser'); // the verification of Chrome is not optional in CI
+    expect(save.if).toContain("steps.model_verify.outcome == 'success'");
+    // the fail-the-run step stays last and still decides the outcome
+    expect(indexOfStep(file, step(file, /Fail the run/))).toBeGreaterThan(indexOfStep(file, save));
   });
 
   it('writes article scripts through the Codex broker and closes it', () => {

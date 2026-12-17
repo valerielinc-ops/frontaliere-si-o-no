@@ -216,7 +216,8 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
     if (kitCheck && kitCheck.ok === false) {
       return { ...base, status: 'failed', reason: 'il kit video rifiuta il copione', errors: kitCheck.errors };
     }
-    video = await kit.buildExplainer(built.script, { outDir, synthesize: kit.synthesizeExplainerVoice, log });
+    // the kit reads the voice provider (SOCIAL_EXPLAINER_VOICE_PROVIDER) from the SAME environment the guard checked
+    video = await kit.buildExplainer(built.script, { outDir, synthesize: kit.synthesizeExplainerVoice, log, ...(deps.env ? { env: deps.env } : {}) });
   } catch (error) {
     log(`✖ ${kind}-${slotDay}: video non costruito: ${error.message}`);
     return { ...base, status: 'failed', reason: `video: ${error.message}`, errors: [error.message] };

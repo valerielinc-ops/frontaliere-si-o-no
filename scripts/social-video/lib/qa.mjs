@@ -1,6 +1,8 @@
 // Controlli bloccanti del contratto «explainer-v1». Le funzioni di calcolo sono
 // PURE (testabili senza rete né Chrome); i «run*» chiamano ffmpeg/HyperFrames.
-import { transcriptCoverage, normToken, tokenize } from './align.mjs';
+import { transcriptCoverage, normToken, tokenize, similar } from './align.mjs';
+import { matchForms } from './forms-match.mjs';
+import { matchNumbers, numberMentions } from './numbers.mjs';
 import { CARD } from './scenes.mjs';
 import { detectSilences, grayFrames, isFaststart, measureLoudness, probe } from './media.mjs';
 import { runHyperframes } from './hf.mjs';
@@ -151,11 +153,106 @@ export function checkFlashes(stats) {
   return mkCheck('lampeggi', stats.worstPerSec <= LIMITS.flashesPerSecMax * 2, `massimo ${stats.worstPerSec} salti di luminanza in 1 s (limite ${LIMITS.flashesPerSecMax * 2})`, { worst: stats.worstPerSec });
 }
 
-export function checkTranscription(scriptWordsNorm, transcript) {
-  const t = (transcript ?? []).map((w) => normToken(w.text)).filter(Boolean);
-  const cov = transcriptCoverage(scriptWordsNorm, t);
+/**
+ * Ogni numero è UNA unità, qualunque grafia abbia: «64 mila» = «64.000» = «sessantaquattromila» = «64000».
+ * Le parole attese che compongono un numero si fondono in un'unità (peso = parole fuse: nessuna parola esce dal conteggio);
+ * i numeri trascritti diventano un solo token «#valore». Un numero diverso non corrisponde e abbassa il punteggio.
+ */
+function numberUnits(expected, transcript) {
+  const shown = expected.map((x) => String(x.shown ?? ''));
+  const items = []; const weights = [];
+  const mentions = numberMentions(shown);
+  for (let i = 0; i < expected.length; i++) {
+    const m = mentions.find((x) => x.first === i);
+    if (!m) { items.push(expected[i]); weights.push(1); continue; }
+    const span = expected.slice(m.first, m.last + 1);
+    const first = span.flatMap((it) => it.alts[0] ?? []);
+    const second = span.flatMap((it) => it.alts[1] ?? it.alts[0] ?? []);
+    items.push({ alts: [[`#${m.values[0]}`], first, second].filter((a) => a.length), shown: span.map((it) => it.shown).join(' ') });
+    weights.push(span.length);
+    i = m.last;
+  }
+  const words = (transcript ?? []).map((w) => String(w.text));
+  const heard = numberMentions(words, { heard: true });
+  const toks = [];
+  for (let i = 0; i < words.length; i++) {
+    const m = heard.find((x) => x.first === i);
+    if (!m) { toks.push(...(/%/u.test(words[i]) ? [normToken(words[i]), 'per', 'cento'] : [normToken(words[i])])); continue; }
+    toks.push(`#${m.values[0]}`);
+    if (/%/u.test(words.slice(m.first, m.last + 1).join(' '))) toks.push('per', 'cento');
+    i = m.last;
+  }
+  return { items, weights, tokens: toks.filter(Boolean) };
+}
+
+export function checkTranscription(expected, transcript) {
+  const t = (transcript ?? []).flatMap((w) => (/%/u.test(String(w.text)) ? [normToken(w.text), 'per', 'cento'] : [normToken(w.text)])).filter(Boolean);
+  // parole attese con PIÙ forme valide (mostrata o parlata, anche fusa o spezzata): «SSN» = «esse esse enne», «LAMal» = «la mal»
+  if (expected.length && typeof expected[0] === 'object') {
+    const u = numberUnits(expected, transcript);
+    // un numero si confronta ESATTO (64.000 ≠ 34.000): la tolleranza di un refuso vale solo per le parole
+    const { matched } = matchForms(u.items, u.tokens, { eq: (a, b) => (a.startsWith('#') || b.startsWith('#') ? a === b : similar(a, b)) });
+    const total = u.weights.reduce((a, b) => a + b, 0);
+    const count = u.weights.reduce((a, w, i) => a + (matched[i] ? w : 0), 0);
+    const ratio = total ? count / total : 1;
+    const missed = u.items.filter((_, i) => !matched[i]).map((x) => x.shown ?? x.alts[0].join(' '));
+    return mkCheck('ritrascrizione', ratio >= LIMITS.asrMinCoverage, `${round(ratio * 100, 1)}% delle parole ritrovate (minimo ${LIMITS.asrMinCoverage * 100}%)${missed.length ? `; non ritrovate: ${missed.slice(0, 12).join(', ')}` : ''}`, { coverage: ratio, missed });
+  }
+  const cov = transcriptCoverage(expected, t);
   const ratio = typeof cov === 'number' ? cov : cov.coverage ?? cov.ratio ?? 0;
   return mkCheck('ritrascrizione', ratio >= LIMITS.asrMinCoverage, `${round(ratio * 100, 1)}% delle parole ritrovate (minimo ${LIMITS.asrMinCoverage * 100}%)`, { coverage: ratio });
+}
+
+/**
+ * Controllo bloccante SEPARATO dalla soglia del 90%: ogni numero detto del copione deve essere nella trascrizione con lo stesso
+ * valore, qualunque grafia. Un numero mancante o diverso ferma il video, con il valore atteso e quello sentito.
+ * Se manca, la frase che lo contiene viene ritrascritta ISOLATA, una sola volta, prima di bocciare (`retranscribe`).
+ * @param {{ words: {text:string,start:number,end:number}[], transcript: {text:string,start:number,end:number}[], retranscribe?: (clip:{from:number,to:number})=>Promise<{text:string,start:number,end:number}[]> }} a
+ */
+export async function checkSpokenNumbers({ words, transcript, retranscribe }) {
+  const name = 'numeri parlati = copione (trascrizione)';
+  const exp = numberMentions(words.map((w) => w.text)).map((m) => ({ ...m, start: words[m.first].start }));
+  if (!exp.length) return mkCheck(name, true, 'nessun numero detto nel copione', { expected: 0 });
+  const mk = (list, ts) => numberMentions(list.map((w) => w.text), { heard: true, ambiguous: true }).map((m) => ({ ...m, start: list[m.first].start + (ts ?? 0), end: list[m.last].end + (ts ?? 0) }));
+  const heard = mk(transcript ?? []);
+  const res = matchNumbers(exp, heard);
+  const second = new Map(); // indice atteso → numeri sentiti nella seconda trascrizione
+  let recovered = 0;
+  const bad = res.map((r, i) => (r < 0 ? i : -1)).filter((i) => i >= 0);
+  if (bad.length && retranscribe) {
+    // frasi (fino a . ! ? : ;) che contengono i numeri mancanti: una ritrascrizione isolata per frase, mai di più
+    const sentenceOf = (wi) => {
+      let a = wi; let b = wi;
+      while (a > 0 && !/[.!?:;]["»”']?$/u.test(words[a - 1].text)) a--;
+      while (b < words.length - 1 && !/[.!?:;]["»”']?$/u.test(words[b].text)) b++;
+      return [a, b];
+    };
+    const groups = new Map();
+    for (const i of bad) { const [a, b] = sentenceOf(exp[i].first); const k = `${a}-${b}`; if (!groups.has(k)) groups.set(k, { a, b, idx: [] }); groups.get(k).idx.push(i); }
+    for (const g of groups.values()) {
+      const from = Math.max(0, words[g.a].start - 0.35); const to = words[g.b].end + 0.35;
+      let again = [];
+      try { again = await retranscribe({ from, to }); } catch { again = []; }
+      const h2 = mk(again, from);
+      const inSentence = exp.map((m, i) => (m.first >= g.a && m.last <= g.b ? i : -1)).filter((i) => i >= 0);
+      const r2 = matchNumbers(inSentence.map((i) => exp[i]), h2);
+      inSentence.forEach((i, k) => { if (res[i] < 0 && r2[k] >= 0) { res[i] = -2; recovered++; } });
+      for (const i of g.idx) second.set(i, h2);
+    }
+  }
+  const near = (list, t) => list.filter((h) => Math.abs(h.start - t) <= 3).sort((x, y) => Math.abs(x.start - t) - Math.abs(y.start - t))[0];
+  const matchedHeard = new Set(res.filter((r) => r >= 0));
+  const failed = [];
+  res.forEach((r, i) => {
+    if (r !== -1) return;
+    const t = words[exp[i].first].start;
+    const pool = (second.get(i) ?? heard.filter((_, j) => !matchedHeard.has(j))).filter((h) => !h.weak);
+    const h = near(pool, t);
+    failed.push({ expected: exp[i].values[0], shown: exp[i].text, at: round(t, 1), heard: h ? h.values[0] : null, heardText: h?.text ?? null });
+  });
+  if (!failed.length) return mkCheck(name, true, `${exp.length} numeri detti ritrovati con lo stesso valore${recovered ? ` (${recovered} dopo una seconda trascrizione della frase)` : ''}`, { expected: exp.length, recovered, failed });
+  const lines = failed.map((f) => `atteso ${f.expected} («${f.shown}», a ${f.at} s), sentito ${f.heard === null ? 'nessun numero' : `${f.heard} («${f.heardText}»)`}`);
+  return mkCheck(name, false, `${failed.length} su ${exp.length} numeri non ritrovati: ${lines.join('; ')}`, { expected: exp.length, recovered, failed });
 }
 
 /** Cadenza dal piano: nessun buco di eventi maggiori oltre `gap` nella zona card (informativo, il blocco è su pixel). */

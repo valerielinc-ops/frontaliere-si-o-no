@@ -1,0 +1,25 @@
+{
+  "version": "7.0.03",
+  "license": "GPL-3.0-or-later (Praat, Paul Boersma / David Weenink): usato SOLO come eseguibile separato scaricato a runtime; non è incorporato, ricompilato né ridistribuito da questo repository",
+  "platforms": {
+    "darwin": {
+      "url": "https://github.com/praat/praat.github.io/releases/download/v7.0.03/praat7003_mac.dmg",
+      "archive": "praat7003_mac.dmg",
+      "sha256": "5a8eda57682cd16ec38ebd0461bb5e699b30ba2e25fe135ba3847961d8e4fdbb",
+      "bytes": 109507834,
+      "binary": "Praat.app/Contents/MacOS/Praat",
+      "binarySha256": "fc0053d7cdba3681a48c38e64a8c7160141a26a850f9db845aca60d5ff03084b",
+      "binaryBytes": 182357664
+    },
+    "linux-x64": {
+      "url": "https://github.com/praat/praat.github.io/releases/download/v7.0.03/praat7003_linux-x64v3-barren.tar.gz",
+      "archive": "praat7003_linux-x64v3-barren.tar.gz",
+      "sha256": "0061237bd01d1a01488a1b4d60c7f8a747ef6909f90eeec0e7b9af4942bb5570",
+      "bytes": 62655891,
+      "binary": "praat_barren",
+      "binarySha256": "d8a9d58f2d665d960b2f1a9b8cbf004bac7cf196690a1a8fa44e63b497cd033f",
+      "binaryBytes": 120841264,
+      "cpuFlags": ["avx2", "bmi2", "fma"]
+    }
+  }
+}

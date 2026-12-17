@@ -220,6 +220,14 @@ const run = (world: ReturnType<typeof makeWorld>, opts: Record<string, unknown> 
 });
 
 describe('a live run queues one video on both platforms', () => {
+  it('hands the kit the SAME environment the voice guard checked (SOCIAL_EXPLAINER_VOICE_PROVIDER=supertonic)', async () => {
+    const world = makeWorld();
+    const env = { SOCIAL_EXPLAINER_VOICE_PROVIDER: 'supertonic' };
+    (world.deps as Record<string, unknown>).env = env;
+    expect((await run(world)).ok).toBe(true);
+    expect(world.buildExplainer).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ env }));
+  });
+
   it('builds the job video once and queues the SAME video on Instagram and TikTok', async () => {
     const world = makeWorld();
     const result = await run(world);
