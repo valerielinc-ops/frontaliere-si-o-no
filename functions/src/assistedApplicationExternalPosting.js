@@ -88,10 +88,31 @@ export function isLoginWallHost(hostname) {
 
 // ── The text of the page ───────────────────────────────────────────────────
 
+// HTML reads the numeric references 128-159 as Windows-1252 (`&#150;` is an en dash, `&#146;` a right quote),
+// not as the C1 controls Unicode puts there; the five codes Windows-1252 leaves empty read as a space.
+const WINDOWS_1252 = {
+  128: '€', 130: '‚', 131: 'ƒ', 132: '„', 133: '…', 134: '†', 135: '‡', 136: 'ˆ', 137: '‰', 138: 'Š', 139: '‹', 140: 'Œ',
+  142: 'Ž', 145: '‘', 146: '’', 147: '“', 148: '”', 149: '•', 150: '–', 151: '—', 152: '˜', 153: '™', 154: 'š', 155: '›',
+  156: 'œ', 158: 'ž', 159: 'Ÿ',
+};
+
+function characterOfReference(code) {
+  if (!Number.isInteger(code) || code < 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff)) return ' ';
+  if (code >= 128 && code <= 159) return WINDOWS_1252[code] || ' ';
+  return String.fromCodePoint(code);
+}
+
+/** Decimal and hexadecimal character references (`&#150;`, `&#x2013;`), as a browser reads them. */
+export function decodeNumericReferences(text) {
+  return String(text ?? '')
+    .replace(/&#x([0-9a-f]{1,8});/gi, (_, hex) => characterOfReference(Number.parseInt(hex, 16)))
+    .replace(/&#(\d{1,8});/g, (_, decimal) => characterOfReference(Number.parseInt(decimal, 10)));
+}
+
 /** Text taken from a page: no markup, no control characters, one line, bounded. */
 export function cleanText(value, max = 300) {
   const text = typeof value === 'string' || typeof value === 'number' ? String(value) : '';
-  return text
+  return decodeNumericReferences(text)
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'")
     .replace(/&lt;/gi, '<').replace(/&gt;/gi, '>')
@@ -143,6 +164,23 @@ export function jobPostingsFromHtml(html) {
   return { postings, hasItemList };
 }
 
+/**
+ * A place from its parts («Stans», «Nidwalden»), each said once: employers fill locality and region with the same
+ * name when the town is its own canton or district («Stans, Stans», «Herisau, Herisau»).
+ */
+export function placeText(parts, max = 200) {
+  const seen = new Set();
+  const kept = [];
+  for (const part of parts) {
+    const text = cleanText(part, max);
+    const key = fold(text);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    kept.push(text);
+  }
+  return kept.join(', ').slice(0, max);
+}
+
 /** The fields of one JobPosting node, as bounded text. */
 export function postingFieldsFromJsonLd(node) {
   const organization = asList(node?.hiringOrganization)[0];
@@ -160,7 +198,7 @@ export function postingFieldsFromJsonLd(node) {
   return {
     title: cleanText(node?.title ?? node?.name, 300),
     company,
-    location: cleanText([first.locality, first.region].filter(Boolean).join(', '), 200),
+    location: placeText([first.locality, first.region], 200),
     // One place outside Switzerland among others does not make the posting Swiss.
     country: countries.length && countries.every((code) => code === 'CH') ? 'CH' : (countries.find((code) => code !== 'CH') || ''),
     validThrough: cleanText(node?.validThrough, 40),
