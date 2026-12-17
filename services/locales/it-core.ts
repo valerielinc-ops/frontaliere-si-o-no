@@ -1043,6 +1043,7 @@ const translations: Record<string, string> = {
  'jobBoard.pasteLink.callout.title': 'Hai già un annuncio in mente?',
  'jobBoard.pasteLink.callout.body': 'Incolla il link di un annuncio in Svizzera e facciamo preparare la candidatura per 2,99 €.',
  'jobBoard.pasteLink.callout.cta': 'Candidati con un link',
+ 'jobBoard.pasteLink.offerLine': 'Hai trovato un annuncio altrove? Incolla il link ({price})',
  'jobBoard.concierge.landingBadge': 'Automazione + controllo personale per 30 giorni',
  'jobBoard.concierge.priceNote': 'pagamento unico · nessun rinnovo',
  'jobBoard.concierge.howItWorksTitle': 'Dalla ricerca all’invio, con automazione e controllo',
