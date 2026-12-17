@@ -38,6 +38,7 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify } from './crawler-template.mjs';
 import { fetchHtml, normalizeSpace } from './hospital-custom-html-helpers.mjs';
 import { parseReflineListing } from './refline-common.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { extractJobPostingLd, jobPostingDescriptionText, jobPostingAddress } from './jsonld-jobposting.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { SWISS_CANTONS } from './crawler-location-config.mjs';
@@ -140,7 +141,19 @@ export async function fetchAllGallikerJobs() {
     throw err;
   }
 
-  const listings = parseReflineListing(listingHtml, { listingHost: REFLINE_HOST, tenant: REFLINE_TENANT });
+  const listings = parseReflineListing(listingHtml, {
+    listingHost: REFLINE_HOST,
+    tenant: REFLINE_TENANT,
+    // Dropped from the vacancies as before; kept apart as the employer's own channel.
+    onSpontaneous: ({ url, title }) => recordSpontaneousChannel({
+      company: GALLIKER_COMPANY_NAME,
+      companyKey: GALLIKER_KEY,
+      title,
+      url,
+      canton: DEFAULT_CANTON,
+      sourceCrawler: GALLIKER_KEY,
+    }),
+  });
   console.log(`   ✓ ${listings.length} positions on Refline listing`);
   // Preserve a parser-stamped authoritative zero from Refline's explicit
   // no-results state; replacing it with a fresh [] would reintroduce the

@@ -37,6 +37,7 @@ import {
 import { fetchHtmlViaJinaWithRetry, looksLikeAntiBotChallenge } from './jina-proxy.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { getCompanyDefaults } from './crawler-location-config.mjs';
 import { inferAnyCanton, isCantonOnlyLabel, isKnownSwissCity } from './target-swiss-locations.mjs';
 
@@ -210,6 +211,14 @@ function parseListingData(body = '') {
     // never meet the source-body floor (corpus run 36790878741).
     if (row?.IsUnsolicitedApps === true || isSpontaneousApplicationTitle(title)) {
       swissSpontaneousApplications += 1;
+      recordSpontaneousChannel({
+        company: FAULHABER_COMPANY_NAME,
+        companyKey: FAULHABER_KEY,
+        title,
+        url,
+        location,
+        sourceCrawler: FAULHABER_KEY,
+      });
       continue;
     }
     jobs.push({ title, url, location, department });

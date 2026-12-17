@@ -221,10 +221,12 @@ async function main() {
     if (!await loadOriginalCv()) return;
     const { requestCodexBrokerJson } = await import('../lib/ai-models.mjs');
     const started = Date.now();
+    let draftAccounts = null;
     try {
       const documentOrder = await withRegisteredCandidateEmail(order);
       if (documentOrder.documentAccountEmail) maskValues([documentOrder.documentAccountEmail]);
       const aliasActive = order.candidateAlias?.active === true && Boolean(aliasLocalPart(order.candidateAlias?.address));
+      draftAccounts = aliasActive ? portalAccountStore({ db, orderId, key: runKey, mask: (value) => maskValues([value]) }) : null;
       const draft = await buildDraft({
         db, order: documentOrder, orderId, flow: executionFlow, previousDraft, cvBuffer, cvType, bucket, runKey,
         intake: intakeSnapshot.exists ? intakeSnapshot.data() : null,
@@ -232,7 +234,7 @@ async function main() {
         // A portal form read ahead: its questions and required file fields reach the first review.
         // Only pass portal account credentials when the order's routing alias is active so any
         // ATS account verification/reminder e-mails land on our alias and never on the user.
-        accounts: aliasActive ? portalAccountStore({ db, orderId, key: runKey, mask: (value) => maskValues([value]) }) : null,
+        accounts: draftAccounts,
         knowledge: aliasActive ? portalKnowledgeStore({ db }) : null,
         readPortalRequirements,
       });
@@ -250,6 +252,9 @@ async function main() {
         }
         await report({ type: error.eventType, error: safeErrorCode(error) });
       } else await report({ type: 'draft_failed', error: safeErrorCode(error) });
+    } finally {
+      // The candidate's lease on a portal account goes back with the run (accountDeposit.mjs).
+      await draftAccounts?.release?.().catch(() => {});
     }
     return;
   }
@@ -285,6 +290,7 @@ async function main() {
     answerEvidence: answerContext.answerEvidence, nowMs: Date.now() });
   if (shouldDownloadOriginalCv({ mode, draft: submitDraft, flow: executionFlow, order })
     && !await loadOriginalCv()) return;
+  const submitAccounts = portalAccountStore({ db, orderId, key: runKey, mask: (value) => maskValues([value]) });
   try {
     const { sendEmailCascade } = await import('../../functions/src/emailCascade.js');
     const { requestCodexBrokerJson } = await import('../lib/ai-models.mjs');
@@ -300,7 +306,7 @@ async function main() {
       submissionGuard: dryRun ? null : submissionGuard(db, orderId, round, { answerSourceGuard }),
       codex: process.env.CODEX_AUTH_BROKER_SOCKET ? (request) => requestCodexBrokerJson(request) : null,
       // Portal accounts on the order's alias: passwords masked in the log, encrypted in Firestore.
-      accounts: portalAccountStore({ db, orderId, key: runKey, mask: (value) => maskValues([value]) }),
+      accounts: submitAccounts,
       // What each portal taught earlier confirmed submissions (self-correction, level 2).
       knowledge: portalKnowledgeStore({ db }),
       // The record of a send whose outcome may stay unknown, on the draft before the send (null: it failed
@@ -391,8 +397,20 @@ async function main() {
     const factCheckPatch = takeFactCheck(event, previousDraft);
     if (factCheckPatch && !dryRun) await orderRef.collection('ai_drafts').doc('current').set(factCheckPatch, { merge: true });
     await report(event);
+    // «Chi contattare in azienda»: once the send is reported, best effort and after it (never a failure of the run).
+    if (!dryRun && event.type === 'submit_succeeded') {
+      try {
+        const { findContactsAfterSend } = await import('./lib/contacts.mjs');
+        const contacts = await findContactsAfterSend({ db, orderRef, orderId, draft: submitDraft });
+        if (contacts.status !== 'off') summary(`contacts search: ${contacts.status}`);
+      } catch (error) {
+        summary(`contacts search: ${safeErrorCode(error)}`);
+      }
+    }
   } catch (error) {
     await report({ type: 'submit_failed', error: safeErrorCode(error) });
+  } finally {
+    await submitAccounts.release?.().catch(() => {});
   }
 }
 

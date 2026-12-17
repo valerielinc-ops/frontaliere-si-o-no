@@ -701,6 +701,13 @@ describe('cleanup-jobs standard mode — archives within-slice slug-dedup losers
       path.resolve(process.cwd(), 'build-plugins', 'shared'),
       path.join(sandbox, 'build-plugins', 'shared'),
     );
+    // spontaneous-channels.mjs (imported by dedicated-crawler-common.mjs)
+    // reaches the employer-name key through a sandbox-relative path.
+    fs.mkdirSync(path.join(sandbox, 'functions', 'src', 'lib'), { recursive: true });
+    fs.symlinkSync(
+      path.resolve(process.cwd(), 'functions', 'src', 'lib', 'employerCap.js'),
+      path.join(sandbox, 'functions', 'src', 'lib', 'employerCap.js'),
+    );
     fs.mkdirSync(path.join(sandbox, 'data'), { recursive: true });
     fs.mkdirSync(path.join(sandbox, 'public', 'data'), { recursive: true });
     // Several crawler helpers statically import these git-tracked data files

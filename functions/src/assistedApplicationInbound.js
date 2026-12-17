@@ -36,6 +36,7 @@ import { ASSISTED_APPLICATION_AUDIT_SUBCOLLECTION, ASSISTED_APPLICATIONS_COLLECT
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { currentPendingPortalAccount, currentRecoveringPortalAccount, exactPortalVerificationUrl, MAX_PORTAL_VERIFICATION_URL, pendingAccountForCode, portalAccountForNotice, recoveringPortalAccountForReset } from './assistedApplicationPortalSites.js';
 import { aliasTarget } from './assistedApplicationAlias.js';
+import { orderUsesCandidateDeposit, portalAccountsFor } from './assistedApplicationPortalDeposit.js';
 import { candidateOrderFacts, mirrorQueueForward, queueUnmatchedMessage, UNMATCHED_COLLECTION, unmatchedRawKey } from './assistedApplicationUnmatchedInbox.js';
 import { citedMessageIds, resolveInboundOrder } from './assistedApplicationInboundMatch.js';
 import { applyAutomationEvent, AUTOMATION_SUBCOLLECTION, confirmSubmissionByEmployer, FLOW_DOC_ID } from './assistedApplicationAutomation.js';
@@ -43,6 +44,7 @@ import { isUnconfirmedSubmission, submissionRefFor } from './assistedApplication
 import { assistedEmailTracking } from './assistedApplicationEmailEvents.js';
 import { brandButton, brandCallout, brandParagraph, brandSignature, renderBrandedEmail } from './assistedApplicationEmailLayout.js';
 import { buildOrderPageUrl, customerEmailFor, resolveOrderLocale } from './assistedApplicationNotifications.js';
+import { secondLookCategory, settlesOrder } from './assistedApplicationInboundDecision.js';
 import { decryptJson, encryptJson, runKeyFrom } from './lib/evidenceCrypto.js';
 import { addressOf, decodeHtmlEntities, parseHeaders, parseMimeMessage, senderAuthenticated, singleMailboxAddress } from './lib/mimeMessage.js';
 
@@ -1369,7 +1371,14 @@ const PROCESSING_STALE_MS = 10 * 60 * 1000;
  */
 async function portalAccountsForOrder(orderRef) {
   const snapshot = await orderRef.collection('automation').doc(PORTAL_ACCOUNTS_DOC_ID).get();
-  return snapshot.data() || {};
+  const own = snapshot.data() || {};
+  // An order on the candidate's own address may keep its accounts in the candidate's deposit: the entries whose
+  // operation (a code, a verification, a reset) this order has in progress.
+  if (!orderRef.firestore) return own;
+  const order = (await orderRef.get()).data() || {};
+  return orderUsesCandidateDeposit(order)
+    ? portalAccountsFor({ db: orderRef.firestore, orderId: orderRef.id, order, view: 'operation' })
+    : own;
 }
 
 function portalAccountMessageIsCurrent(candidate, receivedAt) {
@@ -1862,7 +1871,7 @@ export async function forwardAssistedApplicationInboundByOwner({ db, bucket, ord
  * @param {{db, bucket, orderId:string, messageId:string, runKey:string, classify:Function, sendCascade:Function, runEffect?:Function, nowMs?:number}} deps
  *   runEffect: the automation's effects (assistedApplicationAutomationEffects.js), for the settlement
  */
-export async function processAssistedApplicationInbound({ db, bucket, orderId, messageId, runKey, classify, sendCascade, runEffect = null, nowMs = Date.now() }) {
+export async function processAssistedApplicationInbound({ db, bucket, orderId, messageId, runKey, classify, sendCascade, runEffect = null, nowMs = Date.now(), decisionDeps = {} }) {
   const orderRef = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
   const ref = orderRef.collection('inbox').doc(messageId);
   let claimed = null;
@@ -1905,6 +1914,22 @@ export async function processAssistedApplicationInbound({ db, bucket, orderId, m
         verificationUrl: await linkOfWaitingAccount(orderRef, { ...rules, authenticated, receivedAt: claimed.receivedAt }),
       }, { subject: rules.sourceSubject, text: rules.sourceText });
     }
+
+    // The decision model's second look (use `inbox`, switch DECISION_USE_INBOX), only where the classifier says
+    // `other` or disagrees with the rules. Off or shadow: today's category stands.
+    const modelDecision = await secondLookCategory({
+      message,
+      classification,
+      rules,
+      authenticated,
+      orderId,
+      locale: resolveOrderLocale(order),
+      loadKnown: async () => {
+        const draft = (await orderRef.collection('ai_drafts').doc('current').get()).data() || {};
+        return { order, profile: draft.profile, identity: draft.identity };
+      },
+    }, decisionDeps);
+    if (modelDecision) classification = sanitizeClassification({ ...classification, category: modelDecision.category }, message);
 
     // Structural portal notices are only a content classification. Any order
     // effect still needs the exact account binding below; an unknown or
@@ -1984,8 +2009,10 @@ export async function processAssistedApplicationInbound({ db, bucket, orderId, m
         : classification.category === 'auto_acknowledgement' && rules.category !== 'auto_acknowledgement'
           ? { ...classification, category: 'other', summaryIt: '', summaryCandidate: '', needsReply: false }
         : classification;
+    // A category only the model gave is a reading, not a proof: it never settles the order's submission.
     const correlationStatus = RECEIPT_CATEGORIES.has(recorded.category)
       && (recorded.category !== 'auto_acknowledgement' || rules.category === 'auto_acknowledgement')
+      && settlesOrder({ modelCategory: modelDecision?.category, recordedCategory: recorded.category, rulesCategory: rules.category })
       ? 'verified'
       : 'unknown';
     const automatedSender = automatedMessage(message);
@@ -2076,6 +2103,7 @@ export async function processAssistedApplicationInbound({ db, bucket, orderId, m
         subject: String(message.subject || '').slice(0, 300),
         attachments: message.attachments.map((item) => item.filename || 'allegato').slice(0, 20),
         classifiedBy,
+        ...(modelDecision ? { decisionModelCategory: modelDecision.category } : {}),
         ...recorded,
         ...(detectedPortalNotice ? { portalNoticeKind: detectedPortalNotice } : {}),
         ...(portalNoticeHeld ? { portalNoticeHeld: true } : {}),

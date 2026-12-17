@@ -190,6 +190,8 @@ const PORTAL_STOP_RECOVERY_CONTRACT = Object.freeze({
   'portal:application_region_unsupported': TRANSPORT_STOP,
   'portal:swiss_runner_offline': TRANSPORT_STOP,
   'portal:portal_rate_limited': RATE_LIMIT_STOP,
+  // Another order of the same candidate works this portal's account right now: back later, on the short ladder.
+  'portal:account_busy': TRANSPORT_STOP,
 
   'portal:captcha': CAPTCHA_STOP,
   'portal:captcha_provider_unavailable': CAPTCHA_STOP,
