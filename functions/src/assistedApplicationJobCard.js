@@ -148,6 +148,15 @@ async function resolveCompanyLogo(order, fetchImpl) {
   return logoLookupCache.get(key);
 }
 
+/** Resolve a verified company logo for email cards without fetching job details. */
+export async function resolveAssistedCompanyLogo(order, fetchImpl = fetch) {
+  try {
+    return await resolveCompanyLogo(order, fetchImpl);
+  } catch {
+    return '';
+  }
+}
+
 function detailSalaryFields(detail) {
   const baseSalary = normalizedBaseSalary(detail?.baseSalary);
   const min = finitePositiveNumber(detail?.salaryMin) || finitePositiveNumber(baseSalary?.value?.minValue);
