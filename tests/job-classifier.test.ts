@@ -326,9 +326,27 @@ describe('closed', () => {
     }
   });
 
+  // The code, not the comments: block and line comments are removed first (a `//` inside a string, as in a URL, is kept).
+  const withoutComments = (source: string) => source
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1');
+  const readsClassifierOrSwitch = (source: string) => {
+    const code = withoutComments(source);
+    return /\bDECISION_/u.test(code)
+      || /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*)['"`][^'"`]*job-classifier/u.test(code);
+  };
+
   it('validate-job-url.mjs reads no environment and imports nothing from the classifier', () => {
     const source = readFileSync(new URL('../scripts/lib/validate-job-url.mjs', import.meta.url), 'utf8');
-    expect(source).not.toMatch(/DECISION_|job-classifier/u);
+    expect(readsClassifierOrSwitch(source)).toBe(false);
+  });
+
+  it('the check stays strict: a source that really imports the classifier or reads the switch is rejected, a comment is not', () => {
+    expect(readsClassifierOrSwitch("import { closedHint } from './job-classifier.mjs';\nexport const a = 1;")).toBe(true);
+    expect(readsClassifierOrSwitch("export const a = async () => (await import('./job-classifier.mjs')).closedHint();")).toBe(true);
+    expect(readsClassifierOrSwitch("const { closedHint } = require('./job-classifier.mjs');")).toBe(true);
+    expect(readsClassifierOrSwitch('export const a = process.env.DECISION_USE_CRAWLER;')).toBe(true);
+    expect(readsClassifierOrSwitch("export const a = 1; // see job-classifier.mjs and DECISION_USE_CRAWLER\n/* DECISION_X in job-classifier */")).toBe(false);
   });
 });
 
