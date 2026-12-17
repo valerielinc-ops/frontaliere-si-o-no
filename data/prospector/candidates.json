@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-17T14:01:10.895Z",
+  "updatedAt": "2026-12-17T14:01:41.960Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -1292229,12 +1292229,12 @@
     },
     "provia-executive@spreitenbach": {
       "key": "provia-executive@spreitenbach",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-09-04T08:08:04.947Z",
-      "updatedAt": "2026-12-17T13:22:55.828Z",
+      "updatedAt": "2026-12-17T14:01:41.919Z",
       "name": "Provia Executive GmbH",
       "city": "Spreitenbach",
       "zip": "8957",
@@ -1292946,7 +1292946,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "22089",
+      "promotionBranch": "prospector/promote-2026-12-17"
     },
     "provia-personal@spreitenbach": {
       "key": "provia-personal@spreitenbach",
@@ -2458691,12 +2458693,12 @@
     },
     "vicollective@zurich": {
       "key": "vicollective@zurich",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-08T14:38:14.473Z",
-      "updatedAt": "2026-12-17T13:24:28.144Z",
+      "updatedAt": "2026-12-17T14:01:41.920Z",
       "name": "ViCOLLECTIVE AG",
       "secoEmployerName": "ViCOLLECTIVE AG",
       "secoEmployerClassification": "direct",
@@ -2459031,7 +2459033,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "22089",
+      "promotionBranch": "prospector/promote-2026-12-17"
     },
     "workmanagement@thalwil": {
       "key": "workmanagement@thalwil",
