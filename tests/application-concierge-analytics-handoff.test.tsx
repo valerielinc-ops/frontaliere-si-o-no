@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
   checkout: vi.fn(), fetchService: vi.fn(), logEvent: vi.fn(), auth: { currentUser: null as any },
 }));
 vi.mock('@/services/i18n', () => ({ getLocale: () => 'it', useLocale: () => ['it'], useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock('@/services/firebase', () => ({ getApp: async () => ({}), getAnalytics: async () => ({}), getConfigValue: async () => '' }));
+vi.mock('@/services/firebase', () => ({ getApp: async () => ({}), getAnalytics: async () => ({}), getConfigValue: async () => '', getPublicConfigValue: vi.fn(async () => '') }));
 vi.mock('firebase/analytics', () => ({ logEvent: mocks.logEvent, setUserProperties: vi.fn() }));
 vi.mock('firebase/auth', () => ({ getAuth: () => mocks.auth }));
 vi.mock('@/services/posthog', () => ({ captureEvent: vi.fn() }));

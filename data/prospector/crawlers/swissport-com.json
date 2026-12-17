@@ -1,0 +1,27 @@
+{
+  "companyKey": "swissport-com",
+  "companyName": "Swissport",
+  "companyHost": "careers-swissport.icims.com",
+  "verifiedEmployerDomain": "swissport.com",
+  "platform": "icims.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://careers-swissport.icims.com/jobs/search?ss=1&hashed=-625920382"
+  ],
+  "detailTemplate": "/jobs/*/*/job",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 20,
+  "sampleTitles": [
+    "Job Title Station Administrator- Centralised Support 11807 - Station Administrator- Centralised Support",
+    "Job Title Heavy Goods Vehicle Technician - Skilled 11806 - Heavy Goods Vehicle Technician - Skilled",
+    "Job Title Airside Ramp Agent - PART TIME - UK 11783 - Airside Ramp Agent - PART TIME - UK",
+    "Job Title Dispatch Agent (Operations) - PART TIME - UK 11782 - Dispatch Agent (Operations) - PART TIME - UK",
+    "Job Title Aircraft Cleaning Agent - PART TIME - UK 11781 - Aircraft Cleaning Agent - PART TIME - UK"
+  ],
+  "canton": "GE",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-17T12:31:22.032Z",
+  "candidateKey": "swissport"
+}

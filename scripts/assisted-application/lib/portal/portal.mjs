@@ -170,7 +170,9 @@ function verifiedUmantisApplicantContext(stageContext, currentUrl) {
     const posting = new URL(String(stageContext.postingUrl));
     const current = new URL(String(currentUrl || ''));
     if (!isUmantisUrl(application.href) || !isUmantisUrl(posting.href) || !isUmantisUrl(current.href)
-      || application.username || application.password || posting.username || posting.password || current.username || current.password
+      || application.username || application.password || application.hash
+      || posting.username || posting.password || posting.hash
+      || current.username || current.password || current.hash
       || !isUmantisPostingEntry({ applyUrl: application.href, postingUrl: posting.href })
       || current.origin !== application.origin
       || current.pathname.replace(/\/+$/, '').toLowerCase() !== application.pathname.replace(/\/+$/, '').toLowerCase()
@@ -850,6 +852,7 @@ export function profileSectionQuestionsOwnedByCv(candidate, questions) {
 
 const POPUP_WAIT_TIMEOUT_MS = 60_000;
 const POPUP_GRACE_MS = 6_000;
+const UMANTIS_APPLICATION_MOUNT_TIMEOUT_MS = 20_000;
 // Scans that only look for buttons, a CAPTCHA or a login never open listboxes (see extractFields).
 const NAVIGATION = { listboxOptions: false };
 // Keep the portal loop below the workflow job ceiling so a slow or redrawing
@@ -1359,23 +1362,44 @@ function umantisPostingAddressFromApplication(value) {
   return route ? `${route.origin}/Vacancies/${route.vacancyId}/Description/${route.stepId}` : '';
 }
 
-function umantisVacancyRoute(value) {
+function umantisVacancyRouteEvidence(value) {
   try {
     const url = new URL(String(value || ''));
     if (!isUmantisUrl(url.href)) return null;
     const vacancyId = /^\/vacancies\/(\d+)(?:\/|$)/i.exec(url.pathname)?.[1] || '';
-    return vacancyId ? { origin: url.origin, vacancyId } : null;
+    return vacancyId ? {
+      origin: url.origin,
+      vacancyId,
+      trusted: !url.username && !url.password && !url.hash,
+    } : null;
+  } catch {
+    return null;
+  }
+}
+
+function umantisVacancyRoute(value) {
+  const route = umantisVacancyRouteEvidence(value);
+  return route?.trusted ? { origin: route.origin, vacancyId: route.vacancyId } : null;
+}
+
+function umantisPostingVacancyRoute(value) {
+  try {
+    const url = new URL(String(value || ''));
+    if (url.username || url.password || url.hash || !isUmantisUrl(url.href)) return null;
+    const match = /^\/vacancies\/(\d+)(?:\/description(?:\/(\d+))?)?\/?$/i.exec(url.pathname);
+    return match ? { origin: url.origin, vacancyId: match[1], stepId: match[2] || null } : null;
   } catch {
     return null;
   }
 }
 
 function hasConflictingUmantisVacancyRoute(applyUrl, candidates) {
-  const application = umantisVacancyRoute(applyUrl);
+  const application = umantisVacancyRouteEvidence(applyUrl);
   if (!application) return false;
+  if (!application.trusted) return true;
   return candidates.some((candidate) => {
-    const route = umantisVacancyRoute(candidate);
-    return route && (route.origin !== application.origin || route.vacancyId !== application.vacancyId);
+    const route = umantisVacancyRouteEvidence(candidate);
+    return route && (!route.trusted || route.origin !== application.origin || route.vacancyId !== application.vacancyId);
   });
 }
 
@@ -1404,7 +1428,8 @@ function isUmantisPostingEntry({ applyUrl, postingUrl } = {}) {
   try {
     const apply = new URL(String(applyUrl || ''));
     const posting = new URL(String(postingUrl || ''));
-    if (!isUmantisUrl(apply.href)) return false;
+    if (apply.username || apply.password || apply.hash || posting.username || posting.password || posting.hash
+      || !isUmantisUrl(apply.href) || !isUmantisUrl(posting.href)) return false;
     const applyId = /\/vacancies\/(\d+)\/application(?:\/|$)/i.exec(apply.pathname)?.[1];
     const postingId = /\/vacancies\/(\d+)(?:\/description(?:\/[^/]+)?)?\/?$/i.exec(posting.pathname)?.[1];
     return apply.origin === posting.origin && Boolean(applyId && postingId && applyId === postingId);
@@ -1422,7 +1447,8 @@ function umantisApplicationEntryUrl({ applyUrl, postingUrl } = {}) {
   try {
     const apply = new URL(String(applyUrl || ''));
     const posting = new URL(String(postingUrl || ''));
-    if (!isUmantisUrl(apply.href) || !isUmantisUrl(posting.href)
+    if (apply.username || apply.password || apply.hash || posting.username || posting.password || posting.hash
+      || !isUmantisUrl(apply.href) || !isUmantisUrl(posting.href)
       || apply.origin !== posting.origin
       || apply.pathname.replace(/\/+$/, '') !== posting.pathname.replace(/\/+$/, '')) return '';
     const match = /^\/vacancies\/(\d+)\/description\/(\d+)\/?$/i.exec(posting.pathname);
@@ -3458,6 +3484,134 @@ async function awaitWorkdayApplicationMount(page, snapshot) {
   return current;
 }
 
+function umantisApplicationRouteForContext(stageContext = {}) {
+  const applicationUrl = stageContext.applicationUrl
+    || umantisApplicationEntryUrl(stageContext)
+    || stageContext.applyUrl;
+  const route = umantisApplicationNewRoute(applicationUrl);
+  if (!route || stageContext?.postingEntry !== true) return null;
+
+  const applyEvidence = umantisVacancyRouteEvidence(stageContext.applyUrl);
+  if (applyEvidence && !applyEvidence.trusted) return null;
+
+  const applyRoute = umantisApplicationNewRoute(stageContext.applyUrl);
+  if (applyRoute && (applyRoute.origin !== route.origin
+    || applyRoute.vacancyId !== route.vacancyId || applyRoute.stepId !== route.stepId)) return null;
+
+  const postingValue = String(stageContext.postingUrl || '').trim();
+  if (!postingValue) return null;
+  const postingRoute = umantisPostingVacancyRoute(postingValue);
+  if (postingRoute) {
+    if (postingRoute.origin !== route.origin || postingRoute.vacancyId !== route.vacancyId
+      || (postingRoute.stepId && postingRoute.stepId !== route.stepId)) return null;
+  } else if (isUmantisUrl(postingValue) || stageContext.allowSingleExternalApplicationEntry !== true) {
+    return null;
+  }
+  return { applicationUrl: new URL(String(applicationUrl)).href, ...route };
+}
+
+function umantisContextClaimsApplicationRoute(stageContext = {}) {
+  return [stageContext.applicationUrl, stageContext.applyUrl, umantisApplicationEntryUrl(stageContext)]
+    .some(looksLikeUmantisApplicationNewPath);
+}
+
+function umantisSelectedPostingPageBound(url, stageContext = {}, expected) {
+  if (!expected || stageContext?.postingEntry !== true || !stageContext.postingUrl) return false;
+  try {
+    const current = new URL(String(url || ''));
+    const posting = new URL(String(stageContext.postingUrl || ''));
+    if (current.username || current.password || current.hash || posting.username || posting.password || posting.hash) return false;
+    const postingRoute = umantisPostingVacancyRoute(posting.href);
+    if (postingRoute) {
+      if (postingRoute.origin !== expected.origin || postingRoute.vacancyId !== expected.vacancyId
+        || (postingRoute.stepId && postingRoute.stepId !== expected.stepId)) return false;
+    } else if (isUmantisUrl(posting.href) || stageContext.allowSingleExternalApplicationEntry !== true) {
+      return false;
+    }
+    return samePostingAddress(current.href, posting.href);
+  } catch {
+    return false;
+  }
+}
+
+function umantisApplicationMountRouteBound(url, stageContext) {
+  const current = umantisApplicationNewRoute(url);
+  const expected = umantisApplicationRouteForContext(stageContext);
+  return Boolean(current && expected
+    && current.origin === expected.origin
+    && current.vacancyId === expected.vacancyId
+    && current.stepId === expected.stepId);
+}
+
+function umantisApplicationFormMounted(snapshot) {
+  const fields = Array.isArray(snapshot?.fields) ? snapshot.fields : [];
+  const fieldsByForm = new Map();
+  for (const field of fields) {
+    if (!Number.isSafeInteger(field?.form) || field.form < 0) continue;
+    const key = `${Number(field?.frame) || 0}:${field.form}`;
+    const group = fieldsByForm.get(key) || [];
+    group.push(field);
+    fieldsByForm.set(key, group);
+  }
+  const hasApplicantForm = [...fieldsByForm.values()].some((group) => {
+    const hasEmail = group.some((field) => field?.inputType === 'email' || field?.autocomplete === 'email'
+      || isIdentityEmailCaption(umantisIdentityCaption(field)));
+    const hasGivenName = group.some((field) => field?.autocomplete === 'given-name'
+      || UMANTIS_APPLICANT_IDENTITY_RE.givenName.test(umantisIdentityCaption(field)));
+    const hasFamilyName = group.some((field) => field?.autocomplete === 'family-name'
+      || UMANTIS_APPLICANT_IDENTITY_RE.familyName.test(umantisIdentityCaption(field)));
+    return hasEmail && hasGivenName && hasFamilyName && hasApplicationForm({ fields: group });
+  });
+  return hasApplicantForm;
+}
+
+function looksLikeUmantisApplicationNewPath(value) {
+  try {
+    const url = new URL(String(value || ''));
+    return isUmantisUrl(url.href) && /^\/vacancies\/\d+\/application\/new(?:\/|$)/i.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
+async function awaitUmantisApplicationMount(page, snapshot, stageContext, { pendingEntry = false } = {}) {
+  let current = snapshot;
+  const currentUrl = page.url();
+  const expected = umantisApplicationRouteForContext(stageContext);
+  const currentRoute = umantisApplicationNewRoute(currentUrl);
+  if (!currentRoute) {
+    const contextClaimsApplication = umantisContextClaimsApplicationRoute(stageContext);
+    const unboundApplicationPath = looksLikeUmantisApplicationNewPath(currentUrl);
+    if (!contextClaimsApplication) {
+      return { status: unboundApplicationPath ? 'route_unbound' : 'not_applicable', snapshot: current };
+    }
+    if (!pendingEntry && umantisSelectedPostingPageBound(currentUrl, stageContext, expected)) {
+      return { status: 'not_applicable', snapshot: current };
+    }
+    return { status: 'route_unbound', snapshot: current };
+  }
+  if (!expected || !umantisApplicationMountRouteBound(currentUrl, stageContext)) {
+    return { status: 'route_unbound', snapshot: current };
+  }
+  if (umantisApplicationFormMounted(current)) return { status: 'ready', snapshot: current };
+
+  for (let waited = 0; waited < UMANTIS_APPLICATION_MOUNT_TIMEOUT_MS
+    && !umantisApplicationFormMounted(current); waited += 1000) {
+    await page.waitForTimeout(1000);
+    if (!umantisApplicationMountRouteBound(page.url(), stageContext)) {
+      return { status: 'route_unbound', snapshot: current };
+    }
+    current = await extractFields(page, NAVIGATION).catch(() => current);
+    if (!umantisApplicationMountRouteBound(page.url(), stageContext)) {
+      return { status: 'route_unbound', snapshot: current };
+    }
+  }
+  return {
+    status: umantisApplicationFormMounted(current) ? 'ready' : 'timeout',
+    snapshot: current,
+  };
+}
+
 /**
  * A page is the same page when its URL and controls are the same.  Workday's
  * steps share one URL, and a few single-page ATS flows also reuse the labels;
@@ -5056,6 +5210,11 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     const cookieStatus = ['none', 'dismissed', 'unresolved'].includes(cookies.status) ? cookies.status : 'unresolved';
     reportNavigation({ hop: hop + 1, phase: 'cookie_check', cookieStatus, controls: applicationControls, ownedEntries, entryResolution });
     if (cookies.status === 'unresolved') return result({ handoff: 'cookie_preferences_unresolved' });
+    const initialUmantisMount = await awaitUmantisApplicationMount(page, snapshot, stageContext);
+    snapshot = initialUmantisMount.snapshot;
+    if (initialUmantisMount.status === 'route_unbound' || initialUmantisMount.status === 'timeout') {
+      return result({ handoff: 'application_stage_unknown' });
+    }
     let workdayStage = null;
     if (stageContext && isWorkdayTenantUrl(stageContext.applyUrl)) {
       workdayStage = applicationStage({ ...snapshot, text: await pageText(page) }, {
@@ -5260,6 +5419,13 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     }
     if (!await ensurePortalChallenge()) return result({ handoff: 'captcha' });
     snapshot = await extractFields(page, NAVIGATION);
+    const postEntryUmantisMount = await awaitUmantisApplicationMount(page, snapshot, stageContext, {
+      pendingEntry: followedApplicationEntryThisHop,
+    });
+    snapshot = postEntryUmantisMount.snapshot;
+    if (postEntryUmantisMount.status === 'route_unbound' || postEntryUmantisMount.status === 'timeout') {
+      return result({ handoff: 'application_stage_unknown' });
+    }
     const landedWorkdayRoute = workdayJobRoute(page.url());
     if (followedApplicationEntryThisHop && landedWorkdayRoute && isWorkdayTenantUrl(page.url())
       && !isWorkdayTenantUrl(stageContext?.applyUrl) && !await currentApplicationDiversion(snapshot)) {

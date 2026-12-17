@@ -1,0 +1,31 @@
+{
+  "companyKey": "leselfes-com",
+  "companyName": "Les Elfes Int. SA",
+  "companyHost": "leselfes.com",
+  "verifiedEmployerDomain": "leselfes.com",
+  "platform": "",
+  "mode": "free-text",
+  "seedUrls": [
+    "https://www.leselfes.com/it/les-elfes-international-lavora-con-noi/modulo-infermiere/"
+  ],
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": false,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Modulo infermiere"
+  ],
+  "canton": "VS",
+  "freeTextContractVersion": 1,
+  "sourceLocation": {
+    "location": "Verbier",
+    "addressLocality": "Verbier",
+    "addressRegion": "VS",
+    "addressCountry": "CH",
+    "postalCode": "1936"
+  },
+  "permanentApplications": [],
+  "sourceLang": "it",
+  "learnedAt": "2026-12-17T12:31:20.296Z",
+  "candidateKey": "les-elfes-int@verbier"
+}
