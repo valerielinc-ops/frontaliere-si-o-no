@@ -37,6 +37,11 @@ describe('in-page confirmation after the final click', () => {
     'La vostra domanda è stata correttamente ricevuta.',
     'La sua domanda è stata trasmessa',
     'Votre candidature a été envoyée. Merci !',
+    '✓ La tua domanda è stata inviata con successo.',
+    'Pagina iniziale\nLa tua domanda è stata inviata con successo.\nTorna all’elenco lavori',
+    'Candidatura\n✓ Deine Bewerbung wurde erfolgreich abgeschickt.',
+    'Grazie Anna, la tua domanda è stata inviata.',
+    'Ricevuto. “La tua domanda è stata inviata”',
   ];
   const NOT_SENT_PAGES = [
     'Ihre Bewerbung konnte nicht abgeschickt werden',
@@ -51,6 +56,23 @@ describe('in-page confirmation after the final click', () => {
     'Quando la tua domanda è stata ricevuta ti avvisiamo.',
     'La tua domanda di informazioni è stata inviata.',
     'Votre candidature n’a pas été envoyée',
+    'Non possiamo garantire che la tua domanda è stata inviata.',
+    'Riceverai un\'e-mail quando la tua domanda è stata inviata.',
+    'Verifica se la tua domanda è stata inviata',
+    'Wir informieren Sie, sobald Ihre Bewerbung abgeschickt wurde',
+    'Non sappiamo se la tua domanda è stata inviata',
+    'La tua domanda è stata inviata?',
+    'La tua domanda è stata inviata con successo ?',
+    'Nel caso in cui la tua domanda è stata inviata per errore, scrivici.',
+    'Qualora la tua domanda è stata inviata per errore, scrivici.',
+  ];
+
+  // The in-page rule's older, unanchored German reader («bewerbung wurde … abgeschickt») still reads these;
+  // only the shared CONFIRM_RE (runner and extension) is held to them here.
+  const NOT_SENT_RUNNER_ONLY = [
+    'Ihre Bewerbung wurde abgeschickt?',
+    'Falls Ihre Bewerbung wurde abgeschickt, melden Sie sich.',
+    'Wir wissen nicht, ob Ihre Bewerbung wurde abgeschickt.',
   ];
 
   it('reads «abgeschickt/abgesendet/versendet» and Italian «domanda» as a sent application, in every confirmation rule', () => {
@@ -65,6 +87,7 @@ describe('in-page confirmation after the final click', () => {
       expect(CONFIRM_RE.test(text), text).toBe(false);
       expect(inPageConfirmationText(text), text).toBe('');
     }
+    for (const text of NOT_SENT_RUNNER_ONLY) expect(CONFIRM_RE.test(text), text).toBe(false);
   });
 
   it('stays ambiguous when the same text was already visible before the click', () => {

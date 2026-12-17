@@ -365,6 +365,29 @@ describe('fill extension: patterns', () => {
     expect(startsApplication(label)).toBe(true);
   });
 
+  it('reads the German and Italian sent pages only at the start of a sentence, like the runner', () => {
+    const { F } = page('');
+    for (const text of [
+      'Pagina iniziale La tua domanda è stata inviata con successo. Grazie.',
+      '✓ La tua domanda è stata inviata con successo.',
+      'Pagina iniziale\nLa tua domanda è stata inviata.',
+      'Zum Hauptinhalt Startseite Deine Bewerbung wurde erfolgreich abgeschickt. Vielen Dank!',
+      'Ihre Bewerbung wurde abgeschickt.',
+    ]) expect(F.CONFIRM_RE.test(text), text).toBe(true);
+    for (const text of [
+      'Non possiamo garantire che la tua domanda è stata inviata.',
+      'Riceverai un\'e-mail quando la tua domanda è stata inviata.',
+      'Verifica se la tua domanda è stata inviata',
+      'Wir informieren Sie, sobald Ihre Bewerbung abgeschickt wurde',
+      'Non sappiamo se la tua domanda è stata inviata',
+      'La tua domanda non è stata inviata',
+      'La tua domanda è stata inviata?',
+      'Ihre Bewerbung wurde abgeschickt ?',
+      'Nel caso in cui la tua domanda è stata inviata per errore, scrivici.',
+      'Falls Ihre Bewerbung wurde abgeschickt, melden Sie sich.',
+    ]) expect(F.CONFIRM_RE.test(text), text).toBe(false);
+  });
+
   it('uses the runner’s own patterns', () => {
     const { F } = page('');
     for (const [name, pattern] of Object.entries({ NEXT_RE, SUBMIT_RE, CONFIRM_RE, REFUSED_RE, APPLY_RE, APPLY_LATER_RE, NOT_ADVANCE_RE, COOKIE_REJECT_RE, COOKIE_CUSTOMIZE_RE, COOKIE_MANAGE_CONSENT_RE })) {
