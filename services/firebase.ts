@@ -66,6 +66,8 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  // Default 'false' keeps today's direct redirect; flip to 'true' in Remote
  // Config (the key is allowlisted in functions/src/publicConfigKeys.js).
  ASSISTED_APPLICATION_OFFERWALL_FALLBACK: 'false',
+ // «Chi contattare in azienda»: the offers name it only when this is 'on' (public key, off by default).
+ APPLICATION_CONTACTS_PROMISE: 'off',
  AUTHGATE_HEADLINE_VARIANT: 'control',
  // Near-first-content article ad test. The safe default keeps the existing
  // article layout until the owner explicitly enables the treatment.

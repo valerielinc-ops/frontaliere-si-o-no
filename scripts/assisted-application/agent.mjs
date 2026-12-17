@@ -379,6 +379,16 @@ async function main() {
     const factCheckPatch = takeFactCheck(event, previousDraft);
     if (factCheckPatch && !dryRun) await orderRef.collection('ai_drafts').doc('current').set(factCheckPatch, { merge: true });
     await report(event);
+    // «Chi contattare in azienda»: once the send is reported, best effort and after it (never a failure of the run).
+    if (!dryRun && event.type === 'submit_succeeded') {
+      try {
+        const { findContactsAfterSend } = await import('./lib/contacts.mjs');
+        const contacts = await findContactsAfterSend({ db, orderRef, orderId, draft: submitDraft });
+        if (contacts.status !== 'off') summary(`contacts search: ${contacts.status}`);
+      } catch (error) {
+        summary(`contacts search: ${safeErrorCode(error)}`);
+      }
+    }
   } catch (error) {
     await report({ type: 'submit_failed', error: safeErrorCode(error) });
   }

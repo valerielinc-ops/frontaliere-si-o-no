@@ -13,6 +13,8 @@ const deactivateCardMock = vi.fn(async () => ({}));
 const chargeMock = vi.fn(async () => ({}));
 
 const deleteFileMock = vi.fn(async () => {});
+// The ids of the private documents the purge deletes next to an order (`{order}/{collection}/{id}`).
+const deletedSubdocs: string[] = [];
 
 function docRef(id: string, store: Record<string, Record<string, unknown>> | null = null) {
   const target = () => store || orders;
@@ -20,7 +22,7 @@ function docRef(id: string, store: Record<string, Record<string, unknown>> | nul
     id,
     // Order events (charge_not_due) are written next to the order; this test does not read them.
     collection: () => ({
-      doc: () => ({ async set() {}, async delete() {} }),
+      doc: (subId: string) => ({ async set() {}, async delete() { deletedSubdocs.push(subId); } }),
       async get() { return { docs: [] }; },
     }),
     async get() {
@@ -203,6 +205,8 @@ describe('purgeExpiredAssistedApplicationFiles', () => {
     expect(orders.submitted_old.retentionPurgedAt).toBe('__server_timestamp__');
     // The links given with the CV go with it.
     expect(orders.submitted_old.candidateLinks).toBeNull();
+    // The people proposed as contacts at the employer (third parties' data) go with the order.
+    expect(deletedSubdocs).toContain('contacts');
     expect(orders.refunded_old.cvStorageKey).toBeNull();
     expect(orders.abandoned_old.cvStorageKey).toBeNull();
     expect(orders.abandoned_old.cvUploadedAt).toBeNull();

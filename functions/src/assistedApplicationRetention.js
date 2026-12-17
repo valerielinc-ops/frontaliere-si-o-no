@@ -12,6 +12,7 @@ import { getStorage } from 'firebase-admin/storage';
 import { ASSISTED_APPLICATIONS_COLLECTION, FOLLOWUP_DOC_ID, PORTAL_ACCOUNTS_DOC_ID } from './assistedApplicationConstants.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
 import { SUBMISSION_DOC_ID } from './assistedApplicationSubmissionGuard.js';
+import { CONTACTS_DOC_ID } from './applicationContactsStore.js';
 import { chargeIsOpen, closeUnsentCharge, purgePaymentSecrets } from './assistedApplicationSubmissionCharge.js';
 
 export const ASSISTED_APPLICATION_RETENTION_DAYS = 90;
@@ -114,7 +115,8 @@ async function candidateDocs(collection, field, cutoff) {
  * The automated flow (assistedApplicationAutomation.js) adds more personal
  * data next to the CV: generated cover letters and encrypted run evidence in
  * the order's Storage folder, the AI draft (profile, CV text) and the flow
- * (answers, feedback) in private subcollections, and the opens and clicks of
+ * (answers, feedback) and the people proposed as contacts («Chi contattare in azienda», third parties' public
+ * data) in private subcollections, and the opens and clicks of
  * the candidate's e-mails (assistedApplicationEmailEvents.js). They share the
  * CV's retention: the whole order folder and those documents go with it.
  */
@@ -123,7 +125,7 @@ async function purgeAutomationData(bucket, orderRef, orderId, db, order, nowMs) 
     await bucket.deleteFiles({ prefix: `${ASSISTED_STORAGE_PREFIX}${orderId}/` });
   }
   if (typeof orderRef?.collection !== 'function') return;
-  for (const [collection, id] of [['ai_drafts', 'current'], ['automation', 'flow'], ['automation', SUBMISSION_DOC_ID], ['automation', 'portal_verification'], ['automation', 'intake'], ['automation', PORTAL_ACCOUNTS_DOC_ID], ['automation', FOLLOWUP_DOC_ID]]) {
+  for (const [collection, id] of [['ai_drafts', 'current'], ['automation', 'flow'], ['automation', SUBMISSION_DOC_ID], ['automation', 'portal_verification'], ['automation', 'intake'], ['automation', PORTAL_ACCOUNTS_DOC_ID], ['automation', FOLLOWUP_DOC_ID], ['automation', CONTACTS_DOC_ID]]) {
     await orderRef.collection(collection).doc(id).delete();
   }
   for (const name of ['automation_events', 'inbox', 'email_events', 'candidate_replies']) {
