@@ -7,6 +7,9 @@
 import { APPLICATION_CONCIERGE_CONSENT_VERSIONS } from './applicationConciergeConstants.js';
 
 export const ASSISTED_APPLICATIONS_COLLECTION = 'assisted_applications';
+// Owner-private fit verdicts of the one-off checkout (assistedApplicationFitVerdict.js); erased with the account.
+export const ASSISTED_FIT_CHECKS_COLLECTION = 'assisted_application_fit_checks';
+export const ASSISTED_FIT_VERDICTS_SUBCOLLECTION = 'verdicts';
 export const ASSISTED_APPLICATION_ORDER_ID_RE = /^[A-Za-z0-9_-]{6,128}$/;
 /** Keep runner question/document arrays within the backend's candidate-review contract. */
 export const ASSISTED_APPLICATION_RUNNER_EVENT_ARRAY_LIMIT = 20;

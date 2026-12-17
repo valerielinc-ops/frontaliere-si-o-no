@@ -53,6 +53,8 @@ export interface SumUpPaymentWidgetProps {
   busy?: boolean;
   embedded?: boolean;
   onRetry?: () => void;
+  /** The card form is on screen (SumUp `onLoad`). */
+  onReady?: () => void;
 }
 
 /**
@@ -73,6 +75,7 @@ export default function SumUpPaymentWidget({
   busy = false,
   embedded = false,
   onRetry,
+  onReady,
 }: SumUpPaymentWidgetProps) {
   const { t } = useTranslation();
   const generatedId = useId();
@@ -81,6 +84,7 @@ export default function SumUpPaymentWidget({
   const descriptionId = `${containerId}-description`;
   const responseRef = useRef(onResponse);
   const errorRef = useRef(onError);
+  const readyRef = useRef(onReady);
   const [sdkLoading, setSdkLoading] = useState(true);
   const formattedAmount = new Intl.NumberFormat(locale, {
     style: 'currency',
@@ -95,6 +99,10 @@ export default function SumUpPaymentWidget({
   useEffect(() => {
     errorRef.current = onError;
   }, [onError]);
+
+  useEffect(() => {
+    readyRef.current = onReady;
+  }, [onReady]);
 
   useEffect(() => {
     if (embedded) return undefined;
@@ -133,7 +141,9 @@ export default function SumUpPaymentWidget({
             if (!cancelled) responseRef.current(type, body);
           },
           onLoad: () => {
-            if (!cancelled) setSdkLoading(false);
+            if (cancelled) return;
+            setSdkLoading(false);
+            readyRef.current?.();
           },
         });
       })

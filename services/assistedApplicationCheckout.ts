@@ -1,4 +1,6 @@
-import { CREATE_ASSISTED_APPLICATION_CHECKOUT_URL } from './functionsBase';
+import { CHECK_ASSISTED_APPLICATION_FIT_URL, CREATE_ASSISTED_APPLICATION_CHECKOUT_URL } from './functionsBase';
+import { isLikelyBot } from './botPatterns';
+import { isCrawlerVisitorAgent } from '@/functions/src/lib/returnVisit.js';
 import { withAssistedPaymentResponseShape } from './assistedApplicationResponseShape';
 import type {
   AssistedApplicationCopyVariant,
@@ -296,4 +298,88 @@ export async function createAssistedApplicationCheckout(
     throw withAssistedPaymentResponseShape(checkoutError(code, response.status, checkoutDetails(data)), response.status, data);
   }
   return data as AssistedApplicationCheckoutResult;
+}
+
+export interface AssistedApplicationFitVerdict {
+  status: 'compatible' | 'incompatible' | 'unverified';
+  gaps: AssistedApplicationFitGap[];
+}
+
+export type AssistedApplicationFitInput = Pick<AssistedApplicationCheckoutInput, 'jobId' | 'jobUrl' | 'jobTitle' | 'companyName'> & {
+  /** An existing order of the caller: the server takes the posting from it. */
+  orderId?: string;
+};
+
+/**
+ * The fit of the candidate's CV to the posting, asked while the paid offer is open so that the
+ * checkout does not wait for it. Never throws: a failure, a rate limit or a doubt is `unverified`.
+ */
+export async function checkAssistedApplicationFit(
+  input: AssistedApplicationFitInput,
+  user: { getIdToken: () => Promise<string> },
+): Promise<AssistedApplicationFitVerdict> {
+  const unverified: AssistedApplicationFitVerdict = { status: 'unverified', gaps: [] };
+  try {
+    const token = await user.getIdToken();
+    if (!token) return unverified;
+    const response = await fetch(CHECK_ASSISTED_APPLICATION_FIT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify(input),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data?.ok) return unverified;
+    if (data.status !== 'compatible' && data.status !== 'incompatible') return unverified;
+    return { status: data.status, gaps: checkoutDetails(data).gaps || [] };
+  } catch {
+    return unverified;
+  }
+}
+
+/**
+ * An `incompatible` verdict takes the payment form away only while no payment has started: once the
+ * candidate has sent the card, the existing review after payment is the only authority.
+ */
+export function shouldReplacePaymentWithFitVerdict(status: AssistedApplicationFitVerdict['status'], paymentStarted: boolean): boolean {
+  return status === 'incompatible' && !paymentStarted;
+}
+
+/** SumUp widget responses that show the candidate has submitted the payment (not `invalid`/`fail`/`error`). */
+export function isAssistedPaymentStartedResponse(type: string): boolean {
+  return type === 'sent' || type === 'auth-screen' || type === 'success';
+}
+
+export const ASSISTED_CHECKOUT_WARM_INTERVAL_MS = 10 * 60 * 1000;
+const WARM_STORAGE_KEY = 'frontaliere_assisted_checkout_warm_v1';
+let lastWarmAtMemory = 0;
+
+/**
+ * Wake the checkout function (a non-POST request answers 405 but starts the instance) before the
+ * candidate presses "Candidati". At most once per 10 minutes per session, never for bots, and the
+ * caller only calls it where the paid offer is available.
+ */
+export function warmAssistedApplicationCheckout(nowMs: number = Date.now()): boolean {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  if (isCrawlerVisitorAgent(navigator.userAgent || '') || isLikelyBot()) return false;
+  let last = lastWarmAtMemory;
+  try {
+    last = Math.max(last, Number(window.sessionStorage.getItem(WARM_STORAGE_KEY)) || 0);
+  } catch {
+    // The in-memory copy still limits this page.
+  }
+  if (last && nowMs - last < ASSISTED_CHECKOUT_WARM_INTERVAL_MS && nowMs >= last) return false;
+  lastWarmAtMemory = nowMs;
+  try {
+    window.sessionStorage.setItem(WARM_STORAGE_KEY, String(nowMs));
+  } catch {
+    // Storage may be unavailable.
+  }
+  void fetch(CREATE_ASSISTED_APPLICATION_CHECKOUT_URL, {
+    method: 'GET',
+    mode: 'no-cors',
+    credentials: 'omit',
+    cache: 'no-store',
+    keepalive: true,
+  }).catch(() => undefined);
+  return true;
 }

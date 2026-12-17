@@ -392,6 +392,24 @@ describe('cleanupUserDataForDeletedAccount', () => {
     expect(db.store[`job_alert_subscribers/${oldEmail}/delivery_state/first_discovery`]).toBeUndefined();
   });
 
+  it('erases the private assisted-application fit verdicts and their counter with the account', async () => {
+    const { cleanupUserDataForDeletedAccount } = await import(
+      '../functions/src/authAccountCleanup.js'
+    );
+    const db = seedDeletedUser({
+      [`assisted_application_fit_checks/${UID}`]: { userId: UID, count: 3 },
+      [`assisted_application_fit_checks/${UID}/verdicts/posting-1`]: { userId: UID, status: 'incompatible' },
+      [`assisted_application_fit_checks/${UID}/verdicts/posting-2`]: { userId: UID, status: 'compatible' },
+      'assisted_application_fit_checks/another-user': { userId: 'another-user', count: 1 },
+      'assisted_application_fit_checks/another-user/verdicts/posting-1': { userId: 'another-user', status: 'compatible' },
+    });
+
+    await cleanupUserDataForDeletedAccount({ uid: UID, email: EMAIL }, db as never);
+
+    expect(Object.keys(db.store).filter((key) => key.includes(`assisted_application_fit_checks/${UID}`))).toEqual([]);
+    expect(db.store['assisted_application_fit_checks/another-user/verdicts/posting-1']).toBeDefined();
+  });
+
   it('still wipes saved jobs when the Auth user has no email', async () => {
     const { cleanupUserDataForDeletedAccount } = await import(
       '../functions/src/authAccountCleanup.js'
