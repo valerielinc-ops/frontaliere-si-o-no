@@ -58,6 +58,32 @@ describe('a page that backs a person', () => {
     expect(pageNamesPerson({ text, name: 'Marta Bellavista', company: 'Officine Lago Verde', role: 'Directrice générale' }).ok).toBe(true);
   });
 
+  describe('the role has to sit next to the name', () => {
+    const filler = Array.from({ length: 20 }, (_, i) => `parola${i}`).join(' ');
+    const crowded = `Officine Lago Verde SA. Anna Verdi, Direttrice commerciale. ${filler} Bruno Neri, Capo cantiere.`;
+
+    it('refuses the role of another person on a page with many people', () => {
+      expect(pageNamesPerson({ text: crowded, name: 'Bruno Neri', company: COMPANY, role: 'Direttrice commerciale' })).toEqual({ ok: false, reason: 'role_not_near_name' });
+    });
+
+    it('accepts the same role when it stands beside the name', () => {
+      expect(pageNamesPerson({ text: crowded, name: 'Bruno Neri', company: COMPANY, role: 'Capo cantiere' })).toEqual({ ok: true });
+      expect(pageNamesPerson({ text: crowded, name: 'Anna Verdi', company: COMPANY, role: 'Direttrice commerciale' })).toEqual({ ok: true });
+    });
+
+    it('accepts a role that comes before the name', () => {
+      const text = `Officine Lago Verde SA. Capo cantiere Bruno Neri. ${filler}`;
+      expect(pageNamesPerson({ text, name: 'Bruno Neri', company: COMPANY, role: 'Capo cantiere' })).toEqual({ ok: true });
+    });
+
+    it('measures from the start of each occurrence: 15 words are near, 16 are not; the company may be anywhere', () => {
+      const gap = (words: number) => `Capo cantiere ${Array.from({ length: words }, (_, i) => `w${i}`).join(' ')} Bruno Neri`;
+      // «Capo» starts at word 0, the name at 2 + words.
+      expect(pageNamesPerson({ text: `${gap(13)} ${filler} Officine Lago Verde SA`, name: 'Bruno Neri', company: COMPANY, role: 'Capo cantiere' }).ok).toBe(true);
+      expect(pageNamesPerson({ text: `${gap(14)} Officine Lago Verde SA`, name: 'Bruno Neri', company: COMPANY, role: 'Capo cantiere' }).reason).toBe('role_not_near_name');
+    });
+  });
+
   it('cannot verify a company whose name is only a legal form', () => {
     expect(companyCore('SA')).toBe('');
     expect(pageNamesPerson({ text: PAGE, name: 'Marta Bellavista', company: 'SA', role: 'Direttrice di produzione' }).reason).toBe('company_unverifiable');
