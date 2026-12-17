@@ -69,6 +69,18 @@ il ledger per token).
 
 - Heap di V8: `CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB` (default 4096, tetto = 75% del limite di memoria del container: 6144 su 8 Gi, 12288 su 16 Gi; 6144 se il limite non e' leggibile) entra in `NODE_OPTIONS` come `--max-old-space-size`; senza, in un container da 8 Gi Node parte con ~2 GB e `coop` (gruppo 01) muore con «JavaScript heap out of memory». Il runner di GitHub (16 GB) ha 4 GB di default.
 
+## Classificatore del modello (in ombra)
+`scripts/lib/job-classifier.mjs` chiede al modello decisionale (`functions/src/lib/decisionModel.js`, uso `crawler`) solo
+dove le regole dei crawler non decidono: categoria/livello generici o mancanti, lingua dubbia, titolo con indizio di
+candidatura spontanea, pagina con indizio di chiusura, testo con indizio di residenza o permesso. Spento (`DECISION_USE_CRAWLER`
+assente o `off`) non importa nulla e non tocca un file. Valori di Remote Config, tutti caricati da `scripts/load-rc-env.mjs`
+sia su Actions sia qui: `DECISION_USE_CRAWLER` (`off|shadow|on`), `DECISION_CRAWLER_TASKS` (elenco di `spontaneous,closed,language,category,crossborder`,
+vuoto di default), `DECISION_CRAWLER_MAX_CALLS` (200 per processo), `DECISION_API_ENABLED=1` e `DECISION_API_KEY`. Il codice del modello e
+i suoi due file vicini arrivano nel task dalla chiusura degli import (`crawler-runner-closure.mjs` segue anche gli `import()` letterali).
+In `shadow` scrive su `decision_shadow` con l'account del job (credenziali ambientali) l'URL dell'annuncio, mai il testo; la cache per impronta
+del testo sta nel file della cache AI, che il runner scrive solo in modo `commit`: in `shadow` un annuncio invariato viene richiesto di nuovo a ogni ondata.
+Campione dei disaccordi da leggere a mano: `node scripts/crawler-classifier-samples.mjs` (50 per uso, sola lettura).
+
 ## Segnalazione dei guasti (issue GitHub)
 Decisione del proprietario (15-12-2026): i sistemi di issue reporting dei vecchi workflow restano e le issue vanno su
 `valerielinc-ops/frontaliere-si-o-no`. Solo in modo `commit` (in `shadow` `crawler-entry.sh` scarta ogni token: nessuna issue
