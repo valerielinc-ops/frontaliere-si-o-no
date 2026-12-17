@@ -2156,4 +2156,25 @@ describe('fill extension: Italian Workday Prefisso internazionale and ITU phone 
     uaeEl.setAttribute('data-value', '+971');
     expect(F.phoneFor(uaeEl, '+971 0501234567')).toBe('501234567');
   });
+
+  it('associates DocuWare .formControl question labels and separate * markers in the extension filler', () => {
+    const { document, F } = page(`<div class="dw-form-container">
+      <div class="formControl">
+        <div><label class="fieldLabel">Nome:</label><span class="fieldLabel">*</span></div>
+        <input id="dw-name" type="text">
+      </div>
+      <div class="formControl">
+        <div><label class="fieldLabel">*</label></div>
+        <div class="checkbox">
+          <input id="dw-privacy" type="checkbox">
+          <label for="dw-privacy">Accetto l'informativa sulla privacy</label>
+        </div>
+      </div>
+    </div>`, 'https://dms.ecam.swiss/DocuWare/Forms/candidatura-online?orgID=1');
+    const fields = F.collect(document);
+    const nameEntry = fields.find((item: any) => item.element.id === 'dw-name');
+    const privacyEntry = fields.find((item: any) => item.element.id === 'dw-privacy');
+    expect(nameEntry).toMatchObject({ label: 'Nome:', required: true });
+    expect(privacyEntry).toMatchObject({ label: "Accetto l'informativa sulla privacy", required: true });
+  });
 });
