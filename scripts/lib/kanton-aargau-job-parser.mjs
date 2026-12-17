@@ -41,6 +41,8 @@ import {
 import { decodeHtmlEntities as decodeNamedEntities, decodeNumericEntities } from './dedicated-crawler-common.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
+import { isDetailPageGone } from './crawler-detail-drop.mjs';
+import { isDetailFailureWithinGrace, DETAIL_FAILURE_MAX_RATIO } from './detail-failure-reuse-policy.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -297,13 +299,38 @@ export async function fetchAllKantonAargauJobs() {
   }
 
   const jobs = [];
+  const goneEntries = [];
   let detailHits = 0;
   for (const entry of entries) {
     // The vacancy text exists only on its own page. A page that cannot be read
     // (the fetch error propagates) or that carries no ad body is fatal: a
     // title-and-metadata stand-in would publish a JobPosting below the content
     // floor in place of the ad the slice already holds.
-    const detailHtml = await fetchDetailHtml(entry.url);
+    //
+    // One exception: a definitive 404/410. The API can keep listing a vacancy
+    // whose page the canton already removed (2026-12: a listed id answered 404
+    // for days and stopped the whole board). The page is gone, so the vacancy
+    // is closed: leave it out of the snapshot (it ages out of the slice like
+    // any closed job), never publish a stand-in. The exclusion is capped by
+    // the shared detail-failure grace so a source that answers 404 to
+    // everything still fails the run and keeps the slice.
+    let detailHtml;
+    try {
+      detailHtml = await fetchDetailHtml(entry.url);
+    } catch (err) {
+      if (!isDetailPageGone(err)) throw err;
+      goneEntries.push(entry);
+      console.warn(`  ⚠️ vacancy ${entry.id} is listed but its page answers HTTP ${err.status}; excluded from the snapshot (${entry.url})`);
+      if (!isDetailFailureWithinGrace(goneEntries.length, entries.length)) {
+        throw new Error(
+          `Kanton Aargau: ${goneEntries.length}/${entries.length} vacancy pages answer 404/410 `
+          + `(more than ${Math.round(DETAIL_FAILURE_MAX_RATIO * 100)}% of the board); `
+          + `treating the source as broken and keeping the existing slice. Last: ${entry.id} ${entry.url}`,
+        );
+      }
+      await new Promise((r) => setTimeout(r, DETAIL_DELAY_MS));
+      continue;
+    }
     const detail = extractAgJobPosting(detailHtml);
     const posting = extractJobPostingLd(detailHtml);
     const explicitUrls = [posting?.url, posting?.sameAs].filter(Boolean);
@@ -379,5 +406,11 @@ export async function fetchAllKantonAargauJobs() {
   }
 
   console.log(`📋 Total ${KANTON_AARGAU_COMPANY_NAME} jobs discovered: ${jobs.length} (${detailHits}/${jobs.length} with the detail-page body)`);
+  if (goneEntries.length > 0) {
+    console.log(`   ${goneEntries.length}/${entries.length} listed vacancies excluded because their page is gone (404/410): ${goneEntries.map((e) => e.id).join(', ')}`);
+    // Same observation the Coop-family enrichers attach: the crawler summary
+    // and the health advisory read it; the run stays valid.
+    jobs.detailDrop = { candidates: entries.length, gone: goneEntries.length, rejected: 0, dropped: goneEntries.length };
+  }
   return jobs;
 }
