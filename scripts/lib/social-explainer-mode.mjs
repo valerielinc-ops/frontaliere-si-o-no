@@ -40,13 +40,14 @@ export function resolveSocialExplainerMode(env = process.env) {
 
 /**
  * SOCIAL_STORY_MODE (Remote Config, off | dry | live, default off): every explainer video also goes out as a story
- * (60 s at most). The queue entry and the slot record of the video carry `story: true`; the robot flow that posts the
- * story is a separate piece of work and ignores nothing it does not know.
+ * (60 s at most). The queue entry and the slot record of the video carry `story: true`. The story itself is posted by
+ * the browser robot (`scripts/social-robot/lib/instagram-story.mjs`, Meta Business Suite), which reads the SAME switch
+ * on its own (it cannot import from here: the launchd snapshot carries only the robot folder).
  *
- *   off   nothing changes: no `story` field anywhere.
+ *   off   nothing changes: no `story` field anywhere, the robot does nothing for stories.
  *   dry   the slot record says `story: true` and the video must fit in a story (duration check); the queue entry
- *         stays as it is, so nothing can reach a story.
- *   live  as dry, and the queue entry carries `story: true` too.
+ *         stays as it is, so nothing can reach a story: the robot only rehearses kit videos up to Share and discards.
+ *   live  as dry, and the queue entry carries `story: true` too: only such an entry is pressed as a story.
  */
 export const SOCIAL_STORY_MODES = Object.freeze(['off', 'dry', 'live']);
 export const DEFAULT_SOCIAL_STORY_MODE = 'off';
