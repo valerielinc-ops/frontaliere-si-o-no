@@ -2,9 +2,9 @@
   "schema": 1,
   "rows": [
     {
-      "id": "sg-6718",
+      "id": "sg-6773",
       "sourceKey": "SG",
-      "sourceRecordId": "6718",
+      "sourceRecordId": "6773",
       "canton": "San Gallo",
       "platePrefix": "SG",
       "plateNumber": "516000",
@@ -16,16 +16,16 @@
       "startingPriceChf": 500,
       "bidCount": 0,
       "minimumIncrementChf": 20,
-      "endsAt": "2026-11-18T18:30:00.000Z",
-      "closedAt": "2026-11-18T18:30:00.000Z",
+      "endsAt": "2026-12-16T18:30:00.000Z",
+      "closedAt": "2026-12-16T18:30:00.000Z",
       "officialAuctionUrl": "https://egov.stva.sg.ch/ecari-auction/ui/app/init",
-      "officialDetailUrl": "https://egov.stva.sg.ch/ecari-auction/ui/app/details/app?id=6718",
-      "sourceFetchedAt": "2026-11-18T17:47:07.965Z",
-      "lastVerifiedAt": "2026-11-18T17:47:07.965Z",
-      "firstSeenAt": "2026-11-12T00:42:29.829Z",
-      "lastSeenAt": "2026-11-18T17:47:07.965Z",
+      "officialDetailUrl": "https://egov.stva.sg.ch/ecari-auction/ui/app/details/app?id=6773",
+      "sourceFetchedAt": "2026-12-16T17:14:37.198Z",
+      "lastVerifiedAt": "2026-12-16T17:14:37.198Z",
+      "firstSeenAt": "2026-12-09T20:53:57.143Z",
+      "lastSeenAt": "2026-12-16T17:14:37.198Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "340651d306d0"
+      "rawSnapshotHash": "bed79986f95d"
     }
   ]
 }

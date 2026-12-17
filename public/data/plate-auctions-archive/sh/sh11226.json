@@ -2,9 +2,9 @@
   "schema": 1,
   "rows": [
     {
-      "id": "sh-69841",
+      "id": "sh-69970",
       "sourceKey": "SH",
-      "sourceRecordId": "69841",
+      "sourceRecordId": "69970",
       "canton": "Sciaffusa",
       "platePrefix": "SH",
       "plateNumber": "11226",
@@ -12,18 +12,18 @@
       "listingType": "auction",
       "vehicleType": "car",
       "auctionStatus": "closed",
-      "currentBidChf": 500,
-      "bidCount": 0,
-      "endsAt": "2026-11-25T21:00:00.000Z",
-      "closedAt": "2026-11-25T21:00:00.000Z",
+      "currentBidChf": 520,
+      "bidCount": 2,
+      "endsAt": "2026-12-16T21:00:00.000Z",
+      "closedAt": "2026-12-16T21:00:00.000Z",
       "officialAuctionUrl": "https://www.auktion-stva.sh.ch/de/",
-      "officialDetailUrl": "https://www.auktion-stva.sh.ch/de/auction/69841",
-      "sourceFetchedAt": "2026-11-25T08:31:35.427Z",
-      "lastVerifiedAt": "2026-11-25T08:31:35.427Z",
-      "firstSeenAt": "2026-11-19T07:29:54.088Z",
-      "lastSeenAt": "2026-11-25T08:31:35.427Z",
+      "officialDetailUrl": "https://www.auktion-stva.sh.ch/de/auction/69970",
+      "sourceFetchedAt": "2026-12-16T17:14:37.202Z",
+      "lastVerifiedAt": "2026-12-16T17:14:37.202Z",
+      "firstSeenAt": "2026-12-10T14:29:38.283Z",
+      "lastSeenAt": "2026-12-16T17:14:37.202Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "9ab5af4fad6f"
+      "rawSnapshotHash": "147088f68f3c"
     }
   ]
 }

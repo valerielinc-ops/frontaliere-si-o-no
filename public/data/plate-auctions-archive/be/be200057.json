@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "be-231935",
+      "sourceKey": "BE",
+      "sourceRecordId": "231935",
+      "canton": "Berna",
+      "platePrefix": "BE",
+      "plateNumber": "200057",
+      "normalizedPlate": "BE200057",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 390,
+      "bidCount": 0,
+      "endsAt": "2026-12-16T20:00:00.000Z",
+      "closedAt": "2026-12-16T20:00:00.000Z",
+      "officialAuctionUrl": "https://auktion-be.ch/de/",
+      "officialDetailUrl": "https://auktion-be.ch/de/auction/231935",
+      "sourceFetchedAt": "2026-12-16T17:14:02.712Z",
+      "lastVerifiedAt": "2026-12-16T17:14:02.712Z",
+      "firstSeenAt": "2026-12-10T14:28:57.681Z",
+      "lastSeenAt": "2026-12-16T17:14:02.712Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "184b697410f6"
+    }
+  ]
+}

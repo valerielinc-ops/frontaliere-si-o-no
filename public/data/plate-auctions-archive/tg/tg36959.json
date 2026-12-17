@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109899",
+      "sourceKey": "TG",
+      "sourceRecordId": "109899",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "36959",
+      "normalizedPlate": "TG36959",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 600,
+      "bidCount": 1,
+      "endsAt": "2026-12-16T18:00:00.000Z",
+      "closedAt": "2026-12-16T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109899",
+      "sourceFetchedAt": "2026-12-15T10:07:09.160Z",
+      "lastVerifiedAt": "2026-12-15T10:07:09.160Z",
+      "firstSeenAt": "2026-12-03T07:18:22.940Z",
+      "lastSeenAt": "2026-12-15T10:07:09.160Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "c6a1efce6807"
+    }
+  ]
+}

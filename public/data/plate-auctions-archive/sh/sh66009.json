@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "sh-69966",
+      "sourceKey": "SH",
+      "sourceRecordId": "69966",
+      "canton": "Sciaffusa",
+      "platePrefix": "SH",
+      "plateNumber": "66009",
+      "normalizedPlate": "SH66009",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 300,
+      "bidCount": 1,
+      "endsAt": "2026-12-16T21:00:00.000Z",
+      "closedAt": "2026-12-16T21:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion-stva.sh.ch/de/",
+      "officialDetailUrl": "https://www.auktion-stva.sh.ch/de/auction/69966",
+      "sourceFetchedAt": "2026-12-16T17:14:37.202Z",
+      "lastVerifiedAt": "2026-12-16T17:14:37.202Z",
+      "firstSeenAt": "2026-12-10T14:29:38.283Z",
+      "lastSeenAt": "2026-12-16T17:14:37.202Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "9fff7e14a14b"
+    }
+  ]
+}

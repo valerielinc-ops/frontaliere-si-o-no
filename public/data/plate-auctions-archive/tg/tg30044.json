@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-110055",
+      "sourceKey": "TG",
+      "sourceRecordId": "110055",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "30044",
+      "normalizedPlate": "TG30044",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 770,
+      "bidCount": 18,
+      "endsAt": "2026-12-16T18:00:00.000Z",
+      "closedAt": "2026-12-16T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110055",
+      "sourceFetchedAt": "2026-12-16T17:15:11.918Z",
+      "lastVerifiedAt": "2026-12-16T17:15:11.918Z",
+      "firstSeenAt": "2026-12-08T18:21:15.344Z",
+      "lastSeenAt": "2026-12-16T17:15:11.918Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "f51c63f10509"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-110057",
+      "sourceKey": "TG",
+      "sourceRecordId": "110057",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "30478",
+      "normalizedPlate": "TG30478",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 600,
+      "bidCount": 1,
+      "endsAt": "2026-12-16T18:00:00.000Z",
+      "closedAt": "2026-12-16T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110057",
+      "sourceFetchedAt": "2026-12-15T10:07:09.160Z",
+      "lastVerifiedAt": "2026-12-15T10:07:09.160Z",
+      "firstSeenAt": "2026-12-08T18:21:15.344Z",
+      "lastSeenAt": "2026-12-15T10:07:09.160Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "1a7a1feac99c"
+    }
+  ]
+}

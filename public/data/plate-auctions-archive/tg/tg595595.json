@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109906",
+      "sourceKey": "TG",
+      "sourceRecordId": "109906",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "595595",
+      "normalizedPlate": "TG595595",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 620,
+      "bidCount": 3,
+      "endsAt": "2026-12-16T18:00:00.000Z",
+      "closedAt": "2026-12-16T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109906",
+      "sourceFetchedAt": "2026-12-15T10:07:09.160Z",
+      "lastVerifiedAt": "2026-12-15T10:07:09.160Z",
+      "firstSeenAt": "2026-12-03T07:18:22.940Z",
+      "lastSeenAt": "2026-12-15T10:07:09.160Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "1f631b4b9ec5"
+    }
+  ]
+}

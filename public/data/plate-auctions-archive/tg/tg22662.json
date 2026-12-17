@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109895",
+      "sourceKey": "TG",
+      "sourceRecordId": "109895",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "22662",
+      "normalizedPlate": "TG22662",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 1430,
+      "bidCount": 80,
+      "endsAt": "2026-12-16T18:00:00.000Z",
+      "closedAt": "2026-12-16T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109895",
+      "sourceFetchedAt": "2026-12-16T17:15:11.918Z",
+      "lastVerifiedAt": "2026-12-16T17:15:11.918Z",
+      "firstSeenAt": "2026-12-03T07:18:22.940Z",
+      "lastSeenAt": "2026-12-16T17:15:11.918Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "01f3068e3db0"
+    }
+  ]
+}

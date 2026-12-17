@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "be-231929",
+      "sourceKey": "BE",
+      "sourceRecordId": "231929",
+      "canton": "Berna",
+      "platePrefix": "BE",
+      "plateNumber": "300",
+      "normalizedPlate": "BE300",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 40300,
+      "bidCount": 29,
+      "endsAt": "2026-12-16T20:00:00.000Z",
+      "closedAt": "2026-12-16T20:00:00.000Z",
+      "officialAuctionUrl": "https://auktion-be.ch/de/",
+      "officialDetailUrl": "https://auktion-be.ch/de/auction/231929",
+      "sourceFetchedAt": "2026-12-16T17:14:02.712Z",
+      "lastVerifiedAt": "2026-12-16T17:14:02.712Z",
+      "firstSeenAt": "2026-12-10T14:28:57.681Z",
+      "lastSeenAt": "2026-12-16T17:14:02.712Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "46b55c193af8"
+    }
+  ]
+}

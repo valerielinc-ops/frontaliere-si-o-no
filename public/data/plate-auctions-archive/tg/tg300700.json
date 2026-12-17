@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109905",
+      "sourceKey": "TG",
+      "sourceRecordId": "109905",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "300700",
+      "normalizedPlate": "TG300700",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 710,
+      "bidCount": 10,
+      "endsAt": "2026-12-16T18:00:00.000Z",
+      "closedAt": "2026-12-16T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109905",
+      "sourceFetchedAt": "2026-12-15T10:07:09.160Z",
+      "lastVerifiedAt": "2026-12-15T10:07:09.160Z",
+      "firstSeenAt": "2026-12-03T07:18:22.940Z",
+      "lastSeenAt": "2026-12-15T10:07:09.160Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "b4ac527cea9c"
+    }
+  ]
+}

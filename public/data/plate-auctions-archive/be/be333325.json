@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "be-231927",
+      "sourceKey": "BE",
+      "sourceRecordId": "231927",
+      "canton": "Berna",
+      "platePrefix": "BE",
+      "plateNumber": "333325",
+      "normalizedPlate": "BE333325",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 490,
+      "bidCount": 0,
+      "endsAt": "2026-12-16T20:00:00.000Z",
+      "closedAt": "2026-12-16T20:00:00.000Z",
+      "officialAuctionUrl": "https://auktion-be.ch/de/",
+      "officialDetailUrl": "https://auktion-be.ch/de/auction/231927",
+      "sourceFetchedAt": "2026-12-16T17:14:02.712Z",
+      "lastVerifiedAt": "2026-12-16T17:14:02.712Z",
+      "firstSeenAt": "2026-12-10T14:28:57.681Z",
+      "lastSeenAt": "2026-12-16T17:14:02.712Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "7dd3b50be423"
+    }
+  ]
+}
