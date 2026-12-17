@@ -19,7 +19,7 @@ function router(clk: ReturnType<typeof clock>, steps: Array<{ ms: number; model?
     const room = opts.deadlineMs - clk.now();
     if (step.ms > room) {
       clk.advance(room);
-      throw new Error('Codex auth broker execution timed out after 360s');
+      throw new Error('Codex auth broker execution timed out after 600s');
     }
     clk.advance(step.ms);
     if (step.fail) throw new Error(step.fail);
@@ -34,11 +34,9 @@ const caller = (clk: ReturnType<typeof clock>, steps: Parameters<typeof router>[
   return { ask, ...r };
 };
 
-describe('the limits come from the measures of the first real run', () => {
-  it('a Codex call has 6 minutes (1.3 times the longest measured: 4:28), the script 22, Codex 15 in all', () => {
-    expect(MODEL_CALL_LIMITS).toMatchObject({ codexCallMs: 6 * MIN, codexTotalMs: 15 * MIN, scriptTotalMs: 22 * MIN, reserveCallMs: 5 * MIN });
-    expect(MODEL_CALL_LIMITS.codexCallMs / (4 * MIN + 28_000)).toBeGreaterThan(1.2);
-    expect(MODEL_CALL_LIMITS.codexCallMs).toBeLessThan(10 * MIN); // the stuck call of the run lasted 10:00
+describe('the limits come from the measures of both real runs', () => {
+  it('allows 10 minutes per Codex call, 32 for Codex and 40 for the script', () => {
+    expect(MODEL_CALL_LIMITS).toMatchObject({ codexCallMs: 10 * MIN, codexTotalMs: 32 * MIN, scriptTotalMs: 40 * MIN, reserveCallMs: 5 * MIN });
   });
 
   it('recognises the router\'s timeout wordings', () => {
@@ -48,12 +46,12 @@ describe('the limits come from the measures of the first real run', () => {
 });
 
 describe('Codex stays the first model, with a deadline the router honours', () => {
-  it('the first call goes to Codex with an ABSOLUTE deadline of 6 minutes (opts.timeout alone is ignored by the Codex lane)', async () => {
+  it('the first call goes to Codex with an ABSOLUTE deadline of 10 minutes (opts.timeout alone is ignored by the Codex lane)', async () => {
     const clk = clock();
     const { ask, calls } = caller(clk, [{ ms: 3 * MIN }]);
     const started = clk.now();
     await ask([{ role: 'user', content: 'x' }], { slug: 'a', round: 0, purpose: 'write' });
-    expect(calls[0].deadlineMs).toBe(started + 6 * MIN);
+    expect(calls[0].deadlineMs).toBe(started + 10 * MIN);
     expect(calls[0].excludeModels).toBeUndefined();
     expect(calls[0]).toMatchObject({ jsonMode: true, temperature: 0.3, maxTokens: 3500 });
   });
@@ -65,22 +63,22 @@ describe('Codex stays the first model, with a deadline the router honours', () =
     expect(calls[0]).toMatchObject({ temperature: 0, maxTokens: 6000 });
   });
 
-  it('a Codex call stuck past its 6 minutes is cut there, and the same call is answered by a reserve inside 5 minutes', async () => {
+  it('a Codex call stuck past its 10 minutes is cut there, and the same call is answered by a reserve inside 5 minutes', async () => {
     const clk = clock();
-    const { ask, calls } = caller(clk, [{ ms: 10 * MIN }, { ms: 40_000, model: 'nvidia/qwen/qwen4-35b-a3b' }]);
+    const { ask, calls } = caller(clk, [{ ms: 10 * MIN + 1 }, { ms: 40_000, model: 'nvidia/qwen/qwen4-35b-a3b' }]);
     const started = clk.now();
     const text = await ask([], { slug: 'a', purpose: 'write' });
     expect(text).toBe('{"ok":true}');
-    expect(clk.now() - started).toBe(6 * MIN + 40_000); // not the 10 minutes of the run
+    expect(clk.now() - started).toBe(10 * MIN + 40_000);
     expect(calls).toHaveLength(2);
     expect(calls[1].excludeModels).toEqual([CODEX]);
-    expect(calls[1].deadlineMs).toBe(started + 6 * MIN + 5 * MIN);
+    expect(calls[1].deadlineMs).toBe(started + 10 * MIN + 5 * MIN);
     expect(calls[1].timeout).toBe(MODEL_CALL_LIMITS.reserveRequestMs);
   });
 
   it('after one Codex timeout Codex is not asked again in this script', async () => {
     const clk = clock();
-    const { ask, calls } = caller(clk, [{ ms: 10 * MIN }, { ms: 30_000, model: 'r1' }, { ms: 30_000, model: 'r2' }]);
+    const { ask, calls } = caller(clk, [{ ms: 10 * MIN + 1 }, { ms: 30_000, model: 'r1' }, { ms: 30_000, model: 'r2' }]);
     await ask([], { purpose: 'write' });
     await ask([], { purpose: 'verify' });
     expect(calls).toHaveLength(3);
@@ -88,18 +86,18 @@ describe('Codex stays the first model, with a deadline the router honours', () =
     expect(ask.state.codexOff).toBe(true);
   });
 
-  it('Codex time adds up: past 15 minutes in all the reserves answer, and the call that crosses the limit gets only what is left', async () => {
+  it('Codex time adds up: past 32 minutes in all the reserves answer, and the call that crosses the limit gets only what is left', async () => {
     const clk = clock();
     const { ask, calls } = caller(clk, [
-      { ms: 4.5 * MIN }, { ms: 4.5 * MIN }, { ms: 4.5 * MIN }, // 13.5 minutes of Codex
-      { ms: 3 * MIN }, // the fourth gets 1.5 minutes: cut
+      { ms: 10 * MIN }, { ms: 10 * MIN }, { ms: 10 * MIN }, // 30 minutes of Codex
+      { ms: 3 * MIN }, // the fourth gets 2 minutes: cut
       { ms: 30_000, model: 'reserve' },
     ]);
     for (let i = 0; i < 3; i += 1) await ask([], { purpose: 'write' });
-    expect(ask.state.codexSpentMs).toBe(13.5 * MIN);
+    expect(ask.state.codexSpentMs).toBe(30 * MIN);
     const before = clk.now();
     await ask([], { purpose: 'write' });
-    expect(calls[3].deadlineMs - before).toBe(1.5 * MIN);
+    expect(calls[3].deadlineMs - before).toBe(2 * MIN);
     expect(calls[4].excludeModels).toEqual([CODEX]);
     expect(ask.state.codexOff).toBe(true);
   });
@@ -128,27 +126,25 @@ describe('Codex stays the first model, with a deadline the router honours', () =
   });
 });
 
-describe('the script has 22 minutes in all', () => {
+describe('the script has 40 minutes in all', () => {
   it('past them no model is called at all', async () => {
     const clk = clock();
-    const { ask, callLLM } = caller(clk, [{ ms: 6 * MIN }, { ms: 5 * MIN, model: 'r' }, { ms: 5 * MIN, model: 'r' }, { ms: 5 * MIN, model: 'r' }]);
-    await ask([], { purpose: 'write' });  // 6 (a reserve answers: Codex time is separate)
-    await ask([], { purpose: 'write' });  // 11
-    await ask([], { purpose: 'write' });  // 16
-    await ask([], { purpose: 'write' });  // 21
-    clk.advance(2 * MIN);                  // 23
+    const { ask, callLLM } = caller(clk, [{ ms: 10 * MIN }]);
+    await ask([], { purpose: 'write' });
+    clk.advance(30 * MIN + 1);
     await expect(ask([], { purpose: 'verify' })).rejects.toBeInstanceOf(ScriptTimeError);
-    expect(callLLM).toHaveBeenCalledTimes(4);
+    expect(callLLM).toHaveBeenCalledTimes(1);
   });
 
   it('the last call is cut at the end of the script, never later', async () => {
     const clk = clock();
-    const { ask, calls } = caller(clk, [{ ms: 5 * MIN, model: 'r' }, { ms: 5 * MIN, model: 'r' }, { ms: 5 * MIN, model: 'r' }, { ms: 5 * MIN, model: 'r' }, { ms: 5 * MIN, model: 'r' }], { codexAllowed: () => false });
+    const { ask, calls } = caller(clk, [{ ms: 5 * MIN, model: 'r' }, { ms: 5 * MIN, model: 'r' }], { codexAllowed: () => false });
     const started = clk.now();
-    for (let i = 0; i < 4; i += 1) await ask([], { purpose: 'write' }); // 20 minutes
-    await expect(ask([], { purpose: 'write' }).then(() => 'answered')).rejects.toThrow(/timed out/);
-    expect(calls[4].deadlineMs).toBe(started + 22 * MIN);
-    expect(clk.now()).toBe(started + 22 * MIN);
+    await ask([], { purpose: 'write' });
+    clk.advance(33 * MIN);
+    await expect(ask([], { purpose: 'verify' })).rejects.toThrow(/timed out/);
+    expect(calls[1].deadlineMs).toBe(started + 40 * MIN);
+    expect(clk.now()).toBe(started + 40 * MIN);
   });
 });
 
