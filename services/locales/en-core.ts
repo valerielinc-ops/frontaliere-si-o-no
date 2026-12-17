@@ -1199,7 +1199,7 @@ const enCore: Record<string, string> = {
  'jobBoard.assisted.paidConfirmed': 'Payment confirmed. You can now send the CV and details needed for this listing.',
  'jobBoard.assisted.submittedTitle': 'Application received',
  'jobBoard.assisted.submittedBody': 'We received your CV and specific mandate. We automatically prepare the application and email it to you for approval: you have 12 hours to correct it, then we send it to the company, with nothing for you to do.',
- 'jobBoard.assisted.privacyNotice': `Controller: Valerie Linc (${PUBLIC_CONTACT_EMAIL}). The CV and details will be processed and shared with the authorised team solely for this application and kept for up to 90 days after submission or refund, unless legally required or covered by separate talent-pool consent. For our e-mails about this application we record delivery, opens and clicks, only to know whether you have seen the draft to approve. For access, correction, or deletion: ${PUBLIC_CONTACT_EMAIL}. We do not promise a reply, interview, or hire; the service does not imply affiliation with the company.`,
+ 'jobBoard.assisted.privacyNotice': `Controller: Valerie Linc (${PUBLIC_CONTACT_EMAIL}). The CV and details will be processed and shared with the authorised team solely for this application and kept for up to 90 days after submission or refund, unless legally required or covered by separate talent-pool consent. For our e-mails about this application we record delivery, opens and clicks, only to know whether you have seen the draft to approve. After sending we may look on public sources for people you could contact at the company and show them to you with a link to the source: we write to no one and keep them with the order; anyone named can ask to be excluded at ${PUBLIC_CONTACT_EMAIL}. For access, correction, or deletion: ${PUBLIC_CONTACT_EMAIL}. We do not promise a reply, interview, or hire; the service does not imply affiliation with the company.`,
  'jobBoard.assisted.privacyNoticeSummary': 'Privacy and data handling',
  'jobBoard.assisted.consent': "I give Frontaliereticino.ch a mandate, limited to the {jobTitle} position at {companyName}, to process my CV and the details I provided and to submit the application in my name: including, where the portal requires it, creating an account with a dedicated e-mail address and accepting on my behalf only the terms and privacy notice needed for the application to be received, never optional consents. I confirm that the details are true and mine, and that I have read the Terms of Service and the Privacy Policy. I expressly request that the service start immediately and acknowledge that, once the preparation of the application has started, the amount is no longer refundable and I lose any right of withdrawal, as set out in section 6.5 of the Terms.",
  'jobBoard.assisted.termsLink': "Terms of Service",
@@ -3458,6 +3458,15 @@ Rules:
   'jobBoard.assisted.employerResponse.needsReply': "The employer is waiting for your reply.",
   'jobBoard.assisted.employerResponse.timeline': 'Response timeline',
   'jobBoard.assisted.employerResponse.emailHint': "The full message is in the email we forwarded to you. Reply to that email to answer the employer.",
+  'jobBoard.assisted.review.contacts.title': "Who to contact at the company",
+  'jobBoard.assisted.review.contacts.intro': "People named on public pages of the company, with the link to the source. We have written to no one: contact them yourself if you wish.",
+  'jobBoard.assisted.review.contacts.searching': "We are looking on public sources for people you could contact. Reload the page in a few minutes.",
+  'jobBoard.assisted.review.contacts.none': "We found no people named on public sources.",
+  'jobBoard.assisted.review.contacts.source': "Source",
+  'jobBoard.assisted.review.contacts.message': "Ready-made message",
+  'jobBoard.assisted.review.contacts.copy': "Copy",
+  'jobBoard.assisted.review.contacts.copied': "Copied",
+  'jobBoard.assisted.review.contacts.optOut': "If you are named in this list and would rather not be, write to {email} and we will remove you.",
 
 };
 

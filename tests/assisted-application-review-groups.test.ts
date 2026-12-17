@@ -57,7 +57,7 @@ describe('the server decides the group of each question', () => {
   it('puts what only the candidate knows, what is valid for all and what we filled in apart', async () => {
     const { body } = await setup().get();
     const byId = Object.fromEntries(body.questions.map((question: any) => [question.id, question]));
-    expect(byId.dob.group).toBe('only_you');
+    expect(byId.dob).toMatchObject({ group: 'only_you', savesToProfile: true });
     expect(byId.why_us.group).toBe('only_you');
     expect(byId.relocate).toMatchObject({ group: 'prepared', answeredByPlatform: true });
     expect(byId.notice).toMatchObject({ group: 'all', savesToProfile: true });
@@ -105,6 +105,11 @@ describe('the rule behind the groups', () => {
     expect(candidateAnswerScope({ id: 'p', question: 'Do you hold the PMP certification?', type: 'yes_no' }, 'Yes', T0)).toBe('candidate');
     expect(candidateAnswerScope({ id: 'w', question: 'Why do you want to work for this clinic?', type: 'text' }, 'Because.', T0)).toBeNull();
     expect(candidateAnswerScope(null, 'x', T0)).toBeNull();
+    // With no answer yet the rule reads the kind of question: a birth date and a notice period are kept, the rest is not.
+    expect(candidateAnswerScope({ id: 'd', question: 'What is your date of birth?', type: 'date' }, undefined, T0)).toBe('candidate');
+    expect(candidateAnswerScope({ id: 'n', question: 'What is your notice period?', type: 'text' }, undefined, T0)).toBe('candidate');
+    expect(candidateAnswerScope({ id: 'w', question: 'Why do you want to work for this clinic?', type: 'text' }, undefined, T0)).toBeNull();
+    expect(candidateAnswerScope({ id: 'r', question: 'Are you willing to relocate?', type: 'yes_no' }, undefined, T0)).not.toBe('candidate');
     expect(candidateAnswerScope({ id: 'x', question: 'a'.repeat(2000), type: 'text' }, 'x', T0)).toBeNull();
   });
 });

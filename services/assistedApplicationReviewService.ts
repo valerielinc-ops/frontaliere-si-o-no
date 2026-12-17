@@ -179,6 +179,20 @@ export interface ReviewKeptDocuments {
   files: ReviewKeptDocument[];
 }
 
+/** A person named on a public page «Chi contattare in azienda»: no address, no phone, the page that names them. */
+export interface ReviewCompanyContact {
+  name: string;
+  role: string;
+  sourceUrl: string;
+  sourceTitle: string;
+  verifiedAt: number;
+  /** A message the candidate may copy; empty when none passed the fact gate. */
+  message: string;
+}
+
+/** `searching`: the search is running; `done`: the people found, possibly none. Absent when the page shows nothing. */
+export type ReviewCompanyContacts = { status: 'searching' } | { status: 'done'; contacts: ReviewCompanyContact[]; searchedAt: number | null };
+
 export interface ReviewPayload {
   ok: true;
   employerResponse?: EmployerResponse | null;
@@ -270,6 +284,8 @@ export interface ReviewPayload {
   word?: { letter: boolean; cv: boolean };
   /** After the sending: the files that left, or the letter and the CV prepared (older order, WhatsApp). */
   keptDocuments?: ReviewKeptDocuments | null;
+  /** After the sending: people to contact at the employer (applicationContactsStore.js), or null. */
+  companyContacts?: ReviewCompanyContacts | null;
   ats: { original: ReviewAtsView | null; tailored: ReviewAtsView | null } | null;
   can: { approve: boolean; reject: boolean; withdraw?: boolean; answer: boolean; confirmSubmitted: boolean; chooseCv?: boolean; edit?: boolean; uploadDocuments?: boolean; uploadPhoto?: boolean; reviewCvLines?: boolean };
 }

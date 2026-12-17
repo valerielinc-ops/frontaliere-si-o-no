@@ -1202,7 +1202,7 @@ const deCore: Record<string, string> = {
  'jobBoard.assisted.paidConfirmed': 'Zahlung bestätigt. Du kannst jetzt den Lebenslauf und die nötigen Angaben für diese Stelle senden.',
  'jobBoard.assisted.submittedTitle': 'Bewerbung übernommen',
  'jobBoard.assisted.submittedBody': 'Wir haben deinen Lebenslauf und den konkreten Auftrag erhalten. Wir bereiten die Bewerbung automatisch vor und schicken sie dir per E-Mail zur Freigabe: Du hast 12 Stunden für Korrekturen, danach senden wir sie an das Unternehmen, ohne dass du etwas tun musst.',
- 'jobBoard.assisted.privacyNotice': `Verantwortlich: Valerie Linc (${PUBLIC_CONTACT_EMAIL}). Lebenslauf und Angaben werden ausschließlich für diese Bewerbung verarbeitet und an das autorisierte Team übermittelt; sie werden bis zu 90 Tage nach Einreichung oder Erstattung aufbewahrt, sofern keine gesetzliche Pflicht oder eine separate Talent-Pool-Einwilligung besteht. Bei unseren E-Mails zu dieser Bewerbung erfassen wir Zustellung, Öffnungen und Klicks, nur um zu wissen, ob du den Entwurf zur Freigabe gesehen hast. Für Auskunft, Berichtigung oder Löschung: ${PUBLIC_CONTACT_EMAIL}. Wir versprechen keine Antwort, kein Gespräch und keine Einstellung; der Dienst bedeutet keine Verbindung zum Unternehmen.`,
+ 'jobBoard.assisted.privacyNotice': `Verantwortlich: Valerie Linc (${PUBLIC_CONTACT_EMAIL}). Lebenslauf und Angaben werden ausschließlich für diese Bewerbung verarbeitet und an das autorisierte Team übermittelt; sie werden bis zu 90 Tage nach Einreichung oder Erstattung aufbewahrt, sofern keine gesetzliche Pflicht oder eine separate Talent-Pool-Einwilligung besteht. Bei unseren E-Mails zu dieser Bewerbung erfassen wir Zustellung, Öffnungen und Klicks, nur um zu wissen, ob du den Entwurf zur Freigabe gesehen hast. Nach dem Versand können wir auf öffentlichen Quellen nach Personen im Unternehmen suchen, die du kontaktieren kannst, und sie dir mit dem Link zur Quelle zeigen: Wir schreiben niemandem und bewahren sie mit der Bestellung auf; wer genannt wird, kann unter ${PUBLIC_CONTACT_EMAIL} den Ausschluss verlangen. Für Auskunft, Berichtigung oder Löschung: ${PUBLIC_CONTACT_EMAIL}. Wir versprechen keine Antwort, kein Gespräch und keine Einstellung; der Dienst bedeutet keine Verbindung zum Unternehmen.`,
  'jobBoard.assisted.privacyNoticeSummary': 'Datenschutz und Verarbeitung deiner Daten',
  'jobBoard.assisted.consent': "Ich erteile Frontaliereticino.ch den auf die Stelle {jobTitle} bei {companyName} beschränkten Auftrag, meinen Lebenslauf und meine Angaben zu verarbeiten und die Bewerbung in meinem Namen einzureichen: auch indem, falls das Portal es verlangt, ein Konto mit einer eigens eingerichteten E-Mail-Adresse erstellt wird und in meinem Namen nur die für den Empfang der Bewerbung nötigen Bedingungen und Datenschutzhinweise akzeptiert werden, nie freiwillige Einwilligungen. Ich bestätige, dass die Angaben wahr sind und mir gehören und dass ich die Nutzungsbedingungen und die Datenschutzerklärung gelesen habe. Ich verlange ausdrücklich, dass die Dienstleistung sofort beginnt, und nehme zur Kenntnis, dass der Betrag nach Beginn der Vorbereitung der Bewerbung nicht mehr erstattungsfähig ist und ich ein allfälliges Widerrufsrecht verliere, wie in Ziffer 6.5 der Nutzungsbedingungen vorgesehen.",
  'jobBoard.assisted.termsLink': "Nutzungsbedingungen",
@@ -3461,6 +3461,15 @@ Regeln:
   'jobBoard.assisted.employerResponse.needsReply': "Das Unternehmen erwartet deine Antwort.",
   'jobBoard.assisted.employerResponse.timeline': 'Chronologie der Antworten',
   'jobBoard.assisted.employerResponse.emailHint': "Die vollständige Nachricht steht in der weitergeleiteten E-Mail. Antworte auf diese E-Mail, um dem Unternehmen zu antworten.",
+  'jobBoard.assisted.review.contacts.title': "Wen du im Unternehmen kontaktieren kannst",
+  'jobBoard.assisted.review.contacts.intro': "Personen, die auf öffentlichen Seiten des Unternehmens genannt werden, mit dem Link zur Quelle. Wir haben niemandem geschrieben: Kontaktiere sie selbst, wenn du möchtest.",
+  'jobBoard.assisted.review.contacts.searching': "Wir suchen auf öffentlichen Quellen nach Personen, die du kontaktieren kannst. Lade die Seite in ein paar Minuten neu.",
+  'jobBoard.assisted.review.contacts.none': "Wir haben keine Personen gefunden, die auf öffentlichen Quellen genannt werden.",
+  'jobBoard.assisted.review.contacts.source': "Quelle",
+  'jobBoard.assisted.review.contacts.message': "Fertige Nachricht",
+  'jobBoard.assisted.review.contacts.copy': "Kopieren",
+  'jobBoard.assisted.review.contacts.copied': "Kopiert",
+  'jobBoard.assisted.review.contacts.optOut': "Wenn du in dieser Liste genannt wirst und das nicht möchtest, schreib an {email}: Wir nehmen dich heraus.",
 
 };
 

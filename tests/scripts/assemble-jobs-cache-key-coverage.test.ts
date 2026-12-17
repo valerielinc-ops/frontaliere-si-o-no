@@ -54,6 +54,8 @@ const OUTPUTS = [
 const NOT_ASSEMBLY_INPUTS: Record<string, string> = {
   'data/items': 'not a path: `data.items` field of an HTTP response in scripts/lib/ai-models.mjs',
   'data/translation-cache': 'crawler-time translation cache (dedicated-crawler-common loadTranslationCache), never read by assembleJobsDataset',
+  'data/spontaneous-channels.json': 'compact published file built by scripts/verify-spontaneous-channels.mjs from the sidecars, never read by assembleJobsDataset',
+  'data/spontaneous-channels': 'write-only sidecar of the crawlers (spontaneous-channels.mjs flush from writeJobsCrawlerSlice), never read by the assembly',
   'data/slug-registry.json': 'crawler-time slug registry (shared-jobs-crawler / dedicated-crawler-common), never read by assembleJobsDataset',
   '.cache/jobs-ai-cache.json': 'crawler-time AI cache (shared-jobs-crawler, ai-cache-budget), never read by assembleJobsDataset',
   'data/jobs-localization-memory.json': 'crawler-time localization memory (job-localization-pipeline), untracked',

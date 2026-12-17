@@ -31,6 +31,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { parseMimeMessage } from '../../functions/src/lib/mimeMessage.js';
 import { redactPersonalData } from '../../functions/src/lib/decisionRedaction.js';
+import { knownValuesOf, recipientNamesOf } from '../../functions/src/lib/decisionKnown.js';
 import { DEFAULT_BENCH_DIR } from './decision-bench.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -60,18 +61,7 @@ export function guessLanguage(text) {
   return bestScore > 0 ? best : 'xx';
 }
 
-/** The values to strike out for one order: its own and its profile's. */
-export function knownValuesOf(order = {}, profile = {}) {
-  return {
-    name: order.applicantName,
-    fullName: profile.fullName,
-    values: [
-      order.applicantEmail, order.applicantPhone, order.customerEmail, order.candidateAlias?.address,
-      profile.email, profile.phone, profile.location, profile.linkedin, profile.website, profile.dateOfBirth,
-      profile.address?.street, profile.address?.postalCode, profile.address?.city,
-    ].filter(Boolean),
-  };
-}
+export { knownValuesOf };
 
 function caseOf({ source, rules, expected, rawText, known }) {
   const text = redactPersonalData(rawText, known).trim().slice(0, MAX_CASE_CHARS);
@@ -100,7 +90,8 @@ export function caseFromInboxMessage(raw, inboxDoc, known) {
   const message = parseMimeMessage(raw);
   const category = String(inboxDoc?.category || '');
   if (!category) return null;
-  return caseOf({ source: 'inbox', rules: category, expected: category, rawText: `${message.subject}\n${message.text}`, known });
+  // The name written in the message's own recipient line is struck out too, whatever the order calls the person.
+  return caseOf({ source: 'inbox', rules: category, expected: category, rawText: `${message.subject}\n${message.text}`, known: [known, { name: recipientNamesOf(message.headers) }] });
 }
 
 export function assertOutsideRepo(file) {

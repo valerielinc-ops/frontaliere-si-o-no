@@ -1176,7 +1176,7 @@ const frCore: Record<string, string> = {
  'jobBoard.assisted.paidConfirmed': 'Paiement confirmé. Vous pouvez maintenant envoyer le CV et les informations nécessaires pour cette offre.',
  'jobBoard.assisted.submittedTitle': 'Candidature prise en charge',
  'jobBoard.assisted.submittedBody': 'Nous avons reçu votre CV et votre mandat spécifique. Nous préparons automatiquement la candidature et vous l’envoyons par e-mail pour validation : vous avez 12 heures pour la corriger, puis nous l’envoyons à l’entreprise, sans rien à faire de votre côté.',
- 'jobBoard.assisted.privacyNotice': `Responsable : Valerie Linc (${PUBLIC_CONTACT_EMAIL}). Le CV et les informations sont traités et transmis à l’équipe autorisée uniquement pour cette candidature et conservés jusqu’à 90 jours après l’envoi ou le remboursement, sauf obligation légale ou consentement séparé au talent pool. Pour nos e-mails sur cette candidature, nous enregistrons la remise, les ouvertures et les clics, uniquement pour savoir si vous avez vu le brouillon à approuver. Pour l’accès, la rectification ou l’effacement : ${PUBLIC_CONTACT_EMAIL}. Nous ne promettons ni réponse, ni entretien, ni embauche ; le service n’implique aucune affiliation avec l’entreprise.`,
+ 'jobBoard.assisted.privacyNotice': `Responsable : Valerie Linc (${PUBLIC_CONTACT_EMAIL}). Le CV et les informations sont traités et transmis à l’équipe autorisée uniquement pour cette candidature et conservés jusqu’à 90 jours après l’envoi ou le remboursement, sauf obligation légale ou consentement séparé au talent pool. Pour nos e-mails sur cette candidature, nous enregistrons la remise, les ouvertures et les clics, uniquement pour savoir si vous avez vu le brouillon à approuver. Après l’envoi, nous pouvons rechercher sur des sources publiques des personnes à contacter dans l’entreprise et vous les indiquer avec le lien vers la source : nous n’écrivons à personne et les conservons avec la commande ; toute personne citée peut demander à être exclue à ${PUBLIC_CONTACT_EMAIL}. Pour l’accès, la rectification ou l’effacement : ${PUBLIC_CONTACT_EMAIL}. Nous ne promettons ni réponse, ni entretien, ni embauche ; le service n’implique aucune affiliation avec l’entreprise.`,
  'jobBoard.assisted.privacyNoticeSummary': 'Confidentialité et traitement de vos données',
  'jobBoard.assisted.consent': "Je confie à Frontaliereticino.ch le mandat, limité au poste {jobTitle} chez {companyName}, de traiter mon CV et les informations indiquées et d’envoyer la candidature en mon nom : y compris en créant, si le portail l’exige, un compte avec une adresse e-mail dédiée et en acceptant pour moi uniquement les conditions et la politique de confidentialité nécessaires à la réception de la candidature, jamais de consentements facultatifs. Je déclare que les informations sont exactes et m’appartiennent, et avoir lu les Conditions d’utilisation et la Politique de confidentialité. Je demande expressément que le service commence immédiatement et je reconnais qu’une fois la préparation de la candidature commencée, le montant n’est plus remboursable et je perds tout droit de rétractation, comme le prévoit le point 6.5 des Conditions.",
  'jobBoard.assisted.termsLink': "Conditions d’utilisation",
@@ -3462,6 +3462,15 @@ Règles :
   'jobBoard.assisted.employerResponse.needsReply': "L’entreprise attend votre réponse.",
   'jobBoard.assisted.employerResponse.timeline': 'Chronologie des réponses',
   'jobBoard.assisted.employerResponse.emailHint': "Le message complet figure dans l’e-mail que nous vous avons transféré. Répondez à cet e-mail pour répondre à l’entreprise.",
+  'jobBoard.assisted.review.contacts.title': "Qui contacter dans l’entreprise",
+  'jobBoard.assisted.review.contacts.intro': "Personnes citées sur des pages publiques de l’entreprise, avec le lien vers la source. Nous n’avons écrit à personne : contactez-les vous-même si vous le souhaitez.",
+  'jobBoard.assisted.review.contacts.searching': "Nous cherchons sur des sources publiques des personnes que vous pourriez contacter. Rechargez la page dans quelques minutes.",
+  'jobBoard.assisted.review.contacts.none': "Nous n’avons trouvé aucune personne citée sur des sources publiques.",
+  'jobBoard.assisted.review.contacts.source': "Source",
+  'jobBoard.assisted.review.contacts.message': "Message prêt à l’emploi",
+  'jobBoard.assisted.review.contacts.copy': "Copier",
+  'jobBoard.assisted.review.contacts.copied': "Copié",
+  'jobBoard.assisted.review.contacts.optOut': "Si vous figurez dans cette liste et préférez ne pas y être, écrivez à {email} : nous vous retirons.",
 
 };
 

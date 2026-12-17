@@ -31,6 +31,7 @@ import {
   smartRecruitersPostingUrls,
 } from './ats-clients/smartrecruiters-client.mjs';
 import { SPONTANEOUS_APPLICATION_RE } from './spontaneous-application.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -208,6 +209,15 @@ export async function fetchAllImadJobs() {
       if (!title || title.length < 3) continue;
       if (isImadSpontaneousApplication(posting)) {
         console.log(`  ⏭️ Skipping generic spontaneous-application container: ${title}`);
+        recordSpontaneousChannel({
+          company: IMAD_COMPANY_NAME,
+          companyKey: IMAD_KEY,
+          title,
+          url: smartRecruitersPostingUrls(posting, SR_TENANT).pageUrl,
+          canton: 'GE',
+          location: 'Genève',
+          sourceCrawler: IMAD_KEY,
+        });
         continue;
       }
 

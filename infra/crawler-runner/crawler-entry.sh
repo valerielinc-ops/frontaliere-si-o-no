@@ -307,7 +307,7 @@ if [ "$MODE" = shadow ]; then
   rm -rf "$OUT"; mkdir -p "$OUT"
   jq -r '.due[]' "$RUNNER_TEMP/wave-plan-$GROUP.json" > "$OUT/due-slugs.txt"
   # slice, summary, scaduti e ricevute dei membri dovuti; i log del gruppo.
-  ( cd "$WORK/site" && git status --porcelain --untracked-files=all -- data | awk '{print $2}' | grep -E '^data/(jobs/by-crawler|jobs/expired/by-crawler|jobs-crawler-summaries)/' > "$OUT/changed-paths.txt" || true )
+  ( cd "$WORK/site" && git status --porcelain --untracked-files=all -- data | awk '{print $2}' | grep -E '^data/(jobs/by-crawler|jobs/expired/by-crawler|jobs-crawler-summaries|spontaneous-channels/by-crawler)/' > "$OUT/changed-paths.txt" || true )
   ( cd "$WORK/site" && tar -czf "$OUT/data.tgz" -T "$OUT/changed-paths.txt" 2>/dev/null || true )
   pack_logs "$OUT/state.tgz" || true
   cp "$RUNNER_TEMP/wave-plan-$GROUP.json" "$RUNNER_TEMP/time-$GROUP.txt" "$RUNNER_TEMP/gaps-$GROUP.json" "$RUNNER_TEMP/closure-$GROUP.json" "$OUT/" 2>/dev/null || true

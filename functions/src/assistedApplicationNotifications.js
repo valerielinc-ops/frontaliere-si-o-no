@@ -24,7 +24,9 @@ import {
   bridgeEmailCascadeCredentialsToEnv,
   getAutologinPolicyConfig,
   getNewsletterSecrets,
+  getRemoteConfigValue,
 } from './remoteConfigSecrets.js';
+import { contactsMode } from './applicationContactsCore.js';
 import { sendEmailCascade, PROVIDERS, isProviderConfigured } from './emailCascade.js';
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
@@ -451,6 +453,7 @@ const COPY = {
     whatsappCvStep: "rispondi alle domande dell'assistente: a scelta, a testo o con un breve messaggio vocale; se ti chiede il CV, invia quello che scegli tra i tuoi documenti nella pagina della tua candidatura;",
     documentsCta: 'I tuoi documenti',
     submittedDocuments: 'Nella pagina della tua candidatura trovi i documenti preparati e inviati: puoi scaricarli e conservarli.',
+    submittedContacts: "Nella stessa pagina, se li troviamo su fonti pubbliche, ti indichiamo anche le persone da contattare in azienda, con un messaggio pronto da copiare. Non scriviamo nulla a nome tuo a queste persone.",
     whatsappDocuments: 'La lettera e il CV per questa candidatura sono nella pagina della tua candidatura, tra i tuoi documenti.',
   },
   fr: {
@@ -536,6 +539,7 @@ const COPY = {
     whatsappCvStep: "répondez aux questions de l'assistant : à choix, en texte ou par un court message vocal ; s'il demande votre CV, envoyez celui que vous choisissez parmi vos documents sur la page de votre candidature ;",
     documentsCta: 'Vos documents',
     submittedDocuments: 'Sur la page de votre candidature, vous retrouvez les documents préparés et envoyés : vous pouvez les télécharger et les conserver.',
+    submittedContacts: "Sur la même page, si nous les trouvons sur des sources publiques, nous vous indiquons aussi les personnes à contacter dans l’entreprise, avec un message prêt à copier. Nous n’écrivons rien en votre nom à ces personnes.",
     whatsappDocuments: 'La lettre et le CV pour cette candidature se trouvent sur la page de votre candidature, parmi vos documents.',
   },
   de: {
@@ -622,6 +626,7 @@ const COPY = {
     whatsappCvStep: 'beantworte die Fragen des Assistenten: zur Auswahl, als Text oder als kurze Sprachnachricht; fragt er nach dem Lebenslauf, schick den, den du unter deinen Unterlagen auf der Seite deiner Bewerbung auswählst;',
     documentsCta: 'Deine Unterlagen',
     submittedDocuments: 'Auf der Seite deiner Bewerbung findest du die vorbereiteten und versendeten Unterlagen: Du kannst sie herunterladen und aufbewahren.',
+    submittedContacts: 'Auf derselben Seite nennen wir dir, wenn wir sie auf öffentlichen Quellen finden, auch Personen im Unternehmen, die du kontaktieren kannst, mit einer Nachricht zum Kopieren. Wir schreiben diesen Personen nichts in deinem Namen.',
     whatsappDocuments: 'Das Motivationsschreiben und der Lebenslauf für diese Bewerbung sind auf der Seite deiner Bewerbung, unter deinen Unterlagen.',
   },
   en: {
@@ -707,6 +712,7 @@ const COPY = {
     whatsappCvStep: 'answer the assistant’s questions: choices, text or a short voice message; if it asks for your CV, send the one you choose from your documents on your application page;',
     documentsCta: 'Your documents',
     submittedDocuments: "On your application page you'll find the documents prepared and sent: you can download and keep them.",
+    submittedContacts: "On the same page, if we find them on public sources, we also name people you could contact at the company, with a ready-to-copy message. We write nothing to these people on your behalf.",
     whatsappDocuments: 'The cover letter and the CV for this application are on your application page, under your documents.',
   },
 };
@@ -905,6 +911,7 @@ export function buildCustomerEmail(kind, order, orderId, {
   automation = false,
   reviewUrl = '',
   autologin = null,
+  contacts = false,
   chargeHeld = false,
 } = {}) {
   const locale = resolveOrderLocale(order);
@@ -1032,6 +1039,11 @@ export function buildCustomerEmail(kind, order, orderId, {
     if (reviewUrl) {
       htmlParts.push(paragraph(esc(copy.submittedDocuments)), brandButton(reviewUrl, copy.documentsCta));
       textParts.push(`${copy.submittedDocuments}\n${copy.documentsCta}: ${reviewUrl}`);
+      // The people to contact are searched after this e-mail leaves: it only says where they will appear.
+      if (contacts) {
+        htmlParts.push(paragraph(esc(copy.submittedContacts)));
+        textParts.push(copy.submittedContacts);
+      }
     }
     // With an active alias the employer writes to it and the inbound handler
     // forwards each message (assistedApplicationInbound.js): say so, so the
@@ -1641,6 +1653,15 @@ export async function sendPaidOrderNotifications(
   return results;
 }
 
+/** The e-mail names «Chi contattare in azienda» only when the page will show it (switch `on`); a failed read says no. */
+async function contactsPageIsOn() {
+  try {
+    return (await contactsMode({ env: {}, read: getRemoteConfigValue })) === 'on';
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Firestore onDocumentWritten handler for assisted_applications/{orderId}.
  * Only reacts to lifecycle transitions, so its own `notifications.*` writes
@@ -1650,7 +1671,7 @@ export async function handleAssistedApplicationOrderWritten(
   before,
   after,
   orderId,
-  { db, nowMs = Date.now(), checkCv = checkAssistedApplicationCv, automationEnabled = isAutomationEnabledFor, reviewSecret = getReviewTokenSecret, enrichJobCards = enrichAssistedApplicationOrders } = {},
+  { db, nowMs = Date.now(), checkCv = checkAssistedApplicationCv, contactsOn = contactsPageIsOn, automationEnabled = isAutomationEnabledFor, reviewSecret = getReviewTokenSecret, enrichJobCards = enrichAssistedApplicationOrders } = {},
 ) {
   if (!after) return { ok: true, skipped: 'deleted' };
   const results = [];
@@ -1696,6 +1717,7 @@ export async function handleAssistedApplicationOrderWritten(
     if (toStatus === 'submitted') {
       // The page with the documents prepared and sent; no button when it cannot be minted.
       const reviewUrl = await submittedReviewUrl({ db, orderId, order: after, nowMs, getSecret: reviewSecret });
+      const withContacts = await contactsOn();
       const chargeHeld = isPayLater(after) ? await chargeIsHeldBySubmittedVia(db, orderId) : false;
       results.push(await sendOrderNotification({
         db,
@@ -1703,7 +1725,7 @@ export async function handleAssistedApplicationOrderWritten(
         key: NOTIFICATION_KEYS.customerSubmitted,
         build: async (order, { autologin } = {}) => {
           const [cardOrder] = await enrichJobCards([order]);
-          return buildCustomerEmail('submitted', cardOrder, orderId, { nowMs, reviewUrl, autologin, chargeHeld });
+          return buildCustomerEmail('submitted', cardOrder, orderId, { nowMs, reviewUrl, autologin, chargeHeld, contacts: withContacts });
         },
         // Recorded with the send: the receipt e-mail (customer_charged) is not sent when this one carried it.
         meta: (order, message) => (message?.chargeShown ? { chargeIncluded: true } : {}),

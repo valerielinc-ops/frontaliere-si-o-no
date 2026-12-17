@@ -15,6 +15,7 @@
  */
 
 import { ASSISTED_APPLICATIONS_COLLECTION, PORTAL_ACCOUNTS_DOC_ID } from './assistedApplicationConstants.js';
+import { candidateDepositRef, entriesOperatedBy, orderUsesCandidateDeposit } from './assistedApplicationPortalDeposit.js';
 import { hostOfAddress } from './assistedApplicationInboundMatch.js';
 import { outboundFacts } from './assistedApplicationOutboundMail.js';
 
@@ -85,6 +86,10 @@ export async function candidateOrderSummaries({ db, userId, address }) {
  */
 export async function candidateOrderFacts({ db, userId, address }) {
   const orders = await holdingOrders({ db, userId, address });
+  // Orders that keep their accounts in the candidate's deposit: each one waits only for what it has in progress.
+  const deposit = orders.some(({ order }) => orderUsesCandidateDeposit(order))
+    ? (await candidateDepositRef(db, userId).get()).data() || {}
+    : {};
   const facts = [];
   for (let from = 0; from < orders.length; from += ENRICH_CHUNK) {
     facts.push(...await Promise.all(orders.slice(from, from + ENRICH_CHUNK).map(async ({ id, order }) => {
@@ -94,7 +99,7 @@ export async function candidateOrderFacts({ db, userId, address }) {
         orderRef.collection('automation').doc(PORTAL_ACCOUNTS_DOC_ID).get(),
       ]);
       const draft = draftSnapshot.exists ? draftSnapshot.data() || {} : {};
-      const accounts = accountsSnapshot.exists ? accountsSnapshot.data() || {} : {};
+      const accounts = orderUsesCandidateDeposit(order) ? entriesOperatedBy(deposit, id) : accountsSnapshot.exists ? accountsSnapshot.data() || {} : {};
       const outbound = outboundFacts(order);
       const employerHosts = [...new Set([
         hostOfUrl(order.jobUrl), hostOfUrl(draft.job?.applyUrl), hostOfUrl(draft.job?.postingUrl), hostOfUrl(draft.channel?.applyUrl),
