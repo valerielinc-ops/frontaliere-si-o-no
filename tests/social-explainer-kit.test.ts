@@ -36,6 +36,7 @@ import { fmtNum, decimalsOf } from '../scripts/social-video/lib/scenes.mjs';
 import { compareFinals, checkCoverTitle, checkStorySafe, checkAiDisclosure, GRID_CROP } from '../scripts/social-video/lib/dom-qa.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { CONFIG, validateExplainerConfig, loadExplainerConfig, kitVersion, canonicalJson } from '../scripts/social-video/lib/config.mjs';
+// @ts-expect-error moduli .mjs senza tipi
 import { defaultWorkers } from '../scripts/social-video/build-explainer.mjs';
 
 const KIT = new URL('../scripts/social-video/', import.meta.url);
