@@ -33,7 +33,7 @@ const heroSubtitles = {
   de: 'Wir haben eine Stelle gefunden, die zu dir passen könnte.',
   fr: 'Nous avons trouvé un poste qui pourrait vous correspondre.',
 };
-const heroBadges = { it: 'Match per te', en: 'A match for you', de: 'Passt zu dir', fr: 'Pour vous' };
+const heroBadges = { it: '✨ Match per te', en: '✨ A match for you', de: '✨ Passt zu dir', fr: '✨ Pour vous' };
 const reasonTitles = {
   it: 'Perché potrebbe fare al caso tuo',
   en: 'Why it could suit you',
@@ -67,7 +67,6 @@ export function buildCandidateProposalEmail({ locale, proposal, listingPath, uns
     title: proposal.title,
     company,
     location: proposal.location,
-    includeLocationInMeta: false,
     logoUrl: proposal.companyLogo || proposal.companyLogoUrl || proposal.logoUrl || '',
     locale: language,
     url: href.href,
@@ -90,7 +89,7 @@ export function buildCandidateProposalEmail({ locale, proposal, listingPath, uns
       badge: heroBadges[language],
       heroTitle: heroTitles[language],
       heroSubtitle: heroSubtitles[language],
-      preheader: [proposal.title, company, proposal.location].filter(Boolean).join(' · '),
+      preheader: proposal.title,
       bodyHtml: card + explanation + brandButton(href.href, open),
       footerLinks: [{ href: unsubscribeUrl, label: stop }],
     }),

@@ -137,7 +137,6 @@ export function renderBrandJobCard({
   title,
   company,
   location = '',
-  includeLocationInMeta = true,
   canton = '',
   logoUrl = '',
   contract = '',
@@ -160,7 +159,7 @@ export function renderBrandJobCard({
     ? `<img src="${esc(safeLogoUrl)}" alt="${esc(companyName)}" width="44" height="44" style="display:block;width:44px;height:44px;border-radius:10px;background:#ffffff;object-fit:contain;padding:4px;box-sizing:border-box;">`
     : `<div style="width:44px;height:44px;border-radius:10px;background:${BRAND_DARK};background-image:linear-gradient(135deg,${BRAND_DARK},#334155);text-align:center;line-height:44px;font-size:18px;font-weight:800;color:${BRAND_ORANGE};">${esc(initial)}</div>`;
   const locationLabel = String(location || canton || '').trim();
-  const meta = `${companyName}${includeLocationInMeta && locationLabel ? ` · ${locationLabel}` : ''}`;
+  const meta = companyName;
   const tags = [];
   const cardLabels = JOB_CARD_LABELS[locale] || JOB_CARD_LABELS.it;
   const firstSeen = Date.parse(String(firstSeenAt || ''));

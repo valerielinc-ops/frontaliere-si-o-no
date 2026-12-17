@@ -17,7 +17,6 @@ import {
   brandCallout,
   brandFinePrint,
   brandInfoCard,
-  brandLink,
   brandParagraph,
   brandSectionLabel,
   renderBrandedEmail,
@@ -339,7 +338,7 @@ export function buildApplicationConciergePaymentReminderEmail({ day, locale = 'i
     brandInfoCard(campaign.featuresTitle, featureList),
     brandButton(ctaUrl, copy.cta),
     brandFinePrint(escapeHtml(campaign.offer)),
-    brandFinePrint(`${escapeHtml(campaign.noGuarantee)} ${brandLink(unsubscribeUrl, campaign.unsubscribe)}`),
+    brandFinePrint(escapeHtml(campaign.noGuarantee)),
   ].join('');
   const text = [
     copy.title,
@@ -367,6 +366,7 @@ export function buildApplicationConciergePaymentReminderEmail({ day, locale = 'i
       heroTitle: copy.title,
       heroSubtitle: copy.subtitle,
       bodyHtml,
+      footerLinks: [{ href: unsubscribeUrl, label: campaign.unsubscribe }],
     }),
     text,
     ctaUrl,
