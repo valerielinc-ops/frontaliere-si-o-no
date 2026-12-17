@@ -27,7 +27,7 @@ import { isOperationalDefaultValue } from '../../../../functions/src/assistedApp
 import { KNOCK_OUT, PREFER_NOT, SENSITIVE, answeredByCandidate, asksAttachedDocument, birthDateAnswerMatches, candidateAnswerForField, candidateAnswerForQuestion, candidateRules, evidenceInData, evidenceSupports, isAddressLikeQuestion, knownAnswer, knownValuesOf, nativeLanguageAnswerMatches, nativeLanguageKnown, ownStatusAnswer, permitBooleanOptionLabel, questionFromLabel, questionTopic } from './plan.mjs';
 import { boundedPortalContext, normalizedPortalContext, portalQuestionKey } from './question-key.mjs';
 import { allowAgentApplicationEntryClickInPage, installAgentFinalClickLockInPage, installFinalFormGuardCaptureInPage, releaseAgentFinalClickLockInPage } from './form-contract.mjs';
-import { recognizeAts, SUCCESS_FACTORS_HOST_RE, successFactorsModuleIdentity } from './ats-recognize.mjs';
+import { recognizeAts, SUCCESS_FACTORS_HOST_RE, successFactorsApplicationRouteCandidate, successFactorsModuleIdentity } from './ats-recognize.mjs';
 import { applicationDestinationDiversionHint } from './stages.mjs';
 import { isBlankPageUrl } from './navigation-url.mjs';
 import { PORTAL_STOP_HINTS } from '../../../../functions/src/lib/portalStopCodes.js';
@@ -965,16 +965,7 @@ function isSuccessFactorsJobSearchNamespaceRoute(url) {
 }
 
 function isSuccessFactorsApplicationModuleRoute(url) {
-  if (!url || !SUCCESS_FACTORS_HOST_RE.test(url.hostname)
-    || !['/career', '/careers'].includes(url.pathname.replace(/\/+$/, ''))) return false;
-  const valuesFor = (key) => [...url.searchParams.entries()]
-    .filter(([name]) => name.toLowerCase() === key)
-    .map(([, value]) => value.trim().toLowerCase());
-  const namespaces = valuesFor('career_ns');
-  const requisitions = valuesFor('career_job_req_id');
-  if (namespaces.length > 1 || requisitions.length > 1) return true;
-  if (namespaces.length === 1) return !['job_listing', 'job_listing_summary'].includes(namespaces[0]);
-  return requisitions.length > 0;
+  return successFactorsApplicationRouteCandidate(url);
 }
 
 function successFactorsModuleIdentityMatches(first, second) {

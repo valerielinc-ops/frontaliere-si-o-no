@@ -24,10 +24,7 @@ export function successFactorsHasUnprovenVacancySelector(url) {
  * successFactorsModuleIdentity may authorize a selected route.
  */
 export function successFactorsApplicationRouteCandidate(url) {
-  const secureOrLocalhost = url?.protocol === 'https:'
-    || (url?.protocol === 'http:' && /(?:^|\.)localhost$/iu.test(url.hostname));
-  if (!url || !secureOrLocalhost || !SUCCESS_FACTORS_HOST_RE.test(url.hostname)
-    || url.username || url.password || url.hash) return false;
+  if (!url || !SUCCESS_FACTORS_HOST_RE.test(url.hostname)) return false;
   let pathname;
   try {
     pathname = decodeURIComponent(url.pathname).toLowerCase().replace(/\/+$/u, '');

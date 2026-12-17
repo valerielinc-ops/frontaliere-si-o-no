@@ -1087,6 +1087,37 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     }
   });
 
+  it('blocks neutral links to SuccessFactors career modules identified only by a job selector', async () => {
+    const applyUrl = 'https://career55.sapsf.eu/career?company=synthetic&career_ns=job_application&career_job_req_id=5252&job=5253';
+    const postingUrl = 'https://jobs.skyguide.ch/job/pilot/5252';
+    const targets = [
+      'https://career55.sapsf.eu/career?job=5253',
+      'https://career55.sapsf.eu/careers?jobid=5253',
+    ];
+    const posting = {
+      postingUrl,
+      applyUrl,
+      selectedPostingRoutePairVerified: false,
+      selectedSuccessFactorsRouteCandidate: isPotentialSuccessFactorsRouteCandidate({ applyUrl, postingUrl }),
+    };
+    expect(posting.selectedSuccessFactorsRouteCandidate).toBe(true);
+
+    for (const target of targets) {
+      let clicks = 0;
+      const page: any = {
+        url: () => applyUrl,
+        locator: () => ({
+          evaluate: async () => ({ name: 'Continue', button: true, tag: 'a', href: target,
+            leaves: true, submits: false, inForm: false, formAction: '' }),
+          click: async () => { clicks += 1; },
+        }),
+      };
+      await expect(runAction(page, act({ ref: 'e93', action: 'click' }), {}, { posting }))
+        .resolves.toMatchObject({ ok: false });
+      expect(clicks).toBe(0);
+    }
+  });
+
   it('fails closed on ambiguous generic Search when the SuccessFactors route pair is unverified', async () => {
     const postingUrl = 'https://jobs.skyguide.ch/job/pilot/654321';
     const applyUrl = 'https://jobs.skyguide.ch/talentcommunity/apply/123456';
