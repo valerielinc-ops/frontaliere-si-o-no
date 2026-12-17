@@ -105,7 +105,8 @@ describe('createAssistedApplicationCardSetup', () => {
     const response = await call();
     expect(response).toMatchObject({ status: 200, body: { ok: true, checkoutId: 'setup-1', orderId: ORDER, status: 'pending', paymentProvider: 'sumup' } });
     expect(sumup.created).toEqual([sumUpSetupCheckoutReference(ORDER, 1)]);
-    expect(sumup.client.createCustomer).toHaveBeenCalledWith(expect.objectContaining({ customerId }));
+    // Only the pseudonymous id goes to SumUp: no e-mail, no name.
+    expect(sumup.client.createCustomer).toHaveBeenCalledWith({ customerId });
     const order = memory.read(`assisted_applications/${ORDER}`)!;
     expect(order.cardSetup).toMatchObject({ checkoutId: 'setup-1', attempt: 1, status: 'pending' });
     expect(order.paymentAuthorization).toMatchObject({ amountCents: 599, currency: 'EUR', textVersion: 'v1', locale: 'it' });

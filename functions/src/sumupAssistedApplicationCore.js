@@ -338,17 +338,19 @@ export async function refundSumUpTransaction(
  * in a log or an error: these functions throw only SumUpApiError(status) or a fixed code.
  */
 
-/** Create the SumUp customer; one that already exists (409) is the same customer, not an error. */
-export async function createSumUpCustomer({ customerId, email = '' }, read = getRemoteConfigValue) {
+/**
+ * Create the SumUp customer; one that already exists (409) is the same customer, not an error. Only the
+ * `customer_id` (derived from the uid, never the uid itself) goes to SumUp: no e-mail, no name.
+ */
+export async function createSumUpCustomer({ customerId }, read = getRemoteConfigValue) {
   const { apiKey } = await sumUpCredentials(read);
   const id = boundedString(customerId, 100);
   if (!id) throw new Error('sumup_customer_id_missing');
-  const address = boundedString(email, 320);
   try {
     await sumUpRequest('/v0.1/customers', {
       apiKey,
       method: 'POST',
-      body: { customer_id: id, personal_details: address ? { email: address } : {} },
+      body: { customer_id: id },
     });
     return { created: true };
   } catch (error) {

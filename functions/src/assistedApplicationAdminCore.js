@@ -659,6 +659,50 @@ async function markSumUpRefundRequestAccepted(orderRef, reservationId, transacti
  * Full payment refund of one order, used by the owner queue and by the
  * automated flow when the ad closes before sending (actor 'automation').
  */
+/**
+ * «Paga dopo»: the panel «refund» of an order whose card is registered and whose application has not gone out.
+ * Nothing was charged, so no money moves and nothing is written as refunded money (`paymentStatus` stays
+ * `authorized`, no refund id); the order closes the way a refunded one does (same status, same event), the
+ * charge is cancelled (`not_due`, card off) and the work cannot restart on it (`canStartAssistedApplicationWork`).
+ */
+async function closeAuthorizedOrderWithoutRefund(db, orderRef, orderId, order, raw, adminEmail) {
+  const notes = optionalString(raw.submissionNotes ?? raw.notes, 2000);
+  // The charge is cancelled first; one that may be running (or whose outcome is unknown) is never closed over.
+  const status = order.submissionCharge?.status;
+  if (status !== 'not_due') {
+    const closed = await closeUnsentCharge({ db, orderId, reason: 'refund_requested' });
+    if (!closed) throw new AssistedApplicationAdminError('charge_in_progress', 409);
+  }
+  const timestamp = FieldValue.serverTimestamp();
+  await db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(orderRef);
+    const current = snapshot.exists ? snapshot.data() || {} : null;
+    if (!current) throw new AssistedApplicationAdminError('order_not_found', 404);
+    if (current.submissionStatus === 'refunded') return;
+    if (current.submissionStatus === 'submitted' || current.paymentStatus !== 'authorized'
+      || current.submissionCharge?.status !== 'not_due') {
+      throw new AssistedApplicationAdminError('refund_state_changed', 409);
+    }
+    transaction.set(orderRef, {
+      submissionStatus: 'refunded',
+      refundStatus: 'completed',
+      refundedAt: timestamp,
+      statusChangedAt: timestamp,
+      updatedAt: timestamp,
+      ...(notes ? { submissionNotes: notes } : {}),
+    }, { merge: true });
+    transaction.set(orderRef.collection('events').doc(), buildAssistedApplicationEvent('refund_issued', {
+      actorEmail: adminEmail,
+      refundId: null,
+      moneyMoved: false,
+      fromStatus: statusFor(current),
+      toStatus: 'refunded',
+      ...(notes ? { submissionNotes: notes } : {}),
+    }));
+  });
+  return { status: 200, body: { ok: true, orderId, submissionStatus: 'refunded', nothingToRefund: true, paymentStatus: 'authorized' } };
+}
+
 export async function issueAssistedApplicationRefund(db, raw, adminEmail) {
   return handleRefund(db, raw, adminEmail);
 }
@@ -681,8 +725,7 @@ async function handleRefund(db, raw, adminEmail) {
   // «Paga dopo»: before the charge nothing was taken, so there is nothing to refund. The pending charge is
   // cancelled (nothing will be charged, the card is switched off) and the caller is told in so many words.
   if (order.paymentOption === 'on_submission' && order.paymentStatus === 'authorized' && order.submissionStatus !== 'submitted') {
-    await closeUnsentCharge({ db, orderId, reason: 'refund_requested' });
-    return { status: 200, body: { ok: true, orderId, nothingToRefund: true, paymentStatus: 'authorized', submissionStatus: statusFor(order) } };
+    return closeAuthorizedOrderWithoutRefund(db, orderRef, orderId, order, raw, adminEmail);
   }
   if (order.paymentStatus !== 'paid') {
     throw new AssistedApplicationAdminError('payment_not_refundable', 409);

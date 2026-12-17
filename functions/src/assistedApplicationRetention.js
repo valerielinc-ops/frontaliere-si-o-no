@@ -12,6 +12,7 @@ import { getStorage } from 'firebase-admin/storage';
 import { ASSISTED_APPLICATIONS_COLLECTION, FOLLOWUP_DOC_ID, PORTAL_ACCOUNTS_DOC_ID } from './assistedApplicationConstants.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
 import { SUBMISSION_DOC_ID } from './assistedApplicationSubmissionGuard.js';
+import { chargeIsOpen, purgePaymentSecrets } from './assistedApplicationSubmissionCharge.js';
 
 export const ASSISTED_APPLICATION_RETENTION_DAYS = 90;
 
@@ -181,6 +182,9 @@ export async function purgeExpiredAssistedApplicationFiles(
       continue;
     }
 
+    // «Paga dopo»: while a charge is due, running or uncertain, the order (and its card) is kept.
+    if (chargeIsOpen(order)) { skipped += 1; continue; }
+
     try {
       // The transaction fences answer-ledger writers before this run deletes
       // the ledger. If a later step fails, the persisted marker lets the next
@@ -199,6 +203,9 @@ export async function purgeExpiredAssistedApplicationFiles(
         await bucket.file(key).delete({ ignoreNotFound: true });
       }
       await purgeAutomationData(bucket, snapshot.ref, snapshot.id, firestore, currentOrder, nowMs);
+      // The card token and SumUp customer go with the order: card switched off first, a failure retries next run.
+      const secrets = await purgePaymentSecrets({ db: firestore, orderId: snapshot.id, nowMs });
+      if (secrets.reason === 'card_still_on' || secrets.reason === 'charge_open') throw new Error(`payment_secrets_${secrets.reason}`);
       if (currentOrder.candidateAlias?.address) {
         const { removeOrderAlias } = await import('./assistedApplicationAlias.js');
         await removeOrderAlias({ db: firestore, order: currentOrder });

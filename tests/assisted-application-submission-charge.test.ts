@@ -13,9 +13,11 @@ vi.mock('firebase-admin/firestore', () => {
 });
 
 import { createMemoryFirestore } from './helpers/memoryFirestore';
+import { canStartAssistedApplicationWork } from '../functions/src/assistedApplicationConstants.js';
 import {
   CHARGE_ATTEMPT_OFFSETS_MS,
   closeUnsentCharge,
+  purgePaymentSecrets,
   runSubmissionChargeCycle,
 } from '../functions/src/assistedApplicationSubmissionCharge.js';
 
@@ -46,6 +48,7 @@ function authorizedOrder(overrides: Record<string, any> = {}) {
     submittedAt: NOW - 2 * 60 * 60 * 1000,
     checkoutAttempt: 1,
     submissionCharge: { status: 'scheduled', attempt: 0, nextAttempt: 1 },
+    paymentAuthorization: { amountCents: 599, currency: 'EUR', textVersion: 'v1', locale: 'it' },
     ...overrides,
   };
 }
@@ -72,14 +75,14 @@ function fakeSumUp(behaviour: Behaviour | Behaviour[] = 'paid') {
     createCustomer: vi.fn(),
     createSetupCheckout: vi.fn(),
     createPaymentCheckout: vi.fn(async ({ orderId, checkoutAttempt }: any) => ({ id: `fallback-${orderId}-${checkoutAttempt}` })),
-    createChargeCheckout: vi.fn(async ({ checkoutReference }: any) => {
+    createChargeCheckout: vi.fn(async ({ checkoutReference, amountCents }: any) => {
       calls.created.push(checkoutReference);
       // The same reference gives back the same checkout (SumUp: 409 DUPLICATED_CHECKOUT, then recovered).
       const existing = byRef.get(checkoutReference);
       if (existing) return { id: existing };
       const id = `chk-${calls.created.length}`;
       byRef.set(checkoutReference, id);
-      checkouts.set(id, { id, checkout_reference: checkoutReference, amount: 5.99, currency: 'EUR', status: 'PENDING', transactions: [] });
+      checkouts.set(id, { id, checkout_reference: checkoutReference, amount: amountCents / 100, currency: 'EUR', status: 'PENDING', transactions: [] });
       return { id };
     }),
     retrieveCheckout: vi.fn(async (id: string) => {
@@ -307,5 +310,139 @@ describe('«paga dopo»: the charge after the application was sent', () => {
     await cycle(db, sumup.client);
     expect(orderOf(memory).cardToDeactivate).toBe(false);
     expect(secretsOf(memory).token).toBeNull();
+  });
+  it('charges the amount the candidate accepted, not the current price, in the checkout, the order and the events', async () => {
+    const { memory, db } = seed('order-1', authorizedOrder({ paymentAuthorization: { amountCents: 749, currency: 'EUR', textVersion: 'v1', locale: 'it' } }));
+    const sumup = fakeSumUp('paid');
+    await cycle(db, sumup.client);
+    expect(sumup.client.createChargeCheckout).toHaveBeenCalledWith(expect.objectContaining({ amountCents: 749 }));
+    expect(orderOf(memory)).toMatchObject({ paymentStatus: 'paid', amountTotal: 749, expectedAmountCents: 749 });
+    const event = memory.list('assisted_applications/order-1/events/').map((path: string) => memory.read(path)).find((e: any) => e.eventType === 'charge_succeeded');
+    expect(event.amountCents).toBe(749);
+  });
+
+  it('offers the authorized amount again in the checkout of a failed charge', async () => {
+    const { memory, db } = seed('order-1', authorizedOrder({ paymentAuthorization: { amountCents: 749, currency: 'EUR' } }));
+    const sumup = fakeSumUp('declined');
+    for (const at of [0, CHARGE_ATTEMPT_OFFSETS_MS[1] + 1, CHARGE_ATTEMPT_OFFSETS_MS[2] + 1]) await cycle(db, sumup.client, NOW + at);
+    expect(orderOf(memory)).toMatchObject({ paymentStatus: 'charge_failed', expectedAmountCents: 749 });
+    expect(sumup.client.createPaymentCheckout).toHaveBeenCalledWith(expect.objectContaining({ amountCents: 749 }));
+  });
+
+  it('holds an order whose authorization is missing, not a positive integer, or not in EUR: nothing is charged', async () => {
+    for (const paymentAuthorization of [undefined, {}, { amountCents: 5.99, currency: 'EUR' }, { amountCents: 0, currency: 'EUR' }, { amountCents: '599', currency: 'EUR' }, { amountCents: 599, currency: 'CHF' }, { amountCents: 599 }]) {
+      const { memory, db } = seed('order-1', authorizedOrder({ paymentAuthorization }));
+      const sumup = fakeSumUp('paid');
+      await cycle(db, sumup.client);
+      expect(sumup.calls.created).toHaveLength(0);
+      expect(sumup.calls.puts).toHaveLength(0);
+      expect(orderOf(memory).submissionCharge).toMatchObject({ status: 'held', reason: 'authorization_missing' });
+    }
+  });
+
+  it('never takes a checkout of another amount as the charge of the authorized one', async () => {
+    const { memory, db } = seed();
+    const sumup = fakeSumUp('paid');
+    sumup.client.createChargeCheckout.mockImplementationOnce(async ({ checkoutReference }: any) => {
+      sumup.checkouts.set('chk-x', { id: 'chk-x', checkout_reference: checkoutReference, amount: 9.99, currency: 'EUR', status: 'PENDING', transactions: [] });
+      return { id: 'chk-x' };
+    });
+    await cycle(db, sumup.client);
+    expect(sumup.calls.puts).toHaveLength(0);
+    expect(orderOf(memory).submissionCharge).toMatchObject({ status: 'held', reason: 'checkout_mismatch' });
+  });
+
+  it('holds an application the candidate posted (postal) like one sent through WhatsApp', async () => {
+    const { memory, db } = seed('order-1', authorizedOrder(), { state: 'submitted', submittedVia: 'postal' });
+    const sumup = fakeSumUp('paid');
+    await cycle(db, sumup.client);
+    expect(sumup.calls.puts).toHaveLength(0);
+    expect(orderOf(memory).submissionCharge).toMatchObject({ status: 'held', reason: 'submitted_via_postal' });
+  });
+
+  it('is not starved by orders that only wait: 30 in a retry pause do not hide the one to charge', async () => {
+    const initial: Record<string, any> = {};
+    for (let n = 0; n < 30; n += 1) {
+      const id = `order-a${String(n).padStart(2, '0')}`;
+      initial[`assisted_applications/${id}`] = authorizedOrder({ submissionCharge: { status: 'retry_wait', attempt: 1, nextAttempt: 2, dueAt: NOW + DAY, firstAttemptAt: NOW } });
+      initial[`assisted_applications/${id}/automation/flow`] = { state: 'submitted' };
+      initial[`assisted_application_payment_secrets/${id}`] = { userId: 'user-1', customerId: 'fc_test', token: `tok_${n}` };
+    }
+    initial['assisted_applications/order-zz'] = authorizedOrder();
+    initial['assisted_applications/order-zz/automation/flow'] = { state: 'submitted' };
+    initial['assisted_application_payment_secrets/order-zz'] = { userId: 'user-1', customerId: 'fc_test', token: 'tok_zz' };
+    const memory = createMemoryFirestore(initial);
+    const sumup = fakeSumUp('paid');
+    const summary = await cycle(serialised(memory), sumup.client);
+    expect(summary.charged).toBe(1);
+    expect(sumup.calls.created).toEqual(['order-zz~charge~1']);
+    expect(summary.waiting).toBe(30);
+  });
+
+  it('caps the charges started in one cycle, not the orders read', async () => {
+    const initial: Record<string, any> = {};
+    for (let n = 0; n < 5; n += 1) {
+      const id = `order-${n}`;
+      initial[`assisted_applications/${id}`] = authorizedOrder();
+      initial[`assisted_applications/${id}/automation/flow`] = { state: 'submitted' };
+      initial[`assisted_application_payment_secrets/${id}`] = { userId: 'user-1', customerId: 'fc_test', token: `tok_${n}` };
+    }
+    const memory = createMemoryFirestore(initial);
+    const sumup = fakeSumUp('paid');
+    const db = serialised(memory);
+    expect((await runSubmissionChargeCycle({ db, sumup: sumup.client, nowMs: NOW, maxCharges: 2 })).charged).toBe(2);
+    expect((await runSubmissionChargeCycle({ db, sumup: sumup.client, nowMs: NOW, maxCharges: 2 })).charged).toBe(2);
+    expect((await runSubmissionChargeCycle({ db, sumup: sumup.client, nowMs: NOW, maxCharges: 2 })).charged).toBe(1);
+    expect(sumup.calls.puts).toHaveLength(5);
+  });
+
+  it('after a cancelled charge no new work may start on the order (the application would go out for free)', async () => {
+    const authorized = authorizedOrder({ submissionStatus: 'awaiting_upload' });
+    expect(canStartAssistedApplicationWork(authorized)).toBe(true);
+    const withdrawn = seed('order-1', authorizedOrder({ submissionStatus: 'withdrawn', withdrawnAt: NOW - 1 }));
+    await cycle(withdrawn.db, fakeSumUp('paid').client);
+    expect(orderOf(withdrawn.memory).submissionCharge.status).toBe('not_due');
+    expect(canStartAssistedApplicationWork(orderOf(withdrawn.memory))).toBe(false);
+    // The stale-order sweep closes an archived one the same way (it is not in the cycle's queries).
+    const archived = seed('order-1', authorizedOrder({ submissionStatus: 'awaiting_upload', candidateStaleArchivedAt: NOW - 1 }));
+    await closeUnsentCharge({ db: archived.db, orderId: 'order-1', reason: 'stale_archived', sumup: fakeSumUp('paid').client });
+    expect(orderOf(archived.memory).submissionCharge).toMatchObject({ status: 'not_due', reason: 'stale_archived' });
+    expect(canStartAssistedApplicationWork(orderOf(archived.memory))).toBe(false);
+    const open = seed('order-1', authorizedOrder({ submissionStatus: 'awaiting_upload' }));
+    const sumup = fakeSumUp('paid');
+    await closeUnsentCharge({ db: open.db, orderId: 'order-1', reason: 'posting_closed', sumup: sumup.client });
+    expect(canStartAssistedApplicationWork(orderOf(open.memory))).toBe(false);
+  });
+
+  describe('erasing the card secrets', () => {
+    it('switches the card off, then deletes the secrets of an order that ended', async () => {
+      const { memory, db } = seed('order-1', authorizedOrder({ submissionStatus: 'withdrawn', chargePending: false, submissionCharge: { status: 'not_due' } }));
+      const sumup = fakeSumUp('paid');
+      expect(await purgePaymentSecrets({ db, orderId: 'order-1', sumup: sumup.client })).toEqual({ deleted: true });
+      expect(sumup.calls.deactivated).toEqual(['tok_test_1']);
+      expect(secretsOf(memory)).toBeUndefined();
+    });
+
+    it('never while a charge is due, running or uncertain', async () => {
+      for (const order of [authorizedOrder(), authorizedOrder({ chargePending: false, submissionCharge: { status: 'unknown' } }), authorizedOrder({ chargePending: false, submissionCharge: { status: 'charging' } })]) {
+        const { memory, db } = seed('order-1', order);
+        const sumup = fakeSumUp('paid');
+        expect(await purgePaymentSecrets({ db, orderId: 'order-1', sumup: sumup.client })).toMatchObject({ deleted: false, reason: 'charge_open' });
+        expect(sumup.calls.deactivated).toHaveLength(0);
+        expect(secretsOf(memory).token).toBe('tok_test_1');
+      }
+    });
+
+    it('keeps the token when the card could not be switched off, and treats «already gone» as off', async () => {
+      const ended = authorizedOrder({ chargePending: false, submissionCharge: { status: 'not_due' } });
+      const failing = seed('order-1', ended);
+      const sumup = fakeSumUp('paid');
+      sumup.client.deactivateCard.mockRejectedValueOnce(Object.assign(new Error('down'), { status: 503 }));
+      expect(await purgePaymentSecrets({ db: failing.db, orderId: 'order-1', sumup: sumup.client })).toMatchObject({ deleted: false, reason: 'card_still_on' });
+      expect(secretsOf(failing.memory).token).toBe('tok_test_1');
+      sumup.client.deactivateCard.mockRejectedValueOnce(Object.assign(new Error('gone'), { status: 404 }));
+      expect(await purgePaymentSecrets({ db: failing.db, orderId: 'order-1', sumup: sumup.client })).toEqual({ deleted: true });
+      expect(secretsOf(failing.memory)).toBeUndefined();
+    });
   });
 });

@@ -6,25 +6,34 @@ const DAY = 86400000;
 const NOW = 1_800_000_000_000;
 const functionsIndexSource = readFileSync(resolve('functions/index.js'), 'utf8');
 let orders: Record<string, Record<string, unknown>> = {};
+// «Paga dopo»: the server-only card secrets (assisted_application_payment_secrets/{orderId}).
+let secrets: Record<string, Record<string, unknown>> = {};
+const deactivateCardMock = vi.fn(async () => ({}));
 
 const deleteFileMock = vi.fn(async () => {});
 
-function docRef(id: string) {
+function docRef(id: string, store: Record<string, Record<string, unknown>> | null = null) {
+  const target = () => store || orders;
   return {
     id,
     async get() {
-      const data = orders[id];
+      const data = target()[id];
       return { id, exists: data != null, data: () => data };
     },
     async set(data: Record<string, unknown>, options?: { merge?: boolean }) {
-      orders[id] = options?.merge ? { ...(orders[id] || {}), ...data } : data;
+      target()[id] = options?.merge ? { ...(target()[id] || {}), ...data } : data;
+    },
+    async delete() {
+      delete target()[id];
     },
   };
 }
 
 const firestore = Object.assign(
   () => ({
-    collection: () => ({
+    collection: (name: string) => name === 'assisted_application_payment_secrets' ? ({
+      doc: (id: string) => docRef(id, secrets),
+    }) : ({
       doc: (id: string) => docRef(id),
       where: (field: string, _operator: string, cutoff: { millis: number }) => {
         let cursorId: string | null = null;
@@ -72,6 +81,10 @@ const firestore = Object.assign(
   },
 );
 
+vi.mock('../functions/src/sumupAssistedApplicationCore.js', () => ({
+  deactivateSumUpPaymentInstrument: (...args: unknown[]) => deactivateCardMock(...args),
+}));
+
 vi.mock('firebase-admin', () => ({
   default: {
     firestore,
@@ -106,6 +119,7 @@ async function load() {
 }
 
 beforeEach(() => {
+  secrets = {};
   orders = {
     submitted_old: {
       submissionStatus: 'ready_for_manual_submission',
@@ -185,6 +199,42 @@ describe('purgeExpiredAssistedApplicationFiles', () => {
       'assisted-application-uploads/abandoned_old/cv.pdf',
       { ignoreNotFound: true },
     );
+  });
+
+  it('erases the card secrets with the order, switching the card off first', async () => {
+    secrets.submitted_old = { userId: 'user-1', customerId: 'fc_test', token: 'tok_test_1' };
+    orders.submitted_old = { ...orders.submitted_old, paymentOption: 'on_submission', paymentStatus: 'paid', chargePending: false, submissionCharge: { status: 'succeeded' } };
+    const { purgeExpiredAssistedApplicationFiles } = await load();
+    await purgeExpiredAssistedApplicationFiles(90, NOW);
+    expect(deactivateCardMock).toHaveBeenCalledWith({ customerId: 'fc_test', token: 'tok_test_1' });
+    expect(secrets.submitted_old).toBeUndefined();
+    expect(orders.submitted_old.retentionPurgedAt).toBe('__server_timestamp__');
+  });
+
+  it('keeps the order and its card while a charge is still due, running or uncertain', async () => {
+    for (const state of [{ chargePending: true }, { chargePending: false, submissionCharge: { status: 'unknown' } }, { chargePending: false, submissionCharge: { status: 'charging' } }]) {
+      secrets.abandoned_old = { userId: 'user-1', customerId: 'fc_test', token: 'tok_test_1' };
+      orders.abandoned_old = { ...orders.abandoned_old, paymentOption: 'on_submission', paymentStatus: 'authorized', retentionPurgedAt: undefined, cvStorageKey: 'assisted-application-uploads/abandoned_old/cv.pdf', ...state };
+      const { purgeExpiredAssistedApplicationFiles } = await load();
+      await purgeExpiredAssistedApplicationFiles(90, NOW);
+      expect(secrets.abandoned_old?.token).toBe('tok_test_1');
+      expect(orders.abandoned_old.retentionPurgedAt).toBeUndefined();
+      expect(deactivateCardMock).not.toHaveBeenCalled();
+    }
+  });
+
+  it('retries on the next run when the card cannot be switched off, keeping the token', async () => {
+    secrets.refunded_old = { userId: 'user-1', customerId: 'fc_test', token: 'tok_test_1' };
+    orders.refunded_old = { ...orders.refunded_old, paymentOption: 'on_submission', chargePending: false, submissionCharge: { status: 'not_due' } };
+    deactivateCardMock.mockRejectedValueOnce(Object.assign(new Error('down'), { status: 503 }));
+    const { purgeExpiredAssistedApplicationFiles } = await load();
+    const first = await purgeExpiredAssistedApplicationFiles(90, NOW);
+    expect(first.failed).toBe(1);
+    expect(secrets.refunded_old?.token).toBe('tok_test_1');
+    expect(orders.refunded_old.retentionPurgedAt).toBeUndefined();
+    await purgeExpiredAssistedApplicationFiles(90, NOW);
+    expect(secrets.refunded_old).toBeUndefined();
+    expect(orders.refunded_old.retentionPurgedAt).toBe('__server_timestamp__');
   });
 
   it('persists the purge embargo before deleting any retained payload', async () => {

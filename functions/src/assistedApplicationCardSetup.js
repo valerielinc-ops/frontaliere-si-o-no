@@ -206,7 +206,7 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
 
   let checkoutId;
   try {
-    await sumup.createCustomer({ customerId, email: String(order.customerEmail || decoded.email || '') });
+    await sumup.createCustomer({ customerId });
     const created = await sumup.createSetupCheckout({
       checkoutReference: sumUpSetupCheckoutReference(orderId, attempt),
       customerId,

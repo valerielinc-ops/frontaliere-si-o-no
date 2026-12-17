@@ -102,6 +102,16 @@ describe('canStartAssistedApplicationWork', () => {
     }
     expect(isAssistedApplicationOrderActive({ paymentStatus: 'charge_failed', paymentOption: ON_SUBMISSION, submissionStatus: 'submitted' })).toBe(true);
   });
+
+  it('a card-registered order whose charge was cancelled (not_due) is still handled but never started or resumed', () => {
+    const cancelled = { paymentStatus: 'authorized', paymentOption: ON_SUBMISSION, submissionStatus: 'withdrawn', submissionCharge: { status: 'not_due', reason: 'withdrawn' } };
+    expect(isAssistedApplicationOrderActive(cancelled)).toBe(true);
+    expect(canStartAssistedApplicationWork(cancelled)).toBe(false);
+    const open = { ...cancelled, submissionStatus: 'awaiting_upload', submissionCharge: { status: 'scheduled' } };
+    expect(canStartAssistedApplicationWork(open)).toBe(true);
+    // A paid order is never affected by the marker of an earlier charge story.
+    expect(canStartAssistedApplicationWork({ paymentStatus: 'paid', submissionCharge: { status: 'not_due' } })).toBe(true);
+  });
 });
 
 describe('a failed charge after sending: followed, never restarted', () => {
@@ -238,7 +248,6 @@ const PAID_COMPARISONS: Record<string, { count: number; why: string }> = {
   'functions/src/assistedApplicationPaymentRecovery.js': { count: 6, why: PAYMENT_ONLY },
   'functions/src/assistedApplicationSubmissionCharge.js': { count: 2, why: `${PAYMENT_ONLY} (addebito «paga dopo»: un ordine già pagato in altro modo non si addebita, la carta si spegne)` },
   'functions/src/assistedApplicationSumupWebhook.js': { count: 2, why: `${PAYMENT_ONLY} (webhook SumUp)` },
-  'functions/src/candidateApplicationProposals.js': { count: 1, why: 'tetto di annunci per datore (#21981): conta le candidature pagate; un ordine «paga dopo» autorizzato non conta ancora, da decidere a parte' },
   'functions/src/metaConversionsApi.js': { count: 1, why: `${REVENUE} (conversione Meta del concierge)` },
   'functions/src/sumupPaymentTest.js': { count: 1, why: `${PAYMENT_ONLY} (prova pagamento SumUp)` },
   'scripts/analytics/house-ad-readout.mjs': { count: 1, why: `${REVENUE} (acquisti del concierge)` },

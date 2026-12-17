@@ -72,10 +72,14 @@ export function isAssistedApplicationOrderActive(order) {
 /**
  * «May new work start or resume on this order?» (automation, draft, runner, CV upload, reopening). Narrower than
  * isAssistedApplicationOrderActive(): an order whose charge failed after sending is still followed, but nothing
- * is started or resumed on it, so only `paid` and `authorized` (card registered) qualify.
+ * is started or resumed on it, so only `paid` and `authorized` (card registered, charge not cancelled) qualify.
  */
 export function canStartAssistedApplicationWork(order) {
-  return isAssistedApplicationOrderActive(order) && order.paymentStatus !== 'charge_failed';
+  if (!isAssistedApplicationOrderActive(order) || order.paymentStatus === 'charge_failed') return false;
+  // «Paga dopo»: an authorized order whose charge was cancelled (withdrawn, refunded from the panel, closed,
+  // archived) is `not_due` and its card is off: nothing may start or resume on it, or the application would go
+  // out for free.
+  return !(order.paymentStatus === 'authorized' && order.submissionCharge?.status === 'not_due');
 }
 
 /**

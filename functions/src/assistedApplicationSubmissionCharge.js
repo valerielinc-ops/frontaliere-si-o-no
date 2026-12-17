@@ -5,7 +5,7 @@
  *
  *  - An order is charged only if it is `on_submission` + `authorized` + `submissionStatus: 'submitted'` (so it
  *    holds for the robot, the e-mail, the extension and the panel), and nothing says the sending is not proven:
- *    `submittedVia: 'whatsapp'` (the candidate sends it, we have no proof), an ambiguous send, a receipt that
+ *    `submittedVia: 'whatsapp'` or `'postal'` (the candidate sends it, we have no proof), an ambiguous send, a receipt that
  *    needs review, an unconfirmed submission. Those are `held` with the reason, visible to the panel.
  *  - Withdrawn, refunded, closed, archived or purged orders are never charged: `not_due`, card switched off.
  *  - One attempt = one SumUp checkout with its own reference (`<order>~charge~N`). SumUp answers HTTP 200 with
@@ -26,7 +26,6 @@ import { FieldValue } from 'firebase-admin/firestore';
 import { randomUUID } from 'node:crypto';
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
-  ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
   ASSISTED_APPLICATION_PAYMENT_OPTIONS,
   ASSISTED_APPLICATION_PAYMENT_SECRETS_COLLECTION,
 } from './assistedApplicationConstants.js';
@@ -47,7 +46,10 @@ const TRANSIENT_RETRY_MAX_MS = 6 * 60 * 60 * 1000;
 export const CHARGE_TRANSIENT_MAX = 8;
 const CARD_DEACTIVATION_MAX_ATTEMPTS = 5;
 const FLOW_SETTLE_MS = 60 * 60 * 1000;
-const CYCLE_BATCH = 25;
+/** Orders read per query: generous, so orders that are only waiting (retry pause, receipt on its way) never hide the rest. */
+const CYCLE_READ_LIMIT = 200;
+/** The cap is on the CHARGES started in one cycle, not on the reads. */
+export const CYCLE_MAX_CHARGES = 25;
 const CYCLE_BUDGET_MS = 45_000;
 const CURRENCY = 'EUR';
 
@@ -83,6 +85,19 @@ function millis(value) {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
+/**
+ * What the candidate accepted: `paymentAuthorization.amountCents` in euro, as a positive integer. Never the
+ * current price: whoever authorized 5.99 € pays 5.99 €, whatever the price is later. `null` when the consent
+ * is missing or unusable (the order is then held, never charged).
+ */
+export function authorizedAmountCents(order) {
+  const authorization = order?.paymentAuthorization;
+  const amount = authorization?.amountCents;
+  if (!Number.isSafeInteger(amount) || amount <= 0) return null;
+  if (String(authorization?.currency || '').toUpperCase() !== CURRENCY) return null;
+  return amount;
+}
+
 function amountCentsOf(checkout) {
   const amount = Number(checkout?.amount);
   return Number.isFinite(amount) ? Math.round(amount * 100) : null;
@@ -108,6 +123,8 @@ function latestSubmissionRecord(submission, flow) {
 /** Why the sending of a `submitted` order is not proven enough to charge for it, or ''. */
 export function chargeHoldReason(order, flow, submission) {
   if (flow?.submittedVia === 'whatsapp') return 'submitted_via_whatsapp';
+  // The candidate posts it themselves: we have no proof it left. The promise is «you pay once it is sent», so the panel decides.
+  if (flow?.submittedVia === 'postal') return 'submitted_via_postal';
   if (flow?.ambiguousSubmit) return 'ambiguous_submit';
   if (order?.submissionReceiptStatus === 'needs_review') return 'receipt_needs_review';
   if (flow?.state && flow.state !== 'submitted') return 'flow_not_submitted';
@@ -140,6 +157,8 @@ export function decideSubmissionCharge({ order, flow = null, submission = null, 
   if (order.submissionReceiptStatus === 'pending') return { action: 'wait', reason: 'receipt_pending' };
   const charge = order.submissionCharge || {};
   if (FINAL_CHARGE_STATUSES.has(charge.status)) return { action: 'skip', reason: charge.status };
+  // The amount is the one the candidate accepted; without it nothing is charged and nothing is read as paid.
+  if (authorizedAmountCents(order) === null) return { action: 'hold', reason: 'authorization_missing' };
   if (charge.status === 'charging') {
     return Number(secrets?.charge?.leaseUntil) > nowMs
       ? { action: 'wait', reason: 'charge_in_progress' }
@@ -242,6 +261,37 @@ export async function deactivateSavedCard({ db, orderId, sumup = defaultSumUpCli
   return { done: false, failed: true };
 }
 
+/** A charge that is due, running or whose outcome is unknown: the card and its token must stay. */
+export function chargeIsOpen(order) {
+  return order?.chargePending === true || ['charging', 'unknown'].includes(order?.submissionCharge?.status);
+}
+
+/**
+ * Erase the card token, the SumUp customer and the charge ids of an order (`assisted_application_payment_secrets`):
+ * with the order's retention purge and when the account is deleted. Never while a charge is due, running or
+ * uncertain, and never before the card is switched off at SumUp (a failure there keeps the secrets for the next run).
+ */
+export async function purgePaymentSecrets({ db, orderId, sumup = defaultSumUpClient, nowMs = Date.now() }) {
+  const orderRef = orderRefFor(db, orderId);
+  const secretsRef = paymentSecretsRefFor(db, orderId);
+  const [orderSnapshot, secretsSnapshot] = await Promise.all([orderRef.get(), secretsRef.get()]);
+  if (!secretsSnapshot.exists) return { deleted: false, reason: 'none' };
+  const order = orderSnapshot.exists ? orderSnapshot.data() || {} : null;
+  const secrets = secretsSnapshot.data() || {};
+  if ((order && chargeIsOpen(order)) || Number(secrets.charge?.leaseUntil) > nowMs) return { deleted: false, reason: 'charge_open' };
+  if (secrets.token) {
+    try {
+      await sumup.deactivateCard({ customerId: secrets.customerId, token: secrets.token });
+    } catch (error) {
+      // 404: SumUp no longer has that card, which is what was asked.
+      if (Number(error?.status) !== 404) return { deleted: false, reason: 'card_still_on' };
+    }
+  }
+  await secretsRef.delete();
+  if (order) await orderRef.set({ cardToDeactivate: false }, { merge: true });
+  return { deleted: true };
+}
+
 /** A payment taken twice for one order (the 2.99 € checkout paid next to the card charge): flagged, never hidden. */
 export async function flagDuplicatePayment({ db, orderId, source, checkoutId = '', transactionId = '', amountCents = null, nowMs = Date.now() }) {
   const orderRef = orderRefFor(db, orderId);
@@ -309,6 +359,7 @@ async function claimAttempt({ db, orderId, nowMs }) {
     }, { merge: true });
     return {
       action: 'charge', attempt, leaseId, reference, customerId: secrets.customerId, token: secrets.token,
+      amountCents: authorizedAmountCents(order),
     };
   });
 }
@@ -336,11 +387,12 @@ async function armPut({ db, orderId, attempt, leaseId, checkoutId, nowMs }) {
  * What a SumUp checkout says about one charge attempt:
  * `captured` (PAID, verified), `declined`, `pending` (not settled yet), `mismatch` (not ours or not 5.99 €).
  */
-export function classifyChargeCheckout(checkout, { reference, checkoutId, amountCents = ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS }) {
+export function classifyChargeCheckout(checkout, { reference, checkoutId, amountCents }) {
   const status = String(checkout?.status || '').toUpperCase();
   if (checkoutId && checkout?.id && checkout.id !== checkoutId) return { kind: 'mismatch', code: 'checkout_id' };
   if (checkout?.checkout_reference && reference && checkout.checkout_reference !== reference) return { kind: 'mismatch', code: 'reference' };
   const amount = amountCentsOf(checkout);
+  if (!Number.isSafeInteger(amountCents) || amountCents <= 0) return { kind: 'mismatch', code: 'amount_unauthorized' };
   if (amount !== null && amount !== amountCents) return { kind: 'mismatch', code: 'amount' };
   if (checkout?.currency && String(checkout.currency).toUpperCase() !== CURRENCY) return { kind: 'mismatch', code: 'currency' };
   if (status === 'PAID') {
@@ -381,21 +433,21 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
           duplicatePayment: {
             key: `charge_after_payment-${outcome.checkoutId || ''}`.slice(0, 120), source: 'charge_after_payment',
             checkoutId: outcome.checkoutId || null, transactionId: outcome.transactionId || null,
-            amountCents: ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS, detectedAt: nowMs,
+            amountCents: outcome.amountCents, detectedAt: nowMs,
           },
           updatedAt: ts,
         }, { merge: true });
         transaction.set(secretsRef, { charge: { phase: 'done', leaseUntil: 0 } }, { merge: true });
         eventWrite(transaction, orderRef, `duplicate-payment-charge-${attempt}`, 'duplicate_payment_detected', {
-          actorEmail: 'automation', source: 'charge_after_payment', amountCents: ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+          actorEmail: 'automation', source: 'charge_after_payment', amountCents: outcome.amountCents,
         });
         return { recorded: true, status: 'succeeded', duplicate: true };
       }
       transaction.set(orderRef, {
         paymentStatus: 'paid',
         paidAt: ts,
-        amountTotal: ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
-        expectedAmountCents: ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+        amountTotal: outcome.amountCents,
+        expectedAmountCents: outcome.amountCents,
         currency: 'eur',
         paymentFailureReason: null,
         sumupTransactionId: outcome.transactionId || null,
@@ -408,7 +460,7 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
       }, { merge: true });
       transaction.set(secretsRef, { charge: { phase: 'done', leaseUntil: 0 } }, { merge: true });
       eventWrite(transaction, orderRef, `charge-succeeded-${attempt}`, 'charge_succeeded', {
-        actorEmail: 'automation', attempt, amountCents: ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+        actorEmail: 'automation', attempt, amountCents: outcome.amountCents,
       });
       return { recorded: true, status: 'succeeded' };
     }
@@ -520,13 +572,13 @@ function succeededOutcome(classified, checkoutId) {
 
 /** Run one attempt: claim, create the checkout, read it, arm, PUT once, record. Returns the recorded status. */
 async function runAttempt({ db, orderId, claim, sumup, nowMs }) {
-  const { attempt, reference, leaseId, customerId, token } = claim;
-  const record = (outcome) => recordOutcome({ db, orderId, attempt, outcome, nowMs: Date.now() });
+  const { attempt, reference, leaseId, customerId, token, amountCents } = claim;
+  const record = (outcome) => recordOutcome({ db, orderId, attempt, outcome: { ...outcome, amountCents }, nowMs: Date.now() });
 
   let checkoutId;
   try {
     const created = await sumup.createChargeCheckout({
-      checkoutReference: reference, customerId, amountCents: ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+      checkoutReference: reference, customerId, amountCents,
     });
     checkoutId = String(created?.id || '');
   } catch (error) {
@@ -538,7 +590,7 @@ async function runAttempt({ db, orderId, claim, sumup, nowMs }) {
   // Read before charging: only a PENDING checkout without transactions may be charged.
   const before = await readCheckoutQuietly(sumup, checkoutId);
   if (!before) return record({ kind: 'transient', code: 'read_failed' });
-  const seen = classifyChargeCheckout(before, { reference, checkoutId });
+  const seen = classifyChargeCheckout(before, { reference, checkoutId, amountCents });
   if (seen.kind === 'captured') return record(succeededOutcome(seen, checkoutId));
   if (seen.kind === 'mismatch') return record({ kind: 'hold', reason: 'checkout_mismatch', code: seen.code });
   if (seen.kind !== 'pending' || seen.hasTransactions) {
@@ -556,7 +608,7 @@ async function runAttempt({ db, orderId, claim, sumup, nowMs }) {
     const status = Number(error?.status);
     if (status === 409) {
       // «already processed»: the checkout is the truth.
-      return settleFromCheckout({ checkoutId, reference, sumup, record });
+      return settleFromCheckout({ checkoutId, reference, amountCents, sumup, record });
     }
     if (status === 429) return record({ kind: 'transient', code: 'rate_limited' });
     if (status >= 400 && status < 500 && status !== 408) {
@@ -565,14 +617,14 @@ async function runAttempt({ db, orderId, claim, sumup, nowMs }) {
       return record({ kind: 'hold', reason: `provider_rejected_${status}`, code: `http_${status}` });
     }
     // Timeout, 5xx, network: the charge may or may not have gone through.
-    return settleFromCheckout({ checkoutId, reference, sumup, record });
+    return settleFromCheckout({ checkoutId, reference, amountCents, sumup, record });
   }
 
-  const result = classifyChargeCheckout(response, { reference, checkoutId });
+  const result = classifyChargeCheckout(response, { reference, checkoutId, amountCents });
   if (result.kind === 'captured') {
     // Prefer the authoritative checkout (reference, amount, transactions) when it can be read.
     const confirmed = await readCheckoutQuietly(sumup, checkoutId);
-    const verified = confirmed ? classifyChargeCheckout(confirmed, { reference, checkoutId }) : result;
+    const verified = confirmed ? classifyChargeCheckout(confirmed, { reference, checkoutId, amountCents }) : result;
     if (verified.kind === 'captured') return record(succeededOutcome(verified.transactionId ? verified : result, checkoutId));
     if (verified.kind === 'mismatch') return record({ kind: 'hold', reason: 'charge_amount_mismatch', code: verified.code });
     return record({ kind: 'unknown', code: 'paid_not_confirmed' });
@@ -582,10 +634,10 @@ async function runAttempt({ db, orderId, claim, sumup, nowMs }) {
   return record({ kind: 'unknown', code: 'charge_pending' });
 }
 
-async function settleFromCheckout({ checkoutId, reference, sumup, record }) {
+async function settleFromCheckout({ checkoutId, reference, amountCents, sumup, record }) {
   const checkout = await readCheckoutQuietly(sumup, checkoutId);
   if (!checkout) return record({ kind: 'unknown', code: 'outcome_unreadable' });
-  const classified = classifyChargeCheckout(checkout, { reference, checkoutId });
+  const classified = classifyChargeCheckout(checkout, { reference, checkoutId, amountCents });
   if (classified.kind === 'captured') return record(succeededOutcome(classified, checkoutId));
   if (classified.kind === 'declined') return record({ kind: 'declined', code: classified.code });
   if (classified.kind === 'mismatch') return record({ kind: 'hold', reason: 'charge_amount_mismatch', code: classified.code });
@@ -603,7 +655,12 @@ async function resolveInFlight({ db, orderId, sumup, nowMs }) {
     await holdCharge({ db, orderId, reason: 'charge_state_inconsistent', nowMs, attempt });
     return { status: 'held' };
   }
-  const record = (outcome) => recordOutcome({ db, orderId, attempt, outcome, nowMs });
+  const amountCents = authorizedAmountCents(order);
+  if (amountCents === null) {
+    await holdCharge({ db, orderId, reason: 'authorization_missing', nowMs, attempt });
+    return { status: 'held' };
+  }
+  const record = (outcome) => recordOutcome({ db, orderId, attempt, outcome: { ...outcome, amountCents }, nowMs });
   if (charge.phase === 'creating') {
     // No PUT was ever armed: nothing can have been charged. Same attempt, again.
     return record({ kind: 'transient', code: 'lease_expired_before_put' });
@@ -612,7 +669,7 @@ async function resolveInFlight({ db, orderId, sumup, nowMs }) {
     await holdCharge({ db, orderId, reason: 'charge_state_inconsistent', nowMs, attempt });
     return { status: 'held' };
   }
-  return settleFromCheckout({ checkoutId: charge.checkoutId, reference: charge.reference, sumup, record });
+  return settleFromCheckout({ checkoutId: charge.checkoutId, reference: charge.reference, amountCents, sumup, record });
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -631,6 +688,8 @@ export async function ensureFallbackPaymentCheckout({ db, orderId, sumup = defau
   if (!order || order.paymentOption !== ON_SUBMISSION || order.paymentStatus !== 'charge_failed' || order.chargePending !== true) {
     return { created: false, skipped: true };
   }
+  const amountCents = authorizedAmountCents(order);
+  if (amountCents === null) return { created: false, error: 'authorization_missing' };
   const attempt = Math.max(1, Number(order.checkoutAttempt) || 1) + 1;
   let checkout;
   try {
@@ -638,7 +697,7 @@ export async function ensureFallbackPaymentCheckout({ db, orderId, sumup = defau
       orderId,
       redirectUrl: typeof order.orderPageUrl === 'string' && order.orderPageUrl.startsWith('https://') ? order.orderPageUrl : undefined,
       checkoutAttempt: attempt,
-      amountCents: ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+      amountCents,
     });
   } catch {
     return { created: false, error: 'fallback_checkout_failed' };
@@ -656,7 +715,7 @@ export async function ensureFallbackPaymentCheckout({ db, orderId, sumup = defau
       checkoutAttempt: attempt,
       checkoutSessionStatus: 'open',
       checkoutExpiresAt: null,
-      expectedAmountCents: ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+      expectedAmountCents: amountCents,
       chargePending: false,
       submissionCharge: { fallbackCheckoutAt: Date.now() },
       updatedAt: FieldValue.serverTimestamp(),
@@ -717,14 +776,14 @@ async function followUp({ db, orderId, sumup, nowMs, summary }) {
  * order under its own lease; one failing order never stops the rest. The Remote Config switch is NOT read here:
  * switching it off stops new card registrations only, orders already authorized are charged all the same.
  */
-export async function runSubmissionChargeCycle({ db, sumup = defaultSumUpClient, nowMs = Date.now(), budgetMs = CYCLE_BUDGET_MS, clock = Date.now } = {}) {
+export async function runSubmissionChargeCycle({ db, sumup = defaultSumUpClient, nowMs = Date.now(), budgetMs = CYCLE_BUDGET_MS, clock = Date.now, maxCharges = CYCLE_MAX_CHARGES } = {}) {
   const summary = {
     attempted: 0, charged: 0, failedFinal: 0, retryScheduled: 0, unknown: 0, held: 0, closed: 0, resolved: 0,
     waiting: 0, cardsOff: 0, fallbackCheckouts: 0, errors: 0,
   };
   const startedAt = clock();
   const collection = db.collection(ASSISTED_APPLICATIONS_COLLECTION);
-  const read = async (query) => (await query.limit(CYCLE_BATCH).get()).docs || [];
+  const read = async (query) => (await query.limit(CYCLE_READ_LIMIT).get()).docs || [];
   let candidates;
   try {
     const [sent, ended, settledOtherwise, failed] = await Promise.all([
@@ -748,7 +807,7 @@ export async function runSubmissionChargeCycle({ db, sumup = defaultSumUpClient,
   }
 
   for (const doc of candidates) {
-    if (clock() - startedAt > budgetMs) break;
+    if (clock() - startedAt > budgetMs || summary.attempted >= maxCharges) break;
     try {
       const order = doc.data() || {};
       if (order.paymentStatus === 'charge_failed') {
