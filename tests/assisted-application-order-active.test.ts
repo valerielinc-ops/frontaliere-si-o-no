@@ -236,6 +236,7 @@ const PAID_COMPARISONS: Record<string, { count: number; why: string }> = {
   'functions/src/assistedApplicationCheckout.js': { count: 17, why: `${PAYMENT_ONLY} (creazione e ripresa del checkout)` },
   'functions/src/assistedApplicationConstants.js': { count: 1, why: 'il helper stesso' },
   'functions/src/assistedApplicationPaymentRecovery.js': { count: 6, why: PAYMENT_ONLY },
+  'functions/src/assistedApplicationSubmissionCharge.js': { count: 2, why: `${PAYMENT_ONLY} (addebito «paga dopo»: un ordine già pagato in altro modo non si addebita, la carta si spegne)` },
   'functions/src/assistedApplicationSumupWebhook.js': { count: 2, why: `${PAYMENT_ONLY} (webhook SumUp)` },
   'functions/src/metaConversionsApi.js': { count: 1, why: `${REVENUE} (conversione Meta del concierge)` },
   'functions/src/sumupPaymentTest.js': { count: 1, why: `${PAYMENT_ONLY} (prova pagamento SumUp)` },

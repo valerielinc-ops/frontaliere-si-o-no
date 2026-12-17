@@ -244,6 +244,32 @@ describe('«paga dopo»: the charge after the application was sent', () => {
     expect(orderOf(memory)).toMatchObject({ paymentStatus: 'authorized', chargePending: true });
   });
 
+  it('does not take `submittedAt` for proof of sending: set by the CV upload, with any status but `submitted`, nothing is charged', async () => {
+    for (const submissionStatus of ['awaiting_upload', 'in_progress', 'ready_for_manual_submission', 'blocked']) {
+      const { memory, db } = seed('order-1', authorizedOrder({ submissionStatus, submittedAt: NOW - 3 * DAY }));
+      const sumup = fakeSumUp('paid');
+      await cycle(db, sumup.client);
+      await cycle(db, sumup.client, NOW + 10 * DAY);
+      expect(sumup.calls.created).toHaveLength(0);
+      expect(sumup.calls.puts).toHaveLength(0);
+      expect(orderOf(memory)).toMatchObject({ paymentStatus: 'authorized', chargePending: true });
+    }
+  });
+
+  it('waits a while for the flow of an order the owner just marked sent, timed from the first look, then holds it', async () => {
+    // `submittedAt` is far in the past (CV upload) and must not shorten the wait.
+    const { memory, db } = seed('order-1', authorizedOrder({ submittedAt: NOW - 30 * DAY }), { state: 'in_progress' });
+    const sumup = fakeSumUp('paid');
+    await cycle(db, sumup.client);
+    expect(orderOf(memory).submissionCharge).toMatchObject({ flowWaitSince: NOW });
+    await cycle(db, sumup.client, NOW + 30 * 60 * 1000);
+    expect(sumup.calls.puts).toHaveLength(0);
+    expect(orderOf(memory).chargePending).toBe(true);
+    await cycle(db, sumup.client, NOW + 61 * 60 * 1000);
+    expect(sumup.calls.puts).toHaveLength(0);
+    expect(orderOf(memory).submissionCharge).toMatchObject({ status: 'held', reason: 'flow_not_submitted' });
+  });
+
   it('charges nothing when the 2.99 € payment arrived after the registration, and switches the card off', async () => {
     const { memory, db } = seed('order-1', authorizedOrder({ paymentStatus: 'paid', paidAt: NOW - 5000 }));
     const sumup = fakeSumUp('paid');

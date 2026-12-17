@@ -1055,6 +1055,50 @@ describe('handleAssistedApplicationWebhookEvent', () => {
       : { paymentStatus: 'pending', checkoutSessionStatus: 'creating' });
   });
 
+  describe('«paga dopo»: an order with a registered card', () => {
+    const callback = (type: string, over: Record<string, unknown> = {}) => ({
+      type,
+      data: { object: { id: 'sumup_pay_1', amount_total: 299, currency: 'eur', payment_status: type.includes('completed') ? 'paid' : 'unpaid',
+        metadata: { product: 'assisted_application', paymentProvider: 'sumup', orderId: 'order-1' }, ...over } },
+    });
+    const authorized = (extra: Record<string, unknown> = {}) => ({ 'order-1': {
+      paymentProvider: 'sumup', sumupCheckoutId: 'sumup_pay_1', paymentOption: 'on_submission', paymentStatus: 'authorized',
+      submissionStatus: 'awaiting_upload', chargePending: true, expectedAmountCents: 299, ...extra,
+    } });
+
+    it.each(['checkout.session.expired', 'checkout.session.async_payment_failed'])('a %s callback of the 2.99 € checkout never touches the authorization', async (type) => {
+      const { handleAssistedApplicationWebhookEvent } = await loadCheckout();
+      store.assisted_applications = authorized();
+      await handleAssistedApplicationWebhookEvent(callback(type), { db: firestore, ts: '__webhook_timestamp__' });
+      expect(store.assisted_applications['order-1']).toMatchObject({ paymentStatus: 'authorized', submissionStatus: 'awaiting_upload', chargePending: true });
+    });
+
+    it('the 2.99 € payment arriving after the registration wins: paid, the stage kept, nothing else to charge', async () => {
+      const { handleAssistedApplicationWebhookEvent } = await loadCheckout();
+      store.assisted_applications = authorized({ submissionStatus: 'ready_for_manual_submission' });
+      await handleAssistedApplicationWebhookEvent(callback('checkout.session.completed'), { db: firestore, ts: '__webhook_timestamp__' });
+      expect(store.assisted_applications['order-1']).toMatchObject({
+        paymentStatus: 'paid', submissionStatus: 'ready_for_manual_submission', paidAt: '__webhook_timestamp__',
+      });
+    });
+
+    it('the 5.99 € checkout of a failed charge, once paid, closes the charge story and keeps the sent application', async () => {
+      const { handleAssistedApplicationWebhookEvent } = await loadCheckout();
+      store.assisted_applications = authorized({ paymentStatus: 'charge_failed', submissionStatus: 'submitted', expectedAmountCents: 599, chargePending: false });
+      await handleAssistedApplicationWebhookEvent(callback('checkout.session.completed', { amount_total: 599 }), { db: firestore, ts: '__webhook_timestamp__' });
+      expect(store.assisted_applications['order-1']).toMatchObject({
+        paymentStatus: 'paid', submissionStatus: 'submitted', amountTotal: 599, submissionCharge: { status: 'paid_after_failure' },
+      });
+    });
+
+    it('an unpaid callback of a failed charge leaves it charge_failed', async () => {
+      const { handleAssistedApplicationWebhookEvent } = await loadCheckout();
+      store.assisted_applications = authorized({ paymentStatus: 'charge_failed', submissionStatus: 'submitted', expectedAmountCents: 599 });
+      await handleAssistedApplicationWebhookEvent(callback('checkout.session.expired'), { db: firestore, ts: '__webhook_timestamp__' });
+      expect(store.assisted_applications['order-1']).toMatchObject({ paymentStatus: 'charge_failed', submissionStatus: 'submitted' });
+    });
+  });
+
   it('marks an order paid only on the signed-webhook dispatch target', async () => {
     const { handleCreateAssistedApplicationCheckout, handleAssistedApplicationWebhookEvent } = await loadCheckout();
     await handleCreateAssistedApplicationCheckout(request());

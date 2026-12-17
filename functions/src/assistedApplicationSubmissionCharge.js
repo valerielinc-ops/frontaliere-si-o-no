@@ -128,9 +128,13 @@ export function decideSubmissionCharge({ order, flow = null, submission = null, 
   // Sent and closed at once is a contradiction: the owner looks at it, nothing is charged.
   if (closure) return { action: 'hold', reason: `closed_${closure}` };
   const hold = chargeHoldReason(order, flow, submission);
-  if (hold === 'flow_not_submitted' && nowMs - millis(order.submittedAt) < FLOW_SETTLE_MS) {
-    // The order is marked sent first and its flow a moment later (owner marks it from the queue).
-    return { action: 'wait', reason: 'flow_settling' };
+  if (hold === 'flow_not_submitted') {
+    // The order is marked sent first and its flow a moment later (owner marks it from the queue). The wait is
+    // timed from the first cycle that saw it, never from `submittedAt`: that field is also written when the
+    // candidate finishes uploading the CV, so it proves nothing about the sending.
+    const since = Number(order.submissionCharge?.flowWaitSince) || 0;
+    if (!since) return { action: 'wait', reason: 'flow_settling', startWait: true };
+    if (nowMs - since < FLOW_SETTLE_MS) return { action: 'wait', reason: 'flow_settling' };
   }
   if (hold) return { action: 'hold', reason: hold };
   if (order.submissionReceiptStatus === 'pending') return { action: 'wait', reason: 'receipt_pending' };
@@ -279,6 +283,9 @@ async function claimAttempt({ db, orderId, nowMs }) {
     const flow = flowSnapshot.exists ? flowSnapshot.data() || {} : null;
     const submission = submissionSnapshot.exists ? submissionSnapshot.data() || {} : null;
     const decision = decideSubmissionCharge({ order, flow, submission, secrets, nowMs });
+    if (decision.startWait) {
+      transaction.set(orderRef, { submissionCharge: { flowWaitSince: nowMs }, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+    }
     if (decision.action !== 'charge') return decision;
     // The card must be the one this candidate registered for this order.
     if (!secrets?.token || !secrets.customerId || secrets.userId !== order.userId) {
@@ -327,7 +334,7 @@ async function armPut({ db, orderId, attempt, leaseId, checkoutId, nowMs }) {
 
 /**
  * What a SumUp checkout says about one charge attempt:
- * `paid` (verified), `declined`, `pending` (not settled yet), `mismatch` (not ours or not 5.99 €).
+ * `captured` (PAID, verified), `declined`, `pending` (not settled yet), `mismatch` (not ours or not 5.99 €).
  */
 export function classifyChargeCheckout(checkout, { reference, checkoutId, amountCents = ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS }) {
   const status = String(checkout?.status || '').toUpperCase();
@@ -339,7 +346,7 @@ export function classifyChargeCheckout(checkout, { reference, checkoutId, amount
   if (status === 'PAID') {
     const transaction = sumupCore.latestSumUpTransaction(checkout);
     return {
-      kind: 'paid',
+      kind: 'captured',
       transactionId: String(transaction?.id || checkout?.transaction_id || '').slice(0, 200) || null,
       transactionCode: String(transaction?.transaction_code || checkout?.transaction_code || '').slice(0, 200) || null,
     };
@@ -532,7 +539,7 @@ async function runAttempt({ db, orderId, claim, sumup, nowMs }) {
   const before = await readCheckoutQuietly(sumup, checkoutId);
   if (!before) return record({ kind: 'transient', code: 'read_failed' });
   const seen = classifyChargeCheckout(before, { reference, checkoutId });
-  if (seen.kind === 'paid') return record(succeededOutcome(seen, checkoutId));
+  if (seen.kind === 'captured') return record(succeededOutcome(seen, checkoutId));
   if (seen.kind === 'mismatch') return record({ kind: 'hold', reason: 'checkout_mismatch', code: seen.code });
   if (seen.kind !== 'pending' || seen.hasTransactions) {
     // A checkout we just made is not supposed to have a history: do not touch it.
@@ -562,11 +569,11 @@ async function runAttempt({ db, orderId, claim, sumup, nowMs }) {
   }
 
   const result = classifyChargeCheckout(response, { reference, checkoutId });
-  if (result.kind === 'paid') {
+  if (result.kind === 'captured') {
     // Prefer the authoritative checkout (reference, amount, transactions) when it can be read.
     const confirmed = await readCheckoutQuietly(sumup, checkoutId);
     const verified = confirmed ? classifyChargeCheckout(confirmed, { reference, checkoutId }) : result;
-    if (verified.kind === 'paid') return record(succeededOutcome(verified.transactionId ? verified : result, checkoutId));
+    if (verified.kind === 'captured') return record(succeededOutcome(verified.transactionId ? verified : result, checkoutId));
     if (verified.kind === 'mismatch') return record({ kind: 'hold', reason: 'charge_amount_mismatch', code: verified.code });
     return record({ kind: 'unknown', code: 'paid_not_confirmed' });
   }
@@ -579,7 +586,7 @@ async function settleFromCheckout({ checkoutId, reference, sumup, record }) {
   const checkout = await readCheckoutQuietly(sumup, checkoutId);
   if (!checkout) return record({ kind: 'unknown', code: 'outcome_unreadable' });
   const classified = classifyChargeCheckout(checkout, { reference, checkoutId });
-  if (classified.kind === 'paid') return record(succeededOutcome(classified, checkoutId));
+  if (classified.kind === 'captured') return record(succeededOutcome(classified, checkoutId));
   if (classified.kind === 'declined') return record({ kind: 'declined', code: classified.code });
   if (classified.kind === 'mismatch') return record({ kind: 'hold', reason: 'charge_amount_mismatch', code: classified.code });
   return record({ kind: 'unknown', code: 'charge_pending' });

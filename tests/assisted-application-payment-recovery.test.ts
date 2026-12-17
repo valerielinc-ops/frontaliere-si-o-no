@@ -456,6 +456,30 @@ describe('assisted-application payment recovery policy', () => {
     expect(mocks.createSumUpAssistedApplicationCheckout).not.toHaveBeenCalled();
   });
 
+  it('does not treat a card-registered or failed-charge order as an abandoned cart (no reminders)', () => {
+    for (const paymentStatus of ['authorized', 'charge_failed']) {
+      const order = pendingOrder('order-later', { paymentProvider: 'sumup', sumupCheckoutId: 'old', paymentOption: 'on_submission', paymentStatus, submissionStatus: 'submitted' });
+      expect(recovery.groupPendingPaymentOrders([order])).toEqual([]);
+    }
+    expect(recovery.groupPendingPaymentOrders([pendingOrder('order-cart')])).toHaveLength(1);
+  });
+
+  it('lets the candidate pay the 5.99 € checkout of a failed charge, resumed without resetting the order', async () => {
+    const order = pendingOrder('order-failed-charge', {
+      paymentProvider: 'sumup', sumupCheckoutId: 'fallback-1', paymentOption: 'on_submission', paymentStatus: 'charge_failed', submissionStatus: 'submitted',
+    });
+    const db = makeDb({ assisted_applications: { [order.orderId]: order } });
+    const result = await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: { orderId: order.orderId },
+    }, { db, postingClosed: mocks.postingClosedForOrder, inspectPayment: vi.fn(async () => ({ status: 'open' })) });
+    expect(result).toEqual({ status: 200, body: { ok: true, status: 'open', paymentProvider: 'sumup', orderId: order.orderId, checkoutId: 'fallback-1' } });
+    // A FAILED attempt on that checkout is offered again as it is, and the order stays a failed charge.
+    expect(await recovery.inspectPendingAssistedApplicationPayment({ db, orderId: order.orderId, order,
+      retrieveSumUp: vi.fn(async () => ({ id: 'fallback-1', checkout_reference: `${order.orderId}~sumup~2`, status: 'FAILED' })),
+    })).toEqual({ status: 'open' });
+    expect(db.store.assisted_applications[order.orderId]).toMatchObject({ paymentStatus: 'charge_failed', submissionStatus: 'submitted' });
+  });
+
   it('does not resume an order for a different Firebase user', async () => {
     const order = pendingOrder('order-for-someone-else', { userId: 'other-user' });
     const db = makeDb({ assisted_applications: { [order.orderId]: order } });
