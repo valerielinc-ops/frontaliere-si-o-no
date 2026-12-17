@@ -25,6 +25,23 @@ import {
 import { isCrawlerGenerationToken } from './lib/crawler-generation-token.mjs';
 
 const GIT_TIMEOUT_MS = 30_000;
+// Remote-main fetch policy. Measured 2026-12-17 on the crawler runner (Cloud Run git-perf logs of
+// four finalizer runs): `fetch --depth=2000` on the shallow, partial (`blob:none`) site clone took
+// 11.7-17.4 s, of which ~9.4 s is the connectivity check (`rev-list --objects`) over ~2000 commits
+// of trees; the same fetch at depth 50 is ~4-5x cheaper on a laptop. The 30 s ceiling left a ~2x
+// margin that the spot VM exceeded intermittently, and the bare `catch` recorded nothing.
+// What the verification needs is only the history between the receipt commits (pushed by this
+// very group minutes earlier) and the tip of main, so the fetch starts shallow and deepens only
+// while a receipt commit is not yet reachable. Every fetch has a bounded retry with backoff and
+// the whole phase has a total budget; a fetch that still fails stays `remote_fetch_failed`.
+export const DEFAULT_REMOTE_FETCH_POLICY = Object.freeze({
+  depths: Object.freeze([50, 400, 2000]),
+  attemptTimeoutMs: 60_000,
+  maxAttempts: 3,
+  backoffMs: Object.freeze([2_000, 5_000]),
+  totalBudgetMs: 180_000,
+});
+const STDERR_EXCERPT_CHARS = 600;
 export const CRAWLER_GENERATION_LEDGER_PATH = 'data/crawler-generation-ledger.jsonl';
 
 function safeLedgerPath(cwd, requestedPath = CRAWLER_GENERATION_LEDGER_PATH) {
@@ -183,12 +200,12 @@ export function memberCrawlStateDir(runnerTemp, group) {
   return path.join(runnerTemp, 'crawler-generation', `group-${group}`);
 }
 
-function runGit(cwd, args, encoding = 'utf8') {
+function runGit(cwd, args, encoding = 'utf8', timeout = GIT_TIMEOUT_MS) {
   return execFileSync('git', args, {
     cwd,
     encoding,
     stdio: ['ignore', 'pipe', 'pipe'],
-    timeout: GIT_TIMEOUT_MS,
+    timeout,
     killSignal: 'SIGTERM',
     env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
   });
@@ -222,6 +239,81 @@ function receiptIsAncestor(cwd, receipt, remoteCommit) {
   } catch {
     return false;
   }
+}
+
+function sleepSync(ms) {
+  if (ms > 0) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+/** Strip anything that looks like a credential from text that is about to reach a CI log. */
+export function redactForLog(text) {
+  return String(text)
+    .replace(/(https?:\/\/)[^\s/@]+@/gi, '$1***@')
+    .replace(/x-access-token:[^\s@]+/gi, 'x-access-token:***')
+    .replace(/\b(?:gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{16,})/g, '***');
+}
+
+function describeGitFailure(error) {
+  const parts = [];
+  if (error?.code === 'ETIMEDOUT') parts.push('timed out');
+  else if (error?.signal) parts.push(`signal=${error.signal}`);
+  else if (typeof error?.status === 'number') parts.push(`exit=${error.status}`);
+  else if (error?.code) parts.push(`code=${error.code}`);
+  const stderr = typeof error?.stderr === 'string' ? error.stderr
+    : Buffer.isBuffer(error?.stderr) ? error.stderr.toString('utf8') : '';
+  const detail = (stderr.trim() || String(error?.message ?? error ?? '').trim())
+    .replace(/\s*\r?\n\s*/g, ' | ');
+  const excerpt = detail.length > STDERR_EXCERPT_CHARS ? `...${detail.slice(-STDERR_EXCERPT_CHARS)}` : detail;
+  if (excerpt) parts.push(`git: ${redactForLog(excerpt)}`);
+  return parts.join('; ') || 'unknown error';
+}
+
+/**
+ * Fetch the tip of the remote main and return its commit. Starts shallow and deepens
+ * (`policy.depths`) only while a receipt commit is not yet an ancestor of the tip, so the
+ * ancestry check has the history it needs without paying for 2000 commits every time. Each
+ * fetch is retried a bounded number of times with backoff inside a total time budget.
+ * Throws the last git error when a fetch keeps failing: the caller records that as
+ * `remote_fetch_failed` (never a success).
+ */
+function fetchRemoteMain(cwd, remoteName, receipts, policy, log) {
+  const now = policy.now ?? Date.now;
+  const sleep = policy.sleep ?? sleepSync;
+  const startedAt = now();
+  let remoteCommit = null;
+  for (const depth of policy.depths) {
+    let fetched = false;
+    let lastError;
+    for (let attempt = 1; attempt <= policy.maxAttempts; attempt += 1) {
+      const remaining = policy.totalBudgetMs - (now() - startedAt);
+      if (remaining <= 0) break;
+      const attemptStartedAt = now();
+      try {
+        runGit(cwd, ['fetch', '--no-tags', `--depth=${depth}`, remoteName, 'main'], 'utf8',
+          Math.min(policy.attemptTimeoutMs, remaining));
+        remoteCommit = runGit(cwd, ['rev-parse', `${remoteName}/main`]).trim();
+        log(`finalizer: remote fetch ok depth=${depth} attempt=${attempt}/${policy.maxAttempts} `
+          + `in ${now() - attemptStartedAt}ms tip=${remoteCommit.slice(0, 12)}`);
+        fetched = true;
+        break;
+      } catch (error) {
+        lastError = error;
+        const elapsed = now() - attemptStartedAt;
+        const wait = policy.backoffMs[Math.min(attempt - 1, policy.backoffMs.length - 1)] ?? 0;
+        const willRetry = attempt < policy.maxAttempts && policy.totalBudgetMs - (now() - startedAt) > wait;
+        log(`finalizer: remote fetch failed depth=${depth} attempt=${attempt}/${policy.maxAttempts} `
+          + `after ${elapsed}ms: ${describeGitFailure(error)}${willRetry ? `; retrying in ${wait}ms` : ''}`);
+        if (!willRetry) break;
+        sleep(wait);
+      }
+    }
+    if (!fetched) {
+      throw lastError ?? new Error(`remote fetch budget of ${policy.totalBudgetMs}ms exhausted`);
+    }
+    if (receipts.every((receipt) => receiptIsAncestor(cwd, receipt, remoteCommit))) return remoteCommit;
+    log(`finalizer: receipt commit not reachable at depth=${depth}; deepening`);
+  }
+  return remoteCommit;
 }
 
 function loadReceipts(receiptsDir, expectedCrawlerIds, generationToken, reasons) {
@@ -285,12 +377,17 @@ export function finalizeCrawlerGroup(input) {
   let remoteCommit = null;
   const remoteSliceOids = {};
 
+  const log = typeof input.log === 'function' ? input.log : (line) => process.stderr.write(`${line}\n`);
+  const fetchPolicy = { ...DEFAULT_REMOTE_FETCH_POLICY, ...input.remoteFetch };
   let manifest;
+  let step = 'load_receipts';
+  const startedAt = Date.now();
   try {
     receipts = loadReceipts(input.receiptsDir, expectedCrawlerIds, input.generationToken, additionalReasons);
-    runGit(input.cwd, ['fetch', '--no-tags', '--depth=2000', input.remoteName, 'main']);
-    remoteCommit = runGit(input.cwd, ['rev-parse', `${input.remoteName}/main`]).trim();
+    step = 'remote_fetch';
+    remoteCommit = fetchRemoteMain(input.cwd, input.remoteName, receipts, fetchPolicy, log);
 
+    step = 'receipt_verification';
     for (const receipt of receipts) {
       if (!receiptMatchesCommit(input.cwd, receipt)) additionalReasons.push('receipt_blob_mismatch');
       if (!receiptIsAncestor(input.cwd, receipt, remoteCommit)) additionalReasons.push('receipt_commit_not_ancestor');
@@ -300,7 +397,10 @@ export function finalizeCrawlerGroup(input) {
         }
       }
     }
-  } catch {
+  } catch (error) {
+    // The reason stays the same as before (a failed fetch is still `remote_fetch_failed`);
+    // what changes is that the cause now reaches the log instead of being swallowed.
+    log(`finalizer: group=${input.group} step=${step} failed after ${Date.now() - startedAt}ms: ${describeGitFailure(error)}`);
     additionalReasons.push(remoteCommit === null ? 'remote_fetch_failed' : 'manifest_internal_error');
   }
 
