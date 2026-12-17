@@ -211,7 +211,7 @@ export function groupMemberKeys(workflowText) {
   return [...keys].sort();
 }
 
-/** File dati per chiave: slice attiva, archivio scaduto (monolite e shard), summary e spec del prospector. Solo se esistono nello SHA. */
+/** File dati per chiave: slice attiva, archivio scaduto (monolite e shard), summary, sidecar delle spontanee e spec del prospector. Solo se esistono nello SHA. */
 export function memberDataPaths(keys, treeSet, treeList) {
   const wanted = new Set();
   const expiredShard = (key) => new RegExp(`^data/jobs/expired/by-crawler/${key.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}\\.shard-\\d+\\.json$`, 'u');
@@ -221,6 +221,8 @@ export function memberDataPaths(keys, treeSet, treeList) {
       `data/jobs/by-crawler/${key}.json`,
       `data/jobs/expired/by-crawler/${key}.json`,
       `data/jobs-crawler-summaries/by-crawler/${key}.json`,
+      // Sidecar delle candidature spontanee: il writer lo legge per fondere gli avvistamenti.
+      `data/spontaneous-channels/by-crawler/${key}.json`,
       `data/prospector/crawlers/${key}.json`,
     ]) if (treeSet.has(candidate)) wanted.add(candidate);
   }
