@@ -8,6 +8,7 @@ import YAML from 'yaml';
 
 import { RC_TO_ENV } from '../scripts/load-rc-env.mjs';
 import { buildExplainerQueueEntry } from '../scripts/lib/social-explainer-publish.mjs';
+import { resolveSocialStoryMode } from '../scripts/lib/social-explainer-mode.mjs';
 import { groupPostedLedgerForAutomation } from '../scripts/lib/instagram-community-automation.mjs';
 import { buildQueueEntry, parseLedger, SOCIAL_CHANNELS } from '../scripts/lib/social-publish-queue.mjs';
 import { SOCIAL_PUBLISH_DAILY_CAPS, socialPublishReservationKey } from '../scripts/lib/social-publish-reservations.mjs';
@@ -136,6 +137,11 @@ describe('SOCIAL_STORY_MODE', () => {
     expect(resolveStoryMode({ SOCIAL_STORY_MODE: 'LIVE ' })).toBe('live');
     expect(resolveStoryMode({ SOCIAL_STORY_MODE: 'dry' })).toBe('dry');
     expect(resolveStoryMode({ SOCIAL_STORY_MODE: 'yes' })).toBe('off');
+    // the robot cannot import the kit's reader (the launchd snapshot carries only its folder), so the two must agree by test
+    for (const raw of [undefined, '', 'off', 'dry', 'live', ' LIVE ', 'Dry', 'yes', 'true', '1']) {
+      const env = raw === undefined ? {} : { SOCIAL_STORY_MODE: raw };
+      expect(resolveStoryMode(env)).toBe(resolveSocialStoryMode(env));
+    }
     expect(RC_TO_ENV.SOCIAL_STORY_MODE).toContain('SOCIAL_STORY_MODE');
     expect(fs.readFileSync(path.join(ROOT, 'scripts/social-robot/launchd.sh'), 'utf8')).toMatch(/--only-env=[^ ]*SOCIAL_STORY_MODE/);
   });
