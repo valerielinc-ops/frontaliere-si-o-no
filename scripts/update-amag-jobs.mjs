@@ -460,7 +460,7 @@ async function main() {
   const seenKeys = new Map();
   const deduplicated = [];
   for (const listing of enrichedListings) {
-    const key = String(listing.jobId ?? '').trim() || extractStableJobId(listing.url);
+    const key = String(listing.jobId ?? '').trim() || extractStableJobId(listing.detailUrl);
     if (key && seenKeys.has(key)) continue;
     if (key) seenKeys.set(key, listing);
     deduplicated.push(listing);
