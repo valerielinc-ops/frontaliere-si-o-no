@@ -270,6 +270,20 @@ describe('previewExternalPosting: what is refused before paying', () => {
     expect((await runPreview('https://jobs.example.ch/a', { 'https://jobs.example.ch/a': { status: 403 } })).response).toEqual(rejectedWith('unreadable'));
   });
 
+  it.each([
+    ['{"kind":"profession"}', 'not_a_posting'],
+    ['{"kind":', 'unreadable'],
+    ['', 'unreadable'],
+    ['{}', 'unreadable'],
+  ])('classifies a model answer %j as %s', async (text, reason) => {
+    const url = 'https://jobs.example.ch/professioni/restauratore/';
+    const page = `<h1>Il mestiere del restauratore</h1><p>${'Un restauratore studia i materiali e conserva le opere. '.repeat(8)}</p>`;
+    const generate = vi.fn(async () => ({ status: 200, body: { ok: true, text } }));
+    const { response } = await runPreview(url, { [url]: { body: page } }, { generate });
+    expect(generate).toHaveBeenCalledOnce();
+    expect(response).toEqual(rejectedWith(reason));
+  });
+
   it('reads a page without structured data through the model, which may only copy what the page says', async () => {
     const page = `<html><body><h1>Magazziniere</h1><p>Esempio Logistica SA cerca un magazziniere a Mendrisio. ${'Compiti del ruolo. '.repeat(25)}</p></body></html>`;
     const generate = vi.fn(async () => ({ status: 200, body: { ok: true, text: JSON.stringify({ kind: 'posting', title: 'Magazziniere', company: 'Esempio Logistica SA', location: 'Mendrisio', country: 'CH', closed: false }) } }));
