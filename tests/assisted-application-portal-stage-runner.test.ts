@@ -1101,9 +1101,10 @@ describe('runner final guard across three application stages', () => {
     const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
     const applyUrl = `${postingUrl}/apply`;
     const manualUrl = `${applyUrl}/applyManually`;
+    const frameUrl = manualUrl;
     const firstStep = {
       ...snapshot(manualUrl, 'Application details', [
-        { id: 'continue', text: 'Continue', formId: 'application', frame: 0, frameUrl, disabled: false },
+        { id: 'continue', text: 'Continue', formId: 'application', frame: 0, disabled: false },
       ]),
       fields: [
         { id: 'first', label: 'Given Name(s)*', kind: 'text', inputType: 'text', formId: 'application', frame: 0 },
@@ -1118,6 +1119,7 @@ describe('runner final guard across three application stages', () => {
     };
     const f = fixture(firstStep, null, review, null, {
       applyUrl, postingUrl, channelType: 'workday', guardUrl: manualUrl,
+      frameUrl,
       job: { company: 'Richemont', title: 'Client Advisor' },
       beforeSubmit: async () => { throw new Error('final_guard_denied'); },
       buttonTransitions: {
