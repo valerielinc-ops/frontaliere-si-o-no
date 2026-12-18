@@ -1811,12 +1811,12 @@
     },
     {
       "id": "cnp-37e4cf14b171",
-      "slug": "infirmier-ere-s-au-pool-hospitalier-cnp-marin-epagnier",
+      "slug": "infermieri-del-pool-ospedaliero-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier",
       "slugByLocale": {
         "fr": "infirmier-ere-s-au-pool-hospitalier-cnp-marin-epagnier",
-        "it": "infirmier-ere-s-au-pool-hospitalier-cnp-marin-epagnier",
-        "en": "infirmier-ere-s-au-pool-hospitalier-cnp-marin-epagnier",
-        "de": "infirmier-ere-s-au-pool-hospitalier-cnp-marin-epagnier"
+        "it": "infermieri-del-pool-ospedaliero-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier",
+        "en": "hospital-pool-nurses-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier",
+        "de": "krankenpfleger-innen-im-krankenhauspool-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier"
       },
       "company": "Centre Neuchâtelois de Psychiatrie (CNP)",
       "companyKey": "cnp",
@@ -1879,16 +1879,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T01:42:55.604Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:42:55.604Z"
+      "firstSeenAt": "2026-12-18T01:42:55.604Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-s-au-pool-hospitalier-cnp-marin-epagnier"
+        ],
+        "en": [
+          "infirmier-ere-s-au-pool-hospitalier-cnp-marin-epagnier"
+        ],
+        "de": [
+          "infirmier-ere-s-au-pool-hospitalier-cnp-marin-epagnier"
+        ]
+      }
     },
     {
       "id": "cnp-6d30b7e9ee11",
-      "slug": "agent-de-maintenance-cvse-cnp-marin-epagnier",
+      "slug": "manutentore-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier",
       "slugByLocale": {
         "fr": "agent-de-maintenance-cvse-cnp-marin-epagnier",
-        "it": "agent-de-maintenance-cvse-cnp-marin-epagnier",
-        "en": "agent-de-maintenance-cvse-cnp-marin-epagnier",
-        "de": "agent-de-maintenance-cvse-cnp-marin-epagnier"
+        "it": "manutentore-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier",
+        "en": "maintenance-technician-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier",
+        "de": "wartungstechniker-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier"
       },
       "company": "Centre Neuchâtelois de Psychiatrie (CNP)",
       "companyKey": "cnp",
@@ -1951,15 +1962,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T01:42:54.660Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:42:54.660Z"
+      "firstSeenAt": "2026-12-18T01:42:54.660Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "agent-de-maintenance-cvse-cnp-marin-epagnier"
+        ],
+        "en": [
+          "agent-de-maintenance-cvse-cnp-marin-epagnier"
+        ],
+        "de": [
+          "agent-de-maintenance-cvse-cnp-marin-epagnier"
+        ]
+      }
     },
     {
       "id": "cnp-fd44420bfd5a",
-      "slug": "psychologue-ou-psychologue-assistant-e-en-pedopsychiatrie-cnp-neuchatel",
+      "slug": "psicologo-a-o-assistente-psicologo-a-in-neuropsichiatria-infantile-centre-neuchatelois-de-psychiatrie-cnp-neuchatel",
       "slugByLocale": {
         "fr": "psychologue-ou-psychologue-assistant-e-en-pedopsychiatrie-cnp-neuchatel",
-        "it": "psychologue-ou-psychologue-assistant-e-en-pedopsychiatrie-cnp-neuchatel",
-        "en": "psychologue-ou-psychologue-assistant-e-en-pedopsychiatrie-cnp-neuchatel",
+        "it": "psicologo-a-o-assistente-psicologo-a-in-neuropsichiatria-infantile-centre-neuchatelois-de-psychiatrie-cnp-neuchatel",
+        "en": "psychologist-or-assistant-psychologist-in-child-and-adolescent-psychiatry-centre-neuchatelois-de-psychiatrie-cnp",
         "de": "psychologue-ou-psychologue-assistant-e-en-pedopsychiatrie-cnp-neuchatel"
       },
       "company": "Centre Neuchâtelois de Psychiatrie (CNP)",
@@ -2023,15 +2045,23 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T01:42:54.023Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:42:54.023Z"
+      "firstSeenAt": "2026-12-18T01:42:54.023Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologue-ou-psychologue-assistant-e-en-pedopsychiatrie-cnp-neuchatel"
+        ],
+        "en": [
+          "psychologue-ou-psychologue-assistant-e-en-pedopsychiatrie-cnp-neuchatel"
+        ]
+      }
     },
     {
       "id": "cnp-3ebf295df28f",
-      "slug": "psychologue-ou-psychologue-assistant-e-en-pedopsychiatrie-cnp-la-chaux-de-fonds",
+      "slug": "psicologo-a-o-assistente-psicologo-a-in-neuropsichiatria-infantile-centre-neuchatelois-de-psychiatrie-cnp-la-chaux-de",
       "slugByLocale": {
         "fr": "psychologue-ou-psychologue-assistant-e-en-pedopsychiatrie-cnp-la-chaux-de-fonds",
-        "it": "psychologue-ou-psychologue-assistant-e-en-pedopsychiatrie-cnp-la-chaux-de-fonds",
-        "en": "psychologue-ou-psychologue-assistant-e-en-pedopsychiatrie-cnp-la-chaux-de-fonds",
+        "it": "psicologo-a-o-assistente-psicologo-a-in-neuropsichiatria-infantile-centre-neuchatelois-de-psychiatrie-cnp-la-chaux-de",
+        "en": "psychologist-or-assistant-psychologist-in-child-and-adolescent-psychiatry-centre-neuchatelois-de-psychiatrie-cnp-la",
         "de": "psychologue-ou-psychologue-assistant-e-en-pedopsychiatrie-cnp-la-chaux-de-fonds"
       },
       "company": "Centre Neuchâtelois de Psychiatrie (CNP)",
@@ -2095,16 +2125,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T01:42:53.242Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:42:53.242Z"
+      "firstSeenAt": "2026-12-18T01:42:53.242Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologue-ou-psychologue-assistant-e-en-pedopsychiatrie-cnp-la-chaux-de-fonds"
+        ],
+        "en": [
+          "psychologue-ou-psychologue-assistant-e-en-pedopsychiatrie-cnp-la-chaux-de-fonds"
+        ]
+      }
     },
     {
       "id": "cnp-10ba6d148fd4",
-      "slug": "medecin-chef-fe-de-clinique-consultation-specialisee-en-autisme-et-developpement-mental",
+      "slug": "primario-a-di-clinica-consultorio-specializzato-in-autismo-e-sviluppo-mentale-cadem-e-diagnosi-dsa-centre-neuchatelois",
       "slugByLocale": {
         "fr": "medecin-chef-fe-de-clinique-consultation-specialisee-en-autisme-et-developpement-mental",
-        "it": "medecin-chef-fe-de-clinique-consultation-specialisee-en-autisme-et-developpement-mental",
-        "en": "medecin-chef-fe-de-clinique-consultation-specialisee-en-autisme-et-developpement-mental",
-        "de": "medecin-chef-fe-de-clinique-consultation-specialisee-en-autisme-et-developpement-mental"
+        "it": "primario-a-di-clinica-consultorio-specializzato-in-autismo-e-sviluppo-mentale-cadem-e-diagnosi-dsa-centre-neuchatelois",
+        "en": "head-physician-of-the-clinic-specialist-consultation-in-autism-and-mental-development-cadem-and-asd-diagnosis-centre",
+        "de": "oberarzt-oberarztin-der-klinik-spezialisierte-sprechstunde-fur-autismus-und-geistige-entwicklung-cadem-und-asd-diagnose"
       },
       "company": "Centre Neuchâtelois de Psychiatrie (CNP)",
       "companyKey": "cnp",
@@ -2167,15 +2205,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:42:52.576Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:42:52.576Z"
+      "firstSeenAt": "2026-12-18T01:42:52.576Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-chef-fe-de-clinique-consultation-specialisee-en-autisme-et-developpement-mental"
+        ],
+        "en": [
+          "medecin-chef-fe-de-clinique-consultation-specialisee-en-autisme-et-developpement-mental"
+        ],
+        "de": [
+          "medecin-chef-fe-de-clinique-consultation-specialisee-en-autisme-et-developpement-mental"
+        ]
+      }
     },
     {
       "id": "cnp-db2b33876386",
-      "slug": "assistant-e-en-soins-et-sante-communautaire-cnp-marin-epagnier",
+      "slug": "assistente-all-assistenza-e-alla-salute-comunitaria-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier",
       "slugByLocale": {
         "fr": "assistant-e-en-soins-et-sante-communautaire-cnp-marin-epagnier",
-        "it": "assistant-e-en-soins-et-sante-communautaire-cnp-marin-epagnier",
-        "en": "assistant-e-en-soins-et-sante-communautaire-cnp-marin-epagnier",
+        "it": "assistente-all-assistenza-e-alla-salute-comunitaria-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier",
+        "en": "community-care-and-health-assistant-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier",
         "de": "assistant-e-en-soins-et-sante-communautaire-cnp-marin-epagnier"
       },
       "company": "Centre Neuchâtelois de Psychiatrie (CNP)",
@@ -2239,7 +2288,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:42:51.097Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:42:51.097Z"
+      "firstSeenAt": "2026-12-18T01:42:51.097Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-en-soins-et-sante-communautaire-cnp-marin-epagnier"
+        ],
+        "en": [
+          "assistant-e-en-soins-et-sante-communautaire-cnp-marin-epagnier"
+        ]
+      }
     },
     {
       "id": "cnp-43d0ca12a73b",

@@ -1175,12 +1175,12 @@
     },
     {
       "id": "swiss-re-e90a7d291dd2",
-      "slug": "underwriting-initiatives-manager-hybrid-m-f-x-d-swiss-re-ch",
+      "slug": "responsabile-delle-iniziative-di-sottoscrizione-lavoro-ibrido-m-f-x-d-swiss-re-zurich-ch",
       "slugByLocale": {
         "en": "underwriting-initiatives-manager-hybrid-m-f-x-d-swiss-re-ch",
-        "it": "underwriting-initiatives-manager-hybrid-m-f-x-d-swiss-re-ch",
+        "it": "responsabile-delle-iniziative-di-sottoscrizione-lavoro-ibrido-m-f-x-d-swiss-re-zurich-ch",
         "de": "underwriting-initiatives-manager-hybrid-m-f-x-d-swiss-re-ch",
-        "fr": "underwriting-initiatives-manager-hybrid-m-f-x-d-swiss-re-ch"
+        "fr": "responsable-des-initiatives-de-souscription-hybride-h-f-x-d-swiss-re-zurich-ch"
       },
       "company": "Swiss Re",
       "companyKey": "swiss-re",
@@ -1243,16 +1243,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:40:12.293Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:40:12.293Z"
+      "firstSeenAt": "2026-12-18T01:40:12.293Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "underwriting-initiatives-manager-hybrid-m-f-x-d-swiss-re-ch"
+        ],
+        "fr": [
+          "underwriting-initiatives-manager-hybrid-m-f-x-d-swiss-re-ch"
+        ]
+      }
     },
     {
       "id": "swiss-re-5180cd8492c8",
-      "slug": "projekt-e-fachspezialist-environment-risk-governance-befristet-hybrid-m-w-d-80-100-swiss-re-zurich-ch",
+      "slug": "specialista-di-progetto-e-di-settore-governance-ambientale-e-del-rischio-a-tempo-determinato-ibrido-m-f-x-d-80-100-swiss",
       "slugByLocale": {
         "de": "projekt-und-fachspezialist-environment-risk-governance-befristet-hybrid-m-f-x-d-80-100",
-        "it": "projekt-e-fachspezialist-environment-risk-governance-befristet-hybrid-m-w-d-80-100-swiss-re-zurich-ch",
-        "en": "projekt-und-fachspezialist-environment-risk-governance-befristet-hybrid-m-f-x-d-80-100",
-        "fr": "projekt-und-fachspezialist-environment-risk-governance-befristet-hybrid-m-f-x-d-80-100"
+        "it": "specialista-di-progetto-e-di-settore-governance-ambientale-e-del-rischio-a-tempo-determinato-ibrido-m-f-x-d-80-100-swiss",
+        "en": "project-and-subject-matter-specialist-environment-risk-governance-temporary-hybrid-m-f-x-d-80-100-swiss-re-zurich-ch",
+        "fr": "specialiste-de-projet-et-du-domaine-gouvernance-environnementale-et-des-risques-a-duree-determinee-hybride-h-f-x-d-80"
       },
       "company": "Swiss Re",
       "companyKey": "swiss-re",
@@ -1298,11 +1306,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "projekt-und-fachspezialist-environment-risk-governance-befristet-hybrid-m-f-x-d-80-100",
+          "projekt-e-fachspezialist-environment-risk-governance-befristet-hybrid-m-w-d-80-100-swiss-re-zurich-ch"
+        ],
+        "en": [
+          "projekt-und-fachspezialist-environment-risk-governance-befristet-hybrid-m-f-x-d-80-100"
+        ],
+        "fr": [
           "projekt-und-fachspezialist-environment-risk-governance-befristet-hybrid-m-f-x-d-80-100"
         ]
       },
       "previousSlugs": [
-        "projekt-und-fachspezialist-environment-risk-governance-befristet-hybrid-m-f-x-d-80-100"
+        "projekt-und-fachspezialist-environment-risk-governance-befristet-hybrid-m-f-x-d-80-100",
+        "projekt-e-fachspezialist-environment-risk-governance-befristet-hybrid-m-w-d-80-100-swiss-re-zurich-ch"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,

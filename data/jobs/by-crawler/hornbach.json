@@ -1554,12 +1554,12 @@
     },
     {
       "id": "hornbach-156367",
-      "slug": "verkaufer-in-kuchen-hornbach-affoltern-am-albis",
+      "slug": "venditore-venditrice-di-cucine-hornbach-affoltern-am-albis",
       "slugByLocale": {
         "de": "verkaufer-in-kuchen-hornbach-affoltern-am-albis",
-        "it": "verkaufer-in-kuchen-hornbach-affoltern-am-albis",
-        "en": "verkaufer-in-kuchen-hornbach-affoltern-am-albis",
-        "fr": "verkaufer-in-kuchen-hornbach-affoltern-am-albis"
+        "it": "venditore-venditrice-di-cucine-hornbach-affoltern-am-albis",
+        "en": "kitchen-salesperson-hornbach-affoltern-am-albis",
+        "fr": "vendeur-vendeuse-de-cuisines-hornbach-affoltern-am-albis"
       },
       "company": "Hornbach",
       "companyKey": "hornbach",
@@ -1622,7 +1622,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T01:41:27.811Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:41:27.811Z"
+      "firstSeenAt": "2026-12-18T01:41:27.811Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-kuchen-hornbach-affoltern-am-albis"
+        ],
+        "en": [
+          "verkaufer-in-kuchen-hornbach-affoltern-am-albis"
+        ],
+        "fr": [
+          "verkaufer-in-kuchen-hornbach-affoltern-am-albis"
+        ]
+      }
     },
     {
       "id": "hornbach-154501",

@@ -3162,12 +3162,12 @@
     },
     {
       "id": "spital-buelach-58d25942941e",
-      "slug": "physiotherapeut-in-spital-bulach-bulach",
+      "slug": "fisioterapista-spital-bulach-bulach",
       "slugByLocale": {
         "de": "physiotherapeut-in-spital-buelach-bulach",
-        "it": "physiotherapeut-in-spital-bulach-bulach",
-        "en": "physiotherapeut-in-spital-bulach-bulach",
-        "fr": "physiotherapeut-in-spital-bulach-bulach"
+        "it": "fisioterapista-spital-bulach-bulach",
+        "en": "physiotherapist-spital-bulach-bulach",
+        "fr": "physiotherapeute-spital-bulach-bulach"
       },
       "company": "Spital Bülach",
       "companyKey": "spital-buelach",
@@ -3219,7 +3219,14 @@
           "physiotherapeut-in-spital-bulach-bulach"
         ],
         "it": [
-          "physiotherapeut-in-spital-buelach-bulach"
+          "physiotherapeut-in-spital-buelach-bulach",
+          "physiotherapeut-in-spital-bulach-bulach"
+        ],
+        "en": [
+          "physiotherapeut-in-spital-bulach-bulach"
+        ],
+        "fr": [
+          "physiotherapeut-in-spital-bulach-bulach"
         ]
       },
       "previousSlugs": [
@@ -3644,12 +3651,12 @@
     },
     {
       "id": "spital-buelach-34d8a19764b3",
-      "slug": "biomedizinische-r-analytiker-in-hf-labordiagnostiker-in-fh-spital-buelach-bulach",
+      "slug": "analista-biomedico-a-sss-diagnostico-a-di-laboratorio-sup-spital-bulach-bulach",
       "slugByLocale": {
         "de": "biomedizinische-r-analytiker-in-hf-labordiagnostiker-in-fh-spital-buelach-bulach",
-        "it": "biomedizinische-r-analytiker-in-hf-labordiagnostiker-in-fh-spital-buelach-bulach",
-        "en": "biomedizinische-r-analytiker-in-hf-labordiagnostiker-in-fh-spital-buelach-bulach",
-        "fr": "biomedizinische-r-analytiker-in-hf-labordiagnostiker-in-fh-spital-buelach-bulach"
+        "it": "analista-biomedico-a-sss-diagnostico-a-di-laboratorio-sup-spital-bulach-bulach",
+        "en": "biomedical-analyst-hf-laboratory-diagnostician-fh-spital-bulach-bulach",
+        "fr": "analyste-biomedical-e-es-diagnosticien-ne-de-laboratoire-hes-spital-bulach-bulach"
       },
       "company": "Spital Bülach",
       "companyKey": "spital-buelach",
@@ -3712,16 +3719,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:44:32.138Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:44:32.138Z"
+      "firstSeenAt": "2026-12-17T22:44:32.138Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "biomedizinische-r-analytiker-in-hf-labordiagnostiker-in-fh-spital-buelach-bulach"
+        ],
+        "en": [
+          "biomedizinische-r-analytiker-in-hf-labordiagnostiker-in-fh-spital-buelach-bulach"
+        ],
+        "fr": [
+          "biomedizinische-r-analytiker-in-hf-labordiagnostiker-in-fh-spital-buelach-bulach"
+        ]
+      }
     },
     {
       "id": "spital-buelach-2025b235b382",
-      "slug": "mitarbeitende-im-mpa-arztsekretariate-pool-spital-buelach-bulach",
+      "slug": "personale-nel-pool-mpa-segreterie-mediche-spital-bulach-bulach",
       "slugByLocale": {
         "de": "mitarbeitende-im-mpa-arztsekretariate-pool-spital-buelach-bulach",
-        "it": "mitarbeitende-im-mpa-arztsekretariate-pool-spital-buelach-bulach",
-        "en": "mitarbeitende-im-mpa-arztsekretariate-pool-spital-buelach-bulach",
-        "fr": "mitarbeitende-im-mpa-arztsekretariate-pool-spital-buelach-bulach"
+        "it": "personale-nel-pool-mpa-segreterie-mediche-spital-bulach-bulach",
+        "en": "staff-in-the-mpa-medical-secretary-pool-spital-bulach-bulach",
+        "fr": "personnel-du-pool-mpa-secretariats-medicaux-spital-bulach-bulach"
       },
       "company": "Spital Bülach",
       "companyKey": "spital-buelach",
@@ -3784,7 +3802,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:44:32.120Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:44:32.120Z"
+      "firstSeenAt": "2026-12-17T22:44:32.120Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeitende-im-mpa-arztsekretariate-pool-spital-buelach-bulach"
+        ],
+        "en": [
+          "mitarbeitende-im-mpa-arztsekretariate-pool-spital-buelach-bulach"
+        ],
+        "fr": [
+          "mitarbeitende-im-mpa-arztsekretariate-pool-spital-buelach-bulach"
+        ]
+      }
     },
     {
       "id": "spital-buelach-3e2f509fd1da",

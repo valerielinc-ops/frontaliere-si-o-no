@@ -90,10 +90,10 @@
     },
     {
       "id": "endress-hauser-64093f084a95",
-      "slug": "project-manager-in-supply-chain-w-m-d-endress-hauser-reinach",
+      "slug": "responsabile-di-progetto-della-catena-di-approvvigionamento-m-f-d-endress-hauser-reinach",
       "slugByLocale": {
         "de": "project-manager-in-supply-chain-w-m-d-endress-hauser-reinach",
-        "it": "project-manager-in-supply-chain-w-m-d-endress-hauser-reinach",
+        "it": "responsabile-di-progetto-della-catena-di-approvvigionamento-m-f-d-endress-hauser-reinach",
         "en": "project-manager-in-supply-chain-w-m-d-endress-hauser-reinach",
         "fr": "project-manager-in-chaine-d-approvisionnement-w-m-d-endress-hauser-reinach"
       },
@@ -161,6 +161,9 @@
       "firstSeenAt": "2026-12-17T23:05:40.632Z",
       "previousSlugsByLocale": {
         "fr": [
+          "project-manager-in-supply-chain-w-m-d-endress-hauser-reinach"
+        ],
+        "it": [
           "project-manager-in-supply-chain-w-m-d-endress-hauser-reinach"
         ]
       }
@@ -325,8 +328,8 @@
       "slugByLocale": {
         "de": "projektleiter-in-und-projektportfoliomanager-in-elektronik-produktion-80-100-w-m-d-endress",
         "it": "projektleiter-in-e-projektportfoliomanager-in-elektronik-produktion-80-100-m-w-d-endress-hauser-reinach",
-        "en": "projektleiter-in-und-projektportfoliomanager-in-elektronik-produktion-80-100-w-m-d-endress",
-        "fr": "projektleiter-in-und-projektportfoliomanager-in-elektronik-produktion-80-100-w-m-d-endress"
+        "en": "project-manager-and-project-portfolio-manager-electronics-production-80-100-m-f-d-endress-hauser-reinach",
+        "fr": "chef-fe-de-projet-et-gestionnaire-de-portefeuille-de-projets-en-production-electronique-80-100-h-f-d-endress-hauser"
       },
       "company": "Endress+Hauser",
       "companyKey": "endress-hauser",
@@ -374,6 +377,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-und-projektportfoliomanager-in-elektronik-produktion-80-100-w-m-d-endress"
+        ],
+        "en": [
+          "projektleiter-in-und-projektportfoliomanager-in-elektronik-produktion-80-100-w-m-d-endress"
+        ],
+        "fr": [
           "projektleiter-in-und-projektportfoliomanager-in-elektronik-produktion-80-100-w-m-d-endress"
         ]
       },
@@ -807,12 +816,12 @@
     },
     {
       "id": "endress-hauser-dda701b19501",
-      "slug": "flow-training-manager-m-w-d-endress-hauser-reinach",
+      "slug": "responsabile-della-formazione-flow-m-f-d-endress-hauser-reinach",
       "slugByLocale": {
         "de": "flow-training-manager-m-w-d-endress-hauser-reinach",
-        "it": "flow-training-manager-m-w-d-endress-hauser-reinach",
+        "it": "responsabile-della-formazione-flow-m-f-d-endress-hauser-reinach",
         "en": "flow-training-manager-m-w-d-endress-hauser-reinach",
-        "fr": "flow-training-manager-m-w-d-endress-hauser-reinach"
+        "fr": "responsable-de-la-formation-flow-h-f-d-endress-hauser-reinach"
       },
       "company": "Endress+Hauser",
       "companyKey": "endress-hauser",
@@ -875,7 +884,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-06T23:05:37.036Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:05:37.036Z"
+      "firstSeenAt": "2026-12-17T23:05:37.036Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "flow-training-manager-m-w-d-endress-hauser-reinach"
+        ],
+        "fr": [
+          "flow-training-manager-m-w-d-endress-hauser-reinach"
+        ]
+      }
     },
     {
       "id": "endress-hauser-90074fc5aed8",
@@ -2513,12 +2530,12 @@
     },
     {
       "id": "endress-hauser-46b89d92c345",
-      "slug": "project-administrator-80-100-m-w-d-endress-hauser-reinach",
+      "slug": "amministratore-di-progetto-80-100-m-f-d-endress-hauser-reinach",
       "slugByLocale": {
         "de": "project-administrator-80-100-m-w-d-endress-hauser-reinach",
-        "it": "project-administrator-80-100-m-w-d-endress-hauser-reinach",
+        "it": "amministratore-di-progetto-80-100-m-f-d-endress-hauser-reinach",
         "en": "project-administrator-80-100-m-w-d-endress-hauser-reinach",
-        "fr": "project-administrator-80-100-m-w-d-endress-hauser-reinach"
+        "fr": "administrateur-rice-de-projet-80-100-h-f-d-endress-hauser-reinach"
       },
       "company": "Endress+Hauser",
       "companyKey": "endress-hauser",
@@ -2581,7 +2598,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:05:28.439Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:05:28.439Z"
+      "firstSeenAt": "2026-12-17T23:05:28.439Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "project-administrator-80-100-m-w-d-endress-hauser-reinach"
+        ],
+        "fr": [
+          "project-administrator-80-100-m-w-d-endress-hauser-reinach"
+        ]
+      }
     },
     {
       "id": "endress-hauser-fc7bb0674336",

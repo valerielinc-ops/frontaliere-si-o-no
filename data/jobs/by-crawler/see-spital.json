@@ -4640,12 +4640,12 @@
     },
     {
       "id": "see-spital-1304bd1b4cf0",
-      "slug": "sachbearbeiter-in-patient-innenfakturierung-see-spital-ch",
+      "slug": "addetto-a-alla-fatturazione-pazienti-see-spital-horgen",
       "slugByLocale": {
         "de": "sachbearbeiter-in-patient-innenfakturierung-see-spital-ch",
-        "it": "sachbearbeiter-in-patient-innenfakturierung-see-spital-ch",
-        "en": "sachbearbeiter-in-patient-innenfakturierung-see-spital-ch",
-        "fr": "sachbearbeiter-in-patient-innenfakturierung-see-spital-ch"
+        "it": "addetto-a-alla-fatturazione-pazienti-see-spital-horgen",
+        "en": "patient-invoicing-administrator-see-spital-horgen",
+        "fr": "gestionnaire-de-la-facturation-des-patient-e-s-see-spital-horgen"
       },
       "company": "See-Spital",
       "companyKey": "see-spital",
@@ -4724,7 +4724,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T01:43:19.128Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:43:19.128Z"
+      "firstSeenAt": "2026-12-18T01:43:19.128Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-patient-innenfakturierung-see-spital-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-patient-innenfakturierung-see-spital-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-patient-innenfakturierung-see-spital-ch"
+        ]
+      }
     },
     {
       "id": "see-spital-2c544d0b564a",
@@ -4732,8 +4743,8 @@
       "slugByLocale": {
         "de": "medizinstudent-in-fur-admin-tatigkeiten-sekretariat-medizin-see-spital-ch",
         "it": "medizinstudent-in-per-admin-tatigkeiten-sekretariat-medizin-see-spital-horgen",
-        "en": "medizinstudent-in-fur-admin-tatigkeiten-sekretariat-medizin-see-spital-ch",
-        "fr": "medizinstudent-in-fur-admin-tatigkeiten-sekretariat-medizin-see-spital-ch"
+        "en": "medical-student-for-administrative-tasks-in-the-medical-secretariat-see-spital-horgen",
+        "fr": "etudiant-e-en-medecine-pour-des-activites-administratives-au-secretariat-de-la-faculte-de-medecine-see-spital-horgen"
       },
       "company": "See-Spital",
       "companyKey": "see-spital",
@@ -4782,6 +4793,12 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
+          "medizinstudent-in-fur-admin-tatigkeiten-sekretariat-medizin-see-spital-ch"
+        ],
+        "en": [
+          "medizinstudent-in-fur-admin-tatigkeiten-sekretariat-medizin-see-spital-ch"
+        ],
+        "fr": [
           "medizinstudent-in-fur-admin-tatigkeiten-sekretariat-medizin-see-spital-ch"
         ]
       },

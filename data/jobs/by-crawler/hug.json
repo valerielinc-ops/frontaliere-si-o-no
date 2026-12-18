@@ -5710,12 +5710,12 @@
     },
     {
       "id": "hug-1b83d69530ce",
-      "slug": "infirmier-ou-infirmiere-consultation-medico-legale-pour-adultes-victimes-de-violences-60",
+      "slug": "infermiere-o-infermiera-consulenza-medico-legale-per-adulti-vittime-di-violenza-60-hug-geneve",
       "slugByLocale": {
         "fr": "infirmier-ou-infirmiere-consultation-medico-legale-pour-adultes-victimes-de-violences-60",
-        "it": "infirmier-ou-infirmiere-consultation-medico-legale-pour-adultes-victimes-de-violences-60",
-        "en": "infirmier-ou-infirmiere-consultation-medico-legale-pour-adultes-victimes-de-violences-60",
-        "de": "infirmier-ou-infirmiere-consultation-medico-legale-pour-adultes-victimes-de-violences-60"
+        "it": "infermiere-o-infermiera-consulenza-medico-legale-per-adulti-vittime-di-violenza-60-hug-geneve",
+        "en": "nurse-forensic-consultation-for-adult-victims-of-violence-60-hug-geneve",
+        "de": "pflegefachfrau-oder-pflegefachmann-rechtsmedizinische-sprechstunde-fur-erwachsene-opfer-von-gewalt-60-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -5779,16 +5779,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:00:58.003Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:00:58.003Z"
+      "firstSeenAt": "2026-12-17T23:00:58.003Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ou-infirmiere-consultation-medico-legale-pour-adultes-victimes-de-violences-60"
+        ],
+        "en": [
+          "infirmier-ou-infirmiere-consultation-medico-legale-pour-adultes-victimes-de-violences-60"
+        ],
+        "de": [
+          "infirmier-ou-infirmiere-consultation-medico-legale-pour-adultes-victimes-de-violences-60"
+        ]
+      }
     },
     {
       "id": "hug-2356360c87c7",
-      "slug": "physiotherapeute-en-readaptation-et-geriatrie-80-a-100-hug-geneve",
+      "slug": "fisioterapista-in-riabilitazione-e-geriatria-80-a-100-hug-geneve",
       "slugByLocale": {
         "fr": "physiotherapeute-en-readaptation-et-geriatrie-80-a-100-hug-geneve",
-        "it": "physiotherapeute-en-readaptation-et-geriatrie-80-a-100-hug-geneve",
-        "en": "physiotherapeute-en-readaptation-et-geriatrie-80-a-100-hug-geneve",
-        "de": "physiotherapeute-en-readaptation-et-geriatrie-80-a-100-hug-geneve"
+        "it": "fisioterapista-in-riabilitazione-e-geriatria-80-a-100-hug-geneve",
+        "en": "physiotherapist-in-rehabilitation-and-geriatrics-80-to-100-hug-geneve",
+        "de": "physiotherapeutin-oder-physiotherapeut-in-der-rehabilitation-und-geriatrie-80-bis-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -5852,16 +5863,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:00:58.000Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:00:58.000Z"
+      "firstSeenAt": "2026-12-17T23:00:58.000Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeute-en-readaptation-et-geriatrie-80-a-100-hug-geneve"
+        ],
+        "en": [
+          "physiotherapeute-en-readaptation-et-geriatrie-80-a-100-hug-geneve"
+        ],
+        "de": [
+          "physiotherapeute-en-readaptation-et-geriatrie-80-a-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-cefa11fc04f8",
-      "slug": "infirmier-ou-infirmiere-en-neurologie-80-hug-collonge-bellerive",
+      "slug": "infermiere-o-infermiera-in-neurologia-80-hug-collonge-bellerive",
       "slugByLocale": {
         "fr": "infirmier-ou-infirmiere-en-neurologie-80-hug-collonge-bellerive",
-        "it": "infirmier-ou-infirmiere-en-neurologie-80-hug-collonge-bellerive",
-        "en": "infirmier-ou-infirmiere-en-neurologie-80-hug-collonge-bellerive",
-        "de": "infirmier-ou-infirmiere-en-neurologie-80-hug-collonge-bellerive"
+        "it": "infermiere-o-infermiera-in-neurologia-80-hug-collonge-bellerive",
+        "en": "neurology-nurse-80-hug-collonge-bellerive",
+        "de": "pflegefachfrau-oder-pflegefachmann-in-der-neurologie-80-hug-collonge-bellerive"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -5925,16 +5947,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:00:57.998Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:00:57.998Z"
+      "firstSeenAt": "2026-12-17T23:00:57.998Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ou-infirmiere-en-neurologie-80-hug-collonge-bellerive"
+        ],
+        "en": [
+          "infirmier-ou-infirmiere-en-neurologie-80-hug-collonge-bellerive"
+        ],
+        "de": [
+          "infirmier-ou-infirmiere-en-neurologie-80-hug-collonge-bellerive"
+        ]
+      }
     },
     {
       "id": "hug-36e09e60e7b7",
-      "slug": "secretaire-medical-ou-medicale-au-centre-de-transfusion-sanguine-70-a-100-hug-geneve",
+      "slug": "segretario-medico-o-segretaria-medica-presso-il-centro-trasfusionale-70-a-100-hug-geneve",
       "slugByLocale": {
         "fr": "secretaire-medical-ou-medicale-au-centre-de-transfusion-sanguine-70-a-100-hug-geneve",
-        "it": "secretaire-medical-ou-medicale-au-centre-de-transfusion-sanguine-70-a-100-hug-geneve",
-        "en": "secretaire-medical-ou-medicale-au-centre-de-transfusion-sanguine-70-a-100-hug-geneve",
-        "de": "secretaire-medical-ou-medicale-au-centre-de-transfusion-sanguine-70-a-100-hug-geneve"
+        "it": "segretario-medico-o-segretaria-medica-presso-il-centro-trasfusionale-70-a-100-hug-geneve",
+        "en": "medical-secretary-at-the-blood-transfusion-center-70-to-100-hug-geneve",
+        "de": "medizinische-sekretarin-oder-medizinischer-sekretar-im-blutspendezentrum-70-bis-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -5998,16 +6031,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:00:57.980Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:00:57.980Z"
+      "firstSeenAt": "2026-12-17T23:00:57.980Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-medical-ou-medicale-au-centre-de-transfusion-sanguine-70-a-100-hug-geneve"
+        ],
+        "en": [
+          "secretaire-medical-ou-medicale-au-centre-de-transfusion-sanguine-70-a-100-hug-geneve"
+        ],
+        "de": [
+          "secretaire-medical-ou-medicale-au-centre-de-transfusion-sanguine-70-a-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-135edbf78d62",
-      "slug": "stage-au-sein-de-la-direction-des-soins-gestion-de-la-douleur-80-a-100-hug-geneve",
+      "slug": "tirocinio-presso-la-direzione-delle-cure-gestione-del-dolore-80-a-100-hug-geneve",
       "slugByLocale": {
         "fr": "stage-au-sein-de-la-direction-des-soins-gestion-de-la-douleur-80-a-100-hug-geneve",
-        "it": "stage-au-sein-de-la-direction-des-soins-gestion-de-la-douleur-80-a-100-hug-geneve",
-        "en": "stage-au-sein-de-la-direction-des-soins-gestion-de-la-douleur-80-a-100-hug-geneve",
-        "de": "stage-au-sein-de-la-direction-des-soins-gestion-de-la-douleur-80-a-100-hug-geneve"
+        "it": "tirocinio-presso-la-direzione-delle-cure-gestione-del-dolore-80-a-100-hug-geneve",
+        "en": "internship-within-the-nursing-directorate-pain-management-80-to-100-hug-geneve",
+        "de": "praktikum-in-der-pflegedirektion-schmerzmanagement-80-bis-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6071,7 +6115,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:00:57.978Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:00:57.978Z"
+      "firstSeenAt": "2026-12-17T23:00:57.978Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stage-au-sein-de-la-direction-des-soins-gestion-de-la-douleur-80-a-100-hug-geneve"
+        ],
+        "en": [
+          "stage-au-sein-de-la-direction-des-soins-gestion-de-la-douleur-80-a-100-hug-geneve"
+        ],
+        "de": [
+          "stage-au-sein-de-la-direction-des-soins-gestion-de-la-douleur-80-a-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-9ccd399b84b1",
@@ -6340,12 +6395,12 @@
     },
     {
       "id": "hug-0ec86d528ad9",
-      "slug": "professeur-ou-professeure-ordinaire-ou-associee-medecin-cheffe-ou-chef-du-service-de",
+      "slug": "professore-ordinario-o-associato-professoressa-ordinaria-o-associata-medico-responsabile-o-medica-responsabile-del",
       "slugByLocale": {
         "fr": "professeur-ou-professeure-ordinaire-ou-associee-medecin-cheffe-ou-chef-du-service-de",
-        "it": "professeur-ou-professeure-ordinaire-ou-associee-medecin-cheffe-ou-chef-du-service-de",
-        "en": "professeur-ou-professeure-ordinaire-ou-associee-medecin-cheffe-ou-chef-du-service-de",
-        "de": "professeur-ou-professeure-ordinaire-ou-associee-medecin-cheffe-ou-chef-du-service-de"
+        "it": "professore-ordinario-o-associato-professoressa-ordinaria-o-associata-medico-responsabile-o-medica-responsabile-del",
+        "en": "full-or-associate-professor-head-of-the-diagnostic-and-interventional-neuroradiology-department-100-hug-geneve",
+        "de": "ordentliche-professorin-oder-ordentlicher-professor-oder-assoziierte-professorin-oder-assoziierter-professor-chefarztin"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6409,7 +6464,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:00:57.958Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:00:57.958Z"
+      "firstSeenAt": "2026-12-17T23:00:57.958Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "professeur-ou-professeure-ordinaire-ou-associee-medecin-cheffe-ou-chef-du-service-de"
+        ],
+        "en": [
+          "professeur-ou-professeure-ordinaire-ou-associee-medecin-cheffe-ou-chef-du-service-de"
+        ],
+        "de": [
+          "professeur-ou-professeure-ordinaire-ou-associee-medecin-cheffe-ou-chef-du-service-de"
+        ]
+      }
     },
     {
       "id": "hug-bfe3923493c1",

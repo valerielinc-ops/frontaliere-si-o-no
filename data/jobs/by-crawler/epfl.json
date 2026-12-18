@@ -7300,8 +7300,8 @@
       "slugByLocale": {
         "en": "senior-data-scientist-epfl-lausanne",
         "it": "senior-data-scientist-epfl-lausanne",
-        "de": "senior-data-scientist-epfl-lausanne",
-        "fr": "senior-data-scientist-epfl-lausanne"
+        "de": "senior-datenwissenschaftler-epfl-lausanne",
+        "fr": "scientifique-des-donnees-senior-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7367,15 +7367,23 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:26:59.338Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:26:59.338Z"
+      "firstSeenAt": "2026-12-17T22:26:59.338Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "senior-data-scientist-epfl-lausanne"
+        ],
+        "fr": [
+          "senior-data-scientist-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-ef11b9beddc9",
-      "slug": "mission-manager-epfl-space-center-epfl-lausanne",
+      "slug": "responsabile-di-missione-epfl-space-center-epfl-lausanne",
       "slugByLocale": {
         "en": "mission-manager-epfl-space-center-epfl-lausanne",
-        "it": "mission-manager-epfl-space-center-epfl-lausanne",
-        "de": "mission-manager-epfl-space-center-epfl-lausanne",
+        "it": "responsabile-di-missione-epfl-space-center-epfl-lausanne",
+        "de": "missionsmanager-epfl-space-center-epfl-lausanne",
         "fr": "mission-manager-epfl-space-center-epfl-lausanne"
       },
       "company": "EPFL",
@@ -7442,16 +7450,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:26:58.737Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:26:58.737Z"
+      "firstSeenAt": "2026-12-17T22:26:58.737Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mission-manager-epfl-space-center-epfl-lausanne"
+        ],
+        "de": [
+          "mission-manager-epfl-space-center-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-869bd9d407c1",
-      "slug": "programme-manager-epfl-lausanne",
+      "slug": "responsabile-di-programma-epfl-lausanne",
       "slugByLocale": {
         "en": "programme-manager-epfl-lausanne",
-        "it": "programme-manager-epfl-lausanne",
-        "de": "programme-manager-epfl-lausanne",
-        "fr": "programme-manager-epfl-lausanne"
+        "it": "responsabile-di-programma-epfl-lausanne",
+        "de": "programmmanager-epfl-lausanne",
+        "fr": "responsable-de-programme-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7516,16 +7532,27 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:26:58.052Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "programme-manager-epfl-lausanne"
+        ],
+        "de": [
+          "programme-manager-epfl-lausanne"
+        ],
+        "fr": [
+          "programme-manager-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-84dfd8048eef",
-      "slug": "scientific-data-manager-epfl-lausanne",
+      "slug": "responsabile-dei-dati-scientifici-epfl-lausanne",
       "slugByLocale": {
         "fr": "scientific-data-manager-epfl-lausanne",
-        "it": "scientific-data-manager-epfl-lausanne",
+        "it": "responsabile-dei-dati-scientifici-epfl-lausanne",
         "en": "scientific-data-manager-epfl-lausanne",
-        "de": "scientific-data-manager-epfl-lausanne"
+        "de": "wissenschaftlicher-datenmanager-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7591,7 +7618,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:26:57.321Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:26:57.321Z"
+      "firstSeenAt": "2026-12-17T22:26:57.321Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "scientific-data-manager-epfl-lausanne"
+        ],
+        "de": [
+          "scientific-data-manager-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-1ff3328b7740",

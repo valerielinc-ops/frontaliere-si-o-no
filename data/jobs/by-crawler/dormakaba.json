@@ -1303,12 +1303,12 @@
     },
     {
       "id": "dormakaba-12771",
-      "slug": "leiter-facility-management-projektmanagement-schweiz-80-100-m-w-d-dormakaba-rumlang",
+      "slug": "responsabile-della-gestione-delle-strutture-e-del-project-management-svizzera-80-100-m-f-d-dormakaba-rumlang",
       "slugByLocale": {
         "de": "leiter-facility-management-projektmanagement-schweiz-80-100-w-m-d-dormakaba-ch",
-        "it": "leiter-facility-management-projektmanagement-schweiz-80-100-m-w-d-dormakaba-rumlang",
-        "en": "leiter-facility-management-projektmanagement-schweiz-80-100-w-m-d-dormakaba-ch",
-        "fr": "leiter-facility-management-projektmanagement-schweiz-80-100-w-m-d-dormakaba-ch"
+        "it": "responsabile-della-gestione-delle-strutture-e-del-project-management-svizzera-80-100-m-f-d-dormakaba-rumlang",
+        "en": "head-of-facility-management-project-management-switzerland-80-100-m-f-d-dormakaba-rumlang",
+        "fr": "responsable-de-la-gestion-des-installations-et-de-la-gestion-de-projets-suisse-80-100-h-f-d-dormakaba-rumlang"
       },
       "company": "dormakaba",
       "companyKey": "dormakaba",
@@ -1358,11 +1358,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "leiter-facility-management-projektmanagement-schweiz-80-100-w-m-d-dormakaba-ch",
+          "leiter-facility-management-projektmanagement-schweiz-80-100-m-w-d-dormakaba-rumlang"
+        ],
+        "en": [
+          "leiter-facility-management-projektmanagement-schweiz-80-100-w-m-d-dormakaba-ch"
+        ],
+        "fr": [
           "leiter-facility-management-projektmanagement-schweiz-80-100-w-m-d-dormakaba-ch"
         ]
       },
       "previousSlugs": [
-        "leiter-facility-management-projektmanagement-schweiz-80-100-w-m-d-dormakaba-ch"
+        "leiter-facility-management-projektmanagement-schweiz-80-100-w-m-d-dormakaba-ch",
+        "leiter-facility-management-projektmanagement-schweiz-80-100-m-w-d-dormakaba-rumlang"
       ],
       "salaryMin": 189000,
       "salaryMax": 331500,

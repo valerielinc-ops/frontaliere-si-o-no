@@ -2842,12 +2842,12 @@
     },
     {
       "id": "groupe-e-238be19ad745",
-      "slug": "cheffe-ou-chef-d-equipe-en-infrastructures-routieres-et-ferroviaires-80-100-groupe-e",
+      "slug": "caposquadra-nelle-infrastrutture-stradali-e-ferroviarie-80-100-groupe-e-matran-mad-4",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-d-equipe-en-infrastructures-routieres-et-ferroviaires-80-100-groupe-e",
-        "it": "cheffe-ou-chef-d-equipe-en-infrastructures-routieres-et-ferroviaires-80-100-groupe-e",
-        "en": "cheffe-ou-chef-d-equipe-en-infrastructures-routieres-et-ferroviaires-80-100-groupe-e",
-        "de": "cheffe-ou-chef-d-equipe-en-infrastructures-routieres-et-ferroviaires-80-100-groupe-e"
+        "it": "caposquadra-nelle-infrastrutture-stradali-e-ferroviarie-80-100-groupe-e-matran-mad-4",
+        "en": "road-and-rail-infrastructure-team-leader-80-100-groupe-e-matran-mad-4",
+        "de": "teamleiter-in-fur-stra-en-und-schieneninfrastruktur-80-100-groupe-e-matran-mad-4"
       },
       "company": "Groupe E",
       "companyKey": "groupe-e",
@@ -2910,16 +2910,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:25:09.494Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:25:09.494Z"
+      "firstSeenAt": "2026-12-18T01:25:09.494Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-ou-chef-d-equipe-en-infrastructures-routieres-et-ferroviaires-80-100-groupe-e"
+        ],
+        "en": [
+          "cheffe-ou-chef-d-equipe-en-infrastructures-routieres-et-ferroviaires-80-100-groupe-e"
+        ],
+        "de": [
+          "cheffe-ou-chef-d-equipe-en-infrastructures-routieres-et-ferroviaires-80-100-groupe-e"
+        ]
+      }
     },
     {
       "id": "groupe-e-b80c3d6ca25c",
-      "slug": "responsable-de-programme-d-affaires-chauffage-a-distance-h-f-80-100-groupe-e-granges",
+      "slug": "responsabile-del-programma-commerciale-del-teleriscaldamento-m-f-80-100-groupe-e-granges-paccot-plexus",
       "slugByLocale": {
         "fr": "responsable-de-programme-d-affaires-chauffage-a-distance-h-f-80-100-groupe-e-granges",
-        "it": "responsable-de-programme-d-affaires-chauffage-a-distance-h-f-80-100-groupe-e-granges",
-        "en": "responsable-de-programme-d-affaires-chauffage-a-distance-h-f-80-100-groupe-e-granges",
-        "de": "responsable-de-programme-d-affaires-chauffage-a-distance-h-f-80-100-groupe-e-granges"
+        "it": "responsabile-del-programma-commerciale-del-teleriscaldamento-m-f-80-100-groupe-e-granges-paccot-plexus",
+        "en": "district-heating-business-program-manager-m-f-80-100-groupe-e-granges-paccot-plexus",
+        "de": "verantwortliche-r-fur-das-geschaftsprogramm-fernwarme-m-w-80-100-groupe-e-granges-paccot-plexus"
       },
       "company": "Groupe E",
       "companyKey": "groupe-e",
@@ -2982,16 +2993,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:25:09.148Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:25:09.148Z"
+      "firstSeenAt": "2026-12-18T01:25:09.148Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-programme-d-affaires-chauffage-a-distance-h-f-80-100-groupe-e-granges"
+        ],
+        "en": [
+          "responsable-de-programme-d-affaires-chauffage-a-distance-h-f-80-100-groupe-e-granges"
+        ],
+        "de": [
+          "responsable-de-programme-d-affaires-chauffage-a-distance-h-f-80-100-groupe-e-granges"
+        ]
+      }
     },
     {
       "id": "groupe-e-ff1ecbef4cd7",
-      "slug": "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100",
+      "slug": "montatrice-o-montatore-di-infrastrutture-industriali-stradali-e-ferroviarie-80-100-groupe-e-matran-mad-4",
       "slugByLocale": {
         "fr": "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100",
-        "it": "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100",
-        "en": "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100",
-        "de": "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100"
+        "it": "montatrice-o-montatore-di-infrastrutture-industriali-stradali-e-ferroviarie-80-100-groupe-e-matran-mad-4",
+        "en": "industrial-road-or-rail-infrastructure-installer-80-100-groupe-e-matran-mad-4",
+        "de": "monteur-in-fur-industrie-stra-en-und-schieneninfrastruktur-80-100-groupe-e-matran-mad-4"
       },
       "company": "Groupe E",
       "companyKey": "groupe-e",
@@ -3054,7 +3076,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:25:08.789Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:25:08.789Z"
+      "firstSeenAt": "2026-12-18T01:25:08.789Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100"
+        ],
+        "en": [
+          "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100"
+        ],
+        "de": [
+          "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100"
+        ]
+      }
     },
     {
       "id": "groupe-e-a55c127f8006",
@@ -3475,12 +3508,12 @@
     },
     {
       "id": "groupe-e-ffa3028666b8",
-      "slug": "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100-2",
+      "slug": "montatrice-o-montatore-di-infrastrutture-industriali-stradali-e-ferroviarie-80-100-groupe-e-mont-sur-rolle",
       "slugByLocale": {
         "fr": "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100",
-        "it": "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100-2",
-        "en": "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100-2",
-        "de": "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100-2"
+        "it": "montatrice-o-montatore-di-infrastrutture-industriali-stradali-e-ferroviarie-80-100-groupe-e-mont-sur-rolle",
+        "en": "industrial-road-or-rail-infrastructure-installer-80-100-groupe-e-mont-sur-rolle",
+        "de": "monteur-in-fur-industrie-stra-en-und-schieneninfrastruktur-80-100-groupe-e-mont-sur-rolle"
       },
       "company": "Groupe E",
       "companyKey": "groupe-e",
@@ -3543,16 +3576,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:25:06.693Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:25:06.693Z"
+      "firstSeenAt": "2026-12-18T01:25:06.693Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100-2"
+        ],
+        "en": [
+          "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100-2"
+        ],
+        "de": [
+          "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100-2"
+        ]
+      },
+      "previousSlugs": [
+        "monteuse-ou-monteur-en-infrastructures-industrielles-ou-routieres-et-ferroviaires-80-100-2"
+      ]
     },
     {
       "id": "groupe-e-83b2a43a2604",
-      "slug": "responsable-de-projets-produits-h-f-80-100-groupe-e-granges-paccot-plexus",
+      "slug": "responsabile-dei-progetti-di-prodotto-m-f-80-100-groupe-e-granges-paccot-plexus",
       "slugByLocale": {
         "fr": "responsable-de-projets-produits-h-f-80-100-groupe-e-granges-paccot-plexus",
-        "it": "responsable-de-projets-produits-h-f-80-100-groupe-e-granges-paccot-plexus",
-        "en": "responsable-de-projets-produits-h-f-80-100-groupe-e-granges-paccot-plexus",
-        "de": "responsable-de-projets-produits-h-f-80-100-groupe-e-granges-paccot-plexus"
+        "it": "responsabile-dei-progetti-di-prodotto-m-f-80-100-groupe-e-granges-paccot-plexus",
+        "en": "product-project-manager-m-f-80-100-groupe-e-granges-paccot-plexus",
+        "de": "projektleiter-in-produkte-m-w-80-100-groupe-e-granges-paccot-plexus"
       },
       "company": "Groupe E",
       "companyKey": "groupe-e",
@@ -3615,7 +3662,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:25:06.306Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:25:06.306Z"
+      "firstSeenAt": "2026-12-18T01:25:06.306Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-projets-produits-h-f-80-100-groupe-e-granges-paccot-plexus"
+        ],
+        "en": [
+          "responsable-de-projets-produits-h-f-80-100-groupe-e-granges-paccot-plexus"
+        ],
+        "de": [
+          "responsable-de-projets-produits-h-f-80-100-groupe-e-granges-paccot-plexus"
+        ]
+      }
     },
     {
       "id": "groupe-e-e202d8bcb2b4",

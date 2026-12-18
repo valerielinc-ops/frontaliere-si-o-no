@@ -7238,8 +7238,8 @@
       "slugByLocale": {
         "de": "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch",
         "it": "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr",
-        "en": "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch",
-        "fr": "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch"
+        "en": "driver-category-c-e-emmi-suhr-aargau",
+        "fr": "conductrice-ou-conducteur-de-categorie-c-e-emmi-suhr-aargau"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7301,6 +7301,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch"
+        ],
+        "en": [
+          "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch"
+        ],
+        "fr": [
           "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch"
         ]
       },

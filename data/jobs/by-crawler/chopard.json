@@ -1000,12 +1000,12 @@
     },
     {
       "id": "chopard-63c75fa8324f",
-      "slug": "international-sales-training-manager-h-f-d-chopard-meyrin",
+      "slug": "responsabile-della-formazione-alle-vendite-internazionali-m-f-d-chopard-meyrin",
       "slugByLocale": {
         "en": "international-sales-training-manager-h-f-d-chopard-meyrin",
-        "it": "international-sales-training-manager-h-f-d-chopard-meyrin",
-        "de": "international-sales-training-manager-h-f-d-chopard-meyrin",
-        "fr": "international-sales-training-manager-h-f-d-chopard-meyrin"
+        "it": "responsabile-della-formazione-alle-vendite-internazionali-m-f-d-chopard-meyrin",
+        "de": "manager-fur-internationales-vertriebstraining-m-w-d-chopard-meyrin",
+        "fr": "responsable-de-la-formation-aux-ventes-internationales-h-f-d-chopard-meyrin"
       },
       "company": "Chopard",
       "companyKey": "chopard",
@@ -1069,7 +1069,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:05:32.728Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:05:32.728Z"
+      "firstSeenAt": "2026-12-18T01:05:32.728Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "international-sales-training-manager-h-f-d-chopard-meyrin"
+        ],
+        "de": [
+          "international-sales-training-manager-h-f-d-chopard-meyrin"
+        ],
+        "fr": [
+          "international-sales-training-manager-h-f-d-chopard-meyrin"
+        ]
+      }
     }
   ]
 }

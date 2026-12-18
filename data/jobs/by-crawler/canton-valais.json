@@ -175,8 +175,8 @@
       "slugByLocale": {
         "fr": "un-collaborateur-ou-une-collaboratrice-scientifique-chef-ou-cheffe-de-projet-partiel-80",
         "it": "un-collaborateur-ou-une-collaboratrice-scientifique-chef-ou-cheffe-de-projet-partiel-80",
-        "en": "un-collaborateur-ou-une-collaboratrice-scientifique-chef-ou-cheffe-de-projet-partiel-80",
-        "de": "un-collaborateur-ou-une-collaboratrice-scientifique-chef-ou-cheffe-de-projet-partiel-80"
+        "en": "a-research-associate-part-time-project-manager-80-for-a-fixed-term-canton-du-valais-sion",
+        "de": "ein-wissenschaftlicher-mitarbeiter-oder-eine-wissenschaftliche-mitarbeiterin-teilprojektleiter-oder-teilprojektleiterin"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -239,16 +239,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:26:07.402Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:26:07.402Z"
+      "firstSeenAt": "2026-12-18T01:26:07.402Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "un-collaborateur-ou-une-collaboratrice-scientifique-chef-ou-cheffe-de-projet-partiel-80"
+        ],
+        "de": [
+          "un-collaborateur-ou-une-collaboratrice-scientifique-chef-ou-cheffe-de-projet-partiel-80"
+        ]
+      }
     },
     {
       "id": "canton-valais-a963c6bf18d8",
-      "slug": "un-agent-ou-une-agente-en-information-documentaire-80-canton-valais-ch",
+      "slug": "un-agente-o-un-agente-di-informazione-documentaria-80-canton-du-valais-sion",
       "slugByLocale": {
         "fr": "un-agent-ou-une-agente-en-information-documentaire-80-canton-valais-ch",
-        "it": "un-agent-ou-une-agente-en-information-documentaire-80-canton-valais-ch",
-        "en": "un-agent-ou-une-agente-en-information-documentaire-80-canton-valais-ch",
-        "de": "un-agent-ou-une-agente-en-information-documentaire-80-canton-valais-ch"
+        "it": "un-agente-o-un-agente-di-informazione-documentaria-80-canton-du-valais-sion",
+        "en": "an-information-and-documentation-officer-80-canton-du-valais-sion",
+        "de": "ein-fachmann-oder-eine-fachfrau-fur-information-und-dokumentation-80-canton-du-valais-sion"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -311,7 +319,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:26:06.833Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:26:06.833Z"
+      "firstSeenAt": "2026-12-18T01:26:06.833Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-agent-ou-une-agente-en-information-documentaire-80-canton-valais-ch"
+        ],
+        "en": [
+          "un-agent-ou-une-agente-en-information-documentaire-80-canton-valais-ch"
+        ],
+        "de": [
+          "un-agent-ou-une-agente-en-information-documentaire-80-canton-valais-ch"
+        ]
+      }
     },
     {
       "id": "canton-valais-8f6462ae0359",
@@ -319,8 +338,8 @@
       "slugByLocale": {
         "fr": "un-collaborateur-administratif-ou-une-collaboratrice-administrative-50-canton-valais-ch",
         "it": "un-collaborateur-administratif-ou-une-collaboratrice-administrative-50-canton-valais-ch",
-        "en": "un-collaborateur-administratif-ou-une-collaboratrice-administrative-50-canton-valais-ch",
-        "de": "un-collaborateur-administratif-ou-une-collaboratrice-administrative-50-canton-valais-ch"
+        "en": "an-administrative-staff-member-50-canton-du-valais-sierre",
+        "de": "ein-verwaltungsmitarbeiter-oder-eine-verwaltungsmitarbeiterin-50-canton-du-valais-sierre"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -383,16 +402,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:26:06.246Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:26:06.246Z"
+      "firstSeenAt": "2026-12-18T01:26:06.246Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "un-collaborateur-administratif-ou-une-collaboratrice-administrative-50-canton-valais-ch"
+        ],
+        "de": [
+          "un-collaborateur-administratif-ou-une-collaboratrice-administrative-50-canton-valais-ch"
+        ]
+      }
     },
     {
       "id": "canton-valais-5daedabb4415",
-      "slug": "un-traducteur-ou-une-traductrice-40-canton-valais-ch",
+      "slug": "un-traduttore-o-una-traduttrice-40-canton-du-valais-sion",
       "slugByLocale": {
         "fr": "un-traducteur-ou-une-traductrice-40-canton-valais-ch",
-        "it": "un-traducteur-ou-une-traductrice-40-canton-valais-ch",
-        "en": "un-traducteur-ou-une-traductrice-40-canton-valais-ch",
-        "de": "un-traducteur-ou-une-traductrice-40-canton-valais-ch"
+        "it": "un-traduttore-o-una-traduttrice-40-canton-du-valais-sion",
+        "en": "a-translator-40-canton-du-valais-sion",
+        "de": "ein-ubersetzer-oder-eine-ubersetzerin-40-canton-du-valais-sion"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -455,16 +482,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:26:05.623Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:26:05.623Z"
+      "firstSeenAt": "2026-12-18T01:26:05.623Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-traducteur-ou-une-traductrice-40-canton-valais-ch"
+        ],
+        "en": [
+          "un-traducteur-ou-une-traductrice-40-canton-valais-ch"
+        ],
+        "de": [
+          "un-traducteur-ou-une-traductrice-40-canton-valais-ch"
+        ]
+      }
     },
     {
       "id": "canton-valais-e455107890e0",
-      "slug": "un-ou-une-stagiaire-academique-100-engagement-de-duree-determinee-d-un-an-canton-valais-ch",
+      "slug": "uno-o-una-stagista-accademico-a-100-assunzione-a-tempo-determinato-di-un-anno-canton-du-valais-sion",
       "slugByLocale": {
         "fr": "un-ou-une-stagiaire-academique-100-engagement-de-duree-determinee-d-un-an-canton-valais-ch",
-        "it": "un-ou-une-stagiaire-academique-100-engagement-de-duree-determinee-d-un-an-canton-valais-ch",
-        "en": "un-ou-une-stagiaire-academique-100-engagement-de-duree-determinee-d-un-an-canton-valais-ch",
-        "de": "un-ou-une-stagiaire-academique-100-engagement-de-duree-determinee-d-un-an-canton-valais-ch"
+        "it": "uno-o-una-stagista-accademico-a-100-assunzione-a-tempo-determinato-di-un-anno-canton-du-valais-sion",
+        "en": "an-academic-intern-100-fixed-term-one-year-appointment-canton-du-valais-sion",
+        "de": "ein-akademischer-praktikant-oder-eine-akademische-praktikantin-100-befristete-anstellung-fur-ein-jahr-canton-du-valais"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -527,16 +565,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:26:05.092Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:26:05.092Z"
+      "firstSeenAt": "2026-12-18T01:26:05.092Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-ou-une-stagiaire-academique-100-engagement-de-duree-determinee-d-un-an-canton-valais-ch"
+        ],
+        "en": [
+          "un-ou-une-stagiaire-academique-100-engagement-de-duree-determinee-d-un-an-canton-valais-ch"
+        ],
+        "de": [
+          "un-ou-une-stagiaire-academique-100-engagement-de-duree-determinee-d-un-an-canton-valais-ch"
+        ]
+      }
     },
     {
       "id": "canton-valais-241e88a4dc93",
-      "slug": "un-ou-une-stagiaire-hes-ou-universitaire-50-pour-une-duree-de-6-mois-canton-valais-ch",
+      "slug": "uno-o-una-stagista-sup-o-universitario-a-50-per-una-durata-di-6-mesi-canton-du-valais-sion",
       "slugByLocale": {
         "fr": "un-ou-une-stagiaire-hes-ou-universitaire-50-pour-une-duree-de-6-mois-canton-valais-ch",
-        "it": "un-ou-une-stagiaire-hes-ou-universitaire-50-pour-une-duree-de-6-mois-canton-valais-ch",
-        "en": "un-ou-une-stagiaire-hes-ou-universitaire-50-pour-une-duree-de-6-mois-canton-valais-ch",
-        "de": "un-ou-une-stagiaire-hes-ou-universitaire-50-pour-une-duree-de-6-mois-canton-valais-ch"
+        "it": "uno-o-una-stagista-sup-o-universitario-a-50-per-una-durata-di-6-mesi-canton-du-valais-sion",
+        "en": "a-university-of-applied-sciences-or-university-intern-50-for-a-duration-of-6-months-canton-du-valais-sion",
+        "de": "ein-praktikant-oder-eine-praktikantin-an-einer-fachhochschule-oder-universitat-50-fur-eine-dauer-von-6-monaten-canton-du"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -599,16 +648,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:26:04.480Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:26:04.480Z"
+      "firstSeenAt": "2026-12-18T01:26:04.480Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-ou-une-stagiaire-hes-ou-universitaire-50-pour-une-duree-de-6-mois-canton-valais-ch"
+        ],
+        "en": [
+          "un-ou-une-stagiaire-hes-ou-universitaire-50-pour-une-duree-de-6-mois-canton-valais-ch"
+        ],
+        "de": [
+          "un-ou-une-stagiaire-hes-ou-universitaire-50-pour-une-duree-de-6-mois-canton-valais-ch"
+        ]
+      }
     },
     {
       "id": "canton-valais-accaf9348f2c",
-      "slug": "un-instructeur-professionnel-ou-une-instructrice-professionnelle-de-la-protection-civile",
+      "slug": "un-istruttore-professionista-o-un-istruttrice-professionista-della-protezione-civile-80-100-canton-du-valais-sion",
       "slugByLocale": {
         "fr": "un-instructeur-professionnel-ou-une-instructrice-professionnelle-de-la-protection-civile",
-        "it": "un-instructeur-professionnel-ou-une-instructrice-professionnelle-de-la-protection-civile",
-        "en": "un-instructeur-professionnel-ou-une-instructrice-professionnelle-de-la-protection-civile",
-        "de": "un-instructeur-professionnel-ou-une-instructrice-professionnelle-de-la-protection-civile"
+        "it": "un-istruttore-professionista-o-un-istruttrice-professionista-della-protezione-civile-80-100-canton-du-valais-sion",
+        "en": "a-professional-civil-protection-instructor-80-100-canton-du-valais-sion",
+        "de": "ein-professioneller-ausbilder-oder-eine-professionelle-ausbilderin-im-zivilschutz-80-100-canton-du-valais-sion"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -671,15 +731,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:26:03.937Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:26:03.937Z"
+      "firstSeenAt": "2026-12-18T01:26:03.937Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-instructeur-professionnel-ou-une-instructrice-professionnelle-de-la-protection-civile"
+        ],
+        "en": [
+          "un-instructeur-professionnel-ou-une-instructrice-professionnelle-de-la-protection-civile"
+        ],
+        "de": [
+          "un-instructeur-professionnel-ou-une-instructrice-professionnelle-de-la-protection-civile"
+        ]
+      }
     },
     {
       "id": "canton-valais-71d5d0418239",
-      "slug": "un-secretaire-assistant-ou-une-secretaire-assistante-100-canton-valais-ch",
+      "slug": "un-segretario-assistente-o-una-segretaria-assistente-100-canton-du-valais-sion",
       "slugByLocale": {
         "fr": "un-secretaire-assistant-ou-une-secretaire-assistante-100-canton-valais-ch",
-        "it": "un-secretaire-assistant-ou-une-secretaire-assistante-100-canton-valais-ch",
-        "en": "un-secretaire-assistant-ou-une-secretaire-assistante-100-canton-valais-ch",
+        "it": "un-segretario-assistente-o-una-segretaria-assistente-100-canton-du-valais-sion",
+        "en": "a-secretary-assistant-100-canton-du-valais-sion",
         "de": "un-secretaire-assistant-ou-une-secretaire-assistante-100-canton-valais-ch"
       },
       "company": "Canton du Valais",
@@ -743,16 +814,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:26:03.358Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:26:03.358Z"
+      "firstSeenAt": "2026-12-18T01:26:03.358Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-secretaire-assistant-ou-une-secretaire-assistante-100-canton-valais-ch"
+        ],
+        "en": [
+          "un-secretaire-assistant-ou-une-secretaire-assistante-100-canton-valais-ch"
+        ]
+      }
     },
     {
       "id": "canton-valais-69b5aee78309",
-      "slug": "ubersetzer-in-30-canton-valais-ch",
+      "slug": "traduttore-traduttrice-30-canton-du-valais-sion",
       "slugByLocale": {
         "de": "ubersetzer-in-30-canton-valais-ch",
-        "it": "ubersetzer-in-30-canton-valais-ch",
-        "en": "ubersetzer-in-30-canton-valais-ch",
-        "fr": "ubersetzer-in-30-canton-valais-ch"
+        "it": "traduttore-traduttrice-30-canton-du-valais-sion",
+        "en": "translator-30-canton-du-valais-sion",
+        "fr": "traducteur-trice-30-canton-du-valais-sion"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -815,7 +894,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:26:02.736Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:26:02.736Z"
+      "firstSeenAt": "2026-12-18T01:26:02.736Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ubersetzer-in-30-canton-valais-ch"
+        ],
+        "en": [
+          "ubersetzer-in-30-canton-valais-ch"
+        ],
+        "fr": [
+          "ubersetzer-in-30-canton-valais-ch"
+        ]
+      }
     },
     {
       "id": "canton-valais-53e5b235a1ec",
@@ -823,8 +913,8 @@
       "slugByLocale": {
         "de": "2-ausbildungsplatze-als-fachfrau-fachmann-betriebsunterhalt-efz-canton-valais-ch",
         "it": "2-ausbildungsplatze-come-fachfrau-fachmann-betriebsunterhalt-cfc-canton-du-valais-sion",
-        "en": "2-ausbildungsplatze-als-fachfrau-fachmann-betriebsunterhalt-efz-canton-valais-ch",
-        "fr": "2-ausbildungsplatze-als-fachfrau-fachmann-betriebsunterhalt-efz-canton-valais-ch"
+        "en": "2-apprenticeship-positions-as-facility-maintenance-specialist-efz-canton-du-valais-sion",
+        "fr": "2-places-d-apprentissage-d-agente-agent-d-exploitation-cfc-canton-du-valais-sion"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -872,6 +962,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "2-ausbildungsplatze-als-fachfrau-fachmann-betriebsunterhalt-efz-canton-valais-ch"
+        ],
+        "en": [
+          "2-ausbildungsplatze-als-fachfrau-fachmann-betriebsunterhalt-efz-canton-valais-ch"
+        ],
+        "fr": [
           "2-ausbildungsplatze-als-fachfrau-fachmann-betriebsunterhalt-efz-canton-valais-ch"
         ]
       },
@@ -989,8 +1085,8 @@
       "slugByLocale": {
         "de": "2-ausbildungsplatze-als-kauffrau-kaufmann-efz-canton-valais-ch",
         "it": "2-ausbildungsplatze-come-kauffrau-kaufmann-cfc-canton-du-valais-brig",
-        "en": "2-ausbildungsplatze-als-kauffrau-kaufmann-efz-canton-valais-ch",
-        "fr": "2-ausbildungsplatze-als-kauffrau-kaufmann-efz-canton-valais-ch"
+        "en": "2-apprenticeship-positions-as-commercial-clerks-efz-canton-du-valais-brig",
+        "fr": "2-places-d-apprentissage-d-employee-employe-de-commerce-cfc-canton-du-valais-brig"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -1039,6 +1135,12 @@
       "previousSlugsByLocale": {
         "it": [
           "2-ausbildungsplatze-als-kauffrau-kaufmann-efz-canton-valais-ch"
+        ],
+        "en": [
+          "2-ausbildungsplatze-als-kauffrau-kaufmann-efz-canton-valais-ch"
+        ],
+        "fr": [
+          "2-ausbildungsplatze-als-kauffrau-kaufmann-efz-canton-valais-ch"
         ]
       },
       "previousSlugs": [
@@ -1069,8 +1171,8 @@
       "slugByLocale": {
         "de": "1-ausbildungsplatz-als-landwirt-in-efz-canton-valais-ch",
         "it": "1-ausbildungsplatz-come-landwirt-in-cfc-canton-du-valais-visp",
-        "en": "1-ausbildungsplatz-als-landwirt-in-efz-canton-valais-ch",
-        "fr": "1-ausbildungsplatz-als-landwirt-in-efz-canton-valais-ch"
+        "en": "1-apprenticeship-position-as-a-farmer-efz-canton-du-valais-visp",
+        "fr": "1-place-d-apprentissage-comme-agriculteur-trice-cfc-canton-du-valais-visp"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -1119,6 +1221,12 @@
       "previousSlugsByLocale": {
         "it": [
           "1-ausbildungsplatz-als-landwirt-in-efz-canton-valais-ch"
+        ],
+        "en": [
+          "1-ausbildungsplatz-als-landwirt-in-efz-canton-valais-ch"
+        ],
+        "fr": [
+          "1-ausbildungsplatz-als-landwirt-in-efz-canton-valais-ch"
         ]
       },
       "previousSlugs": [
@@ -1149,8 +1257,8 @@
       "slugByLocale": {
         "de": "2-praktikumsplatze-als-bm-w-praktikant-in-canton-valais-ch",
         "it": "2-praktikumsplatze-come-bm-w-praktikant-in-canton-du-valais-brig",
-        "en": "2-praktikumsplatze-als-bm-w-praktikant-in-canton-valais-ch",
-        "fr": "2-praktikumsplatze-als-bm-w-praktikant-in-canton-valais-ch"
+        "en": "2-internship-positions-as-bm-w-interns-canton-du-valais-brig",
+        "fr": "2-places-de-stage-comme-stagiaire-bm-w-canton-du-valais-brig"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -1198,6 +1306,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "2-praktikumsplatze-als-bm-w-praktikant-in-canton-valais-ch"
+        ],
+        "en": [
+          "2-praktikumsplatze-als-bm-w-praktikant-in-canton-valais-ch"
+        ],
+        "fr": [
           "2-praktikumsplatze-als-bm-w-praktikant-in-canton-valais-ch"
         ]
       },

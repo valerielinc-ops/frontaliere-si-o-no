@@ -25322,12 +25322,12 @@
     },
     {
       "id": "tertianum-56d1753632b0",
-      "slug": "teamleitung-e-fachspezialistin-fachspezialist-rai-tertianum-bern",
+      "slug": "responsabile-del-team-e-specialista-rai-tertianum-bern",
       "slugByLocale": {
         "de": "teamleitung-und-fachspezialistin-fachspezialist-rai-tertianum-bern",
-        "it": "teamleitung-e-fachspezialistin-fachspezialist-rai-tertianum-bern",
-        "en": "teamleitung-und-fachspezialistin-fachspezialist-rai-tertianum-bern",
-        "fr": "teamleitung-und-fachspezialistin-fachspezialist-rai-tertianum-bern"
+        "it": "responsabile-del-team-e-specialista-rai-tertianum-bern",
+        "en": "team-lead-and-rai-specialist-tertianum-bern",
+        "fr": "responsable-d-equipe-et-specialiste-rai-tertianum-bern"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -25375,11 +25375,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "teamleitung-und-fachspezialistin-fachspezialist-rai-tertianum-bern",
+          "teamleitung-e-fachspezialistin-fachspezialist-rai-tertianum-bern"
+        ],
+        "en": [
+          "teamleitung-und-fachspezialistin-fachspezialist-rai-tertianum-bern"
+        ],
+        "fr": [
           "teamleitung-und-fachspezialistin-fachspezialist-rai-tertianum-bern"
         ]
       },
       "previousSlugs": [
-        "teamleitung-und-fachspezialistin-fachspezialist-rai-tertianum-bern"
+        "teamleitung-und-fachspezialistin-fachspezialist-rai-tertianum-bern",
+        "teamleitung-e-fachspezialistin-fachspezialist-rai-tertianum-bern"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -25406,8 +25414,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-administration-60-80-tertianum-dotzigen",
         "it": "mitarbeiterin-collaboratore-trice-administration-60-80-tertianum-dotzigen",
-        "en": "mitarbeiterin-mitarbeiter-administration-60-80-tertianum-dotzigen",
-        "fr": "mitarbeiterin-mitarbeiter-administration-60-80-tertianum-dotzigen"
+        "en": "administrative-staff-member-60-80-tertianum-dotzigen",
+        "fr": "collaboratrice-collaborateur-administratif-60-80-tertianum-dotzigen"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -25455,6 +25463,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-administration-60-80-tertianum-dotzigen"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-administration-60-80-tertianum-dotzigen"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-administration-60-80-tertianum-dotzigen"
         ]
       },
