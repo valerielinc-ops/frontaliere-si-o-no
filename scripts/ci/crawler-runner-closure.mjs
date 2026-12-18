@@ -28,6 +28,8 @@ import { pathToFileURL } from 'node:url';
 export const FIXED_CODE_ROOTS = Object.freeze([
   'package.json',
   'scripts/ci/crawler-group-launcher.mjs',
+  // Read through MEMBER_DURATIONS_PATH at runtime; it is not visible to import closure discovery.
+  'scripts/ci/crawler-member-durations.json',
   'scripts/ci/crawler-wave-plan.mjs',
   'scripts/ci/crawler-wave-diff.mjs',
   'scripts/ci/crawler-wave-tiers.json',
