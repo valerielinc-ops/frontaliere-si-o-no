@@ -12,6 +12,8 @@ export function successFactorsHasUnprovenVacancySelector(url) {
     .filter(([name]) => /^(?:job|jobid)$/i.test(name))
     .map(([, value]) => value);
   if (!selectors.length) return false;
+  // A portalcareer continuation inherits its vacancy from the source module.
+  if (url.pathname.replace(/\/+$/, '') === '/portalcareer') return true;
   const requisitions = valuesFor(url, 'career_job_req_id');
   return selectors.length !== 1 || requisitions.length !== 1
     || !/^[0-9]{1,20}$/.test(requisitions[0]) || selectors[0] !== requisitions[0];

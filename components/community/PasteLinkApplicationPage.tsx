@@ -1,10 +1,11 @@
 import { Suspense, useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowUpRight, Check, Link2, Loader2 } from 'lucide-react';
+import { ArrowUpRight, Ban, Check, Loader2, Play } from 'lucide-react';
 import { useLocale, useTranslation } from '@/services/i18n';
 import { getPublicConfigValue } from '@/services/firebase';
 import { lazyRetry } from '@/services/lazyRetry';
 import { AssistedApplicationLegalLinks } from '@/components/community/AssistedApplicationLegalLinks';
 import { AssistedApplicationActionSlotContext } from '@/components/community/assistedApplicationActionSlot';
+import { PASTE_LINK_EXPLAINER_VIDEOS } from '@/services/pasteLinkExplainerVideo';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
 import {
   createAssistedApplicationCheckout,
@@ -79,6 +80,10 @@ export default function PasteLinkApplicationPage({
   const linkRef = useRef(link);
   linkRef.current = link;
   const inputRef = useRef<HTMLInputElement>(null);
+  const resultRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoStarted, setVideoStarted] = useState(false);
+  const [missingLink, setMissingLink] = useState(false);
   const focusInputRef = useRef(false);
   const awaitingSignInRef = useRef(Boolean(readPendingPasteLink()));
   const orderId = readPasteLinkOrderId(locationSearch);
@@ -108,6 +113,7 @@ export default function PasteLinkApplicationPage({
     resetPayment();
     setPosting(null);
     setMessage(null);
+    setMissingLink(false);
   }, [resetPayment]);
 
   // «Not this one?»: the field comes back with the old link selected, the focus in it, and nothing payable left.
@@ -121,6 +127,19 @@ export default function PasteLinkApplicationPage({
     inputRef.current.focus();
     inputRef.current.select();
   }, [posting, switchState]);
+
+  useEffect(() => {
+    const result = resultRef.current;
+    if (!posting || !result) return;
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    result.scrollIntoView?.({ block: 'start', behavior: reducedMotion ? 'instant' : 'smooth' });
+    if (!reducedMotion) {
+      result.animate?.(
+        [{ opacity: 0.65, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 200, easing: 'ease-out' },
+      );
+    }
+  }, [posting]);
 
   const startCheckout = useCallback(async (found: ExternalPostingPreview) => {
     if (!authUser?.getIdToken) return;
@@ -192,6 +211,8 @@ export default function PasteLinkApplicationPage({
     if (result.status === 'accepted') {
       clearPendingPasteLink();
       trackAssistedApplicationEvent('paste_link_preview_accepted', eventContext(result.posting.jobId, { posting_source: result.posting.source }));
+      if (videoRef.current && !videoRef.current.paused) videoRef.current.pause();
+      setVideoStarted(false);
       setPosting(result.posting);
       void startCheckout(result.posting);
       return;
@@ -212,10 +233,33 @@ export default function PasteLinkApplicationPage({
     setMessage(t(`jobBoard.pasteLink.error.${result.code}`));
   }, [authUser, dropPreview, signedIn, startCheckout, t]);
 
+  const updateLink = (value: string) => {
+    dropPreview();
+    setLink(value);
+  };
+
+  const pasteFromClipboard = async () => {
+    const input = inputRef.current;
+    const previousLink = linkRef.current;
+    try {
+      const value = (await navigator.clipboard?.readText())?.trim();
+      if (value && inputRef.current === input && linkRef.current === previousLink) updateLink(value);
+    } catch {
+      // The candidate can still paste into the field manually.
+    }
+    if (inputRef.current === input) input?.focus();
+  };
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const value = link.trim();
-    if (!value || checking) return;
+    if (checking || authLoading) return;
+    if (!value) {
+      setMessage(null);
+      setMissingLink(true);
+      inputRef.current?.focus();
+      return;
+    }
     trackAssistedApplicationEvent('paste_link_submitted', eventContext('paste_link'));
     void checkLink(value);
   };
@@ -273,73 +317,162 @@ export default function PasteLinkApplicationPage({
   }).format(ASSISTED_APPLICATION_PRICE_EUR_CENTS / 100);
   const showPayment = Boolean(posting);
 
+  const video = PASTE_LINK_EXPLAINER_VIDEOS[locale];
+
   return (
-    <div className="mx-auto w-full max-w-xl px-4 pt-6 sm:pt-10" data-testid="paste-link-page">
-      <header className="space-y-3 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full bg-accent-subtle px-3 py-1.5 text-xs font-medium text-accent">
-          <Link2 className="h-4 w-4" aria-hidden="true" />
-          {t('jobBoard.pasteLink.badge')}
+    <div className={`mx-auto w-full px-4 ${posting ? 'max-w-xl pt-3' : 'max-w-[1120px] pt-6 sm:pt-10'}`} data-testid="paste-link-page">
+      <div className={!posting && video ? 'grid items-start gap-8 lg:grid-cols-2 lg:gap-12' : undefined}>
+        <div className={posting ? 'min-w-0' : 'min-w-0 max-w-2xl'}>
+          <header>
+            <h1 className={`text-balance font-display font-bold text-heading ${posting ? 'text-xl' : 'text-3xl leading-tight sm:text-4xl'}`}>{t('jobBoard.pasteLink.title')}</h1>
+            {!posting && <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-subtle">{t('jobBoard.pasteLink.lede')}</p>}
+          </header>
+
+          {!posting && (
+            <form onSubmit={submit} className="mt-6" noValidate>
+              <label htmlFor="paste-link-input" className="block text-sm font-semibold text-heading">{t('jobBoard.pasteLink.linkLabel')}</label>
+              <div className="mt-2 flex min-h-[52px] min-w-0 items-center gap-1 rounded-stripe border border-edge bg-surface p-1 has-[input:focus]:ring-2 has-[input:focus]:ring-accent">
+                <input
+                  id="paste-link-input"
+                  type="url"
+                  inputMode="url"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  ref={inputRef}
+                  value={link}
+                  onChange={(event) => updateLink(event.target.value)}
+                  placeholder={t('jobBoard.pasteLink.linkPlaceholder')}
+                  aria-invalid={missingLink || undefined}
+                  aria-describedby={missingLink ? 'paste-link-empty paste-link-help' : 'paste-link-help'}
+                  className="min-h-11 min-w-0 flex-1 bg-transparent px-2 text-base text-heading placeholder:text-muted focus:outline-none!"
+                  data-testid="paste-link-input"
+                />
+                <button
+                  type="button"
+                  onClick={() => void pasteFromClipboard()}
+                  className="min-h-11 shrink-0 rounded-stripe bg-accent-subtle px-3 text-sm font-semibold text-accent hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-accent"
+                >
+                  {t('jobBoard.pasteLink.paste')}
+                </button>
+              </div>
+              {missingLink && <p id="paste-link-empty" role="alert" className="mt-2 text-sm font-semibold text-heading" data-testid="paste-link-message">{t('jobBoard.pasteLink.emptyLink')}</p>}
+              <p id="paste-link-help" className="mt-2 text-sm leading-snug text-subtle">{t('jobBoard.pasteLink.linkHelp')}</p>
+              <button
+                type="submit"
+                disabled={checking || authLoading}
+                className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-2 text-base font-semibold text-on-accent shadow-stripe-sm enabled:hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-wait disabled:bg-surface-alt disabled:text-heading dark:enabled:hover:bg-[color-mix(in_srgb,var(--color-accent)_85%,black)]"
+                data-testid="paste-link-check"
+              >
+                {checking && <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
+                {checking ? t('jobBoard.pasteLink.checking') : t('jobBoard.pasteLink.check')}
+              </button>
+            </form>
+          )}
+
+          {needsSignIn && (
+            <div className="mt-4 space-y-2 rounded-stripe border border-edge bg-surface-alt px-3 py-3" role="status" data-testid="paste-link-sign-in">
+              <p className="text-sm text-body">{t('jobBoard.pasteLink.signInPrompt')}</p>
+              <button
+                type="button"
+                onClick={() => onRequireAuth?.()}
+                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-stripe border border-accent px-4 py-2 text-sm font-semibold text-accent hover:bg-accent-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              >
+                {t('jobBoard.pasteLink.signInCta')}
+              </button>
+            </div>
+          )}
+
+          {message && (
+            <p role="alert" aria-live="assertive" className="mt-4 rounded-stripe border border-danger/20 bg-danger-subtle px-3 py-2.5 text-sm leading-relaxed text-heading" data-testid="paste-link-message">
+              {message}
+            </p>
+          )}
+
         </div>
-        <h1 className="font-display text-2xl font-bold text-heading sm:text-3xl">{t('jobBoard.pasteLink.title')}</h1>
-        <p className="text-sm text-subtle sm:text-base">{t('jobBoard.pasteLink.subtitle')}</p>
-      </header>
+
+        {!posting && video && (
+          <figure key={video.src} className="min-w-0">
+            <div className="relative aspect-video rounded-stripe border border-edge bg-surface-alt">
+              <video
+                ref={videoRef}
+                src={video.src}
+                poster={video.poster}
+                controls
+                playsInline
+                preload="none"
+                aria-labelledby="paste-link-video-caption"
+                onPlay={() => setVideoStarted(true)}
+                className="block h-full w-full rounded-stripe object-contain"
+              >
+                <track kind="captions" srcLang={locale} src={video.captions} />
+              </video>
+              {!videoStarted && (
+                <button
+                  type="button"
+                  aria-label={t('jobBoard.pasteLink.playVideo')}
+                  onClick={() => {
+                    videoRef.current?.focus();
+                    void videoRef.current?.play().catch(() => {});
+                  }}
+                  className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-edge bg-surface text-heading shadow-stripe-sm hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                >
+                  <Play className="size-6" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            <figcaption id="paste-link-video-caption" className="mt-2 text-sm text-subtle">{t('jobBoard.pasteLink.videoCaption')}</figcaption>
+          </figure>
+        )}
+      </div>
 
       {!posting && (
-      <form onSubmit={submit} className="mt-6 space-y-2" noValidate>
-        <label htmlFor="paste-link-input" className="block text-sm font-semibold text-heading">{t('jobBoard.pasteLink.linkLabel')}</label>
-        <input
-          id="paste-link-input"
-          type="url"
-          inputMode="url"
-          autoComplete="off"
-          autoCapitalize="none"
-          spellCheck={false}
-          ref={inputRef}
-          value={link}
-          onChange={(event) => {
-            // Any edit makes the preview shown (and what is payable with it) stale.
-            if (posting || payment || checking) dropPreview();
-            setLink(event.target.value);
-          }}
-          placeholder={t('jobBoard.pasteLink.linkPlaceholder')}
-          aria-describedby="paste-link-help"
-          className="min-h-[44px] w-full rounded-stripe border border-edge bg-surface px-3 py-2 text-base text-heading placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          data-testid="paste-link-input"
-        />
-        <p id="paste-link-help" className="text-xs leading-snug text-subtle">{t('jobBoard.pasteLink.linkHelp')}</p>
-        <button
-          type="submit"
-          disabled={checking || authLoading || !link.trim()}
-          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-2 text-sm font-semibold text-on-accent shadow-stripe-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-          data-testid="paste-link-check"
-        >
-          {checking && <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
-          {checking ? t('jobBoard.pasteLink.checking') : t('jobBoard.pasteLink.check')}
-        </button>
-      </form>
-      )}
+        <div className="mt-9 space-y-8 border-t border-edge pt-7 sm:mt-12 sm:space-y-10 sm:pt-9">
+          <section aria-labelledby="paste-link-steps-title">
+            <h2 id="paste-link-steps-title" className="font-display text-xl font-bold text-heading">{t('jobBoard.pasteLink.stepsTitle')}</h2>
+            <ol role="list" className="mt-4 grid gap-4 lg:grid-cols-3 lg:gap-6">
+              {['paste', 'check', 'pay'].map((step, index) => (
+                <li key={step} className="grid min-w-0 grid-cols-[auto_1fr] items-start gap-x-3 lg:block">
+                  <div className="flex items-center gap-3">
+                    <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full border border-edge bg-accent-subtle text-sm font-semibold tabular-nums text-accent">{index + 1}</span>
+                    {index < 2 && <span aria-hidden="true" className="hidden h-px flex-1 bg-edge lg:block" />}
+                  </div>
+                  <p className="pt-1 text-base leading-relaxed text-body lg:mt-3 lg:pt-0">{t(`jobBoard.pasteLink.step.${step}`)}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
 
-      {needsSignIn && (
-        <div className="mt-4 space-y-2 rounded-stripe border border-edge bg-surface-alt px-3 py-3" role="status" data-testid="paste-link-sign-in">
-          <p className="text-sm text-body">{t('jobBoard.pasteLink.signInPrompt')}</p>
-          <button
-            type="button"
-            onClick={() => onRequireAuth?.()}
-            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-stripe border border-accent px-4 py-2 text-sm font-semibold text-accent hover:bg-accent-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-          >
-            {t('jobBoard.pasteLink.signInCta')}
-          </button>
+          <section aria-labelledby="paste-link-sources-title" className="border-t border-edge pt-7">
+            <h2 id="paste-link-sources-title" className="font-display text-xl font-bold text-heading">{t('jobBoard.pasteLink.sourcesTitle')}</h2>
+            <div className="mt-4 grid gap-5 lg:grid-cols-2 lg:gap-12">
+              <div>
+                <h3 className="flex items-center gap-2 font-semibold text-heading"><Check className="size-5 shrink-0 text-success" aria-hidden="true" />{t('jobBoard.pasteLink.sourcesYes')}</h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 leading-relaxed text-body">
+                  <li>{t('jobBoard.pasteLink.source.single')}</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="flex items-center gap-2 font-semibold text-heading"><Ban className="size-5 shrink-0 text-danger" aria-hidden="true" />{t('jobBoard.pasteLink.sourcesNo')}</h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 leading-relaxed text-body">
+                  {['signIn', 'listing', 'profile', 'closed'].map((source) => <li key={source}>{t(`jobBoard.pasteLink.source.${source}`)}</li>)}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="paste-link-cost-title" className="border-t border-edge pt-7">
+            <h2 id="paste-link-cost-title" className="font-display text-xl font-bold text-heading">{t('jobBoard.pasteLink.costTitle')}</h2>
+            <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2">
+              <strong className="whitespace-nowrap font-display text-3xl font-bold tabular-nums text-heading">{priceLabel}</strong>
+              <p className="max-w-[70ch] text-sm leading-relaxed text-subtle">{t('jobBoard.pasteLink.termsSummary')} <AssistedApplicationLegalLinks /></p>
+            </div>
+          </section>
         </div>
-      )}
-
-      {message && (
-        <p role="alert" aria-live="assertive" className="mt-4 rounded-stripe border border-danger/20 bg-danger-subtle px-3 py-2.5 text-sm leading-relaxed text-danger" data-testid="paste-link-message">
-          {message}
-        </p>
       )}
 
       {posting && (
-        <section className="mt-6 space-y-4" aria-labelledby="paste-link-result-title" data-testid="paste-link-result">
+        <section ref={resultRef} className="mt-4 scroll-mt-24 space-y-4" aria-labelledby="paste-link-result-title" data-testid="paste-link-result">
           <div className="rounded-stripe border border-edge bg-surface p-4">
             <h2 id="paste-link-result-title" className="flex items-center gap-2 font-display text-base font-semibold text-heading">
               <Check className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
