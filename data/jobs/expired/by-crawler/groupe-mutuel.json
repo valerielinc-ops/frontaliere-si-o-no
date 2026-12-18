@@ -296,7 +296,38 @@
     "expiredAt": "2026-12-03T09:18:37.333Z",
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4502?c=groupemutuel&lang=fr-fr"
+    "sourceIdentity": "url:https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4502?c=groupemutuel&lang=fr-fr",
+    "previousSlugsByLocale": {
+      "it": [
+        "health-manager-laa-m-f-80-100-groupe-mutuel-lausanne",
+        "gestionnaire-sante-laa-m-w-d-80-100-groupe-mutuel-lausanne"
+      ],
+      "en": [
+        "health-manager-laa-m-f-80-100-groupe-mutuel-lausanne"
+      ],
+      "de": [
+        "gesundheitsmanager-laa-m-w-80-100-groupe-mutuel-lausanne",
+        "gestionnaire-sante-laa-h-f-80-100-groupe-mutuel"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "health-manager-laa-m-f-80-100-groupe-mutuel-lausanne": "VD",
+        "gestionnaire-sante-laa-m-w-d-80-100-groupe-mutuel-lausanne": "VD"
+      },
+      "en": {
+        "health-manager-laa-m-f-80-100-groupe-mutuel-lausanne": "VD"
+      },
+      "de": {
+        "gesundheitsmanager-laa-m-w-80-100-groupe-mutuel-lausanne": "VD",
+        "gestionnaire-sante-laa-h-f-80-100-groupe-mutuel": "VD"
+      }
+    },
+    "previousSlugs": [
+      "health-manager-laa-m-f-80-100-groupe-mutuel-lausanne",
+      "gestionnaire-sante-laa-m-w-d-80-100-groupe-mutuel-lausanne",
+      "gesundheitsmanager-laa-m-w-80-100-groupe-mutuel-lausanne"
+    ]
   },
   {
     "slug": "responsable-conformite-h-f-80-100-groupe-mutuel",
@@ -359,7 +390,44 @@
     "expiredAt": "2026-12-03T09:18:37.333Z",
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4518?c=groupemutuel&lang=fr-fr"
+    "sourceIdentity": "url:https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4518?c=groupemutuel&lang=fr-fr",
+    "previousSlugsByLocale": {
+      "it": [
+        "sottoscrizione-aziendale-m-f-80-100-groupe-mutuel-zurich"
+      ],
+      "en": [
+        "company-underwriting-m-f-80-100-groupe-mutuel-zurich",
+        "sachbearbeiter-unternehmen-underwriting-m-w-80-100-groupe-mutuel"
+      ],
+      "de": [
+        "sachbearbeiter-unternehmen-underwriting-m-w-80-100-groupe-mutuel"
+      ],
+      "fr": [
+        "societe-d-assurance-h-f-80-100-groupe-mutuel-zurich",
+        "sachbearbeiter-unternehmen-underwriting-m-w-80-100-groupe-mutuel"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "sottoscrizione-aziendale-m-f-80-100-groupe-mutuel-zurich": "ZH"
+      },
+      "en": {
+        "company-underwriting-m-f-80-100-groupe-mutuel-zurich": "ZH",
+        "sachbearbeiter-unternehmen-underwriting-m-w-80-100-groupe-mutuel": "ZH"
+      },
+      "de": {
+        "sachbearbeiter-unternehmen-underwriting-m-w-80-100-groupe-mutuel": "ZH"
+      },
+      "fr": {
+        "societe-d-assurance-h-f-80-100-groupe-mutuel-zurich": "ZH",
+        "sachbearbeiter-unternehmen-underwriting-m-w-80-100-groupe-mutuel": "ZH"
+      }
+    },
+    "previousSlugs": [
+      "sottoscrizione-aziendale-m-f-80-100-groupe-mutuel-zurich",
+      "company-underwriting-m-f-80-100-groupe-mutuel-zurich",
+      "societe-d-assurance-h-f-80-100-groupe-mutuel-zurich"
+    ]
   },
   {
     "slug": "verkaufscoach-vorsorgespezialist-m-w-80-100-groupe-mutuel",
@@ -480,24 +548,30 @@
       "allenatore-mpe-m-f-100-groupe-mutuel-lausanne",
       "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66",
       "trainee-mpe-m-f-100-groupe-mutuel-lausanne",
-      "trainee-mpe-m-w-100-groupe-mutuel-lausanne"
+      "trainee-mpe-m-w-100-groupe-mutuel-lausanne",
+      "allenatore-mpe-m-f-100-groupe-mutuel-martigny",
+      "trainee-mpe-m-f-100-groupe-mutuel-martigny",
+      "trainee-mpe-m-w-100-groupe-mutuel-martigny"
     ],
     "previousSlugsByLocale": {
       "it": [
         "stagiaire-mpe-h-f-100-groupe-mutuel",
         "stagiaire-mpe-h-f-100-groupe-mutuel-2",
         "allenatore-mpe-m-f-100-groupe-mutuel-lausanne",
-        "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66"
+        "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66",
+        "allenatore-mpe-m-f-100-groupe-mutuel-martigny"
       ],
       "en": [
         "stagiaire-mpe-h-f-100-groupe-mutuel",
         "trainee-mpe-m-f-100-groupe-mutuel-lausanne",
-        "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66"
+        "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66",
+        "trainee-mpe-m-f-100-groupe-mutuel-martigny"
       ],
       "de": [
         "stagiaire-mpe-h-f-100-groupe-mutuel",
         "trainee-mpe-m-w-100-groupe-mutuel-lausanne",
-        "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66"
+        "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66",
+        "trainee-mpe-m-w-100-groupe-mutuel-martigny"
       ],
       "fr": [
         "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66"
@@ -533,17 +607,20 @@
         "stagiaire-mpe-h-f-100-groupe-mutuel": "FR",
         "stagiaire-mpe-h-f-100-groupe-mutuel-2": "FR",
         "allenatore-mpe-m-f-100-groupe-mutuel-lausanne": "FR",
-        "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66": "FR"
+        "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66": "FR",
+        "allenatore-mpe-m-f-100-groupe-mutuel-martigny": "VS"
       },
       "en": {
         "stagiaire-mpe-h-f-100-groupe-mutuel": "FR",
         "trainee-mpe-m-f-100-groupe-mutuel-lausanne": "FR",
-        "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66": "FR"
+        "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66": "FR",
+        "trainee-mpe-m-f-100-groupe-mutuel-martigny": "VS"
       },
       "de": {
         "stagiaire-mpe-h-f-100-groupe-mutuel": "FR",
         "trainee-mpe-m-w-100-groupe-mutuel-lausanne": "FR",
-        "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66": "FR"
+        "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66": "FR",
+        "trainee-mpe-m-w-100-groupe-mutuel-martigny": "VS"
       },
       "fr": {
         "stagiaire-mpe-h-f-100-groupe-mutuel-bb738c66": "FR"
@@ -653,7 +730,44 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4495?c=groupemutuel&lang=fr-fr",
-    "firstSeenAt": "2026-11-21T21:28:36.653Z"
+    "firstSeenAt": "2026-11-21T21:28:36.653Z",
+    "previousSlugsByLocale": {
+      "it": [
+        "capogruppo-ktg-uvg-m-f-80-100-groupe-mutuel-zurich"
+      ],
+      "en": [
+        "team-leader-company-ktg-uvg-m-f-80-100-groupe-mutuel-zurich",
+        "teamleiter-unternehmen-ktg-uvg-m-w-80-100-groupe-mutuel"
+      ],
+      "de": [
+        "teamleiter-unternehmen-ktg-uvg-m-w-80-100-groupe-mutuel"
+      ],
+      "fr": [
+        "entreprise-chef-d-equipe-ktg-uvg-h-f-80-100-groupe-mutuel-zurich",
+        "teamleiter-unternehmen-ktg-uvg-m-w-80-100-groupe-mutuel"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "capogruppo-ktg-uvg-m-f-80-100-groupe-mutuel-zurich": "ZH"
+      },
+      "en": {
+        "team-leader-company-ktg-uvg-m-f-80-100-groupe-mutuel-zurich": "ZH",
+        "teamleiter-unternehmen-ktg-uvg-m-w-80-100-groupe-mutuel": "ZH"
+      },
+      "de": {
+        "teamleiter-unternehmen-ktg-uvg-m-w-80-100-groupe-mutuel": "ZH"
+      },
+      "fr": {
+        "entreprise-chef-d-equipe-ktg-uvg-h-f-80-100-groupe-mutuel-zurich": "ZH",
+        "teamleiter-unternehmen-ktg-uvg-m-w-80-100-groupe-mutuel": "ZH"
+      }
+    },
+    "previousSlugs": [
+      "capogruppo-ktg-uvg-m-f-80-100-groupe-mutuel-zurich",
+      "team-leader-company-ktg-uvg-m-f-80-100-groupe-mutuel-zurich",
+      "entreprise-chef-d-equipe-ktg-uvg-h-f-80-100-groupe-mutuel-zurich"
+    ]
   },
   {
     "id": "groupe-mutuel-4a5a7f5c6b11",
