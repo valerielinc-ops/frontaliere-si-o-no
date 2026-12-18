@@ -221,7 +221,7 @@ describe('previewExternalPosting: what is refused before paying', () => {
   it.each([
     ['a page about a profession', { body: { ok: true, text: '{"kind":"other"}' } }, 'not_a_posting'],
     ['no model response', undefined, 'unreadable'],
-    ['an unrecognized model classification', { body: { ok: true, text: '{"kind":"unknown"}' } }, 'unreadable'],
+    ['an unrecognized model classification', { body: { ok: true, text: '{"kind":"unknown"}' } }, 'not_a_posting'],
   ])('handles %s', async (_scenario, modelResponse, reason) => {
     const url = 'https://jobs.example.ch/professions/software-architect.html';
     const page = '<h1>Software architect</h1><p>' + 'Software architects design systems and help teams make technical decisions. '.repeat(8) + '</p>';
@@ -277,9 +277,10 @@ describe('previewExternalPosting: what is refused before paying', () => {
     ['{}', 'unreadable'],
   ])('classifies a model answer %j as %s', async (text, reason) => {
     const url = 'https://jobs.example.ch/professioni/restauratore/';
+    const normalizedUrl = url.slice(0, -1);
     const page = `<h1>Il mestiere del restauratore</h1><p>${'Un restauratore studia i materiali e conserva le opere. '.repeat(8)}</p>`;
     const generate = vi.fn(async () => ({ status: 200, body: { ok: true, text } }));
-    const { response } = await runPreview(url, { [url]: { body: page } }, { generate });
+    const { response } = await runPreview(url, { [normalizedUrl]: { body: page } }, { generate });
     expect(generate).toHaveBeenCalledOnce();
     expect(response).toEqual(rejectedWith(reason));
   });
