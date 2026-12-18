@@ -716,15 +716,26 @@ describe('seo-ctr-curve (issue #4300)', () => {
       }
     });
 
-    it('does not re-discover localized aliases after any canonical article alias is registered', () => {
+    it('keeps missing locale aliases visible until all four section prefixes are registered', () => {
       const section = CANTON_ARTICLE_SECTION_CORE['canton-ti'];
       const rows = Object.entries(section.indexSlug).map(([locale, slug]) => ({
         path: locale === 'it' ? `/${slug}/synthetic-page/` : `/${locale}/${slug}/synthetic-page/`,
-        impressions: 80_000,
+        impressions: 20_000,
       }));
 
       expect(discoverUnregisteredFamilies(rows, {
         families: [{ id: 'ticino-articles', pathContains: `/${section.indexSlug.it}/` }],
+      })).toEqual([
+        { pathContains: `/${section.indexSlug.it}/`, impressions90d: 80_000 },
+      ]);
+      expect(discoverUnregisteredFamilies(rows, {
+        families: [{
+          id: 'ticino-articles',
+          pathContains: `/${section.indexSlug.it}/`,
+          pathAliases: Object.entries(section.indexSlug)
+            .filter(([locale]) => locale !== 'it')
+            .map(([, slug]) => `/${slug}/`),
+        }],
       })).toEqual([]);
     });
 

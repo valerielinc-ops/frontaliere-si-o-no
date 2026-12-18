@@ -1073,10 +1073,15 @@ export function discoverUnregisteredFamilies(pageRows, {
 } = {}) {
   const registeredPrefixes = new Set(families.flatMap((f) => familyPathPrefixes(f)));
   const registeredCantonArticleSections = new Set();
-  for (const prefix of registeredPrefixes) {
-    const registeredSegment = normalizeSegmentFromPathContains(prefix);
-    const entry = cantonArticleSectionForSegment(registeredSegment);
-    if (entry) registeredCantonArticleSections.add(entry.section);
+  for (const entry of Object.values(CANTON_ARTICLE_SECTION_CORE)) {
+    const localeSlugs = entry?.indexSlug;
+    if (!ROUTER_LOCALES.every((locale) => typeof localeSlugs?.[locale] === 'string' && localeSlugs[locale].trim())) {
+      continue;
+    }
+    const allLocalePrefixes = ROUTER_LOCALES.map((locale) => `/${localeSlugs[locale]}/`);
+    if (allLocalePrefixes.every((prefix) => registeredPrefixes.has(prefix))) {
+      registeredCantonArticleSections.add(entry.section);
+    }
   }
   const bySegment = new Map();
 
