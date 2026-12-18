@@ -98,7 +98,7 @@ describe('Workday Next dispatch guard', () => {
 
   it('blocks dispatch when the selected frame URL changes after arming', () => {
     const pageUrl = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/job/Zurich/Role_R-42/apply/applyManually';
-    const frameUrl = 'https://wd3.myworkdayjobs.com/Tenant/application?flow=1';
+    const frameUrl = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/application?flow=1';
     const { window, button, args, acknowledgements } = setup({ pageUrl, frameUrl });
     let pageClicks = 0;
     button.addEventListener('click', () => { pageClicks += 1; });
