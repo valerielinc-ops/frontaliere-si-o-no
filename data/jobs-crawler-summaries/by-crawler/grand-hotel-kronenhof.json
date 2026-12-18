@@ -1,178 +1,20 @@
 {
   "key": "grand-hotel-kronenhof",
   "label": "kronenhof",
-  "generatedAt": "2026-12-15T09:29:47.962Z",
-  "total": 2,
+  "generatedAt": "2026-12-18T22:59:35.956Z",
+  "total": 1,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 2,
-  "unchangedCount": 2,
-  "durationMs": 49147,
-  "avgDurationMs": 49147,
+  "removedCount": 1,
+  "unchangedCount": 1,
+  "durationMs": 1928,
+  "avgDurationMs": 1928,
   "durationHistory": [
-    49147
+    1928
   ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [
-    {
-      "title": "Executive Housekeeping Manager (m/w/d)",
-      "slug": "direttore-esecutivo-della-pulizia-m-f-d-grand-hotel-kronenhof-pontresina",
-      "url": "https://careers.kronenhof.com/en/vacancies/679",
-      "applyUrl": "https://careers.kronenhof.com/en/vacancies/679",
-      "company": "Grand Hotel Kronenhof",
-      "companyKey": "grand-hotel-kronenhof",
-      "companyDomain": "kronenhof.com",
-      "location": "Pontresina",
-      "addressLocality": "Pontresina",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "canton": "GR",
-      "country": "CH",
-      "category": "Turismo & Ospitalità",
-      "sector": "Hotellerie & Gastronomia",
-      "source": "kronenhof-dedicated-crawler",
-      "sourceLang": "en",
-      "postedDate": "",
-      "validThrough": "2027-01-07T21:35:09.543Z",
-      "contract": "permanent",
-      "employmentType": "full-time",
-      "contractType": "permanent",
-      "crawledAt": "2026-12-08T21:35:09.543Z",
-      "id": "grand-hotel-kronenhof-baadf787802a",
-      "salaryMin": 79000,
-      "salaryMax": 120000,
-      "currency": "CHF",
-      "streetAddress": "Via Maistra",
-      "postalCode": "7504",
-      "firstSeenAt": "2026-07-20T22:43:20.488Z",
-      "salarySource": "reported",
-      "datePosted": "",
-      "postingDateSource": "unknown",
-      "jobStartDate": "2026-11-01T00:00:00.000000Z",
-      "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://careers.kronenhof.com/en/vacancies/679",
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 23
-      }
-    },
-    {
-      "title": "Experienced Room Attendant (familiar with 5 Star Standards) - flexible start (m/w/d)",
-      "slug": "partecipante-zimmerdame-roomboy-inizia-ora-m-w-d-grand-hotel-kronenhof-pontresina",
-      "url": "https://careers.kronenhof.com/en/vacancies/680",
-      "applyUrl": "https://careers.kronenhof.com/en/vacancies/680",
-      "company": "Grand Hotel Kronenhof",
-      "companyKey": "grand-hotel-kronenhof",
-      "companyDomain": "kronenhof.com",
-      "location": "Pontresina",
-      "addressLocality": "Pontresina",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "canton": "GR",
-      "country": "CH",
-      "category": "Turismo & Ospitalità",
-      "sector": "Hotellerie & Gastronomia",
-      "source": "kronenhof-dedicated-crawler",
-      "sourceLang": "en",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "jobStartDate": "2026-07-15T00:00:00.000000Z",
-      "validThrough": "2027-01-17T21:35:09.543Z",
-      "contract": "seasonal",
-      "employmentType": "full-time",
-      "contractType": "seasonal",
-      "crawledAt": "2026-12-08T21:35:09.543Z",
-      "id": "grand-hotel-kronenhof-a6ff93eb4057",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "streetAddress": "Via Maistra",
-      "postalCode": "7504",
-      "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-19T21:28:42.473Z",
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
-  "unchangedJobs": [
-    {
-      "title": "Accountant (m/w/d)",
-      "slug": "contabile-m-w-d-kulm-hotel-st-moritz-st-moritz",
-      "url": "https://careers.kronenhof.com/en/vacancies/742",
-      "applyUrl": "https://careers.kronenhof.com/en/vacancies/742",
-      "company": "Kulm Hotel St. Moritz",
-      "companyKey": "grand-hotel-kronenhof",
-      "companyDomain": "kronenhof.com",
-      "location": "St. Moritz",
-      "addressLocality": "St. Moritz",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "canton": "GR",
-      "country": "CH",
-      "category": "Turismo & Ospitalità",
-      "sector": "Hotellerie & Gastronomia",
-      "source": "kronenhof-dedicated-crawler",
-      "sourceLang": "en",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "jobStartDate": "2027-01-01T00:00:00.000000Z",
-      "validThrough": "2027-03-07T09:28:59.305Z",
-      "contract": "permanent",
-      "employmentType": "full-time",
-      "contractType": "permanent",
-      "crawledAt": "2026-12-15T09:28:59.305Z",
-      "id": "grand-hotel-kronenhof-06be0a2da9b8",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "postalCode": "7500",
-      "streetAddress": "St. Moritz",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-06T21:30:20.729Z",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "contabile-m-w-d-kulm-hotel-st-moritz-st-moritz-a23082": "GR",
-          "accountant-m-w-d-kulm-hotel-st-moritz": "GR",
-          "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742": "GR"
-        },
-        "en": {
-          "accountant-m-w-d-kulm-hotel-st-moritz": "GR"
-        },
-        "de": {
-          "buchhalter-m-w-d-kulm-hotel-st-moritz-st-moritz-a23082": "GR",
-          "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742": "GR",
-          "accountant-m-w-d-kulm-hotel-st-moritz": "GR"
-        },
-        "fr": {
-          "comptable-m-w-d-kulm-hotel-st-moritz-st-moritz-a23082": "GR",
-          "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742": "GR",
-          "accountant-m-w-d-kulm-hotel-st-moritz": "GR"
-        }
-      },
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 23
-      }
-    },
     {
       "title": "Employee Kids Club (January - April) (m/w/d)",
       "slug": "employee-kids-club-gennaio-aprile-m-f-d-kulm-hotel-st-moritz-st-moritz",
@@ -237,5 +79,72 @@
       }
     }
   ],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "unchangedJobs": [
+    {
+      "title": "Accountant (m/w/d)",
+      "slug": "contabile-m-w-d-kulm-hotel-st-moritz-st-moritz",
+      "url": "https://careers.kronenhof.com/en/vacancies/742",
+      "applyUrl": "https://careers.kronenhof.com/en/vacancies/742",
+      "company": "Kulm Hotel St. Moritz",
+      "companyKey": "grand-hotel-kronenhof",
+      "companyDomain": "kronenhof.com",
+      "location": "St. Moritz",
+      "addressLocality": "St. Moritz",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "canton": "GR",
+      "country": "CH",
+      "category": "Turismo & Ospitalità",
+      "sector": "Hotellerie & Gastronomia",
+      "source": "kronenhof-dedicated-crawler",
+      "sourceLang": "en",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "jobStartDate": "2027-01-01T00:00:00.000000Z",
+      "validThrough": "2027-03-06T22:59:32.763Z",
+      "contract": "permanent",
+      "employmentType": "full-time",
+      "contractType": "permanent",
+      "crawledAt": "2026-12-18T22:59:32.763Z",
+      "id": "grand-hotel-kronenhof-06be0a2da9b8",
+      "salaryMin": 62000,
+      "salaryMax": 78000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "postalCode": "7500",
+      "streetAddress": "St. Moritz",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-06T21:30:20.729Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "contabile-m-w-d-kulm-hotel-st-moritz-st-moritz-a23082": "GR",
+          "accountant-m-w-d-kulm-hotel-st-moritz": "GR",
+          "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742": "GR"
+        },
+        "en": {
+          "accountant-m-w-d-kulm-hotel-st-moritz": "GR"
+        },
+        "de": {
+          "buchhalter-m-w-d-kulm-hotel-st-moritz-st-moritz-a23082": "GR",
+          "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742": "GR",
+          "accountant-m-w-d-kulm-hotel-st-moritz": "GR"
+        },
+        "fr": {
+          "comptable-m-w-d-kulm-hotel-st-moritz-st-moritz-a23082": "GR",
+          "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742": "GR",
+          "accountant-m-w-d-kulm-hotel-st-moritz": "GR"
+        }
+      },
+      "_qualityScore": 95,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 23
+      }
+    }
+  ],
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }
