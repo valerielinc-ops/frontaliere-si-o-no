@@ -272,6 +272,8 @@ describe('isGenericOffer', () => {
   it('falls back to slug for pipeline postings without matching title', () => {
     expect(isGenericOffer({ title: 'Neolaureati 2026', slug: 'candidatura-spontanea-neolaureati' })).toBe(true);
     expect(isGenericOffer({ title: 'Talent Pool', slug: 'talent-pool-engineering' })).toBe(true);
+    expect(isGenericOffer({ title: 'Careers', slug: 'talent-pool' })).toBe(true);
+    expect(isGenericOffer({ title: 'Software Engineer', slug: 'talent-pool' })).toBe(false);
   });
 
   it('does not flag real jobs by slug', () => {

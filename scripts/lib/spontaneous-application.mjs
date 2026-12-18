@@ -31,12 +31,14 @@ const employers = [...new Set(COMPANIES.map(({ name }) => name.toLowerCase()))]
   .map(escapeRegExpLiteral).join('|');
 
 const YEAR = /(?:19|20)\d{2}/;
-const GENERIC_LABEL = /(?:future\s+opportunities|opportunit[eé]s\s+futures|candidature\s+spontan[eé]e|initiativbewerbung|(?:general|open)\s+application)/;
+const GENERIC_APPLICATION = /(?:(?:spontan|initiativ|blind)\s*bewerbung|candidatura\s+spontanea|(?:candidature|postulation)\s+spontan[eé]e|(?:spontaneous|unsolicited|general|open)\s+application)/;
+const GENERIC_LABEL = String.raw`(?:(?:for\s+)?future\s+opportunities|opportunit[eé]s\s+futures|${GENERIC_APPLICATION.source})`;
 const GENDER_MARKER = /\([mfwdhx](?:\s*[/|*]\s*[mfwdhx]){1,3}\)/;
-const SEPARATOR = /(?:\s*[-–:|/]\s*|\s+)/;
-const METADATA = String.raw`(?:${SEPARATOR.source}(?:${YEAR.source}|${GENERIC_LABEL.source})|\s*${GENDER_MARKER.source})*`;
-const PREFIX = String.raw`(?:(?:${employers})(?:\s+${YEAR.source})?\s*[-–:|/]\s*)?`;
-const TALENT_POOL_TITLE = String.raw`^\s*${PREFIX}${TALENT_POOL.source}${METADATA}(?:${SEPARATOR.source}(?:${locations})${METADATA})?\s*$`;
+const TITLE_DELIMITER = /\s*[-–—:|/]\s*/;
+const SEPARATOR = String.raw`(?:${TITLE_DELIMITER.source}|\s+)`;
+const METADATA = String.raw`(?:${SEPARATOR}(?:${YEAR.source}|${GENERIC_LABEL})|\s*${GENDER_MARKER.source})*`;
+const PREFIX = String.raw`(?:(?:${employers})(?:\s+${YEAR.source})?${TITLE_DELIMITER.source})?(?:${GENERIC_APPLICATION.source}${TITLE_DELIMITER.source})?`;
+const TALENT_POOL_TITLE = String.raw`^\s*${PREFIX}${TALENT_POOL.source}${METADATA}(?:${SEPARATOR}(?:${locations})${METADATA})?\s*$`;
 
 // A named role in a pool title cannot be rescued by a trailing spontaneous label.
 const STANDALONE_APPLICATION = String.raw`^(?![\s\S]*\b${TALENT_POOL.source}\b)([\s\S]*?)(?:${SPONTANEOUS_APPLICATION_PHRASE_RE.source})`;

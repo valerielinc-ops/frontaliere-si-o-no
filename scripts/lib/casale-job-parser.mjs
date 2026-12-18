@@ -1,4 +1,5 @@
 import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
+import { isGenericVacancyTitle } from './prospector/production-title.mjs';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 /**
@@ -197,7 +198,7 @@ export function isGenericOffer(offer = {}) {
   if (isSpontaneousApplicationTitle(title) || GENERIC_OFFER_PATTERNS.some((re) => re.test(title))) return true;
   const slug = String(offer.slug || '').trim();
   if (slug && GENERIC_SLUG_PATTERNS.some((re) => re.test(slug))) return true;
-  return false;
+  return /(?:^|-)talent-pool(?:-|$)/i.test(slug) && isGenericVacancyTitle(title);
 }
 
 /**
