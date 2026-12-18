@@ -386,7 +386,21 @@ describe('Workers Observability query transport', () => {
           ? { events: { events: [] } }
           : { calculations: [{ aggregates: [{ value: 0, sampleInterval: 1 }], series: [] }] };
       },
-      samplingHistoryQuery: async () => ({ complete: true, blockers: [] }),
+      samplingHistoryQuery: async () => ({
+        schemaVersion: 1,
+        complete: true,
+        queryFrom: '2026-11-03T12:00:00.000Z',
+        windowFrom: '2026-12-03T12:00:00.000Z',
+        windowTo: '2026-12-10T12:00:00.000Z',
+        baselineAt: null,
+        baselineRate: null,
+        settingsMutations: 0,
+        versionUploads: 0,
+        deployments: 0,
+        blockers: [],
+        pages: 0,
+        records: 0,
+      }),
       parityQuery: async () => ({
         v1SubsetOfV2: true,
         paritySource: 'synthetic',
@@ -583,6 +597,30 @@ describe('Workers Observability query transport', () => {
       retryAfterMs: 60_000,
       failureKind: 'timeout',
     });
+  });
+
+  it.each([400, 401, 403])('does not retry a body timeout after HTTP %i headers', async (status) => {
+    let calls = 0;
+    const delays: number[] = [];
+    const error = await queryWorkersTelemetry(body(`nontransient-${status}`), {
+      accountId: 'synthetic-account', token: 'synthetic-token', deadlineAt: Date.now() + 1000,
+      attemptTimeoutMs: 10, maxAttempts: 4,
+      sleepImpl: async (ms) => { delays.push(ms); },
+      logger: () => {},
+      fetchImpl: async () => {
+        calls += 1;
+        return {
+          ok: false,
+          status,
+          headers: { get: () => null },
+          text: () => new Promise<string>(() => {}),
+        };
+      },
+    }).catch((caught) => caught as Error & { status?: unknown; failureKind?: unknown });
+
+    expect(error).toMatchObject({ name: 'WorkersTelemetryQueryError', status, failureKind: 'timeout' });
+    expect(calls).toBe(1);
+    expect(delays).toEqual([]);
   });
 });
 

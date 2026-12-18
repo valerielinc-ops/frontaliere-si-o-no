@@ -748,9 +748,9 @@ export async function queryWorkersTelemetry(body, options = {}) {
         nowMs: nowImpl(),
         capMs: Number.MAX_SAFE_INTEGER,
       });
-      retryable = isTransientTelemetryFailure(error)
-        || responseStatus === 429
-        || (responseStatus !== null && responseStatus >= 500 && responseStatus <= 599);
+      retryable = responseStatus === null
+        ? isTransientTelemetryFailure(error)
+        : responseStatus === 429 || (responseStatus >= 500 && responseStatus <= 599);
       failure = safeTelemetryError({ queryId, phase, attempt, status, retryAfterMs, bytesRead: null, failureKind });
       failure.failureKind = failureKind;
     }
