@@ -13,6 +13,7 @@ export function armWorkdayStepDispatchGuardInPage(button, {
   expectedFormId = '',
   expectedFormInstance = '',
   expectedUrl = '',
+  expectedFrameUrl = '',
   nextPattern = '',
   nextFlags = 'i',
   submitPattern = '',
@@ -25,7 +26,7 @@ export function armWorkdayStepDispatchGuardInPage(button, {
     || !expectedButtonId || !expectedDocumentInstance || !expectedControlInstance
     || !acknowledgementBindingName || !acknowledgementSecret
     || typeof view[acknowledgementBindingName] !== 'function'
-    || !expectedFormId || !expectedFormInstance || !expectedUrl) return fail('invalid_dispatch_binding');
+    || !expectedFormId || !expectedFormInstance || !expectedUrl || !expectedFrameUrl) return fail('invalid_dispatch_binding');
   let nextRe;
   let submitRe;
   try {
@@ -66,7 +67,7 @@ export function armWorkdayStepDispatchGuardInPage(button, {
   const liveBindingMatches = () => {
     if (!button.isConnected || button.ownerDocument !== document
       || String(document.__frontalierePortalDocumentInstance || '') !== expectedDocumentInstance
-      || String(view.location?.href || '') !== expectedUrl
+      || String(view.location?.href || '') !== expectedFrameUrl
       || !isUniqueIdOwner(expectedButtonId, button)
       || String(button.getAttribute('data-aa-id') || '') !== expectedButtonId
       || String(identityState?.nodes?.get(button) || '') !== expectedControlInstance
@@ -126,6 +127,7 @@ export function armWorkdayStepDispatchGuardInPage(button, {
           formId: expectedFormId,
           formInstance: expectedFormInstance,
           url: expectedUrl,
+          frameUrl: expectedFrameUrl,
           dispatchCount: 1,
         });
       } catch {

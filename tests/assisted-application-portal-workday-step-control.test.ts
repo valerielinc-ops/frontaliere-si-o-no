@@ -10,8 +10,8 @@ import {
 const url = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/job/Zurich/Role_R-42/apply/applyManually';
 let dom: JSDOM | null = null;
 
-function setup() {
-  dom = new JSDOM('<form data-aa-id="form-1"><button type="button" data-aa-id="button-1">Continue</button></form>', { url });
+function setup({ pageUrl = url, frameUrl = pageUrl }: { pageUrl?: string; frameUrl?: string } = {}) {
+  dom = new JSDOM('<form data-aa-id="form-1"><button type="button" data-aa-id="button-1">Continue</button></form>', { url: frameUrl });
   const { window } = dom;
   const form = window.document.querySelector('form')!;
   const button = window.document.querySelector('button')!;
@@ -29,7 +29,8 @@ function setup() {
     expectedControlInstance: 'control-button-1',
     expectedFormId: 'form-1',
     expectedFormInstance: 'control-form-1',
-    expectedUrl: url,
+    expectedUrl: pageUrl,
+    expectedFrameUrl: frameUrl,
     nextPattern: NEXT_RE.source,
     nextFlags: NEXT_RE.flags,
     submitPattern: SUBMIT_RE.source,
@@ -71,6 +72,41 @@ describe('Workday Next dispatch guard', () => {
     button.removeAttribute('data-clicked');
     dispatch(window, button, 'click');
     expect(button.getAttribute('data-clicked')).toBe('true');
+  });
+
+  it('allows a stable selected frame URL that differs from the top-level posting URL', () => {
+    const pageUrl = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/job/Zurich/Role_R-42/apply/applyManually';
+    const frameUrl = 'https://wd3.myworkdayjobs.com/Tenant/application?flow=1';
+    const { window, button, args, acknowledgements } = setup({ pageUrl, frameUrl });
+
+    expect(armWorkdayStepDispatchGuardInPage(button, args)).toMatchObject({ ok: true });
+    dispatch(window, button, 'pointerdown');
+    dispatch(window, button, 'mousedown');
+    dispatch(window, button, 'click');
+
+    expect(acknowledgements).toHaveLength(1);
+    expect(acknowledgements[0]).toMatchObject({ url: pageUrl, frameUrl, dispatchCount: 1 });
+    expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'dispatched', dispatchCount: 1 });
+    expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);
+  });
+
+  it('blocks dispatch when the selected frame URL changes after arming', () => {
+    const pageUrl = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/job/Zurich/Role_R-42/apply/applyManually';
+    const frameUrl = 'https://wd3.myworkdayjobs.com/Tenant/application?flow=1';
+    const { window, button, args, acknowledgements } = setup({ pageUrl, frameUrl });
+    let pageClicks = 0;
+    button.addEventListener('click', () => { pageClicks += 1; });
+
+    expect(armWorkdayStepDispatchGuardInPage(button, args)).toMatchObject({ ok: true });
+    window.history.pushState({}, '', '/Tenant/application?flow=2');
+    dispatch(window, button, 'pointerdown');
+    dispatch(window, button, 'mousedown');
+    dispatch(window, button, 'click');
+
+    expect(pageClicks).toBe(0);
+    expect(acknowledgements).toHaveLength(0);
+    expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'blocked', reason: 'dispatch_binding_changed', dispatchCount: 0 });
+    expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);
   });
 
   it('blocks when a classified Next changes to Submit during pointer dispatch', () => {
@@ -178,7 +214,8 @@ describe('Workday Next dispatch guard', () => {
       controlInstance: args.expectedControlInstance,
       formId: args.expectedFormId,
       formInstance: args.expectedFormInstance,
-      url,
+      url: args.expectedUrl,
+      frameUrl: args.expectedFrameUrl,
       dispatchCount: 1,
     });
     expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);

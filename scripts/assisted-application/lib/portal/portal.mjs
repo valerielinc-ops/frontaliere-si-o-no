@@ -3924,6 +3924,7 @@ async function workdayStepDispatchBinding(page) {
       || receipt?.formId !== pending.formId
       || receipt?.formInstance !== pending.formInstance
       || receipt?.url !== pending.url
+      || receipt?.frameUrl !== pending.frameUrl
       || receipt?.dispatchCount !== 1) return false;
     pending.acknowledged = true;
     pending.resolve(true);
@@ -3972,6 +3973,9 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
   if (!frame || typeof frame.locator !== 'function' || typeof frame.evaluate !== 'function') {
     throw unresolvedPreDispatchControlClick();
   }
+  let expectedFrameUrl = '';
+  try { expectedFrameUrl = String(frame.url() || ''); } catch { /* A frame without a verifiable URL cannot authorize a click. */ }
+  if (!expectedFrameUrl) throw unresolvedPreDispatchControlClick();
   const id = String(button.id);
   if (!/^[\w-]{1,80}$/u.test(id) || !/^[\w-]{1,80}$/u.test(String(button.formId))) {
     throw unresolvedPreDispatchControlClick();
@@ -3993,6 +3997,7 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
     formId: String(button.formId),
     formInstance: String(button.formInstance),
     url: expectedUrl,
+    frameUrl: expectedFrameUrl,
     acknowledged: false,
     resolve: acknowledge,
   };
@@ -4009,12 +4014,16 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
       expectedFormId: pending.formId,
       expectedFormInstance: pending.formInstance,
       expectedUrl,
+      expectedFrameUrl,
       nextPattern: NEXT_RE.source,
       nextFlags: NEXT_RE.flags,
       submitPattern: SUBMIT_RE.source,
       submitFlags: SUBMIT_RE.flags,
     }).catch(() => null);
     if (!armedResult?.ok) throw unresolvedPreDispatchControlClick();
+    if (String(page.url() || '') !== expectedUrl || String(frame.url() || '') !== expectedFrameUrl) {
+      throw unresolvedPreDispatchControlClick();
+    }
     try {
       await locator.click({ timeout: 6_000 });
     } catch { /* A capture-time acknowledgement decides whether dispatch occurred. */ }
