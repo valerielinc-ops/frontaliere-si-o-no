@@ -394,6 +394,40 @@ describe('Workers Observability query transport', () => {
     headers: { get: (name: string) => headers[name.toLowerCase()] ?? null },
     text: async () => JSON.stringify(json),
   });
+  const snapshotDependencies = (settingsPayload: unknown, now: number) => ({
+    telemetryQuery: async () => ({
+      calculations: [{ aggregates: [{ value: 0, sampleInterval: 1 }], series: [] }],
+      events: { events: [] },
+    }),
+    samplingHistoryQuery: async () => ({
+      schemaVersion: 1,
+      complete: true,
+      queryFrom: new Date(now - 37 * 864e5).toISOString(),
+      windowFrom: new Date(now - 7 * 864e5).toISOString(),
+      windowTo: new Date(now).toISOString(),
+      baselineAt: null,
+      baselineRate: null,
+      settingsMutations: 0,
+      versionUploads: 0,
+      deployments: 0,
+      blockers: [],
+      pages: 0,
+      records: 0,
+    }),
+    parityQuery: async () => ({
+      v1SubsetOfV2: true,
+      paritySource: 'synthetic',
+      buildId: 'synthetic',
+      checkedV1Slugs: 0,
+      mismatchCount: 0,
+      mismatches: [],
+    }),
+    settingsFetch: async () => ({
+      ok: true,
+      status: 200,
+      json: async () => settingsPayload,
+    }),
+  });
 
   it('forces every collected telemetry query to the Workers dataset and keeps the seven-day window', async () => {
     const now = Date.parse('2026-12-10T12:00:00.000Z');
@@ -462,6 +496,34 @@ describe('Workers Observability query transport', () => {
     if (!isDatasetRequestBody(sentBody)) throw new Error('Expected telemetry parameters with a dataset list');
     expect(sentBody.parameters.datasets).toEqual(['workers']);
     expect(result).toMatchObject({ statistics: { bytes_read: 123 } });
+  });
+
+  it.each([
+    ['null', null],
+    ['array', []],
+    ['missing success', {}],
+    ['non-boolean success', { success: 'true', result: { observability: {} } }],
+  ])('rejects malformed script-settings %s payloads', async (_label, settingsPayload) => {
+    const now = Date.now();
+    await expect(collectSnapshot(now, snapshotDependencies(settingsPayload, now)))
+      .rejects.toThrow('script-settings response schema invalid');
+  });
+
+  it.each([
+    ['missing result', { success: true }],
+    ['non-record result', { success: true, result: [] }],
+    ['non-record observability', { success: true, result: { observability: [] } }],
+    ['non-record logs', { success: true, result: { observability: { logs: [] } } }],
+  ])('keeps fail-closed defaults for %s', async (_label, settingsPayload) => {
+    const now = Date.now();
+    const snapshot = await collectSnapshot(
+      now,
+      snapshotDependencies(settingsPayload, now),
+    );
+
+    expect(snapshot.samplingRate).toBeNull();
+    expect(snapshot.redactQueryString).toBeUndefined();
+    expect(evaluateChecks(snapshot).find((check) => check.id === 'log-privacy-settings')?.failed).toBe(true);
   });
 
   it('honors Retry-After for 429 and retries within the shared deadline', async () => {

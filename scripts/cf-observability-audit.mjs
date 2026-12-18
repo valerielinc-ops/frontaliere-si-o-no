@@ -604,6 +604,11 @@ function safeTelemetryLabel(value, fallback) {
   return typeof value === 'string' && /^[a-zA-Z0-9._:-]{1,100}$/.test(value) ? value : fallback;
 }
 
+/** @param {unknown} value @returns {value is Record<string, unknown>} */
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
 function telemetryBytesRead(json) {
   const bytes = json?.result?.statistics?.bytes_read;
   return Number.isSafeInteger(bytes) && bytes >= 0 ? bytes : null;
@@ -1058,7 +1063,7 @@ const PATH = '$workers.event.path';
 
 /**
  * @param {number} [now]
- * @param {{telemetryQuery?: typeof queryWorkersTelemetry, samplingHistoryQuery?: typeof collectSamplingHistory, parityQuery?: typeof collectJobCanonParity, settingsFetch?: (url:string, init?:RequestInit)=>Promise<{ok:boolean, status:number, json:()=>Promise<any>}>}} [dependencies]
+ * @param {{telemetryQuery?: typeof queryWorkersTelemetry, samplingHistoryQuery?: typeof collectSamplingHistory, parityQuery?: typeof collectJobCanonParity, settingsFetch?: (url:string, init?:RequestInit)=>Promise<{ok:boolean, status:number, json:()=>Promise<unknown>}>}} [dependencies]
  */
 export async function collectSnapshot(now = Date.now(), dependencies = {}) {
   const {
@@ -1171,8 +1176,14 @@ export async function collectSnapshot(now = Date.now(), dependencies = {}) {
     { headers: { Authorization: `Bearer ${process.env.CF_API_TOKEN}` } },
   );
   const settings = await settingsRes.json();
-  if (!settingsRes.ok || settings.success === false) throw new Error(`script-settings HTTP ${settingsRes.status}`);
-  const observability = settings.result?.observability ?? {};
+  if (!settingsRes.ok) throw new Error(`script-settings HTTP ${settingsRes.status}`);
+  if (!isRecord(settings) || typeof settings.success !== 'boolean') {
+    throw new Error('script-settings response schema invalid');
+  }
+  if (settings.success === false) throw new Error(`script-settings HTTP ${settingsRes.status}`);
+  const result = isRecord(settings.result) ? settings.result : {};
+  const observability = isRecord(result.observability) ? result.observability : {};
+  const observabilityLogs = isRecord(observability.logs) ? observability.logs : {};
 
   const { total, requestProfileEvents } = await countInvocationEvents(count);
   return {
@@ -1204,8 +1215,8 @@ export async function collectSnapshot(now = Date.now(), dependencies = {}) {
     googlebotTotal: await count(filter(USER_AGENT, 'includes', 'Googlebot')),
     googlebot301: await count(filter(USER_AGENT, 'includes', 'Googlebot'), filter(STATUS, 'eq', 301, 'number')),
     avgEventBytes: sizes.length ? sizes.reduce((sum, size) => sum + size, 0) / sizes.length : 0,
-    samplingRate: Number.isFinite(observability.logs?.head_sampling_rate)
-      ? observability.logs.head_sampling_rate
+    samplingRate: Number.isFinite(observabilityLogs.head_sampling_rate)
+      ? observabilityLogs.head_sampling_rate
       : null,
     redactQueryString: observability.redact_query_string,
   };
