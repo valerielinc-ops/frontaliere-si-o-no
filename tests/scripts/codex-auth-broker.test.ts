@@ -1104,14 +1104,14 @@ describe('Codex auth broker request profiles', () => {
     for (const root of roots.splice(0)) fs.rmSync(root, { recursive: true, force: true });
   });
 
-  async function startArgvBroker() {
+  async function startArgvBroker(extraArgs: string[] = []) {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'codex-auth-broker-profile-'));
     fs.chmodSync(root, 0o700);
     roots.push(root);
     const socketPath = path.join(root, 'auth.sock');
     const prefix = codexPrefix(root);
     const fakeCodex = writeArgvCodex(prefix);
-    const child = spawn(process.execPath, [brokerPath, '--socket', socketPath, '--ttl-ms', '10000', ...codexAttestationArgs(fakeCodex, prefix)], {
+    const child = spawn(process.execPath, [brokerPath, '--socket', socketPath, '--ttl-ms', '10000', ...extraArgs, ...codexAttestationArgs(fakeCodex, prefix)], {
       stdio: ['pipe', 'ignore', 'pipe'],
       env: { PATH: process.env.PATH || '/usr/bin:/bin' },
     });
@@ -1152,6 +1152,25 @@ describe('Codex auth broker request profiles', () => {
     const socketPath = await startArgvBroker();
     const response = await request(socketPath, { op: 'exec', prompt: 'x', timeoutMs: 5000, schema: null, profile: 'root' });
     expect(response).toEqual({ ok: false, error: 'invalid profile' });
+  });
+
+  it('passes the configured high effort to codex exec', async () => {
+    const socketPath = await startArgvBroker(['--effort', 'high']);
+    const response = await request(socketPath, { op: 'exec', prompt: 'translate', timeoutMs: 5000, schema: null, profile: 'function' });
+    expect(response).toMatchObject({ ok: true });
+    const { argv } = JSON.parse(String(response.result));
+    const effortIndex = argv.indexOf('model_reasoning_effort=high');
+    expect(effortIndex).toBeGreaterThan(0);
+    expect(argv[effortIndex - 1]).toBe('-c');
+  });
+
+  it('rejects unsupported effort at startup without a credential', () => {
+    const result = spawnSync(process.execPath, [brokerPath, '--socket', path.join(os.tmpdir(), 'unused-auth.sock'), '--effort', 'low'], {
+      encoding: 'utf8',
+      timeout: 5000,
+    });
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain('Codex auth broker effort must be high or max');
   });
 });
 
