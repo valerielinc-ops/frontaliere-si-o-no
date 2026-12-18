@@ -91,6 +91,10 @@ async function scriptForArticle({ deps, day, todayIso, now, log }) {
   const candidates = await deps.article.candidates(day);
   if (!candidates?.length) throw new Error(`nessun dato GA4 per ${day}: nessun articolo candidato`);
   const recent = usedSources(deps, 'article', now, day);
+  for (const slug of (await deps.article.superseded?.(todayIso)) ?? []) recent.add(slug);
+  const remember = async (list) => {
+    if (list?.length) await deps.article.rememberSuperseded?.(list, todayIso);
+  };
   const result = await buildArticleScript({
     candidates,
     recent,
@@ -104,7 +108,11 @@ async function scriptForArticle({ deps, day, todayIso, now, log }) {
     // the day's ceiling of model calls (writer + reviewer); absent = the default of buildArticleScript
     maxModelCalls: deps.article.maxModelCalls,
     log,
+  }).catch(async (error) => {
+    await remember(error.superseded);
+    throw error;
   });
+  await remember(result.superseded);
   const pick = result.pick;
   return {
     script: result.script,

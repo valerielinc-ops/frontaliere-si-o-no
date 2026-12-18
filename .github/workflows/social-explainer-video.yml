@@ -9,6 +9,7 @@ run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.loop_clock != '
 #
 # CADENCE — the external loop clock entry site-social-video-cadence runs
 # daily at 08:25 UTC: border + article on Monday, article + job otherwise.
+# The entry site-social-video-recover retries missed content at 12:40 UTC.
 # The three native crons remain an idempotent safety net. The Monday 07:05
 # cron builds only the border, and each pass skips queued or published content.
 #
