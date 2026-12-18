@@ -113,6 +113,9 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
       const controlId = /^\[data-aa-id="([^"]+)"\]$/.exec(selector)?.[1] || '';
       const field = options.accounts && state.snapshot.fields.find((item: any) => item.id === controlId);
       return {
+        evaluate: async (fn: Function, argument: any) => fn.name === 'armWorkdayStepDispatchGuardInPage'
+          ? { ok: true }
+          : { ok: true, contractJson: JSON.stringify(argument) },
         count: async () => [...(state.snapshot.buttons || []), ...(state.snapshot.links || []), ...(state.snapshot.fields || [])]
           .filter((candidate: any) => candidate.id === controlId).length,
         first: () => ({

@@ -100,9 +100,24 @@ function sameGravityForm(one, other) {
 }
 
 /** The same posting-bound final-review test is shared by the runner and encrypted-evidence repair. */
-export function finalReviewStageChecks(snapshot, { url = snapshot?.url, applyUrl, sourceProtocol = null } = {}) {
+export function finalReviewStageChecks(snapshot, {
+  url = snapshot?.url,
+  applyUrl,
+  postingUrl = '',
+  sourceProtocol = null,
+  workdayStepContinuity = null,
+} = {}) {
+  const routeKey = workdayRouteContinuityKey(url);
+  const applyRouteKey = workdayRouteContinuityKey(applyUrl);
+  const postingRouteKey = workdayRouteContinuityKey(postingUrl);
+  const workdayContinuityBound = isWorkdayTenantUrl(applyUrl)
+    && workdayStepContinuity?.version === 1
+    && Boolean(routeKey && routeKey === workdayStepContinuity.routeKey
+      && applyRouteKey && applyRouteKey === workdayStepContinuity.applyRouteKey
+      && postingRouteKey && postingRouteKey === workdayStepContinuity.postingRouteKey
+      && selectedWorkdayPostingMatches(postingUrl, workdayJobRoute(url)));
   return {
-    routeBound: Boolean(boundRoute(url, applyUrl, sourceProtocol)),
+    routeBound: Boolean(workdayContinuityBound || boundRoute(url, applyUrl, sourceProtocol)),
     reviewInstructions: REVIEW_INSTRUCTIONS_RE.test(String(snapshot?.text || '')),
   };
 }
@@ -319,7 +334,9 @@ function workdayApplicationFormSurface(snapshot, {
     if (!nextKey || nextKey !== workdayStepContinuity.formKey) return { continuityFailed: true };
     const formFields = fields.filter(field => workdayApplicationFormOwnerKey(field) === nextKey);
     if (formFields.length) return { finalSubmission: true, control: submitControl };
-    const finalReview = Object.values(finalReviewStageChecks(snapshot, { url, applyUrl, sourceProtocol })).every(Boolean);
+    const finalReview = Object.values(finalReviewStageChecks(snapshot, {
+      url, applyUrl, postingUrl, sourceProtocol, workdayStepContinuity,
+    })).every(Boolean);
     return finalReview
       ? { finalReviewSubmission: true, control: submitControl }
       : { continuityFailed: true };
