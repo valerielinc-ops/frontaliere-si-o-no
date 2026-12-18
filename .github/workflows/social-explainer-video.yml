@@ -1,4 +1,5 @@
 name: Social Explainer Video
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.loop_clock != '' && format('Social Explainer Video [loop-clock {0}]', inputs.loop_clock) || 'Social Explainer Video' }}
 
 # Explainer videos for Instagram (Reel) and TikTok, in place of the slide
 # carousels and Reels (scripts/post-social-explainer.mjs). Each content is built
@@ -6,14 +7,11 @@ name: Social Explainer Video
 # (scripts/social-robot/), which keeps its own caps: 2 posts a day per platform,
 # 1 per run, windows 11:30 and 18:30 Zurich.
 #
-# CADENCE — identical to the slide posters this replaces, on both platforms:
-#   every day but Monday   article + job            (08:20 UTC)
-#   Monday                 border (07:05) + article (08:20)
-# The Monday 07:05 cron builds the border video alone, as the weekly carousel
-# did; the daily cron then finds it queued and builds only the article. The
-# third cron is the RECOVERY pass: the very same command, a no-op for every
-# content that is already queued or published, a retry for one that is not
-# (GitHub's crons are often hours late and a failed run must not cost a day).
+# CADENCE — the external loop clock entry site-social-video-cadence runs
+# daily at 08:25 UTC: border + article on Monday, article + job otherwise.
+# The entry site-social-video-recover retries missed content at 12:40 UTC.
+# The three native crons remain an idempotent safety net. The Monday 07:05
+# cron builds only the border, and each pass skips queued or published content.
 #
 # THE SWITCH is Remote Config SOCIAL_EXPLAINER_MODE (off | dry | live, default
 # off), see scripts/lib/social-explainer-mode.mjs:
@@ -52,6 +50,11 @@ on:
         default: 'true'
         type: choice
         options: ['true', 'false']
+      loop_clock:
+        description: 'Set only by the Cloud Scheduler loop clock (entry id @ slot)'
+        required: false
+        default: ''
+        type: string
 
 concurrency:
   group: social-explainer-video
@@ -76,6 +79,7 @@ jobs:
       ONLY: ${{ github.event.inputs.only || (github.event.schedule == '5 7 * * 1' && 'border' || '') }}
       REPORT_DATE: ${{ github.event.inputs.date || '' }}
       DISPATCH_DRY_RUN: ${{ github.event.inputs.dry_run || '' }}
+      LOOP_CLOCK: ${{ github.event.inputs.loop_clock || '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

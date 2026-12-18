@@ -134,7 +134,8 @@ jobs:
           fi
           git commit -m "chore: weekly profession keyword opportunities refresh"
           bash scripts/lib/git-push-with-retry.sh \
-            --regenerate-cmd "node scripts/profession-keyword-opportunities.mjs --window-days=\"\$INPUT_WINDOW_DAYS\" --markdown-out=/tmp/profession-opportunities.md && git add data/profession-keyword-opportunities.json"
+            --regenerate-cmd "node scripts/profession-keyword-opportunities.mjs --window-days=\"\$INPUT_WINDOW_DAYS\" --markdown-out=/tmp/profession-opportunities.md && git add data/profession-keyword-opportunities.json" \
+            --regenerate-after-rebase
 
       - name: Open/update dedup issue with top opportunities
         env:

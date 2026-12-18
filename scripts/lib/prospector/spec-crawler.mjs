@@ -2896,37 +2896,45 @@ export async function collectSpecListingRows(spec, runtime, validateUrl) {
  * }>>}
  */
 export async function runSpecInProduction(spec, runtime = {}) {
-  // Opt-in anti-bot ladder (antibot-fetch.mjs): a member whose spec names a rung
-  // gets it as the browser transport, ahead of the plain browser rescue.
-  if (antiBotStepFor(spec) && typeof runtime.browserFetchImpl !== 'function') {
-    // The member's own rung replaces the third-party clean-IP proxy: sending the
-    // same blocked request through Jina first only teaches the source's WAF to
-    // distrust the egress before the browser asks.
-    runtime = { ...runtime, browserFetchImpl: antiBotFetchImplForSpec(spec), disableWafProxy: true };
-  }
-  if (spec.browserRescue === true && typeof runtime.browserFetchImpl !== 'function') {
-    runtime = { ...runtime, browserFetchImpl: fetchHtmlViaBrowser };
-  }
   const fetchReceipt = createCrawlerFetchReceipt(spec);
   let receiptCapturePhase = 'listing';
   const previousPageFetched = runtime.onPageFetched;
   const previousPageFetchFailed = runtime.onPageFetchFailed;
-  runtime = {
-    ...runtime,
-    onPageFetched(page, requestedUrl) {
-      recordCrawlerFetchReceiptPage(fetchReceipt, page, requestedUrl, receiptCapturePhase);
-      if (typeof previousPageFetched === 'function') return previousPageFetched(page, requestedUrl);
-      return undefined;
-    },
-    onPageFetchFailed(page, requestedUrl) {
-      recordCrawlerFetchReceiptPage(fetchReceipt, page, requestedUrl, receiptCapturePhase);
-      if (typeof previousPageFetchFailed === 'function') return previousPageFetchFailed(page, requestedUrl);
-      return undefined;
-    },
-  };
-  const validateUrl = createSpecUrlPolicy(spec, { lookupImpl: runtime.lookupImpl || dnsLookup });
+  let ownedAntiBotFetchImpl = null;
+  let validateUrl = null;
   let rows = null;
   try {
+    // Opt-in anti-bot ladder (antibot-fetch.mjs): a member whose spec names a
+    // rung gets this invocation-owned transport, ahead of the plain browser
+    // rescue. Never take ownership of a callback supplied by the caller.
+    if (antiBotStepFor(spec) && typeof runtime.browserFetchImpl !== 'function') {
+      // The member's own rung replaces the third-party clean-IP proxy: sending
+      // the same blocked request through Jina first only teaches the source's
+      // WAF to distrust the egress before the browser asks.
+      ownedAntiBotFetchImpl = antiBotFetchImplForSpec(spec);
+      runtime = {
+        ...runtime,
+        browserFetchImpl: ownedAntiBotFetchImpl,
+        disableWafProxy: true,
+      };
+    }
+    if (spec.browserRescue === true && typeof runtime.browserFetchImpl !== 'function') {
+      runtime = { ...runtime, browserFetchImpl: fetchHtmlViaBrowser };
+    }
+    runtime = {
+      ...runtime,
+      onPageFetched(page, requestedUrl) {
+        recordCrawlerFetchReceiptPage(fetchReceipt, page, requestedUrl, receiptCapturePhase);
+        if (typeof previousPageFetched === 'function') return previousPageFetched(page, requestedUrl);
+        return undefined;
+      },
+      onPageFetchFailed(page, requestedUrl) {
+        recordCrawlerFetchReceiptPage(fetchReceipt, page, requestedUrl, receiptCapturePhase);
+        if (typeof previousPageFetchFailed === 'function') return previousPageFetchFailed(page, requestedUrl);
+        return undefined;
+      },
+    };
+    validateUrl = createSpecUrlPolicy(spec, { lookupImpl: runtime.lookupImpl || dnsLookup });
     receiptCapturePhase = 'listing';
     rows = await collectSpecListingRows(spec, runtime, validateUrl);
     fetchReceipt.listingCompletion = rows.listingCompletion;
@@ -3495,7 +3503,12 @@ export async function runSpecInProduction(spec, runtime = {}) {
     throw attachSpecFetchReceipt(error, receipt);
   } finally {
     try {
-      await validateUrl.dispatcher.close();
+      await ownedAntiBotFetchImpl?.close?.();
+    } catch (error) {
+      console.warn(`[prospector:${spec.companyKey}] anti-bot fetcher cleanup failed:`, error);
+    }
+    try {
+      await validateUrl?.dispatcher?.close?.();
     } catch (error) {
       console.warn(`[prospector:${spec.companyKey}] dispatcher cleanup failed:`, error);
     }

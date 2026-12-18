@@ -205,12 +205,12 @@
     },
     {
       "id": "bms-building-7b793014fd92",
-      "slug": "kundenberatung-aussendienst-baustoffe-w-m-d-100-bms-building-ch",
+      "slug": "consulenza-clienti-sul-campo-per-materiali-da-costruzione-m-f-d-100-bms-building-materials-rumlang",
       "slugByLocale": {
         "de": "kundenberatung-aussendienst-baustoffe-w-m-d-100-bms-building-ch",
-        "it": "kundenberatung-aussendienst-baustoffe-w-m-d-100-bms-building-ch",
-        "en": "kundenberatung-aussendienst-baustoffe-w-m-d-100-bms-building-ch",
-        "fr": "kundenberatung-aussendienst-baustoffe-w-m-d-100-bms-building-ch"
+        "it": "consulenza-clienti-sul-campo-per-materiali-da-costruzione-m-f-d-100-bms-building-materials-rumlang",
+        "en": "customer-advisor-field-sales-building-materials-m-f-d-100-bms-building-materials-rumlang",
+        "fr": "conseiller-ere-clientele-itinerant-e-en-materiaux-de-construction-h-f-d-100-bms-building-materials-rumlang"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -306,13 +306,16 @@
           "projektleiter-m-w-d-bms-building-materials-reinach",
           "projektleiter-w-m-d-bms-building-materials-reinach",
           "projektleiter-m-j-bms-building-materials-reinach",
-          "servizio-del-cliente-materiali-di-costruzione-del-servizio-m-f-d-100-bms-building-materials-rumlang"
+          "servizio-del-cliente-materiali-di-costruzione-del-servizio-m-f-d-100-bms-building-materials-rumlang",
+          "kundenberatung-aussendienst-baustoffe-w-m-d-100-bms-building-ch"
         ],
         "en": [
-          "customer-service-field-service-building-materials-m-f-d-100-bms-building-materials-rumlang"
+          "customer-service-field-service-building-materials-m-f-d-100-bms-building-materials-rumlang",
+          "kundenberatung-aussendienst-baustoffe-w-m-d-100-bms-building-ch"
         ],
         "fr": [
-          "service-a-la-clientele-service-local-materiaux-de-batiment-h-f-d-100-bms-building-materials-rumlang"
+          "service-a-la-clientele-service-local-materiaux-de-batiment-h-f-d-100-bms-building-materials-rumlang",
+          "kundenberatung-aussendienst-baustoffe-w-m-d-100-bms-building-ch"
         ]
       },
       "salaryMin": 73500,
@@ -337,12 +340,12 @@
     },
     {
       "id": "bms-building-a4cf3383a318",
-      "slug": "sachbearbeitung-servizio-interno-rohbau-m-w-d-100-bms-building-materials-hunzenschwil",
+      "slug": "impiegato-a-back-office-nel-settore-dell-edilizia-al-grezzo-m-f-d-100-bms-building-materials-hunzenschwil",
       "slugByLocale": {
         "de": "sachbearbeitung-innendienst-rohbau-w-m-d-100-bms-building-ch",
-        "it": "sachbearbeitung-servizio-interno-rohbau-m-w-d-100-bms-building-materials-hunzenschwil",
-        "en": "sachbearbeitung-innendienst-rohbau-w-m-d-100-bms-building-ch",
-        "fr": "sachbearbeitung-innendienst-rohbau-w-m-d-100-bms-building-ch"
+        "it": "impiegato-a-back-office-nel-settore-dell-edilizia-al-grezzo-m-f-d-100-bms-building-materials-hunzenschwil",
+        "en": "office-administrator-structural-construction-m-f-d-100-bms-building-materials-hunzenschwil",
+        "fr": "gestionnaire-administratif-au-service-interne-gros-uvre-h-f-d-100-bms-building-materials-hunzenschwil"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -421,11 +424,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sachbearbeitung-innendienst-rohbau-w-m-d-100-bms-building-ch",
+          "sachbearbeitung-servizio-interno-rohbau-m-w-d-100-bms-building-materials-hunzenschwil"
+        ],
+        "en": [
+          "sachbearbeitung-innendienst-rohbau-w-m-d-100-bms-building-ch"
+        ],
+        "fr": [
           "sachbearbeitung-innendienst-rohbau-w-m-d-100-bms-building-ch"
         ]
       },
       "previousSlugs": [
-        "sachbearbeitung-innendienst-rohbau-w-m-d-100-bms-building-ch"
+        "sachbearbeitung-innendienst-rohbau-w-m-d-100-bms-building-ch",
+        "sachbearbeitung-servizio-interno-rohbau-m-w-d-100-bms-building-materials-hunzenschwil"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -454,7 +465,7 @@
         "fr": "sales-manager-customer-care-technique-du-batiment-100-f-h-d-bms-building-ch",
         "it": "sales-manager-customer-care-technique-du-batiment-100-f-h-d-bms-building-ch",
         "en": "sales-manager-customer-care-technique-du-batiment-100-f-h-d-bms-building-ch",
-        "de": "sales-manager-customer-care-technique-du-batiment-100-f-h-d-bms-building-ch"
+        "de": "vertriebsmanager-in-kundenbetreuung-gebaudetechnik-100-m-w-d-bms-building-materials-saint-legier-la-chiesaz"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -553,16 +564,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T01:28:10.652Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-06T21:14:21.324Z"
+      "firstSeenAt": "2026-10-06T21:14:21.324Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "sales-manager-customer-care-technique-du-batiment-100-f-h-d-bms-building-ch"
+        ]
+      }
     },
     {
       "id": "bms-building-8c0eabf9e867",
-      "slug": "logistiker-m-w-d-100-bms-building-materials-kerzers",
+      "slug": "addetto-alla-logistica-m-f-d-100-bms-building-materials-kerzers",
       "slugByLocale": {
         "de": "logistiker-w-m-d-100-bms-building-ch",
-        "it": "logistiker-m-w-d-100-bms-building-materials-kerzers",
-        "en": "logistiker-w-m-d-100-bms-building-ch",
-        "fr": "logistiker-w-m-d-100-bms-building-ch"
+        "it": "addetto-alla-logistica-m-f-d-100-bms-building-materials-kerzers",
+        "en": "logistics-specialist-m-f-d-100-bms-building-materials-kerzers",
+        "fr": "logisticien-h-f-d-100-bms-building-materials-kerzers"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -641,11 +657,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "logistiker-w-m-d-100-bms-building-ch",
+          "logistiker-m-w-d-100-bms-building-materials-kerzers"
+        ],
+        "en": [
+          "logistiker-w-m-d-100-bms-building-ch"
+        ],
+        "fr": [
           "logistiker-w-m-d-100-bms-building-ch"
         ]
       },
       "previousSlugs": [
-        "logistiker-w-m-d-100-bms-building-ch"
+        "logistiker-w-m-d-100-bms-building-ch",
+        "logistiker-m-w-d-100-bms-building-materials-kerzers"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -669,12 +693,12 @@
     },
     {
       "id": "bms-building-57951d40344a",
-      "slug": "logistiker-m-w-d-100-bms-building-materials-arbon",
+      "slug": "addetto-alla-logistica-m-f-d-100-bms-building-materials-arbon",
       "slugByLocale": {
         "de": "logistiker-w-m-d-100-bms-building-ch",
-        "it": "logistiker-m-w-d-100-bms-building-materials-arbon",
-        "en": "logistiker-w-m-d-100-bms-building-ch-2",
-        "fr": "logistiker-w-m-d-100-bms-building-ch-2"
+        "it": "addetto-alla-logistica-m-f-d-100-bms-building-materials-arbon",
+        "en": "logistics-specialist-m-f-d-100-bms-building-materials-arbon",
+        "fr": "logisticien-h-f-d-100-bms-building-materials-arbon"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -755,11 +779,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "logistiker-w-m-d-100-bms-building-ch-2",
+          "logistiker-m-w-d-100-bms-building-materials-arbon"
+        ],
+        "en": [
+          "logistiker-w-m-d-100-bms-building-ch-2"
+        ],
+        "fr": [
           "logistiker-w-m-d-100-bms-building-ch-2"
         ]
       },
       "previousSlugs": [
-        "logistiker-w-m-d-100-bms-building-ch-2"
+        "logistiker-w-m-d-100-bms-building-ch-2",
+        "logistiker-m-w-d-100-bms-building-materials-arbon"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -1113,12 +1145,12 @@
     },
     {
       "id": "bms-building-c2e585015c33",
-      "slug": "conseiller-de-vente-shop-technique-du-batiment-sanitaire-a-100-f-h-d-bms-building-ch",
+      "slug": "consulente-di-vendita-shop-tecnica-per-l-edilizia-e-il-settore-sanitario-al-100-m-f-d-bms-building-materials-sierre",
       "slugByLocale": {
         "fr": "conseiller-de-vente-shop-technique-du-batiment-sanitaire-a-100-f-h-d-bms-building-ch",
-        "it": "conseiller-de-vente-shop-technique-du-batiment-sanitaire-a-100-f-h-d-bms-building-ch",
-        "en": "conseiller-de-vente-shop-technique-du-batiment-sanitaire-a-100-f-h-d-bms-building-ch",
-        "de": "conseiller-de-vente-shop-technique-du-batiment-sanitaire-a-100-f-h-d-bms-building-ch"
+        "it": "consulente-di-vendita-shop-tecnica-per-l-edilizia-e-il-settore-sanitario-al-100-m-f-d-bms-building-materials-sierre",
+        "en": "sales-advisor-building-technology-sanitary-shop-100-m-f-d-bms-building-materials-sierre",
+        "de": "verkaufsberater-im-shop-gebaudetechnik-sanitar-100-m-w-d-bms-building-materials-sierre"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -1213,16 +1245,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T01:28:01.855Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-11T13:34:29.028Z"
+      "firstSeenAt": "2026-09-11T13:34:29.028Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-de-vente-shop-technique-du-batiment-sanitaire-a-100-f-h-d-bms-building-ch"
+        ],
+        "en": [
+          "conseiller-de-vente-shop-technique-du-batiment-sanitaire-a-100-f-h-d-bms-building-ch"
+        ],
+        "de": [
+          "conseiller-de-vente-shop-technique-du-batiment-sanitaire-a-100-f-h-d-bms-building-ch"
+        ]
+      }
     },
     {
       "id": "bms-building-65bea89f79d4",
-      "slug": "fachberatung-ausstellung-sanitar-e-platten-m-w-d-100-bms-building-materials-winterthur",
+      "slug": "consulente-specializzato-a-per-showroom-di-sanitari-e-piastrelle-m-f-d-100-bms-building-materials-winterthur",
       "slugByLocale": {
         "de": "fachberatung-ausstellung-sanitar-und-platten-w-m-d-100-bms-building-ch",
-        "it": "fachberatung-ausstellung-sanitar-e-platten-m-w-d-100-bms-building-materials-winterthur",
-        "en": "fachberatung-ausstellung-sanitar-und-platten-w-m-d-100-bms-building-ch",
-        "fr": "fachberatung-ausstellung-sanitar-und-platten-w-m-d-100-bms-building-ch"
+        "it": "consulente-specializzato-a-per-showroom-di-sanitari-e-piastrelle-m-f-d-100-bms-building-materials-winterthur",
+        "en": "showroom-consultant-for-sanitary-products-and-tiles-m-f-d-100-bms-building-materials-winterthur",
+        "fr": "conseil-specialise-en-exposition-sanitaire-et-carrelage-h-f-d-100-bms-building-materials-winterthur"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -1303,11 +1346,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "fachberatung-ausstellung-sanitar-und-platten-w-m-d-100-bms-building-ch",
+          "fachberatung-ausstellung-sanitar-e-platten-m-w-d-100-bms-building-materials-winterthur"
+        ],
+        "en": [
+          "fachberatung-ausstellung-sanitar-und-platten-w-m-d-100-bms-building-ch"
+        ],
+        "fr": [
           "fachberatung-ausstellung-sanitar-und-platten-w-m-d-100-bms-building-ch"
         ]
       },
       "previousSlugs": [
-        "fachberatung-ausstellung-sanitar-und-platten-w-m-d-100-bms-building-ch"
+        "fachberatung-ausstellung-sanitar-und-platten-w-m-d-100-bms-building-ch",
+        "fachberatung-ausstellung-sanitar-e-platten-m-w-d-100-bms-building-materials-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -1441,8 +1492,8 @@
       "slugByLocale": {
         "de": "fachberatung-ausstellung-sanitar-und-platten-w-m-d-100-bms-building-ch",
         "it": "fachberatung-ausstellung-sanitar-e-platten-m-w-d-100-bms-building-materials-st-gallen",
-        "en": "fachberatung-ausstellung-sanitar-und-platten-w-m-d-100-bms-building-ch-2",
-        "fr": "fachberatung-ausstellung-sanitar-und-platten-w-m-d-100-bms-building-ch-2"
+        "en": "showroom-consultant-for-sanitary-products-and-tiles-m-f-d-100-bms-building-materials-st-gallen",
+        "fr": "conseil-specialise-en-exposition-sanitaire-et-carrelage-h-f-d-100-bms-building-materials-st-gallen"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -1521,6 +1572,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "fachberatung-ausstellung-sanitar-und-platten-w-m-d-100-bms-building-ch-2"
+        ],
+        "en": [
+          "fachberatung-ausstellung-sanitar-und-platten-w-m-d-100-bms-building-ch-2"
+        ],
+        "fr": [
           "fachberatung-ausstellung-sanitar-und-platten-w-m-d-100-bms-building-ch-2"
         ]
       },
@@ -1653,12 +1710,12 @@
     },
     {
       "id": "bms-building-be90a75b6331",
-      "slug": "kundenberatung-im-baubedarf-shop-w-m-d-100-bms-building-ch",
+      "slug": "consulenza-clienti-nel-negozio-di-materiali-edili-m-f-d-100-bms-building-materials-langenthal",
       "slugByLocale": {
         "de": "kundenberatung-im-baubedarf-shop-w-m-d-100-bms-building-ch",
-        "it": "kundenberatung-im-baubedarf-shop-w-m-d-100-bms-building-ch",
-        "en": "kundenberatung-im-baubedarf-shop-w-m-d-100-bms-building-ch",
-        "fr": "kundenberatung-im-baubedarf-shop-w-m-d-100-bms-building-ch"
+        "it": "consulenza-clienti-nel-negozio-di-materiali-edili-m-f-d-100-bms-building-materials-langenthal",
+        "en": "customer-advisor-building-supplies-shop-m-f-d-100-bms-building-materials-langenthal",
+        "fr": "conseil-a-la-clientele-dans-le-magasin-de-materiaux-de-construction-h-f-d-100-bms-building-materials-langenthal"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -1757,7 +1814,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T01:27:54.442Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-02T21:27:19.602Z"
+      "firstSeenAt": "2026-11-02T21:27:19.602Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberatung-im-baubedarf-shop-w-m-d-100-bms-building-ch"
+        ],
+        "en": [
+          "kundenberatung-im-baubedarf-shop-w-m-d-100-bms-building-ch"
+        ],
+        "fr": [
+          "kundenberatung-im-baubedarf-shop-w-m-d-100-bms-building-ch"
+        ]
+      }
     },
     {
       "id": "bms-building-53803172a495",
@@ -4774,7 +4842,6 @@
         ]
       },
       "firstSeenAt": "2026-10-19T21:18:56.311Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",

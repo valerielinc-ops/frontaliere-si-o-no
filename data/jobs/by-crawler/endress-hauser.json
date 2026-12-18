@@ -95,7 +95,7 @@
         "de": "project-manager-in-supply-chain-w-m-d-endress-hauser-reinach",
         "it": "project-manager-in-supply-chain-w-m-d-endress-hauser-reinach",
         "en": "project-manager-in-supply-chain-w-m-d-endress-hauser-reinach",
-        "fr": "project-manager-in-supply-chain-w-m-d-endress-hauser-reinach"
+        "fr": "project-manager-in-chaine-d-approvisionnement-w-m-d-endress-hauser-reinach"
       },
       "company": "Endress+Hauser",
       "companyKey": "endress-hauser",
@@ -158,7 +158,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T23:05:40.632Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:05:40.632Z"
+      "firstSeenAt": "2026-12-17T23:05:40.632Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "project-manager-in-supply-chain-w-m-d-endress-hauser-reinach"
+        ]
+      }
     },
     {
       "id": "endress-hauser-6bed8a3246cc",

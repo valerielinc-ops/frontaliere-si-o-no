@@ -445,6 +445,9 @@ export function fakePortal() {
       observerSchemaErrors: 0, observerInFlight: 0, observerIntakeSealed: false,
       observerSealCleanly: false, observerSealExpectedObservations: null,
       observerPostSealEvents: 0, acknowledgementBarrier: null, observerSealBarrier: null,
+      observerSealBodyRequestsStarted: 0, observerSealBodyRequestsSettled: 0,
+      observerSealBodyRequestsInFlight: 0, observerSealBodyFailures: 0,
+      observerSealBodyDeadlineMs: 5000, observerSealBodyLifecycle: null,
       observerSubmitAttempts: 0, submitAttempts: 0, finalButtonClicks: 0, lateSubmitAttempts: 0,
       submitRequestsStarted: 0, submitRequestsCompleted: 0, submitRequestsFailed: 0,
       submitRequestsInFlight: 0, submitRequestsRejected: 0, submitPostSealAttempts: 0,
@@ -593,6 +596,43 @@ export function fakePortal() {
     const chunks = [];
     req.on('data', (chunk) => chunks.push(chunk));
     req.on('end', () => resolve(Buffer.concat(chunks).toString('latin1')));
+  });
+  const readAdeccoSealBody = (req, timeoutMs) => new Promise((resolve, reject) => {
+    const chunks = [];
+    let settled = false;
+    const cleanup = () => {
+      clearTimeout(deadline);
+      req.removeListener('data', onData);
+      req.removeListener('end', onEnd);
+      req.removeListener('aborted', onAborted);
+      req.removeListener('close', onClose);
+      req.removeListener('error', onError);
+    };
+    const finish = (error, value) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      if (error) reject(error);
+      else resolve(value);
+    };
+    const onData = (chunk) => chunks.push(chunk);
+    const onEnd = () => finish(null, Buffer.concat(chunks).toString('latin1'));
+    const onAborted = () => finish(new Error('synthetic seal request aborted'));
+    const onClose = () => {
+      if (!req.complete) finish(new Error('synthetic seal request closed before body completion'));
+    };
+    const onError = () => finish(new Error('synthetic seal request failed'));
+    const onDeadline = () => {
+      finish(new Error('synthetic seal request body timed out'));
+      if (!req.destroyed) req.destroy();
+    };
+    const deadline = setTimeout(onDeadline, timeoutMs);
+    req.on('data', onData);
+    req.on('end', onEnd);
+    req.on('aborted', onAborted);
+    req.on('close', onClose);
+    req.on('error', onError);
+    if (req.aborted || (req.destroyed && !req.complete)) onAborted();
   });
   const sessionOf = (req) => /sid=([a-z0-9]+)/.exec(req.headers.cookie || '')?.[1];
   // SuccessFactors' own cookie manager (Rolex, 2026-10-03): a region over the
@@ -1023,7 +1063,19 @@ export function fakePortal() {
       // be acknowledged while the client is sealing its drained queue.
       observer.observerIntakeSealed = true;
       let sealRequest;
-      try { sealRequest = JSON.parse(await readBody(req)); } catch { sealRequest = null; }
+      observer.observerSealBodyRequestsStarted += 1;
+      observer.observerSealBodyRequestsInFlight += 1;
+      observer.observerSealBodyLifecycle?.onStarted?.();
+      try {
+        sealRequest = JSON.parse(await readAdeccoSealBody(req, observer.observerSealBodyDeadlineMs));
+      } catch {
+        sealRequest = null;
+        observer.observerSealBodyFailures += 1;
+      } finally {
+        observer.observerSealBodyRequestsInFlight -= 1;
+        observer.observerSealBodyRequestsSettled += 1;
+        observer.observerSealBodyLifecycle?.onSettled?.();
+      }
       const sealKeys = sealRequest && typeof sealRequest === 'object' && !Array.isArray(sealRequest)
         ? Object.keys(sealRequest).sort() : [];
       const sealRequestValid = sealKeys.length === 2
@@ -1036,8 +1088,11 @@ export function fakePortal() {
       if (!sealRequestValid) {
         observer.observerSchemaErrors += 1;
         observer.observerRejectedRequests += 1;
-        res.writeHead(400);
-        return res.end();
+        if (!res.destroyed && !res.writableEnded) {
+          res.writeHead(400);
+          res.end();
+        }
+        return;
       }
       if (observer.observerSealBarrier) {
         observer.observerSealBarrier.onEntered?.();
@@ -1061,8 +1116,11 @@ export function fakePortal() {
         observer.observerSealCleanly = true;
         observer.observerSealExpectedObservations = sealRequest.expectedObservations;
       }
-      res.writeHead(sealedCleanly ? 204 : 409);
-      return res.end();
+      if (!res.destroyed && !res.writableEnded) {
+        res.writeHead(sealedCleanly ? 204 : 409);
+        res.end();
+      }
+      return;
     }
     if (route === 'POST /adecco-submit-seal') {
       const observer = state.adeccoTermsTitleUnknown;
@@ -1147,6 +1205,9 @@ export function fakePortal() {
         && observer.observerIntakeSealed
         && observer.observerSealCleanly
         && observer.observerSealExpectedObservations === expectedObservations
+        && observer.observerSealBodyRequestsStarted === observer.observerSealBodyRequestsSettled
+        && observer.observerSealBodyRequestsInFlight === 0
+        && observer.observerSealBodyFailures === 0
         && finalizationRequest.postSealEvents === 0
         && observer.observerPostSealEvents === 0
         && expectedObservations === observer.observerRequestsStarted
@@ -1209,6 +1270,10 @@ export function fakePortal() {
         observerIntakeSealed: observer.observerIntakeSealed,
         observerSealCleanly: observer.observerSealCleanly,
         observerSealExpectedObservations: observer.observerSealExpectedObservations,
+        observerSealBodyRequestsStarted: observer.observerSealBodyRequestsStarted,
+        observerSealBodyRequestsSettled: observer.observerSealBodyRequestsSettled,
+        observerSealBodyRequestsInFlight: observer.observerSealBodyRequestsInFlight,
+        observerSealBodyFailures: observer.observerSealBodyFailures,
         observerPostSealEvents: observer.observerPostSealEvents,
         observerRejectedRequests: observer.observerRejectedRequests,
         observerSchemaErrors: observer.observerSchemaErrors,

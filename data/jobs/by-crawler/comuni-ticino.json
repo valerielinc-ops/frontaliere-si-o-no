@@ -566,9 +566,9 @@
       "slug": "apprendista-impiegato-a-commercio-agno",
       "slugByLocale": {
         "it": "apprendista-impiegato-a-commercio-agno",
-        "en": "apprendista-impiegato-a-commercio-agno",
-        "de": "apprendista-impiegato-a-commercio-agno",
-        "fr": "apprendista-impiegato-a-commercio-agno"
+        "en": "apprentice-employee-commercio-comune-di-agno-agno",
+        "de": "lernende-r-angestellte-r-commercio-comune-di-agno-agno",
+        "fr": "apprenti-e-employe-e-commercio-comune-di-agno-agno"
       },
       "company": "Comune di Agno",
       "companyKey": "comune-di-agno",
@@ -634,7 +634,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T02:08:18.634Z"
+      "firstSeenAt": "2026-12-18T02:08:18.634Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "apprendista-impiegato-a-commercio-agno"
+        ],
+        "de": [
+          "apprendista-impiegato-a-commercio-agno"
+        ],
+        "fr": [
+          "apprendista-impiegato-a-commercio-agno"
+        ]
+      }
     },
     {
       "id": "comune-di-capriasca-c793610d9f",

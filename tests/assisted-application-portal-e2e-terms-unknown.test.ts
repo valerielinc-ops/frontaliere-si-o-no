@@ -41,6 +41,19 @@ function request(port: number, path: string, body = '', method = 'POST'): Promis
   });
 }
 
+function openIncompleteRequest(port: number, path: string) {
+  let settle!: () => void;
+  const settled = new Promise<void>((resolve) => { settle = resolve; });
+  const req = http.request({ hostname: '127.0.0.1', port, path, method: 'POST' }, (res) => {
+    res.resume();
+    res.on('end', settle);
+  });
+  req.on('error', settle);
+  req.flushHeaders();
+  req.write('{"expectedObservations":');
+  return { abort: () => req.destroy(), settled };
+}
+
 function deferred() {
   let resolve!: () => void;
   const promise = new Promise<void>((resolvePromise) => { resolve = resolvePromise; });
@@ -485,6 +498,45 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       } finally {
         release.resolve();
         await completed.promise;
+      }
+    });
+  });
+
+  it.each(['aborted', 'stalled'])('settles an %s incomplete seal body and keeps the marker non-terminal', async (mode) => {
+    await withFakePortal(async (portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      const started = deferred();
+      const settled = deferred();
+      portal.state.adeccoTermsTitleUnknown.observerSealBodyDeadlineMs = mode === 'stalled' ? 50 : 5000;
+      portal.state.adeccoTermsTitleUnknown.observerSealBodyLifecycle = {
+        onStarted: () => started.resolve(),
+        onSettled: () => settled.resolve(),
+      };
+      const partial = openIncompleteRequest(port, '/adecco-seal');
+      try {
+        await started.promise;
+        if (mode === 'aborted') partial.abort();
+        await partial.settled;
+        await settled.promise;
+        expect(portal.state.adeccoTermsTitleUnknown.observerSealBodyRequestsStarted).toBe(1);
+        expect(portal.state.adeccoTermsTitleUnknown.observerSealBodyRequestsSettled).toBe(1);
+        expect(portal.state.adeccoTermsTitleUnknown.observerSealBodyRequestsInFlight).toBe(0);
+        expect(portal.state.adeccoTermsTitleUnknown.observerSealBodyFailures).toBe(1);
+        expect(portal.state.adeccoTermsTitleUnknown.observerSealCleanly).toBe(false);
+
+        const completion = JSON.parse((await request(port, '/adecco-finalize', JSON.stringify({
+          expectedObservations: 1,
+          flushSucceeded: false,
+          sealed: false,
+          postSealEvents: 0,
+          submitChannelSealed: false,
+        }))).body);
+        expect(completion.terminal).toBe(false);
+        expect(completion.observerSealBodyRequestsInFlight).toBe(0);
+        expect(completion.observerSealBodyFailures).toBe(1);
+        expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
+      } finally {
+        partial.abort();
       }
     });
   });

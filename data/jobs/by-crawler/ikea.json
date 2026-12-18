@@ -2399,8 +2399,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-verkauf-wohnzimmerabteilung-20-60-ikea-ch",
         "it": "addetto-a-alle-vendite-wohnzimmerabteilung-20-60-ikea-spreitenbach",
-        "en": "mitarbeiter-in-verkauf-wohnzimmerabteilung-20-60-ikea-ch",
-        "fr": "mitarbeiter-in-verkauf-wohnzimmerabteilung-20-60-ikea-ch"
+        "en": "associate-sales-wohnzimmerabteilung-20-60-ikea-spreitenbach-aargau",
+        "fr": "collaborateur-trice-vente-wohnzimmerabteilung-20-60-ikea-spreitenbach-aargau"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -2448,6 +2448,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-verkauf-wohnzimmerabteilung-20-60-ikea-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-verkauf-wohnzimmerabteilung-20-60-ikea-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-verkauf-wohnzimmerabteilung-20-60-ikea-ch"
         ]
       },

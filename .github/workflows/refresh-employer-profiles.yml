@@ -111,7 +111,8 @@ jobs:
           git diff --cached --quiet && echo "No employer-profiles changes to commit" && exit 0
           git commit -m "chore(data): refresh employer-profiles snapshot [skip ci]"
           bash scripts/lib/git-push-with-retry.sh \
-            --regenerate-cmd "NODE_OPTIONS=--max-old-space-size=8192 node scripts/assemble-jobs-dataset.mjs && node scripts/build-employer-profiles.mjs && git add data/employer-profiles.json"
+            --regenerate-cmd "NODE_OPTIONS=--max-old-space-size=8192 node scripts/assemble-jobs-dataset.mjs && node scripts/build-employer-profiles.mjs && git add data/employer-profiles.json" \
+            --regenerate-after-rebase
 
       - name: Report failure to GitHub Issues
         if: failure()

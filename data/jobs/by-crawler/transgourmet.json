@@ -484,7 +484,6 @@
       "previousSlugs": [
         "abteilungsleiterin-abteilungsleiter-getranke-transgourmet-st-gallen"
       ],
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 120000,
       "salarySource": "estimated",
@@ -2262,7 +2261,6 @@
           "• Hegi, Stegackerstrasse 22, 8409 Winterthur: Ab 06.00 Uhr bis keine Aufträge mehr vorhanden sind"
         ]
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "kommissioniererin-kommissionierer-80-100-transgourmet-winterthur",
@@ -2361,7 +2359,6 @@
           "• Du verfügst über gesundes Durchsetzungsvermögen und eine starke Belastbarkeit"
         ]
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiterin-sachbearbeiter-kundencenter-transgourmet-kriens",
@@ -2589,7 +2586,7 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-verkauf-check-out-transgourmet-moosseedorf",
         "it": "mitarbeiterin-addetto-a-alle-vendite-check-out-transgourmet-moosseedorf",
-        "en": "mitarbeiterin-mitarbeiter-verkauf-check-out-transgourmet-moosseedorf",
+        "en": "mitarbeiterin-sales-associate-check-out-transgourmet-moosseedorf",
         "fr": "mitarbeiterin-mitarbeiter-verkauf-check-out-transgourmet-moosseedorf"
       },
       "company": "Transgourmet",
@@ -2652,6 +2649,9 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-verkauf-check-out-transgourmet-moosseedorf"
+        ],
+        "en": [
           "mitarbeiterin-mitarbeiter-verkauf-check-out-transgourmet-moosseedorf"
         ]
       },
@@ -3081,9 +3081,9 @@
     },
     {
       "id": "transgourmet-362bf3b5-1c2",
-      "slug": "ordina-pick-up-80-100-transgourmet-winterthur-4433609b83",
+      "slug": "ordina-pick-up-80-100-transgourmet-winterthur",
       "slugByLocale": {
-        "it": "ordina-pick-up-80-100-transgourmet-winterthur-4433609b83",
+        "it": "ordina-pick-up-80-100-transgourmet-winterthur",
         "en": "order-picker-80-100-transgourmet-winterthur",
         "de": "kommissioniererin-kommissionierer-80-100-transgourmet-winterthur",
         "fr": "commandeur-80-100-transgourmet-winterthur"
@@ -3152,12 +3152,12 @@
       },
       "previousSlugs": [
         "kommissioniererin-kommissionierer-80-100-transgourmet-winterthur",
-        "ordina-pick-up-80-100-transgourmet-winterthur"
+        "ordina-pick-up-80-100-transgourmet-winterthur-4433609b83"
       ],
       "previousSlugsByLocale": {
         "it": [
           "kommissioniererin-kommissionierer-80-100-transgourmet-winterthur",
-          "ordina-pick-up-80-100-transgourmet-winterthur"
+          "ordina-pick-up-80-100-transgourmet-winterthur-4433609b83"
         ],
         "en": [
           "kommissioniererin-kommissionierer-80-100-transgourmet-winterthur"
@@ -3190,9 +3190,9 @@
     },
     {
       "id": "transgourmet-e39980d5-59b",
-      "slug": "centro-clienti-personale-personale-transgourmet-kriens-aaa7d03113",
+      "slug": "centro-clienti-personale-personale-transgourmet-kriens",
       "slugByLocale": {
-        "it": "centro-clienti-personale-personale-transgourmet-kriens-aaa7d03113",
+        "it": "centro-clienti-personale-personale-transgourmet-kriens",
         "en": "personnel-personnel-customer-center-transgourmet-kriens",
         "de": "sachbearbeiterin-sachbearbeiter-kundencenter-transgourmet-kriens",
         "fr": "personnel-centre-client-du-personnel-transgourmet-kriens"
@@ -3262,13 +3262,13 @@
         "centro-clienti-personale-personale-transgourmet-kriens-acd193",
         "personnel-personnel-customer-center-transgourmet-kriens-acd193",
         "personnel-centre-client-du-personnel-transgourmet-kriens-acd193",
-        "centro-clienti-personale-personale-transgourmet-kriens"
+        "centro-clienti-personale-personale-transgourmet-kriens-aaa7d03113"
       ],
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiterin-sachbearbeiter-kundencenter-transgourmet-kriens",
           "centro-clienti-personale-personale-transgourmet-kriens-acd193",
-          "centro-clienti-personale-personale-transgourmet-kriens"
+          "centro-clienti-personale-personale-transgourmet-kriens-aaa7d03113"
         ],
         "en": [
           "sachbearbeiterin-sachbearbeiter-kundencenter-transgourmet-kriens",
@@ -3304,9 +3304,9 @@
     },
     {
       "id": "transgourmet-078dd594-9f5",
-      "slug": "test-ingegnere-transgourmet-moosseedorf-6c7f97a98a",
+      "slug": "test-ingegnere-transgourmet-moosseedorf",
       "slugByLocale": {
-        "it": "test-ingegnere-transgourmet-moosseedorf-6c7f97a98a",
+        "it": "test-ingegnere-transgourmet-moosseedorf",
         "en": "test-engineer-transgourmet-moosseedorf",
         "de": "test-engineer-transgourmet-moosseedorf",
         "fr": "test-engineer-transgourmet-moosseedorf"
@@ -3371,12 +3371,12 @@
       },
       "previousSlugs": [
         "test-engineer-transgourmet-moosseedorf",
-        "test-ingegnere-transgourmet-moosseedorf"
+        "test-ingegnere-transgourmet-moosseedorf-6c7f97a98a"
       ],
       "previousSlugsByLocale": {
         "it": [
           "test-engineer-transgourmet-moosseedorf",
-          "test-ingegnere-transgourmet-moosseedorf"
+          "test-ingegnere-transgourmet-moosseedorf-6c7f97a98a"
         ]
       },
       "needsRetranslation": true,
@@ -3398,7 +3398,8 @@
       "validThrough": "2027-01-07T21:21:36.863Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-18T02:09:47.468Z"
+      "crawlerMissAt": "2026-12-18T02:09:47.468Z",
+      "retranslationAttempts": 1
     },
     {
       "id": "transgourmet-75dc304a-707",

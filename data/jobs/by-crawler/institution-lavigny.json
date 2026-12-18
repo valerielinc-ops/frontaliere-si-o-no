@@ -595,10 +595,10 @@
     },
     {
       "id": "institution-lavigny-dfa0fa63afb5",
-      "slug": "infirmier-ere-a-80-institution-lavigny-lavigny",
+      "slug": "infermiere-a-all-80-institution-de-lavigny-lavigny",
       "slugByLocale": {
         "fr": "infirmier-ere-a-80-institution-lavigny-lavigny",
-        "it": "infirmier-ere-a-80-institution-lavigny-lavigny",
+        "it": "infermiere-a-all-80-institution-de-lavigny-lavigny",
         "en": "infirmier-ere-a-80-institution-lavigny-lavigny",
         "de": "infirmier-ere-a-80-institution-lavigny-lavigny"
       },
@@ -664,7 +664,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T02:35:53.667Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-12T09:32:37.465Z"
+      "firstSeenAt": "2026-10-12T09:32:37.465Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-a-80-institution-lavigny-lavigny"
+        ]
+      }
     },
     {
       "id": "institution-lavigny-4657767c68e1",

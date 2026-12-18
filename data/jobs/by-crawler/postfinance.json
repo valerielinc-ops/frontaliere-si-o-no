@@ -29,7 +29,7 @@
       "slugByLocale": {
         "it": "gestione-del-team-pianificazione-finanziaria-postfinance-bern",
         "en": "team-management-financial-planning-postfinance-bern",
-        "de": "teamleitung-finanzplanung-postfinance",
+        "de": "teamleitung-finanzplanung-postfinance-bern",
         "fr": "planification-financiere-de-la-gestion-de-l-equipe-postfinance-bern"
       },
       "sourceLang": "de",
@@ -56,7 +56,7 @@
       "id": "postfinance-d7aef0876caa",
       "previousSlugsByLocale": {
         "de": [
-          "teamleitung-finanzplanung-postfinance-bern"
+          "teamleitung-finanzplanung-postfinance"
         ],
         "it": [
           "teamleitung-finanzplanung-postfinance"
@@ -69,8 +69,7 @@
         ]
       },
       "previousSlugs": [
-        "teamleitung-finanzplanung-postfinance",
-        "teamleitung-finanzplanung-postfinance-bern"
+        "teamleitung-finanzplanung-postfinance"
       ],
       "firstSeenAt": "2026-11-23T09:52:04.992Z",
       "salaryMin": 77500,
@@ -1439,7 +1438,7 @@
       "slugByLocale": {
         "it": "consulente-alla-clientela-postfinance-corner-postfinance-baden",
         "en": "customer-advisor-postfinance-corner-postfinance-baden",
-        "de": "kundenberater-in-postfinance-corner-postfinance",
+        "de": "kundenberater-in-postfinance-corner-postfinance-baden",
         "fr": "conseiller-ere-a-la-clientele-postfinance-corner-postfinance-baden"
       },
       "sourceLang": "de",
@@ -1466,7 +1465,7 @@
       "id": "postfinance-50df3386614a",
       "previousSlugsByLocale": {
         "de": [
-          "kundenberater-in-postfinance-corner-postfinance-baden"
+          "kundenberater-in-postfinance-corner-postfinance"
         ],
         "it": [
           "kundenberater-in-postfinance-corner-postfinance",
@@ -1876,7 +1875,7 @@
       "slugByLocale": {
         "it": "consulente-clienti-per-i-finanziamenti-postfinance-aarau",
         "en": "financing-advisor-postfinance-aarau",
-        "de": "kundenberater-in-finanzieren-postfinance",
+        "de": "kundenberater-in-finanzieren-postfinance-aarau",
         "fr": "conseiller-ere-clientele-en-financement-postfinance-aarau"
       },
       "sourceLang": "de",
@@ -1903,7 +1902,7 @@
       "id": "postfinance-475f6ba7d7b2",
       "previousSlugsByLocale": {
         "de": [
-          "kundenberater-in-finanzieren-postfinance-aarau"
+          "kundenberater-in-finanzieren-postfinance"
         ],
         "it": [
           "kundenberater-in-finanzieren-postfinance",
@@ -2571,12 +2570,12 @@
         "en": "Team Lead Credit Risk Control (m/f/d)",
         "fr": "Responsable d’équipe du contrôle des risques de crédit (h/f/d)"
       },
-      "slug": "teamlead-credit-risk-control-w-m-d-postfinance",
+      "slug": "responsabile-del-controllo-del-rischio-di-credito-m-f-d-postfinance-bern",
       "slugByLocale": {
         "de": "teamlead-credit-risk-control-w-m-d-postfinance",
-        "it": "teamlead-credit-risk-control-w-m-d-postfinance",
+        "it": "responsabile-del-controllo-del-rischio-di-credito-m-f-d-postfinance-bern",
         "en": "teamlead-credit-risk-control-w-m-d-postfinance",
-        "fr": "teamlead-credit-risk-control-w-m-d-postfinance"
+        "fr": "responsable-d-equipe-du-controle-des-risques-de-credit-h-f-d-postfinance-bern"
       },
       "sourceLang": "de",
       "department": [
@@ -2621,7 +2620,15 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:10:07.838Z"
+      "firstSeenAt": "2026-12-17T21:10:07.838Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamlead-credit-risk-control-w-m-d-postfinance"
+        ],
+        "fr": [
+          "teamlead-credit-risk-control-w-m-d-postfinance"
+        ]
+      }
     }
   ]
 }

@@ -35,7 +35,7 @@ import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { loadJobIndex, loadJobSections, loadLedger } from './lib/social-post-utils.mjs';
 import { enqueuePost, ledgerPathFor, loadQueue, queuePathFor } from './lib/social-publish-queue.mjs';
 import { uploadCarouselSlides, uploadCarouselVideo } from './lib/social-carousel-upload.mjs';
-import { resolveSocialExplainerMode, resolveSocialStoryMode } from './lib/social-explainer-mode.mjs';
+import { isScheduledTrigger, resolveSocialExplainerMode, resolveSocialStoryMode } from './lib/social-explainer-mode.mjs';
 import { buildArticleSource, loadArticlePrompt } from './lib/social-explainer-script-article.mjs';
 import { ALARM_TITLE, addDays, runExplainer } from './lib/social-explainer-run.mjs';
 import { createModelCaller } from './lib/social-explainer-model-calls.mjs';
@@ -145,8 +145,27 @@ export function makeArticleGenerator({ day, env = process.env, log = console.log
   };
 }
 
+const SUPERSEDED_ARTICLE_DAYS = 30;
+
+function readSupersededArticles(file, todayIso, log) {
+  const cutoff = addDays(todayIso, -SUPERSEDED_ARTICLE_DAYS);
+  try {
+    const { schemaVersion, articles } = JSON.parse(readFileSync(file, 'utf8'));
+    if (schemaVersion !== 1 || !articles || typeof articles !== 'object' || Array.isArray(articles)) {
+      throw new Error('schema non valido');
+    }
+    return Object.entries(articles).filter(([, entry]) =>
+      typeof entry?.day === 'string' && entry.day >= cutoff && entry.day <= todayIso);
+  } catch (error) {
+    log(`ℹ️  superseded-articles.json non disponibile (${error.code || error.message})`);
+    return [];
+  }
+}
+
 /** Real dependencies of the run. */
 export function createDeps({ day, outRoot, env = process.env, log = console.log, root = ROOT, allowFixtureVoice = false } = {}) {
+  const recordDir = path.join(root, 'data', 'social-explainer');
+  const supersededFile = path.join(recordDir, 'superseded-articles.json');
   const ledger = (channel) => loadLedger(ledgerPathFor(root, channel));
   const queue = (channel) => loadQueue(queuePathFor(root, channel));
   let ga4Rows;
@@ -182,6 +201,14 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
         return report ? rankCandidates(report).articles : [];
       },
       fetchSource: fetchArticleSource,
+      superseded: (todayIso) => readSupersededArticles(supersededFile, todayIso, log).map(([slug]) => slug),
+      rememberSuperseded: (list, todayIso) => {
+        const entries = new Map(readSupersededArticles(supersededFile, todayIso, log));
+        for (const { slug, motivo } of list) entries.set(slug, { day: todayIso, motivo });
+        const articles = Object.fromEntries([...entries.keys()].sort().map((slug) => [slug, entries.get(slug)]));
+        mkdirSync(recordDir, { recursive: true });
+        writeFileSync(supersededFile, `${JSON.stringify({ schemaVersion: 1, articles }, null, 2)}\n`);
+      },
       // ONE model closure: the writer and the meaning reviewer share the day's Codex reservation, and the run's
       // call ceiling (MAX_MODEL_CALLS) counts both
       ...(() => {
@@ -221,7 +248,7 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
         };
       },
     },
-    manifest: createManifestStore({ dir: path.join(root, 'data', 'social-explainer') }),
+    manifest: createManifestStore({ dir: recordDir }),
     alarm: createAlarm({ env, log }),
   };
 }
@@ -289,7 +316,7 @@ export function createAlarm({ env = process.env, log = console.log, load = () =>
 /** The effective plan of this invocation from its environment and flags. */
 export function resolveInvocation({ args, env = process.env, now = Date.now() }) {
   const mode = resolveSocialExplainerMode(env);
-  const scheduled = String(env.GITHUB_EVENT_NAME ?? '') === 'schedule';
+  const scheduled = isScheduledTrigger(env);
   const todayIso = env.TODAY_ISO || (args.date ? addDays(args.date, 1) : new Date(now).toISOString().slice(0, 10));
   return {
     mode,

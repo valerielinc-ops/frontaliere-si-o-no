@@ -5632,10 +5632,10 @@
     },
     {
       "id": "hug-61eccde3b9f6",
-      "slug": "physiotherapeute-en-readaptation-et-geriatrie-80-hug-thonex",
+      "slug": "fisioterapista-in-riabilitazione-e-geriatria-80-hug-thonex",
       "slugByLocale": {
         "fr": "physiotherapeute-en-readaptation-et-geriatrie-80-hug-thonex",
-        "it": "physiotherapeute-en-readaptation-et-geriatrie-80-hug-thonex",
+        "it": "fisioterapista-in-riabilitazione-e-geriatria-80-hug-thonex",
         "en": "physiotherapeute-en-readaptation-et-geriatrie-80-hug-thonex",
         "de": "physiotherapeute-en-readaptation-et-geriatrie-80-hug-thonex"
       },
@@ -5701,7 +5701,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:00:58.018Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-04T13:33:05.461Z"
+      "firstSeenAt": "2026-09-04T13:33:05.461Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeute-en-readaptation-et-geriatrie-80-hug-thonex"
+        ]
+      }
     },
     {
       "id": "hug-1b83d69530ce",
@@ -6070,10 +6075,10 @@
     },
     {
       "id": "hug-9ccd399b84b1",
-      "slug": "medecin-interne-au-service-d-ophtalmologie-100-hug-geneve",
+      "slug": "medico-interno-presso-il-servizio-di-oftalmologia-100-hug-geneve",
       "slugByLocale": {
         "fr": "medecin-interne-au-service-d-ophtalmologie-100-hug-geneve",
-        "it": "medecin-interne-au-service-d-ophtalmologie-100-hug-geneve",
+        "it": "medico-interno-presso-il-servizio-di-oftalmologia-100-hug-geneve",
         "en": "medecin-interne-au-service-d-ophtalmologie-100-hug-geneve",
         "de": "medecin-interne-au-service-d-ophtalmologie-100-hug-geneve"
       },
@@ -6139,7 +6144,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:00:57.971Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-23T09:27:58.839Z"
+      "firstSeenAt": "2026-10-23T09:27:58.839Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-interne-au-service-d-ophtalmologie-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-d04945315bd7",
@@ -6194,12 +6204,20 @@
       "previousSlugsByLocale": {
         "it": [
           "stage-master-conception-d-un-systeme-de-controle-des-routines-et-de-pilotage-visuel-de-la",
-          "master-course-progettazione-di-un-sistema-di-controllo-di-routine-e-controllo-visivo-della-prevenzione-80-al-100-hug"
+          "master-course-progettazione-di-un-sistema-di-controllo-di-routine-e-controllo-visivo-della-prevenzione-80-al-100-hug",
+          "master-course-progettazione-di-un-sistema-di-controllo-di-routine-e-controllo-visivo-della-prevenzione-80-al-100-hug-geneve-88ddd237eb"
+        ],
+        "en": [
+          "stage-master-conception-d-un-systeme-de-controle-des-routines-et-de-pilotage-visuel-de-la"
+        ],
+        "de": [
+          "stage-master-conception-d-un-systeme-de-controle-des-routines-et-de-pilotage-visuel-de-la"
         ]
       },
       "previousSlugs": [
         "stage-master-conception-d-un-systeme-de-controle-des-routines-et-de-pilotage-visuel-de-la",
-        "master-course-progettazione-di-un-sistema-di-controllo-di-routine-e-controllo-visivo-della-prevenzione-80-al-100-hug"
+        "master-course-progettazione-di-un-sistema-di-controllo-di-routine-e-controllo-visivo-della-prevenzione-80-al-100-hug",
+        "master-course-progettazione-di-un-sistema-di-controllo-di-routine-e-controllo-visivo-della-prevenzione-80-al-100-hug-geneve-88ddd237eb"
       ],
       "salaryMin": 57000,
       "salaryMax": 97000,
@@ -6273,11 +6291,32 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-gastro-enterologie-et",
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-gastro-enterologie-et-693f6d2e",
+          "responsabile-clinica-con-o-senza-specializzazione-in-gastroenterologia-ed-epatologia-80-al-100-hug-geneve-dcc59d6c",
+          "head-of-clinic-with-or-without-speciality-in-gastroenterology-and-hepatology-80-to-100-hug-geneve-4d9c7010",
+          "leiter-der-klinik-mit-oder-ohne-spezialisierung-in-gastroenterologie-und-hepatologie-80-bis-100-hug-geneve-1f700fb2",
+          "responsabile-clinica-con-o-senza-specializzazione-in-gastroenterologia-ed-epatologia-80-al-100-hug-geneve-99a521ac52",
+          "responsabile-clinica-con-o-senza-specializzazione-in-gastroenterologia-ed-epatologia-80-al-100-hug-geneve-5bf5e41830"
+        ],
+        "en": [
           "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-gastro-enterologie-et"
+        ],
+        "de": [
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-gastro-enterologie-et"
+        ],
+        "fr": [
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-gastro-enterologie-et-693f6d2e"
         ]
       },
       "previousSlugs": [
-        "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-gastro-enterologie-et"
+        "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-gastro-enterologie-et",
+        "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-en-gastro-enterologie-et-693f6d2e",
+        "responsabile-clinica-con-o-senza-specializzazione-in-gastroenterologia-ed-epatologia-80-al-100-hug-geneve-dcc59d6c",
+        "head-of-clinic-with-or-without-speciality-in-gastroenterology-and-hepatology-80-to-100-hug-geneve-4d9c7010",
+        "leiter-der-klinik-mit-oder-ohne-spezialisierung-in-gastroenterologie-und-hepatologie-80-bis-100-hug-geneve-1f700fb2",
+        "responsabile-clinica-con-o-senza-specializzazione-in-gastroenterologia-ed-epatologia-80-al-100-hug-geneve-99a521ac52",
+        "responsabile-clinica-con-o-senza-specializzazione-in-gastroenterologia-ed-epatologia-80-al-100-hug-geneve-5bf5e41830"
       ],
       "salaryMin": 116500,
       "salaryMax": 162500,
@@ -6561,9 +6600,9 @@
     },
     {
       "id": "hug-5430ff8add9d",
-      "slug": "master-course-progettazione-di-un-sistema-di-controllo-di-routine-e-controllo-visivo-della-prevenzione-80-al-100-hug-geneve-88ddd237eb",
+      "slug": "master-course-progettazione-di-un-sistema-di-controllo-di-routine-e-controllo-visivo-della-prevenzione-80-al-100-hug",
       "slugByLocale": {
-        "it": "master-course-progettazione-di-un-sistema-di-controllo-di-routine-e-controllo-visivo-della-prevenzione-80-al-100-hug-geneve-88ddd237eb",
+        "it": "master-course-progettazione-di-un-sistema-di-controllo-di-routine-e-controllo-visivo-della-prevenzione-80-al-100-hug",
         "en": "master-course-design-of-a-system-for-routine-control-and-visual-control-of-prevention-80-to-100-hug-geneve",
         "de": "master-kurs-design-eines-systems-zur-routinekontrolle-und-visuelle-kontrolle-der-pravention-80-bis-100-hug-geneve",
         "fr": "stage-master-conception-d-un-systeme-de-controle-des-routines-et-de-pilotage-visuel-de-la"
@@ -6611,12 +6650,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "stage-master-conception-d-un-systeme-de-controle-des-routines-et-de-pilotage-visuel-de-la",
-        "master-course-progettazione-di-un-sistema-di-controllo-di-routine-e-controllo-visivo-della-prevenzione-80-al-100-hug"
+        "master-course-progettazione-di-un-sistema-di-controllo-di-routine-e-controllo-visivo-della-prevenzione-80-al-100-hug-geneve-88ddd237eb"
       ],
       "previousSlugsByLocale": {
         "it": [
           "stage-master-conception-d-un-systeme-de-controle-des-routines-et-de-pilotage-visuel-de-la",
-          "master-course-progettazione-di-un-sistema-di-controllo-di-routine-e-controllo-visivo-della-prevenzione-80-al-100-hug"
+          "master-course-progettazione-di-un-sistema-di-controllo-di-routine-e-controllo-visivo-della-prevenzione-80-al-100-hug-geneve-88ddd237eb"
         ],
         "en": [
           "stage-master-conception-d-un-systeme-de-controle-des-routines-et-de-pilotage-visuel-de-la"

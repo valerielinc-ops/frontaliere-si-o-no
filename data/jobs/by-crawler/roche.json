@@ -12280,12 +12280,12 @@
     },
     {
       "id": "roche-f8164e126491",
-      "slug": "research-intern-aav-engineering-basel-9-12-month-roche-ch",
+      "slug": "ricerca-tirocinante-aav-engineering-basel-9-12-month-roche-basel",
       "slugByLocale": {
         "en": "research-intern-aav-engineering-basel-9-12-month-roche-ch",
-        "it": "research-intern-aav-engineering-basel-9-12-month-roche-ch",
-        "de": "research-intern-aav-engineering-basel-9-12-month-roche-ch",
-        "fr": "research-intern-aav-engineering-basel-9-12-month-roche-ch"
+        "it": "ricerca-tirocinante-aav-engineering-basel-9-12-month-roche-basel",
+        "de": "forschung-praktikant-aav-engineering-basel-9-12-month-roche-basel",
+        "fr": "recherche-stagiaire-aav-engineering-basel-9-12-month-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12348,7 +12348,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:46:14.088Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:46:14.088Z"
+      "firstSeenAt": "2026-12-18T01:46:14.088Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "research-intern-aav-engineering-basel-9-12-month-roche-ch"
+        ],
+        "de": [
+          "research-intern-aav-engineering-basel-9-12-month-roche-ch"
+        ],
+        "fr": [
+          "research-intern-aav-engineering-basel-9-12-month-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-776d1a27f35b",

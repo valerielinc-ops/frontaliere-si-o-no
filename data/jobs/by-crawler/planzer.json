@@ -86,10 +86,10 @@
     },
     {
       "id": "planzer-52564eaf67b2",
-      "slug": "hr-generalist-m-wd-planzer-harkingen",
+      "slug": "risorse-umane-generalist-m-wd-planzer-harkingen",
       "slugByLocale": {
         "de": "hr-generalist-m-wd-planzer-harkingen",
-        "it": "hr-generalist-m-wd-planzer-harkingen",
+        "it": "risorse-umane-generalist-m-wd-planzer-harkingen",
         "en": "hr-generalist-m-wd-planzer-harkingen",
         "fr": "hr-generalist-m-wd-planzer-harkingen"
       },
@@ -155,7 +155,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-15T02:09:51.733Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-16T09:21:14.714Z"
+      "firstSeenAt": "2026-11-16T09:21:14.714Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-generalist-m-wd-planzer-harkingen"
+        ]
+      }
     },
     {
       "id": "planzer-fa89b410aea1",
@@ -522,10 +527,10 @@
     },
     {
       "id": "planzer-1f58d2fbc453",
-      "slug": "paketzusteller-m-w-d-planzer-schmerikon",
+      "slug": "addetto-a-alla-consegna-pacchi-m-f-d-planzer-schmerikon",
       "slugByLocale": {
         "de": "paketzusteller-m-w-d-planzer-schmerikon",
-        "it": "paketzusteller-m-w-d-planzer-schmerikon",
+        "it": "addetto-a-alla-consegna-pacchi-m-f-d-planzer-schmerikon",
         "en": "paketzusteller-m-w-d-planzer-schmerikon",
         "fr": "paketzusteller-m-w-d-planzer-schmerikon"
       },
@@ -591,7 +596,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T02:09:45.236Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-18T23:10:24.277Z"
+      "firstSeenAt": "2026-09-18T23:10:24.277Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "paketzusteller-m-w-d-planzer-schmerikon"
+        ]
+      }
     },
     {
       "id": "planzer-137147410147",
@@ -667,10 +677,10 @@
     },
     {
       "id": "planzer-5ad02253571d",
-      "slug": "chauffeur-kat-ce-m-w-d-planzer-bern",
+      "slug": "autista-cat-ce-m-f-d-planzer-bern",
       "slugByLocale": {
         "de": "chauffeur-kat-ce-m-w-d-planzer-bern",
-        "it": "chauffeur-kat-ce-m-w-d-planzer-bern",
+        "it": "autista-cat-ce-m-f-d-planzer-bern",
         "en": "chauffeur-kat-ce-m-w-d-planzer-bern",
         "fr": "chauffeur-kat-ce-m-w-d-planzer-bern"
       },
@@ -736,7 +746,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T02:09:43.103Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-18T23:10:22.227Z"
+      "firstSeenAt": "2026-09-18T23:10:22.227Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeur-kat-ce-m-w-d-planzer-bern"
+        ]
+      }
     },
     {
       "id": "planzer-d1ee19391b18",

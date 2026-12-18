@@ -9,8 +9,8 @@
       "slugByLocale": {
         "en": "eame-supply-chain-intern-m-f-d-givaudan-ch",
         "it": "eame-supply-chain-intern-m-f-d-givaudan-ch",
-        "de": "eame-supply-chain-intern-m-f-d-givaudan-ch",
-        "fr": "eame-supply-chain-intern-m-f-d-givaudan-ch"
+        "de": "eame-lieferkette-praktikant-m-f-d-givaudan-vernier",
+        "fr": "eame-chaine-d-approvisionnement-stagiaire-m-f-d-givaudan-vernier"
       },
       "company": "Givaudan",
       "companyKey": "givaudan",
@@ -73,16 +73,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:36:06.219Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:36:06.219Z"
+      "firstSeenAt": "2026-12-18T02:36:06.219Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "eame-supply-chain-intern-m-f-d-givaudan-ch"
+        ],
+        "fr": [
+          "eame-supply-chain-intern-m-f-d-givaudan-ch"
+        ]
+      }
     },
     {
       "id": "givaudan-ca9f1075c395",
-      "slug": "senior-operator-stv-schichtleiter-spruhtrocknung-w-m-d-givaudan-ch",
+      "slug": "senior-operatore-stv-capo-turno-spruhtrocknung-w-m-d-givaudan-dubendorf",
       "slugByLocale": {
         "de": "senior-operator-stv-schichtleiter-spruhtrocknung-w-m-d-givaudan-ch",
-        "it": "senior-operator-stv-schichtleiter-spruhtrocknung-w-m-d-givaudan-ch",
+        "it": "senior-operatore-stv-capo-turno-spruhtrocknung-w-m-d-givaudan-dubendorf",
         "en": "senior-operator-stv-schichtleiter-spruhtrocknung-w-m-d-givaudan-ch",
-        "fr": "senior-operator-stv-schichtleiter-spruhtrocknung-w-m-d-givaudan-ch"
+        "fr": "senior-operateur-stv-chef-d-equipe-spruhtrocknung-w-m-d-givaudan-dubendorf"
       },
       "company": "Givaudan",
       "companyKey": "givaudan",
@@ -145,7 +153,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T02:36:05.835Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:36:05.835Z"
+      "firstSeenAt": "2026-12-18T02:36:05.835Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-operator-stv-schichtleiter-spruhtrocknung-w-m-d-givaudan-ch"
+        ],
+        "fr": [
+          "senior-operator-stv-schichtleiter-spruhtrocknung-w-m-d-givaudan-ch"
+        ]
+      }
     },
     {
       "id": "givaudan-a9dd20c5a7d0",
@@ -1246,12 +1262,12 @@
     },
     {
       "id": "givaudan-f5cd2f4fe21f",
-      "slug": "footprint-intern-m-wd-givaudan-ch",
+      "slug": "footprint-tirocinante-m-wd-givaudan-vernier",
       "slugByLocale": {
         "en": "footprint-intern-m-wd-givaudan-ch",
-        "it": "footprint-intern-m-wd-givaudan-ch",
-        "de": "footprint-intern-m-wd-givaudan-ch",
-        "fr": "footprint-intern-m-wd-givaudan-ch"
+        "it": "footprint-tirocinante-m-wd-givaudan-vernier",
+        "de": "footprint-praktikant-m-wd-givaudan-vernier",
+        "fr": "footprint-stagiaire-m-wd-givaudan-vernier"
       },
       "company": "Givaudan",
       "companyKey": "givaudan",
@@ -1314,7 +1330,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-12T02:35:57.318Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:35:57.318Z"
+      "firstSeenAt": "2026-12-18T02:35:57.318Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "footprint-intern-m-wd-givaudan-ch"
+        ],
+        "de": [
+          "footprint-intern-m-wd-givaudan-ch"
+        ],
+        "fr": [
+          "footprint-intern-m-wd-givaudan-ch"
+        ]
+      }
     },
     {
       "id": "givaudan-03f9ec147252",

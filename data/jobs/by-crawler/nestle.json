@@ -2725,12 +2725,12 @@
     },
     {
       "id": "nestle-1461296033",
-      "slug": "communication-manager-for-strategic-business-units-marketing-and-sales-nestle-ch",
+      "slug": "responsabile-della-comunicazione-per-le-unita-aziendali-strategiche-il-marketing-e-le-vendite-nestle-vevey",
       "slugByLocale": {
         "en": "communication-manager-for-strategic-business-units-marketing-and-sales-nestle-ch",
-        "it": "communication-manager-for-strategic-business-units-marketing-and-sales-nestle-ch",
-        "de": "communication-manager-for-strategic-business-units-marketing-and-sales-nestle-ch",
-        "fr": "communication-manager-for-strategic-business-units-marketing-and-sales-nestle-ch"
+        "it": "responsabile-della-comunicazione-per-le-unita-aziendali-strategiche-il-marketing-e-le-vendite-nestle-vevey",
+        "de": "kommunikationsmanager-fur-strategische-geschaftsbereiche-marketing-und-vertrieb-nestle-vevey",
+        "fr": "responsable-de-la-communication-des-unites-commerciales-strategiques-du-marketing-et-des-ventes-nestle-vevey"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -2793,7 +2793,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:04:05.491Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:04:05.491Z"
+      "firstSeenAt": "2026-12-17T21:04:05.491Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "communication-manager-for-strategic-business-units-marketing-and-sales-nestle-ch"
+        ],
+        "de": [
+          "communication-manager-for-strategic-business-units-marketing-and-sales-nestle-ch"
+        ],
+        "fr": [
+          "communication-manager-for-strategic-business-units-marketing-and-sales-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1423017533",
@@ -2845,7 +2856,6 @@
       "requirementsByLocale": {
         "en": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "research-assistant-in-fermentation-nestle-ch"

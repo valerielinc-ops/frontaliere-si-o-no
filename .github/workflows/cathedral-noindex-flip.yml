@@ -154,7 +154,8 @@ jobs:
           # The flip detection is deterministic given current shards, so on
           # rebase conflict we re-run the detector and rebuild the staged diff.
           bash scripts/lib/git-push-with-retry.sh \
-            --regenerate-cmd "node scripts/cathedral-noindex-flip.mjs --no-dry-run --threshold=${{ steps.mode.outputs.threshold }} && git add data/cathedral-flip-log.json"
+            --regenerate-cmd "node scripts/cathedral-noindex-flip.mjs --no-dry-run --threshold=${{ steps.mode.outputs.threshold }} && git add data/cathedral-flip-log.json" \
+            --regenerate-after-rebase
 
       - name: Report failure to GitHub Issues
         if: failure()

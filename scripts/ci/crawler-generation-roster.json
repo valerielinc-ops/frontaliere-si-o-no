@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 728,
+  "crawlerCount": 730,
   "groups": {
     "10": [
       "atec-personal",
@@ -678,6 +678,7 @@
       "srg-ssr",
       "swatchgroup",
       "transgourmet",
+      "vicollective-ag",
       "vtmpersonal-ch"
     ],
     "07": [
@@ -699,6 +700,7 @@
       "medtronic",
       "moncucco",
       "mpa-praxisstellen-ch",
+      "provia-jobs",
       "psgn",
       "riveneuve",
       "sobi",
@@ -1304,6 +1306,7 @@
     "prosenectute-ti": "data/jobs/by-crawler/prosenectute-ti.json",
     "protectas": "data/jobs/by-crawler/protectas.json",
     "proton": "data/jobs/by-crawler/proton.json",
+    "provia-jobs": "data/jobs/by-crawler/provia-jobs.json",
     "psgn": "data/jobs/by-crawler/psgn.json",
     "puk-zuerich": "data/jobs/by-crawler/puk-zuerich.json",
     "pwc": "data/jobs/by-crawler/pwc.json",
@@ -1481,6 +1484,7 @@
     "veeam": "data/jobs/by-crawler/veeam.json",
     "vereinaklosters": "data/jobs/by-crawler/vereinaklosters.json",
     "vf-international-the-north-face-timberland": "data/jobs/by-crawler/vf-international-the-north-face-timberland.json",
+    "vicollective-ag": "data/jobs/by-crawler/vicollective-ag.json",
     "victorinox": "data/jobs/by-crawler/victorinox.json",
     "villa-im-park": "data/jobs/by-crawler/villa-im-park.json",
     "vir-biotechnology": "data/jobs/by-crawler/vir-biotechnology.json",
@@ -1512,5 +1516,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:7b80a74bc89b73cb645d1f6735dfc2e7ca1c0e3683cbae18cbfc3b77a66fb806"
+  "digest": "sha256:e697256c60d3004c6976dcf34bf82411b955e2169b45fd9796467e41b1ee560e"
 }

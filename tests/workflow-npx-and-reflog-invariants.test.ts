@@ -145,7 +145,7 @@ describe('workflow hygiene: --regenerate-cmd (#7389)', () => {
   it('retries a transient index.lock during regenerate, then fails closed', () => {
     const helper = readFileSync(join(__dirname, '..', 'scripts', 'lib', 'git-push-with-retry.sh'), 'utf8');
     expect(helper).toContain('run_regenerate_with_retry()');
-    expect(helper).toContain('eval "$REGENERATE_CMD"');
+    expect(helper).toContain('bash -e -o pipefail -c "$REGENERATE_CMD"');
     expect(helper).toContain('[ ! -f ".git/index.lock" ]');
     expect(helper).toMatch(/^\s*run_regenerate_with_retry\s*$/m);
   });

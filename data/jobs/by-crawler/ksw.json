@@ -4977,7 +4977,7 @@
       "slugByLocale": {
         "it": "assistente-di-pratica-med-assistente-di-pratica-med-kantonsspital-winterthur-ksw-winterthur",
         "en": "med-practice-assistant-med-practice-assistant-kantonsspital-winterthur-ksw-winterthur",
-        "de": "med-praxisassistentin-med-praxisassistent-ksw-ch",
+        "de": "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur",
         "fr": "assistant-de-medecine-assistant-de-medecine-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
@@ -5027,6 +5027,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "med-praxisassistentin-med-praxisassistent-ksw-ch"
+        ],
+        "de": [
           "med-praxisassistentin-med-praxisassistent-ksw-ch"
         ]
       },
@@ -5553,12 +5556,12 @@
     },
     {
       "id": "ksw-8bb84ffb4421",
-      "slug": "fachfrau-fachmann-gesundheit-im-medizinischen-bereich-ksw-ch",
+      "slug": "operatore-operatrice-sociosanitario-a-in-ambito-medico-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-im-medizinischen-bereich-ksw-ch",
-        "it": "fachfrau-fachmann-gesundheit-im-medizinischen-bereich-ksw-ch",
-        "en": "fachfrau-fachmann-gesundheit-im-medizinischen-bereich-ksw-ch",
-        "fr": "fachfrau-fachmann-gesundheit-im-medizinischen-bereich-ksw-ch"
+        "it": "operatore-operatrice-sociosanitario-a-in-ambito-medico-kantonsspital-winterthur-ksw-winterthur",
+        "en": "healthcare-specialist-in-the-medical-field-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "assistante-assistant-en-soins-et-sante-communautaire-dans-le-domaine-medical-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -5622,7 +5625,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T01:44:17.114Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-07T01:05:34.585Z"
+      "firstSeenAt": "2026-08-07T01:05:34.585Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-im-medizinischen-bereich-ksw-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-im-medizinischen-bereich-ksw-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-im-medizinischen-bereich-ksw-ch"
+        ]
+      }
     },
     {
       "id": "ksw-3686608b96aa",

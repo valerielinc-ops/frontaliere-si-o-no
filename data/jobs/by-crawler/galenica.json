@@ -285,10 +285,14 @@
         ],
         "fr": [
           "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zurich"
+        ],
+        "de": [
+          "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zurich-nvxax0"
         ]
       },
       "previousSlugs": [
-        "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zurich"
+        "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zurich",
+        "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zurich-nvxax0"
       ],
       "firstSeenAt": "2026-04-13T21:44:00.314Z",
       "salaryMin": 91500,
@@ -3810,7 +3814,6 @@
         "galenica-galenica-assistant-assistante-qualite-r-d-f-h-d-villars-sur-glane"
       ],
       "firstSeenAt": "2026-12-16T22:38:07.250Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "currency": "CHF",
@@ -6543,7 +6546,7 @@
         "it": "assistente-farmacista-assistente-farmacista-m-f-d-galenica-galenica-granges-paccot",
         "en": "assistant-pharmacist-assistant-pharmacist-m-f-d-galenica-galenica-granges-paccot",
         "de": "assistenzapotheker-assistenzapotheker-m-w-d-galenica-galenica-granges-paccot",
-        "fr": "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-granges-paccot"
+        "fr": "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot"
       },
       "titleByLocale": {
         "it": "Assistente farmacista / Assistente farmacista (m/f/d)",
@@ -6555,7 +6558,8 @@
       "postingDateSource": "unknown",
       "id": "galenica-4101660956c2",
       "previousSlugs": [
-        "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot"
+        "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot",
+        "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-granges-paccot"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6568,7 +6572,7 @@
           "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot"
         ],
         "fr": [
-          "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot"
+          "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-granges-paccot"
         ]
       },
       "firstSeenAt": "2026-04-13T21:44:00.314Z",
@@ -6922,7 +6926,7 @@
       "slugByLocale": {
         "it": "project-manager-project-manager-progetti-strategici-m-f-d-galenica-ag-galenica-oensingen",
         "en": "project-manager-project-manager-strategic-projects-m-f-d-galenica-ag-galenica-oensingen",
-        "de": "galenica-galenica-ag-projektleiterin-projektleiter-strategische-projekte-w-m-d-oensingen",
+        "de": "projektleiterin-projektleiter-strategische-projekte-m-w-d-galenica-ag-galenica-oensingen",
         "fr": "gestionnaire-de-projet-gestionnaire-de-projet-projets-strategiques-h-f-d-galenica-ag-galenica-oensingen"
       },
       "titleByLocale": {
@@ -6945,6 +6949,9 @@
           "galenica-galenica-ag-projektleiterin-projektleiter-strategische-projekte-w-m-d-oensingen"
         ],
         "fr": [
+          "galenica-galenica-ag-projektleiterin-projektleiter-strategische-projekte-w-m-d-oensingen"
+        ],
+        "de": [
           "galenica-galenica-ag-projektleiterin-projektleiter-strategische-projekte-w-m-d-oensingen"
         ]
       },
@@ -25336,7 +25343,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-f4ce2a7901d6",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-ag-apotheker-apothekerin-w-m-d-sumiswald"
@@ -25464,12 +25470,12 @@
       "postedDate": "",
       "source": "company-website",
       "sourceLang": "de",
-      "slug": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zurich",
+      "slug": "assistente-di-farmacia-m-f-d-galenica-galenica-zurich",
       "slugByLocale": {
-        "it": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zurich",
-        "en": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zurich",
+        "it": "assistente-di-farmacia-m-f-d-galenica-galenica-zurich",
+        "en": "pharmacy-assistant-pharmacy-assistant-m-f-d-galenica-galenica-zurich",
         "de": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zurich",
-        "fr": "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zurich"
+        "fr": "assistant-en-pharmacie-assistante-en-pharmacie-h-f-d-galenica-galenica-zurich"
       },
       "titleByLocale": {
         "it": "Assistente di farmacia (m/f/d)",
@@ -25501,7 +25507,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T01:48:44.967Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-04-13T21:44:00.314Z"
+      "firstSeenAt": "2026-04-13T21:44:00.314Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zurich"
+        ],
+        "en": [
+          "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zurich"
+        ],
+        "fr": [
+          "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-zurich"
+        ]
+      }
     },
     {
       "title": "Executive Assistant People & Culture (w/m/d)",

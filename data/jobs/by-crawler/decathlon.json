@@ -1503,7 +1503,6 @@
           "sport-leader-verkaufsberater-m-w-d-60-80-decathlon-ch": "BS"
         }
       },
-      "needsRetranslation": true,
       "salaryMin": 59200,
       "salaryMax": 90800,
       "salarySource": "estimated",
@@ -3017,12 +3016,12 @@
     },
     {
       "id": "decathlon-d28a8dab2143",
-      "slug": "velo-e-werkstattmechaniker-in-m-w-d-100-decathlon-zurich",
+      "slug": "meccanico-a-di-biciclette-e-d-officina-m-f-d-100-decathlon-zurich",
       "slugByLocale": {
         "de": "velo-und-werkstattmechaniker-in-m-w-d-100-decathlon-ch",
-        "it": "velo-e-werkstattmechaniker-in-m-w-d-100-decathlon-zurich",
-        "en": "velo-und-werkstattmechaniker-in-m-w-d-100-decathlon-ch-2",
-        "fr": "velo-und-werkstattmechaniker-in-m-w-d-100-decathlon-ch-2"
+        "it": "meccanico-a-di-biciclette-e-d-officina-m-f-d-100-decathlon-zurich",
+        "en": "bicycle-and-workshop-mechanic-m-f-d-100-decathlon-zurich",
+        "fr": "mecanicien-ne-velo-et-atelier-h-f-d-100-decathlon-zurich"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3069,11 +3068,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "velo-und-werkstattmechaniker-in-m-w-d-100-decathlon-ch-2",
+          "velo-e-werkstattmechaniker-in-m-w-d-100-decathlon-zurich"
+        ],
+        "en": [
+          "velo-und-werkstattmechaniker-in-m-w-d-100-decathlon-ch-2"
+        ],
+        "fr": [
           "velo-und-werkstattmechaniker-in-m-w-d-100-decathlon-ch-2"
         ]
       },
       "previousSlugs": [
-        "velo-und-werkstattmechaniker-in-m-w-d-100-decathlon-ch-2"
+        "velo-und-werkstattmechaniker-in-m-w-d-100-decathlon-ch-2",
+        "velo-e-werkstattmechaniker-in-m-w-d-100-decathlon-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,

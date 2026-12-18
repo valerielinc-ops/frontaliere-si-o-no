@@ -8011,7 +8011,7 @@
       "id": "sbb-28b4630820c6",
       "slug": "gestionnaire-de-produit-installations-de-lignes-aeriennes-f-m-d-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "responsabile-di-prodotto-installazioni-di-linee-aeree-m-f-d-ffs-officine-ferrovie-federali-bern",
+        "it": "gestionnaire-de-produit-installations-de-lignes-aeriennes-f-m-d-ffs-officine-ferrovie-federali-bern",
         "en": "gestionnaire-de-produit-installations-de-lignes-aeriennes-h-f-d-ffs-officine-ferrovie-federali-bern",
         "de": "gestionnaire-de-produit-installations-de-lignes-aeriennes-h-f-d-ffs-officine-ferrovie-federali-bern",
         "fr": "gestionnaire-de-produit-installations-de-lignes-aeriennes-h-f-d-ffs-officine-ferrovie-federali-bern"
@@ -8058,12 +8058,14 @@
       "crawledAt": "2026-12-17T21:05:02.363Z",
       "previousSlugs": [
         "gestionnaire-de-produit-installations-de-lignes-aeriennes-h-f-d-ffs-officine-ferrovie-federali-bern",
-        "gestionnaire-de-produit-installations-de-lignes-aeriennes-m-w-d-ffs-officine-ferrovie-federali-bern"
+        "gestionnaire-de-produit-installations-de-lignes-aeriennes-m-w-d-ffs-officine-ferrovie-federali-bern",
+        "responsabile-di-prodotto-installazioni-di-linee-aeree-m-f-d-ffs-officine-ferrovie-federali-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "gestionnaire-de-produit-installations-de-lignes-aeriennes-h-f-d-ffs-officine-ferrovie-federali-bern",
-          "gestionnaire-de-produit-installations-de-lignes-aeriennes-m-w-d-ffs-officine-ferrovie-federali-bern"
+          "gestionnaire-de-produit-installations-de-lignes-aeriennes-m-w-d-ffs-officine-ferrovie-federali-bern",
+          "responsabile-di-prodotto-installazioni-di-linee-aeree-m-f-d-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "firstSeenAt": "2026-11-23T21:24:32.205Z",
@@ -12956,7 +12958,6 @@
         ]
       },
       "firstSeenAt": "2026-11-17T08:20:35.422Z",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -15904,9 +15905,9 @@
     },
     {
       "id": "sbb-07732abd9eb4",
-      "slug": "sachbearbeiter-in-frontdesk-finanzen-ffs-officine-ferrovie-federali-bern",
+      "slug": "impiegato-a-al-front-desk-finanze-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "sachbearbeiter-in-frontdesk-finanzen-ffs-officine-ferrovie-federali-bern",
+        "it": "impiegato-a-al-front-desk-finanze-ffs-officine-ferrovie-federali-bern",
         "en": "sachbearbeiter-in-frontdesk-finanzen-ffs-officine-ferrovie-federali-bern",
         "de": "sachbearbeiter-in-frontdesk-finanzen-ffs-officine-ferrovie-federali-bern",
         "fr": "sachbearbeiter-in-frontdesk-finanzen-ffs-officine-ferrovie-federali-bern"
@@ -15997,15 +15998,20 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:05:04.443Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-28T09:32:37.978Z"
+      "firstSeenAt": "2026-10-28T09:32:37.978Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-frontdesk-finanzen-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-252770a0e41d",
-      "slug": "responsable-de-mandats-conducteur-trice-de-travaux-entretien-voies-ferrees-ffs-officine-ferrovie-federali-bern",
+      "slug": "responsabile-di-commesse-direttore-direttrice-dei-lavori-di-manutenzione-delle-linee-ferroviarie-ffs-officine-ferrovie",
       "slugByLocale": {
-        "it": "responsable-de-mandats-conducteur-trice-de-travaux-entretien-voies-ferrees-ffs-officine-ferrovie-federali-bern",
-        "en": "responsable-de-mandats-conducteur-trice-de-travaux-entretien-voies-ferrees-ffs-officine-ferrovie-federali-bern",
-        "de": "responsable-de-mandats-conducteur-trice-de-travaux-entretien-voies-ferrees-ffs-officine-ferrovie-federali-bern",
+        "it": "responsabile-di-commesse-direttore-direttrice-dei-lavori-di-manutenzione-delle-linee-ferroviarie-ffs-officine-ferrovie",
+        "en": "mandate-manager-railway-track-maintenance-works-supervisor-ffs-officine-ferrovie-federali-bern",
+        "de": "auftragsverantwortliche-r-bauleiter-in-fur-den-unterhalt-von-eisenbahnstrecken-ffs-officine-ferrovie-federali-bern",
         "fr": "responsable-de-mandats-conducteur-trice-de-travaux-entretien-voies-ferrees-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -16104,7 +16110,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:05:04.318Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:05:04.318Z"
+      "firstSeenAt": "2026-12-17T21:05:04.318Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-mandats-conducteur-trice-de-travaux-entretien-voies-ferrees-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "responsable-de-mandats-conducteur-trice-de-travaux-entretien-voies-ferrees-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "responsable-de-mandats-conducteur-trice-de-travaux-entretien-voies-ferrees-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-387181e1918b",
@@ -16113,7 +16130,7 @@
         "it": "senior-finance-business-partner-bahnproduktion-m-w-d-ffs-officine-ferrovie-federali-bern",
         "en": "senior-finance-business-partner-bahnproduktion-m-w-d-ffs-officine-ferrovie-federali-bern",
         "de": "senior-finance-business-partner-bahnproduktion-m-w-d-ffs-officine-ferrovie-federali-bern",
-        "fr": "senior-finance-business-partner-bahnproduktion-m-w-d-ffs-officine-ferrovie-federali-bern"
+        "fr": "partenaire-financier-senior-pour-la-production-ferroviaire-h-f-d-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -16206,15 +16223,20 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:05:04.550Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:05:04.550Z"
+      "firstSeenAt": "2026-12-17T21:05:04.550Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-finance-business-partner-bahnproduktion-m-w-d-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-913e41dc86cf",
-      "slug": "planificateur-trice-des-ressources-en-temps-reel-au-traffic-control-center-ffs-officine-ferrovie-federali-bern",
+      "slug": "pianificatore-trice-delle-risorse-in-tempo-reale-presso-il-traffic-control-center-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "planificateur-trice-des-ressources-en-temps-reel-au-traffic-control-center-ffs-officine-ferrovie-federali-bern",
-        "en": "planificateur-trice-des-ressources-en-temps-reel-au-traffic-control-center-ffs-officine-ferrovie-federali-bern",
-        "de": "planificateur-trice-des-ressources-en-temps-reel-au-traffic-control-center-ffs-officine-ferrovie-federali-bern",
+        "it": "pianificatore-trice-delle-risorse-in-tempo-reale-presso-il-traffic-control-center-ffs-officine-ferrovie-federali-bern",
+        "en": "real-time-resource-planner-at-the-traffic-control-center-ffs-officine-ferrovie-federali-bern",
+        "de": "echtzeit-ressourcenplaner-in-im-traffic-control-center-ffs-officine-ferrovie-federali-bern",
         "fr": "planificateur-trice-des-ressources-en-temps-reel-au-traffic-control-center-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -16313,15 +16335,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:05:02.887Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:05:02.887Z"
+      "firstSeenAt": "2026-12-17T21:05:02.887Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "planificateur-trice-des-ressources-en-temps-reel-au-traffic-control-center-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "planificateur-trice-des-ressources-en-temps-reel-au-traffic-control-center-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "planificateur-trice-des-ressources-en-temps-reel-au-traffic-control-center-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-8d135932c925",
-      "slug": "chef-fe-de-projet-genie-civil-secteur-des-projets-de-lausanne-ffs-officine-ferrovie-federali-bern",
+      "slug": "responsabile-di-progetto-in-ingegneria-civile-settore-dei-progetti-di-losanna-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "chef-fe-de-projet-genie-civil-secteur-des-projets-de-lausanne-ffs-officine-ferrovie-federali-bern",
-        "en": "chef-fe-de-projet-genie-civil-secteur-des-projets-de-lausanne-ffs-officine-ferrovie-federali-bern",
-        "de": "chef-fe-de-projet-genie-civil-secteur-des-projets-de-lausanne-ffs-officine-ferrovie-federali-bern",
+        "it": "responsabile-di-progetto-in-ingegneria-civile-settore-dei-progetti-di-losanna-ffs-officine-ferrovie-federali-bern",
+        "en": "civil-engineering-project-manager-lausanne-projects-sector-ffs-officine-ferrovie-federali-bern",
+        "de": "projektleiter-in-tiefbau-projektbereich-lausanne-ffs-officine-ferrovie-federali-bern",
         "fr": "chef-fe-de-projet-genie-civil-secteur-des-projets-de-lausanne-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -16420,7 +16453,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:05:01.692Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:05:01.692Z"
+      "firstSeenAt": "2026-12-17T21:05:01.692Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-projet-genie-civil-secteur-des-projets-de-lausanne-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "chef-fe-de-projet-genie-civil-secteur-des-projets-de-lausanne-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "chef-fe-de-projet-genie-civil-secteur-des-projets-de-lausanne-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-fcc1965bda38",
@@ -16429,7 +16473,7 @@
         "it": "collaboratore-trice-3d-geodaten-lichtraumprofil-ffs-officine-ferrovie-federali-bern",
         "en": "mitarbeiter-in-3d-geodaten-e-lichtraumprofil-ffs-officine-ferrovie-federali-bern",
         "de": "mitarbeiter-in-3d-geodaten-e-lichtraumprofil-ffs-officine-ferrovie-federali-bern",
-        "fr": "mitarbeiter-in-3d-geodaten-e-lichtraumprofil-ffs-officine-ferrovie-federali-bern"
+        "fr": "collaborateur-trice-3d-geodaten-lichtraumprofil-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -16503,6 +16547,9 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-3d-geodaten-e-lichtraumprofil-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
           "mitarbeiter-in-3d-geodaten-e-lichtraumprofil-ffs-officine-ferrovie-federali-bern"
         ]
       },

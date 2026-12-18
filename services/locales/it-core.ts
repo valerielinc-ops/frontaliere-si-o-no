@@ -1049,6 +1049,7 @@ const translations: Record<string, string> = {
  'jobBoard.pasteLink.reason.too_long': 'Il link è troppo lungo: usa quello della pagina dell’annuncio, senza il resto.',
  'jobBoard.pasteLink.reason.login_required': 'Questo portale mostra l’annuncio solo a chi ha fatto l’accesso. Incolla il link del datore di lavoro.',
  'jobBoard.pasteLink.reason.unreadable': 'Non riusciamo a leggere questo annuncio. Riprova con il link della pagina dell’annuncio.',
+ 'jobBoard.pasteLink.reason.blocked': 'Il sito dell’annuncio non permette la lettura automatica. Prova con il link dello stesso annuncio su un altro portale, per esempio jobs.ch, oppure con un altro annuncio.',
  'jobBoard.pasteLink.reason.closed': 'L’annuncio risulta chiuso o non più disponibile.',
  'jobBoard.pasteLink.reason.list_page': 'Questa è una pagina con più annunci. Apri quello che ti interessa e incolla il suo link.',
  'jobBoard.pasteLink.reason.not_a_posting': 'Questa pagina descrive un mestiere o un’azienda, non un singolo annuncio. Apri l’annuncio che ti interessa e incolla il suo link.',

@@ -107,6 +107,7 @@ const LOGIN_STATUSES = new Set([401, 999]);
 
 /** Why the page could not be read, in the candidate's terms. */
 function readFailureReason(error) {
+  if (error?.code === 'link_page_blocked') return 'blocked';
   if (error?.code === 'link_page_not_public') return 'not_public';
   if (GONE_STATUSES.has(error?.status)) return 'closed';
   if (LOGIN_STATUSES.has(error?.status)) return 'login_required';
@@ -229,6 +230,7 @@ export async function handlePreviewExternalPosting(req, deps = {}) {
     let page;
     try {
       page = await readPage(pastedUrl, {
+        retryBlocked: true,
         maxRedirects: EXTERNAL_PAGE_MAX_REDIRECTS, maxBytes: EXTERNAL_PAGE_MAX_BYTES,
         signal: AbortSignal.timeout(EXTERNAL_PAGE_TIMEOUT_MS),
       });
