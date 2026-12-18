@@ -226,7 +226,7 @@ describe('assisted application JobBoard handoff', () => {
       /useOfferwallPaidFallback\(\s*alwaysRewardedApplicationSurface && !shouldBypassAssistedApplicationExperiment,\s*\)/,
     );
     expect(jobBoardSource).toContain(
-      "|| (assistedApplicationVariant === 'rewarded_ad' && assistedOfferSource === 'offerwall_fallback');",
+      "const rewardedFallbackOffer = assistedApplicationVariant === 'rewarded_ad' && assistedOfferSource === 'offerwall_fallback';",
     );
     expect(jobBoardSource).toContain('const assistedApplicationOfferJsx = activeSumUpPayment && !unifiedAssistedCheckout && !boardFallbackSingleScreen && !(boardSingleScreen && rewardedApplicationJob) ? (');
     expect(jobBoardSource).toContain(') : assistedApplicationJob && assistedOfferAvailable ? (');
@@ -238,7 +238,7 @@ describe('assisted application JobBoard handoff', () => {
       /assistedCheckoutInFlightRef\.current = true;\s*preloadSumUpPaymentWidget\(\);\s*setAssistedCheckoutBusy\(true\);/,
     );
     expect(jobBoardSource).toContain(
-      "experimentVariant: assistedApplicationVariant === 'assisted_application' ? 'assisted_application' : 'offerwall_fallback',",
+      "? 'assisted_application' : 'offerwall_fallback',",
     );
   });
 

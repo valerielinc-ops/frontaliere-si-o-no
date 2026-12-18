@@ -44,8 +44,25 @@ describe('JobBoard, two ways to pay', () => {
     expect(offer).toMatch(/\.\.\.\(boardSingleScreen \? \{[^]*?onChoiceVisible: \(\) => autoStartBoardCheckout\(rewardedApplicationJob\),\s*onChooseFree: invalidateAssistedCheckout,[^]*?\.\.\.boardCheckoutPaymentProps/);
   });
 
+  it('wires the spontaneous cards to a paid offer on both human surfaces', () => {
+    const availability = between('const spontaneousOfferAvailable', 'const [rewardedApplicationJob');
+    expect(availability).toMatch(/spontaneousOfferAvailable = assistedApplicationVariant === 'assisted_application'\s*\|\| assistedApplicationVariant === 'rewarded_ad';/);
+    expect(availability).toContain("assistedOfferSource === 'spontaneous' && spontaneousOfferAvailable");
+    expect(availability).toMatch(/assistedOfferAvailable = [^;]+\|\| spontaneousOfferOpen;/);
+    expect(source.match(/offerAvailable=\{spontaneousOfferAvailable\}\s+onApply=\{handleSpontaneousApply\}/g)).toHaveLength(2);
+
+    const click = between('const handleSpontaneousApply', 'const handleAssistedPaid');
+    expect(click).toMatch(/if \(!spontaneousOfferAvailable\) return;[^]*setAssistedOfferSource\('spontaneous'\);[^]*setAssistedApplicationJob\(job/);
+    const pay = between('const handleAssistedPaid', 'const startAssistedCheckout');
+    expect(pay).toMatch(/if \(!job \|\| !assistedOfferAvailable\) return;\s*return startAssistedCheckout\(job\);/);
+    const checkout = between('const startAssistedCheckout', 'const startBoardCheckout');
+    expect(checkout).toMatch(/createAssistedApplicationCheckout\(\{[^]*?\.\.\.spontaneousCheckoutFields\(job\)/);
+    expect(checkout).toContain("isSpontaneousJob(job) ? { source: 'spontaneous' }");
+    expect(source).toContain("trigger={spontaneousOfferOpen ? 'spontaneous' : boardFallbackSingleScreen ? OFFERWALL_FIRST_UNIFIED_TRIGGER : undefined}");
+  });
+
   it('keeps the unavailable Offerwall fallback inline only with the board flag on', () => {
-    expect(source).toMatch(/boardFallbackSingleScreen = boardSingleScreen && assistedApplicationVariant === 'rewarded_ad'\s*&& assistedOfferSource === 'offerwall_fallback' && Boolean\(assistedApplicationJob\)/);
+    expect(source).toMatch(/boardFallbackSingleScreen = boardSingleScreen && \(rewardedFallbackOffer \|\| spontaneousOfferOpen\)\s*&& Boolean\(assistedApplicationJob\)/);
     const checkout = between('const autoStartBoardCheckout', 'if (!assistedApplicationJob) {');
     expect(checkout).toMatch(/if \(boardFallbackSingleScreen && assistedApplicationJob\) \{\s*autoStartBoardCheckout\(assistedApplicationJob\);/);
 
