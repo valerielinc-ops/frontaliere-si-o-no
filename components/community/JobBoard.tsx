@@ -3053,13 +3053,14 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const [assistedApplicationJob, setAssistedApplicationJob] = useState<JobListing | null>(null);
  // «Candidature spontanee»: off by default; while off nothing of it is rendered or loaded.
  const spontaneousApplicationsEnabled = useSpontaneousApplicationsEnabled();
- // Why the paid offer is open: the assisted-application experiment arm, or the
- // fallback of a rewarded Offerwall that could not load.
- const [assistedOfferSource, setAssistedOfferSource] = useState<'experiment' | 'offerwall_fallback'>('experiment');
- const assistedOfferAvailable = assistedApplicationVariant === 'assisted_application'
-  || (assistedApplicationVariant === 'rewarded_ad' && assistedOfferSource === 'offerwall_fallback');
- const boardFallbackSingleScreen = boardSingleScreen && assistedApplicationVariant === 'rewarded_ad'
-  && assistedOfferSource === 'offerwall_fallback' && Boolean(assistedApplicationJob);
+ const [assistedOfferSource, setAssistedOfferSource] = useState<'experiment' | 'offerwall_fallback' | 'spontaneous'>('experiment');
+ const spontaneousOfferAvailable = assistedApplicationVariant === 'assisted_application'
+  || assistedApplicationVariant === 'rewarded_ad';
+ const spontaneousOfferOpen = assistedOfferSource === 'spontaneous' && spontaneousOfferAvailable;
+ const rewardedFallbackOffer = assistedApplicationVariant === 'rewarded_ad' && assistedOfferSource === 'offerwall_fallback';
+ const assistedOfferAvailable = assistedApplicationVariant === 'assisted_application' || rewardedFallbackOffer || spontaneousOfferOpen;
+ const boardFallbackSingleScreen = boardSingleScreen && (rewardedFallbackOffer || spontaneousOfferOpen)
+  && Boolean(assistedApplicationJob);
  const [rewardedApplicationJob, setRewardedApplicationJob] = useState<JobListing | null>(null);
  // The open rewarded offer resumes a click after the Offerwall recovery reload.
  const [rewardedApplicationResumed, setRewardedApplicationResumed] = useState(false);
@@ -8493,9 +8494,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  // «Candidatura spontanea»: the job of a channel enters the same paid offer an ordinary job uses (it never joins the list).
  const handleSpontaneousApply = (job: Record<string, unknown>) => {
-  if (!assistedOfferAvailable) return;
+  if (!spontaneousOfferAvailable) return;
   invalidateAssistedCheckout();
-  setAssistedOfferSource('experiment');
+  setAssistedOfferSource('spontaneous');
   applicationOfferOpenRef.current = true;
   setAssistedApplicationJob(job as unknown as JobListing);
  };
@@ -8519,6 +8520,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   const checkoutEventContext = {
    ...assistedApplicationJobContext(job, assistedApplicationVariant),
    ...extra,
+   ...(isSpontaneousJob(job) ? { source: 'spontaneous' } : {}),
    price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
    // The order is always opened as the 2.99 € one; a registered card is a later step on the same order.
    payment_option: 'now' as const,
@@ -8606,7 +8608,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
     sector: String(job.sector || '').trim() || null,
     category: String(job.category || '').trim() || null,
     ...spontaneousCheckoutFields(job),
-    experimentVariant: assistedApplicationVariant === 'assisted_application' ? 'assisted_application' : 'offerwall_fallback',
+    experimentVariant: assistedApplicationVariant === 'assisted_application' || isSpontaneousJob(job)
+     ? 'assisted_application' : 'offerwall_fallback',
     copyVariant: assistedApplicationCopyVariant,
     ...(isBoardCheckout ? { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER } : {}),
     ...(!isBoardCheckout && assistedApplicationLayoutExperimentActive ? { layoutVariant: assistedApplicationLayoutVariant } : {}),
@@ -9669,7 +9672,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     priceVariant={assistedApplicationPriceVariant}
     priceExperimentActive={assistedApplicationPriceExperimentActive}
     unifiedCheckout={unifiedAssistedCheckout || boardFallbackSingleScreen}
-    trigger={boardFallbackSingleScreen ? OFFERWALL_FIRST_UNIFIED_TRIGGER : undefined}
+    trigger={spontaneousOfferOpen ? 'spontaneous' : boardFallbackSingleScreen ? OFFERWALL_FIRST_UNIFIED_TRIGGER : undefined}
     paymentOptions={boardFallbackSingleScreen ? boardCheckoutPaymentProps.paymentOptions : unifiedAssistedCheckout ? unifiedPaymentOptions : undefined}
     paymentWidget={boardFallbackSingleScreen ? boardCheckoutPaymentProps.paymentWidget : payOnSubmissionOffered && unifiedAssistedCheckout && (activeSumUpPayment || (!assistedCheckoutError && !activeCheckoutRedirect)) ? (
      assistedApplicationCardPanelJsx
@@ -12846,7 +12849,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  mode="company"
  company={companyDisplayName}
  companyKey={companyFollowJob?.companyKey ?? null}
- offerAvailable={assistedOfferAvailable}
+ offerAvailable={spontaneousOfferAvailable}
  onApply={handleSpontaneousApply}
  />
  </Suspense>
@@ -13064,7 +13067,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {/* «Candidature spontanee»: a filter off by default, apart from the job list (they are not openings). */}
  {spontaneousApplicationsEnabled && !companySlugFilter && (
  <Suspense fallback={null}>
- <SpontaneousChannelsSection mode="search" query={searchQuery} offerAvailable={assistedOfferAvailable} onApply={handleSpontaneousApply} />
+ <SpontaneousChannelsSection mode="search" query={searchQuery} offerAvailable={spontaneousOfferAvailable} onApply={handleSpontaneousApply} />
  </Suspense>
  )}
  {spontaneousOfferJsx}
