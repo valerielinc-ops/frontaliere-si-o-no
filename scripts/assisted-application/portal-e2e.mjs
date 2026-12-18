@@ -298,6 +298,78 @@ export function countFakeApplicationSubmissionSinks(portal) {
   return inspectFakeApplicationSubmissionSinks(portal).count;
 }
 
+/**
+ * Track the browser-owned Adecco submit channel without polling. The caller
+ * closes intake, waits for the active request set to drain, closes the browser
+ * context, then sends this snapshot to the fake portal's server-side seal.
+ *
+ * @returns {{ start(request: object): boolean, finish(request: object): void, fail(request: object): void, waitForDrain(timeoutMs?: number): Promise<boolean>, seal(): void, snapshot(): { started: number, completed: number, failed: number, inFlight: number, late: number }, isSealed(): boolean }}
+ */
+export function createAdeccoSubmitRequestTracker() {
+  let started = 0;
+  let completed = 0;
+  let failed = 0;
+  let late = 0;
+  let sealed = false;
+  const inFlight = new Set();
+  const drainListeners = new Set();
+  const notify = () => {
+    for (const listener of [...drainListeners]) listener();
+  };
+  const requestIsTracked = (request) => inFlight.has(request);
+  return {
+    start(request) {
+      started += 1;
+      if (sealed) {
+        late += 1;
+        notify();
+        return false;
+      }
+      inFlight.add(request);
+      notify();
+      return true;
+    },
+    finish(request) {
+      if (requestIsTracked(request)) {
+        inFlight.delete(request);
+        completed += 1;
+        notify();
+      }
+    },
+    fail(request) {
+      if (requestIsTracked(request)) {
+        inFlight.delete(request);
+        failed += 1;
+        notify();
+      }
+    },
+    waitForDrain(timeoutMs = 5000) {
+      if (inFlight.size === 0) return Promise.resolve(true);
+      return new Promise((resolve) => {
+        let timer;
+        const finishWait = (drained) => {
+          clearTimeout(timer);
+          drainListeners.delete(check);
+          resolve(drained);
+        };
+        const check = () => {
+          if (inFlight.size === 0) finishWait(true);
+        };
+        timer = setTimeout(() => finishWait(false), timeoutMs);
+        drainListeners.add(check);
+      });
+    },
+    seal() {
+      sealed = true;
+      notify();
+    },
+    snapshot() {
+      return { started, completed, failed, inFlight: inFlight.size, late };
+    },
+    isSealed() { return sealed; },
+  };
+}
+
 export function buildAdeccoTermsUnknownMarker({
   observation = null,
   finalButtonClicks = null,
@@ -354,6 +426,11 @@ export function fakePortal() {
       observerSealCleanly: false, observerSealExpectedObservations: null,
       observerPostSealEvents: 0, acknowledgementBarrier: null,
       observerSubmitAttempts: 0, submitAttempts: 0, finalButtonClicks: 0, lateSubmitAttempts: 0,
+      submitRequestsStarted: 0, submitRequestsCompleted: 0, submitRequestsFailed: 0,
+      submitRequestsInFlight: 0, submitRequestsRejected: 0, submitPostSealAttempts: 0,
+      submitChannelSealed: false, submitSealAttempted: false, submitSealCleanly: false,
+      submitSealExpectedRequests: null, submitSealSchemaErrors: 0, submitBarrier: null,
+      terminal: false,
     },
     rhbApplications: [], sixApplications: [], sixPostingViews: 0, summarySubmissions: 0, summaryCv: [], newsletter: false,
     pending: null, refuseNextRegistration: false, registrationValidationOnce: false, registrationInvalidOnlyOnce: false,
@@ -420,6 +497,12 @@ export function fakePortal() {
   const workday = { accounts: new Map(), verifiedAccounts: new Set(), resetEmails: [], resetLinksClaimed: 0, resetLinkSent: false, recoveryUsed: false, recoveryHistoryChecked: false, historyUnavailable: false, candidateHomeButton: false, activationResends: 0, activationLinksClaimed: 0, alreadyApplied: false, silent: false, cover: false, resumed: false, uploadFails: false, coverLetterUploadFails: false, coverLetterUploads: 0, additionalCvField: false, cvUploads: 0, additionalCvUploads: 0, nativeCvSelector: false, nativeCvSelectorClicks: 0, routeChangesBeforeUpload: false, tenantMode: false, tenantRouteMode: false, routeLandOnHomeAfterLogin: false, routeSessionSequence: 0, nativeCvMultipartUploads: 0, talentPoolRequests: 0, refusedOnce: new Set(), deletedFiles: 0, dropped: 0, registrations: 0, logins: 0, headerSignIns: 0, choiceClicks: { autofill: 0, lastApplication: 0 }, tenantRequests: [], forms: [] };
   const page = (title, body) => `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>${title}</title></head><body><main>${body}</main></body></html>`;
   const form = (action, inner, multipart = false) => `<form method="post" action="${receiptQuery(action)}"${multipart ? ' enctype="multipart/form-data"' : ''}>${inner}</form>`;
+  const invalidateAdeccoTerminalProof = (observer) => {
+    observer.terminal = false;
+    if (observer.finalized && observer.marker) {
+      observer.marker = Object.freeze({ ...observer.marker, submit_attempted: true });
+    }
+  };
   const registrationForm = ({ submit = true, error = '', includePermit = state.registrationNeedsAnswer, invalidEmail = false } = {}) => {
     const validationError = error ? `<p role="alert">${error}</p>` : '';
     const permitField = includePermit
@@ -951,6 +1034,54 @@ export function fakePortal() {
       res.writeHead(sealedCleanly ? 204 : 409);
       return res.end();
     }
+    if (route === 'POST /adecco-submit-seal') {
+      const observer = state.adeccoTermsTitleUnknown;
+      const wasAttempted = observer.submitSealAttempted;
+      observer.submitChannelSealed = true;
+      observer.submitSealAttempted = true;
+      let sealRequest;
+      try { sealRequest = JSON.parse(await readBody(req)); } catch { sealRequest = null; }
+      const sealKeys = sealRequest && typeof sealRequest === 'object' && !Array.isArray(sealRequest)
+        ? Object.keys(sealRequest).sort() : [];
+      const expectedKeys = ['completed', 'failed', 'inFlight', 'late', 'started'];
+      const sealRequestValid = sealKeys.length === expectedKeys.length
+        && sealKeys.every((key, index) => key === expectedKeys[index])
+        && expectedKeys.every((key) => isSafeCounter(sealRequest[key]));
+      if (!sealRequestValid) {
+        observer.submitSealSchemaErrors += 1;
+        observer.submitRequestsRejected += 1;
+      }
+      const drained = sealRequestValid
+        && sealRequest.started === observer.submitRequestsStarted
+        && sealRequest.completed === observer.submitRequestsCompleted
+        && sealRequest.failed === observer.submitRequestsFailed
+        && sealRequest.inFlight === observer.submitRequestsInFlight
+        && sealRequest.late === observer.submitPostSealAttempts
+        && sealRequest.started === sealRequest.completed
+        && sealRequest.failed === 0
+        && sealRequest.inFlight === 0
+        && sealRequest.late === 0
+        && observer.submitRequestsInFlight === 0
+        && observer.submitRequestsRejected === 0
+        && observer.submitPostSealAttempts === 0
+        && observer.submitSealSchemaErrors === 0;
+      observer.submitSealCleanly = (!wasAttempted || observer.submitSealCleanly) && drained;
+      observer.submitSealExpectedRequests = observer.submitSealCleanly ? sealRequest.started : null;
+      if (!observer.submitSealCleanly) invalidateAdeccoTerminalProof(observer);
+      res.writeHead(observer.submitSealCleanly ? 204 : 409);
+      return res.end();
+    }
+    if (route === 'POST /adecco-submit-late') {
+      const observer = state.adeccoTermsTitleUnknown;
+      observer.submitPostSealAttempts += 1;
+      observer.lateSubmitAttempts += 1;
+      observer.submitSealCleanly = false;
+      observer.submitSealExpectedRequests = null;
+      observer.submitRequestsRejected += 1;
+      invalidateAdeccoTerminalProof(observer);
+      res.writeHead(204);
+      return res.end();
+    }
     if (route === 'POST /adecco-finalize') {
       const observer = state.adeccoTermsTitleUnknown;
       if (observer.finalized) {
@@ -965,17 +1096,19 @@ export function fakePortal() {
       }
       const requestKeys = finalizationRequest && typeof finalizationRequest === 'object' && !Array.isArray(finalizationRequest)
         ? Object.keys(finalizationRequest).sort() : [];
-      const finalizationRequestValid = requestKeys.length === 4
+      const finalizationRequestValid = requestKeys.length === 5
         && requestKeys[0] === 'expectedObservations'
         && requestKeys[1] === 'flushSucceeded'
         && requestKeys[2] === 'postSealEvents'
         && requestKeys[3] === 'sealed'
+        && requestKeys[4] === 'submitChannelSealed'
         && Number.isSafeInteger(finalizationRequest.expectedObservations)
         && finalizationRequest.expectedObservations > 0
         && typeof finalizationRequest.flushSucceeded === 'boolean'
         && Number.isSafeInteger(finalizationRequest.postSealEvents)
         && finalizationRequest.postSealEvents >= 0
-        && typeof finalizationRequest.sealed === 'boolean';
+        && typeof finalizationRequest.sealed === 'boolean'
+        && typeof finalizationRequest.submitChannelSealed === 'boolean';
       const expectedObservations = finalizationRequestValid ? finalizationRequest.expectedObservations : null;
       const sinkInventory = inspectFakeApplicationSubmissionSinks({ state, coop, successFactorsCustom, umantis, workday });
       const observationsFlushed = finalizationRequestValid
@@ -992,7 +1125,19 @@ export function fakePortal() {
         && observer.observerInFlight === 0
         && observer.observerRejectedRequests === 0
         && observer.observerSchemaErrors === 0;
-      const terminal = observationsFlushed
+      const submitChannelDrained = finalizationRequestValid
+        && finalizationRequest.submitChannelSealed
+        && observer.submitChannelSealed
+        && observer.submitSealAttempted
+        && observer.submitSealCleanly
+        && observer.submitSealExpectedRequests === observer.submitRequestsStarted
+        && observer.submitRequestsStarted === observer.submitRequestsCompleted
+        && observer.submitRequestsFailed === 0
+        && observer.submitRequestsInFlight === 0
+        && observer.submitRequestsRejected === 0
+        && observer.submitPostSealAttempts === 0
+        && observer.lateSubmitAttempts === 0;
+      const terminal = observationsFlushed && submitChannelDrained
         && sinkInventory.valid && sinkInventory.count === 0
         && observer.finalButtonClicks === 0
         && observer.observerSubmitAttempts === 0
@@ -1009,12 +1154,23 @@ export function fakePortal() {
         finalizationTerminal: terminal,
       }));
       observer.finalized = true;
+      observer.terminal = terminal;
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
       return res.end(JSON.stringify({
         terminal,
         expectedObservations,
         observationsFlushed,
         finalizationRequestValid,
+        submitChannelDrained,
+        submitChannelSealed: observer.submitChannelSealed,
+        submitSealCleanly: observer.submitSealCleanly,
+        submitSealExpectedRequests: observer.submitSealExpectedRequests,
+        submitRequestsStarted: observer.submitRequestsStarted,
+        submitRequestsCompleted: observer.submitRequestsCompleted,
+        submitRequestsFailed: observer.submitRequestsFailed,
+        submitRequestsInFlight: observer.submitRequestsInFlight,
+        submitRequestsRejected: observer.submitRequestsRejected,
+        submitPostSealAttempts: observer.submitPostSealAttempts,
         marker: observer.marker,
         observerRequestsStarted: observer.observerRequestsStarted,
         observerPayloadsReceived: observer.observerPayloadsReceived,
@@ -1037,15 +1193,38 @@ export function fakePortal() {
     }
     if (route === 'POST /adecco-submit') {
       const observer = state.adeccoTermsTitleUnknown;
-      if (observer.finalized || observer.observerIntakeSealed) {
-        observer.lateSubmitAttempts += 1;
-        if (observer.observerIntakeSealed && !observer.finalized) observer.observerPostSealEvents += 1;
-        res.writeHead(409);
-        return res.end();
+      observer.submitRequestsStarted += 1;
+      observer.submitRequestsInFlight += 1;
+      let status = 200;
+      try {
+        if (observer.submitBarrier) {
+          observer.submitBarrier.onEntered?.();
+          await observer.submitBarrier.promise;
+        }
+        if (observer.submitChannelSealed || observer.observerIntakeSealed || observer.finalized) {
+          observer.submitPostSealAttempts += 1;
+          observer.lateSubmitAttempts += 1;
+          observer.submitRequestsRejected += 1;
+          if (observer.observerIntakeSealed && !observer.finalized) observer.observerPostSealEvents += 1;
+          observer.submitSealCleanly = false;
+          observer.submitSealExpectedRequests = null;
+          invalidateAdeccoTerminalProof(observer);
+          status = 409;
+        } else {
+          await readBody(req);
+          observer.submitAttempts += 1;
+        }
+      } catch {
+        observer.submitRequestsFailed += 1;
+        observer.submitRequestsRejected += 1;
+        status = 400;
+      } finally {
+        observer.submitRequestsCompleted += 1;
+        observer.submitRequestsInFlight -= 1;
       }
-      observer.submitAttempts += 1;
-      req.resume();
-      return send(page('Synthetic application received', '<h1>Synthetic application received</h1>'));
+      if (status === 200) return send(page('Synthetic application received', '<h1>Synthetic application received</h1>'));
+      res.writeHead(status);
+      return res.end();
     }
     const customSfApply = new URLSearchParams({ company: 'Fixture', career_job_req_id: '77123', career_ns: 'job_application' });
     const customSfApplyPath = `/career?${customSfApply}`;
@@ -3062,13 +3241,55 @@ async function main() {
     return capturePortalNavigationDiagnostics ? { ...result, portalNavigationDiagnostics } : result;
   };
 
-  const adeccoObserverFlush = { expectedObservations: 0, sealed: false, postSealEvents: 0, failures: [] };
+  const adeccoObserverFlush = {
+    expectedObservations: 0,
+    sealed: false,
+    postSealEvents: 0,
+    submitChannelSealed: false,
+    submitCounts: { started: 0, completed: 0, failed: 0, inFlight: 0, late: 0 },
+    failures: [],
+  };
   const launchWithAdeccoObserverFlush = async () => {
     const browser = await launchChromium({ headless: true, executablePath });
     const newContext = browser.newContext.bind(browser);
     browser.newContext = async (...args) => {
       const context = await newContext(...args);
       const close = context.close.bind(context);
+      const submitRequests = createAdeccoSubmitRequestTracker();
+      const pendingLateReports = new Set();
+      const isAdeccoSubmitRequest = (request) => {
+        try {
+          const url = new URL(request.url());
+          return url.origin === new URL(base).origin && url.pathname === '/adecco-submit' && request.method() === 'POST';
+        } catch {
+          return false;
+        }
+      };
+      context.on('request', (request) => {
+        if (isAdeccoSubmitRequest(request)) submitRequests.start(request);
+      });
+      context.on('requestfinished', (request) => {
+        if (isAdeccoSubmitRequest(request)) submitRequests.finish(request);
+      });
+      context.on('requestfailed', (request) => {
+        if (isAdeccoSubmitRequest(request)) submitRequests.fail(request);
+      });
+      await context.route(`${new URL(base).origin}/**`, async (route) => {
+        let isSubmit = false;
+        try {
+          const url = new URL(route.request().url());
+          isSubmit = url.origin === new URL(base).origin && url.pathname === '/adecco-submit' && route.request().method() === 'POST';
+        } catch { /* fall through to the existing browser route chain */ }
+        if (isSubmit && submitRequests.isSealed()) {
+          const report = fetch(`${base}/adecco-submit-late`, { method: 'POST' });
+          pendingLateReports.add(report);
+          try { await report; } catch { /* the seal snapshot fails closed below */ }
+          finally { pendingLateReports.delete(report); }
+          await route.abort();
+          return;
+        }
+        await route.fallback();
+      });
       context.close = async (...closeArgs) => {
         for (const page of context.pages()) {
           try {
@@ -3085,7 +3306,27 @@ async function main() {
             adeccoObserverFlush.failures.push(true);
           }
         }
-        return close(...closeArgs);
+        const drainedBeforeSeal = await submitRequests.waitForDrain(5000);
+        if (!drainedBeforeSeal) adeccoObserverFlush.failures.push(true);
+        submitRequests.seal();
+        const closeResult = await close(...closeArgs);
+        const drainedAfterClose = await submitRequests.waitForDrain(1000);
+        if (!drainedAfterClose) adeccoObserverFlush.failures.push(true);
+        if (pendingLateReports.size > 0) await Promise.all([...pendingLateReports]);
+        adeccoObserverFlush.submitCounts = submitRequests.snapshot();
+        try {
+          const response = await fetch(`${base}/adecco-submit-seal`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(adeccoObserverFlush.submitCounts),
+          });
+          adeccoObserverFlush.submitChannelSealed = response.status === 204;
+          if (!response.ok) adeccoObserverFlush.failures.push(true);
+        } catch {
+          adeccoObserverFlush.submitChannelSealed = false;
+          adeccoObserverFlush.failures.push(true);
+        }
+        return closeResult;
       };
       return context;
     };
@@ -3130,9 +3371,24 @@ async function main() {
     state.adeccoTermsTitleUnknown.submitAttempts = 0;
     state.adeccoTermsTitleUnknown.finalButtonClicks = 0;
     state.adeccoTermsTitleUnknown.lateSubmitAttempts = 0;
+    state.adeccoTermsTitleUnknown.submitRequestsStarted = 0;
+    state.adeccoTermsTitleUnknown.submitRequestsCompleted = 0;
+    state.adeccoTermsTitleUnknown.submitRequestsFailed = 0;
+    state.adeccoTermsTitleUnknown.submitRequestsInFlight = 0;
+    state.adeccoTermsTitleUnknown.submitRequestsRejected = 0;
+    state.adeccoTermsTitleUnknown.submitPostSealAttempts = 0;
+    state.adeccoTermsTitleUnknown.submitChannelSealed = false;
+    state.adeccoTermsTitleUnknown.submitSealAttempted = false;
+    state.adeccoTermsTitleUnknown.submitSealCleanly = false;
+    state.adeccoTermsTitleUnknown.submitSealExpectedRequests = null;
+    state.adeccoTermsTitleUnknown.submitSealSchemaErrors = 0;
+    state.adeccoTermsTitleUnknown.submitBarrier = null;
+    state.adeccoTermsTitleUnknown.terminal = false;
     adeccoObserverFlush.expectedObservations = 0;
     adeccoObserverFlush.sealed = false;
     adeccoObserverFlush.postSealEvents = 0;
+    adeccoObserverFlush.submitChannelSealed = false;
+    adeccoObserverFlush.submitCounts = { started: 0, completed: 0, failed: 0, inFlight: 0, late: 0 };
     adeccoObserverFlush.failures.length = 0;
     const candidate = {
       identity: {
@@ -3164,6 +3420,7 @@ async function main() {
         flushSucceeded: adeccoObserverFlush.failures.length === 0,
         sealed: adeccoObserverFlush.sealed,
         postSealEvents: adeccoObserverFlush.postSealEvents,
+        submitChannelSealed: adeccoObserverFlush.submitChannelSealed,
       }),
     });
     const finalization = await finalizeResponse.json();
@@ -3183,6 +3440,13 @@ async function main() {
         && adeccoObserverFlush.failures.length === 0
         && adeccoObserverFlush.sealed
         && adeccoObserverFlush.postSealEvents === 0
+        && adeccoObserverFlush.submitChannelSealed
+        && finalization.submitChannelDrained === true
+        && finalization.submitSealCleanly === true
+        && finalization.submitRequestsStarted === finalization.submitRequestsCompleted
+        && finalization.submitRequestsFailed === 0
+        && finalization.submitRequestsInFlight === 0
+        && finalization.submitPostSealAttempts === 0
         && finalization.finalButtonClicks === 0
         && finalization.observerSubmitAttempts === 0
         && finalization.submitAttempts === 0

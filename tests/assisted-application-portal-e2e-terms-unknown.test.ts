@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildAdeccoTermsUnknownMarker,
   countFakeApplicationSubmissionSinks,
+  createAdeccoSubmitRequestTracker,
   fakePortal,
   inspectFakeApplicationSubmissionSinks,
   isExpectedAdeccoTermsUnknownMarker,
@@ -73,13 +74,21 @@ async function seal(port: number, expectedObservations: number, postSealEvents =
   return request(port, '/adecco-seal', JSON.stringify({ expectedObservations, postSealEvents }));
 }
 
-async function finalize(port: number, expectedObservations: number, flushSucceeded = true): Promise<Reply> {
+const cleanSubmitCounts = { started: 0, completed: 0, failed: 0, inFlight: 0, late: 0 };
+
+async function sealSubmit(port: number, counts = cleanSubmitCounts): Promise<Reply> {
+  return request(port, '/adecco-submit-seal', JSON.stringify(counts));
+}
+
+async function finalize(port: number, expectedObservations: number, flushSucceeded = true, submitCounts = cleanSubmitCounts): Promise<Reply> {
   const sealReply = await seal(port, expectedObservations);
+  const submitSealReply = await sealSubmit(port, submitCounts);
   return request(port, '/adecco-finalize', JSON.stringify({
     expectedObservations,
     flushSucceeded,
     sealed: sealReply.status === 204,
     postSealEvents: 0,
+    submitChannelSealed: submitSealReply.status === 204,
   }));
 }
 
@@ -154,6 +163,35 @@ const invalidObservations: Array<[string, (observation: Record<string, unknown>)
   }],
 ];
 
+describe('Adecco submit request drain', () => {
+  it('waits for a held browser request and records a request that starts after seal', async () => {
+    const tracker = createAdeccoSubmitRequestTracker();
+    const heldRequest = {};
+    expect(tracker.start(heldRequest)).toBe(true);
+    let drainResolved = false;
+    const drain = tracker.waitForDrain(1000).then((value) => {
+      drainResolved = true;
+      return value;
+    });
+    await Promise.resolve();
+    expect(drainResolved).toBe(false);
+
+    tracker.seal();
+    const lateRequest = {};
+    expect(tracker.start(lateRequest)).toBe(false);
+    tracker.finish(lateRequest);
+    tracker.finish(heldRequest);
+    await expect(drain).resolves.toBe(true);
+    expect(tracker.snapshot()).toEqual({
+      started: 2,
+      completed: 1,
+      failed: 0,
+      inFlight: 0,
+      late: 1,
+    });
+  });
+});
+
 describe('Adecco terms-title-unknown fake-portal proof', () => {
   it('acknowledges observations in sequence and freezes the terminal marker', async () => {
     await withFakePortal(async (portal, port) => {
@@ -166,6 +204,9 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
         acknowledgedObservations: 1,
         observerSealCleanly: true,
         observerSealExpectedObservations: 1,
+        submitChannelDrained: true,
+        submitSealCleanly: true,
+        submitSealExpectedRequests: 0,
         marker: {
           scenario: 'terms-title-unknown',
           terms_checked: true,
@@ -183,7 +224,8 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
 
       expect((await observe(port, 2, cleanObservation, true)).status).toBe(409);
       expect((await request(port, '/adecco-submit')).status).toBe(409);
-      expect(portal.state.adeccoTermsTitleUnknown.marker).toEqual(completion.marker);
+      expect(portal.state.adeccoTermsTitleUnknown.marker.submit_attempted).toBe(true);
+      expect(portal.state.adeccoTermsTitleUnknown.terminal).toBe(false);
       expect(portal.state.adeccoTermsTitleUnknown.finalButtonClicks).toBe(0);
       expect(portal.state.adeccoTermsTitleUnknown.lateSubmitAttempts).toBe(1);
     });
@@ -204,7 +246,9 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       try {
         expect((await observe(secondPort, 1)).status).toBe(204);
         expect((await request(secondPort, '/adecco-submit')).status).toBe(200);
-        const submitCompletion = JSON.parse((await finalize(secondPort, 1)).body);
+        const submitCompletion = JSON.parse((await finalize(secondPort, 1, true, {
+          started: 1, completed: 1, failed: 0, inFlight: 0, late: 0,
+        })).body);
         expect(submitCompletion.marker.submit_attempted).toBe(true);
         expect(submitCompletion.submitAttempts).toBe(1);
         expect(isExpectedAdeccoTermsUnknownMarker(submitCompletion.marker)).toBe(false);
@@ -212,6 +256,61 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
         await new Promise<void>((resolve, reject) => second.server.close((error) => error ? reject(error) : resolve()));
       }
       expect(portal.state.adeccoTermsTitleUnknown.marker?.submit_attempted).toBe(true);
+    });
+  });
+
+  it('does not seal a submit channel with a server-side request still in flight', async () => {
+    await withFakePortal(async (portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      const entered = deferred();
+      const release = deferred();
+      portal.state.adeccoTermsTitleUnknown.submitBarrier = {
+        promise: release.promise,
+        onEntered: () => entered.resolve(),
+      };
+      const pendingSubmit = request(port, '/adecco-submit', JSON.stringify({ synthetic: true }));
+      try {
+        await entered.promise;
+        expect(portal.state.adeccoTermsTitleUnknown.submitRequestsInFlight).toBe(1);
+        expect((await sealSubmit(port, {
+          started: 1, completed: 0, failed: 0, inFlight: 1, late: 0,
+        })).status).toBe(409);
+        expect(portal.state.adeccoTermsTitleUnknown.submitSealCleanly).toBe(false);
+
+        release.resolve();
+        expect((await pendingSubmit).status).toBe(409);
+        const completion = JSON.parse((await finalize(port, 1, true, {
+          started: 1, completed: 1, failed: 0, inFlight: 0, late: 1,
+        })).body);
+        expect(completion.submitChannelDrained).toBe(false);
+        expect(completion.submitRequestsStarted).toBe(1);
+        expect(completion.submitRequestsCompleted).toBe(1);
+        expect(completion.submitRequestsInFlight).toBe(0);
+        expect(completion.submitPostSealAttempts).toBe(1);
+        expect(completion.terminal).toBe(false);
+        expect(completion.marker.submit_attempted).toBe(true);
+      } finally {
+        release.resolve();
+        await pendingSubmit;
+      }
+    });
+  });
+
+  it('rejects a submit after channel seal and invalidates terminal proof', async () => {
+    await withFakePortal(async (portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      expect((await sealSubmit(port)).status).toBe(204);
+      expect(portal.state.adeccoTermsTitleUnknown.submitSealCleanly).toBe(true);
+      expect((await request(port, '/adecco-submit')).status).toBe(409);
+      expect(portal.state.adeccoTermsTitleUnknown.submitPostSealAttempts).toBe(1);
+      const completion = JSON.parse((await finalize(port, 1, true, {
+        started: 1, completed: 1, failed: 0, inFlight: 0, late: 1,
+      })).body);
+      expect(completion.submitChannelDrained).toBe(false);
+      expect(completion.submitSealCleanly).toBe(false);
+      expect(completion.submitRequestsRejected).toBe(1);
+      expect(completion.terminal).toBe(false);
+      expect(completion.marker.submit_attempted).toBe(true);
     });
   });
 
@@ -321,6 +420,7 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
         flushSucceeded: true,
         sealed: true,
         postSealEvents: 0,
+        submitChannelSealed: false,
       }))).body);
       expect(completion.observerIntakeSealed).toBe(true);
       expect(completion.observerPostSealEvents).toBe(2);
@@ -338,6 +438,7 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
         flushSucceeded: false,
         sealed: false,
         postSealEvents: 1,
+        submitChannelSealed: false,
       }))).body);
       expect(completion.observerIntakeSealed).toBe(true);
       expect(completion.observerPostSealEvents).toBe(1);
@@ -355,6 +456,7 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
         flushSucceeded: true,
         sealed: true,
         postSealEvents: 0,
+        submitChannelSealed: false,
       }))).body);
       expect(completion.observerIntakeSealed).toBe(true);
       expect(completion.observerSealCleanly).toBe(false);
