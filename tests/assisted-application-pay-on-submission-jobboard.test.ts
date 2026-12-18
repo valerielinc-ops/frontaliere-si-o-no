@@ -17,7 +17,8 @@ describe('JobBoard, two ways to pay', () => {
     expect(source).toMatch(/const sumUpSheetCheckout = assistedApplicationVariant === 'rewarded_ad'\s*&& assistedApplicationPaymentProviderReady\s*&& assistedApplicationPaymentProvider === 'sumup';/);
     expect(source).toContain('useAssistedApplicationPayOnSubmission(unifiedAssistedCheckout || sumUpSheetCheckout)');
     expect(source).toMatch(/const payOnSubmissionOffered = \(unifiedAssistedCheckout \|\| sumUpSheetCheckout\)\s*&& payOnSubmissionFlag.enabled && payLaterBlock !== 'unavailable';/);
-    expect(source).toMatch(/paymentOptions=\{payOnSubmissionOffered && unifiedAssistedCheckout \? \{/);
+    expect(source).toContain('const unifiedPaymentOptions = payOnSubmissionOffered ? {');
+    expect(source).toContain('paymentOptions={unifiedAssistedCheckout ? unifiedPaymentOptions : undefined}');
     expect(source).toMatch(/\) : unifiedAssistedCheckout && activeSumUpPayment \? \(\s*<Suspense[^]*?<SumUpPaymentWidget/);
   });
 
@@ -28,6 +29,19 @@ describe('JobBoard, two ways to pay', () => {
     expect(sheet).toContain('onSelect={selectSheetPayOption}');
     expect(sheet).toContain('onPrepare={prepareCardSetup}');
     expect(sheet).toContain('prices={sheetPaymentPrices}');
+  });
+
+  it('starts the board checkout once per open choice and keeps it inside the offer', () => {
+    expect(source).toContain('boardSingleScreenEnabled && sumUpSheetCheckout && offerwallPaidFallbackEnabled');
+    const checkout = between('const startBoardCheckout = ', 'if (!assistedApplicationJob) {');
+    expect(checkout).toContain('startAssistedCheckout(job, { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER })');
+    expect(checkout).toMatch(/const key = [^\n]+authUser\?\.uid[^\n]+;\s*if \(boardCheckoutAutoStartRef\.current === key\) return;\s*boardCheckoutAutoStartRef\.current = key;/);
+    expect(checkout).toContain('void startBoardCheckout(job)');
+    expect(source).toContain('...(isBoardCheckout ? { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER } : {})');
+    expect(source).toContain('activeSumUpPayment && !unifiedAssistedCheckout && !(boardSingleScreen && rewardedApplicationJob)');
+    const offer = between('const rewardedApplicationOfferJsx', 'const authGateModalJsx');
+    expect(offer).toContain('(!activeSumUpPayment || boardSingleScreen)');
+    expect(offer).toMatch(/\.\.\.\(boardSingleScreen \? \{[^]*?onChoiceVisible: \(\) => autoStartBoardCheckout\(rewardedApplicationJob\),\s*onChooseFree: invalidateAssistedCheckout,[^]*?unifiedPaymentOptions[^]*?assistedApplicationCardPanelJsx/);
   });
 
   it('reports the shown and selected events with the bacheca trigger and passes the selection to card setup', () => {
