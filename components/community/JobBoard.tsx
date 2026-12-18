@@ -3053,6 +3053,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const [assistedApplicationJob, setAssistedApplicationJob] = useState<JobListing | null>(null);
  // «Candidature spontanee»: off by default; while off nothing of it is rendered or loaded.
  const spontaneousApplicationsEnabled = useSpontaneousApplicationsEnabled();
+ const [hasSpontaneousEntry] = useState(() => typeof window !== 'undefined'
+  && new URLSearchParams(window.location.search).has('spontanea'));
  const [assistedOfferSource, setAssistedOfferSource] = useState<'experiment' | 'offerwall_fallback' | 'spontaneous'>('experiment');
  const spontaneousOfferAvailable = assistedApplicationVariant === 'assisted_application'
   || assistedApplicationVariant === 'rewarded_ad';
@@ -13066,7 +13068,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
 
  {/* «Candidature spontanee»: a filter off by default, apart from the job list (they are not openings). */}
- {!companySlugFilter && (
+ {(spontaneousApplicationsEnabled || hasSpontaneousEntry) && !companySlugFilter && (
  <Suspense fallback={null}>
  <SpontaneousChannelsSection mode="search" query={searchQuery} offerAvailable={spontaneousOfferAvailable} offerReady={assistedApplicationVariantReady} onApply={handleSpontaneousApply} />
  </Suspense>

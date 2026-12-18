@@ -4,6 +4,7 @@ import { useTranslation } from '@/services/i18n';
 import {
   normalizeDesiredArea,
   normalizeDesiredRole,
+  storeSpontaneousBoardDraft,
   type SpontaneousChannel,
   type SpontaneousChoice,
 } from '@/services/spontaneousApplications';
@@ -34,17 +35,21 @@ export default function SpontaneousApplicationCard({ channel, offerAvailable, on
   const errorId = useId();
 
   const submit = (event: FormEvent) => {
+    event.preventDefault();
     const desiredRole = normalizeDesiredRole(role);
     if (!desiredRole) {
-      event.preventDefault();
       setShowError(true);
       return;
     }
     setShowError(false);
-    if (boardPath) return;
-    event.preventDefault();
     const desiredArea = normalizeDesiredArea(area);
-    onApply(channel, { desiredRole, ...(desiredArea ? { desiredArea } : {}) });
+    const choice = { desiredRole, ...(desiredArea ? { desiredArea } : {}) };
+    if (boardPath) {
+      storeSpontaneousBoardDraft(channel.id, choice);
+      window.location.assign(`${boardPath}?${new URLSearchParams({ spontanea: channel.id })}`);
+      return;
+    }
+    onApply(channel, choice);
   };
 
   const cardRef = useRef<HTMLElement>(null);
@@ -79,13 +84,11 @@ export default function SpontaneousApplicationCard({ channel, offerAvailable, on
       <p className="mt-2 text-sm leading-6 text-body">{t('jobBoard.spontaneous.honest')}</p>
 
       {offerAvailable && open && (
-        <form className="mt-4 space-y-3" action={boardPath} method="get" onSubmit={submit} noValidate>
-          {boardPath && <input type="hidden" name="spontanea" value={channel.id} />}
+        <form className="mt-4 space-y-3" onSubmit={submit} noValidate>
           <div>
             <label htmlFor={roleId} className="block text-sm font-semibold text-heading">{t('jobBoard.spontaneous.roleLabel')}</label>
             <input
               id={roleId}
-              name={boardPath ? 'spontaneaRuolo' : undefined}
               type="text"
               value={role}
               maxLength={80}
@@ -103,7 +106,6 @@ export default function SpontaneousApplicationCard({ channel, offerAvailable, on
             <label htmlFor={areaId} className="block text-sm font-semibold text-heading">{t('jobBoard.spontaneous.areaLabel')}</label>
             <input
               id={areaId}
-              name={boardPath ? 'spontaneaArea' : undefined}
               type="text"
               value={area}
               maxLength={60}

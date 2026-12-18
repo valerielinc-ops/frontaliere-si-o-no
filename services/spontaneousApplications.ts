@@ -141,6 +141,31 @@ export function channelsMatchingQuery(channels: SpontaneousChannel[], query: str
   });
 }
 
+const SPONTANEOUS_DRAFT_KEY = 'frontaliere:spontaneous-board-draft';
+
+export function storeSpontaneousBoardDraft(id: string, choice: SpontaneousChoice): void {
+  try {
+    sessionStorage.setItem(SPONTANEOUS_DRAFT_KEY, JSON.stringify({ id, ...choice, expiresAt: Date.now() + 10 * 60_000 }));
+  } catch {
+    // The board can still open the form when browser storage is unavailable.
+  }
+}
+
+export function takeSpontaneousBoardDraft(id: string): SpontaneousChoice | null {
+  try {
+    const raw = sessionStorage.getItem(SPONTANEOUS_DRAFT_KEY);
+    if (!raw) return null;
+    const draft = JSON.parse(raw);
+    if (draft?.id !== id || typeof draft.expiresAt !== 'number' || draft.expiresAt <= Date.now()) return null;
+    sessionStorage.removeItem(SPONTANEOUS_DRAFT_KEY);
+    const desiredRole = normalizeDesiredRole(draft.desiredRole);
+    const desiredArea = normalizeDesiredArea(draft.desiredArea);
+    return { desiredRole, ...(desiredArea ? { desiredArea } : {}) };
+  } catch {
+    return null;
+  }
+}
+
 export interface SpontaneousChoice {
   desiredRole: string;
   desiredArea?: string;

@@ -6,8 +6,7 @@ import {
   channelsOfCompany,
   spontaneousJobFromChannel,
   isSpontaneousChannelFresh,
-  normalizeDesiredArea,
-  normalizeDesiredRole,
+  takeSpontaneousBoardDraft,
   useSpontaneousApplicationsStatus,
   useSpontaneousChannels,
   type SpontaneousChannel,
@@ -58,23 +57,15 @@ export default function SpontaneousChannelsSection({ mode, company, companyKey, 
     const id = url.searchParams.get('spontanea');
     if (id === null) return;
     const channel = enabled ? channels?.find((item) => item.id === id && isSpontaneousChannelFresh(item)) : undefined;
-    const role = url.searchParams.get('spontaneaRuolo')?.slice(0, 80) ?? '';
-    const area = url.searchParams.get('spontaneaArea')?.slice(0, 60) ?? '';
-    const desiredRole = normalizeDesiredRole(role);
-    if (channel && desiredRole && !offerReady) return;
+    if (channel && !offerReady) return;
 
     url.searchParams.delete('spontanea');
-    url.searchParams.delete('spontaneaRuolo');
-    url.searchParams.delete('spontaneaArea');
     window.history.replaceState(window.history.state, '', url);
-
+    const choice = takeSpontaneousBoardDraft(id);
     if (!channel) return;
     setFilterOn(true);
-    setEntry({ channel, choice: { desiredRole: role, desiredArea: area } });
-    if (desiredRole && offerAvailable) {
-      const desiredArea = normalizeDesiredArea(area);
-      apply(channel, { desiredRole, ...(desiredArea ? { desiredArea } : {}) });
-    }
+    setEntry({ channel, choice: choice ?? { desiredRole: '' } });
+    if (choice?.desiredRole && offerAvailable) apply(channel, choice);
   });
 
   if (!enabled || !channels?.length) return null;
