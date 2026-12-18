@@ -19,6 +19,10 @@ import {
   isOriginFailureLogEvent,
   isReportOnly,
   issueTitle,
+  collectSnapshot,
+  queryWorkersTelemetry,
+  TELEMETRY_QUERY_BUDGET_MS,
+  WORKERS_DATASET,
 } from '../scripts/cf-observability-audit.mjs';
 
 const retirementDays = Array.from({ length: 7 }, (_, index) => `2026-11-${String(20 + index).padStart(2, '0')}`);
@@ -44,6 +48,25 @@ const healthy = {
 const before = new Date('2026-11-15T00:00:00Z');
 const failing = (snapshot: typeof healthy, now = before) =>
   evaluateChecks(snapshot, now).filter((check) => check.failed).map((check) => check.id);
+
+type CapturedTelemetryRequest = {
+  body: {
+    queryId: string;
+    view: string;
+    parameters: { datasets: unknown[] };
+    timeframe?: { from: number; to: number };
+  };
+  options: { deadlineAt?: number };
+};
+
+function isUnknownRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isDatasetRequestBody(value: unknown): value is { parameters: { datasets: unknown[] } } {
+  if (!isUnknownRecord(value) || !isUnknownRecord(value.parameters)) return false;
+  return Array.isArray(value.parameters.datasets);
+}
 
 // Real Workers Logs shape: query-side sampling interval 10 on every day.
 const completeJobCanonRetirementSnapshot = () => ({
@@ -356,6 +379,382 @@ describe('cf-observability-audit checks', () => {
     expect(issueTitle(check)).not.toMatch(/\d/);
     expect(buildIssueBody(check)).toContain('cf-observability-audit.mjs --dry-run');
     expect(buildIssueBody(check)).not.toContain('bin/rc-env.sh');
+  });
+});
+
+describe('Workers Observability query transport', () => {
+  const body = (queryId = 'test-query') => ({
+    queryId,
+    view: 'calculations',
+    parameters: { datasets: [], filters: [], calculations: [{ operator: 'count' }], groupBys: [] },
+  });
+  const jsonResponse = (status: number, json: unknown, headers: Record<string, string> = {}) => ({
+    ok: status >= 200 && status < 300,
+    status,
+    headers: { get: (name: string) => headers[name.toLowerCase()] ?? null },
+    text: async () => JSON.stringify(json),
+  });
+  const snapshotDependencies = (settingsPayload: unknown, now: number) => ({
+    telemetryQuery: async () => ({
+      calculations: [{ aggregates: [{ value: 0, sampleInterval: 1 }], series: [] }],
+      events: { events: [] },
+    }),
+    samplingHistoryQuery: async () => ({
+      schemaVersion: 1,
+      complete: true,
+      queryFrom: new Date(now - 37 * 864e5).toISOString(),
+      windowFrom: new Date(now - 7 * 864e5).toISOString(),
+      windowTo: new Date(now).toISOString(),
+      baselineAt: null,
+      baselineRate: null,
+      settingsMutations: 0,
+      versionUploads: 0,
+      deployments: 0,
+      blockers: [],
+      pages: 0,
+      records: 0,
+    }),
+    parityQuery: async () => ({
+      v1SubsetOfV2: true,
+      paritySource: 'synthetic',
+      buildId: 'synthetic',
+      checkedV1Slugs: 0,
+      mismatchCount: 0,
+      mismatches: [],
+    }),
+    settingsFetch: async () => ({
+      ok: true,
+      status: 200,
+      json: async () => settingsPayload,
+    }),
+  });
+
+  it('forces every collected telemetry query to the Workers dataset and keeps the seven-day window', async () => {
+    const now = Date.parse('2026-12-10T12:00:00.000Z');
+    const requests: CapturedTelemetryRequest[] = [];
+    const snapshot = await collectSnapshot(now, {
+      telemetryQuery: async (requestBody, options) => {
+        requests.push({ body: requestBody, options });
+        return requestBody.view === 'events'
+          ? { events: { events: [] } }
+          : { calculations: [{ aggregates: [{ value: 0, sampleInterval: 1 }], series: [] }] };
+      },
+      samplingHistoryQuery: async () => ({
+        schemaVersion: 1,
+        complete: true,
+        queryFrom: '2026-11-03T12:00:00.000Z',
+        windowFrom: '2026-12-03T12:00:00.000Z',
+        windowTo: '2026-12-10T12:00:00.000Z',
+        baselineAt: null,
+        baselineRate: null,
+        settingsMutations: 0,
+        versionUploads: 0,
+        deployments: 0,
+        blockers: [],
+        pages: 0,
+        records: 0,
+      }),
+      parityQuery: async () => ({
+        v1SubsetOfV2: true,
+        paritySource: 'synthetic',
+        buildId: 'synthetic',
+        checkedV1Slugs: 0,
+        mismatchCount: 0,
+        mismatches: [],
+      }),
+      settingsFetch: async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({ success: true, result: { observability: {} } }),
+      }),
+    });
+
+    expect(snapshot.queryWindowDays).toBe(7);
+    expect(requests.length).toBeGreaterThan(10);
+    expect(requests.every(({ body: requestBody }) =>
+      requestBody.parameters.datasets.length === 1
+      && requestBody.parameters.datasets[0] === WORKERS_DATASET,
+    )).toBe(true);
+    expect(new Set(requests.map(({ body: requestBody }) => requestBody.queryId)).size).toBe(requests.length);
+    expect(requests[0].body.timeframe).toEqual({ from: now - 7 * 864e5, to: now });
+    expect(requests.every(({ options }) => options.deadlineAt === requests[0].options.deadlineAt)).toBe(true);
+    expect(TELEMETRY_QUERY_BUDGET_MS).toBeLessThan(15 * 60 * 1000);
+  });
+
+  it('overrides an empty dataset list in the final request body', async () => {
+    let sentBody: unknown;
+    const result = await queryWorkersTelemetry(body(), {
+      accountId: 'synthetic-account',
+      token: 'synthetic-token',
+      fetchImpl: async (_url, init) => {
+        const requestInit: RequestInit | undefined = init;
+        if (typeof requestInit?.body !== 'string') throw new Error('Expected serialized telemetry body');
+        sentBody = JSON.parse(requestInit.body);
+        return jsonResponse(200, { success: true, result: { statistics: { bytes_read: 123 }, calculations: [] } });
+      },
+    });
+    if (!isDatasetRequestBody(sentBody)) throw new Error('Expected telemetry parameters with a dataset list');
+    expect(sentBody.parameters.datasets).toEqual(['workers']);
+    expect(result).toMatchObject({ statistics: { bytes_read: 123 } });
+  });
+
+  it.each([
+    ['null', null],
+    ['array', []],
+    ['missing success', {}],
+    ['non-boolean success', { success: 'true', result: { observability: {} } }],
+  ])('rejects malformed script-settings %s payloads', async (_label, settingsPayload) => {
+    const now = Date.now();
+    await expect(collectSnapshot(now, snapshotDependencies(settingsPayload, now)))
+      .rejects.toThrow('script-settings response schema invalid');
+  });
+
+  it.each([
+    ['missing result', { success: true }],
+    ['non-record result', { success: true, result: [] }],
+    ['non-record observability', { success: true, result: { observability: [] } }],
+    ['non-record logs', { success: true, result: { observability: { logs: [] } } }],
+  ])('keeps fail-closed defaults for %s', async (_label, settingsPayload) => {
+    const now = Date.now();
+    const snapshot = await collectSnapshot(
+      now,
+      snapshotDependencies(settingsPayload, now),
+    );
+
+    expect(snapshot.samplingRate).toBeNull();
+    expect(snapshot.redactQueryString).toBeUndefined();
+    expect(evaluateChecks(snapshot).find((check) => check.id === 'log-privacy-settings')?.failed).toBe(true);
+  });
+
+  it('honors Retry-After for 429 and retries within the shared deadline', async () => {
+    let now = 1_000;
+    let calls = 0;
+    const delays: number[] = [];
+    const logs: Record<string, unknown>[] = [];
+    const result = await queryWorkersTelemetry(body('safe-query-1'), {
+      accountId: 'synthetic-account',
+      token: 'synthetic-token',
+      deadlineAt: 10_000,
+      nowImpl: () => now,
+      sleepImpl: async (ms) => { delays.push(ms); now += ms; },
+      logger: (record) => logs.push(record),
+      fetchImpl: async () => {
+        calls += 1;
+        return calls === 1
+          ? jsonResponse(429, { success: false, result: { statistics: { bytes_read: 456 } } }, { 'retry-after': '2' })
+          : jsonResponse(200, { success: true, result: { calculations: [] } });
+      },
+    });
+    expect(result).toEqual({ calculations: [] });
+    expect(calls).toBe(2);
+    expect(delays).toEqual([2_000]);
+    expect(logs).toEqual([{
+      queryId: 'safe-query-1', phase: 'calculations', attempt: 1, status: 429,
+      retryAfterMs: 2_000, bytesRead: 456, failureKind: 'transient-http',
+    }]);
+  });
+
+  it('retries transient network and server failures but does not retry other 4xx', async () => {
+    let networkCalls = 0;
+    const networkResult = await queryWorkersTelemetry(body('network-query'), {
+      accountId: 'synthetic-account', token: 'synthetic-token', deadlineAt: 5_000,
+      nowImpl: () => 1_000, sleepImpl: async () => {}, maxAttempts: 2,
+      fetchImpl: async () => {
+        networkCalls += 1;
+        if (networkCalls === 1) throw new TypeError('fetch failed');
+        return jsonResponse(200, { success: true, result: { ok: true } });
+      },
+      logger: () => {},
+    });
+    expect(networkResult).toEqual({ ok: true });
+    expect(networkCalls).toBe(2);
+
+    let serverCalls = 0;
+    await queryWorkersTelemetry(body('server-query'), {
+      accountId: 'synthetic-account', token: 'synthetic-token', deadlineAt: 5_000,
+      nowImpl: () => 1_000, sleepImpl: async () => {}, maxAttempts: 2,
+      fetchImpl: async () => {
+        serverCalls += 1;
+        return serverCalls === 1
+          ? jsonResponse(503, { success: false })
+          : jsonResponse(200, { success: true, result: { ok: true } });
+      },
+      logger: () => {},
+    });
+    expect(serverCalls).toBe(2);
+
+    let forbiddenCalls = 0;
+    await expect(queryWorkersTelemetry(body('forbidden-query'), {
+      accountId: 'synthetic-account', token: 'synthetic-token', maxAttempts: 4,
+      fetchImpl: async () => {
+        forbiddenCalls += 1;
+        return jsonResponse(403, { success: false, errors: [{ message: 'private response details' }] });
+      },
+      logger: () => {},
+    })).rejects.toMatchObject({ name: 'WorkersTelemetryQueryError', status: 403 });
+    expect(forbiddenCalls).toBe(1);
+  });
+
+  it.each([408, 425])('retries the explicitly transient HTTP %i response', async (status) => {
+    let calls = 0;
+    await queryWorkersTelemetry(body('request-timeout'), {
+      accountId: 'synthetic-account', token: 'synthetic-token', deadlineAt: 10_000,
+      nowImpl: () => 1_000, sleepImpl: async () => {}, maxAttempts: 2,
+      fetchImpl: async () => {
+        calls += 1;
+        return calls === 1
+          ? jsonResponse(status, { success: false })
+          : jsonResponse(200, { success: true, result: { ok: true } });
+      },
+      logger: () => {},
+    });
+    expect(calls).toBe(2);
+  });
+
+  it('does not sleep after the last retry or retry before a Retry-After that exceeds budget', async () => {
+    let calls = 0;
+    const delays: number[] = [];
+    const loggerRecords: Record<string, unknown>[] = [];
+    await expect(queryWorkersTelemetry(body('final-attempt'), {
+      accountId: 'synthetic-account', token: 'synthetic-token', deadlineAt: 10_000,
+      nowImpl: () => 1_000, sleepImpl: async (ms) => { delays.push(ms); }, maxAttempts: 2,
+      fetchImpl: async () => {
+        calls += 1;
+        return jsonResponse(429, { success: false }, { 'retry-after': '1' });
+      },
+      logger: (record) => loggerRecords.push(record),
+    })).rejects.toMatchObject({ name: 'WorkersTelemetryQueryError', status: 429 });
+    expect(calls).toBe(2);
+    expect(delays).toEqual([1_000]);
+    expect(loggerRecords).toHaveLength(2);
+
+    calls = 0;
+    delays.length = 0;
+    await expect(queryWorkersTelemetry(body('budget-expired'), {
+      accountId: 'synthetic-account', token: 'synthetic-token', deadlineAt: 5_000,
+      nowImpl: () => 1_000, sleepImpl: async (ms) => { delays.push(ms); }, maxAttempts: 4,
+      fetchImpl: async () => {
+        calls += 1;
+        return jsonResponse(429, { success: false }, { 'retry-after': '30' });
+      },
+      logger: () => {},
+    })).rejects.toMatchObject({ status: 429 });
+    expect(calls).toBe(1);
+    expect(delays).toEqual([]);
+  });
+
+  it('bounds response-body reads and logs only redacted diagnostics', async () => {
+    let requestSignal: AbortSignal | undefined;
+    const logs: Record<string, unknown>[] = [];
+    const error = await queryWorkersTelemetry(body('diagnostic-query'), {
+      accountId: 'synthetic-account', token: 'secret-token', deadlineAt: Date.now() + 1000,
+      attemptTimeoutMs: 20, maxAttempts: 1, logger: (record) => logs.push(record),
+      fetchImpl: async (_url, init) => {
+        requestSignal = init?.signal as AbortSignal;
+        return { ok: true, status: 200, headers: { get: () => null }, text: () => new Promise<string>(() => {}) };
+      },
+    }).catch((caught) => caught as Error & { status?: unknown });
+    expect(error).toMatchObject({ name: 'WorkersTelemetryQueryError', status: 200, failureKind: 'timeout' });
+    expect(requestSignal?.aborted).toBe(true);
+    expect(JSON.stringify(logs)).not.toContain('secret-token');
+    expect(JSON.stringify(logs)).not.toContain('private response');
+    expect(JSON.stringify(logs)).toContain('diagnostic-query');
+    expect(logs[0]).toMatchObject({ status: 200, failureKind: 'timeout' });
+  });
+
+  it('preserves a 429 Retry-After received before a response-body timeout', async () => {
+    let now = 1_000;
+    let calls = 0;
+    let firstSignal: AbortSignal | undefined;
+    const delays: number[] = [];
+    const logs: Record<string, unknown>[] = [];
+    const result = await queryWorkersTelemetry(body('rate-limit-body-timeout'), {
+      accountId: 'synthetic-account', token: 'synthetic-token', deadlineAt: 70_000,
+      nowImpl: () => now,
+      sleepImpl: async (ms) => { delays.push(ms); now += ms; },
+      attemptTimeoutMs: 10, maxAttempts: 2,
+      logger: (record) => logs.push(record),
+      fetchImpl: async (_url, init) => {
+        calls += 1;
+        if (calls > 1) return jsonResponse(200, { success: true, result: { ok: true } });
+        firstSignal = init?.signal as AbortSignal;
+        return {
+          ok: false,
+          status: 429,
+          headers: { get: (name: string) => name === 'retry-after' ? '60' : null },
+          text: () => new Promise<string>(() => {}),
+        };
+      },
+    });
+
+    expect(result).toEqual({ ok: true });
+    expect(firstSignal?.aborted).toBe(true);
+    expect(calls).toBe(2);
+    expect(delays).toEqual([60_000]);
+    expect(logs[0]).toMatchObject({
+      queryId: 'rate-limit-body-timeout',
+      status: 429,
+      retryAfterMs: 60_000,
+      failureKind: 'timeout',
+    });
+  });
+
+  it.each(['timeout', 'reset'] as const)('retries a transient HTTP 200 response-body %s', async (failureKind) => {
+    let calls = 0;
+    const delays: number[] = [];
+    const logs: Record<string, unknown>[] = [];
+    const result = await queryWorkersTelemetry(body(`body-200-${failureKind}`), {
+      accountId: 'synthetic-account', token: 'synthetic-token', deadlineAt: 10_000,
+      nowImpl: () => 1_000,
+      attemptTimeoutMs: 10, maxAttempts: 2,
+      sleepImpl: async (ms) => { delays.push(ms); },
+      logger: (record) => logs.push(record),
+      fetchImpl: async () => {
+        calls += 1;
+        if (calls > 1) return jsonResponse(200, { success: true, result: { ok: true } });
+        return {
+          ok: true,
+          status: 200,
+          headers: { get: () => null },
+          text: failureKind === 'timeout'
+            ? () => new Promise<string>(() => {})
+            : async () => { throw Object.assign(new Error('response body reset'), { code: 'ECONNRESET' }); },
+        };
+      },
+    });
+
+    expect(result).toEqual({ ok: true });
+    expect(calls).toBe(2);
+    expect(logs[0]).toMatchObject({
+      queryId: `body-200-${failureKind}`,
+      status: 200,
+      failureKind: failureKind === 'timeout' ? 'timeout' : 'response-body',
+    });
+    expect(delays).toEqual([1000]);
+  });
+
+  it.each([400, 401, 403])('does not retry a body timeout after HTTP %i headers', async (status) => {
+    let calls = 0;
+    const delays: number[] = [];
+    const error = await queryWorkersTelemetry(body(`nontransient-${status}`), {
+      accountId: 'synthetic-account', token: 'synthetic-token', deadlineAt: Date.now() + 1000,
+      attemptTimeoutMs: 10, maxAttempts: 4,
+      sleepImpl: async (ms) => { delays.push(ms); },
+      logger: () => {},
+      fetchImpl: async () => {
+        calls += 1;
+        return {
+          ok: false,
+          status,
+          headers: { get: () => null },
+          text: () => new Promise<string>(() => {}),
+        };
+      },
+    }).catch((caught) => caught as Error & { status?: unknown; failureKind?: unknown });
+
+    expect(error).toMatchObject({ name: 'WorkersTelemetryQueryError', status, failureKind: 'timeout' });
+    expect(calls).toBe(1);
+    expect(delays).toEqual([]);
   });
 });
 
