@@ -29,6 +29,7 @@ describe('chiamante cloud-run delle generazioni crawler', () => {
       digest: `sha256:${'b'.repeat(64)}`,
       valid: true,
       reasons: [],
+      expectedCrawlerIds: ['acme'],
     });
     const ok = validateCrawlerGenerationLedgerEntry(createCrawlerGenerationLedgerEntry(manifest(CLOUD_RUN_CALLER_REPOSITORY)) as never);
     expect(ok).toMatchObject({ valid: true });

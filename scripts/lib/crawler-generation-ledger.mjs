@@ -63,7 +63,7 @@ function exactKeys(value, keys) {
 
 function ledgerPayload(manifest) {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     group: manifest.group,
     generationToken: manifest.generationToken,
     callerRepository: manifest.callerRepository,
@@ -74,6 +74,9 @@ function ledgerPayload(manifest) {
     manifestDigest: manifest.digest,
     valid: manifest.valid,
     reasons: manifest.reasons,
+    // The finalizer manifest carries the members selected for this run.
+    // The Cloud Run launcher narrows its roster before invoking the finalizer.
+    expectedCrawlerIds: [...manifest.expectedCrawlerIds],
   };
 }
 
