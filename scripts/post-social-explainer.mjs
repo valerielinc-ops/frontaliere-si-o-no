@@ -35,7 +35,7 @@ import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { loadJobIndex, loadJobSections, loadLedger } from './lib/social-post-utils.mjs';
 import { enqueuePost, ledgerPathFor, loadQueue, queuePathFor } from './lib/social-publish-queue.mjs';
 import { uploadCarouselSlides, uploadCarouselVideo } from './lib/social-carousel-upload.mjs';
-import { resolveSocialExplainerMode, resolveSocialStoryMode } from './lib/social-explainer-mode.mjs';
+import { isScheduledTrigger, resolveSocialExplainerMode, resolveSocialStoryMode } from './lib/social-explainer-mode.mjs';
 import { buildArticleSource, loadArticlePrompt } from './lib/social-explainer-script-article.mjs';
 import { ALARM_TITLE, addDays, runExplainer } from './lib/social-explainer-run.mjs';
 import { createModelCaller } from './lib/social-explainer-model-calls.mjs';
@@ -289,7 +289,7 @@ export function createAlarm({ env = process.env, log = console.log, load = () =>
 /** The effective plan of this invocation from its environment and flags. */
 export function resolveInvocation({ args, env = process.env, now = Date.now() }) {
   const mode = resolveSocialExplainerMode(env);
-  const scheduled = String(env.GITHUB_EVENT_NAME ?? '') === 'schedule';
+  const scheduled = isScheduledTrigger(env);
   const todayIso = env.TODAY_ISO || (args.date ? addDays(args.date, 1) : new Date(now).toISOString().slice(0, 10));
   return {
     mode,
