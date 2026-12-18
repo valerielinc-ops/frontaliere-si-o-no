@@ -96,10 +96,17 @@ describe('public config edge route', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  it('preserves no-store on the function fail-open response', async () => {
+  it.each([
+    ['no-store', 'no-store'],
+    ['no-store, max-age=0', 'no-store, max-age=0'],
+    ['No-Store', 'No-Store'],
+    ['private, max-age=0', 'private, max-age=0'],
+    ['max-age=0,   PrIvAtE', 'max-age=0,   PrIvAtE'],
+    ['public, max-age=300, s-maxage=300', BROWSER_CACHE_CONTROL],
+  ])('handles upstream Cache-Control %s', async (upstreamCacheControl, expectedCacheControl) => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', {
       status: 200,
-      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': upstreamCacheControl },
     }));
 
     const first = await worker.fetch(new Request(CACHE_KEY), {});
@@ -107,7 +114,7 @@ describe('public config edge route', () => {
 
     expect(first.status).toBe(200);
     expect(second.status).toBe(200);
-    expect(first.headers.get('Cache-Control')).toBe('no-store');
+    expect(first.headers.get('Cache-Control')).toBe(expectedCacheControl);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(fetchMock).toHaveBeenCalledWith(PUBLIC_CONFIG_ORIGIN, expect.objectContaining({ cf: { cacheEverything: true } }));
   });
