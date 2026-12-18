@@ -200,9 +200,10 @@ export function extractLabelledDetailValue(html = '', label = '', metadataClass 
 }
 
 /**
- * Preserve the distinction between absent labelled metadata and conflicting
- * values from a configured source block. Runtime extraction uses this result
- * so ambiguous workplace evidence cannot be mistaken for missing evidence.
+ * Preserve the distinction between absent labelled evidence and conflicting
+ * values across exact headings and the optional configured metadata block.
+ * Returning the first match would hide conflicts and let a later fallback
+ * treat ambiguous workplace evidence as missing.
  *
  * @param {string} html
  * @param {string} label
@@ -214,6 +215,11 @@ function extractLabelledDetailValueOutcome(html = '', label = '', metadataClass 
   if (!wanted) return { status: 'missing', value: '', values: [] };
   const source = String(html || '');
   const headings = /<h([1-6])\b[^>]*>([\s\S]{0,500}?)<\/h\1>/gi;
+  const distinctValues = new Map();
+  const addValue = (value) => {
+    const normalized = normalizedLabel(value);
+    if (normalized && !distinctValues.has(normalized)) distinctValues.set(normalized, value);
+  };
   let heading;
   while ((heading = headings.exec(source))) {
     if (normalizedLabel(heading[2]) !== wanted) continue;
@@ -222,36 +228,34 @@ function extractLabelledDetailValueOutcome(html = '', label = '', metadataClass 
     const section = afterHeading.slice(0, nextHeading ? nextHeading.index : 1500);
     const paragraph = /<p\b[^>]*>([\s\S]{1,500}?)<\/p>/i.exec(section);
     const value = paragraph ? textOf(paragraph[1].replace(/&nbsp;/gi, ' ')) : '';
-    if (value) return { status: 'resolved', value, values: [value] };
+    if (value) addValue(value);
   }
 
   const metadataClassToken = String(metadataClass || '').trim();
-  if (!metadataClassToken || /\s/u.test(metadataClassToken)) {
-    return { status: 'missing', value: '', values: [] };
-  }
-
-  // Some source pages render labelled metadata as adjacent child divs rather
-  // than headings and paragraphs. Restrict this fallback to an explicit
-  // configured wrapper class and an exact configured label so generic page
-  // chrome called "Location" cannot become vacancy evidence.
-  const distinctValues = new Map();
-  for (const opening of scanMarkupStartTags(source, 'div')) {
-    if (!readAttr(opening.raw, 'class').split(/\s+/u).includes(metadataClassToken)) continue;
-    const container = extractBalancedTagBlockWithStatus(
-      source.slice(opening.end),
-      'div',
-      Math.max(1, source.length - opening.end),
-    );
-    if (!container.complete) continue;
-    const children = directDivChildren(container.html);
-    for (let index = 0; index + 1 < children.length; index += 1) {
-      if (normalizedLabel(children[index]) !== wanted) continue;
-      const value = textOf(children[index + 1].replace(/&nbsp;/gi, ' '))
-        .replace(/\s+/g, ' ')
-        .trim();
-      if (value) distinctValues.set(normalizedLabel(value), value);
+  if (metadataClassToken && !/\s/u.test(metadataClassToken)) {
+    // Some source pages render labelled metadata as adjacent child divs rather
+    // than headings and paragraphs. Restrict this source to an explicit
+    // configured wrapper class and an exact configured label so generic page
+    // chrome called "Location" cannot become vacancy evidence.
+    for (const opening of scanMarkupStartTags(source, 'div')) {
+      if (!readAttr(opening.raw, 'class').split(/\s+/u).includes(metadataClassToken)) continue;
+      const container = extractBalancedTagBlockWithStatus(
+        source.slice(opening.end),
+        'div',
+        Math.max(1, source.length - opening.end),
+      );
+      if (!container.complete) continue;
+      const children = directDivChildren(container.html);
+      for (let index = 0; index + 1 < children.length; index += 1) {
+        if (normalizedLabel(children[index]) !== wanted) continue;
+        const value = textOf(children[index + 1].replace(/&nbsp;/gi, ' '))
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (value) addValue(value);
+      }
     }
   }
+
   const values = [...distinctValues.values()];
   if (values.length > 1) return { status: 'ambiguous', value: '', values };
   if (values.length === 1) return { status: 'resolved', value: values[0], values };
