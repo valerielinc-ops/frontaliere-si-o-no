@@ -2020,6 +2020,7 @@ function nativeQuestionText(value, counter = null) {
         || element.classList.contains('ui-state-disabled'),
       href: element.tagName === 'A' && /^https?:/.test(element.href || '') ? element.href : '',
       formId: element.form || element.closest('form') ? idFor(element.form || element.closest('form')) : '',
+      formInstance: element.form || element.closest('form') ? controlInstanceFor(element.form || element.closest('form')) : '',
       ...(isSiteChromeControl(element) || pinpointFormChrome(element) ? { chrome: true } : {}),
       ...(disclosureToggle(element) ? { popup: true } : {}),
       ...(openedMenuItem(element) ? { menuItem: true } : {}),
