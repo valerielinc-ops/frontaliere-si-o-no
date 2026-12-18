@@ -859,12 +859,12 @@
     },
     {
       "id": "spitex-ch-2a4bff790cf9",
-      "slug": "kauffrau-kaufmann-efz-pensum-60-70-eintritt-nach-vereinbarung-spitex-ch-seuzach",
+      "slug": "impiegato-a-commerciale-afc-grado-di-occupazione-60-70-inizio-secondo-accordi-spitex-regioseuzach-seuzach",
       "slugByLocale": {
         "de": "kauffrau-kaufmann-efz-pensum-60-70-eintritt-nach-vereinbarung-spitex-ch-seuzach",
-        "it": "kauffrau-kaufmann-efz-pensum-60-70-eintritt-nach-vereinbarung-spitex-ch-seuzach",
-        "en": "kauffrau-kaufmann-efz-pensum-60-70-eintritt-nach-vereinbarung-spitex-ch-seuzach",
-        "fr": "kauffrau-kaufmann-efz-pensum-60-70-eintritt-nach-vereinbarung-spitex-ch-seuzach"
+        "it": "impiegato-a-commerciale-afc-grado-di-occupazione-60-70-inizio-secondo-accordi-spitex-regioseuzach-seuzach",
+        "en": "commercial-clerk-with-federal-certificate-of-proficiency-efz-60-70-workload-start-date-to-be-agreed-spitex-regioseuzach",
+        "fr": "employe-e-de-commerce-cfc-taux-d-occupation-60-a-70-entree-en-fonction-a-convenir-spitex-regioseuzach-seuzach"
       },
       "company": "Spitex RegioSeuzach",
       "companyKey": "spitex-ch",
@@ -941,7 +941,18 @@
       "streetAddress": "Breitestrasse 8b",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T01:40:24.445Z"
+      "firstSeenAt": "2026-12-18T01:40:24.445Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kauffrau-kaufmann-efz-pensum-60-70-eintritt-nach-vereinbarung-spitex-ch-seuzach"
+        ],
+        "en": [
+          "kauffrau-kaufmann-efz-pensum-60-70-eintritt-nach-vereinbarung-spitex-ch-seuzach"
+        ],
+        "fr": [
+          "kauffrau-kaufmann-efz-pensum-60-70-eintritt-nach-vereinbarung-spitex-ch-seuzach"
+        ]
+      }
     },
     {
       "id": "spitex-ch-9d6b2f38ccd3",
@@ -1438,8 +1449,8 @@
       "slugByLocale": {
         "de": "wissenschaftliche-r-mitarbeiter-in-digitalisierung-ehealth-70-100-spitex-ch-bern",
         "it": "wissenschaftliche-r-collaboratore-trice-digitalisierung-ehealth-70-100-spitex-schweiz-bern",
-        "en": "wissenschaftliche-r-mitarbeiter-in-digitalisierung-ehealth-70-100-spitex-ch-bern",
-        "fr": "wissenschaftliche-r-mitarbeiter-in-digitalisierung-ehealth-70-100-spitex-ch-bern"
+        "en": "research-assistant-digitalisation-ehealth-70-100-spitex-schweiz-bern",
+        "fr": "collaborateur-trice-scientifique-numerisation-et-e-sante-70-100-spitex-schweiz-bern"
       },
       "company": "Spitex Schweiz",
       "companyKey": "spitex-ch",
@@ -1488,6 +1499,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "wissenschaftliche-r-mitarbeiter-in-digitalisierung-ehealth-70-100-spitex-ch-bern"
+        ],
+        "en": [
+          "wissenschaftliche-r-mitarbeiter-in-digitalisierung-ehealth-70-100-spitex-ch-bern"
+        ],
+        "fr": [
           "wissenschaftliche-r-mitarbeiter-in-digitalisierung-ehealth-70-100-spitex-ch-bern"
         ]
       },
@@ -1595,10 +1612,10 @@
     },
     {
       "id": "spitex-ch-08a55727b308",
-      "slug": "pflegehelfer-in-srk-40-80-spitex-ch-liestal",
+      "slug": "assistente-sanitario-a-crs-40-80-spitex-regio-liestal-liestal",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-40-80-spitex-ch-liestal",
-        "it": "pflegehelfer-in-srk-40-80-spitex-ch-liestal",
+        "it": "assistente-sanitario-a-crs-40-80-spitex-regio-liestal-liestal",
         "en": "pflegehelfer-in-srk-40-80-spitex-ch-liestal",
         "fr": "pflegehelfer-in-srk-40-80-spitex-ch-liestal"
       },
@@ -1676,16 +1693,21 @@
       },
       "streetAddress": "Hammerstrasse 49",
       "streetAddressSource": "zefix-registry",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-40-80-spitex-ch-liestal"
+        ]
+      }
     },
     {
       "id": "spitex-ch-1b4933970b4f",
-      "slug": "fachfrau-fachmann-gesundheit-efz-regionaler-nachtdienst-spitex-ch-liestal",
+      "slug": "operatore-operatrice-socio-sanitario-a-afc-servizio-notturno-regionale-spitex-regio-liestal-liestal",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-efz-regionaler-nachtdienst-spitex-ch-liestal",
-        "it": "fachfrau-fachmann-gesundheit-efz-regionaler-nachtdienst-spitex-ch-liestal",
-        "en": "fachfrau-fachmann-gesundheit-efz-regionaler-nachtdienst-spitex-ch-liestal",
-        "fr": "fachfrau-fachmann-gesundheit-efz-regionaler-nachtdienst-spitex-ch-liestal"
+        "it": "operatore-operatrice-socio-sanitario-a-afc-servizio-notturno-regionale-spitex-regio-liestal-liestal",
+        "en": "healthcare-specialist-efz-regional-night-shift-spitex-regio-liestal-liestal",
+        "fr": "assistant-e-en-soins-de-sante-cfc-service-de-nuit-regional-spitex-regio-liestal-liestal"
       },
       "company": "Spitex Regio Liestal",
       "companyKey": "spitex-ch",
@@ -1762,7 +1784,18 @@
       "streetAddress": "Hammerstrasse 49",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T01:40:18.676Z"
+      "firstSeenAt": "2026-12-18T01:40:18.676Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-efz-regionaler-nachtdienst-spitex-ch-liestal"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-efz-regionaler-nachtdienst-spitex-ch-liestal"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-efz-regionaler-nachtdienst-spitex-ch-liestal"
+        ]
+      }
     },
     {
       "id": "spitex-ch-b9743e176c6f",
@@ -2266,8 +2299,8 @@
       "slugByLocale": {
         "fr": "une-collaboratrice-ou-un-collaborateur-scientifique-en-numerisation-et-ehealth-70-100",
         "it": "une-collaboratrice-ou-un-collaborateur-scientifique-en-numerisation-et-ehealth-70-100",
-        "en": "une-collaboratrice-ou-un-collaborateur-scientifique-en-numerisation-et-ehealth-70-100",
-        "de": "une-collaboratrice-ou-un-collaborateur-scientifique-en-numerisation-et-ehealth-70-100"
+        "en": "a-research-associate-in-digitalisation-and-ehealth-70-100-aide-et-soins-a-domicile-suisse-berne",
+        "de": "eine-wissenschaftliche-mitarbeiterin-oder-ein-wissenschaftlicher-mitarbeiter-fur-digitalisierung-und-ehealth-70-100-aide"
       },
       "company": "Aide et soins à domicile Suisse",
       "companyKey": "spitex-ch",
@@ -2330,7 +2363,15 @@
       "streetAddress": "Berne",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T01:40:14.523Z"
+      "firstSeenAt": "2026-12-18T01:40:14.523Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "une-collaboratrice-ou-un-collaborateur-scientifique-en-numerisation-et-ehealth-70-100"
+        ],
+        "de": [
+          "une-collaboratrice-ou-un-collaborateur-scientifique-en-numerisation-et-ehealth-70-100"
+        ]
+      }
     },
     {
       "id": "spitex-ch-32cdcbbdb5bf",

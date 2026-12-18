@@ -1950,12 +1950,12 @@
     },
     {
       "id": "tether-5e7de871a9a9",
-      "slug": "applied-protocol-cryptographer-100-remote-tether-ch",
+      "slug": "crittografo-di-protocolli-applicati-100-da-remoto-tether-operations-lugano-ticino",
       "slugByLocale": {
         "en": "applied-protocol-cryptographer-100-remote-tether-ch",
-        "it": "applied-protocol-cryptographer-100-remote-tether-ch",
-        "de": "applied-protocol-cryptographer-100-remote-tether-ch",
-        "fr": "applied-protocol-cryptographer-100-remote-tether-ch"
+        "it": "crittografo-di-protocolli-applicati-100-da-remoto-tether-operations-lugano-ticino",
+        "de": "kryptograf-fur-angewandte-protokolle-100-remote-tether-operations-lugano-ticino",
+        "fr": "cryptographe-specialise-en-protocoles-appliques-100-a-distance-tether-operations-lugano-ticino"
       },
       "company": "Tether Operations",
       "companyKey": "tether",
@@ -2020,7 +2020,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:26:16.056Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:26:16.056Z"
+      "firstSeenAt": "2026-12-18T01:26:16.056Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "applied-protocol-cryptographer-100-remote-tether-ch"
+        ],
+        "de": [
+          "applied-protocol-cryptographer-100-remote-tether-ch"
+        ],
+        "fr": [
+          "applied-protocol-cryptographer-100-remote-tether-ch"
+        ]
+      }
     },
     {
       "id": "tether-4354a8bcbb17",
@@ -2098,12 +2109,12 @@
     },
     {
       "id": "tether-b33459a25df0",
-      "slug": "ai-researcher-100-remote-worldwide-tether-ch",
+      "slug": "ricercatore-in-ia-100-da-remoto-in-tutto-il-mondo-tether-operations-chiasso-ticino",
       "slugByLocale": {
         "en": "ai-researcher-100-remote-worldwide-tether-ch",
-        "it": "ai-researcher-100-remote-worldwide-tether-ch",
-        "de": "ai-researcher-100-remote-worldwide-tether-ch",
-        "fr": "ai-researcher-100-remote-worldwide-tether-ch"
+        "it": "ricercatore-in-ia-100-da-remoto-in-tutto-il-mondo-tether-operations-chiasso-ticino",
+        "de": "ki-forscher-100-remote-weltweit-tether-operations-chiasso-ticino",
+        "fr": "chercheur-en-ia-100-a-distance-dans-le-monde-entier-tether-operations-chiasso-ticino"
       },
       "company": "Tether Operations",
       "companyKey": "tether",
@@ -2168,7 +2179,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:26:15.988Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:26:15.988Z"
+      "firstSeenAt": "2026-12-18T01:26:15.988Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ai-researcher-100-remote-worldwide-tether-ch"
+        ],
+        "de": [
+          "ai-researcher-100-remote-worldwide-tether-ch"
+        ],
+        "fr": [
+          "ai-researcher-100-remote-worldwide-tether-ch"
+        ]
+      }
     }
   ]
 }

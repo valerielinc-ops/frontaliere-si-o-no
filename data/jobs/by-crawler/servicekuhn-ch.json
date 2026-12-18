@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "servicekuhn-ch-ddd8bb17d2f0",
-      "slug": "automechaniker-in-im-ruhestand-teilzeit-im-stundenlohn-thalwil-zh-servicekuhn-ch-ch",
+      "slug": "meccanico-a-automobilistico-a-in-pensione-part-time-retribuito-a-ore-servicekuhn-thalwil-zh",
       "slugByLocale": {
         "de": "automechaniker-in-im-ruhestand-teilzeit-im-stundenlohn-thalwil-zh-servicekuhn-ch-ch",
-        "it": "automechaniker-in-im-ruhestand-teilzeit-im-stundenlohn-thalwil-zh-servicekuhn-ch-ch",
-        "en": "automechaniker-in-im-ruhestand-teilzeit-im-stundenlohn-thalwil-zh-servicekuhn-ch-ch",
-        "fr": "automechaniker-in-im-ruhestand-teilzeit-im-stundenlohn-thalwil-zh-servicekuhn-ch-ch"
+        "it": "meccanico-a-automobilistico-a-in-pensione-part-time-retribuito-a-ore-servicekuhn-thalwil-zh",
+        "en": "retired-auto-mechanic-part-time-on-an-hourly-wage-servicekuhn-thalwil-zh",
+        "fr": "mecanicien-ne-automobile-a-la-retraite-a-temps-partiel-paye-a-l-heure-servicekuhn-thalwil-zh"
       },
       "company": "servicekuhn",
       "companyKey": "servicekuhn-ch",
@@ -73,7 +73,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-12T22:31:50.729Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:31:50.729Z"
+      "firstSeenAt": "2026-12-17T22:31:50.729Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automechaniker-in-im-ruhestand-teilzeit-im-stundenlohn-thalwil-zh-servicekuhn-ch-ch"
+        ],
+        "en": [
+          "automechaniker-in-im-ruhestand-teilzeit-im-stundenlohn-thalwil-zh-servicekuhn-ch-ch"
+        ],
+        "fr": [
+          "automechaniker-in-im-ruhestand-teilzeit-im-stundenlohn-thalwil-zh-servicekuhn-ch-ch"
+        ]
+      }
     },
     {
       "id": "servicekuhn-ch-efe18a462422",

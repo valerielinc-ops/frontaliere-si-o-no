@@ -721,6 +721,70 @@ const COPY = {
 // separate from the post-payment concierge copy above: this message is about
 // an unfinished checkout, never about newsletter engagement or a completed
 // service. Placeholders: {job}, {count}, {price}.
+const PAY_LATER_CUSTOMER_FR = {
+  introSubject: "Ta candidature pour {job} : ce dont j'ai besoin pour l'envoyer",
+  recoverySubject: 'Ta candidature pour {job} : reprenons ici',
+  needTitle: "Pour préparer et envoyer la candidature à ta place, j'ai besoin de :",
+  needs: [
+    'ton CV (PDF, DOC ou DOCX) ;',
+    "tes nom et prénom, téléphone et e-mail à communiquer à l'entreprise ;",
+    'ton permis de travail en Suisse (par exemple G ou B) ou ta nationalité ;',
+    'ta date de disponibilité et si tu cherches un temps plein ou partiel ;',
+    'les langues que tu parles et ton niveau ;',
+    "facultatif : prétentions salariales, lettre de motivation, diplômes ou certificats de travail demandés par l'annonce. Si tu n’as pas de lettre, je la prépare.",
+  ],
+  replyTitle: 'Le plus simple : réponds à cet e-mail',
+  replyBody: 'en joignant ton CV et en indiquant les informations ci-dessus.',
+  uploadAlt: 'Tu peux aussi déposer ton CV depuis la page de ta commande, avec le même compte que pour le paiement :',
+  nextBody: "Dans les 2 jours ouvrables suivant la réception de tes documents, je prépare la candidature et je l'envoie à l'entreprise par le canal indiqué dans l'annonce (portail ou e-mail). Je t’écris dès qu'elle est envoyée.",
+  nextBodyAuto: "Dès réception de ton CV, je prépare la candidature. Dans quelques heures, je t’envoie un second e-mail avec le brouillon (la lettre et les textes que nous enverrons en ton nom) : tu pourras l'approuver ou me demander des modifications. C'est seulement à partir de ce moment que tu as 12 heures pour répondre ; sans réponse, la candidature part telle quelle. Si le portail de l'entreprise demande une dernière étape de ta part, je t’envoie tout le nécessaire pour la terminer en 2 minutes.",
+  hero: {
+    intro: 'Ta candidature est entre de bonnes mains',
+    recovery: 'Reprenons ta candidature',
+    reminder: 'Il me manque encore tes documents',
+    received: 'CV bien reçu',
+    submitted: 'Candidature envoyée',
+    withdrawn: 'Envoi annulé',
+    whatsapp: 'La dernière étape se fait sur WhatsApp',
+  },
+  preheader: {
+    intro: "Réponds avec ton CV, je m'occupe du reste.",
+    recovery: "Le problème est corrigé : voici comment m'envoyer ton CV.",
+    reminder: 'Il suffit de répondre à cet e-mail avec ton CV en pièce jointe.',
+    received: "Je prépare la candidature et je t’écris dès qu'elle est envoyée.",
+    submitted: "Ta candidature a été envoyée à l'entreprise.",
+    withdrawn: "L'envoi de la candidature a été annulé.",
+    whatsapp: 'Voici le lien pour postuler par WhatsApp et comment faire.',
+  },
+  reminderSubject: "Rappel : j'ai besoin de tes documents pour la candidature à {job}",
+  reminderLead: "petit rappel : pour envoyer ta candidature à {job} chez {company}, il me manque encore ton CV et quelques informations. Il suffit de répondre à cet e-mail avec le CV en pièce jointe, je m'occupe du reste.",
+  receivedSubject: "J'ai bien reçu ton CV pour {job}",
+  receivedLead: "j'ai bien reçu ton CV et ton mandat pour la candidature à {job} chez {company}. Je prépare la candidature et je t’écris dès qu'elle est envoyée, dans les 2 jours ouvrables. Pour ajouter quelque chose (lettre, certificats, disponibilités), réponds simplement à cet e-mail.",
+  receivedLeadAuto: "j'ai bien reçu ton CV et ton mandat pour la candidature à {job} chez {company}. Pour l'instant, tu n’as rien à faire : je prépare la candidature. Dans quelques heures, je t’envoie un second e-mail avec le brouillon (la lettre et les textes que nous enverrons en ton nom) à approuver ou à corriger. C'est seulement à partir de ce moment que tu as 12 heures pour répondre ; sans réponse, la candidature part telle quelle.",
+  submittedSubject: "J'ai envoyé ta candidature à {company}",
+  submittedLead: "je te confirme que le {date} j'ai envoyé ta candidature pour {job} chez {company}, par le canal indiqué dans l'annonce.",
+  submittedNext: "Si l'entreprise te contacte, réponds-lui directement. Si tu reçois une réponse ou as besoin d'autre chose, écris-moi en répondant à cet e-mail. Bonne chance !",
+  withdrawnSubject: "Confirmation : l'envoi de ta candidature pour {job} a été annulé",
+  withdrawnNext: "Merci de me l'avoir indiqué : ton motif m'aide à améliorer le service. Si tu souhaites ajouter quelque chose, réponds simplement à cet e-mail.",
+  submittedContactPhone: "L'entreprise peut t’appeler au numéro de téléphone que tu m’as donné ou t’écrire par e-mail.",
+  submittedContactAlias: "Dans la candidature, j'ai indiqué une adresse e-mail créée spécialement pour cette candidature : chaque message de l'entreprise y arrive et je te le transfère aussitôt dans cette boîte. Pour répondre à l'entreprise, il suffit de répondre à l'e-mail transféré : la réponse lui parvient directement.",
+  submittedNextAlias: 'Si quelque chose ne fonctionne pas, écris-moi en répondant à cet e-mail. Bonne chance !',
+  whatsappSubject: 'Ta candidature chez {company} : la dernière étape se fait sur WhatsApp',
+  whatsappLead: "la candidature pour {job} chez {company} se fait uniquement par WhatsApp : un assistant automatique de l'entreprise te pose quelques questions dans le chat. Personne ne peut le faire à ta place, car la conversation part de ton numéro et c'est par là que l'entreprise te recontactera.",
+  whatsappSteps: [
+    "ouvre le lien ci-dessous depuis ton téléphone (sur un ordinateur, un QR code s'affiche : scanne-le avec ton téléphone) ;",
+    "WhatsApp s'ouvre avec un message déjà rédigé qui contient le code de l'annonce : envoie-le tel quel (tu acceptes ainsi la politique de confidentialité de l'entreprise) ;",
+    "réponds aux questions de l'assistant : à choix, en texte ou par un court message vocal ; s'il demande ton CV, envoie celui que tu m’as transmis ;",
+    "à la fin, l'assistant te salue dans le chat avec la confirmation.",
+  ],
+  whatsappNext: "Mon travail sur ta candidature s'arrête ici : l'envoi sur WhatsApp est la dernière étape, et elle te revient. Si l'entreprise te contacte, réponds-lui directement. Si quelque chose ne fonctionne pas, écris-moi en répondant à cet e-mail. Bonne chance !",
+  whatsappCvStep: "réponds aux questions de l'assistant : à choix, en texte ou par un court message vocal ; s'il demande ton CV, envoie celui que tu choisis parmi tes documents sur la page de ta candidature ;",
+  documentsCta: 'Tes documents',
+  submittedDocuments: 'Sur la page de ta candidature, tu retrouves les documents préparés et envoyés : tu peux les télécharger et les conserver.',
+  submittedContacts: "Sur la même page, si nous les trouvons sur des sources publiques, nous t’indiquons aussi les personnes à contacter dans l’entreprise, avec un message prêt à copier. Nous n’écrivons rien en ton nom à ces personnes.",
+  whatsappDocuments: 'La lettre et le CV pour cette candidature se trouvent sur la page de ta candidature, parmi tes documents.',
+};
+
 const PAYMENT_RECOVERY_COPY = {
   it: {
     singleSubject: 'Completa il pagamento per la tua candidatura a {job}',
@@ -915,8 +979,8 @@ export function buildCustomerEmail(kind, order, orderId, {
   chargeHeld = false,
 } = {}) {
   const locale = resolveOrderLocale(order);
-  const copy = COPY[locale] || COPY.it;
   const payLater = isPayLater(order);
+  const copy = payLater && locale === 'fr' ? { ...COPY.fr, ...PAY_LATER_CUSTOMER_FR } : COPY[locale] || COPY.it;
   const pl = payLater ? (PAY_LATER_COPY[locale] || PAY_LATER_COPY.it) : null;
   if (['charged', 'charge_failed', 'not_charged'].includes(kind) && !payLater) throw new Error(`pay_later_email_for_other_order:${kind}`);
   const vars = orderVars(order, orderId, locale, nowMs);
@@ -1056,6 +1120,11 @@ export function buildCustomerEmail(kind, order, orderId, {
     textParts.push(...next, copy.noGuarantee);
   } else {
     throw new Error(`unknown_assisted_application_email:${kind}`);
+  }
+
+  if (payLater && !['intro', 'recovery', 'reminder', 'charge_failed'].includes(kind)) {
+    htmlParts.push(brandButton(pageUrl, copy.uploadCta));
+    textParts.push(`${copy.uploadCta}: ${pageUrl}`);
   }
 
   const subjectTemplate = section ? section.subject : {

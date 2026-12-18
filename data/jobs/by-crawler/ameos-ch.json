@@ -643,12 +643,12 @@
     },
     {
       "id": "ameos-ch-f373a6a71fc9",
-      "slug": "sitzwache-m-w-d-ameos-einsiedeln",
+      "slug": "sorvegliante-m-f-d-ameos-schweiz-einsiedeln",
       "slugByLocale": {
         "de": "sitzwache-m-w-d-ameos-einsiedeln",
-        "it": "sitzwache-m-w-d-ameos-einsiedeln",
-        "en": "sitzwache-m-w-d-ameos-einsiedeln",
-        "fr": "sitzwache-m-w-d-ameos-einsiedeln"
+        "it": "sorvegliante-m-f-d-ameos-schweiz-einsiedeln",
+        "en": "patient-sitter-m-f-d-ameos-schweiz-einsiedeln",
+        "fr": "surveillance-de-patients-h-f-d-ameos-schweiz-einsiedeln"
       },
       "company": "AMEOS Schweiz",
       "companyKey": "ameos-ch",
@@ -711,7 +711,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:07:20.450Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:07:20.450Z"
+      "firstSeenAt": "2026-12-18T01:07:20.450Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sitzwache-m-w-d-ameos-einsiedeln"
+        ],
+        "en": [
+          "sitzwache-m-w-d-ameos-einsiedeln"
+        ],
+        "fr": [
+          "sitzwache-m-w-d-ameos-einsiedeln"
+        ]
+      }
     },
     {
       "id": "ameos-ch-a322f98f0bcd",
@@ -1209,8 +1220,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-m-w-d-office-service-kuche-allrounder-ameos-brunnen",
         "it": "collaboratore-trice-m-w-d-office-service-kuche-allrounder-ameos-schweiz-brunnen",
-        "en": "mitarbeiter-m-w-d-office-service-kuche-allrounder-ameos-brunnen",
-        "fr": "mitarbeiter-m-w-d-office-service-kuche-allrounder-ameos-brunnen"
+        "en": "employee-m-f-d-office-services-kitchen-all-rounder-ameos-schweiz-brunnen",
+        "fr": "collaborateur-polyvalent-du-service-de-bureau-et-de-cuisine-h-f-d-ameos-schweiz-brunnen"
       },
       "company": "AMEOS Schweiz",
       "companyKey": "ameos-ch",
@@ -1258,6 +1269,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-m-w-d-office-service-kuche-allrounder-ameos-brunnen"
+        ],
+        "en": [
+          "mitarbeiter-m-w-d-office-service-kuche-allrounder-ameos-brunnen"
+        ],
+        "fr": [
           "mitarbeiter-m-w-d-office-service-kuche-allrounder-ameos-brunnen"
         ]
       },

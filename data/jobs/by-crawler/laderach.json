@@ -74,12 +74,12 @@
     },
     {
       "id": "laderach-a1f6fbfaac01",
-      "slug": "teamleiter-figuren-halbfabrikate-100-ennenda-w-m-d-laderach-ennenda",
+      "slug": "responsabile-del-team-figure-e-semilavorati-100-ennenda-m-f-d-laderach-schweiz-ag-ennenda",
       "slugByLocale": {
         "de": "teamleiter-figuren-halbfabrikate-100-ennenda-w-m-d-laderach-ennenda",
-        "it": "teamleiter-figuren-halbfabrikate-100-ennenda-w-m-d-laderach-ennenda",
-        "en": "teamleiter-figuren-halbfabrikate-100-ennenda-w-m-d-laderach-ennenda",
-        "fr": "teamleiter-figuren-halbfabrikate-100-ennenda-w-m-d-laderach-ennenda"
+        "it": "responsabile-del-team-figure-e-semilavorati-100-ennenda-m-f-d-laderach-schweiz-ag-ennenda",
+        "en": "team-leader-figurines-semi-finished-products-100-ennenda-m-f-d-laderach-schweiz-ag-ennenda",
+        "fr": "responsable-d-equipe-figurines-et-produits-semi-finis-100-ennenda-h-f-d-laderach-schweiz-ag-ennenda"
       },
       "company": "Läderach (Schweiz) AG",
       "companyKey": "laderach-schweiz-ag",
@@ -153,16 +153,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-17T23:01:47.920Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:01:47.920Z"
+      "firstSeenAt": "2026-12-17T23:01:47.920Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-figuren-halbfabrikate-100-ennenda-w-m-d-laderach-ennenda"
+        ],
+        "en": [
+          "teamleiter-figuren-halbfabrikate-100-ennenda-w-m-d-laderach-ennenda"
+        ],
+        "fr": [
+          "teamleiter-figuren-halbfabrikate-100-ennenda-w-m-d-laderach-ennenda"
+        ]
+      }
     },
     {
       "id": "laderach-76914a408608",
-      "slug": "stv-filialleiter-chocolaterie-interlaken-80-w-m-d-laderach-interlaken",
+      "slug": "vice-responsabile-della-filiale-chocolaterie-interlaken-80-m-f-d-laderach-schweiz-ag-interlaken",
       "slugByLocale": {
         "de": "stv-filialleiter-chocolaterie-interlaken-80-w-m-d-laderach-interlaken",
-        "it": "stv-filialleiter-chocolaterie-interlaken-80-w-m-d-laderach-interlaken",
-        "en": "stv-filialleiter-chocolaterie-interlaken-80-w-m-d-laderach-interlaken",
-        "fr": "stv-filialleiter-chocolaterie-interlaken-80-w-m-d-laderach-interlaken"
+        "it": "vice-responsabile-della-filiale-chocolaterie-interlaken-80-m-f-d-laderach-schweiz-ag-interlaken",
+        "en": "deputy-branch-manager-chocolaterie-interlaken-80-m-f-d-laderach-schweiz-ag-interlaken",
+        "fr": "directeur-adjoint-de-filiale-chocolaterie-interlaken-80-h-f-d-laderach-schweiz-ag-interlaken"
       },
       "company": "Läderach (Schweiz) AG",
       "companyKey": "laderach-schweiz-ag",
@@ -222,7 +233,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:01:47.805Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:01:47.805Z"
+      "firstSeenAt": "2026-12-17T23:01:47.805Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-filialleiter-chocolaterie-interlaken-80-w-m-d-laderach-interlaken"
+        ],
+        "en": [
+          "stv-filialleiter-chocolaterie-interlaken-80-w-m-d-laderach-interlaken"
+        ],
+        "fr": [
+          "stv-filialleiter-chocolaterie-interlaken-80-w-m-d-laderach-interlaken"
+        ]
+      }
     },
     {
       "id": "laderach-7426f6074dd9",
@@ -1365,7 +1387,6 @@
         "place-d-apprentissage-dans-le-commerce-de-detail-cfc-2027-h-f-d-laderach-schweiz-ag-zurich",
         "posto-di-apprendistato-nel-commercio-al-dettaglio-afc-2027-m-f-d-laderach-schweiz-ag-zurich-90a927428a",
         "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00",
-        "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
         "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b"
       ],
       "previousSlugsByLocale": {
@@ -1381,7 +1402,6 @@
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-9a9153f0f0",
           "posto-di-apprendistato-nel-commercio-al-dettaglio-afc-2027-m-f-d-laderach-schweiz-ag-zurich-90a927428a",
           "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00",
-          "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
           "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b"
         ],
         "en": [
@@ -1467,14 +1487,12 @@
       "previousSlugs": [
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
         "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl",
-        "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
         "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df"
       ],
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl",
-          "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df"
         ]
       },

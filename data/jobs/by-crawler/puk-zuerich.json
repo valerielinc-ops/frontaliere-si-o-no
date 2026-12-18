@@ -5922,12 +5922,12 @@
     },
     {
       "id": "puk-zuerich-9be188a91e75",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-akutstation-jugendliche-puk-zuerich-zurich",
+      "slug": "infermiera-diplomata-infermiere-diplomato-reparto-di-cure-acute-per-adolescenti-psychiatrische-universitatsklinik-zurich",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-akutstation-jugendliche-puk-zuerich-zurich",
-        "it": "dipl-pflegefachfrau-pflegefachmann-akutstation-jugendliche-puk-zuerich-zurich",
-        "en": "dipl-pflegefachfrau-pflegefachmann-akutstation-jugendliche-puk-zuerich-zurich",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-akutstation-jugendliche-puk-zuerich-zurich"
+        "it": "infermiera-diplomata-infermiere-diplomato-reparto-di-cure-acute-per-adolescenti-psychiatrische-universitatsklinik-zurich",
+        "en": "qualified-nurse-acute-ward-for-adolescents-psychiatrische-universitatsklinik-zurich-zurich",
+        "fr": "infirmiere-diplomee-infirmier-diplome-unite-de-soins-aigus-pour-adolescents-psychiatrische-universitatsklinik-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
       "companyKey": "puk-zuerich",
@@ -5994,7 +5994,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:01:43.363Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:01:43.363Z"
+      "firstSeenAt": "2026-12-18T01:01:43.363Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-akutstation-jugendliche-puk-zuerich-zurich"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-akutstation-jugendliche-puk-zuerich-zurich"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-akutstation-jugendliche-puk-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "puk-zuerich-06a1e25856b8",

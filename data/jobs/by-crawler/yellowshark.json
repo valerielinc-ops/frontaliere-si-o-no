@@ -4561,7 +4561,6 @@
         "senior-it-system-engineer-8211-security-038-infrastructure-m-w-80-100-zurich-zh",
         "senior-it-system-engineer-security-infrastructure-m-f-80-100-yellowshark-ag-zurich",
         "senior-it-system-engineer-security-infrastructure-m-w-80-100-yellowshark-ag-zurich",
-        "senior-it-system-ingegnere-security-infrastructure-m-w-80-100-yellowshark-ag-zurich",
         "senior-it-system-ingegnere-security-infrastructure-m-w-80-100-yellowshark-ag-zurich-111921b72d"
       ],
       "previousSlugsByLocale": {
@@ -4569,7 +4568,6 @@
           "senior-it-system-engineer-security-038-infrastructure-m-w-80-100-zurich-zh-yellowshark-ch",
           "senior-it-system-ingegnere-security-infrastructure-m-w-80-100-yellowshark-ag-zurich-37f1480700",
           "senior-it-system-engineer-8211-security-038-infrastructure-m-w-80-100-zurich-zh",
-          "senior-it-system-ingegnere-security-infrastructure-m-w-80-100-yellowshark-ag-zurich",
           "senior-it-system-ingegnere-security-infrastructure-m-w-80-100-yellowshark-ag-zurich-111921b72d"
         ],
         "en": [
@@ -35650,7 +35648,7 @@
       "slug": "falegname-m-f-yellowshark-ag-bern",
       "slugByLocale": {
         "it": "falegname-m-f-yellowshark-ag-bern",
-        "en": "carpenter-m-f-yellowshark-ag-bern-bfne3r",
+        "en": "carpenter-m-f-yellowshark-ag-bern",
         "de": "schreiner-m-w-bern-be-yellowshark-ch",
         "fr": "menuisier-h-f-yellowshark-ag-bern"
       },
@@ -35705,7 +35703,7 @@
           "schreiner-m-w-bern-be-yellowshark-ch",
           "carpenter-m-f-yellowshark-ag-bern-be",
           "schreiner-m-w-d-yellowshark-ag-bern",
-          "carpenter-m-f-yellowshark-ag-bern"
+          "carpenter-m-f-yellowshark-ag-bern-bfne3r"
         ],
         "fr": [
           "schreiner-m-w-bern-be-yellowshark-ch",
@@ -35723,7 +35721,7 @@
         "charpentier-m-w-d-yellowshark-ag-bern",
         "charpentier-h-f-yellowshark-ag-bern-be",
         "menuisier-h-f-yellowshark-ag-bern-be",
-        "carpenter-m-f-yellowshark-ag-bern"
+        "carpenter-m-f-yellowshark-ag-bern-bfne3r"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -72932,11 +72930,11 @@
     },
     {
       "id": "yellowshark-bee4f64c5113",
-      "slug": "teamleiter-it-produktionssysteme-80-100-m-w-wetzikon-zh-zh-yellowshark-ch",
+      "slug": "responsabile-del-team-it-dei-sistemi-di-produzione-80-100-m-f-yellowshark-ag-wetzikon-zh-zh",
       "slugByLocale": {
         "de": "teamleiter-it-produktionssysteme-80-100-m-w-wetzikon-zh-zh-yellowshark-ch",
-        "it": "teamleiter-it-produktionssysteme-80-100-m-w-wetzikon-zh-zh-yellowshark-ch",
-        "en": "teamleiter-it-produktionssysteme-80-100-m-w-wetzikon-zh-zh-yellowshark-ch",
+        "it": "responsabile-del-team-it-dei-sistemi-di-produzione-80-100-m-f-yellowshark-ag-wetzikon-zh-zh",
+        "en": "team-leader-it-production-systems-80-100-m-f-yellowshark-ag-wetzikon-zh-zh",
         "fr": "teamleiter-it-produktionssysteme-80-100-m-w-d-yellowshark-ag-wetzikon-zh"
       },
       "company": "yellowshark AG",
@@ -73003,6 +73001,12 @@
       "firstSeenAt": "2026-12-17T22:46:38.224Z",
       "previousSlugsByLocale": {
         "fr": [
+          "teamleiter-it-produktionssysteme-80-100-m-w-wetzikon-zh-zh-yellowshark-ch"
+        ],
+        "it": [
+          "teamleiter-it-produktionssysteme-80-100-m-w-wetzikon-zh-zh-yellowshark-ch"
+        ],
+        "en": [
           "teamleiter-it-produktionssysteme-80-100-m-w-wetzikon-zh-zh-yellowshark-ch"
         ]
       }
@@ -73086,12 +73090,12 @@
     },
     {
       "id": "yellowshark-7eb7ae766645",
-      "slug": "servicetechniker-technische-anlagen-80-100-m-w-d-yellowshark-ag-winterthur",
+      "slug": "tecnico-di-assistenza-per-impianti-tecnici-80-100-m-f-yellowshark-ag-winterthur-zh",
       "slugByLocale": {
         "de": "servicetechniker-technische-anlagen-80-100-m-w-winterthur-zh-yellowshark-ch",
-        "it": "servicetechniker-technische-anlagen-80-100-m-w-d-yellowshark-ag-winterthur",
-        "en": "servicetechniker-technische-anlagen-80-100-m-w-winterthur-zh-yellowshark-ch",
-        "fr": "servicetechniker-technische-anlagen-80-100-m-w-winterthur-zh-yellowshark-ch"
+        "it": "tecnico-di-assistenza-per-impianti-tecnici-80-100-m-f-yellowshark-ag-winterthur-zh",
+        "en": "service-technician-technical-systems-80-100-m-f-yellowshark-ag-winterthur-zh",
+        "fr": "technicien-de-service-pour-installations-techniques-80-100-h-f-yellowshark-ag-winterthur-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73139,11 +73143,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-technische-anlagen-80-100-m-w-winterthur-zh-yellowshark-ch",
+          "servicetechniker-technische-anlagen-80-100-m-w-d-yellowshark-ag-winterthur"
+        ],
+        "en": [
+          "servicetechniker-technische-anlagen-80-100-m-w-winterthur-zh-yellowshark-ch"
+        ],
+        "fr": [
           "servicetechniker-technische-anlagen-80-100-m-w-winterthur-zh-yellowshark-ch"
         ]
       },
       "previousSlugs": [
-        "servicetechniker-technische-anlagen-80-100-m-w-winterthur-zh-yellowshark-ch"
+        "servicetechniker-technische-anlagen-80-100-m-w-winterthur-zh-yellowshark-ch",
+        "servicetechniker-technische-anlagen-80-100-m-w-d-yellowshark-ag-winterthur"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -73166,12 +73178,12 @@
     },
     {
       "id": "yellowshark-4a5f33ba3e67",
-      "slug": "servicemonteur-technischer-aussendienst-80-100-m-w-st-gallen-sg-yellowshark-ch",
+      "slug": "tecnico-installatore-di-assistenza-sul-campo-80-100-m-f-yellowshark-ag-st-gallen-sg",
       "slugByLocale": {
         "de": "servicemonteur-technischer-aussendienst-80-100-m-w-st-gallen-sg-yellowshark-ch",
-        "it": "servicemonteur-technischer-aussendienst-80-100-m-w-st-gallen-sg-yellowshark-ch",
-        "en": "servicemonteur-technischer-aussendienst-80-100-m-w-st-gallen-sg-yellowshark-ch",
-        "fr": "servicemonteur-technischer-aussendienst-80-100-m-w-st-gallen-sg-yellowshark-ch"
+        "it": "tecnico-installatore-di-assistenza-sul-campo-80-100-m-f-yellowshark-ag-st-gallen-sg",
+        "en": "service-technician-technical-field-service-80-100-m-f-yellowshark-ag-st-gallen-sg",
+        "fr": "monteur-de-service-itinerant-technique-80-100-h-f-yellowshark-ag-st-gallen-sg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73234,7 +73246,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:46:38.220Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:46:38.220Z"
+      "firstSeenAt": "2026-12-17T22:46:38.220Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicemonteur-technischer-aussendienst-80-100-m-w-st-gallen-sg-yellowshark-ch"
+        ],
+        "en": [
+          "servicemonteur-technischer-aussendienst-80-100-m-w-st-gallen-sg-yellowshark-ch"
+        ],
+        "fr": [
+          "servicemonteur-technischer-aussendienst-80-100-m-w-st-gallen-sg-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-4a7648afc6d4",
@@ -73400,12 +73423,12 @@
     },
     {
       "id": "yellowshark-e0f6d3481ec5",
-      "slug": "luftungsmonteur-m-w-yellowshark-ag-chur",
+      "slug": "installatore-di-impianti-di-ventilazione-m-f-yellowshark-ag-chur-gr",
       "slugByLocale": {
         "de": "luftungsmonteur-m-w-chur-gr-yellowshark-ch",
-        "it": "luftungsmonteur-m-w-yellowshark-ag-chur",
-        "en": "luftungsmonteur-m-w-yellowshark-ag-chur",
-        "fr": "luftungsmonteur-m-w-yellowshark-ag-chur"
+        "it": "installatore-di-impianti-di-ventilazione-m-f-yellowshark-ag-chur-gr",
+        "en": "ventilation-installer-m-f-yellowshark-ag-chur-gr",
+        "fr": "monteur-en-ventilation-h-f-yellowshark-ag-chur-gr"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73453,11 +73476,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "luftungsmonteur-m-w-chur-gr-yellowshark-ch"
+          "luftungsmonteur-m-w-chur-gr-yellowshark-ch",
+          "luftungsmonteur-m-w-yellowshark-ag-chur"
+        ],
+        "en": [
+          "luftungsmonteur-m-w-yellowshark-ag-chur"
+        ],
+        "fr": [
+          "luftungsmonteur-m-w-yellowshark-ag-chur"
         ]
       },
       "previousSlugs": [
-        "luftungsmonteur-m-w-chur-gr-yellowshark-ch"
+        "luftungsmonteur-m-w-chur-gr-yellowshark-ch",
+        "luftungsmonteur-m-w-yellowshark-ag-chur"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -73480,12 +73511,12 @@
     },
     {
       "id": "yellowshark-d2aee23876e8",
-      "slug": "junior-projektmanager-sanitartechnik-m-w-80-100-zurich-zh-yellowshark-ch",
+      "slug": "project-manager-junior-per-impianti-sanitari-m-f-80-100-yellowshark-ag-zurich-zh",
       "slugByLocale": {
         "de": "junior-projektmanager-sanitartechnik-m-w-80-100-zurich-zh-yellowshark-ch",
-        "it": "junior-projektmanager-sanitartechnik-m-w-80-100-zurich-zh-yellowshark-ch",
-        "en": "junior-projektmanager-sanitartechnik-m-w-80-100-zurich-zh-yellowshark-ch",
-        "fr": "junior-projektmanager-sanitartechnik-m-w-80-100-zurich-zh-yellowshark-ch"
+        "it": "project-manager-junior-per-impianti-sanitari-m-f-80-100-yellowshark-ag-zurich-zh",
+        "en": "junior-project-manager-sanitary-engineering-m-f-80-100-yellowshark-ag-zurich-zh",
+        "fr": "chef-de-projet-junior-en-technique-sanitaire-h-f-80-100-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73548,7 +73579,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:46:38.201Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:46:38.201Z"
+      "firstSeenAt": "2026-12-17T22:46:38.201Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "junior-projektmanager-sanitartechnik-m-w-80-100-zurich-zh-yellowshark-ch"
+        ],
+        "en": [
+          "junior-projektmanager-sanitartechnik-m-w-80-100-zurich-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "junior-projektmanager-sanitartechnik-m-w-80-100-zurich-zh-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-427b5962a019",
@@ -73873,12 +73915,12 @@
     },
     {
       "id": "yellowshark-1c5333652ea5",
-      "slug": "betriebsmechaniker-instandhaltung-80-100-m-w-studen-be-be-yellowshark-ch",
+      "slug": "meccanico-manutentore-80-100-m-f-yellowshark-ag-studen-be-be",
       "slugByLocale": {
         "de": "betriebsmechaniker-instandhaltung-80-100-m-w-studen-be-be-yellowshark-ch",
-        "it": "betriebsmechaniker-instandhaltung-80-100-m-w-studen-be-be-yellowshark-ch",
-        "en": "betriebsmechaniker-instandhaltung-80-100-m-w-studen-be-be-yellowshark-ch",
-        "fr": "betriebsmechaniker-instandhaltung-80-100-m-w-studen-be-be-yellowshark-ch"
+        "it": "meccanico-manutentore-80-100-m-f-yellowshark-ag-studen-be-be",
+        "en": "maintenance-mechanic-80-100-m-f-yellowshark-ag-studen-be-be",
+        "fr": "mecanicien-de-maintenance-industrielle-80-100-h-f-yellowshark-ag-studen-be-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73941,7 +73983,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:46:38.177Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:46:38.177Z"
+      "firstSeenAt": "2026-12-17T22:46:38.177Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebsmechaniker-instandhaltung-80-100-m-w-studen-be-be-yellowshark-ch"
+        ],
+        "en": [
+          "betriebsmechaniker-instandhaltung-80-100-m-w-studen-be-be-yellowshark-ch"
+        ],
+        "fr": [
+          "betriebsmechaniker-instandhaltung-80-100-m-w-studen-be-be-yellowshark-ch"
+        ]
+      }
     }
   ]
 }

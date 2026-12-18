@@ -49,7 +49,15 @@ describe('JobBoard, two ways to pay', () => {
     expect(availability).toMatch(/spontaneousOfferAvailable = assistedApplicationVariant === 'assisted_application'\s*\|\| assistedApplicationVariant === 'rewarded_ad';/);
     expect(availability).toContain("assistedOfferSource === 'spontaneous' && spontaneousOfferAvailable");
     expect(availability).toMatch(/assistedOfferAvailable = [^;]+\|\| spontaneousOfferOpen;/);
-    expect(source.match(/offerAvailable=\{spontaneousOfferAvailable\}\s+onApply=\{handleSpontaneousApply\}/g)).toHaveLength(2);
+    const sections = source.match(/<SpontaneousChannelsSection\s[\s\S]*?\/>/g) ?? [];
+    expect(sections).toHaveLength(2);
+    for (const mode of ['company', 'search']) {
+      const modeProp = new RegExp(String.raw`\smode="${mode}"`);
+      const sectionsForMode = sections.filter(section => modeProp.test(section));
+      expect(sectionsForMode, mode).toHaveLength(1);
+      expect(sectionsForMode[0], mode).toMatch(/\sofferAvailable=\{spontaneousOfferAvailable\}/);
+      expect(sectionsForMode[0], mode).toMatch(/\sonApply=\{handleSpontaneousApply\}/);
+    }
 
     const click = between('const handleSpontaneousApply', 'const handleAssistedPaid');
     expect(click).toMatch(/if \(!spontaneousOfferAvailable\) return;[^]*setAssistedOfferSource\('spontaneous'\);[^]*setAssistedApplicationJob\(job/);
