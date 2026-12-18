@@ -1,7 +1,7 @@
 {
   "key": "clinica-holistica-engiadina",
   "label": "Clinica Holistica Engiadina",
-  "generatedAt": "2026-12-15T15:06:38.862Z",
+  "generatedAt": "2026-12-18T23:13:30.747Z",
   "total": 7,
   "discovered": null,
   "parsed": 7,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 7,
-  "durationMs": 22413,
-  "avgDurationMs": 22413,
+  "durationMs": 25139,
+  "avgDurationMs": 25139,
   "durationHistory": [
-    22413
+    25139
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -54,7 +54,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/oberaerztin-oder-oberarzt-mit-facharzttitel-psychiatrie-und-psychotherapie-80-100-bei",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:06:33.331Z",
+      "crawledAt": "2026-12-18T23:13:21.799Z",
       "needsRetranslation": false,
       "firstSeenAt": "2026-05-20T05:16:31.365Z",
       "salaryMin": 110500,
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T15:06:33.331Z",
+      "validThrough": "2027-01-17T23:13:21.799Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -100,7 +100,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/node/293",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:06:31.494Z",
+      "crawledAt": "2026-12-18T23:13:19.807Z",
       "needsRetranslation": false,
       "firstSeenAt": "2026-05-20T05:16:26.552Z",
       "salaryMin": 81500,
@@ -108,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T15:06:31.494Z",
+      "validThrough": "2027-01-17T23:13:19.807Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -146,7 +146,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/hilfskoch-kuechenhilfe-mwd",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:06:29.692Z",
+      "crawledAt": "2026-12-18T23:13:18.002Z",
       "needsRetranslation": false,
       "firstSeenAt": "2026-05-20T05:16:24.218Z",
       "salaryMin": 62000,
@@ -154,7 +154,7 @@
       "salarySource": "estimated",
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T15:06:29.692Z",
+      "validThrough": "2027-01-17T23:13:18.002Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -192,7 +192,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/tanz-und-bewegungstherapeutin",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:06:27.842Z",
+      "crawledAt": "2026-12-18T23:13:16.212Z",
       "needsRetranslation": false,
       "firstSeenAt": "2026-09-24T14:43:36.062Z",
       "salaryMin": 81500,
@@ -200,7 +200,7 @@
       "salarySource": "estimated",
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T15:06:27.842Z",
+      "validThrough": "2027-01-17T23:13:16.212Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -238,7 +238,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/leiterin-kunsttherapie",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:06:26.094Z",
+      "crawledAt": "2026-12-18T23:13:14.327Z",
       "needsRetranslation": false,
       "firstSeenAt": "2026-08-03T13:10:25.665Z",
       "salaryMin": 110500,
@@ -246,7 +246,7 @@
       "salarySource": "estimated",
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T15:06:26.094Z",
+      "validThrough": "2027-01-17T23:13:14.327Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -284,7 +284,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/raumpflegerin",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:06:24.298Z",
+      "crawledAt": "2026-12-18T23:13:12.275Z",
       "needsRetranslation": false,
       "firstSeenAt": "2026-07-29T22:12:41.672Z",
       "salaryMin": 81500,
@@ -292,7 +292,7 @@
       "salarySource": "estimated",
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T15:06:24.298Z",
+      "validThrough": "2027-01-17T23:13:12.275Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -330,7 +330,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/kunsttherapeutin-fachrichtung-gestaltungs-und-maltherapie-oder-intermediale-therapie",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:06:22.361Z",
+      "crawledAt": "2026-12-18T23:13:10.272Z",
       "needsRetranslation": false,
       "firstSeenAt": "2026-09-24T14:43:39.529Z",
       "salaryMin": 81500,
@@ -338,7 +338,7 @@
       "salarySource": "estimated",
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T15:06:22.361Z",
+      "validThrough": "2027-01-17T23:13:10.272Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -349,5 +349,5 @@
       }
     }
   ],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }
