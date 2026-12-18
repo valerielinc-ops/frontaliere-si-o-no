@@ -200,6 +200,8 @@ describe('PasteLinkApplicationPage: the link survives the sign-in', () => {
     expect(screen.queryByTestId('paste-link-check')).toBeNull();
     expect(screen.getByTestId('paste-link-change')).toBeTruthy();
     expect(screen.getByTestId('card-panel').getAttribute('data-checkout')).toBe('checkout-1');
+    expect(screen.getByTestId('card-panel').closest('[data-bottom-overlay]')).toBe(screen.getByTestId('paste-link-page'));
+    expect(screen.getByTestId('paste-link-actions').classList.contains('paste-link-sticky-action')).toBe(true);
   });
 
   it('«Cambia link» reopens the field with the old link selected and focused, and drops everything payable; the next preview is what is paid', async () => {
