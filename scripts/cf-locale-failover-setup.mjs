@@ -751,7 +751,7 @@ const PREVIOUS_APEX_SECURITY_HEADERS_DESCRIPTION =
 // data/blob types by default. Tightening the source lists further requires a
 // browser inventory and a nonce/hash migration for the existing inline scripts.
 const APEX_CONTENT_SECURITY_POLICY =
-  "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' data: https:; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; form-action 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests";
+  "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' data: https:; img-src 'self' data: blob: https:; media-src 'self' https://cdn.frontaliereticino.ch blob:; connect-src 'self' https: wss:; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; form-action 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests";
 
 // Only the three powerful features the site can reason about. Camera and
 // microphone have no caller in the app; geolocation stays first-party for the
