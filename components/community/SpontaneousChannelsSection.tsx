@@ -18,17 +18,18 @@ interface SpontaneousChannelsSectionProps {
   mode: 'company' | 'search';
   company?: string | null;
   companyKey?: string | null;
+  companySlug?: string | null;
   query?: string;
   offerAvailable: boolean;
   /** Opens the paid offer for the channel's job (the job board's own offer). */
-  onApply: (job: Record<string, unknown>) => void;
+  onApply?: (job: Record<string, unknown>) => void;
 }
 
 /**
  * Candidature spontanee on the job board. With the switch off, or without a channel, it renders nothing at all:
  * the page is the one of today. The channels never join the job list, its counts or its structured data.
  */
-export default function SpontaneousChannelsSection({ mode, company, companyKey, query = '', offerAvailable, onApply }: SpontaneousChannelsSectionProps) {
+export default function SpontaneousChannelsSection({ mode, company, companyKey, companySlug, query = '', offerAvailable, onApply }: SpontaneousChannelsSectionProps) {
   const { t } = useTranslation();
   const enabled = useSpontaneousApplicationsEnabled();
   const channels = useSpontaneousChannels(enabled);
@@ -36,8 +37,8 @@ export default function SpontaneousChannelsSection({ mode, company, companyKey, 
   const [visible, setVisible] = useState(SEARCH_PAGE_SIZE);
 
   const matches = useMemo(
-    () => (mode === 'company' ? channelsOfCompany(channels, { company, companyKey }) : channelsMatchingQuery(channels, query)),
-    [mode, channels, company, companyKey, query],
+    () => (mode === 'company' ? channelsOfCompany(channels, { company, companyKey, companySlug }) : channelsMatchingQuery(channels, query)),
+    [mode, channels, company, companyKey, companySlug, query],
   );
 
   if (!enabled || channels.length === 0) return null;
@@ -45,14 +46,14 @@ export default function SpontaneousChannelsSection({ mode, company, companyKey, 
 
   const apply = (channel: SpontaneousChannel, choice: SpontaneousChoice) => {
     const description = t('jobBoard.spontaneous.honest');
-    onApply(spontaneousJobFromChannel(channel, choice, { it: description, en: description, de: description, fr: description }));
+    onApply?.(spontaneousJobFromChannel(channel, choice, { it: description, en: description, de: description, fr: description }));
   };
 
   if (mode === 'company') {
     return (
       <section aria-label={t('jobBoard.spontaneous.badge')} className="space-y-3" data-testid="spontaneous-company-section">
         {matches.map((channel) => (
-          <SpontaneousApplicationCard key={channel.id} channel={channel} offerAvailable={offerAvailable} onApply={apply} />
+          <SpontaneousApplicationCard key={channel.id} channel={channel} offerAvailable={offerAvailable && Boolean(onApply)} onApply={apply} />
         ))}
       </section>
     );
@@ -79,7 +80,7 @@ export default function SpontaneousChannelsSection({ mode, company, companyKey, 
           <p className="text-sm text-subtle">{t('jobBoard.spontaneous.panelIntro')}</p>
           {shown.length === 0 && <p className="text-sm text-body" role="status">{t('jobBoard.spontaneous.empty')}</p>}
           {shown.map((channel) => (
-            <SpontaneousApplicationCard key={channel.id} channel={channel} offerAvailable={offerAvailable} onApply={apply} />
+            <SpontaneousApplicationCard key={channel.id} channel={channel} offerAvailable={offerAvailable && Boolean(onApply)} onApply={apply} />
           ))}
           {matches.length > shown.length && (
             <button

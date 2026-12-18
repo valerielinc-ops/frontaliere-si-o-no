@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getPublicConfigValue } from './firebase';
 import { cdnDataUrl, cdnFreshUrl } from './cdnDataBase';
+import { baseCompanySlug, rawCompanySlug } from '@/build-plugins/shared/companyProfileSlug.mjs';
 import type { Locale } from './i18n';
 import {
   SPONTANEOUS_APPLICATIONS_RC_KEY,
@@ -93,17 +94,25 @@ function normalizeName(value: string): string {
  * in only when the key is missing on either side, and only if exactly one channel of the whole file has that
  * name: two employers with the same name give nothing.
  */
-export function channelsOfCompany(channels: SpontaneousChannel[], names: { company?: string | null; companyKey?: string | null }): SpontaneousChannel[] {
+export function channelsOfCompany(channels: SpontaneousChannel[], names: { company?: string | null; companyKey?: string | null; companySlug?: string | null }): SpontaneousChannel[] {
   const key = String(names.companyKey || '').trim();
   const name = normalizeName(names.company || '');
   const sameName = name ? channels.filter((channel) => normalizeName(channel.company) === name) : [];
   return channels.filter((channel) => {
+    // A crawler key can cover several employers even if only one has a channel.
+    // Require the channel's own company route as well as a compatible identity.
+    if (names.companySlug && names.companySlug !== rawCompanySlug(channel.company)) {
+      const isCanonicalNameRoute = name === normalizeName(channel.company)
+        && names.companySlug === baseCompanySlug(channel.company, channel.companyKey);
+      if (!isCanonicalNameRoute) return false;
+    }
+
     const channelKey = String(channel.companyKey || '').trim();
     if (key && channelKey) {
       if (key !== channelKey) return false;
       // A crawler key shared by several channels (an aggregator uses one for many employers) names no one of them.
       return channels.filter((other) => String(other.companyKey || '').trim() === key).length === 1
-        || (name !== '' && normalizeName(channel.company) === name);
+        || (sameName.length === 1 && sameName[0] === channel);
     }
     return sameName.length === 1 && sameName[0] === channel;
   });

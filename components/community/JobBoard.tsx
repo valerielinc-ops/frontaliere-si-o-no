@@ -12844,6 +12844,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <Suspense fallback={null}>
  <SpontaneousChannelsSection
  mode="company"
+ companySlug={companySlugFilter}
  company={companyDisplayName}
  companyKey={companyFollowJob?.companyKey ?? null}
  offerAvailable={assistedOfferAvailable}
