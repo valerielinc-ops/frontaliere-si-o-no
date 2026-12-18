@@ -290,11 +290,12 @@ export function isFirebaseDeleteTargetNotFound(output) {
 }
 
 /**
- * `functions:delete` returns the number of endpoints deleted. Exactly one must
- * have matched the preflight owner tuple and codebase-qualified selector.
+ * Firebase CLI 15.32.0 emits `{status:"success"}` for a successful delete.
+ * The command is already scoped and preflighted to one exact endpoint, so the
+ * envelope's optional `result` is not a deletion count and is not interpreted.
  *
  * @param {unknown} output
- * @returns {number}
+ * @returns {true}
  */
 export function parseFirebaseDeleteSuccessOutput(output) {
   let envelope;
@@ -303,10 +304,10 @@ export function parseFirebaseDeleteSuccessOutput(output) {
   } catch {
     throw new Error('firebase_function_delete_result_invalid');
   }
-  if (envelope?.status !== 'success' || envelope.result !== 1) {
+  if (envelope?.status !== 'success' || Object.hasOwn(envelope, 'error')) {
     throw new Error('firebase_function_delete_result_invalid');
   }
-  return envelope.result;
+  return true;
 }
 
 function findRetiredFunctionTarget(endpoints, tombstone) {

@@ -144,10 +144,15 @@ describe('deploy-cloud-functions-with-retry', () => {
     expect(isFirebaseDeleteTargetNotFound(JSON.stringify({ status: 'error', error: 'HTTP 404 permission denied' })))
       .toBe(false);
     expect(isFirebaseDeleteTargetNotFound('not found')).toBe(false);
-    expect(parseFirebaseDeleteSuccessOutput(JSON.stringify({ status: 'success', result: 1 }))).toBe(1);
-    expect(() => parseFirebaseDeleteSuccessOutput(JSON.stringify({ status: 'success', result: 2 })))
+    expect(parseFirebaseDeleteSuccessOutput(JSON.stringify({ status: 'success' }))).toBe(true);
+    expect(parseFirebaseDeleteSuccessOutput(JSON.stringify({ status: 'success', result: 2 }))).toBe(true);
+    expect(() => parseFirebaseDeleteSuccessOutput(JSON.stringify({ status: 'success', error: null })))
+      .toThrow(/delete_result_invalid/u);
+    expect(() => parseFirebaseDeleteSuccessOutput(JSON.stringify({ status: 'success', error: 'denied' })))
       .toThrow(/delete_result_invalid/u);
     expect(() => parseFirebaseDeleteSuccessOutput(JSON.stringify({ status: 'error', error: 'denied' })))
+      .toThrow(/delete_result_invalid/u);
+    expect(() => parseFirebaseDeleteSuccessOutput('{"status":"success"'))
       .toThrow(/delete_result_invalid/u);
   });
 
@@ -310,7 +315,7 @@ describe('deploy-cloud-functions-with-retry', () => {
           return { exitCode: 0, output: functionsListOutput([retiredEndpoint()]) };
         }
         if (args[0] === 'functions:delete') {
-          return { exitCode: 0, output: JSON.stringify({ status: 'success', result: 1 }) };
+          return { exitCode: 0, output: JSON.stringify({ status: 'success' }) };
         }
         return { exitCode: 0, output: 'deploy succeeded' };
       },
@@ -468,6 +473,19 @@ describe('deploy-cloud-functions-with-retry', () => {
     });
     expect(deleteFailure).toMatchObject({ exitCode: 1, output: 'firebase_function_delete_failed', deleted: 0 });
 
+    const successEnvelopeWithNonzeroExit = await reconcileRetiredFunctionTombstones({
+      run: async (args) => args[0] === 'functions:list'
+        ? { exitCode: 0, output: functionsListOutput([retiredEndpoint()]) }
+        : { exitCode: 1, output: JSON.stringify({ status: 'success' }) },
+      tombstones: [RETIRED_TARGET],
+      functionNames: ['activeFunction'],
+    });
+    expect(successEnvelopeWithNonzeroExit).toMatchObject({
+      exitCode: 1,
+      output: 'firebase_function_delete_failed',
+      deleted: 0,
+    });
+
     const thrownList = await reconcileRetiredFunctionTombstones({
       run: async () => { throw new Error('permission denied'); },
       tombstones: [RETIRED_TARGET],
@@ -475,14 +493,14 @@ describe('deploy-cloud-functions-with-retry', () => {
     });
     expect(thrownList).toMatchObject({ exitCode: 1, output: 'firebase_functions_list_failed', deleted: 0 });
 
-    const unsafeDeleteCount = await reconcileRetiredFunctionTombstones({
+    const malformedDeleteResult = await reconcileRetiredFunctionTombstones({
       run: async (args) => args[0] === 'functions:list'
         ? { exitCode: 0, output: functionsListOutput([retiredEndpoint()]) }
-        : { exitCode: 0, output: JSON.stringify({ status: 'success', result: 2 }) },
+        : { exitCode: 0, output: '{"status":"success"' },
       tombstones: [RETIRED_TARGET],
       functionNames: ['activeFunction'],
     });
-    expect(unsafeDeleteCount).toMatchObject({
+    expect(malformedDeleteResult).toMatchObject({
       exitCode: 1,
       output: 'firebase_function_delete_result_invalid',
       deleted: 0,
