@@ -898,11 +898,11 @@ describe('runner final guard across three application stages', () => {
       buttons: [],
     };
     const frameUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/application?step=1';
-    let dispatchUrls: { expectedUrl?: string; expectedFrameUrl?: string } | undefined;
+    let dispatchUrls: { expectedFrameUrl?: string } | undefined;
     const f = fixture(firstStep, null, review, null, {
       applyUrl, postingUrl, channelType: 'workday', guardUrl: manualUrl,
       frameUrl,
-      onWorkdayDispatchGuardArmed: (argument: { expectedUrl: string; expectedFrameUrl: string }) => { dispatchUrls = argument; },
+      onWorkdayDispatchGuardArmed: (argument: { expectedFrameUrl: string }) => { dispatchUrls = argument; },
       receiptSnapshot: received,
       job: { company: 'Richemont', title: 'Client Advisor' },
       buttonTransitions: {
@@ -916,7 +916,7 @@ describe('runner final guard across three application stages', () => {
     expect(f.guard).toHaveBeenCalledOnce();
     expect(f.click).toHaveBeenCalledOnce();
     expect(f.openClick).not.toHaveBeenCalled();
-    expect(dispatchUrls).toMatchObject({ expectedUrl: manualUrl, expectedFrameUrl: frameUrl });
+    expect(dispatchUrls).toMatchObject({ expectedFrameUrl: frameUrl });
   });
 
   it('allows a stable cross-origin Workday frame while the Node acknowledgement binds page and frame URLs', async () => {
@@ -926,7 +926,7 @@ describe('runner final guard across three application stages', () => {
     const frameUrl = 'https://application-frame.example.test/session?step=1';
     const firstStep = {
       ...snapshot(manualUrl, 'Application details', [
-        { id: 'continue', text: 'Continue', formId: 'application', frame: 0, frameUrl, disabled: false },
+        { id: 'continue', text: 'Continue', formId: 'application', frame: 0, disabled: false },
       ]),
       fields: [
         { id: 'first', label: 'Given Name(s)*', kind: 'text', inputType: 'text', formId: 'application', frame: 0 },

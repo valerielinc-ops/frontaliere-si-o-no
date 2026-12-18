@@ -90,7 +90,9 @@ describe('Workday Next dispatch guard', () => {
     dispatch(window, button, 'click');
 
     expect(acknowledgements).toHaveLength(1);
-    expect(acknowledgements[0]).toMatchObject({ url: pageUrl, frameUrl, dispatchCount: 1 });
+    expect(acknowledgements[0]).toMatchObject({ dispatchCount: 1 });
+    expect(acknowledgements[0]).not.toHaveProperty('url');
+    expect(acknowledgements[0]).not.toHaveProperty('frameUrl');
     expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'dispatched', dispatchCount: 1 });
     expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);
   });
