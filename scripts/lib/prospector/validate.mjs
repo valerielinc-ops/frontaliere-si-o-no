@@ -471,6 +471,7 @@ export async function gradeVacancy(vacancy, fetchOptions = {}) {
   const titleEvidence = fetchOptions.titleEvidence || fetchOptions.observedDetail || {};
   const titleSource = titleEvidence.titleSource || (detail.title ? 'detail' : 'structured-detail');
   const finalTitle = vacancy.title || '';
+  const titleOptions = { company: vacancy.company || fetchOptions.spec?.companyName };
   const recordedFinalTitle = titleEvidence.finalTitle || finalTitle;
   const outputTitleMatchesEvidence = norm(finalTitle) === norm(recordedFinalTitle);
   const listingTitle = String(titleEvidence.listingTitle || '').trim();
@@ -479,7 +480,7 @@ export async function gradeVacancy(vacancy, fetchOptions = {}) {
     { title: rawTitles.rawH1Title, source: 'raw_h1' },
     { title: rawTitles.rawOpenGraphTitle, source: 'raw_open_graph' },
     { title: vacancyTitleFromDocumentTitle(rawTitles.rawDocumentTitle), source: 'raw_document_title' },
-  ].filter(({ title }) => title && !isGenericVacancyTitle(title));
+  ].filter(({ title }) => title && !isGenericVacancyTitle(title, titleOptions));
   const titleProof = independentTitleCandidates
     .map((candidate) => ({ ...candidate, match: tokenOverlap(finalTitle, candidate.title) }))
     .sort((left, right) => right.match - left.match)[0] || null;
@@ -493,7 +494,7 @@ export async function gradeVacancy(vacancy, fetchOptions = {}) {
   out.recordedFinalTitle = recordedFinalTitle;
   out.authoritativeTitle = titleProof?.title || '';
   out.titleEvidenceSource = titleProof?.source || 'none';
-  out.titleMatch = !outputTitleMatchesEvidence || isGenericVacancyTitle(finalTitle)
+  out.titleMatch = !outputTitleMatchesEvidence || isGenericVacancyTitle(finalTitle, titleOptions)
     ? 0
     : (titleProof?.match || 0);
   out.sourceBackedLocation = Boolean(resolveDetailOrListingSwissGeography(detail, vacancy).geography);
@@ -510,7 +511,7 @@ export async function gradeVacancy(vacancy, fetchOptions = {}) {
     // A listing fallback can replace a standing "spontaneous application"
     // heading with the employer name. Do not let that generic detail page
     // become a job merely because its schema carries JobPosting fields.
-    && !isGenericVacancyTitle(detail.title)
+    && !isGenericVacancyTitle(detail.title, titleOptions)
     && out.titleMatch >= 0.8
     && identity.status === 'match'
     // An employer-site seat proves the address only. It is not an
@@ -536,7 +537,7 @@ export async function gradeVacancy(vacancy, fetchOptions = {}) {
     // vocabulary while offering no role. Keep that semantic negative separate
     // from ordinary generic layout headings such as "Jobs" or "Header", which
     // may still accompany a real vacancy description.
-    const spontaneousApplication = isSpontaneousApplicationTitle(detail.title);
+    const spontaneousApplication = isSpontaneousApplicationTitle(detail.title, titleOptions);
     out.jobLike = !spontaneousApplication && jl.jobLike;
     out.jobSignals = jl.jobHits;
     out.notJobSignals = jl.notJobHits;

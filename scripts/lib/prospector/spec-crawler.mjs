@@ -3001,7 +3001,7 @@ export async function runSpecInProduction(spec, runtime = {}) {
           return [];
         }
         sourceBackedLocationCount++;
-        const title = selectPublishableTitle('', row.title);
+        const title = selectPublishableTitle('', row.title, [], { company: spec.companyName });
         if (!title) {
           dropCounts.generic_or_missing_title++;
           return [];
@@ -3227,7 +3227,7 @@ export async function runSpecInProduction(spec, runtime = {}) {
             rawTitles.rawH1Title,
             rawTitles.rawOpenGraphTitle,
             rawTitles.rawDocumentTitle,
-          ]);
+          ], { company: publishable.company || spec.companyName });
           if (!title) { titleDrops++; continue; }
           enriched[index] = { ...publishable, ...geography };
           enriched[index].title = title;

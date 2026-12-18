@@ -127,7 +127,7 @@ function topSalary(items) {
 /** A job pick enriched with what the script needs, or null when it is not a real, tellable vacancy. */
 export function describeJob(pickInfo, job) {
   const title = String(job?.titleByLocale?.it || job?.title || '').trim();
-  const role = shortJobRole(title);
+  const role = shortJobRole(title, { company: job?.company });
   if (!role) return null;
   const company = String(job?.company ?? '').replace(/\s+/g, ' ').trim();
   const spokenCompany = speakableCompany(company);
