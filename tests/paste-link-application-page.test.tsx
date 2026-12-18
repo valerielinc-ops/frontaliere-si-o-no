@@ -30,6 +30,7 @@ vi.mock('@/components/community/AssistedApplicationLegalLinks', () => ({ Assiste
 vi.mock('@/components/community/AssistedApplicationCardPanel', () => ({ default: (props: any) => <div data-testid="card-panel" data-checkout={props.checkoutId || ''} /> }));
 vi.mock('@/components/community/AssistedApplicationUpload', () => ({ default: () => <div data-testid="upload" /> }));
 
+import { PASTE_LINK_EXPLAINER_VIDEOS } from '@/services/pasteLinkExplainerVideo';
 import PasteLinkApplicationPage from '@/components/community/PasteLinkApplicationPage';
 import { clearPendingPasteLink, readPendingPasteLink, savePendingPasteLink } from '@/services/pasteLinkApplication';
 
@@ -50,7 +51,60 @@ beforeEach(() => {
   checkoutMock.mockReset();
   checkoutMock.mockResolvedValue({ ok: true, paymentProvider: 'sumup', checkoutId: 'checkout-1', orderId: 'order-1' });
 });
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  delete PASTE_LINK_EXPLAINER_VIDEOS.it;
+  vi.restoreAllMocks();
+});
+
+describe('PasteLinkApplicationPage: the link form and explainer', () => {
+  it('omits the badge and video when there is no video in the current language', async () => {
+    PASTE_LINK_EXPLAINER_VIDEOS.fr = { src: '/fr.mp4', poster: '/fr.webp', captions: '/fr.vtt', durationSec: 45 };
+    try {
+      const { container } = render(<PasteLinkApplicationPage />);
+      await screen.findByTestId('paste-link-input');
+      expect(screen.queryByText('jobBoard.pasteLink.badge')).toBeNull();
+      expect(container.querySelector('figure')).toBeNull();
+    } finally {
+      delete PASTE_LINK_EXPLAINER_VIDEOS.fr;
+    }
+  });
+
+  it('focuses the field and explains what to paste when the check is submitted empty', async () => {
+    render(<PasteLinkApplicationPage authUser={user} />);
+    const input = await screen.findByTestId('paste-link-input');
+    const check = screen.getByTestId('paste-link-check') as HTMLButtonElement;
+    expect(check.disabled).toBe(false);
+    fireEvent.click(check);
+    expect(document.activeElement).toBe(input);
+    expect(screen.getByTestId('paste-link-message').textContent).toBe('jobBoard.pasteLink.emptyLink');
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(previewMock).not.toHaveBeenCalled();
+
+    fireEvent.change(input, { target: { value: LINK } });
+    expect(screen.queryByTestId('paste-link-message')).toBeNull();
+  });
+
+  it('renders a localized video with a poster, native controls and captions', async () => {
+    PASTE_LINK_EXPLAINER_VIDEOS.it = {
+      src: '/example.mp4', poster: '/example.webp', captions: '/example.vtt', durationSec: 45,
+    };
+    const { container } = render(<PasteLinkApplicationPage />);
+    await screen.findByTestId('paste-link-input');
+
+    const video = container.querySelector('video')!;
+    expect(video.getAttribute('src')).toBe('/example.mp4');
+    expect(video.getAttribute('poster')).toBe('/example.webp');
+    expect(video.preload).toBe('none');
+    expect(video.playsInline).toBe(true);
+    expect(video.controls).toBe(true);
+    const captions = video.querySelector('track');
+    expect(captions?.getAttribute('kind')).toBe('captions');
+    expect(captions?.getAttribute('src')).toBe('/example.vtt');
+    expect(captions?.getAttribute('srclang')).toBe('it');
+    expect(screen.getByRole('button', { name: 'jobBoard.pasteLink.playVideo' })).toBeTruthy();
+  });
+});
 
 describe('PasteLinkApplicationPage: the link survives the sign-in', () => {
   it('keeps the link, asks to sign in, and checks by itself once signed in', async () => {
