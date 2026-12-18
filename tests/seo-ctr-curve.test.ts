@@ -729,6 +729,14 @@ describe('seo-ctr-curve (issue #4300)', () => {
         { pathContains: `/${section.indexSlug.it}/`, impressions90d: 80_000 },
       ]);
       expect(discoverUnregisteredFamilies(rows, {
+        families: Object.entries(section.indexSlug).map(([locale, slug]) => ({
+          id: `ticino-articles-${locale}`,
+          pathContains: `/${slug}/`,
+        })),
+      })).toEqual([
+        { pathContains: `/${section.indexSlug.it}/`, impressions90d: 80_000 },
+      ]);
+      expect(discoverUnregisteredFamilies(rows, {
         families: [{
           id: 'ticino-articles',
           pathContains: `/${section.indexSlug.it}/`,
