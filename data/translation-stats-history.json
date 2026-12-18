@@ -1,293 +1,5 @@
 [
   {
-    "timestamp": "2026-11-21T23:49:40.760Z",
-    "label": "before",
-    "total": 36126,
-    "needsRetranslation": 2713,
-    "suppressed": 80,
-    "incomplete": 2959,
-    "complete": 33167,
-    "slotsPresent": 33167,
-    "flaggedAmongSlotsPresent": 126,
-    "verifiedTranslated": 33041,
-    "sourceCopyExcused": 0,
-    "slotsPresentByLength": 36103,
-    "languageVerified": 34276,
-    "missingByLocale": {
-      "it": 823,
-      "en": 616,
-      "de": 110,
-      "fr": 660
-    },
-    "queueAge": {
-      "count": 2713,
-      "withTimestamp": 2713,
-      "oldestAgeDays": 222.5,
-      "p50AgeDays": 22.1,
-      "p90AgeDays": 136.1,
-      "buckets": {
-        "0-1d": 284,
-        "1-2d": 148,
-        "2-7d": 420,
-        "0-7d": 852,
-        "7-30d": 625,
-        "30-90d": 745,
-        "90-180d": 419,
-        "180d+": 72
-      },
-      "alert": true,
-      "alertDays": 150
-    },
-    "completionAge": null,
-    "genderFormRepair": {
-      "measured": false,
-      "status": "cohort-captured",
-      "seed": 20260908,
-      "requested": 120,
-      "queuedCandidates": 811,
-      "sampled": 120,
-      "processed": 0,
-      "residual": 0,
-      "residualRate": null
-    },
-    "publicationHold": {
-      "held": 166,
-      "byCrawler": {
-        "fachkraft": 6,
-        "seco-jobroom": 150,
-        "sta": 5,
-        "stellentreff": 5
-      }
-    },
-    "predicateVersion": "5cca79057115d55a",
-    "freshCohort": {
-      "window": "24-48h",
-      "total": 811,
-      "complete": 666
-    },
-    "topPending": [
-      {
-        "company": "fachkraft.ch GmbH",
-        "pending": 391
-      },
-      {
-        "company": "ISS Facility Services AG",
-        "pending": 223
-      },
-      {
-        "company": "fenaco",
-        "pending": 152
-      },
-      {
-        "company": "yellowshark AG",
-        "pending": 101
-      },
-      {
-        "company": "Equans Switzerland",
-        "pending": 94
-      },
-      {
-        "company": "Coop Genossenschaft",
-        "pending": 93
-      },
-      {
-        "company": "Medbase",
-        "pending": 88
-      },
-      {
-        "company": "Universitätsspital Zürich (USZ)",
-        "pending": 65
-      },
-      {
-        "company": "Anker Swiss Ticino AG",
-        "pending": 61
-      },
-      {
-        "company": "Stadt Zürich",
-        "pending": 61
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-11-22T02:24:02.851Z",
-    "label": "after",
-    "total": 36126,
-    "needsRetranslation": 2264,
-    "suppressed": 79,
-    "incomplete": 2526,
-    "complete": 33600,
-    "slotsPresent": 33600,
-    "flaggedAmongSlotsPresent": 12,
-    "verifiedTranslated": 33588,
-    "sourceCopyExcused": 0,
-    "slotsPresentByLength": 36105,
-    "languageVerified": 34638,
-    "missingByLocale": {
-      "it": 427,
-      "en": 269,
-      "de": 6,
-      "fr": 290
-    },
-    "queueAge": {
-      "count": 2264,
-      "withTimestamp": 2264,
-      "oldestAgeDays": 222.6,
-      "p50AgeDays": 25.2,
-      "p90AgeDays": 140.6,
-      "buckets": {
-        "0-1d": 44,
-        "1-2d": 139,
-        "2-7d": 414,
-        "0-7d": 597,
-        "7-30d": 588,
-        "30-90d": 624,
-        "90-180d": 391,
-        "180d+": 64
-      },
-      "alert": true,
-      "alertDays": 150
-    },
-    "completionAge": {
-      "count": 433,
-      "withTimestamp": 433,
-      "oldestAgeDays": 222.2,
-      "p50AgeDays": 0.2,
-      "p90AgeDays": 80.1,
-      "buckets": {
-        "0-1d": 241,
-        "1-2d": 5,
-        "2-7d": 17,
-        "0-7d": 263,
-        "7-30d": 42,
-        "30-90d": 95,
-        "90-180d": 20,
-        "180d+": 13
-      },
-      "alert": true,
-      "alertDays": 150
-    },
-    "genderFormRepair": {
-      "measured": false,
-      "status": "partial",
-      "seed": 20260908,
-      "requested": 120,
-      "queuedCandidates": 811,
-      "sampled": 120,
-      "processed": 9,
-      "residual": 0,
-      "residualRate": 0,
-      "window": {
-        "size": 120,
-        "processed": 120,
-        "residual": 1,
-        "residualRate": 0.008333333333333333,
-        "runs": 201,
-        "measured": true,
-        "queueCandidates": 811
-      }
-    },
-    "publicationHold": {
-      "held": 150,
-      "byCrawler": {
-        "seco-jobroom": 150
-      }
-    },
-    "predicateVersion": "5cca79057115d55a",
-    "freshCohort": {
-      "window": "24-48h",
-      "total": 808,
-      "complete": 669
-    },
-    "topPending": [
-      {
-        "company": "fachkraft.ch GmbH",
-        "pending": 377
-      },
-      {
-        "company": "ISS Facility Services AG",
-        "pending": 223
-      },
-      {
-        "company": "fenaco",
-        "pending": 151
-      },
-      {
-        "company": "Equans Switzerland",
-        "pending": 94
-      },
-      {
-        "company": "Coop Genossenschaft",
-        "pending": 93
-      },
-      {
-        "company": "Medbase",
-        "pending": 88
-      },
-      {
-        "company": "Universitätsspital Zürich (USZ)",
-        "pending": 65
-      },
-      {
-        "company": "PwC Switzerland",
-        "pending": 50
-      },
-      {
-        "company": "yellowshark AG",
-        "pending": 50
-      },
-      {
-        "company": "Société coopérative Migros Genève",
-        "pending": 39
-      }
-    ],
-    "codexReserve": {
-      "calls": 3,
-      "textsSent": 17,
-      "charsSent": 646,
-      "avgTextsPerCall": 5.666666666666667,
-      "avgCharsPerCall": 215.33333333333334,
-      "maxTextsPerCall": 8,
-      "maxCharsPerCall": 318,
-      "failedRequests": 3,
-      "translated": 0,
-      "rejected": 17,
-      "spentMs": 5779,
-      "verdict": "codex-failed",
-      "byPhase": {
-        "2b-cascade": {
-          "position": "primary",
-          "calls": 0,
-          "maxCalls": 350,
-          "textsSent": 0,
-          "charsSent": 0,
-          "avgTextsPerCall": 0,
-          "avgCharsPerCall": 0,
-          "maxTextsPerCall": 0,
-          "maxCharsPerCall": 0,
-          "failedRequests": 0,
-          "translated": 0,
-          "rejected": 0,
-          "stopReason": null
-        },
-        "2d-titles": {
-          "position": "primary",
-          "calls": 3,
-          "maxCalls": 350,
-          "textsSent": 17,
-          "charsSent": 646,
-          "avgTextsPerCall": 5.666666666666667,
-          "avgCharsPerCall": 215.33333333333334,
-          "maxTextsPerCall": 8,
-          "maxCharsPerCall": 318,
-          "failedRequests": 3,
-          "translated": 0,
-          "rejected": 17,
-          "stopReason": "quota esaurita (quota/rate-limit)"
-        }
-      }
-    }
-  },
-  {
     "timestamp": "2026-11-22T08:06:47.552Z",
     "label": "before",
     "total": 36126,
@@ -28594,7 +28306,296 @@
         "residualRate": 0.03333333333333333,
         "runs": 273,
         "measured": true,
-        "queueCandidates": 1276,
+        "queueCandidates": 1276
+      }
+    },
+    "publicationHold": {
+      "held": 331,
+      "byCrawler": {
+        "ch": 12,
+        "seco-jobroom": 252,
+        "stellenpartner": 67
+      }
+    },
+    "predicateVersion": "296fab76a919e668",
+    "freshCohort": {
+      "window": "24-48h",
+      "total": 1676,
+      "complete": 1545
+    },
+    "topPending": [
+      {
+        "company": "Volg Detailhandels AG",
+        "pending": 318
+      },
+      {
+        "company": "Stellenpartner AG",
+        "pending": 312
+      },
+      {
+        "company": "Coop Genossenschaft",
+        "pending": 179
+      },
+      {
+        "company": "fachkraft.ch GmbH",
+        "pending": 178
+      },
+      {
+        "company": "LANDI Schweiz AG",
+        "pending": 136
+      },
+      {
+        "company": "Equans Switzerland",
+        "pending": 91
+      },
+      {
+        "company": "Medbase",
+        "pending": 88
+      },
+      {
+        "company": "groupe Micarna",
+        "pending": 58
+      },
+      {
+        "company": "STA Personal AG",
+        "pending": 56
+      },
+      {
+        "company": "Stadt Zürich",
+        "pending": 56
+      }
+    ],
+    "codexReserve": {
+      "calls": 405,
+      "textsSent": 2263,
+      "charsSent": 204145,
+      "avgTextsPerCall": 5.587654320987654,
+      "avgCharsPerCall": 504.0617283950617,
+      "maxTextsPerCall": 25,
+      "maxCharsPerCall": 5856,
+      "failedRequests": 1,
+      "translated": 2246,
+      "rejected": 45,
+      "spentMs": 2074847,
+      "verdict": "covered",
+      "byPhase": {
+        "2b-cascade": {
+          "position": "primary",
+          "calls": 155,
+          "maxCalls": 350,
+          "textsSent": 1239,
+          "charsSent": 153430,
+          "avgTextsPerCall": 7.993548387096774,
+          "avgCharsPerCall": 989.8709677419355,
+          "maxTextsPerCall": 25,
+          "maxCharsPerCall": 5856,
+          "failedRequests": 0,
+          "translated": 1267,
+          "rejected": 0,
+          "stopReason": null
+        },
+        "2d-titles": {
+          "position": "primary",
+          "calls": 250,
+          "maxCalls": 350,
+          "textsSent": 1024,
+          "charsSent": 50715,
+          "avgTextsPerCall": 4.096,
+          "avgCharsPerCall": 202.86,
+          "maxTextsPerCall": 8,
+          "maxCharsPerCall": 594,
+          "failedRequests": 1,
+          "translated": 979,
+          "rejected": 45,
+          "stopReason": "budget di 900s esaurito (FREE_TRANSLATE_CODEX_MAX_MS)"
+        }
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-18T18:28:32.496Z",
+    "label": "before",
+    "total": 35572,
+    "needsRetranslation": 3604,
+    "suppressed": 97,
+    "incomplete": 3668,
+    "complete": 31904,
+    "slotsPresent": 31904,
+    "flaggedAmongSlotsPresent": 55,
+    "verifiedTranslated": 31849,
+    "sourceCopyExcused": 0,
+    "slotsPresentByLength": 35405,
+    "languageVerified": 32955,
+    "missingByLocale": {
+      "it": 1963,
+      "en": 1873,
+      "de": 439,
+      "fr": 1853
+    },
+    "queueAge": {
+      "count": 3604,
+      "withTimestamp": 3604,
+      "oldestAgeDays": 249.3,
+      "p50AgeDays": 10.9,
+      "p90AgeDays": 139.7,
+      "buckets": {
+        "0-1d": 1530,
+        "1-2d": 125,
+        "2-7d": 110,
+        "0-7d": 1765,
+        "7-30d": 473,
+        "30-90d": 667,
+        "90-180d": 569,
+        "180d+": 130
+      },
+      "alert": true,
+      "alertDays": 150
+    },
+    "completionAge": null,
+    "genderFormRepair": {
+      "measured": false,
+      "status": "cohort-captured",
+      "seed": 20260908,
+      "requested": 120,
+      "queuedCandidates": 1302,
+      "sampled": 120,
+      "processed": 0,
+      "residual": 0,
+      "residualRate": null
+    },
+    "publicationHold": {
+      "held": 331,
+      "byCrawler": {
+        "ch": 12,
+        "seco-jobroom": 252,
+        "stellenpartner": 67
+      }
+    },
+    "predicateVersion": "296fab76a919e668",
+    "freshCohort": {
+      "window": "24-48h",
+      "total": 1676,
+      "complete": 1545
+    },
+    "topPending": [
+      {
+        "company": "Volg Detailhandels AG",
+        "pending": 318
+      },
+      {
+        "company": "Stellenpartner AG",
+        "pending": 312
+      },
+      {
+        "company": "Coop Genossenschaft",
+        "pending": 179
+      },
+      {
+        "company": "fachkraft.ch GmbH",
+        "pending": 178
+      },
+      {
+        "company": "LANDI Schweiz AG",
+        "pending": 135
+      },
+      {
+        "company": "Equans Switzerland",
+        "pending": 91
+      },
+      {
+        "company": "Medbase",
+        "pending": 88
+      },
+      {
+        "company": "groupe Micarna",
+        "pending": 58
+      },
+      {
+        "company": "STA Personal AG",
+        "pending": 56
+      },
+      {
+        "company": "Stadt Zürich",
+        "pending": 56
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18T21:08:36.160Z",
+    "label": "after",
+    "total": 35572,
+    "needsRetranslation": 3531,
+    "suppressed": 99,
+    "incomplete": 3635,
+    "complete": 31937,
+    "slotsPresent": 31937,
+    "flaggedAmongSlotsPresent": 15,
+    "verifiedTranslated": 31922,
+    "sourceCopyExcused": 0,
+    "slotsPresentByLength": 35414,
+    "languageVerified": 33162,
+    "missingByLocale": {
+      "it": 1952,
+      "en": 1853,
+      "de": 429,
+      "fr": 1833
+    },
+    "queueAge": {
+      "count": 3531,
+      "withTimestamp": 3531,
+      "oldestAgeDays": 249.4,
+      "p50AgeDays": 10,
+      "p90AgeDays": 139.8,
+      "buckets": {
+        "0-1d": 1493,
+        "1-2d": 147,
+        "2-7d": 99,
+        "0-7d": 1739,
+        "7-30d": 465,
+        "30-90d": 648,
+        "90-180d": 553,
+        "180d+": 126
+      },
+      "alert": true,
+      "alertDays": 150
+    },
+    "completionAge": {
+      "count": 33,
+      "withTimestamp": 33,
+      "oldestAgeDays": 222,
+      "p50AgeDays": 46.4,
+      "p90AgeDays": 156,
+      "buckets": {
+        "0-1d": 15,
+        "1-2d": 0,
+        "2-7d": 0,
+        "0-7d": 15,
+        "7-30d": 1,
+        "30-90d": 8,
+        "90-180d": 7,
+        "180d+": 2
+      },
+      "alert": true,
+      "alertDays": 150
+    },
+    "genderFormRepair": {
+      "measured": false,
+      "status": "awaiting-retranslation",
+      "seed": 20260908,
+      "requested": 120,
+      "queuedCandidates": 1302,
+      "sampled": 120,
+      "processed": 0,
+      "residual": 0,
+      "residualRate": null,
+      "window": {
+        "size": 120,
+        "processed": 120,
+        "residual": 4,
+        "residualRate": 0.03333333333333333,
+        "runs": 273,
+        "measured": true,
+        "queueCandidates": 1302,
         "members": [
           "559e15926a113c69:0",
           "ef324bc37cddaa53:0",
@@ -28720,18 +28721,17 @@
       }
     },
     "publicationHold": {
-      "held": 331,
+      "held": 141,
       "byCrawler": {
         "ch": 12,
-        "seco-jobroom": 252,
-        "stellenpartner": 67
+        "seco-jobroom": 129
       }
     },
     "predicateVersion": "296fab76a919e668",
     "freshCohort": {
       "window": "24-48h",
-      "total": 1676,
-      "complete": 1545
+      "total": 1634,
+      "complete": 1483
     },
     "topPending": [
       {
@@ -28752,7 +28752,7 @@
       },
       {
         "company": "LANDI Schweiz AG",
-        "pending": 136
+        "pending": 135
       },
       {
         "company": "Equans Switzerland",
@@ -28776,47 +28776,47 @@
       }
     ],
     "codexReserve": {
-      "calls": 405,
-      "textsSent": 2263,
-      "charsSent": 204145,
-      "avgTextsPerCall": 5.587654320987654,
-      "avgCharsPerCall": 504.0617283950617,
+      "calls": 395,
+      "textsSent": 1943,
+      "charsSent": 147443,
+      "avgTextsPerCall": 4.9189873417721515,
+      "avgCharsPerCall": 373.27341772151897,
       "maxTextsPerCall": 25,
-      "maxCharsPerCall": 5856,
+      "maxCharsPerCall": 2995,
       "failedRequests": 1,
-      "translated": 2246,
-      "rejected": 45,
-      "spentMs": 2074847,
+      "translated": 1875,
+      "rejected": 68,
+      "spentMs": 1652515,
       "verdict": "covered",
       "byPhase": {
         "2b-cascade": {
           "position": "primary",
-          "calls": 155,
+          "calls": 109,
           "maxCalls": 350,
-          "textsSent": 1239,
-          "charsSent": 153430,
-          "avgTextsPerCall": 7.993548387096774,
-          "avgCharsPerCall": 989.8709677419355,
+          "textsSent": 849,
+          "charsSent": 100726,
+          "avgTextsPerCall": 7.7889908256880735,
+          "avgCharsPerCall": 924.0917431192661,
           "maxTextsPerCall": 25,
-          "maxCharsPerCall": 5856,
-          "failedRequests": 0,
-          "translated": 1267,
-          "rejected": 0,
-          "stopReason": null
+          "maxCharsPerCall": 2995,
+          "failedRequests": 1,
+          "translated": 841,
+          "rejected": 8,
+          "stopReason": "quota esaurita (quota/rate-limit)"
         },
         "2d-titles": {
           "position": "primary",
-          "calls": 250,
+          "calls": 286,
           "maxCalls": 350,
-          "textsSent": 1024,
-          "charsSent": 50715,
-          "avgTextsPerCall": 4.096,
-          "avgCharsPerCall": 202.86,
-          "maxTextsPerCall": 8,
-          "maxCharsPerCall": 594,
-          "failedRequests": 1,
-          "translated": 979,
-          "rejected": 45,
+          "textsSent": 1094,
+          "charsSent": 46717,
+          "avgTextsPerCall": 3.825174825174825,
+          "avgCharsPerCall": 163.34615384615384,
+          "maxTextsPerCall": 9,
+          "maxCharsPerCall": 583,
+          "failedRequests": 0,
+          "translated": 1034,
+          "rejected": 60,
           "stopReason": "budget di 900s esaurito (FREE_TRANSLATE_CODEX_MAX_MS)"
         }
       }

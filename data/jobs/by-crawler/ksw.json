@@ -4640,12 +4640,12 @@
     },
     {
       "id": "ksw-c59342799510",
-      "slug": "hr-recruiter-in-pflegeberufe-ksw-ch",
+      "slug": "recruiter-hr-per-le-professioni-infermieristiche-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "hr-recruiter-in-pflegeberufe-ksw-ch",
-        "it": "hr-recruiter-in-pflegeberufe-ksw-ch",
-        "en": "hr-recruiter-in-pflegeberufe-ksw-ch",
-        "fr": "hr-recruiter-in-pflegeberufe-ksw-ch"
+        "it": "recruiter-hr-per-le-professioni-infermieristiche-kantonsspital-winterthur-ksw-winterthur",
+        "en": "hr-recruiter-for-nursing-professions-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "recruteur-ou-recruteuse-rh-pour-les-metiers-des-soins-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -4709,7 +4709,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:44:17.119Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:44:17.119Z"
+      "firstSeenAt": "2026-12-18T01:44:17.119Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-recruiter-in-pflegeberufe-ksw-ch"
+        ],
+        "en": [
+          "hr-recruiter-in-pflegeberufe-ksw-ch"
+        ],
+        "fr": [
+          "hr-recruiter-in-pflegeberufe-ksw-ch"
+        ]
+      }
     },
     {
       "id": "ksw-762c37022bad",

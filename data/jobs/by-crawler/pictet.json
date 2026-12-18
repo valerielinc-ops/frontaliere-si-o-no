@@ -93,7 +93,6 @@
         ]
       },
       "firstSeenAt": "2026-12-15T08:58:01.167Z",
-      "needsRetranslation": true,
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -185,7 +184,6 @@
         ]
       },
       "firstSeenAt": "2026-12-15T08:58:00.274Z",
-      "needsRetranslation": true,
       "salaryMin": 57000,
       "salaryMax": 97000,
       "salarySource": "estimated",
@@ -300,12 +298,12 @@
     },
     {
       "id": "pictet-ae25ab40e2d8",
-      "slug": "master-s-thesis-ai-innovation-engineer-intern-12-months-contract-pictet-geneva",
+      "slug": "master-s-thesis-ai-innovation-ingegnere-tirocinante-12-months-contract-pictet-group-geneva",
       "slugByLocale": {
         "en": "master-s-thesis-ai-innovation-engineer-intern-12-months-contract-pictet-geneva",
-        "it": "master-s-thesis-ai-innovation-engineer-intern-12-months-contract-pictet-geneva",
-        "de": "master-s-thesis-ai-innovation-engineer-intern-12-months-contract-pictet-geneva",
-        "fr": "master-s-thesis-ai-innovation-engineer-intern-12-months-contract-pictet-geneva"
+        "it": "master-s-thesis-ai-innovation-ingegnere-tirocinante-12-months-contract-pictet-group-geneva",
+        "de": "master-s-thesis-ai-innovation-ingenieur-praktikant-12-months-contract-pictet-group-geneva",
+        "fr": "master-s-thesis-ai-innovation-ingenieur-stagiaire-12-months-contract-pictet-group-geneva"
       },
       "company": "Pictet Group",
       "companyKey": "pictet",
@@ -369,14 +367,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T14:42:35.691Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-05T21:28:51.824Z"
+      "firstSeenAt": "2026-10-05T21:28:51.824Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "master-s-thesis-ai-innovation-engineer-intern-12-months-contract-pictet-geneva"
+        ],
+        "de": [
+          "master-s-thesis-ai-innovation-engineer-intern-12-months-contract-pictet-geneva"
+        ],
+        "fr": [
+          "master-s-thesis-ai-innovation-engineer-intern-12-months-contract-pictet-geneva"
+        ]
+      }
     },
     {
       "id": "pictet-d474bc69f76d",
-      "slug": "master-s-thesis-ai-automation-for-customised-reporting-12-months-contract-pictet-geneva",
+      "slug": "tesi-di-laurea-magistrale-ia-e-automazione-per-la-reportistica-personalizzata-contratto-di-12-mesi-pictet-group-geneva",
       "slugByLocale": {
         "en": "master-s-thesis-ai-automation-for-customised-reporting-12-months-contract-pictet-geneva",
-        "it": "master-s-thesis-ai-automation-for-customised-reporting-12-months-contract-pictet-geneva",
+        "it": "tesi-di-laurea-magistrale-ia-e-automazione-per-la-reportistica-personalizzata-contratto-di-12-mesi-pictet-group-geneva",
         "de": "master-s-thesis-ai-automation-for-customised-reporting-12-months-contract-pictet-geneva",
         "fr": "master-s-thesis-ai-automation-for-customised-reporting-12-months-contract-pictet-geneva"
       },
@@ -442,14 +451,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T14:42:34.803Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-08T21:26:12.846Z"
+      "firstSeenAt": "2026-10-08T21:26:12.846Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "master-s-thesis-ai-automation-for-customised-reporting-12-months-contract-pictet-geneva"
+        ]
+      }
     },
     {
       "id": "pictet-f7a17a34c9b7",
-      "slug": "technical-architect-pictet-geneva",
+      "slug": "technical-architetto-pictet-group-geneva",
       "slugByLocale": {
         "en": "technical-architect-pictet-geneva",
-        "it": "technical-architect-pictet-geneva",
+        "it": "technical-architetto-pictet-group-geneva",
         "de": "technical-architect-pictet-geneva",
         "fr": "technical-architect-pictet-geneva"
       },
@@ -515,7 +529,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T14:42:33.877Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-28T20:35:04.612Z"
+      "firstSeenAt": "2026-10-28T20:35:04.612Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-architect-pictet-geneva"
+        ]
+      }
     },
     {
       "id": "pictet-e5358843b32c",

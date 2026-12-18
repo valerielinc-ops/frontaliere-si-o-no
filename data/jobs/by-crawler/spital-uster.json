@@ -4754,12 +4754,12 @@
     },
     {
       "id": "spital-uster-1e02833330d7",
-      "slug": "pflegefachverantwortliche-dipl-pflegefachperson-60-100-medizin-spital-uster-ch",
+      "slug": "responsabile-infermieristico-a-infermiere-a-diplomato-a-60-100-medicina-spital-uster-uster",
       "slugByLocale": {
         "de": "pflegefachverantwortliche-dipl-pflegefachperson-60-100-medizin-spital-uster-ch",
-        "it": "pflegefachverantwortliche-dipl-pflegefachperson-60-100-medizin-spital-uster-ch",
-        "en": "pflegefachverantwortliche-dipl-pflegefachperson-60-100-medizin-spital-uster-ch",
-        "fr": "pflegefachverantwortliche-dipl-pflegefachperson-60-100-medizin-spital-uster-ch"
+        "it": "responsabile-infermieristico-a-infermiere-a-diplomato-a-60-100-medicina-spital-uster-uster",
+        "en": "nursing-professional-in-charge-registered-nurse-60-100-medicine-spital-uster-uster",
+        "fr": "infirmier-ere-diplome-e-responsable-des-soins-60-100-medecine-spital-uster-uster"
       },
       "company": "Spital Uster",
       "companyKey": "spital-uster",
@@ -4837,16 +4837,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-16T02:05:19.266Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:19.266Z"
+      "firstSeenAt": "2026-12-18T02:05:19.266Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachverantwortliche-dipl-pflegefachperson-60-100-medizin-spital-uster-ch"
+        ],
+        "en": [
+          "pflegefachverantwortliche-dipl-pflegefachperson-60-100-medizin-spital-uster-ch"
+        ],
+        "fr": [
+          "pflegefachverantwortliche-dipl-pflegefachperson-60-100-medizin-spital-uster-ch"
+        ]
+      }
     },
     {
       "id": "spital-uster-aa3569729c25",
-      "slug": "assistenzarztin-assistenzarzt-per-la-interdisziplinare-notfallstation-80-100-spital-uster",
+      "slug": "medico-assistente-per-il-pronto-soccorso-interdisciplinare-80-100-spital-uster-uster",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-fur-die-interdisziplinare-notfallstation-80-100-spital-uster",
-        "it": "assistenzarztin-assistenzarzt-per-la-interdisziplinare-notfallstation-80-100-spital-uster",
-        "en": "assistenzarztin-assistenzarzt-fur-die-interdisziplinare-notfallstation-80-100-spital-uster",
-        "fr": "assistenzarztin-assistenzarzt-fur-die-interdisziplinare-notfallstation-80-100-spital-uster"
+        "it": "medico-assistente-per-il-pronto-soccorso-interdisciplinare-80-100-spital-uster-uster",
+        "en": "resident-physician-for-the-interdisciplinary-emergency-department-80-100-spital-uster-uster",
+        "fr": "medecin-assistant-medecin-assistante-pour-le-service-interdisciplinaire-des-urgences-80-100-spital-uster-uster"
       },
       "company": "Spital Uster",
       "companyKey": "spital-uster",
@@ -4895,11 +4906,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "assistenzarztin-assistenzarzt-fur-die-interdisziplinare-notfallstation-80-100-spital-uster",
+          "assistenzarztin-assistenzarzt-per-la-interdisziplinare-notfallstation-80-100-spital-uster"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-fur-die-interdisziplinare-notfallstation-80-100-spital-uster"
+        ],
+        "fr": [
           "assistenzarztin-assistenzarzt-fur-die-interdisziplinare-notfallstation-80-100-spital-uster"
         ]
       },
       "previousSlugs": [
-        "assistenzarztin-assistenzarzt-fur-die-interdisziplinare-notfallstation-80-100-spital-uster"
+        "assistenzarztin-assistenzarzt-fur-die-interdisziplinare-notfallstation-80-100-spital-uster",
+        "assistenzarztin-assistenzarzt-per-la-interdisziplinare-notfallstation-80-100-spital-uster"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -4936,12 +4955,12 @@
     },
     {
       "id": "spital-uster-b1550b919d7b",
-      "slug": "oberarztin-oberarzt-notfallstation-spital-uster-ch",
+      "slug": "medica-dirigente-medico-dirigente-del-pronto-soccorso-spital-uster-uster",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-notfallstation-spital-uster-ch",
-        "it": "oberarztin-oberarzt-notfallstation-spital-uster-ch",
-        "en": "oberarztin-oberarzt-notfallstation-spital-uster-ch",
-        "fr": "oberarztin-oberarzt-notfallstation-spital-uster-ch"
+        "it": "medica-dirigente-medico-dirigente-del-pronto-soccorso-spital-uster-uster",
+        "en": "senior-physician-emergency-department-spital-uster-uster",
+        "fr": "medecin-cadre-aux-urgences-spital-uster-uster"
       },
       "company": "Spital Uster",
       "companyKey": "spital-uster",
@@ -5019,16 +5038,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-16T02:05:19.245Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:19.245Z"
+      "firstSeenAt": "2026-12-18T02:05:19.245Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-notfallstation-spital-uster-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-notfallstation-spital-uster-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-notfallstation-spital-uster-ch"
+        ]
+      }
     },
     {
       "id": "spital-uster-8be7aa504b39",
-      "slug": "bildungsverantwortliche-r-pflegedienst-50-spital-uster-ch",
+      "slug": "responsabile-della-formazione-del-servizio-infermieristico-50-spital-uster-uster",
       "slugByLocale": {
         "de": "bildungsverantwortliche-r-pflegedienst-50-spital-uster-ch",
-        "it": "bildungsverantwortliche-r-pflegedienst-50-spital-uster-ch",
-        "en": "bildungsverantwortliche-r-pflegedienst-50-spital-uster-ch",
-        "fr": "bildungsverantwortliche-r-pflegedienst-50-spital-uster-ch"
+        "it": "responsabile-della-formazione-del-servizio-infermieristico-50-spital-uster-uster",
+        "en": "education-coordinator-nursing-service-50-spital-uster-uster",
+        "fr": "responsable-de-la-formation-du-service-de-soins-50-spital-uster-uster"
       },
       "company": "Spital Uster",
       "companyKey": "spital-uster",
@@ -5106,7 +5136,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-17T02:05:19.220Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:19.220Z"
+      "firstSeenAt": "2026-12-18T02:05:19.220Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bildungsverantwortliche-r-pflegedienst-50-spital-uster-ch"
+        ],
+        "en": [
+          "bildungsverantwortliche-r-pflegedienst-50-spital-uster-ch"
+        ],
+        "fr": [
+          "bildungsverantwortliche-r-pflegedienst-50-spital-uster-ch"
+        ]
+      }
     }
   ]
 }

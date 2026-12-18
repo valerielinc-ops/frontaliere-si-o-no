@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "hib-broye-be77ba41ecb9",
-      "slug": "ergotherapeute-a-80-hib-broye-payerne",
+      "slug": "ergoterapista-all-80-hopital-intercantonal-de-la-broye-hib-payerne",
       "slugByLocale": {
         "fr": "ergotherapeute-a-80-hib-broye-payerne",
-        "it": "ergotherapeute-a-80-hib-broye-payerne",
-        "en": "ergotherapeute-a-80-hib-broye-payerne",
-        "de": "ergotherapeute-a-80-hib-broye-payerne"
+        "it": "ergoterapista-all-80-hopital-intercantonal-de-la-broye-hib-payerne",
+        "en": "occupational-therapist-at-80-hopital-intercantonal-de-la-broye-hib-payerne",
+        "de": "ergotherapeut-in-zu-80-hopital-intercantonal-de-la-broye-hib-payerne"
       },
       "company": "Hôpital Intercantonal de la Broye (HIB)",
       "companyKey": "hib-broye",
@@ -73,7 +73,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:50:17.765Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:50:17.765Z"
+      "firstSeenAt": "2026-12-18T01:50:17.765Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ergotherapeute-a-80-hib-broye-payerne"
+        ],
+        "en": [
+          "ergotherapeute-a-80-hib-broye-payerne"
+        ],
+        "de": [
+          "ergotherapeute-a-80-hib-broye-payerne"
+        ]
+      }
     },
     {
       "id": "hib-broye-4be68a574f23",
@@ -4004,12 +4015,12 @@
     },
     {
       "id": "hib-broye-f6219719cf28",
-      "slug": "responsable-reception-et-admissions-de-80-a-100-hib-broye-payerne",
+      "slug": "responsabile-della-ricezione-e-delle-ammissioni-dall-80-al-100-hopital-intercantonal-de-la-broye-hib-payerne",
       "slugByLocale": {
         "fr": "responsable-reception-et-admissions-de-80-a-100-hib-broye-payerne",
-        "it": "responsable-reception-et-admissions-de-80-a-100-hib-broye-payerne",
+        "it": "responsabile-della-ricezione-e-delle-ammissioni-dall-80-al-100-hopital-intercantonal-de-la-broye-hib-payerne",
         "en": "responsable-reception-et-admissions-de-80-a-100-hib-broye-payerne",
-        "de": "responsable-reception-et-admissions-de-80-a-100-hib-broye-payerne"
+        "de": "verantwortliche-r-fur-empfang-und-aufnahme-von-80-bis-100-hopital-intercantonal-de-la-broye-hib-payerne"
       },
       "company": "Hôpital Intercantonal de la Broye (HIB)",
       "companyKey": "hib-broye",
@@ -4072,7 +4083,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:50:17.561Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:50:17.561Z"
+      "firstSeenAt": "2026-12-18T01:50:17.561Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-reception-et-admissions-de-80-a-100-hib-broye-payerne"
+        ],
+        "de": [
+          "responsable-reception-et-admissions-de-80-a-100-hib-broye-payerne"
+        ]
+      }
     },
     {
       "id": "hib-broye-e7fb8564ce7e",
@@ -4282,12 +4301,12 @@
     },
     {
       "id": "hib-broye-9ffa12ee49ed",
-      "slug": "secretaire-medical-e-pour-les-consultations-de-chirurgie-a-40-hib-broye-payerne",
+      "slug": "segretario-a-medico-a-per-le-consultazioni-di-chirurgia-al-40-hopital-intercantonal-de-la-broye-hib-payerne",
       "slugByLocale": {
         "fr": "secretaire-medical-e-pour-les-consultations-de-chirurgie-a-40-hib-broye-payerne",
-        "it": "secretaire-medical-e-pour-les-consultations-de-chirurgie-a-40-hib-broye-payerne",
-        "en": "secretaire-medical-e-pour-les-consultations-de-chirurgie-a-40-hib-broye-payerne",
-        "de": "secretaire-medical-e-pour-les-consultations-de-chirurgie-a-40-hib-broye-payerne"
+        "it": "segretario-a-medico-a-per-le-consultazioni-di-chirurgia-al-40-hopital-intercantonal-de-la-broye-hib-payerne",
+        "en": "medical-secretary-for-surgical-consultations-at-40-hopital-intercantonal-de-la-broye-hib-payerne",
+        "de": "medizinische-r-sekretar-in-fur-die-sprechstunden-der-chirurgie-zu-40-hopital-intercantonal-de-la-broye-hib-payerne"
       },
       "company": "Hôpital Intercantonal de la Broye (HIB)",
       "companyKey": "hib-broye",
@@ -4350,7 +4369,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:50:17.502Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:50:17.502Z"
+      "firstSeenAt": "2026-12-18T01:50:17.502Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-medical-e-pour-les-consultations-de-chirurgie-a-40-hib-broye-payerne"
+        ],
+        "en": [
+          "secretaire-medical-e-pour-les-consultations-de-chirurgie-a-40-hib-broye-payerne"
+        ],
+        "de": [
+          "secretaire-medical-e-pour-les-consultations-de-chirurgie-a-40-hib-broye-payerne"
+        ]
+      }
     },
     {
       "id": "hib-broye-73f7ac4201c8",

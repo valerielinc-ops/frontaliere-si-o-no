@@ -3632,12 +3632,12 @@
     },
     {
       "id": "klinik-barmelweid-9b3cc3031206",
-      "slug": "assistent-in-gesundheit-e-soziales-ags-per-spatdienst-klinik-barmelweid",
+      "slug": "assistente-in-ambito-sanitario-e-sociale-ags-per-il-turno-serale-klinik-barmelweid-barmelweid",
       "slugByLocale": {
         "de": "assistent-in-gesundheit-und-soziales-ags-fur-spatdienst-klinik-barmelweid-barmelweid",
-        "it": "assistent-in-gesundheit-e-soziales-ags-per-spatdienst-klinik-barmelweid",
-        "en": "assistent-in-gesundheit-und-soziales-ags-fur-spatdienst-klinik-barmelweid-barmelweid",
-        "fr": "assistent-in-gesundheit-und-soziales-ags-fur-spatdienst-klinik-barmelweid-barmelweid"
+        "it": "assistente-in-ambito-sanitario-e-sociale-ags-per-il-turno-serale-klinik-barmelweid-barmelweid",
+        "en": "health-and-social-care-assistant-ags-for-the-late-shift-klinik-barmelweid-barmelweid",
+        "fr": "assistant-e-en-sante-et-social-ags-pour-le-service-du-soir-klinik-barmelweid-barmelweid"
       },
       "company": "Klinik Barmelweid",
       "companyKey": "klinik-barmelweid",
@@ -3685,11 +3685,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "assistent-in-gesundheit-und-soziales-ags-fur-spatdienst-klinik-barmelweid-barmelweid",
+          "assistent-in-gesundheit-e-soziales-ags-per-spatdienst-klinik-barmelweid"
+        ],
+        "en": [
+          "assistent-in-gesundheit-und-soziales-ags-fur-spatdienst-klinik-barmelweid-barmelweid"
+        ],
+        "fr": [
           "assistent-in-gesundheit-und-soziales-ags-fur-spatdienst-klinik-barmelweid-barmelweid"
         ]
       },
       "previousSlugs": [
-        "assistent-in-gesundheit-und-soziales-ags-fur-spatdienst-klinik-barmelweid-barmelweid"
+        "assistent-in-gesundheit-und-soziales-ags-fur-spatdienst-klinik-barmelweid-barmelweid",
+        "assistent-in-gesundheit-e-soziales-ags-per-spatdienst-klinik-barmelweid"
       ],
       "salaryMin": 64500,
       "salaryMax": 110000,

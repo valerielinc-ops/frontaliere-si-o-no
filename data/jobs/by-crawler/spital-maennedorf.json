@@ -3578,12 +3578,12 @@
     },
     {
       "id": "spital-maennedorf-cc8dd55b38ee",
-      "slug": "apprendistato-fachfrau-fachmann-betriebsunterhalt-cfc-2027-specializzazione-hausdienst-spital-mannedorf",
+      "slug": "posto-di-apprendistato-come-specialista-nella-manutenzione-aziendale-afc-2027-indirizzo-servizio-di-custodia-spital",
       "slugByLocale": {
         "de": "lehrstelle-fachfrau-fachmann-betriebsunterhalt-efz-2027-fachrichtung-hausdienst-spital",
-        "it": "apprendistato-fachfrau-fachmann-betriebsunterhalt-cfc-2027-specializzazione-hausdienst-spital-mannedorf",
-        "en": "lehrstelle-fachfrau-fachmann-betriebsunterhalt-efz-2027-fachrichtung-hausdienst-spital",
-        "fr": "lehrstelle-fachfrau-fachmann-betriebsunterhalt-efz-2027-fachrichtung-hausdienst-spital"
+        "it": "posto-di-apprendistato-come-specialista-nella-manutenzione-aziendale-afc-2027-indirizzo-servizio-di-custodia-spital",
+        "en": "apprenticeship-as-a-facility-maintenance-specialist-efz-2027-building-services-specialization-spital-mannedorf-mannedorf",
+        "fr": "place-d-apprentissage-d-agente-agent-d-exploitation-cfc-2027-orientation-services-domestiques-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
       "companyKey": "spital-maennedorf",
@@ -3631,11 +3631,19 @@
       "department": "Logistik, Infrastruktur & Technik",
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-fachfrau-fachmann-betriebsunterhalt-efz-2027-fachrichtung-hausdienst-spital",
+          "apprendistato-fachfrau-fachmann-betriebsunterhalt-cfc-2027-specializzazione-hausdienst-spital-mannedorf"
+        ],
+        "en": [
+          "lehrstelle-fachfrau-fachmann-betriebsunterhalt-efz-2027-fachrichtung-hausdienst-spital"
+        ],
+        "fr": [
           "lehrstelle-fachfrau-fachmann-betriebsunterhalt-efz-2027-fachrichtung-hausdienst-spital"
         ]
       },
       "previousSlugs": [
-        "lehrstelle-fachfrau-fachmann-betriebsunterhalt-efz-2027-fachrichtung-hausdienst-spital"
+        "lehrstelle-fachfrau-fachmann-betriebsunterhalt-efz-2027-fachrichtung-hausdienst-spital",
+        "apprendistato-fachfrau-fachmann-betriebsunterhalt-cfc-2027-specializzazione-hausdienst-spital-mannedorf"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -3673,12 +3681,12 @@
     },
     {
       "id": "spital-maennedorf-05bbf2c957d2",
-      "slug": "collaboratore-trice-waschelogistik-100-m-w-d-spital-mannedorf",
+      "slug": "addetto-a-alla-logistica-della-biancheria-100-m-f-d-spital-mannedorf-mannedorf",
       "slugByLocale": {
         "de": "mitarbeiter-waschelogistik-100-m-w-d-spital-maennedorf-ch",
-        "it": "collaboratore-trice-waschelogistik-100-m-w-d-spital-mannedorf",
-        "en": "mitarbeiter-waschelogistik-100-m-w-d-spital-mannedorf-mannedorf",
-        "fr": "mitarbeiter-waschelogistik-100-m-w-d-spital-mannedorf-mannedorf"
+        "it": "addetto-a-alla-logistica-della-biancheria-100-m-f-d-spital-mannedorf-mannedorf",
+        "en": "laundry-logistics-employee-100-m-f-d-spital-mannedorf-mannedorf",
+        "fr": "collaborateur-en-logistique-du-linge-a-100-h-f-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
       "companyKey": "spital-maennedorf",
@@ -3729,11 +3737,20 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-waschelogistik-100-m-w-d-spital-maennedorf-ch"
+          "mitarbeiter-waschelogistik-100-m-w-d-spital-maennedorf-ch",
+          "collaboratore-trice-waschelogistik-100-m-w-d-spital-mannedorf"
+        ],
+        "en": [
+          "mitarbeiter-waschelogistik-100-m-w-d-spital-mannedorf-mannedorf"
+        ],
+        "fr": [
+          "mitarbeiter-waschelogistik-100-m-w-d-spital-mannedorf-mannedorf"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-waschelogistik-100-m-w-d-spital-maennedorf-ch"
+        "mitarbeiter-waschelogistik-100-m-w-d-spital-maennedorf-ch",
+        "collaboratore-trice-waschelogistik-100-m-w-d-spital-mannedorf",
+        "mitarbeiter-waschelogistik-100-m-w-d-spital-mannedorf-mannedorf"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,

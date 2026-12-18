@@ -2382,7 +2382,7 @@
     },
     {
       "id": "efg-6643",
-      "slug": "client-service-officer-independent-asset-manager-efg-zurich",
+      "slug": "addetto-al-servizio-clienti-gestore-patrimoniale-indipendente-efg-international-ag-zurich",
       "company": "EFG International AG",
       "title": "Client Service Officer - Independent Asset Manager",
       "location": "Zurich",
@@ -2510,10 +2510,10 @@
       },
       "crawledAt": "2026-12-18T01:50:03.050Z",
       "slugByLocale": {
-        "it": "client-service-officer-independent-asset-manager-efg-zurich",
+        "it": "addetto-al-servizio-clienti-gestore-patrimoniale-indipendente-efg-international-ag-zurich",
         "en": "client-service-officer-independent-asset-manager-efg-zurich",
-        "de": "client-service-officer-independent-asset-manager-efg-zurich",
-        "fr": "client-service-officer-independent-asset-manager-efg-zurich"
+        "de": "kundenbetreuer-unabhangiger-vermogensverwalter-efg-international-ag-zurich",
+        "fr": "responsable-du-service-a-la-clientele-gestionnaire-d-actifs-independant-efg-international-ag-zurich"
       },
       "addressLocality": "Zurich",
       "addressCountry": "CH",
@@ -2549,7 +2549,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-16T01:50:03.050Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:50:03.050Z"
+      "firstSeenAt": "2026-12-18T01:50:03.050Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "client-service-officer-independent-asset-manager-efg-zurich"
+        ],
+        "de": [
+          "client-service-officer-independent-asset-manager-efg-zurich"
+        ],
+        "fr": [
+          "client-service-officer-independent-asset-manager-efg-zurich"
+        ]
+      }
     },
     {
       "id": "efg-6597",

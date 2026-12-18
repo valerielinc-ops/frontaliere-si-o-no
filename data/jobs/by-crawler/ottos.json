@@ -7198,8 +7198,8 @@
       "slugByLocale": {
         "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-oftringen",
         "it": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-oftringen",
-        "en": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-oftringen",
-        "fr": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-oftringen"
+        "en": "sales-assistant-with-all-round-responsibilities-otto-s-ag-oftringen",
+        "fr": "vendeur-vendeuse-polyvalent-e-otto-s-ag-oftringen"
       },
       "company": "OTTO'S AG",
       "companyKey": "ottos",
@@ -7253,6 +7253,12 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-oftringen"
+        ],
+        "en": [
+          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-oftringen"
+        ],
+        "fr": [
+          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-oftringen"
         ]
       },
       "previousSlugs": [
@@ -9873,12 +9879,12 @@
     },
     {
       "id": "ottos-cc03cea4b747",
-      "slug": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag",
+      "slug": "addetto-a-alle-vendite-food-non-food-otto-s-ag-reinach-ag",
       "slugByLocale": {
         "de": "verkaufsmitarbeiter-in-food-non-food-ottos-reinach-ag",
-        "it": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag",
-        "en": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag",
-        "fr": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag"
+        "it": "addetto-a-alle-vendite-food-non-food-otto-s-ag-reinach-ag",
+        "en": "sales-assistant-food-non-food-otto-s-ag-reinach-ag",
+        "fr": "vendeur-vendeuse-produits-alimentaires-non-alimentaires-otto-s-ag-reinach-ag"
       },
       "company": "OTTO'S AG",
       "companyKey": "ottos",
@@ -9931,11 +9937,19 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsmitarbeiter-in-food-non-food-ottos-reinach-ag"
+          "verkaufsmitarbeiter-in-food-non-food-ottos-reinach-ag",
+          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag"
+        ],
+        "en": [
+          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag"
+        ],
+        "fr": [
+          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag"
         ]
       },
       "previousSlugs": [
-        "verkaufsmitarbeiter-in-food-non-food-ottos-reinach-ag"
+        "verkaufsmitarbeiter-in-food-non-food-ottos-reinach-ag",
+        "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag"
       ],
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -10084,12 +10098,12 @@
     },
     {
       "id": "ottos-608f3e487f09",
-      "slug": "aushilfe-verkaufer-in-food-non-food-ottos-schattdorf",
+      "slug": "addetto-a-alle-vendite-interinale-food-non-food-otto-s-ag-schattdorf",
       "slugByLocale": {
         "de": "aushilfe-verkaufer-in-food-non-food-ottos-schattdorf",
-        "it": "aushilfe-verkaufer-in-food-non-food-ottos-schattdorf",
-        "en": "aushilfe-verkaufer-in-food-non-food-ottos-schattdorf",
-        "fr": "aushilfe-verkaufer-in-food-non-food-ottos-schattdorf"
+        "it": "addetto-a-alle-vendite-interinale-food-non-food-otto-s-ag-schattdorf",
+        "en": "temporary-sales-assistant-food-non-food-otto-s-ag-schattdorf",
+        "fr": "vendeur-vendeuse-interimaire-alimentaire-non-alimentaire-otto-s-ag-schattdorf"
       },
       "company": "OTTO'S AG",
       "companyKey": "ottos",
@@ -10156,7 +10170,18 @@
       "streetAddress": "Schattdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T02:35:47.415Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "aushilfe-verkaufer-in-food-non-food-ottos-schattdorf"
+        ],
+        "en": [
+          "aushilfe-verkaufer-in-food-non-food-ottos-schattdorf"
+        ],
+        "fr": [
+          "aushilfe-verkaufer-in-food-non-food-ottos-schattdorf"
+        ]
+      }
     },
     {
       "id": "ottos-cb74bd25a5e4",

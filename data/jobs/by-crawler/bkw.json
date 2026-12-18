@@ -20623,7 +20623,7 @@
         "it": "imparare-l-installatore-sanitario-cfc-tutti-bkw-bulle",
         "en": "learning-installer-sanitary-cfc-all-bkw-bulle",
         "de": "lernen-installateur-sanitar-cfc-alle-bkw-bulle",
-        "fr": "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-bulle"
+        "fr": "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-ch"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -20753,7 +20753,7 @@
           "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-bulle"
         ],
         "fr": [
-          "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-ch"
+          "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-bulle"
         ]
       },
       "firstSeenAt": "2026-09-19T22:51:27.729Z",
@@ -26843,12 +26843,12 @@
     },
     {
       "id": "bkw-37290fbb53d8",
-      "slug": "technicien-de-service-cvs-tous-genres-michel-rime-sa-bkw-ch",
+      "slug": "tecnico-di-servizio-in-impianti-di-riscaldamento-ventilazione-e-sanitari-tutti-i-generi-michel-rime-sa-bkw-echallens",
       "slugByLocale": {
         "fr": "technicien-de-service-cvs-tous-genres-michel-rime-sa-bkw-ch",
-        "it": "technicien-de-service-cvs-tous-genres-michel-rime-sa-bkw-ch",
-        "en": "technicien-de-service-cvs-tous-genres-michel-rime-sa-bkw-ch",
-        "de": "technicien-de-service-cvs-tous-genres-michel-rime-sa-bkw-ch"
+        "it": "tecnico-di-servizio-in-impianti-di-riscaldamento-ventilazione-e-sanitari-tutti-i-generi-michel-rime-sa-bkw-echallens",
+        "en": "hvac-service-technician-all-genders-michel-rime-sa-bkw-echallens",
+        "de": "servicetechniker-in-hlks-alle-geschlechter-michel-rime-sa-bkw-echallens"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -26911,7 +26911,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:49:25.037Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:49:25.037Z"
+      "firstSeenAt": "2026-12-18T01:49:25.037Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-de-service-cvs-tous-genres-michel-rime-sa-bkw-ch"
+        ],
+        "en": [
+          "technicien-de-service-cvs-tous-genres-michel-rime-sa-bkw-ch"
+        ],
+        "de": [
+          "technicien-de-service-cvs-tous-genres-michel-rime-sa-bkw-ch"
+        ]
+      }
     }
   ]
 }

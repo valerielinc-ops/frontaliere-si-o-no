@@ -3176,12 +3176,12 @@
     },
     {
       "id": "siemens-003173196fc2",
-      "slug": "product-manager-fire-safety-detection-and-signaling-80-100-siemens-zug",
+      "slug": "responsabile-di-prodotto-per-la-sicurezza-antincendio-rilevamento-e-segnalazione-80-100-siemens-zug",
       "slugByLocale": {
         "en": "product-manager-fire-safety-detection-and-signaling-80-100-siemens-zug",
-        "it": "product-manager-fire-safety-detection-and-signaling-80-100-siemens-zug",
-        "de": "product-manager-fire-safety-detection-and-signaling-80-100-siemens-zug",
-        "fr": "product-manager-fire-safety-detection-and-signaling-80-100-siemens-zug"
+        "it": "responsabile-di-prodotto-per-la-sicurezza-antincendio-rilevamento-e-segnalazione-80-100-siemens-zug",
+        "de": "produktmanager-fur-brandschutz-detektion-und-signalisierung-80-100-siemens-zug",
+        "fr": "chef-de-produit-securite-incendie-detection-et-signalisation-80-100-siemens-zug"
       },
       "company": "Siemens",
       "companyKey": "siemens",
@@ -3246,7 +3246,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:48:19.122Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:48:19.122Z"
+      "firstSeenAt": "2026-12-18T01:48:19.122Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-manager-fire-safety-detection-and-signaling-80-100-siemens-zug"
+        ],
+        "de": [
+          "product-manager-fire-safety-detection-and-signaling-80-100-siemens-zug"
+        ],
+        "fr": [
+          "product-manager-fire-safety-detection-and-signaling-80-100-siemens-zug"
+        ]
+      }
     },
     {
       "id": "siemens-7c924145f26b",
@@ -3360,12 +3371,12 @@
     },
     {
       "id": "siemens-c051b94a7594",
-      "slug": "solution-ingegnere-in-tunnel-e-gebaudeautomation-80-100-siemens-root",
+      "slug": "ingegnere-ingegnera-delle-soluzioni-per-l-automazione-di-tunnel-ed-edifici-80-100-siemens-root",
       "slugByLocale": {
         "de": "solution-engineer-in-tunnel-und-gebaudeautomation-80-100-siemens-root",
-        "it": "solution-ingegnere-in-tunnel-e-gebaudeautomation-80-100-siemens-root",
+        "it": "ingegnere-ingegnera-delle-soluzioni-per-l-automazione-di-tunnel-ed-edifici-80-100-siemens-root",
         "en": "solution-engineer-in-tunnel-und-gebaudeautomation-80-100-siemens-root",
-        "fr": "solution-engineer-in-tunnel-und-gebaudeautomation-80-100-siemens-root"
+        "fr": "ingenieur-e-solutions-en-automatisation-des-tunnels-et-des-batiments-80-100-siemens-root"
       },
       "company": "Siemens",
       "companyKey": "siemens",
@@ -3416,11 +3427,16 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "solution-engineer-in-tunnel-und-gebaudeautomation-80-100-siemens-root",
+          "solution-ingegnere-in-tunnel-e-gebaudeautomation-80-100-siemens-root"
+        ],
+        "fr": [
           "solution-engineer-in-tunnel-und-gebaudeautomation-80-100-siemens-root"
         ]
       },
       "previousSlugs": [
-        "solution-engineer-in-tunnel-und-gebaudeautomation-80-100-siemens-root"
+        "solution-engineer-in-tunnel-und-gebaudeautomation-80-100-siemens-root",
+        "solution-ingegnere-in-tunnel-e-gebaudeautomation-80-100-siemens-root"
       ],
       "salaryMin": 78500,
       "salaryMax": 119000,
@@ -3442,12 +3458,12 @@
     },
     {
       "id": "siemens-70cf3896cc4b",
-      "slug": "systemtechniker-in-gebaudeleitsysteme-80-100-siemens-ostermundigen",
+      "slug": "tecnico-a-dei-sistemi-di-gestione-degli-edifici-80-100-siemens-ostermundigen",
       "slugByLocale": {
         "de": "systemtechniker-in-gebaudeleitsysteme-80-100-siemens-ostermundigen",
-        "it": "systemtechniker-in-gebaudeleitsysteme-80-100-siemens-ostermundigen",
-        "en": "systemtechniker-in-gebaudeleitsysteme-80-100-siemens-ostermundigen",
-        "fr": "systemtechniker-in-gebaudeleitsysteme-80-100-siemens-ostermundigen"
+        "it": "tecnico-a-dei-sistemi-di-gestione-degli-edifici-80-100-siemens-ostermundigen",
+        "en": "building-management-systems-technician-80-100-siemens-ostermundigen",
+        "fr": "technicien-ne-systemes-des-systemes-de-gestion-des-batiments-80-100-siemens-ostermundigen"
       },
       "company": "Siemens",
       "companyKey": "siemens",
@@ -3511,7 +3527,18 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:48:13.349Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "systemtechniker-in-gebaudeleitsysteme-80-100-siemens-ostermundigen"
+        ],
+        "en": [
+          "systemtechniker-in-gebaudeleitsysteme-80-100-siemens-ostermundigen"
+        ],
+        "fr": [
+          "systemtechniker-in-gebaudeleitsysteme-80-100-siemens-ostermundigen"
+        ]
+      }
     },
     {
       "id": "siemens-4d0654b45c37",

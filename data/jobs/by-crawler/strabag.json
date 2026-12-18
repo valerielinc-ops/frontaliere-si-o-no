@@ -1085,12 +1085,12 @@
     },
     {
       "id": "strabag-9058fc0dee64",
-      "slug": "baufuhrer-in-schalungsbau-holzbau-strabag-lindau",
+      "slug": "capo-a-cantiere-per-la-costruzione-di-casseforme-costruzioni-in-legno-strabag-ag-lindau",
       "slugByLocale": {
         "de": "baufuhrer-in-schalungsbau-holzbau-strabag-lindau",
-        "it": "baufuhrer-in-schalungsbau-holzbau-strabag-lindau",
-        "en": "baufuhrer-in-schalungsbau-holzbau-strabag-lindau",
-        "fr": "baufuhrer-in-schalungsbau-holzbau-strabag-lindau"
+        "it": "capo-a-cantiere-per-la-costruzione-di-casseforme-costruzioni-in-legno-strabag-ag-lindau",
+        "en": "site-manager-in-formwork-construction-timber-construction-strabag-ag-lindau",
+        "fr": "chef-fe-de-chantier-construction-de-coffrages-construction-en-bois-strabag-ag-lindau"
       },
       "company": "STRABAG AG",
       "companyKey": "strabag",
@@ -1153,16 +1153,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T02:35:36.545Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:35:36.545Z"
+      "firstSeenAt": "2026-12-18T02:35:36.545Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "baufuhrer-in-schalungsbau-holzbau-strabag-lindau"
+        ],
+        "en": [
+          "baufuhrer-in-schalungsbau-holzbau-strabag-lindau"
+        ],
+        "fr": [
+          "baufuhrer-in-schalungsbau-holzbau-strabag-lindau"
+        ]
+      }
     },
     {
       "id": "strabag-9d71c5cec8d9",
-      "slug": "responsabile-di-progetto-strassenbau-e-genio-civile-strabag-ag-beringen",
+      "slug": "responsabile-di-progetto-costruzione-di-strade-e-ingegneria-civile-strabag-ag-beringen",
       "slugByLocale": {
         "de": "projektleiter-in-strassenbau-und-tiefbau-strabag-beringen",
-        "it": "responsabile-di-progetto-strassenbau-e-genio-civile-strabag-ag-beringen",
-        "en": "project-manager-strassenbau-und-tiefbau-strabag-ag-beringen",
-        "fr": "chef-de-projet-strassenbau-und-tiefbau-strabag-ag-beringen"
+        "it": "responsabile-di-progetto-costruzione-di-strade-e-ingegneria-civile-strabag-ag-beringen",
+        "en": "project-manager-for-road-construction-and-civil-engineering-strabag-ag-beringen",
+        "fr": "chef-fe-de-projet-en-construction-routiere-et-genie-civil-strabag-ag-beringen"
       },
       "company": "STRABAG AG",
       "companyKey": "strabag",
@@ -1211,17 +1222,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-in-strassenbau-und-tiefbau-strabag-beringen"
+          "projektleiter-in-strassenbau-und-tiefbau-strabag-beringen",
+          "responsabile-di-progetto-strassenbau-e-genio-civile-strabag-ag-beringen"
         ],
         "en": [
-          "projektleiter-in-strassenbau-und-tiefbau-strabag-beringen"
+          "projektleiter-in-strassenbau-und-tiefbau-strabag-beringen",
+          "project-manager-strassenbau-und-tiefbau-strabag-ag-beringen"
         ],
         "fr": [
-          "projektleiter-in-strassenbau-und-tiefbau-strabag-beringen"
+          "projektleiter-in-strassenbau-und-tiefbau-strabag-beringen",
+          "chef-de-projet-strassenbau-und-tiefbau-strabag-ag-beringen"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-strassenbau-und-tiefbau-strabag-beringen"
+        "projektleiter-in-strassenbau-und-tiefbau-strabag-beringen",
+        "responsabile-di-progetto-strassenbau-e-genio-civile-strabag-ag-beringen",
+        "project-manager-strassenbau-und-tiefbau-strabag-ag-beringen",
+        "chef-de-projet-strassenbau-und-tiefbau-strabag-ag-beringen"
       ],
       "salaryMin": 94500,
       "salaryMax": 119500,

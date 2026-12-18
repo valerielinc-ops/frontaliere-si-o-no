@@ -3874,7 +3874,7 @@
       "slug": "costruzione-di-legname-m-f-d-80-100-implenia-rumlang",
       "slugByLocale": {
         "it": "costruzione-di-legname-m-f-d-80-100-implenia-rumlang",
-        "en": "foreman-timber-construction-m-f-d-80-100-implenia-rumlang",
+        "en": "foreman-timber-construction-m-f-d-80-100-implenia-rumlang-u2ewf3",
         "de": "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch",
         "fr": "construction-de-bois-de-contremaitre-m-f-d-80-100-implenia-rumlang"
       },
@@ -3925,7 +3925,8 @@
         "costruzione-di-legname-da-calcolatore-senior-m-f-d-80-100-implenia-rumlang",
         "senior-kalkulator-holzbau-m-w-d-80-100-implenia-ch",
         "calcolatrice-senior-costruzioni-in-legno-lun-vended-g-80-100-implenia-rumlang",
-        "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch"
+        "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch",
+        "foreman-timber-construction-m-f-d-80-100-implenia-rumlang"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3936,7 +3937,7 @@
           "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch"
         ],
         "en": [
-          "foreman-timber-construction-m-f-d-80-100-implenia-rumlang-u2ewf3"
+          "foreman-timber-construction-m-f-d-80-100-implenia-rumlang"
         ],
         "fr": [
           "senior-kalkulator-holzbau-m-w-d-80-100-implenia-ch"
@@ -6386,12 +6387,12 @@
     },
     {
       "id": "implenia-89adb2a73e69",
-      "slug": "vorarbeiter-schadstoffsanierung-w-m-d-implenia-glattpark-opfikon",
+      "slug": "caposquadra-bonifica-di-sostanze-inquinanti-m-f-d-implenia-glattpark-opfikon",
       "slugByLocale": {
         "de": "vorarbeiter-schadstoffsanierung-w-m-d-implenia-ch",
-        "it": "vorarbeiter-schadstoffsanierung-w-m-d-implenia-glattpark-opfikon",
-        "en": "vorarbeiter-schadstoffsanierung-w-m-d-implenia-glattpark-opfikon",
-        "fr": "vorarbeiter-schadstoffsanierung-w-m-d-implenia-glattpark-opfikon"
+        "it": "caposquadra-bonifica-di-sostanze-inquinanti-m-f-d-implenia-glattpark-opfikon",
+        "en": "foreman-for-contaminant-remediation-m-f-d-implenia-glattpark-opfikon",
+        "fr": "contremaitre-assainissement-des-sites-pollues-h-f-d-implenia-glattpark-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -6440,11 +6441,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "vorarbeiter-schadstoffsanierung-w-m-d-implenia-ch"
+          "vorarbeiter-schadstoffsanierung-w-m-d-implenia-ch",
+          "vorarbeiter-schadstoffsanierung-w-m-d-implenia-glattpark-opfikon"
+        ],
+        "en": [
+          "vorarbeiter-schadstoffsanierung-w-m-d-implenia-glattpark-opfikon"
+        ],
+        "fr": [
+          "vorarbeiter-schadstoffsanierung-w-m-d-implenia-glattpark-opfikon"
         ]
       },
       "previousSlugs": [
-        "vorarbeiter-schadstoffsanierung-w-m-d-implenia-ch"
+        "vorarbeiter-schadstoffsanierung-w-m-d-implenia-ch",
+        "vorarbeiter-schadstoffsanierung-w-m-d-implenia-glattpark-opfikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -6466,12 +6475,12 @@
     },
     {
       "id": "implenia-dd816905190e",
-      "slug": "baufuhrer-umbau-region-zh-w-m-d-implenia-ch",
+      "slug": "capo-cantiere-ristrutturazioni-regione-zh-m-f-d-implenia-glattpark-opfikon",
       "slugByLocale": {
         "de": "baufuhrer-umbau-region-zh-w-m-d-implenia-ch",
-        "it": "baufuhrer-umbau-region-zh-w-m-d-implenia-ch",
-        "en": "baufuhrer-umbau-region-zh-w-m-d-implenia-ch",
-        "fr": "baufuhrer-umbau-region-zh-w-m-d-implenia-ch"
+        "it": "capo-cantiere-ristrutturazioni-regione-zh-m-f-d-implenia-glattpark-opfikon",
+        "en": "site-manager-for-renovation-zurich-region-m-f-d-implenia-glattpark-opfikon",
+        "fr": "chef-de-chantier-transformation-region-zh-h-f-d-implenia-glattpark-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -6534,16 +6543,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:25:02.273Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:25:02.273Z"
+      "firstSeenAt": "2026-12-18T02:25:02.273Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "baufuhrer-umbau-region-zh-w-m-d-implenia-ch"
+        ],
+        "en": [
+          "baufuhrer-umbau-region-zh-w-m-d-implenia-ch"
+        ],
+        "fr": [
+          "baufuhrer-umbau-region-zh-w-m-d-implenia-ch"
+        ]
+      }
     },
     {
       "id": "implenia-12b51483c080",
-      "slug": "projektleiter-penthauser-m-w-d-100-andermatt-implenia-gisikon",
+      "slug": "responsabile-di-progetto-attici-m-f-d-100-andermatt-implenia-gisikon",
       "slugByLocale": {
         "de": "projektleiter-penthauser-w-m-d-100-andermatt-implenia-ch",
-        "it": "projektleiter-penthauser-m-w-d-100-andermatt-implenia-gisikon",
-        "en": "projektleiter-penthauser-w-m-d-100-andermatt-implenia-ch",
-        "fr": "projektleiter-penthauser-w-m-d-100-andermatt-implenia-ch"
+        "it": "responsabile-di-progetto-attici-m-f-d-100-andermatt-implenia-gisikon",
+        "en": "project-manager-for-penthouses-m-f-d-100-andermatt-implenia-gisikon",
+        "fr": "chef-de-projet-penthouses-h-f-d-100-andermatt-implenia-gisikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -6592,11 +6612,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-penthauser-w-m-d-100-andermatt-implenia-ch",
+          "projektleiter-penthauser-m-w-d-100-andermatt-implenia-gisikon"
+        ],
+        "en": [
+          "projektleiter-penthauser-w-m-d-100-andermatt-implenia-ch"
+        ],
+        "fr": [
           "projektleiter-penthauser-w-m-d-100-andermatt-implenia-ch"
         ]
       },
       "previousSlugs": [
-        "projektleiter-penthauser-w-m-d-100-andermatt-implenia-ch"
+        "projektleiter-penthauser-w-m-d-100-andermatt-implenia-ch",
+        "projektleiter-penthauser-m-w-d-100-andermatt-implenia-gisikon"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -6618,12 +6646,12 @@
     },
     {
       "id": "implenia-3fcc55b440db",
-      "slug": "bauleiter-m-w-d-innenausbau-the-alpinist-100-andermatt-implenia-gisikon",
+      "slug": "direttore-lavori-m-f-d-allestimento-interni-the-alpinist-100-andermatt-implenia-gisikon",
       "slugByLocale": {
         "de": "bauleiter-w-m-d-innenausbau-the-alpinist-100-andermatt-implenia-ch",
-        "it": "bauleiter-m-w-d-innenausbau-the-alpinist-100-andermatt-implenia-gisikon",
-        "en": "bauleiter-w-m-d-innenausbau-the-alpinist-100-andermatt-implenia-ch",
-        "fr": "bauleiter-w-m-d-innenausbau-the-alpinist-100-andermatt-implenia-ch"
+        "it": "direttore-lavori-m-f-d-allestimento-interni-the-alpinist-100-andermatt-implenia-gisikon",
+        "en": "site-manager-m-f-d-interior-fit-out-the-alpinist-100-andermatt-implenia-gisikon",
+        "fr": "chef-de-chantier-h-f-d-amenagement-interieur-the-alpinist-100-andermatt-implenia-gisikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -6672,11 +6700,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "bauleiter-w-m-d-innenausbau-the-alpinist-100-andermatt-implenia-ch",
+          "bauleiter-m-w-d-innenausbau-the-alpinist-100-andermatt-implenia-gisikon"
+        ],
+        "en": [
+          "bauleiter-w-m-d-innenausbau-the-alpinist-100-andermatt-implenia-ch"
+        ],
+        "fr": [
           "bauleiter-w-m-d-innenausbau-the-alpinist-100-andermatt-implenia-ch"
         ]
       },
       "previousSlugs": [
-        "bauleiter-w-m-d-innenausbau-the-alpinist-100-andermatt-implenia-ch"
+        "bauleiter-w-m-d-innenausbau-the-alpinist-100-andermatt-implenia-ch",
+        "bauleiter-m-w-d-innenausbau-the-alpinist-100-andermatt-implenia-gisikon"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -6698,12 +6734,12 @@
     },
     {
       "id": "implenia-2067316acf69",
-      "slug": "baufuhrer-ingegneria-civile-betonbau-implenia-glattpark-opfikon",
+      "slug": "capocantiere-ingegneria-civile-costruzioni-in-calcestruzzo-implenia-glattpark-opfikon",
       "slugByLocale": {
         "de": "baufuhrer-ingenieurbau-betonbau-implenia-ch",
-        "it": "baufuhrer-ingegneria-civile-betonbau-implenia-glattpark-opfikon",
-        "en": "baufuhrer-ingenieurbau-betonbau-implenia-ch",
-        "fr": "baufuhrer-ingenieurbau-betonbau-implenia-ch"
+        "it": "capocantiere-ingegneria-civile-costruzioni-in-calcestruzzo-implenia-glattpark-opfikon",
+        "en": "site-manager-for-civil-engineering-concrete-construction-implenia-glattpark-opfikon",
+        "fr": "chef-de-chantier-genie-civil-construction-en-beton-implenia-glattpark-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -6752,11 +6788,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "baufuhrer-ingenieurbau-betonbau-implenia-ch",
+          "baufuhrer-ingegneria-civile-betonbau-implenia-glattpark-opfikon"
+        ],
+        "en": [
+          "baufuhrer-ingenieurbau-betonbau-implenia-ch"
+        ],
+        "fr": [
           "baufuhrer-ingenieurbau-betonbau-implenia-ch"
         ]
       },
       "previousSlugs": [
-        "baufuhrer-ingenieurbau-betonbau-implenia-ch"
+        "baufuhrer-ingenieurbau-betonbau-implenia-ch",
+        "baufuhrer-ingegneria-civile-betonbau-implenia-glattpark-opfikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -6778,12 +6822,12 @@
     },
     {
       "id": "implenia-52ac0162e846",
-      "slug": "baufuhrer-verkehrswegebau-genio-civile-implenia-glattpark-opfikon",
+      "slug": "direttore-lavori-per-la-costruzione-di-infrastrutture-di-trasporto-opere-di-ingegneria-civile-implenia-glattpark-opfikon",
       "slugByLocale": {
         "de": "baufuhrer-verkehrswegebau-tiefbau-implenia-ch",
-        "it": "baufuhrer-verkehrswegebau-genio-civile-implenia-glattpark-opfikon",
-        "en": "baufuhrer-verkehrswegebau-tiefbau-implenia-ch",
-        "fr": "baufuhrer-verkehrswegebau-tiefbau-implenia-ch"
+        "it": "direttore-lavori-per-la-costruzione-di-infrastrutture-di-trasporto-opere-di-ingegneria-civile-implenia-glattpark-opfikon",
+        "en": "site-manager-for-road-construction-civil-engineering-implenia-glattpark-opfikon",
+        "fr": "chef-de-chantier-construction-de-voies-de-communication-genie-civil-implenia-glattpark-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -6832,11 +6876,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "baufuhrer-verkehrswegebau-tiefbau-implenia-ch",
+          "baufuhrer-verkehrswegebau-genio-civile-implenia-glattpark-opfikon"
+        ],
+        "en": [
+          "baufuhrer-verkehrswegebau-tiefbau-implenia-ch"
+        ],
+        "fr": [
           "baufuhrer-verkehrswegebau-tiefbau-implenia-ch"
         ]
       },
       "previousSlugs": [
-        "baufuhrer-verkehrswegebau-tiefbau-implenia-ch"
+        "baufuhrer-verkehrswegebau-tiefbau-implenia-ch",
+        "baufuhrer-verkehrswegebau-genio-civile-implenia-glattpark-opfikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -6858,12 +6910,12 @@
     },
     {
       "id": "implenia-d90bb634a054",
-      "slug": "junior-immobilienbewirtschafter-m-w-d-basel-grosspeteranlage-70-implenia-ch",
+      "slug": "junior-gestore-immobiliare-m-f-d-basilea-impianto-grosspeter-70-implenia-basel",
       "slugByLocale": {
         "de": "junior-immobilienbewirtschafter-m-w-d-basel-grosspeteranlage-70-implenia-ch",
-        "it": "junior-immobilienbewirtschafter-m-w-d-basel-grosspeteranlage-70-implenia-ch",
-        "en": "junior-immobilienbewirtschafter-m-w-d-basel-grosspeteranlage-70-implenia-ch",
-        "fr": "junior-immobilienbewirtschafter-m-w-d-basel-grosspeteranlage-70-implenia-ch"
+        "it": "junior-gestore-immobiliare-m-f-d-basilea-impianto-grosspeter-70-implenia-basel",
+        "en": "junior-property-manager-m-f-d-basel-grosspeteranlage-70-implenia-basel",
+        "fr": "junior-gestionnaire-immobilier-h-f-d-immeuble-grosspeter-bale-70-implenia-basel"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -6926,7 +6978,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:25:01.098Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:25:01.098Z"
+      "firstSeenAt": "2026-12-18T02:25:01.098Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "junior-immobilienbewirtschafter-m-w-d-basel-grosspeteranlage-70-implenia-ch"
+        ],
+        "en": [
+          "junior-immobilienbewirtschafter-m-w-d-basel-grosspeteranlage-70-implenia-ch"
+        ],
+        "fr": [
+          "junior-immobilienbewirtschafter-m-w-d-basel-grosspeteranlage-70-implenia-ch"
+        ]
+      }
     },
     {
       "id": "implenia-94c6b4fb54e4",

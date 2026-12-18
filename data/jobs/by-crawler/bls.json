@@ -1728,12 +1728,12 @@
     },
     {
       "id": "bls-000ffa1b6e09",
-      "slug": "landerwerber-in-bls-ch",
+      "slug": "responsabile-dell-acquisizione-di-terreni-bls-ag-bern",
       "slugByLocale": {
         "de": "landerwerber-in-bls-ch",
-        "it": "landerwerber-in-bls-ch",
-        "en": "landerwerber-in-bls-ch",
-        "fr": "landerwerber-in-bls-ch"
+        "it": "responsabile-dell-acquisizione-di-terreni-bls-ag-bern",
+        "en": "land-acquisition-specialist-bls-ag-bern",
+        "fr": "charge-e-d-acquisition-fonciere-bls-ag-bern"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -1811,16 +1811,27 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T01:43:26.796Z"
+      "firstSeenAt": "2026-12-18T01:43:26.796Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "landerwerber-in-bls-ch"
+        ],
+        "en": [
+          "landerwerber-in-bls-ch"
+        ],
+        "fr": [
+          "landerwerber-in-bls-ch"
+        ]
+      }
     },
     {
       "id": "bls-6fe9385d103c",
-      "slug": "hochschulpraktikant-in-customer-experience-management-bls-ch",
+      "slug": "tirocinante-universitario-a-in-gestione-della-customer-experience-bls-ag-bern",
       "slugByLocale": {
         "de": "hochschulpraktikant-in-customer-experience-management-bls-ch",
-        "it": "hochschulpraktikant-in-customer-experience-management-bls-ch",
+        "it": "tirocinante-universitario-a-in-gestione-della-customer-experience-bls-ag-bern",
         "en": "hochschulpraktikant-in-customer-experience-management-bls-ch",
-        "fr": "hochschulpraktikant-in-customer-experience-management-bls-ch"
+        "fr": "stagiaire-universitaire-en-gestion-de-l-experience-client-bls-ag-bern"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -1896,7 +1907,15 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T01:43:26.186Z"
+      "firstSeenAt": "2026-12-18T01:43:26.186Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hochschulpraktikant-in-customer-experience-management-bls-ch"
+        ],
+        "fr": [
+          "hochschulpraktikant-in-customer-experience-management-bls-ch"
+        ]
+      }
     },
     {
       "id": "bls-b752ff7d1118",
@@ -1999,8 +2018,8 @@
       "slugByLocale": {
         "de": "bauingenieur-in-kunstbauten-und-geotechnik-bls-ch",
         "it": "bauingenieur-in-kunstbauten-e-geotechnik-bls-ag-bern",
-        "en": "bauingenieur-in-kunstbauten-und-geotechnik-bls-ch",
-        "fr": "bauingenieur-in-kunstbauten-und-geotechnik-bls-ch"
+        "en": "civil-engineer-in-engineered-structures-and-geotechnics-bls-ag-bern",
+        "fr": "ingenieur-e-en-ouvrages-d-art-et-geotechnique-bls-ag-bern"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -2064,6 +2083,12 @@
       "previousSlugsByLocale": {
         "it": [
           "bauingenieur-in-kunstbauten-und-geotechnik-bls-ch"
+        ],
+        "en": [
+          "bauingenieur-in-kunstbauten-und-geotechnik-bls-ch"
+        ],
+        "fr": [
+          "bauingenieur-in-kunstbauten-und-geotechnik-bls-ch"
         ]
       },
       "previousSlugs": [
@@ -2089,12 +2114,12 @@
     },
     {
       "id": "bls-920e975be184",
-      "slug": "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch",
+      "slug": "responsabile-degli-interventi-vigili-del-fuoco-bls-bls-ag-frutigen",
       "slugByLocale": {
         "de": "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch",
-        "it": "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch",
-        "en": "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch",
-        "fr": "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch"
+        "it": "responsabile-degli-interventi-vigili-del-fuoco-bls-bls-ag-frutigen",
+        "en": "incident-response-lead-bls-fire-department-bls-ag-frutigen",
+        "fr": "chef-fe-d-intervention-service-d-incendie-bls-bls-ag-frutigen"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -2173,7 +2198,18 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T01:43:24.348Z"
+      "firstSeenAt": "2026-12-18T01:43:24.348Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch"
+        ],
+        "en": [
+          "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch"
+        ],
+        "fr": [
+          "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch"
+        ]
+      }
     },
     {
       "id": "bls-c91b7e2a89ae",

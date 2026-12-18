@@ -2523,8 +2523,8 @@
       "slugByLocale": {
         "de": "sport-leader-verkaufsberater-m-w-d-outdoor-60-decathlon-ch",
         "it": "sport-leader-verkaufsberater-m-w-d-outdoor-60-decathlon-ch",
-        "en": "sport-leader-verkaufsberater-m-w-d-outdoor-60-decathlon-ch",
-        "fr": "sport-leader-verkaufsberater-m-w-d-outdoor-60-decathlon-ch"
+        "en": "sports-leader-sales-advisor-m-f-d-outdoor-60-decathlon-bern",
+        "fr": "responsable-sportif-conseiller-de-vente-h-f-d-outdoor-60-decathlon-bern"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -2586,16 +2586,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T02:27:24.822Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:27:24.822Z"
+      "firstSeenAt": "2026-12-18T02:27:24.822Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "sport-leader-verkaufsberater-m-w-d-outdoor-60-decathlon-ch"
+        ],
+        "fr": [
+          "sport-leader-verkaufsberater-m-w-d-outdoor-60-decathlon-ch"
+        ]
+      }
     },
     {
       "id": "decathlon-e3af727e675b",
-      "slug": "sport-leader-verkaufsberater-m-w-d-kasse-20-decathlon-ch",
+      "slug": "sport-leader-consulente-di-vendita-m-f-d-cassa-20-decathlon-bern",
       "slugByLocale": {
         "de": "sport-leader-verkaufsberater-m-w-d-kasse-20-decathlon-ch",
-        "it": "sport-leader-verkaufsberater-m-w-d-kasse-20-decathlon-ch",
-        "en": "sport-leader-verkaufsberater-m-w-d-kasse-20-decathlon-ch",
-        "fr": "sport-leader-verkaufsberater-m-w-d-kasse-20-decathlon-ch"
+        "it": "sport-leader-consulente-di-vendita-m-f-d-cassa-20-decathlon-bern",
+        "en": "sports-leader-sales-consultant-m-f-d-checkout-20-decathlon-bern",
+        "fr": "responsable-sportif-conseiller-de-vente-h-f-d-caisse-20-decathlon-bern"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -2657,16 +2665,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T02:27:24.240Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:27:24.240Z"
+      "firstSeenAt": "2026-12-18T02:27:24.240Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sport-leader-verkaufsberater-m-w-d-kasse-20-decathlon-ch"
+        ],
+        "en": [
+          "sport-leader-verkaufsberater-m-w-d-kasse-20-decathlon-ch"
+        ],
+        "fr": [
+          "sport-leader-verkaufsberater-m-w-d-kasse-20-decathlon-ch"
+        ]
+      }
     },
     {
       "id": "decathlon-a6cb9aa78b84",
-      "slug": "verkaufsberater-kasse-kundendienst-80-januar-marz-decathlon-ch",
+      "slug": "consulente-di-vendita-servizio-clienti-cassa-80-gennaio-marzo-decathlon-basel",
       "slugByLocale": {
         "de": "verkaufsberater-kasse-kundendienst-80-januar-marz-decathlon-ch",
-        "it": "verkaufsberater-kasse-kundendienst-80-januar-marz-decathlon-ch",
-        "en": "verkaufsberater-kasse-kundendienst-80-januar-marz-decathlon-ch",
-        "fr": "verkaufsberater-kasse-kundendienst-80-januar-marz-decathlon-ch"
+        "it": "consulente-di-vendita-servizio-clienti-cassa-80-gennaio-marzo-decathlon-basel",
+        "en": "sales-advisor-checkout-customer-service-80-january-march-decathlon-basel",
+        "fr": "conseiller-de-vente-service-clientele-caisse-80-janvier-mars-decathlon-basel"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -2728,7 +2747,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T02:27:23.604Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:27:23.604Z"
+      "firstSeenAt": "2026-12-18T02:27:23.604Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-kasse-kundendienst-80-januar-marz-decathlon-ch"
+        ],
+        "en": [
+          "verkaufsberater-kasse-kundendienst-80-januar-marz-decathlon-ch"
+        ],
+        "fr": [
+          "verkaufsberater-kasse-kundendienst-80-januar-marz-decathlon-ch"
+        ]
+      }
     },
     {
       "id": "decathlon-f1a78a425613",
@@ -2803,12 +2833,12 @@
     },
     {
       "id": "decathlon-2c92ee56c419",
-      "slug": "sport-leader-verkaufsberater-fahrrad-m-w-d-80-100-decathlon-brig-decathlon-ch",
+      "slug": "sport-leader-consulente-di-vendita-biciclette-m-f-d-80-100-decathlon-brig-decathlon-brig-glis",
       "slugByLocale": {
         "de": "sport-leader-verkaufsberater-fahrrad-m-w-d-80-100-decathlon-brig-decathlon-ch",
-        "it": "sport-leader-verkaufsberater-fahrrad-m-w-d-80-100-decathlon-brig-decathlon-ch",
-        "en": "sport-leader-verkaufsberater-fahrrad-m-w-d-80-100-decathlon-brig-decathlon-ch",
-        "fr": "sport-leader-verkaufsberater-fahrrad-m-w-d-80-100-decathlon-brig-decathlon-ch"
+        "it": "sport-leader-consulente-di-vendita-biciclette-m-f-d-80-100-decathlon-brig-decathlon-brig-glis",
+        "en": "sports-leader-bicycle-sales-consultant-m-f-d-80-100-decathlon-brig-decathlon-brig-glis",
+        "fr": "sport-leader-conseiller-de-vente-velo-h-f-d-80-100-decathlon-brigue-decathlon-brig-glis"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -2870,16 +2900,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T02:27:22.408Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:27:22.408Z"
+      "firstSeenAt": "2026-12-18T02:27:22.408Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sport-leader-verkaufsberater-fahrrad-m-w-d-80-100-decathlon-brig-decathlon-ch"
+        ],
+        "en": [
+          "sport-leader-verkaufsberater-fahrrad-m-w-d-80-100-decathlon-brig-decathlon-ch"
+        ],
+        "fr": [
+          "sport-leader-verkaufsberater-fahrrad-m-w-d-80-100-decathlon-brig-decathlon-ch"
+        ]
+      }
     },
     {
       "id": "decathlon-f6e3fbba5e3c",
-      "slug": "sport-leader-verkaufsberater-m-w-d-winter-wasser-outdoor-100-decathlon-ch",
+      "slug": "responsabile-sportivo-consulente-di-vendita-m-f-d-inverno-acqua-outdoor-100-decathlon-zurich",
       "slugByLocale": {
         "de": "sport-leader-verkaufsberater-m-w-d-winter-wasser-outdoor-100-decathlon-ch",
-        "it": "sport-leader-verkaufsberater-m-w-d-winter-wasser-outdoor-100-decathlon-ch",
-        "en": "sport-leader-verkaufsberater-m-w-d-winter-wasser-outdoor-100-decathlon-ch",
-        "fr": "sport-leader-verkaufsberater-m-w-d-winter-wasser-outdoor-100-decathlon-ch"
+        "it": "responsabile-sportivo-consulente-di-vendita-m-f-d-inverno-acqua-outdoor-100-decathlon-zurich",
+        "en": "sports-leader-sales-consultant-m-f-d-winter-water-outdoor-100-decathlon-zurich",
+        "fr": "responsable-sportif-conseiller-de-vente-h-f-d-hiver-eau-outdoor-100-decathlon-zurich"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -2941,16 +2982,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T02:27:21.889Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:27:21.889Z"
+      "firstSeenAt": "2026-12-18T02:27:21.889Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sport-leader-verkaufsberater-m-w-d-winter-wasser-outdoor-100-decathlon-ch"
+        ],
+        "en": [
+          "sport-leader-verkaufsberater-m-w-d-winter-wasser-outdoor-100-decathlon-ch"
+        ],
+        "fr": [
+          "sport-leader-verkaufsberater-m-w-d-winter-wasser-outdoor-100-decathlon-ch"
+        ]
+      }
     },
     {
       "id": "decathlon-69c87165d617",
-      "slug": "sport-leader-verkaufsberater-m-w-d-running-fitness-stundenlohnvertrag-50-decathlon-ch",
+      "slug": "sport-leader-consulente-di-vendita-m-f-d-running-fitness-contratto-a-salario-orario-50-decathlon-zurich",
       "slugByLocale": {
         "de": "sport-leader-verkaufsberater-m-w-d-running-fitness-stundenlohnvertrag-50-decathlon-ch",
-        "it": "sport-leader-verkaufsberater-m-w-d-running-fitness-stundenlohnvertrag-50-decathlon-ch",
-        "en": "sport-leader-verkaufsberater-m-w-d-running-fitness-stundenlohnvertrag-50-decathlon-ch",
-        "fr": "sport-leader-verkaufsberater-m-w-d-running-fitness-stundenlohnvertrag-50-decathlon-ch"
+        "it": "sport-leader-consulente-di-vendita-m-f-d-running-fitness-contratto-a-salario-orario-50-decathlon-zurich",
+        "en": "sports-leader-sales-advisor-m-f-d-running-fitness-hourly-wage-contract-50-decathlon-zurich",
+        "fr": "sport-leader-conseiller-de-vente-h-f-d-running-fitness-contrat-a-salaire-horaire-50-decathlon-zurich"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3012,7 +3064,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T02:27:21.319Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:27:21.319Z"
+      "firstSeenAt": "2026-12-18T02:27:21.319Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sport-leader-verkaufsberater-m-w-d-running-fitness-stundenlohnvertrag-50-decathlon-ch"
+        ],
+        "en": [
+          "sport-leader-verkaufsberater-m-w-d-running-fitness-stundenlohnvertrag-50-decathlon-ch"
+        ],
+        "fr": [
+          "sport-leader-verkaufsberater-m-w-d-running-fitness-stundenlohnvertrag-50-decathlon-ch"
+        ]
+      }
     },
     {
       "id": "decathlon-d28a8dab2143",

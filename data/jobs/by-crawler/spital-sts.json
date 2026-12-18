@@ -4774,12 +4774,12 @@
     },
     {
       "id": "spital-sts-55b6df6626cf",
-      "slug": "med-sekretar-in-kardiologie-spital-sts-thun",
+      "slug": "segretario-a-medico-a-di-cardiologia-spital-sts-thun",
       "slugByLocale": {
         "de": "med-sekretar-in-kardiologie-spital-sts-thun",
-        "it": "med-sekretar-in-kardiologie-spital-sts-thun",
-        "en": "med-sekretar-in-kardiologie-spital-sts-thun",
-        "fr": "med-sekretar-in-kardiologie-spital-sts-thun"
+        "it": "segretario-a-medico-a-di-cardiologia-spital-sts-thun",
+        "en": "medical-secretary-cardiology-spital-sts-thun",
+        "fr": "secretaire-medical-e-en-cardiologie-spital-sts-thun"
       },
       "company": "Spital STS",
       "companyKey": "spital-sts",
@@ -4856,16 +4856,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:04:26.122Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:04:26.122Z"
+      "firstSeenAt": "2026-12-18T02:04:26.122Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "med-sekretar-in-kardiologie-spital-sts-thun"
+        ],
+        "en": [
+          "med-sekretar-in-kardiologie-spital-sts-thun"
+        ],
+        "fr": [
+          "med-sekretar-in-kardiologie-spital-sts-thun"
+        ]
+      }
     },
     {
       "id": "spital-sts-fc955c9eb38d",
-      "slug": "facharztin-facharzt-notfallzentrum-teil-o-vollzeit-spital-sts-thun",
+      "slug": "medica-specialista-medico-specialista-del-centro-di-emergenza-a-tempo-parziale-o-a-tempo-pieno-spital-sts-thun",
       "slugByLocale": {
         "de": "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun",
-        "it": "facharztin-facharzt-notfallzentrum-teil-o-vollzeit-spital-sts-thun",
-        "en": "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun",
-        "fr": "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun"
+        "it": "medica-specialista-medico-specialista-del-centro-di-emergenza-a-tempo-parziale-o-a-tempo-pieno-spital-sts-thun",
+        "en": "specialist-physician-emergency-center-part-time-or-full-time-spital-sts-thun",
+        "fr": "medecin-specialiste-du-centre-des-urgences-a-temps-partiel-ou-a-plein-temps-spital-sts-thun"
       },
       "company": "Spital STS",
       "companyKey": "spital-sts",
@@ -4914,11 +4925,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun",
+          "facharztin-facharzt-notfallzentrum-teil-o-vollzeit-spital-sts-thun"
+        ],
+        "en": [
+          "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun"
+        ],
+        "fr": [
           "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun"
+        "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun",
+        "facharztin-facharzt-notfallzentrum-teil-o-vollzeit-spital-sts-thun"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,

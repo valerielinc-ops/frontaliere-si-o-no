@@ -89,12 +89,12 @@
     },
     {
       "id": "galliker-08d3c081736e",
-      "slug": "sachbearbeitung-lademittel-disposition-a-80-pensum-galliker-schachen",
+      "slug": "impiegato-a-gestione-mezzi-di-carico-pianificazione-a-con-un-grado-d-occupazione-dell-80-galliker-transport-ag-schachen",
       "slugByLocale": {
         "de": "sachbearbeitung-lademittel-disposition-a-80-pensum-galliker-schachen",
-        "it": "sachbearbeitung-lademittel-disposition-a-80-pensum-galliker-schachen",
-        "en": "sachbearbeitung-lademittel-disposition-a-80-pensum-galliker-schachen",
-        "fr": "sachbearbeitung-lademittel-disposition-a-80-pensum-galliker-schachen"
+        "it": "impiegato-a-gestione-mezzi-di-carico-pianificazione-a-con-un-grado-d-occupazione-dell-80-galliker-transport-ag-schachen",
+        "en": "load-carrier-administration-dispatch-a-80-position-galliker-transport-ag-schachen",
+        "fr": "gestion-administrative-des-supports-de-charge-planification-a-taux-d-activite-de-80-galliker-transport-ag-schachen"
       },
       "company": "Galliker Transport AG",
       "companyKey": "galliker",
@@ -157,7 +157,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T01:52:20.192Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeitung-lademittel-disposition-a-80-pensum-galliker-schachen"
+        ],
+        "en": [
+          "sachbearbeitung-lademittel-disposition-a-80-pensum-galliker-schachen"
+        ],
+        "fr": [
+          "sachbearbeitung-lademittel-disposition-a-80-pensum-galliker-schachen"
+        ]
+      }
     },
     {
       "id": "galliker-2d753b38b32d",
@@ -1190,8 +1201,8 @@
       "slugByLocale": {
         "de": "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen",
         "it": "automobilfachmann-nutzfahrzeuge-candidato-a-in-riqualificazione-a-galliker-transport-ag-altishofen",
-        "en": "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen",
-        "fr": "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen"
+        "en": "automotive-specialist-commercial-vehicles-career-changer-a-galliker-transport-ag-altishofen",
+        "fr": "specialiste-automobile-pour-vehicules-utilitaires-en-reconversion-professionnelle-a-galliker-transport-ag-altishofen"
       },
       "company": "Galliker Transport AG",
       "companyKey": "galliker",
@@ -1258,6 +1269,12 @@
       "firstSeenAt": "2026-12-18T01:52:15.804Z",
       "previousSlugsByLocale": {
         "it": [
+          "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen"
+        ],
+        "en": [
+          "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen"
+        ],
+        "fr": [
           "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen"
         ]
       }

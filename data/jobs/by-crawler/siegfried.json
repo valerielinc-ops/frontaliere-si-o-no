@@ -1359,11 +1359,11 @@
     },
     {
       "id": "siegfried-d829fa30b873",
-      "slug": "qc-reviewer-nord-siegfried-ch",
+      "slug": "revisore-qc-north-siegfried-evionnaz",
       "slugByLocale": {
         "fr": "qc-reviewer-nord-siegfried-ch",
-        "it": "qc-reviewer-nord-siegfried-ch",
-        "en": "qc-reviewer-nord-siegfried-ch",
+        "it": "revisore-qc-north-siegfried-evionnaz",
+        "en": "qc-reviewer-north-siegfried-evionnaz",
         "de": "qc-reviewer-nord-siegfried-ch"
       },
       "company": "Siegfried",
@@ -1429,16 +1429,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T02:12:54.960Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:12:54.960Z"
+      "firstSeenAt": "2026-12-18T02:12:54.960Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "qc-reviewer-nord-siegfried-ch"
+        ],
+        "en": [
+          "qc-reviewer-nord-siegfried-ch"
+        ]
+      }
     },
     {
       "id": "siegfried-79dc5c76ed5c",
-      "slug": "receptioniste-60-siegfried-ch",
+      "slug": "receptionist-60-siegfried-evionnaz",
       "slugByLocale": {
         "fr": "receptioniste-60-siegfried-ch",
-        "it": "receptioniste-60-siegfried-ch",
+        "it": "receptionist-60-siegfried-evionnaz",
         "en": "receptioniste-60-siegfried-ch",
-        "de": "receptioniste-60-siegfried-ch"
+        "de": "rezeptionist-in-60-siegfried-evionnaz"
       },
       "company": "Siegfried",
       "companyKey": "siegfried",
@@ -1503,7 +1511,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T02:12:54.631Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:12:54.631Z"
+      "firstSeenAt": "2026-12-18T02:12:54.631Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "receptioniste-60-siegfried-ch"
+        ],
+        "de": [
+          "receptioniste-60-siegfried-ch"
+        ]
+      }
     },
     {
       "id": "siegfried-aef2ae1f8a79",
@@ -1557,7 +1573,6 @@
       },
       "jobReqId": "R26_620",
       "hiringOrganization": "Siegfried AG",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "mechaniker-in-a-siegfried-ch"
@@ -1603,12 +1618,12 @@
     },
     {
       "id": "siegfried-befb464e0ed7",
-      "slug": "plant-manager-siegfried-ch",
+      "slug": "responsabile-dello-stabilimento-siegfried-evionnaz",
       "slugByLocale": {
         "fr": "plant-manager-siegfried-ch",
-        "it": "plant-manager-siegfried-ch",
+        "it": "responsabile-dello-stabilimento-siegfried-evionnaz",
         "en": "plant-manager-siegfried-ch",
-        "de": "plant-manager-siegfried-ch"
+        "de": "werksleiter-siegfried-evionnaz"
       },
       "company": "Siegfried",
       "companyKey": "siegfried",
@@ -1673,7 +1688,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T02:12:54.008Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:12:54.008Z"
+      "firstSeenAt": "2026-12-18T02:12:54.008Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "plant-manager-siegfried-ch"
+        ],
+        "de": [
+          "plant-manager-siegfried-ch"
+        ]
+      }
     },
     {
       "id": "siegfried-2ac41cc89b44",

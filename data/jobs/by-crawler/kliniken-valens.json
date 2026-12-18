@@ -9106,12 +9106,12 @@
     },
     {
       "id": "kliniken-valens-3410c8ee5f5a",
-      "slug": "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens",
+      "slug": "segretario-a-medico-a-segretario-a-di-reparto-80-kliniken-valens-valens",
       "slugByLocale": {
         "de": "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens",
-        "it": "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens",
-        "en": "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens",
-        "fr": "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens"
+        "it": "segretario-a-medico-a-segretario-a-di-reparto-80-kliniken-valens-valens",
+        "en": "medical-secretary-ward-secretary-80-kliniken-valens-valens",
+        "fr": "secretaire-medical-e-secretaire-de-service-80-kliniken-valens-valens"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -9174,7 +9174,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T02:35:36.546Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:35:36.546Z"
+      "firstSeenAt": "2026-12-18T02:35:36.546Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens"
+        ],
+        "en": [
+          "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens"
+        ],
+        "fr": [
+          "arztsekretar-in-stationssekretar-in-80-kliniken-valens-valens"
+        ]
+      }
     },
     {
       "id": "kliniken-valens-57a34f9912c0",
@@ -9182,8 +9193,8 @@
       "slugByLocale": {
         "de": "fachspezialist-in-patientendisposition-m-w-a-80-90-kliniken-valens-gais",
         "it": "fachspezialist-in-patientendisposition-m-w-a-80-90-kliniken-valens-gais",
-        "en": "fachspezialist-in-patientendisposition-m-w-a-80-90-kliniken-valens-gais",
-        "fr": "fachspezialist-in-patientendisposition-m-w-a-80-90-kliniken-valens-gais"
+        "en": "patient-scheduling-specialist-m-f-other-80-90-kliniken-valens-gais",
+        "fr": "specialiste-de-la-planification-des-patients-h-f-a-80-90-kliniken-valens-gais"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -9246,7 +9257,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T02:35:36.478Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:35:36.478Z"
+      "firstSeenAt": "2026-12-18T02:35:36.478Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "fachspezialist-in-patientendisposition-m-w-a-80-90-kliniken-valens-gais"
+        ],
+        "fr": [
+          "fachspezialist-in-patientendisposition-m-w-a-80-90-kliniken-valens-gais"
+        ]
+      }
     },
     {
       "id": "kliniken-valens-bd1d2453bd76",

@@ -1833,12 +1833,12 @@
     },
     {
       "id": "swica-76443f60cbea",
-      "slug": "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-bern",
+      "slug": "consulente-clienti-servizio-esterno-possibilita-di-riconversione-professionale-tutti-swica-gesundheitsorganisation-bern",
       "slugByLocale": {
         "de": "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-bern",
-        "it": "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-bern",
-        "en": "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-bern",
-        "fr": "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-bern"
+        "it": "consulente-clienti-servizio-esterno-possibilita-di-riconversione-professionale-tutti-swica-gesundheitsorganisation-bern",
+        "en": "customer-adviser-field-service-career-change-possible-all-swica-gesundheitsorganisation-bern",
+        "fr": "conseiller-clientele-service-exterieur-reconversion-professionnelle-possible-tous-swica-gesundheitsorganisation-bern"
       },
       "company": "SWICA Gesundheitsorganisation",
       "companyKey": "swica",
@@ -1901,7 +1901,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T02:24:52.097Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:52.097Z"
+      "firstSeenAt": "2026-12-18T02:24:52.097Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-bern"
+        ],
+        "en": [
+          "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-bern"
+        ],
+        "fr": [
+          "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-bern"
+        ]
+      }
     },
     {
       "id": "swica-b81565201b20",

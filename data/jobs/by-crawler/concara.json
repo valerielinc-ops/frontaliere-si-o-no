@@ -4679,12 +4679,12 @@
     },
     {
       "id": "concara-7ddc8feab576",
-      "slug": "dauernachtwache-come-dipl-pflegefachperson-60-80-concara-domicil-spitex-bern",
+      "slug": "infermiera-e-diplomata-o-per-servizio-notturno-fisso-60-80-concara-domicil-spitex-bern-bern",
       "slugByLocale": {
         "de": "dauernachtwache-als-dipl-pflegefachperson-60-80-concara-bern",
-        "it": "dauernachtwache-come-dipl-pflegefachperson-60-80-concara-domicil-spitex-bern",
-        "en": "dauernachtwache-als-dipl-pflegefachperson-60-80-concara-bern",
-        "fr": "dauernachtwache-als-dipl-pflegefachperson-60-80-concara-bern"
+        "it": "infermiera-e-diplomata-o-per-servizio-notturno-fisso-60-80-concara-domicil-spitex-bern-bern",
+        "en": "permanent-night-shift-registered-nurse-60-80-concara-domicil-spitex-bern-bern",
+        "fr": "infirmier-ere-diplome-e-poste-de-nuit-permanent-60-80-concara-domicil-spitex-bern-bern"
       },
       "company": "Concara (Domicil & Spitex Bern)",
       "companyKey": "concara",
@@ -4733,11 +4733,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dauernachtwache-als-dipl-pflegefachperson-60-80-concara-bern",
+          "dauernachtwache-come-dipl-pflegefachperson-60-80-concara-domicil-spitex-bern"
+        ],
+        "en": [
+          "dauernachtwache-als-dipl-pflegefachperson-60-80-concara-bern"
+        ],
+        "fr": [
           "dauernachtwache-als-dipl-pflegefachperson-60-80-concara-bern"
         ]
       },
       "previousSlugs": [
-        "dauernachtwache-als-dipl-pflegefachperson-60-80-concara-bern"
+        "dauernachtwache-als-dipl-pflegefachperson-60-80-concara-bern",
+        "dauernachtwache-come-dipl-pflegefachperson-60-80-concara-domicil-spitex-bern"
       ],
       "salaryMin": 68000,
       "salaryMax": 95200,

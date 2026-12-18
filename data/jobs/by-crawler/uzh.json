@@ -7768,8 +7768,8 @@
       "slugByLocale": {
         "de": "professur-fur-psychiatrie-und-psychotherapie-der-abhangigkeitserkrankungen-uzh-zurich",
         "it": "professur-per-psychiatrie-e-psychotherapie-der-abhangigkeitserkrankungen-universitat-zurich",
-        "en": "professur-fur-psychiatrie-und-psychotherapie-der-abhangigkeitserkrankungen-uzh-zurich",
-        "fr": "professur-fur-psychiatrie-und-psychotherapie-der-abhangigkeitserkrankungen-uzh-zurich"
+        "en": "professorship-of-psychiatry-and-psychotherapy-of-addictive-disorders-universitat-zurich-zurich",
+        "fr": "professeur-e-en-psychiatrie-et-psychotherapie-des-addictions-universitat-zurich-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -7819,6 +7819,12 @@
       "previousSlugsByLocale": {
         "it": [
           "professur-fur-psychiatrie-und-psychotherapie-der-abhangigkeitserkrankungen-uzh-zurich"
+        ],
+        "en": [
+          "professur-fur-psychiatrie-und-psychotherapie-der-abhangigkeitserkrankungen-uzh-zurich"
+        ],
+        "fr": [
+          "professur-fur-psychiatrie-und-psychotherapie-der-abhangigkeitserkrankungen-uzh-zurich"
         ]
       },
       "previousSlugs": [
@@ -7844,12 +7850,12 @@
     },
     {
       "id": "uzh-a1288b7818fc",
-      "slug": "professorship-of-psychiatry-and-psychotherapy-of-addictive-disorders-uzh-zurich",
+      "slug": "cattedra-di-psichiatria-e-psicoterapia-dei-disturbi-da-dipendenza-universitat-zurich-zurich",
       "slugByLocale": {
         "en": "professorship-of-psychiatry-and-psychotherapy-of-addictive-disorders-uzh-zurich",
-        "it": "professorship-of-psychiatry-and-psychotherapy-of-addictive-disorders-uzh-zurich",
-        "de": "professorship-of-psychiatry-and-psychotherapy-of-addictive-disorders-uzh-zurich",
-        "fr": "professorship-of-psychiatry-and-psychotherapy-of-addictive-disorders-uzh-zurich"
+        "it": "cattedra-di-psichiatria-e-psicoterapia-dei-disturbi-da-dipendenza-universitat-zurich-zurich",
+        "de": "professur-fur-psychiatrie-und-psychotherapie-bei-suchterkrankungen-universitat-zurich-zurich",
+        "fr": "chaire-de-psychiatrie-et-de-psychotherapie-des-troubles-addictifs-universitat-zurich-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -7912,7 +7918,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:48:11.613Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:48:11.613Z"
+      "firstSeenAt": "2026-12-18T01:48:11.613Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "professorship-of-psychiatry-and-psychotherapy-of-addictive-disorders-uzh-zurich"
+        ],
+        "de": [
+          "professorship-of-psychiatry-and-psychotherapy-of-addictive-disorders-uzh-zurich"
+        ],
+        "fr": [
+          "professorship-of-psychiatry-and-psychotherapy-of-addictive-disorders-uzh-zurich"
+        ]
+      }
     },
     {
       "id": "uzh-0b9792151607",
@@ -7920,7 +7937,7 @@
       "slugByLocale": {
         "de": "assistenzprofessur-mit-tenure-track-fur-anatomie-mit-schwerpunkt-tissue-dynamics-in-health",
         "it": "assistenzprofessur-con-tenure-track-per-anatomie-con-schwerpunkt-tissue-dynamics-in-health-and-disease-universitat-zurich",
-        "en": "assistenzprofessur-mit-tenure-track-fur-anatomie-mit-schwerpunkt-tissue-dynamics-in-health",
+        "en": "assistant-professorship-with-tenure-track-in-anatomy-with-a-focus-on-tissue-dynamics-in-health-and-disease-universitat",
         "fr": "assistenzprofessur-mit-tenure-track-fur-anatomie-mit-schwerpunkt-tissue-dynamics-in-health"
       },
       "company": "Universität Zürich",
@@ -7971,6 +7988,9 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzprofessur-mit-tenure-track-fur-anatomie-mit-schwerpunkt-tissue-dynamics-in-health"
+        ],
+        "en": [
+          "assistenzprofessur-mit-tenure-track-fur-anatomie-mit-schwerpunkt-tissue-dynamics-in-health"
         ]
       },
       "previousSlugs": [
@@ -7996,12 +8016,12 @@
     },
     {
       "id": "uzh-a5de3688b0ac",
-      "slug": "assistant-professorship-tenure-track-in-anatomy-with-a-focus-on-tissue-dynamics-in-health",
+      "slug": "posizione-di-professore-assistente-tenure-track-in-anatomia-con-un-focus-su-dinamiche-tissutali-in-salute-e-malattia",
       "slugByLocale": {
         "en": "assistant-professorship-tenure-track-in-anatomy-with-a-focus-on-tissue-dynamics-in-health",
-        "it": "assistant-professorship-tenure-track-in-anatomy-with-a-focus-on-tissue-dynamics-in-health",
-        "de": "assistant-professorship-tenure-track-in-anatomy-with-a-focus-on-tissue-dynamics-in-health",
-        "fr": "assistant-professorship-tenure-track-in-anatomy-with-a-focus-on-tissue-dynamics-in-health"
+        "it": "posizione-di-professore-assistente-tenure-track-in-anatomia-con-un-focus-su-dinamiche-tissutali-in-salute-e-malattia",
+        "de": "assistenzprofessur-tenure-track-fur-anatomie-mit-schwerpunkt-gewebedynamik-bei-gesundheit-und-krankheit-universitat",
+        "fr": "poste-de-professeur-assistant-tenure-track-en-anatomie-avec-une-specialisation-en-dynamique-des-tissus-en-sante-et-en"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -8064,7 +8084,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:48:11.590Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:48:11.590Z"
+      "firstSeenAt": "2026-12-18T01:48:11.590Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-professorship-tenure-track-in-anatomy-with-a-focus-on-tissue-dynamics-in-health"
+        ],
+        "de": [
+          "assistant-professorship-tenure-track-in-anatomy-with-a-focus-on-tissue-dynamics-in-health"
+        ],
+        "fr": [
+          "assistant-professorship-tenure-track-in-anatomy-with-a-focus-on-tissue-dynamics-in-health"
+        ]
+      }
     },
     {
       "id": "uzh-c72c5377ad96",
@@ -8152,7 +8183,7 @@
       "slugByLocale": {
         "de": "hilfs-assistent-in-wissenschaftliche-r-mitarbeiter-in-uzh-zurich",
         "it": "hilfs-assistent-in-wissenschaftliche-r-collaboratore-trice-universitat-zurich",
-        "en": "hilfs-assistent-in-wissenschaftliche-r-mitarbeiter-in-uzh-zurich",
+        "en": "assistant-research-associate-universitat-zurich-zurich",
         "fr": "hilfs-assistent-in-wissenschaftliche-r-collaborateur-trice-universitat-zurich-zurich"
       },
       "company": "Universität Zürich",
@@ -8205,6 +8236,9 @@
           "hilfs-assistent-in-wissenschaftliche-r-mitarbeiter-in-uzh-zurich"
         ],
         "fr": [
+          "hilfs-assistent-in-wissenschaftliche-r-mitarbeiter-in-uzh-zurich"
+        ],
+        "en": [
           "hilfs-assistent-in-wissenschaftliche-r-mitarbeiter-in-uzh-zurich"
         ]
       },

@@ -2108,12 +2108,12 @@
     },
     {
       "id": "solina-22620f5c269e",
-      "slug": "wohnbereichsleiter-in-kader-solina-spiez",
+      "slug": "responsabile-dell-area-residenziale-quadro-stiftung-solina-spiez",
       "slugByLocale": {
         "de": "wohnbereichsleiter-in-kader-solina-spiez",
-        "it": "wohnbereichsleiter-in-kader-solina-spiez",
-        "en": "wohnbereichsleiter-in-kader-solina-spiez",
-        "fr": "wohnbereichsleiter-in-kader-solina-spiez"
+        "it": "responsabile-dell-area-residenziale-quadro-stiftung-solina-spiez",
+        "en": "residential-care-unit-manager-management-stiftung-solina-spiez",
+        "fr": "responsable-de-secteur-residentiel-cadre-stiftung-solina-spiez"
       },
       "company": "Stiftung Solina",
       "companyKey": "solina",
@@ -2190,7 +2190,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-16T02:04:04.293Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:04:04.293Z"
+      "firstSeenAt": "2026-12-18T02:04:04.293Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wohnbereichsleiter-in-kader-solina-spiez"
+        ],
+        "en": [
+          "wohnbereichsleiter-in-kader-solina-spiez"
+        ],
+        "fr": [
+          "wohnbereichsleiter-in-kader-solina-spiez"
+        ]
+      }
     },
     {
       "id": "solina-60fcb6f41178",

@@ -3333,12 +3333,12 @@
     },
     {
       "id": "hopital-du-valais-7a6cfe1bc34e",
-      "slug": "fachfrau-mann-gesundheit-50-geriatrie-5-sud-hopital-du-valais-brig",
+      "slug": "operatore-socio-sanitario-50-geriatria-5-sud-hopital-du-valais-brig",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-50-geriatrie-5-sud-hopital-du-valais-brig",
-        "it": "fachfrau-mann-gesundheit-50-geriatrie-5-sud-hopital-du-valais-brig",
-        "en": "fachfrau-mann-gesundheit-50-geriatrie-5-sud-hopital-du-valais-brig",
-        "fr": "fachfrau-mann-gesundheit-50-geriatrie-5-sud-hopital-du-valais-brig"
+        "it": "operatore-socio-sanitario-50-geriatria-5-sud-hopital-du-valais-brig",
+        "en": "healthcare-specialist-50-geriatrics-5-south-hopital-du-valais-brig",
+        "fr": "specialiste-de-la-sante-50-geriatrie-5-sud-hopital-du-valais-brig"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3403,7 +3403,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T02:12:05.051Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:12:05.051Z"
+      "firstSeenAt": "2026-12-18T02:12:05.051Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-mann-gesundheit-50-geriatrie-5-sud-hopital-du-valais-brig"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-50-geriatrie-5-sud-hopital-du-valais-brig"
+        ],
+        "fr": [
+          "fachfrau-mann-gesundheit-50-geriatrie-5-sud-hopital-du-valais-brig"
+        ]
+      }
     },
     {
       "id": "hopital-du-valais-216a2c0af30f",
@@ -3488,12 +3499,12 @@
     },
     {
       "id": "hopital-du-valais-459dc8c24859",
-      "slug": "responsable-des-secretariats-des-consultations-ambulatoires-a-90-pour-le-chvr-hopital-du",
+      "slug": "responsabile-delle-segreterie-delle-consultazioni-ambulatoriali-al-90-presso-il-chvr-hopital-du-valais-sion",
       "slugByLocale": {
         "fr": "responsable-des-secretariats-des-consultations-ambulatoires-a-90-pour-le-chvr-hopital-du",
-        "it": "responsable-des-secretariats-des-consultations-ambulatoires-a-90-pour-le-chvr-hopital-du",
-        "en": "responsable-des-secretariats-des-consultations-ambulatoires-a-90-pour-le-chvr-hopital-du",
-        "de": "responsable-des-secretariats-des-consultations-ambulatoires-a-90-pour-le-chvr-hopital-du"
+        "it": "responsabile-delle-segreterie-delle-consultazioni-ambulatoriali-al-90-presso-il-chvr-hopital-du-valais-sion",
+        "en": "head-of-the-outpatient-consultation-secretariats-at-90-for-chvr-hopital-du-valais-sion",
+        "de": "leiter-in-der-sekretariate-der-ambulanten-sprechstunden-zu-90-fur-das-chvr-hopital-du-valais-sion"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3558,16 +3569,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T02:12:04.446Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:12:04.446Z"
+      "firstSeenAt": "2026-12-18T02:12:04.446Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-des-secretariats-des-consultations-ambulatoires-a-90-pour-le-chvr-hopital-du"
+        ],
+        "en": [
+          "responsable-des-secretariats-des-consultations-ambulatoires-a-90-pour-le-chvr-hopital-du"
+        ],
+        "de": [
+          "responsable-des-secretariats-des-consultations-ambulatoires-a-90-pour-le-chvr-hopital-du"
+        ]
+      }
     },
     {
       "id": "hopital-du-valais-77ee6b48c50a",
-      "slug": "teamleiter-in-patientenaufnahme-100-hopital-du-valais-brig",
+      "slug": "responsabile-del-team-di-accettazione-pazienti-100-hopital-du-valais-brig",
       "slugByLocale": {
         "de": "teamleiter-in-patientenaufnahme-100-hopital-du-valais-brig",
-        "it": "teamleiter-in-patientenaufnahme-100-hopital-du-valais-brig",
-        "en": "teamleiter-in-patientenaufnahme-100-hopital-du-valais-brig",
-        "fr": "teamleiter-in-patientenaufnahme-100-hopital-du-valais-brig"
+        "it": "responsabile-del-team-di-accettazione-pazienti-100-hopital-du-valais-brig",
+        "en": "patient-admissions-team-lead-100-hopital-du-valais-brig",
+        "fr": "responsable-de-l-equipe-d-admission-des-patients-100-hopital-du-valais-brig"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3632,15 +3654,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T02:12:04.156Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:12:04.156Z"
+      "firstSeenAt": "2026-12-18T02:12:04.156Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-patientenaufnahme-100-hopital-du-valais-brig"
+        ],
+        "en": [
+          "teamleiter-in-patientenaufnahme-100-hopital-du-valais-brig"
+        ],
+        "fr": [
+          "teamleiter-in-patientenaufnahme-100-hopital-du-valais-brig"
+        ]
+      }
     },
     {
       "id": "hopital-du-valais-305997fae9d4",
-      "slug": "medecin-assistant-e-a-80-100-au-sein-du-service-d-oncologie-medicale-hopital-du-valais",
+      "slug": "medico-assistente-all-80-100-all-interno-del-servizio-di-oncologia-medica-hopital-du-valais-sion",
       "slugByLocale": {
         "fr": "medecin-assistant-e-a-80-100-au-sein-du-service-d-oncologie-medicale-hopital-du-valais",
-        "it": "medecin-assistant-e-a-80-100-au-sein-du-service-d-oncologie-medicale-hopital-du-valais",
-        "en": "medecin-assistant-e-a-80-100-au-sein-du-service-d-oncologie-medicale-hopital-du-valais",
+        "it": "medico-assistente-all-80-100-all-interno-del-servizio-di-oncologia-medica-hopital-du-valais-sion",
+        "en": "assistant-physician-at-80-100-within-the-medical-oncology-department-hopital-du-valais-sion",
         "de": "medecin-assistant-e-a-80-100-au-sein-du-service-d-oncologie-medicale-hopital-du-valais"
       },
       "company": "Hôpital du Valais",
@@ -3706,7 +3739,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T02:12:03.893Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:12:03.893Z"
+      "firstSeenAt": "2026-12-18T02:12:03.893Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-assistant-e-a-80-100-au-sein-du-service-d-oncologie-medicale-hopital-du-valais"
+        ],
+        "en": [
+          "medecin-assistant-e-a-80-100-au-sein-du-service-d-oncologie-medicale-hopital-du-valais"
+        ]
+      }
     },
     {
       "id": "hopital-du-valais-8e570b694b32",

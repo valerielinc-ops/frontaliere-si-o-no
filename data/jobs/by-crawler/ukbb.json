@@ -655,12 +655,12 @@
     },
     {
       "id": "ukbb-cae5ec505f69",
-      "slug": "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel",
+      "slug": "gestione-del-reparto-di-chirurgia-pediatrica-50-universitats-kinderspital-beider-basel-basel",
       "slugByLocale": {
         "de": "stationsmanagement-kinderchirurgie-50-ukbb-basel",
-        "it": "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel",
-        "en": "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel",
-        "fr": "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel"
+        "it": "gestione-del-reparto-di-chirurgia-pediatrica-50-universitats-kinderspital-beider-basel-basel",
+        "en": "ward-management-pediatric-surgery-50-universitats-kinderspital-beider-basel-basel",
+        "fr": "gestion-de-l-unite-de-chirurgie-pediatrique-50-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
       "companyKey": "ukbb",
@@ -709,11 +709,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "stationsmanagement-kinderchirurgie-50-ukbb-basel"
+          "stationsmanagement-kinderchirurgie-50-ukbb-basel",
+          "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel"
+        ],
+        "en": [
+          "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel"
+        ],
+        "fr": [
+          "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel"
         ]
       },
       "previousSlugs": [
-        "stationsmanagement-kinderchirurgie-50-ukbb-basel"
+        "stationsmanagement-kinderchirurgie-50-ukbb-basel",
+        "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel"
       ],
       "salaryMin": 44000,
       "salaryMax": 61500,
@@ -2111,12 +2119,12 @@
     },
     {
       "id": "ukbb-f7d36341a378",
-      "slug": "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel",
+      "slug": "gestione-del-reparto-di-ematologia-oncologia-50-universitats-kinderspital-beider-basel-basel",
       "slugByLocale": {
         "de": "stationsmanagement-hamatologie-onkologie-50-ukbb-basel",
-        "it": "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel",
-        "en": "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel",
-        "fr": "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel"
+        "it": "gestione-del-reparto-di-ematologia-oncologia-50-universitats-kinderspital-beider-basel-basel",
+        "en": "hematology-oncology-ward-management-50-universitats-kinderspital-beider-basel-basel",
+        "fr": "gestion-de-l-unite-d-hematologie-oncologie-50-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
       "companyKey": "ukbb",
@@ -2165,11 +2173,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "stationsmanagement-hamatologie-onkologie-50-ukbb-basel"
+          "stationsmanagement-hamatologie-onkologie-50-ukbb-basel",
+          "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel"
+        ],
+        "en": [
+          "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel"
+        ],
+        "fr": [
+          "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel"
         ]
       },
       "previousSlugs": [
-        "stationsmanagement-hamatologie-onkologie-50-ukbb-basel"
+        "stationsmanagement-hamatologie-onkologie-50-ukbb-basel",
+        "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel"
       ],
       "salaryMin": 44000,
       "salaryMax": 61500,

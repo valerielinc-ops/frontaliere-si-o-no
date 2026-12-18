@@ -5,7 +5,7 @@
   "jobs": [
     {
       "id": "company-7udfv5",
-      "slug": "comptable-comadur-sa-le-locle-7udfv5",
+      "slug": "contabile-comadur-sa-le-locle",
       "company": "Comadur SA",
       "title": "Comptable",
       "location": "Le Locle",
@@ -40,18 +40,25 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "comptable-comadur-sa-le-locle-7udfv5",
-        "en": "comptable-comadur-sa-le-locle-7udfv5",
-        "de": "comptable-comadur-sa-le-locle-7udfv5",
+        "it": "contabile-comadur-sa-le-locle",
+        "en": "accountant-comadur-sa-le-locle",
+        "de": "buchhalter-comadur-sa-le-locle",
         "fr": "comptable-comadur-sa-le-locle"
       },
       "requirementsByLocale": {},
       "sourceLang": "fr",
       "previousSlugsByLocale": {
         "it": [
-          "comptable-comadur-sa-le-locle"
+          "comptable-comadur-sa-le-locle",
+          "comptable-comadur-sa-le-locle-7udfv5"
         ],
         "fr": [
+          "comptable-comadur-sa-le-locle-7udfv5"
+        ],
+        "en": [
+          "comptable-comadur-sa-le-locle-7udfv5"
+        ],
+        "de": [
           "comptable-comadur-sa-le-locle-7udfv5"
         ]
       },

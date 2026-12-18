@@ -6141,12 +6141,12 @@
     },
     {
       "id": "lups-56a86c098585",
-      "slug": "psychologin-80-m-w-d-lups-luzern",
+      "slug": "psicologa-80-m-f-d-luzerner-psychiatrie-lups-luzern",
       "slugByLocale": {
         "de": "psychologin-80-m-w-d-lups-luzern",
-        "it": "psychologin-80-m-w-d-lups-luzern",
-        "en": "psychologin-80-m-w-d-lups-luzern",
-        "fr": "psychologin-80-m-w-d-lups-luzern"
+        "it": "psicologa-80-m-f-d-luzerner-psychiatrie-lups-luzern",
+        "en": "psychologist-80-m-f-d-luzerner-psychiatrie-lups-luzern-60f310",
+        "fr": "psychologue-80-h-f-d-luzerner-psychiatrie-lups-luzern-60f310"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
       "companyKey": "lups",
@@ -6208,7 +6208,18 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:45:59.426Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologin-80-m-w-d-lups-luzern"
+        ],
+        "en": [
+          "psychologin-80-m-w-d-lups-luzern"
+        ],
+        "fr": [
+          "psychologin-80-m-w-d-lups-luzern"
+        ]
+      }
     },
     {
       "id": "lups-1c6af31b535d",

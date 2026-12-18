@@ -6978,8 +6978,7 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T22:47:31.124Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "liebherr-bee2c204740a",
@@ -7080,7 +7079,6 @@
           "gestionnaire-de-compte-cle-defense-m-f-x-liebherr-bulle": "FR"
         }
       },
-      "needsRetranslation": true,
       "salaryMin": 94500,
       "salaryMax": 143000,
       "salarySource": "estimated",

@@ -191,8 +191,8 @@
       "slugByLocale": {
         "fr": "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin",
         "it": "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin",
-        "en": "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin",
-        "de": "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin"
+        "en": "business-intelligence-manager-full-time-permanent-contract-hopital-de-la-tour-meyrin",
+        "de": "business-intelligence-manager-in-vollzeit-mit-unbefristetem-arbeitsvertrag-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -266,7 +266,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:24:38.324Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:38.324Z"
+      "firstSeenAt": "2026-12-18T02:24:38.324Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-31768c572652",
@@ -1592,12 +1600,12 @@
     },
     {
       "id": "hopital-la-tour-31fcd0cc71d2",
-      "slug": "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin",
+      "slug": "infermiere-a-presso-il-pronto-soccorso-contratto-a-tempo-indeterminato-all-80-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin",
-        "it": "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin",
-        "en": "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin",
-        "de": "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin"
+        "it": "infermiere-a-presso-il-pronto-soccorso-contratto-a-tempo-indeterminato-all-80-hopital-de-la-tour-meyrin",
+        "en": "nurse-in-the-emergency-department-permanent-contract-at-80-hopital-de-la-tour-meyrin",
+        "de": "krankenpfleger-in-in-der-notaufnahme-unbefristeter-vertrag-zu-80-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -1671,16 +1679,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:24:38.289Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:38.289Z"
+      "firstSeenAt": "2026-12-18T02:24:38.289Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-484615166b02",
-      "slug": "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin",
+      "slug": "farmacista-clinico-a-e-addetto-a-alla-logistica-100-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin",
-        "it": "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin",
-        "en": "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin",
-        "de": "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin"
+        "it": "farmacista-clinico-a-e-addetto-a-alla-logistica-100-hopital-de-la-tour-meyrin",
+        "en": "clinical-and-logistics-pharmacist-100-hopital-de-la-tour-meyrin",
+        "de": "klinischer-klinische-apotheker-in-und-logistik-100-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -1754,16 +1773,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:24:38.287Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:38.287Z"
+      "firstSeenAt": "2026-12-18T02:24:38.287Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-3b5834ae58dd",
-      "slug": "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin",
+      "slug": "farmacista-produzione-e-logistica-contratto-a-tempo-indeterminato-100-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin",
-        "it": "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin",
-        "en": "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin",
-        "de": "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin"
+        "it": "farmacista-produzione-e-logistica-contratto-a-tempo-indeterminato-100-hopital-de-la-tour-meyrin",
+        "en": "production-and-logistics-pharmacist-permanent-contract-full-time-hopital-de-la-tour-meyrin",
+        "de": "pharmazeut-in-produktion-und-logistik-festanstellung-100-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -1837,16 +1867,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:24:38.282Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:38.282Z"
+      "firstSeenAt": "2026-12-18T02:24:38.282Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-2a91da0585f3",
-      "slug": "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin",
+      "slug": "autotrasportatore-m-f-contratto-a-tempo-indeterminato-al-50-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin",
-        "it": "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin",
-        "en": "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin",
-        "de": "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin"
+        "it": "autotrasportatore-m-f-contratto-a-tempo-indeterminato-al-50-hopital-de-la-tour-meyrin",
+        "en": "carrier-m-f-permanent-contract-at-50-hopital-de-la-tour-meyrin",
+        "de": "transporteur-m-w-unbefristeter-vertrag-zu-50-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -1920,16 +1961,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:24:38.279Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:38.279Z"
+      "firstSeenAt": "2026-12-18T02:24:38.279Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-6a9c02fc848b",
-      "slug": "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin",
+      "slug": "segretaria-medica-in-radiologia-contratto-a-tempo-determinato-di-2-mesi-al-100-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin",
-        "it": "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin",
-        "en": "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin",
-        "de": "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin"
+        "it": "segretaria-medica-in-radiologia-contratto-a-tempo-determinato-di-2-mesi-al-100-hopital-de-la-tour-meyrin",
+        "en": "medical-secretary-in-radiology-fixed-term-contract-for-2-months-at-100-hopital-de-la-tour-meyrin",
+        "de": "medizinische-sekretarin-in-der-radiologie-befristeter-vertrag-2-monate-zu-100-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -2003,16 +2055,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:24:38.277Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:38.277Z"
+      "firstSeenAt": "2026-12-18T02:24:38.277Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-be7316580fa6",
-      "slug": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin",
+      "slug": "infermiere-a-pediatrico-a-in-pediatria-cdm-al-90-8-mesi-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin",
-        "it": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin",
-        "en": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin",
-        "de": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin"
+        "it": "infermiere-a-pediatrico-a-in-pediatria-cdm-al-90-8-mesi-hopital-de-la-tour-meyrin",
+        "en": "paediatric-nurse-90-cdm-8-months-hopital-de-la-tour-meyrin",
+        "de": "kinderkrankenschwester-pfleger-in-der-padiatrie-cdm-zu-90-8-monate-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -2086,7 +2149,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:24:38.272Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:38.272Z"
+      "firstSeenAt": "2026-12-18T02:24:38.272Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-c9a152315ac3",
