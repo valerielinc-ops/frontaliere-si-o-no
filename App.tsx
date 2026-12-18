@@ -4521,7 +4521,7 @@ const App: React.FC = () => {
  <SafeLazy boundary="newsletter-popup"><NewsletterPopup deferGoogleButtonUntilIntent={isArticleDetailForAuth} /></SafeLazy>
  <SafeLazy boundary="pdf-download-gate"><PdfDownloadGate /></SafeLazy>
  <SafeLazy boundary="newsletter-mount"><NewsletterMount /></SafeLazy>
- <SafeLazy boundary="company-follow-mount"><CompanyFollowMount /></SafeLazy>
+ <SafeLazy boundary="company-follow-mount"><CompanyFollowMount staticCompanyPath={staticOverlay ? contextualPath : null} /></SafeLazy>
  {/* The bare job-board snapshot is the temporary mobile LCP surface. Its
      cards are replaced by JobBoard's authoritative cards, which already own
      their save buttons; loading the static-card island here would scan and
