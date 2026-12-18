@@ -41,6 +41,7 @@ vi.mock('@/services/rewardedApplicationAccess', () => ({
 }));
 vi.mock('@/services/assistedApplicationExperiment', () => ({
   ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
+  OFFERWALL_FIRST_UNIFIED_TRIGGER: 'offerwall_first_unified',
   getAssistedApplicationCountdownDisclosure: vi.fn().mockResolvedValue(''),
   trackAssistedApplicationEvent: mocks.trackAssistedApplicationEvent,
 }));
@@ -105,6 +106,8 @@ describe('RewardedApplicationOffer — paid choice first', () => {
     render(<RewardedApplicationOffer {...props()} />);
 
     expect(screen.getByTestId('assisted-application-offer')).toBeInTheDocument();
+    expect(screen.getByTestId('assisted-application-offer-paid')).toBeInTheDocument();
+    expect(screen.queryByTestId('assisted-application-unified-payment')).not.toBeInTheDocument();
     expect(screen.getByTestId('assisted-application-offer-external'))
       .toHaveTextContent('Candidati da solo, gratis con un breve video');
     expect(screen.queryByTestId('rewarded-application-loading')).not.toBeInTheDocument();
@@ -117,6 +120,43 @@ describe('RewardedApplicationOffer — paid choice first', () => {
       expect.objectContaining({ variant: 'rewarded_ad', jobId: 'job-1', trigger: 'offerwall_first' }),
     ]);
     expect(tracked('rewarded_offerwall_released')).toHaveLength(1);
+  });
+
+  it.each([false, true])('opens the integrated payment and keeps the free path available (two options: %s)', (twoOptions) => {
+    const offer = props();
+    const onChoiceVisible = vi.fn();
+    const onChooseFree = vi.fn();
+    render(<RewardedApplicationOffer {...offer} paidChoice={{
+      ...offer.paidChoice,
+      unifiedCheckout: true,
+      onChoiceVisible,
+      onChooseFree,
+      paymentWidget: <div data-testid="mock-payment-widget" />,
+      paymentOptions: twoOptions ? { enabled: true, selected: 'now', onSelect: vi.fn() } : undefined,
+    }} />);
+
+    expect(onChoiceVisible).toHaveBeenCalledTimes(1);
+    expect(offer.paidChoice.onChoosePaid).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('assisted-application-offer-paid')).not.toBeInTheDocument();
+    expect(screen.getByTestId('assisted-application-unified-payment')).toContainElement(screen.getByTestId('mock-payment-widget'));
+    expect(screen.getByRole('dialog')).toHaveAttribute('data-layout-variant', 'variant_7');
+    if (twoOptions) {
+      expect(screen.getAllByRole('radio')).toHaveLength(2);
+      expect(tracked('assisted_application_payment_options_shown')).toEqual([
+        expect.objectContaining({ trigger: 'offerwall_first_unified' }),
+      ]);
+    } else {
+      expect(screen.queryByTestId('assisted-application-payment-options')).not.toBeInTheDocument();
+    }
+    expect(releaseOptions().staged).toBe(true);
+
+    fireEvent.click(screen.getByTestId('assisted-application-offer-external'));
+
+    expect(onChooseFree).toHaveBeenCalledTimes(1);
+    expect(mocks.revealStagedOfferwall).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId('mock-payment-widget')).not.toBeInTheDocument();
+    expect(screen.getByTestId('rewarded-application-loading')).toBeInTheDocument();
+    expect(onChoiceVisible).toHaveBeenCalledTimes(1);
   });
 
   it('reports the hidden Offerwall once it is ready', () => {

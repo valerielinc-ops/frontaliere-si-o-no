@@ -153,6 +153,7 @@ export default function AssistedApplicationOffer({
     ...(attributedPriceVariant ? { price_variant: attributedPriceVariant } : {}),
     jobId,
     companyId,
+    ...(trigger ? { trigger } : {}),
     payment_option: option,
     price_eur_cents: option === 'now' ? ASSISTED_APPLICATION_PRICE_EUR_CENTS : ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
   });
