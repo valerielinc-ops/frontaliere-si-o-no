@@ -49,6 +49,7 @@ import { realpathSync } from 'node:fs';
  */
 
 import { isAggregate } from '../ci/check-issue-already-resolved.mjs';
+import { ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE } from './orchestrator-heartbeat-issue-contract.mjs';
 
 // ---------------------------------------------------------------------------
 // 1. Il vocabolario degli stati, dal lato di chi SCRIVE
@@ -108,8 +109,10 @@ function labelNames(labels) {
  * risolta da `cloud-function-error-issue-sync.mjs` dopo una lettura completa e
  * pulita; `Crawler Failure: Run <slug>`, risolta dal reconciler dopo aver
  * verificato crawler-health e ledger di generazione; e `[portal-stop] [recovery-key:<digest>] …`,
- * risolta da `report-portal-stop.mjs` dopo un pass marker del runner. Il test
- * `tests/pr-body-closing-ref-monitor.test.ts` lega ogni prefisso al relativo
+ * risolta da `report-portal-stop.mjs` dopo un pass marker del runner; e gli
+ * esatti titoli del watchdog orchestrator/job-alert, risolti da
+ * `orchestrator-heartbeat.mjs` dopo una run osservata. Il test
+ * `tests/pr-body-closing-ref-monitor.test.ts` lega ogni famiglia al relativo
  * closer così `Addresses` non può diventare orfano.
  *
  * Una nuova famiglia usa `Addresses` solo quando il suo closer è attivo e
@@ -123,7 +126,7 @@ export const CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE = /^Cloud Function erro
 export const CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE = /^Crawler Failure: Run [^\s]+$/;
 export const PORTAL_STOP_MONITOR_CLOSE_TITLE_RE = /^\[portal-stop\] \[recovery-key:[a-f0-9]{64}\] (?![\s\S]*\[recovery-key:)/iu;
 export const MONITOR_OWNED_CLOSE_TITLE_RE = new RegExp(
-  `^(?:${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
+  `^(?:${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
 );
 
 const PORTAL_STOP_LEGACY_MANUAL_TITLE_RE = /^\[portal-stop\] [^\s:]+: /u;
@@ -142,7 +145,9 @@ const PORTAL_STOP_LEGACY_MANUAL_TITLE_RE = /^\[portal-stop\] [^\s:]+: /u;
  * (`MONITOR_OWNED_CLOSE_TITLE_RE`): il merge non prova che il fix funzioni,
  * lo prova la misura successiva del monitor. Per portal-stop automatico vale
  * solo il titolo keyed che `report-portal-stop.mjs` può cercare e chiudere per
- * digest; un titolo legacy keyless segue invece il ramo manuale.
+ * digest; un titolo legacy keyless segue invece il ramo manuale. I titoli
+ * heartbeat sono esatti e condivisi col monitor, che li risolve dopo aver
+ * osservato la run attesa.
  *
  * Fail-open deliberato: senza un numero di issue non si inventa niente e si
  * torna `null`. Un generatore che non sa cosa sta chiudendo non deve scrivere

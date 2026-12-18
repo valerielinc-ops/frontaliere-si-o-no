@@ -34,6 +34,12 @@ import path from 'node:path';
 import { createGithubIssue, resolveGithubIssue } from '../lib/github-issue-creator.mjs';
 import { readBoundedResponseBytes } from '../lib/bounded-response-body.mjs';
 import {
+  API_ISSUE_TITLE,
+  JOB_ALERT_API_ISSUE_TITLE,
+  JOB_ALERT_MISSING_ISSUE_TITLE,
+  MISSING_ISSUE_TITLE,
+} from '../lib/orchestrator-heartbeat-issue-contract.mjs';
+import {
   JOB_ALERT_PRIMARY_INTRODUCED_AT,
   JOB_ALERT_PRIMARY_SLOT_UTC,
   JOB_ALERT_WORKFLOW,
@@ -53,10 +59,12 @@ export const JOB_ALERT_SCHEDULE_SLOTS = Object.freeze([JOB_ALERT_PRIMARY_SLOT_UT
 export const DEFAULT_GRACE_MINUTES = 120;
 export const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 
-export const MISSING_ISSUE_TITLE = 'Orchestrator heartbeat: scheduled run missing';
-export const API_ISSUE_TITLE = 'Orchestrator heartbeat: Actions API unavailable';
-export const JOB_ALERT_MISSING_ISSUE_TITLE = 'Job alert heartbeat: primary scheduled run missing';
-export const JOB_ALERT_API_ISSUE_TITLE = 'Job alert heartbeat: Actions API unavailable';
+export {
+  API_ISSUE_TITLE,
+  JOB_ALERT_API_ISSUE_TITLE,
+  JOB_ALERT_MISSING_ISSUE_TITLE,
+  MISSING_ISSUE_TITLE,
+};
 
 const ACTIVE_STATUSES = new Set(['queued', 'requested', 'waiting', 'pending', 'in_progress']);
 
