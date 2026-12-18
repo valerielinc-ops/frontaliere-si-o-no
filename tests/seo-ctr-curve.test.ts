@@ -702,6 +702,17 @@ describe('seo-ctr-curve (issue #4300)', () => {
         expect(familyPathPrefixes(classified.family)).toEqual(
           expect.arrayContaining(Object.values(entry.indexSlug).map((slug) => `/${slug}/`)),
         );
+        for (const slug of Object.values(entry.indexSlug)) {
+          const aliasClassified = classifyUnregisteredFamilyCandidate({
+            pathContains: `/${slug}/`,
+            impressions90d: 52_000,
+          });
+          expect(aliasClassified.kind).toBe('template');
+          expect(aliasClassified.family?.pathContains).toBe(`/${entry.indexSlug.it}/`);
+          expect(familyPathPrefixes(aliasClassified.family)).toEqual(
+            expect.arrayContaining(Object.values(entry.indexSlug).map((alias) => `/${alias}/`)),
+          );
+        }
       }
     });
 
