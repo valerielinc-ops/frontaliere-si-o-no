@@ -6,6 +6,11 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const frWhatsnew: Record<string, string> = {
+  'whatsNew.v31029.title': "Paie à l’envoi ou postule avec un lien",
+  'whatsNew.v31029.payOnSubmit.title': "Tu paies seulement quand la candidature est envoyée",
+  'whatsNew.v31029.payOnSubmit.desc': "Tu enregistres ta carte pour 0 € et tu paies 5,99 € seulement quand la candidature est envoyée. Si tu préfères, tu paies 2,99 € tout de suite.",
+  'whatsNew.v31029.pasteLink.title': "Postule avec un lien trouvé ailleurs",
+  'whatsNew.v31029.pasteLink.desc': "Tu as trouvé une offre sur un autre site ? Colle le lien et nous préparons la candidature pour 2,99 € par lien.",
   'whatsNew.v31028.title': "Calculateur de salaire net",
   'whatsNew.v31028.salaryEntry.title': "Simulation du salaire net",
   'whatsNew.v31028.salaryEntry.desc': "Ouvrez le simulateur depuis l’accueil et saisissez votre salaire annuel brut. Les exemples de calcul sont également disponibles sans JavaScript.",
