@@ -13066,9 +13066,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
 
  {/* «Candidature spontanee»: a filter off by default, apart from the job list (they are not openings). */}
- {spontaneousApplicationsEnabled && !companySlugFilter && (
+ {!companySlugFilter && (
  <Suspense fallback={null}>
- <SpontaneousChannelsSection mode="search" query={searchQuery} offerAvailable={spontaneousOfferAvailable} onApply={handleSpontaneousApply} />
+ <SpontaneousChannelsSection mode="search" query={searchQuery} offerAvailable={spontaneousOfferAvailable} offerReady={assistedApplicationVariantReady} onApply={handleSpontaneousApply} />
  </Suspense>
  )}
  {spontaneousOfferJsx}

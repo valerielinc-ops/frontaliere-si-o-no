@@ -13,7 +13,7 @@ import {
   spontaneousOrderTitle,
 } from '@/functions/src/lib/spontaneousApplication.js';
 
-export { SPONTANEOUS_APPLICATIONS_RC_KEY, normalizeDesiredArea, normalizeDesiredRole };
+export { SPONTANEOUS_APPLICATIONS_RC_KEY, isSpontaneousChannelFresh, normalizeDesiredArea, normalizeDesiredRole };
 
 /**
  * Candidatura spontanea: l'azienda non cerca una figura precisa, accetta candidature. NON e' un annuncio: i canali
@@ -34,7 +34,12 @@ export interface SpontaneousChannel {
 
 /** True only once Remote Config says `on`; every doubt (loading, error, off) is false. */
 export function useSpontaneousApplicationsEnabled(): boolean {
-  const [enabled, setEnabled] = useState(false);
+  return useSpontaneousApplicationsStatus() === true;
+}
+
+/** Null until Remote Config has resolved. */
+export function useSpontaneousApplicationsStatus(): boolean | null {
+  const [enabled, setEnabled] = useState<boolean | null>(null);
   useEffect(() => {
     let cancelled = false;
     getPublicConfigValue(SPONTANEOUS_APPLICATIONS_RC_KEY)
@@ -73,10 +78,10 @@ export function resetSpontaneousChannelsRequest(): void {
 }
 
 /** The channels, only while the switch is on. */
-export function useSpontaneousChannels(enabled: boolean): SpontaneousChannel[] {
-  const [channels, setChannels] = useState<SpontaneousChannel[]>([]);
+export function useSpontaneousChannels(enabled: boolean): SpontaneousChannel[] | null {
+  const [channels, setChannels] = useState<SpontaneousChannel[] | null>(null);
   useEffect(() => {
-    if (!enabled) { setChannels([]); return undefined; }
+    if (!enabled) { setChannels(null); return undefined; }
     let cancelled = false;
     void loadSpontaneousChannels().then((list) => { if (!cancelled) setChannels(list); });
     return () => { cancelled = true; };

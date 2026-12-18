@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Building2, MapPin } from 'lucide-react';
 import { useTranslation } from '@/services/i18n';
 import {
@@ -15,38 +15,48 @@ interface SpontaneousApplicationCardProps {
   onApply: (channel: SpontaneousChannel, choice: SpontaneousChoice) => void;
   /** Open the form at once (the company page), instead of behind a button. */
   startOpen?: boolean;
+  initialChoice?: SpontaneousChoice;
+  boardPath?: string;
 }
 
 /**
  * «Candidatura spontanea»: not a vacancy. It carries its own label, says plainly that the employer is not looking
  * for a specific person, and emits no structured data: nothing here is a `JobPosting`.
  */
-export default function SpontaneousApplicationCard({ channel, offerAvailable, onApply, startOpen = false }: SpontaneousApplicationCardProps) {
+export default function SpontaneousApplicationCard({ channel, offerAvailable, onApply, startOpen = false, initialChoice, boardPath }: SpontaneousApplicationCardProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(startOpen);
-  const [role, setRole] = useState('');
-  const [area, setArea] = useState('');
+  const [role, setRole] = useState(initialChoice?.desiredRole ?? '');
+  const [area, setArea] = useState(initialChoice?.desiredArea ?? '');
   const [showError, setShowError] = useState(false);
   const roleId = useId();
   const areaId = useId();
   const errorId = useId();
 
   const submit = (event: FormEvent) => {
-    event.preventDefault();
     const desiredRole = normalizeDesiredRole(role);
     if (!desiredRole) {
+      event.preventDefault();
       setShowError(true);
       return;
     }
     setShowError(false);
+    if (boardPath) return;
+    event.preventDefault();
     const desiredArea = normalizeDesiredArea(area);
     onApply(channel, { desiredRole, ...(desiredArea ? { desiredArea } : {}) });
   };
+
+  const cardRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (initialChoice) cardRef.current?.scrollIntoView?.({ block: 'center' });
+  }, [initialChoice]);
 
   const inputClass = 'w-full min-h-11 rounded-stripe border border-edge bg-surface px-3 py-2 text-base text-heading placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
   return (
     <article
+      ref={cardRef}
       className="rounded-stripe border border-dashed border-accent-border bg-surface p-4 sm:p-5"
       data-testid="spontaneous-application-card"
       data-channel-id={channel.id}
@@ -69,11 +79,13 @@ export default function SpontaneousApplicationCard({ channel, offerAvailable, on
       <p className="mt-2 text-sm leading-6 text-body">{t('jobBoard.spontaneous.honest')}</p>
 
       {offerAvailable && open && (
-        <form className="mt-4 space-y-3" onSubmit={submit} noValidate>
+        <form className="mt-4 space-y-3" action={boardPath} method="get" onSubmit={submit} noValidate>
+          {boardPath && <input type="hidden" name="spontanea" value={channel.id} />}
           <div>
             <label htmlFor={roleId} className="block text-sm font-semibold text-heading">{t('jobBoard.spontaneous.roleLabel')}</label>
             <input
               id={roleId}
+              name={boardPath ? 'spontaneaRuolo' : undefined}
               type="text"
               value={role}
               maxLength={80}
@@ -91,6 +103,7 @@ export default function SpontaneousApplicationCard({ channel, offerAvailable, on
             <label htmlFor={areaId} className="block text-sm font-semibold text-heading">{t('jobBoard.spontaneous.areaLabel')}</label>
             <input
               id={areaId}
+              name={boardPath ? 'spontaneaArea' : undefined}
               type="text"
               value={area}
               maxLength={60}
