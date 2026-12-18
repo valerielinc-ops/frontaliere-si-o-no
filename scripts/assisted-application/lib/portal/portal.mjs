@@ -4002,6 +4002,13 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
   }
   const locator = frame.locator(`[data-aa-id="${id}"]`);
   if (await locator.count().catch(() => 0) !== 1) throw unresolvedPreDispatchControlClick();
+  try {
+    if (String(page.url() || '') !== expectedUrl || String(frame.url() || '') !== expectedFrameUrl) {
+      throw unresolvedPreDispatchControlClick();
+    }
+  } catch {
+    throw unresolvedPreDispatchControlClick();
+  }
   const token = randomUUID();
   const secret = randomUUID();
   const binding = await workdayStepDispatchBinding(page);

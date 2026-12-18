@@ -161,8 +161,11 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
           ? (workdayGuardArgument = argument, options.onWorkdayDispatchGuardArmed?.(argument), { ok: true })
           : { ok: true, contractJson: JSON.stringify(argument) },
         click: clickControl,
-        count: async () => [...(state.snapshot.buttons || []), ...(state.snapshot.links || []), ...(state.snapshot.fields || [])]
-          .filter((candidate: any) => candidate.id === controlId).length,
+        count: async () => {
+          options.onWorkdayLocatorCount?.(controlId);
+          return [...(state.snapshot.buttons || []), ...(state.snapshot.links || []), ...(state.snapshot.fields || [])]
+            .filter((candidate: any) => candidate.id === controlId).length;
+        },
         first: () => ({
           ...(field ? {
             fill: async (value: string) => { field.value = value; },
@@ -1004,14 +1007,12 @@ describe('runner final guard across three application stages', () => {
       applyUrl, postingUrl, channelType: 'workday', guardUrl: manualUrl,
       pageUrl: () => livePageUrl,
       frameUrl,
+      onWorkdayLocatorCount: (controlId: string) => {
+        if (controlId === 'continue') livePageUrl = `${manualUrl}#changed`;
+      },
       onWorkdayDispatchGuardArmed: guardArm,
       job: { company: 'Richemont', title: 'Client Advisor' },
     });
-    state.onExtract = observed => {
-      if (observed?.buttons?.some((button: any) => button.id === 'continue')) {
-        livePageUrl = `${manualUrl}#changed`;
-      }
-    };
 
     const result = await f.run();
 
