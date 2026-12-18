@@ -575,7 +575,8 @@ export async function typeCaption(page, editor, caption, { human, clear = false,
     }
     if (platform === 'instagram' && endsWithHashtag) {
       await page.keyboard.type(' ');
-      const suggestions = page.getByText(/^#\S+\s+[\d.,']+\s+post$/i);
+      // a suggestion row reads «#tag 104.474 post»; its text content can join the two lines («#tag353 post»)
+      const suggestions = page.getByText(/^#[\p{L}\p{N}_]+\s*[\d.,'\s]*\d\s*(?:[kKmM]\s*)?posts?$/iu);
       if (await findFirst([suggestions], { timeout: 0 })) {
         const dialog = page.getByRole('dialog');
         const heading = await findFirst([
