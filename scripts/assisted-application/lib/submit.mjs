@@ -853,7 +853,15 @@ export async function submitApplication(ctx) {
       const portalNetworkFailure = portalNetworkFailureMetadata({ event, evidence, postingUrl, draft, liveness });
       if (portalNetworkFailure) event = { ...event, portalNetworkFailure };
       succeeded = event.type === 'submit_succeeded' || receiptPersisted;
-      const portalPass = portalPassFrom({ applyUrl, channel: channelType, event, evidence, dryRun: Boolean(ctx.dryRun) });
+      const portalPass = portalPassFrom({
+        applyUrl,
+        channel: channelType,
+        event,
+        evidence,
+        dryRun: Boolean(ctx.dryRun),
+        pendingRecovery: ctx.portalStopRecovery,
+        round: Number(draft.round) || 1,
+      });
       // A dry run keeps its files under dry-run-… and its record in the evidence only.
       const sentRecord = receiptPersisted
         ? armedSentRecord

@@ -17,9 +17,10 @@
  * as `mismatch:name`, a value the portal cut at its maxlength as `truncated`.
  */
 
+import { createHash } from 'node:crypto';
 import { isoDateOf } from '../../../../functions/src/lib/cvPeriod.js';
 import { publicValueShape } from './value-shape.mjs';
-import { PORTAL_STOP_REASONS } from '../../../../functions/src/lib/portalStopCodes.js';
+import { PORTAL_STOP_CODES, PORTAL_STOP_REASONS } from '../../../../functions/src/lib/portalStopCodes.js';
 import { serializeAccountFailure } from '../../../../functions/src/assistedApplicationSubmissionGuard.js';
 
 const STRUCK = '[dato del candidato]';
@@ -28,6 +29,8 @@ const PHONE_RE = /\+?\d[\d ()./-]{7,}\d/g;
 const URL_RE = /\bhttps?:\/\/[^\s<>'"`]+/giu;
 const NAMED_PATH_SEGMENT_AFTER = /^(companies|company|jobs|job|careers|career|positions|position|stellen|stelle|offerte|offres|vacancies|postings|o|j)$/i;
 const RECEIPT_FINGERPRINT_RE = /^(?:sha256:)?[a-f0-9]{64}$/i;
+const PORTAL_STOP_KEY_RE = /^[a-f0-9]{64}$/i;
+const PORTAL_STOP_HOST_RE = /^(?=.{1,253}$)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/i;
 const RECEIPT_BINDING = new Set(['bound', 'unbound', 'unknown']);
 const RECEIPT_EVIDENCE = new Set([
   'application_entry',
@@ -48,6 +51,10 @@ const allowlisted = (value, allowed) => {
   return allowed.has(normalized) ? normalized : '';
 };
 
+export function isPortalStopHost(value) {
+  return PORTAL_STOP_HOST_RE.test(String(value || '').trim().toLowerCase());
+}
+
 /** Keep only the anonymous path; never serialize an origin, query or hash. */
 function receiptPath(value, strike) {
   let path = String(value || '').trim();
@@ -66,6 +73,103 @@ function receiptPath(value, strike) {
       || /\d/u.test(segment) || segment.length > 24 || !/^[\p{L}._~*-]+$/u.test(segment);
     return unsafe ? '*' : segment;
   }).join('/')}`;
+}
+
+/** Stable, one-way issue identity; callers publish only the digest. */
+export function portalStopRecoveryKey({ host, path, reason } = {}) {
+  const normalizedHost = String(host || '').trim().toLowerCase();
+  const normalizedPath = receiptPath(path || '/', (value) => value);
+  const normalizedReason = String(reason || '').normalize('NFC').trim().toLowerCase();
+  if (!isPortalStopHost(normalizedHost)
+    || !normalizedPath
+    || !Object.hasOwn(PORTAL_STOP_CODES, normalizedReason)) return '';
+  return createHash('sha256')
+    .update(`portal-stop-recovery-v1\n${normalizedHost}\n${normalizedPath}\n${normalizedReason}`)
+    .digest('hex');
+}
+
+/**
+ * Match a persisted stop digest only to the current selected application route.
+ * The reason remains inside the digest; malformed or round-mismatched records
+ * cannot be used to resolve an issue.
+ */
+export function portalStopRecoveryKeyForRoute({ applyUrl, pendingRecovery, round } = {}) {
+  if (!pendingRecovery || typeof pendingRecovery !== 'object' || Array.isArray(pendingRecovery)
+    || Object.keys(pendingRecovery).sort().join(',') !== 'key,round'
+    || typeof pendingRecovery.key !== 'string' || !PORTAL_STOP_KEY_RE.test(pendingRecovery.key)
+    || !Number.isSafeInteger(pendingRecovery.round) || pendingRecovery.round < 1
+    || !Number.isSafeInteger(round) || round !== pendingRecovery.round) return '';
+  let route;
+  try {
+    route = new URL(String(applyUrl || ''));
+  } catch {
+    return '';
+  }
+  if (route.protocol !== 'https:' || route.username || route.password || route.hash || !route.hostname) return '';
+  const persisted = pendingRecovery.key.toLowerCase();
+  let matched = '';
+  for (const reason of Object.keys(PORTAL_STOP_CODES)) {
+    const key = portalStopRecoveryKey({ host: route.hostname, path: route.pathname, reason });
+    if (key === persisted) {
+      if (matched) return '';
+      matched = key;
+    }
+  }
+  return matched;
+}
+
+/** Persist one anonymous stop identity per submission; a different pending stop is never overwritten. */
+export async function persistPortalStopRecovery({ db, submissionRef, key, round } = {}) {
+  if (!PORTAL_STOP_KEY_RE.test(String(key || '')) || !Number.isSafeInteger(round) || round < 1
+    || !db?.runTransaction || !submissionRef) return false;
+  return db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(submissionRef);
+    const current = snapshot?.exists ? snapshot.data()?.portalStopRecovery : null;
+    if (current != null) {
+      if (typeof current !== 'object' || Array.isArray(current)
+        || Object.keys(current).sort().join(',') !== 'key,round'
+        || typeof current.key !== 'string' || !PORTAL_STOP_KEY_RE.test(current.key)
+        || !Number.isSafeInteger(current.round) || current.round < 1) return false;
+      if (current.key.toLowerCase() !== key.toLowerCase()) return false;
+      if (current.round === round) return true;
+      if (round < current.round) return false;
+      transaction.set(submissionRef, { portalStopRecovery: { key: key.toLowerCase(), round } }, { merge: true });
+      return true;
+    }
+    transaction.set(submissionRef, { portalStopRecovery: { key: key.toLowerCase(), round } }, { merge: true });
+    return true;
+  });
+}
+
+/** Consume a pending stop only when the exact digest and submission round still match. */
+export async function consumePortalStopRecovery({ db, submissionRef, key, round } = {}) {
+  if (!PORTAL_STOP_KEY_RE.test(String(key || '')) || !Number.isSafeInteger(round) || round < 1
+    || !db?.runTransaction || !submissionRef) return false;
+  return db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(submissionRef);
+    const current = snapshot?.data()?.portalStopRecovery;
+    if (current == null) return true;
+    if (typeof current !== 'object' || Array.isArray(current)
+      || Object.keys(current || {}).sort().join(',') !== 'key,round'
+      || current.key !== key.toLowerCase() || current.round !== round) return false;
+    transaction.set(submissionRef, { portalStopRecovery: null }, { merge: true });
+    return true;
+  });
+}
+
+export function portalStopRecoveryKeyFromTitle(title) {
+  const value = String(title || '');
+  const matches = [...value.matchAll(/\[recovery-key:([a-f0-9]{64})\]/giu)];
+  if (matches.length !== 1 || !value.startsWith(`[portal-stop] [recovery-key:${matches[0][1]}] `)) return '';
+  return matches[0][1].toLowerCase();
+}
+
+/** Dry runs may report a keyed stop for the same order's later submit retry; they never emit a closable pass. */
+export function canPersistPortalStopRecovery({ mode, key, round, submissionRef } = {}) {
+  return (mode === 'submit' || mode === 'dry_run')
+    && Boolean(submissionRef)
+    && PORTAL_STOP_KEY_RE.test(String(key || ''))
+    && Number.isSafeInteger(round) && round >= 1;
 }
 
 /**
@@ -138,6 +242,7 @@ export function redactStopReport(report, values = []) {
     agent: (report.agent || []).map((item) => ({ hint: String(item.hint || ''), status: String(item.status || '') })),
     // The stable name of the binding guard that decided a posting stop: never a text of the page.
     ...(/^[a-z][a-z_]{2,47}$/.test(String(report.bindingGuard || '')) ? { bindingGuard: String(report.bindingGuard) } : {}),
+    ...(typeof report.recoveryReady === 'boolean' ? { recoveryReady: report.recoveryReady } : {}),
     ...(accountFailure ? { accountFailure } : {}),
     ...(receipt ? { receipt } : {}),
   };
@@ -147,7 +252,7 @@ export function redactStopReport(report, values = []) {
  * Candidate-free proof that the portal runner reached its reliable success
  * boundary: confirmed after submit, or final review before a dry-run click.
  */
-export function portalPassFrom({ applyUrl, channel, event, evidence, dryRun }) {
+export function portalPassFrom({ applyUrl, channel, event, evidence, dryRun, pendingRecovery = null, round = null }) {
   const stage = event?.type === 'submit_succeeded' && !dryRun
     ? 'submitted'
     : event?.type === 'dry_run_ready' && dryRun && evidence?.finalButton
@@ -163,11 +268,15 @@ export function portalPassFrom({ applyUrl, channel, event, evidence, dryRun }) {
   }
   if (!host) return null;
   const step = Number(evidence?.steps?.length);
+  const portalStopKey = stage === 'submitted'
+    ? portalStopRecoveryKeyForRoute({ applyUrl, pendingRecovery, round }) : '';
   return {
     host,
     channel: String(channel || '').slice(0, 80),
     step: Number.isSafeInteger(step) && step >= 1 ? step : 0,
     stage,
+    ...(Number.isSafeInteger(round) && round >= 1 ? { round } : {}),
+    ...(portalStopKey ? { portalStopKey } : {}),
   };
 }
 
@@ -179,6 +288,9 @@ export function portalPassRecord(pass, mode) {
     mode: String(mode || ''),
     step: Number(pass?.step) || 0,
     stage: String(pass?.stage || ''),
+    ...(Number.isSafeInteger(pass?.round) && pass.round >= 1 ? { round: pass.round } : {}),
+    ...(PORTAL_STOP_KEY_RE.test(String(pass?.portalStopKey || '').trim())
+      ? { portalStopKey: String(pass.portalStopKey).trim().toLowerCase() } : {}),
   };
 }
 
@@ -198,15 +310,34 @@ const valueShapeText = (shape) => {
 
 /** Title, body and de-duplication key of the issue (one issue per host, reason and page). */
 export function stopIssue(report, runUrl = '') {
-  const reason = REASONS[report.reason] || report.reason || 'stop';
+  const normalizedReason = String(report.reason || '').normalize('NFC').trim().toLowerCase();
+  const knownReason = Object.hasOwn(PORTAL_STOP_CODES, normalizedReason);
+  const reasonCode = knownReason ? normalizedReason : 'unclassified';
+  const reason = knownReason ? (REASONS[normalizedReason] || normalizedReason) : 'motivo non classificato';
   const accountFailure = serializeAccountFailure(report.accountFailure);
-  const title = `[portal-stop] ${report.host}: ${reason} su ${report.path || '/'}`;
+  const host = String(report.host || '').trim().toLowerCase();
+  const safeHost = isPortalStopHost(host) ? host : 'host-non-classificato';
+  const safePath = receiptPath(report.path || '/', (value) => value) || '/';
+  const recoveryKey = report.recoveryReady === true
+    ? portalStopRecoveryKey({ host, path: safePath, reason: normalizedReason })
+    : '';
+  const titlePrefix = recoveryKey
+    ? `[portal-stop] [recovery-key:${recoveryKey}] `
+    : `[portal-stop-unclassified] [source-key:${createHash('sha256')
+      .update(`portal-stop-unclassified-v1\n${safeHost}\n${safePath}`)
+      .digest('hex')}] `;
+  const title = `${titlePrefix}${safeHost}: ${reason} su ${safePath}`.slice(0, 200);
   const lines = [
     '## Il runner del portale si è fermato',
     '',
-    `- **Portale:** ${code(report.host)}${report.channel ? ` (canale ${code(report.channel)})` : ''}`,
-    `- **Pagina:** ${code(report.path || '/')} (passo ${report.step})`,
-    `- **Motivo:** ${code(report.reason)}`,
+    ...(recoveryKey ? [`<!-- portal-stop-recovery-key:v1:${recoveryKey} -->`, ''] : []),
+    `- **Portale:** ${code(safeHost)}${report.channel ? ` (canale ${code(report.channel)})` : ''}`,
+    `- **Pagina:** ${code(safePath)} (passo ${report.step})`,
+    `- **Motivo:** ${code(reasonCode)}`,
+    ...(!recoveryKey ? [
+      '- **Triage:** classificazione automatica non disponibile.',
+      '- **Prossimo passo:** verificare manualmente l’evidenza del run e aggiungere un reason code canonico solo dopo averne validato il contratto.',
+    ] : []),
     ...(accountFailure ? [`- **Sottocausa account:** ${code(accountFailure.code)} (fase ${code(accountFailure.stage)})`] : []),
     ...(report.bindingGuard ? [`- **Guardia del binding:** ${code(report.bindingGuard)}`] : []),
     `- **Ripiego agentico:** ${report.agent.length ? report.agent.map((item) => `${item.hint} → ${item.status}`).join('; ') : 'non usato'}`,
@@ -237,7 +368,14 @@ export function stopIssue(report, runUrl = '') {
     '- Mai inventare una risposta del candidato: ciò che i dati non dicono diventa una domanda per lui.',
     '- Nessun dato personale nei test: i valori del candidato sono stati tolti da questa issue prima della pubblicazione.',
     '',
-    'Dopo la pubblicazione, il recupero automatico verifica la guardia di invio e riprende i blocchi tecnici certamente non inviati; nessun nuovo invio se il risultato precedente è ambiguo.',
+    recoveryKey
+      ? 'Dopo la pubblicazione, il recupero automatico verifica la guardia di invio e riprende i blocchi tecnici certamente non inviati; nessun nuovo invio se il risultato precedente è ambiguo.'
+      : 'Questa issue non è collegata al recupero automatico: serve una classificazione umana prima di un’eventuale correzione o riapertura.',
   ];
-  return { title: title.slice(0, 200), description: lines.join('\n'), dedupKey: title.slice(0, 120) };
+  return {
+    title,
+    description: lines.join('\n'),
+    dedupKey: titlePrefix,
+    ...(recoveryKey ? { recoveryKey } : {}),
+  };
 }
