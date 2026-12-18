@@ -28,6 +28,14 @@ describe('Provia Executive GmbH crawler parser', () => {
       expect(isProviaJobsJob({ url: 'https://provia.jobs/jobs/123' })).toBe(true);
     });
 
+    it('does not match another company when the domain appears only in the URL path', () => {
+      expect(isProviaJobsJob({
+        companyKey: 'other',
+        company: 'Other AG',
+        url: 'https://jobs.example/provia.jobs/vicollective.jobs.personio.com/123',
+      })).toBe(false);
+    });
+
     it('rejects unrelated jobs', () => {
       expect(isProviaJobsJob({ companyKey: 'other-company', company: 'Other', url: 'https://other.com/jobs' })).toBe(false);
     });

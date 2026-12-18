@@ -56,13 +56,12 @@ export function isProviaJobsJob(job) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   const company = normalize(job?.company || '');
-  const url = normalize(job?.url || '');
 
   return (
     key === PROVIA_JOBS_KEY ||
     key.startsWith('provia-jobs-') ||
     company.includes('provia executive gmbh') ||
-    url.includes('provia.jobs')
+    isTrustedDomain(job?.url || '')
   );
 }
 
@@ -72,7 +71,8 @@ export function isProviaJobsJob(job) {
 export function isTrustedDomain(rawUrl = '') {
   try {
     const host = new URL(rawUrl).hostname.toLowerCase();
-    return host === 'provia.jobs' || host.endsWith('.provia.jobs');
+    const domain = PROVIA_JOBS_COMPANY_DOMAIN.toLowerCase();
+    return host === domain || host.endsWith(`.${domain}`);
   } catch {
     return false;
   }

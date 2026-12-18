@@ -56,13 +56,12 @@ export function isVicollectiveAgJob(job) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   const company = normalize(job?.company || '');
-  const url = normalize(job?.url || '');
 
   return (
     key === VICOLLECTIVE_AG_KEY ||
     key.startsWith('vicollective-ag-') ||
     company.includes('vicollective ag') ||
-    url.includes('vicollective.jobs.personio.com')
+    isTrustedDomain(job?.url || '')
   );
 }
 
@@ -72,7 +71,8 @@ export function isVicollectiveAgJob(job) {
 export function isTrustedDomain(rawUrl = '') {
   try {
     const host = new URL(rawUrl).hostname.toLowerCase();
-    return host === 'vicollective.jobs.personio.com' || host.endsWith('.vicollective.jobs.personio.com');
+    const domain = VICOLLECTIVE_AG_COMPANY_DOMAIN.toLowerCase();
+    return host === domain || host.endsWith(`.${domain}`);
   } catch {
     return false;
   }

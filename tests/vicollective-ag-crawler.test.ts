@@ -28,6 +28,14 @@ describe('ViCOLLECTIVE AG crawler parser', () => {
       expect(isVicollectiveAgJob({ url: 'https://vicollective.jobs.personio.com/jobs/123' })).toBe(true);
     });
 
+    it('does not match another company when the domain appears only in the URL path', () => {
+      expect(isVicollectiveAgJob({
+        companyKey: 'other',
+        company: 'Other AG',
+        url: 'https://jobs.example/provia.jobs/vicollective.jobs.personio.com/123',
+      })).toBe(false);
+    });
+
     it('rejects unrelated jobs', () => {
       expect(isVicollectiveAgJob({ companyKey: 'other-company', company: 'Other', url: 'https://other.com/jobs' })).toBe(false);
     });
