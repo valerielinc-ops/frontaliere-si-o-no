@@ -621,6 +621,10 @@ function isTransientTelemetryFailure(error) {
   return ['timeout', 'dns', 'reset', 'refused', 'unreachable-network'].includes(transportErrorKind(error));
 }
 
+function isRetryableTelemetryStatus(status) {
+  return status === 408 || status === 429 || (status >= 500 && status <= 599);
+}
+
 async function fetchTelemetryResponse(url, requestBody, fetchImpl, timeoutMs, token) {
   const controller = new AbortController();
   let observedResponse = null;
@@ -735,9 +739,9 @@ export async function queryWorkersTelemetry(body, options = {}) {
 
       failure = safeTelemetryError({
         queryId, phase, attempt, status: status ?? 'invalid-response', retryAfterMs, bytesRead,
-        failureKind: status === 429 || (status !== null && status >= 500) ? 'transient-http' : 'http',
+        failureKind: status !== null && isRetryableTelemetryStatus(status) ? 'transient-http' : 'http',
       });
-      retryable = status === 429 || (status !== null && status >= 500 && status <= 599);
+      retryable = status !== null && isRetryableTelemetryStatus(status);
     } catch (error) {
       const responseStatus = Number.isInteger(error?.responseStatus) ? error.responseStatus : null;
       status = responseStatus ?? (error?.name === 'TimeoutError' ? 'timeout' : 'network');
@@ -748,9 +752,9 @@ export async function queryWorkersTelemetry(body, options = {}) {
         nowMs: nowImpl(),
         capMs: Number.MAX_SAFE_INTEGER,
       });
-      retryable = responseStatus === null
+      retryable = responseStatus === null || (responseStatus >= 200 && responseStatus <= 299)
         ? isTransientTelemetryFailure(error)
-        : responseStatus === 429 || (responseStatus >= 500 && responseStatus <= 599);
+        : isRetryableTelemetryStatus(responseStatus);
       failure = safeTelemetryError({ queryId, phase, attempt, status, retryAfterMs, bytesRead: null, failureKind });
       failure.failureKind = failureKind;
     }

@@ -511,6 +511,22 @@ describe('Workers Observability query transport', () => {
     expect(forbiddenCalls).toBe(1);
   });
 
+  it('retries the explicitly transient HTTP 408 response', async () => {
+    let calls = 0;
+    await queryWorkersTelemetry(body('request-timeout'), {
+      accountId: 'synthetic-account', token: 'synthetic-token', deadlineAt: 10_000,
+      nowImpl: () => 1_000, sleepImpl: async () => {}, maxAttempts: 2,
+      fetchImpl: async () => {
+        calls += 1;
+        return calls === 1
+          ? jsonResponse(408, { success: false })
+          : jsonResponse(200, { success: true, result: { ok: true } });
+      },
+      logger: () => {},
+    });
+    expect(calls).toBe(2);
+  });
+
   it('does not sleep after the last retry or retry before a Retry-After that exceeds budget', async () => {
     let calls = 0;
     const delays: number[] = [];
@@ -597,6 +613,40 @@ describe('Workers Observability query transport', () => {
       retryAfterMs: 60_000,
       failureKind: 'timeout',
     });
+  });
+
+  it.each(['timeout', 'reset'] as const)('retries a transient HTTP 200 response-body %s', async (failureKind) => {
+    let calls = 0;
+    const delays: number[] = [];
+    const logs: Record<string, unknown>[] = [];
+    const result = await queryWorkersTelemetry(body(`body-200-${failureKind}`), {
+      accountId: 'synthetic-account', token: 'synthetic-token', deadlineAt: 10_000,
+      nowImpl: () => 1_000,
+      attemptTimeoutMs: 10, maxAttempts: 2,
+      sleepImpl: async (ms) => { delays.push(ms); },
+      logger: (record) => logs.push(record),
+      fetchImpl: async () => {
+        calls += 1;
+        if (calls > 1) return jsonResponse(200, { success: true, result: { ok: true } });
+        return {
+          ok: true,
+          status: 200,
+          headers: { get: () => null },
+          text: failureKind === 'timeout'
+            ? () => new Promise<string>(() => {})
+            : async () => { throw Object.assign(new Error('response body reset'), { code: 'ECONNRESET' }); },
+        };
+      },
+    });
+
+    expect(result).toEqual({ ok: true });
+    expect(calls).toBe(2);
+    expect(logs[0]).toMatchObject({
+      queryId: `body-200-${failureKind}`,
+      status: 200,
+      failureKind: failureKind === 'timeout' ? 'timeout' : 'response-body',
+    });
+    expect(delays).toEqual([1000]);
   });
 
   it.each([400, 401, 403])('does not retry a body timeout after HTTP %i headers', async (status) => {
