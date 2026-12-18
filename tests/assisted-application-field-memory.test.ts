@@ -41,6 +41,11 @@ describe('the switch', () => {
     expect(store.records).toEqual([]);
     expect(memory.wantedFor(1)).toEqual([]);
   });
+  it('reports the default filling method with only the comparison enabled', async () => {
+    const memory = createFieldMemory({ compareMode: 'shadow' });
+    const options = await memory.applyOptions(URL_A);
+    expect(options.methodFor?.(cityField)).toBe('fill');
+  });
 });
 
 describe('control fingerprint and method order', () => {
@@ -114,15 +119,23 @@ describe('a run with the memory on', () => {
     expect(JSON.stringify(store.records)).not.toContain(EMAIL);
   });
 
-  it('a value the portal kept, or a page that moved on, counts for its method', async () => {
+  it('only a matching reread verifies the method', async () => {
     const store = fakeStore();
-    const memory = createFieldMemory({ store, memoryMode: 'on' });
+    const evidence: any = {};
+    const memory = createFieldMemory({ store, memoryMode: 'on', evidence });
     memory.afterApply({ url: URL_A, fields: [cityField], actions: [{ fieldId: 'f2', action: 'fill', value: 'Lugano' }], results: [{ fieldId: 'f2', ok: true, method: 'fill' }], epoch: 1 });
-    await memory.afterTransition({ snapshot: { fields: [{ ...cityField, value: 'Lugano' }] }, moved: false });
+    await memory.afterTransition({ snapshot: { fields: [{ ...cityField, value: '  LUGANO  ' }] }, moved: false });
     memory.afterApply({ url: URL_A, fields: [cityField], actions: [{ fieldId: 'f2', action: 'fill', value: 'Lugano' }], results: [{ fieldId: 'f2', ok: true, method: 'fill' }], epoch: 2 });
     await memory.afterTransition({ snapshot: { fields: [] }, moved: true });
+    memory.afterApply({ url: URL_A, fields: [cityField], actions: [{ fieldId: 'f2', action: 'fill', value: 'Lugano' }], results: [{ fieldId: 'f2', ok: true, method: 'fill' }], epoch: 3 });
+    await memory.afterTransition({ snapshot: { fields: [{ ...cityField, value: 'Bellinzona' }] }, moved: false });
     expect(store.records.flatMap((entry) => entry.delta.methods)).toEqual([
-      { fp: 'text|text', method: 'fill', ok: 1, fail: 0 }, { fp: 'text|text', method: 'fill', ok: 1, fail: 0 },
+      { fp: 'text|text', method: 'fill', ok: 1, fail: 0 }, { fp: 'text|text', method: 'fill', ok: 0, fail: 1 },
+    ]);
+    expect(evidence.fieldMemoryChecks).toEqual([
+      { fieldId: 'f2', kind: 'text', status: 'same', method: 'fill', rereadAfterTransition: true },
+      { fieldId: 'f2', kind: 'text', status: 'unknown', method: 'fill', rereadAfterTransition: false },
+      { fieldId: 'f2', kind: 'text', status: 'different', method: 'fill', rereadAfterTransition: true },
     ]);
   });
 
@@ -168,7 +181,7 @@ describe('a store that fails once', () => {
     const memory = createFieldMemory({ store: store as any, memoryMode: 'on' });
     const note = (round: number) => {
       memory.afterApply({ url: URL_A, fields: [cityField], actions: [{ fieldId: 'f2', action: 'fill', value: 'Lugano' }], results: [{ fieldId: 'f2', ok: true, method: 'fill' }], epoch: round });
-      return memory.afterTransition({ snapshot: { fields: [] }, moved: true });
+      return memory.afterTransition({ snapshot: { fields: [{ ...cityField, value: 'Lugano' }] }, moved: false });
     };
     await note(1); // fails, kept
     await note(2); // carries the first note and writes

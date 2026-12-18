@@ -21,6 +21,8 @@
 import { FIELD_MEMORY_COLLECTION } from '../../../../functions/src/assistedApplicationFieldMemoryView.js';
 import { DEFAULT_METHOD, FIELD_METHODS, methodFamily } from './field-methods.mjs';
 
+import { compareEntry } from './presubmit-compare.mjs';
+
 export { FIELD_MEMORY_COLLECTION };
 export const FIELD_MEMORY_KEY = 'ASSISTED_APPLICATION_FIELD_MEMORY';
 
@@ -174,7 +176,7 @@ const hostOf = (url) => {
  *
  * @param {{store?: ReturnType<typeof fieldMemoryStore>|null, memoryMode?: string, compareMode?: string, now?: () => number, log?: (line: string) => void}} options
  */
-export function createFieldMemory({ store = null, memoryMode = 'off', compareMode = 'off', now = Date.now, log = () => {} } = {}) {
+export function createFieldMemory({ store = null, memoryMode = 'off', compareMode = 'off', evidence = {}, now = Date.now, log = () => {} } = {}) {
   const remembering = memoryMode !== 'off';
   const comparing = compareMode !== 'off';
   const notes = new Map(); // host -> Map(fp -> {method: {ok, fail}})
@@ -274,9 +276,9 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
     compareMode,
     get active() { return remembering || comparing; },
 
-    /** The options applyActions takes for this page: {} when the memory is off. */
+    /** Ask the filler to report its default method even when only the comparison is active. */
     async applyOptions(url) {
-      if (!remembering) return {};
+      if (!remembering && !comparing) return {};
       const host = hostOf(url);
       await prepare(host);
       return { methodFor: methodFor(host) };
@@ -305,46 +307,46 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
           }
           continue;
         }
-        if (comparing) {
-          wanted.set(`${field.kind}|${labelKey(field)}|${field.name || ''}`, {
-            epoch, ...identity(field), inputType: String(field.inputType || ''), rawLabel: String(field.label || ''),
-            required: Boolean(field.required), action: action.action, value: String(action.value ?? ''),
-            options: (field.options || []).slice(0, 300).map((option) => ({ label: String(option?.label ?? option ?? ''), value: String(option?.value ?? '') })),
-            maxLength: Number(field.maxLength) > 0 ? Number(field.maxLength) : 0,
-            multiline: field.kind === 'textarea',
-          });
-        }
-        if (remembering && result.method) {
-          pending.push({
-            host, method: result.method, field: { kind: field.kind, inputType: field.inputType, widget: field.widget, selectLike: field.selectLike, search: field.search, label: field.label, name: field.name },
-            target: identity(field), check: action.action === 'check' ? true : action.action === 'uncheck' ? false : null,
-          });
-        }
+        const target = {
+          epoch, ...identity(field), fieldId: field.id, method: result.method || null,
+          rereadAfterTransition: false, inputType: String(field.inputType || ''), rawLabel: String(field.label || ''),
+          required: Boolean(field.required), action: action.action, value: String(action.value ?? ''),
+          options: (field.options || []).slice(0, 300).map((option) => ({ label: String(option?.label ?? option ?? ''), value: String(option?.value ?? '') })),
+          maxLength: Number(field.maxLength) > 0 ? Number(field.maxLength) : 0,
+          multiline: field.kind === 'textarea',
+        };
+        if (comparing) wanted.set(`${field.kind}|${labelKey(field)}|${field.name || ''}`, target);
+        pending.push({ host, field, target });
       }
     },
 
-    /**
-     * After «Save / Next»: a field the portal kept counts for its method, one it emptied or marked invalid counts against
-     * it and goes in the work queue. Page moved on = the portal accepted what was typed.
-     */
+    /** Only a matching reread after «Save / Next» verifies the method. */
     async afterTransition({ snapshot, moved }) {
       const entries = pending;
       pending = [];
-      if (!remembering || !entries.length) return;
+      if (!entries.length) return;
       for (const entry of entries) {
-        let cause = '';
-        if (!moved) {
-          const current = findSameField(snapshot?.fields || [], entry.target);
-          if (!current) continue;
-          if (entry.check !== null) cause = Boolean(current.checked) !== entry.check ? 'value_lost' : '';
-          else if (!String(current.value ?? '').trim()) cause = 'value_lost';
-          if (!cause && current.invalid) cause = 'value_rejected';
-        }
-        noteMethod(entry.host, entry.field, entry.method, !cause);
+        const { target } = entry;
+        const current = moved ? null : findSameField(snapshot?.fields || [], target);
+        target.rereadAfterTransition = Boolean(current && (target.kind === 'checkbox'
+          ? typeof current.checked === 'boolean' : current.value != null));
+        const comparison = target.rereadAfterTransition ? compareEntry(target, current) : { status: 'unknown' };
+        if (!remembering) continue;
+        (evidence.fieldMemoryChecks ??= []).push({
+          fieldId: target.fieldId, kind: target.kind, status: comparison.status,
+          method: target.method, rereadAfterTransition: target.rereadAfterTransition,
+        });
+        const cause = current?.invalid ? 'value_rejected'
+          : comparison.status === 'different'
+            ? (['value_missing', 'choice_differs'].includes(comparison.reason) ? 'value_lost' : 'value_mismatch')
+            : '';
+        if (cause || comparison.status === 'same') noteMethod(entry.host, entry.field, target.method, !cause);
         if (cause) {
           noteFailure(entry.host, entry.field, cause);
-          const key = triedKey(entry.host, entry.field);
-          tried.set(key, new Set([...(tried.get(key) || []), entry.method]));
+          if (target.method) {
+            const key = triedKey(entry.host, entry.field);
+            tried.set(key, new Set([...(tried.get(key) || []), target.method]));
+          }
         }
       }
       await flush();
