@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ExternalLink, Loader2, RefreshCw, ShieldCheck } from 'lucide-react';
 import GptRewardedAd, { type GptRewardedAdCallbackInfo } from '@/components/shared/GptRewardedAd';
-import AssistedApplicationOffer from '@/components/community/AssistedApplicationOffer';
+import AssistedApplicationOffer, { type AssistedApplicationOfferProps } from '@/components/community/AssistedApplicationOffer';
 import { useApplicationOfferAdClearance } from '@/components/community/useApplicationOfferAdClearance';
 import { useApplicationOfferBackdropDismiss } from '@/components/community/useApplicationOfferBackdropDismiss';
 import {
@@ -38,6 +38,7 @@ import {
 } from '@/services/offerwallRecovery';
 import { isAdsConsentMessageOnScreen, onAdsConsentChange, reopenAdsConsentMessage } from '@/services/adsConsent';
 import {
+  OFFERWALL_FIRST_UNIFIED_TRIGGER,
   trackAssistedApplicationEvent,
   type AssistedApplicationJobDetails,
   type AssistedApplicationCopyVariant,
@@ -221,7 +222,9 @@ export interface RewardedOfferUnavailableInfo {
   paidOfferShown: boolean;
 }
 
-export interface RewardedOfferPaidChoice {
+export interface RewardedOfferPaidChoice extends Pick<AssistedApplicationOfferProps, 'unifiedCheckout' | 'paymentOptions' | 'paymentWidget'> {
+  onChoiceVisible?: () => void;
+  onChooseFree?: () => void;
   onChoosePaid: () => void | Promise<void>;
   paidLoading?: boolean;
   error?: string | null;
@@ -990,14 +993,21 @@ export default function RewardedApplicationOffer({
     if (phase === 'choice') paidOfferShownRef.current = true;
   }, [phase]);
 
+  const onChoiceVisible = paidChoice?.onChoiceVisible;
+  useEffect(() => {
+    if (phase === 'choice') onChoiceVisible?.();
+  }, [phase, onChoiceVisible]);
+
   // The free path of the paid choice: the staged Offerwall comes on screen
   // (at once when it is complete, otherwise as soon as Google renders it).
   const chooseFree = () => {
     if (!mountedRef.current || phaseRef.current !== 'choice') return;
+    lastPaidChoiceRef.current?.onChooseFree?.();
     const decision = decisionRef.current;
     const reloadFirst = decision?.plan === 'reload';
     trackAssistedApplicationEvent('assisted_application_choose_external', {
       ...offerwallContext(),
+      ...(lastPaidChoiceRef.current?.unifiedCheckout ? { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER } : {}),
       reason: reloadFirst
         ? 'offerwall_reload'
         : stageFailedRef.current
@@ -1304,13 +1314,16 @@ export default function RewardedApplicationOffer({
         companyName={companyName}
         jobTitle={jobTitle}
         copyVariant={copyVariant}
-        layoutVariant={layoutVariant}
-        layoutExperimentActive={layoutExperimentActive}
+        layoutVariant={choice.unifiedCheckout ? 'variant_7' : layoutVariant}
+        layoutExperimentActive={choice.unifiedCheckout ? false : layoutExperimentActive}
         priceVariant={priceVariant}
         priceExperimentActive={priceExperimentActive}
         jobDetails={jobDetails}
         variant="rewarded_ad"
-        trigger={CHOICE_TRIGGER}
+        trigger={choice.unifiedCheckout ? OFFERWALL_FIRST_UNIFIED_TRIGGER : CHOICE_TRIGGER}
+        unifiedCheckout={choice.unifiedCheckout}
+        paymentOptions={choice.paymentOptions}
+        paymentWidget={choice.paymentWidget}
         externalLabel={t('jobBoard.assisted.externalCtaVideo')}
         onChooseExternal={chooseFree}
         onChoosePaid={choice.onChoosePaid}

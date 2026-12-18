@@ -41,7 +41,9 @@ afterEach(() => {
 });
 
 describe('F16 equivalence: pre-F16 Worker vs live Worker', () => {
-  it.each(SCENARIOS.map((scenario: [string]) => [scenario[0], scenario]))(
+  // Public config has its own response contract in public-config-edge-cache.test.ts.
+  const equivalentScenarios = SCENARIOS.filter(([name]: [string]) => name !== 'public config');
+  it.each(equivalentScenarios.map((scenario: [string]) => [scenario[0], scenario]))(
     '%s: same status, headers, body and failure logs (cold, repeated, warm isolate)',
     async (_name: string, scenario: unknown) => {
       const before = await runScenario(baseline, scenario, { repeat: 2 });
