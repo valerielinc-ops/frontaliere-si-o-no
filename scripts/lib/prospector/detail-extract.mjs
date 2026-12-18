@@ -195,8 +195,23 @@ function extractEqeVacancyLocation(html = '', recordTitle = '') {
  * @returns {string}
  */
 export function extractLabelledDetailValue(html = '', label = '', metadataClass = '') {
+  const result = extractLabelledDetailValueOutcome(html, label, metadataClass);
+  return result.status === 'resolved' ? result.value : '';
+}
+
+/**
+ * Preserve the distinction between absent labelled metadata and conflicting
+ * values from a configured source block. Runtime extraction uses this result
+ * so ambiguous workplace evidence cannot be mistaken for missing evidence.
+ *
+ * @param {string} html
+ * @param {string} label
+ * @param {string} metadataClass
+ * @returns {{ status: 'missing' | 'resolved' | 'ambiguous', value: string, values: string[] }}
+ */
+function extractLabelledDetailValueOutcome(html = '', label = '', metadataClass = '') {
   const wanted = normalizedLabel(label);
-  if (!wanted) return '';
+  if (!wanted) return { status: 'missing', value: '', values: [] };
   const source = String(html || '');
   const headings = /<h([1-6])\b[^>]*>([\s\S]{0,500}?)<\/h\1>/gi;
   let heading;
@@ -207,11 +222,13 @@ export function extractLabelledDetailValue(html = '', label = '', metadataClass 
     const section = afterHeading.slice(0, nextHeading ? nextHeading.index : 1500);
     const paragraph = /<p\b[^>]*>([\s\S]{1,500}?)<\/p>/i.exec(section);
     const value = paragraph ? textOf(paragraph[1].replace(/&nbsp;/gi, ' ')) : '';
-    if (value) return value;
+    if (value) return { status: 'resolved', value, values: [value] };
   }
 
   const metadataClassToken = String(metadataClass || '').trim();
-  if (!metadataClassToken || /\s/u.test(metadataClassToken)) return '';
+  if (!metadataClassToken || /\s/u.test(metadataClassToken)) {
+    return { status: 'missing', value: '', values: [] };
+  }
 
   // Some source pages render labelled metadata as adjacent child divs rather
   // than headings and paragraphs. Restrict this fallback to an explicit
@@ -235,7 +252,10 @@ export function extractLabelledDetailValue(html = '', label = '', metadataClass 
       if (value) distinctValues.set(normalizedLabel(value), value);
     }
   }
-  return distinctValues.size === 1 ? [...distinctValues.values()][0] : '';
+  const values = [...distinctValues.values()];
+  if (values.length > 1) return { status: 'ambiguous', value: '', values };
+  if (values.length === 1) return { status: 'resolved', value: values[0], values };
+  return { status: 'missing', value: '', values: [] };
 }
 
 function directDivChildren(html = '') {
@@ -459,14 +479,25 @@ export function extractRuntimeDetailFields(spec, html, url, opts = {}) {
   if (pdfApplyUrl) detail.applyUrl = pdfApplyUrl;
   // Yousty's parser owns the source-scoped workplace result, including an
   // empty result, so generic label extraction cannot repopulate or overwrite it.
-  const labelledLocation = (spec?.platform === 'yousty.ch'
+  const labelledLocationResult = (spec?.platform === 'yousty.ch'
     || spec?.companyKey === EQE_COMPANY_KEY)
-    ? ''
-    : extractLabelledDetailValue(
+    ? { status: 'missing', value: '', values: [] }
+    : extractLabelledDetailValueOutcome(
       html,
       spec?.detailLocationLabel,
       spec?.detailLocationMetadataClass,
     );
+  if (labelledLocationResult.status === 'ambiguous') {
+    // Conflicting values in a configured workplace block declare a location
+    // without identifying one. Keep that conflict authoritative so the shared
+    // resolver cannot fall back to generic page, listing, or employer data.
+    detail.workplaceLabels = labelledLocationResult.values;
+    detail.authoritativeLocationConflict = true;
+    return detail;
+  }
+  const labelledLocation = labelledLocationResult.status === 'resolved'
+    ? labelledLocationResult.value
+    : '';
   if (labelledLocation) {
     // The named source heading describes the vacancy's workplace. Replace the
     // page-wide address candidates so a company address in JSON-LD/footer
