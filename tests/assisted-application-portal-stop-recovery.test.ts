@@ -372,7 +372,10 @@ describe('recupero delle issue portal-stop', () => {
       orderId,
       runUrl,
       findOpenIssues: vi.fn(() => []),
-      findClosedIssues: vi.fn(() => [{ number: 22, title: issue.title }]),
+      findClosedIssues: vi.fn(() => [
+        { number: 21, title: issue.title },
+        { number: 22, title: issue.title },
+      ]),
       resolveIssueByNumber,
       createIssue: vi.fn(),
       ...recovery,
@@ -380,6 +383,61 @@ describe('recupero delle issue portal-stop', () => {
     expect(result).toMatchObject({ action: 'recovered', closed: 0, alreadyClosed: true, consumed: true });
     expect(resolveIssueByNumber).not.toHaveBeenCalled();
     expect(recovery.consumeRecovery).toHaveBeenCalledTimes(1);
+  });
+
+  it('chiude l’unica issue aperta anche se esistono generazioni chiuse della stessa key', async () => {
+    const issue = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career', 'account')));
+    const dir = fixture();
+    const portalPass = join(dir, 'portal-pass.json');
+    writeJson(portalPass, pass('career5.successfactors.eu', { portalStopKey: issue.recoveryKey }));
+    const recovery = recoveryCallbacks({ key: issue.recoveryKey, round: 2 });
+    const resolveIssueByNumber = vi.fn(async () => ({ persisted: true }));
+
+    const result = await reportPortalOutcome({
+      stopReportFile: join(dir, 'missing-stop.json'),
+      portalPassFile: portalPass,
+      orderId,
+      runUrl,
+      findOpenIssues: vi.fn(() => [{ number: 31, title: issue.title }]),
+      findClosedIssues: vi.fn(() => [
+        { number: 29, title: issue.title },
+        { number: 30, title: issue.title },
+      ]),
+      resolveIssueByNumber,
+      createIssue: vi.fn(),
+      ...recovery,
+    });
+
+    expect(result).toMatchObject({ action: 'recovered', closed: 1, consumed: true });
+    expect(resolveIssueByNumber).toHaveBeenCalledWith(31, expect.objectContaining({ expectedTitle: issue.title }));
+  });
+
+  it('resta fail-closed quando ci sono più issue aperte con la stessa key', async () => {
+    const issue = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career', 'account')));
+    const dir = fixture();
+    const portalPass = join(dir, 'portal-pass.json');
+    writeJson(portalPass, pass('career5.successfactors.eu', { portalStopKey: issue.recoveryKey }));
+    const recovery = recoveryCallbacks({ key: issue.recoveryKey, round: 2 });
+    const resolveIssueByNumber = vi.fn();
+
+    const result = await reportPortalOutcome({
+      stopReportFile: join(dir, 'missing-stop.json'),
+      portalPassFile: portalPass,
+      orderId,
+      runUrl,
+      findOpenIssues: vi.fn(() => [
+        { number: 31, title: issue.title },
+        { number: 32, title: issue.title },
+      ]),
+      findClosedIssues: vi.fn(() => [{ number: 29, title: issue.title }]),
+      resolveIssueByNumber,
+      createIssue: vi.fn(),
+      ...recovery,
+    });
+
+    expect(result).toMatchObject({ action: 'recovered', closed: 0, skipped: 'multiple-matching-open-issues' });
+    expect(resolveIssueByNumber).not.toHaveBeenCalled();
+    expect(recovery.consumeRecovery).not.toHaveBeenCalled();
   });
 
   it('non cerca né consuma se la submission è passata a un round più nuovo', async () => {

@@ -132,21 +132,25 @@ export async function closeRecoveredPortalStops(
     return { closed: 0, lookupFailed: true };
   }
   const preface = portalPassComment(pass, runUrl);
-  const matchingIssues = [];
+  const matchingOpenIssues = [];
+  const matchingClosedIssues = [];
   for (const [state, issues] of [['open', openIssues], ['closed', closedIssues]]) {
     for (const issue of issues) {
       const number = Number(issue?.number);
       const issueTitle = String(issue?.title || '');
       if (!issue || !Number.isSafeInteger(number) || number <= 0 || !issueTitle.startsWith(titlePrefix)
           || portalStopRecoveryKeyFromTitle(issueTitle) !== portalStopKey) continue;
-      matchingIssues.push({ issueNumber: number, issueTitle, state });
+      const match = { issueNumber: number, issueTitle, state };
+      (state === 'open' ? matchingOpenIssues : matchingClosedIssues).push(match);
     }
   }
-  if (matchingIssues.length !== 1) {
-    return { closed: 0, lookupFailed: false, skipped: matchingIssues.length ? 'multiple-matching-issues' : 'no-exact-issue' };
+  if (matchingOpenIssues.length > 1) {
+    return { closed: 0, lookupFailed: false, skipped: 'multiple-matching-open-issues' };
   }
-  const [{ issueNumber, issueTitle, state }] = matchingIssues;
-  if (state === 'closed') {
+  if (matchingOpenIssues.length === 0) {
+    if (matchingClosedIssues.length === 0) {
+      return { closed: 0, lookupFailed: false, skipped: 'no-exact-issue' };
+    }
     try {
       const consumed = await consumeRecovery({
         db: persisted.db,
@@ -161,6 +165,7 @@ export async function closeRecoveredPortalStops(
       return { closed: 0, lookupFailed: true, alreadyClosed: true };
     }
   }
+  const [{ issueNumber, issueTitle }] = matchingOpenIssues;
   try {
     const result = await resolveIssueByNumber(issueNumber, {
       expectedTitle: issueTitle,
