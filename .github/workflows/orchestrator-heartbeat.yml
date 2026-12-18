@@ -42,6 +42,7 @@ jobs:
           sparse-checkout: |
             package.json
             scripts/ci/orchestrator-heartbeat.mjs
+            scripts/lib/orchestrator-heartbeat-issue-contract.mjs
             scripts/ci/loop-clock-health.mjs
             scripts/ci/lib/run-listing-window.mjs
             scripts/lib/bounded-response-body.mjs

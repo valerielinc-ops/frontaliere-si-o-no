@@ -60,8 +60,9 @@ const MONITOR_WORKFLOW = '.github/workflows/crawler-health-monitor.yml';
 const CRAWLER_FAILURE_CLOSER_WORKFLOW = '.github/workflows/close-recovered-failure-issues.yml';
 const PORTAL_STOP_WORKFLOW = '.github/workflows/assisted-application-agent.yml';
 const ORCHESTRATOR_HEARTBEAT_SOURCE = 'scripts/ci/orchestrator-heartbeat.mjs';
+const ORCHESTRATOR_HEARTBEAT_WORKFLOW = '.github/workflows/orchestrator-heartbeat.yml';
 
-type Step = { name?: string; run?: string };
+type Step = { name?: string; run?: string; with?: Record<string, unknown> };
 type Workflow = { on?: Record<string, unknown>; jobs?: Record<string, { steps?: Step[] }> };
 
 async function monitorWorkflow(): Promise<Workflow> {
@@ -154,6 +155,18 @@ describe('closingRefFor sulle issue di un monitor', () => {
     expect(source).toContain('apiIssueTitle: API_ISSUE_TITLE');
     expect(source).toContain('missingIssueTitle: JOB_ALERT_MISSING_ISSUE_TITLE');
     expect(source).toContain('apiIssueTitle: JOB_ALERT_API_ISSUE_TITLE');
+
+    const workflow = YAML.parse(
+      await fs.readFile(path.join(REPO, ORCHESTRATOR_HEARTBEAT_WORKFLOW), 'utf8'),
+    ) as Workflow;
+    const checkout = Object.values(workflow.jobs ?? {})
+      .flatMap((job) => job.steps ?? [])
+      .find((step) => step.name === 'Checkout heartbeat runtime');
+    const sparsePaths = String(checkout?.with?.['sparse-checkout'] ?? '')
+      .split('\n')
+      .map((entry) => entry.trim());
+    expect(sparsePaths).toContain(ORCHESTRATOR_HEARTBEAT_SOURCE);
+    expect(sparsePaths).toContain('scripts/lib/orchestrator-heartbeat-issue-contract.mjs');
   });
 
   it('emette Addresses per una issue [crawler-health]', async () => {
