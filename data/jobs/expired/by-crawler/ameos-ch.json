@@ -86,36 +86,38 @@
     "slugByLocale": {
       "it": "dipl-specialista-di-radiologia-m-f-d-ameos-schweiz-einsiedeln",
       "en": "dipl-radiology-specialist-m-f-d-ameos-schweiz-einsiedeln",
-      "de": "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln",
+      "de": "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-459d8fa5",
       "fr": "dipl-specialiste-en-radiologie-h-f-d-ameos-schweiz-einsiedeln"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-04T09:16:45.261Z",
     "previousSlugs": [
-      "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln",
       "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-b3c8da4f",
       "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-42147041",
       "dipl-specialista-di-radiologia-m-f-d-ameos-schweiz-einsiedeln-bc6f6f35",
       "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-6b4fb82e",
       "dipl-radiology-specialist-m-f-d-ameos-schweiz-einsiedeln-5310ea11",
-      "dipl-specialiste-en-radiologie-h-f-d-ameos-schweiz-einsiedeln-6ccc09fa"
+      "dipl-specialiste-en-radiologie-h-f-d-ameos-schweiz-einsiedeln-6ccc09fa",
+      "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln",
+        "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-459d8fa5",
         "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-b3c8da4f",
         "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-42147041",
         "dipl-specialista-di-radiologia-m-f-d-ameos-schweiz-einsiedeln-bc6f6f35",
         "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-6b4fb82e",
         "dipl-radiology-specialist-m-f-d-ameos-schweiz-einsiedeln-5310ea11",
-        "dipl-specialiste-en-radiologie-h-f-d-ameos-schweiz-einsiedeln-6ccc09fa"
+        "dipl-specialiste-en-radiologie-h-f-d-ameos-schweiz-einsiedeln-6ccc09fa",
+        "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln"
       ],
       "en": [
         "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln",
         "dipl-radiology-specialist-m-f-d-ameos-schweiz-einsiedeln-5310ea11"
       ],
       "de": [
-        "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-b3c8da4f"
+        "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-b3c8da4f",
+        "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-459d8fa5"
       ],
       "fr": [
         "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln",
@@ -124,20 +126,21 @@
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln": "SZ",
         "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-b3c8da4f": "SZ",
         "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-42147041": "SZ",
         "dipl-specialista-di-radiologia-m-f-d-ameos-schweiz-einsiedeln-bc6f6f35": "SZ",
         "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-6b4fb82e": "SZ",
         "dipl-radiology-specialist-m-f-d-ameos-schweiz-einsiedeln-5310ea11": "SZ",
-        "dipl-specialiste-en-radiologie-h-f-d-ameos-schweiz-einsiedeln-6ccc09fa": "SZ"
+        "dipl-specialiste-en-radiologie-h-f-d-ameos-schweiz-einsiedeln-6ccc09fa": "SZ",
+        "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-459d8fa5": "SZ"
       },
       "en": {
         "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln": "SZ",
         "dipl-radiology-specialist-m-f-d-ameos-schweiz-einsiedeln-5310ea11": "SZ"
       },
       "de": {
-        "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-b3c8da4f": "SZ"
+        "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-b3c8da4f": "SZ",
+        "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln-459d8fa5": "SZ"
       },
       "fr": {
         "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln": "SZ",
@@ -323,16 +326,14 @@
     "slugByLocale": {
       "it": "collaboratore-trice-m-w-d-integrales-kapazitatsmanagement-ameos-schweiz-einsiedeln",
       "en": "employees-m-f-d-integral-capacity-management-ameos-schweiz-einsiedeln",
-      "de": "mitarbeiter-m-w-d-integrales-kapazitatsmanagement-ameos-einsiedeln",
+      "de": "mitarbeiter-m-w-d-integrales-kapazitatsmanagement-ameos-einsiedeln-f7b2468a",
       "fr": "employes-h-f-d-gestion-integree-des-capacites-ameos-schweiz-einsiedeln"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-24T09:17:11.297Z",
-    "previousSlugs": [
-      "mitarbeiter-m-w-d-integrales-kapazitatsmanagement-ameos-einsiedeln"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "mitarbeiter-m-w-d-integrales-kapazitatsmanagement-ameos-einsiedeln-f7b2468a",
         "mitarbeiter-m-w-d-integrales-kapazitatsmanagement-ameos-einsiedeln"
       ],
       "en": [
@@ -340,6 +341,9 @@
       ],
       "fr": [
         "mitarbeiter-m-w-d-integrales-kapazitatsmanagement-ameos-einsiedeln"
+      ],
+      "de": [
+        "mitarbeiter-m-w-d-integrales-kapazitatsmanagement-ameos-einsiedeln-f7b2468a"
       ]
     },
     "postalCode": "8840",
@@ -353,15 +357,21 @@
     "canton": "SZ",
     "previousSlugCantonByLocale": {
       "it": {
-        "mitarbeiter-m-w-d-integrales-kapazitatsmanagement-ameos-einsiedeln": "SZ"
+        "mitarbeiter-m-w-d-integrales-kapazitatsmanagement-ameos-einsiedeln-f7b2468a": "SZ"
       },
       "en": {
         "mitarbeiter-m-w-d-integrales-kapazitatsmanagement-ameos-einsiedeln": "SZ"
       },
       "fr": {
         "mitarbeiter-m-w-d-integrales-kapazitatsmanagement-ameos-einsiedeln": "SZ"
+      },
+      "de": {
+        "mitarbeiter-m-w-d-integrales-kapazitatsmanagement-ameos-einsiedeln-f7b2468a": "SZ"
       }
-    }
+    },
+    "previousSlugs": [
+      "mitarbeiter-m-w-d-integrales-kapazitatsmanagement-ameos-einsiedeln"
+    ]
   },
   {
     "id": "ameos-ch-0c2dda6e6eec",
@@ -2768,20 +2778,21 @@
     "slugByLocale": {
       "it": "specialista-certificato-m-f-d-tecniche-chirurgiche-ameos-schweiz-einsiedeln",
       "en": "certified-specialist-m-f-d-surgical-techniques-ameos-schweiz-einsiedeln",
-      "de": "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln",
+      "de": "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln-de0916ab",
       "fr": "specialiste-certifie-h-f-d-techniques-chirurgicales-ameos-schweiz-einsiedeln"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-28T11:04:35.983Z",
     "previousSlugs": [
-      "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln",
       "dipl-projektleiter-m-w-d-ameos-schweiz-einsiedeln",
-      "dipl-projektleiter-m-m-j-ameos-schweiz-einsiedeln"
+      "dipl-projektleiter-m-m-j-ameos-schweiz-einsiedeln",
+      "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln",
-        "dipl-projektleiter-m-w-d-ameos-schweiz-einsiedeln"
+        "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln-de0916ab",
+        "dipl-projektleiter-m-w-d-ameos-schweiz-einsiedeln",
+        "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln"
       ],
       "en": [
         "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln"
@@ -2789,6 +2800,9 @@
       "fr": [
         "dipl-projektleiter-m-m-j-ameos-schweiz-einsiedeln",
         "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln"
+      ],
+      "de": [
+        "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln-de0916ab"
       ]
     },
     "postalCode": "8840",
@@ -2813,8 +2827,8 @@
     "canton": "SZ",
     "previousSlugCantonByLocale": {
       "it": {
-        "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln": "SZ",
-        "dipl-projektleiter-m-w-d-ameos-schweiz-einsiedeln": "SZ"
+        "dipl-projektleiter-m-w-d-ameos-schweiz-einsiedeln": "SZ",
+        "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln-de0916ab": "SZ"
       },
       "en": {
         "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln": "SZ"
@@ -2822,6 +2836,9 @@
       "fr": {
         "dipl-projektleiter-m-m-j-ameos-schweiz-einsiedeln": "SZ",
         "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln": "SZ"
+      },
+      "de": {
+        "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln-de0916ab": "SZ"
       }
     }
   },
@@ -3317,6 +3334,9 @@
       ],
       "fr": [
         "eidgenossisch-anerkannter-psychotherapeut-m-w-d-ameos-brunnen"
+      ],
+      "de": [
+        "eidgenossisch-anerkannter-psychotherapeut-m-w-d-ameos-brunnen-8f1f9913"
       ]
     },
     "postalCode": "6440",

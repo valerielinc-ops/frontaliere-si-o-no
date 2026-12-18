@@ -144,6 +144,46 @@ const FUST_DETAIL_HOST = 'jobs.fust.ch';
 const FUST_DETAIL_CONCURRENCY = 8;
 const FUST_DETAIL_FETCH_ATTEMPTS = 2;
 
+function classifyFustHttpStatus(status) {
+  if (!Number.isInteger(status) || status < 100 || status > 599) return 'unavailable';
+  const statusClass = Math.floor(status / 100);
+  if (statusClass === 1) return '1xx';
+  if (statusClass === 2) return '2xx';
+  if (statusClass === 3) return '3xx';
+  if (statusClass === 4) return '4xx';
+  if (statusClass === 5) return '5xx';
+  return 'other';
+}
+
+function classifyFustFinalHost(responseUrl) {
+  if (typeof responseUrl !== 'string' || !responseUrl) return 'unavailable';
+  try {
+    const url = new URL(responseUrl);
+    return url.protocol === 'https:'
+      && !url.username
+      && !url.password
+      && url.hostname.toLowerCase() === FUST_DETAIL_HOST
+      ? 'expected'
+      : 'non-target';
+  } catch {
+    return 'unavailable';
+  }
+}
+
+function classifyFustMime(headers) {
+  let contentType;
+  try {
+    contentType = headers?.get?.('content-type');
+  } catch {
+    return 'unavailable';
+  }
+  if (typeof contentType !== 'string' || !contentType.trim()) return 'unavailable';
+  const mediaType = contentType.split(';', 1)[0].trim().toLowerCase();
+  return mediaType === 'text/html' || mediaType === 'application/xhtml+xml'
+    ? 'html'
+    : 'non-html';
+}
+
 /** @typedef {{ fetchImpl?: typeof globalThis.fetch, enrichDetails?: boolean }} FustDiscoveryOptions */
 /** @typedef {{ workplace: string, canton: string }} FustCantonFallback */
 /**
@@ -161,11 +201,16 @@ const FUST_DETAIL_FETCH_ATTEMPTS = 2;
  * @property {string[]} urls
  * @property {Record<string, FustSeedMeta>} seedMetaByUrl
  * @property {number} apiTotal
+ * @property {number} droppedNonCh
  * @property {number} droppedMalformedUrl
  * @property {number} droppedDuplicateIdentity
  * @property {number} workplaceCount
  * @property {FustCantonFallback[]} unknownCantonFallbacks
+ * @property {FustDetailRecordDiagnostic[]} detailDiagnostics
  */
+/** @typedef {'1xx'|'2xx'|'3xx'|'4xx'|'5xx'|'other'|'unavailable'} FustHttpStatusClass */
+/** @typedef {{ attempt: number, httpStatusCode: number|null, httpStatusClass: FustHttpStatusClass, finalHostClass: 'expected'|'non-target'|'unavailable', mimeClass: 'html'|'non-html'|'unavailable', transportClass: 'response'|'timeout'|'network_error', parseClass: 'found'|'miss'|'not_attempted', outcome: string }} FustDetailAttempt */
+/** @typedef {{ record: number, metadataOutcome: 'resolved'|'not_enriched'|'canton_resolution_failure', attempts: FustDetailAttempt[] }} FustDetailRecordDiagnostic */
 /**
  * @typedef {Object} FustCrawlDiff
  * @property {object[]} newJobs
@@ -362,25 +407,102 @@ export function isCanonicalFustDetailUrl(rawUrl = '') {
 }
 
 async function fetchFustWorkplace(rawUrl, { fetchImpl, timeoutMs }) {
+  const attempts = [];
   for (let attempt = 1; attempt <= FUST_DETAIL_FETCH_ATTEMPTS; attempt += 1) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
+    let timer;
+    let timedOut = false;
+    const facts = {
+      httpStatusCode: null,
+      httpStatusClass: 'unavailable',
+      finalHostClass: 'unavailable',
+      mimeClass: 'unavailable',
+    };
+    const requestPromise = (async () => {
       const res = await fetchImpl(rawUrl, {
         signal: controller.signal,
         headers: { Accept: 'text/html', 'User-Agent': UA },
       });
-      if (!res.ok) continue;
+      facts.httpStatusCode = Number.isInteger(res?.status) && res.status >= 100 && res.status <= 599
+        ? res.status
+        : null;
+      facts.httpStatusClass = classifyFustHttpStatus(res?.status);
+      facts.finalHostClass = classifyFustFinalHost(res?.url);
+      facts.mimeClass = classifyFustMime(res?.headers);
+
+      if (facts.httpStatusClass !== '2xx') {
+        return { workplace: '', parseClass: 'not_attempted', outcome: 'http_status' };
+      }
+      if (facts.finalHostClass !== 'expected') {
+        return {
+          workplace: '',
+          parseClass: 'not_attempted',
+          outcome: facts.finalHostClass === 'non-target'
+            ? 'final_host_non_target'
+            : 'final_host_unavailable',
+        };
+      }
+      if (facts.mimeClass !== 'html') {
+        return {
+          workplace: '',
+          parseClass: 'not_attempted',
+          outcome: facts.mimeClass === 'non-html' ? 'mime_non_html' : 'mime_unavailable',
+        };
+      }
+
       const workplace = extractFustWorkplaceFromHtml(await res.text());
-      if (workplace) return workplace;
+      return {
+        workplace,
+        parseClass: workplace ? 'found' : 'miss',
+        outcome: workplace ? 'workplace_found' : 'parse_miss',
+      };
+    })();
+    const timeoutPromise = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+        reject(new Error('fust-detail-timeout'));
+      }, timeoutMs);
+    });
+
+    try {
+      const result = await Promise.race([requestPromise, timeoutPromise]);
+      const diagnostic = {
+        attempt,
+        ...facts,
+        transportClass: 'response',
+        parseClass: result.parseClass,
+        outcome: result.outcome,
+      };
+      attempts.push(diagnostic);
+      if (result.workplace) return { workplace: result.workplace, attempts };
     } catch {
-      // A bounded retry below keeps a transient detail failure from forging
-      // Oberbüren as the workplace or aborting an otherwise coherent listing.
+      // Keep transport diagnostics categorical; raw network errors can include
+      // source URLs or response data and must never reach crawler logs.
+      attempts.push({
+        attempt,
+        ...facts,
+        transportClass: timedOut ? 'timeout' : 'network_error',
+        parseClass: 'not_attempted',
+        outcome: timedOut ? 'timeout' : 'network_error',
+      });
     } finally {
       clearTimeout(timer);
     }
   }
-  return '';
+  return { workplace: '', attempts };
+}
+
+function summarizeFustDetailDiagnostics(records) {
+  const attemptOutcomes = {};
+  const metadataOutcomes = {};
+  for (const record of records) {
+    metadataOutcomes[record.metadataOutcome] = (metadataOutcomes[record.metadataOutcome] || 0) + 1;
+    for (const attempt of record.attempts) {
+      attemptOutcomes[attempt.outcome] = (attemptOutcomes[attempt.outcome] || 0) + 1;
+    }
+  }
+  return { recordCount: records.length, records, attemptOutcomes, metadataOutcomes };
 }
 
 async function enrichFustSeedMetadata(urls, seedMetaByUrl, options) {
@@ -392,25 +514,38 @@ async function enrichFustSeedMetadata(urls, seedMetaByUrl, options) {
   let cursor = 0;
   let enriched = 0;
   const unknownCantonFallbacks = [];
+  const detailDiagnostics = new Array(urls.length);
 
   async function worker() {
     while (cursor < urls.length) {
       const index = cursor;
       cursor += 1;
       const url = urls[index];
-      const workplace = await fetchFustWorkplace(url, { fetchImpl, timeoutMs });
-      if (!workplace) continue;
-      const canton = deriveFustWorkplaceCanton(workplace, seedMetaByUrl[url]?.canton, {
-        onUnknownFallback: (fallback) => unknownCantonFallbacks.push(fallback),
-      });
-      seedMetaByUrl[url].location = workplace;
+      const fetched = await fetchFustWorkplace(url, { fetchImpl, timeoutMs });
+      detailDiagnostics[index] = {
+        record: index + 1,
+        metadataOutcome: 'not_enriched',
+        attempts: fetched.attempts,
+      };
+      if (!fetched.workplace) continue;
+      let canton;
+      try {
+        canton = deriveFustWorkplaceCanton(fetched.workplace, seedMetaByUrl[url]?.canton, {
+          onUnknownFallback: (fallback) => unknownCantonFallbacks.push(fallback),
+        });
+      } catch {
+        detailDiagnostics[index].metadataOutcome = 'canton_resolution_failure';
+        continue;
+      }
+      seedMetaByUrl[url].location = fetched.workplace;
       seedMetaByUrl[url].canton = canton;
       enriched += 1;
+      detailDiagnostics[index].metadataOutcome = 'resolved';
     }
   }
 
   await Promise.all(Array.from({ length: Math.min(concurrency, urls.length) }, () => worker()));
-  return { enriched, unknownCantonFallbacks };
+  return { enriched, unknownCantonFallbacks, detailDiagnostics };
 }
 
 /* ── API Discovery ─────────────────────────────────────────── */
@@ -613,12 +748,14 @@ export async function fetchFustJobUrls(options = {}) {
   const urls = [...allUrls];
   let workplaceCount = 0;
   let unknownCantonFallbacks = [];
+  let detailDiagnostics = [];
   if (enrichDetails && urls.length > 0) {
-    ({ enriched: workplaceCount, unknownCantonFallbacks } = await enrichFustSeedMetadata(
+    ({ enriched: workplaceCount, unknownCantonFallbacks, detailDiagnostics } = await enrichFustSeedMetadata(
       urls,
       seedMetaByUrl,
       { fetchImpl, timeoutMs },
     ));
+    console.log(`[fust-detail-diagnostics] ${JSON.stringify(summarizeFustDetailDiagnostics(detailDiagnostics))}`);
     if (workplaceCount !== urls.length) {
       throw new Error(`Fust workplace invariant failed: enriched ${workplaceCount}/${urls.length} canonical details.`);
     }
@@ -633,7 +770,11 @@ export async function fetchFustJobUrls(options = {}) {
   if (enrichDetails) {
     console.log(`  Real workplace metadata: ${workplaceCount}/${urls.length} detail pages (canton derived from workplace)`);
     if (unknownCantonFallbacks.length > 0) {
-      console.log(`  ⚠️ Unknown-place API canton fallback (${unknownCantonFallbacks.length}): ${unknownCantonFallbacks.map(({ workplace, canton }) => `${workplace}→${canton}`).join(', ')}`);
+      const fallbackCantonCounts = {};
+      for (const { canton } of unknownCantonFallbacks) {
+        fallbackCantonCounts[canton] = (fallbackCantonCounts[canton] || 0) + 1;
+      }
+      console.log(`  ⚠️ Unknown-place API canton fallback: ${unknownCantonFallbacks.length} records · canton counts: ${Object.entries(fallbackCantonCounts).map(([canton, count]) => `${canton}=${count}`).join(', ')}`);
     }
   }
   const sortedCantons = Object.entries(cantonCounts).sort((a, b) => b[1] - a[1]);
@@ -648,6 +789,7 @@ export async function fetchFustJobUrls(options = {}) {
     droppedDuplicateIdentity,
     workplaceCount,
     unknownCantonFallbacks,
+    detailDiagnostics,
   };
 }
 

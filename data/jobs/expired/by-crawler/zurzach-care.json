@@ -1,5 +1,534 @@
 [
   {
+    "id": "zurzach-care-be73f802b205",
+    "slug": "candidatura-spontanea-zurzach-care-zurzach-care-spontanbewerbung-zurzach-care-spontanbewerbung-zurzach-care-bad-zurzach",
+    "title": "Spontanbewerbung ZURZACH Care",
+    "titleByLocale": {
+      "it": "Candidatura spontanea ZURZACH CARE",
+      "en": "Spontaneous application ZURZACH CARE",
+      "de": "Spontanbewerbung ZURZACH Care",
+      "fr": "Candidature spontanée ZURZACH CARE"
+    },
+    "company": "ZURZACH Care",
+    "companyKey": "zurzach-care",
+    "location": "Bad Zurzach",
+    "canton": "AG",
+    "addressLocality": "Bad Zurzach",
+    "descriptionByLocale": {
+      "it": "Vuoi diventare parte del gruppo ZURZACH Care / fondazione, ma attualmente il lavoro giusto non è incluso?\n\nSiamo sempre felici di incontrare nuovi talenti.\n\nApplicare spontaneamente e controlleremo se possiamo offrirvi un'opportunità adatta.\n\nAttendiamo con ansia i vostri documenti di applicazione completi con:\n\n• Lettera di motivazione per sapere chi sei e dove andare\n\n• Indicare quale posizione ti interessa\n\n• Il tuo CV\n\n• I certificati di istruzione e formazione\n\n• I certificati di lavoro",
+      "en": "You want to become part of the ZURZACH Care family / foundation group, but currently the right job is not included?\n\nWe are always happy to meet new talents.\n\nApply spontaneously and we will check if we can offer you a suitable opportunity.\n\nWe look forward to your complete application documents with:\n\n• Motivation letter to know who you are and where to go\n\n• Indicating which location you are interested in\n\n• Your CV\n\n• Your education and training certificates\n\n• Your employment certificates",
+      "de": "Du willst Teil der ZURZACH Care Familie / Stiftungsgruppe werden, aber momentan ist die passende Stelle nicht dabei?\n\nWir freuen uns immer, neue Talente kennenzulernen.\n\nBewirb dich spontan und wir prüfen, ob wir dir eine passende Möglichkeit anbieten können.\n\nWir freuen uns auf deine vollständigen Bewerbungsunterlagen mit:\n\n• Motivationsschreiben, um zu wissen wer du bist und wo die Reise hingehen soll\n\n• Mit der Angabe für welchen Standort du dich interessierst\n\n• Deinem Lebenslauf\n\n• Deinen Aus- und Weiterbildungszertifikaten\n\n• Deinen Arbeitszeugnissen",
+      "fr": "Vous voulez faire partie du groupe ZURZACH Care famille / fondation, mais actuellement le bon emploi n'est pas inclus?\n\nNous sommes toujours heureux de rencontrer de nouveaux talents.\n\nPostulez spontanément et nous vérifierons si nous pouvons vous offrir une opportunité appropriée.\n\nNous attendons avec impatience vos documents de candidature complets avec :\n\n• Lettre de motivation pour savoir qui vous êtes et où aller\n\n• Indiquer l'emplacement qui vous intéresse\n\n• Votre CV\n\n• Vos certificats d'études et de formation\n\n• Vos certificats d'emploi"
+    },
+    "slugByLocale": {
+      "it": "candidatura-spontanea-zurzach-care-zurzach-care-spontanbewerbung-zurzach-care-spontanbewerbung-zurzach-care-bad-zurzach",
+      "en": "spontaneous-application-zurzach-care-zurzach-care-spontanbewerbung-zurzach-care-spontanbewerbung-zurzach-care-bad",
+      "de": "spontanbewerbung-zurzach-care-zurzach-care-bad-zurzach",
+      "fr": "candidature-spontanee-zurzach-care-zurzach-care-spontanbewerbung-zurzach-care-spontanbewerbung-zurzach-care-bad-zurzach"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-12-18T01:05:32.790Z",
+    "previousSlugs": [
+      "spontanbewerbung-zurzach-care-zurzach-care-spontanbewerbung-zurzach-care-spontanbewerbung",
+      "spontanbewerbung-zurzach-care-zurzach-care-bad-zurzach",
+      "spontanbewerbung-zurzach-care-zurzach-care-spontanbewerbung-zurzach-care-spontanbewerbung-zurzach-care-bad-zurzach"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "spontanbewerbung-zurzach-care-zurzach-care-spontanbewerbung-zurzach-care-spontanbewerbung",
+        "spontanbewerbung-zurzach-care-zurzach-care-bad-zurzach"
+      ],
+      "de": [
+        "spontanbewerbung-zurzach-care-zurzach-care-spontanbewerbung-zurzach-care-spontanbewerbung",
+        "spontanbewerbung-zurzach-care-zurzach-care-spontanbewerbung-zurzach-care-spontanbewerbung-zurzach-care-bad-zurzach"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "spontanbewerbung-zurzach-care-zurzach-care-spontanbewerbung-zurzach-care-spontanbewerbung": "AG",
+        "spontanbewerbung-zurzach-care-zurzach-care-bad-zurzach": "AG"
+      },
+      "de": {
+        "spontanbewerbung-zurzach-care-zurzach-care-spontanbewerbung-zurzach-care-spontanbewerbung": "AG",
+        "spontanbewerbung-zurzach-care-zurzach-care-spontanbewerbung-zurzach-care-spontanbewerbung-zurzach-care-bad-zurzach": "AG"
+      }
+    },
+    "postalCode": "5330",
+    "streetAddress": "Quellenstrasse 34",
+    "salaryMin": 88000,
+    "salaryMax": 123000,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://karriere.zurzachcare.ch/job/bad-zurzach-spontanbewerbung-zurzach-care-ag-5330/1168242201",
+    "firstSeenAt": "2026-05-19T11:38:19.870Z"
+  },
+  {
+    "id": "zurzach-care-47de4a5951ff",
+    "slug": "stv-oberarztin-oberarzt-per-tirocinante-onkologische-e-visz-chirurgische-rehabilitation-80-zurzach-care-basel",
+    "title": "(Stv) Oberärztin/ Oberarzt für intern.-onkologische und visz.-chirurgische Rehabilitation 80 %",
+    "titleByLocale": {
+      "it": "(Vice) Medico/a senior per la riabilitazione internistico-oncologica e viscero-chirurgica 80 %",
+      "en": "(Deputy) Senior Physician for Internal Oncological and Viscosurgical Rehabilitation 80%",
+      "de": "(Stv) Oberärztin/ Oberarzt für intern.-onkologische und visz.-chirurgische Rehabilitation 80 %",
+      "fr": "(suppléant) Médecin-chef en rééducation oncologique et visco-chirurgicale interne 80 %"
+    },
+    "company": "ZURZACH Care",
+    "companyKey": "zurzach-care",
+    "location": "Basel",
+    "canton": "BS",
+    "addressLocality": "Basel",
+    "descriptionByLocale": {
+      "it": "Medicina con qualità. Lavorare con la qualità della vita.\n\nVuoi portare la tua esperienza clinica in un ambiente in cui la qualità, la collaborazione e la qualità della vita contano allo stesso modo? Valori orari di lavoro regolari senza notte, week-end o servizi di piketting, percorsi decisionali brevi e un team di famiglia? Allora non vediamo l'ora di incontrarti.\n\nNella nostra moderna clinica riabilitativa di Basilea, accompagniamo i pazienti a malattie chirurgiche interne, emato-oncologiche e viscerali nel loro ritorno alla vita quotidiana. Che tu stia già lavorando come medico senior o voglia fare il prossimo passo di carriera come medico senior aggiunto – con noi troverai un lavoro versatile con un sacco di responsabilità personale, spazio per la manovra e un team che tiene insieme.\n\nI tuoi compiti\n\n• Assistenza medica per i nostri pazienti in riabilitazione ospedaliera\n\n• Cura dei pazienti dopo la chirurgia viscerale e con malattie interne e oncologiche\n\n• Pianificazione e controllo dei singoli processi di riabilitazione in un team interdisciplinare\n\n• Sostegno e supplente del direttore medico\n\n• Supporto professionale e supervisione dei nostri medici assistenti\n\n• In caso di qualifiche adeguate, l'opportunità di rappresentare il medico principale\n\nLo porti con te.\n\n• Laurea medica con riconoscimento MEBEKO\n\n• Idealmente, un titolo specialistico Medicina Interna Generale o una formazione clinica comparabile\n\n• L'esperienza nella cura dei pazienti dopo la chirurgia viscerale è un grande vantaggio\n\n• Le domande dei medici senior vice alla ricerca del prossimo passo di carriera sono i benvenuti\n\n• Grazie alla collaborazione interdisciplinare, al senso di responsabilità e alla comunicazione aperta e apprezzata\n\nNon vedo l'ora.\n\n• Orario di lavoro fisso – orario libero programmato: Lavori esclusivamente in servizio diurno dal lunedì al venerdì. Nessun servizio di notte, week-end o vacanza – per un ottimo equilibrio tra vita lavorativa\n\n• Famiglia e gerarchie piatte: Siamo un team gestibile, ci sosteniamo e manteniamo una cooperazione aperta e semplice. Le idee sono benvenute e le decisioni vengono prese rapidamente\n\n• Medicina variata: La combinazione di riabilitazione chirurgica internastica, oncologica e viscerale vi offre un emozionante spettro medico e un sacco di scambio interdisciplinare\n\n• Luogo attraente di lavoro: Una moderna clinica di riabilitazione vi aspetta in una città attraente con un'alta qualità di vita e brevi distanze\n\nCondizioni di lavoro attraenti\n\n• Prestazioni previdenziali\n\n• Sostegno generoso all'istruzione e alla formazione\n\n• Ingresso gratuito e altri vantaggi nel Wellness-Terme FORTYSEVEN\n\nPorta con noi la tua esperienza e progetta la riabilitazione moderna – non vediamo l'ora della tua applicazione tramite il nostro strumento online.\n\nIl tuo partner di contatto\n\nDottor Med. Bernard Descœudres-Mathieu\n\nPrincipale medico Rehaklinik Basilea\n\nEmail: bernard.descoeudres-mathieu@zurzachcare.ch\n\nTelefono: +41 61 685 37 50",
+      "en": "Medicine with quality. Working with quality of life.\n\nDo you want to bring your clinical experience to an environment where quality, collaboration and quality of life count equally? Do you value regular working hours without night, weekend or piketting services, short decision paths and a family team? Then we look forward to meeting you.\n\nIn our modern rehabilitation clinic Basel, we accompany patients to internal, hemato-oncological and visceral surgical diseases on their way back to everyday life. Whether you are already working as a senior physician or would like to take the next career step as a deputy senior physician – with us you will find a versatile job with a lot of personal responsibility, room for manoeuvre and a team that holds together.\n\nYour tasks\n\n• Medical care for our patients in inpatient rehabilitation\n\n• Care of patients after visceral surgery as well as with internistic and oncological diseases\n\n• Planning and control of individual rehabilitation processes in an interdisciplinary team\n\n• Support and deputy of the medical director\n\n• Professional support and supervision of our assistant doctors\n\n• If suitable qualifications, the opportunity to represent the chief physician\n\nYou bring that with you\n\n• Medical degree with MEBEKO recognition\n\n• Ideally, a specialist title General Internal Medicine or a comparable clinical training\n\n• Experience in the care of patients after visceral surgery is a great advantage\n\n• Applications from deputy senior physicians looking for the next career step are welcome\n\n• Enjoying interdisciplinary collaboration, a sense of responsibility and open, appreciative communication\n\nYou can look forward to it.\n\n• Fixed working hours – scheduled free time: You work exclusively on day duty from Monday to Friday. No night, weekend or holiday services – for an excellent work-life balance\n\n• Family team & flat hierarchies: We are a manageable team, support each other and maintain an open, uncomplicated cooperation. Ideas are welcome and decisions are made quickly\n\n• Varied medicine: The combination of internistic, oncological and visceral surgical rehabilitation offers you an exciting medical spectrum and a lot of interdisciplinary exchange\n\n• Attractive place of work: A modern rehabilitation clinic awaits you in an attractive city with a high quality of life and short distances\n\nAttractive employment conditions\n\n• Above-average social security benefits\n\n• Generous support for education and training\n\n• Free admission as well as other benefits in the Wellness-Therme FORTYSEVEN\n\nBring your experience and design modern rehabilitation with us – we look forward to your application via our online tool.\n\nYour contact partner\n\nDr med. Bernard Descœudres-Mathieu\n\nChief physician Rehaklinik Basel\n\nEmail: bernard.descoeudres-mathieu@zurzachcare.ch\n\nTelephone: +41 61 685 37 50",
+      "de": "Medizin mit Qualität. Arbeiten mit Lebensqualität.\n\nDu möchtest deine klinische Erfahrung in einem Umfeld einbringen, in dem Qualität, Zusammenarbeit und Lebensqualität gleichermassen zählen? Du schätzt geregelte Arbeitszeiten ohne Nacht-, Wochenend- oder Pikettdienste, kurze Entscheidungswege und ein familiäres Team? Dann freuen wir uns darauf, dich kennenzulernen.\n\nIn unserer modernen Rehaklinik Basel begleiten wir Patientinnen und Patienten nach internistischen, hämato-onkologischen und viszeralchirurgischen Erkrankungen auf ihrem Weg zurück in den Alltag. Ob du bereits als Oberärztin oder Oberarzt tätig bist oder als stellvertretende Oberärztin bzw. stellvertretender Oberarzt den nächsten Karriereschritt machen möchtest – bei uns findest du eine vielseitige Tätigkeit mit viel Eigenverantwortung, Gestaltungsspielraum und einem Team, das zusammenhält.\n\nDeine Aufgaben\n\n• Ärztliche Betreuung unserer Patientinnen und Patienten in der stationären Rehabilitation\n\n• Betreuung von Patientinnen und Patienten nach viszeralchirurgischen Eingriffen sowie mit internistischen und onkologischen Erkrankungen\n\n• Planung und Steuerung individueller Rehabilitationsprozesse im interdisziplinären Team\n\n• Unterstützung und Stellvertretung der kaderärztlichen Leitung\n\n• Fachliche Begleitung und Supervision unserer Assistenzärztinnen und Assistenzärzte\n\n• Bei passenden Qualifikationen die Möglichkeit zur Stellvertretung des Chefarztes\n\nDas bringst du mit\n\n• Abgeschlossenes Medizinstudium mit MEBEKO-Anerkennung\n\n• Idealerweise einen Facharzttitel Allgemeine Innere Medizin oder eine vergleichbare klinische Weiterbildung\n\n• Erfahrung in der Betreuung von Patientinnen und Patienten nach viszeralchirurgischen Eingriffen ist ein grosser Vorteil\n\n• Bewerbungen von stellvertretenden Oberärztinnen und Oberärzten, die den nächsten Karriereschritt suchen, sind herzlich willkommen\n\n• Freude an interdisziplinärer Zusammenarbeit, Verantwortungsbewusstsein und eine offene, wertschätzende Kommunikation\n\nDarauf kannst du dich freuen\n\n• Feste Arbeitszeiten – planbare Freizeit: Du arbeitest ausschliesslich im Tagdienst von Montag bis Freitag. Keine Nacht-, Wochenend- oder Feiertagsdienste – für eine ausgezeichnete Work-Life-Balance\n\n• Familiäres Team & flache Hierarchien: Wir sind ein überschaubares Team, unterstützen uns gegenseitig und pflegen eine offene, unkomplizierte Zusammenarbeit. Ideen sind willkommen und Entscheidungen werden schnell getroffen\n\n• Abwechslungsreiche Medizin: Die Kombination aus internistischer, onkologischer und viszeralchirurgischer Rehabilitation bietet dir ein spannendes medizinisches Spektrum und viel interdisziplinären Austausch\n\n• Attraktiver Arbeitsort: Dich erwartet eine moderne Rehaklinik in einer attraktiven Stadt mit hoher Lebensqualität und kurzen Wegen\n\nAttraktive Anstellungsbedingungen\n\n• Überdurchschnittliche Sozialversicherungsleistungen\n\n• Grosszügige Unterstützung bei Aus- und Weiterbildungen\n\n• Kostenloser Eintritt sowie weitere Vergünstigungen in der Wellness-Therme FORTYSEVEN\n\nBring deine Erfahrung ein und gestalte mit uns moderne Rehabilitation – wir freuen uns auf deine Bewerbung über unser Onlinetool.\n\nDein Ansp rechpartner\n\nDr. med. Bernard Descœudres-Mathieu\n\nChefarzt Rehaklinik Basel\n\nE-Mail: bernard.descoeudres-mathieu@zurzachcare.ch\n\nTelefon: +41 61 685 37 50",
+      "fr": "Médecine de qualité. Travailler avec la qualité de vie.\n\nVoulez-vous apporter votre expérience clinique à un environnement où la qualité, la collaboration et la qualité de vie comptent également? Appréciez-vous des heures de travail régulières sans services de nuit, de week-end ou de piquetage, des chemins de décision courts et une équipe familiale? Alors nous avons hâte de vous rencontrer.\n\nDans notre clinique de réadaptation moderne Bâle, nous accompagnons les patients à des maladies chirurgicales internes, hématologiques et viscérales sur le chemin du retour à la vie quotidienne. Que vous travailliez déjà en tant que médecin senior ou que vous souhaitiez faire l'étape suivante en tant que médecin senior adjoint – avec nous, vous trouverez un emploi polyvalent avec beaucoup de responsabilité personnelle, de marge de manoeuvre et une équipe qui tient ensemble.\n\nVos tâches\n\n• Soins médicaux pour nos patients hospitalisés\n\n• Soins aux patients après une chirurgie viscérale ainsi qu'avec des maladies internologiques et oncologiques\n\n• Planification et contrôle des processus individuels de réadaptation dans une équipe interdisciplinaire\n\n• Soutien et adjoint du directeur médical\n\n• Soutien professionnel et supervision de nos médecins adjoints\n\n• Si les qualifications sont appropriées, la possibilité de représenter le médecin en chef\n\nApporte ça avec toi.\n\n• Diplôme médical avec reconnaissance MEBEKO\n\n• Idéalement, un titre de spécialiste en médecine interne générale ou une formation clinique comparable\n\n• L'expérience des soins aux patients après une chirurgie viscérale est un grand avantage\n\n• Les candidatures de médecins cadres adjoints à la recherche de la prochaine étape de carrière sont les bienvenues\n\n• Profitez d'une collaboration interdisciplinaire, d'un sens des responsabilités et d'une communication ouverte et reconnaissante\n\nVous pouvez attendre avec impatience.\n\n• Heures de travail fixes – temps libre programmé: Vous travaillez exclusivement en service de jour du lundi au vendredi. Pas de services de nuit, de week-end ou de vacances – pour un excellent équilibre travail-vie personnelle\n\n• Équipe familiale & hiérarchies plates: Nous sommes une équipe gérable, nous soutenons mutuellement et maintenons une coopération ouverte et simple. Les idées sont les bienvenues et les décisions sont prises rapidement\n\n• Médecine variée: La combinaison de la réadaptation chirurgicale interniste, oncologique et viscérale vous offre un spectre médical passionnant et beaucoup d'échanges interdisciplinaires\n\n• Lieu de travail attrayant: Une clinique de réadaptation moderne vous attend dans une ville attrayante avec une qualité de vie élevée et de courtes distances\n\nConditions d'emploi attrayantes\n\n• Prestations de sécurité sociale supérieures à la moyenne\n\n• Soutien généreux à l'éducation et à la formation\n\n• Entrée gratuite et autres avantages dans le Wellness-Therme FORTYSEVEN\n\nApportez votre expérience et conception de la réhabilitation moderne avec nous – nous attendons avec impatience votre application via notre outil en ligne.\n\nVotre partenaire de contact\n\nDr Med. Bernard Descœudres-Mathieu\n\nMédecin en chef Rehaklinik Basel\n\nCourriel: bernard.descoeudres-mathieu@zurzachcare.ch\n\nTéléphone: +41 61 685 37 50"
+    },
+    "slugByLocale": {
+      "it": "stv-oberarztin-oberarzt-per-tirocinante-onkologische-e-visz-chirurgische-rehabilitation-80-zurzach-care-basel",
+      "en": "stv-senior-physician-for-internal-oncological-and-surgical-rehabilitation-80-zurzach-care-basel",
+      "de": "stv-oberarztin-oberarzt-fur-intern-onkologische-und-visz-chirurgische-rehabilitation-80",
+      "fr": "suppleant-medecin-chef-en-reeducation-oncologique-et-visco-chirurgicale-interne-80-zurzach-care-basel"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-12-18T01:05:32.090Z",
+    "previousSlugs": [
+      "stv-oberarztin-oberarzt-fur-intern-onkologische-und-visz-chirurgische-rehabilitation-80",
+      "stv-oberarztin-oberarzt-per-tirocinante-onkologische-e-chirurgische-fruh-rehabilitation-80-zurzach-care-basel",
+      "stv-oberarztin-oberarzt-fur-intern-onkologische-und-chirurgische-fruh-rehabilitation-80",
+      "stv-senior-physician-for-internal-oncological-and-surgical-early-rehabilitation-80-zurzach-care-basel",
+      "oberarztin-oberarzt-fur-allgemeine-innere-medizin-80-tagdienst-zurzach-care-basel"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "stv-oberarztin-oberarzt-fur-intern-onkologische-und-visz-chirurgische-rehabilitation-80",
+        "stv-oberarztin-oberarzt-per-tirocinante-onkologische-e-chirurgische-fruh-rehabilitation-80-zurzach-care-basel",
+        "stv-oberarztin-oberarzt-fur-intern-onkologische-und-chirurgische-fruh-rehabilitation-80",
+        "stv-senior-physician-for-internal-oncological-and-surgical-early-rehabilitation-80-zurzach-care-basel",
+        "oberarztin-oberarzt-fur-allgemeine-innere-medizin-80-tagdienst-zurzach-care-basel"
+      ],
+      "en": [
+        "stv-oberarztin-oberarzt-fur-intern-onkologische-und-visz-chirurgische-rehabilitation-80",
+        "stv-senior-physician-for-internal-oncological-and-surgical-early-rehabilitation-80-zurzach-care-basel"
+      ],
+      "de": [
+        "oberarztin-oberarzt-fur-allgemeine-innere-medizin-80-tagdienst-zurzach-care-basel"
+      ],
+      "fr": [
+        "stv-oberarztin-oberarzt-fur-intern-onkologische-und-chirurgische-fruh-rehabilitation-80",
+        "stv-oberarztin-oberarzt-fur-intern-onkologische-und-visz-chirurgische-rehabilitation-80"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "stv-oberarztin-oberarzt-fur-intern-onkologische-und-visz-chirurgische-rehabilitation-80": "BS",
+        "stv-oberarztin-oberarzt-per-tirocinante-onkologische-e-chirurgische-fruh-rehabilitation-80-zurzach-care-basel": "BS",
+        "stv-oberarztin-oberarzt-fur-intern-onkologische-und-chirurgische-fruh-rehabilitation-80": "BS",
+        "stv-senior-physician-for-internal-oncological-and-surgical-early-rehabilitation-80-zurzach-care-basel": "BS",
+        "oberarztin-oberarzt-fur-allgemeine-innere-medizin-80-tagdienst-zurzach-care-basel": "BS"
+      },
+      "en": {
+        "stv-oberarztin-oberarzt-fur-intern-onkologische-und-visz-chirurgische-rehabilitation-80": "BS",
+        "stv-senior-physician-for-internal-oncological-and-surgical-early-rehabilitation-80-zurzach-care-basel": "BS"
+      },
+      "de": {
+        "oberarztin-oberarzt-fur-allgemeine-innere-medizin-80-tagdienst-zurzach-care-basel": "BS"
+      },
+      "fr": {
+        "stv-oberarztin-oberarzt-fur-intern-onkologische-und-chirurgische-fruh-rehabilitation-80": "BS",
+        "stv-oberarztin-oberarzt-fur-intern-onkologische-und-visz-chirurgische-rehabilitation-80": "BS"
+      }
+    },
+    "postalCode": "4001",
+    "streetAddress": "Basel",
+    "salaryMin": 63200,
+    "salaryMax": 88400,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://karriere.zurzachcare.ch/job/basel-%28stv%29-ober%c3%a4rztin-oberarzt-f%c3%bcr-intern_-onkologische-und-visz_-chirurgische-rehabilitation-80-bs-4058/1414588233",
+    "firstSeenAt": "2026-07-14T10:53:33.662Z"
+  },
+  {
+    "id": "zurzach-care-2e0e1f90c0ca",
+    "slug": "apprendistato-fachfrau-fachmann-gesundheit-fage-cfc-start-2027-baden-zurzach-care-baden",
+    "title": "Lehrstelle Fachfrau / Fachmann Gesundheit (FaGe) EFZ - Start 2027 - Baden",
+    "titleByLocale": {
+      "it": "Apprendistato Professional Health (FaGe) EFZ - Start 2027 - Baden",
+      "en": "Apprenticeship Professional Health (FaGe) EFZ - Start 2027 - Baden",
+      "de": "Lehrstelle Fachfrau / Fachmann Gesundheit (FaGe) EFZ - Start 2027 - Baden",
+      "fr": "Apprenticeship Professional Health (FaGe) EFZ - Début 2027 - Baden"
+    },
+    "company": "ZURZACH Care",
+    "companyKey": "zurzach-care",
+    "location": "Baden",
+    "canton": "AG",
+    "addressLocality": "Baden",
+    "descriptionByLocale": {
+      "it": "Stai cercando un'educazione significativa con un futuro? Allora hai proprio ragione con noi! ZURZ Care vi offre dall'estate 2027 un apprendistato emozionante e vario per la salute specialistica EFZ. Questo è ciò che vi aspetta nell'insegnamento.\n• Una formazione di base versatile in un ambiente professionale\n• Un team motivato che ti supporta e ti promuove\n• Indagine su varie aree di cura e attività\n• Eccitanti opportunità di apprendimento fin dall'inizio\n• Una professione in cui si può fare la differenza ogni giorno Il tuo profilo\n• Motivazione: Vuoi lavorare con persone che hanno bisogno di sostegno\n• Personalità: Lei porta lavoro di squadra, resilienza, flessibilità e una buona potenza di osservazione. Ti piace anche imparare\n• Laurea scolastica: almeno una scuola secondaria laurea B e una 4,5 come media\n• Lingue: Hai una buona conoscenza del tedesco (B2) Documenti di richiesta\n• Lettera di applicazione\n• CVC\n• Certificati scolastici\n• Rapporti di prova, se disponibili\n• Test di Multicheck Salute e Sociale o Interlocking Questo è ciò che vi offriamo\n• Istruzione e promozione: Durante la vostra formazione, beneficiare del supporto e del supporto del nostro team di istruzione dedicato per completare con successo la vostra formazione\n• Clima di lavoro stimolante e collegiale: Lavorare in un team di supporto e di apprezzamento che lavora insieme per la migliore cura possibile dei pazienti\n• Sconti: Utilizzare sconti da vari partner, come grossisti, farmacie e la nostra appartenenza a Benefit@work\n• Ingresso gratuito: Godetevi l'ingresso gratuito e altri vantaggi presso il centro benessere FORTYSEVEN. Non vediamo l'ora della tua applicazione online! Persona di contatto Martin Selb Formazione professionale Email: martin.selb@zurzachcare.ch Telefono: +41 56 269 53 01 Pensum:",
+      "en": "Are you looking for a meaningful education with a future? Then you are exactly right with us! ZURZACH Care offers you from summer 2027 an exciting and varied apprenticeship to the specialist health EFZ. This is what awaits you in teaching.\n• A versatile basic education in a professional environment\n• A motivated team that supports and promotes you\n• Insight into various care areas and activities\n• Exciting learning opportunities from the beginning\n• A profession where you can make a difference every day Your profile\n• Motivation: You want to work with people who need support\n• Personality: You bring teamwork, resilience, flexibility and a good power of observation. You also enjoy learning\n• School graduation : At least one secondary school graduation B and a 4.5 as an average grade\n• Languages : You have a good knowledge of German (B2) Your application documents\n• Letter of application\n• CVC\n• School certificates\n• Test reports, if available\n• Multicheck Health and Social or Interlocking Test This is what we offer you\n• Education & Promotion: During your education, benefit from the support and support of our dedicated education team to successfully complete your education\n• Inspiring and collegial work climate: Work in a supportive and appreciative team that works together for the best possible patient care\n• Discounts: Use discounts from various partners, such as wholesalers, pharmacies and our membership of Benefit@work\n• Free admission: Enjoy free admission and other benefits at the FORTYSEVEN spa. We look forward to your online application! Contact person Martin Selb Training responsible nursing Email: martin.selb@zurzachcare.ch Telephone: +41 56 269 53 01 Pensum:",
+      "de": "Du suchst eine sinnvolle Ausbildung mit Zukunft?\n\nDann bist du bei uns genau richtig! ZURZACH Care bietet dir ab Sommer 2027 eine spannende und abwechslungsreiche Lehrstelle zur Fachfrau / zum Fachmann Gesundheit EFZ.\n\nDas erwartet dich in der Lehre\n\n• Eine vielseitige Grundausbildung in einem professionellen Umfeld\n\n• Ein motiviertes Team, das dich unterstützt und fördert\n\n• Einblick in verschiedene Pflegebereiche und Tätigkeiten\n\n• Spannende Lernmöglichkeiten von Anfang an\n\n• Ein Beruf, indem du täglich etwas bewirken kannst\n\nDein Profil\n\n• Motivation : Du möchtest mit Menschen zusammenarbeiten, welche auf Unterstützung angewiesen sind\n\n• Persönlichkeit : Du bringst Teamfähigkeit, Belastbarkeit, Flexibilität und eine gute Beobachtungsgabe mit. Zudem hast du Freude am Lernen\n\n• Schulabschluss : Mindestens einen Sekundarschulabschluss B und eine 4.5 als Durchschnittsnote\n\n• Sprachen : Du bringst gute Kenntnisse in Deutsch (B2) mit\n\nDeine Bewerbungsunterlagen\n\n• Bewerbungsschreiben\n\n• Lebenslauf\n\n• Schulzeugnisse\n\n• Schnupperberichte, sofern vorhanden\n\n• Multicheck Gesundheit und Soziales oder Stellwerktest\n\nDas bieten wir dir\n\n• Bildung & Förderung: Profitiere während deiner Ausbildung von der Betreuung und Förderung unseres engagierten Bildungsteams, um deine Ausbildung erfolgreich abzuschliessen\n\n• Inspirierendes und kollegiales Arbeitsklima: Arbeite in einem unterstützenden und wertschätzenden Team, das sich gemeinsam für die bestmögliche Patientenversorgung einsetzt\n\n• Rabatte: Nutze Rabatte bei diversen Partnern, wie Grosshändlern, Apotheken sowie unsere Mitgliedschaft bei Benefit@work\n\n• Kostenloser Eintritt: Geniesse kostenlosen Eintritt und weitere Vergünstigungen in der Wellness-Therme FORTYSEVEN\n\nWir freuen uns auf deine Onlinebewerbung!\n\nAnsprechperson\n\nMartin Selb\n\nAusbildungsverantwortlicher Pflege\n\nE-Mail: martin.selb@zurzachcare.ch\n\nTelefon: +41 56 269 53 01",
+      "fr": "Vous cherchez une éducation significative avec un avenir? Alors tu as raison avec nous ! ZURZACH Care vous offre de l'été 2027 un apprentissage passionnant et varié au spécialiste de la santé EFZ. C'est ce qui vous attend dans l'enseignement.\n• Une éducation de base polyvalente dans un environnement professionnel\n• Une équipe motivée qui vous soutient et vous promeut\n• Aperçu des différents domaines et activités de soins\n• Des possibilités d'apprentissage passionnantes dès le début\n• Une profession où on peut faire la différence tous les jours Votre profil\n• Motivation: Vous voulez travailler avec des personnes qui ont besoin d'aide\n• Personnalité: Vous apportez travail d'équipe, résilience, flexibilité et un bon pouvoir d'observation. Vous aimez aussi apprendre\n• Diplôme d'études secondaires : Au moins un diplôme d'études secondaires B et un 4,5 en moyenne\n• Langues : Vous avez une bonne connaissance de l'allemand (B2) Vos documents de candidature\n• Lettre de demande\n• CVC\n• Certificats scolaires\n• Procès-verbaux d ' essai, si disponibles\n• Multivérifier le test de santé et social ou de verrouillage C'est ce que nous vous offrons.\n• Éducation et promotion: Pendant votre éducation, profitez du soutien et du soutien de notre équipe éducative dédiée pour réussir votre éducation\n• Climat de travail inspirant et collégial : travailler dans une équipe de soutien et d'appréciation qui travaille ensemble pour les meilleurs soins possibles\n• Réductions: Utilisez les réductions de différents partenaires, tels que les grossistes, les pharmacies et notre adhésion à Benefit@work\n• Entrée gratuite: Profitez de l'admission gratuite et d'autres avantages au spa FORTYSEVEN. Nous nous réjouissons de votre candidature en ligne! Personne à contacter Martin Selb Formation des infirmières responsables Courriel: martin.selb@zurzachcare.ch Téléphone: +41 56 269 53 01 Un stylo :"
+    },
+    "slugByLocale": {
+      "it": "apprendistato-fachfrau-fachmann-gesundheit-fage-cfc-start-2027-baden-zurzach-care-baden",
+      "en": "apprenticeship-professional-health-fage-efz-start-2027-baden-zurzach-care-baden",
+      "de": "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-zurzach-care-baden",
+      "fr": "apprenticeship-professional-health-fage-efz-debut-2027-baden-zurzach-care-baden"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-12-18T01:05:32.089Z",
+    "previousSlugs": [
+      "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-zurzach-care-baden"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-zurzach-care-baden"
+      ],
+      "en": [
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-zurzach-care-baden"
+      ],
+      "fr": [
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-zurzach-care-baden"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-zurzach-care-baden": "AG"
+      },
+      "en": {
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-zurzach-care-baden": "AG"
+      },
+      "fr": {
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-zurzach-care-baden": "AG"
+      }
+    },
+    "postalCode": "5400",
+    "streetAddress": "Baden",
+    "salaryMin": 44500,
+    "salaryMax": 82500,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://karriere.zurzachcare.ch/job/baden-lehrstelle-fachfrau-fachmann-gesundheit-%28fage%29-efz-start-2027-baden-ag-5401/1410697833",
+    "firstSeenAt": "2026-07-02T12:28:27.317Z"
+  },
+  {
+    "id": "zurzach-care-561b9c43ebcd",
+    "slug": "medizinische-r-praxisassistent-in-mpa-labor-e-rontgen-50-zurzach-care-bad-zurzach",
+    "title": "Medizinische/r Praxisassistent/in (MPA) Labor und Röntgen 50 %",
+    "titleByLocale": {
+      "it": "Assistente di studio medico (MPA) Laboratorio e radiografia 50%",
+      "en": "Medical Practice Assistant (MPA) Laboratory and X-ray 50%",
+      "de": "Medizinische/r Praxisassistent/in (MPA) Labor und Röntgen 50 %",
+      "fr": "Assistant (e) médical (e) (MPA) Laboratoire et radiographie 50 %"
+    },
+    "company": "ZURZACH Care",
+    "companyKey": "zurzach-care",
+    "location": "Bad Zurzach",
+    "canton": "AG",
+    "addressLocality": "Bad Zurzach",
+    "descriptionByLocale": {
+      "it": "La riabilitazione di Bad Zurzach offre riabilitazione in tutti i luoghi in alto niveau medico. L'offerta di riabilitazione varia da neuro-logie a muscolo-scheletriche/rheumato-logie, cardio-logie a medicina del sonno (clinica per la medicina del sonno). Nel Centro Dolore Bad Zurzach, i trattamenti antidolorifici sono offerti nel quadro di programmi speciali che includono la diagnosi del dolore, il trattamento e la terapia.\n\nVi offriamo una variegata area di lavoro, un ambiente di lavoro moderno e interessanti ore di lavoro (Mo – Fr dalle 07:00 alle 16:30 – nessun servizio week-end).\n\nI tuoi compiti\n\n• Campionamento del sangue: si prende il controllo del prelievo giornaliero di sangue nelle stazioni e in laboratorio\n\n• Laboratorio: Lei è responsabile dell'analisi del sangue/urina (ematologia, chimica, sedimenti urinari e Regno Unito) incl. Responsabile dei controlli di qualità interni/esterni\n\n• Collaborazione: Lei lavora con un laboratorio esterno\n\n• ECG: si mette a riposo e 7 giorni ECG\n\n• Pianificazione: Pianifichi estrazioni di sangue e ECG s\n\n• Organizzazione: Si prende il controllo del servizio fatturazione in LIS (sistema informativo di laboratorio) e l'ordinazione e altri lavori di ufficio\n\n• X-ray: Lei esegue raggi X convenzionali e dosi-intensivi (estremità, toracico, spina dorsale, pelvi, fianchi, ecc.)\n\n• Gestione dei risultati: Invii le prescrizioni a raggi X agli istituti esterni e ai risultati delle importazioni nel CIS\n\nIl tuo profilo\n\n• Formazione: Formazione completa come assistente di pratica medica / assistente di pratica medica (MPA), obbligatoria con diploma di raggi X, possibilmente. Diploma per raggi X intensivi dosi già disponibili o la volontà di completarlo\n\n• Esperienza: Porti una buona esperienza nel campionamento del sangue, nel lavoro di laboratorio generale e nella creazione di ECG\n\n• Personalità: Porti responsabilità personale, pensiero orientato al processo e un atteggiamento empatico così come lavoro di squadra, resilienza e buone capacità di comunicazione\n\n• Conoscenza IT: La gestione sicura di MS Office e sistemi clinici comuni è una questione naturalmente per voi\n\n• Lingue: Buona conoscenza del tedesco\n\nCosa offriamo\n\n• Co-creazione: lavorare in un ambiente di lavoro moderno e partecipare attivamente\n\n• Ambiente di lavoro stimolante e collegiale: Lavorare in un team di supporto e di apprezzamento che lavora insieme per la migliore assistenza possibile ai pazienti\n\n• Prestazioni di sicurezza sociale sopra la media: beneficia di vantaggi sociali attraenti\n\n• Istruzione e formazione: quota generosa dei costi nell'istruzione e nella formazione\n\n• Sconti: Utilizzare sconti da vari partner, come grossisti, farmacie e la nostra appartenenza a Benefit@work\n\n• Ingresso gratuito: Godetevi l'ingresso gratuito e altri vantaggi presso il centro benessere FORTYSEVEN.\n\nNon vediamo l'ora della tua applicazione online!\n\nPersona di contatto\n\nDali Gogsadze-Fritz\nGruppo leader\nTelefono: +41 56 269 53 80\n\nEmail: dali.gogsadze@zurzachcare.ch",
+      "en": "The Bad Zurzach rehabilitation offers rehabilitation in all places on high medical niveau. The rehabilitation offer ranges from neuro-logie to musculoskeletal/rheumato-logie, cardio-logie to sleep medicine (clinic for sleep medicine). In the Pain Center Bad Zurzach, pain treatments are offered within the framework of special programs that include pain diagnosis, treatment and therapy.\n\nWe offer you a varied area of work, a modern working environment and attractive working hours (Mo – Fr from 07:00 – 16:30 – no weekend services).\n\nYour tasks\n\n• Blood sampling: You take over the daily blood sampling at the stations and in the laboratory\n\n• Laboratory: You are responsible for the analysis of blood/urine (hematology, chemistry, urine sediment and UK) incl. Responsible for internal/external quality controls\n\n• Collaboration: You work with an external laboratory\n\n• ECG: You put on rest and 7-day ECG’s\n\n• Planning: You plan blood draws and ECG s\n\n• Organization: You take over the service billing in the LIS (laboratory information system) and the ordering and other office work\n\n• X-ray: You perform conventional and dose-intensive X-rays (extremities, thoracic, spine, pelvis, hips, etc.)\n\n• Findings management: You send X-ray prescriptions to external institutes and import findings into the CIS\n\nYour profile\n\n• Training: Completed training as medical practice assistant / medical practice assistant (MPA), mandatory with X-ray diploma, possibly. Diploma for dose-intensive X-ray already available or the willingness to complete it\n\n• Experience: You bring good experience in blood sampling, general laboratory work and creation of ECGs\n\n• Personality: You bring personal responsibility, process-oriented thinking and an empathetic attitude as well as teamwork, resilience and good communication skills\n\n• IT knowledge: Safe handling of MS Office and common clinical systems is a matter of course for you\n\n• Languages: Good knowledge of German\n\nWhat we offer\n\n• Co-creation: Work in a modern working environment and actively participate\n\n• Inspiring and collegial working environment: Work in a supportive and appreciative team that works together for the best possible patient care\n\n• Above-average social security benefits: Benefit from attractive social security benefits\n\n• Education and training: generous share of costs in education and training\n\n• Discounts: Use discounts from various partners, such as wholesalers, pharmacies and our membership of Benefit@work\n\n• Free admission: Enjoy free admission and other perks at the FORTYSEVEN spa.\n\nWe look forward to your online application!\n\nContact person\n\nDali Gogsadze-Fritz\nGroup leader laboratory\nTelephone: +41 56 269 53 80\n\nEmail: dali.gogsadze@zurzachcare.ch",
+      "de": "Die Re­ha­kli­nik Bad Zurzach bie­tet Re­ha­bi­li­ta­ti­on in al­len Fa­cet­ten auf ho­hem me­di­zi­ni­schem Ni­veau. Das re­ha­bi­li­ta­ti­ve An­ge­bot reicht von Neu­ro­lo­gie über Mus­ku­los­ke­let­tal/​Rheu­ma­to­lo­gie, Kar­dio­lo­gie bis hin zur Schlaf­me­di­zin (Kli­nik für Schlaf­me­di­zin). Im Schmerz­zen­trum Bad Zurzach wer­den im Rah­men von Spe­zi­al­pro­gram­men Schmerz­be­hand­lun­gen an­ge­bo­ten, die Schmerz­dia­gnos­tik, -be­ra­tung und -the­ra­pie um­fas­sen.\n\nWir bieten dir ein abwechslungsreiches Aufgabengebiet, ein modernes Arbeitsumfeld und attraktive Arbeitszeiten (Mo – Fr von 07:00 – 16:30 Uhr - keine Wochenenddienste).\n\nDeine Aufgaben\n\n• Blutentnahme: Du übernimmst die täglichen Blutentnahmen auf den Stationen und im Labor\n\n• Labor: Du bist für die Analyse des Blutes/Urin (Hämatologie, Chemie, Urin Sediment und UK) inkl. Qualitätskontrollen intern/extern zuständig\n\n• Zusammenarbeit: Du arbeitest mit einem externen Labor zusammen\n\n• EKG: Du legst Ruhe-, und 7-Tage-EKG’s an\n\n• Planung: Du planst Blutentnahmen und EKG`s\n\n• Organisation: Du übernimmst die Leistungsabrechnung im LIS (Laborinformationssystem) und das Bestellwesen sowie weitere Büroarbeiten\n\n• Röntgen: Du führst konventionelle und dosisintensive Röntgenaufnahmen durch (Extremitäten, Thorax, Wirbelsäulen, Becken, Hüften usw.)\n\n• Befundmanagement: Du versendest Röntgenverordnungen an externe Institute und importierst Befunde ins KIS\n\nDein Profil\n\n• Ausbildung: Abgeschlossene Ausbildung als Medizinische Praxisassistentin / Medizinischer Praxisassistent (MPA), zwingend mit Röntgendiplom, evtl. Diplom für dosisintensives Röntgen bereits vorhanden oder die Bereitschaft, dieses noch zu absolvieren\n\n• Erfahrung: Du bringst gute Erfahrung in Blutentnahmen, allgemeinen Laborarbeiten und Anlegen von EKG`s mit\n\n• Persönlichkeit: Du bringst Eigenverantwortung, prozessorientiertes Denken und eine empathische Haltung sowie Teamfähigkeit, Belastbarkeit und gute Kommunikationsfähigkeiten mit\n\n• IT-Kenntnisse : Sicherer Umgang mit MS Office und gängigen Kliniksystemen ist für dich selbstverständlich\n\n• Sprachen: Gute Deutschkenntnisse\n\nWas wir bieten\n\n• Mitgestaltung: Wirke in einer modernen Arbeitsumgebung mit und bringe dich aktiv mit ein\n\n• Inspirierendes und kollegiales Arbeitsklima: Arbeite in einem unterstützenden und wertschätzenden Team, welches sich gemeinsam für die bestmögliche Patientenversorgung einsetzt\n\n• Überdurchschnittliche Sozialversicherungsleistungen: Profitiere von attraktiven Sozialversicherungsleistungen\n\n• Aus- und Weiterbildung: Grosszügige Kostenbeteiligung an Aus- und Weiterbildungen\n\n• Rabatte: Nutze Rabatte bei diversen Partnern, wie Grosshändlern, Apotheken sowie unsere Mitgliedschaft bei Benefit@work\n\n• Kostenloser Eintritt: Geniesse kostenlosen Eintritt und weitere Vergünstigungen in der Wellness-Therme FORTYSEVEN\n\nWir freuen uns auf deine Onlinebewerbung!\n\nAnsprechpartnerin\n\nDali Gogsadze-Fritz\nGruppenleiterin Labor\nTelefon: +41 56 269 53 80\n\nE-Mail: dali.gogsadze@zurzachcare.ch",
+      "fr": "La réhabilitation Bad Zurzach offre une réhabilitation dans tous les endroits sur le niveau médical élevé. L'offre de réadaptation va de neuro-logie à musculosquelettique/rhumato-logie, cardio-logie à la médecine du sommeil (clinique pour la médecine du sommeil). Dans le centre de douleur Bad Zurzach, les traitements de la douleur sont offerts dans le cadre de programmes spéciaux qui incluent le diagnostic de la douleur, le traitement et la thérapie.\n\nNous vous offrons un espace de travail varié, un environnement de travail moderne et des horaires de travail attrayants (Mo – Fr de 07:00 – 16:30 – pas de services du week-end).\n\nVos tâches\n\n• Prélèvement de sang: Vous prenez en charge le prélèvement de sang quotidien aux stations et au laboratoire\n\n• Laboratoire: Vous êtes responsable de l'analyse du sang/urine (hématologie, chimie, sédiment urinaire et UK) y compris. Responsable des contrôles de qualité internes/externes\n\n• Collaboration: Vous travaillez avec un laboratoire externe\n\n• ECG: Vous mettez le repos et 7 jours ECG\n\n• Planification: Vous prévoyez des prélèvements de sang et ECG s\n\n• Organisation : Vous prenez en charge la facturation du service dans le SIL (système d'information du laboratoire) et les commandes et autres travaux de bureau\n\n• Rayons X: Vous effectuez des rayons X conventionnels et à forte intensité de dose (extrémités, thoracique, colonne vertébrale, bassin, hanches, etc.)\n\n• Gestion des résultats : Vous envoyez des ordonnances de radiographie à des instituts externes et importez des résultats dans le SIC\n\nVotre profil\n\n• Formation : Formation terminée en tant qu'assistant de pratique médicale / assistant de pratique médicale (MPA), obligatoire avec diplôme de radiographie, éventuellement. Diplôme pour radiographie à forte dose déjà disponible ou la volonté de le compléter\n\n• Expérience: Vous apportez une bonne expérience dans l'échantillonnage sanguin, le travail de laboratoire général et la création d'ECG\n\n• Personnalité: Vous apportez la responsabilité personnelle, la pensée orientée processus et une attitude empathique ainsi que le travail d'équipe, la résilience et de bonnes compétences en communication\n\n• Connaissance de la TI : La gestion sécuritaire du bureau de la SP et des systèmes cliniques communs est une question bien sûr pour vous\n\n• Langues: Bonne connaissance de l'allemand\n\nCe que nous offrons\n\n• Co-création : travailler dans un environnement de travail moderne et participer activement\n\n• Environnement de travail inspirant et collégial : travailler dans une équipe de soutien et d'appréciation qui travaille ensemble pour les meilleurs soins possibles\n\n• Prestations de sécurité sociale supérieures à la moyenne: Prestations de sécurité sociale attrayantes\n\n• Éducation et formation: une part généreuse des coûts de l'éducation et de la formation\n\n• Réductions: Utilisez les réductions de divers partenaires, tels que les grossistes, les pharmacies et notre adhésion à Benefit@work\n\n• Entrée gratuite: Profitez de l'entrée gratuite et d'autres avantages au spa FORTYSEVEN.\n\nNous nous réjouissons de votre candidature en ligne!\n\nPersonne à contacter\n\nDali Gogsadze-Fritz\nLaboratoire chef de groupe\nTéléphone: +41 56 269 53 80\n\nCourriel: dali.gogsadze@zurzachcare.ch"
+    },
+    "slugByLocale": {
+      "it": "medizinische-r-praxisassistent-in-mpa-labor-e-rontgen-50-zurzach-care-bad-zurzach",
+      "en": "medical-practice-assistant-mpa-laboratory-and-x-ray-50-zurzach-care-bad-zurzach",
+      "de": "medizinische-r-praxisassistent-in-mpa-labor-und-rontgen-50-zurzach-care-bad-zurzach",
+      "fr": "assistant-e-medical-e-mpa-laboratoire-et-radiographie-50-zurzach-care-bad-zurzach"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-12-18T01:05:32.089Z",
+    "previousSlugs": [
+      "medizinische-r-praxisassistent-in-mpa-labor-und-rontgen-50-zurzach-care-bad-zurzach"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "medizinische-r-praxisassistent-in-mpa-labor-und-rontgen-50-zurzach-care-bad-zurzach"
+      ],
+      "en": [
+        "medizinische-r-praxisassistent-in-mpa-labor-und-rontgen-50-zurzach-care-bad-zurzach"
+      ],
+      "fr": [
+        "medizinische-r-praxisassistent-in-mpa-labor-und-rontgen-50-zurzach-care-bad-zurzach"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "medizinische-r-praxisassistent-in-mpa-labor-und-rontgen-50-zurzach-care-bad-zurzach": "AG"
+      },
+      "en": {
+        "medizinische-r-praxisassistent-in-mpa-labor-und-rontgen-50-zurzach-care-bad-zurzach": "AG"
+      },
+      "fr": {
+        "medizinische-r-praxisassistent-in-mpa-labor-und-rontgen-50-zurzach-care-bad-zurzach": "AG"
+      }
+    },
+    "postalCode": "5330",
+    "streetAddress": "Quellenstrasse 34",
+    "salaryMin": 44000,
+    "salaryMax": 61500,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://karriere.zurzachcare.ch/job/bad-zurzach-medizinischer-praxisassistentin-%28mpa%29-labor-und-r%c3%b6ntgen-50-ag-5330/1443581533",
+    "firstSeenAt": "2026-10-02T09:15:19.105Z"
+  },
+  {
+    "id": "zurzach-care-677f4d47de4e",
+    "slug": "apprendistato-fachfrau-fachmann-gesundheit-fage-cfc-start-2027-bad-zurzach-care-bad-zurzach",
+    "title": "Lehrstelle Fachfrau / Fachmann Gesundheit (FaGe) EFZ - Start 2027 - Bad Zurzach",
+    "titleByLocale": {
+      "it": "Specialista dell'apprendistato / specialista della salute (FaGe) EFZ - Start 2027 - Bad Zurzach",
+      "en": "Apprenticeship specialist / health specialist (FaGe) EFZ - Start 2027 - Bad Zurzach",
+      "de": "Lehrstelle Fachfrau / Fachmann Gesundheit (FaGe) EFZ - Start 2027 - Bad Zurzach",
+      "fr": "Spécialiste de l'apprentissage / spécialiste de la santé (FaGe) EFZ - Début 2027 - Bad Zurzach"
+    },
+    "company": "ZURZACH Care",
+    "companyKey": "zurzach-care",
+    "location": "Bad Zurzach",
+    "canton": "AG",
+    "addressLocality": "Bad Zurzach",
+    "descriptionByLocale": {
+      "it": "Stai cercando un'educazione significativa con un futuro? Allora hai proprio ragione con noi! ZURZ Care vi offre dall'estate 2027 un apprendistato emozionante e vario per la salute specialistica EFZ. Questo è ciò che vi aspetta nell'insegnamento.\n• Una formazione di base versatile in un ambiente professionale\n• Un team motivato che ti supporta e ti promuove\n• Indagine su varie aree di cura e attività\n• Eccitanti opportunità di apprendimento fin dall'inizio\n• Una professione in cui si può fare la differenza ogni giorno Il tuo profilo\n• Motivazione: Vuoi lavorare con persone che hanno bisogno di sostegno\n• Personalità: Lei porta lavoro di squadra, resilienza, flessibilità e una buona potenza di osservazione. Ti piace anche imparare\n• Laurea scolastica: almeno una scuola secondaria laurea B e una 4,5 come media\n• Lingue: Hai una buona conoscenza del tedesco (B2) Documenti di richiesta\n• Lettera di applicazione\n• CVC\n• Certificati scolastici\n• Rapporti di prova, se disponibili\n• Test di Multicheck Salute e Sociale o Interlocking Questo è ciò che vi offriamo\n• Istruzione e promozione: Durante la vostra formazione, beneficiare del supporto e del supporto del nostro team di istruzione dedicato per completare con successo la vostra formazione\n• Clima di lavoro stimolante e collegiale: Lavorare in un team di supporto e di apprezzamento che lavora insieme per la migliore cura possibile dei pazienti\n• Sconti: Utilizzare sconti da vari partner, come grossisti, farmacie e la nostra appartenenza a Benefit@work\n• Ingresso gratuito: Godetevi l'ingresso gratuito e altri vantaggi presso il centro benessere FORTYSEVEN. Non vediamo l'ora della tua applicazione online! Persona di contatto Martin Selb Formazione professionale Email: martin.selb@zurzachcare.ch Telefono: +41 56 269 53 01 Pensum:",
+      "en": "Are you looking for a meaningful education with a future? Then you are exactly right with us! ZURZACH Care offers you from summer 2027 an exciting and varied apprenticeship to the specialist health EFZ. This is what awaits you in teaching.\n• A versatile basic education in a professional environment\n• A motivated team that supports and promotes you\n• Insight into various care areas and activities\n• Exciting learning opportunities from the beginning\n• A profession where you can make a difference every day Your profile\n• Motivation: You want to work with people who need support\n• Personality: You bring teamwork, resilience, flexibility and a good power of observation. You also enjoy learning\n• School graduation : At least one secondary school graduation B and a 4.5 as an average grade\n• Languages : You have a good knowledge of German (B2) Your application documents\n• Letter of application\n• CVC\n• School certificates\n• Test reports, if available\n• Multicheck Health and Social or Interlocking Test This is what we offer you\n• Education & Promotion: During your education, benefit from the support and support of our dedicated education team to successfully complete your education\n• Inspiring and collegial work climate: Work in a supportive and appreciative team that works together for the best possible patient care\n• Discounts: Use discounts from various partners, such as wholesalers, pharmacies and our membership of Benefit@work\n• Free admission: Enjoy free admission and other benefits at the FORTYSEVEN spa. We look forward to your online application! Contact person Martin Selb Training responsible nursing Email: martin.selb@zurzachcare.ch Telephone: +41 56 269 53 01 Pensum:",
+      "de": "Du suchst eine sinnvolle Ausbildung mit Zukunft?\n\nDann bist du bei uns genau richtig! ZURZACH Care bietet dir ab Sommer 2027 eine spannende und abwechslungsreiche Lehrstelle zur Fachfrau / zum Fachmann Gesundheit EFZ.\n\nDas erwartet dich in der Lehre\n\n• Eine vielseitige Grundausbildung in einem professionellen Umfeld\n\n• Ein motiviertes Team, das dich unterstützt und fördert\n\n• Einblick in verschiedene Pflegebereiche und Tätigkeiten\n\n• Spannende Lernmöglichkeiten von Anfang an\n\n• Ein Beruf, indem du täglich etwas bewirken kannst\n\nDein Profil\n\n• Motivation : Du möchtest mit Menschen zusammenarbeiten, welche auf Unterstützung angewiesen sind\n\n• Persönlichkeit : Du bringst Teamfähigkeit, Belastbarkeit, Flexibilität und eine gute Beobachtungsgabe mit. Zudem hast du Freude am Lernen\n\n• Schulabschluss : Mindestens einen Sekundarschulabschluss B und eine 4.5 als Durchschnittsnote\n\n• Sprachen : Du bringst gute Kenntnisse in Deutsch (B2) mit\n\nDeine Bewerbungsunterlagen\n\n• Bewerbungsschreiben\n\n• Lebenslauf\n\n• Schulzeugnisse\n\n• Schnupperberichte, sofern vorhanden\n\n• Multicheck Gesundheit und Soziales oder Stellwerktest\n\nDas bieten wir dir\n\n• Bildung & Förderung: Profitiere während deiner Ausbildung von der Betreuung und Förderung unseres engagierten Bildungsteams, um deine Ausbildung erfolgreich abzuschliessen\n\n• Inspirierendes und kollegiales Arbeitsklima: Arbeite in einem unterstützenden und wertschätzenden Team, das sich gemeinsam für die bestmögliche Patientenversorgung einsetzt\n\n• Rabatte: Nutze Rabatte bei diversen Partnern, wie Grosshändlern, Apotheken sowie unsere Mitgliedschaft bei Benefit@work\n\n• Kostenloser Eintritt: Geniesse kostenlosen Eintritt und weitere Vergünstigungen in der Wellness-Therme FORTYSEVEN\n\nWir freuen uns auf deine Onlinebewerbung!\n\nAnsprechperson\n\nMartin Selb\n\nAusbildungsverantwortlicher Pflege\n\nE-Mail: martin.selb@zurzachcare.ch\n\nTelefon: +41 56 269 53 01",
+      "fr": "Vous cherchez une éducation significative avec un avenir? Alors tu as raison avec nous ! ZURZACH Care vous offre de l'été 2027 un apprentissage passionnant et varié au spécialiste de la santé EFZ. C'est ce qui vous attend dans l'enseignement.\n• Une éducation de base polyvalente dans un environnement professionnel\n• Une équipe motivée qui vous soutient et vous promeut\n• Aperçu des différents domaines et activités de soins\n• Des possibilités d'apprentissage passionnantes dès le début\n• Une profession où on peut faire la différence tous les jours Votre profil\n• Motivation: Vous voulez travailler avec des personnes qui ont besoin d'aide\n• Personnalité: Vous apportez travail d'équipe, résilience, flexibilité et un bon pouvoir d'observation. Vous aimez aussi apprendre\n• Diplôme d'études secondaires : Au moins un diplôme d'études secondaires B et un 4,5 en moyenne\n• Langues : Vous avez une bonne connaissance de l'allemand (B2) Vos documents de candidature\n• Lettre de demande\n• CVC\n• Certificats scolaires\n• Procès-verbaux d ' essai, si disponibles\n• Multivérifier le test de santé et social ou de verrouillage C'est ce que nous vous offrons.\n• Éducation et promotion: Pendant votre éducation, profitez du soutien et du soutien de notre équipe éducative dédiée pour réussir votre éducation\n• Climat de travail inspirant et collégial : travailler dans une équipe de soutien et d'appréciation qui travaille ensemble pour les meilleurs soins possibles\n• Réductions: Utilisez les réductions de différents partenaires, tels que les grossistes, les pharmacies et notre adhésion à Benefit@work\n• Entrée gratuite: Profitez de l'admission gratuite et d'autres avantages au spa FORTYSEVEN. Nous nous réjouissons de votre candidature en ligne! Personne à contacter Martin Selb Formation des infirmières responsables Courriel: martin.selb@zurzachcare.ch Téléphone: +41 56 269 53 01 Un stylo :"
+    },
+    "slugByLocale": {
+      "it": "apprendistato-fachfrau-fachmann-gesundheit-fage-cfc-start-2027-bad-zurzach-care-bad-zurzach",
+      "en": "apprenticeship-specialist-health-specialist-fage-efz-start-2027-bad-zurzach-zurzach-care-bad-zurzach",
+      "de": "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-bad-zurzach-zurzach-care-bad",
+      "fr": "specialiste-de-l-apprentissage-specialiste-de-la-sante-fage-efz-debut-2027-bad-zurzach-zurzach-care-bad-zurzach"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-12-18T01:05:32.088Z",
+    "previousSlugs": [
+      "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-bad-zurzach-zurzach-care-bad"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-bad-zurzach-zurzach-care-bad"
+      ],
+      "en": [
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-bad-zurzach-zurzach-care-bad"
+      ],
+      "fr": [
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-bad-zurzach-zurzach-care-bad"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-bad-zurzach-zurzach-care-bad": "AG"
+      },
+      "en": {
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-bad-zurzach-zurzach-care-bad": "AG"
+      },
+      "fr": {
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-bad-zurzach-zurzach-care-bad": "AG"
+      }
+    },
+    "postalCode": "5330",
+    "streetAddress": "Quellenstrasse 34",
+    "salaryMin": 44500,
+    "salaryMax": 82500,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://karriere.zurzachcare.ch/job/bad-zurzach-lehrstelle-fachfrau-fachmann-gesundheit-%28fage%29-efz-start-2027-bad-zurzach-ag-5330/1410698133",
+    "firstSeenAt": "2026-07-02T12:28:25.829Z"
+  },
+  {
+    "id": "zurzach-care-82305df3822b",
+    "slug": "apprendistato-fachfrau-fachmann-gesundheit-fage-cfc-start-2027-baden-dattwil-zurzach-care-baden-dattwil",
+    "title": "Lehrstelle Fachfrau / Fachmann Gesundheit (FaGe) EFZ - Start 2027 - Baden-Dättwil",
+    "titleByLocale": {
+      "it": "Posto di apprendistato per operatrice sociosanitaria / operatore sociosanitario (OSS) AFC – Inizio 2027 – Baden-Dättwil",
+      "en": "Healthcare Specialist Apprenticeship (Federal VET Diploma) – Starting 2027 – Baden-Dättwil",
+      "de": "Lehrstelle Fachfrau / Fachmann Gesundheit (FaGe) EFZ - Start 2027 - Baden-Dättwil",
+      "fr": "Apprentissage d’assistante / assistant en soins et santé communautaire (FaGe) EFZ – début 2027 – Baden-Dättwil"
+    },
+    "company": "ZURZACH Care",
+    "companyKey": "zurzach-care",
+    "location": "Baden-Dättwil",
+    "canton": "AG",
+    "addressLocality": "Baden-Dättwil",
+    "descriptionByLocale": {
+      "it": "Cerchi una formazione professionale significativa e con un futuro?\n\nAllora sei nel posto giusto! ZURZACH Care ti offre, a partire dall’estate 2027, un posto di tirocinio stimolante e vario come operatrice / operatore sociosanitario AFC.\n\nCosa ti aspetta durante l’apprendistato\n\n- Una formazione di base variegata in un ambiente professionale\n- Un team motivato che ti sostiene e ti incoraggia\n- Una panoramica su diversi ambiti e attività dell’assistenza\n- Interessanti opportunità di apprendimento fin dall’inizio\n- Una professione in cui puoi fare la differenza ogni giorno\n\nIl tuo profilo\n\n- Motivazione: vuoi lavorare con persone che necessitano di sostegno\n- Personalità: possiedi capacità di lavorare in team, resistenza allo stress, flessibilità e buone capacità di osservazione. Inoltre, ti piace imparare\n- Titolo di studio: almeno un diploma di scuola secondaria B e una media dei voti di 4.5\n- Lingue: hai buone conoscenze del tedesco (B2)\n\nI tuoi documenti di candidatura\n\n- Lettera di candidatura\n- Curriculum vitae\n- Pagelle scolastiche\n- Rapporti delle giornate di prova, se disponibili\n- Multicheck Salute e affari sociali o test Stellwerk\n\nCosa ti offriamo\n\n- Formazione e sostegno: durante la tua formazione, approfitta dell’assistenza e del sostegno del nostro team di formazione impegnato, per portare a termine con successo il tuo apprendistato\n- Clima di lavoro stimolante e collegiale: lavora in un team solidale e rispettoso, che si impegna insieme per garantire la migliore assistenza possibile ai pazienti\n- Sconti: approfitta degli sconti presso diversi partner, come grossisti e farmacie, nonché della nostra adesione a Benefit@work\n- Ingresso gratuito: goditi l’ingresso gratuito e ulteriori agevolazioni presso le terme wellness FORTYSEVEN\n\nSaremo lieti di ricevere la tua candidatura online!\n\nPersona di contatto\n\nMartin Selb\n\nResponsabile della formazione infermieristica\n\nEmail: martin.selb@zurzachcare.ch\n\nTelefono: +41 56 269 53 01",
+      "en": "Are you looking for meaningful vocational training with a future?\n\nThen you have come to the right place! ZURZACH Care offers you an exciting and varied apprenticeship as a healthcare professional EFZ from summer 2027.\n\nWhat you can expect during the apprenticeship\n\n- A varied basic training in a professional environment\n- A motivated team that supports and encourages you\n- Insight into various areas and activities in nursing care\n- Exciting learning opportunities from the very beginning\n- A profession in which you can make a difference every day\n\nYour profile\n\n- Motivation: You want to work with people who depend on support\n- Personality: You are a team player who is resilient and flexible, with good powers of observation. You also enjoy learning\n- School-leaving qualification: At least a lower secondary school certificate B and an average grade of 4.5\n- Languages: You have good knowledge of German (B2)\n\nYour application documents\n\n- Cover letter\n- CV\n- School reports\n- Trial-work reports, if available\n- Multicheck Health and Social Care or Stellwerktest\n\nWhat we offer you\n\n- Education & Support: Benefit from the guidance and support of our dedicated education team during your training to successfully complete your training\n- Inspiring and collegial working atmosphere: Work in a supportive and appreciative team that is jointly committed to providing the best possible patient care\n- Discounts: Take advantage of discounts at various partners, such as wholesalers and pharmacies, as well as our membership with Benefit@work\n- Free admission: Enjoy free admission and additional discounts at the FORTYSEVEN wellness spa\n\nWe look forward to receiving your online application!\n\nContact person\n\nMartin Selb\n\nNursing training coordinator\n\nEmail: martin.selb@zurzachcare.ch\n\nTelephone: +41 56 269 53 01",
+      "de": "Du suchst eine sinnvolle Ausbildung mit Zukunft?\n\nDann bist du bei uns genau richtig! ZURZACH Care bietet dir ab Sommer 2027 eine spannende und abwechslungsreiche Lehrstelle zur Fachfrau / zum Fachmann Gesundheit EFZ.\n\nDas erwartet dich in der Lehre\n\n• Eine vielseitige Grundausbildung in einem professionellen Umfeld\n\n• Ein motiviertes Team, das dich unterstützt und fördert\n\n• Einblick in verschiedene Pflegebereiche und Tätigkeiten\n\n• Spannende Lernmöglichkeiten von Anfang an\n\n• Ein Beruf, indem du täglich etwas bewirken kannst\n\nDein Profil\n\n• Motivation : Du möchtest mit Menschen zusammenarbeiten, welche auf Unterstützung angewiesen sind\n\n• Persönlichkeit : Du bringst Teamfähigkeit, Belastbarkeit, Flexibilität und eine gute Beobachtungsgabe mit. Zudem hast du Freude am Lernen\n\n• Schulabschluss : Mindestens einen Sekundarschulabschluss B und eine 4.5 als Durchschnittsnote\n\n• Sprachen : Du bringst gute Kenntnisse in Deutsch (B2) mit\n\nDeine Bewerbungsunterlagen\n\n• Bewerbungsschreiben\n\n• Lebenslauf\n\n• Schulzeugnisse\n\n• Schnupperberichte, sofern vorhanden\n\n• Multicheck Gesundheit und Soziales oder Stellwerktest\n\nDas bieten wir dir\n\n• Bildung & Förderung: Profitiere während deiner Ausbildung von der Betreuung und Förderung unseres engagierten Bildungsteams, um deine Ausbildung erfolgreich abzuschliessen\n\n• Inspirierendes und kollegiales Arbeitsklima: Arbeite in einem unterstützenden und wertschätzenden Team, das sich gemeinsam für die bestmögliche Patientenversorgung einsetzt\n\n• Rabatte: Nutze Rabatte bei diversen Partnern, wie Grosshändlern, Apotheken sowie unsere Mitgliedschaft bei Benefit@work\n\n• Kostenloser Eintritt: Geniesse kostenlosen Eintritt und weitere Vergünstigungen in der Wellness-Therme FORTYSEVEN\n\nWir freuen uns auf deine Onlinebewerbung!\n\nAnsprechperson\n\nMartin Selb\n\nAusbildungsverantwortlicher Pflege\n\nE-Mail: martin.selb@zurzachcare.ch\n\nTelefon: +41 56 269 53 01",
+      "fr": "Vous recherchez une formation utile et porteuse d’avenir ?\n\nAlors vous êtes au bon endroit ! ZURZACH Care vous propose dès l’été 2027 une place d’apprentissage passionnante et variée d’assistante / assistant en soins et santé communautaire CFC.\n\nCe qui vous attend pendant l’apprentissage\n\n- Une formation de base variée dans un environnement professionnel\n- Une équipe motivée qui vous soutient et vous encourage\n- Un aperçu de différents domaines et activités des soins\n- Des possibilités d’apprentissage passionnantes dès le début\n- Un métier dans lequel vous pouvez faire la différence chaque jour\n\nVotre profil\n\n- Motivation : Vous souhaitez travailler avec des personnes qui ont besoin de soutien\n- Personnalité : Vous faites preuve d’esprit d’équipe, de résistance au stress, de flexibilité et d’un bon sens de l’observation. De plus, vous aimez apprendre\n- Diplôme scolaire : Au moins un diplôme de fin de scolarité secondaire B et une note moyenne de 4.5\n- Langues : Vous avez de bonnes connaissances en allemand (B2)\n\nVos documents de candidature\n\n- Lettre de motivation\n- Curriculum vitae\n- Certificats scolaires\n- Rapports de stage d’observation, s’ils sont disponibles\n- Multicheck Santé et social ou test Stellwerk\n\nCe que nous vous offrons\n\n- Formation & soutien : Profitez pendant votre formation de l’accompagnement et du soutien de notre équipe de formation engagée afin d’achever votre formation avec succès\n- Climat de travail inspirant et collégial : Travaillez au sein d’une équipe solidaire et bienveillante qui œuvre ensemble en faveur de la meilleure prise en charge possible des patients\n- Réductions : profitez de réductions auprès de divers partenaires, tels que des grossistes et des pharmacies, ainsi que de notre adhésion à Benefit@work\n- Entrée gratuite : profitez de l’entrée gratuite et d’autres avantages aux thermes de bien-être FORTYSEVEN\n\nNous nous réjouissons de recevoir votre candidature en ligne !\n\nPersonne de contact\n\nMartin Selb\n\nResponsable de la formation en soins\n\nE-mail : martin.selb@zurzachcare.ch\n\nTéléphone : +41 56 269 53 01"
+    },
+    "slugByLocale": {
+      "it": "apprendistato-fachfrau-fachmann-gesundheit-fage-cfc-start-2027-baden-dattwil-zurzach-care-baden-dattwil",
+      "en": "apprenticeship-specialist-health-specialist-fage-efz-start-2027-baden-dattwil-zurzach-care-baden-dattwil",
+      "de": "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-dattwil-zurzach-care",
+      "fr": "specialiste-de-l-apprentissage-specialiste-de-la-sante-fage-efz-debut-2027-baden-dattwil-zurzach-care-baden-dattwil"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-12-18T01:05:32.088Z",
+    "previousSlugs": [
+      "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-dattwil-zurzach-care"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-dattwil-zurzach-care"
+      ],
+      "en": [
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-dattwil-zurzach-care"
+      ],
+      "fr": [
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-dattwil-zurzach-care"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-dattwil-zurzach-care": "AG"
+      },
+      "en": {
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-dattwil-zurzach-care": "AG"
+      },
+      "fr": {
+        "lehrstelle-fachfrau-fachmann-gesundheit-fage-efz-start-2027-baden-dattwil-zurzach-care": "AG"
+      }
+    },
+    "postalCode": "5400",
+    "streetAddress": "Baden-Dättwil",
+    "salaryMin": 44500,
+    "salaryMax": 82500,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://karriere.zurzachcare.ch/job/baden-d%c3%a4ttwil-lehrstelle-fachfrau-fachmann-gesundheit-%28fage%29-efz-start-2027-baden-d%c3%a4ttwil-ag-5404/1410697233",
+    "firstSeenAt": "2026-07-02T12:28:26.591Z"
+  },
+  {
+    "id": "zurzach-care-b2855efff8c9",
+    "slug": "specialista-di-farmacia-assistente-di-farmacia-efz-40-60-zurzach-care-baden",
+    "title": "Fachfrau / Fachmann Apotheke (Pharma-Assistent/in) EFZ 40-60 %",
+    "titleByLocale": {
+      "it": "Specialista di farmacia (assistente di farmacia) EFZ 40-60 %",
+      "en": "Pharmacy specialist / pharmacy specialist (pharmacy assistant) EFZ 40-60 %",
+      "de": "Fachfrau / Fachmann Apotheke (Pharma-Assistent/in) EFZ 40-60 %",
+      "fr": "Assistante / Assistant en pharmacie (assistant/e en pharmacie) CFC 40-60 %"
+    },
+    "company": "ZURZACH Care",
+    "companyKey": "zurzach-care",
+    "location": "Baden",
+    "canton": "AG",
+    "addressLocality": "Baden",
+    "descriptionByLocale": {
+      "it": "Nella nostra clinica di riabilitazione a Baden Freihof, offriamo riabilitazioni interne e muscoloscheletriche ad alto livello medico. Grazie alla cooperazione interdisciplinare e all'eccellente competenza dei team di trattamento, adattamo i nostri programmi di terapia efficienti individualmente alle esigenze dei nostri pazienti.\n\nI tuoi compiti\n\n• Cura paziente-specifica: Si dirige il farmaco ogni giorno in base alla prescrizione medica elettronica\n\n• Gestione del magazzino: Garantisci un montaggio ottimale della farmacia della stazione – dagli ordini al design attivo dell'assortimento\n\n• Sicurezza e controllo: monitorare i narcotici e le date di scadenza e assicurarsi che tutte le normative vengano rispettate\n\n• Scambio professionale: Insieme ad altri specialisti farmacia (assistente farmaceutico), supporti il personale infermieristico con la vostra esperienza in farmacie e fornire consigli. Professionalmente, sarete accompagnati dal farmacista responsabile.\n\n• Cooperazione interdisciplinare: Vari gruppi professionali lavorano di pari passo con noi – in un ambiente partecipativo e collegiale\n\nQuesto è ciò che porti per questa posizione\n\n• Formazione: Formazione professionale completa come assistente farmaceutico o farmacia specializzata EFZ\n\n• Esperienza: Idealmente, hai già esperienza professionale in un ospedale, Pflegheim o farmacia ufficiale\n\n• Personalità: È possibile impostare le priorità e decidere sovranamente ciò che è importante e urgente. Inoltre, porti l'umorismo, la motivazione e la gioia alla tua professione e sono flessibili.\n\nVi offriamo\n\n• Orario di lavoro regolare: Si è in movimento ore di lavoro dalle 8:00 alle 17:00 Ogni 3 fine settimana un servizio di fine settimana il sabato mattina. Nessun servizio di notte o domenica\n\n• Co-creazione: lavorare in un ambiente di lavoro moderno e partecipare attivamente\n\n• Clima di lavoro stimolante e collaborativo: lavorare in un team di supporto e di apprezzamento che lavora insieme per la migliore assistenza possibile ai pazienti\n\n• Prestazioni di sicurezza sociale sopra la media: beneficia di benefici sociali attraenti e benefici completi\n\n• Istruzione e formazione: quota generosa dei costi nell'istruzione e nella formazione\n\n• Sconti: Utilizzare sconti da vari partner, come grossisti, concessionari di auto, farmacie e la nostra adesione a Benefit@work\n\n• Ingresso gratuito: Godetevi l'ingresso gratuito e altri vantaggi presso il centro benessere FORTYSEVEN.\n\nPersona di contatto\n\nRosmarie Brun-Steiner\n\nTeam leader infermieristica\n\nEmail: rosmarie.brun-steiner@zurzachcare.ch\n\nMarco Ceppi\n\nResponsabile dei servizi farmaceutici\n\nTelefono: 079 591 73 44\n\nEmail: marco.ceppi@zurzachcare.ch\n\nAbbiamo suscitato il vostro interesse? Quindi non vediamo l'ora della vostra applicazione tramite il nostro strumento online.\n\nNota per le agenzie di reclutamento: non sono desiderati dossier o chiamate da agenzie di reclutamento.",
+      "en": "In our rehabilitation clinic in Baden Freihof, we offer internistic and musculoskeletal rehabilitation at a high medical level. Thanks to the interdisciplinary cooperation and the excellent expertise of the treatment teams, we adapt our efficient therapy programs individually to the needs of our patients.\n\nYour tasks\n\n• Patient-specific care: You direct the medication daily based on the electronic medical prescription\n\n• Warehouse management : You ensure optimal assembly of the station pharmacy – from orders to active assortment design\n\n• Safety and control: You monitor the narcotics and their expiration dates and make sure that all regulations are met\n\n• Professional exchange: Together with other specialists pharmacy (pharmaceutical assistants), you support the nursing staff with your expertise in medicines and provide advice. Professionally, you will be accompanied by the responsible pharmacist.\n\n• Interdisciplinary cooperation : Various professional groups work hand in hand with us – in an appreciative, collegial environment\n\nThis is what you bring for this position\n\n• Training: Completed vocational training as a pharmaceutical assistant or specialist pharmacy EFZ\n\n• Experience: Ideally, you already have professional experience in a hospital, Pflegheim or official pharmacy\n\n• Personality: You can set priorities and decide sovereignly what is important and urgent. In addition, you bring humor, motivation and joy to your profession and are flexible.\n\nWe offer you\n\n• Regular working hours: You have moving working hours from 8 a.m. to 5 p.m. Every 3 weekends a weekend service on Saturday morning. No night or Sunday services\n\n• Co-creation: Work in a modern working environment and actively participate\n\n• Inspiring and collaborative work climate: Work in a supportive and appreciative team that works together for the best possible patient care\n\n• Above-average social security benefits: Benefit from attractive social security benefits and comprehensive benefits\n\n• Education and training: generous share of costs in education and training\n\n• Discounts: Use discounts from various partners, such as wholesalers, car dealers, pharmacies and our membership at Benefit@work\n\n• Free admission: Enjoy free admission and other benefits at the FORTYSEVEN spa.\n\nContact person\n\nRosmarie Brun-Steiner\n\nTeam leader nursing\n\nEmail: rosmarie.brun-steiner@zurzachcare.ch\n\nDr Marco Ceppi\n\nHead of Pharmaceutical Services\n\nTelephone: 079 591 73 44\n\nEmail: marco.ceppi@zurzachcare.ch\n\nWe have aroused your interest? Then we look forward to your application via our online tool.\n\nNote for recruitment agencies: No application dossiers or calls by recruitment agencies are desired.",
+      "de": "In unserer Rehaklinik in Baden Freihof , bieten wir internistische und muskoskelettale Rehabilitation auf hohem medizinischem Niveau. Dank der interdisziplinären Zusammenarbeit und der ausgezeichneten Fachexpertise der Behandlungsteams passen wir unsere effizienten Therapieprogramme individuell auf die Bedürfnisse unserer Patientinnen und Patienten an.\n\nDeine Aufgaben\n\n• Patientenindividuelle Betreuung: Du richtest täglich die Medikamente basierend auf der elektronischen ärztlichen Verordnung\n\n• Lagerbewirtschaftung : Du sorgst für eine optimale Bestückung der Stationsapotheke – von Bestellungen bis zur aktiven Sortimentsgestaltung\n\n• Sicherheit und Kontrolle : Du überwachst die Betäubungsmittel sowie deren Verfallsdaten und stellst sicher, dass alle Vorschriften eingehalten werden\n\n• Fachlicher Austausch : Gemeinsam mit weiteren Fachpersonen Apotheke (Pharma-Assistent/innen) unterstützt ihr das Pflegepersonal mit eurem Fachwissen zu Medikamenten und steht beratend zur Seite. Fachlich werdet ihr vom verantwortlichen Apotheker begleitet.\n\n• Interdisziplinäre Zusammenarbeit : Bei uns arbeiten verschiedene Berufsgruppen Hand in Hand – in einem wertschätzenden, kollegialen Umfeld\n\nDas bringst du für diese Position mit\n\n• Ausbildung: Abgeschlossene Berufsausbildung als Pharmaassistent/in EFZ oder Fachfrau/Fachmann Apotheke EFZ\n\n• Erfahrung: Idealerweise bringst du bereits Berufserfahrung in einer Spital-, Pflegheim- oder Offizinapotheke mit\n\n• Persönlichkeit: Du kannst Prioritäten setzen und entscheidest souverän, was wichtig und dringend ist. Zudem bringst du Humor, Motivation und Freude an deinem Beruf mit und bist flexibel.\n\nWir bieten dir\n\n• Reguläre Arbeitszeiten: Du hast gleitende Arbeitszeiten von 8-17 Uhr. Alle 3 Wochenenden ein Wochenenddienst am Samstagmorgen. Keine Nacht- oder Sonntagsdienste\n\n• Mitgestaltung: Wirke in einer modernen Arbeitsumgebung mit und bringe dich aktiv mit ein\n\n• Inspirierendes und kollegiales Arbeitsklima: Arbeite in einem unterstützenden und wertschätzenden Team, welches sich gemeinsam für die bestmögliche Patientenversorgung einsetzt\n\n• Überdurchschnittliche Sozialversicherungsleistungen: Profitiere von attraktiven Sozialversicherungsleistungen und umfassenden Benefits\n\n• Aus- und Weiterbildung: Grosszügige Kostenbeteiligung an Aus- und Weiterbildungen\n\n• Rabatte: Nutze Rabatte bei diversen Partnern, wie Grosshändlern, Autohäusern, Apotheken sowie unsere Mitgliedschaft bei Benefit@work\n\n• Kostenloser Eintritt: Geniesse kostenlosen Eintritt und weitere Vergünstigungen in der Wellness-Therme FORTYSEVEN\n\nAnsprechpartner\n\nRosmarie Brun-Steiner\n\nTeamleiterin Pflege\n\nE-Mail: rosmarie.brun-steiner@zurzachcare.ch\n\nDr. Marco Ceppi\n\nLeiter pharmazeutische Dienste\n\nTelefon: 079 591 73 44\n\nE-Mail: marco.ceppi@zurzachcare.ch\n\nWir haben dein Interesse geweckt? Dann freuen wir uns auf deine Bewerbung über unser Onlinetool.\n\nHinweis für Personalvermittlungen: Keine Bewerbungsdossiers oder Anrufe durch Personalvermittler erwünscht.",
+      "fr": "Dans notre clinique de réadaptation à Baden Freihof, nous offrons une rééducation internaliste et musculo-squelettique à un niveau médical élevé. Grâce à la coopération interdisciplinaire et à l'excellente expertise des équipes de traitement, nous adaptons nos programmes de thérapie efficaces individuellement aux besoins de nos patients.\n\nVos tâches\n\n• Soins spécifiques au patient : Vous dirigez le médicament quotidiennement selon la prescription médicale électronique\n\n• Gestion de l'entrepôt : Vous assurez un montage optimal de la pharmacie de la station – des commandes à la conception active de l'assortiment\n\n• Sécurité et contrôle : vous surveillez les stupéfiants et leurs dates d'expiration et vous assurez que tous les règlements sont respectés\n\n• Échange professionnel : Avec d'autres spécialistes en pharmacie (assistants pharmaceutiques), vous aidez le personnel infirmier avec votre expertise en médicaments et vous conseillez. Professionnellement, vous serez accompagné par le pharmacien responsable.\n\n• Coopération interdisciplinaire : Divers groupes professionnels travaillent main dans la main avec nous – dans un environnement reconnaissant et collégial\n\nC'est ce que vous apportez pour cette position\n\n• Formation: Formation professionnelle complète en tant qu'assistant pharmaceutique ou pharmacie spécialisée EFZ\n\n• Expérience: Idéalement, vous avez déjà une expérience professionnelle dans un hôpital, Pflegheim ou pharmacie officielle\n\n• Personnalité : Vous pouvez fixer des priorités et décider souverainement ce qui est important et urgent. En outre, vous apportez de l'humour, de la motivation et de la joie à votre profession et êtes flexible.\n\nNous vous offrons\n\n• Heures de travail régulières: Vous avez des heures de travail mobiles de 8 à 17 heures. Tous les 3 week-ends un service de week-end le samedi matin. Pas de service de nuit ou de dimanche\n\n• Cocréation : travailler dans un environnement de travail moderne et participer activement\n\n• Climat de travail inspirant et collaboratif : travailler dans une équipe de soutien et d'appréciation qui travaille ensemble pour les meilleurs soins possibles aux patients\n\n• Prestations de sécurité sociale supérieures à la moyenne: prestations de sécurité sociale attrayantes et prestations globales\n\n• Éducation et formation: une part généreuse des coûts de l'éducation et de la formation\n\n• Réductions: Utilisez des réductions de différents partenaires, tels que grossistes, concessionnaires automobiles, pharmacies et notre adhésion à Benefit@work\n\n• Entrée gratuite: Profitez de l'admission gratuite et d'autres avantages au spa FORTYSEVEN.\n\nPersonne à contacter\n\nRosmarie Brun-Steiner\n\nChef d'équipe infirmière\n\nCourriel: rosmarie.brun-steiner@zurzachcare.ch\n\nDr Marco Ceppi\n\nChef des services pharmaceutiques\n\nTéléphone : 079 591 73 44\n\nCourriel: marco.ceppi@zurzachcare.ch\n\nNous avons suscité votre intérêt ? Ensuite, nous attendons avec impatience votre application via notre outil en ligne.\n\nNote à l'intention des agences de recrutement : Aucun dossier de candidature ni appel d'agences de recrutement n'est souhaité."
+    },
+    "slugByLocale": {
+      "it": "specialista-di-farmacia-assistente-di-farmacia-efz-40-60-zurzach-care-baden",
+      "en": "pharmacy-specialist-pharmacy-specialist-pharmacy-assistant-efz-40-60-zurzach-care-baden",
+      "de": "fachfrau-fachmann-apotheke-pharma-assistent-in-efz-40-60-zurzach-care-baden",
+      "fr": "assistante-assistant-en-pharmacie-assistant-e-en-pharmacie-cfc-40-60-zurzach-care-baden"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-12-18T01:05:32.087Z",
+    "previousSlugs": [
+      "fachfrau-fachmann-apotheke-pharma-assistent-in-efz-40-60-zurzach-care-baden"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "fachfrau-fachmann-apotheke-pharma-assistent-in-efz-40-60-zurzach-care-baden"
+      ],
+      "en": [
+        "fachfrau-fachmann-apotheke-pharma-assistent-in-efz-40-60-zurzach-care-baden"
+      ],
+      "fr": [
+        "fachfrau-fachmann-apotheke-pharma-assistent-in-efz-40-60-zurzach-care-baden"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "fachfrau-fachmann-apotheke-pharma-assistent-in-efz-40-60-zurzach-care-baden": "AG"
+      },
+      "en": {
+        "fachfrau-fachmann-apotheke-pharma-assistent-in-efz-40-60-zurzach-care-baden": "AG"
+      },
+      "fr": {
+        "fachfrau-fachmann-apotheke-pharma-assistent-in-efz-40-60-zurzach-care-baden": "AG"
+      }
+    },
+    "postalCode": "5400",
+    "streetAddress": "Baden",
+    "salaryMin": 52800,
+    "salaryMax": 73800,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://karriere.zurzachcare.ch/job/baden-fachfrau-fachmann-apotheke-%28pharma-assistentin%29-efz-40-60-ag-5401/1449140433",
+    "firstSeenAt": "2026-10-19T21:17:51.840Z"
+  },
+  {
+    "id": "zurzach-care-a02c7f43f5bc",
+    "slug": "assistente-sanitario-assistente-sanitaria-afc-per-l-assistenza-durante-i-pasti-80-zurzach-care-luzern",
+    "title": "Fachangestellte Gesundheit/Fachangestellter Gesundheit EFZ für die Mahlzeitenbegleitung 80 %",
+    "titleByLocale": {
+      "it": "Assistente sanitario/Assistente sanitaria AFC per l'assistenza durante i pasti 80%",
+      "en": "Specialist Health/Specialist Health EFZ for Meal Accompanying 80 %",
+      "de": "Fachangestellte Gesundheit/Fachangestellter Gesundheit EFZ für die Mahlzeitenbegleitung 80 %",
+      "fr": "Spécialiste de la santé/spécialiste de la santé EFZ pour accompagner les repas 80 %"
+    },
+    "company": "ZURZACH Care",
+    "companyKey": "zurzach-care",
+    "location": "Luzern",
+    "canton": "LU",
+    "addressLocality": "Luzern",
+    "descriptionByLocale": {
+      "it": "In questo ruolo, accompagni i nostri pazienti durante la colazione e il pranzo e li aiuti a mangiare e bere in modo sicuro e il più indipendente possibile. Con la vostra attenzione ed empatia, contribuite in modo significativo al loro benessere nella vita quotidiana.\n\nI tuoi compiti\n\n•\nAccompagnamento durante i pasti: Sostenete i nostri pazienti con assunzione alimentare sicura e dignitosa e promuovete la loro indipendenza quando mangiate e bevete\n\n•\nSupporto professionale con FOTT: si applicano i principi della terapia del tratto Facio-Oral (FOTT) e in particolare accompagnano le persone con disturbi della deglutizione o limitazioni neurologiche\n\n•\nAttenzione e sicurezza: osservate attentamente il comportamento di mangiare e ingoiare e siete sensibili alle possibili difficoltà per assicurare l'assunzione sicura di cibo\n\n•\nCollaborazione nel team: Si lavora a stretto contatto con la terapia vocale, team medico, assistenza, consigli nutrizionali e cucina e contribuire le vostre osservazioni al processo di trattamento e partecipare a rapporti\n\n•\nCreare una piacevole situazione di mangiare: Fornire un'atmosfera calma e solida durante i pasti e prestare attenzione a una posizione seduta adeguata e diete individuali\n\nIl tuo profilo\n\n•\nQualifica: Formazione completa Specialist Health / Specialist Health EFZ e hai completato o sei pronto a completare un corso FOTT (Facio-Oral Tract Therapy)\n\n•\nEsperienza: 2 anni di esperienza professionale\n\n•\nPersonalità: Tu sei una personalità empatica, paziente e responsabile che ama sostenere le persone nella vita quotidiana\n\n•\nMetodo di lavoro: Lavori attentamente, in modo affidabile e apprezzi la collaborazione in un team interprofessionale\n\n•\nMotivazione: Con il vostro impegno, si desidera contribuire a garantire che i nostri pazienti possono consumare i loro pasti in modo sicuro, piacevolmente e il più indipendente possibile.\n\n•\nApertura: Anche re-entrants e sono benvenuti\n\nAssegnazioni di lavoro\n\n•\nOre lavorative regolari da lunedì a venerdì\n\n•\nOltre agli accompagnamenti per il pasto, supporta il team di assistenza\n\nOffriamo\n\n•\nCo-creazione: lavorare in un ambiente di lavoro moderno e partecipare attivamente\n\n•\nClima di lavoro stimolante e collaborativo: lavorare in un team di supporto e di apprezzamento che lavora insieme per la migliore assistenza possibile ai pazienti\n\n•\nBonus di flessibilità: partecipazione volontaria nel nostro pool di assistenza interna per ulteriori strati di cura, che sono anche incredibilmente compensati.\n\n•\nPrestazioni di sicurezza sociale sopra la media: beneficia di vantaggi sociali attraenti\n\n•\nIstruzione e formazione: quota generosa dei costi nell'istruzione e nella formazione\n\nNon sei sicuro se il tuo profilo si adatta? Applicare comunque – non vediamo l'ora di incontrarti.\n\nSaremo lieti della vostra applicazione tramite il nostro strumento online!\n\nPersona di contatto\n\nJasmine Hediger\n\nServizi di assistenza\n\nTelefono: +41 375 67 21\n\nEmail: jasmin.hediger@zurzachcare.ch",
+      "en": "In this role, you accompany our patients during breakfast and lunch and help them to eat and drink safely and as independently as possible. With your attention and empathy, you contribute significantly to their well-being in everyday life.\n\nYour tasks\n\n•\nAccompaniment during meals: You support our patients with safe and dignified food intake and promote their independence when eating and drinking\n\n•\nProfessional support with FOTT: You apply the principles of Facio-Oral Tract Therapy (FOTT) and especially accompany people with swallowing disorders or neurological limitations\n\n•\nAttention and safety: You observe the eating and swallowing behavior attentively and are sensitive to possible difficulties to ensure safe food intake\n\n•\nCollaboration in the team: You work closely with speech therapy, medical team, care, nutritional advice and kitchen and contribute your observations to the treatment process and participate in rapports\n\n•\nCreate a pleasant eating situation: You provide a calm, supportive atmosphere during meals and pay attention to a suitable sitting position and individual diets\n\nYour profile\n\n•\nQualification: Completed training Specialist Health / Specialist Health EFZ and you have completed or are ready to complete a FOTT course (Facio-Oral Tract Therapy)\n\n•\nExperience: 2 years of professional experience\n\n•\nPersonality: You are an empathetic, patient and responsible personality who enjoys supporting people in everyday life\n\n•\nWorking method: You work attentively, reliably and appreciate cooperation in an interprofessional team\n\n•\nMotivation: With your commitment, you want to contribute to ensuring that our patients can consume their meals safely, pleasantly and as independently as possible.\n\n•\nOpenness: Also re-entrants and are welcome\n\nWork assignments\n\n•\nRegular working hours from Monday to Friday\n\n•\nIn addition to the meal accompaniments, you support the care team\n\nWe offer\n\n•\nCo-creation: Work in a modern working environment and actively participate\n\n•\nInspiring and collaborative work climate: Work in a supportive and appreciative team that works together for the best possible patient care\n\n•\nFlexibility bonus: Voluntary participation in our internal care pool for additional layers in care, which are additionally attractively compensated.\n\n•\nAbove-average social security benefits: Benefit from attractive social security benefits\n\n•\nEducation and training: generous share of costs in education and training\n\nAre you unsure if your profile fits? Apply anyway – we look forward to meeting you.\n\nWe look forward to your application via our online tool!\n\nContact person\n\nJasmine Hediger\n\nCare services\n\nTelephone: +41 375 67 21\n\nEmail: jasmin.hediger@zurzachcare.ch",
+      "de": "In dieser Rolle begleitest du unsere Patientinnen und Patienten während dem Frühstück und Mittagessen und unterstützt sie dabei, sicher und möglichst selbstständig zu essen und zu trinken. Mit deiner Aufmerksamkeit und Empathie trägst du wesentlich zu ihrem Wohlbefinden im Alltag bei.\n\nDeine Aufgaben\n\n•\n Begleitung während der Mahlzeiten: Du unterstützt unsere Patientinnen und Patienten bei der sicheren und würdevollen Nahrungsaufnahme und förderst ihre Selbstständigkeit beim Essen und Trinken\n\n•\n Fachliche Unterstützung mit FOTT: Du wendest die Prinzipien der Facio-Oralen Trakt Therapie (FOTT) an und begleitest insbesondere Menschen mit Schluckstörungen oder neurologischen Einschränkungen\n\n•\n Aufmerksamkeit und Sicherheit: Du beobachtest das Ess- und Schluckverhalten aufmerksam und reagierst sensibel auf mögliche Schwierigkeiten, um eine sichere Nahrungsaufnahme zu gewährleisten\n\n•\n Zusammenarbeit im Team: Du arbeitest eng mit Logopädie, Ärztlichen Team, Pflege, Ernährungsberatung und Küche zusammen und bringst deine Beobachtungen in den Behandlungsprozess ein und nimmst an Rapporten teil\n\n•\n Angenehme Esssituation schaffen: Du sorgst für eine ruhige, unterstützende Atmosphäre während der Mahlzeiten und achtest auf eine passende Sitzposition sowie auf individuelle Kostformen\n\nDein Profil\n\n•\n Qualifikation: Abgeschlossen Ausbildung Fachangestellte Gesundheit/Fachangestellter Gesundheit EFZ und du hast einen FOTT-Kurs (Facio-Orale Trakt Therapie) absolviert oder bist bereit, diesen zu absolvieren\n\n•\n Erfahrung: 2 Jahre Berufserfahrung\n\n•\n Persönlichkeit: Du bist eine empathische, geduldige und verantwortungsbewusste Persönlichkeit, die Freude daran hat, Menschen im Alltag zu unterstützen\n\n•\n Arbeitsweise: Du arbeitest aufmerksam, zuverlässig und schätzt die Zusammenarbeit in einem interprofessionellen Team\n\n•\n Motivation: Du möchtest mit deinem Einsatz dazu beitragen, dass unsere Patientinnen und Patienten ihre Mahlzeiten sicher, angenehm und möglichst selbstständig einnehmen können\n\n•\n Offenheit: Auch Wiedereinsteigerinnen und sind herzlich willkommen\n\nArbeitseinsätze\n\n•\n Regelmässige Arbeitszeiten von Montag bis Freitag\n\n•\n Neben den Mahlzeitenbegleitungen unterstützt du das Pflegeteam\n\nWir bieten\n\n•\n Mitgestaltung:  Wirke in einer modernen Arbeitsumgebung mit und bringe dich aktiv mit ein\n\n•\n Inspirierendes und kollegiales Arbeitsklima:  Arbeite in einem unterstützenden und wertschätzenden Team, welches sich gemeinsam für die bestmögliche Patientenversorgung einsetzt\n\n•\n Flexibilitätsbonus:  Freiwillige Teilnahme an unserem internen Pflegepool für Zusatzschichten in der Pflege, welche zusätzlich attraktiv Vergütet werden.\n\n•\n Überdurchschnittliche Sozialversicherungsleistungen:  Profitiere von attraktiven Sozialversicherungsleistungen\n\n•\n Aus- und Weiterbildung:  Grosszügige Kostenbeteiligung an Aus- und Weiterbildungen\n\nDu bist unsicher, ob dein Profil passt? Bewirb dich gerne trotzdem – wir freuen uns, dich kennenzulernen.\n\nWir freuen uns auf deine Bewerbung über unser Onlinetool!\n\nAnsprechpartnerin\n\nJasmine Hediger\n\nPflegedienstleitung\n\nTelefon: +41 375 67 21\n\nE-Mail: jasmin.hediger@zurzachcare.ch",
+      "fr": "Dans ce rôle, vous accompagnez nos patients pendant le petit déjeuner et le déjeuner et les aidez à manger et à boire en toute sécurité et aussi indépendamment que possible. Avec votre attention et votre empathie, vous contribuez grandement à leur bien-être dans la vie quotidienne.\n\nVos tâches\n\n•\nAccompagnement pendant les repas: Vous aidez nos patients avec une alimentation saine et digne et favorisez leur indépendance quand ils mangent et boivent\n\n•\nSoutien professionnel avec FOTT: Vous appliquez les principes de la thérapie de Tract Facio-Oral (FOTT) et particulièrement accompagner les personnes souffrant de troubles de l'ingestion ou de limitations neurologiques\n\n•\nAttention et sécurité : vous observez attentivement le comportement de manger et d'avaler et êtes sensible aux difficultés possibles pour assurer une alimentation saine\n\n•\nCollaboration au sein de l'équipe: Vous travaillez en étroite collaboration avec la orthophonie, l'équipe médicale, les soins, les conseils nutritionnels et la cuisine et contribuez à vos observations au processus de traitement et participez aux rapports\n\n•\nCréez une situation alimentaire agréable: Vous offrez une atmosphère calme et solidaire pendant les repas et faites attention à une position assise appropriée et à des régimes individuels\n\nVotre profil\n\n•\nQualification : Formation complète Spécialiste Santé / Spécialiste Santé EFZ et vous avez terminé ou êtes prêt à terminer un cours FOTT (Facio-Oral Tract Therapy)\n\n•\nExpérience: 2 ans d'expérience professionnelle\n\n•\nPersonnalité: Vous êtes une personnalité empathique, patiente et responsable qui aime soutenir les gens dans la vie quotidienne\n\n•\nMéthode de travail: Vous travaillez attentivement, de manière fiable et appréciez la coopération dans une équipe interprofessionnelle\n\n•\nMotivation : Avec votre engagement, vous voulez contribuer à garantir que nos patients peuvent consommer leurs repas en toute sécurité, agréablement et aussi indépendamment que possible.\n\n•\nOuverture : Aussi ré-inscrits et sont les bienvenus\n\nFonctions\n\n•\nHeures de travail régulières du lundi au vendredi\n\n•\nEn plus des accompagnements de repas, vous aidez l'équipe de soins\n\nNous offrons\n\n•\nCocréation : travailler dans un environnement de travail moderne et participer activement\n\n•\nClimat de travail inspirant et collaboratif : travailler dans une équipe de soutien et d'appréciation qui travaille ensemble pour les meilleurs soins possibles aux patients\n\n•\nPrime de flexibilité: Participation volontaire à notre piscine de soins internes pour les couches supplémentaires de soins, qui sont en outre bien compensées.\n\n•\nPrestations de sécurité sociale supérieures à la moyenne: prestations de sécurité sociale attrayantes\n\n•\nÉducation et formation: une part généreuse des coûts de l'éducation et de la formation\n\nVous ne savez pas si votre profil correspond ? Postuler de toute façon – nous avons hâte de vous rencontrer.\n\nNous attendons votre candidature avec impatience grâce à notre outil en ligne!\n\nPersonne à contacter\n\nJasmine Hediger\n\nServices de soins\n\nTéléphone: +41 375 67 21\n\nCourriel: jasmin.hediger@zurzachcare.ch"
+    },
+    "slugByLocale": {
+      "it": "assistente-sanitario-assistente-sanitaria-afc-per-l-assistenza-durante-i-pasti-80-zurzach-care-luzern",
+      "en": "specialist-health-specialist-health-efz-for-meal-accompanying-80-zurzach-care-luzern",
+      "de": "fachangestellte-gesundheit-fachangestellter-gesundheit-efz-fur-die-mahlzeitenbegleitung-80",
+      "fr": "specialiste-de-la-sante-specialiste-de-la-sante-efz-pour-accompagner-les-repas-80-zurzach-care-luzern"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-12-18T01:05:32.083Z",
+    "previousSlugs": [
+      "fachangestellte-gesundheit-fachangestellter-gesundheit-efz-fur-die-mahlzeitenbegleitung-80",
+      "fachangestellte-gesundheit-fachangestellter-gesundheit-cfc-per-la-mahlzeitenbegleitung-80-zurzach-care-luzern"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "fachangestellte-gesundheit-fachangestellter-gesundheit-efz-fur-die-mahlzeitenbegleitung-80",
+        "fachangestellte-gesundheit-fachangestellter-gesundheit-cfc-per-la-mahlzeitenbegleitung-80-zurzach-care-luzern"
+      ],
+      "en": [
+        "fachangestellte-gesundheit-fachangestellter-gesundheit-efz-fur-die-mahlzeitenbegleitung-80"
+      ],
+      "fr": [
+        "fachangestellte-gesundheit-fachangestellter-gesundheit-efz-fur-die-mahlzeitenbegleitung-80"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "fachangestellte-gesundheit-fachangestellter-gesundheit-efz-fur-die-mahlzeitenbegleitung-80": "LU",
+        "fachangestellte-gesundheit-fachangestellter-gesundheit-cfc-per-la-mahlzeitenbegleitung-80-zurzach-care-luzern": "LU"
+      },
+      "en": {
+        "fachangestellte-gesundheit-fachangestellter-gesundheit-efz-fur-die-mahlzeitenbegleitung-80": "LU"
+      },
+      "fr": {
+        "fachangestellte-gesundheit-fachangestellter-gesundheit-efz-fur-die-mahlzeitenbegleitung-80": "LU"
+      }
+    },
+    "postalCode": "6003",
+    "streetAddress": "Luzern",
+    "salaryMin": 59600,
+    "salaryMax": 101600,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://karriere.zurzachcare.ch/job/luzern-fachangestellte-gesundheitfachangestellter-gesundheit-efz-f%c3%bcr-die-mahlzeitenbegleitung-80-lu-6000/1456503633",
+    "firstSeenAt": "2026-11-11T21:18:12.370Z"
+  },
+  {
     "id": "zurzach-care-708363e3f465",
     "slug": "infermiere-diplomata-o-60-100-zurzach-care-luzern",
     "title": "Diplomierte/r Pflegefachfrau / Pflegefachmann 60-100 %",
@@ -2143,16 +2672,19 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-27T21:21:11.258Z",
     "previousSlugs": [
+      "bad-e-saunameister-in-60-100-zurzach-care-baden",
       "bad-und-saunameister-in-60-100-zurzach-care-baden",
-      "bad-e-saunameister-in-60-100-zurzach-care-baden"
+      "bad-und-saunameister-in-60-100-zurzach-care-baden-da29798e"
     ],
     "previousSlugsByLocale": {
       "de": [
+        "bad-und-saunameister-in-60-100-zurzach-care-baden-da29798e",
         "bad-und-saunameister-in-60-100-zurzach-care-baden"
       ],
       "it": [
-        "bad-und-saunameister-in-60-100-zurzach-care-baden",
-        "bad-e-saunameister-in-60-100-zurzach-care-baden"
+        "bad-und-saunameister-in-60-100-zurzach-care-baden-da29798e",
+        "bad-e-saunameister-in-60-100-zurzach-care-baden",
+        "bad-und-saunameister-in-60-100-zurzach-care-baden"
       ],
       "en": [
         "bad-und-saunameister-in-60-100-zurzach-care-baden"
@@ -2171,14 +2703,14 @@
     "canton": "AG",
     "previousSlugCantonByLocale": {
       "it": {
-        "bad-und-saunameister-in-60-100-zurzach-care-baden": "AG",
-        "bad-e-saunameister-in-60-100-zurzach-care-baden": "AG"
+        "bad-e-saunameister-in-60-100-zurzach-care-baden": "AG",
+        "bad-und-saunameister-in-60-100-zurzach-care-baden-da29798e": "AG"
       },
       "en": {
         "bad-und-saunameister-in-60-100-zurzach-care-baden": "AG"
       },
       "de": {
-        "bad-und-saunameister-in-60-100-zurzach-care-baden": "AG"
+        "bad-und-saunameister-in-60-100-zurzach-care-baden-da29798e": "AG"
       },
       "fr": {
         "bad-und-saunameister-in-60-100-zurzach-care-baden": "AG"

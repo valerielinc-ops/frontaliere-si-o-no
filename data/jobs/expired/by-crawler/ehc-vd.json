@@ -1822,7 +1822,6 @@
     "previousSlugs": [
       "infirmier-f-h-en-ctr-ehc-vd-gilly",
       "infermiera-m-f-in-ctr-ensemble-hospitalier-de-la-cote-ehc-aubonne",
-      "infirmier-f-h-en-ctr-ehc-vd-aubonne",
       "nurse-m-f-in-ctr-ensemble-hospitalier-de-la-cote-ehc-aubonne",
       "krankenschwester-m-w-in-ctr-ensemble-hospitalier-de-la-cote-ehc-aubonne",
       "infermiera-m-f-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly-47fec1b6",
@@ -1834,13 +1833,13 @@
       "infirmier-f-h-en-ctr-ehc-vd-gilly-8c1245d3",
       "infirmier-f-h-en-ctr-ehc-vd-gilly-911d7510",
       "infirmier-f-h-en-ctr-ehc-vd-gilly-36e6ac28",
-      "nurse-m-f-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly-c7e44787"
+      "nurse-m-f-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly-c7e44787",
+      "infirmier-f-h-en-ctr-ehc-vd-aubonne"
     ],
     "previousSlugsByLocale": {
       "it": [
         "infirmier-f-h-en-ctr-ehc-vd-gilly",
         "infermiera-m-f-in-ctr-ensemble-hospitalier-de-la-cote-ehc-aubonne",
-        "infirmier-f-h-en-ctr-ehc-vd-aubonne",
         "infermiera-m-f-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly-47fec1b6",
         "krankenschwester-m-w-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly-aa51b46d",
         "nurse-f-m-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly",
@@ -1850,23 +1849,26 @@
         "infirmier-f-h-en-ctr-ehc-vd-gilly-8c1245d3",
         "infirmier-f-h-en-ctr-ehc-vd-gilly-911d7510",
         "infirmier-f-h-en-ctr-ehc-vd-gilly-36e6ac28",
-        "krankenschwester-m-w-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly"
+        "krankenschwester-m-w-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly",
+        "infirmier-f-h-en-ctr-ehc-vd-aubonne"
       ],
       "en": [
         "infirmier-f-h-en-ctr-ehc-vd-gilly",
         "nurse-m-f-in-ctr-ensemble-hospitalier-de-la-cote-ehc-aubonne",
         "nurse-m-f-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly-c7e44787",
-        "nurse-f-m-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly"
+        "nurse-f-m-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly",
+        "infirmier-f-h-en-ctr-ehc-vd-aubonne"
       ],
       "de": [
         "infirmier-f-h-en-ctr-ehc-vd-gilly",
         "krankenschwester-m-w-in-ctr-ensemble-hospitalier-de-la-cote-ehc-aubonne",
         "krankenschwester-m-w-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly-aa51b46d",
-        "krankenschwester-f-h-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly"
+        "krankenschwester-f-h-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly",
+        "infirmier-f-h-en-ctr-ehc-vd-aubonne"
       ],
       "fr": [
-        "infirmier-f-h-en-ctr-ehc-vd-aubonne",
-        "infirmier-f-h-en-ctr-ehc-vd-gilly-8c1245d3"
+        "infirmier-f-h-en-ctr-ehc-vd-gilly-8c1245d3",
+        "infirmier-f-h-en-ctr-ehc-vd-aubonne"
       ]
     },
     "postalCode": "1182",
@@ -1906,7 +1908,6 @@
         "krankenschwester-m-w-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly": "VD",
         "nurse-f-m-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly": "VD",
         "infermiere-f-h-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly": "VD",
-        "infirmier-f-h-en-ctr-ehc-vd-aubonne": "VD",
         "krankenschwester-f-h-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly": "VD",
         "infermiera-m-f-in-ctr-ensemble-hospitalier-de-la-cote-ehc-aubonne": "VD",
         "infermiera-m-f-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly-47fec1b6": "VD",
@@ -1929,8 +1930,8 @@
         "krankenschwester-f-h-in-ctr-ensemble-hospitalier-de-la-cote-ehc-gilly": "VD"
       },
       "fr": {
-        "infirmier-f-h-en-ctr-ehc-vd-aubonne": "VD",
-        "infirmier-f-h-en-ctr-ehc-vd-gilly-8c1245d3": "VD"
+        "infirmier-f-h-en-ctr-ehc-vd-gilly-8c1245d3": "VD",
+        "infirmier-f-h-en-ctr-ehc-vd-aubonne-10829186": "VD"
       }
     }
   },
@@ -2702,12 +2703,12 @@
       "infirmier-specialise-soins-intensifs-f-h-ehc-vd-morges-d68125d4",
       "infermiere-specializzato-in-cure-intensive-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-71e0de55",
       "infirmier-specialise-soins-intensifs-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges",
-      "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
       "infirmier-specialise-soins-intensifs-f-h-ehc-vd-morges-00f53953",
       "intensivpflegefachkraft-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges-f0aaa574",
       "infirmier-specialise-soins-intensifs-f-h-ehc-vd-morges-8fd1af81",
       "infirmier-specialise-soins-intensifs-f-h-ehc-vd-morges",
-      "intensive-care-nurse-f-h-ensemble-hospitalier-de-la-cote-ehc-morges"
+      "intensive-care-nurse-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
+      "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2722,11 +2723,11 @@
         "infirmier-specialise-soins-intensifs-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges-42ee72a6",
         "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-a98ae403",
         "infirmier-specialise-soins-intensifs-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges",
-        "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
         "intensivpflegefachkraft-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges-f0aaa574",
         "infirmier-specialise-soins-intensifs-f-h-ehc-vd-morges-8fd1af81",
         "infirmier-specialise-soins-intensifs-f-h-ehc-vd-morges",
-        "intensive-care-nurse-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-5029c131"
+        "intensive-care-nurse-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-5029c131",
+        "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges"
       ],
       "en": [
         "infirmier-specialise-soins-intensifs-f-h-ehc-vd-morges-8fd1af81",
@@ -2756,16 +2757,17 @@
         "infermiere-specializzato-in-cure-intensive-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-71e0de55": "VD",
         "infirmier-specialise-soins-intensifs-f-h-ehc-vd-morges-00f53953": "VD",
         "intensivpflegefachkraft-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges-f0aaa574": "VD",
-        "intensive-care-nurse-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-5029c131": "VD"
+        "intensive-care-nurse-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-5029c131": "VD",
+        "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-a98ae403": "VD"
       },
       "en": {
         "infirmier-specialise-soins-intensifs-f-h-ehc-vd-morges-8fd1af81": "VD",
         "intensivpflegefachkraft-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges-f0aaa574": "VD",
-        "intensive-care-nurse-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-5029c131": "VD"
+        "intensive-care-nurse-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-5029c131": "VD",
+        "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-a98ae403": "VD"
       },
       "de": {
         "infirmier-specialise-soins-intensifs-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges": "VD",
-        "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges": "VD",
         "infirmier-specialise-soins-intensifs-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges-42ee72a6": "VD",
         "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-a98ae403": "VD",
         "intensivpflegefachkraft-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges-f0aaa574": "VD",
@@ -2775,7 +2777,8 @@
       "fr": {
         "infirmier-specialise-soins-intensifs-f-h-ehc-vd-morges": "VD",
         "intensivpflegefachkraft-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges-f0aaa574": "VD",
-        "intensive-care-nurse-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-5029c131": "VD"
+        "intensive-care-nurse-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-5029c131": "VD",
+        "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-a98ae403": "VD"
       }
     },
     "sourceIdentityHistory": [
@@ -3882,7 +3885,6 @@
       "biomedical-engineering-intern-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
       "praktikant-in-biomedical-engineering-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
       "stagiaire-ingenieur-biomedical-f-h-ehc-vd-morges",
-      "secretaire-medicale-f-h-ehc-vd-morges",
       "medical-assistant-internal-medicine-f-h-november-2027-ensemble-hospitalier-de-la-cote-ehc-morges",
       "trainee-assistant-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
       "medical-secretary-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
@@ -4383,7 +4385,9 @@
       "physician-assistant-internal-medicine-f-m-may-2028-ensemble-hospitalier-de-la-cote-ehc-morges",
       "assistenzarzt-innere-medizin-f-h-mai-2028-ensemble-hospitalier-de-la-cote-ehc-morges",
       "medico-assistente-medicina-interna-f-h-maggio-2028-ensemble-hospitalier-de-la-cote-ehc-morges",
-      "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges"
+      "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges",
+      "secretaire-medicale-f-h-ehc-vd-morges",
+      "secretaire-medicale-f-h-ehc-vd-morges-926f1188"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -4409,26 +4413,30 @@
         "medico-assistente-medicina-interna-f-h-maggio-2028-ensemble-hospitalier-de-la-cote-ehc-morges-59a45f2c",
         "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges-9bea5bd6",
         "physician-assistant-internal-medicine-f-m-may-2028-ensemble-hospitalier-de-la-cote-ehc-morges",
-        "assistenzarzt-innere-medizin-f-h-mai-2028-ensemble-hospitalier-de-la-cote-ehc-morges"
+        "assistenzarzt-innere-medizin-f-h-mai-2028-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "secretaire-medicale-f-h-ehc-vd-morges-926f1188"
       ],
       "de": [
         "medizinischer-assistent-f-m-ensemble-hospitalier-de-la-cote-ehc-morges",
         "medico-assistente-medicina-interna-f-h-maggio-2028-ensemble-hospitalier-de-la-cote-ehc-morges",
         "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges",
         "physician-assistant-internal-medicine-f-m-may-2028-ensemble-hospitalier-de-la-cote-ehc-morges",
-        "assistenzarzt-innere-medizin-f-h-mai-2028-ensemble-hospitalier-de-la-cote-ehc-morges-7ea5096b"
+        "assistenzarzt-innere-medizin-f-h-mai-2028-ensemble-hospitalier-de-la-cote-ehc-morges-7ea5096b",
+        "secretaire-medicale-f-h-ehc-vd-morges"
       ],
       "en": [
         "medico-assistente-medicina-interna-f-h-maggio-2028-ensemble-hospitalier-de-la-cote-ehc-morges",
         "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges",
         "physician-assistant-internal-medicine-f-m-may-2028-ensemble-hospitalier-de-la-cote-ehc-morges-4a011f41",
-        "assistenzarzt-innere-medizin-f-h-mai-2028-ensemble-hospitalier-de-la-cote-ehc-morges"
+        "assistenzarzt-innere-medizin-f-h-mai-2028-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "secretaire-medicale-f-h-ehc-vd-morges"
       ],
       "fr": [
         "medico-assistente-medicina-interna-f-h-maggio-2028-ensemble-hospitalier-de-la-cote-ehc-morges",
         "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges-9bea5bd6",
         "physician-assistant-internal-medicine-f-m-may-2028-ensemble-hospitalier-de-la-cote-ehc-morges",
-        "assistenzarzt-innere-medizin-f-h-mai-2028-ensemble-hospitalier-de-la-cote-ehc-morges"
+        "assistenzarzt-innere-medizin-f-h-mai-2028-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "secretaire-medicale-f-h-ehc-vd-morges-926f1188"
       ]
     },
     "postalCode": "1110",
@@ -4487,7 +4495,6 @@
         "biomedical-engineering-intern-f-h-ensemble-hospitalier-de-la-cote-ehc-morges": "VD",
         "praktikant-in-biomedical-engineering-f-h-ensemble-hospitalier-de-la-cote-ehc-morges": "VD",
         "stagiaire-ingenieur-biomedical-f-h-ehc-vd-morges": "VD",
-        "secretaire-medicale-f-h-ehc-vd-morges": "VD",
         "trainee-assistant-f-h-ensemble-hospitalier-de-la-cote-ehc-morges": "VD",
         "medico-assistente-medicina-interna-f-h-maggio-2028-ensemble-hospitalier-de-la-cote-ehc-morges-cb77fc70": "VD",
         "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges-c45487f8": "VD",
@@ -4966,7 +4973,8 @@
         "medico-assistente-medicina-interna-f-h-maggio-2028-ensemble-hospitalier-de-la-cote-ehc-morges-4f1c4f60": "VD",
         "physician-assistant-internal-medicine-f-m-may-2028-ensemble-hospitalier-de-la-cote-ehc-morges-05aec476": "VD",
         "assistenzarzt-innere-medizin-f-h-mai-2028-ensemble-hospitalier-de-la-cote-ehc-morges-54317abe": "VD",
-        "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges-28609cae": "VD"
+        "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges-28609cae": "VD",
+        "secretaire-medicale-f-h-ehc-vd-morges-926f1188": "VD"
       },
       "de": {
         "medizinischer-assistent-f-m-ensemble-hospitalier-de-la-cote-ehc-morges": "VD",
@@ -5980,7 +5988,6 @@
         "biomedical-engineering-intern-f-h-ensemble-hospitalier-de-la-cote-ehc-morges": "VD",
         "praktikant-in-biomedical-engineering-f-h-ensemble-hospitalier-de-la-cote-ehc-morges": "VD",
         "stagiaire-ingenieur-biomedical-f-h-ehc-vd-morges": "VD",
-        "secretaire-medicale-f-h-ehc-vd-morges": "VD",
         "trainee-assistant-f-h-ensemble-hospitalier-de-la-cote-ehc-morges": "VD",
         "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges-c45487f8": "VD",
         "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges-9bea5bd6": "VD",
@@ -6458,7 +6465,8 @@
         "medico-assistente-medicina-interna-f-h-maggio-2028-ensemble-hospitalier-de-la-cote-ehc-morges-4f1c4f60": "VD",
         "physician-assistant-internal-medicine-f-m-may-2028-ensemble-hospitalier-de-la-cote-ehc-morges-05aec476": "VD",
         "assistenzarzt-innere-medizin-f-h-mai-2028-ensemble-hospitalier-de-la-cote-ehc-morges-54317abe": "VD",
-        "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges-28609cae": "VD"
+        "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges-28609cae": "VD",
+        "secretaire-medicale-f-h-ehc-vd-morges-926f1188": "VD"
       }
     }
   },
@@ -9735,13 +9743,13 @@
         "zukunftiger-hesav-la-source-pflegediplom-f-m-ensemble-hospitalier-de-la-cote-ehc-morges-cace6ca2",
         "aide-soignant-in-medicina-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-298049a0",
         "nurse-assistant-in-medicine-f-m-ensemble-hospitalier-de-la-cote-ehc-morges-7ed91f3a",
-        "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
         "aide-soignant-in-medicina-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-194d9131",
         "infirmation-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
         "infermiera-di-collegamento-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
         "helfer-in-der-medizin-f-m-ensemble-hospitalier-de-la-cote-ehc-morges",
         "infermiere-specializzato-in-cure-intensive-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
-        "intensive-care-nurse-f-h-ensemble-hospitalier-de-la-cote-ehc-morges"
+        "intensive-care-nurse-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges"
       ],
       "it": [
         "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-8d137ec8",
@@ -9804,11 +9812,11 @@
         "infirmier-futur-diplome-hesav-la-source-f-h-ehc-vd-morges-c115ab2e",
         "aide-soignant-in-medicina-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-298049a0",
         "aide-soignant-en-medecine-f-h-ehc-vd-morges-a3022ca0",
-        "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
         "aide-soignant-in-medicina-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-194d9131",
         "infermiera-di-collegamento-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
         "helfer-in-der-medizin-f-m-ensemble-hospitalier-de-la-cote-ehc-morges",
-        "infermiere-specializzato-in-cure-intensive-f-h-ensemble-hospitalier-de-la-cote-ehc-morges"
+        "infermiere-specializzato-in-cure-intensive-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges"
       ],
       "de": [
         "infirmier-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-6b5827bf",
@@ -9916,7 +9924,6 @@
         "aide-soignant-en-medecine-f-h-ehc-vd-morges-a3022ca0": "VD",
         "aide-soignant-in-medicina-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-298049a0": "VD",
         "aide-soignant-in-medicina-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-194d9131": "VD",
-        "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges": "VD",
         "infirmier-f-h-ehc-vd-morges": "VD",
         "aide-soignant-in-medicina-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-a1c9de89": "VD",
         "nurse-f-m-ensemble-hospitalier-de-la-cote-ehc-morges-83d85bcc": "VD",
@@ -10013,7 +10020,6 @@
         "nurse-assistant-in-medicine-f-m-ensemble-hospitalier-de-la-cote-ehc-morges-7ed91f3a": "VD",
         "aide-soignant-in-medicina-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-298049a0": "VD",
         "aide-soignant-in-medicina-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-194d9131": "VD",
-        "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges": "VD",
         "infirmier-f-h-ehc-vd-morges": "VD",
         "aide-soignant-in-medicina-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-a1c9de89": "VD",
         "infirmier-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges-a0116384": "VD",
@@ -10143,11 +10149,11 @@
       "infirmier-f-h-ensemble-hospitalier-de-la-cote-ehc-morges-6b5827bf",
       "infirmier-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges-a0116384",
       "infirmation-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
-      "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
       "infermiera-di-collegamento-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
       "helfer-in-der-medizin-f-m-ensemble-hospitalier-de-la-cote-ehc-morges",
       "infermiere-specializzato-in-cure-intensive-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
-      "intensive-care-nurse-f-h-ensemble-hospitalier-de-la-cote-ehc-morges"
+      "intensive-care-nurse-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
+      "fachkrankenschwester-pfleger-intensivpflege-f-h-ensemble-hospitalier-de-la-cote-ehc-morges"
     ]
   },
   {

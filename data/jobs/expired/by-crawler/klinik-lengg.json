@@ -112,12 +112,14 @@
         "eeg-assistentin-eeg-assistent-a-klinik-lengg-zurich",
         "assistente-eeg-assistente-eeg-a-klinik-lengg-zurich",
         "assistant-eeg-assistant-eeg-a-klinik-lengg-zurich",
+        "eeg-assistant-eeg-assistant-a-klinik-lengg-zurich-f97e20c0",
         "eeg-assistant-eeg-assistant-a-klinik-lengg-zurich"
       ],
       "fr": [
         "eeg-assistentin-eeg-assistent-a-klinik-lengg-zurich",
         "assistente-eeg-assistente-eeg-a-klinik-lengg-zurich",
         "eeg-assistant-eeg-assistant-a-klinik-lengg-zurich",
+        "assistant-eeg-assistant-eeg-a-klinik-lengg-zurich-297794aa",
         "assistant-eeg-assistant-eeg-a-klinik-lengg-zurich"
       ],
       "de": [
@@ -578,16 +580,20 @@
     "expiredAt": "2026-11-11T09:44:39.653Z",
     "previousSlugs": [
       "formateurs-professionnels-infirmiere-diplomee-hf-fh-a-klinik-lengg-zurich",
+      "infirmiere-hf-fh-a-klinik-lengg-zurich",
       "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich",
-      "infirmiere-hf-fh-a-klinik-lengg-zurich"
+      "formazione-professionale-dipl-infermiera-hf-fh-a-klinik-lengg-zurich",
+      "vocational-trainer-dipl-nurse-hf-fh-a-klinik-lengg-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
         "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich-240fa894",
+        "formazione-professionale-dipl-infermiera-hf-fh-a-klinik-lengg-zurich",
         "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich"
       ],
       "en": [
-        "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich"
+        "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich",
+        "vocational-trainer-dipl-nurse-hf-fh-a-klinik-lengg-zurich"
       ],
       "fr": [
         "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich",
@@ -595,6 +601,7 @@
         "infirmiere-hf-fh-a-klinik-lengg-zurich"
       ],
       "de": [
+        "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich-240fa894",
         "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich"
       ]
     },
@@ -621,13 +628,15 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich": "ZH"
+        "formazione-professionale-dipl-infermiera-hf-fh-a-klinik-lengg-zurich": "ZH",
+        "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich-240fa894": "ZH"
       },
       "en": {
-        "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich": "ZH"
+        "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich": "ZH",
+        "vocational-trainer-dipl-nurse-hf-fh-a-klinik-lengg-zurich": "ZH"
       },
       "de": {
-        "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich": "ZH"
+        "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich-240fa894": "ZH"
       },
       "fr": {
         "infirmiere-hf-fh-a-klinik-lengg-zurich": "ZH",
@@ -3783,7 +3792,6 @@
       "specialista-in-salute-neuroriabilitazione-a-in-turni-mattina-e-sera-klinik-lengg-zurich",
       "healthcare-specialist-neurorehabilitation-a-in-early-and-late-shifts-klinik-lengg-zurich",
       "specialiste-en-sante-readaptation-neurologique-a-en-quarts-de-travail-matin-et-soir-klinik-lengg-zurich",
-      "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg",
       "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-e-spatdienst-klinik-lengg-zurich-8092304c",
       "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg-fe13bcf2",
       "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-4e0a4e0d",
@@ -3849,13 +3857,53 @@
       "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-457498db",
       "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-3556357d",
       "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-26286521",
-      "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-984de2a0"
+      "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-984de2a0",
+      "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg",
+      "specialista-specialista-in-salute-neuroriabilitazione-a-in-servizio-mattutino-e-posticipato-klinik-lengg-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
         "specialista-in-salute-neuroriabilitazione-a-in-turni-mattina-e-sera-klinik-lengg-zurich",
         "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-e-spatdienst-klinik-lengg-zurich-8092304c",
         "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg-fe13bcf2",
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg-18cdbe24",
+        "specialista-specialista-in-salute-neuroriabilitazione-a-in-servizio-mattutino-e-posticipato-klinik-lengg-zurich",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-2affaba3",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-f27a55b1",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-c8059bc3",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-4ebcdd3e",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-9ca49b8b",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-f0f295e5",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-2e3c6651",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-cca9d7b3",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-f158d6a9",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-c94794bc",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-95736abd",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-457498db",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-3556357d",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-2f3da8e5",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-cdf1be21",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-26286521",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-984de2a0",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-4e0a4e0d",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-21e0570e",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-79b202eb",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-6ab5917a",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-891292a7",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-60116e21",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-0782fd3f",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-284f0b59",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-ec06cb72",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-8d4a8bec",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-99f734a8",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-77ed8053",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-aa68ca3e",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-32d764f8",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-f6499ba7",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-a79693fc",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-36d257cd",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-ec92d09b",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-67a43ad3",
         "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg"
       ],
       "en": [
@@ -3877,7 +3925,13 @@
         "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-36d257cd",
         "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-ec92d09b",
         "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-4e0a4e0d",
-        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg"
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-26286521",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-984de2a0",
+        "specialista-in-salute-neuroriabilitazione-a-in-turni-mattina-e-sera-klinik-lengg-zurich",
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-e-spatdienst-klinik-lengg-zurich-8092304c",
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg-fe13bcf2",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-67a43ad3"
       ],
       "fr": [
         "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-2f3da8e5",
@@ -3898,10 +3952,55 @@
         "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-26286521",
         "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-984de2a0",
         "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-67a43ad3",
-        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg"
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg",
+        "specialista-in-salute-neuroriabilitazione-a-in-turni-mattina-e-sera-klinik-lengg-zurich",
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-e-spatdienst-klinik-lengg-zurich-8092304c",
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg-fe13bcf2",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-4e0a4e0d",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-21e0570e",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-79b202eb",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-6ab5917a",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-891292a7",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-60116e21",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-0782fd3f",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-284f0b59",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-ec06cb72",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-8d4a8bec",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-99f734a8",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-77ed8053",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-aa68ca3e",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-32d764f8",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-f6499ba7",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-a79693fc",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-36d257cd",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-ec92d09b"
       ],
       "de": [
         "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg-fe13bcf2",
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg-18cdbe24",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-26286521",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-984de2a0",
+        "specialista-in-salute-neuroriabilitazione-a-in-turni-mattina-e-sera-klinik-lengg-zurich",
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-e-spatdienst-klinik-lengg-zurich-8092304c",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-4e0a4e0d",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-21e0570e",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-79b202eb",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-6ab5917a",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-891292a7",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-60116e21",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-0782fd3f",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-284f0b59",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-ec06cb72",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-8d4a8bec",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-99f734a8",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-77ed8053",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-aa68ca3e",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-32d764f8",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-f6499ba7",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-a79693fc",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-36d257cd",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-ec92d09b",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-67a43ad3",
         "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg"
       ]
     },
@@ -3933,24 +4032,111 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg": "ZH",
         "healthcare-specialist-neurorehabilitation-a-in-early-and-late-shifts-klinik-lengg-zurich": "ZH",
-        "specialiste-en-sante-readaptation-neurologique-a-en-quarts-de-travail-matin-et-soir-klinik-lengg-zurich": "ZH"
+        "specialiste-en-sante-readaptation-neurologique-a-en-quarts-de-travail-matin-et-soir-klinik-lengg-zurich": "ZH",
+        "specialista-specialista-in-salute-neuroriabilitazione-a-in-servizio-mattutino-e-posticipato-klinik-lengg-zurich": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-2affaba3": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-f27a55b1": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-c8059bc3": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-4ebcdd3e": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-9ca49b8b": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-f0f295e5": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-2e3c6651": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-cca9d7b3": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-f158d6a9": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-c94794bc": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-95736abd": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-457498db": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-3556357d": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-2f3da8e5": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-cdf1be21": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-26286521": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-984de2a0": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-4e0a4e0d": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-21e0570e": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-79b202eb": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-6ab5917a": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-891292a7": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-60116e21": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-0782fd3f": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-284f0b59": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-ec06cb72": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-8d4a8bec": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-99f734a8": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-77ed8053": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-aa68ca3e": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-32d764f8": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-f6499ba7": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-a79693fc": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-36d257cd": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-ec92d09b": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-67a43ad3": "ZH",
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg-18cdbe24": "ZH"
       },
       "en": {
         "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg": "ZH",
         "healthcare-specialist-neurorehabilitation-a-in-early-and-late-shifts-klinik-lengg-zurich": "ZH",
-        "specialiste-en-sante-readaptation-neurologique-a-en-quarts-de-travail-matin-et-soir-klinik-lengg-zurich": "ZH"
+        "specialiste-en-sante-readaptation-neurologique-a-en-quarts-de-travail-matin-et-soir-klinik-lengg-zurich": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-26286521": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-984de2a0": "ZH",
+        "specialista-in-salute-neuroriabilitazione-a-in-turni-mattina-e-sera-klinik-lengg-zurich": "ZH",
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-e-spatdienst-klinik-lengg-zurich-8092304c": "ZH",
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg-fe13bcf2": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-67a43ad3": "ZH"
       },
       "de": {
-        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg": "ZH",
         "healthcare-specialist-neurorehabilitation-a-in-early-and-late-shifts-klinik-lengg-zurich": "ZH",
-        "specialiste-en-sante-readaptation-neurologique-a-en-quarts-de-travail-matin-et-soir-klinik-lengg-zurich": "ZH"
+        "specialiste-en-sante-readaptation-neurologique-a-en-quarts-de-travail-matin-et-soir-klinik-lengg-zurich": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-26286521": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-984de2a0": "ZH",
+        "specialista-in-salute-neuroriabilitazione-a-in-turni-mattina-e-sera-klinik-lengg-zurich": "ZH",
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-e-spatdienst-klinik-lengg-zurich-8092304c": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-4e0a4e0d": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-21e0570e": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-79b202eb": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-6ab5917a": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-891292a7": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-60116e21": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-0782fd3f": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-284f0b59": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-ec06cb72": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-8d4a8bec": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-99f734a8": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-77ed8053": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-aa68ca3e": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-32d764f8": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-f6499ba7": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-a79693fc": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-36d257cd": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-ec92d09b": "ZH",
+        "specialiste-sante-neuroreadaptation-a-en-debut-de-service-et-en-fin-de-service-klinik-lengg-zurich-67a43ad3": "ZH",
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg-18cdbe24": "ZH"
       },
       "fr": {
         "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg": "ZH",
         "healthcare-specialist-neurorehabilitation-a-in-early-and-late-shifts-klinik-lengg-zurich": "ZH",
-        "specialiste-en-sante-readaptation-neurologique-a-en-quarts-de-travail-matin-et-soir-klinik-lengg-zurich": "ZH"
+        "specialiste-en-sante-readaptation-neurologique-a-en-quarts-de-travail-matin-et-soir-klinik-lengg-zurich": "ZH",
+        "specialista-in-salute-neuroriabilitazione-a-in-turni-mattina-e-sera-klinik-lengg-zurich": "ZH",
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-e-spatdienst-klinik-lengg-zurich-8092304c": "ZH",
+        "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg-fe13bcf2": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-4e0a4e0d": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-21e0570e": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-79b202eb": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-6ab5917a": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-891292a7": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-60116e21": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-0782fd3f": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-284f0b59": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-ec06cb72": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-8d4a8bec": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-99f734a8": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-77ed8053": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-aa68ca3e": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-32d764f8": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-f6499ba7": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-a79693fc": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-36d257cd": "ZH",
+        "specialist-health-neurorehabilitation-a-in-early-and-late-service-klinik-lengg-zurich-ec92d09b": "ZH"
       }
     }
   },
