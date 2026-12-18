@@ -28,7 +28,15 @@ export function candidateLinksHash(links) {
 
 const fail = (code, status = 0) => Object.assign(new Error(code), { code, ...(status ? { status } : {}) });
 
-function pinnedGet(url, pinned, { requestImpl, signal, maxBytes = LINK_PAGE_MAX_BYTES }) {
+const BROWSER_HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36',
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'Accept-Language': 'it-CH,it;q=0.9,en;q=0.8',
+};
+const CHALLENGE_MARKER = /\/cdn-cgi\/challenge-platform\/|_cf_chl_opt|<title>\s*Just a moment\.\.\.\s*<\/title>/i;
+
+function pinnedGet(url, pinned, { requestImpl, signal, maxBytes, browser, inspectChallenge }) {
+  signal.throwIfAborted();
   return new Promise((accept, reject) => {
     const req = requestImpl(url, {
       method: 'GET', agent: false, signal, servername: url.hostname,
@@ -39,6 +47,7 @@ function pinnedGet(url, pinned, { requestImpl, signal, maxBytes = LINK_PAGE_MAX_
       headers: {
         'User-Agent': 'FrontaliereTicino-AssistedApplication/1.0', 'Accept-Encoding': 'identity',
         Accept: 'text/html,text/plain;q=0.9',
+        ...(browser ? BROWSER_HEADERS : {}),
       },
     }, (response) => {
       const status = response.statusCode;
@@ -48,11 +57,11 @@ function pinnedGet(url, pinned, { requestImpl, signal, maxBytes = LINK_PAGE_MAX_
         accept({ status, headers, body: Buffer.alloc(0) });
         return;
       }
-      if (status !== 200 || !READABLE_CONTENT_TYPE.test(String(headers['content-type'] || ''))
+      if ((status !== 200 && !(inspectChallenge && status === 429)) || !READABLE_CONTENT_TYPE.test(String(headers['content-type'] || ''))
         || (headers['content-encoding'] && headers['content-encoding'] !== 'identity')
         || Number(headers['content-length']) > maxBytes) {
         response.destroy?.();
-        reject(fail('link_page_unreadable', status));
+        reject(fail(browser && [403, 429].includes(status) ? 'link_page_blocked' : 'link_page_unreadable', status));
         return;
       }
       const chunks = [];
@@ -79,16 +88,31 @@ function pinnedGet(url, pinned, { requestImpl, signal, maxBytes = LINK_PAGE_MAX_
  */
 export async function readPublicPage(startUrl, {
   resolve = lookup, requestImpl = request, signal = AbortSignal.timeout(LINK_PAGE_TIMEOUT_MS),
-  maxRedirects = LINK_PAGE_MAX_REDIRECTS, maxBytes = LINK_PAGE_MAX_BYTES,
+  maxRedirects = LINK_PAGE_MAX_REDIRECTS, maxBytes = LINK_PAGE_MAX_BYTES, retryBlocked = false,
 } = {}) {
   let current = String(startUrl || '');
+  let browser = false;
   for (let hop = 0; hop <= maxRedirects; hop += 1) {
+    signal.throwIfAborted();
     if (!isFetchablePublicUrl(current)) throw fail('link_page_not_public');
     const url = new URL(current);
     if (url.port) throw fail('link_page_not_public');
     const addresses = await resolve(url.hostname, { all: true });
     if (!addresses.length || addresses.some((entry) => isPrivateAddress(entry.address))) throw fail('link_page_not_public');
-    const result = await pinnedGet(url, addresses[0], { requestImpl, signal, maxBytes });
+    const options = { requestImpl, signal, maxBytes };
+    let result;
+    try {
+      result = await pinnedGet(url, addresses[0], { ...options, browser, inspectChallenge: retryBlocked && !browser });
+      if (result.status === 429 && !CHALLENGE_MARKER.test(result.body.toString('utf8'))) {
+        throw fail('link_page_unreadable', 429);
+      }
+    } catch (error) {
+      if (!retryBlocked || browser || error?.status !== 403) throw error;
+    }
+    if (!result || result.status === 429) {
+      browser = true;
+      result = await pinnedGet(url, addresses[0], { ...options, browser });
+    }
     if (result.status >= 300 && result.status < 400) {
       if (!result.headers.location) throw fail('link_page_unreadable', result.status);
       current = new URL(result.headers.location, url).href;
