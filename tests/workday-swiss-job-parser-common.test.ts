@@ -82,6 +82,7 @@ describe('createWorkdaySwissParser — faceted Workday auth outcome', () => {
   });
 
   const makeParser = (overrides: Record<string, unknown> = {}) => createWorkdaySwissParser({
+    countryFacetParameter: 'locationCountry',
     companyKey: 'testco',
     companyName: 'Test Co',
     companyDomain: 'testco.com',
@@ -367,6 +368,7 @@ describe('createWorkdaySwissParser — externalPath location fallback (Eraneos: 
     mockTenant();
 
     const parser = createWorkdaySwissParser({
+      countryFacetParameter: 'locationCountry',
       companyKey: 'testco',
       companyName: 'Test Co',
       companyDomain: 'testco.com',
@@ -388,6 +390,7 @@ describe('createWorkdaySwissParser — externalPath location fallback (Eraneos: 
     mockTenant();
 
     const parser = createWorkdaySwissParser({
+      countryFacetParameter: 'locationCountry',
       companyKey: 'testco',
       companyName: 'Test Co',
       companyDomain: 'testco.com',
@@ -458,6 +461,7 @@ describe('createWorkdaySwissParser — externalPath location fallback (Medbase: 
     mockTenant();
 
     const parser = createWorkdaySwissParser({
+      countryFacetParameter: 'locationCountry',
       companyKey: 'testco',
       companyName: 'Test Co',
       companyDomain: 'testco.com',
@@ -479,6 +483,7 @@ describe('createWorkdaySwissParser — externalPath location fallback (Medbase: 
     mockTenant();
 
     const parser = createWorkdaySwissParser({
+      countryFacetParameter: 'locationCountry',
       companyKey: 'testco',
       companyName: 'Test Co',
       companyDomain: 'testco.com',
@@ -527,6 +532,7 @@ describe('createWorkdaySwissParser — detail location wins over an N Locations 
     });
 
     const parser = createWorkdaySwissParser({
+      countryFacetParameter: 'locationCountry',
       companyKey: 'galderma',
       companyName: 'Galderma',
       companyDomain: 'galderma.com',
@@ -577,6 +583,7 @@ describe('createWorkdaySwissParser — requisition location override', () => {
     });
 
     const parser = createWorkdaySwissParser({
+      countryFacetParameter: 'locationCountry',
       companyKey: 'galderma',
       companyName: 'Galderma',
       companyDomain: 'galderma.com',
@@ -617,6 +624,7 @@ describe('createWorkdaySwissParser — requisition location override', () => {
     });
 
     const parser = createWorkdaySwissParser({
+      countryFacetParameter: 'locationCountry',
       companyKey: 'galderma',
       companyName: 'Galderma',
       companyDomain: 'galderma.com',
@@ -679,6 +687,7 @@ describe('createWorkdaySwissParser — detail URL is required for vacancy identi
     });
 
     const parser = createWorkdaySwissParser({
+      countryFacetParameter: 'locationCountry',
       companyKey: 'testco',
       companyName: 'Test Co',
       companyDomain: 'testco.com',
@@ -751,6 +760,7 @@ describe('createWorkdaySwissParser — HQ default is not a fallback on the facet
     });
 
     const parser = createWorkdaySwissParser({
+      countryFacetParameter: 'locationCountry',
       companyKey: 'testco',
       companyName: 'Test Co',
       companyDomain: 'testco.com',
@@ -781,6 +791,7 @@ describe('createWorkdaySwissParser — tenant facility location table', () => {
   });
 
   const makeParser = (overrides: Record<string, unknown> = {}) => createWorkdaySwissParser({
+    countryFacetParameter: 'locationCountry',
     companyKey: 'testco',
     companyName: 'Test Co',
     companyDomain: 'testco.com',
@@ -956,6 +967,7 @@ describe('createWorkdaySwissParser — foreign-only Swiss board is a proven empt
 
   function parser(opts: Record<string, unknown> = {}) {
     return createWorkdaySwissParser({
+      countryFacetParameter: 'locationCountry',
       companyKey: 'testco',
       companyName: 'Test Co',
       companyDomain: 'testco.com',
@@ -1206,6 +1218,7 @@ describe('createWorkdaySwissParser — canton-only segments', () => {
   }
 
   const makeParser = () => createWorkdaySwissParser({
+    countryFacetParameter: 'locationCountry',
     companyKey: 'testco',
     companyName: 'Test Co',
     companyDomain: 'testco.com',
@@ -1270,6 +1283,7 @@ describe('createWorkdaySwissParser — req without a vacancy body', () => {
     });
 
     const jobs = await createWorkdaySwissParser({
+      countryFacetParameter: 'locationCountry',
       companyKey: 'testco',
       companyName: 'Test Co',
       companyDomain: 'testco.com',
@@ -1409,17 +1423,8 @@ describe('createWorkdaySwissParser — countryFacetParameter', () => {
   });
 });
 
-/**
- * The generator of «one PR per Workday tenant» was the facet NAME: a tenant
- * that calls its country facet `Country` / `Location_Country` answers HTTP 400
- * or HTTP 422 to the default `locationCountry`, the run fell back to the whole
- * board, and the zero could never be proven (the proof needs an ACCEPTED
- * faceted query). Ferring, KONE and Imerys each got a hand-written key. The
- * factory now reads the board's facets after either validation response and
- * picks the key itself; a board such as Temenos with no usable country facet
- * falls back to its complete-board proof.
- */
-describe('createWorkdaySwissParser — country facet discovery after HTTP 400/422', () => {
+// The unfiltered response determines which POSTs the recorder and replay need.
+describe('createWorkdaySwissParser — country facet discovery before filtering', () => {
   const ORIGINAL_FETCH = global.fetch;
   const CH_ID = '187134fccb084a0ea9b4b95f23890dbe';
   afterEach(() => {
@@ -1529,7 +1534,6 @@ describe('createWorkdaySwissParser — country facet discovery after HTTP 400/42
     const jobs = await makeParser().fetchAllJobs();
 
     expect(bodies.map((body) => body.appliedFacets)).toEqual([
-      { locationCountry: [CH_ID] },
       {},
       { Country: [CH_ID] },
     ]);
@@ -1537,7 +1541,7 @@ describe('createWorkdaySwissParser — country facet discovery after HTTP 400/42
     expect(isAuthoritativeEmptySnapshot(jobs)).toBe(false);
   });
 
-  it('recovers from a literal HTTP 422 facet validation response without losing the Swiss postings', async () => {
+  it('avoids a request the tenant would reject with HTTP 422', async () => {
     const bodies = mockTenant({
       accepts: { Country: [SWISS_POSTING] },
       board: [SWISS_POSTING, FOREIGN_POSTING],
@@ -1551,7 +1555,6 @@ describe('createWorkdaySwissParser — country facet discovery after HTTP 400/42
     const jobs = await makeParser().fetchAllJobs();
 
     expect(bodies.map((body) => body.appliedFacets)).toEqual([
-      { locationCountry: [CH_ID] },
       {},
       { Country: [CH_ID] },
     ]);
@@ -1574,7 +1577,6 @@ describe('createWorkdaySwissParser — country facet discovery after HTTP 400/42
     // The board summary read for discovery is reused by the proof: no second
     // unfiltered read.
     expect(bodies.map((body) => body.appliedFacets)).toEqual([
-      { locationCountry: [CH_ID] },
       {},
       { Location_Country: [CH_ID] },
     ]);
@@ -1597,7 +1599,7 @@ describe('createWorkdaySwissParser — country facet discovery after HTTP 400/42
 
     const jobs = await makeParser().fetchAllJobs();
 
-    expect(bodies.map((body) => Object.keys(body.appliedFacets))).toEqual([['locationCountry'], [], []]);
+    expect(bodies.map((body) => Object.keys(body.appliedFacets))).toEqual([[], []]);
     expect(jobs).toHaveLength(0);
     expect(isAuthoritativeEmptySnapshot(jobs)).toBe(false);
     expect(() => verdict(jobs)).toThrow(/not a proven authoritative empty state/);
@@ -1617,7 +1619,7 @@ describe('createWorkdaySwissParser — country facet discovery after HTTP 400/42
     const jobs = await makeParser().fetchAllJobs();
 
     // `locationMainGroup` is a group, not a filter key: never queried.
-    expect(bodies.map((body) => Object.keys(body.appliedFacets))).toEqual([['locationCountry'], [], []]);
+    expect(bodies.map((body) => Object.keys(body.appliedFacets))).toEqual([[], []]);
     expect(jobs).toHaveLength(0);
     expect(isAuthoritativeEmptySnapshot(jobs)).toBe(false);
   });
@@ -1635,7 +1637,7 @@ describe('createWorkdaySwissParser — country facet discovery after HTTP 400/42
 
     const jobs = await makeParser({ proveForeignOnlyBoardEmpty: true }).fetchAllJobs();
 
-    expect(bodies.map((body) => Object.keys(body.appliedFacets))).toEqual([['locationCountry'], [], []]);
+    expect(bodies.map((body) => Object.keys(body.appliedFacets))).toEqual([[], []]);
     expect(jobs).toHaveLength(0);
     expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);
   });
@@ -1676,12 +1678,12 @@ describe('createWorkdaySwissParser — country facet discovery after HTTP 400/42
 
     const jobs = await makeParser().fetchAllJobs();
 
-    expect(bodies.map((body) => body.appliedFacets)).toEqual([{ locationCountry: [CH_ID] }, {}, {}]);
+    expect(bodies.map((body) => body.appliedFacets)).toEqual([{}, { locationCountry: [CH_ID] }, {}]);
     expect(jobs.map((job: any) => job.title)).toEqual([SWISS_POSTING.title]);
     expect(isAuthoritativeEmptySnapshot(jobs)).toBe(false);
   });
 
-  it('does not read the board or stamp a zero after an anti-bot block', async () => {
+  it('stops after an anti-bot block on the board discovery request', async () => {
     const bodies = mockTenant({
       accepts: {},
       board: [FOREIGN_POSTING],
@@ -1691,7 +1693,7 @@ describe('createWorkdaySwissParser — country facet discovery after HTTP 400/42
 
     const jobs = await makeParser().fetchAllJobs();
 
-    expect(bodies.map((body) => body.appliedFacets)).toEqual([{ locationCountry: [CH_ID] }]);
+    expect(bodies.map((body) => body.appliedFacets)).toEqual([{}]);
     expect(jobs).toHaveLength(0);
     expect((jobs as any).fetchOutcome).toBe('anti_bot_block');
     expect(isAuthoritativeEmptySnapshot(jobs)).toBe(false);
