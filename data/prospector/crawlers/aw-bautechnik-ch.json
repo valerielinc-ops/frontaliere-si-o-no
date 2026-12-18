@@ -1,0 +1,25 @@
+{
+  "companyKey": "aw-bautechnik-ch",
+  "companyName": "AW Bautechnik GmbH",
+  "companyHost": "schreinerzeitung.ch",
+  "verifiedEmployerDomain": "aw-bautechnik.ch",
+  "platform": "schreinerzeitung.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.schreinerzeitung.ch/de"
+  ],
+  "detailTemplate": "/sites/default/files/sz/stellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Techn. Projektleiter:in Konstruktion 80-100%",
+    "Furnierspezialist :in (80-100%)",
+    "Projektleiter:in / AVOR Innenausbau 80-100%"
+  ],
+  "canton": "ZH",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-18T12:53:55.926Z",
+  "candidateKey": "aw-bautechnik@pfaffikon-zh"
+}
