@@ -72,7 +72,7 @@ describe('Temenos crawler parser', () => {
 
     const jobs = await fetchAllTemenosJobs();
 
-    expect(calls[0].body.appliedFacets).toEqual({ locationCountry: [SWISS_ID] });
+    expect(calls.map(({ body }) => body.appliedFacets)).toEqual([{}, { locationCountry: [SWISS_ID] }]);
     expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);
     expect(jobs).toEqual([]);
   });
@@ -102,7 +102,7 @@ describe('Temenos crawler parser', () => {
 
     const jobs = await fetchAllTemenosJobs();
 
-    expect(calls[0].body.appliedFacets).toEqual({ locationCountry: [SWISS_ID] });
+    expect(calls.map(({ body }) => body.appliedFacets)).toEqual([{}, { locationCountry: [SWISS_ID] }]);
     expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);
     expect(jobs).toEqual([]);
   });
@@ -129,7 +129,7 @@ describe('Temenos crawler parser', () => {
     expect(jobs).toEqual([]);
   });
 
-  it('proves empty after a rejected facet when the complete fallback board is foreign-only', async () => {
+  it('proves empty from the complete foreign-only board without sending an unsupported facet', async () => {
     const foreignPosting = {
       title: 'Platform Engineer',
       locationsText: 'Paris, France',
@@ -158,7 +158,6 @@ describe('Temenos crawler parser', () => {
     const jobs = await fetchAllTemenosJobs();
 
     expect(calls.map(({ body }) => body.appliedFacets)).toEqual([
-      { locationCountry: [SWISS_ID] },
       {},
       {},
     ]);
