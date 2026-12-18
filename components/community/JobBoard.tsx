@@ -3058,6 +3058,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const [assistedOfferSource, setAssistedOfferSource] = useState<'experiment' | 'offerwall_fallback'>('experiment');
  const assistedOfferAvailable = assistedApplicationVariant === 'assisted_application'
   || (assistedApplicationVariant === 'rewarded_ad' && assistedOfferSource === 'offerwall_fallback');
+ const boardFallbackSingleScreen = boardSingleScreen && assistedApplicationVariant === 'rewarded_ad'
+  && assistedOfferSource === 'offerwall_fallback' && Boolean(assistedApplicationJob);
  const [rewardedApplicationJob, setRewardedApplicationJob] = useState<JobListing | null>(null);
  // The open rewarded offer resumes a click after the Offerwall recovery reload.
  const [rewardedApplicationResumed, setRewardedApplicationResumed] = useState(false);
@@ -8701,8 +8703,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
  };
 
  useEffect(() => {
-  if (!rewardedApplicationJob) boardCheckoutAutoStartRef.current = null;
- }, [rewardedApplicationJob]);
+  if (boardFallbackSingleScreen && assistedApplicationJob) {
+   autoStartBoardCheckout(assistedApplicationJob);
+  } else if (!rewardedApplicationJob) {
+   boardCheckoutAutoStartRef.current = null;
+  }
+ }, [boardFallbackSingleScreen, assistedApplicationJob, rewardedApplicationJob, autoStartBoardCheckout]);
 
  useEffect(() => {
   if (!assistedApplicationJob) {
@@ -8813,8 +8819,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }, [isJobDetailView, selectedJob?.id, warmAssistedCheckout]);
 
  const retryUnifiedCheckout = () => {
-  if (boardSingleScreen && rewardedApplicationJob) {
-   void startBoardCheckout(rewardedApplicationJob);
+  const boardJob = boardFallbackSingleScreen ? assistedApplicationJob : boardSingleScreen ? rewardedApplicationJob : null;
+  if (boardJob) {
+   void startBoardCheckout(boardJob);
    return;
   }
   const sheetJob = sumUpSheetCheckout && (rewardedApplicationJob || assistedApplicationJob);
@@ -9570,7 +9577,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  const sheetCheckoutNeedsRefresh = Boolean(sheetPaymentOptionsContext
   && activeSumUpPayment?.requestVersion !== assistedCheckoutRequestVersionRef.current);
- const cardCheckoutFailed = Boolean((sheetPaymentOptionsContext || (boardSingleScreen && rewardedApplicationJob))
+ const cardCheckoutFailed = Boolean((sheetPaymentOptionsContext || boardFallbackSingleScreen || (boardSingleScreen && rewardedApplicationJob))
   && assistedPayOption === 'now' && assistedCheckoutError);
  const assistedApplicationCardPanelJsx = (
   <Suspense fallback={<div className="min-h-[496px] rounded-stripe border border-edge bg-surface-alt" aria-busy="true" />}>
@@ -9611,7 +9618,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
   </div>
  ) : null;
 
- const assistedApplicationOfferJsx = activeSumUpPayment && !unifiedAssistedCheckout && !(boardSingleScreen && rewardedApplicationJob) ? (
+ const boardCheckoutPaymentProps = {
+  paymentOptions: unifiedPaymentOptions ? {
+   ...unifiedPaymentOptions,
+   disabled: sumUpPaymentBusy || (!activeSumUpPayment && Boolean(assistedCheckoutError)),
+  } : undefined,
+  paymentWidget: activeCheckoutRedirect ? assistedCheckoutContinueJsx
+   : !activeSumUpPayment && assistedCheckoutError ? null
+   : <div className="min-h-[496px] min-w-0">{assistedApplicationCardPanelJsx}</div>,
+ };
+
+ const assistedApplicationOfferJsx = activeSumUpPayment && !unifiedAssistedCheckout && !boardFallbackSingleScreen && !(boardSingleScreen && rewardedApplicationJob) ? (
   <Suspense fallback={applicationOfferCodeLoadingJsx}>
    {payOnSubmissionOffered ? (
     <SumUpPaymentSheet onClose={closeSumUpPayment} busy={sumUpPaymentBusy}>
@@ -9647,13 +9664,14 @@ const JobBoard: React.FC<JobBoardProps> = ({
     jobTitle={sanitizeJobTitle(localizedJobDisplayTitle(assistedApplicationJob, locale))}
     variant={assistedApplicationVariant}
     copyVariant={assistedApplicationCopyVariant}
-    layoutVariant={assistedApplicationLayoutVariant}
-    layoutExperimentActive={assistedApplicationLayoutExperimentActive}
+    layoutVariant={boardFallbackSingleScreen ? 'variant_7' : assistedApplicationLayoutVariant}
+    layoutExperimentActive={!boardFallbackSingleScreen && assistedApplicationLayoutExperimentActive}
     priceVariant={assistedApplicationPriceVariant}
     priceExperimentActive={assistedApplicationPriceExperimentActive}
-    unifiedCheckout={unifiedAssistedCheckout}
-    paymentOptions={unifiedAssistedCheckout ? unifiedPaymentOptions : undefined}
-    paymentWidget={payOnSubmissionOffered && unifiedAssistedCheckout && (activeSumUpPayment || (!assistedCheckoutError && !activeCheckoutRedirect)) ? (
+    unifiedCheckout={unifiedAssistedCheckout || boardFallbackSingleScreen}
+    trigger={boardFallbackSingleScreen ? OFFERWALL_FIRST_UNIFIED_TRIGGER : undefined}
+    paymentOptions={boardFallbackSingleScreen ? boardCheckoutPaymentProps.paymentOptions : unifiedAssistedCheckout ? unifiedPaymentOptions : undefined}
+    paymentWidget={boardFallbackSingleScreen ? boardCheckoutPaymentProps.paymentWidget : payOnSubmissionOffered && unifiedAssistedCheckout && (activeSumUpPayment || (!assistedCheckoutError && !activeCheckoutRedirect)) ? (
      assistedApplicationCardPanelJsx
     ) : unifiedAssistedCheckout && activeSumUpPayment ? (
      <Suspense fallback={applicationOfferCodeLoadingJsx}>
@@ -9673,13 +9691,13 @@ const JobBoard: React.FC<JobBoardProps> = ({
     ) : unifiedAssistedCheckout ? assistedCheckoutContinueJsx : null}
     jobDetails={assistedApplicationJobDetails(assistedApplicationJob)}
     onChooseExternal={handleAssistedExternal}
-    onChoosePaid={handleAssistedPaid}
+    onChoosePaid={boardFallbackSingleScreen ? retryUnifiedCheckout : handleAssistedPaid}
     onClose={() => {
      invalidateAssistedCheckout();
      setAssistedApplicationJob(null);
      setAssistedOfferSource('experiment');
     }}
-    paidLoading={assistedCheckoutBusy || sumUpPaymentBusy}
+    paidLoading={sumUpPaymentBusy || (!boardFallbackSingleScreen && assistedCheckoutBusy)}
     error={assistedCheckoutError}
    />
  </Suspense>
@@ -9724,13 +9742,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
       onChooseFree: invalidateAssistedCheckout,
       unifiedCheckout: true,
       paidLoading: sumUpPaymentBusy,
-      paymentOptions: unifiedPaymentOptions ? {
-       ...unifiedPaymentOptions,
-       disabled: sumUpPaymentBusy || (!activeSumUpPayment && Boolean(assistedCheckoutError)),
-      } : undefined,
-      paymentWidget: activeCheckoutRedirect ? assistedCheckoutContinueJsx
-       : !activeSumUpPayment && assistedCheckoutError ? null
-       : <div className="min-h-[496px] min-w-0">{assistedApplicationCardPanelJsx}</div>,
+      ...boardCheckoutPaymentProps,
      } : {}),
     } : undefined}
     paidOfferSeen={rewardedApplicationFreeChosen}
