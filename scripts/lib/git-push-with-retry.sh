@@ -64,6 +64,9 @@
 #   - Caller must have already configured `git config user.email/user.name`,
 #     staged the appropriate files, and created the local commit BEFORE
 #     invoking this helper.
+#   - `--regenerate-cmd` runs in a child Bash with `-e -o pipefail`. Required
+#     steps must propagate failure; use explicit `|| true` only for a step the
+#     caller intentionally treats as best-effort.
 #   - Branch defaults to `main` (the only branch any data-refresh workflow
 #     in this repo pushes to). Override with --branch if needed.
 #   - --soft-fail-exhausted: on exhausting MAX_ATTEMPTS, warn and exit 0
@@ -213,7 +216,13 @@ old_history_guard_main
 run_regenerate_with_retry() {
   local regenerate_attempt=1
   while true; do
-    if eval "$REGENERATE_CMD"; then return 0; fi
+    # This function checks the command's status in an `if` so it can retry an
+    # index-lock failure. Bash suppresses errexit for `eval` in that context,
+    # which lets a later `git add` hide an earlier generator failure in a
+    # semicolon chain. Run the caller's command in its own strict Bash instead:
+    # cwd and exported environment are inherited, while only explicitly
+    # tolerated failures (`|| true`) remain non-fatal.
+    if bash -e -o pipefail -c "$REGENERATE_CMD"; then return 0; fi
     if [ "$regenerate_attempt" -ge 3 ] || [ ! -f ".git/index.lock" ]; then return 1; fi
     echo "::warning::Regenerate hit a transient git index lock; retrying (attempt $((regenerate_attempt + 1))/3)"
     sleep "$regenerate_attempt"
