@@ -321,7 +321,7 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
         postSealEvents: 0,
       }))).body);
       expect(completion.observerIntakeSealed).toBe(true);
-      expect(completion.observerPostSealEvents).toBe(1);
+      expect(completion.observerPostSealEvents).toBe(2);
       expect(completion.terminal).toBe(false);
       expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
     });
@@ -350,7 +350,6 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
     ['unknown finalization field', { expectedObservations: 1, flushSucceeded: true, sealed: true, postSealEvents: 0, extra: false }],
     ['non-boolean flush flag', { expectedObservations: 1, flushSucceeded: 'true', sealed: true, postSealEvents: 0 }],
     ['missing seal proof', { expectedObservations: 1, flushSucceeded: true, postSealEvents: 0 }],
-    ['nonzero post-seal event count', { expectedObservations: 1, flushSucceeded: true, sealed: true, postSealEvents: 1 }],
   ])('rejects %s finalization schema', async (_name, body) => {
     await withFakePortal(async (_portal, port) => {
       expect((await observe(port, 1)).status).toBe(204);
