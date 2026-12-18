@@ -16,7 +16,7 @@ import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import { researchContacts } from '../../functions/src/applicationContactsResearch.js';
-import { readPublicPage, searchPeopleWithCodex } from './lib/contacts.mjs';
+import { readPublicPage, resolveEmployerDomain, searchPeopleWithCodex } from './lib/contacts.mjs';
 
 /**
  * @param {Array<{company:string, jobUrl?:string, jobTitle?:string, location?:string, language?:string}>} employers
@@ -32,6 +32,7 @@ export async function measureCoverage(employers, { search, readPage }) {
       order: { companyName: company, jobUrl: employer.jobUrl, jobTitle: employer.jobTitle || '', location: employer.location || '' },
       draft: { language: employer.language || 'it' },
       search, readPage, dryRun: true,
+      employerDomain: await resolveEmployerDomain({ ...employer, companyName: company }),
     });
     if (result.status === 'failed') report.failed += 1;
     else if (result.found > 0) report.withContact += 1;

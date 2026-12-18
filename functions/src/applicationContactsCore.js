@@ -97,8 +97,8 @@ function phraseStarts(tokens, phrase) {
 /** A role counts for a person only when one of its occurrences starts this many words from one of the name's. */
 export const ROLE_NEAR_NAME_WORDS = 15;
 
-/** The source must explicitly attribute the role in the same sentence or text block as the name. */
-export function pageNamesPerson({ text, name, company, role }) {
+/** Verify the role by its local attribution, or by an unambiguous entry on the employer site. */
+export function pageNamesPerson({ text, name, company, role, employerSource = false }) {
   const folded = foldText(text);
   if (!folded) return { ok: false, reason: 'page_empty' };
   const words = nameWords(name);
@@ -108,13 +108,23 @@ export function pageNamesPerson({ text, name, company, role }) {
   const tokens = folded.split(' ');
   const forms = nameForms(words);
   const companyForms = [...new Set([foldText(company), core])];
-  if (!companyForms.some((form) => phraseStarts(tokens, form).length)) return { ok: false, reason: 'company_not_on_page' };
+  if (!employerSource && !companyForms.some((form) => phraseStarts(tokens, form).length)) return { ok: false, reason: 'company_not_on_page' };
   if (!forms.some((form) => phraseStarts(tokens, form).length)) return { ok: false, reason: 'name_not_on_page' };
   const foldedRole = foldText(role);
   if (foldedRole.length < 2 || foldedRole.length > ROLE_MAX_CHARS) return { ok: false, reason: 'role_invalid' };
   if (!phraseStarts(tokens, foldedRole).length) return { ok: false, reason: 'role_not_on_page' };
 
-  const attributed = String(text).split(/[.!?;]\s+|[\r\n]+/u).some((part) => {
+  const lines = String(text).split(/[\r\n]+/u).filter((line) => line.trim());
+  const units = lines.flatMap((line, index) => {
+    const sentences = line.split(/[.!?;]\s+/u);
+    // Team cards often render the name as a heading followed by a separate title.
+    const next = lines[index + 1];
+    if (employerSource && next && forms.includes(foldText(line)) && wrap(foldText(next)).startsWith(wrap(foldedRole))) {
+      sentences.push(`${line}, ${next.split(/[.!?;]\s+/u)[0]}`);
+    }
+    return sentences;
+  });
+  const attributed = units.some((part) => {
     const unit = foldText(part);
     const unitTokens = unit.split(' ');
     const names = forms.flatMap((form) => phraseStarts(unitTokens, form));
@@ -123,22 +133,25 @@ export function pageNamesPerson({ text, name, company, role }) {
     const withoutEmployer = companyForms.reduce((value, form) => value.replaceAll(wrap(form), ' '), wrap(unit));
     if (/\b(?:sa|ag|gmbh|sagl|sarl|srl|spa|ltd|inc|llc|plc|bv|nv)\b/.test(withoutEmployer)) return false;
 
+    const nearby = roles.some((start) => names.some((position) => Math.abs(start - position) <= ROLE_NEAR_NAME_WORDS));
+    if (!nearby) return false;
     const raw = part.normalize('NFKD').replace(/\p{M}+/gu, '').toLowerCase().replace(/ß/g, 'ss');
     const pattern = (phrase) => phrase.replaceAll(' ', '[^\\p{L}\\p{N}]+');
-    if (roles.some((start) => names.some((position) => Math.abs(start - position) <= ROLE_NEAR_NAME_WORDS))) {
-      return companyForms.some((form) => {
-        const employer = pattern(form);
-        const title = pattern(foldedRole);
-        const connector = '(?:at|of|for|chez|de la|de l|du|de|bei|der|von|fur|presso|della|dello|dell|del|di|per)';
-        const affiliation = new RegExp(`(?:^|[^\\p{L}\\p{N}])${title}(?: +${connector}['’ ]+| *[–—,] *)${employer}(?:[.!?)]*$| *[,–—] *(?!(?:and|et|und|e|y|or|ou|oder|o)\\b))`, 'u');
-        if (affiliation.test(raw)) return true;
-        // A self-contained list entry can label the employer before the name and role.
-        return forms.some((person) => new RegExp(
-          `^${employer} *: *${pattern(person)} *[,–—] *${title}[.!?]*$`, 'u',
-        ).test(raw.trim()));
-      });
-    }
-    return false;
+    const explicit = companyForms.some((form) => {
+      const employer = pattern(form);
+      const title = pattern(foldedRole);
+      const connector = '(?:at|of|for|chez|de la|de l|du|de|bei|der|von|fur|presso|della|dello|dell|del|di|per)';
+      const affiliation = new RegExp(`(?:^|[^\\p{L}\\p{N}])${title}(?: +${connector}['’ ]+| *[–—,] *)${employer}(?:[.!?)]*$| *[,–—] *(?!(?:and|et|und|e|y|or|ou|oder|o)\\b))`, 'u');
+      if (affiliation.test(raw)) return true;
+      // A self-contained list entry can label the employer before the name and role.
+      return forms.some((person) => new RegExp(
+        `^${employer} *: *${pattern(person)} *[,–—] *${title}[.!?]*$`, 'u',
+      ).test(raw.trim()));
+    });
+    if (explicit || !employerSource) return explicit;
+    // An explicit affiliation on an employer page overrides its implicit attribution.
+    const foreignAffiliation = new RegExp(`(?:^|[^\\p{L}\\p{N}])${pattern(foldedRole)} +(?:at|of|for|chez|de la|de l|du|de|bei|der|von|fur|presso|della|dello|dell|del|di|per)['’ ]+\\p{L}`, 'u');
+    return !foreignAffiliation.test(raw);
   });
   return attributed ? { ok: true } : { ok: false, reason: 'role_not_attributed' };
 }

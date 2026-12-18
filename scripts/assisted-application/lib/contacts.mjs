@@ -13,11 +13,16 @@
  * Nothing here logs a name, a role, a link or a message.
  */
 import net from 'node:net';
+import { readFileSync } from 'node:fs';
+import { ATS_DOMAINS } from '../../lib/email-enrichment.mjs';
+import { isKnownAggregatorDomain } from '../../lib/known-aggregator-domains.mjs';
+import { registrableDomain } from '../../lib/prospector/registrable.mjs';
+import { slugify } from '../../lib/employer-sectors.mjs';
 import { codexPrompt } from '../../../functions/src/assistedApplicationAiPrompts.js';
 import { checkDraftTexts } from '../../../functions/src/assistedApplicationAiDraftCore.js';
-import { htmlToText } from '../../../functions/src/assistedApplicationAiJob.js';
+import { htmlToText, portalOf } from '../../../functions/src/assistedApplicationAiJob.js';
 import { readPublicPage as fetchPublicPage } from '../../../functions/src/assistedApplicationCandidateLinks.js';
-import { cleanMessage, contactsMode, MESSAGE_MAX_CHARS } from '../../../functions/src/applicationContactsCore.js';
+import { cleanMessage, companyCore, contactsMode, MESSAGE_MAX_CHARS } from '../../../functions/src/applicationContactsCore.js';
 import { researchContacts } from '../../../functions/src/applicationContactsResearch.js';
 
 const SEARCH_TIMEOUT_MS = 4 * 60 * 1000;
@@ -152,6 +157,46 @@ export function publicContactEvidence({ html, finalUrl }) {
 
 export const readPublicPage = async (url) => publicContactEvidence(await fetchPublicPage(url));
 
+const EXTRA_SHARED_DOMAINS = new Set([
+  'work.swiss',
+  'gmail.com', 'outlook.com', 'hotmail.com', 'yahoo.com', 'bluewin.ch', 'icloud.com',
+  'wordpress.com', 'wixsite.com', 'github.io',
+]);
+
+function directEmployerDomain(value) {
+  const domain = registrableDomain(value);
+  return /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(domain) && !ATS_DOMAINS.has(domain)
+    && !EXTRA_SHARED_DOMAINS.has(domain) && !isKnownAggregatorDomain(value)
+    && !portalOf(value) && !portalOf(`https://${domain}/`) ? domain : '';
+}
+
+let crawlerEmployers;
+export async function resolveEmployerDomain(order, db = null, draft = null) {
+  if (!crawlerEmployers) {
+    try {
+      crawlerEmployers = JSON.parse(readFileSync(new URL('../../../data/crawler-companies-auto.json', import.meta.url), 'utf8'));
+    } catch {
+      crawlerEmployers = [];
+    }
+  }
+  const key = slugify(order.companyId || order.companyName);
+  const name = companyCore(order.companyName);
+  const matching = crawlerEmployers.filter((company) => company.key === key || (name && companyCore(company.name) === name));
+  const catalogDomains = new Set(matching.map((company) => directEmployerDomain(company.website)
+    || directEmployerDomain(company.careersUrl)).filter(Boolean));
+  const website = directEmployerDomain(order.companyWebsite)
+    || (catalogDomains.size === 1 ? [...catalogDomains][0] : '');
+  if (website) return website;
+
+  const record = db && key ? await db.collection('employer_contacts').doc(key).get().then((doc) => doc.data()).catch(() => null) : null;
+  return directEmployerDomain(record?.domain)
+    || [order.applyUrl, draft?.channel?.applyUrl, draft?.job?.applyUrl, order.jobUrl]
+      .map(directEmployerDomain).find(Boolean)
+    || [order.companyEmail, draft?.channel?.email, record?.email]
+      .map((email) => directEmployerDomain(String(email || '').split('@')[1])).find(Boolean)
+    || '';
+}
+
 function messageSystemPrompt(language) {
   return `You write a short message that a job candidate may copy and send to a person at the company they applied to. The candidate reviews it and sends it themselves.
 
@@ -221,6 +266,7 @@ export async function findContactsAfterSend({
     const { requestCodexBrokerJson } = requestJson ? { requestCodexBrokerJson: requestJson } : await import('../../lib/ai-models.mjs');
     const result = await researchContacts({
       db, orderId, order, draft, mode, search, readPage,
+      employerDomain: await resolveEmployerDomain(order, db, draft),
       writeMessage: messageWriter({ requestJson: requestCodexBrokerJson }),
       nowMs: nowMs(),
     });

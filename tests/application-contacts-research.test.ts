@@ -9,7 +9,7 @@ import {
   loadContactsView,
 } from '../functions/src/applicationContactsStore.js';
 import { researchContacts, verifyProposals } from '../functions/src/applicationContactsResearch.js';
-import { findContactsAfterSend, messageWriter, parseProposals, publicContactEvidence, searchPrompt, waitForSubmitted } from '../scripts/assisted-application/lib/contacts.mjs';
+import { findContactsAfterSend, messageWriter, parseProposals, publicContactEvidence, resolveEmployerDomain, searchPrompt, waitForSubmitted } from '../scripts/assisted-application/lib/contacts.mjs';
 import { measureCoverage } from '../scripts/assisted-application/contacts-coverage.mjs';
 
 // Invented company and people only.
@@ -62,7 +62,7 @@ describe('verifying what the model proposed', () => {
     const ownUrl = 'https://www.officine-lago-verde.ch/team/';
     const check = (date: string | null, finalUrl = 'https://news.example.ch/story/') => verifyProposals(
       [proposal('Marta Bellavista', 'Direttrice di produzione', ownUrl)],
-      { company: COMPANY, jobUrl: 'https://officine-lago-verde.ch/jobs/', nowMs,
+      { company: COMPANY, employerDomain: 'officine-lago-verde.ch', nowMs,
         readPage: async () => publicContactEvidence({
           html: `<p>${PAGES['https://example.ch/team']}</p>${date ? `<meta content="${date}" property="article:published_time">` : ''}`,
           finalUrl,
@@ -74,6 +74,33 @@ describe('verifying what the model proposed', () => {
     expect((await check(dateAt(0, 16))).rejected).toEqual({ source_date_unverified: 1 });
     expect((await check(null)).rejected).toEqual({ source_date_unverified: 1 });
     expect((await check(null, ownUrl)).verified).toHaveLength(1);
+  });
+
+  it('keeps undated team entries on the employer domain and excludes another company on the same page', async () => {
+    const companyWebsite = 'https://jobs.officine-lago-verde.co.uk/';
+    const employerDomain = await resolveEmployerDomain({ companyName: COMPANY, companyWebsite, jobUrl: 'https://jobs.ch/job/' });
+    expect(employerDomain).toBe('officine-lago-verde.co.uk');
+    const url = 'https://careers.officine-lago-verde.co.uk/team/';
+    const { verified, rejected } = await verifyProposals([
+      proposal('Marta Bellavista', 'Direttrice di produzione', url),
+      proposal('Elio Azzurri', 'Direttore tecnico', url),
+      proposal('Dino Grigi', 'Capo reparto', url),
+    ], { company: COMPANY, employerDomain, readPage: async () => publicContactEvidence({
+      finalUrl: url,
+      html: '<h2>Marta Bellavista</h2><p>Direttrice di produzione</p><h2>Elio Azzurri</h2><p>Direttore tecnico presso Officine Nuvola</p><p>Dino Grigi, Capo reparto, Impianti Finti Sagl</p>',
+    }) });
+    expect(verified.map(({ name }) => name)).toEqual(['Marta Bellavista']);
+    expect(rejected).toEqual({ role_not_attributed: 2 });
+  });
+
+  it('prefers a direct apply host and skips ATS and boards before using a known employer email', async () => {
+    const order = { companyName: COMPANY, jobUrl: 'https://jobs.ch/job/', companyEmail: 'team@officine-lago-verde.ch' };
+    expect(await resolveEmployerDomain({ ...order, applyUrl: 'https://jobs.officine-verdi.ch/apply/' })).toBe('officine-verdi.ch');
+    expect(await resolveEmployerDomain({ ...order, applyUrl: 'https://tenant.wd1.myworkdayjobs.com/apply/' })).toBe('officine-lago-verde.ch');
+    expect(await resolveEmployerDomain(order, null, {
+      channel: { applyUrl: 'https://tenant.successfactors.eu/apply/' },
+      job: { applyUrl: 'https://careers.officine-verdi.ch/apply/' },
+    })).toBe('officine-verdi.ch');
   });
 
   it('opens each source once and no more than eight pages', async () => {
