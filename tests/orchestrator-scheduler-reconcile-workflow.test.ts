@@ -33,11 +33,17 @@ const SCHEDULER_TARGETS: SchedulerTarget[] = [
 ];
 
 type WorkflowStep = { name?: string; run?: string; uses?: string; with?: Record<string, unknown> };
-type WorkflowFile = { jobs: Record<string, { steps: WorkflowStep[] }> };
+type WorkflowFile = {
+  jobs: Record<string, { steps: WorkflowStep[] }>;
+  on?: { push?: { paths?: string[] } };
+};
+
+function workflowFile(): WorkflowFile {
+  return YAML.parse(fs.readFileSync(WORKFLOW_PATH, 'utf8')) as WorkflowFile;
+}
 
 function workflowSteps(): WorkflowStep[] {
-  const workflow = YAML.parse(fs.readFileSync(WORKFLOW_PATH, 'utf8')) as WorkflowFile;
-  return workflow.jobs['deploy-functions'].steps;
+  return workflowFile().jobs['deploy-functions'].steps;
 }
 
 function reconcileRun(target: SchedulerTarget): string {
@@ -72,7 +78,7 @@ function sparseRulesIncludePath(patterns: string[], targetPath: string): boolean
 function runReconcileWithFakeGcloud(
   run: string,
   states: string[],
-  { resumeFails = false, expectedJob }: { resumeFails?: boolean; expectedJob: string },
+  { resumeExitCode = 0, expectedJob }: { resumeExitCode?: number; expectedJob: string },
 ) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-scheduler-reconcile-'));
   const stateFile = path.join(directory, 'states');
@@ -83,6 +89,15 @@ function runReconcileWithFakeGcloud(
   fs.writeFileSync(stateIndexFile, '0');
   fs.writeFileSync(resumeCountFile, '0');
   fs.writeFileSync(sleepCountFile, '0');
+  fs.writeFileSync(path.join(directory, 'timeout'), `#!/bin/sh
+set -eu
+case "$1:$2" in
+  --kill-after=2s:30s|--kill-after=5s:300s) shift 2 ;;
+  *) exit 43 ;;
+esac
+[ "$#" -gt 0 ] || exit 43
+exec "$@"
+`);
   fs.writeFileSync(path.join(directory, 'gcloud'), `#!/bin/sh
 set -eu
 if [ "$1" = scheduler ] && [ "$2" = jobs ] && [ "$3" = describe ]; then
@@ -95,6 +110,10 @@ if [ "$1" = scheduler ] && [ "$2" = jobs ] && [ "$3" = describe ]; then
   printf '%s' "$index" > "$GCS_STATE_INDEX"
   state=$(sed -n "\${index}p" "$GCS_STATE_SEQUENCE")
   [ -n "$state" ] || exit 42
+  case "$state" in
+    __EXIT_124__) exit 124 ;;
+    __EXTRA_ENABLED__) printf 'ENABLED\\nextra\\n'; exit 0 ;;
+  esac
   printf '%s\\n' "$state"
   exit 0
 fi
@@ -105,7 +124,7 @@ if [ "$1" = scheduler ] && [ "$2" = jobs ] && [ "$3" = resume ]; then
   [ "$7" = '--quiet' ] || exit 43
   count=$(cat "$GCS_RESUME_COUNT")
   printf '%s' "$((count + 1))" > "$GCS_RESUME_COUNT"
-  [ "$GCS_RESUME_FAIL" != 1 ] || exit 1
+  [ "$GCS_RESUME_EXIT_CODE" = 0 ] || exit "$GCS_RESUME_EXIT_CODE"
   exit 0
 fi
 exit 43
@@ -117,6 +136,7 @@ printf '%s' "$((count + 1))" > "$GCS_SLEEP_COUNT"
 exit 0
 `);
   fs.chmodSync(path.join(directory, 'gcloud'), 0o755);
+  fs.chmodSync(path.join(directory, 'timeout'), 0o755);
   fs.chmodSync(path.join(directory, 'sleep'), 0o755);
   const result = spawnSync('bash', ['--noprofile', '--norc', '-euo', 'pipefail', '-c', run], {
     cwd: WORKFLOW_ROOT,
@@ -129,7 +149,7 @@ exit 0
       GCS_STATE_INDEX: stateIndexFile,
       GCS_RESUME_COUNT: resumeCountFile,
       GCS_SLEEP_COUNT: sleepCountFile,
-      GCS_RESUME_FAIL: resumeFails ? '1' : '0',
+      GCS_RESUME_EXIT_CODE: String(resumeExitCode),
     },
   });
   const resumeCount = Number(fs.readFileSync(resumeCountFile, 'utf8'));
@@ -146,7 +166,7 @@ describe('Cloud Scheduler deployment reconciliation', () => {
     const firestoreIndex = steps.findIndex((step) => step.name === 'Deploy Firestore indexes');
     const reconciles = SCHEDULER_TARGETS.map((target) => {
       const step = steps.find((candidate) => candidate.name === target.stepName);
-      expect(step?.run).toBe(`bash ${RECONCILE_SCRIPT} ${target.job}`);
+      expect(step?.run).toBe(`timeout --kill-after=5s 300s bash ${RECONCILE_SCRIPT} ${target.job}`);
       return steps.indexOf(step!);
     });
 
@@ -155,6 +175,10 @@ describe('Cloud Scheduler deployment reconciliation', () => {
     expect(reconciles.every((index) => index > deployIndex && index < firestoreIndex)).toBe(true);
     expect(ORCHESTRATOR_CLOUD_SCHEDULE).toBe('0 21 * * *');
     expect(fs.readFileSync(WORKFLOW_PATH, 'utf8')).toContain('project_id: frontaliere-ticino');
+  });
+
+  it('runs when the shared helper changes on main', () => {
+    expect(workflowFile().on?.push?.paths).toContain(RECONCILE_SCRIPT);
   });
 
   it('proves the shared reconcile helper is included by both sparse checkout profiles', () => {
@@ -204,7 +228,7 @@ describe('Cloud Scheduler deployment reconciliation', () => {
 
       it('accepts a resume error only after a fresh read proves ENABLED', () => {
         const result = runReconcileWithFakeGcloud(run(), ['PAUSED', 'ENABLED'], {
-          resumeFails: true,
+          resumeExitCode: 1,
           expectedJob,
         });
 
@@ -244,6 +268,45 @@ describe('Cloud Scheduler deployment reconciliation', () => {
         const result = runReconcileWithFakeGcloud(run(), [], { expectedJob });
 
         expect(result.status).toBe(1);
+        expect(result.resumeCount).toBe(0);
+        expect(result.stdout).toContain('missing or unreadable');
+      });
+
+      it('does not resume when the initial describe times out', () => {
+        const result = runReconcileWithFakeGcloud(run(), ['__EXIT_124__'], { expectedJob });
+
+        expect(result.status).toBe(1);
+        expect(result.describeCount).toBe(1);
+        expect(result.resumeCount).toBe(0);
+        expect(result.stdout).toContain('missing or unreadable');
+      });
+
+      it('accepts a timed-out resume only after a fresh describe proves ENABLED', () => {
+        const result = runReconcileWithFakeGcloud(run(), ['PAUSED', 'ENABLED'], {
+          resumeExitCode: 124,
+          expectedJob,
+        });
+
+        expect(result.status).toBe(0);
+        expect(result.describeCount).toBe(2);
+        expect(result.resumeCount).toBe(1);
+        expect(result.stdout).toContain('final_state=ENABLED action=enabled-after-resume-error');
+      });
+
+      it('fails closed when a post-resume describe times out', () => {
+        const result = runReconcileWithFakeGcloud(run(), ['PAUSED', '__EXIT_124__'], { expectedJob });
+
+        expect(result.status).toBe(1);
+        expect(result.describeCount).toBe(2);
+        expect(result.resumeCount).toBe(1);
+        expect(result.stdout).toContain('Unable to verify');
+      });
+
+      it('rejects extra output from the state formatter', () => {
+        const result = runReconcileWithFakeGcloud(run(), ['__EXTRA_ENABLED__'], { expectedJob });
+
+        expect(result.status).toBe(1);
+        expect(result.describeCount).toBe(1);
         expect(result.resumeCount).toBe(0);
         expect(result.stdout).toContain('missing or unreadable');
       });

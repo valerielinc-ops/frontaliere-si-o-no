@@ -7,6 +7,7 @@ on:
     paths:
       - 'functions/**'
       - 'scripts/assisted-application/reconcile-draft-failures.mjs'
+      - 'scripts/ci/reconcile-cloud-scheduler-job.sh'
       - 'firestore.indexes.json'
       - '.github/workflows/deploy-cloud-functions.yml'
   workflow_dispatch:
@@ -147,10 +148,10 @@ jobs:
           project_id: frontaliere-ticino
 
       - name: Reconcile Loop Clock Cloud Scheduler job
-        run: bash scripts/ci/reconcile-cloud-scheduler-job.sh firebase-schedule-dispatchLoopClock-europe-west6
+        run: timeout --kill-after=5s 300s bash scripts/ci/reconcile-cloud-scheduler-job.sh firebase-schedule-dispatchLoopClock-europe-west6
 
       - name: Reconcile Orchestrator Cloud Scheduler job
-        run: bash scripts/ci/reconcile-cloud-scheduler-job.sh firebase-schedule-dispatchCrawlerOrchestrator-europe-west6
+        run: timeout --kill-after=5s 300s bash scripts/ci/reconcile-cloud-scheduler-job.sh firebase-schedule-dispatchCrawlerOrchestrator-europe-west6
 
       - name: Deploy Firestore indexes
         # Publish indexes before recovery queries that depend on them. Firestore
