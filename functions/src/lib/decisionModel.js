@@ -209,7 +209,6 @@ function checkedAnswers(questions, pick) {
     } else {
       if (!question.options.some((option) => option.value === raw.choice) || !isProbability(raw.confidence)) return null;
       out[question.name] = { answer: raw.choice, confidence: raw.confidence };
-      if (typeof raw.evidence === 'string') out[question.name].evidence = raw.evidence;
     }
   }
   return out;
@@ -386,7 +385,8 @@ function shadowRecords({ use, locale, questions, rules, outcome, textHash, ms, n
  * @param {object} input
  * @param {string} input.text the page or message, as read
  * @param {Array} input.questions see validQuestions
- * @param {Function} [input.checkAnswers] checks answers against the redacted provider input before routing or recording
+ * @param {Function} [input.checkAnswers] checks answers against the questions sent before routing or recording
+ * @param {Function} [input.questionsForText] builds questions from redacted provider input
  * @param {string} input.use a key of DECISION_USES
  * @param {string} [input.locale]
  * @param {unknown} [input.known] values to strike out first (decisionRedaction.js), or a function returning them:
@@ -406,7 +406,7 @@ export async function decide(input = {}, deps = {}) {
 
 async function decideChecked(input, deps) {
   const { use, locale, text, rules } = input;
-  const questions = validQuestions(input.questions);
+  let questions = validQuestions(input.questions);
   if (!questions) return nullAnswers(input.questions, 'invalid_questions');
   const definition = DECISION_USES[use];
   if (!definition) return nullAnswers(questions, 'unknown_use');
@@ -423,6 +423,12 @@ async function decideChecked(input, deps) {
   const cleaned = redactPersonalData(typeof text === 'string' ? text : '', known).trim();
   if (!cleaned) return nullAnswers(questions, 'empty_text');
   if (cleaned.length > definition.maxChars) return nullAnswers(questions, 'text_too_long');
+
+  if (input.questionsForText) {
+    const expanded = validQuestions(input.questionsForText(cleaned));
+    if (!expanded) return nullAnswers(questions, 'invalid_questions');
+    questions = expanded;
+  }
 
   const now = deps.now || Date.now;
   const args = {
@@ -443,7 +449,7 @@ async function decideChecked(input, deps) {
     }
     outcome = { failure: attempt.code };
   }
-  if (outcome.answers && input.checkAnswers) outcome.answers = input.checkAnswers(outcome.answers, cleaned);
+  if (outcome.answers && input.checkAnswers) outcome.answers = input.checkAnswers(outcome.answers, questions);
   const ms = Math.max(0, now() - started);
   const normalizedLocale = normalizeLocale(locale);
 

@@ -93,7 +93,7 @@ describe('the three switches with the real model module', () => {
   const settings = (mode: string) => ({ DECISION_USE_PORTAL_PAGE: mode, DECISION_API_ENABLED: '1', DECISION_API_KEY: 'test-key' });
   const provider = () => vi.fn(async () => ({
     ok: true, status: 200,
-    json: async () => ({ answers: [{ name: 'state', choice: 'form', confidence: 0.96 }, { name: 'sent', probability: 0.02 }] }),
+    json: async () => ({ answers: [{ name: 'state', choice: 'form', confidence: 0.96 }, { name: 'sent', probability: 0.02 }, { name: 'evidence', choice: 'none', confidence: 0.98 }] }),
   }));
 
   it.each([
@@ -105,15 +105,39 @@ describe('the three switches with the real model module', () => {
     ['error', 'Impossibile inviare la candidatura.', 'Impossibile inviare la candidatura.', 'error'],
     ['error', 'Compila il modulo.', 'Impossibile inviare la candidatura.', null],
   ])('checks the evidence for %s on %j', async (choice, text, evidence, expected) => {
-    const fetchImpl = async () => ({
-      ok: true,
-      json: async () => ({ answers: [
-        { name: 'state', choice, confidence: 0.99, evidence },
-        { name: 'sent', probability: choice === 'submitted' ? 0.99 : 0.01 },
-      ] }),
-    });
+    const fetchImpl = async (_url: string, request: RequestInit) => {
+      const questions = JSON.parse(String(request.body)).questions;
+      const evidenceQuestion = questions.find((question: any) => question.name === 'evidence');
+      expect(evidenceQuestion.type).toBe('choice');
+      const selected = evidenceQuestion.choices.find((option: any) => option.value.startsWith('quote_'));
+      return {
+        ok: true,
+        json: async () => ({ answers: [
+          { name: 'state', choice, confidence: 0.99 },
+          { name: 'sent', probability: choice === 'submitted' ? 0.99 : 0.01 },
+          ...(evidence ? [{ name: 'evidence', choice: selected?.value ?? 'none', confidence: 0.99 }] : []),
+        ] }),
+      };
+    };
     const result = await readPortalPage({ text }, { config: settings('on'), fetchImpl });
     expect(result?.state ?? null).toBe(expected);
+  });
+
+  it('requires the evidence choice in Clef and resolves it to the visible quote', async () => {
+    const fetchImpl = vi.fn(async (url: string, request: RequestInit) => {
+      if (url.includes('openai')) return { ok: false, status: 503 };
+      const { questions } = JSON.parse(String(request.body));
+      expect(questions.evidence.type).toBe('choice');
+      expect(questions.evidence.criteria.quote_0).toBe('Candidatura inviata.');
+      return { ok: true, json: async () => ({ result: { answers: {
+        state: { choice: 'submitted', confidence: 0.99 },
+        sent: { noul: 0.99 },
+        evidence: { choice: 'quote_0', confidence: 0.99 },
+      } } }) };
+    });
+    const config = { ...settings('on'), CF_API_TOKEN: 'test-token', CF_ACCOUNT_ID: 'example' };
+    expect(await readPortalPage({ text: 'Candidatura inviata.' }, { config, fetchImpl }))
+      .toMatchObject({ state: 'submitted', provider: 'clef' });
   });
 
   it('off never leaves the process and answers null', async () => {
@@ -133,7 +157,7 @@ describe('the three switches with the real model module', () => {
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     const records = (shadowSink.mock.calls as any)[0][0];
     expect(records.map((record: any) => [record.use, record.question, record.rules_outcome, record.model_outcome, record.ref]))
-      .toEqual([['portal_page', 'state', 'unknown', 'form', 'order_9'], ['portal_page', 'sent', 'unknown', 'false', 'order_9']]);
+      .toEqual([['portal_page', 'state', 'unknown', 'form', 'order_9'], ['portal_page', 'sent', 'unknown', 'false', 'order_9'], ['portal_page', 'evidence', null, 'none', 'order_9']]);
   });
 
   it('on answers with the route', async () => {

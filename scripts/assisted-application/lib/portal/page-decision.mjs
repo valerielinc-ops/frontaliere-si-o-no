@@ -19,7 +19,7 @@
 
 import { createHash } from 'node:crypto';
 import { decide as defaultDecide } from '../../../../functions/src/lib/decisionModel.js';
-import { PORTAL_PAGE_QUESTIONS } from '../../../../functions/src/lib/decisionQuestions.js';
+import { PORTAL_PAGE_QUESTIONS, portalEvidenceQuestion } from '../../../../functions/src/lib/decisionQuestions.js';
 import { CONFIRM_RE, REFUSED_RE, VALIDATION_RE } from './fill.mjs';
 import { knownValuesOf } from '../../../../functions/src/lib/decisionKnown.js';
 
@@ -40,20 +40,34 @@ export const PORTAL_STATE_ROUTES = Object.freeze({
 
 const normalizeQuote = (text) => text.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ').trim();
 
-function checkPortalAnswers(answers, pageText) {
+function portalQuestions(pageText) {
+  const sentences = pageText.match(/[^.!?]+(?:[.!?]+|$)/gu) || [];
+  const lines = pageText.split(/\n+/u);
+  const quotes = [...new Set([...sentences, ...lines].map((quote) => quote.trim()))]
+    .filter((quote) => quote.length <= 300 && [CONFIRM_RE, REFUSED_RE, VALIDATION_RE]
+      .some((marker) => marker.test(normalizeQuote(quote))))
+    .slice(0, 14);
+  return [...PORTAL_PAGE_QUESTIONS, portalEvidenceQuestion(quotes)];
+}
+
+function checkPortalAnswers(answers, questions) {
   const state = answers.state;
   if (state.answer !== 'submitted' && state.answer !== 'error') return answers;
 
-  const quote = normalizeQuote(state.evidence ?? '');
+  const selected = answers.evidence;
+  const evidence = selected.answer.startsWith('quote_')
+    ? questions.find(({ name }) => name === 'evidence').options.find(({ value }) => value === selected.answer)?.description
+    : '';
+  const quote = normalizeQuote(evidence ?? '');
   let answer = 'unknown';
-  if (quote && normalizeQuote(pageText).includes(quote)) {
+  if (quote) {
     if (state.answer === 'submitted' && CONFIRM_RE.test(quote)) answer = 'submitted';
     if (state.answer === 'error') {
       if (VALIDATION_RE.test(quote)) answer = 'form';
       else if (REFUSED_RE.test(quote)) answer = 'error';
     }
   }
-  return { ...answers, state: { answer, confidence: state.confidence } };
+  return { ...answers, state: { answer, confidence: Math.min(state.confidence, selected.confidence) } };
 }
 
 /** The two answers → one state, or null when either is missing or they contradict each other. */
@@ -81,6 +95,7 @@ export async function readPortalPage({ text, locale = '', candidate = null, ref 
     const answers = await decide({
       text: String(text || '').slice(0, PORTAL_PAGE_MAX_CHARS),
       questions: PORTAL_PAGE_QUESTIONS,
+      questionsForText: portalQuestions,
       checkAnswers: checkPortalAnswers,
       use: PORTAL_PAGE_DECISION_USE,
       locale,

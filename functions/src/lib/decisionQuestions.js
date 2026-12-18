@@ -21,11 +21,25 @@ export const PORTAL_PAGE_QUESTIONS = Object.freeze([
   {
     name: 'state',
     type: 'choice',
-    instructions: 'What does this page show about the job application? For submitted, copy the visible confirmation sentence into an evidence string on this answer. For error, copy the visible error message into evidence. Use form for correctable validation errors and unknown when the page is ambiguous.',
+    instructions: 'What does this page show about the job application? For submitted or error, select the exact visible sentence in the evidence question. Use form for correctable validation errors and unknown when the page is ambiguous.',
     options: PORTAL_STATES.map(([value, description]) => ({ value, description })),
   },
   { name: 'sent', type: 'predicate', instructions: 'Does the visible text explicitly confirm that the employer already received this application?' },
 ]);
+
+/** Both providers require a choice; the selected option identifies a verbatim quote. */
+export function portalEvidenceQuestion(quotes) {
+  return {
+    name: 'evidence',
+    type: 'choice',
+    instructions: 'Select the exact sentence on the page that proves the application was sent, explicitly refused, or has a correctable validation error. Select none if no such sentence is present or unclear if a sentence is ambiguous.',
+    options: [
+      { value: 'none', description: 'There is no such sentence on the page' },
+      ...quotes.map((description, index) => ({ value: `quote_${index}`, description })),
+      { value: 'unclear', description: 'There is a relevant sentence but it does not establish the outcome' },
+    ],
+  };
+}
 
 /** Use `inbox`: the main point of an employer's e-mail; the values are those of INBOUND_CATEGORIES. */
 export const INBOUND_MAIL_QUESTIONS = Object.freeze([

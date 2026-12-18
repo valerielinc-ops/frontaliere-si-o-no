@@ -31,7 +31,7 @@ describe('the questions asked to the decision model', () => {
 
   it('fixes the two questions of the portal page', () => {
     expect(PORTAL_PAGE_QUESTIONS.map((question: any) => [question.name, question.type, question.instructions])).toEqual([
-      ['state', 'choice', 'What does this page show about the job application? For submitted, copy the visible confirmation sentence into an evidence string on this answer. For error, copy the visible error message into evidence. Use form for correctable validation errors and unknown when the page is ambiguous.'],
+      ['state', 'choice', 'What does this page show about the job application? For submitted or error, select the exact visible sentence in the evidence question. Use form for correctable validation errors and unknown when the page is ambiguous.'],
       ['sent', 'predicate', 'Does the visible text explicitly confirm that the employer already received this application?'],
     ]);
     expect((PORTAL_PAGE_QUESTIONS[0] as any).options.map((option: any) => option.value))
