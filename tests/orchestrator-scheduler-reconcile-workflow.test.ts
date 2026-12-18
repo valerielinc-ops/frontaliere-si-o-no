@@ -10,7 +10,7 @@ const WORKFLOW_PATH = path.resolve(
   import.meta.dirname,
   '../.github/workflows/deploy-cloud-functions.yml',
 );
-const WORKFLOW_ROOT = path.dirname(WORKFLOW_PATH);
+const WORKFLOW_ROOT = path.resolve(path.dirname(WORKFLOW_PATH), '../..');
 const RECONCILE_SCRIPT = 'scripts/ci/reconcile-cloud-scheduler-job.sh';
 
 type SchedulerTarget = {
