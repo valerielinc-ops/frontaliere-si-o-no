@@ -396,6 +396,7 @@ export default function PasteLinkApplicationPage({
             <div className="relative aspect-video rounded-stripe border border-edge bg-surface-alt">
               <video
                 ref={videoRef}
+                crossOrigin="anonymous"
                 src={video.src}
                 poster={video.poster}
                 controls
