@@ -38,7 +38,7 @@ import { fachkraftApplicationFromPosting, fachkraftApplicationUrl, fachkraftPost
 import { challengeState, passChallenge } from '../../../lib/challenge-pass.mjs';
 import { inPageConfirmation, inPageConfirmationText } from './in-page-confirmation.mjs';
 import { isSpontaneousOrder as isSpontaneousJob } from '../../../../functions/src/lib/spontaneousApplication.js';
-import { EXPAND_ALL_RE, applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, gravityFormsSubmissionOutcome, inPageApplicationOpeners, isApplicationRegionUnsupported, isApplicationRouteBound, isDesignatedGenericApplicationForm, portalJobKey, workdayApplicationStepProof } from './stages.mjs';
+import { EXPAND_ALL_RE, applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, gravityFormsSubmissionOutcome, inPageApplicationOpeners, isApplicationRegionUnsupported, isApplicationRouteBound, isDesignatedGenericApplicationForm, portalJobKey, workdayApplicationStepProof, workdayRouteContinuityKey, workdayStepControlIntent } from './stages.mjs';
 import { BRASSRING_HOME_WITH_PRELOAD_RE, brassRingActiveFields, isBrassRingPrivacyGateText, sameBrassRingPostingAddress } from './brass-ring-route.mjs';
 import { COVER_LETTER_DOCUMENT_CONTEXT_RE, COVER_LETTER_DOCUMENT_TERMS, CV_DOCUMENT_CONTEXT_RE, CV_DOCUMENT_TERMS } from './document-labels.mjs';
 import { advancedToFinalReview } from './final-review.mjs';
@@ -75,6 +75,7 @@ export { hasNewValidationText } from './fill.mjs';
 import { detectLanguageWithConfidence } from '../../../lib/detect-language.mjs';
 import { classifyLiveness, isHardClosed } from '../liveness.mjs';
 import { armFinalFormClickGuardInPage, clearFinalFormGuardInPage, installFinalFormGuardCaptureInPage, readFinalFormGuardStatusInPage } from './form-contract.mjs';
+import { armWorkdayStepDispatchGuardInPage, clearWorkdayStepDispatchGuardInPage, readWorkdayStepDispatchGuardInPage } from './workday-step-control.mjs';
 import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenantAccountRoute, isWorkdayTenantUrl, sameWorkdayJobRoute, workdayBareLocaleFallbackUrl, workdayJobRoute, workdayManualApplicationUrl } from './workday-route.mjs';
 import { POSTING_BINDING_STATUS, resolvePostingBinding } from './posting-binding.mjs';
 import { installPortalReplayFence } from './replay-fence.mjs';
@@ -3899,6 +3900,66 @@ function unresolvedPreDispatchControlClick() {
   const error = new Error('portal_control_click_unresolved');
   error.code = 'portal_control_click_unresolved';
   return error;
+}
+
+/** Dispatch a Workday Next only while the exact snapshot node still proves that intent. */
+async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, continuity } = {}) {
+  const frameNumber = button?.frame;
+  const currentUrl = typeof page?.url === 'function' ? page.url() : '';
+  const frameKey = Number.isSafeInteger(frameNumber) && frameNumber >= 0 ? `${frameNumber}\u0000${String(button?.formId || '')}` : '';
+  const routeKey = workdayRouteContinuityKey(currentUrl);
+  const applyRouteKey = workdayRouteContinuityKey(applyUrl);
+  const postingRouteKey = workdayRouteContinuityKey(postingUrl);
+  if (!frameKey || !button?.id || !button?.documentInstance || !button?.controlInstance
+    || !button?.formId || !button?.formInstance || workdayStepControlIntent(button) !== 'next'
+    || !continuity || continuity.version !== 1 || continuity.formKey !== frameKey
+    || !routeKey || routeKey !== continuity.routeKey || routeKey !== applyRouteKey
+    || !postingRouteKey || postingRouteKey !== continuity.postingRouteKey
+    || !sameWorkdayJobRoute(workdayJobRoute(currentUrl), workdayJobRoute(postingUrl))) {
+    throw unresolvedPreDispatchControlClick();
+  }
+  const frames = typeof page.frames === 'function' ? page.frames() : [];
+  const frame = frames[frameNumber];
+  if (!frame || typeof frame.locator !== 'function' || typeof frame.evaluate !== 'function') {
+    throw unresolvedPreDispatchControlClick();
+  }
+  const id = String(button.id);
+  if (!/^[\w-]{1,80}$/u.test(id) || !/^[\w-]{1,80}$/u.test(String(button.formId))) {
+    throw unresolvedPreDispatchControlClick();
+  }
+  const locator = frame.locator(`[data-aa-id="${id}"]`);
+  if (await locator.count().catch(() => 0) !== 1) throw unresolvedPreDispatchControlClick();
+  const token = randomUUID();
+  const expectedUrl = currentUrl;
+  const armed = await locator.evaluate(armWorkdayStepDispatchGuardInPage, {
+    token,
+    expectedButtonId: id,
+    expectedDocumentInstance: String(button.documentInstance),
+    expectedControlInstance: String(button.controlInstance),
+    expectedFormId: String(button.formId),
+    expectedFormInstance: String(button.formInstance),
+    expectedUrl,
+    nextPattern: NEXT_RE.source,
+    nextFlags: NEXT_RE.flags,
+    submitPattern: SUBMIT_RE.source,
+    submitFlags: SUBMIT_RE.flags,
+  }).catch(() => null);
+  if (!armed?.ok) throw unresolvedPreDispatchControlClick();
+  try {
+    let clickError = null;
+    try {
+      await locator.click({ timeout: 6_000 });
+    } catch (error) {
+      clickError = error;
+    }
+    const status = await frame.evaluate(readWorkdayStepDispatchGuardInPage, token).catch(() => ({ status: 'missing' }));
+    if (clickError || status?.status !== 'dispatched' || status?.dispatchCount !== 1) {
+      throw unresolvedPreDispatchControlClick();
+    }
+    return 'workday-guarded';
+  } finally {
+    await frame.evaluate(clearWorkdayStepDispatchGuardInPage, token).catch(() => false);
+  }
 }
 
 async function clickUniqueNamedControlAfterTimeout(frame, button) {
@@ -13467,6 +13528,7 @@ export function pageControls(buttons, known, url, context = null) {
     if (stage.workdayStepContinuityFailed) return { submit: null, next: null, stage };
     if (stage.workdayStepContinuation === true) return { submit: null, next: stage.control, stage };
     if (stage.workdayStepFinalSubmission === true) return { submit: stage.control, next: null, stage };
+    if (stage.workdayStepFinalReviewSubmission === true) return { submit: stage.control, next: null, stage };
     if (stage.kind === 'application_start') return { submit: null, next: stage.control, stage };
     if (stage.kind === 'review_navigation') return { submit: null, next: stage.control, stage };
     if (['receipt', 'unknown_apply', 'posting_mismatch'].includes(stage.kind)) return { submit: null, next: null, stage };
@@ -15090,8 +15152,10 @@ export async function submitViaPortal(ctx) {
   const workdayContinuityFailure = (stage) => {
     if (!workdayStepContinuity) return '';
     if (stage?.kind === 'posting_mismatch') return 'posting_mismatch';
-    if (stage?.workdayStepContinuityFailed || stage?.kind !== 'form'
-      || (stage?.workdayStepContinuation !== true && stage?.workdayStepFinalSubmission !== true)) {
+    const verifiedWorkdayAction = stage?.kind === 'form'
+      && (stage?.workdayStepContinuation === true || stage?.workdayStepFinalSubmission === true)
+      || stage?.kind === 'final_review' && stage?.workdayStepFinalReviewSubmission === true;
+    if (stage?.workdayStepContinuityFailed || !verifiedWorkdayAction) {
       return 'application_stage_unknown';
     }
     return '';
@@ -17402,6 +17466,12 @@ export async function submitViaPortal(ctx) {
           // Follow the owned review href with GET; an onclick handler cannot
           // turn this navigation into a hidden application commit.
           await page.goto(stage.destination, { waitUntil: 'domcontentloaded' });
+        } else if (next && stage?.workdayStepContinuation === true) {
+          await clickWorkdayStepNext(page, next, {
+            applyUrl: ctx.applyUrl,
+            postingUrl: ctx.postingUrl || ctx.job?.jobRoomExternalUrl || ctx.job?.postingUrl || ctx.applyUrl,
+            continuity: workdayStepContinuity,
+          });
         } else if (next) await clickButton(page, next);
         else {
           const from = anonymizePath(page.url());

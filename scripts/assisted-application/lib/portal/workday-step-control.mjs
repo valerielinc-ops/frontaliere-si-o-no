@@ -1,0 +1,134 @@
+/**
+ * Arm a one-control event guard in the exact browser frame. The window capture
+ * listener runs synchronously before document/target handlers, so a changed or
+ * replaced Next control cannot reach Workday's click handler.
+ */
+export function armWorkdayStepDispatchGuardInPage(button, {
+  token = '',
+  expectedButtonId = '',
+  expectedDocumentInstance = '',
+  expectedControlInstance = '',
+  expectedFormId = '',
+  expectedFormInstance = '',
+  expectedUrl = '',
+  nextPattern = '',
+  nextFlags = 'i',
+  submitPattern = '',
+  submitFlags = 'i',
+} = {}) {
+  const document = button?.ownerDocument;
+  const view = document?.defaultView;
+  const fail = reason => ({ ok: false, reason });
+  if (!document || !view || typeof token !== 'string' || !token
+    || !expectedButtonId || !expectedDocumentInstance || !expectedControlInstance
+    || !expectedFormId || !expectedFormInstance || !expectedUrl) return fail('invalid_dispatch_binding');
+  let nextRe;
+  let submitRe;
+  try {
+    nextRe = new RegExp(nextPattern, nextFlags);
+    submitRe = new RegExp(submitPattern, submitFlags);
+  } catch {
+    return fail('invalid_dispatch_patterns');
+  }
+
+  const identityState = view.__frontalierePortalControlIdentity;
+  const compact = value => String(value ?? '').normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/\s+/gu, ' ').trim();
+  const labelsFor = control => {
+    const labelledBy = String(control?.getAttribute?.('aria-labelledby') || '').split(/\s+/u)
+      .filter(Boolean).map(id => document.getElementById(id)?.innerText || document.getElementById(id)?.textContent || '').filter(Boolean).join(' ');
+    return [...new Set([
+      control?.innerText,
+      control?.textContent,
+      control?.value,
+      control?.getAttribute?.('aria-label'),
+      control?.getAttribute?.('title'),
+      labelledBy,
+    ].map(compact).filter(Boolean))];
+  };
+  const hasNextOnlyName = control => {
+    const labels = labelsFor(control);
+    return labels.length > 0 && labels.every(label => nextRe.test(label) && !submitRe.test(label));
+  };
+  const isUniqueIdOwner = (id, owner) => {
+    if (!id) return false;
+    const matches = [...document.querySelectorAll('[data-aa-id]')]
+      .filter(element => element.getAttribute('data-aa-id') === id);
+    return matches.length === 1 && matches[0] === owner;
+  };
+  const liveBindingMatches = () => {
+    if (!button.isConnected || button.ownerDocument !== document
+      || String(document.__frontalierePortalDocumentInstance || '') !== expectedDocumentInstance
+      || String(view.location?.href || '') !== expectedUrl
+      || !isUniqueIdOwner(expectedButtonId, button)
+      || String(button.getAttribute('data-aa-id') || '') !== expectedButtonId
+      || String(identityState?.nodes?.get(button) || '') !== expectedControlInstance
+      || button.disabled === true || String(button.getAttribute('aria-disabled') || '').toLowerCase() === 'true'
+      || button.hidden === true || String(button.getAttribute('aria-hidden') || '').toLowerCase() === 'true') return false;
+    const owner = button.form || button.closest?.('form') || null;
+    return Boolean(owner
+      && String(owner.getAttribute('data-aa-id') || '') === expectedFormId
+      && String(identityState?.nodes?.get(owner) || '') === expectedFormInstance
+      && isUniqueIdOwner(expectedFormId, owner)
+      && hasNextOnlyName(button));
+  };
+  if (!liveBindingMatches()) return fail('dispatch_binding_changed');
+
+  const registry = view.__frontaliereWorkdayStepDispatchGuards
+    || (view.__frontaliereWorkdayStepDispatchGuards = Object.create(null));
+  if (registry[token]) return fail('dispatch_token_in_use');
+  const state = { button, status: 'armed', reason: '', dispatchCount: 0, eventNames: [], listener: null };
+  const block = (event, reason) => {
+    state.status = 'blocked';
+    state.reason = reason;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+  };
+  state.listener = event => {
+    const path = typeof event.composedPath === 'function' ? event.composedPath() : [event.target];
+    const touchesExpectedId = path.some(node => node?.nodeType === 1
+      && String(node.getAttribute?.('data-aa-id') || '') === expectedButtonId);
+    if (!path.includes(button) && !touchesExpectedId) return;
+    if (state.status === 'blocked') {
+      block(event, state.reason || 'dispatch_already_blocked');
+      return;
+    }
+    if (event.target !== button) {
+      block(event, 'dispatch_target_changed');
+      return;
+    }
+    if (!liveBindingMatches()) {
+      block(event, 'dispatch_binding_changed');
+      return;
+    }
+    if (event.type === 'click') {
+      if (state.status === 'dispatched' || state.dispatchCount !== 0) {
+        block(event, 'duplicate_dispatch');
+        return;
+      }
+      state.status = 'dispatched';
+      state.dispatchCount = 1;
+    }
+  };
+  for (const eventName of ['pointerdown', 'mousedown', 'click']) {
+    view.addEventListener(eventName, state.listener, true);
+    state.eventNames.push(eventName);
+  }
+  registry[token] = state;
+  return { ok: true, buttonId: expectedButtonId, formId: expectedFormId };
+}
+
+export function readWorkdayStepDispatchGuardInPage(token, targetWindow = globalThis.window) {
+  const state = targetWindow?.__frontaliereWorkdayStepDispatchGuards?.[token];
+  return state ? { status: state.status, reason: state.reason, dispatchCount: state.dispatchCount } : { status: 'missing' };
+}
+
+export function clearWorkdayStepDispatchGuardInPage(token, targetWindow = globalThis.window) {
+  const view = targetWindow;
+  const registry = view?.__frontaliereWorkdayStepDispatchGuards;
+  const state = registry?.[token];
+  if (!state) return false;
+  for (const eventName of state.eventNames) view.removeEventListener(eventName, state.listener, true);
+  delete registry[token];
+  return true;
+}

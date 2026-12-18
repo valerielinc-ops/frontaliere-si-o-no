@@ -217,6 +217,7 @@ function workdayApplicationStartControl(snapshot, { url = snapshot?.url, applyUr
  */
 function activeWorkdayApplicationField(field) {
   return !field?.chrome && !field?.disabled && field?.hidden !== true && field?.visible !== false
+    && field?.readOnly !== true && field?.readonly !== true
     && !['hidden', 'submit', 'button', 'reset', 'image'].includes(String(field?.inputType || '').toLowerCase());
 }
 
@@ -225,7 +226,7 @@ function activeWorkdayStepControl(button) {
     && !button?.href && !button?.leavesDocument;
 }
 
-function workdayStepControlIntent(button) {
+export function workdayStepControlIntent(button) {
   const labels = [button?.text, button?.label, button?.ariaLabel]
     .filter(value => typeof value === 'string' && value.trim())
     .map(value => value.normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/\s+/gu, ' ').trim());
@@ -245,7 +246,7 @@ function workdayApplicationFormOwnerKey(control) {
   return frame === null || !formId ? '' : `${frame}\u0000${formId}`;
 }
 
-function workdayRouteContinuityKey(value) {
+export function workdayRouteContinuityKey(value) {
   const route = workdayJobRoute(value);
   return route ? JSON.stringify([route.origin, route.basePath, route.search]) : '';
 }
@@ -259,6 +260,7 @@ function workdayApplicationFormSurface(snapshot, {
   url = snapshot?.url,
   applyUrl = '',
   postingUrl = '',
+  sourceProtocol = null,
   workdayStepContinuity = null,
 } = {}) {
   if (!isWorkdayApplicationRouteBound(url, applyUrl)) {
@@ -316,8 +318,11 @@ function workdayApplicationFormSurface(snapshot, {
     const nextKey = workdayApplicationFormOwnerKey(submitControl);
     if (!nextKey || nextKey !== workdayStepContinuity.formKey) return { continuityFailed: true };
     const formFields = fields.filter(field => workdayApplicationFormOwnerKey(field) === nextKey);
-    if (!formFields.length) return { continuityFailed: true };
-    return { finalSubmission: true, control: submitControl };
+    if (formFields.length) return { finalSubmission: true, control: submitControl };
+    const finalReview = Object.values(finalReviewStageChecks(snapshot, { url, applyUrl, sourceProtocol })).every(Boolean);
+    return finalReview
+      ? { finalReviewSubmission: true, control: submitControl }
+      : { continuityFailed: true };
   }
 
   if (rawNextControls.length > 0 && rawSubmitControls.length > 0) return { ambiguousStepControl: true };
@@ -843,6 +848,7 @@ export function applicationStage(snapshot, {
     url,
     applyUrl,
     postingUrl,
+    sourceProtocol,
     workdayStepContinuity,
   });
   if (workdayForm?.ambiguousStepControl) {
@@ -854,6 +860,9 @@ export function applicationStage(snapshot, {
     }
     if (workdayForm?.finalSubmission) {
       return { kind: 'form', workdayStepFinalSubmission: true, control: workdayForm.control };
+    }
+    if (workdayForm?.finalReviewSubmission) {
+      return { kind: 'final_review', workdayStepFinalReviewSubmission: true, control: workdayForm.control };
     }
     return { kind: 'unknown_apply', prefinal: true, workdayStepContinuityFailed: true };
   }

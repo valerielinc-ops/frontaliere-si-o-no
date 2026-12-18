@@ -495,6 +495,25 @@ describe('application stage ownership', () => {
       next: null,
       stage: { kind: 'form', workdayStepFinalSubmission: true, control: finalButton },
     });
+
+    const readOnlySummaryButton = { text: 'Submit application', formId: 'application', frame: 0, disabled: false };
+    const readOnlySummary = {
+      ...later,
+      text: 'Please review the information below. Once you have reviewed, please select Submit to finalise your application.',
+      fields: [{ label: 'Name', kind: 'text', inputType: 'text', formId: 'application', frame: 0, readOnly: true }],
+      buttons: [readOnlySummaryButton],
+    };
+    const reviewStage = applicationStage(readOnlySummary, {
+      applyUrl, postingUrl, url: manualUrl, workdayStepContinuity: proof,
+    });
+    expect(reviewStage).toMatchObject({
+      kind: 'final_review', workdayStepFinalReviewSubmission: true, control: readOnlySummaryButton,
+    });
+    expect(pageControls(readOnlySummary.buttons, known, manualUrl, {
+      snapshot: readOnlySummary, applyUrl, postingUrl, workdayStepContinuity: proof,
+    })).toMatchObject({
+      submit: readOnlySummaryButton, next: null, stage: { workdayStepFinalReviewSubmission: true },
+    });
   });
 
   it.each([

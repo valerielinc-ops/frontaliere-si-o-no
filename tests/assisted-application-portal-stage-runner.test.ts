@@ -3,7 +3,15 @@ const state = vi.hoisted(() => ({ snapshot: null as any, onExtract: null as ((sn
 vi.mock('../scripts/assisted-application/lib/portal/fields.mjs', async importOriginal => ({
   ...await importOriginal<any>(), extractFields: vi.fn(async () => {
     state.onExtract?.(state.snapshot, new Error().stack || '');
-    return state.snapshot;
+    return state.snapshot ? {
+      ...state.snapshot,
+      buttons: (state.snapshot.buttons || []).map((button: any) => button.formId ? {
+        ...button,
+        documentInstance: button.documentInstance || 'fixture-document-instance',
+        controlInstance: button.controlInstance || `fixture-control-${button.id}`,
+        formInstance: button.formInstance || `fixture-form-${button.formId}`,
+      } : button),
+    } : state.snapshot;
   }), registerPortalChannelType: vi.fn(),
 }));
 vi.mock('../scripts/assisted-application/lib/portal/plan.mjs', async importOriginal => ({
@@ -70,6 +78,8 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
     }),
     content: async () => options.postingHtml || '',
     evaluate: async (fn: Function) => {
+      if (fn.name === 'readWorkdayStepDispatchGuardInPage') return { status: 'dispatched', dispatchCount: 1 };
+      if (fn.name === 'clearWorkdayStepDispatchGuardInPage') return true;
       const source = String(fn);
       if (source.includes('navigator.userAgent')) return 'Chrome';
       if (source.includes("querySelectorAll('h1,")) {
@@ -103,7 +113,8 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
       const controlId = /^\[data-aa-id="([^"]+)"\]$/.exec(selector)?.[1] || '';
       const field = options.accounts && state.snapshot.fields.find((item: any) => item.id === controlId);
       return {
-        count: async () => 0,
+        count: async () => [...(state.snapshot.buttons || []), ...(state.snapshot.links || []), ...(state.snapshot.fields || [])]
+          .filter((candidate: any) => candidate.id === controlId).length,
         first: () => ({
           ...(field ? {
             fill: async (value: string) => { field.value = value; },
@@ -124,9 +135,9 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
               ? Promise.reject(finalClickError)
               : state.snapshot === source ? openClick() : click();
           },
-          evaluate: async (fn: Function, argument: any) => field
-            ? fn({ value: field.value || '' }, argument)
-            : { ok: true, contractJson: JSON.stringify(argument) },
+          evaluate: async (fn: Function, argument: any) => fn.name === 'armWorkdayStepDispatchGuardInPage'
+            ? { ok: true }
+            : field ? fn({ value: field.value || '' }, argument) : { ok: true, contractJson: JSON.stringify(argument) },
         }),
       };
     },
@@ -882,6 +893,73 @@ describe('runner final guard across three application stages', () => {
       buttonTransitions: {
         '[data-aa-id="continue"]': () => { state.snapshot = finalStep; },
       },
+    });
+
+    await expect(f.run()).rejects.toThrow('final_guard_denied');
+
+    expect(f.guard).toHaveBeenCalledOnce();
+    expect(f.click).not.toHaveBeenCalled();
+    expect(f.openClick).not.toHaveBeenCalled();
+  });
+
+  it('routes a read-only Workday summary with a pure Submit through the final review and guard', async () => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const applyUrl = `${postingUrl}/apply`;
+    const manualUrl = `${applyUrl}/applyManually`;
+    const firstStep = {
+      ...snapshot(manualUrl, 'Application details', [
+        { id: 'continue', text: 'Continue', formId: 'application', frame: 0, disabled: false },
+      ]),
+      fields: [
+        { id: 'first', label: 'Given Name(s)*', kind: 'text', inputType: 'text', formId: 'application', frame: 0 },
+        { id: 'email', label: 'Email Address*', kind: 'text', inputType: 'email', formId: 'application', frame: 0 },
+      ],
+    };
+    const finalSummary = {
+      ...snapshot(manualUrl, 'Please review the information below. Once you have reviewed, please select Submit to finalise your application.', [
+        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false },
+      ]),
+      fields: [{ id: 'summary-name', label: 'Name', kind: 'text', inputType: 'text', formId: 'application', frame: 0, readOnly: true }],
+    };
+    const received = { ...snapshot(manualUrl, 'Thank you for your application.', []), fields: [], buttons: [] };
+    const f = fixture(firstStep, null, review, null, {
+      applyUrl, postingUrl, channelType: 'workday', guardUrl: manualUrl, receiptSnapshot: received,
+      job: { company: 'Richemont', title: 'Client Advisor' },
+      buttonTransitions: { '[data-aa-id="continue"]': () => { state.snapshot = finalSummary; } },
+    });
+
+    const result = await f.run();
+
+    expect(result.event).toEqual({ type: 'submit_succeeded', channel: 'portal' });
+    expect(f.guard).toHaveBeenCalledOnce();
+    expect(f.click).toHaveBeenCalledOnce();
+    expect(f.openClick).not.toHaveBeenCalled();
+  });
+
+  it('keeps a read-only Workday summary Submit behind the guard when it denies', async () => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const applyUrl = `${postingUrl}/apply`;
+    const manualUrl = `${applyUrl}/applyManually`;
+    const firstStep = {
+      ...snapshot(manualUrl, 'Application details', [
+        { id: 'continue', text: 'Continue', formId: 'application', frame: 0, disabled: false },
+      ]),
+      fields: [
+        { id: 'first', label: 'Given Name(s)*', kind: 'text', inputType: 'text', formId: 'application', frame: 0 },
+        { id: 'email', label: 'Email Address*', kind: 'text', inputType: 'email', formId: 'application', frame: 0 },
+      ],
+    };
+    const finalSummary = {
+      ...snapshot(manualUrl, 'Please review the information below. Once you have reviewed, please select Submit to finalise your application.', [
+        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false },
+      ]),
+      fields: [{ id: 'summary-name', label: 'Name', kind: 'text', inputType: 'text', formId: 'application', frame: 0, readOnly: true }],
+    };
+    const f = fixture(firstStep, null, review, null, {
+      applyUrl, postingUrl, channelType: 'workday', guardUrl: manualUrl,
+      job: { company: 'Richemont', title: 'Client Advisor' },
+      beforeSubmit: async () => { throw new Error('final_guard_denied'); },
+      buttonTransitions: { '[data-aa-id="continue"]': () => { state.snapshot = finalSummary; } },
     });
 
     await expect(f.run()).rejects.toThrow('final_guard_denied');
