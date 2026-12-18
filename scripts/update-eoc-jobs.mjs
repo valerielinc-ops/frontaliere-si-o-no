@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readJsonFile } from './lib/read-large-json.mjs';
-import { readAllAttr, scanMarkupStartTags } from './lib/html-attr.mjs';
+import { readAllAttr, scanMarkupStartTags, scanMarkupTags } from './lib/html-attr.mjs';
+import { decode as decodeHtmlEntities } from 'html-entities';
 /**
  * Dedicated EOC (Ente Ospedaliero Cantonale) crawler runner.
  * Runs only EOC hospital jobs (Umantis ATS at recruitingapp-2761.umantis.com)
@@ -70,6 +71,7 @@ const UMANTIS_BASE = 'https://recruitingapp-2761.umantis.com';
 const UMANTIS_TABLE_ID = '66856';
 const UMANTIS_ITEMS_PER_PAGE = 10;
 const MAX_PAGES = 100000; // uncapped — loop breaks when a page returns 0 new vacancy IDs
+const UMANTIS_DETAIL_URL = /^https:\/\/recruitingapp-2761\.umantis\.com\/Vacancies\/\d+\/Description\/4$/;
 
 
 // Maximum number of previousSlugs to retain per job.
@@ -249,13 +251,87 @@ function extractSearchToken(html) {
   return m ? m[1] : null;
 }
 
+function listingInteger(value) {
+  if (!/^\d+$/.test(String(value))) return null;
+  const number = Number(value);
+  return Number.isSafeInteger(number) ? number : null;
+}
+
+// Umantis renders the same navigation metadata above and below the vacancy
+// table. Compare the fields that describe the server-side result set.
+function readEocPageCoverage(html, pageNumber, searchToken, pageIds) {
+  const invalidCoverage = () => new Error(`EOC discovery incomplete: invalid listing metadata on page ${pageNumber}.`);
+  const navigation = [];
+  for (const { raw } of scanMarkupStartTags(html, 'table-navigation')) {
+    const tableIds = readAllAttr(raw, 'async-object-lang-id');
+    if (!tableIds.includes(UMANTIS_TABLE_ID)) continue;
+    const encoded = readAllAttr(raw, 'initial-data-string');
+    if (tableIds.length !== 1 || encoded.length !== 1) throw invalidCoverage();
+    let data;
+    try {
+      data = JSON.parse(decodeHtmlEntities(encoded[0]));
+    } catch {
+      throw invalidCoverage();
+    }
+    if (String(data?.TableNr) !== UMANTIS_TABLE_ID
+      || String(data.langID) !== UMANTIS_TABLE_ID
+      || String(data.search_token) !== searchToken
+      || listingInteger(data.token_list_id) === null
+      || listingInteger(data.TableCurrentPage) !== pageNumber
+      || listingInteger(data.TableMaxEntries) !== UMANTIS_ITEMS_PER_PAGE) throw invalidCoverage();
+    const from = listingInteger(data.TableFrom);
+    const to = listingInteger(data.TableTo);
+    const total = listingInteger(data.TableTotalLines);
+    if (data.TableTotalLines !== null && total === null) throw invalidCoverage();
+    navigation.push({ from, to, total, listId: String(data.token_list_id) });
+  }
+  const [coverage] = navigation;
+  if (!coverage) return null;
+  if (navigation.some((entry) => !isDeepStrictEqual(entry, coverage))) throw invalidCoverage();
+
+  const { from, to, total } = coverage;
+  const expectedFrom = (pageNumber - 1) * UMANTIS_ITEMS_PER_PAGE + 1;
+  if (pageIds.size === 0) {
+    if (pageNumber !== 1 || (total !== null && total !== 0)
+      || (from !== 0 && from !== 1) || to !== 0) throw invalidCoverage();
+  } else if (from !== expectedFrom || to !== from + pageIds.size - 1
+    || pageIds.size > UMANTIS_ITEMS_PER_PAGE || (total !== null && to > total)) {
+    throw invalidCoverage();
+  }
+
+  // Each result has one linked title and usually a second link ("apply").
+  // Check the linked titles in the actual results table against discovery so
+  // repeated or broken rows cannot be masked by Set deduplication.
+  const tableTags = scanMarkupTags(html, 'table');
+  const starts = tableTags.filter(({ raw, closing }) => !closing
+    && readAllAttr(raw, 'class').some((value) => value.split(/\s+/).includes('tableaslist')));
+  if (starts.length !== 1) throw invalidCoverage();
+  const start = starts[0];
+  const end = tableTags.find(({ index }) => index >= start.end);
+  if (!end?.closing) throw invalidCoverage();
+  const rows = scanMarkupStartTags(html.slice(start.end, end.index), 'a')
+    .filter(({ raw }) => readAllAttr(raw, 'class').some((value) => value.split(/\s+/).includes('HSTableLinkSubTitle')))
+    .map(({ raw }) => {
+      const hrefs = readAllAttr(raw, 'href');
+      return hrefs.length === 1 ? /^\/Vacancies\/(\d+)\/Description\/4$/.exec(hrefs[0])?.[1] : undefined;
+    });
+  if (!isDeepStrictEqual(rows, [...pageIds])) throw invalidCoverage();
+  return coverage;
+}
+
+function withEocListingCoverage(result, complete) {
+  return Object.defineProperty({ ...result, complete }, 'complete', { enumerable: false });
+}
+
 /**
  * Fetch ALL EOC job detail URLs by paginating through the Umantis listing.
  *
  * 1. Fetch page 1 with the full CompanyID filter URL to start a search session.
  * 2. Extract the _search_token from the response (needed for subsequent pages).
  * 3. Loop through pages 2..N using tc{TABLE_ID}=pN&_search_token=TOKEN.
- * 4. Stop when a page returns 0 new vacancy IDs (all seen before or empty page).
+ * 4. Stop at the declared total once all positions are accounted for. A
+ *    short or repeated response without navigation metadata cannot prove
+ *    omissions.
  * 5. Return full detail page URLs as seed URLs for the base crawler.
  */
 export async function fetchEocJobDetailUrls(options = {}) {
@@ -289,26 +365,67 @@ export async function fetchEocJobDetailUrls(options = {}) {
   }
   console.log(`  🔑 Search token: ${searchToken}`);
 
+  const continuationUrl = (pageNumber) =>
+    `${listingUrl}&tc${UMANTIS_TABLE_ID}=p${pageNumber}&_search_token${UMANTIS_TABLE_ID}=${searchToken}&ContentOnly=`;
+  let coverage = readEocPageCoverage(page1Html, 1, searchToken, page1Ids);
+  if (coverage?.total === null && page1Ids.size < UMANTIS_ITEMS_PER_PAGE) {
+    // Umantis may populate the total only after a navigation request. Its p0
+    // response can be used only if it reproduces this first page exactly.
+    const repeat = await fetchPageImpl(continuationUrl(0));
+    if (repeat) {
+      pagesFetched += 1;
+      const repeatIds = extractVacancyIds(repeat);
+      const confirmation = readEocPageCoverage(repeat, 1, searchToken, repeatIds);
+      if (confirmation && confirmation.listId === coverage.listId
+        && confirmation.from === coverage.from && confirmation.to === coverage.to
+        && isDeepStrictEqual([...repeatIds], [...page1Ids])) coverage = confirmation;
+    }
+  }
+  let lastCoverage = coverage;
+  let declaredTotal = coverage?.total ?? null;
+  function requireCompleteCount(pageNumber) {
+    if (coverage && (declaredTotal === null || allVacancyIds.size !== declaredTotal)) {
+      throw new Error(
+        `EOC discovery incomplete: page ${pageNumber} ended with ${allVacancyIds.size} unique IDs; `
+        + `Umantis declared ${declaredTotal ?? 'no total'}.`,
+      );
+    }
+  }
   if (page1Ids.size === 0) {
-    return {
+    requireCompleteCount(1);
+    return withEocListingCoverage({
       urls: [],
       sourceZero: true,
       termination: 'verified-zero',
       pagesFetched,
       duplicateIdentity,
-    };
+    }, Boolean(coverage) && declaredTotal === 0);
   }
-  if (page1Ids.size < UMANTIS_ITEMS_PER_PAGE) termination = 'partial';
+  if (page1Ids.size < UMANTIS_ITEMS_PER_PAGE) {
+    requireCompleteCount(1);
+    termination = 'partial';
+  } else if (declaredTotal === page1Ids.size) {
+    termination = 'declared-total';
+  }
 
   for (let pageNum = 2; !termination && pageNum <= MAX_PAGES; pageNum++) {
-    const pageUrl = `${listingUrl}&tc${UMANTIS_TABLE_ID}=p${pageNum}&_search_token${UMANTIS_TABLE_ID}=${searchToken}&ContentOnly=`;
-    const html = await fetchPageImpl(pageUrl);
+    const html = await fetchPageImpl(continuationUrl(pageNum));
     if (!html) {
       throw new Error(`EOC discovery failed: Umantis listing page ${pageNum} was unavailable.`);
     }
     pagesFetched += 1;
 
     const pageIds = extractVacancyIds(html);
+    const pageCoverage = readEocPageCoverage(html, pageNum, searchToken, pageIds);
+    if (lastCoverage || pageCoverage) {
+      if (!lastCoverage || !pageCoverage || pageCoverage.listId !== lastCoverage.listId
+        || pageCoverage.from !== lastCoverage.to + 1
+        || (declaredTotal !== null && pageCoverage.total !== declaredTotal)) {
+        throw new Error(`EOC discovery incomplete: listing continuity failed on page ${pageNum}.`);
+      }
+      lastCoverage = pageCoverage;
+      declaredTotal ??= pageCoverage.total;
+    }
     if (pageIds.size === 0) {
       console.log(`  📄 Page ${pageNum}: 0 vacancies — end of listing.`);
       termination = 'empty';
@@ -326,14 +443,22 @@ export async function fetchEocJobDetailUrls(options = {}) {
     }
 
     console.log(`  📄 Page ${pageNum}: ${pageIds.size} vacancies (${newCount} new)`);
+    if (pageCoverage && newCount !== pageIds.size) {
+      throw new Error(`EOC discovery incomplete: repeated vacancy identities on page ${pageNum}.`);
+    }
     if (newCount === 0) {
       console.log(`  🔄 All IDs on page ${pageNum} already seen — pagination wrapped around. Stopping.`);
       termination = 'wrap';
       break;
     }
     if (pageIds.size < UMANTIS_ITEMS_PER_PAGE) {
+      requireCompleteCount(pageNum);
       console.log(`  📄 Page ${pageNum}: partial page (${pageIds.size} < ${UMANTIS_ITEMS_PER_PAGE}) — last page.`);
       termination = 'partial';
+      break;
+    }
+    if (coverage && declaredTotal === allVacancyIds.size) {
+      termination = 'declared-total';
       break;
     }
     if (delayMs > 0) await new Promise((resolve) => setTimeout(resolve, delayMs));
@@ -344,17 +469,18 @@ export async function fetchEocJobDetailUrls(options = {}) {
   }
   const urls = buildDetailUrls(allVacancyIds);
   if (urls.length !== allVacancyIds.size
-      || urls.some((url) => !/^https:\/\/recruitingapp-2761\.umantis\.com\/Vacancies\/\d+\/Description\/4$/.test(url))) {
+      || urls.some((url) => !UMANTIS_DETAIL_URL.test(url))) {
     throw new Error(`EOC discovery invariant failed: canonical=${urls.length}, identities=${allVacancyIds.size}.`);
   }
   console.log(`✅ Total unique EOC vacancy IDs discovered: ${allVacancyIds.size}`);
-  return {
+  return withEocListingCoverage({
     urls,
     sourceZero: false,
     termination,
     pagesFetched,
     duplicateIdentity,
-  };
+  }, Boolean(coverage) && duplicateIdentity === 0 && declaredTotal === urls.length
+    && (termination === 'partial' || termination === 'declared-total'));
 }
 
 /**
@@ -790,18 +916,33 @@ function postProcessEocJobs() {
 // Stats & validation
 // ──────────────────────────────────────────────────────────────
 
-// Preserve missing/ambiguous rows for normal expiry. Only an identity
-// explicitly returned by EOC's spontaneous pool and absent from the
-// concurrently fetched vacancies view is a confirmed non-vacancy.
-export function partitionEocVacancies(current, previous, vacancies, spontaneous) {
+export function partitionEocVacancies(current, previous, vacancies, spontaneous, { complete = false } = {}) {
   const open = new Set(vacancies);
   const poolOnly = new Set(spontaneous.filter((url) => !open.has(url)));
-  const confirmed = (job) => poolOnly.has(job.url);
+  const retirementReason = ({ url }) => {
+    if (poolOnly.has(url)) return 'eoc-spontaneous-application';
+    if (complete && UMANTIS_DETAIL_URL.test(url) && !open.has(url)) {
+      return 'eoc-complete-active-listing-omission';
+    }
+    return '';
+  };
+  const jobs = current.filter((job) => !retirementReason(job));
+  const retainedUrls = new Set(jobs.map(({ url }) => url));
+  const housekeepingProof = [];
+  for (const job of previous) {
+    const reason = retirementReason(job);
+    if (reason) {
+      housekeepingProof.push({ job, definitive: true, reason });
+    } else if (open.has(job.url) && !retainedUrls.has(job.url)) {
+      // Listing membership can retain an existing row even when its detail
+      // request failed. The caller stamps observations from the detail crawl.
+      jobs.push(job);
+      retainedUrls.add(job.url);
+    }
+  }
   return {
-    jobs: current.filter((job) => !confirmed(job)),
-    housekeepingProof: previous.filter(confirmed).map((job) => ({
-      job, definitive: true, reason: 'eoc-spontaneous-application',
-    })),
+    jobs,
+    housekeepingProof,
   };
 }
 
@@ -856,14 +997,22 @@ async function main() {
   console.log('🏥 Running dedicated EOC – Ente Ospedaliero Cantonale jobs crawler...');
 
   const discovery = await fetchEocJobDetailUrls();
+  if (!discovery.complete) {
+    throw new Error(
+      `EOC discovery incomplete: active listing coverage is unverified (${discovery.urls.length} IDs, ${discovery.termination}).`,
+    );
+  }
   const pool = await fetchEocJobDetailUrls({ view: 'spontaneous' });
   const previous = readExistingCrawlerJobs(EOC_KEY, DATA_JOBS).filter(isEocJob);
   const beforeSnapshot = snapshotJobSlugs(previous);
   let current = previous;
+  let observedJobs = [];
 
   if (!discovery.sourceZero) {
     ensureAdapterSeedUrls(discovery.urls);
-    await runBaseCrawler();
+    const crawl = await runBaseCrawler();
+    const activeUrls = new Set(discovery.urls);
+    observedJobs = (crawl?.observedJobs ?? []).filter(({ url }) => activeUrls.has(url));
     postProcessEocJobs();
     stabilizeEocSlugs();
     const raw = readJsonFile(DATA_JOBS);
@@ -873,7 +1022,10 @@ async function main() {
     current = raw.filter(isEocJob);
   }
 
-  const { jobs, housekeepingProof } = partitionEocVacancies(current, previous, discovery.urls, pool.urls);
+  const { jobs, housekeepingProof } = partitionEocVacancies(
+    current, previous, discovery.urls, pool.urls, { complete: discovery.complete },
+  );
+  console.log(`  🧾 EOC active listing coverage verified (${discovery.urls.length} IDs, ${discovery.termination}).`);
   if (discovery.sourceZero && housekeepingProof.length === 0) {
     console.log('ℹ️ Verified empty EOC vacancies view. No source-confirmed pool rows to retire.');
     return;
@@ -886,7 +1038,7 @@ async function main() {
   const _durationMs = getCrawlerElapsedMs();
   await writeJobsCrawlerSliceVerified(EOC_KEY, jobs, {
     housekeepingProof, verifyUnprovenHousekeeping: true,
-    observedJobs: jobs.filter((job) => discovery.urls.includes(job.url)),
+    observedJobs,
   });
   writeSummaryCrawlerSlice({
     key: EOC_KEY,
