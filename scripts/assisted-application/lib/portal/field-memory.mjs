@@ -276,9 +276,9 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
     compareMode,
     get active() { return remembering || comparing; },
 
-    /** The options applyActions takes for this page: {} when the memory is off. */
+    /** Ask the filler to report its default method even when only the comparison is active. */
     async applyOptions(url) {
-      if (!remembering) return {};
+      if (!remembering && !comparing) return {};
       const host = hostOf(url);
       await prepare(host);
       return { methodFor: methodFor(host) };

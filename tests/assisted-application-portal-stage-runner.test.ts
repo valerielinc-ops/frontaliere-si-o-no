@@ -15,6 +15,8 @@ vi.mock('../scripts/assisted-application/lib/portal/diagnostics.mjs', async impo
     finalClick: () => {}, challengeAfterClick: () => false, afterSubmit: async () => {}, finish: async () => {} }),
 }));
 import { advancedToFinalReview, embeddedEngelvoelkersApplyUrlFromHtml, postingAddressForPortal, readPortalRequirements, submitViaPortal, verifiedUmantisPostingAddress } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { planPage } from '../scripts/assisted-application/lib/portal/plan.mjs';
+import * as filler from '../scripts/assisted-application/lib/portal/fill.mjs';
 import { portalProtocolFromHtml } from '../scripts/assisted-application/lib/portal/protocol.mjs';
 
 const title = 'Infrastructure Strategy Manager';
@@ -2615,11 +2617,29 @@ describe('runner final guard across three application stages', () => {
     };
     const browser = { newContext: async () => context, close: async () => {}, version: () => '151' };
 
+    vi.stubEnv('ASSISTED_APPLICATION_PRESUBMIT_COMPARE', 'shadow');
+    vi.mocked(planPage).mockResolvedValueOnce({
+      actions: [{ fieldId: 'application-note', action: 'fill', value: 'Test note', source: 'candidate' }],
+      missingRequired: [],
+    });
+    const fill = vi.spyOn(filler, 'applyActions').mockImplementation(async (_page, fields, actions, _files, options) =>
+      actions.map((action) => {
+        const field = fields.find((item) => item.id === action.fieldId);
+        field.value = action.value;
+        return { fieldId: field.id, ok: true, method: options.methodFor?.(field) };
+      }),
+    );
     const result = await submitViaPortal({
       applyUrl, job: { title }, language: 'en', candidate: { identity: {}, profile: {} }, files: {},
       skipPostingCheck: true, maxSteps: 3, codex, launch: async () => browser,
+    }).finally(() => {
+      fill.mockRestore();
+      vi.unstubAllEnvs();
     });
 
+    expect(result.evidence.presubmitCompare?.fields).toEqual([
+      { fieldId: 'application-note', kind: 'text', status: 'same', method: 'fill', rereadAfterTransition: false },
+    ]);
     expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'posting_mismatch' });
     expect(advance).toHaveBeenCalledOnce();
     expect(codex).toHaveBeenCalledOnce();

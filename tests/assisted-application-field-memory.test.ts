@@ -41,6 +41,11 @@ describe('the switch', () => {
     expect(store.records).toEqual([]);
     expect(memory.wantedFor(1)).toEqual([]);
   });
+  it('reports the default filling method with only the comparison enabled', async () => {
+    const memory = createFieldMemory({ compareMode: 'shadow' });
+    const options = await memory.applyOptions(URL_A);
+    expect(options.methodFor?.(cityField)).toBe('fill');
+  });
 });
 
 describe('control fingerprint and method order', () => {
