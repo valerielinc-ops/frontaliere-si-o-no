@@ -103,7 +103,8 @@ jobs:
           # only touches data/keyword-pages-config.json. On rebase conflict,
           # regenerate both data files on the new base and re-stage them.
           bash scripts/lib/git-push-with-retry.sh \
-            --regenerate-cmd "node scripts/generate-keyword-pages-config.mjs && node scripts/cluster-orphan-queries.mjs && git add data/keyword-pages-config.json data/gsc-orphan-queries-clusters.json"
+            --regenerate-cmd "node scripts/generate-keyword-pages-config.mjs && node scripts/cluster-orphan-queries.mjs && git add data/keyword-pages-config.json data/gsc-orphan-queries-clusters.json" \
+            --regenerate-after-rebase
           echo "has_changes=true" >> "$GITHUB_OUTPUT"
 
       - name: Prepare Firebase credentials
