@@ -104,7 +104,14 @@ export async function buildExplainer(script, opts = {}) {
   const comp = composeExplainer(s, { words: aligned.words, duration }, { format });
   const proj = path.join(work, 'project');
   writeProject(proj, comp.html);
-  writeFileSync(path.join(work, 'plan.json'), `${JSON.stringify({ plan: comp.plan, sfx: comp.sfx, events: comp.events, charts: comp.charts, words: aligned.words }, null, 1)}\n`);
+  const spokenValues = s.scenes.flatMap(({ type, show }, scene) => type === 'number' && show.spokenValue
+    ? [{ scene, spokenValue: show.spokenValue, value: show.value }]
+    : []);
+  const speechPlan = {
+    ...(s.language ? { language: s.language } : {}),
+    ...(spokenValues.length ? { spokenValues } : {}),
+  };
+  writeFileSync(path.join(work, 'plan.json'), `${JSON.stringify({ plan: comp.plan, sfx: comp.sfx, events: comp.events, charts: comp.charts, words: aligned.words, ...speechPlan }, null, 1)}\n`);
 
   // 4) hyperframes check (lint, layout, contrasto, safe zone)
   t = Date.now();
@@ -151,9 +158,6 @@ export async function buildExplainer(script, opts = {}) {
   const forms = aligned.forms
     ? aligned.forms.map((f, i) => ({ ...f, at: aligned.forms.length === aligned.words.length ? aligned.words[i].start : undefined }))
     : shownWords.map((w) => w.norm);
-  const spokenValues = s.scenes.flatMap(({ type, show }, scene) => type === 'number' && show.spokenValue
-    ? [{ scene, spokenValue: show.spokenValue, value: show.value }]
-    : []);
   const [vc, tr] = await Promise.all([
     timedStep('controlliVideo', () => runVideoChecks(videoPath, { fps: FPS, ...layout })),
     fixture ? null : timedStep('trascrizione', () => runTranscriptionChecks({ forms, words: aligned.words, videoPath, workDir: work, env, language: s.language, spokenValues })),
