@@ -2196,6 +2196,7 @@
         "leiter-technik-m-w-d-100-ems-chemie-domat-ems-88d112c4",
         "head-of-technology-m-f-d-100-ems-chemie-ag-domat-ems",
         "responsable-de-la-technologie-h-f-d-100-ems-chemie-ag-domat-ems",
+        "leiter-technik-m-w-d-100-ems-chemie-ag-domat-ems-6cc11f38",
         "testa-di-tecnologia-m-f-d-100-ems-chemie-ag-domat-ems",
         "leiter-technik-m-w-d-100-ems-chemie-ag-domat-ems"
       ],
@@ -2269,7 +2270,7 @@
     }
   },
   {
-    "slug": "leiter-verkauf-schweiz-m-w-d-100-ems-chemie-domat-ems",
+    "slug": "leiter-verkauf-schweiz-m-w-d-100-ems-chemie-domat-ems-5de5b208",
     "title": "Leiter Verkauf Schweiz (m/w/d) 100%",
     "titleByLocale": {
       "it": "Leiter Verkauf Schweiz (m/w/d) 100%",
@@ -2313,25 +2314,34 @@
     "previousSlugsByLocale": {
       "it": [
         "responsabile-vendite-svizzera-m-f-d-100-ems-chemie-ag-domat-ems",
-        "leiter-vendita-schweiz-m-w-d-100-ems-chemie-ag-domat-ems"
+        "leiter-vendita-schweiz-m-w-d-100-ems-chemie-ag-domat-ems-bba3c0fa",
+        "responsabile-vendite-svizzera-m-w-d-100-ems-chemie-ag-domat-ems"
       ],
       "en": [
-        "head-of-sales-switzerland-m-f-d-100-ems-chemie-ag-domat-ems"
+        "head-of-sales-switzerland-m-f-d-100-ems-chemie-ag-domat-ems",
+        "leiter-vendita-schweiz-m-w-d-100-ems-chemie-ag-domat-ems"
       ],
       "fr": [
-        "responsable-des-ventes-suisse-h-f-d-100-ems-chemie-ag-domat-ems"
+        "responsable-des-ventes-suisse-h-f-d-100-ems-chemie-ag-domat-ems",
+        "leiter-vendita-schweiz-m-w-d-100-ems-chemie-ag-domat-ems"
+      ],
+      "de": [
+        "leiter-vendita-schweiz-m-w-d-100-ems-chemie-ag-domat-ems"
       ]
     },
     "previousSlugs": [
       "responsabile-vendite-svizzera-m-f-d-100-ems-chemie-ag-domat-ems",
-      "leiter-vendita-schweiz-m-w-d-100-ems-chemie-ag-domat-ems",
       "head-of-sales-switzerland-m-f-d-100-ems-chemie-ag-domat-ems",
-      "responsable-des-ventes-suisse-h-f-d-100-ems-chemie-ag-domat-ems"
+      "responsable-des-ventes-suisse-h-f-d-100-ems-chemie-ag-domat-ems",
+      "leiter-vendita-schweiz-m-w-d-100-ems-chemie-ag-domat-ems-bba3c0fa",
+      "responsabile-vendite-svizzera-m-w-d-100-ems-chemie-ag-domat-ems",
+      "leiter-vendita-schweiz-m-w-d-100-ems-chemie-ag-domat-ems"
     ],
     "previousSlugCantonByLocale": {
       "it": {
         "responsabile-vendite-svizzera-m-f-d-100-ems-chemie-ag-domat-ems": "GR",
-        "leiter-vendita-schweiz-m-w-d-100-ems-chemie-ag-domat-ems": "GR"
+        "responsabile-vendite-svizzera-m-w-d-100-ems-chemie-ag-domat-ems": "GR",
+        "leiter-vendita-schweiz-m-w-d-100-ems-chemie-ag-domat-ems-bba3c0fa": "GR"
       },
       "en": {
         "head-of-sales-switzerland-m-f-d-100-ems-chemie-ag-domat-ems": "GR"
@@ -2381,26 +2391,41 @@
     "canton": "GR",
     "previousSlugsByLocale": {
       "en": [
-        "patentmanager-m-w-d-100-ems-chemie-domat-ems"
+        "patentmanager-m-w-d-100-ems-chemie-domat-ems",
+        "patent-manager-m-f-d-100-ems-chemie-ag-domat-ems"
       ],
       "de": [
         "patentmanager-m-w-d-100-ems-chemie-domat-ems"
       ],
       "fr": [
-        "patentmanager-m-w-d-100-ems-chemie-domat-ems"
+        "patentmanager-m-w-d-100-ems-chemie-domat-ems",
+        "gestionnaire-de-brevets-h-f-d-100-ems-chemie-ag-domat-ems"
+      ],
+      "it": [
+        "responsabile-brevetti-m-f-d-100-ems-chemie-ag-domat-ems"
       ]
     },
     "previousSlugCantonByLocale": {
       "en": {
-        "patentmanager-m-w-d-100-ems-chemie-domat-ems": "GR"
+        "patentmanager-m-w-d-100-ems-chemie-domat-ems": "GR",
+        "patent-manager-m-f-d-100-ems-chemie-ag-domat-ems": "GR"
       },
       "de": {
         "patentmanager-m-w-d-100-ems-chemie-domat-ems": "GR"
       },
       "fr": {
-        "patentmanager-m-w-d-100-ems-chemie-domat-ems": "GR"
+        "patentmanager-m-w-d-100-ems-chemie-domat-ems": "GR",
+        "gestionnaire-de-brevets-h-f-d-100-ems-chemie-ag-domat-ems": "GR"
+      },
+      "it": {
+        "responsabile-brevetti-m-f-d-100-ems-chemie-ag-domat-ems": "GR"
       }
-    }
+    },
+    "previousSlugs": [
+      "patent-manager-m-f-d-100-ems-chemie-ag-domat-ems",
+      "gestionnaire-de-brevets-h-f-d-100-ems-chemie-ag-domat-ems",
+      "responsabile-brevetti-m-f-d-100-ems-chemie-ag-domat-ems"
+    ]
   },
   {
     "slug": "sap-modulbetreuer-sd-wm-ewm-m-w-d-100-ems-chemie-domat-ems",

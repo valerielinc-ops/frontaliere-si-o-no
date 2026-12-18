@@ -10,18 +10,45 @@
     "jsonld"
   ],
   "seedUrls": [
-    "https://apply.workable.com/debiopharm/j/2EBAF3007D/"
+    "https://apply.workable.com/debiopharm/j/EB6FAED1EB/",
+    "https://apply.workable.com/debiopharm/j/D0C17A5CCF/",
+    "https://apply.workable.com/debiopharm/j/B3983B37A7/",
+    "https://apply.workable.com/debiopharm/j/82C045E349/"
   ],
   "seedMetaByUrl": {
-    "https://apply.workable.com/debiopharm/j/2EBAF3007D/": {
+    "https://apply.workable.com/debiopharm/j/EB6FAED1EB/": {
       "location": "Lausanne",
       "canton": "VD",
       "company": "Debiopharm",
-      "datePosted": "2026-09-07T00:00:00.000Z",
-      "postedDate": "2026-09-07T00:00:00.000Z",
+      "datePosted": "2026-11-24T00:00:00.000Z",
+      "postedDate": "2026-11-24T00:00:00.000Z",
+      "postingDateSource": "reported"
+    },
+    "https://apply.workable.com/debiopharm/j/D0C17A5CCF/": {
+      "location": "Lausanne",
+      "canton": "VD",
+      "company": "Debiopharm",
+      "datePosted": "2026-11-24T00:00:00.000Z",
+      "postedDate": "2026-11-24T00:00:00.000Z",
+      "postingDateSource": "reported"
+    },
+    "https://apply.workable.com/debiopharm/j/B3983B37A7/": {
+      "location": "Lausanne",
+      "canton": "VD",
+      "company": "Debiopharm",
+      "datePosted": "2026-12-08T00:00:00.000Z",
+      "postedDate": "2026-12-08T00:00:00.000Z",
+      "postingDateSource": "reported"
+    },
+    "https://apply.workable.com/debiopharm/j/82C045E349/": {
+      "location": "Lausanne",
+      "canton": "VD",
+      "company": "Debiopharm",
+      "datePosted": "2026-12-15T00:00:00.000Z",
+      "postedDate": "2026-12-15T00:00:00.000Z",
       "postingDateSource": "reported"
     }
   },
   "notes": "Dedicated Debiopharm crawler reads the SSR careers source and Workable v2 detail API, keeping source-backed openings across Switzerland (all 26 cantons).",
-  "updatedAt": "2026-12-15T09:15:27.803Z"
+  "updatedAt": "2026-12-18T14:43:21.748Z"
 }
