@@ -370,6 +370,26 @@ export function createAdeccoSubmitRequestTracker() {
   };
 }
 
+export async function postAdeccoSealWithDeadline(payload, timeoutMs = 5000, fetchImpl = fetch) {
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs <= 0 || typeof fetchImpl !== 'function') {
+    throw new TypeError('invalid synthetic seal deadline');
+  }
+  const controller = new AbortController();
+  const deadline = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetchImpl('/adecco-seal', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    await response.arrayBuffer();
+    return response;
+  } finally {
+    clearTimeout(deadline);
+  }
+}
+
 export function buildAdeccoTermsUnknownMarker({
   observation = null,
   finalButtonClicks = null,
@@ -424,7 +444,7 @@ export function fakePortal() {
       observerRequestsStarted: 0, observerPayloadsReceived: 0, observerRejectedRequests: 0,
       observerSchemaErrors: 0, observerInFlight: 0, observerIntakeSealed: false,
       observerSealCleanly: false, observerSealExpectedObservations: null,
-      observerPostSealEvents: 0, acknowledgementBarrier: null,
+      observerPostSealEvents: 0, acknowledgementBarrier: null, observerSealBarrier: null,
       observerSubmitAttempts: 0, submitAttempts: 0, finalButtonClicks: 0, lateSubmitAttempts: 0,
       submitRequestsStarted: 0, submitRequestsCompleted: 0, submitRequestsFailed: 0,
       submitRequestsInFlight: 0, submitRequestsRejected: 0, submitPostSealAttempts: 0,
@@ -901,10 +921,10 @@ export function fakePortal() {
                 finalButton.removeEventListener('click', onFinalButtonClick);
                 applicationForm.removeEventListener('submit', onFormSubmit);
                 for (const control of applicationForm.elements) control.disabled = true;
-                const response = await fetch('/adecco-seal', {
-                  method: 'POST',
-                  headers: { 'content-type': 'application/json' },
-                  body: JSON.stringify({ expectedObservations: observerSequence, postSealEvents: observerPostSealEvents }),
+                const postAdeccoSealWithDeadline = ${postAdeccoSealWithDeadline.toString()};
+                const response = await postAdeccoSealWithDeadline({
+                  expectedObservations: observerSequence,
+                  postSealEvents: observerPostSealEvents,
                 });
                 if (!response.ok || observerFailure || observerPostSealEvents > 0) {
                   throw new Error('synthetic observer seal failed');
@@ -1018,6 +1038,16 @@ export function fakePortal() {
         observer.observerRejectedRequests += 1;
         res.writeHead(400);
         return res.end();
+      }
+      if (observer.observerSealBarrier) {
+        observer.observerSealBarrier.onEntered?.();
+        await observer.observerSealBarrier.promise;
+        observer.observerSealBarrier.onCompleted?.();
+        if (observer.finalized) {
+          observer.observerRejectedRequests += 1;
+          res.writeHead(409);
+          return res.end();
+        }
       }
       observer.observerPostSealEvents += sealRequest.postSealEvents;
       const drained = sealRequest.expectedObservations === observer.observerRequestsStarted

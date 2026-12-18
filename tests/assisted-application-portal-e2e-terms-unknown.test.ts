@@ -8,6 +8,7 @@ import {
   fakePortal,
   inspectFakeApplicationSubmissionSinks,
   isExpectedAdeccoTermsUnknownMarker,
+  postAdeccoSealWithDeadline,
 } from '../scripts/assisted-application/portal-e2e.mjs';
 
 const cleanObservation = {
@@ -443,6 +444,69 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       expect(completion.observerIntakeSealed).toBe(true);
       expect(completion.observerPostSealEvents).toBe(1);
       expect(completion.terminal).toBe(false);
+      expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
+    });
+  });
+
+  it('bounds a hung observer seal request and keeps finalization non-terminal', async () => {
+    await withFakePortal(async (portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      const entered = deferred();
+      const release = deferred();
+      const completed = deferred();
+      portal.state.adeccoTermsTitleUnknown.observerSealBarrier = {
+        promise: release.promise,
+        onEntered: () => entered.resolve(),
+        onCompleted: () => completed.resolve(),
+      };
+      const startedAt = Date.now();
+      const pendingSeal = postAdeccoSealWithDeadline(
+        { expectedObservations: 1, postSealEvents: 0 },
+        200,
+        (path, options) => fetch(`http://127.0.0.1:${port}${path}`, options),
+      );
+      try {
+        await entered.promise;
+        await expect(pendingSeal).rejects.toMatchObject({ name: 'AbortError' });
+        expect(Date.now() - startedAt).toBeLessThan(2000);
+        expect(portal.state.adeccoTermsTitleUnknown.observerIntakeSealed).toBe(true);
+        expect(portal.state.adeccoTermsTitleUnknown.observerSealCleanly).toBe(false);
+
+        const completion = JSON.parse((await request(port, '/adecco-finalize', JSON.stringify({
+          expectedObservations: 1,
+          flushSucceeded: false,
+          sealed: false,
+          postSealEvents: 0,
+          submitChannelSealed: false,
+        }))).body);
+        expect(completion.terminal).toBe(false);
+        expect(completion.observerSealCleanly).toBe(false);
+        expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
+      } finally {
+        release.resolve();
+        await completed.promise;
+      }
+    });
+  });
+
+  it('keeps finalization non-terminal when the observer seal fetch rejects', async () => {
+    await withFakePortal(async (_portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      await expect(postAdeccoSealWithDeadline(
+        { expectedObservations: 1, postSealEvents: 0 },
+        30,
+        async () => { throw new Error('synthetic transport failure'); },
+      )).rejects.toThrow('synthetic transport failure');
+
+      const completion = JSON.parse((await request(port, '/adecco-finalize', JSON.stringify({
+        expectedObservations: 1,
+        flushSucceeded: false,
+        sealed: false,
+        postSealEvents: 0,
+        submitChannelSealed: false,
+      }))).body);
+      expect(completion.terminal).toBe(false);
+      expect(completion.observerSealCleanly).toBe(false);
       expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
     });
   });
