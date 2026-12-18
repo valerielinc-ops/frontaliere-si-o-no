@@ -6,7 +6,7 @@ elencati in fondo, da leggere quando servono.
 
 ## Non-Negotiables
 
-1. Mai abbassare soglie di qualità, tolleranze dei test, validazioni o gate SEO per far passare una build: correggi la causa. Un gate che misura male (regex, popolazione o campione non rappresentativi) si corregge nella misura, senza spostare la soglia.
+1. Mai abbassare quality threshold/test tolerance/validation/SEO gate per far passare una build: correggi la causa. Un gate che misura male (regex, popolazione o campione non rappresentativi) si corregge nella misura, senza spostare la soglia.
    - Eccezione del proprietario (2026-08-20): `post-deploy-validate-dist.yml` giudica un `dist/` riassemblato dagli shard, con pagine storiche emesse da codice che non esiste più. Solo lì il contratto è «l'emissione si è rotta?» e si misura un tasso sul corpus. `tests.yml`, `validate-dist-source`, sicurezza e correttezza del documento restano a tolleranza zero.
    - Seconda eccezione (2026-08-25, VISION.md D9/#5983): un gate SEO nice-to-have resta advisory quando il valore migliora la baseline; non eseguire `npm run audit:*:rebaseline` solo per un miglioramento. Dati e markup richiesti da Google e ogni regressione (`current > baseline`) restano root-cause-first.
 2. Mai trasformare un errore in warning per sbloccare un deploy.
