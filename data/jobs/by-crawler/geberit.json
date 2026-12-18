@@ -1116,12 +1116,12 @@
     },
     {
       "id": "geberit-2425",
-      "slug": "lead-buyer-it-it-services-100-geberit-ch",
+      "slug": "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona",
       "slugByLocale": {
         "de": "lead-buyer-it-it-services-100-geberit-ch",
-        "it": "lead-buyer-it-it-services-100-geberit-ch",
+        "it": "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona",
         "en": "lead-buyer-it-it-services-100-geberit-ch",
-        "fr": "lead-buyer-it-it-services-100-geberit-ch"
+        "fr": "acheteur-principal-it-et-services-informatiques-100-geberit-rapperswil-jona"
       },
       "company": "Geberit",
       "companyKey": "geberit",
@@ -1183,16 +1183,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:44:23.338Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:44:23.338Z"
+      "firstSeenAt": "2026-12-17T22:44:23.338Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lead-buyer-it-it-services-100-geberit-ch"
+        ],
+        "fr": [
+          "lead-buyer-it-it-services-100-geberit-ch"
+        ]
+      }
     },
     {
       "id": "geberit-2437",
-      "slug": "procurement-excellence-manager-a-80-100-geberit-ch",
+      "slug": "manager-dell-eccellenza-negli-acquisti-a-80-100-geberit-rapperswil-jona",
       "slugByLocale": {
         "de": "procurement-excellence-manager-a-80-100-geberit-ch",
-        "it": "procurement-excellence-manager-a-80-100-geberit-ch",
+        "it": "manager-dell-eccellenza-negli-acquisti-a-80-100-geberit-rapperswil-jona",
         "en": "procurement-excellence-manager-a-80-100-geberit-ch",
-        "fr": "procurement-excellence-manager-a-80-100-geberit-ch"
+        "fr": "responsable-de-l-excellence-des-achats-a-80-100-geberit-rapperswil-jona"
       },
       "company": "Geberit",
       "companyKey": "geberit",
@@ -1254,7 +1262,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:44:23.336Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:44:23.336Z"
+      "firstSeenAt": "2026-12-17T22:44:23.336Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "procurement-excellence-manager-a-80-100-geberit-ch"
+        ],
+        "fr": [
+          "procurement-excellence-manager-a-80-100-geberit-ch"
+        ]
+      }
     },
     {
       "id": "geberit-2404",
@@ -1367,12 +1383,12 @@
     },
     {
       "id": "geberit-2432",
-      "slug": "head-virtual-engineering-a-100-geberit-ch",
+      "slug": "responsabile-di-ingegneria-virtuale-a-100-geberit-rapperswil-jona",
       "slugByLocale": {
         "de": "head-virtual-engineering-a-100-geberit-ch",
-        "it": "head-virtual-engineering-a-100-geberit-ch",
+        "it": "responsabile-di-ingegneria-virtuale-a-100-geberit-rapperswil-jona",
         "en": "head-virtual-engineering-a-100-geberit-ch",
-        "fr": "head-virtual-engineering-a-100-geberit-ch"
+        "fr": "responsable-de-l-ingenierie-virtuelle-a-100-geberit-rapperswil-jona"
       },
       "company": "Geberit",
       "companyKey": "geberit",
@@ -1434,7 +1450,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:44:23.333Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:44:23.333Z"
+      "firstSeenAt": "2026-12-17T22:44:23.333Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-virtual-engineering-a-100-geberit-ch"
+        ],
+        "fr": [
+          "head-virtual-engineering-a-100-geberit-ch"
+        ]
+      }
     },
     {
       "id": "geberit-2430",

@@ -4672,12 +4672,12 @@
     },
     {
       "id": "rheinmetall-air-defence-c4bb8a4ea8fe",
-      "slug": "offer-order-processing-manager-repairs-m-w-d-rheinmetall-air-defence-ag-zurich",
+      "slug": "manager-dell-elaborazione-di-offerte-e-ordini-per-le-riparazioni-m-f-d-rheinmetall-air-defence-ag-zurich",
       "slugByLocale": {
         "de": "offer-order-processing-manager-repairs-m-w-d-rheinmetall-air-defence-ag-zurich",
-        "it": "offer-order-processing-manager-repairs-m-w-d-rheinmetall-air-defence-ag-zurich",
+        "it": "manager-dell-elaborazione-di-offerte-e-ordini-per-le-riparazioni-m-f-d-rheinmetall-air-defence-ag-zurich",
         "en": "offer-order-processing-manager-repairs-m-w-d-rheinmetall-air-defence-ag-zurich",
-        "fr": "offer-order-processing-manager-repairs-m-w-d-rheinmetall-air-defence-ag-zurich"
+        "fr": "responsable-du-traitement-des-offres-et-des-commandes-de-reparation-h-f-d-rheinmetall-air-defence-ag-zurich"
       },
       "company": "Rheinmetall Air Defence AG",
       "companyKey": "rheinmetall-air-defence",
@@ -4741,7 +4741,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:25:54.171Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:25:54.171Z"
+      "firstSeenAt": "2026-12-18T01:25:54.171Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "offer-order-processing-manager-repairs-m-w-d-rheinmetall-air-defence-ag-zurich"
+        ],
+        "fr": [
+          "offer-order-processing-manager-repairs-m-w-d-rheinmetall-air-defence-ag-zurich"
+        ]
+      }
     }
   ]
 }

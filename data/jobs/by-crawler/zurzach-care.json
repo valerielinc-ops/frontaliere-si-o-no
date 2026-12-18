@@ -6493,7 +6493,7 @@
       "slugByLocale": {
         "de": "hr-assistentin-assistent-80-zurzach-care-bad-zurzach",
         "it": "hr-assistentin-assistent-80-zurzach-care-bad-zurzach",
-        "en": "hr-assistentin-assistent-80-zurzach-care-bad-zurzach",
+        "en": "hr-assistant-80-zurzach-care-bad-zurzach",
         "fr": "hr-assistentin-assistent-80-zurzach-care-bad-zurzach"
       },
       "company": "ZURZACH Care",
@@ -6571,16 +6571,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-17T01:01:39.305Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:01:39.305Z"
+      "firstSeenAt": "2026-12-18T01:01:39.305Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "hr-assistentin-assistent-80-zurzach-care-bad-zurzach"
+        ]
+      }
     },
     {
       "id": "zurzach-care-839ea967fbb2",
-      "slug": "risorse-umane-sachbearbeiterin-sachbearbeiter-systeme-e-prozesse-100-zurzach-care-bad-zurzach",
+      "slug": "addetta-addetto-hr-sistemi-e-processi-100-zurzach-care-bad-zurzach",
       "slugByLocale": {
         "de": "hr-sachbearbeiterin-sachbearbeiter-systeme-und-prozesse-100-zurzach-care-bad-zurzach",
-        "it": "risorse-umane-sachbearbeiterin-sachbearbeiter-systeme-e-prozesse-100-zurzach-care-bad-zurzach",
-        "en": "hr-sachbearbeiterin-sachbearbeiter-systeme-und-prozesse-100-zurzach-care-bad-zurzach",
-        "fr": "hr-sachbearbeiterin-sachbearbeiter-systeme-und-prozesse-100-zurzach-care-bad-zurzach"
+        "it": "addetta-addetto-hr-sistemi-e-processi-100-zurzach-care-bad-zurzach",
+        "en": "hr-administrator-systems-and-processes-100-zurzach-care-bad-zurzach",
+        "fr": "gestionnaire-rh-systemes-et-processus-100-zurzach-care-bad-zurzach"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6628,11 +6633,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "hr-sachbearbeiterin-sachbearbeiter-systeme-und-prozesse-100-zurzach-care-bad-zurzach",
+          "risorse-umane-sachbearbeiterin-sachbearbeiter-systeme-e-prozesse-100-zurzach-care-bad-zurzach"
+        ],
+        "en": [
+          "hr-sachbearbeiterin-sachbearbeiter-systeme-und-prozesse-100-zurzach-care-bad-zurzach"
+        ],
+        "fr": [
           "hr-sachbearbeiterin-sachbearbeiter-systeme-und-prozesse-100-zurzach-care-bad-zurzach"
         ]
       },
       "previousSlugs": [
-        "hr-sachbearbeiterin-sachbearbeiter-systeme-und-prozesse-100-zurzach-care-bad-zurzach"
+        "hr-sachbearbeiterin-sachbearbeiter-systeme-und-prozesse-100-zurzach-care-bad-zurzach",
+        "risorse-umane-sachbearbeiterin-sachbearbeiter-systeme-e-prozesse-100-zurzach-care-bad-zurzach"
       ],
       "salaryMin": 64500,
       "salaryMax": 110000,
@@ -6669,12 +6682,12 @@
     },
     {
       "id": "zurzach-care-518dbd6eb12d",
-      "slug": "leitung-pflegedienst-100-zurzach-care-baden",
+      "slug": "responsabile-del-servizio-infermieristico-100-zurzach-care-baden",
       "slugByLocale": {
         "de": "leitung-pflegedienst-100-zurzach-care-baden",
-        "it": "leitung-pflegedienst-100-zurzach-care-baden",
-        "en": "leitung-pflegedienst-100-zurzach-care-baden",
-        "fr": "leitung-pflegedienst-100-zurzach-care-baden"
+        "it": "responsabile-del-servizio-infermieristico-100-zurzach-care-baden",
+        "en": "head-of-nursing-100-zurzach-care-baden",
+        "fr": "responsable-du-service-de-soins-100-zurzach-care-baden"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6737,7 +6750,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:01:38.458Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:01:38.458Z"
+      "firstSeenAt": "2026-12-18T01:01:38.458Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-pflegedienst-100-zurzach-care-baden"
+        ],
+        "en": [
+          "leitung-pflegedienst-100-zurzach-care-baden"
+        ],
+        "fr": [
+          "leitung-pflegedienst-100-zurzach-care-baden"
+        ]
+      }
     },
     {
       "id": "zurzach-care-0aae82ca1dce",
@@ -6745,8 +6769,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-klinikadministration-100-zurzach-care-baden",
         "it": "collaboratore-trice-klinikadministration-100-zurzach-care-baden",
-        "en": "mitarbeiter-in-klinikadministration-100-zurzach-care-baden",
-        "fr": "mitarbeiter-in-klinikadministration-100-zurzach-care-baden"
+        "en": "clinic-administration-employee-100-zurzach-care-baden",
+        "fr": "collaborateur-trice-de-l-administration-clinique-100-zurzach-care-baden"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6794,6 +6818,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-klinikadministration-100-zurzach-care-baden"
+        ],
+        "en": [
+          "mitarbeiter-in-klinikadministration-100-zurzach-care-baden"
+        ],
+        "fr": [
           "mitarbeiter-in-klinikadministration-100-zurzach-care-baden"
         ]
       },
@@ -6903,11 +6933,11 @@
     },
     {
       "id": "zurzach-care-18adefa5b556",
-      "slug": "cheffe-de-rang-chef-de-rang-90-100-zurzach-care-bad-zurzach",
+      "slug": "capo-sala-capo-sala-90-100-zurzach-care-bad-zurzach",
       "slugByLocale": {
         "de": "cheffe-de-rang-chef-de-rang-90-100-zurzach-care-bad-zurzach",
-        "it": "cheffe-de-rang-chef-de-rang-90-100-zurzach-care-bad-zurzach",
-        "en": "cheffe-de-rang-chef-de-rang-90-100-zurzach-care-bad-zurzach",
+        "it": "capo-sala-capo-sala-90-100-zurzach-care-bad-zurzach",
+        "en": "head-waiter-head-waitress-90-100-zurzach-care-bad-zurzach",
         "fr": "cheffe-de-rang-chef-de-rang-90-100-zurzach-care-bad-zurzach"
       },
       "company": "ZURZACH Care",
@@ -6985,7 +7015,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-17T01:01:37.244Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:01:37.244Z"
+      "firstSeenAt": "2026-12-18T01:01:37.244Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-de-rang-chef-de-rang-90-100-zurzach-care-bad-zurzach"
+        ],
+        "en": [
+          "cheffe-de-rang-chef-de-rang-90-100-zurzach-care-bad-zurzach"
+        ]
+      }
     }
   ]
 }

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "anybotics-d7c16e9a2b40",
-      "slug": "technical-product-manager-industrial-ai-anybotics-ch",
+      "slug": "responsabile-tecnico-di-prodotto-ia-industriale-anybotics-zurich",
       "slugByLocale": {
         "en": "technical-product-manager-industrial-ai-anybotics-ch",
-        "it": "technical-product-manager-industrial-ai-anybotics-ch",
-        "de": "technical-product-manager-industrial-ai-anybotics-ch",
-        "fr": "technical-product-manager-industrial-ai-anybotics-ch"
+        "it": "responsabile-tecnico-di-prodotto-ia-industriale-anybotics-zurich",
+        "de": "technischer-produktmanager-industrielle-ki-anybotics-zurich",
+        "fr": "chef-de-produit-technique-ia-industrielle-anybotics-zurich"
       },
       "company": "ANYbotics",
       "companyKey": "anybotics",
@@ -73,16 +73,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T01:05:44.013Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:05:44.013Z"
+      "firstSeenAt": "2026-12-18T01:05:44.013Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-product-manager-industrial-ai-anybotics-ch"
+        ],
+        "de": [
+          "technical-product-manager-industrial-ai-anybotics-ch"
+        ],
+        "fr": [
+          "technical-product-manager-industrial-ai-anybotics-ch"
+        ]
+      }
     },
     {
       "id": "anybotics-f4b9f2228800",
-      "slug": "technical-product-manager-workflow-integration-anybotics-ch",
+      "slug": "responsabile-tecnico-di-prodotto-integrazione-del-flusso-di-lavoro-anybotics-zurich",
       "slugByLocale": {
         "en": "technical-product-manager-workflow-integration-anybotics-ch",
-        "it": "technical-product-manager-workflow-integration-anybotics-ch",
-        "de": "technical-product-manager-workflow-integration-anybotics-ch",
-        "fr": "technical-product-manager-workflow-integration-anybotics-ch"
+        "it": "responsabile-tecnico-di-prodotto-integrazione-del-flusso-di-lavoro-anybotics-zurich",
+        "de": "technischer-produktmanager-workflow-integration-anybotics-zurich",
+        "fr": "chef-de-produit-technique-integration-des-flux-de-travail-anybotics-zurich"
       },
       "company": "ANYbotics",
       "companyKey": "anybotics",
@@ -145,7 +156,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T01:05:43.447Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:05:43.447Z"
+      "firstSeenAt": "2026-12-18T01:05:43.447Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-product-manager-workflow-integration-anybotics-ch"
+        ],
+        "de": [
+          "technical-product-manager-workflow-integration-anybotics-ch"
+        ],
+        "fr": [
+          "technical-product-manager-workflow-integration-anybotics-ch"
+        ]
+      }
     },
     {
       "id": "anybotics-702b013708b6",

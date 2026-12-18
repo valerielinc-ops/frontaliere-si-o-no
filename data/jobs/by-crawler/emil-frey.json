@@ -7240,8 +7240,8 @@
       "slugByLocale": {
         "de": "automobil-fachmann-frau-efz-emil-frey-altendorf",
         "it": "automobil-fachmann-frau-cfc-emil-frey-altendorf",
-        "en": "automobil-fachmann-frau-efz-emil-frey-altendorf",
-        "fr": "automobil-fachmann-frau-efz-emil-frey-altendorf"
+        "en": "automotive-technician-efz-emil-frey-altendorf",
+        "fr": "mecanicien-ne-en-maintenance-d-automobiles-cfc-emil-frey-altendorf"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7291,6 +7291,12 @@
       "previousSlugsByLocale": {
         "it": [
           "automobil-fachmann-frau-efz-emil-frey-altendorf"
+        ],
+        "en": [
+          "automobil-fachmann-frau-efz-emil-frey-altendorf"
+        ],
+        "fr": [
+          "automobil-fachmann-frau-efz-emil-frey-altendorf"
         ]
       },
       "previousSlugs": [
@@ -7320,8 +7326,8 @@
       "slugByLocale": {
         "de": "verkaufsberater-in-subaru-und-suzuki-emil-frey-zurich",
         "it": "verkaufsberater-in-subaru-e-suzuki-emil-frey-zurich",
-        "en": "verkaufsberater-in-subaru-und-suzuki-emil-frey-zurich",
-        "fr": "verkaufsberater-in-subaru-und-suzuki-emil-frey-zurich"
+        "en": "sales-advisor-subaru-and-suzuki-emil-frey-zurich",
+        "fr": "conseiller-ere-de-vente-subaru-et-suzuki-emil-frey-zurich"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7370,6 +7376,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "verkaufsberater-in-subaru-und-suzuki-emil-frey-zurich"
+        ],
+        "en": [
+          "verkaufsberater-in-subaru-und-suzuki-emil-frey-zurich"
+        ],
+        "fr": [
           "verkaufsberater-in-subaru-und-suzuki-emil-frey-zurich"
         ]
       },

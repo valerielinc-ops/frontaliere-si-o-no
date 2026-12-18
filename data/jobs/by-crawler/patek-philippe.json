@@ -874,12 +874,12 @@
     },
     {
       "id": "patek-philippe-e92615811d94",
-      "slug": "charge-d-amelioration-qualite-h-f-patek-philippe-saint-imier",
+      "slug": "responsabile-del-miglioramento-della-qualita-m-f-patek-philippe-saint-imier",
       "slugByLocale": {
         "fr": "charge-d-amelioration-qualite-h-f-patek-philippe-saint-imier",
-        "it": "charge-d-amelioration-qualite-h-f-patek-philippe-saint-imier",
-        "en": "charge-d-amelioration-qualite-h-f-patek-philippe-saint-imier",
-        "de": "charge-d-amelioration-qualite-h-f-patek-philippe-saint-imier"
+        "it": "responsabile-del-miglioramento-della-qualita-m-f-patek-philippe-saint-imier",
+        "en": "quality-improvement-officer-m-f-patek-philippe-saint-imier",
+        "de": "fachkraft-fur-qualitatsverbesserung-m-w-patek-philippe-saint-imier"
       },
       "company": "Patek Philippe",
       "companyKey": "patek-philippe",
@@ -943,16 +943,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:01:35.223Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:01:35.223Z"
+      "firstSeenAt": "2026-12-18T01:01:35.223Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-d-amelioration-qualite-h-f-patek-philippe-saint-imier"
+        ],
+        "en": [
+          "charge-d-amelioration-qualite-h-f-patek-philippe-saint-imier"
+        ],
+        "de": [
+          "charge-d-amelioration-qualite-h-f-patek-philippe-saint-imier"
+        ]
+      }
     },
     {
       "id": "patek-philippe-505ec8d50e6e",
-      "slug": "horloger-rhabilleur-h-f-patek-philippe-plan-les-ouates",
+      "slug": "orologiaio-riparatore-m-f-patek-philippe-plan-les-ouates",
       "slugByLocale": {
         "fr": "horloger-rhabilleur-h-f-patek-philippe-plan-les-ouates",
-        "it": "horloger-rhabilleur-h-f-patek-philippe-plan-les-ouates",
-        "en": "horloger-rhabilleur-h-f-patek-philippe-plan-les-ouates",
-        "de": "horloger-rhabilleur-h-f-patek-philippe-plan-les-ouates"
+        "it": "orologiaio-riparatore-m-f-patek-philippe-plan-les-ouates",
+        "en": "watchmaker-and-repairer-m-f-patek-philippe-plan-les-ouates",
+        "de": "uhrmacher-rhabilleur-m-w-patek-philippe-plan-les-ouates"
       },
       "company": "Patek Philippe",
       "companyKey": "patek-philippe",
@@ -1016,7 +1027,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:01:34.835Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:01:34.835Z"
+      "firstSeenAt": "2026-12-18T01:01:34.835Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "horloger-rhabilleur-h-f-patek-philippe-plan-les-ouates"
+        ],
+        "en": [
+          "horloger-rhabilleur-h-f-patek-philippe-plan-les-ouates"
+        ],
+        "de": [
+          "horloger-rhabilleur-h-f-patek-philippe-plan-les-ouates"
+        ]
+      }
     },
     {
       "id": "patek-philippe-780b6e8a8080",

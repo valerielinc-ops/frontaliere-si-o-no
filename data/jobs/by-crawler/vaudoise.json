@@ -3132,10 +3132,10 @@
     },
     {
       "id": "vaudoise-ad313b651ca7",
-      "slug": "ingenieur-ingenieure-devops-cloud-enablement-vaudoise-ch",
+      "slug": "ingegnere-ingegnera-devops-cloud-enablement-vaudoise-assurances-lausanne",
       "slugByLocale": {
         "fr": "ingenieur-ingenieure-devops-cloud-enablement-vaudoise-ch",
-        "it": "ingenieur-ingenieure-devops-cloud-enablement-vaudoise-ch",
+        "it": "ingegnere-ingegnera-devops-cloud-enablement-vaudoise-assurances-lausanne",
         "en": "ingenieur-ingenieure-devops-cloud-enablement-vaudoise-ch",
         "de": "ingenieur-ingenieure-devops-cloud-enablement-vaudoise-ch"
       },
@@ -3201,7 +3201,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:01:35.165Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:01:35.165Z"
+      "firstSeenAt": "2026-12-18T01:01:35.165Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieur-ingenieure-devops-cloud-enablement-vaudoise-ch"
+        ]
+      }
     },
     {
       "id": "vaudoise-db26e02da049",

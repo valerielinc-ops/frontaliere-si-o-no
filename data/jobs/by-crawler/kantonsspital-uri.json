@@ -1118,12 +1118,12 @@
     },
     {
       "id": "kantonsspital-uri-be8b98a592e5",
-      "slug": "kochin-koch-efz-100-kantonsspital-uri-altdorf",
+      "slug": "cuoca-cuoco-afc-100-kantonsspital-uri-altdorf",
       "slugByLocale": {
         "de": "kochin-koch-efz-100-kantonsspital-uri-altdorf",
-        "it": "kochin-koch-efz-100-kantonsspital-uri-altdorf",
-        "en": "kochin-koch-efz-100-kantonsspital-uri-altdorf",
-        "fr": "kochin-koch-efz-100-kantonsspital-uri-altdorf"
+        "it": "cuoca-cuoco-afc-100-kantonsspital-uri-altdorf",
+        "en": "cook-efz-100-kantonsspital-uri-altdorf",
+        "fr": "cuisiniere-cuisinier-cfc-100-kantonsspital-uri-altdorf"
       },
       "company": "Kantonsspital Uri",
       "companyKey": "kantonsspital-uri",
@@ -1186,7 +1186,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:27:04.608Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:27:04.608Z"
+      "firstSeenAt": "2026-12-18T01:27:04.608Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-efz-100-kantonsspital-uri-altdorf"
+        ],
+        "en": [
+          "kochin-koch-efz-100-kantonsspital-uri-altdorf"
+        ],
+        "fr": [
+          "kochin-koch-efz-100-kantonsspital-uri-altdorf"
+        ]
+      }
     },
     {
       "id": "kantonsspital-uri-43f6c0fafa74",

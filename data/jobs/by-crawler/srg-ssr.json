@@ -155,7 +155,6 @@
         "stellenangebot-srg-ssr-cuira-e61e9882",
         "offre-d-emploi-srg-ssr-cuira-9d66efec",
         "posizione-srg-ssr-cuira-0142a1e1",
-        "posizione-srg-ssr-cuira",
         "posizione-srg-ssr-cuira-e3c3f88d8a"
       ],
       "previousSlugsByLocale": {
@@ -166,7 +165,6 @@
           "stellenangebot-srg-ssr-cuira-e61e9882",
           "offre-d-emploi-srg-ssr-cuira-9d66efec",
           "posizione-srg-ssr-cuira-0142a1e1",
-          "posizione-srg-ssr-cuira",
           "posizione-srg-ssr-cuira-e3c3f88d8a"
         ],
         "en": [
@@ -2413,9 +2411,9 @@
     },
     {
       "id": "srg-ssr-155f676f0d21",
-      "slug": "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp",
+      "slug": "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-scienze-rsi-srg-ssr-lugano",
       "slugByLocale": {
-        "it": "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp",
+        "it": "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-scienze-rsi-srg-ssr-lugano",
         "en": "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp",
         "de": "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp",
         "fr": "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp"
@@ -2510,7 +2508,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T02:05:50.645Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:50.645Z"
+      "firstSeenAt": "2026-12-18T02:05:50.645Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp"
+        ]
+      }
     },
     {
       "id": "srg-ssr-e7eb91052521",

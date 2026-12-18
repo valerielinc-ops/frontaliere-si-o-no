@@ -18214,12 +18214,12 @@
     },
     {
       "id": "usz-0e9dd60136c8",
-      "slug": "radiologiefachperson-institut-per-diagn-interv-radiologie-60-100-universitatsspital-zurich-usz-zurich",
+      "slug": "tecnico-a-di-radiologia-presso-l-istituto-di-radiologia-diagnostica-e-interventistica-60-100-universitatsspital-zurich",
       "slugByLocale": {
         "de": "radiologiefachperson-institut-fur-diagn-amp-interv-radiologie-60-100-usz-ch",
-        "it": "radiologiefachperson-institut-per-diagn-interv-radiologie-60-100-universitatsspital-zurich-usz-zurich",
-        "en": "radiologiefachperson-institut-fur-diagn-interv-radiologie-60-100-universitatsspital-zurich-usz-zurich",
-        "fr": "radiologiefachperson-institut-fur-diagn-interv-radiologie-60-100-universitatsspital-zurich-usz-zurich"
+        "it": "tecnico-a-di-radiologia-presso-l-istituto-di-radiologia-diagnostica-e-interventistica-60-100-universitatsspital-zurich",
+        "en": "radiology-specialist-institute-for-diagnostic-interventional-radiology-60-100-universitatsspital-zurich-usz-zurich",
+        "fr": "technicien-ne-en-radiologie-medicale-institut-de-radiologie-diagnostique-et-interventionnelle-60-100-universitatsspital"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18267,11 +18267,20 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "radiologiefachperson-institut-fur-diagn-amp-interv-radiologie-60-100-usz-ch"
+          "radiologiefachperson-institut-fur-diagn-amp-interv-radiologie-60-100-usz-ch",
+          "radiologiefachperson-institut-per-diagn-interv-radiologie-60-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "radiologiefachperson-institut-fur-diagn-interv-radiologie-60-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "fr": [
+          "radiologiefachperson-institut-fur-diagn-interv-radiologie-60-100-universitatsspital-zurich-usz-zurich"
         ]
       },
       "previousSlugs": [
-        "radiologiefachperson-institut-fur-diagn-amp-interv-radiologie-60-100-usz-ch"
+        "radiologiefachperson-institut-fur-diagn-amp-interv-radiologie-60-100-usz-ch",
+        "radiologiefachperson-institut-per-diagn-interv-radiologie-60-100-universitatsspital-zurich-usz-zurich",
+        "radiologiefachperson-institut-fur-diagn-interv-radiologie-60-100-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -18293,12 +18302,12 @@
     },
     {
       "id": "usz-ae29d699e953",
-      "slug": "studentische-aushilfe-per-la-disposition-der-medizinischen-onkologie-e-hamatologie-20-universitatsspital-zurich-usz-zurich",
+      "slug": "assistente-studentesco-a-per-la-pianificazione-dell-oncologia-medica-e-dell-ematologia-20-universitatsspital-zurich-usz",
       "slugByLocale": {
         "de": "studentische-aushilfe-fur-die-disposition-der-medizinischen-onkologie-und-hamatologie-20",
-        "it": "studentische-aushilfe-per-la-disposition-der-medizinischen-onkologie-e-hamatologie-20-universitatsspital-zurich-usz-zurich",
-        "en": "studentische-aushilfe-fur-die-disposition-der-medizinischen-onkologie-und-hamatologie-20",
-        "fr": "studentische-aushilfe-fur-die-disposition-der-medizinischen-onkologie-und-hamatologie-20"
+        "it": "assistente-studentesco-a-per-la-pianificazione-dell-oncologia-medica-e-dell-ematologia-20-universitatsspital-zurich-usz",
+        "en": "student-assistant-for-scheduling-in-medical-oncology-and-hematology-20-universitatsspital-zurich-usz-zurich",
+        "fr": "auxiliaire-etudiant-e-pour-la-planification-de-l-oncologie-medicale-et-de-l-hematologie-20-universitatsspital-zurich-usz"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18346,11 +18355,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "studentische-aushilfe-fur-die-disposition-der-medizinischen-onkologie-und-hamatologie-20",
+          "studentische-aushilfe-per-la-disposition-der-medizinischen-onkologie-e-hamatologie-20-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "studentische-aushilfe-fur-die-disposition-der-medizinischen-onkologie-und-hamatologie-20"
+        ],
+        "fr": [
           "studentische-aushilfe-fur-die-disposition-der-medizinischen-onkologie-und-hamatologie-20"
         ]
       },
       "previousSlugs": [
-        "studentische-aushilfe-fur-die-disposition-der-medizinischen-onkologie-und-hamatologie-20"
+        "studentische-aushilfe-fur-die-disposition-der-medizinischen-onkologie-und-hamatologie-20",
+        "studentische-aushilfe-per-la-disposition-der-medizinischen-onkologie-e-hamatologie-20-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 14700,
       "salaryMax": 22300,
@@ -18372,12 +18389,12 @@
     },
     {
       "id": "usz-6955f378f501",
-      "slug": "pflegefachperson-per-la-apherese-e-tagesklinik-schwerpunkt-onkologie-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "professionista-infermieristico-a-per-l-aferesi-e-il-day-hospital-specializzazione-in-oncologia-80-100-universitatsspital",
       "slugByLocale": {
         "de": "pflegefachperson-fur-die-apherese-und-tagesklinik-schwerpunkt-onkologie-80-100-usz-ch",
-        "it": "pflegefachperson-per-la-apherese-e-tagesklinik-schwerpunkt-onkologie-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "pflegefachperson-fur-die-apherese-und-tagesklinik-schwerpunkt-onkologie-80-100-usz-ch",
-        "fr": "pflegefachperson-fur-die-apherese-und-tagesklinik-schwerpunkt-onkologie-80-100-usz-ch"
+        "it": "professionista-infermieristico-a-per-l-aferesi-e-il-day-hospital-specializzazione-in-oncologia-80-100-universitatsspital",
+        "en": "nursing-professional-for-apheresis-and-day-clinic-with-a-focus-on-oncology-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "technicien-ne-en-soins-infirmiers-pour-l-apherese-et-l-hopital-de-jour-specialite-oncologie-80-100-universitatsspital"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18425,11 +18442,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachperson-fur-die-apherese-und-tagesklinik-schwerpunkt-onkologie-80-100-usz-ch",
+          "pflegefachperson-per-la-apherese-e-tagesklinik-schwerpunkt-onkologie-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "pflegefachperson-fur-die-apherese-und-tagesklinik-schwerpunkt-onkologie-80-100-usz-ch"
+        ],
+        "fr": [
           "pflegefachperson-fur-die-apherese-und-tagesklinik-schwerpunkt-onkologie-80-100-usz-ch"
         ]
       },
       "previousSlugs": [
-        "pflegefachperson-fur-die-apherese-und-tagesklinik-schwerpunkt-onkologie-80-100-usz-ch"
+        "pflegefachperson-fur-die-apherese-und-tagesklinik-schwerpunkt-onkologie-80-100-usz-ch",
+        "pflegefachperson-per-la-apherese-e-tagesklinik-schwerpunkt-onkologie-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,

@@ -10710,12 +10710,12 @@
     },
     {
       "id": "raiffeisen-d11786a040ce",
-      "slug": "bem-praktikum-bankeinstieg-nach-matura-m-w-d-ab-01-08-2027-per-18-monate-raiffeisen-st-gallen",
+      "slug": "tirocinio-bem-ingresso-in-banca-dopo-la-maturita-m-f-d-dal-1-agosto-2027-per-18-mesi-raiffeisen-st-gallen",
       "slugByLocale": {
         "de": "bem-praktikum-bankeinstieg-nach-matura-w-m-d-ab-01-08-2027-fur-18-monate-raiffeisen-st",
-        "it": "bem-praktikum-bankeinstieg-nach-matura-m-w-d-ab-01-08-2027-per-18-monate-raiffeisen-st-gallen",
-        "en": "bem-praktikum-bankeinstieg-nach-matura-w-m-d-ab-01-08-2027-fur-18-monate-raiffeisen-st",
-        "fr": "bem-praktikum-bankeinstieg-nach-matura-w-m-d-ab-01-08-2027-fur-18-monate-raiffeisen-st"
+        "it": "tirocinio-bem-ingresso-in-banca-dopo-la-maturita-m-f-d-dal-1-agosto-2027-per-18-mesi-raiffeisen-st-gallen",
+        "en": "bem-internship-entry-into-banking-after-secondary-school-graduation-m-f-d-starting-august-1-2027-for-18-months",
+        "fr": "stage-bem-debut-dans-le-secteur-bancaire-apres-la-maturite-h-f-d-a-partir-du-1er-aout-2027-pour-18-mois-raiffeisen-st"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10764,11 +10764,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "bem-praktikum-bankeinstieg-nach-matura-w-m-d-ab-01-08-2027-fur-18-monate-raiffeisen-st",
+          "bem-praktikum-bankeinstieg-nach-matura-m-w-d-ab-01-08-2027-per-18-monate-raiffeisen-st-gallen"
+        ],
+        "en": [
+          "bem-praktikum-bankeinstieg-nach-matura-w-m-d-ab-01-08-2027-fur-18-monate-raiffeisen-st"
+        ],
+        "fr": [
           "bem-praktikum-bankeinstieg-nach-matura-w-m-d-ab-01-08-2027-fur-18-monate-raiffeisen-st"
         ]
       },
       "previousSlugs": [
-        "bem-praktikum-bankeinstieg-nach-matura-w-m-d-ab-01-08-2027-fur-18-monate-raiffeisen-st"
+        "bem-praktikum-bankeinstieg-nach-matura-w-m-d-ab-01-08-2027-fur-18-monate-raiffeisen-st",
+        "bem-praktikum-bankeinstieg-nach-matura-m-w-d-ab-01-08-2027-per-18-monate-raiffeisen-st-gallen"
       ],
       "salaryMin": 48500,
       "salaryMax": 89500,
@@ -10790,12 +10798,12 @@
     },
     {
       "id": "raiffeisen-1db9aff5cd48",
-      "slug": "collaboratore-trice-kreditverarbeitung-m-w-d-raiffeisen-wurenlos",
+      "slug": "addetto-a-all-elaborazione-delle-pratiche-di-credito-m-f-d-raiffeisen-wurenlos",
       "slugByLocale": {
         "de": "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-wurenlos",
-        "it": "collaboratore-trice-kreditverarbeitung-m-w-d-raiffeisen-wurenlos",
-        "en": "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-wurenlos",
-        "fr": "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-wurenlos"
+        "it": "addetto-a-all-elaborazione-delle-pratiche-di-credito-m-f-d-raiffeisen-wurenlos",
+        "en": "credit-processing-employee-m-f-d-raiffeisen-wurenlos",
+        "fr": "agent-de-traitement-des-credits-h-f-d-raiffeisen-wurenlos"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10844,11 +10852,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-wurenlos",
+          "collaboratore-trice-kreditverarbeitung-m-w-d-raiffeisen-wurenlos"
+        ],
+        "en": [
+          "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-wurenlos"
+        ],
+        "fr": [
           "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-wurenlos"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-wurenlos"
+        "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-wurenlos",
+        "collaboratore-trice-kreditverarbeitung-m-w-d-raiffeisen-wurenlos"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -10870,12 +10886,12 @@
     },
     {
       "id": "raiffeisen-30a9c7fa93f5",
-      "slug": "credit-officer-w-m-d-raiffeisen-wurenlos",
+      "slug": "responsabile-crediti-m-f-d-raiffeisen-wurenlos",
       "slugByLocale": {
         "de": "credit-officer-w-m-d-raiffeisen-wurenlos",
-        "it": "credit-officer-w-m-d-raiffeisen-wurenlos",
+        "it": "responsabile-crediti-m-f-d-raiffeisen-wurenlos",
         "en": "credit-officer-w-m-d-raiffeisen-wurenlos",
-        "fr": "credit-officer-w-m-d-raiffeisen-wurenlos"
+        "fr": "charge-de-credit-h-f-d-raiffeisen-wurenlos"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10938,7 +10954,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:26:53.424Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:26:53.424Z"
+      "firstSeenAt": "2026-12-17T22:26:53.424Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "credit-officer-w-m-d-raiffeisen-wurenlos"
+        ],
+        "fr": [
+          "credit-officer-w-m-d-raiffeisen-wurenlos"
+        ]
+      }
     },
     {
       "id": "raiffeisen-103bc2b5884e",
@@ -11025,8 +11049,8 @@
       "slugByLocale": {
         "fr": "un-planificateur-financier-f-h-d-raiffeisen-montagny-pres-yverdon",
         "it": "un-planificateur-financier-f-h-d-raiffeisen-montagny-pres-yverdon",
-        "en": "un-planificateur-financier-f-h-d-raiffeisen-montagny-pres-yverdon",
-        "de": "un-planificateur-financier-f-h-d-raiffeisen-montagny-pres-yverdon"
+        "en": "a-financial-planner-m-f-d-raiffeisen-montagny-pres-yverdon",
+        "de": "ein-finanzplaner-m-w-d-raiffeisen-montagny-pres-yverdon"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11089,7 +11113,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:26:53.391Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:26:53.391Z"
+      "firstSeenAt": "2026-12-17T22:26:53.391Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "un-planificateur-financier-f-h-d-raiffeisen-montagny-pres-yverdon"
+        ],
+        "de": [
+          "un-planificateur-financier-f-h-d-raiffeisen-montagny-pres-yverdon"
+        ]
+      }
     },
     {
       "id": "raiffeisen-0d5f2f676845",

@@ -8623,12 +8623,12 @@
     },
     {
       "id": "ksbl-ad301b8ac29c",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-chirurgie-a-ksbl-liestal",
+      "slug": "infermiere-diplomato-a-in-chirurgia-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-chirurgie-a-ksbl-liestal",
-        "it": "dipl-pflegefachfrau-pflegefachmann-chirurgie-a-ksbl-liestal",
-        "en": "dipl-pflegefachfrau-pflegefachmann-chirurgie-a-ksbl-liestal",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-chirurgie-a-ksbl-liestal"
+        "it": "infermiere-diplomato-a-in-chirurgia-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "registered-nurse-in-surgery-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "infirmier-diplome-infirmiere-diplomee-en-chirurgie-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -8691,16 +8691,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:44:10.541Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:44:10.541Z"
+      "firstSeenAt": "2026-12-17T22:44:10.541Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-chirurgie-a-ksbl-liestal"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-chirurgie-a-ksbl-liestal"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-chirurgie-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-99d81ad0b911",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-im-nachtdienst-a-ksbl-liestal",
+      "slug": "infermiere-diplomato-a-nel-turno-notturno-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-im-nachtdienst-a-ksbl-liestal",
-        "it": "dipl-pflegefachfrau-pflegefachmann-im-nachtdienst-a-ksbl-liestal",
-        "en": "dipl-pflegefachfrau-pflegefachmann-im-nachtdienst-a-ksbl-liestal",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-im-nachtdienst-a-ksbl-liestal"
+        "it": "infermiere-diplomato-a-nel-turno-notturno-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "registered-nurse-in-night-shift-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "infirmier-diplome-infirmiere-diplomee-en-service-de-nuit-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -8763,16 +8774,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:44:10.254Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:44:10.254Z"
+      "firstSeenAt": "2026-12-17T22:44:10.254Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-im-nachtdienst-a-ksbl-liestal"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-im-nachtdienst-a-ksbl-liestal"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-im-nachtdienst-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-763321a57d17",
-      "slug": "vorpraktikantin-vorpraktikant-handtherapie-bruderholz-herbst-2027-a-ksbl-liestal",
+      "slug": "tirocinante-pre-professionale-in-terapia-della-mano-bruderholz-autunno-2027-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "vorpraktikantin-vorpraktikant-handtherapie-bruderholz-herbst-2027-a-ksbl-liestal",
-        "it": "vorpraktikantin-vorpraktikant-handtherapie-bruderholz-herbst-2027-a-ksbl-liestal",
-        "en": "vorpraktikantin-vorpraktikant-handtherapie-bruderholz-herbst-2027-a-ksbl-liestal",
-        "fr": "vorpraktikantin-vorpraktikant-handtherapie-bruderholz-herbst-2027-a-ksbl-liestal"
+        "it": "tirocinante-pre-professionale-in-terapia-della-mano-bruderholz-autunno-2027-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "pre-intern-in-hand-therapy-bruderholz-fall-2027-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "stage-preparatoire-en-therapie-de-la-main-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -8835,7 +8857,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:44:09.984Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:44:09.984Z"
+      "firstSeenAt": "2026-12-17T22:44:09.984Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "vorpraktikantin-vorpraktikant-handtherapie-bruderholz-herbst-2027-a-ksbl-liestal"
+        ],
+        "en": [
+          "vorpraktikantin-vorpraktikant-handtherapie-bruderholz-herbst-2027-a-ksbl-liestal"
+        ],
+        "fr": [
+          "vorpraktikantin-vorpraktikant-handtherapie-bruderholz-herbst-2027-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-0794a7479d23",
@@ -8916,12 +8949,12 @@
     },
     {
       "id": "ksbl-2f5ba3b04c96",
-      "slug": "vorpraktikantin-vorpraktikant-handtherapie-liestal-herbst-2027-a-ksbl-liestal",
+      "slug": "tirocinante-pre-professionale-in-terapia-della-mano-liestal-autunno-2027-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "vorpraktikantin-vorpraktikant-handtherapie-liestal-herbst-2027-a-ksbl-liestal",
-        "it": "vorpraktikantin-vorpraktikant-handtherapie-liestal-herbst-2027-a-ksbl-liestal",
-        "en": "vorpraktikantin-vorpraktikant-handtherapie-liestal-herbst-2027-a-ksbl-liestal",
-        "fr": "vorpraktikantin-vorpraktikant-handtherapie-liestal-herbst-2027-a-ksbl-liestal"
+        "it": "tirocinante-pre-professionale-in-terapia-della-mano-liestal-autunno-2027-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "pre-intern-in-hand-therapy-liestal-fall-2027-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "stage-preparatoire-en-therapie-de-la-main-liestal-automne-2027-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -8984,7 +9017,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:44:09.421Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:44:09.421Z"
+      "firstSeenAt": "2026-12-17T22:44:09.421Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "vorpraktikantin-vorpraktikant-handtherapie-liestal-herbst-2027-a-ksbl-liestal"
+        ],
+        "en": [
+          "vorpraktikantin-vorpraktikant-handtherapie-liestal-herbst-2027-a-ksbl-liestal"
+        ],
+        "fr": [
+          "vorpraktikantin-vorpraktikant-handtherapie-liestal-herbst-2027-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-f6744a816954",

@@ -1936,12 +1936,12 @@
     },
     {
       "id": "c-and-a-schweiz-d8159f14dd4e",
-      "slug": "store-leader-assistant-m-w-d-80-in-langenthal-ab-01-03-2027-c-and-a-schweiz-ch",
+      "slug": "assistente-responsabile-di-negozio-m-f-d-80-a-langenthal-a-partire-dal-01-03-2027-c-a-schweiz-langenthal-ch",
       "slugByLocale": {
         "de": "store-leader-assistant-m-w-d-80-in-langenthal-ab-01-03-2027-c-and-a-schweiz-ch",
-        "it": "store-leader-assistant-m-w-d-80-in-langenthal-ab-01-03-2027-c-and-a-schweiz-ch",
+        "it": "assistente-responsabile-di-negozio-m-f-d-80-a-langenthal-a-partire-dal-01-03-2027-c-a-schweiz-langenthal-ch",
         "en": "store-leader-assistant-m-w-d-80-in-langenthal-ab-01-03-2027-c-and-a-schweiz-ch",
-        "fr": "store-leader-assistant-m-w-d-80-in-langenthal-ab-01-03-2027-c-and-a-schweiz-ch"
+        "fr": "assistant-responsable-de-magasin-h-f-d-80-a-langenthal-a-partir-du-1er-mars-2027-c-a-schweiz-langenthal-ch"
       },
       "company": "C&A Schweiz",
       "companyKey": "c-and-a-schweiz",
@@ -2004,15 +2004,23 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:03:56.360Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:03:56.360Z"
+      "firstSeenAt": "2026-12-18T01:03:56.360Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "store-leader-assistant-m-w-d-80-in-langenthal-ab-01-03-2027-c-and-a-schweiz-ch"
+        ],
+        "fr": [
+          "store-leader-assistant-m-w-d-80-in-langenthal-ab-01-03-2027-c-and-a-schweiz-ch"
+        ]
+      }
     },
     {
       "id": "c-and-a-schweiz-21d9f32243ba",
-      "slug": "collaboratrice-de-vente-focus-service-f-m-d-cdd-50-du-1er-janvier-au-28-fevrier-2027",
+      "slug": "addetta-alle-vendite-focus-servizio-m-f-d-contratto-a-tempo-determinato-50-dal-1-gennaio-al-28-febbraio-2027-bienne-c-a",
       "slugByLocale": {
         "en": "collaboratrice-de-vente-focus-service-f-m-d-cdd-50-du-1er-janvier-au-28-fevrier-2027",
-        "it": "collaboratrice-de-vente-focus-service-f-m-d-cdd-50-du-1er-janvier-au-28-fevrier-2027",
-        "de": "collaboratrice-de-vente-focus-service-f-m-d-cdd-50-du-1er-janvier-au-28-fevrier-2027",
+        "it": "addetta-alle-vendite-focus-servizio-m-f-d-contratto-a-tempo-determinato-50-dal-1-gennaio-al-28-febbraio-2027-bienne-c-a",
+        "de": "verkaufsmitarbeiterin-mit-schwerpunkt-service-m-w-d-befristeter-arbeitsvertrag-50-vom-1-januar-bis-zum-28-februar-2027",
         "fr": "collaboratrice-de-vente-focus-service-f-m-d-cdd-50-du-1er-janvier-au-28-fevrier-2027"
       },
       "company": "C&A Schweiz",
@@ -2076,15 +2084,23 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:03:56.029Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:03:56.029Z"
+      "firstSeenAt": "2026-12-18T01:03:56.029Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaboratrice-de-vente-focus-service-f-m-d-cdd-50-du-1er-janvier-au-28-fevrier-2027"
+        ],
+        "de": [
+          "collaboratrice-de-vente-focus-service-f-m-d-cdd-50-du-1er-janvier-au-28-fevrier-2027"
+        ]
+      }
     },
     {
       "id": "c-and-a-schweiz-64532ec35678",
-      "slug": "collaboratrice-de-vente-f-m-d-porteuse-de-cle-50-cdd-ecubens-c-and-a-schweiz-ch",
+      "slug": "addetta-alle-vendite-m-f-d-responsabile-delle-chiavi-50-contratto-a-tempo-determinato-ecubens-c-a-schweiz-ecublens-ch",
       "slugByLocale": {
         "en": "collaboratrice-de-vente-f-m-d-porteuse-de-cle-50-cdd-ecubens-c-and-a-schweiz-ch",
-        "it": "collaboratrice-de-vente-f-m-d-porteuse-de-cle-50-cdd-ecubens-c-and-a-schweiz-ch",
-        "de": "collaboratrice-de-vente-f-m-d-porteuse-de-cle-50-cdd-ecubens-c-and-a-schweiz-ch",
+        "it": "addetta-alle-vendite-m-f-d-responsabile-delle-chiavi-50-contratto-a-tempo-determinato-ecubens-c-a-schweiz-ecublens-ch",
+        "de": "verkaufsmitarbeiterin-mit-schlusselverantwortung-50-befristeter-arbeitsvertrag-ecubens-m-w-d-c-a-schweiz-ecublens-ch",
         "fr": "collaboratrice-de-vente-f-m-d-porteuse-de-cle-50-cdd-ecubens-c-and-a-schweiz-ch"
       },
       "company": "C&A Schweiz",
@@ -2148,7 +2164,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:03:55.691Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:03:55.691Z"
+      "firstSeenAt": "2026-12-18T01:03:55.691Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaboratrice-de-vente-f-m-d-porteuse-de-cle-50-cdd-ecubens-c-and-a-schweiz-ch"
+        ],
+        "de": [
+          "collaboratrice-de-vente-f-m-d-porteuse-de-cle-50-cdd-ecubens-c-and-a-schweiz-ch"
+        ]
+      }
     },
     {
       "id": "c-and-a-schweiz-1ce059786376",
@@ -2232,12 +2256,12 @@
     },
     {
       "id": "c-and-a-schweiz-bc9f8b109a48",
-      "slug": "mitarbeiterin-vendita-con-schlusselfunktion-m-w-d-50-in-burgdorf-kids-bis-ende-feb-2027-c-a-schweiz-burgdorf",
+      "slug": "addetta-alle-vendite-con-funzione-chiave-m-f-d-50-a-burgdorf-kids-fino-alla-fine-di-febbraio-2027-c-a-schweiz-burgdorf",
       "slugByLocale": {
         "de": "mitarbeiterin-verkauf-mit-schlusselfunktion-m-w-d-50-in-burgdorf-kids-bis-ende-feb-2027-c",
-        "it": "mitarbeiterin-vendita-con-schlusselfunktion-m-w-d-50-in-burgdorf-kids-bis-ende-feb-2027-c-a-schweiz-burgdorf",
-        "en": "mitarbeiterin-verkauf-mit-schlusselfunktion-m-w-d-50-in-burgdorf-kids-bis-ende-feb-2027-c",
-        "fr": "mitarbeiterin-verkauf-mit-schlusselfunktion-m-w-d-50-in-burgdorf-kids-bis-ende-feb-2027-c"
+        "it": "addetta-alle-vendite-con-funzione-chiave-m-f-d-50-a-burgdorf-kids-fino-alla-fine-di-febbraio-2027-c-a-schweiz-burgdorf",
+        "en": "sales-associate-with-keyholder-responsibilities-m-f-d-50-in-burgdorf-kids-through-the-end-of-february-2027-c-a-schweiz",
+        "fr": "collaboratrice-de-vente-avec-fonction-cle-h-f-d-50-a-burgdorf-kids-jusqu-a-fin-fevrier-2027-c-a-schweiz-burgdorf-ch"
       },
       "company": "C&A Schweiz",
       "companyKey": "c-and-a-schweiz",
@@ -2284,11 +2308,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-verkauf-mit-schlusselfunktion-m-w-d-50-in-burgdorf-kids-bis-ende-feb-2027-c",
+          "mitarbeiterin-vendita-con-schlusselfunktion-m-w-d-50-in-burgdorf-kids-bis-ende-feb-2027-c-a-schweiz-burgdorf"
+        ],
+        "en": [
+          "mitarbeiterin-verkauf-mit-schlusselfunktion-m-w-d-50-in-burgdorf-kids-bis-ende-feb-2027-c"
+        ],
+        "fr": [
           "mitarbeiterin-verkauf-mit-schlusselfunktion-m-w-d-50-in-burgdorf-kids-bis-ende-feb-2027-c"
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-verkauf-mit-schlusselfunktion-m-w-d-50-in-burgdorf-kids-bis-ende-feb-2027-c"
+        "mitarbeiterin-verkauf-mit-schlusselfunktion-m-w-d-50-in-burgdorf-kids-bis-ende-feb-2027-c",
+        "mitarbeiterin-vendita-con-schlusselfunktion-m-w-d-50-in-burgdorf-kids-bis-ende-feb-2027-c-a-schweiz-burgdorf"
       ],
       "salaryMin": 38800,
       "salaryMax": 59300,
@@ -2312,12 +2344,12 @@
     },
     {
       "id": "c-and-a-schweiz-86c7923ff675",
-      "slug": "collaboratore-trice-im-vendita-m-w-d-50-per-oerlikon-c-a-schweiz-zurich",
+      "slug": "addetto-alle-vendite-m-f-d-50-per-oerlikon-c-a-schweiz-zurich-ch",
       "slugByLocale": {
         "de": "mitarbeiter-im-verkauf-m-w-d-50-fur-oerlikon-c-and-a-schweiz-ch",
-        "it": "collaboratore-trice-im-vendita-m-w-d-50-per-oerlikon-c-a-schweiz-zurich",
-        "en": "mitarbeiter-im-verkauf-m-w-d-50-fur-oerlikon-c-and-a-schweiz-ch",
-        "fr": "mitarbeiter-im-verkauf-m-w-d-50-fur-oerlikon-c-and-a-schweiz-ch"
+        "it": "addetto-alle-vendite-m-f-d-50-per-oerlikon-c-a-schweiz-zurich-ch",
+        "en": "sales-associate-m-f-d-50-for-oerlikon-c-a-schweiz-zurich-ch",
+        "fr": "collaborateur-de-vente-h-f-d-a-50-pour-oerlikon-c-a-schweiz-zurich-ch"
       },
       "company": "C&A Schweiz",
       "companyKey": "c-and-a-schweiz",
@@ -2364,11 +2396,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-im-verkauf-m-w-d-50-fur-oerlikon-c-and-a-schweiz-ch",
+          "collaboratore-trice-im-vendita-m-w-d-50-per-oerlikon-c-a-schweiz-zurich"
+        ],
+        "en": [
+          "mitarbeiter-im-verkauf-m-w-d-50-fur-oerlikon-c-and-a-schweiz-ch"
+        ],
+        "fr": [
           "mitarbeiter-im-verkauf-m-w-d-50-fur-oerlikon-c-and-a-schweiz-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-im-verkauf-m-w-d-50-fur-oerlikon-c-and-a-schweiz-ch"
+        "mitarbeiter-im-verkauf-m-w-d-50-fur-oerlikon-c-and-a-schweiz-ch",
+        "collaboratore-trice-im-vendita-m-w-d-50-per-oerlikon-c-a-schweiz-zurich"
       ],
       "salaryMin": 41500,
       "salaryMax": 63800,

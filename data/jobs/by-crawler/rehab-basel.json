@@ -1135,12 +1135,12 @@
     },
     {
       "id": "rehab-basel-d29bf62690d1",
-      "slug": "mutterschaftsvertretung-sozialarbeiter-in-fh-60-75-m-w-d-rehab-basel-basel",
+      "slug": "sostituzione-per-maternita-assistente-sociale-sup-60-75-m-f-d-rehab-basel-basel",
       "slugByLocale": {
         "de": "mutterschaftsvertretung-sozialarbeiter-in-fh-60-75-m-w-d-rehab-basel-basel",
-        "it": "mutterschaftsvertretung-sozialarbeiter-in-fh-60-75-m-w-d-rehab-basel-basel",
-        "en": "mutterschaftsvertretung-sozialarbeiter-in-fh-60-75-m-w-d-rehab-basel-basel",
-        "fr": "mutterschaftsvertretung-sozialarbeiter-in-fh-60-75-m-w-d-rehab-basel-basel"
+        "it": "sostituzione-per-maternita-assistente-sociale-sup-60-75-m-f-d-rehab-basel-basel",
+        "en": "maternity-cover-social-worker-fh-60-75-m-f-d-rehab-basel-basel",
+        "fr": "remplacement-pour-conge-maternite-travailleur-euse-social-e-fh-60-75-h-f-d-rehab-basel-basel"
       },
       "company": "REHAB Basel",
       "companyKey": "rehab-basel",
@@ -1203,7 +1203,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T01:40:10.532Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:40:10.532Z"
+      "firstSeenAt": "2026-12-18T01:40:10.532Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mutterschaftsvertretung-sozialarbeiter-in-fh-60-75-m-w-d-rehab-basel-basel"
+        ],
+        "en": [
+          "mutterschaftsvertretung-sozialarbeiter-in-fh-60-75-m-w-d-rehab-basel-basel"
+        ],
+        "fr": [
+          "mutterschaftsvertretung-sozialarbeiter-in-fh-60-75-m-w-d-rehab-basel-basel"
+        ]
+      }
     },
     {
       "id": "rehab-basel-204373ff7d5e",

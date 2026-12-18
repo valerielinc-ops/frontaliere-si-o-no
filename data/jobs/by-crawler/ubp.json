@@ -4202,12 +4202,12 @@
     },
     {
       "id": "ubp-d66689de2b6c",
-      "slug": "credit-risk-officer-ubp-ch",
+      "slug": "responsabile-del-rischio-di-credito-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "en": "credit-risk-officer-ubp-ch",
-        "it": "credit-risk-officer-ubp-ch",
-        "de": "credit-risk-officer-ubp-ch",
-        "fr": "credit-risk-officer-ubp-ch"
+        "it": "responsabile-del-rischio-di-credito-union-bancaire-privee-geneva-switzerland",
+        "de": "beauftragte-r-fur-kreditrisiken-union-bancaire-privee-geneva-switzerland",
+        "fr": "responsable-du-risque-de-credit-union-bancaire-privee-geneva-switzerland"
       },
       "company": "Union Bancaire Privée",
       "companyKey": "ubp",
@@ -4270,16 +4270,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:24:29.284Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:24:29.284Z"
+      "firstSeenAt": "2026-12-18T01:24:29.284Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "credit-risk-officer-ubp-ch"
+        ],
+        "de": [
+          "credit-risk-officer-ubp-ch"
+        ],
+        "fr": [
+          "credit-risk-officer-ubp-ch"
+        ]
+      }
     },
     {
       "id": "ubp-7099af3c6178",
-      "slug": "credit-reporting-officer-ubp-ch",
+      "slug": "addetto-alla-reportistica-creditizia-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "en": "credit-reporting-officer-ubp-ch",
-        "it": "credit-reporting-officer-ubp-ch",
-        "de": "credit-reporting-officer-ubp-ch",
-        "fr": "credit-reporting-officer-ubp-ch"
+        "it": "addetto-alla-reportistica-creditizia-union-bancaire-privee-geneva-switzerland",
+        "de": "beauftragte-r-fur-kreditberichterstattung-union-bancaire-privee-geneva-switzerland",
+        "fr": "responsable-du-reporting-de-credit-union-bancaire-privee-geneva-switzerland"
       },
       "company": "Union Bancaire Privée",
       "companyKey": "ubp",
@@ -4342,7 +4353,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:24:28.838Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:24:28.838Z"
+      "firstSeenAt": "2026-12-18T01:24:28.838Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "credit-reporting-officer-ubp-ch"
+        ],
+        "de": [
+          "credit-reporting-officer-ubp-ch"
+        ],
+        "fr": [
+          "credit-reporting-officer-ubp-ch"
+        ]
+      }
     }
   ]
 }
