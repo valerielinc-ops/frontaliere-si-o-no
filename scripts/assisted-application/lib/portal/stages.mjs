@@ -4,6 +4,7 @@ import { avaturePortalDirectory, avaturePostingJobKey, sameAvaturePortal } from 
 import { isCvDocumentLabel } from './document-labels.mjs';
 import { brassRingActiveFields, brassRingPrivacyGateControl, sameBrassRingPostingAddress } from './brass-ring-route.mjs';
 import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenantAccountRoute, isWorkdayTenantUrl, sameWorkdayJobRoute, sameWorkdaySite, workdayCompletedApplicationRoute, workdayJobRoute } from './workday-route.mjs';
+import { authPageKind, codeField } from './account.mjs';
 import { POSTING_BINDING_STATUS, resolvePostingBinding, samePostingRouteAddress } from './posting-binding.mjs';
 import { CONFIRM_RE, NEXT_RE, REFUSED_RE, SUBMIT_RE } from './fill.mjs';
 import { providerReceiptCopy, providerSamePosting } from './ats-form-rules.mjs';
@@ -214,25 +215,118 @@ function workdayApplicationStartControl(snapshot, { url = snapshot?.url, applyUr
  * proof narrow so a bound posting shell or an account/profile page cannot be
  * promoted to an application merely because it has a Continue button.
  */
-function workdayApplicationFormSurface(snapshot, { url = snapshot?.url, applyUrl = '' } = {}) {
-  if (!isWorkdayApplicationRouteBound(url, applyUrl)) return false;
-  const fields = (snapshot?.fields || []).filter(field => !field?.chrome && !field?.disabled
-    && !['hidden', 'submit', 'button', 'reset', 'image'].includes(String(field?.inputType || '').toLowerCase()));
-  const controls = (snapshot?.buttons || []).filter(button => !button?.chrome && !button?.disabled
-    && !button?.href && !button?.leavesDocument);
-  const nextControls = controls.filter(button => NEXT_RE.test(String(button?.text || button?.label || button?.ariaLabel || '')));
-  if (nextControls.length !== 1) return false;
-  const nextKey = applicationFormKey(nextControls[0]);
+function activeWorkdayApplicationField(field) {
+  return !field?.chrome && !field?.disabled && field?.hidden !== true && field?.visible !== false
+    && !['hidden', 'submit', 'button', 'reset', 'image'].includes(String(field?.inputType || '').toLowerCase());
+}
+
+function activeWorkdayStepControl(button) {
+  return !button?.chrome && !button?.disabled && button?.hidden !== true && button?.visible !== false
+    && !button?.href && !button?.leavesDocument;
+}
+
+function workdayApplicationFormOwnerKey(control) {
+  const frame = validFrameIndex(control?.frame);
+  const formId = typeof control?.formId === 'string' ? control.formId.trim() : '';
+  return frame === null || !formId ? '' : `${frame}\u0000${formId}`;
+}
+
+function workdayRouteContinuityKey(value) {
+  const route = workdayJobRoute(value);
+  return route ? JSON.stringify([route.origin, route.basePath, route.search]) : '';
+}
+
+function selectedWorkdayPostingMatches(postingUrl, currentRoute) {
+  const selected = workdayJobRoute(postingUrl);
+  return Boolean(selected && currentRoute && sameWorkdayJobRoute(selected, currentRoute));
+}
+
+function workdayApplicationFormSurface(snapshot, {
+  url = snapshot?.url,
+  applyUrl = '',
+  postingUrl = '',
+  workdayStepContinuity = null,
+} = {}) {
+  if (!isWorkdayApplicationRouteBound(url, applyUrl)) {
+    return workdayStepContinuity ? { continuityFailed: true } : null;
+  }
+  if (authPageKind(snapshot) !== 'none' || snapshot?.passwordVisible === true || codeField(snapshot)
+    || applicationDiversionHint(snapshot)) {
+    return workdayStepContinuity ? { continuityFailed: true } : null;
+  }
+  const currentRoute = workdayJobRoute(url);
+  if (!selectedWorkdayPostingMatches(postingUrl, currentRoute)) return workdayStepContinuity
+    ? { continuityFailed: true }
+    : null;
+
+  const fields = (Array.isArray(snapshot?.fields) ? snapshot.fields : []).filter(activeWorkdayApplicationField);
+  const rawNextControls = (Array.isArray(snapshot?.buttons) ? snapshot.buttons : []).filter(button =>
+    !button?.chrome && !button?.href && !button?.leavesDocument
+      && NEXT_RE.test(String(button?.text || button?.label || button?.ariaLabel || '')));
+  const nextControls = rawNextControls.filter(activeWorkdayStepControl);
+
+  if (workdayStepContinuity) {
+    const applyRouteKey = workdayRouteContinuityKey(applyUrl);
+    const currentRouteKey = workdayRouteContinuityKey(url);
+    const postingRouteKey = workdayRouteContinuityKey(postingUrl);
+    const contextIsSame = workdayStepContinuity.version === 1
+      && typeof workdayStepContinuity.formKey === 'string'
+      && currentRouteKey !== ''
+      && currentRouteKey === workdayStepContinuity.routeKey
+      && applyRouteKey === workdayStepContinuity.applyRouteKey
+      && postingRouteKey === workdayStepContinuity.postingRouteKey;
+    if (!contextIsSame || authPageKind(snapshot) !== 'none' || snapshot?.passwordVisible === true
+      || codeField(snapshot) || applicationDiversionHint(snapshot)) return { continuityFailed: true };
+
+    if (rawNextControls.length !== 1 || nextControls.length !== 1) return { continuityFailed: true };
+
+    const nextControl = nextControls[0];
+    const nextKey = workdayApplicationFormOwnerKey(nextControl);
+    if (!nextKey || nextKey !== workdayStepContinuity.formKey) return { continuityFailed: true };
+    const formFields = fields.filter(field => workdayApplicationFormOwnerKey(field) === nextKey);
+    if (!formFields.length) return { continuityFailed: true };
+    return { continuation: true, control: nextControl };
+  }
+
+  if (rawNextControls.length !== 1 || nextControls.length !== 1) return null;
+  const nextKey = workdayApplicationFormOwnerKey(nextControls[0]);
   // An unowned control cannot borrow identity/contact evidence from every
   // visible form on the page. Without the explicit form/frame binding, a
   // search or profile field can be combined with a contact field from a
   // different surface and falsely promote the page to an application form.
-  if (!nextKey) return false;
-  const formFields = fields.filter(field => applicationFormKey(field) === nextKey);
+  if (!nextKey) return null;
+  const formFields = fields.filter(field => workdayApplicationFormOwnerKey(field) === nextKey);
   const hasIdentity = formFields.some(field => WORKDAY_APPLICATION_IDENTITY_RE.test(String(field?.label || field?.name || '').trim()));
   const hasContact = formFields.some(field => field?.inputType === 'email'
     || WORKDAY_APPLICATION_CONTACT_RE.test(String(field?.label || field?.name || '').trim()));
-  return hasIdentity && hasContact;
+  const routeKey = workdayRouteContinuityKey(url);
+  const applyRouteKey = workdayRouteContinuityKey(applyUrl);
+  const postingRouteKey = workdayRouteContinuityKey(postingUrl);
+  return hasIdentity && hasContact && routeKey && routeKey === applyRouteKey && postingRouteKey
+    ? { initial: true, formKey: nextKey }
+    : null;
+}
+
+/**
+ * Bind a later Workday step only to the previously observed application form
+ * for the same selected posting. The proof is in-memory runner state; it never
+ * derives ownership from page copy or from a different frame/form.
+ */
+export function workdayApplicationStepProof(snapshot, { url = snapshot?.url, applyUrl = '', postingUrl = '' } = {}) {
+  const surface = workdayApplicationFormSurface(snapshot, { url, applyUrl, postingUrl });
+  if (!surface?.initial) return null;
+  const routeKey = workdayRouteContinuityKey(url);
+  const applyRouteKey = workdayRouteContinuityKey(applyUrl);
+  const postingRouteKey = workdayRouteContinuityKey(postingUrl);
+  if (!routeKey || routeKey !== applyRouteKey || !postingRouteKey
+    || !selectedWorkdayPostingMatches(postingUrl, workdayJobRoute(url))) return null;
+  return {
+    version: 1,
+    routeKey,
+    applyRouteKey,
+    postingRouteKey,
+    formKey: surface.formKey,
+  };
 }
 
 function brassRingApplicationStartControl(snapshot, applicationEntryProven = false) {
@@ -649,10 +743,15 @@ export function applicationStage(snapshot, {
   applicationEntryUrl = '',
   applicationEntryProven = false,
   workdayApplicationEntryProven = false,
+  workdayStepContinuity = null,
   brassRingApplicationEntryProven = false,
   job = {},
 } = {}) {
-  if (!isApplicationRouteBound(url, applyUrl, sourceProtocol, workdayApplicationEntryProven)) return { kind: 'posting_mismatch' };
+  if (!isApplicationRouteBound(url, applyUrl, sourceProtocol, workdayApplicationEntryProven)) {
+    return workdayStepContinuity
+      ? { kind: 'unknown_apply', prefinal: true, workdayStepContinuityFailed: true }
+      : { kind: 'posting_mismatch' };
+  }
   const workdayRouteExpected = isWorkdayTenantUrl(applyUrl);
   const workdayRouteBound = workdayRouteExpected && (
     isWorkdayTenantAccountRoute(url, applyUrl)
@@ -672,11 +771,17 @@ export function applicationStage(snapshot, {
     applicationEntryProven,
     postingEntryProven: postingEntry === true,
   });
-  if (postingBinding.status === POSTING_BINDING_STATUS.MISMATCH) return { kind: 'posting_mismatch' };
+  if (postingBinding.status === POSTING_BINDING_STATUS.MISMATCH) {
+    return workdayStepContinuity
+      ? { kind: 'unknown_apply', prefinal: true, workdayStepContinuityFailed: true }
+      : { kind: 'posting_mismatch' };
+  }
   const text = String(snapshot?.text || '').replace(/\s+/g, ' ');
   if (workdayRouteExpected) {
     if (isWorkdayTenantAccountRoute(url, applyUrl)) {
-      return { kind: 'account' };
+      return workdayStepContinuity
+        ? { kind: 'unknown_apply', prefinal: true, workdayStepContinuityFailed: true }
+        : { kind: 'account' };
     }
     if (!workdayRouteBound) return { kind: 'posting_mismatch' };
   }
@@ -701,6 +806,18 @@ export function applicationStage(snapshot, {
   const quotedSource = avaturePostingJobKey(applyUrl, sourceProtocol);
   if (quotedSource && !sameAvaturePortal(sourceProtocol, snapshot?.protocol, url)
     && buttons.some(button => GENERIC_APPLY_RE.test(button.text || ''))) return { kind: 'unknown_apply', prefinal: true };
+  const workdayForm = workdayApplicationFormSurface(snapshot, {
+    url,
+    applyUrl,
+    postingUrl,
+    workdayStepContinuity,
+  });
+  if (workdayStepContinuity) {
+    if (workdayForm?.continuation) {
+      return { kind: 'form', workdayStepContinuation: true, control: workdayForm.control };
+    }
+    return { kind: 'unknown_apply', prefinal: true, workdayStepContinuityFailed: true };
+  }
   const finalReview = Object.values(finalReviewStageChecks(snapshot, { url, applyUrl, sourceProtocol })).every(Boolean);
   if (finalReview) return { kind: 'final_review' };
   const pending = NOT_SUBMITTED_APPLICATION_RE.test(text) || PROFILE_CONTINUATION_RE.test(text)
@@ -712,7 +829,7 @@ export function applicationStage(snapshot, {
   // Workday can keep generic "continue your application" copy on a mounted
   // form. The bounded route + identity/contact fields + step control are
   // stronger evidence than that generic incomplete-state wording.
-  if (workdayApplicationFormSurface(snapshot, { url, applyUrl })) return { kind: 'form' };
+  if (workdayForm?.initial) return { kind: 'form' };
   const links = buttons.filter(button => GENERIC_APPLY_RE.test(button.text || '') && button.href
     && boundRoute(url, applyUrl, sourceProtocol) && reviewNavigationRoute(button.href, applyUrl, sourceProtocol)
     && !parsed(button.href)?.hash

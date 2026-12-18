@@ -38,7 +38,7 @@ import { fachkraftApplicationFromPosting, fachkraftApplicationUrl, fachkraftPost
 import { challengeState, passChallenge } from '../../../lib/challenge-pass.mjs';
 import { inPageConfirmation, inPageConfirmationText } from './in-page-confirmation.mjs';
 import { isSpontaneousOrder as isSpontaneousJob } from '../../../../functions/src/lib/spontaneousApplication.js';
-import { EXPAND_ALL_RE, applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, gravityFormsSubmissionOutcome, inPageApplicationOpeners, isApplicationRegionUnsupported, isApplicationRouteBound, isDesignatedGenericApplicationForm, portalJobKey } from './stages.mjs';
+import { EXPAND_ALL_RE, applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, gravityFormsSubmissionOutcome, inPageApplicationOpeners, isApplicationRegionUnsupported, isApplicationRouteBound, isDesignatedGenericApplicationForm, portalJobKey, workdayApplicationStepProof } from './stages.mjs';
 import { BRASSRING_HOME_WITH_PRELOAD_RE, brassRingActiveFields, isBrassRingPrivacyGateText, sameBrassRingPostingAddress } from './brass-ring-route.mjs';
 import { COVER_LETTER_DOCUMENT_CONTEXT_RE, COVER_LETTER_DOCUMENT_TERMS, CV_DOCUMENT_CONTEXT_RE, CV_DOCUMENT_TERMS } from './document-labels.mjs';
 import { advancedToFinalReview } from './final-review.mjs';
@@ -13464,6 +13464,8 @@ export function pageControls(buttons, known, url, context = null) {
   const stage = context ? applicationStage(context.snapshot, { ...context, url }) : null;
   if (stage) {
     if (stage.kind === 'account') return { submit: null, next: null, stage };
+    if (stage.workdayStepContinuityFailed) return { submit: null, next: null, stage };
+    if (stage.workdayStepContinuation === true) return { submit: null, next: stage.control, stage };
     if (stage.kind === 'application_start') return { submit: null, next: stage.control, stage };
     if (stage.kind === 'review_navigation') return { submit: null, next: stage.control, stage };
     if (['receipt', 'unknown_apply', 'posting_mismatch'].includes(stage.kind)) return { submit: null, next: null, stage };
@@ -15052,6 +15054,7 @@ export async function submitViaPortal(ctx) {
   };
   // What each portal taught earlier runs (level 2), read once per host.
   const knowledge = new Map();
+  let workdayStepContinuity = null;
   const knownFor = async (url) => {
     let host = '';
     try {
@@ -15068,7 +15071,8 @@ export async function submitViaPortal(ctx) {
       || earlierCvHeld(current.buttons, cvFileNames, keptCvUrls.has(page.url()));
     const snapshot = { ...current, text: await pageText(page), uploadedCv };
     const controls = pageControls(current.buttons, known, page.url(), {
-      snapshot, applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl, sourceProtocol, postingEntry: enteredFromMatchingPosting,
+      snapshot, applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl, sourceProtocol, postingEntry: enteredFromMatchingPosting,
+      workdayStepContinuity,
       applicationEntryUrl, applicationEntryProven: enteredThroughApplicationEntry,
       ...stageEntryProvenance(page.url()), job: ctx.job,
     });
@@ -15079,6 +15083,14 @@ export async function submitViaPortal(ctx) {
       else evidence.steps.push({ url: page.url(), applicationStage: stageEvidence });
     }
     return controls;
+  };
+  const workdayContinuityFailure = (stage) => {
+    if (!workdayStepContinuity) return '';
+    if (stage?.kind === 'posting_mismatch') return 'posting_mismatch';
+    if (stage?.workdayStepContinuityFailed || stage?.kind !== 'form' || stage?.workdayStepContinuation !== true) {
+      return 'application_stage_unknown';
+    }
+    return '';
   };
   const confirmedReceipt = async (current) => {
     const snapshot = { ...current, text: await pageText(page) };
@@ -16322,10 +16334,25 @@ export async function submitViaPortal(ctx) {
       }
       const existingReceipt = await confirmedReceipt(snapshot);
       if (existingReceipt) return existingReceipt;
-      let currentStage = applicationStage({ ...snapshot, text: await pageText(page) }, {
-        applyUrl: ctx.applyUrl, sourceProtocol, postingEntry: enteredFromMatchingPosting,
+      const stageSnapshot = { ...snapshot, text: await pageText(page) };
+      let currentStage = applicationStage(stageSnapshot, {
+        applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl, sourceProtocol,
+        postingEntry: enteredFromMatchingPosting, workdayStepContinuity,
         ...stageEntryProvenance(page.url()), job: ctx.job, url: page.url(),
       });
+      if (!workdayStepContinuity && isWorkdayTenantUrl(ctx.applyUrl) && currentStage.kind === 'form') {
+        workdayStepContinuity = workdayApplicationStepProof(snapshot, {
+          url: page.url(), applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl,
+        });
+        if (!workdayStepContinuity) return await handoff('application_stage_unknown');
+        currentStage = applicationStage(stageSnapshot, {
+          applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl, sourceProtocol,
+          postingEntry: enteredFromMatchingPosting, workdayStepContinuity,
+          ...stageEntryProvenance(page.url()), job: ctx.job, url: page.url(),
+        });
+      }
+      const currentWorkdayContinuityFailure = workdayContinuityFailure(currentStage);
+      if (currentWorkdayContinuityFailure) return await handoff(currentWorkdayContinuityFailure);
       evidence.steps.push({ step, url: page.url(), fields: snapshot.fields.length, errors: snapshot.errors || [] });
       recordFormStructure(evidence, snapshot, ctx);
       log(`portal step ${step}: ${snapshot.fields.length} fields`);
@@ -17222,6 +17249,8 @@ export async function submitViaPortal(ctx) {
       let { submit, next, stage } = await controlsFor(after, known);
       const receiptResult = await confirmedReceipt(after);
       if (receiptResult) return receiptResult;
+      const initialControlsContinuityFailure = workdayContinuityFailure(stage);
+      if (initialControlsContinuityFailure) return await handoff(initialControlsContinuityFailure);
       if (stage?.kind === 'posting_mismatch') {
         if (!autonomousNavigation) return await handoff('posting_mismatch');
         agentHint = 'posting_mismatch';
@@ -17292,6 +17321,8 @@ export async function submitViaPortal(ctx) {
           ({ submit, next, stage } = await controlsFor(after, known));
           const receiptResult = await confirmedReceipt(after);
           if (receiptResult) return receiptResult;
+          const agentControlsContinuityFailure = workdayContinuityFailure(stage);
+          if (agentControlsContinuityFailure) return await handoff(agentControlsContinuityFailure);
           if ((stage?.kind === 'posting_mismatch' || stage?.kind === 'unknown_apply') && !autonomousNavigation) {
             return await handoff(stage.kind === 'posting_mismatch' ? 'posting_mismatch' : 'application_stage_unknown');
           }
@@ -17332,6 +17363,8 @@ export async function submitViaPortal(ctx) {
           ({ submit, next, stage } = await controlsFor(after, known));
           const receiptResult = await confirmedReceipt(after);
           if (receiptResult) return receiptResult;
+          const privacyControlsContinuityFailure = workdayContinuityFailure(stage);
+          if (privacyControlsContinuityFailure) return await handoff(privacyControlsContinuityFailure);
           if (stage?.kind === 'posting_mismatch' || stage?.kind === 'unknown_apply') {
             if (!autonomousNavigation) return await handoff(stage.kind === 'posting_mismatch' ? 'posting_mismatch' : 'application_stage_unknown');
             const recovery = await runNavigationRecovery(after, stage.kind === 'posting_mismatch' ? 'posting_mismatch' : 'application_stage_unknown');
@@ -17599,6 +17632,8 @@ export async function submitViaPortal(ctx) {
         const repairedControls = await controlsFor(after, known);
         const receiptResult = await confirmedReceipt(after);
         if (receiptResult) return receiptResult;
+        const repairedContinuityFailure = workdayContinuityFailure(repairedControls.stage);
+        if (repairedContinuityFailure) return await handoff(repairedContinuityFailure);
         if (repairedControls.stage?.kind === 'posting_mismatch' || repairedControls.stage?.kind === 'unknown_apply') {
           if (!autonomousNavigation) return await handoff(repairedControls.stage.kind === 'posting_mismatch' ? 'posting_mismatch' : 'application_stage_unknown');
           const recovery = await runNavigationRecovery(after, repairedControls.stage.kind === 'posting_mismatch' ? 'posting_mismatch' : 'application_stage_unknown');
