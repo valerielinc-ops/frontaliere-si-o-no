@@ -2,7 +2,6 @@
 
 |Data|Decisione|Fonte|
 |---|---|---|
-| 2026-12-18 | Video explainer: copioni (scrittura e controllo del senso) a Codex Luna Max con effort high invece di max (misura 4-14× più veloce, qualità equivalente dopo la correzione automatica); il resto resta a max | owner, 18-12 |
 | 2026-11-12 | Candidature: passaporto CH/UE-AELS/altro da nazionalità; upload prevale, ignoto resta. Riuso solo per domanda/semantica compatibile. `match` esperienza non è requisito portale; Big Four da cronologia CV verificata; se no `unknown`, non blocca se non richiesto | owner, 12-11 |
 | 2026-11-11 | Candidature assistite (supera #18085): nazionalità dal CV (liceo, più segnali); casellario ed esecuzioni senza risposta all'upload: «no»; concierge accettato dopo 12 h, posto liberato se il datore ritira; nessun rimborso dopo l'avvio (Termini 6.5) | istruzione diretta, 11-11 |
 | 2026-11-12|email:app>Auth>customer>alias;∅|owner|
@@ -51,5 +50,5 @@
 | 2026-08-25 | #5983 (text-html-ratio + max-bfs-depth migliorati): **NO, non stringere la baseline** (6912/26398 restano). Ogni gate SEO nice-to-have diventa advisory (issue #6462), senza stringere la soglia — driver **D9** | istruzione diretta, sessione 25-08, issue #6458 |
 | 2026-09-05 | **Obiettivo `crawler-goal` RIATTIVATO** (#727 piano, #728 audit, corpus): rimesse in coda con `agent:fix-queued`; i numeri del 02-09 vanno rimisurati prima di lavorarci | istruzione diretta, sessione 05-09 |
 
-| 2026-11-26 | Migrazione dei workflow Codex Luna a GPT-6 Luna, mantenendo max e i tier di review high esistenti | Istruzione diretta dopo benchmark Frontaliere |
+| 2026-11-26 | Workflow Codex Luna → GPT-6 Luna: resta max, tier di review high invariati; dal 18-12 copioni video explainer a high | Istruzione diretta dopo benchmark; owner 18-12 |
 | 2026-11-27 | Candidature ferme su documenti/risposte: sollecito settimanale, a 30 giorni chiusura (`candidate_requirements_expired`) con email; rimborso solo v1/v2, mai v3/concierge | istruzione diretta 27-11 |
