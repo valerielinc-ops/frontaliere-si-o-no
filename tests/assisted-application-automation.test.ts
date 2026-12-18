@@ -1534,3 +1534,39 @@ describe('account failure observability', () => {
     expect(CANDIDATE_STALE_ARCHIVE_AFTER_MS).toBe(30 * dayMs);
   });
 });
+
+describe('Cloudflare routing propagation', () => {
+  it.each(['draft', 'submit'])('queues %s once and resumes at the original deadline', async (mode) => {
+    const { aliasPropagationWait } = await import('../scripts/assisted-application/lib/alias-readiness.mjs');
+    const readyAt = T0 + 15 * 60_000;
+    const flowPath = `${ORDER_PATH}/automation/flow`;
+    const flow = { state: mode === 'draft' ? 'drafting' : 'submitting', round: 1,
+      dispatch: { mode, attempts: 1, requestedAt: T0 } };
+    const order = paidOrder({ candidateAlias: { active: true, ruleCreatedAt: T0 } });
+    store = createMemoryFirestore({ [ORDER_PATH]: order, [flowPath]: flow });
+    const wait = aliasPropagationWait(order, flow, mode, { nowMs: T0 + 10_000, minutes: '' });
+    expect(wait).toMatchObject({ type: 'alias_propagating', readyAt });
+    if (!wait) throw new Error('expected propagation wait');
+    for (const [index, nowMs] of [T0 + 10_000, T0 + 12_000].entries()) {
+      const eventRef = store.db.collection('assisted_applications').doc(ORDER).collection('automation_events').doc(`wait-${index}`);
+      const result = await handleRunnerEvent({ db: store.db, orderId: ORDER, eventRef,
+        data: { ...wait, round: 1 }, runEffect, nowMs });
+      expect(result.ok).toBe(index === 0);
+    }
+    expect(store.read(ORDER_PATH).automationDueAt).toBe(readyAt);
+    await runAutomationSweep({ db: store.db, runEffect, nowMs: readyAt - 1 });
+    expect(effects).toEqual([]);
+    expect(aliasPropagationWait(order, flow, mode, { nowMs: readyAt, minutes: '' })).toBeNull();
+    await runAutomationSweep({ db: store.db, runEffect, nowMs: readyAt });
+    await runAutomationSweep({ db: store.db, runEffect, nowMs: readyAt + 1 });
+    expect(effects).toEqual([{ type: 'dispatch', mode, reason: 'alias_ready', attempts: 1 }]);
+    expect(store.read(flowPath)).toMatchObject({ aliasReadyAt: null, dispatch: { attempts: 1 } });
+  });
+
+  it('uses the configured window and passes pre-existing aliases immediately', async () => {
+    const { aliasPropagationWait } = await import('../scripts/assisted-application/lib/alias-readiness.mjs');
+    expect(aliasPropagationWait({ candidateAlias: { active: true } }, {}, 'submit', { nowMs: T0 })).toBeNull();
+    expect(aliasPropagationWait({ candidateAlias: { active: true, ruleCreatedAt: T0 } }, {}, 'submit',
+      { nowMs: T0 + 1000, minutes: '5' })).toMatchObject({ readyAt: T0 + 5 * 60_000 });
+  });
+});

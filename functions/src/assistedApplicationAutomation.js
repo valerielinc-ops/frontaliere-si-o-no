@@ -101,6 +101,7 @@ const DISPATCH_TIMEOUT_MS = 20_000;
 const SWEEP_BATCH = 50;
 const RUNNER_EVENT_TYPES = new Set([
   'draft_ready',
+  'alias_propagating',
   'draft_failed',
   'posting_closed',
   'submit_succeeded',
@@ -112,7 +113,7 @@ const RUNNER_EVENT_TYPES = new Set([
 const CLOSED_ORDER_STATUSES = new Set(['submitted', 'withdrawn', 'refunded']);
 const CLOSED_ORDER_IGNORED_EVENTS = new Set([
   'submit_handoff', 'submit_failed', 'submit_needs_candidate',
-  'portal_auto_retry', 'owner_retry_submit', 'draft_auto_retry',
+  'portal_auto_retry', 'owner_retry_submit', 'draft_auto_retry', 'alias_propagating', 'alias_ready',
 ]);
 const STARTABLE_STATUSES = new Set(['awaiting_upload', 'ready_for_manual_submission', 'in_progress']);
 const SUPPORTED_CV_TYPES = new Set(['pdf', 'docx', 'doc']);
@@ -371,6 +372,7 @@ export function computeDueAt(flow) {
   }
   if (TERMINAL_STATES.has(flow.state)) return null;
   if (['drafting', 'regenerating', 'submitting'].includes(flow.state)) {
+    if (flow.aliasReadyAt) return flow.aliasReadyAt;
     // Waiting for a daily send limit: nothing was dispatched, the sweep looks again when a place frees up.
     const sendWaitAt = sendWaitDueAt(flow);
     if (sendWaitAt) return sendWaitAt;
@@ -465,6 +467,7 @@ export async function claimWatchdogDispatch({ db, orderId, nowMs }) {
     const order = orderDoc.data();
     const flow = flowDoc.data();
     if (!order || order.withdrawnAt || !['drafting', 'regenerating', 'submitting'].includes(flow?.state)) return null;
+    if (flow.aliasReadyAt) return null;
     const dueAt = computeDueAt(flow);
     const attempts = Number(flow.dispatch?.attempts) || 1;
     if (!dueAt || dueAt > nowMs || attempts >= MAX_DISPATCH_ATTEMPTS) return null;
@@ -703,6 +706,7 @@ export async function applyAutomationEvent({ db, orderId, event, actor = 'system
     // always knows when the run was asked for.
     const dispatch = result.effects.find((effect) => effect.type === 'dispatch');
     if (dispatch) {
+      nextFlow.aliasReadyAt = null;
       nextFlow.dispatch = pendingDispatchRecord({
         mode: dispatch.mode,
         round: nextFlow.round,
@@ -1354,6 +1358,17 @@ export async function runAutomationSweep({ db, runEffect, nowMs = Date.now(), po
         continue;
       }
       if (['drafting', 'regenerating', 'submitting'].includes(flow.state)) {
+        if (flow.aliasReadyAt) {
+          if (flow.aliasReadyAt <= nowMs) {
+            const resumed = await applyAutomationEvent({
+              db, orderId: doc.id, event: { type: 'alias_ready' }, actor: 'clock', runEffect, nowMs,
+              expectedRound: flow.round,
+            });
+            if (resumed.ok) summary.redispatched += 1;
+            else summary.ignored += 1;
+          }
+          continue;
+        }
         // A send that waited for a daily limit (assistedApplicationSendLimits.js) is asked again, not re-dispatched
         // by the watchdog: no attempt is used, and the gate decides once more.
         const sendWaitAt = sendWaitDueAt(flow);
@@ -1465,6 +1480,9 @@ export async function handleRunnerEvent({ db, orderId, eventRef, data, runEffect
   const event = {
     type,
     round,
+    ...(type === 'alias_propagating' ? {
+      readyAt: data.readyAt, mode: data.mode, dispatchRequestedAt: data.dispatchRequestedAt,
+    } : {}),
     error: data.error ? String(data.error).slice(0, 120) : undefined,
     reason: data.reason ? String(data.reason).slice(0, 120) : undefined,
     ...(accountFailure ? { accountFailure } : {}),
