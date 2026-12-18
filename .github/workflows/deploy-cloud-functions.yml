@@ -195,6 +195,55 @@ jobs:
 
           echo "[loop-clock reconcile] job=$job final_state=$final_state action=$action"
 
+      - name: Reconcile Orchestrator Cloud Scheduler job
+        run: |
+          set -euo pipefail
+
+          job='firebase-schedule-dispatchCrawlerOrchestrator-europe-west6'
+          location='europe-west6'
+          project='frontaliere-ticino'
+
+          if ! state="$(gcloud scheduler jobs describe "$job" \
+            --location="$location" \
+            --project="$project" \
+            --format='value(state)')"; then
+            echo '::error::Orchestrator Cloud Scheduler job is missing or unreadable; refusing to continue.'
+            exit 1
+          fi
+
+          echo "[orchestrator reconcile] initial_state=$state"
+          case "$state" in
+            PAUSED)
+              gcloud scheduler jobs resume "$job" \
+                --location="$location" \
+                --project="$project" \
+                --quiet
+              action='resumed'
+              ;;
+            ENABLED)
+              action='already-enabled'
+              ;;
+            *)
+              echo "::error::Unexpected Orchestrator Cloud Scheduler state: '$state'; refusing to continue."
+              exit 1
+              ;;
+          esac
+
+          if ! final_state="$(gcloud scheduler jobs describe "$job" \
+            --location="$location" \
+            --project="$project" \
+            --format='value(state)')"; then
+            echo '::error::Unable to verify the Orchestrator Cloud Scheduler state after reconciliation.'
+            exit 1
+          fi
+
+          if [ "$final_state" != 'ENABLED' ]; then
+            echo "::error::Orchestrator Cloud Scheduler job did not reach ENABLED (state='$final_state')."
+            exit 1
+          fi
+
+          echo "[orchestrator reconcile] final_state=$final_state action=$action"
+
       - name: Deploy Firestore indexes
         # Publish indexes before recovery queries that depend on them. Firestore
         # may still be building an index after this command succeeds; the
