@@ -20,7 +20,7 @@
 import { createHash } from 'node:crypto';
 import { isoDateOf } from '../../../../functions/src/lib/cvPeriod.js';
 import { publicValueShape } from './value-shape.mjs';
-import { PORTAL_STOP_REASONS } from '../../../../functions/src/lib/portalStopCodes.js';
+import { PORTAL_STOP_CODES, PORTAL_STOP_REASONS } from '../../../../functions/src/lib/portalStopCodes.js';
 import { serializeAccountFailure } from '../../../../functions/src/assistedApplicationSubmissionGuard.js';
 
 const STRUCK = '[dato del candidato]';
@@ -77,7 +77,7 @@ export function portalStopRecoveryKey({ host, path, reason } = {}) {
   const normalizedReason = String(reason || '').normalize('NFC').trim().toLowerCase();
   if (!/^(?=.{1,253}$)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/i.test(normalizedHost)
     || !normalizedPath
-    || !/^[a-z][a-z0-9_]{1,63}$/u.test(normalizedReason)) return '';
+    || !Object.hasOwn(PORTAL_STOP_CODES, normalizedReason)) return '';
   return createHash('sha256')
     .update(`portal-stop-recovery-v1\n${normalizedHost}\n${normalizedPath}\n${normalizedReason}`)
     .digest('hex');

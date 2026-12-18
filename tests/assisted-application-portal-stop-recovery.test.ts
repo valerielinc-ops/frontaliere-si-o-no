@@ -97,6 +97,12 @@ describe('recupero delle issue portal-stop', () => {
     expect(issue.description).not.toContain('https://jobs.example');
   });
 
+  it('non crea recovery key per reason code non allowlisted', () => {
+    const issue = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career', 'unknown_reason')));
+    expect(issue).not.toHaveProperty('recoveryKey');
+    expect(issue.title).not.toContain('[recovery-key:');
+  });
+
   it('non inventa una decisione di mismatch da una receipt incompleta o incoerente', () => {
     const base = {
       host: 'jobs.example', path: '/de/job/*', reason: 'posting_mismatch', channel: 'employer_site', step: 1,
