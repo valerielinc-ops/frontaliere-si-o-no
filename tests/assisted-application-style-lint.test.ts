@@ -15,7 +15,7 @@ const EXAMPLES: Record<string, Example[]> = {
     { text: 'Mi descrivo come motivata, flessibile e puntuale nel lavoro quotidiano.', kinds: ['adjective_triplet'] },
     { text: 'Ho gestito il magazzino — con ordine — e le consegne — ogni giorno.', kinds: ['dash_chain'] },
     { text: 'Ho imballato i colli. Ho caricato i furgoni. Ho contato le scorte. Ho chiuso il turno.', kinds: ['same_opening'] },
-    { text: 'Ho caricato i furgoni del mattino e controllato le bolle di consegna.', kinds: ['repeated_across', 'same_opening'], previous: ['Ho caricato i furgoni del mattino e controllato le bolle di consegna ogni giorno.'] },
+    { text: 'Ho caricato i furgoni del mattino e controllato le bolle di consegna.', kinds: ['same_opening'], previous: ['Ho caricato i furgoni del mattino e controllato le bolle di consegna ogni giorno.'] },
     { text: 'Gentile Direzione,\nDal 2019 preparo ordini in un magazzino di medie dimensioni e conosco il carrello elevatore.', kinds: [] },
     { text: 'Lavoro con attenzione e dico subito quando una consegna non torna.', kinds: [] },
     { text: 'Sono precisa e puntuale, e imparo in fretta i programmi nuovi.', kinds: [] },
@@ -27,7 +27,7 @@ const EXAMPLES: Record<string, Example[]> = {
     { text: 'I am motivated, flexible and punctual in my daily work.', kinds: ['adjective_triplet'] },
     { text: 'I managed the stock — with care — and the deliveries — every day.', kinds: ['dash_chain'] },
     { text: 'I packed the parcels. I loaded the vans. I counted the shelves. I checked the labels.', kinds: ['same_opening'] },
-    { text: 'I loaded the morning vans and checked every delivery note for errors.', kinds: ['repeated_across', 'same_opening'], previous: ['I loaded the morning vans and checked every delivery note for errors last year.'] },
+    { text: 'I loaded the morning vans and checked every delivery note for errors.', kinds: ['same_opening'], previous: ['I loaded the morning vans and checked every delivery note for errors last year.'] },
     { text: 'Since 2019 I have picked orders in a mid-sized warehouse and hold a forklift licence.', kinds: [] },
     { text: 'I work carefully and say at once when a delivery does not add up.', kinds: [] },
     { text: 'I am precise and learn new systems quickly.', kinds: [] },
@@ -39,7 +39,7 @@ const EXAMPLES: Record<string, Example[]> = {
     { text: 'Ich arbeite motiviert, zuverlässig und engagiert im Alltag.', kinds: ['adjective_triplet'] },
     { text: 'Ich führte das Lager — mit Sorgfalt — und die Lieferungen — täglich.', kinds: ['dash_chain'] },
     { text: 'Ich packte die Pakete. Ich lud die Lieferwagen. Ich zählte die Regale. Ich prüfte die Etiketten.', kinds: ['same_opening'] },
-    { text: 'Ich belud die Lieferwagen am Morgen und prüfte jeden Lieferschein auf Fehler.', kinds: ['repeated_across', 'same_opening'], previous: ['Ich belud die Lieferwagen am Morgen und prüfte jeden Lieferschein auf Fehler im Jahr davor.'] },
+    { text: 'Ich belud die Lieferwagen am Morgen und prüfte jeden Lieferschein auf Fehler.', kinds: ['same_opening'], previous: ['Ich belud die Lieferwagen am Morgen und prüfte jeden Lieferschein auf Fehler im Jahr davor.'] },
     { text: 'Seit 2019 kommissioniere ich Aufträge in einem mittelgrossen Lager und fahre Stapler.', kinds: [] },
     { text: 'Ich arbeite genau und melde sofort, wenn eine Lieferung nicht stimmt.', kinds: [] },
     { text: 'Ich lerne neue Programme schnell und rechne sorgfältig.', kinds: [] },
@@ -51,7 +51,7 @@ const EXAMPLES: Record<string, Example[]> = {
     { text: 'Je me décris comme motivée, flexible et ponctuelle au quotidien.', kinds: ['adjective_triplet'] },
     { text: 'J’ai tenu le stock — avec soin — et les livraisons — chaque jour.', kinds: ['dash_chain'] },
     { text: 'J’ai emballé les colis. J’ai chargé les camionnettes. J’ai compté les rayons. J’ai vérifié les étiquettes.', kinds: ['same_opening'] },
-    { text: 'J’ai chargé les camionnettes du matin et vérifié chaque bon de livraison avec soin.', kinds: ['repeated_across', 'same_opening'], previous: ['J’ai chargé les camionnettes du matin et vérifié chaque bon de livraison avec soin l’an dernier.'] },
+    { text: 'J’ai chargé les camionnettes du matin et vérifié chaque bon de livraison avec soin.', kinds: ['same_opening'], previous: ['J’ai chargé les camionnettes du matin et vérifié chaque bon de livraison avec soin l’an dernier.'] },
     { text: 'Depuis 2019, je prépare des commandes dans un dépôt de taille moyenne et je conduis un chariot élévateur.', kinds: [] },
     { text: 'Je travaille avec attention et je signale tout de suite une livraison qui ne correspond pas.', kinds: [] },
     { text: 'J’apprends vite les nouveaux outils et je compte avec précision.', kinds: [] },
@@ -70,6 +70,30 @@ describe('style lint: ten invented examples per language', () => {
       });
     });
   }
+});
+
+describe('style lint: salutations and reused wording', () => {
+  it.each([
+    ['it', 'Gentile responsabile del reparto di selezione', 'Oggi preparo ordini a mano.',
+      'Verifico le bolle di consegna.', 'Resto a disposizione per un colloquio.',
+      'Da 8 anni sono saldatore presso Brinovela e ho un diploma tecnico.'],
+    ['en', 'Dear members of the recruitment committee', 'Today I pack crates by hand.',
+      'My shift starts before dawn.', 'I look forward to hearing from you.',
+      'For 8 years I worked as a welder at Brinovela and hold a technical degree.'],
+    ['de', 'Sehr geehrte Mitglieder der zuständigen Auswahlkommission', 'Heute verpacke ich Kisten von Hand.',
+      'Meine Schicht beginnt vor Sonnenaufgang.', 'Ich freue mich auf ein persönliches Gespräch.',
+      'Seit 8 Jahren arbeite ich als Schweisser bei Brinovela und habe einen technischen Abschluss.'],
+    ['fr', 'Madame, Monsieur', 'Chaque matin je prépare les caisses.',
+      'Mon service débute avant l’aube.', 'Je reste à votre disposition pour un entretien.',
+      'Depuis 8 ans je suis soudeur chez Brinovela et je possède un diplôme technique.'],
+  ])('%s distinguishes salutations, formulas and facts', (language, greeting, first, second, formula, facts) => {
+    const compare = (current: string, earlier: string) =>
+      lintStyle({ texts: { t: current }, language, previous: [earlier] }).issues.map(({ kind }: { kind: string }) => kind);
+
+    expect(compare(`${greeting}, ${first}`, `${greeting},\n${second}`)).toEqual([]);
+    expect(compare(`${first} ${formula}`, `${second} ${formula}`)).toEqual(['repeated_across']);
+    expect(compare(`${greeting}: ${facts}`, `${greeting},\n${facts}`)).toEqual([]);
+  });
 });
 
 describe('style lint: details', () => {

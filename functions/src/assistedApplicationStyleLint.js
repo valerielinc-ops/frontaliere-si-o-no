@@ -16,7 +16,6 @@ export const STYLE_LINT_KEY = 'ASSISTED_APPLICATION_STYLE_LINT';
 export const STYLE_LINT_MODES = Object.freeze(['off', 'shadow', 'on']);
 export const STYLE_LINT_KINDS = Object.freeze(['empty_phrase', 'repeated_across', 'dash_chain', 'adjective_triplet', 'same_opening']);
 const MAX_FINDINGS = 12;
-const SHINGLE_WORDS = 7;
 const CONTEXT_CHARS = 90;
 
 /** "off" unless the value is exactly one of the other two words. */
@@ -134,8 +133,42 @@ function adjectiveTriplets(field, text, language) {
   });
 }
 
-function sameOpenings(field, text, previousOpenings) {
-  const sentences = sentencesOf(text).filter((sentence) => wordsOf(sentence).length >= 3);
+const SALUTATION = {
+  it: /^(?:gentil[ei]|egregi[oa]|spett(?:abile)?\.?|buongiorno|buonasera)\b/u,
+  en: /^(?:dear|hello|hi|to whom it may concern)\b/u,
+  de: /^(?:sehr geehrte\p{L}*|liebe\p{L}*|guten tag|hallo)\b/u,
+  fr: /^(?:madame|monsieur|mesdames|messieurs|bonjour|cher(?:e|es|s)?)\b/u,
+};
+
+const STANDARD_INTRO = {
+  it: /^(?:con la presente|mi pregio di|mi permetto di)\b/,
+  en: /^i (?:am writing to|am excited to apply)\b/,
+  de: /^(?:hiermit bewerbe ich mich|mit grossem interesse|mit grosser freude)\b/,
+  fr: /^(?:je me permets de|par la presente|c'est avec un (?:vif|grand) interet)\b/,
+};
+
+function contentSentences(text, language) {
+  const salutation = SALUTATION[language];
+  const lines = String(text ?? '').replace(/\r/g, '').trim().split('\n');
+  while (lines.length && salutation.test(fold(lines[0]))) {
+    // With an inline greeting, retain the body after the final salutation comma.
+    const body = lines.shift().match(/^[^,:!]+[,!:]\s*(.*)$/u)?.[1].trim();
+    if (body) lines.unshift(body);
+    else if (lines[0]?.trim() === '') lines.shift();
+  }
+  return sentencesOf(lines.join('\n')).filter((sentence) => !STANDARD_INTRO[language].test(fold(sentence)));
+}
+
+const FACT_MARKER = /\p{N}|\b(?:anni|mesi|diplom\w*|laure\w*|bachelor|master|degree|licen[cs]\w*|jahre|ausbildung|abschluss|years|months?|ans|mois|certificat\w*)\b/u;
+
+function openingKey(sentence) {
+  if (!sentence || FACT_MARKER.test(fold(sentence))) return '';
+  const words = wordsOf(sentence);
+  return words.length >= 5 ? words.slice(0, 4).join(' ') : '';
+}
+
+function sameOpenings(field, content, previousOpenings) {
+  const sentences = content.filter((sentence) => wordsOf(sentence).length >= 3);
   const found = [];
   const byPair = new Map();
   const byWord = new Map();
@@ -148,22 +181,32 @@ function sameOpenings(field, text, previousOpenings) {
   const word = [...byWord].find(([, count]) => count >= 4);
   if (pair) found.push({ field, kind: 'same_opening', token: pair[0], context: `${pair[1]} sentences start with the same words` });
   else if (word) found.push({ field, kind: 'same_opening', token: word[0], context: `${word[1]} sentences start with the same word` });
-  const first = sentences[0] ? wordsOf(sentences[0]) : [];
-  if (first.length >= 5 && previousOpenings.has(first.slice(0, 4).join(' '))) {
-    found.push({ field, kind: 'same_opening', token: first.slice(0, 4).join(' '), context: 'opens like an earlier text of the same candidate' });
+  const first = openingKey(content[0]);
+  if (first && previousOpenings.has(first)) {
+    found.push({ field, kind: 'same_opening', token: first, context: 'opens like an earlier text of the same candidate' });
   }
   return found;
 }
 
-function repeatedAcross(field, text, previousShingles) {
-  if (!previousShingles.size) return [];
-  for (const sentence of sentencesOf(text)) {
-    const words = wordsOf(sentence);
-    for (let i = 0; i + SHINGLE_WORDS <= words.length; i += 1) {
-      if (previousShingles.has(words.slice(i, i + SHINGLE_WORDS).join(' '))) {
-        return [{ field, kind: 'repeated_across', token: words.slice(i, i + SHINGLE_WORDS).join(' '), context: snippet(sentence) }];
-      }
-    }
+// Require a recognisable stock phrase before comparing across applications. A shared stretch of
+// prose alone is weak evidence: names, employers, years, degrees and roles can recur in every
+// letter. Match only the listed formula itself, even when facts appear elsewhere in the sentence.
+const REUSABLE_FORMULAS = {
+  it: ['resto a disposizione per un colloquio', 'ringrazio per il tempo dedicato alla mia candidatura',
+    'sarei lieto di poter approfondire la mia candidatura', 'sarei lieta di poter approfondire la mia candidatura'],
+  en: ['i look forward to hearing from you', 'thank you for taking the time to consider my application',
+    'i would welcome the opportunity to discuss my application'],
+  de: ['ich freue mich auf ein personliches gesprach', 'ich freue mich darauf von ihnen zu horen',
+    'fur ein personliches gesprach stehe ich gerne zur verfugung'],
+  fr: ['je reste a votre disposition pour un entretien', 'je vous remercie du temps consacre a ma candidature',
+    'je serais ravie de pouvoir vous rencontrer'],
+};
+
+function repeatedAcross(field, sentences, previousFormulas) {
+  for (const sentence of sentences) {
+    const words = ` ${wordsOf(sentence).join(' ')} `;
+    const formula = previousFormulas.find((phrase) => words.includes(` ${phrase} `));
+    if (formula) return [{ field, kind: 'repeated_across', token: formula, context: snippet(sentence) }];
   }
   return [];
 }
@@ -175,25 +218,21 @@ function repeatedAcross(field, text, previousShingles) {
  *   at most MAX_FINDINGS; `context` quotes the text, so it goes to the model for the rewrite and nowhere else.
  */
 export function lintStyle({ texts = {}, language = 'it', previous = [] } = {}) {
-  const shingles = new Set();
-  const openings = new Set();
-  for (const earlier of Array.isArray(previous) ? previous : []) {
-    const sentences = sentencesOf(earlier);
-    const firstWords = sentences.length ? wordsOf(sentences[0]) : [];
-    if (firstWords.length >= 5) openings.add(firstWords.slice(0, 4).join(' '));
-    for (const sentence of sentences) {
-      const words = wordsOf(sentence);
-      for (let i = 0; i + SHINGLE_WORDS <= words.length; i += 1) shingles.add(words.slice(i, i + SHINGLE_WORDS).join(' '));
-    }
-  }
+  const locale = languageOf(language);
+  const history = (Array.isArray(previous) ? previous : []).map((text) => contentSentences(text, locale));
+  const openings = new Set(history.map(([first]) => openingKey(first)));
+  const earlierSentences = history.flat().map((sentence) => ` ${wordsOf(sentence).join(' ')} `);
+  const previousFormulas = REUSABLE_FORMULAS[locale]
+    .filter((phrase) => earlierSentences.some((sentence) => sentence.includes(` ${phrase} `)));
   const issues = Object.entries(texts).flatMap(([field, text]) => {
     if (!String(text ?? '').trim()) return [];
+    const content = contentSentences(text, locale);
     return [
       ...emptyPhrases(field, text, language),
-      ...repeatedAcross(field, text, shingles),
+      ...repeatedAcross(field, content, previousFormulas),
       ...dashChains(field, text),
       ...adjectiveTriplets(field, text, language),
-      ...sameOpenings(field, text, openings),
+      ...sameOpenings(field, content, openings),
     ];
   }).slice(0, MAX_FINDINGS);
   return { ok: issues.length === 0, issues };
