@@ -1294,7 +1294,7 @@
       "slugByLocale": {
         "it": "assistente-sociale-scolastico-a-presso-la-scuola-fallanden-a-tempo-determinato-kantonale-verwaltung-zurich-fallanden",
         "en": "school-social-worker-at-fallanden-school-fixed-term-kantonale-verwaltung-zurich-fallanden",
-        "de": "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden",
+        "de": "schulsozialarbeiter-in-schule-fallanden-befristet-kantonale-verwaltung-zurich-fallanden",
         "fr": "travailleur-euse-social-e-scolaire-ecole-de-fallanden-poste-a-duree-determinee-kantonale-verwaltung-zurich-fallanden"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -1343,15 +1343,14 @@
       "pensumMax": 70,
       "pensum": "70%",
       "previousSlugs": [
-        "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden",
-        "schulsozialarbeiter-in-schule-fallanden-befristet-kantonale-verwaltung-zurich-fallanden"
+        "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden"
       ],
       "previousSlugsByLocale": {
         "it": [
           "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden"
         ],
         "de": [
-          "schulsozialarbeiter-in-schule-fallanden-befristet-kantonale-verwaltung-zurich-fallanden"
+          "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden"
         ]
       },
       "firstSeenAt": "2026-10-29T21:37:01.421Z",
@@ -3197,7 +3196,7 @@
       "slugByLocale": {
         "it": "operaio-a-forestale-efz-macchinista-kantonale-verwaltung-zurich-turbenthal-0c448588c6",
         "en": "forest-worker-efz-machine-operator-kantonale-verwaltung-zurich-turbenthal",
-        "de": "forstwart-in-efz-maschinist-in-kanton-zuerich-turbenthal",
+        "de": "forstwart-in-efz-maschinist-in-kantonale-verwaltung-zurich-turbenthal",
         "fr": "forestier-bucheron-forestiere-bucheronne-cfc-machiniste-kantonale-verwaltung-zurich-turbenthal"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -3247,8 +3246,7 @@
       "pensum": "100%",
       "previousSlugs": [
         "forstwart-in-efz-maschinist-in-kanton-zuerich-turbenthal",
-        "operaio-a-forestale-efz-macchinista-kantonale-verwaltung-zurich-turbenthal",
-        "forstwart-in-efz-maschinist-in-kantonale-verwaltung-zurich-turbenthal"
+        "operaio-a-forestale-efz-macchinista-kantonale-verwaltung-zurich-turbenthal"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3256,7 +3254,7 @@
           "operaio-a-forestale-efz-macchinista-kantonale-verwaltung-zurich-turbenthal"
         ],
         "de": [
-          "forstwart-in-efz-maschinist-in-kantonale-verwaltung-zurich-turbenthal"
+          "forstwart-in-efz-maschinist-in-kanton-zuerich-turbenthal"
         ]
       },
       "firstSeenAt": "2026-09-08T23:33:33.383Z",
@@ -8175,7 +8173,7 @@
       "slugByLocale": {
         "it": "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil-19be150337",
         "en": "property-assistant-caretaker-kantonale-verwaltung-zurich-wadenswil",
-        "de": "objektassistent-in-hauswart-in-kanton-zuerich-wadenswil",
+        "de": "objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-wadenswil",
         "fr": "assistant-e-d-objet-concierge-kantonale-verwaltung-zurich-wadenswil"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -8225,8 +8223,7 @@
       "pensum": "80 - 100%",
       "previousSlugs": [
         "objektassistent-in-hauswart-in-kanton-zuerich-wadenswil",
-        "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil",
-        "objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-wadenswil"
+        "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8234,7 +8231,7 @@
           "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil"
         ],
         "de": [
-          "objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-wadenswil"
+          "objektassistent-in-hauswart-in-kanton-zuerich-wadenswil"
         ]
       },
       "firstSeenAt": "2026-11-02T22:01:47.545Z",
@@ -13063,8 +13060,8 @@
       "slugByLocale": {
         "de": "sap-entwickler-in-im-finanz-und-logistikumfeld-kanton-zuerich-zurich",
         "it": "sap-entwickler-in-im-finanz-e-logistikumfeld-kantonale-verwaltung-zurich",
-        "en": "sap-entwickler-in-im-finanz-und-logistikumfeld-kanton-zuerich-zurich",
-        "fr": "sap-entwickler-in-im-finanz-und-logistikumfeld-kanton-zuerich-zurich"
+        "en": "sap-developer-in-the-finance-and-logistics-environment-kantonale-verwaltung-zurich-zurich",
+        "fr": "developpeur-euse-sap-dans-les-domaines-de-la-finance-et-de-la-logistique-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -13116,6 +13113,12 @@
       "pensum": "80 - 100%",
       "previousSlugsByLocale": {
         "it": [
+          "sap-entwickler-in-im-finanz-und-logistikumfeld-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "sap-entwickler-in-im-finanz-und-logistikumfeld-kanton-zuerich-zurich"
+        ],
+        "fr": [
           "sap-entwickler-in-im-finanz-und-logistikumfeld-kanton-zuerich-zurich"
         ]
       },
@@ -13646,12 +13649,12 @@
     },
     {
       "id": "kanton-zuerich-900449cf43ff",
-      "slug": "data-governance-spezialist-in-kanton-zuerich-zurich",
+      "slug": "specialista-di-data-governance-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "data-governance-spezialist-in-kanton-zuerich-zurich",
-        "it": "data-governance-spezialist-in-kanton-zuerich-zurich",
-        "en": "data-governance-spezialist-in-kanton-zuerich-zurich",
-        "fr": "data-governance-spezialist-in-kanton-zuerich-zurich"
+        "it": "specialista-di-data-governance-kantonale-verwaltung-zurich-zurich",
+        "en": "data-governance-specialist-kantonale-verwaltung-zurich-zurich",
+        "fr": "specialiste-en-gouvernance-des-donnees-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -13718,7 +13721,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:25:50.687Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:25:50.687Z"
+      "firstSeenAt": "2026-12-18T01:25:50.687Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "data-governance-spezialist-in-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "data-governance-spezialist-in-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "data-governance-spezialist-in-kanton-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-f9736037dd46",

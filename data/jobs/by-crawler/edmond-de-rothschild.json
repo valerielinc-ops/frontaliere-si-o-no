@@ -159,12 +159,12 @@
     },
     {
       "id": "edmond-de-rothschild-c9c87b886e94",
-      "slug": "asset-manager-immobilier-h-f-suisse-romande-edmond-de-rothschild-ch",
+      "slug": "asset-manager-immobiliare-m-f-svizzera-romanda-edmond-de-rothschild-switzerland",
       "slugByLocale": {
         "fr": "asset-manager-immobilier-h-f-suisse-romande-edmond-de-rothschild-ch",
-        "it": "asset-manager-immobilier-h-f-suisse-romande-edmond-de-rothschild-ch",
-        "en": "asset-manager-immobilier-h-f-suisse-romande-edmond-de-rothschild-ch",
-        "de": "asset-manager-immobilier-h-f-suisse-romande-edmond-de-rothschild-ch"
+        "it": "asset-manager-immobiliare-m-f-svizzera-romanda-edmond-de-rothschild-switzerland",
+        "en": "real-estate-asset-manager-m-f-french-speaking-switzerland-edmond-de-rothschild-switzerland",
+        "de": "immobilien-asset-manager-m-w-franzosischsprachige-schweiz-edmond-de-rothschild-switzerland"
       },
       "company": "Edmond de Rothschild",
       "companyKey": "edmond-de-rothschild",
@@ -228,7 +228,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T01:28:25.069Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:28:25.069Z"
+      "firstSeenAt": "2026-12-18T01:28:25.069Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "asset-manager-immobilier-h-f-suisse-romande-edmond-de-rothschild-ch"
+        ],
+        "en": [
+          "asset-manager-immobilier-h-f-suisse-romande-edmond-de-rothschild-ch"
+        ],
+        "de": [
+          "asset-manager-immobilier-h-f-suisse-romande-edmond-de-rothschild-ch"
+        ]
+      }
     },
     {
       "id": "edmond-de-rothschild-054390452912",
@@ -305,12 +316,12 @@
     },
     {
       "id": "edmond-de-rothschild-91675ff17aa4",
-      "slug": "collaborateur-trice-fiscalite-des-produits-et-investissements-edmond-de-rothschild-ch",
+      "slug": "collaboratore-trice-fiscalita-dei-prodotti-e-degli-investimenti-edmond-de-rothschild-switzerland",
       "slugByLocale": {
         "fr": "collaborateur-trice-fiscalite-des-produits-et-investissements-edmond-de-rothschild-ch",
-        "it": "collaborateur-trice-fiscalite-des-produits-et-investissements-edmond-de-rothschild-ch",
-        "en": "collaborateur-trice-fiscalite-des-produits-et-investissements-edmond-de-rothschild-ch",
-        "de": "collaborateur-trice-fiscalite-des-produits-et-investissements-edmond-de-rothschild-ch"
+        "it": "collaboratore-trice-fiscalita-dei-prodotti-e-degli-investimenti-edmond-de-rothschild-switzerland",
+        "en": "product-and-investment-tax-associate-edmond-de-rothschild-switzerland",
+        "de": "mitarbeiter-in-steuerwesen-fur-produkte-und-investitionen-edmond-de-rothschild-switzerland"
       },
       "company": "Edmond de Rothschild",
       "companyKey": "edmond-de-rothschild",
@@ -374,7 +385,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:28:22.701Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:28:22.701Z"
+      "firstSeenAt": "2026-12-18T01:28:22.701Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-trice-fiscalite-des-produits-et-investissements-edmond-de-rothschild-ch"
+        ],
+        "en": [
+          "collaborateur-trice-fiscalite-des-produits-et-investissements-edmond-de-rothschild-ch"
+        ],
+        "de": [
+          "collaborateur-trice-fiscalite-des-produits-et-investissements-edmond-de-rothschild-ch"
+        ]
+      }
     },
     {
       "id": "edmond-de-rothschild-23394ef8d346",

@@ -4358,12 +4358,12 @@
     },
     {
       "id": "gesundheitszentrum-fricktal-f942eedf678d",
-      "slug": "leitende-r-medizinische-r-praxisassistent-in-mpa-m-w-d-gesundheitszentrum-fricktal",
+      "slug": "assistente-di-studio-medico-responsabile-mpa-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
       "slugByLocale": {
         "de": "leitende-r-medizinische-r-praxisassistent-in-mpa-m-w-d-gesundheitszentrum-fricktal",
-        "it": "leitende-r-medizinische-r-praxisassistent-in-mpa-m-w-d-gesundheitszentrum-fricktal",
-        "en": "leitende-r-medizinische-r-praxisassistent-in-mpa-m-w-d-gesundheitszentrum-fricktal",
-        "fr": "leitende-r-medizinische-r-praxisassistent-in-mpa-m-w-d-gesundheitszentrum-fricktal"
+        "it": "assistente-di-studio-medico-responsabile-mpa-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "senior-medical-practice-assistant-mpa-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "assistant-e-medical-e-en-chef-mpa-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -4437,7 +4437,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T01:01:33.518Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:01:33.518Z"
+      "firstSeenAt": "2026-12-18T01:01:33.518Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-r-medizinische-r-praxisassistent-in-mpa-m-w-d-gesundheitszentrum-fricktal"
+        ],
+        "en": [
+          "leitende-r-medizinische-r-praxisassistent-in-mpa-m-w-d-gesundheitszentrum-fricktal"
+        ],
+        "fr": [
+          "leitende-r-medizinische-r-praxisassistent-in-mpa-m-w-d-gesundheitszentrum-fricktal"
+        ]
+      }
     },
     {
       "id": "gesundheitszentrum-fricktal-5d0e956abb9c",

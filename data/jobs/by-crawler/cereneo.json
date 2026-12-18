@@ -449,12 +449,12 @@
     },
     {
       "id": "cereneo-68b829a3d112",
-      "slug": "neurologist-specialising-in-movement-disorders-cereneo-weggis",
+      "slug": "neurologo-specializzato-nei-disturbi-del-movimento-cereneo-weggis",
       "slugByLocale": {
         "en": "neurologist-specialising-in-movement-disorders-cereneo-weggis",
-        "it": "neurologist-specialising-in-movement-disorders-cereneo-weggis",
-        "de": "neurologist-specialising-in-movement-disorders-cereneo-weggis",
-        "fr": "neurologist-specialising-in-movement-disorders-cereneo-weggis"
+        "it": "neurologo-specializzato-nei-disturbi-del-movimento-cereneo-weggis",
+        "de": "neurologe-mit-spezialisierung-auf-bewegungsstorungen-cereneo-weggis",
+        "fr": "neurologue-specialiste-des-troubles-du-mouvement-cereneo-weggis"
       },
       "company": "Cereneo",
       "companyKey": "cereneo",
@@ -517,7 +517,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T01:06:19.201Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:06:19.201Z"
+      "firstSeenAt": "2026-12-18T01:06:19.201Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "neurologist-specialising-in-movement-disorders-cereneo-weggis"
+        ],
+        "de": [
+          "neurologist-specialising-in-movement-disorders-cereneo-weggis"
+        ],
+        "fr": [
+          "neurologist-specialising-in-movement-disorders-cereneo-weggis"
+        ]
+      }
     },
     {
       "id": "cereneo-3cced39b4e47",
@@ -725,12 +736,12 @@
     },
     {
       "id": "cereneo-0f62afec8178",
-      "slug": "ausbildungsverantwortliche-pflege-w-m-d-cereneo-weggis",
+      "slug": "responsabile-della-formazione-infermieristica-m-f-d-cereneo-weggis",
       "slugByLocale": {
         "de": "ausbildungsverantwortliche-pflege-w-m-d-cereneo-weggis",
-        "it": "ausbildungsverantwortliche-pflege-w-m-d-cereneo-weggis",
-        "en": "ausbildungsverantwortliche-pflege-w-m-d-cereneo-weggis",
-        "fr": "ausbildungsverantwortliche-pflege-w-m-d-cereneo-weggis"
+        "it": "responsabile-della-formazione-infermieristica-m-f-d-cereneo-weggis",
+        "en": "nursing-training-coordinator-m-f-d-cereneo-weggis",
+        "fr": "responsable-de-formation-en-soins-infirmiers-h-f-d-cereneo-weggis"
       },
       "company": "Cereneo",
       "companyKey": "cereneo",
@@ -793,7 +804,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T01:06:18.097Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:06:18.097Z"
+      "firstSeenAt": "2026-12-18T01:06:18.097Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ausbildungsverantwortliche-pflege-w-m-d-cereneo-weggis"
+        ],
+        "en": [
+          "ausbildungsverantwortliche-pflege-w-m-d-cereneo-weggis"
+        ],
+        "fr": [
+          "ausbildungsverantwortliche-pflege-w-m-d-cereneo-weggis"
+        ]
+      }
     },
     {
       "id": "cereneo-ae705dc67e72",

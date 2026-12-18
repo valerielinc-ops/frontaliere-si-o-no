@@ -16865,9 +16865,9 @@
       "slug": "elettricista-per-reti-di-distribuzione-elettricista-di-montaggio-installatore-elettricista-montatore-settore-c7f2a462",
       "slugByLocale": {
         "it": "elettricista-per-reti-di-distribuzione-elettricista-di-montaggio-installatore-elettricista-montatore-settore-c7f2a462",
-        "en": "elettricista-per-reti-di-distribuzione-elettricista-di-montaggio-installatore-elettricista-montatore-settore-c7f2a462",
-        "de": "elettricista-per-reti-di-distribuzione-elettricista-di-montaggio-installatore-elettricista-montatore-settore-c7f2a462",
-        "fr": "elettricista-per-reti-di-distribuzione-elettricista-di-montaggio-installatore-elettricista-montatore-settore-c7f2a462"
+        "en": "distribution-network-electrician-assembly-electrician-electrical-installer-fitter-electrical-sector-100-anker-c7f2a462",
+        "de": "elektriker-fur-verteilnetze-montageelektriker-elektroinstallateur-monteur-bereich-elektrotechnik-100-anker-c7f2a462",
+        "fr": "electricien-de-reseaux-de-distribution-electricien-de-montage-installateur-electricien-monteur-secteur-c7f2a462"
       },
       "slugDisambiguator": "c7f2a462",
       "company": "Anker Swiss Ticino AG",
@@ -16931,7 +16931,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:12:15.767Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:12:15.767Z"
+      "firstSeenAt": "2026-12-18T01:12:15.767Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "elettricista-per-reti-di-distribuzione-elettricista-di-montaggio-installatore-elettricista-montatore-settore-c7f2a462"
+        ],
+        "de": [
+          "elettricista-per-reti-di-distribuzione-elettricista-di-montaggio-installatore-elettricista-montatore-settore-c7f2a462"
+        ],
+        "fr": [
+          "elettricista-per-reti-di-distribuzione-elettricista-di-montaggio-installatore-elettricista-montatore-settore-c7f2a462"
+        ]
+      }
     },
     {
       "id": "anker-swiss-92a904abddb7",

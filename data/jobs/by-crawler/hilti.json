@@ -868,12 +868,12 @@
     },
     {
       "id": "hilti-23253-de",
-      "slug": "verkaufsleiter-baubranche-diamanttechnik-m-w-d-hilti-ch",
+      "slug": "responsabile-vendite-settore-edilizio-tecnologia-diamantata-m-f-d-hilti-zurich-zurich",
       "slugByLocale": {
         "de": "verkaufsleiter-baubranche-diamanttechnik-m-w-d-hilti-ch",
-        "it": "verkaufsleiter-baubranche-diamanttechnik-m-w-d-hilti-ch",
-        "en": "verkaufsleiter-baubranche-diamanttechnik-m-w-d-hilti-ch",
-        "fr": "verkaufsleiter-baubranche-diamanttechnik-m-w-d-hilti-ch"
+        "it": "responsabile-vendite-settore-edilizio-tecnologia-diamantata-m-f-d-hilti-zurich-zurich",
+        "en": "sales-manager-construction-industry-diamond-technology-m-f-d-hilti-zurich-zurich",
+        "fr": "directeur-des-ventes-dans-le-secteur-de-la-construction-technologie-du-diamant-h-f-d-hilti-zurich-zurich"
       },
       "company": "Hilti",
       "companyKey": "hilti",
@@ -936,16 +936,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:10:51.711Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:10:51.711Z"
+      "firstSeenAt": "2026-12-17T23:10:51.711Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsleiter-baubranche-diamanttechnik-m-w-d-hilti-ch"
+        ],
+        "en": [
+          "verkaufsleiter-baubranche-diamanttechnik-m-w-d-hilti-ch"
+        ],
+        "fr": [
+          "verkaufsleiter-baubranche-diamanttechnik-m-w-d-hilti-ch"
+        ]
+      }
     },
     {
       "id": "hilti-23437-de",
-      "slug": "werkstudent-talent-acquisition-60-m-w-d-hilti-ch",
+      "slug": "studente-lavoratore-in-acquisizione-dei-talenti-60-m-f-d-hilti-zurich-zurich",
       "slugByLocale": {
         "de": "werkstudent-talent-acquisition-60-m-w-d-hilti-ch",
-        "it": "werkstudent-talent-acquisition-60-m-w-d-hilti-ch",
-        "en": "werkstudent-talent-acquisition-60-m-w-d-hilti-ch",
-        "fr": "werkstudent-talent-acquisition-60-m-w-d-hilti-ch"
+        "it": "studente-lavoratore-in-acquisizione-dei-talenti-60-m-f-d-hilti-zurich-zurich",
+        "en": "working-student-talent-acquisition-60-m-f-d-hilti-zurich-zurich",
+        "fr": "etudiant-salarie-en-acquisition-de-talents-60-h-f-d-hilti-zurich-zurich"
       },
       "company": "Hilti",
       "companyKey": "hilti",
@@ -1008,7 +1019,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:10:51.688Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:10:51.688Z"
+      "firstSeenAt": "2026-12-17T23:10:51.688Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "werkstudent-talent-acquisition-60-m-w-d-hilti-ch"
+        ],
+        "en": [
+          "werkstudent-talent-acquisition-60-m-w-d-hilti-ch"
+        ],
+        "fr": [
+          "werkstudent-talent-acquisition-60-m-w-d-hilti-ch"
+        ]
+      }
     },
     {
       "id": "hilti-16758-en",

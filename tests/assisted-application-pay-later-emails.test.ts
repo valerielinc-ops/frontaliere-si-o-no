@@ -263,6 +263,21 @@ describe('the «inviata» e-mail of an order that pays after the sending', () =>
   });
 });
 
+it.each(LOCALES)('links the order in the receipt, closure and submission in %s', (locale) => {
+  for (const [kind, order] of [
+    ['charged', charged()],
+    ['not_charged', closedUnsent()],
+    ['not_charged', closedUnsent({ notChargedReason: 'posting_closed' })],
+    ['submitted', payLaterOrder({ submissionStatus: 'submitted', submittedAt: new Date(NOW - HOUR) })],
+  ] as const) {
+    const email = buildCustomerEmail(kind, orderIn(locale, order), 'order-1', { nowMs: NOW });
+    for (const body of [email.text, email.html]) {
+      expect(body).toContain('assisted_application_order_id=order-1');
+      if (locale === 'fr') expect(body).not.toMatch(/\b(vous|votre|vos)\b/i);
+    }
+  }
+});
+
 describe('the three messages about the charge', () => {
   it.each(LOCALES)('the receipt names the amount, the date and the transaction in %s', (locale) => {
     const email = buildCustomerEmail('charged', orderIn(locale, charged()), 'order-1', { nowMs: NOW });

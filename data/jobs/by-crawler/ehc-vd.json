@@ -2642,12 +2642,12 @@
     },
     {
       "id": "ehc-vd-09b6621478a9",
-      "slug": "secretaire-de-direction-f-h-ehc-vd-morges",
+      "slug": "segretario-di-direzione-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
       "slugByLocale": {
         "fr": "secretaire-de-direction-f-h-ehc-vd-morges",
-        "it": "secretaire-de-direction-f-h-ehc-vd-morges",
-        "en": "secretaire-de-direction-f-h-ehc-vd-morges",
-        "de": "secretaire-de-direction-f-h-ehc-vd-morges"
+        "it": "segretario-di-direzione-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "en": "executive-secretary-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "de": "direktionssekretarin-m-w-ensemble-hospitalier-de-la-cote-ehc-morges"
       },
       "company": "Ensemble hospitalier de la Côte (EHC)",
       "companyKey": "ehc-vd",
@@ -2710,7 +2710,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:03:10.084Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:03:10.084Z"
+      "firstSeenAt": "2026-12-18T01:03:10.084Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-de-direction-f-h-ehc-vd-morges"
+        ],
+        "en": [
+          "secretaire-de-direction-f-h-ehc-vd-morges"
+        ],
+        "de": [
+          "secretaire-de-direction-f-h-ehc-vd-morges"
+        ]
+      }
     },
     {
       "id": "ehc-vd-a51ea154e6d0",
@@ -5213,12 +5224,12 @@
     },
     {
       "id": "ehc-vd-f26a21377a93",
-      "slug": "secretaire-medicale-f-h-radiologie-hopital-de-morges-ehc-vd-morges",
+      "slug": "segretaria-medica-m-f-radiologia-ospedale-di-morges-ensemble-hospitalier-de-la-cote-ehc-morges",
       "slugByLocale": {
         "fr": "secretaire-medicale-f-h-radiologie-hopital-de-morges-ehc-vd-morges",
-        "it": "secretaire-medicale-f-h-radiologie-hopital-de-morges-ehc-vd-morges",
-        "en": "secretaire-medicale-f-h-radiologie-hopital-de-morges-ehc-vd-morges",
-        "de": "secretaire-medicale-f-h-radiologie-hopital-de-morges-ehc-vd-morges"
+        "it": "segretaria-medica-m-f-radiologia-ospedale-di-morges-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "en": "medical-secretary-m-f-radiology-morges-hospital-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "de": "medizinische-sekretarin-m-w-radiologie-hopital-de-morges-ensemble-hospitalier-de-la-cote-ehc-morges"
       },
       "company": "Ensemble hospitalier de la Côte (EHC)",
       "companyKey": "ehc-vd",
@@ -5281,14 +5292,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:03:09.722Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:03:09.722Z"
+      "firstSeenAt": "2026-12-18T01:03:09.722Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-medicale-f-h-radiologie-hopital-de-morges-ehc-vd-morges"
+        ],
+        "en": [
+          "secretaire-medicale-f-h-radiologie-hopital-de-morges-ehc-vd-morges"
+        ],
+        "de": [
+          "secretaire-medicale-f-h-radiologie-hopital-de-morges-ehc-vd-morges"
+        ]
+      }
     },
     {
       "id": "ehc-vd-89cb01411328",
-      "slug": "assistant-medical-f-h-centre-medical-epfl-ehc-vd-ecublens",
+      "slug": "assistente-medico-m-f-centro-medico-epfl-ensemble-hospitalier-de-la-cote-ehc-ecublens",
       "slugByLocale": {
         "fr": "assistant-medical-f-h-centre-medical-epfl-ehc-vd-ecublens",
-        "it": "assistant-medical-f-h-centre-medical-epfl-ehc-vd-ecublens",
+        "it": "assistente-medico-m-f-centro-medico-epfl-ensemble-hospitalier-de-la-cote-ehc-ecublens",
         "en": "assistant-medical-f-h-centre-medical-epfl-ehc-vd-ecublens",
         "de": "assistant-medical-f-h-centre-medical-epfl-ehc-vd-ecublens"
       },
@@ -5353,16 +5375,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:03:09.707Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:03:09.707Z"
+      "firstSeenAt": "2026-12-18T01:03:09.707Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-medical-f-h-centre-medical-epfl-ehc-vd-ecublens"
+        ]
+      }
     },
     {
       "id": "ehc-vd-3834e0d80abb",
-      "slug": "secretaire-medicale-f-h-ehc-vd-morges",
+      "slug": "segretaria-medica-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
       "slugByLocale": {
         "fr": "secretaire-medicale-f-h-ehc-vd-morges",
-        "it": "secretaire-medicale-f-h-ehc-vd-morges",
-        "en": "secretaire-medicale-f-h-ehc-vd-morges",
-        "de": "secretaire-medicale-f-h-ehc-vd-morges"
+        "it": "segretaria-medica-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "en": "medical-secretary-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "de": "medizinische-sekretarin-m-w-ensemble-hospitalier-de-la-cote-ehc-morges"
       },
       "company": "Ensemble hospitalier de la Côte (EHC)",
       "companyKey": "ehc-vd",
@@ -5425,16 +5452,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:03:09.666Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:03:09.666Z"
+      "firstSeenAt": "2026-12-18T01:03:09.666Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-medicale-f-h-ehc-vd-morges"
+        ],
+        "en": [
+          "secretaire-medicale-f-h-ehc-vd-morges"
+        ],
+        "de": [
+          "secretaire-medicale-f-h-ehc-vd-morges"
+        ]
+      }
     },
     {
       "id": "ehc-vd-6dec0a113127",
-      "slug": "infirmier-f-h-ehc-vd-aubonne",
+      "slug": "infermiere-m-f-ensemble-hospitalier-de-la-cote-ehc-aubonne",
       "slugByLocale": {
         "fr": "infirmier-f-h-ehc-vd-aubonne",
-        "it": "infirmier-f-h-ehc-vd-aubonne",
-        "en": "infirmier-f-h-ehc-vd-aubonne",
-        "de": "infirmier-f-h-ehc-vd-aubonne"
+        "it": "infermiere-m-f-ensemble-hospitalier-de-la-cote-ehc-aubonne",
+        "en": "nurse-m-f-ensemble-hospitalier-de-la-cote-ehc-aubonne",
+        "de": "krankenpfleger-m-w-ensemble-hospitalier-de-la-cote-ehc-aubonne"
       },
       "company": "Ensemble hospitalier de la Côte (EHC)",
       "companyKey": "ehc-vd",
@@ -5497,7 +5535,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:03:09.648Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:03:09.648Z"
+      "firstSeenAt": "2026-12-18T01:03:09.648Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-f-h-ehc-vd-aubonne"
+        ],
+        "en": [
+          "infirmier-f-h-ehc-vd-aubonne"
+        ],
+        "de": [
+          "infirmier-f-h-ehc-vd-aubonne"
+        ]
+      }
     },
     {
       "id": "ehc-vd-f1d59d04da9f",

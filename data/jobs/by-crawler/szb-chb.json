@@ -6987,11 +6987,11 @@
     },
     {
       "id": "szb-chb-86be43d069db",
-      "slug": "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne",
+      "slug": "infermiere-a-diplomato-a-40-50-chirurgia-ambulatoriale-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
       "slugByLocale": {
         "de": "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne",
-        "it": "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne",
-        "en": "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne",
+        "it": "infermiere-a-diplomato-a-40-50-chirurgia-ambulatoriale-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+        "en": "qualified-nurse-40-50-ambulatory-surgery-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "fr": "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne"
       },
       "company": "Spitalzentrum Biel / Centre hospitalier Bienne",
@@ -7056,7 +7056,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:01:39.487Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:01:39.487Z"
+      "firstSeenAt": "2026-12-18T01:01:39.487Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne"
+        ]
+      }
     },
     {
       "id": "szb-chb-2d7886e27cd9",

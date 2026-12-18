@@ -652,7 +652,7 @@
       "slugByLocale": {
         "it": "gestore-del-pavimento-100-w-m-i-burgenstock-hotels-ag-obburgen",
         "en": "floor-fair-100-w-m-i-burgenstock-hotels-ag-obburgen",
-        "de": "floor-vorgesetzter-100-w-m-i-burgenstock-hotels-ag-obburgen",
+        "de": "floor-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen",
         "fr": "floor-superviseur-100-w-m-i-burgenstock-hotels-ag-obburgen"
       },
       "company": "Bürgenstock Hotels AG",
@@ -699,7 +699,7 @@
       "previousSlugsByLocale": {
         "de": [
           "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen",
-          "floor-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen"
+          "floor-vorgesetzter-100-w-m-i-burgenstock-hotels-ag-obburgen"
         ],
         "it": [
           "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen",
@@ -713,7 +713,7 @@
         "bodenbetreuer-100-w-m-i-burgenstock-hotels-ag-obburgen",
         "superviseur-de-chambre-100-w-m-i-burgenstock-hotels-ag-obburgen",
         "superviseur-de-chambre-100-w-m-i-burgenstock-hotels-ag-obburgen-f8c37c5b",
-        "floor-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen"
+        "floor-vorgesetzter-100-w-m-i-burgenstock-hotels-ag-obburgen"
       ],
       "firstSeenAt": "2026-05-20T06:08:58.059Z",
       "salaryMin": 86500,
@@ -5072,10 +5072,10 @@
     },
     {
       "id": "buergenstock-hotels-55512569f086",
-      "slug": "kids-club-agent-80-w-m-i-buergenstock-hotels-obburgen",
+      "slug": "addetto-a-al-kids-club-all-80-tutti-i-generi-burgenstock-hotels-ag-obburgen",
       "slugByLocale": {
         "de": "kids-club-agent-80-w-m-i-buergenstock-hotels-obburgen",
-        "it": "kids-club-agent-80-w-m-i-buergenstock-hotels-obburgen",
+        "it": "addetto-a-al-kids-club-all-80-tutti-i-generi-burgenstock-hotels-ag-obburgen",
         "en": "kids-club-agent-80-w-m-i-buergenstock-hotels-obburgen",
         "fr": "kids-club-agent-80-w-m-i-buergenstock-hotels-obburgen"
       },
@@ -5150,7 +5150,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-04T02:36:37.899Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-05T09:41:35.307Z"
+      "firstSeenAt": "2026-11-05T09:41:35.307Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kids-club-agent-80-w-m-i-buergenstock-hotels-obburgen"
+        ]
+      }
     }
   ]
 }

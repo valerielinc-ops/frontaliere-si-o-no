@@ -10508,12 +10508,12 @@
     },
     {
       "id": "equans-31dc4eab960e",
-      "slug": "servicetechniker-in-heizung-sanitar-equans-switzerland-aarau",
+      "slug": "tecnico-a-di-assistenza-riscaldamento-sanitari-equans-switzerland-aarau",
       "slugByLocale": {
         "de": "servicetechniker-in-heizung-sanitar-equans-aarau",
-        "it": "servicetechniker-in-heizung-sanitar-equans-switzerland-aarau",
-        "en": "servicetechniker-in-heizung-sanitar-equans-aarau",
-        "fr": "servicetechniker-in-heizung-sanitar-equans-aarau"
+        "it": "tecnico-a-di-assistenza-riscaldamento-sanitari-equans-switzerland-aarau",
+        "en": "heating-plumbing-service-technician-equans-switzerland-aarau",
+        "fr": "technicien-ne-de-service-en-chauffage-sanitaire-equans-switzerland-aarau"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -10562,11 +10562,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-in-heizung-sanitar-equans-aarau",
+          "servicetechniker-in-heizung-sanitar-equans-switzerland-aarau"
+        ],
+        "en": [
+          "servicetechniker-in-heizung-sanitar-equans-aarau"
+        ],
+        "fr": [
           "servicetechniker-in-heizung-sanitar-equans-aarau"
         ]
       },
       "previousSlugs": [
-        "servicetechniker-in-heizung-sanitar-equans-aarau"
+        "servicetechniker-in-heizung-sanitar-equans-aarau",
+        "servicetechniker-in-heizung-sanitar-equans-switzerland-aarau"
       ],
       "salaryMin": 72500,
       "salaryMax": 110500,
@@ -10588,12 +10596,12 @@
     },
     {
       "id": "equans-53f49fe2abcb",
-      "slug": "charge-d-39-etudes-cvc-h-f-equans-plan-les-ouates",
+      "slug": "progettista-hvac-m-f-equans-switzerland-plan-les-ouates",
       "slugByLocale": {
         "fr": "charge-d-39-etudes-cvc-h-f-equans-plan-les-ouates",
-        "it": "charge-d-39-etudes-cvc-h-f-equans-plan-les-ouates",
-        "en": "charge-d-39-etudes-cvc-h-f-equans-plan-les-ouates",
-        "de": "charge-d-39-etudes-cvc-h-f-equans-plan-les-ouates"
+        "it": "progettista-hvac-m-f-equans-switzerland-plan-les-ouates",
+        "en": "hvac-design-engineer-m-f-equans-switzerland-plan-les-ouates",
+        "de": "fachplaner-fur-heizung-luftung-und-klima-m-w-equans-switzerland-plan-les-ouates"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -10656,7 +10664,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:05:53.282Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:05:53.282Z"
+      "firstSeenAt": "2026-12-18T01:05:53.282Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-d-39-etudes-cvc-h-f-equans-plan-les-ouates"
+        ],
+        "en": [
+          "charge-d-39-etudes-cvc-h-f-equans-plan-les-ouates"
+        ],
+        "de": [
+          "charge-d-39-etudes-cvc-h-f-equans-plan-les-ouates"
+        ]
+      }
     },
     {
       "id": "equans-fe881659429a",

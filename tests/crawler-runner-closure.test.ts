@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { MEMBER_DURATIONS_PATH } from '../scripts/ci/crawler-group-launcher.mjs';
 import {
   FIXED_CODE_ROOTS,
   SHARED_DATA_DIRS,
@@ -28,6 +29,11 @@ const REPO = path.resolve(__dirname, '..');
 const trackedFiles = () => execFileSync('git', ['ls-files'], { cwd: REPO, encoding: 'utf8', maxBuffer: 1 << 28 }).split('\n').filter(Boolean);
 
 describe('chiusura di import del runner: pezzi', () => {
+  it('include il file delle durate dei membri nelle radici fisse', () => {
+    const relativePath = path.relative(REPO, MEMBER_DURATIONS_PATH).split(path.sep).join('/');
+    expect(FIXED_CODE_ROOTS).toContain(relativePath);
+  });
+
   it('legge import statici, dinamici, export-from e require', () => {
     const source = `
       import a from './a.mjs';

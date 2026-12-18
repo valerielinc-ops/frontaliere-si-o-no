@@ -54,7 +54,7 @@ const normalized = (text) => String(text || '').replace(/\s+/g, ' ').trim();
 
 const page = (title, body, script = '') => `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>${title}</title></head><body>${body}<script>${script}</script></body></html>`;
 
-function instagramPage({ confirm = true, afterShare = '', createMenu = true, fallbackCreate = false, rolelessCreateMenu = false, missingUpload = false, bareUpload = false, externalPost = false, reel = false, reelMenu = true, reelNextDelayMs = 0, confirmText = '', videoReelNotice = false, videoReelNoticeDelayMs = 0, discardPromptBeforeCaption = false, discardPromptOutsideDialog = false, discardPromptMissingSafeAction = false, uploadDialogDelayMs = 0, uploadDialogLoadingForever = false, unsavedPost = false, metaAccountReady = false, aiLabel = '' } = {}) {
+function instagramPage({ confirm = true, afterShare = '', createMenu = true, fallbackCreate = false, rolelessCreateMenu = false, missingUpload = false, bareUpload = false, externalPost = false, reel = false, reelMenu = true, reelNextDelayMs = 0, reelCropStuck = false, confirmText = '', videoReelNotice = false, videoReelNoticeDelayMs = 0, discardPromptBeforeCaption = false, discardPromptOutsideDialog = false, discardPromptMissingSafeAction = false, uploadDialogDelayMs = 0, uploadDialogLoadingForever = false, unsavedPost = false, metaAccountReady = false, aiLabel = '' } = {}) {
   const igAiMarkup = aiLabel === 'advanced'
     ? '<div id="ig-advanced" role="button" tabindex="0">Impostazioni avanzate</div><div id="ig-advanced-panel" hidden><span>Aggiungi etichetta IA</span><input id="ig-ai-switch" type="checkbox" role="switch" aria-label="Aggiungi etichetta IA" aria-checked="false"></div>'
     : '';
@@ -77,7 +77,7 @@ function instagramPage({ confirm = true, afterShare = '', createMenu = true, fal
   const dialogContent = `
   <h2>Crea nuovo post</h2>
   <div id="pick"><form enctype="multipart/form-data">${uploadInput}</form><button type="button">Seleziona dal computer</button></div>
-  <div id="crop" hidden><p>Ritaglia</p><div role="button" tabindex="0" class="next">Avanti</div></div>
+  <div id="crop" hidden><p>Ritaglia</p>${reel ? '<video id="reel-preview" style="width: 170px; height: 170px"></video><button id="crop-format" type="button"><svg aria-label="Seleziona ritaglio" role="img" width="16" height="16"></svg></button><div id="crop-options" hidden><div id="crop-original" role="button"><span>Originale</span></div></div>' : ''}<div role="button" tabindex="0" class="next">Avanti</div></div>
   <div id="edit" hidden><p>Modifica</p><div role="button" tabindex="0" class="next">Avanti</div></div>
   <div id="share-step" hidden><div id="caption" contenteditable="true" role="textbox" aria-label="Scrivi una didascalia..."></div>${igAiMarkup}<div role="button" tabindex="0" id="share">Condividi</div></div>
   <div id="done" hidden><img alt="" src="data:,"><span>${confirmText || `Il tuo ${reel ? 'reel' : 'post'} è stato condiviso.`}</span></div>`;
@@ -136,6 +136,7 @@ function bindDialog() {
       ? `$('crop').hidden = true; setTimeout(() => { $('crop').hidden = false; }, ${Number(reelNextDelayMs)});`
       : "$('crop').hidden = false;"}
   };
+  ${reel ? "$('crop-format').onclick = () => { $('crop-options').hidden = false; }; $('crop-original').onclick = () => { $('crop-options').hidden = true; " + (reelCropStuck ? '' : "$('reel-preview').style.width = '95px';") + " };" : ''}
   const steps = ['crop', 'edit', 'share-step'];
   document.querySelectorAll('.next').forEach((b) => b.onclick = () => { const i = steps.findIndex((s) => !$(s).hidden); const nextStep = steps[i + 1]; $(steps[i]).hidden = true; $(nextStep).hidden = false; ${discardPromptBeforeCaption || discardPromptMissingSafeAction ? "if (nextStep === 'share-step') $('discard-post-confirmation').hidden = false;" : ''} ${unsavedPost ? "if (nextStep === 'share-step') setTimeout(() => { $('instagram-unsaved-post').hidden = false; }, 0);" : ''} });
   ${unsavedPost ? "$('instagram-delete-post').onclick = () => { $('instagram-unsaved-post').dataset.action = 'delete'; $('instagram-unsaved-post').hidden = true; }; $('instagram-cancel-post').onclick = () => { $('instagram-unsaved-post').dataset.action = 'cancel'; $('instagram-unsaved-post').hidden = true; };" : ''}
@@ -379,6 +380,7 @@ function fakePlatforms() {
       case '/ig-silent/': return send(200, instagramPage({ confirm: false }));
       case '/ig-challenge-after-share/': return send(200, instagramPage({ afterShare: '/challenge/' }));
       case '/ig-reel/': return send(200, instagramPage({ reel: true }));
+      case '/ig-reel-crop-stuck/': return send(200, instagramPage({ reel: true, reelCropStuck: true }));
       case '/ig-reel-ai/': return send(200, instagramPage({ reel: true, aiLabel: 'advanced' }));
       case '/ig-reel-post-fallback/': return send(200, instagramPage({ reel: true, reelMenu: false }));
       case '/ig-reel-video-notice/': return send(200, instagramPage({ reel: true, reelMenu: false, videoReelNotice: true }));
@@ -548,9 +550,13 @@ async function main() {
     check(state.igReels.length === 0, 'Reel dry run shares nothing');
 
     r = await run('instagram', `${base}/ig-reel/`, { dryRun: false, label: 'ig-reel-publish', reel: true });
-    check(r.result?.status === 'published' && /reel|condiviso/i.test(r.result.evidence), `Reel publish returns only with the confirmation (${r.result?.evidence || r.error?.message})`);
+    check(r.result?.status === 'published' && r.result.crop === 'original' && /crop=original/.test(r.result.evidence), `Reel publish returns only with the confirmation (${r.result?.evidence || r.error?.message})`);
     check(state.igReels.length === 1 && state.igReels[0].files === 1, 'one Reel upload reaches the platform as one video file');
     check(state.igReels[0].caption.includes('#frontalieri'), 'the Reel caption reached the platform');
+
+    r = await run('instagram', `${base}/ig-reel-crop-stuck/`, { dryRun: false, label: 'ig-reel-crop-stuck', reel: true, flowTimeouts: { ...timeouts, optional: 150 } });
+    check(r.error?.errorClass === 'crop-not-original' && !r.error.pressed, 'a square Reel preview fails before publishing');
+    check(await tab.locator('#crop').isVisible(), 'the square Reel never advances past Crop');
 
     r = await run('instagram', `${base}/ig-reel-post-fallback/`, { dryRun: true, label: 'ig-reel-post-fallback', reel: true });
     check(r.result?.status === 'dry-run', `the Post composer fallback supports Reel video upload (${r.error?.message || 'ok'})`);

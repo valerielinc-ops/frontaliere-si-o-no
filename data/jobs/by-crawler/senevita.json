@@ -18158,12 +18158,12 @@
     },
     {
       "id": "senevita-2191ff931fe7",
-      "slug": "koch-kochin-100-im-tagesdienst-senevita-bs-basel",
+      "slug": "cuoco-cuoca-100-a-tempo-pieno-senevita-bs-basel",
       "slugByLocale": {
         "de": "koch-kochin-100-im-tagesdienst-senevita-bs-basel",
-        "it": "koch-kochin-100-im-tagesdienst-senevita-bs-basel",
-        "en": "koch-kochin-100-im-tagesdienst-senevita-bs-basel",
-        "fr": "koch-kochin-100-im-tagesdienst-senevita-bs-basel"
+        "it": "cuoco-cuoca-100-a-tempo-pieno-senevita-bs-basel",
+        "en": "cook-100-day-shift-senevita-bs-basel",
+        "fr": "cuisinier-cuisiniere-100-en-service-de-jour-senevita-bs-basel"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -18225,16 +18225,27 @@
       "streetAddress": "BS Basel",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T02:24:57.773Z"
+      "firstSeenAt": "2026-12-18T02:24:57.773Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-kochin-100-im-tagesdienst-senevita-bs-basel"
+        ],
+        "en": [
+          "koch-kochin-100-im-tagesdienst-senevita-bs-basel"
+        ],
+        "fr": [
+          "koch-kochin-100-im-tagesdienst-senevita-bs-basel"
+        ]
+      }
     },
     {
       "id": "senevita-b1090d9a2f8c",
-      "slug": "koch-kochin-efz-100-senevita-be-munsingen",
+      "slug": "cuoco-cuoca-efz-100-senevita-be-munsingen",
       "slugByLocale": {
         "de": "koch-kochin-efz-100-senevita-be-munsingen",
-        "it": "koch-kochin-efz-100-senevita-be-munsingen",
-        "en": "koch-kochin-efz-100-senevita-be-munsingen",
-        "fr": "koch-kochin-efz-100-senevita-be-munsingen"
+        "it": "cuoco-cuoca-efz-100-senevita-be-munsingen",
+        "en": "cook-efz-100-senevita-be-munsingen",
+        "fr": "cuisinier-cuisiniere-efz-100-senevita-be-munsingen"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -18298,7 +18309,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-18T02:24:57.232Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-kochin-efz-100-senevita-be-munsingen"
+        ],
+        "en": [
+          "koch-kochin-efz-100-senevita-be-munsingen"
+        ],
+        "fr": [
+          "koch-kochin-efz-100-senevita-be-munsingen"
+        ]
+      }
     },
     {
       "id": "senevita-98ba197e2e6e",
@@ -18306,8 +18328,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-administration-50-senevita-be-munsingen",
         "it": "collaboratore-trice-administration-50-senevita-be-munsingen",
-        "en": "mitarbeiter-in-administration-50-senevita-be-munsingen",
-        "fr": "mitarbeiter-in-administration-50-senevita-be-munsingen"
+        "en": "administration-employee-50-senevita-be-munsingen",
+        "fr": "employe-e-administration-50-senevita-be-munsingen"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -18355,6 +18377,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-administration-50-senevita-be-munsingen"
+        ],
+        "en": [
+          "mitarbeiter-in-administration-50-senevita-be-munsingen"
+        ],
+        "fr": [
           "mitarbeiter-in-administration-50-senevita-be-munsingen"
         ]
       },

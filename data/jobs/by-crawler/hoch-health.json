@@ -15965,12 +15965,12 @@
     },
     {
       "id": "hoch-health-ebb484ab55df",
-      "slug": "studentische-r-mitarbeitende-r-hr-requirements-engineering-automation-40-hoch-health-st",
+      "slug": "collaboratore-trice-studentesco-a-in-hr-requirements-engineering-automation-40-hoch-health-ostschweiz-st-gallen",
       "slugByLocale": {
         "de": "studentische-r-mitarbeitende-r-hr-requirements-engineering-automation-40-hoch-health-st",
-        "it": "studentische-r-mitarbeitende-r-hr-requirements-engineering-automation-40-hoch-health-st",
-        "en": "studentische-r-mitarbeitende-r-hr-requirements-engineering-automation-40-hoch-health-st",
-        "fr": "studentische-r-mitarbeitende-r-hr-requirements-engineering-automation-40-hoch-health-st"
+        "it": "collaboratore-trice-studentesco-a-in-hr-requirements-engineering-automation-40-hoch-health-ostschweiz-st-gallen",
+        "en": "student-employee-hr-requirements-engineering-automation-40-hoch-health-ostschweiz-st-gallen",
+        "fr": "collaborateur-trice-etudiant-e-en-ingenierie-des-exigences-et-automatisation-rh-40-hoch-health-ostschweiz-st-gallen"
       },
       "company": "HOCH Health Ostschweiz",
       "companyKey": "hoch-health",
@@ -16033,14 +16033,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:46:52.485Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:46:52.485Z"
+      "firstSeenAt": "2026-12-17T22:46:52.485Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "studentische-r-mitarbeitende-r-hr-requirements-engineering-automation-40-hoch-health-st"
+        ],
+        "en": [
+          "studentische-r-mitarbeitende-r-hr-requirements-engineering-automation-40-hoch-health-st"
+        ],
+        "fr": [
+          "studentische-r-mitarbeitende-r-hr-requirements-engineering-automation-40-hoch-health-st"
+        ]
+      }
     },
     {
       "id": "hoch-health-22c01ddac59b",
-      "slug": "sachbearbeiter-in-aufnahme-notfallzentrum-50-80-hoch-health-st-gallen",
+      "slug": "addetto-a-amministrativo-a-all-accettazione-del-centro-di-emergenza-50-80-hoch-health-ostschweiz-st-gallen",
       "slugByLocale": {
         "de": "sachbearbeiter-in-aufnahme-notfallzentrum-50-80-hoch-health-st-gallen",
-        "it": "sachbearbeiter-in-aufnahme-notfallzentrum-50-80-hoch-health-st-gallen",
+        "it": "addetto-a-amministrativo-a-all-accettazione-del-centro-di-emergenza-50-80-hoch-health-ostschweiz-st-gallen",
         "en": "sachbearbeiter-in-aufnahme-notfallzentrum-50-80-hoch-health-st-gallen",
         "fr": "sachbearbeiter-in-aufnahme-notfallzentrum-50-80-hoch-health-st-gallen"
       },
@@ -16105,16 +16116,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:46:52.070Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:46:52.070Z"
+      "firstSeenAt": "2026-12-17T22:46:52.070Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-aufnahme-notfallzentrum-50-80-hoch-health-st-gallen"
+        ]
+      }
     },
     {
       "id": "hoch-health-d4cebd3fc211",
-      "slug": "study-nurse-studienkoordinator-in-50-80-hoch-health-st-gallen",
+      "slug": "infermiere-a-di-ricerca-coordinatore-trice-di-studio-50-80-hoch-health-ostschweiz-st-gallen",
       "slugByLocale": {
         "de": "study-nurse-studienkoordinator-in-50-80-hoch-health-st-gallen",
-        "it": "study-nurse-studienkoordinator-in-50-80-hoch-health-st-gallen",
+        "it": "infermiere-a-di-ricerca-coordinatore-trice-di-studio-50-80-hoch-health-ostschweiz-st-gallen",
         "en": "study-nurse-studienkoordinator-in-50-80-hoch-health-st-gallen",
-        "fr": "study-nurse-studienkoordinator-in-50-80-hoch-health-st-gallen"
+        "fr": "infirmier-ere-de-recherche-coordinateur-trice-d-etude-50-80-hoch-health-ostschweiz-st-gallen"
       },
       "company": "HOCH Health Ostschweiz",
       "companyKey": "hoch-health",
@@ -16177,7 +16193,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:46:51.670Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:46:51.670Z"
+      "firstSeenAt": "2026-12-17T22:46:51.670Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "study-nurse-studienkoordinator-in-50-80-hoch-health-st-gallen"
+        ],
+        "fr": [
+          "study-nurse-studienkoordinator-in-50-80-hoch-health-st-gallen"
+        ]
+      }
     },
     {
       "id": "hoch-health-aba0a6c67502",

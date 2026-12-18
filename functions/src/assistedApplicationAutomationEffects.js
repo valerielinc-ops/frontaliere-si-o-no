@@ -179,6 +179,7 @@ async function sendAutomationEmail({ db, orderId, effect, flow, nowMs, deps }) {
       locale,
       name: order.applicantName,
       jobUrl: order.jobUrl,
+      orderPageUrl: order.orderPageUrl,
       reviewUrl,
       deadlineAt: flow.deadlineAt,
       held: Boolean(effect.held),

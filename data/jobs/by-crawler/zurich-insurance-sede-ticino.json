@@ -5,11 +5,11 @@
   "jobs": [
     {
       "id": "zurich-insurance-sede-ticino-1380387757",
-      "slug": "senior-graphic-designer-80-100-zurich-insurance-sede-ticino-zurich",
+      "slug": "grafico-senior-80-100-zurich-insurance-zurich-1380387757",
       "slugByLocale": {
         "en": "senior-graphic-designer-80-100-zurich-insurance-sede-ticino-zurich",
-        "it": "senior-graphic-designer-80-100-zurich-insurance-sede-ticino-zurich",
-        "de": "senior-graphic-designer-80-100-zurich-insurance-sede-ticino-zurich",
+        "it": "grafico-senior-80-100-zurich-insurance-zurich-1380387757",
+        "de": "senior-grafikdesigner-80-100-zurich-insurance-zurich-1380387757",
         "fr": "senior-graphic-designer-80-100-zurich-insurance-sede-ticino-zurich"
       },
       "slugDisambiguator": "1380387757",
@@ -75,7 +75,15 @@
       "validThrough": "2027-03-17T02:24:23.883Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T02:24:23.883Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-graphic-designer-80-100-zurich-insurance-sede-ticino-zurich"
+        ],
+        "de": [
+          "senior-graphic-designer-80-100-zurich-insurance-sede-ticino-zurich"
+        ]
+      }
     },
     {
       "id": "zurich-insurance-sede-ticino-1374028457",
@@ -326,7 +334,7 @@
         "de": "werkstudent-financial-reporting-automation-m-w-d-zurich-insurance-sede-ticino-zurich",
         "it": "werkstudent-financial-reporting-automation-m-w-d-zurich-insurance-sede-ticino-zurich",
         "en": "werkstudent-financial-reporting-automation-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "werkstudent-financial-reporting-automation-m-w-d-zurich-insurance-sede-ticino-zurich"
+        "fr": "rapports-financiers-etudiants-et-automatisation-h-f-d-zurich-insurance-zurich-1380090357"
       },
       "slugDisambiguator": "1380090357",
       "company": "Zurich Insurance",
@@ -389,16 +397,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T02:24:23.883Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:24:23.883Z"
+      "firstSeenAt": "2026-12-18T02:24:23.883Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "werkstudent-financial-reporting-automation-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      }
     },
     {
       "id": "zurich-insurance-sede-ticino-1380014957",
-      "slug": "claims-process-manager-business-solution-architect-m-w-d-zurich-insurance-sede-ticino",
+      "slug": "ufficio-dell-ufficio-della-corte-di-giustizia-delle-comunita-europee-m-f-d-zurich-insurance-zurich-1380014957",
       "slugByLocale": {
         "de": "claims-process-manager-business-solution-architect-m-w-d-zurich-insurance-sede-ticino",
-        "it": "claims-process-manager-business-solution-architect-m-w-d-zurich-insurance-sede-ticino",
-        "en": "claims-process-manager-business-solution-architect-m-w-d-zurich-insurance-sede-ticino",
-        "fr": "claims-process-manager-business-solution-architect-m-w-d-zurich-insurance-sede-ticino"
+        "it": "ufficio-dell-ufficio-della-corte-di-giustizia-delle-comunita-europee-m-f-d-zurich-insurance-zurich-1380014957",
+        "en": "the-office-of-the-office-of-the-office-of-the-court-of-justice-of-the-european-communities-m-f-d-zurich-1380014957",
+        "fr": "l-office-de-l-office-de-la-cour-de-justice-des-communautes-europeennes-h-f-d-zurich-insurance-zurich-1380014957"
       },
       "slugDisambiguator": "1380014957",
       "company": "Zurich Insurance",
@@ -463,16 +476,27 @@
       "validThrough": "2027-03-14T02:24:23.883Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T02:24:23.883Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "claims-process-manager-business-solution-architect-m-w-d-zurich-insurance-sede-ticino"
+        ],
+        "en": [
+          "claims-process-manager-business-solution-architect-m-w-d-zurich-insurance-sede-ticino"
+        ],
+        "fr": [
+          "claims-process-manager-business-solution-architect-m-w-d-zurich-insurance-sede-ticino"
+        ]
+      }
     },
     {
       "id": "zurich-insurance-sede-ticino-1379926357",
-      "slug": "head-financial-accounting-reporting-life-m-w-d-zurich-insurance-sede-ticino-zurich",
+      "slug": "responsabile-della-contabilita-finanziaria-e-della-rendicontazione-m-f-d-zurich-insurance-zurich-1379926357",
       "slugByLocale": {
         "de": "head-financial-accounting-reporting-life-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "it": "head-financial-accounting-reporting-life-m-w-d-zurich-insurance-sede-ticino-zurich",
+        "it": "responsabile-della-contabilita-finanziaria-e-della-rendicontazione-m-f-d-zurich-insurance-zurich-1379926357",
         "en": "head-financial-accounting-reporting-life-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "head-financial-accounting-reporting-life-m-w-d-zurich-insurance-sede-ticino-zurich"
+        "fr": "chef-de-la-comptabilite-financiere-et-de-la-gestion-des-rapports-h-f-d-zurich-insurance-zurich-1379926357"
       },
       "slugDisambiguator": "1379926357",
       "company": "Zurich Insurance",
@@ -537,7 +561,15 @@
       "validThrough": "2027-01-25T02:24:23.883Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T02:24:23.883Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "head-financial-accounting-reporting-life-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "head-financial-accounting-reporting-life-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      }
     },
     {
       "id": "zurich-insurance-sede-ticino-1379898957",

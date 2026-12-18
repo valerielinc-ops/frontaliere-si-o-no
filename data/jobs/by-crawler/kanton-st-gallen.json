@@ -6904,8 +6904,8 @@
       "slugByLocale": {
         "de": "lehrperson-deutsch-und-evtl-franzosisch-m-w-d-stv-bis-juli-2027-mit-der-option-auf",
         "it": "lehrperson-deutsch-e-evtl-franzosisch-m-w-d-stv-bis-juli-2027-con-der-option-auf-festanstellung-kanton-st-gallen-wil",
-        "en": "lehrperson-deutsch-und-evtl-franzosisch-m-w-d-stv-bis-juli-2027-mit-der-option-auf",
-        "fr": "lehrperson-deutsch-und-evtl-franzosisch-m-w-d-stv-bis-juli-2027-mit-der-option-auf"
+        "en": "german-teacher-and-possibly-french-m-f-d-substitute-through-july-2027-with-the-option-of-permanent-employment-kanton-st",
+        "fr": "enseignant-e-d-allemand-et-eventuellement-de-francais-h-f-d-remplacement-jusqu-en-juillet-2027-avec-possibilite-d"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -6955,6 +6955,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrperson-deutsch-und-evtl-franzosisch-m-w-d-stv-bis-juli-2027-mit-der-option-auf"
+        ],
+        "en": [
+          "lehrperson-deutsch-und-evtl-franzosisch-m-w-d-stv-bis-juli-2027-mit-der-option-auf"
+        ],
+        "fr": [
+          "lehrperson-deutsch-und-evtl-franzosisch-m-w-d-stv-bis-juli-2027-mit-der-option-auf"
         ]
       },
       "previousSlugs": [
@@ -6984,8 +6990,8 @@
       "slugByLocale": {
         "de": "amtliche-fachassistentin-amtlicher-fachassistenten-schlachttier-und-fleischuntersuchung-w",
         "it": "amtliche-fachassistentin-amtlicher-fachassistenten-schlachttier-e-fleischuntersuchung-m-w-d-kanton-st-gallen",
-        "en": "amtliche-fachassistentin-amtlicher-fachassistenten-schlachttier-und-fleischuntersuchung-w",
-        "fr": "amtliche-fachassistentin-amtlicher-fachassistenten-schlachttier-und-fleischuntersuchung-w"
+        "en": "official-specialist-assistant-for-slaughter-animal-and-meat-inspection-m-f-d-kanton-st-gallen-st-gallen",
+        "fr": "assistant-e-officiel-le-specialise-e-en-inspection-des-animaux-de-boucherie-et-des-viandes-h-f-d-kanton-st-gallen-st"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -7036,6 +7042,12 @@
       "previousSlugsByLocale": {
         "it": [
           "amtliche-fachassistentin-amtlicher-fachassistenten-schlachttier-und-fleischuntersuchung-w"
+        ],
+        "en": [
+          "amtliche-fachassistentin-amtlicher-fachassistenten-schlachttier-und-fleischuntersuchung-w"
+        ],
+        "fr": [
+          "amtliche-fachassistentin-amtlicher-fachassistenten-schlachttier-und-fleischuntersuchung-w"
         ]
       },
       "previousSlugs": [
@@ -7065,8 +7077,8 @@
       "slugByLocale": {
         "de": "lehrperson-fur-das-fach-geographie-kanton-st-gallen-ch",
         "it": "lehrperson-per-das-fach-geographie-kanton-st-gallen-stadt-st-gallen",
-        "en": "lehrperson-fur-das-fach-geographie-kanton-st-gallen-ch",
-        "fr": "lehrperson-fur-das-fach-geographie-kanton-st-gallen-ch"
+        "en": "geography-teacher-kanton-st-gallen-stadt-st-gallen",
+        "fr": "enseignant-e-de-geographie-kanton-st-gallen-stadt-st-gallen"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -7117,6 +7129,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrperson-fur-das-fach-geographie-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "lehrperson-fur-das-fach-geographie-kanton-st-gallen-ch"
+        ],
+        "fr": [
+          "lehrperson-fur-das-fach-geographie-kanton-st-gallen-ch"
         ]
       },
       "previousSlugs": [
@@ -7142,12 +7160,12 @@
     },
     {
       "id": "kanton-st-gallen-38a0482e7b84",
-      "slug": "sachbearbeiter-in-sekretariat-m-w-d-kanton-st-gallen-ch",
+      "slug": "impiegato-a-di-segreteria-m-f-d-kanton-st-gallen-wil-und-oder-niederuzwil",
       "slugByLocale": {
         "de": "sachbearbeiter-in-sekretariat-m-w-d-kanton-st-gallen-ch",
-        "it": "sachbearbeiter-in-sekretariat-m-w-d-kanton-st-gallen-ch",
-        "en": "sachbearbeiter-in-sekretariat-m-w-d-kanton-st-gallen-ch",
-        "fr": "sachbearbeiter-in-sekretariat-m-w-d-kanton-st-gallen-ch"
+        "it": "impiegato-a-di-segreteria-m-f-d-kanton-st-gallen-wil-und-oder-niederuzwil",
+        "en": "secretariat-employee-m-f-d-kanton-st-gallen-wil-und-oder-niederuzwil",
+        "fr": "employe-e-administratif-ve-au-secretariat-h-f-d-kanton-st-gallen-wil-und-oder-niederuzwil"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -7211,16 +7229,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:27:04.094Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:27:04.094Z"
+      "firstSeenAt": "2026-12-17T22:27:04.094Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-sekretariat-m-w-d-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-sekretariat-m-w-d-kanton-st-gallen-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-sekretariat-m-w-d-kanton-st-gallen-ch"
+        ]
+      }
     },
     {
       "id": "kanton-st-gallen-d38518722930",
-      "slug": "technische-r-sachbearbeiter-in-kanton-st-gallen-ch",
+      "slug": "impiegato-a-tecnico-a-kanton-st-gallen-stadt-st-gallen",
       "slugByLocale": {
         "de": "technische-r-sachbearbeiter-in-kanton-st-gallen-ch",
-        "it": "technische-r-sachbearbeiter-in-kanton-st-gallen-ch",
-        "en": "technische-r-sachbearbeiter-in-kanton-st-gallen-ch",
-        "fr": "technische-r-sachbearbeiter-in-kanton-st-gallen-ch"
+        "it": "impiegato-a-tecnico-a-kanton-st-gallen-stadt-st-gallen",
+        "en": "technical-clerk-kanton-st-gallen-stadt-st-gallen",
+        "fr": "gestionnaire-technique-kanton-st-gallen-stadt-st-gallen"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -7284,7 +7313,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:27:02.064Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:27:02.064Z"
+      "firstSeenAt": "2026-12-17T22:27:02.064Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technische-r-sachbearbeiter-in-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "technische-r-sachbearbeiter-in-kanton-st-gallen-ch"
+        ],
+        "fr": [
+          "technische-r-sachbearbeiter-in-kanton-st-gallen-ch"
+        ]
+      }
     },
     {
       "id": "kanton-st-gallen-60c500047004",
@@ -7292,8 +7332,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-interventionseinheit-m-w-d-kanton-st-gallen-ch",
         "it": "collaboratore-trice-interventionseinheit-m-w-d-kanton-st-gallen",
-        "en": "mitarbeiter-in-interventionseinheit-m-w-d-kanton-st-gallen-ch",
-        "fr": "mitarbeiter-in-interventionseinheit-m-w-d-kanton-st-gallen-ch"
+        "en": "intervention-unit-employee-m-f-d-kanton-st-gallen-st-gallen",
+        "fr": "collaborateur-trice-de-l-unite-d-intervention-h-f-d-kanton-st-gallen-st-gallen"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -7343,6 +7383,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-interventionseinheit-m-w-d-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-interventionseinheit-m-w-d-kanton-st-gallen-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-interventionseinheit-m-w-d-kanton-st-gallen-ch"
         ]
       },
