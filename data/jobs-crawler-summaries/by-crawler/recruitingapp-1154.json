@@ -1,12 +1,12 @@
 {
-  "detailCandidates": 12,
+  "detailCandidates": 14,
   "detailGone": 0,
   "detailRejected": 3,
   "key": "recruitingapp-1154",
   "label": "SGKB Bewerbermanagement Stellen",
-  "generatedAt": "2026-12-15T13:21:22.695Z",
+  "generatedAt": "2026-12-18T14:43:33.940Z",
   "total": 0,
-  "discovered": 12,
+  "discovered": 14,
   "parsed": 0,
   "lastFetchOutcome": "selector_miss",
   "fetchReceipt": {
@@ -15,11 +15,31 @@
       "https://recruitingapp-1154.umantis.com/Jobs/1?lang=ger&ContentOnly=&message="
     ],
     "phase": "detail",
-    "pages": 13,
+    "pages": 15,
     "httpStatuses": [
       {
         "status": 200,
         "url": "https://recruitingapp-1154.umantis.com/Jobs/1?lang=ger&ContentOnly=&message="
+      },
+      {
+        "status": 200,
+        "url": "https://recruitingapp-1154.umantis.com/Vacancies/3854/Description/1/Default?"
+      },
+      {
+        "status": 200,
+        "url": "https://recruitingapp-1154.umantis.com/Vacancies/3853/Description/1/Default?"
+      },
+      {
+        "status": 200,
+        "url": "https://recruitingapp-1154.umantis.com/Vacancies/3852/Description/1/Default?"
+      },
+      {
+        "status": 200,
+        "url": "https://recruitingapp-1154.umantis.com/Vacancies/3851/Description/1/Default?"
+      },
+      {
+        "status": 200,
+        "url": "https://recruitingapp-1154.umantis.com/Vacancies/3850/Description/1/Default?"
       },
       {
         "status": 200,
@@ -35,19 +55,7 @@
       },
       {
         "status": 200,
-        "url": "https://recruitingapp-1154.umantis.com/Vacancies/3846/Description/1/Default?"
-      },
-      {
-        "status": 200,
         "url": "https://recruitingapp-1154.umantis.com/Vacancies/3845/Description/1/Default?"
-      },
-      {
-        "status": 200,
-        "url": "https://recruitingapp-1154.umantis.com/Vacancies/3843/Description/1/Default?"
-      },
-      {
-        "status": 200,
-        "url": "https://recruitingapp-1154.umantis.com/Vacancies/3840/Description/1/Default?"
       },
       {
         "status": 200,
@@ -74,7 +82,7 @@
     "listingCompletion": "complete",
     "proxiedBy": [],
     "fetchOutcome": null,
-    "fetchDetail": "[prospector:recruitingapp-1154] detail snapshot incompleto: 3/12 detail page(s) dropped (25% > 15%); refusing partial publication"
+    "fetchDetail": "[prospector:recruitingapp-1154] detail snapshot incompleto: 3/14 detail page(s) dropped (21% > 15%); refusing partial publication"
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
@@ -90,5 +98,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "bae4f91f10574e594b53511279af3c224e4617f4"
 }
