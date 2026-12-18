@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { clickChecked, clickHitTest, typeCaption } from '../scripts/social-robot/lib/flows.mjs';
+import { clickChecked, clickHitTest, ensureInstagramReelOriginalCrop, typeCaption } from '../scripts/social-robot/lib/flows.mjs';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -87,5 +87,60 @@ describe('Instagram caption editor', () => {
     expect(page.keyboard.type.mock.calls).toEqual(endsWithHashtag ? [[caption, { delay: 12 }], [' ']] : [[caption, { delay: 12 }]]);
     expect(page.keyboard.press).not.toHaveBeenCalled();
     expect(title.click).toHaveBeenCalledTimes(Number(suggestionsVisible));
+  });
+});
+
+describe('Instagram Reel crop', () => {
+  it.each([
+    { name: 'Italian Originale', control: 'Seleziona ritaglio', original: 'Originale', expected: ['menu', 'Originale'] },
+    { name: 'English Original', control: 'Select crop', original: 'Original', expected: ['menu', 'Original'] },
+    { name: 'missing control with a vertical preview', expected: [] },
+    { name: '9:16 fallback', control: 'Seleziona ritaglio', expected: ['menu', '9:16'] },
+    { name: 'preview stays square', control: 'Seleziona ritaglio', original: 'Originale', square: true, expected: ['menu', 'Originale'] },
+    { name: 'missing control with a square preview', square: true, expected: [] },
+  ])('$name', async ({ control, original, square, expected }) => {
+    const clicks: string[] = [];
+    let width = control || square ? 680 : 383;
+    let menuOpen = false;
+    const snap = vi.fn(async () => {});
+    const step = { set: vi.fn() };
+    const icon = {};
+    const locator = (label?: string, action?: () => void) => ({
+      count: async () => Number(Boolean(label)),
+      nth: () => ({
+        ...clickableLocator(),
+        isVisible: async () => Boolean(label),
+        click: async () => { if (label) clicks.push(label); action?.(); },
+      }),
+    });
+    const page = {
+      getByRole: (role: string, { name }: { name: RegExp }) => {
+        expect(role).toBe('img');
+        return control && name.test(control) ? icon : null;
+      },
+    };
+    const dialog = {
+      locator: (selector: string) => ({
+        filter: ({ has }: { has: unknown }) => locator(selector === 'button' && has === icon ? 'menu' : undefined, () => { menuOpen = true; }),
+        evaluateAll: (measure: (media: unknown[]) => number | null) => {
+          expect(selector).toBe('video:visible, img:visible');
+          return Promise.resolve(measure([{ tagName: 'VIDEO', getBoundingClientRect: () => ({ width, height: 680 }) }]));
+        },
+      }),
+      getByText: (pattern: RegExp) => {
+        const label = menuOpen ? [original, '9:16'].find((item) => item && pattern.test(item)) : undefined;
+        return locator(label, () => { if (!square) width = 383; });
+      },
+    };
+
+    const result = ensureInstagramReelOriginalCrop({ page, dialog, step, snap, guard: async () => {}, timeout: 0 });
+    if (square) {
+      await expect(result).rejects.toMatchObject({ errorClass: 'crop-not-original', step: 'reel-crop', pressed: false });
+    } else {
+      await expect(result).resolves.toBe('original');
+    }
+    expect(clicks).toEqual(expected);
+    expect(step.set).toHaveBeenCalledWith('reel-crop');
+    expect(snap.mock.calls).toEqual([['reel-crop']]);
   });
 });

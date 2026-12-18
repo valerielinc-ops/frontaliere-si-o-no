@@ -72,6 +72,9 @@ export const RX = Object.freeze({
   // the same aria-label as the visible text (for example: "PostPost").
   igPostMenu: ACCESSIBLE_LABEL_WITH_ICON('Post', 'Beitrag', 'Publication'),
   igReelMenu: ACCESSIBLE_LABEL_WITH_ICON('Reel', 'Reels'),
+  igCropControl: EXACT_TEXT_ONE_OF('Seleziona ritaglio', 'Select crop'),
+  igCropOriginal: EXACT_TEXT_ONE_OF('Originale', 'Original'),
+  igCropVertical: EXACT_TEXT_ONE_OF('9:16'),
   igNext: ANY_OF('Next', 'Avanti', 'Weiter', 'Suivant'),
   igShare: ANY_OF('Share', 'Condividi', 'Teilen', 'Partager'),
   igCaption: /caption|didascalia|bildunterschrift|légende/i,
@@ -152,7 +155,7 @@ export class RobotError extends Error {
   /**
    * @param {'login-required'|'challenge'|'selector-missing'|'ui-loading-timeout'|'upload-unsupported'|
    *   'confirmation-missing'|'download'|'browser'|'interstitial-unknown'|
-   *   'cookie-banner-unreachable'|'account-mismatch'|'ai-label-missing'|'story-rejected'|'story-too-long'|
+   *   'cookie-banner-unreachable'|'account-mismatch'|'ai-label-missing'|'crop-not-original'|'story-rejected'|'story-too-long'|
    *   'story-selection'|'story-facebook-option'|'story-read-failed'|'ai-disclosure-missing'|'unexpected'} errorClass
    * @param {string} message
    * @param {{ step?: string, pressed?: boolean }} [extra]
@@ -1452,6 +1455,54 @@ export async function waitForInstagramReelPreview({ page, step, snap, guard, tim
   }
 }
 
+/** Require a vertical crop before advancing from the Reel preview. */
+export async function ensureInstagramReelOriginalCrop({ page, dialog, step, snap, guard, timeout = DEFAULT_TIMEOUTS.optional }) {
+  step.set('reel-crop');
+  const fail = (message) => new RobotError('crop-not-original', message, { step: 'reel-crop' });
+  const clickOptions = { step, snap, platform: 'instagram' };
+  try {
+    if (!dialog) throw fail('Instagram Reel composer dialog is missing');
+    const control = await findFirst([
+      dialog.locator('button').filter({ has: page.getByRole('img', { name: RX.igCropControl }) }),
+    ], { guard, timeout: 0 });
+    if (control) {
+      await clickChecked(page, control, { ...clickOptions, label: 'Instagram Reel crop control' });
+      const original = await findFirst([dialog.getByText(RX.igCropOriginal)], {
+        guard, timeout: Math.min(timeout, DIALOG_ACTION_LOOKUP_TIMEOUT_MS), interval: 100,
+      });
+      const crop = original || await findFirst([dialog.getByText(RX.igCropVertical)], { guard, timeout: 0 });
+      if (!crop) throw fail('Instagram Reel crop menu offers neither Original nor 9:16');
+      await clickChecked(page, crop, { ...clickOptions, label: 'Instagram Reel vertical crop option' });
+    }
+
+    const deadline = Date.now() + timeout;
+    for (;;) {
+      await guard();
+      const ratio = await dialog.locator('video:visible, img:visible').evaluateAll((media) => {
+        let preview = null;
+        for (const element of media) {
+          const { width, height } = element.getBoundingClientRect();
+          if (width <= 0 || height <= 0) continue;
+          const video = element.tagName === 'VIDEO';
+          if (!preview || (video && !preview.video)
+            || (video === preview.video && width * height > preview.width * preview.height)) {
+            preview = { width, height, video };
+          }
+        }
+        return preview ? preview.height / preview.width : null;
+      });
+      if (ratio >= 1.5) return 'original';
+      if (Date.now() >= deadline) {
+        const measured = ratio === null ? 'unavailable' : ratio.toFixed(2);
+        throw fail(`Instagram Reel preview is not vertical (height/width: ${measured}, crop control: ${control ? 'found' : 'missing'})`);
+      }
+      await sleep(Math.min(100, Math.max(1, deadline - Date.now())));
+    }
+  } finally {
+    await saveInterstitialDiagnostic(snap, 'reel-crop');
+  }
+}
+
 /** Publish one video through Instagram's Reel composer. */
 async function instagramReelFlow({ page, files, caption, video, dryRun, human, snap, startUrl = INSTAGRAM_HOME, aiLabelRequired = false, timeouts = {}, step = stepTracker() }) {
   const t = { ...DEFAULT_TIMEOUTS, ...timeouts };
@@ -1524,6 +1575,8 @@ async function instagramReelFlow({ page, files, caption, video, dryRun, human, s
   // first transition with the bounded upload timeout keeps slow valid uploads
   // alive without allowing the flow to wait indefinitely.
   const firstNext = await waitForInstagramReelPreview({ page, step, snap, guard, timeout: t.upload, dialog: dialogWait.dialog });
+  const crop = await ensureInstagramReelOriginalCrop({ page, dialog: dialogWait.dialog, step, snap, guard, timeout: t.optional });
+  step.set('reel-next-preview');
   await clickChecked(page, firstNext, { step, snap, platform: 'instagram', label: 'Instagram Reel preview next' });
   await human.pause();
 
@@ -1557,7 +1610,7 @@ async function instagramReelFlow({ page, files, caption, video, dryRun, human, s
     throw new RobotError('selector-missing', 'the Instagram Reel Share button stays disabled', { step: 'reel-share-button' });
   }
   await snap('ready-to-publish');
-  if (dryRun) return { status: 'dry-run', step: 'reel-share-button', ...(aiLabel ? { aiLabel } : {}) };
+  if (dryRun) return { status: 'dry-run', step: 'reel-share-button', crop, ...(aiLabel ? { aiLabel } : {}) };
 
   step.set('publish');
   return pressed(async (markPressed) => {
@@ -1573,7 +1626,8 @@ async function instagramReelFlow({ page, files, caption, video, dryRun, human, s
     await snap('confirmed');
     return {
       status: 'published',
-      evidence: aiLabel ? `${evidence}; ${aiLabelEvidence(aiLabel)}` : evidence,
+      evidence: `${evidence}; crop=${crop}${aiLabel ? `; ${aiLabelEvidence(aiLabel)}` : ''}`,
+      crop,
       ...(aiLabel ? { aiLabel, creativeVariant: video?.creativeVariant } : {}),
     };
   });
