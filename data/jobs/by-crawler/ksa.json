@@ -2731,11 +2731,15 @@
       "requirementsByLocale": {},
       "department": "Kantonsspital Aarau AG",
       "previousSlugs": [
-        "fachexpertin-fachexperte-ksa-ch"
+        "fachexpertin-fachexperte-ksa-ch",
+        "fachexpertin-fachexperte-ksa-ch-9zthek"
       ],
       "previousSlugsByLocale": {
         "it": [
           "fachexpertin-fachexperte-ksa-ch"
+        ],
+        "de": [
+          "fachexpertin-fachexperte-ksa-ch-9zthek"
         ]
       },
       "firstSeenAt": "2026-10-30T21:16:26.914Z",
@@ -3904,7 +3908,8 @@
       "department": "Kantonsspital Aarau AG",
       "previousSlugs": [
         "arztsekretar-in-ksa-ch",
-        "arztsekretar-in-kantonsspital-aarau-ksa-aarau"
+        "arztsekretar-in-kantonsspital-aarau-ksa-aarau",
+        "arztsekretar-in-ksa-ch-9ztgs5"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3914,7 +3919,8 @@
           "arztsekretar-in-ksa-ch"
         ],
         "de": [
-          "arztsekretar-in-kantonsspital-aarau-ksa-aarau"
+          "arztsekretar-in-kantonsspital-aarau-ksa-aarau",
+          "arztsekretar-in-ksa-ch-9ztgs5"
         ],
         "fr": [
           "arztsekretar-in-ksa-ch"
@@ -7055,7 +7061,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-chirurgia-dell-infermiera-kantonsspital-aarau-ksa-aarau-55c6cd",
         "en": "dipl-nurse-nurse-specialist-surgery-kantonsspital-aarau-ksa-aarau",
-        "de": "dipl-pflegefachfrau-pflegefachmann-chirurgie-kantonsspital-aarau-ksa-aarau",
+        "de": "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch-9zu87u",
         "fr": "dipl-chirurgie-infirmiere-infirmiere-kantonsspital-aarau-ksa-aarau-55c6cd"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -7102,7 +7108,8 @@
       "department": "Pilot ohne Motivationsbrief",
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch",
-        "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch-9zu87u"
+        "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch-9zu87u",
+        "dipl-pflegefachfrau-pflegefachmann-chirurgie-kantonsspital-aarau-ksa-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7111,7 +7118,7 @@
         ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch",
-          "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch-9zu87u"
+          "dipl-pflegefachfrau-pflegefachmann-chirurgie-kantonsspital-aarau-ksa-aarau"
         ]
       },
       "firstSeenAt": "2026-08-11T22:32:44.726Z",
@@ -9255,7 +9262,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "department": "Kantonsspital Aarau AG",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-assistenzarzt-ksa-ch"

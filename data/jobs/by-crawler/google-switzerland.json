@@ -69,7 +69,6 @@
         ]
       },
       "firstSeenAt": "2026-11-18T09:22:24.242Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 127500,
       "salarySource": "estimated",
@@ -305,16 +304,23 @@
           "8 years of experience working with Large Language Models (LLMs) and building agents."
         ]
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "staff-software-engineer-aai-research-google-switzerland-zurich",
-          "staff-software-ingegnere-aai-ricerca-google-switzerland-zurich"
+          "staff-software-ingegnere-aai-ricerca-google-switzerland-zurich",
+          "staff-software-ingegnere-aai-ricerca-google-switzerland-zurich-c77a589532"
+        ],
+        "de": [
+          "staff-software-engineer-aai-research-google-switzerland-zurich"
+        ],
+        "fr": [
+          "staff-software-engineer-aai-research-google-switzerland-zurich"
         ]
       },
       "previousSlugs": [
         "staff-software-engineer-aai-research-google-switzerland-zurich",
-        "staff-software-ingegnere-aai-ricerca-google-switzerland-zurich"
+        "staff-software-ingegnere-aai-ricerca-google-switzerland-zurich",
+        "staff-software-ingegnere-aai-ricerca-google-switzerland-zurich-c77a589532"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -1347,7 +1353,6 @@
           "2 years of coding experience in one or more general purpose languages."
         ]
       },
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -1366,11 +1371,13 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-10T21:23:53.738Z",
       "previousSlugs": [
-        "security-engineer-red-team-google-switzerland-zurich"
+        "security-engineer-red-team-google-switzerland-zurich",
+        "security-ingegnere-red-team-google-switzerland-zurich-a48aafc8e8"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "security-engineer-red-team-google-switzerland-zurich"
+          "security-engineer-red-team-google-switzerland-zurich",
+          "security-ingegnere-red-team-google-switzerland-zurich-a48aafc8e8"
         ]
       }
     },
@@ -1818,7 +1825,6 @@
           "senior-research-scientist-google-switzerland-zurich": "ZH"
         }
       },
-      "needsRetranslation": true,
       "salaryMin": 121500,
       "salaryMax": 206500,
       "salarySource": "estimated",
