@@ -335,8 +335,7 @@ async function main() {
   const seenKeys = new Set();
   const deduplicated = [];
   for (const job of jobs) {
-    const sourceKey = extractStableJobId(job.url);
-    const key = sourceKey.startsWith('url:') ? '' : sourceKey;
+    const key = extractStableJobId(job.url);
     if (key && seenKeys.has(key)) continue;
     if (key) seenKeys.add(key);
     deduplicated.push(job);

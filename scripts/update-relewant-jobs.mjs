@@ -304,7 +304,7 @@ async function main() {
   const seenKeys = new Set();
   const deduplicated = [];
   for (const job of swissJobs) {
-    const key = String(job.id || '').trim();
+    const key = String(job.id ?? '').trim() || extractStableJobId(job.url);
     if (key && seenKeys.has(key)) continue;
     if (key) seenKeys.add(key);
     deduplicated.push(job);
