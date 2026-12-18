@@ -16,7 +16,9 @@ function setup({ pageUrl = url, frameUrl = pageUrl }: { pageUrl?: string; frameU
   const iframe = parentWindow.document.querySelector('iframe')!;
   iframe.src = frameUrl;
   const window = iframe.contentWindow!;
-  window.document.body.innerHTML = '<form data-aa-id="form-1"><button type="button" data-aa-id="button-1">Continue</button></form>';
+  window.document.open();
+  window.document.write('<form data-aa-id="form-1"><button type="button" data-aa-id="button-1">Continue</button></form>');
+  window.document.close();
   const form = window.document.querySelector('form')!;
   const button = window.document.querySelector('button')!;
   const acknowledgements: Array<Record<string, unknown>> = [];
