@@ -182,18 +182,19 @@ function extractEqeVacancyLocation(html = '', recordTitle = '') {
 }
 
 /**
- * Read the first paragraph after an exact heading in a detail page.
+ * Read a configured workplace label from a detail page.
  *
  * Some employer pages include both the vacancy's workplace and the company's
  * head office in their structured data and footer. A spec may name the exact
- * heading for the per-vacancy workplace, so that label can be preferred over
- * unrelated company addresses.
+ * heading or metadata key for the per-vacancy workplace, so that label can be
+ * preferred over unrelated company addresses.
  *
  * @param {string} html
  * @param {string} label
+ * @param {string} metadataClass Exact wrapper class token that opts into labelled metadata extraction
  * @returns {string}
  */
-export function extractLabelledDetailValue(html = '', label = '') {
+export function extractLabelledDetailValue(html = '', label = '', metadataClass = '') {
   const wanted = normalizedLabel(label);
   if (!wanted) return '';
   const source = String(html || '');
@@ -208,7 +209,56 @@ export function extractLabelledDetailValue(html = '', label = '') {
     const value = paragraph ? textOf(paragraph[1].replace(/&nbsp;/gi, ' ')) : '';
     if (value) return value;
   }
-  return '';
+
+  const metadataClassToken = String(metadataClass || '').trim();
+  if (!metadataClassToken || /\s/u.test(metadataClassToken)) return '';
+
+  // Some source pages render labelled metadata as adjacent child divs rather
+  // than headings and paragraphs. Restrict this fallback to an explicit
+  // configured wrapper class and an exact configured label so generic page
+  // chrome called "Location" cannot become vacancy evidence.
+  const distinctValues = new Map();
+  for (const opening of scanMarkupStartTags(source, 'div')) {
+    if (!readAttr(opening.raw, 'class').split(/\s+/u).includes(metadataClassToken)) continue;
+    const container = extractBalancedTagBlockWithStatus(
+      source.slice(opening.end),
+      'div',
+      Math.max(1, source.length - opening.end),
+    );
+    if (!container.complete) continue;
+    const children = directDivChildren(container.html);
+    for (let index = 0; index + 1 < children.length; index += 1) {
+      if (normalizedLabel(children[index]) !== wanted) continue;
+      const value = textOf(children[index + 1].replace(/&nbsp;/gi, ' '))
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (value) distinctValues.set(normalizedLabel(value), value);
+    }
+  }
+  return distinctValues.size === 1 ? [...distinctValues.values()][0] : '';
+}
+
+function directDivChildren(html = '') {
+  const source = String(html || '');
+  const children = [];
+  let cursor = 0;
+  while (cursor < source.length) {
+    const opening = /^\s*<div\b[^>]*>/iu.exec(source.slice(cursor));
+    if (!opening) return source.slice(cursor).trim() ? [] : children;
+    const contentStart = cursor + opening[0].length;
+    const child = extractBalancedTagBlockWithStatus(
+      source.slice(contentStart),
+      'div',
+      Math.max(1, source.length - contentStart),
+    );
+    if (!child.complete) return [];
+    const closingStart = contentStart + child.html.length;
+    const closing = /^<\/div\s*>/iu.exec(source.slice(closingStart));
+    if (!closing) return [];
+    children.push(child.html);
+    cursor = closingStart + closing[0].length;
+  }
+  return children;
 }
 
 function reviewedLocationCantonOverride(spec, value) {
@@ -331,7 +381,7 @@ function normalizeSourcePostalLocation(detail, spec) {
 }
 
 /**
- * @param {{ platform?: string, companyKey?: string, detailPostalCodeLocation?: boolean, detailLocationLabel?: string }} spec
+ * @param {{ platform?: string, companyKey?: string, detailPostalCodeLocation?: boolean, detailLocationLabel?: string, detailLocationMetadataClass?: string }} spec
  * @param {string} html
  * @param {string} url
  * @param {{ detailExtractor?: (html: string, url: string, opts?: { recordUrl?: string, recordTitle?: string }) => any, recordUrl?: string, recordTitle?: string }} [opts]
@@ -412,7 +462,11 @@ export function extractRuntimeDetailFields(spec, html, url, opts = {}) {
   const labelledLocation = (spec?.platform === 'yousty.ch'
     || spec?.companyKey === EQE_COMPANY_KEY)
     ? ''
-    : extractLabelledDetailValue(html, spec?.detailLocationLabel);
+    : extractLabelledDetailValue(
+      html,
+      spec?.detailLocationLabel,
+      spec?.detailLocationMetadataClass,
+    );
   if (labelledLocation) {
     // The named source heading describes the vacancy's workplace. Replace the
     // page-wide address candidates so a company address in JSON-LD/footer
