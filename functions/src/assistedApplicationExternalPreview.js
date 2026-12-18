@@ -252,7 +252,8 @@ export async function handlePreviewExternalPosting(req, deps = {}) {
       let generator = generate;
       if (!generator) generator = (await import('./geminiGenerate.js')).generateServerText;
       const read = await readPostingWithModel({ pageText, url: finalUrl, generate: generator });
-      if (!read || read.kind === 'other') return rejected('unreadable');
+      if (!read) return rejected('unreadable');
+      if (read.kind === 'other') return rejected('not_a_posting');
       if (read.kind === 'list') return rejected('list_page');
       if (read.closed) return rejected('closed');
       fields = { title: read.title, company: read.company, location: read.location, country: read.country, validThrough: '' };

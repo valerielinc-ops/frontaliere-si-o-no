@@ -292,8 +292,8 @@ export async function readPostingWithModel({ pageText, url, generate }) {
     return null;
   }
   const answer = response?.body?.ok ? jsonObjectOf(response.body.text) : null;
-  if (!answer) return null;
-  const kind = ['posting', 'list', 'other'].includes(answer.kind) ? answer.kind : 'other';
+  if (!answer || !['posting', 'list', 'other'].includes(answer.kind)) return null;
+  const { kind } = answer;
   const title = cleanText(answer.title, 300);
   const company = cleanText(answer.company, 200);
   const location = cleanText(answer.location, 200);

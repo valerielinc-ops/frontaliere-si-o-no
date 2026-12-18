@@ -1012,6 +1012,7 @@ const enCore: Record<string, string> = {
  'jobBoard.pasteLink.reason.unreadable': 'We cannot read this posting. Try again with the link of the posting page.',
  'jobBoard.pasteLink.reason.closed': 'The posting appears to be closed or no longer available.',
  'jobBoard.pasteLink.reason.list_page': 'This is a page with several postings. Open the one you want and paste its link.',
+ 'jobBoard.pasteLink.reason.not_a_posting': 'This page describes a profession or company, not a job posting. Open the posting you’re interested in and paste its link.',
  'jobBoard.pasteLink.reason.not_switzerland': 'The posting is not for a job in Switzerland.',
  'jobBoard.pasteLink.reason.country_unknown': 'We cannot verify that the job is in Switzerland.',
  'jobBoard.pasteLink.reason.already_applied': 'You have already applied to this posting with us.',
