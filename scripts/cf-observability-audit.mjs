@@ -609,10 +609,10 @@ function telemetryBytesRead(json) {
   return Number.isSafeInteger(bytes) && bytes >= 0 ? bytes : null;
 }
 
-function safeTelemetryError({ queryId, phase, attempt, status, retryAfterMs, bytesRead }) {
+function safeTelemetryError({ queryId, phase, attempt, status, retryAfterMs, bytesRead, failureKind }) {
   return Object.assign(
-    new Error(`Workers Observability query failed (${phase}; ${status ?? 'network'})`),
-    { name: 'WorkersTelemetryQueryError', status, retryAfterMs, bytesRead, queryId, phase, attempt },
+    new Error(`Workers Observability query failed (${phase}; ${failureKind}; ${status ?? 'network'})`),
+    { name: 'WorkersTelemetryQueryError', status, retryAfterMs, bytesRead, queryId, phase, attempt, failureKind },
   );
 }
 
@@ -705,8 +705,8 @@ export async function queryWorkersTelemetry(body, options = {}) {
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     const remainingMs = deadlineAt - nowImpl();
     if (remainingMs <= 0) {
-      const error = safeTelemetryError({ queryId, phase, attempt, status: 'deadline', retryAfterMs: null, bytesRead: null });
-      logger({ queryId, phase, attempt, status: 'deadline', retryAfterMs: null, bytesRead: null });
+      const error = safeTelemetryError({ queryId, phase, attempt, status: 'deadline', retryAfterMs: null, bytesRead: null, failureKind: 'deadline' });
+      logger({ queryId, phase, attempt, status: 'deadline', retryAfterMs: null, bytesRead: null, failureKind: 'deadline' });
       throw error;
     }
     const timeoutMs = Math.max(1, Math.min(attemptTimeoutMs, remainingMs));
@@ -733,11 +733,17 @@ export async function queryWorkersTelemetry(body, options = {}) {
       });
       if (response.ok && json && json.success !== false) return json.result;
 
-      failure = safeTelemetryError({ queryId, phase, attempt, status: status ?? 'invalid-response', retryAfterMs, bytesRead });
+      failure = safeTelemetryError({
+        queryId, phase, attempt, status: status ?? 'invalid-response', retryAfterMs, bytesRead,
+        failureKind: status === 429 || (status !== null && status >= 500) ? 'transient-http' : 'http',
+      });
       retryable = status === 429 || (status !== null && status >= 500 && status <= 599);
     } catch (error) {
       const responseStatus = Number.isInteger(error?.responseStatus) ? error.responseStatus : null;
       status = responseStatus ?? (error?.name === 'TimeoutError' ? 'timeout' : 'network');
+      const failureKind = error?.name === 'TimeoutError'
+        ? 'timeout'
+        : responseStatus !== null ? 'response-body' : 'network';
       retryAfterMs = parseRetryAfterMs(error?.retryAfterHeader, {
         nowMs: nowImpl(),
         capMs: Number.MAX_SAFE_INTEGER,
@@ -745,10 +751,11 @@ export async function queryWorkersTelemetry(body, options = {}) {
       retryable = isTransientTelemetryFailure(error)
         || responseStatus === 429
         || (responseStatus !== null && responseStatus >= 500 && responseStatus <= 599);
-      failure = safeTelemetryError({ queryId, phase, attempt, status, retryAfterMs, bytesRead: null });
+      failure = safeTelemetryError({ queryId, phase, attempt, status, retryAfterMs, bytesRead: null, failureKind });
+      failure.failureKind = failureKind;
     }
 
-    logger({ queryId, phase, attempt, status: status ?? 'invalid-response', retryAfterMs, bytesRead });
+    logger({ queryId, phase, attempt, status: status ?? 'invalid-response', retryAfterMs, bytesRead, failureKind: failure.failureKind });
     if (!retryable || attempt === maxAttempts) throw failure;
 
     const backoffMs = Math.min(1000 * (2 ** (attempt - 1)), 30_000);
@@ -757,7 +764,9 @@ export async function queryWorkersTelemetry(body, options = {}) {
     if (delayMs >= retryBudgetMs) throw failure;
     if (delayMs > 0) await sleepImpl(delayMs);
   }
-  throw safeTelemetryError({ queryId, phase, attempt: maxAttempts, status: 'exhausted', retryAfterMs: null, bytesRead: null });
+  throw safeTelemetryError({
+    queryId, phase, attempt: maxAttempts, status: 'exhausted', retryAfterMs: null, bytesRead: null, failureKind: 'exhausted',
+  });
 }
 
 function logSamplingRate(value) {

@@ -452,7 +452,7 @@ describe('Workers Observability query transport', () => {
     expect(delays).toEqual([2_000]);
     expect(logs).toEqual([{
       queryId: 'safe-query-1', phase: 'calculations', attempt: 1, status: 429,
-      retryAfterMs: 2_000, bytesRead: 456,
+      retryAfterMs: 2_000, bytesRead: 456, failureKind: 'transient-http',
     }]);
   });
 
@@ -540,11 +540,12 @@ describe('Workers Observability query transport', () => {
         return { ok: true, status: 200, headers: { get: () => null }, text: () => new Promise<string>(() => {}) };
       },
     }).catch((caught) => caught as Error & { status?: unknown });
-    expect(error).toMatchObject({ name: 'WorkersTelemetryQueryError', status: 'timeout' });
+    expect(error).toMatchObject({ name: 'WorkersTelemetryQueryError', status: 200, failureKind: 'timeout' });
     expect(requestSignal?.aborted).toBe(true);
     expect(JSON.stringify(logs)).not.toContain('secret-token');
     expect(JSON.stringify(logs)).not.toContain('private response');
     expect(JSON.stringify(logs)).toContain('diagnostic-query');
+    expect(logs[0]).toMatchObject({ status: 200, failureKind: 'timeout' });
   });
 
   it('preserves a 429 Retry-After received before a response-body timeout', async () => {
@@ -580,6 +581,7 @@ describe('Workers Observability query transport', () => {
       queryId: 'rate-limit-body-timeout',
       status: 429,
       retryAfterMs: 60_000,
+      failureKind: 'timeout',
     });
   });
 });
