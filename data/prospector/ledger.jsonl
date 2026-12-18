@@ -97905,3 +97905,4 @@
 {"eventType":"candidate_transition","key":"vicollective@zurich","from":"promoting","to":"awaiting_first_crawl","at":"2026-12-18T13:18:28.073Z","runId":"50269028777","runAttempt":1,"phase":"promote","eventId":"456160a99895654e0f1e5cf5"}
 {"eventType":"candidate_attempt","key":"provia-executive@spreitenbach","status":"awaiting_first_crawl","outcome":"updated","at":"2026-12-18T13:18:28.101Z","runId":"50269028777","runAttempt":1,"phase":"promote","eventId":"ed6f7dd61748ee35b3796fcd"}
 {"eventType":"candidate_attempt","key":"vicollective@zurich","status":"awaiting_first_crawl","outcome":"updated","at":"2026-12-18T13:18:28.101Z","runId":"50269028777","runAttempt":1,"phase":"promote","eventId":"356598af1d9b917f78846a63"}
+{"eventType":"candidate_transition","key":"formacomm@lausanne","from":"promoted","to":"promoting","at":"2026-12-18T13:19:00.755Z","runId":"50269028777","runAttempt":1,"phase":"promote","eventId":"77870d9e4314b81437dd2f99"}
