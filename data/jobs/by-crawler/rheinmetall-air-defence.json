@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rheinmetall-air-defence",
-  "assembledAt": "2026-12-16T23:14:38.989Z",
-  "runId": "179745482329957580",
+  "assembledAt": "2026-12-18T01:30:02.917Z",
+  "runId": "179754131029959021",
   "jobs": [
     {
       "id": "rheinmetall-air-defence-0a82d3d92ef4",
@@ -33,7 +33,7 @@
       "url": "https://www.rheinmetall.com/en/job/head_of_engineering_capabilities_and_delivery__m_w_d_/1248077",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:29.378Z",
+      "crawledAt": "2026-12-18T01:25:50.173Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -106,7 +106,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T23:11:29.378Z",
+      "validThrough": "2027-03-14T01:25:50.173Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 1
     },
@@ -140,7 +140,7 @@
       "url": "https://www.rheinmetall.com/en/job/systemtechniker_erprobungszentrum__m_w_d_/1245803",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:29.077Z",
+      "crawledAt": "2026-12-18T01:25:49.924Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Studen",
       "postalCode": "8845",
@@ -217,7 +217,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T23:11:29.077Z",
+      "validThrough": "2027-03-09T01:25:49.924Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -309,7 +309,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T23:11:28.757Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-18T01:25:54.214Z"
     },
     {
       "id": "rheinmetall-air-defence-524a7c60caef",
@@ -341,7 +343,7 @@
       "url": "https://www.rheinmetall.com/en/job/produktionsplaner_projektgeschaeft__m_w_d_/1223825",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:28.438Z",
+      "crawledAt": "2026-12-18T01:25:49.696Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -392,7 +394,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T23:11:28.438Z",
+      "validThrough": "2027-02-16T01:25:49.696Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -481,7 +483,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T23:11:28.080Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-18T01:25:54.214Z"
     },
     {
       "id": "rheinmetall-air-defence-5f93ad16ea13",
@@ -513,7 +517,7 @@
       "url": "https://www.rheinmetall.com/en/job/systemingenieur_airburst_system__m_w_d_/1225274",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:27.757Z",
+      "crawledAt": "2026-12-18T01:25:49.491Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -563,7 +567,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T23:11:27.757Z",
+      "validThrough": "2027-02-17T01:25:49.491Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -596,7 +600,7 @@
       "url": "https://www.rheinmetall.com/en/job/elektroingenieur_airburst_system__m_w_d_/1225271",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:27.466Z",
+      "crawledAt": "2026-12-18T01:25:49.219Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -649,7 +653,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T23:11:27.466Z",
+      "validThrough": "2027-02-17T01:25:49.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -682,7 +686,7 @@
       "url": "https://www.rheinmetall.com/en/job/aoi_supporter__m_w_d_/1189859",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:27.098Z",
+      "crawledAt": "2026-12-18T01:25:52.437Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -732,7 +736,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:27.098Z",
+      "validThrough": "2027-01-17T01:25:52.437Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -765,7 +769,7 @@
       "url": "https://www.rheinmetall.com/en/job/specialist_health___safety__hs____asgs__m_w_d_/1191344",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:26.789Z",
+      "crawledAt": "2026-12-18T01:25:52.229Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -806,7 +810,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:26.789Z",
+      "validThrough": "2027-01-17T01:25:52.229Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 1
     },
@@ -840,7 +844,7 @@
       "url": "https://www.rheinmetall.com/en/job/senior_project_manager_air_defence__m_w_d_/1163741",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:26.424Z",
+      "crawledAt": "2026-12-18T01:25:48.062Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -879,7 +883,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:26.424Z",
+      "validThrough": "2027-01-17T01:25:48.062Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -912,7 +916,7 @@
       "url": "https://www.rheinmetall.com/en/job/training_system_engineer__m_w_d_/1162373",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:26.103Z",
+      "crawledAt": "2026-12-18T01:25:51.825Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -951,7 +955,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:26.103Z",
+      "validThrough": "2027-01-17T01:25:51.825Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1055,7 +1059,9 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-15T23:11:25.776Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-18T01:25:54.214Z"
     },
     {
       "id": "rheinmetall-air-defence-e771c6f8c5d4",
@@ -1138,7 +1144,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-15T23:11:25.417Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-18T01:25:54.214Z"
     },
     {
       "id": "rheinmetall-air-defence-90223aefd051",
@@ -1170,7 +1178,7 @@
       "url": "https://www.rheinmetall.com/en/job/elektroingenieur_effektoren__m_w_d_/1154063",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:25.118Z",
+      "crawledAt": "2026-12-18T01:25:51.591Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1244,7 +1252,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:25.118Z",
+      "validThrough": "2027-01-17T01:25:51.591Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1277,7 +1285,7 @@
       "url": "https://www.rheinmetall.com/en/job/praktikant_engineering__m_w_d_/1138763",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:24.690Z",
+      "crawledAt": "2026-12-18T01:25:47.368Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1343,7 +1351,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:24.690Z",
+      "validThrough": "2027-01-17T01:25:47.368Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1376,7 +1384,7 @@
       "url": "https://www.rheinmetall.com/en/job/supplier_quality_coordinator__m_w_d_/1140278",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:24.270Z",
+      "crawledAt": "2026-12-18T01:25:47.627Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1457,7 +1465,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:24.270Z",
+      "validThrough": "2027-01-17T01:25:47.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1490,7 +1498,7 @@
       "url": "https://www.rheinmetall.com/en/job/sales_manager_mittlerer_osten__m_w_d_/1109369",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:23.902Z",
+      "crawledAt": "2026-12-18T01:25:46.906Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1573,7 +1581,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:23.902Z",
+      "validThrough": "2027-01-17T01:25:46.906Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1606,7 +1614,7 @@
       "url": "https://www.rheinmetall.com/en/job/senior_systems_engineer_missile_systems__m_w_d_/1106909",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:23.578Z",
+      "crawledAt": "2026-12-18T01:25:46.631Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1686,7 +1694,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:23.578Z",
+      "validThrough": "2027-01-17T01:25:46.631Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 1
     },
@@ -1720,7 +1728,7 @@
       "url": "https://www.rheinmetall.com/en/job/prozessplaner___avor_elektronische_baugruppen_und_systeme__m_w_d_/1056440",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:23.283Z",
+      "crawledAt": "2026-12-18T01:25:45.837Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1769,7 +1777,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:23.283Z",
+      "validThrough": "2027-01-17T01:25:45.837Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1802,7 +1810,7 @@
       "url": "https://www.rheinmetall.com/en/job/technischer_projektleiter_stationaere_systeme__m_w_d_/1058741",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:22.973Z",
+      "crawledAt": "2026-12-18T01:25:46.082Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1860,7 +1868,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:22.973Z",
+      "validThrough": "2027-01-17T01:25:46.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1893,7 +1901,7 @@
       "url": "https://www.rheinmetall.com/en/job/systemtechniker_flugabwehr_im_aussendienst__m_w_d_/1029095",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:22.664Z",
+      "crawledAt": "2026-12-18T01:25:51.065Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1957,7 +1965,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:22.664Z",
+      "validThrough": "2027-01-17T01:25:51.065Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1990,7 +1998,7 @@
       "url": "https://www.rheinmetall.com/en/job/praktikant_betriebsmittelverwaltung__m_w_d_/983597",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:22.347Z",
+      "crawledAt": "2026-12-18T01:25:50.607Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2065,7 +2073,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:22.347Z",
+      "validThrough": "2027-01-17T01:25:50.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2098,7 +2106,7 @@
       "url": "https://www.rheinmetall.com/en/job/mitarbeiter_qualitaetssicherung_wareneingang__m_w_d_/971699",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:21.998Z",
+      "crawledAt": "2026-12-18T01:25:50.406Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2211,7 +2219,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:21.998Z",
+      "validThrough": "2027-01-17T01:25:50.406Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2244,7 +2252,7 @@
       "url": "https://www.rheinmetall.com/en/job/senior_project_manager__m_w_d_/1230407",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:21.617Z",
+      "crawledAt": "2026-12-18T01:25:53.692Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2283,7 +2291,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T23:11:21.617Z",
+      "validThrough": "2027-02-23T01:25:53.692Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2316,7 +2324,7 @@
       "url": "https://www.rheinmetall.com/en/job/technischer_sachbearbeiter_elektronikprojekte__m_w_d_/1234553",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:21.316Z",
+      "crawledAt": "2026-12-18T01:25:53.895Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2369,7 +2377,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-27T23:11:21.316Z",
+      "validThrough": "2027-02-28T01:25:53.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2402,7 +2410,7 @@
       "url": "https://www.rheinmetall.com/en/job/monteur_serienbaugruppen__m_w_d_/1241654",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:21.016Z",
+      "crawledAt": "2026-12-18T01:25:53.321Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2453,7 +2461,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:11:21.016Z",
+      "validThrough": "2027-03-04T01:25:53.321Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2486,7 +2494,7 @@
       "url": "https://www.rheinmetall.com/en/job/projektleiter_global_operations__m_w_d_/1240379",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:20.649Z",
+      "crawledAt": "2026-12-18T01:25:53.505Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2539,7 +2547,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T23:11:20.649Z",
+      "validThrough": "2027-03-03T01:25:53.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2572,7 +2580,7 @@
       "url": "https://www.rheinmetall.com/en/job/produktionstechniker_industrialisierung__m_w_d_/1213379",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:20.341Z",
+      "crawledAt": "2026-12-18T01:25:52.887Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2628,7 +2636,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-06T23:11:20.341Z",
+      "validThrough": "2027-02-07T01:25:52.887Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2661,7 +2669,7 @@
       "url": "https://www.rheinmetall.com/en/job/messtechniker_als_pruefplaner__m_w_d_/1213376",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:19.948Z",
+      "crawledAt": "2026-12-18T01:25:52.674Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2746,7 +2754,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-06T23:11:19.948Z",
+      "validThrough": "2027-02-07T01:25:52.674Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2779,7 +2787,7 @@
       "url": "https://www.rheinmetall.com/en/job/sales_manager_europa__m_w_d_/1211882",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:19.614Z",
+      "crawledAt": "2026-12-18T01:25:53.089Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2834,7 +2842,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T23:11:19.614Z",
+      "validThrough": "2027-02-04T01:25:53.089Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2867,7 +2875,7 @@
       "url": "https://www.rheinmetall.com/en/job/projekt_und_prozessmanager_logistik__m_w_d_/1207300",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:19.292Z",
+      "crawledAt": "2026-12-18T01:25:49.002Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2922,7 +2930,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T23:11:19.292Z",
+      "validThrough": "2027-01-31T01:25:49.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2955,7 +2963,7 @@
       "url": "https://www.rheinmetall.com/en/job/sachbearbeiter_import___export__m_w_d_/1207297",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:19.272Z",
+      "crawledAt": "2026-12-18T01:25:48.762Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -3005,7 +3013,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T23:11:19.272Z",
+      "validThrough": "2027-01-31T01:25:48.762Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3086,7 +3094,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-15T23:11:18.903Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-18T01:25:54.214Z"
     },
     {
       "id": "rheinmetall-air-defence-fc13970fedad",
@@ -3118,7 +3128,7 @@
       "url": "https://www.rheinmetall.com/en/job/fachspezialist_betriebsmittelverwaltung__m_w_d_/1171967",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:18.607Z",
+      "crawledAt": "2026-12-18T01:25:48.512Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -3165,7 +3175,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:18.607Z",
+      "validThrough": "2027-01-17T01:25:48.512Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3198,7 +3208,7 @@
       "url": "https://www.rheinmetall.com/en/job/sap_hcm_specialist__m_w_d_/1171910",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:18.303Z",
+      "crawledAt": "2026-12-18T01:25:48.303Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -3245,7 +3255,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:18.303Z",
+      "validThrough": "2027-01-17T01:25:48.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3278,7 +3288,7 @@
       "url": "https://www.rheinmetall.com/en/job/atlassian_expert__m_w_d_/1174904",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:17.907Z",
+      "crawledAt": "2026-12-18T01:25:47.871Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -3333,7 +3343,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:17.907Z",
+      "validThrough": "2027-01-17T01:25:47.871Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3366,7 +3376,7 @@
       "url": "https://www.rheinmetall.com/en/job/elektroingenieur_control_nodes_und_sensor_systeme__m_w_d_/1187069",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:17.549Z",
+      "crawledAt": "2026-12-18T01:25:52.034Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -3428,7 +3438,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:17.549Z",
+      "validThrough": "2027-01-17T01:25:52.034Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3461,7 +3471,7 @@
       "url": "https://www.rheinmetall.com/en/job/senior_payroll_specialist_100___m_w_d__befristet_bis_30_06_2028/1086158",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:17.095Z",
+      "crawledAt": "2026-12-18T01:25:47.118Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -3545,7 +3555,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:17.095Z",
+      "validThrough": "2027-01-17T01:25:47.118Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3578,7 +3588,7 @@
       "url": "https://www.rheinmetall.com/en/job/elektroniker___prueffeldtechniker__m_w_d_/1083524",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:16.703Z",
+      "crawledAt": "2026-12-18T01:25:51.318Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -3625,7 +3635,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:16.703Z",
+      "validThrough": "2027-01-17T01:25:51.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3658,7 +3668,7 @@
       "url": "https://www.rheinmetall.com/en/job/werkstoffspezialist_im_bereich_waermebehandlung__m_w_d_/1046684",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:16.272Z",
+      "crawledAt": "2026-12-18T01:25:46.326Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -3705,7 +3715,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:16.272Z",
+      "validThrough": "2027-01-17T01:25:46.326Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3738,7 +3748,7 @@
       "url": "https://www.rheinmetall.com/en/job/technischer_einsatzleiter_air_defence_erprobung___demonstration__m_w_d_/1045055",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:15.860Z",
+      "crawledAt": "2026-12-18T01:25:45.571Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -3840,7 +3850,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:15.860Z",
+      "validThrough": "2027-01-17T01:25:45.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3873,7 +3883,7 @@
       "url": "https://www.rheinmetall.com/en/job/elektrotechniker_takt_inbetriebnahme_flugabwehrsysteme__m_w_d_/1052072",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:15.564Z",
+      "crawledAt": "2026-12-18T01:25:45.312Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -3960,7 +3970,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:15.564Z",
+      "validThrough": "2027-01-17T01:25:45.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3993,7 +4003,7 @@
       "url": "https://www.rheinmetall.com/en/job/schlosser__m_w_d_/1006130",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:15.145Z",
+      "crawledAt": "2026-12-18T01:25:45.065Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -4040,7 +4050,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:15.145Z",
+      "validThrough": "2027-01-17T01:25:45.065Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4073,7 +4083,7 @@
       "url": "https://www.rheinmetall.com/en/job/geschuetzmechaniker__m_w_d_/1002710",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:14.752Z",
+      "crawledAt": "2026-12-18T01:25:44.827Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Studen",
       "postalCode": "8845",
@@ -4120,7 +4130,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:14.752Z",
+      "validThrough": "2027-01-17T01:25:44.827Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4153,7 +4163,7 @@
       "url": "https://www.rheinmetall.com/en/job/laborant_metallurgie_werkstoffspezialist__m_w_d_/1004933",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:14.255Z",
+      "crawledAt": "2026-12-18T01:25:44.581Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -4228,7 +4238,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:14.255Z",
+      "validThrough": "2027-01-17T01:25:44.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4261,7 +4271,7 @@
       "url": "https://www.rheinmetall.com/en/job/senior_softwareentwickler_fuehrungssysteme__m_w_d_/994214",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:13.892Z",
+      "crawledAt": "2026-12-18T01:25:50.872Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -4329,7 +4339,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:13.892Z",
+      "validThrough": "2027-01-17T01:25:50.872Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4362,7 +4372,7 @@
       "url": "https://www.rheinmetall.com/en/job/rams_manager__m_w_d_/1009352",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:13.553Z",
+      "crawledAt": "2026-12-18T01:25:44.324Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -4427,7 +4437,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:13.553Z",
+      "validThrough": "2027-01-17T01:25:44.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4460,7 +4470,7 @@
       "url": "https://www.rheinmetall.com/en/job/elektrotechniker_inbetriebnahme_flugabwehrsysteme__m_w_d_/888857",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:13.193Z",
+      "crawledAt": "2026-12-18T01:25:44.104Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -4546,7 +4556,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:13.193Z",
+      "validThrough": "2027-01-17T01:25:44.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4579,7 +4589,7 @@
       "url": "https://www.rheinmetall.com/en/job/mitarbeiter_qualitaetssicherung_elektronik__m_w_d_/945788",
       "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-16T23:11:12.800Z",
+      "crawledAt": "2026-12-18T01:25:43.821Z",
       "companyDomain": "rheinmetall.com",
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -4659,8 +4669,81 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-15T23:11:12.800Z",
+      "validThrough": "2027-01-17T01:25:43.821Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rheinmetall-air-defence-c4bb8a4ea8fe",
+      "slug": "offer-order-processing-manager-repairs-m-w-d-rheinmetall-air-defence-ag-zurich",
+      "slugByLocale": {
+        "de": "offer-order-processing-manager-repairs-m-w-d-rheinmetall-air-defence-ag-zurich",
+        "it": "offer-order-processing-manager-repairs-m-w-d-rheinmetall-air-defence-ag-zurich",
+        "en": "offer-order-processing-manager-repairs-m-w-d-rheinmetall-air-defence-ag-zurich",
+        "fr": "offer-order-processing-manager-repairs-m-w-d-rheinmetall-air-defence-ag-zurich"
+      },
+      "company": "Rheinmetall Air Defence AG",
+      "companyKey": "rheinmetall-air-defence",
+      "title": "Offer & Order Processing Manager Repairs (m/w/d)",
+      "titleByLocale": {
+        "de": "Offer & Order Processing Manager Repairs (m/w/d)",
+        "it": "Offer & Order Processing Manager Repairs (m/w/d)",
+        "en": "Offer & Order Processing Manager Repairs (m/w/d)",
+        "fr": "Offer & Order Processing Manager Repairs (m/w/d)"
+      },
+      "description": "WOFÜR WIR SIE SUCHEN\n• Erarbeitung kundenspezifischer Reparaturangebote und Preislisten\n• Bearbeitung von Offerten, inklusive Preisfindung, Preisbildung und Preisanalyse\n• Abwicklung von Kundenaufträgen: von Auftragseingang bis Rechnungsstellung\n• Organisation, Terminierung und Überwachung der Aufträge\n• Gewährleistung des Informations- und Kommunikationsflusses sowie regelmässige Teilnahme an Koordinationssitzungen\n• Vorbereitung von Materialabnahmen WAS SIE MITBRINGEN SOLLTEN\n• Abgeschlossene technische Berufsausbildung mit kaufmännischer Weiterbildung oder vergleichbar\n• Einschlägige Berufserfahrung im technischen Umfeld von Vorteil\n• Gute Anwenderkenntnisse in dem SAP-Modul SD sowie in MS Word und MS Access\n• Ausgeprägte Eigenverantwortung und Kundenorientierung\n• Sehr gute Deutsch- und Englischkenntnisse in Wort und Schrift, Italienisch von Vorteil WAS WIR IHNEN BIETEN\n• Ein dynamisches Arbeitsumfeld mit spannenden Projekten\n• Flexible Arbeitszeiten (Gleit- und Vertrauensarbeitszeit)\n• Sehr gute Sozialleistungen und eine überobligatorische Pensionskasse\n• Mitarbeitervorteile eines Grosskonzerns, Mitarbeiteraktienkaufprogramm\n• Förderung von bedarfsgerechter Weiterbildung\n• Personalrestaurant sowie externe Verpflegungs- und Einkaufsmöglichkeiten in der Nähe\n• Individuelle interne sowie externe Personalentwicklungsmassnahmen in Zusammenarbeit mit unserer Rheinmetall-Academy\n• Arbeitsplatz wenige Gehminuten vom Bahnhof Zürich-Oerlikon entfernt KONTAKTDETAILS Zuständige/r Ansprechpartner/in: Jascha Köster Für Fragen zu Ihrer Bewerbung, nutzen Sie bitte das Kontaktformular . Wir weisen darauf hin, dass Dossiers von Personalvermittlern nicht berücksichtigt werden.",
+      "descriptionByLocale": {
+        "de": "WOFÜR WIR SIE SUCHEN\n• Erarbeitung kundenspezifischer Reparaturangebote und Preislisten\n• Bearbeitung von Offerten, inklusive Preisfindung, Preisbildung und Preisanalyse\n• Abwicklung von Kundenaufträgen: von Auftragseingang bis Rechnungsstellung\n• Organisation, Terminierung und Überwachung der Aufträge\n• Gewährleistung des Informations- und Kommunikationsflusses sowie regelmässige Teilnahme an Koordinationssitzungen\n• Vorbereitung von Materialabnahmen WAS SIE MITBRINGEN SOLLTEN\n• Abgeschlossene technische Berufsausbildung mit kaufmännischer Weiterbildung oder vergleichbar\n• Einschlägige Berufserfahrung im technischen Umfeld von Vorteil\n• Gute Anwenderkenntnisse in dem SAP-Modul SD sowie in MS Word und MS Access\n• Ausgeprägte Eigenverantwortung und Kundenorientierung\n• Sehr gute Deutsch- und Englischkenntnisse in Wort und Schrift, Italienisch von Vorteil WAS WIR IHNEN BIETEN\n• Ein dynamisches Arbeitsumfeld mit spannenden Projekten\n• Flexible Arbeitszeiten (Gleit- und Vertrauensarbeitszeit)\n• Sehr gute Sozialleistungen und eine überobligatorische Pensionskasse\n• Mitarbeitervorteile eines Grosskonzerns, Mitarbeiteraktienkaufprogramm\n• Förderung von bedarfsgerechter Weiterbildung\n• Personalrestaurant sowie externe Verpflegungs- und Einkaufsmöglichkeiten in der Nähe\n• Individuelle interne sowie externe Personalentwicklungsmassnahmen in Zusammenarbeit mit unserer Rheinmetall-Academy\n• Arbeitsplatz wenige Gehminuten vom Bahnhof Zürich-Oerlikon entfernt KONTAKTDETAILS Zuständige/r Ansprechpartner/in: Jascha Köster Für Fragen zu Ihrer Bewerbung, nutzen Sie bitte das Kontaktformular . Wir weisen darauf hin, dass Dossiers von Personalvermittlern nicht berücksichtigt werden.",
+        "it": "WOFÜR WIR SIE SUCHEN\n• Erarbeitung kundenspezifischer Reparaturangebote und Preislisten\n• Bearbeitung von Offerten, inklusive Preisfindung, Preisbildung und Preisanalyse\n• Abwicklung von Kundenaufträgen: von Auftragseingang bis Rechnungsstellung\n• Organisation, Terminierung und Überwachung der Aufträge\n• Gewährleistung des Informations- und Kommunikationsflusses sowie regelmässige Teilnahme an Koordinationssitzungen\n• Vorbereitung von Materialabnahmen WAS SIE MITBRINGEN SOLLTEN\n• Abgeschlossene technische Berufsausbildung mit kaufmännischer Weiterbildung oder vergleichbar\n• Einschlägige Berufserfahrung im technischen Umfeld von Vorteil\n• Gute Anwenderkenntnisse in dem SAP-Modul SD sowie in MS Word und MS Access\n• Ausgeprägte Eigenverantwortung und Kundenorientierung\n• Sehr gute Deutsch- und Englischkenntnisse in Wort und Schrift, Italienisch von Vorteil WAS WIR IHNEN BIETEN\n• Ein dynamisches Arbeitsumfeld mit spannenden Projekten\n• Flexible Arbeitszeiten (Gleit- und Vertrauensarbeitszeit)\n• Sehr gute Sozialleistungen und eine überobligatorische Pensionskasse\n• Mitarbeitervorteile eines Grosskonzerns, Mitarbeiteraktienkaufprogramm\n• Förderung von bedarfsgerechter Weiterbildung\n• Personalrestaurant sowie externe Verpflegungs- und Einkaufsmöglichkeiten in der Nähe\n• Individuelle interne sowie externe Personalentwicklungsmassnahmen in Zusammenarbeit mit unserer Rheinmetall-Academy\n• Arbeitsplatz wenige Gehminuten vom Bahnhof Zürich-Oerlikon entfernt KONTAKTDETAILS Zuständige/r Ansprechpartner/in: Jascha Köster Für Fragen zu Ihrer Bewerbung, nutzen Sie bitte das Kontaktformular . Wir weisen darauf hin, dass Dossiers von Personalvermittlern nicht berücksichtigt werden.",
+        "en": "WOFÜR WIR SIE SUCHEN\n• Erarbeitung kundenspezifischer Reparaturangebote und Preislisten\n• Bearbeitung von Offerten, inklusive Preisfindung, Preisbildung und Preisanalyse\n• Abwicklung von Kundenaufträgen: von Auftragseingang bis Rechnungsstellung\n• Organisation, Terminierung und Überwachung der Aufträge\n• Gewährleistung des Informations- und Kommunikationsflusses sowie regelmässige Teilnahme an Koordinationssitzungen\n• Vorbereitung von Materialabnahmen WAS SIE MITBRINGEN SOLLTEN\n• Abgeschlossene technische Berufsausbildung mit kaufmännischer Weiterbildung oder vergleichbar\n• Einschlägige Berufserfahrung im technischen Umfeld von Vorteil\n• Gute Anwenderkenntnisse in dem SAP-Modul SD sowie in MS Word und MS Access\n• Ausgeprägte Eigenverantwortung und Kundenorientierung\n• Sehr gute Deutsch- und Englischkenntnisse in Wort und Schrift, Italienisch von Vorteil WAS WIR IHNEN BIETEN\n• Ein dynamisches Arbeitsumfeld mit spannenden Projekten\n• Flexible Arbeitszeiten (Gleit- und Vertrauensarbeitszeit)\n• Sehr gute Sozialleistungen und eine überobligatorische Pensionskasse\n• Mitarbeitervorteile eines Grosskonzerns, Mitarbeiteraktienkaufprogramm\n• Förderung von bedarfsgerechter Weiterbildung\n• Personalrestaurant sowie externe Verpflegungs- und Einkaufsmöglichkeiten in der Nähe\n• Individuelle interne sowie externe Personalentwicklungsmassnahmen in Zusammenarbeit mit unserer Rheinmetall-Academy\n• Arbeitsplatz wenige Gehminuten vom Bahnhof Zürich-Oerlikon entfernt KONTAKTDETAILS Zuständige/r Ansprechpartner/in: Jascha Köster Für Fragen zu Ihrer Bewerbung, nutzen Sie bitte das Kontaktformular . Wir weisen darauf hin, dass Dossiers von Personalvermittlern nicht berücksichtigt werden.",
+        "fr": "WOFÜR WIR SIE SUCHEN\n• Erarbeitung kundenspezifischer Reparaturangebote und Preislisten\n• Bearbeitung von Offerten, inklusive Preisfindung, Preisbildung und Preisanalyse\n• Abwicklung von Kundenaufträgen: von Auftragseingang bis Rechnungsstellung\n• Organisation, Terminierung und Überwachung der Aufträge\n• Gewährleistung des Informations- und Kommunikationsflusses sowie regelmässige Teilnahme an Koordinationssitzungen\n• Vorbereitung von Materialabnahmen WAS SIE MITBRINGEN SOLLTEN\n• Abgeschlossene technische Berufsausbildung mit kaufmännischer Weiterbildung oder vergleichbar\n• Einschlägige Berufserfahrung im technischen Umfeld von Vorteil\n• Gute Anwenderkenntnisse in dem SAP-Modul SD sowie in MS Word und MS Access\n• Ausgeprägte Eigenverantwortung und Kundenorientierung\n• Sehr gute Deutsch- und Englischkenntnisse in Wort und Schrift, Italienisch von Vorteil WAS WIR IHNEN BIETEN\n• Ein dynamisches Arbeitsumfeld mit spannenden Projekten\n• Flexible Arbeitszeiten (Gleit- und Vertrauensarbeitszeit)\n• Sehr gute Sozialleistungen und eine überobligatorische Pensionskasse\n• Mitarbeitervorteile eines Grosskonzerns, Mitarbeiteraktienkaufprogramm\n• Förderung von bedarfsgerechter Weiterbildung\n• Personalrestaurant sowie externe Verpflegungs- und Einkaufsmöglichkeiten in der Nähe\n• Individuelle interne sowie externe Personalentwicklungsmassnahmen in Zusammenarbeit mit unserer Rheinmetall-Academy\n• Arbeitsplatz wenige Gehminuten vom Bahnhof Zürich-Oerlikon entfernt KONTAKTDETAILS Zuständige/r Ansprechpartner/in: Jascha Köster Für Fragen zu Ihrer Bewerbung, nutzen Sie bitte das Kontaktformular . Wir weisen darauf hin, dass Dossiers von Personalvermittlern nicht berücksichtigt werden."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.rheinmetall.com/en/job/offer___order_processing_manager_repairs__m_w_d_/1250087",
+      "source": "Rheinmetall Air Defence AG Dedicated Parser (corporate careers API)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-18T01:25:54.171Z",
+      "companyDomain": "rheinmetall.com",
+      "addressLocality": "Zürich",
+      "postalCode": "8001",
+      "streetAddress": "Birchstrasse 155",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Vertrieb und Technischer Kundenservice",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "Berufserfahrene",
+      "sector": "Difesa / Industria",
+      "currency": "CHF",
+      "datePosted": "2026-12-17T00:00:00+01:00",
+      "postedDate": "2026-12-17T00:00:00+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.rheinmetall.com/en/job/offer___order_processing_manager_repairs__m_w_d_/1250087",
+      "featured": false,
+      "_rheinmetallMeta": {
+        "referenceNumber": "CH01523",
+        "departmentName": "Unternehmensbereich Defence",
+        "contractTypeLabel": "Unbefristeter Vertrag"
+      },
+      "needsRetranslation": true,
+      "salaryMin": 113500,
+      "salaryMax": 172000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 113500,
+          "maxValue": 172000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-17T01:25:54.171Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-18T01:25:54.171Z"
     }
   ]
 }

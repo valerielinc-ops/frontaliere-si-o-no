@@ -1,7 +1,7 @@
 {
   "crawlerKey": "jobmatchpro-ch",
-  "assembledAt": "2026-12-15T12:40:12.497Z",
-  "runId": "179731289732883116",
+  "assembledAt": "2026-12-18T01:31:54.248Z",
+  "runId": "179754131029959021",
   "jobs": [
     {
       "id": "jobmatchpro-ch-4121ef26549f",
@@ -34,7 +34,7 @@
       "url": "https://jobmatchpro.ch/jobs/chef-equipe-paysagiste-h-f-5629",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T12:40:08.544Z",
+      "crawledAt": "2026-12-18T01:31:49.077Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -54,10 +54,11 @@
       "applyUrl": "https://jobmatchpro.ch/jobs/chef-equipe-paysagiste-h-f-5629",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "chef-d-equipe-paysagiste-h-f-vevey-vd-jobmatchpro-ch-ch",
+        "chef-d-equipe-paysagiste-h-f-jobmatch-pro-sarl-vevey"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "chef-d-equipe-paysagiste-h-f-jobmatch-pro-sarl-vevey"
-        ],
         "it": [
           "chef-d-equipe-paysagiste-h-f-vevey-vd-jobmatchpro-ch-ch"
         ],
@@ -66,12 +67,11 @@
         ],
         "de": [
           "chef-d-equipe-paysagiste-h-f-vevey-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "chef-d-equipe-paysagiste-h-f-jobmatch-pro-sarl-vevey"
         ]
       },
-      "previousSlugs": [
-        "chef-d-equipe-paysagiste-h-f-vevey-vd-jobmatchpro-ch-ch",
-        "chef-d-equipe-paysagiste-h-f-jobmatch-pro-sarl-vevey"
-      ],
       "firstSeenAt": "2026-12-07T21:51:52.296Z",
       "salaryMin": 83500,
       "salaryMax": 126500,
@@ -87,7 +87,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T12:40:08.544Z",
+      "validThrough": "2027-02-09T01:31:49.077Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://jobmatchpro.ch/jobs/chauffeur-poids-lourds-5584-2",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T12:40:08.543Z",
+      "crawledAt": "2026-12-18T01:31:49.076Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -141,10 +141,11 @@
       "applyUrl": "https://jobmatchpro.ch/jobs/chauffeur-poids-lourds-5584-2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "chauffeur-bom-cat-c-h-f-lausanne-vd-jobmatchpro-ch-ch",
+        "chauffeur-bom-cat-c-h-f-jobmatch-pro-sarl-lausanne"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "chauffeur-bom-cat-c-h-f-jobmatch-pro-sarl-lausanne"
-        ],
         "it": [
           "chauffeur-bom-cat-c-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ],
@@ -153,12 +154,11 @@
         ],
         "de": [
           "chauffeur-bom-cat-c-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "chauffeur-bom-cat-c-h-f-jobmatch-pro-sarl-lausanne"
         ]
       },
-      "previousSlugs": [
-        "chauffeur-bom-cat-c-h-f-lausanne-vd-jobmatchpro-ch-ch",
-        "chauffeur-bom-cat-c-h-f-jobmatch-pro-sarl-lausanne"
-      ],
       "firstSeenAt": "2026-12-07T21:51:52.290Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -174,7 +174,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T12:40:08.543Z",
+      "validThrough": "2027-02-12T01:31:49.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -208,7 +208,7 @@
       "url": "https://jobmatchpro.ch/jobs/technicien-en-etancheite",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T12:40:08.542Z",
+      "crawledAt": "2026-12-18T01:31:49.071Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -228,10 +228,11 @@
       "applyUrl": "https://jobmatchpro.ch/jobs/technicien-en-etancheite",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch",
+        "conducteur-de-travaux-en-etancheite-h-f-jobmatch-pro-sarl-lausanne"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "conducteur-de-travaux-en-etancheite-h-f-jobmatch-pro-sarl-lausanne"
-        ],
         "it": [
           "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ],
@@ -240,12 +241,11 @@
         ],
         "de": [
           "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "conducteur-de-travaux-en-etancheite-h-f-jobmatch-pro-sarl-lausanne"
         ]
       },
-      "previousSlugs": [
-        "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch",
-        "conducteur-de-travaux-en-etancheite-h-f-jobmatch-pro-sarl-lausanne"
-      ],
       "firstSeenAt": "2026-12-07T21:51:52.291Z",
       "salaryMin": 63000,
       "salaryMax": 107500,
@@ -261,7 +261,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T12:40:08.542Z",
+      "validThrough": "2027-02-13T01:31:49.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -271,7 +271,7 @@
         "it": "lavoratore-di-produzione-jobmatch-pro-sarl-villeneuve",
         "en": "production-worker-jobmatch-pro-sarl-villeneuve",
         "de": "produktionsarbeiter-jobmatch-pro-sarl-villeneuve",
-        "fr": "ouvrier-ere-de-production-jobmatch-pro-sarl-villeneuve"
+        "fr": "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -295,7 +295,7 @@
       "url": "https://jobmatchpro.ch/jobs/ouvrier-ere-de-production-3568",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T12:40:08.541Z",
+      "crawledAt": "2026-12-18T01:31:49.070Z",
       "addressLocality": "Villeneuve",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -317,7 +317,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
+          "ouvrier-ere-de-production-jobmatch-pro-sarl-villeneuve"
         ],
         "it": [
           "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
@@ -330,7 +330,8 @@
         ]
       },
       "previousSlugs": [
-        "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
+        "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch",
+        "ouvrier-ere-de-production-jobmatch-pro-sarl-villeneuve"
       ],
       "firstSeenAt": "2026-12-07T21:51:52.299Z",
       "salaryMin": 60500,
@@ -347,7 +348,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T12:40:08.541Z",
+      "validThrough": "2027-02-13T01:31:49.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -381,7 +382,7 @@
       "url": "https://jobmatchpro.ch/jobs/secretaire-technique",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T12:40:08.541Z",
+      "crawledAt": "2026-12-18T01:31:49.070Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -401,10 +402,11 @@
       "applyUrl": "https://jobmatchpro.ch/jobs/secretaire-technique",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch",
+        "secretaire-technique-h-f-jobmatch-pro-sarl-lausanne"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "secretaire-technique-h-f-jobmatch-pro-sarl-lausanne"
-        ],
         "it": [
           "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ],
@@ -413,12 +415,11 @@
         ],
         "de": [
           "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "secretaire-technique-h-f-jobmatch-pro-sarl-lausanne"
         ]
       },
-      "previousSlugs": [
-        "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch",
-        "secretaire-technique-h-f-jobmatch-pro-sarl-lausanne"
-      ],
       "firstSeenAt": "2026-12-07T21:51:52.292Z",
       "salaryMin": 71000,
       "salaryMax": 107500,
@@ -434,7 +435,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T12:40:08.541Z",
+      "validThrough": "2027-02-13T01:31:49.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -468,7 +469,7 @@
       "url": "https://jobmatchpro.ch/jobs/charpentier-ere-5634",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T12:40:08.540Z",
+      "crawledAt": "2026-12-18T01:31:49.069Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -488,10 +489,11 @@
       "applyUrl": "https://jobmatchpro.ch/jobs/charpentier-ere-5634",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch",
+        "charpentier-cfc-h-f-jobmatch-pro-sarl-vevey"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "charpentier-cfc-h-f-jobmatch-pro-sarl-vevey"
-        ],
         "it": [
           "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
         ],
@@ -500,12 +502,11 @@
         ],
         "de": [
           "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "charpentier-cfc-h-f-jobmatch-pro-sarl-vevey"
         ]
       },
-      "previousSlugs": [
-        "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch",
-        "charpentier-cfc-h-f-jobmatch-pro-sarl-vevey"
-      ],
       "firstSeenAt": "2026-12-07T21:51:52.297Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -521,7 +522,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T12:40:08.540Z",
+      "validThrough": "2027-02-13T01:31:49.069Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -555,7 +556,7 @@
       "url": "https://jobmatchpro.ch/jobs/disponent",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T12:40:08.539Z",
+      "crawledAt": "2026-12-18T01:31:49.067Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -575,10 +576,12 @@
       "applyUrl": "https://jobmatchpro.ch/jobs/disponent",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "disponent-h-f-lausanne-vd-jobmatchpro-ch-ch",
+        "disponent-m-w-d-jobmatch-pro-sarl-lausanne",
+        "disponent-h-f-jobmatch-pro-sarl-lausanne"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "disponent-h-f-jobmatch-pro-sarl-lausanne"
-        ],
         "it": [
           "disponent-h-f-lausanne-vd-jobmatchpro-ch-ch",
           "disponent-m-w-d-jobmatch-pro-sarl-lausanne"
@@ -588,13 +591,11 @@
         ],
         "de": [
           "disponent-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "disponent-h-f-jobmatch-pro-sarl-lausanne"
         ]
       },
-      "previousSlugs": [
-        "disponent-h-f-lausanne-vd-jobmatchpro-ch-ch",
-        "disponent-m-w-d-jobmatch-pro-sarl-lausanne",
-        "disponent-h-f-jobmatch-pro-sarl-lausanne"
-      ],
       "firstSeenAt": "2026-12-07T21:51:52.298Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -610,7 +611,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T12:40:08.539Z",
+      "validThrough": "2027-02-13T01:31:49.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -644,7 +645,7 @@
       "url": "https://jobmatchpro.ch/jobs/paysagiste-cfc-h-f",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T12:40:08.538Z",
+      "crawledAt": "2026-12-18T01:31:49.066Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -664,10 +665,11 @@
       "applyUrl": "https://jobmatchpro.ch/jobs/paysagiste-cfc-h-f",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch",
+        "paysagiste-cfc-h-f-jobmatch-pro-sarl-lausanne"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "paysagiste-cfc-h-f-jobmatch-pro-sarl-lausanne"
-        ],
         "it": [
           "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ],
@@ -676,12 +678,11 @@
         ],
         "de": [
           "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "paysagiste-cfc-h-f-jobmatch-pro-sarl-lausanne"
         ]
       },
-      "previousSlugs": [
-        "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch",
-        "paysagiste-cfc-h-f-jobmatch-pro-sarl-lausanne"
-      ],
       "firstSeenAt": "2026-12-07T21:51:52.293Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -697,7 +698,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T12:40:08.538Z",
+      "validThrough": "2027-02-13T01:31:49.066Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -731,7 +732,7 @@
       "url": "https://jobmatchpro.ch/jobs/peintre-en-batiment-5657",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T12:40:08.537Z",
+      "crawledAt": "2026-12-18T01:31:49.065Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -751,10 +752,11 @@
       "applyUrl": "https://jobmatchpro.ch/jobs/peintre-en-batiment-5657",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch",
+        "peintre-en-batiment-cfc-h-f-jobmatch-pro-sarl-lausanne"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "peintre-en-batiment-cfc-h-f-jobmatch-pro-sarl-lausanne"
-        ],
         "it": [
           "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ],
@@ -763,12 +765,11 @@
         ],
         "de": [
           "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "peintre-en-batiment-cfc-h-f-jobmatch-pro-sarl-lausanne"
         ]
       },
-      "previousSlugs": [
-        "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch",
-        "peintre-en-batiment-cfc-h-f-jobmatch-pro-sarl-lausanne"
-      ],
       "firstSeenAt": "2026-12-07T21:51:52.294Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -784,7 +785,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T12:40:08.537Z",
+      "validThrough": "2027-02-13T01:31:49.065Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -818,7 +819,7 @@
       "url": "https://jobmatchpro.ch/jobs/mecanicien-ne-machines-de-chantier-5633",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T12:40:08.536Z",
+      "crawledAt": "2026-12-18T01:31:49.064Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -838,10 +839,11 @@
       "applyUrl": "https://jobmatchpro.ch/jobs/mecanicien-ne-machines-de-chantier-5633",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch",
+        "mecanicien-machines-de-chantier-h-f-jobmatch-pro-sarl-lausanne"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "mecanicien-machines-de-chantier-h-f-jobmatch-pro-sarl-lausanne"
-        ],
         "it": [
           "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ],
@@ -850,12 +852,11 @@
         ],
         "de": [
           "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "mecanicien-machines-de-chantier-h-f-jobmatch-pro-sarl-lausanne"
         ]
       },
-      "previousSlugs": [
-        "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch",
-        "mecanicien-machines-de-chantier-h-f-jobmatch-pro-sarl-lausanne"
-      ],
       "firstSeenAt": "2026-12-07T21:51:52.295Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -871,7 +872,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T12:40:08.536Z",
+      "validThrough": "2027-02-13T01:31:49.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -905,7 +906,7 @@
       "url": "https://jobmatchpro.ch/jobs/serrurier-ere-5639",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T12:40:08.533Z",
+      "crawledAt": "2026-12-18T01:31:49.063Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -925,10 +926,11 @@
       "applyUrl": "https://jobmatchpro.ch/jobs/serrurier-ere-5639",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "serrurier-h-f-vevey-vd-jobmatchpro-ch-ch",
+        "serrurier-h-f-jobmatch-pro-sarl-vevey"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "serrurier-h-f-jobmatch-pro-sarl-vevey"
-        ],
         "it": [
           "serrurier-h-f-vevey-vd-jobmatchpro-ch-ch"
         ],
@@ -937,12 +939,11 @@
         ],
         "de": [
           "serrurier-h-f-vevey-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "serrurier-h-f-jobmatch-pro-sarl-vevey"
         ]
       },
-      "previousSlugs": [
-        "serrurier-h-f-vevey-vd-jobmatchpro-ch-ch",
-        "serrurier-h-f-jobmatch-pro-sarl-vevey"
-      ],
       "firstSeenAt": "2026-12-07T21:51:52.294Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -958,7 +959,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T12:40:08.533Z",
+      "validThrough": "2027-02-13T01:31:49.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -992,7 +993,7 @@
       "url": "https://jobmatchpro.ch/jobs/magasinier-cariste-5585",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T12:40:08.531Z",
+      "crawledAt": "2026-12-18T01:31:49.061Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1012,10 +1013,11 @@
       "applyUrl": "https://jobmatchpro.ch/jobs/magasinier-cariste-5585",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "magasinier-cariste-h-f-bulle-fr-jobmatchpro-ch-ch",
+        "magasinier-cariste-h-f-jobmatch-pro-sarl-bulle"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "magasinier-cariste-h-f-jobmatch-pro-sarl-bulle"
-        ],
         "it": [
           "magasinier-cariste-h-f-bulle-fr-jobmatchpro-ch-ch"
         ],
@@ -1024,12 +1026,11 @@
         ],
         "de": [
           "magasinier-cariste-h-f-bulle-fr-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "magasinier-cariste-h-f-jobmatch-pro-sarl-bulle"
         ]
       },
-      "previousSlugs": [
-        "magasinier-cariste-h-f-bulle-fr-jobmatchpro-ch-ch",
-        "magasinier-cariste-h-f-jobmatch-pro-sarl-bulle"
-      ],
       "firstSeenAt": "2026-12-07T21:51:52.289Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -1045,7 +1046,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T12:40:08.531Z",
+      "validThrough": "2027-02-13T01:31:49.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1079,7 +1080,7 @@
       "url": "https://jobmatchpro.ch/jobs/carreleur-euse-cfc-5635",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T12:40:08.530Z",
+      "crawledAt": "2026-12-18T01:31:49.059Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1099,10 +1100,11 @@
       "applyUrl": "https://jobmatchpro.ch/jobs/carreleur-euse-cfc-5635",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "carreleur-cfc-h-f-vevey-vd-jobmatchpro-ch-ch",
+        "carreleur-cfc-h-f-jobmatch-pro-sarl-vevey"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "carreleur-cfc-h-f-jobmatch-pro-sarl-vevey"
-        ],
         "it": [
           "carreleur-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
         ],
@@ -1111,12 +1113,11 @@
         ],
         "de": [
           "carreleur-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "carreleur-cfc-h-f-jobmatch-pro-sarl-vevey"
         ]
       },
-      "previousSlugs": [
-        "carreleur-cfc-h-f-vevey-vd-jobmatchpro-ch-ch",
-        "carreleur-cfc-h-f-jobmatch-pro-sarl-vevey"
-      ],
       "firstSeenAt": "2026-12-07T21:51:52.297Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -1132,7 +1133,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T12:40:08.530Z",
+      "validThrough": "2027-02-13T01:31:49.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1166,7 +1167,7 @@
       "url": "https://jobmatchpro.ch/jobs/conducteur-rice-de-travaux-304643",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T12:40:08.528Z",
+      "crawledAt": "2026-12-18T01:31:49.057Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1186,10 +1187,11 @@
       "applyUrl": "https://jobmatchpro.ch/jobs/conducteur-rice-de-travaux-304643",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "conducteur-de-travaux-h-f-bulle-fr-jobmatchpro-ch-ch",
+        "conducteur-de-travaux-h-f-jobmatch-pro-sarl-bulle"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "conducteur-de-travaux-h-f-jobmatch-pro-sarl-bulle"
-        ],
         "it": [
           "conducteur-de-travaux-h-f-bulle-fr-jobmatchpro-ch-ch"
         ],
@@ -1198,12 +1200,11 @@
         ],
         "de": [
           "conducteur-de-travaux-h-f-bulle-fr-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "conducteur-de-travaux-h-f-jobmatch-pro-sarl-bulle"
         ]
       },
-      "previousSlugs": [
-        "conducteur-de-travaux-h-f-bulle-fr-jobmatchpro-ch-ch",
-        "conducteur-de-travaux-h-f-jobmatch-pro-sarl-bulle"
-      ],
       "firstSeenAt": "2026-12-07T21:51:52.299Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -1219,7 +1220,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T12:40:08.528Z",
+      "validThrough": "2027-02-13T01:31:49.057Z",
       "validThroughSource": "last-observed-window"
     }
   ]
