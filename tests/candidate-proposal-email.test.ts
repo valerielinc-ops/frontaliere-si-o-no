@@ -94,11 +94,26 @@ it('reserves one send per local day, honors global suppression and supports one-
   expect(await sendCandidateProposalEmail(input)).toBe(false);
   delete records['newsletter_subscribers/' + email];
 
+  const newsletterPath = 'newsletter_subscribers/' + email;
+  const alertPath = 'job_alert_subscribers/' + email;
+  records[newsletterPath] = { last_sent_at: new Date(scheduledAt - 35 * 3_600_000).toISOString() };
+  expect(await sendCandidateProposalEmail(input)).toBe(false);
+  records[newsletterPath] = { last_sent_at: new Date(scheduledAt - 36 * 3_600_000).toISOString() };
+  records[alertPath] = { last_sent_at: { toMillis: () => scheduledAt - 3_600_000 } };
+  expect(await sendCandidateProposalEmail(input)).toBe(false);
+  expect(profile.proposalEmailLastClaim).toBeUndefined();
+  delete records[alertPath];
+
   expect(await sendCandidateProposalEmail({ ...input, readJobPath: async () => null })).toBe(false);
   expect(send).not.toHaveBeenCalled();
   expect(profile.emailedApplicationProposals[proposal.proposalId]).toBeUndefined();
 
-  send.mockImplementationOnce(async () => ({ sent: [], failed: [{}] }));
+  send.mockImplementationOnce(async (_items, options) => {
+    records[alertPath] = { last_sent_at: scheduledAt };
+    expect(await options.beforeProviderAttempt()).toBe(false);
+    delete records[alertPath];
+    return { sent: [], failed: [{}] };
+  });
   expect(await sendCandidateProposalEmail(input)).toBe(false);
   expect(profile.proposalEmailLastClaim.status).toBe('failed');
   expect(profile.emailedApplicationProposals[proposal.proposalId]).toBeUndefined();
