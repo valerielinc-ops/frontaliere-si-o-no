@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-18T13:17:39.440Z",
+  "updatedAt": "2026-12-18T13:18:28.169Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -1300172,12 +1300172,12 @@
     },
     "provia-executive@spreitenbach": {
       "key": "provia-executive@spreitenbach",
-      "status": "promoting",
+      "status": "awaiting_first_crawl",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-09-04T08:08:04.947Z",
-      "updatedAt": "2026-12-17T14:01:41.919Z",
+      "updatedAt": "2026-12-18T13:18:28.101Z",
       "name": "Provia Executive GmbH",
       "city": "Spreitenbach",
       "zip": "8957",
@@ -1300891,7 +1300891,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "22089",
-      "promotionBranch": "prospector/promote-2026-12-17"
+      "promotionBranch": "prospector/promote-2026-12-17",
+      "promotedAt": "2026-12-18T08:56:48Z",
+      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": null,
+      "firstCrawlerJobCount": 0
     },
     "provia-personal@spreitenbach": {
       "key": "provia-personal@spreitenbach",
@@ -2471218,12 +2471224,12 @@
     },
     "vicollective@zurich": {
       "key": "vicollective@zurich",
-      "status": "promoting",
+      "status": "awaiting_first_crawl",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-08T14:38:14.473Z",
-      "updatedAt": "2026-12-17T14:01:41.920Z",
+      "updatedAt": "2026-12-18T13:18:28.101Z",
       "name": "ViCOLLECTIVE AG",
       "secoEmployerName": "ViCOLLECTIVE AG",
       "secoEmployerClassification": "direct",
@@ -2471560,7 +2471566,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "22089",
-      "promotionBranch": "prospector/promote-2026-12-17"
+      "promotionBranch": "prospector/promote-2026-12-17",
+      "promotedAt": "2026-12-18T08:56:48Z",
+      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": null,
+      "firstCrawlerJobCount": 0
     },
     "workmanagement@thalwil": {
       "key": "workmanagement@thalwil",
