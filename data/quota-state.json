@@ -2,28 +2,8 @@
   "version": 1,
   "runCounter": 1340,
   "currentQuota": 90,
-  "lastTune": "2026-12-17T10:49:38.924Z",
+  "lastTune": "2026-12-18T10:18:39.733Z",
   "history": [
-    {
-      "tunedAt": "2026-09-04T08:40:22.441Z",
-      "prevQuota": 90,
-      "newQuota": 90,
-      "decision": "hold",
-      "reason": "ratio=0.80",
-      "provenWinRate": 0.7188,
-      "discoveryWinRate": 0.5714,
-      "ratio": 0.795,
-      "samples": {
-        "proven": {
-          "winners": 23,
-          "total": 32
-        },
-        "discovery": {
-          "winners": 16,
-          "total": 28
-        }
-      }
-    },
     {
       "tunedAt": "2026-09-06T08:27:06.278Z",
       "prevQuota": 90,
@@ -1986,6 +1966,26 @@
     },
     {
       "tunedAt": "2026-12-17T10:49:38.924Z",
+      "prevQuota": 90,
+      "newQuota": 90,
+      "decision": "hold",
+      "reason": "cold-start no aged articles",
+      "provenWinRate": 0,
+      "discoveryWinRate": 0,
+      "ratio": null,
+      "samples": {
+        "proven": {
+          "winners": 0,
+          "total": 0
+        },
+        "discovery": {
+          "winners": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "tunedAt": "2026-12-18T10:18:39.733Z",
       "prevQuota": 90,
       "newQuota": 90,
       "decision": "hold",
