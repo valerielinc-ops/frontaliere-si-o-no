@@ -30,6 +30,7 @@ import {
   CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE,
   CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE,
   MONITOR_OWNED_CLOSE_TITLE_RE,
+  PORTAL_STOP_MONITOR_CLOSE_TITLE_RE,
   closingRefFor,
 } from '../scripts/lib/pr-body-generator-contract.mjs';
 import {
@@ -38,10 +39,12 @@ import {
   titleFor,
 } from '../scripts/cloud-function-error-issue-sync.mjs';
 const crawlerFailureCloser = await import('../scripts/ci/close-recovered-failure-issues.mjs');
+const { closeRecoveredPortalStops } = await import('../scripts/assisted-application/report-portal-stop.mjs');
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MONITOR_WORKFLOW = '.github/workflows/crawler-health-monitor.yml';
 const CRAWLER_FAILURE_CLOSER_WORKFLOW = '.github/workflows/close-recovered-failure-issues.yml';
+const PORTAL_STOP_WORKFLOW = '.github/workflows/assisted-application-agent.yml';
 
 type Step = { name?: string; run?: string };
 type Workflow = { on?: Record<string, unknown>; jobs?: Record<string, { steps?: Step[] }> };
@@ -58,6 +61,11 @@ async function monitorSteps(): Promise<Step[]> {
 
 async function crawlerFailureCloserWorkflow(): Promise<Workflow> {
   const raw = await fs.readFile(path.join(REPO, CRAWLER_FAILURE_CLOSER_WORKFLOW), 'utf-8');
+  return YAML.parse(raw) as Workflow;
+}
+
+async function portalStopWorkflow(): Promise<Workflow> {
+  const raw = await fs.readFile(path.join(REPO, PORTAL_STOP_WORKFLOW), 'utf-8');
   return YAML.parse(raw) as Workflow;
 }
 
@@ -164,6 +172,37 @@ describe('closingRefFor sulle issue di un monitor', () => {
       health: { crawlers: { [target.key]: { lastSuccessfulRunAt: '2026-12-18T00:00:00.000Z', status: 'broken' } } },
       sinceMs,
     })).toMatchObject({ action: 'keep' });
+  });
+
+  it('emette Addresses per portal-stop e lo lega al closer host-scoped del pass marker', async () => {
+    const title = '[portal-stop] adecco.example.test: pagina non superata su /quick-apply';
+    expect(PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(closingRefFor({ number: 21893, title, body: '', labels: [] })).toMatchObject({
+      line: 'Addresses #21893', keyword: 'Addresses', aggregate: false,
+    });
+
+    const workflow = await portalStopWorkflow();
+    const steps = Object.values(workflow.jobs ?? {}).flatMap((job) => job.steps ?? []);
+    expect(steps.some((step) => (step.run ?? '').includes('scripts/assisted-application/report-portal-stop.mjs'))).toBe(true);
+
+    const prefixes: string[] = [];
+    const resolutions: number[] = [];
+    const result = await closeRecoveredPortalStops({
+      host: 'adecco.example.test', channel: 'synthetic', mode: 'dry_run', step: 3, stage: 'final_review',
+    }, {
+      findOpenIssues: async (prefix) => {
+        prefixes.push(prefix);
+        return [{ number: 21893, title }];
+      },
+      resolveIssueByNumber: async (number) => {
+        resolutions.push(number);
+        return { persisted: true };
+      },
+    });
+    expect(result).toMatchObject({ closed: 1, lookupFailed: false });
+    expect(prefixes).toEqual(['[portal-stop] adecco.example.test:']);
+    expect(resolutions).toEqual([21893]);
   });
 
   it('lascia Closes alla stessa issue con un titolo ordinario', async () => {

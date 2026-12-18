@@ -106,8 +106,9 @@ function labelNames(labels) {
  * merge non deve chiudere. Le famiglie attive sono `[crawler-health] <slug>: …`,
  * risolta da `crawler-health-monitor.yml`; `Cloud Function error: <name>`,
  * risolta da `cloud-function-error-issue-sync.mjs` dopo una lettura completa e
- * pulita; e `Crawler Failure: Run <slug>`, risolta dal reconciler dopo aver
- * verificato crawler-health e ledger di generazione. Il test
+ * pulita; `Crawler Failure: Run <slug>`, risolta dal reconciler dopo aver
+ * verificato crawler-health e ledger di generazione; e `[portal-stop] <host>: …`,
+ * risolta da `report-portal-stop.mjs` dopo un pass marker del runner. Il test
  * `tests/pr-body-closing-ref-monitor.test.ts` lega ogni prefisso al relativo
  * closer così `Addresses` non può diventare orfano.
  *
@@ -118,8 +119,9 @@ function labelNames(labels) {
 export const CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE = /^\[crawler-health\] /;
 export const CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE = /^Cloud Function error: /;
 export const CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE = /^Crawler Failure: Run [^\s]+$/;
+export const PORTAL_STOP_MONITOR_CLOSE_TITLE_RE = /^\[portal-stop\] /;
 export const MONITOR_OWNED_CLOSE_TITLE_RE = new RegExp(
-  `^(?:${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
+  `^(?:${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
 );
 
 /**
@@ -178,7 +180,7 @@ export function closingRefFor(issue) {
       aggregate: false,
       reason:
         'issue di un monitor che la chiude da sé dopo una misura pulita '
-        + '(crawler-health, Cloud Function Errors Monitor oppure crawler site-health/ledger reconciler): '
+        + '(crawler-health, Cloud Function Errors Monitor, crawler site-health/ledger reconciler oppure portal-stop recovery): '
         + '`Closes` la chiuderebbe al merge, prima che il monitor abbia misurato il codice corretto.',
     };
   }
