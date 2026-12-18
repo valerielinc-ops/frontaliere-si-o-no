@@ -1,3 +1,4 @@
+import { isSpontaneousApplicationTitle } from '../scripts/lib/spontaneous-application.mjs';
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // @ts-expect-error plain .mjs module
@@ -104,7 +105,8 @@ describe('where the rules do not decide', () => {
 
   it('leaves a title the spontaneous rule already catches to the rule, and asks the weak cue', () => {
     expect(names(job({ title: 'Candidatura spontanea', category: 'x', experienceLevel: 'mid' }))).toEqual([]);
-    expect(names(job({ title: 'Talent pool', category: 'x', experienceLevel: 'mid' }))).toEqual(['spontaneous']);
+    expect(names(job({ title: 'Talent pool', category: 'x', experienceLevel: 'mid' }))).toEqual([]);
+    expect(names(job({ title: 'Open application', category: 'x', experienceLevel: 'mid' }))).toEqual(['spontaneous']);
   });
 
   it('asks the language when the detector doubts the parser, and in on only where the field is empty', () => {
@@ -222,16 +224,16 @@ describe('on: fills only what is empty or generic', () => {
   it('proposes a spontaneous posting to the channels sidecar as a sighting and keeps the posting', async () => {
     const buffer = createSightingBuffer();
     const recordChannel = (entry: unknown) => recordSpontaneousChannel(entry, { buffer });
-    const jobs = [job({ company: 'Invented Co', title: 'Talent pool', category: 'x', experienceLevel: 'mid' })];
+    const jobs = [job({ company: 'Invented Co', title: 'Open application', category: 'x', experienceLevel: 'mid' })];
     await run(jobs, ENV(), { fetchImpl: modelDouble({ spontaneous: true }).fetchImpl, recordChannel });
     expect(jobs).toHaveLength(1);
     expect(jobs[0].classifierHints).toEqual({ spontaneous: true });
     expect(pendingSpontaneousSightings({ sourceCrawler: 'invented-co', buffer })).toMatchObject([
-      { url: 'https://careers.invented.example/jobs/1', title: 'Talent pool', sourceCrawler: 'invented-co', seenInFeed: true },
+      { url: 'https://careers.invented.example/jobs/1', title: 'Open application', sourceCrawler: 'invented-co', seenInFeed: true },
     ]);
     // shadow proposes nothing
     const quiet = createSightingBuffer();
-    await run([job({ title: 'Talent pool', category: 'x', experienceLevel: 'mid' })], ENV({ DECISION_USE_CRAWLER: 'shadow' }), {
+    await run([job({ title: 'Open application', category: 'x', experienceLevel: 'mid' })], ENV({ DECISION_USE_CRAWLER: 'shadow' }), {
       fetchImpl: modelDouble({ spontaneous: true }).fetchImpl, shadowSink: async () => {}, recordChannel: (entry: unknown) => recordSpontaneousChannel(entry, { buffer: quiet }),
     });
     expect(pendingSpontaneousSightings({ buffer: quiet })).toEqual([]);
@@ -239,7 +241,7 @@ describe('on: fills only what is empty or generic', () => {
 
   it('keeps every posting: advisory hints only, nothing is removed', async () => {
     const jobs = [
-      job({ title: 'Talent pool', category: 'x', experienceLevel: 'mid' }),
+      job({ title: 'Open application', category: 'x', experienceLevel: 'mid' }),
       job({ url: 'https://careers.invented.example/jobs/9', category: 'x', experienceLevel: 'mid', description: `${job().description} Domicilio in Svizzera richiesto.` }),
     ];
     const out = await run(jobs, ENV(), { fetchImpl: modelDouble({ spontaneous: true, crossborder: false }).fetchImpl });
@@ -422,5 +424,81 @@ describe('samples of disagreements', () => {
     expect(picked.closed).toEqual({ total: 0, sample: [] });
     expect(pickDisagreements(records, { perUse: 50, seed: 3 })).toEqual(picked);
     expect(renderSamples(picked)).toContain('## spontaneous: 3 of 3 disagreements');
+  });
+});
+
+
+describe('spontaneous application titles', () => {
+  it.each([
+    'Candidatura spontanea',
+    'Candidature spontanée',
+    'Postulation spontanée',
+    'Initiativbewerbung',
+    'Spontanbewerbung',
+    'Blindbewerbung',
+    'Spontaneous application',
+    'Unsolicited application',
+    ['EPFL 2026 : Talent Community / Future Opportunities', 'EPFL'],
+    'Talent Pool',
+    'Talent Pool Zürich',
+    ['Nestlé — Talent Pool — Bern', 'Nestlé Suisse SA'],
+    'Candidatura spontanea - Talent Pool',
+    'Talent Pool - for Future Opportunities',
+    'Talent Pool — Spontaneous Application',
+    ...['Candidatura spontanea', 'Candidature spontanée', 'Initiativbewerbung',
+      'Spontanbewerbung', 'Open application', 'General application'].map((label) => `Talent Pool — ${label}`),
+    'Talent Community Ticino',
+    'Vivier de talents',
+    'Vivier de talents Genève',
+    'Bacino di talenti',
+    'Talentpool (m/w/d)',
+    'Talent Pool – future opportunities',
+    'Talent Community / Initiativbewerbung',
+    ['Sonova | Talent-Pool St. Moritz 2026 (m/w/d) : open application', 'Sonova'],
+  ].map((entry): [string, string?] => typeof entry === 'string' ? [entry] : [entry[0], entry[1]]))(
+    'recognizes the application container in %s', (title, company) => {
+      expect(isSpontaneousApplicationTitle(title, { company })).toBe(true);
+    },
+  );
+
+  it.each([
+    ['Nestlé — Talent Pool — Bern', undefined, false],
+    ['Software Engineer - Talent Pool', 'Nestlé', false],
+    ['EPFL 2026 : Talent Community / Future Opportunities', 'Sonova', false],
+    ['nestle 2026 — Talent Pool — Bern', 'Nestlé Suisse SA', true],
+  ] as const)('checks the employer evidence in %s', (title, company, expected) => {
+    expect(isSpontaneousApplicationTitle(title, { company })).toBe(expected);
+  });
+
+  it.each([
+    'Talent Pool Manager',
+    'Talent Community Specialist',
+    'Head of Talent Pool',
+    'Talent Pool Coordinator (m/w/d)',
+    'Human Resources | Talent Community Senior Partner',
+    'Talent-Pool-Koordinatorin (m/w/d)',
+    'Leitung Talentpool',
+    'Vivier de talents : Responsable du recrutement',
+    'Chargée du vivier de talents',
+    'Bacino di talenti – Coordinatrice',
+    'Responsabile del bacino di talenti',
+    'Software Engineer supporting the talent pool',
+    'Talent Pool - Operations Internship (m/w/d)',
+    'Vivier de talent - Technicien de maintenance 5x8',
+    ...['Bern', 'St.Gallen', 'Chur', 'Luzern', 'Basel', 'Zürich'].map(
+      (city) => `Talent Community ${city} - Aufzug Monteur/Reparateur/Servicetechniker (m/w/d)`,
+    ),
+    'Talentpool Pflegefachperson HF 80-100%',
+    'Talent pool: Software Engineer',
+    'Candidatura spontanea - Talent Pool — Software Engineer',
+    'Talent Pool - for Software Engineer',
+    'Talent Pool — Candidatura spontanea — Software Engineer',
+    'Talent Pool Zürich – Analyst / Initiativbewerbung',
+    'Software Engineer : Talent Pool',
+    'Logistique – Vivier de talents',
+    'Sonova Engineer | Talent Pool',
+    'Talent Pool Zürich Engineer',
+  ])('keeps the vacancy %s', (title) => {
+    expect(isSpontaneousApplicationTitle(title)).toBe(false);
   });
 });

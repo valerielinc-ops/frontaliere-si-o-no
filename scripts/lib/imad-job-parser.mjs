@@ -30,7 +30,7 @@ import {
   SmartRecruitersApiError,
   smartRecruitersPostingUrls,
 } from './ats-clients/smartrecruiters-client.mjs';
-import { SPONTANEOUS_APPLICATION_RE } from './spontaneous-application.mjs';
+import { SPONTANEOUS_APPLICATION_RE, isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
 import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -160,7 +160,7 @@ function composeLocationText(loc = {}) {
  */
 export function isImadSpontaneousApplication(posting = {}) {
   const title = String(posting?.name || '').trim();
-  if (SPONTANEOUS_APPLICATION_RE.test(title)) return true;
+  if (isSpontaneousApplicationTitle(title, { company: IMAD_COMPANY_NAME })) return true;
   const customFields = Array.isArray(posting?.customField) ? posting.customField : [];
   return customFields.some((field) => {
     const label = `${field?.fieldLabel || ''} ${field?.valueLabel || ''}`;

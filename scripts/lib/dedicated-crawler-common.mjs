@@ -9893,7 +9893,7 @@ export function getMergeExclusionReasons(job, qualityCfg) {
   // An application container is not an opening (two went online as vacancies
   // in October). Kept out of the jobs here; mergeAndDeduplicate hands the entry
   // to the separate spontaneous-channels data.
-  if (isSpontaneousApplicationTitle(job.title)) reasons.push('spontaneous_application');
+  if (isSpontaneousApplicationTitle(job.title, { company: job.company })) reasons.push('spontaneous_application');
   if (!isLikelyJobDetailUrl(job.url || '') && !hasSeedMetaTargetScope(job)) reasons.push('non_detail_url');
   if (/linkedin\.com/i.test(String(job.url || ''))) reasons.push('linkedin_url');
   // #4587: hasSeedMetaTargetScope means the SEED URL was reached via a

@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { transcribeDetailed } from '../lib/asr.mjs';
+import { normalizeSpokenValues } from '../lib/asr-checks.mjs';
 import { ffmpeg } from '../lib/media.mjs';
 import { checkSpokenNumbers } from '../lib/qa.mjs';
 
@@ -21,18 +22,23 @@ export async function checkNumbersOnWork(work, { audio, secondOpinion = true, en
     const raw = JSON.parse(readFileSync(path.join(work, 'asr-final', 'transcript.json'), 'utf8'));
     primary = (Array.isArray(raw) ? raw : raw.words).map((w) => ({ text: String(w.text), start: Number(w.start), end: Number(w.end) }));
   }
-  let r = await checkSpokenNumbers({ words: plan.words, transcript: primary });
+  const values = plan.spokenValues ?? [];
+  const words = values.length ? normalizeSpokenValues(plan.words, values) : plan.words;
+  const heard = (list) => values.length ? normalizeSpokenValues(list, values, { transcript: true }) : list;
+  primary = heard(primary);
+  const language = plan.language ? { language: plan.language } : {};
+  let r = await checkSpokenNumbers({ words, transcript: primary });
   if (!r.ok && audio && secondOpinion) {
-    const second = await transcribe(audio, { dir: path.join(tmp, 'whisper'), env, engine: 'whisper' });
+    const second = await transcribe(audio, { dir: path.join(tmp, 'whisper'), env, ...language, engine: 'whisper' });
     let clip = 0;
     const retranscribe = async ({ from, to }) => {
       const dir = path.join(tmp, `clip-${clip++}`);
       mkdirSync(dir, { recursive: true });
       const wav = path.join(dir, 'frase.wav');
       await ffmpeg(['-y', '-ss', String(from), '-t', String(Math.max(0.5, to - from)), '-i', audio, '-vn', '-ac', '1', '-ar', '16000', wav]);
-      return (await transcribe(wav, { dir: path.join(dir, 'asr'), env, engine: 'whisper' })).words;
+      return heard((await transcribe(wav, { dir: path.join(dir, 'asr'), env, ...language, engine: 'whisper' })).words);
     };
-    r = await checkSpokenNumbers({ words: plan.words, transcript: primary, second: second.words, retranscribe });
+    r = await checkSpokenNumbers({ words, transcript: primary, second: heard(second.words), retranscribe });
     engines = `${engines} + whisper (${second.seconds} s)`;
   }
   return { ...r, engines };

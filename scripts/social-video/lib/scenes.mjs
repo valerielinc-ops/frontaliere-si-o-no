@@ -512,11 +512,11 @@ ${sf ? `<div class="stamp" id="${id}-stamp" style="font-size:${sf.size}px;letter
 
 // ── outro (a tutto schermo, non dentro la card) ─────────────────────────────
 /** Dove cade ogni blocco dell'outro; `zone` è la fascia verticale occupata dal testo (i coriandoli non ci passano). */
-export function outroLayout(show) {
+export function outroLayout(show, { wide = false } = {}) {
   const q = fitBlock(show.question, { font: D7, maxWidth: IW, maxHeight: 340, maxSize: 112, lineHeight: 1.03 });
   const cta = fitText(show.cta, { font: D7, maxWidth: 560, maxLines: 1, maxSize: 46 });
   const nn = (show.next ?? []).length;
-  const next = (show.next ?? []).map((n) => fitText(n, { font: D7, maxWidth: nn > 1 ? 330 : 560, maxLines: 1, maxSize: 36, minSize: 28 }));
+  const next = (show.next ?? []).map((n) => fitText(n, { font: D7, maxWidth: nn > 1 ? 330 : wide ? 680 : 560, maxLines: 1, maxSize: 36, minSize: wide ? 22 : 28 }));
   const qTop = 396;
   const ctaTop = qTop + q.height + 56;
   const chipsTop = ctaTop + 138;
@@ -525,8 +525,8 @@ export function outroLayout(show) {
   return { q, cta, next, qTop, ctaTop, chipsTop, zone: { top: 310, bottom, left: 80, right: 830 } };
 }
 
-export function outroMarkup(show) {
-  const { q, cta, next, qTop, ctaTop, chipsTop } = outroLayout(show);
+export function outroMarkup(show, opts) {
+  const { q, cta, next, qTop, ctaTop, chipsTop } = outroLayout(show, opts);
   return `<div id="o-logo" class="o-logo"><b>frontaliere</b><em>ticino</em><b>.ch</b></div>
 <h2 id="o-q" class="o-q" style="top:${qTop}px;font-size:${q.size}px;line-height:1.03">${wordLines(q.lines)}</h2>
 <div id="o-btn" class="o-btn" style="top:${ctaTop}px"><span class="o-btn-in" style="font-size:${cta.size}px">${esc(cta.lines[0])}<svg width="46" height="46" viewBox="0 0 46 46" fill="none"><path d="M8 23 H36 M24 11 L36 23 L24 35" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>

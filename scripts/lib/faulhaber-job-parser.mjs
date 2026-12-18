@@ -209,7 +209,7 @@ function parseListingData(body = '') {
     // offer (its `IsUnsolicitedApps` flag is not reliably set). It is an
     // application container, not a vacancy, and its one-paragraph body can
     // never meet the source-body floor (corpus run 36790878741).
-    if (row?.IsUnsolicitedApps === true || isSpontaneousApplicationTitle(title)) {
+    if (row?.IsUnsolicitedApps === true || isSpontaneousApplicationTitle(title, { company: FAULHABER_COMPANY_NAME })) {
       swissSpontaneousApplications += 1;
       recordSpontaneousChannel({
         company: FAULHABER_COMPANY_NAME,

@@ -64,7 +64,7 @@ export function extractPhysioswissListingCandidates(html = '', pageUrl = CAREER_
     try { parsed = new URL(link.url); } catch { continue; }
     if (!isTrustedDomain(parsed.href) || !PHYSIOSWISS_DETAIL_PATH_RX.test(parsed.pathname)) continue;
     const title = normalizePhysioswissListingTitle(link.text);
-    if (!title || title.length < 3 || isGenericVacancyTitle(title)) continue;
+    if (!title || title.length < 3 || isGenericVacancyTitle(title, { company: PHYSIOSWISS_COMPANY_NAME })) continue;
     if (seen.has(parsed.href)) continue;
     seen.add(parsed.href);
     candidates.push({ title, url: parsed.href, via: 'physioswiss-listing-link' });

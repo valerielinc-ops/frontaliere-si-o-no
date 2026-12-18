@@ -225,7 +225,7 @@ const QUESTIONS = Object.freeze({
   spontaneous: Object.freeze({
     name: 'spontaneous',
     type: 'predicate',
-    instructions: 'Is this posting a standing spontaneous or general application (an open invitation to apply, a talent pool, with no concrete vacancy for a defined role) rather than a concrete job opening?',
+    instructions: 'Is this posting a standing spontaneous or general application (an open invitation to apply, a talent pool, with no concrete vacancy for a defined role) rather than a concrete job opening? A talent pool or talent community for a named role is a concrete opening, even for ongoing hiring. Return false for titles such as “Talent pool – maintenance technician” and “Talent Community Bern – elevator mechanic”.',
   }),
   closed: Object.freeze({
     name: 'closed',
@@ -300,7 +300,7 @@ export function openQuestions(job, { tasks, mode }) {
   const out = [];
   const on = mode === 'on';
   if (!job || typeof job !== 'object') return out;
-  if (tasks.has('spontaneous') && !isSpontaneousApplicationTitle(job.title)
+  if (tasks.has('spontaneous') && !isSpontaneousApplicationTitle(job.title, { company: job.company })
     && WEAK_SPONTANEOUS_RE.test(`${clean(job.title)}\n${clean(job.description).slice(0, 400)}`)) {
     out.push({
       question: QUESTIONS.spontaneous,

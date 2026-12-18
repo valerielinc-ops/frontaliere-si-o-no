@@ -1015,6 +1015,7 @@ const frCore: Record<string, string> = {
  'jobBoard.pasteLink.reason.unreadable': 'Nous ne pouvons pas lire cette offre. Réessaie avec le lien de la page de l’offre.',
  'jobBoard.pasteLink.reason.closed': 'L’offre semble fermée ou n’est plus disponible.',
  'jobBoard.pasteLink.reason.list_page': 'C’est une page avec plusieurs offres. Ouvre celle qui t’intéresse et colle son lien.',
+ 'jobBoard.pasteLink.reason.not_a_posting': 'Cette page présente un métier ou une entreprise, pas une offre d’emploi précise. Ouvre l’offre qui t’intéresse et colle son lien.',
  'jobBoard.pasteLink.reason.not_switzerland': 'L’offre ne concerne pas un poste en Suisse.',
  'jobBoard.pasteLink.reason.country_unknown': 'Nous ne pouvons pas vérifier que le poste est en Suisse.',
  'jobBoard.pasteLink.reason.already_applied': 'Tu as déjà postulé à cette offre avec nous.',
