@@ -272,6 +272,7 @@ export function inspectFakeApplicationSubmissionSinks(portal) {
     [state?.gravityApplication?.submissions, 'counter'],
     [state?.rhbApplications, 'array'],
     [state?.sixApplications, 'array'],
+    [state?.summaryCv, 'array'],
     [state?.summarySubmissions, 'counter'],
     [state?.registrationRequests, 'counter'],
     [state?.adeccoTermsTitleUnknown?.submitAttempts, 'counter'],
