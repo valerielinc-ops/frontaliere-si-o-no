@@ -223,7 +223,7 @@ describe('previewExternalPosting: what is refused before paying', () => {
     ['no model response', undefined, 'unreadable'],
     ['an unrecognized model classification', { body: { ok: true, text: '{"kind":"unknown"}' } }, 'unreadable'],
   ])('handles %s', async (_scenario, modelResponse, reason) => {
-    const url = 'https://jobs.example.ch/professions/software-architect/';
+    const url = 'https://jobs.example.ch/professions/software-architect.html';
     const page = '<h1>Software architect</h1><p>' + 'Software architects design systems and help teams make technical decisions. '.repeat(8) + '</p>';
     const generate = vi.fn(async () => modelResponse);
     const { response } = await runPreview(url, { [url]: { body: page } }, { generate });
