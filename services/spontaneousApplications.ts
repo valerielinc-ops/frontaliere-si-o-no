@@ -13,7 +13,7 @@ import {
   spontaneousOrderTitle,
 } from '@/functions/src/lib/spontaneousApplication.js';
 
-export { SPONTANEOUS_APPLICATIONS_RC_KEY, normalizeDesiredArea, normalizeDesiredRole };
+export { SPONTANEOUS_APPLICATIONS_RC_KEY, isSpontaneousChannelFresh, normalizeDesiredArea, normalizeDesiredRole };
 
 /**
  * Candidatura spontanea: l'azienda non cerca una figura precisa, accetta candidature. NON e' un annuncio: i canali
@@ -34,7 +34,12 @@ export interface SpontaneousChannel {
 
 /** True only once Remote Config says `on`; every doubt (loading, error, off) is false. */
 export function useSpontaneousApplicationsEnabled(): boolean {
-  const [enabled, setEnabled] = useState(false);
+  return useSpontaneousApplicationsStatus() === true;
+}
+
+/** Null until Remote Config has resolved. */
+export function useSpontaneousApplicationsStatus(): boolean | null {
+  const [enabled, setEnabled] = useState<boolean | null>(null);
   useEffect(() => {
     let cancelled = false;
     getPublicConfigValue(SPONTANEOUS_APPLICATIONS_RC_KEY)
@@ -73,10 +78,10 @@ export function resetSpontaneousChannelsRequest(): void {
 }
 
 /** The channels, only while the switch is on. */
-export function useSpontaneousChannels(enabled: boolean): SpontaneousChannel[] {
-  const [channels, setChannels] = useState<SpontaneousChannel[]>([]);
+export function useSpontaneousChannels(enabled: boolean): SpontaneousChannel[] | null {
+  const [channels, setChannels] = useState<SpontaneousChannel[] | null>(null);
   useEffect(() => {
-    if (!enabled) { setChannels([]); return undefined; }
+    if (!enabled) { setChannels(null); return undefined; }
     let cancelled = false;
     void loadSpontaneousChannels().then((list) => { if (!cancelled) setChannels(list); });
     return () => { cancelled = true; };
@@ -134,6 +139,31 @@ export function channelsMatchingQuery(channels: SpontaneousChannel[], query: str
       || (word.length <= 3 ? own.includes(word) : own.some((candidate) => candidate.startsWith(word)))
     ));
   });
+}
+
+const SPONTANEOUS_DRAFT_KEY = 'frontaliere:spontaneous-board-draft';
+
+export function storeSpontaneousBoardDraft(id: string, choice: SpontaneousChoice): void {
+  try {
+    sessionStorage.setItem(SPONTANEOUS_DRAFT_KEY, JSON.stringify({ id, ...choice, expiresAt: Date.now() + 10 * 60_000 }));
+  } catch {
+    // The board can still open the form when browser storage is unavailable.
+  }
+}
+
+export function takeSpontaneousBoardDraft(id: string): SpontaneousChoice | null {
+  try {
+    const raw = sessionStorage.getItem(SPONTANEOUS_DRAFT_KEY);
+    if (!raw) return null;
+    const draft = JSON.parse(raw);
+    if (draft?.id !== id || typeof draft.expiresAt !== 'number' || draft.expiresAt <= Date.now()) return null;
+    sessionStorage.removeItem(SPONTANEOUS_DRAFT_KEY);
+    const desiredRole = normalizeDesiredRole(draft.desiredRole);
+    const desiredArea = normalizeDesiredArea(draft.desiredArea);
+    return { desiredRole, ...(desiredArea ? { desiredArea } : {}) };
+  } catch {
+    return null;
+  }
 }
 
 export interface SpontaneousChoice {

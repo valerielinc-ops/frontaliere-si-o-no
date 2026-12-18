@@ -175,6 +175,7 @@ const CompanyFollowMount: React.FC<{ staticCompanyPath?: string | null }> = ({ s
                       companyKey={t.props.companyKey}
                       companySlug={staticCompanySlug}
                       offerAvailable={false}
+                      boardPath={staticCompanyPath?.replace(/[^/]+\/?$/, '')}
                     />
                   </Suspense>
                 )}
