@@ -2,7 +2,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { portalPassFrom, portalPassRecord, redactStopReport, stopIssue } from '../scripts/assisted-application/lib/portal/stop-report.mjs';
+import {
+  consumePortalStopRecovery,
+  persistPortalStopRecovery,
+  portalPassFrom,
+  portalPassRecord,
+  redactStopReport,
+  stopIssue,
+} from '../scripts/assisted-application/lib/portal/stop-report.mjs';
 import { readPortalPass, reportPortalOutcome } from '../scripts/assisted-application/report-portal-stop.mjs';
 
 const tempDirs: string[] = [];
@@ -28,6 +35,7 @@ function pass(host: string, overrides: Record<string, unknown> = {}) {
     mode: 'submit',
     step: 7,
     stage: 'submitted',
+    round: 2,
     ...overrides,
   };
 }
@@ -47,6 +55,48 @@ function stop(host: string, path = '/career', reason = 'account') {
 }
 
 const runUrl = 'https://github.com/example/repo/actions/runs/123';
+const orderId = 'order-123';
+
+function memorySubmissionStore(initial: unknown = null) {
+  let record = initial === null ? {} : { portalStopRecovery: initial };
+  let version = 0;
+  let retries = 0;
+  const ref = { path: 'assisted_applications/order-123/automation/submission' };
+  const db = {
+    runTransaction: async (callback: (transaction: any) => Promise<unknown>) => {
+      for (let attempt = 0; attempt < 6; attempt += 1) {
+        let readVersion: number | null = null;
+        const writes: Array<{ target: unknown; patch: Record<string, unknown> }> = [];
+        const transaction = {
+          get: async (target: unknown) => {
+            if (target !== ref) return { exists: false, data: () => ({}) };
+            readVersion ??= version;
+            const snapshot = { ...record };
+            return { exists: true, data: () => ({ ...snapshot }) };
+          },
+          set: (target: unknown, patch: Record<string, unknown>) => writes.push({ target, patch }),
+        };
+        const result = await callback(transaction);
+        if (readVersion !== null && readVersion !== version) {
+          retries += 1;
+          continue;
+        }
+        for (const write of writes) if (write.target === ref) record = { ...record, ...write.patch };
+        if (writes.length) version += 1;
+        return result;
+      }
+      throw new Error('memory_transaction_contention');
+    },
+  };
+  return { db, ref, read: () => ({ ...record }), retries: () => retries };
+}
+
+function recoveryCallbacks(recovery: unknown, consume = vi.fn(() => true)) {
+  return {
+    readPendingRecovery: vi.fn(async () => ({ recovery })),
+    consumeRecovery: consume,
+  };
+}
 
 describe('recupero delle issue portal-stop', () => {
   it('serializza una sola receipt candidate-free per posting_mismatch', () => {
@@ -103,6 +153,37 @@ describe('recupero delle issue portal-stop', () => {
     expect(issue.title).not.toContain('[recovery-key:');
   });
 
+  it('persist key transazionalmente senza sovrascrivere stop diversi e avanza solo il round dello stesso stop', async () => {
+    const key = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career', 'account'))).recoveryKey;
+    const otherKey = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career', 'portal_needs_candidate'))).recoveryKey;
+    const store = memorySubmissionStore();
+
+    const results = await Promise.all([
+      persistPortalStopRecovery({ db: store.db, submissionRef: store.ref, key, round: 1 }),
+      persistPortalStopRecovery({ db: store.db, submissionRef: store.ref, key, round: 1 }),
+    ]);
+    expect(results).toEqual([true, true]);
+    expect(store.retries()).toBeGreaterThan(0);
+    expect(store.read()).toEqual({ portalStopRecovery: { key, round: 1 } });
+    expect(await persistPortalStopRecovery({ db: store.db, submissionRef: store.ref, key: otherKey, round: 2 })).toBe(false);
+    expect(await persistPortalStopRecovery({ db: store.db, submissionRef: store.ref, key, round: 0 })).toBe(false);
+    expect(await persistPortalStopRecovery({ db: store.db, submissionRef: store.ref, key, round: 3 })).toBe(true);
+    expect(await persistPortalStopRecovery({ db: store.db, submissionRef: store.ref, key, round: 2 })).toBe(false);
+    expect(store.read()).toEqual({ portalStopRecovery: { key, round: 3 } });
+    expect(JSON.stringify(store.read())).not.toContain('/career');
+  });
+
+  it('consuma il pending con compare-and-set esatto e tollera la redelivery dopo il consume', async () => {
+    const key = 'a'.repeat(64);
+    const store = memorySubmissionStore({ key, round: 2 });
+    expect(await consumePortalStopRecovery({ db: store.db, submissionRef: store.ref, key, round: 1 })).toBe(false);
+    expect(await consumePortalStopRecovery({ db: store.db, submissionRef: store.ref, key: 'b'.repeat(64), round: 2 })).toBe(false);
+    expect(store.read()).toEqual({ portalStopRecovery: { key, round: 2 } });
+    expect(await consumePortalStopRecovery({ db: store.db, submissionRef: store.ref, key, round: 2 })).toBe(true);
+    expect(store.read()).toEqual({ portalStopRecovery: null });
+    expect(await consumePortalStopRecovery({ db: store.db, submissionRef: store.ref, key, round: 2 })).toBe(true);
+  });
+
   it('non inventa una decisione di mismatch da una receipt incompleta o incoerente', () => {
     const base = {
       host: 'jobs.example', path: '/de/job/*', reason: 'posting_mismatch', channel: 'employer_site', step: 1,
@@ -125,14 +206,16 @@ describe('recupero delle issue portal-stop', () => {
       event: { type: 'submit_succeeded' },
       evidence: { finalUrl: 'https://career5.successfactors.eu/confirmation', steps: [{}, {}, {}] },
       dryRun: false,
+      round: 2,
     });
-    expect(submitted).toEqual({ host: 'career5.successfactors.eu', channel: 'successfactors', step: 3, stage: 'submitted' });
+    expect(submitted).toEqual({ host: 'career5.successfactors.eu', channel: 'successfactors', step: 3, stage: 'submitted', round: 2 });
     expect(portalPassFrom({
       applyUrl: 'https://career5.successfactors.eu/career/apply/123',
       channel: 'successfactors',
       event: { type: 'dry_run_ready' },
       evidence: { finalButton: { label: 'Invia' }, steps: [{}, {}, {}, {}] },
       dryRun: true,
+      round: 2,
     })).toMatchObject({ host: 'career5.successfactors.eu', step: 4, stage: 'final_review' });
     expect(portalPassFrom({
       applyUrl: 'https://career5.successfactors.eu/career/apply/123',
@@ -145,7 +228,7 @@ describe('recupero delle issue portal-stop', () => {
     const dir = fixture();
     const file = join(dir, 'portal-pass.json');
     writeFileSync(file, JSON.stringify(portalPassRecord(submitted, 'submit')));
-    expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual({ host: 'career5.successfactors.eu', channel: 'successfactors', mode: 'submit', step: 3, stage: 'submitted' });
+    expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual({ host: 'career5.successfactors.eu', channel: 'successfactors', mode: 'submit', step: 3, stage: 'submitted', round: 2 });
     expect(readPortalPass(file)).toEqual(expect.objectContaining({ host: 'career5.successfactors.eu', mode: 'submit' }));
   });
 
@@ -162,6 +245,133 @@ describe('recupero delle issue portal-stop', () => {
     expect(readPortalPass(file)).toBeNull();
   });
 
+  it('collega stop, submission pending, pass sulla route esatta, issue e consume CAS', async () => {
+    const cleanStop = redactStopReport(stop('career5.successfactors.eu', '/career/12345', 'account'));
+    const issue = stopIssue(cleanStop);
+    const store = memorySubmissionStore();
+    const submissionRef = store.ref;
+    expect(await persistPortalStopRecovery({ db: store.db, submissionRef, key: issue.recoveryKey, round: 2 })).toBe(true);
+    expect(store.read()).toEqual({ portalStopRecovery: { key: issue.recoveryKey, round: 2 } });
+
+    const success = {
+      channel: 'successfactors',
+      event: { type: 'submit_succeeded' },
+      evidence: { finalUrl: 'https://career5.successfactors.eu/confirmation', steps: [{}, {}] },
+      dryRun: false,
+      pendingRecovery: store.read().portalStopRecovery,
+      round: 2,
+    };
+    const routeMismatch = portalPassFrom({ applyUrl: 'https://career5.successfactors.eu/quick-apply/99', ...success });
+    expect(routeMismatch).not.toHaveProperty('portalStopKey');
+    const staleRound = portalPassFrom({ applyUrl: 'https://career5.successfactors.eu/career/67890', ...success, round: 3 });
+    expect(staleRound).not.toHaveProperty('portalStopKey');
+    for (const applyUrl of [
+      'http://career5.successfactors.eu/career/67890',
+      'https://user@career5.successfactors.eu/career/67890',
+      'https://career5.successfactors.eu/career/67890#other',
+    ]) {
+      expect(portalPassFrom({ applyUrl, ...success })).not.toHaveProperty('portalStopKey');
+    }
+    const submitted = portalPassFrom({ applyUrl: 'https://career5.successfactors.eu/career/67890', ...success });
+    expect(submitted).toMatchObject({ portalStopKey: issue.recoveryKey, round: 2, stage: 'submitted' });
+
+    const dir = fixture();
+    const portalPass = join(dir, 'portal-pass.json');
+    writeJson(portalPass, portalPassRecord(submitted!, 'submit'));
+    const marker = readPortalPass(portalPass);
+    expect(marker).toMatchObject({ portalStopKey: issue.recoveryKey, round: 2 });
+    const consumeRecovery = vi.fn((input) => consumePortalStopRecovery(input));
+    const result = await reportPortalOutcome({
+      stopReportFile: join(dir, 'missing-stop.json'),
+      portalPassFile: portalPass,
+      orderId,
+      runUrl,
+      readPendingRecovery: async () => ({ db: store.db, submissionRef, recovery: store.read().portalStopRecovery }),
+      findOpenIssues: async () => [{ number: 22, title: issue.title }],
+      findClosedIssues: async () => [],
+      resolveIssueByNumber: async () => ({ persisted: true }),
+      consumeRecovery,
+      createIssue: vi.fn(),
+    });
+    expect(result).toMatchObject({ action: 'recovered', closed: 1, consumed: true });
+    expect(consumeRecovery).toHaveBeenCalledWith(expect.objectContaining({ key: issue.recoveryKey, round: 2 }));
+    expect(store.read()).toEqual({ portalStopRecovery: null });
+    expect(JSON.stringify(marker)).not.toContain('/career');
+  });
+
+  it('consuma in modo idempotente se la issue era già chiusa prima del CAS precedente', async () => {
+    const issue = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career', 'account')));
+    const dir = fixture();
+    const portalPass = join(dir, 'portal-pass.json');
+    writeJson(portalPass, pass('career5.successfactors.eu', { portalStopKey: issue.recoveryKey }));
+    const recovery = recoveryCallbacks({ key: issue.recoveryKey, round: 2 });
+    const resolveIssueByNumber = vi.fn();
+    const result = await reportPortalOutcome({
+      stopReportFile: join(dir, 'missing-stop.json'),
+      portalPassFile: portalPass,
+      orderId,
+      runUrl,
+      findOpenIssues: vi.fn(() => []),
+      findClosedIssues: vi.fn(() => [{ number: 22, title: issue.title }]),
+      resolveIssueByNumber,
+      createIssue: vi.fn(),
+      ...recovery,
+    });
+    expect(result).toMatchObject({ action: 'recovered', closed: 0, alreadyClosed: true, consumed: true });
+    expect(resolveIssueByNumber).not.toHaveBeenCalled();
+    expect(recovery.consumeRecovery).toHaveBeenCalledTimes(1);
+  });
+
+  it('non cerca né consuma se la submission è passata a un round più nuovo', async () => {
+    const issue = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career', 'account')));
+    const dir = fixture();
+    const portalPass = join(dir, 'portal-pass.json');
+    writeJson(portalPass, pass('career5.successfactors.eu', { portalStopKey: issue.recoveryKey, round: 2 }));
+    const recovery = recoveryCallbacks({ key: issue.recoveryKey, round: 3 });
+    const findOpenIssues = vi.fn(() => [{ number: 23, title: issue.title }]);
+    const resolveIssueByNumber = vi.fn();
+
+    const result = await reportPortalOutcome({
+      stopReportFile: join(dir, 'missing-stop.json'),
+      portalPassFile: portalPass,
+      orderId,
+      runUrl,
+      findOpenIssues,
+      findClosedIssues: vi.fn(() => []),
+      resolveIssueByNumber,
+      createIssue: vi.fn(),
+      ...recovery,
+    });
+
+    expect(result).toMatchObject({ action: 'recovered', closed: 0, skipped: 'recovery-record-mismatch' });
+    expect(findOpenIssues).not.toHaveBeenCalled();
+    expect(resolveIssueByNumber).not.toHaveBeenCalled();
+    expect(recovery.consumeRecovery).not.toHaveBeenCalled();
+  });
+
+  it('non consuma la key quando il resolve non persiste la chiusura', async () => {
+    const issue = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career', 'account')));
+    const dir = fixture();
+    const portalPass = join(dir, 'portal-pass.json');
+    writeJson(portalPass, pass('career5.successfactors.eu', { portalStopKey: issue.recoveryKey }));
+    const recovery = recoveryCallbacks({ key: issue.recoveryKey, round: 2 });
+
+    const result = await reportPortalOutcome({
+      stopReportFile: join(dir, 'missing-stop.json'),
+      portalPassFile: portalPass,
+      orderId,
+      runUrl,
+      findOpenIssues: vi.fn(() => [{ number: 24, title: issue.title }]),
+      findClosedIssues: vi.fn(() => []),
+      resolveIssueByNumber: vi.fn(async () => ({ persisted: false, skipped: 'not-open' })),
+      createIssue: vi.fn(),
+      ...recovery,
+    });
+
+    expect(result).toMatchObject({ action: 'recovered', closed: 0 });
+    expect(recovery.consumeRecovery).not.toHaveBeenCalled();
+  });
+
   it('chiude solo la issue con la stessa chiave, non altre issue dello stesso host o reason', async () => {
     const dir = fixture();
     const portalPass = join(dir, 'portal-pass.json');
@@ -176,13 +386,17 @@ describe('recupero delle issue portal-stop', () => {
     ]));
     const resolveIssueByNumber = vi.fn(() => ({ number: 11914, persisted: true }));
 
+    const recovery = recoveryCallbacks({ key: targetIssue.recoveryKey, round: 2 });
     await reportPortalOutcome({
       stopReportFile: join(dir, 'missing-stop.json'),
       portalPassFile: portalPass,
+      orderId,
       runUrl,
       findOpenIssues,
+      findClosedIssues: vi.fn(() => []),
       resolveIssueByNumber,
       createIssue: vi.fn(),
+      ...recovery,
     });
 
     expect(findOpenIssues).toHaveBeenCalledWith('[portal-stop] career5.successfactors.eu:');
@@ -193,6 +407,7 @@ describe('recupero delle issue portal-stop', () => {
     }));
     expect(resolveIssueByNumber.mock.calls[0][1].preface).toContain('submit');
     expect(resolveIssueByNumber.mock.calls[0][1].preface).toContain('7');
+    expect(recovery.consumeRecovery).toHaveBeenCalledWith(expect.objectContaining({ key: targetIssue.recoveryKey, round: 2 }));
   });
 
   it('non chiude l’host B quando il pass riguarda l’host A', async () => {
@@ -203,16 +418,20 @@ describe('recupero delle issue portal-stop', () => {
     writeJson(portalPass, pass('host-a.example', { portalStopKey: hostAIssue.recoveryKey }));
     const resolveIssueByNumber = vi.fn(() => ({ persisted: true }));
 
+    const recovery = recoveryCallbacks({ key: hostAIssue.recoveryKey, round: 2 });
     await reportPortalOutcome({
       stopReportFile: join(dir, 'missing-stop.json'),
       portalPassFile: portalPass,
+      orderId,
       runUrl,
       findOpenIssues: vi.fn(() => [
         { number: 10, title: hostAIssue.title },
         { number: 11, title: hostBIssue.title },
       ]),
+      findClosedIssues: vi.fn(() => []),
       resolveIssueByNumber,
       createIssue: vi.fn(),
+      ...recovery,
     });
 
     expect(resolveIssueByNumber).toHaveBeenCalledTimes(1);
@@ -282,13 +501,11 @@ describe('recupero delle issue portal-stop', () => {
     expect(createIssue).not.toHaveBeenCalled();
   });
 
-  it('chiude duplicati solo della stessa chiave esatta, non tutte le issue dello stesso host', async () => {
+  it('resta fail-closed quando più issue portano la stessa chiave esatta', async () => {
     const dir = fixture();
     const portalPass = join(dir, 'portal-pass.json');
     const targetIssue = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career', 'account')));
-    writeJson(portalPass, pass('career5.successfactors.eu', {
-      mode: 'dry_run', stage: 'final_review', step: 9, portalStopKey: targetIssue.recoveryKey,
-    }));
+    writeJson(portalPass, pass('career5.successfactors.eu', { portalStopKey: targetIssue.recoveryKey }));
     const resolveIssueByNumber = vi.fn(() => ({ persisted: true }));
     const issues = [
       { number: 12092, title: targetIssue.title },
@@ -296,21 +513,20 @@ describe('recupero delle issue portal-stop', () => {
       { number: 11917, title: stopIssue(redactStopReport(stop('career5.successfactors.eu', '/other', 'account'))).title },
     ];
 
+    const recovery = recoveryCallbacks({ key: targetIssue.recoveryKey, round: 2 });
     await reportPortalOutcome({
       stopReportFile: join(dir, 'missing-stop.json'),
       portalPassFile: portalPass,
+      orderId,
       runUrl,
       findOpenIssues: vi.fn(() => issues),
+      findClosedIssues: vi.fn(() => [{ number: 11913, title: targetIssue.title }]),
       resolveIssueByNumber,
       createIssue: vi.fn(),
+      ...recovery,
     });
 
-    expect(resolveIssueByNumber).toHaveBeenCalledTimes(2);
-    expect(resolveIssueByNumber.mock.calls.map(([number]) => number)).toEqual([12092, 11914]);
-    for (const [, options] of resolveIssueByNumber.mock.calls) {
-      expect(options.preface).toContain('dry_run');
-      expect(options.preface).toContain('final_review');
-      expect(options.preface).toContain('9');
-    }
+    expect(resolveIssueByNumber).not.toHaveBeenCalled();
+    expect(recovery.consumeRecovery).not.toHaveBeenCalled();
   });
 });

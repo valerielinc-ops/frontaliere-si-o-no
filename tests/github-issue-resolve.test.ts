@@ -8,7 +8,7 @@ vi.mock('node:child_process', () => {
   return { ...mock, default: mock };
 });
 
-const { findOpenGithubIssuesByTitlePrefix, resolveGithubIssue } = await import('../scripts/lib/github-issue-creator.mjs');
+const { findClosedGithubIssuesByTitlePrefix, findOpenGithubIssuesByTitlePrefix, resolveGithubIssue } = await import('../scripts/lib/github-issue-creator.mjs');
 
 function ghCalls(): string[][] {
   return execFileSync.mock.calls
@@ -182,6 +182,22 @@ describe('resolveGithubIssue — close canonical issue on green', () => {
     });
 
     expect(findOpenGithubIssuesByTitlePrefix('[portal-stop] career5.successfactors.eu:')?.map((issue) => issue.number)).toEqual([12092, 11914]);
+  });
+
+  it('lists closed issues separately for idempotent recovery after a close-before-CAS crash', () => {
+    execFileSync.mockImplementation((_cmd: string, args: string[]) => {
+      if (args[0] === 'issue' && args[1] === 'list') {
+        expect(args).toContain('--state');
+        expect(args[args.indexOf('--state') + 1]).toBe('closed');
+        return JSON.stringify([
+          { number: 12092, title: '[portal-stop] career5.successfactors.eu: [recovery-key:abc] closed' },
+          { number: 12093, title: '[portal-stop] career50.successfactors.eu: unrelated' },
+        ]);
+      }
+      return '';
+    });
+
+    expect(findClosedGithubIssuesByTitlePrefix('[portal-stop] career5.successfactors.eu:')?.map((issue) => issue.number)).toEqual([12092]);
   });
 
   it('only matches an exact stable-title prefix, not a fuzzy token hit', () => {

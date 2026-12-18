@@ -218,6 +218,8 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ORDER_ID: ${{ inputs.order_id }}
+          ROUND: ${{ inputs.round }}
           STOP_REPORT: ${{ runner.temp }}/portal-stop.json
           PORTAL_PASS: ${{ runner.temp }}/portal-pass.json
           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}

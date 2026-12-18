@@ -191,21 +191,27 @@ describe('closingRefFor sulle issue di un monitor', () => {
 
     const prefixes: string[] = [];
     const resolutions: number[] = [];
+    const consumed: unknown[] = [];
     const result = await closeRecoveredPortalStops({
-      host: 'adecco.example.test', channel: 'synthetic', mode: 'dry_run', step: 3, stage: 'final_review', portalStopKey,
+      host: 'adecco.example.test', channel: 'synthetic', mode: 'submit', step: 3, stage: 'submitted', round: 2, portalStopKey,
     }, {
+      orderId: 'order-123',
       findOpenIssues: async (prefix) => {
         prefixes.push(prefix);
         return [{ number: 21893, title }];
       },
+      findClosedIssues: async () => [],
+      readPendingRecovery: async () => ({ recovery: { key: portalStopKey, round: 2 } }),
       resolveIssueByNumber: async (number) => {
         resolutions.push(number);
         return { persisted: true };
       },
+      consumeRecovery: async (value) => { consumed.push(value); return true; },
     });
-    expect(result).toMatchObject({ closed: 1, lookupFailed: false });
+    expect(result).toMatchObject({ closed: 1, lookupFailed: false, consumed: true });
     expect(prefixes).toEqual(['[portal-stop] adecco.example.test:']);
     expect(resolutions).toEqual([21893]);
+    expect(consumed).toEqual([expect.objectContaining({ key: portalStopKey, round: 2 })]);
   });
 
   it('lascia Closes alla stessa issue con un titolo ordinario', async () => {

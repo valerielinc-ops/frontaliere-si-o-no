@@ -28,12 +28,18 @@ import { portalAccountStore } from './lib/portal/account.mjs';
 import { portalKnowledgeStore } from './lib/portal/knowledge.mjs';
 import { createPlanReuse, planReuseEnabled, planReuseStore } from '../../functions/src/assistedApplicationPlanReuse.js';
 import { CODEX_FALLBACK_MODEL } from '../lib/codex-fallback-contract.mjs';
-import { candidateValues, portalPassRecord, redactStopReport } from './lib/portal/stop-report.mjs';
+import {
+  candidateValues,
+  persistPortalStopRecovery,
+  portalPassRecord,
+  portalStopRecoveryKey,
+  redactStopReport,
+} from './lib/portal/stop-report.mjs';
 import { dedupePortalQuestions, portalQuestionKey, readPortalRequirements } from './lib/portal/portal.mjs';
 import { persistLivePortalRequirementsDetailed } from './lib/portal/merge-live-requirements.mjs';
 import { scheduleFollowups } from '../../functions/src/assistedApplicationFollowup.js';
 import { portalNeedsPlanner, submitApplication } from './lib/submit.mjs';
-import { submissionGuard } from '../../functions/src/assistedApplicationSubmissionGuard.js';
+import { submissionGuard, submissionRefFor } from '../../functions/src/assistedApplicationSubmissionGuard.js';
 import { persistPreparedPhoto as persistPreparedPhotoForSubmission } from './lib/persist-prepared-photo.mjs';
 import { supersededPhotoPdf } from '../../functions/src/assistedApplicationTailoredCvPdf.js';
 import { withRegisteredCandidateEmail } from '../../functions/src/assistedApplicationDocumentIdentity.js';
@@ -152,11 +158,13 @@ async function main() {
   const { getStorage } = await import('firebase-admin/storage');
   const bucket = getStorage().bucket(BUCKET);
   const orderRef = db.collection('assisted_applications').doc(orderId);
-  const [orderSnapshot, flowSnapshot, draftSnapshot, intakeSnapshot] = await Promise.all([
+  const submissionRef = submissionRefFor(db, orderId);
+  const [orderSnapshot, flowSnapshot, draftSnapshot, intakeSnapshot, submissionSnapshot] = await Promise.all([
     orderRef.get(),
     orderRef.collection('automation').doc('flow').get(),
     orderRef.collection('ai_drafts').doc('current').get(),
     orderRef.collection('automation').doc('intake').get(),
+    submissionRef.get(),
   ]);
   if (!orderSnapshot.exists || !flowSnapshot.exists) {
     summary(`mode=${mode} skipped: no order or no flow`);
@@ -301,6 +309,7 @@ async function main() {
     }) : null;
     const event = await submitApplication({
       order, orderId, flow: executionFlow, draft: submitDraft, cvBuffer, cvType, bucket, runKey, sendCascade: sendEmailCascade,
+      portalStopRecovery: submissionSnapshot.data()?.portalStopRecovery,
       planReuse,
       dryRun,
       submissionGuard: dryRun ? null : submissionGuard(db, orderId, round, { answerSourceGuard }),
@@ -376,7 +385,23 @@ async function main() {
           Object.values(flow.formOverrides || {}),
           order.candidateAlias?.address || '',
         ]);
-        writeFileSync(file, JSON.stringify(redactStopReport(event.stopReport, values)));
+        const cleanStopReport = redactStopReport(event.stopReport, values);
+        const recoveryKey = portalStopRecoveryKey({
+          host: cleanStopReport.host,
+          path: cleanStopReport.path,
+          reason: cleanStopReport.reason,
+        });
+        if (mode === 'submit' && recoveryKey) {
+          try {
+            if (!await persistPortalStopRecovery({ db, submissionRef, key: recoveryKey, round })) {
+              summary('portal stop recovery key not persisted');
+            }
+          } catch {
+            // The issue marker is still useful; recovery remains fail-closed without its durable order key.
+            summary('portal stop recovery key not persisted');
+          }
+        }
+        writeFileSync(file, JSON.stringify(cleanStopReport));
       }
       delete event.stopReport;
     }

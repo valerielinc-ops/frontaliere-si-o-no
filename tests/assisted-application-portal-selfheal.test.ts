@@ -905,7 +905,7 @@ describe('portal runner self-correction', () => {
     expect(clean.buttons).toEqual(['Profilo di [dato del candidato]', 'Invia']);
 
     const issue = stopIssue(clean, 'https://github.com/o/r/actions/runs/1');
-    expect(issue.title).toBe('[portal-stop] jobs.example: pagina non superata su /apply');
+    expect(issue.title).toBe(`[portal-stop] jobs.example: [recovery-key:${issue.recoveryKey}] pagina non superata su /apply`);
     expect(issue.dedupKey).toBe(issue.title);
     expect(issue.description).toContain('`Invia`');
     expect(issue.description).toContain('onBeforeSubmit');

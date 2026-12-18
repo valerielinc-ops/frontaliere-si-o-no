@@ -83,6 +83,76 @@ export function portalStopRecoveryKey({ host, path, reason } = {}) {
     .digest('hex');
 }
 
+/**
+ * Match a persisted stop digest only to the current selected application route.
+ * The reason remains inside the digest; malformed or round-mismatched records
+ * cannot be used to resolve an issue.
+ */
+export function portalStopRecoveryKeyForRoute({ applyUrl, pendingRecovery, round } = {}) {
+  if (!pendingRecovery || typeof pendingRecovery !== 'object' || Array.isArray(pendingRecovery)
+    || Object.keys(pendingRecovery).sort().join(',') !== 'key,round'
+    || typeof pendingRecovery.key !== 'string' || !PORTAL_STOP_KEY_RE.test(pendingRecovery.key)
+    || !Number.isSafeInteger(pendingRecovery.round) || pendingRecovery.round < 1
+    || !Number.isSafeInteger(round) || round !== pendingRecovery.round) return '';
+  let route;
+  try {
+    route = new URL(String(applyUrl || ''));
+  } catch {
+    return '';
+  }
+  if (route.protocol !== 'https:' || route.username || route.password || route.hash || !route.hostname) return '';
+  const persisted = pendingRecovery.key.toLowerCase();
+  let matched = '';
+  for (const reason of Object.keys(PORTAL_STOP_CODES)) {
+    const key = portalStopRecoveryKey({ host: route.hostname, path: route.pathname, reason });
+    if (key === persisted) {
+      if (matched) return '';
+      matched = key;
+    }
+  }
+  return matched;
+}
+
+/** Persist one anonymous stop identity per submission; a different pending stop is never overwritten. */
+export async function persistPortalStopRecovery({ db, submissionRef, key, round } = {}) {
+  if (!PORTAL_STOP_KEY_RE.test(String(key || '')) || !Number.isSafeInteger(round) || round < 1
+    || !db?.runTransaction || !submissionRef) return false;
+  return db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(submissionRef);
+    if (!snapshot?.exists) return false;
+    const current = snapshot.data()?.portalStopRecovery;
+    if (current != null) {
+      if (typeof current !== 'object' || Array.isArray(current)
+        || Object.keys(current).sort().join(',') !== 'key,round'
+        || typeof current.key !== 'string' || !PORTAL_STOP_KEY_RE.test(current.key)
+        || !Number.isSafeInteger(current.round) || current.round < 1) return false;
+      if (current.key.toLowerCase() !== key.toLowerCase()) return false;
+      if (current.round === round) return true;
+      if (round < current.round) return false;
+      transaction.set(submissionRef, { portalStopRecovery: { key: key.toLowerCase(), round } }, { merge: true });
+      return true;
+    }
+    transaction.set(submissionRef, { portalStopRecovery: { key: key.toLowerCase(), round } }, { merge: true });
+    return true;
+  });
+}
+
+/** Consume a pending stop only when the exact digest and submission round still match. */
+export async function consumePortalStopRecovery({ db, submissionRef, key, round } = {}) {
+  if (!PORTAL_STOP_KEY_RE.test(String(key || '')) || !Number.isSafeInteger(round) || round < 1
+    || !db?.runTransaction || !submissionRef) return false;
+  return db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(submissionRef);
+    const current = snapshot?.data()?.portalStopRecovery;
+    if (current == null) return true;
+    if (typeof current !== 'object' || Array.isArray(current)
+      || Object.keys(current || {}).sort().join(',') !== 'key,round'
+      || current.key !== key.toLowerCase() || current.round !== round) return false;
+    transaction.set(submissionRef, { portalStopRecovery: null }, { merge: true });
+    return true;
+  });
+}
+
 export function portalStopRecoveryKeyFromTitle(title) {
   const matches = [...String(title || '').matchAll(/\[recovery-key:([a-f0-9]{64})\]/giu)];
   return matches.length === 1 ? matches[0][1].toLowerCase() : '';
@@ -167,7 +237,7 @@ export function redactStopReport(report, values = []) {
  * Candidate-free proof that the portal runner reached its reliable success
  * boundary: confirmed after submit, or final review before a dry-run click.
  */
-export function portalPassFrom({ applyUrl, channel, event, evidence, dryRun }) {
+export function portalPassFrom({ applyUrl, channel, event, evidence, dryRun, pendingRecovery, round }) {
   const stage = event?.type === 'submit_succeeded' && !dryRun
     ? 'submitted'
     : event?.type === 'dry_run_ready' && dryRun && evidence?.finalButton
@@ -183,13 +253,15 @@ export function portalPassFrom({ applyUrl, channel, event, evidence, dryRun }) {
   }
   if (!host) return null;
   const step = Number(evidence?.steps?.length);
+  const portalStopKey = stage === 'submitted'
+    ? portalStopRecoveryKeyForRoute({ applyUrl, pendingRecovery, round }) : '';
   return {
     host,
     channel: String(channel || '').slice(0, 80),
     step: Number.isSafeInteger(step) && step >= 1 ? step : 0,
     stage,
-    ...(PORTAL_STOP_KEY_RE.test(String(evidence?.portalStopRecoveryKey || '').trim())
-      ? { portalStopKey: String(evidence.portalStopRecoveryKey).trim().toLowerCase() } : {}),
+    ...(Number.isSafeInteger(round) && round >= 1 ? { round } : {}),
+    ...(portalStopKey ? { portalStopKey } : {}),
   };
 }
 
@@ -201,6 +273,7 @@ export function portalPassRecord(pass, mode) {
     mode: String(mode || ''),
     step: Number(pass?.step) || 0,
     stage: String(pass?.stage || ''),
+    ...(Number.isSafeInteger(pass?.round) && pass.round >= 1 ? { round: pass.round } : {}),
     ...(PORTAL_STOP_KEY_RE.test(String(pass?.portalStopKey || '').trim())
       ? { portalStopKey: String(pass.portalStopKey).trim().toLowerCase() } : {}),
   };

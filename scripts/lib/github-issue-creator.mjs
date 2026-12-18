@@ -581,6 +581,15 @@ export function findOpenGithubIssuesByTitlePrefix(titlePrefix) {
   return candidates.filter((issue) => typeof issue?.title === 'string' && issue.title.startsWith(requested));
 }
 
+/** Return every CLOSED issue whose complete title starts with `titlePrefix`. */
+export function findClosedGithubIssuesByTitlePrefix(titlePrefix) {
+  const requested = String(titlePrefix || '');
+  if (!requested) return [];
+  const candidates = searchIssuesByTitlePrefix(requested, 'closed', CLOSED_SEARCH_LIMIT, { dedupKey: requested });
+  if (candidates === null) return undefined;
+  return candidates.filter((issue) => typeof issue?.title === 'string' && issue.title.startsWith(requested));
+}
+
 function formatOpenTwinNote(canonical, openCandidates = []) {
   const discarded = openCandidates
     .filter((candidate) => Number(candidate?.number) !== Number(canonical?.number))
