@@ -182,6 +182,7 @@ export const RC_TO_ENV = {
   // «Chi contattare in azienda» after a sent application: "off" (default) | "shadow" (search and save, show nothing) | "on".
   APPLICATION_CONTACTS: ['APPLICATION_CONTACTS'],
   // "on": the candidate's own address and ONE portal account per candidate and portal, shared by their orders (default: off).
+  ASSISTED_APPLICATION_ALIAS_READY_MINUTES: ['ASSISTED_APPLICATION_ALIAS_READY_MINUTES'],
   ASSISTED_APPLICATION_CANDIDATE_IDENTITY: ['ASSISTED_APPLICATION_CANDIDATE_IDENTITY'],
   // "on" reuses the stored plan of a form the order already planned (default: off).
   ASSISTED_APPLICATION_PLAN_REUSE: ['ASSISTED_APPLICATION_PLAN_REUSE'],

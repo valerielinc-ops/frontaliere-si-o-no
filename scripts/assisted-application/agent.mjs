@@ -50,6 +50,7 @@ import { createAnswerSourceGuard } from '../../functions/src/assistedApplication
 import { factCheckTokens } from '../../functions/src/assistedApplicationFlow.js';
 import { boundRunnerEvent, questionDetailsForEvent } from './lib/question-details.mjs';
 import { compactApplicationContract, mergeApplicationContracts } from './lib/portal/application-contract.mjs';
+import { aliasPropagationWait } from './lib/alias-readiness.mjs';
 import { shouldDownloadOriginalCv } from './lib/cv-download-policy.mjs';
 
 const BUCKET = ASSISTED_APPLICATION_STORAGE_BUCKET;
@@ -188,6 +189,21 @@ async function main() {
 
   if (Number(flow.factRepairAttempts) > 0 && !automationEligibility(order, orderId).eligible) {
     summary(`mode=${mode} round=${round} skipped: fact recovery order is no longer eligible`);
+    return;
+  }
+
+  if (mode !== 'dry_run' && flow.aliasReadyAt) {
+    summary(`mode=${mode} round=${round} queued: alias_propagating`);
+    return;
+  }
+  const aliasWait = aliasPropagationWait(order, flow, mode);
+  if (aliasWait) {
+    if (mode !== 'dry_run') {
+      await orderRef.collection('automation_events').add({
+        ...aliasWait, round, createdAt: Date.now(), runId: process.env.GITHUB_RUN_ID || null,
+      });
+    }
+    summary(`mode=${mode} round=${round} event=alias_propagating`);
     return;
   }
 

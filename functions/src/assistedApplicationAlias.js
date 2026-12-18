@@ -204,14 +204,19 @@ async function activateCandidateIdentity({ db, userId, localPart, cf, nowMs }) {
     transaction.set(identityRef, { ruleLeaseUntil: nowMs + RULE_LEASE_MS }, { merge: true });
     claimed = true;
   });
-  if (active) return true;
-  // Another order is creating the rule right now: its outcome is on the identity.
-  if (!claimed) return (await identityRef.get()).data()?.status === 'active';
+  if (active || !claimed) {
+    const identity = (await identityRef.get()).data();
+    return identity?.status === 'active' ? identity : null;
+  }
   try {
     const ruleId = await cf.createRule(aliasAddress(localPart), `assisted-application candidate ${candidateHash(userId).slice(0, 8)}`);
-    await aliasRef.set({ ruleId, activatedAt: nowMs }, { merge: true });
-    await identityRef.set({ status: 'active', ruleId, activatedAt: nowMs, ruleLeaseUntil: null }, { merge: true });
-    return true;
+    const ruleCreatedAt = Date.now();
+    const identity = { status: 'active', ruleId, activatedAt: ruleCreatedAt, ruleCreatedAt, ruleLeaseUntil: null };
+    await db.runTransaction(async (transaction) => {
+      transaction.set(aliasRef, { ruleId, activatedAt: ruleCreatedAt, ruleCreatedAt }, { merge: true });
+      transaction.set(identityRef, identity, { merge: true });
+    });
+    return identity;
   } catch (error) {
     await identityRef.set({ ruleLeaseUntil: null }, { merge: true }).catch(() => {});
     console.error('[assistedApplicationAlias] candidate routing rule not created', error instanceof Error ? error.message : String(error));
@@ -223,11 +228,13 @@ async function ensureCandidateAlias({ db, orderRef, orderId, userId, candidateNa
   const localPart = await reserveCandidateIdentity({ db, userId, name: candidateName, nowMs });
   if (!localPart) return null;
   const address = aliasAddress(localPart);
-  const active = await activateCandidateIdentity({ db, userId, localPart, cf, nowMs });
+  const identity = await activateCandidateIdentity({ db, userId, localPart, cf, nowMs });
+  const active = Boolean(identity);
   await orderRef.set({
     candidateAlias: {
       address, active, scope: 'candidate', createdAt: nowMs,
-      ...(active ? { activatedAt: nowMs, updatedAt: FieldValue.serverTimestamp() } : {}),
+      ...(active ? { activatedAt: identity.activatedAt ?? nowMs, updatedAt: FieldValue.serverTimestamp() } : {}),
+      ...(identity?.ruleCreatedAt ? { ruleCreatedAt: identity.ruleCreatedAt } : {}),
     },
   }, { merge: true });
   return { address, active };
@@ -276,8 +283,11 @@ export async function ensureOrderAlias({ db, orderId, cf = cloudflareEmailRoutin
   const address = aliasAddress(localPart);
   try {
     const ruleId = await cf.createRule(address, `assisted-application ${orderId}`);
-    await db.collection(ALIASES_COLLECTION).doc(localPart).set({ ruleId, activatedAt: nowMs }, { merge: true });
-    await orderRef.set({ candidateAlias: { address, active: true, activatedAt: nowMs, updatedAt: FieldValue.serverTimestamp() } }, { merge: true });
+    const ruleCreatedAt = Date.now();
+    await db.runTransaction(async (transaction) => {
+      transaction.set(db.collection(ALIASES_COLLECTION).doc(localPart), { ruleId, activatedAt: ruleCreatedAt, ruleCreatedAt }, { merge: true });
+      transaction.set(orderRef, { candidateAlias: { address, active: true, activatedAt: ruleCreatedAt, ruleCreatedAt, updatedAt: FieldValue.serverTimestamp() } }, { merge: true });
+    });
     return { address, active: true };
   } catch (error) {
     console.error('[assistedApplicationAlias] routing rule not created', orderId, error instanceof Error ? error.message : String(error));
