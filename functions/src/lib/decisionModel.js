@@ -337,7 +337,15 @@ export function firestoreShadowSink(db) {
   };
 }
 
+let warnedTestShadowSink = false;
 async function defaultShadowSink(records) {
+  if (process.env.VITEST || process.env.NODE_ENV === 'test') {
+    if (!warnedTestShadowSink) {
+      warnedTestShadowSink = true;
+      console.warn('decision_model: shadow records not written in tests');
+    }
+    return;
+  }
   const { getApps } = await import('firebase-admin/app');
   if (!getApps().length) return;
   const { getFirestore } = await import('firebase-admin/firestore');
