@@ -6,6 +6,11 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
+  'whatsNew.v31029.title': "Paga all’invio o candidati con un link",
+  'whatsNew.v31029.payOnSubmit.title': "Paghi solo a candidatura inviata",
+  'whatsNew.v31029.payOnSubmit.desc': "Registri la carta a 0 € e paghi 5,99 € solo quando la candidatura risulta inviata. Se preferisci, paghi 2,99 € subito.",
+  'whatsNew.v31029.pasteLink.title': "Candidati con un link trovato altrove",
+  'whatsNew.v31029.pasteLink.desc': "Hai trovato un annuncio su un altro sito? Incolla il link e prepariamo la candidatura per 2,99 € a link.",
   'whatsNew.v31028.title': "Calcolatore stipendio netto",
   'whatsNew.v31028.salaryEntry.title': "Simulazione dello stipendio netto",
   'whatsNew.v31028.salaryEntry.desc': "Apri il simulatore dalla home e inserisci subito il lordo annuo. Gli esempi per confrontare i regimi restano consultabili anche senza JavaScript.",

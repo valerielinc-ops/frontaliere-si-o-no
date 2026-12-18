@@ -6,6 +6,11 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const deWhatsnew: Record<string, string> = {
+  'whatsNew.v31029.title': "So zahlst du oder bewirbst dich per Link",
+  'whatsNew.v31029.payOnSubmit.title': "Du zahlst erst, wenn die Bewerbung versendet ist",
+  'whatsNew.v31029.payOnSubmit.desc': "Du hinterlegst deine Karte für 0 € und zahlst 5,99 € erst, wenn die Bewerbung versendet wurde. Wenn du willst, zahlst du gleich 2,99 €.",
+  'whatsNew.v31029.pasteLink.title': "Mit einem Link bewerben, den du anderswo gefunden hast",
+  'whatsNew.v31029.pasteLink.desc': "Du hast eine Stellenanzeige auf einer anderen Seite gefunden? Füge den Link ein und wir bereiten die Bewerbung für 2,99 € pro Link vor.",
   'whatsNew.v31028.title': "Nettolohn-Rechner",
   'whatsNew.v31028.salaryEntry.title': "Nettolohn berechnen",
   'whatsNew.v31028.salaryEntry.desc': "Öffnen Sie den Rechner auf der Startseite und geben Sie Ihren Jahresbruttolohn ein. Die Berechnungsbeispiele sind auch ohne JavaScript verfügbar.",
