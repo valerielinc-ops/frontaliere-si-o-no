@@ -8,6 +8,8 @@ const APEX = 'https://frontaliereticino.ch';
 const PUBLIC_CONFIG_ORIGIN = 'https://europe-west6-frontaliere-ticino.cloudfunctions.net/getPublicConfig';
 const CACHE_KEY = `${APEX}/api/public-config/`;
 
+const BROWSER_CACHE_CONTROL = 'public, max-age=0, s-maxage=300, must-revalidate';
+
 beforeEach(() => {
   vi.stubGlobal('caches', { default: { match: vi.fn(), put: vi.fn() } });
 });
@@ -39,7 +41,7 @@ describe('public config edge route', () => {
         status: 200,
         headers: {
           'Content-Type': 'application/json',
-          'Cache-Control': 'public, max-age=300, s-maxage=300',
+          'Cache-Control': 'public, max-age=14400, s-maxage=300',
           'X-Upstream-Request': String(index + 1),
         },
       },
@@ -49,9 +51,9 @@ describe('public config edge route', () => {
     expect(responses.map((response) => response.status)).toEqual([200, 200, 200]);
     expect(responses.map((response) => response.headers.get('X-Upstream-Request'))).toEqual(['1', '2', '3']);
     expect(responses.map((response) => response.headers.get('Cache-Control'))).toEqual([
-      'public, max-age=300, s-maxage=300',
-      'public, max-age=300, s-maxage=300',
-      'public, max-age=300, s-maxage=300',
+      BROWSER_CACHE_CONTROL,
+      BROWSER_CACHE_CONTROL,
+      BROWSER_CACHE_CONTROL,
     ]);
     expect(await Promise.all(responses.map((response) => response.json()))).toEqual([
       { FIREBASE_API_KEY: 'public-key-1' },
@@ -89,7 +91,7 @@ describe('public config edge route', () => {
     expect(failed.headers.get('Cache-Control')).toBe('no-store');
     expect(await failed.json()).toEqual({});
     expect(recovered.status).toBe(200);
-    expect(recovered.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=300');
+    expect(recovered.headers.get('Cache-Control')).toBe(BROWSER_CACHE_CONTROL);
     expect(await recovered.json()).toEqual({ FIREBASE_API_KEY: 'recovered-key' });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
@@ -146,7 +148,7 @@ describe('public config edge route', () => {
     expect(await concurrentResponse.json()).toEqual({});
     const recovered = await worker.fetch(new Request(CACHE_KEY), {});
     expect(recovered.status).toBe(200);
-    expect(recovered.headers.get('Cache-Control')).toBe('public, max-age=300, s-maxage=300');
+    expect(recovered.headers.get('Cache-Control')).toBe(BROWSER_CACHE_CONTROL);
     expect(await recovered.json()).toEqual({ FIREBASE_API_KEY: 'recovered-key' });
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(errorLog).toHaveBeenCalledTimes(2);

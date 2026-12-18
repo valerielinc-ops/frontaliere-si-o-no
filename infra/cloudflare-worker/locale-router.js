@@ -5483,10 +5483,15 @@ async function fetchPublicConfigSnapshot() {
 
 function publicConfigResponseFromSnapshot(snapshot) {
   if (snapshot.status >= 500) return null;
+  const headers = new Headers(snapshot.headers);
+  // The zone can raise the upstream browser TTL. Require revalidation at the client.
+  if (snapshot.status === 200 && headers.get('Cache-Control') !== 'no-store') {
+    headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, must-revalidate');
+  }
   return new Response(snapshot.body?.slice(0) ?? null, {
     status: snapshot.status,
     statusText: snapshot.statusText,
-    headers: snapshot.headers,
+    headers,
   });
 }
 
