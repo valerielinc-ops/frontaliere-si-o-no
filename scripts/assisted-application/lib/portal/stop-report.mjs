@@ -252,7 +252,7 @@ export function redactStopReport(report, values = []) {
  * Candidate-free proof that the portal runner reached its reliable success
  * boundary: confirmed after submit, or final review before a dry-run click.
  */
-export function portalPassFrom({ applyUrl, channel, event, evidence, dryRun, pendingRecovery = null, round }) {
+export function portalPassFrom({ applyUrl, channel, event, evidence, dryRun, pendingRecovery = null, round = null }) {
   const stage = event?.type === 'submit_succeeded' && !dryRun
     ? 'submitted'
     : event?.type === 'dry_run_ready' && dryRun && evidence?.finalButton

@@ -30,7 +30,7 @@ const PORTAL_STOP_KEY_RE = /^[a-f0-9]{64}$/i;
 
 /** @typedef {{ number: number, title: string, url?: string }} PortalStopIssueRecord */
 /** @typedef {{ persisted?: boolean | null, skipped?: string, number?: number }} PortalStopResolution */
-/** @typedef {{ db: unknown, submissionRef: unknown, recovery?: unknown }} PortalStopPendingRecord */
+/** @typedef {{ db?: unknown, submissionRef?: unknown, recovery?: unknown }} PortalStopPendingRecord */
 /**
  * @typedef {object} PortalStopRecoveryDependencies
  * @property {(titlePrefix: string) => PortalStopIssueRecord[] | undefined | Promise<PortalStopIssueRecord[] | undefined>} [findOpenIssues]
