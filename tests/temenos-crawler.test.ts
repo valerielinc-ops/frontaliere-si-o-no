@@ -72,7 +72,7 @@ describe('Temenos crawler parser', () => {
 
     const jobs = await fetchAllTemenosJobs();
 
-    expect(calls.map(({ body }) => body.appliedFacets)).toEqual([{}, { locationCountry: [SWISS_ID] }]);
+    expect(calls.map(({ body }) => body.appliedFacets)).toEqual([{}, { locationCountry: [SWISS_ID] }, {}]);
     expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);
     expect(jobs).toEqual([]);
   });
@@ -102,7 +102,7 @@ describe('Temenos crawler parser', () => {
 
     const jobs = await fetchAllTemenosJobs();
 
-    expect(calls.map(({ body }) => body.appliedFacets)).toEqual([{}, { locationCountry: [SWISS_ID] }]);
+    expect(calls.map(({ body }) => body.appliedFacets)).toEqual([{}, { locationCountry: [SWISS_ID] }, {}]);
     expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);
     expect(jobs).toEqual([]);
   });

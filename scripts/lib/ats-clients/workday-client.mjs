@@ -1516,13 +1516,14 @@ export async function* fetchWorkdayJobs(apiBase, options = {}) {
  * errors (404 for a renamed or retired site) → `WorkdayApiError`.
  *
  * @param {string} apiBase Output of `buildWorkdayApiBase`.
- * @param {{ appliedFacets?: Record<string, string[]>, userAgent?: string, timeoutMs?: number, requestContext?: { request: Function }, browserFallback?: Function|null, retryAfterCapMs?: number, fallbackCooldownMs?: number, rateLimitCircuitThreshold?: number }} [options]
+ * @param {{ appliedFacets?: Record<string, string[]>, pageSize?: number, userAgent?: string, timeoutMs?: number, requestContext?: { request: Function }, browserFallback?: Function|null, retryAfterCapMs?: number, fallbackCooldownMs?: number, rateLimitCircuitThreshold?: number }} [options]
  * @returns {Promise<WorkdayBoardSummary>}
  */
 export async function fetchWorkdayBoardSummary(apiBase, options = {}) {
   if (!apiBase) throw new TypeError('fetchWorkdayBoardSummary: apiBase is required');
   const {
     appliedFacets = {},
+    pageSize = DEFAULT_PAGE_SIZE,
     userAgent = DEFAULT_USER_AGENT,
     timeoutMs = DEFAULT_TIMEOUT_MS,
     publicUrl,
@@ -1539,7 +1540,7 @@ export async function fetchWorkdayBoardSummary(apiBase, options = {}) {
   try {
     const data = await fetchWorkdayJsonWithRetry(apiBase, endpoint, {
       method: 'POST',
-      body: JSON.stringify({ appliedFacets, limit: DEFAULT_PAGE_SIZE, offset: 0, searchText: '' }),
+      body: JSON.stringify({ appliedFacets, limit: pageSize, offset: 0, searchText: '' }),
       userAgent,
       timeoutMs,
       retries: 1,

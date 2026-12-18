@@ -1462,6 +1462,7 @@ describe('createWorkdaySwissParser — country facet discovery before filtering'
     facets,
     listStatus = 200,
     rejectedStatus = 400,
+    boardAfterFiltered,
   }: {
     accepts: Record<string, any[]>;
     board: any[];
@@ -1469,8 +1470,10 @@ describe('createWorkdaySwissParser — country facet discovery before filtering'
     facets: any[];
     listStatus?: number;
     rejectedStatus?: number;
+    boardAfterFiltered?: { jobPostings: typeof SWISS_POSTING[]; facets: any[] };
   }) {
     const bodies: any[] = [];
+    let sawFiltered = false;
     global.fetch = vi.fn(async (url: string, init: any = {}) => {
       const urlStr = String(url);
       if (urlStr.endsWith('/jobs') && init?.method === 'POST') {
@@ -1479,8 +1482,13 @@ describe('createWorkdaySwissParser — country facet discovery before filtering'
         if (listStatus !== 200) return new Response('blocked', { status: listStatus });
         const keys = Object.keys(body.appliedFacets || {});
         if (keys.length === 0) {
+          if (sawFiltered && boardAfterFiltered) {
+            const { jobPostings, facets } = boardAfterFiltered;
+            return Response.json({ total: jobPostings.length, jobPostings: jobPostings.slice(0, body.limit), facets });
+          }
           return new Response(JSON.stringify({ total: boardTotal, jobPostings: board, facets }), { status: 200 });
         }
+        sawFiltered = true;
         const postings = accepts[keys[0]];
         if (!postings) {
           return new Response(JSON.stringify({ errorCode: `HTTP_${rejectedStatus}`, httpStatus: rejectedStatus }), { status: rejectedStatus });
@@ -1520,6 +1528,43 @@ describe('createWorkdaySwissParser — country facet discovery before filtering'
       companyLabel: 'Test Co',
     });
   }
+
+  it('rechecks the live board when a filtered zero follows an older discovery', async () => {
+    const bodies = mockTenant({
+      accepts: { Country: [] },
+      board: [FOREIGN_POSTING],
+      facets: [{ facetParameter: 'Country', values: [FR] }],
+      boardAfterFiltered: {
+        jobPostings: [SWISS_POSTING, FOREIGN_POSTING],
+        facets: [{ facetParameter: 'Country', values: [FR, CH] }],
+      },
+    });
+
+    const jobs = await makeParser().fetchAllJobs();
+
+    expect(isAuthoritativeEmptySnapshot(jobs)).toBe(false);
+    expect(jobs.map((job: any) => job.title)).toEqual([SWISS_POSTING.title]);
+    expect(bodies.map(({ appliedFacets, limit }) => [appliedFacets, limit])).toEqual([
+      [{}, 20],
+      [{ Country: [CH_ID] }, 20],
+      [{}, 1],
+      [{}, 20],
+    ]);
+  });
+
+  it('uses the strict CH fallback after HTTP 422 on an automatically discovered facet', async () => {
+    const bodies = mockTenant({
+      accepts: {},
+      board: [SWISS_POSTING, FOREIGN_POSTING],
+      facets: [{ facetParameter: 'Country', values: [FR, CH] }],
+      rejectedStatus: 422,
+    });
+
+    const jobs = await makeParser().fetchAllJobs();
+
+    expect(jobs.map((job: any) => job.title)).toEqual([SWISS_POSTING.title]);
+    expect(bodies.map((body) => body.appliedFacets)).toEqual([{}, { Country: [CH_ID] }, {}]);
+  });
 
   it('queries the facet that holds the Swiss id (Imerys / KONE shape) and returns the Swiss postings filtered', async () => {
     const bodies = mockTenant({
@@ -1574,11 +1619,11 @@ describe('createWorkdaySwissParser — country facet discovery before filtering'
 
     const jobs = await makeParser().fetchAllJobs();
 
-    // The board summary read for discovery is reused by the proof: no second
-    // unfiltered read.
+    // The post-filter proof has its own unfiltered request.
     expect(bodies.map((body) => body.appliedFacets)).toEqual([
       {},
       { Location_Country: [CH_ID] },
+      {},
     ]);
     expect(jobs).toHaveLength(0);
     expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);
@@ -1678,7 +1723,7 @@ describe('createWorkdaySwissParser — country facet discovery before filtering'
 
     const jobs = await makeParser().fetchAllJobs();
 
-    expect(bodies.map((body) => body.appliedFacets)).toEqual([{}, { locationCountry: [CH_ID] }, {}]);
+    expect(bodies.map((body) => body.appliedFacets)).toEqual([{}, { locationCountry: [CH_ID] }, {}, {}]);
     expect(jobs.map((job: any) => job.title)).toEqual([SWISS_POSTING.title]);
     expect(isAuthoritativeEmptySnapshot(jobs)).toBe(false);
   });

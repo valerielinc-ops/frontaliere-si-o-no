@@ -103,8 +103,8 @@ describe('createWorkdaySwissParser — fail-closed facet transport errors', () =
     ]);
   });
 
-  it.each([400, 422, 500])('propagates HTTP %i on the discovered facet without querying another path', async (statusCode) => {
-    const error = new WorkdayApiError('discovered facet failed', statusCode);
+  it('propagates HTTP 500 on the discovered facet without querying another path', async () => {
+    const error = new WorkdayApiError('discovered facet failed', 500);
     listMock.mockImplementation(() => fail(error) as any);
     summaryMock.mockResolvedValue({
       total: 1,
