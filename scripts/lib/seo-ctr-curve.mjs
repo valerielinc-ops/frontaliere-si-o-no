@@ -25,6 +25,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { weightedAveragePosition, computeCtr } from './analytics-opportunity-utils.mjs';
+import { CANTON_ARTICLE_SECTION_CORE } from '../../packages/articles/engine/shared/cantonArticleSectionCore.generated.mjs';
 // Leaf modules on purpose (issue #7174): `services/jobBoardSlugs.ts` and
 // `build-plugins/fuelDailyData.ts` carry the slug tables without dragging in
 // the SPA/build graph that importing `services/router.ts` would. These are
@@ -766,6 +767,35 @@ export function ctrExcludedSegmentsForFamily(family) {
 const LOCALE_PATH_PREFIXES = new Set(['en', 'de', 'fr']);
 const ROUTER_LOCALES = ['it', 'en', 'de', 'fr'];
 
+// The canton article index slugs are generated from the same source as the
+// site's route table. Resolve only exact, complete locale sets: an unknown or
+// incomplete alias must remain an unknown discovery candidate rather than be
+// guessed from its wording.
+const CANTON_ARTICLE_SECTIONS_BY_SLUG = new Map();
+const AMBIGUOUS_CANTON_ARTICLE_SLUGS = new Set();
+for (const entry of Object.values(CANTON_ARTICLE_SECTION_CORE)) {
+  const localeSlugs = entry?.indexSlug;
+  if (!ROUTER_LOCALES.every((locale) => typeof localeSlugs?.[locale] === 'string' && localeSlugs[locale].trim())) {
+    continue;
+  }
+  for (const locale of ROUTER_LOCALES) {
+    const slug = localeSlugs[locale];
+    const previous = CANTON_ARTICLE_SECTIONS_BY_SLUG.get(slug);
+    if (previous && previous.section !== entry.section) {
+      AMBIGUOUS_CANTON_ARTICLE_SLUGS.add(slug);
+    } else {
+      CANTON_ARTICLE_SECTIONS_BY_SLUG.set(slug, entry);
+    }
+  }
+}
+for (const slug of AMBIGUOUS_CANTON_ARTICLE_SLUGS) {
+  CANTON_ARTICLE_SECTIONS_BY_SLUG.set(slug, null);
+}
+
+function cantonArticleSectionForSegment(segment) {
+  return CANTON_ARTICLE_SECTIONS_BY_SLUG.get(segment) || null;
+}
+
 /**
  * Normalize a route segment for classification, independent from GSC-style path
  * formatting (trailing slash, locale-prefixed URLs already stripped).
@@ -810,18 +840,19 @@ function isLocaleRootSegment(segment) {
  * Build the `pathContains` / `pathAliases` pair of an auto-registered family
  * from a locale→slug lookup, refusing to interpolate a missing slug.
  *
- * THE ONE PLACE A SLUG BECOMES A PATH. Both resolvers below (job-board and
- * fuel) used to interpolate their lookups straight into a template literal, so
- * a locale or a fuel type present on one side of the map and absent on the
- * other produced the literal string `/undefined/`. That entry is not a crash:
+ * THE ONE PLACE A SLUG BECOMES A PATH. The job-board and fuel resolvers used
+ * to interpolate their lookups straight into a template literal, so a locale
+ * or a fuel type present on one side of the map and absent on the other
+ * produced the literal string `/undefined/`. The canton-article resolver uses
+ * this same guard with its generated locale slug table. That entry is not a crash:
  * it is written to `seo-ctr-auto-families.json`, matches no URL ever, and the
  * segment then counts as "registered" while producing zero data forever —
  * exactly the silent blind spot the discovery pass exists to close (#7388).
  *
  * Today `ROUTER_LOCALES` and the slug maps agree, so the defect is latent; it
- * arms itself the first time a new fuel type or a new router locale is added on
- * one side only. Hence the guard lives HERE and not at either call site: a
- * third resolver added tomorrow inherits it by construction.
+ * arms itself the first time a new fuel type, canton article section, or router
+ * locale is added on one side only. Hence the guard lives HERE and not at either
+ * call site: every resolver inherits it by construction.
  *
  * Contract, deliberately asymmetric between the two halves:
  *   - the IT canonical is the family's IDENTITY — missing it means the family
@@ -916,6 +947,27 @@ function resolveFuelFamilyFromSegment(segment) {
   };
 }
 
+/** Resolve a generated canton article section to its IT-canonical family. */
+function resolveCantonArticleFamilyFromSegment(segment) {
+  const entry = cantonArticleSectionForSegment(segment);
+  if (!entry) return null;
+
+  const { canonical, pathContains, pathAliases } = familyPathsFromSlugLookup(
+    (locale) => entry.indexSlug[locale],
+    `sezione articoli cantonali ${entry.section}`,
+  );
+  return {
+    pathContains,
+    pathAliases,
+    id: canonical,
+    label: `Articoli ${entry.canton}`,
+    kind: 'template',
+    targetCtr: 0.03,
+    monitored: true,
+    note: `Auto-registrata da discovery template articoli cantonali (${entry.canton}), scoperta via /${segment}/.`,
+  };
+}
+
 function resolveLocaleFamilyFromSegment(segment) {
   return {
     pathContains: `/${segment}/`,
@@ -931,7 +983,7 @@ function resolveLocaleFamilyFromSegment(segment) {
  * Classify a discovered candidate into a registry-like family when the top segment
  * maps to a known generator family. Returns:
  * - `kind: 'locale'` for `/en|de|fr/`
- * - `kind: 'template'` for known job-board and fuel sections
+ * - `kind: 'template'` for known job-board, canton article, and fuel sections
  * - `kind: 'unknown'` otherwise.
  *
  * This classifier is intentionally conservative: only deterministic mappings with
@@ -963,6 +1015,20 @@ export function classifyUnregisteredFamilyCandidate({ pathContains, impressions9
       kind: jobBoardFamily.kind,
       family: {
         ...jobBoardFamily,
+        impressions90d: impressions,
+        measuredOn: new Date().toISOString().slice(0, 10),
+      },
+    };
+  }
+
+  const cantonArticleFamily = resolveCantonArticleFamilyFromSegment(segment);
+  if (cantonArticleFamily) {
+    return {
+      pathContains: `/${segment}/`,
+      impressions90d: impressions,
+      kind: cantonArticleFamily.kind,
+      family: {
+        ...cantonArticleFamily,
         impressions90d: impressions,
         measuredOn: new Date().toISOString().slice(0, 10),
       },
@@ -1006,6 +1072,12 @@ export function discoverUnregisteredFamilies(pageRows, {
   minImpressions = MIN_IMPRESSIONS_TO_MONITOR,
 } = {}) {
   const registeredPrefixes = new Set(families.flatMap((f) => familyPathPrefixes(f)));
+  const registeredCantonArticleSections = new Set();
+  for (const prefix of registeredPrefixes) {
+    const registeredSegment = normalizeSegmentFromPathContains(prefix);
+    const entry = cantonArticleSectionForSegment(registeredSegment);
+    if (entry) registeredCantonArticleSections.add(entry.section);
+  }
   const bySegment = new Map();
 
   for (const row of pageRows || []) {
@@ -1016,6 +1088,13 @@ export function discoverUnregisteredFamilies(pageRows, {
     const segment = LOCALE_PATH_PREFIXES.has(parts[0]) ? parts[1] : parts[0];
     if (!segment) continue;
     const prefix = `/${segment}/`;
+    const articleEntry = cantonArticleSectionForSegment(segment);
+    if (articleEntry) {
+      if (registeredCantonArticleSections.has(articleEntry.section)) continue;
+      const canonicalPrefix = `/${articleEntry.indexSlug.it}/`;
+      bySegment.set(canonicalPrefix, (bySegment.get(canonicalPrefix) || 0) + Number(row.impressions || 0));
+      continue;
+    }
     if (registeredPrefixes.has(prefix)) continue;
     bySegment.set(prefix, (bySegment.get(prefix) || 0) + Number(row.impressions || 0));
   }
