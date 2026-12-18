@@ -12,10 +12,18 @@ vi.mock('@/services/i18n', () => ({
   useLocale: () => ['it'],
   useTranslation: () => ({ t: (key: string) => key }),
 }));
+vi.mock('@/components/community/CompanyFollowCta', () => ({
+  default: () => null,
+  CompanyFollowPopup: () => null,
+}));
+vi.mock('@/services/jobAlertService', () => ({ companyAlertKey: (company: string) => company }));
+
 vi.mock('@/services/firebase', () => ({
   getPublicConfigValue: vi.fn(async () => mocks.flag),
 }));
 
+import { companyFollowMountPlaceholder } from '@/build-plugins/shared/companyFollowMountPlaceholder';
+import CompanyFollowMount from '@/components/community/CompanyFollowMount';
 import SpontaneousChannelsSection from '@/components/community/SpontaneousChannelsSection';
 import { channelsMatchingQuery, channelsOfCompany, resetSpontaneousChannelsRequest, spontaneousCheckoutFields, spontaneousJobFromChannel } from '@/services/spontaneousApplications';
 import { spontaneousJobId } from '../../../functions/src/lib/spontaneousChannelId.js';
@@ -70,6 +78,32 @@ describe('SpontaneousChannelsSection', () => {
     expect(container.querySelector('script[type="application/ld+json"]')).toBeNull();
     expect(container.innerHTML).not.toContain('JobPosting');
     expect(container.querySelector('[itemtype]')).toBeNull();
+  });
+
+  it.each([
+    ['demo-ag', 'demo-ag', true],
+    ['demo-ag', 'aggregator', false],
+    ['parent-group', 'demo-ag', false],
+  ])('hydrates a rendered employer hub at %s with key %s (visible: %s)', async (slug, companyKey, visible) => {
+    const company = slug === 'demo-ag' ? 'Demo AG' : 'Parent Group';
+    const { container } = render(
+      <>
+        <main className="seo-static-content" dangerouslySetInnerHTML={{ __html:
+          `<h1>${company} — posizioni aperte</h1><article>Annuncio del datore</article>`
+          + companyFollowMountPlaceholder({ company, companyKey, locale: 'it', surface: 'employer_hub' }),
+        }} />
+        <CompanyFollowMount staticCompanyPath={`/cerca-lavoro-ticino/azienda-${slug}/`} />
+      </>,
+    );
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    const mount = container.querySelector('[data-company-follow-mount]');
+    if (visible) {
+      const section = await screen.findByTestId('spontaneous-company-section');
+      expect(mount?.contains(section)).toBe(true);
+      expect(screen.getByRole('link').getAttribute('href')).toBe(file.channels[0].url);
+    } else {
+      expect(screen.queryByTestId('spontaneous-company-section')).toBeNull();
+    }
   });
 
   it('company page: another employer shows nothing', async () => {
@@ -157,6 +191,11 @@ describe('the channels of an employer\'s page', () => {
     const aggregator = [entry('Alfa AG', 'agenzia'), entry('Beta SA', 'agenzia')];
     expect(found(aggregator, { company: 'Alfa AG', companyKey: 'agenzia' })).toEqual([aggregator[0].id]);
     expect(found(aggregator, { company: 'Gamma SA', companyKey: 'agenzia' })).toEqual([]);
+  });
+  it('a key shared across company pages cannot send the channel to the parent page', () => {
+    const list = [entry('Demo AG', 'parent-group')];
+    expect(channelsOfCompany(list, { company: 'Parent Group', companyKey: 'parent-group', companySlug: 'parent-group' })).toEqual([]);
+    expect(channelsOfCompany(list, { company: 'Demo AG', companyKey: 'parent-group', companySlug: 'demo-ag' })).toEqual(list);
   });
   it('an empty name and no key give nothing', () => {
     expect(found([entry('Demo AG', 'demo-ag')], {})).toEqual([]);

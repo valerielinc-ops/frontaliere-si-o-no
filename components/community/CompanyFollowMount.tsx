@@ -27,7 +27,7 @@
  * no slug in its `AppRoute`. On every other page the scan is one
  * `querySelectorAll` that matches nothing.
  */
-import React from 'react';
+import React, { Suspense } from 'react';
 import { createPortal } from 'react-dom';
 import type { Locale } from '@/services/i18n';
 import { getLocale } from '@/services/i18n';
@@ -35,6 +35,8 @@ import { companyAlertKey } from '@/services/jobAlertService';
 import { useHydrationIslands } from '@/hooks/useHydrationIslands';
 import CompanyFollowCta, { type CompanyFollowSurface } from './CompanyFollowCta';
 import { CompanyFollowPopup } from './CompanyFollowCta';
+
+const SpontaneousChannelsSection = React.lazy(() => import('./SpontaneousChannelsSection'));
 
 interface CompanyFollowMountProps {
   company: string;
@@ -102,7 +104,8 @@ const ANALYTICS_SURFACE: Record<string, CompanyFollowSurface> = {
   employer_hub: 'company_follow_hub',
 };
 
-const CompanyFollowMount: React.FC = () => {
+const CompanyFollowMount: React.FC<{ staticCompanyPath?: string | null }> = ({ staticCompanyPath }) => {
+  const staticCompanySlug = staticCompanyPath ? companyFilterSlugFromPath(staticCompanyPath) : null;
   const targets = useHydrationIslands<CompanyFollowMountProps>({
     attribute: 'data-company-follow-mount',
     mountedAttribute: 'data-company-follow-mounted',
@@ -164,6 +167,17 @@ const CompanyFollowMount: React.FC = () => {
                   locale={t.props.locale}
                   surface={t.props.surface}
                 />
+                {staticCompanySlug && t.props.surface === 'company_follow_hub' && (
+                  <Suspense fallback={null}>
+                    <SpontaneousChannelsSection
+                      mode="company"
+                      company={t.props.company}
+                      companyKey={t.props.companyKey}
+                      companySlug={staticCompanySlug}
+                      offerAvailable={false}
+                    />
+                  </Suspense>
+                )}
                 {t.props.popupEligible && (
                   <CompanyFollowPopup
                     company={t.props.company}
