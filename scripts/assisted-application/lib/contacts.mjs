@@ -13,6 +13,7 @@
  * Nothing here logs a name, a role, a link or a message.
  */
 import net from 'node:net';
+import { parse as parseHtml } from 'parse5';
 import { readFileSync } from 'node:fs';
 import { ATS_DOMAINS } from '../../lib/email-enrichment.mjs';
 import { isKnownAggregatorDomain } from '../../lib/known-aggregator-domains.mjs';
@@ -152,7 +153,54 @@ export function publicContactEvidence({ html, finalUrl }) {
   });
   const visibleDate = text.match(/(?:^|\n)(?:pubblicat[oa] il|published(?: on)?|publié le|veröffentlicht am)\s*:?\s*(\d{4}-\d{2}-\d{2})\b/i)?.[1];
   const publishedOn = [...new Set([...dates, ...(visibleDate ? [visibleDate] : [])])];
-  return { text, finalUrl, publishedOn: publishedOn.length === 1 ? publishedOn[0] : null };
+  return { text, finalUrl, ...pageAttribution(html, finalUrl), publishedOn: publishedOn.length === 1 ? publishedOn[0] : null };
+}
+
+function pageAttribution(html, finalUrl) {
+  const attrs = (node, key) => node.attrs?.find((entry) => entry.name === key)?.value || '';
+  const content = (node) => {
+    const location = node.sourceCodeLocation;
+    return location ? htmlToText(html.slice(location.startOffset, location.endOffset).replace(/[\r\n]+/g, ' ')) : '';
+  };
+  const sections = [];
+  const siteNames = [];
+  const ownerFooters = [];
+  let title = '';
+  function walk(parent, inherited = null) {
+    const active = [];
+    for (const node of parent.childNodes || []) {
+      if (['nav', 'aside', 'script', 'style', 'template'].includes(node.tagName)) continue;
+      if (node.tagName === 'title') title = content(node);
+      if (node.tagName === 'meta' && attrs(node, 'property') === 'og:site_name') siteNames.push(attrs(node, 'content'));
+      if (node.tagName === 'footer') {
+        const copyright = content(node).match(/(?:©|copyright)\s*(?:\d{4}(?:\s*[-–]\s*\d{4})?\s*)?([^\n|]+)/i)?.[1];
+        if (copyright) ownerFooters.push(copyright.trim());
+        continue;
+      }
+      const level = /^h([1-6])$/.exec(node.tagName || '')?.[1];
+      if (level) {
+        while (active.length && active.at(-1).level >= Number(level)) active.pop();
+        const section = { level: Number(level), heading: content(node), text: '' };
+        active.push(section);
+        sections.push(section);
+        continue;
+      }
+      const scope = active.at(-1) || inherited;
+      if (node.tagName === 'main' && title) {
+        const section = { heading: title, text: '' };
+        sections.push(section);
+        walk(node, section);
+      } else if (scope && ['p', 'li', 'tr', 'dt', 'dd'].includes(node.tagName)) {
+        scope.text += `\n${content(node)}`;
+      } else if (node.childNodes?.some((child) => child.tagName)) {
+        walk(node, ['section', 'article'].includes(node.tagName) ? null : scope);
+      } else if (scope) {
+        scope.text += node.tagName ? `\n${content(node)}` : node.value || '';
+      }
+    }
+  }
+  walk(parseHtml(html, { sourceCodeLocationInfo: true }));
+  return { title, siteNames, ownerFooters, sections, pageDomain: directEmployerDomain(finalUrl) };
 }
 
 export const readPublicPage = async (url) => publicContactEvidence(await fetchPublicPage(url));

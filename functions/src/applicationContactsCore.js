@@ -98,7 +98,7 @@ function phraseStarts(tokens, phrase) {
 export const ROLE_NEAR_NAME_WORDS = 15;
 
 /** Verify the role by its local attribution, or by an unambiguous entry on the employer site. */
-export function pageNamesPerson({ text, name, company, role, employerSource = false }) {
+export function pageNamesPerson({ text, name, company, role, employerSource = false, scopedAttribution = false }) {
   const folded = foldText(text);
   if (!folded) return { ok: false, reason: 'page_empty' };
   const words = nameWords(name);
@@ -108,7 +108,7 @@ export function pageNamesPerson({ text, name, company, role, employerSource = fa
   const tokens = folded.split(' ');
   const forms = nameForms(words);
   const companyForms = [...new Set([foldText(company), core])];
-  if (!employerSource && !companyForms.some((form) => phraseStarts(tokens, form).length)) return { ok: false, reason: 'company_not_on_page' };
+  if (!employerSource && !scopedAttribution && !companyForms.some((form) => phraseStarts(tokens, form).length)) return { ok: false, reason: 'company_not_on_page' };
   if (!forms.some((form) => phraseStarts(tokens, form).length)) return { ok: false, reason: 'name_not_on_page' };
   const foldedRole = foldText(role);
   if (foldedRole.length < 2 || foldedRole.length > ROLE_MAX_CHARS) return { ok: false, reason: 'role_invalid' };
@@ -119,7 +119,7 @@ export function pageNamesPerson({ text, name, company, role, employerSource = fa
     const sentences = line.split(/[.!?;]\s+/u);
     // Team cards often render the name as a heading followed by a separate title.
     const next = lines[index + 1];
-    if (employerSource && next && forms.includes(foldText(line)) && wrap(foldText(next)).startsWith(wrap(foldedRole))) {
+    if ((employerSource || scopedAttribution) && next && forms.includes(foldText(line)) && wrap(foldText(next)).startsWith(wrap(foldedRole))) {
       sentences.push(`${line}, ${next.split(/[.!?;]\s+/u)[0]}`);
     }
     return sentences;
@@ -148,7 +148,7 @@ export function pageNamesPerson({ text, name, company, role, employerSource = fa
         `^${employer} *: *${pattern(person)} *[,–—] *${title}[.!?]*$`, 'u',
       ).test(raw.trim()));
     });
-    if (explicit || !employerSource) return explicit;
+    if (explicit || (!employerSource && !scopedAttribution)) return explicit;
     // An explicit affiliation on an employer page overrides its implicit attribution.
     const foreignAffiliation = new RegExp(`(?:^|[^\\p{L}\\p{N}])${pattern(foldedRole)} +(?:at|of|for|chez|de la|de l|du|de|bei|der|von|fur|presso|della|dello|dell|del|di|per)['’ ]+\\p{L}`, 'u');
     return !foreignAffiliation.test(raw);

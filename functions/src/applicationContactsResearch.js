@@ -8,6 +8,7 @@
  * nothing and is told nothing false. Nothing here logs a name, a role, a link or a message.
  */
 import {
+  companyCore,
   contactRecord,
   foldText,
   isHrRole,
@@ -45,6 +46,25 @@ function recentPublication(date, nowMs) {
   return date >= cutoff.toISOString().slice(0, 10) && +published <= nowMs;
 }
 
+function declaresEmployerSite(page, company) {
+  const core = companyCore(company);
+  if (!page?.pageDomain || !core) return false;
+  const siteName = page.siteNames?.some((name) => companyCore(name) === core);
+  const brand = core.replaceAll(' ', '');
+  const domainBrand = page.pageDomain.split('.')[0].replaceAll('-', '');
+  const footerOwner = page.ownerFooters?.some((name) => companyCore(name) === core);
+  const titleOwner = String(page.title || '').split(/\s+[–—-]\s+|[:|]/)
+    .some((part) => companyCore(part) === core);
+  return Boolean(((siteName || footerOwner || titleOwner) && brand === domainBrand) || (siteName && footerOwner));
+}
+
+function employerTeamHeading(heading, company) {
+  const core = companyCore(company);
+  return Boolean(core && String(heading || '').split(/\s+[–—-]\s+|[:|]/).some((part, index, parts) =>
+    companyCore(part) === core && parts.some((label, other) => other !== index
+      && /^(?:(?:il nostro|our|notre|unser) )?(?:team|equipe|direction|direzione|management|geschaftsleitung|leitung|contatti|contacts|kontakt)$/.test(foldText(label)))));
+}
+
 /**
  * The proposals the page backs, in the order proposed.
  * @param {Array<{name:string, role:string, sourceUrl:string, sourceTitle?:string}>} proposals
@@ -68,9 +88,14 @@ export async function verifyProposals(proposals, { company, readPage, employerDo
     const finalUrl = usableSourceUrl(page?.finalUrl || sourceUrl);
     if (!finalUrl) { reject('source_unusable'); continue; }
     const host = new URL(finalUrl).hostname.replace(/\.$/, '');
-    const employerSource = Boolean(employerDomain && (host === employerDomain || host.endsWith(`.${employerDomain}`)));
-    const check = pageNamesPerson({ text, name: proposal?.name, company, role: proposal?.role, employerSource });
-    if (!check.ok) { reject(check.reason); continue; }
+    const employerSource = Boolean(employerDomain && (host === employerDomain || host.endsWith(`.${employerDomain}`)))
+      || declaresEmployerSite(page, company);
+    const person = { name: proposal?.name, company, role: proposal?.role };
+    const check = pageNamesPerson({ text, ...person, employerSource });
+    const inEmployerSection = !employerSource && page?.sections?.some(({ heading, text: sectionText }) =>
+      employerTeamHeading(heading, company)
+      && pageNamesPerson({ text: sectionText, ...person, scopedAttribution: true }).ok);
+    if (!check.ok && !inEmployerSection) { reject(check.reason); continue; }
     if (!employerSource && !recentPublication(page?.publishedOn, nowMs)) {
       reject('source_date_unverified');
       continue;

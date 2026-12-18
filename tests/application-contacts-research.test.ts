@@ -103,6 +103,36 @@ describe('verifying what the model proposed', () => {
     })).toBe('officine-verdi.ch');
   });
 
+  it('trusts the named site owner on a matching domain, not a title mentioning the employer', async () => {
+    const team = '<p>Marta Bellavista, Direttrice di produzione</p>';
+    const check = (url: string, html: string) => verifyProposals(
+      [proposal('Marta Bellavista', 'Direttrice di produzione', url)],
+      { company: COMPANY, readPage: async () => publicContactEvidence({ html, finalUrl: url }) },
+    );
+    const brand = '<meta property="og:site_name" content="Officine Lago Verde">';
+    expect((await check('https://officine-lago-verde.ch/team/', brand + team)).verified).toHaveLength(1);
+    expect((await check('https://news.example.ch/team/', brand + team)).verified).toHaveLength(0);
+    expect((await check('https://officine-lago-verde.ch/team/', '<title>Direzione | Officine Lago Verde SA</title>' + team)).verified).toHaveLength(1);
+    expect((await check('https://news.example.ch/team/', '<title>Officine Lago Verde SA</title>' + team)).verified).toHaveLength(0);
+    expect((await check('https://jobs.ch/team/', brand + '<footer>© Officine Lago Verde</footer>' + team)).verified).toHaveLength(0);
+    expect((await check('https://officine-lago-verde.ch/team/', brand + '<p>Marta Bellavista, Direttrice di produzione presso Impianti Finti</p>')).verified).toHaveLength(0);
+  });
+
+  it('uses only the heading that owns the role entry and requires an external publication date', async () => {
+    const heading = '<h2>Il nostro team — Officine Lago Verde SA</h2>';
+    const team = '<p>Marta Bellavista, Direttrice di produzione</p>';
+    const date = `<meta property="article:published_time" content="${new Date().toISOString()}">`;
+    const url = 'https://news.example.ch/team/';
+    const check = (html: string) => verifyProposals([proposal('Marta Bellavista', 'Direttrice di produzione', url)], {
+      company: COMPANY, readPage: async () => publicContactEvidence({ html, finalUrl: url }),
+    });
+    expect((await check(date + heading + team)).verified).toHaveLength(1);
+    expect((await check(heading + team)).rejected).toEqual({ source_date_unverified: 1 });
+    expect((await check(date + heading + '<h2>Team — Impianti Finti</h2>' + team)).verified).toHaveLength(0);
+    expect((await check(date + heading + '<p>Marta Bellavista, Direttrice di produzione di Impianti Finti</p>')).verified).toHaveLength(0);
+    expect((await check(date + '<title>Il nostro team — Officine Lago Verde</title><main>' + team + '</main>')).verified).toHaveLength(1);
+  });
+
   it('opens each source once and no more than eight pages', async () => {
     const reader = vi.fn(readPage);
     await verifyProposals([
