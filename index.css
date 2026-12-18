@@ -2840,6 +2840,15 @@ input[type=number] { -moz-appearance: textfield; }
   transition: translate 180ms ease-out;
 }
 
+@media (width < 768px) {
+  .paste-link-payment-clearance {
+    --paste-link-nav-height: calc(3.5rem + 1px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: var(--paste-link-nav-height);
+  }
+
+  .paste-link-sticky-action { bottom: var(--paste-link-nav-height); }
+}
+
 /* A tall anchor consumes real space. Keep the prompt's controls scrollable in
    the remaining viewport instead of capping the ad measurement and overlapping
    the creative, or moving the prompt's top beyond the viewport. */
