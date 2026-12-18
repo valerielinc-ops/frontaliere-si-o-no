@@ -10,6 +10,7 @@ import {
 /** The choice «when do you want to pay?»; absent (or `enabled: false`) leaves the offer as it was. */
 export interface AssistedApplicationPaymentOptionsProps {
   enabled: boolean;
+  disabled?: boolean;
   selected: AssistedApplicationPaymentOption;
   onSelect: (option: AssistedApplicationPaymentOption) => void;
   /** Pointer or focus on the second option: the card registration can be prepared before it is chosen. */
@@ -65,7 +66,6 @@ export default function AssistedApplicationPaymentChoice({
   disabled,
   prices,
 }: Omit<AssistedApplicationPaymentOptionsProps, 'enabled'> & {
-  disabled?: boolean;
   prices: ReturnType<typeof useAssistedApplicationPaymentPrices>;
 }) {
   const { t } = useTranslation();
