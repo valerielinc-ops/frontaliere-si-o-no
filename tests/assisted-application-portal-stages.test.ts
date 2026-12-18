@@ -494,6 +494,85 @@ describe('application stage ownership', () => {
   });
 
   it.each([
+    ['compound mixed-case action', { text: 'cOnTiNuE and SUBMIT application' }],
+    ['conflicting accessible name', { text: 'Continue', ariaLabel: 'Submit application' }],
+  ])('does not treat a Workday Next/Submit ambiguity as a step: %s', (_name, actionLabel) => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const applyUrl = `${postingUrl}/apply`;
+    const manualUrl = `${applyUrl}/applyManually`;
+    const compound = { ...actionLabel, formId: 'application', frame: 0, disabled: false };
+    const snapshot = {
+      url: manualUrl,
+      text: 'Application details',
+      fields: [
+        { label: 'Given Name(s)*', kind: 'text', inputType: 'text', formId: 'application', frame: 0 },
+        { label: 'Email Address*', kind: 'text', inputType: 'email', formId: 'application', frame: 0 },
+      ],
+      buttons: [compound],
+    };
+
+    expect(applicationStage(snapshot, { applyUrl, postingUrl, url: manualUrl }))
+      .toMatchObject({ kind: 'unknown_apply', workdayAmbiguousStepControl: true });
+    expect(pageControls(snapshot.buttons, known, manualUrl, { snapshot, applyUrl, postingUrl }))
+      .toMatchObject({ submit: null, next: null, stage: { kind: 'unknown_apply', workdayAmbiguousStepControl: true } });
+  });
+
+  it('fails closed when the selected posting proof changes while the current Workday route stays the same', () => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const otherPostingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-67890';
+    const applyUrl = `${postingUrl}/apply`;
+    const manualUrl = `${applyUrl}/applyManually`;
+    const first = {
+      url: manualUrl,
+      fields: [
+        { label: 'Given Name(s)*', kind: 'text', inputType: 'text', formId: 'application', frame: 0 },
+        { label: 'Email Address*', kind: 'text', inputType: 'email', formId: 'application', frame: 0 },
+      ],
+      buttons: [{ text: 'Save and Continue', formId: 'application', frame: 0, disabled: false }],
+    };
+    const proof = workdayApplicationStepProof(first, { url: manualUrl, applyUrl, postingUrl });
+    const later = {
+      ...first,
+      fields: [{ label: 'Additional application question', inputType: 'text', formId: 'application', frame: 0 }],
+      buttons: [{ text: 'Save and Continue', formId: 'application', frame: 0, disabled: false }],
+    };
+
+    expect(applicationStage(later, {
+      applyUrl, postingUrl: otherPostingUrl, url: manualUrl, workdayStepContinuity: proof,
+    })).toMatchObject({ kind: 'unknown_apply', workdayStepContinuityFailed: true });
+    expect(pageControls(later.buttons, known, manualUrl, {
+      snapshot: later, applyUrl, postingUrl: otherPostingUrl, workdayStepContinuity: proof,
+    })).toMatchObject({ submit: null, next: null, stage: { workdayStepContinuityFailed: true } });
+  });
+
+  it('does not reuse a terminal Workday submit when selected posting identity differs from the proof', () => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const otherPostingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-67890';
+    const applyUrl = `${postingUrl}/apply`;
+    const manualUrl = `${applyUrl}/applyManually`;
+    const first = {
+      url: manualUrl,
+      fields: [
+        { label: 'Given Name(s)*', kind: 'text', inputType: 'text', formId: 'application', frame: 0 },
+        { label: 'Email Address*', kind: 'text', inputType: 'email', formId: 'application', frame: 0 },
+      ],
+      buttons: [{ text: 'Save and Continue', formId: 'application', frame: 0, disabled: false }],
+    };
+    const proof = workdayApplicationStepProof(first, { url: manualUrl, applyUrl, postingUrl });
+    const terminal = {
+      ...first,
+      fields: [{ label: 'Additional application question', inputType: 'text', formId: 'application', frame: 0 }],
+      buttons: [{ text: 'Submit application', formId: 'application', frame: 0, disabled: false }],
+    };
+
+    const controls = pageControls(terminal.buttons, known, manualUrl, {
+      snapshot: terminal, applyUrl, postingUrl: otherPostingUrl, workdayStepContinuity: proof,
+    });
+
+    expect(controls).toMatchObject({ submit: null, next: null, stage: { kind: 'unknown_apply' } });
+  });
+
+  it.each([
     ['different requisition route', (snapshot, selected) => ({ ...snapshot, url: selected.replace('Client-Advisor_R-12345', 'Other-Role_R-99999') })],
     ['Workday account route', snapshot => ({ ...snapshot, url: 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/login' })],
     ['different frame', snapshot => ({ ...snapshot, fields: snapshot.fields.map(field => ({ ...field, frame: 1 })), buttons: snapshot.buttons.map(button => ({ ...button, frame: 1 })) })],

@@ -13466,6 +13466,7 @@ export function pageControls(buttons, known, url, context = null) {
     if (stage.kind === 'account') return { submit: null, next: null, stage };
     if (stage.workdayStepContinuityFailed) return { submit: null, next: null, stage };
     if (stage.workdayStepContinuation === true) return { submit: null, next: stage.control, stage };
+    if (stage.workdayStepFinalSubmission === true) return { submit: stage.control, next: null, stage };
     if (stage.kind === 'application_start') return { submit: null, next: stage.control, stage };
     if (stage.kind === 'review_navigation') return { submit: null, next: stage.control, stage };
     if (['receipt', 'unknown_apply', 'posting_mismatch'].includes(stage.kind)) return { submit: null, next: null, stage };
@@ -15089,7 +15090,8 @@ export async function submitViaPortal(ctx) {
   const workdayContinuityFailure = (stage) => {
     if (!workdayStepContinuity) return '';
     if (stage?.kind === 'posting_mismatch') return 'posting_mismatch';
-    if (stage?.workdayStepContinuityFailed || stage?.kind !== 'form' || stage?.workdayStepContinuation !== true) {
+    if (stage?.workdayStepContinuityFailed || stage?.kind !== 'form'
+      || (stage?.workdayStepContinuation !== true && stage?.workdayStepFinalSubmission !== true)) {
       return 'application_stage_unknown';
     }
     return '';

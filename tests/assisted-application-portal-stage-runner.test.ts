@@ -787,6 +787,74 @@ describe('runner final guard across three application stages', () => {
     expect(f.click).toHaveBeenCalledOnce();
   });
 
+  it.each([
+    ['compound mixed-case action', { text: 'cOnTiNuE and SUBMIT application' }],
+    ['conflicting accessible name', { text: 'Continue', ariaLabel: 'Submit application' }],
+  ])('hands off an ambiguous Workday Next/Submit control without clicking: %s', async (_name, label) => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const applyUrl = `${postingUrl}/apply`;
+    const manualUrl = `${applyUrl}/applyManually`;
+    const application = {
+      ...snapshot(manualUrl, 'Application details', [{ ...label, id: 'compound', formId: 'application', frame: 0, disabled: false }]),
+      fields: [
+        { id: 'first', label: 'Given Name(s)*', kind: 'text', inputType: 'text', formId: 'application', frame: 0 },
+        { id: 'email', label: 'Email Address*', kind: 'text', inputType: 'email', formId: 'application', frame: 0 },
+      ],
+    };
+    const f = fixture(application, null, review, null, {
+      applyUrl, postingUrl, channelType: 'workday', guardUrl: manualUrl,
+      job: { company: 'Richemont', title: 'Client Advisor' },
+    });
+
+    const result = await f.run();
+
+    expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'application_stage_unknown' });
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+    expect(f.openClick).not.toHaveBeenCalled();
+  });
+
+  it('keeps a later pure Workday Submit in the guarded final-submit path', async () => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const applyUrl = `${postingUrl}/apply`;
+    const manualUrl = `${applyUrl}/applyManually`;
+    const firstStep = {
+      ...snapshot(manualUrl, 'Application details', [
+        { id: 'continue', text: 'Continue', formId: 'application', frame: 0, disabled: false },
+      ]),
+      fields: [
+        { id: 'first', label: 'Given Name(s)*', kind: 'text', inputType: 'text', formId: 'application', frame: 0 },
+        { id: 'email', label: 'Email Address*', kind: 'text', inputType: 'email', formId: 'application', frame: 0 },
+      ],
+    };
+    const finalStep = {
+      ...snapshot(manualUrl, 'Additional application questions', [
+        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false },
+      ]),
+      fields: [{ id: 'question', label: 'Additional application question', kind: 'text', inputType: 'text', formId: 'application', frame: 0 }],
+    };
+    const received = {
+      ...snapshot(manualUrl, 'Thank you for your application.', []),
+      fields: [],
+      buttons: [],
+    };
+    const f = fixture(firstStep, null, review, null, {
+      applyUrl, postingUrl, channelType: 'workday', guardUrl: manualUrl,
+      receiptSnapshot: received,
+      job: { company: 'Richemont', title: 'Client Advisor' },
+      buttonTransitions: {
+        '[data-aa-id="continue"]': () => { state.snapshot = finalStep; },
+      },
+    });
+
+    const result = await f.run();
+
+    expect(result.event).toEqual({ type: 'submit_succeeded', channel: 'portal' });
+    expect(f.guard).toHaveBeenCalledOnce();
+    expect(f.click).toHaveBeenCalledOnce();
+    expect(f.openClick).not.toHaveBeenCalled();
+  });
+
   it('hands off an unproven Workday account route before waiting for a mount', async () => {
     const postingUrl = 'https://rituals.wd3.myworkdayjobs.com/en-US/Rituals/job/Zurich/Store-Assistant_R-19033';
     const applyUrl = `${postingUrl}/apply`;

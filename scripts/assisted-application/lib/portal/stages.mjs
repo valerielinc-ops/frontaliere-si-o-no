@@ -225,6 +225,20 @@ function activeWorkdayStepControl(button) {
     && !button?.href && !button?.leavesDocument;
 }
 
+function workdayStepControlIntent(button) {
+  const labels = [button?.text, button?.label, button?.ariaLabel]
+    .filter(value => typeof value === 'string' && value.trim())
+    .map(value => value.normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/\s+/gu, ' ').trim());
+  if (!labels.length) return 'none';
+  const matches = labels.map(label => ({ next: NEXT_RE.test(label), submit: SUBMIT_RE.test(label) }));
+  const hasNext = matches.some(match => match.next);
+  const hasSubmit = matches.some(match => match.submit);
+  if (!hasNext && !hasSubmit) return 'none';
+  if (hasNext && hasSubmit) return 'ambiguous';
+  const intent = hasNext ? 'next' : 'submit';
+  return matches.every(match => match[intent]) ? intent : 'ambiguous';
+}
+
 function workdayApplicationFormOwnerKey(control) {
   const frame = validFrameIndex(control?.frame);
   const formId = typeof control?.formId === 'string' ? control.formId.trim() : '';
@@ -260,10 +274,18 @@ function workdayApplicationFormSurface(snapshot, {
     : null;
 
   const fields = (Array.isArray(snapshot?.fields) ? snapshot.fields : []).filter(activeWorkdayApplicationField);
-  const rawNextControls = (Array.isArray(snapshot?.buttons) ? snapshot.buttons : []).filter(button =>
-    !button?.chrome && !button?.href && !button?.leavesDocument
-      && NEXT_RE.test(String(button?.text || button?.label || button?.ariaLabel || '')));
+  const actionControls = (Array.isArray(snapshot?.buttons) ? snapshot.buttons : [])
+    .filter(button => !button?.chrome && !button?.href && !button?.leavesDocument)
+    .map(button => ({ button, intent: workdayStepControlIntent(button) }))
+    .filter(({ intent }) => intent !== 'none');
+  const ambiguousControl = actionControls.some(({ intent }) => intent === 'ambiguous');
+  if (ambiguousControl) return workdayStepContinuity
+    ? { continuityFailed: true }
+    : { ambiguousStepControl: true };
+  const rawNextControls = actionControls.filter(({ intent }) => intent === 'next').map(({ button }) => button);
+  const rawSubmitControls = actionControls.filter(({ intent }) => intent === 'submit').map(({ button }) => button);
   const nextControls = rawNextControls.filter(activeWorkdayStepControl);
+  const submitControls = rawSubmitControls.filter(activeWorkdayStepControl);
 
   if (workdayStepContinuity) {
     const applyRouteKey = workdayRouteContinuityKey(applyUrl);
@@ -278,17 +300,28 @@ function workdayApplicationFormSurface(snapshot, {
     if (!contextIsSame || authPageKind(snapshot) !== 'none' || snapshot?.passwordVisible === true
       || codeField(snapshot) || applicationDiversionHint(snapshot)) return { continuityFailed: true };
 
-    if (rawNextControls.length !== 1 || nextControls.length !== 1) return { continuityFailed: true };
+    if (rawNextControls.length === 1 && rawSubmitControls.length === 0 && nextControls.length === 1) {
+      const nextControl = nextControls[0];
+      const nextKey = workdayApplicationFormOwnerKey(nextControl);
+      if (!nextKey || nextKey !== workdayStepContinuity.formKey) return { continuityFailed: true };
+      const formFields = fields.filter(field => workdayApplicationFormOwnerKey(field) === nextKey);
+      if (!formFields.length) return { continuityFailed: true };
+      return { continuation: true, control: nextControl };
+    }
 
-    const nextControl = nextControls[0];
-    const nextKey = workdayApplicationFormOwnerKey(nextControl);
+    if (rawNextControls.length !== 0 || rawSubmitControls.length !== 1 || submitControls.length !== 1) {
+      return { continuityFailed: true };
+    }
+    const submitControl = submitControls[0];
+    const nextKey = workdayApplicationFormOwnerKey(submitControl);
     if (!nextKey || nextKey !== workdayStepContinuity.formKey) return { continuityFailed: true };
     const formFields = fields.filter(field => workdayApplicationFormOwnerKey(field) === nextKey);
     if (!formFields.length) return { continuityFailed: true };
-    return { continuation: true, control: nextControl };
+    return { finalSubmission: true, control: submitControl };
   }
 
-  if (rawNextControls.length !== 1 || nextControls.length !== 1) return null;
+  if (rawNextControls.length > 0 && rawSubmitControls.length > 0) return { ambiguousStepControl: true };
+  if (rawNextControls.length !== 1 || rawSubmitControls.length !== 0 || nextControls.length !== 1) return null;
   const nextKey = workdayApplicationFormOwnerKey(nextControls[0]);
   // An unowned control cannot borrow identity/contact evidence from every
   // visible form on the page. Without the explicit form/frame binding, a
@@ -812,9 +845,15 @@ export function applicationStage(snapshot, {
     postingUrl,
     workdayStepContinuity,
   });
+  if (workdayForm?.ambiguousStepControl) {
+    return { kind: 'unknown_apply', prefinal: true, workdayAmbiguousStepControl: true };
+  }
   if (workdayStepContinuity) {
     if (workdayForm?.continuation) {
       return { kind: 'form', workdayStepContinuation: true, control: workdayForm.control };
+    }
+    if (workdayForm?.finalSubmission) {
+      return { kind: 'form', workdayStepFinalSubmission: true, control: workdayForm.control };
     }
     return { kind: 'unknown_apply', prefinal: true, workdayStepContinuityFailed: true };
   }
