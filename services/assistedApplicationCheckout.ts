@@ -42,6 +42,7 @@ export interface AssistedApplicationCheckoutInput {
   applicationKind?: 'spontaneous';
   desiredRole?: string;
   desiredArea?: string;
+  trigger?: 'offerwall_first_unified';
   /** `offerwall_fallback`: paid offer opened because the rewarded Offerwall could not load. */
   experimentVariant: 'control' | 'assisted_application' | 'offerwall_fallback';
   /** Copy arm shown in the paid offer; persisted for post-payment attribution. */

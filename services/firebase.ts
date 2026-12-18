@@ -59,6 +59,7 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  ASSISTED_APPLICATION_PRICE_VARIANT: 'control',
  // «Incolla link» (pay 2.99 € for a posting of another site): off until the owner switches it on; the server reads the same key.
  PASTE_LINK_APPLICATION: 'off',
+ ASSISTED_APPLICATION_BOARD_SINGLE_SCREEN: 'off',
  // Candidate answer AI check: disabled locally and until the Remote Config
  // rollout is explicitly activated. The server applies the same fail-closed
  // gate; this value only describes the allowlisted client activation state.

@@ -228,7 +228,7 @@ describe('assisted application JobBoard handoff', () => {
     expect(jobBoardSource).toContain(
       "|| (assistedApplicationVariant === 'rewarded_ad' && assistedOfferSource === 'offerwall_fallback');",
     );
-    expect(jobBoardSource).toContain('const assistedApplicationOfferJsx = activeSumUpPayment && !unifiedAssistedCheckout ? (');
+    expect(jobBoardSource).toContain('const assistedApplicationOfferJsx = activeSumUpPayment && !unifiedAssistedCheckout && !(boardSingleScreen && rewardedApplicationJob) ? (');
     expect(jobBoardSource).toContain(') : assistedApplicationJob && assistedOfferAvailable ? (');
     expect(jobBoardSource).toContain('if (!job || !assistedOfferAvailable) return;');
     expect(jobBoardSource).toMatch(
@@ -276,7 +276,7 @@ describe('assisted application JobBoard handoff', () => {
     const offer = jobBoardSource.slice(start, end);
     expect(start).toBeGreaterThan(-1);
     expect(offer).toMatch(
-      /paidChoice=\{offerwallPaidFallbackEnabled && !rewardedApplicationFreeChosen \? \{\s*onChoosePaid: \(\) => startAssistedCheckout\(rewardedApplicationJob, \{ trigger: 'offerwall_first' \}\),\s*paidLoading: assistedCheckoutBusy,\s*error: assistedCheckoutError,\s*\} : undefined\}\s*paidOfferSeen=\{rewardedApplicationFreeChosen\}/,
+      /paidChoice=\{offerwallPaidFallbackEnabled && !rewardedApplicationFreeChosen \? \{\s*onChoosePaid: \(\) => startAssistedCheckout\(rewardedApplicationJob, \{ trigger: 'offerwall_first' \}\),\s*paidLoading: assistedCheckoutBusy,\s*error: assistedCheckoutError,\s*\.\.\.\(boardSingleScreen \? \{[^]*?\} : \{\}\),\s*\} : undefined\}\s*paidOfferSeen=\{rewardedApplicationFreeChosen\}/,
     );
     // Closing the choice invalidates the pending checkout and clears its state.
     expect(offer).toMatch(

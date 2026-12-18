@@ -25,6 +25,7 @@ export const PUBLIC_CONFIG_KEYS = [
   'ASSISTED_APPLICATION_PRICE_VARIANT',
   // «Incolla link»: `on` opens the page and its endpoints; the server reads the same key. Off by default.
   'PASTE_LINK_APPLICATION',
+  'ASSISTED_APPLICATION_BOARD_SINGLE_SCREEN',
   'ASSISTED_APPLICATION_OFFERWALL_FALLBACK',
   'ARTICLE_DETAIL_ATF_AD_TEST_VARIANT',
   'AUTHGATE_HEADLINE_VARIANT',
