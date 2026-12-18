@@ -515,8 +515,12 @@ const CRAWLER_TARGET_TIMEOUT_MAX_MINUTES = CRAWLER_WORKER_WATCHDOG_MAX_MINUTES -
 // Group 24 is the roster-sensitive exception: its current 30 members all use
 // the 74-minute fallback watchdog, so eight slots bound the worst case to four
 // waves (296 minutes) instead of five waves (370 minutes) at seven slots.
+// Group 11 hit the 9 GiB task memory ceiling. The runner-wide cap can raise its
+// four requested slots to six; keep it at three so the shared runner preserves
+// this per-group limit instead of promoting it to the global cap.
 export const CRAWLER_GROUP_MAX_PARALLEL = 4;
 export const CRAWLER_GROUP_PARALLEL_CAPS = Object.freeze({
+  11: 3,
   15: 3,
   16: 3,
   24: 8,
