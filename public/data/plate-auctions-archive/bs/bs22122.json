@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "bs-22122",
+      "sourceKey": "BS",
+      "sourceRecordId": "22122",
+      "canton": "Basilea Città",
+      "platePrefix": "BS",
+      "plateNumber": "22122",
+      "normalizedPlate": "BS22122",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 1000,
+      "closedAt": "2026-12-18T05:18:41.653Z",
+      "officialAuctionUrl": "https://www.bs.ch/themen/mobilitaet/kontrollschilder/wunschkontrollschilder",
+      "officialDetailUrl": "https://media.bs.ch/original_file/5732f4747ad1a6bb4d75ed0eb57dbb811fafdbcf/wuko-pw-37.pdf",
+      "sourceFetchedAt": "2026-12-18T05:18:41.653Z",
+      "lastVerifiedAt": "2026-12-18T05:18:41.653Z",
+      "firstSeenAt": "2026-09-15T06:51:07.559Z",
+      "lastSeenAt": "2026-12-18T05:18:41.653Z",
+      "sourceCategory": "fixed-price-order",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "eafe8b15a12d"
+    }
+  ]
+}
