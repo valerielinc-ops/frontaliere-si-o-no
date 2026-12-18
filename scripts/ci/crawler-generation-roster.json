@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 730,
+  "crawlerCount": 731,
   "groups": {
     "10": [
       "atec-personal",
@@ -630,6 +630,7 @@
       "eraneos",
       "faulhaber",
       "fmi",
+      "formacomm-ch",
       "gavi",
       "grand-hotel-des-bains-kempinski",
       "h-ju-hopital-du-jura",
@@ -1034,6 +1035,7 @@
     "fondation-soins-lausanne": "data/jobs/by-crawler/fondation-soins-lausanne.json",
     "fondazione-san-gottardo": "data/jobs/by-crawler/fondazione-san-gottardo.json",
     "forel-klinik": "data/jobs/by-crawler/forel-klinik.json",
+    "formacomm-ch": "data/jobs/by-crawler/formacomm-ch.json",
     "franklin-university": "data/jobs/by-crawler/franklin-university.json",
     "freestarinformatik": "data/jobs/by-crawler/freestarinformatik.json",
     "frutiger-com": "data/jobs/by-crawler/frutiger-com.json",
@@ -1516,5 +1518,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:e697256c60d3004c6976dcf34bf82411b955e2169b45fd9796467e41b1ee560e"
+  "digest": "sha256:ba418891b7fb4d064a5de62607094e3bb8e0efe9cd3eac6437f57e02366039e9"
 }
