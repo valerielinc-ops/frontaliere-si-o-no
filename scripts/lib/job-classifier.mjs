@@ -154,7 +154,17 @@ function loadDecisionModel() {
 }
 
 let baseSinkPromise = null;
+let warnedTestShadowSink = false;
+const testShadowSinkPromise = Promise.resolve(async () => {});
+
 function baseShadowSink() {
+  if (process.env.VITEST || process.env.NODE_ENV === 'test') {
+    if (!warnedTestShadowSink) {
+      warnedTestShadowSink = true;
+      console.warn('job-classifier: shadow records not written in tests');
+    }
+    return testShadowSinkPromise;
+  }
   baseSinkPromise ??= (async () => {
     try {
       const [{ firestoreShadowSink }, { getFirestoreDb }] = await Promise.all([
