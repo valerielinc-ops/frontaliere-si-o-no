@@ -49,6 +49,25 @@ const before = new Date('2026-11-15T00:00:00Z');
 const failing = (snapshot: typeof healthy, now = before) =>
   evaluateChecks(snapshot, now).filter((check) => check.failed).map((check) => check.id);
 
+type CapturedTelemetryRequest = {
+  body: {
+    queryId: string;
+    view: string;
+    parameters: { datasets: unknown[] };
+    timeframe?: { from: number; to: number };
+  };
+  options: { deadlineAt?: number };
+};
+
+function isUnknownRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isDatasetRequestBody(value: unknown): value is { parameters: { datasets: unknown[] } } {
+  if (!isUnknownRecord(value) || !isUnknownRecord(value.parameters)) return false;
+  return Array.isArray(value.parameters.datasets);
+}
+
 // Real Workers Logs shape: query-side sampling interval 10 on every day.
 const completeJobCanonRetirementSnapshot = () => ({
   queryWindowDays: 7,
@@ -378,7 +397,7 @@ describe('Workers Observability query transport', () => {
 
   it('forces every collected telemetry query to the Workers dataset and keeps the seven-day window', async () => {
     const now = Date.parse('2026-12-10T12:00:00.000Z');
-    const requests: Array<{ body: Record<string, any>; options: Record<string, any> }> = [];
+    const requests: CapturedTelemetryRequest[] = [];
     const snapshot = await collectSnapshot(now, {
       telemetryQuery: async (requestBody, options) => {
         requests.push({ body: requestBody, options });
@@ -429,16 +448,19 @@ describe('Workers Observability query transport', () => {
   });
 
   it('overrides an empty dataset list in the final request body', async () => {
-    let sentBody: Record<string, any> | undefined;
+    let sentBody: unknown;
     const result = await queryWorkersTelemetry(body(), {
       accountId: 'synthetic-account',
       token: 'synthetic-token',
       fetchImpl: async (_url, init) => {
-        sentBody = JSON.parse(String(init?.body));
+        const requestInit: RequestInit | undefined = init;
+        if (typeof requestInit?.body !== 'string') throw new Error('Expected serialized telemetry body');
+        sentBody = JSON.parse(requestInit.body);
         return jsonResponse(200, { success: true, result: { statistics: { bytes_read: 123 }, calculations: [] } });
       },
     });
-    expect(sentBody?.parameters.datasets).toEqual(['workers']);
+    if (!isDatasetRequestBody(sentBody)) throw new Error('Expected telemetry parameters with a dataset list');
+    expect(sentBody.parameters.datasets).toEqual(['workers']);
     expect(result).toMatchObject({ statistics: { bytes_read: 123 } });
   });
 
@@ -511,7 +533,7 @@ describe('Workers Observability query transport', () => {
     expect(forbiddenCalls).toBe(1);
   });
 
-  it('retries the explicitly transient HTTP 408 response', async () => {
+  it.each([408, 425])('retries the explicitly transient HTTP %i response', async (status) => {
     let calls = 0;
     await queryWorkersTelemetry(body('request-timeout'), {
       accountId: 'synthetic-account', token: 'synthetic-token', deadlineAt: 10_000,
@@ -519,7 +541,7 @@ describe('Workers Observability query transport', () => {
       fetchImpl: async () => {
         calls += 1;
         return calls === 1
-          ? jsonResponse(408, { success: false })
+          ? jsonResponse(status, { success: false })
           : jsonResponse(200, { success: true, result: { ok: true } });
       },
       logger: () => {},

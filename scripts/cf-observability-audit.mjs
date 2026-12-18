@@ -622,7 +622,7 @@ function isTransientTelemetryFailure(error) {
 }
 
 function isRetryableTelemetryStatus(status) {
-  return status === 408 || status === 429 || (status >= 500 && status <= 599);
+  return status === 408 || status === 425 || status === 429 || (status >= 500 && status <= 599);
 }
 
 async function fetchTelemetryResponse(url, requestBody, fetchImpl, timeoutMs, token) {
