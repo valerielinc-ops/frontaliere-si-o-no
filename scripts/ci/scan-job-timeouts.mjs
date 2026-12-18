@@ -462,18 +462,18 @@ function ghRead(args, { allowFailure = true, warnOnFailure = false } = {}) {
   }
 }
 
-/** Ultimo blocco HTTP di `gh api --include`; una catena di redirect può averne più di uno. */
+/** Primo blocco HTTP di `gh api --include`; il body raw può contenere righe simili a uno status. */
 function includedApiResponse(output) {
   const text = String(output ?? '');
-  const statuses = [...text.matchAll(/^HTTP\/\S+[ \t]+(\d{3})\b[^\r\n]*$/gmu)];
-  const last = statuses.at(-1);
-  if (!last) return null;
-  const response = text.slice(last.index ?? 0);
-  const separator = response.match(/\r?\n\r?\n/);
+  const status = /^HTTP\/\S+[ \t]+(\d{3})\b[^\r\n]*\r?\n/.exec(text);
+  if (!status) return null;
+  const headersStart = status[0].length;
+  const separator = text.slice(headersStart).match(/\r?\n\r?\n/);
   if (separator?.index === undefined) return null;
+  const bodyStart = headersStart + separator.index + separator[0].length;
   return {
-    status: Number(last[1]),
-    body: response.slice(separator.index + separator[0].length),
+    status: Number(status[1]),
+    body: text.slice(bodyStart),
   };
 }
 
