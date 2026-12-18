@@ -2,6 +2,7 @@
 
 |Data|Decisione|Fonte|
 |---|---|---|
+| 2026-12-18 | Video explainer: copioni (scrittura e controllo del senso) a Codex Luna Max con effort high invece di max (misura 4-14× più veloce, qualità equivalente dopo la correzione automatica); il resto resta a max | owner, 18-12 |
 | 2026-11-12 | Candidature: passaporto CH/UE-AELS/altro da nazionalità; upload prevale, ignoto resta. Riuso solo per domanda/semantica compatibile. `match` esperienza non è requisito portale; Big Four da cronologia CV verificata; se no `unknown`, non blocca se non richiesto | owner, 12-11 |
 | 2026-11-11 | Candidature assistite (supera #18085): nazionalità dal CV (liceo, più segnali); casellario ed esecuzioni senza risposta all'upload: «no»; concierge accettato dopo 12 h, posto liberato se il datore ritira; nessun rimborso dopo l'avvio (Termini 6.5) | istruzione diretta, 11-11 |
 | 2026-11-12|email:app>Auth>customer>alias;∅|owner|

@@ -30,6 +30,12 @@ inputs:
     default: '0.172.0'
     # Compatibility contract: the default lane remains @openai/codex@0.172.0;
     # image-generation callers opt into a separately attested feature release.
+  codex_reasoning_effort:
+    description: >-
+      high or max. Codex Luna Max defaults to max; high requires an owner
+      decision and currently applies only to video explainer scripts.
+    required: false
+    default: 'max'
   codex_auth_json:
     description: >-
       Optional CODEX_AUTH_JSON secret. It is consumed only while bootstrapping
@@ -568,6 +574,7 @@ runs:
       shell: bash
       env:
         CODEX_AUTH_JSON: ${{ inputs.codex_auth_json }}
+        CODEX_REASONING_EFFORT: ${{ inputs.codex_reasoning_effort }}
         BROKER_IDLE_TTL_MS: ${{ inputs.broker_idle_ttl_ms }}
         BROKER_MAX_CONCURRENCY: ${{ inputs.broker_max_concurrency }}
         BROKER_MAX_TIMEOUT_MS: ${{ inputs.broker_max_timeout_ms }}
@@ -580,6 +587,14 @@ runs:
         TRUSTED_NODE_SHA256: ${{ steps.trusted_toolchain.outputs.node_sha256 }}
       run: |
         set +e
+        codex_effort="${CODEX_REASONING_EFFORT-max}"
+        case "$codex_effort" in
+          high|max) ;;
+          *)
+            echo "::warning::Unsupported codex_reasoning_effort; using max"
+            codex_effort='max'
+            ;;
+        esac
         node_bin="${TRUSTED_NODE:-}"
         node_sha256_expected="${TRUSTED_NODE_SHA256:-}"
         # Sui runner GitHub-hosted `trusted_toolchain` rifiuta SEMPRE il Node
@@ -691,7 +706,7 @@ runs:
         nohup /usr/bin/env -i PATH="$PATH" "$node_bin" "$GITHUB_ACTION_PATH/codex-auth-broker.mjs" \
           --socket "$broker_socket" --ttl-ms "$broker_ttl_ms" --max-requests 512 \
           --max-concurrency "$broker_max_concurrency" --max-timeout-ms "$broker_max_timeout_ms" \
-          --codex-cli-version "${CODEX_CLI_VERSION:-0.172.0}" \
+          --codex-cli-version "${CODEX_CLI_VERSION:-0.172.0}" --effort "$codex_effort" \
           --codex-bin "$CODEX_CLI_BIN" --codex-realpath "$CODEX_CLI_REALPATH" \
           --codex-sha256 "$CODEX_CLI_SHA256" --codex-prefix "$CODEX_CLI_PREFIX" \
           < "$auth_fifo" > /dev/null 2>&1 &

@@ -38,7 +38,7 @@
  * environment or permission context. callLLM requests never need tools, and
  * the agent prompt cost ~15.4k input tokens per request against ~5.9k for the
  * function profile (local measure, gpt-5.6-luna at effort max, 2026-09-29).
- * The model and the reasoning effort are the same for both profiles.
+ * Both profiles use the same model and the broker's reasoning effort (max by default).
  */
 
 import fs from 'node:fs';
@@ -50,10 +50,11 @@ import { spawn, spawnSync } from 'node:child_process';
 import {
   CODEX_FALLBACK_EFFORT,
   CODEX_FALLBACK_MODEL,
+  isAllowedCodexEffort,
 } from '../../../scripts/lib/codex-fallback-contract.mjs';
 
 const CODEX_MODEL = CODEX_FALLBACK_MODEL;
-const CODEX_EFFORT = CODEX_FALLBACK_EFFORT;
+const CODEX_EFFORT = argument('--effort', CODEX_FALLBACK_EFFORT);
 // Compatibility contract: const CODEX_CLI_VERSION = '0.172.0'; for the
 // existing text lanes. Image generation passes its explicitly attested CLI
 // version without changing that default.
@@ -125,6 +126,11 @@ const maxConcurrencyRaw = Number(argument('--max-concurrency', String(DEFAULT_MA
 const maxConcurrency = Number.isInteger(maxConcurrencyRaw) && maxConcurrencyRaw > 0
   ? Math.min(maxConcurrencyRaw, MAX_CONCURRENCY_LIMIT)
   : DEFAULT_MAX_CONCURRENCY;
+
+if (!isAllowedCodexEffort(CODEX_EFFORT)) {
+  console.error('Codex auth broker effort must be high or max');
+  process.exit(2);
+}
 
 if (!socketArgument || !socketPath || socketPath === path.dirname(socketPath)) {
   console.error('Codex auth broker socket is required');
