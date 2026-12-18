@@ -154,7 +154,8 @@ jobs:
           # i costi, e' far RIEMERGERE il fallimento come `failure` osservabile.
           bash scripts/lib/git-push-with-retry.sh \
             --max-attempts 20 \
-            --regenerate-cmd "node scripts/build-search-cluster-301-map.mjs && node scripts/prune-search-cluster-301-map.mjs && git add data/search-cluster-301-map.json data/seo-404-compat"
+            --regenerate-cmd "node scripts/build-search-cluster-301-map.mjs && node scripts/prune-search-cluster-301-map.mjs && git add data/search-cluster-301-map.json data/seo-404-compat" \
+            --regenerate-after-rebase
 
       - name: Record self-driven deploy handoff if compat store changed
         if: steps.commit.outputs.compat_changed == 'true'

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T02:12:31.634Z",
+  "updatedAt": "2026-12-18T11:44:00.220Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -6396,172 +6396,6 @@
         ]
       }
     },
-    "greenhouse:proton-e8fc8bcc059c:d2a99539cb5f": {
-      "provider": "greenhouse",
-      "jobId": "proton-e8fc8bcc059c",
-      "jobSlug": "direttore-tecnico-senior-proton-geneva-switzerland-paris-france",
-      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4936072101",
-      "snapshot": {
-        "provider": "greenhouse",
-        "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4936072101",
-        "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4936072101",
-        "checkedAt": "2026-11-17T14:59:19.532Z",
-        "stage": "Senior Engineering Manager",
-        "fields": [
-          {
-            "label": "First Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Last Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Preferred First Name",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Cover Letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Cover Letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Why do you think this role is a good fit for you?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What it is about Proton that excites you?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Please share your LinkedIn profile / GitHub / Portfolio",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What are your salary expectations? Please include your salary expectations (number only). We only ask this to make sure we're in the same ballpark before asking you to commit your time to interviewing with us.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Salary expectations - please select the right choice between:",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "gross annual",
-              "gross monthly",
-              "net annual",
-              "net monthly"
-            ]
-          },
-          {
-            "label": "Salary expectations - please select the currency for the number above:",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "CHF",
-              "CZK",
-              "EUR",
-              "GBP",
-              "MKD",
-              "TWD",
-              "USD"
-            ]
-          },
-          {
-            "label": "When can you start working with us?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "From what Proton's office location you'd like to work (please state country and a city)?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Do you have an eligibility / working permit to work in this particular location?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "If \"yes\" can you specify the type of working permit you posses (citizenship, permanent residency, type of visa etc.)?",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Have you led engineering for a consumer mobile product? If yes what?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What team size have you managed previously?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Anything else you want to share?",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          }
-        ]
-      }
-    },
     "workable:sophia-genetics-2fcdd4f27250:f179e7b5e39a": {
       "provider": "workable",
       "jobId": "sophia-genetics-2fcdd4f27250",
@@ -8548,7 +8382,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/sonarsource/0be36184-e735-42ba-8195-050c848a4fec/apply",
         "jobUrl": "https://jobs.lever.co/sonarsource/0be36184-e735-42ba-8195-050c848a4fec",
-        "checkedAt": "2026-11-17T14:59:42.446Z",
+        "checkedAt": "2026-12-18T11:43:22.118Z",
         "stage": "Engineering Manager",
         "fields": [
           {
@@ -8677,7 +8511,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/sonarsource/73967c55-9a24-4e03-88b1-b5867f2df4be/apply",
         "jobUrl": "https://jobs.lever.co/sonarsource/73967c55-9a24-4e03-88b1-b5867f2df4be",
-        "checkedAt": "2026-11-17T14:59:42.435Z",
+        "checkedAt": "2026-12-18T11:43:22.100Z",
         "stage": "Account Executive - EMEA East",
         "fields": [
           {
@@ -9877,7 +9711,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/sonarsource/3d1597a7-4535-4f22-8554-9a4a5df242b9/apply",
         "jobUrl": "https://jobs.lever.co/sonarsource/3d1597a7-4535-4f22-8554-9a4a5df242b9",
-        "checkedAt": "2026-11-17T15:00:13.555Z",
+        "checkedAt": "2026-12-18T11:43:22.119Z",
         "stage": "Marketing AI Engineer",
         "fields": [
           {
@@ -9972,7 +9806,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/sonarsource/9b40530c-83d5-4f8a-b09f-1dd33e8060f6/apply",
         "jobUrl": "https://jobs.lever.co/sonarsource/9b40530c-83d5-4f8a-b09f-1dd33e8060f6",
-        "checkedAt": "2026-11-17T15:00:11.207Z",
+        "checkedAt": "2026-12-18T11:43:22.119Z",
         "stage": "Account Executive (Spanish and Italian speaker)",
         "fields": [
           {
@@ -10101,7 +9935,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/sonarsource/063c3fa2-788a-4e2b-b35e-80ff7b122739/apply",
         "jobUrl": "https://jobs.lever.co/sonarsource/063c3fa2-788a-4e2b-b35e-80ff7b122739",
-        "checkedAt": "2026-11-17T15:00:18.331Z",
+        "checkedAt": "2026-12-18T11:43:24.275Z",
         "stage": "Lead Sales Solutions Engineer - EMEA",
         "fields": [
           {
@@ -10626,7 +10460,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/a46cd81a-81a0-4f74-85af-31b395641c47/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/a46cd81a-81a0-4f74-85af-31b395641c47/apply",
-        "checkedAt": "2026-11-17T15:00:35.654Z",
+        "checkedAt": "2026-12-18T11:43:25.859Z",
         "stage": "Opérateur de sécurité véhicule autonome (Safety Driver)",
         "fields": [
           {
@@ -11196,7 +11030,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/f384cf8e-8fcc-4119-8381-0ceca202ba5f/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/f384cf8e-8fcc-4119-8381-0ceca202ba5f/apply",
-        "checkedAt": "2026-11-17T15:00:40.584Z",
+        "checkedAt": "2026-12-18T11:43:27.382Z",
         "stage": "Self-Driving Systems Specialist (SDS Specialist) - Autonomous Vehicle Diagnostics & Calibration",
         "fields": [
           {
@@ -11424,7 +11258,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/f711ee70-b277-49ad-a29e-aee17e5a1afc/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/f711ee70-b277-49ad-a29e-aee17e5a1afc/apply",
-        "checkedAt": "2026-11-17T15:00:45.381Z",
+        "checkedAt": "2026-12-18T11:43:28.992Z",
         "stage": "Sicherheitsfahrer / Autonomous Vehicle Safety Operator (Safety Driver)",
         "fields": [
           {
@@ -13044,7 +12878,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/5b79d7da-bf41-4a97-a320-96b0e2a71898/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/5b79d7da-bf41-4a97-a320-96b0e2a71898/apply",
-        "checkedAt": "2026-11-17T15:01:33.366Z",
+        "checkedAt": "2026-12-18T11:43:30.578Z",
         "stage": "Remote Vehicle Supervisor / Teleoperator",
         "fields": [
           {
@@ -13386,7 +13220,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/9d4c7569-f21d-475d-a377-cab5b82de1e1/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/9d4c7569-f21d-475d-a377-cab5b82de1e1/apply",
-        "checkedAt": "2026-11-17T15:01:40.697Z",
+        "checkedAt": "2026-12-18T11:43:32.153Z",
         "stage": "Field Data Collection Specialist\\Surveyor",
         "fields": [
           {
@@ -13751,7 +13585,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/267ef700-1c72-43a2-8b8a-adae425fa527/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/267ef700-1c72-43a2-8b8a-adae425fa527/apply",
-        "checkedAt": "2026-11-17T15:01:47.964Z",
+        "checkedAt": "2026-12-18T11:43:33.653Z",
         "stage": "Autonomous Vehicle Driver (T1 Certified)",
         "fields": [
           {
@@ -14093,7 +13927,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/5b56eb8c-4dff-468a-b9ea-d7c2a140c090/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/5b56eb8c-4dff-468a-b9ea-d7c2a140c090/apply",
-        "checkedAt": "2026-11-17T15:01:55.123Z",
+        "checkedAt": "2026-12-18T11:43:35.194Z",
         "stage": "Self-Driving Systems Specialist (SDS Specialist)",
         "fields": [
           {
@@ -14479,7 +14313,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/f8997ae6-ba6b-4f1b-9764-d60523903db0/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/f8997ae6-ba6b-4f1b-9764-d60523903db0/apply",
-        "checkedAt": "2026-11-17T15:02:02.267Z",
+        "checkedAt": "2026-12-18T11:43:36.759Z",
         "stage": "Technicien senior véhicules autonomes - Robotaxi Fleet Maintenance & Technical Operations",
         "fields": [
           {
@@ -14713,7 +14547,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/bed6dd08-75d3-4be7-8364-6fde9dcd8ebb/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/bed6dd08-75d3-4be7-8364-6fde9dcd8ebb/apply",
-        "checkedAt": "2026-11-17T15:02:07.325Z",
+        "checkedAt": "2026-12-18T11:43:38.274Z",
         "stage": "Opérateur de sécurité véhicule autonome (Safety Driver)",
         "fields": [
           {
@@ -14941,7 +14775,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/6dde64d4-2af1-43bc-aeec-aaa2d0158ecc/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/6dde64d4-2af1-43bc-aeec-aaa2d0158ecc/apply",
-        "checkedAt": "2026-11-17T15:02:12.281Z",
+        "checkedAt": "2026-12-18T11:43:39.735Z",
         "stage": "Driver / Data Collector in Diablerets, Switzerland",
         "fields": [
           {
@@ -18289,7 +18123,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/bfba7883-7ce0-4ce0-910a-615ccc6c0543/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/bfba7883-7ce0-4ce0-910a-615ccc6c0543/apply",
-        "checkedAt": "2026-11-17T15:02:47.999Z",
+        "checkedAt": "2026-12-18T11:43:41.242Z",
         "stage": "Self-Driving Systems Specialist (SDS Specialist) - Autonomous Vehicle Diagnostics & Calibration",
         "fields": [
           {
@@ -18919,7 +18753,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/tsmg/c9592698-16e1-461e-9cc0-70141c8f27bd/apply",
         "jobUrl": "https://jobs.lever.co/tsmg/c9592698-16e1-461e-9cc0-70141c8f27bd/apply",
-        "checkedAt": "2026-11-17T15:02:55.381Z",
+        "checkedAt": "2026-12-18T11:43:42.761Z",
         "stage": "Spécialiste systèmes de conduite autonome (SDS Specialist) - Autonomous Vehicle Diagnostics & Calibration",
         "fields": [
           {
@@ -33086,115 +32920,6 @@
         ]
       }
     },
-    "greenhouse:proton-3a2ccc9e229d:2d91fe1b5b59": {
-      "provider": "greenhouse",
-      "jobId": "proton-3a2ccc9e229d",
-      "jobSlug": "senior-marketing-data-analista-proton-geneva",
-      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
-      "snapshot": {
-        "provider": "greenhouse",
-        "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
-        "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
-        "checkedAt": "2026-12-05T14:46:26.554Z",
-        "stage": "Senior Marketing Data Analyst",
-        "fields": [
-          {
-            "label": "First Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Last Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Preferred First Name",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Cover Letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Cover Letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Which Proton office are you applying for?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Geneva",
-              "Barcelona"
-            ]
-          },
-          {
-            "label": "Do you have a work permit or eligibility to work at the office location you're applying for? If yes, please specify.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Where are you currently located? Please state the country.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What are your salary expectations? Please include the currency and specify whether it's monthly/annual, gross/net. We only ask this to make sure we're in the same ballpark before asking you to commit your time to interviewing with us.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Please share your LinkedIn profile / GitHub / Portfolio",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Anything else you want to share?",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          }
-        ]
-      }
-    },
     "teamtailor:axpo-group-2415a58b5f92:f1909c013b5a": {
       "provider": "teamtailor",
       "jobId": "axpo-group-2415a58b5f92",
@@ -40431,15 +40156,6 @@
       "outcome": "gone",
       "status": 404
     },
-    "greenhouse:proton-e8fc8bcc059c:d2a99539cb5f": {
-      "provider": "greenhouse",
-      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4936072101",
-      "attemptedAt": "2026-12-17T18:21:04.205Z",
-      "nextAttemptAt": "2026-12-24T18:21:04.245Z",
-      "attemptCount": 2,
-      "outcome": "gone",
-      "status": 404
-    },
     "workable:sophia-genetics-2fcdd4f27250:f179e7b5e39a": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/sophia-genetics/j/0AC0C60E7E",
@@ -40588,18 +40304,18 @@
     "lever:sonarsource-3b0f6bcba4d5:a5195a742fda": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/sonarsource/0be36184-e735-42ba-8195-050c848a4fec",
-      "attemptedAt": "2026-12-17T18:21:24.745Z",
-      "nextAttemptAt": "2026-12-18T06:21:28.534Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:22.118Z",
+      "nextAttemptAt": "2027-01-17T11:43:25.859Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:sonarsource-1c5213613180:17f97b1e38d4": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/sonarsource/73967c55-9a24-4e03-88b1-b5867f2df4be",
-      "attemptedAt": "2026-12-17T18:21:22.806Z",
-      "nextAttemptAt": "2026-12-18T06:21:26.641Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:22.100Z",
+      "nextAttemptAt": "2027-01-17T11:43:24.274Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:sonarsource-610c905855c1:2e50d672f876": {
       "provider": "lever",
@@ -40668,26 +40384,26 @@
     "lever:sonarsource-d39513eebc4b:beaff78cbcd9": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/sonarsource/3d1597a7-4535-4f22-8554-9a4a5df242b9",
-      "attemptedAt": "2026-12-17T18:21:43.972Z",
-      "nextAttemptAt": "2026-12-18T06:21:47.837Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:22.119Z",
+      "nextAttemptAt": "2027-01-17T11:43:30.578Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:sonarsource-d1741fee2610:bf9b8a3a9950": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/sonarsource/9b40530c-83d5-4f8a-b09f-1dd33e8060f6",
-      "attemptedAt": "2026-12-17T18:21:42.029Z",
-      "nextAttemptAt": "2026-12-18T06:21:45.926Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:22.119Z",
+      "nextAttemptAt": "2027-01-17T11:43:27.382Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:sonarsource-d76dc6fd6c34:ab21c34ea1ea": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/sonarsource/063c3fa2-788a-4e2b-b35e-80ff7b122739",
-      "attemptedAt": "2026-12-17T18:21:45.926Z",
-      "nextAttemptAt": "2026-12-18T06:21:49.736Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:24.275Z",
+      "nextAttemptAt": "2027-01-17T11:43:28.992Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:sonarsource-d6870a74ad01:ca6c7c2dd4de": {
       "provider": "lever",
@@ -40716,10 +40432,10 @@
     "lever:tsmg-02a58d95408a:040253fb1267": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/a46cd81a-81a0-4f74-85af-31b395641c47/apply",
-      "attemptedAt": "2026-12-17T18:21:49.736Z",
-      "nextAttemptAt": "2026-12-18T06:21:53.559Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:25.859Z",
+      "nextAttemptAt": "2027-01-17T11:43:32.153Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:tsmg-0711c73ba888:f8f201bc45ca": {
       "provider": "lever",
@@ -40756,10 +40472,10 @@
     "lever:tsmg-0634a2389962:562e4ff700cd": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/f384cf8e-8fcc-4119-8381-0ceca202ba5f/apply",
-      "attemptedAt": "2026-12-17T18:21:51.651Z",
-      "nextAttemptAt": "2026-12-18T06:21:55.504Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:27.382Z",
+      "nextAttemptAt": "2027-01-17T11:43:33.653Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:tsmg-107dadbf23bc:6c7204fce611": {
       "provider": "lever",
@@ -40772,10 +40488,10 @@
     "lever:tsmg-099bb6135050:475e4b20b94a": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/f711ee70-b277-49ad-a29e-aee17e5a1afc/apply",
-      "attemptedAt": "2026-12-17T18:21:53.560Z",
-      "nextAttemptAt": "2026-12-18T06:21:57.412Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:28.992Z",
+      "nextAttemptAt": "2027-01-17T11:43:35.194Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:tsmg-13dcbffad2bc:0d2a256480ff": {
       "provider": "lever",
@@ -40916,10 +40632,10 @@
     "lever:tsmg-32c6e0801aac:c479e1c3560f": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/5b79d7da-bf41-4a97-a320-96b0e2a71898/apply",
-      "attemptedAt": "2026-12-17T18:22:20.666Z",
-      "nextAttemptAt": "2026-12-18T06:22:24.567Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:30.578Z",
+      "nextAttemptAt": "2027-01-17T11:43:36.759Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:tsmg-32dfa9b5b18b:905cb248dfb0": {
       "provider": "lever",
@@ -40972,10 +40688,10 @@
     "lever:tsmg-398b8f872f72:5ac6e2f5a166": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/9d4c7569-f21d-475d-a377-cab5b82de1e1/apply",
-      "attemptedAt": "2026-12-17T18:22:24.568Z",
-      "nextAttemptAt": "2026-12-18T06:22:28.385Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:32.153Z",
+      "nextAttemptAt": "2027-01-17T11:43:38.274Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:tsmg-39e68a74c099:9ec2e148718e": {
       "provider": "lever",
@@ -41012,10 +40728,10 @@
     "lever:tsmg-432815bf8426:fe929eb9d792": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/267ef700-1c72-43a2-8b8a-adae425fa527/apply",
-      "attemptedAt": "2026-12-17T18:22:28.385Z",
-      "nextAttemptAt": "2026-12-18T06:22:32.226Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:33.653Z",
+      "nextAttemptAt": "2027-01-17T11:43:44.237Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:tsmg-44a50c161752:d01b66074ded": {
       "provider": "lever",
@@ -41068,10 +40784,10 @@
     "lever:tsmg-4fe0cad06a84:450ec42c359c": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/5b56eb8c-4dff-468a-b9ea-d7c2a140c090/apply",
-      "attemptedAt": "2026-12-17T18:22:32.226Z",
-      "nextAttemptAt": "2026-12-18T06:22:36.078Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:35.194Z",
+      "nextAttemptAt": "2027-01-17T11:43:39.735Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:tsmg-524af61fcb23:d40855dbf4ad": {
       "provider": "lever",
@@ -41108,10 +40824,10 @@
     "lever:tsmg-5ea134f1cfbf:aef955850fc7": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/f8997ae6-ba6b-4f1b-9764-d60523903db0/apply",
-      "attemptedAt": "2026-12-17T18:22:36.078Z",
-      "nextAttemptAt": "2026-12-18T06:22:41.875Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:36.759Z",
+      "nextAttemptAt": "2027-01-17T11:43:41.242Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:tsmg-5f01c4c7df5f:69976d19257b": {
       "provider": "lever",
@@ -41140,10 +40856,10 @@
     "lever:tsmg-6a5332e1e169:d39f52efb7c5": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/bed6dd08-75d3-4be7-8364-6fde9dcd8ebb/apply",
-      "attemptedAt": "2026-12-17T18:22:39.964Z",
-      "nextAttemptAt": "2026-12-18T06:22:43.857Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:38.274Z",
+      "nextAttemptAt": "2027-01-17T11:43:42.761Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:tsmg-6b5dca7695a9:f34a62c23a90": {
       "provider": "lever",
@@ -41172,10 +40888,10 @@
     "lever:tsmg-6d517fde9c83:32128312df82": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/6dde64d4-2af1-43bc-aeec-aaa2d0158ecc/apply",
-      "attemptedAt": "2026-12-17T18:22:41.875Z",
-      "nextAttemptAt": "2026-12-18T06:22:45.771Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:39.735Z",
+      "nextAttemptAt": "2027-01-17T11:43:47.272Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:tsmg-6fa456a8ee9a:f16a154a8831": {
       "provider": "lever",
@@ -41444,10 +41160,10 @@
     "lever:tsmg-a588b9c80f92:d47848d0f254": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/bfba7883-7ce0-4ce0-910a-615ccc6c0543/apply",
-      "attemptedAt": "2026-12-17T18:23:05.239Z",
-      "nextAttemptAt": "2026-12-18T06:23:09.094Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:41.242Z",
+      "nextAttemptAt": "2027-01-17T11:43:45.749Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "recruitee:tether-9bb47d4b911c:6edea20215bc": {
       "provider": "recruitee",
@@ -41500,10 +41216,10 @@
     "lever:tsmg-b4ac8f01d510:f2c4c7a768d7": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/c9592698-16e1-461e-9cc0-70141c8f27bd/apply",
-      "attemptedAt": "2026-12-17T18:23:09.094Z",
-      "nextAttemptAt": "2026-12-18T06:23:14.972Z",
-      "attemptCount": 2,
-      "outcome": "error"
+      "attemptedAt": "2026-12-18T11:43:42.761Z",
+      "nextAttemptAt": "2027-01-17T11:44:00.217Z",
+      "attemptCount": 3,
+      "outcome": "captured"
     },
     "lever:tsmg-9af34c482d4c:273d8a6b0468": {
       "provider": "lever",
@@ -42265,14 +41981,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "greenhouse:proton-3a2ccc9e229d:2d91fe1b5b59": {
-      "provider": "greenhouse",
-      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
-      "attemptedAt": "2026-12-05T14:46:26.554Z",
-      "nextAttemptAt": "2027-01-04T14:46:26.627Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "teamtailor:axpo-group-2415a58b5f92:f1909c013b5a": {
       "provider": "teamtailor",
       "jobUrl": "https://ckw.teamtailor.com/jobs/8832119-fachverantwortliche-r-netzbetriebsfuehrung-w-m-d",
@@ -42700,9 +42408,9 @@
     "lever:sonarsource-cc43024835c3:3ee1c0e340ec": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/sonarsource/9b2baf03-3694-4c12-a240-4fa2af08376d",
-      "attemptedAt": "2026-12-18T02:12:28.809Z",
-      "nextAttemptAt": "2026-12-18T08:12:30.798Z",
-      "attemptCount": 1,
+      "attemptedAt": "2026-12-18T11:43:44.237Z",
+      "nextAttemptAt": "2026-12-18T23:43:47.273Z",
+      "attemptCount": 2,
       "outcome": "error"
     },
     "recruitee:climeworks-47b3e9a35b28:eac8c3e51e04": {

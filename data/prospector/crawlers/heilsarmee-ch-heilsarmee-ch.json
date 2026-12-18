@@ -1,0 +1,26 @@
+{
+  "companyKey": "heilsarmee-ch-heilsarmee-ch",
+  "companyName": "Heilsarmee Lernpunkt",
+  "companyHost": "armeedusalut.ch",
+  "verifiedEmployerDomain": "heilsarmee.ch",
+  "platform": "armeedusalut.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://armeedusalut.ch/carriere/"
+  ],
+  "detailTemplate": "/carriere/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "PERSONNES SANS EXPÉRIENCE",
+    "PERSONNES AVEC EXPÉRIENCE",
+    "TRAVAILLER À L'ARMÉE DU SALUT",
+    "Tous les postes vacants"
+  ],
+  "canton": "BE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-18T12:53:54.531Z",
+  "candidateKey": "heilsarmee-lernpunkt@bern"
+}

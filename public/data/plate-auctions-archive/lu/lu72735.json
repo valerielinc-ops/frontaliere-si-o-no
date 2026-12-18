@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "lu-car-long-format-72735",
+      "sourceKey": "LU",
+      "sourceRecordId": "car-long-format-72735",
+      "canton": "Lucerna",
+      "platePrefix": "LU",
+      "plateNumber": "72735",
+      "normalizedPlate": "LU72735",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 450,
+      "closedAt": "2026-12-18T05:19:07.260Z",
+      "officialAuctionUrl": "https://strassenverkehrsamt.lu.ch/strassenverkehr/fahrzeug/kontrollschilderboerse_wunschkontrollschild",
+      "officialDetailUrl": "https://strassenverkehrsamt.lu.ch/downloads/strassenverkehrsamt/kontrollschilder/wunschschilder.pdf",
+      "sourceFetchedAt": "2026-12-18T05:19:07.260Z",
+      "lastVerifiedAt": "2026-12-18T05:19:07.260Z",
+      "firstSeenAt": "2026-12-16T17:14:32.719Z",
+      "lastSeenAt": "2026-12-18T05:19:07.260Z",
+      "sourceCategory": "fixed-price-long-format",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "3baaa0e6fffa"
+    }
+  ]
+}

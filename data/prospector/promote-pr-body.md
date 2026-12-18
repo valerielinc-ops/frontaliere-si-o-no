@@ -1,10 +1,9 @@
 ## Implementato
 
-- **in questa PR** — 2 crawler validati aggiunti ai manifest e alle schedule, con **42 annunci osservati** durante VALIDATE. Ognuno ha superato il gate di `scripts/lib/prospector/promotion-gate.mjs`: qualita' >= 0.9, con **2 validazioni buone su 2 giorni distinti** — la condizione che una singola run, per quanto buona, non puo' soddisfare, semantica provata su almeno il 75% del campione e identita' del datore confermata. Main segna il merge come `awaiting_first_crawl`; `production` richiede una slice `jobs` fresca e non vuota.
-- **in questa PR** — `provia-jobs` · Provia Executive GmbH · 40 annunci · qualita' 0.99 su 2 giorni distinti · estrazione `template` · provia.jobs
-- **in questa PR** — `vicollective-ag` · ViCOLLECTIVE AG · 2 annunci · qualita' 1.00 su 2 giorni distinti · estrazione `template` · vicollective.jobs.personio.com
+- **in questa PR** — 1 crawler validati aggiunti ai manifest e alle schedule, con **1 annunci osservati** durante VALIDATE. Ognuno ha superato il gate di `scripts/lib/prospector/promotion-gate.mjs`: qualita' >= 0.9, con **2 validazioni buone su 2 giorni distinti** — la condizione che una singola run, per quanto buona, non puo' soddisfare, semantica provata su almeno il 75% del campione e identita' del datore confermata. Main segna il merge come `awaiting_first_crawl`; `production` richiede una slice `jobs` fresca e non vuota.
+- **in questa PR** — `formacomm-ch` · formacomm Sàrl · 1 annunci · qualita' 1.00 su 2 giorni distinti · estrazione `jsonld` · formacomm.ch
 - **in questa PR** — voci nel manifest e gruppi di workflow rigenerati, quindi i crawler entrano nella schedulazione esistente.
-- **in questa PR** — file workflow rigenerati: `.github/corpus-workflows/contract.json`, `.github/corpus-workflows/crawler-group-06.yml`, `.github/corpus-workflows/crawler-group-07.yml`, `.github/workflows/crawler-group-06-logic.yml`, `.github/workflows/crawler-group-06.yml`, `.github/workflows/crawler-group-07-logic.yml`, `.github/workflows/crawler-group-07.yml`.
+- **in questa PR** — file workflow rigenerati: `.github/corpus-workflows/contract.json`, `.github/corpus-workflows/crawler-group-05.yml`, `.github/workflows/crawler-group-05-logic.yml`, `.github/workflows/crawler-group-05.yml`.
 - **in questa PR** — `data/crawler-companies-auto.json` rigenerato nello stesso commit dei runner: la directory aziende del sito resta allineata all'insieme dei crawler realmente in produzione, invece di dipendere da un `npm run companies:generate` lanciato a mano (era fermo a 213 voci su 614 runner, issue #6481).
 
 ## Non implementato (ancora)
