@@ -100,7 +100,7 @@ async function loudnormMeasure(input, filterPre, target) {
  * @param {{videoPath:string, voicePadded:string, sfxEvents:object[], durationSec:number, outPath:string, workDir:string, music?:string|null, targetLufs?:number}} o
  * @returns {Promise<{loudness:{integratedLufs:number,truePeakDb:number}, attempts:number, sfxPlaced:number, music:boolean}>}
  */
-export async function muxAudio({ videoPath, voicePadded, sfxEvents, durationSec, outPath, workDir, music = null, targetLufs = CONFIG.checks.lufs.target }) {
+export async function muxAudio({ videoPath, voicePadded, sfxEvents, durationSec, outPath, workDir, music = null, targetLufs = CONFIG.checks.lufs.target, maxBytes = MAX_BYTES }) {
   const sfx = renderSfxTrack(sfxEvents, durationSec);
   const sfxWav = path.join(workDir, 'sfx-track.wav');
   writeWav(sfxWav, sfx.samples, SFX_SR);
@@ -121,7 +121,7 @@ export async function muxAudio({ videoPath, voicePadded, sfxEvents, durationSec,
   await ffmpeg(['-y', ...inputs, '-filter_complex', graph, '-map', '[mix]', '-c:a', 'pcm_s16le', '-ar', '48000', mixWav]);
 
   // il video si ricodifica UNA volta (peso < 12 MB); poi le prove di loudness copiano il flusso già pronto
-  const enc = await encodeVideo({ videoPath, outPath: path.join(workDir, 'video-enc.mp4'), durationSec });
+  const enc = await encodeVideo({ videoPath, outPath: path.join(workDir, 'video-enc.mp4'), durationSec, maxBytes });
   videoPath = path.join(workDir, 'video-enc.mp4');
   let attempt = 0; let target = { I: targetLufs, TP: -2 }; let last = null;
   while (attempt < 3) {

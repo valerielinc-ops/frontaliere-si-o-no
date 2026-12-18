@@ -14,7 +14,7 @@ const SPECIAL = /[♥☆♡©\\]/gu;
 const SPACING = [[/ ,/g, ','], [/ \./g, '.'], [/ !/g, '!'], [/ \?/g, '?'], [/ ;/g, ';'], [/ :/g, ':'], [/ '/g, "'"]];
 const DUP_QUOTES = /(["'`])\1+/gu;
 const ENDING = /[.!?;:,'")\]}…。」』】〉》›»]$/u;
-export const LANGS_NOTE = 'solo `it` è usato dal kit; il motore accetta qualunque codice del modello';
+export const LANGS_NOTE = 'il kit usa it, en, de e fr; il motore accetta i codici del modello';
 
 export function preprocess(text, lang = 'it') {
   let t = text.normalize('NFKD').replace(EMOJI, '');

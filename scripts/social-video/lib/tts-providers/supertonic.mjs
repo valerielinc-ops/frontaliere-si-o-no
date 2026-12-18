@@ -1,6 +1,6 @@
 // Provider voce «supertonic» per il kit social explainer (lib/tts-providers/supertonic.mjs).
 //   SOCIAL_EXPLAINER_VOICE_PROVIDER=supertonic
-//   synthesize(segments, { voiceId, outDir, env, config?, deps? }) → { wavPath, durationMs, provider, voice, segments, units, diagnostics }
+//   synthesize(segments, { voiceId, outDir, env, config?, language?, deps? }) → { wavPath, durationMs, provider, voice, segments, units, diagnostics }
 // Supertonic 3 (ONNX, CPU) in Node puro con onnxruntime-node. Nessun Python, nessun ripiego: errore del modello o hash sbagliato = eccezione.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
@@ -45,7 +45,10 @@ export function planScript(segments, cfg, lexicon) {
   const segs = normalizeSegments(segments); const units = [];
   segs.forEach((seg, si) => {
     const type = seg.type ?? (si === 0 ? 'hook' : si === segs.length - 1 ? 'outro' : 'free');
-    const sp = toSpeech(seg.text, { lexicon: { ...(cfg.lexicon ?? {}), ...(lexicon ?? {}) } });
+    const shownWords = seg.text.trim().split(/\s+/u);
+    const sp = cfg.language === 'it'
+      ? toSpeech(seg.text, { lexicon: { ...(cfg.lexicon ?? {}), ...(lexicon ?? {}) } })
+      : { shownWords, spoken: seg.text, tokens: shownWords.map((spoken, shownIndex) => ({ spoken, shownIndex })) };
     const us = mergeShortUnits(splitUnits(sp), cfg.mergeMinWords);
     us.forEach((u, i) => {
       const role = roleOf(u, i, us.length, { type: type === 'hook' ? 'hook' : SEGMENT_TYPES_END.has(type) ? type : 'free', first: i === 0 && si === 0, last: i === us.length - 1 && (si === segs.length - 1 || SEGMENT_TYPES_END.has(type)) });
@@ -58,13 +61,14 @@ export function planScript(segments, cfg, lexicon) {
 
 /**
  * @param {Array<string|{index?:number,text:string,type?:string}>} segments una voce per scena
- * @param {{ voiceId?: string, outDir: string, env?: object, config?: object, level?: string, deps?: { transcribe?: Function, ort?: any, fetch?: Function, log?: Function }, lexicon?: object }} opts
+ * @param {{ voiceId?: string, outDir: string, env?: object, config?: object, level?: string, language?: string, deps?: { transcribe?: Function, ort?: any, fetch?: Function, log?: Function }, lexicon?: object }} opts
  */
-export default async function synthesize(segments, { voiceId, outDir, env = process.env, config = {}, level, deps = {}, lexicon } = {}) {
+export default async function synthesize(segments, { voiceId, outDir, env = process.env, config = {}, level, language, deps = {}, lexicon } = {}) {
   if (!outDir) throw new Error('supertonic: outDir obbligatorio');
   const log = deps.log ?? (() => {});
   const t0 = Date.now(); const cpu0 = process.cpuUsage();
   const cfg = resolveConfig(config.voice ?? config, { voiceId, level });
+  if (language !== undefined) cfg.language = language;
   const { segs, units } = planScript(segments, cfg, lexicon);
   if (!units.length) throw new Error('supertonic: nessun testo da sintetizzare');
   mkdirSync(outDir, { recursive: true });

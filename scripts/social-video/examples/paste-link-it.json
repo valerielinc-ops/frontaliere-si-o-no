@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "id": "paste-link-it",
+  "language": "it",
+  "kind": "job",
+  "day": "2026-12-18",
+  "sourceUrl": "https://frontaliereticino.ch/candidati-con-un-link/",
+  "sourceLabel": "Candidati con un link",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Hai trovato un annuncio su un altro sito?",
+      "show": {
+        "title": "Hai trovato un annuncio su un altro sito?",
+        "motif": "document"
+      }
+    },
+    {
+      "type": "steps",
+      "say": "Incolla il link dell’annuncio e accedi al tuo account. Leggiamo la pagina e ti mostriamo il ruolo, l’azienda, il luogo e lo stato. Controlla i dati, poi paga e carica il tuo CV.",
+      "show": {
+        "title": "Come funziona",
+        "items": [
+          "Incolla il link",
+          "Controlla i dati",
+          "Paga e carica il CV"
+        ]
+      }
+    },
+    {
+      "type": "number",
+      "say": "Paghi due euro e novantanove per ogni link, con un pagamento unico.",
+      "show": {
+        "label": "Per ogni link",
+        "value": 2.99,
+        "unit": "€",
+        "decimals": 2,
+        "note": "Pagamento unico",
+        "spokenValue": "due euro e novantanove"
+      }
+    },
+    {
+      "type": "document",
+      "say": "Va bene la pagina pubblica di un singolo annuncio in Svizzera. Se hai trovato il posto su LinkedIn o Indeed, incolla il link del datore di lavoro. Una pagina con più annunci non va bene.",
+      "show": {
+        "title": "Quali link vanno bene",
+        "lines": [
+          "Sì: un annuncio pubblico in Svizzera",
+          "No: LinkedIn, Indeed o più annunci"
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "say": "Prepariamo la candidatura per quell’annuncio. Se l’annuncio chiude prima dell’avvio della candidatura, ti rimborsiamo.",
+      "show": {
+        "title": "Dopo il pagamento",
+        "rows": [
+          {
+            "badge": "✓",
+            "text": "Prepariamo la candidatura"
+          },
+          {
+            "badge": "↩",
+            "text": "Rimborso se chiude prima dell’avvio"
+          }
+        ]
+      }
+    },
+    {
+      "type": "outro",
+      "say": "Hai già il link? Candidati con un link.",
+      "show": {
+        "question": "Hai già il link?",
+        "cta": "Candidati con un link"
+      }
+    }
+  ],
+  "caption": "Candidati con un link",
+  "hashtags": []
+}

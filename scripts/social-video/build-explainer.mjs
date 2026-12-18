@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Costruisce un video explainer verticale (1080×1920, 30 fps) da un copione JSON.
+// Costruisce un video explainer a 30 fps da un copione JSON.
 //
 //   import { buildExplainer } from './build-explainer.mjs';
 //   const r = await buildExplainer(script, { outDir, synthesize, log });
 //   // → { videoPath, coverPath, durationMs, width, height, bytes, sha256, voice, qa }
 //
-//   node scripts/social-video/build-explainer.mjs --script=<file.json> --out=<dir> [--music=<file>] [--voice=<id>]
+//   node scripts/social-video/build-explainer.mjs --script=<file.json> --out=<dir> [--music=<file>] [--voice=<id>] [--format=portrait|landscape]
 //
 // Se un controllo bloccante fallisce lancia un Error con l'elenco e scrive comunque
 // qa.json nella cartella di uscita. Dettagli: README.md.
@@ -17,7 +17,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validateExplainerScript, normalizeScript } from './lib/script-schema.mjs';
 import { synthesizeExplainerVoice } from './lib/tts.mjs';
 import { alignSpoken, alignWords, scriptWords } from './lib/align.mjs';
-import { composeExplainer, FPS, WIDTH, HEIGHT, TAIL_SEC } from './lib/compose.mjs';
+import { composeExplainer, explainerLayout, FPS, TAIL_SEC } from './lib/compose.mjs';
 import { LEAD_SILENCE_SEC, muxAudio, padVoice } from './lib/audio.mjs';
 import { detectSilences, probe } from './lib/media.mjs';
 import { runHyperframes } from './lib/hf.mjs';
@@ -58,10 +58,11 @@ export function defaultWorkers(env = process.env) {
 
 /**
  * @param {object} script  copione JSON (contratto «explainer-v1»)
- * @param {{ outDir: string, synthesize?: Function, log?: Function, music?: string|null, voiceId?: string, workers?: number, keepWork?: boolean, env?: object }} opts
+ * @param {{ outDir: string, synthesize?: Function, log?: Function, music?: string|null, voiceId?: string, workers?: number, format?: "portrait"|"landscape", keepWork?: boolean, env?: object }} opts
  */
 export async function buildExplainer(script, opts = {}) {
-  const { outDir, synthesize = synthesizeExplainerVoice, log = noop, music = null, voiceId = CONFIG.voice.voiceId, keepWork = true, env = process.env } = opts;
+  const { outDir, synthesize = synthesizeExplainerVoice, log = noop, music = null, voiceId = CONFIG.voice.voiceId, keepWork = true, format = 'portrait', env = process.env } = opts;
+  const layout = explainerLayout(format);
   if (!outDir) throw new Error('buildExplainer: outDir obbligatorio');
   const v = validateExplainerScript(script);
   if (!v.ok) throw new Error(`copione non valido:\n- ${v.errors.join('\n- ')}`);
@@ -77,7 +78,7 @@ export async function buildExplainer(script, opts = {}) {
   // 1) voce
   let t = Date.now();
   log(`voce: ${s.scenes.length} scene`);
-  const voice = await synthesize(s.scenes.map((x, i) => ({ index: i, text: x.say, type: x.type })), { voiceId, outDir: work, env });
+  const voice = await synthesize(s.scenes.map((x, i) => ({ index: i, text: x.say, type: x.type })), { voiceId, outDir: work, env, ...(s.language ? { language: s.language } : {}) });
   if (!voice?.wavPath || !(voice.durationMs > 0)) throw new Error('synthesize: manca wavPath/durationMs');
   const padded = path.join(work, 'voice-padded.wav');
   await padVoice(voice.wavPath, padded, { tailSec: TAIL_SEC + 0.2 });
@@ -100,7 +101,7 @@ export async function buildExplainer(script, opts = {}) {
   lap('allineamento', t);
 
   // 3) composizione
-  const comp = composeExplainer(s, { words: aligned.words, duration });
+  const comp = composeExplainer(s, { words: aligned.words, duration }, { format });
   const proj = path.join(work, 'project');
   writeProject(proj, comp.html);
   writeFileSync(path.join(work, 'plan.json'), `${JSON.stringify({ plan: comp.plan, sfx: comp.sfx, events: comp.events, charts: comp.charts, words: aligned.words }, null, 1)}\n`);
@@ -136,8 +137,8 @@ export async function buildExplainer(script, opts = {}) {
   const coverPath = path.join(out, `${s.id}-cover.jpg`);
   const timedStep = async (key, fn) => { const t1 = Date.now(); try { return await fn(); } finally { times[key] = r2((Date.now() - t1) / 1000); } };
   const [mux, dom] = await Promise.all([
-    timedStep('audio', () => muxAudio({ videoPath: silent, voicePadded: padded, sfxEvents: comp.sfx, durationSec: duration, outPath: videoPath, workDir: work, music })),
-    timedStep('dom', () => runDomChecks(proj, { plan: comp.plan, script: s, coverT, coverPath, env })),
+    timedStep('audio', () => muxAudio({ videoPath: silent, voicePadded: padded, sfxEvents: comp.sfx, durationSec: duration, outPath: videoPath, workDir: work, music, maxBytes: layout.maxVideoBytes })),
+    timedStep('dom', () => runDomChecks(proj, { plan: comp.plan, script: s, coverT, coverPath, format, env })),
   ]);
   // niente ripiego sul fotogramma del video (può contenere i sottotitoli): se lo scatto dal DOM non c'è, errore bloccante
   const coverProblem = coverShotProblem(dom, { exists: existsSync(coverPath), bytes: existsSync(coverPath) ? statSync(coverPath).size : 0 });
@@ -150,11 +151,18 @@ export async function buildExplainer(script, opts = {}) {
   const forms = aligned.forms
     ? aligned.forms.map((f, i) => ({ ...f, at: aligned.forms.length === aligned.words.length ? aligned.words[i].start : undefined }))
     : shownWords.map((w) => w.norm);
+  const spokenValues = s.scenes.flatMap(({ type, show }, scene) => type === 'number' && show.spokenValue
+    ? [{ scene, spokenValue: show.spokenValue, value: show.value }]
+    : []);
   const [vc, tr] = await Promise.all([
-    timedStep('controlliVideo', () => runVideoChecks(videoPath, { fps: FPS })),
-    fixture ? null : timedStep('trascrizione', () => runTranscriptionChecks({ forms, words: aligned.words, videoPath, workDir: work, env })),
+    timedStep('controlliVideo', () => runVideoChecks(videoPath, { fps: FPS, ...layout })),
+    fixture ? null : timedStep('trascrizione', () => runTranscriptionChecks({ forms, words: aligned.words, videoPath, workDir: work, env, language: s.language, spokenValues })),
   ]);
   const checks = [hfCheck, ...dom.checks, ...vc.checks, checkChartProportions(comp.charts)];
+  if (layout.maxVideoBytes) {
+    const bytes = statSync(videoPath).size;
+    checks.push({ name: 'peso MP4', ok: bytes < layout.maxVideoBytes, detail: `${bytes} byte (limite ${layout.maxVideoBytes})` });
+  }
   const cadence = planCadence(comp.events, { from: 0.3, to: comp.plan.outro.start });
   checks.push({ name: 'cadenza eventi (piano)', ok: cadence.ok, advisory: true, detail: `buco massimo ${cadence.worstGapSec} s, un evento maggiore ogni ${cadence.perMajorSec} s`, ...cadence });
   if (fixture) checks.push({ name: 'ritrascrizione', ok: true, advisory: true, skipped: true, detail: `non eseguita (provider ${voice.provider}: segnale sintetico, non parlato)` });
@@ -199,7 +207,16 @@ export async function buildExplainer(script, opts = {}) {
     aiDisclosureInVideo: dom.aiDisclosureInVideo === true && qa.checks.some((c) => c.name.startsWith('dichiarazione IA') && c.ok),
     checksSummary: { ok: failedBlocking.length === 0, total: qa.checks.length, blockingFailed: failedBlocking, advisoryFailed: qa.checks.filter((c) => !c.ok && c.advisory).map((c) => c.name) },
   };
-  return { ...trace, videoPath, coverPath, durationMs: Math.round(info.durationSec * 1000), width: info.video.width, height: info.video.height, bytes, sha256, voice: { provider: voice.provider, id: voice.voice }, qa };
+  const captionsPath = format === 'landscape' ? path.join(out, `${s.id}.vtt`) : undefined;
+  if (captionsPath) {
+    const timestamp = (seconds) => new Date(Math.round(seconds * 1000)).toISOString().slice(11, 23);
+    const cues = comp.plan.captions.map(({ start, end, words }) => {
+      const caption = words.map(({ i }) => aligned.words[i].text).join(' ').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+      return `${timestamp(start)} --> ${timestamp(Math.min(end, duration))}\n${caption}`;
+    });
+    writeFileSync(captionsPath, `WEBVTT\n\n${cues.join('\n\n')}\n`);
+  }
+  return { ...trace, ...(captionsPath ? { captionsPath } : {}), videoPath, coverPath, durationMs: Math.round(info.durationSec * 1000), width: info.video.width, height: info.video.height, bytes, sha256, voice: { provider: voice.provider, id: voice.voice }, qa };
 }
 
 function parseArgs(argv) {
@@ -211,11 +228,11 @@ function parseArgs(argv) {
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const a = parseArgs(process.argv.slice(2));
   if (!a.script || !a.out) {
-    console.error('uso: node scripts/social-video/build-explainer.mjs --script=<file.json> --out=<cartella> [--music=<file>] [--voice=<id>]');
+    console.error('uso: node scripts/social-video/build-explainer.mjs --script=<file.json> --out=<cartella> [--music=<file>] [--voice=<id>] [--format=portrait|landscape]');
     process.exit(2);
   }
   const script = JSON.parse(readFileSync(path.resolve(a.script), 'utf8'));
-  buildExplainer(script, { outDir: a.out, music: a.music || null, voiceId: a.voice, log: (m) => console.error(`[explainer] ${m}`) })
+  buildExplainer(script, { outDir: a.out, music: a.music || null, voiceId: a.voice, format: a.format, log: (m) => console.error(`[explainer] ${m}`) })
     .then((r) => { console.log(JSON.stringify({ ...r, qa: { ok: r.qa.ok, renderSeconds: r.qa.renderSeconds, maxStaticSec: r.qa.maxStaticSec } }, null, 2)); })
     .catch((e) => { console.error(e.message); process.exit(1); });
 }

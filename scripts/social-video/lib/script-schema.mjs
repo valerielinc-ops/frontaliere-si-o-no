@@ -125,6 +125,10 @@ const SHOW_VALIDATORS = {
     checkStr(e, `${p}.unit`, s.unit, { max: L.unit, optional: isStr(s.value) });
     checkNum(e, `${p}.decimals`, s.decimals, { min: 0, max: 3, int: true, optional: true });
     checkStr(e, `${p}.note`, s.note, { max: L.note, optional: true });
+    if (s.spokenValue !== undefined) {
+      checkStr(e, `${p}.spokenValue`, s.spokenValue, { max: 80 });
+      if (!isNum(s.value)) e.push(`${p}.spokenValue: serve un valore numerico`);
+    }
   },
   compare(e, p, s) {
     const L = LIMITS.compare;
@@ -237,6 +241,7 @@ export function rankingGroups(scenes) {
 export function validateExplainerScript(script) {
   const errors = [];
   if (!isObj(script)) return { ok: false, errors: ['copione: deve essere un oggetto'] };
+  if (script.language !== undefined && !['it', 'en', 'de', 'fr'].includes(script.language)) errors.push('language: it|en|de|fr');
   if (script.version !== SCRIPT_VERSION) errors.push(`version: deve essere ${SCRIPT_VERSION}`);
   if (!isStr(script.id) || !/^[a-z0-9][a-z0-9-]{2,63}$/u.test(script.id)) errors.push(`id: minuscole, cifre e trattini (3-${LIMITS.id} caratteri)`);
   if (!KINDS.includes(script.kind)) errors.push(`kind: ${KINDS.join('|')}`);
@@ -281,7 +286,12 @@ export function validateExplainerScript(script) {
       }
     }
     if (!isObj(scene.show)) errors.push(`${p}.show: obbligatorio (oggetto)`);
-    else SHOW_VALIDATORS[scene.type](errors, `${p}.show`, scene.show);
+    else {
+      SHOW_VALIDATORS[scene.type](errors, `${p}.show`, scene.show);
+      if (scene.type === 'number' && scene.show.spokenValue && !scene.say?.includes?.(scene.show.spokenValue)) {
+        errors.push(`${p}.say: deve contenere il valore parlato`);
+      }
+    }
   });
   // classifica spezzata su più scene consecutive (5-4 | 3-2 | 1): i rank di tutto il gruppo sono 1..N, dal più alto al più basso
   for (const g of rankingGroups(script.scenes)) {

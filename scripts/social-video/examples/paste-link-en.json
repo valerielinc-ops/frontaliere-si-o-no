@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "id": "paste-link-en",
+  "language": "en",
+  "kind": "job",
+  "day": "2026-12-18",
+  "sourceUrl": "https://frontaliereticino.ch/en/apply-with-a-link/",
+  "sourceLabel": "Apply with a link",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Did you find a job posting on another site?",
+      "show": {
+        "title": "Did you find a job posting on another site?",
+        "motif": "document"
+      }
+    },
+    {
+      "type": "steps",
+      "say": "Paste the link to the posting and sign in to your account. We read the page and show you the role, the employer, the location and the status. Check the details, then pay and upload your CV.",
+      "show": {
+        "title": "How it works",
+        "items": [
+          "Paste the link",
+          "Check the details",
+          "Pay and upload your CV"
+        ]
+      }
+    },
+    {
+      "type": "number",
+      "say": "You pay two euros and ninety-nine cents per link, with a single payment.",
+      "show": {
+        "label": "Per link",
+        "value": 2.99,
+        "unit": "€",
+        "decimals": 2,
+        "note": "One-time payment",
+        "spokenValue": "two euros and ninety-nine cents"
+      }
+    },
+    {
+      "type": "document",
+      "say": "Use the public page of a single job posting in Switzerland. If you found it on LinkedIn or Indeed, paste the employer’s link. Pages listing several job postings do not work.",
+      "show": {
+        "title": "Which links work?",
+        "lines": [
+          "Yes: one public Swiss job posting",
+          "No: LinkedIn, Indeed or listing pages"
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "say": "We prepare your application for that posting. If the posting closes before your application starts, we give you a refund.",
+      "show": {
+        "title": "After payment",
+        "rows": [
+          {
+            "badge": "✓",
+            "text": "We prepare your application"
+          },
+          {
+            "badge": "↩",
+            "text": "Refund if the posting closes first"
+          }
+        ]
+      }
+    },
+    {
+      "type": "outro",
+      "say": "Have the link ready? Apply with a link.",
+      "show": {
+        "question": "Have the link ready?",
+        "cta": "Apply with a link"
+      }
+    }
+  ],
+  "caption": "Apply with a link",
+  "hashtags": []
+}
