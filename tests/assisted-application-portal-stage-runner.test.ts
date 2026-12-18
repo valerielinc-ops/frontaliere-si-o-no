@@ -54,6 +54,7 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
   const guard = vi.fn(async () => {
     expect(state.snapshot.url).toBe(options.guardUrl || reviewUrl);
     expect(click).not.toHaveBeenCalled();
+    await options.beforeSubmit?.();
   });
   const click = vi.fn(async () => { expect(guard).toHaveBeenCalledTimes(1); state.snapshot = options.receiptSnapshot || receipt; });
   const openClick = vi.fn(async () => { expect(guard).not.toHaveBeenCalled(); state.snapshot = initial; options.onOpenClick?.(); });
@@ -852,6 +853,41 @@ describe('runner final guard across three application stages', () => {
     expect(result.event).toEqual({ type: 'submit_succeeded', channel: 'portal' });
     expect(f.guard).toHaveBeenCalledOnce();
     expect(f.click).toHaveBeenCalledOnce();
+    expect(f.openClick).not.toHaveBeenCalled();
+  });
+
+  it('does not click a later pure Workday Submit when the final guard rejects it', async () => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const applyUrl = `${postingUrl}/apply`;
+    const manualUrl = `${applyUrl}/applyManually`;
+    const firstStep = {
+      ...snapshot(manualUrl, 'Application details', [
+        { id: 'continue', text: 'Continue', formId: 'application', frame: 0, disabled: false },
+      ]),
+      fields: [
+        { id: 'first', label: 'Given Name(s)*', kind: 'text', inputType: 'text', formId: 'application', frame: 0 },
+        { id: 'email', label: 'Email Address*', kind: 'text', inputType: 'email', formId: 'application', frame: 0 },
+      ],
+    };
+    const finalStep = {
+      ...snapshot(manualUrl, 'Additional application questions', [
+        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false },
+      ]),
+      fields: [{ id: 'question', label: 'Additional application question', kind: 'text', inputType: 'text', formId: 'application', frame: 0 }],
+    };
+    const f = fixture(firstStep, null, review, null, {
+      applyUrl, postingUrl, channelType: 'workday', guardUrl: manualUrl,
+      job: { company: 'Richemont', title: 'Client Advisor' },
+      beforeSubmit: async () => { throw new Error('final_guard_denied'); },
+      buttonTransitions: {
+        '[data-aa-id="continue"]': () => { state.snapshot = finalStep; },
+      },
+    });
+
+    await expect(f.run()).rejects.toThrow('final_guard_denied');
+
+    expect(f.guard).toHaveBeenCalledOnce();
+    expect(f.click).not.toHaveBeenCalled();
     expect(f.openClick).not.toHaveBeenCalled();
   });
 

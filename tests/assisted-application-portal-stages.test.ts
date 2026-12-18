@@ -490,7 +490,11 @@ describe('application stage ownership', () => {
     const finalControls = pageControls([finalButton], known, manualUrl, {
       snapshot: { ...later, buttons: [finalButton] }, applyUrl, postingUrl, workdayStepContinuity: proof,
     });
-    expect(finalControls).toMatchObject({ submit: null, next: null, stage: { workdayStepContinuityFailed: true } });
+    expect(finalControls).toMatchObject({
+      submit: finalButton,
+      next: null,
+      stage: { kind: 'form', workdayStepFinalSubmission: true, control: finalButton },
+    });
   });
 
   it.each([
