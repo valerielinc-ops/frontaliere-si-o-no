@@ -730,14 +730,17 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-09-28T11:30:13.812Z",
     "previousSlugs": [
-      "sozialarbeiter-in-w-m-d-triaplus-sozialarbeiter-in-w-m-d-2"
+      "sozialarbeiter-in-w-m-d-triaplus-sozialarbeiter-in-w-m-d-2",
+      "assistente-sociale-m-f-d-triaplus-ag-oberwil"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "sozialarbeiter-in-w-m-d-triaplus-sozialarbeiter-in-w-m-d-2"
+        "sozialarbeiter-in-w-m-d-triaplus-sozialarbeiter-in-w-m-d-2",
+        "assistente-sociale-m-f-d-triaplus-ag-oberwil"
       ],
       "en": [
-        "sozialarbeiter-in-w-m-d-triaplus-sozialarbeiter-in-w-m-d-2"
+        "sozialarbeiter-in-w-m-d-triaplus-sozialarbeiter-in-w-m-d-2",
+        "social-worker-m-f-d-triaplus-ag-oberwil"
       ],
       "fr": [
         "sozialarbeiter-in-w-m-d-triaplus-sozialarbeiter-in-w-m-d-2"
@@ -749,7 +752,15 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://karriere.triaplus.ch/jobs/sozialarbeiter-in-w-m-d-2",
-    "firstSeenAt": "2026-09-03T13:34:32.021Z"
+    "firstSeenAt": "2026-09-03T13:34:32.021Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "assistente-sociale-m-f-d-triaplus-ag-oberwil": "ZG"
+      },
+      "en": {
+        "social-worker-m-f-d-triaplus-ag-oberwil": "ZG"
+      }
+    }
   },
   {
     "slug": "sexualpadagogin-triaplus-ag-goldau",

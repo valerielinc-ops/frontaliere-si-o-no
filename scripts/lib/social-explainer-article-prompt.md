@@ -38,6 +38,7 @@ Usa almeno {{MIN_TYPES}} TIPI di scena diversi e non ripetere lo stesso tipo due
 Un secondo revisore, che non vede il tuo lavoro, rilegge OGNI frase della voce e di ogni card contro la fonte e boccia quelle che usano il numero giusto ma dicono altro: soggetto diverso, condizione tolta («solo per i nuovi frontalieri», «entro 20 km», «con la franchigia minima», «fino a un tetto»), nesso di causa non scritto, aggiunte come «il resto lo regola l'Italia». Quando un dato vale a una condizione, dì la condizione nella stessa frase. Non aggiungere nulla che la fonte non dica. Sceglierà lui, fra i tre ganci, quello più concreto, con più posta in gioco e più sorprendente tra quelli che la fonte sostiene: scrivili tutti e tre buoni e veri.
 
 ## Tipi di scena e campo `show`
+Nel testo delle card usa numeri in formato italiano («1,1%», «148.200 CHF») e parole italiane («tetto», anziché «cap»).
 Limiti di lunghezza della card, in CARATTERI: il controllo li applica uno per uno e respinge il copione se ne superi anche uno solo. PRIMA di rispondere conta i caratteri di ogni campo con un limite; un nome lungo si abbrevia («Villa Principe Leopoldo» → «Villa Leopoldo»).
 - `hook` { "kicker": "parole comuni, niente sigle, max {{L:hook.kicker}}", "title": "il gancio, breve, max {{L:hook.title}}", "options": ["Sì","No"] (facoltativo, 2-3 voci, max {{L:hook.option}} ciascuna) }
 - `number` { "label": "che cosa misura, max {{L:number.label}}", "value": 65000, "unit": "CHF (max {{L:number.unit}})", "note": "facoltativo, max {{L:number.note}}" }

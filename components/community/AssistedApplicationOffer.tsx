@@ -18,22 +18,16 @@ import {
   type AssistedApplicationPriceVariant,
   type AssistedApplicationVariant,
 } from '@/services/assistedApplicationExperiment';
-import { useAssistedApplicationPriceDisclosure } from '@/services/assistedApplicationPriceDisclosure';
+import AssistedApplicationPaymentChoice, {
+  useAssistedApplicationPaymentPrices,
+  type AssistedApplicationPaymentOptionsProps,
+} from '@/components/community/AssistedApplicationPaymentChoice';
 import {
   ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
   type AssistedApplicationPaymentOption,
 } from '@/services/assistedApplicationPaymentOptions';
 
-/** The choice «when do you want to pay?»; absent (or `enabled: false`) leaves the offer as it was. */
-export interface AssistedApplicationPaymentOptionsProps {
-  enabled: boolean;
-  selected: AssistedApplicationPaymentOption;
-  onSelect: (option: AssistedApplicationPaymentOption) => void;
-  /** Pointer or focus on the second option: the card registration can be prepared before it is chosen. */
-  onPrepare?: () => void;
-  /** The second option cannot be taken now (two orders already wait to be sent): one line says why. */
-  laterBlocked?: 'limit' | null;
-}
+export type { AssistedApplicationPaymentOptionsProps } from '@/components/community/AssistedApplicationPaymentChoice';
 
 export interface AssistedApplicationOfferProps {
   jobId: string;
@@ -108,45 +102,16 @@ export default function AssistedApplicationOffer({
   const [actionSlot, setActionSlot] = useState<HTMLElement | null>(null);
   const { t } = useTranslation();
   const [locale] = useLocale();
-  const priceDisclosure = useAssistedApplicationPriceDisclosure();
-  const displayedPriceVariant = priceDisclosure && priceExperimentActive ? priceVariant : 'control';
+  const paymentPrices = useAssistedApplicationPaymentPrices(priceVariant, priceExperimentActive);
+  const { priceLocale, displayedPriceVariant, formatPrice, currentPrice, laterPrice, todayZero, promotion, discountMessage } = paymentPrices;
   const attributedPriceVariant = displayedPriceVariant !== 'control' ? displayedPriceVariant : null;
   const handleBackdropClick = useApplicationOfferBackdropDismiss(onClose);
   const copyKey = (part: 'title' | 'body') => `jobBoard.assisted.copy.handled_for_you.${part}`;
   const hiringText = t('jobBoard.assisted.benefit.hiringText');
   const zeroSpamText = t('jobBoard.assisted.benefit.zeroSpam');
   const contactsPromise = useApplicationContactsPromise();
-  const priceLocale = ({ it: 'it-IT', en: 'en-IE', de: 'de-DE', fr: 'fr-FR' } as Record<string, string>)[locale]
-    || locale;
-  const formatPrice = (cents: number) => new Intl.NumberFormat(priceLocale, {
-    style: 'currency',
-    currency: 'EUR',
-  }).format(cents / 100);
-  const currentPrice = formatPrice(ASSISTED_APPLICATION_PRICE_EUR_CENTS);
-  const laterPrice = formatPrice(ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS);
-  // «oggi 0 €», not «0,00 €»: zero has no cents to show.
-  const todayZero = new Intl.NumberFormat(priceLocale, {
-    style: 'currency',
-    currency: 'EUR',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(0);
   const twoOptions = unifiedCheckout && Boolean(paymentOptions?.enabled);
   const selectedOption: AssistedApplicationPaymentOption = twoOptions ? paymentOptions?.selected ?? 'now' : 'now';
-  const laterBlocked = twoOptions && paymentOptions?.laterBlocked === 'limit';
-  const promotion = displayedPriceVariant !== 'control' ? priceDisclosure : null;
-  let discountMessage: string | null = null;
-  if (promotion && displayedPriceVariant === 'discount_percent') {
-    const savingsRatio = 1 - ASSISTED_APPLICATION_PRICE_EUR_CENTS / promotion.referencePriceEurCents;
-    const amount = new Intl.NumberFormat(priceLocale, {
-      style: 'percent',
-      maximumFractionDigits: 0,
-    }).format(savingsRatio);
-    discountMessage = t('jobBoard.assisted.discount.percent', { amount });
-  } else if (promotion && displayedPriceVariant === 'discount_savings') {
-    const savingsAmount = formatPrice(promotion.referencePriceEurCents - ASSISTED_APPLICATION_PRICE_EUR_CENTS);
-    discountMessage = t('jobBoard.assisted.discount.savings', { amount: savingsAmount });
-  }
   const jobPanelClass = layoutVariant === 'proposal_b'
     ? 'border border-accent/20 bg-accent-subtle/70'
     : layoutVariant === 'proposal_5'
@@ -357,77 +322,8 @@ export default function AssistedApplicationOffer({
     </>
   ) : null;
 
-  const optionCard = (
-    option: AssistedApplicationPaymentOption,
-    title: string,
-    hint: string,
-    right: ReactNode,
-    disabled = false,
-  ) => {
-    const checked = selectedOption === option;
-    return (
-      <label
-        className={'flex min-h-[44px] items-start gap-3 rounded-stripe border px-3 py-3 transition-colors focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 '
-          + (disabled
-            ? 'cursor-not-allowed border-edge bg-surface-alt opacity-70'
-            : checked
-              ? 'cursor-pointer border-accent bg-accent-subtle/40'
-              : 'cursor-pointer border-edge bg-surface hover:border-accent/40')}
-        onPointerEnter={option === 'on_submission' && !disabled ? paymentOptions?.onPrepare : undefined}
-        onFocus={option === 'on_submission' && !disabled ? paymentOptions?.onPrepare : undefined}
-        data-testid={`assisted-application-option-${option}`}
-      >
-        <input
-          type="radio"
-          name="assisted-application-payment-option"
-          value={option}
-          checked={checked}
-          disabled={disabled}
-          onChange={() => handleSelectOption(option)}
-          className="mt-0.5 h-5 w-5 shrink-0 accent-accent focus-visible:outline-none"
-        />
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm font-semibold leading-snug text-heading">{title}</span>
-          <span className="mt-0.5 block text-xs leading-snug text-subtle">{hint}</span>
-        </span>
-        <span className="shrink-0 text-right">{right}</span>
-      </label>
-    );
-  };
-
-  const paymentChoice = twoOptions ? (
-    <fieldset className="order-2 min-w-0 space-y-2 border-0 p-0" data-testid="assisted-application-payment-options">
-      <legend className="mb-2 font-display text-sm font-semibold text-heading">{t('jobBoard.assisted.payWhen')}</legend>
-      {optionCard('now', t('jobBoard.assisted.payNow.title'), t('jobBoard.assisted.payNow.hint'), (
-        <div data-testid="assisted-application-price-presentation" data-price-variant={displayedPriceVariant}>
-          <span className="flex items-baseline justify-end gap-1.5">
-            {promotion && <del className="text-sm tabular-nums text-muted">{formatPrice(promotion.referencePriceEurCents)}</del>}
-            <span className="font-display text-xl font-semibold leading-tight tabular-nums text-heading">{currentPrice}</span>
-          </span>
-          {promotion && displayedPriceVariant === 'discount_reference' && (
-            <span className="mt-1 inline-block rounded-full bg-accent-subtle px-2 py-1 text-xs font-semibold text-accent">
-              {t('jobBoard.assisted.discount.reference')}
-            </span>
-          )}
-          {promotion && discountMessage && (
-            <span className="mt-1 inline-block rounded-full bg-accent-subtle px-2 py-1 text-xs font-semibold text-accent">
-              {discountMessage}
-            </span>
-          )}
-        </div>
-      ))}
-      {optionCard('on_submission', t('jobBoard.assisted.payLater.title'), t('jobBoard.assisted.payLater.hint'), (
-        <>
-          <span className="block font-display text-xl font-semibold leading-tight tabular-nums text-heading">{laterPrice}</span>
-          <span className="mt-0.5 block text-xs font-medium text-subtle">{t('jobBoard.assisted.payLater.today', { amount: todayZero })}</span>
-        </>
-      ), laterBlocked)}
-      {laterBlocked && (
-        <p className="text-xs leading-snug text-subtle" data-testid="assisted-application-option-limit">
-          {t('jobBoard.assisted.payLater.limit')}
-        </p>
-      )}
-    </fieldset>
+  const paymentChoice = twoOptions && paymentOptions ? (
+    <AssistedApplicationPaymentChoice {...paymentOptions} onSelect={handleSelectOption} prices={paymentPrices} />
   ) : null;
 
   // «Incolla link»: out of the way of the payment, so never while a payment form is on screen or a checkout is starting.
