@@ -25,17 +25,16 @@ import {
 import { isCrawlerGenerationToken } from './lib/crawler-generation-token.mjs';
 
 const GIT_TIMEOUT_MS = 30_000;
-// Remote-main fetch policy. Measured 2026-12-17 on the crawler runner (Cloud Run git-perf logs of
-// four finalizer runs): `fetch --depth=2000` on the shallow, partial (`blob:none`) site clone took
-// 11.7-17.4 s, of which ~9.4 s is the connectivity check (`rev-list --objects`) over ~2000 commits
-// of trees; the same fetch at depth 50 is ~4-5x cheaper on a laptop. The 30 s ceiling left a ~2x
-// margin that the spot VM exceeded intermittently, and the bare `catch` recorded nothing.
-// What the verification needs is only the history between the receipt commits (pushed by this
-// very group minutes earlier) and the tip of main, so the fetch starts shallow and deepens only
-// while a receipt commit is not yet reachable. Every fetch has a bounded retry with backoff and
-// the whole phase has a total budget; a fetch that still fails stays `remote_fetch_failed`.
+// Policy di fetch di main. Sulla VM, nell'ondata crawler-wave-hu4j1 del 17–18 dicembre 2026,
+// il primo tentativo con --depth=50 ha raggiunto il timeout di 60 s in 24 gruppi su 24.
+// I retry sono riusciti in 0,7–1,3 s oppure sono scaduti (8 gruppi con remote_fetch_failed).
+// Nello stesso clone e sullo stesso remoto, pochi secondi dopo, il fetch senza --depth
+// ha impiegato 1.075 ms nel gruppo 15 e 0,7–1,1 s negli altri casi misurati.
+// Due prove locali non hanno riprodotto il timeout e la causa precisa resta ignota.
+// Il primo fetch rispetta il confine shallow esistente. Si approfondisce solo se una
+// ricevuta non è antenata della punta, con 3 tentativi per variante e budget totale di 180 s.
 export const DEFAULT_REMOTE_FETCH_POLICY = Object.freeze({
-  depths: Object.freeze([50, 400, 2000]),
+  depths: Object.freeze([400, 2000]),
   attemptTimeoutMs: 60_000,
   maxAttempts: 3,
   backoffMs: Object.freeze([2_000, 5_000]),
@@ -269,7 +268,7 @@ function describeGitFailure(error) {
 }
 
 /**
- * Fetch the tip of the remote main and return its commit. Starts shallow and deepens
+ * Fetch the tip of the remote main and return its commit. Preserves the existing shallow boundary and deepens
  * (`policy.depths`) only while a receipt commit is not yet an ancestor of the tip, so the
  * ancestry check has the history it needs without paying for 2000 commits every time. Each
  * fetch is retried a bounded number of times with backoff inside a total time budget.
@@ -281,7 +280,11 @@ function fetchRemoteMain(cwd, remoteName, receipts, policy, log) {
   const sleep = policy.sleep ?? sleepSync;
   const startedAt = now();
   let remoteCommit = null;
-  for (const depth of policy.depths) {
+  for (const depth of [null, ...policy.depths]) {
+    const mode = depth === null ? 'mode=plain' : `depth=${depth}`;
+    const fetchArgs = ['fetch', '--no-tags'];
+    if (depth !== null) fetchArgs.push(`--depth=${depth}`);
+    fetchArgs.push(remoteName, 'main');
     let fetched = false;
     let lastError;
     for (let attempt = 1; attempt <= policy.maxAttempts; attempt += 1) {
@@ -289,10 +292,10 @@ function fetchRemoteMain(cwd, remoteName, receipts, policy, log) {
       if (remaining <= 0) break;
       const attemptStartedAt = now();
       try {
-        runGit(cwd, ['fetch', '--no-tags', `--depth=${depth}`, remoteName, 'main'], 'utf8',
+        runGit(cwd, fetchArgs, 'utf8',
           Math.min(policy.attemptTimeoutMs, remaining));
         remoteCommit = runGit(cwd, ['rev-parse', `${remoteName}/main`]).trim();
-        log(`finalizer: remote fetch ok depth=${depth} attempt=${attempt}/${policy.maxAttempts} `
+        log(`finalizer: remote fetch ok ${mode} attempt=${attempt}/${policy.maxAttempts} `
           + `in ${now() - attemptStartedAt}ms tip=${remoteCommit.slice(0, 12)}`);
         fetched = true;
         break;
@@ -301,7 +304,7 @@ function fetchRemoteMain(cwd, remoteName, receipts, policy, log) {
         const elapsed = now() - attemptStartedAt;
         const wait = policy.backoffMs[Math.min(attempt - 1, policy.backoffMs.length - 1)] ?? 0;
         const willRetry = attempt < policy.maxAttempts && policy.totalBudgetMs - (now() - startedAt) > wait;
-        log(`finalizer: remote fetch failed depth=${depth} attempt=${attempt}/${policy.maxAttempts} `
+        log(`finalizer: remote fetch failed ${mode} attempt=${attempt}/${policy.maxAttempts} `
           + `after ${elapsed}ms: ${describeGitFailure(error)}${willRetry ? `; retrying in ${wait}ms` : ''}`);
         if (!willRetry) break;
         sleep(wait);
@@ -311,7 +314,7 @@ function fetchRemoteMain(cwd, remoteName, receipts, policy, log) {
       throw lastError ?? new Error(`remote fetch budget of ${policy.totalBudgetMs}ms exhausted`);
     }
     if (receipts.every((receipt) => receiptIsAncestor(cwd, receipt, remoteCommit))) return remoteCommit;
-    log(`finalizer: receipt commit not reachable at depth=${depth}; deepening`);
+    log(`finalizer: receipt commit not reachable after ${mode}; deepening`);
   }
   return remoteCommit;
 }
