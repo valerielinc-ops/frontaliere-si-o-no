@@ -1,50 +1,39 @@
 # Project Agent Instructions
 
-Iniettato in ogni sessione agent. Detail durevole nei docs, carica on-demand.
+Iniettato in ogni sessione agent: qui stanno le regole e i fatti che non si
+ricavano dal codice, ciascuno con il suo perché. Dettagli e storia sono nei docs
+elencati in fondo, da leggere quando servono.
 
 ## Non-Negotiables
 
-1. Mai abbassare quality threshold/test tolerance/validation/SEO gate per passare build. Fix root cause. (NB: il moratorium SEO-landing è stato rimosso/declassato a tracking il 2026-06-24 — non è più un gate; vedi `## Static SEO Pages`.)
-   - **Eccezione proprietaria (2026-08-20):** `post-deploy-validate-dist.yml` giudica un `dist/` riassemblato dagli shard, quindi anche pagine storiche emesse da codice non più presente. Solo per questo gate il contratto è «l'emissione si è rotta?»: misura e stampa un tasso sul corpus, non la perfezione di ogni pagina storica. `tests.yml`, `validate-dist-source`, sicurezza e correttezza del documento restano a tolleranza zero.
-   - Se due gate misurano lo stesso invariante ma uno misura male (regex, popolazione o campione non rappresentativi), correggi la misura: non alzare né abbassare la soglia per assorbire il falso positivo.
-   - **Seconda eccezione proprietaria (2026-08-25, VISION.md D9/#5983):** un gate SEO nice-to-have resta advisory quando il valore migliora la baseline; non eseguire `npm run audit:*:rebaseline` solo per un miglioramento. Dati/markup richiesti da Google e ogni regressione (`current > baseline`) restano root-cause-first (vedi VISION.md D9/#6462).
-2. Mai downgrade error → warning per sbloccare deploy.
-   - **Nessun tetto di peso pagina (2026-11-15):** peso byte libero; vietati budget/soglia/warning/throw/guard, `audit:page-weight`, `pageWeightBudgets`; cap numerici.
-3. Job page structured data DEVE includere in ogni locale: `baseSalary`, `postalCode`, `streetAddress`, `title`, `description`, `datePosted`, `hiringOrganization.name`, `jobLocation`, `employmentType`. Source mancante → safe default, non rimozione check. Parser/runner crawler: gate a ratchet `scripts/ci/check-parser-contract.mjs` (eccezione `// parser-contract-ok R<n>: <motivo>`).
-4. Mai accettare thin content indicizzato <50 parole.
-5. Test fail → trattare test come right finché non provato contrario.
-6. Correggi la classe del bug, non il file; niente refactor, astrazioni speculative o churn. Per regex/replace/guard/floor/threshold/selector, verifica sibling funnel-critical (`scripts/update-*.mjs`, `build-plugins/**`, `services/seoService.ts`) con `node scripts/ci/check-sibling-patterns.mjs` e a mano. Gate advisory pre-push: `scripts/ci/sibling-check-gate.mjs` blocca `gh pr create` finché ogni candidato è fixato o marcato singolarmente falso positivo in `## Non implementato`. Sibling reale resta nello scope; chiudi solo match lessicali semanticamente diversi. Centralizza rinomine e duplicati regex/costanti anche in commenti/docblock. Parser/guard funnel-critical: valida dominio/contesto oltre la shape; non scartare/reinterpretare dati unknown, ambigui o non-target. Ogni nuovo ramo funnel-critical deve confrontarsi con i rami fratelli e dimostrare il discriminatore di dominio/ownership prima di classificare, autorizzare o instradare: `length`/status/shape/match parziale da soli non bastano; l'ambiguo resta fail-closed/`unknown`. Al consumer prova case, Unicode, prefissi/bullet e header duplicati/mixed-case; imponi invarianti dopo normalizzazione, non solo sul caso nominale. Regex/pattern testuali in `functions/**`: verifica lingue/locali, sinonimi, negazioni e near-match del consumer, oltre al caso nominale. Dato primario assente/ambiguo: niente fallback generici (`first-match`, `substring`, campo vicino); conserva `unknown` o usa fallback solo con dominio/contesto dimostrati. Dettaglio: `docs/AGENTS-HISTORY.md#sibling-pattern-fix`.
-7. Mai disabilitare AdSense Auto Ads (anchor/in-page/vignette). Mai globale, per-route, loader gating, `enable_page_level_ads:false`, meta opt-out. ~95% revenue. CLS/layout fix da Auto Ads → reserve space (`min-height`/`aspect-ratio`/`contain: layout`), pre-declared `<ins>` placeholder fixed dim, image/font width-height fix. MAI sopprimere ad system.
-8. **Definizione di «fatto» = completezza totale, non il merge della prima PR.** Chiudi solo quando `## Non implementato (ancora)` è «Nessuno» e lo scope è live. Il deferral continua nella stessa PR o in PR concatenate; «out of scope» vale solo per un task diverso. Gli stati letterali chiudenti sono `in questa PR`, `PR concatenata #N`, `per scelta`, `by construction`, `falso positivo`, `blocked: decisione del proprietario` (anche `blocked: owner decision`) e `blocked: <causa esterna reale>`. `PR concatenata` senza `#N` e `non è un falso positivo` non chiudono. Gli stati decisionali richiedono nello stesso bullet `**Motivo:** <causa concreta>. **Prossimo passo:** <azione concreta>.`; `blocked: <causa tecnica>` lascia il task **non chiuso** (vedi `## Build And Test → Blocker ≠ stallo`). Reviewer: residuo senza stato/piano/motivo = 🔴 (vedi `REVIEW.md`).
-9. **Esperimenti: solo Firebase.** A/B test, flag e varianti via Remote Config + Analytics; niente nuovi flag/SDK/eventi PostHog (l'esistente è storico, non si estende senza decisione del proprietario).
-10. **Decisioni del proprietario append-only.** Mai modificare/cancellare righe di `DECISIONS.md` né rovesciarne codice o test senza nuova istruzione del proprietario (riga datata); se rischiosa, segnalala. Tripwire `tests/owner-decisions-protected.test.ts`.
+1. Mai abbassare soglie di qualità, tolleranze dei test, validazioni o gate SEO per far passare una build: correggi la causa. Un gate che misura male (regex, popolazione o campione non rappresentativi) si corregge nella misura, senza spostare la soglia.
+   - Eccezione del proprietario (2026-08-20): `post-deploy-validate-dist.yml` giudica un `dist/` riassemblato dagli shard, con pagine storiche emesse da codice che non esiste più. Solo lì il contratto è «l'emissione si è rotta?» e si misura un tasso sul corpus. `tests.yml`, `validate-dist-source`, sicurezza e correttezza del documento restano a tolleranza zero.
+   - Seconda eccezione (2026-08-25, VISION.md D9/#5983): un gate SEO nice-to-have resta advisory quando il valore migliora la baseline; non eseguire `npm run audit:*:rebaseline` solo per un miglioramento. Dati e markup richiesti da Google e ogni regressione (`current > baseline`) restano root-cause-first.
+2. Mai trasformare un errore in warning per sbloccare un deploy.
+   - Nessun tetto di peso pagina (2026-11-15): niente budget, soglie, warning, throw o guard sul peso in byte, niente `audit:page-weight` né `pageWeightBudgets`.
+3. Lo structured data delle pagine offerta include in ogni locale `baseSalary`, `postalCode`, `streetAddress`, `title`, `description`, `datePosted`, `hiringOrganization.name`, `jobLocation` ed `employmentType`, perché Google scarta le offerte incomplete. Se la fonte manca usa un default sicuro, senza togliere il controllo. Parser e runner crawler passano dal gate a ratchet `scripts/ci/check-parser-contract.mjs` (eccezione `// parser-contract-ok R<n>: <motivo>`).
+4. Mai accettare thin content indicizzato sotto le 50 parole: penalizza il dominio intero.
+5. Un test rosso ha ragione finché non dimostri il contrario.
+6. Correggi la classe del bug, non il singolo file, senza refactor o astrazioni speculative. Per regex, replace, guard, floor, soglie e selettori verifica i sibling funnel-critical (`scripts/update-*.mjs`, `build-plugins/**`, `services/seoService.ts`) con `node scripts/ci/check-sibling-patterns.mjs` e a mano: `scripts/ci/sibling-check-gate.mjs` blocca `gh pr create` finché ogni candidato è corretto o marcato falso positivo in `## Non implementato`. Un ramo funnel-critical nuovo dimostra il discriminatore di dominio prima di classificare o instradare (`length`, status, shape o match parziale da soli non bastano). Un dato primario assente o ambiguo resta `unknown`: niente fallback generici (`first-match`, `substring`, campo vicino). Dettaglio: `docs/AGENTS-HISTORY.md#sibling-pattern-fix`.
+7. Mai disabilitare AdSense Auto Ads (anchor, in-page, vignette) in nessuna forma: globale, per route, gating del loader, `enable_page_level_ads:false`, meta opt-out. Valgono circa il 95% dei ricavi. Un problema di CLS o di layout causato dagli annunci si risolve riservando spazio (`min-height`, `aspect-ratio`, `contain: layout`, placeholder `<ins>` a dimensioni fisse, `width`/`height` su immagini e font).
+8. «Fatto» significa completezza totale, non il merge della prima PR: chiudi quando `## Non implementato (ancora)` è «Nessuno» e lo scope è live. Il residuo continua nella stessa PR o in PR concatenate; «out of scope» vale solo per un task diverso. Gli stati letterali chiudenti sono `in questa PR`, `PR concatenata #N`, `per scelta`, `by construction`, `falso positivo`, `blocked: decisione del proprietario` (anche `blocked: owner decision`) e `blocked: <causa esterna reale>`. `PR concatenata` senza `#N` e `non è un falso positivo` non chiudono. Gli stati decisionali vogliono nello stesso bullet `**Motivo:** <causa concreta>. **Prossimo passo:** <azione concreta>.`; `blocked: <causa tecnica>` lascia il task **non chiuso** (vedi `## Build And Test`, «Blocker ≠ stallo»). Per il reviewer un residuo senza stato, piano o motivo è 🔴 (`REVIEW.md`).
+9. Esperimenti solo con Firebase: A/B test, flag e varianti via Remote Config e Analytics. Niente nuovi flag, SDK o eventi PostHog: l'esistente è storico e non si estende senza una decisione del proprietario.
+10. Le decisioni del proprietario sono append-only: non modificare né cancellare righe di `DECISIONS.md` e non rovesciarne codice o test senza una sua nuova istruzione datata; se una decisione ti sembra rischiosa, segnalala. Tripwire `tests/owner-decisions-protected.test.ts`.
 
 ## Privacy
 
-- Pre-commit PII scan against the untracked, per-clone blocklist. Resolve its
-  path with Git in every checkout/worktree:
-  `BL="$(git rev-parse --git-path info/pii-blocklist.txt)"; test -f "$BL"`.
-  A linked worktree has a `.git` *file*, so the literal path
-  `.git/info/pii-blocklist.txt` is invalid even when the blocklist exists.
-  - Scan: `git diff --cached | grep -niE -f "$BL"` + same per commit-msg file.
-  - Match → abort + chiedi sanitize.
-- Mai committare absolute home `/Users/<anyone>/...`. Usa relative, `$HOME`, `~`, `git rev-parse --show-toplevel`, env.
-- Mai hard-code personal email in code/config/data. Usa env (`process.env.*`).
-- Stringa in diff dubbia → chiedi user.
+- Pre-commit PII scan contro la blocklist non tracciata, per clone. In ogni checkout o worktree risolvi il path con Git: `BL="$(git rev-parse --git-path info/pii-blocklist.txt)"; test -f "$BL"`. In un linked worktree `.git` è un file, quindi il percorso letterale `.git/info/pii-blocklist.txt` non esiste anche quando la blocklist c'è.
+  - Scan: `git diff --cached | grep -niE -f "$BL"`, e lo stesso sul file del messaggio di commit. Con un match interrompi e chiedi di sanificare.
+- Mai committare path assoluti della home (`/Users/<chiunque>/...`): usa path relativi, `$HOME`, `~`, `git rev-parse --show-toplevel` o l'env.
+- Mai email personali hard-coded in codice, config o dati: usa l'env (`process.env.*`).
+- Una stringa dubbia nel diff si chiede all'utente.
 
 ## Workflow
 
 ### Costo dei workflow PR
 
-- Una richiesta di evidenza sulla stessa HEAD vale per quella prova: non
-  trasformarla in un trigger `pull_request` permanente. Benchmark, repair lane
-  o workload LLM che possono superare 120 minuti restano `workflow_dispatch`
-  manuali, con la SHA da misurare indicata esplicitamente.
-- Ogni job attivato da `pull_request` o `pull_request_target` dichiara
-  `timeout-minutes` e non supera 120. L'unica eccezione è il job richiesto
-  `.github/workflows/tests.yml:vitest`, che mantiene il proprio limite di
-  sicurezza. Il contratto è verificato da
-  `tests/workflow-timeout-contract.test.ts`.
+- Una richiesta di evidenza su una HEAD vale per quella prova: non diventa un trigger `pull_request` permanente. Benchmark, repair lane e workload LLM che possono superare 120 minuti restano `workflow_dispatch` manuali, con la SHA da misurare indicata esplicitamente.
+- Ogni job attivato da `pull_request` o `pull_request_target` dichiara `timeout-minutes` e non supera 120. L'unica eccezione è il job richiesto `.github/workflows/tests.yml:vitest`. Lo verifica `tests/workflow-timeout-contract.test.ts`.
 
 ### Contratto comune del PR body
 
@@ -52,72 +41,66 @@ Iniettato in ogni sessione agent. Detail durevole nei docs, carica on-demand.
 superficie di `scripts/lib/pr-body-sections-check.mjs`: `## Implementato` nomina
 solo il diff, `## Non implementato (ancora)` usa gli stati di #8 o `Nessuno`, e
 `falso positivo` è negation-aware (`non è un falso positivo` resta dovuto).
-Prima della PR, body su file, `node scripts/lib/pr-body-generator-contract.mjs
---closing-ref`, poi `node scripts/ci/pr-body-check-gate.mjs --body-file <file>`.
-`Closes #N` = issue ordinaria; `Addresses #N` = aggregata/monitor-owned; bucket
-daily = un `Follow-up item: FU-YYYY-MM-DD-NNN`. Decisioni vogliono Motivo/Prossimo
-passo; `blocked:` resta aperto, `PR concatenata` vuole `#N`; mai body inline.
+Prima della PR scrivi il body su file, poi `node scripts/lib/pr-body-generator-contract.mjs
+--closing-ref` e `node scripts/ci/pr-body-check-gate.mjs --body-file <file>`.
+`Closes #N` = issue ordinaria; `Addresses #N` = aggregata o monitor-owned; bucket
+daily = un `Follow-up item: FU-YYYY-MM-DD-NNN`. Per issue obsolete `Supersedes #N`.
+Una keyword per riga, mai nel messaggio di commit, mai body inline.
 
-- Worktree-first obbligatorio per task che edita/committa/pusha. Local `main` checkout = shared/read-only (status/inspection).
-- **Base worktree = `origin/main`, MAI il local `main` checkout.** Fai `git fetch origin main`, poi `git worktree add -b <branch> <path> origin/main`; il local `main` sporco è intoccabile. Verità: `git show origin/main:<file>`. Sync locale stale/dirty solo su richiesta esplicita user: `docs/LOCAL-DEV.md#syncing-a-staledirty-local-main-explicit-user-request-only`.
-- Mai edit/stage/stash/restore/commit/rebase/merge sul local `main` salvo richiesta esplicita user. File dirty = foreign work intoccabile; non branchare da lì.
-- Parallel/subagent → sempre worktree isolati, mai shared dir.
-- Auto commit+push task successful. PR-as-merge-vehicle: create PR, squash merge, delete remote branch, remove worktree.
-- `delete_branch_on_merge: true` (2026-05-29): GitHub cancella il branch remoto a ogni merge; `worktree-branch-janitor.yml` copre le chiusure senza merge. Dopo il merge rimuovi branch locale + worktree; audit: `git branch -r` deve mostrare solo `main` e PR aperte. Dettaglio: `docs/AGENTS-HISTORY.md#branch-cleanup`.
-- PR body OBBLIGATORIO: usa il contratto comune sopra e `REVIEW.md`; verifica il body contro il diff prima di `gh pr create`. Per issue obsolete valgono `Closes #N`/`Supersedes #N`: una keyword per riga/issue e mai `Closes`/`Fixes`/`Resolves`+`#N` in commit message. Dettagli: `docs/AGENTS-HISTORY.md#pr-body-contract`.
-- PR pronta per `main` → il workflow required `.github/workflows/tests.yml` esegue source gates, typecheck, test correlati/Vitest, review Codex Luna Max e lo step `Require approving Codex review` nello stesso job `vitest (unit + integration)`. Il job `vitest` decide solo il seguito (step `Decide post-review follow-up`), lo esegue il job `post-review` (`needs: vitest`). Con la HEAD approvata, `post-review` può invocare `scripts/ci/pr-autorebase.mjs`: il percorso normale è riservato alle PR near-merge con review approvata, lo stale rescue richiede `stale-review` e che la catena di review sia conclusa con il solo review gate in errore. L'helper resta bounded: riusa un verdetto solo quando il gate ne conferma provenienza e HEAD esatta; un rebase che crea una nuova HEAD richiede la verifica della nuova HEAD. Riattiva/ri-verifica test e review tramite rebase/reopen o dispatch di recovery quando il codice lo ammette. Solo dopo il job verde e la validazione della sorgente trusted da `main`, `post-review` abilita il native auto-merge di GitHub (`scripts/ci/native-automerge-gate.mjs`); `retry-native-automerge.yml` (cron `*/20`, revoca anche un opt-in non più valido) è il fallback bounded quando l'opt-in fallisce o manca il token App; `enable-native-automerge.yml` è solo dispatch manuale. `stale-pr-rescuer.yml` marca `stale-review` una PR ferma; `recycle-stale-prs.yml` la ricicla dopo 24 h. **NIENTE merge manuale, mai:** dalla root workspace attendi `MERGED`, verifica il risultato e poi fai cleanup di worktree e branch locale. `🔴 Important` o un review gate senza approvazione mantiene la PR ferma.
-- **Attesa PR = osservazione event-driven.** Dalla root workspace, registra con `bin/gh-frontaliere events subscribe --repo valerielinc-ops/frontaliere-si-o-no --resource pull_request --number <N> --wait-for merged,closed,failed,reviewed --agent-id <id>` (`reviewed` sveglia anche sul 🔴) e avvia un solo `bin/gh-frontaliere events listen <id>`; niente polling (`gh pr view`, `gh run view`, `gh pr checks`). Subscription scaduta = `timed-out` con prossima azione; a `MERGED` verifica prima del cleanup. Stop gate: bozza senza review sulla head = parcheggiata (avvisa, non blocca, resta tracciata); non-bozza in conflitto senza review: risolvi, il listener non esenta. Dettaglio: `docs/AGENTS-HISTORY.md#active-pr-watch`.
-- **Diagnosi conflitti:** `mergeable` è asincrono e può restare `UNKNOWN`; misura con `git fetch origin main && git merge-tree --write-tree origin/main HEAD` (exit 1 = conflitto, righe `<mode> <oid> <stage>\t<path>` = file). `pr-autorebase.mjs` applica label/commento e li rimuove quando il conflitto rientra.
-- **Conflitto in risoluzione:** prima: `gh pr edit <PR> --add-label agent:resolving-conflict`; lock 60 minuti dall'evento `labeled`, blocca hand-off, scade o cade al primo commit successivo e viene rimosso. Timeline illeggibile = fail-closed. Alla fine push oppure `gh pr edit <PR> --remove-label agent:resolving-conflict`; `needs-human` è escalation.
-- **MAI `git merge origin/main` per profilassi.** Ogni merge crea un nuovo head, invalida il giro CI in corso e ne costa un altro (mediana ~13 min, p90 ~21 min): misurato il 2026-09-17, 168 merge di `main` su 203 erano puliti e senza drift, cioè puro costo. Essere dietro `main` **non** è un motivo: `tests.yml` gira sul merge ref (`refs/pull/N/merge`), quindi il workflow eseguito e la suite vitest contengono già `main` (`scripts/ci/lib/vitestCheck.mjs`). Mergi `main` in un solo caso: `git merge-tree --write-tree origin/main HEAD` esce 1, cioè conflitto reale. Rosso ereditato da `main` → non mergiare, basta un nuovo giro sullo stesso head (`pr-autorebase.mjs` lo fa con close+reopen). Il `401 Unauthorized — Workflow validation failed` **non è più raggiungibile sul sito**: veniva dall'OIDC di `anthropics/claude-code-action`, fuori dal percorso di review dal 2026-09-10 (#8200). Se una PR modifica un file di `REVIEW_WORKFLOW_DRIFT_FILES` (`scripts/ci/lib/constants.mjs`), il merge non toglierebbe comunque la modifica: la copre il drift-fallback di `scripts/ci/auto-merge-eval.mjs`. Storia: `docs/AGENTS-HISTORY.md#workflow-validation-drift`.
-- Post-merge check/deploy fail → mai fix diretto su `main`; nuovo worktree+branch, fix root cause, nuova PR, merge, riosserva `main`.
-- Pre-task-close: audit worktree/branch. PR merged → delete remote branch + remove worktree immediato. Not merged → lascia + dichiara decisione merge/abandon esplicita.
-- **Leak locale worktree/branch:** pre-task-close DEVE eseguire `node scripts/prune-merged-worktrees.mjs` in dry-run e poi `--apply`; gli hook fanno `SessionEnd --apply --orphans-only` e `SessionStart --apply`. Oltre alle prove PR/main, puliti senza PR aperta, non in uso e con commit + HEAD/index/reflog oltre 3 giorni (flag/env, minimo 1) ricevono `snapshot/<host>-<data>/<branch>` prima della rimozione; 0-ahead non crea snapshot. Sporco, in uso, locked, `hooks-main`, main e PR aperte restano; `--orphans-only` usa soglia, lista PR completa e fail-closed. Issue nel nome ≠ prova finché scade. Scope: `ISOLATION_RE`+`worktree-locations.mjs`; dettaglio: `docs/AGENTS-HISTORY.md#worktree-branch-leak`.
-- **`git push` lento o con pack enorme** indica manutenzione del clone, non rete: `docs/LOCAL-DEV.md#git-push-timeout--huge-pack-for-a-tiny-diff`.
-- **Worktree agent = sparse checkout, non checkout intero.** Usa `docs/LOCAL-DEV.md#sparse-worktrees-for-agent--multiagent-sessions`; mai `--depth`/`--filter` come alternativa, perché rompono il push. Costi: `docs/REPO-WEIGHT-STRATEGY.md`.
-- **Hook/script che fa rete:** lock single-flight e timeout obbligatori; riusa `scripts/lib/single-flight-lock.mjs` (come `prune-merged-worktrees.mjs`). Dettaglio: `docs/AGENTS-HISTORY.md#hook-fetch-pileup`.
-- **`git push` su clone/checkout SHALLOW:** usa `git -c pack.window=0 -c pack.threads=1 push --no-thin origin <branch>`, non thin-pack. Runbook: `docs/LOCAL-DEV.md#git-push-hangs-on-a-shallow-clone-thin-pack-delta-search`; dettaglio: `docs/AGENTS-HISTORY.md#shallow-clone-thin-pack`.
-- GitHub operations: `gh` CLI only.
-- Mai `send-newsletter.mjs --send` locale. Usa `--preview` o `--test --target-email <email>`.
-- Nuovi workflow Actions → run live su `main` post-merge: `gh workflow run <workflow>.yml --ref main`.
-- E2E: Playwright CLI o Codex Browser. No preview-only tools.
-- Playwright MCP (`browser_*`): artifact in `$CLAUDE_JOB_DIR/tmp` o worktree root — mai `/tmp` né `file://` (servi via http); prima di `browser_click`/`browser_evaluate` su pagina dinamica → `browser_snapshot` fresco; `--isolated` evita lock.
-- Mai full build locale; trigger/validate via GitHub Actions.
+### Worktree, PR e merge
+
+- Lavora sempre in un worktree basato su `origin/main` (`git fetch origin main`, poi `git worktree add -b <branch> <path> origin/main`), sparse come in `docs/LOCAL-DEV.md#sparse-worktrees-for-agent--multiagent-sessions`: il checkout locale di `main` è condiviso, spesso sporco o indietro, e serve solo per leggere. La verità è `git show origin/main:<file>`; i file sporchi nel checkout locale sono lavoro di altri. Niente `--depth` o `--filter` per un worktree: rompono il push.
+- Agenti paralleli e subagenti lavorano ciascuno nel proprio worktree.
+- A task riuscito: commit, push, PR, attesa del merge, poi rimozione di worktree e branch locale (`delete_branch_on_merge` cancella già il branch remoto). Prima di chiudere il task esegui `node scripts/prune-merged-worktrees.mjs` in dry-run e poi con `--apply`. Dettaglio: `docs/AGENTS-HISTORY.md#worktree-branch-leak`.
+- Il body della PR segue il contratto comune e `REVIEW.md`, verificato contro il diff prima di `gh pr create`.
+- Il workflow required `tests.yml` esegue sulla stessa HEAD source gates, typecheck, test correlati/Vitest e la review Codex; con la HEAD approvata il job `post-review` abilita il native auto-merge di GitHub. La catena di autorebase, retry e rescuer è in `docs/CI-CD-PIPELINE.md`. Nessun merge manuale: aspetta `MERGED`, verifica il risultato, poi pulisci. Un `🔴 Important` o un review gate senza approvazione tiene ferma la PR.
+- Per attendere una PR, dalla root del workspace: `bin/gh-frontaliere events subscribe --repo valerielinc-ops/frontaliere-si-o-no --resource pull_request --number <N> --wait-for merged,closed,failed,reviewed --agent-id <id>` (`reviewed` sveglia anche sul 🔴) e un solo `bin/gh-frontaliere events listen <id>`. Il polling (`gh pr view`, `gh run view`, `gh pr checks`) consuma la quota condivisa. Dettaglio: `docs/AGENTS-HISTORY.md#active-pr-watch`.
+- Non mergiare `main` nel branch per profilassi: ogni merge crea una HEAD nuova e costa un altro giro di CI (mediana ~13 min), mentre `tests.yml` gira già sul merge ref. Mergi `main` solo con un conflitto reale, cioè quando `git fetch origin main && git merge-tree --write-tree origin/main HEAD` esce 1. Mentre lo risolvi tieni la label `agent:resolving-conflict` (lock di 60 minuti) e toglila alla fine. Storia: `docs/AGENTS-HISTORY.md#workflow-validation-drift`.
+- Un check o un deploy rosso dopo il merge si corregge con un worktree, una PR e un nuovo merge, mai con un commit diretto su `main`.
+- Hook e script che fanno rete hanno lock single-flight e timeout (`scripts/lib/single-flight-lock.mjs`), perché più sessioni li lanciano insieme.
+- `git push` lento o con un pack enorme indica manutenzione del clone, non la rete: `docs/LOCAL-DEV.md#git-push-timeout--huge-pack-for-a-tiny-diff`. Su un clone shallow: `docs/LOCAL-DEV.md#git-push-hangs-on-a-shallow-clone-thin-pack-delta-search`.
+- Operazioni GitHub solo con `gh`.
+- Mai `send-newsletter.mjs --send` in locale, perché invia agli iscritti veri: usa `--preview` o `--test --target-email <email>`.
+- Un workflow Actions nuovo si prova live su `main` dopo il merge: `gh workflow run <workflow>.yml --ref main`.
+- E2E con Playwright CLI o Codex Browser. Con Playwright MCP salva gli artifact in `$CLAUDE_JOB_DIR/tmp` o nella radice del worktree, servi le pagine via http e fai un `browser_snapshot` fresco prima di cliccare su una pagina dinamica.
+- Niente build complete in locale: vanno in OOM. Si validano in GitHub Actions.
 
 ### Checkpoint e test del fixer
 
 Dopo il fix issue-fix crea subito `wip(issue-N): checkpoint pre-test`; niente push
 o `gh pr create` prima del diff gate. Esegui una volta `npx vitest run <path/glob pertinente>`;
-se fallisce, ripeti solo il test fallito con `-t` e
-riesegui lo scoped test. Assembly solo se il diff lo richiede; niente suite
-intera/typecheck globale per un fix documentale.
+se fallisce, ripeti solo il test fallito con `-t` e riesegui lo scoped test.
+Assembly solo se il diff lo richiede; niente suite intera o typecheck globale per
+un fix documentale.
 
 ## Post-merge feedback handling
 
-- Reviewer bot posta 🔴/🟡/❓ in review body. **Mai silent ignore di 🟡/❓.** Workflow `post-merge-followup.yml` triagia automaticamente post-merge: legge PR body `## Non implementato` + reviewer 🟡/❓/adversarial-check, applica filtro scopo (`REVIEW.md`), crea issue `follow-up` + summary commento sulla PR. Contratto in `FOLLOWUP.md`.
-- 🔴 Important blocca merge (auto-merge richiede `## LGTM`). Se compare 🔴 → fix in nuovo commit sullo stesso branch, re-review automatica.
-- Agent inizio task DEVE controllare `gh issue list --label follow-up --state open` se tocca area correlata. Issue follow-up esistente per scope corrente → linkare nel PR body (`## Implementato` chiude issue con `Closes #N`) o aggiornare l'issue con rationale.
-- Test plan PR body con `- [ ]` non spuntate post-merge → spunta dopo verifica live, oppure converti in issue follow-up. Reviewer flagga come 🟡 quelle non verificabili pre-merge (vedi `REVIEW.md → "Test plan compliance"`).
-- Eccezione drop senza issue: nit puro stilistico-deferibile (non funnel) → reply inline sulla PR review thread con motivo "deferred — non funnel-critical". `post-merge-followup.yml` lo include automaticamente nella sezione "Dropped" del summary.
+- Il reviewer posta 🔴/🟡/❓ nel body della review. 🔴 Important blocca il merge (l'auto-merge richiede `## LGTM`): correggi con un nuovo commit sullo stesso branch e la review riparte da sola.
+- 🟡 e ❓ non si ignorano: dopo il merge `post-merge-followup.yml` li triagia insieme a `## Non implementato` e apre le issue `follow-up` (contratto in `FOLLOWUP.md`). Un nit solo stilistico e non funnel-critical si chiude con una risposta inline «deferred — non funnel-critical».
+- A inizio task, se tocchi un'area correlata, controlla `gh issue list --label follow-up --state open` e collega l'issue nel body (`Closes #N`) oppure aggiornala con la motivazione.
+- Le voci `- [ ]` del test plan non verificabili prima del merge si spuntano dopo la verifica live o diventano issue follow-up.
 
 ## Auth automazioni & frugalità quota
 
-- **Auth Codex Luna Max = SOLO `CODEX_AUTH_JSON`** (subscription, zero costo API) per i workflow agentici `tests`, `issue-fix` e `post-merge-followup`; il wrapper locale `claude-codex-fallback` inoltra la sessione al broker Codex, ma questi percorsi usano Codex Luna Max e non un provider Claude/Anthropic di fallback. **Mai aggiungere `ANTHROPIC_API_KEY` o `CLAUDE_CODE_OAUTH_TOKEN`** ai workflow agentici.
-  - **Eccezione scoped (owner-approved 2026-07-28, issue #4495; Haiku → Codex il 2026-09-24)**: `functions/src/codexFallback.js` è l'ultimo rung delle fallback chain di `geminiGenerate.js`/`chatbotInference.js`, DOPO Gemini e gli OpenAI-compatible free (Groq/NVIDIA). Niente chiave API: usa lo stesso login ChatGPT della CI, dal parametro Remote Config `CODEX_AUTH_JSON`, e chiama il backend Codex come `codex exec` 0.153.4 (`chatgpt.com/backend-api/codex/responses`, SSE; modello `CODEX_FALLBACK_MODEL`, default `gpt-5.6-luna`). **La function non rinfresca mai il login** (refresh token monouso condiviso con la CI): access token scaduto → rung saltato (`codex: auth_expired`). La freschezza viene solo da `codex-auth-rotate.yml`, che dopo ogni refresh validato scrive in Remote Config la copia senza `refresh_token` (ETag). `CODEX_AUTH_JSON` resta fuori da `RC_TO_ENV`: in CI vale solo il secret GitHub.
-- **Quota condivisa**: la subscription Codex Luna Max è condivisa fra le run CI e la sessione interattiva owner. Burst di run CI → session limit esaurito anche nell'uso interattivo. Frugalità = ridurre il **numero di invocazioni Codex**, per **architettura** non tagliando turni.
-- Leve frugalità attive:
-  - **`issue-triage` = ZERO agente** (shell deterministico + helper Node `scripts/lib/classify-issue.mjs`) → eliminati ~50 run/giorno, il driver principale del session-limit.
-  - **Dedup a monte**: titolo stabile per validation-failure (`github-issue-creator.mjs` commenta 🔁 sull'issue canonica, 8→1) + follow-up batchati in 1 issue aggregata/PR (#925) → meno issue → meno trigger `issue-fix`.
-  - Concurrency per-issue (`cancel-in-progress: false`) con cap bounded a 7 fixer remoti; routing salta le issue non-OPEN e i claim locali/remoti.
-  - **Mai** abbassare max-turns di `tests`/`issue-fix`/`post-merge-followup`: turni bassi troncano prima degli step obbligatori → `error_max_turns` (PR #838). Lever su turni = claim non misurato (#795/#802 revertati).
+- I workflow agentici `tests`, `issue-fix` e `post-merge-followup` usano Codex con l'abbonamento, tramite il solo secret `CODEX_AUTH_JSON`: costo API zero. Non aggiungere `ANTHROPIC_API_KEY` o `CLAUDE_CODE_OAUTH_TOKEN` ai workflow agentici. Unica eccezione approvata (#4495): l'ultimo gradino di fallback di `functions/src/codexFallback.js`, che usa lo stesso login senza mai rinfrescarlo, perché il refresh token è monouso e condiviso con la CI (lo rinnova solo `codex-auth-rotate.yml`).
+- La quota Codex è condivisa tra CI, generazione degli articoli e sessioni interattive del proprietario: un burst di run CI la esaurisce per tutti. Si risparmia riducendo il numero di invocazioni per architettura (triage deterministico, dedup delle issue a monte, follow-up aggregati), mai abbassando i max-turns di `tests`, `issue-fix` e `post-merge-followup`, che troncherebbero gli step obbligatori (`error_max_turns`, #838).
 
 ## Issue automation (loop autonomo)
 
-- Pipeline: monitor → issue → `issue-triage` (classify+route **deterministico, zero agente**; App GitHub primaria con fallback PAT da Remote Config) → `issue-fix` (Codex Luna Max: fix→PR) → required `tests.yml` (gate, test e review Codex sulla stessa HEAD) → native auto-merge GitHub → deploy → `post-merge-followup` (Codex Luna Max, batch schedulato). Contratto completo in `ISSUES.md` / `FOLLOWUP.md`.
-- **Il routing abilita ogni categoria** (DECISIONS.md 2026-09-24, «Nessun veto sul ciclo autonomo»; policy `f1-f7-v4`). Domini F1/F7, control-plane, path e categorie ignoti e `needs-human` sono evidenza, su issue e PR, e non fermano il routing; la supervisione è la PR (test, review, `## LGTM`, HEAD esatta). Nessuna domanda al proprietario: le scelte le prende l'agente con la direttiva «non perdere pagine SEO, revenue o utenti», documentandole nella PR. `crawler` → `agent:fix` diretto (uno per run/slot libero, eccedenza in coda); tutto il resto → `agent:fix-queued`.
-- **Claim mutex `agent:in-progress`** (#4788/#4793): dopo la risk policy, quota/preflight, `issue-fix.yml` reclama il claim prima di tier e provider; la concorrenza per issue è `cancel-in-progress: false` e il drainer mantiene un pool bounded. Chi arriva prima vince, l'altro salta senza spendere turni; errori GitHub/API/parse sono fail-closed. Il release remoto è gated su `claim_acquired=true` e rimuove il mutex `agent:in-progress` insieme a `agent:remote` solo quando quel run ne è il proprietario; il detector stale recupera claim remoti/legacy senza PR dopo 12h e claim `agent:local` senza PR dopo 24h dal claim (non dall'ultima attività dei bot).
-- **Dedup a MONTE, non nel triage**: i monitor non devono aprire issue duplicate. Usa `scripts/lib/github-issue-creator.mjs` con **titolo stabile** (no run-number/timestamp nei primi 60 char) → dedupa e commenta sull'issue canonica. I follow-up: 1 issue aggregata/PR (`post-merge-followup` / `FOLLOWUP.md`, #925).
-- **Handoff triage→fix richiede App token o PAT**: il triage usa l'installation token App come identità primaria e `GITHUB_PAT` come fallback; una label `agent:fix` via `GITHUB_TOKEN` NON triggera `issue-fix` (anti-ricorsione GitHub) e ha sender `github-actions[bot]` che non passa il gate. `GITHUB_TOKEN` resta per label anti-loop (`agent:triaged`) e per il defer tecnico `automation-deferred`; `needs-human` non si assegna più (il pre-pass lo rimuove e rimette la issue in coda). I workflow che devono triggerarne altri caricano il PAT via `scripts/load-rc-env.mjs` (serve Firebase SA).
+- Pipeline: monitor → issue → `issue-triage` deterministico (zero agente) → `issue-fix` (Codex: fix e PR) → `tests.yml` → native auto-merge → deploy → `post-merge-followup`. Contratto completo in `ISSUES.md` e `FOLLOWUP.md`.
+- Il routing abilita ogni categoria (DECISIONS.md 2026-09-24, «Nessun veto sul ciclo autonomo»): domini sensibili, control-plane e `needs-human` sono evidenza e non fermano il routing, perché la supervisione è la PR (test, review, `## LGTM`, HEAD esatta). Niente domande al proprietario: l'agente decide con la direttiva «non perdere pagine SEO, revenue o utenti» e documenta la scelta nella PR.
+- I monitor deduplicano a monte con `scripts/lib/github-issue-creator.mjs` e un titolo stabile (niente run number o timestamp nei primi 60 caratteri): un'issue doppia costa un giro di fix.
+- Il passaggio triage → fix richiede il token dell'App o il PAT: una label messa con `GITHUB_TOKEN` non attiva `issue-fix` (anti-ricorsione di GitHub). I workflow che ne attivano altri caricano il PAT con `scripts/load-rc-env.mjs`.
+
+## Produzione fuori da GitHub
+
+Dal 2026-12-15 corpus degli articoli e crawler non girano più su GitHub Actions
+ma nel progetto GCP `frontaliere-ticino` (europe-west6). GitHub resta per codice,
+test e deploy del sito.
+
+- Corpus: bundle git su GCS (`gs://frontaliere-ticino-corpus`), generato e pubblicato dai Cloud Run Job `corpus-gen`, `corpus-work` e `corpus-tick` (ogni 30 minuti). Il sito lo consuma via HTTP da `https://cdn.frontaliereticino.ch/edge/articles-api/` (R2 dietro il Worker): leggi prima `manifest.json`, dove `commit` identifica lo stato del corpus e `counts` rivela un set troncato. Le issue di guasto del corpus le apre il suo runner su questo repo.
+- Crawler: ondata notturna su una VM spot (`crawler-vm`, Scheduler alle 21:00Z con retry alle 01:00Z), codice in `infra/crawler-runner/vm/`, configurazione in `gs://frontaliere-ticino-crawler/vm/`. I Cloud Run Job `crawler-wave` e `crawler-wave-large` servono ai lanci mirati, sempre con `--tasks 1`. I siti che bloccano i datacenter si leggono da store residenziali scaricati dai Mac (`scripts/residential/members.json`).
+- Comandi, regole operative e come clonare o modificare il corpus: sezione «Corpus e crawler su GCP» di `.agents/references/workspace-operational-details.md` nel repo root del workspace; crawler anche in `docs/CRAWLERS.md`.
 
 ## Build And Test
 
@@ -127,62 +110,50 @@ npm run build
 npm test
 ```
 
-Agent sessions ereditano `FAST_BUILD=1`; override per validare SEO plugin output:
-
-```bash
-FAST_BUILD= npx vite build
-```
-
-Full local SEO builds OOM. Usa remote CI o audit replay; no full local SEO build salvo richiesta esplicita user. Audit replay dist-only:
+Le sessioni agent ereditano `FAST_BUILD=1`; per validare l'output dei plugin SEO
+usa `FAST_BUILD= npx vite build`. Le build SEO complete vanno in OOM in locale:
+usa la CI oppure il replay dell'audit su un `dist/` già costruito.
 
 ```bash
 gh workflow run audit-dist-from-run.yml -f deploy_run_id=<run_id> -f audits=<audit-list>
 ```
 
-CI required job `tests.yml` (`vitest (unit + integration)`): `npm ci`, source guards, `node scripts/assemble-jobs-dataset.mjs --stats`, `node scripts/migrate-all-known-job-slugs-canton-aware.mjs`, test correlati/Vitest e, per le PR, review Codex Luna Max + `Require approving Codex review`, tutto sulla stessa HEAD.
-
 - **Gate test:** i test locali sono facoltativi e non sono un prerequisito per aprire la PR. Il workflow required `tests.yml` (`pull_request`, un solo job) verifica source guards, typecheck, test correlati/Vitest e review Codex sulla stessa HEAD; correggi gli esiti rossi prima dell'auto-merge, che richiede l'approvazione Codex sulla HEAD esatta. Non saltare o ridurre il gate.
-- **Un test non scrive MAI in un file tracciato.** Redirigi in `os.tmpdir()` e parametrizza il path via env (modello `GSC_ORPHAN_CLUSTERS_OUT`); il cron mantiene il path canonico. Lo impone `tests/tracked-files-guard.global.ts`.
-- **I file gestiti dai cron NON si committano né si pushano da locale.** Elenco in `scripts/dev/local-ignore-cron.sh`; controlla `git status` prima di `git add -A`, togli quei path dallo stage: `--skip-worktree` non si eredita nei worktree.
-- **Test fixture: mai date assolute.** Usa `daysAgo(n)` per `crawledAt`/`datePosted`; dettaglio: `docs/AGENTS-HISTORY.md#test-fixture-relative-dates`.
-- **main rosso blocca a cascata:** se vitest è rosso su `main`, fixa la root cause prima di altro lavoro pipeline.
-- **Blocker ≠ stallo: rimuovi il blocco.** Cerca fix esistenti, misura il costo e conferma il dominio prima di `fuori scope`; lo scope residuo resta aperto secondo Non-Negotiable #8. Dettaglio: `docs/AGENTS-HISTORY.md#blocker-not-stall`.
-- **Data-refresh che committa su `main` = stesso gate test di una PR.** Valida l'invariante prima del commit, non committare dump grezzi e mantieni un cap ragionevole; dettaglio: `docs/AGENTS-HISTORY.md#data-refresh-gate`.
-- **Claim build/perf/memoria non validabile pre-merge:** allega un run misurato oppure dichiara il trigger di revert in `## Non implementato`; dettaglio: `docs/AGENTS-HISTORY.md#unvalidated-perf-claim`.
+- Un test non scrive mai in un file tracciato: redirigi in `os.tmpdir()` e parametrizza il path via env (modello `GSC_ORPHAN_CLUSTERS_OUT`). Lo impone `tests/tracked-files-guard.global.ts`.
+- I file gestiti dai cron (elenco in `scripts/dev/local-ignore-cron.sh`) non si committano da locale: controlla `git status` prima di `git add -A`, perché `--skip-worktree` non si eredita nei worktree.
+- Nelle fixture niente date assolute: usa `daysAgo(n)` per `crawledAt` e `datePosted`, altrimenti i test scadono. Dettaglio: `docs/AGENTS-HISTORY.md#test-fixture-relative-dates`.
+- `main` rosso blocca a cascata: se vitest è rosso su `main`, correggi la causa prima di altro lavoro di pipeline.
+- **Blocker ≠ stallo: rimuovi il blocco.** Cerca fix esistenti, misura il costo e conferma il dominio prima di dire `fuori scope`; lo scope residuo resta aperto secondo #8. Dettaglio: `docs/AGENTS-HISTORY.md#blocker-not-stall`.
+- Un data-refresh che committa su `main` passa lo stesso gate di una PR: valida l'invariante prima del commit e niente dump grezzi. Dettaglio: `docs/AGENTS-HISTORY.md#data-refresh-gate`.
+- Un claim di build, prestazioni o memoria non validabile prima del merge vuole una run misurata o un trigger di revert dichiarato in `## Non implementato`. Dettaglio: `docs/AGENTS-HISTORY.md#unvalidated-perf-claim`.
 
 ## Architecture
 
-- React 19 + TypeScript + Vite + Tailwind.
-- No React Router. Routing hand-rolled in `services/router.ts`; `App.tsx` owns navigation state.
-- Canonical prod domain: `https://frontaliereticino.ch` (no `www`).
-- **Trailing slash obbligatorio su OGNI nuovo link/route/URL.** Convenzione canonica del sito: `buildPath()` (`finish()` in `services/router.ts`) e `joinPath()` (`build-plugins/weeklyEmployersData.ts`) lo forzano già; canonical/sitemap/og:url lo usano; la zone redirect rule `trailing-slash-301` (gestita da `scripts/cf-locale-failover-setup.mjs`, #3472) 301-redirecta no-slash→slash all'edge. Mai hardcodare URL senza slash finale (es. in email/CF/script/`trackPageView`) — preferisci `buildPath({activeTab:...}, locale)` invece di stringhe a mano (slash by-construction). Un href/URL letterale senza slash = doppione non-canonico. Pre-PR: grep dei nuovi `href=`/URL string nel diff → verifica lo slash.
-- Primary locale Italian; EN/DE/FR via chunked locale files in `services/locales/`.
-- Nav caps: 6 top-level tabs, 8 sub-tabs/category.
+- Routing scritto a mano in `services/router.ts` (niente React Router); lo stato di navigazione sta in `App.tsx`.
+- Dominio canonico `https://frontaliereticino.ch`, senza `www`.
+- Slash finale su ogni nuovo link, route o URL: è la forma canonica, e un URL senza slash è un doppione non canonico che l'edge redirige con un 301. Usa `buildPath({activeTab: ...}, locale)` invece di stringhe scritte a mano, e prima della PR controlla lo slash nei nuovi `href=` e URL del diff.
+- Locale primaria italiano, più EN/DE/FR.
+- Navigazione: al massimo 6 tab principali e 8 sotto-tab per categoria.
 
 ## Static SEO Pages
 
-- Job detail owner contract: `docs/JOB-DETAIL-RENDERING-CONTRACT.md` (#10937 superseded).
-
-- Static SSG page emit via build plugin DEVE usare `build-plugins/shared/seoPageShell.ts` → `buildSeoPageHtml`.
-- Static plugin contract: `apply: 'build'`, `enforce: 'post'`, emit in `closeBundle()`, pass `distDir`.
-- **Ogni loop SSG canton-scoped con floor/soglia** (`continue` su below-floor/zero-match) DEVE, STESSA PR: (1) emettere bridge page `noindex,follow` alla stessa URL invece di skip silenzioso (pattern `renderBelowFloorBridge`/`emitEditorialBelowFloorBridge`/`emitCantonHubBelowFloorBridge`, PR #3594); (2) aggiungere self-map in `build-plugins/searchConsoleCompat.ts:resolveSearchConsoleCompatTarget` (modello `isProfessionCantonPath`) — altrimenti uno snapshot 404 GSC resta non-risolvibile anche a pagina live. Nuovo self-map → precompila slug in `Set` a module-load (mai ricostruire Set per-chiamata nel loop: rompe `tests/search-console-compat.test.ts` su 150k+ path). Gate deterministico (`scripts/ci/check-below-floor-bridge.mjs`, ADVISORY, step di `tests.yml`, euristico regex non AST — candidato ≠ verdetto). Dettaglio: `docs/AGENTS-HISTORY.md#below-floor-bridge-self-map`.
-- Body styling HTML statico: Tailwind utilities only. `tailwind.config.js` content DEVE includere `./build-plugins/**/*.{js,ts}`.
-- SPA/static handoff = router-driven via `staticOverlay`; mai reintrodurre DOM heuristic per `main.seo-static-content`.
-- SEO landing order: breadcrumb, header con one-line lede ≤120 chars, 3-5 stat tile, advice banner se utile, primary CTA, data area, prose lunga.
-- Solo semantic color token esistenti; no inline hex.
-- **Content-first / mobile-first:** dopo H1/tagline e lede breve, subito risposta/CTA/dati; intro/metodologia/FAQ dopo dati o in accordion. A 390px: niente overflow, tap target comodi, nessun paragrafo lungo above-the-fold.
-- Crawler dedicati: merge job by stable id `extractStableJobId(job.url)`, preserva previous slug, truncate via `truncateSlugAtWordBoundary`.
-- **Article/corpus sync:** pre-PR, verifica i nuovi record in 4 locali e consumer card/SEO/OG/NewsArticle/feed; excerpt/description plain-text senza Markdown, placeholder (`...`) o vuoti; date valide, immagine pertinente, source/consumer coerenti.
-- SEO landing moratorium **RIMOSSO** (owner 2026-06-24): nuove SEO landing consentite. Posizione media 7-day GSC (`data/gsc-position-rolling.json`, artefatto CI non committato) resta tracciata ma solo informativa — `scripts/check-seo-moratorium.mjs` report-only, step CI `continue-on-error`. NON re-introdurre gate bloccante sulla posizione senza richiesta esplicita owner. Dettaglio/incidente: `docs/AGENTS-HISTORY.md#seo-moratorium-removed`.
+- Contratto di rendering delle pagine offerta: `docs/JOB-DETAIL-RENDERING-CONTRACT.md`.
+- Le pagine SSG emesse da un plugin usano `build-plugins/shared/seoPageShell.ts` → `buildSeoPageHtml`, con `apply: 'build'`, `enforce: 'post'`, emissione in `closeBundle()` e `distDir` passato.
+- Ogni loop SSG per cantone con floor o soglia (`continue` sotto soglia) nella stessa PR: (1) emette una bridge page `noindex,follow` alla stessa URL invece di saltarla (pattern `renderBelowFloorBridge`, PR #3594); (2) aggiunge il self-map in `build-plugins/searchConsoleCompat.ts:resolveSearchConsoleCompatTarget`, altrimenti uno snapshot 404 di Search Console resta irrisolvibile anche a pagina live. Gli slug del self-map si precompilano in un `Set` al caricamento del modulo. Gate advisory: `scripts/ci/check-below-floor-bridge.mjs`. Dettaglio: `docs/AGENTS-HISTORY.md#below-floor-bridge-self-map`.
+- L'HTML statico usa solo utility Tailwind (`tailwind.config.js` include `./build-plugins/**/*.{js,ts}`) e i token semantici di colore esistenti, senza hex inline.
+- Il passaggio SPA/statico è guidato dal router tramite `staticOverlay`, senza euristiche sul DOM di `main.seo-static-content`.
+- Ordine di una SEO landing: breadcrumb, header con lede di una riga (≤120 caratteri), 3-5 stat tile, eventuale banner di consiglio, CTA primaria, dati, prosa lunga. Content-first e mobile-first: a 390 px niente overflow, tap target comodi, nessun paragrafo lungo sopra la piega.
+- Crawler dedicati: merge delle offerte per id stabile `extractStableJobId(job.url)`, conserva lo slug precedente, tronca con `truncateSlugAtWordBoundary`.
+- Articoli dal corpus: prima della PR verifica i record nuovi nelle 4 locali e nei consumer (card, SEO, OG, NewsArticle, feed): excerpt e description in testo semplice, senza Markdown, placeholder (`...`) o vuoti; date valide, immagine pertinente, fonte e consumer coerenti.
+- La moratoria sulle SEO landing è rimossa (2026-06-24): la posizione media GSC resta solo informativa (`scripts/check-seo-moratorium.mjs` report-only). Non reintrodurre un gate bloccante sulla posizione senza una richiesta del proprietario. Dettaglio: `docs/AGENTS-HISTORY.md#seo-moratorium-removed`.
 
 ## Accessibility And UX
 
-- Nuova pagina richiede: SEO metadata, sitemap coverage, accessibility check, translated key in tutti 4 locali (se user-facing text).
-- Contrast min: 4.5:1 normal, 3:1 large.
-- Mai `text-slate-400` su bg chiari.
-- Button → accessible name. Image → `width`, `height`, `alt`.
-- No `dark:` color class salvo `dark:prose-invert`; usa semantic token in `index.css`.
-- User-facing feature → entry in `WhatsNewModal.tsx`.
+- Una pagina nuova richiede metadata SEO, copertura sitemap, controllo di accessibilità e chiavi tradotte in tutte e 4 le locali per il testo visibile.
+- Contrasto minimo 4.5:1, 3:1 per il testo grande; mai `text-slate-400` su sfondi chiari.
+- Ogni bottone ha un nome accessibile; ogni immagine ha `width`, `height` e `alt`.
+- Niente classi `dark:` di colore salvo `dark:prose-invert`: usa i token semantici di `index.css`.
+- Una feature visibile all'utente va in `WhatsNewModal.tsx`.
 
 ## Reference Docs
 
