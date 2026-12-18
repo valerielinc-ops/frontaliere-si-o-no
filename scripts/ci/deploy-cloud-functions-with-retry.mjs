@@ -576,6 +576,7 @@ async function deployFunctionBatch({ names, run, sleep, maxAttempts, retryDelayM
  *   run?: (args: string[], attempt: number, names: string[]) => Promise<{exitCode?: number, output?: string}>,
  *   sleep?: (ms: number) => Promise<void>,
  *   functionNames?: string[],
+ *   retiredFunctionTombstones?: unknown,
  *   batchSize?: number,
  *   batchDelayMs?: number,
  *   maxAttempts?: number,
