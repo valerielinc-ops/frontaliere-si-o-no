@@ -33,6 +33,8 @@ const PORTAL_STOP_KEY_RE = /^[a-f0-9]{64}$/i;
 /** @typedef {{ db?: unknown, submissionRef?: unknown, recovery?: unknown }} PortalStopPendingRecord */
 /**
  * @typedef {object} PortalStopRecoveryDependencies
+ * @property {string} [orderId]
+ * @property {string} [runUrl]
  * @property {(titlePrefix: string) => PortalStopIssueRecord[] | undefined | Promise<PortalStopIssueRecord[] | undefined>} [findOpenIssues]
  * @property {(titlePrefix: string) => PortalStopIssueRecord[] | undefined | Promise<PortalStopIssueRecord[] | undefined>} [findClosedIssues]
  * @property {(issueNumber: number, context: { expectedTitle: string, workflow?: string, runUrl?: string, preface?: string }) => PortalStopResolution | null | undefined | Promise<PortalStopResolution | null | undefined>} [resolveIssueByNumber]
