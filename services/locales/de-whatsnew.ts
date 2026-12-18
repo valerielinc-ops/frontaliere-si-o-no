@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const deWhatsnew: Record<string, string> = {
+  'whatsNew.v31030.title': "Initiativbewerbungen",
+  'whatsNew.v31030.spontaneous.title': "Bewirb dich auch ohne Stellenanzeige",
+  'whatsNew.v31030.spontaneous.desc': "Aktiviere in der Stellensuche den Filter «Initiativbewerbungen». Gib auf der Unternehmensseite unter «Initiativbewerbung» deine Wunschposition und optional deinen Wunschbereich an. Das Unternehmen nimmt Initiativbewerbungen an, ohne eine bestimmte Stelle zu besetzen. Wir bereiten deine Bewerbung vor und versenden sie. Zahle sofort 2,99 € oder hinterlege deine Karte für 0 € und zahle 5,99 € erst nach dem Versand. Eine Antwort des Unternehmens ist nicht garantiert.",
   'whatsNew.v31029.title': "So zahlst du oder bewirbst dich per Link",
   'whatsNew.v31029.payOnSubmit.title': "Du zahlst erst, wenn die Bewerbung versendet ist",
   'whatsNew.v31029.payOnSubmit.desc': "Du hinterlegst deine Karte für 0 € und zahlst 5,99 € erst, wenn die Bewerbung versendet wurde. Wenn du willst, zahlst du gleich 2,99 €.",
