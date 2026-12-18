@@ -28,7 +28,7 @@ const detail = {
   kontakt: 'Schulleitung\nFiktive Kontaktperson\nBeispielweg 5',
 };
 
-function mockSource(posting = detail, rows = [indexRow]) {
+function mockSource(posting: unknown = detail, rows = [indexRow]) {
   const fetchMock = vi.fn(async (url: string) => {
     if (url === API_URL) return Response.json(rows);
     if (url === `${API_URL}/${fixtureId}`) return Response.json(posting);
@@ -243,14 +243,15 @@ describe('KSML (Kanton Bern) crawler parser', () => {
     it.each([
       { id: 123 },
       { publikationsstatus: 'DRAFT' },
+      { stellentitel: {} },
     ])('rejects an incomplete inventory when the detail conflicts with the index (%j)', async (override) => {
       mockSource({ ...detail, ...override });
-      await expect(fetchAllKsmlJobs()).rejects.toThrow(/inconsistent KSML detail/);
+      await expect(fetchAllKsmlJobs()).rejects.toThrow(/Inconsistent KSML detail/);
     });
 
     it('rejects duplicate IDs in the public index', async () => {
       mockSource(detail, [indexRow, indexRow]);
-      await expect(fetchAllKsmlJobs()).rejects.toThrow(/duplicate KSML index ID/);
+      await expect(fetchAllKsmlJobs()).rejects.toThrow(/Duplicate KSML index ID/);
     });
   });
 });

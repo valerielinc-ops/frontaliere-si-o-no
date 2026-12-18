@@ -207,7 +207,7 @@ export async function fetchAllKsmlJobs() {
   const seenIds = new Set();
   for (const row of rows) {
     if (!Number.isSafeInteger(row?.id) || row.id <= 0) throw new Error('Invalid KSML index ID');
-    if (seenIds.has(row.id)) throw new Error(`duplicate KSML index ID ${row.id}`);
+    if (seenIds.has(row.id)) throw new Error(`Duplicate KSML index ID ${row.id}`);
     seenIds.add(row.id);
   }
 
@@ -215,10 +215,12 @@ export async function fetchAllKsmlJobs() {
   for (const row of rows) {
     const stelleId = row.id;
     const sb = await fetchStellenJson(`${API_URL}/${stelleId}`, waitForRequest);
-    const title = normalizeSpace(stripHtml(String(sb?.stellentitel || '')));
-    if (sb?.id !== stelleId || sb.publikationsstatus !== 'PUBLISHED' || title.length < 3) {
-      throw new Error(`inconsistent KSML detail for ${stelleId}`);
+    if (sb?.id !== stelleId || sb.publikationsstatus !== 'PUBLISHED' || typeof sb.stellentitel !== 'string') {
+      throw new Error(`Inconsistent KSML detail for ${stelleId}`);
     }
+
+    const title = normalizeSpace(stripHtml(sb.stellentitel));
+    if (title.length < 3) throw new Error(`Inconsistent KSML detail title for ${stelleId}`);
 
     const organisation = normalizeSpace(sb.organisation?.name || '') || KSML_COMPANY_NAME;
     const postalCode = normalizeSpace(sb.organisation?.plz || row.plz || '') || '3000';
