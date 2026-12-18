@@ -160520,6 +160520,4618 @@
         }
       },
       "runId": "2026-12-16T21:28:27.834Z|179745482329957580|2411|117|0|f23c2d4d5aa0bf41ea198f3c"
+    },
+    {
+      "schemaVersion": 2,
+      "metric": "official-seco-offer-exclusivity-vs-known-aggregator-slices",
+      "status": "ok",
+      "generatedAt": "2026-12-18T13:17:42.687Z",
+      "source": {
+        "officialSlice": "data/jobs/by-crawler/seco-jobroom.json",
+        "officialAssembledAt": "2026-12-18T02:14:48.881Z",
+        "officialRunId": "179754131029959021",
+        "aggregatorSlices": [
+          "data/jobs/by-crawler/ch.json",
+          "data/jobs/by-crawler/city-pop.json",
+          "data/jobs/by-crawler/clinique-cic.json",
+          "data/jobs/by-crawler/cnp.json",
+          "data/jobs/by-crawler/crr-suva-sion.json",
+          "data/jobs/by-crawler/fondation-domus.json",
+          "data/jobs/by-crawler/fondation-soins-lausanne.json",
+          "data/jobs/by-crawler/institution-lavigny.json",
+          "data/jobs/by-crawler/pole-sante-pays-enhaut.json",
+          "data/jobs/by-crawler/rhne-reseau-hospitalier-neuchatelois.json",
+          "data/jobs/by-crawler/saint-gobain-weber-isover.json",
+          "data/jobs/by-crawler/strabag.json",
+          "data/jobs/by-crawler/technic-emplois.json",
+          "data/jobs/by-crawler/visionapartments.json"
+        ],
+        "observedAggregatorDomains": [
+          "jobs.ch",
+          "jobup.ch",
+          "talent.com"
+        ],
+        "observedNonComparableDomains": [],
+        "snapshotKey": "2026-12-18T02:14:48.881Z|179754131029959021|2398|128|0|1539ce4c8f3958bf8b593ee5",
+        "aggregatorIdentity": "1539ce4c8f3958bf8b593ee5"
+      },
+      "population": {
+        "officialOffers": 2398,
+        "officialEmployers": 766,
+        "aggregatorOffers": 128,
+        "aggregatorPortalOffers": 128,
+        "aggregatorSlices": 14,
+        "aggregatorMatchedOffers": 0,
+        "unmatchedOfficialOffers": 2398,
+        "unmatchedAggregatorOffers": 128,
+        "exclusiveOffers": null,
+        "exclusivityRate": null,
+        "measurementStatus": "nonMisurabile",
+        "measurementReason": "slice aggregatori presenti ma popolazione non attestata completa e temporalmente allineata"
+      },
+      "portals": {
+        "glassdoor.ch": {
+          "portal": "glassdoor.ch",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "glassdoor.com": {
+          "portal": "glassdoor.com",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "hoteljob-schweiz.de": {
+          "portal": "hoteljob-schweiz.de",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "ictjobs.ch": {
+          "portal": "ictjobs.ch",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "indeed.ch": {
+          "portal": "indeed.ch",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "indeed.com": {
+          "portal": "indeed.com",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "job-too.ch": {
+          "portal": "job-too.ch",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "jobagent.ch": {
+          "portal": "jobagent.ch",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "jobeo.ch": {
+          "portal": "jobeo.ch",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "jobs.ch": {
+          "portal": "jobs.ch",
+          "status": "nonMisurabile",
+          "observed": true,
+          "reason": "slice presente, ma completezza e stessa finestra temporale del SECO non sono attestate; gli unmatched non sono esclusive",
+          "sourceSlices": [
+            "data/jobs/by-crawler/city-pop.json",
+            "data/jobs/by-crawler/saint-gobain-weber-isover.json",
+            "data/jobs/by-crawler/strabag.json",
+            "data/jobs/by-crawler/visionapartments.json"
+          ],
+          "officialOffers": 2398,
+          "aggregatorOffers": 24,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 24,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "jobscout24.ch": {
+          "portal": "jobscout24.ch",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "jobsuchmaschine.ch": {
+          "portal": "jobsuchmaschine.ch",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "jobup.ch": {
+          "portal": "jobup.ch",
+          "status": "nonMisurabile",
+          "observed": true,
+          "reason": "slice presente, ma completezza e stessa finestra temporale del SECO non sono attestate; gli unmatched non sono esclusive",
+          "sourceSlices": [
+            "data/jobs/by-crawler/clinique-cic.json",
+            "data/jobs/by-crawler/cnp.json",
+            "data/jobs/by-crawler/crr-suva-sion.json",
+            "data/jobs/by-crawler/fondation-domus.json",
+            "data/jobs/by-crawler/fondation-soins-lausanne.json",
+            "data/jobs/by-crawler/institution-lavigny.json",
+            "data/jobs/by-crawler/pole-sante-pays-enhaut.json",
+            "data/jobs/by-crawler/rhne-reseau-hospitalier-neuchatelois.json",
+            "data/jobs/by-crawler/technic-emplois.json"
+          ],
+          "officialOffers": 2398,
+          "aggregatorOffers": 91,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 91,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "jobwinner.ch": {
+          "portal": "jobwinner.ch",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "karriere.at": {
+          "portal": "karriere.at",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "monster.ch": {
+          "portal": "monster.ch",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "ostjob.ch": {
+          "portal": "ostjob.ch",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "stepstone.ch": {
+          "portal": "stepstone.ch",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "stepstone.de": {
+          "portal": "stepstone.de",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "talent.com": {
+          "portal": "talent.com",
+          "status": "nonMisurabile",
+          "observed": true,
+          "reason": "slice presente, ma completezza e stessa finestra temporale del SECO non sono attestate; gli unmatched non sono esclusive",
+          "sourceSlices": [
+            "data/jobs/by-crawler/ch.json"
+          ],
+          "officialOffers": 2398,
+          "aggregatorOffers": 13,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 13,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "topjobs.ch": {
+          "portal": "topjobs.ch",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        },
+        "valjob.digital": {
+          "portal": "valjob.digital",
+          "status": "nonMisurabile",
+          "observed": false,
+          "reason": "nessuna offerta live comparabile osservata nelle slice by-crawler disponibili",
+          "sourceSlices": [],
+          "officialOffers": 2398,
+          "aggregatorOffers": 0,
+          "matchedOfficialOffers": 0,
+          "unmatchedOfficialOffers": 2398,
+          "unmatchedAggregatorOffers": 0,
+          "observedMatchReasons": {},
+          "controlledSample": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "exclusiveOffers": null,
+          "exclusivityRate": null
+        }
+      },
+      "controlledOverlapSample": {
+        "status": "ok",
+        "selection": "30 datori distinti con 1–4 offerte vive, solo TI, classificati direct; ordinamento per nome normalizzato",
+        "sampleSize": 30,
+        "employers": [
+          "ab andrea bosetto",
+          "ab metal impianti",
+          "addexpert",
+          "albergo carcani",
+          "albergo castello del sole",
+          "albergo unione",
+          "allianz",
+          "ambrofood",
+          "antica pizzeria da michele",
+          "arkefi bau",
+          "armee commandement de l instruction cdmt instr",
+          "armee commandement des operations cdmt op",
+          "art source medical",
+          "asilo nido ape maia",
+          "associazione latte e miele",
+          "auto nautica gerardo guarino",
+          "b a contractors",
+          "b g multiservice",
+          "bb cure a domicilio",
+          "berri impianti",
+          "best clean",
+          "bigatt hotel ristorante",
+          "blu wash service",
+          "bm engineering",
+          "boltina",
+          "boutique hotel elisabetta ristorante al braciere",
+          "boutique hotel la rocca",
+          "buffet della stazione grt gestione ristoranti",
+          "bundesstrafgericht bstger",
+          "cafe espace moda"
+        ],
+        "note": "campione di overlap osservato, non denominatore di esclusività; anche 0 match non dimostra che le offerte siano esclusive",
+        "portals": {
+          "glassdoor.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "glassdoor.com": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "hoteljob-schweiz.de": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "ictjobs.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "indeed.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "indeed.com": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "job-too.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "jobagent.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "jobeo.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "jobs.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "jobscout24.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "jobsuchmaschine.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "jobup.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "jobwinner.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "karriere.at": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "monster.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "ostjob.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "stepstone.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "stepstone.de": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "talent.com": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "topjobs.ch": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          },
+          "valjob.digital": {
+            "sampleEmployers": 30,
+            "matchedEmployers": 0,
+            "matchedEmployerRate": null
+          }
+        }
+      },
+      "classification": {
+        "registryAvailable": true,
+        "registryCurated": true,
+        "registryFetchedAt": "2026-04-23T17:33:02.383Z",
+        "registryEntryCount": 8,
+        "referenceEstimate": {
+          "source": "owner-provided brief",
+          "estimatedAgencyShare": 0.31,
+          "referenceSnapshot": {
+            "officialOffers": 2432,
+            "adeccoOffers": 522
+          },
+          "interpretation": "benchmark dichiarato dal proprietario; non è l'output del classificatore curato e non viene usato per assegnare agency/direct"
+        },
+        "agency": {
+          "officialOffers": 1116,
+          "offerShare": 0.465388,
+          "aggregatorMatchedOffers": 0,
+          "unmatchedOfficialOffers": 1116,
+          "exclusiveOffers": null,
+          "exclusivityRate": null,
+          "employers": 85
+        },
+        "direct": {
+          "officialOffers": 1282,
+          "offerShare": 0.534612,
+          "aggregatorMatchedOffers": 0,
+          "unmatchedOfficialOffers": 1282,
+          "exclusiveOffers": null,
+          "exclusivityRate": null,
+          "employers": 681
+        },
+        "unknown": {
+          "officialOffers": 0,
+          "offerShare": 0,
+          "aggregatorMatchedOffers": 0,
+          "unmatchedOfficialOffers": 0,
+          "exclusiveOffers": null,
+          "exclusivityRate": null,
+          "employers": 0
+        }
+      },
+      "classificationAudit": {
+        "status": "invalid",
+        "reason": "manual-audit-sample-does-not-match-official-slice",
+        "sampleSize": 100,
+        "missingLabels": [
+          "Collardi",
+          "Lonza Group",
+          "Hotel Eden Roc",
+          "avec compétence GmbH",
+          "Kantonsspital Graubünden",
+          "Equans Switzerland AG",
+          "DEKRA Arbeit Schweiz AG",
+          "Tschuggen Collection AG",
+          "Müntener & ThomasPersonal- und Unternehmensberatung AG",
+          "Yellowshark",
+          "EMS-CHEMIE AG",
+          "Kobot Personal GmbH",
+          "Planova Human Capital AG",
+          "endeso GmbH",
+          "Hirslanden AG",
+          "Lidl",
+          "Intelligent Job AG",
+          "Panoramic Gourmet AG",
+          "Team Personnel Solutions SA",
+          "yellowshark AG",
+          "AG GRAND HOTELS ENGADINERKULM",
+          "Huntsman Advanced Materials",
+          "IMPIRIO Zürich AG",
+          "PROMAN Switzerland",
+          "Raiffeisen Schweiz",
+          "Schweizer Armee - Logistikbasis der Armee LBA",
+          "SIGMA Talent SA",
+          "Die Schweizerische Post AG",
+          "Equans Switzerland",
+          "Etavis",
+          "Flexsis AG",
+          "Manpower",
+          "Physio Swiss",
+          "Point Service Interim SA",
+          "San Bernardino Mountain Leisure SA",
+          "Syman SA",
+          "United Machining Solutions",
+          "Work4You AG",
+          "Agat ! MONTHEY",
+          "Agat ! SION",
+          "AlpinTrend AG",
+          "Armée suisse - Base logistique de l'armée BLA",
+          "Banque Cantonale du Valais",
+          "Coop Genossenschaft",
+          "Ente Ospedaliero Cantonale (EOC)",
+          "Esercito svizzero - Base logistica dell'esercito BLEs",
+          "Fritz Landolt Aktiengesellschaft",
+          "Groupe Mutuel",
+          "Helvetia",
+          "Hotel Belvair AG",
+          "Hotel Splendide Royal",
+          "iPersonal",
+          "Jabil",
+          "Kaufmann Personal GmbH, Zweigniederlassung Chur",
+          "Klinik Waldhaus, Psychiatrische Dienste Graubünden",
+          "Le Régent International School SA",
+          "PostAuto AG"
+        ],
+        "extraLabels": [
+          "avec compétence (avecco) GmbH",
+          "Luftseilbahn Leukerbad-Gemmipass AG",
+          "Sigma Valais",
+          "Zermatt Hospitality Group AG",
+          "domenig ARCHITEKTEN AG",
+          "Gi Group SA",
+          "Invictor AG",
+          "Leukerbad Clinic",
+          "Bergrestaurant Kreuzboden",
+          "Bergrestaurant Morenia",
+          "Careerplus SA",
+          "Flexsis AG, Lugano",
+          "Hotel la Ginabelle mit Kinderclub Pumuckel",
+          "North South SA",
+          "Résidence Plantzette",
+          "Riederalp Chüestall GmbH",
+          "Securitas AG - Regionaldirektion St. Gallen",
+          "TUG Gastro AG",
+          "Vebego AG, succursale Ticino",
+          "Apex1680 SA",
+          "Belalp Bahnen AG",
+          "DESA AUTOGLASS AG",
+          "Franklin Svizzera"
+        ]
+      },
+      "byCantonAndSize": {
+        "AG": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "AI": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "AR": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "BE": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "BL": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "BS": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "FR": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "GE": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "GL": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "GR": {
+          "micro": {
+            "officialOffers": 324,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 324,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 227,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 32,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 32,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 19
+              },
+              "direct": {
+                "officialOffers": 292,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 292,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 208
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 267,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 267,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 40,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 96,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 96,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 18
+              },
+              "direct": {
+                "officialOffers": 171,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 171,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 22
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 81,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 81,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 7,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 37,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 37,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 5
+              },
+              "direct": {
+                "officialOffers": 44,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 44,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 2
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 302,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 302,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 2,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 302,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 302,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 2
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "JU": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "LU": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "NE": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "NW": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "OW": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "SG": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "SH": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "SO": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "SZ": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "TG": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "TI": {
+          "micro": {
+            "officialOffers": 321,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 321,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 239,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 21,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 21,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 12
+              },
+              "direct": {
+                "officialOffers": 300,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 300,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 227
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 88,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 88,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 19,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 52,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 52,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 11
+              },
+              "direct": {
+                "officialOffers": 36,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 36,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 8
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 80,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 80,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 6,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 59,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 59,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 5
+              },
+              "direct": {
+                "officialOffers": 21,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 21,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 1
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 50,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 50,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 1,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 50,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 50,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 1
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "UR": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "VD": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "VS": {
+          "micro": {
+            "officialOffers": 361,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 361,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 256,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 39,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 39,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 21
+              },
+              "direct": {
+                "officialOffers": 322,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 322,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 235
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 153,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 153,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 29,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 93,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 93,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 16
+              },
+              "direct": {
+                "officialOffers": 60,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 60,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 13
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 161,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 161,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 6,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 125,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 125,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 5
+              },
+              "direct": {
+                "officialOffers": 36,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 36,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 1
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 210,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 210,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 1,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 210,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 210,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 1
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "ZG": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "ZH": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        },
+        "UNKNOWN": {
+          "micro": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "small": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "medium": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          },
+          "large": {
+            "officialOffers": 0,
+            "aggregatorMatchedOffers": 0,
+            "unmatchedOfficialOffers": 0,
+            "exclusiveOffers": null,
+            "exclusivityRate": null,
+            "employers": 0,
+            "byEmployerType": {
+              "agency": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "direct": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              },
+              "unknown": {
+                "officialOffers": 0,
+                "aggregatorMatchedOffers": 0,
+                "unmatchedOfficialOffers": 0,
+                "exclusiveOffers": null,
+                "exclusivityRate": null,
+                "employers": 0
+              }
+            }
+          }
+        }
+      },
+      "method": {
+        "officialSource": {
+          "crawlerKey": "seco-jobroom",
+          "slice": "data/jobs/by-crawler/seco-jobroom.json",
+          "liveDefinition": "record presente nella snapshot corrente e non marcato expired, inactive, archived, closed, filled o removed"
+        },
+        "aggregatorSource": {
+          "inclusion": "record live delle altre slice by-crawler con URL su un dominio noto e comparabile",
+          "domains": [
+            "glassdoor.ch",
+            "glassdoor.com",
+            "hoteljob-schweiz.de",
+            "ictjobs.ch",
+            "indeed.ch",
+            "indeed.com",
+            "job-too.ch",
+            "jobagent.ch",
+            "jobeo.ch",
+            "jobs.ch",
+            "jobscout24.ch",
+            "jobsuchmaschine.ch",
+            "jobup.ch",
+            "jobwinner.ch",
+            "karriere.at",
+            "monster.ch",
+            "ostjob.ch",
+            "stepstone.ch",
+            "stepstone.de",
+            "talent.com",
+            "topjobs.ch",
+            "valjob.digital"
+          ],
+          "excludedDomains": {
+            "arbeit.swiss": "canale ufficiale/pubblico SECO, non evidenza indipendente",
+            "eures.europa.eu": "canale ufficiale/pubblico SECO, non evidenza indipendente",
+            "job-room.ch": "canale ufficiale/pubblico SECO, non evidenza indipendente"
+          },
+          "registry": "scripts/lib/known-aggregator-domains.mjs:isKnownAggregatorDomain"
+        },
+        "comparison": {
+          "deduplication": "per slice: id/jobId, altrimenti URL normalizzato (hash e tracking rimossi), altrimenti datore+titolo+cantone+località; le slice non condividono ID implicitamente",
+          "employer": "normalizzazione Unicode, rimozione forme legali, indice esatto + token condivisi, overlap token >= 0.75",
+          "canton": "se entrambe le offerte hanno il cantone, deve coincidere; cantone mancante non forza il rifiuto",
+          "title": "token overlap >= 0.80 dopo rimozione di stopword, percentuali e token numerici",
+          "unmatched": "offerta SECO senza match osservato nelle slice presenti; non significa esclusiva",
+          "exclusivity": "nonMisurabile finché non è attestata una popolazione aggregatore completa e confrontabile per portale"
+        },
+        "employerSizeProxy": {
+          "definition": "fascia di volume del datore, non numero di dipendenti: conteggio globale delle offerte SECO live per nome normalizzato",
+          "bands": [
+            {
+              "key": "micro",
+              "min": 1,
+              "max": 4,
+              "label": "1–4 offerte SECO vive"
+            },
+            {
+              "key": "small",
+              "min": 5,
+              "max": 19,
+              "label": "5–19 offerte SECO vive"
+            },
+            {
+              "key": "medium",
+              "min": 20,
+              "max": 99,
+              "label": "20–99 offerte SECO vive"
+            },
+            {
+              "key": "large",
+              "min": 100,
+              "max": null,
+              "label": "100+ offerte SECO vive"
+            }
+          ]
+        },
+        "staffingClassification": {
+          "classifierVersion": 2,
+          "registry": "data/seco-staffing-registry.json",
+          "agency": "registry.agencies oppure segnali di nome, employerDisclosed e frequenza multi-cantonale; l evidence resta nel report",
+          "direct": "residuo non riconosciuto dal registry e dai segnali; non equivale a verifica completa del registro SECO",
+          "unknown": "nome mancante o registry non disponibile/malformata",
+          "manualAudit": "data/prospector/staffing-classifier-manual-sample.json",
+          "referenceEstimate": {
+            "source": "owner-provided brief",
+            "estimatedAgencyShare": 0.31,
+            "referenceSnapshot": {
+              "officialOffers": 2432,
+              "adeccoOffers": 522
+            },
+            "interpretation": "benchmark dichiarato dal proprietario; non è l'output del classificatore curato e non viene usato per assegnare agency/direct"
+          }
+        }
+      },
+      "runId": "2026-12-18T02:14:48.881Z|179754131029959021|2398|128|0|1539ce4c8f3958bf8b593ee5"
     }
   ],
   "method": {
@@ -160616,6 +165228,6 @@
       }
     }
   },
-  "latestRunId": "2026-12-16T21:28:27.834Z|179745482329957580|2411|117|0|f23c2d4d5aa0bf41ea198f3c",
-  "updatedAt": "2026-12-17T14:00:32.076Z"
+  "latestRunId": "2026-12-18T02:14:48.881Z|179754131029959021|2398|128|0|1539ce4c8f3958bf8b593ee5",
+  "updatedAt": "2026-12-18T13:17:42.687Z"
 }

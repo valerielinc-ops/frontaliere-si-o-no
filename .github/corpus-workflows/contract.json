@@ -4,27 +4,27 @@
   "generatorSha256": "8cbe407a35aa062c44ab9038628670a542e3ad01beaa4b387c008f24ba145e3e",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "ec607ad63ae2b99beac9f5a05cc876ab15b11491",
+  "sourceCommit": "412811c549a63a43fbc0f98063fc9a1913f08fc2",
   "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "8cbe407a35aa062c44ab9038628670a542e3ad01beaa4b387c008f24ba145e3e",
     "sourceRef": "main",
-    "sourceCommit": "ec607ad63ae2b99beac9f5a05cc876ab15b11491"
+    "sourceCommit": "412811c549a63a43fbc0f98063fc9a1913f08fc2"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 730,
+  "crawlerCount": 731,
   "crawlerRosterCardinality": {
-    "sourceCommit": "ec607ad63ae2b99beac9f5a05cc876ab15b11491",
+    "sourceCommit": "412811c549a63a43fbc0f98063fc9a1913f08fc2",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 730
+    "crawlerCount": 731
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:e697256c60d3004c6976dcf34bf82411b955e2169b45fd9796467e41b1ee560e",
+    "rosterDigest": "sha256:ba418891b7fb4d064a5de62607094e3bb8e0efe9cd3eac6437f57e02366039e9",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -285,6 +285,7 @@
     "scripts/update-fondation-soins-lausanne-jobs.mjs",
     "scripts/update-fondazione-san-gottardo-jobs.mjs",
     "scripts/update-forel-klinik-jobs.mjs",
+    "scripts/update-formacomm-ch-jobs.mjs",
     "scripts/update-franklin-university-jobs.mjs",
     "scripts/update-freestarinformatik-jobs.mjs",
     "scripts/update-frutiger-com-jobs.mjs",
@@ -900,8 +901,8 @@
     {
       "file": "crawler-group-05.yml",
       "sourceLogic": "crawler-group-05-logic.yml",
-      "sourceSha256": "576db8d1419c5750615b2ece40a185a4a951d82ddbbc2e838824c7d36f8cd99c",
-      "artifactSha256": "87b418b9c923ae4f2759afda75715ad438dacd93beba9e102aabb539e0443bdf",
+      "sourceSha256": "e8aedec5662feebd03a1bfcf7401bb0c1b9248eda40680e3ea22c6f737ea2dde",
+      "artifactSha256": "e504bc20cbd93302dfe1384605a74e70e41f46aaba7026b957ce9f20930f5d49",
       "generatorSha256": "8cbe407a35aa062c44ab9038628670a542e3ad01beaa4b387c008f24ba145e3e",
       "members": [
         "klinik-schuetzen",
@@ -934,7 +935,8 @@
         "vista",
         "fmi",
         "conservatorio",
-        "vatel-ch"
+        "vatel-ch",
+        "formacomm-ch"
       ]
     },
     {

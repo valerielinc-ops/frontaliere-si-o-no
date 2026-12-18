@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "lu-car-long-format-21648",
+      "sourceKey": "LU",
+      "sourceRecordId": "car-long-format-21648",
+      "canton": "Lucerna",
+      "platePrefix": "LU",
+      "plateNumber": "21648",
+      "normalizedPlate": "LU21648",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 800,
+      "closedAt": "2026-12-18T05:19:07.260Z",
+      "officialAuctionUrl": "https://strassenverkehrsamt.lu.ch/strassenverkehr/fahrzeug/kontrollschilderboerse_wunschkontrollschild",
+      "officialDetailUrl": "https://strassenverkehrsamt.lu.ch/downloads/strassenverkehrsamt/kontrollschilder/wunschschilder.pdf",
+      "sourceFetchedAt": "2026-12-18T05:19:07.260Z",
+      "lastVerifiedAt": "2026-12-18T05:19:07.260Z",
+      "firstSeenAt": "2026-09-15T06:51:11.846Z",
+      "lastSeenAt": "2026-12-18T05:19:07.260Z",
+      "sourceCategory": "fixed-price-long-format",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "2cfa14e9f18b"
+    }
+  ]
+}

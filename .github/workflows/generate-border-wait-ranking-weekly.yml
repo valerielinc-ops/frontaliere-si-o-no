@@ -105,7 +105,8 @@ jobs:
           fi
           git commit -m "🛂 Weekly border-wait ranking digest refresh"
           bash scripts/lib/git-push-with-retry.sh \
-            --regenerate-cmd "npx --no-install tsx scripts/generate-border-wait-ranking-article.mjs && node scripts/lib/git-add-resolved.mjs public/data/border-wait-ranking.json services/locales/blog-body/it/classifica-dogane-ticino.ts services/locales/blog-body/en/classifica-dogane-ticino.ts services/locales/blog-body/de/classifica-dogane-ticino.ts services/locales/blog-body/fr/classifica-dogane-ticino.ts"
+            --regenerate-cmd "npx --no-install tsx scripts/generate-border-wait-ranking-article.mjs && node scripts/lib/git-add-resolved.mjs public/data/border-wait-ranking.json services/locales/blog-body/it/classifica-dogane-ticino.ts services/locales/blog-body/en/classifica-dogane-ticino.ts services/locales/blog-body/de/classifica-dogane-ticino.ts services/locales/blog-body/fr/classifica-dogane-ticino.ts" \
+            --regenerate-after-rebase
           echo "has_changes=true" >> "$GITHUB_OUTPUT"
 
       - name: Record self-driven deploy handoff

@@ -531,10 +531,18 @@ const PORTAL_REPORT_MODES = new Set(['submit', 'dry_run']);
  * from Remote Config (GITHUB_PAT; no new secret). The child sees only the two candidate-free marker files.
  * Resolves with the child's exit code; its output goes through the log masker.
  */
-export function runPortalStopReporter({ stopReportFile, portalPassFile, runUrl, rcEnv = {}, env = process.env,
+export function runPortalStopReporter({ stopReportFile, portalPassFile, runUrl, orderId = '', round = 0, rcEnv = {}, env = process.env,
   repoRoot = REPO_ROOT, write = () => {}, timeoutMs = PORTAL_REPORT_TIMEOUT_MS, spawnImpl = spawn }) {
   return new Promise((resolve, reject) => {
-    const childEnv = { ...env, GH_REPO: env.GH_REPO || SITE_REPOSITORY, STOP_REPORT: stopReportFile, PORTAL_PASS: portalPassFile, RUN_URL: runUrl };
+    const childEnv = {
+      ...env,
+      GH_REPO: env.GH_REPO || SITE_REPOSITORY,
+      STOP_REPORT: stopReportFile,
+      PORTAL_PASS: portalPassFile,
+      RUN_URL: runUrl,
+      ...(orderId ? { ORDER_ID: orderId } : {}),
+      ...(Number.isSafeInteger(round) && round > 0 ? { ROUND: String(round) } : {}),
+    };
     const token = rcEnv.GITHUB_PAT || env.GITHUB_PAT;
     if (token) childEnv.GH_TOKEN = token;
     const child = spawnImpl(process.execPath, [path.join(repoRoot, 'scripts', 'assisted-application', 'report-portal-stop.mjs')],
@@ -555,7 +563,7 @@ export function runPortalStopReporter({ stopReportFile, portalPassFile, runUrl, 
  * invented). Any failure is logged and swallowed, like `continue-on-error`: it never blocks the queue.
  * The run reference is opaque (runner id and start time): no URL, host name or path of this Mac.
  */
-export async function reportPortalOutcomeFromRunDir({ runDir, mode, runnerId = 'swiss-runner', startedAt, report = runPortalStopReporter,
+export async function reportPortalOutcomeFromRunDir({ runDir, mode, runnerId = 'swiss-runner', startedAt, orderId = '', round = 0, report = runPortalStopReporter,
   write = () => {}, rcEnv = {}, env = process.env, repoRoot = REPO_ROOT }) {
   if (!PORTAL_REPORT_MODES.has(mode)) return { reported: false, reason: 'mode_not_reported' };
   const stopReportFile = path.join(runDir, 'portal-stop.json');
@@ -565,7 +573,7 @@ export async function reportPortalOutcomeFromRunDir({ runDir, mode, runnerId = '
   if (!hasStop && !hasPass) return { reported: false, reason: 'no_marker' };
   const runUrl = `swiss-runner:${String(runnerId).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64) || 'unknown'}@${new Date(Number(startedAt) || Date.now()).toISOString()}`;
   try {
-    const code = await report({ stopReportFile, portalPassFile, runUrl, rcEnv, env, repoRoot, write });
+    const code = await report({ stopReportFile, portalPassFile, runUrl, orderId, round, rcEnv, env, repoRoot, write });
     if (code !== undefined && code !== null && code !== 0) {
       write(`swiss-runner portal report failed exit=${code}\n`);
       return { reported: false, reason: 'reporter_failed' };
@@ -634,7 +642,8 @@ export async function runAgentLocally({ db, leased, startedAt, runnerId = 'swiss
     });
     masker.flush();
     // The workflow's «Open the fix issue for a portal stop» step (if: always()): before runDir is removed.
-    await reportPortalOutcomeFromRunDir({ runDir, mode: leased.mode, runnerId, startedAt, report: reportPortal, write: (text) => masker.push(text), rcEnv, env, repoRoot });
+    await reportPortalOutcomeFromRunDir({ runDir, mode: leased.mode, runnerId, startedAt,
+      orderId: leased.orderId, round: leased.round, report: reportPortal, write: (text) => masker.push(text), rcEnv, env, repoRoot });
     masker.flush();
     write(`swiss-runner agent exit order=${leased.orderId} code=${exit.code ?? 'none'}${exit.timedOut ? ' timeout' : ''}${exit.aborted ? ` stopped:${exit.aborted}` : ''}\n`);
     if (exit.code === 0 && !exit.timedOut && !exit.aborted) return { status: 'done', exitCode: 0, code: null };

@@ -1,0 +1,27 @@
+{
+  "companyKey": "issworld-com-6",
+  "companyName": "ISS Facility Services AG",
+  "companyHost": "jobs.issworld.com",
+  "verifiedEmployerDomain": "issworld.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://jobs.issworld.com/search/?createNewAlert=false"
+  ],
+  "detailTemplate": "/job/*/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 20,
+  "sampleTitles": [
+    "PTP Accountant",
+    "Faglært kok med passion for økologi, bæredygtighed og gastronomi søges til kunde i Hellerup",
+    "Vi søger en fleksibel afløser til vores kunde i Korsør",
+    "Vil du være med til at sikre en velfungerende hverdag? Bliv ejendomsfunktionær hos ISS",
+    "Ejendomsfunktionær søges til en alsidig hverdag med ansvar og spændende opgaver"
+  ],
+  "canton": "BS",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-18T12:22:16.405Z",
+  "candidateKey": "iss-facility-services@basel"
+}

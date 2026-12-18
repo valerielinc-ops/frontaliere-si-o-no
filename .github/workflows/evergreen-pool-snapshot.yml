@@ -87,7 +87,8 @@ jobs:
             git add data/evergreen-pool-history.json
             git commit -m "🌲 Evergreen pool history snapshot $(date -u +%Y-%m-%d)"
             bash scripts/lib/git-push-with-retry.sh \
-              --regenerate-cmd "node scripts/evergreen-pool-history-snapshot.mjs --in=/tmp/pool.json --history=data/evergreen-pool-history.json --summary-out=/tmp/pool-summary.md && git add data/evergreen-pool-history.json"
+              --regenerate-cmd "node scripts/evergreen-pool-consumption.mjs --json > /tmp/pool.json && node scripts/evergreen-pool-history-snapshot.mjs --in=/tmp/pool.json --history=data/evergreen-pool-history.json --summary-out=/tmp/pool-summary.md && git add data/evergreen-pool-history.json" \
+              --regenerate-after-rebase
           else
             echo "No snapshot changes to commit"
           fi

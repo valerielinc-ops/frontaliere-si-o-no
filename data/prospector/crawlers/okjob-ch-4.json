@@ -1,0 +1,27 @@
+{
+  "companyKey": "okjob-ch-4",
+  "companyName": "OK Job AG, Zweigniederlassung Basel",
+  "companyHost": "okjob.ch",
+  "verifiedEmployerDomain": "okjob.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.okjob.ch/offres-demplois/"
+  ],
+  "detailTemplate": "/de/jobangebote/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 10,
+  "sampleTitles": [
+    "18.12.2026 / 43839 Bâle / Fixe Fleischfachmann / Fleischfachfrau Zerlegerei (m/w/d) 100% OK JOB SA ist ein 2012 gegründetes Schweizer Personal- und Zeitarbeitsu",
+    "18.12.2026 / 43880 Bâle / Fixe Fachfrau / Fachmann Gesundheit EFZ 100 % OK JOB SA ist ein 2012 gegründetes Schweizer Personal- und Zeitarbeitsunternehmen. Zerti",
+    "18.12.2026 / 43881 Bâle / Fixe Dipl. Pflegefachperson HF/FH 90 - 100 % OK JOB SA ist ein 2012 gegründetes Schweizer Personal- und Zeitarbeitsunternehmen. Zertif",
+    "18.12.2026 / 43883 Bâle / Fixe Fachfrau / Fachmann Gesundheit EFZ Spitex 40 - 80% OK JOB SA ist ein 2012 gegründetes Schweizer Personal- und Zeitarbeitsunterneh",
+    "18.12.2026 / 43849 Berne / Temporaire Maurer*in 80-100% (m/w/d) Du packst gerne mit an, arbeitest gerne im Freien und hast Freude daran, Bauwerke entstehen zu l"
+  ],
+  "canton": "BS",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-18T12:22:42.175Z",
+  "candidateKey": "ok-job-zweigniederlassung-basel@basel"
+}

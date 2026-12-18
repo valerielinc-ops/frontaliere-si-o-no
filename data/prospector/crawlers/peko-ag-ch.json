@@ -1,0 +1,27 @@
+{
+  "companyKey": "peko-ag-ch",
+  "companyName": "Peko AG",
+  "companyHost": "peko-ag.ch",
+  "verifiedEmployerDomain": "peko-ag.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.peko-ag.ch/stellen"
+  ],
+  "detailTemplate": "/stellen/mechaniker/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 6,
+  "sampleTitles": [
+    "Mehr erfahren",
+    "Mehr erfahren",
+    "Mehr erfahren",
+    "Mehr erfahren",
+    "Mehr erfahren"
+  ],
+  "canton": "BS",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-18T12:22:32.643Z",
+  "candidateKey": "peko@bad-zurzach"
+}

@@ -435,6 +435,32 @@ async function observeCookieBanner(root, blockedLocator = null) {
 
 const isClickIntercepted = (err) => /intercepts pointer events|not receiving events|another element.*receives pointer events/i.test(String(err?.message || err));
 
+export function clickHitTest(node, coordinates) {
+  const top = document.elementFromPoint(coordinates.x, coordinates.y);
+  const root = node.getRootNode();
+  const shadowHost = root && root.host ? root.host : null;
+  const clickableAncestor = node.closest?.('button, a, [role="button"], [role="link"]');
+  const isTarget = top === node
+    || Boolean(top && node.contains(top))
+    || top === shadowHost
+    || top === clickableAncestor;
+  if (isTarget) return { ok: true };
+  if (!top) return { ok: false, obstacle: 'no element at its center' };
+  const interactive = 'input, button, select, textarea, a[href], [role="switch"], [role="checkbox"], [role="button"], [role="link"]';
+  let widget = null;
+  let ancestor = node.parentElement;
+  for (let depth = 0; ancestor && depth < 3; depth += 1, ancestor = ancestor.parentElement) {
+    const controls = ancestor.querySelectorAll(interactive);
+    if (ancestor.matches(interactive) || controls.length !== 1 || controls[0] !== node) break;
+    widget = ancestor;
+  }
+  if (widget?.contains(top)) return { ok: true, viaWidget: true };
+
+  const text = String(top.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  const identity = [top.tagName?.toLowerCase(), top.id ? `#${top.id}` : '', top.getAttribute?.('role') ? `[role="${top.getAttribute('role')}"]` : '', top.getAttribute?.('data-test-id') ? `[data-test-id="${top.getAttribute('data-test-id')}"]` : ''].filter(Boolean).join('');
+  return { ok: false, obstacle: `${identity || 'element'}${text ? ` "${text}"` : ''}` };
+}
+
 async function checkClickable(locator, { step, label }) {
   let box;
   try {
@@ -449,21 +475,7 @@ async function checkClickable(locator, { step, label }) {
   const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   let hit;
   try {
-    hit = await locator.evaluate((node, coordinates) => {
-      const top = document.elementFromPoint(coordinates.x, coordinates.y);
-      const root = node.getRootNode();
-      const shadowHost = root && root.host ? root.host : null;
-      const clickableAncestor = node.closest?.('button, a, [role="button"], [role="link"]');
-      const isTarget = top === node
-        || Boolean(top && node.contains(top))
-        || top === shadowHost
-        || top === clickableAncestor;
-      if (isTarget) return { ok: true };
-      if (!top) return { ok: false, obstacle: 'no element at its center' };
-      const text = String(top.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
-      const identity = [top.tagName?.toLowerCase(), top.id ? `#${top.id}` : '', top.getAttribute?.('role') ? `[role="${top.getAttribute('role')}"]` : '', top.getAttribute?.('data-test-id') ? `[data-test-id="${top.getAttribute('data-test-id')}"]` : ''].filter(Boolean).join('');
-      return { ok: false, obstacle: `${identity || 'element'}${text ? ` "${text}"` : ''}` };
-    }, point);
+    hit = await locator.evaluate(clickHitTest, point);
   } catch (err) {
     throw new RobotError('selector-missing', `${label} could not be checked before clicking: ${err?.message || err}`, { step: step?.get?.() || '' });
   }
@@ -473,13 +485,13 @@ async function checkClickable(locator, { step, label }) {
 
 async function ensureClickable(page, locator, { step, snap, label, platform, recovery = { used: false }, allowInterstitialRecovery = true }) {
   const hit = await checkClickable(locator, { step, label });
-  if (hit?.ok) return;
+  if (hit?.ok) return hit;
 
   if (allowInterstitialRecovery && platform && !recovery.used) {
     recovery.used = true;
     await dismissKnownInterstitials({ page, platform, step, snap, timeout: DEFAULT_TIMEOUTS.optional, blockedLocator: locator });
     const retryHit = await checkClickable(locator, { step, label });
-    if (retryHit?.ok) return;
+    if (retryHit?.ok) return retryHit;
     await saveInterstitialDiagnostic(snap);
     throw new RobotError(
       'interstitial-unknown',
@@ -498,17 +510,18 @@ async function ensureClickable(page, locator, { step, snap, label, platform, rec
 
 export async function clickChecked(page, locator, { step, snap, label = 'control', platform, allowInterstitialRecovery = true }) {
   const recovery = { used: !allowInterstitialRecovery };
-  await ensureClickable(page, locator, { step, snap, label, platform, recovery, allowInterstitialRecovery });
+  const click = (hit) => hit.viaWidget ? locator.click({ force: true }) : locator.click();
+  const hit = await ensureClickable(page, locator, { step, snap, label, platform, recovery, allowInterstitialRecovery });
   try {
-    await locator.click();
+    await click(hit);
   } catch (err) {
     let retryIntercepted = false;
     if (isClickIntercepted(err) && platform && !recovery.used) {
       recovery.used = true;
       await dismissKnownInterstitials({ page, platform, step, snap, timeout: DEFAULT_TIMEOUTS.optional, blockedLocator: locator });
-      await ensureClickable(page, locator, { step, snap, label, platform, recovery, allowInterstitialRecovery });
+      const retryHit = await ensureClickable(page, locator, { step, snap, label, platform, recovery, allowInterstitialRecovery });
       try {
-        await locator.click();
+        await click(retryHit);
         return;
       } catch (retryErr) {
         if (!isClickIntercepted(retryErr)) throw retryErr;
@@ -530,13 +543,14 @@ export async function clickChecked(page, locator, { step, snap, label = 'control
  * verify that the editor contains the exact queued caption before publishing.
  */
 export async function typeCaption(page, editor, caption, { human, clear = false, platform, step = null, snap = async () => {} } = {}) {
+  const endsWithHashtag = /(?:^|\s)#[\p{L}\p{N}_]+$/u.test(String(caption));
   if (platform === 'tiktok') {
     try {
       await editor.fill(String(caption));
     } catch {
       throw new RobotError('selector-missing', 'the TikTok caption editor could not be filled', { step: 'caption' });
     }
-    if (/(?:^|\s)#[\p{L}\p{N}_]+$/u.test(String(caption))) {
+    if (endsWithHashtag) {
       await page.keyboard.press('Escape');
     }
   } else {
@@ -558,6 +572,21 @@ export async function typeCaption(page, editor, caption, { human, clear = false,
     for (let i = 0; i < lines.length; i++) {
       if (lines[i]) await page.keyboard.type(lines[i], { delay: human.typeDelay() });
       if (i < lines.length - 1) await page.keyboard.press('Enter');
+    }
+    if (platform === 'instagram' && endsWithHashtag) {
+      await page.keyboard.type(' ');
+      // a suggestion row reads «#tag 104.474 post»; its text content can join the two lines («#tag353 post»)
+      const suggestions = page.getByText(/^#[\p{L}\p{N}_]+\s*[\d.,'\s]*\d\s*(?:[kKmM]\s*)?posts?$/iu);
+      if (await findFirst([suggestions], { timeout: 0 })) {
+        const dialog = page.getByRole('dialog');
+        const heading = await findFirst([
+          dialog.getByText(/^(?:Nuovo reel|New reel)$/i),
+          // A header that contains Share or Close is not a safe click target.
+          dialog.locator('header:not(:has(button, a[href], [role="button"], [role="link"], [tabindex]))'),
+        ], { timeout: 0, unique: true });
+        // If the title cannot be clicked, the next guarded action still checks for overlays.
+        if (heading) await heading.click({ timeout: DEFAULT_TIMEOUTS.optional }).catch(() => {});
+      }
     }
   }
   let written;

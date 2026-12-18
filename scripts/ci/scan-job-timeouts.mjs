@@ -462,6 +462,65 @@ function ghRead(args, { allowFailure = true, warnOnFailure = false } = {}) {
   }
 }
 
+/** Primo blocco HTTP di `gh api --include`; il body raw può contenere righe simili a uno status. */
+function includedApiResponse(output) {
+  const text = String(output ?? '');
+  const status = /^HTTP\/\S+[ \t]+(\d{3})\b[^\r\n]*\r?\n/.exec(text);
+  if (!status) return null;
+  const headersStart = status[0].length;
+  const separator = text.slice(headersStart).match(/\r?\n\r?\n/);
+  if (separator?.index === undefined) return null;
+  const bodyStart = headersStart + separator.index + separator[0].length;
+  return {
+    status: Number(status[1]),
+    body: text.slice(bodyStart),
+  };
+}
+
+/**
+ * Legge un endpoint API conservando lo status HTTP. `ghRead` appiattisce gli
+ * errori a `null`, mentre il resolver deve distinguere un 404 reale del file
+ * workflow da 403, 5xx o risposte malformate, che restano fail-closed.
+ */
+function ghReadWithStatus(args) {
+  const includeArgs = args[0] === 'api' ? ['api', '--include', ...args.slice(1)] : args;
+  let output;
+  try {
+    output = withTransientGithubApiRetry(() => {
+      try {
+        return execFileSync('gh', includeArgs, {
+          encoding: 'utf8',
+          maxBuffer: 50 * 1024 * 1024,
+          stdio: ['ignore', 'pipe', 'pipe'],
+        });
+      } catch (error) {
+        const response = includedApiResponse(error?.stdout);
+        if (response) {
+          // Keep the actual HTTP status available to the bounded retry policy;
+          // 403 rate-limit responses are retried from their response message.
+          error.status = response.status;
+          if (response.body) error.message = `${error.message}\n${response.body}`;
+        }
+        throw error;
+      }
+    }, {
+      onRetry: ({ attempt, maxRetries, delayMs }) => console.warn(
+        `[scan-job-timeouts] GitHub workflow read transient failure — retry ${attempt}/${maxRetries} in ${delayMs}ms`,
+      ),
+    });
+  } catch (error) {
+    const response = includedApiResponse(error?.stdout);
+    if (response?.status === 404) return response;
+    const status = response?.status ?? Number(error?.status ?? error?.statusCode);
+    console.warn(
+      `[scan-job-timeouts] workflow su main non leggibile${Number.isFinite(status) ? ` (HTTP ${status})` : ''}; `
+        + 'la risoluzione resta fail-closed.',
+    );
+    return null;
+  }
+  return includedApiResponse(output);
+}
+
 function ghJson(path, { allowFailure = true } = {}) {
   const out = ghRead(['api', path], { allowFailure });
   if (!out) return null;
@@ -1693,8 +1752,9 @@ const ORIGIN_RUNS_CAP = 30;
 /**
  * Per `decideScopedTimeoutResolution`: le run citate dal body e dai commenti di ricorrenza
  * (quelle che hanno aperto o rinnovato la issue), lo stato del loro ramo e se il file del
- * workflow su `main` dichiara l'evento. Ogni lettura che fallisce → `declaresEvent: null` o
- * nessuna run d'origine: la decisione resta `keep`.
+ * workflow su `main` dichiara l'evento. Un 404 confermato del workflow su `main` vale come
+ * evento assente solo se tutte le run d'origine arrivano da branch settled; ogni altro errore
+ * di lettura → `declaresEvent: null` o nessuna run d'origine: la decisione resta `keep`.
  */
 function readOriginSettlement({ event, body, comments }) {
   const text = [body, ...comments.filter((c) => !String(c?.body ?? '').includes(RESOLVE_EVIDENCE_MARKER)).map((c) => c?.body)]
@@ -1717,8 +1777,23 @@ function readOriginSettlement({ event, body, comments }) {
     });
   }
   if (!workflowPath || !/^\.github\/workflows\/[\w.-]+\.ya?ml$/.test(workflowPath)) return null;
-  const file = ghRead(['api', '-H', 'Accept: application/vnd.github.raw', repoPath(`contents/${workflowPath}?ref=${RECURRENCE_GATE_BRANCH}`)]);
-  return { originRuns, declaresEvent: file ? workflowDeclaresEvent(file, event) : null };
+  const file = ghReadWithStatus([
+    'api',
+    '-H',
+    'Accept: application/vnd.github.raw',
+    repoPath(`contents/${workflowPath}?ref=${RECURRENCE_GATE_BRANCH}`),
+  ]);
+  const originsSettled = originRuns.length > 0
+    && originRuns.every((run) => run.settled === 'closed' || run.settled === 'gone');
+  if (file?.status === 404) {
+    return { originRuns, declaresEvent: originsSettled ? false : null };
+  }
+  return {
+    originRuns,
+    declaresEvent: file?.status === 200 && typeof file.body === 'string'
+      ? workflowDeclaresEvent(file.body, event)
+      : null,
+  };
 }
 
 /**
