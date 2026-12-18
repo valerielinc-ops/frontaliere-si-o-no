@@ -1079,6 +1079,20 @@ describe('portal runner hardening (career-ops apply.md)', () => {
     expect(isVerifiedPostingEntry({ applyUrl: portalCareerUrl.replace('career74', 'career75'), postingUrl, postingRouteProof: proof })).toBe(false);
   });
 
+  it('accepts a matching JOB selector on a SuccessFactors module only', () => {
+    const postingUrl = 'https://jobs.example.test/job/Example-Role/123456/';
+    const moduleUrl = 'https://career2.successfactors.eu/career?company=fixture&career_job_req_id=42';
+    const postingRouteProof = { via: 'successfactors', applyUrl: moduleUrl, postingUrl };
+    const pageUrl = `${moduleUrl}&JOB=42`;
+
+    expect(isPostingRouteBound({ pageUrl, postingUrl, postingRouteProof })).toBe(true);
+    expect(isPostingRouteBound({
+      pageUrl: pageUrl.replace('/career?', '/portalcareer?'),
+      postingUrl,
+      postingRouteProof,
+    })).toBe(false);
+  });
+
   it('derives SuccessFactors route provenance for verified prospective redirects only when targeting a SF module', () => {
     const postingUrl = 'https://jobs.coopjobs.ch/posti-vacanti/example-role/17c583d6-0b9b-4ae5-942c-8798cd0ca234';
     const moduleUrl = 'https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=171248&jobPipeline=coop-internet';
