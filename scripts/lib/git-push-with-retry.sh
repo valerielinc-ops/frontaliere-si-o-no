@@ -4,7 +4,8 @@
 #
 # Usage:
 #   bash scripts/lib/git-push-with-retry.sh [--branch main] [--max-attempts 40] \
-#     [--regenerate-cmd "..."] [--in-place-resolver-cmd "..."] [--stash-dirty] \
+#     [--regenerate-cmd "..."] [--regenerate-after-rebase] \
+#     [--in-place-resolver-cmd "..."] [--stash-dirty] \
 #     [--soft-fail-exhausted]
 #
 # Examples:
@@ -55,6 +56,9 @@
 #          to re-stage produced files), and create a fresh commit reusing the
 #          original commit message (ORIG_HEAD).
 #       3. Else: abort the rebase and exit 1.
+#   - --regenerate-after-rebase opts in to rerunning --regenerate-cmd after a
+#     successful conflict-free rebase too. The generated commit is amended only
+#     when regeneration stages a changed result.
 #
 # Caller contract:
 #   - Caller must have already configured `git config user.email/user.name`,
@@ -150,6 +154,7 @@ BRANCH="main"
 # caller timeout that isn't already attempt-count-bound (10min).
 MAX_ATTEMPTS=40
 REGENERATE_CMD=""
+REGENERATE_AFTER_REBASE=""
 IN_PLACE_RESOLVER_CMD=""
 STASH_DIRTY=""
 SOFT_FAIL_EXHAUSTED=""
@@ -160,12 +165,24 @@ while [ $# -gt 0 ]; do
     --branch) BRANCH="$2"; shift 2 ;;
     --max-attempts) MAX_ATTEMPTS="$2"; shift 2 ;;
     --regenerate-cmd) REGENERATE_CMD="$2"; shift 2 ;;
+    --regenerate-after-rebase) REGENERATE_AFTER_REBASE="1"; shift 1 ;;
     --in-place-resolver-cmd) IN_PLACE_RESOLVER_CMD="$2"; shift 2 ;;
     --stash-dirty) STASH_DIRTY="1"; shift 1 ;;
     --soft-fail-exhausted) SOFT_FAIL_EXHAUSTED="1"; shift 1 ;;
     *) echo "::error::Unknown arg: $1"; exit 2 ;;
   esac
 done
+
+if [ -n "$REGENERATE_AFTER_REBASE" ]; then
+  if [ -z "$REGENERATE_CMD" ]; then
+    echo "::error::--regenerate-after-rebase requires --regenerate-cmd"
+    exit 2
+  fi
+  if [ -n "$IN_PLACE_RESOLVER_CMD" ] || [ -n "$STASH_DIRTY" ]; then
+    echo "::error::--regenerate-after-rebase cannot be combined with --in-place-resolver-cmd or --stash-dirty"
+    exit 2
+  fi
+fi
 
 # Direct pushes to this repo's `main` must authenticate as GITHUB_PAT or
 # APP_TOKEN (ruleset bypass identities). Falling back to the ambient
@@ -646,6 +663,14 @@ until push_head; do
         restore_stashed_wip || exit 1
       fi
       exit 1
+    fi
+  elif [ -n "$REGENERATE_AFTER_REBASE" ]; then
+    echo "Rebase succeeded cleanly; regenerating data on top of new base via: $REGENERATE_CMD"
+    run_regenerate_with_retry
+    if ! git diff --cached --quiet; then
+      git commit --amend --no-edit
+    else
+      echo "No changes after regeneration; keeping the rebased commit."
     fi
   elif [ "$stashed" = "1" ]; then
     # Rebase succeeded cleanly — restore the leftover state for later steps.
