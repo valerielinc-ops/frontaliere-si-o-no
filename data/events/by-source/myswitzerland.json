@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-17T12:14:50.384Z",
+  "assembledAt": "2026-12-18T11:58:04.949Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -164389,7 +164389,6 @@
       },
       "startDate": "2027-03-13",
       "endDate": "2027-03-13",
-      "startTime": "19:00",
       "category": "Event",
       "venue": "Neuchâtel",
       "comune": "Neuchâtel",
@@ -184387,7 +184386,6 @@
       },
       "startDate": "2027-02-03",
       "endDate": "2027-02-03",
-      "startTime": "19:00",
       "category": "Event",
       "venue": "Neuchâtel",
       "comune": "Neuchâtel",
@@ -290159,6 +290157,416 @@
         "name": "James Rose"
       },
       "sourceDescriptionHash": "0d71be38492b774aa5b729e9fddd43ea65072d57fe3643b4ae8089b7c5f01f18"
+    },
+    {
+      "id": "myswitzerland:8b3fa9f7e7b840cc9a05a81df2a5435d",
+      "title": "Adrien Jutard",
+      "titleByLocale": {
+        "it": "Adrien Jutard",
+        "en": "Adrien Jutard",
+        "de": "Adrien Jutard",
+        "fr": "Adrien Jutard"
+      },
+      "startDate": "2026-11-14",
+      "endDate": "2026-12-20",
+      "category": "Event",
+      "venue": "Séprais",
+      "comune": "Boécourt",
+      "canton": "JU",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/adrien-jutard/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3653635,
+        "lng": 7.2270023
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "aac96b483aa609b37397eebc0cf298e3265c8d3014de5c78cfa2e273a0d6e87b"
+    },
+    {
+      "id": "myswitzerland:8b2423cf9a4b4ec19421ba9304198002",
+      "title": "Sing! für dich und eine bessere Welt",
+      "titleByLocale": {
+        "it": "Sing! für dich und eine bessere Welt",
+        "en": "Sing! für dich und eine bessere Welt",
+        "de": "Sing! für dich und eine bessere Welt",
+        "fr": "Sing! für dich und eine bessere Welt"
+      },
+      "startDate": "2027-08-24",
+      "endDate": "2027-08-24",
+      "category": "Event",
+      "venue": "Langendorf",
+      "comune": "Langendorf",
+      "canton": "SO",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/sing-fuer-dich-und-eine-bessere-welt-7/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2212819,
+        "lng": 7.517645
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a87f2bd262e86b009690349f6ce7d921c269c5d911cb5c7dece55b6ec401c95b"
+    },
+    {
+      "id": "myswitzerland:8a5e7a7b0c284cae9881917103d72124",
+      "title": "Fondation P. Gianadda : Orchestre de Chambre de Lausanne [EN]",
+      "titleByLocale": {
+        "it": "Fondation P. Gianadda : Orchestre de Chambre de Lausanne [EN]",
+        "en": "Fondation P. Gianadda : Orchestre de Chambre de Lausanne [EN]",
+        "de": "Fondation P. Gianadda : Orchestre de Chambre de Lausanne [DE]",
+        "fr": "Fondation P. Gianadda : Orchestre de Chambre de Lausanne"
+      },
+      "startDate": "2027-01-07",
+      "endDate": "2027-01-07",
+      "category": "Event",
+      "venue": "Martigny",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/fondation-p-gianadda-orchestre-de-chambre-de-lausanne-en/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.0951546,
+        "lng": 7.070821
+      },
+      "recurring": false,
+      "performer": {
+        "@type": "PerformingGroup",
+        "name": "Lausanne Chamber Orchestra"
+      },
+      "sourceDescriptionHash": "58e7e8d3a1963bd2bd48730d412f571e438acb0b5004b29e854e7d21550f9c2f"
+    },
+    {
+      "id": "myswitzerland:8a071146f3624d63a7f435e423c3c780",
+      "title": "Esposizione dell'avvento 2026",
+      "titleByLocale": {
+        "it": "Esposizione dell'avvento 2026",
+        "en": "Advent Exhibition 2026",
+        "de": "Adventsausstellung 2026",
+        "fr": "Exposition de l'Avent 2026"
+      },
+      "startDate": "2026-12-11",
+      "endDate": "2027-01-07",
+      "category": "Event",
+      "venue": "Chiasso",
+      "comune": "Chiasso",
+      "canton": "TI",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/esposizione-dellavvento-2026/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 45.8369328,
+        "lng": 9.0267711
+      },
+      "recurring": true,
+      "italianFrontierComuni": [
+        "Maslianico",
+        "Ronago",
+        "San Fermo della Battaglia",
+        "Cernobbio",
+        "Colverde"
+      ],
+      "sourceDescriptionHash": "e20f5974f53ce3bcee79ec996e8fb16a0afa3f30a57b1d0bed3f07592467dd37"
+    },
+    {
+      "id": "myswitzerland:888332d511df4c10a135090190d50c82",
+      "title": "Buchstart",
+      "titleByLocale": {
+        "it": "Buchstart",
+        "en": "Buchstart",
+        "de": "Buchstart",
+        "fr": "Buchstart"
+      },
+      "startDate": "2027-05-19",
+      "endDate": "2027-05-19",
+      "category": "Event",
+      "venue": "Urdorf",
+      "comune": "Urdorf",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/buchstart-11/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3826029,
+        "lng": 8.4225597
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Verse"
+      },
+      "sourceDescriptionHash": "b9d499dac401d4dba94d57aa4f9179b90039b62542893f9228ee573d6426d0eb"
+    },
+    {
+      "id": "myswitzerland:88593dc6ef5c49d7aac644ede282cde5",
+      "title": "Festival Poestate 2027",
+      "titleByLocale": {
+        "it": "Festival Poestate 2027",
+        "en": "Festival Poestate 2027",
+        "de": "Festival Poestate 2027",
+        "fr": "Festival Poestate 2027"
+      },
+      "startDate": "2027-06-03",
+      "endDate": "2027-06-05",
+      "category": "Event",
+      "venue": "Lugano",
+      "comune": "Lugano",
+      "canton": "TI",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/festival-poestate-2027/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.0035659,
+        "lng": 8.9512612
+      },
+      "recurring": true,
+      "italianFrontierComuni": [
+        "Campione d'Italia",
+        "Brusimpiano",
+        "Alta Valle Intelvi",
+        "Valsolda",
+        "Lavena Ponte Tresa"
+      ],
+      "sourceDescriptionHash": "23a27c72b5006ec75ad3e4821d8c883d98298cd87f40cc6706b3da66261bce82"
+    },
+    {
+      "id": "myswitzerland:87dab91f81e44bd58ee1e13cdae17e3f",
+      "title": "HC Lugano vs SCRJ – National League",
+      "titleByLocale": {
+        "it": "HC Lugano vs SCRJ – National League",
+        "en": "HC Lugano vs SCRJ – National League",
+        "de": "HC Lugano vs SCRJ – National League",
+        "fr": "HC Lugano vs SCRJ – National League"
+      },
+      "startDate": "2027-02-16",
+      "endDate": "2027-02-16",
+      "category": "Event",
+      "venue": "Porza",
+      "comune": "Lugano",
+      "canton": "TI",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/hc-lugano-vs-scrj-national-league/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.0267371,
+        "lng": 8.9637323
+      },
+      "recurring": false,
+      "italianFrontierComuni": [
+        "Valsolda",
+        "Campione d'Italia",
+        "Alta Valle Intelvi",
+        "Laino",
+        "Brusimpiano"
+      ],
+      "sourceDescriptionHash": "6240e38a1d57d0d4d18231d8ad582b3980b56b2d80ecfe9d05f9ebec236d7fd4"
+    },
+    {
+      "id": "myswitzerland:87d3ccafc80548c8afa9b57a967e63f2",
+      "title": "Kräuterwanderung/Workshop: Wiese, Wald und Wunder",
+      "titleByLocale": {
+        "it": "Kräuterwanderung/Workshop: Wiese, Wald und Wunder",
+        "en": "Kräuterwanderung/Workshop: Wiese, Wald und Wunder",
+        "de": "Kräuterwanderung/Workshop: Wiese, Wald und Wunder",
+        "fr": "Kräuterwanderung/Workshop: Wiese, Wald und Wunder"
+      },
+      "startDate": "2027-04-18",
+      "endDate": "2027-04-18",
+      "category": "Event",
+      "venue": "Bonaduz",
+      "comune": "Bonaduz",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/kraeuterwanderungworkshop-wiese-wald-und-wunder/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.811706,
+        "lng": 9.400014
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "978c5c191dc501a26b64996d974eb136c0833bbffc0d59a16649d8356900b252"
+    },
+    {
+      "id": "myswitzerland:87b2e6394a324326ba1603145d4c38d7",
+      "title": "ABBA Hits par Mystery Ensemble",
+      "titleByLocale": {
+        "it": "ABBA Hits par Mystery Ensemble",
+        "en": "ABBA Hits par Mystery Ensemble",
+        "de": "ABBA Hits par Mystery Ensemble",
+        "fr": "ABBA Hits par Mystery Ensemble"
+      },
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-18",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/abba-hits-par-mystery-ensemble-2/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5204414,
+        "lng": 6.6249239
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c37d8c1f472d179bd5f7ad6f9a8928f1938caec8ab22a9db217aa91d507f3af2"
+    },
+    {
+      "id": "myswitzerland:87a31300998d49388e8b31980e64e856",
+      "title": "16GB: TISCHTENNISPLATTEN-POLITIK",
+      "titleByLocale": {
+        "it": "16GB: TISCHTENNISPLATTEN-POLITIK",
+        "en": "16GB: TISCHTENNISPLATTEN-POLITIK",
+        "de": "16GB: TISCHTENNISPLATTEN-POLITIK",
+        "fr": "16GB: TISCHTENNISPLATTEN-POLITIK"
+      },
+      "startDate": "2027-01-13",
+      "endDate": "2027-01-14",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/16gb-tischtennisplatten-politik/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3887004,
+        "lng": 8.5191296
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "fc468ad03ea01e9d6585a59cb873ba816685b65485547af1801d36f51f4f56af"
+    },
+    {
+      "id": "myswitzerland:877a67c8aa904cd59a8eb7423ce0cd7a",
+      "title": "Weihnachtszauber Malbun",
+      "titleByLocale": {
+        "it": "Weihnachtszauber Malbun",
+        "en": "Weihnachtszauber Malbun",
+        "de": "Weihnachtszauber Malbun",
+        "fr": "Weihnachtszauber Malbun"
+      },
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-19",
+      "category": "Event",
+      "venue": "Triesenberg-Malbun",
+      "canton": "",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/weihnachtszauber-malbun/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1009815,
+        "lng": 9.6102808
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e1f1f9649ec73c5c9e017c1ce2c011f75cc89a2d02e4d4ed1f4873e6ef68e2f6"
+    },
+    {
+      "id": "myswitzerland:877349e07a1b444da18f49af69b58fb7",
+      "title": "La Nuit de la Chauves-souris",
+      "titleByLocale": {
+        "it": "La Nuit de la Chauves-souris",
+        "en": "La Nuit de la Chauves-souris",
+        "de": "La Nuit de la Chauves-souris",
+        "fr": "La Nuit de la Chauve-souris"
+      },
+      "startDate": "2027-08-28",
+      "endDate": "2027-08-28",
+      "category": "Event",
+      "venue": "Châtel-St-Denis",
+      "comune": "Châtel-Saint-Denis",
+      "canton": "FR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/la-nuit-de-la-chauves-souris/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.526766,
+        "lng": 6.9003155
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ba09d31c137fc54a9c10910da6af73b7ab4c7f6f946c6f3bd65ec44e9a28f494"
+    },
+    {
+      "id": "myswitzerland:86df15afea6a46ab90f900c045d1394a",
+      "title": "Botanical walking tour (in German)",
+      "titleByLocale": {
+        "it": "Botanical walking tour (in German)",
+        "en": "Botanical walking tour (in German)",
+        "de": "Botanischer Rundgang",
+        "fr": "Balade botanique (en allemand)"
+      },
+      "startDate": "2027-02-20",
+      "endDate": "2027-04-24",
+      "category": "Event",
+      "venue": "Riehen",
+      "comune": "Riehen",
+      "canton": "BS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/botanical-walking-tour-in-german/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.587166,
+        "lng": 7.6508354
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "4bc5b803424cad716f61f5eb286a8d8272f3286975c1ef778d6eca55310e49e0"
+    },
+    {
+      "id": "myswitzerland:86cb487d2b91423ea68b7fc42ff34c0a",
+      "title": "Der fliegende Teppich: Sardinien",
+      "titleByLocale": {
+        "it": "Der fliegende Teppich: Sardinien",
+        "en": "Der fliegende Teppich: Sardinien",
+        "de": "Der fliegende Teppich: Sardinien",
+        "fr": "Der fliegende Teppich: Sardinien"
+      },
+      "startDate": "2027-03-22",
+      "endDate": "2027-03-22",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/der-fliegende-teppich-sardinien/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3882752,
+        "lng": 8.5534552
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "LesungSarah SpaleMusikDodo HugEfisio ContiniMichele SicilianoKonzeptKlaus HemmerleTechnikFelix KellerBrian Lee"
+        },
+        {
+          "name": "Sänger Efisio Contini"
+        }
+      ],
+      "sourceDescriptionHash": "784e95b1277fdbb4d3576f3df65cf9a096cbfff374f232956b182b48ef10f302"
+    },
+    {
+      "id": "myswitzerland:86758728c9974cc8b7e75be4f0a86be9",
+      "title": "Lausanne 2027 - Free Skating - Men",
+      "titleByLocale": {
+        "it": "Lausanne 2027 - Free Skating - Men",
+        "en": "Lausanne 2027 - Free Skating - Men",
+        "de": "Lausanne 2027 - Free Skating - Men",
+        "fr": "Lausanne 2027 - Free Skating - Men"
+      },
+      "startDate": "2027-01-30",
+      "endDate": "2027-01-30",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/lausanne-2027-free-skating-men/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.52879,
+        "lng": 6.6003676
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4a1974d408426fcb3ecc522597eb13da05ea78e68699889f41a5492a9e03ff71"
     }
   ]
 }
