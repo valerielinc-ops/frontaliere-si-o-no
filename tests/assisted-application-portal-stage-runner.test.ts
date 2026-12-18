@@ -60,6 +60,7 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
   state.snapshot = source || initial;
   const buttonTransitions = options.buttonTransitions || {};
   let workdayGuardArgument: any = null;
+  let selectedFrame: any = null;
   const exposedBindings = new Map<string, (source: any, receipt: any) => unknown>();
   const dispatchWorkdayAcknowledgement = async () => {
     const argument = workdayGuardArgument;
@@ -67,7 +68,7 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
     workdayGuardArgument = null;
     const callback = exposedBindings.get('__frontaliereWorkdayStepDispatchAckV1');
     if (!callback || options.acknowledgeWorkdayDispatch === false) return;
-    const source = { page, frame: page };
+    const source = { page, frame: selectedFrame || page };
     const receipt = {
       token: argument.token,
       secret: argument.acknowledgementSecret,
@@ -77,6 +78,7 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
       formId: argument.expectedFormId,
       formInstance: argument.expectedFormInstance,
       url: argument.expectedUrl,
+      frameUrl: argument.expectedFrameUrl,
       dispatchCount: 1,
     };
     const accepted = await callback(source, receipt);
@@ -93,7 +95,7 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
   const click = vi.fn(async () => { expect(guard).toHaveBeenCalledTimes(1); state.snapshot = options.receiptSnapshot || receipt; });
   const openClick = vi.fn(async () => { expect(guard).not.toHaveBeenCalled(); state.snapshot = initial; options.onOpenClick?.(); });
   const page: any = {
-    url: () => options.pageUrl?.() || state.snapshot.url, title: async () => state.snapshot.title || title, frames: () => [page], mainFrame: () => page,
+    url: () => options.pageUrl?.() || state.snapshot.url, title: async () => state.snapshot.title || title, frames: () => [selectedFrame || page], mainFrame: () => page,
     exposeBinding: async (name: string, callback: (source: any, receipt: any) => unknown) => { exposedBindings.set(name, callback); },
     goto: vi.fn(async (url: string) => {
       if (url === (options.applyTarget || options.applyUrl) && options.applySnapshot) state.snapshot = options.applySnapshot;
@@ -150,7 +152,7 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
       };
       return {
         evaluate: async (fn: Function, argument: any) => fn.name === 'armWorkdayStepDispatchGuardInPage'
-          ? (workdayGuardArgument = argument, { ok: true })
+          ? (workdayGuardArgument = argument, options.onWorkdayDispatchGuardArmed?.(argument), { ok: true })
           : { ok: true, contractJson: JSON.stringify(argument) },
         click: clickControl,
         count: async () => [...(state.snapshot.buttons || []), ...(state.snapshot.links || []), ...(state.snapshot.fields || [])]
@@ -176,6 +178,10 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
       };
     },
   };
+  selectedFrame = Object.create(page);
+  selectedFrame.url = () => typeof options.frameUrl === 'function'
+    ? options.frameUrl()
+    : options.frameUrl || state.snapshot.url;
   const browser = { newContext: async () => ({ route: async () => {}, waitForEvent: async () => null, newPage: async () => page, close: async () => {} }), close: async () => {}, version: () => '151' };
   const codex = vi.fn();
   const context = { applyUrl: options.applyUrl || source?.url || applyUrl, postingUrl: options.postingUrl, channelType: options.channelType,
@@ -884,8 +890,12 @@ describe('runner final guard across three application stages', () => {
       fields: [],
       buttons: [],
     };
+    const frameUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/application?step=1';
+    let dispatchUrls: { expectedUrl?: string; expectedFrameUrl?: string } | undefined;
     const f = fixture(firstStep, null, review, null, {
       applyUrl, postingUrl, channelType: 'workday', guardUrl: manualUrl,
+      frameUrl,
+      onWorkdayDispatchGuardArmed: (argument: { expectedUrl: string; expectedFrameUrl: string }) => { dispatchUrls = argument; },
       receiptSnapshot: received,
       job: { company: 'Richemont', title: 'Client Advisor' },
       buttonTransitions: {
@@ -898,6 +908,36 @@ describe('runner final guard across three application stages', () => {
     expect(result.event).toEqual({ type: 'submit_succeeded', channel: 'portal' });
     expect(f.guard).toHaveBeenCalledOnce();
     expect(f.click).toHaveBeenCalledOnce();
+    expect(f.openClick).not.toHaveBeenCalled();
+    expect(dispatchUrls).toMatchObject({ expectedUrl: manualUrl, expectedFrameUrl: frameUrl });
+  });
+
+  it('hands off without clicking when the selected Workday frame URL changes after guard arming', async () => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const applyUrl = `${postingUrl}/apply`;
+    const manualUrl = `${applyUrl}/applyManually`;
+    const firstStep = {
+      ...snapshot(manualUrl, 'Application details', [
+        { id: 'continue', text: 'Continue', formId: 'application', frame: 0, disabled: false },
+      ]),
+      fields: [
+        { id: 'first', label: 'Given Name(s)*', kind: 'text', inputType: 'text', formId: 'application', frame: 0 },
+        { id: 'email', label: 'Email Address*', kind: 'text', inputType: 'email', formId: 'application', frame: 0 },
+      ],
+    };
+    let frameUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/application?step=1';
+    const f = fixture(firstStep, null, review, null, {
+      applyUrl, postingUrl, channelType: 'workday', guardUrl: manualUrl,
+      frameUrl: () => frameUrl,
+      onWorkdayDispatchGuardArmed: () => { frameUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/application?step=other'; },
+      job: { company: 'Richemont', title: 'Client Advisor' },
+    });
+
+    const result = await f.run();
+
+    expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'portal_control_click_unresolved' });
+    expect(f.click).not.toHaveBeenCalled();
+    expect(f.guard).not.toHaveBeenCalled();
     expect(f.openClick).not.toHaveBeenCalled();
   });
 
