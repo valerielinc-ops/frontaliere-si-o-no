@@ -1360,6 +1360,7 @@ describe('runner final guard across three application stages', () => {
     it.each([
       { kind: 'portalcareer requisition', url: 'https://career5.successfactors.eu/portalcareer?career_job_req_id=4723' },
       { kind: 'careers tenant', url: 'https://career5.successfactors.eu/careers?company=OERLIKON' },
+      { kind: 'careers module with matching job selector', url: 'https://career5.successfactors.eu/careers?company=OERLIKON&career_job_req_id=4723&job=4723' },
     ])('does not follow the $kind continuation without route proof', async ({ url }) => {
       const f = continuationReplay(url);
 
@@ -1379,7 +1380,7 @@ describe('runner final guard across three application stages', () => {
       'careers?company=OERLIKON&jobid=4724',
       'careers?company=OERLIKON&JoB=4724',
       'careers?company=OERLIKON&career_job_req_id=4723&jobId=4723&JOBID=4724',
-      'careers?company=OERLIKON&career_job_req_id=4723&job=4723',
+      'portalcareer?career_job_req_id=4723&job=4723',
     ])('does not follow the continuation %s with an unproven vacancy selector', async (route) => {
       const continuation = `https://career5.successfactors.eu/${route}`;
       const f = continuationReplay(continuation, postingRouteProof);
@@ -1396,15 +1397,15 @@ describe('runner final guard across three application stages', () => {
     });
 
     it.each([
-      { kind: 'portalcareer requisition', url: 'https://career5.successfactors.eu/portalcareer?career_job_req_id=4723' },
-      { kind: 'careers tenant', url: 'https://career5.successfactors.eu/careers?company=OERLIKON' },
-    ])('follows the $kind continuation only with matching route proof', async ({ url }) => {
+      { kind: 'portalcareer requisition', url: 'https://career5.successfactors.eu/portalcareer?career_job_req_id=4723', opensModuleAfterContinuation: false },
+      { kind: 'careers tenant', url: 'https://career5.successfactors.eu/careers?company=OERLIKON', opensModuleAfterContinuation: true },
+      { kind: 'careers module with matching job selector', url: 'https://career5.successfactors.eu/careers?company=OERLIKON&career_job_req_id=4723&job=4723', opensModuleAfterContinuation: false },
+    ])('follows the $kind continuation only with matching route proof', async ({ url, opensModuleAfterContinuation }) => {
       const f = continuationReplay(url, postingRouteProof);
 
       const result = await f.run();
 
       expect(result.event).toMatchObject({ type: 'submit_handoff' });
-      const opensModuleAfterContinuation = url.includes('/careers?');
       expect(f.page.goto.mock.calls.map(([target]: [string]) => target))
         .toEqual(opensModuleAfterContinuation ? [postingUrl, moduleUrl] : [postingUrl]);
       expect(state.snapshot.url).toBe(opensModuleAfterContinuation ? moduleUrl : url);
