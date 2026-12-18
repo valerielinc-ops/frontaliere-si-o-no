@@ -64,11 +64,12 @@ export const SOURCE_MAX_CHARS = 11_000;
 const SITE_URL = 'https://frontaliereticino.ch';
 
 export class ExplainerScriptError extends Error {
-  /** @param {string} message @param {{ attempts?: object[] }} [detail] */
-  constructor(message, { attempts = [] } = {}) {
+  /** @param {string} message @param {{ attempts?: object[], superseded?: { slug: string, motivo: string }[] }} [detail] */
+  constructor(message, { attempts = [], superseded = [] } = {}) {
     super(message);
     this.name = 'ExplainerScriptError';
     this.attempts = attempts;
+    this.superseded = superseded;
   }
 }
 
@@ -604,7 +605,7 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
   const allAttempts = [];
   const budget = createCallBudget(maxModelCalls);
   let tried = 0;
-  let superseded = 0;
+  const superseded = [];
   for (const pick of candidates || []) {
     if (recent.has(pick.slug)) continue;
     if (tried >= maxArticles) break;
@@ -626,7 +627,7 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
         const why = `notizia scaduta: «${past[0].phrase}» (${past[0].date}, oggi è ${today})`;
         log(`⏭️  ${pick.slug}: ${why}`);
         allAttempts.push({ slug: pick.slug, round: 0, ok: false, superseded: true, errors: [why] });
-        superseded += 1;
+        superseded.push({ slug: pick.slug, motivo: why });
         continue; // a stale article does not use one of the three tries and costs no model call
       }
     }
@@ -637,21 +638,27 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
       result = await writeScriptForArticle({ pick, source, day, prompt, generate, verify, meaningPrompt, budget, maxCorrections, attempts: articleAttempts, when, log });
     } catch (error) {
       // a reviewer that is down or incoherent stops the run: keep what was tried for the artifact
-      if (error instanceof ExplainerScriptError) error.attempts = [...allAttempts, ...articleAttempts];
+      if (error instanceof ExplainerScriptError) {
+        error.attempts = [...allAttempts, ...articleAttempts];
+        error.superseded = superseded;
+      }
       throw error;
     }
     allAttempts.push(...result.attempts);
-    if (result.ok) return { script: result.script, pick, source, attempts: allAttempts, hooks: result.hooks, meaning: { ...result.meaning, modelCalls: budget.used }, ...(when ? { when } : {}) };
+    if (result.ok) return { script: result.script, pick, source, attempts: allAttempts, superseded, hooks: result.hooks, meaning: { ...result.meaning, modelCalls: budget.used }, ...(when ? { when } : {}) };
     if (result.unavailable) {
-      throw new ExplainerScriptError('nessun modello di testo disponibile per scrivere il copione', { attempts: allAttempts });
+      throw new ExplainerScriptError('nessun modello di testo disponibile per scrivere il copione', { attempts: allAttempts, superseded });
     }
-    if (result.superseded) { superseded += 1; tried -= 1; } // dropped for age, not for quality: the try is given back
+    if (result.superseded) {
+      superseded.push({ slug: pick.slug, motivo: result.attempts.at(-1).errors.at(-1) });
+      tried -= 1; // dropped for age, not for quality: the try is given back
+    }
   }
   const slugs = [...new Set(allAttempts.map((a) => a.slug))];
   throw new ExplainerScriptError(
     tried === 0
-      ? `nessun articolo candidato non ancora usato con testo leggibile${superseded ? ` e attuale (${superseded} scartati perché la notizia è superata)` : ''}`
+      ? `nessun articolo candidato non ancora usato con testo leggibile${superseded.length ? ` e attuale (${superseded.length} scartati perché la notizia è superata)` : ''}`
       : `nessun copione ha superato il controllo sui fatti (articoli provati: ${slugs.join(', ')})`,
-    { attempts: allAttempts },
+    { attempts: allAttempts, superseded },
   );
 }

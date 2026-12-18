@@ -219,6 +219,66 @@ const run = (world: ReturnType<typeof makeWorld>, opts: Record<string, unknown> 
   now: Date.parse('2026-12-17T08:30:00Z'), log: () => {}, only: 'job', ...opts,
 });
 
+describe('superseded article memory', () => {
+  it('skips a remembered slug and remembers new rejections even if the article fails', async () => {
+    const world = makeWorld();
+    const fetchSource = vi.fn(async (_pick: { slug: string }) => ({
+      title: 'A', text: 'La consultazione sulle alternative termina il 9 ottobre.', publishedAt: '2026-10-09',
+    }));
+    const superseded = vi.fn(() => ['remembered']);
+    const rememberSuperseded = vi.fn();
+    const generate = vi.fn();
+    Object.assign(world.deps.article, {
+      candidates: async () => ['remembered', 'expired'].map((slug) => ({ slug, path: `/articoli-frontaliere/${slug}`, views: 9 })),
+      fetchSource, generate, superseded, rememberSuperseded,
+    });
+    try {
+      const result = await run(world, { only: 'article' });
+      expect(result.ok).toBe(false);
+      expect(superseded).toHaveBeenCalledWith('2026-12-17');
+      expect(fetchSource).toHaveBeenCalledTimes(1);
+      expect(fetchSource).toHaveBeenCalledWith(expect.objectContaining({ slug: 'expired' }));
+      expect(generate).not.toHaveBeenCalled();
+      expect(rememberSuperseded).toHaveBeenCalledExactlyOnceWith([
+        { slug: 'expired', motivo: expect.stringMatching(/notizia scaduta/) },
+      ], '2026-12-17');
+    } finally {
+      fs.rmSync(world.dir, { recursive: true, force: true });
+    }
+  });
+
+  it('reads, updates and prunes the versioned file in the injected root', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-superseded-'));
+    const today = '2026-12-17';
+    const log = vi.fn();
+    const { article } = createDeps({ day: addDays(today, -1), outRoot: dir, root: dir, log });
+    const file = path.join(dir, 'data', 'social-explainer', 'superseded-articles.json');
+    try {
+      expect(article.superseded(today)).toEqual([]);
+      expect(log).toHaveBeenCalledWith(expect.stringContaining('ENOENT'));
+      article.rememberSuperseded([{ slug: 'old', motivo: 'scaduta' }], addDays(today, -31));
+      article.rememberSuperseded([
+        { slug: 'zeta', motivo: 'al limite' }, { slug: 'beta', motivo: 'prima revisione' },
+      ], addDays(today, -30));
+      expect(article.superseded(today)).toEqual(['beta', 'zeta']);
+      article.rememberSuperseded([{ slug: 'beta', motivo: 'nuova revisione' }, { slug: 'alfa', motivo: 'scaduta' }], today);
+      const raw = fs.readFileSync(file, 'utf8');
+      const articles = {
+        alfa: { day: today, motivo: 'scaduta' },
+        beta: { day: today, motivo: 'nuova revisione' },
+        zeta: { day: addDays(today, -30), motivo: 'al limite' },
+      };
+      expect(raw).toBe(`${JSON.stringify({ schemaVersion: 1, articles }, null, 2)}\n`);
+      fs.writeFileSync(file, '{');
+      log.mockClear();
+      expect(article.superseded(today)).toEqual([]);
+      expect(log).toHaveBeenCalledWith(expect.stringContaining('superseded-articles.json non disponibile'));
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('a live run queues one video on both platforms', () => {
   it('hands the kit the SAME environment the voice guard checked (SOCIAL_EXPLAINER_VOICE_PROVIDER=supertonic)', async () => {
     const world = makeWorld();

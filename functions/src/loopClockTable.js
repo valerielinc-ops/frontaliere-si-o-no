@@ -75,6 +75,17 @@ const entries = [
     introducedAt: '2026-12-19T08:25:00Z',
     inputs: { dry_run: 'false' },
   },
+  // The same idempotent command retries content the 08:25 UTC slot could not
+  // build (e.g. a Codex timeout) before the robot's 18:30 Zurich window.
+  // Content already queued or published is skipped.
+  {
+    id: 'site-social-video-recover',
+    repo: 'site',
+    workflow: 'social-explainer-video.yml',
+    everyMinutes: 1440,
+    introducedAt: '2026-12-19T12:40:00Z',
+    inputs: { dry_run: 'false' },
+  },
   // `mode: failures`: a bare dispatch defaults to `both`, and the dormant pass
   // (one Actions call per scheduled workflow) is budgeted once a day on the
   // native cron of that workflow, not once an hour.

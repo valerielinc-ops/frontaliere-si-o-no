@@ -135,6 +135,18 @@ describe('loop clock table and cadence', () => {
     expect(loopClockOffsetMinutes(entry)).toBe(505);
   });
 
+  it('retries social explainer videos daily at 12:40 UTC on the external clock', () => {
+    const entry = LOOP_CLOCK_ENTRIES.find(({ id }) => id === 'site-social-video-recover')!;
+    expect(entry).toMatchObject({
+      repo: 'site',
+      workflow: 'social-explainer-video.yml',
+      everyMinutes: 1440,
+      introducedAt: '2026-12-19T12:40:00Z',
+    });
+    expect(entry.inputs).toEqual({ dry_run: 'false' });
+    expect(loopClockOffsetMinutes(entry)).toBe(760);
+  });
+
   // A field nothing reads is a promise nobody keeps. `introducedAt` is read by
   // the observer and stays optional: an entry without it is dated from the
   // history of this table (#12284).

@@ -165,6 +165,7 @@ describe('the article of the day is chosen by visits, so its age is checked', ()
     expect(logs.some((l) => /alfa: notizia scaduta: «.*9 ottobre/.test(l))).toBe(true);
     expect(result.attempts[0]).toMatchObject({ slug: 'alfa', superseded: true });
     expect(result.attempts[0].errors[0]).toMatch(/oggi è 2026-12-17/);
+    expect(result.superseded).toEqual([{ slug: 'alfa', motivo: result.attempts[0].errors[0] }]);
   });
 
   it('with every candidate old, the run stops with a reason that says so', async () => {
@@ -176,6 +177,9 @@ describe('the article of the day is chosen by visits, so its age is checked', ()
     expect(failure).toBeInstanceOf(ExplainerScriptError);
     expect(failure.message).toMatch(/3 scartati perché la notizia è superata/);
     expect(generate).not.toHaveBeenCalled();
+    expect(failure.superseded).toEqual(candidates.map(({ slug }, i) => ({
+      slug, motivo: failure.attempts[i].errors[0],
+    })));
   });
 
   it('the writer and the reviewer are told today and the dates of the article', async () => {
@@ -213,6 +217,18 @@ describe('the article of the day is chosen by visits, so its age is checked', ()
     expect(result.attempts[0]).toMatchObject({ slug: 'alfa', ok: false });
     expect(result.attempts[0].errors[0]).toMatch(/notizia superata: la consultazione è chiusa/);
     expect(result.meaning.freshness.verdetto).toBe('attuale');
+    expect(result.superseded).toEqual([{ slug: 'alfa', motivo: result.attempts[0].errors.at(-1) }]);
+  });
+
+  it('carries the reviewer rejection when the next writer is unavailable', async () => {
+    const generate = vi.fn(async () => raw).mockResolvedValueOnce(raw).mockRejectedValueOnce(new Error('Codex down'));
+    const verify = reviewer(source, { verdetto: 'superata', motivo: 'la consultazione è chiusa' });
+    const failure = await buildArticleScript({
+      candidates, recent: new Set(), day: '2026-12-16', today: TODAY, generate, verify, fetchSource: async () => fresh,
+    }).catch((e) => e);
+    expect(failure).toBeInstanceOf(ExplainerScriptError);
+    expect(failure.message).toMatch(/nessun modello/);
+    expect(failure.superseded).toEqual([{ slug: 'alfa', motivo: failure.attempts[0].errors.at(-1) }]);
   });
 
   it('a reviewer that does not answer on the currency is asked again, then the video is not produced', async () => {
