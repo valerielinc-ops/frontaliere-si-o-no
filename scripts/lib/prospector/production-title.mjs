@@ -73,11 +73,11 @@ const SKIP_LINK_TITLE_RX = /^(?:navigieren auf|skip to|skip navigation|zum (?:ha
  *
  * @param {unknown} value
  */
-export function isGenericVacancyTitle(value) {
+export function isGenericVacancyTitle(value, options) {
   const title = normalizedTitle(value);
   return GENERIC_VACANCY_TITLES.has(title)
     || SKIP_LINK_TITLE_RX.test(title)
-    || isSpontaneousApplicationTitle(value);
+    || isSpontaneousApplicationTitle(value, options);
 }
 
 /**
@@ -106,14 +106,14 @@ export function vacancyTitleFromDocumentTitle(value) {
  * @param {unknown[]} [rawDetailTitles] Raw H1, Open Graph and document title evidence, in priority order
  * @returns {string}
  */
-export function selectPublishableTitle(detailTitle, listingTitle, rawDetailTitles = []) {
+export function selectPublishableTitle(detailTitle, listingTitle, rawDetailTitles = [], options) {
   const rawTitles = Array.isArray(rawDetailTitles) ? rawDetailTitles : [];
   const documentTitle = rawTitles.at(-1);
   for (const value of [detailTitle, listingTitle, ...rawTitles.slice(0, -1)]) {
     const title = String(value || '').replace(/\s+/g, ' ').trim();
-    if (title && !isGenericVacancyTitle(title)) return title;
+    if (title && !isGenericVacancyTitle(title, options)) return title;
   }
   const documentTitleCandidate = vacancyTitleFromDocumentTitle(documentTitle);
-  if (documentTitleCandidate && !isGenericVacancyTitle(documentTitleCandidate)) return documentTitleCandidate;
+  if (documentTitleCandidate && !isGenericVacancyTitle(documentTitleCandidate, options)) return documentTitleCandidate;
   return '';
 }

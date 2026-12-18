@@ -408,10 +408,10 @@ describe('spontaneous application titles', () => {
     'Blindbewerbung',
     'Spontaneous application',
     'Unsolicited application',
-    'EPFL 2026 : Talent Community / Future Opportunities',
+    ['EPFL 2026 : Talent Community / Future Opportunities', 'EPFL'],
     'Talent Pool',
     'Talent Pool Zürich',
-    'Nestlé — Talent Pool — Bern',
+    ['Nestlé — Talent Pool — Bern', 'Nestlé Suisse SA'],
     'Candidatura spontanea - Talent Pool',
     'Talent Pool - for Future Opportunities',
     'Talent Pool — Spontaneous Application',
@@ -424,9 +424,20 @@ describe('spontaneous application titles', () => {
     'Talentpool (m/w/d)',
     'Talent Pool – future opportunities',
     'Talent Community / Initiativbewerbung',
-    'Sonova | Talent-Pool St. Moritz 2026 (m/w/d) : open application',
-  ])('recognizes the application container in %s', (title) => {
-    expect(isSpontaneousApplicationTitle(title)).toBe(true);
+    ['Sonova | Talent-Pool St. Moritz 2026 (m/w/d) : open application', 'Sonova'],
+  ].map((entry): [string, string?] => typeof entry === 'string' ? [entry] : [entry[0], entry[1]]))(
+    'recognizes the application container in %s', (title, company) => {
+      expect(isSpontaneousApplicationTitle(title, { company })).toBe(true);
+    },
+  );
+
+  it.each([
+    ['Nestlé — Talent Pool — Bern', undefined, false],
+    ['Software Engineer - Talent Pool', 'Nestlé', false],
+    ['EPFL 2026 : Talent Community / Future Opportunities', 'Sonova', false],
+    ['nestle 2026 — Talent Pool — Bern', 'Nestlé Suisse SA', true],
+  ] as const)('checks the employer evidence in %s', (title, company, expected) => {
+    expect(isSpontaneousApplicationTitle(title, { company })).toBe(expected);
   });
 
   it.each([

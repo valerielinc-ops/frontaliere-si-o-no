@@ -233,7 +233,7 @@ function extractJobReqId(url = '') {
 }
 
 function isGenericOffer(title = '') {
-  return isSpontaneousApplicationTitle(title) || GENERIC_OFFER_PATTERNS.some((re) => re.test(title));
+  return isSpontaneousApplicationTitle(title, { company: NORD_ANGLIA_COMPANY_NAME }) || GENERIC_OFFER_PATTERNS.some((re) => re.test(title));
 }
 
 function readHtmlText(value = '') {

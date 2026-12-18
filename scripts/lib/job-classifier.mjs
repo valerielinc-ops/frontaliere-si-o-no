@@ -290,7 +290,7 @@ export function openQuestions(job, { tasks, mode }) {
   const out = [];
   const on = mode === 'on';
   if (!job || typeof job !== 'object') return out;
-  if (tasks.has('spontaneous') && !isSpontaneousApplicationTitle(job.title)
+  if (tasks.has('spontaneous') && !isSpontaneousApplicationTitle(job.title, { company: job.company })
     && WEAK_SPONTANEOUS_RE.test(`${clean(job.title)}\n${clean(job.description).slice(0, 400)}`)) {
     out.push({
       question: QUESTIONS.spontaneous,

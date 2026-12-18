@@ -297,7 +297,7 @@ export function divertSpontaneousJobs(jobs, { sourceCrawler, isSeenInFeed = () =
   const kept = [];
   const diverted = [];
   for (const job of Array.isArray(jobs) ? jobs : []) {
-    if (!isSpontaneousApplicationTitle(job?.title)) {
+    if (!isSpontaneousApplicationTitle(job?.title, { company: job?.company })) {
       kept.push(job);
       continue;
     }
@@ -330,7 +330,7 @@ export function buildSpontaneousHousekeepingProof(removedJobs = [], diverted = [
   return (Array.isArray(removedJobs) ? removedJobs : [])
     .filter((job) => job?.slug
       && typeof job.url === 'string' && job.url.trim()
-      && isSpontaneousApplicationTitle(job.title)
+      && isSpontaneousApplicationTitle(job.title, { company: job.company })
       && (keys.has(keyOfJob(job)) || keys.has(job.url)))
     .map((job) => ({ job, reason: SPONTANEOUS_PROOF_REASON, definitive: true }));
 }

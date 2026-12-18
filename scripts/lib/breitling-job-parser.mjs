@@ -382,7 +382,7 @@ export async function fetchAllBreitlingJobs() {
     if (!id || !title || title.length < 3) continue;
 
     // Skip generic talent-pool / spontaneous-application placeholders.
-    if (isSpontaneousApplicationTitle(title)) {
+    if (isSpontaneousApplicationTitle(title, { company: BREITLING_COMPANY_NAME })) {
       continue;
     }
 

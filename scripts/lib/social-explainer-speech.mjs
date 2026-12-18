@@ -198,8 +198,8 @@ function lowerFirst(word, rest) {
  *    («impiegata o impiegato amministrativo»).
  * @returns {{ role: string, neutral: string, masculine: boolean } | null}
  */
-export function shortJobRole(title, { maxWords = 6, requireTrade = true } = {}) {
-  if (isSpontaneousApplicationTitle(title)) return null;
+export function shortJobRole(title, { maxWords = 6, requireTrade = true, company } = {}) {
+  if (isSpontaneousApplicationTitle(title, { company })) return null;
   // the workload («80-100%», «al 60%») is dropped before the percentage is spelled out
   const unloaded = String(title ?? '').replace(/\s*[([]?\s*(?:(?:al|dal)\s+)?\d{1,3}\s*(?:[-–—]\s*\d{1,3}\s*)?%\s*[)\]]?/giu, ' ');
   const base = speakableJobTitle(unloaded, { maxChars: 120, minKeep: 10 });
