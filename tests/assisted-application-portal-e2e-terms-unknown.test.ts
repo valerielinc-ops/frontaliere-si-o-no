@@ -69,8 +69,18 @@ async function sendObservation(port: number, observation: unknown): Promise<Repl
   return request(port, '/adecco-observe', JSON.stringify(observation));
 }
 
+async function seal(port: number, expectedObservations: number, postSealEvents = 0): Promise<Reply> {
+  return request(port, '/adecco-seal', JSON.stringify({ expectedObservations, postSealEvents }));
+}
+
 async function finalize(port: number, expectedObservations: number, flushSucceeded = true): Promise<Reply> {
-  return request(port, '/adecco-finalize', JSON.stringify({ expectedObservations, flushSucceeded }));
+  const sealReply = await seal(port, expectedObservations);
+  return request(port, '/adecco-finalize', JSON.stringify({
+    expectedObservations,
+    flushSucceeded,
+    sealed: sealReply.status === 204,
+    postSealEvents: 0,
+  }));
 }
 
 const submissionSinks: Array<[string, (portal: ReturnType<typeof fakePortal>) => void]> = [
@@ -266,7 +276,7 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
     });
   });
 
-  it('keeps finalization non-terminal when expected acknowledgements match but another observation is in flight', async () => {
+  it('seals intake before draining, so an observation in flight cannot be finalized as proof', async () => {
     await withFakePortal(async (portal, port) => {
       expect((await observe(port, 1)).status).toBe(204);
       const acknowledgement = deferred();
@@ -284,11 +294,13 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
         expect(completion.observerRequestsStarted).toBe(2);
         expect(completion.observerPayloadsReceived).toBe(2);
         expect(completion.observerInFlight).toBe(1);
+        expect(completion.observerIntakeSealed).toBe(true);
         expect(completion.terminal).toBe(false);
         expect(completion.marker.submit_attempted).toBe(true);
         acknowledgement.resolve();
         expect((await pendingObservation).status).toBe(409);
         expect(portal.state.adeccoTermsTitleUnknown.acknowledgedObservations).toBe(1);
+        expect(portal.state.adeccoTermsTitleUnknown.observerPostSealEvents).toBe(1);
       } finally {
         acknowledgement.resolve();
         await pendingObservation;
@@ -296,11 +308,49 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
     });
   });
 
+  it('rejects a later event after a clean seal and keeps finalization non-terminal', async () => {
+    await withFakePortal(async (_portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      expect((await seal(port, 1)).status).toBe(204);
+      expect((await observe(port, 2)).status).toBe(409);
+      expect((await request(port, '/adecco-submit')).status).toBe(409);
+      const completion = JSON.parse((await request(port, '/adecco-finalize', JSON.stringify({
+        expectedObservations: 1,
+        flushSucceeded: true,
+        sealed: true,
+        postSealEvents: 0,
+      }))).body);
+      expect(completion.observerIntakeSealed).toBe(true);
+      expect(completion.observerPostSealEvents).toBe(1);
+      expect(completion.terminal).toBe(false);
+      expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
+    });
+  });
+
+  it('rejects a client-reported event during flush before accepting the seal', async () => {
+    await withFakePortal(async (_portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      expect((await seal(port, 1, 1)).status).toBe(409);
+      const completion = JSON.parse((await request(port, '/adecco-finalize', JSON.stringify({
+        expectedObservations: 1,
+        flushSucceeded: false,
+        sealed: false,
+        postSealEvents: 1,
+      }))).body);
+      expect(completion.observerIntakeSealed).toBe(true);
+      expect(completion.observerPostSealEvents).toBe(1);
+      expect(completion.terminal).toBe(false);
+      expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
+    });
+  });
+
   it.each([
-    ['missing expected count', { flushSucceeded: true }],
-    ['coerced expected count', { expectedObservations: '1', flushSucceeded: true }],
-    ['unknown finalization field', { expectedObservations: 1, flushSucceeded: true, extra: false }],
-    ['non-boolean flush flag', { expectedObservations: 1, flushSucceeded: 'true' }],
+    ['missing expected count', { flushSucceeded: true, sealed: true, postSealEvents: 0 }],
+    ['coerced expected count', { expectedObservations: '1', flushSucceeded: true, sealed: true, postSealEvents: 0 }],
+    ['unknown finalization field', { expectedObservations: 1, flushSucceeded: true, sealed: true, postSealEvents: 0, extra: false }],
+    ['non-boolean flush flag', { expectedObservations: 1, flushSucceeded: 'true', sealed: true, postSealEvents: 0 }],
+    ['missing seal proof', { expectedObservations: 1, flushSucceeded: true, postSealEvents: 0 }],
+    ['nonzero post-seal event count', { expectedObservations: 1, flushSucceeded: true, sealed: true, postSealEvents: 1 }],
   ])('rejects %s finalization schema', async (_name, body) => {
     await withFakePortal(async (_portal, port) => {
       expect((await observe(port, 1)).status).toBe(204);

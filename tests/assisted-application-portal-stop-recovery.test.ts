@@ -32,11 +32,11 @@ function pass(host: string, overrides: Record<string, unknown> = {}) {
   };
 }
 
-function stop(host: string) {
+function stop(host: string, path = '/career', reason = 'account') {
   return {
     host,
-    path: '/career',
-    reason: 'account',
+    path,
+    reason,
     channel: 'successfactors',
     step: 3,
     buttons: [],
@@ -143,12 +143,30 @@ describe('recupero delle issue portal-stop', () => {
     expect(readPortalPass(file)).toEqual(expect.objectContaining({ host: 'career5.successfactors.eu', mode: 'submit' }));
   });
 
-  it('chiude la issue aperta dell’host dopo un pass senza stop report', async () => {
+  it('serializza e rilegge una chiave issue esatta senza valori di route', () => {
+    const issue = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career/12345', 'account')));
+    const marker = portalPassRecord(pass('career5.successfactors.eu', { portalStopKey: issue.recoveryKey }), 'submit');
+    const dir = fixture();
+    const file = join(dir, 'portal-pass.json');
+    writeJson(file, marker);
+    expect(marker.portalStopKey).toMatch(/^[a-f0-9]{64}$/u);
+    expect(JSON.stringify(marker)).not.toContain('/career');
+    expect(readPortalPass(file)).toEqual(expect.objectContaining({ portalStopKey: issue.recoveryKey }));
+    writeJson(file, { ...marker, portalStopKey: 'not-a-hash' });
+    expect(readPortalPass(file)).toBeNull();
+  });
+
+  it('chiude solo la issue con la stessa chiave, non altre issue dello stesso host o reason', async () => {
     const dir = fixture();
     const portalPass = join(dir, 'portal-pass.json');
-    writeJson(portalPass, pass('career5.successfactors.eu'));
+    const targetIssue = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career', 'account')));
+    const otherRoute = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/quick-apply', 'account')));
+    const otherReason = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career', 'portal_needs_candidate')));
+    writeJson(portalPass, pass('career5.successfactors.eu', { portalStopKey: targetIssue.recoveryKey }));
     const findOpenIssues = vi.fn(() => ([
-      { number: 11914, title: '[portal-stop] career5.successfactors.eu: account del portale su /career', url: 'issue-url' },
+      { number: 11914, title: targetIssue.title, url: 'issue-url' },
+      { number: 11915, title: otherRoute.title, url: 'issue-url' },
+      { number: 11916, title: otherReason.title, url: 'issue-url' },
     ]));
     const resolveIssueByNumber = vi.fn(() => ({ number: 11914, persisted: true }));
 
@@ -163,7 +181,7 @@ describe('recupero delle issue portal-stop', () => {
 
     expect(findOpenIssues).toHaveBeenCalledWith('[portal-stop] career5.successfactors.eu:');
     expect(resolveIssueByNumber).toHaveBeenCalledWith(11914, expect.objectContaining({
-      expectedTitle: '[portal-stop] career5.successfactors.eu: account del portale su /career',
+      expectedTitle: targetIssue.title,
       runUrl,
       preface: expect.stringContaining('career5.successfactors.eu'),
     }));
@@ -174,7 +192,9 @@ describe('recupero delle issue portal-stop', () => {
   it('non chiude l’host B quando il pass riguarda l’host A', async () => {
     const dir = fixture();
     const portalPass = join(dir, 'portal-pass.json');
-    writeJson(portalPass, pass('host-a.example'));
+    const hostAIssue = stopIssue(redactStopReport(stop('host-a.example', '/apply', 'account')));
+    const hostBIssue = stopIssue(redactStopReport(stop('host-b.example', '/apply', 'account')));
+    writeJson(portalPass, pass('host-a.example', { portalStopKey: hostAIssue.recoveryKey }));
     const resolveIssueByNumber = vi.fn(() => ({ persisted: true }));
 
     await reportPortalOutcome({
@@ -182,8 +202,8 @@ describe('recupero delle issue portal-stop', () => {
       portalPassFile: portalPass,
       runUrl,
       findOpenIssues: vi.fn(() => [
-        { number: 10, title: '[portal-stop] host-a.example: account su /apply' },
-        { number: 11, title: '[portal-stop] host-b.example: account su /apply' },
+        { number: 10, title: hostAIssue.title },
+        { number: 11, title: hostBIssue.title },
       ]),
       resolveIssueByNumber,
       createIssue: vi.fn(),
@@ -191,6 +211,27 @@ describe('recupero delle issue portal-stop', () => {
 
     expect(resolveIssueByNumber).toHaveBeenCalledTimes(1);
     expect(resolveIssueByNumber).toHaveBeenCalledWith(10, expect.any(Object));
+  });
+
+  it('non cerca né chiude issue portal-stop quando il marker non porta una recovery key', async () => {
+    const dir = fixture();
+    const portalPass = join(dir, 'portal-pass.json');
+    writeJson(portalPass, pass('career5.successfactors.eu'));
+    const findOpenIssues = vi.fn(() => [{ number: 10, title: '[portal-stop] career5.successfactors.eu: legacy issue' }]);
+    const resolveIssueByNumber = vi.fn();
+
+    const result = await reportPortalOutcome({
+      stopReportFile: join(dir, 'missing-stop.json'),
+      portalPassFile: portalPass,
+      runUrl,
+      findOpenIssues,
+      resolveIssueByNumber,
+      createIssue: vi.fn(),
+    });
+
+    expect(result).toMatchObject({ action: 'recovered', closed: 0, skipped: 'missing-recovery-key' });
+    expect(findOpenIssues).not.toHaveBeenCalled();
+    expect(resolveIssueByNumber).not.toHaveBeenCalled();
   });
 
   it('non chiude lo stesso host quando la run ha prodotto uno stop report', async () => {
@@ -235,14 +276,18 @@ describe('recupero delle issue portal-stop', () => {
     expect(createIssue).not.toHaveBeenCalled();
   });
 
-  it('chiude tutte le issue aperte dello stesso host, non solo la più recente', async () => {
+  it('chiude duplicati solo della stessa chiave esatta, non tutte le issue dello stesso host', async () => {
     const dir = fixture();
     const portalPass = join(dir, 'portal-pass.json');
-    writeJson(portalPass, pass('career5.successfactors.eu', { mode: 'dry_run', stage: 'final_review', step: 9 }));
+    const targetIssue = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career', 'account')));
+    writeJson(portalPass, pass('career5.successfactors.eu', {
+      mode: 'dry_run', stage: 'final_review', step: 9, portalStopKey: targetIssue.recoveryKey,
+    }));
     const resolveIssueByNumber = vi.fn(() => ({ persisted: true }));
     const issues = [
-      { number: 12092, title: '[portal-stop] career5.successfactors.eu: pagina non superata su /career' },
-      { number: 11914, title: '[portal-stop] career5.successfactors.eu: account del portale su /career' },
+      { number: 12092, title: targetIssue.title },
+      { number: 11914, title: targetIssue.title },
+      { number: 11917, title: stopIssue(redactStopReport(stop('career5.successfactors.eu', '/other', 'account'))).title },
     ];
 
     await reportPortalOutcome({

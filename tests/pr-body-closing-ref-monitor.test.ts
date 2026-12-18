@@ -174,13 +174,16 @@ describe('closingRefFor sulle issue di un monitor', () => {
     })).toMatchObject({ action: 'keep' });
   });
 
-  it('emette Addresses per portal-stop e lo lega al closer host-scoped del pass marker', async () => {
-    const title = '[portal-stop] adecco.example.test: pagina non superata su /quick-apply';
+  it('emette Addresses per portal-stop e lega il closer alla recovery key esatta', async () => {
+    const portalStopKey = 'a'.repeat(64);
+    const title = `[portal-stop] adecco.example.test: [recovery-key:${portalStopKey}] pagina non superata su /quick-apply`;
     expect(PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.test(title)).toBe(true);
     expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
     expect(closingRefFor({ number: 21893, title, body: '', labels: [] })).toMatchObject({
       line: 'Addresses #21893', keyword: 'Addresses', aggregate: false,
     });
+    expect(closingRefFor({ number: 21894, title: '[portal-stop] legacy.example.test: no recovery key', body: '', labels: [] }))
+      .toMatchObject({ line: 'Addresses #21894', keyword: 'Addresses', aggregate: false });
 
     const workflow = await portalStopWorkflow();
     const steps = Object.values(workflow.jobs ?? {}).flatMap((job) => job.steps ?? []);
@@ -189,7 +192,7 @@ describe('closingRefFor sulle issue di un monitor', () => {
     const prefixes: string[] = [];
     const resolutions: number[] = [];
     const result = await closeRecoveredPortalStops({
-      host: 'adecco.example.test', channel: 'synthetic', mode: 'dry_run', step: 3, stage: 'final_review',
+      host: 'adecco.example.test', channel: 'synthetic', mode: 'dry_run', step: 3, stage: 'final_review', portalStopKey,
     }, {
       findOpenIssues: async (prefix) => {
         prefixes.push(prefix);

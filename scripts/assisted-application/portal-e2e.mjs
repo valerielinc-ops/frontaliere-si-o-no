@@ -350,7 +350,8 @@ export function fakePortal() {
     adeccoTermsTitleUnknown: {
       marker: null, finalized: false, latestObservation: null, acknowledgedObservations: 0,
       observerRequestsStarted: 0, observerPayloadsReceived: 0, observerRejectedRequests: 0,
-      observerSchemaErrors: 0, observerInFlight: 0, acknowledgementBarrier: null,
+      observerSchemaErrors: 0, observerInFlight: 0, observerIntakeSealed: false,
+      observerPostSealEvents: 0, acknowledgementBarrier: null,
       observerSubmitAttempts: 0, submitAttempts: 0, finalButtonClicks: 0, lateSubmitAttempts: 0,
     },
     rhbApplications: [], sixApplications: [], sixPostingViews: 0, summarySubmissions: 0, summaryCv: [], newsletter: false,
@@ -761,7 +762,14 @@ export function fakePortal() {
           let observerSequence = 0;
           let observerQueue = Promise.resolve();
           let observerFailure = null;
+          let observerIntakeSealed = false;
+          let observerPostSealEvents = 0;
+          let observerFlushPromise = null;
           const reportScenarioState = (event, { submitAttempted = false, finalButtonClicked = false } = {}) => {
+            if (observerIntakeSealed) {
+              observerPostSealEvents += 1;
+              return Promise.resolve(false);
+            }
             const observation = {
               sequence: ++observerSequence,
               event,
@@ -789,23 +797,47 @@ export function fakePortal() {
             }).catch(() => { observerFailure = true; });
             return observerQueue;
           };
+          const finalButton = document.querySelector('button[type="submit"]');
+          const onChange = (event) => {
+            if (applicationForm.contains(event.target)) void reportScenarioState('change');
+          };
+          const onFinalButtonClick = () => {
+            void reportScenarioState('final-button-click', { finalButtonClicked: true });
+          };
+          const onFormSubmit = () => {
+            void reportScenarioState('form-submit', { submitAttempted: true });
+          };
           window.__adeccoTermsUnknownObserver = {
             flush: async () => {
-              await observerQueue;
-              if (observerFailure) throw observerFailure;
-              return observerSequence;
+              if (observerFlushPromise) return observerFlushPromise;
+              observerIntakeSealed = true;
+              observerFlushPromise = (async () => {
+                await observerQueue;
+                document.removeEventListener('change', onChange);
+                finalButton.removeEventListener('click', onFinalButtonClick);
+                applicationForm.removeEventListener('submit', onFormSubmit);
+                for (const control of applicationForm.elements) control.disabled = true;
+                const response = await fetch('/adecco-seal', {
+                  method: 'POST',
+                  headers: { 'content-type': 'application/json' },
+                  body: JSON.stringify({ expectedObservations: observerSequence, postSealEvents: observerPostSealEvents }),
+                });
+                if (!response.ok || observerFailure || observerPostSealEvents > 0) {
+                  throw new Error('synthetic observer seal failed');
+                }
+                return {
+                  sequence: observerSequence,
+                  sealed: true,
+                  postSealEvents: observerPostSealEvents,
+                };
+              })();
+              return observerFlushPromise;
             },
           };
-          document.addEventListener('change', (event) => {
-            if (applicationForm.contains(event.target)) void reportScenarioState('change');
-          });
+          document.addEventListener('change', onChange);
           void reportScenarioState('initial');
-          document.querySelector('button[type="submit"]').addEventListener('click', () => {
-            void reportScenarioState('final-button-click', { finalButtonClicked: true });
-          });
-          applicationForm.addEventListener('submit', () => {
-            void reportScenarioState('form-submit', { submitAttempted: true });
-          });
+          finalButton.addEventListener('click', onFinalButtonClick);
+          applicationForm.addEventListener('submit', onFormSubmit);
         </script>`));
     }
     if (route === 'POST /adecco-observe') {
@@ -818,6 +850,12 @@ export function fakePortal() {
         res.writeHead(status);
         res.end();
       };
+      if (observer.observerIntakeSealed) {
+        observer.observerPostSealEvents += 1;
+        reject(409);
+        observer.observerInFlight -= 1;
+        return;
+      }
       try {
         let observed;
         try {
@@ -827,7 +865,8 @@ export function fakePortal() {
           reject(400, { schemaError: true });
           return;
         }
-        if (observer.finalized) {
+        if (observer.finalized || observer.observerIntakeSealed) {
+          if (observer.observerIntakeSealed) observer.observerPostSealEvents += 1;
           reject(409);
           return;
         }
@@ -844,7 +883,8 @@ export function fakePortal() {
           barrier.onEntered?.();
           await barrier.promise;
         }
-        if (observer.finalized) {
+        if (observer.finalized || observer.observerIntakeSealed) {
+          if (observer.observerIntakeSealed) observer.observerPostSealEvents += 1;
           reject(409);
           return;
         }
@@ -869,6 +909,43 @@ export function fakePortal() {
       }
       return;
     }
+    if (route === 'POST /adecco-seal') {
+      const observer = state.adeccoTermsTitleUnknown;
+      if (observer.observerIntakeSealed || observer.finalized) {
+        res.writeHead(409);
+        return res.end();
+      }
+      // Close intake before reading the request so a concurrent observer cannot
+      // be acknowledged while the client is sealing its drained queue.
+      observer.observerIntakeSealed = true;
+      let sealRequest;
+      try { sealRequest = JSON.parse(await readBody(req)); } catch { sealRequest = null; }
+      const sealKeys = sealRequest && typeof sealRequest === 'object' && !Array.isArray(sealRequest)
+        ? Object.keys(sealRequest).sort() : [];
+      const sealRequestValid = sealKeys.length === 2
+        && sealKeys[0] === 'expectedObservations'
+        && sealKeys[1] === 'postSealEvents'
+        && Number.isSafeInteger(sealRequest.expectedObservations)
+        && sealRequest.expectedObservations > 0
+        && Number.isSafeInteger(sealRequest.postSealEvents)
+        && sealRequest.postSealEvents >= 0;
+      if (!sealRequestValid) {
+        observer.observerSchemaErrors += 1;
+        observer.observerRejectedRequests += 1;
+        res.writeHead(400);
+        return res.end();
+      }
+      observer.observerPostSealEvents += sealRequest.postSealEvents;
+      const drained = sealRequest.expectedObservations === observer.observerRequestsStarted
+        && sealRequest.expectedObservations === observer.observerPayloadsReceived
+        && sealRequest.expectedObservations === observer.acknowledgedObservations
+        && observer.observerInFlight === 0
+        && observer.observerRejectedRequests === 0
+        && observer.observerSchemaErrors === 0;
+      const sealedCleanly = drained && observer.observerPostSealEvents === 0;
+      res.writeHead(sealedCleanly ? 204 : 409);
+      return res.end();
+    }
     if (route === 'POST /adecco-finalize') {
       const observer = state.adeccoTermsTitleUnknown;
       if (observer.finalized) {
@@ -883,16 +960,25 @@ export function fakePortal() {
       }
       const requestKeys = finalizationRequest && typeof finalizationRequest === 'object' && !Array.isArray(finalizationRequest)
         ? Object.keys(finalizationRequest).sort() : [];
-      const finalizationRequestValid = requestKeys.length === 2
+      const finalizationRequestValid = requestKeys.length === 4
         && requestKeys[0] === 'expectedObservations'
         && requestKeys[1] === 'flushSucceeded'
+        && requestKeys[2] === 'postSealEvents'
+        && requestKeys[3] === 'sealed'
         && Number.isSafeInteger(finalizationRequest.expectedObservations)
         && finalizationRequest.expectedObservations > 0
-        && typeof finalizationRequest.flushSucceeded === 'boolean';
+        && typeof finalizationRequest.flushSucceeded === 'boolean'
+        && Number.isSafeInteger(finalizationRequest.postSealEvents)
+        && finalizationRequest.postSealEvents >= 0
+        && typeof finalizationRequest.sealed === 'boolean';
       const expectedObservations = finalizationRequestValid ? finalizationRequest.expectedObservations : null;
       const sinkInventory = inspectFakeApplicationSubmissionSinks({ state, coop, successFactorsCustom, umantis, workday });
       const observationsFlushed = finalizationRequestValid
         && finalizationRequest.flushSucceeded
+        && finalizationRequest.sealed
+        && observer.observerIntakeSealed
+        && finalizationRequest.postSealEvents === 0
+        && observer.observerPostSealEvents === 0
         && expectedObservations === observer.observerRequestsStarted
         && expectedObservations === observer.observerPayloadsReceived
         && expectedObservations === observer.acknowledgedObservations
@@ -904,6 +990,7 @@ export function fakePortal() {
         && observer.finalButtonClicks === 0
         && observer.observerSubmitAttempts === 0
         && observer.submitAttempts === 0
+        && observer.lateSubmitAttempts === 0
         && state.registrationRequests === 0;
       observer.marker = Object.freeze(buildAdeccoTermsUnknownMarker({
         observation: observer.latestObservation,
@@ -926,6 +1013,8 @@ export function fakePortal() {
         observerPayloadsReceived: observer.observerPayloadsReceived,
         acknowledgedObservations: observer.acknowledgedObservations,
         observerInFlight: observer.observerInFlight,
+        observerIntakeSealed: observer.observerIntakeSealed,
+        observerPostSealEvents: observer.observerPostSealEvents,
         observerRejectedRequests: observer.observerRejectedRequests,
         observerSchemaErrors: observer.observerSchemaErrors,
         finalButtonClicks: observer.finalButtonClicks,
@@ -939,8 +1028,9 @@ export function fakePortal() {
     }
     if (route === 'POST /adecco-submit') {
       const observer = state.adeccoTermsTitleUnknown;
-      if (observer.finalized) {
+      if (observer.finalized || observer.observerIntakeSealed) {
         observer.lateSubmitAttempts += 1;
+        if (observer.observerIntakeSealed && !observer.finalized) observer.observerPostSealEvents += 1;
         res.writeHead(409);
         return res.end();
       }
@@ -2963,7 +3053,7 @@ async function main() {
     return capturePortalNavigationDiagnostics ? { ...result, portalNavigationDiagnostics } : result;
   };
 
-  const adeccoObserverFlush = { expectedObservations: 0, failures: [] };
+  const adeccoObserverFlush = { expectedObservations: 0, sealed: false, postSealEvents: 0, failures: [] };
   const launchWithAdeccoObserverFlush = async () => {
     const browser = await launchChromium({ headless: true, executablePath });
     const newContext = browser.newContext.bind(browser);
@@ -2973,12 +3063,14 @@ async function main() {
       context.close = async (...closeArgs) => {
         for (const page of context.pages()) {
           try {
-            const sequence = await page.evaluate(async () => {
+            const flushed = await page.evaluate(async () => {
               const observer = window.__adeccoTermsUnknownObserver;
-              return observer ? await observer.flush() : 0;
+              return observer ? await observer.flush() : null;
             });
-            if (Number.isSafeInteger(sequence)) {
-              adeccoObserverFlush.expectedObservations = Math.max(adeccoObserverFlush.expectedObservations, sequence);
+            if (flushed && Number.isSafeInteger(flushed.sequence)) {
+              adeccoObserverFlush.expectedObservations = Math.max(adeccoObserverFlush.expectedObservations, flushed.sequence);
+              adeccoObserverFlush.sealed = flushed.sealed === true;
+              adeccoObserverFlush.postSealEvents += Number.isSafeInteger(flushed.postSealEvents) ? flushed.postSealEvents : 0;
             }
           } catch {
             adeccoObserverFlush.failures.push(true);
@@ -3020,12 +3112,16 @@ async function main() {
     state.adeccoTermsTitleUnknown.observerRejectedRequests = 0;
     state.adeccoTermsTitleUnknown.observerSchemaErrors = 0;
     state.adeccoTermsTitleUnknown.observerInFlight = 0;
+    state.adeccoTermsTitleUnknown.observerIntakeSealed = false;
+    state.adeccoTermsTitleUnknown.observerPostSealEvents = 0;
     state.adeccoTermsTitleUnknown.acknowledgementBarrier = null;
     state.adeccoTermsTitleUnknown.observerSubmitAttempts = 0;
     state.adeccoTermsTitleUnknown.submitAttempts = 0;
     state.adeccoTermsTitleUnknown.finalButtonClicks = 0;
     state.adeccoTermsTitleUnknown.lateSubmitAttempts = 0;
     adeccoObserverFlush.expectedObservations = 0;
+    adeccoObserverFlush.sealed = false;
+    adeccoObserverFlush.postSealEvents = 0;
     adeccoObserverFlush.failures.length = 0;
     const candidate = {
       identity: {
@@ -3055,6 +3151,8 @@ async function main() {
       body: JSON.stringify({
         expectedObservations: adeccoObserverFlush.expectedObservations,
         flushSucceeded: adeccoObserverFlush.failures.length === 0,
+        sealed: adeccoObserverFlush.sealed,
+        postSealEvents: adeccoObserverFlush.postSealEvents,
       }),
     });
     const finalization = await finalizeResponse.json();
@@ -3072,6 +3170,8 @@ async function main() {
         && finalization.expectedObservations === finalization.acknowledgedObservations
         && finalization.acknowledgedObservations >= 1
         && adeccoObserverFlush.failures.length === 0
+        && adeccoObserverFlush.sealed
+        && adeccoObserverFlush.postSealEvents === 0
         && finalization.finalButtonClicks === 0
         && finalization.observerSubmitAttempts === 0
         && finalization.submitAttempts === 0

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Opens (or updates) a fix issue for a portal stop, or closes every open
- * portal-stop issue for a portal the runner has since passed. Run by
+ * Opens (or updates) a fix issue for a portal stop, or closes only the exact
+ * portal-stop issue identified by the runner's recovery key. Run by
  * assisted-application-agent.yml with GH_TOKEN. The marker files contain no
  * candidate data and live only in the Actions runner's temporary folder.
  */
@@ -12,11 +12,12 @@ import {
   findOpenGithubIssuesByTitlePrefix,
   resolveGithubIssueByNumber,
 } from '../lib/github-issue-creator.mjs';
-import { redactStopReport, stopIssue } from './lib/portal/stop-report.mjs';
+import { portalStopRecoveryKeyFromTitle, redactStopReport, stopIssue } from './lib/portal/stop-report.mjs';
 
 const WORKFLOW = 'Assisted application agent';
 const MODES = new Set(['submit', 'dry_run']);
 const HOST_RE = /^(?=.{1,253}$)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/i;
+const PORTAL_STOP_KEY_RE = /^[a-f0-9]{64}$/i;
 
 function readJsonFile(file) {
   if (!file || !existsSync(file)) return null;
@@ -27,6 +28,11 @@ function readJsonFile(file) {
 export function readPortalPass(file) {
   const raw = readJsonFile(file);
   if (!raw || typeof raw !== 'object') return null;
+  const keys = Object.keys(raw).sort();
+  const requiredKeys = ['channel', 'host', 'mode', 'stage', 'step'];
+  if (keys.length < requiredKeys.length || keys.length > requiredKeys.length + 1
+      || requiredKeys.some((key) => !keys.includes(key))
+      || keys.some((key) => ![...requiredKeys, 'portalStopKey'].includes(key))) return null;
   const host = String(raw.host || '').trim().toLowerCase();
   const channel = String(raw.channel || '').trim();
   const mode = String(raw.mode || '').trim();
@@ -36,7 +42,9 @@ export function readPortalPass(file) {
   if (!MODES.has(mode)) return null;
   if ((mode === 'submit' && stage !== 'submitted') || (mode === 'dry_run' && stage !== 'final_review')) return null;
   if (!Number.isSafeInteger(step) || step < 1) return null;
-  return { host, channel, mode, step, stage };
+  const portalStopKey = raw.portalStopKey === undefined ? '' : String(raw.portalStopKey).trim().toLowerCase();
+  if (raw.portalStopKey !== undefined && !PORTAL_STOP_KEY_RE.test(portalStopKey)) return null;
+  return { host, channel, mode, step, stage, ...(portalStopKey ? { portalStopKey } : {}) };
 }
 
 /** The public, candidate-free comment attached before each resolved issue. */
@@ -63,6 +71,10 @@ export async function closeRecoveredPortalStops(
     resolveIssueByNumber = resolveGithubIssueByNumber,
   } = {},
 ) {
+  const portalStopKey = String(pass?.portalStopKey || '').trim().toLowerCase();
+  if (!PORTAL_STOP_KEY_RE.test(portalStopKey)) {
+    return { closed: 0, lookupFailed: false, skipped: 'missing-recovery-key' };
+  }
   const titlePrefix = `[portal-stop] ${pass.host}:`;
   const issues = await findOpenIssues(titlePrefix);
   if (!Array.isArray(issues)) {
@@ -73,10 +85,12 @@ export async function closeRecoveredPortalStops(
   let closed = 0;
   for (const issue of issues) {
     const issueNumber = Number(issue?.number);
-    if (!issue || !Number.isSafeInteger(issueNumber) || issueNumber <= 0 || !String(issue.title || '').startsWith(titlePrefix)) continue;
+    const issueTitle = String(issue?.title || '');
+    if (!issue || !Number.isSafeInteger(issueNumber) || issueNumber <= 0 || !issueTitle.startsWith(titlePrefix)
+        || portalStopRecoveryKeyFromTitle(issueTitle) !== portalStopKey) continue;
     try {
       const result = await resolveIssueByNumber(issueNumber, {
-        expectedTitle: String(issue.title),
+        expectedTitle: issueTitle,
         workflow: WORKFLOW,
         runUrl,
         preface,
@@ -106,7 +120,7 @@ export async function reportPortalOutcome({
     // agent:fix-queued, not agent:fix: a label set with GITHUB_TOKEN triggers no
     // workflow; the follow-up drainer promotes it with its PAT (~20 min).
     await createIssue({ title, description, dedupKey, priority: 2, labels: ['agent:fix-queued'], workflow: WORKFLOW });
-    console.log('[report-portal-stop] issue', title);
+    console.log('[report-portal-stop] issue recorded');
     // A run cannot both pass and stop on the same portal. Keep this guard here
     // as well, so a malformed/custom runner cannot resolve its own stop issue.
     const stopHost = String(report.host || '').trim().toLowerCase();

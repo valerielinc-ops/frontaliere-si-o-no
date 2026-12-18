@@ -17,6 +17,7 @@
  * as `mismatch:name`, a value the portal cut at its maxlength as `truncated`.
  */
 
+import { createHash } from 'node:crypto';
 import { isoDateOf } from '../../../../functions/src/lib/cvPeriod.js';
 import { publicValueShape } from './value-shape.mjs';
 import { PORTAL_STOP_REASONS } from '../../../../functions/src/lib/portalStopCodes.js';
@@ -28,6 +29,7 @@ const PHONE_RE = /\+?\d[\d ()./-]{7,}\d/g;
 const URL_RE = /\bhttps?:\/\/[^\s<>'"`]+/giu;
 const NAMED_PATH_SEGMENT_AFTER = /^(companies|company|jobs|job|careers|career|positions|position|stellen|stelle|offerte|offres|vacancies|postings|o|j)$/i;
 const RECEIPT_FINGERPRINT_RE = /^(?:sha256:)?[a-f0-9]{64}$/i;
+const PORTAL_STOP_KEY_RE = /^[a-f0-9]{64}$/i;
 const RECEIPT_BINDING = new Set(['bound', 'unbound', 'unknown']);
 const RECEIPT_EVIDENCE = new Set([
   'application_entry',
@@ -66,6 +68,24 @@ function receiptPath(value, strike) {
       || /\d/u.test(segment) || segment.length > 24 || !/^[\p{L}._~*-]+$/u.test(segment);
     return unsafe ? '*' : segment;
   }).join('/')}`;
+}
+
+/** Stable, one-way issue identity; callers publish only the digest. */
+export function portalStopRecoveryKey({ host, path, reason } = {}) {
+  const normalizedHost = String(host || '').trim().toLowerCase();
+  const normalizedPath = receiptPath(path || '/', (value) => value);
+  const normalizedReason = String(reason || '').normalize('NFC').trim().toLowerCase();
+  if (!/^(?=.{1,253}$)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/i.test(normalizedHost)
+    || !normalizedPath
+    || !/^[a-z][a-z0-9_]{1,63}$/u.test(normalizedReason)) return '';
+  return createHash('sha256')
+    .update(`portal-stop-recovery-v1\n${normalizedHost}\n${normalizedPath}\n${normalizedReason}`)
+    .digest('hex');
+}
+
+export function portalStopRecoveryKeyFromTitle(title) {
+  const matches = [...String(title || '').matchAll(/\[recovery-key:([a-f0-9]{64})\]/giu)];
+  return matches.length === 1 ? matches[0][1].toLowerCase() : '';
 }
 
 /**
@@ -168,6 +188,8 @@ export function portalPassFrom({ applyUrl, channel, event, evidence, dryRun }) {
     channel: String(channel || '').slice(0, 80),
     step: Number.isSafeInteger(step) && step >= 1 ? step : 0,
     stage,
+    ...(PORTAL_STOP_KEY_RE.test(String(evidence?.portalStopRecoveryKey || '').trim())
+      ? { portalStopKey: String(evidence.portalStopRecoveryKey).trim().toLowerCase() } : {}),
   };
 }
 
@@ -179,6 +201,8 @@ export function portalPassRecord(pass, mode) {
     mode: String(mode || ''),
     step: Number(pass?.step) || 0,
     stage: String(pass?.stage || ''),
+    ...(PORTAL_STOP_KEY_RE.test(String(pass?.portalStopKey || '').trim())
+      ? { portalStopKey: String(pass.portalStopKey).trim().toLowerCase() } : {}),
   };
 }
 
@@ -200,10 +224,14 @@ const valueShapeText = (shape) => {
 export function stopIssue(report, runUrl = '') {
   const reason = REASONS[report.reason] || report.reason || 'stop';
   const accountFailure = serializeAccountFailure(report.accountFailure);
-  const title = `[portal-stop] ${report.host}: ${reason} su ${report.path || '/'}`;
+  const recoveryKey = portalStopRecoveryKey({ host: report.host, path: report.path || '/', reason: report.reason });
+  const titlePrefix = `[portal-stop] ${report.host}: `;
+  const keyMarker = recoveryKey ? `[recovery-key:${recoveryKey}]` : '';
+  const title = `${titlePrefix}${keyMarker ? `${keyMarker} ` : ''}${reason} su ${report.path || '/'}`;
   const lines = [
     '## Il runner del portale si è fermato',
     '',
+    ...(recoveryKey ? [`<!-- portal-stop-recovery-key:v1:${recoveryKey} -->`, ''] : []),
     `- **Portale:** ${code(report.host)}${report.channel ? ` (canale ${code(report.channel)})` : ''}`,
     `- **Pagina:** ${code(report.path || '/')} (passo ${report.step})`,
     `- **Motivo:** ${code(report.reason)}`,
@@ -239,5 +267,11 @@ export function stopIssue(report, runUrl = '') {
     '',
     'Dopo la pubblicazione, il recupero automatico verifica la guardia di invio e riprende i blocchi tecnici certamente non inviati; nessun nuovo invio se il risultato precedente è ambiguo.',
   ];
-  return { title: title.slice(0, 200), description: lines.join('\n'), dedupKey: title.slice(0, 120) };
+  const dedupKey = recoveryKey ? `${titlePrefix}${keyMarker}` : title.slice(0, 120);
+  return {
+    title: title.slice(0, 200),
+    description: lines.join('\n'),
+    dedupKey: dedupKey.slice(0, 200),
+    ...(recoveryKey ? { recoveryKey } : {}),
+  };
 }
