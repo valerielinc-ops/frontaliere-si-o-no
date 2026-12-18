@@ -94,6 +94,85 @@ export function capGroupParallelism(env) {
   return { capped: true, from: current, to: target };
 }
 
+// ---------------------------------------------------------------------------
+// Ordine di lancio LPT (longest processing time first)
+// ---------------------------------------------------------------------------
+
+export const MEMBER_DURATIONS_PATH = path.join(__dirname, 'crawler-member-durations.json');
+
+/**
+ * Durate attese in minuti dei soli membri lunghi (`crawler-member-durations.json`, 8 minuti o piu'): un membro
+ * assente conta come breve. Un file mancante o illeggibile e' un suggerimento assente: l'ordine resta quello del roster.
+ */
+export function loadMemberDurations(file = MEMBER_DURATIONS_PATH) {
+  try {
+    return { members: JSON.parse(fs.readFileSync(file, 'utf8')).members ?? {} };
+  } catch {
+    return { members: {} };
+  }
+}
+
+/**
+ * Membri dal piu' lungo al piu' corto (a parita' l'ordine del roster, sort stabile). Con tre slot in un
+ * gruppo di 30 membri, lanciare i lunghi per primi evita che uno da 40 minuti parta per ultimo e prolunghi il
+ * gruppo di quasi tutta la sua durata (simulatore CRF con la durata di tutti i membri, validato a -2,5% su hu3f0:
+ * -0,8 CHF al mese a 728 membri; il file committed ha i soli 25 lunghi, dove sta quasi tutto il guadagno: non misurato).
+ */
+export function lptOrder(members, durations = loadMemberDurations()) {
+  const weight = (member) => (Number.isFinite(durations.members?.[member.slug]) ? durations.members[member.slug] : 0);
+  return members
+    .map((member, index) => ({ member, index, weight: weight(member) }))
+    .sort((a, b) => b.weight - a.weight || a.index - b.index)
+    .map((entry) => entry.member);
+}
+
+/**
+ * Lancia i membri in ordine, ma mai piu' di `windowSize` senza risultato: il generatore dei workflow fa partire ogni
+ * membro in background e li fa sondare gli slot ogni secondo, quindi chi vince uno slot libero dipende dalla fase di
+ * sondaggio, non dall'ordine di lancio. Con la finestra ogni membro lanciato trova uno slot libero e l'ordine
+ * LPT e' davvero quello di esecuzione. `windowSize` assente o non valido = tutti subito, come prima.
+ * Se un membro non scrive il risultato entro `maxWaitMs` si lancia comunque il successivo (il watchdog del membro
+ * resta quello del workflow): la finestra non puo' mai bloccare il gruppo.
+ *
+ * @param {object} input
+ * @param {object[]} input.members      gia' ordinati
+ * @param {number} input.windowSize
+ * @param {(member: object) => Promise<unknown>} input.launch
+ * @param {(member: object) => boolean} input.isFinished   il membro ha scritto il suo `.status`
+ * @param {(ms: number) => Promise<void>} [input.sleep]
+ * @param {number} [input.pollMs]
+ * @param {number} [input.maxWaitMs]
+ * @returns {Promise<{ launched: string[], waitedMs: number, timedOut: number }>}
+ */
+export async function launchInWindow({
+  members,
+  windowSize,
+  launch,
+  isFinished,
+  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  pollMs = 1000,
+  maxWaitMs = 6 * 3600 * 1000,
+}) {
+  const windowed = Number.isInteger(windowSize) && windowSize >= 1;
+  const launched = [];
+  let waitedMs = 0;
+  let timedOut = 0;
+  for (const member of members) {
+    if (windowed) {
+      let waitedHere = 0;
+      while (launched.filter((done) => !isFinished(done)).length >= windowSize) {
+        if (waitedHere >= maxWaitMs) { timedOut += 1; break; }
+        await sleep(pollMs);
+        waitedHere += pollMs;
+      }
+      waitedMs += waitedHere;
+    }
+    await launch(member);
+    launched.push(member);
+  }
+  return { launched: launched.map((member) => member.slug), waitedMs, timedOut };
+}
+
 /** The same workflows rendered right now by the generator (no file written). */
 export async function renderGeneratedGroupWorkflows() {
   const { generate } = await import('../generate-crawler-group-workflows.mjs');
@@ -463,9 +542,22 @@ export async function runGroup({
   stepsContext.crawler_group_setup = { outcome: 'success', outputs: {} };
 
   // Launch every due member (they start detached), then wait for each result.
-  for (const member of activeMembers) {
-    await execute(member.launch, { id: `crawler-launch-${member.slug}`, run: stripRelayLines(member.launch.run) });
-  }
+  // Ordine LPT e finestra di lancio (CRAWLER_LPT_LAUNCH=0 li spegne: tutti subito, in ordine di roster).
+  const lptEnabled = String(env.CRAWLER_LPT_LAUNCH ?? '1') !== '0';
+  const launchOrder = lptEnabled ? lptOrder(activeMembers) : activeMembers;
+  const memberStateDir = path.join(tempDir, 'crawler-generation', `group-${groupId}`);
+  const windowSize = lptEnabled ? Number.parseInt(baseEnv.CRAWLER_GROUP_MAX_PARALLEL, 10) : NaN;
+  // Ogni membro passa per stripRelayLines, che rimuove l'export dello slot privato del relay.
+  // Con l'ambiente del runner privo di slot relay, tutti i worker usano quindi
+  // il pool condiviso e la finestra conta ogni membro.
+  // Se il launcher mantenesse lo slot privato, la finestra dovrebbe escludere quei membri.
+  const launchedWindow = await launchInWindow({
+    members: launchOrder,
+    windowSize,
+    launch: (member) => execute(member.launch, { id: `crawler-launch-${member.slug}`, run: stripRelayLines(member.launch.run) }),
+    isFinished: (member) => fs.existsSync(path.join(memberStateDir, `${member.slug}.status`)),
+  });
+  if (lptEnabled) log(`crawler group ${groupId}: ordine di lancio LPT (${launchedWindow.launched.slice(0, 5).join(', ')}${launchedWindow.launched.length > 5 ? ', ...' : ''}), finestra ${Number.isInteger(windowSize) ? windowSize : 'assente'}, attesa ${Math.round(launchedWindow.waitedMs / 1000)} s${launchedWindow.timedOut ? `, ${launchedWindow.timedOut} timeout` : ''}`);
   for (const member of activeMembers) {
     await execute(member.result, { id: `crawler-${member.slug}` });
   }

@@ -1,0 +1,31 @@
+{
+ "_comment": "Durata attesa in minuti dei soli membri lunghi (8 minuti o piu'), come suggerimento di ordine di lancio (LPT) in crawler-group-launcher.mjs: un valore sbagliato cambia l'ordine, mai il risultato; un membro assente conta come breve. Sono i minuti del membro dall'avvio all'uscita (includono il costo fisso per membro). Fonte: CRF_STIMA 17-12, ondate VM hu1qg/hu1ss/hu1zn/hu2ba/hu3f0 e Cloud Run. locarno-film-festival e' escluso di proposito: i 40,3 minuti misurati erano il download di CloakBrowser (ora in cache sul disco della VM, vedi run-wave.mjs), non il crawl. Si rigenera dai log delle ondate con lo stesso metodo.",
+ "generatedAt": "2026-12-17",
+ "members": {
+  "anker-swiss": 11.7,
+  "axa": 16.8,
+  "burkhalter": 9.1,
+  "coop": 11.0,
+  "fachkraft": 68.6,
+  "ibsa": 66.5,
+  "mendrisio": 34.1,
+  "migros": 8.8,
+  "omega": 27.1,
+  "pemsa": 12.3,
+  "richemont": 11.4,
+  "soh-solothurner-spitaeler": 11.1,
+  "sta": 38.3,
+  "stadler-rail": 34.0,
+  "stadt-zuerich": 17.0,
+  "stadtspital-zuerich": 17.1,
+  "stellenpartner": 11.0,
+  "supsi": 25.3,
+  "swatchgroup": 39.7,
+  "tich": 42.1,
+  "usi": 27.9,
+  "usz": 8.0,
+  "volg": 11.4,
+  "vtg": 10.5,
+  "yellowshark": 24.1
+ }
+}

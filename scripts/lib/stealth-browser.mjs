@@ -186,7 +186,11 @@ export async function launchStealthOrChromium({
     ...(config.proxy ? { proxy: config.proxy } : {}),
   };
   const attempt = async () => {
+    // Il primo `launch` in un container senza cache scarica il Chromium di CloakBrowser (214 MB): misurato 85 s, 777 s e
+    // 2417 s per lo stesso file in tre ondate. Il tempo del launch lo rende visibile nel log del membro.
+    const launchStartedAt = Date.now();
     const browser = await cloak.launch(launchOptions);
+    log(`[step-timing] ${JSON.stringify({ step: 'cloakbrowser-launch', purpose, at: new Date().toISOString(), launchMs: Date.now() - launchStartedAt })}`);
     const denial = await lateDenial(cloak, browser, deps.denialWaitMs ?? DENIAL_WAIT_MS);
     if (denial) {
       await browser.close().catch(() => {});

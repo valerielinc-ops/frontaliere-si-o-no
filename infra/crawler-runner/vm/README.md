@@ -179,3 +179,15 @@ L'attributo di istanza `wave-overrides` (JSON) sovrascrive la configurazione e a
 `{"resumeWaveId":"crawler-wave-xxxxx"}` riprende un'ondata. `no-shutdown=1` lascia la VM accesa. Poi
 `gcloud compute instances start crawler-vm --zone europe-west6-a`. Log: Cloud Logging (`cos_journal`, `docker`)
 e `gs://.../vm/waves/<WAVE_ID>/logs/NN.log`; le uscite shadow dell'entry in `gs://.../shadow/<WAVE_ID>/NN/`.
+
+## Cache di CloakBrowser e ordine dei membri
+- `cloakBrowserCache` (default `true`, in `config.json` si spegne con `false`): ogni container di gruppo monta
+  `/var/lib/docker/cloakbrowser-cache` (accanto a `crawler-work`, che `boot.sh` svuota a ogni avvio, ma fuori da essa) su
+  `/root/.cloakbrowser`. Il Chromium di CloakBrowser (214 MB, da cloakbrowser.dev) si scarica una volta per versione e non a
+  ogni container: misurato su `locarno-film-festival` (15 s di crawl) 85 s, 777 s e 2417 s per lo stesso file in tre ondate.
+  La cartella la crea docker al primo bind. Cambia `run-wave.mjs`, che la VM scarica dal bucket a ogni boot: serve
+  `CLOUDSDK_CONFIG=... infra/crawler-runner/vm/deploy.sh` (scrive su `gs://.../vm/`, decisione del proprietario).
+- Dentro un gruppo i membri partono in ordine di durata attesa decrescente (LPT, `scripts/ci/crawler-member-durations.json`) e
+  mai piu' di `CRAWLER_GROUP_MAX_PARALLEL` senza risultato; `CRAWLER_LPT_LAUNCH=0` riporta tutti subito in ordine di roster.
+- Ogni membro scrive righe `[step-timing] {json}` (passo, ora, ms dall'avvio del processo e dal passo precedente) e, se
+  CloakBrowser parte, `cloakbrowser-launch` con i ms del launch (download incluso). `step5-localize-start|end` misura il passo localize-only.

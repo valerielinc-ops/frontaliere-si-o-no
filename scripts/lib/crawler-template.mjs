@@ -178,6 +178,7 @@ import {
   deriveLocalizedSlug,
 } from './dedicated-crawler-common.mjs';
 import { mergeJobIdentity } from './job-match-key.mjs';
+import { stepTiming } from './step-timing.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { selectRetiredSourceProof } from './retired-source-proof.mjs';
 import {
@@ -1000,6 +1001,7 @@ export async function runStandardCrawlerPipeline(config) {
   const DATA_JOBS = crawlerScratchPathFor(companyKey);
 
   // ─── Step 0: Init ───────────────────────────────────────────
+  stepTiming('step0-init-start');
   setCrawlerStartTime();
   // `counts.discovered` (issue #5945, mirrors update-baronie-jobs.mjs) lets a
   // fetchJobs() that returns either a legacy array with an optional
@@ -1040,6 +1042,7 @@ export async function runStandardCrawlerPipeline(config) {
   console.log('═══════════════════════════════════════════════\n');
 
   // ─── Step 1: Snapshot ───────────────────────────────────────
+  stepTiming('step1-snapshot-start');
   // Read from per-crawler slice (preferred) or monolithic jobs.json (fallback).
   const existingJobs = readExistingCrawlerJobs(companyKey, DATA_JOBS);
   const companyExisting = existingJobs.filter(isCompanyJob);
@@ -1076,6 +1079,7 @@ export async function runStandardCrawlerPipeline(config) {
   };
 
   // ─── Step 2: Fetch ──────────────────────────────────────────
+  stepTiming('step2-fetch-start');
   // Parser returns source-locale jobs only. DO NOT set non-source locale fields.
   let parsedJobs;
   let fetchMetadata;
@@ -1424,6 +1428,7 @@ export async function runStandardCrawlerPipeline(config) {
   }
 
   // ─── Step 3: Merge with slug stability ──────────────────────
+  stepTiming('step3-merge-start');
   // mergePreserveLocaleData preserves translations, slugByLocale, and previousSlugs
   // from previous crawl runs. This is the KEY to slug stability — without it,
   // every crawl would regenerate slugs and orphan indexed URLs.
@@ -1492,6 +1497,7 @@ export async function runStandardCrawlerPipeline(config) {
   writeJsonAtomic(DATA_JOBS, clean);
 
   // ─── Step 4: Diff reporting ─────────────────────────────────
+  stepTiming('step4-diff-start');
   const afterMergeSnapshot = snapshotJobSlugs([...clean, ...attributionHolds]);
   const diff = computeCrawlDiff(beforeSnapshot, afterMergeSnapshot);
   printCrawlChangeSummary(diff, companyLabel);
@@ -1503,6 +1509,7 @@ export async function runStandardCrawlerPipeline(config) {
   writeJobsSummary(publishedNow, companyLabel);
 
   // ─── Step 4b: Archive removed jobs to per-crawler expired slice ──
+  stepTiming('step4b-archive-start');
   // mergePreserveLocaleData drops entries not present in the fresh fetch
   // (it iterates only freshJobs). Without this archival those drops leave
   // indexed Google URLs returning 404 instead of JobExpiredView. Captures
@@ -1557,6 +1564,9 @@ export async function runStandardCrawlerPipeline(config) {
   if (authoritativeEmptySnapshot || attributionOnly || onlySpontaneousLeft) {
     console.log(`\n🌐 ${companyLabel}: no active jobs to localize.`);
   } else {
+    // Il passo non si salta: provato su slice reali di main non e' un no-op nemmeno con SKIP_AI_TRANSLATION=1 (rimette in
+    // ordine, migra companyKey, deduplica, aggiorna previousSlugs; vedi la PR). Qui se ne misura il tempo.
+    stepTiming('step5-localize-start', { jobs: clean.length });
     console.log(`\n🌐 Running AI localization for ${companyLabel} jobs...`);
     await runDedicatedBaseCrawler({
       root,
@@ -1567,9 +1577,11 @@ export async function runStandardCrawlerPipeline(config) {
       dataJobsPath: DATA_JOBS,
       ...baseCrawlerOpts,
     });
+    stepTiming('step5-localize-end');
   }
 
   // ─── Step 6: Validation ─────────────────────────────────────
+  stepTiming('step6-validation-start');
   // Checks: locale coverage, URL domains, slug format, description quality.
   // Strict mode (default) fails the crawler if validation finds issues.
   const validateOpts = {
@@ -1608,6 +1620,7 @@ export async function runStandardCrawlerPipeline(config) {
   }
 
   // ─── Step 7: Slice + Assemble ───────────────────────────────
+  stepTiming('step7-slice-start');
   // writeJobsCrawlerSlice has a FINAL safety net that strips any
   // previousSlug matching an active slug — defense against all upstream bugs.
   const durationMs = getCrawlerElapsedMs();
@@ -1735,4 +1748,5 @@ export async function runStandardCrawlerPipeline(config) {
 
   // ─── Done ───────────────────────────────────────────────────
   console.log(`\n✅ ${companyLabel} crawler complete. ${sliceJobs.length} jobs.`);
+  stepTiming('pipeline-end', { jobs: sliceJobs.length });
 }
