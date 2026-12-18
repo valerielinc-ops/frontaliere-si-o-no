@@ -1,6 +1,6 @@
 // Sintesi vocale del copione: UN punto d'ingresso, provider intercambiabili.
 //
-//   synthesizeExplainerVoice(segments, { voiceId, outDir, provider?, env? })
+//   synthesizeExplainerVoice(segments, { voiceId, outDir, provider?, language?, env? })
 //     → { wavPath, durationMs, words?: [{text,start,end}], provider, voice }
 //
 // `segments` = una voce per scena: [{ index, text }] (anche semplici stringhe).
@@ -79,13 +79,13 @@ async function loadProvider(name) {
   return mod.default;
 }
 
-export async function synthesizeExplainerVoice(segments, { voiceId, outDir, provider, env = process.env } = {}) {
+export async function synthesizeExplainerVoice(segments, { voiceId, outDir, provider, language, env = process.env } = {}) {
   if (!outDir) throw new Error('synthesizeExplainerVoice: outDir obbligatorio');
   const name = (provider ?? env.SOCIAL_EXPLAINER_VOICE_PROVIDER ?? DEFAULT_PROVIDER).trim() || DEFAULT_PROVIDER;
   const segs = normalizeSegments(segments);
   if (!segs.length || segs.some((s) => !s.text.trim())) throw new Error('synthesizeExplainerVoice: segmenti vuoti');
   const synth = await loadProvider(name);
-  const res = await synth(segs, { voiceId, outDir, env, config: CONFIG });
+  const res = await synth(segs, { voiceId, outDir, env, config: CONFIG, ...(language ? { language } : {}) });
   return validateVoiceResult(res, name);
 }
 

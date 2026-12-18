@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "id": "paste-link-de",
+  "language": "de",
+  "kind": "job",
+  "day": "2026-12-18",
+  "sourceUrl": "https://frontaliereticino.ch/de/mit-link-bewerben/",
+  "sourceLabel": "Mit Link bewerben",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Hast du auf einer anderen Website eine Stellenanzeige gefunden?",
+      "show": {
+        "title": "Hast du auf einer anderen Website eine Stellenanzeige gefunden?",
+        "motif": "document"
+      }
+    },
+    {
+      "type": "steps",
+      "say": "Füge den Link zur Anzeige ein und melde dich mit deinem Konto an. Wir lesen die Seite und zeigen dir Stelle, Unternehmen, Ort und Status. Prüfe die Daten, bezahle und lade deinen Lebenslauf hoch.",
+      "show": {
+        "title": "So geht’s",
+        "items": [
+          "Link einfügen",
+          "Daten prüfen",
+          "Zahlen und Lebenslauf hochladen"
+        ]
+      }
+    },
+    {
+      "type": "number",
+      "say": "Pro Link zahlst du zwei Euro und neunundneunzig Cent. Du zahlst nur einmal.",
+      "show": {
+        "label": "Pro Link",
+        "value": 2.99,
+        "unit": "€",
+        "decimals": 2,
+        "note": "Einmalige Zahlung",
+        "spokenValue": "zwei Euro und neunundneunzig Cent"
+      }
+    },
+    {
+      "type": "document",
+      "say": "Du brauchst die öffentliche Seite einer einzelnen Stellenanzeige in der Schweiz. Hast du die Stelle auf LinkedIn oder Indeed gefunden? Dann füge den Link des Arbeitgebers ein. Seiten mit mehreren Anzeigen funktionieren nicht.",
+      "show": {
+        "title": "Welche Links gehen?",
+        "lines": [
+          "Ja: einzelne öffentliche Schweizer Anzeige",
+          "Nein: LinkedIn, Indeed oder Listen"
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "say": "Wir bereiten deine Bewerbung für diese Anzeige vor. Wird die Anzeige vor dem Start der Bewerbung geschlossen, erstatten wir dir den Betrag.",
+      "show": {
+        "title": "Nach der Zahlung",
+        "rows": [
+          {
+            "badge": "✓",
+            "text": "Wir bereiten deine Bewerbung vor"
+          },
+          {
+            "badge": "↩",
+            "text": "Erstattung bei Schliessung vor dem Start"
+          }
+        ]
+      }
+    },
+    {
+      "type": "outro",
+      "say": "Hast du den Link? Bewirb dich mit einem Link.",
+      "show": {
+        "question": "Hast du den Link?",
+        "cta": "Mit Link bewerben"
+      }
+    }
+  ],
+  "caption": "Mit Link bewerben",
+  "hashtags": []
+}

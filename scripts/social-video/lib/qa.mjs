@@ -31,10 +31,10 @@ export function checkDuration(sec) {
   return mkCheck('durata', sec >= LIMITS.durationSec.min && sec <= LIMITS.durationSec.max, `${round(sec, 2)} s (ammessi ${LIMITS.durationSec.min}-${LIMITS.durationSec.max})`, { value: sec });
 }
 
-export function checkFormat(info, faststart) {
+export function checkFormat(info, faststart, { width = LIMITS.width, height = LIMITS.height } = {}) {
   const v = info.video ?? {}; const a = info.audio ?? {};
   const errs = [];
-  if (v.width !== LIMITS.width || v.height !== LIMITS.height) errs.push(`risoluzione ${v.width}x${v.height}`);
+  if (v.width !== width || v.height !== height) errs.push(`risoluzione ${v.width}x${v.height}`);
   if (Math.abs((v.fps ?? 0) - LIMITS.fps) > 0.01) errs.push(`fps ${v.fps}`);
   if (v.codec !== 'h264') errs.push(`codec video ${v.codec}`);
   if (v.pixFmt !== 'yuv420p') errs.push(`pix_fmt ${v.pixFmt}`);
@@ -300,17 +300,17 @@ export function summarize(checks) {
 /** Il crop della zona card (con un piccolo margine interno) a bassa risoluzione. */
 export const CARD_CROP = { x: CARD.x + 20, y: CARD.y + 20, w: CARD.w - 40, h: CARD.h - 40 };
 
-export async function runVideoChecks(video, { fps = 30 } = {}) {
+export async function runVideoChecks(video, { fps = 30, width = LIMITS.width, height = LIMITS.height, cardRect = CARD } = {}) {
   const info = await probe(video);
   const checks = [];
   checks.push(checkDuration(info.durationSec));
-  checks.push(checkFormat(info, await isFaststart(video)));
+  checks.push(checkFormat(info, await isFaststart(video), { width, height }));
   const loud = await measureLoudness(video);
   checks.push(checkLoudness(loud));
-  const whole = await grayFrames(video, { fps, scale: { w: 54, h: 96 } });
+  const whole = await grayFrames(video, { fps, scale: { w: width > height ? 96 : 54, h: width > height ? 54 : 96 } });
   checks.push(checkUniformFrames(whole, fps));
   checks.push(checkFlashes(flashStats(whole, fps)));
-  const card = await grayFrames(video, { fps: 15, crop: CARD_CROP, scale: { w: 140, h: 128 } });
+  const card = await grayFrames(video, { fps: 15, crop: { ...CARD_CROP, x: cardRect.x + 20, y: cardRect.y + 20 }, scale: { w: 140, h: 128 } });
   // la card compare da ~0,25 s; si misura da lì in poi
   const an = staticAnalysis(card, { fps: 15 });
   checks.push(checkCardStaticity(an));

@@ -53,20 +53,20 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
-  delete PASTE_LINK_EXPLAINER_VIDEOS.it;
   vi.restoreAllMocks();
 });
 
 describe('PasteLinkApplicationPage: the link form and explainer', () => {
   it('omits the badge and video when there is no video in the current language', async () => {
-    PASTE_LINK_EXPLAINER_VIDEOS.fr = { src: '/fr.mp4', poster: '/fr.webp', captions: '/fr.vtt', durationSec: 45 };
+    const italianVideo = PASTE_LINK_EXPLAINER_VIDEOS.it;
+    delete PASTE_LINK_EXPLAINER_VIDEOS.it;
     try {
       const { container } = render(<PasteLinkApplicationPage />);
       await screen.findByTestId('paste-link-input');
       expect(screen.queryByText('jobBoard.pasteLink.badge')).toBeNull();
       expect(container.querySelector('figure')).toBeNull();
     } finally {
-      delete PASTE_LINK_EXPLAINER_VIDEOS.fr;
+      if (italianVideo) PASTE_LINK_EXPLAINER_VIDEOS.it = italianVideo;
     }
   });
 
@@ -86,21 +86,21 @@ describe('PasteLinkApplicationPage: the link form and explainer', () => {
   });
 
   it('renders a localized video with a poster, native controls and captions', async () => {
-    PASTE_LINK_EXPLAINER_VIDEOS.it = {
-      src: '/example.mp4', poster: '/example.webp', captions: '/example.vtt', durationSec: 45,
-    };
+    const italianVideo = PASTE_LINK_EXPLAINER_VIDEOS.it;
+    if (!italianVideo) throw new Error('Missing Italian explainer in the published video map');
     const { container } = render(<PasteLinkApplicationPage />);
     await screen.findByTestId('paste-link-input');
 
     const video = container.querySelector('video')!;
-    expect(video.getAttribute('src')).toBe('/example.mp4');
-    expect(video.getAttribute('poster')).toBe('/example.webp');
+    expect(video.getAttribute('src')).toBe(italianVideo.src);
+    expect(video.getAttribute('poster')).toBe(italianVideo.poster);
+    expect(video.crossOrigin).toBe('anonymous');
     expect(video.preload).toBe('none');
     expect(video.playsInline).toBe(true);
     expect(video.controls).toBe(true);
     const captions = video.querySelector('track');
     expect(captions?.getAttribute('kind')).toBe('captions');
-    expect(captions?.getAttribute('src')).toBe('/example.vtt');
+    expect(captions?.getAttribute('src')).toBe(italianVideo.captions);
     expect(captions?.getAttribute('srclang')).toBe('it');
     expect(screen.getByRole('button', { name: 'jobBoard.pasteLink.playVideo' })).toBeTruthy();
   });

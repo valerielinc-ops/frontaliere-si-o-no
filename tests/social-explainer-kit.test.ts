@@ -22,6 +22,8 @@ import { resolvePlace, isKnownPlace, projectMap } from '../scripts/social-video/
 // @ts-expect-error moduli .mjs senza tipi
 import * as qa from '../scripts/social-video/lib/qa.mjs';
 // @ts-expect-error moduli .mjs senza tipi
+import { normalizeSpokenValues } from '../scripts/social-video/lib/asr-checks.mjs';
+// @ts-expect-error moduli .mjs senza tipi
 import { renderSfxTrack } from '../scripts/social-video/lib/audio.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { sheetTimes, hookTimes } from '../scripts/social-video/tools/contact-sheet.mjs';
@@ -713,5 +715,55 @@ describe('processi di render', () => {
       expect(() => defaultWorkers({ SOCIAL_EXPLAINER_WORKERS: bad }), bad).toThrow(/SOCIAL_EXPLAINER_WORKERS non valido/);
     }
     expect(defaultWorkers({})).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('formato orizzontale', () => {
+  it.each(['it', 'en', 'de', 'fr'])('compone il copione Incolla link in %s', (language) => {
+    const input = example(`paste-link-${language}`);
+    expect(validateExplainerScript(input).errors).toEqual([]);
+    const script = normalizeScript(input);
+    const words = script.scenes.reduce((sum: number, { say }: { say: string }) => sum + countWords(say), 0);
+    expect(words).toBeGreaterThanOrEqual(110);
+    expect(words).toBeLessThanOrEqual(130);
+    const aligned = fakeAligned(script);
+    const { html, plan } = composeExplainer(script, aligned, { format: 'landscape' });
+    expect(plan).toMatchObject({ width: 1920, height: 1080, fps: 30 });
+    expect(html).toContain(`<html lang="${language}" data-resolution="landscape">`);
+    expect(html).toContain(script.sourceUrl.replace('https://', ''));
+    expect(plan.captions.flatMap((cue: { words: unknown[] }) => cue.words)).toHaveLength(aligned.words.length);
+  });
+
+  it('lega la punteggiatura francese alla parola pronunciata', () => {
+    const script = normalizeScript(example('paste-link-fr'));
+    expect(script.scenes[0].say).toMatch(/site\?$/u);
+    expect(scriptWords(script.scenes).every((word: { norm: string }) => Boolean(word.norm))).toBe(true);
+  });
+
+  it('usa il layout verticale in assenza del formato e rifiuta valori ignoti', () => {
+    const script = example(EXAMPLES[0]);
+    const aligned = fakeAligned(script);
+    const portrait = composeExplainer(script, aligned);
+    expect(portrait.plan).toMatchObject({ width: 1080, height: 1920, fps: 30 });
+    expect(portrait).toEqual(composeExplainer(script, aligned, { format: 'portrait' }));
+    expect(() => composeExplainer(script, aligned, { format: 'square' })).toThrow('formato explainer non valido');
+  });
+});
+
+describe('valore numerico pronunciato', () => {
+  it('riconosce il prezzo tedesco in lettere o in cifre e rifiuta un importo diverso', async () => {
+    const script = example('paste-link-de');
+    const words = fakeAligned(script).words;
+    const { value, spokenValue } = script.scenes[2].show;
+    const values = [{ scene: 2, value, spokenValue }];
+    const expected = normalizeSpokenValues(words, values);
+    const heard = normalizeSpokenValues(words, values, { transcript: true });
+    expect((await qa.checkSpokenNumbers({ words: expected, transcript: heard })).ok).toBe(true);
+    const price = heard.findIndex((word: { text: string }) => word.text === '2.99');
+    expect(price).toBeGreaterThanOrEqual(0);
+    heard[price].text = '€2,99';
+    expect((await qa.checkSpokenNumbers({ words: expected, transcript: normalizeSpokenValues(heard, values, { transcript: true }) })).ok).toBe(true);
+    heard[price].text = '€2,98';
+    expect((await qa.checkSpokenNumbers({ words: expected, transcript: normalizeSpokenValues(heard, values, { transcript: true }) })).ok).toBe(false);
   });
 });

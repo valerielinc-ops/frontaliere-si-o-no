@@ -1,4 +1,4 @@
-# Kit dei video explainer verticali
+# Kit dei video explainer
 
 Da un copione JSON (`explainer-v1`) a un MP4 1080×1920, 30 fps, H.264/AAC, con la
 copertina JPEG e il rapporto di controllo. Il kit è **isolato**: ha il suo
@@ -27,6 +27,17 @@ Variabili: `SOCIAL_EXPLAINER_VOICE_PROVIDER` (default `voice.provider` della con
 `HYPERFRAMES_BIN` (percorso della CLI, altrimenti `node_modules/.bin`, altrimenti
 `npx hyperframes@0.10.46`), `SOCIAL_EXPLAINER_WORKERS`, `FFMPEG_BIN`, `FFPROBE_BIN`.
 La telemetria di HyperFrames è sempre spenta (`HYPERFRAMES_NO_TELEMETRY=1`, `DO_NOT_TRACK=1`).
+
+Per il formato orizzontale usa `format: 'landscape'` oppure `--format=landscape`.
+Il kit produce 1920×1080 a 30 fps, con controllo dell’area sicura e del peso
+(MP4 < 8 MB, JPEG < 200 KB), e restituisce anche `captionsPath` per il file
+WebVTT ricavato dalle parole allineate. Il formato predefinito è `portrait`.
+Il campo facoltativo `language` nel copione seleziona la lingua di Supertonic
+e della ritrascrizione Whisper (`it`, `en`, `de`, `fr`). Una scena `number` può
+dichiarare `show.spokenValue` con la forma in lettere già presente in `say`.
+Il controllo dei numeri confronta la forma esatta in lettere o il corrispondente
+valore in cifre. Se manca `outro.show.next`, il video orizzontale mostra la URL
+del copione sotto la CTA.
 
 ## Come è fatto
 
