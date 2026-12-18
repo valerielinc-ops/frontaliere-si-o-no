@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
+  'whatsNew.v31030.title': "Candidature spontanee",
+  'whatsNew.v31030.spontaneous.title': "Candidati anche senza un annuncio",
+  'whatsNew.v31030.spontaneous.desc': "Nella ricerca lavoro puoi attivare il filtro «Candidature spontanee». Nella scheda «Candidatura spontanea» dell’azienda indica il ruolo che cerchi e, se vuoi, l’area. L’azienda accetta candidature spontanee senza cercare una figura precisa. Prepariamo e inviamo la tua candidatura per 2,99 € subito, oppure registri la carta a 0 € e paghi 5,99 € solo quando la candidatura risulta inviata. La risposta dell’azienda non è garantita.",
   'whatsNew.v31029.title': "Paga all’invio o candidati con un link",
   'whatsNew.v31029.payOnSubmit.title': "Paghi solo a candidatura inviata",
   'whatsNew.v31029.payOnSubmit.desc': "Registri la carta a 0 € e paghi 5,99 € solo quando la candidatura risulta inviata. Se preferisci, paghi 2,99 € subito.",

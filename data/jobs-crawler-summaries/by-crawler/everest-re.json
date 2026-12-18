@@ -1,33 +1,30 @@
 {
   "key": "everest-re",
   "label": "Everest Re",
-  "generatedAt": "2026-12-15T11:40:25.078Z",
+  "generatedAt": "2026-12-18T14:43:51.584Z",
   "total": 0,
-  "discovered": null,
-  "parsed": null,
-  "lastFetchOutcome": "exhausted_retry",
+  "discovered": 0,
+  "parsed": 0,
+  "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "retryable-http-response",
   "written": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": true,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
+  "durationMs": 4859,
+  "avgDurationMs": 4859,
+  "durationHistory": [
+    4859
+  ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "earlyExit": true,
-  "exitCode": 0,
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1",
-  "workdayRateLimit": {
-    "tenant": "https://everestre.wd5.myworkdayjobs.com/wday/cxs/everestre/External",
-    "firstRateLimitedAt": "2026-11-28T21:29:46.167Z",
-    "lastRateLimitedAt": "2026-12-15T11:40:25.083Z",
-    "consecutiveRuns": 8,
-    "nextAttemptAfter": "2026-12-22T11:40:25.083Z",
-    "outcome": "rate-limited"
-  }
+  "codeCommit": "bae4f91f10574e594b53511279af3c224e4617f4"
 }

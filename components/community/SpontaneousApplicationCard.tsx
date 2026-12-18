@@ -1,9 +1,10 @@
-import { useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Building2, MapPin } from 'lucide-react';
 import { useTranslation } from '@/services/i18n';
 import {
   normalizeDesiredArea,
   normalizeDesiredRole,
+  storeSpontaneousBoardDraft,
   type SpontaneousChannel,
   type SpontaneousChoice,
 } from '@/services/spontaneousApplications';
@@ -15,17 +16,19 @@ interface SpontaneousApplicationCardProps {
   onApply: (channel: SpontaneousChannel, choice: SpontaneousChoice) => void;
   /** Open the form at once (the company page), instead of behind a button. */
   startOpen?: boolean;
+  initialChoice?: SpontaneousChoice;
+  boardPath?: string;
 }
 
 /**
  * «Candidatura spontanea»: not a vacancy. It carries its own label, says plainly that the employer is not looking
  * for a specific person, and emits no structured data: nothing here is a `JobPosting`.
  */
-export default function SpontaneousApplicationCard({ channel, offerAvailable, onApply, startOpen = false }: SpontaneousApplicationCardProps) {
+export default function SpontaneousApplicationCard({ channel, offerAvailable, onApply, startOpen = false, initialChoice, boardPath }: SpontaneousApplicationCardProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(startOpen);
-  const [role, setRole] = useState('');
-  const [area, setArea] = useState('');
+  const [role, setRole] = useState(initialChoice?.desiredRole ?? '');
+  const [area, setArea] = useState(initialChoice?.desiredArea ?? '');
   const [showError, setShowError] = useState(false);
   const roleId = useId();
   const areaId = useId();
@@ -40,13 +43,25 @@ export default function SpontaneousApplicationCard({ channel, offerAvailable, on
     }
     setShowError(false);
     const desiredArea = normalizeDesiredArea(area);
-    onApply(channel, { desiredRole, ...(desiredArea ? { desiredArea } : {}) });
+    const choice = { desiredRole, ...(desiredArea ? { desiredArea } : {}) };
+    if (boardPath) {
+      storeSpontaneousBoardDraft(channel.id, choice);
+      window.location.assign(`${boardPath}?${new URLSearchParams({ spontanea: channel.id })}`);
+      return;
+    }
+    onApply(channel, choice);
   };
+
+  const cardRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (initialChoice) cardRef.current?.scrollIntoView?.({ block: 'center' });
+  }, [initialChoice]);
 
   const inputClass = 'w-full min-h-11 rounded-stripe border border-edge bg-surface px-3 py-2 text-base text-heading placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
   return (
     <article
+      ref={cardRef}
       className="rounded-stripe border border-dashed border-accent-border bg-surface p-4 sm:p-5"
       data-testid="spontaneous-application-card"
       data-channel-id={channel.id}
