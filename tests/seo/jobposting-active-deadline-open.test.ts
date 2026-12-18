@@ -239,31 +239,41 @@ describe('archived JobPosting dates follow the evidence the page shows', () => {
 // crawler slices are materialized (CI checkout and full local clones); a
 // sparse worktree without data/ has nothing to observe.
 const SLICES_DIR = path.resolve(__dirname, '../../data/jobs/by-crawler');
-const hasSlices = fs.existsSync(SLICES_DIR)
-  && fs.readdirSync(SLICES_DIR).some((file) => file.endsWith('.json'));
+const sliceFiles = fs.existsSync(SLICES_DIR)
+  ? fs.readdirSync(SLICES_DIR).filter((file) => file.endsWith('.json'))
+  : [];
 
-describe.runIf(hasSlices)('active inventory observer (data/jobs/by-crawler)', () => {
-  it('no active record resolves to a validThrough at or before now', () => {
+async function readSlice(file: string): Promise<unknown> {
+  try {
+    return JSON.parse(await fs.promises.readFile(path.join(SLICES_DIR, file), 'utf8'));
+  } catch {
+    return undefined; // malformed/scratch companions are other gates' concern
+  }
+}
+
+describe.runIf(sliceFiles.length > 0)('active inventory observer (data/jobs/by-crawler)', () => {
+  // Parsing and reading ~550 MiB for ~36,000 records scales with inventory size.
+  // Allow 60s for this observer to absorb slower CI I/O and inventory growth.
+  it('no active record resolves to a validThrough at or before now', { timeout: 60_000 }, async () => {
     const now = new Date();
     const offenders: string[] = [];
     let total = 0;
-    for (const file of fs.readdirSync(SLICES_DIR)) {
-      if (!file.endsWith('.json')) continue;
-      let parsed: unknown;
-      try {
-        parsed = JSON.parse(fs.readFileSync(path.join(SLICES_DIR, file), 'utf8'));
-      } catch {
-        continue; // malformed/scratch companions are other gates' concern
-      }
-      const jobs = Array.isArray(parsed)
-        ? parsed
-        : Array.isArray((parsed as { jobs?: unknown })?.jobs) ? (parsed as { jobs: unknown[] }).jobs : [];
-      for (const job of jobs as JobInput[]) {
-        if (!job || typeof job !== 'object') continue;
-        total++;
-        const resolved = resolveActiveJobPostingDeadline(job, now);
-        if (!isOpen(resolved.validThrough, now)) {
-          offenders.push(`${file}:${job.slug || job.id} -> ${resolved.validThrough} (${resolved.validThroughSource})`);
+    // Overlap reads while keeping only a few slices in memory at once.
+    const batchSize = 4;
+    for (let offset = 0; offset < sliceFiles.length; offset += batchSize) {
+      const files = sliceFiles.slice(offset, offset + batchSize);
+      const slices = await Promise.all(files.map(async (file) => ({ file, parsed: await readSlice(file) })));
+      for (const { file, parsed } of slices) {
+        const jobs = Array.isArray(parsed)
+          ? parsed
+          : Array.isArray((parsed as { jobs?: unknown })?.jobs) ? (parsed as { jobs: unknown[] }).jobs : [];
+        for (const job of jobs as JobInput[]) {
+          if (!job || typeof job !== 'object') continue;
+          total++;
+          const resolved = resolveActiveJobPostingDeadline(job, now);
+          if (!isOpen(resolved.validThrough, now)) {
+            offenders.push(`${file}:${job.slug || job.id} -> ${resolved.validThrough} (${resolved.validThroughSource})`);
+          }
         }
       }
     }
