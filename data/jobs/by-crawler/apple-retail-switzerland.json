@@ -1766,12 +1766,12 @@
     },
     {
       "id": "apple-retail-switzerland-06b36b873260",
-      "slug": "aiml-machine-learning-engineer-foundation-model-post-training-apple-retail-switzerland-ch",
+      "slug": "aiml-ingegnere-di-machine-learning-modello-fondazionale-post-addestramento-apple-retail-switzerland-zurich",
       "slugByLocale": {
         "en": "aiml-machine-learning-engineer-foundation-model-post-training-apple-retail-switzerland-ch",
-        "it": "aiml-machine-learning-engineer-foundation-model-post-training-apple-retail-switzerland-ch",
-        "de": "aiml-machine-learning-engineer-foundation-model-post-training-apple-retail-switzerland-ch",
-        "fr": "aiml-machine-learning-engineer-foundation-model-post-training-apple-retail-switzerland-ch"
+        "it": "aiml-ingegnere-di-machine-learning-modello-fondazionale-post-addestramento-apple-retail-switzerland-zurich",
+        "de": "aiml-machine-learning-ingenieur-basismodell-nachtraining-apple-retail-switzerland-zurich",
+        "fr": "aiml-ingenieur-en-apprentissage-automatique-modele-de-fondation-post-entrainement-apple-retail-switzerland-zurich"
       },
       "company": "Apple Retail Switzerland",
       "companyKey": "apple-retail-switzerland",
@@ -1845,7 +1845,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-17T02:08:44.075Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:08:44.075Z"
+      "firstSeenAt": "2026-12-18T02:08:44.075Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aiml-machine-learning-engineer-foundation-model-post-training-apple-retail-switzerland-ch"
+        ],
+        "de": [
+          "aiml-machine-learning-engineer-foundation-model-post-training-apple-retail-switzerland-ch"
+        ],
+        "fr": [
+          "aiml-machine-learning-engineer-foundation-model-post-training-apple-retail-switzerland-ch"
+        ]
+      }
     },
     {
       "id": "apple-retail-switzerland-eacc5d80c360",
@@ -1932,11 +1943,11 @@
     },
     {
       "id": "apple-retail-switzerland-5adcc441a861",
-      "slug": "aiml-resident-personal-intelligence-experiences-apple-retail-switzerland-ch",
+      "slug": "residente-aiml-intelligenza-personale-ed-esperienze-apple-retail-switzerland-zurich",
       "slugByLocale": {
         "en": "aiml-resident-personal-intelligence-experiences-apple-retail-switzerland-ch",
-        "it": "aiml-resident-personal-intelligence-experiences-apple-retail-switzerland-ch",
-        "de": "aiml-resident-personal-intelligence-experiences-apple-retail-switzerland-ch",
+        "it": "residente-aiml-intelligenza-personale-ed-esperienze-apple-retail-switzerland-zurich",
+        "de": "aiml-resident-personliche-intelligenz-und-erlebnisse-apple-retail-switzerland-zurich",
         "fr": "aiml-resident-personal-intelligence-experiences-apple-retail-switzerland-ch"
       },
       "company": "Apple Retail Switzerland",
@@ -2011,16 +2022,24 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-17T02:08:37.709Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:08:37.709Z"
+      "firstSeenAt": "2026-12-18T02:08:37.709Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aiml-resident-personal-intelligence-experiences-apple-retail-switzerland-ch"
+        ],
+        "de": [
+          "aiml-resident-personal-intelligence-experiences-apple-retail-switzerland-ch"
+        ]
+      }
     },
     {
       "id": "apple-retail-switzerland-4620cf12514a",
-      "slug": "aiml-resident-apple-foundation-model-afm-apple-retail-switzerland-ch",
+      "slug": "residente-aiml-modello-fondazionale-apple-afm-apple-retail-switzerland-zurich",
       "slugByLocale": {
         "en": "aiml-resident-apple-foundation-model-afm-apple-retail-switzerland-ch",
-        "it": "aiml-resident-apple-foundation-model-afm-apple-retail-switzerland-ch",
+        "it": "residente-aiml-modello-fondazionale-apple-afm-apple-retail-switzerland-zurich",
         "de": "aiml-resident-apple-foundation-model-afm-apple-retail-switzerland-ch",
-        "fr": "aiml-resident-apple-foundation-model-afm-apple-retail-switzerland-ch"
+        "fr": "resident-aiml-modele-de-fondation-apple-afm-apple-retail-switzerland-zurich"
       },
       "company": "Apple Retail Switzerland",
       "companyKey": "apple-retail-switzerland",
@@ -2094,14 +2113,22 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-17T02:08:34.064Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:08:34.064Z"
+      "firstSeenAt": "2026-12-18T02:08:34.064Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aiml-resident-apple-foundation-model-afm-apple-retail-switzerland-ch"
+        ],
+        "fr": [
+          "aiml-resident-apple-foundation-model-afm-apple-retail-switzerland-ch"
+        ]
+      }
     },
     {
       "id": "apple-retail-switzerland-ef7e8b454e3d",
-      "slug": "aiml-resident-agentic-ai-apple-retail-switzerland-ch",
+      "slug": "residente-aiml-ia-agentica-apple-retail-switzerland-lausanne",
       "slugByLocale": {
         "en": "aiml-resident-agentic-ai-apple-retail-switzerland-ch",
-        "it": "aiml-resident-agentic-ai-apple-retail-switzerland-ch",
+        "it": "residente-aiml-ia-agentica-apple-retail-switzerland-lausanne",
         "de": "aiml-resident-agentic-ai-apple-retail-switzerland-ch",
         "fr": "aiml-resident-agentic-ai-apple-retail-switzerland-ch"
       },
@@ -2166,7 +2193,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T02:08:29.167Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:08:29.167Z"
+      "firstSeenAt": "2026-12-18T02:08:29.167Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aiml-resident-agentic-ai-apple-retail-switzerland-ch"
+        ]
+      }
     },
     {
       "id": "apple-retail-switzerland-86f997e905a7",

@@ -1251,8 +1251,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-bereich-kasse-und-kinderparadies-60-ikea-ch",
         "it": "collaboratore-trice-bereich-kasse-e-kinderparadies-60-ikea-rothenburg",
-        "en": "mitarbeiter-in-bereich-kasse-und-kinderparadies-60-ikea-ch",
-        "fr": "mitarbeiter-in-bereich-kasse-und-kinderparadies-60-ikea-ch"
+        "en": "employee-checkout-and-children-s-play-area-60-ikea-rothenburg-luzern",
+        "fr": "employe-e-au-secteur-caisse-et-espace-enfants-60-ikea-rothenburg-luzern"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -1300,6 +1300,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-bereich-kasse-und-kinderparadies-60-ikea-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-bereich-kasse-und-kinderparadies-60-ikea-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-bereich-kasse-und-kinderparadies-60-ikea-ch"
         ]
       },
@@ -1616,12 +1622,12 @@
     },
     {
       "id": "ikea-aaa26cd1b7c5",
-      "slug": "collaborateur-trice-logistique-70-ikea-ch",
+      "slug": "collaboratore-trice-logistico-a-70-ikea-vernier-geneve",
       "slugByLocale": {
         "fr": "collaborateur-trice-logistique-70-ikea-ch",
-        "it": "collaborateur-trice-logistique-70-ikea-ch",
-        "en": "collaborateur-trice-logistique-70-ikea-ch",
-        "de": "collaborateur-trice-logistique-70-ikea-ch"
+        "it": "collaboratore-trice-logistico-a-70-ikea-vernier-geneve",
+        "en": "logistics-associate-70-ikea-vernier-geneve",
+        "de": "logistikmitarbeiter-in-70-ikea-vernier-geneve"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -1695,7 +1701,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-15T01:45:23.708Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:45:23.708Z"
+      "firstSeenAt": "2026-12-18T01:45:23.708Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-trice-logistique-70-ikea-ch"
+        ],
+        "en": [
+          "collaborateur-trice-logistique-70-ikea-ch"
+        ],
+        "de": [
+          "collaborateur-trice-logistique-70-ikea-ch"
+        ]
+      }
     },
     {
       "id": "ikea-3115a2adccd2",
@@ -2057,8 +2074,8 @@
       "slugByLocale": {
         "de": "mitabeiter-in-logistik-picking-60-befristet-bis-30-06-2027-ikea-ch",
         "it": "mitabeiter-in-logistik-picking-60-befristet-bis-30-06-2027-ikea-dietlikon",
-        "en": "mitabeiter-in-logistik-picking-60-befristet-bis-30-06-2027-ikea-ch",
-        "fr": "mitabeiter-in-logistik-picking-60-befristet-bis-30-06-2027-ikea-ch"
+        "en": "logistics-picking-associate-60-fixed-term-until-june-30-2027-ikea-dietlikon-zurich",
+        "fr": "employe-e-logistique-picking-60-a-duree-determinee-jusqu-au-30-06-2027-ikea-dietlikon-zurich"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -2106,6 +2123,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitabeiter-in-logistik-picking-60-befristet-bis-30-06-2027-ikea-ch"
+        ],
+        "en": [
+          "mitabeiter-in-logistik-picking-60-befristet-bis-30-06-2027-ikea-ch"
+        ],
+        "fr": [
           "mitabeiter-in-logistik-picking-60-befristet-bis-30-06-2027-ikea-ch"
         ]
       },

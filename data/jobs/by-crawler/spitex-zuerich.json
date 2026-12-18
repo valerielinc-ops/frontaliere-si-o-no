@@ -492,7 +492,7 @@
         "de": "ict-supporter-in-engineering-100-a-spitex-zuerich-zurich",
         "it": "ict-supporter-in-engineering-100-a-spitex-zuerich-zurich",
         "en": "ict-supporter-in-engineering-100-a-spitex-zuerich-zurich",
-        "fr": "ict-supporter-in-engineering-100-a-spitex-zuerich-zurich"
+        "fr": "support-tic-ingenierie-100-a-spitex-zurich-zurich"
       },
       "company": "Spitex Zürich",
       "companyKey": "spitex-zuerich",
@@ -555,16 +555,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T14:42:39.416Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T14:42:39.416Z"
+      "firstSeenAt": "2026-12-18T14:42:39.416Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "ict-supporter-in-engineering-100-a-spitex-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "spitex-zuerich-40c37fc5dfde",
-      "slug": "ict-supporter-in-1st-level-80-100-a-spitex-zuerich-zurich",
+      "slug": "addetto-a-al-supporto-ict-1-livello-80-100-a-spitex-zurich-zurich",
       "slugByLocale": {
         "de": "ict-supporter-in-1st-level-80-100-a-spitex-zuerich-zurich",
-        "it": "ict-supporter-in-1st-level-80-100-a-spitex-zuerich-zurich",
+        "it": "addetto-a-al-supporto-ict-1-livello-80-100-a-spitex-zurich-zurich",
         "en": "ict-supporter-in-1st-level-80-100-a-spitex-zuerich-zurich",
-        "fr": "ict-supporter-in-1st-level-80-100-a-spitex-zuerich-zurich"
+        "fr": "specialiste-support-ict-1er-niveau-80-100-a-spitex-zurich-zurich"
       },
       "company": "Spitex Zürich",
       "companyKey": "spitex-zuerich",
@@ -627,16 +632,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T14:42:38.803Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T23:07:13.026Z"
+      "firstSeenAt": "2026-09-19T23:07:13.026Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-supporter-in-1st-level-80-100-a-spitex-zuerich-zurich"
+        ],
+        "fr": [
+          "ict-supporter-in-1st-level-80-100-a-spitex-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "spitex-zuerich-86489f1c240f",
-      "slug": "interrai-hc-cmh-ausbildner-in-spitex-zuerich-zurich",
+      "slug": "formatore-formatrice-interrai-hc-cmh-spitex-zurich-zurich",
       "slugByLocale": {
         "de": "interrai-hc-cmh-ausbildner-in-spitex-zuerich-zurich",
-        "it": "interrai-hc-cmh-ausbildner-in-spitex-zuerich-zurich",
-        "en": "interrai-hc-cmh-ausbildner-in-spitex-zuerich-zurich",
-        "fr": "interrai-hc-cmh-ausbildner-in-spitex-zuerich-zurich"
+        "it": "formatore-formatrice-interrai-hc-cmh-spitex-zurich-zurich",
+        "en": "interrai-hc-cmh-trainer-spitex-zurich-zurich",
+        "fr": "formateur-formatrice-interrai-hc-cmh-spitex-zurich-zurich"
       },
       "company": "Spitex Zürich",
       "companyKey": "spitex-zuerich",
@@ -699,14 +712,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T14:42:38.250Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T14:42:38.250Z"
+      "firstSeenAt": "2026-12-18T14:42:38.250Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "interrai-hc-cmh-ausbildner-in-spitex-zuerich-zurich"
+        ],
+        "en": [
+          "interrai-hc-cmh-ausbildner-in-spitex-zuerich-zurich"
+        ],
+        "fr": [
+          "interrai-hc-cmh-ausbildner-in-spitex-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "spitex-zuerich-7087c1885b9f",
-      "slug": "fachfrau-mann-gesundheit-fage-somatik-40-90-a-spitex-zurich",
+      "slug": "operatore-operatrice-socio-sanitario-a-oss-medicina-generale-40-90-a-spitex-zurich-zurich",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-fage-somatik-40-90-a-spitex-zuerich-zurich",
-        "it": "fachfrau-mann-gesundheit-fage-somatik-40-90-a-spitex-zurich",
+        "it": "operatore-operatrice-socio-sanitario-a-oss-medicina-generale-40-90-a-spitex-zurich-zurich",
         "en": "fachfrau-mann-gesundheit-fage-somatik-40-90-a-spitex-zuerich-zurich",
         "fr": "fachfrau-mann-gesundheit-fage-somatik-40-90-a-spitex-zuerich-zurich"
       },
@@ -756,11 +780,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "fachfrau-mann-gesundheit-fage-somatik-40-90-a-spitex-zuerich-zurich"
+          "fachfrau-mann-gesundheit-fage-somatik-40-90-a-spitex-zuerich-zurich",
+          "fachfrau-mann-gesundheit-fage-somatik-40-90-a-spitex-zurich"
         ]
       },
       "previousSlugs": [
-        "fachfrau-mann-gesundheit-fage-somatik-40-90-a-spitex-zuerich-zurich"
+        "fachfrau-mann-gesundheit-fage-somatik-40-90-a-spitex-zuerich-zurich",
+        "fachfrau-mann-gesundheit-fage-somatik-40-90-a-spitex-zurich"
       ],
       "salaryMin": 82400,
       "salaryMax": 115200,
@@ -783,10 +809,10 @@
     },
     {
       "id": "spitex-zuerich-5a0f9d782c7c",
-      "slug": "pflegeexpert-in-apn-80-100-a-spitex-zuerich-zurich",
+      "slug": "infermiere-a-specializzato-a-apn-80-100-a-spitex-zurich-zurich",
       "slugByLocale": {
         "de": "pflegeexpert-in-apn-80-100-a-spitex-zuerich-zurich",
-        "it": "pflegeexpert-in-apn-80-100-a-spitex-zuerich-zurich",
+        "it": "infermiere-a-specializzato-a-apn-80-100-a-spitex-zurich-zurich",
         "en": "pflegeexpert-in-apn-80-100-a-spitex-zuerich-zurich",
         "fr": "pflegeexpert-in-apn-80-100-a-spitex-zuerich-zurich"
       },
@@ -851,7 +877,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T14:42:37.052Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-26T21:45:27.986Z"
+      "firstSeenAt": "2026-11-26T21:45:27.986Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegeexpert-in-apn-80-100-a-spitex-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "spitex-zuerich-f43b449766e9",

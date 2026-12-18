@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "stadler-rail-8f2bb201abc1",
-      "slug": "collaboratore-trice-elektrovormontage-verdrahtung-stadler-rail-bussnang",
+      "slug": "addetto-a-al-preassemblaggio-elettrico-e-al-cablaggio-stadler-rail-bussnang",
       "slugByLocale": {
         "de": "mitarbeiter-in-elektrovormontage-verdrahtung-stadler-rail-ch",
-        "it": "collaboratore-trice-elektrovormontage-verdrahtung-stadler-rail-bussnang",
-        "en": "mitarbeiter-in-elektrovormontage-verdrahtung-stadler-rail-ch",
-        "fr": "collaborateur-trice-elektrovormontage-verdrahtung-stadler-rail-bussnang"
+        "it": "addetto-a-al-preassemblaggio-elettrico-e-al-cablaggio-stadler-rail-bussnang",
+        "en": "electrical-pre-assembly-wiring-employee-stadler-rail-bussnang",
+        "fr": "employe-e-en-pre-assemblage-electrique-et-cablage-stadler-rail-bussnang"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -58,14 +58,21 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-elektrovormontage-verdrahtung-stadler-rail-ch"
+          "mitarbeiter-in-elektrovormontage-verdrahtung-stadler-rail-ch",
+          "collaboratore-trice-elektrovormontage-verdrahtung-stadler-rail-bussnang"
         ],
         "fr": [
+          "mitarbeiter-in-elektrovormontage-verdrahtung-stadler-rail-ch",
+          "collaborateur-trice-elektrovormontage-verdrahtung-stadler-rail-bussnang"
+        ],
+        "en": [
           "mitarbeiter-in-elektrovormontage-verdrahtung-stadler-rail-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-elektrovormontage-verdrahtung-stadler-rail-ch"
+        "mitarbeiter-in-elektrovormontage-verdrahtung-stadler-rail-ch",
+        "collaboratore-trice-elektrovormontage-verdrahtung-stadler-rail-bussnang",
+        "collaborateur-trice-elektrovormontage-verdrahtung-stadler-rail-bussnang"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,

@@ -3142,12 +3142,12 @@
     },
     {
       "id": "kanton-gr-be26dcc7d390",
-      "slug": "schulsekretar-in-kanton-gr-ch",
+      "slug": "segretario-a-scolastico-a-kantonale-verwaltung-graubunden-chur",
       "slugByLocale": {
         "de": "schulsekretar-in-kanton-gr-ch",
-        "it": "schulsekretar-in-kanton-gr-ch",
-        "en": "schulsekretar-in-kanton-gr-ch",
-        "fr": "schulsekretar-in-kanton-gr-ch"
+        "it": "segretario-a-scolastico-a-kantonale-verwaltung-graubunden-chur",
+        "en": "school-secretary-kantonale-verwaltung-graubunden-chur",
+        "fr": "secretaire-d-ecole-kantonale-verwaltung-graubunden-chur"
       },
       "company": "Kantonale Verwaltung Graubünden",
       "companyKey": "kanton-gr",
@@ -3215,7 +3215,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:46:59.423Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:46:59.423Z"
+      "firstSeenAt": "2026-12-18T01:46:59.423Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schulsekretar-in-kanton-gr-ch"
+        ],
+        "en": [
+          "schulsekretar-in-kanton-gr-ch"
+        ],
+        "fr": [
+          "schulsekretar-in-kanton-gr-ch"
+        ]
+      }
     },
     {
       "id": "kanton-gr-96eb136723a2",
@@ -3477,12 +3488,12 @@
     },
     {
       "id": "kanton-gr-0fcf2885ec13",
-      "slug": "sachbearbeiter-in-verkehrsstutzpunkt-chur-kantonale-verwaltung-graubunden-chur",
+      "slug": "impiegato-a-amministrativo-a-presso-il-centro-di-supporto-al-traffico-di-coira-kantonale-verwaltung-graubunden-chur",
       "slugByLocale": {
         "de": "sachbearbeiter-in-verkehrsstutzpunkt-chur-kanton-gr-ch",
-        "it": "sachbearbeiter-in-verkehrsstutzpunkt-chur-kantonale-verwaltung-graubunden-chur",
-        "en": "sachbearbeiter-in-verkehrsstutzpunkt-chur-kantonale-verwaltung-graubunden-chur",
-        "fr": "sachbearbeiter-in-verkehrsstutzpunkt-chur-kantonale-verwaltung-graubunden-chur"
+        "it": "impiegato-a-amministrativo-a-presso-il-centro-di-supporto-al-traffico-di-coira-kantonale-verwaltung-graubunden-chur",
+        "en": "administrative-officer-traffic-support-centre-chur-kantonale-verwaltung-graubunden-chur",
+        "fr": "collaborateur-collaboratrice-administratif-administrative-au-centre-de-soutien-a-la-circulation-de-chur-kantonale"
       },
       "company": "Kantonale Verwaltung Graubünden",
       "companyKey": "kanton-gr",
@@ -3534,11 +3545,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-verkehrsstutzpunkt-chur-kanton-gr-ch"
+          "sachbearbeiter-in-verkehrsstutzpunkt-chur-kanton-gr-ch",
+          "sachbearbeiter-in-verkehrsstutzpunkt-chur-kantonale-verwaltung-graubunden-chur"
+        ],
+        "en": [
+          "sachbearbeiter-in-verkehrsstutzpunkt-chur-kantonale-verwaltung-graubunden-chur"
+        ],
+        "fr": [
+          "sachbearbeiter-in-verkehrsstutzpunkt-chur-kantonale-verwaltung-graubunden-chur"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-verkehrsstutzpunkt-chur-kanton-gr-ch"
+        "sachbearbeiter-in-verkehrsstutzpunkt-chur-kanton-gr-ch",
+        "sachbearbeiter-in-verkehrsstutzpunkt-chur-kantonale-verwaltung-graubunden-chur"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -3651,8 +3670,8 @@
       "slugByLocale": {
         "de": "jurist-in-aufsicht-und-verfahren-kanton-gr-ch",
         "it": "jurist-in-aufsicht-e-verfahren-kantonale-verwaltung-graubunden-chur",
-        "en": "jurist-in-aufsicht-und-verfahren-kanton-gr-ch",
-        "fr": "jurist-in-aufsicht-und-verfahren-kanton-gr-ch"
+        "en": "lawyer-supervision-and-proceedings-kantonale-verwaltung-graubunden-chur",
+        "fr": "juriste-en-surveillance-et-procedures-kantonale-verwaltung-graubunden-chur"
       },
       "company": "Kantonale Verwaltung Graubünden",
       "companyKey": "kanton-gr",
@@ -3704,6 +3723,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "jurist-in-aufsicht-und-verfahren-kanton-gr-ch"
+        ],
+        "en": [
+          "jurist-in-aufsicht-und-verfahren-kanton-gr-ch"
+        ],
+        "fr": [
           "jurist-in-aufsicht-und-verfahren-kanton-gr-ch"
         ]
       },
@@ -4417,12 +4442,12 @@
     },
     {
       "id": "kanton-gr-e3ad46bfb856",
-      "slug": "sekretar-in-fachstelle-integration-kanton-gr-ch",
+      "slug": "segretario-a-dell-ufficio-specializzato-per-l-integrazione-kantonale-verwaltung-graubunden-chur",
       "slugByLocale": {
         "de": "sekretar-in-fachstelle-integration-kanton-gr-ch",
-        "it": "sekretar-in-fachstelle-integration-kanton-gr-ch",
-        "en": "sekretar-in-fachstelle-integration-kanton-gr-ch",
-        "fr": "sekretar-in-fachstelle-integration-kanton-gr-ch"
+        "it": "segretario-a-dell-ufficio-specializzato-per-l-integrazione-kantonale-verwaltung-graubunden-chur",
+        "en": "secretary-integration-office-kantonale-verwaltung-graubunden-chur",
+        "fr": "secretaire-du-service-specialise-integration-kantonale-verwaltung-graubunden-chur"
       },
       "company": "Kantonale Verwaltung Graubünden",
       "companyKey": "kanton-gr",
@@ -4490,7 +4515,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-12T01:46:50.570Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:46:50.570Z"
+      "firstSeenAt": "2026-12-18T01:46:50.570Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sekretar-in-fachstelle-integration-kanton-gr-ch"
+        ],
+        "en": [
+          "sekretar-in-fachstelle-integration-kanton-gr-ch"
+        ],
+        "fr": [
+          "sekretar-in-fachstelle-integration-kanton-gr-ch"
+        ]
+      }
     },
     {
       "id": "kanton-gr-8b0d001180c0",

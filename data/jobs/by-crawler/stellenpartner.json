@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "stellenpartner-c14bfd908f16",
-      "slug": "zimmermann-zimmerin-con-holzbau-e-montage-stellenpartner-ag-aarau",
+      "slug": "carpentiere-carpentiera-per-costruzioni-in-legno-e-montaggio-stellenpartner-ag-aarau-aargau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-mit-holzbau-und-montage-aarau-aargau-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-con-holzbau-e-montage-stellenpartner-ag-aarau",
-        "en": "zimmermann-zimmerin-mit-holzbau-und-montage-aarau-aargau-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-mit-holzbau-und-montage-aarau-aargau-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-costruzioni-in-legno-e-montaggio-stellenpartner-ag-aarau-aargau",
+        "en": "carpenter-in-timber-construction-and-installation-stellenpartner-ag-aarau-aargau",
+        "fr": "charpentier-charpentiere-en-construction-bois-et-montage-stellenpartner-ag-aarau-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -57,11 +57,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-mit-holzbau-und-montage-aarau-aargau-stellenpartner-ch",
+          "zimmermann-zimmerin-con-holzbau-e-montage-stellenpartner-ag-aarau"
+        ],
+        "en": [
+          "zimmermann-zimmerin-mit-holzbau-und-montage-aarau-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-mit-holzbau-und-montage-aarau-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-mit-holzbau-und-montage-aarau-aargau-stellenpartner-ch"
+        "zimmermann-zimmerin-mit-holzbau-und-montage-aarau-aargau-stellenpartner-ch",
+        "zimmermann-zimmerin-con-holzbau-e-montage-stellenpartner-ag-aarau"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -82,7 +90,7 @@
       "validThrough": "2027-03-16T01:43:20.075Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.075Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-2960860ff546",
@@ -452,12 +460,12 @@
     },
     {
       "id": "stellenpartner-132bf7a8017d",
-      "slug": "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-bulach",
+      "slug": "carpentiere-carpentiera-per-ristrutturazioni-e-rinnovamenti-stellenpartner-ag-bulach-zurich",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-bulach-zurich-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-bulach",
-        "en": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-bulach-zurich-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-bulach-zurich-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-ristrutturazioni-e-rinnovamenti-stellenpartner-ag-bulach-zurich",
+        "en": "carpenter-for-alterations-and-renovations-stellenpartner-ag-bulach-zurich",
+        "fr": "charpentier-charpentiere-pour-transformations-et-renovations-stellenpartner-ag-bulach-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -504,11 +512,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-bulach-zurich-stellenpartner-ch",
+          "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-bulach"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-bulach-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-umbauten-und-renovierungen-bulach-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-umbauten-und-renovierungen-bulach-zurich-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-umbauten-und-renovierungen-bulach-zurich-stellenpartner-ch",
+        "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-bulach"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -529,16 +545,16 @@
       "validThrough": "2027-03-07T01:43:20.072Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.072Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-7e4d68372926",
-      "slug": "zimmermann-zimmerin-per-umbau-e-renovationen-stellenpartner-ag-zurich",
+      "slug": "carpentiere-carpentiera-per-ristrutturazioni-e-rinnovi-stellenpartner-ag-zurich-zurich",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-umbau-und-renovationen-zurich-zurich-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-umbau-e-renovationen-stellenpartner-ag-zurich",
-        "en": "zimmermann-zimmerin-fur-umbau-und-renovationen-zurich-zurich-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-umbau-und-renovationen-zurich-zurich-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-ristrutturazioni-e-rinnovi-stellenpartner-ag-zurich-zurich",
+        "en": "carpenter-for-alterations-and-renovations-stellenpartner-ag-zurich-zurich",
+        "fr": "charpentier-charpentiere-pour-transformation-et-renovations-stellenpartner-ag-zurich-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -585,11 +601,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-umbau-und-renovationen-zurich-zurich-stellenpartner-ch",
+          "zimmermann-zimmerin-per-umbau-e-renovationen-stellenpartner-ag-zurich"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-umbau-und-renovationen-zurich-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-umbau-und-renovationen-zurich-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-umbau-und-renovationen-zurich-zurich-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-umbau-und-renovationen-zurich-zurich-stellenpartner-ch",
+        "zimmermann-zimmerin-per-umbau-e-renovationen-stellenpartner-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -610,16 +634,16 @@
       "validThrough": "2027-03-16T01:43:20.071Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.071Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-e2e1ea664503",
-      "slug": "zimmermann-zimmerin-per-umbauten-e-innenausbau-stellenpartner-ag-lenzburg",
+      "slug": "carpentiere-carpentiera-per-ristrutturazioni-e-finiture-d-interni-stellenpartner-ag-lenzburg-aargau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-umbauten-und-innenausbau-lenzburg-aargau-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-umbauten-e-innenausbau-stellenpartner-ag-lenzburg",
-        "en": "zimmermann-zimmerin-fur-umbauten-und-innenausbau-lenzburg-aargau-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-umbauten-und-innenausbau-lenzburg-aargau-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-ristrutturazioni-e-finiture-d-interni-stellenpartner-ag-lenzburg-aargau",
+        "en": "carpenter-for-alterations-and-interior-finishing-stellenpartner-ag-lenzburg-aargau",
+        "fr": "charpentier-charpentiere-pour-transformations-et-amenagement-interieur-stellenpartner-ag-lenzburg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -666,11 +690,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-umbauten-und-innenausbau-lenzburg-aargau-stellenpartner-ch",
+          "zimmermann-zimmerin-per-umbauten-e-innenausbau-stellenpartner-ag-lenzburg"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-umbauten-und-innenausbau-lenzburg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-umbauten-und-innenausbau-lenzburg-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-umbauten-und-innenausbau-lenzburg-aargau-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-umbauten-und-innenausbau-lenzburg-aargau-stellenpartner-ch",
+        "zimmermann-zimmerin-per-umbauten-e-innenausbau-stellenpartner-ag-lenzburg"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -691,16 +723,16 @@
       "validThrough": "2027-03-16T01:43:20.071Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.071Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-3e902bc236f4",
-      "slug": "zimmermann-zimmerin-per-renovationen-e-umbauten-stellenpartner-ag-zurich",
+      "slug": "carpentiere-carpentiera-per-ristrutturazioni-e-modifiche-stellenpartner-ag-zurich-zurich",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-renovationen-und-umbauten-zurich-zurich-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-renovationen-e-umbauten-stellenpartner-ag-zurich",
-        "en": "zimmermann-zimmerin-fur-renovationen-und-umbauten-zurich-zurich-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-renovationen-und-umbauten-zurich-zurich-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-ristrutturazioni-e-modifiche-stellenpartner-ag-zurich-zurich",
+        "en": "carpenter-for-renovations-and-alterations-stellenpartner-ag-zurich-zurich",
+        "fr": "charpentier-charpentiere-pour-renovations-et-transformations-stellenpartner-ag-zurich-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -747,11 +779,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-renovationen-und-umbauten-zurich-zurich-stellenpartner-ch",
+          "zimmermann-zimmerin-per-renovationen-e-umbauten-stellenpartner-ag-zurich"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-renovationen-und-umbauten-zurich-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-renovationen-und-umbauten-zurich-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-renovationen-und-umbauten-zurich-zurich-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-renovationen-und-umbauten-zurich-zurich-stellenpartner-ch",
+        "zimmermann-zimmerin-per-renovationen-e-umbauten-stellenpartner-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -772,16 +812,16 @@
       "validThrough": "2027-03-16T01:43:20.070Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.070Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-e7503738aced",
-      "slug": "zimmermann-zimmerin-per-renovationen-e-umbauten-stellenpartner-ag-zug",
+      "slug": "carpentiere-carpentiera-per-ristrutturazioni-e-modifiche-stellenpartner-ag-zug-zug",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-renovationen-e-umbauten-stellenpartner-ag-zug",
-        "en": "zimmermann-zimmerin-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-ristrutturazioni-e-modifiche-stellenpartner-ag-zug-zug",
+        "en": "carpenter-for-renovations-and-alterations-stellenpartner-ag-zug-zug",
+        "fr": "charpentier-charpentiere-pour-renovations-et-transformations-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -828,11 +868,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch",
+          "zimmermann-zimmerin-per-renovationen-e-umbauten-stellenpartner-ag-zug"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch",
+        "zimmermann-zimmerin-per-renovationen-e-umbauten-stellenpartner-ag-zug"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -853,16 +901,16 @@
       "validThrough": "2027-02-28T01:43:20.070Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.070Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-97e49543acd1",
-      "slug": "zimmermann-zimmerin-per-produktion-e-montage-stellenpartner-ag-wil-sg",
+      "slug": "carpentiere-carpentiera-per-la-produzione-e-il-montaggio-stellenpartner-ag-wil-sg-st-gallen",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-produktion-und-montage-wil-sg-st-gallen-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-produktion-e-montage-stellenpartner-ag-wil-sg",
-        "en": "zimmermann-zimmerin-fur-produktion-und-montage-wil-sg-st-gallen-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-produktion-und-montage-wil-sg-st-gallen-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-la-produzione-e-il-montaggio-stellenpartner-ag-wil-sg-st-gallen",
+        "en": "carpenter-for-production-and-installation-stellenpartner-ag-wil-sg-st-gallen",
+        "fr": "charpentier-charpentiere-pour-la-production-et-le-montage-stellenpartner-ag-wil-sg-st-gallen"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -909,11 +957,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-produktion-und-montage-wil-sg-st-gallen-stellenpartner-ch",
+          "zimmermann-zimmerin-per-produktion-e-montage-stellenpartner-ag-wil-sg"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-produktion-und-montage-wil-sg-st-gallen-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-produktion-und-montage-wil-sg-st-gallen-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-produktion-und-montage-wil-sg-st-gallen-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-produktion-und-montage-wil-sg-st-gallen-stellenpartner-ch",
+        "zimmermann-zimmerin-per-produktion-e-montage-stellenpartner-ag-wil-sg"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -934,16 +990,16 @@
       "validThrough": "2027-03-07T01:43:20.069Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.069Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-eff8887e5c40",
-      "slug": "zimmermann-zimmerin-per-montagearbeiten-stellenpartner-ag-luzern",
+      "slug": "carpentiere-carpentiera-per-lavori-di-montaggio-stellenpartner-ag-luzern-luzern",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-montagearbeiten-luzern-luzern-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-montagearbeiten-stellenpartner-ag-luzern",
-        "en": "zimmermann-zimmerin-fur-montagearbeiten-luzern-luzern-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-montagearbeiten-luzern-luzern-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-lavori-di-montaggio-stellenpartner-ag-luzern-luzern",
+        "en": "carpenter-for-installation-work-stellenpartner-ag-luzern-luzern",
+        "fr": "charpentier-charpentiere-pour-les-travaux-de-montage-stellenpartner-ag-luzern-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -990,11 +1046,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-montagearbeiten-luzern-luzern-stellenpartner-ch",
+          "zimmermann-zimmerin-per-montagearbeiten-stellenpartner-ag-luzern"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-montagearbeiten-luzern-luzern-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-montagearbeiten-luzern-luzern-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-montagearbeiten-luzern-luzern-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-montagearbeiten-luzern-luzern-stellenpartner-ch",
+        "zimmermann-zimmerin-per-montagearbeiten-stellenpartner-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -1015,16 +1079,16 @@
       "validThrough": "2027-02-25T01:43:20.069Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.069Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-aade08a0b0e1",
-      "slug": "zimmermann-zimmerin-per-renovationen-e-umbauten-stellenpartner-ag-luzern",
+      "slug": "carpentiere-carpentiera-per-ristrutturazioni-e-modifiche-stellenpartner-ag-luzern-luzern",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-renovationen-und-umbauten-luzern-luzern-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-renovationen-e-umbauten-stellenpartner-ag-luzern",
-        "en": "zimmermann-zimmerin-fur-renovationen-und-umbauten-luzern-luzern-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-renovationen-und-umbauten-luzern-luzern-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-ristrutturazioni-e-modifiche-stellenpartner-ag-luzern-luzern",
+        "en": "carpenter-for-renovations-and-alterations-stellenpartner-ag-luzern-luzern",
+        "fr": "charpentier-charpentiere-pour-renovations-et-transformations-stellenpartner-ag-luzern-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -1071,11 +1135,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-renovationen-und-umbauten-luzern-luzern-stellenpartner-ch",
+          "zimmermann-zimmerin-per-renovationen-e-umbauten-stellenpartner-ag-luzern"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-renovationen-und-umbauten-luzern-luzern-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-renovationen-und-umbauten-luzern-luzern-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-renovationen-und-umbauten-luzern-luzern-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-renovationen-und-umbauten-luzern-luzern-stellenpartner-ch",
+        "zimmermann-zimmerin-per-renovationen-e-umbauten-stellenpartner-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -1096,16 +1168,16 @@
       "validThrough": "2027-02-25T01:43:20.069Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.069Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-8e4edda7489f",
-      "slug": "zimmermann-zimmerin-per-montage-auf-der-baustelle-stellenpartner-ag-zug",
+      "slug": "carpentiere-carpentiera-per-il-montaggio-in-cantiere-stellenpartner-ag-zug-zug",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-montage-auf-der-baustelle-zug-zug-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-montage-auf-der-baustelle-stellenpartner-ag-zug",
-        "en": "zimmermann-zimmerin-fur-montage-auf-der-baustelle-zug-zug-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-montage-auf-der-baustelle-zug-zug-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-il-montaggio-in-cantiere-stellenpartner-ag-zug-zug",
+        "en": "carpenter-for-on-site-installation-stellenpartner-ag-zug-zug",
+        "fr": "charpentier-charpentiere-pour-le-montage-sur-chantier-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -1152,11 +1224,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-montage-auf-der-baustelle-zug-zug-stellenpartner-ch",
+          "zimmermann-zimmerin-per-montage-auf-der-baustelle-stellenpartner-ag-zug"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-montage-auf-der-baustelle-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-montage-auf-der-baustelle-zug-zug-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-montage-auf-der-baustelle-zug-zug-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-montage-auf-der-baustelle-zug-zug-stellenpartner-ch",
+        "zimmermann-zimmerin-per-montage-auf-der-baustelle-stellenpartner-ag-zug"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -1177,7 +1257,7 @@
       "validThrough": "2027-02-24T01:43:20.068Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.068Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-9dbeb6f1531f",
@@ -1269,12 +1349,12 @@
     },
     {
       "id": "stellenpartner-ccbbc7ff42e7",
-      "slug": "zimmermann-zimmerin-per-holzschalungen-stellenpartner-ag-dielsdorf",
+      "slug": "carpentiere-carpentiera-per-casseforme-in-legno-stellenpartner-ag-dielsdorf-zurich",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzschalungen-dielsdorf-zurich-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-holzschalungen-stellenpartner-ag-dielsdorf",
-        "en": "zimmermann-zimmerin-fur-holzschalungen-dielsdorf-zurich-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-holzschalungen-dielsdorf-zurich-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-casseforme-in-legno-stellenpartner-ag-dielsdorf-zurich",
+        "en": "carpenter-for-timber-formwork-stellenpartner-ag-dielsdorf-zurich",
+        "fr": "charpentier-charpentiere-pour-coffrages-en-bois-stellenpartner-ag-dielsdorf-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -1321,11 +1401,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-holzschalungen-dielsdorf-zurich-stellenpartner-ch",
+          "zimmermann-zimmerin-per-holzschalungen-stellenpartner-ag-dielsdorf"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-holzschalungen-dielsdorf-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-holzschalungen-dielsdorf-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-holzschalungen-dielsdorf-zurich-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-holzschalungen-dielsdorf-zurich-stellenpartner-ch",
+        "zimmermann-zimmerin-per-holzschalungen-stellenpartner-ag-dielsdorf"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -1346,16 +1434,16 @@
       "validThrough": "2027-03-16T01:43:20.067Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.067Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-2abf83155e18",
-      "slug": "zimmermann-zimmerin-per-innenausbau-stellenpartner-ag-arbon",
+      "slug": "carpentiere-carpentiera-per-lavori-di-finitura-interna-stellenpartner-ag-arbon-thurgau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-innenausbau-arbon-thurgau-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-innenausbau-stellenpartner-ag-arbon",
-        "en": "zimmermann-zimmerin-fur-innenausbau-arbon-thurgau-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-innenausbau-arbon-thurgau-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-lavori-di-finitura-interna-stellenpartner-ag-arbon-thurgau",
+        "en": "carpenter-for-interior-construction-stellenpartner-ag-arbon-thurgau",
+        "fr": "charpentier-charpentiere-pour-l-amenagement-interieur-stellenpartner-ag-arbon-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -1402,11 +1490,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-innenausbau-arbon-thurgau-stellenpartner-ch",
+          "zimmermann-zimmerin-per-innenausbau-stellenpartner-ag-arbon"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-innenausbau-arbon-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-innenausbau-arbon-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-innenausbau-arbon-thurgau-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-innenausbau-arbon-thurgau-stellenpartner-ch",
+        "zimmermann-zimmerin-per-innenausbau-stellenpartner-ag-arbon"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -1427,7 +1523,7 @@
       "validThrough": "2027-03-07T01:43:20.067Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.067Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-24904af7f5c2",
@@ -1520,12 +1616,12 @@
     },
     {
       "id": "stellenpartner-0a89e231053a",
-      "slug": "zimmermann-zimmerin-per-holzbauprojekte-stellenpartner-ag-dietikon",
+      "slug": "carpentiere-carpentiera-per-progetti-di-costruzione-in-legno-stellenpartner-ag-dietikon-zurich",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzbauprojekte-dietikon-zurich-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-holzbauprojekte-stellenpartner-ag-dietikon",
-        "en": "zimmermann-zimmerin-fur-holzbauprojekte-dietikon-zurich-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-holzbauprojekte-dietikon-zurich-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-progetti-di-costruzione-in-legno-stellenpartner-ag-dietikon-zurich",
+        "en": "carpenter-for-timber-construction-projects-stellenpartner-ag-dietikon-zurich",
+        "fr": "charpentier-charpentiere-pour-projets-de-construction-en-bois-stellenpartner-ag-dietikon-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -1572,11 +1668,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-holzbauprojekte-dietikon-zurich-stellenpartner-ch",
+          "zimmermann-zimmerin-per-holzbauprojekte-stellenpartner-ag-dietikon"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-holzbauprojekte-dietikon-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-holzbauprojekte-dietikon-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-holzbauprojekte-dietikon-zurich-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-holzbauprojekte-dietikon-zurich-stellenpartner-ch",
+        "zimmermann-zimmerin-per-holzbauprojekte-stellenpartner-ag-dietikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -1597,16 +1701,16 @@
       "validThrough": "2027-03-16T01:43:20.064Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.064Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-bd8476ca02bf",
-      "slug": "zimmermann-zimmerin-per-holzbauprojekte-stellenpartner-ag-kulm",
+      "slug": "carpentiere-carpentiera-per-progetti-di-costruzione-in-legno-stellenpartner-ag-kulm-aargau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzbauprojekte-kulm-aargau-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-holzbauprojekte-stellenpartner-ag-kulm",
-        "en": "zimmermann-zimmerin-fur-holzbauprojekte-kulm-aargau-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-holzbauprojekte-kulm-aargau-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-progetti-di-costruzione-in-legno-stellenpartner-ag-kulm-aargau",
+        "en": "carpenter-for-timber-construction-projects-stellenpartner-ag-kulm-aargau",
+        "fr": "charpentier-charpentiere-pour-projets-de-construction-en-bois-stellenpartner-ag-kulm-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -1653,11 +1757,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-holzbauprojekte-kulm-aargau-stellenpartner-ch",
+          "zimmermann-zimmerin-per-holzbauprojekte-stellenpartner-ag-kulm"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-holzbauprojekte-kulm-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-holzbauprojekte-kulm-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-holzbauprojekte-kulm-aargau-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-holzbauprojekte-kulm-aargau-stellenpartner-ch",
+        "zimmermann-zimmerin-per-holzbauprojekte-stellenpartner-ag-kulm"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -1678,16 +1790,16 @@
       "validThrough": "2027-03-16T01:43:20.063Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.063Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-e88688f31e47",
-      "slug": "zimmermann-zimmerin-per-holzbauprojekte-stellenpartner-ag-winterthur",
+      "slug": "carpentiere-carpentiera-per-progetti-di-costruzione-in-legno-stellenpartner-ag-winterthur-zurich",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzbauprojekte-winterthur-zurich-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-holzbauprojekte-stellenpartner-ag-winterthur",
-        "en": "zimmermann-zimmerin-fur-holzbauprojekte-winterthur-zurich-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-holzbauprojekte-winterthur-zurich-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-progetti-di-costruzione-in-legno-stellenpartner-ag-winterthur-zurich",
+        "en": "carpenter-for-timber-construction-projects-stellenpartner-ag-winterthur-zurich",
+        "fr": "charpentier-charpentiere-pour-projets-de-construction-en-bois-stellenpartner-ag-winterthur-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -1734,11 +1846,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-holzbauprojekte-winterthur-zurich-stellenpartner-ch",
+          "zimmermann-zimmerin-per-holzbauprojekte-stellenpartner-ag-winterthur"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-holzbauprojekte-winterthur-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-holzbauprojekte-winterthur-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-holzbauprojekte-winterthur-zurich-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-holzbauprojekte-winterthur-zurich-stellenpartner-ch",
+        "zimmermann-zimmerin-per-holzbauprojekte-stellenpartner-ag-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -1759,16 +1879,16 @@
       "validThrough": "2027-03-07T01:43:20.062Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.062Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-d60e2524932d",
-      "slug": "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-muri-ag",
+      "slug": "carpentiere-carpentiera-per-costruzioni-in-legno-e-finiture-d-interni-stellenpartner-ag-muri-ag-aargau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-muri-ag-aargau-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-muri-ag",
-        "en": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-muri-ag-aargau-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-muri-ag-aargau-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-costruzioni-in-legno-e-finiture-d-interni-stellenpartner-ag-muri-ag-aargau",
+        "en": "carpenter-for-timber-construction-and-interior-finishing-stellenpartner-ag-muri-ag-aargau",
+        "fr": "charpentier-charpentiere-pour-la-construction-bois-et-l-amenagement-interieur-stellenpartner-ag-muri-ag-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -1815,11 +1935,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-muri-ag-aargau-stellenpartner-ch",
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-muri-ag"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-muri-ag-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-holzbau-und-innenausbau-muri-ag-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-holzbau-und-innenausbau-muri-ag-aargau-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-holzbau-und-innenausbau-muri-ag-aargau-stellenpartner-ch",
+        "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-muri-ag"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -1840,16 +1968,16 @@
       "validThrough": "2027-03-16T01:43:20.061Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.061Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-9cd6a93bf8a1",
-      "slug": "zimmermann-zimmerin-per-holzbauarbeiten-stellenpartner-ag-zurich",
+      "slug": "carpentiere-carpentiera-per-lavori-di-carpenteria-in-legno-stellenpartner-ag-zurich-zurich",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzbauarbeiten-zurich-zurich-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-holzbauarbeiten-stellenpartner-ag-zurich",
-        "en": "zimmermann-zimmerin-fur-holzbauarbeiten-zurich-zurich-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-holzbauarbeiten-zurich-zurich-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-lavori-di-carpenteria-in-legno-stellenpartner-ag-zurich-zurich",
+        "en": "carpenter-for-timber-construction-work-stellenpartner-ag-zurich-zurich",
+        "fr": "charpentier-charpentiere-pour-travaux-de-construction-en-bois-stellenpartner-ag-zurich-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -1896,11 +2024,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-holzbauarbeiten-zurich-zurich-stellenpartner-ch",
+          "zimmermann-zimmerin-per-holzbauarbeiten-stellenpartner-ag-zurich"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-holzbauarbeiten-zurich-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-holzbauarbeiten-zurich-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-holzbauarbeiten-zurich-zurich-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-holzbauarbeiten-zurich-zurich-stellenpartner-ch",
+        "zimmermann-zimmerin-per-holzbauarbeiten-stellenpartner-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -1921,16 +2057,16 @@
       "validThrough": "2027-03-16T01:43:20.061Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.061Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-c123a66670bd",
-      "slug": "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-luzern",
+      "slug": "carpentiere-carpentiera-per-costruzioni-in-legno-e-finiture-d-interni-stellenpartner-ag-luzern-luzern",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-luzern-luzern-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-luzern",
-        "en": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-luzern-luzern-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-luzern-luzern-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-costruzioni-in-legno-e-finiture-d-interni-stellenpartner-ag-luzern-luzern",
+        "en": "carpenter-for-timber-construction-and-interior-finishing-stellenpartner-ag-luzern-luzern",
+        "fr": "charpentier-charpentiere-pour-la-construction-bois-et-l-amenagement-interieur-stellenpartner-ag-luzern-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -1977,11 +2113,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-luzern-luzern-stellenpartner-ch",
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-luzern"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-luzern-luzern-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-holzbau-und-innenausbau-luzern-luzern-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-holzbau-und-innenausbau-luzern-luzern-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-holzbau-und-innenausbau-luzern-luzern-stellenpartner-ch",
+        "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -2002,16 +2146,16 @@
       "validThrough": "2027-03-11T01:43:20.060Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.060Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-02095b65e9b7",
-      "slug": "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-schaffhausen",
+      "slug": "carpentiere-carpentiera-per-costruzioni-in-legno-e-finiture-d-interni-stellenpartner-ag-schaffhausen-schaffhausen",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-schaffhausen-schaffhausen-stellenpartner",
-        "it": "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-schaffhausen",
-        "en": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-schaffhausen-schaffhausen-stellenpartner",
-        "fr": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-schaffhausen-schaffhausen-stellenpartner"
+        "it": "carpentiere-carpentiera-per-costruzioni-in-legno-e-finiture-d-interni-stellenpartner-ag-schaffhausen-schaffhausen",
+        "en": "carpenter-for-timber-construction-and-interior-finishing-stellenpartner-ag-schaffhausen-schaffhausen",
+        "fr": "charpentier-charpentiere-pour-la-construction-bois-et-l-amenagement-interieur-stellenpartner-ag-schaffhausen"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -2058,11 +2202,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-schaffhausen-schaffhausen-stellenpartner",
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-schaffhausen"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-schaffhausen-schaffhausen-stellenpartner"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-holzbau-und-innenausbau-schaffhausen-schaffhausen-stellenpartner"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-holzbau-und-innenausbau-schaffhausen-schaffhausen-stellenpartner"
+        "zimmermann-zimmerin-fur-holzbau-und-innenausbau-schaffhausen-schaffhausen-stellenpartner",
+        "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-schaffhausen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -2083,16 +2235,16 @@
       "validThrough": "2027-03-07T01:43:20.054Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.054Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-1d6e0165c052",
-      "slug": "zimmermann-zimmerin-per-holz-e-elementbau-stellenpartner-ag-baden",
+      "slug": "carpentiere-carpentiera-per-costruzioni-in-legno-e-prefabbricate-stellenpartner-ag-baden-aargau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holz-und-elementbau-baden-aargau-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-holz-e-elementbau-stellenpartner-ag-baden",
-        "en": "zimmermann-zimmerin-fur-holz-und-elementbau-baden-aargau-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-holz-und-elementbau-baden-aargau-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-costruzioni-in-legno-e-prefabbricate-stellenpartner-ag-baden-aargau",
+        "en": "carpenter-for-timber-and-prefabricated-construction-stellenpartner-ag-baden-aargau",
+        "fr": "charpentier-charpentiere-pour-la-construction-bois-et-la-construction-d-elements-stellenpartner-ag-baden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -2139,11 +2291,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-holz-und-elementbau-baden-aargau-stellenpartner-ch",
+          "zimmermann-zimmerin-per-holz-e-elementbau-stellenpartner-ag-baden"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-holz-und-elementbau-baden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-holz-und-elementbau-baden-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-holz-und-elementbau-baden-aargau-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-holz-und-elementbau-baden-aargau-stellenpartner-ch",
+        "zimmermann-zimmerin-per-holz-e-elementbau-stellenpartner-ag-baden"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -2164,16 +2324,16 @@
       "validThrough": "2027-03-16T01:43:20.053Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.053Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-c1c23a5282c6",
-      "slug": "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-winterthur",
+      "slug": "carpentiere-carpentiera-per-costruzioni-in-legno-e-finiture-d-interni-stellenpartner-ag-winterthur-zurich",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-winterthur-zurich-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-winterthur",
-        "en": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-winterthur-zurich-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-winterthur-zurich-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-costruzioni-in-legno-e-finiture-d-interni-stellenpartner-ag-winterthur-zurich",
+        "en": "carpenter-for-timber-construction-and-interior-finishing-stellenpartner-ag-winterthur-zurich",
+        "fr": "charpentier-charpentiere-pour-la-construction-bois-et-l-amenagement-interieur-stellenpartner-ag-winterthur-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -2220,11 +2380,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-winterthur-zurich-stellenpartner-ch",
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-winterthur"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-winterthur-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-holzbau-und-innenausbau-winterthur-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-holzbau-und-innenausbau-winterthur-zurich-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-holzbau-und-innenausbau-winterthur-zurich-stellenpartner-ch",
+        "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -2245,7 +2413,7 @@
       "validThrough": "2027-03-07T01:43:20.053Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.053Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-4ed64100328c",
@@ -2333,12 +2501,12 @@
     },
     {
       "id": "stellenpartner-09e155395852",
-      "slug": "zimmermann-zimmerin-per-fassaden-e-montagearbeiten-stellenpartner-ag-laufenburg",
+      "slug": "carpentiere-a-per-facciate-e-lavori-di-montaggio-stellenpartner-ag-laufenburg-aargau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-fassaden-und-montagearbeiten-laufenburg-aargau-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-fassaden-e-montagearbeiten-stellenpartner-ag-laufenburg",
-        "en": "zimmermann-zimmerin-fur-fassaden-und-montagearbeiten-laufenburg-aargau-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-fassaden-und-montagearbeiten-laufenburg-aargau-stellenpartner-ch"
+        "it": "carpentiere-a-per-facciate-e-lavori-di-montaggio-stellenpartner-ag-laufenburg-aargau",
+        "en": "carpenter-for-facade-and-installation-work-stellenpartner-ag-laufenburg-aargau",
+        "fr": "charpentier-charpentiere-pour-les-travaux-de-facade-et-de-montage-stellenpartner-ag-laufenburg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -2385,11 +2553,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-fassaden-und-montagearbeiten-laufenburg-aargau-stellenpartner-ch",
+          "zimmermann-zimmerin-per-fassaden-e-montagearbeiten-stellenpartner-ag-laufenburg"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-fassaden-und-montagearbeiten-laufenburg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-fassaden-und-montagearbeiten-laufenburg-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-fassaden-und-montagearbeiten-laufenburg-aargau-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-fassaden-und-montagearbeiten-laufenburg-aargau-stellenpartner-ch",
+        "zimmermann-zimmerin-per-fassaden-e-montagearbeiten-stellenpartner-ag-laufenburg"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -2410,7 +2586,7 @@
       "validThrough": "2027-03-16T01:43:20.052Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.052Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-e81bb53cc7de",
@@ -2500,12 +2676,12 @@
     },
     {
       "id": "stellenpartner-e5dcfb63b550",
-      "slug": "zimmermann-zimmerin-per-elementbau-e-fassadenbau-stellenpartner-ag-weinfelden",
+      "slug": "carpentiere-a-per-costruzioni-prefabbricate-e-facciate-stellenpartner-ag-weinfelden-thurgau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-elementbau-und-fassadenbau-weinfelden-thurgau-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-elementbau-e-fassadenbau-stellenpartner-ag-weinfelden",
-        "en": "zimmermann-zimmerin-fur-elementbau-und-fassadenbau-weinfelden-thurgau-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-elementbau-und-fassadenbau-weinfelden-thurgau-stellenpartner-ch"
+        "it": "carpentiere-a-per-costruzioni-prefabbricate-e-facciate-stellenpartner-ag-weinfelden-thurgau",
+        "en": "carpenter-for-prefabricated-construction-and-facade-construction-stellenpartner-ag-weinfelden-thurgau",
+        "fr": "charpentier-charpentiere-pour-la-construction-d-elements-et-de-facades-stellenpartner-ag-weinfelden-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -2552,11 +2728,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-elementbau-und-fassadenbau-weinfelden-thurgau-stellenpartner-ch",
+          "zimmermann-zimmerin-per-elementbau-e-fassadenbau-stellenpartner-ag-weinfelden"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-elementbau-und-fassadenbau-weinfelden-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-elementbau-und-fassadenbau-weinfelden-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-elementbau-und-fassadenbau-weinfelden-thurgau-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-elementbau-und-fassadenbau-weinfelden-thurgau-stellenpartner-ch",
+        "zimmermann-zimmerin-per-elementbau-e-fassadenbau-stellenpartner-ag-weinfelden"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -2577,7 +2761,7 @@
       "validThrough": "2027-03-16T01:43:20.051Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.051Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-af3ebf9db973",
@@ -2761,12 +2945,12 @@
     },
     {
       "id": "stellenpartner-c645d8bb127b",
-      "slug": "spengler-in-per-abdichtungen-e-blitzschutz-stellenpartner-ag-laufenburg",
+      "slug": "lattoniere-a-per-impermeabilizzazioni-e-protezione-contro-i-fulmini-stellenpartner-ag-laufenburg-aargau",
       "slugByLocale": {
         "de": "spengler-in-fur-abdichtungen-und-blitzschutz-laufenburg-aargau-stellenpartner-ch",
-        "it": "spengler-in-per-abdichtungen-e-blitzschutz-stellenpartner-ag-laufenburg",
-        "en": "spengler-in-fur-abdichtungen-und-blitzschutz-laufenburg-aargau-stellenpartner-ch",
-        "fr": "spengler-in-fur-abdichtungen-und-blitzschutz-laufenburg-aargau-stellenpartner-ch"
+        "it": "lattoniere-a-per-impermeabilizzazioni-e-protezione-contro-i-fulmini-stellenpartner-ag-laufenburg-aargau",
+        "en": "sheet-metal-worker-for-waterproofing-and-lightning-protection-stellenpartner-ag-laufenburg-aargau",
+        "fr": "ferblantier-ferblantiere-en-etancheite-et-protection-contre-la-foudre-stellenpartner-ag-laufenburg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -2813,11 +2997,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "spengler-in-fur-abdichtungen-und-blitzschutz-laufenburg-aargau-stellenpartner-ch",
+          "spengler-in-per-abdichtungen-e-blitzschutz-stellenpartner-ag-laufenburg"
+        ],
+        "en": [
+          "spengler-in-fur-abdichtungen-und-blitzschutz-laufenburg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "spengler-in-fur-abdichtungen-und-blitzschutz-laufenburg-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "spengler-in-fur-abdichtungen-und-blitzschutz-laufenburg-aargau-stellenpartner-ch"
+        "spengler-in-fur-abdichtungen-und-blitzschutz-laufenburg-aargau-stellenpartner-ch",
+        "spengler-in-per-abdichtungen-e-blitzschutz-stellenpartner-ag-laufenburg"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -2838,7 +3030,7 @@
       "validThrough": "2027-03-16T01:43:20.047Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.047Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-c6f5287be982",
@@ -3020,12 +3212,12 @@
     },
     {
       "id": "stellenpartner-9e3f38fc0676",
-      "slug": "schweisser-in-per-kompensatoren-e-apparatebau-stellenpartner-ag-romanshorn",
+      "slug": "saldatore-trice-per-compensatori-e-costruzione-di-apparecchiature-stellenpartner-ag-romanshorn-thurgau",
       "slugByLocale": {
         "de": "schweisser-in-fur-kompensatoren-und-apparatebau-romanshorn-thurgau-stellenpartner-ch",
-        "it": "schweisser-in-per-kompensatoren-e-apparatebau-stellenpartner-ag-romanshorn",
-        "en": "schweisser-in-fur-kompensatoren-und-apparatebau-romanshorn-thurgau-stellenpartner-ch",
-        "fr": "schweisser-in-fur-kompensatoren-und-apparatebau-romanshorn-thurgau-stellenpartner-ch"
+        "it": "saldatore-trice-per-compensatori-e-costruzione-di-apparecchiature-stellenpartner-ag-romanshorn-thurgau",
+        "en": "welder-for-expansion-joints-and-equipment-fabrication-stellenpartner-ag-romanshorn-thurgau",
+        "fr": "soudeur-euse-pour-les-compensateurs-et-la-construction-d-appareils-stellenpartner-ag-romanshorn-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -3072,11 +3264,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schweisser-in-fur-kompensatoren-und-apparatebau-romanshorn-thurgau-stellenpartner-ch",
+          "schweisser-in-per-kompensatoren-e-apparatebau-stellenpartner-ag-romanshorn"
+        ],
+        "en": [
+          "schweisser-in-fur-kompensatoren-und-apparatebau-romanshorn-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
           "schweisser-in-fur-kompensatoren-und-apparatebau-romanshorn-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schweisser-in-fur-kompensatoren-und-apparatebau-romanshorn-thurgau-stellenpartner-ch"
+        "schweisser-in-fur-kompensatoren-und-apparatebau-romanshorn-thurgau-stellenpartner-ch",
+        "schweisser-in-per-kompensatoren-e-apparatebau-stellenpartner-ag-romanshorn"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -3097,16 +3297,16 @@
       "validThrough": "2027-02-26T01:43:20.045Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.045Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-954124062e06",
-      "slug": "schweisser-in-per-blechbearbeitung-stellenpartner-ag-wil-sg",
+      "slug": "saldatore-trice-per-la-lavorazione-della-lamiera-stellenpartner-ag-wil-sg-st-gallen",
       "slugByLocale": {
         "de": "schweisser-in-fur-blechbearbeitung-wil-sg-st-gallen-stellenpartner-ch",
-        "it": "schweisser-in-per-blechbearbeitung-stellenpartner-ag-wil-sg",
-        "en": "schweisser-in-fur-blechbearbeitung-wil-sg-st-gallen-stellenpartner-ch",
-        "fr": "schweisser-in-fur-blechbearbeitung-wil-sg-st-gallen-stellenpartner-ch"
+        "it": "saldatore-trice-per-la-lavorazione-della-lamiera-stellenpartner-ag-wil-sg-st-gallen",
+        "en": "welder-for-sheet-metal-fabrication-stellenpartner-ag-wil-sg-st-gallen",
+        "fr": "soudeur-euse-pour-le-travail-de-la-tole-stellenpartner-ag-wil-sg-st-gallen"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -3153,11 +3353,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schweisser-in-fur-blechbearbeitung-wil-sg-st-gallen-stellenpartner-ch",
+          "schweisser-in-per-blechbearbeitung-stellenpartner-ag-wil-sg"
+        ],
+        "en": [
+          "schweisser-in-fur-blechbearbeitung-wil-sg-st-gallen-stellenpartner-ch"
+        ],
+        "fr": [
           "schweisser-in-fur-blechbearbeitung-wil-sg-st-gallen-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schweisser-in-fur-blechbearbeitung-wil-sg-st-gallen-stellenpartner-ch"
+        "schweisser-in-fur-blechbearbeitung-wil-sg-st-gallen-stellenpartner-ch",
+        "schweisser-in-per-blechbearbeitung-stellenpartner-ag-wil-sg"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -3178,16 +3386,16 @@
       "validThrough": "2027-02-25T01:43:20.045Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.045Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-ec9d8f997dd8",
-      "slug": "schreinerpraktiker-in-per-renovationen-e-umbauten-stellenpartner-ag-zug",
+      "slug": "addetto-a-alla-falegnameria-per-ristrutturazioni-e-trasformazioni-stellenpartner-ag-zug-zug",
       "slugByLocale": {
         "de": "schreinerpraktiker-in-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch",
-        "it": "schreinerpraktiker-in-per-renovationen-e-umbauten-stellenpartner-ag-zug",
-        "en": "schreinerpraktiker-in-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch",
-        "fr": "schreinerpraktiker-in-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch"
+        "it": "addetto-a-alla-falegnameria-per-ristrutturazioni-e-trasformazioni-stellenpartner-ag-zug-zug",
+        "en": "carpentry-assistant-for-renovations-and-remodeling-stellenpartner-ag-zug-zug",
+        "fr": "aide-menuisier-ere-pour-les-renovations-et-transformations-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -3234,11 +3442,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreinerpraktiker-in-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch",
+          "schreinerpraktiker-in-per-renovationen-e-umbauten-stellenpartner-ag-zug"
+        ],
+        "en": [
+          "schreinerpraktiker-in-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
           "schreinerpraktiker-in-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreinerpraktiker-in-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch"
+        "schreinerpraktiker-in-fur-renovationen-und-umbauten-zug-zug-stellenpartner-ch",
+        "schreinerpraktiker-in-per-renovationen-e-umbauten-stellenpartner-ag-zug"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -3259,7 +3475,7 @@
       "validThrough": "2027-02-28T01:43:20.044Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.044Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-625751488efc",
@@ -3534,12 +3750,12 @@
     },
     {
       "id": "stellenpartner-177e83118499",
-      "slug": "schreinerpraktiker-in-per-fenstermontage-stellenpartner-ag-muri-ag",
+      "slug": "addetto-a-alla-falegnameria-per-il-montaggio-di-finestre-stellenpartner-ag-muri-ag-aargau",
       "slugByLocale": {
         "de": "schreinerpraktiker-in-fur-fenstermontage-muri-ag-aargau-stellenpartner-ch",
-        "it": "schreinerpraktiker-in-per-fenstermontage-stellenpartner-ag-muri-ag",
-        "en": "schreinerpraktiker-in-fur-fenstermontage-muri-ag-aargau-stellenpartner-ch",
-        "fr": "schreinerpraktiker-in-fur-fenstermontage-muri-ag-aargau-stellenpartner-ch"
+        "it": "addetto-a-alla-falegnameria-per-il-montaggio-di-finestre-stellenpartner-ag-muri-ag-aargau",
+        "en": "carpentry-assistant-for-window-installation-stellenpartner-ag-muri-ag-aargau",
+        "fr": "aide-menuisier-ere-pour-le-montage-de-fenetres-stellenpartner-ag-muri-ag-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -3586,11 +3802,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreinerpraktiker-in-fur-fenstermontage-muri-ag-aargau-stellenpartner-ch",
+          "schreinerpraktiker-in-per-fenstermontage-stellenpartner-ag-muri-ag"
+        ],
+        "en": [
+          "schreinerpraktiker-in-fur-fenstermontage-muri-ag-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "schreinerpraktiker-in-fur-fenstermontage-muri-ag-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreinerpraktiker-in-fur-fenstermontage-muri-ag-aargau-stellenpartner-ch"
+        "schreinerpraktiker-in-fur-fenstermontage-muri-ag-aargau-stellenpartner-ch",
+        "schreinerpraktiker-in-per-fenstermontage-stellenpartner-ag-muri-ag"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -3611,7 +3835,7 @@
       "validThrough": "2027-02-25T01:43:20.043Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.043Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-1a89a088d6cd",
@@ -3701,12 +3925,12 @@
     },
     {
       "id": "stellenpartner-9e7972ac6a8a",
-      "slug": "schreiner-in-mit-auftragskoordination-kulm-aargau-stellenpartner-ch",
+      "slug": "falegname-con-coordinamento-degli-ordini-stellenpartner-ag-kulm-aargau",
       "slugByLocale": {
         "de": "schreiner-in-mit-auftragskoordination-kulm-aargau-stellenpartner-ch",
-        "it": "schreiner-in-mit-auftragskoordination-kulm-aargau-stellenpartner-ch",
-        "en": "schreiner-in-mit-auftragskoordination-kulm-aargau-stellenpartner-ch",
-        "fr": "schreiner-in-mit-auftragskoordination-kulm-aargau-stellenpartner-ch"
+        "it": "falegname-con-coordinamento-degli-ordini-stellenpartner-ag-kulm-aargau",
+        "en": "carpenter-with-order-coordination-stellenpartner-ag-kulm-aargau",
+        "fr": "menuisier-ere-avec-coordination-des-commandes-stellenpartner-ag-kulm-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -3770,7 +3994,18 @@
       "validThrough": "2027-03-01T01:43:20.042Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.042Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-in-mit-auftragskoordination-kulm-aargau-stellenpartner-ch"
+        ],
+        "en": [
+          "schreiner-in-mit-auftragskoordination-kulm-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "schreiner-in-mit-auftragskoordination-kulm-aargau-stellenpartner-ch"
+        ]
+      }
     },
     {
       "id": "stellenpartner-5ee334555644",
@@ -3866,12 +4101,12 @@
     },
     {
       "id": "stellenpartner-9ac10c4bdb13",
-      "slug": "schreiner-in-per-wellness-e-spa-anlagen-stellenpartner-ag-zug",
+      "slug": "falegname-per-impianti-wellness-e-spa-stellenpartner-ag-zug-zug",
       "slugByLocale": {
         "de": "schreiner-in-fur-wellness-und-spa-anlagen-zug-zug-stellenpartner-ch",
-        "it": "schreiner-in-per-wellness-e-spa-anlagen-stellenpartner-ag-zug",
-        "en": "schreiner-in-fur-wellness-und-spa-anlagen-zug-zug-stellenpartner-ch",
-        "fr": "schreiner-in-fur-wellness-und-spa-anlagen-zug-zug-stellenpartner-ch"
+        "it": "falegname-per-impianti-wellness-e-spa-stellenpartner-ag-zug-zug",
+        "en": "carpenter-for-wellness-and-spa-facilities-stellenpartner-ag-zug-zug",
+        "fr": "menuisier-ere-pour-installations-de-bien-etre-et-de-spa-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -3918,11 +4153,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-wellness-und-spa-anlagen-zug-zug-stellenpartner-ch",
+          "schreiner-in-per-wellness-e-spa-anlagen-stellenpartner-ag-zug"
+        ],
+        "en": [
+          "schreiner-in-fur-wellness-und-spa-anlagen-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-wellness-und-spa-anlagen-zug-zug-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-wellness-und-spa-anlagen-zug-zug-stellenpartner-ch"
+        "schreiner-in-fur-wellness-und-spa-anlagen-zug-zug-stellenpartner-ch",
+        "schreiner-in-per-wellness-e-spa-anlagen-stellenpartner-ag-zug"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -3943,7 +4186,7 @@
       "validThrough": "2027-03-14T01:43:20.040Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.040Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-31144a1c85fd",
@@ -4035,12 +4278,12 @@
     },
     {
       "id": "stellenpartner-a808dfe6c79a",
-      "slug": "schreiner-in-per-turen-e-werkstattarbeiten-stellenpartner-ag-weinfelden",
+      "slug": "falegname-per-porte-e-lavori-in-laboratorio-stellenpartner-ag-weinfelden-thurgau",
       "slugByLocale": {
         "de": "schreiner-in-fur-turen-und-werkstattarbeiten-weinfelden-thurgau-stellenpartner-ch",
-        "it": "schreiner-in-per-turen-e-werkstattarbeiten-stellenpartner-ag-weinfelden",
-        "en": "schreiner-in-fur-turen-und-werkstattarbeiten-weinfelden-thurgau-stellenpartner-ch",
-        "fr": "schreiner-in-fur-turen-und-werkstattarbeiten-weinfelden-thurgau-stellenpartner-ch"
+        "it": "falegname-per-porte-e-lavori-in-laboratorio-stellenpartner-ag-weinfelden-thurgau",
+        "en": "carpenter-for-doors-and-workshop-work-stellenpartner-ag-weinfelden-thurgau",
+        "fr": "menuisier-ere-pour-portes-et-travaux-d-atelier-stellenpartner-ag-weinfelden-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -4087,11 +4330,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-turen-und-werkstattarbeiten-weinfelden-thurgau-stellenpartner-ch",
+          "schreiner-in-per-turen-e-werkstattarbeiten-stellenpartner-ag-weinfelden"
+        ],
+        "en": [
+          "schreiner-in-fur-turen-und-werkstattarbeiten-weinfelden-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-turen-und-werkstattarbeiten-weinfelden-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-turen-und-werkstattarbeiten-weinfelden-thurgau-stellenpartner-ch"
+        "schreiner-in-fur-turen-und-werkstattarbeiten-weinfelden-thurgau-stellenpartner-ch",
+        "schreiner-in-per-turen-e-werkstattarbeiten-stellenpartner-ag-weinfelden"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -4112,16 +4363,16 @@
       "validThrough": "2027-03-08T01:43:20.039Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.039Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-fa1e3c523318",
-      "slug": "schreiner-in-per-transport-e-montage-stellenpartner-ag-zug",
+      "slug": "falegname-per-trasporto-e-montaggio-stellenpartner-ag-zug-zug",
       "slugByLocale": {
         "de": "schreiner-in-fur-transport-und-montage-zug-zug-stellenpartner-ch",
-        "it": "schreiner-in-per-transport-e-montage-stellenpartner-ag-zug",
-        "en": "schreiner-in-fur-transport-und-montage-zug-zug-stellenpartner-ch",
-        "fr": "schreiner-in-fur-transport-und-montage-zug-zug-stellenpartner-ch"
+        "it": "falegname-per-trasporto-e-montaggio-stellenpartner-ag-zug-zug",
+        "en": "carpenter-for-transport-and-installation-stellenpartner-ag-zug-zug",
+        "fr": "menuisier-ere-pour-transport-et-installation-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -4168,11 +4419,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-transport-und-montage-zug-zug-stellenpartner-ch",
+          "schreiner-in-per-transport-e-montage-stellenpartner-ag-zug"
+        ],
+        "en": [
+          "schreiner-in-fur-transport-und-montage-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-transport-und-montage-zug-zug-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-transport-und-montage-zug-zug-stellenpartner-ch"
+        "schreiner-in-fur-transport-und-montage-zug-zug-stellenpartner-ch",
+        "schreiner-in-per-transport-e-montage-stellenpartner-ag-zug"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -4193,16 +4452,16 @@
       "validThrough": "2027-03-03T01:43:20.039Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.039Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-d02afcb281cf",
-      "slug": "schreiner-in-per-serviceeinsatze-e-instandsetzungen-stellenpartner-ag-bulach",
+      "slug": "falegname-per-interventi-di-assistenza-e-riparazioni-stellenpartner-ag-bulach-zurich",
       "slugByLocale": {
         "de": "schreiner-in-fur-serviceeinsatze-und-instandsetzungen-bulach-zurich-stellenpartner-ch",
-        "it": "schreiner-in-per-serviceeinsatze-e-instandsetzungen-stellenpartner-ag-bulach",
-        "en": "schreiner-in-fur-serviceeinsatze-und-instandsetzungen-bulach-zurich-stellenpartner-ch",
-        "fr": "schreiner-in-fur-serviceeinsatze-und-instandsetzungen-bulach-zurich-stellenpartner-ch"
+        "it": "falegname-per-interventi-di-assistenza-e-riparazioni-stellenpartner-ag-bulach-zurich",
+        "en": "carpenter-for-service-calls-and-repairs-stellenpartner-ag-bulach-zurich",
+        "fr": "menuisier-ere-pour-interventions-de-service-et-reparations-stellenpartner-ag-bulach-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -4249,11 +4508,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-serviceeinsatze-und-instandsetzungen-bulach-zurich-stellenpartner-ch",
+          "schreiner-in-per-serviceeinsatze-e-instandsetzungen-stellenpartner-ag-bulach"
+        ],
+        "en": [
+          "schreiner-in-fur-serviceeinsatze-und-instandsetzungen-bulach-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-serviceeinsatze-und-instandsetzungen-bulach-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-serviceeinsatze-und-instandsetzungen-bulach-zurich-stellenpartner-ch"
+        "schreiner-in-fur-serviceeinsatze-und-instandsetzungen-bulach-zurich-stellenpartner-ch",
+        "schreiner-in-per-serviceeinsatze-e-instandsetzungen-stellenpartner-ag-bulach"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -4274,7 +4541,7 @@
       "validThrough": "2027-03-07T01:43:20.038Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.038Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-d0a8fa8ae9f4",
@@ -4459,12 +4726,12 @@
     },
     {
       "id": "stellenpartner-db3464473140",
-      "slug": "schreiner-in-per-renovationen-e-umbauten-stellenpartner-ag-weinfelden",
+      "slug": "falegname-per-ristrutturazioni-e-modifiche-stellenpartner-ag-weinfelden-thurgau",
       "slugByLocale": {
         "de": "schreiner-in-fur-renovationen-und-umbauten-weinfelden-thurgau-stellenpartner-ch",
-        "it": "schreiner-in-per-renovationen-e-umbauten-stellenpartner-ag-weinfelden",
-        "en": "schreiner-in-fur-renovationen-und-umbauten-weinfelden-thurgau-stellenpartner-ch",
-        "fr": "schreiner-in-fur-renovationen-und-umbauten-weinfelden-thurgau-stellenpartner-ch"
+        "it": "falegname-per-ristrutturazioni-e-modifiche-stellenpartner-ag-weinfelden-thurgau",
+        "en": "carpenter-for-renovations-and-remodeling-stellenpartner-ag-weinfelden-thurgau",
+        "fr": "menuisier-ere-pour-renovations-et-transformations-stellenpartner-ag-weinfelden-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -4511,11 +4778,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-renovationen-und-umbauten-weinfelden-thurgau-stellenpartner-ch",
+          "schreiner-in-per-renovationen-e-umbauten-stellenpartner-ag-weinfelden"
+        ],
+        "en": [
+          "schreiner-in-fur-renovationen-und-umbauten-weinfelden-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-renovationen-und-umbauten-weinfelden-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-renovationen-und-umbauten-weinfelden-thurgau-stellenpartner-ch"
+        "schreiner-in-fur-renovationen-und-umbauten-weinfelden-thurgau-stellenpartner-ch",
+        "schreiner-in-per-renovationen-e-umbauten-stellenpartner-ag-weinfelden"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -4536,16 +4811,16 @@
       "validThrough": "2027-02-25T01:43:20.037Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.037Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-af566053f66d",
-      "slug": "schreiner-in-per-montagearbeiten-stellenpartner-ag-winterthur",
+      "slug": "falegname-per-lavori-di-montaggio-stellenpartner-ag-winterthur-zurich",
       "slugByLocale": {
         "de": "schreiner-in-fur-montagearbeiten-winterthur-zurich-stellenpartner-ch",
-        "it": "schreiner-in-per-montagearbeiten-stellenpartner-ag-winterthur",
-        "en": "schreiner-in-fur-montagearbeiten-winterthur-zurich-stellenpartner-ch",
-        "fr": "schreiner-in-fur-montagearbeiten-winterthur-zurich-stellenpartner-ch"
+        "it": "falegname-per-lavori-di-montaggio-stellenpartner-ag-winterthur-zurich",
+        "en": "carpenter-for-installation-work-stellenpartner-ag-winterthur-zurich",
+        "fr": "menuisier-menuisiere-pour-les-travaux-de-montage-stellenpartner-ag-winterthur-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -4592,11 +4867,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-montagearbeiten-winterthur-zurich-stellenpartner-ch",
+          "schreiner-in-per-montagearbeiten-stellenpartner-ag-winterthur"
+        ],
+        "en": [
+          "schreiner-in-fur-montagearbeiten-winterthur-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-montagearbeiten-winterthur-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-montagearbeiten-winterthur-zurich-stellenpartner-ch"
+        "schreiner-in-fur-montagearbeiten-winterthur-zurich-stellenpartner-ch",
+        "schreiner-in-per-montagearbeiten-stellenpartner-ag-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -4617,16 +4900,16 @@
       "validThrough": "2027-03-07T01:43:20.036Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.036Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-ba54d7a09c81",
-      "slug": "schreiner-in-per-neu-e-anbauten-stellenpartner-ag-weinfelden",
+      "slug": "falegname-per-nuove-costruzioni-e-ampliamenti-stellenpartner-ag-weinfelden-thurgau",
       "slugByLocale": {
         "de": "schreiner-in-fur-neu-und-anbauten-weinfelden-thurgau-stellenpartner-ch",
-        "it": "schreiner-in-per-neu-e-anbauten-stellenpartner-ag-weinfelden",
-        "en": "schreiner-in-fur-neu-und-anbauten-weinfelden-thurgau-stellenpartner-ch",
-        "fr": "schreiner-in-fur-neu-und-anbauten-weinfelden-thurgau-stellenpartner-ch"
+        "it": "falegname-per-nuove-costruzioni-e-ampliamenti-stellenpartner-ag-weinfelden-thurgau",
+        "en": "carpenter-for-new-builds-and-additions-stellenpartner-ag-weinfelden-thurgau",
+        "fr": "menuisier-menuisiere-pour-les-constructions-neuves-et-les-extensions-stellenpartner-ag-weinfelden-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -4673,11 +4956,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-neu-und-anbauten-weinfelden-thurgau-stellenpartner-ch",
+          "schreiner-in-per-neu-e-anbauten-stellenpartner-ag-weinfelden"
+        ],
+        "en": [
+          "schreiner-in-fur-neu-und-anbauten-weinfelden-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-neu-und-anbauten-weinfelden-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-neu-und-anbauten-weinfelden-thurgau-stellenpartner-ch"
+        "schreiner-in-fur-neu-und-anbauten-weinfelden-thurgau-stellenpartner-ch",
+        "schreiner-in-per-neu-e-anbauten-stellenpartner-ag-weinfelden"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -4698,7 +4989,7 @@
       "validThrough": "2027-03-07T01:43:20.036Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.036Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-1e26b5672822",
@@ -4966,12 +5257,12 @@
     },
     {
       "id": "stellenpartner-27f4fe287a5f",
-      "slug": "schreiner-in-per-montage-e-innenausbau-stellenpartner-ag-frauenfeld",
+      "slug": "falegname-per-il-montaggio-e-le-finiture-d-interni-stellenpartner-ag-frauenfeld-thurgau",
       "slugByLocale": {
         "de": "schreiner-in-fur-montage-und-innenausbau-frauenfeld-thurgau-stellenpartner-ch",
-        "it": "schreiner-in-per-montage-e-innenausbau-stellenpartner-ag-frauenfeld",
-        "en": "schreiner-in-fur-montage-und-innenausbau-frauenfeld-thurgau-stellenpartner-ch",
-        "fr": "schreiner-in-fur-montage-und-innenausbau-frauenfeld-thurgau-stellenpartner-ch"
+        "it": "falegname-per-il-montaggio-e-le-finiture-d-interni-stellenpartner-ag-frauenfeld-thurgau",
+        "en": "carpenter-for-installation-and-interior-finishing-stellenpartner-ag-frauenfeld-thurgau",
+        "fr": "menuisier-menuisiere-pour-le-montage-et-l-amenagement-interieur-stellenpartner-ag-frauenfeld-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -5018,11 +5309,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-montage-und-innenausbau-frauenfeld-thurgau-stellenpartner-ch",
+          "schreiner-in-per-montage-e-innenausbau-stellenpartner-ag-frauenfeld"
+        ],
+        "en": [
+          "schreiner-in-fur-montage-und-innenausbau-frauenfeld-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-montage-und-innenausbau-frauenfeld-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-montage-und-innenausbau-frauenfeld-thurgau-stellenpartner-ch"
+        "schreiner-in-fur-montage-und-innenausbau-frauenfeld-thurgau-stellenpartner-ch",
+        "schreiner-in-per-montage-e-innenausbau-stellenpartner-ag-frauenfeld"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -5043,7 +5342,7 @@
       "validThrough": "2027-02-25T01:43:20.034Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.034Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-7fdeb38ad041",
@@ -5230,12 +5529,12 @@
     },
     {
       "id": "stellenpartner-79b92575335a",
-      "slug": "schreiner-in-per-montage-e-baustelle-stellenpartner-ag-zug",
+      "slug": "falegname-per-il-montaggio-e-i-cantieri-stellenpartner-ag-zug-zug",
       "slugByLocale": {
         "de": "schreiner-in-fur-montage-und-baustelle-zug-zug-stellenpartner-ch",
-        "it": "schreiner-in-per-montage-e-baustelle-stellenpartner-ag-zug",
-        "en": "schreiner-in-fur-montage-und-baustelle-zug-zug-stellenpartner-ch",
-        "fr": "schreiner-in-fur-montage-und-baustelle-zug-zug-stellenpartner-ch"
+        "it": "falegname-per-il-montaggio-e-i-cantieri-stellenpartner-ag-zug-zug",
+        "en": "carpenter-for-installation-and-construction-sites-stellenpartner-ag-zug-zug",
+        "fr": "menuisier-menuisiere-pour-le-montage-et-les-travaux-sur-chantier-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -5282,11 +5581,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-montage-und-baustelle-zug-zug-stellenpartner-ch",
+          "schreiner-in-per-montage-e-baustelle-stellenpartner-ag-zug"
+        ],
+        "en": [
+          "schreiner-in-fur-montage-und-baustelle-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-montage-und-baustelle-zug-zug-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-montage-und-baustelle-zug-zug-stellenpartner-ch"
+        "schreiner-in-fur-montage-und-baustelle-zug-zug-stellenpartner-ch",
+        "schreiner-in-per-montage-e-baustelle-stellenpartner-ag-zug"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -5307,7 +5614,7 @@
       "validThrough": "2027-02-24T01:43:20.033Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.033Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-5586ed421565",
@@ -5487,12 +5794,12 @@
     },
     {
       "id": "stellenpartner-548780ade7b5",
-      "slug": "schreiner-in-per-mobel-e-turenfertigung-stellenpartner-ag-zug",
+      "slug": "falegname-per-la-produzione-di-mobili-e-porte-stellenpartner-ag-zug-zug",
       "slugByLocale": {
         "de": "schreiner-in-fur-mobel-und-turenfertigung-zug-zug-stellenpartner-ch",
-        "it": "schreiner-in-per-mobel-e-turenfertigung-stellenpartner-ag-zug",
-        "en": "schreiner-in-fur-mobel-und-turenfertigung-zug-zug-stellenpartner-ch",
-        "fr": "schreiner-in-fur-mobel-und-turenfertigung-zug-zug-stellenpartner-ch"
+        "it": "falegname-per-la-produzione-di-mobili-e-porte-stellenpartner-ag-zug-zug",
+        "en": "carpenter-for-furniture-and-door-manufacturing-stellenpartner-ag-zug-zug",
+        "fr": "menuisier-menuisiere-pour-la-fabrication-de-meubles-et-de-portes-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -5539,11 +5846,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-mobel-und-turenfertigung-zug-zug-stellenpartner-ch",
+          "schreiner-in-per-mobel-e-turenfertigung-stellenpartner-ag-zug"
+        ],
+        "en": [
+          "schreiner-in-fur-mobel-und-turenfertigung-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-mobel-und-turenfertigung-zug-zug-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-mobel-und-turenfertigung-zug-zug-stellenpartner-ch"
+        "schreiner-in-fur-mobel-und-turenfertigung-zug-zug-stellenpartner-ch",
+        "schreiner-in-per-mobel-e-turenfertigung-stellenpartner-ag-zug"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -5564,7 +5879,7 @@
       "validThrough": "2027-03-16T01:43:20.031Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.031Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-c92f3ee42b9f",
@@ -5743,12 +6058,12 @@
     },
     {
       "id": "stellenpartner-06974efb71c7",
-      "slug": "schreiner-in-per-mobel-e-turenbau-stellenpartner-ag-weinfelden",
+      "slug": "falegname-per-la-produzione-di-mobili-e-porte-stellenpartner-ag-weinfelden-thurgau",
       "slugByLocale": {
         "de": "schreiner-in-fur-mobel-und-turenbau-weinfelden-thurgau-stellenpartner-ch",
-        "it": "schreiner-in-per-mobel-e-turenbau-stellenpartner-ag-weinfelden",
-        "en": "schreiner-in-fur-mobel-und-turenbau-weinfelden-thurgau-stellenpartner-ch",
-        "fr": "schreiner-in-fur-mobel-und-turenbau-weinfelden-thurgau-stellenpartner-ch"
+        "it": "falegname-per-la-produzione-di-mobili-e-porte-stellenpartner-ag-weinfelden-thurgau",
+        "en": "carpenter-for-furniture-and-door-construction-stellenpartner-ag-weinfelden-thurgau",
+        "fr": "menuisier-ere-pour-la-fabrication-de-meubles-et-de-portes-stellenpartner-ag-weinfelden-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -5795,11 +6110,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-mobel-und-turenbau-weinfelden-thurgau-stellenpartner-ch",
+          "schreiner-in-per-mobel-e-turenbau-stellenpartner-ag-weinfelden"
+        ],
+        "en": [
+          "schreiner-in-fur-mobel-und-turenbau-weinfelden-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-mobel-und-turenbau-weinfelden-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-mobel-und-turenbau-weinfelden-thurgau-stellenpartner-ch"
+        "schreiner-in-fur-mobel-und-turenbau-weinfelden-thurgau-stellenpartner-ch",
+        "schreiner-in-per-mobel-e-turenbau-stellenpartner-ag-weinfelden"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -5820,7 +6143,7 @@
       "validThrough": "2027-02-25T01:43:20.030Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.030Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-27e21195f9c7",
@@ -5912,12 +6235,12 @@
     },
     {
       "id": "stellenpartner-744be8def3d5",
-      "slug": "schreiner-in-per-mobel-e-innenausbau-stellenpartner-ag-winterthur",
+      "slug": "falegname-per-mobili-e-allestimenti-interni-stellenpartner-ag-winterthur-zurich",
       "slugByLocale": {
         "de": "schreiner-in-fur-mobel-und-innenausbau-winterthur-zurich-stellenpartner-ch",
-        "it": "schreiner-in-per-mobel-e-innenausbau-stellenpartner-ag-winterthur",
-        "en": "schreiner-in-fur-mobel-und-innenausbau-winterthur-zurich-stellenpartner-ch",
-        "fr": "schreiner-in-fur-mobel-und-innenausbau-winterthur-zurich-stellenpartner-ch"
+        "it": "falegname-per-mobili-e-allestimenti-interni-stellenpartner-ag-winterthur-zurich",
+        "en": "carpenter-for-furniture-and-interior-fit-out-stellenpartner-ag-winterthur-zurich",
+        "fr": "menuisier-ere-pour-la-fabrication-de-meubles-et-l-amenagement-interieur-stellenpartner-ag-winterthur-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -5964,11 +6287,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-mobel-und-innenausbau-winterthur-zurich-stellenpartner-ch",
+          "schreiner-in-per-mobel-e-innenausbau-stellenpartner-ag-winterthur"
+        ],
+        "en": [
+          "schreiner-in-fur-mobel-und-innenausbau-winterthur-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-mobel-und-innenausbau-winterthur-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-mobel-und-innenausbau-winterthur-zurich-stellenpartner-ch"
+        "schreiner-in-fur-mobel-und-innenausbau-winterthur-zurich-stellenpartner-ch",
+        "schreiner-in-per-mobel-e-innenausbau-stellenpartner-ag-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -5989,7 +6320,7 @@
       "validThrough": "2027-02-25T01:43:20.029Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.029Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-2eeb4852d554",
@@ -6253,12 +6584,12 @@
     },
     {
       "id": "stellenpartner-a8897094d945",
-      "slug": "schreiner-in-per-innenausbau-e-serviceeinsatze-stellenpartner-ag-dietikon",
+      "slug": "falegname-per-allestimenti-interni-e-interventi-di-assistenza-stellenpartner-ag-dietikon-zurich",
       "slugByLocale": {
         "de": "schreiner-in-fur-innenausbau-und-serviceeinsatze-dietikon-zurich-stellenpartner-ch",
-        "it": "schreiner-in-per-innenausbau-e-serviceeinsatze-stellenpartner-ag-dietikon",
-        "en": "schreiner-in-fur-innenausbau-und-serviceeinsatze-dietikon-zurich-stellenpartner-ch",
-        "fr": "schreiner-in-fur-innenausbau-und-serviceeinsatze-dietikon-zurich-stellenpartner-ch"
+        "it": "falegname-per-allestimenti-interni-e-interventi-di-assistenza-stellenpartner-ag-dietikon-zurich",
+        "en": "carpenter-for-interior-fit-out-and-service-calls-stellenpartner-ag-dietikon-zurich",
+        "fr": "menuisier-ere-pour-l-amenagement-interieur-et-les-interventions-de-service-stellenpartner-ag-dietikon-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -6305,11 +6636,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-innenausbau-und-serviceeinsatze-dietikon-zurich-stellenpartner-ch",
+          "schreiner-in-per-innenausbau-e-serviceeinsatze-stellenpartner-ag-dietikon"
+        ],
+        "en": [
+          "schreiner-in-fur-innenausbau-und-serviceeinsatze-dietikon-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-innenausbau-und-serviceeinsatze-dietikon-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-innenausbau-und-serviceeinsatze-dietikon-zurich-stellenpartner-ch"
+        "schreiner-in-fur-innenausbau-und-serviceeinsatze-dietikon-zurich-stellenpartner-ch",
+        "schreiner-in-per-innenausbau-e-serviceeinsatze-stellenpartner-ag-dietikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -6330,16 +6669,16 @@
       "validThrough": "2027-03-15T01:43:20.023Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.023Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-25351e156bb3",
-      "slug": "schreiner-in-per-kuchenmontage-e-renovationen-stellenpartner-ag-zurich",
+      "slug": "falegname-per-montaggio-di-cucine-e-ristrutturazioni-stellenpartner-ag-zurich-zurich",
       "slugByLocale": {
         "de": "schreiner-in-fur-kuchenmontage-und-renovationen-zurich-zurich-stellenpartner-ch",
-        "it": "schreiner-in-per-kuchenmontage-e-renovationen-stellenpartner-ag-zurich",
-        "en": "schreiner-in-fur-kuchenmontage-und-renovationen-zurich-zurich-stellenpartner-ch",
-        "fr": "schreiner-in-fur-kuchenmontage-und-renovationen-zurich-zurich-stellenpartner-ch"
+        "it": "falegname-per-montaggio-di-cucine-e-ristrutturazioni-stellenpartner-ag-zurich-zurich",
+        "en": "carpenter-for-kitchen-installation-and-renovations-stellenpartner-ag-zurich-zurich",
+        "fr": "menuisier-ere-pour-le-montage-de-cuisines-et-les-renovations-stellenpartner-ag-zurich-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -6386,11 +6725,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-kuchenmontage-und-renovationen-zurich-zurich-stellenpartner-ch",
+          "schreiner-in-per-kuchenmontage-e-renovationen-stellenpartner-ag-zurich"
+        ],
+        "en": [
+          "schreiner-in-fur-kuchenmontage-und-renovationen-zurich-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-kuchenmontage-und-renovationen-zurich-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-kuchenmontage-und-renovationen-zurich-zurich-stellenpartner-ch"
+        "schreiner-in-fur-kuchenmontage-und-renovationen-zurich-zurich-stellenpartner-ch",
+        "schreiner-in-per-kuchenmontage-e-renovationen-stellenpartner-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -6411,16 +6758,16 @@
       "validThrough": "2027-03-09T01:43:20.023Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.023Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-da6d0e7e6aec",
-      "slug": "schreiner-in-per-innenausbau-e-montage-stellenpartner-ag-zofingen",
+      "slug": "falegname-per-allestimenti-interni-e-montaggio-stellenpartner-ag-zofingen-aargau",
       "slugByLocale": {
         "de": "schreiner-in-fur-innenausbau-und-montage-zofingen-aargau-stellenpartner-ch",
-        "it": "schreiner-in-per-innenausbau-e-montage-stellenpartner-ag-zofingen",
-        "en": "schreiner-in-fur-innenausbau-und-montage-zofingen-aargau-stellenpartner-ch",
-        "fr": "schreiner-in-fur-innenausbau-und-montage-zofingen-aargau-stellenpartner-ch"
+        "it": "falegname-per-allestimenti-interni-e-montaggio-stellenpartner-ag-zofingen-aargau",
+        "en": "carpenter-for-interior-fit-out-and-installation-stellenpartner-ag-zofingen-aargau",
+        "fr": "menuisier-ere-pour-l-amenagement-interieur-et-le-montage-stellenpartner-ag-zofingen-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -6467,11 +6814,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-innenausbau-und-montage-zofingen-aargau-stellenpartner-ch",
+          "schreiner-in-per-innenausbau-e-montage-stellenpartner-ag-zofingen"
+        ],
+        "en": [
+          "schreiner-in-fur-innenausbau-und-montage-zofingen-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-innenausbau-und-montage-zofingen-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-innenausbau-und-montage-zofingen-aargau-stellenpartner-ch"
+        "schreiner-in-fur-innenausbau-und-montage-zofingen-aargau-stellenpartner-ch",
+        "schreiner-in-per-innenausbau-e-montage-stellenpartner-ag-zofingen"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -6492,7 +6847,7 @@
       "validThrough": "2027-03-14T01:43:20.022Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.022Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-d9216ee2adb5",
@@ -6588,12 +6943,12 @@
     },
     {
       "id": "stellenpartner-edf58e3a984a",
-      "slug": "schreiner-in-per-innenausbau-e-montage-stellenpartner-ag-bulach",
+      "slug": "falegname-per-allestimenti-interni-e-montaggio-stellenpartner-ag-bulach-zurich",
       "slugByLocale": {
         "de": "schreiner-in-fur-innenausbau-und-montage-bulach-zurich-stellenpartner-ch",
-        "it": "schreiner-in-per-innenausbau-e-montage-stellenpartner-ag-bulach",
-        "en": "schreiner-in-fur-innenausbau-und-montage-bulach-zurich-stellenpartner-ch",
-        "fr": "schreiner-in-fur-innenausbau-und-montage-bulach-zurich-stellenpartner-ch"
+        "it": "falegname-per-allestimenti-interni-e-montaggio-stellenpartner-ag-bulach-zurich",
+        "en": "carpenter-for-interior-fit-out-and-installation-stellenpartner-ag-bulach-zurich",
+        "fr": "menuisier-ere-pour-l-amenagement-interieur-et-le-montage-stellenpartner-ag-bulach-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -6640,11 +6995,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-innenausbau-und-montage-bulach-zurich-stellenpartner-ch",
+          "schreiner-in-per-innenausbau-e-montage-stellenpartner-ag-bulach"
+        ],
+        "en": [
+          "schreiner-in-fur-innenausbau-und-montage-bulach-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-innenausbau-und-montage-bulach-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-innenausbau-und-montage-bulach-zurich-stellenpartner-ch"
+        "schreiner-in-fur-innenausbau-und-montage-bulach-zurich-stellenpartner-ch",
+        "schreiner-in-per-innenausbau-e-montage-stellenpartner-ag-bulach"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -6665,7 +7028,7 @@
       "validThrough": "2027-03-03T01:43:20.021Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.021Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-f1155a103b01",
@@ -6847,12 +7210,12 @@
     },
     {
       "id": "stellenpartner-fc23b3a3e216",
-      "slug": "schreiner-in-hilfsarbeiter-in-mit-cnc-erfahrung-schwyz-schwyz-stellenpartner-ch",
+      "slug": "falegname-operaio-a-ausiliario-a-con-esperienza-cnc-stellenpartner-ag-schwyz-schwyz",
       "slugByLocale": {
         "de": "schreiner-in-hilfsarbeiter-in-mit-cnc-erfahrung-schwyz-schwyz-stellenpartner-ch",
-        "it": "schreiner-in-hilfsarbeiter-in-mit-cnc-erfahrung-schwyz-schwyz-stellenpartner-ch",
-        "en": "schreiner-in-hilfsarbeiter-in-mit-cnc-erfahrung-schwyz-schwyz-stellenpartner-ch",
-        "fr": "schreiner-in-hilfsarbeiter-in-mit-cnc-erfahrung-schwyz-schwyz-stellenpartner-ch"
+        "it": "falegname-operaio-a-ausiliario-a-con-esperienza-cnc-stellenpartner-ag-schwyz-schwyz",
+        "en": "carpenter-laborer-with-cnc-experience-stellenpartner-ag-schwyz-schwyz",
+        "fr": "menuisier-ere-ouvrier-ere-auxiliaire-avec-experience-en-cnc-stellenpartner-ag-schwyz-schwyz"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -6916,16 +7279,27 @@
       "validThrough": "2027-03-04T01:43:20.020Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.020Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-in-hilfsarbeiter-in-mit-cnc-erfahrung-schwyz-schwyz-stellenpartner-ch"
+        ],
+        "en": [
+          "schreiner-in-hilfsarbeiter-in-mit-cnc-erfahrung-schwyz-schwyz-stellenpartner-ch"
+        ],
+        "fr": [
+          "schreiner-in-hilfsarbeiter-in-mit-cnc-erfahrung-schwyz-schwyz-stellenpartner-ch"
+        ]
+      }
     },
     {
       "id": "stellenpartner-2c6d136781c5",
-      "slug": "schreiner-in-hilfsarbeiter-in-per-montagearbeiten-stellenpartner-ag-muri-ag",
+      "slug": "falegname-operaio-a-ausiliario-a-per-lavori-di-montaggio-stellenpartner-ag-muri-ag-aargau",
       "slugByLocale": {
         "de": "schreiner-in-hilfsarbeiter-in-fur-montagearbeiten-muri-ag-aargau-stellenpartner-ch",
-        "it": "schreiner-in-hilfsarbeiter-in-per-montagearbeiten-stellenpartner-ag-muri-ag",
-        "en": "schreiner-in-hilfsarbeiter-in-fur-montagearbeiten-muri-ag-aargau-stellenpartner-ch",
-        "fr": "schreiner-in-hilfsarbeiter-in-fur-montagearbeiten-muri-ag-aargau-stellenpartner-ch"
+        "it": "falegname-operaio-a-ausiliario-a-per-lavori-di-montaggio-stellenpartner-ag-muri-ag-aargau",
+        "en": "carpenter-laborer-for-installation-work-stellenpartner-ag-muri-ag-aargau",
+        "fr": "menuisier-ere-ouvrier-ere-auxiliaire-pour-travaux-de-montage-stellenpartner-ag-muri-ag-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -6972,11 +7346,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-hilfsarbeiter-in-fur-montagearbeiten-muri-ag-aargau-stellenpartner-ch",
+          "schreiner-in-hilfsarbeiter-in-per-montagearbeiten-stellenpartner-ag-muri-ag"
+        ],
+        "en": [
+          "schreiner-in-hilfsarbeiter-in-fur-montagearbeiten-muri-ag-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-hilfsarbeiter-in-fur-montagearbeiten-muri-ag-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-hilfsarbeiter-in-fur-montagearbeiten-muri-ag-aargau-stellenpartner-ch"
+        "schreiner-in-hilfsarbeiter-in-fur-montagearbeiten-muri-ag-aargau-stellenpartner-ch",
+        "schreiner-in-hilfsarbeiter-in-per-montagearbeiten-stellenpartner-ag-muri-ag"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -6997,7 +7379,7 @@
       "validThrough": "2027-03-02T01:43:20.019Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.019Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-3b73b24ada53",
@@ -7264,8 +7646,8 @@
       "slugByLocale": {
         "de": "schreiner-in-projektleiter-in-mit-cad-und-eigenverantwortung-zurich-zurich-stellenpartner",
         "it": "schreiner-in-responsabile-di-progetto-con-cad-e-eigenverantwortung-stellenpartner-ag-zurich",
-        "en": "schreiner-in-projektleiter-in-mit-cad-und-eigenverantwortung-zurich-zurich-stellenpartner",
-        "fr": "schreiner-in-projektleiter-in-mit-cad-und-eigenverantwortung-zurich-zurich-stellenpartner"
+        "en": "carpenter-project-manager-with-cad-and-personal-responsibility-stellenpartner-ag-zurich-zurich",
+        "fr": "menuisier-ere-chef-fe-de-projet-avec-cad-et-autonomie-stellenpartner-ag-zurich-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -7312,6 +7694,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-projektleiter-in-mit-cad-und-eigenverantwortung-zurich-zurich-stellenpartner"
+        ],
+        "en": [
+          "schreiner-in-projektleiter-in-mit-cad-und-eigenverantwortung-zurich-zurich-stellenpartner"
+        ],
+        "fr": [
           "schreiner-in-projektleiter-in-mit-cad-und-eigenverantwortung-zurich-zurich-stellenpartner"
         ]
       },
@@ -7934,12 +8322,12 @@
     },
     {
       "id": "stellenpartner-76d0e281535d",
-      "slug": "sanitarinstallateur-in-per-umbau-e-servicearbeiten-stellenpartner-ag-zurich",
+      "slug": "idraulico-a-per-ristrutturazioni-e-interventi-di-assistenza-stellenpartner-ag-zurich-zurich",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-umbau-und-servicearbeiten-zurich-zurich-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-umbau-e-servicearbeiten-stellenpartner-ag-zurich",
-        "en": "sanitarinstallateur-in-fur-umbau-und-servicearbeiten-zurich-zurich-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-umbau-und-servicearbeiten-zurich-zurich-stellenpartner-ch"
+        "it": "idraulico-a-per-ristrutturazioni-e-interventi-di-assistenza-stellenpartner-ag-zurich-zurich",
+        "en": "plumbing-installer-for-remodeling-and-service-work-stellenpartner-ag-zurich-zurich",
+        "fr": "installateur-trice-sanitaire-pour-travaux-de-renovation-et-de-maintenance-stellenpartner-ag-zurich-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -7986,11 +8374,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-umbau-und-servicearbeiten-zurich-zurich-stellenpartner-ch",
+          "sanitarinstallateur-in-per-umbau-e-servicearbeiten-stellenpartner-ag-zurich"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-umbau-und-servicearbeiten-zurich-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "sanitarinstallateur-in-fur-umbau-und-servicearbeiten-zurich-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-umbau-und-servicearbeiten-zurich-zurich-stellenpartner-ch"
+        "sanitarinstallateur-in-fur-umbau-und-servicearbeiten-zurich-zurich-stellenpartner-ch",
+        "sanitarinstallateur-in-per-umbau-e-servicearbeiten-stellenpartner-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -8011,7 +8407,7 @@
       "validThrough": "2027-03-16T01:43:20.004Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.004Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-a8f02d24ca78",
@@ -8193,12 +8589,12 @@
     },
     {
       "id": "stellenpartner-a7e04b17a7fe",
-      "slug": "sanitarinstallateur-in-per-sanierungsprojekte-stellenpartner-ag-rheinfelden",
+      "slug": "idraulico-a-per-progetti-di-ristrutturazione-stellenpartner-ag-rheinfelden-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-sanierungsprojekte-rheinfelden-aargau-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-sanierungsprojekte-stellenpartner-ag-rheinfelden",
-        "en": "sanitarinstallateur-in-fur-sanierungsprojekte-rheinfelden-aargau-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-sanierungsprojekte-rheinfelden-aargau-stellenpartner-ch"
+        "it": "idraulico-a-per-progetti-di-ristrutturazione-stellenpartner-ag-rheinfelden-aargau",
+        "en": "plumbing-installer-for-renovation-projects-stellenpartner-ag-rheinfelden-aargau",
+        "fr": "installateur-sanitaire-installatrice-sanitaire-pour-projets-de-renovation-stellenpartner-ag-rheinfelden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -8245,11 +8641,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-sanierungsprojekte-rheinfelden-aargau-stellenpartner-ch",
+          "sanitarinstallateur-in-per-sanierungsprojekte-stellenpartner-ag-rheinfelden"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-sanierungsprojekte-rheinfelden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "sanitarinstallateur-in-fur-sanierungsprojekte-rheinfelden-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-sanierungsprojekte-rheinfelden-aargau-stellenpartner-ch"
+        "sanitarinstallateur-in-fur-sanierungsprojekte-rheinfelden-aargau-stellenpartner-ch",
+        "sanitarinstallateur-in-per-sanierungsprojekte-stellenpartner-ag-rheinfelden"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -8270,16 +8674,16 @@
       "validThrough": "2027-03-16T01:43:20.002Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.002Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-7f587f22c917",
-      "slug": "sanitarinstallateur-in-per-service-e-heizungsanlagen-stellenpartner-ag-baden",
+      "slug": "idraulico-a-per-assistenza-e-impianti-di-riscaldamento-stellenpartner-ag-baden-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-service-und-heizungsanlagen-baden-aargau-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-service-e-heizungsanlagen-stellenpartner-ag-baden",
-        "en": "sanitarinstallateur-in-fur-service-und-heizungsanlagen-baden-aargau-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-service-und-heizungsanlagen-baden-aargau-stellenpartner-ch"
+        "it": "idraulico-a-per-assistenza-e-impianti-di-riscaldamento-stellenpartner-ag-baden-aargau",
+        "en": "plumbing-installer-for-service-and-heating-systems-stellenpartner-ag-baden-aargau",
+        "fr": "installateur-sanitaire-installatrice-sanitaire-pour-le-service-et-les-installations-de-chauffage-stellenpartner-ag-baden"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -8326,11 +8730,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-service-und-heizungsanlagen-baden-aargau-stellenpartner-ch",
+          "sanitarinstallateur-in-per-service-e-heizungsanlagen-stellenpartner-ag-baden"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-service-und-heizungsanlagen-baden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "sanitarinstallateur-in-fur-service-und-heizungsanlagen-baden-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-service-und-heizungsanlagen-baden-aargau-stellenpartner-ch"
+        "sanitarinstallateur-in-fur-service-und-heizungsanlagen-baden-aargau-stellenpartner-ch",
+        "sanitarinstallateur-in-per-service-e-heizungsanlagen-stellenpartner-ag-baden"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -8351,16 +8763,16 @@
       "validThrough": "2027-03-16T01:43:20.002Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.002Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-de342205656a",
-      "slug": "sanitarinstallateur-in-per-rohrleitungsbau-stellenpartner-ag-zurzach",
+      "slug": "idraulico-a-per-la-costruzione-di-condotte-stellenpartner-ag-zurzach-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-rohrleitungsbau-zurzach-aargau-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-rohrleitungsbau-stellenpartner-ag-zurzach",
-        "en": "sanitarinstallateur-in-fur-rohrleitungsbau-zurzach-aargau-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-rohrleitungsbau-zurzach-aargau-stellenpartner-ch"
+        "it": "idraulico-a-per-la-costruzione-di-condotte-stellenpartner-ag-zurzach-aargau",
+        "en": "plumbing-installer-for-pipework-construction-stellenpartner-ag-zurzach-aargau",
+        "fr": "installateur-sanitaire-installatrice-sanitaire-pour-la-construction-de-canalisations-stellenpartner-ag-zurzach-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -8407,11 +8819,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-rohrleitungsbau-zurzach-aargau-stellenpartner-ch",
+          "sanitarinstallateur-in-per-rohrleitungsbau-stellenpartner-ag-zurzach"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-rohrleitungsbau-zurzach-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "sanitarinstallateur-in-fur-rohrleitungsbau-zurzach-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-rohrleitungsbau-zurzach-aargau-stellenpartner-ch"
+        "sanitarinstallateur-in-fur-rohrleitungsbau-zurzach-aargau-stellenpartner-ch",
+        "sanitarinstallateur-in-per-rohrleitungsbau-stellenpartner-ag-zurzach"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -8432,7 +8852,7 @@
       "validThrough": "2027-03-16T01:43:20.001Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:20.001Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-063f403f4e7b",
@@ -8789,12 +9209,12 @@
     },
     {
       "id": "stellenpartner-5d1fdab5d522",
-      "slug": "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-laufenburg",
+      "slug": "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-laufenburg-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-laufenburg",
-        "en": "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch"
+        "it": "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-laufenburg-aargau",
+        "en": "plumbing-installer-for-new-construction-and-renovations-stellenpartner-ag-laufenburg-aargau",
+        "fr": "installateur-sanitaire-installatrice-sanitaire-pour-constructions-neuves-et-transformations-stellenpartner-ag-laufenburg"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -8841,11 +9261,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch",
+          "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-laufenburg"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch"
+        "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch",
+        "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-laufenburg"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -8866,16 +9294,16 @@
       "validThrough": "2027-03-16T01:43:19.998Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.998Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-1b45a97acd69",
-      "slug": "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-affoltern-am-albis",
+      "slug": "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-affoltern-am-albis-zurich",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-neu-und-umbauten-affoltern-am-albis-zurich-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-affoltern-am-albis",
-        "en": "sanitarinstallateur-in-fur-neu-und-umbauten-affoltern-am-albis-zurich-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-neu-und-umbauten-affoltern-am-albis-zurich-stellenpartner-ch"
+        "it": "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-affoltern-am-albis-zurich",
+        "en": "plumbing-installer-for-new-construction-and-renovations-stellenpartner-ag-affoltern-am-albis-zurich",
+        "fr": "installateur-sanitaire-installatrice-sanitaire-pour-constructions-neuves-et-transformations-stellenpartner-ag-affoltern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -8922,11 +9350,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-neu-und-umbauten-affoltern-am-albis-zurich-stellenpartner-ch",
+          "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-affoltern-am-albis"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-neu-und-umbauten-affoltern-am-albis-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "sanitarinstallateur-in-fur-neu-und-umbauten-affoltern-am-albis-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-neu-und-umbauten-affoltern-am-albis-zurich-stellenpartner-ch"
+        "sanitarinstallateur-in-fur-neu-und-umbauten-affoltern-am-albis-zurich-stellenpartner-ch",
+        "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-affoltern-am-albis"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -8947,7 +9383,7 @@
       "validThrough": "2027-03-16T01:43:19.997Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.997Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-0cc25f4e6604",
@@ -9040,12 +9476,12 @@
     },
     {
       "id": "stellenpartner-b398192e0877",
-      "slug": "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-baden",
+      "slug": "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-baden-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-baden",
-        "en": "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch"
+        "it": "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-baden-aargau",
+        "en": "plumbing-installer-for-new-construction-and-renovations-stellenpartner-ag-baden-aargau-f1300d",
+        "fr": "installateur-sanitaire-installatrice-sanitaire-pour-constructions-neuves-et-transformations-stellenpartner-ag-baden"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -9092,11 +9528,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch",
+          "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-baden"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch"
+        "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch",
+        "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-baden"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -9117,16 +9561,16 @@
       "validThrough": "2027-03-16T01:43:19.994Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.994Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-e6f982b985a5",
-      "slug": "sanitarinstallateur-in-per-neu-e-umbauprojekte-stellenpartner-ag-zurzach",
+      "slug": "idraulico-a-per-progetti-di-nuova-costruzione-e-ristrutturazione-stellenpartner-ag-zurzach-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurzach-aargau-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-neu-e-umbauprojekte-stellenpartner-ag-zurzach",
-        "en": "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurzach-aargau-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurzach-aargau-stellenpartner-ch"
+        "it": "idraulico-a-per-progetti-di-nuova-costruzione-e-ristrutturazione-stellenpartner-ag-zurzach-aargau",
+        "en": "plumbing-installer-for-new-construction-and-renovation-projects-stellenpartner-ag-zurzach-aargau",
+        "fr": "installateur-trice-sanitaire-pour-projets-de-construction-neuve-et-de-renovation-stellenpartner-ag-zurzach-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -9173,11 +9617,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurzach-aargau-stellenpartner-ch",
+          "sanitarinstallateur-in-per-neu-e-umbauprojekte-stellenpartner-ag-zurzach"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurzach-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurzach-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurzach-aargau-stellenpartner-ch"
+        "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurzach-aargau-stellenpartner-ch",
+        "sanitarinstallateur-in-per-neu-e-umbauprojekte-stellenpartner-ag-zurzach"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -9198,16 +9650,16 @@
       "validThrough": "2027-03-16T01:43:19.993Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.993Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-094b24193e11",
-      "slug": "sanitarinstallateur-in-per-neu-e-umbauprojekte-stellenpartner-ag-zurich",
+      "slug": "idraulico-a-per-progetti-di-nuova-costruzione-e-ristrutturazione-stellenpartner-ag-zurich-zurich",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurich-zurich-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-neu-e-umbauprojekte-stellenpartner-ag-zurich",
-        "en": "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurich-zurich-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurich-zurich-stellenpartner-ch"
+        "it": "idraulico-a-per-progetti-di-nuova-costruzione-e-ristrutturazione-stellenpartner-ag-zurich-zurich",
+        "en": "plumbing-installer-for-new-construction-and-renovation-projects-stellenpartner-ag-zurich-zurich",
+        "fr": "installateur-trice-sanitaire-pour-projets-de-construction-neuve-et-de-renovation-stellenpartner-ag-zurich-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -9254,11 +9706,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurich-zurich-stellenpartner-ch",
+          "sanitarinstallateur-in-per-neu-e-umbauprojekte-stellenpartner-ag-zurich"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurich-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurich-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurich-zurich-stellenpartner-ch"
+        "sanitarinstallateur-in-fur-neu-und-umbauprojekte-zurich-zurich-stellenpartner-ch",
+        "sanitarinstallateur-in-per-neu-e-umbauprojekte-stellenpartner-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -9279,16 +9739,16 @@
       "validThrough": "2027-03-16T01:43:19.993Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.993Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-866c660ed351",
-      "slug": "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-muri-ag",
+      "slug": "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-muri-ag-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-neu-und-umbauten-muri-ag-aargau-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-muri-ag",
-        "en": "sanitarinstallateur-in-fur-neu-und-umbauten-muri-ag-aargau-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-neu-und-umbauten-muri-ag-aargau-stellenpartner-ch"
+        "it": "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-muri-ag-aargau",
+        "en": "plumbing-installer-for-new-construction-and-renovations-stellenpartner-ag-muri-ag-aargau",
+        "fr": "installateur-sanitaire-installatrice-sanitaire-pour-constructions-neuves-et-transformations-stellenpartner-ag-muri-ag"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -9335,11 +9795,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-neu-und-umbauten-muri-ag-aargau-stellenpartner-ch",
+          "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-muri-ag"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-neu-und-umbauten-muri-ag-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "sanitarinstallateur-in-fur-neu-und-umbauten-muri-ag-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-neu-und-umbauten-muri-ag-aargau-stellenpartner-ch"
+        "sanitarinstallateur-in-fur-neu-und-umbauten-muri-ag-aargau-stellenpartner-ch",
+        "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-muri-ag"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -9360,7 +9828,7 @@
       "validThrough": "2027-03-11T01:43:19.993Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.993Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-77b6faa9cbda",
@@ -9450,12 +9918,12 @@
     },
     {
       "id": "stellenpartner-4830c1a065b0",
-      "slug": "sanitarinstallateur-in-per-hdpe-rohrleitungen-stellenpartner-ag-zurich",
+      "slug": "idraulico-a-per-tubazioni-in-hdpe-stellenpartner-ag-zurich-zurich",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-hdpe-rohrleitungen-zurich-zurich-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-hdpe-rohrleitungen-stellenpartner-ag-zurich",
-        "en": "sanitarinstallateur-in-fur-hdpe-rohrleitungen-zurich-zurich-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-hdpe-rohrleitungen-zurich-zurich-stellenpartner-ch"
+        "it": "idraulico-a-per-tubazioni-in-hdpe-stellenpartner-ag-zurich-zurich",
+        "en": "sanitary-installer-for-hdpe-pipelines-stellenpartner-ag-zurich-zurich",
+        "fr": "installateur-trice-sanitaire-pour-conduites-en-pehd-stellenpartner-ag-zurich-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -9502,11 +9970,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-hdpe-rohrleitungen-zurich-zurich-stellenpartner-ch",
+          "sanitarinstallateur-in-per-hdpe-rohrleitungen-stellenpartner-ag-zurich"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-hdpe-rohrleitungen-zurich-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "sanitarinstallateur-in-fur-hdpe-rohrleitungen-zurich-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-hdpe-rohrleitungen-zurich-zurich-stellenpartner-ch"
+        "sanitarinstallateur-in-fur-hdpe-rohrleitungen-zurich-zurich-stellenpartner-ch",
+        "sanitarinstallateur-in-per-hdpe-rohrleitungen-stellenpartner-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -9527,7 +10003,7 @@
       "validThrough": "2027-03-16T01:43:19.991Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.991Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-71f3ac9d673d",
@@ -9617,12 +10093,12 @@
     },
     {
       "id": "stellenpartner-58da2a697257",
-      "slug": "sanitarinstallateur-in-per-elektroinstallationen-stellenpartner-ag-aarau",
+      "slug": "installatore-trice-sanitario-a-per-installazioni-elettriche-stellenpartner-ag-aarau-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-elektroinstallationen-aarau-aargau-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-elektroinstallationen-stellenpartner-ag-aarau",
-        "en": "sanitarinstallateur-in-fur-elektroinstallationen-aarau-aargau-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-elektroinstallationen-aarau-aargau-stellenpartner-ch"
+        "it": "installatore-trice-sanitario-a-per-installazioni-elettriche-stellenpartner-ag-aarau-aargau",
+        "en": "sanitary-installer-for-electrical-installations-stellenpartner-ag-aarau-aargau",
+        "fr": "installateur-installatrice-sanitaire-pour-installations-electriques-stellenpartner-ag-aarau-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -9669,11 +10145,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-elektroinstallationen-aarau-aargau-stellenpartner-ch",
+          "sanitarinstallateur-in-per-elektroinstallationen-stellenpartner-ag-aarau"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-elektroinstallationen-aarau-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "sanitarinstallateur-in-fur-elektroinstallationen-aarau-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-elektroinstallationen-aarau-aargau-stellenpartner-ch"
+        "sanitarinstallateur-in-fur-elektroinstallationen-aarau-aargau-stellenpartner-ch",
+        "sanitarinstallateur-in-per-elektroinstallationen-stellenpartner-ag-aarau"
       ],
       "salaryMin": 72500,
       "salaryMax": 110500,
@@ -9694,16 +10178,16 @@
       "validThrough": "2027-03-16T01:43:19.990Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.990Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-3f228a343743",
-      "slug": "reifenpraktiker-in-eba-mit-abwechslungsreichen-aufgaben-luzern-luzern-stellenpartner-ch",
+      "slug": "addetto-a-agli-pneumatici-eba-con-mansioni-varie-stellenpartner-ag-luzern-luzern",
       "slugByLocale": {
         "de": "reifenpraktiker-in-eba-mit-abwechslungsreichen-aufgaben-luzern-luzern-stellenpartner-ch",
-        "it": "reifenpraktiker-in-eba-mit-abwechslungsreichen-aufgaben-luzern-luzern-stellenpartner-ch",
-        "en": "reifenpraktiker-in-eba-mit-abwechslungsreichen-aufgaben-luzern-luzern-stellenpartner-ch",
-        "fr": "reifenpraktiker-in-eba-mit-abwechslungsreichen-aufgaben-luzern-luzern-stellenpartner-ch"
+        "it": "addetto-a-agli-pneumatici-eba-con-mansioni-varie-stellenpartner-ag-luzern-luzern",
+        "en": "tire-technician-eba-with-varied-tasks-stellenpartner-ag-luzern-luzern",
+        "fr": "praticien-ne-en-pneumatiques-afp-avec-des-taches-variees-stellenpartner-ag-luzern-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -9767,16 +10251,27 @@
       "validThrough": "2027-03-01T01:43:19.990Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.990Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reifenpraktiker-in-eba-mit-abwechslungsreichen-aufgaben-luzern-luzern-stellenpartner-ch"
+        ],
+        "en": [
+          "reifenpraktiker-in-eba-mit-abwechslungsreichen-aufgaben-luzern-luzern-stellenpartner-ch"
+        ],
+        "fr": [
+          "reifenpraktiker-in-eba-mit-abwechslungsreichen-aufgaben-luzern-luzern-stellenpartner-ch"
+        ]
+      }
     },
     {
       "id": "stellenpartner-c0d1d710836b",
-      "slug": "produktionsmechaniker-in-per-hydrauliksysteme-stellenpartner-ag-muri-ag",
+      "slug": "meccanico-a-di-produzione-per-sistemi-idraulici-stellenpartner-ag-muri-ag-aargau",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch",
-        "it": "produktionsmechaniker-in-per-hydrauliksysteme-stellenpartner-ag-muri-ag",
-        "en": "produktionsmechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch",
-        "fr": "produktionsmechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch"
+        "it": "meccanico-a-di-produzione-per-sistemi-idraulici-stellenpartner-ag-muri-ag-aargau",
+        "en": "production-mechanic-for-hydraulic-systems-stellenpartner-ag-muri-ag-aargau",
+        "fr": "mecanicien-ne-de-production-pour-systemes-hydrauliques-stellenpartner-ag-muri-ag-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -9823,11 +10318,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch",
+          "produktionsmechaniker-in-per-hydrauliksysteme-stellenpartner-ag-muri-ag"
+        ],
+        "en": [
+          "produktionsmechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "produktionsmechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "produktionsmechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch"
+        "produktionsmechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch",
+        "produktionsmechaniker-in-per-hydrauliksysteme-stellenpartner-ag-muri-ag"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -9848,16 +10351,16 @@
       "validThrough": "2027-03-17T01:43:19.989Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.989Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-382edfe819eb",
-      "slug": "produktionsmechaniker-in-per-cnc-frasmaschinen-stellenpartner-ag-luzern",
+      "slug": "meccanico-a-di-produzione-per-fresatrici-cnc-stellenpartner-ag-luzern-luzern",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-fur-cnc-frasmaschinen-luzern-luzern-stellenpartner-ch",
-        "it": "produktionsmechaniker-in-per-cnc-frasmaschinen-stellenpartner-ag-luzern",
-        "en": "produktionsmechaniker-in-fur-cnc-frasmaschinen-luzern-luzern-stellenpartner-ch",
-        "fr": "produktionsmechaniker-in-fur-cnc-frasmaschinen-luzern-luzern-stellenpartner-ch"
+        "it": "meccanico-a-di-produzione-per-fresatrici-cnc-stellenpartner-ag-luzern-luzern",
+        "en": "production-mechanic-for-cnc-milling-machines-stellenpartner-ag-luzern-luzern",
+        "fr": "mecanicien-ne-de-production-pour-fraiseuses-cnc-stellenpartner-ag-luzern-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -9904,11 +10407,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmechaniker-in-fur-cnc-frasmaschinen-luzern-luzern-stellenpartner-ch",
+          "produktionsmechaniker-in-per-cnc-frasmaschinen-stellenpartner-ag-luzern"
+        ],
+        "en": [
+          "produktionsmechaniker-in-fur-cnc-frasmaschinen-luzern-luzern-stellenpartner-ch"
+        ],
+        "fr": [
           "produktionsmechaniker-in-fur-cnc-frasmaschinen-luzern-luzern-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "produktionsmechaniker-in-fur-cnc-frasmaschinen-luzern-luzern-stellenpartner-ch"
+        "produktionsmechaniker-in-fur-cnc-frasmaschinen-luzern-luzern-stellenpartner-ch",
+        "produktionsmechaniker-in-per-cnc-frasmaschinen-stellenpartner-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -9929,16 +10440,16 @@
       "validThrough": "2027-02-24T01:43:19.989Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.989Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-aa448ca619ce",
-      "slug": "produktionsmechaniker-in-per-cnc-dreh-e-fraszentren-stellenpartner-ag-sursee",
+      "slug": "meccanico-a-di-produzione-per-centri-di-tornitura-e-fresatura-cnc-stellenpartner-ag-sursee-luzern",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-fur-cnc-dreh-und-fraszentren-sursee-luzern-stellenpartner-ch",
-        "it": "produktionsmechaniker-in-per-cnc-dreh-e-fraszentren-stellenpartner-ag-sursee",
-        "en": "produktionsmechaniker-in-fur-cnc-dreh-und-fraszentren-sursee-luzern-stellenpartner-ch",
-        "fr": "produktionsmechaniker-in-fur-cnc-dreh-und-fraszentren-sursee-luzern-stellenpartner-ch"
+        "it": "meccanico-a-di-produzione-per-centri-di-tornitura-e-fresatura-cnc-stellenpartner-ag-sursee-luzern",
+        "en": "production-mechanic-for-cnc-turning-and-milling-centers-stellenpartner-ag-sursee-luzern",
+        "fr": "mecanicien-ne-de-production-pour-centres-de-tournage-et-de-fraisage-cnc-stellenpartner-ag-sursee-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -9985,11 +10496,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmechaniker-in-fur-cnc-dreh-und-fraszentren-sursee-luzern-stellenpartner-ch",
+          "produktionsmechaniker-in-per-cnc-dreh-e-fraszentren-stellenpartner-ag-sursee"
+        ],
+        "en": [
+          "produktionsmechaniker-in-fur-cnc-dreh-und-fraszentren-sursee-luzern-stellenpartner-ch"
+        ],
+        "fr": [
           "produktionsmechaniker-in-fur-cnc-dreh-und-fraszentren-sursee-luzern-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "produktionsmechaniker-in-fur-cnc-dreh-und-fraszentren-sursee-luzern-stellenpartner-ch"
+        "produktionsmechaniker-in-fur-cnc-dreh-und-fraszentren-sursee-luzern-stellenpartner-ch",
+        "produktionsmechaniker-in-per-cnc-dreh-e-fraszentren-stellenpartner-ag-sursee"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -10010,7 +10529,7 @@
       "validThrough": "2027-02-24T01:43:19.988Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.988Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-107e20713fbb",
@@ -10464,12 +10983,12 @@
     },
     {
       "id": "stellenpartner-01a140dd0838",
-      "slug": "produktionsmechaniker-in-cnc-fertigung-mit-schichtarbeit-lenzburg-aargau-stellenpartner-ch",
+      "slug": "meccanico-a-di-produzione-lavorazione-cnc-con-lavoro-a-turni-stellenpartner-ag-lenzburg-aargau",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-cnc-fertigung-mit-schichtarbeit-lenzburg-aargau-stellenpartner-ch",
-        "it": "produktionsmechaniker-in-cnc-fertigung-mit-schichtarbeit-lenzburg-aargau-stellenpartner-ch",
-        "en": "produktionsmechaniker-in-cnc-fertigung-mit-schichtarbeit-lenzburg-aargau-stellenpartner-ch",
-        "fr": "produktionsmechaniker-in-cnc-fertigung-mit-schichtarbeit-lenzburg-aargau-stellenpartner-ch"
+        "it": "meccanico-a-di-produzione-lavorazione-cnc-con-lavoro-a-turni-stellenpartner-ag-lenzburg-aargau",
+        "en": "production-mechanic-cnc-manufacturing-with-shift-work-stellenpartner-ag-lenzburg-aargau",
+        "fr": "mecanicien-ne-de-production-fabrication-cnc-avec-travail-en-equipes-stellenpartner-ag-lenzburg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -10533,7 +11052,18 @@
       "validThrough": "2027-03-01T01:43:19.985Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.985Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "produktionsmechaniker-in-cnc-fertigung-mit-schichtarbeit-lenzburg-aargau-stellenpartner-ch"
+        ],
+        "en": [
+          "produktionsmechaniker-in-cnc-fertigung-mit-schichtarbeit-lenzburg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "produktionsmechaniker-in-cnc-fertigung-mit-schichtarbeit-lenzburg-aargau-stellenpartner-ch"
+        ]
+      }
     },
     {
       "id": "stellenpartner-66c7bd383bb6",
@@ -10793,12 +11323,12 @@
     },
     {
       "id": "stellenpartner-ea6367dfb937",
-      "slug": "polymechaniker-in-per-service-e-reparatureinsatze-stellenpartner-ag-kussnacht-am-rigi",
+      "slug": "polimeccanico-a-per-interventi-di-assistenza-e-riparazione-stellenpartner-ag-kussnacht-am-rigi-schwyz",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-service-und-reparatureinsatze-stellenpartner-ag-kussnacht-am-rigi",
-        "it": "polymechaniker-in-per-service-e-reparatureinsatze-stellenpartner-ag-kussnacht-am-rigi",
-        "en": "polymechaniker-in-fur-service-und-reparatureinsatze-stellenpartner-ag-kussnacht-am-rigi",
-        "fr": "polymechaniker-in-fur-service-und-reparatureinsatze-stellenpartner-ag-kussnacht-am-rigi"
+        "it": "polimeccanico-a-per-interventi-di-assistenza-e-riparazione-stellenpartner-ag-kussnacht-am-rigi-schwyz",
+        "en": "polymechanic-for-service-and-repair-assignments-stellenpartner-ag-kussnacht-am-rigi-schwyz",
+        "fr": "polymecanicien-ne-pour-interventions-de-service-et-de-reparation-stellenpartner-ag-kussnacht-am-rigi-schwyz"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -10845,14 +11375,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-fur-service-und-reparatureinsatze-kussnacht-am-rigi-schwyz"
+          "polymechaniker-in-fur-service-und-reparatureinsatze-kussnacht-am-rigi-schwyz",
+          "polymechaniker-in-per-service-e-reparatureinsatze-stellenpartner-ag-kussnacht-am-rigi"
         ],
         "de": [
           "polymechaniker-in-fur-service-und-reparatureinsatze-kussnacht-am-rigi-schwyz"
+        ],
+        "en": [
+          "polymechaniker-in-fur-service-und-reparatureinsatze-stellenpartner-ag-kussnacht-am-rigi"
+        ],
+        "fr": [
+          "polymechaniker-in-fur-service-und-reparatureinsatze-stellenpartner-ag-kussnacht-am-rigi"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-service-und-reparatureinsatze-kussnacht-am-rigi-schwyz"
+        "polymechaniker-in-fur-service-und-reparatureinsatze-kussnacht-am-rigi-schwyz",
+        "polymechaniker-in-per-service-e-reparatureinsatze-stellenpartner-ag-kussnacht-am-rigi"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -10873,7 +11411,7 @@
       "validThrough": "2027-03-17T01:43:19.974Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.974Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-f273c3edbcc8",
@@ -11055,12 +11593,12 @@
     },
     {
       "id": "stellenpartner-b90cae79f614",
-      "slug": "polymechaniker-in-per-hydrauliksysteme-stellenpartner-ag-muri-ag",
+      "slug": "polimeccanico-a-per-sistemi-idraulici-stellenpartner-ag-muri-ag-aargau",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch",
-        "it": "polymechaniker-in-per-hydrauliksysteme-stellenpartner-ag-muri-ag",
-        "en": "polymechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch",
-        "fr": "polymechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch"
+        "it": "polimeccanico-a-per-sistemi-idraulici-stellenpartner-ag-muri-ag-aargau",
+        "en": "polymechanic-for-hydraulic-systems-stellenpartner-ag-muri-ag-aargau",
+        "fr": "polymecanicien-ne-pour-systemes-hydrauliques-stellenpartner-ag-muri-ag-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -11107,11 +11645,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch",
+          "polymechaniker-in-per-hydrauliksysteme-stellenpartner-ag-muri-ag"
+        ],
+        "en": [
+          "polymechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "polymechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch"
+        "polymechaniker-in-fur-hydrauliksysteme-muri-ag-aargau-stellenpartner-ch",
+        "polymechaniker-in-per-hydrauliksysteme-stellenpartner-ag-muri-ag"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -11132,7 +11678,7 @@
       "validThrough": "2027-03-17T01:43:19.969Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.969Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-eb66b29e6878",
@@ -11492,12 +12038,12 @@
     },
     {
       "id": "stellenpartner-5f3dbe368ac2",
-      "slug": "polymechaniker-in-per-cnc-frasen-stellenpartner-ag-luzern",
+      "slug": "polimeccanico-a-per-fresatura-cnc-stellenpartner-ag-luzern-luzern",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-cnc-frasen-luzern-luzern-stellenpartner-ch",
-        "it": "polymechaniker-in-per-cnc-frasen-stellenpartner-ag-luzern",
-        "en": "polymechaniker-in-fur-cnc-frasen-luzern-luzern-stellenpartner-ch",
-        "fr": "polymechaniker-in-fur-cnc-frasen-luzern-luzern-stellenpartner-ch"
+        "it": "polimeccanico-a-per-fresatura-cnc-stellenpartner-ag-luzern-luzern",
+        "en": "polymechanic-for-cnc-milling-stellenpartner-ag-luzern-luzern",
+        "fr": "polymecanicien-ne-pour-fraisage-cnc-stellenpartner-ag-luzern-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -11544,11 +12090,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-fur-cnc-frasen-luzern-luzern-stellenpartner-ch",
+          "polymechaniker-in-per-cnc-frasen-stellenpartner-ag-luzern"
+        ],
+        "en": [
+          "polymechaniker-in-fur-cnc-frasen-luzern-luzern-stellenpartner-ch"
+        ],
+        "fr": [
           "polymechaniker-in-fur-cnc-frasen-luzern-luzern-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-cnc-frasen-luzern-luzern-stellenpartner-ch"
+        "polymechaniker-in-fur-cnc-frasen-luzern-luzern-stellenpartner-ch",
+        "polymechaniker-in-per-cnc-frasen-stellenpartner-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -11569,7 +12123,7 @@
       "validThrough": "2027-02-24T01:43:19.967Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:43:19.967Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T21:14:55.997Z"
     },
     {
       "id": "stellenpartner-0bddb79303e6",

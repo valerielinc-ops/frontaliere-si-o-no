@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "adullam-a09138280c4b",
-      "slug": "diatkochin-diatkoch-adullam-basel",
+      "slug": "cuoca-dietetica-cuoco-dietetico-adullam-stiftung-basel",
       "slugByLocale": {
         "de": "diatkochin-diatkoch-adullam-basel",
-        "it": "diatkochin-diatkoch-adullam-basel",
-        "en": "diatkochin-diatkoch-adullam-basel",
-        "fr": "diatkochin-diatkoch-adullam-basel"
+        "it": "cuoca-dietetica-cuoco-dietetico-adullam-stiftung-basel",
+        "en": "dietary-cook-adullam-stiftung-basel",
+        "fr": "cuisiniere-dietetique-cuisinier-dietetique-adullam-stiftung-basel"
       },
       "company": "Adullam-Stiftung",
       "companyKey": "adullam",
@@ -78,16 +78,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T14:44:09.478Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T14:44:09.478Z"
+      "firstSeenAt": "2026-12-18T14:44:09.478Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "diatkochin-diatkoch-adullam-basel"
+        ],
+        "en": [
+          "diatkochin-diatkoch-adullam-basel"
+        ],
+        "fr": [
+          "diatkochin-diatkoch-adullam-basel"
+        ]
+      }
     },
     {
       "id": "adullam-1818a2dcb8c3",
-      "slug": "diplomierte-pflegefachperson-hf-fh-pflegezentrum-basel-adullam-basel",
+      "slug": "infermiere-a-diplomato-a-sss-supsi-centro-di-assistenza-di-basilea-adullam-stiftung-basel",
       "slugByLocale": {
         "de": "diplomierte-pflegefachperson-hf-fh-pflegezentrum-basel-adullam-basel",
-        "it": "diplomierte-pflegefachperson-hf-fh-pflegezentrum-basel-adullam-basel",
-        "en": "diplomierte-pflegefachperson-hf-fh-pflegezentrum-basel-adullam-basel",
-        "fr": "diplomierte-pflegefachperson-hf-fh-pflegezentrum-basel-adullam-basel"
+        "it": "infermiere-a-diplomato-a-sss-supsi-centro-di-assistenza-di-basilea-adullam-stiftung-basel",
+        "en": "graduate-nurse-hf-fh-basel-care-centre-adullam-stiftung-basel",
+        "fr": "personnel-infirmier-diplome-hes-es-centre-de-soins-de-bale-adullam-stiftung-basel"
       },
       "company": "Adullam-Stiftung",
       "companyKey": "adullam",
@@ -155,7 +166,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T14:44:09.090Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T14:44:09.090Z"
+      "firstSeenAt": "2026-12-18T14:44:09.090Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "diplomierte-pflegefachperson-hf-fh-pflegezentrum-basel-adullam-basel"
+        ],
+        "en": [
+          "diplomierte-pflegefachperson-hf-fh-pflegezentrum-basel-adullam-basel"
+        ],
+        "fr": [
+          "diplomierte-pflegefachperson-hf-fh-pflegezentrum-basel-adullam-basel"
+        ]
+      }
     },
     {
       "id": "adullam-d461a1c98a9e",

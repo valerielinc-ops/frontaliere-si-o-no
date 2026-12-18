@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "mobiliar-974f01463b21",
-      "slug": "schadeninspektor-o-jurist-m-w-d-die-mobiliar-winterthur",
+      "slug": "ispettore-sinistri-o-giurista-m-f-d-die-mobiliar-winterthur",
       "slugByLocale": {
         "de": "schadeninspektor-oder-jurist-w-m-d-mobiliar-ch",
-        "it": "schadeninspektor-o-jurist-m-w-d-die-mobiliar-winterthur",
-        "en": "schadeninspektor-oder-jurist-w-m-d-die-mobiliar-winterthur",
-        "fr": "schadeninspektor-oder-jurist-w-m-d-die-mobiliar-winterthur"
+        "it": "ispettore-sinistri-o-giurista-m-f-d-die-mobiliar-winterthur",
+        "en": "claims-inspector-or-lawyer-m-f-d-die-mobiliar-winterthur",
+        "fr": "inspecteur-des-sinistres-ou-juriste-h-f-d-die-mobiliar-winterthur"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -72,11 +72,20 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "schadeninspektor-oder-jurist-w-m-d-mobiliar-ch"
+          "schadeninspektor-oder-jurist-w-m-d-mobiliar-ch",
+          "schadeninspektor-o-jurist-m-w-d-die-mobiliar-winterthur"
+        ],
+        "en": [
+          "schadeninspektor-oder-jurist-w-m-d-die-mobiliar-winterthur"
+        ],
+        "fr": [
+          "schadeninspektor-oder-jurist-w-m-d-die-mobiliar-winterthur"
         ]
       },
       "previousSlugs": [
-        "schadeninspektor-oder-jurist-w-m-d-mobiliar-ch"
+        "schadeninspektor-oder-jurist-w-m-d-mobiliar-ch",
+        "schadeninspektor-o-jurist-m-w-d-die-mobiliar-winterthur",
+        "schadeninspektor-oder-jurist-w-m-d-die-mobiliar-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -101,12 +110,12 @@
     },
     {
       "id": "mobiliar-d235d2dfa545",
-      "slug": "fachspezialist-hypotheken-e-previdenza-m-w-d-winterthur-die-mobiliar-winterthur",
+      "slug": "specialista-in-ipoteche-e-previdenza-m-f-d-winterthur-die-mobiliar-winterthur",
       "slugByLocale": {
         "de": "fachspezialist-hypotheken-und-vorsorge-w-m-d-winterthur-mobiliar-ch",
-        "it": "fachspezialist-hypotheken-e-previdenza-m-w-d-winterthur-die-mobiliar-winterthur",
-        "en": "fachspezialist-hypotheken-und-vorsorge-w-m-d-winterthur-mobiliar-ch",
-        "fr": "fachspezialist-hypotheken-und-vorsorge-w-m-d-winterthur-mobiliar-ch"
+        "it": "specialista-in-ipoteche-e-previdenza-m-f-d-winterthur-die-mobiliar-winterthur",
+        "en": "mortgage-and-retirement-planning-specialist-m-f-d-winterthur-die-mobiliar-winterthur",
+        "fr": "specialiste-des-hypotheques-et-de-la-prevoyance-h-f-d-winterthur-die-mobiliar-winterthur"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -154,11 +163,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "fachspezialist-hypotheken-und-vorsorge-w-m-d-winterthur-mobiliar-ch",
+          "fachspezialist-hypotheken-e-previdenza-m-w-d-winterthur-die-mobiliar-winterthur"
+        ],
+        "en": [
+          "fachspezialist-hypotheken-und-vorsorge-w-m-d-winterthur-mobiliar-ch"
+        ],
+        "fr": [
           "fachspezialist-hypotheken-und-vorsorge-w-m-d-winterthur-mobiliar-ch"
         ]
       },
       "previousSlugs": [
-        "fachspezialist-hypotheken-und-vorsorge-w-m-d-winterthur-mobiliar-ch"
+        "fachspezialist-hypotheken-und-vorsorge-w-m-d-winterthur-mobiliar-ch",
+        "fachspezialist-hypotheken-e-previdenza-m-w-d-winterthur-die-mobiliar-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -183,12 +200,12 @@
     },
     {
       "id": "mobiliar-add25606a219",
-      "slug": "leiter-schaden-m-w-d-agenzia-generale-freiamt-die-mobiliar-wohlen",
+      "slug": "responsabile-sinistri-m-f-d-agenzia-generale-freiamt-die-mobiliar-wohlen",
       "slugByLocale": {
         "de": "leiter-schaden-w-m-d-generalagentur-freiamt-mobiliar-ch",
-        "it": "leiter-schaden-m-w-d-agenzia-generale-freiamt-die-mobiliar-wohlen",
-        "en": "leiter-schaden-w-m-d-generalagentur-freiamt-mobiliar-ch",
-        "fr": "leiter-schaden-w-m-d-generalagentur-freiamt-mobiliar-ch"
+        "it": "responsabile-sinistri-m-f-d-agenzia-generale-freiamt-die-mobiliar-wohlen",
+        "en": "head-of-claims-m-f-d-general-agency-freiamt-die-mobiliar-wohlen",
+        "fr": "responsable-sinistres-h-f-d-agence-generale-freiamt-die-mobiliar-wohlen"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -248,11 +265,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "leiter-schaden-w-m-d-generalagentur-freiamt-mobiliar-ch",
+          "leiter-schaden-m-w-d-agenzia-generale-freiamt-die-mobiliar-wohlen"
+        ],
+        "en": [
+          "leiter-schaden-w-m-d-generalagentur-freiamt-mobiliar-ch"
+        ],
+        "fr": [
           "leiter-schaden-w-m-d-generalagentur-freiamt-mobiliar-ch"
         ]
       },
       "previousSlugs": [
-        "leiter-schaden-w-m-d-generalagentur-freiamt-mobiliar-ch"
+        "leiter-schaden-w-m-d-generalagentur-freiamt-mobiliar-ch",
+        "leiter-schaden-m-w-d-agenzia-generale-freiamt-die-mobiliar-wohlen"
       ],
       "salaryMin": 68000,
       "salaryMax": 103000,

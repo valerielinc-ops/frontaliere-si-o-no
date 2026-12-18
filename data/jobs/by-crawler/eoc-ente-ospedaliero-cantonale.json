@@ -1142,9 +1142,9 @@
       },
       "slugByLocale": {
         "it": "assistente-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-centro-cantonale-di-medicina-dello-sport-fefqgg",
-        "en": "assistente-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-centro-cantonale-di-medicina-dello-sport-fefqgg",
-        "de": "assistente-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-centro-cantonale-di-medicina-dello-sport-fefqgg",
-        "fr": "assistente-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-centro-cantonale-di-medicina-dello-sport-fefqgg"
+        "en": "medical-practice-assistant-50-eoc-ente-ospedaliero-cantonale-locarno",
+        "de": "medizinische-praxisassistentin-medizinischer-praxisassistent-50-eoc-ente-ospedaliero-cantonale-locarno",
+        "fr": "assistant-e-medical-e-50-eoc-ente-ospedaliero-cantonale-locarno"
       },
       "requirementsByLocale": {
         "it": [
@@ -1172,6 +1172,17 @@
           "maxValue": 49300,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "en": [
+          "assistente-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-centro-cantonale-di-medicina-dello-sport-fefqgg"
+        ],
+        "de": [
+          "assistente-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-centro-cantonale-di-medicina-dello-sport-fefqgg"
+        ],
+        "fr": [
+          "assistente-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-centro-cantonale-di-medicina-dello-sport-fefqgg"
+        ]
       }
     },
     {
@@ -1213,9 +1224,9 @@
       },
       "slugByLocale": {
         "it": "infermiere-a-50-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgh",
-        "en": "infermiere-a-50-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgh",
-        "de": "infermiere-a-50-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgh",
-        "fr": "infermiere-a-50-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgh"
+        "en": "nurse-50-100-eoc-ente-ospedaliero-cantonale-lugano",
+        "de": "pflegefachperson-50-100-eoc-ente-ospedaliero-cantonale-lugano",
+        "fr": "infirmier-ere-50-100-eoc-ente-ospedaliero-cantonale-lugano"
       },
       "requirementsByLocale": {
         "it": [
@@ -1243,6 +1254,17 @@
           "maxValue": 98500,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "en": [
+          "infermiere-a-50-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgh"
+        ],
+        "de": [
+          "infermiere-a-50-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgh"
+        ],
+        "fr": [
+          "infermiere-a-50-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgh"
+        ]
       }
     },
     {
@@ -1285,9 +1307,9 @@
       },
       "slugByLocale": {
         "it": "medico-assistente-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgi",
-        "en": "medico-assistente-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgi",
-        "de": "medico-assistente-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgi",
-        "fr": "medico-assistente-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgi"
+        "en": "assistant-physician-100-eoc-ente-ospedaliero-cantonale-mendrisio",
+        "de": "assistenzarzt-arztin-100-eoc-ente-ospedaliero-cantonale-mendrisio",
+        "fr": "medecin-assistant-e-100-eoc-ente-ospedaliero-cantonale-mendrisio"
       },
       "requirementsByLocale": {
         "it": [
@@ -1316,6 +1338,17 @@
           "maxValue": 98500,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "en": [
+          "medico-assistente-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgi"
+        ],
+        "de": [
+          "medico-assistente-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgi"
+        ],
+        "fr": [
+          "medico-assistente-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgi"
+        ]
       }
     },
     {
@@ -1359,9 +1392,9 @@
       },
       "slugByLocale": {
         "it": "assistenti-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgf",
-        "en": "assistenti-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgf",
-        "de": "assistenti-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgf",
-        "fr": "assistenti-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgf"
+        "en": "medical-practice-assistants-50-eoc-ente-ospedaliero-cantonale-mendrisio",
+        "de": "medizinische-praxisassistentinnen-und-assistenten-50-eoc-ente-ospedaliero-cantonale-mendrisio",
+        "fr": "assistantes-et-assistants-medicaux-50-eoc-ente-ospedaliero-cantonale-mendrisio"
       },
       "requirementsByLocale": {
         "it": [
@@ -1391,6 +1424,17 @@
           "maxValue": 49300,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "en": [
+          "assistenti-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgf"
+        ],
+        "de": [
+          "assistenti-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgf"
+        ],
+        "fr": [
+          "assistenti-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqgf"
+        ]
       }
     },
     {
@@ -1432,9 +1476,9 @@
       },
       "slugByLocale": {
         "it": "ergoterapista-diplomata-o-60-90-eoc-ente-ospedaliero-cantonale-bellinzona-fefqge",
-        "en": "ergoterapista-diplomata-o-60-90-eoc-ente-ospedaliero-cantonale-bellinzona-fefqge",
-        "de": "ergoterapista-diplomata-o-60-90-eoc-ente-ospedaliero-cantonale-bellinzona-fefqge",
-        "fr": "ergoterapista-diplomata-o-60-90-eoc-ente-ospedaliero-cantonale-bellinzona-fefqge"
+        "en": "qualified-occupational-therapist-60-90-eoc-ente-ospedaliero-cantonale-lugano",
+        "de": "dipl-ergotherapeut-in-60-90-eoc-ente-ospedaliero-cantonale-lugano",
+        "fr": "ergotherapeute-diplome-e-60-90-eoc-ente-ospedaliero-cantonale-lugano"
       },
       "requirementsByLocale": {
         "it": [
@@ -1462,6 +1506,17 @@
           "maxValue": 88700,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "en": [
+          "ergoterapista-diplomata-o-60-90-eoc-ente-ospedaliero-cantonale-bellinzona-fefqge"
+        ],
+        "de": [
+          "ergoterapista-diplomata-o-60-90-eoc-ente-ospedaliero-cantonale-bellinzona-fefqge"
+        ],
+        "fr": [
+          "ergoterapista-diplomata-o-60-90-eoc-ente-ospedaliero-cantonale-bellinzona-fefqge"
+        ]
       }
     },
     {
@@ -1505,9 +1560,9 @@
       },
       "slugByLocale": {
         "it": "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfp",
-        "en": "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfp",
-        "de": "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfp",
-        "fr": "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfp"
+        "en": "sterile-medication-preparer-50-eoc-ente-ospedaliero-cantonale-bellinzona",
+        "de": "mitarbeiter-in-fur-die-herstellung-steriler-arzneimittel-50-eoc-ente-ospedaliero-cantonale-bellinzona",
+        "fr": "preparateur-trice-de-medicaments-steriles-50-eoc-ente-ospedaliero-cantonale-bellinzona"
       },
       "requirementsByLocale": {
         "it": [
@@ -1537,6 +1592,17 @@
           "maxValue": 37500,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "en": [
+          "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfp"
+        ],
+        "de": [
+          "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfp"
+        ],
+        "fr": [
+          "preparatore-trice-di-medicamenti-sterili-50-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfp"
+        ]
       }
     },
     {
@@ -1582,9 +1648,9 @@
       },
       "slugByLocale": {
         "it": "assistente-di-direzione-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfq",
-        "en": "assistente-di-direzione-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfq",
-        "de": "assistente-di-direzione-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfq",
-        "fr": "assistente-di-direzione-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfq"
+        "en": "executive-assistant-80-100-eoc-ente-ospedaliero-cantonale-lugano",
+        "de": "direktionsassistent-in-80-100-eoc-ente-ospedaliero-cantonale-lugano",
+        "fr": "assistant-e-de-direction-80-100-eoc-ente-ospedaliero-cantonale-lugano"
       },
       "requirementsByLocale": {
         "it": [
@@ -1616,6 +1682,17 @@
           "maxValue": 75000,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "en": [
+          "assistente-di-direzione-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfq"
+        ],
+        "de": [
+          "assistente-di-direzione-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfq"
+        ],
+        "fr": [
+          "assistente-di-direzione-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfq"
+        ]
       }
     },
     {

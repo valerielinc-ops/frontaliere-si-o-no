@@ -2644,12 +2644,12 @@
     },
     {
       "id": "spital-muri-133df5a22610",
-      "slug": "chefarztin-chefarzt-gynakologie-spital-muri-muri-ag",
+      "slug": "primario-a-di-ginecologia-spital-muri-muri-ag",
       "slugByLocale": {
         "de": "chefarztin-chefarzt-gynakologie-spital-muri-muri-ag",
-        "it": "chefarztin-chefarzt-gynakologie-spital-muri-muri-ag",
-        "en": "chefarztin-chefarzt-gynakologie-spital-muri-muri-ag",
-        "fr": "chefarztin-chefarzt-gynakologie-spital-muri-muri-ag"
+        "it": "primario-a-di-ginecologia-spital-muri-muri-ag",
+        "en": "chief-physician-gynecology-spital-muri-muri-ag",
+        "fr": "medecin-chef-fe-en-gynecologie-spital-muri-muri-ag"
       },
       "company": "Spital Muri",
       "companyKey": "spital-muri",
@@ -2716,16 +2716,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T02:04:02.468Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:04:02.468Z"
+      "firstSeenAt": "2026-12-18T02:04:02.468Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chefarztin-chefarzt-gynakologie-spital-muri-muri-ag"
+        ],
+        "en": [
+          "chefarztin-chefarzt-gynakologie-spital-muri-muri-ag"
+        ],
+        "fr": [
+          "chefarztin-chefarzt-gynakologie-spital-muri-muri-ag"
+        ]
+      }
     },
     {
       "id": "spital-muri-cc5ce82f4cc4",
-      "slug": "lernende-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-spital-muri-muri-ag",
+      "slug": "apprendista-operatore-operatrice-alberghiero-a-economia-domestica-afc-spital-muri-muri-ag",
       "slugByLocale": {
         "de": "lernende-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-spital-muri-muri-ag",
-        "it": "lernende-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-spital-muri-muri-ag",
-        "en": "lernende-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-spital-muri-muri-ag",
-        "fr": "lernende-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-spital-muri-muri-ag"
+        "it": "apprendista-operatore-operatrice-alberghiero-a-economia-domestica-afc-spital-muri-muri-ag",
+        "en": "trainee-hotel-housekeeping-specialist-efz-spital-muri-muri-ag",
+        "fr": "apprenti-e-specialiste-en-hotellerie-intendance-cfc-spital-muri-muri-ag"
       },
       "company": "Spital Muri",
       "companyKey": "spital-muri",
@@ -2792,7 +2803,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T02:04:02.055Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:04:02.055Z"
+      "firstSeenAt": "2026-12-18T02:04:02.055Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lernende-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-spital-muri-muri-ag"
+        ],
+        "en": [
+          "lernende-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-spital-muri-muri-ag"
+        ],
+        "fr": [
+          "lernende-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-spital-muri-muri-ag"
+        ]
+      }
     },
     {
       "id": "spital-muri-ed02d87a7d28",

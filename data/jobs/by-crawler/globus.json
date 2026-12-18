@@ -1626,12 +1626,12 @@
     },
     {
       "id": "globus-94aed583a484",
-      "slug": "sales-support-samstagseinsatze-20-im-bereich-delicatessa-w-m-d-globus-ch",
+      "slug": "supporto-vendite-turni-di-sabato-al-20-nel-settore-delicatessa-m-f-d-globus-luzern",
       "slugByLocale": {
         "de": "sales-support-samstagseinsatze-20-im-bereich-delicatessa-w-m-d-globus-ch",
-        "it": "sales-support-samstagseinsatze-20-im-bereich-delicatessa-w-m-d-globus-ch",
-        "en": "sales-support-samstagseinsatze-20-im-bereich-delicatessa-w-m-d-globus-ch",
-        "fr": "sales-support-samstagseinsatze-20-im-bereich-delicatessa-w-m-d-globus-ch"
+        "it": "supporto-vendite-turni-di-sabato-al-20-nel-settore-delicatessa-m-f-d-globus-luzern",
+        "en": "sales-support-saturday-shifts-20-in-the-delicatessa-department-m-f-d-globus-luzern",
+        "fr": "support-commercial-travail-le-samedi-a-20-dans-le-secteur-delicatessa-h-f-d-globus-luzern"
       },
       "company": "Globus",
       "companyKey": "globus",
@@ -1694,7 +1694,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:44:40.565Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:44:40.565Z"
+      "firstSeenAt": "2026-12-18T01:44:40.565Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-support-samstagseinsatze-20-im-bereich-delicatessa-w-m-d-globus-ch"
+        ],
+        "en": [
+          "sales-support-samstagseinsatze-20-im-bereich-delicatessa-w-m-d-globus-ch"
+        ],
+        "fr": [
+          "sales-support-samstagseinsatze-20-im-bereich-delicatessa-w-m-d-globus-ch"
+        ]
+      }
     },
     {
       "id": "globus-7fde594290bc",

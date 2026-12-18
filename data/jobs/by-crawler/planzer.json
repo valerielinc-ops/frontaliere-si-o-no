@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "planzer-d18416b02ac0",
-      "slug": "apprendistato-kaufmann-frau-cfc-branche-transport-planzer-seewen",
+      "slug": "posto-di-apprendistato-come-impiegato-a-di-commercio-afc-settore-trasporti-planzer-seewen",
       "slugByLocale": {
         "de": "lehrstelle-kaufmann-frau-efz-branche-transport-planzer-seewen",
-        "it": "apprendistato-kaufmann-frau-cfc-branche-transport-planzer-seewen",
-        "en": "lehrstelle-kaufmann-frau-efz-branche-transport-planzer-seewen",
-        "fr": "lehrstelle-kaufmann-frau-efz-branche-transport-planzer-seewen"
+        "it": "posto-di-apprendistato-come-impiegato-a-di-commercio-afc-settore-trasporti-planzer-seewen",
+        "en": "apprenticeship-as-a-commercial-employee-efz-transport-sector-planzer-seewen",
+        "fr": "place-d-apprentissage-d-employe-e-de-commerce-cfc-branche-transport-planzer-seewen"
       },
       "company": "Planzer",
       "companyKey": "planzer",
@@ -60,11 +60,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-kaufmann-frau-efz-branche-transport-planzer-seewen",
+          "apprendistato-kaufmann-frau-cfc-branche-transport-planzer-seewen"
+        ],
+        "en": [
+          "lehrstelle-kaufmann-frau-efz-branche-transport-planzer-seewen"
+        ],
+        "fr": [
           "lehrstelle-kaufmann-frau-efz-branche-transport-planzer-seewen"
         ]
       },
       "previousSlugs": [
-        "lehrstelle-kaufmann-frau-efz-branche-transport-planzer-seewen"
+        "lehrstelle-kaufmann-frau-efz-branche-transport-planzer-seewen",
+        "apprendistato-kaufmann-frau-cfc-branche-transport-planzer-seewen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -164,12 +172,12 @@
     },
     {
       "id": "planzer-fa89b410aea1",
-      "slug": "disponent-m-w-d-planzer-dallikon",
+      "slug": "addetto-alla-pianificazione-m-f-d-planzer-dallikon",
       "slugByLocale": {
         "de": "disponent-m-w-d-planzer-dallikon",
-        "it": "disponent-m-w-d-planzer-dallikon",
-        "en": "disponent-m-w-d-planzer-dallikon",
-        "fr": "disponent-m-w-d-planzer-dallikon"
+        "it": "addetto-alla-pianificazione-m-f-d-planzer-dallikon",
+        "en": "dispatcher-m-f-d-planzer-dallikon",
+        "fr": "planificateur-h-f-d-planzer-dallikon"
       },
       "company": "Planzer",
       "companyKey": "planzer",
@@ -232,16 +240,27 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T02:09:50.809Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "disponent-m-w-d-planzer-dallikon"
+        ],
+        "en": [
+          "disponent-m-w-d-planzer-dallikon"
+        ],
+        "fr": [
+          "disponent-m-w-d-planzer-dallikon"
+        ]
+      }
     },
     {
       "id": "planzer-e052a4286858",
-      "slug": "chauffeur-valoren-kat-ce-m-w-d-planzer-dallikon",
+      "slug": "autista-trasporto-valori-cat-ce-m-f-d-planzer-dallikon",
       "slugByLocale": {
         "de": "chauffeur-valoren-kat-ce-m-w-d-planzer-dallikon",
-        "it": "chauffeur-valoren-kat-ce-m-w-d-planzer-dallikon",
-        "en": "chauffeur-valoren-kat-ce-m-w-d-planzer-dallikon",
-        "fr": "chauffeur-valoren-kat-ce-m-w-d-planzer-dallikon"
+        "it": "autista-trasporto-valori-cat-ce-m-f-d-planzer-dallikon",
+        "en": "valuables-driver-cat-ce-m-f-d-planzer-dallikon",
+        "fr": "chauffeur-de-valeurs-cat-ce-h-f-d-planzer-dallikon"
       },
       "company": "Planzer",
       "companyKey": "planzer",
@@ -305,16 +324,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T02:09:49.592Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:09:49.592Z"
+      "firstSeenAt": "2026-12-18T02:09:49.592Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeur-valoren-kat-ce-m-w-d-planzer-dallikon"
+        ],
+        "en": [
+          "chauffeur-valoren-kat-ce-m-w-d-planzer-dallikon"
+        ],
+        "fr": [
+          "chauffeur-valoren-kat-ce-m-w-d-planzer-dallikon"
+        ]
+      }
     },
     {
       "id": "planzer-8506bbdeb3e9",
-      "slug": "chauffeur-kat-be-nacht-m-w-d-planzer-kolliken",
+      "slug": "autista-cat-be-notturno-m-f-d-planzer-kolliken",
       "slugByLocale": {
         "de": "chauffeur-kat-be-nacht-m-w-d-planzer-kolliken",
-        "it": "chauffeur-kat-be-nacht-m-w-d-planzer-kolliken",
+        "it": "autista-cat-be-notturno-m-f-d-planzer-kolliken",
         "en": "chauffeur-kat-be-nacht-m-w-d-planzer-kolliken",
-        "fr": "chauffeur-kat-be-nacht-m-w-d-planzer-kolliken"
+        "fr": "chauffeur-cat-be-de-nuit-h-f-d-planzer-kolliken"
       },
       "company": "Planzer",
       "companyKey": "planzer",
@@ -378,16 +408,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:09:48.361Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:09:48.361Z"
+      "firstSeenAt": "2026-12-18T02:09:48.361Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeur-kat-be-nacht-m-w-d-planzer-kolliken"
+        ],
+        "fr": [
+          "chauffeur-kat-be-nacht-m-w-d-planzer-kolliken"
+        ]
+      }
     },
     {
       "id": "planzer-93ab15e65b10",
-      "slug": "chauffeur-kat-b-m-w-d-planzer-villmergen",
+      "slug": "autista-cat-b-m-f-d-planzer-villmergen",
       "slugByLocale": {
         "de": "chauffeur-kat-b-m-w-d-planzer-villmergen",
-        "it": "chauffeur-kat-b-m-w-d-planzer-villmergen",
-        "en": "chauffeur-kat-b-m-w-d-planzer-villmergen",
-        "fr": "chauffeur-kat-b-m-w-d-planzer-villmergen"
+        "it": "autista-cat-b-m-f-d-planzer-villmergen",
+        "en": "driver-cat-b-m-f-d-planzer-villmergen",
+        "fr": "chauffeur-categorie-b-h-f-d-planzer-villmergen"
       },
       "company": "Planzer",
       "companyKey": "planzer",
@@ -451,16 +489,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:09:47.362Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:09:47.362Z"
+      "firstSeenAt": "2026-12-18T02:09:47.362Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeur-kat-b-m-w-d-planzer-villmergen"
+        ],
+        "en": [
+          "chauffeur-kat-b-m-w-d-planzer-villmergen"
+        ],
+        "fr": [
+          "chauffeur-kat-b-m-w-d-planzer-villmergen"
+        ]
+      }
     },
     {
       "id": "planzer-c56e2cb92d70",
-      "slug": "paketzusteller-m-w-d-planzer-kolliken",
+      "slug": "addetto-alla-consegna-dei-pacchi-m-f-d-planzer-kolliken",
       "slugByLocale": {
         "de": "paketzusteller-m-w-d-planzer-kolliken",
-        "it": "paketzusteller-m-w-d-planzer-kolliken",
-        "en": "paketzusteller-m-w-d-planzer-kolliken",
-        "fr": "paketzusteller-m-w-d-planzer-kolliken"
+        "it": "addetto-alla-consegna-dei-pacchi-m-f-d-planzer-kolliken",
+        "en": "parcel-delivery-driver-m-f-d-planzer-kolliken",
+        "fr": "livreur-de-colis-h-f-d-planzer-kolliken"
       },
       "company": "Planzer",
       "companyKey": "planzer",
@@ -523,7 +572,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:09:46.231Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "paketzusteller-m-w-d-planzer-kolliken"
+        ],
+        "en": [
+          "paketzusteller-m-w-d-planzer-kolliken"
+        ],
+        "fr": [
+          "paketzusteller-m-w-d-planzer-kolliken"
+        ]
+      }
     },
     {
       "id": "planzer-1f58d2fbc453",
@@ -605,10 +665,10 @@
     },
     {
       "id": "planzer-137147410147",
-      "slug": "paketzusteller-m-w-d-planzer-zurich-altstetten",
+      "slug": "addetto-alla-consegna-dei-pacchi-m-f-d-planzer-zurich-altstetten",
       "slugByLocale": {
         "de": "paketzusteller-m-w-d-planzer-zurich-altstetten",
-        "it": "paketzusteller-m-w-d-planzer-zurich-altstetten",
+        "it": "addetto-alla-consegna-dei-pacchi-m-f-d-planzer-zurich-altstetten",
         "en": "paketzusteller-m-w-d-planzer-zurich-altstetten",
         "fr": "paketzusteller-m-w-d-planzer-zurich-altstetten"
       },
@@ -673,7 +733,12 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:09:44.008Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "paketzusteller-m-w-d-planzer-zurich-altstetten"
+        ]
+      }
     },
     {
       "id": "planzer-5ad02253571d",

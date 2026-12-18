@@ -714,9 +714,9 @@
         "de": "Product Owner IT Network Infrastructure",
         "fr": "Product Owner Infrastructure IT Réseau"
       },
-      "slug": "product-owner-it-network-infrastructure-swisscom-bern-drxanq",
+      "slug": "product-owner-infrastruttura-it-di-rete-swisscom-bern",
       "slugByLocale": {
-        "it": "product-owner-it-network-infrastructure-swisscom-bern-drxanq",
+        "it": "product-owner-infrastruttura-it-di-rete-swisscom-bern",
         "en": "product-owner-it-network-infrastructure-swisscom-bern-drxanq",
         "de": "product-owner-it-network-infrastructure-swisscom-bern-drxanq",
         "fr": "product-owner-it-network-infrastructure-swisscom-bern-drxanq"
@@ -759,7 +759,12 @@
       "validThrough": "2027-02-28T14:42:19.914Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T14:42:19.914Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "product-owner-it-network-infrastructure-swisscom-bern-drxanq"
+        ]
+      }
     },
     {
       "url": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Zurich/Oracle-Database-Specialist_R-0006580-1",
@@ -1047,12 +1052,12 @@
         "de": "Onsite ICT Operational Ingenieur",
         "fr": "Ingénieur Opérationnel ICT sur site"
       },
-      "slug": "onsite-ict-operational-engineer-swisscom-bern-qc8qal",
+      "slug": "ingegnere-operativo-ict-onsite-swisscom-bern",
       "slugByLocale": {
-        "it": "onsite-ict-operational-engineer-swisscom-bern-qc8qal",
+        "it": "ingegnere-operativo-ict-onsite-swisscom-bern",
         "en": "onsite-ict-operational-engineer-swisscom-bern-qc8qal",
         "de": "onsite-ict-operational-engineer-swisscom-bern-qc8qal",
-        "fr": "onsite-ict-operational-engineer-swisscom-bern-qc8qal"
+        "fr": "ingenieur-operationnel-ict-sur-site-swisscom-bern"
       },
       "category": "technology",
       "datePosted": "2026-12-09",
@@ -1090,7 +1095,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T14:42:18.882Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T14:42:18.882Z"
+      "firstSeenAt": "2026-12-18T14:42:18.882Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "onsite-ict-operational-engineer-swisscom-bern-qc8qal"
+        ],
+        "fr": [
+          "onsite-ict-operational-engineer-swisscom-bern-qc8qal"
+        ]
+      }
     },
     {
       "url": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Bern/Full-Stack-Engineer-Observability_R-0007062-1",
@@ -1119,12 +1132,12 @@
         "de": "Full‑Stack Engineer – Beobachtbarkeit",
         "fr": "Ingénieur Full Stack – Observabilité"
       },
-      "slug": "full-stack-engineer-observability-swisscom-bern-qcsivy",
+      "slug": "ingegnere-full-stack-osservabilita-swisscom-bern",
       "slugByLocale": {
-        "it": "full-stack-engineer-observability-swisscom-bern-qcsivy",
+        "it": "ingegnere-full-stack-osservabilita-swisscom-bern",
         "en": "full-stack-engineer-observability-swisscom-bern-qcsivy",
         "de": "full-stack-engineer-observability-swisscom-bern-qcsivy",
-        "fr": "full-stack-engineer-observability-swisscom-bern-qcsivy"
+        "fr": "ingenieur-full-stack-observabilite-swisscom-bern"
       },
       "category": "technology",
       "datePosted": "2026-12-16",
@@ -1162,7 +1175,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T14:42:18.616Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T14:42:18.616Z"
+      "firstSeenAt": "2026-12-18T14:42:18.616Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "full-stack-engineer-observability-swisscom-bern-qcsivy"
+        ],
+        "fr": [
+          "full-stack-engineer-observability-swisscom-bern-qcsivy"
+        ]
+      }
     },
     {
       "url": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Zurich/Application-Manager-Syrius-Finance_R-0006783-1",

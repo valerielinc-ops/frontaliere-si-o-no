@@ -6926,7 +6926,7 @@
       "slugByLocale": {
         "it": "project-manager-project-manager-progetti-strategici-m-f-d-galenica-ag-galenica-oensingen",
         "en": "project-manager-project-manager-strategic-projects-m-f-d-galenica-ag-galenica-oensingen",
-        "de": "galenica-galenica-ag-projektleiterin-projektleiter-strategische-projekte-w-m-d-oensingen",
+        "de": "projektleiterin-projektleiter-strategische-projekte-m-w-d-galenica-ag-galenica-oensingen",
         "fr": "gestionnaire-de-projet-gestionnaire-de-projet-projets-strategiques-h-f-d-galenica-ag-galenica-oensingen"
       },
       "titleByLocale": {
@@ -6939,8 +6939,7 @@
       "postingDateSource": "unknown",
       "id": "galenica-335eb401f9bc",
       "previousSlugs": [
-        "galenica-galenica-ag-projektleiterin-projektleiter-strategische-projekte-w-m-d-oensingen",
-        "projektleiterin-projektleiter-strategische-projekte-m-w-d-galenica-ag-galenica-oensingen"
+        "galenica-galenica-ag-projektleiterin-projektleiter-strategische-projekte-w-m-d-oensingen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6953,7 +6952,7 @@
           "galenica-galenica-ag-projektleiterin-projektleiter-strategische-projekte-w-m-d-oensingen"
         ],
         "de": [
-          "projektleiterin-projektleiter-strategische-projekte-m-w-d-galenica-ag-galenica-oensingen"
+          "galenica-galenica-ag-projektleiterin-projektleiter-strategische-projekte-w-m-d-oensingen"
         ]
       },
       "firstSeenAt": "2026-11-06T21:23:39.767Z",
@@ -25411,7 +25410,7 @@
         "it": "galenica-galenica-ag-drogistin-drogist-w-m-d-bern",
         "en": "galenica-galenica-ag-drogistin-drogist-w-m-d-bern",
         "de": "galenica-galenica-ag-drogistin-drogist-w-m-d-bern",
-        "fr": "galenica-galenica-ag-drogistin-drogist-w-m-d-bern"
+        "fr": "droguiste-droguiste-h-f-d-galenica-ag-galenica-bern"
       },
       "titleByLocale": {
         "it": "Droghiere/a (m/f/d)",
@@ -25443,7 +25442,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:48:44.967Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:48:44.967Z"
+      "firstSeenAt": "2026-12-18T01:48:44.967Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "galenica-galenica-ag-drogistin-drogist-w-m-d-bern"
+        ]
+      }
     },
     {
       "title": "Pharma-Assistent / Pharma-Assistentin (w/m/d)",
@@ -25546,9 +25550,9 @@
       "postedDate": "",
       "source": "company-website",
       "sourceLang": "de",
-      "slug": "galenica-galenica-ag-executive-assistant-people-culture-w-m-d-bern",
+      "slug": "assistente-esecutivo-a-risorse-umane-e-cultura-m-f-d-galenica-ag-galenica-bern",
       "slugByLocale": {
-        "it": "galenica-galenica-ag-executive-assistant-people-culture-w-m-d-bern",
+        "it": "assistente-esecutivo-a-risorse-umane-e-cultura-m-f-d-galenica-ag-galenica-bern",
         "en": "galenica-galenica-ag-executive-assistant-people-culture-w-m-d-bern",
         "de": "galenica-galenica-ag-executive-assistant-people-culture-w-m-d-bern",
         "fr": "galenica-galenica-ag-executive-assistant-people-culture-w-m-d-bern"
@@ -25583,7 +25587,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:48:44.967Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:48:44.967Z"
+      "firstSeenAt": "2026-12-18T01:48:44.967Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "galenica-galenica-ag-executive-assistant-people-culture-w-m-d-bern"
+        ]
+      }
     }
   ]
 }

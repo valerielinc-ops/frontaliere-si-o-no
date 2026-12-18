@@ -748,7 +748,7 @@
         "it": "coordinatore-tecnico-nord-anglia-education-switzerland-geneve",
         "en": "technical-coordinator-nord-anglia-education-switzerland-geneve",
         "de": "technischer-koordinator-nord-anglia-education-switzerland-geneve",
-        "fr": "coordinateur-technique-nord-anglia-geneva"
+        "fr": "coordinateur-technique-nord-anglia-education-switzerland-geneve"
       },
       "company": "Nord Anglia Education Switzerland",
       "companyKey": "nord-anglia",
@@ -804,15 +804,14 @@
       },
       "previousSlugsByLocale": {
         "fr": [
-          "coordinateur-technique-nord-anglia-education-switzerland-geneve"
+          "coordinateur-technique-nord-anglia-geneva"
         ],
         "it": [
           "coordinateur-technique-nord-anglia-geneva"
         ]
       },
       "previousSlugs": [
-        "coordinateur-technique-nord-anglia-geneva",
-        "coordinateur-technique-nord-anglia-education-switzerland-geneve"
+        "coordinateur-technique-nord-anglia-geneva"
       ],
       "firstSeenAt": "2026-12-15T10:34:42.827Z",
       "salaryMin": 51100,
@@ -837,7 +836,7 @@
       "slug": "docente-a-tempo-determinato-di-storia-e-o-sociologia-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "docente-a-tempo-determinato-di-storia-e-o-sociologia-nord-anglia-education-switzerland-geneve",
-        "en": "temporary-history-and-or-sociology-teacher-nord-anglia-geneva",
+        "en": "temporary-history-and-or-sociology-teacher-nord-anglia-education-switzerland-geneve",
         "de": "aushilfslehrer-fur-geschichte-und-oder-soziologie-nord-anglia-education-switzerland-geneve",
         "fr": "professeur-temporaire-d-histoire-et-ou-de-sociologie-nord-anglia-education-switzerland-geneve"
       },
@@ -895,15 +894,14 @@
       },
       "previousSlugsByLocale": {
         "en": [
-          "temporary-history-and-or-sociology-teacher-nord-anglia-education-switzerland-geneve"
+          "temporary-history-and-or-sociology-teacher-nord-anglia-geneva"
         ],
         "it": [
           "temporary-history-and-or-sociology-teacher-nord-anglia-geneva"
         ]
       },
       "previousSlugs": [
-        "temporary-history-and-or-sociology-teacher-nord-anglia-geneva",
-        "temporary-history-and-or-sociology-teacher-nord-anglia-education-switzerland-geneve"
+        "temporary-history-and-or-sociology-teacher-nord-anglia-geneva"
       ],
       "firstSeenAt": "2026-12-15T10:34:42.836Z",
       "salaryMin": 51100,
@@ -1429,12 +1427,12 @@
     },
     {
       "id": "nord-anglia-30bfae95436c",
-      "slug": "administrative-assistant-50-nord-anglia-geneva",
+      "slug": "assistente-aggiunto-nord-anglia-education-switzerland-geneva",
       "slugByLocale": {
         "en": "administrative-assistant-50-nord-anglia-geneva",
-        "it": "administrative-assistant-50-nord-anglia-geneva",
-        "de": "administrative-assistant-50-nord-anglia-geneva",
-        "fr": "administrative-assistant-50-nord-anglia-geneva"
+        "it": "assistente-aggiunto-nord-anglia-education-switzerland-geneva",
+        "de": "administrative-assistent-50-nord-anglia-education-switzerland-geneva",
+        "fr": "assistante-administrative-nord-anglia-education-switzerland-geneva"
       },
       "company": "Nord Anglia Education Switzerland",
       "companyKey": "nord-anglia",
@@ -1498,16 +1496,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T14:42:26.544Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T14:42:26.544Z"
+      "firstSeenAt": "2026-12-18T14:42:26.544Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "administrative-assistant-50-nord-anglia-geneva"
+        ],
+        "de": [
+          "administrative-assistant-50-nord-anglia-geneva"
+        ],
+        "fr": [
+          "administrative-assistant-50-nord-anglia-geneva"
+        ]
+      }
     },
     {
       "id": "nord-anglia-d6fd57b78461",
-      "slug": "activity-leader-on-call-nord-anglia-geneva",
+      "slug": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva",
       "slugByLocale": {
         "en": "activity-leader-on-call-nord-anglia-geneva",
-        "it": "activity-leader-on-call-nord-anglia-geneva",
-        "de": "activity-leader-on-call-nord-anglia-geneva",
-        "fr": "activity-leader-on-call-nord-anglia-geneva"
+        "it": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva",
+        "de": "aktivitatsleiter-auf-abruf-nord-anglia-education-switzerland-geneva",
+        "fr": "responsable-d-activite-de-garde-nord-anglia-education-switzerland-geneva"
       },
       "company": "Nord Anglia Education Switzerland",
       "companyKey": "nord-anglia",
@@ -1571,7 +1580,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T14:42:26.524Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T14:42:26.524Z"
+      "firstSeenAt": "2026-12-18T14:42:26.524Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "activity-leader-on-call-nord-anglia-geneva"
+        ],
+        "de": [
+          "activity-leader-on-call-nord-anglia-geneva"
+        ],
+        "fr": [
+          "activity-leader-on-call-nord-anglia-geneva"
+        ]
+      }
     },
     {
       "id": "nord-anglia-74e6a06a5d35",

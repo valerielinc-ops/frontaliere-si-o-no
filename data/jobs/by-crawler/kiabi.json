@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "kiabi-8bbef78eac9b",
-      "slug": "conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f",
+      "slug": "addetto-a-alle-vendite-per-rinforzo-del-team-contratto-a-chiamata-a-tempo-indeterminato-studente-studentessa-part-time-m",
       "slugByLocale": {
         "fr": "conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f",
-        "it": "conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f",
-        "en": "conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f",
-        "de": "conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f"
+        "it": "addetto-a-alle-vendite-per-rinforzo-del-team-contratto-a-chiamata-a-tempo-indeterminato-studente-studentessa-part-time-m",
+        "en": "sales-advisor-for-team-support-on-call-contract-permanent-student-part-time-m-f-nb-kiabi-fribourg-kiabi-suisse-fribourg",
+        "de": "verkaufsberater-in-zur-teamverstarkung-vertrag-auf-abruf-unbefristet-student-in-teilzeit-m-w-d-kiabi-fribourg-kiabi"
       },
       "company": "Kiabi Suisse",
       "companyKey": "kiabi",
@@ -73,7 +73,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T14:42:21.715Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-04T11:15:41.488Z"
+      "firstSeenAt": "2026-07-04T11:15:41.488Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f"
+        ],
+        "en": [
+          "conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f"
+        ],
+        "de": [
+          "conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f"
+        ]
+      }
     },
     {
       "id": "kiabi-a8709a01c782",

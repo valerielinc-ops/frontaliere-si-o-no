@@ -499,12 +499,12 @@
     },
     {
       "id": "matterhorn-gotthard-bahn-b9aa0af8ea82",
-      "slug": "mechaniker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch",
+      "slug": "meccanico-materiale-rotabile-m-f-d-matterhorn-gotthard-bahn-brig",
       "slugByLocale": {
         "de": "mechaniker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch",
-        "it": "mechaniker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch",
-        "en": "mechaniker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch",
-        "fr": "mechaniker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
+        "it": "meccanico-materiale-rotabile-m-f-d-matterhorn-gotthard-bahn-brig",
+        "en": "rolling-stock-mechanic-m-f-d-matterhorn-gotthard-bahn-brig",
+        "fr": "mecanicien-materiel-roulant-h-f-d-matterhorn-gotthard-bahn-brig"
       },
       "company": "Matterhorn Gotthard Bahn",
       "companyKey": "matterhorn-gotthard-bahn",
@@ -586,7 +586,18 @@
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T14:44:17.083Z"
+      "firstSeenAt": "2026-12-18T14:44:17.083Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mechaniker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
+        ],
+        "en": [
+          "mechaniker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
+        ],
+        "fr": [
+          "mechaniker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
+        ]
+      }
     },
     {
       "id": "matterhorn-gotthard-bahn-48bd64e02099",
@@ -951,12 +962,12 @@
     },
     {
       "id": "matterhorn-gotthard-bahn-c5dbd3bf18b9",
-      "slug": "baufuhrer-gleisbau-m-w-d-matterhorn-gotthard-bahn-ch",
+      "slug": "capocantiere-per-la-costruzione-di-binari-m-f-d-matterhorn-gotthard-bahn-brig",
       "slugByLocale": {
         "de": "baufuhrer-gleisbau-m-w-d-matterhorn-gotthard-bahn-ch",
-        "it": "baufuhrer-gleisbau-m-w-d-matterhorn-gotthard-bahn-ch",
-        "en": "baufuhrer-gleisbau-m-w-d-matterhorn-gotthard-bahn-ch",
-        "fr": "baufuhrer-gleisbau-m-w-d-matterhorn-gotthard-bahn-ch"
+        "it": "capocantiere-per-la-costruzione-di-binari-m-f-d-matterhorn-gotthard-bahn-brig",
+        "en": "track-construction-site-manager-m-f-d-matterhorn-gotthard-bahn-brig",
+        "fr": "chef-de-chantier-voie-ferree-h-f-d-matterhorn-gotthard-bahn-brig"
       },
       "company": "Matterhorn Gotthard Bahn",
       "companyKey": "matterhorn-gotthard-bahn",
@@ -1036,7 +1047,18 @@
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T14:44:14.346Z"
+      "firstSeenAt": "2026-12-18T14:44:14.346Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "baufuhrer-gleisbau-m-w-d-matterhorn-gotthard-bahn-ch"
+        ],
+        "en": [
+          "baufuhrer-gleisbau-m-w-d-matterhorn-gotthard-bahn-ch"
+        ],
+        "fr": [
+          "baufuhrer-gleisbau-m-w-d-matterhorn-gotthard-bahn-ch"
+        ]
+      }
     },
     {
       "id": "matterhorn-gotthard-bahn-41586bb36b7c",

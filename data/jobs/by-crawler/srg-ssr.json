@@ -1968,12 +1968,12 @@
     },
     {
       "id": "srg-ssr-3cbac7e9253a",
-      "slug": "strategischer-einkaufer-enterprise-software-srg-ssr-zurich",
+      "slug": "acquirente-strategico-di-software-enterprise-srg-ssr-zurich",
       "slugByLocale": {
         "de": "strategischer-einkaufer-enterprise-software-srg-ssr-zurich",
-        "it": "strategischer-einkaufer-enterprise-software-srg-ssr-zurich",
-        "en": "strategischer-einkaufer-enterprise-software-srg-ssr-zurich",
-        "fr": "strategischer-einkaufer-enterprise-software-srg-ssr-zurich"
+        "it": "acquirente-strategico-di-software-enterprise-srg-ssr-zurich",
+        "en": "strategic-buyer-enterprise-software-srg-ssr-zurich",
+        "fr": "acheteur-strategique-de-logiciels-d-entreprise-srg-ssr-zurich"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -2055,16 +2055,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T02:05:53.229Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:53.229Z"
+      "firstSeenAt": "2026-12-18T02:05:53.229Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "strategischer-einkaufer-enterprise-software-srg-ssr-zurich"
+        ],
+        "en": [
+          "strategischer-einkaufer-enterprise-software-srg-ssr-zurich"
+        ],
+        "fr": [
+          "strategischer-einkaufer-enterprise-software-srg-ssr-zurich"
+        ]
+      }
     },
     {
       "id": "srg-ssr-411de225309d",
-      "slug": "acheteur-euse-strategique-software-enterprise-srg-ssr-zurich",
+      "slug": "acquirente-strategico-a-software-enterprise-srg-ssr-zurich",
       "slugByLocale": {
         "fr": "acheteur-euse-strategique-software-enterprise-srg-ssr-zurich",
-        "it": "acheteur-euse-strategique-software-enterprise-srg-ssr-zurich",
-        "en": "acheteur-euse-strategique-software-enterprise-srg-ssr-zurich",
-        "de": "acheteur-euse-strategique-software-enterprise-srg-ssr-zurich"
+        "it": "acquirente-strategico-a-software-enterprise-srg-ssr-zurich",
+        "en": "strategic-buyer-enterprise-software-srg-ssr-zurich-f31d5f",
+        "de": "strategische-r-einkaufer-in-fur-unternehmenssoftware-srg-ssr-zurich"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -2146,16 +2157,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T02:05:52.719Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:52.719Z"
+      "firstSeenAt": "2026-12-18T02:05:52.719Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "acheteur-euse-strategique-software-enterprise-srg-ssr-zurich"
+        ],
+        "en": [
+          "acheteur-euse-strategique-software-enterprise-srg-ssr-zurich"
+        ],
+        "de": [
+          "acheteur-euse-strategique-software-enterprise-srg-ssr-zurich"
+        ]
+      }
     },
     {
       "id": "srg-ssr-d7214836b691",
-      "slug": "portfoliomanager-in-angebot-srg-ssr-zurich",
+      "slug": "portfolio-manager-dell-offerta-srg-ssr-zurich",
       "slugByLocale": {
         "de": "portfoliomanager-in-angebot-srg-ssr-zurich",
-        "it": "portfoliomanager-in-angebot-srg-ssr-zurich",
-        "en": "portfoliomanager-in-angebot-srg-ssr-zurich",
-        "fr": "portfoliomanager-in-angebot-srg-ssr-zurich"
+        "it": "portfolio-manager-dell-offerta-srg-ssr-zurich",
+        "en": "portfolio-manager-offerings-srg-ssr-zurich",
+        "fr": "gestionnaire-de-portefeuille-de-l-offre-srg-ssr-zurich"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -2239,7 +2261,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T02:05:52.176Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:52.176Z"
+      "firstSeenAt": "2026-12-18T02:05:52.176Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "portfoliomanager-in-angebot-srg-ssr-zurich"
+        ],
+        "en": [
+          "portfoliomanager-in-angebot-srg-ssr-zurich"
+        ],
+        "fr": [
+          "portfoliomanager-in-angebot-srg-ssr-zurich"
+        ]
+      }
     },
     {
       "id": "srg-ssr-436a077f72e0",
@@ -2414,9 +2447,9 @@
       "slug": "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-scienze-rsi-srg-ssr-lugano",
       "slugByLocale": {
         "it": "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp",
-        "en": "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp",
-        "de": "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp",
-        "fr": "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp"
+        "en": "srg-ssr-academy-journalism-internship-br-rsi-news-culture-society-science-rsi-srg-ssr-lugano",
+        "de": "akademie-srg-ssr-journalismuspraktikum-br-information-rsi-kultur-gesellschaft-wissenschaften-rsi-srg-ssr-lugano",
+        "fr": "academie-srg-ssr-stage-en-journalisme-br-information-rsi-culture-societe-sciences-rsi-srg-ssr-lugano"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -2509,16 +2542,27 @@
       "validThrough": "2027-03-18T02:05:50.645Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T02:05:50.645Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp"
+        ],
+        "de": [
+          "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp"
+        ],
+        "fr": [
+          "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp"
+        ]
+      },
       "retranslationAttempts": 1
     },
     {
       "id": "srg-ssr-e7eb91052521",
-      "slug": "akademie-srg-ssr-journalistischer-stage-in-der-deutschschweiz-srg-ssr-zurich",
+      "slug": "akademie-srg-ssr-stage-giornalistico-nella-svizzera-tedesca-srg-ssr-zurich",
       "slugByLocale": {
         "de": "akademie-srg-ssr-journalistischer-stage-in-der-deutschschweiz-srg-ssr-zurich",
-        "it": "akademie-srg-ssr-journalistischer-stage-in-der-deutschschweiz-srg-ssr-zurich",
-        "en": "akademie-srg-ssr-journalistischer-stage-in-der-deutschschweiz-srg-ssr-zurich",
-        "fr": "akademie-srg-ssr-journalistischer-stage-in-der-deutschschweiz-srg-ssr-zurich"
+        "it": "akademie-srg-ssr-stage-giornalistico-nella-svizzera-tedesca-srg-ssr-zurich",
+        "en": "srg-ssr-academy-journalism-internship-in-german-speaking-switzerland-srg-ssr-zurich",
+        "fr": "academie-srg-ssr-stage-journalistique-en-suisse-alemanique-srg-ssr-zurich"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -2610,7 +2654,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T02:05:49.940Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:49.940Z"
+      "firstSeenAt": "2026-12-18T02:05:49.940Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "akademie-srg-ssr-journalistischer-stage-in-der-deutschschweiz-srg-ssr-zurich"
+        ],
+        "en": [
+          "akademie-srg-ssr-journalistischer-stage-in-der-deutschschweiz-srg-ssr-zurich"
+        ],
+        "fr": [
+          "akademie-srg-ssr-journalistischer-stage-in-der-deutschschweiz-srg-ssr-zurich"
+        ]
+      }
     },
     {
       "id": "srg-ssr-517f2febd04a",
@@ -2725,12 +2780,12 @@
     },
     {
       "id": "srg-ssr-4c8cee7fabf4",
-      "slug": "academie-srg-ssr-stage-journalistique-en-suisse-romande-information-rts-sport-ssr-srg-ssr",
+      "slug": "accademia-srg-ssr-tirocinio-giornalistico-nella-svizzera-romanda-informazione-rts-sport-ssr-srg-ssr-bern",
       "slugByLocale": {
         "fr": "academie-srg-ssr-stage-journalistique-en-suisse-romande-information-rts-sport-ssr-srg-ssr",
-        "it": "academie-srg-ssr-stage-journalistique-en-suisse-romande-information-rts-sport-ssr-srg-ssr",
-        "en": "academie-srg-ssr-stage-journalistique-en-suisse-romande-information-rts-sport-ssr-srg-ssr",
-        "de": "academie-srg-ssr-stage-journalistique-en-suisse-romande-information-rts-sport-ssr-srg-ssr"
+        "it": "accademia-srg-ssr-tirocinio-giornalistico-nella-svizzera-romanda-informazione-rts-sport-ssr-srg-ssr-bern",
+        "en": "srg-ssr-academy-journalism-internship-in-french-speaking-switzerland-information-rts-sport-ssr-srg-ssr-bern",
+        "de": "srg-ssr-akademie-journalismuspraktikum-in-der-romandie-information-rts-sport-ssr-srg-ssr-bern"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -2822,16 +2877,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T02:05:48.734Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:48.734Z"
+      "firstSeenAt": "2026-12-18T02:05:48.734Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "academie-srg-ssr-stage-journalistique-en-suisse-romande-information-rts-sport-ssr-srg-ssr"
+        ],
+        "en": [
+          "academie-srg-ssr-stage-journalistique-en-suisse-romande-information-rts-sport-ssr-srg-ssr"
+        ],
+        "de": [
+          "academie-srg-ssr-stage-journalistique-en-suisse-romande-information-rts-sport-ssr-srg-ssr"
+        ]
+      }
     },
     {
       "id": "srg-ssr-73c516d4f1fc",
-      "slug": "specialiste-en-politique-du-personnel-et-partenariat-social-srg-ssr-bern",
+      "slug": "specialista-in-politiche-del-personale-e-partnership-sociale-srg-ssr-bern",
       "slugByLocale": {
         "fr": "specialiste-en-politique-du-personnel-et-partenariat-social-srg-ssr-bern",
-        "it": "specialiste-en-politique-du-personnel-et-partenariat-social-srg-ssr-bern",
-        "en": "specialiste-en-politique-du-personnel-et-partenariat-social-srg-ssr-bern",
-        "de": "specialiste-en-politique-du-personnel-et-partenariat-social-srg-ssr-bern"
+        "it": "specialista-in-politiche-del-personale-e-partnership-sociale-srg-ssr-bern",
+        "en": "personnel-policy-and-social-partnership-specialist-srg-ssr-bern",
+        "de": "spezialist-in-fur-personalpolitik-und-sozialpartnerschaft-srg-ssr-bern"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -2915,7 +2981,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T02:05:48.199Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:48.199Z"
+      "firstSeenAt": "2026-12-18T02:05:48.199Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "specialiste-en-politique-du-personnel-et-partenariat-social-srg-ssr-bern"
+        ],
+        "en": [
+          "specialiste-en-politique-du-personnel-et-partenariat-social-srg-ssr-bern"
+        ],
+        "de": [
+          "specialiste-en-politique-du-personnel-et-partenariat-social-srg-ssr-bern"
+        ]
+      }
     },
     {
       "id": "srg-ssr-3237448cab96",
@@ -2923,8 +3000,8 @@
       "slugByLocale": {
         "de": "fachspezialist-in-sozialpartnermanagement-und-employment-relations-srg-ssr-bern",
         "it": "fachspezialist-in-sozialpartnermanagement-e-employment-relations-srg-ssr-bern",
-        "en": "fachspezialist-in-sozialpartnermanagement-und-employment-relations-srg-ssr-bern",
-        "fr": "fachspezialist-in-sozialpartnermanagement-und-employment-relations-srg-ssr-bern"
+        "en": "social-partner-management-and-employment-relations-specialist-srg-ssr-bern",
+        "fr": "specialiste-en-gestion-des-partenaires-sociaux-et-relations-professionnelles-srg-ssr-bern"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -2993,6 +3070,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "fachspezialist-in-sozialpartnermanagement-und-employment-relations-srg-ssr-bern"
+        ],
+        "en": [
+          "fachspezialist-in-sozialpartnermanagement-und-employment-relations-srg-ssr-bern"
+        ],
+        "fr": [
           "fachspezialist-in-sozialpartnermanagement-und-employment-relations-srg-ssr-bern"
         ]
       },
@@ -3113,12 +3196,12 @@
     },
     {
       "id": "srg-ssr-f42e74be48d9",
-      "slug": "fachspezialist-in-employer-branding-amp-hr-projekte-srg-ssr-bern",
+      "slug": "specialista-employer-branding-e-progetti-hr-srg-ssr-bern-725677",
       "slugByLocale": {
         "de": "fachspezialist-in-employer-branding-amp-hr-projekte-srg-ssr-bern",
-        "it": "fachspezialist-in-employer-branding-amp-hr-projekte-srg-ssr-bern",
-        "en": "fachspezialist-in-employer-branding-amp-hr-projekte-srg-ssr-bern",
-        "fr": "fachspezialist-in-employer-branding-amp-hr-projekte-srg-ssr-bern"
+        "it": "specialista-employer-branding-e-progetti-hr-srg-ssr-bern-725677",
+        "en": "employer-branding-hr-projects-specialist-srg-ssr-bern",
+        "fr": "specialiste-en-marque-employeur-projets-rh-srg-ssr-bern"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -3202,7 +3285,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:05:33.690Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:33.690Z"
+      "firstSeenAt": "2026-12-18T02:05:33.690Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-employer-branding-amp-hr-projekte-srg-ssr-bern"
+        ],
+        "en": [
+          "fachspezialist-in-employer-branding-amp-hr-projekte-srg-ssr-bern"
+        ],
+        "fr": [
+          "fachspezialist-in-employer-branding-amp-hr-projekte-srg-ssr-bern"
+        ]
+      }
     },
     {
       "id": "srg-ssr-64e32737a0e2",
@@ -3299,12 +3393,12 @@
     },
     {
       "id": "srg-ssr-62ded2271837",
-      "slug": "specialiste-employer-branding-amp-projets-rh-srg-ssr-bern",
+      "slug": "specialista-in-employer-branding-e-progetti-hr-srg-ssr-bern",
       "slugByLocale": {
         "fr": "specialiste-employer-branding-amp-projets-rh-srg-ssr-bern",
-        "it": "specialiste-employer-branding-amp-projets-rh-srg-ssr-bern",
-        "en": "specialiste-employer-branding-amp-projets-rh-srg-ssr-bern",
-        "de": "specialiste-employer-branding-amp-projets-rh-srg-ssr-bern"
+        "it": "specialista-in-employer-branding-e-progetti-hr-srg-ssr-bern",
+        "en": "employer-branding-hr-projects-specialist-srg-ssr-bern-3ac39c",
+        "de": "spezialist-fur-employer-branding-hr-projekte-srg-ssr-bern"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -3388,16 +3482,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:05:23.716Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:23.716Z"
+      "firstSeenAt": "2026-12-18T02:05:23.716Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "specialiste-employer-branding-amp-projets-rh-srg-ssr-bern"
+        ],
+        "en": [
+          "specialiste-employer-branding-amp-projets-rh-srg-ssr-bern"
+        ],
+        "de": [
+          "specialiste-employer-branding-amp-projets-rh-srg-ssr-bern"
+        ]
+      }
     },
     {
       "id": "srg-ssr-dcf9ed505fb9",
-      "slug": "redaktor-in-34-puls-34-srg-ssr-zurich",
+      "slug": "redattore-trice-puls-srg-ssr-zurich",
       "slugByLocale": {
         "de": "redaktor-in-34-puls-34-srg-ssr-zurich",
-        "it": "redaktor-in-34-puls-34-srg-ssr-zurich",
-        "en": "redaktor-in-34-puls-34-srg-ssr-zurich",
-        "fr": "redaktor-in-34-puls-34-srg-ssr-zurich"
+        "it": "redattore-trice-puls-srg-ssr-zurich",
+        "en": "editor-puls-srg-ssr-zurich",
+        "fr": "redacteur-trice-puls-srg-ssr-zurich"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -3477,16 +3582,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:05:21.647Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:21.647Z"
+      "firstSeenAt": "2026-12-18T02:05:21.647Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "redaktor-in-34-puls-34-srg-ssr-zurich"
+        ],
+        "en": [
+          "redaktor-in-34-puls-34-srg-ssr-zurich"
+        ],
+        "fr": [
+          "redaktor-in-34-puls-34-srg-ssr-zurich"
+        ]
+      }
     },
     {
       "id": "srg-ssr-64d37e6b97e0",
-      "slug": "dubbing-ia-editor-italien-gt-francais-srg-ssr-lausanne",
+      "slug": "dubbing-ia-editor-italiano-francese-srg-ssr-lausanne",
       "slugByLocale": {
         "fr": "dubbing-ia-editor-italien-gt-francais-srg-ssr-lausanne",
-        "it": "dubbing-ia-editor-italien-gt-francais-srg-ssr-lausanne",
-        "en": "dubbing-ia-editor-italien-gt-francais-srg-ssr-lausanne",
-        "de": "dubbing-ia-editor-italien-gt-francais-srg-ssr-lausanne"
+        "it": "dubbing-ia-editor-italiano-francese-srg-ssr-lausanne",
+        "en": "ai-dubbing-editor-italian-french-srg-ssr-lausanne",
+        "de": "dubbing-ia-editor-italienisch-franzosisch-srg-ssr-lausanne"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -3570,16 +3686,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:05:19.685Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:19.685Z"
+      "firstSeenAt": "2026-12-18T02:05:19.685Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dubbing-ia-editor-italien-gt-francais-srg-ssr-lausanne"
+        ],
+        "en": [
+          "dubbing-ia-editor-italien-gt-francais-srg-ssr-lausanne"
+        ],
+        "de": [
+          "dubbing-ia-editor-italien-gt-francais-srg-ssr-lausanne"
+        ]
+      }
     },
     {
       "id": "srg-ssr-707e32fbbdcc",
-      "slug": "dubbing-ia-editor-suisse-allemand-gt-francais-srg-ssr-lausanne",
+      "slug": "dubbing-ia-editor-tedesco-svizzero-francese-srg-ssr-lausanne",
       "slugByLocale": {
         "fr": "dubbing-ia-editor-suisse-allemand-gt-francais-srg-ssr-lausanne",
-        "it": "dubbing-ia-editor-suisse-allemand-gt-francais-srg-ssr-lausanne",
-        "en": "dubbing-ia-editor-suisse-allemand-gt-francais-srg-ssr-lausanne",
-        "de": "dubbing-ia-editor-suisse-allemand-gt-francais-srg-ssr-lausanne"
+        "it": "dubbing-ia-editor-tedesco-svizzero-francese-srg-ssr-lausanne",
+        "en": "ai-dubbing-editor-swiss-german-french-srg-ssr-lausanne",
+        "de": "ki-synchronisationsredakteur-in-schweizerdeutsch-franzosisch-srg-ssr-lausanne"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -3663,15 +3790,26 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:05:19.150Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:19.150Z"
+      "firstSeenAt": "2026-12-18T02:05:19.150Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dubbing-ia-editor-suisse-allemand-gt-francais-srg-ssr-lausanne"
+        ],
+        "en": [
+          "dubbing-ia-editor-suisse-allemand-gt-francais-srg-ssr-lausanne"
+        ],
+        "de": [
+          "dubbing-ia-editor-suisse-allemand-gt-francais-srg-ssr-lausanne"
+        ]
+      }
     },
     {
       "id": "srg-ssr-40b206464bc2",
-      "slug": "journaliste-talk-immersion-tataki-cdd-srg-ssr-bern",
+      "slug": "giornalista-talk-immersion-tataki-contratto-a-tempo-determinato-srg-ssr-bern",
       "slugByLocale": {
         "fr": "journaliste-talk-immersion-tataki-cdd-srg-ssr-bern",
-        "it": "journaliste-talk-immersion-tataki-cdd-srg-ssr-bern",
-        "en": "journaliste-talk-immersion-tataki-cdd-srg-ssr-bern",
+        "it": "giornalista-talk-immersion-tataki-contratto-a-tempo-determinato-srg-ssr-bern",
+        "en": "journalist-talk-immersion-tataki-fixed-term-contract-srg-ssr-bern",
         "de": "journaliste-talk-immersion-tataki-cdd-srg-ssr-bern"
       },
       "company": "SRG SSR",
@@ -3756,16 +3894,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:05:18.628Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:18.628Z"
+      "firstSeenAt": "2026-12-18T02:05:18.628Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "journaliste-talk-immersion-tataki-cdd-srg-ssr-bern"
+        ],
+        "en": [
+          "journaliste-talk-immersion-tataki-cdd-srg-ssr-bern"
+        ]
+      }
     },
     {
       "id": "srg-ssr-10f57f9edff7",
-      "slug": "producteur-rice-responsable-formats-courts-tataki-srg-ssr-lausanne",
+      "slug": "produttore-trice-responsabile-dei-formati-brevi-tataki-srg-ssr-lausanne",
       "slugByLocale": {
         "fr": "producteur-rice-responsable-formats-courts-tataki-srg-ssr-lausanne",
-        "it": "producteur-rice-responsable-formats-courts-tataki-srg-ssr-lausanne",
-        "en": "producteur-rice-responsable-formats-courts-tataki-srg-ssr-lausanne",
-        "de": "producteur-rice-responsable-formats-courts-tataki-srg-ssr-lausanne"
+        "it": "produttore-trice-responsabile-dei-formati-brevi-tataki-srg-ssr-lausanne",
+        "en": "producer-in-charge-of-short-form-content-tataki-srg-ssr-lausanne",
+        "de": "verantwortliche-r-produzent-in-fur-kurzformate-tataki-srg-ssr-lausanne"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -3849,16 +3995,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:05:18.133Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:18.133Z"
+      "firstSeenAt": "2026-12-18T02:05:18.133Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "producteur-rice-responsable-formats-courts-tataki-srg-ssr-lausanne"
+        ],
+        "en": [
+          "producteur-rice-responsable-formats-courts-tataki-srg-ssr-lausanne"
+        ],
+        "de": [
+          "producteur-rice-responsable-formats-courts-tataki-srg-ssr-lausanne"
+        ]
+      }
     },
     {
       "id": "srg-ssr-fff4081e5d2f",
-      "slug": "producteur-rice-responsable-formats-longs-tataki-srg-ssr-lausanne",
+      "slug": "produttore-trice-responsabile-dei-formati-lunghi-tataki-srg-ssr-lausanne",
       "slugByLocale": {
         "fr": "producteur-rice-responsable-formats-longs-tataki-srg-ssr-lausanne",
-        "it": "producteur-rice-responsable-formats-longs-tataki-srg-ssr-lausanne",
-        "en": "producteur-rice-responsable-formats-longs-tataki-srg-ssr-lausanne",
-        "de": "producteur-rice-responsable-formats-longs-tataki-srg-ssr-lausanne"
+        "it": "produttore-trice-responsabile-dei-formati-lunghi-tataki-srg-ssr-lausanne",
+        "en": "producer-in-charge-of-long-form-content-tataki-srg-ssr-lausanne",
+        "de": "verantwortliche-r-produzent-in-fur-langformate-tataki-srg-ssr-lausanne"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -3944,7 +4101,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:05:17.630Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:17.630Z"
+      "firstSeenAt": "2026-12-18T02:05:17.630Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "producteur-rice-responsable-formats-longs-tataki-srg-ssr-lausanne"
+        ],
+        "en": [
+          "producteur-rice-responsable-formats-longs-tataki-srg-ssr-lausanne"
+        ],
+        "de": [
+          "producteur-rice-responsable-formats-longs-tataki-srg-ssr-lausanne"
+        ]
+      }
     },
     {
       "id": "srg-ssr-f1ddd52a5da8",

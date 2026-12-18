@@ -1183,12 +1183,12 @@
     },
     {
       "id": "transgourmet-c3cdd0db-073",
-      "slug": "sachbearbeiter-sachbearbeiterin-verkaufsinnendienst-transgourmet-dietikon",
+      "slug": "impiegato-impiegata-commerciale-interno-a-transgourmet-dietikon",
       "slugByLocale": {
         "de": "sachbearbeiter-sachbearbeiterin-verkaufsinnendienst-transgourmet-dietikon",
-        "it": "sachbearbeiter-sachbearbeiterin-verkaufsinnendienst-transgourmet-dietikon",
-        "en": "sachbearbeiter-sachbearbeiterin-verkaufsinnendienst-transgourmet-dietikon",
-        "fr": "sachbearbeiter-sachbearbeiterin-verkaufsinnendienst-transgourmet-dietikon"
+        "it": "impiegato-impiegata-commerciale-interno-a-transgourmet-dietikon",
+        "en": "inside-sales-clerk-inside-sales-clerk-transgourmet-dietikon",
+        "fr": "collaborateur-collaboratrice-du-service-commercial-interne-transgourmet-dietikon"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -1268,7 +1268,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:09:36.765Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:09:36.765Z"
+      "firstSeenAt": "2026-12-18T02:09:36.765Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-sachbearbeiterin-verkaufsinnendienst-transgourmet-dietikon"
+        ],
+        "en": [
+          "sachbearbeiter-sachbearbeiterin-verkaufsinnendienst-transgourmet-dietikon"
+        ],
+        "fr": [
+          "sachbearbeiter-sachbearbeiterin-verkaufsinnendienst-transgourmet-dietikon"
+        ]
+      }
     },
     {
       "id": "transgourmet-0402aa48-0be",
@@ -1372,12 +1383,12 @@
     },
     {
       "id": "transgourmet-03356c1c-cc3",
-      "slug": "chauffeuse-chauffeur-kat-c-transgourmet-transgourmet-winterthur",
+      "slug": "autista-autista-categoria-c-transgourmet-transgourmet-winterthur",
       "slugByLocale": {
         "de": "chauffeuse-chauffeur-kat-c-transgourmet-transgourmet-winterthur",
-        "it": "chauffeuse-chauffeur-kat-c-transgourmet-transgourmet-winterthur",
-        "en": "chauffeuse-chauffeur-kat-c-transgourmet-transgourmet-winterthur",
-        "fr": "chauffeuse-chauffeur-kat-c-transgourmet-transgourmet-winterthur"
+        "it": "autista-autista-categoria-c-transgourmet-transgourmet-winterthur",
+        "en": "driver-driver-cat-c-transgourmet-transgourmet-winterthur",
+        "fr": "conductrice-conducteur-categorie-c-transgourmet-transgourmet-winterthur"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -1455,16 +1466,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T02:09:36.762Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:09:36.762Z"
+      "firstSeenAt": "2026-12-18T02:09:36.762Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeuse-chauffeur-kat-c-transgourmet-transgourmet-winterthur"
+        ],
+        "en": [
+          "chauffeuse-chauffeur-kat-c-transgourmet-transgourmet-winterthur"
+        ],
+        "fr": [
+          "chauffeuse-chauffeur-kat-c-transgourmet-transgourmet-winterthur"
+        ]
+      }
     },
     {
       "id": "transgourmet-fb7c9639-5c9",
-      "slug": "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf",
+      "slug": "coordinatrice-coordinatore-vendite-kam-service-transgourmet-moosseedorf",
       "slugByLocale": {
         "de": "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf",
-        "it": "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf",
-        "en": "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf",
-        "fr": "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf"
+        "it": "coordinatrice-coordinatore-vendite-kam-service-transgourmet-moosseedorf",
+        "en": "sales-coordinator-sales-coordinator-kam-service-transgourmet-moosseedorf",
+        "fr": "coordinatrice-coordinateur-des-ventes-kam-service-transgourmet-moosseedorf"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -1542,7 +1564,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:09:36.761Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:09:36.761Z"
+      "firstSeenAt": "2026-12-18T02:09:36.761Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf"
+        ],
+        "en": [
+          "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf"
+        ],
+        "fr": [
+          "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf"
+        ]
+      }
     },
     {
       "id": "transgourmet-6728156e-a1d",
@@ -1645,8 +1678,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-bereitstellung-transgourmet-bern",
         "it": "mitarbeiterin-collaboratore-trice-bereitstellung-transgourmet-bern",
-        "en": "mitarbeiterin-mitarbeiter-bereitstellung-transgourmet-bern",
-        "fr": "mitarbeiterin-mitarbeiter-bereitstellung-transgourmet-bern"
+        "en": "fulfillment-associate-transgourmet-bern",
+        "fr": "employee-employe-charge-de-la-mise-a-disposition-transgourmet-bern"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -1711,6 +1744,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterin-mitarbeiter-bereitstellung-transgourmet-bern"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-bereitstellung-transgourmet-bern"
+        ],
+        "fr": [
+          "mitarbeiterin-mitarbeiter-bereitstellung-transgourmet-bern"
         ]
       },
       "previousSlugs": [
@@ -1736,12 +1775,12 @@
     },
     {
       "id": "transgourmet-20dda70c-371",
-      "slug": "kommissioniererin-kommissionierer-transgourmet-bern",
+      "slug": "addetta-addetto-alla-preparazione-degli-ordini-transgourmet-bern",
       "slugByLocale": {
         "de": "kommissioniererin-kommissionierer-transgourmet-bern",
-        "it": "kommissioniererin-kommissionierer-transgourmet-bern",
-        "en": "kommissioniererin-kommissionierer-transgourmet-bern",
-        "fr": "kommissioniererin-kommissionierer-transgourmet-bern"
+        "it": "addetta-addetto-alla-preparazione-degli-ordini-transgourmet-bern",
+        "en": "order-picker-transgourmet-bern",
+        "fr": "preparatrice-de-commandes-preparateur-de-commandes-transgourmet-bern"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -1819,16 +1858,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:09:36.756Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:09:36.756Z"
+      "firstSeenAt": "2026-12-18T02:09:36.756Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kommissioniererin-kommissionierer-transgourmet-bern"
+        ],
+        "en": [
+          "kommissioniererin-kommissionierer-transgourmet-bern"
+        ],
+        "fr": [
+          "kommissioniererin-kommissionierer-transgourmet-bern"
+        ]
+      }
     },
     {
       "id": "transgourmet-4d526eaa-922",
-      "slug": "it-governance-amp-risk-manager-transgourmet-moosseedorf",
+      "slug": "responsabile-it-governance-e-rischi-transgourmet-moosseedorf",
       "slugByLocale": {
         "de": "it-governance-amp-risk-manager-transgourmet-moosseedorf",
-        "it": "it-governance-amp-risk-manager-transgourmet-moosseedorf",
+        "it": "responsabile-it-governance-e-rischi-transgourmet-moosseedorf",
         "en": "it-governance-amp-risk-manager-transgourmet-moosseedorf",
-        "fr": "it-governance-amp-risk-manager-transgourmet-moosseedorf"
+        "fr": "responsable-de-la-gouvernance-et-des-risques-informatiques-transgourmet-moosseedorf"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -1910,16 +1960,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:09:36.754Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:09:36.754Z"
+      "firstSeenAt": "2026-12-18T02:09:36.754Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-governance-amp-risk-manager-transgourmet-moosseedorf"
+        ],
+        "fr": [
+          "it-governance-amp-risk-manager-transgourmet-moosseedorf"
+        ]
+      }
     },
     {
       "id": "transgourmet-d4ed19f0-334",
-      "slug": "it-architecture-amp-technology-manager-transgourmet-moosseedorf",
+      "slug": "responsabile-it-architettura-e-tecnologia-transgourmet-moosseedorf",
       "slugByLocale": {
         "de": "it-architecture-amp-technology-manager-transgourmet-moosseedorf",
-        "it": "it-architecture-amp-technology-manager-transgourmet-moosseedorf",
+        "it": "responsabile-it-architettura-e-tecnologia-transgourmet-moosseedorf",
         "en": "it-architecture-amp-technology-manager-transgourmet-moosseedorf",
-        "fr": "it-architecture-amp-technology-manager-transgourmet-moosseedorf"
+        "fr": "responsable-de-l-architecture-et-des-technologies-informatiques-transgourmet-moosseedorf"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -1999,7 +2057,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:09:36.752Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:09:36.752Z"
+      "firstSeenAt": "2026-12-18T02:09:36.752Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-architecture-amp-technology-manager-transgourmet-moosseedorf"
+        ],
+        "fr": [
+          "it-architecture-amp-technology-manager-transgourmet-moosseedorf"
+        ]
+      }
     },
     {
       "id": "transgourmet-151e1efc-994",
@@ -2105,12 +2171,12 @@
     },
     {
       "id": "transgourmet-6b041b07-0c1",
-      "slug": "abteilungsleiterin-abteilungsleiter-molkerei-transgourmet-moosseedorf",
+      "slug": "responsabile-del-reparto-latticini-transgourmet-moosseedorf",
       "slugByLocale": {
         "de": "abteilungsleiterin-abteilungsleiter-molkerei-transgourmet-moosseedorf",
-        "it": "abteilungsleiterin-abteilungsleiter-molkerei-transgourmet-moosseedorf",
-        "en": "abteilungsleiterin-abteilungsleiter-molkerei-transgourmet-moosseedorf",
-        "fr": "abteilungsleiterin-abteilungsleiter-molkerei-transgourmet-moosseedorf"
+        "it": "responsabile-del-reparto-latticini-transgourmet-moosseedorf",
+        "en": "dairy-department-manager-transgourmet-moosseedorf",
+        "fr": "cheffe-de-departement-chef-de-departement-laiterie-transgourmet-moosseedorf"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -2188,7 +2254,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:09:36.749Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:09:36.749Z"
+      "firstSeenAt": "2026-12-18T02:09:36.749Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "abteilungsleiterin-abteilungsleiter-molkerei-transgourmet-moosseedorf"
+        ],
+        "en": [
+          "abteilungsleiterin-abteilungsleiter-molkerei-transgourmet-moosseedorf"
+        ],
+        "fr": [
+          "abteilungsleiterin-abteilungsleiter-molkerei-transgourmet-moosseedorf"
+        ]
+      }
     },
     {
       "id": "transgourmet-b871da0d-69e",
@@ -2389,12 +2466,12 @@
     },
     {
       "id": "transgourmet-86085173-510",
-      "slug": "cheffe-chef-de-departement-front-office-transgourmet-satigny",
+      "slug": "responsabile-responsabile-del-dipartimento-front-office-transgourmet-satigny",
       "slugByLocale": {
         "fr": "cheffe-chef-de-departement-front-office-transgourmet-satigny",
-        "it": "cheffe-chef-de-departement-front-office-transgourmet-satigny",
-        "en": "cheffe-chef-de-departement-front-office-transgourmet-satigny",
-        "de": "cheffe-chef-de-departement-front-office-transgourmet-satigny"
+        "it": "responsabile-responsabile-del-dipartimento-front-office-transgourmet-satigny",
+        "en": "female-male-head-of-front-office-department-transgourmet-satigny",
+        "de": "leiterin-leiter-der-front-office-abteilung-transgourmet-satigny"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -2478,7 +2555,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:09:36.735Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:09:36.735Z"
+      "firstSeenAt": "2026-12-18T02:09:36.735Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-chef-de-departement-front-office-transgourmet-satigny"
+        ],
+        "en": [
+          "cheffe-chef-de-departement-front-office-transgourmet-satigny"
+        ],
+        "de": [
+          "cheffe-chef-de-departement-front-office-transgourmet-satigny"
+        ]
+      }
     },
     {
       "id": "transgourmet-09bedae6-22c",
@@ -2587,7 +2675,7 @@
         "de": "mitarbeiterin-mitarbeiter-verkauf-check-out-transgourmet-moosseedorf",
         "it": "mitarbeiterin-addetto-a-alle-vendite-check-out-transgourmet-moosseedorf",
         "en": "mitarbeiterin-sales-associate-check-out-transgourmet-moosseedorf",
-        "fr": "mitarbeiterin-mitarbeiter-verkauf-check-out-transgourmet-moosseedorf"
+        "fr": "employee-employe-de-vente-caisse-transgourmet-moosseedorf"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -2652,6 +2740,9 @@
           "mitarbeiterin-mitarbeiter-verkauf-check-out-transgourmet-moosseedorf"
         ],
         "en": [
+          "mitarbeiterin-mitarbeiter-verkauf-check-out-transgourmet-moosseedorf"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-verkauf-check-out-transgourmet-moosseedorf"
         ]
       },

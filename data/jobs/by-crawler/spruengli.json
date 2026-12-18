@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "spruengli-aa34d049eb01",
-      "slug": "responsable-adjoint-e-de-succursale-60-geneve-ville-confiserie-sprungli-ag-genf",
+      "slug": "vice-responsabile-di-filiale-60-ginevra-citta-confiserie-sprungli-ag-genf",
       "slugByLocale": {
         "fr": "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf",
-        "it": "responsable-adjoint-e-de-succursale-60-geneve-ville-confiserie-sprungli-ag-genf",
-        "en": "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf",
-        "de": "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf"
+        "it": "vice-responsabile-di-filiale-60-ginevra-citta-confiserie-sprungli-ag-genf",
+        "en": "deputy-branch-manager-60-city-of-geneva-confiserie-sprungli-ag-genf",
+        "de": "stellvertretende-r-filialleiter-in-60-stadt-genf-confiserie-sprungli-ag-genf"
       },
       "company": "Confiserie Sprüngli AG",
       "companyKey": "spruengli",
@@ -61,11 +61,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf",
+          "responsable-adjoint-e-de-succursale-60-geneve-ville-confiserie-sprungli-ag-genf"
+        ],
+        "en": [
+          "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf"
+        ],
+        "de": [
           "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf"
         ]
       },
       "previousSlugs": [
-        "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf"
+        "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf",
+        "responsable-adjoint-e-de-succursale-60-geneve-ville-confiserie-sprungli-ag-genf"
       ],
       "salaryMin": 43200,
       "salaryMax": 66600,

@@ -688,12 +688,12 @@
     },
     {
       "id": "hopital-de-lavaux-68f23fe2d7cd",
-      "slug": "charge-e-de-projets-rh-cdd-12-mois-a-40-50-hopital-de-lavaux-bourg-en-lavaux",
+      "slug": "addetto-a-ai-progetti-hr-contratto-a-tempo-determinato-di-12-mesi-al-40-50-hopital-de-lavaux-bourg-en-lavaux",
       "slugByLocale": {
         "fr": "charge-e-de-projets-rh-cdd-12-mois-a-40-50-hopital-de-lavaux-bourg-en-lavaux",
-        "it": "charge-e-de-projets-rh-cdd-12-mois-a-40-50-hopital-de-lavaux-bourg-en-lavaux",
-        "en": "charge-e-de-projets-rh-cdd-12-mois-a-40-50-hopital-de-lavaux-bourg-en-lavaux",
-        "de": "charge-e-de-projets-rh-cdd-12-mois-a-40-50-hopital-de-lavaux-bourg-en-lavaux"
+        "it": "addetto-a-ai-progetti-hr-contratto-a-tempo-determinato-di-12-mesi-al-40-50-hopital-de-lavaux-bourg-en-lavaux",
+        "en": "hr-project-manager-12-month-fixed-term-contract-at-40-50-hopital-de-lavaux-bourg-en-lavaux",
+        "de": "hr-projektleiter-in-befristet-fur-12-monate-40-50-hopital-de-lavaux-bourg-en-lavaux"
       },
       "company": "Hôpital de Lavaux",
       "companyKey": "hopital-de-lavaux",
@@ -757,16 +757,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T02:11:36.463Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:11:36.463Z"
+      "firstSeenAt": "2026-12-18T02:11:36.463Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-e-de-projets-rh-cdd-12-mois-a-40-50-hopital-de-lavaux-bourg-en-lavaux"
+        ],
+        "en": [
+          "charge-e-de-projets-rh-cdd-12-mois-a-40-50-hopital-de-lavaux-bourg-en-lavaux"
+        ],
+        "de": [
+          "charge-e-de-projets-rh-cdd-12-mois-a-40-50-hopital-de-lavaux-bourg-en-lavaux"
+        ]
+      }
     },
     {
       "id": "hopital-de-lavaux-6419a096477e",
-      "slug": "materiologue-100-hopital-de-lavaux-bourg-en-lavaux",
+      "slug": "specialista-dei-materiali-100-hopital-de-lavaux-bourg-en-lavaux",
       "slugByLocale": {
         "fr": "materiologue-100-hopital-de-lavaux-bourg-en-lavaux",
-        "it": "materiologue-100-hopital-de-lavaux-bourg-en-lavaux",
-        "en": "materiologue-100-hopital-de-lavaux-bourg-en-lavaux",
-        "de": "materiologue-100-hopital-de-lavaux-bourg-en-lavaux"
+        "it": "specialista-dei-materiali-100-hopital-de-lavaux-bourg-en-lavaux",
+        "en": "materials-specialist-100-hopital-de-lavaux-bourg-en-lavaux",
+        "de": "materialverwalter-in-100-hopital-de-lavaux-bourg-en-lavaux"
       },
       "company": "Hôpital de Lavaux",
       "companyKey": "hopital-de-lavaux",
@@ -830,15 +841,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T02:11:36.446Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:11:36.446Z"
+      "firstSeenAt": "2026-12-18T02:11:36.446Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "materiologue-100-hopital-de-lavaux-bourg-en-lavaux"
+        ],
+        "en": [
+          "materiologue-100-hopital-de-lavaux-bourg-en-lavaux"
+        ],
+        "de": [
+          "materiologue-100-hopital-de-lavaux-bourg-en-lavaux"
+        ]
+      }
     },
     {
       "id": "hopital-de-lavaux-24e9c61fdb09",
-      "slug": "ergotherapeute-a-60-ems-le-pavillon-hopital-de-lavaux-bourg-en-lavaux",
+      "slug": "terapista-occupazionale-al-60-ems-le-pavillon-hopital-de-lavaux-bourg-en-lavaux",
       "slugByLocale": {
         "fr": "ergotherapeute-a-60-ems-le-pavillon-hopital-de-lavaux-bourg-en-lavaux",
-        "it": "ergotherapeute-a-60-ems-le-pavillon-hopital-de-lavaux-bourg-en-lavaux",
-        "en": "ergotherapeute-a-60-ems-le-pavillon-hopital-de-lavaux-bourg-en-lavaux",
+        "it": "terapista-occupazionale-al-60-ems-le-pavillon-hopital-de-lavaux-bourg-en-lavaux",
+        "en": "occupational-therapist-at-60-ems-le-pavillon-hopital-de-lavaux-bourg-en-lavaux",
         "de": "ergotherapeute-a-60-ems-le-pavillon-hopital-de-lavaux-bourg-en-lavaux"
       },
       "company": "Hôpital de Lavaux",
@@ -903,16 +925,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T02:11:36.441Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:11:36.441Z"
+      "firstSeenAt": "2026-12-18T02:11:36.441Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ergotherapeute-a-60-ems-le-pavillon-hopital-de-lavaux-bourg-en-lavaux"
+        ],
+        "en": [
+          "ergotherapeute-a-60-ems-le-pavillon-hopital-de-lavaux-bourg-en-lavaux"
+        ]
+      }
     },
     {
       "id": "hopital-de-lavaux-5f9dda303ff7",
-      "slug": "employe-e-de-lingerie-70-100-hopital-de-lavaux-bourg-en-lavaux",
+      "slug": "addetto-a-alla-lavanderia-70-100-hopital-de-lavaux-bourg-en-lavaux",
       "slugByLocale": {
         "fr": "employe-e-de-lingerie-70-100-hopital-de-lavaux-bourg-en-lavaux",
-        "it": "employe-e-de-lingerie-70-100-hopital-de-lavaux-bourg-en-lavaux",
-        "en": "employe-e-de-lingerie-70-100-hopital-de-lavaux-bourg-en-lavaux",
-        "de": "employe-e-de-lingerie-70-100-hopital-de-lavaux-bourg-en-lavaux"
+        "it": "addetto-a-alla-lavanderia-70-100-hopital-de-lavaux-bourg-en-lavaux",
+        "en": "linen-room-employee-70-100-hopital-de-lavaux-bourg-en-lavaux",
+        "de": "mitarbeiter-in-in-der-wascherei-70-100-hopital-de-lavaux-bourg-en-lavaux"
       },
       "company": "Hôpital de Lavaux",
       "companyKey": "hopital-de-lavaux",
@@ -976,7 +1006,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T02:11:36.416Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:11:36.416Z"
+      "firstSeenAt": "2026-12-18T02:11:36.416Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "employe-e-de-lingerie-70-100-hopital-de-lavaux-bourg-en-lavaux"
+        ],
+        "en": [
+          "employe-e-de-lingerie-70-100-hopital-de-lavaux-bourg-en-lavaux"
+        ],
+        "de": [
+          "employe-e-de-lingerie-70-100-hopital-de-lavaux-bourg-en-lavaux"
+        ]
+      }
     },
     {
       "id": "hopital-de-lavaux-74136737f34e",

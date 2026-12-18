@@ -85,12 +85,12 @@
     },
     {
       "id": "givaudan-ca9f1075c395",
-      "slug": "senior-operatore-stv-capo-turno-spruhtrocknung-w-m-d-givaudan-dubendorf",
+      "slug": "senior-operator-e-vicedirettore-di-turno-essiccazione-a-spruzzo-m-f-d-givaudan-dubendorf",
       "slugByLocale": {
         "de": "senior-operator-stv-schichtleiter-spruhtrocknung-w-m-d-givaudan-ch",
-        "it": "senior-operatore-stv-capo-turno-spruhtrocknung-w-m-d-givaudan-dubendorf",
-        "en": "senior-operator-stv-schichtleiter-spruhtrocknung-w-m-d-givaudan-ch",
-        "fr": "senior-operateur-stv-chef-d-equipe-spruhtrocknung-w-m-d-givaudan-dubendorf"
+        "it": "senior-operator-e-vicedirettore-di-turno-essiccazione-a-spruzzo-m-f-d-givaudan-dubendorf",
+        "en": "senior-operator-deputy-shift-manager-spray-drying-m-f-d-givaudan-dubendorf",
+        "fr": "operateur-senior-et-chef-d-equipe-adjoint-du-sechage-par-pulverisation-h-f-d-givaudan-dubendorf"
       },
       "company": "Givaudan",
       "companyKey": "givaudan",
@@ -156,21 +156,30 @@
       "firstSeenAt": "2026-12-18T02:36:05.835Z",
       "previousSlugsByLocale": {
         "it": [
-          "senior-operator-stv-schichtleiter-spruhtrocknung-w-m-d-givaudan-ch"
+          "senior-operator-stv-schichtleiter-spruhtrocknung-w-m-d-givaudan-ch",
+          "senior-operatore-stv-capo-turno-spruhtrocknung-w-m-d-givaudan-dubendorf"
         ],
         "fr": [
+          "senior-operator-stv-schichtleiter-spruhtrocknung-w-m-d-givaudan-ch",
+          "senior-operateur-stv-chef-d-equipe-spruhtrocknung-w-m-d-givaudan-dubendorf"
+        ],
+        "en": [
           "senior-operator-stv-schichtleiter-spruhtrocknung-w-m-d-givaudan-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "senior-operatore-stv-capo-turno-spruhtrocknung-w-m-d-givaudan-dubendorf",
+        "senior-operateur-stv-chef-d-equipe-spruhtrocknung-w-m-d-givaudan-dubendorf"
+      ]
     },
     {
       "id": "givaudan-a9dd20c5a7d0",
-      "slug": "roboterfuhrer-stv-schichtleiter-liquids-w-m-d-givaudan-ch",
+      "slug": "operatore-robot-e-vicedirettore-di-turno-liquids-m-f-d-givaudan-dubendorf",
       "slugByLocale": {
         "de": "roboterfuhrer-stv-schichtleiter-liquids-w-m-d-givaudan-ch",
-        "it": "roboterfuhrer-stv-schichtleiter-liquids-w-m-d-givaudan-ch",
-        "en": "roboterfuhrer-stv-schichtleiter-liquids-w-m-d-givaudan-ch",
-        "fr": "roboterfuhrer-stv-schichtleiter-liquids-w-m-d-givaudan-ch"
+        "it": "operatore-robot-e-vicedirettore-di-turno-liquids-m-f-d-givaudan-dubendorf",
+        "en": "robot-operator-deputy-shift-supervisor-liquids-m-f-d-givaudan-dubendorf",
+        "fr": "operateur-de-robots-et-chef-d-equipe-adjoint-liquides-h-f-d-givaudan-dubendorf"
       },
       "company": "Givaudan",
       "companyKey": "givaudan",
@@ -233,16 +242,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T02:36:05.552Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:36:05.552Z"
+      "firstSeenAt": "2026-12-18T02:36:05.552Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "roboterfuhrer-stv-schichtleiter-liquids-w-m-d-givaudan-ch"
+        ],
+        "en": [
+          "roboterfuhrer-stv-schichtleiter-liquids-w-m-d-givaudan-ch"
+        ],
+        "fr": [
+          "roboterfuhrer-stv-schichtleiter-liquids-w-m-d-givaudan-ch"
+        ]
+      }
     },
     {
       "id": "givaudan-25c1c915e037",
-      "slug": "fachkraft-naturals-m-w-d-givaudan-ch",
+      "slug": "specialista-naturals-m-f-d-givaudan-dubendorf",
       "slugByLocale": {
         "de": "fachkraft-naturals-m-w-d-givaudan-ch",
-        "it": "fachkraft-naturals-m-w-d-givaudan-ch",
-        "en": "fachkraft-naturals-m-w-d-givaudan-ch",
-        "fr": "fachkraft-naturals-m-w-d-givaudan-ch"
+        "it": "specialista-naturals-m-f-d-givaudan-dubendorf",
+        "en": "naturals-specialist-m-f-d-givaudan-dubendorf",
+        "fr": "specialiste-naturals-h-f-d-givaudan-dubendorf"
       },
       "company": "Givaudan",
       "companyKey": "givaudan",
@@ -305,16 +325,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T02:36:04.873Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:36:04.873Z"
+      "firstSeenAt": "2026-12-18T02:36:04.873Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachkraft-naturals-m-w-d-givaudan-ch"
+        ],
+        "en": [
+          "fachkraft-naturals-m-w-d-givaudan-ch"
+        ],
+        "fr": [
+          "fachkraft-naturals-m-w-d-givaudan-ch"
+        ]
+      }
     },
     {
       "id": "givaudan-7619aa23cb65",
-      "slug": "legal-counsel-procurement-taste-wellbeing-givaudan-ch",
+      "slug": "consulente-legale-approvvigionamento-gusto-e-benessere-givaudan-vernier",
       "slugByLocale": {
         "en": "legal-counsel-procurement-taste-wellbeing-givaudan-ch",
-        "it": "legal-counsel-procurement-taste-wellbeing-givaudan-ch",
-        "de": "legal-counsel-procurement-taste-wellbeing-givaudan-ch",
-        "fr": "legal-counsel-procurement-taste-wellbeing-givaudan-ch"
+        "it": "consulente-legale-approvvigionamento-gusto-e-benessere-givaudan-vernier",
+        "de": "rechtsberater-beschaffung-geschmack-wohlbefinden-givaudan-vernier",
+        "fr": "conseiller-juridique-achats-gout-et-bien-etre-givaudan-vernier"
       },
       "company": "Givaudan",
       "companyKey": "givaudan",
@@ -377,7 +408,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T02:36:02.954Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:36:02.954Z"
+      "firstSeenAt": "2026-12-18T02:36:02.954Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "legal-counsel-procurement-taste-wellbeing-givaudan-ch"
+        ],
+        "de": [
+          "legal-counsel-procurement-taste-wellbeing-givaudan-ch"
+        ],
+        "fr": [
+          "legal-counsel-procurement-taste-wellbeing-givaudan-ch"
+        ]
+      }
     },
     {
       "id": "givaudan-c28a80656dc1",
@@ -948,7 +990,7 @@
       "slugByLocale": {
         "de": "ehs-process-safety-specialist-m-w-d-givaudan-ch",
         "it": "ehs-process-safety-specialist-m-w-d-givaudan-ch",
-        "en": "ehs-process-safety-specialist-m-w-d-givaudan-ch",
+        "en": "quality-assurance-specialist-m-f-d-givaudan-dubendorf",
         "fr": "ehs-process-safety-specialist-m-w-d-givaudan-ch"
       },
       "company": "Givaudan",
@@ -1012,7 +1054,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T02:35:58.568Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:35:58.568Z"
+      "firstSeenAt": "2026-12-18T02:35:58.568Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "ehs-process-safety-specialist-m-w-d-givaudan-ch"
+        ]
+      }
     },
     {
       "id": "givaudan-6ac69795be6d",

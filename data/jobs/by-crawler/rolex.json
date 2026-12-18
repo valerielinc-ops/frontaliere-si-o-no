@@ -11495,12 +11495,12 @@
     },
     {
       "id": "rolex-30081e6dc3f0",
-      "slug": "aide-comptable-h-f-rolex-ch",
+      "slug": "assistente-contabile-m-f-rolex-geneve",
       "slugByLocale": {
         "fr": "aide-comptable-h-f-rolex-ch",
-        "it": "aide-comptable-h-f-rolex-ch",
-        "en": "aide-comptable-h-f-rolex-ch",
-        "de": "aide-comptable-h-f-rolex-ch"
+        "it": "assistente-contabile-m-f-rolex-geneve",
+        "en": "accounting-assistant-m-f-rolex-geneve",
+        "de": "buchhaltungsassistenz-m-w-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -11562,16 +11562,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T02:05:22.597Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:22.597Z"
+      "firstSeenAt": "2026-12-18T02:05:22.597Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-comptable-h-f-rolex-ch"
+        ],
+        "en": [
+          "aide-comptable-h-f-rolex-ch"
+        ],
+        "de": [
+          "aide-comptable-h-f-rolex-ch"
+        ]
+      }
     },
     {
       "id": "rolex-2f1f63d6a54a",
-      "slug": "11-01-2027-employe-logistique-h-f-rolex-ch",
+      "slug": "11-gennaio-2027-impiegato-logistico-m-f-rolex-geneve",
       "slugByLocale": {
         "fr": "11-01-2027-employe-logistique-h-f-rolex-ch",
-        "it": "11-01-2027-employe-logistique-h-f-rolex-ch",
-        "en": "11-01-2027-employe-logistique-h-f-rolex-ch",
-        "de": "11-01-2027-employe-logistique-h-f-rolex-ch"
+        "it": "11-gennaio-2027-impiegato-logistico-m-f-rolex-geneve",
+        "en": "january-11-2027-logistics-employee-m-f-rolex-geneve",
+        "de": "11-01-2027-logistikmitarbeiter-m-w-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -11633,7 +11644,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T02:05:22.173Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:05:22.173Z"
+      "firstSeenAt": "2026-12-18T02:05:22.173Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "11-01-2027-employe-logistique-h-f-rolex-ch"
+        ],
+        "en": [
+          "11-01-2027-employe-logistique-h-f-rolex-ch"
+        ],
+        "de": [
+          "11-01-2027-employe-logistique-h-f-rolex-ch"
+        ]
+      }
     },
     {
       "id": "rolex-fd0ba1f43c61",

@@ -545,8 +545,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-marketing-und-kommunikation-60-80-michel-gruppe-ag-meiringen",
         "it": "collaboratore-trice-marketing-e-kommunikation-60-80-michel-gruppe-ag-meiringen",
-        "en": "mitarbeiter-in-marketing-und-kommunikation-60-80-michel-gruppe-ag-meiringen",
-        "fr": "mitarbeiter-in-marketing-und-kommunikation-60-80-michel-gruppe-ag-meiringen"
+        "en": "marketing-and-communication-officer-60-80-michel-gruppe-ag-meiringen",
+        "fr": "charge-e-de-marketing-et-communication-60-80-michel-gruppe-ag-meiringen"
       },
       "company": "Michel Gruppe AG",
       "companyKey": "michel-gruppe-ag",
@@ -596,6 +596,12 @@
       "department": "Administration",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-marketing-und-kommunikation-60-80-michel-gruppe-ag-meiringen"
+        ],
+        "en": [
+          "mitarbeiter-in-marketing-und-kommunikation-60-80-michel-gruppe-ag-meiringen"
+        ],
+        "fr": [
           "mitarbeiter-in-marketing-und-kommunikation-60-80-michel-gruppe-ag-meiringen"
         ]
       },

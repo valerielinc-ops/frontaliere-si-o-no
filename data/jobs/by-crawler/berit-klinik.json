@@ -938,7 +938,7 @@
     },
     {
       "title": "Hotellerie, 50%",
-      "slug": "hotellerie-50-berit-klinik",
+      "slug": "settore-alberghiero-50-berit-klinik-speicher",
       "url": "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_mitarbeiter_in_hotellerie_50__b3d5298cba.pdf",
       "applyUrl": "https://www.beritklinik.ch/de/karriere-offene-stellen",
       "company": "Berit Klinik",
@@ -977,8 +977,8 @@
       },
       "slugByLocale": {
         "de": "hotellerie-50-berit-klinik-speicher",
-        "it": "hotellerie-50-berit-klinik",
-        "en": "hotellerie-50-berit-klinik",
+        "it": "settore-alberghiero-50-berit-klinik-speicher",
+        "en": "hotel-industry-50-berit-klinik-speicher",
         "fr": "hotellerie-50-berit-klinik"
       },
       "_meta": {
@@ -987,6 +987,12 @@
       "id": "berit-klinik-814ac1481bce",
       "previousSlugsByLocale": {
         "de": [
+          "hotellerie-50-berit-klinik"
+        ],
+        "it": [
+          "hotellerie-50-berit-klinik"
+        ],
+        "en": [
           "hotellerie-50-berit-klinik"
         ]
       },

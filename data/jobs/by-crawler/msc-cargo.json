@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "msc-cargo-49a705fc511b",
-      "slug": "cost-estimator-msc-geneva",
+      "slug": "addetto-alla-stima-dei-costi-msc-group-geneva",
       "slugByLocale": {
         "en": "cost-estimator-msc-geneva",
-        "it": "cost-estimator-msc-geneva",
-        "de": "cost-estimator-msc-geneva",
-        "fr": "cost-estimator-msc-geneva"
+        "it": "addetto-alla-stima-dei-costi-msc-group-geneva",
+        "de": "kostenkalkulator-msc-group-geneva",
+        "fr": "estimateur-des-couts-msc-group-geneva"
       },
       "company": "MSC Group",
       "companyKey": "msc-cargo",
@@ -74,7 +74,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:45:20.064Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:45:20.064Z"
+      "firstSeenAt": "2026-12-18T01:45:20.064Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cost-estimator-msc-geneva"
+        ],
+        "de": [
+          "cost-estimator-msc-geneva"
+        ],
+        "fr": [
+          "cost-estimator-msc-geneva"
+        ]
+      }
     },
     {
       "id": "msc-cargo-e753d1fe933d",
@@ -239,8 +250,8 @@
       "slugByLocale": {
         "en": "ai-product-manager-msc-geneva",
         "it": "ai-product-manager-msc-geneva",
-        "de": "ai-product-manager-msc-geneva",
-        "fr": "ai-product-manager-msc-geneva"
+        "de": "ki-produktmanager-msc-group-geneva",
+        "fr": "chef-de-produit-en-ia-msc-group-geneva"
       },
       "company": "MSC Group",
       "companyKey": "msc-cargo",
@@ -304,7 +315,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:45:16.736Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:45:16.736Z"
+      "firstSeenAt": "2026-12-18T01:45:16.736Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "ai-product-manager-msc-geneva"
+        ],
+        "fr": [
+          "ai-product-manager-msc-geneva"
+        ]
+      }
     },
     {
       "id": "msc-cargo-d21b9d6dfc7f",
@@ -312,7 +331,7 @@
       "slugByLocale": {
         "en": "senior-ai-solutions-architect-msc-geneva",
         "it": "senior-ai-solutions-architect-msc-geneva",
-        "de": "senior-ai-solutions-architect-msc-geneva",
+        "de": "senior-architekt-fur-ki-losungen-msc-group-geneva",
         "fr": "senior-ai-solutions-architect-msc-geneva"
       },
       "company": "MSC Group",
@@ -377,7 +396,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:45:15.928Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:45:15.928Z"
+      "firstSeenAt": "2026-12-18T01:45:15.928Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "senior-ai-solutions-architect-msc-geneva"
+        ]
+      }
     },
     {
       "id": "msc-cargo-f0d7dec9a723",

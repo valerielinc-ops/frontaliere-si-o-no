@@ -338,12 +338,12 @@
     },
     {
       "id": "crr-suva-sion-2e5b67094ad6",
-      "slug": "collaborateur-trice-a-la-planification-crr-suva-sion-sion",
+      "slug": "collaboratore-trice-alla-pianificazione-clinique-romande-de-readaptation-crr-suva-sion",
       "slugByLocale": {
         "fr": "collaborateur-trice-a-la-planification-crr-suva-sion-sion",
-        "it": "collaborateur-trice-a-la-planification-crr-suva-sion-sion",
-        "en": "collaborateur-trice-a-la-planification-crr-suva-sion-sion",
-        "de": "collaborateur-trice-a-la-planification-crr-suva-sion-sion"
+        "it": "collaboratore-trice-alla-pianificazione-clinique-romande-de-readaptation-crr-suva-sion",
+        "en": "planning-assistant-clinique-romande-de-readaptation-crr-suva-sion",
+        "de": "mitarbeiter-in-im-bereich-planung-clinique-romande-de-readaptation-crr-suva-sion"
       },
       "company": "Clinique romande de réadaptation (CRR Suva)",
       "companyKey": "crr-suva-sion",
@@ -406,7 +406,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T14:43:56.205Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T14:43:56.205Z"
+      "firstSeenAt": "2026-12-18T14:43:56.205Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-trice-a-la-planification-crr-suva-sion-sion"
+        ],
+        "en": [
+          "collaborateur-trice-a-la-planification-crr-suva-sion-sion"
+        ],
+        "de": [
+          "collaborateur-trice-a-la-planification-crr-suva-sion-sion"
+        ]
+      }
     },
     {
       "id": "crr-suva-sion-0242961d83a4",

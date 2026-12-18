@@ -1851,12 +1851,12 @@
     },
     {
       "id": "stadt-bern-fcf8d3bce060",
-      "slug": "praktikum-content-creation-tierpark-bern-stadt-bern-bern",
+      "slug": "tirocinio-in-creazione-di-contenuti-tierpark-bern-stadt-bern-bern",
       "slugByLocale": {
         "de": "praktikum-content-creation-tierpark-bern-stadt-bern-bern",
-        "it": "praktikum-content-creation-tierpark-bern-stadt-bern-bern",
+        "it": "tirocinio-in-creazione-di-contenuti-tierpark-bern-stadt-bern-bern",
         "en": "praktikum-content-creation-tierpark-bern-stadt-bern-bern",
-        "fr": "praktikum-content-creation-tierpark-bern-stadt-bern-bern"
+        "fr": "stage-en-creation-de-contenu-tierpark-bern-stadt-bern-bern"
       },
       "company": "Stadt Bern",
       "companyKey": "stadt-bern",
@@ -1919,16 +1919,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:44:08.555Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:44:08.555Z"
+      "firstSeenAt": "2026-12-18T01:44:08.555Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikum-content-creation-tierpark-bern-stadt-bern-bern"
+        ],
+        "fr": [
+          "praktikum-content-creation-tierpark-bern-stadt-bern-bern"
+        ]
+      }
     },
     {
       "id": "stadt-bern-271028a10987",
-      "slug": "bereichsleiter-in-business-services-mitglied-der-geschaftsleitung-stadt-bern-bern",
+      "slug": "responsabile-di-area-business-services-membro-della-direzione-stadt-bern-bern",
       "slugByLocale": {
         "de": "bereichsleiter-in-business-services-mitglied-der-geschaftsleitung-stadt-bern-bern",
-        "it": "bereichsleiter-in-business-services-mitglied-der-geschaftsleitung-stadt-bern-bern",
-        "en": "bereichsleiter-in-business-services-mitglied-der-geschaftsleitung-stadt-bern-bern",
-        "fr": "bereichsleiter-in-business-services-mitglied-der-geschaftsleitung-stadt-bern-bern"
+        "it": "responsabile-di-area-business-services-membro-della-direzione-stadt-bern-bern",
+        "en": "head-of-business-services-member-of-the-executive-board-stadt-bern-bern",
+        "fr": "responsable-de-secteur-business-services-membre-de-la-direction-stadt-bern-bern"
       },
       "company": "Stadt Bern",
       "companyKey": "stadt-bern",
@@ -1991,7 +1999,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:44:08.514Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:44:08.514Z"
+      "firstSeenAt": "2026-12-18T01:44:08.514Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bereichsleiter-in-business-services-mitglied-der-geschaftsleitung-stadt-bern-bern"
+        ],
+        "en": [
+          "bereichsleiter-in-business-services-mitglied-der-geschaftsleitung-stadt-bern-bern"
+        ],
+        "fr": [
+          "bereichsleiter-in-business-services-mitglied-der-geschaftsleitung-stadt-bern-bern"
+        ]
+      }
     },
     {
       "id": "stadt-bern-6dee1ce44d86",

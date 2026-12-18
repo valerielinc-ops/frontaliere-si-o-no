@@ -196,8 +196,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-skilift-rinerhorn-100-davos-klosters-bergbahnen-davos",
         "it": "collaboratore-trice-skilift-rinerhorn-100-davos-klosters-bergbahnen-ag-davos",
-        "en": "mitarbeiter-in-skilift-rinerhorn-100-davos-klosters-bergbahnen-davos",
-        "fr": "mitarbeiter-in-skilift-rinerhorn-100-davos-klosters-bergbahnen-davos"
+        "en": "ski-lift-operator-rinerhorn-100-davos-klosters-bergbahnen-ag-davos",
+        "fr": "employe-e-remontee-mecanique-rinerhorn-100-davos-klosters-bergbahnen-ag-davos"
       },
       "company": "Davos Klosters Bergbahnen AG",
       "companyKey": "davos-klosters-bergbahnen-ag",
@@ -239,6 +239,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-skilift-rinerhorn-100-davos-klosters-bergbahnen-davos"
+        ],
+        "en": [
+          "mitarbeiter-in-skilift-rinerhorn-100-davos-klosters-bergbahnen-davos"
+        ],
+        "fr": [
           "mitarbeiter-in-skilift-rinerhorn-100-davos-klosters-bergbahnen-davos"
         ]
       },

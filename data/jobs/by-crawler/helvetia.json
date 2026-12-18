@@ -12557,12 +12557,12 @@
     },
     {
       "id": "helvetia-fd38322d4e1d",
-      "slug": "conseiller-clients-tous-genres-region-bulle-temps-plein-ou-partiel-helvetia-bulle",
+      "slug": "consulente-alla-clientela-tutti-i-generi-regione-bulle-a-tempo-pieno-o-parziale-helvetia-versicherungen-bulle",
       "slugByLocale": {
         "fr": "conseiller-clients-tous-genres-region-bulle-temps-plein-ou-partiel-helvetia-bulle",
-        "it": "conseiller-clients-tous-genres-region-bulle-temps-plein-ou-partiel-helvetia-bulle",
-        "en": "conseiller-clients-tous-genres-region-bulle-temps-plein-ou-partiel-helvetia-bulle",
-        "de": "conseiller-clients-tous-genres-region-bulle-temps-plein-ou-partiel-helvetia-bulle"
+        "it": "consulente-alla-clientela-tutti-i-generi-regione-bulle-a-tempo-pieno-o-parziale-helvetia-versicherungen-bulle",
+        "en": "client-advisor-all-genders-bulle-region-full-time-or-part-time-helvetia-versicherungen-bulle",
+        "de": "kundenberater-alle-geschlechter-region-bulle-vollzeit-oder-teilzeit-helvetia-versicherungen-bulle"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12625,16 +12625,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:44:09.913Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:44:09.913Z"
+      "firstSeenAt": "2026-12-18T01:44:09.913Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-clients-tous-genres-region-bulle-temps-plein-ou-partiel-helvetia-bulle"
+        ],
+        "en": [
+          "conseiller-clients-tous-genres-region-bulle-temps-plein-ou-partiel-helvetia-bulle"
+        ],
+        "de": [
+          "conseiller-clients-tous-genres-region-bulle-temps-plein-ou-partiel-helvetia-bulle"
+        ]
+      }
     },
     {
       "id": "helvetia-141feb08849a",
-      "slug": "sachbearbeiter-finanzen-w-m-d-teilzeit-helvetia-st-gallen",
+      "slug": "impiegato-amministrativo-in-ambito-finanziario-m-f-d-a-tempo-parziale-helvetia-versicherungen-st-gallen",
       "slugByLocale": {
         "de": "sachbearbeiter-finanzen-w-m-d-teilzeit-helvetia-st-gallen",
-        "it": "sachbearbeiter-finanzen-w-m-d-teilzeit-helvetia-st-gallen",
-        "en": "sachbearbeiter-finanzen-w-m-d-teilzeit-helvetia-st-gallen",
-        "fr": "sachbearbeiter-finanzen-w-m-d-teilzeit-helvetia-st-gallen"
+        "it": "impiegato-amministrativo-in-ambito-finanziario-m-f-d-a-tempo-parziale-helvetia-versicherungen-st-gallen",
+        "en": "finance-clerk-m-f-d-part-time-helvetia-versicherungen-st-gallen",
+        "fr": "employe-administratif-employee-administrative-en-finances-a-temps-partiel-h-f-d-helvetia-versicherungen-st-gallen"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12697,16 +12708,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:44:09.908Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:44:09.908Z"
+      "firstSeenAt": "2026-12-18T01:44:09.908Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-finanzen-w-m-d-teilzeit-helvetia-st-gallen"
+        ],
+        "en": [
+          "sachbearbeiter-finanzen-w-m-d-teilzeit-helvetia-st-gallen"
+        ],
+        "fr": [
+          "sachbearbeiter-finanzen-w-m-d-teilzeit-helvetia-st-gallen"
+        ]
+      }
     },
     {
       "id": "helvetia-a4e6fe587310",
-      "slug": "hypothekarberater-refinanzierungen-w-m-d-teilzeit-vollzeit-helvetia-zurich",
+      "slug": "consulente-ipotecario-per-rifinanziamenti-m-f-d-a-tempo-parziale-a-tempo-pieno-helvetia-versicherungen-zurich",
       "slugByLocale": {
         "de": "hypothekarberater-refinanzierungen-w-m-d-teilzeit-vollzeit-helvetia-zurich",
-        "it": "hypothekarberater-refinanzierungen-w-m-d-teilzeit-vollzeit-helvetia-zurich",
-        "en": "hypothekarberater-refinanzierungen-w-m-d-teilzeit-vollzeit-helvetia-zurich",
-        "fr": "hypothekarberater-refinanzierungen-w-m-d-teilzeit-vollzeit-helvetia-zurich"
+        "it": "consulente-ipotecario-per-rifinanziamenti-m-f-d-a-tempo-parziale-a-tempo-pieno-helvetia-versicherungen-zurich",
+        "en": "mortgage-advisor-refinancing-m-f-d-part-time-full-time-helvetia-versicherungen-zurich",
+        "fr": "conseiller-hypothecaire-en-refinancement-h-f-d-a-temps-partiel-a-plein-temps-helvetia-versicherungen-zurich"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12769,7 +12791,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:44:09.882Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:44:09.882Z"
+      "firstSeenAt": "2026-12-18T01:44:09.882Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hypothekarberater-refinanzierungen-w-m-d-teilzeit-vollzeit-helvetia-zurich"
+        ],
+        "en": [
+          "hypothekarberater-refinanzierungen-w-m-d-teilzeit-vollzeit-helvetia-zurich"
+        ],
+        "fr": [
+          "hypothekarberater-refinanzierungen-w-m-d-teilzeit-vollzeit-helvetia-zurich"
+        ]
+      }
     },
     {
       "id": "helvetia-e336919d8ea0",

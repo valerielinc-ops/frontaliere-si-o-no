@@ -942,12 +942,12 @@
     },
     {
       "id": "bcvs-6559ceb5bdc2",
-      "slug": "negociant-e-trading-desk-bcvs-sion",
+      "slug": "trader-trading-desk-banque-cantonale-du-valais-sion",
       "slugByLocale": {
         "fr": "negociant-e-trading-desk-bcvs-sion",
-        "it": "negociant-e-trading-desk-bcvs-sion",
-        "en": "negociant-e-trading-desk-bcvs-sion",
-        "de": "negociant-e-trading-desk-bcvs-sion"
+        "it": "trader-trading-desk-banque-cantonale-du-valais-sion",
+        "en": "trading-desk-trader-banque-cantonale-du-valais-sion",
+        "de": "handler-in-trading-desk-banque-cantonale-du-valais-sion"
       },
       "company": "Banque Cantonale du Valais",
       "companyKey": "bcvs",
@@ -1036,16 +1036,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:38:22.771Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:38:22.771Z"
+      "firstSeenAt": "2026-12-18T02:38:22.771Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "negociant-e-trading-desk-bcvs-sion"
+        ],
+        "en": [
+          "negociant-e-trading-desk-bcvs-sion"
+        ],
+        "de": [
+          "negociant-e-trading-desk-bcvs-sion"
+        ]
+      }
     },
     {
       "id": "bcvs-41d6ada25004",
-      "slug": "responsable-produits-bcvs-sion",
+      "slug": "responsabile-prodotti-banque-cantonale-du-valais-sion",
       "slugByLocale": {
         "fr": "responsable-produits-bcvs-sion",
-        "it": "responsable-produits-bcvs-sion",
-        "en": "responsable-produits-bcvs-sion",
-        "de": "responsable-produits-bcvs-sion"
+        "it": "responsabile-prodotti-banque-cantonale-du-valais-sion",
+        "en": "finished-product-manager-banque-cantonale-du-valais-sion",
+        "de": "produktmanager-banque-cantonale-du-valais-sion"
       },
       "company": "Banque Cantonale du Valais",
       "companyKey": "bcvs",
@@ -1130,7 +1141,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:38:22.379Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:38:22.379Z"
+      "firstSeenAt": "2026-12-18T02:38:22.379Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-produits-bcvs-sion"
+        ],
+        "en": [
+          "responsable-produits-bcvs-sion"
+        ],
+        "de": [
+          "responsable-produits-bcvs-sion"
+        ]
+      }
     },
     {
       "id": "bcvs-a7ac7dab4c55",

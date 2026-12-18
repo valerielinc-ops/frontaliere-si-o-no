@@ -1778,12 +1778,12 @@
     },
     {
       "id": "paraplegie-54574aa0507f",
-      "slug": "aushilfe-patisserie-befristet-vom-01-2027-bis-31-03-2027-schweizer-paraplegiker-gruppe-nottwil",
+      "slug": "addetto-a-di-supporto-in-pasticceria-a-tempo-determinato-dal-1-gennaio-2027-al-31-marzo-2027-schweizer-paraplegiker",
       "slugByLocale": {
         "de": "aushilfe-patisserie-befristet-vom-01-01-2027-bis-31-03-2027-paraplegie-nottwil",
-        "it": "aushilfe-patisserie-befristet-vom-01-2027-bis-31-03-2027-schweizer-paraplegiker-gruppe-nottwil",
-        "en": "aushilfe-patisserie-befristet-vom-01-01-2027-bis-31-03-2027-paraplegie-nottwil",
-        "fr": "aushilfe-patisserie-befristet-vom-01-01-2027-bis-31-03-2027-paraplegie-nottwil"
+        "it": "addetto-a-di-supporto-in-pasticceria-a-tempo-determinato-dal-1-gennaio-2027-al-31-marzo-2027-schweizer-paraplegiker",
+        "en": "temporary-pastry-assistant-fixed-term-from-january-1-2027-to-march-31-2027-schweizer-paraplegiker-gruppe-nottwil",
+        "fr": "aide-en-patisserie-contrat-a-duree-determinee-du-1er-janvier-2027-au-31-mars-2027-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
       "companyKey": "paraplegie",
@@ -1832,11 +1832,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "aushilfe-patisserie-befristet-vom-01-01-2027-bis-31-03-2027-paraplegie-nottwil",
+          "aushilfe-patisserie-befristet-vom-01-2027-bis-31-03-2027-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "en": [
+          "aushilfe-patisserie-befristet-vom-01-01-2027-bis-31-03-2027-paraplegie-nottwil"
+        ],
+        "fr": [
           "aushilfe-patisserie-befristet-vom-01-01-2027-bis-31-03-2027-paraplegie-nottwil"
         ]
       },
       "previousSlugs": [
-        "aushilfe-patisserie-befristet-vom-01-01-2027-bis-31-03-2027-paraplegie-nottwil"
+        "aushilfe-patisserie-befristet-vom-01-01-2027-bis-31-03-2027-paraplegie-nottwil",
+        "aushilfe-patisserie-befristet-vom-01-2027-bis-31-03-2027-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -1858,12 +1866,12 @@
     },
     {
       "id": "paraplegie-ebe9a602a0bf",
-      "slug": "gruppenleiter-in-mechanik-service-reparatur-paraplegie-nottwil",
+      "slug": "responsabile-del-gruppo-di-meccanica-assistenza-riparazione-schweizer-paraplegiker-gruppe-nottwil",
       "slugByLocale": {
         "de": "gruppenleiter-in-mechanik-service-reparatur-paraplegie-nottwil",
-        "it": "gruppenleiter-in-mechanik-service-reparatur-paraplegie-nottwil",
-        "en": "gruppenleiter-in-mechanik-service-reparatur-paraplegie-nottwil",
-        "fr": "gruppenleiter-in-mechanik-service-reparatur-paraplegie-nottwil"
+        "it": "responsabile-del-gruppo-di-meccanica-assistenza-riparazione-schweizer-paraplegiker-gruppe-nottwil",
+        "en": "group-leader-mechanical-service-repair-schweizer-paraplegiker-gruppe-nottwil",
+        "fr": "chef-fe-d-equipe-mecanique-service-reparation-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
       "companyKey": "paraplegie",
@@ -1926,7 +1934,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T02:08:19.461Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:08:19.461Z"
+      "firstSeenAt": "2026-12-18T02:08:19.461Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gruppenleiter-in-mechanik-service-reparatur-paraplegie-nottwil"
+        ],
+        "en": [
+          "gruppenleiter-in-mechanik-service-reparatur-paraplegie-nottwil"
+        ],
+        "fr": [
+          "gruppenleiter-in-mechanik-service-reparatur-paraplegie-nottwil"
+        ]
+      }
     },
     {
       "id": "paraplegie-92dfbeb1344e",
@@ -2717,12 +2736,12 @@
     },
     {
       "id": "paraplegie-8de9eea34a62",
-      "slug": "ernahrungstherapeut-in-schweizer-paraplegiker-gruppe-nottwil",
+      "slug": "terapista-della-nutrizione-schweizer-paraplegiker-gruppe-nottwil",
       "slugByLocale": {
         "de": "ernahrungstherapeut-in-paraplegie-nottwil",
-        "it": "ernahrungstherapeut-in-schweizer-paraplegiker-gruppe-nottwil",
-        "en": "ernahrungstherapeut-in-schweizer-paraplegiker-gruppe-nottwil",
-        "fr": "ernahrungstherapeut-in-schweizer-paraplegiker-gruppe-nottwil"
+        "it": "terapista-della-nutrizione-schweizer-paraplegiker-gruppe-nottwil",
+        "en": "nutrition-therapist-schweizer-paraplegiker-gruppe-nottwil",
+        "fr": "therapeute-en-nutrition-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
       "companyKey": "paraplegie",
@@ -2771,11 +2790,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "ernahrungstherapeut-in-paraplegie-nottwil"
+          "ernahrungstherapeut-in-paraplegie-nottwil",
+          "ernahrungstherapeut-in-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "en": [
+          "ernahrungstherapeut-in-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "fr": [
+          "ernahrungstherapeut-in-schweizer-paraplegiker-gruppe-nottwil"
         ]
       },
       "previousSlugs": [
-        "ernahrungstherapeut-in-paraplegie-nottwil"
+        "ernahrungstherapeut-in-paraplegie-nottwil",
+        "ernahrungstherapeut-in-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -2797,12 +2824,12 @@
     },
     {
       "id": "paraplegie-a9c428d10e9a",
-      "slug": "collaboratore-trice-in-gastronomie-abenddienst-schweizer-paraplegiker-gruppe-nottwil",
+      "slug": "addetto-a-alla-ristorazione-turno-serale-schweizer-paraplegiker-gruppe-nottwil",
       "slugByLocale": {
         "de": "mitarbeiter-in-gastronomie-abenddienst-paraplegie-nottwil",
-        "it": "collaboratore-trice-in-gastronomie-abenddienst-schweizer-paraplegiker-gruppe-nottwil",
-        "en": "mitarbeiter-in-gastronomie-abenddienst-schweizer-paraplegiker-gruppe-nottwil",
-        "fr": "mitarbeiter-in-gastronomie-abenddienst-schweizer-paraplegiker-gruppe-nottwil"
+        "it": "addetto-a-alla-ristorazione-turno-serale-schweizer-paraplegiker-gruppe-nottwil",
+        "en": "food-service-employee-evening-shift-schweizer-paraplegiker-gruppe-nottwil",
+        "fr": "employe-e-de-restauration-service-du-soir-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
       "companyKey": "paraplegie",
@@ -2851,11 +2878,20 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-gastronomie-abenddienst-paraplegie-nottwil"
+          "mitarbeiter-in-gastronomie-abenddienst-paraplegie-nottwil",
+          "collaboratore-trice-in-gastronomie-abenddienst-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "en": [
+          "mitarbeiter-in-gastronomie-abenddienst-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "fr": [
+          "mitarbeiter-in-gastronomie-abenddienst-schweizer-paraplegiker-gruppe-nottwil"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-gastronomie-abenddienst-paraplegie-nottwil"
+        "mitarbeiter-in-gastronomie-abenddienst-paraplegie-nottwil",
+        "collaboratore-trice-in-gastronomie-abenddienst-schweizer-paraplegiker-gruppe-nottwil",
+        "mitarbeiter-in-gastronomie-abenddienst-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "salaryMin": 69000,
       "salaryMax": 86500,
