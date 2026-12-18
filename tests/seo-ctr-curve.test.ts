@@ -27,6 +27,7 @@ import {
   SEO_CTR_FAMILIES,
   MIN_IMPRESSIONS_TO_MONITOR,
 } from '../scripts/lib/seo-ctr-curve.mjs';
+import { CANTON_ARTICLE_SECTION_CORE } from '../packages/articles/engine/shared/cantonArticleSectionCore.generated.mjs';
 import { SLUG_TABLES } from '../services/routeSlugs.data';
 import {
   CANTON_URL_SLUGS,
@@ -662,6 +663,105 @@ describe('seo-ctr-curve (issue #4300)', () => {
     it('defaults to SEO_CTR_FAMILIES and MIN_IMPRESSIONS_TO_MONITOR when not overridden', () => {
       const result = discoverUnregisteredFamilies([]);
       expect(result).toEqual([]);
+    });
+
+    it('aggregates generated canton article aliases before applying the unchanged floor', () => {
+      const section = CANTON_ARTICLE_SECTION_CORE['canton-ti'];
+      const rows = [
+        { path: `/${section.indexSlug.it}/post-it/`, impressions: 18_000 },
+        { path: `/en/${section.indexSlug.en}/post-en/`, impressions: 14_000 },
+        { path: `/de/${section.indexSlug.de}/post-de/`, impressions: 11_000 },
+        { path: `/fr/${section.indexSlug.fr}/post-fr/`, impressions: 7_000 },
+      ];
+
+      expect(MIN_IMPRESSIONS_TO_MONITOR).toBe(50_000);
+      expect(rows.every((row) => row.impressions < MIN_IMPRESSIONS_TO_MONITOR)).toBe(true);
+      expect(discoverUnregisteredFamilies(rows, { families: [] })).toEqual([
+        { pathContains: `/${section.indexSlug.it}/`, impressions90d: 50_000 },
+      ]);
+    });
+
+    it('maps every generated section locale to one IT-canonical candidate without duplicates', () => {
+      const entries = Object.values(CANTON_ARTICLE_SECTION_CORE);
+      const rows = entries.flatMap((entry) => Object.entries(entry.indexSlug).map(([locale, slug]) => ({
+        path: locale === 'it' ? `/${slug}/synthetic-page/` : `/${locale}/${slug}/synthetic-page/`,
+        impressions: 13_000,
+      })));
+      const discovered = discoverUnregisteredFamilies(rows, { families: [] });
+
+      expect(entries).toHaveLength(24);
+      expect(rows).toHaveLength(24 * 4);
+      expect(discovered).toHaveLength(24);
+      expect(new Set(discovered.map((candidate) => candidate.pathContains)).size).toBe(24);
+      for (const entry of entries) {
+        const candidate = discovered.find((item) => item.pathContains === `/${entry.indexSlug.it}/`);
+        expect(candidate).toEqual({ pathContains: `/${entry.indexSlug.it}/`, impressions90d: 52_000 });
+        const classified = classifyUnregisteredFamilyCandidate(candidate);
+        expect(classified.kind).toBe('template');
+        expect(classified.family?.pathContains).toBe(`/${entry.indexSlug.it}/`);
+        expect(familyPathPrefixes(classified.family)).toEqual(
+          expect.arrayContaining(Object.values(entry.indexSlug).map((slug) => `/${slug}/`)),
+        );
+        for (const slug of Object.values(entry.indexSlug)) {
+          const aliasClassified = classifyUnregisteredFamilyCandidate({
+            pathContains: `/${slug}/`,
+            impressions90d: 52_000,
+          });
+          expect(aliasClassified.kind).toBe('template');
+          expect(aliasClassified.family?.pathContains).toBe(`/${entry.indexSlug.it}/`);
+          expect(familyPathPrefixes(aliasClassified.family)).toEqual(
+            expect.arrayContaining(Object.values(entry.indexSlug).map((alias) => `/${alias}/`)),
+          );
+        }
+      }
+    });
+
+    it('keeps missing locale aliases visible until all four section prefixes are registered', () => {
+      const section = CANTON_ARTICLE_SECTION_CORE['canton-ti'];
+      const rows = Object.entries(section.indexSlug).map(([locale, slug]) => ({
+        path: locale === 'it' ? `/${slug}/synthetic-page/` : `/${locale}/${slug}/synthetic-page/`,
+        impressions: 20_000,
+      }));
+
+      expect(discoverUnregisteredFamilies(rows, {
+        families: [{ id: 'ticino-articles', pathContains: `/${section.indexSlug.it}/` }],
+      })).toEqual([
+        { pathContains: `/${section.indexSlug.it}/`, impressions90d: 80_000 },
+      ]);
+      expect(discoverUnregisteredFamilies(rows, {
+        families: Object.entries(section.indexSlug).map(([locale, slug]) => ({
+          id: `ticino-articles-${locale}`,
+          pathContains: `/${slug}/`,
+        })),
+      })).toEqual([
+        { pathContains: `/${section.indexSlug.it}/`, impressions90d: 80_000 },
+      ]);
+      expect(discoverUnregisteredFamilies(rows, {
+        families: [{
+          id: 'ticino-articles',
+          pathContains: `/${section.indexSlug.it}/`,
+          pathAliases: Object.entries(section.indexSlug)
+            .filter(([locale]) => locale !== 'it')
+            .map(([, slug]) => `/${slug}/`),
+        }],
+      })).toEqual([]);
+    });
+
+    it('keeps unknown and near-match article prefixes separate and unclassified', () => {
+      const rows = [
+        { path: '/unknown-article-family/post-one/', impressions: 31_000 },
+        { path: '/en/unknown-article-family/post-two/', impressions: 22_846 },
+        { path: '/lucerne-articles-extra/post-three/', impressions: 55_000 },
+      ];
+      const discovered = discoverUnregisteredFamilies(rows, { families: [] });
+
+      expect(discovered).toEqual([
+        { pathContains: '/lucerne-articles-extra/', impressions90d: 55_000 },
+        { pathContains: '/unknown-article-family/', impressions90d: 53_846 },
+      ]);
+      for (const candidate of discovered) {
+        expect(classifyUnregisteredFamilyCandidate(candidate)).toMatchObject({ kind: 'unknown', family: null });
+      }
     });
   });
 
