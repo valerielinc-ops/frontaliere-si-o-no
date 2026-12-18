@@ -67,6 +67,8 @@ const AssistedApplicationOffer = lazyRetry(() => import('@/components/community/
 const SpontaneousChannelsSection = lazyRetry(() => import('@/components/community/SpontaneousChannelsSection'));
 const CandidateProposalJobPanel = lazyRetry(() => import('@/components/community/CandidateProposalJobPanel'));
 const SumUpPaymentWidget = lazyRetry(() => import('@/components/community/SumUpPaymentWidget'));
+const SumUpPaymentSheet = lazyRetry(() => import('@/components/community/SumUpPaymentWidget').then((module) => ({ default: module.SumUpPaymentSheet })));
+import AssistedApplicationPaymentChoice, { useAssistedApplicationPaymentPrices } from '@/components/community/AssistedApplicationPaymentChoice';
 const AssistedApplicationCardPanel = lazyRetry(() => import('@/components/community/AssistedApplicationCardPanel'));
 const RewardedApplicationOffer = lazyRetry(() => import('@/components/community/RewardedApplicationOffer'));
 import type { RewardedOfferUnavailableInfo } from '@/components/community/RewardedApplicationOffer';
@@ -2750,8 +2752,14 @@ const JobBoard: React.FC<JobBoardProps> = ({
   && !assistedApplicationLayoutExperimentActive
   && assistedApplicationPaymentProviderReady
   && assistedApplicationPaymentProvider === 'sumup';
- // «Paga dopo»: the second way to pay appears only with the unified SumUp checkout and the public switch on.
- const payOnSubmissionFlag = useAssistedApplicationPayOnSubmission(unifiedAssistedCheckout);
+ const sumUpSheetCheckout = assistedApplicationVariant === 'rewarded_ad'
+  && assistedApplicationPaymentProviderReady
+  && assistedApplicationPaymentProvider === 'sumup';
+ const payOnSubmissionFlag = useAssistedApplicationPayOnSubmission(unifiedAssistedCheckout || sumUpSheetCheckout);
+ const sheetPaymentPrices = useAssistedApplicationPaymentPrices(
+  assistedApplicationPriceVariant,
+  sumUpSheetCheckout && assistedApplicationPriceExperimentActive,
+ );
  const assistedApplicationJobContext = (job: JobListing, variant: AssistedApplicationVariant) => (
   buildAssistedApplicationJobContext(
    job,
@@ -8498,6 +8506,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   const requestVersion = ++assistedCheckoutRequestVersionRef.current;
   const isCurrentRequest = () => assistedCheckoutRequestVersionRef.current === requestVersion;
   const trigger = typeof extra.trigger === 'string' ? extra.trigger : '';
+  const isSheetRetry = trigger === 'offerwall_first_retry';
   const isUnifiedCheckoutStart = trigger === 'unified_checkout_open' || trigger === 'unified_checkout_retry';
   const checkoutEventContext = {
    ...assistedApplicationJobContext(job, assistedApplicationVariant),
@@ -8512,9 +8521,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
   assistedPaymentStartedRef.current = false;
   assistedCheckoutTimingRef.current = { requestVersion, startedAt: performance.now(), functionMs: null };
   setAssistedCheckoutError(null);
-  setSumUpPayment(null);
+  if (!isSheetRetry) setSumUpPayment(null);
   setAssistedCheckoutRedirect(null);
-  if (!isUnifiedCheckoutStart) {
+  if (!isUnifiedCheckoutStart && !isSheetRetry) {
    trackAssistedApplicationEvent('assisted_application_choose_paid', checkoutEventContext);
   }
   const checkoutResumed = Boolean(
@@ -8779,6 +8788,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }, [isJobDetailView, selectedJob?.id, warmAssistedCheckout]);
 
  const retryUnifiedCheckout = () => {
+  const sheetJob = sumUpSheetCheckout && (rewardedApplicationJob || assistedApplicationJob);
+  if (sheetJob) {
+   void startAssistedCheckout(sheetJob, { trigger: 'offerwall_first_retry' });
+   return;
+  }
   const job = assistedApplicationJob;
   if (!job || !assistedOfferAvailable || assistedCheckoutBusy) return;
   setSumUpPayment(null);
@@ -8812,6 +8826,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  const handleSumUpResponse = useCallback((type: string) => {
   if (!activeSumUpPayment || activeSumUpPayment.requestVersion !== assistedCheckoutRequestVersionRef.current) return;
+  if (type === 'invalid' && sumUpSheetCheckout) setSumUpPaymentBusy(false);
   if (isAssistedPaymentStartedResponse(type)) assistedPaymentStartedRef.current = true;
   if (type === 'success') {
    // SumUp's callback is the client-side completion signal. The destination
@@ -8830,7 +8845,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     reason: type === 'fail' ? 'payment_failed' : 'payment_error',
    });
   }
- }, [activeSumUpPayment, assistedPayOption, completeSumUpOrder, t]);
+ }, [activeSumUpPayment, assistedPayOption, completeSumUpOrder, sumUpSheetCheckout, t]);
 
  const handleSumUpReady = useCallback(() => {
   if (!activeSumUpPayment || activeSumUpPayment.requestVersion !== assistedCheckoutRequestVersionRef.current) return;
@@ -8871,7 +8886,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // second option is the chosen one (`assistedPayOptionRef`). See assistedApplicationCardSetupLookahead.ts.
  const prepareCardSetup = useCallback(async () => {
   const payment = activeSumUpPayment;
-  if (!payment || !payOnSubmissionFlag.enabled || payLaterBlock || !authUser?.getIdToken) return;
+  if (!payment || payment.requestVersion !== assistedCheckoutRequestVersionRef.current
+   || !payOnSubmissionFlag.enabled || payLaterBlock || !authUser?.getIdToken) return;
   await cardSetupLookaheadRef.current.prepare({
    orderId: payment.orderId,
    requestVersion: payment.requestVersion,
@@ -8923,7 +8939,32 @@ const JobBoard: React.FC<JobBoardProps> = ({
   void prepareCardSetup();
  }, [prepareCardSetup]);
 
- const payOnSubmissionOffered = unifiedAssistedCheckout && payOnSubmissionFlag.enabled && payLaterBlock !== 'unavailable';
+ const payOnSubmissionOffered = (unifiedAssistedCheckout || sumUpSheetCheckout)
+  && payOnSubmissionFlag.enabled && payLaterBlock !== 'unavailable';
+ const sheetPaymentOptionsContext = sumUpSheetCheckout && payOnSubmissionOffered
+  ? activeSumUpPayment?.eventContext : undefined;
+ const sheetOptionsShownJobsRef = useRef(new Set<string>());
+ useEffect(() => {
+  if (!sheetPaymentOptionsContext || sheetOptionsShownJobsRef.current.has(sheetPaymentOptionsContext.jobId)) return;
+  sheetOptionsShownJobsRef.current.add(sheetPaymentOptionsContext.jobId);
+  trackAssistedApplicationEvent('assisted_application_payment_options_shown', {
+   ...sheetPaymentOptionsContext,
+   trigger: 'offerwall_first',
+   payment_option: 'now',
+   price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+  });
+ }, [sheetPaymentOptionsContext]);
+
+ const selectSheetPayOption = (option: AssistedApplicationPaymentOption) => {
+  if (!sheetPaymentOptionsContext || option === assistedPayOption) return;
+  trackAssistedApplicationEvent('assisted_application_payment_option_selected', {
+   ...sheetPaymentOptionsContext,
+   trigger: 'offerwall_first',
+   payment_option: option,
+   price_eur_cents: option === 'now' ? ASSISTED_APPLICATION_PRICE_EUR_CENTS : ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+  });
+  selectAssistedPayOption(option);
+ };
 
  // A treatment click can happen on a list card while auth is still resolving.
  // Keep the selected job queued and route it as soon as the detail host is
@@ -9491,18 +9532,63 @@ const JobBoard: React.FC<JobBoardProps> = ({
   </div>
  );
 
- const assistedApplicationOfferJsx = activeSumUpPayment && !unifiedAssistedCheckout ? (
-  <Suspense fallback={applicationOfferCodeLoadingJsx}>
-   <SumUpPaymentWidget
-    checkoutId={activeSumUpPayment.checkoutId}
+ const sheetCheckoutNeedsRefresh = Boolean(sheetPaymentOptionsContext
+  && activeSumUpPayment?.requestVersion !== assistedCheckoutRequestVersionRef.current);
+ const sheetCheckoutFailed = Boolean(sheetPaymentOptionsContext
+  && assistedPayOption === 'now' && assistedCheckoutError);
+ const assistedApplicationCardPanelJsx = (
+  <Suspense fallback={<div className="min-h-[496px] rounded-stripe border border-edge bg-surface-alt" aria-busy="true" />}>
+   <AssistedApplicationCardPanel
+    option={assistedPayOption}
+    checkoutId={!activeSumUpPayment || sheetCheckoutFailed || sheetCheckoutNeedsRefresh
+     ? null
+     : assistedPayOption === 'on_submission'
+      ? (cardSetup?.orderId === activeSumUpPayment.orderId ? cardSetup.checkoutId : null)
+      : activeSumUpPayment.checkoutId}
     locale={locale}
     onResponse={handleSumUpResponse}
     onError={handleSumUpWidgetError}
     onReady={handleSumUpReady}
+    onSubmitStart={() => {
+     setAssistedCheckoutError(null);
+     if (sheetPaymentOptionsContext) setSumUpPaymentBusy(true);
+    }}
     onClose={closeSumUpPayment}
+    onRetry={assistedPayOption === 'on_submission' ? retryCardSetup : retryUnifiedCheckout}
     error={assistedCheckoutError}
-    busy={sumUpPaymentBusy}
+    busy={sumUpPaymentBusy || assistedCheckoutBusy}
+    prepareFailed={(assistedPayOption === 'on_submission' && cardSetupFailed)
+     || sheetCheckoutFailed}
    />
+  </Suspense>
+ );
+
+ const assistedApplicationOfferJsx = activeSumUpPayment && !unifiedAssistedCheckout ? (
+  <Suspense fallback={applicationOfferCodeLoadingJsx}>
+   {payOnSubmissionOffered ? (
+    <SumUpPaymentSheet onClose={closeSumUpPayment} busy={sumUpPaymentBusy}>
+     <AssistedApplicationPaymentChoice
+      selected={assistedPayOption}
+      onSelect={selectSheetPayOption}
+      onPrepare={prepareCardSetup}
+      laterBlocked={payLaterBlock === 'limit' ? 'limit' : null}
+      disabled={sumUpPaymentBusy || sheetCheckoutNeedsRefresh}
+      prices={sheetPaymentPrices}
+     />
+     <div className="min-h-[496px] min-w-0">{assistedApplicationCardPanelJsx}</div>
+    </SumUpPaymentSheet>
+   ) : (
+    <SumUpPaymentWidget
+     checkoutId={activeSumUpPayment.checkoutId}
+     locale={locale}
+     onResponse={handleSumUpResponse}
+     onError={handleSumUpWidgetError}
+     onReady={handleSumUpReady}
+     onClose={closeSumUpPayment}
+     error={assistedCheckoutError}
+     busy={sumUpPaymentBusy}
+    />
+   )}
   </Suspense>
  ) : assistedApplicationJob && assistedOfferAvailable ? (
   <Suspense fallback={applicationOfferCodeLoadingJsx}>
@@ -9518,34 +9604,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
     priceVariant={assistedApplicationPriceVariant}
     priceExperimentActive={assistedApplicationPriceExperimentActive}
     unifiedCheckout={unifiedAssistedCheckout}
-    paymentOptions={payOnSubmissionOffered ? {
+    paymentOptions={payOnSubmissionOffered && unifiedAssistedCheckout ? {
      enabled: true,
      selected: assistedPayOption,
      onSelect: selectAssistedPayOption,
      onPrepare: () => { void prepareCardSetup(); },
      laterBlocked: payLaterBlock === 'limit' ? 'limit' : null,
     } : undefined}
-    paymentWidget={payOnSubmissionOffered && (activeSumUpPayment || (!assistedCheckoutError && !activeCheckoutRedirect)) ? (
-     <Suspense fallback={<div className="min-h-[496px] rounded-stripe border border-edge bg-surface-alt" aria-busy="true" />}>
-      <AssistedApplicationCardPanel
-       option={assistedPayOption}
-       checkoutId={!activeSumUpPayment
-        ? null
-        : assistedPayOption === 'on_submission'
-         ? (cardSetup?.orderId === activeSumUpPayment.orderId ? cardSetup.checkoutId : null)
-         : activeSumUpPayment.checkoutId}
-       locale={locale}
-       onResponse={handleSumUpResponse}
-       onError={handleSumUpWidgetError}
-       onReady={handleSumUpReady}
-       onSubmitStart={() => setAssistedCheckoutError(null)}
-       onClose={closeSumUpPayment}
-       onRetry={assistedPayOption === 'on_submission' ? retryCardSetup : retryUnifiedCheckout}
-       error={assistedCheckoutError}
-       busy={sumUpPaymentBusy || assistedCheckoutBusy}
-       prepareFailed={assistedPayOption === 'on_submission' && cardSetupFailed}
-      />
-     </Suspense>
+    paymentWidget={payOnSubmissionOffered && unifiedAssistedCheckout && (activeSumUpPayment || (!assistedCheckoutError && !activeCheckoutRedirect)) ? (
+     assistedApplicationCardPanelJsx
     ) : unifiedAssistedCheckout && activeSumUpPayment ? (
      <Suspense fallback={applicationOfferCodeLoadingJsx}>
       <SumUpPaymentWidget
