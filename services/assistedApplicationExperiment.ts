@@ -182,6 +182,21 @@ export function useOfferwallPaidFallback(enabled = true): boolean {
   }, [enabled]);
   return active;
 }
+export const OFFERWALL_FIRST_UNIFIED_TRIGGER = 'offerwall_first_unified';
+
+/** Only the public Remote Config opt-in enables checkout within the board choice. */
+export function useAssistedApplicationBoardSingleScreen(): boolean {
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    getPublicConfigValue('ASSISTED_APPLICATION_BOARD_SINGLE_SCREEN')
+      .then((value) => { if (!cancelled) setActive(String(value ?? '').trim().toLowerCase() === 'on'); })
+      .catch(() => { if (!cancelled) setActive(false); });
+    return () => { cancelled = true; };
+  }, []);
+  return active;
+}
+
 export const ASSISTED_APPLICATION_VARIANTS = ['control', 'assisted_application', 'rewarded_ad'] as const;
 export type AssistedApplicationVariant = (typeof ASSISTED_APPLICATION_VARIANTS)[number];
 
@@ -273,6 +288,12 @@ export const ASSISTED_APPLICATION_EVENT_NAMES = [
   'manual_submission_completed',
   'manual_submission_blocked',
   'refund_issued',
+  // «Incolla link»: the link pasted, the preview accepted or refused (`reason`), the page's payment step.
+  'paste_link_submitted',
+  'paste_link_preview_accepted',
+  'paste_link_preview_rejected',
+  // A link to the page was clicked; `placement` says from where (offer card, footer menu, concierge page, job list).
+  'paste_link_entry_clicked',
 ] as const;
 
 const ANONYMOUS_DISTINCT_ID_KEY = 'frontaliere_assisted_application_distinct_id';

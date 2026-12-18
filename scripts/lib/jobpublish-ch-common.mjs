@@ -203,8 +203,8 @@ export function extractDetailJsonLdAddress(html = '') {
  * produced a one-line synthetic description (`title — company (city).`).
  * The vocabulary is shared with the other crawlers (spontaneous-application.mjs).
  */
-export function isJobpublishSpontaneousPlaceholder(item = {}) {
-  return isSpontaneousApplicationTitle(item?.title);
+export function isJobpublishSpontaneousPlaceholder(item = {}, company = item?.company) {
+  return isSpontaneousApplicationTitle(item?.title, { company });
 }
 
 /**
@@ -327,7 +327,7 @@ export function createJobpublishChParser(config) {
     let spontaneous = 0;
     for (let i = 0; i < feed.length; i += 1) {
       const item = feed[i];
-      if (isJobpublishSpontaneousPlaceholder(item)) {
+      if (isJobpublishSpontaneousPlaceholder(item, companyName)) {
         spontaneous += 1;
         // Not a vacancy, but the employer's own channel: kept apart from the jobs.
         recordSpontaneousChannel({

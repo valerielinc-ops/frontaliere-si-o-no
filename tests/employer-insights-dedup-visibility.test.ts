@@ -48,6 +48,16 @@ describe('the employer report states whether a count is provably deduplicated', 
     expect(employerMetricState(0, 'ga4', window, deduplicated).display).toBe('0');
   });
 
+  it('does not render zero for a company whose attribution is unknown or partial', () => {
+    const unknown = employerMetricState(0, 'ga4', window, deduplicated, 'it', 'unknown');
+    const partialZero = employerMetricState(0, 'ga4', window, deduplicated, 'it', 'coverage_partial');
+    const partialObserved = employerMetricState(8, 'ga4', window, deduplicated, 'it', 'coverage_partial');
+
+    expect(unknown).toMatchObject({ display: 'non disponibile', state: 'coverage-partial' });
+    expect(partialZero).toMatchObject({ display: 'non disponibile', state: 'coverage-partial' });
+    expect(partialObserved).toMatchObject({ display: '8', state: 'coverage-partial' });
+  });
+
   it('treats a missing deduplication record as unproven, not as proven', () => {
     // A payload written before the ledger existed cannot claim its counts are
     // deduplicated. Absence of the proof is not proof.

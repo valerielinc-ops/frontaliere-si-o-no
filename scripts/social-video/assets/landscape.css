@@ -1,0 +1,11 @@
+
+/* Shift the stage so every scene keeps its original internal coordinates. */
+html,body,#root,#bg,#caps{width:1920px;height:1080px}
+#stage{left:70px;top:-205px;height:1290px}
+#pill{top:325px}
+#outro{left:510px;top:-180px;height:1260px}
+.grp{left:940px;width:840px;bottom:196px}
+#src{left:1050px;top:698px}
+#aidisc{left:1215px;top:134px}
+.pbar{top:auto;bottom:30px;left:30px;width:672px;height:18px;border-radius:9px;overflow:hidden}
+.pbar i{height:18px}

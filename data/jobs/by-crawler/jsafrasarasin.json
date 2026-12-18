@@ -1,7 +1,7 @@
 {
   "crawlerKey": "jsafrasarasin",
-  "assembledAt": "2026-12-15T08:18:12.187Z",
-  "runId": "179731289732883116",
+  "assembledAt": "2026-12-18T01:06:37.463Z",
+  "runId": "179754131029959021",
   "jobs": [
     {
       "id": "jsafrasarasin-9c72c25f05c4",
@@ -34,7 +34,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/496/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-15T08:18:07.944Z",
+      "crawledAt": "2026-12-18T01:06:32.295Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T08:18:07.944Z",
+      "validThrough": "2027-01-17T01:06:32.295Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -91,7 +91,7 @@
       "slug": "auditore-di-piombo-j-safra-sarasin-basel-ch",
       "slugByLocale": {
         "it": "auditore-di-piombo-j-safra-sarasin-basel-ch",
-        "en": "lead-auditor-j-safra-sarasin-basel",
+        "en": "lead-auditor-jsafrasarasin-ch",
         "de": "leitender-auditor-j-safra-sarasin-basel-ch",
         "fr": "auditeur-principal-j-safra-sarasin-basel-ch"
       },
@@ -117,7 +117,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/532/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-15T08:18:07.642Z",
+      "crawledAt": "2026-12-18T01:06:31.993Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -137,7 +137,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "lead-auditor-jsafrasarasin-ch"
+          "lead-auditor-j-safra-sarasin-basel"
         ],
         "it": [
           "lead-auditor-jsafrasarasin-ch"
@@ -150,7 +150,8 @@
         ]
       },
       "previousSlugs": [
-        "lead-auditor-jsafrasarasin-ch"
+        "lead-auditor-jsafrasarasin-ch",
+        "lead-auditor-j-safra-sarasin-basel"
       ],
       "firstSeenAt": "2026-10-08T09:15:49.289Z",
       "salaryMin": 85500,
@@ -169,7 +170,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T08:18:07.642Z",
+      "validThrough": "2027-01-17T01:06:31.993Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -177,7 +178,7 @@
       "slug": "auditor-it-j-safra-sarasin-basel",
       "slugByLocale": {
         "it": "auditor-it-j-safra-sarasin-basel",
-        "en": "it-auditor-j-safra-sarasin-basel",
+        "en": "it-auditor-jsafrasarasin-ch",
         "de": "it-prufer-j-safra-sarasin-basel-ch",
         "fr": "auditeur-informatique-j-safra-sarasin-basel-ch"
       },
@@ -203,7 +204,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/542/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-15T08:18:07.340Z",
+      "crawledAt": "2026-12-18T01:06:31.691Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -223,14 +224,15 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "it-auditor-jsafrasarasin-ch"
+          "it-auditor-j-safra-sarasin-basel"
         ],
         "it": [
           "it-auditor-jsafrasarasin-ch"
         ]
       },
       "previousSlugs": [
-        "it-auditor-jsafrasarasin-ch"
+        "it-auditor-jsafrasarasin-ch",
+        "it-auditor-j-safra-sarasin-basel"
       ],
       "firstSeenAt": "2026-11-03T21:27:34.177Z",
       "salaryMin": 64500,
@@ -249,7 +251,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T08:18:07.340Z",
+      "validThrough": "2027-02-02T01:06:31.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -257,7 +259,7 @@
       "slug": "senior-devops-platform-ingegnere-j-safra-sarasin-basel",
       "slugByLocale": {
         "it": "senior-devops-platform-ingegnere-j-safra-sarasin-basel",
-        "en": "senior-devops-platform-engineer-j-safra-sarasin-basel",
+        "en": "senior-devops-platform-engineer-jsafrasarasin-ch",
         "de": "senior-devops-platform-ingenieur-j-safra-sarasin-basel",
         "fr": "senior-devops-platform-ingenieur-j-safra-sarasin-basel"
       },
@@ -283,7 +285,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/547/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-15T08:18:07.038Z",
+      "crawledAt": "2026-12-18T01:06:31.389Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -303,7 +305,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "senior-devops-platform-engineer-jsafrasarasin-ch"
+          "senior-devops-platform-engineer-j-safra-sarasin-basel"
         ],
         "it": [
           "senior-devops-platform-engineer-jsafrasarasin-ch"
@@ -316,7 +318,8 @@
         ]
       },
       "previousSlugs": [
-        "senior-devops-platform-engineer-jsafrasarasin-ch"
+        "senior-devops-platform-engineer-jsafrasarasin-ch",
+        "senior-devops-platform-engineer-j-safra-sarasin-basel"
       ],
       "firstSeenAt": "2026-11-09T21:17:06.751Z",
       "salaryMin": 99500,
@@ -335,7 +338,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T08:18:07.038Z",
+      "validThrough": "2027-02-08T01:06:31.389Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -343,7 +346,7 @@
       "slug": "senior-full-stack-ai-ingegnere-j-safra-sarasin-geneva",
       "slugByLocale": {
         "it": "senior-full-stack-ai-ingegnere-j-safra-sarasin-geneva",
-        "en": "senior-full-stack-ai-engineer-j-safra-sarasin-geneva",
+        "en": "senior-full-stack-ai-engineer-jsafrasarasin-ch",
         "de": "senior-full-stack-ai-ingenieur-j-safra-sarasin-geneva",
         "fr": "senior-full-stack-ai-ingenieur-j-safra-sarasin-geneva"
       },
@@ -369,7 +372,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/549/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-15T08:18:06.738Z",
+      "crawledAt": "2026-12-18T01:06:31.087Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -389,7 +392,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "senior-full-stack-ai-engineer-jsafrasarasin-ch"
+          "senior-full-stack-ai-engineer-j-safra-sarasin-geneva"
         ],
         "it": [
           "senior-full-stack-ai-engineer-jsafrasarasin-ch"
@@ -402,7 +405,8 @@
         ]
       },
       "previousSlugs": [
-        "senior-full-stack-ai-engineer-jsafrasarasin-ch"
+        "senior-full-stack-ai-engineer-jsafrasarasin-ch",
+        "senior-full-stack-ai-engineer-j-safra-sarasin-geneva"
       ],
       "firstSeenAt": "2026-11-11T21:17:52.640Z",
       "salaryMin": 97500,
@@ -421,7 +425,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T08:18:06.738Z",
+      "validThrough": "2027-02-10T01:06:31.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -455,7 +459,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/515/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-15T08:18:06.436Z",
+      "crawledAt": "2026-12-18T01:06:30.785Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -473,12 +477,16 @@
       "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/515/Description/2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fund-research-analyst-jsafrasarasin-ch",
+        "fund-research-analyst-j-safra-sarasin-zurich"
+      ],
       "previousSlugsByLocale": {
-        "en": [
-          "fund-research-analyst-j-safra-sarasin-zurich"
-        ],
         "it": [
           "fund-research-analyst-jsafrasarasin-ch"
+        ],
+        "en": [
+          "fund-research-analyst-j-safra-sarasin-zurich"
         ],
         "de": [
           "fund-research-analyst-jsafrasarasin-ch"
@@ -487,10 +495,6 @@
           "fund-research-analyst-jsafrasarasin-ch"
         ]
       },
-      "previousSlugs": [
-        "fund-research-analyst-jsafrasarasin-ch",
-        "fund-research-analyst-j-safra-sarasin-zurich"
-      ],
       "firstSeenAt": "2026-09-19T22:50:25.419Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -508,7 +512,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T08:18:06.436Z",
+      "validThrough": "2027-01-17T01:06:30.785Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -516,7 +520,7 @@
       "slug": "ufficiale-di-conformita-fiscale-regolamentare-j-safra-sarasin-geneva-ch",
       "slugByLocale": {
         "it": "ufficiale-di-conformita-fiscale-regolamentare-j-safra-sarasin-geneva-ch",
-        "en": "regulatory-tax-compliance-officer-j-safra-sarasin-geneva",
+        "en": "regulatory-tax-compliance-officer-jsafrasarasin-ch",
         "de": "beauftragte-r-fur-die-einhaltung-steuerrechtlicher-vorschriften-j-safra-sarasin-geneva-ch",
         "fr": "agent-de-conformite-fiscale-reglementaire-j-safra-sarasin-geneva-ch"
       },
@@ -542,7 +546,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/558/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-15T08:18:06.134Z",
+      "crawledAt": "2026-12-18T01:06:30.483Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -562,7 +566,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "regulatory-tax-compliance-officer-jsafrasarasin-ch"
+          "regulatory-tax-compliance-officer-j-safra-sarasin-geneva"
         ],
         "it": [
           "regulatory-tax-compliance-officer-jsafrasarasin-ch"
@@ -575,7 +579,8 @@
         ]
       },
       "previousSlugs": [
-        "regulatory-tax-compliance-officer-jsafrasarasin-ch"
+        "regulatory-tax-compliance-officer-jsafrasarasin-ch",
+        "regulatory-tax-compliance-officer-j-safra-sarasin-geneva"
       ],
       "firstSeenAt": "2026-12-02T14:54:11.131Z",
       "salaryMin": 60500,
@@ -594,7 +599,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T08:18:06.134Z",
+      "validThrough": "2027-03-03T01:06:30.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -628,7 +633,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/559/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-15T08:18:05.831Z",
+      "crawledAt": "2026-12-18T01:06:30.181Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -646,12 +651,16 @@
       "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/559/Description/2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "treasury-operations-specialist-jsafrasarasin-ch",
+        "treasury-operations-specialist-j-safra-sarasin-basel"
+      ],
       "previousSlugsByLocale": {
-        "en": [
-          "treasury-operations-specialist-j-safra-sarasin-basel"
-        ],
         "it": [
           "treasury-operations-specialist-jsafrasarasin-ch"
+        ],
+        "en": [
+          "treasury-operations-specialist-j-safra-sarasin-basel"
         ],
         "de": [
           "treasury-operations-specialist-jsafrasarasin-ch"
@@ -660,10 +669,6 @@
           "treasury-operations-specialist-jsafrasarasin-ch"
         ]
       },
-      "previousSlugs": [
-        "treasury-operations-specialist-jsafrasarasin-ch",
-        "treasury-operations-specialist-j-safra-sarasin-basel"
-      ],
       "salaryMin": 69500,
       "salaryMax": 93500,
       "salarySource": "estimated",
@@ -680,7 +685,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T08:18:05.831Z",
+      "validThrough": "2027-03-18T01:06:30.181Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -714,7 +719,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/482/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-15T08:18:05.529Z",
+      "crawledAt": "2026-12-18T01:06:29.879Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -760,7 +765,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T08:18:05.529Z",
+      "validThrough": "2027-03-04T01:06:29.879Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -794,7 +799,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/508/Description/1",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T08:18:05.226Z",
+      "crawledAt": "2026-12-18T01:06:29.577Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -840,219 +845,43 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T08:18:05.226Z",
+      "validThrough": "2027-03-04T01:06:29.577Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "jsafrasarasin-f1ca17bfc4c6",
-      "slug": "senior-end-user-computing-euc-sviluppatore-j-safra-sarasin-zurich",
+      "id": "jsafrasarasin-e133c7741ff6",
+      "slug": "investment-strategist-jsafrasarasin-ch",
       "slugByLocale": {
-        "it": "senior-end-user-computing-euc-sviluppatore-j-safra-sarasin-zurich",
-        "en": "senior-end-user-computing-euc-developer-j-safra-sarasin-zurich",
-        "de": "senior-end-user-computing-euc-entwickler-j-safra-sarasin-zurich",
-        "fr": "senior-end-user-computing-euc-developpeur-j-safra-sarasin-zurich"
+        "en": "investment-strategist-jsafrasarasin-ch",
+        "it": "investment-strategist-jsafrasarasin-ch",
+        "de": "investment-strategist-jsafrasarasin-ch",
+        "fr": "investment-strategist-jsafrasarasin-ch"
       },
       "company": "J. Safra Sarasin",
       "companyKey": "jsafrasarasin",
       "companyDomain": "jsafrasarasin.umantis.com",
-      "title": "Senior End-User Computing (EUC) Developer",
+      "title": "Investment Strategist",
       "titleByLocale": {
-        "it": "Senior End-User Computing (EUC) Sviluppatore",
-        "en": "Senior End-User Computing (EUC) Developer",
-        "de": "Senior End-User Computing (EUC) Entwickler",
-        "fr": "Senior End-User Computing (EUC) Développeur"
+        "en": "Investment Strategist",
+        "it": "Investment Strategist",
+        "de": "Investment Strategist",
+        "fr": "Investment Strategist"
       },
-      "description": "Senior End-User Computing (EUC) Developer\n•\nZurich, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs Senior End-User Computing (EUC) Developer at Bank J. Safra Sarasin, you will own the full lifecycle of complex, business-critical applications across every banking division. You’ll take complete project ownership, delivering tailored solutions that drive operational excellence.\nYour Responsibilities\n• Design and develop complex EUC solutions across all banking divisions\n• Architect and model scalable applications / databases to support high-volume data processing\n• Lead full project lifecycles, from requirements gathering to deployment and documentation\n• Provide expert technical support to internal stakeholders and business units\n• Maintain and enhance legacy Office applications to ensure stability\n• Drive process automation by integrating AI-driven tools and modern scripting techniques\nYour Profile\n• University degree in Computer Science, Business Informatics, or a related field\n• Experience in building EUC solutions using Python and MS Office (with focus on MS Access and VBA)\n• Proficiency in leveraging AI tools for efficient development and integrating AI-driven functionalities into end-user applications\n• Strong analytical mindset with a customer-centric, service-oriented approach\n• Expertise in relational data modeling and SQL database management\n• Familiarity with financial data terminals (e.g., Factset, Refinitiv Datastream) is a plus\n• Fluency in German and English\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
+      "description": "Investment Strategist\n•\nZurich, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs Investment Strategist at Bank J. Safra Sarasin, you are an integral part of the CIO Office team, the investment center for multi-asset portfolio management mandates. You support the investment process, contribute ideas on strategic and tactical asset allocation and communicate them to internal and external stakeholders.\nYour Responsibilities\n• Prepare input for the investment committees and contribute to cross-asset class investment views to be implemented in private banking mandates\n• Conduct research on cross-asset topics that are key for the investment process and complement in-house research\n• Contribute to publications on topical themes within asset allocation and portfolio analysis, supporting the communication and presentation of strategy views\n• Build and enhance analytical and process tools for investment decisions and communication, making increasing use of AI/LLM tooling\nYour Profile\n• Master’s degree in economics, finance or a related quantitative field\n• CFA or CAIA is a plus\n• 3-7 years of practical experience in the field of investment management or research with a focus on macro, strategy or asset allocation topics\n• Detailed understanding of financial markets from a cross-asset perspective\n• Strong analytical skills, especially in financial market analysis and risk management\n• Excellent Excel/VBA skills; enthusiasm for developing Python and AI/LLM-based solutions, with prior experience being an advantage\n• Strong work ethic, integrity and a high level of accountability\n• Excellent communication and presentation skills\n• Fluency in German and English; fluency in French is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
       "descriptionByLocale": {
-        "it": "Senior End-User Computing (EUC) Sviluppatore\n•\nZurigo, CH\n•\nA tempo pieno\n•\nIllimitata\nIl tuo ruolo\nCome Senior End-User Computing (EUC) Sviluppatore presso Bank J. Safra Sarasin, possederai il ciclo di vita completo di applicazioni complesse e business-critical in ogni divisione bancaria. Prenderai la completa proprietà del progetto, fornendo soluzioni su misura che guidano l'eccellenza operativa.\nLe tue responsabilità\n• Progettazione e sviluppo di soluzioni EUC complesse in tutte le divisioni bancarie\n• Architetto e modella applicazioni scalabili / database per supportare il trattamento dei dati ad alto volume\n• Condurre cicli di vita di progetto completi, dai requisiti di raccolta alla distribuzione e documentazione\n• Fornire un supporto tecnico esperto alle parti interessate interne e alle unità aziendali\n• Mantenere e migliorare le applicazioni legacy Office per garantire la stabilità\n• Azionamento dell'automazione del processo integrando strumenti basati su AI e tecniche di scripting moderne\nIl tuo profilo\n• Laurea in Informatica, Informatica aziendale, o un campo relativo\n• Esperienza nella costruzione di soluzioni EUC utilizzando Python e MS Office (con focus su MS Access e VBA)\n• Capacità di sfruttare gli strumenti AI per lo sviluppo efficiente e l'integrazione delle funzionalità basate sull'intelligenza artificiale nelle applicazioni dell'utente finale\n• Forte mentalità analitica con un approccio orientato al cliente\n• Competenza nella modellazione dei dati relazionali e nella gestione dei database SQL\n• La familiarità con i terminali di dati finanziari (ad esempio, Factset, Refinitiv Datastream) è un plus\n• Fluency in tedesco e inglese\nI tuoi vantaggi\n•\nSpirito imprenditoriale in una banca di proprietà familiare\n•\nSede centrale per uffici in Svizzera\n•\nOltre la copertura assicurativa media a carico della banca\n•\nContributo all'assicurazione malattia e all'indennità di pasto\n•\nStrategia di crescita globale e ambiente stabile\n•\nOfferta competitiva\nInformazioni su di noi\nCome banca privata sostenibile leader, offriamo servizi dinamici e personalizzati in consulenza di investimento e gestione patrimoniale per clienti privati e istituzionali.\nIl nostro successo dipende dall'entusiasmo e dall'impegno dei nostri dipendenti e apprezziamo ogni persona con la loro competenza tecnica unica, le qualifiche professionali e le competenze sociali.\nLavoriamo con successo per oltre 180 anni in 30 sedi in tutto il mondo e offriamo ai nostri dipendenti la possibilità di partecipare al nostro successo.\nI nostri dipendenti sono il nostro patrimonio più prezioso, siamo orgogliosi della nostra cultura unica che promuove l'imprenditorialità ed è alimentato da un alto spirito di squadra e\nl'atteggiamento positivo di ogni individuo. Partecipa al nostro team internazionale e partecipa al prossimo capitolo del Gruppo J. Safra Sarasin.\nApplicare\n•\nNon e' la soluzione perfetta?\nScopri altre opportunità di carriera in una delle nostre sedi svizzere che corrispondono al tuo profilo.\nTutte le offerte\n•\nNon e' il momento giusto?\nResta informato sulle nostre ultime opportunità e sulle prossime aperture di lavoro che corrispondono ai tuoi interessi e competenze.\nAbbonamento di lavoro\nCondividi questo ruolo con qualcuno che potrebbe essere interessato\nCondividi\n•\nInviare con WhatsApp\n•\nCondividi su LinkedIn\n•\nCondividi su Xing\n•\nInvia come email\n•\nCopia Link",
-        "en": "Senior End-User Computing (EUC) Developer\n•\nZurich, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs Senior End-User Computing (EUC) Developer at Bank J. Safra Sarasin, you will own the full lifecycle of complex, business-critical applications across every banking division. You’ll take complete project ownership, delivering tailored solutions that drive operational excellence.\nYour Responsibilities\n• Design and develop complex EUC solutions across all banking divisions\n• Architect and model scalable applications / databases to support high-volume data processing\n• Lead full project lifecycles, from requirements gathering to deployment and documentation\n• Provide expert technical support to internal stakeholders and business units\n• Maintain and enhance legacy Office applications to ensure stability\n• Drive process automation by integrating AI-driven tools and modern scripting techniques\nYour Profile\n• University degree in Computer Science, Business Informatics, or a related field\n• Experience in building EUC solutions using Python and MS Office (with focus on MS Access and VBA)\n• Proficiency in leveraging AI tools for efficient development and integrating AI-driven functionalities into end-user applications\n• Strong analytical mindset with a customer-centric, service-oriented approach\n• Expertise in relational data modeling and SQL database management\n• Familiarity with financial data terminals (e.g., Factset, Refinitiv Datastream) is a plus\n• Fluency in German and English\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
-        "de": "Senior End-User Computing (EUC) Entwickler\n•\nZürich, CH\n•\nVollzeit\n•\nUnbegrenzt\nDeine Rolle\nAls Senior End-User Computing (EUC) Developer bei Bank J. Safra Sarasin besitzen Sie den gesamten Lebenszyklus komplexer, geschäftskritischer Anwendungen in allen Bankenbereichen. Sie übernehmen die komplette Projektverantwortung und liefern maßgeschneiderte Lösungen, die operative Exzellenz fördern.\nIhre Aufgaben\n• Design und Entwicklung komplexer EUC-Lösungen für alle Bankenbereiche\n• Architektur und Modell skalierbare Anwendungen / Datenbanken zur Unterstützung der großvolumigen Datenverarbeitung\n• Führen Sie vollständige Projektlebenszyklen, von der Anforderungserfassung bis hin zur Bereitstellung und Dokumentation\n• Bereitstellung fachkundiger technischer Unterstützung für interne Stakeholder und Geschäftseinheiten\n• Pflegen und verbessern Sie ältere Office-Anwendungen, um Stabilität zu gewährleisten\n• Prozessautomatisierung durch die Integration von KI-gesteuerten Tools und modernen Skripttechniken\nIhr Profil\n• Universitätsabschluss in Informatik, Wirtschaftsinformatik oder einem verwandten Bereich\n• Erfahrung im Aufbau von EUC-Lösungen mit Python und MS Office (mit Fokus auf MS Access und VBA)\n• Kenntnisse in der Nutzung von KI-Tools für eine effiziente Entwicklung und Integration von KI-gesteuerten Funktionen in Endbenutzeranwendungen\n• Starke analytische Denkweise mit kundenzentriertem, serviceorientiertem Ansatz\n• Expertise in relationaler Datenmodellierung und SQL Datenbankmanagement\n• Vertrautheit mit Finanzdatenterminals (z. B. Factset, Refinitiv Datastream) ist ein Plus\n• Fließend in Deutsch und Englisch\nIhre Vorteile\n•\nUnternehmergeist in einer Familienbank\n•\nZentrale Stadtbüros in der ganzen Schweiz\n•\nÜberdurchschnittlicher Versicherungsschutz vollständig von der Bank getragen\n•\nBeitrag zur Krankenversicherung und Mahlzeitenzulage\n•\nGlobale Wachstumsstrategie und stabiles Umfeld\n•\nWettbewerbsfähiges Angebot\nÜber uns\nAls führende nachhaltige Privatbank bieten wir dynamische und personalisierte Dienstleistungen in der Anlageberatung und Vermögensverwaltung für private und institutionelle Kunden.\nUnser Erfolg hängt von der Begeisterung und dem Engagement unserer Mitarbeiter ab und wir schätzen jede Person mit ihrer einzigartigen technischen Kompetenz, beruflichen Qualifikationen und sozialen Fähigkeiten.\nWir sind seit mehr als 180 Jahren erfolgreich an 30 Standorten weltweit tätig und bieten unseren Mitarbeitern die Chance, Teil unseres Erfolgs zu sein.\nUnsere Mitarbeiter sind unser wertvollstes Kapital, wir sind stolz auf unsere einzigartige Kultur, die das Unternehmertum fördert und von einem hohen Teamgeist angetrieben wird.\ndie positive Einstellung jedes Einzelnen. Treten Sie unserem internationalen Team bei und werden Sie Teil des nächsten Kapitels der J. Safra Sarasin Group.\nBeantragen\n•\nNicht die perfekte Passform?\nEntdecken Sie mehr Karrieremöglichkeiten an einem unserer Schweizer Standorte, die zu Ihrem Profil passen.\nAlle offenen Stellen\n•\nNicht der richtige Zeitpunkt?\nBleiben Sie auf dem Laufenden über unsere neuesten Möglichkeiten und bevorstehenden Stellenangebote, die Ihren Interessen und Fähigkeiten entsprechen.\nJob Subscription\nTeilen Sie diese Rolle mit jemandem, der interessiert sein könnte\nAnteil\n•\nSenden mit WhatsApp\n•\nTeilen auf LinkedIn\n•\nAktien auf Xing\n•\nSenden als E-Mail\n•\nCopy Link",
-        "fr": "Développeur principal en informatique utilisateur (EUC)\n•\nZurich, CH\n•\nTemps plein\n•\nIllimité\nVotre rôle\nEn tant que développeur principal de l'informatique d'utilisateur final (EUC) chez Bank J. Safra Sarasin, vous posséderez le cycle de vie complet d'applications complexes et critiques pour les entreprises dans chaque division bancaire. Vous aurez l'entière propriété du projet, offrant des solutions sur mesure qui stimulent l'excellence opérationnelle.\nVos responsabilités\n• Concevoir et développer des solutions de CUE complexes dans toutes les divisions bancaires\n• Architecte et modèle des applications / bases de données évolutives pour soutenir le traitement de données en grand volume\n• Diriger tous les cycles de vie du projet, de la collecte des exigences au déploiement et à la documentation\n• Fournir un appui technique spécialisé aux intervenants internes et aux unités opérationnelles\n• Maintenir et améliorer les anciennes applications du Bureau pour assurer la stabilité\n• Automatisation des processus grâce à l'intégration d'outils pilotés par l'IA et de techniques modernes de script\nVotre profil\n• Diplôme universitaire en informatique, en informatique des affaires ou dans un domaine connexe\n• Expérience dans la création de solutions EUC utilisant Python et MS Office (en mettant l'accent sur MS Access et VBA)\n• Aptitude à tirer parti des outils d'IA pour un développement efficace et l'intégration des fonctionnalités d'IA dans les applications de l'utilisateur final\n• Forte mentalité analytique avec une approche axée sur le client et axée sur le service\n• Expertise en modélisation de données relationnelles et gestion de bases de données SQL\n• Familiarisation avec les terminaux de données financières (p. ex., Factset, Refinitiv Datastream) est un plus\n• Connaissance de l'allemand et de l'anglais\nVos avantages\n•\nEsprit d'entreprise dans une banque familiale\n•\nBureaux de la ville centrale en Suisse\n•\nCouverture d'assurance supérieure à la moyenne entièrement supportée par la banque\n•\nContribution à l'assurance maladie et à l'indemnité de repas\n•\nStratégie de croissance mondiale et environnement stable\n•\nOffre concurrentielle\nSur nous\nEn tant que banque privée durable leader, nous offrons des services dynamiques et personnalisés en conseil en investissement et gestion d'actifs pour les clients privés et institutionnels.\nNotre succès dépend de l'enthousiasme et de l'engagement de nos employés et nous valorisons chaque personne avec son expertise technique unique, ses qualifications professionnelles et ses compétences sociales.\nNous travaillons avec succès depuis plus de 180 ans sur 30 sites dans le monde entier et offrons à nos employés la chance de participer à notre succès.\nNos employés sont notre atout le plus précieux, nous sommes fiers de notre culture unique qui favorise l'entrepreneuriat et est alimenté par un esprit d'équipe élevé et\nl'attitude positive de chaque individu. Rejoignez notre équipe internationale et faites partie du prochain chapitre du groupe J. Safra Sarasin.\nAppliquer\n•\nPas la forme parfaite ?\nDécouvrez d'autres opportunités de carrière dans un de nos sites suisses qui correspondent à votre profil.\nTous postes vacants\n•\nPas le bon moment ?\nRestez informé de nos dernières opportunités et des prochaines offres d'emploi qui correspondent à vos intérêts et compétences.\nAbonnement emploi\nPartagez ce rôle avec quelqu'un qui pourrait être intéressé\nPartager\n•\nEnvoyer avec WhatsApp\n•\nPartager sur LinkedIn\n•\nPartager sur Xing\n•\nEnvoyer comme courriel\n•\nCopier le lien"
+        "en": "Investment Strategist\n•\nZurich, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs Investment Strategist at Bank J. Safra Sarasin, you are an integral part of the CIO Office team, the investment center for multi-asset portfolio management mandates. You support the investment process, contribute ideas on strategic and tactical asset allocation and communicate them to internal and external stakeholders.\nYour Responsibilities\n• Prepare input for the investment committees and contribute to cross-asset class investment views to be implemented in private banking mandates\n• Conduct research on cross-asset topics that are key for the investment process and complement in-house research\n• Contribute to publications on topical themes within asset allocation and portfolio analysis, supporting the communication and presentation of strategy views\n• Build and enhance analytical and process tools for investment decisions and communication, making increasing use of AI/LLM tooling\nYour Profile\n• Master’s degree in economics, finance or a related quantitative field\n• CFA or CAIA is a plus\n• 3-7 years of practical experience in the field of investment management or research with a focus on macro, strategy or asset allocation topics\n• Detailed understanding of financial markets from a cross-asset perspective\n• Strong analytical skills, especially in financial market analysis and risk management\n• Excellent Excel/VBA skills; enthusiasm for developing Python and AI/LLM-based solutions, with prior experience being an advantage\n• Strong work ethic, integrity and a high level of accountability\n• Excellent communication and presentation skills\n• Fluency in German and English; fluency in French is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
+        "it": "Investment Strategist\n•\nZurich, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs Investment Strategist at Bank J. Safra Sarasin, you are an integral part of the CIO Office team, the investment center for multi-asset portfolio management mandates. You support the investment process, contribute ideas on strategic and tactical asset allocation and communicate them to internal and external stakeholders.\nYour Responsibilities\n• Prepare input for the investment committees and contribute to cross-asset class investment views to be implemented in private banking mandates\n• Conduct research on cross-asset topics that are key for the investment process and complement in-house research\n• Contribute to publications on topical themes within asset allocation and portfolio analysis, supporting the communication and presentation of strategy views\n• Build and enhance analytical and process tools for investment decisions and communication, making increasing use of AI/LLM tooling\nYour Profile\n• Master’s degree in economics, finance or a related quantitative field\n• CFA or CAIA is a plus\n• 3-7 years of practical experience in the field of investment management or research with a focus on macro, strategy or asset allocation topics\n• Detailed understanding of financial markets from a cross-asset perspective\n• Strong analytical skills, especially in financial market analysis and risk management\n• Excellent Excel/VBA skills; enthusiasm for developing Python and AI/LLM-based solutions, with prior experience being an advantage\n• Strong work ethic, integrity and a high level of accountability\n• Excellent communication and presentation skills\n• Fluency in German and English; fluency in French is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
+        "de": "Investment Strategist\n•\nZurich, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs Investment Strategist at Bank J. Safra Sarasin, you are an integral part of the CIO Office team, the investment center for multi-asset portfolio management mandates. You support the investment process, contribute ideas on strategic and tactical asset allocation and communicate them to internal and external stakeholders.\nYour Responsibilities\n• Prepare input for the investment committees and contribute to cross-asset class investment views to be implemented in private banking mandates\n• Conduct research on cross-asset topics that are key for the investment process and complement in-house research\n• Contribute to publications on topical themes within asset allocation and portfolio analysis, supporting the communication and presentation of strategy views\n• Build and enhance analytical and process tools for investment decisions and communication, making increasing use of AI/LLM tooling\nYour Profile\n• Master’s degree in economics, finance or a related quantitative field\n• CFA or CAIA is a plus\n• 3-7 years of practical experience in the field of investment management or research with a focus on macro, strategy or asset allocation topics\n• Detailed understanding of financial markets from a cross-asset perspective\n• Strong analytical skills, especially in financial market analysis and risk management\n• Excellent Excel/VBA skills; enthusiasm for developing Python and AI/LLM-based solutions, with prior experience being an advantage\n• Strong work ethic, integrity and a high level of accountability\n• Excellent communication and presentation skills\n• Fluency in German and English; fluency in French is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
+        "fr": "Investment Strategist\n•\nZurich, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs Investment Strategist at Bank J. Safra Sarasin, you are an integral part of the CIO Office team, the investment center for multi-asset portfolio management mandates. You support the investment process, contribute ideas on strategic and tactical asset allocation and communicate them to internal and external stakeholders.\nYour Responsibilities\n• Prepare input for the investment committees and contribute to cross-asset class investment views to be implemented in private banking mandates\n• Conduct research on cross-asset topics that are key for the investment process and complement in-house research\n• Contribute to publications on topical themes within asset allocation and portfolio analysis, supporting the communication and presentation of strategy views\n• Build and enhance analytical and process tools for investment decisions and communication, making increasing use of AI/LLM tooling\nYour Profile\n• Master’s degree in economics, finance or a related quantitative field\n• CFA or CAIA is a plus\n• 3-7 years of practical experience in the field of investment management or research with a focus on macro, strategy or asset allocation topics\n• Detailed understanding of financial markets from a cross-asset perspective\n• Strong analytical skills, especially in financial market analysis and risk management\n• Excellent Excel/VBA skills; enthusiasm for developing Python and AI/LLM-based solutions, with prior experience being an advantage\n• Strong work ethic, integrity and a high level of accountability\n• Excellent communication and presentation skills\n• Fluency in German and English; fluency in French is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link"
       },
       "location": "Zurich, CH",
       "canton": "ZH",
-      "url": "https://jsafrasarasin.umantis.com/Vacancies/530/Description/2",
+      "url": "https://jsafrasarasin.umantis.com/Vacancies/563/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-08T21:24:34.762Z",
+      "crawledAt": "2026-12-18T01:06:29.275Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/530/Description/2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "senior-end-user-computing-euc-developer-jsafrasarasin-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-end-user-computing-euc-developer-jsafrasarasin-ch"
-        ],
-        "en": [
-          "senior-end-user-computing-euc-developer-jsafrasarasin-ch"
-        ],
-        "de": [
-          "senior-end-user-computing-euc-developer-jsafrasarasin-ch"
-        ],
-        "fr": [
-          "senior-end-user-computing-euc-developer-jsafrasarasin-ch"
-        ]
-      },
-      "firstSeenAt": "2026-10-06T21:12:31.639Z",
-      "salaryMin": 121500,
-      "salaryMax": 206500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 121500,
-          "maxValue": 206500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Zurich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:24:34.762Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-15T08:18:08.251Z"
-    },
-    {
-      "id": "jsafrasarasin-d4b84cafec3a",
-      "slug": "specialista-fund-operations-fixed-term-6-months-j-safra-sarasin-basel",
-      "slugByLocale": {
-        "it": "specialista-fund-operations-fixed-term-6-months-j-safra-sarasin-basel",
-        "en": "specialist-fund-operations-fixed-term-6-months-j-safra-sarasin-basel",
-        "de": "spezialist-fund-operations-fixed-term-6-months-j-safra-sarasin-basel",
-        "fr": "specialiste-fund-operations-fixed-term-6-months-j-safra-sarasin-basel"
-      },
-      "company": "J. Safra Sarasin",
-      "companyKey": "jsafrasarasin",
-      "companyDomain": "jsafrasarasin.umantis.com",
-      "title": "Specialist Fund Operations - Fixed Term (6 months)",
-      "titleByLocale": {
-        "it": "Specialista Fund Operations - Fixed Term (6 months)",
-        "en": "Specialist Fund Operations - Fixed Term (6 months)",
-        "de": "Spezialist Fund Operations - Fixed Term (6 months)",
-        "fr": "Spécialiste Fund Operations - Fixed Term (6 months)"
-      },
-      "description": "Specialist Fund Operations - Fixed Term (6 months)\n•\nBasel, CH\n•\nFull-time\n•\nLimited\nYour Role\nAs Specialist Fund Operations at J. Safra Sarasin Investmentfonds, you are supporting with fund data management, cost transparency, NAV oversight and fund reporting across the full Swiss and Luxembourg fund range. You will provide hands-on support to a small expert team, with solid data skills, to help maintain the quality and efficiency of fund operations processes.\nYour Responsibilities\n• Support daily NAV validation, including plausibility checks and handling of NAV errors\n• Monitor fund data flows into internal systems and help ensure data quality and completeness\n• Assist in calculating and validating fund metrics (TER, OGC, transaction costs, etc.) and in PRIIPs KID production\n• Support fact sheet production, monthly management reports and recurring reportings to wholesale clients\n• Help prepare annual and semi-annual fund reports and follow up open points with auditors\n• Maintain and improve processes documentation and collaborate on automation initiatives, using your SQL and Python skills\nYour Profile\n• Higher education (university / FH) in Finance, Business/Economics, Accounting or a related field\n• 3 - 5 years of practical experience in fund controlling, fund accounting, fund administration or fund audit; industry specific knowledge is an advantage\n• Basic understanding of Swiss and Luxembourg fund frameworks (CISA/FINMA/AMAS, UCITS/CSSF); first exposure to NAV processes or to a fund administrator (e.g. CACEIS) is a plus\n• Good tech literacy, with experience in databases and advanced Excel; knowledge in SQL/Python/VBA is required\n• Successful track record in automation of manual data and reporting processes is an asset; curiosity for data, processes and automation\n• Willingness to learn and drive change; structured and reliable way of working with hands-on mentality\n• Ability to work with various stakeholder; strong work ethics, integrity and high level of accountability; structured and reliable way of working\n• Fluency in English; fluency in French and / or German is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
-      "descriptionByLocale": {
-        "it": "Operazioni del Fondo Specialista - Termine fisso (6 mesi)\n•\nBasilea, CH\n•\nA tempo pieno\n•\nLimitazioni\nIl tuo ruolo\nIn qualità di Operazioni del Fondo Specialista presso J. Safra Sarasin Investmentfonds, stai sostenendo con la gestione dei dati di fondo, la trasparenza dei costi, la supervisione di NAV e la rendicontazione dei fondi in tutta la gamma di fondi svizzeri e lussemburghesi. Fornirai supporto pratico a un piccolo team esperto, con solide competenze di dati, per contribuire a mantenere la qualità e l'efficienza dei processi di gestione dei fondi.\nLe tue responsabilità\n• Supporta la validazione quotidiana NAV, inclusi i controlli di plausibilità e la gestione degli errori NAV\n• Monitorare i flussi di dati dei fondi nei sistemi interni e contribuire a garantire la qualità e la completezza dei dati\n• Assistere nel calcolo e convalida delle metriche di fondo (TER, OGC, costi di transazione, ecc.) e nella produzione di PRIIPs KID\n• Produzione di fogli di supporto, relazioni di gestione mensili e rapporti ricorrenti ai clienti all'ingrosso\n• Aiuto a preparare relazioni annuali e semestrali dei fondi e a seguire punti aperti con i revisori\n• Mantenere e migliorare la documentazione dei processi e collaborare alle iniziative di automazione, utilizzando le competenze SQL e Python\nIl tuo profilo\n• Istruzione superiore (università / FH) in Finanza, Affari / Economia, Contabilità o un campo correlato\n• 3 - 5 anni di esperienza pratica nel controllo dei fondi, nella contabilità dei fondi, nell'amministrazione dei fondi o nell'audit dei fondi;\n• La comprensione di base dei quadri di fondo svizzeri e lussemburghesi (CISA/FINMA/AMAS, UCITS/CSSF); la prima esposizione ai processi NAV o ad un amministratore di fondo (ad esempio CACEIS) è un plus\n• Buona alfabetizzazione tecnologica, con esperienza nei database e Excel avanzato; è richiesta la conoscenza in SQL/Python/VBA\n• Il successo del track record nell'automazione dei processi manuali di data e reporting è un bene; la curiosità per i dati, i processi e l'automazione\n• Volontà di imparare e guidare il cambiamento; strutturato e modo affidabile di lavorare con la mentalità hands-on\n• Capacità di lavorare con vari stakeholder; forte etica del lavoro, integrità e alto livello di responsabilità; modo di lavoro strutturato e affidabile\n• Fluency in inglese; fluency in francese e / o tedesco è un plus\nI tuoi vantaggi\n•\nSpirito imprenditoriale in una banca di proprietà familiare\n•\nSede centrale per uffici in Svizzera\n•\nOltre la copertura assicurativa media a carico della banca\n•\nContributo all'assicurazione malattia e all'indennità di pasto\n•\nStrategia di crescita globale e ambiente stabile\n•\nOfferta competitiva\nInformazioni su di noi\nCome banca privata sostenibile leader, offriamo servizi dinamici e personalizzati in consulenza di investimento e gestione patrimoniale per clienti privati e istituzionali.\nIl nostro successo dipende dall'entusiasmo e dall'impegno dei nostri dipendenti e apprezziamo ogni persona con la loro competenza tecnica unica, le qualifiche professionali e le competenze sociali.\nLavoriamo con successo per oltre 180 anni in 30 sedi in tutto il mondo e offriamo ai nostri dipendenti la possibilità di partecipare al nostro successo.\nI nostri dipendenti sono il nostro patrimonio più prezioso, siamo orgogliosi della nostra cultura unica che promuove l'imprenditorialità ed è alimentato da un alto spirito di squadra e\nl'atteggiamento positivo di ogni individuo. Partecipa al nostro team internazionale e partecipa al prossimo capitolo del Gruppo J. Safra Sarasin.\nApplicare\n•\nNon e' la soluzione perfetta?\nScopri altre opportunità di carriera in una delle nostre sedi svizzere che corrispondono al tuo profilo.\nTutte le offerte\n•\nNon e' il momento giusto?\nResta informato sulle nostre ultime opportunità e sulle prossime aperture di lavoro che corrispondono ai tuoi interessi e competenze.\nAbbonamento di lavoro\nCondividi questo ruolo con qualcuno che potrebbe essere interessato\nCondividi\n•\nInviare con WhatsApp\n•\nCondividi su LinkedIn\n•\nCondividi su Xing\n•\nInviare come email\n•\nCopia Link",
-        "en": "Specialist Fund Operations - Fixed Term (6 months)\n•\nBasel, CH\n•\nFull-time\n•\nLimited\nYour Role\nAs Specialist Fund Operations at J. Safra Sarasin Investmentfonds, you are supporting with fund data management, cost transparency, NAV oversight and fund reporting across the full Swiss and Luxembourg fund range. You will provide hands-on support to a small expert team, with solid data skills, to help maintain the quality and efficiency of fund operations processes.\nYour Responsibilities\n• Support daily NAV validation, including plausibility checks and handling of NAV errors\n• Monitor fund data flows into internal systems and help ensure data quality and completeness\n• Assist in calculating and validating fund metrics (TER, OGC, transaction costs, etc.) and in PRIIPs KID production\n• Support fact sheet production, monthly management reports and recurring reportings to wholesale clients\n• Help prepare annual and semi-annual fund reports and follow up open points with auditors\n• Maintain and improve processes documentation and collaborate on automation initiatives, using your SQL and Python skills\nYour Profile\n• Higher education (university / FH) in Finance, Business/Economics, Accounting or a related field\n• 3 - 5 years of practical experience in fund controlling, fund accounting, fund administration or fund audit; industry specific knowledge is an advantage\n• Basic understanding of Swiss and Luxembourg fund frameworks (CISA/FINMA/AMAS, UCITS/CSSF); first exposure to NAV processes or to a fund administrator (e.g. CACEIS) is a plus\n• Good tech literacy, with experience in databases and advanced Excel; knowledge in SQL/Python/VBA is required\n• Successful track record in automation of manual data and reporting processes is an asset; curiosity for data, processes and automation\n• Willingness to learn and drive change; structured and reliable way of working with hands-on mentality\n• Ability to work with various stakeholder; strong work ethics, integrity and high level of accountability; structured and reliable way of working\n• Fluency in English; fluency in French and / or German is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
-        "de": "Specialist Fund Operations - Befristete Laufzeit (6 Monate)\n•\nBasel, CH\n•\nVollzeit\n•\nBegrenzt\nDeine Rolle\nAls Specialist Fund Operations bei J. Safra Sarasin Investmentfonds unterstützen Sie Fondsdatenmanagement, Kostentransparenz, NAV-Aufsicht und Fondsberichterstattung über die gesamte Schweizer und Luxemburger Fondspalette. Sie unterstützen ein kleines Expertenteam mit soliden Datenkenntnissen, um die Qualität und Effizienz der Fondsoperationsprozesse aufrechtzuerhalten.\nIhre Aufgaben\n• Unterstützung der täglichen NAV-Validierung, einschließlich Plausibilitätsprüfungen und Umgang mit NAV-Fehlern\n• Überwachen Sie Fondsdatenströme in interne Systeme und tragen Sie dazu bei, Datenqualität und -vollständigkeit zu gewährleisten\n• Unterstützung bei der Berechnung und Validierung von Fondskennzahlen (TER, OGC, Transaktionskosten usw.) und bei der KID-Produktion von PRIIPs\n• Unterstützung der Erstellung von Datenblättern, monatlicher Managementberichte und wiederkehrender Berichte an Großhandelskunden\n• Helfen Sie, jährliche und halbjährliche Fondsberichte vorzubereiten und offene Punkte mit Wirtschaftsprüfern zu verfolgen\n• Pflege und Verbesserung der Prozessdokumentation und Zusammenarbeit bei Automatisierungsinitiativen mit Ihren SQL- und Python-Fähigkeiten\nIhr Profil\n• Hochschulbildung (Universität / FH) in Finanzen, Wirtschaft / Wirtschaft, Rechnungswesen oder einem verwandten Bereich\n• 3 - 5 Jahre praktische Erfahrung im Fondscontrolling, Fondsbuchhaltung, Fondsverwaltung oder Fondsaudit; branchenspezifische Kenntnisse sind von Vorteil\n• Grundlegendes Verständnis von Schweizer und luxemburgischen Fondsrahmen (CISA/FINMA/AMAS, UCITS/CSSF); erste Exposition gegenüber NAV-Prozessen oder einem Fondsverwalter (z.B. CACEIS) ist ein Plus\n• Gute technische Kompetenz, mit Erfahrung in Datenbanken und fortgeschrittenem Excel; Kenntnisse in SQL / Python / VBA sind erforderlich\n• Erfolgreiche Erfolgsbilanz in der Automatisierung von manuellen Daten und Berichtsprozessen ist ein Gewinn; Neugier auf Daten, Prozesse und Automatisierung\n• Lernbereitschaft und Veränderungsbereitschaft; strukturierte und zuverlässige Arbeitsweise mit Hands-on-Mentalität\n• Fähigkeit, mit verschiedenen Stakeholdern zu arbeiten; starke Arbeitsethik, Integrität und ein hohes Maß an Rechenschaftspflicht; strukturierte und zuverlässige Arbeitsweise\n• fließend in Englisch; fließend in Französisch und / oder Deutsch ist ein Plus\nIhre Vorteile\n•\nUnternehmergeist in einer Familienbank\n•\nZentrale Stadtbüros in der ganzen Schweiz\n•\nÜberdurchschnittlicher Versicherungsschutz vollständig von der Bank getragen\n•\nBeitrag zur Krankenversicherung und Mahlzeitenzulage\n•\nGlobale Wachstumsstrategie und stabiles Umfeld\n•\nWettbewerbsfähiges Angebot\nÜber uns\nAls führende nachhaltige Privatbank bieten wir dynamische und personalisierte Dienstleistungen in der Anlageberatung und Vermögensverwaltung für private und institutionelle Kunden.\nUnser Erfolg hängt von der Begeisterung und dem Engagement unserer Mitarbeiter ab und wir schätzen jede Person mit ihrer einzigartigen technischen Kompetenz, beruflichen Qualifikationen und sozialen Fähigkeiten.\nWir sind seit mehr als 180 Jahren erfolgreich an 30 Standorten weltweit tätig und bieten unseren Mitarbeitern die Chance, Teil unseres Erfolgs zu sein.\nUnsere Mitarbeiter sind unser wertvollstes Kapital, wir sind stolz auf unsere einzigartige Kultur, die das Unternehmertum fördert und von einem hohen Teamgeist angetrieben wird.\ndie positive Einstellung jedes Einzelnen. Treten Sie unserem internationalen Team bei und werden Sie Teil des nächsten Kapitels der J. Safra Sarasin Group.\nBeantragen\n•\nNicht die perfekte Passform?\nEntdecken Sie mehr Karrieremöglichkeiten an einem unserer Schweizer Standorte, die zu Ihrem Profil passen.\nAlle offenen Stellen\n•\nNicht der richtige Zeitpunkt?\nBleiben Sie auf dem Laufenden über unsere neuesten Möglichkeiten und bevorstehenden Stellenangebote, die Ihren Interessen und Fähigkeiten entsprechen.\nJob Subscription\nTeilen Sie diese Rolle mit jemandem, der interessiert sein könnte\nAnteil\n•\nSenden mit WhatsApp\n•\nTeilen auf LinkedIn\n•\nAktien auf Xing\n•\nSenden als E-Mail\n•\nCopy Link",
-        "fr": "Opérations du fonds spécialisé - durée déterminée (6 mois)\n•\nBâle, CH\n•\nTemps plein\n•\nlimitée\nVotre rôle\nEn tant que spécialistes des opérations de fonds chez J. Safra Sarasin Investmentfonds, vous soutenez la gestion des données des fonds, la transparence des coûts, la supervision de NAV et la communication de fonds dans toute la gamme des fonds suisses et luxembourgeois. Vous fournirez un soutien pratique à une petite équipe d'experts, dotée de solides compétences en matière de données, pour aider à maintenir la qualité et l'efficacité des processus d'exploitation du fonds.\nVos responsabilités\n• Soutenir la validation quotidienne de NAV, y compris les vérifications de plausibilité et le traitement des erreurs de NAV\n• Surveiller les flux de données des fonds vers les systèmes internes et contribuer à assurer la qualité et l'exhaustivité des données\n• Aide au calcul et à la validation des paramètres du fonds (TER, OGC, coûts de transaction, etc.) et dans la production de KID PRIIPs\n• Soutenir la production de fiches d'information, les rapports mensuels de gestion et les rapports récurrents aux clients de gros\n• Aider à préparer des rapports annuels et semestriels sur les fonds et assurer le suivi des points ouverts avec les auditeurs\n• Maintenir et améliorer la documentation des processus et collaborer sur les initiatives d'automatisation, en utilisant vos compétences SQL et Python\nVotre profil\n• Enseignement supérieur (universitaire / FH) en finance, commerce/économie, comptabilité ou un domaine connexe\n• 3 - 5 ans d'expérience pratique dans le contrôle des fonds, la comptabilité des fonds, l'administration des fonds ou la vérification des fonds.\n• Compréhension de base des cadres de fonds suisses et luxembourgeois (CISA/FINMA/AMAS, OPCVM/CSSF); la première exposition aux processus NAV ou à un administrateur de fonds (par exemple CACEIS) est un plus\n• Bonne connaissance de la technologie, avec une expérience dans les bases de données et Excel avancé; connaissances en SQL/Python/VBA est nécessaire\n• La réussite de l'automatisation des données manuelles et des processus de rapport est un atout; curiosité pour les données, les processus et l'automatisation\n• Volonté d'apprendre et de stimuler le changement; façon structurée et fiable de travailler avec la mentalité pratique\n• Capacité de travailler avec divers intervenants; éthique du travail, intégrité et haut niveau de responsabilisation; mode de travail structuré et fiable\n• La maîtrise de l'anglais; la maîtrise du français et/ou de l'allemand est un plus\nVos avantages\n•\nEsprit d'entreprise dans une banque familiale\n•\nBureaux de la ville centrale en Suisse\n•\nCouverture d'assurance supérieure à la moyenne entièrement supportée par la banque\n•\nContribution à l'assurance maladie et à l'indemnité de repas\n•\nStratégie de croissance mondiale et environnement stable\n•\nOffre concurrentielle\nSur nous\nEn tant que banque privée durable leader, nous offrons des services dynamiques et personnalisés en conseil en investissement et gestion d'actifs pour les clients privés et institutionnels.\nNotre succès dépend de l'enthousiasme et de l'engagement de nos employés et nous valorisons chaque personne avec son expertise technique unique, ses qualifications professionnelles et ses compétences sociales.\nNous travaillons avec succès depuis plus de 180 ans sur 30 sites dans le monde entier et offrons à nos employés la chance de participer à notre succès.\nNos employés sont notre atout le plus précieux, nous sommes fiers de notre culture unique qui favorise l'entrepreneuriat et est alimenté par un esprit d'équipe élevé et\nl'attitude positive de chaque individu. Rejoignez notre équipe internationale et faites partie du prochain chapitre du groupe J. Safra Sarasin.\nAppliquer\n•\nPas la forme parfaite ?\nDécouvrez d'autres opportunités de carrière dans un de nos sites suisses qui correspondent à votre profil.\nTous postes vacants\n•\nPas le bon moment ?\nRestez informé de nos dernières opportunités et des prochaines offres d'emploi qui correspondent à vos intérêts et compétences.\nAbonnement emploi\nPartagez ce rôle avec quelqu'un qui pourrait être intéressé\nPartager\n•\nEnvoyer avec WhatsApp\n•\nPartager sur LinkedIn\n•\nPartager sur Xing\n•\nEnvoyer comme courriel\n•\nCopier le lien"
-      },
-      "location": "Basel, CH",
-      "canton": "BS",
-      "url": "https://jsafrasarasin.umantis.com/Vacancies/554/Description/2",
-      "source": "J. Safra Sarasin Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-08T21:24:32.956Z",
-      "addressLocality": "Basel",
-      "addressRegion": "BS",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Produzione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/554/Description/2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "specialist-fund-operations-fixed-term-6-months-jsafrasarasin-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "specialist-fund-operations-fixed-term-6-months-jsafrasarasin-ch"
-        ],
-        "en": [
-          "specialist-fund-operations-fixed-term-6-months-jsafrasarasin-ch"
-        ],
-        "de": [
-          "specialist-fund-operations-fixed-term-6-months-jsafrasarasin-ch"
-        ],
-        "fr": [
-          "specialist-fund-operations-fixed-term-6-months-jsafrasarasin-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-13T21:17:42.318Z",
-      "salaryMin": 69500,
-      "salaryMax": 93500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 93500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "4001",
-      "streetAddress": "Basel",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:24:32.956Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-15T08:18:08.251Z"
-    },
-    {
-      "id": "jsafrasarasin-64623ab251fd",
-      "slug": "controlling-data-analista-j-safra-sarasin-basel-ch",
-      "slugByLocale": {
-        "it": "controlling-data-analista-j-safra-sarasin-basel-ch",
-        "en": "controlling-data-analyst-j-safra-sarasin-basel",
-        "de": "data-analyst-im-controlling-j-safra-sarasin-basel",
-        "fr": "controlling-data-analyste-j-safra-sarasin-basel-ch"
-      },
-      "company": "J. Safra Sarasin",
-      "companyKey": "jsafrasarasin",
-      "companyDomain": "jsafrasarasin.umantis.com",
-      "title": "Controlling Data Analyst",
-      "titleByLocale": {
-        "it": "Controlling Data Analista",
-        "en": "Controlling Data Analyst",
-        "de": "Data Analyst im Controlling",
-        "fr": "Controlling Data Analyste"
-      },
-      "description": "Controlling Data Analyst\n•\nBasel, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nIn this varied role, you will take on tasks relating to our controlling data landscape – from databases to interfaces to automation – and, together with your colleagues, develop, automate and optimise controlling processes. At the same time, you will contribute to the established controlling processes of the group and support the monthly preparation of high-quality and timely management information. In doing so, you will maintain contact with other controlling teams as well as various stakeholders within the bank.\nYour Responsibilities\n• Development and enhancement of the controlling data landscape: databases, interfaces and automation of data flows\n• Conception and development of robust data models as the foundation for Reporting tools (e.g. Power BI)\n• Contribution to the monthly closing of the BJSS Group and reconciliation of financial accounting with the controlling data\n• Preparation of management reports and analyses as the basis for timely, high-quality management information\n• Maintenance of the organisational structures for the entire Bank J. Safra Sarasin AG Group\n• Close collaboration with the other controlling teams; contribution to process optimisations and projects\nYour Profile\n• Completed degree in business information technology, computer science or business administration (Uni, FH, HF)\n• Very good programming skills (SQL, Python) as well as very good Power BI skills: end-to-end development of reports (data connection, transformation, modelling, visualisation)\n• Experience in building robust data models and data pipelines including interfaces\n• Openness to AI systems\n• Professional experience in controlling or in the financial sector is an advantage, as well as good general IT skills (Excel, SAP, Avaloq)\n• Structured, analytical and precise way of working as well as networked thinking for complex interrelationships, combined with an above-average willingness and interest to work in a dynamic, international environment\n• Fluent in English and German\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
-      "descriptionByLocale": {
-        "it": "Controllo dell'analisi dei dati\n•\nBasilea, CH\n•\nA tempo pieno\n•\nIllimitata\nIl tuo ruolo\nIn questo ruolo variegato, assumerai compiti relativi al nostro panorama dei dati di controllo – dai database alle interfacce all'automazione – e, insieme ai tuoi colleghi, svilupperai, automatizzare e ottimizzare i processi di controllo. Allo stesso tempo, contribuirete ai processi di controllo consolidati del gruppo e sostenere la preparazione mensile di informazioni di gestione di alta qualità e tempestiva. In questo modo, si manterrà il contatto con altri team di controllo e vari stakeholder all'interno della banca.\nLe tue responsabilità\n• Sviluppo e valorizzazione del panorama dei dati di controllo: banche dati, interfacce e automazione dei flussi di dati\n• Concezione e sviluppo di robusti modelli di dati come fondamento per gli strumenti di Reporting (ad esempio Power BI)\n• Contributo alla chiusura mensile del Gruppo BJSS e alla riconciliazione della contabilità finanziaria con i dati di controllo\n• Preparazione di rapporti di gestione e analisi come base per informazioni di gestione tempestive e di alta qualità\n• Manutenzione delle strutture organizzative per l'intero Gruppo Banca J. Safra Sarasin AG\n• stretta collaborazione con gli altri team di controllo; contributo al processo di ottimizzazione e progetti\nIl tuo profilo\n• Laurea completa in informatica aziendale, informatica o amministrazione aziendale (Uni, FH, HF)\n• Competenze di programmazione molto buone (SQL, Python) e molto buone competenze Power BI: sviluppo end-to-end di report (collegamento dati, trasformazione, modellazione, visualizzazione)\n• Esperienza nella costruzione di robusti modelli di dati e datadotti tra cui interfacce\n• Apertura ai sistemi AI\n• Esperienza professionale nel controllo o nel settore finanziario è un vantaggio, così come buone competenze IT generali (Excel, SAP, Avaloq)\n• Strutturato, analitico e preciso modo di lavorare così come il pensiero in rete per interrelazioni complesse, combinato con una volontà e un interesse sopra-mediario di lavorare in un ambiente dinamico e internazionale\n• Fluente in inglese e tedesco\nI tuoi vantaggi\n•\nSpirito imprenditoriale in una banca di proprietà familiare\n•\nSede centrale dell'ufficio città in tutta la Svizzera\n•\nOltre la copertura assicurativa media a carico della banca\n•\nContributo all'assicurazione malattia e all'indennità di pasto\n•\nStrategia di crescita globale e ambiente stabile\n•\nOfferta competitiva\nInformazioni su di noi\nCome banca privata sostenibile leader, offriamo servizi dinamici e personalizzati in consulenza di investimento e gestione patrimoniale per clienti privati e istituzionali.\nIl nostro successo dipende dall'entusiasmo e dall'impegno dei nostri dipendenti e apprezziamo ogni persona con la loro competenza tecnica unica, le qualifiche professionali e le competenze sociali.\nLavoriamo con successo per oltre 180 anni in 30 sedi in tutto il mondo e offriamo ai nostri dipendenti la possibilità di partecipare al nostro successo.\nI nostri dipendenti sono il nostro patrimonio più prezioso, siamo orgogliosi della nostra cultura unica che promuove l'imprenditorialità ed è alimentato da un alto spirito di squadra e\nl'atteggiamento positivo di ogni individuo. Partecipa al nostro team internazionale e partecipa al prossimo capitolo del Gruppo J. Safra Sarasin.\nApplicare\n•\nNon e' la soluzione perfetta?\nScopri altre opportunità di carriera in una delle nostre sedi svizzere che corrispondono al tuo profilo.\nTutte le offerte\n•\nNon e' il momento giusto?\nResta informato sulle nostre ultime opportunità e sulle prossime aperture di lavoro che corrispondono ai tuoi interessi e competenze.\nAbbonamento di lavoro\nCondividi questo ruolo con qualcuno che potrebbe essere interessato\nCondividi\n•\nInvia con WhatsApp\n•\nCondividi su LinkedIn\n•\nCondividi su Xing\n•\nInviare come e-mail\n•\nCopia Link",
-        "en": "Controlling Data Analyst\n•\nBasel, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nIn this varied role, you will take on tasks relating to our controlling data landscape – from databases to interfaces to automation – and, together with your colleagues, develop, automate and optimise controlling processes. At the same time, you will contribute to the established controlling processes of the group and support the monthly preparation of high-quality and timely management information. In doing so, you will maintain contact with other controlling teams as well as various stakeholders within the bank.\nYour Responsibilities\n• Development and enhancement of the controlling data landscape: databases, interfaces and automation of data flows\n• Conception and development of robust data models as the foundation for Reporting tools (e.g. Power BI)\n• Contribution to the monthly closing of the BJSS Group and reconciliation of financial accounting with the controlling data\n• Preparation of management reports and analyses as the basis for timely, high-quality management information\n• Maintenance of the organisational structures for the entire Bank J. Safra Sarasin AG Group\n• Close collaboration with the other controlling teams; contribution to process optimisations and projects\nYour Profile\n• Completed degree in business information technology, computer science or business administration (Uni, FH, HF)\n• Very good programming skills (SQL, Python) as well as very good Power BI skills: end-to-end development of reports (data connection, transformation, modelling, visualisation)\n• Experience in building robust data models and data pipelines including interfaces\n• Openness to AI systems\n• Professional experience in controlling or in the financial sector is an advantage, as well as good general IT skills (Excel, SAP, Avaloq)\n• Structured, analytical and precise way of working as well as networked thinking for complex interrelationships, combined with an above-average willingness and interest to work in a dynamic, international environment\n• Fluent in English and German\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
-        "de": "Controlling Data Analyst\n•\nBasel, CH\n•\nVollzeit\n•\nUnbegrenzt\nDeine Rolle\nIn dieser vielfältigen Funktion übernehmen Sie Aufgaben rund um unsere Controlling-Datenlandschaft – von Datenbanken über Schnittstellen bis hin zur Automatisierung – und entwickeln, automatisieren und optimieren gemeinsam mit Ihren Kollegen Controlling-Prozesse. Gleichzeitig tragen Sie zu den etablierten Controllingprozessen der Gruppe bei und unterstützen die monatliche Aufbereitung hochwertiger und zeitnaher Managementinformationen. Dabei halten Sie Kontakt zu anderen Controlling-Teams sowie zu verschiedenen Stakeholdern innerhalb der Bank.\nIhre Aufgaben\n• Entwicklung und Erweiterung der Controlling-Datenlandschaft: Datenbanken, Schnittstellen und Automatisierung von Datenflüssen\n• Konzeption und Entwicklung robuster Datenmodelle als Grundlage für Reporting-Tools (z.B. Power BI)\n• Beitrag zum monatlichen Closing der BJSS Group und Abstimmung der Finanzbuchhaltung mit den Controlling-Daten\n• Erstellung von Managementberichten und Analysen als Grundlage für zeitnahe, qualitativ hochwertige Managementinformationen\n• Pflege der Organisationsstrukturen für die gesamte Bank J. Safra Sarasin AG Gruppe\n• Enge Zusammenarbeit mit den anderen Controlling-Teams; Beitrag zu Prozessoptimierungen und Projekten\nIhr Profil\n• Abgeschlossener Abschluss in Business Information Technology, Informatik oder Betriebswirtschaftslehre (Uni, FH, HF)\n• Sehr gute Programmierkenntnisse (SQL, Python) sowie sehr gute Power BI-Kenntnisse: Ende-zu-Ende-Entwicklung von Berichten (Datenverbindung, Transformation, Modellierung, Visualisierung)\n• Erfahrung im Aufbau robuster Datenmodelle und Datenpipelines einschließlich Schnittstellen\n• Offenheit für KI-Systeme\n• Berufserfahrung im Controlling oder im Finanzsektor ist von Vorteil, ebenso gute allgemeine IT-Kenntnisse (Excel, SAP, Avaloq)\n• Strukturierte, analytische und präzise Arbeitsweise sowie vernetztes Denken für komplexe Zusammenhänge, verbunden mit überdurchschnittlicher Bereitschaft und Interesse, in einem dynamischen, internationalen Umfeld zu arbeiten\n• Fließend in Englisch und Deutsch\nIhre Vorteile\n•\nUnternehmergeist in einer Familienbank\n•\nZentrale Stadtbüros in der ganzen Schweiz\n•\nÜberdurchschnittlicher Versicherungsschutz vollständig von der Bank getragen\n•\nBeitrag zur Krankenversicherung und Mahlzeitenzulage\n•\nGlobale Wachstumsstrategie und stabiles Umfeld\n•\nWettbewerbsfähiges Angebot\nÜber uns\nAls führende nachhaltige Privatbank bieten wir dynamische und personalisierte Dienstleistungen in der Anlageberatung und Vermögensverwaltung für private und institutionelle Kunden.\nUnser Erfolg hängt von der Begeisterung und dem Engagement unserer Mitarbeiter ab und wir schätzen jede Person mit ihrer einzigartigen technischen Kompetenz, beruflichen Qualifikationen und sozialen Fähigkeiten.\nWir sind seit mehr als 180 Jahren erfolgreich an 30 Standorten weltweit tätig und bieten unseren Mitarbeitern die Chance, Teil unseres Erfolgs zu sein.\nUnsere Mitarbeiter sind unser wertvollstes Kapital, wir sind stolz auf unsere einzigartige Kultur, die das Unternehmertum fördert und von einem hohen Teamgeist angetrieben wird.\ndie positive Einstellung jedes Einzelnen. Treten Sie unserem internationalen Team bei und werden Sie Teil des nächsten Kapitels der J. Safra Sarasin Group.\nBeantragen\n•\nNicht die perfekte Passform?\nEntdecken Sie mehr Karrieremöglichkeiten an einem unserer Schweizer Standorte, die zu Ihrem Profil passen.\nAlle offenen Stellen\n•\nNicht der richtige Zeitpunkt?\nBleiben Sie auf dem Laufenden über unsere neuesten Möglichkeiten und bevorstehenden Stellenangebote, die Ihren Interessen und Fähigkeiten entsprechen.\nStellenausschreibung\nTeilen Sie diese Rolle mit jemandem, der interessiert sein könnte\nAnteil\n•\nSenden mit WhatsApp\n•\nTeilen auf LinkedIn\n•\nAktien auf Xing\n•\nSenden als E-Mail\n•\nCopy Link",
-        "fr": "Contrôle de l'analyste des données\n•\nBâle, CH\n•\nTemps plein\n•\nIllimité\nVotre rôle\nDans ce rôle varié, vous assumerez des tâches liées à notre paysage de contrôle des données - des bases de données aux interfaces à l'automatisation - et, avec vos collègues, développerez, automatiserez et optimisez les processus de contrôle. En même temps, vous contribuerez aux processus de contrôle établis du groupe et appuyerez la préparation mensuelle d'information de gestion de haute qualité et en temps opportun. Ce faisant, vous resterez en contact avec d'autres équipes de contrôle ainsi qu'avec divers intervenants de la banque.\nVos responsabilités\n• Développement et amélioration du paysage de contrôle des données: bases de données, interfaces et automatisation des flux de données\n• Conception et développement de modèles de données robustes comme fondement des outils de déclaration (p. ex. Power BI)\n• Contribution à la clôture mensuelle du groupe BJSS et rapprochement de la comptabilité financière avec les données de contrôle\n• Établissement de rapports et d'analyses de gestion en tant que base de données de gestion opportunes et de qualité\n• Maintien des structures organisationnelles pour l'ensemble du groupe Bank J. Safra Sarasin AG\n• Collaboration étroite avec les autres équipes de contrôle; contribution à l'optimisation des processus et des projets\nVotre profil\n• Diplômé en technologie de l'information commerciale, informatique ou administration des affaires (Uni, FH, HF)\n• Très bonnes compétences en programmation (SQL, Python) ainsi que très bonnes compétences Power BI: développement de bout en bout de rapports (connection de données, transformation, modélisation, visualisation)\n• Expérience dans la construction de modèles de données robustes et de pipelines de données, y compris des interfaces\n• Ouverture aux systèmes d'IA\n• L'expérience professionnelle dans le contrôle ou dans le secteur financier est un avantage, ainsi que de bonnes compétences informatiques générales (Excel, SAP, Avaloq)\n• Une façon structurée, analytique et précise de travailler et une pensée en réseau pour des relations complexes, combinée à une volonté et un intérêt supérieurs à la moyenne de travailler dans un environnement international dynamique\n• En anglais et en allemand\nVos avantages\n•\nEsprit d'entreprise dans une banque familiale\n•\nBureaux de la ville centrale en Suisse\n•\nCouverture d'assurance supérieure à la moyenne entièrement supportée par la banque\n•\nContribution à l'assurance maladie et à l'indemnité de repas\n•\nStratégie de croissance mondiale et environnement stable\n•\nOffre concurrentielle\nÀ propos de nous\nEn tant que première banque privée durable, nous offrons des services dynamiques et personnalisés en conseil en investissement et en gestion d'actifs pour les clients privés et institutionnels.\nNotre succès dépend de l'enthousiasme et de l'engagement de nos employés et nous apprécions chaque personne avec son expertise technique unique, ses qualifications professionnelles et ses compétences sociales.\nNous travaillons avec succès depuis plus de 180 ans sur 30 sites dans le monde entier et offrons à nos employés la chance de faire partie de notre succès.\nNos employés sont notre atout le plus précieux, nous sommes fiers de notre culture unique qui favorise l'entrepreneuriat et est alimenté par un esprit d'équipe élevé et\nl'attitude positive de chaque individu. Rejoignez notre équipe internationale et faites partie du prochain chapitre du Groupe J. Safra Sarasin.\nAppliquer\n•\nPas la forme parfaite ?\nDécouvrez d'autres opportunités de carrière dans un de nos sites suisses qui correspondent à votre profil.\nTous postes vacants\n•\nPas le bon moment ?\nRestez informé de nos dernières opportunités et des prochaines offres d'emploi qui correspondent à vos intérêts et compétences.\nAbonnement emploi\nPartagez ce rôle avec quelqu'un qui pourrait être intéressé\nPartager\n•\nEnvoyer avec WhatsApp\n•\nPartager sur LinkedIn\n•\nPartager sur Xing\n•\nEnvoyer comme courriel\n•\nCopier le lien"
-      },
-      "location": "Basel, CH",
-      "canton": "BS",
-      "url": "https://jsafrasarasin.umantis.com/Vacancies/557/Description/2",
-      "source": "J. Safra Sarasin Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-08T21:24:32.655Z",
-      "addressLocality": "Basel",
-      "addressRegion": "BS",
       "addressCountry": "CH",
       "country": "CH",
       "category": "Altro",
@@ -1065,47 +894,175 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/557/Description/2",
+      "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/563/Description/2",
       "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "controlling-data-analyst-jsafrasarasin-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "controlling-data-analyst-jsafrasarasin-ch"
-        ],
-        "en": [
-          "controlling-data-analyst-jsafrasarasin-ch"
-        ],
-        "de": [
-          "controlling-data-analyst-jsafrasarasin-ch"
-        ],
-        "fr": [
-          "controlling-data-analyst-jsafrasarasin-ch"
-        ]
+      "requirementsByLocale": {
+        "en": []
       },
-      "firstSeenAt": "2026-11-23T21:14:54.739Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "needsRetranslation": true,
+      "salaryMin": 73500,
+      "salaryMax": 111500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 73500,
+          "maxValue": 111500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Zurich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T01:06:29.275Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-18T01:06:29.275Z"
+    },
+    {
+      "id": "jsafrasarasin-73cd795c5e48",
+      "slug": "head-of-cyber-enabled-fraud-jsafrasarasin-ch",
+      "slugByLocale": {
+        "en": "head-of-cyber-enabled-fraud-jsafrasarasin-ch",
+        "it": "head-of-cyber-enabled-fraud-jsafrasarasin-ch",
+        "de": "head-of-cyber-enabled-fraud-jsafrasarasin-ch",
+        "fr": "head-of-cyber-enabled-fraud-jsafrasarasin-ch"
+      },
+      "company": "J. Safra Sarasin",
+      "companyKey": "jsafrasarasin",
+      "companyDomain": "jsafrasarasin.umantis.com",
+      "title": "Head of Cyber Enabled Fraud",
+      "titleByLocale": {
+        "en": "Head of Cyber Enabled Fraud",
+        "it": "Responsabile Cyber Enabled Fraud",
+        "de": "Leiter Cyber Enabled Fraud",
+        "fr": "Responsable Cyber Enabled Fraud"
+      },
+      "description": "Head of Cyber Enabled Fraud\n•\nBasel, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nThe Head of Cyber Enabled Fraud is responsible for the Group's strategy, capability and operations to prevent, detect and respond to fraud committed through cyber and digital channels. The role designs and procures fraud-prevention solutions, implements detection use cases, owns the Group Digital Fraud Minimum Standard, and acts as senior fraud incident responder, including supporting Group entities in combating cyber enabled fraud.\nYour Responsibilities\n• Own and evolve the Group Digital Fraud Minimum Standard, ensuring consistent application across all entities and regions\n• Procure, design and implement fraud-prevention and detection solutions (e.g. behaviour analytics, device intelligence, transaction monitoring, rules engines)\n• Define and implement fraud detection use cases across digital banking, payments and onboarding journeys\n• Lead fraud incident response and war-room coordination, including containment of active attacks, loss mitigation and recovery\n• Provide expert support to Group entities in identifying and combating cyber enabled fraud\n• Collaborate with KYC/AML, Information Security, Cyber Defence, Operations and Business teams on risk-based controls balancing fraud loss, customer friction and operational cost\n• Establish metrics and reporting on fraud losses, detection performance, false positives and response effectiveness for senior management\n• Drive lessons-learned and preventive improvements following incidents; maintain threat intelligence on emerging fraud typologies\n• Manage and develop a team of fraud analysts, detection engineers and incident responders\nYour Profile\n• 10+ years of experience in information security, fraud investigation/prevention and incident response, with several years in the banking/financial sector\n• Degree in Computer Science or related field; relevant certifications (e.g. CFE, CISSP, GIAC) are advantageous\n• Proven track record leading high-pressure fraud incident response/war rooms in financial institutions\n• Hands-on technical background (e.g. security analysis, penetration testing, secure code review, security architecture; SIEM/Splunk experience desirable)\n• Experience designing or improving KYC and identity-verification processes with a risk-based approach\n• Experience procuring and implementing fraud-prevention technologies and defining detection use cases\n• Strong cross-functional leadership and clear communication with executive stakeholders\n• Fluent English (written and spoken); Portuguese is an advantage\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
+      "descriptionByLocale": {
+        "en": "Head of Cyber Enabled Fraud\n•\nBasel, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nThe Head of Cyber Enabled Fraud is responsible for the Group's strategy, capability and operations to prevent, detect and respond to fraud committed through cyber and digital channels. The role designs and procures fraud-prevention solutions, implements detection use cases, owns the Group Digital Fraud Minimum Standard, and acts as senior fraud incident responder, including supporting Group entities in combating cyber enabled fraud.\nYour Responsibilities\n• Own and evolve the Group Digital Fraud Minimum Standard, ensuring consistent application across all entities and regions\n• Procure, design and implement fraud-prevention and detection solutions (e.g. behaviour analytics, device intelligence, transaction monitoring, rules engines)\n• Define and implement fraud detection use cases across digital banking, payments and onboarding journeys\n• Lead fraud incident response and war-room coordination, including containment of active attacks, loss mitigation and recovery\n• Provide expert support to Group entities in identifying and combating cyber enabled fraud\n• Collaborate with KYC/AML, Information Security, Cyber Defence, Operations and Business teams on risk-based controls balancing fraud loss, customer friction and operational cost\n• Establish metrics and reporting on fraud losses, detection performance, false positives and response effectiveness for senior management\n• Drive lessons-learned and preventive improvements following incidents; maintain threat intelligence on emerging fraud typologies\n• Manage and develop a team of fraud analysts, detection engineers and incident responders\nYour Profile\n• 10+ years of experience in information security, fraud investigation/prevention and incident response, with several years in the banking/financial sector\n• Degree in Computer Science or related field; relevant certifications (e.g. CFE, CISSP, GIAC) are advantageous\n• Proven track record leading high-pressure fraud incident response/war rooms in financial institutions\n• Hands-on technical background (e.g. security analysis, penetration testing, secure code review, security architecture; SIEM/Splunk experience desirable)\n• Experience designing or improving KYC and identity-verification processes with a risk-based approach\n• Experience procuring and implementing fraud-prevention technologies and defining detection use cases\n• Strong cross-functional leadership and clear communication with executive stakeholders\n• Fluent English (written and spoken); Portuguese is an advantage\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
+        "it": "Head of Cyber Enabled Fraud\n•\nBasel, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nThe Head of Cyber Enabled Fraud is responsible for the Group's strategy, capability and operations to prevent, detect and respond to fraud committed through cyber and digital channels. The role designs and procures fraud-prevention solutions, implements detection use cases, owns the Group Digital Fraud Minimum Standard, and acts as senior fraud incident responder, including supporting Group entities in combating cyber enabled fraud.\nYour Responsibilities\n• Own and evolve the Group Digital Fraud Minimum Standard, ensuring consistent application across all entities and regions\n• Procure, design and implement fraud-prevention and detection solutions (e.g. behaviour analytics, device intelligence, transaction monitoring, rules engines)\n• Define and implement fraud detection use cases across digital banking, payments and onboarding journeys\n• Lead fraud incident response and war-room coordination, including containment of active attacks, loss mitigation and recovery\n• Provide expert support to Group entities in identifying and combating cyber enabled fraud\n• Collaborate with KYC/AML, Information Security, Cyber Defence, Operations and Business teams on risk-based controls balancing fraud loss, customer friction and operational cost\n• Establish metrics and reporting on fraud losses, detection performance, false positives and response effectiveness for senior management\n• Drive lessons-learned and preventive improvements following incidents; maintain threat intelligence on emerging fraud typologies\n• Manage and develop a team of fraud analysts, detection engineers and incident responders\nYour Profile\n• 10+ years of experience in information security, fraud investigation/prevention and incident response, with several years in the banking/financial sector\n• Degree in Computer Science or related field; relevant certifications (e.g. CFE, CISSP, GIAC) are advantageous\n• Proven track record leading high-pressure fraud incident response/war rooms in financial institutions\n• Hands-on technical background (e.g. security analysis, penetration testing, secure code review, security architecture; SIEM/Splunk experience desirable)\n• Experience designing or improving KYC and identity-verification processes with a risk-based approach\n• Experience procuring and implementing fraud-prevention technologies and defining detection use cases\n• Strong cross-functional leadership and clear communication with executive stakeholders\n• Fluent English (written and spoken); Portuguese is an advantage\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
+        "de": "Head of Cyber Enabled Fraud\n•\nBasel, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nThe Head of Cyber Enabled Fraud is responsible for the Group's strategy, capability and operations to prevent, detect and respond to fraud committed through cyber and digital channels. The role designs and procures fraud-prevention solutions, implements detection use cases, owns the Group Digital Fraud Minimum Standard, and acts as senior fraud incident responder, including supporting Group entities in combating cyber enabled fraud.\nYour Responsibilities\n• Own and evolve the Group Digital Fraud Minimum Standard, ensuring consistent application across all entities and regions\n• Procure, design and implement fraud-prevention and detection solutions (e.g. behaviour analytics, device intelligence, transaction monitoring, rules engines)\n• Define and implement fraud detection use cases across digital banking, payments and onboarding journeys\n• Lead fraud incident response and war-room coordination, including containment of active attacks, loss mitigation and recovery\n• Provide expert support to Group entities in identifying and combating cyber enabled fraud\n• Collaborate with KYC/AML, Information Security, Cyber Defence, Operations and Business teams on risk-based controls balancing fraud loss, customer friction and operational cost\n• Establish metrics and reporting on fraud losses, detection performance, false positives and response effectiveness for senior management\n• Drive lessons-learned and preventive improvements following incidents; maintain threat intelligence on emerging fraud typologies\n• Manage and develop a team of fraud analysts, detection engineers and incident responders\nYour Profile\n• 10+ years of experience in information security, fraud investigation/prevention and incident response, with several years in the banking/financial sector\n• Degree in Computer Science or related field; relevant certifications (e.g. CFE, CISSP, GIAC) are advantageous\n• Proven track record leading high-pressure fraud incident response/war rooms in financial institutions\n• Hands-on technical background (e.g. security analysis, penetration testing, secure code review, security architecture; SIEM/Splunk experience desirable)\n• Experience designing or improving KYC and identity-verification processes with a risk-based approach\n• Experience procuring and implementing fraud-prevention technologies and defining detection use cases\n• Strong cross-functional leadership and clear communication with executive stakeholders\n• Fluent English (written and spoken); Portuguese is an advantage\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
+        "fr": "Head of Cyber Enabled Fraud\n•\nBasel, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nThe Head of Cyber Enabled Fraud is responsible for the Group's strategy, capability and operations to prevent, detect and respond to fraud committed through cyber and digital channels. The role designs and procures fraud-prevention solutions, implements detection use cases, owns the Group Digital Fraud Minimum Standard, and acts as senior fraud incident responder, including supporting Group entities in combating cyber enabled fraud.\nYour Responsibilities\n• Own and evolve the Group Digital Fraud Minimum Standard, ensuring consistent application across all entities and regions\n• Procure, design and implement fraud-prevention and detection solutions (e.g. behaviour analytics, device intelligence, transaction monitoring, rules engines)\n• Define and implement fraud detection use cases across digital banking, payments and onboarding journeys\n• Lead fraud incident response and war-room coordination, including containment of active attacks, loss mitigation and recovery\n• Provide expert support to Group entities in identifying and combating cyber enabled fraud\n• Collaborate with KYC/AML, Information Security, Cyber Defence, Operations and Business teams on risk-based controls balancing fraud loss, customer friction and operational cost\n• Establish metrics and reporting on fraud losses, detection performance, false positives and response effectiveness for senior management\n• Drive lessons-learned and preventive improvements following incidents; maintain threat intelligence on emerging fraud typologies\n• Manage and develop a team of fraud analysts, detection engineers and incident responders\nYour Profile\n• 10+ years of experience in information security, fraud investigation/prevention and incident response, with several years in the banking/financial sector\n• Degree in Computer Science or related field; relevant certifications (e.g. CFE, CISSP, GIAC) are advantageous\n• Proven track record leading high-pressure fraud incident response/war rooms in financial institutions\n• Hands-on technical background (e.g. security analysis, penetration testing, secure code review, security architecture; SIEM/Splunk experience desirable)\n• Experience designing or improving KYC and identity-verification processes with a risk-based approach\n• Experience procuring and implementing fraud-prevention technologies and defining detection use cases\n• Strong cross-functional leadership and clear communication with executive stakeholders\n• Fluent English (written and spoken); Portuguese is an advantage\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link"
+      },
+      "location": "Basel, CH",
+      "canton": "BS",
+      "url": "https://jsafrasarasin.umantis.com/Vacancies/564/Description/2",
+      "source": "J. Safra Sarasin Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-18T01:06:28.970Z",
+      "addressLocality": "Basel",
+      "addressRegion": "BS",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/564/Description/2",
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 85500,
+      "salaryMax": 129500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85500,
+          "maxValue": 129500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:24:32.655Z",
+      "validThrough": "2027-03-18T01:06:28.970Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-15T08:18:08.251Z"
+      "firstSeenAt": "2026-12-18T01:06:28.970Z"
+    },
+    {
+      "id": "jsafrasarasin-7e742ac758ec",
+      "slug": "senior-avaloq-developer-credit-jsafrasarasin-ch",
+      "slugByLocale": {
+        "en": "senior-avaloq-developer-credit-jsafrasarasin-ch",
+        "it": "senior-avaloq-developer-credit-jsafrasarasin-ch",
+        "de": "senior-avaloq-developer-credit-jsafrasarasin-ch",
+        "fr": "senior-avaloq-developer-credit-jsafrasarasin-ch"
+      },
+      "company": "J. Safra Sarasin",
+      "companyKey": "jsafrasarasin",
+      "companyDomain": "jsafrasarasin.umantis.com",
+      "title": "Senior Avaloq Developer (Credit)",
+      "titleByLocale": {
+        "en": "Senior Avaloq Developer (Credit)",
+        "it": "Senior Avaloq Sviluppatore (Credit)",
+        "de": "Senior Avaloq Entwickler (Credit)",
+        "fr": "Senior Avaloq Développeur (Credit)"
+      },
+      "description": "Senior Avaloq Developer (Credit)\n•\nBasel, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs Senior Avaloq Developer (Credit) Bank J. Safra Sarasin you are a key contributor to the design and optimization of Avaloq credit functionality and interfaces and provide expert guidance on credit integration, system customization, and best practices across the full credit lifecycle - covering mortgages, loans and collaterals.\nYour Responsibilities\n• Design, implement and maintain credit functionalities (mortgages, loans, collaterals) within our core banking system Avaloq\n• Develop and maintain interfaces between Avaloq and connected peripheral systems\n• Customize and extend standard Avaloq modules for credit processing to ensure high-quality delivery and adherence to technical standards\n• Act as a link between IT, operations and business stakeholders in the credits area\n• Troubleshoot and resolve production issues, providing expert-level support to operations and service teams\n• Support testing campaigns and production rollouts for credit-related changes\n• Drive efficiency in margin and collateral (LTV) calculations and related workflows\nYour Profile\n• Higher education (university / FH) in Computer Science/Business Informatics or a comparable qualification\n• Additional training in Avaloq Certified Professional (ACP)\n• 5 years of practical experience in the field of Avaloq development\n• First relevant work experience and basic knowledge of the credit domain\n• Ability to weigh problems and set priorities\n• Hands-on mentality, strong analytical and problem solving skills\n• Strong work ethics, integrity and high level of accountability\n• Willingness to take responsibility\n• Fluency in English is a must; Fluency in German is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
+      "descriptionByLocale": {
+        "en": "Senior Avaloq Developer (Credit)\n•\nBasel, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs Senior Avaloq Developer (Credit) Bank J. Safra Sarasin you are a key contributor to the design and optimization of Avaloq credit functionality and interfaces and provide expert guidance on credit integration, system customization, and best practices across the full credit lifecycle - covering mortgages, loans and collaterals.\nYour Responsibilities\n• Design, implement and maintain credit functionalities (mortgages, loans, collaterals) within our core banking system Avaloq\n• Develop and maintain interfaces between Avaloq and connected peripheral systems\n• Customize and extend standard Avaloq modules for credit processing to ensure high-quality delivery and adherence to technical standards\n• Act as a link between IT, operations and business stakeholders in the credits area\n• Troubleshoot and resolve production issues, providing expert-level support to operations and service teams\n• Support testing campaigns and production rollouts for credit-related changes\n• Drive efficiency in margin and collateral (LTV) calculations and related workflows\nYour Profile\n• Higher education (university / FH) in Computer Science/Business Informatics or a comparable qualification\n• Additional training in Avaloq Certified Professional (ACP)\n• 5 years of practical experience in the field of Avaloq development\n• First relevant work experience and basic knowledge of the credit domain\n• Ability to weigh problems and set priorities\n• Hands-on mentality, strong analytical and problem solving skills\n• Strong work ethics, integrity and high level of accountability\n• Willingness to take responsibility\n• Fluency in English is a must; Fluency in German is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
+        "it": "Senior Avaloq Developer (Credit)\n•\nBasel, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs Senior Avaloq Developer (Credit) Bank J. Safra Sarasin you are a key contributor to the design and optimization of Avaloq credit functionality and interfaces and provide expert guidance on credit integration, system customization, and best practices across the full credit lifecycle - covering mortgages, loans and collaterals.\nYour Responsibilities\n• Design, implement and maintain credit functionalities (mortgages, loans, collaterals) within our core banking system Avaloq\n• Develop and maintain interfaces between Avaloq and connected peripheral systems\n• Customize and extend standard Avaloq modules for credit processing to ensure high-quality delivery and adherence to technical standards\n• Act as a link between IT, operations and business stakeholders in the credits area\n• Troubleshoot and resolve production issues, providing expert-level support to operations and service teams\n• Support testing campaigns and production rollouts for credit-related changes\n• Drive efficiency in margin and collateral (LTV) calculations and related workflows\nYour Profile\n• Higher education (university / FH) in Computer Science/Business Informatics or a comparable qualification\n• Additional training in Avaloq Certified Professional (ACP)\n• 5 years of practical experience in the field of Avaloq development\n• First relevant work experience and basic knowledge of the credit domain\n• Ability to weigh problems and set priorities\n• Hands-on mentality, strong analytical and problem solving skills\n• Strong work ethics, integrity and high level of accountability\n• Willingness to take responsibility\n• Fluency in English is a must; Fluency in German is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
+        "de": "Senior Avaloq Developer (Credit)\n•\nBasel, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs Senior Avaloq Developer (Credit) Bank J. Safra Sarasin you are a key contributor to the design and optimization of Avaloq credit functionality and interfaces and provide expert guidance on credit integration, system customization, and best practices across the full credit lifecycle - covering mortgages, loans and collaterals.\nYour Responsibilities\n• Design, implement and maintain credit functionalities (mortgages, loans, collaterals) within our core banking system Avaloq\n• Develop and maintain interfaces between Avaloq and connected peripheral systems\n• Customize and extend standard Avaloq modules for credit processing to ensure high-quality delivery and adherence to technical standards\n• Act as a link between IT, operations and business stakeholders in the credits area\n• Troubleshoot and resolve production issues, providing expert-level support to operations and service teams\n• Support testing campaigns and production rollouts for credit-related changes\n• Drive efficiency in margin and collateral (LTV) calculations and related workflows\nYour Profile\n• Higher education (university / FH) in Computer Science/Business Informatics or a comparable qualification\n• Additional training in Avaloq Certified Professional (ACP)\n• 5 years of practical experience in the field of Avaloq development\n• First relevant work experience and basic knowledge of the credit domain\n• Ability to weigh problems and set priorities\n• Hands-on mentality, strong analytical and problem solving skills\n• Strong work ethics, integrity and high level of accountability\n• Willingness to take responsibility\n• Fluency in English is a must; Fluency in German is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
+        "fr": "Senior Avaloq Developer (Credit)\n•\nBasel, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs Senior Avaloq Developer (Credit) Bank J. Safra Sarasin you are a key contributor to the design and optimization of Avaloq credit functionality and interfaces and provide expert guidance on credit integration, system customization, and best practices across the full credit lifecycle - covering mortgages, loans and collaterals.\nYour Responsibilities\n• Design, implement and maintain credit functionalities (mortgages, loans, collaterals) within our core banking system Avaloq\n• Develop and maintain interfaces between Avaloq and connected peripheral systems\n• Customize and extend standard Avaloq modules for credit processing to ensure high-quality delivery and adherence to technical standards\n• Act as a link between IT, operations and business stakeholders in the credits area\n• Troubleshoot and resolve production issues, providing expert-level support to operations and service teams\n• Support testing campaigns and production rollouts for credit-related changes\n• Drive efficiency in margin and collateral (LTV) calculations and related workflows\nYour Profile\n• Higher education (university / FH) in Computer Science/Business Informatics or a comparable qualification\n• Additional training in Avaloq Certified Professional (ACP)\n• 5 years of practical experience in the field of Avaloq development\n• First relevant work experience and basic knowledge of the credit domain\n• Ability to weigh problems and set priorities\n• Hands-on mentality, strong analytical and problem solving skills\n• Strong work ethics, integrity and high level of accountability\n• Willingness to take responsibility\n• Fluency in English is a must; Fluency in German is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link"
+      },
+      "location": "Basel, CH",
+      "canton": "BS",
+      "url": "https://jsafrasarasin.umantis.com/Vacancies/566/Description/2",
+      "source": "J. Safra Sarasin Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-18T01:06:28.666Z",
+      "addressLocality": "Basel",
+      "addressRegion": "BS",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/566/Description/2",
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 99500,
+      "salaryMax": 169500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 99500,
+          "maxValue": 169500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "4001",
+      "streetAddress": "Basel",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T01:06:28.666Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-18T01:06:28.666Z"
     }
   ]
 }

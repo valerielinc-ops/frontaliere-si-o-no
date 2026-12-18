@@ -98,7 +98,7 @@ import {
 } from './crawler-retranslation-baseline.mjs';
 import { recordPreviousRunSlice } from './crawler-previous-run-slice.mjs';
 import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
-import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
+import { recordSpontaneousJob } from './spontaneous-channels.mjs';
 
 const DEFAULT_LOCALES = DEFAULT_JOB_LOCALES;
 
@@ -9893,7 +9893,7 @@ export function getMergeExclusionReasons(job, qualityCfg) {
   // An application container is not an opening (two went online as vacancies
   // in October). Kept out of the jobs here; mergeAndDeduplicate hands the entry
   // to the separate spontaneous-channels data.
-  if (isSpontaneousApplicationTitle(job.title)) reasons.push('spontaneous_application');
+  if (isSpontaneousApplicationTitle(job.title, { company: job.company })) reasons.push('spontaneous_application');
   if (!isLikelyJobDetailUrl(job.url || '') && !hasSeedMetaTargetScope(job)) reasons.push('non_detail_url');
   if (/linkedin\.com/i.test(String(job.url || ''))) reasons.push('linkedin_url');
   // #4587: hasSeedMetaTargetScope means the SEED URL was reached via a
@@ -10352,12 +10352,7 @@ export function mergeAndDeduplicate(existingJobs, incomingJobs, qualityCfg, opti
     }
     mergeExcludedJobs += 1;
     if (reasons.includes('spontaneous_application')) {
-      recordSpontaneousChannel({
-        company: job?.company,
-        companyKey: job?.companyKey,
-        title: job?.title,
-        url: job?.url,
-        location: job?.location,
+      recordSpontaneousJob(job, {
         sourceCrawler: resolveJobCompanyKey(job),
         // An entry already in the stored slice that this run's feed did not carry is
         // still a channel, but it was not seen in the feed: lastSeenAt stays empty.

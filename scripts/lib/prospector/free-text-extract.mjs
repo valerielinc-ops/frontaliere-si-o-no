@@ -14,7 +14,6 @@ import {
   sourceBackedSwissJobAddressFields,
 } from './location-evidence.mjs';
 import { isGenericVacancyTitle } from './production-title.mjs';
-import { isSpontaneousApplicationTitle } from '../spontaneous-application.mjs';
 import { sourcePostingDateFields } from '../source-posting-date.mjs';
 import { gradeJobLike } from '../job-like.mjs';
 
@@ -264,8 +263,7 @@ export function validateFreeTextOffer(offer, {
   const description = clean(offer?.description, 8000);
   const sourceText = plainSource(offer?.sourceText);
   if (!hasHomepageHiringSignal(html)) return { valid: false, reason: 'homepage_hiring_signal_missing' };
-  if (!title || isGenericVacancyTitle(title)
-    || isSpontaneousApplicationTitle(title)
+  if (!title || isGenericVacancyTitle(title, { company: context.companyName || offer?.company })
     || PERMANENT_APPLICATION_RE.test(`${title} ${sourceText}`)) {
     return { valid: false, reason: 'generic_or_spontaneous_title' };
   }

@@ -50,7 +50,7 @@ export const SOCIAL_STORY_MODE_ENV = 'SOCIAL_STORY_MODE';
 /** Errors that a retry cannot fix: the story expires at once. */
 export const FINAL_STORY_ERROR_CLASSES = Object.freeze(['story-rejected', 'ai-disclosure-missing', 'story-too-long']);
 
-export const STORY_TIMEOUTS = Object.freeze({ ...DEFAULT_TIMEOUTS, share: 120_000, activeStories: 90_000 });
+export const STORY_TIMEOUTS = Object.freeze({ ...DEFAULT_TIMEOUTS, share: 120_000, activeStories: 90_000, option: 5_000 });
 
 /** `off | dry | live`, default `off` (the same switch as scripts/lib/social-explainer-mode.mjs, kept local: the launchd snapshot copies only scripts/social-robot). */
 export function resolveStoryMode(env = process.env) {
@@ -97,6 +97,23 @@ async function textVisible(page, rx) {
   }
 }
 
+/** The step name of a tracker, for an error raised from a helper that only has the tracker. */
+const stepOf = (step) => (typeof step?.get === 'function' ? step.get() : '');
+const reason = (err) => normalize(err?.message || err).slice(0, 160);
+
+/**
+ * `textVisible` for a NEGATIVE verdict (too long, rejected, a Facebook tab): an
+ * error while reading is not «nothing there», it is «could not look», and the
+ * flow stops before Share instead of taking the comfortable answer.
+ */
+export async function textSeen(page, rx, what, step) {
+  try {
+    return await page.getByText(rx).first().isVisible();
+  } catch (err) {
+    throw new RobotError('story-read-failed', `could not read the page to check ${what}: ${reason(err)}`, { step: stepOf(step) });
+  }
+}
+
 /** Login wall / checkpoint of the Meta account: the story channel pauses like the others. */
 export function businessSuiteGuard(page, step) {
   return async () => {
@@ -121,11 +138,15 @@ export function businessSuiteGuard(page, step) {
 }
 
 /** Any visible dialog the flow does not know: stop, never click blind. */
-async function assertNoUnknownDialog(page, { step, snap }) {
+export async function assertNoUnknownDialog(page, { step, snap }) {
   const dialogs = page.locator('[role="dialog"], [role="alertdialog"]');
-  for (let i = 0, count = await dialogs.count().catch(() => 0); i < count; i += 1) {
+  // an unreadable list of dialogs is not «no dialog», and a dialog that cannot be asked if it is visible counts as visible
+  const total = await dialogs.count().catch((err) => {
+    throw new RobotError('story-read-failed', `could not look for dialogs: ${reason(err)}`, { step: stepOf(step) });
+  });
+  for (let i = 0; i < total; i += 1) {
     const dialog = dialogs.nth(i);
-    if (!(await dialog.isVisible().catch(() => false))) continue;
+    if (!(await dialog.isVisible().catch(() => true))) continue;
     await snap('interstitial-unknown').catch(() => {});
     const text = normalize(await dialog.innerText().catch(() => ''));
     throw new RobotError('interstitial-unknown', `Meta Business Suite shows a dialog the robot does not know${text ? `: "${text.slice(0, 240)}"` : ''}`, { step: step.get() });
@@ -230,7 +251,7 @@ export async function ensureInstagramOnly({ page, handle = DEFAULT_STORY_HANDLE,
     await snap('story-share-to-not-exclusive');
     throw new RobotError('story-selection', `the story would not go only to Instagram ${handle}: Share to shows "${trigger.text.slice(0, 80)}"`, { step: 'story-share-to' });
   }
-  if (await textVisible(page, STORY_RX.facebookTab)) {
+  if (await textSeen(page, STORY_RX.facebookTab, 'a Facebook story tab', step)) {
     await snap('story-share-to-facebook-tab');
     throw new RobotError('story-selection', 'the composer still previews a Facebook story', { step: 'story-share-to' });
   }
@@ -238,29 +259,110 @@ export async function ensureInstagramOnly({ page, handle = DEFAULT_STORY_HANDLE,
 }
 
 /**
- * «Allow your story to be shared as a reel to Facebook»: only meaningful with
- * the Page selected, but a switch that is on would be a Facebook publication.
- * Read, never changed: if it is on, the robot does not press.
+ * What the page says about «Allow your story to be shared as a reel to
+ * Facebook». One self-contained function (Playwright serialises it), used in
+ * two modes: `'read'` returns the state of every control that carries that label,
+ * `'first-on'` returns the first control that is on.
+ *
+ * Evidence (survey of 2026-12-17, ten captures of the composer, Page+Instagram
+ * and Instagram only, English interface): the control is ALWAYS on the page, an
+ * `input[type=checkbox][role=switch]` labelled by `aria-label`, even with the
+ * Page unticked (the page then adds «currently available for Facebook only»).
+ * So «not on the page» means the composer changed, not «off».
  */
-async function assertNoFacebookReelOption(page, { step, snap }) {
-  const on = await page.evaluate(() => [...document.querySelectorAll('input[type="checkbox"], [role="switch"]')].some((el) => {
-    const label = `${el.getAttribute('aria-label') || ''} ${el.closest('label')?.textContent || ''}`;
-    const checked = el.checked === true || el.getAttribute('aria-checked') === 'true';
-    return checked && /reel/i.test(label) && /facebook/i.test(label);
-  })).catch(() => false);
-  if (on) {
-    await snap('story-facebook-reel-option-on');
-    throw new RobotError('story-selection', 'the option to share the story as a Facebook reel is on: the robot does not press', { step: step.get() });
+export function scanFacebookReelOption(mode) {
+  const text = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
+  const labelOf = (el) => [
+    el.getAttribute('aria-label') || '',
+    ...(el.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean).map((id) => text(document.getElementById(id))),
+    ...[...(el.labels || [])].map(text),
+    text(el.closest('label')),
+    el.tagName === 'INPUT' ? '' : text(el),
+  ].join(' ');
+  const controls = [...document.querySelectorAll('input[type="checkbox"], [role="switch"], [role="checkbox"]')]
+    .filter((el) => { const label = labelOf(el); return /reel/i.test(label) && /facebook/i.test(label); });
+  // `on` wins over everything, `off` needs a positive signal: a switch whose state cannot be told is `unknown`
+  const stateOf = (el) => {
+    const aria = el.getAttribute('aria-checked');
+    if (el.checked === true || aria === 'true') return 'on';
+    if (aria === 'mixed') return 'unknown';
+    if (el.tagName === 'INPUT' && el.type === 'checkbox') return 'off';
+    return aria === 'false' ? 'off' : 'unknown';
+  };
+  if (mode === 'first-on') return controls.find((el) => stateOf(el) === 'on') || null;
+  return controls.map(stateOf);
+}
+
+/** `{ state: 'off' | 'on' | 'absent' | 'unreadable' }`: the three outcomes the flow acts on, plus «could not read». */
+export async function readFacebookReelOption(page) {
+  let states;
+  try {
+    states = await page.evaluate(scanFacebookReelOption, 'read');
+  } catch (err) {
+    return { state: 'unreadable', count: 0, why: `the page could not be read: ${reason(err)}` };
   }
+  if (!Array.isArray(states)) return { state: 'unreadable', count: 0, why: 'the page returned no list of controls' };
+  if (states.length === 0) return { state: 'absent', count: 0 };
+  if (states.includes('unknown')) return { state: 'unreadable', count: states.length, why: 'a control with that label does not say whether it is on' };
+  return { state: states.includes('on') ? 'on' : 'off', count: states.length };
+}
+
+/**
+ * The switch «share the story as a reel to Facebook» must be OFF before Share:
+ * a switch that is on is a Facebook publication. Three outcomes, never a
+ * default: off → go on; on → turn it off, READ IT AGAIN, and go on only if the
+ * second read says off; absent or unreadable → stop (and a second read that is
+ * not `off` stops too). Nothing here presses Share: a stop is `story-facebook-option`,
+ * not pressed, so the story is tried again at the next round.
+ *
+ * @returns {Promise<'off'|'turned-off'>}
+ */
+export async function ensureFacebookReelOptionOff(page, { step, snap, guard, timeouts = {} }) {
+  step.set('story-facebook-option');
+  const stop = async (name, message) => {
+    await snap(name).catch(() => {});
+    throw new RobotError('story-facebook-option', message, { step: 'story-facebook-option' });
+  };
+  // the control may render a moment after the media card: «absent» is declared only after a short wait
+  const deadline = Date.now() + (timeouts.option ?? STORY_TIMEOUTS.option);
+  let read = await readFacebookReelOption(page);
+  while (read.state === 'absent' && Date.now() < deadline) {
+    await guard();
+    await sleep(300);
+    read = await readFacebookReelOption(page);
+  }
+  if (read.state === 'off') return 'off';
+  if (read.state === 'absent') {
+    await stop('story-facebook-option-absent', 'the «share as a Facebook reel» switch is not on the composer (every capture of 2026-12-17 had it): the page changed, the robot does not press');
+  }
+  if (read.state === 'unreadable') {
+    await stop('story-facebook-option-unreadable', `the state of the «share as a Facebook reel» switch cannot be read (${read.why}): the robot does not press`);
+  }
+  // on: turn it off, then read it again
+  await snap('story-facebook-option-on').catch(() => {});
+  try {
+    const handle = await page.evaluateHandle(scanFacebookReelOption, 'first-on');
+    const control = handle.asElement();
+    if (!control) throw new Error('the switch that was on is gone');
+    await control.click({ timeout: timeouts.ui ?? DEFAULT_TIMEOUTS.ui });
+  } catch (err) {
+    await stop('story-facebook-option-click-failed', `the «share as a Facebook reel» switch is on and could not be turned off (${reason(err)}): the robot does not press`);
+  }
+  await sleep(600);
+  read = await readFacebookReelOption(page);
+  if (read.state !== 'off') {
+    await stop('story-facebook-option-still-on', `the «share as a Facebook reel» switch was turned off but the second read says "${read.state}"${read.why ? ` (${read.why})` : ''}: the robot does not press`);
+  }
+  return 'turned-off';
 }
 
 /** An error Meta shows next to the media: too long, unsupported, upload failed. */
 async function assertNoMediaError(page, { step, snap, tooLong = true }) {
-  if (tooLong && await textVisible(page, STORY_RX.tooLong)) {
+  if (tooLong && await textSeen(page, STORY_RX.tooLong, 'the «too long» verdict', step)) {
     await snap('story-too-long');
     throw new RobotError('story-too-long', 'Business Suite says the video is too long for a story', { step: step.get() });
   }
-  if (await textVisible(page, STORY_RX.rejected)) {
+  if (await textSeen(page, STORY_RX.rejected, 'a media rejection', step)) {
     await snap('story-rejected');
     throw new RobotError('story-rejected', 'Business Suite rejected the media', { step: step.get() });
   }
@@ -292,7 +394,7 @@ async function waitForMedia(page, { timeout, guard, step, snap, tooLong = true }
 async function waitForNoTooLong(page, { timeout, guard, step, snap }) {
   step.set('story-processing');
   const deadline = Date.now() + Math.min(timeout, 6_000);
-  while (await textVisible(page, STORY_RX.tooLong)) {
+  while (await textSeen(page, STORY_RX.tooLong, 'the «too long» verdict', step)) {
     await guard();
     if (Date.now() >= deadline) {
       await snap('story-too-long');
@@ -349,7 +451,7 @@ async function waitForToast(page, { timeout, guard }) {
       page.locator(TOAST_CONTAINERS).filter({ hasText: STORY_RX.toast }),
       page.getByRole('dialog').filter({ hasText: STORY_RX.toast }),
     ], { timeout: 500 });
-    if (toast) return normalize(await toast.innerText().catch(() => 'story shared'));
+    if (toast) return normalize(await toast.innerText().catch(() => 'text not readable'));
     if (Date.now() >= deadline) return null;
     await sleep(250);
   }
@@ -446,7 +548,9 @@ export async function instagramStoryFlow({
     page.waitForEvent('filechooser', { timeout: t.ui }),
     clickChecked(page, addMedia, { step, snap, label: 'story Add photo/video' }),
   ]);
-  const accept = String((await chooser.element().getAttribute('accept').catch(() => '')) || '');
+  const accept = String((await chooser.element().getAttribute('accept').catch((err) => {
+    throw new RobotError('story-read-failed', `could not read what the upload field accepts: ${reason(err)}`, { step: 'story-upload' });
+  })) || '');
   if (accept && !/video/i.test(accept)) {
     throw new RobotError('upload-unsupported', `the story upload field does not accept video: "${accept}"`, { step: 'story-upload' });
   }
@@ -473,17 +577,28 @@ export async function instagramStoryFlow({
     }
     await sleep(250);
   }
+  // The Facebook-reel switch is settled BEFORE the last read of the destination, so that read is the last thing that touches the page.
+  let reelOption;
+  try {
+    reelOption = await ensureFacebookReelOptionOff(page, { step, snap, guard, timeouts: t });
+    await assertNoUnknownDialog(page, { step, snap });
+  } catch (err) {
+    // A stop here is certain not to have published anything: leave the composer so no draft stays open.
+    if (err instanceof RobotError && err.errorClass === 'story-facebook-option') {
+      err.message += await leaveComposerAfterStop(page, { step, snap, guard });
+    }
+    throw err;
+  }
   // The destination is read once more, right before the click: nothing may have changed it since.
   const last = await readShareTo(page);
   if (!last || !parseShareTo(last.text, targetUsername).onlyHandle) {
     await snap('story-share-to-changed');
     throw new RobotError('story-selection', 'the Share-to state changed before the press: not Instagram only', { step: 'story-share-button' });
   }
-  await assertNoFacebookReelOption(page, { step, snap });
   await snap('ready-to-publish');
   if (dryRun) {
     const left = await discardComposer(page, { step, snap, guard });
-    return { status: 'dry-run', step: 'story-share-button', shareTo: destination.shareTo, aiDisclosureInVideo: aiDisclosure, discarded: left.how };
+    return { status: 'dry-run', step: 'story-share-button', shareTo: destination.shareTo, facebookReelOption: reelOption, aiDisclosureInVideo: aiDisclosure, discarded: left.how };
   }
 
   step.set('story-publish');
@@ -515,9 +630,20 @@ export async function instagramStoryFlow({
       status: 'published',
       evidence: [toast ? `toast: ${toast.slice(0, 80)}` : null, listed ? `active_stories +${Math.max(1, after.ids.filter((id) => !before.ids.includes(id)).length)}` : null].filter(Boolean).join('; '),
       shareTo: destination.shareTo,
+      facebookReelOption: reelOption,
       aiDisclosureInVideo: aiDisclosure,
     };
   });
+}
+
+/** Best effort after a stop before Share: say in the error whether the draft was discarded; never hide the original error. */
+async function leaveComposerAfterStop(page, { step, snap, guard }) {
+  try {
+    const left = await discardComposer(page, { step, snap, guard });
+    return left.discarded ? ' (draft discarded)' : ` (draft NOT discarded: ${left.how})`;
+  } catch (err) {
+    return ` (draft NOT discarded: ${reason(err)})`;
+  }
 }
 
 async function pressed(afterPress) {

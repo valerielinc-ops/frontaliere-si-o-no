@@ -153,7 +153,7 @@ export class RobotError extends Error {
    * @param {'login-required'|'challenge'|'selector-missing'|'ui-loading-timeout'|'upload-unsupported'|
    *   'confirmation-missing'|'download'|'browser'|'interstitial-unknown'|
    *   'cookie-banner-unreachable'|'account-mismatch'|'ai-label-missing'|'story-rejected'|'story-too-long'|
-   *   'story-selection'|'ai-disclosure-missing'|'unexpected'} errorClass
+   *   'story-selection'|'story-facebook-option'|'story-read-failed'|'ai-disclosure-missing'|'unexpected'} errorClass
    * @param {string} message
    * @param {{ step?: string, pressed?: boolean }} [extra]
    */

@@ -10,6 +10,7 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { explainerLayout, voiceDisclosure } from './compose.mjs';
 import { CONFIG } from './config.mjs';
 
 const KIT_DIR = fileURLToPath(new URL('../', import.meta.url));
@@ -30,7 +31,7 @@ export function compareFinals(items) {
 }
 
 /** Copertina: info = {expected, words:[{text,opacity,rect}], card:{x,y,w,h}} */
-export function checkCoverTitle(info, { crop = GRID_CROP, tol = 2 } = {}) {
+export function checkCoverTitle(info, { crop = GRID_CROP, tol = 2, cropLabel = 'ritaglio 3:4' } = {}) {
   const problems = [];
   const got = squash(info.words.map((w) => w.text).join(''));
   if (got !== squash(info.expected)) problems.push(`titolo «${info.words.map((w) => w.text).join(' ')}» invece di «${info.expected}»`);
@@ -38,9 +39,9 @@ export function checkCoverTitle(info, { crop = GRID_CROP, tol = 2 } = {}) {
     if (w.opacity < 0.98) problems.push(`«${w.text}» non è opaca (${w.opacity.toFixed(2)})`);
     const r = w.rect;
     if (r.x < info.card.x - tol || r.x + r.w > info.card.x + info.card.w + tol || r.y < info.card.y - tol || r.y + r.h > info.card.y + info.card.h + tol) problems.push(`«${w.text}» esce dalla card`);
-    if (r.x < crop.x || r.x + r.w > crop.x + crop.w || r.y < crop.y || r.y + r.h > crop.y + crop.h) problems.push(`«${w.text}» esce dal ritaglio 3:4`);
+    if (r.x < crop.x || r.x + r.w > crop.x + crop.w || r.y < crop.y || r.y + r.h > crop.y + crop.h) problems.push(`«${w.text}» esce da ${cropLabel}`);
   });
-  return { name: 'copertina: titolo intero e visibile (DOM)', ok: problems.length === 0, detail: problems.length ? [...new Set(problems)].join('; ') : `${info.words.length} parole intere, dentro card e ritaglio 3:4`, problems };
+  return { name: 'copertina: titolo intero e visibile (DOM)', ok: problems.length === 0, detail: problems.length ? [...new Set(problems)].join('; ') : `${info.words.length} parole intere, dentro card e ${cropLabel}`, problems };
 }
 
 /** Zona sicura delle storie: niente testo essenziale nei primi topPx e negli ultimi bottomPx (su 1920). */
@@ -62,14 +63,14 @@ export function checkStorySafe(m, { topPx, bottomPx, height = 1920 } = {}) {
  * alla fine, outro compresa), col testo della configurazione, opaca e dentro la zona sicura.
  * samples: [{t, text, opacity, top, bottom, left, right}|{t, missing:true}]
  */
-export function checkAiDisclosure(samples, expected, { topPx = 250, bottomPx = 340, height = 1920 } = {}) {
+export function checkAiDisclosure(samples, expected, { topPx = 250, bottomPx = 340, height = 1920, left = 0, right = 1080 } = {}) {
   const bad = [];
   const norm = (x) => String(x ?? '').replace(/\s+/gu, ' ').trim();
   for (const m of samples) {
     if (m.missing) { bad.push(`assente a ${m.t} s`); continue; }
     if (norm(m.text) !== norm(expected)) bad.push(`testo «${norm(m.text)}» a ${m.t} s`);
     else if (m.opacity < 0.95) bad.push(`non opaca (${m.opacity.toFixed(2)}) a ${m.t} s`);
-    else if (m.top < topPx || m.bottom > height - bottomPx || m.left < 0 || m.right > 1080) bad.push(`fuori dalla zona sicura a ${m.t} s`);
+    else if (m.top < topPx || m.bottom > height - bottomPx || m.left < left || m.right > right) bad.push(`fuori dalla zona sicura a ${m.t} s`);
   }
   const uniq = [...new Set(bad.map((b) => b.replace(/ a [\d.]+ s$/u, '')))];
   return {
@@ -88,6 +89,25 @@ function findFile(root, name, depth = 6) {
     if (st.isFile() && e === name) return p;
     if (st.isDirectory()) { const f = findFile(p, name, depth - 1); if (f) return f; }
   }
+  return null;
+}
+
+/** Dimensione minima (byte) di una copertina plausibile: sotto, il file è vuoto o troncato. */
+export const COVER_MIN_BYTES = 1000;
+
+/**
+ * Decisione sulla copertina dopo lo scatto dal DOM: funzione pura (nessun Chrome, nessun disco).
+ * Il ripiego sul fotogramma del video è vietato (può contenere i sottotitoli): senza lo scatto dal DOM,
+ * con il file assente o troppo piccolo, la build si ferma.
+ * @param {{coverOk?: boolean, checks?: {name?: string, detail?: string}[]}|null|undefined} dom risultato di runDomChecks
+ * @param {{ exists: boolean, bytes?: number }} file stato del file della copertina
+ * @returns {string|null} il motivo del blocco, o null se la copertina è valida
+ */
+export function coverShotProblem(dom, { exists, bytes = 0 } = {}) {
+  const why = (dom?.checks ?? []).filter((c) => c && c.ok !== true).map((c) => `${c.name}: ${c.detail}`).join('; ');
+  if (!dom || dom.coverOk !== true) return `copertina non scattata dal DOM${why ? ` (${why})` : ''}`;
+  if (!exists) return 'copertina non scattata dal DOM: file mancante';
+  if (!(bytes >= COVER_MIN_BYTES)) return `copertina non scattata dal DOM: file troppo piccolo (${bytes} byte)`;
   return null;
 }
 
@@ -110,7 +130,8 @@ async function loadPuppeteer(env = process.env) {
 /**
  * @returns {{checks:object[], coverOk:boolean}}  scrive la copertina in coverPath
  */
-export async function runDomChecks(projectDir, { plan, script, coverT, coverPath, env = process.env }) {
+export async function runDomChecks(projectDir, { plan, script, coverT, coverPath, format, env = process.env }) {
+  const { width, height, safe: frameSafe, maxCoverBytes } = explainerLayout(format);
   const pp = await loadPuppeteer(env); const exe = resolveBrowser(env);
   if (!pp || !exe) {
     const why = `${pp ? '' : 'puppeteer-core non trovato; '}${exe ? '' : 'browser headless non trovato (HYPERFRAMES_CACHE_DIR / PUPPETEER_EXECUTABLE_PATH)'}`;
@@ -120,7 +141,7 @@ export async function runDomChecks(projectDir, { plan, script, coverT, coverPath
   const browser = await puppeteer.launch({ executablePath: exe, headless: true, args: ['--no-sandbox', '--allow-file-access-from-files', '--hide-scrollbars', '--font-render-hinting=none'] });
   try {
     const page = await browser.newPage();
-    await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
+    await page.setViewport({ width, height, deviceScaleFactor: 1 });
     await page.goto(pathToFileURL(path.join(projectDir, 'index.html')).href, { waitUntil: 'load' });
     let ready = false;
     for (let i = 0; i < 120 && !ready; i++) {
@@ -139,6 +160,7 @@ export async function runDomChecks(projectDir, { plan, script, coverT, coverPath
     for (const sc of plan.scenes) add(Math.max(sc.start + 0.2, sc.end - 0.12), `end:${sc.i}`);
     for (let t = 0.5; t < plan.duration - 0.1; t += 0.5) add(t, 'safe');
     const aiSamples = [];
+    let horizontalProblem = null;
     let coverCheck = null; const items = []; const safe = { minTop: Infinity, maxBottom: -Infinity, topAt: null, bottomAt: null, topWhat: null, bottomWhat: null };
     for (const t of [...times.keys()].sort((x, y) => x - y)) {
       await seek(t);
@@ -147,7 +169,7 @@ export async function runDomChecks(projectDir, { plan, script, coverT, coverPath
       const rects = await page.evaluate((cards) => {
         const out = [];
         const vis = (e) => { let o = 1; for (let n = e; n && n !== document.body; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= Number(cs.opacity); } return o; };
-        const take = (sel, what, minOp = 0.9) => document.querySelectorAll(sel).forEach((e) => { const r = e.getBoundingClientRect(); if (r.width > 1 && r.height > 1 && vis(e) >= minOp) out.push({ what, top: r.top, bottom: r.bottom }); });
+        const take = (sel, what, minOp = 0.9) => document.querySelectorAll(sel).forEach((e) => { const r = e.getBoundingClientRect(); if (r.width > 1 && r.height > 1 && vis(e) >= minOp) out.push({ what, top: r.top, bottom: r.bottom, left: r.left, right: r.right }); });
         take('#pill .in', 'pill');
         cards.forEach((i) => take(`#c${i}`, `card ${i}`));
         take('#caps .cw', 'sottotitolo'); take('#src .src span', 'fonte');
@@ -163,6 +185,7 @@ export async function runDomChecks(projectDir, { plan, script, coverT, coverPath
           if (r.missing) continue;
           r.what = 'dichiarazione IA';
         }
+        if (frameSafe && (r.left < frameSafe.x || r.right > frameSafe.x + frameSafe.w)) horizontalProblem ??= `${r.what} a ${t} s`;
         if (r.top < safe.minTop) { safe.minTop = r.top; safe.topAt = t; safe.topWhat = r.what; }
         if (r.bottom > safe.maxBottom) { safe.maxBottom = r.bottom; safe.bottomAt = t; safe.bottomWhat = r.what; }
       }
@@ -176,9 +199,12 @@ export async function runDomChecks(projectDir, { plan, script, coverT, coverPath
           });
           return { card: { x: card.x, y: card.y, w: card.width, h: card.height }, words };
         });
-        coverCheck = { ...checkCoverTitle({ expected: script.scenes[0].show.title, words: cover.words, card: cover.card }), coverT };
+        coverCheck = { ...checkCoverTitle({ expected: script.scenes[0].show.title, words: cover.words, card: cover.card }, frameSafe ? { crop: frameSafe, cropLabel: 'area sicura' } : undefined), coverT };
         await page.evaluate(() => { for (const id of ['caps', 'src']) document.getElementById(id).style.display = 'none'; });
-        await page.screenshot({ path: coverPath, type: 'jpeg', quality: 92, clip: { x: 0, y: 0, width: 1080, height: 1920 } });
+        for (let quality = 92; quality >= 32; quality -= 10) {
+          await page.screenshot({ path: coverPath, type: 'jpeg', quality, clip: { x: 0, y: 0, width, height } });
+          if (!maxCoverBytes || statSync(coverPath).size < maxCoverBytes) break;
+        }
         await page.evaluate(() => { for (const id of ['caps', 'src']) document.getElementById(id).style.display = ''; });
       }
       for (const tag of tags) {
@@ -193,9 +219,18 @@ export async function runDomChecks(projectDir, { plan, script, coverT, coverPath
       }
     }
     const numbers = compareFinals(items);
-    const storySafe = checkStorySafe(safe, { topPx: SAFE.storySafeTopPx, bottomPx: SAFE.storySafeBottomPx });
-    const ai = checkAiDisclosure(aiSamples, CONFIG.disclosure.aiVoiceText, { topPx: SAFE.storySafeTopPx, bottomPx: SAFE.storySafeBottomPx });
-    return { coverOk: true, safe, aiDisclosureInVideo: ai.ok, checks: [numbers, coverCheck, storySafe, ai] };
+    const bounds = frameSafe
+      ? { height, topPx: frameSafe.y, bottomPx: height - frameSafe.y - frameSafe.h, left: frameSafe.x, right: frameSafe.x + frameSafe.w }
+      : { topPx: SAFE.storySafeTopPx, bottomPx: SAFE.storySafeBottomPx };
+    const storySafe = checkStorySafe(safe, bounds);
+    const ai = checkAiDisclosure(aiSamples, voiceDisclosure(script.language, format), bounds);
+    const checks = [numbers, coverCheck, storySafe, ai];
+    if (frameSafe) {
+      const bytes = statSync(coverPath).size;
+      checks.push({ name: 'larghezza area sicura', ok: !horizontalProblem, detail: horizontalProblem ?? 'testo entro il 90% della larghezza' });
+      checks.push({ name: 'peso copertina', ok: bytes < maxCoverBytes, detail: `${bytes} byte (limite ${maxCoverBytes})` });
+    }
+    return { coverOk: true, safe, aiDisclosureInVideo: ai.ok, checks };
   } finally {
     await browser.close().catch(() => {});
   }

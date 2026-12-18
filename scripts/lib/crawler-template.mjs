@@ -159,6 +159,7 @@ import {
 import { isAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { normalizeDetailDrop, detailDropSummaryFields } from './crawler-detail-drop.mjs';
 import { normalizeCrawlerFetchReceipt } from './crawler-fetch-receipt.mjs';
+import { buildSpontaneousHousekeepingProof, divertSpontaneousJobs } from './spontaneous-channels.mjs';
 import {
   writeJobsCrawlerSlice,
   writeJobsCrawlerSliceVerified,
@@ -177,6 +178,7 @@ import {
   deriveLocalizedSlug,
 } from './dedicated-crawler-common.mjs';
 import { mergeJobIdentity } from './job-match-key.mjs';
+import { stepTiming } from './step-timing.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { selectRetiredSourceProof } from './retired-source-proof.mjs';
 import {
@@ -999,6 +1001,7 @@ export async function runStandardCrawlerPipeline(config) {
   const DATA_JOBS = crawlerScratchPathFor(companyKey);
 
   // ─── Step 0: Init ───────────────────────────────────────────
+  stepTiming('step0-init-start');
   setCrawlerStartTime();
   // `counts.discovered` (issue #5945, mirrors update-baronie-jobs.mjs) lets a
   // fetchJobs() that returns either a legacy array with an optional
@@ -1039,6 +1042,7 @@ export async function runStandardCrawlerPipeline(config) {
   console.log('═══════════════════════════════════════════════\n');
 
   // ─── Step 1: Snapshot ───────────────────────────────────────
+  stepTiming('step1-snapshot-start');
   // Read from per-crawler slice (preferred) or monolithic jobs.json (fallback).
   const existingJobs = readExistingCrawlerJobs(companyKey, DATA_JOBS);
   const companyExisting = existingJobs.filter(isCompanyJob);
@@ -1075,6 +1079,7 @@ export async function runStandardCrawlerPipeline(config) {
   };
 
   // ─── Step 2: Fetch ──────────────────────────────────────────
+  stepTiming('step2-fetch-start');
   // Parser returns source-locale jobs only. DO NOT set non-source locale fields.
   let parsedJobs;
   let fetchMetadata;
@@ -1423,6 +1428,7 @@ export async function runStandardCrawlerPipeline(config) {
   }
 
   // ─── Step 3: Merge with slug stability ──────────────────────
+  stepTiming('step3-merge-start');
   // mergePreserveLocaleData preserves translations, slugByLocale, and previousSlugs
   // from previous crawl runs. This is the KEY to slug stability — without it,
   // every crawl would regenerate slugs and orphan indexed URLs.
@@ -1443,9 +1449,30 @@ export async function runStandardCrawlerPipeline(config) {
     (job) => !confirmedOmissions.has(job.url) && !heldUrls.has(job.url),
   );
   const merged = mergePreserveLocaleData(mergeBaseline, sourceBodyJobs, mergeOpts);
-  const slugStableMerge = preserveExistingSlugs
+  const slugStableMergeWithSpontaneous = preserveExistingSlugs
     ? restoreExistingSlugIdentity(companyExisting, merged).jobs
     : merged;
+  // «Candidatura spontanea» is an application container, not an opening: it
+  // leaves the vacancies here, AFTER the merge and before anything is written,
+  // and goes to the separate spontaneous-channels data (same function as
+  // mergeAndDeduplicate). Counts, snapshots and completeness proofs above saw
+  // the feed as it is. An attribution repair keeps its own projected archive.
+  const feedUrls = new Set(parsedJobs.map((job) => job?.url).filter(Boolean));
+  const feedKeys = new Set(parsedJobs.map((job) => sourceBodyMatchKey(job)).filter(Boolean));
+  const spontaneous = projectsAttribution
+    ? { kept: slugStableMergeWithSpontaneous, diverted: [], channels: 0 }
+    : divertSpontaneousJobs(slugStableMergeWithSpontaneous, {
+      sourceCrawler: companyKey,
+      // true only for entries the feed of THIS run carried, not for stored rows kept by the miss grace
+      isSeenInFeed: (job) => feedUrls.has(job?.url) || feedKeys.has(sourceBodyMatchKey(job)),
+    });
+  const slugStableMerge = spontaneous.kept;
+  if (spontaneous.diverted.length > 0) {
+    console.log(
+      `  📨 ${companyLabel}: ${spontaneous.diverted.length} spontaneous-application entr${spontaneous.diverted.length === 1 ? 'y' : 'ies'} `
+      + `left the vacancies for the channel data (${spontaneous.channels} employer(s)).`,
+    );
+  }
   const thinSourceJobs = collectThinSourceJobsForQuarantine(
     parsedJobs,
     slugStableMerge,
@@ -1470,6 +1497,7 @@ export async function runStandardCrawlerPipeline(config) {
   writeJsonAtomic(DATA_JOBS, clean);
 
   // ─── Step 4: Diff reporting ─────────────────────────────────
+  stepTiming('step4-diff-start');
   const afterMergeSnapshot = snapshotJobSlugs([...clean, ...attributionHolds]);
   const diff = computeCrawlDiff(beforeSnapshot, afterMergeSnapshot);
   printCrawlChangeSummary(diff, companyLabel);
@@ -1481,6 +1509,7 @@ export async function runStandardCrawlerPipeline(config) {
   writeJobsSummary(publishedNow, companyLabel);
 
   // ─── Step 4b: Archive removed jobs to per-crawler expired slice ──
+  stepTiming('step4b-archive-start');
   // mergePreserveLocaleData drops entries not present in the fresh fetch
   // (it iterates only freshJobs). Without this archival those drops leave
   // indexed Google URLs returning 404 instead of JobExpiredView. Captures
@@ -1529,9 +1558,15 @@ export async function runStandardCrawlerPipeline(config) {
   // Translates titles + descriptions to all 4 locales via AI.
   // Uses translation cache (SHA256-based) for ~90% hit rate on re-runs.
   // Sets needsRetranslation=true for jobs that couldn't be translated.
-  if (authoritativeEmptySnapshot || attributionOnly) {
+  // A feed made only of spontaneous entries leaves no vacancy: a healthy run with
+  // zero published jobs, not a broken crawler.
+  const onlySpontaneousLeft = clean.length === 0 && spontaneous.diverted.length > 0;
+  if (authoritativeEmptySnapshot || attributionOnly || onlySpontaneousLeft) {
     console.log(`\n🌐 ${companyLabel}: no active jobs to localize.`);
   } else {
+    // Il passo non si salta: provato su slice reali di main non e' un no-op nemmeno con SKIP_AI_TRANSLATION=1 (rimette in
+    // ordine, migra companyKey, deduplica, aggiorna previousSlugs; vedi la PR). Qui se ne misura il tempo.
+    stepTiming('step5-localize-start', { jobs: clean.length });
     console.log(`\n🌐 Running AI localization for ${companyLabel} jobs...`);
     await runDedicatedBaseCrawler({
       root,
@@ -1542,9 +1577,11 @@ export async function runStandardCrawlerPipeline(config) {
       dataJobsPath: DATA_JOBS,
       ...baseCrawlerOpts,
     });
+    stepTiming('step5-localize-end');
   }
 
   // ─── Step 6: Validation ─────────────────────────────────────
+  stepTiming('step6-validation-start');
   // Checks: locale coverage, URL domains, slug format, description quality.
   // Strict mode (default) fails the crawler if validation finds issues.
   const validateOpts = {
@@ -1553,7 +1590,7 @@ export async function runStandardCrawlerPipeline(config) {
     dataJobsPath: DATA_JOBS,
     isTargetJob: isCompanyJob,
     failOnMissingJobsFile: true,
-    failWhenNoJobs: !authoritativeEmptySnapshot && !attributionOnly,
+    failWhenNoJobs: !authoritativeEmptySnapshot && !attributionOnly && !onlySpontaneousLeft,
     noJobsMessage: `No ${companyLabel} jobs found after crawl.`,
     detectSourceLang: (text) => detectLang(text, defaultSourceLang),
     deriveSlug: deriveLocalizedSlug,
@@ -1583,13 +1620,25 @@ export async function runStandardCrawlerPipeline(config) {
   }
 
   // ─── Step 7: Slice + Assemble ───────────────────────────────
+  stepTiming('step7-slice-start');
   // writeJobsCrawlerSlice has a FINAL safety net that strips any
   // previousSlug matching an active slug — defense against all upstream bugs.
   const durationMs = getCrawlerElapsedMs();
   const sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const sliceJobs = [...(Array.isArray(sliceRaw) ? sliceRaw.filter(isCompanyJob) : []), ...attributionHolds];
   const independentlyProvenOmissions = new Set((weisseArenaOmissionProof || []).map(({ job }) => job.url));
-  const removedWithoutDetailProof = diff.removedJobs.filter((job) => !independentlyProvenOmissions.has(job.url));
+  // Removed rows that left only because they are spontaneous entries registered in the
+  // channel: their own proof (spontaneous title + registered). A real drop in the same
+  // run is not covered and stays under the source check, as before.
+  const spontaneousProof = buildSpontaneousHousekeepingProof(
+    diff.removedJobs.filter((job) => !independentlyProvenOmissions.has(job.url)),
+    spontaneous.diverted,
+    sourceBodyMatchKey,
+  );
+  const spontaneousProofUrls = new Set(spontaneousProof.map(({ job }) => job.url));
+  const removedWithoutDetailProof = diff.removedJobs.filter(
+    (job) => !independentlyProvenOmissions.has(job.url) && !spontaneousProofUrls.has(job.url),
+  );
   const thinHousekeepingProof = buildThinSourceHousekeepingProof(
     removedWithoutDetailProof,
     thinSourceJobs,
@@ -1619,6 +1668,7 @@ export async function runStandardCrawlerPipeline(config) {
     ...(thinHousekeepingProof || []),
     ...(sourceFailureHousekeepingProof || []),
     ...retiredSourceProof,
+    ...spontaneousProof,
   ];
   if (retiredSourceProof.length > 0) {
     console.log(
@@ -1637,7 +1687,8 @@ export async function runStandardCrawlerPipeline(config) {
       ? { projectArchiveRow, observedJobs: fetchMetadata.observedJobs }
       : {}),
     ...(housekeepingProof.length > 0 ? { housekeepingProof } : {}),
-    ...(sourceFailureHousekeepingProof || (retiredSourceProof.length > 0 && !retiredSource.coversAll)
+    ...(sourceFailureHousekeepingProof || spontaneousProof.length > 0
+      || (retiredSourceProof.length > 0 && !retiredSource.coversAll)
       ? { verifyUnprovenHousekeeping: true }
       : {}),
     // The source-specific validator has already proven that every attempted
@@ -1667,6 +1718,7 @@ export async function runStandardCrawlerPipeline(config) {
     ...detailDropSummaryFields(counts.detailDrop),
     ...flapSummaryFields(flap),
     ...(partialSnapshotValidated ? { snapshotCoverage: 'partial' } : {}),
+    ...(spontaneous.diverted.length > 0 ? { spontaneousChannels: spontaneous.channels } : {}),
     // Per-run proof, not a per-slug guess: true only when this run's parser
     // returned zero jobs AND the proof held — the runner's own
     // `validateAuthoritativeSnapshot`, or the parser's
@@ -1696,4 +1748,5 @@ export async function runStandardCrawlerPipeline(config) {
 
   // ─── Done ───────────────────────────────────────────────────
   console.log(`\n✅ ${companyLabel} crawler complete. ${sliceJobs.length} jobs.`);
+  stepTiming('pipeline-end', { jobs: sliceJobs.length });
 }

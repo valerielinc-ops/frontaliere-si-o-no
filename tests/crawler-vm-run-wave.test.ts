@@ -28,6 +28,7 @@ import {
   writeLocalDone,
 } from '../infra/crawler-runner/vm/run-wave.mjs';
 import { waveNumericId } from '../infra/crawler-runner/wave-state.mjs';
+import { DUE_SLACK_HOURS } from '../scripts/ci/crawler-wave-plan.mjs';
 
 const IMAGE = `europe-west6-docker.pkg.dev/frontaliere-ticino/crawler/crawler-runner@sha256:${'a'.repeat(64)}`;
 const config = buildConfig({ image: IMAGE });
@@ -142,6 +143,34 @@ describe("stato dell'ondata e ripresa dopo uno spot", () => {
   });
 });
 
+describe('ondata giornaliera completa: retry della stessa notte', () => {
+  const current = { waveId: 'crawler-wave-aaaaa' };
+  const incomplete = { createdAt: '2026-12-15T21:00:22Z', complete: false }; // l'avvio reale e' pochi secondi dopo le 21:00
+
+  it('un retry fino a 8 h dall\'avvio (01:00, 03:00, 05:00Z) riprende la stessa ondata; dopo non apre nulla fuori finestra', () => {
+    for (const hour of ['2026-12-16T01:00:30Z', '2026-12-16T03:00:30Z', '2026-12-16T05:00:00Z']) {
+      expect(decideWave({ now: at(hour), current, currentState: incomplete, config }), hour).toMatchObject({ action: 'resume', waveId: 'crawler-wave-aaaaa' });
+    }
+    expect(decideWave({ now: at('2026-12-16T05:30:00Z'), current, currentState: incomplete, config }).action).toBe('idle');
+  });
+
+  it('il retry non rilancia i gruppi gia\' consegnati: restano in coda solo interrotti e mai partiti, con lo stesso WAVE_ID', () => {
+    const state = newWaveState({ waveId: 'crawler-wave-aaaaa', config: buildConfig({ image: IMAGE }, { groups: ['01', '02', '03', '04'] }), now: at('2026-12-15T21:00:00Z') });
+    state.groups['01'].status = 'done';
+    state.groups['02'].status = 'done';
+    state.groups['03'].status = 'running'; // spot tolto durante il gruppo
+    state.groups['03'].attempts = 1;
+    markInterrupted(state, { maxAttempts: 2 });
+    expect(pendingGroups(state)).toEqual(['03', '04']);
+    expect(pendingGroups(state)).not.toContain('01');
+    expect(pendingGroups(state)).not.toContain('02');
+  });
+
+  it('la slack del piano copre la finestra di ripresa della VM: un gruppo chiuso fino a resumeWithinHours dopo l\'avvio e\' di nuovo dovuto', () => {
+    expect(DUE_SLACK_HOURS).toBeGreaterThanOrEqual(config.resumeWithinHours);
+  });
+});
+
 describe('uscite dei container', () => {
   it("OOM e timeout li segnala l'orchestratore; le uscite del launcher le ha gia' segnalate lui", () => {
     expect(classifyExit({ exitCode: 0 })).toMatchObject({ status: 'done', report: false });
@@ -193,6 +222,21 @@ describe('contratto con crawler-entry.sh', () => {
     const spec = containerSpec({ group: '07', waveId: 'crawler-wave-aaaaa', config, hostWorkDir: '/var/lib/docker/crawler-work/07' });
     expect(spec.HostConfig).toMatchObject({ Binds: ['/var/lib/docker/crawler-work/07:/work'], Memory: 5 * 1024 ** 3, MemorySwap: 5 * 1024 ** 3, Init: true });
     expect(spec.Image).toBe(IMAGE);
+  });
+
+  it('monta la cache di CloakBrowser del disco della VM in ogni gruppo, dietro un interruttore', () => {
+    const base = { group: '07', waveId: 'crawler-wave-aaaaa', hostWorkDir: '/var/lib/docker/crawler-work/07', hostCloakCache: '/var/lib/docker/cloakbrowser-cache' };
+    const on = containerSpec({ ...base, config });
+    expect(on.HostConfig.Binds).toEqual(['/var/lib/docker/crawler-work/07:/work', '/var/lib/docker/cloakbrowser-cache:/root/.cloakbrowser']);
+    // l'interruttore e il percorso assente riportano il comportamento di prima
+    expect(containerSpec({ ...base, config: { ...config, cloakBrowserCache: false } }).HostConfig.Binds).toEqual(['/var/lib/docker/crawler-work/07:/work']);
+    expect(containerSpec({ ...base, hostCloakCache: '', config }).HostConfig.Binds).toEqual(['/var/lib/docker/crawler-work/07:/work']);
+    // la cache sta fuori dalla cartella che boot.sh svuota a ogni avvio
+    expect('/var/lib/docker/cloakbrowser-cache'.startsWith('/var/lib/docker/crawler-work')).toBe(false);
+  });
+
+  it('di default la cache e\' attiva', () => {
+    expect(buildConfig({ image: IMAGE }).cloakBrowserCache).toBe(true);
   });
 });
 

@@ -2,9 +2,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { applyGenerationSummaryAbsence, parseCrawlerGenerationLedger } from '../scripts/check-crawler-health.mjs';
+import { restrictExpectedCrawlers } from '../scripts/ci/crawler-group-launcher.mjs';
 import { createCrawlerGenerationLedgerEntry, finalizeCrawlerGroup, memberCrawlStateDir, readCrawlerGenerationLedger, readMemberCrawlOutcomes, validateCrawlerGenerationLedgerEntry } from '../scripts/crawler-group-generation-finalizer.mjs';
 import { digestDocument, validateGroupTerminalManifest } from '../scripts/lib/crawler-generation-contract.mjs';
+import { CLOUD_RUN_CALLER_REPOSITORY } from '../scripts/lib/crawler-generation-ledger.mjs';
 import { MAX_RECEIPT_BYTES, createCrawlerGenerationReceipt } from '../scripts/lib/crawler-generation-receipt.mjs';
 
 function git(cwd: string, args: string[]) {
@@ -62,6 +65,59 @@ function baseInput(fixture: ReturnType<typeof fixtureRepository>) {
 }
 
 describe('crawler group generation finalizer', () => {
+  it('attests the single selected Cloud Run member and reports no absence for its non-due sibling', () => {
+    const fixture = fixtureRepository();
+    const input = {
+      ...baseInput(fixture),
+      callerRepository: CLOUD_RUN_CALLER_REPOSITORY,
+      callerRunId: '9001',
+    };
+    const roster = [
+      ...input.expectedCrawlers,
+      { crawlerId: 'not-due', primarySlice: 'data/jobs/by-crawler/not-due.json' },
+    ];
+    writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'noop', fixture.initial));
+    const previous = createCrawlerGenerationLedgerEntry(finalizeCrawlerGroup(input));
+    const { expectedCrawlerIds: _ids, digest: _digest, ...previousRecord } = previous;
+    const legacy = { ...previousRecord, schemaVersion: 1 };
+    const ledgerFile = path.join(fixture.work, input.ledgerPath);
+    fs.writeFileSync(ledgerFile, `${JSON.stringify({ ...legacy, digest: digestDocument(legacy) })}\n`);
+
+    const selected = JSON.parse(restrictExpectedCrawlers(JSON.stringify(roster), ['acme']));
+    fs.rmSync(path.join(fixture.receiptsDir, 'acme.json'));
+    writeReceipt(fixture, receiptFor(fixture, [fixture.slice], 'noop', fixture.initial, '9002-2'));
+    const manifest = finalizeCrawlerGroup({
+      ...input,
+      callerRunId: '9002',
+      generationToken: '9002-2',
+      checkedAt: '2026-08-31T12:00:00.000Z',
+      expectedCrawlers: selected,
+    });
+
+    const [older, latest] = readCrawlerGenerationLedger(fixture.work);
+    expect(manifest.valid).toBe(true);
+    expect(older.schemaVersion).toBe(1);
+    expect(latest).toMatchObject({
+      schemaVersion: 2,
+      manifestDigest: manifest.digest,
+      expectedCrawlerIds: ['acme'],
+    });
+    expect(validateCrawlerGenerationLedgerEntry({
+      ...latest,
+      expectedCrawlerIds: ['acme', 'not-due'],
+    }).errors).toContain('digest_mismatch');
+
+    const observations = [
+      { slug: 'acme', generatedAt: '2026-08-31T11:00:00.000Z' },
+      { slug: 'not-due', generatedAt: '2026-08-31T07:00:00.000Z' },
+    ];
+    const ledgerEntries = parseCrawlerGenerationLedger(fs.readFileSync(ledgerFile, 'utf8'));
+    expect(applyGenerationSummaryAbsence(observations, {
+      groups: { '01': roster.map(({ crawlerId }) => crawlerId) },
+      ledgerEntries,
+    })).toEqual({ observations, absent: [] });
+  });
+
   it('preserves the Nestlé slice when a current group-23 sibling has no receipt', () => {
     const fixture = fixtureRepository();
     const workflow = fs.readFileSync(
@@ -393,43 +449,46 @@ describe('crawler group generation finalizer', () => {
       expect(logged.filter((line) => line.includes('remote fetch failed'))).toHaveLength(2);
     });
 
-    it('deepens the fetch until a receipt commit older than the first depth becomes reachable', () => {
+    function finalizeWithFetchTrace(input: ReturnType<typeof baseInput>) {
+      const trace = path.join(path.dirname(input.receiptsDir), 'git-trace.jsonl');
+      vi.stubEnv('GIT_TRACE2_EVENT', trace);
+      try {
+        const manifest = finalizeCrawlerGroup({ ...input, log: () => {} });
+        const fetches = fs.readFileSync(trace, 'utf8').trim().split('\n')
+          .map((line) => JSON.parse(line))
+          .filter((event) => event.event === 'start' && event.argv[1] === 'fetch')
+          .map((event) => event.argv.slice(1));
+        return { manifest, fetches };
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    }
+
+    it('deepens only when the plain fetch leaves the receipt commit unreachable', () => {
       const fixture = fixtureRepository();
       pushedReceipt(fixture);
       pushUnrelatedCommits(fixture, 6);
-      const logged: string[] = [];
+      const shallow = path.join(fixture.root, 'shallow');
+      git(fixture.root, ['clone', '--branch', 'main', '--depth=2', `file://${fixture.remote}`, shallow]);
 
-      const shallowOnly = finalizeCrawlerGroup({
-        ...baseInput(fixture), log: () => {}, remoteFetch: { depths: [2] },
-      });
-      expect(shallowOnly.valid).toBe(false);
-      expect(shallowOnly.reasons).toContain('receipt_commit_not_ancestor');
+      const { manifest, fetches } = finalizeWithFetchTrace({ ...baseInput(fixture), cwd: shallow });
 
-      const manifest = finalizeCrawlerGroup({
-        ...baseInput(fixture),
-        checkedAt: '2026-08-31T08:01:00.000Z',
-        log: (line: string) => logged.push(line),
-        remoteFetch: { depths: [2, 20] },
-      });
-
+      expect(fetches).toEqual([
+        ['fetch', '--no-tags', 'origin', 'main'],
+        ['fetch', '--no-tags', '--depth=400', 'origin', 'main'],
+      ]);
       expect(manifest.valid).toBe(true);
       expect(manifest.reasons).toEqual([]);
-      expect(logged.some((line) => line.includes('depth=2') && line.includes('deepening'))).toBe(true);
-      expect(logged.some((line) => /remote fetch ok depth=20 /.test(line))).toBe(true);
     });
 
-    it('does not deepen when the first fetch already reaches the receipt commits', () => {
+    it('fetches without depth and stops when the receipt is already reachable', () => {
       const fixture = fixtureRepository();
       pushedReceipt(fixture);
-      const logged: string[] = [];
 
-      const manifest = finalizeCrawlerGroup({
-        ...baseInput(fixture), log: (line: string) => logged.push(line), remoteFetch: { depths: [2, 20] },
-      });
+      const { manifest, fetches } = finalizeWithFetchTrace(baseInput(fixture));
 
+      expect(fetches).toEqual([['fetch', '--no-tags', 'origin', 'main']]);
       expect(manifest.valid).toBe(true);
-      expect(logged.filter((line) => line.includes('remote fetch ok'))).toHaveLength(1);
-      expect(logged.some((line) => line.includes('deepening'))).toBe(false);
     });
 
     it('never writes credentials from git stderr or the error text into the log', async () => {

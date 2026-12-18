@@ -28,8 +28,8 @@ Job `crawler-wave`: 25 task, un gruppo per task (`GROUP = CLOUD_RUN_TASK_INDEX +
    `SHARED_DATA_PATHS` / `FIXED_CODE_ROOTS`, non si ignora. Gli elenchi di cartella parziali
    (`RUNNER_PARTIAL_LISTING`) sono informativi.
 3. Remote Config con il token del metadata server (`REMOTE_CONFIG_ACCESS_TOKEN`).
-4. `crawler-wave-plan.mjs`: membri dovuti per fascia (top 100 ogni giorno, 101-300 ogni
-   2, resto ogni 4; almeno uno per gruppo; il gruppo di quarantena esegue tutto).
+4. `crawler-wave-plan.mjs`: membri dovuti (tutti giornalieri dal 17-12: dovuto da 24 h meno 8 h di slack;
+   fasce 2 e 4 solo per override; almeno uno per gruppo; il gruppo di quarantena esegue tutto).
 5. `crawler-group-launcher.mjs run`: esegue i passi del workflow generato (stessi `run:`,
    stessi `env:`), relay spento, e in modo `commit` filtra le slice "solo timestamp"
    (`crawler-wave-diff.mjs`, battito 24 h / 72 h / 5 giorni), poi
@@ -68,6 +68,18 @@ il ledger per token).
 - Credenziali nei log: il `GITHUB_PAT` non entra mai in un argv ne' in un URL di git. `crawler-entry.sh` lo passa come `extraheader` da ambiente (`GIT_CONFIG_COUNT`/`KEY_n`/`VALUE_n`, `crawler_git_auth_env`; `MAIN_PUSH_AUTH_CHANNEL=env` ordina a `scripts/lib/configure-main-push-auth.sh` di non riscrivere `origin`), e ogni file caricato nel bucket (e ogni log del container sulla VM) passa da `redact-secrets.mjs`. `CRAWLER_RUNNER_GIT_TRACE=1` (traccia delle prestazioni di git in `commit-logs/<ondata>/<gruppo>/git-perf.log`) ora e' sicuro, ma va riacceso solo per una diagnosi e rispento dopo.
 
 - Heap di V8: `CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB` (default 4096, tetto = 75% del limite di memoria del container: 6144 su 8 Gi, 12288 su 16 Gi; 6144 se il limite non e' leggibile) entra in `NODE_OPTIONS` come `--max-old-space-size`; senza, in un container da 8 Gi Node parte con ~2 GB e `coop` (gruppo 01) muore con «JavaScript heap out of memory». Il runner di GitHub (16 GB) ha 4 GB di default.
+
+## Classificatore del modello (in ombra)
+`scripts/lib/job-classifier.mjs` chiede al modello decisionale (`functions/src/lib/decisionModel.js`, uso `crawler`) solo
+dove le regole dei crawler non decidono: categoria/livello generici o mancanti, lingua dubbia, titolo con indizio di
+candidatura spontanea, pagina con indizio di chiusura, testo con indizio di residenza o permesso. Spento (`DECISION_USE_CRAWLER`
+assente o `off`) non importa nulla e non tocca un file. Valori di Remote Config, tutti caricati da `scripts/load-rc-env.mjs`
+sia su Actions sia qui: `DECISION_USE_CRAWLER` (`off|shadow|on`), `DECISION_CRAWLER_TASKS` (elenco di `spontaneous,closed,language,category,crossborder`,
+vuoto di default), `DECISION_CRAWLER_MAX_CALLS` (200 per processo), `DECISION_API_ENABLED=1` e `DECISION_API_KEY`. Il codice del modello e
+i suoi due file vicini arrivano nel task dalla chiusura degli import (`crawler-runner-closure.mjs` segue anche gli `import()` letterali).
+In `shadow` scrive su `decision_shadow` con l'account del job (credenziali ambientali) l'URL dell'annuncio, mai il testo; la cache per impronta
+del testo sta nel file della cache AI, che il runner scrive solo in modo `commit`: in `shadow` un annuncio invariato viene richiesto di nuovo a ogni ondata.
+Campione dei disaccordi da leggere a mano: `node scripts/crawler-classifier-samples.mjs` (50 per uso, sola lettura).
 
 ## Segnalazione dei guasti (issue GitHub)
 Decisione del proprietario (15-12-2026): i sistemi di issue reporting dei vecchi workflow restano e le issue vanno su

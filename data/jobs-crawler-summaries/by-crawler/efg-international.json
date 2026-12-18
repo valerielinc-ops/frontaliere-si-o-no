@@ -1,33 +1,34 @@
 {
   "key": "efg-international",
   "label": "EFG",
-  "generatedAt": "2026-12-15T07:23:35.590Z",
-  "total": 23,
-  "newCount": 0,
+  "generatedAt": "2026-12-18T01:50:18.242Z",
+  "total": 24,
+  "newCount": 1,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 23,
-  "durationMs": 16229,
-  "avgDurationMs": 16229,
+  "durationMs": 25968,
+  "avgDurationMs": 25968,
   "durationHistory": [
-    16229
+    25968
   ],
-  "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [
+  "newJobs": [
     {
-      "id": "efg-6413",
-      "slug": "finanza-internship-efg-international-ag-geneve",
+      "id": "efg-6643",
+      "slug": "client-service-officer-independent-asset-manager-efg-zurich",
       "company": "EFG International AG",
-      "title": "Finance Internship",
-      "location": "Geneve",
-      "canton": "GE",
-      "category": "finance",
-      "contract": "temporary",
+      "title": "Client Service Officer - Independent Asset Manager",
+      "location": "Zurich",
+      "canton": "ZH",
+      "category": "admin",
+      "contract": "permanent",
       "currency": "CHF",
       "featured": false,
-      "postedDate": "2026-08-13T15:55:36+00:00",
-      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6413",
+      "datePosted": "2026-12-15T15:34:52+00:00",
+      "postedDate": "2026-12-15T15:34:52+00:00",
+      "postingDateSource": "reported",
+      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6643",
+      "applyUrl": "https://www.efginternational.com/us/about/careers",
       "source": "Oracle HCM API",
       "sourceLang": "en",
       "companyKey": "efg-international",
@@ -35,47 +36,117 @@
       "canonicalContent": {
         "byLocale": {
           "en": {
-            "summary": [
-              "<p><span lang=\"DE\"><strong>General Info</strong></span></p><ul style=\"list-style-type: disc;\"><li><span lang=\"EN-GB\">Department: </span><span lang=\"FR-CH\">CFO</span></li><li><span lang=\"EN-GB\">Work time Percentage: 100%</span></li><li><span lang=\"EN-GB\">Location: Geneva</span></li><li><span lang=\"EN-GB\">Internship - starting asap - minimum duration 6 months with possible extension</span></li></ul><p><span> </span></p><p><span lang=\"IT-CH\"><strong>Our Company</strong></span></p><p><span lang=\"EN-GB\">EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice. </span></p><p><span lang=\"EN-GB\">EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation.</span></p><p><span><strong>Our Purpose and Mission</strong></span></p><p><span lang=\"EN-GB\">Empowering entrepreneurial minds to create value – today and for the future.</span></p><p><span lang=\"EN-GB\"> We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value.</span></p><p><span lang=\"EN-GB\"><strong>Job Description</strong></span></p><p><span>As a Finance intern within ICS FIN, you will gain hands-on exposure to internal controls, risk assessment and finance processes in an international private banking environment. You will support the implementation of the ICS FIN rotation plan, coordinate with international locations, help respond to day-to-day queries, and contribute to reports and documentation used by senior management and committees. This internship offers a practical opportunity to build your understanding of Finance control frameworks while working closely with experienced colleagues across the organisation.</span></p><p><span lang=\"EN-GB\"> </span></p><p><span lang=\"EN-GB\"><strong>Key Responsibilities</strong></span></p><p><i><span>ICS FIN rotation plan and control testing</span></i></p><ul style=\"list-style-type: disc;\"><li><p><span>Support the implementation of the ICS FIN rotation plan and learn how Finance controls are organised, tested and monitored.</span></p></li><li><p><span>Help plan and schedule control testing activities across Finance areas.</span></p></li><li><p><span>Track completed, ongoing and upcoming activities, and prepare clear summaries for the team.</span></p></li></ul><p><i><span lang=\"FR-CH\">International coordination and support desk</span></i></p><ul style=\"list-style-type: disc;\"><li><p><span>Coordinate with international locations and local Finance teams involved in executing ICS FIN controls.</span></p></li><li><p><span>Collect documentation, information and status updates, and follow up on open points.</span></p></li><li><p><span>Act as a first point of contact for routine ICS FIN questions related to processes, tools and documentation.</span></p></li><li><p><span>Guide users using existing procedures and escalate more complex topics when needed.</span></p></li></ul><p><i><span>Reporting, risk assessment and documentation</span></i></p><ul style=\"list-style-type: disc;\"><li><p><span>Contribute to regular and ad hoc ICS FIN reports for senior management and committees.</span></p></li><li><p><span>Help prepare clear reporting material on control execution, findings and remediation status.</span></p></li><li><p><span>Support the annual ICS FIN Risk and Control Self-Assessment process.</span></p></li><li><p><span>Help coordinate timelines, participants, documentation requirements and stakeholder input.</span></p></li><li><p><span lang=\"FR-CH\">Maintain ICS FIN documents, including control descriptions, procedures, guidelines and templates.</span></p></li><li><p><span>Suggest practical improvements to simplify processes, guidance documents and data quality.</span></p></li></ul><p><i><span>Learning, collaboration and ad hoc support</span></i></p><ul style=\"list-style-type: disc;\"><li><p><span>Learn about internal controls, risk assessment, Finance processes and the role of ICS FIN within the Finance function.</span></p></li><li><p><span>Gain practical experience with tools used to document and monitor Finance controls.</span></p></li><li><p><span>Collaborate with colleagues across Finance, Risk, Compliance and Internal Audit.</span></p></li><li><p><span>Support ad hoc activities such as data checks, file organisation, presentations and simple analyses.</span></p></li><li><p><span>Provide organisational support to the ICS FIN team and gain insight into the day-to-day work of a Finance control function.</span></p></li></ul><p><span> </span></p><p><span lang=\"EN-GB\"> <strong>Who we are looking for </strong></span></p><ul style=\"list-style-type: disc;\"><li><p><span>Currently pursuing a Bachelor’s or Master’s degree in Finance, Accounting, Business Administration, Information Systems or a related field.</span></p></li><li><p><span>Curious and analytical, with the ability to structure information and draw clear insights.</span></p></li><li><p><span>Comfortable using office tools, especially spreadsheets and presentations, and eager to strengthen these skills in a Finance environment.</span></p></li><li><p><span>Clear communicator, both in writing and verbally, with the confidence to interact with different stakeholders.</span></p></li><li><p><span>Collaborative and open-minded, with an interest in working across Finance, IT and control-related functions.</span></p></li><li><p><span>Reliable, organised and attentive to detail, with a willingness to take ownership of assigned tasks.</span></p></li><li><p><span>Proactive, motivated and eager to learn in a hands-on, project-driven environment.</span></p></li><li><p><span>Very good command of English and French, both written and spoken.</span></p></li></ul><p><span> </span></p><p><span lang=\"EN-GB\"><strong>Our Values</strong></span></p><ul style=\"list-style-type: disc;\"><li><span lang=\"EN-GB\">Accountability: Taking ownership for tasks and challenges, as well as seeking continuous improvement</span></li><li><span lang=\"EN-GB\">Hands-on: Being proactive to rapidly deliver high-quality results</span></li><li><span lang=\"EN-GB\">Passionate: Being committed and striving for excellence</span></li><li><span lang=\"EN-GB\">Solution-driven: Focusing on client outcomes and treating clients fairly with a risk-aware mindset</span></li><li><span lang=\"EN-GB\">Partnership-oriented: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.</span></li></ul><p><span lang=\"EN-GB\"> </span></p><p><span lang=\"EN-GB\"><strong>Please ensure to attach a cover letter to your CV when filling the application.</strong></span></p><p><span lang=\"EN-GB\">Application</span></p><p><span lang=\"EN-GB\">Should you wish to apply for this position use this link to apply.</span></p><p><span> </span></p>"
+            "summary": [],
+            "responsibilities": [
+              "Support IAM Client Relationship Officers (CROs) in their day-to-day activities.",
+              "Deliver high-quality client service through prompt and professional communication in meetings, by telephone and by email.",
+              "Coordinate account openings, closures and updates, including background searches and the collection of supporting documentation.",
+              "Prepare for and follow up on client meetings, including gathering and checking account documentation and statements.",
+              "Process and monitor authorised client instructions, including securities transactions, payments and foreign exchange transactions, in accordance with applicable procedures.",
+              "Perform administrative and organisational tasks, including supporting client reviews, following up on missing or pending documents.",
+              "Prepare marketing and client materials, including presentations, pitchbooks, investment proposals and portfolio reviews, as appropriate to the service provided.",
+              "Promote the use of paperless account services and e-banking.",
+              "Comply with the Code of Conduct and applicable internal regulations, including those relating to cross-border activities, anti-money laundering, clear and clean desk practices, and absence management."
             ],
-            "responsibilities": [],
-            "requirements": [],
-            "benefits": [],
+            "requirements": [
+              "At least five years’ experience in a financial services firm.",
+              "Experience working with independent asset managers or multi-family offices is an advantage.",
+              "Strong German and English language skills; additional languages are an advantage.",
+              "Ability to work effectively under pressure, meet deadlines and accommodate flexible working hours.",
+              "Good understanding of financial instruments, including equities, bonds, investment funds, structured products and derivatives.",
+              "Experience in structuring credit requests for Lombard lending facilities."
+            ],
+            "benefits": [
+              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement",
+              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results",
+              "<strong>Passionate</strong>: Being committed and striving for excellence",
+              "<strong>Solution-driven</strong>: Focusing on client outcomes and treating clients fairly with a risk-aware mindset",
+              "<strong>Partnership-oriented</strong>: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit."
+            ],
             "process": [],
-            "highlights": [],
-            "keywords": [],
-            "sections": [],
-            "readingMinutes": 4
+            "highlights": [
+              "Support IAM Client Relationship Officers (CROs) in their day-to-day activities.",
+              "Deliver high-quality client service through prompt and professional communication in meetings, by telephone and by email.",
+              "Coordinate account openings, closures and updates, including background searches and the collection of supporting documentation.",
+              "At least five years’ experience in a financial services firm.",
+              "Experience working with independent asset managers or multi-family offices is an advantage.",
+              "Strong German and English language skills; additional languages are an advantage.",
+              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement",
+              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results"
+            ],
+            "keywords": [
+              "At least five years’ experience in a financial services firm.",
+              "Experience working with independent asset managers or multi-family offices is an advantage.",
+              "Strong German and English language skills",
+              "Ability to work effectively under pressure",
+              "Good understanding of financial instruments",
+              "Support IAM Client Relationship Officers (CROs) in their day-to-day activities.",
+              "Deliver high-quality client service through prompt and professional communication in meetings",
+              "Coordinate account openings",
+              "Prepare for and follow up on client meetings"
+            ],
+            "sections": [
+              {
+                "id": "company",
+                "heading": "Our Company",
+                "paragraphs": [
+                  "EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice.",
+                  "EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation."
+                ],
+                "bullets": []
+              },
+              {
+                "id": "company",
+                "heading": "Our Purpose and Mission",
+                "paragraphs": [
+                  "Empowering entrepreneurial minds to create value – today and for the future.",
+                  "We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value.<br><br><strong>Job description</strong>",
+                  "We are looking for a Client Service Officer to support our Independent Asset Manager (IAM) Client Relationship Officers in servicing the client relationships of independent financial intermediaries and asset managers."
+                ],
+                "bullets": []
+              }
+            ],
+            "readingMinutes": 3
           }
         }
       },
-      "crawledAt": "2026-10-15T09:11:41.676Z",
-      "addressLocality": "Geneve",
+      "crawledAt": "2026-12-18T01:50:03.050Z",
+      "addressLocality": "Zurich",
       "addressCountry": "CH",
-      "datePosted": "2026-08-13T15:55:36+00:00",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
-      "addressRegion": "GE",
-      "employmentType": "FULL_TIME",
-      "firstSeenAt": "2026-08-13T21:53:02.806Z",
+      "needsRetranslation": true,
+      "salaryMin": 101500,
+      "salaryMax": 154000,
       "salarySource": "estimated",
-      "applyUrl": "https://www.efginternational.com/us/about/careers",
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6413",
-      "postingDateSource": "reported",
-      "postalCode": "1201",
-      "streetAddress": "Geneve",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-29T09:15:46.920Z",
-      "validThroughSource": "build-clock-fallback",
-      "_qualityScore": 99,
+      "addressRegion": "ZH",
+      "employmentType": "FULL_TIME",
+      "postalCode": "8001",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "EFG International AG",
+        "streetAddress": "Bleicherweg 8",
+        "postalCode": "8001",
+        "addressLocality": "Zurich",
+        "addressRegion": "ZH",
+        "checkedAt": "2026-10-31T20:48:45.577Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Bleicherweg 8",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-16T01:50:03.050Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-18T01:50:03.050Z",
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
+        "richness": 25,
+        "translation": 16,
         "completeness": 25
       }
     }
   ],
+  "updatedJobs": [],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "efg-6613",
@@ -163,7 +234,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.831Z",
+      "crawledAt": "2026-12-18T01:50:03.557Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "salaryMin": 49500,
@@ -174,10 +245,132 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T07:23:30.831Z",
+      "validThrough": "2027-02-25T01:50:03.557Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:24:21.234Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6613",
+      "_qualityScore": 100,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 25,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "id": "efg-6610",
+      "slug": "responsabile-financial-institutions-administration-efg-international-ag-lugano",
+      "company": "EFG International AG",
+      "title": "Head of Financial Institutions Administration",
+      "location": "Lugano",
+      "canton": "TI",
+      "category": "finance",
+      "contract": "permanent",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-01T13:26:24+00:00",
+      "postedDate": "2026-12-01T13:26:24+00:00",
+      "postingDateSource": "reported",
+      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6610",
+      "applyUrl": "https://www.efginternational.com/us/about/careers",
+      "source": "Oracle HCM API",
+      "sourceLang": "en",
+      "companyKey": "efg-international",
+      "companyDomain": "efginternational.com",
+      "canonicalContent": {
+        "byLocale": {
+          "en": {
+            "summary": [
+              "The Head of Financial Institutions Administration leads the administration and onboarding of financial institution counterparties (primarily banks) within the Global Markets & Treasury organisation, acting as the primary point of contact for all administrative and documentation matters with third‑party banks.",
+              "Working independently across a broad spectrum of onboarding, KYCIAML, trading documentation, and client instruction processes, with guidance from senior colleagues on more complex issues.",
+              "Collaborates closely with Global Markets & Treasury, Risk, Legal & Compliance, Operations, Tax Competence Center, Tax Operations, and Data Service Administration to ensure that bank counterparties and banking client accounts are onboarded, maintained, and documented in line with internal policies and external regulations."
+            ],
+            "responsibilities": [
+              "Serve as the main entry point for all general enquiries from third party banks regarding administrative and documentation matters related to their relationship with EFG Bank AG.",
+              "Coordinate the onboarding of banks (including trading counterparties, cash correspondents, and custodians) in line with internal policies and external regulations, ensuring that all required steps and approvals are completed.",
+              "Coordinate and provide timely, accurate, and complete KYCIAML information to third party banks in cooperation with Compliance, ensuring they receive all required details on EFG Bank AG.",
+              "Act as Relationship Manager for existing banking client accounts and process client instructions (such as fund redemptions and securities transfers) in the relevant IT systems, ensuring correct execution and documentation.",
+              "Collect, verify, and organise KYCIAML documentation from third party banks in scope (counterparties and banking clients), ensuring completeness and consistency in close collaboration with Compliance and Tax colleagues.",
+              "Monitor onboarding and KYCIAML review progress and proactively follow up on outstanding items with internal and external stakeholders to ensure timely completion.",
+              "Coordinate trading documentation for bank counterparties, including ISDA Master Agreements, Credit Support Annexes (CSA), FX, repo, securities lending, and other trading related agreements, liaising with Legal, Risk, Tax, and Global Markets & Treasury to support the negotiation process from an administrative perspective.",
+              "Ensure proper version control, execution tracking, and archiving of signed agreements, both electronically and physically, in accordance with internal standards.",
+              "Maintain data quality and accuracy by keeping up to date information on banks’ name changes, addresses, and mergers in the relevant IT systems.",
+              "Contribute to projects enhancing EFG’s banking network, supporting process improvements and efficiency gains in onboarding, documentation, and data management. Support projects aimed at enhancing EFG’s banking network, including initiatives to streamline onboarding workflows, improve documentation processes, and strengthen data quality for financial institution counterparties.",
+              "Participate in cross functional process improvement initiatives involving Global Markets & Treasury, Risk, Legal & Compliance, Operations, Tax Competence",
+              "Center, Tax Operations, and Data Service Administration, providing subject matter input on administrative and documentation requirements for financial institutions."
+            ],
+            "requirements": [
+              "Commercial school qualification. Bachelor’s degree in Finance or a related field is preferred.",
+              "6 or more years of relevant experience in private banking or a comparable financial services environment",
+              "Knowledge of financial institution onboarding, including trading counterparties, cash correspondents and custodians.",
+              "Strong understanding of KYC/AML requirements and documentation standards for banks and banking clients, with the ability to coordinate with Compliance and Tax teams.",
+              "Familiarity with trading documentation frameworks, including ISDA Master Agreements, Credit Support Annexes, FX, repo, securities lending and other trading-related agreements.",
+              "Understanding of internal policies and external regulatory requirements relevant to financial institution relationships.<br>Ability to process client instructions, including fund redemptions and securities transfers, and maintain counterparty data in relevant systems.",
+              "Fluency in English. Italian or German are a plus.",
+              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement",
+              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results",
+              "<strong>Passionate</strong>: Being committed and striving for excellence",
+              "<strong>Solution-driven</strong>: Focusing on client outcomes and treating clients fairly with a risk-aware mindset",
+              "<strong>Partnership-oriented</strong>: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit."
+            ],
+            "benefits": [],
+            "process": [],
+            "highlights": [
+              "Serve as the main entry point for all general enquiries from third party banks regarding administrative and documentation matters related to their relationship with EFG Bank AG.",
+              "Coordinate the onboarding of banks (including trading counterparties, cash correspondents, and custodians) in line with internal policies and external regulations, ensuring that all required steps and approvals are completed.",
+              "Coordinate and provide timely, accurate, and complete KYCIAML information to third party banks in cooperation with Compliance, ensuring they receive all required details on EFG Bank AG.",
+              "Commercial school qualification. Bachelor’s degree in Finance or a related field is preferred.",
+              "6 or more years of relevant experience in private banking or a comparable financial services environment",
+              "Knowledge of financial institution onboarding, including trading counterparties, cash correspondents and custodians."
+            ],
+            "keywords": [
+              "Commercial school qualification. Bachelor’s degree in Finance or a related field is preferred.",
+              "6 or more years of relevant experience in private banking or a comparable financial services environment",
+              "Knowledge of financial institution onboarding",
+              "Strong understanding of KYC/AML requirements and documentation standards for banks and banking clients",
+              "Familiarity with trading documentation frameworks",
+              "Serve as the main entry point for all general enquiries from third party banks regarding administrative and documentation matters related to their relationship with EFG Bank AG.",
+              "Coordinate the onboarding of banks (including trading counterparties",
+              "Coordinate and provide timely",
+              "Act as Relationship Manager for existing banking client accounts and process client instructions (such as fund redemptions and securities transfers) in the relevant IT systems"
+            ],
+            "sections": [
+              {
+                "id": "company",
+                "heading": "Our Company",
+                "paragraphs": [
+                  "EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice. <br>EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation."
+                ],
+                "bullets": []
+              },
+              {
+                "id": "company",
+                "heading": "Our Purpose and Mission",
+                "paragraphs": [
+                  "Empowering entrepreneurial minds to create value – today and for the future.",
+                  "We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value."
+                ],
+                "bullets": []
+              }
+            ],
+            "readingMinutes": 5
+          }
+        }
+      },
+      "crawledAt": "2026-12-18T01:50:03.548Z",
+      "addressLocality": "Lugano",
+      "addressCountry": "CH",
+      "salaryMin": 142000,
+      "salaryMax": 249500,
+      "salarySource": "estimated",
+      "streetAddress": "Via Pretorio 22",
+      "postalCode": "6900",
+      "addressRegion": "TI",
+      "employmentType": "FULL_TIME",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-02T01:50:03.548Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-02T14:58:57.654Z",
       "_qualityScore": 100,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -223,7 +416,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.822Z",
+      "crawledAt": "2026-12-18T01:50:03.537Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 97500,
@@ -234,7 +427,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T07:23:30.822Z",
+      "validThrough": "2027-02-19T01:50:03.537Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-21T21:19:37.019Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6562",
@@ -283,7 +476,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.816Z",
+      "crawledAt": "2026-12-18T01:50:03.528Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 63000,
@@ -294,7 +487,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T07:23:30.816Z",
+      "validThrough": "2027-02-04T01:50:03.528Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-05T21:13:58.262Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6560",
@@ -343,7 +536,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.809Z",
+      "crawledAt": "2026-12-18T01:50:03.520Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 113000,
@@ -365,7 +558,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-14T07:23:30.809Z",
+      "validThrough": "2027-01-17T01:50:03.520Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-10T22:20:59.183Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6550",
@@ -414,7 +607,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.801Z",
+      "crawledAt": "2026-12-18T01:50:03.512Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 174500,
@@ -425,7 +618,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T07:23:30.801Z",
+      "validThrough": "2027-02-02T01:50:03.512Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-03T21:28:28.747Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6549",
@@ -474,7 +667,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.794Z",
+      "crawledAt": "2026-12-18T01:50:03.503Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 104500,
@@ -485,7 +678,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T07:23:30.794Z",
+      "validThrough": "2027-02-02T01:50:03.503Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-03T21:28:28.740Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6548",
@@ -534,7 +727,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.787Z",
+      "crawledAt": "2026-12-18T01:50:03.495Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 63000,
@@ -545,7 +738,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T07:23:30.787Z",
+      "validThrough": "2027-02-12T01:50:03.495Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T09:15:44.873Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6541",
@@ -594,7 +787,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.782Z",
+      "crawledAt": "2026-12-18T01:50:03.488Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 63000,
@@ -605,7 +798,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T07:23:30.782Z",
+      "validThrough": "2027-02-12T01:50:03.488Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T09:15:44.870Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6515",
@@ -654,7 +847,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.777Z",
+      "crawledAt": "2026-12-18T01:50:03.477Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 63000,
@@ -665,7 +858,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T07:23:30.777Z",
+      "validThrough": "2027-02-25T01:50:03.477Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:24:21.211Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6496",
@@ -711,7 +904,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.770Z",
+      "crawledAt": "2026-12-18T01:50:03.457Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "datePosted": "2026-09-14T14:56:06+00:00",
@@ -727,7 +920,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T07:23:30.770Z",
+      "validThrough": "2027-01-17T01:50:03.457Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -853,7 +1046,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.763Z",
+      "crawledAt": "2026-12-18T01:50:03.425Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "datePosted": "2026-09-16T14:22:35+00:00",
@@ -869,8 +1062,142 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6436",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-14T07:23:30.763Z",
+      "validThrough": "2027-01-17T01:50:03.425Z",
       "validThroughSource": "last-observed-window",
+      "_qualityScore": 100,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 25,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "id": "efg-6365",
+      "slug": "consulente-senior-per-la-pianificazione-patrimoniale-efg-international-ag-zurich",
+      "company": "EFG International AG",
+      "title": "Senior Wealth Planner",
+      "location": "Zurich",
+      "canton": "ZH",
+      "category": "finance",
+      "contract": "permanent",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-02T14:24:05+00:00",
+      "postedDate": "2026-12-02T14:24:05+00:00",
+      "postingDateSource": "reported",
+      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6365",
+      "applyUrl": "https://www.efginternational.com/us/about/careers",
+      "source": "Oracle HCM API",
+      "sourceLang": "en",
+      "companyKey": "efg-international",
+      "companyDomain": "efginternational.com",
+      "canonicalContent": {
+        "byLocale": {
+          "en": {
+            "summary": [
+              "The Senior Wealth Planner is the region specific subject matter expert responsible to address (primarily Swiss) but also Austrian, German or Italian clients wealth planning needs and objectives - including relocation to and within Switzerland & Italy, & structuring through Civil & common law solutions, including wills, gifts, usufructs, companies, trust, foundations, Family office, insurance solutions and other constellations."
+            ],
+            "responsibilities": [
+              "Work directly with CROs (Client Relationship Officers), clients and prospects to support clients on their wealth planning related needs.",
+              "In specific support in succession and estate planning, relocation, tax & philanthropic planning as well as corporate restructuring.",
+              "As DACH and Italy subject matter expert, conduct awareness training/discussions with EFG CROs and other internal functions on relevant technical product/market updates relevant to the wealth planning space.",
+              "Work with EFG Wealth Solutions (trustees) to facilitate the establishment of EFG trust structures for clients, when appropriate.",
+              "Work with all relevant parties (internal and external to EFG) to assist in the processing and closure of wealth planning cases with DACH or Italy focus or nexus.",
+              "Develop and maintain strong network of external advisors (Lawyers, Accountants, etc), Insurance brokers and other counterparties with a particular focus on the Swiss market.",
+              "Work closely with the Global Head of Wealth Planning and Regional Head of Wealth Planning on the achievement, monitoring and regularly reporting of financial performance and business development efforts.",
+              "Contribute to content for publications etc generated by Global Wealth Planning team."
+            ],
+            "requirements": [
+              "Proven working experience of at least 10 years within Swiss focused wealth planning (financial planning, tax, inheritance) ideally in a private bank/trust company/ insurance brokerage/law or accounting firm.",
+              "In-depth knowledge, understanding and experience of (a) the uses wealth planning tools from Civil & Common law jurisdictions such as wills, gifts, usufructs, trusts, foundations, Family office and companies and (b) UHNW insurance solutions.",
+              "Swiss qualified lawyer; holding additional qualifications linked to the area of interest (e.g., TEP, LL.M. in tax).",
+              "Sound proven knowledge of the tax, legal & regulatory landscape in Switzerland primary and in above mentioned other locations would be appreciated.",
+              "High client -and service- orientation as well as strong communication skills and stakeholder management skills on all levels.",
+              "Strong organisational skills, structured approach, strict adherence to compliance requirements.",
+              "Committed team player with a good interpersonal skill set.",
+              "Strong ability to cope under pressure, a great level of flexibility combined with a strong motivation and hands-on attitude.",
+              "Strong risk awareness and the willingness to work in an international, fast paced environment.",
+              "Languages: German, English, and any other languages such as Italian would be appreciated."
+            ],
+            "benefits": [
+              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement.",
+              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results.",
+              "<strong>Passionate</strong>: Being committed and striving for excellence",
+              "<strong>Solution-driven</strong>: Focusing on client outcomes and treating clients fairly with a risk-aware mindset.",
+              "<strong>Partnership-oriented</strong>: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.<br>"
+            ],
+            "process": [],
+            "highlights": [
+              "Work directly with CROs (Client Relationship Officers), clients and prospects to support clients on their wealth planning related needs.",
+              "In specific support in succession and estate planning, relocation, tax & philanthropic planning as well as corporate restructuring.",
+              "As DACH and Italy subject matter expert, conduct awareness training/discussions with EFG CROs and other internal functions on relevant technical product/market updates relevant to the wealth planning space.",
+              "Proven working experience of at least 10 years within Swiss focused wealth planning (financial planning, tax, inheritance) ideally in a private bank/trust company/ insurance brokerage/law or accounting firm.",
+              "In-depth knowledge, understanding and experience of (a) the uses wealth planning tools from Civil & Common law jurisdictions such as wills, gifts, usufructs, trusts, foundations, Family office and companies and (b) UHNW insurance solutions.",
+              "Swiss qualified lawyer; holding additional qualifications linked to the area of interest (e.g., TEP, LL.M. in tax).",
+              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement.",
+              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results."
+            ],
+            "keywords": [
+              "Proven working experience of at least 10 years within Swiss focused wealth planning (financial planning",
+              "In-depth knowledge",
+              "Swiss qualified lawyer",
+              "Sound proven knowledge of the tax",
+              "High client -and service- orientation as well as strong communication skills and stakeholder management skills on all levels.",
+              "Work directly with CROs (Client Relationship Officers)",
+              "In specific support in succession and estate planning",
+              "As DACH and Italy subject matter expert",
+              "Work with EFG Wealth Solutions (trustees) to facilitate the establishment of EFG trust structures for clients"
+            ],
+            "sections": [
+              {
+                "id": "company",
+                "heading": "Our Company",
+                "paragraphs": [
+                  "EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice.",
+                  "EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation."
+                ],
+                "bullets": []
+              },
+              {
+                "id": "company",
+                "heading": "Our Purpose and Mission",
+                "paragraphs": [
+                  "Empowering entrepreneurial minds to create value – today and for the future.",
+                  "We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value."
+                ],
+                "bullets": []
+              }
+            ],
+            "readingMinutes": 4
+          }
+        }
+      },
+      "crawledAt": "2026-12-18T01:50:03.273Z",
+      "addressLocality": "Zurich",
+      "addressCountry": "CH",
+      "salaryMin": 189000,
+      "salaryMax": 331500,
+      "salarySource": "estimated",
+      "addressRegion": "ZH",
+      "employmentType": "FULL_TIME",
+      "postalCode": "8001",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "EFG International AG",
+        "streetAddress": "Bleicherweg 8",
+        "postalCode": "8001",
+        "addressLocality": "Zurich",
+        "addressRegion": "ZH",
+        "checkedAt": "2026-10-31T20:48:45.577Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Bleicherweg 8",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-03T01:50:03.273Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-02T14:58:57.635Z",
       "_qualityScore": 100,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -916,7 +1243,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.736Z",
+      "crawledAt": "2026-12-18T01:50:03.257Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 97500,
@@ -927,7 +1254,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T07:23:30.736Z",
+      "validThrough": "2027-02-22T01:50:03.257Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-23T21:17:47.178Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6349",
@@ -976,7 +1303,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.729Z",
+      "crawledAt": "2026-12-18T01:50:03.230Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 85500,
@@ -998,7 +1325,7 @@
         "checkedAt": "2026-10-31T20:48:45.577Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T07:23:30.729Z",
+      "validThrough": "2027-01-18T01:50:03.230Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6221",
       "_qualityScore": 99,
@@ -1113,7 +1440,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.725Z",
+      "crawledAt": "2026-12-18T01:50:03.216Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "datePosted": "2026-01-19T13:28:38+00:00",
@@ -1130,7 +1457,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6066",
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T07:23:30.725Z",
+      "validThrough": "2027-01-17T01:50:03.216Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -1174,7 +1501,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.720Z",
+      "crawledAt": "2026-12-18T01:50:03.196Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "datePosted": "2026-07-20T07:37:07+00:00",
@@ -1191,7 +1518,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6039",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-14T07:23:30.720Z",
+      "validThrough": "2027-01-17T01:50:03.196Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1308,7 +1635,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-15T07:23:30.692Z",
+      "crawledAt": "2026-12-18T01:50:03.080Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "sourceLang": "en",
@@ -1336,264 +1663,8 @@
         "checkedAt": "2026-10-31T20:48:45.577Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-14T07:23:30.692Z",
+      "validThrough": "2027-01-17T01:50:03.080Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 100,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 25,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
-    {
-      "id": "efg-6610",
-      "slug": "responsabile-financial-institutions-administration-efg-international-ag-lugano",
-      "company": "EFG International AG",
-      "title": "Head of Financial Institutions Administration",
-      "location": "Lugano",
-      "canton": "TI",
-      "category": "finance",
-      "contract": "permanent",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-01T13:26:24+00:00",
-      "postedDate": "2026-12-01T13:26:24+00:00",
-      "postingDateSource": "reported",
-      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6610",
-      "applyUrl": "https://www.efginternational.com/us/about/careers",
-      "source": "Oracle HCM API",
-      "sourceLang": "en",
-      "companyKey": "efg-international",
-      "companyDomain": "efginternational.com",
-      "canonicalContent": {
-        "byLocale": {
-          "en": {
-            "summary": [
-              "The Head of Financial Institutions Administration leads the administration and onboarding of financial institution counterparties (primarily banks) within the Global Markets & Treasury organisation, acting as the primary point of contact for all administrative and documentation matters with third‑party banks.",
-              "Working independently across a broad spectrum of onboarding, KYCIAML, trading documentation, and client instruction processes, with guidance from senior colleagues on more complex issues.",
-              "Collaborates closely with Global Markets & Treasury, Risk, Legal & Compliance, Operations, Tax Competence Center, Tax Operations, and Data Service Administration to ensure that bank counterparties and banking client accounts are onboarded, maintained, and documented in line with internal policies and external regulations."
-            ],
-            "responsibilities": [
-              "Serve as the main entry point for all general enquiries from third party banks regarding administrative and documentation matters related to their relationship with EFG Bank AG.",
-              "Coordinate the onboarding of banks (including trading counterparties, cash correspondents, and custodians) in line with internal policies and external regulations, ensuring that all required steps and approvals are completed.",
-              "Coordinate and provide timely, accurate, and complete KYCIAML information to third party banks in cooperation with Compliance, ensuring they receive all required details on EFG Bank AG.",
-              "Act as Relationship Manager for existing banking client accounts and process client instructions (such as fund redemptions and securities transfers) in the relevant IT systems, ensuring correct execution and documentation.",
-              "Collect, verify, and organise KYCIAML documentation from third party banks in scope (counterparties and banking clients), ensuring completeness and consistency in close collaboration with Compliance and Tax colleagues.",
-              "Monitor onboarding and KYCIAML review progress and proactively follow up on outstanding items with internal and external stakeholders to ensure timely completion.",
-              "Coordinate trading documentation for bank counterparties, including ISDA Master Agreements, Credit Support Annexes (CSA), FX, repo, securities lending, and other trading related agreements, liaising with Legal, Risk, Tax, and Global Markets & Treasury to support the negotiation process from an administrative perspective.",
-              "Ensure proper version control, execution tracking, and archiving of signed agreements, both electronically and physically, in accordance with internal standards.",
-              "Maintain data quality and accuracy by keeping up to date information on banks’ name changes, addresses, and mergers in the relevant IT systems.",
-              "Contribute to projects enhancing EFG’s banking network, supporting process improvements and efficiency gains in onboarding, documentation, and data management. Support projects aimed at enhancing EFG’s banking network, including initiatives to streamline onboarding workflows, improve documentation processes, and strengthen data quality for financial institution counterparties.",
-              "Participate in cross functional process improvement initiatives involving Global Markets & Treasury, Risk, Legal & Compliance, Operations, Tax Competence",
-              "Center, Tax Operations, and Data Service Administration, providing subject matter input on administrative and documentation requirements for financial institutions."
-            ],
-            "requirements": [
-              "Commercial school qualification. Bachelor’s degree in Finance or a related field is preferred.",
-              "6 or more years of relevant experience in private banking or a comparable financial services environment",
-              "Knowledge of financial institution onboarding, including trading counterparties, cash correspondents and custodians.",
-              "Strong understanding of KYC/AML requirements and documentation standards for banks and banking clients, with the ability to coordinate with Compliance and Tax teams.",
-              "Familiarity with trading documentation frameworks, including ISDA Master Agreements, Credit Support Annexes, FX, repo, securities lending and other trading-related agreements.",
-              "Understanding of internal policies and external regulatory requirements relevant to financial institution relationships.<br>Ability to process client instructions, including fund redemptions and securities transfers, and maintain counterparty data in relevant systems.",
-              "Fluency in English. Italian or German are a plus.",
-              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement",
-              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results",
-              "<strong>Passionate</strong>: Being committed and striving for excellence",
-              "<strong>Solution-driven</strong>: Focusing on client outcomes and treating clients fairly with a risk-aware mindset",
-              "<strong>Partnership-oriented</strong>: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit."
-            ],
-            "benefits": [],
-            "process": [],
-            "highlights": [
-              "Serve as the main entry point for all general enquiries from third party banks regarding administrative and documentation matters related to their relationship with EFG Bank AG.",
-              "Coordinate the onboarding of banks (including trading counterparties, cash correspondents, and custodians) in line with internal policies and external regulations, ensuring that all required steps and approvals are completed.",
-              "Coordinate and provide timely, accurate, and complete KYCIAML information to third party banks in cooperation with Compliance, ensuring they receive all required details on EFG Bank AG.",
-              "Commercial school qualification. Bachelor’s degree in Finance or a related field is preferred.",
-              "6 or more years of relevant experience in private banking or a comparable financial services environment",
-              "Knowledge of financial institution onboarding, including trading counterparties, cash correspondents and custodians."
-            ],
-            "keywords": [
-              "Commercial school qualification. Bachelor’s degree in Finance or a related field is preferred.",
-              "6 or more years of relevant experience in private banking or a comparable financial services environment",
-              "Knowledge of financial institution onboarding",
-              "Strong understanding of KYC/AML requirements and documentation standards for banks and banking clients",
-              "Familiarity with trading documentation frameworks",
-              "Serve as the main entry point for all general enquiries from third party banks regarding administrative and documentation matters related to their relationship with EFG Bank AG.",
-              "Coordinate the onboarding of banks (including trading counterparties",
-              "Coordinate and provide timely",
-              "Act as Relationship Manager for existing banking client accounts and process client instructions (such as fund redemptions and securities transfers) in the relevant IT systems"
-            ],
-            "sections": [
-              {
-                "id": "company",
-                "heading": "Our Company",
-                "paragraphs": [
-                  "EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice. <br>EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation."
-                ],
-                "bullets": []
-              },
-              {
-                "id": "company",
-                "heading": "Our Purpose and Mission",
-                "paragraphs": [
-                  "Empowering entrepreneurial minds to create value – today and for the future.",
-                  "We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value."
-                ],
-                "bullets": []
-              }
-            ],
-            "readingMinutes": 5
-          }
-        }
-      },
-      "crawledAt": "2026-12-15T07:23:30.685Z",
-      "addressLocality": "Lugano",
-      "addressCountry": "CH",
-      "salaryMin": 142000,
-      "salaryMax": 249500,
-      "salarySource": "estimated",
-      "streetAddress": "Via Pretorio 22",
-      "postalCode": "6900",
-      "addressRegion": "TI",
-      "employmentType": "FULL_TIME",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T07:23:30.685Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:57.654Z",
-      "_qualityScore": 100,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 25,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
-    {
-      "id": "efg-6365",
-      "slug": "consulente-senior-per-la-pianificazione-patrimoniale-efg-international-ag-zurich",
-      "company": "EFG International AG",
-      "title": "Senior Wealth Planner",
-      "location": "Zurich",
-      "canton": "ZH",
-      "category": "finance",
-      "contract": "permanent",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-02T14:24:05+00:00",
-      "postedDate": "2026-12-02T14:24:05+00:00",
-      "postingDateSource": "reported",
-      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6365",
-      "applyUrl": "https://www.efginternational.com/us/about/careers",
-      "source": "Oracle HCM API",
-      "sourceLang": "en",
-      "companyKey": "efg-international",
-      "companyDomain": "efginternational.com",
-      "canonicalContent": {
-        "byLocale": {
-          "en": {
-            "summary": [
-              "The Senior Wealth Planner is the region specific subject matter expert responsible to address (primarily Swiss) but also Austrian, German or Italian clients wealth planning needs and objectives - including relocation to and within Switzerland & Italy, & structuring through Civil & common law solutions, including wills, gifts, usufructs, companies, trust, foundations, Family office, insurance solutions and other constellations."
-            ],
-            "responsibilities": [
-              "Work directly with CROs (Client Relationship Officers), clients and prospects to support clients on their wealth planning related needs.",
-              "In specific support in succession and estate planning, relocation, tax & philanthropic planning as well as corporate restructuring.",
-              "As DACH and Italy subject matter expert, conduct awareness training/discussions with EFG CROs and other internal functions on relevant technical product/market updates relevant to the wealth planning space.",
-              "Work with EFG Wealth Solutions (trustees) to facilitate the establishment of EFG trust structures for clients, when appropriate.",
-              "Work with all relevant parties (internal and external to EFG) to assist in the processing and closure of wealth planning cases with DACH or Italy focus or nexus.",
-              "Develop and maintain strong network of external advisors (Lawyers, Accountants, etc), Insurance brokers and other counterparties with a particular focus on the Swiss market.",
-              "Work closely with the Global Head of Wealth Planning and Regional Head of Wealth Planning on the achievement, monitoring and regularly reporting of financial performance and business development efforts.",
-              "Contribute to content for publications etc generated by Global Wealth Planning team."
-            ],
-            "requirements": [
-              "Proven working experience of at least 10 years within Swiss focused wealth planning (financial planning, tax, inheritance) ideally in a private bank/trust company/ insurance brokerage/law or accounting firm.",
-              "In-depth knowledge, understanding and experience of (a) the uses wealth planning tools from Civil & Common law jurisdictions such as wills, gifts, usufructs, trusts, foundations, Family office and companies and (b) UHNW insurance solutions.",
-              "Swiss qualified lawyer; holding additional qualifications linked to the area of interest (e.g., TEP, LL.M. in tax).",
-              "Sound proven knowledge of the tax, legal & regulatory landscape in Switzerland primary and in above mentioned other locations would be appreciated.",
-              "High client -and service- orientation as well as strong communication skills and stakeholder management skills on all levels.",
-              "Strong organisational skills, structured approach, strict adherence to compliance requirements.",
-              "Committed team player with a good interpersonal skill set.",
-              "Strong ability to cope under pressure, a great level of flexibility combined with a strong motivation and hands-on attitude.",
-              "Strong risk awareness and the willingness to work in an international, fast paced environment.",
-              "Languages: German, English, and any other languages such as Italian would be appreciated."
-            ],
-            "benefits": [
-              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement.",
-              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results.",
-              "<strong>Passionate</strong>: Being committed and striving for excellence",
-              "<strong>Solution-driven</strong>: Focusing on client outcomes and treating clients fairly with a risk-aware mindset.",
-              "<strong>Partnership-oriented</strong>: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.<br>"
-            ],
-            "process": [],
-            "highlights": [
-              "Work directly with CROs (Client Relationship Officers), clients and prospects to support clients on their wealth planning related needs.",
-              "In specific support in succession and estate planning, relocation, tax & philanthropic planning as well as corporate restructuring.",
-              "As DACH and Italy subject matter expert, conduct awareness training/discussions with EFG CROs and other internal functions on relevant technical product/market updates relevant to the wealth planning space.",
-              "Proven working experience of at least 10 years within Swiss focused wealth planning (financial planning, tax, inheritance) ideally in a private bank/trust company/ insurance brokerage/law or accounting firm.",
-              "In-depth knowledge, understanding and experience of (a) the uses wealth planning tools from Civil & Common law jurisdictions such as wills, gifts, usufructs, trusts, foundations, Family office and companies and (b) UHNW insurance solutions.",
-              "Swiss qualified lawyer; holding additional qualifications linked to the area of interest (e.g., TEP, LL.M. in tax).",
-              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement.",
-              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results."
-            ],
-            "keywords": [
-              "Proven working experience of at least 10 years within Swiss focused wealth planning (financial planning",
-              "In-depth knowledge",
-              "Swiss qualified lawyer",
-              "Sound proven knowledge of the tax",
-              "High client -and service- orientation as well as strong communication skills and stakeholder management skills on all levels.",
-              "Work directly with CROs (Client Relationship Officers)",
-              "In specific support in succession and estate planning",
-              "As DACH and Italy subject matter expert",
-              "Work with EFG Wealth Solutions (trustees) to facilitate the establishment of EFG trust structures for clients"
-            ],
-            "sections": [
-              {
-                "id": "company",
-                "heading": "Our Company",
-                "paragraphs": [
-                  "EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice.",
-                  "EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation."
-                ],
-                "bullets": []
-              },
-              {
-                "id": "company",
-                "heading": "Our Purpose and Mission",
-                "paragraphs": [
-                  "Empowering entrepreneurial minds to create value – today and for the future.",
-                  "We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value."
-                ],
-                "bullets": []
-              }
-            ],
-            "readingMinutes": 4
-          }
-        }
-      },
-      "crawledAt": "2026-12-15T07:23:30.642Z",
-      "addressLocality": "Zurich",
-      "addressCountry": "CH",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
-      "salarySource": "estimated",
-      "addressRegion": "ZH",
-      "employmentType": "FULL_TIME",
-      "postalCode": "8001",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "EFG International AG",
-        "streetAddress": "Bleicherweg 8",
-        "postalCode": "8001",
-        "addressLocality": "Zurich",
-        "addressRegion": "ZH",
-        "checkedAt": "2026-10-31T20:48:45.577Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Bleicherweg 8",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T07:23:30.642Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:57.635Z",
       "_qualityScore": 100,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -2051,5 +2122,5 @@
       }
     }
   ],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "063de9f813dc09a54fe30fba8b22eab96f8f0aa0"
 }

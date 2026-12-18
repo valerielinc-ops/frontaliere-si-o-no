@@ -23,6 +23,7 @@ function ledgerEntry(checkedAt: string, group: string, runId: string) {
     digest: `sha256:${'b'.repeat(64)}`,
     valid: true,
     reasons: [],
+    expectedCrawlerIds: ['acme'],
   });
 }
 

@@ -98,13 +98,17 @@ describe('the table of the switches', () => {
     expect([...PLAIN_WORD_RC_KEYS].sort()).toEqual([
       ...keys,
       'APPLICATION_CONTACTS',
-      'DECISION_USE_PORTAL_PAGE',
-      'DECISION_USE_INBOX',
+      'ASSISTED_APPLICATION_FIELD_MEMORY',
+      'ASSISTED_APPLICATION_PRESUBMIT_COMPARE',
+      'ASSISTED_APPLICATION_STYLE_LINT',
+      'DECISION_CRAWLER_TASKS',
       'DECISION_USE_CRAWLER',
-      'TIKTOK_VIDEO_CREATIVE_MODE',
+      'DECISION_USE_INBOX',
+      'DECISION_USE_PORTAL_PAGE',
       'JOB_ALERT_CANDIDATE_INDEX_MODE',
       'JOB_EMAIL_RANKING_IMPRESSIONS_MODE',
       'SOCIAL_EXPLAINER_VOICE_PROVIDER',
+      'TIKTOK_VIDEO_CREATIVE_MODE',
     ].sort());
     for (const key of keys) expect((RC_TO_ENV as Record<string, string[]>)[key], key).toContain(key);
   });

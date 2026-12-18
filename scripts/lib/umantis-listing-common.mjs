@@ -135,18 +135,18 @@ function isInitiativeApplication(title = '') {
  * Only the titles that NAME a spontaneous application become a channel: the
  * `initiativ` / `(a)` heuristics above also drop rows that are not one.
  */
-function isNamedSpontaneousApplication(title = '') {
-  return isSpontaneousApplicationTitle(title)
+function isNamedSpontaneousApplication(title = '', company) {
+  return isSpontaneousApplicationTitle(title, { company })
     || /(^|\b)(initiativbewerbung|spontanbewerbung|blindbewerbung|allgemeine bewerbung)\b/i.test(title);
 }
 
-function noteDroppedInitiative(onSpontaneous, entry) {
-  if (typeof onSpontaneous === 'function' && isNamedSpontaneousApplication(entry.title)) {
+function noteDroppedInitiative(onSpontaneous, entry, company) {
+  if (typeof onSpontaneous === 'function' && isNamedSpontaneousApplication(entry.title, entry.companyValue || company)) {
     onSpontaneous({ id: entry.id, title: entry.title });
   }
 }
 
-function parseNewerUiListing(html, { onSpontaneous } = {}) {
+function parseNewerUiListing(html, { onSpontaneous, company } = {}) {
   const out = [];
   const seen = new Set();
   const rowRx = /<tr\s+class="table-as-list__contentrow[12]"[^>]*>([\s\S]*?)<\/tr>/g;
@@ -156,7 +156,7 @@ function parseNewerUiListing(html, { onSpontaneous } = {}) {
     if (!entry) continue;
     if (seen.has(entry.id)) continue;
     if (isInitiativeApplication(entry.title)) {
-      noteDroppedInitiative(onSpontaneous, entry);
+      noteDroppedInitiative(onSpontaneous, entry, company);
       continue;
     }
     seen.add(entry.id);
@@ -173,7 +173,7 @@ function readOnlineSince(rowHtml = '') {
 
 /* ── Older UI extractor (pipe-separated metadata) ────────── */
 
-function parseOlderUiListing(html, { onSpontaneous } = {}) {
+function parseOlderUiListing(html, { onSpontaneous, company } = {}) {
   const out = [];
   const seen = new Set();
   // Find all Description links + capture surrounding context for metadata
@@ -187,7 +187,7 @@ function parseOlderUiListing(html, { onSpontaneous } = {}) {
     const title = normalizeSpace(decodeEntities(m[2]));
     if (!title || title.length < 3) continue;
     if (isInitiativeApplication(title)) {
-      noteDroppedInitiative(onSpontaneous, { id, title });
+      noteDroppedInitiative(onSpontaneous, { id, title }, company);
       continue;
     }
 
@@ -309,7 +309,7 @@ export function extractUmantisNextPageQuery(html = '') {
 export async function collectUmantisListingPages(firstHtml, listingUrl, fetchPage, opts = {}) {
   const maxPages = opts.maxPages ?? UMANTIS_MAX_LISTING_PAGES;
   const delayMs = opts.delayMs ?? 250;
-  const first = parseUmantisListing(firstHtml, { onSpontaneous: opts.onSpontaneous });
+  const first = parseUmantisListing(firstHtml, opts);
   const entries = [...first.entries];
   const seen = new Set(entries.map((entry) => entry.id));
   let pages = 1;
@@ -324,7 +324,7 @@ export async function collectUmantisListingPages(firstHtml, listingUrl, fetchPag
       console.warn(`  ⚠️  Umantis listing page ${pages + 1} fetch failed: ${err?.message || err}`);
       break;
     }
-    const { entries: pageEntries } = parseUmantisListing(html, { onSpontaneous: opts.onSpontaneous });
+    const { entries: pageEntries } = parseUmantisListing(html, opts);
     let added = 0;
     for (const entry of pageEntries) {
       if (seen.has(entry.id)) continue;
@@ -856,6 +856,7 @@ export function createUmantisListingParser(config) {
 
     const html = await fetchHtml(LISTING_URL);
     const { entries, ui, pages } = await collectUmantisListingPages(html, LISTING_URL, fetchHtml, {
+      company: companyName,
       // Dropped from the vacancies as before; kept apart as the employer's own channel.
       onSpontaneous: ({ id, title }) => recordSpontaneousChannel({
         company: companyName,

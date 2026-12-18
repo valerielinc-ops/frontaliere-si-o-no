@@ -1,3 +1,5 @@
+import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
+import { isGenericVacancyTitle } from './prospector/production-title.mjs';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 /**
@@ -19,6 +21,7 @@ import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { sourceLocaleDescription } from './source-locale-description.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
+const CASALE_COMPANY_NAME = 'Casale SA';
 const CASALE_RECRUITEE_DOMAIN = 'casale.recruitee.com';
 const CASALE_CAREERS_DOMAIN = 'recruit.casale.ch';
 const DETAIL_URL_BASE = `https://${CASALE_CAREERS_DOMAIN}/o`;
@@ -163,12 +166,8 @@ export function isCasaleSwissOffer(offer = {}) {
 const GENERIC_OFFER_PATTERNS = [
   /\bwork\s+with\s+us\b/i,
   /\bjoin\s+(?:our\s+)?team\b/i,
-  /\bspontaneous\s+application\b/i,
   /\bopen\s+application\b/i,
-  /\bcandidatura\s+spontanea\b/i,
-  /\bcandidature\s+spontan[eé]es?\b/i,
   /\bpostuler\s+spontan[eé]ment\b/i,
-  /\binitiativbewerbung\b/i,
   /\boffene\s+bewerbung\b/i,
   /\bneolaureat[io]\b/i,
 ];
@@ -187,7 +186,6 @@ const GENERIC_SLUG_PATTERNS = [
   /offene-bewerbung/i,
   /candidature-spontan/i,
   /neolaureat[io]/i,
-  /talent-pool/i,
 ];
 
 /**
@@ -198,10 +196,10 @@ const GENERIC_SLUG_PATTERNS = [
 export function isGenericOffer(offer = {}) {
   const title = String(offer.title || '').trim();
   if (title.length < 5) return true;
-  if (GENERIC_OFFER_PATTERNS.some((re) => re.test(title))) return true;
+  if (isSpontaneousApplicationTitle(title, { company: CASALE_COMPANY_NAME }) || GENERIC_OFFER_PATTERNS.some((re) => re.test(title))) return true;
   const slug = String(offer.slug || '').trim();
   if (slug && GENERIC_SLUG_PATTERNS.some((re) => re.test(slug))) return true;
-  return false;
+  return /(?:^|-)talent-pool(?:-|$)/i.test(slug) && isGenericVacancyTitle(title);
 }
 
 /**

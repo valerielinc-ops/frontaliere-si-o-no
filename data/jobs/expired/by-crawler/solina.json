@@ -778,7 +778,19 @@
       "pflegehelfer-in-solina-steffisburg-ziegelei-2",
       "nursing-assistant-stiftung-solina-steffisburg-ziegelei-fd3006",
       "pflegehelfer-in-solina-steffisburg-ziegelei-pnahpq",
-      "assistant-infirmier-stiftung-solina-steffisburg-ziegelei-fd3006"
+      "assistant-infirmier-stiftung-solina-steffisburg-ziegelei-fd3006",
+      "carriera-stiftung-solina-steffisburg-kirchbuhl",
+      "assistente-infermieristico-a-stiftung-solina-steffisburg-ziegelei",
+      "ausiliario-a-di-cura-stiftung-solina-steffisburg-ziegelei",
+      "assistente-di-cura-stiftung-solina-steffisburg-ziegelei",
+      "caregivers-stiftung-solina-steffisburg-kirchbuhl",
+      "nursing-assistant-stiftung-solina-steffisburg-ziegelei-d71a97",
+      "care-assistant-stiftung-solina-steffisburg-ziegelei",
+      "pflegehelfer-in-solina-steffisburg-ziegelei-oc0ay4",
+      "les-soignants-stiftung-solina-steffisburg-kirchbuhl",
+      "auxiliaire-de-soins-stiftung-solina-steffisburg-ziegelei",
+      "aide-soignant-e-stiftung-solina-steffisburg-ziegelei",
+      "aide-soignant-stiftung-solina-steffisburg-ziegelei"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -796,7 +808,11 @@
         "pflegehelferin-pflegehelfer-srk-solina-steffisburg-ziegelei",
         "assistant-infirmier-srk-stiftung-solina-steffisburg-ziegelei",
         "assistente-infermieristico-stiftung-solina-steffisburg-ziegelei-fd3006",
-        "pflegehelfer-in-solina-steffisburg-ziegelei-2"
+        "pflegehelfer-in-solina-steffisburg-ziegelei-2",
+        "carriera-stiftung-solina-steffisburg-kirchbuhl",
+        "assistente-infermieristico-a-stiftung-solina-steffisburg-ziegelei",
+        "ausiliario-a-di-cura-stiftung-solina-steffisburg-ziegelei",
+        "assistente-di-cura-stiftung-solina-steffisburg-ziegelei"
       ],
       "en": [
         "pflegehelfer-in-solina-steffisburg-kirchbuhl",
@@ -807,13 +823,17 @@
         "care-expert-in-stiftung-solina-steffisburg-ziegelei",
         "pflegeexpert-in-solina-steffisburg-ziegelei",
         "nursing-assistant-srk-stiftung-solina-steffisburg-ziegelei",
-        "pflegehelferin-pflegehelfer-srk-solina-steffisburg-ziegelei"
+        "pflegehelferin-pflegehelfer-srk-solina-steffisburg-ziegelei",
+        "caregivers-stiftung-solina-steffisburg-kirchbuhl",
+        "nursing-assistant-stiftung-solina-steffisburg-ziegelei-d71a97",
+        "care-assistant-stiftung-solina-steffisburg-ziegelei"
       ],
       "de": [
         "pflegehelfer-in-solina-steffisburg-ziegelei",
         "pflegehelfer-in-solina-steffisburg-ziegelei-pnahpq",
         "pflegeexpert-in-solina-steffisburg-ziegelei",
-        "pflegehelferin-pflegehelfer-srk-solina-steffisburg-ziegelei"
+        "pflegehelferin-pflegehelfer-srk-solina-steffisburg-ziegelei",
+        "pflegehelfer-in-solina-steffisburg-ziegelei-oc0ay4"
       ],
       "fr": [
         "pflegehelfer-in-solina-steffisburg-kirchbuhl",
@@ -824,7 +844,11 @@
         "expert-en-soins-en-stiftung-solina-steffisburg-ziegelei",
         "pflegeexpert-in-solina-steffisburg-ziegelei",
         "assistant-infirmier-srk-stiftung-solina-steffisburg-ziegelei",
-        "pflegehelferin-pflegehelfer-srk-solina-steffisburg-ziegelei"
+        "pflegehelferin-pflegehelfer-srk-solina-steffisburg-ziegelei",
+        "les-soignants-stiftung-solina-steffisburg-kirchbuhl",
+        "auxiliaire-de-soins-stiftung-solina-steffisburg-ziegelei",
+        "aide-soignant-e-stiftung-solina-steffisburg-ziegelei",
+        "aide-soignant-stiftung-solina-steffisburg-ziegelei"
       ]
     },
     "salaryMin": 85000,
@@ -849,7 +873,29 @@
         "firstSeenAt": "2026-09-19T22:51:42.384Z",
         "title": "Pflegehelfer:in"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "carriera-stiftung-solina-steffisburg-kirchbuhl": "BE",
+        "assistente-infermieristico-a-stiftung-solina-steffisburg-ziegelei": "BE",
+        "ausiliario-a-di-cura-stiftung-solina-steffisburg-ziegelei": "BE",
+        "assistente-di-cura-stiftung-solina-steffisburg-ziegelei": "BE"
+      },
+      "en": {
+        "caregivers-stiftung-solina-steffisburg-kirchbuhl": "BE",
+        "nursing-assistant-stiftung-solina-steffisburg-ziegelei-d71a97": "BE",
+        "care-assistant-stiftung-solina-steffisburg-ziegelei": "BE"
+      },
+      "fr": {
+        "les-soignants-stiftung-solina-steffisburg-kirchbuhl": "BE",
+        "auxiliaire-de-soins-stiftung-solina-steffisburg-ziegelei": "BE",
+        "aide-soignant-e-stiftung-solina-steffisburg-ziegelei": "BE",
+        "aide-soignant-stiftung-solina-steffisburg-ziegelei": "BE"
+      },
+      "de": {
+        "pflegehelfer-in-solina-steffisburg-ziegelei-oc0ay4": "BE"
+      }
+    }
   },
   {
     "slug": "infermiera-salute-professionale-stiftung-solina-spiez",
@@ -1023,7 +1069,9 @@
       "gestione-delle-aree-vive-cadre-stiftung-solina-steffisburg-kirchbuhl",
       "living-area-management-cadre-stiftung-solina-steffisburg-kirchbuhl",
       "wohnbereichsleitung-kader-solina-steffisburg-kirchbuhl",
-      "gestion-de-la-zone-habitable-cadre-stiftung-solina-steffisburg-kirchbuhl"
+      "gestion-de-la-zone-habitable-cadre-stiftung-solina-steffisburg-kirchbuhl",
+      "scala-di-soggiorno-stiftung-solina-steffisburg-kirchbuhl",
+      "wohnbereichsleiter-in-stiftung-solina-steffisburg-kirchbuhl"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1031,12 +1079,14 @@
         "gestione-delle-aree-vive-cadre-stiftung-solina-steffisburg-kirchbuhl",
         "living-area-management-cadre-stiftung-solina-steffisburg-kirchbuhl",
         "wohnbereichsleitung-kader-solina-steffisburg-kirchbuhl",
-        "gestion-de-la-zone-habitable-cadre-stiftung-solina-steffisburg-kirchbuhl"
+        "gestion-de-la-zone-habitable-cadre-stiftung-solina-steffisburg-kirchbuhl",
+        "scala-di-soggiorno-stiftung-solina-steffisburg-kirchbuhl"
       ],
       "en": [
         "wohnbereichsleiter-in-solina-steffisburg-kirchbuhl",
         "living-area-management-cadre-stiftung-solina-steffisburg-kirchbuhl",
-        "wohnbereichsleitung-kader-solina-steffisburg-kirchbuhl"
+        "wohnbereichsleitung-kader-solina-steffisburg-kirchbuhl",
+        "living-area-manager-in-stiftung-solina-steffisburg-kirchbuhl"
       ],
       "de": [
         "wohnbereichsleitung-kader-solina-steffisburg-kirchbuhl"
@@ -1044,7 +1094,8 @@
       "fr": [
         "wohnbereichsleiter-in-solina-steffisburg-kirchbuhl",
         "gestion-de-la-zone-habitable-cadre-stiftung-solina-steffisburg-kirchbuhl",
-        "wohnbereichsleitung-kader-solina-steffisburg-kirchbuhl"
+        "wohnbereichsleitung-kader-solina-steffisburg-kirchbuhl",
+        "wohnbereichsleiter-in-stiftung-solina-steffisburg-kirchbuhl"
       ]
     },
     "salaryMin": 85000,
@@ -1052,7 +1103,18 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.solina.ch/offene-stellen/pflege-betreuung/wohnbereichsleiterin-ez10o2q4",
-    "firstSeenAt": "2026-09-19T22:51:47.394Z"
+    "firstSeenAt": "2026-09-19T22:51:47.394Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "scala-di-soggiorno-stiftung-solina-steffisburg-kirchbuhl": "BE"
+      },
+      "en": {
+        "living-area-manager-in-stiftung-solina-steffisburg-kirchbuhl": "BE"
+      },
+      "fr": {
+        "wohnbereichsleiter-in-stiftung-solina-steffisburg-kirchbuhl": "BE"
+      }
+    }
   },
   {
     "slug": "salute-professionale-stiftung-solina-steffisburg-kirchbuhl",

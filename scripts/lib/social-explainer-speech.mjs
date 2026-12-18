@@ -7,6 +7,8 @@
  * the job and border scripts stay reproducible and testable.
  */
 
+import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
+
 /** Gender/inclusive suffixes: «Operaio/a», «Collaboratore/trice», «Infermiere/i». */
 const SLASH_SUFFIX = /(?<=[\p{L}])\/(?:a|e|i|o|ina|ice|trice|essa|sa|iera|ora|tora)\b/giu;
 /** «(m/f/d)», «(m/w/d)», «(f/m/x)», «(h/f)», «m/w/d», «(all genders)», «(gn)». */
@@ -133,10 +135,42 @@ export function countWords(text) {
 // ───────────────────────── job role: short, neutral, whole words ─────────────────────────
 
 /** Postings that are not a real vacancy: spontaneous applications, talent pools, generic calls. */
-const NOT_A_VACANCY = /\b(?:candidature?\s+spontane\w*|candidatura\s+spontanea|autocandidatur\w*|spontanbewerbung\w*|initiativbewerbung\w*|talent\s*pool|pool\s+di\s+candidat\w*|banca\s+dati\s+candidat\w*|elenco\s+(?:di\s+)?idone\w*|graduatoria)\b/iu;
+const NOT_A_VACANCY = /\b(?:autocandidatur\w*|pool\s+di\s+candidat\w*|banca\s+dati\s+candidat\w*|elenco\s+(?:di\s+)?idone\w*|graduatoria)\b/iu;
 const CONTEST_PREFIX = /^(?:bando\s+di\s+)?concors[oi]\s+(?:generale|pubblico|interno|esterno)?\s*(?:\d{4})?\s*[:\-–—]?\s*/iu;
 const EMPLOYER_TAIL = /\s+(?:presso|per\s+conto\s+di|bei|chez|alla|all['’]|al\s+servizio|dell['’]|del(?:la)?\s+(?:ufficio|dipartimento|servizio|sezione))\b.*$/iu;
 const WORKLOAD_TAIL = /\s*(?:\(?\b\d{1,3}\s*(?:[-–—]\s*\d{1,3}\s*)?%\)?|\b\d{1,3}\s*(?:[-–—]\s*\d{1,3}\s*)?per\s+cento)\s*$/iu;
+
+/**
+ * Words that describe a CONTRACT, a DATE or the ad itself and never a job: with them stripped, a title that has no
+ * word left is not a role («Permanente 2026», «Posto fisso», «Concorso aperto»). One rule for every title, no list of
+ * titles: the test is «what is left once the generic words, the years, the numbers and the place are taken away».
+ */
+export const GENERIC_TITLE_WORDS = Object.freeze(new Set([
+  'permanente', 'permanenti', 'fisso', 'fissa', 'fissi', 'determinato', 'indeterminato', 'temporaneo', 'temporanea', 'stagionale', 'interinale',
+  'tempo', 'pieno', 'parziale', 'part', 'time', 'full', 'urgente', 'subito', 'immediato', 'immediata', 'nuovo', 'nuova', 'nuovi', 'nuove',
+  'offerta', 'offerte', 'posizione', 'posizioni', 'posto', 'posti', 'annuncio', 'annunci', 'lavoro', 'impiego', 'candidatura', 'candidature',
+  'concorso', 'concorsi', 'bando', 'bandi', 'selezione', 'selezioni', 'apertura', 'aperto', 'aperta', 'aperte', 'aperti', 'ricerca', 'ricerchiamo',
+  'cercasi', 'ricercasi', 'cerchiamo', 'assunzione', 'assunzioni', 'generale', 'pubblico', 'pubblica', 'interno', 'interna', 'esterno', 'esterna',
+  'anno', 'annuale', 'ticino', 'svizzera', 'lugano', 'bellinzona', 'locarno', 'mendrisio', 'chiasso', 'giubiasco', 'biasca',
+  'per', 'di', 'a', 'al', 'alla', 'in', 'da', 'del', 'della', 'dei', 'delle', 'e', 'o', 'il', 'la', 'le', 'lo', 'un', 'una', 'uno', 'con', 'su',
+  'mf', 'fm', 'md', 'mfd', 'wmd', 'hf', 'fh', 'sa', 'sagl', 'ag', 'gmbh',
+]));
+
+/**
+ * Does the title name a job? After the generic words, the years, the numbers and the workload are taken away, at least
+ * one word of four letters or more (or an acronym in capitals) must remain: that word is the trade. «Permanente 2026» and «Concorso permanente
+ * 2026» have none; «Docente permanente 2026» has «docente».
+ */
+export function namesAJob(role, place = '') {
+  const placeWords = new Set(String(place ?? '').toLowerCase().split(/[^\p{L}]+/u).filter(Boolean));
+  const words = String(role ?? '').replace(/\b\d+([.,]\d+)?\b|%|\(.*?\)/gu, ' ').split(/[^\p{L}]+/u).filter(Boolean);
+  // a trade is a word of four letters or more, or an acronym of capitals («MRT», «OSS», «WMS»): never a generic word
+  return words.some((w) => {
+    const low = w.toLowerCase();
+    if (GENERIC_TITLE_WORDS.has(low) || placeWords.has(low)) return false;
+    return w.length >= 4 || /^\p{Lu}{2,5}$/u.test(w);
+  });
+}
 
 /** Feminine heads with their masculine pair, and the adjective endings that follow them. */
 const FEMININE_PAIR = Object.freeze({
@@ -164,7 +198,8 @@ function lowerFirst(word, rest) {
  *    («impiegata o impiegato amministrativo»).
  * @returns {{ role: string, neutral: string, masculine: boolean } | null}
  */
-export function shortJobRole(title, { maxWords = 6 } = {}) {
+export function shortJobRole(title, { maxWords = 6, requireTrade = true, company } = {}) {
+  if (isSpontaneousApplicationTitle(title, { company })) return null;
   // the workload («80-100%», «al 60%») is dropped before the percentage is spelled out
   const unloaded = String(title ?? '').replace(/\s*[([]?\s*(?:(?:al|dal)\s+)?\d{1,3}\s*(?:[-–—]\s*\d{1,3}\s*)?%\s*[)\]]?/giu, ' ');
   const base = speakableJobTitle(unloaded, { maxChars: 120, minKeep: 10 });
@@ -179,6 +214,8 @@ export function shortJobRole(title, { maxWords = 6 } = {}) {
   if (words.length > maxWords) words = words.slice(0, maxWords);
   t = dropDanglingWords(words.join(' ')).replace(/[,;:\s-]+$/u, '');
   if (t.length < 4 || NOT_A_VACANCY.test(t)) return null;
+  // «Permanente 2026»: a contract and a year, not a trade — the job is skipped, whoever the employer is
+  if (requireTrade && !namesAJob(t)) return null;
   const parts = t.split(' ');
   const head = parts[0].toLowerCase();
   parts[0] = lowerFirst(parts[0], parts.slice(1));

@@ -21,6 +21,13 @@ export function hookTimes(duration, { until = 8, step = 0.5 } = {}) {
   return t;
 }
 
+/** Valore di --first=: numero > 0 (secondi). Qualunque altra cosa è un errore, non «tutto il video». */
+export function parseFirst(text) {
+  const n = text.trim() === '' ? NaN : Number(text);
+  if (!Number.isFinite(n) || n <= 0) throw new Error(`--first= non valido: «${text}» (secondi, numero maggiore di 0)`);
+  return n;
+}
+
 export async function contactSheet(video, out, { cols = 8, cellW = 216, firstSec = 0 } = {}) {
   const info = await probe(video);
   const fps = info.video.fps || 30;
@@ -34,7 +41,8 @@ export async function contactSheet(video, out, { cols = 8, cellW = 216, firstSec
 
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const argv = process.argv.slice(2);
-  const first = Number((argv.find((a) => a.startsWith('--first=')) ?? '').slice(8)) || 0;
+  const firstArg = argv.find((a) => a === '--first' || a.startsWith('--first='));
+  const first = firstArg === undefined ? 0 : parseFirst(firstArg.slice(8));
   const [video, out, cols, cellW] = argv.filter((a) => !a.startsWith('--'));
   if (!video || !out) { console.error('uso: contact-sheet.mjs <video.mp4> <mosaico.png> [colonne] [larghezza] [--first=8]'); process.exit(2); }
   contactSheet(video, out, { cols: cols ? Number(cols) : 8, cellW: cellW ? Number(cellW) : 216, firstSec: first }).then((r) => console.log(JSON.stringify(r)));

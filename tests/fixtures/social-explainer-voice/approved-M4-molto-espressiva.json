@@ -1,0 +1,158 @@
+{
+ "note": "Campione approvato dal proprietario: M4 «molto espressiva» (mix M4 55% + M1 45%, 12 passi, 6 prese per frase, accento +3.5 dB sui numeri chiave, PSOLA/Praat 1.25 sul montaggio). Generato in Python (supertonic 1.3.1, onnxruntime 1.32) con numpy RandomState(seed).",
+ "steps": 12,
+ "noise": 1.0,
+ "styleMix": [
+  {
+   "voice": "M4",
+   "weight": 0.55
+  },
+  {
+   "voice": "M1",
+   "weight": 0.45
+  }
+ ],
+ "accentDb": 3.5,
+ "accentRoles": [
+  "key"
+ ],
+ "measuresApproved": {
+  "dur": 30.2,
+  "wpm": 170.8,
+  "f0_sd": 5.4,
+  "f0_rng": 17.28,
+  "f0_med": 123.11,
+  "sim": 0.964,
+  "utmos": 3.698
+ },
+ "units": [
+  {
+   "role": "hook",
+   "text": "Lavori in Ticino e vivi in Italia?",
+   "engineText": "Lavori in Ticino e vivi in Italia?",
+   "speed": 1.62,
+   "seed": 6940,
+   "durSec": 1.12
+  },
+  {
+   "role": "punch",
+   "text": "Allora sei un frontaliere.",
+   "engineText": "Allora sei un frontaliere!",
+   "speed": 1.0,
+   "seed": 64883,
+   "durSec": 1.38
+  },
+  {
+   "role": "q",
+   "text": "Ma vecchio o nuovo?",
+   "engineText": "Ma vecchio o nuovo?",
+   "speed": 1.45,
+   "seed": 33645,
+   "durSec": 1.02
+  },
+  {
+   "role": "lead",
+   "text": "Tutto dipende da una data:",
+   "engineText": "Tutto dipende da una data...",
+   "speed": 1.3,
+   "seed": 88812,
+   "durSec": 1.4
+  },
+  {
+   "role": "key",
+   "text": "il diciassette luglio duemilaventitré.",
+   "engineText": "il diciassette luglio duemilaventitré.",
+   "speed": 1.0,
+   "seed": 36188,
+   "durSec": 2.22
+  },
+  {
+   "role": "body",
+   "text": "Se lavoravi già in Ticino prima di quel giorno,",
+   "engineText": "Se lavoravi già in Ticino prima di quel giorno,",
+   "speed": 1.42,
+   "seed": 43274,
+   "durSec": 2.08
+  },
+  {
+   "role": "body",
+   "text": "paghi le imposte solo in Svizzera.",
+   "engineText": "paghi le imposte solo in Svizzera.",
+   "speed": 1.42,
+   "seed": 74954,
+   "durSec": 1.54
+  },
+  {
+   "role": "lead",
+   "text": "Se hai iniziato dopo, sei un nuovo frontaliere:",
+   "engineText": "Se hai iniziato dopo, sei un nuovo frontaliere:",
+   "speed": 1.3,
+   "seed": 60274,
+   "durSec": 2.66
+  },
+  {
+   "role": "key",
+   "text": "la Svizzera trattiene l'ottanta per cento dell'imposta alla fonte,",
+   "engineText": "la Svizzera trattiene l'ottanta per cento dell'imposta alla fonte,",
+   "speed": 1.0,
+   "seed": 43467,
+   "durSec": 4.04
+  },
+  {
+   "role": "body",
+   "text": "e l'Italia ti tassa a sua volta,",
+   "engineText": "e l'Italia ti tassa a sua volta,",
+   "speed": 1.42,
+   "seed": 40134,
+   "durSec": 1.43
+  },
+  {
+   "role": "body",
+   "text": "scalando quanto hai già pagato.",
+   "engineText": "scalando quanto hai già pagato.",
+   "speed": 1.42,
+   "seed": 96401,
+   "durSec": 1.29
+  },
+  {
+   "role": "lead",
+   "text": "Facciamo il punto:",
+   "engineText": "Facciamo il punto...",
+   "speed": 1.3,
+   "seed": 4859,
+   "durSec": 0.98
+  },
+  {
+   "role": "punch",
+   "text": "vecchio, solo Svizzera.",
+   "engineText": "vecchio, solo Svizzera!",
+   "speed": 1.0,
+   "seed": 70591,
+   "durSec": 1.44
+  },
+  {
+   "role": "punch",
+   "text": "Nuovo, tutti e due.",
+   "engineText": "Nuovo, tutti e due!",
+   "speed": 1.0,
+   "seed": 5778,
+   "durSec": 1.13
+  },
+  {
+   "role": "q",
+   "text": "E tu, vecchio o nuovo?",
+   "engineText": "E tu, vecchio o nuovo?",
+   "speed": 1.45,
+   "seed": 65391,
+   "durSec": 1.01
+  },
+  {
+   "role": "cta",
+   "text": "Scrivilo nei commenti.",
+   "engineText": "Scrivilo nei commenti!",
+   "speed": 1.45,
+   "seed": 10864,
+   "durSec": 1.15
+  }
+ ]
+}

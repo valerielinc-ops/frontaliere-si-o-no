@@ -9,6 +9,7 @@ import { AssistedApplicationDocuments } from '@/components/community/AssistedApp
 import { AssistedApplicationFitNotice } from '@/components/community/AssistedApplicationFitNotice';
 import { AssistedApplicationCvChanges } from '@/components/community/AssistedApplicationCvChanges';
 import { AssistedApplicationKeptDocuments, WordCopyLink } from '@/components/community/AssistedApplicationKeptDocuments';
+import { AssistedApplicationFormPreview, AssistedApplicationGroupHeading, AssistedApplicationQuestionGroups } from '@/components/community/AssistedApplicationQuestionGroups';
 import { AssistedApplicationCompanyContacts } from '@/components/community/AssistedApplicationCompanyContacts';
 import type { DocumentCheck } from '@/services/assistedApplicationDocumentCheck';
 import { localizedQuestionWarning } from '@/services/assistedApplicationQuestionLocalization';
@@ -55,6 +56,14 @@ function formatDeadline(ms: number | null, locale: string): string {
     }).format(new Date(ms));
   } catch {
     return new Date(ms).toISOString();
+  }
+}
+
+function formatSavedDate(ms: number, locale: string): string {
+  try {
+    return new Intl.DateTimeFormat(INTL[locale] || 'it-CH', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Zurich' }).format(new Date(ms));
+  } catch {
+    return new Date(ms).toISOString().slice(0, 10);
   }
 }
 
@@ -173,7 +182,12 @@ function QuestionField({ question, value, onChange, disabled, error, locale, sav
           aria-invalid={error ? true : undefined}
         />
       )}
-      {question.suggestedAnswer && !savedAnswer && showingSuggestion && !question.answeredByPlatform && (
+      {question.answerFromMemory && showingSuggestion && (
+        <span role="note" className="mt-1 block text-xs font-normal text-subtle" data-answer-provenance="memory">
+          {t('jobBoard.assisted.review.answerFromMemory', { date: formatSavedDate(question.answerFromMemory.savedAt, locale) })}
+        </span>
+      )}
+      {question.suggestedAnswer && !savedAnswer && showingSuggestion && !question.answeredByPlatform && !question.answerFromMemory && (
         <span className="mt-1 block text-xs font-normal text-subtle">{t('jobBoard.assisted.review.answerDraftNotice')}</span>
       )}
       {question.answerEvidence?.length && showingSuggestion ? (
@@ -190,6 +204,8 @@ function QuestionField({ question, value, onChange, disabled, error, locale, sav
       )}
       {/* Only facts: the status held today, never a permit to come (the server's options say it). */}
       {question.id === 'work_permit' && <span className="mt-1 block text-xs font-normal text-subtle">{t('jobBoard.assisted.review.permitRule')}</span>}
+      {/* The profile save the page already does: the group «valid for all» says it once for all its questions, here only for the others. */}
+      {question.savesToProfile && question.group !== 'all' && <span className="mt-1 block text-xs font-normal text-subtle">{t('jobBoard.assisted.review.groups.savesToProfile')}</span>}
       {error && <span className="mt-1 block text-xs font-normal text-danger" role="alert">{error}</span>}
     </label>
   );
@@ -702,22 +718,24 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
             onSubmit={(event) => { event.preventDefault(); saveAnswers(); }}
           >
             <h2 className="text-base font-bold text-heading">{t('jobBoard.assisted.review.questionsTitle')}</h2>
-            {data.questions.map((question) => (
-              <QuestionField
-                key={question.id}
-                question={question}
-                locale={pageLocale}
-                value={answers[question.id] || ''}
-                savedAnswer={Boolean(String(data.answers?.[question.id] || '').trim())}
-                onChange={(value) => {
-                  setAnswers((current) => ({ ...current, [question.id]: value }));
-                  setTouched((current) => ({ ...current, [question.id]: true }));
-                  setFieldErrors((current) => ({ ...current, [question.id]: '' }));
-                }}
-                disabled={Boolean(busy)}
-                error={fieldErrors[question.id] || (touched[question.id] ? clientErrors[question.id] : '')}
-              />
-            ))}
+            <AssistedApplicationQuestionGroups
+              questions={data.questions}
+              renderQuestion={(question) => (
+                <QuestionField
+                  question={question}
+                  locale={pageLocale}
+                  value={answers[question.id] || ''}
+                  savedAnswer={Boolean(String(data.answers?.[question.id] || '').trim())}
+                  onChange={(value) => {
+                    setAnswers((current) => ({ ...current, [question.id]: value }));
+                    setTouched((current) => ({ ...current, [question.id]: true }));
+                    setFieldErrors((current) => ({ ...current, [question.id]: '' }));
+                  }}
+                  disabled={Boolean(busy)}
+                  error={fieldErrors[question.id] || (touched[question.id] ? clientErrors[question.id] : '')}
+                />
+              )}
+            />
             <button type="submit" disabled={Boolean(busy)} className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-accent px-4 text-sm font-semibold text-accent hover:bg-accent-subtle disabled:opacity-60">
               {busy === 'answers' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {busy === 'answers' ? t('jobBoard.assisted.review.checkingAnswers') : t('jobBoard.assisted.review.saveAnswers')}
@@ -726,6 +744,11 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
               ? <p className="text-xs text-warning" role="status">{t('jobBoard.assisted.review.answersStillOpen')}</p>
               : <p className="text-xs text-success" role="status">{t('jobBoard.assisted.review.answersSaved')}</p>)}
           </form>
+        )}
+
+        {/* A portal form: the fields and answers as they stand, to check before approving (no screenshot of the portal exists). */}
+        {data && data.state === 'candidate_review' && !data.stale && data.ready && data.job.channel !== 'email' && (
+          <AssistedApplicationFormPreview fields={data.formAnswers || []} questions={data.questions || []} answers={answers} />
         )}
 
         {data && (data.can.uploadDocuments && data.state !== 'candidate_handoff'
@@ -1054,6 +1077,9 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
               <a href={normalizeExternalJobDetailUrl(data.job.applyUrl)} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover">
                 <ExternalLink className="h-4 w-4" aria-hidden="true" /> {t('jobBoard.assisted.review.openPortal')}
               </a>
+            )}
+            {data.formAnswers.some((field) => field.value) && (
+              <AssistedApplicationGroupHeading id="assisted-review-group-portal" title={t('jobBoard.assisted.review.groups.portalTitle')} count={data.formAnswers.filter((field) => field.value).length} />
             )}
             <ol className="space-y-2">
               {data.formAnswers.filter((field) => field.value).map((field, index) => (

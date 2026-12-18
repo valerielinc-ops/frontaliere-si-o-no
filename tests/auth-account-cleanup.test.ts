@@ -392,7 +392,7 @@ describe('cleanupUserDataForDeletedAccount', () => {
     expect(db.store[`job_alert_subscribers/${oldEmail}/delivery_state/first_discovery`]).toBeUndefined();
   });
 
-  it('erases the private assisted-application fit verdicts and their counter with the account', async () => {
+  it('erases the private assisted-application fit verdicts, the postings pasted as links and their counters with the account', async () => {
     const { cleanupUserDataForDeletedAccount } = await import(
       '../functions/src/authAccountCleanup.js'
     );
@@ -400,6 +400,8 @@ describe('cleanupUserDataForDeletedAccount', () => {
       [`assisted_application_fit_checks/${UID}`]: { userId: UID, count: 3 },
       [`assisted_application_fit_checks/${UID}/verdicts/posting-1`]: { userId: UID, status: 'incompatible' },
       [`assisted_application_fit_checks/${UID}/verdicts/posting-2`]: { userId: UID, status: 'compatible' },
+      [`assisted_application_fit_checks/${UID}/external_postings/ext-0123456789abcdef01234567`]: { userId: UID, jobTitle: 'Addetto logistica' },
+      'assisted_application_fit_checks/another-user/external_postings/ext-0123456789abcdef01234567': { userId: 'another-user', jobTitle: 'Altro' },
       'assisted_application_fit_checks/another-user': { userId: 'another-user', count: 1 },
       'assisted_application_fit_checks/another-user/verdicts/posting-1': { userId: 'another-user', status: 'compatible' },
     });
@@ -408,6 +410,7 @@ describe('cleanupUserDataForDeletedAccount', () => {
 
     expect(Object.keys(db.store).filter((key) => key.includes(`assisted_application_fit_checks/${UID}`))).toEqual([]);
     expect(db.store['assisted_application_fit_checks/another-user/verdicts/posting-1']).toBeDefined();
+    expect(db.store['assisted_application_fit_checks/another-user/external_postings/ext-0123456789abcdef01234567']).toBeDefined();
   });
 
   it('erases the saved-card secrets of the account after switching the card off, but not while a charge is still due', async () => {

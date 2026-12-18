@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "id": "paste-link-fr",
+  "language": "fr",
+  "kind": "job",
+  "day": "2026-12-18",
+  "sourceUrl": "https://frontaliereticino.ch/fr/postuler-avec-un-lien/",
+  "sourceLabel": "Postuler avec un lien",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Tu as trouvé une offre d’emploi sur un autre site ?",
+      "show": {
+        "title": "Tu as trouvé une offre d’emploi sur un autre site ?",
+        "motif": "document"
+      }
+    },
+    {
+      "type": "steps",
+      "say": "Colle le lien de l’offre et connecte-toi à ton compte. Nous lisons la page et te montrons le poste, l’entreprise, le lieu et le statut. Vérifie les données, puis paie et envoie ton CV.",
+      "show": {
+        "title": "Comment ça marche",
+        "items": [
+          "Colle le lien",
+          "Vérifie les données",
+          "Paie et envoie ton CV"
+        ]
+      }
+    },
+    {
+      "type": "number",
+      "say": "Tu paies deux euros et quatre-vingt-dix-neuf centimes par lien, en un seul paiement.",
+      "show": {
+        "label": "Par lien",
+        "value": 2.99,
+        "unit": "€",
+        "decimals": 2,
+        "note": "Paiement unique",
+        "spokenValue": "deux euros et quatre-vingt-dix-neuf centimes"
+      }
+    },
+    {
+      "type": "document",
+      "say": "Utilise la page publique d’une seule offre d’emploi en Suisse. Si tu as trouvé le poste sur LinkedIn ou Indeed, colle le lien de l’employeur. Les pages avec plusieurs offres ne conviennent pas.",
+      "show": {
+        "title": "Quels liens utiliser ?",
+        "lines": [
+          "Oui : une seule offre publique en Suisse",
+          "Non : LinkedIn, Indeed ou listes d’offres"
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "say": "Nous préparons ta candidature pour cette offre. Si l’offre ferme avant le début de la candidature, nous te remboursons.",
+      "show": {
+        "title": "Après le paiement",
+        "rows": [
+          {
+            "badge": "✓",
+            "text": "Nous préparons ta candidature"
+          },
+          {
+            "badge": "↩",
+            "text": "Remboursement si l’offre ferme avant"
+          }
+        ]
+      }
+    },
+    {
+      "type": "outro",
+      "say": "Tu as déjà le lien ? Postule avec un lien.",
+      "show": {
+        "question": "Tu as déjà le lien ?",
+        "cta": "Postuler avec un lien"
+      }
+    }
+  ],
+  "caption": "Postuler avec un lien",
+  "hashtags": []
+}

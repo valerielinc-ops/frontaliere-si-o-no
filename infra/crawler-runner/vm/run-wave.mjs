@@ -62,6 +62,9 @@ export const DEFAULT_CONFIG = Object.freeze({
   resumeWithinHours: 8,
   // Dopo un'ondata pianificata nessun'altra parte prima di queste ore (doppio avvio, retry a ondata completa).
   minWaveGapHours: 12,
+  // Cartella del disco della VM con il binario di CloakBrowser (214 MB), montata in ogni gruppo: si scarica una volta per
+  // versione invece che a ogni container (misurato: da 60 s a 2417 s per lo stesso file, vedi containerSpec).
+  cloakBrowserCache: true,
   env: { CRAWLER_RUNNER_MAX_PARALLEL_CAP: '4' },
 });
 
@@ -300,14 +303,22 @@ export function taskEnv({ group, waveId, config, taskCount = GROUP_IDS.length })
 }
 
 /** Corpo di `POST /containers/create` per un gruppo. `Binds` usa il percorso dell'HOST. */
-export function containerSpec({ group, waveId, config, hostWorkDir }) {
+export function containerSpec({ group, waveId, config, hostWorkDir, hostCloakCache = '' }) {
   const limit = memoryBytes(config.memory);
+  const binds = [`${hostWorkDir}:/work`];
+  // CloakBrowser scarica il suo Chromium (214 MB, da cloakbrowser.dev) al primo uso in un container senza cache: un
+  // container per gruppo, quindi a ogni ondata. Misurato sul membro locarno-film-festival, 15 s di crawl: 85 s (16-12
+  // 21:00Z), 777 s (hu2ba) e 2417 s (hu3f0) per lo stesso file; il resto del tempo e' tutto download. La cartella sta sul
+  // disco di docker (eseguibile, a differenza di /mnt/stateful_partition) e sopravvive allo spegnimento della VM; le
+  // installazioni concorrenti di CloakBrowser estraggono in una cartella privata e la rinominano, quindi piu' gruppi
+  // possono condividerla. Contiene binario, marker di versione e la cache di validazione (solo l'hash della chiave).
+  if (hostCloakCache && config.cloakBrowserCache !== false) binds.push(`${hostCloakCache}:/root/.cloakbrowser`);
   return {
     Image: config.image,
     Env: taskEnv({ group, waveId, config }),
     Labels: { 'crawler-vm': '1', 'crawler-wave': waveId, 'crawler-group': group },
     HostConfig: {
-      Binds: [`${hostWorkDir}:/work`],
+      Binds: binds,
       Memory: limit,
       MemorySwap: limit, // niente swap: un OOM deve essere un OOM, come su Cloud Run
       Init: true,
@@ -431,14 +442,14 @@ export function demuxDockerLogs(buffer) {
 // Esecuzione
 // ---------------------------------------------------------------------------
 
-async function runGroup({ group, waveId, config, docker, hostWork, localWork, onStarted, onHeartbeat }) {
+async function runGroup({ group, waveId, config, docker, hostWork, hostCloakCache, localWork, onStarted, onHeartbeat }) {
   const hostWorkDir = path.posix.join(hostWork, group);
   const localWorkDir = path.join(localWork, group);
   fs.rmSync(localWorkDir, { recursive: true, force: true });
   fs.mkdirSync(localWorkDir, { recursive: true });
   const name = `crawler-${waveId}-${group}`;
   await docker.remove(name).catch(() => {});
-  const created = await docker.create(name, containerSpec({ group, waveId, config, hostWorkDir }));
+  const created = await docker.create(name, containerSpec({ group, waveId, config, hostWorkDir, hostCloakCache }));
   const startedAt = Date.now();
   await docker.start(created.Id);
   onStarted?.(created.Id);
@@ -588,6 +599,8 @@ async function runBoot({ env, deps, recorder, startedMs }) {
   const hostState = env.HOST_STATE || stateDir;
   // /mnt/stateful_partition e' noexec su COS: i task lavorano in una cartella eseguibile del disco di docker.
   const hostWork = env.HOST_WORK || path.posix.join(hostState, 'work');
+  // Accanto alla cartella di lavoro (che boot.sh svuota a ogni avvio) ma fuori da essa: sopravvive fra le ondate.
+  const hostCloakCache = env.HOST_CLOAK_CACHE ?? path.posix.join(path.posix.dirname(hostWork), 'cloakbrowser-cache');
   const localWork = env.WORK_ROOT || path.join(stateDir, 'work');
   const gcs = deps.gcs;
   const docker = deps.docker ?? makeDocker();
@@ -667,7 +680,7 @@ async function runBoot({ env, deps, recorder, startedMs }) {
       let result;
       try {
         result = await runGroup({
-          group, waveId, config: effective, docker, hostWork, localWork,
+          group, waveId, config: effective, docker, hostWork, hostCloakCache, localWork,
           onHeartbeat: (text) => gcs.put(`vm/waves/${waveId}/logs/${group}.live.log`, text, 'text/plain').catch(() => {}),
         });
       } catch (error) {

@@ -18,6 +18,9 @@ export const CREATE_ASSISTED_APPLICATION_CHECKOUT_URL = `${FUNCTIONS_BASE}/creat
 /** «Paga dopo»: registers a card (0 € checkout) on an existing order; 5.99 € is charged once the application is sent. */
 export const CREATE_ASSISTED_APPLICATION_CARD_SETUP_URL = `${FUNCTIONS_BASE}/createAssistedApplicationCardSetup`;
 
+/** «Incolla link»: reads the posting of another site a candidate pasted, before the 2.99 € checkout. */
+export const PREVIEW_EXTERNAL_POSTING_URL = `${FUNCTIONS_BASE}/previewExternalPosting`;
+
 /** CV-vs-posting fit analysis of an open paid offer; the checkout only reads its cached verdict. */
 export const CHECK_ASSISTED_APPLICATION_FIT_URL = `${FUNCTIONS_BASE}/checkAssistedApplicationFit`;
 

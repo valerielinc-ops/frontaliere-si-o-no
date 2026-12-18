@@ -2,6 +2,21 @@
  * ATS host/extraction hints adapted from freehire (MIT, Copyright (c) 2026 freehire contributors).
  * This module is pure: it reads only supplied URLs/markup and performs no I/O.
  */
+import { refineRecognition } from './ats-recognize-refine.mjs';
+import {
+  SUCCESS_FACTORS_HOST_RE,
+  successFactorsApplicationRouteCandidate,
+  successFactorsHasUnprovenVacancySelector,
+  successFactorsModuleIdentity,
+} from '../../../../functions/src/lib/successFactorsRouteIdentity.js';
+
+export {
+  SUCCESS_FACTORS_HOST_RE,
+  successFactorsApplicationRouteCandidate,
+  successFactorsHasUnprovenVacancySelector,
+  successFactorsModuleIdentity,
+};
+
 export const ATS_BOARD_HOSTS = Object.freeze([
   {
     "host": "greenhouse.io",
@@ -1118,8 +1133,6 @@ function matchesPostingLink(value, text, job = {}) {
   return title.length >= 8 && normalized(`${url.pathname} ${text}`).includes(title);
 }
 
-export const SUCCESS_FACTORS_HOST_RE = /(?:^|\.)(?:successfactors\.(?:com|eu|localhost)|sapsf\.(?:com|eu)|jobs\.sap\.com)$/i;
-
 function sameHostSearchUrl(pageUrl, job = {}) {
   try {
     const current = new URL(pageUrl);
@@ -1139,7 +1152,13 @@ function sameHostSearchUrl(pageUrl, job = {}) {
 }
 
 /** Detect a supported ATS route or ATS links embedded in a custom careers site. */
-export function recognizeAts({ pageUrl = '', html = '', snapshot = '', job = {} } = {}) {
+export function recognizeAts(input = {}) {
+  const result = recognizeAtsBase(input);
+  const refined = refineRecognition(result, input.pageUrl);
+  return refined ? { ...result, ...refined } : result;
+}
+
+function recognizeAtsBase({ pageUrl = '', html = '', snapshot = '', job = {} } = {}) {
   const links = [...htmlLinks(html), ...absoluteUrls(`${html}\n${snapshot}`).map(href => ({ href, text: '' }))];
   const urlCandidates = [pageUrl, ...links.map(link => link.href)].filter(Boolean);
   let recognized = null;

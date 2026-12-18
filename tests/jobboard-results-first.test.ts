@@ -19,7 +19,8 @@ describe('JobBoard category pages — results-first ordering', () => {
     expect(loadingBlock).not.toContain('if (!companySlugFilter) {');
     expect(loadingBlock).not.toContain('<JobBoardResultsLoader');
     expect(loadingBlock).toContain('if (companySlugFilter) {');
-    expect(loadingBlock).toContain('<JobBoardRailShell isDesktopLg={isDesktopLg}>');
+    // The shell later gained an `adContext` prop (house-ad context): the shell stays the one the board mounts.
+    expect(loadingBlock).toMatch(/<JobBoardRailShell isDesktopLg=\{isDesktopLg\}[^>]*>/);
     expect(source.slice(resolvingStart, resolvingStart + 180)).toMatch(
       /const resultsResolving =\s*\(?\s*\(?\s*jobsLoading\s*\|\|/,
     );
@@ -42,8 +43,11 @@ describe('JobBoard category pages — results-first ordering', () => {
     expect(source).toContain('const loadingInfeedAdSlots = resultsResolving && isUnfilteredListing && loadingCardCount > 0');
     expect(source).toContain('const loadingCardCount = isUnfilteredListing');
     expect(source).toContain('isCanonicalFirstPageListing && jobsLoading && filteredJobs.length === 0');
-    expect(source).toContain('? pageSize');
-    expect(source).toContain(': Math.min(pageSize, filteredJobs.length)');
+    // The reserved count is the canonical first page (the shared latest-jobs limit), `pageSize` elsewhere:
+    // `firstPageCardCount` replaced the bare `pageSize` when the static handoff began to emit that limit.
+    expect(source).toContain('const firstPageCardCount = isCanonicalFirstPageListing ? TI_HUB_LATEST_JOBS_LIMIT : pageSize;');
+    expect(source).toContain('? firstPageCardCount');
+    expect(source).toContain(': Math.min(firstPageCardCount, filteredJobs.length)');
     expect(source).toContain('cards={loadingCardCount}');
     expect(source).toContain('Array.from({ length: loadingCardCount }');
     expect(source).toContain('.filter((position) => position < loadingCardCount)');
@@ -58,7 +62,7 @@ describe('JobBoard category pages — results-first ordering', () => {
 
     expect(loadingCountStart).toBeGreaterThanOrEqual(0);
     expect(loadingCountEnd).toBeGreaterThan(loadingCountStart);
-    expect(loadingCountBlock).toContain('Math.min(pageSize, filteredJobs.length)');
+    expect(loadingCountBlock).toContain('Math.min(firstPageCardCount, filteredJobs.length)');
   });
 
   it('mounts secondary discovery utilities once, after the first three available jobs', () => {

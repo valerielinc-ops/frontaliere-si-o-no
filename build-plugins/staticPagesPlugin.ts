@@ -93,6 +93,7 @@ import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/
 import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey } from './editorialContent';
 import { isSectionPageOwnedPath } from './shared/sectionPageOwnership';
 import { renderSpaTabEditorial, resolveSpaTabStaticPage, spaTabLocaleSeo } from './shared/spaTabStaticContent';
+import { isPasteLinkStaticPage, renderPasteLinkEditorial } from './shared/pasteLinkStaticContent';
 import { renderCorrectionsEditorial } from './shared/correctionsEditorial';
 import { buildCorrezioniSeo } from '../services/seo/seo-correzioni';
 import type { CorrectionsLocale } from '../services/editorialCorrections';
@@ -4227,6 +4228,10 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const spaTabEditorial = spaTabId && (locale === 'it' || locale === 'en' || locale === 'de' || locale === 'fr')
  ? renderSpaTabEditorial(spaTabId, locale)
  : null;
+ // «Candidati con un link»: its own text (price, sign-in, accepted links), never the generic fallback.
+ const pasteLinkEditorial = isPasteLinkStaticPage(sourcePathForContent) && (locale === 'it' || locale === 'en' || locale === 'de' || locale === 'fr')
+ ? renderPasteLinkEditorial(locale)
+ : null;
  const authorEditorial = renderAuthorEditorial(sourcePathForContent, locale as 'it' | 'en' | 'de' | 'fr');
  if (legalPage) {
  editorialBlocks.push(...renderLegalEditorial(legalPage, locale as 'it' | 'en' | 'de' | 'fr'));
@@ -4238,6 +4243,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  editorialBlocks.push(...buildMethodologyEditorial(locale as MethodologyLocale, esc));
  } else if (spaTabEditorial) {
  editorialBlocks.push(...spaTabEditorial);
+ } else if (pasteLinkEditorial) {
+ editorialBlocks.push(...pasteLinkEditorial);
  } else if (sectionKey && SECTION_EDITORIAL[sectionKey]?.[locale]) {
  editorialBlocks.push(...SECTION_EDITORIAL[sectionKey][locale]);
  // SECTION_EDITORIAL short-circuits the `else if` chain that would

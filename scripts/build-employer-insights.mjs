@@ -812,6 +812,12 @@ function ensureCompanyState(states, catalog, companyKey) {
   return state;
 }
 
+function companyEventCoverageStatus(state, coverage) {
+  if (coverage.observed === 0) return 'zero_observed';
+  if (coverage.residualTotal > 0) return state.eventsObserved > 0 ? 'coverage_partial' : 'unknown';
+  return state.eventsObserved > 0 ? 'observed' : 'zero_observed';
+}
+
 function canonicalJobSlug(job) {
   return normalizeText(job.slug) || normalizeText(job.slugByLocale?.it) || [...jobAliases(job)][0] || job.id;
 }
@@ -1153,21 +1159,19 @@ export function buildInsightsDocuments({
   if (!catalog) throw new Error('identity catalog required');
   if (!window?.from || !window?.to) throw new Error('explicit window required');
   assertEmployerInsightsSource(source);
+  if (queryCoverage !== undefined) assertCompleteEventCoverage(queryCoverage);
   const aggregate = aggregateEmployerEvents(eventRows, { catalog, window, source });
   const evidence = Array.isArray(applicationEvidence)
     ? aggregateApplicationEvidence(applicationEvidence, { catalog, window })
     : applicationEvidence || emptyApplicationEvidence();
   const states = aggregate.states;
 
-  // A valid catalog is an observed population when the event query returns
-  // no rows. Keep that state visible as zero_observed instead of conflating it
-  // with a missing company or an unavailable source. A non-empty residual
-  // result remains residual-only, so an ambiguous alias cannot manufacture a
-  // company document.
-  if (aggregate.coverage.observed === 0) {
-    for (const companyKey of catalog.companyNameByKey.keys()) {
-      ensureCompanyState(states, catalog, companyKey);
-    }
+  // Documents represent the complete company catalog, not only the subset
+  // whose events could be attributed. Residual events can belong to any
+  // company, so an un-attributed company remains unknown rather than being
+  // dropped or assigned a false zero.
+  for (const companyKey of catalog.companyNameByKey.keys()) {
+    ensureCompanyState(states, catalog, companyKey);
   }
 
   for (const [jobId, app] of (evidence.byJob instanceof Map ? evidence.byJob.entries() : [])) {
@@ -1239,6 +1243,7 @@ export function buildInsightsDocuments({
       profileTrend,
       coverage: {
         ...aggregate.coverage,
+        companyStatus: companyEventCoverageStatus(state, aggregate.coverage),
         sourceResponse: eventLimits.sourceResponse,
         sourceResponseRows: eventLimits.sourceResponseRows,
         residuals: { ...aggregate.coverage.residuals },
@@ -2725,10 +2730,25 @@ export async function queryEventRows(window, { query: runQuery = hogql, pageSize
 
 /** Do not hand a partial event snapshot to the document builder. */
 export function assertCompleteEventCoverage(coverage) {
+  if (!coverage || typeof coverage !== 'object' || Array.isArray(coverage)) {
+    throw new Error('employer insights event query coverage unavailable');
+  }
   if (coverage?.truncated) {
     throw new Error(
       `employer insights event query truncated (${coverage.rowsReturned ?? 0}/${coverage.totalRows ?? 0} grouped rows)`,
     );
+  }
+  if (coverage.truncated !== false) {
+    throw new Error('employer insights event query completeness is not proven');
+  }
+  const rowsReturned = coverage.rowsReturned;
+  const totalRows = coverage.totalRows;
+  if (!Number.isSafeInteger(rowsReturned) || rowsReturned < 0
+    || !Number.isSafeInteger(totalRows) || totalRows < 0) {
+    throw new Error('employer insights event query row coverage is unavailable');
+  }
+  if (rowsReturned !== totalRows) {
+    throw new Error(`employer insights event query incomplete (${rowsReturned}/${totalRows} grouped rows)`);
   }
 }
 

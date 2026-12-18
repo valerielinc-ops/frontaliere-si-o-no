@@ -216,6 +216,28 @@ it('queues all 53 profiles without running matching and deduplicates the same an
   }
 });
 
+it('does not replace a live worker lease or a terminal result for the same schedule', async () => {
+  const live = {
+    ...profileRecord,
+    proposalRefresh: { scheduledAt: nowMs, attempts: 1, status: 'working', leaseId: 'live', leaseUntil: nowMs + 1 },
+  };
+  const done = {
+    ...profileRecord,
+    proposalRefresh: { scheduledAt: nowMs, attempts: 1, status: 'done' },
+  };
+  const records = new Map([[userId, live], ['done-owner', { ...done, userId: 'done-owner' }]]);
+  const db = proposalRefreshStore(records);
+
+  await expect(queueCandidateApplicationProposals({ db, scheduledAt: nowMs, now: () => nowMs })).resolves.toEqual({ queued: 0, failed: 0 });
+  await expect(queueCandidateApplicationProposals({ db, scheduledAt: nowMs + 1, now: () => nowMs })).resolves.toEqual({ queued: 1, failed: 0 });
+  expect(records.get(userId)).toMatchObject({ proposalRefresh: {
+    scheduledAt: nowMs, attempts: 1, status: 'working', leaseId: 'live', leaseUntil: nowMs + 1,
+  } });
+  expect(records.get('done-owner')).toMatchObject({ proposalRefresh: {
+    scheduledAt: nowMs + 1, attempts: 0, status: 'pending',
+  } });
+});
+
 it('processes a queued profile, keeps the proposal ID across passes and skips disabled email', async () => {
   const records = new Map<string, Record<string, any>>([[userId, profileRecord]]);
   const db = proposalRefreshStore(records);
@@ -256,7 +278,7 @@ it('bounds retries when a profile fails while another profile completes independ
   expect(records.get(userId)).toMatchObject({ proposalRefresh: { attempts: 3, status: 'failed' } });
 });
 
-it('discards a result when a newer pass supersedes the request during matching', async () => {
+it('does not replace an active worker when a new schedule arrives during matching', async () => {
   const records = new Map([[userId, profileRecord]]);
   const db = proposalRefreshStore(records);
   await queueCandidateApplicationProposals({ db, scheduledAt: nowMs });
@@ -264,11 +286,12 @@ it('discards a result when a newer pass supersedes the request during matching',
   await expect(runCandidateApplicationProposal({
     db, userId, scheduledAt: nowMs, fetchIndex: async () => [], deliver,
     select: async () => {
-      await queueCandidateApplicationProposals({ db, scheduledAt: nowMs + 1 });
+      await expect(queueCandidateApplicationProposals({ db, scheduledAt: nowMs + 1 })).resolves.toEqual({ queued: 0, failed: 0 });
       return { scan: null, proposal: { jobId: 'stale', jobUrl: listing('stale').url } };
     },
-  })).resolves.toMatchObject({ status: 'stale' });
-  expect(records.get(userId)).not.toHaveProperty('currentApplicationProposal');
+  })).resolves.toMatchObject({ status: 'done', proposed: true });
+  expect(records.get(userId)).toMatchObject({ proposalRefresh: { scheduledAt: nowMs, status: 'done' } });
+  expect(records.get(userId)?.currentApplicationProposal).toMatchObject({ jobId: 'stale' });
   expect(deliver).not.toHaveBeenCalled();
 });
 

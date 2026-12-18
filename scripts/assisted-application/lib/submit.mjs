@@ -1,4 +1,5 @@
 import { addressContextContract } from '../../../functions/src/lib/addressContextContract.js';
+import { SPONTANEOUS_APPLICATION_KIND, isSpontaneousOrder } from '../../../functions/src/lib/spontaneousApplication.js';
 /**
  * Submit mode of the assisted-application agent (GitHub Actions).
  *
@@ -776,6 +777,8 @@ export async function submitApplication(ctx) {
         // The pages the posting itself names as its way to apply: a generic employer form there (with a position
         // field) is this posting's form (stages.mjs isDesignatedGenericApplicationForm).
         declaredApplyUrls: [...new Set([channel.applyUrl, draft.job?.applyUrl].filter((url) => typeof url === 'string' && url))],
+        // A spontaneous application: the portal checks open the talent pool / unsolicited form for it alone.
+        ...(isSpontaneousOrder(order) ? { applicationKind: SPONTANEOUS_APPLICATION_KIND } : {}),
       };
       let { event, evidence } = await (ctx.portalRunner || submitViaPortal)({
         applyUrl,

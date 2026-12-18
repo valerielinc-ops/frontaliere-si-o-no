@@ -4,7 +4,8 @@
  * Il gate di `github-issue-creator.mjs` conta le occorrenze in una finestra mobile e apre la issue alla N-esima
  * (3). Con la finestra fissa di 48 h, pensata per due ondate al giorno, un membro di fascia 2 (ogni 2 giorni) o 4
  * (ogni 4 giorni) non puo' mai arrivare a 3 occorrenze, e uno di fascia 1 con un'ondata al giorno sta sul bordo.
- * Qui la finestra e' 3 x l'intervallo della fascia (`crawler-wave-tiers.json`), con un minimo di 96 h.
+ * Qui la finestra e' 3 x l'intervallo della fascia (`crawler-wave-tiers.json`), con un minimo di 96 h. Dal 17-12 tutti
+ * i membri sono di fascia 1 (24 h): la finestra e' il minimo, 96 h; 48/96 h restano per gli override.
  *
  * Modulo senza dipendenze dal piano d'ondata: `crawler-wave-plan.mjs` importa il launcher, quindi il launcher non
  * puo' importare il piano. La parita' con `TIER_DEFINITIONS`/`expandTiers`/`tierOf` e' coperta da test.
@@ -19,8 +20,8 @@ export const MIN_GATE_WINDOW_HOURS = 96;
 export const GATE_OCCURRENCES = 3;
 /** Intervallo d'ondata per fascia, in ore (specchio di TIER_DEFINITIONS). */
 export const TIER_INTERVAL_HOURS = Object.freeze({ 1: 24, 2: 48, 4: 96 });
-/** Fascia dei membri che il file non nomina (stessa regola di `tierOf`: 4). */
-export const DEFAULT_TIER = 4;
+/** Fascia dei membri che il file non nomina (stessa regola di `tierOf`: `DEFAULT_TIER` del piano, 1 = giornaliera). */
+export const DEFAULT_TIER = 1;
 
 export function gateWindowHoursForTier(tier) {
   const interval = TIER_INTERVAL_HOURS[tier] ?? TIER_INTERVAL_HOURS[DEFAULT_TIER];

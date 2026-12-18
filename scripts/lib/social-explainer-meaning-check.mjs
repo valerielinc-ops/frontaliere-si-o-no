@@ -107,12 +107,24 @@ export function extractClaims(script) {
 
 // ───────────────────────── asking the model ─────────────────────────
 
+/** «OGGI» and the dates of the article, in the words the reviewer is told to read them in; nothing when unknown. */
+export function whenBlock(when) {
+  if (!when?.today) return '';
+  const lines = [`OGGI (giorno in cui il video esce): ${when.today}`];
+  lines.push(`PUBBLICAZIONE DELL'ARTICOLO: ${when.publishedAt || 'non nota'}`);
+  if (when.updatedAt) lines.push(`ULTIMO AGGIORNAMENTO DELL'ARTICOLO: ${when.updatedAt}`);
+  return `${lines.join('\n')}\n\n`;
+}
+
+/** The reviewer's answer about how current the article is. */
+export const FRESHNESS_VERDICTS = Object.freeze(['attuale', 'superata']);
+
 /**
  * The reviewer sees the source, the three hooks and the numbered claims grouped by scene, each scene with what a
  * viewer hears and reads together: nothing of the writer's work beyond that. A condition said in the same scene
  * counts as said; a condition said in another scene does not.
  */
-export function buildMeaningMessages({ prompt, source, claims, hooks, script = null }) {
+export function buildMeaningMessages({ prompt, source, claims, hooks, script = null, when = null }) {
   const scenes = [...new Set(claims.map((c) => c.scene))];
   const blocks = scenes.map((sceneNo) => {
     const scene = script?.scenes?.[sceneNo - 1];
@@ -125,7 +137,7 @@ export function buildMeaningMessages({ prompt, source, claims, hooks, script = n
   const hookList = hooks.map((h, i) => `[G${i}] ${h}`).join('\n');
   return [
     { role: 'system', content: prompt },
-    { role: 'user', content: `FONTE:\n${source.text}\n\nAFFERMAZIONI DA CONTROLLARE, PER SCENA:\n${blocks.join('\n\n')}\n\nGANCI:\n${hookList}\n\nRispondi con il JSON richiesto.` },
+    { role: 'user', content: `${whenBlock(when)}FONTE:\n${source.text}\n\nAFFERMAZIONI DA CONTROLLARE, PER SCENA:\n${blocks.join('\n\n')}\n\nGANCI:\n${hookList}\n\nRispondi con il JSON richiesto.` },
   ];
 }
 
@@ -144,7 +156,7 @@ export function quoteInSource(quote, sourceText) {
 /**
  * @returns {{ value: { claims: object[], hooks: object[] } }|{ error: string }}
  */
-export function parseMeaningResponse(raw, { claims, hooks }) {
+export function parseMeaningResponse(raw, { claims, hooks, requireFreshness = false }) {
   let data;
   try {
     const text = stripCodeFences(String(raw ?? '')).trim();
@@ -177,7 +189,17 @@ export function parseMeaningResponse(raw, { claims, hooks }) {
   }
   const missingHooks = hooks.map((_, i) => i).filter((i) => !byG.has(i));
   if (missingHooks.length) return { error: `il revisore non ha valutato i ganci ${missingHooks.join(', ')}` };
-  return { value: { claims: claims.map((c) => byN.get(c.n)), hooks: hooks.map((_, i) => byG.get(i)) } };
+  // how current the article is, when the reviewer was told today's date: the answer is then mandatory
+  let freshness = null;
+  const fresh = data?.attualita;
+  if (fresh && typeof fresh === 'object') {
+    const verdict = String(fresh.verdetto ?? '').trim().toLowerCase();
+    if (!FRESHNESS_VERDICTS.includes(verdict)) return { error: 'verdetto non valido per l\'attualità dell\'articolo' };
+    freshness = { verdetto: verdict, motivo: String(fresh.motivo ?? '').slice(0, 300), citazione: String(fresh.citazione ?? '').slice(0, MAX_QUOTE_CHARS) };
+  } else if (requireFreshness) {
+    return { error: 'la risposta del revisore non ha il campo «attualita»' };
+  }
+  return { value: { claims: claims.map((c) => byN.get(c.n)), hooks: hooks.map((_, i) => byG.get(i)), freshness } };
 }
 
 // ───────────────────────── ruling ─────────────────────────

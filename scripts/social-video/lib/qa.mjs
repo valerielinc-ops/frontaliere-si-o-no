@@ -1,6 +1,9 @@
 // Controlli bloccanti del contratto «explainer-v1». Le funzioni di calcolo sono
 // PURE (testabili senza rete né Chrome); i «run*» chiamano ffmpeg/HyperFrames.
-import { transcriptCoverage, normToken, tokenize } from './align.mjs';
+import { transcriptCoverage, normToken, tokenize, similar } from './align.mjs';
+import { matchForms } from './forms-match.mjs';
+import { matchNumbers, numberMentions } from './numbers.mjs';
+import { endsSentence } from './abbreviations.mjs';
 import { CARD } from './scenes.mjs';
 import { detectSilences, grayFrames, isFaststart, measureLoudness, probe } from './media.mjs';
 import { runHyperframes } from './hf.mjs';
@@ -28,10 +31,10 @@ export function checkDuration(sec) {
   return mkCheck('durata', sec >= LIMITS.durationSec.min && sec <= LIMITS.durationSec.max, `${round(sec, 2)} s (ammessi ${LIMITS.durationSec.min}-${LIMITS.durationSec.max})`, { value: sec });
 }
 
-export function checkFormat(info, faststart) {
+export function checkFormat(info, faststart, { width = LIMITS.width, height = LIMITS.height } = {}) {
   const v = info.video ?? {}; const a = info.audio ?? {};
   const errs = [];
-  if (v.width !== LIMITS.width || v.height !== LIMITS.height) errs.push(`risoluzione ${v.width}x${v.height}`);
+  if (v.width !== width || v.height !== height) errs.push(`risoluzione ${v.width}x${v.height}`);
   if (Math.abs((v.fps ?? 0) - LIMITS.fps) > 0.01) errs.push(`fps ${v.fps}`);
   if (v.codec !== 'h264') errs.push(`codec video ${v.codec}`);
   if (v.pixFmt !== 'yuv420p') errs.push(`pix_fmt ${v.pixFmt}`);
@@ -151,11 +154,131 @@ export function checkFlashes(stats) {
   return mkCheck('lampeggi', stats.worstPerSec <= LIMITS.flashesPerSecMax * 2, `massimo ${stats.worstPerSec} salti di luminanza in 1 s (limite ${LIMITS.flashesPerSecMax * 2})`, { worst: stats.worstPerSec });
 }
 
-export function checkTranscription(scriptWordsNorm, transcript) {
-  const t = (transcript ?? []).map((w) => normToken(w.text)).filter(Boolean);
-  const cov = transcriptCoverage(scriptWordsNorm, t);
+/**
+ * Ogni numero è UNA unità, qualunque grafia abbia: «64 mila» = «64.000» = «sessantaquattromila» = «64000».
+ * Le parole attese che compongono un numero si fondono in un'unità (peso = parole fuse: nessuna parola esce dal conteggio);
+ * i numeri trascritti diventano un solo token «#valore». Un numero diverso non corrisponde e abbassa il punteggio.
+ */
+function numberUnits(expected, transcript) {
+  const shown = expected.map((x) => String(x.shown ?? ''));
+  const items = []; const weights = [];
+  const mentions = numberMentions(shown);
+  for (let i = 0; i < expected.length; i++) {
+    const m = mentions.find((x) => x.first === i);
+    if (!m) { items.push(expected[i]); weights.push(1); continue; }
+    const span = expected.slice(m.first, m.last + 1);
+    const first = span.flatMap((it) => it.alts[0] ?? []);
+    const second = span.flatMap((it) => it.alts[1] ?? it.alts[0] ?? []);
+    items.push({ alts: [[`#${m.values[0]}`], first, second].filter((a) => a.length), shown: span.map((it) => it.shown).join(' '), at: span[0].at });
+    weights.push(span.length);
+    i = m.last;
+  }
+  const list = transcript ?? [];
+  const words = list.map((w) => String(w.text));
+  const heard = numberMentions(words, { heard: true });
+  const toks = []; const times = [];
+  const put = (tok, t) => { if (tok) { toks.push(tok); times.push(t); } };
+  for (let i = 0; i < words.length; i++) {
+    const m = heard.find((x) => x.first === i);
+    if (!m) {
+      put(normToken(words[i]), list[i].start);
+      if (/%/u.test(words[i])) { put('per', list[i].start); put('cento', list[i].start); }
+      continue;
+    }
+    put(`#${m.values[0]}`, list[i].start);
+    if (/%/u.test(words.slice(m.first, m.last + 1).join(' '))) { put('per', list[m.last].start); put('cento', list[m.last].start); }
+    i = m.last;
+  }
+  return { items, weights, tokens: toks, times };
+}
+
+/** Posizione: una parola vale solo se ritrovata vicino al punto in cui il copione la dice (secondi), non in un punto qualsiasi. */
+export const WORD_POSITION_TOLERANCE_SEC = 3;
+
+function matchUnits(u) {
+  const near = (i, j) => !(Number.isFinite(u.items[i].at) && Number.isFinite(u.times[j])) || Math.abs(u.items[i].at - u.times[j]) <= WORD_POSITION_TOLERANCE_SEC;
+  // un numero si confronta ESATTO (64.000 ≠ 34.000): la tolleranza di un refuso vale solo per le parole
+  return matchForms(u.items, u.tokens, { eq: (a, b) => (a.startsWith('#') || b.startsWith('#') ? a === b : similar(a, b)), allow: near });
+}
+
+/**
+ * @param {object[]} expected parole attese (forme) oppure norme in stringa (vecchio uso); con `at` (secondi) la parola vale solo vicino a dove è detta
+ * @param {{text:string,start:number,end:number}[]} transcript trascrizione del motore primario
+ * @param {{ second?: {text:string,start:number,end:number}[], engines?: string }} [opts]
+ *   second: trascrizione del secondo motore (secondo parere): una parola è ritrovata se ALMENO UNO dei due motori l'ha sentita nella sua posizione
+ */
+export function checkTranscription(expected, transcript, { second, engines } = {}) {
+  const t = (transcript ?? []).flatMap((w) => (/%/u.test(String(w.text)) ? [normToken(w.text), 'per', 'cento'] : [normToken(w.text)])).filter(Boolean);
+  // parole attese con PIÙ forme valide (mostrata o parlata, anche fusa o spezzata): «SSN» = «esse esse enne», «LAMal» = «la mal»
+  if (expected.length && typeof expected[0] === 'object') {
+    const u = numberUnits(expected, transcript);
+    const m1 = matchUnits(u).matched;
+    const m2 = second ? matchUnits({ ...numberUnits(expected, second) }).matched : null;
+    const matched = m1.map((x, i) => x || (m2 ? m2[i] : false));
+    const total = u.weights.reduce((a, b) => a + b, 0);
+    const cov = (m) => (total ? u.weights.reduce((a, w, i) => a + (m[i] ? w : 0), 0) / total : 1);
+    const ratio = cov(matched);
+    const missed = u.items.filter((_, i) => !matched[i]).map((x) => x.shown ?? x.alts[0].join(' '));
+    const tag = engines ? ` [${engines}]` : '';
+    const parts = m2 ? ` (primo motore ${round(cov(m1) * 100, 1)}%, secondo ${round(cov(m2) * 100, 1)}%, insieme ${round(ratio * 100, 1)}%)` : '';
+    return mkCheck('ritrascrizione', ratio >= LIMITS.asrMinCoverage, `${round(ratio * 100, 1)}% delle parole ritrovate (minimo ${LIMITS.asrMinCoverage * 100}%)${tag}${parts}${missed.length ? `; non ritrovate: ${missed.slice(0, 12).join(', ')}` : ''}`, { coverage: ratio, coveragePrimary: cov(m1), ...(m2 ? { coverageSecond: cov(m2) } : {}), missed });
+  }
+  const cov = transcriptCoverage(expected, t);
   const ratio = typeof cov === 'number' ? cov : cov.coverage ?? cov.ratio ?? 0;
   return mkCheck('ritrascrizione', ratio >= LIMITS.asrMinCoverage, `${round(ratio * 100, 1)}% delle parole ritrovate (minimo ${LIMITS.asrMinCoverage * 100}%)`, { coverage: ratio });
+}
+
+/**
+ * Controllo bloccante SEPARATO dalla soglia del 90%: ogni numero detto del copione deve essere nella trascrizione con lo stesso
+ * valore, qualunque grafia. Un numero mancante o diverso ferma il video, con il valore atteso e quello sentito.
+ * Se manca, la frase che lo contiene viene ritrascritta ISOLATA, una sola volta, prima di bocciare (`retranscribe`).
+ * @param {{ words: {text:string,start:number,end:number}[], transcript: {text:string,start:number,end:number}[], retranscribe?: (clip:{from:number,to:number})=>Promise<{text:string,start:number,end:number}[]> }} a
+ */
+export async function checkSpokenNumbers({ words, transcript, second: secondTranscript, retranscribe }) {
+  const name = 'numeri parlati = copione (trascrizione)';
+  const exp = numberMentions(words.map((w) => w.text)).map((m) => ({ ...m, start: words[m.first].start }));
+  if (!exp.length) return mkCheck(name, true, 'nessun numero detto nel copione', { expected: 0 });
+  const mk = (list, ts) => numberMentions(list.map((w) => w.text), { heard: true, ambiguous: true }).map((m) => ({ ...m, start: list[m.first].start + (ts ?? 0), end: list[m.last].end + (ts ?? 0) }));
+  // secondo parere: i numeri sentiti da ALMENO UNO dei due motori (ordinati nel tempo)
+  const heard = [...mk(transcript ?? []), ...(secondTranscript ? mk(secondTranscript) : [])].sort((a, b) => a.start - b.start || a.first - b.first);
+  const res = matchNumbers(exp, heard);
+  const second = new Map(); // indice atteso → numeri sentiti nella seconda trascrizione
+  let recovered = 0;
+  const bad = res.map((r, i) => (r < 0 ? i : -1)).filter((i) => i >= 0);
+  if (bad.length && retranscribe) {
+    // frasi (fino a . ! ? : ;) che contengono i numeri mancanti: una ritrascrizione isolata per frase, mai di più
+    const sentenceOf = (wi) => {
+      let a = wi; let b = wi;
+      while (a > 0 && !endsSentence(words[a - 1].text)) a--;
+      while (b < words.length - 1 && !endsSentence(words[b].text)) b++;
+      return [a, b];
+    };
+    const groups = new Map();
+    for (const i of bad) { const [a, b] = sentenceOf(exp[i].first); const k = `${a}-${b}`; if (!groups.has(k)) groups.set(k, { a, b, idx: [] }); groups.get(k).idx.push(i); }
+    for (const g of groups.values()) {
+      const from = Math.max(0, words[g.a].start - 0.35); const to = words[g.b].end + 0.35;
+      let again = [];
+      try { again = await retranscribe({ from, to }); } catch { again = []; }
+      const h2 = mk(again, from);
+      const inSentence = exp.map((m, i) => (m.first >= g.a && m.last <= g.b ? i : -1)).filter((i) => i >= 0);
+      const r2 = matchNumbers(inSentence.map((i) => exp[i]), h2);
+      inSentence.forEach((i, k) => { if (res[i] < 0 && r2[k] >= 0) { res[i] = -2; recovered++; } });
+      for (const i of g.idx) second.set(i, h2);
+    }
+  }
+  const near = (list, t) => list.filter((h) => Math.abs(h.start - t) <= 3).sort((x, y) => Math.abs(x.start - t) - Math.abs(y.start - t))[0];
+  const matchedHeard = new Set(res.filter((r) => r >= 0));
+  const failed = [];
+  res.forEach((r, i) => {
+    if (r !== -1) return;
+    const t = words[exp[i].first].start;
+    const pool = (second.get(i) ?? heard.filter((_, j) => !matchedHeard.has(j))).filter((h) => !h.weak);
+    const h = near(pool, t);
+    failed.push({ expected: exp[i].values[0], shown: exp[i].text, at: round(t, 1), heard: h ? h.values[0] : null, heardText: h?.text ?? null });
+  });
+  if (!failed.length) return mkCheck(name, true, `${exp.length} numeri detti ritrovati con lo stesso valore${recovered ? ` (${recovered} dopo una seconda trascrizione della frase)` : ''}`, { expected: exp.length, recovered, failed });
+  const lines = failed.map((f) => `atteso ${f.expected} («${f.shown}», a ${f.at} s), sentito ${f.heard === null ? 'nessun numero' : `${f.heard} («${f.heardText}»)`}`);
+  return mkCheck(name, false, `${failed.length} su ${exp.length} numeri non ritrovati: ${lines.join('; ')}`, { expected: exp.length, recovered, failed });
 }
 
 /** Cadenza dal piano: nessun buco di eventi maggiori oltre `gap` nella zona card (informativo, il blocco è su pixel). */
@@ -177,17 +300,17 @@ export function summarize(checks) {
 /** Il crop della zona card (con un piccolo margine interno) a bassa risoluzione. */
 export const CARD_CROP = { x: CARD.x + 20, y: CARD.y + 20, w: CARD.w - 40, h: CARD.h - 40 };
 
-export async function runVideoChecks(video, { fps = 30 } = {}) {
+export async function runVideoChecks(video, { fps = 30, width = LIMITS.width, height = LIMITS.height, cardRect = CARD } = {}) {
   const info = await probe(video);
   const checks = [];
   checks.push(checkDuration(info.durationSec));
-  checks.push(checkFormat(info, await isFaststart(video)));
+  checks.push(checkFormat(info, await isFaststart(video), { width, height }));
   const loud = await measureLoudness(video);
   checks.push(checkLoudness(loud));
-  const whole = await grayFrames(video, { fps, scale: { w: 54, h: 96 } });
+  const whole = await grayFrames(video, { fps, scale: { w: width > height ? 96 : 54, h: width > height ? 54 : 96 } });
   checks.push(checkUniformFrames(whole, fps));
   checks.push(checkFlashes(flashStats(whole, fps)));
-  const card = await grayFrames(video, { fps: 15, crop: CARD_CROP, scale: { w: 140, h: 128 } });
+  const card = await grayFrames(video, { fps: 15, crop: { ...CARD_CROP, x: cardRect.x + 20, y: cardRect.y + 20 }, scale: { w: 140, h: 128 } });
   // la card compare da ~0,25 s; si misura da lì in poi
   const an = staticAnalysis(card, { fps: 15 });
   checks.push(checkCardStaticity(an));

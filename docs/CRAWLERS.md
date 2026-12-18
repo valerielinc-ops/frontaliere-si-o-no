@@ -289,10 +289,49 @@ drop used to lose is now kept as its own dataset:
 - **Publication**: the same script rebuilds `data/spontaneous-channels.json`, one
   compact record per employer, `active` only, with `evidence` (`page`|`feed`) and
   `lastSeenAt` so the site can decide; no generation timestamp.
-- **Not covered yet**: crawlers that go through `runStandardCrawlerPipeline`
-  (`crawler-template.mjs`) and do not drop the entry themselves publish it as a job and
-  never reach the drop points above (they merge with `mergePreserveLocaleData`, not
-  `mergeAndDeduplicate`).
+- **Standard pipeline** (`runStandardCrawlerPipeline`, `crawler-template.mjs`): the
+  spontaneous entries of a feed that is merged with `mergePreserveLocaleData` are diverted
+  by `divertSpontaneousJobs()` (same module, same `recordSpontaneousJob()` as
+  `mergeAndDeduplicate`). The point is AFTER the merge and BEFORE the first write of the
+  data: `counts.parsed`/`discovered`, the authoritative snapshots and the completeness
+  proofs see the feed as it is. `seenInFeed` is true only for entries the feed of this run
+  carried; a stored row kept by the miss grace is a channel with `lastSeenAt` empty.
+  - A feed made only of spontaneous entries is a successful run with zero vacancies: no
+    `no-jobs-parsed` abort, no localization, `failWhenNoJobs` off, the other stored ads keep
+    the usual miss grace. The summary carries `spontaneousChannels: N` (employers noted
+    this run), only when at least one entry was diverted.
+  - Shrink guard: unchanged. The removed stored rows that are spontaneous AND registered
+    in the channel get their own proof (`reason: spontaneous-application-channel`,
+    `definitive`) through `housekeepingProof`, with `verifyUnprovenHousekeeping: true`, so
+    a real drop in the same run is still probed at the source as before.
+  - Early exits (fetch failed, no jobs parsed, thin source, rewrite of stored rows) happen
+    before the divert point: a stored spontaneous row stays in the slice until a
+    successful round. The removed URLs follow the path of an expired ad (expired archive),
+    no redirect is invented.
+  - An attribution repair (`projectArchiveRow`) is not diverted: it has its own projected
+    archive and proof.
+- **Runners that write the slice themselves** (the ~120 bespoke `update-*-jobs.mjs` that
+  call `writeJobsCrawlerSlice` / `writeJobsCrawlerSliceVerified` without
+  `mergeAndDeduplicate` or `runStandardCrawlerPipeline`): the writer applies the same
+  `divertSpontaneousJobs()` on entrance, so no runner has to be touched and a spontaneous
+  title is never persisted as a vacancy, whoever writes the slice. A caller's array is not
+  modified, and with no spontaneous title in the input nothing changes: a slice already
+  diverted upstream is not annotated twice.
+  - `seenInFeed`: with a declared `observedJobs` only the rows of that fetch count; without
+    it a row in grace (`crawlerMissStreak > 0`) was not seen by this run, every other row
+    was (same convention as the `crawledAt` heartbeat).
+  - Shrink guard: thresholds unchanged. The removed stored rows that are spontaneous AND
+    registered in the channel get the same `spontaneous-application-channel` proof. The
+    direct function accepts a shrink only when that proof names EVERY removed row (a slice
+    that held only spontaneous entries ends with zero vacancies and is a successful round);
+    otherwise it refuses as before and attaches the proof to `err.shrinkGuard`, so the
+    `Verified` wrapper merges it with the caller's own proof and probes the remaining
+    removals at the source (a real drop in the same round is not covered).
+  - Not diverted: an attribution repair (`projectArchiveRow`) and the paid publisher ads
+    (`build-publisher-jobs.mjs` passes `divertSpontaneous: false`: they are the
+    advertiser's listing, not a crawl). The repair-from-source script
+    `regen-parser-fix-slices.mjs` (bitfinex, cseb) fetches the feed like a runner and takes
+    the default.
 - **Delivery contract**: `git-commit-data.sh` commits only the crawler's own sidecar
   (`JOBS_SLICE_FILE`), `crawler-runner-closure.mjs` downloads it for the group
   members, and the shadow output of `crawler-entry.sh` collects it. The assembly

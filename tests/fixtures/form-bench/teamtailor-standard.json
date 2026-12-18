@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "teamtailor-standard",
+  "provider": "teamtailor",
+  "source": "hand-built from the public structure of a standard teamtailor form; no values, no employer",
+  "pageUrl": "https://tenant.teamtailor.com/jobs/<id>-<slug>/applications/new",
+  "fields": [
+    {
+      "kind": "text",
+      "label": "First name",
+      "name": "candidate[first_name]",
+      "required": true,
+      "expect": "identity:firstName"
+    },
+    {
+      "kind": "text",
+      "label": "Last name",
+      "name": "candidate[last_name]",
+      "required": true,
+      "expect": "identity:lastName"
+    },
+    {
+      "kind": "text",
+      "inputType": "email",
+      "label": "Email",
+      "name": "candidate[email]",
+      "required": true,
+      "expect": "identity:email"
+    },
+    {
+      "kind": "text",
+      "inputType": "tel",
+      "label": "Phone",
+      "name": "candidate[phone]",
+      "required": false,
+      "expect": "identity:phone"
+    },
+    {
+      "kind": "file",
+      "label": "Resume",
+      "name": "candidate[resume]",
+      "required": true,
+      "expect": "upload:cv"
+    },
+    {
+      "kind": "textarea",
+      "label": "Cover letter",
+      "name": "candidate[cover_letter]",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "text",
+      "label": "LinkedIn",
+      "name": "candidate[linkedin]",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "checkbox",
+      "label": "I agree that my personal data is processed for the purpose of this recruitment",
+      "name": "candidate[consent]",
+      "required": true,
+      "expect": "check"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "Send application"
+    }
+  ]
+}

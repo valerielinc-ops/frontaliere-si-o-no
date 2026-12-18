@@ -588,8 +588,8 @@
     },
     "slugByLocale": {
       "it": "impresa-dei-dipendenti-f-h-nb-con-assicurazione-sanitaria-cfc-agenzia-di-ginevra-concordia-geneve-fe90181a",
-      "en": "business-employee-learning-f-h-nb-with-health-and-social-insurance-cfc-geneva-agency-concordia-geneve",
-      "de": "business-mitarbeiter-lernen-w-h-nb-mit-kranken-und-sozialversicherung-cfc-genf-agentur-concordia-geneve",
+      "en": "business-employee-learning-f-h-nb-with-health-and-social-insurance-cfc-geneva-agency-concordia-geneve-59919d1b",
+      "de": "business-mitarbeiter-lernen-w-h-nb-mit-kranken-und-sozialversicherung-cfc-genf-agentur-concordia-geneve-ed7d51dc",
       "fr": "apprentissage-d-39-employe-de-commerce-f-h-nb-avec-cfc-d-39-assurances-maladie-et-sociale-fc987dd7"
     },
     "sector": "Assicurazioni",
@@ -601,11 +601,13 @@
       ],
       "en": [
         "apprentissage-d-39-employe-de-commerce-f-h-nb-avec-cfc-d-39-assurances-maladie-et-sociale-fc987dd7",
-        "apprentissage-d-employe-de-commerce-f-h-nb-avec-cfc-d-assurances-maladie-et-sociale-agence-de-geneve-concordia-geneve"
+        "apprentissage-d-employe-de-commerce-f-h-nb-avec-cfc-d-assurances-maladie-et-sociale-agence-de-geneve-concordia-geneve",
+        "business-employee-learning-f-h-nb-with-health-and-social-insurance-cfc-geneva-agency-concordia-geneve"
       ],
       "de": [
         "apprentissage-d-39-employe-de-commerce-f-h-nb-avec-cfc-d-39-assurances-maladie-et-sociale-fc987dd7",
-        "apprentissage-d-employe-de-commerce-f-h-nb-avec-cfc-d-assurances-maladie-et-sociale-agence-de-geneve-concordia-geneve"
+        "apprentissage-d-employe-de-commerce-f-h-nb-avec-cfc-d-assurances-maladie-et-sociale-agence-de-geneve-concordia-geneve",
+        "business-mitarbeiter-lernen-w-h-nb-mit-kranken-und-sozialversicherung-cfc-genf-agentur-concordia-geneve"
       ],
       "fr": [
         "apprentissage-d-employe-de-commerce-f-h-nb-avec-cfc-d-assurances-maladie-et-sociale-agence-de-geneve-concordia-geneve"
@@ -619,11 +621,13 @@
       },
       "en": {
         "apprentissage-d-39-employe-de-commerce-f-h-nb-avec-cfc-d-39-assurances-maladie-et-sociale-fc987dd7": "GE",
-        "apprentissage-d-employe-de-commerce-f-h-nb-avec-cfc-d-assurances-maladie-et-sociale-agence-de-geneve-concordia-geneve": "GE"
+        "apprentissage-d-employe-de-commerce-f-h-nb-avec-cfc-d-assurances-maladie-et-sociale-agence-de-geneve-concordia-geneve": "GE",
+        "business-employee-learning-f-h-nb-with-health-and-social-insurance-cfc-geneva-agency-concordia-geneve-59919d1b": "GE"
       },
       "de": {
         "apprentissage-d-39-employe-de-commerce-f-h-nb-avec-cfc-d-39-assurances-maladie-et-sociale-fc987dd7": "GE",
-        "apprentissage-d-employe-de-commerce-f-h-nb-avec-cfc-d-assurances-maladie-et-sociale-agence-de-geneve-concordia-geneve": "GE"
+        "apprentissage-d-employe-de-commerce-f-h-nb-avec-cfc-d-assurances-maladie-et-sociale-agence-de-geneve-concordia-geneve": "GE",
+        "business-mitarbeiter-lernen-w-h-nb-mit-kranken-und-sozialversicherung-cfc-genf-agentur-concordia-geneve-ed7d51dc": "GE"
       },
       "fr": {
         "apprentissage-d-39-employe-de-commerce-f-h-nb-avec-cfc-d-39-assurances-maladie-et-sociale-fc987dd7": "GE",
@@ -640,7 +644,9 @@
     "firstSeenAt": "2026-11-19T09:35:34.120Z",
     "previousSlugs": [
       "apprentissage-d-employe-de-commerce-f-h-nb-avec-cfc-d-assurances-maladie-et-sociale-agence-de-geneve-concordia-84565be0",
-      "apprentissage-d-employe-de-commerce-f-h-nb-avec-cfc-d-assurances-maladie-et-sociale-agence-de-geneve-concordia-geneve"
+      "apprentissage-d-employe-de-commerce-f-h-nb-avec-cfc-d-assurances-maladie-et-sociale-agence-de-geneve-concordia-geneve",
+      "business-employee-learning-f-h-nb-with-health-and-social-insurance-cfc-geneva-agency-concordia-geneve",
+      "business-mitarbeiter-lernen-w-h-nb-mit-kranken-und-sozialversicherung-cfc-genf-agentur-concordia-geneve"
     ]
   },
   {
@@ -3561,16 +3567,14 @@
     "slugByLocale": {
       "it": "consulente-alla-clientela-100-territorio-dell-agenzia-dudingen-concordia-dudingen",
       "en": "customer-advisor-100-dudingen-agency-area-concordia-dudingen",
-      "de": "kundenberater-in-100-agenturgebiet-dudingen-concordia-dudingen",
+      "de": "kundenberater-in-100-agenturgebiet-dudingen-concordia-dudingen-05bb7ab4",
       "fr": "conseiller-ere-a-la-clientele-100-secteur-de-l-agence-de-dudingen-concordia-dudingen"
     },
     "sector": "Assicurazioni",
     "expiredAt": "2026-11-12T21:49:17.951Z",
-    "previousSlugs": [
-      "kundenberater-in-100-agenturgebiet-dudingen-concordia-dudingen"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "kundenberater-in-100-agenturgebiet-dudingen-concordia-dudingen-05bb7ab4",
         "kundenberater-in-100-agenturgebiet-dudingen-concordia-dudingen"
       ],
       "en": [
@@ -3578,6 +3582,9 @@
       ],
       "fr": [
         "kundenberater-in-100-agenturgebiet-dudingen-concordia-dudingen"
+      ],
+      "de": [
+        "kundenberater-in-100-agenturgebiet-dudingen-concordia-dudingen-05bb7ab4"
       ]
     },
     "postalCode": "3186",
@@ -3591,15 +3598,21 @@
     "canton": "FR",
     "previousSlugCantonByLocale": {
       "it": {
-        "kundenberater-in-100-agenturgebiet-dudingen-concordia-dudingen": "FR"
+        "kundenberater-in-100-agenturgebiet-dudingen-concordia-dudingen-05bb7ab4": "FR"
       },
       "en": {
         "kundenberater-in-100-agenturgebiet-dudingen-concordia-dudingen": "FR"
       },
       "fr": {
         "kundenberater-in-100-agenturgebiet-dudingen-concordia-dudingen": "FR"
+      },
+      "de": {
+        "kundenberater-in-100-agenturgebiet-dudingen-concordia-dudingen-05bb7ab4": "FR"
       }
-    }
+    },
+    "previousSlugs": [
+      "kundenberater-in-100-agenturgebiet-dudingen-concordia-dudingen"
+    ]
   },
   {
     "slug": "consulente-assicurativo-a-100-a-baar-concordia-baar-b59bae2f",
@@ -15256,7 +15269,7 @@
     "slugByLocale": {
       "it": "consulente-clienti-in-80-100-in-biel-concordia-biel",
       "en": "customer-consultant-in-80-100-in-biel-concordia-biel",
-      "de": "kundenberater-in-80-100-in-biel-concordia-biel",
+      "de": "kundenberater-in-80-100-in-biel-concordia-biel-efd4c63e",
       "fr": "consultant-client-en-80-100-en-biel-concordia-biel"
     },
     "sector": "Assicurazioni",
@@ -15270,6 +15283,7 @@
       "it": [
         "customer-consultant-in-80-100-in-biel-concordia-biel",
         "consultant-client-en-80-100-en-biel-concordia-biel",
+        "kundenberater-in-80-100-in-biel-concordia-biel-efd4c63e",
         "kundenberater-in-80-100-in-biel-concordia-biel"
       ],
       "en": [
@@ -15277,6 +15291,9 @@
       ],
       "fr": [
         "kundenberater-in-80-100-in-biel-concordia-biel"
+      ],
+      "de": [
+        "kundenberater-in-80-100-in-biel-concordia-biel-efd4c63e"
       ]
     },
     "postalCode": "2502",

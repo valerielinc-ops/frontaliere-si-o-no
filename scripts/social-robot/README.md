@@ -111,6 +111,19 @@ pubblica la storia (`lib/instagram-story.mjs`).
   selezionati (e su Facebook il limite è 30 s). Il flusso toglie la Pagina, rilegge
   lo stato e non preme se non resta selezionato **solo** `frontaliereticino`
   (`story-selection`); mai una storia Facebook.
+- **Interruttore «Allow your story to be shared as a reel to Facebook»**: tre
+  esiti, mai un valore di comodo. *Spento* → prosegue. *Acceso* → lo spegne con un
+  clic, **lo rilegge** e prosegue solo se la seconda lettura dice spento. *Assente*
+  (nelle dieci catture del 17-12-2026 il controllo c'era sempre, anche con la sola
+  Instagram selezionata: se manca, la pagina è cambiata), *non leggibile* (la
+  lettura fallisce, un controllo senza stato) o *ancora acceso* → il flusso si
+  ferma **prima** di Share, senza premere nulla, scarta la bozza («Cancel») e
+  registra `story-facebook-option` (riga `error`, **non** `unconfirmed`: non è
+  stato pubblicato nulla, la storia è ritentata al giro dopo, entro 24 ore e al
+  massimo 3 volte). La stessa regola vale per le altre letture che escludono un
+  rischio (verdetto «too long», rifiuto del file, scheda Facebook, elenco dei
+  dialoghi, attributo `accept` del campo di caricamento): se la lettura *fallisce*
+  è `story-read-failed`, non «niente da segnalare».
 - **Etichetta IA**: nel compositore non esiste. La dichiarazione è scritta nel video
   (il kit) e la voce di coda deve avere `aiDisclosureInVideo: true` (campo della voce, dalla traccia del kit); in `live`
   il flusso rifiuta il video senza (`ai-disclosure-missing`, prima di aprire il

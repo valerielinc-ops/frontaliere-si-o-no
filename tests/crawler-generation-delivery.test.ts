@@ -33,6 +33,7 @@ function entry({ group, token, reasons, at, runId = '100' }: Row) {
     digest: HASH,
     valid: reasons.length === 0,
     reasons,
+    expectedCrawlerIds: ['acme'],
   });
 }
 

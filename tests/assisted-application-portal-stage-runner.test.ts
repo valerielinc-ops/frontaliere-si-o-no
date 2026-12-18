@@ -14,7 +14,7 @@ vi.mock('../scripts/assisted-application/lib/portal/diagnostics.mjs', async impo
     beginAttempt: async () => {}, beforeClick: () => {}, afterClick: () => {}, beforeSubmit: async () => {},
     finalClick: () => {}, challengeAfterClick: () => false, afterSubmit: async () => {}, finish: async () => {} }),
 }));
-import { advancedToFinalReview, embeddedEngelvoelkersApplyUrlFromHtml, readPortalRequirements, submitViaPortal } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { advancedToFinalReview, embeddedEngelvoelkersApplyUrlFromHtml, postingAddressForPortal, readPortalRequirements, submitViaPortal, verifiedUmantisPostingAddress } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { portalProtocolFromHtml } from '../scripts/assisted-application/lib/portal/protocol.mjs';
 
 const title = 'Infrastructure Strategy Manager';
@@ -26,6 +26,25 @@ const snapshot = (url: string, text: string, buttons: any[]) => ({ url, title, h
 const profile = snapshot(profileUrl, 'Since you have already submitted your personal information, the application process will be simpler.', [{ id: 'navigation', text: 'Apply', href: reviewUrl }]);
 const review = snapshot(reviewUrl, 'Please review the information below. Once you have reviewed, please select Submit to finalise your application.', [{ id: 'commit', text: 'Apply' }]);
 const receipt = snapshot(receiptUrl, 'Thank you for your application.', [{ text: 'My profile' }]);
+const umantisPostingUrl = 'https://recruitingapp-2761.umantis.com/Vacancies/2806/Description/4';
+const umantisApplicationUrl = 'https://recruitingapp-2761.umantis.com/Vacancies/2806/Application/New/4';
+const umantisApplicantFields = [
+  { id: 'first-name', label: 'Nome', kind: 'text', inputType: 'text', required: true, form: 0, frame: 0 },
+  { id: 'last-name', label: 'Cognome', kind: 'text', inputType: 'text', required: true, form: 0, frame: 0 },
+  { id: 'email', label: 'Indirizzo e-mail/login', kind: 'text', inputType: 'email', required: true, form: 0, frame: 0 },
+  { id: 'password', label: 'Password', kind: 'text', inputType: 'password', required: true, form: 0, frame: 0 },
+  { id: 'postal-code', label: 'NAP', kind: 'text', inputType: 'text', required: true, form: 0, frame: 0 },
+  { id: 'city', label: 'Località', kind: 'text', inputType: 'text', required: true, form: 0, frame: 0 },
+  { id: 'cover-letter', label: 'Lettera di presentazione', kind: 'file', inputType: 'file', required: true, form: 0, frame: 0 },
+  { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', required: true, form: 0, frame: 0 },
+];
+const umantisApplicationForm = {
+  ...snapshot(umantisApplicationUrl, 'Candidatura. Registrazione candidato', [
+    { id: 'umantis-next', text: 'Avanti', disabled: false },
+  ]),
+  passwordVisible: true,
+  fields: umantisApplicantFields,
+};
 
 function fixture(initial = profile, source: any = null, finalReview = review, finalClickError: Error | null = null, options: any = {}) {
   state.snapshot = source || initial;
@@ -111,7 +130,7 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
   };
   const browser = { newContext: async () => ({ route: async () => {}, waitForEvent: async () => null, newPage: async () => page, close: async () => {} }), close: async () => {}, version: () => '151' };
   const codex = vi.fn();
-  const run = () => submitViaPortal({ applyUrl: options.applyUrl || source?.url || applyUrl, postingUrl: options.postingUrl, channelType: options.channelType,
+  const context = { applyUrl: options.applyUrl || source?.url || applyUrl, postingUrl: options.postingUrl, channelType: options.channelType,
     postingRouteProof: options.postingRouteProof,
     job: options.job || { title }, language: 'en', candidate: { identity: {}, profile: {} }, files: {},
     codex, launch: async () => browser, onBeforeSubmit: guard,
@@ -123,8 +142,10 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
       portalReplayFenceInstalled: options.portalReplayFenceInstalled === true,
       portalReplayMetrics: options.portalReplayMetrics,
     } : {}),
-  });
-  return { run, guard, click, openClick, page, codex };
+  };
+  const run = () => submitViaPortal(context);
+  const read = () => readPortalRequirements(context);
+  return { run, read, guard, click, openClick, page, codex };
 }
 
 beforeEach(() => {
@@ -149,6 +170,343 @@ describe('runner final guard across three application stages', () => {
     expect(f.page.goto).toHaveBeenCalledWith(reviewUrl, { waitUntil: 'domcontentloaded' });
     expect(f.guard).toHaveBeenCalledTimes(1);
     expect(f.click).toHaveBeenCalledTimes(1);
+  });
+
+  it('waits for the bound Umantis applicant form and ignores transient shell controls', async () => {
+    const shell = {
+      ...snapshot(umantisApplicationUrl, 'Caricamento candidatura', [
+        { id: 'language', text: 'Language', disabled: false },
+      ]),
+      fields: [
+        { id: 'search', label: 'Search jobs', kind: 'text', inputType: 'text', form: 1, frame: 0 },
+      ],
+      links: [{ id: 'help', text: 'Help', href: 'https://recruitingapp-2761.umantis.com/help' }],
+    };
+    const posting = snapshot(umantisPostingUrl, 'Infrastructure Strategy Manager EOC', [
+      { id: 'umantis-entry', text: 'Candidati ora', href: umantisApplicationUrl, disabled: false },
+    ]);
+    let mountPolls = 0;
+    const f = fixture(shell, posting, review, null, {
+      applyUrl: umantisApplicationUrl,
+      postingUrl: umantisPostingUrl,
+      channelType: 'umantis',
+      job: { company: 'EOC', title },
+      buttonTransitions: {
+        '[data-aa-id="umantis-entry"]': async () => { state.snapshot = shell; },
+      },
+      onWait: (ms: number) => {
+        if (ms !== 1000 || state.snapshot !== shell) return;
+        mountPolls += 1;
+        if (mountPolls === 15) state.snapshot = umantisApplicationForm;
+      },
+    });
+
+    const result = await f.read();
+
+    expect(mountPolls).toBe(15);
+    expect(result.handoff).toBeUndefined();
+    expect(result.portalContract).toMatchObject({ status: 'ready' });
+    expect(f.codex).not.toHaveBeenCalled();
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it('keeps a bound but permanently empty Umantis route unknown after the bounded mount wait', async () => {
+    const shell = {
+      ...snapshot(umantisApplicationUrl, 'Caricamento candidatura', [{ id: 'language', text: 'Language' }]),
+      fields: [{ id: 'search', label: 'Search jobs', kind: 'text', inputType: 'text', form: 1, frame: 0 }],
+    };
+    let mountPolls = 0;
+    const f = fixture(shell, null, review, null, {
+      applyUrl: umantisApplicationUrl,
+      postingUrl: umantisPostingUrl,
+      channelType: 'umantis',
+      job: { company: 'EOC', title },
+      onWait: (ms: number) => {
+        if (ms === 1000 && state.snapshot === shell) mountPolls += 1;
+      },
+    });
+
+    const result = await f.read();
+
+    expect(mountPolls).toBe(20);
+    expect(result.handoff).toBe('application_stage_unknown');
+    expect(result.portalContract).toMatchObject({ status: 'handoff', handoff: 'application_stage_unknown' });
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  const umantisStepRead = async (fields: any[], url = umantisApplicationUrl) => {
+    const step = { ...snapshot(url, 'Candidatura. I campi contrassegnati con * sono obbligatori.', []), passwordVisible: true, fields };
+    let waits = 0;
+    const f = fixture(step, null, review, null, {
+      applyUrl: umantisApplicationUrl,
+      postingUrl: umantisPostingUrl,
+      channelType: 'umantis',
+      job: { company: 'EOC', title },
+      onWait: (ms: number) => { if (ms === 1000) waits += 1; },
+    });
+    const result = await f.read();
+    return { result, waits, f };
+  };
+
+  it.each([
+    ['inside a form', { form: 0, frame: 0 }],
+    ['outside any form', { frame: 0 }],
+  ])('treats a bound Umantis step that asks only for the CV %s as mounted without waiting', async (_name, scope) => {
+    const { result, waits, f } = await umantisStepRead([
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', required: true, ...scope },
+    ]);
+
+    expect(waits).toBe(0);
+    expect(result.handoff).toBeUndefined();
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it('keeps a bound Umantis sign-in step waiting until the bounded timeout', async () => {
+    const { result, waits, f } = await umantisStepRead([
+      { id: 'login-email', label: 'Email address', kind: 'text', inputType: 'email', form: 0, frame: 0 },
+      { id: 'login-password', label: 'Password', kind: 'text', inputType: 'password', form: 0, frame: 0 },
+    ]);
+
+    expect(waits).toBe(20);
+    expect(result.handoff).toBe('application_stage_unknown');
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['a disabled password in another form', [
+      { id: 'old-password', label: 'Password', kind: 'text', inputType: 'password', disabled: true, form: 1, frame: 0 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', form: 2, frame: 0 },
+    ]],
+    ['a password and an upload that has no form', [
+      { id: 'password', label: 'Password', kind: 'text', inputType: 'password', form: 0, frame: 0 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', frame: 0 },
+    ]],
+    ['a password without form next to an upload in a form', [
+      { id: 'password', label: 'Password', kind: 'text', inputType: 'password', frame: 0 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', form: 0, frame: 0 },
+    ]],
+    ['a password and an upload in different frames', [
+      { id: 'password', label: 'Password', kind: 'text', inputType: 'password', form: 0, frame: 1 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', form: 0, frame: 0 },
+    ]],
+  ])('keeps a bound Umantis step waiting when it shows %s', async (_name, fields) => {
+    const { result, waits, f } = await umantisStepRead(fields);
+
+    expect(waits).toBe(20);
+    expect(result.handoff).toBe('application_stage_unknown');
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it('treats a single Umantis form with the CV upload and a password as mounted', async () => {
+    const { result, waits } = await umantisStepRead([
+      { id: 'password', label: 'Password', kind: 'text', inputType: 'password', form: 0, frame: 0 },
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', form: 0, frame: 0 },
+    ]);
+
+    expect(waits).toBe(0);
+    expect(result.handoff).toBeUndefined();
+  });
+
+  it('does not count a chrome or disabled upload as a mounted Umantis step', async () => {
+    const { result, waits } = await umantisStepRead([
+      { id: 'footer-upload', label: 'Curriculum', kind: 'file', inputType: 'file', chrome: true, form: 0, frame: 0 },
+      { id: 'disabled-upload', label: 'Curriculum', kind: 'file', inputType: 'file', disabled: true, form: 1, frame: 0 },
+    ]);
+
+    expect(waits).toBe(20);
+    expect(result.handoff).toBe('application_stage_unknown');
+  });
+
+  it('stops without waiting when the CV page belongs to another Umantis vacancy', async () => {
+    const { result, waits, f } = await umantisStepRead([
+      { id: 'cv', label: 'Curriculum', kind: 'file', inputType: 'file', required: true, form: 0, frame: 0 },
+    ], 'https://recruitingapp-2761.umantis.com/Vacancies/9999/Application/New/4');
+
+    expect(waits).toBe(0);
+    expect(result.handoff).toBe('application_stage_unknown');
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it('fails closed when the initial Umantis navigation has already landed on an external same-role form', async () => {
+    const externalForm = {
+      ...snapshot('https://accounts.example/apply', 'Infrastructure Strategy Manager EOC', [
+        { id: 'next', text: 'Avanti', disabled: false },
+      ]),
+      fields: umantisApplicantFields.map((field) => ({ ...field })),
+    };
+    const posting = snapshot(umantisPostingUrl, 'Infrastructure Strategy Manager EOC', [
+      { id: 'umantis-entry', text: 'Candidati ora', href: umantisApplicationUrl, disabled: false },
+    ]);
+    const f = fixture(externalForm, posting, review, null, {
+      applyUrl: umantisApplicationUrl,
+      postingUrl: umantisPostingUrl,
+      channelType: 'umantis',
+      job: { company: 'EOC', title },
+      onGoto: (url: string) => {
+        if (url === umantisPostingUrl) state.snapshot = externalForm;
+      },
+    });
+
+    const result = await f.read();
+
+    expect(result.handoff).toBe('application_stage_unknown');
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+    expect(f.openClick).not.toHaveBeenCalled();
+  });
+
+  it('keeps a route-bound Umantis page unknown when applicant fields are split across login and unrelated forms', async () => {
+    const splitForms = {
+      ...snapshot(umantisApplicationUrl, 'Sign in to your account for Infrastructure Strategy Manager EOC', [
+        { id: 'next', text: 'Avanti', disabled: false },
+      ]),
+      passwordVisible: true,
+      fields: [
+        { id: 'login-email', label: 'Email address', kind: 'text', inputType: 'email', form: 0, frame: 0 },
+        { id: 'login-password', label: 'Password', kind: 'text', inputType: 'password', form: 0, frame: 0 },
+        { id: 'unrelated-first-name', label: 'Nome', kind: 'text', inputType: 'text', form: 1, frame: 0 },
+        { id: 'unrelated-last-name', label: 'Cognome', kind: 'text', inputType: 'text', form: 1, frame: 0 },
+        { id: 'unrelated-upload', label: 'Other attachment', kind: 'file', inputType: 'file', form: 1, frame: 0 },
+      ],
+    };
+    const f = fixture(splitForms, null, review, null, {
+      applyUrl: umantisApplicationUrl,
+      postingUrl: umantisPostingUrl,
+      channelType: 'umantis',
+      job: { company: 'EOC', title },
+    });
+
+    const result = await f.read();
+
+    expect(result.handoff).toBe('application_stage_unknown');
+    expect(result.portalContract).toMatchObject({ status: 'handoff', handoff: 'application_stage_unknown' });
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it('keeps an Umantis route unknown when its binding changes during the initial mount wait', async () => {
+    const wrongStep = {
+      ...umantisApplicationForm,
+      url: 'https://recruitingapp-2761.umantis.com/Vacancies/2806/Application/New/5',
+    };
+    const shell = {
+      ...snapshot(umantisApplicationUrl, 'Caricamento candidatura', [{ id: 'language', text: 'Language' }]),
+      fields: [{ id: 'search', label: 'Search jobs', kind: 'text', inputType: 'text', form: 1, frame: 0 }],
+    };
+    let changedRoute = false;
+    const f = fixture(shell, null, review, null, {
+      applyUrl: umantisApplicationUrl,
+      postingUrl: umantisPostingUrl,
+      channelType: 'umantis',
+      job: { company: 'EOC', title },
+      onWait: (ms: number) => {
+        if (ms === 1000 && state.snapshot === shell && !changedRoute) {
+          changedRoute = true;
+          state.snapshot = wrongStep;
+        }
+      },
+    });
+
+    const result = await f.read();
+
+    expect(changedRoute).toBe(true);
+    expect(result.handoff).toBe('application_stage_unknown');
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it('keeps an Umantis route unknown when its binding changes during the post-entry mount wait', async () => {
+    const shell = {
+      ...snapshot(umantisApplicationUrl, 'Caricamento candidatura', [{ id: 'language', text: 'Language' }]),
+      fields: [{ id: 'search', label: 'Search jobs', kind: 'text', inputType: 'text', form: 1, frame: 0 }],
+    };
+    const wrongStep = {
+      ...umantisApplicationForm,
+      url: 'https://recruitingapp-2761.umantis.com/Vacancies/2806/Application/New/5',
+    };
+    const posting = snapshot(umantisPostingUrl, 'Infrastructure Strategy Manager EOC', [
+      { id: 'umantis-entry', text: 'Candidati ora', href: umantisApplicationUrl, disabled: false },
+    ]);
+    let changedRoute = false;
+    const f = fixture(shell, posting, review, null, {
+      applyUrl: umantisApplicationUrl,
+      postingUrl: umantisPostingUrl,
+      channelType: 'umantis',
+      job: { company: 'EOC', title },
+      buttonTransitions: {
+        '[data-aa-id="umantis-entry"]': async () => { state.snapshot = shell; },
+      },
+      onWait: (ms: number) => {
+        if (ms === 1000 && state.snapshot === shell && !changedRoute) {
+          changedRoute = true;
+          state.snapshot = wrongStep;
+        }
+      },
+    });
+
+    const result = await f.read();
+
+    expect(changedRoute).toBe(true);
+    expect(result.handoff).toBe('application_stage_unknown');
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['different tenant', 'https://other.umantis.com/Vacancies/2806/Application/New/4'],
+    ['different vacancy', 'https://recruitingapp-2761.umantis.com/Vacancies/2807/Application/New/4'],
+    ['different application step', 'https://recruitingapp-2761.umantis.com/Vacancies/2806/Application/New/5'],
+  ])('does not accept a Umantis form mounted on a %s route', async (_reason, url) => {
+    const unboundForm = { ...umantisApplicationForm, url };
+    const f = fixture(unboundForm, null, review, null, {
+      applyUrl: umantisApplicationUrl,
+      postingUrl: umantisPostingUrl,
+      channelType: 'umantis',
+      job: { company: 'EOC', title },
+    });
+
+    const result = await f.read();
+
+    expect(result.handoff).toBe('application_stage_unknown');
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['credentials', 'https://user@recruitingapp-2761.umantis.com/Vacancies/2806/Description/4'],
+    ['fragment', 'https://recruitingapp-2761.umantis.com/Vacancies/2806/Description/4#other-vacancy'],
+    ['different step', 'https://recruitingapp-2761.umantis.com/Vacancies/2806/Description/5'],
+  ])('keeps an Umantis mount unknown when the posting owner has %s', async (_reason, postingUrl) => {
+    const f = fixture(umantisApplicationForm, null, review, null, {
+      applyUrl: umantisApplicationUrl,
+      postingUrl,
+      channelType: 'umantis',
+      job: { company: 'EOC', title },
+    });
+
+    const result = await f.read();
+
+    expect(result.handoff).toBe('application_stage_unknown');
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['credentials', 'https://user@recruitingapp-2761.umantis.com/Vacancies/2806/Application/New/4'],
+    ['a fragment', 'https://recruitingapp-2761.umantis.com/Vacancies/2806/Application/New/4#other-vacancy'],
+  ])('does not bind a clean posting to an Umantis apply URL with %s', (_reason, contaminatedApplyUrl) => {
+    expect(verifiedUmantisPostingAddress({
+      applyUrl: contaminatedApplyUrl,
+      postingUrls: [umantisPostingUrl],
+    })).toBe('');
+    expect(postingAddressForPortal({
+      applyUrl: contaminatedApplyUrl,
+      postingUrls: [umantisPostingUrl],
+      fallback: umantisPostingUrl,
+    })).toBe('');
   });
 
   it('records an already visible same-posting receipt without arming a second submit', async () => {

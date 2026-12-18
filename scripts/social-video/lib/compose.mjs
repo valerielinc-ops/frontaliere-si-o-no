@@ -7,6 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { sceneBounds, normToken } from './align.mjs';
+import { endsSentence } from './abbreviations.mjs';
 import { scenerySvg, sceneryVariant } from './scenery.mjs';
 import { SCENES, CARD, outroMarkup, outroPlan, outroLayout } from './scenes.mjs';
 import { defaultMotif, rankingGroups } from './script-schema.mjs';
@@ -20,6 +21,29 @@ const read = (f) => readFileSync(`${ASSETS}${f}`, 'utf8');
 export const FPS = 30;
 export const WIDTH = 1080;
 export const HEIGHT = 1920;
+const PORTRAIT = Object.freeze({ width: WIDTH, height: HEIGHT, cardRect: CARD });
+const LANDSCAPE = Object.freeze({
+  width: 1920, height: 1080, cardRect: Object.freeze({ ...CARD, x: 154, y: 147 }),
+  safe: Object.freeze({ x: 96, y: 120, w: 1728, h: 768 }),
+  maxVideoBytes: 8_000_000, maxCoverBytes: 200_000,
+});
+
+export function explainerLayout(format = 'portrait') {
+  if (format === 'portrait') return PORTRAIT;
+  if (format === 'landscape') return LANDSCAPE;
+  throw new Error(`formato explainer non valido: «${format}» (portrait o landscape)`);
+}
+
+export function voiceDisclosure(language, format) {
+  if (format !== 'landscape') return CONFIG.disclosure.aiVoiceText;
+  return {
+    it: 'Voce generata automaticamente',
+    en: 'Computer-generated voice',
+    de: 'Computergenerierte Stimme',
+    fr: 'Voix générée automatiquement',
+  }[language ?? 'it'];
+}
+
 export const TAIL_SEC = 1.3;
 export const WIPE_DUR = 1.15;
 export const CUE_MAX_LAG = 1.2;
@@ -63,7 +87,7 @@ export function isKeyWord(w, emphasis = []) {
   return emphasis.some((e) => { const x = normToken(e); return x && (n === x || (x.length >= 4 && n.startsWith(x))); });
 }
 
-function captionGroups(words) {
+export function captionGroups(words) {
   const groups = [];
   let cur = [];
   const flush = () => { if (cur.length) { groups.push(cur); cur = []; } };
@@ -73,7 +97,7 @@ function captionGroups(words) {
     const text = cur.map((k) => words[k].text).join(' ');
     const fits = fitText(text, { font: FONTS.display700, maxWidth: 612, maxLines: 2, maxSize: 58, minSize: 44 });
     if (fits.truncated || fits.size < 44) { cur.pop(); flush(); cur.push(i); }
-    const end = /[.?!:;]$/u.test(w.text);
+    const end = endsSentence(w.text);
     const comma = /,$/u.test(w.text);
     if (cur.length >= 4 || end || (comma && cur.length >= 2)) flush();
   });
@@ -81,7 +105,7 @@ function captionGroups(words) {
   // niente gruppi da una parola sola (se unibili)
   for (let g = 0; g < groups.length - 1; g++) {
     const a = groups[g], b = groups[g + 1];
-    if (a.length === 1 && !/[.?!:;]$/u.test(words[a[0]].text) && words[a[0]].scene === words[b[0]].scene && a.length + b.length <= 4) {
+    if (a.length === 1 && !endsSentence(words[a[0]].text) && words[a[0]].scene === words[b[0]].scene && a.length + b.length <= 4) {
       const t = [...a, ...b].map((k) => words[k].text).join(' ');
       if (!fitText(t, { font: FONTS.display700, maxWidth: 612, maxLines: 2, maxSize: 58, minSize: 44 }).truncated) { groups.splice(g, 2, [...a, ...b]); g--; }
     }
@@ -114,9 +138,11 @@ function captionMarkup(words, groups, scenes) {
 /**
  * @param {object} script  copione già normalizzato (normalizeScript)
  * @param {{ words: object[], duration: number, voiceEnd?: number }} aligned  parole con tempo (allineate) e durata totale del video
- * @param {{ assetsDir?: string }} [opts]
+ * @param {{ format?: "portrait"|"landscape" }} [opts]
  */
 export function composeExplainer(script, aligned, opts = {}) {
+  const format = opts.format ?? 'portrait';
+  const { width, height, cardRect, safe } = explainerLayout(format);
   const scenes = script.scenes;
   const N = scenes.length;
   const words = aligned.words.map((w) => ({ ...w, norm: normToken(w.text) }));
@@ -186,6 +212,9 @@ export function composeExplainer(script, aligned, opts = {}) {
 
   // ── outro ────────────────────────────────────────────────────────────────
   const oSc = scenes[outroIdx];
+  const outro = safe && !oSc.show.next?.length
+    ? { ...oSc.show, next: [new URL(script.sourceUrl).href.replace(/^https:\/\//u, '')] }
+    : oSc.show;
   const oStart = r3(outroTr.c);
   const octx = {
     start: oStart, end: duration, sfx, ev,
@@ -195,7 +224,7 @@ export function composeExplainer(script, aligned, opts = {}) {
       return hit ? { t: hit.start, hit: true } : { t: oStart + frac * (duration - oStart), hit: false };
     },
   };
-  const oPlan = outroPlan(oSc.show, octx);
+  const oPlan = outroPlan(outro, octx);
   sfx(oStart - 0.2, 'whoosh', 0.5);
 
   // ── ore del giorno: alba → giorno → tramonto → notte ─────────────────────
@@ -267,39 +296,41 @@ export function composeExplainer(script, aligned, opts = {}) {
 
   const lastCard = planScenes[planScenes.length - 1];
   const plan = {
-    v: 1, id: script.id, kind: script.kind, fps: FPS, width: WIDTH, height: HEIGHT, duration: r3(duration),
-    cardRect: CARD, tod, env: { season: env.season, weather: env.weather, fg: env.fg, sunOpacity: env.sunOpacity, wxOpacity: env.wxOpacity }, wipeDur: WIPE_DUR, train: trainPass,
+    v: 1, id: script.id, kind: script.kind, fps: FPS, width, height, duration: r3(duration),
+    cardRect, tod, env: { season: env.season, weather: env.weather, fg: env.fg, sunOpacity: env.sunOpacity, wxOpacity: env.wxOpacity }, wipeDur: WIPE_DUR, train: trainPass,
     queue: { period: QPERIOD, cycles, count: carCount, t0: 2.2 },
-    scenes: planScenes, outro: { start: oStart, beats: oPlan.beats, data: oPlan.data, zone: outroLayout(oSc.show).zone }, outroTr: { c: oStart, variant: 'night' },
+    scenes: planScenes, outro: { start: oStart, beats: oPlan.beats, data: oPlan.data, zone: outroLayout(outro, { wide: Boolean(safe) }).zone }, outroTr: { c: oStart, variant: 'night' },
     captions: caps.plan, sources: srcClean, punches, confetti,
     coverTime: r3(Math.min(lastCard.start > 0 ? Math.min(planScenes[0].end - 0.2, 2.2) : 1.4, duration - 0.5)),
   };
 
   const wipeSvg = wipeTrain();
-  const body = `<div id="root" data-composition-id="main" data-start="0" data-duration="${r3(duration)}" data-width="${WIDTH}" data-height="${HEIGHT}">
-${scenerySvg({ seed: script.id, kind: script.kind, carCount, env }).replace('<svg id="bg" class="clip" data-start="0"', `<svg id="bg" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="0"`)}
+  let scenery = scenerySvg({ seed: script.id, kind: script.kind, carCount, env });
+  if (safe) scenery = scenery.replace('viewBox="0 0 1080 1920"', 'viewBox="0 590 1080 1220" preserveAspectRatio="none"');
+  const body = `<div id="root" data-composition-id="main" data-start="0" data-duration="${r3(duration)}" data-width="${width}" data-height="${height}">
+${scenery.replace('<svg id="bg" class="clip" data-start="0"', `<svg id="bg" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="0"`)}
 <div id="stage" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="1">
 <div id="pill"><div class="in"><span class="dot"></span>frontaliereticino.ch</div></div>
 <div id="czone"><div class="ghost" id="gh2"></div><div class="ghost" id="gh1"></div>
 ${markups.join('\n')}</div>
 <div id="wipe">${wipeSvg}</div>
 </div>
-<div id="outro" class="clip" data-start="${r3(Math.max(0, oStart - 0.2))}" data-duration="${r3(duration - Math.max(0, oStart - 0.2))}" data-track-index="2"><div id="confetti"></div>${outroMarkup(oSc.show)}</div>
+<div id="outro" class="clip" data-start="${r3(Math.max(0, oStart - 0.2))}" data-duration="${r3(duration - Math.max(0, oStart - 0.2))}" data-track-index="2"><div id="confetti"></div>${outroMarkup(outro, { wide: Boolean(safe) })}</div>
 <div id="src" class="clip" data-start="0" data-duration="${r3(oStart - 0.2)}" data-track-index="3">${srcHtml}</div>
-<div id="aidisc" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="5"><span>${esc(CONFIG.disclosure.aiVoiceText)}</span></div>
+<div id="aidisc" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="5"><span>${esc(voiceDisclosure(script.language, format))}</span></div>
 <div id="caps" class="clip" data-start="0" data-duration="${r3(duration)}" data-track-index="4" data-track-kind="captions">${caps.html}</div>
 </div>`;
 
   const planJson = JSON.stringify(plan).replace(/</gu, '\\u003c').replace(/\u2028/gu, '\\u2028').replace(/\u2029/gu, '\\u2029');
   const html = `<!doctype html>
-<html lang="it" data-resolution="portrait">
+<html lang="${script.language ?? 'it'}" data-resolution="${format}">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=${WIDTH}, height=${HEIGHT}" />
+<meta name="viewport" content="width=${width}, height=${height}" />
 <title>${esc(script.id)}</title>
 <script src="assets/vendor/gsap.min.js"></script>
 <style>
-${read('style.css')}
+${read('style.css')}${safe ? read('landscape.css') : ''}
 </style>
 </head>
 <body>

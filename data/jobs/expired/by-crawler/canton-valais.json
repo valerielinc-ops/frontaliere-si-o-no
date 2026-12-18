@@ -3045,25 +3045,29 @@
     "slugByLocale": {
       "it": "1-posto-di-apprendistato-come-cuoca-cuoco-afc-canton-du-valais-brig",
       "en": "1-apprenticeship-as-cook-chef-efz-canton-du-valais-brig",
-      "de": "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch",
+      "de": "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch-6b172dc0",
       "fr": "1-apprentissage-en-tant-que-cuisinier-chef-efz-canton-du-valais-brig"
     },
     "sector": "Administration publique / Service public",
     "expiredAt": "2026-11-08T09:34:54.280Z",
     "previousSlugs": [
-      "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch",
-      "1-ausbildungsplatz-come-koch-kochin-cfc-canton-du-valais-brig"
+      "1-ausbildungsplatz-come-koch-kochin-cfc-canton-du-valais-brig",
+      "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch",
-        "1-ausbildungsplatz-come-koch-kochin-cfc-canton-du-valais-brig"
+        "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch-6b172dc0",
+        "1-ausbildungsplatz-come-koch-kochin-cfc-canton-du-valais-brig",
+        "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch"
       ],
       "en": [
         "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch"
       ],
       "fr": [
         "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch"
+      ],
+      "de": [
+        "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch-6b172dc0"
       ]
     },
     "postalCode": "3900",
@@ -3089,14 +3093,17 @@
     "canton": "VS",
     "previousSlugCantonByLocale": {
       "it": {
-        "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch": "VS",
-        "1-ausbildungsplatz-come-koch-kochin-cfc-canton-du-valais-brig": "VS"
+        "1-ausbildungsplatz-come-koch-kochin-cfc-canton-du-valais-brig": "VS",
+        "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch-6b172dc0": "VS"
       },
       "en": {
         "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch": "VS"
       },
       "fr": {
         "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch": "VS"
+      },
+      "de": {
+        "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch-6b172dc0": "VS"
       }
     }
   },

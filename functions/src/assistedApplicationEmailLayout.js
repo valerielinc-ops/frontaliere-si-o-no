@@ -129,7 +129,7 @@ export function brandFormatSalary(job, locale = 'it') {
 export function brandEmailTagChip(label, palette = 'orange') {
   const bg = palette === 'green' ? 'rgba(34,197,94,0.2)' : palette === 'blue' ? 'rgba(59,130,246,0.18)' : 'rgba(249,115,22,0.15)';
   const color = palette === 'green' ? '#86efac' : palette === 'blue' ? '#93c5fd' : '#fdba74';
-  return `<span style="font-size:10px;background:${bg};color:${color};padding:2px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;">${label}</span>`;
+  return `<span style="font-size:11px;background:${bg};color:${color};padding:2px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;">${label}</span>`;
 }
 
 /** Compact job-alert card shared by the job alert and assisted-application emails. */
@@ -159,7 +159,7 @@ export function renderBrandJobCard({
     ? `<img src="${esc(safeLogoUrl)}" alt="${esc(companyName)}" width="44" height="44" style="display:block;width:44px;height:44px;border-radius:10px;background:#ffffff;object-fit:contain;padding:4px;box-sizing:border-box;">`
     : `<div style="width:44px;height:44px;border-radius:10px;background:${BRAND_DARK};background-image:linear-gradient(135deg,${BRAND_DARK},#334155);text-align:center;line-height:44px;font-size:18px;font-weight:800;color:${BRAND_ORANGE};">${esc(initial)}</div>`;
   const locationLabel = String(location || canton || '').trim();
-  const meta = `${companyName}${locationLabel ? ` · ${locationLabel}` : ''}`;
+  const meta = companyName;
   const tags = [];
   const cardLabels = JOB_CARD_LABELS[locale] || JOB_CARD_LABELS.it;
   const firstSeen = Date.parse(String(firstSeenAt || ''));
@@ -241,7 +241,7 @@ export function brandSignature(name, role) {
 /**
  * The full document.
  * @param {{locale?: string, preheader?: string, badge?: string, heroTitle: string,
- *   heroSubtitle?: string, bodyHtml: string, footerLines?: string[]}} args
+ *   heroSubtitle?: string, bodyHtml: string, footerLines?: string[], footerLinks?: Array<{href:string,label:string}>}} args
  */
 export function renderBrandedEmail({
   locale = 'it',
@@ -251,10 +251,19 @@ export function renderBrandedEmail({
   heroSubtitle = '',
   bodyHtml,
   footerLines = [],
+  footerLinks = [],
 }) {
   const footer = footerLines
     .filter(Boolean)
     .map((line) => `<div style="font-size:12px;line-height:1.5;color:${MUTED_ON_DARK};margin:0 0 6px;">${esc(line)}</div>`)
+    .join('');
+  const footerActions = footerLinks
+    .map((link) => {
+      const safeHref = safeHttpsUrl(link?.href);
+      const safeLabel = String(link?.label || '').trim();
+      if (!safeHref || !safeLabel) return '';
+      return `<div style="font-size:12px;line-height:1.5;margin:4px 0;"><a href="${esc(safeHref)}" target="_blank" rel="noopener noreferrer" style="color:${BRAND_ORANGE};text-decoration:underline;font-weight:600;">${esc(safeLabel)}</a></div>`;
+    })
     .join('');
   return `<!DOCTYPE html><html lang="${esc(locale)}"><head><meta charset="utf-8">`
     + '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">'
@@ -283,8 +292,9 @@ export function renderBrandedEmail({
     + `<tr><td style="background:${BRAND_DARK};padding:24px 28px;text-align:center;" class="section-pad">`
     + footer
     + `<div style="font-size:12px;margin:10px 0 6px;"><a href="${BRAND_SITE_URL}" target="_blank" rel="noopener noreferrer" style="color:${BRAND_ORANGE};text-decoration:none;font-weight:700;">frontaliereticino.ch</a></div>`
+    + footerActions
     + `<div style="font-size:12px;color:${MUTED_ON_DARK};margin-top:6px;">© ${new Date().getFullYear()} Frontaliere Ticino</div>`
-    + `<div style="font-size:11px;color:${MUTED_ON_DARK};margin-top:6px;">${esc(dataControllerFooterLine(locale))}</div>`
+    + `<div style="font-size:12px;color:${MUTED_ON_DARK};margin-top:6px;">${esc(dataControllerFooterLine(locale))}</div>`
     + '</td></tr>'
     + '</table></td></tr></table></body></html>';
 }
