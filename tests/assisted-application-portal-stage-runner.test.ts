@@ -926,7 +926,7 @@ describe('runner final guard across three application stages', () => {
     const frameUrl = 'https://application-frame.example.test/session?step=1';
     const firstStep = {
       ...snapshot(manualUrl, 'Application details', [
-        { id: 'continue', text: 'Continue', formId: 'application', frame: 0, disabled: false },
+        { id: 'continue', text: 'Continue', formId: 'application', frame: 0, frameUrl, disabled: false },
       ]),
       fields: [
         { id: 'first', label: 'Given Name(s)*', kind: 'text', inputType: 'text', formId: 'application', frame: 0 },
