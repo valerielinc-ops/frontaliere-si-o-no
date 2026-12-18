@@ -33,7 +33,7 @@ const BROWSER_HEADERS = {
   Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
   'Accept-Language': 'it-CH,it;q=0.9,en;q=0.8',
 };
-const CHALLENGE_MARKER = /\/cdn-cgi\/challenge-platform\/|_cf_chl_opt|<title>\s*Just a moment\.\.\.\s*<\/title>/i;
+const CHALLENGE_MARKER = /\/cdn-cgi\/challenge-platform\/|\b_cf_chl_opt\b|<title>\s*Just a moment\.\.\.\s*<\/title>/i;
 
 function pinnedGet(url, pinned, { requestImpl, signal, maxBytes, browser, inspectChallenge }) {
   signal.throwIfAborted();

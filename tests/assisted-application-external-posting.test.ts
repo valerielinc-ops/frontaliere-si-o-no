@@ -275,6 +275,7 @@ describe('previewExternalPosting: what is refused before paying', () => {
     [403, '', 403, 'blocked'],
     [403, '', 429, 'blocked'],
     [429, '<title>Just a moment...</title>', 200, 'accepted'],
+    [429, 'window._cf_chl_opt = {"example":true}', 200, 'accepted'],
     [429, 'Too many requests', 200, 'unreadable'],
     [200, jobLd(), 403, 'accepted'],
   ])('previews the response sequence %#', async (status, body, retryStatus, outcome) => {
