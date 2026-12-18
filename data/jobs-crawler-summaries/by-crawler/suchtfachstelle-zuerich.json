@@ -1,26 +1,26 @@
 {
   "key": "suchtfachstelle-zuerich",
   "label": "Suchtfachstelle Zürich",
-  "generatedAt": "2026-12-15T15:40:36.428Z",
-  "total": 2,
+  "generatedAt": "2026-12-18T23:00:18.510Z",
+  "total": 1,
   "discovered": null,
   "parsed": 1,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 2,
+  "written": 1,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 1,
-  "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 96550,
-  "avgDurationMs": 96550,
+  "removedCount": 1,
+  "unchangedCount": 0,
+  "durationMs": 7791,
+  "avgDurationMs": 7791,
   "durationHistory": [
-    96550
+    7791
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -31,13 +31,13 @@
       "companyKey": "suchtfachstelle-zuerich",
       "companyDomain": "suchtfachstelle.zuerich",
       "title": "Fachperson für Psychotherapie und Suchtberatung (80 %)",
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://www.suchtfachstelle.zuerich/stellenausschreibung-fachperson-fuer-psychosoziale-suchtberatung-80",
       "source": "Suchtfachstelle Zürich Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T15:39:00.102Z",
+      "crawledAt": "2026-12-18T23:00:10.161Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -60,19 +60,18 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T15:39:00.102Z",
+      "validThrough": "2027-03-15T23:00:10.161Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
-        "richness": 24,
+        "richness": 20,
         "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "removedJobs": [
     {
       "id": "suchtfachstelle-zuerich-145c3bc68404",
       "slug": "stage-di-psicologia-60-suchtfachstelle-zurich-zurich",
@@ -122,5 +121,6 @@
       }
     }
   ],
-  "codeCommit": "410bfb1e3b828b1510568b448f6de50aa95f3d88"
+  "unchangedJobs": [],
+  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
 }

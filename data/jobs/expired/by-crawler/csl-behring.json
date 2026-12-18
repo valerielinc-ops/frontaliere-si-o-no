@@ -2857,7 +2857,6 @@
       "senior-laboratory-specialiste-f-m-x-csl-behring-bern",
       "associate-scientist-senior-laboratory-specialist-csl-behring-ch",
       "senior-ci-specialista-csl-behring-bern",
-      "senior-ci-specialist-csl-behring-ch",
       "specialista-senior-di-laboratorio-f-m-x-csl-behring-bern",
       "senior-ci-spezialist-csl-behring-bern",
       "senior-ci-specialiste-csl-behring-bern",
@@ -2883,7 +2882,9 @@
       "senior-laboratory-specialista-albumin-csl-behring-bern",
       "senior-laboratory-specialist-albumin-csl-behring-ch",
       "senior-laboratory-spezialist-albumin-csl-behring-bern",
-      "albumin-specialiste-de-laboratoire-senior-csl-behring-bern"
+      "albumin-specialiste-de-laboratoire-senior-csl-behring-bern",
+      "senior-ci-specialist-csl-behring-ch",
+      "senior-ci-specialist-csl-behring-ch-83480a5c"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2891,24 +2892,28 @@
         "associate-scientist-senior-laboratory-specialist-csl-behring-ch",
         "specialista-senior-di-laboratorio-f-m-x-csl-behring-bern",
         "senior-programmer-csl-behring-ch",
-        "senior-project-manager-w-m-d-csl-behring-ch"
+        "senior-project-manager-w-m-d-csl-behring-ch",
+        "senior-ci-specialist-csl-behring-ch-83480a5c"
       ],
       "de": [
         "laboratory-specialist-tech-ops-csl-behring-ch",
         "senior-laboratory-spezialist-f-m-x-csl-behring-bern",
         "senior-laborspezialist-f-m-x-csl-behring-bern",
         "senior-programmer-csl-behring-ch",
-        "projektleiter-w-m-d-csl-behring-bern"
+        "projektleiter-w-m-d-csl-behring-bern",
+        "senior-ci-specialist-csl-behring-ch"
       ],
       "fr": [
         "programmeur-principal-etude-clinique-3-csl-behring-bern",
         "specialiste-principal-de-laboratoire-f-m-x-csl-behring-bern",
         "senior-programmer-csl-behring-ch",
-        "directeur-principal-de-projet-m-j-csl-behring-bern"
+        "directeur-principal-de-projet-m-j-csl-behring-bern",
+        "senior-ci-specialist-csl-behring-ch"
       ],
       "en": [
         "senior-programmer-csl-behring-ch",
-        "senior-project-manager-w-m-d-csl-behring-ch"
+        "senior-project-manager-w-m-d-csl-behring-ch",
+        "senior-ci-specialist-csl-behring-ch-83480a5c"
       ]
     },
     "salaryMin": 105500,

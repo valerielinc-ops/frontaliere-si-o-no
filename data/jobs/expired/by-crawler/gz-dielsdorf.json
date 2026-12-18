@@ -700,6 +700,7 @@
         "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-die-t3ukz4",
         "dipl-pflegefachperson-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
         "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf-15082a44",
+        "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf-8132627d",
         "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf"
       ]
     },
@@ -1781,10 +1782,15 @@
         "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf"
       ],
       "en": [
+        "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf-10a7be44",
         "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf"
       ],
       "fr": [
+        "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf-10a7be44",
         "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf"
+      ],
+      "de": [
+        "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf-10a7be44"
       ]
     },
     "postalCode": "8105",
@@ -1800,10 +1806,10 @@
         "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf-10a7be44": "ZH"
       },
       "en": {
-        "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf": "ZH"
+        "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf-10a7be44": "ZH"
       },
       "fr": {
-        "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf": "ZH"
+        "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf-10a7be44": "ZH"
       },
       "de": {
         "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf-10a7be44": "ZH"
@@ -4425,7 +4431,9 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-08-27T00:53:28.435Z",
     "previousSlugs": [
-      "spontanbewerbung-gesundheitszentrum-dielsdorf-dielsdorf-regensdorf"
+      "spontanbewerbung-gesundheitszentrum-dielsdorf-dielsdorf-regensdorf",
+      "spontaneous-application-gesundheitszentrum-dielsdorf-dielsdorf-regensdorf",
+      "spontanbewerbung-gz-dielsdorf-dielsdorf-regensdorf"
     ],
     "previousSlugsByLocale": {
       "it": [
