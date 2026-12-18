@@ -45,7 +45,7 @@ import {
   stripHtml,
 } from './crawler-template.mjs';
 import { normalizeJobUrl } from './crawler-source-hosts.mjs';
-import { detectLang } from './dedicated-crawler-common.mjs';
+import { detectLanguageWithConfidence } from './detect-language.mjs';
 import { PART_TIME_MAX_WORKLOAD } from './employment-workload.mjs';
 import { assertExtractionComplete } from './extraction-completeness.mjs';
 import { transferSlugHistory } from './expired-jobs-archive.mjs';
@@ -334,9 +334,12 @@ export function classifyAdvertisement(row, now) {
   );
   if (!meetsSourceBodyFloor(description)) return { reason: 'thin-description' };
 
-  const language = LANGUAGES.includes(picked?.languageIsoCode)
-    ? picked.languageIsoCode
-    : detectLang(description || title, 'de');
+  // Job-Room can label a body written in another language as German.
+  // Keep the API label when the text does not give a clear alternative.
+  const declaredLanguage = LANGUAGES.includes(picked?.languageIsoCode) ? picked.languageIsoCode : null;
+  const sample = normalizeSpace(`${title} ${description}`).slice(0, 1_500);
+  const detected = detectLanguageWithConfidence(sample, declaredLanguage || 'de');
+  const language = declaredLanguage && detected.confidence < 0.45 ? declaredLanguage : detected.lang;
   const id = String(advertisement.id);
   const postalCode = normalizeSpace(location.postalCode || '');
   const url = `${JOB_ROOM_SEARCH_URL}${id}`;

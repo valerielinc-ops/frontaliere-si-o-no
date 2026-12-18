@@ -84,6 +84,48 @@ describe('classifyAdvertisement — what may be published', () => {
     expect(job.titleByLocale).toEqual(titles);
   });
 
+  it.each([
+    ['de', 'Gärtner für das Gewächshaus',
+      'Wir suchen eine Person, die sich um unsere Pflanzen kümmert. Sie arbeiten mit uns im Gewächshaus und sorgen dafür, dass die jungen Pflanzen genug Wasser und Licht haben. Zu Ihren Aufgaben gehören die Pflege der Beete und die Vorbereitung der Aussaat. Gemeinsam mit dem Team dokumentieren Sie die Entwicklung der Pflanzen und planen den nächsten Anbau.'],
+    ['fr', 'Jardinier pour notre serre',
+      'Nous recherchons une personne pour entretenir les plantes dans notre serre. Vous préparez les semis avec notre équipe et vous veillez à ce que les jeunes plants reçoivent assez d’eau et de lumière. Vous entretenez aussi les outils et les espaces de travail. Vous notez les observations et vous aidez à organiser les prochaines plantations.'],
+    ['it', 'Giardiniere per la nostra serra',
+      'La nostra azienda ricerca una persona per la gestione della serra. Le mansioni comprendono la cura delle piante, la preparazione dei semi e la pulizia degli attrezzi. È richiesta esperienza di lavoro nel settore e capacità di collaborare con i colleghi. La persona si occupa anche del registro delle semine e del controllo degli impianti di irrigazione.'],
+    ['en', 'Greenhouse gardener',
+      'You will work with our gardening team to grow plants in the greenhouse. Your responsibilities include watering the plants, preparing the soil for planting and keeping the equipment clean. The role requires experience with seedlings and the ability to work with others. You will also record plant growth and help the team plan the next planting season.'],
+  ])('uses the posting text to set the %s source and locale slots', (language, title, description) => {
+    const { job } = classify(ad('garden', {
+      jobContent: {
+        jobDescriptions: [{ languageIsoCode: language === 'de' ? 'fr' : 'de', title, description }],
+      },
+    })).candidate;
+    expect(job).toMatchObject({ sourceLang: language, title, description });
+    expect(job.titleByLocale).toEqual({ [language]: title });
+    expect(job.descriptionByLocale).toEqual({ [language]: description });
+    expect(job.slugByLocale).toEqual({ [language]: job.slug });
+    expect(job.requirementsByLocale).toEqual({ [language]: [] });
+  });
+
+  it('detects the source language when the API leaves it out', () => {
+    const description = 'You will work with our gardening team and take care of the plants in the greenhouse. You will water them every day and make sure they have enough light to grow. You will also prepare the soil for planting and keep the equipment clean. You will record the results and share them with the team at the end of every week.';
+    const { job } = classify(ad('garden', {
+      jobContent: { jobDescriptions: [{ title: 'Greenhouse gardener', description }] },
+    })).candidate;
+    expect(job.sourceLang).toBe('en');
+  });
+
+  it('keeps the API language when the posting mixes languages', () => {
+    const title = 'Technicien / Techniker';
+    const description = 'Vous entretenez les machines dans notre atelier et vous préparez les outils pour les autres membres de notre équipe. '
+      + 'Ihr Arbeitsplatz ist in unserer Werkstatt. Sie sind für die Pflege der Maschinen verantwortlich und helfen bei der Kontrolle der Geräte, damit unser Team sicher mit ihnen arbeiten kann. '
+      + 'Vous partagez vos observations avec votre équipe.';
+    const { job } = classify(ad('workshop', {
+      jobContent: { jobDescriptions: [{ languageIsoCode: 'fr', title, description }] },
+    })).candidate;
+    expect(job.sourceLang).toBe('fr');
+    expect(job.descriptionByLocale).toEqual({ fr: description });
+  });
+
   it('publishes a public ad with the source fields the job page needs', () => {
     const { job } = classify(ad('a1')).candidate;
     expect(job).toMatchObject({
