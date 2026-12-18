@@ -815,6 +815,24 @@ describe('invocation and kit loading', () => {
     expect(resolveInvocation({ args: { ...args, dryRun: true }, env: { SOCIAL_EXPLAINER_MODE: 'live' } as never })).toMatchObject({ dryRun: true });
   });
 
+  const marker = 'site-social-video-cadence@2026-12-19T08:25Z';
+  it.each([
+    ['off', marker, true, true],
+    ['dry', marker, false, true],
+    ['live', marker, false, false],
+    ['off', undefined, false, true],
+    ['off', '   ', false, true],
+  ])('dispatch with mode=%s loop_clock=%s → skip=%s dryRun=%s', (mode, loopClock, skip, dryRun) => {
+    const args = { only: null, date: null, out: null, dryRun: false };
+    const env = {
+      GITHUB_EVENT_NAME: 'workflow_dispatch',
+      SOCIAL_EXPLAINER_MODE: mode,
+      DISPATCH_DRY_RUN: 'false',
+      ...(loopClock === undefined ? {} : { LOOP_CLOCK: loopClock }),
+    };
+    expect(resolveInvocation({ args, env })).toMatchObject({ skip, dryRun });
+  });
+
   it('a missing kit says how to install it, instead of a bare import error', async () => {
     await expect(loadVideoKit(path.join(os.tmpdir(), 'no-such-kit-dir'))).rejects.toThrow(/npm ci --prefix scripts\/social-video/);
   });

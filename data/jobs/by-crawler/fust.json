@@ -119,7 +119,7 @@
       "slugByLocale": {
         "it": "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be-u8paxd",
         "en": "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be-u8paxd",
-        "de": "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be",
+        "de": "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be-u8paxd",
         "fr": "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be-u8paxd"
       },
       "requirementsByLocale": {},
@@ -145,7 +145,15 @@
           "maxValue": 104000,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "de": [
+          "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be"
+      ]
     },
     {
       "id": "company-ih0n8y",

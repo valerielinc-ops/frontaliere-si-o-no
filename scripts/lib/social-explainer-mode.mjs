@@ -85,6 +85,11 @@ export function gateLegacy({ env = process.env, log = console.log } = {}) {
   return replaced;
 }
 
+export function isScheduledTrigger(env = process.env) {
+  return env.GITHUB_EVENT_NAME === 'schedule'
+    || (env.GITHUB_EVENT_NAME === 'workflow_dispatch' && String(env.LOOP_CLOCK ?? '').trim() !== '');
+}
+
 /**
  * Entry point of the explainer workflow's own gate step:
  *   node scripts/lib/social-explainer-mode.mjs --gate-run
@@ -94,11 +99,13 @@ export function gateLegacy({ env = process.env, log = console.log } = {}) {
  *                          scheduled run unless the mode is `off`;
  *   SOCIAL_EXPLAINER_LIVE  `true` only for mode `live` AND not a dry run, i.e.
  *                          when the run uploads and queues.
- * `DISPATCH_DRY_RUN` carries the manual `dry_run` input (empty on schedules).
+ * A loop-clock dispatch counts as scheduled: `off` exits at the gate and
+ * `dry` builds only an artifact.
+ * `DISPATCH_DRY_RUN` carries the dispatch `dry_run` input (empty on native schedules).
  */
 export function gateRun({ env = process.env, log = console.log } = {}) {
   const mode = resolveSocialExplainerMode(env);
-  const scheduled = String(env.GITHUB_EVENT_NAME ?? '') === 'schedule';
+  const scheduled = isScheduledTrigger(env);
   const dryRequested = String(env.DISPATCH_DRY_RUN ?? '').trim().toLowerCase() === 'true';
   const run = !(scheduled && mode === 'off');
   const live = run && mode === 'live' && !dryRequested;

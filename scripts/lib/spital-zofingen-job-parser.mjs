@@ -21,10 +21,12 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify } from './crawler-template.mjs';
 import {
+  extractBalancedTagBlockWithStatus,
   fetchHtml,
   detectHealthcareCategory,
   detectHealthcareExperienceLevel,
 } from './hospital-custom-html-helpers.mjs';
+import { readAttr, scanMarkupStartTags } from './html-attr.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { extractJobPostingsLd, jobPostingDescriptionText, jobPostingAddress } from './jsonld-jobposting.mjs';
 
@@ -83,7 +85,133 @@ export function parseSpitalZofingenListing(html) {
   return out;
 }
 
-export async function fetchAllSpitalZofingenJobs() {
+function classedElementBlocks(html = '', tagName = '', className = '') {
+  const source = String(html || '');
+  return scanMarkupStartTags(source, tagName)
+    .filter(({ raw }) => readAttr(raw, 'class').split(/\s+/u).includes(className))
+    .map((opening) => ({
+      ...opening,
+      ...extractBalancedTagBlockWithStatus(
+        source.slice(opening.end),
+        tagName,
+        Math.max(1, source.length - opening.end),
+      ),
+    }));
+}
+
+function normalizeSpitalZofingenDetailHref(value = '') {
+  const href = String(value || '').trim();
+  const match = /^(?:https?:\/\/jobs\.spitalzofingen\.ch)?(\/offene-stellen\/[^"/]+\/[^"/]+\/?$)/iu.exec(href);
+  if (!match) return '';
+  return /^https?:\/\//iu.test(href) ? href : `https://${BOARD_HOST}${match[1]}`;
+}
+
+function listingTotalFromChips(html = '') {
+  const chips = classedElementBlocks(html, 'div', 'chips');
+  if (chips.length !== 1 || !chips[0].complete) return null;
+  const resetAnchors = scanMarkupStartTags(chips[0].html, 'a').filter(({ raw }) => (
+    readAttr(raw, 'title').trim().toLowerCase() === 'reset'
+      && ['reset', 'btn-chip', 'active'].every((token) => (
+        readAttr(raw, 'class').split(/\s+/u).includes(token)
+      ))
+  ));
+  if (resetAnchors.length !== 1) return null;
+  const reset = resetAnchors[0];
+  const content = extractBalancedTagBlockWithStatus(
+    chips[0].html.slice(reset.end),
+    'a',
+    Math.max(1, chips[0].html.length - reset.end),
+  );
+  if (!content.complete) return null;
+  const match = /^Alle\s+(\d+)$/iu.exec(jobPostingDescriptionText(content.html));
+  if (!match) return null;
+  const count = Number(match[1]);
+  return Number.isSafeInteger(count) && count >= 0 ? count : null;
+}
+
+/**
+ * The live board is a complete source-membership snapshot only when its active
+ * “Alle N” filter count matches every unique detail URL in its single jobsList.
+ * A missing/ambiguous count, container, malformed link, duplicate URL, or
+ * pagination/listing mismatch leaves the ordinary shrink guard in charge.
+ */
+function inspectSpitalZofingenListing(html = '') {
+  const source = String(html || '');
+  const jobsLists = classedElementBlocks(source, 'div', 'jobsList');
+  if (jobsLists.length !== 1 || !jobsLists[0].complete) {
+    return { detailUrls: parseSpitalZofingenListing(source), complete: false };
+  }
+
+  const listingHtml = jobsLists[0].html;
+  const detailUrls = parseSpitalZofingenListing(listingHtml);
+  const total = listingTotalFromChips(source);
+  if (total === null) return { detailUrls, complete: false };
+
+  const jobAnchors = scanMarkupStartTags(listingHtml, 'a').filter(({ raw }) => (
+    readAttr(raw, 'class').split(/\s+/u).includes('job')
+  ));
+  if (jobAnchors.length !== total || detailUrls.length !== total) {
+    return { detailUrls, complete: false };
+  }
+
+  const jobUrls = jobAnchors.map(({ raw }) => normalizeSpitalZofingenDetailHref(readAttr(raw, 'href')));
+  const uniqueJobUrls = new Set(jobUrls);
+  const sourceUrls = new Set(detailUrls);
+  if (jobUrls.some((url) => !url)
+    || uniqueJobUrls.size !== total
+    || sourceUrls.size !== total
+    || jobUrls.some((url) => !sourceUrls.has(url))) {
+    return { detailUrls, complete: false };
+  }
+
+  return { detailUrls, complete: true, total };
+}
+
+function spitalZofingenDetailIdentity(rawUrl = '') {
+  try {
+    const url = new URL(String(rawUrl || ''));
+    if (!['http:', 'https:'].includes(url.protocol)
+      || url.username
+      || url.password
+      || !isTrustedDomain(url.href)) return '';
+    const match = /^\/offene-stellen\/[^/]+\/([^/]+)\/?$/iu.exec(url.pathname);
+    return String(match?.[1] || '').toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+function retiredSpitalZofingenSourceProof(existingJobs = [], detailUrls = []) {
+  if (!Array.isArray(existingJobs) || !Array.isArray(detailUrls)) return [];
+  const currentUrls = new Set(detailUrls);
+  const currentIdentities = new Set(detailUrls.map(spitalZofingenDetailIdentity).filter(Boolean));
+  return existingJobs.flatMap((job) => {
+    const url = String(job?.url || '').trim();
+    const companyKey = String(job?.companyKey || '').toLowerCase();
+    if (!url
+      || (companyKey !== SPITAL_ZOFINGEN_KEY && !isTrustedDomain(url))
+      || currentUrls.has(url)) return [];
+    const identity = spitalZofingenDetailIdentity(url);
+    if (identity && currentIdentities.has(identity)) return [];
+    return [{
+      job,
+      reason: 'spital-zofingen-official-complete-listing-omission',
+      definitive: true,
+    }];
+  });
+}
+
+function attachRetiredSourceProof(jobs, proof) {
+  if (Array.isArray(proof) && proof.length > 0) {
+    Object.defineProperty(jobs, 'retiredSourceProof', {
+      value: proof,
+      enumerable: false,
+    });
+  }
+  return jobs;
+}
+
+export async function fetchAllSpitalZofingenJobs({ existingJobs = [] } = {}) {
   console.log(`🏥 Fetching ${SPITAL_ZOFINGEN_COMPANY_NAME} jobs`);
   console.log(`   Source: ${LISTING_URL} (Swiss Medical Network board)\n`);
 
@@ -94,9 +222,13 @@ export async function fetchAllSpitalZofingenJobs() {
     console.warn(`⚠️ Spital Zofingen listing fetch failed: ${err?.message || err}`);
     throw err;
   }
-  const detailUrls = parseSpitalZofingenListing(listingHtml);
+  const listing = inspectSpitalZofingenListing(listingHtml);
+  const detailUrls = listing.detailUrls;
   console.log(`  ✓ ${detailUrls.length} jobs from board listing`);
   if (!detailUrls.length) return [];
+  const retiredSourceProof = listing.complete
+    ? retiredSpitalZofingenSourceProof(existingJobs, detailUrls)
+    : [];
 
   const jobs = [];
   for (const url of detailUrls) {
@@ -174,5 +306,8 @@ export async function fetchAllSpitalZofingenJobs() {
   }
 
   console.log(`\n📋 Total ${SPITAL_ZOFINGEN_COMPANY_NAME} jobs discovered: ${jobs.length}`);
-  return jobs;
+  if (listing.complete) {
+    console.log(`  🧾 Complete official listing verified: ${listing.total} vacancy URL(s); ${retiredSourceProof.length} historical omission(s) proven.`);
+  }
+  return attachRetiredSourceProof(jobs, retiredSourceProof);
 }

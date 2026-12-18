@@ -4,27 +4,27 @@
   "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "78a12cd38165e9d39ca73fe0bd4f31582b50ee99",
+  "sourceCommit": "4e0a5e6679d8ca7e7a40ae9f2b59a2e2f7e5f7ca",
   "sourceCommitVerified": true,
   "artifactObservation": {
     "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
     "sourceRef": "main",
-    "sourceCommit": "78a12cd38165e9d39ca73fe0bd4f31582b50ee99"
+    "sourceCommit": "4e0a5e6679d8ca7e7a40ae9f2b59a2e2f7e5f7ca"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 728,
+  "crawlerCount": 730,
   "crawlerRosterCardinality": {
-    "sourceCommit": "78a12cd38165e9d39ca73fe0bd4f31582b50ee99",
+    "sourceCommit": "4e0a5e6679d8ca7e7a40ae9f2b59a2e2f7e5f7ca",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 728
+    "crawlerCount": 730
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:7b80a74bc89b73cb645d1f6735dfc2e7ca1c0e3683cbae18cbfc3b77a66fb806",
+    "rosterDigest": "sha256:e697256c60d3004c6976dcf34bf82411b955e2169b45fd9796467e41b1ee560e",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -515,6 +515,7 @@
     "scripts/update-prosenectute-ti-jobs.mjs",
     "scripts/update-protectas-jobs.mjs",
     "scripts/update-proton-jobs.mjs",
+    "scripts/update-provia-jobs-jobs.mjs",
     "scripts/update-psgn-jobs.mjs",
     "scripts/update-puk-zuerich-jobs.mjs",
     "scripts/update-pwc-jobs.mjs",
@@ -673,6 +674,7 @@
     "scripts/update-vaxcyte-jobs.mjs",
     "scripts/update-veeam-jobs.mjs",
     "scripts/update-vereinaklosters-jobs.mjs",
+    "scripts/update-vicollective-ag-jobs.mjs",
     "scripts/update-victorinox-jobs.mjs",
     "scripts/update-villa-im-park-jobs.mjs",
     "scripts/update-visilabgroup-ch-jobs.mjs",
@@ -938,8 +940,8 @@
     {
       "file": "crawler-group-06.yml",
       "sourceLogic": "crawler-group-06-logic.yml",
-      "sourceSha256": "cd576d84283ddc163999a033f315ab34c2b269ce79a550ad0ebf5cd49cb396c1",
-      "artifactSha256": "90974c8fdd2c63caa74c10f8d5039fe59dbaefa2f12b7793c56ff3d804cc4c46",
+      "sourceSha256": "d8d1577a4a866890236c3ddc3e47e138c522f91f91a6a11d6d9c196215bbf62e",
+      "artifactSha256": "1223b567a7c6ec31dd3198568672eb75911d28927a577a9d40ef61c28291b0fd",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "merian-iselin",
@@ -972,14 +974,15 @@
         "mueller-steinmaur",
         "siegfried",
         "hpjob-ch",
-        "vtmpersonal-ch"
+        "vtmpersonal-ch",
+        "vicollective-ag"
       ]
     },
     {
       "file": "crawler-group-07.yml",
       "sourceLogic": "crawler-group-07-logic.yml",
-      "sourceSha256": "f7862e261913d563665c17f776e8698cbbf7d54b712c858661e59c4f782b6530",
-      "artifactSha256": "db8174c8470be8a875b538763c7aaa0d211a6127da7f4f3a0ffc3b4032356277",
+      "sourceSha256": "81943be7d6b6fc53add18c248b1d2a6afa2d78a305654d6356a6d16c25344c16",
+      "artifactSha256": "043c0e857e7a1e6812d9243477a1e717b49693c5e871ca74b97f7b0feafd38c4",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "spital-emmental",
@@ -1012,7 +1015,8 @@
         "lonza",
         "kita-summervogel",
         "mpa-praxisstellen-ch",
-        "cogestim-ch"
+        "cogestim-ch",
+        "provia-jobs"
       ]
     },
     {
