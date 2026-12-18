@@ -104,10 +104,12 @@ function labelNames(labels) {
 /**
  * Titoli delle issue che un monitor chiude da sé sulla misura, e che quindi un
  * merge non deve chiudere. Le famiglie attive sono `[crawler-health] <slug>: …`,
- * risolta da `crawler-health-monitor.yml`, e `Cloud Function error: <name>`,
+ * risolta da `crawler-health-monitor.yml`; `Cloud Function error: <name>`,
  * risolta da `cloud-function-error-issue-sync.mjs` dopo una lettura completa e
- * pulita. `tests/pr-body-closing-ref-monitor.test.ts` lega ogni prefisso al
- * relativo closer così `Addresses` non può diventare orfano.
+ * pulita; e `Crawler Failure: Run <slug>`, risolta dal reconciler dopo aver
+ * verificato crawler-health e ledger di generazione. Il test
+ * `tests/pr-body-closing-ref-monitor.test.ts` lega ogni prefisso al relativo
+ * closer così `Addresses` non può diventare orfano.
  *
  * Si estende a un'altra famiglia SOLO quando il suo closer chiude davvero:
  * con `Addresses` e un closer che non chiude, la issue resterebbe aperta per
@@ -115,8 +117,9 @@ function labelNames(labels) {
  */
 export const CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE = /^\[crawler-health\] /;
 export const CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE = /^Cloud Function error: /;
+export const CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE = /^Crawler Failure: Run [^\s]+$/;
 export const MONITOR_OWNED_CLOSE_TITLE_RE = new RegExp(
-  `^(?:${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
+  `^(?:${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
 );
 
 /**
@@ -175,7 +178,7 @@ export function closingRefFor(issue) {
       aggregate: false,
       reason:
         'issue di un monitor che la chiude da sé dopo una misura pulita '
-        + '(crawler-health oppure Cloud Function Errors Monitor): '
+        + '(crawler-health, Cloud Function Errors Monitor oppure crawler site-health/ledger reconciler): '
         + '`Closes` la chiuderebbe al merge, prima che il monitor abbia misurato il codice corretto.',
     };
   }
