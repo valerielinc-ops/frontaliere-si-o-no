@@ -14,7 +14,6 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { LOCALE_EDITORIAL } from '@/build-plugins/editorialContent';
 import {
-  NOT_OPEN_YET,
   PASTE_LINK_ITALIAN_PATH,
   PASTE_LINK_LINKED_PATHS,
   isPasteLinkStaticPage,
@@ -80,9 +79,13 @@ describe('«Candidati con un link»: own static body, in all four languages', ()
     });
   }
 
-  // While PASTE_LINK_APPLICATION is off the page is indexable but the service is closed: the text says so and
-  // does not claim, in the present tense, that an application can be started here. The PR that turns the switch
-  // on removes NOT_OPEN_YET and restores the present-tense copy; it also edits this block.
+  const CLOSED_SERVICE_NOTICE: Record<PasteLinkLocale, RegExp> = {
+    it: /non è ancora aperto/i,
+    en: /not open yet/i,
+    de: /noch nicht geöffnet/i,
+    fr: /pas encore ouvert/i,
+  };
+
   const PRESENT_TENSE_CLAIMS: Record<PasteLinkLocale, string[]> = {
     it: ['Da qui ti candidi', 'Incolli il link', 'Controlli i dati', 'Paghi 2,99', 'Il prezzo è di', 'Va bene la pagina'],
     en: ['From here you apply', 'You paste the link', 'You check the details', 'You pay €2.99', 'The price is', 'works, on an employer'],
@@ -91,13 +94,12 @@ describe('«Candidati con un link»: own static body, in all four languages', ()
   };
 
   for (const locale of LOCALES) {
-    it(`${locale}: says first that the service is not open yet and claims nothing in the present tense`, () => {
+    it(`${locale}: describes the open service in the present tense`, () => {
       const blocks = renderPasteLinkEditorial(locale);
-      expect(NOT_OPEN_YET[locale].length).toBeGreaterThan(30);
-      expect(blocks[0]).toBe(NOT_OPEN_YET[locale]);
-      expect(blocks[1]).toMatch(/^<h2/);
+      expect(blocks[0]).toMatch(/^<h2/);
       const text = plain(blocks);
-      for (const phrase of PRESENT_TENSE_CLAIMS[locale]) expect(text, phrase).not.toContain(phrase);
+      expect(text).not.toMatch(CLOSED_SERVICE_NOTICE[locale]);
+      for (const phrase of PRESENT_TENSE_CLAIMS[locale]) expect(text, phrase).toContain(phrase);
     });
   }
 
