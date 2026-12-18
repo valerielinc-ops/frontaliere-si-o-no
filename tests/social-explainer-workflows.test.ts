@@ -173,10 +173,12 @@ describe('social-explainer-video.yml', () => {
     expect(job.env.ONLY).toContain("github.event.schedule == '5 7 * * 1' && 'border'");
   });
 
-  it('a manual dispatch is a dry run by default and exposes only, date and dry_run', () => {
+  it('a manual dispatch is a dry run by default and exposes only, date, dry_run and the loop-clock marker', () => {
     const inputs = doc.on.workflow_dispatch.inputs;
-    expect(Object.keys(inputs)).toEqual(['only', 'date', 'dry_run']);
+    expect(Object.keys(inputs)).toEqual(['only', 'date', 'dry_run', 'loop_clock']);
     expect(inputs.dry_run.default).toBe('true');
+    // Set only by the Cloud Scheduler loop clock: empty on a hand-started run.
+    expect(inputs.loop_clock).toMatchObject({ required: false, default: '' });
   });
 
   it('serialises runs, runs on main only, has permission to commit and enough time', () => {
