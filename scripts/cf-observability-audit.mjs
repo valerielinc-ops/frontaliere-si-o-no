@@ -13,6 +13,8 @@
 import { createGithubIssue, resolveGithubIssue } from './lib/github-issue-creator.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { buildScheda } from './lib/monitor-scheda.mjs';
+import { isTransientCfError } from './lib/cf-analytics.mjs';
+import { parseRetryAfterMs, transportErrorKind } from './lib/transient-fetch.mjs';
 
 export const WORKER_NAME = 'frontaliere-locale-router';
 export const ISSUE_TITLE_PREFIX = 'Cloudflare observability: ';
@@ -22,6 +24,12 @@ export const WINDOW_DAYS = 7;
 // window to establish the state at the left boundary. Locale-router deploys
 // normally provide several such records; without one the receipt fails closed.
 export const SAMPLING_HISTORY_LOOKBACK_DAYS = 30;
+export const WORKERS_DATASET = 'workers';
+// The workflow has a 15-minute hard timeout. Keep telemetry retries inside a
+// shared 10-minute budget so the remaining audit/history work can finish.
+export const TELEMETRY_QUERY_BUDGET_MS = 10 * 60 * 1000;
+export const TELEMETRY_ATTEMPT_TIMEOUT_MS = 30 * 1000;
+export const TELEMETRY_MAX_ATTEMPTS = 4;
 // First full window after the fixes of 2026-10-30 are live. Earlier runs only
 // print: the window still holds the old traffic, and each issue would start an
 // autonomous fix for a problem already solved.
@@ -579,26 +587,195 @@ export function buildIssueBody(check) {
   ].join('\n');
 }
 
-async function telemetry(body) {
-  const url = `https://api.cloudflare.com/client/v4/accounts/${process.env.CF_ACCOUNT_ID}/workers/observability/telemetry/query`;
-  let lastError = 'no attempt';
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.CF_API_TOKEN}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-    const text = await res.text();
-    try {
-      const json = JSON.parse(text);
-      if (res.ok && json.success !== false) return json.result;
-      lastError = `HTTP ${res.status} ${JSON.stringify(json.errors ?? [])}`;
-    } catch {
-      lastError = `HTTP ${res.status} non-JSON answer`;
-    }
-    await new Promise((resolve) => setTimeout(resolve, 5000 * (attempt + 1)));
+function workersTelemetryBody(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    throw new TypeError('Workers Observability query body must be an object');
   }
-  throw new Error(`telemetry query failed: ${lastError}`);
+  const parameters = body.parameters && typeof body.parameters === 'object' && !Array.isArray(body.parameters)
+    ? body.parameters
+    : {};
+  return {
+    ...body,
+    parameters: { ...parameters, datasets: [WORKERS_DATASET] },
+  };
+}
+
+function safeTelemetryLabel(value, fallback) {
+  return typeof value === 'string' && /^[a-zA-Z0-9._:-]{1,100}$/.test(value) ? value : fallback;
+}
+
+/** @param {unknown} value @returns {value is Record<string, unknown>} */
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function telemetryBytesRead(json) {
+  const bytes = json?.result?.statistics?.bytes_read;
+  return Number.isSafeInteger(bytes) && bytes >= 0 ? bytes : null;
+}
+
+function safeTelemetryError({ queryId, phase, attempt, status, retryAfterMs, bytesRead, failureKind }) {
+  return Object.assign(
+    new Error(`Workers Observability query failed (${phase}; ${failureKind}; ${status ?? 'network'})`),
+    { name: 'WorkersTelemetryQueryError', status, retryAfterMs, bytesRead, queryId, phase, attempt, failureKind },
+  );
+}
+
+function isTransientTelemetryFailure(error) {
+  if (isTransientCfError(error)) return true;
+  return ['timeout', 'dns', 'reset', 'refused', 'unreachable-network'].includes(transportErrorKind(error));
+}
+
+function isRetryableTelemetryStatus(status) {
+  return status === 408 || status === 425 || status === 429 || (status >= 500 && status <= 599);
+}
+
+async function fetchTelemetryResponse(url, requestBody, fetchImpl, timeoutMs, token) {
+  const controller = new AbortController();
+  let observedResponse = null;
+  let timedOut = false;
+  let timer;
+  const operation = (async () => {
+    const response = await fetchImpl(url, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(requestBody),
+      signal: controller.signal,
+    });
+    observedResponse = response;
+    // Keep the same deadline through body consumption; a fast header response
+    // must not leave a stalled response body outside the retry budget.
+    const text = await response.text();
+    return { response, text };
+  })();
+  const deadline = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+      const error = new Error('Workers Observability request timed out');
+      error.name = 'TimeoutError';
+      if (observedResponse) {
+        error.responseStatus = Number.isInteger(observedResponse.status) ? observedResponse.status : null;
+        error.retryAfterHeader = observedResponse.headers?.get?.('retry-after') ?? null;
+      }
+      reject(error);
+    }, timeoutMs);
+  });
+  try {
+    return await Promise.race([operation, deadline]);
+  } catch (error) {
+    if (timedOut) {
+      const timeout = new Error('Workers Observability request timed out');
+      timeout.name = 'TimeoutError';
+      if (observedResponse) {
+        timeout.responseStatus = Number.isInteger(observedResponse.status) ? observedResponse.status : null;
+        timeout.retryAfterHeader = observedResponse.headers?.get?.('retry-after') ?? null;
+      }
+      throw timeout;
+    }
+    if (observedResponse && error && typeof error === 'object') {
+      error.responseStatus = Number.isInteger(observedResponse.status) ? observedResponse.status : null;
+      error.retryAfterHeader = observedResponse.headers?.get?.('retry-after') ?? null;
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    controller.abort();
+  }
+}
+
+/**
+ * Execute one Workers Observability query with a shared wall-clock budget.
+ * Only redacted, machine-safe fields are logged for failures.
+ *
+ * @param {object} body
+ * @param {{phase?: string, deadlineAt?: number, fetchImpl?: (url:string, init:RequestInit)=>Promise<{ok:boolean, status:number, headers:{get:(name:string)=>string|null}, text:()=>Promise<string>}>, sleepImpl?: (ms:number)=>Promise<void>, nowImpl?: ()=>number, logger?: (record:object)=>void, attemptTimeoutMs?: number, maxAttempts?: number, accountId?: string, token?: string}} [options]
+ */
+export async function queryWorkersTelemetry(body, options = {}) {
+  const {
+    phase: rawPhase = body?.view === 'events' ? 'events' : 'calculations',
+    fetchImpl = fetch,
+    sleepImpl = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+    nowImpl = Date.now,
+    logger = (record) => console.error(`[cf-observability-audit] telemetry ${JSON.stringify(record)}`),
+    attemptTimeoutMs = TELEMETRY_ATTEMPT_TIMEOUT_MS,
+    maxAttempts = TELEMETRY_MAX_ATTEMPTS,
+    accountId = process.env.CF_ACCOUNT_ID,
+    token = process.env.CF_API_TOKEN,
+  } = options;
+  const phase = safeTelemetryLabel(rawPhase, 'unknown');
+  const requestBody = workersTelemetryBody(body);
+  const queryId = safeTelemetryLabel(requestBody.queryId, 'workers-telemetry');
+  const deadlineAt = Number.isFinite(options.deadlineAt)
+    ? options.deadlineAt
+    : nowImpl() + TELEMETRY_QUERY_BUDGET_MS;
+  const url = `https://api.cloudflare.com/client/v4/accounts/${accountId}/workers/observability/telemetry/query`;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    const remainingMs = deadlineAt - nowImpl();
+    if (remainingMs <= 0) {
+      const error = safeTelemetryError({ queryId, phase, attempt, status: 'deadline', retryAfterMs: null, bytesRead: null, failureKind: 'deadline' });
+      logger({ queryId, phase, attempt, status: 'deadline', retryAfterMs: null, bytesRead: null, failureKind: 'deadline' });
+      throw error;
+    }
+    const timeoutMs = Math.max(1, Math.min(attemptTimeoutMs, remainingMs));
+    let status = null;
+    let retryAfterMs = null;
+    let bytesRead = null;
+    let failure = null;
+    let retryable = false;
+
+    try {
+      const { response, text } = await fetchTelemetryResponse(url, requestBody, fetchImpl, timeoutMs, token);
+      status = Number.isInteger(response.status) ? response.status : null;
+      let json = null;
+      try {
+        json = JSON.parse(text);
+      } catch {
+        // Response bodies can contain query data; never include them in errors.
+      }
+      bytesRead = telemetryBytesRead(json);
+      const retryHeader = response.headers?.get?.('retry-after');
+      retryAfterMs = parseRetryAfterMs(retryHeader, {
+        nowMs: nowImpl(),
+        capMs: Number.MAX_SAFE_INTEGER,
+      });
+      if (response.ok && json && json.success !== false) return json.result;
+
+      failure = safeTelemetryError({
+        queryId, phase, attempt, status: status ?? 'invalid-response', retryAfterMs, bytesRead,
+        failureKind: status !== null && isRetryableTelemetryStatus(status) ? 'transient-http' : 'http',
+      });
+      retryable = status !== null && isRetryableTelemetryStatus(status);
+    } catch (error) {
+      const responseStatus = Number.isInteger(error?.responseStatus) ? error.responseStatus : null;
+      status = responseStatus ?? (error?.name === 'TimeoutError' ? 'timeout' : 'network');
+      const failureKind = error?.name === 'TimeoutError'
+        ? 'timeout'
+        : responseStatus !== null ? 'response-body' : 'network';
+      retryAfterMs = parseRetryAfterMs(error?.retryAfterHeader, {
+        nowMs: nowImpl(),
+        capMs: Number.MAX_SAFE_INTEGER,
+      });
+      retryable = responseStatus === null || (responseStatus >= 200 && responseStatus <= 299)
+        ? isTransientTelemetryFailure(error)
+        : isRetryableTelemetryStatus(responseStatus);
+      failure = safeTelemetryError({ queryId, phase, attempt, status, retryAfterMs, bytesRead: null, failureKind });
+      failure.failureKind = failureKind;
+    }
+
+    logger({ queryId, phase, attempt, status: status ?? 'invalid-response', retryAfterMs, bytesRead, failureKind: failure.failureKind });
+    if (!retryable || attempt === maxAttempts) throw failure;
+
+    const backoffMs = Math.min(1000 * (2 ** (attempt - 1)), 30_000);
+    const delayMs = retryAfterMs ?? backoffMs;
+    const retryBudgetMs = deadlineAt - nowImpl();
+    if (delayMs >= retryBudgetMs) throw failure;
+    if (delayMs > 0) await sleepImpl(delayMs);
+  }
+  throw safeTelemetryError({
+    queryId, phase, attempt: maxAttempts, status: 'exhausted', retryAfterMs: null, bytesRead: null, failureKind: 'exhausted',
+  });
 }
 
 function logSamplingRate(value) {
@@ -884,7 +1061,19 @@ async function collectSamplingHistory(timeframe) {
 const STATUS = '$workers.event.response.status';
 const PATH = '$workers.event.path';
 
-export async function collectSnapshot(now = Date.now()) {
+/**
+ * @param {number} [now]
+ * @param {{telemetryQuery?: typeof queryWorkersTelemetry, samplingHistoryQuery?: typeof collectSamplingHistory, parityQuery?: typeof collectJobCanonParity, settingsFetch?: (url:string, init?:RequestInit)=>Promise<{ok:boolean, status:number, json:()=>Promise<unknown>}>}} [dependencies]
+ */
+export async function collectSnapshot(now = Date.now(), dependencies = {}) {
+  const {
+    telemetryQuery = queryWorkersTelemetry,
+    samplingHistoryQuery = collectSamplingHistory,
+    parityQuery = collectJobCanonParity,
+    settingsFetch = fetch,
+  } = dependencies;
+  const telemetryDeadlineAt = Date.now() + TELEMETRY_QUERY_BUDGET_MS;
+  const runTelemetry = (body, phase) => telemetryQuery(body, { phase, deadlineAt: telemetryDeadlineAt });
   const timeframe = {
     auditFrom: now - (WINDOW_DAYS + SAMPLING_HISTORY_LOOKBACK_DAYS) * 864e5,
     from: now - WINDOW_DAYS * 864e5,
@@ -893,20 +1082,20 @@ export async function collectSnapshot(now = Date.now()) {
   const service = filter('$metadata.service', 'eq', WORKER_NAME);
   let id = 0;
   const query = async (filters, groupBy, limit = 50) => {
-    const result = await telemetry({
+    const result = await runTelemetry({
       queryId: `cf-observability-audit-${++id}`,
       view: 'calculations',
       limit,
       timeframe: { from: timeframe.from, to: timeframe.to },
       parameters: {
-        datasets: [],
+        datasets: [WORKERS_DATASET],
         filters: [service, ...filters],
         calculations: [{ operator: 'count' }],
         limit,
         groupBys: groupBy ? [{ type: 'string', value: groupBy }] : [],
         ...(groupBy ? { orderBy: { value: 'count', order: 'desc' } } : {}),
       },
-    });
+    }, 'calculation');
     return result.calculations?.[0] ?? {};
   };
   const count = async (...filters) => (await query(filters)).aggregates?.[0]?.value ?? 0;
@@ -922,19 +1111,19 @@ export async function collectSnapshot(now = Date.now()) {
   // Job-canon evidence is queried per UTC-day window (see
   // collectJobCanonDailyWindows), not as one 7-day grouped query.
   const windowMeasure = async (filters, from, to) => {
-    const result = await telemetry({
+    const result = await runTelemetry({
       queryId: `cf-observability-audit-job-canon-window-${++id}`,
       view: 'calculations',
       limit: 1,
       timeframe: { from, to },
       parameters: {
-        datasets: [],
+        datasets: [WORKERS_DATASET],
         filters: [service, ...filters],
         calculations: [{ operator: 'count' }],
         limit: 1,
         groupBys: [],
       },
-    });
+    }, 'job-canon-window');
     const row = result.calculations?.[0]?.aggregates?.[0];
     return {
       count: Number.isFinite(row?.value) ? row.value : 0,
@@ -956,39 +1145,45 @@ export async function collectSnapshot(now = Date.now()) {
   // Cloudflare accepts granularity as a millisecond bucket width and returns
   // these daily series aligned to 00:00:00 UTC. The aggregate is deliberately
   // ignored: budget and retirement checks need evidence for each intersecting day.
-  const workerLogSampling = await telemetry({
+  const workerLogSampling = await runTelemetry({
     queryId: 'cf-observability-audit-worker-log-sampling',
     view: 'calculations',
     granularity: UTC_DAY_MS,
     limit: 1,
     timeframe: { from: timeframe.from, to: timeframe.to },
     parameters: {
-      datasets: [],
+      datasets: [WORKERS_DATASET],
       filters: [service],
       calculations: [{ operator: 'count' }],
       limit: 1,
       groupBys: [],
     },
-  });
+  }, 'worker-log-sampling');
   const workerLogSamplingCalculation = workerLogSampling.calculations?.[0] ?? null;
-  const samplingHistory = await collectSamplingHistory(timeframe);
+  const samplingHistory = await samplingHistoryQuery(timeframe);
 
-  const events = await telemetry({
+  const events = await runTelemetry({
     queryId: 'cf-observability-audit-size',
     view: 'events',
     limit: 100,
     timeframe: { from: now - 36e5, to: now },
-    parameters: { datasets: [], filters: [service], calculations: [], groupBys: [] },
-  });
+    parameters: { datasets: [WORKERS_DATASET], filters: [service], calculations: [], groupBys: [] },
+  }, 'event-size');
   const sizes = (events.events?.events ?? []).map((e) => e.$metadata?.eventSize).filter(Number.isFinite);
 
-  const settingsRes = await fetch(
+  const settingsRes = await settingsFetch(
     `https://api.cloudflare.com/client/v4/accounts/${process.env.CF_ACCOUNT_ID}/workers/scripts/${WORKER_NAME}/script-settings`,
     { headers: { Authorization: `Bearer ${process.env.CF_API_TOKEN}` } },
   );
   const settings = await settingsRes.json();
-  if (!settingsRes.ok || settings.success === false) throw new Error(`script-settings HTTP ${settingsRes.status}`);
-  const observability = settings.result?.observability ?? {};
+  if (!settingsRes.ok) throw new Error(`script-settings HTTP ${settingsRes.status}`);
+  if (!isRecord(settings) || typeof settings.success !== 'boolean') {
+    throw new Error('script-settings response schema invalid');
+  }
+  if (settings.success === false) throw new Error(`script-settings HTTP ${settingsRes.status}`);
+  const result = isRecord(settings.result) ? settings.result : {};
+  const observability = isRecord(result.observability) ? result.observability : {};
+  const observabilityLogs = isRecord(observability.logs) ? observability.logs : {};
 
   const { total, requestProfileEvents } = await countInvocationEvents(count);
   return {
@@ -1010,7 +1205,7 @@ export async function collectSnapshot(now = Date.now()) {
     jobCanonV1UnscannedDays,
     workerLogSamplingExpectedDays: utcDaysInTimeframe(timeframe),
     workerLogSamplingBuckets: workerLogSamplingBuckets(workerLogSamplingCalculation),
-    jobCanonParity: await collectJobCanonParity(),
+    jobCanonParity: await parityQuery(),
     samplingHistory,
     queryWindowDays: (timeframe.to - timeframe.from) / 864e5,
     internalCrawlerRequests: await count(filter(USER_AGENT, 'includes', INTERNAL_CRAWLER_UA)),
@@ -1020,8 +1215,8 @@ export async function collectSnapshot(now = Date.now()) {
     googlebotTotal: await count(filter(USER_AGENT, 'includes', 'Googlebot')),
     googlebot301: await count(filter(USER_AGENT, 'includes', 'Googlebot'), filter(STATUS, 'eq', 301, 'number')),
     avgEventBytes: sizes.length ? sizes.reduce((sum, size) => sum + size, 0) / sizes.length : 0,
-    samplingRate: Number.isFinite(observability.logs?.head_sampling_rate)
-      ? observability.logs.head_sampling_rate
+    samplingRate: Number.isFinite(observabilityLogs.head_sampling_rate)
+      ? observabilityLogs.head_sampling_rate
       : null,
     redactQueryString: observability.redact_query_string,
   };
