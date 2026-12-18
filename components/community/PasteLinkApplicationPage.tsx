@@ -320,7 +320,7 @@ export default function PasteLinkApplicationPage({
   const video = PASTE_LINK_EXPLAINER_VIDEOS[locale];
 
   return (
-    <div className={`mx-auto w-full px-4 ${posting ? 'max-w-xl pt-3' : 'max-w-[1120px] pt-6 sm:pt-10'}`} data-testid="paste-link-page">
+    <div className={`mx-auto w-full px-4 ${posting ? 'paste-link-payment-clearance max-w-xl pt-3' : 'max-w-[1120px] pt-6 sm:pt-10'}`} data-bottom-overlay={showPayment ? 'paste-link-payment' : undefined} data-testid="paste-link-page">
       <div className={!posting && video ? 'grid items-start gap-8 lg:grid-cols-2 lg:gap-12' : undefined}>
         <div className={posting ? 'min-w-0' : 'min-w-0 max-w-2xl'}>
           <header>
@@ -546,7 +546,7 @@ export default function PasteLinkApplicationPage({
       {/* The amount and the button stay on screen, as in the offer; the pay button is drawn in the slot below. */}
       {showPayment && !redirectUrl && (
         <div
-          className="sticky bottom-0 z-10 -mx-4 mt-6 border-t border-edge bg-surface px-4 pb-[calc(env(safe-area-inset-bottom,0px)+0.375rem)] pt-2 sm:mx-0 sm:px-0 [@media(max-height:480px)]:static"
+          className="paste-link-sticky-action sticky bottom-0 z-10 -mx-4 mt-6 border-t border-edge bg-surface px-4 pb-1.5 md:pb-[calc(env(safe-area-inset-bottom,0px)+0.375rem)] pt-2 sm:mx-0 sm:px-0 [@media(max-height:480px)]:static"
           data-testid="paste-link-actions"
         >
           <p className="text-center text-[13px] leading-tight text-body sm:text-sm" data-testid="paste-link-today">
