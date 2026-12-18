@@ -10,6 +10,15 @@ import { validateJobUrl, validateJobUrls } from '../scripts/lib/validate-job-url
 import { createSightingBuffer, pendingSpontaneousSightings, recordSpontaneousChannel } from '../scripts/lib/spontaneous-channels.mjs';
 import { resetDecisionModelState } from '../functions/src/lib/decisionModel.js';
 
+const { loadFirestoreAdmin, writeShadowRecord } = vi.hoisted(() => ({
+  loadFirestoreAdmin: vi.fn(),
+  writeShadowRecord: vi.fn(),
+}));
+vi.mock('../scripts/lib/firestore-admin.mjs', () => {
+  loadFirestoreAdmin();
+  return { getFirestoreDb: async () => ({ collection: () => ({ add: writeShadowRecord }) }) };
+});
+
 const {
   classifierSettings, classifyClosedPage, classifyJobs, closedHint, openQuestions, resetClassifierState, setClassifierCache,
 } = classifier;
@@ -136,6 +145,27 @@ describe('off: nothing happens', () => {
 });
 
 describe('shadow: records, changes nothing', () => {
+  it('skips the default shadow sink under Vitest or NODE_ENV=test and warns once', async () => {
+    const net = modelDouble({ category: 'sales', level: 'junior' });
+    const env = ENV({ DECISION_USE_CRAWLER: 'shadow' });
+    try {
+      vi.stubEnv('VITEST', 'true');
+      vi.stubEnv('NODE_ENV', 'production');
+      expect((await run([job()], env, { fetchImpl: net.fetchImpl })).asked).toBe(1);
+
+      resetClassifierState();
+      vi.stubEnv('VITEST', undefined);
+      vi.stubEnv('NODE_ENV', 'test');
+      expect((await run([job()], env, { fetchImpl: net.fetchImpl })).asked).toBe(1);
+
+      expect(loadFirestoreAdmin).not.toHaveBeenCalled();
+      expect(writeShadowRecord).not.toHaveBeenCalled();
+      expect(console.warn).toHaveBeenCalledExactlyOnceWith('job-classifier: shadow records not written in tests');
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it('asks once per posting with every open question, records rules against model, leaves the jobs identical', async () => {
     const jobs = [job()];
     const before = JSON.stringify(jobs);
