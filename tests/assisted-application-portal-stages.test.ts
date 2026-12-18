@@ -495,6 +495,7 @@ describe('application stage ownership', () => {
 
   it.each([
     ['different requisition route', (snapshot, selected) => ({ ...snapshot, url: selected.replace('Client-Advisor_R-12345', 'Other-Role_R-99999') })],
+    ['Workday account route', snapshot => ({ ...snapshot, url: 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/login' })],
     ['different frame', snapshot => ({ ...snapshot, fields: snapshot.fields.map(field => ({ ...field, frame: 1 })), buttons: snapshot.buttons.map(button => ({ ...button, frame: 1 })) })],
     ['different form', snapshot => ({ ...snapshot, fields: snapshot.fields.map(field => ({ ...field, formId: 'other-form' })), buttons: snapshot.buttons.map(button => ({ ...button, formId: 'other-form' })) })],
     ['duplicate Next controls', snapshot => ({ ...snapshot, buttons: [...snapshot.buttons, { ...snapshot.buttons[0], id: 'duplicate-next' }] })],

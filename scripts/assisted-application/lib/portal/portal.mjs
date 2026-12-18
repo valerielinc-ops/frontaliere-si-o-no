@@ -16343,7 +16343,7 @@ export async function submitViaPortal(ctx) {
         ...stageEntryProvenance(page.url()), job: ctx.job, url: page.url(),
       });
       const hasWorkdayStepControl = isWorkdayTenantUrl(ctx.applyUrl)
-        && (snapshot.buttons || []).some(button => !button?.chrome && !button?.href && !button?.leavesDocument
+        && (snapshot.buttons || []).some(button => !button?.chrome
           && NEXT_RE.test(String(button?.text || button?.label || button?.ariaLabel || '')));
       if (!workdayStepContinuity && hasWorkdayStepControl) {
         workdayStepContinuity = currentStage.kind === 'form'
