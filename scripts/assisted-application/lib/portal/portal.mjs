@@ -3916,14 +3916,6 @@ async function workdayStepDispatchBinding(page) {
   workdayStepDispatchBindingStates.set(page, state);
   state.ready = page.exposeBinding(WORKDAY_STEP_DISPATCH_ACK_BINDING, (source, receipt) => {
     const pending = state.pending.get(receipt?.token);
-    let currentPageUrl = '';
-    let currentFrameUrl = '';
-    try {
-      currentPageUrl = String(source?.page?.url?.() || '');
-      currentFrameUrl = String(source?.frame?.url?.() || '');
-    } catch {
-      return false;
-    }
     if (!pending || pending.acknowledged || source?.page !== page || source?.frame !== pending.frame
       || receipt?.secret !== pending.secret
       || receipt?.buttonId !== pending.buttonId
@@ -3932,11 +3924,10 @@ async function workdayStepDispatchBinding(page) {
       || receipt?.formId !== pending.formId
       || receipt?.formInstance !== pending.formInstance
       || receipt?.dispatchCount !== 1) return false;
-    if (currentPageUrl !== pending.url || currentFrameUrl !== pending.frameUrl) {
-      pending.resolve(false);
-      state.pending.delete(receipt.token);
-      return false;
-    }
+    // This is a receipt for the already-guarded capture event, not a second
+    // authorization decision. The in-frame capture listener synchronously
+    // validates P and F before target handlers run; checking URLs here would
+    // reject a valid Next after its handler navigates the page.
     pending.acknowledged = true;
     pending.resolve(true);
     state.pending.delete(receipt.token);
@@ -3988,6 +3979,13 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
   const expectedFrameUrl = String(button.frameUrl || '');
   if (!expectedFrameUrl) throw unresolvedPreDispatchControlClick();
   try {
+    if (new URL(expectedUrl).origin !== new URL(expectedFrameUrl).origin) {
+      throw unresolvedPreDispatchControlClick();
+    }
+  } catch {
+    throw unresolvedPreDispatchControlClick();
+  }
+  try {
     if (String(page.url() || '') !== expectedUrl || String(frame.url() || '') !== expectedFrameUrl) {
       throw unresolvedPreDispatchControlClick();
     }
@@ -4021,7 +4019,6 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
     formId: String(button.formId),
     formInstance: String(button.formInstance),
     url: expectedUrl,
-    frameUrl: expectedFrameUrl,
     acknowledged: false,
     resolve: acknowledge,
   };
@@ -4037,6 +4034,7 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
       expectedControlInstance: pending.controlInstance,
       expectedFormId: pending.formId,
       expectedFormInstance: pending.formInstance,
+      expectedPageUrl: pending.url,
       expectedFrameUrl,
       nextPattern: NEXT_RE.source,
       nextFlags: NEXT_RE.flags,

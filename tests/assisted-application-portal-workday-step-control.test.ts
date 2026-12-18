@@ -35,6 +35,7 @@ function setup({ pageUrl = url, frameUrl = pageUrl }: { pageUrl?: string; frameU
     expectedControlInstance: 'control-button-1',
     expectedFormId: 'form-1',
     expectedFormInstance: 'control-form-1',
+    expectedPageUrl: pageUrl,
     expectedFrameUrl: frameUrl,
     nextPattern: NEXT_RE.source,
     nextFlags: NEXT_RE.flags,
@@ -51,7 +52,9 @@ function setup({ pageUrl = url, frameUrl = pageUrl }: { pageUrl?: string; frameU
 }
 
 function dispatch(window: Window, target: Element, type: string) {
-  return target.dispatchEvent(new window.Event(type, { bubbles: true, cancelable: true }));
+  const event = new window.Event(type, { bubbles: true, cancelable: true });
+  target.dispatchEvent(event);
+  return event;
 }
 
 afterEach(() => {
@@ -116,23 +119,39 @@ describe('Workday Next dispatch guard', () => {
     expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);
   });
 
-  it('allows a selected frame on another origin when its live URL stays bound', () => {
+  it('refuses to arm a cross-origin frame before installing or dispatching a guard', () => {
     const pageUrl = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/job/Zurich/Role_R-42/apply/applyManually';
     const frameUrl = 'https://external.wd3.myworkdayjobs.com/en-US/Tenant/application?flow=1';
     const { window, button, args, acknowledgements } = setup({ pageUrl, frameUrl });
     let pageClicks = 0;
     button.addEventListener('click', () => { pageClicks += 1; });
 
+    expect(armWorkdayStepDispatchGuardInPage(button, args)).toMatchObject({ ok: false, reason: 'dispatch_binding_changed' });
+    expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'missing' });
+    expect(pageClicks).toBe(0);
+    expect(acknowledgements).toHaveLength(0);
+    expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(false);
+  });
+
+  it('blocks the event synchronously when top-level P drifts before capture', () => {
+    const { window, parentWindow, button, args, acknowledgements } = setup();
+    let pageHandlers = 0;
+    button.addEventListener('pointerdown', () => { pageHandlers += 1; });
+    button.addEventListener('mousedown', () => { pageHandlers += 1; });
+    button.addEventListener('click', () => { pageHandlers += 1; });
+
     expect(armWorkdayStepDispatchGuardInPage(button, args)).toMatchObject({ ok: true });
-    dispatch(window, button, 'pointerdown');
+    parentWindow.history.pushState({}, '', '/en-US/Tenant/job/Zurich/Role_R-42/apply/changed');
+    const pointerdown = dispatch(window, button, 'pointerdown');
     dispatch(window, button, 'mousedown');
     dispatch(window, button, 'click');
 
-    expect(pageClicks).toBe(1);
-    expect(acknowledgements).toHaveLength(1);
-    expect(acknowledgements[0]).not.toHaveProperty('url');
-    expect(acknowledgements[0]).not.toHaveProperty('frameUrl');
-    expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'dispatched', dispatchCount: 1 });
+    expect(pointerdown.defaultPrevented).toBe(true);
+    expect(pageHandlers).toBe(0);
+    expect(acknowledgements).toHaveLength(0);
+    expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({
+      status: 'blocked', reason: 'dispatch_binding_changed', dispatchCount: 0,
+    });
     expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);
   });
 

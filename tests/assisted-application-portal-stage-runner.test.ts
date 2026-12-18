@@ -62,15 +62,26 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
   state.snapshot = source || initial;
   const buttonTransitions = options.buttonTransitions || {};
   let workdayGuardArgument: any = null;
+  let workdayGuardStatus: any = { status: 'missing', dispatchCount: 0 };
   let selectedFrame: any = null;
   const exposedBindings = new Map<string, (source: any, receipt: any) => unknown>();
-  const dispatchWorkdayAcknowledgement = async () => {
+  const dispatchWorkdayCapture = () => {
     const argument = workdayGuardArgument;
-    if (!argument) return false;
+    if (!argument) return { allowed: true, acknowledge: null };
     workdayGuardArgument = null;
+    options.beforeWorkdayCapture?.();
+    const currentPageUrl = String(page.url() || '');
+    const currentFrameUrl = String((selectedFrame || page).url() || '');
+    if (currentPageUrl !== argument.expectedPageUrl || currentFrameUrl !== argument.expectedFrameUrl) {
+      workdayGuardStatus = { status: 'blocked', reason: 'dispatch_binding_changed', dispatchCount: 0 };
+      options.onWorkdayGuardBlocked?.();
+      return { allowed: false, acknowledge: null };
+    }
+    workdayGuardStatus = { status: 'dispatched', dispatchCount: 1 };
     const callback = exposedBindings.get('__frontaliereWorkdayStepDispatchAckV1');
-    if (!callback || options.acknowledgeWorkdayDispatch === false) return false;
-    options.beforeWorkdayDispatchAcknowledgement?.();
+    if (!callback || options.acknowledgeWorkdayDispatch === false) {
+      return { allowed: true, acknowledge: async () => false };
+    }
     const source = { page, frame: selectedFrame || page };
     const receipt = {
       token: argument.token,
@@ -82,12 +93,17 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
       formInstance: argument.expectedFormInstance,
       dispatchCount: 1,
     };
-    const accepted = await callback(source, receipt);
-    options.onWorkdayDispatchAcknowledged?.(accepted);
-    if (options.replayWorkdayDispatchAcknowledgement === true) {
-      options.onWorkdayDuplicateAcknowledgement?.(await callback(source, receipt));
-    }
-    return accepted === true;
+    return {
+      allowed: true,
+      acknowledge: async () => {
+        const accepted = await callback(source, receipt);
+        options.onWorkdayDispatchAcknowledged?.(accepted);
+        if (options.replayWorkdayDispatchAcknowledgement === true) {
+          options.onWorkdayDuplicateAcknowledgement?.(await callback(source, receipt));
+        }
+        return accepted === true;
+      },
+    };
   };
   const guard = vi.fn(async () => {
     expect(state.snapshot.url).toBe(options.guardUrl || reviewUrl);
@@ -110,8 +126,8 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
     content: async () => options.postingHtml || '',
     evaluate: async (fn: Function) => {
       if (fn.name === 'readWorkdayStepDispatchGuardInPage') return options.workdayGuardDocumentMissing === true
-        ? { status: 'missing' } : { status: 'dispatched', dispatchCount: 1 };
-      if (fn.name === 'clearWorkdayStepDispatchGuardInPage') { options.onWorkdayGuardClear?.(); return true; }
+        ? { status: 'missing' } : workdayGuardStatus;
+      if (fn.name === 'clearWorkdayStepDispatchGuardInPage') { options.onWorkdayGuardClear?.(); workdayGuardStatus = { status: 'missing', dispatchCount: 0 }; return true; }
       const source = String(fn);
       if (source.includes('navigator.userAgent')) return 'Chrome';
       if (source.includes("querySelectorAll('h1,")) {
@@ -146,17 +162,21 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
       const field = options.accounts && state.snapshot.fields.find((item: any) => item.id === controlId);
       const clickControl = async () => {
         const hadWorkdayGuard = Boolean(workdayGuardArgument);
-        const acknowledged = await dispatchWorkdayAcknowledgement();
-        if (hadWorkdayGuard && !acknowledged) return;
+        const capture = hadWorkdayGuard ? dispatchWorkdayCapture() : { allowed: true, acknowledge: null };
+        if (!capture.allowed) return;
         const transition = buttonTransitions[selector];
-        if (transition) return transition();
-        return finalClickError && state.snapshot.url === reviewUrl
-          ? Promise.reject(finalClickError)
-          : state.snapshot === source ? openClick() : click();
+        let result;
+        if (transition) result = await transition();
+        else if (finalClickError && state.snapshot.url === reviewUrl)
+          result = await Promise.reject(finalClickError);
+        else if (state.snapshot === source) result = await openClick();
+        else result = await click();
+        await capture.acknowledge?.();
+        return result;
       };
       return {
         evaluate: async (fn: Function, argument: any) => fn.name === 'armWorkdayStepDispatchGuardInPage'
-          ? (workdayGuardArgument = argument, options.onWorkdayDispatchGuardArmed?.(argument), { ok: true })
+          ? (workdayGuardArgument = argument, workdayGuardStatus = { status: 'armed', dispatchCount: 0 }, options.onWorkdayDispatchGuardArmed?.(argument), { ok: true })
           : { ok: true, contractJson: JSON.stringify(argument) },
         click: clickControl,
         count: async () => {
@@ -179,7 +199,7 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
           },
           click: (_options?: unknown) => clickControl(),
           evaluate: async (fn: Function, argument: any) => fn.name === 'armWorkdayStepDispatchGuardInPage'
-            ? (workdayGuardArgument = argument, { ok: true })
+            ? (workdayGuardArgument = argument, workdayGuardStatus = { status: 'armed', dispatchCount: 0 }, { ok: true })
             : field ? fn({ value: field.value || '' }, argument) : { ok: true, contractJson: JSON.stringify(argument) },
         }),
       };
@@ -919,7 +939,7 @@ describe('runner final guard across three application stages', () => {
     expect(dispatchUrls).toMatchObject({ expectedFrameUrl: frameUrl });
   });
 
-  it('allows a stable cross-origin Workday frame while the Node acknowledgement binds page and frame URLs', async () => {
+  it('hands off a cross-origin Workday frame before arming or clicking', async () => {
     const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
     const applyUrl = `${postingUrl}/apply`;
     const manualUrl = `${applyUrl}/applyManually`;
@@ -941,21 +961,26 @@ describe('runner final guard across three application stages', () => {
     };
     const received = { ...snapshot(manualUrl, 'Thank you for your application.', []), fields: [], buttons: [] };
     const acknowledgements: unknown[] = [];
+    const guardArm = vi.fn();
+    const nextTransition = vi.fn(() => { state.snapshot = finalStep; });
     const f = fixture(firstStep, null, review, null, {
       applyUrl, postingUrl, channelType: 'workday', guardUrl: manualUrl,
       frameUrl,
       receiptSnapshot: received,
+      onWorkdayDispatchGuardArmed: guardArm,
       onWorkdayDispatchAcknowledged: (value: unknown) => acknowledgements.push(value),
       job: { company: 'Richemont', title: 'Client Advisor' },
-      buttonTransitions: { '[data-aa-id="continue"]': () => { state.snapshot = finalStep; } },
+      buttonTransitions: { '[data-aa-id="continue"]': nextTransition },
     });
 
     const result = await f.run();
 
-    expect(result.event).toEqual({ type: 'submit_succeeded', channel: 'portal' });
-    expect(acknowledgements).toEqual([true]);
-    expect(f.guard).toHaveBeenCalledOnce();
-    expect(f.click).toHaveBeenCalledOnce();
+    expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'portal_control_click_unresolved' });
+    expect(guardArm).not.toHaveBeenCalled();
+    expect(acknowledgements).toEqual([]);
+    expect(nextTransition).not.toHaveBeenCalled();
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
     expect(f.openClick).not.toHaveBeenCalled();
   });
 
@@ -1061,11 +1086,11 @@ describe('runner final guard across three application stages', () => {
     expect(f.openClick).not.toHaveBeenCalled();
   });
 
-  it('rejects a Workday capture acknowledgement when the live top-level URL drifted', async () => {
+  it('rejects guarded Workday dispatch when P drifts after arm and before the locator click', async () => {
     const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
     const applyUrl = `${postingUrl}/apply`;
     const manualUrl = `${applyUrl}/applyManually`;
-    const frameUrl = 'https://application-frame.example.test/session?step=1';
+    const frameUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/application?step=1';
     let livePageUrl = manualUrl;
     const firstStep = {
       ...snapshot(manualUrl, 'Application details', [
@@ -1077,21 +1102,25 @@ describe('runner final guard across three application stages', () => {
       ],
     };
     const acknowledgements: unknown[] = [];
+    const blocked = vi.fn();
+    const nextTransition = vi.fn(() => { state.snapshot = review; });
     const f = fixture(firstStep, null, review, null, {
       applyUrl, postingUrl, channelType: 'workday', guardUrl: manualUrl,
       pageUrl: () => livePageUrl,
       frameUrl,
-      workdayGuardDocumentMissing: true,
-      beforeWorkdayDispatchAcknowledgement: () => { livePageUrl = `${manualUrl}?changed`; },
+      beforeWorkdayCapture: () => { livePageUrl = `${manualUrl}?changed`; },
+      onWorkdayGuardBlocked: blocked,
       onWorkdayDispatchAcknowledged: (value: unknown) => acknowledgements.push(value),
       job: { company: 'Richemont', title: 'Client Advisor' },
-      buttonTransitions: { '[data-aa-id="continue"]': () => { state.snapshot = review; } },
+      buttonTransitions: { '[data-aa-id="continue"]': nextTransition },
     });
 
     const result = await f.run();
 
     expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'portal_control_click_unresolved' });
-    expect(acknowledgements).toEqual([false]);
+    expect(blocked).toHaveBeenCalledOnce();
+    expect(acknowledgements).toEqual([]);
+    expect(nextTransition).not.toHaveBeenCalled();
     expect(f.guard).not.toHaveBeenCalled();
     expect(f.click).not.toHaveBeenCalled();
     expect(f.openClick).not.toHaveBeenCalled();

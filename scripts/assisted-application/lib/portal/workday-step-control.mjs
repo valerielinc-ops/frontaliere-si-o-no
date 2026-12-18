@@ -12,6 +12,7 @@ export function armWorkdayStepDispatchGuardInPage(button, {
   expectedControlInstance = '',
   expectedFormId = '',
   expectedFormInstance = '',
+  expectedPageUrl = '',
   expectedFrameUrl = '',
   nextPattern = '',
   nextFlags = 'i',
@@ -25,7 +26,16 @@ export function armWorkdayStepDispatchGuardInPage(button, {
     || !expectedButtonId || !expectedDocumentInstance || !expectedControlInstance
     || !acknowledgementBindingName || !acknowledgementSecret
     || typeof view[acknowledgementBindingName] !== 'function'
-    || !expectedFormId || !expectedFormInstance || !expectedFrameUrl) return fail('invalid_dispatch_binding');
+    || !expectedFormId || !expectedFormInstance || !expectedPageUrl || !expectedFrameUrl) return fail('invalid_dispatch_binding');
+  try {
+    // Cross-origin parent/frame ownership has no source-backed proof in this
+    // flow. Reject it before installing a dispatch guard or allowing a click.
+    if (new URL(expectedPageUrl).origin !== new URL(expectedFrameUrl).origin) {
+      return fail('dispatch_binding_changed');
+    }
+  } catch {
+    return fail('invalid_dispatch_binding');
+  }
   let nextRe;
   let submitRe;
   try {
@@ -64,8 +74,18 @@ export function armWorkdayStepDispatchGuardInPage(button, {
     return matches.length === 1 && matches[0] === owner;
   };
   const liveBindingMatches = () => {
+    let currentPageUrl = '';
+    try {
+      // Workday frames are currently accepted only when same-origin with the
+      // selected posting page. Reading top.location.href is synchronous in
+      // that contract and throws for cross-origin frames, which remain unknown.
+      currentPageUrl = String(view.top?.location?.href || '');
+    } catch {
+      return false;
+    }
     if (!button.isConnected || button.ownerDocument !== document
       || String(document.__frontalierePortalDocumentInstance || '') !== expectedDocumentInstance
+      || currentPageUrl !== expectedPageUrl
       || String(view.location?.href || '') !== expectedFrameUrl
       || !isUniqueIdOwner(expectedButtonId, button)
       || String(button.getAttribute('data-aa-id') || '') !== expectedButtonId
@@ -79,8 +99,6 @@ export function armWorkdayStepDispatchGuardInPage(button, {
       && isUniqueIdOwner(expectedFormId, owner)
       && hasNextOnlyName(button));
   };
-  if (!liveBindingMatches()) return fail('dispatch_binding_changed');
-
   const registry = view.__frontaliereWorkdayStepDispatchGuards
     || (view.__frontaliereWorkdayStepDispatchGuards = Object.create(null));
   if (registry[token]) return fail('dispatch_token_in_use');
@@ -142,11 +160,23 @@ export function armWorkdayStepDispatchGuardInPage(button, {
       state.dispatchCount = 1;
     }
   };
-  for (const eventName of ['pointerdown', 'mousedown', 'click']) {
-    view.addEventListener(eventName, state.listener, true);
-    state.eventNames.push(eventName);
+  const installListeners = () => {
+    for (const eventName of ['pointerdown', 'mousedown', 'click']) {
+      view.addEventListener(eventName, state.listener, true);
+      state.eventNames.push(eventName);
+    }
+    registry[token] = state;
+  };
+  if (!liveBindingMatches()) {
+    // Even if a caller accidentally continues after the failed arm result,
+    // keep a capture blocker installed so a cross-origin or drifted P/F
+    // document cannot deliver this control's event to page handlers.
+    state.status = 'blocked';
+    state.reason = 'dispatch_binding_changed';
+    installListeners();
+    return fail('dispatch_binding_changed');
   }
-  registry[token] = state;
+  installListeners();
   return { ok: true, buttonId: expectedButtonId, formId: expectedFormId };
 }
 
