@@ -228,7 +228,7 @@ describe('assisted application JobBoard handoff', () => {
     expect(jobBoardSource).toContain(
       "|| (assistedApplicationVariant === 'rewarded_ad' && assistedOfferSource === 'offerwall_fallback');",
     );
-    expect(jobBoardSource).toContain('const assistedApplicationOfferJsx = activeSumUpPayment && !unifiedAssistedCheckout && !(boardSingleScreen && rewardedApplicationJob) ? (');
+    expect(jobBoardSource).toContain('const assistedApplicationOfferJsx = activeSumUpPayment && !unifiedAssistedCheckout && !boardFallbackSingleScreen && !(boardSingleScreen && rewardedApplicationJob) ? (');
     expect(jobBoardSource).toContain(') : assistedApplicationJob && assistedOfferAvailable ? (');
     expect(jobBoardSource).toContain('if (!job || !assistedOfferAvailable) return;');
     expect(jobBoardSource).toMatch(

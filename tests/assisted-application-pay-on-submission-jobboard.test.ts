@@ -18,7 +18,7 @@ describe('JobBoard, two ways to pay', () => {
     expect(source).toContain('useAssistedApplicationPayOnSubmission(unifiedAssistedCheckout || sumUpSheetCheckout)');
     expect(source).toMatch(/const payOnSubmissionOffered = \(unifiedAssistedCheckout \|\| sumUpSheetCheckout\)\s*&& payOnSubmissionFlag.enabled && payLaterBlock !== 'unavailable';/);
     expect(source).toContain('const unifiedPaymentOptions = payOnSubmissionOffered ? {');
-    expect(source).toContain('paymentOptions={unifiedAssistedCheckout ? unifiedPaymentOptions : undefined}');
+    expect(source).toContain('paymentOptions={boardFallbackSingleScreen ? boardCheckoutPaymentProps.paymentOptions : unifiedAssistedCheckout ? unifiedPaymentOptions : undefined}');
     expect(source).toMatch(/\) : unifiedAssistedCheckout && activeSumUpPayment \? \(\s*<Suspense[^]*?<SumUpPaymentWidget/);
   });
 
@@ -38,10 +38,29 @@ describe('JobBoard, two ways to pay', () => {
     expect(checkout).toMatch(/const key = [^\n]+authUser\?\.uid[^\n]+;\s*if \(boardCheckoutAutoStartRef\.current === key\) return;\s*boardCheckoutAutoStartRef\.current = key;/);
     expect(checkout).toContain('void startBoardCheckout(job)');
     expect(source).toContain('...(isBoardCheckout ? { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER } : {})');
-    expect(source).toContain('activeSumUpPayment && !unifiedAssistedCheckout && !(boardSingleScreen && rewardedApplicationJob)');
+    expect(source).toContain('activeSumUpPayment && !unifiedAssistedCheckout && !boardFallbackSingleScreen && !(boardSingleScreen && rewardedApplicationJob)');
     const offer = between('const rewardedApplicationOfferJsx', 'const authGateModalJsx');
     expect(offer).toContain('(!activeSumUpPayment || boardSingleScreen)');
-    expect(offer).toMatch(/\.\.\.\(boardSingleScreen \? \{[^]*?onChoiceVisible: \(\) => autoStartBoardCheckout\(rewardedApplicationJob\),\s*onChooseFree: invalidateAssistedCheckout,[^]*?unifiedPaymentOptions[^]*?assistedApplicationCardPanelJsx/);
+    expect(offer).toMatch(/\.\.\.\(boardSingleScreen \? \{[^]*?onChoiceVisible: \(\) => autoStartBoardCheckout\(rewardedApplicationJob\),\s*onChooseFree: invalidateAssistedCheckout,[^]*?\.\.\.boardCheckoutPaymentProps/);
+  });
+
+  it('keeps the unavailable Offerwall fallback inline only with the board flag on', () => {
+    expect(source).toMatch(/boardFallbackSingleScreen = boardSingleScreen && assistedApplicationVariant === 'rewarded_ad'\s*&& assistedOfferSource === 'offerwall_fallback' && Boolean\(assistedApplicationJob\)/);
+    const checkout = between('const autoStartBoardCheckout', 'if (!assistedApplicationJob) {');
+    expect(checkout).toMatch(/if \(boardFallbackSingleScreen && assistedApplicationJob\) \{\s*autoStartBoardCheckout\(assistedApplicationJob\);/);
+
+    const payment = between('const boardCheckoutPaymentProps', 'const assistedApplicationOfferJsx');
+    expect(payment).toContain('...unifiedPaymentOptions');
+    expect(payment).toContain('<div className="min-h-[496px] min-w-0">{assistedApplicationCardPanelJsx}</div>');
+
+    const fallback = between('const assistedApplicationOfferJsx', 'const spontaneousOfferJsx');
+    expect(fallback).toMatch(/activeSumUpPayment && !unifiedAssistedCheckout && !boardFallbackSingleScreen[^]*?<SumUpPaymentSheet/);
+    expect(fallback).toContain('unifiedCheckout={unifiedAssistedCheckout || boardFallbackSingleScreen}');
+    expect(fallback).toContain('paymentWidget={boardFallbackSingleScreen ? boardCheckoutPaymentProps.paymentWidget :');
+    expect(fallback).toContain('onChoosePaid={boardFallbackSingleScreen ? retryUnifiedCheckout : handleAssistedPaid}');
+    expect(fallback).toContain('onChooseExternal={handleAssistedExternal}');
+    const external = between('const handleAssistedExternal', 'const handleRewardedApplicationContinue');
+    expect(external).toMatch(/invalidateAssistedCheckout\(\);\s*setAssistedApplicationJob\(null\);/);
   });
 
   it('reports the shown and selected events with the bacheca trigger and passes the selection to card setup', () => {
