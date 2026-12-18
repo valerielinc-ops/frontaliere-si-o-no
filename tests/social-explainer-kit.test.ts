@@ -720,8 +720,9 @@ describe('processi di render', () => {
 
 describe('formato orizzontale', () => {
   it.each(['it', 'en', 'de', 'fr'])('compone il copione Incolla link in %s', (language) => {
-    const script = example(`paste-link-${language}`);
-    expect(validateExplainerScript(script).errors).toEqual([]);
+    const input = example(`paste-link-${language}`);
+    expect(validateExplainerScript(input).errors).toEqual([]);
+    const script = normalizeScript(input);
     const words = script.scenes.reduce((sum: number, { say }: { say: string }) => sum + countWords(say), 0);
     expect(words).toBeGreaterThanOrEqual(110);
     expect(words).toBeLessThanOrEqual(130);
@@ -731,6 +732,12 @@ describe('formato orizzontale', () => {
     expect(html).toContain(`<html lang="${language}" data-resolution="landscape">`);
     expect(html).toContain(script.sourceUrl.replace('https://', ''));
     expect(plan.captions.flatMap((cue: { words: unknown[] }) => cue.words)).toHaveLength(aligned.words.length);
+  });
+
+  it('lega la punteggiatura francese alla parola pronunciata', () => {
+    const script = normalizeScript(example('paste-link-fr'));
+    expect(script.scenes[0].say).toMatch(/site\?$/u);
+    expect(scriptWords(script.scenes).every((word: { norm: string }) => Boolean(word.norm))).toBe(true);
   });
 
   it('usa il layout verticale in assenza del formato e rifiuta valori ignoti', () => {

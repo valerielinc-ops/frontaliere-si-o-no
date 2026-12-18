@@ -324,6 +324,7 @@ export function normalizeScript(script) {
     }
     if (s.type === 'map') s.show.pins = s.show.pins.map((p) => ({ tone: 'ok', ...p }));
     s.say = s.say.replace(/\s+/gu, ' ').trim();
+    if (out.language) s.say = s.say.replace(/ (?=[,.;:!?…])/gu, '');
   }
   out.hashtags = (out.hashtags ?? []).map((h) => String(h).replace(/^#/u, ''));
   return out;
