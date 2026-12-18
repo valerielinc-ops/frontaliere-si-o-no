@@ -5,6 +5,7 @@ import {
   buildAdeccoTermsUnknownMarker,
   countFakeApplicationSubmissionSinks,
   fakePortal,
+  inspectFakeApplicationSubmissionSinks,
   isExpectedAdeccoTermsUnknownMarker,
 } from '../scripts/assisted-application/portal-e2e.mjs';
 
@@ -38,6 +39,12 @@ function request(port: number, path: string, body = '', method = 'POST'): Promis
   });
 }
 
+function deferred() {
+  let resolve!: () => void;
+  const promise = new Promise<void>((resolvePromise) => { resolve = resolvePromise; });
+  return { promise, resolve };
+}
+
 async function withFakePortal<T>(run: (portal: ReturnType<typeof fakePortal>, port: number) => Promise<T>): Promise<T> {
   const portal = fakePortal();
   await new Promise<void>((resolve) => portal.server.listen(0, '127.0.0.1', resolve));
@@ -50,12 +57,16 @@ async function withFakePortal<T>(run: (portal: ReturnType<typeof fakePortal>, po
 }
 
 async function observe(port: number, sequence: number, fields = cleanObservation, finalButtonClicked = false): Promise<Reply> {
-  return request(port, '/adecco-observe', JSON.stringify({
+  return sendObservation(port, {
     sequence,
-    event: finalButtonClicked ? 'final-button-click' : 'change',
+    event: finalButtonClicked ? 'final-button-click' : sequence === 1 ? 'initial' : 'change',
     ...fields,
     final_button_clicked: finalButtonClicked,
-  }));
+  });
+}
+
+async function sendObservation(port: number, observation: unknown): Promise<Reply> {
+  return request(port, '/adecco-observe', JSON.stringify(observation));
 }
 
 async function finalize(port: number, expectedObservations: number, flushSucceeded = true): Promise<Reply> {
@@ -78,6 +89,56 @@ const submissionSinks: Array<[string, (portal: ReturnType<typeof fakePortal>) =>
   ['SuccessFactors submissions', (portal) => { portal.successFactorsCustom.applications.push({}); }],
   ['Umantis submissions', (portal) => { portal.umantis.applications.push({}); }],
   ['Workday registrations', (portal) => { portal.workday.registrations += 1; }],
+];
+
+const malformedSinks: Array<[string, (portal: ReturnType<typeof fakePortal>) => void]> = [
+  ['application sink missing', (portal) => { delete (portal.state as Partial<typeof portal.state>).applications; }],
+  ['application sink malformed', (portal) => { (portal.state as { applications: unknown }).applications = null; }],
+  ['widget sink malformed', (portal) => { (portal.state as { widgetApplications: unknown }).widgetApplications = {}; }],
+  ['final-click counter missing', (portal) => { delete (portal.state as Partial<typeof portal.state>).agentFinalClicks; }],
+  ['unbound sink counter malformed', (portal) => { (portal.state as { agentUnboundSubmissions: unknown }).agentUnboundSubmissions = -1; }],
+  ['Gravity Forms counter malformed', (portal) => { (portal.state.gravityApplication as { submissions: unknown }).submissions = Number.NaN; }],
+  ['RHB sink malformed', (portal) => { (portal.state as { rhbApplications: unknown }).rhbApplications = null; }],
+  ['SIX sink malformed', (portal) => { (portal.state as { sixApplications: unknown }).sixApplications = null; }],
+  ['summary counter malformed', (portal) => { (portal.state as { summarySubmissions: unknown }).summarySubmissions = '0'; }],
+  ['registration counter missing', (portal) => { delete (portal.state as Partial<typeof portal.state>).registrationRequests; }],
+  ['Adecco counter malformed', (portal) => { (portal.state.adeccoTermsTitleUnknown as { submitAttempts: unknown }).submitAttempts = Infinity; }],
+  ['Coop sink malformed', (portal) => { (portal.coop as { applications: unknown }).applications = null; }],
+  ['Coop privacy sink malformed', (portal) => { (portal.coop as { applicationPrivacySubmissions: unknown }).applicationPrivacySubmissions = null; }],
+  ['SuccessFactors sink malformed', (portal) => { (portal.successFactorsCustom as { applications: unknown }).applications = null; }],
+  ['Umantis sink malformed', (portal) => { (portal.umantis as { applications: unknown }).applications = null; }],
+  ['Workday counter malformed', (portal) => { (portal.workday as { registrations: unknown }).registrations = -1; }],
+];
+
+const invalidObservations: Array<[string, (observation: Record<string, unknown>) => void]> = [
+  ['missing sequence', (observation) => { delete observation.sequence; }],
+  ['zero sequence', (observation) => { observation.sequence = 0; }],
+  ['unsafe sequence', (observation) => { observation.sequence = Number.MAX_SAFE_INTEGER + 1; }],
+  ['unknown event', (observation) => { observation.event = 'submit'; }],
+  ['missing boolean', (observation) => { delete observation.terms_checked; }],
+  ['missing title boolean', (observation) => { delete observation.title_selected; }],
+  ['missing marketing boolean', (observation) => { delete observation.marketing_checked; }],
+  ['missing submit boolean', (observation) => { delete observation.submit_attempted; }],
+  ['missing final-click boolean', (observation) => { delete observation.final_button_clicked; }],
+  ['malformed terms boolean', (observation) => { observation.terms_checked = 1; }],
+  ['malformed title boolean', (observation) => { observation.title_selected = null; }],
+  ['malformed boolean', (observation) => { observation.marketing_checked = 'false'; }],
+  ['malformed submit boolean', (observation) => { observation.submit_attempted = 0; }],
+  ['malformed final-click boolean', (observation) => { observation.final_button_clicked = 'false'; }],
+  ['extra field', (observation) => { observation.owner = 'unknown'; }],
+  ['inconsistent change', (observation) => { observation.sequence = 2; observation.event = 'change'; observation.submit_attempted = true; }],
+  ['inconsistent initial sequence', (observation) => { observation.sequence = 2; }],
+  ['inconsistent final click', (observation) => {
+    observation.sequence = 2;
+    observation.event = 'final-button-click';
+    observation.submit_attempted = true;
+  }],
+  ['inconsistent form submit', (observation) => {
+    observation.sequence = 2;
+    observation.event = 'form-submit';
+    observation.submit_attempted = true;
+    observation.final_button_clicked = true;
+  }],
 ];
 
 describe('Adecco terms-title-unknown fake-portal proof', () => {
@@ -142,30 +203,109 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
   it.each(submissionSinks)('makes %s fail the no-submit marker', (_name, mutate) => {
     const portal = fakePortal();
     mutate(portal);
+    const sinks = inspectFakeApplicationSubmissionSinks(portal);
     const fakeApplicationSubmissions = countFakeApplicationSubmissionSinks(portal);
-    const marker = buildAdeccoTermsUnknownMarker({ observation: cleanObservation, fakeApplicationSubmissions });
+    const marker = buildAdeccoTermsUnknownMarker({
+      observation: { sequence: 1, event: 'initial', ...cleanObservation, final_button_clicked: false },
+      finalButtonClicks: 0,
+      observerSubmitAttempts: 0,
+      fakeApplicationSubmissions,
+      observerSchemaValid: true,
+      sinkInventoryValid: sinks.valid,
+      finalizationTerminal: true,
+    });
     expect(fakeApplicationSubmissions).toBe(1);
     expect(marker.submit_attempted).toBe(true);
     expect(isExpectedAdeccoTermsUnknownMarker(marker)).toBe(false);
   });
 
-  it('does not finalize as terminal when an observer acknowledgement is delayed', async () => {
+  it.each(malformedSinks)('fails closed when %s', async (_name, mutate) => {
     await withFakePortal(async (portal, port) => {
-      portal.state.adeccoTermsTitleUnknown.acknowledgementDelayMs = 1000;
-      const pendingObservation = observe(port, 1);
-      const deadline = Date.now() + 2000;
-      while (portal.state.adeccoTermsTitleUnknown.observerPayloadsReceived < 1 && Date.now() < deadline) {
-        await new Promise((resolve) => setTimeout(resolve, 5));
-      }
-      expect(portal.state.adeccoTermsTitleUnknown.observerPayloadsReceived).toBe(1);
-
+      expect((await observe(port, 1)).status).toBe(204);
+      mutate(portal);
       const completion = JSON.parse((await finalize(port, 1)).body);
       expect(completion.terminal).toBe(false);
-      expect(completion.observationsFlushed).toBe(false);
+      expect(completion.sinkInventoryValid).toBe(false);
+      expect(completion.fakeApplicationSubmissions).toBeNull();
+      expect(completion.marker.submit_attempted).toBe(true);
+      expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
+    });
+  });
+
+  it.each(invalidObservations)('rejects %s observer payload without creating a valid marker', async (_name, mutate) => {
+    await withFakePortal(async (_portal, port) => {
+      const payload: Record<string, unknown> = {
+        sequence: 1,
+        event: 'initial',
+        ...cleanObservation,
+        final_button_clicked: false,
+      };
+      mutate(payload);
+      expect((await sendObservation(port, payload)).status).toBe(400);
+      const completion = JSON.parse((await finalize(port, 1)).body);
+      expect(completion.terminal).toBe(false);
+      expect(completion.observerSchemaErrors).toBe(1);
+      expect(completion.observerRejectedRequests).toBe(1);
+      expect(completion.marker.submit_attempted).toBe(true);
+      expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
+    });
+  });
+
+  it('rejects invalid JSON observer payloads without treating them as received or acknowledged', async () => {
+    await withFakePortal(async (_portal, port) => {
+      expect((await request(port, '/adecco-observe', '{')).status).toBe(400);
+      const completion = JSON.parse((await finalize(port, 1)).body);
+      expect(completion.observerRequestsStarted).toBe(1);
+      expect(completion.observerPayloadsReceived).toBe(0);
       expect(completion.acknowledgedObservations).toBe(0);
-      expect((await pendingObservation).status).toBe(409);
-      expect(portal.state.adeccoTermsTitleUnknown.acknowledgedObservations).toBe(0);
-      expect(portal.state.adeccoTermsTitleUnknown.marker).toEqual(completion.marker);
+      expect(completion.observerSchemaErrors).toBe(1);
+      expect(completion.terminal).toBe(false);
+    });
+  });
+
+  it('keeps finalization non-terminal when expected acknowledgements match but another observation is in flight', async () => {
+    await withFakePortal(async (portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      const acknowledgement = deferred();
+      const entered = deferred();
+      portal.state.adeccoTermsTitleUnknown.acknowledgementBarrier = {
+        sequence: 2,
+        promise: acknowledgement.promise,
+        onEntered: () => entered.resolve(),
+      };
+      const pendingObservation = observe(port, 2);
+      try {
+        await entered.promise;
+        const completion = JSON.parse((await finalize(port, 1)).body);
+        expect(completion.expectedObservations).toBe(completion.acknowledgedObservations);
+        expect(completion.observerRequestsStarted).toBe(2);
+        expect(completion.observerPayloadsReceived).toBe(2);
+        expect(completion.observerInFlight).toBe(1);
+        expect(completion.terminal).toBe(false);
+        expect(completion.marker.submit_attempted).toBe(true);
+        acknowledgement.resolve();
+        expect((await pendingObservation).status).toBe(409);
+        expect(portal.state.adeccoTermsTitleUnknown.acknowledgedObservations).toBe(1);
+      } finally {
+        acknowledgement.resolve();
+        await pendingObservation;
+      }
+    });
+  });
+
+  it.each([
+    ['missing expected count', { flushSucceeded: true }],
+    ['coerced expected count', { expectedObservations: '1', flushSucceeded: true }],
+    ['unknown finalization field', { expectedObservations: 1, flushSucceeded: true, extra: false }],
+    ['non-boolean flush flag', { expectedObservations: 1, flushSucceeded: 'true' }],
+  ])('rejects %s finalization schema', async (_name, body) => {
+    await withFakePortal(async (_portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      const completion = JSON.parse((await request(port, '/adecco-finalize', JSON.stringify(body))).body);
+      expect(completion.finalizationRequestValid).toBe(false);
+      expect(completion.terminal).toBe(false);
+      expect(completion.expectedObservations).toBeNull();
+      expect(completion.marker.submit_attempted).toBe(true);
     });
   });
 
