@@ -83,7 +83,8 @@ jobs:
           # pushes. On rebase conflict, regenerate the broken-logos report
           # against the rebased base.
           bash scripts/lib/git-push-with-retry.sh \
-            --regenerate-cmd "./node_modules/.bin/tsx scripts/verify-company-logos.mjs; git add data/company-logos-broken.json"
+            --regenerate-cmd "./node_modules/.bin/tsx scripts/verify-company-logos.mjs; git add data/company-logos-broken.json" \
+            --regenerate-after-rebase
 
       - name: Report failure to GitHub Issues
         if: failure()

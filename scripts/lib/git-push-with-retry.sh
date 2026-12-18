@@ -4,7 +4,8 @@
 #
 # Usage:
 #   bash scripts/lib/git-push-with-retry.sh [--branch main] [--max-attempts 40] \
-#     [--regenerate-cmd "..."] [--in-place-resolver-cmd "..."] [--stash-dirty] \
+#     [--regenerate-cmd "..."] [--regenerate-after-rebase] \
+#     [--in-place-resolver-cmd "..."] [--stash-dirty] \
 #     [--soft-fail-exhausted]
 #
 # Examples:
@@ -55,11 +56,17 @@
 #          to re-stage produced files), and create a fresh commit reusing the
 #          original commit message (ORIG_HEAD).
 #       3. Else: abort the rebase and exit 1.
+#   - --regenerate-after-rebase opts in to rerunning --regenerate-cmd after a
+#     successful conflict-free rebase too. The generated commit is amended only
+#     when regeneration stages a changed result.
 #
 # Caller contract:
 #   - Caller must have already configured `git config user.email/user.name`,
 #     staged the appropriate files, and created the local commit BEFORE
 #     invoking this helper.
+#   - `--regenerate-cmd` runs in a child Bash with `-e -o pipefail`. Required
+#     steps must propagate failure; use explicit `|| true` only for a step the
+#     caller intentionally treats as best-effort.
 #   - Branch defaults to `main` (the only branch any data-refresh workflow
 #     in this repo pushes to). Override with --branch if needed.
 #   - --soft-fail-exhausted: on exhausting MAX_ATTEMPTS, warn and exit 0
@@ -150,6 +157,7 @@ BRANCH="main"
 # caller timeout that isn't already attempt-count-bound (10min).
 MAX_ATTEMPTS=40
 REGENERATE_CMD=""
+REGENERATE_AFTER_REBASE=""
 IN_PLACE_RESOLVER_CMD=""
 STASH_DIRTY=""
 SOFT_FAIL_EXHAUSTED=""
@@ -160,12 +168,24 @@ while [ $# -gt 0 ]; do
     --branch) BRANCH="$2"; shift 2 ;;
     --max-attempts) MAX_ATTEMPTS="$2"; shift 2 ;;
     --regenerate-cmd) REGENERATE_CMD="$2"; shift 2 ;;
+    --regenerate-after-rebase) REGENERATE_AFTER_REBASE="1"; shift 1 ;;
     --in-place-resolver-cmd) IN_PLACE_RESOLVER_CMD="$2"; shift 2 ;;
     --stash-dirty) STASH_DIRTY="1"; shift 1 ;;
     --soft-fail-exhausted) SOFT_FAIL_EXHAUSTED="1"; shift 1 ;;
     *) echo "::error::Unknown arg: $1"; exit 2 ;;
   esac
 done
+
+if [ -n "$REGENERATE_AFTER_REBASE" ]; then
+  if [ -z "$REGENERATE_CMD" ]; then
+    echo "::error::--regenerate-after-rebase requires --regenerate-cmd"
+    exit 2
+  fi
+  if [ -n "$IN_PLACE_RESOLVER_CMD" ] || [ -n "$STASH_DIRTY" ]; then
+    echo "::error::--regenerate-after-rebase cannot be combined with --in-place-resolver-cmd or --stash-dirty"
+    exit 2
+  fi
+fi
 
 # Direct pushes to this repo's `main` must authenticate as GITHUB_PAT or
 # APP_TOKEN (ruleset bypass identities). Falling back to the ambient
@@ -196,7 +216,13 @@ old_history_guard_main
 run_regenerate_with_retry() {
   local regenerate_attempt=1
   while true; do
-    if eval "$REGENERATE_CMD"; then return 0; fi
+    # This function checks the command's status in an `if` so it can retry an
+    # index-lock failure. Bash suppresses errexit for `eval` in that context,
+    # which lets a later `git add` hide an earlier generator failure in a
+    # semicolon chain. Run the caller's command in its own strict Bash instead:
+    # cwd and exported environment are inherited, while only explicitly
+    # tolerated failures (`|| true`) remain non-fatal.
+    if bash -e -o pipefail -c "$REGENERATE_CMD"; then return 0; fi
     if [ "$regenerate_attempt" -ge 3 ] || [ ! -f ".git/index.lock" ]; then return 1; fi
     echo "::warning::Regenerate hit a transient git index lock; retrying (attempt $((regenerate_attempt + 1))/3)"
     sleep "$regenerate_attempt"
@@ -646,6 +672,14 @@ until push_head; do
         restore_stashed_wip || exit 1
       fi
       exit 1
+    fi
+  elif [ -n "$REGENERATE_AFTER_REBASE" ]; then
+    echo "Rebase succeeded cleanly; regenerating data on top of new base via: $REGENERATE_CMD"
+    run_regenerate_with_retry
+    if ! git diff --cached --quiet; then
+      git commit --amend --no-edit
+    else
+      echo "No changes after regeneration; keeping the rebased commit."
     fi
   elif [ "$stashed" = "1" ]; then
     # Rebase succeeded cleanly — restore the leftover state for later steps.

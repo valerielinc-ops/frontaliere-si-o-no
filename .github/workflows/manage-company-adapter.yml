@@ -97,4 +97,5 @@ jobs:
           # adapter manager on the new base so the staged JSON reflects the
           # latest state.
           bash scripts/lib/git-push-with-retry.sh \
-            --regenerate-cmd "node scripts/manage-company-adapter.mjs && git add data/jobs-crawler-adapters/adapters/*.json"
+            --regenerate-cmd "node scripts/manage-company-adapter.mjs && git add data/jobs-crawler-adapters/adapters/*.json" \
+            --regenerate-after-rebase
