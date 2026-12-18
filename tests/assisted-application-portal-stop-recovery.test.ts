@@ -62,6 +62,7 @@ const orderId = 'order-123';
 
 function memorySubmissionStore(initial: unknown = null) {
   let record = initial === null ? {} : { portalStopRecovery: initial };
+  let documentExists = true;
   let version = 0;
   let retries = 0;
   const ref = { path: 'assisted_applications/order-123/automation/submission' };
@@ -74,6 +75,7 @@ function memorySubmissionStore(initial: unknown = null) {
           get: async (target: unknown) => {
             if (target !== ref) return { exists: false, data: () => ({}) };
             readVersion ??= version;
+            if (!documentExists) return { exists: false, data: () => ({}) };
             const snapshot = { ...record };
             return { exists: true, data: () => ({ ...snapshot }) };
           },
@@ -84,14 +86,25 @@ function memorySubmissionStore(initial: unknown = null) {
           retries += 1;
           continue;
         }
-        for (const write of writes) if (write.target === ref) record = { ...record, ...write.patch };
+        for (const write of writes) {
+          if (write.target === ref) {
+            record = { ...record, ...write.patch };
+            documentExists = true;
+          }
+        }
         if (writes.length) version += 1;
         return result;
       }
       throw new Error('memory_transaction_contention');
     },
   };
-  return { db, ref, read: () => ({ ...record }), retries: () => retries };
+  return {
+    db,
+    ref,
+    read: () => ({ ...record }),
+    retries: () => retries,
+    removeDocument: () => { documentExists = false; record = {}; version += 1; },
+  };
 }
 
 function recoveryCallbacks(recovery: unknown, consume = vi.fn(() => true)) {
@@ -211,6 +224,14 @@ describe('recupero delle issue portal-stop', () => {
       round: 2,
     });
     expect(submitPass).toMatchObject({ stage: 'submitted', portalStopKey: issue.recoveryKey, round: 2 });
+  });
+
+  it('crea in modo transazionale il record submission assente al primo dry-run', async () => {
+    const key = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career/12345', 'account'))).recoveryKey;
+    const store = memorySubmissionStore();
+    store.removeDocument();
+    expect(await persistPortalStopRecovery({ db: store.db, submissionRef: store.ref, key, round: 1 })).toBe(true);
+    expect(store.read()).toEqual({ portalStopRecovery: { key, round: 1 } });
   });
 
   it('persist key transazionalmente senza sovrascrivere stop diversi e avanza solo il round dello stesso stop', async () => {
@@ -502,7 +523,7 @@ describe('recupero delle issue portal-stop', () => {
       { number: 11915, title: otherRoute.title, url: 'issue-url' },
       { number: 11916, title: otherReason.title, url: 'issue-url' },
     ]));
-    const resolveIssueByNumber = vi.fn(() => ({ number: 11914, persisted: true }));
+    const resolveIssueByNumber = vi.fn((_issueNumber: number, _context: { preface?: string }) => ({ number: 11914, persisted: true }));
 
     const recovery = recoveryCallbacks({ key: targetIssue.recoveryKey, round: 2 });
     await reportPortalOutcome({

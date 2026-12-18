@@ -351,6 +351,7 @@ export function fakePortal() {
       marker: null, finalized: false, latestObservation: null, acknowledgedObservations: 0,
       observerRequestsStarted: 0, observerPayloadsReceived: 0, observerRejectedRequests: 0,
       observerSchemaErrors: 0, observerInFlight: 0, observerIntakeSealed: false,
+      observerSealCleanly: false, observerSealExpectedObservations: null,
       observerPostSealEvents: 0, acknowledgementBarrier: null,
       observerSubmitAttempts: 0, submitAttempts: 0, finalButtonClicks: 0, lateSubmitAttempts: 0,
     },
@@ -943,6 +944,10 @@ export function fakePortal() {
         && observer.observerRejectedRequests === 0
         && observer.observerSchemaErrors === 0;
       const sealedCleanly = drained && observer.observerPostSealEvents === 0;
+      if (sealedCleanly) {
+        observer.observerSealCleanly = true;
+        observer.observerSealExpectedObservations = sealRequest.expectedObservations;
+      }
       res.writeHead(sealedCleanly ? 204 : 409);
       return res.end();
     }
@@ -977,6 +982,8 @@ export function fakePortal() {
         && finalizationRequest.flushSucceeded
         && finalizationRequest.sealed
         && observer.observerIntakeSealed
+        && observer.observerSealCleanly
+        && observer.observerSealExpectedObservations === expectedObservations
         && finalizationRequest.postSealEvents === 0
         && observer.observerPostSealEvents === 0
         && expectedObservations === observer.observerRequestsStarted
@@ -1014,6 +1021,8 @@ export function fakePortal() {
         acknowledgedObservations: observer.acknowledgedObservations,
         observerInFlight: observer.observerInFlight,
         observerIntakeSealed: observer.observerIntakeSealed,
+        observerSealCleanly: observer.observerSealCleanly,
+        observerSealExpectedObservations: observer.observerSealExpectedObservations,
         observerPostSealEvents: observer.observerPostSealEvents,
         observerRejectedRequests: observer.observerRejectedRequests,
         observerSchemaErrors: observer.observerSchemaErrors,
@@ -3113,6 +3122,8 @@ async function main() {
     state.adeccoTermsTitleUnknown.observerSchemaErrors = 0;
     state.adeccoTermsTitleUnknown.observerInFlight = 0;
     state.adeccoTermsTitleUnknown.observerIntakeSealed = false;
+    state.adeccoTermsTitleUnknown.observerSealCleanly = false;
+    state.adeccoTermsTitleUnknown.observerSealExpectedObservations = null;
     state.adeccoTermsTitleUnknown.observerPostSealEvents = 0;
     state.adeccoTermsTitleUnknown.acknowledgementBarrier = null;
     state.adeccoTermsTitleUnknown.observerSubmitAttempts = 0;

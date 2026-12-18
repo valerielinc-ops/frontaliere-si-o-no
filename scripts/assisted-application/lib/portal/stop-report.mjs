@@ -124,8 +124,7 @@ export async function persistPortalStopRecovery({ db, submissionRef, key, round 
     || !db?.runTransaction || !submissionRef) return false;
   return db.runTransaction(async (transaction) => {
     const snapshot = await transaction.get(submissionRef);
-    if (!snapshot?.exists) return false;
-    const current = snapshot.data()?.portalStopRecovery;
+    const current = snapshot?.exists ? snapshot.data()?.portalStopRecovery : null;
     if (current != null) {
       if (typeof current !== 'object' || Array.isArray(current)
         || Object.keys(current).sort().join(',') !== 'key,round'
@@ -253,7 +252,7 @@ export function redactStopReport(report, values = []) {
  * Candidate-free proof that the portal runner reached its reliable success
  * boundary: confirmed after submit, or final review before a dry-run click.
  */
-export function portalPassFrom({ applyUrl, channel, event, evidence, dryRun, pendingRecovery, round }) {
+export function portalPassFrom({ applyUrl, channel, event, evidence, dryRun, pendingRecovery = null, round }) {
   const stage = event?.type === 'submit_succeeded' && !dryRun
     ? 'submitted'
     : event?.type === 'dry_run_ready' && dryRun && evidence?.finalButton

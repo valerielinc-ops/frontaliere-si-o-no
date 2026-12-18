@@ -164,6 +164,8 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       expect(completion).toMatchObject({
         terminal: true,
         acknowledgedObservations: 1,
+        observerSealCleanly: true,
+        observerSealExpectedObservations: 1,
         marker: {
           scenario: 'terms-title-unknown',
           terms_checked: true,
@@ -339,6 +341,25 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       }))).body);
       expect(completion.observerIntakeSealed).toBe(true);
       expect(completion.observerPostSealEvents).toBe(1);
+      expect(completion.terminal).toBe(false);
+      expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
+    });
+  });
+
+  it('does not finalize from client counters after a rejected server-side seal', async () => {
+    await withFakePortal(async (_portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      expect((await seal(port, 2)).status).toBe(409);
+      const completion = JSON.parse((await request(port, '/adecco-finalize', JSON.stringify({
+        expectedObservations: 1,
+        flushSucceeded: true,
+        sealed: true,
+        postSealEvents: 0,
+      }))).body);
+      expect(completion.observerIntakeSealed).toBe(true);
+      expect(completion.observerSealCleanly).toBe(false);
+      expect(completion.observerSealExpectedObservations).toBeNull();
+      expect(completion.observationsFlushed).toBe(false);
       expect(completion.terminal).toBe(false);
       expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
     });

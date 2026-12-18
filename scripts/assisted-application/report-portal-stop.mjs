@@ -28,6 +28,20 @@ const WORKFLOW = 'Assisted application agent';
 const MODES = new Set(['submit', 'dry_run']);
 const PORTAL_STOP_KEY_RE = /^[a-f0-9]{64}$/i;
 
+/** @typedef {{ number: number, title: string, url?: string }} PortalStopIssueRecord */
+/** @typedef {{ persisted?: boolean | null, skipped?: string, number?: number }} PortalStopResolution */
+/** @typedef {{ db: unknown, submissionRef: unknown, recovery?: unknown }} PortalStopPendingRecord */
+/**
+ * @typedef {object} PortalStopRecoveryDependencies
+ * @property {(titlePrefix: string) => PortalStopIssueRecord[] | undefined | Promise<PortalStopIssueRecord[] | undefined>} [findOpenIssues]
+ * @property {(titlePrefix: string) => PortalStopIssueRecord[] | undefined | Promise<PortalStopIssueRecord[] | undefined>} [findClosedIssues]
+ * @property {(issueNumber: number, context: { expectedTitle: string, workflow?: string, runUrl?: string, preface?: string }) => PortalStopResolution | null | undefined | Promise<PortalStopResolution | null | undefined>} [resolveIssueByNumber]
+ * @property {(orderId: string) => PortalStopPendingRecord | Promise<PortalStopPendingRecord>} [readPendingRecovery]
+ * @property {(input: { db: unknown, submissionRef: unknown, key: string, round: number }) => boolean | Promise<boolean>} [consumeRecovery]
+ */
+
+/** @typedef {{ title: string, description: string, dedupKey: string, priority: number, labels: string[], workflow: string }} PortalStopIssueInput */
+
 function readJsonFile(file) {
   if (!file || !existsSync(file)) return null;
   return JSON.parse(readFileSync(file, 'utf8'));
@@ -83,6 +97,8 @@ export function portalPassComment(pass, runUrl = '') {
  * Close one issue only after its key matches the order's pending recovery
  * record. The issue creator re-reads the selected number immediately before
  * commenting and closing it.
+ * @param {object} pass
+ * @param {PortalStopRecoveryDependencies} [dependencies]
  */
 export async function closeRecoveredPortalStops(
   pass,
@@ -189,6 +205,19 @@ export async function closeRecoveredPortalStops(
   }
 }
 
+/**
+ * @param {object} [options]
+ * @param {string} [options.stopReportFile]
+ * @param {string} [options.portalPassFile]
+ * @param {string} [options.runUrl]
+ * @param {string} [options.orderId]
+ * @param {(input: PortalStopIssueInput) => unknown | Promise<unknown>} [options.createIssue]
+ * @param {PortalStopRecoveryDependencies['findOpenIssues']} [options.findOpenIssues]
+ * @param {PortalStopRecoveryDependencies['findClosedIssues']} [options.findClosedIssues]
+ * @param {PortalStopRecoveryDependencies['resolveIssueByNumber']} [options.resolveIssueByNumber]
+ * @param {PortalStopRecoveryDependencies['readPendingRecovery']} [options.readPendingRecovery]
+ * @param {PortalStopRecoveryDependencies['consumeRecovery']} [options.consumeRecovery]
+ */
 export async function reportPortalOutcome({
   stopReportFile = process.env.STOP_REPORT || '',
   portalPassFile = process.env.PORTAL_PASS || '',
