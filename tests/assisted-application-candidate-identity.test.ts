@@ -114,6 +114,9 @@ describe('ensureOrderAlias with the candidate-identity switch', () => {
     expect(await orderIdForAlias(store.db, alias.address)).toBe('o1');
     expect(store.list('assisted_application_identities/')).toEqual([]);
     expect(store.read('assisted_applications/o1')?.candidateAlias?.scope).toBeUndefined();
+    const ruleCreatedAt = store.read('assisted_applications/o1')?.candidateAlias?.ruleCreatedAt;
+    expect(ruleCreatedAt).toBeGreaterThan(1);
+    expect(store.read(`assisted_application_aliases/${aliasLocalPart(alias.address)}`)).toMatchObject({ ruleCreatedAt });
     for (const value of ['off', 'true', 'yes', '']) {
       const other = createMemoryFirestore({ 'assisted_applications/o1': order('u1', 'Mario Rossi') });
       const result = await ensureOrderAlias({ db: other.db, orderId: 'o1', cf: fakeCf(), nowMs: 1, read: async () => value });
@@ -145,6 +148,10 @@ describe('ensureOrderAlias with the candidate-identity switch', () => {
     expect(second).toEqual(first);
     expect(cf.rules.size).toBe(1);
     expect(store.read('assisted_applications/o2')?.candidateAlias).toMatchObject({ address: first.address, active: true, scope: 'candidate' });
+    const ruleCreatedAt = store.read('assisted_application_identities/u1')?.ruleCreatedAt;
+    expect(ruleCreatedAt).toBeGreaterThan(2);
+    expect(store.read('assisted_applications/o1')?.candidateAlias.ruleCreatedAt).toBe(ruleCreatedAt);
+    expect(store.read('assisted_applications/o2')?.candidateAlias.ruleCreatedAt).toBe(ruleCreatedAt);
   });
 
   it('two orders of one candidate started together create one identity and one rule', async () => {

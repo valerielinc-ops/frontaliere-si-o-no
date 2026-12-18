@@ -945,6 +945,21 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
 
   let effects = [];
   switch (event.type) {
+    case 'alias_propagating':
+      if (!['drafting', 'regenerating', 'submitting'].includes(state)) return ignore('runner_not_expected');
+      if (event.mode !== (state === 'submitting' ? 'submit' : 'draft')
+        || event.dispatchRequestedAt !== (Number(flow?.dispatch?.requestedAt) || 0)) return ignore('stale_dispatch');
+      if (!Number.isSafeInteger(event.readyAt) || event.readyAt <= 0) return ignore('invalid_ready_at');
+      if (flow?.aliasReadyAt === event.readyAt) return ignore('already_waiting');
+      next.aliasReadyAt = event.readyAt;
+      break;
+    case 'alias_ready':
+      if (!['drafting', 'regenerating', 'submitting'].includes(state)
+        || !flow?.aliasReadyAt || flow.aliasReadyAt > nowMs) return ignore('alias_not_due');
+      next.aliasReadyAt = null;
+      effects = [{ type: 'dispatch', mode: state === 'submitting' ? 'submit' : 'draft',
+        reason: 'alias_ready', attempts: Number(flow.dispatch?.attempts) || 1 }];
+      break;
     case 'draft_ready':
       if (state !== 'drafting' && state !== 'regenerating') return ignore('not_drafting');
       next.draftFailureKind = null;

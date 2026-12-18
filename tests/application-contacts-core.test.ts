@@ -17,7 +17,7 @@ import {
 
 // Invented company and people only.
 const COMPANY = 'Officine Lago Verde SA';
-const PAGE = 'Officine Lago Verde SA – Il nostro team. Marta Bellavista, Direttrice di produzione. Luca Ferraris, Responsabile risorse umane.';
+const PAGE = 'Officine Lago Verde SA – Il nostro team. Marta Bellavista, Direttrice di produzione presso Officine Lago Verde SA. Luca Ferraris, Responsabile risorse umane.';
 
 describe('the switch', () => {
   it('is off unless the value says shadow or on', async () => {
@@ -54,16 +54,16 @@ describe('a page that backs a person', () => {
   });
 
   it('reads accents and the reversed order of a team list', () => {
-    const text = 'Officine Lago Verde – Équipe: BELLAVISTA, Märta – Directrice générale';
+    const text = 'Officine Lago Verde – Équipe: BELLAVISTA, Märta – Directrice générale chez Officine Lago Verde';
     expect(pageNamesPerson({ text, name: 'Marta Bellavista', company: 'Officine Lago Verde', role: 'Directrice générale' }).ok).toBe(true);
   });
 
   describe('the role has to sit next to the name', () => {
     const filler = Array.from({ length: 20 }, (_, i) => `parola${i}`).join(' ');
-    const crowded = `Officine Lago Verde SA. Anna Verdi, Direttrice commerciale. ${filler} Bruno Neri, Capo cantiere.`;
+    const crowded = `Officine Lago Verde SA. Anna Verdi, Direttrice commerciale presso Officine Lago Verde SA. ${filler} Bruno Neri, Capo cantiere presso Officine Lago Verde.`;
 
     it('refuses the role of another person on a page with many people', () => {
-      expect(pageNamesPerson({ text: crowded, name: 'Bruno Neri', company: COMPANY, role: 'Direttrice commerciale' })).toEqual({ ok: false, reason: 'role_not_near_name' });
+      expect(pageNamesPerson({ text: crowded, name: 'Bruno Neri', company: COMPANY, role: 'Direttrice commerciale' })).toEqual({ ok: false, reason: 'role_not_attributed' });
     });
 
     it('accepts the same role when it stands beside the name', () => {
@@ -72,16 +72,19 @@ describe('a page that backs a person', () => {
     });
 
     it('accepts a role that comes before the name', () => {
-      const text = `Officine Lago Verde SA. Capo cantiere Bruno Neri. ${filler}`;
+      const text = `Officine Lago Verde SA. Capo cantiere presso Officine Lago Verde, Bruno Neri. ${filler}`;
       expect(pageNamesPerson({ text, name: 'Bruno Neri', company: COMPANY, role: 'Capo cantiere' })).toEqual({ ok: true });
     });
 
-    it('measures from the start of each occurrence: 15 words are near, 16 are not; the company may be anywhere', () => {
-      const gap = (words: number) => `Capo cantiere ${Array.from({ length: words }, (_, i) => `w${i}`).join(' ')} Bruno Neri`;
-      // «Capo» starts at word 0, the name at 2 + words.
-      expect(pageNamesPerson({ text: `${gap(13)} ${filler} Officine Lago Verde SA`, name: 'Bruno Neri', company: COMPANY, role: 'Capo cantiere' }).ok).toBe(true);
-      expect(pageNamesPerson({ text: `${gap(14)} Officine Lago Verde SA`, name: 'Bruno Neri', company: COMPANY, role: 'Capo cantiere' }).reason).toBe('role_not_near_name');
+    it.each([
+      'Officine Lago Verde SA apre una sede. Bruno Neri, Capo cantiere presso Impianti Nuvola.',
+      'Officine Lago Verde SA e Impianti Nuvola Sagl annunciano che Bruno Neri è Capo cantiere presso Officine Lago Verde SA.',
+      'Bruno Neri, Capo cantiere presso Officine Lago Verde e Impianti Nuvola.',
+      'Bruno Neri, Capo cantiere presso Officine Lago Verde Nuvola.',
+    ])('rejects ambiguous or wrong attribution in %s', (text) => {
+      expect(pageNamesPerson({ text, name: 'Bruno Neri', company: COMPANY, role: 'Capo cantiere' }).reason).toBe('role_not_attributed');
     });
+
   });
 
   it('cannot verify a company whose name is only a legal form', () => {

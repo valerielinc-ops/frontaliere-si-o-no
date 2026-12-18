@@ -280,7 +280,7 @@ const PORTALS = [
 const APPLICANT_TRACKING_SYSTEMS = new Set(['workday', 'successfactors', 'umantis', 'refline', 'smartrecruiters', 'lever', 'greenhouse', 'personio', 'softgarden', 'manatal']);
 
 /** The known portal an address is on, or null. */
-function portalOf(url) {
+export function portalOf(url) {
   try {
     const host = new URL(url).hostname.toLowerCase();
     return PORTALS.find((candidate) => candidate.re.test(host)) || null;

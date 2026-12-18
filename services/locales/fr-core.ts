@@ -898,7 +898,7 @@ const frCore: Record<string, string> = {
  'jobBoard.assisted.copy.handled_for_you.body': 'Confiez-nous cette candidature : nous préparons les documents à partir de votre CV, vous les envoyons pour validation et les transmettons lorsque le processus de l’entreprise le permet.',
  'jobBoard.assisted.benefit.hiringText': 'plus de chances d’être recruté',
  'jobBoard.assisted.benefit.zeroSpam': 'Aucun spam de candidature sur votre e-mail personnel',
- 'jobBoard.assisted.benefit.contacts': 'Après l’envoi, nous t’indiquons qui contacter dans l’entreprise, s’il existe des noms publics',
+ 'jobBoard.assisted.benefit.contacts': 'Après l’envoi, nous t’indiquons qui contacter dans l’entreprise, si nous trouvons des personnes citées sur des sources publiques',
  'jobBoard.assisted.benefit.tailoredCv': 'CV personnalisé',
  'jobBoard.assisted.benefit.coverLetter': 'Lettre ciblée',
  'jobBoard.assisted.benefit.adaptedData': 'Informations adaptées au poste',
@@ -3567,14 +3567,14 @@ Règles :
   'jobBoard.assisted.employerResponse.timeline': 'Chronologie des réponses',
   'jobBoard.assisted.employerResponse.emailHint': "Le message complet figure dans l’e-mail que nous vous avons transféré. Répondez à cet e-mail pour répondre à l’entreprise.",
   'jobBoard.assisted.review.contacts.title': "Qui contacter dans l’entreprise",
-  'jobBoard.assisted.review.contacts.intro': "Personnes citées sur des pages publiques de l’entreprise, avec le lien vers la source. Nous n’avons écrit à personne : contactez-les vous-même si vous le souhaitez.",
-  'jobBoard.assisted.review.contacts.searching': "Nous cherchons sur des sources publiques des personnes que vous pourriez contacter. Rechargez la page dans quelques minutes.",
+  'jobBoard.assisted.review.contacts.intro': "Personnes citées sur des sources publiques, avec le lien vers la source. Nous n’avons écrit à personne : contacte-les si tu le souhaites.",
+  'jobBoard.assisted.review.contacts.searching': "Nous cherchons sur des sources publiques des personnes que tu pourrais contacter. Recharge la page dans quelques minutes.",
   'jobBoard.assisted.review.contacts.none': "Nous n’avons trouvé aucune personne citée sur des sources publiques.",
   'jobBoard.assisted.review.contacts.source': "Source",
   'jobBoard.assisted.review.contacts.message': "Message prêt à l’emploi",
   'jobBoard.assisted.review.contacts.copy': "Copier",
   'jobBoard.assisted.review.contacts.copied': "Copié",
-  'jobBoard.assisted.review.contacts.optOut': "Si vous figurez dans cette liste et préférez ne pas y être, écrivez à {email} : nous vous retirons.",
+  'jobBoard.assisted.review.contacts.optOut': "Si tu figures dans cette liste et préfères ne pas y être, écris à {email} : nous te retirons.",
 
 };
 

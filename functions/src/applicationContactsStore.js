@@ -14,6 +14,8 @@ export const CONTACTS_LEASE_MS = 15 * 60 * 1000;
 /** One try and one more: a failure is retried by the next run of the same order, never in a loop. */
 export const CONTACTS_MAX_ATTEMPTS = 2;
 
+const CONTACTS_EVIDENCE_VERSION = 2;
+
 const ASSISTED_APPLICATIONS = 'assisted_applications';
 
 export function contactsRefFor(db, orderId) {
@@ -42,7 +44,7 @@ export async function claimContactsSearch({ db, orderId, mode, nowMs = Date.now(
 /** The search ended: the people kept (possibly none). */
 export async function finishContactsSearch({ db, orderId, contacts, nowMs = Date.now() }) {
   await contactsRefFor(db, orderId).set({
-    status: contacts.length ? 'done' : 'none', searchedAt: nowMs, contacts, claimedAt: null,
+    status: contacts.length ? 'done' : 'none', evidenceVersion: CONTACTS_EVIDENCE_VERSION, searchedAt: nowMs, contacts, claimedAt: null,
   }, { merge: true });
 }
 
@@ -81,7 +83,7 @@ export async function loadContactsView({ db, orderId, order, mode }) {
   if (data.status === 'running') return { status: 'searching' };
   if (data.status !== 'done' && data.status !== 'none') return null;
   const company = String(order?.companyName || '');
-  const stored = Array.isArray(data.contacts) ? data.contacts : [];
+  const stored = data.evidenceVersion === CONTACTS_EVIDENCE_VERSION && Array.isArray(data.contacts) ? data.contacts : [];
   const excluded = await excludedKeysOf(db, stored.map((contact) => contact?.name), company);
   const contacts = stored.map((contact) => contactView(contact, { company, excluded })).filter(Boolean);
   return { status: 'done', contacts, searchedAt: Number(data.searchedAt) || null };

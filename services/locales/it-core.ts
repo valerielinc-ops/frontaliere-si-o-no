@@ -3652,7 +3652,7 @@ Regole:
   'jobBoard.assisted.employerResponse.timeline': 'Cronologia delle risposte',
   'jobBoard.assisted.employerResponse.emailHint': "Il messaggio completo è nell’email che ti abbiamo inoltrato. Per rispondere all’azienda, rispondi a quell’email.",
   'jobBoard.assisted.review.contacts.title': "Chi contattare in azienda",
-  'jobBoard.assisted.review.contacts.intro': "Persone citate su pagine pubbliche dell’azienda, con il link alla fonte. Non abbiamo scritto a nessuno: se vuoi, contattale tu.",
+  'jobBoard.assisted.review.contacts.intro': "Persone citate su fonti pubbliche, con il link alla fonte. Non abbiamo scritto a nessuno: se vuoi, contattale tu.",
   'jobBoard.assisted.review.contacts.searching': "Stiamo cercando su fonti pubbliche chi potresti contattare. Ricarica la pagina tra qualche minuto.",
   'jobBoard.assisted.review.contacts.none': "Non abbiamo trovato persone citate su fonti pubbliche.",
   'jobBoard.assisted.review.contacts.source': "Fonte",

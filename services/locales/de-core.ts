@@ -3566,7 +3566,7 @@ Regeln:
   'jobBoard.assisted.employerResponse.timeline': 'Chronologie der Antworten',
   'jobBoard.assisted.employerResponse.emailHint': "Die vollständige Nachricht steht in der weitergeleiteten E-Mail. Antworte auf diese E-Mail, um dem Unternehmen zu antworten.",
   'jobBoard.assisted.review.contacts.title': "Wen du im Unternehmen kontaktieren kannst",
-  'jobBoard.assisted.review.contacts.intro': "Personen, die auf öffentlichen Seiten des Unternehmens genannt werden, mit dem Link zur Quelle. Wir haben niemandem geschrieben: Kontaktiere sie selbst, wenn du möchtest.",
+  'jobBoard.assisted.review.contacts.intro': "Personen, die in öffentlichen Quellen genannt werden, mit dem Link zur Quelle. Wir haben niemandem geschrieben: Kontaktiere sie selbst, wenn du möchtest.",
   'jobBoard.assisted.review.contacts.searching': "Wir suchen auf öffentlichen Quellen nach Personen, die du kontaktieren kannst. Lade die Seite in ein paar Minuten neu.",
   'jobBoard.assisted.review.contacts.none': "Wir haben keine Personen gefunden, die auf öffentlichen Quellen genannt werden.",
   'jobBoard.assisted.review.contacts.source': "Quelle",
