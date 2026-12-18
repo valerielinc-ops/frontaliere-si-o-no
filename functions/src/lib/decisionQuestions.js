@@ -6,13 +6,14 @@
  */
 
 const PORTAL_STATES = [
-  ['submitted', 'The employer has received the application; nothing is left to send'],
-  ['form', 'An application form still to be filled in'],
+  ['submitted', 'The page explicitly confirms that this application was received or sent'],
+  ['form', 'An application form to fill in or correct, including missing or invalid fields'],
   ['review', 'A last check before sending; the application is not sent yet'],
-  ['error', 'The application was refused or a field is wrong or missing'],
+  ['error', 'The page explicitly says the application failed or was refused, excluding form validation'],
   ['login', 'A sign-in, account or e-mail code step'],
   ['captcha', 'A check that the visitor is human'],
   ['closed', 'The job is closed or no longer available'],
+  ['unknown', 'The page does not establish any of the other states'],
 ];
 
 /** Use `portal_page`: what a portal page shows, and whether the employer already has the application. */
@@ -20,10 +21,10 @@ export const PORTAL_PAGE_QUESTIONS = Object.freeze([
   {
     name: 'state',
     type: 'choice',
-    instructions: 'What does this page show about the job application?',
+    instructions: 'What does this page show about the job application? For submitted, copy the visible confirmation sentence into an evidence string on this answer. For error, copy the visible error message into evidence. Use form for correctable validation errors and unknown when the page is ambiguous.',
     options: PORTAL_STATES.map(([value, description]) => ({ value, description })),
   },
-  { name: 'sent', type: 'predicate', instructions: 'Has the employer already received this application?' },
+  { name: 'sent', type: 'predicate', instructions: 'Does the visible text explicitly confirm that the employer already received this application?' },
 ]);
 
 /** Use `inbox`: the main point of an employer's e-mail; the values are those of INBOUND_CATEGORIES. */

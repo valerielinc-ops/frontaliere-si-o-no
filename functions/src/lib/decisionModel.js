@@ -209,6 +209,7 @@ function checkedAnswers(questions, pick) {
     } else {
       if (!question.options.some((option) => option.value === raw.choice) || !isProbability(raw.confidence)) return null;
       out[question.name] = { answer: raw.choice, confidence: raw.confidence };
+      if (typeof raw.evidence === 'string') out[question.name].evidence = raw.evidence;
     }
   }
   return out;
@@ -385,6 +386,7 @@ function shadowRecords({ use, locale, questions, rules, outcome, textHash, ms, n
  * @param {object} input
  * @param {string} input.text the page or message, as read
  * @param {Array} input.questions see validQuestions
+ * @param {Function} [input.checkAnswers] checks answers against the redacted provider input before routing or recording
  * @param {string} input.use a key of DECISION_USES
  * @param {string} [input.locale]
  * @param {unknown} [input.known] values to strike out first (decisionRedaction.js), or a function returning them:
@@ -441,6 +443,7 @@ async function decideChecked(input, deps) {
     }
     outcome = { failure: attempt.code };
   }
+  if (outcome.answers && input.checkAnswers) outcome.answers = input.checkAnswers(outcome.answers, cleaned);
   const ms = Math.max(0, now() - started);
   const normalizedLocale = normalizeLocale(locale);
 

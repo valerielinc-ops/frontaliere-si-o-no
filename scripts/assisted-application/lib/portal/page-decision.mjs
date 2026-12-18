@@ -12,7 +12,7 @@
  *             form, review → plan and fill the page once (`continue`; the final send keeps its own guards)
  *             login        → stop as `account`
  *             captcha      → stop as `captcha`
- *             error        → stop as `portal_required_fields_unfilled`
+ *             error        → stop as `portal_refused`
  *             closed       → no change: only the runner's own closure check (classifyLiveness) closes an order
  *             submitted    → look for the proof with today's checks (`proof`): never an outcome by itself
  */
@@ -20,6 +20,7 @@
 import { createHash } from 'node:crypto';
 import { decide as defaultDecide } from '../../../../functions/src/lib/decisionModel.js';
 import { PORTAL_PAGE_QUESTIONS } from '../../../../functions/src/lib/decisionQuestions.js';
+import { CONFIRM_RE, REFUSED_RE, VALIDATION_RE } from './fill.mjs';
 import { knownValuesOf } from '../../../../functions/src/lib/decisionKnown.js';
 
 export const PORTAL_PAGE_DECISION_USE = 'portal_page';
@@ -32,10 +33,28 @@ export const PORTAL_STATE_ROUTES = Object.freeze({
   review: Object.freeze({ route: 'continue' }),
   login: Object.freeze({ route: 'stop', cause: 'account' }),
   captcha: Object.freeze({ route: 'stop', cause: 'captcha' }),
-  error: Object.freeze({ route: 'stop', cause: 'portal_required_fields_unfilled' }),
+  error: Object.freeze({ route: 'stop', cause: 'portal_refused' }),
   closed: Object.freeze({ route: 'none' }),
   submitted: Object.freeze({ route: 'proof' }),
 });
+
+const normalizeQuote = (text) => text.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ').trim();
+
+function checkPortalAnswers(answers, pageText) {
+  const state = answers.state;
+  if (state.answer !== 'submitted' && state.answer !== 'error') return answers;
+
+  const quote = normalizeQuote(state.evidence ?? '');
+  let answer = 'unknown';
+  if (quote && normalizeQuote(pageText).includes(quote)) {
+    if (state.answer === 'submitted' && CONFIRM_RE.test(quote)) answer = 'submitted';
+    if (state.answer === 'error') {
+      if (VALIDATION_RE.test(quote)) answer = 'form';
+      else if (REFUSED_RE.test(quote)) answer = 'error';
+    }
+  }
+  return { ...answers, state: { answer, confidence: state.confidence } };
+}
 
 /** The two answers → one state, or null when either is missing or they contradict each other. */
 export function agreedPageState(answers) {
@@ -62,6 +81,7 @@ export async function readPortalPage({ text, locale = '', candidate = null, ref 
     const answers = await decide({
       text: String(text || '').slice(0, PORTAL_PAGE_MAX_CHARS),
       questions: PORTAL_PAGE_QUESTIONS,
+      checkAnswers: checkPortalAnswers,
       use: PORTAL_PAGE_DECISION_USE,
       locale,
       known: () => [knownValuesOf({}, candidate?.profile, { identity: candidate?.identity })],

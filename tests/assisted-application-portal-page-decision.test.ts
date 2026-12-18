@@ -14,7 +14,7 @@ describe('the decision model on a page the rules could not name', () => {
     ['review', false, { route: 'continue' }],
     ['login', false, { route: 'stop', cause: 'account' }],
     ['captcha', false, { route: 'stop', cause: 'captcha' }],
-    ['error', false, { route: 'stop', cause: 'portal_required_fields_unfilled' }],
+    ['error', false, { route: 'stop', cause: 'portal_refused' }],
     ['closed', false, { route: 'none' }],
     ['submitted', true, { route: 'proof' }],
   ])('a page read as %s picks only a route the runner already has', async (state, sent, expected) => {
@@ -26,7 +26,7 @@ describe('the decision model on a page the rules could not name', () => {
   it('knows no route that closes or settles an order by itself', () => {
     const routes = Object.values(PORTAL_STATE_ROUTES) as Array<{ route: string; cause?: string }>;
     expect(routes.map((entry) => entry.cause).filter(Boolean).sort())
-      .toEqual(['account', 'captcha', 'portal_required_fields_unfilled']);
+      .toEqual(['account', 'captcha', 'portal_refused']);
     expect(routes.map((entry) => entry.route)).not.toContain('submitted');
   });
 
@@ -95,6 +95,26 @@ describe('the three switches with the real model module', () => {
     ok: true, status: 200,
     json: async () => ({ answers: [{ name: 'state', choice: 'form', confidence: 0.96 }, { name: 'sent', probability: 0.02 }] }),
   }));
+
+  it.each([
+    ['submitted', 'CANDIDATURA\n INVIATA.', 'Candidatura inviata.', 'submitted'],
+    ['submitted', 'Compila il modulo.', 'Candidatura inviata.', null],
+    ['submitted', 'Grazie per la visita.', 'Grazie per la visita.', null],
+    ['submitted', 'Candidatura inviata.', undefined, null],
+    ['error', 'Indirizzo: campo obbligatorio.', 'Campo obbligatorio.', 'form'],
+    ['error', 'Impossibile inviare la candidatura.', 'Impossibile inviare la candidatura.', 'error'],
+    ['error', 'Compila il modulo.', 'Impossibile inviare la candidatura.', null],
+  ])('checks the evidence for %s on %j', async (choice, text, evidence, expected) => {
+    const fetchImpl = async () => ({
+      ok: true,
+      json: async () => ({ answers: [
+        { name: 'state', choice, confidence: 0.99, evidence },
+        { name: 'sent', probability: choice === 'submitted' ? 0.99 : 0.01 },
+      ] }),
+    });
+    const result = await readPortalPage({ text }, { config: settings('on'), fetchImpl });
+    expect(result?.state ?? null).toBe(expected);
+  });
 
   it('off never leaves the process and answers null', async () => {
     const fetchImpl = provider();
