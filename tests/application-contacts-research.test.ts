@@ -9,18 +9,18 @@ import {
   loadContactsView,
 } from '../functions/src/applicationContactsStore.js';
 import { researchContacts, verifyProposals } from '../functions/src/applicationContactsResearch.js';
-import { findContactsAfterSend, messageWriter, parseProposals, searchPrompt, waitForSubmitted } from '../scripts/assisted-application/lib/contacts.mjs';
+import { findContactsAfterSend, messageWriter, parseProposals, publicContactEvidence, searchPrompt, waitForSubmitted } from '../scripts/assisted-application/lib/contacts.mjs';
 import { measureCoverage } from '../scripts/assisted-application/contacts-coverage.mjs';
 
 // Invented company and people only.
 const COMPANY = 'Officine Lago Verde SA';
 const ORDER = { companyName: COMPANY, jobTitle: 'Tecnica di laboratorio', location: 'Lugano', locale: 'it', applicantName: 'Sara Finta' };
 const PAGES: Record<string, string> = {
-  'https://example.ch/team': 'Officine Lago Verde SA. Team. Marta Bellavista, Direttrice di produzione. Luca Ferraris, Responsabile risorse umane. Paola Nera, HR Manager. Dino Grigi, Capo reparto stampaggio.',
-  'https://example.ch/stampa': 'Comunicato di Officine Lago Verde SA: Elio Azzurri, Direttore tecnico, commenta i risultati.',
+  'https://example.ch/team': 'Officine Lago Verde SA. Team. Marta Bellavista, Direttrice di produzione presso Officine Lago Verde SA. Luca Ferraris, Responsabile risorse umane presso Officine Lago Verde SA. Paola Nera, HR Manager presso Officine Lago Verde SA. Dino Grigi, Capo reparto stampaggio presso Officine Lago Verde SA.',
+  'https://example.ch/stampa': 'Comunicato di Officine Lago Verde SA: Elio Azzurri, Direttore tecnico presso Officine Lago Verde SA, commenta i risultati.',
   'https://example.ch/altro': 'Una pagina che parla di altro e non nomina nessuno.',
 };
-const readPage = async (url: string) => PAGES[url] ?? null;
+const readPage = async (url: string) => PAGES[url] ? { text: PAGES[url], publishedOn: new Date().toISOString().slice(0, 10) } : null;
 const proposal = (name: string, role: string, sourceUrl = 'https://example.ch/team') => ({ name, role, sourceUrl, sourceTitle: 'Team' });
 
 /** A Firestore with just the paths the contacts code touches, in memory. */
@@ -55,6 +55,27 @@ describe('verifying what the model proposed', () => {
     expect(rejected).toEqual({ name_not_on_page: 1, page_unreadable: 1, source_unusable: 2 });
   });
 
+  it('requires external publication dates within 18 calendar months and trusts the final host', async () => {
+    const now = new Date();
+    const nowMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 15);
+    const dateAt = (months: number, day: number) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - months, day)).toISOString().slice(0, 10);
+    const ownUrl = 'https://www.officine-lago-verde.ch/team/';
+    const check = (date: string | null, finalUrl = 'https://news.example.ch/story/') => verifyProposals(
+      [proposal('Marta Bellavista', 'Direttrice di produzione', ownUrl)],
+      { company: COMPANY, jobUrl: 'https://officine-lago-verde.ch/jobs/', nowMs,
+        readPage: async () => publicContactEvidence({
+          html: `<p>${PAGES['https://example.ch/team']}</p>${date ? `<meta content="${date}" property="article:published_time">` : ''}`,
+          finalUrl,
+        }),
+      },
+    );
+    expect((await check(dateAt(18, 15))).verified).toHaveLength(1);
+    expect((await check(dateAt(18, 14))).rejected).toEqual({ source_date_unverified: 1 });
+    expect((await check(dateAt(0, 16))).rejected).toEqual({ source_date_unverified: 1 });
+    expect((await check(null)).rejected).toEqual({ source_date_unverified: 1 });
+    expect((await check(null, ownUrl)).verified).toHaveLength(1);
+  });
+
   it('opens each source once and no more than eight pages', async () => {
     const reader = vi.fn(readPage);
     await verifyProposals([
@@ -77,14 +98,15 @@ describe('the search of an order', () => {
       proposal('Elio Azzurri', 'Direttore tecnico', 'https://example.ch/stampa'),
     ]);
     const writeMessage = vi.fn(async () => 'Gentile persona, mi sono candidata.');
-    const result = await researchContacts({ ...ctx, mode: 'on', search, readPage, writeMessage, nowMs: 1_800_000_000_000 });
+    const nowMs = Date.now();
+    const result = await researchContacts({ ...ctx, mode: 'on', search, readPage, writeMessage, nowMs });
     expect(result).toMatchObject({ status: 'done', found: 3, hr: 1 });
     const saved = ctx.db.store.get('assisted_applications/order-1/automation/contacts');
     expect(saved.status).toBe('done');
     expect(saved.contacts.map((item: any) => item.name)).toEqual(['Luca Ferraris', 'Marta Bellavista', 'Dino Grigi']);
     for (const contact of saved.contacts) {
       expect(Object.keys(contact).sort()).toEqual(['message', 'name', 'role', 'sourceTitle', 'sourceUrl', 'verifiedAt']);
-      expect(contact.verifiedAt).toBe(1_800_000_000_000);
+      expect(contact.verifiedAt).toBe(nowMs);
     }
     expect(JSON.stringify(saved)).not.toMatch(/@/);
   });
@@ -157,6 +179,13 @@ describe('what the order page shows', () => {
     expect(await loadContactsView({ db, orderId: 'order-1', order: ORDER, mode: 'on' })).toEqual({ status: 'searching' });
     await contactsRefFor(db, 'order-1').set({ status: 'failed', contacts: [] });
     expect(await loadContactsView({ db, orderId: 'order-1', order: ORDER, mode: 'on' })).toBeNull();
+  });
+
+  it('keeps records from the old verifier out of the block', async () => {
+    const db = memoryDb();
+    await saved(db);
+    await contactsRefFor(db, 'order-1').set({ evidenceVersion: 1 }, { merge: true });
+    expect(await loadContactsView({ db, orderId: 'order-1', order: ORDER, mode: 'on' })).toMatchObject({ contacts: [] });
   });
 
   it('drops a person who objected after being saved', async () => {

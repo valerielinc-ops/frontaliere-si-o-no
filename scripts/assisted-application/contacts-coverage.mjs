@@ -19,7 +19,7 @@ import { researchContacts } from '../../functions/src/applicationContactsResearc
 import { readPublicPage, searchPeopleWithCodex } from './lib/contacts.mjs';
 
 /**
- * @param {Array<{company:string, jobTitle?:string, location?:string, language?:string}>} employers
+ * @param {Array<{company:string, jobUrl?:string, jobTitle?:string, location?:string, language?:string}>} employers
  * @returns {Promise<{employers:number, withContact:number, withoutContact:number, failed:number, people:number, rejected:Record<string, number>}>}
  */
 export async function measureCoverage(employers, { search, readPage }) {
@@ -29,7 +29,7 @@ export async function measureCoverage(employers, { search, readPage }) {
     if (!company) continue;
     report.employers += 1;
     const result = await researchContacts({
-      order: { companyName: company, jobTitle: employer.jobTitle || '', location: employer.location || '' },
+      order: { companyName: company, jobUrl: employer.jobUrl, jobTitle: employer.jobTitle || '', location: employer.location || '' },
       draft: { language: employer.language || 'it' },
       search, readPage, dryRun: true,
     });

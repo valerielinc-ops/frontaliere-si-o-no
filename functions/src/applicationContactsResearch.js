@@ -8,6 +8,7 @@
  * nothing and is told nothing false. Nothing here logs a name, a role, a link or a message.
  */
 import {
+  companyCore,
   contactRecord,
   foldText,
   isHrRole,
@@ -32,12 +33,37 @@ function titleBackedBy(text, title) {
   return folded && ` ${foldText(text)} `.includes(` ${folded} `) ? String(title) : '';
 }
 
+function isEmployerSource(url, jobUrl, company) {
+  const host = (value) => new URL(value).hostname.replace(/^www\./, '');
+  try {
+    const sourceHost = host(url);
+    const employerLabel = companyCore(company).replaceAll(' ', '');
+    return sourceHost === host(jobUrl) && employerLabel.length >= 3
+      && sourceHost.split('.').slice(0, -1).some((label) => label.replaceAll('-', '') === employerLabel);
+  } catch {
+    return false;
+  }
+}
+
+function recentPublication(date, nowMs) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return false;
+  const published = new Date(date);
+  if (!Number.isFinite(+published) || published.toISOString().slice(0, 10) !== date) return false;
+  const cutoff = new Date(nowMs);
+  const day = cutoff.getUTCDate();
+  cutoff.setUTCDate(1);
+  cutoff.setUTCMonth(cutoff.getUTCMonth() - 18);
+  const lastDay = new Date(Date.UTC(cutoff.getUTCFullYear(), cutoff.getUTCMonth() + 1, 0)).getUTCDate();
+  cutoff.setUTCDate(Math.min(day, lastDay));
+  return date >= cutoff.toISOString().slice(0, 10) && +published <= nowMs;
+}
+
 /**
  * The proposals the page backs, in the order proposed.
  * @param {Array<{name:string, role:string, sourceUrl:string, sourceTitle?:string}>} proposals
  * @returns {Promise<{verified:Array<object>, rejected:Record<string, number>}>} the counts say why, never who
  */
-export async function verifyProposals(proposals, { company, readPage }) {
+export async function verifyProposals(proposals, { company, readPage, jobUrl = '', nowMs = Date.now() }) {
   const verified = [];
   const rejected = {};
   const pages = new Map();
@@ -49,11 +75,18 @@ export async function verifyProposals(proposals, { company, readPage }) {
       if (pages.size >= MAX_PAGES) { reject('page_budget'); continue; }
       pages.set(sourceUrl, await readPage(sourceUrl).catch(() => null));
     }
-    const text = pages.get(sourceUrl);
+    const page = pages.get(sourceUrl);
+    const text = typeof page === 'string' ? page : page?.text;
     if (!text) { reject('page_unreadable'); continue; }
     const check = pageNamesPerson({ text, name: proposal?.name, company, role: proposal?.role });
     if (!check.ok) { reject(check.reason); continue; }
-    verified.push({ ...proposal, sourceUrl, sourceTitle: titleBackedBy(text, proposal?.sourceTitle) });
+    const finalUrl = usableSourceUrl(page?.finalUrl || sourceUrl);
+    if (!finalUrl) { reject('source_unusable'); continue; }
+    if (!isEmployerSource(finalUrl, jobUrl, company) && !recentPublication(page?.publishedOn, nowMs)) {
+      reject('source_date_unverified');
+      continue;
+    }
+    verified.push({ ...proposal, sourceUrl: finalUrl, sourceTitle: titleBackedBy(text, proposal?.sourceTitle) });
   }
   return { verified, rejected };
 }
@@ -80,7 +113,7 @@ export async function researchContacts({
       location: String(order?.location || '').slice(0, 120),
       language: String(draft?.language || order?.locale || 'it'),
     });
-    const { verified, rejected } = await verifyProposals(proposals, { company, readPage });
+    const { verified, rejected } = await verifyProposals(proposals, { company, readPage, jobUrl: order?.jobUrl, nowMs });
     const excluded = db ? await excludedKeysOf(db, verified.map((person) => person.name), company) : new Set();
     const chosen = selectContacts(verified, { company, excluded });
     const records = [];

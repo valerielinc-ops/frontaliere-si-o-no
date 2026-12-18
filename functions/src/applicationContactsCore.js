@@ -97,12 +97,7 @@ function phraseStarts(tokens, phrase) {
 /** A role counts for a person only when one of its occurrences starts this many words from one of the name's. */
 export const ROLE_NEAR_NAME_WORDS = 15;
 
-/**
- * Whether a page backs a proposed person. Everything is read from the page text WE fetched: the full name (first
- * and last name together, either order), the company's name anywhere on the page, and the role as the page words it,
- * starting within 15 words of the name (before or after).
- * @returns {{ok:boolean, reason?:string}}
- */
+/** The source must explicitly attribute the role in the same sentence or text block as the name. */
 export function pageNamesPerson({ text, name, company, role }) {
   const folded = foldText(text);
   if (!folded) return { ok: false, reason: 'page_empty' };
@@ -110,17 +105,42 @@ export function pageNamesPerson({ text, name, company, role }) {
   if (!words) return { ok: false, reason: 'name_invalid' };
   const core = companyCore(company);
   if (core.length < 3) return { ok: false, reason: 'company_unverifiable' };
-  if (!wrap(folded).includes(wrap(core))) return { ok: false, reason: 'company_not_on_page' };
   const tokens = folded.split(' ');
-  const nameStarts = nameForms(words).flatMap((form) => phraseStarts(tokens, form));
-  if (!nameStarts.length) return { ok: false, reason: 'name_not_on_page' };
+  const forms = nameForms(words);
+  const companyForms = [...new Set([foldText(company), core])];
+  if (!companyForms.some((form) => phraseStarts(tokens, form).length)) return { ok: false, reason: 'company_not_on_page' };
+  if (!forms.some((form) => phraseStarts(tokens, form).length)) return { ok: false, reason: 'name_not_on_page' };
   const foldedRole = foldText(role);
   if (foldedRole.length < 2 || foldedRole.length > ROLE_MAX_CHARS) return { ok: false, reason: 'role_invalid' };
-  const roleStarts = phraseStarts(tokens, foldedRole);
-  if (!roleStarts.length) return { ok: false, reason: 'role_not_on_page' };
-  // On a page with many people, the role of one must not be taken for another's: it has to sit next to the name.
-  const near = roleStarts.some((roleStart) => nameStarts.some((nameStart) => Math.abs(roleStart - nameStart) <= ROLE_NEAR_NAME_WORDS));
-  return near ? { ok: true } : { ok: false, reason: 'role_not_near_name' };
+  if (!phraseStarts(tokens, foldedRole).length) return { ok: false, reason: 'role_not_on_page' };
+
+  const attributed = String(text).split(/[.!?;]\s+|[\r\n]+/u).some((part) => {
+    const unit = foldText(part);
+    const unitTokens = unit.split(' ');
+    const names = forms.flatMap((form) => phraseStarts(unitTokens, form));
+    const roles = phraseStarts(unitTokens, foldedRole);
+    // A second legal entity in the same statement makes the attribution ambiguous.
+    const withoutEmployer = companyForms.reduce((value, form) => value.replaceAll(wrap(form), ' '), wrap(unit));
+    if (/\b(?:sa|ag|gmbh|sagl|sarl|srl|spa|ltd|inc|llc|plc|bv|nv)\b/.test(withoutEmployer)) return false;
+
+    const raw = part.normalize('NFKD').replace(/\p{M}+/gu, '').toLowerCase().replace(/ß/g, 'ss');
+    const pattern = (phrase) => phrase.replaceAll(' ', '[^\\p{L}\\p{N}]+');
+    if (roles.some((start) => names.some((position) => Math.abs(start - position) <= ROLE_NEAR_NAME_WORDS))) {
+      return companyForms.some((form) => {
+        const employer = pattern(form);
+        const title = pattern(foldedRole);
+        const connector = '(?:at|of|for|chez|de la|de l|du|de|bei|der|von|fur|presso|della|dello|dell|del|di|per)';
+        const affiliation = new RegExp(`(?:^|[^\\p{L}\\p{N}])${title}(?: +${connector}['’ ]+| *[–—,] *)${employer}(?:[.!?)]*$| *[,–—] *(?!(?:and|et|und|e|y|or|ou|oder|o)\\b))`, 'u');
+        if (affiliation.test(raw)) return true;
+        // A self-contained list entry can label the employer before the name and role.
+        return forms.some((person) => new RegExp(
+          `^${employer} *: *${pattern(person)} *[,–—] *${title}[.!?]*$`, 'u',
+        ).test(raw.trim()));
+      });
+    }
+    return false;
+  });
+  return attributed ? { ok: true } : { ok: false, reason: 'role_not_attributed' };
 }
 
 const HR_ROLE_RE = /(?:^| )(?:hr|rh|human resources?|risorse umane|ressources humaines|recruit\w*|talent|personal\w*|people (?:and|culture|ops|operations))(?: |$)/;

@@ -24,7 +24,7 @@ describe('the «chi contattare in azienda» line in the offers', () => {
       it: /se ci sono nomi pubblici/,
       en: /if public names exist/,
       de: /sofern es öffentliche Namen gibt/,
-      fr: /s’il existe des noms publics/,
+      fr: /si nous trouvons des personnes citées sur des sources publiques/,
     };
     for (const [locale, pattern] of Object.entries(conditional)) {
       const line = read(`services/locales/${locale}-core.ts`).split('\n').find((row) => row.includes(`'${KEY}'`)) ?? '';

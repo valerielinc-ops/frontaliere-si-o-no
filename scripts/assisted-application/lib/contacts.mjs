@@ -15,7 +15,8 @@
 import net from 'node:net';
 import { codexPrompt } from '../../../functions/src/assistedApplicationAiPrompts.js';
 import { checkDraftTexts } from '../../../functions/src/assistedApplicationAiDraftCore.js';
-import { readCandidateLinkPage } from '../../../functions/src/assistedApplicationCandidateLinks.js';
+import { htmlToText } from '../../../functions/src/assistedApplicationAiJob.js';
+import { readPublicPage as fetchPublicPage } from '../../../functions/src/assistedApplicationCandidateLinks.js';
 import { cleanMessage, contactsMode, MESSAGE_MAX_CHARS } from '../../../functions/src/applicationContactsCore.js';
 import { researchContacts } from '../../../functions/src/applicationContactsResearch.js';
 
@@ -62,7 +63,7 @@ ${data}
 Use web search to find up to 6 real people named on public pages of this employer's own site, its press releases, team or "about us" pages, or news articles, who are one of: the head of the area this job belongs to, the head of the department, or (at most one) someone in human resources / recruiting.
 
 Rules:
-- Only people a page you actually opened names together with this company. Never guess, never infer a person from a role.
+- Only people whose role is explicitly attributed to this company in the same sentence or element. External sources need a publication date within the last 18 months. Never guess, never infer a person from a role.
 - name: exactly as the page writes it, first and last name.
 - role: copy the job title EXACTLY as the page writes it, in the page's language. Never translate or shorten it.
 - sourceUrl: the https page that names the person and the company. pageTitle: that page's title.
@@ -135,7 +136,21 @@ export function searchPeopleWithCodex({ request = requestCodexAgentJson } = {}) 
 }
 
 /** The protected page reader, with room for a long team page. */
-export const readPublicPage = (url) => readCandidateLinkPage(url, { maxChars: PAGE_MAX_CHARS });
+export function publicContactEvidence({ html, finalUrl }) {
+  const text = htmlToText(html.replace(/[\r\n]+/g, ' ')).slice(0, PAGE_MAX_CHARS);
+  const dates = [...html.matchAll(/<meta\b([^>]+)>|<time\b([^>]+)>/gi)].flatMap(([, meta, time]) => {
+    const attrs = meta || time;
+    if (meta && !/\b(?:property|name|itemprop)\s*=\s*["'](?:article:published_time|datePublished)["']/i.test(attrs)) return [];
+    if (time && !/\bitemprop\s*=\s*["']datePublished["']/i.test(attrs)) return [];
+    const date = attrs.match(/\b(?:content|datetime)\s*=\s*["'](\d{4}-\d{2}-\d{2})(?=T|["'])/i);
+    return date ? [date[1]] : [];
+  });
+  const visibleDate = text.match(/(?:^|\n)(?:pubblicat[oa] il|published(?: on)?|publié le|veröffentlicht am)\s*:?\s*(\d{4}-\d{2}-\d{2})\b/i)?.[1];
+  const publishedOn = [...new Set([...dates, ...(visibleDate ? [visibleDate] : [])])];
+  return { text, finalUrl, publishedOn: publishedOn.length === 1 ? publishedOn[0] : null };
+}
+
+export const readPublicPage = async (url) => publicContactEvidence(await fetchPublicPage(url));
 
 function messageSystemPrompt(language) {
   return `You write a short message that a job candidate may copy and send to a person at the company they applied to. The candidate reviews it and sends it themselves.
