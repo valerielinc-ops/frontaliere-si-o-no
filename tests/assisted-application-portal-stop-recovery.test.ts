@@ -3,10 +3,12 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import {
+  canPersistPortalStopRecovery,
   consumePortalStopRecovery,
   persistPortalStopRecovery,
   portalPassFrom,
   portalPassRecord,
+  portalStopRecoveryKeyFromTitle,
   redactStopReport,
   stopIssue,
 } from '../scripts/assisted-application/lib/portal/stop-report.mjs';
@@ -47,6 +49,7 @@ function stop(host: string, path = '/career', reason = 'account') {
     reason,
     channel: 'successfactors',
     step: 3,
+    recoveryReady: true,
     buttons: [],
     fields: [],
     errors: [],
@@ -150,7 +153,64 @@ describe('recupero delle issue portal-stop', () => {
   it('non crea recovery key per reason code non allowlisted', () => {
     const issue = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career', 'unknown_reason')));
     expect(issue).not.toHaveProperty('recoveryKey');
-    expect(issue.title).not.toContain('[recovery-key:');
+    expect(issue.title).toMatch(/^\[portal-stop-unclassified\] \[source-key:[a-f0-9]{64}\]/u);
+    expect(issue.dedupKey).toMatch(/^\[portal-stop-unclassified\] \[source-key:[a-f0-9]{64}\] /u);
+    expect(issue.title).not.toContain('unknown_reason');
+    expect(issue.description).not.toContain('unknown_reason');
+    expect(issue.description).toContain('classificazione automatica non disponibile');
+    expect(issue.description).toContain('verificare manualmente l’evidenza del run');
+  });
+
+  it('non pubblica un titolo keyed se il pending Firestore non è stato confermato', () => {
+    const issue = stopIssue({ ...redactStopReport(stop('career5.successfactors.eu', '/career', 'account')), recoveryReady: false });
+    expect(issue).not.toHaveProperty('recoveryKey');
+    expect(issue.title).toMatch(/^\[portal-stop-unclassified\] /u);
+    expect(issue.description).toContain('classificazione automatica non disponibile');
+  });
+
+  it('tiene la recovery key prima dell’host anche quando il titolo viene troncato a 200 caratteri', () => {
+    const longHost = [ 'a'.repeat(63), 'b'.repeat(63), 'c'.repeat(63), 'd'.repeat(61) ].join('.');
+    expect(longHost).toHaveLength(253);
+    const issue = stopIssue(redactStopReport(stop(longHost, '/apply', 'account')));
+    expect(issue.title).toHaveLength(200);
+    expect(issue.title).toBe(`[portal-stop] [recovery-key:${issue.recoveryKey}] ${longHost}: account del portale su /apply`.slice(0, 200));
+    expect(portalStopRecoveryKeyFromTitle(issue.title)).toBe(issue.recoveryKey);
+    expect(portalStopRecoveryKeyFromTitle(`${issue.title} [recovery-key:${issue.recoveryKey}]`)).toBe('');
+    expect(portalStopRecoveryKeyFromTitle(`[portal-stop] ${longHost}: [recovery-key:${issue.recoveryKey}] old order`)).toBe('');
+  });
+
+  it('un dry-run può preparare il recupero per un submit successivo ma non produce un pass chiudibile', async () => {
+    const issue = stopIssue(redactStopReport(stop('career5.successfactors.eu', '/career/12345', 'account')));
+    expect(canPersistPortalStopRecovery({ mode: 'dry_run', key: issue.recoveryKey, round: 2, submissionRef: {} })).toBe(true);
+    expect(canPersistPortalStopRecovery({ mode: 'submit', key: issue.recoveryKey, round: 2, submissionRef: {} })).toBe(true);
+    expect(canPersistPortalStopRecovery({ mode: 'draft', key: issue.recoveryKey, round: 2, submissionRef: {} })).toBe(false);
+    expect(canPersistPortalStopRecovery({ mode: 'dry_run', key: issue.recoveryKey, round: 2 })).toBe(false);
+
+    const store = memorySubmissionStore();
+    expect(await persistPortalStopRecovery({ db: store.db, submissionRef: store.ref, key: issue.recoveryKey, round: 2 })).toBe(true);
+    const pendingRecovery = store.read().portalStopRecovery;
+    const dryPass = portalPassFrom({
+      applyUrl: 'https://career5.successfactors.eu/career/12345',
+      channel: 'successfactors',
+      event: { type: 'dry_run_ready' },
+      evidence: { steps: [{}, {}], finalButton: { label: 'Invia' } },
+      dryRun: true,
+      pendingRecovery,
+      round: 2,
+    });
+    expect(dryPass).toMatchObject({ stage: 'final_review' });
+    expect(dryPass).not.toHaveProperty('portalStopKey');
+
+    const submitPass = portalPassFrom({
+      applyUrl: 'https://career5.successfactors.eu/career/12345',
+      channel: 'successfactors',
+      event: { type: 'submit_succeeded' },
+      evidence: { finalUrl: 'https://career5.successfactors.eu/confirmation', steps: [{}, {}] },
+      dryRun: false,
+      pendingRecovery,
+      round: 2,
+    });
+    expect(submitPass).toMatchObject({ stage: 'submitted', portalStopKey: issue.recoveryKey, round: 2 });
   });
 
   it('persist key transazionalmente senza sovrascrivere stop diversi e avanza solo il round dello stesso stop', async () => {
@@ -399,7 +459,7 @@ describe('recupero delle issue portal-stop', () => {
       ...recovery,
     });
 
-    expect(findOpenIssues).toHaveBeenCalledWith('[portal-stop] career5.successfactors.eu:');
+    expect(findOpenIssues).toHaveBeenCalledWith(`[portal-stop] [recovery-key:${targetIssue.recoveryKey}] `);
     expect(resolveIssueByNumber).toHaveBeenCalledWith(11914, expect.objectContaining({
       expectedTitle: targetIssue.title,
       runUrl,

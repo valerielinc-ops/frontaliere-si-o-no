@@ -176,14 +176,20 @@ describe('closingRefFor sulle issue di un monitor', () => {
 
   it('emette Addresses per portal-stop e lega il closer alla recovery key esatta', async () => {
     const portalStopKey = 'a'.repeat(64);
-    const title = `[portal-stop] adecco.example.test: [recovery-key:${portalStopKey}] pagina non superata su /quick-apply`;
+    const title = `[portal-stop] [recovery-key:${portalStopKey}] adecco.example.test: pagina non superata su /quick-apply`;
     expect(PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.test(title)).toBe(true);
     expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
     expect(closingRefFor({ number: 21893, title, body: '', labels: [] })).toMatchObject({
       line: 'Addresses #21893', keyword: 'Addresses', aggregate: false,
     });
-    expect(closingRefFor({ number: 21894, title: '[portal-stop] legacy.example.test: no recovery key', body: '', labels: [] }))
-      .toMatchObject({ line: 'Addresses #21894', keyword: 'Addresses', aggregate: false });
+    const legacyTitle = '[portal-stop] rcf.adecco.com: pagina non superata su /quick-apply/legacy/*';
+    expect(PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.test(legacyTitle)).toBe(false);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(legacyTitle)).toBe(false);
+    expect(closingRefFor({ number: 21893, title: legacyTitle, body: '', labels: [] })).toMatchObject({
+      line: 'Addresses #21893', keyword: 'Addresses', aggregate: false,
+    });
+    expect(closingRefFor({ number: 21894, title: '[portal-stop-unclassified] [source-key:abc] host: reason', body: '', labels: [] }))
+      .toMatchObject({ line: 'Closes #21894', keyword: 'Closes', aggregate: false });
 
     const workflow = await portalStopWorkflow();
     const steps = Object.values(workflow.jobs ?? {}).flatMap((job) => job.steps ?? []);
@@ -209,7 +215,7 @@ describe('closingRefFor sulle issue di un monitor', () => {
       consumeRecovery: async (value) => { consumed.push(value); return true; },
     });
     expect(result).toMatchObject({ closed: 1, lookupFailed: false, consumed: true });
-    expect(prefixes).toEqual(['[portal-stop] adecco.example.test:']);
+    expect(prefixes).toEqual([`[portal-stop] [recovery-key:${portalStopKey}] `]);
     expect(resolutions).toEqual([21893]);
     expect(consumed).toEqual([expect.objectContaining({ key: portalStopKey, round: 2 })]);
   });

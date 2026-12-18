@@ -30,6 +30,7 @@ const URL_RE = /\bhttps?:\/\/[^\s<>'"`]+/giu;
 const NAMED_PATH_SEGMENT_AFTER = /^(companies|company|jobs|job|careers|career|positions|position|stellen|stelle|offerte|offres|vacancies|postings|o|j)$/i;
 const RECEIPT_FINGERPRINT_RE = /^(?:sha256:)?[a-f0-9]{64}$/i;
 const PORTAL_STOP_KEY_RE = /^[a-f0-9]{64}$/i;
+const PORTAL_STOP_HOST_RE = /^(?=.{1,253}$)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/i;
 const RECEIPT_BINDING = new Set(['bound', 'unbound', 'unknown']);
 const RECEIPT_EVIDENCE = new Set([
   'application_entry',
@@ -49,6 +50,10 @@ const allowlisted = (value, allowed) => {
   const normalized = String(value || '').trim().toLowerCase();
   return allowed.has(normalized) ? normalized : '';
 };
+
+export function isPortalStopHost(value) {
+  return PORTAL_STOP_HOST_RE.test(String(value || '').trim().toLowerCase());
+}
 
 /** Keep only the anonymous path; never serialize an origin, query or hash. */
 function receiptPath(value, strike) {
@@ -75,7 +80,7 @@ export function portalStopRecoveryKey({ host, path, reason } = {}) {
   const normalizedHost = String(host || '').trim().toLowerCase();
   const normalizedPath = receiptPath(path || '/', (value) => value);
   const normalizedReason = String(reason || '').normalize('NFC').trim().toLowerCase();
-  if (!/^(?=.{1,253}$)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/i.test(normalizedHost)
+  if (!isPortalStopHost(normalizedHost)
     || !normalizedPath
     || !Object.hasOwn(PORTAL_STOP_CODES, normalizedReason)) return '';
   return createHash('sha256')
@@ -154,8 +159,18 @@ export async function consumePortalStopRecovery({ db, submissionRef, key, round 
 }
 
 export function portalStopRecoveryKeyFromTitle(title) {
-  const matches = [...String(title || '').matchAll(/\[recovery-key:([a-f0-9]{64})\]/giu)];
-  return matches.length === 1 ? matches[0][1].toLowerCase() : '';
+  const value = String(title || '');
+  const matches = [...value.matchAll(/\[recovery-key:([a-f0-9]{64})\]/giu)];
+  if (matches.length !== 1 || !value.startsWith(`[portal-stop] [recovery-key:${matches[0][1]}] `)) return '';
+  return matches[0][1].toLowerCase();
+}
+
+/** Dry runs may report a keyed stop for the same order's later submit retry; they never emit a closable pass. */
+export function canPersistPortalStopRecovery({ mode, key, round, submissionRef } = {}) {
+  return (mode === 'submit' || mode === 'dry_run')
+    && Boolean(submissionRef)
+    && PORTAL_STOP_KEY_RE.test(String(key || ''))
+    && Number.isSafeInteger(round) && round >= 1;
 }
 
 /**
@@ -228,6 +243,7 @@ export function redactStopReport(report, values = []) {
     agent: (report.agent || []).map((item) => ({ hint: String(item.hint || ''), status: String(item.status || '') })),
     // The stable name of the binding guard that decided a posting stop: never a text of the page.
     ...(/^[a-z][a-z_]{2,47}$/.test(String(report.bindingGuard || '')) ? { bindingGuard: String(report.bindingGuard) } : {}),
+    ...(typeof report.recoveryReady === 'boolean' ? { recoveryReady: report.recoveryReady } : {}),
     ...(accountFailure ? { accountFailure } : {}),
     ...(receipt ? { receipt } : {}),
   };
@@ -295,19 +311,34 @@ const valueShapeText = (shape) => {
 
 /** Title, body and de-duplication key of the issue (one issue per host, reason and page). */
 export function stopIssue(report, runUrl = '') {
-  const reason = REASONS[report.reason] || report.reason || 'stop';
+  const normalizedReason = String(report.reason || '').normalize('NFC').trim().toLowerCase();
+  const knownReason = Object.hasOwn(PORTAL_STOP_CODES, normalizedReason);
+  const reasonCode = knownReason ? normalizedReason : 'unclassified';
+  const reason = knownReason ? (REASONS[normalizedReason] || normalizedReason) : 'motivo non classificato';
   const accountFailure = serializeAccountFailure(report.accountFailure);
-  const recoveryKey = portalStopRecoveryKey({ host: report.host, path: report.path || '/', reason: report.reason });
-  const titlePrefix = `[portal-stop] ${report.host}: `;
-  const keyMarker = recoveryKey ? `[recovery-key:${recoveryKey}]` : '';
-  const title = `${titlePrefix}${keyMarker ? `${keyMarker} ` : ''}${reason} su ${report.path || '/'}`;
+  const host = String(report.host || '').trim().toLowerCase();
+  const safeHost = isPortalStopHost(host) ? host : 'host-non-classificato';
+  const safePath = receiptPath(report.path || '/', (value) => value) || '/';
+  const recoveryKey = report.recoveryReady === true
+    ? portalStopRecoveryKey({ host, path: safePath, reason: normalizedReason })
+    : '';
+  const titlePrefix = recoveryKey
+    ? `[portal-stop] [recovery-key:${recoveryKey}] `
+    : `[portal-stop-unclassified] [source-key:${createHash('sha256')
+      .update(`portal-stop-unclassified-v1\n${safeHost}\n${safePath}`)
+      .digest('hex')}] `;
+  const title = `${titlePrefix}${safeHost}: ${reason} su ${safePath}`.slice(0, 200);
   const lines = [
     '## Il runner del portale si è fermato',
     '',
     ...(recoveryKey ? [`<!-- portal-stop-recovery-key:v1:${recoveryKey} -->`, ''] : []),
-    `- **Portale:** ${code(report.host)}${report.channel ? ` (canale ${code(report.channel)})` : ''}`,
-    `- **Pagina:** ${code(report.path || '/')} (passo ${report.step})`,
-    `- **Motivo:** ${code(report.reason)}`,
+    `- **Portale:** ${code(safeHost)}${report.channel ? ` (canale ${code(report.channel)})` : ''}`,
+    `- **Pagina:** ${code(safePath)} (passo ${report.step})`,
+    `- **Motivo:** ${code(reasonCode)}`,
+    ...(!recoveryKey ? [
+      '- **Triage:** classificazione automatica non disponibile.',
+      '- **Prossimo passo:** verificare manualmente l’evidenza del run e aggiungere un reason code canonico solo dopo averne validato il contratto.',
+    ] : []),
     ...(accountFailure ? [`- **Sottocausa account:** ${code(accountFailure.code)} (fase ${code(accountFailure.stage)})`] : []),
     ...(report.bindingGuard ? [`- **Guardia del binding:** ${code(report.bindingGuard)}`] : []),
     `- **Ripiego agentico:** ${report.agent.length ? report.agent.map((item) => `${item.hint} → ${item.status}`).join('; ') : 'non usato'}`,
@@ -338,13 +369,14 @@ export function stopIssue(report, runUrl = '') {
     '- Mai inventare una risposta del candidato: ciò che i dati non dicono diventa una domanda per lui.',
     '- Nessun dato personale nei test: i valori del candidato sono stati tolti da questa issue prima della pubblicazione.',
     '',
-    'Dopo la pubblicazione, il recupero automatico verifica la guardia di invio e riprende i blocchi tecnici certamente non inviati; nessun nuovo invio se il risultato precedente è ambiguo.',
+    recoveryKey
+      ? 'Dopo la pubblicazione, il recupero automatico verifica la guardia di invio e riprende i blocchi tecnici certamente non inviati; nessun nuovo invio se il risultato precedente è ambiguo.'
+      : 'Questa issue non è collegata al recupero automatico: serve una classificazione umana prima di un’eventuale correzione o riapertura.',
   ];
-  const dedupKey = recoveryKey ? `${titlePrefix}${keyMarker}` : title.slice(0, 120);
   return {
-    title: title.slice(0, 200),
+    title,
     description: lines.join('\n'),
-    dedupKey: dedupKey.slice(0, 200),
+    dedupKey: titlePrefix,
     ...(recoveryKey ? { recoveryKey } : {}),
   };
 }

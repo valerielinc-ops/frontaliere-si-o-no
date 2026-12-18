@@ -18,6 +18,7 @@ import {
 } from '../lib/github-issue-creator.mjs';
 import {
   consumePortalStopRecovery,
+  isPortalStopHost,
   portalStopRecoveryKeyFromTitle,
   redactStopReport,
   stopIssue,
@@ -25,7 +26,6 @@ import {
 
 const WORKFLOW = 'Assisted application agent';
 const MODES = new Set(['submit', 'dry_run']);
-const HOST_RE = /^(?=.{1,253}$)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/i;
 const PORTAL_STOP_KEY_RE = /^[a-f0-9]{64}$/i;
 
 function readJsonFile(file) {
@@ -49,7 +49,7 @@ export function readPortalPass(file) {
   const stage = String(raw.stage || '').trim();
   const step = Number(raw.step);
   const round = raw.round === undefined ? null : raw.round;
-  if (!HOST_RE.test(host) || !channel || /[\r\n]/u.test(channel) || channel.length > 80) return null;
+  if (!isPortalStopHost(host) || !channel || /[\r\n]/u.test(channel) || channel.length > 80) return null;
   if (!MODES.has(mode)) return null;
   if ((mode === 'submit' && stage !== 'submitted') || (mode === 'dry_run' && stage !== 'final_review')) return null;
   if (!Number.isSafeInteger(step) || step < 1) return null;
@@ -118,7 +118,7 @@ export async function closeRecoveredPortalStops(
     || recovery.key !== portalStopKey || recovery.round !== round) {
     return { closed: 0, lookupFailed: false, skipped: 'recovery-record-mismatch' };
   }
-  const titlePrefix = `[portal-stop] ${pass.host}:`;
+  const titlePrefix = `[portal-stop] [recovery-key:${portalStopKey}] `;
   let openIssues;
   let closedIssues;
   try {

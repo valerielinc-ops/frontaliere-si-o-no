@@ -29,6 +29,7 @@ import { portalKnowledgeStore } from './lib/portal/knowledge.mjs';
 import { createPlanReuse, planReuseEnabled, planReuseStore } from '../../functions/src/assistedApplicationPlanReuse.js';
 import { CODEX_FALLBACK_MODEL } from '../lib/codex-fallback-contract.mjs';
 import {
+  canPersistPortalStopRecovery,
   candidateValues,
   persistPortalStopRecovery,
   portalPassRecord,
@@ -391,17 +392,21 @@ async function main() {
           path: cleanStopReport.path,
           reason: cleanStopReport.reason,
         });
-        if (mode === 'submit' && recoveryKey) {
+        let recoveryReady = false;
+        if (canPersistPortalStopRecovery({ mode, key: recoveryKey, round, submissionRef })) {
           try {
-            if (!await persistPortalStopRecovery({ db, submissionRef, key: recoveryKey, round })) {
+            recoveryReady = await persistPortalStopRecovery({ db, submissionRef, key: recoveryKey, round });
+            if (!recoveryReady) {
               summary('portal stop recovery key not persisted');
             }
           } catch {
             // The issue marker is still useful; recovery remains fail-closed without its durable order key.
             summary('portal stop recovery key not persisted');
           }
+        } else {
+          summary('portal stop recovery context unavailable');
         }
-        writeFileSync(file, JSON.stringify(cleanStopReport));
+        writeFileSync(file, JSON.stringify({ ...cleanStopReport, recoveryReady }));
       }
       delete event.stopReport;
     }

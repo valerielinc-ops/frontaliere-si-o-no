@@ -169,35 +169,39 @@ describe('resolveGithubIssue — close canonical issue on green', () => {
     expect(ghCalls().some((a) => a[1] === 'close')).toBe(false);
   });
 
-  it('lists every open portal-stop issue for the complete host prefix', () => {
+  it('lists keyed portal-stop issues by exact recovery-key title prefix', () => {
+    const key = 'a'.repeat(64);
+    const prefix = `[portal-stop] [recovery-key:${key}] `;
     execFileSync.mockImplementation((_cmd: string, args: string[]) => {
       if (args[0] === 'issue' && args[1] === 'list') {
         return JSON.stringify([
-          { number: 12092, title: '[portal-stop] career5.successfactors.eu: pagina non superata su /career' },
-          { number: 11914, title: '[portal-stop] career5.successfactors.eu: account del portale su /career' },
-          { number: 12093, title: '[portal-stop] career50.successfactors.eu: account del portale su /career' },
+          { number: 12092, title: `${prefix}career5.successfactors.eu: pagina non superata su /career` },
+          { number: 11914, title: `${prefix}career5.successfactors.eu: account del portale su /career` },
+          { number: 12093, title: `[portal-stop] [recovery-key:${'b'.repeat(64)}] career5.successfactors.eu: other` },
         ]);
       }
       return '';
     });
 
-    expect(findOpenGithubIssuesByTitlePrefix('[portal-stop] career5.successfactors.eu:')?.map((issue) => issue.number)).toEqual([12092, 11914]);
+    expect(findOpenGithubIssuesByTitlePrefix(prefix)?.map((issue) => issue.number)).toEqual([12092, 11914]);
   });
 
   it('lists closed issues separately for idempotent recovery after a close-before-CAS crash', () => {
+    const key = 'c'.repeat(64);
+    const prefix = `[portal-stop] [recovery-key:${key}] `;
     execFileSync.mockImplementation((_cmd: string, args: string[]) => {
       if (args[0] === 'issue' && args[1] === 'list') {
         expect(args).toContain('--state');
         expect(args[args.indexOf('--state') + 1]).toBe('closed');
         return JSON.stringify([
-          { number: 12092, title: '[portal-stop] career5.successfactors.eu: [recovery-key:abc] closed' },
-          { number: 12093, title: '[portal-stop] career50.successfactors.eu: unrelated' },
+          { number: 12092, title: `${prefix}career5.successfactors.eu: closed` },
+          { number: 12093, title: `[portal-stop] [recovery-key:${'d'.repeat(64)}] career50.successfactors.eu: unrelated` },
         ]);
       }
       return '';
     });
 
-    expect(findClosedGithubIssuesByTitlePrefix('[portal-stop] career5.successfactors.eu:')?.map((issue) => issue.number)).toEqual([12092]);
+    expect(findClosedGithubIssuesByTitlePrefix(prefix)?.map((issue) => issue.number)).toEqual([12092]);
   });
 
   it('only matches an exact stable-title prefix, not a fuzzy token hit', () => {

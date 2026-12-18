@@ -107,7 +107,7 @@ function labelNames(labels) {
  * risolta da `crawler-health-monitor.yml`; `Cloud Function error: <name>`,
  * risolta da `cloud-function-error-issue-sync.mjs` dopo una lettura completa e
  * pulita; `Crawler Failure: Run <slug>`, risolta dal reconciler dopo aver
- * verificato crawler-health e ledger di generazione; e `[portal-stop] <host>: …`,
+ * verificato crawler-health e ledger di generazione; e `[portal-stop] [recovery-key:<digest>] …`,
  * risolta da `report-portal-stop.mjs` dopo un pass marker del runner. Il test
  * `tests/pr-body-closing-ref-monitor.test.ts` lega ogni prefisso al relativo
  * closer così `Addresses` non può diventare orfano.
@@ -119,10 +119,12 @@ function labelNames(labels) {
 export const CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE = /^\[crawler-health\] /;
 export const CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE = /^Cloud Function error: /;
 export const CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE = /^Crawler Failure: Run [^\s]+$/;
-export const PORTAL_STOP_MONITOR_CLOSE_TITLE_RE = /^\[portal-stop\] /;
+export const PORTAL_STOP_MONITOR_CLOSE_TITLE_RE = /^\[portal-stop\] \[recovery-key:[a-f0-9]{64}\] (?![\s\S]*\[recovery-key:)/iu;
 export const MONITOR_OWNED_CLOSE_TITLE_RE = new RegExp(
   `^(?:${CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.source.slice(1)}|${PORTAL_STOP_MONITOR_CLOSE_TITLE_RE.source.slice(1)})`,
 );
+
+const PORTAL_STOP_LEGACY_MANUAL_TITLE_RE = /^\[portal-stop\] [^\s:]+: /u;
 
 /**
  * La riga di chiusura che il generatore DEVE scrivere per questa issue:
@@ -182,6 +184,16 @@ export function closingRefFor(issue) {
         'issue di un monitor che la chiude da sé dopo una misura pulita '
         + '(crawler-health, Cloud Function Errors Monitor, crawler site-health/ledger reconciler oppure portal-stop recovery): '
         + '`Closes` la chiuderebbe al merge, prima che il monitor abbia misurato il codice corretto.',
+    };
+  }
+
+  if (PORTAL_STOP_LEGACY_MANUAL_TITLE_RE.test(String(issue?.title ?? ''))) {
+    return {
+      line: `Addresses #${num}`,
+      keyword: 'Addresses',
+      number: num,
+      aggregate: false,
+      reason: 'portal-stop legacy senza recovery key: nessun closer automatico; richiede chiusura manuale dopo acceptance del monitor.',
     };
   }
 

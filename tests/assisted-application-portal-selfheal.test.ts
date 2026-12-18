@@ -899,14 +899,15 @@ describe('portal runner self-correction', () => {
       buttons: ['Profilo di Maria', 'Invia'],
       fields: [{ label: 'Rossi, conferma la data 12.09.1986', kind: 'text', required: true }],
       errors: ['Indirizzo maria.rossi@example.com già usato', 'Chiama +41 79 123 45 67', 'Scrivi a altro@example.org'],
+      recoveryReady: true,
     }, values);
     const text = JSON.stringify(clean);
     for (const value of ['Maria', 'Rossi', 'maria.rossi', '12.09.1986', '123 45 67', 'altro@example.org']) expect(text).not.toContain(value);
     expect(clean.buttons).toEqual(['Profilo di [dato del candidato]', 'Invia']);
 
     const issue = stopIssue(clean, 'https://github.com/o/r/actions/runs/1');
-    expect(issue.title).toBe(`[portal-stop] jobs.example: [recovery-key:${issue.recoveryKey}] pagina non superata su /apply`);
-    expect(issue.dedupKey).toBe(`[portal-stop] jobs.example: [recovery-key:${issue.recoveryKey}]`);
+    expect(issue.title).toBe(`[portal-stop] [recovery-key:${issue.recoveryKey}] jobs.example: pagina non superata su /apply`);
+    expect(issue.dedupKey).toBe(`[portal-stop] [recovery-key:${issue.recoveryKey}] `);
     const otherRoute = stopIssue({ ...clean, path: '/quick-apply' });
     const otherReason = stopIssue({ ...clean, reason: 'account' });
     expect(otherRoute.recoveryKey).not.toBe(issue.recoveryKey);
