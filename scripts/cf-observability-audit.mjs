@@ -13,8 +13,8 @@
 import { createGithubIssue, resolveGithubIssue } from './lib/github-issue-creator.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { buildScheda } from './lib/monitor-scheda.mjs';
-import { isTransientCfError, transportErrorKind } from './lib/cf-analytics.mjs';
-import { parseRetryAfterMs } from './lib/transient-fetch.mjs';
+import { isTransientCfError } from './lib/cf-analytics.mjs';
+import { parseRetryAfterMs, transportErrorKind } from './lib/transient-fetch.mjs';
 
 export const WORKER_NAME = 'frontaliere-locale-router';
 export const ISSUE_TITLE_PREFIX = 'Cloudflare observability: ';
