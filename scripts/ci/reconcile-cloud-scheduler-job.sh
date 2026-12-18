@@ -24,10 +24,39 @@ location='europe-west6'
 project='frontaliere-ticino'
 
 describe_job_state() {
-  gcloud scheduler jobs describe "$job" \
+  local output_and_status output status
+  output_and_status="$(
+    if timeout --kill-after=2s 30s gcloud scheduler jobs describe "$job" \
+      --location="$location" \
+      --project="$project" \
+      --format='value(state)' 2>/dev/null; then
+      printf '\0340'
+    else
+      status=$?
+      printf '\034%s' "$status"
+    fi
+  )"
+
+  status="${output_and_status##*$'\034'}"
+  output="${output_and_status%$'\034'*}"
+  [ "$status" = '0' ] || return "$status"
+
+  # `gcloud ... --format=value(state)` emits one state and one line ending.
+  # Preserve the line ending while capturing the exit status so a second line
+  # or extra blank output cannot be mistaken for a valid state.
+  case "$output" in
+    ENABLED|$'ENABLED\n') printf 'ENABLED' ;;
+    PAUSED|$'PAUSED\n') printf 'PAUSED' ;;
+    DISABLED|$'DISABLED\n') printf 'DISABLED' ;;
+    *) return 65 ;;
+  esac
+}
+
+resume_job() {
+  timeout --kill-after=2s 30s gcloud scheduler jobs resume "$job" \
     --location="$location" \
     --project="$project" \
-    --format='value(state)'
+    --quiet >/dev/null 2>&1
 }
 
 if ! state="$(describe_job_state)"; then
@@ -35,13 +64,9 @@ if ! state="$(describe_job_state)"; then
   exit 1
 fi
 
-echo "[$label reconcile] initial_state=$state"
 case "$state" in
   PAUSED)
-    if gcloud scheduler jobs resume "$job" \
-      --location="$location" \
-      --project="$project" \
-      --quiet; then
+    if resume_job; then
       action='resumed'
     else
       # A failed resume does not establish why the command failed. Accept only
@@ -53,7 +78,7 @@ case "$state" in
     action='already-enabled'
     ;;
   *)
-    echo "::error::Unexpected $label Cloud Scheduler state: '$state'; refusing to continue."
+    echo "::error::Unexpected $label Cloud Scheduler state; refusing to continue."
     exit 1
     ;;
 esac
@@ -80,7 +105,7 @@ while [ "$verify_attempt" -le 6 ]; do
       sleep 2
       ;;
     *)
-      echo "::error::Unexpected $label Cloud Scheduler state after reconciliation: '$final_state'."
+      echo "::error::Unexpected $label Cloud Scheduler state after reconciliation."
       exit 1
       ;;
   esac
