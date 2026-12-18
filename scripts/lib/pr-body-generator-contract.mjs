@@ -112,9 +112,11 @@ function labelNames(labels) {
  * `tests/pr-body-closing-ref-monitor.test.ts` lega ogni prefisso al relativo
  * closer così `Addresses` non può diventare orfano.
  *
- * Si estende a un'altra famiglia SOLO quando il suo closer chiude davvero:
- * con `Addresses` e un closer che non chiude, la issue resterebbe aperta per
- * sempre.
+ * Una nuova famiglia usa `Addresses` solo quando il suo closer è attivo e
+ * testato. I vecchi titoli portal-stop senza digest restano in un ramo legacy
+ * manuale distinto: non sono nel regex monitor-owned e richiedono acceptance
+ * e chiusura manuale esplicite. I nuovi stop senza digest usano il prefisso
+ * ordinary `[portal-stop-unclassified]`.
  */
 export const CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE = /^\[crawler-health\] /;
 export const CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE = /^Cloud Function error: /;
@@ -138,7 +140,9 @@ const PORTAL_STOP_LEGACY_MANUAL_TITLE_RE = /^\[portal-stop\] [^\s:]+: /u;
  *
  * `Addresses` anche quando la issue appartiene a un monitor che la chiude da sé
  * (`MONITOR_OWNED_CLOSE_TITLE_RE`): il merge non prova che il fix funzioni,
- * lo prova la misura successiva del monitor.
+ * lo prova la misura successiva del monitor. Per portal-stop automatico vale
+ * solo il titolo keyed che `report-portal-stop.mjs` può cercare e chiudere per
+ * digest; un titolo legacy keyless segue invece il ramo manuale.
  *
  * Fail-open deliberato: senza un numero di issue non si inventa niente e si
  * torna `null`. Un generatore che non sa cosa sta chiudendo non deve scrivere
