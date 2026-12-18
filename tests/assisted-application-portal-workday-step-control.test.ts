@@ -35,7 +35,6 @@ function setup({ pageUrl = url, frameUrl = pageUrl }: { pageUrl?: string; frameU
     expectedControlInstance: 'control-button-1',
     expectedFormId: 'form-1',
     expectedFormInstance: 'control-form-1',
-    expectedUrl: pageUrl,
     expectedFrameUrl: frameUrl,
     nextPattern: NEXT_RE.source,
     nextFlags: NEXT_RE.flags,
@@ -115,32 +114,24 @@ describe('Workday Next dispatch guard', () => {
     expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);
   });
 
-  it('blocks dispatch when the top-level page URL changes after arming', () => {
+  it('allows a selected frame on another origin when its live URL stays bound', () => {
     const pageUrl = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/job/Zurich/Role_R-42/apply/applyManually';
-    const frameUrl = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/application?flow=1';
-    const { window, parentWindow, button, args, acknowledgements } = setup({ pageUrl, frameUrl });
+    const frameUrl = 'https://external.wd3.myworkdayjobs.com/en-US/Tenant/application?flow=1';
+    const { window, button, args, acknowledgements } = setup({ pageUrl, frameUrl });
     let pageClicks = 0;
     button.addEventListener('click', () => { pageClicks += 1; });
 
     expect(armWorkdayStepDispatchGuardInPage(button, args)).toMatchObject({ ok: true });
-    parentWindow.history.pushState({}, '', `${pageUrl}?route=changed`);
     dispatch(window, button, 'pointerdown');
     dispatch(window, button, 'mousedown');
     dispatch(window, button, 'click');
 
-    expect(pageClicks).toBe(0);
-    expect(acknowledgements).toHaveLength(0);
-    expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'blocked', reason: 'dispatch_binding_changed', dispatchCount: 0 });
+    expect(pageClicks).toBe(1);
+    expect(acknowledgements).toHaveLength(1);
+    expect(acknowledgements[0]).not.toHaveProperty('url');
+    expect(acknowledgements[0]).not.toHaveProperty('frameUrl');
+    expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'dispatched', dispatchCount: 1 });
     expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);
-  });
-
-  it('fails closed when the selected frame and top-level route are cross-origin', () => {
-    const pageUrl = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/job/Zurich/Role_R-42/apply/applyManually';
-    const frameUrl = 'https://external.wd3.myworkdayjobs.com/en-US/Tenant/application?flow=1';
-    const { window, button, args } = setup({ pageUrl, frameUrl });
-
-    expect(armWorkdayStepDispatchGuardInPage(button, args)).toMatchObject({ ok: false, reason: 'dispatch_origin_unverifiable' });
-    expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'missing' });
   });
 
   it('blocks when a classified Next changes to Submit during pointer dispatch', () => {
@@ -248,8 +239,6 @@ describe('Workday Next dispatch guard', () => {
       controlInstance: args.expectedControlInstance,
       formId: args.expectedFormId,
       formInstance: args.expectedFormInstance,
-      url: args.expectedUrl,
-      frameUrl: args.expectedFrameUrl,
       dispatchCount: 1,
     });
     expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);

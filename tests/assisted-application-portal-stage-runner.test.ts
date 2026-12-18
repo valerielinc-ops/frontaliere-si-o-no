@@ -80,8 +80,6 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
       controlInstance: argument.expectedControlInstance,
       formId: argument.expectedFormId,
       formInstance: argument.expectedFormInstance,
-      url: argument.expectedUrl,
-      frameUrl: argument.expectedFrameUrl,
       dispatchCount: 1,
     };
     const accepted = await callback(source, receipt);
@@ -921,6 +919,46 @@ describe('runner final guard across three application stages', () => {
     expect(dispatchUrls).toMatchObject({ expectedUrl: manualUrl, expectedFrameUrl: frameUrl });
   });
 
+  it('allows a stable cross-origin Workday frame while the Node acknowledgement binds page and frame URLs', async () => {
+    const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
+    const applyUrl = `${postingUrl}/apply`;
+    const manualUrl = `${applyUrl}/applyManually`;
+    const frameUrl = 'https://application-frame.example.test/session?step=1';
+    const firstStep = {
+      ...snapshot(manualUrl, 'Application details', [
+        { id: 'continue', text: 'Continue', formId: 'application', frame: 0, frameUrl, disabled: false },
+      ]),
+      fields: [
+        { id: 'first', label: 'Given Name(s)*', kind: 'text', inputType: 'text', formId: 'application', frame: 0 },
+        { id: 'email', label: 'Email Address*', kind: 'text', inputType: 'email', formId: 'application', frame: 0 },
+      ],
+    };
+    const finalStep = {
+      ...snapshot(manualUrl, 'Additional application questions', [
+        { id: 'submit', text: 'Submit application', formId: 'application', frame: 0, disabled: false },
+      ]),
+      fields: [{ id: 'question', label: 'Additional application question', kind: 'text', inputType: 'text', formId: 'application', frame: 0 }],
+    };
+    const received = { ...snapshot(manualUrl, 'Thank you for your application.', []), fields: [], buttons: [] };
+    const acknowledgements: unknown[] = [];
+    const f = fixture(firstStep, null, review, null, {
+      applyUrl, postingUrl, channelType: 'workday', guardUrl: manualUrl,
+      frameUrl,
+      receiptSnapshot: received,
+      onWorkdayDispatchAcknowledged: (value: unknown) => acknowledgements.push(value),
+      job: { company: 'Richemont', title: 'Client Advisor' },
+      buttonTransitions: { '[data-aa-id="continue"]': () => { state.snapshot = finalStep; } },
+    });
+
+    const result = await f.run();
+
+    expect(result.event).toEqual({ type: 'submit_succeeded', channel: 'portal' });
+    expect(acknowledgements).toEqual([true]);
+    expect(f.guard).toHaveBeenCalledOnce();
+    expect(f.click).toHaveBeenCalledOnce();
+    expect(f.openClick).not.toHaveBeenCalled();
+  });
+
   it('hands off without clicking when the selected Workday frame URL changes after guard arming', async () => {
     const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
     const applyUrl = `${postingUrl}/apply`;
@@ -1027,7 +1065,7 @@ describe('runner final guard across three application stages', () => {
     const postingUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/job/Lausanne/Client-Advisor_R-12345';
     const applyUrl = `${postingUrl}/apply`;
     const manualUrl = `${applyUrl}/applyManually`;
-    const frameUrl = 'https://richemont.wd3.myworkdayjobs.com/en-US/Richemont/application?step=1';
+    const frameUrl = 'https://application-frame.example.test/session?step=1';
     let livePageUrl = manualUrl;
     const firstStep = {
       ...snapshot(manualUrl, 'Application details', [
@@ -1065,7 +1103,7 @@ describe('runner final guard across three application stages', () => {
     const manualUrl = `${applyUrl}/applyManually`;
     const firstStep = {
       ...snapshot(manualUrl, 'Application details', [
-        { id: 'continue', text: 'Continue', formId: 'application', frame: 0, disabled: false },
+        { id: 'continue', text: 'Continue', formId: 'application', frame: 0, frameUrl, disabled: false },
       ]),
       fields: [
         { id: 'first', label: 'Given Name(s)*', kind: 'text', inputType: 'text', formId: 'application', frame: 0 },

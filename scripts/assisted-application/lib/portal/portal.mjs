@@ -3931,8 +3931,6 @@ async function workdayStepDispatchBinding(page) {
       || receipt?.controlInstance !== pending.controlInstance
       || receipt?.formId !== pending.formId
       || receipt?.formInstance !== pending.formInstance
-      || receipt?.url !== pending.url
-      || receipt?.frameUrl !== pending.frameUrl
       || receipt?.dispatchCount !== 1) return false;
     if (currentPageUrl !== pending.url || currentFrameUrl !== pending.frameUrl) {
       pending.resolve(false);
@@ -4039,7 +4037,6 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
       expectedControlInstance: pending.controlInstance,
       expectedFormId: pending.formId,
       expectedFormInstance: pending.formInstance,
-      expectedUrl,
       expectedFrameUrl,
       nextPattern: NEXT_RE.source,
       nextFlags: NEXT_RE.flags,
