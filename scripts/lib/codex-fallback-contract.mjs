@@ -12,7 +12,9 @@ export const CODEX_FALLBACK_EFFORT = 'max';
 /**
  * Effort ammessi per tier. Il default resta `max` per ogni chiamante che non
  * lo sceglie; la review in `tests.yml` passa `high` ai tier minimal,
- * incremental e normal e tiene `max` per high/high-mega. Il contratto resta
+ * incremental e normal e tiene `max` per high/high-mega; dal 18/12/2026, per
+ * decisione del proprietario, `social-explainer-video.yml` passa `high` al broker
+ * per i copioni dei video. Il contratto resta
  * chiuso: un valore fuori da questo insieme invalida l'evidenza.
  */
 export const CODEX_ALLOWED_EFFORTS = Object.freeze(['high', 'max']);
