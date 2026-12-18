@@ -296,7 +296,15 @@ describe('(C) resolveScopedTimeoutIssues — cablaggio con gh', () => {
           });
         }
         if (path.includes('/pulls?head=')) return JSON.stringify([{ number: 77, state: pr }]);
-        if (path.includes('/contents/.github/workflows/crawler-group-01-logic.yml?ref=main')) return workflowText;
+        if (path.includes('/contents/.github/workflows/crawler-group-01-logic.yml?ref=main')) {
+          // `ghReadWithStatus` calls `gh api --include` so the resolver can
+          // distinguish a confirmed missing workflow (404) from an unreadable
+          // response. Keep this readable-workflow fixture in the same shape as
+          // the real command: status/headers followed by the raw YAML body.
+          return args.includes('--include')
+            ? `HTTP/2.0 200 OK\r\ncontent-type: text/plain\r\n\r\n${workflowText}`
+            : workflowText;
+        }
       }
       throw new Error(`gh non instradato: ${args.join(' ')}`);
     });
