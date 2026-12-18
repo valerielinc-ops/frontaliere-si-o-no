@@ -534,12 +534,12 @@
     },
     {
       "id": "ipw-c1fd956e44ff",
-      "slug": "arztsekretarin-arztsekretar-ipw-winterthur",
+      "slug": "segretaria-segretario-medico-integrierte-psychiatrie-winterthur-ipw-winterthur",
       "slugByLocale": {
         "de": "arztsekretarin-arztsekretar-ipw-winterthur",
-        "it": "arztsekretarin-arztsekretar-ipw-winterthur",
-        "en": "arztsekretarin-arztsekretar-ipw-winterthur",
-        "fr": "arztsekretarin-arztsekretar-ipw-winterthur"
+        "it": "segretaria-segretario-medico-integrierte-psychiatrie-winterthur-ipw-winterthur",
+        "en": "medical-secretary-integrierte-psychiatrie-winterthur-ipw-winterthur",
+        "fr": "secretaire-medicale-secretaire-medical-integrierte-psychiatrie-winterthur-ipw-winterthur"
       },
       "company": "Integrierte Psychiatrie Winterthur (ipw)",
       "companyKey": "ipw",
@@ -606,7 +606,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:04:23.731Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:04:23.731Z"
+      "firstSeenAt": "2026-12-17T23:04:23.731Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-arztsekretar-ipw-winterthur"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-ipw-winterthur"
+        ],
+        "fr": [
+          "arztsekretarin-arztsekretar-ipw-winterthur"
+        ]
+      }
     },
     {
       "id": "ipw-8c9c886ce4ca",
@@ -778,12 +789,12 @@
     },
     {
       "id": "ipw-4a88b1a6e169",
-      "slug": "pflegefachfrau-pflegefachmann-hf-im-nachtdienst-ipw-winterthur",
+      "slug": "infermiera-infermiere-diplomata-diplomato-sss-nel-turno-notturno-integrierte-psychiatrie-winterthur-ipw-winterthur",
       "slugByLocale": {
         "de": "pflegefachfrau-pflegefachmann-hf-im-nachtdienst-ipw-winterthur",
-        "it": "pflegefachfrau-pflegefachmann-hf-im-nachtdienst-ipw-winterthur",
-        "en": "pflegefachfrau-pflegefachmann-hf-im-nachtdienst-ipw-winterthur",
-        "fr": "pflegefachfrau-pflegefachmann-hf-im-nachtdienst-ipw-winterthur"
+        "it": "infermiera-infermiere-diplomata-diplomato-sss-nel-turno-notturno-integrierte-psychiatrie-winterthur-ipw-winterthur",
+        "en": "registered-nurse-hf-on-the-night-shift-integrierte-psychiatrie-winterthur-ipw-winterthur",
+        "fr": "infirmiere-infirmier-diplome-e-es-en-service-de-nuit-integrierte-psychiatrie-winterthur-ipw-winterthur"
       },
       "company": "Integrierte Psychiatrie Winterthur (ipw)",
       "companyKey": "ipw",
@@ -850,7 +861,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T23:04:21.830Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:04:21.830Z"
+      "firstSeenAt": "2026-12-17T23:04:21.830Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachfrau-pflegefachmann-hf-im-nachtdienst-ipw-winterthur"
+        ],
+        "en": [
+          "pflegefachfrau-pflegefachmann-hf-im-nachtdienst-ipw-winterthur"
+        ],
+        "fr": [
+          "pflegefachfrau-pflegefachmann-hf-im-nachtdienst-ipw-winterthur"
+        ]
+      }
     },
     {
       "id": "ipw-2e431f47b845",

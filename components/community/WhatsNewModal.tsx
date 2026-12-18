@@ -47,6 +47,11 @@ export const RELEASES: Release[] = [
         titleKey: 'whatsNew.v31030.spontaneous.title',
         descKey: 'whatsNew.v31030.spontaneous.desc',
       },
+      {
+        type: 'improvement',
+        titleKey: 'whatsNew.v31030.answerMemory.title',
+        descKey: 'whatsNew.v31030.answerMemory.desc',
+      },
     ],
   },
   {

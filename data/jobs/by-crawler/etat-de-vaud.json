@@ -2945,12 +2945,12 @@
     },
     {
       "id": "etat-de-vaud-6271",
-      "slug": "secretaire-d-unite-decentralisee-etat-de-vaud-etoy",
+      "slug": "segretario-di-unita-decentrata-etat-de-vaud-administration-cantonale-vaudoise-etoy",
       "slugByLocale": {
         "fr": "secretaire-d-unite-decentralisee-etat-de-vaud-etoy",
-        "it": "secretaire-d-unite-decentralisee-etat-de-vaud-etoy",
-        "en": "secretaire-d-unite-decentralisee-etat-de-vaud-etoy",
-        "de": "secretaire-d-unite-decentralisee-etat-de-vaud-etoy"
+        "it": "segretario-di-unita-decentrata-etat-de-vaud-administration-cantonale-vaudoise-etoy",
+        "en": "decentralized-unit-secretary-etat-de-vaud-administration-cantonale-vaudoise-etoy",
+        "de": "sekretar-in-einer-dezentralen-einheit-etat-de-vaud-administration-cantonale-vaudoise-etoy"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3013,7 +3013,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T01:25:49.330Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:25:49.330Z"
+      "firstSeenAt": "2026-12-18T01:25:49.330Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-d-unite-decentralisee-etat-de-vaud-etoy"
+        ],
+        "en": [
+          "secretaire-d-unite-decentralisee-etat-de-vaud-etoy"
+        ],
+        "de": [
+          "secretaire-d-unite-decentralisee-etat-de-vaud-etoy"
+        ]
+      }
     },
     {
       "id": "etat-de-vaud-6269",
@@ -3099,12 +3110,12 @@
     },
     {
       "id": "etat-de-vaud-6285",
-      "slug": "chef-fe-de-projet-planification-etat-de-vaud-lausanne",
+      "slug": "responsabile-di-progetto-pianificazione-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "slugByLocale": {
         "fr": "chef-fe-de-projet-planification-etat-de-vaud-lausanne",
-        "it": "chef-fe-de-projet-planification-etat-de-vaud-lausanne",
-        "en": "chef-fe-de-projet-planification-etat-de-vaud-lausanne",
-        "de": "chef-fe-de-projet-planification-etat-de-vaud-lausanne"
+        "it": "responsabile-di-progetto-pianificazione-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "en": "planning-project-manager-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "de": "projektleiter-in-planung-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3167,16 +3178,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T01:25:48.358Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:25:48.358Z"
+      "firstSeenAt": "2026-12-18T01:25:48.358Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-projet-planification-etat-de-vaud-lausanne"
+        ],
+        "en": [
+          "chef-fe-de-projet-planification-etat-de-vaud-lausanne"
+        ],
+        "de": [
+          "chef-fe-de-projet-planification-etat-de-vaud-lausanne"
+        ]
+      }
     },
     {
       "id": "etat-de-vaud-6284",
-      "slug": "responsable-du-domaine-monitorage-etat-de-vaud-lausanne",
+      "slug": "responsabile-del-settore-monitoraggio-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "slugByLocale": {
         "fr": "responsable-du-domaine-monitorage-etat-de-vaud-lausanne",
-        "it": "responsable-du-domaine-monitorage-etat-de-vaud-lausanne",
-        "en": "responsable-du-domaine-monitorage-etat-de-vaud-lausanne",
-        "de": "responsable-du-domaine-monitorage-etat-de-vaud-lausanne"
+        "it": "responsabile-del-settore-monitoraggio-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "en": "monitoring-domain-manager-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "de": "verantwortliche-r-fur-den-bereich-monitoring-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3239,16 +3261,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T01:25:48.027Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:25:48.027Z"
+      "firstSeenAt": "2026-12-18T01:25:48.027Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-du-domaine-monitorage-etat-de-vaud-lausanne"
+        ],
+        "en": [
+          "responsable-du-domaine-monitorage-etat-de-vaud-lausanne"
+        ],
+        "de": [
+          "responsable-du-domaine-monitorage-etat-de-vaud-lausanne"
+        ]
+      }
     },
     {
       "id": "etat-de-vaud-6286",
-      "slug": "ingenieur-e-conseil-etat-de-vaud-epalinges",
+      "slug": "ingegnere-consulente-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
       "slugByLocale": {
         "fr": "ingenieur-e-conseil-etat-de-vaud-epalinges",
-        "it": "ingenieur-e-conseil-etat-de-vaud-epalinges",
-        "en": "ingenieur-e-conseil-etat-de-vaud-epalinges",
-        "de": "ingenieur-e-conseil-etat-de-vaud-epalinges"
+        "it": "ingegnere-consulente-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
+        "en": "consulting-engineer-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
+        "de": "beratungsingenieur-in-etat-de-vaud-administration-cantonale-vaudoise-epalinges"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3311,16 +3344,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T01:25:47.677Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:25:47.677Z"
+      "firstSeenAt": "2026-12-18T01:25:47.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieur-e-conseil-etat-de-vaud-epalinges"
+        ],
+        "en": [
+          "ingenieur-e-conseil-etat-de-vaud-epalinges"
+        ],
+        "de": [
+          "ingenieur-e-conseil-etat-de-vaud-epalinges"
+        ]
+      }
     },
     {
       "id": "etat-de-vaud-6278",
-      "slug": "chef-fe-de-chancellerie-etat-de-vaud-morges",
+      "slug": "responsabile-della-cancelleria-etat-de-vaud-administration-cantonale-vaudoise-morges",
       "slugByLocale": {
         "fr": "chef-fe-de-chancellerie-etat-de-vaud-morges",
-        "it": "chef-fe-de-chancellerie-etat-de-vaud-morges",
-        "en": "chef-fe-de-chancellerie-etat-de-vaud-morges",
-        "de": "chef-fe-de-chancellerie-etat-de-vaud-morges"
+        "it": "responsabile-della-cancelleria-etat-de-vaud-administration-cantonale-vaudoise-morges",
+        "en": "head-of-chancellery-etat-de-vaud-administration-cantonale-vaudoise-morges",
+        "de": "kanzleichef-in-etat-de-vaud-administration-cantonale-vaudoise-morges"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3383,7 +3427,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T01:25:47.342Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:25:47.342Z"
+      "firstSeenAt": "2026-12-18T01:25:47.342Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-chancellerie-etat-de-vaud-morges"
+        ],
+        "en": [
+          "chef-fe-de-chancellerie-etat-de-vaud-morges"
+        ],
+        "de": [
+          "chef-fe-de-chancellerie-etat-de-vaud-morges"
+        ]
+      }
     },
     {
       "id": "etat-de-vaud-6277",
@@ -3477,8 +3532,8 @@
       "slugByLocale": {
         "fr": "responsable-d-equipe-adjoint-e-au-chef-du-pole-conseil-et-insertion-etat-de-vaud-lausanne",
         "it": "responsable-d-equipe-adjoint-e-au-chef-du-pole-conseil-et-insertion-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "en": "responsable-d-equipe-adjoint-e-au-chef-du-pole-conseil-et-insertion-etat-de-vaud-lausanne",
-        "de": "responsable-d-equipe-adjoint-e-au-chef-du-pole-conseil-et-insertion-etat-de-vaud-lausanne"
+        "en": "team-leader-deputy-head-of-the-guidance-and-integration-division-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "de": "teamleiter-in-stellvertretung-des-leiters-des-bereichs-beratung-und-eingliederung-etat-de-vaud-administration-cantonale"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3528,6 +3583,12 @@
       "previousSlugsByLocale": {
         "it": [
           "responsable-d-equipe-adjoint-e-au-chef-du-pole-conseil-et-insertion-etat-de-vaud-lausanne"
+        ],
+        "en": [
+          "responsable-d-equipe-adjoint-e-au-chef-du-pole-conseil-et-insertion-etat-de-vaud-lausanne"
+        ],
+        "de": [
+          "responsable-d-equipe-adjoint-e-au-chef-du-pole-conseil-et-insertion-etat-de-vaud-lausanne"
         ]
       },
       "previousSlugs": [
@@ -3557,8 +3618,8 @@
       "slugByLocale": {
         "fr": "adjoint-e-administrative-etat-de-vaud-mont-sur-lausanne",
         "it": "adjoint-e-administrative-etat-de-vaud-administration-cantonale-vaudoise-mont-sur-lausanne",
-        "en": "adjoint-e-administrative-etat-de-vaud-mont-sur-lausanne",
-        "de": "adjoint-e-administrative-etat-de-vaud-mont-sur-lausanne"
+        "en": "administrative-assistant-etat-de-vaud-administration-cantonale-vaudoise-mont-sur-lausanne",
+        "de": "administrative-r-stellvertreter-in-etat-de-vaud-administration-cantonale-vaudoise-mont-sur-lausanne"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3608,6 +3669,12 @@
       "previousSlugsByLocale": {
         "it": [
           "adjoint-e-administrative-etat-de-vaud-mont-sur-lausanne"
+        ],
+        "en": [
+          "adjoint-e-administrative-etat-de-vaud-mont-sur-lausanne"
+        ],
+        "de": [
+          "adjoint-e-administrative-etat-de-vaud-mont-sur-lausanne"
         ]
       },
       "previousSlugs": [
@@ -3637,8 +3704,8 @@
       "slugByLocale": {
         "fr": "gestionnaire-de-dossiers-au-bureau-cantonal-des-requisitions-etat-de-vaud-lausanne",
         "it": "gestionnaire-de-dossiers-au-bureau-cantonal-des-requisitions-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "en": "gestionnaire-de-dossiers-au-bureau-cantonal-des-requisitions-etat-de-vaud-lausanne",
-        "de": "gestionnaire-de-dossiers-au-bureau-cantonal-des-requisitions-etat-de-vaud-lausanne"
+        "en": "case-officer-at-the-cantonal-requisitions-office-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "de": "sachbearbeiter-in-beim-kantonalen-betreibungsamt-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3688,6 +3755,12 @@
       "previousSlugsByLocale": {
         "it": [
           "gestionnaire-de-dossiers-au-bureau-cantonal-des-requisitions-etat-de-vaud-lausanne"
+        ],
+        "en": [
+          "gestionnaire-de-dossiers-au-bureau-cantonal-des-requisitions-etat-de-vaud-lausanne"
+        ],
+        "de": [
+          "gestionnaire-de-dossiers-au-bureau-cantonal-des-requisitions-etat-de-vaud-lausanne"
         ]
       },
       "previousSlugs": [
@@ -3713,12 +3786,12 @@
     },
     {
       "id": "etat-de-vaud-6287",
-      "slug": "responsable-d-atelier-tournant-etat-de-vaud-orbe",
+      "slug": "responsabile-di-officina-itinerante-etat-de-vaud-administration-cantonale-vaudoise-orbe",
       "slugByLocale": {
         "fr": "responsable-d-atelier-tournant-etat-de-vaud-orbe",
-        "it": "responsable-d-atelier-tournant-etat-de-vaud-orbe",
-        "en": "responsable-d-atelier-tournant-etat-de-vaud-orbe",
-        "de": "responsable-d-atelier-tournant-etat-de-vaud-orbe"
+        "it": "responsabile-di-officina-itinerante-etat-de-vaud-administration-cantonale-vaudoise-orbe",
+        "en": "rotating-workshop-manager-etat-de-vaud-administration-cantonale-vaudoise-orbe",
+        "de": "leiter-in-der-rotationswerkstatt-etat-de-vaud-administration-cantonale-vaudoise-orbe"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3781,16 +3854,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:25:45.418Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:25:45.418Z"
+      "firstSeenAt": "2026-12-18T01:25:45.418Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-d-atelier-tournant-etat-de-vaud-orbe"
+        ],
+        "en": [
+          "responsable-d-atelier-tournant-etat-de-vaud-orbe"
+        ],
+        "de": [
+          "responsable-d-atelier-tournant-etat-de-vaud-orbe"
+        ]
+      }
     },
     {
       "id": "etat-de-vaud-6272",
-      "slug": "stagiaire-charge-e-d-evaluation-etat-de-vaud-orbe",
+      "slug": "tirocinante-responsabile-della-valutazione-etat-de-vaud-administration-cantonale-vaudoise-orbe",
       "slugByLocale": {
         "fr": "stagiaire-charge-e-d-evaluation-etat-de-vaud-orbe",
-        "it": "stagiaire-charge-e-d-evaluation-etat-de-vaud-orbe",
-        "en": "stagiaire-charge-e-d-evaluation-etat-de-vaud-orbe",
-        "de": "stagiaire-charge-e-d-evaluation-etat-de-vaud-orbe"
+        "it": "tirocinante-responsabile-della-valutazione-etat-de-vaud-administration-cantonale-vaudoise-orbe",
+        "en": "evaluation-officer-intern-etat-de-vaud-administration-cantonale-vaudoise-orbe",
+        "de": "praktikant-in-fur-evaluierung-etat-de-vaud-administration-cantonale-vaudoise-orbe"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3853,7 +3937,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:25:45.006Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:25:45.006Z"
+      "firstSeenAt": "2026-12-18T01:25:45.006Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-charge-e-d-evaluation-etat-de-vaud-orbe"
+        ],
+        "en": [
+          "stagiaire-charge-e-d-evaluation-etat-de-vaud-orbe"
+        ],
+        "de": [
+          "stagiaire-charge-e-d-evaluation-etat-de-vaud-orbe"
+        ]
+      }
     },
     {
       "id": "etat-de-vaud-6167",

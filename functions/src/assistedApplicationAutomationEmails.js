@@ -11,6 +11,7 @@
  * the employer withdrew (no refund).
  */
 
+import { buildOrderPageUrl } from './assistedApplicationNotifications.js';
 import { isCaptchaHandoffReason, isInfrastructureRetryHold, isRateLimitRetryHold } from './assistedApplicationPortalRetryPolicy.js';
 import { isPortalNeedsCandidateHold, portalStopContract } from './lib/portalStopCodes.js';
 import {
@@ -805,7 +806,7 @@ export function buildCandidateAutomationEmail(kind, vars) {
   const greeting = copy.greeting(clean(vars.name, 80).split(' ')[0] || '');
   const html = [brandParagraph(esc(greeting)), brandParagraph(esc(fill(section.lead, values)))];
   const text = [greeting, fill(section.lead, values)];
-  // A closed or withdrawn posting has nothing left to open: no job card, no link to the application page.
+  // Closed postings omit the job card and the review link.
   const postingGone = kind === 'candidate_posting_closed' || kind === 'candidate_posting_withdrawn'
     || kind === 'candidate_requirements_expired' || kind === 'candidate_requirements_expired_refunded';
   if (vars.job && !postingGone) {
@@ -852,6 +853,12 @@ export function buildCandidateAutomationEmail(kind, vars) {
     const waitTerms = payLaterCopy ? payLaterCopy.automation.waitTerms : copy.waitTerms;
     html.push(brandFinePrint(esc(waitTerms)));
     text.push(waitTerms);
+  }
+  if (payLaterCopy && postingGone && vars.orderId) {
+    const pageUrl = buildOrderPageUrl(vars, vars.orderId, locale);
+    const cta = payLaterCopy.chargeFailed.cta;
+    html.push(brandButton(pageUrl, cta));
+    text.push(`${cta}: ${pageUrl}`);
   }
   html.push(brandSignature(copy.signature, copy.signatureRole));
   text.push(copy.signature);

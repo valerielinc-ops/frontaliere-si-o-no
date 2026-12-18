@@ -3114,12 +3114,12 @@
     },
     {
       "id": "valora-6e3ac438988b",
-      "slug": "verkauferin-verkaufer-k-kiosk-10-std-valora-hinterkappelen",
+      "slug": "addetta-addetto-alle-vendite-k-kiosk-10-ore-valora-group-hinterkappelen",
       "slugByLocale": {
         "de": "verkauferin-verkaufer-k-kiosk-10-std-valora-hinterkappelen",
-        "it": "verkauferin-verkaufer-k-kiosk-10-std-valora-hinterkappelen",
-        "en": "verkauferin-verkaufer-k-kiosk-10-std-valora-hinterkappelen",
-        "fr": "verkauferin-verkaufer-k-kiosk-10-std-valora-hinterkappelen"
+        "it": "addetta-addetto-alle-vendite-k-kiosk-10-ore-valora-group-hinterkappelen",
+        "en": "salesperson-k-kiosk-10-hrs-valora-group-hinterkappelen",
+        "fr": "vendeuse-vendeur-k-kiosk-10-h-valora-group-hinterkappelen"
       },
       "company": "Valora Group",
       "companyKey": "valora",
@@ -3183,16 +3183,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:26:13.644Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:26:13.644Z"
+      "firstSeenAt": "2026-12-18T01:26:13.644Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkauferin-verkaufer-k-kiosk-10-std-valora-hinterkappelen"
+        ],
+        "en": [
+          "verkauferin-verkaufer-k-kiosk-10-std-valora-hinterkappelen"
+        ],
+        "fr": [
+          "verkauferin-verkaufer-k-kiosk-10-std-valora-hinterkappelen"
+        ]
+      }
     },
     {
       "id": "valora-5653fb2424ea",
-      "slug": "product-manager-product-development-transformation-valora-zurich",
+      "slug": "product-manager-sviluppo-del-prodotto-e-trasformazione-valora-group-zurich",
       "slugByLocale": {
         "de": "product-manager-product-development-transformation-valora-zurich",
-        "it": "product-manager-product-development-transformation-valora-zurich",
+        "it": "product-manager-sviluppo-del-prodotto-e-trasformazione-valora-group-zurich",
         "en": "product-manager-product-development-transformation-valora-zurich",
-        "fr": "product-manager-product-development-transformation-valora-zurich"
+        "fr": "chef-de-produit-developpement-de-produits-et-transformation-valora-group-zurich"
       },
       "company": "Valora Group",
       "companyKey": "valora",
@@ -3256,7 +3267,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:26:13.185Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:26:13.185Z"
+      "firstSeenAt": "2026-12-18T01:26:13.185Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-manager-product-development-transformation-valora-zurich"
+        ],
+        "fr": [
+          "product-manager-product-development-transformation-valora-zurich"
+        ]
+      }
     },
     {
       "id": "valora-fd357794fc88",

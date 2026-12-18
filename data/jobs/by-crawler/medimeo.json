@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "medimeo-cadcc2cb260e",
-      "slug": "oberarztin-oberarzt-anasthesie-60-100-nach-dem-facharzt-direkt-verantwortung-ubernehmen",
+      "slug": "medico-a-dirigente-in-anestesia-60-100-assumere-subito-responsabilita-dopo-la-specializzazione-medimeo-ag-biel-solothurn",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-anasthesie-60-100-nach-dem-facharzt-direkt-verantwortung-ubernehmen",
-        "it": "oberarztin-oberarzt-anasthesie-60-100-nach-dem-facharzt-direkt-verantwortung-ubernehmen",
-        "en": "oberarztin-oberarzt-anasthesie-60-100-nach-dem-facharzt-direkt-verantwortung-ubernehmen",
-        "fr": "oberarztin-oberarzt-anasthesie-60-100-nach-dem-facharzt-direkt-verantwortung-ubernehmen"
+        "it": "medico-a-dirigente-in-anestesia-60-100-assumere-subito-responsabilita-dopo-la-specializzazione-medimeo-ag-biel-solothurn",
+        "en": "senior-physician-anesthesiology-60-100-take-on-responsibility-immediately-after-specialist-certification-medimeo-ag-biel",
+        "fr": "medecin-chef-fe-en-anesthesie-60-100-assumer-directement-des-responsabilites-apres-le-titre-de-specialiste-medimeo-ag"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -73,16 +73,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:06:06.349Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:06:06.349Z"
+      "firstSeenAt": "2026-12-18T01:06:06.349Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-anasthesie-60-100-nach-dem-facharzt-direkt-verantwortung-ubernehmen"
+        ],
+        "en": [
+          "oberarztin-oberarzt-anasthesie-60-100-nach-dem-facharzt-direkt-verantwortung-ubernehmen"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-anasthesie-60-100-nach-dem-facharzt-direkt-verantwortung-ubernehmen"
+        ]
+      }
     },
     {
       "id": "medimeo-a06fec6bdf11",
-      "slug": "oberarztin-oberarzt-psychiatrie-deutschschweiz-ohne-ppp-minutenvorgaben-winterthur",
+      "slug": "medica-dirigente-medico-dirigente-in-psichiatria-svizzera-tedesca-senza-obiettivi-ppp-al-minuto-medimeo-ag-winterthur",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-psychiatrie-deutschschweiz-ohne-ppp-minutenvorgaben-winterthur",
-        "it": "oberarztin-oberarzt-psychiatrie-deutschschweiz-ohne-ppp-minutenvorgaben-winterthur",
-        "en": "oberarztin-oberarzt-psychiatrie-deutschschweiz-ohne-ppp-minutenvorgaben-winterthur",
-        "fr": "oberarztin-oberarzt-psychiatrie-deutschschweiz-ohne-ppp-minutenvorgaben-winterthur"
+        "it": "medica-dirigente-medico-dirigente-in-psichiatria-svizzera-tedesca-senza-obiettivi-ppp-al-minuto-medimeo-ag-winterthur",
+        "en": "senior-physician-psychiatry-german-speaking-switzerland-no-ppp-minute-targets-medimeo-ag-winterthur-schaffhausen",
+        "fr": "medecin-adjoint-e-en-psychiatrie-suisse-alemanique-sans-contraintes-ppp-a-la-minute-medimeo-ag-winterthur-schaffhausen"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -145,16 +156,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:06:06.345Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:06:06.345Z"
+      "firstSeenAt": "2026-12-18T01:06:06.345Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-psychiatrie-deutschschweiz-ohne-ppp-minutenvorgaben-winterthur"
+        ],
+        "en": [
+          "oberarztin-oberarzt-psychiatrie-deutschschweiz-ohne-ppp-minutenvorgaben-winterthur"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-psychiatrie-deutschschweiz-ohne-ppp-minutenvorgaben-winterthur"
+        ]
+      }
     },
     {
       "id": "medimeo-38d249c2d918",
-      "slug": "facharztin-facharzt-per-ophthalmologie-40-100-modern-e-familiar-medimeo-ag-bern",
+      "slug": "medica-specialista-medico-specialista-in-oftalmologia-40-100-moderno-e-familiare-medimeo-ag-region-bern-berner-oberland",
       "slugByLocale": {
         "de": "facharztin-facharzt-fur-ophthalmologie-40-100-modern-und-familiar-region-bern-berner",
-        "it": "facharztin-facharzt-per-ophthalmologie-40-100-modern-e-familiar-medimeo-ag-bern",
-        "en": "facharztin-facharzt-fur-ophthalmologie-40-100-modern-und-familiar-region-bern-berner",
-        "fr": "facharztin-facharzt-fur-ophthalmologie-40-100-modern-und-familiar-region-bern-berner"
+        "it": "medica-specialista-medico-specialista-in-oftalmologia-40-100-moderno-e-familiare-medimeo-ag-region-bern-berner-oberland",
+        "en": "specialist-in-ophthalmology-40-100-modern-and-family-oriented-medimeo-ag-region-bern-berner-oberland-emmental",
+        "fr": "medecin-specialiste-en-ophtalmologie-40-100-moderne-et-familial-medimeo-ag-region-bern-berner-oberland-emmental"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -201,11 +223,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "facharztin-facharzt-fur-ophthalmologie-40-100-modern-und-familiar-region-bern-berner",
+          "facharztin-facharzt-per-ophthalmologie-40-100-modern-e-familiar-medimeo-ag-bern"
+        ],
+        "en": [
+          "facharztin-facharzt-fur-ophthalmologie-40-100-modern-und-familiar-region-bern-berner"
+        ],
+        "fr": [
           "facharztin-facharzt-fur-ophthalmologie-40-100-modern-und-familiar-region-bern-berner"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-fur-ophthalmologie-40-100-modern-und-familiar-region-bern-berner"
+        "facharztin-facharzt-fur-ophthalmologie-40-100-modern-und-familiar-region-bern-berner",
+        "facharztin-facharzt-per-ophthalmologie-40-100-modern-e-familiar-medimeo-ag-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -229,12 +259,12 @@
     },
     {
       "id": "medimeo-26bf13e25388",
-      "slug": "co-arztliche-leitung-hausarztpraxis-50-100-region-bern-berner-oberland-emmental-medimeo-ch",
+      "slug": "co-responsabile-medico-a-di-uno-studio-di-medicina-generale-50-100-medimeo-ag-region-bern-berner-oberland-emmental",
       "slugByLocale": {
         "de": "co-arztliche-leitung-hausarztpraxis-50-100-region-bern-berner-oberland-emmental-medimeo-ch",
-        "it": "co-arztliche-leitung-hausarztpraxis-50-100-region-bern-berner-oberland-emmental-medimeo-ch",
-        "en": "co-arztliche-leitung-hausarztpraxis-50-100-region-bern-berner-oberland-emmental-medimeo-ch",
-        "fr": "co-arztliche-leitung-hausarztpraxis-50-100-region-bern-berner-oberland-emmental-medimeo-ch"
+        "it": "co-responsabile-medico-a-di-uno-studio-di-medicina-generale-50-100-medimeo-ag-region-bern-berner-oberland-emmental",
+        "en": "co-lead-physician-primary-care-practice-50-100-medimeo-ag-region-bern-berner-oberland-emmental",
+        "fr": "direction-medicale-adjointe-d-un-cabinet-de-medecine-generale-50-100-medimeo-ag-region-bern-berner-oberland-emmental"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -297,7 +327,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:06:06.339Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:06:06.339Z"
+      "firstSeenAt": "2026-12-18T01:06:06.339Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "co-arztliche-leitung-hausarztpraxis-50-100-region-bern-berner-oberland-emmental-medimeo-ch"
+        ],
+        "en": [
+          "co-arztliche-leitung-hausarztpraxis-50-100-region-bern-berner-oberland-emmental-medimeo-ch"
+        ],
+        "fr": [
+          "co-arztliche-leitung-hausarztpraxis-50-100-region-bern-berner-oberland-emmental-medimeo-ch"
+        ]
+      }
     },
     {
       "id": "medimeo-6c8c73e4e79d",
@@ -305,8 +346,8 @@
       "slugByLocale": {
         "de": "mpa-efz-60-100-hausarztpraxis-mit-ruhigem-takt-und-tollem-lohn-biel-solothurn-mittelland",
         "it": "mpa-cfc-60-100-hausarztpraxis-con-ruhigem-takt-e-tollem-lohn-medimeo-ag-solothurn",
-        "en": "mpa-efz-60-100-hausarztpraxis-mit-ruhigem-takt-und-tollem-lohn-biel-solothurn-mittelland",
-        "fr": "mpa-efz-60-100-hausarztpraxis-mit-ruhigem-takt-und-tollem-lohn-biel-solothurn-mittelland"
+        "en": "mpa-efz-60-100-primary-care-practice-with-a-relaxed-pace-and-great-pay-medimeo-ag-biel-solothurn-mittelland",
+        "fr": "mpa-efz-60-100-cabinet-de-medecine-generale-au-rythme-calme-et-avec-un-excellent-salaire-medimeo-ag-biel-solothurn"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -354,6 +395,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mpa-efz-60-100-hausarztpraxis-mit-ruhigem-takt-und-tollem-lohn-biel-solothurn-mittelland"
+        ],
+        "en": [
+          "mpa-efz-60-100-hausarztpraxis-mit-ruhigem-takt-und-tollem-lohn-biel-solothurn-mittelland"
+        ],
+        "fr": [
+          "mpa-efz-60-100-hausarztpraxis-mit-ruhigem-takt-und-tollem-lohn-biel-solothurn-mittelland"
         ]
       },
       "previousSlugs": [
@@ -381,12 +428,12 @@
     },
     {
       "id": "medimeo-49f643bfb6b3",
-      "slug": "leitende-arztin-leitender-arzt-psychiatrie-mutter-kind-80-100-ein-seltenes-angebot",
+      "slug": "medica-dirigente-medico-dirigente-in-psichiatria-materno-infantile-80-100-contribuisci-a-creare-un-opportunita-rara",
       "slugByLocale": {
         "de": "leitende-arztin-leitender-arzt-psychiatrie-mutter-kind-80-100-ein-seltenes-angebot",
-        "it": "leitende-arztin-leitender-arzt-psychiatrie-mutter-kind-80-100-ein-seltenes-angebot",
-        "en": "leitende-arztin-leitender-arzt-psychiatrie-mutter-kind-80-100-ein-seltenes-angebot",
-        "fr": "leitende-arztin-leitender-arzt-psychiatrie-mutter-kind-80-100-ein-seltenes-angebot"
+        "it": "medica-dirigente-medico-dirigente-in-psichiatria-materno-infantile-80-100-contribuisci-a-creare-un-opportunita-rara",
+        "en": "lead-physician-mother-and-child-psychiatry-80-100-help-shape-a-rare-offering-medimeo-ag-region-zurich",
+        "fr": "medecin-responsable-en-psychiatrie-mere-enfant-80-100-contribuer-a-faconner-une-offre-rare-medimeo-ag-region-zurich"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -449,7 +496,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:06:06.329Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:06:06.329Z"
+      "firstSeenAt": "2026-12-18T01:06:06.329Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-arztin-leitender-arzt-psychiatrie-mutter-kind-80-100-ein-seltenes-angebot"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-psychiatrie-mutter-kind-80-100-ein-seltenes-angebot"
+        ],
+        "fr": [
+          "leitende-arztin-leitender-arzt-psychiatrie-mutter-kind-80-100-ein-seltenes-angebot"
+        ]
+      }
     },
     {
       "id": "medimeo-0eb4e11adf68",

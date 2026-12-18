@@ -2870,12 +2870,12 @@
     },
     {
       "id": "google-switzerland-3edf4d05eb0a",
-      "slug": "security-engineering-manager-detection-and-response-google-switzerland-zurich",
+      "slug": "responsabile-dell-ingegneria-della-sicurezza-rilevamento-e-risposta-google-switzerland-zurich",
       "slugByLocale": {
         "en": "security-engineering-manager-detection-and-response-google-switzerland-zurich",
-        "it": "security-engineering-manager-detection-and-response-google-switzerland-zurich",
-        "de": "security-engineering-manager-detection-and-response-google-switzerland-zurich",
-        "fr": "security-engineering-manager-detection-and-response-google-switzerland-zurich"
+        "it": "responsabile-dell-ingegneria-della-sicurezza-rilevamento-e-risposta-google-switzerland-zurich",
+        "de": "manager-fur-sicherheitsengineering-erkennung-und-reaktion-google-switzerland-zurich",
+        "fr": "responsable-de-l-ingenierie-de-securite-detection-et-reponse-google-switzerland-zurich"
       },
       "company": "Google Switzerland",
       "companyKey": "google-switzerland",
@@ -2953,7 +2953,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:05:42.676Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:05:42.676Z"
+      "firstSeenAt": "2026-12-18T01:05:42.676Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "security-engineering-manager-detection-and-response-google-switzerland-zurich"
+        ],
+        "de": [
+          "security-engineering-manager-detection-and-response-google-switzerland-zurich"
+        ],
+        "fr": [
+          "security-engineering-manager-detection-and-response-google-switzerland-zurich"
+        ]
+      }
     },
     {
       "id": "google-switzerland-cb49c31d2127",
@@ -3287,7 +3298,7 @@
       "slugByLocale": {
         "en": "senior-security-analyst-google-switzerland-zurich",
         "it": "senior-security-analyst-google-switzerland-zurich",
-        "de": "senior-security-analyst-google-switzerland-zurich",
+        "de": "senior-sicherheitsanalyst-google-switzerland-zurich",
         "fr": "senior-security-analyst-google-switzerland-zurich"
       },
       "company": "Google Switzerland",
@@ -3366,7 +3377,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:05:39.047Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:05:39.047Z"
+      "firstSeenAt": "2026-12-18T01:05:39.047Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "senior-security-analyst-google-switzerland-zurich"
+        ]
+      }
     },
     {
       "id": "google-switzerland-b2742d614df0",

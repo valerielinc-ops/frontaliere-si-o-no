@@ -6579,12 +6579,12 @@
     },
     {
       "id": "stellentreff-69302dcbea41",
-      "slug": "schreiner-in-per-innenausbau-e-montage-stellentreff-ag-stans",
+      "slug": "falegname-per-finiture-interne-e-montaggio-stellentreff-ag-stans-nidwalden",
       "slugByLocale": {
         "de": "schreiner-in-fur-innenausbau-und-montage-stans-nidwalden-stellentreff-ch",
-        "it": "schreiner-in-per-innenausbau-e-montage-stellentreff-ag-stans",
-        "en": "schreiner-in-fur-innenausbau-und-montage-stans-nidwalden-stellentreff-ch",
-        "fr": "schreiner-in-fur-innenausbau-und-montage-stans-nidwalden-stellentreff-ch"
+        "it": "falegname-per-finiture-interne-e-montaggio-stellentreff-ag-stans-nidwalden",
+        "en": "carpenter-for-interior-fit-out-and-installation-stellentreff-ag-stans-nidwalden",
+        "fr": "menuisier-iere-pour-agencement-interieur-et-montage-stellentreff-ag-stans-nidwalden"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -6631,11 +6631,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-innenausbau-und-montage-stans-nidwalden-stellentreff-ch",
+          "schreiner-in-per-innenausbau-e-montage-stellentreff-ag-stans"
+        ],
+        "en": [
+          "schreiner-in-fur-innenausbau-und-montage-stans-nidwalden-stellentreff-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-innenausbau-und-montage-stans-nidwalden-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-innenausbau-und-montage-stans-nidwalden-stellentreff-ch"
+        "schreiner-in-fur-innenausbau-und-montage-stans-nidwalden-stellentreff-ch",
+        "schreiner-in-per-innenausbau-e-montage-stellentreff-ag-stans"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -6656,7 +6664,7 @@
       "validThrough": "2027-03-08T23:05:53.322Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T23:05:53.322Z",
-      "translationHoldSince": "2026-12-17T23:12:45.496Z"
+      "translationHoldReleasedAt": "2026-12-18T16:42:22.400Z"
     },
     {
       "id": "stellentreff-099e9df6a40e",
@@ -6912,12 +6920,12 @@
     },
     {
       "id": "stellentreff-a150b44462d0",
-      "slug": "schreiner-in-per-hochwertigen-innenausbau-stellentreff-ag-willisau",
+      "slug": "falegname-per-finiture-interne-di-alta-qualita-stellentreff-ag-willisau-luzern",
       "slugByLocale": {
         "de": "schreiner-in-fur-hochwertigen-innenausbau-willisau-luzern-stellentreff-ch",
-        "it": "schreiner-in-per-hochwertigen-innenausbau-stellentreff-ag-willisau",
-        "en": "schreiner-in-fur-hochwertigen-innenausbau-willisau-luzern-stellentreff-ch",
-        "fr": "schreiner-in-fur-hochwertigen-innenausbau-willisau-luzern-stellentreff-ch"
+        "it": "falegname-per-finiture-interne-di-alta-qualita-stellentreff-ag-willisau-luzern",
+        "en": "carpenter-for-high-end-interior-fit-out-stellentreff-ag-willisau-luzern",
+        "fr": "menuisier-iere-pour-agencement-interieur-haut-de-gamme-stellentreff-ag-willisau-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -6964,11 +6972,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-hochwertigen-innenausbau-willisau-luzern-stellentreff-ch",
+          "schreiner-in-per-hochwertigen-innenausbau-stellentreff-ag-willisau"
+        ],
+        "en": [
+          "schreiner-in-fur-hochwertigen-innenausbau-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-hochwertigen-innenausbau-willisau-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-hochwertigen-innenausbau-willisau-luzern-stellentreff-ch"
+        "schreiner-in-fur-hochwertigen-innenausbau-willisau-luzern-stellentreff-ch",
+        "schreiner-in-per-hochwertigen-innenausbau-stellentreff-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -6989,7 +7005,7 @@
       "validThrough": "2027-03-09T23:05:53.316Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T23:05:53.316Z",
-      "translationHoldSince": "2026-12-17T23:12:45.496Z"
+      "translationHoldReleasedAt": "2026-12-18T16:42:22.400Z"
     },
     {
       "id": "stellentreff-400d621da16f",
@@ -35610,12 +35626,12 @@
     },
     {
       "id": "stellentreff-4ed4c4e0497c",
-      "slug": "gartner-in-hilfsarbeiter-in-per-gartenbauarbeiten-stellentreff-ag-sursee",
+      "slug": "giardiniere-a-lavoratore-trice-ausiliario-a-per-lavori-di-giardinaggio-stellentreff-ag-sursee-luzern",
       "slugByLocale": {
         "de": "gartner-in-hilfsarbeiter-in-fur-gartenbauarbeiten-sursee-luzern-stellentreff-ch",
-        "it": "gartner-in-hilfsarbeiter-in-per-gartenbauarbeiten-stellentreff-ag-sursee",
-        "en": "gartner-in-hilfsarbeiter-in-fur-gartenbauarbeiten-sursee-luzern-stellentreff-ch",
-        "fr": "gartner-in-hilfsarbeiter-in-fur-gartenbauarbeiten-sursee-luzern-stellentreff-ch"
+        "it": "giardiniere-a-lavoratore-trice-ausiliario-a-per-lavori-di-giardinaggio-stellentreff-ag-sursee-luzern",
+        "en": "gardener-laborer-for-horticultural-work-stellentreff-ag-sursee-luzern",
+        "fr": "jardinier-iere-ouvrier-iere-auxiliaire-pour-travaux-d-horticulture-stellentreff-ag-sursee-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -35662,11 +35678,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "gartner-in-hilfsarbeiter-in-fur-gartenbauarbeiten-sursee-luzern-stellentreff-ch",
+          "gartner-in-hilfsarbeiter-in-per-gartenbauarbeiten-stellentreff-ag-sursee"
+        ],
+        "en": [
+          "gartner-in-hilfsarbeiter-in-fur-gartenbauarbeiten-sursee-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "gartner-in-hilfsarbeiter-in-fur-gartenbauarbeiten-sursee-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-hilfsarbeiter-in-fur-gartenbauarbeiten-sursee-luzern-stellentreff-ch"
+        "gartner-in-hilfsarbeiter-in-fur-gartenbauarbeiten-sursee-luzern-stellentreff-ch",
+        "gartner-in-hilfsarbeiter-in-per-gartenbauarbeiten-stellentreff-ag-sursee"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -35701,7 +35725,7 @@
       "validThrough": "2027-03-16T23:05:52.378Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T23:05:52.378Z",
-      "translationHoldSince": "2026-12-17T23:12:45.496Z"
+      "translationHoldReleasedAt": "2026-12-18T16:42:22.400Z"
     },
     {
       "id": "stellentreff-91633b3228ad",
@@ -47515,12 +47539,12 @@
     },
     {
       "id": "stellentreff-4de7f927fc4d",
-      "slug": "automatiker-in-per-msr-anlagen-stellentreff-ag-luzern",
+      "slug": "automatista-per-impianti-di-misurazione-controllo-e-regolazione-stellentreff-ag-luzern-luzern",
       "slugByLocale": {
         "de": "automatiker-in-fur-msr-anlagen-luzern-luzern-stellentreff-ch",
-        "it": "automatiker-in-per-msr-anlagen-stellentreff-ag-luzern",
-        "en": "automatiker-in-fur-msr-anlagen-luzern-luzern-stellentreff-ch",
-        "fr": "automatiker-in-fur-msr-anlagen-luzern-luzern-stellentreff-ch"
+        "it": "automatista-per-impianti-di-misurazione-controllo-e-regolazione-stellentreff-ag-luzern-luzern",
+        "en": "automation-technician-for-measurement-control-and-regulation-systems-stellentreff-ag-luzern-luzern",
+        "fr": "automaticien-automaticienne-pour-installations-de-mesure-de-commande-et-de-regulation-stellentreff-ag-luzern-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -47567,11 +47591,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "automatiker-in-fur-msr-anlagen-luzern-luzern-stellentreff-ch",
+          "automatiker-in-per-msr-anlagen-stellentreff-ag-luzern"
+        ],
+        "en": [
+          "automatiker-in-fur-msr-anlagen-luzern-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "automatiker-in-fur-msr-anlagen-luzern-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "automatiker-in-fur-msr-anlagen-luzern-luzern-stellentreff-ch"
+        "automatiker-in-fur-msr-anlagen-luzern-luzern-stellentreff-ch",
+        "automatiker-in-per-msr-anlagen-stellentreff-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -47592,7 +47624,7 @@
       "validThrough": "2027-03-15T23:05:51.949Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T23:05:51.949Z",
-      "translationHoldSince": "2026-12-17T23:12:45.496Z"
+      "translationHoldReleasedAt": "2026-12-18T16:42:22.400Z"
     },
     {
       "id": "stellentreff-330a6c414c92",
@@ -49681,12 +49713,12 @@
     },
     {
       "id": "stellentreff-b20701ad2d6c",
-      "slug": "anlagen-e-apparatebauer-in-per-montage-e-service-stellentreff-ag-willisau",
+      "slug": "costruttore-trice-di-impianti-e-apparecchi-per-montaggio-e-assistenza-stellentreff-ag-willisau-luzern",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-fur-montage-und-service-willisau-luzern-stellentreff-ch",
-        "it": "anlagen-e-apparatebauer-in-per-montage-e-service-stellentreff-ag-willisau",
-        "en": "anlagen-und-apparatebauer-in-fur-montage-und-service-willisau-luzern-stellentreff-ch",
-        "fr": "anlagen-und-apparatebauer-in-fur-montage-und-service-willisau-luzern-stellentreff-ch"
+        "it": "costruttore-trice-di-impianti-e-apparecchi-per-montaggio-e-assistenza-stellentreff-ag-willisau-luzern",
+        "en": "plant-and-equipment-fabricator-for-assembly-and-service-stellentreff-ag-willisau-luzern",
+        "fr": "constructeur-trice-d-installations-et-d-appareils-pour-le-montage-et-le-service-apres-vente-stellentreff-ag-willisau"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -49733,11 +49765,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "anlagen-und-apparatebauer-in-fur-montage-und-service-willisau-luzern-stellentreff-ch",
+          "anlagen-e-apparatebauer-in-per-montage-e-service-stellentreff-ag-willisau"
+        ],
+        "en": [
+          "anlagen-und-apparatebauer-in-fur-montage-und-service-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "anlagen-und-apparatebauer-in-fur-montage-und-service-willisau-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "anlagen-und-apparatebauer-in-fur-montage-und-service-willisau-luzern-stellentreff-ch"
+        "anlagen-und-apparatebauer-in-fur-montage-und-service-willisau-luzern-stellentreff-ch",
+        "anlagen-e-apparatebauer-in-per-montage-e-service-stellentreff-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -49758,7 +49798,7 @@
       "validThrough": "2027-03-15T23:05:51.867Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T23:05:51.867Z",
-      "translationHoldSince": "2026-12-17T23:12:45.496Z"
+      "translationHoldReleasedAt": "2026-12-18T16:42:22.400Z"
     },
     {
       "id": "stellentreff-c3e2e2e4aa8e",
@@ -52148,12 +52188,12 @@
     },
     {
       "id": "stellentreff-cc32e8cc43b1",
-      "slug": "strassenbauer-in-per-belags-e-umgebungsarbeiten-stellentreff-ag-arbon",
+      "slug": "costruttore-trice-stradale-per-lavori-di-pavimentazione-e-sistemazione-delle-aree-circostanti-stellentreff-ag-arbon",
       "slugByLocale": {
         "de": "strassenbauer-in-fur-belags-und-umgebungsarbeiten-arbon-thurgau-stellentreff-ch",
-        "it": "strassenbauer-in-per-belags-e-umgebungsarbeiten-stellentreff-ag-arbon",
-        "en": "strassenbauer-in-fur-belags-und-umgebungsarbeiten-arbon-thurgau-stellentreff-ch",
-        "fr": "strassenbauer-in-fur-belags-und-umgebungsarbeiten-arbon-thurgau-stellentreff-ch"
+        "it": "costruttore-trice-stradale-per-lavori-di-pavimentazione-e-sistemazione-delle-aree-circostanti-stellentreff-ag-arbon",
+        "en": "road-construction-worker-for-paving-and-landscaping-work-stellentreff-ag-arbon-thurgau",
+        "fr": "constructeur-trice-de-routes-pour-des-travaux-de-revetement-et-d-amenagement-exterieur-stellentreff-ag-arbon-thurgau"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -52200,11 +52240,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "strassenbauer-in-fur-belags-und-umgebungsarbeiten-arbon-thurgau-stellentreff-ch",
+          "strassenbauer-in-per-belags-e-umgebungsarbeiten-stellentreff-ag-arbon"
+        ],
+        "en": [
+          "strassenbauer-in-fur-belags-und-umgebungsarbeiten-arbon-thurgau-stellentreff-ch"
+        ],
+        "fr": [
           "strassenbauer-in-fur-belags-und-umgebungsarbeiten-arbon-thurgau-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "strassenbauer-in-fur-belags-und-umgebungsarbeiten-arbon-thurgau-stellentreff-ch"
+        "strassenbauer-in-fur-belags-und-umgebungsarbeiten-arbon-thurgau-stellentreff-ch",
+        "strassenbauer-in-per-belags-e-umgebungsarbeiten-stellentreff-ag-arbon"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -52225,7 +52273,7 @@
       "validThrough": "2027-03-15T23:05:51.782Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T23:05:51.782Z",
-      "translationHoldSince": "2026-12-17T23:12:45.496Z"
+      "translationHoldReleasedAt": "2026-12-18T16:42:22.400Z"
     },
     {
       "id": "stellentreff-95b274439c2d",
@@ -53672,12 +53720,12 @@
     },
     {
       "id": "stellentreff-df36ea5f316b",
-      "slug": "haustechnikpraktiker-in-luftung-per-montageeinsatze-stellentreff-ag-luzern",
+      "slug": "addetto-a-agli-impianti-tecnici-per-edifici-ventilazione-per-interventi-di-montaggio-stellentreff-ag-luzern-luzern",
       "slugByLocale": {
         "de": "haustechnikpraktiker-in-luftung-fur-montageeinsatze-luzern-luzern-stellentreff-ch",
-        "it": "haustechnikpraktiker-in-luftung-per-montageeinsatze-stellentreff-ag-luzern",
-        "en": "haustechnikpraktiker-in-luftung-fur-montageeinsatze-luzern-luzern-stellentreff-ch",
-        "fr": "haustechnikpraktiker-in-luftung-fur-montageeinsatze-luzern-luzern-stellentreff-ch"
+        "it": "addetto-a-agli-impianti-tecnici-per-edifici-ventilazione-per-interventi-di-montaggio-stellentreff-ag-luzern-luzern",
+        "en": "building-services-practitioner-ventilation-for-installation-work-stellentreff-ag-luzern-luzern",
+        "fr": "praticien-ne-en-technique-du-batiment-ventilation-pour-des-missions-de-montage-stellentreff-ag-luzern-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -53724,11 +53772,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "haustechnikpraktiker-in-luftung-fur-montageeinsatze-luzern-luzern-stellentreff-ch",
+          "haustechnikpraktiker-in-luftung-per-montageeinsatze-stellentreff-ag-luzern"
+        ],
+        "en": [
+          "haustechnikpraktiker-in-luftung-fur-montageeinsatze-luzern-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "haustechnikpraktiker-in-luftung-fur-montageeinsatze-luzern-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "haustechnikpraktiker-in-luftung-fur-montageeinsatze-luzern-luzern-stellentreff-ch"
+        "haustechnikpraktiker-in-luftung-fur-montageeinsatze-luzern-luzern-stellentreff-ch",
+        "haustechnikpraktiker-in-luftung-per-montageeinsatze-stellentreff-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -53749,7 +53805,7 @@
       "validThrough": "2027-03-15T23:05:51.717Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T23:05:51.717Z",
-      "translationHoldSince": "2026-12-17T23:12:45.496Z"
+      "translationHoldReleasedAt": "2026-12-18T16:42:22.400Z"
     },
     {
       "id": "stellentreff-e7e7e303e000",
@@ -54200,12 +54256,12 @@
     },
     {
       "id": "stellentreff-15ecaaff2fd5",
-      "slug": "maler-in-per-tapezierarbeiten-con-variovlies-stellentreff-ag-luzern",
+      "slug": "imbianchino-a-per-lavori-di-tappezzeria-con-variovlies-stellentreff-ag-luzern-luzern",
       "slugByLocale": {
         "de": "maler-in-fur-tapezierarbeiten-mit-variovlies-luzern-luzern-stellentreff-ch",
-        "it": "maler-in-per-tapezierarbeiten-con-variovlies-stellentreff-ag-luzern",
-        "en": "maler-in-fur-tapezierarbeiten-mit-variovlies-luzern-luzern-stellentreff-ch",
-        "fr": "maler-in-fur-tapezierarbeiten-mit-variovlies-luzern-luzern-stellentreff-ch"
+        "it": "imbianchino-a-per-lavori-di-tappezzeria-con-variovlies-stellentreff-ag-luzern-luzern",
+        "en": "painter-for-wallpapering-with-variovlies-stellentreff-ag-luzern-luzern",
+        "fr": "peintre-pour-travaux-de-tapisserie-avec-variovlies-stellentreff-ag-luzern-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -54252,11 +54308,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-tapezierarbeiten-mit-variovlies-luzern-luzern-stellentreff-ch",
+          "maler-in-per-tapezierarbeiten-con-variovlies-stellentreff-ag-luzern"
+        ],
+        "en": [
+          "maler-in-fur-tapezierarbeiten-mit-variovlies-luzern-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "maler-in-fur-tapezierarbeiten-mit-variovlies-luzern-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "maler-in-fur-tapezierarbeiten-mit-variovlies-luzern-luzern-stellentreff-ch"
+        "maler-in-fur-tapezierarbeiten-mit-variovlies-luzern-luzern-stellentreff-ch",
+        "maler-in-per-tapezierarbeiten-con-variovlies-stellentreff-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -54277,7 +54341,7 @@
       "validThrough": "2027-03-16T23:05:51.659Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T23:05:51.659Z",
-      "translationHoldSince": "2026-12-17T23:12:45.496Z"
+      "translationHoldReleasedAt": "2026-12-18T16:42:22.400Z"
     },
     {
       "id": "stellentreff-35ce72502659",
@@ -54959,12 +55023,12 @@
     },
     {
       "id": "stellentreff-95c394b63308",
-      "slug": "betriebsmitarbeiter-in-per-montage-e-funktionsprufung-stellentreff-ag-luzern",
+      "slug": "addetto-a-alla-produzione-per-montaggio-e-collaudo-funzionale-stellentreff-ag-luzern-luzern",
       "slugByLocale": {
         "de": "betriebsmitarbeiter-in-fur-montage-und-funktionsprufung-luzern-luzern-stellentreff-ch",
-        "it": "betriebsmitarbeiter-in-per-montage-e-funktionsprufung-stellentreff-ag-luzern",
-        "en": "betriebsmitarbeiter-in-fur-montage-und-funktionsprufung-luzern-luzern-stellentreff-ch",
-        "fr": "betriebsmitarbeiter-in-fur-montage-und-funktionsprufung-luzern-luzern-stellentreff-ch"
+        "it": "addetto-a-alla-produzione-per-montaggio-e-collaudo-funzionale-stellentreff-ag-luzern-luzern",
+        "en": "operations-employee-for-assembly-and-functional-testing-stellentreff-ag-luzern-luzern",
+        "fr": "collaborateur-trice-de-production-pour-le-montage-et-le-controle-fonctionnel-stellentreff-ag-luzern-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -55011,11 +55075,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "betriebsmitarbeiter-in-fur-montage-und-funktionsprufung-luzern-luzern-stellentreff-ch",
+          "betriebsmitarbeiter-in-per-montage-e-funktionsprufung-stellentreff-ag-luzern"
+        ],
+        "en": [
+          "betriebsmitarbeiter-in-fur-montage-und-funktionsprufung-luzern-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "betriebsmitarbeiter-in-fur-montage-und-funktionsprufung-luzern-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "betriebsmitarbeiter-in-fur-montage-und-funktionsprufung-luzern-luzern-stellentreff-ch"
+        "betriebsmitarbeiter-in-fur-montage-und-funktionsprufung-luzern-luzern-stellentreff-ch",
+        "betriebsmitarbeiter-in-per-montage-e-funktionsprufung-stellentreff-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -55036,7 +55108,7 @@
       "validThrough": "2027-03-16T23:05:51.603Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T23:05:51.603Z",
-      "translationHoldSince": "2026-12-17T23:12:45.496Z"
+      "translationHoldReleasedAt": "2026-12-18T16:42:22.400Z"
     },
     {
       "id": "stellentreff-e27194501be8",
@@ -59404,12 +59476,12 @@
     },
     {
       "id": "stellentreff-94022ce6f2ba",
-      "slug": "maler-in-per-oberflachenbehandlung-von-holz-stellentreff-ag-sursee",
+      "slug": "addetto-a-al-trattamento-delle-superfici-in-legno-stellentreff-ag-sursee-luzern",
       "slugByLocale": {
         "de": "maler-in-fur-oberflachenbehandlung-von-holz-sursee-luzern-stellentreff-ch",
-        "it": "maler-in-per-oberflachenbehandlung-von-holz-stellentreff-ag-sursee",
-        "en": "maler-in-fur-oberflachenbehandlung-von-holz-sursee-luzern-stellentreff-ch",
-        "fr": "maler-in-fur-oberflachenbehandlung-von-holz-sursee-luzern-stellentreff-ch"
+        "it": "addetto-a-al-trattamento-delle-superfici-in-legno-stellentreff-ag-sursee-luzern",
+        "en": "painter-for-wood-surface-treatment-stellentreff-ag-sursee-luzern",
+        "fr": "peintre-pour-le-traitement-de-surface-du-bois-stellentreff-ag-sursee-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -59456,11 +59528,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-oberflachenbehandlung-von-holz-sursee-luzern-stellentreff-ch",
+          "maler-in-per-oberflachenbehandlung-von-holz-stellentreff-ag-sursee"
+        ],
+        "en": [
+          "maler-in-fur-oberflachenbehandlung-von-holz-sursee-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "maler-in-fur-oberflachenbehandlung-von-holz-sursee-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "maler-in-fur-oberflachenbehandlung-von-holz-sursee-luzern-stellentreff-ch"
+        "maler-in-fur-oberflachenbehandlung-von-holz-sursee-luzern-stellentreff-ch",
+        "maler-in-per-oberflachenbehandlung-von-holz-stellentreff-ag-sursee"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -59495,7 +59575,7 @@
       "validThrough": "2027-03-16T23:05:51.397Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T23:05:51.397Z",
-      "translationHoldSince": "2026-12-17T23:12:45.496Z"
+      "translationHoldReleasedAt": "2026-12-18T16:42:22.400Z"
     },
     {
       "id": "stellentreff-d72e70e1534b",
@@ -67848,12 +67928,12 @@
     },
     {
       "id": "stellentreff-4c49ac2e3cec",
-      "slug": "industrielackierer-in-per-industrielle-beschichtung-stellentreff-ag-luzern",
+      "slug": "addetto-a-alla-verniciatura-industriale-per-rivestimenti-industriali-stellentreff-ag-luzern-luzern",
       "slugByLocale": {
         "de": "industrielackierer-in-fur-industrielle-beschichtung-luzern-luzern-stellentreff-ch",
-        "it": "industrielackierer-in-per-industrielle-beschichtung-stellentreff-ag-luzern",
-        "en": "industrielackierer-in-fur-industrielle-beschichtung-luzern-luzern-stellentreff-ch",
-        "fr": "industrielackierer-in-fur-industrielle-beschichtung-luzern-luzern-stellentreff-ch"
+        "it": "addetto-a-alla-verniciatura-industriale-per-rivestimenti-industriali-stellentreff-ag-luzern-luzern",
+        "en": "industrial-painter-for-industrial-coating-stellentreff-ag-luzern-luzern",
+        "fr": "peintre-industriel-le-pour-revetement-industriel-stellentreff-ag-luzern-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -67900,11 +67980,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "industrielackierer-in-fur-industrielle-beschichtung-luzern-luzern-stellentreff-ch",
+          "industrielackierer-in-per-industrielle-beschichtung-stellentreff-ag-luzern"
+        ],
+        "en": [
+          "industrielackierer-in-fur-industrielle-beschichtung-luzern-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "industrielackierer-in-fur-industrielle-beschichtung-luzern-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "industrielackierer-in-fur-industrielle-beschichtung-luzern-luzern-stellentreff-ch"
+        "industrielackierer-in-fur-industrielle-beschichtung-luzern-luzern-stellentreff-ch",
+        "industrielackierer-in-per-industrielle-beschichtung-stellentreff-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -67925,7 +68013,7 @@
       "validThrough": "2027-03-09T23:05:51.020Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T23:05:51.020Z",
-      "translationHoldSince": "2026-12-17T23:12:45.496Z"
+      "translationHoldReleasedAt": "2026-12-18T16:42:22.400Z"
     },
     {
       "id": "stellentreff-f3ffefd2be76",
@@ -69162,12 +69250,12 @@
     },
     {
       "id": "stellentreff-b651da3afa9d",
-      "slug": "metallbauer-in-per-aluminiumkonstruktionen-stellentreff-ag-langenthal",
+      "slug": "addetto-a-alla-costruzione-di-strutture-in-alluminio-stellentreff-ag-langenthal-bern",
       "slugByLocale": {
         "de": "metallbauer-in-fur-aluminiumkonstruktionen-langenthal-bern-stellentreff-ch",
-        "it": "metallbauer-in-per-aluminiumkonstruktionen-stellentreff-ag-langenthal",
-        "en": "metallbauer-in-fur-aluminiumkonstruktionen-langenthal-bern-stellentreff-ch",
-        "fr": "metallbauer-in-fur-aluminiumkonstruktionen-langenthal-bern-stellentreff-ch"
+        "it": "addetto-a-alla-costruzione-di-strutture-in-alluminio-stellentreff-ag-langenthal-bern",
+        "en": "metal-fabricator-for-aluminum-structures-stellentreff-ag-langenthal-bern",
+        "fr": "metallier-ere-pour-constructions-en-aluminium-stellentreff-ag-langenthal-bern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -69214,11 +69302,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "metallbauer-in-fur-aluminiumkonstruktionen-langenthal-bern-stellentreff-ch",
+          "metallbauer-in-per-aluminiumkonstruktionen-stellentreff-ag-langenthal"
+        ],
+        "en": [
+          "metallbauer-in-fur-aluminiumkonstruktionen-langenthal-bern-stellentreff-ch"
+        ],
+        "fr": [
           "metallbauer-in-fur-aluminiumkonstruktionen-langenthal-bern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-aluminiumkonstruktionen-langenthal-bern-stellentreff-ch"
+        "metallbauer-in-fur-aluminiumkonstruktionen-langenthal-bern-stellentreff-ch",
+        "metallbauer-in-per-aluminiumkonstruktionen-stellentreff-ag-langenthal"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -69239,7 +69335,7 @@
       "validThrough": "2027-03-16T23:05:50.859Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T23:05:50.859Z",
-      "translationHoldSince": "2026-12-17T23:12:45.496Z"
+      "translationHoldReleasedAt": "2026-12-18T16:42:22.400Z"
     },
     {
       "id": "stellentreff-2d93118be016",

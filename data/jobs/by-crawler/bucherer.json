@@ -714,10 +714,10 @@
     },
     {
       "id": "bucherer-4a72d72e9d67",
-      "slug": "watch-services-expert-100-m-w-d-zurich-bucherer-zurich",
+      "slug": "esperto-di-servizi-per-orologi-100-m-f-d-zurigo-bucherer-zurich",
       "slugByLocale": {
         "de": "watch-services-expert-100-m-w-d-zurich-bucherer-zurich",
-        "it": "watch-services-expert-100-m-w-d-zurich-bucherer-zurich",
+        "it": "esperto-di-servizi-per-orologi-100-m-f-d-zurigo-bucherer-zurich",
         "en": "watch-services-expert-100-m-w-d-zurich-bucherer-zurich",
         "fr": "watch-services-expert-100-m-w-d-zurich-bucherer-zurich"
       },
@@ -783,16 +783,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T23:09:23.610Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:09:23.610Z"
+      "firstSeenAt": "2026-12-17T23:09:23.610Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "watch-services-expert-100-m-w-d-zurich-bucherer-zurich"
+        ]
+      }
     },
     {
       "id": "bucherer-5a0e12c7786a",
-      "slug": "hospitality-services-expert-empfang-80-m-w-d-bern-bucherer-bern",
+      "slug": "esperto-a-di-servizi-di-ospitalita-accoglienza-80-m-f-d-bern-bucherer-bern",
       "slugByLocale": {
         "de": "hospitality-services-expert-empfang-80-m-w-d-bern-bucherer-bern",
-        "it": "hospitality-services-expert-empfang-80-m-w-d-bern-bucherer-bern",
+        "it": "esperto-a-di-servizi-di-ospitalita-accoglienza-80-m-f-d-bern-bucherer-bern",
         "en": "hospitality-services-expert-empfang-80-m-w-d-bern-bucherer-bern",
-        "fr": "hospitality-services-expert-empfang-80-m-w-d-bern-bucherer-bern"
+        "fr": "expert-e-en-services-d-accueil-reception-80-h-f-d-berne-bucherer-bern"
       },
       "company": "Bucherer",
       "companyKey": "bucherer",
@@ -856,7 +861,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T23:09:23.595Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T23:09:23.595Z"
+      "firstSeenAt": "2026-12-17T23:09:23.595Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hospitality-services-expert-empfang-80-m-w-d-bern-bucherer-bern"
+        ],
+        "fr": [
+          "hospitality-services-expert-empfang-80-m-w-d-bern-bucherer-bern"
+        ]
+      }
     },
     {
       "id": "bucherer-5ba5920fc09d",

@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 
 describe('AI SEO P0: Honest author schema', () => {
+  // A cold seoService import took ~3 s on the agent Mac and exceeded 15 s in CI.
+  // Allow 30 s for slower runners, only for this test.
   it('SCHEMA_EXPERT_AUTHOR should not be @type Person with a brand name', async () => {
     // Bypass the vi.mock in setup.tsx by using vi.importActual
     const seoModule = await vi.importActual<typeof import('../services/seoService')>('../services/seoService');
@@ -9,7 +11,7 @@ describe('AI SEO P0: Honest author schema', () => {
     if ('@type' in author && author['@type'] === 'Person') {
       expect(author.name).not.toBe('Frontaliere Ticino');
     }
-  });
+  }, 30_000);
 });
 
 describe('AI SEO P0: Dataset date provenance', () => {

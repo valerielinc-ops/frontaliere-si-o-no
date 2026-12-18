@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "bms-building-204cd5df1a34",
-      "slug": "conseiller-de-vente-shop-sanitaire-technique-du-batiment-outillage-springer-a-100-f-h-d",
+      "slug": "consulente-alle-vendite-shop-sanitari-tecnica-per-l-edilizia-e-utensileria-springer-al-100-m-f-d-bms-building-materials",
       "slugByLocale": {
         "fr": "conseiller-de-vente-shop-sanitaire-technique-du-batiment-outillage-springer-a-100-f-h-d",
-        "it": "conseiller-de-vente-shop-sanitaire-technique-du-batiment-outillage-springer-a-100-f-h-d",
-        "en": "conseiller-de-vente-shop-sanitaire-technique-du-batiment-outillage-springer-a-100-f-h-d",
-        "de": "conseiller-de-vente-shop-sanitaire-technique-du-batiment-outillage-springer-a-100-f-h-d"
+        "it": "consulente-alle-vendite-shop-sanitari-tecnica-per-l-edilizia-e-utensileria-springer-al-100-m-f-d-bms-building-materials",
+        "en": "sales-advisor-shop-sanitary-building-technology-tools-springer-at-100-m-f-d-bms-building-materials-neuchatel",
+        "de": "verkaufsberater-in-shop-sanitar-und-gebaudetechnik-werkzeuge-springer-zu-100-m-w-d-bms-building-materials-neuchatel"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -107,16 +107,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:28:16.237Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:28:16.237Z"
+      "firstSeenAt": "2026-12-18T01:28:16.237Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-de-vente-shop-sanitaire-technique-du-batiment-outillage-springer-a-100-f-h-d"
+        ],
+        "en": [
+          "conseiller-de-vente-shop-sanitaire-technique-du-batiment-outillage-springer-a-100-f-h-d"
+        ],
+        "de": [
+          "conseiller-de-vente-shop-sanitaire-technique-du-batiment-outillage-springer-a-100-f-h-d"
+        ]
+      }
     },
     {
       "id": "bms-building-2f887a0d05a5",
       "slug": "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch",
       "slugByLocale": {
         "it": "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch",
-        "en": "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch",
-        "de": "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch",
-        "fr": "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch"
+        "en": "internal-service-consultant-back-office-construction-sector-100-bms-building-materials-bellinzona",
+        "de": "berater-in-im-innendienst-backoffice-baugewerbe-100-bms-building-materials-bellinzona",
+        "fr": "conseiller-service-interne-back-office-secteur-de-la-construction-100-bms-building-materials-bellinzona"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -201,7 +212,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:28:14.941Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:28:14.941Z"
+      "firstSeenAt": "2026-12-18T01:28:14.941Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch"
+        ],
+        "de": [
+          "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch"
+        ],
+        "fr": [
+          "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch"
+        ]
+      }
     },
     {
       "id": "bms-building-7b793014fd92",
@@ -815,12 +837,12 @@
     },
     {
       "id": "bms-building-8cc7141234a7",
-      "slug": "kundenberatung-richner-shop-platten-w-m-d-100-bms-building-ch",
+      "slug": "consulenza-alla-clientela-richner-shop-piastrelle-m-f-d-100-bms-building-materials-kriens",
       "slugByLocale": {
         "de": "kundenberatung-richner-shop-platten-w-m-d-100-bms-building-ch",
-        "it": "kundenberatung-richner-shop-platten-w-m-d-100-bms-building-ch",
-        "en": "kundenberatung-richner-shop-platten-w-m-d-100-bms-building-ch",
-        "fr": "kundenberatung-richner-shop-platten-w-m-d-100-bms-building-ch"
+        "it": "consulenza-alla-clientela-richner-shop-piastrelle-m-f-d-100-bms-building-materials-kriens",
+        "en": "customer-advisor-richner-shop-tiles-m-f-d-100-bms-building-materials-kriens",
+        "fr": "conseil-a-la-clientele-richner-shop-carrelages-h-f-d-100-bms-building-materials-kriens"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -919,7 +941,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:28:06.405Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:28:06.405Z"
+      "firstSeenAt": "2026-12-18T01:28:06.405Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberatung-richner-shop-platten-w-m-d-100-bms-building-ch"
+        ],
+        "en": [
+          "kundenberatung-richner-shop-platten-w-m-d-100-bms-building-ch"
+        ],
+        "fr": [
+          "kundenberatung-richner-shop-platten-w-m-d-100-bms-building-ch"
+        ]
+      }
     },
     {
       "id": "bms-building-0167264896b5",
@@ -1045,12 +1078,12 @@
     },
     {
       "id": "bms-building-88d9163d2021",
-      "slug": "logisticien-bois-massifs-a-100-f-m-d-bms-building-ch",
+      "slug": "addetto-alla-logistica-del-legno-massiccio-al-100-m-f-d-bms-building-materials-bulle",
       "slugByLocale": {
         "fr": "logisticien-bois-massifs-a-100-f-m-d-bms-building-ch",
-        "it": "logisticien-bois-massifs-a-100-f-m-d-bms-building-ch",
-        "en": "logisticien-bois-massifs-a-100-f-m-d-bms-building-ch",
-        "de": "logisticien-bois-massifs-a-100-f-m-d-bms-building-ch"
+        "it": "addetto-alla-logistica-del-legno-massiccio-al-100-m-f-d-bms-building-materials-bulle",
+        "en": "solid-wood-logistics-specialist-at-100-m-f-d-bms-building-materials-bulle",
+        "de": "logistiker-fur-massivholz-zu-100-m-w-d-bms-building-materials-bulle"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -1141,7 +1174,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:28:03.464Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:28:03.464Z"
+      "firstSeenAt": "2026-12-18T01:28:03.464Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "logisticien-bois-massifs-a-100-f-m-d-bms-building-ch"
+        ],
+        "en": [
+          "logisticien-bois-massifs-a-100-f-m-d-bms-building-ch"
+        ],
+        "de": [
+          "logisticien-bois-massifs-a-100-f-m-d-bms-building-ch"
+        ]
+      }
     },
     {
       "id": "bms-building-c2e585015c33",

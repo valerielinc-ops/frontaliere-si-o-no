@@ -9,6 +9,8 @@ const enWhatsnew: Record<string, string> = {
   'whatsNew.v31030.title': "Spontaneous applications",
   'whatsNew.v31030.spontaneous.title': "Apply without a job posting",
   'whatsNew.v31030.spontaneous.desc': "Turn on the “Spontaneous applications” filter in your job search. In the company’s “Spontaneous application” card, enter the role you want and, optionally, the area you’re interested in. The company accepts spontaneous applications without hiring for a specific role. We prepare and send your application. Pay €2.99 upfront, or save your card for €0 and pay €5.99 only once your application has been sent. A reply from the company isn’t guaranteed.",
+  'whatsNew.v31030.answerMemory.title': "Reuse your answers",
+  'whatsNew.v31030.answerMemory.desc': "When the same question comes up in a later assisted application, we prefill it with the free-text answer you confirmed. You can always edit it.",
   'whatsNew.v31029.title': "Pay on submission or apply with a link",
   'whatsNew.v31029.payOnSubmit.title': "Pay only once your application is sent",
   'whatsNew.v31029.payOnSubmit.desc': "Save your card for €0 and pay €5.99 only when the application has been sent. If you prefer, pay €2.99 right away.",

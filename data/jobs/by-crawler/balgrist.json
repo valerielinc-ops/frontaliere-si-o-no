@@ -3152,8 +3152,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-hauswirtschaft-am-abend-w-m-d-60-befristet-fur-2-monate-balgrist",
         "it": "mitarbeiterin-collaboratore-trice-hauswirtschaft-am-abend-m-w-d-60-befristet-per-2-monate-universitatsklinik-balgrist-zurich",
-        "en": "mitarbeiterin-mitarbeiter-hauswirtschaft-am-abend-w-m-d-60-befristet-fur-2-monate-balgrist",
-        "fr": "mitarbeiterin-mitarbeiter-hauswirtschaft-am-abend-w-m-d-60-befristet-fur-2-monate-balgrist"
+        "en": "evening-housekeeping-staff-m-f-d-60-temporary-for-2-months-universitatsklinik-balgrist-zurich",
+        "fr": "collaboratrice-collaborateur-en-economie-domestique-en-soiree-h-f-d-a-60-pour-2-mois-universitatsklinik-balgrist-zurich"
       },
       "company": "Universitätsklinik Balgrist",
       "companyKey": "balgrist",
@@ -3203,6 +3203,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterin-mitarbeiter-hauswirtschaft-am-abend-w-m-d-60-befristet-fur-2-monate-balgrist"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-hauswirtschaft-am-abend-w-m-d-60-befristet-fur-2-monate-balgrist"
+        ],
+        "fr": [
+          "mitarbeiterin-mitarbeiter-hauswirtschaft-am-abend-w-m-d-60-befristet-fur-2-monate-balgrist"
         ]
       },
       "previousSlugs": [
@@ -3232,8 +3238,8 @@
       "slugByLocale": {
         "de": "lehrstelle-als-kauffrau-kaufmann-efz-m-w-d-balgrist-zurich",
         "it": "apprendistato-come-kauffrau-kaufmann-cfc-m-w-d-universitatsklinik-balgrist-zurich",
-        "en": "lehrstelle-als-kauffrau-kaufmann-efz-m-w-d-balgrist-zurich",
-        "fr": "lehrstelle-als-kauffrau-kaufmann-efz-m-w-d-balgrist-zurich"
+        "en": "commercial-apprentice-efz-m-f-d-universitatsklinik-balgrist-zurich",
+        "fr": "apprentissage-d-employee-employe-de-commerce-cfc-h-f-d-universitatsklinik-balgrist-zurich"
       },
       "company": "Universitätsklinik Balgrist",
       "companyKey": "balgrist",
@@ -3283,6 +3289,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-als-kauffrau-kaufmann-efz-m-w-d-balgrist-zurich"
+        ],
+        "en": [
+          "lehrstelle-als-kauffrau-kaufmann-efz-m-w-d-balgrist-zurich"
+        ],
+        "fr": [
+          "lehrstelle-als-kauffrau-kaufmann-efz-m-w-d-balgrist-zurich"
         ]
       },
       "previousSlugs": [
@@ -3308,11 +3320,11 @@
     },
     {
       "id": "balgrist-534052ec5359",
-      "slug": "teamleitung-hr-administration-100-balgrist-zurich",
+      "slug": "responsabile-del-team-amministrazione-hr-100-universitatsklinik-balgrist-zurich",
       "slugByLocale": {
         "de": "teamleitung-hr-administration-100-balgrist-zurich",
-        "it": "teamleitung-hr-administration-100-balgrist-zurich",
-        "en": "teamleitung-hr-administration-100-balgrist-zurich",
+        "it": "responsabile-del-team-amministrazione-hr-100-universitatsklinik-balgrist-zurich",
+        "en": "hr-administration-team-lead-100-universitatsklinik-balgrist-zurich",
         "fr": "teamleitung-hr-administration-100-balgrist-zurich"
       },
       "company": "Universitätsklinik Balgrist",
@@ -3376,16 +3388,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:27:31.147Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:27:31.147Z"
+      "firstSeenAt": "2026-12-17T22:27:31.147Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleitung-hr-administration-100-balgrist-zurich"
+        ],
+        "en": [
+          "teamleitung-hr-administration-100-balgrist-zurich"
+        ]
+      }
     },
     {
       "id": "balgrist-017a3a3c91c3",
-      "slug": "freiwillige-mitarbeitende-bis-zu-6-std-pro-woche-balgrist-zurich",
+      "slug": "collaboratrici-e-collaboratori-volontari-fino-a-6-ore-alla-settimana-universitatsklinik-balgrist-zurich",
       "slugByLocale": {
         "de": "freiwillige-mitarbeitende-bis-zu-6-std-pro-woche-balgrist-zurich",
-        "it": "freiwillige-mitarbeitende-bis-zu-6-std-pro-woche-balgrist-zurich",
-        "en": "freiwillige-mitarbeitende-bis-zu-6-std-pro-woche-balgrist-zurich",
-        "fr": "freiwillige-mitarbeitende-bis-zu-6-std-pro-woche-balgrist-zurich"
+        "it": "collaboratrici-e-collaboratori-volontari-fino-a-6-ore-alla-settimana-universitatsklinik-balgrist-zurich",
+        "en": "volunteer-staff-up-to-6-hours-per-week-universitatsklinik-balgrist-zurich",
+        "fr": "personnel-benevole-jusqu-a-6-h-par-semaine-universitatsklinik-balgrist-zurich"
       },
       "company": "Universitätsklinik Balgrist",
       "companyKey": "balgrist",
@@ -3448,16 +3468,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:27:31.135Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:27:31.135Z"
+      "firstSeenAt": "2026-12-17T22:27:31.135Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "freiwillige-mitarbeitende-bis-zu-6-std-pro-woche-balgrist-zurich"
+        ],
+        "en": [
+          "freiwillige-mitarbeitende-bis-zu-6-std-pro-woche-balgrist-zurich"
+        ],
+        "fr": [
+          "freiwillige-mitarbeitende-bis-zu-6-std-pro-woche-balgrist-zurich"
+        ]
+      }
     },
     {
       "id": "balgrist-7115cb5f2459",
-      "slug": "fachfrau-fachmann-apotheke-m-w-d-40-balgrist-zurich",
+      "slug": "specialista-di-farmacia-m-f-d-40-universitatsklinik-balgrist-zurich",
       "slugByLocale": {
         "de": "fachfrau-fachmann-apotheke-m-w-d-40-balgrist-zurich",
-        "it": "fachfrau-fachmann-apotheke-m-w-d-40-balgrist-zurich",
-        "en": "fachfrau-fachmann-apotheke-m-w-d-40-balgrist-zurich",
-        "fr": "fachfrau-fachmann-apotheke-m-w-d-40-balgrist-zurich"
+        "it": "specialista-di-farmacia-m-f-d-40-universitatsklinik-balgrist-zurich",
+        "en": "pharmacy-specialist-m-f-d-40-universitatsklinik-balgrist-zurich",
+        "fr": "assistant-e-en-pharmacie-h-f-d-40-universitatsklinik-balgrist-zurich"
       },
       "company": "Universitätsklinik Balgrist",
       "companyKey": "balgrist",
@@ -3520,7 +3551,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:27:31.086Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:27:31.086Z"
+      "firstSeenAt": "2026-12-17T22:27:31.086Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-apotheke-m-w-d-40-balgrist-zurich"
+        ],
+        "en": [
+          "fachfrau-fachmann-apotheke-m-w-d-40-balgrist-zurich"
+        ],
+        "fr": [
+          "fachfrau-fachmann-apotheke-m-w-d-40-balgrist-zurich"
+        ]
+      }
     },
     {
       "id": "balgrist-8c886763b671",

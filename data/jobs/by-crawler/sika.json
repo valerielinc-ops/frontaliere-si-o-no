@@ -737,7 +737,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagenfuhrer-recycling-m-w-d-process-operator-recycling-m-w-d-sika-ch"
@@ -1691,12 +1690,12 @@
     },
     {
       "id": "sika-9682dc713b71",
-      "slug": "conseiller-technique-100-sika-ch",
+      "slug": "consulente-tecnico-100-sika-echandens-vaud",
       "slugByLocale": {
         "fr": "conseiller-technique-100-sika-ch",
-        "it": "conseiller-technique-100-sika-ch",
-        "en": "conseiller-technique-100-sika-ch",
-        "de": "conseiller-technique-100-sika-ch"
+        "it": "consulente-tecnico-100-sika-echandens-vaud",
+        "en": "technical-advisor-100-sika-echandens-vaud",
+        "de": "technischer-berater-100-sika-echandens-vaud"
       },
       "company": "Sika",
       "companyKey": "sika",
@@ -1759,7 +1758,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T22:32:25.805Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:32:25.805Z"
+      "firstSeenAt": "2026-12-17T22:32:25.805Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-technique-100-sika-ch"
+        ],
+        "en": [
+          "conseiller-technique-100-sika-ch"
+        ],
+        "de": [
+          "conseiller-technique-100-sika-ch"
+        ]
+      }
     },
     {
       "id": "sika-aaa451f037ee",
@@ -3046,12 +3056,12 @@
     },
     {
       "id": "sika-6f0e0fed2fce",
-      "slug": "head-facility-management-schweiz-w-m-d-sika-ch",
+      "slug": "responsabile-facility-management-svizzera-m-f-d-sika-zurich-zurich",
       "slugByLocale": {
         "de": "head-facility-management-schweiz-w-m-d-sika-ch",
-        "it": "head-facility-management-schweiz-w-m-d-sika-ch",
+        "it": "responsabile-facility-management-svizzera-m-f-d-sika-zurich-zurich",
         "en": "head-facility-management-schweiz-w-m-d-sika-ch",
-        "fr": "head-facility-management-schweiz-w-m-d-sika-ch"
+        "fr": "responsable-de-la-gestion-des-installations-en-suisse-h-f-d-sika-zurich-zurich"
       },
       "company": "Sika",
       "companyKey": "sika",
@@ -3114,16 +3124,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:32:06.804Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:32:06.804Z"
+      "firstSeenAt": "2026-12-17T22:32:06.804Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-facility-management-schweiz-w-m-d-sika-ch"
+        ],
+        "fr": [
+          "head-facility-management-schweiz-w-m-d-sika-ch"
+        ]
+      }
     },
     {
       "id": "sika-cd5181591121",
-      "slug": "international-traineeship-program-global-operations-engineering-sika-ch",
+      "slug": "programma-internazionale-di-tirocinio-operazioni-globali-ingegneria-sika-zurich-zurich",
       "slugByLocale": {
         "en": "international-traineeship-program-global-operations-engineering-sika-ch",
-        "it": "international-traineeship-program-global-operations-engineering-sika-ch",
-        "de": "international-traineeship-program-global-operations-engineering-sika-ch",
-        "fr": "international-traineeship-program-global-operations-engineering-sika-ch"
+        "it": "programma-internazionale-di-tirocinio-operazioni-globali-ingegneria-sika-zurich-zurich",
+        "de": "internationales-traineeprogramm-globale-betriebsablaufe-ingenieurwesen-sika-zurich-zurich",
+        "fr": "programme-international-de-stages-operations-mondiales-ingenierie-sika-zurich-zurich"
       },
       "company": "Sika",
       "companyKey": "sika",
@@ -3186,7 +3204,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:32:05.737Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:32:05.737Z"
+      "firstSeenAt": "2026-12-17T22:32:05.737Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "international-traineeship-program-global-operations-engineering-sika-ch"
+        ],
+        "de": [
+          "international-traineeship-program-global-operations-engineering-sika-ch"
+        ],
+        "fr": [
+          "international-traineeship-program-global-operations-engineering-sika-ch"
+        ]
+      }
     },
     {
       "id": "sika-9ebfce1fb108",

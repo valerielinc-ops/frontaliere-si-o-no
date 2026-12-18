@@ -14533,12 +14533,12 @@
     },
     {
       "id": "soh-solothurner-spitaeler-c9a0300b9ace",
-      "slug": "pflegeassistentin-pflegeassistent-notfallstation-w-m-d-soh-solothurner-spitaeler-olten",
+      "slug": "assistente-infermieristica-assistente-infermieristico-del-pronto-soccorso-m-f-d-solothurner-spitaler-ag-soh-olten",
       "slugByLocale": {
         "de": "pflegeassistentin-pflegeassistent-notfallstation-w-m-d-soh-solothurner-spitaeler-olten",
-        "it": "pflegeassistentin-pflegeassistent-notfallstation-w-m-d-soh-solothurner-spitaeler-olten",
-        "en": "pflegeassistentin-pflegeassistent-notfallstation-w-m-d-soh-solothurner-spitaeler-olten",
-        "fr": "pflegeassistentin-pflegeassistent-notfallstation-w-m-d-soh-solothurner-spitaeler-olten"
+        "it": "assistente-infermieristica-assistente-infermieristico-del-pronto-soccorso-m-f-d-solothurner-spitaler-ag-soh-olten",
+        "en": "nursing-assistant-emergency-department-m-f-d-solothurner-spitaler-ag-soh-olten",
+        "fr": "assistante-de-soins-assistant-de-soins-aux-urgences-h-f-d-solothurner-spitaler-ag-soh-olten"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -14601,16 +14601,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:01:35.031Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:01:35.031Z"
+      "firstSeenAt": "2026-12-18T01:01:35.031Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegeassistentin-pflegeassistent-notfallstation-w-m-d-soh-solothurner-spitaeler-olten"
+        ],
+        "en": [
+          "pflegeassistentin-pflegeassistent-notfallstation-w-m-d-soh-solothurner-spitaeler-olten"
+        ],
+        "fr": [
+          "pflegeassistentin-pflegeassistent-notfallstation-w-m-d-soh-solothurner-spitaeler-olten"
+        ]
+      }
     },
     {
       "id": "soh-solothurner-spitaeler-085cec9aae74",
-      "slug": "psychologin-psychologe-kppp-w-m-d-soh-solothurner-spitaeler-solothurn",
+      "slug": "psicologa-psicologo-kppp-m-f-d-solothurner-spitaler-ag-soh-solothurn",
       "slugByLocale": {
         "de": "psychologin-psychologe-kppp-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "it": "psychologin-psychologe-kppp-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "en": "psychologin-psychologe-kppp-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "fr": "psychologin-psychologe-kppp-w-m-d-soh-solothurner-spitaeler-solothurn"
+        "it": "psicologa-psicologo-kppp-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "en": "psychologist-kppp-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "fr": "psychologue-kppp-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -14673,7 +14684,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:01:34.621Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:01:34.621Z"
+      "firstSeenAt": "2026-12-18T01:01:34.621Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologin-psychologe-kppp-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ],
+        "en": [
+          "psychologin-psychologe-kppp-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ],
+        "fr": [
+          "psychologin-psychologe-kppp-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ]
+      }
     }
   ]
 }
