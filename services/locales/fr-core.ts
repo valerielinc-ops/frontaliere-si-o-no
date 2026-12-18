@@ -1013,6 +1013,7 @@ const frCore: Record<string, string> = {
  'jobBoard.pasteLink.reason.too_long': 'Le lien est trop long : utilise celui de la page de l’offre, sans le reste.',
  'jobBoard.pasteLink.reason.login_required': 'Ce portail ne montre l’offre qu’aux visiteurs connectés. Colle le lien de l’employeur.',
  'jobBoard.pasteLink.reason.unreadable': 'Nous ne pouvons pas lire cette offre. Réessaie avec le lien de la page de l’offre.',
+ 'jobBoard.pasteLink.reason.blocked': 'Le site de l’offre ne permet pas la lecture automatique. Essaie le lien de la même offre sur un autre portail, par exemple jobs.ch, ou essaie une autre offre.',
  'jobBoard.pasteLink.reason.closed': 'L’offre semble fermée ou n’est plus disponible.',
  'jobBoard.pasteLink.reason.list_page': 'C’est une page avec plusieurs offres. Ouvre celle qui t’intéresse et colle son lien.',
  'jobBoard.pasteLink.reason.not_a_posting': 'Cette page présente un métier ou une entreprise, pas une offre d’emploi précise. Ouvre l’offre qui t’intéresse et colle son lien.',
