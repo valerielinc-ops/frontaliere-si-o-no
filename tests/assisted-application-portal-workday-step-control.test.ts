@@ -140,6 +140,7 @@ describe('Workday Next dispatch guard', () => {
     const { window, button, args, acknowledgements } = setup();
     const icon = window.document.createElement('span');
     icon.textContent = '→';
+    icon.setAttribute('aria-hidden', 'true');
     button.textContent = '';
     button.setAttribute('aria-label', 'Continue');
     button.appendChild(icon);

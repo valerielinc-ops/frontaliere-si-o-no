@@ -37,12 +37,16 @@ export function armWorkdayStepDispatchGuardInPage(button, {
 
   const identityState = view.__frontalierePortalControlIdentity;
   const compact = value => String(value ?? '').normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/\s+/gu, ' ').trim();
+  const renderedText = control => {
+    const clone = control?.cloneNode?.(true);
+    clone?.querySelectorAll?.('[aria-hidden="true"], svg').forEach(node => node.remove());
+    return compact(clone?.textContent ?? control?.textContent);
+  };
   const labelsFor = control => {
     const labelledBy = String(control?.getAttribute?.('aria-labelledby') || '').split(/\s+/u)
       .filter(Boolean).map(id => document.getElementById(id)?.innerText || document.getElementById(id)?.textContent || '').filter(Boolean).join(' ');
     return [...new Set([
-      control?.innerText,
-      control?.textContent,
+      renderedText(control),
       control?.value,
       control?.getAttribute?.('aria-label'),
       control?.getAttribute?.('title'),
