@@ -34,6 +34,20 @@ import {
   closingRefFor,
 } from '../scripts/lib/pr-body-generator-contract.mjs';
 import {
+  API_ISSUE_TITLE,
+  JOB_ALERT_API_ISSUE_TITLE,
+  JOB_ALERT_MISSING_ISSUE_TITLE,
+  MISSING_ISSUE_TITLE,
+  ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE,
+  ORCHESTRATOR_HEARTBEAT_ISSUE_TITLES,
+} from '../scripts/lib/orchestrator-heartbeat-issue-contract.mjs';
+import {
+  API_ISSUE_TITLE as MONITOR_API_ISSUE_TITLE,
+  JOB_ALERT_API_ISSUE_TITLE as MONITOR_JOB_ALERT_API_ISSUE_TITLE,
+  JOB_ALERT_MISSING_ISSUE_TITLE as MONITOR_JOB_ALERT_MISSING_ISSUE_TITLE,
+  MISSING_ISSUE_TITLE as MONITOR_MISSING_ISSUE_TITLE,
+} from '../scripts/ci/orchestrator-heartbeat.mjs';
+import {
   ISSUE_TITLE_PREFIX,
   functionReconcile,
   titleFor,
@@ -45,8 +59,10 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MONITOR_WORKFLOW = '.github/workflows/crawler-health-monitor.yml';
 const CRAWLER_FAILURE_CLOSER_WORKFLOW = '.github/workflows/close-recovered-failure-issues.yml';
 const PORTAL_STOP_WORKFLOW = '.github/workflows/assisted-application-agent.yml';
+const ORCHESTRATOR_HEARTBEAT_SOURCE = 'scripts/ci/orchestrator-heartbeat.mjs';
+const ORCHESTRATOR_HEARTBEAT_WORKFLOW = '.github/workflows/orchestrator-heartbeat.yml';
 
-type Step = { name?: string; run?: string };
+type Step = { name?: string; run?: string; with?: Record<string, unknown> };
 type Workflow = { on?: Record<string, unknown>; jobs?: Record<string, { steps?: Step[] }> };
 
 async function monitorWorkflow(): Promise<Workflow> {
@@ -97,6 +113,61 @@ function closerTitleRegexSource(run: string): string | null {
 
 describe('closingRefFor sulle issue di un monitor', () => {
   const crawlerHealth = [{ name: 'crawler-health' }];
+
+  it('usa Addresses solo per i titoli esatti che il watchdog apre e risolve', async () => {
+    expect(ORCHESTRATOR_HEARTBEAT_ISSUE_TITLES).toEqual([
+      MISSING_ISSUE_TITLE,
+      API_ISSUE_TITLE,
+      JOB_ALERT_MISSING_ISSUE_TITLE,
+      JOB_ALERT_API_ISSUE_TITLE,
+    ]);
+    expect([
+      MONITOR_MISSING_ISSUE_TITLE,
+      MONITOR_API_ISSUE_TITLE,
+      MONITOR_JOB_ALERT_MISSING_ISSUE_TITLE,
+      MONITOR_JOB_ALERT_API_ISSUE_TITLE,
+    ]).toEqual(ORCHESTRATOR_HEARTBEAT_ISSUE_TITLES);
+
+    for (const [index, title] of ORCHESTRATOR_HEARTBEAT_ISSUE_TITLES.entries()) {
+      const issueNumber = 21730 + index;
+      expect(ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.test(title)).toBe(true);
+      expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
+      expect(closingRefFor({ number: issueNumber, title, body: '', labels: [] })).toMatchObject({
+        line: `Addresses #${issueNumber}`,
+        keyword: 'Addresses',
+      });
+      expect(ORCHESTRATOR_HEARTBEAT_MONITOR_CLOSE_TITLE_RE.test(`${title} (duplicate)`)).toBe(false);
+    }
+
+    expect(closingRefFor({
+      number: 21730,
+      title: 'Orchestrator heartbeat: scheduled run missing (unrelated suffix)',
+      body: '',
+      labels: [],
+    })?.keyword).toBe('Closes');
+
+    const source = await fs.readFile(path.join(REPO, ORCHESTRATOR_HEARTBEAT_SOURCE), 'utf8');
+    expect(source).toContain("labels: ['Bug', 'workflow-watchdog']");
+    expect(source).toContain('resolveGithubIssue(missingIssueTitle');
+    expect(source).toContain('resolveGithubIssue(apiIssueTitle');
+    expect(source).toContain("if (report.state === 'observed' || report.state === 'running')");
+    expect(source).toContain('missingIssueTitle: MISSING_ISSUE_TITLE');
+    expect(source).toContain('apiIssueTitle: API_ISSUE_TITLE');
+    expect(source).toContain('missingIssueTitle: JOB_ALERT_MISSING_ISSUE_TITLE');
+    expect(source).toContain('apiIssueTitle: JOB_ALERT_API_ISSUE_TITLE');
+
+    const workflow = YAML.parse(
+      await fs.readFile(path.join(REPO, ORCHESTRATOR_HEARTBEAT_WORKFLOW), 'utf8'),
+    ) as Workflow;
+    const checkout = Object.values(workflow.jobs ?? {})
+      .flatMap((job) => job.steps ?? [])
+      .find((step) => step.name === 'Checkout heartbeat runtime');
+    const sparsePaths = String(checkout?.with?.['sparse-checkout'] ?? '')
+      .split('\n')
+      .map((entry) => entry.trim());
+    expect(sparsePaths).toContain(ORCHESTRATOR_HEARTBEAT_SOURCE);
+    expect(sparsePaths).toContain('scripts/lib/orchestrator-heartbeat-issue-contract.mjs');
+  });
 
   it('emette Addresses per una issue [crawler-health]', async () => {
     const res = closingRefFor({
