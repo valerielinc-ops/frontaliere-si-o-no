@@ -650,7 +650,8 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
       throw new ExplainerScriptError('nessun modello di testo disponibile per scrivere il copione', { attempts: allAttempts, superseded });
     }
     if (result.superseded) {
-      superseded.push({ slug: pick.slug, motivo: result.attempts.at(-1).errors.at(-1) });
+      // the reason is the last error of the article's last attempt; a result without one must not stop the run
+      superseded.push({ slug: pick.slug, motivo: String(result.attempts?.at(-1)?.errors?.at(-1) ?? 'notizia superata') });
       tried -= 1; // dropped for age, not for quality: the try is given back
     }
   }
