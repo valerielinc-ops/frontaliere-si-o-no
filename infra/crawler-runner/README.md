@@ -77,6 +77,11 @@ assente o `off`) non importa nulla e non tocca un file. Valori di Remote Config,
 sia su Actions sia qui: `DECISION_USE_CRAWLER` (`off|shadow|on`), `DECISION_CRAWLER_TASKS` (elenco di `spontaneous,closed,language,category,crossborder`,
 vuoto di default), `DECISION_CRAWLER_MAX_CALLS` (200 per processo), `DECISION_API_ENABLED=1` e `DECISION_API_KEY`. Il codice del modello e
 i suoi due file vicini arrivano nel task dalla chiusura degli import (`crawler-runner-closure.mjs` segue anche gli `import()` letterali).
+Ogni compito senza suffisso eredita `DECISION_USE_CRAWLER`. I suffissi `:on` e `:shadow` sovrascrivono
+la modalità del singolo compito quando l'interruttore generale è attivo. Con il generale a `off`
+tutti i compiti sono spenti. Con il generale a `shadow`, ad esempio,
+`language:on,category:on,crossborder,spontaneous,closed` attiva lingua e categoria (incluso il livello)
+e lascia gli altri compiti in ombra. Se un compito è ripetuto vale l'ultima voce valida.
 In `shadow` scrive su `decision_shadow` con l'account del job (credenziali ambientali) l'URL dell'annuncio, mai il testo; la cache per impronta
 del testo sta nel file della cache AI, che il runner scrive solo in modo `commit`: in `shadow` un annuncio invariato viene richiesto di nuovo a ogni ondata.
 Campione dei disaccordi da leggere a mano: `node scripts/crawler-classifier-samples.mjs` (50 per uso, sola lettura).
