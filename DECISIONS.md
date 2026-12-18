@@ -50,5 +50,5 @@
 | 2026-08-25 | #5983 (text-html-ratio + max-bfs-depth migliorati): **NO, non stringere la baseline** (6912/26398 restano). Ogni gate SEO nice-to-have diventa advisory (issue #6462), senza stringere la soglia — driver **D9** | istruzione diretta, sessione 25-08, issue #6458 |
 | 2026-09-05 | **Obiettivo `crawler-goal` RIATTIVATO** (#727 piano, #728 audit, corpus): rimesse in coda con `agent:fix-queued`; i numeri del 02-09 vanno rimisurati prima di lavorarci | istruzione diretta, sessione 05-09 |
 
-| 2026-11-26 | Workflow Codex Luna → GPT-6 Luna: resta max, tier di review high invariati; dal 18-12 copioni video explainer a high | Istruzione diretta dopo benchmark; owner 18-12 |
+| 2026-11-26 | Migrazione dei workflow Codex Luna a GPT-6 Luna, mantenendo max e i tier di review high esistenti | Istruzione diretta dopo benchmark Frontaliere |
 | 2026-11-27 | Candidature ferme su documenti/risposte: sollecito settimanale, a 30 giorni chiusura (`candidate_requirements_expired`) con email; rimborso solo v1/v2, mai v3/concierge | istruzione diretta 27-11 |
