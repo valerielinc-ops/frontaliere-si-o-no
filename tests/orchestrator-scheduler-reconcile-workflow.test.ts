@@ -46,6 +46,29 @@ function reconcileRun(target: SchedulerTarget): string {
   return matching[0].run ?? '';
 }
 
+function sparseRulesIncludePath(patterns: string[], targetPath: string): boolean {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'scheduler-sparse-rules-'));
+  const rulesPath = path.join(directory, 'sparse-checkout');
+  try {
+    fs.writeFileSync(rulesPath, `${patterns.join('\n')}\n`);
+    const result = spawnSync(
+      'git',
+      ['sparse-checkout', 'check-rules', '--no-cone', '--rules-file', rulesPath],
+      {
+        cwd: WORKFLOW_ROOT,
+        encoding: 'utf8',
+        input: `${targetPath}\n`,
+      },
+    );
+    if (result.error || result.status !== 0) {
+      throw new Error(`git sparse-checkout check-rules failed: ${result.stderr || result.error}`);
+    }
+    return result.stdout.split(/\r?\n/u).includes(targetPath);
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+}
+
 function runReconcileWithFakeGcloud(
   run: string,
   states: string[],
@@ -134,7 +157,7 @@ describe('Cloud Scheduler deployment reconciliation', () => {
     expect(fs.readFileSync(WORKFLOW_PATH, 'utf8')).toContain('project_id: frontaliere-ticino');
   });
 
-  it('keeps the shared reconcile helper inside both sparse checkout profiles', () => {
+  it('proves the shared reconcile helper is included by both sparse checkout profiles', () => {
     const checkouts = workflowSteps().filter((step) =>
       step.uses?.startsWith('actions/checkout@')
       && (step.name === 'Checkout (attempt 1/2)' || step.name === 'Checkout (attempt 2/2)'));
@@ -145,10 +168,16 @@ describe('Cloud Scheduler deployment reconciliation', () => {
         .split('\n')
         .map((line) => line.trim())
         .filter(Boolean);
-      expect(patterns).toContain('/*');
-      expect(patterns).not.toContain('!/scripts/ci/');
-      expect(patterns).not.toContain('!/scripts/ci/reconcile-cloud-scheduler-job.sh');
+      expect(sparseRulesIncludePath(patterns, RECONCILE_SCRIPT)).toBe(true);
     }
+  });
+
+  it.each([
+    ['parent directory exclusion', '!/scripts/'],
+    ['recursive directory exclusion', '!/scripts/ci/**'],
+    ['exact helper exclusion', `!/${RECONCILE_SCRIPT}`],
+  ])('detects a sparse %s for the shared helper', (_description, exclusion) => {
+    expect(sparseRulesIncludePath(['/*', exclusion], RECONCILE_SCRIPT)).toBe(false);
   });
 
   for (const target of SCHEDULER_TARGETS) {
