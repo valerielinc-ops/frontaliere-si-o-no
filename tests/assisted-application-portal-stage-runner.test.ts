@@ -112,10 +112,18 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
       }
       const controlId = /^\[data-aa-id="([^"]+)"\]$/.exec(selector)?.[1] || '';
       const field = options.accounts && state.snapshot.fields.find((item: any) => item.id === controlId);
+      const clickControl = async () => {
+        const transition = buttonTransitions[selector];
+        if (transition) return transition();
+        return finalClickError && state.snapshot.url === reviewUrl
+          ? Promise.reject(finalClickError)
+          : state.snapshot === source ? openClick() : click();
+      };
       return {
         evaluate: async (fn: Function, argument: any) => fn.name === 'armWorkdayStepDispatchGuardInPage'
           ? { ok: true }
           : { ok: true, contractJson: JSON.stringify(argument) },
+        click: clickControl,
         count: async () => [...(state.snapshot.buttons || []), ...(state.snapshot.links || []), ...(state.snapshot.fields || [])]
           .filter((candidate: any) => candidate.id === controlId).length,
         first: () => ({
@@ -131,13 +139,7 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
             const value = control?.[name];
             return typeof value === 'string' ? value : null;
           },
-          click: (_options?: unknown) => {
-            const transition = buttonTransitions[selector];
-            if (transition) return transition();
-            return finalClickError && state.snapshot.url === reviewUrl
-              ? Promise.reject(finalClickError)
-              : state.snapshot === source ? openClick() : click();
-          },
+          click: (_options?: unknown) => clickControl(),
           evaluate: async (fn: Function, argument: any) => fn.name === 'armWorkdayStepDispatchGuardInPage'
             ? { ok: true }
             : field ? fn({ value: field.value || '' }, argument) : { ok: true, contractJson: JSON.stringify(argument) },
