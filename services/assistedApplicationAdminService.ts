@@ -135,6 +135,8 @@ export interface AssistedApplicationAutomationView {
   candidateAlias?: string | null;
   /** Newest ten employer messages plus pending owner reviews. */
   inbox?: Array<{ messageId: string; receivedAt: number | null; from: string; subject: string; category: string; summaryIt: string; interviewWhen: string; forwarded: string | null; forwardedReason?: string | null; ownerReviewRequired?: boolean; ownerReviewStatus?: string | null }>;
+  /** Mail on the candidate's own address that two or more of their orders could own: waits for the owner to assign it. */
+  unmatchedInbox?: Array<{ messageId: string; receivedAt: number | null; from: string; subject: string; forwarded: string | null; reason: string | null; orders: Array<{ orderId: string; companyName: string; jobTitle: string; suggested?: boolean }> }>;
   /** Follow-ups of an e-mail application (day 7 and 14). */
   followup?: {
     state: 'scheduled' | 'awaiting_candidate' | 'sending' | 'done' | 'stopped' | null;
@@ -158,6 +160,14 @@ export interface AssistedApplicationAutomationView {
     draftFailureKind?: string | null;
     heldBy: string[];
     heldSince?: number | null;
+    /** Waiting for a daily send limit of the portal or the employer: nothing sent yet, it restarts by itself at `until`. */
+    sendWait?: { cause: 'portal_daily_limit' | 'employer_daily_limit' | 'portal_pause' | null; until: number | null; since: number | null } | null;
+    /** Why the Swiss runner did not take the run, with the last summary of its doctor (checks on the runner's Mac). */
+    swissRunnerOffline?: {
+      at: number | null;
+      reason: string | null;
+      doctor: { ok: boolean; firstBlock: { id: string; summary: string } | null; checkedAt: number } | null;
+    } | null;
     candidateStaleArchivedAt?: number | null;
     /** `posting_withdrawn_by_employer` when the employer withdrew the posting (no refund, Terms 6.5). */
     withdrawnReason?: string | null;
@@ -264,6 +274,29 @@ export interface AssistedApplicationAdminOrder {
   copyVariant?: string;
   layoutVariant?: string;
   paymentStatus: string;
+  /** `on_submission` = card registered, charged after the send; absent = paid at checkout. */
+  paymentOption?: string | null;
+  /** The charge of a send-then-pay order: `status` `held`, `unknown` and `failed` need the owner; `reason` says why it is held. */
+  submissionCharge?: {
+    status: string | null;
+    attempt: number;
+    reason: string | null;
+    lastError: string | null;
+    dueAt: number | null;
+    chargedAt: number | null;
+  } | null;
+  authorizedAt?: string | null;
+  /** What the candidate accepted (`paymentAuthorization.amountCents`), the amount of the single charge. */
+  authorizedAmountCents?: number | null;
+  /** The panel may offer «Addebita»: a held charge of a sent application, held for want of proof only. */
+  chargeReleasable?: boolean;
+  /** A payment taken twice: the owner refunds the second one. */
+  duplicatePayment?: {
+    source: string | null;
+    amountCents: number | null;
+    refundable: boolean;
+    refundStatus: string | null;
+  } | null;
   amountTotal: number | null;
   currency: string;
   paidAt: string | null;
@@ -369,6 +402,12 @@ function errorMessage(error: unknown, status: number): string {
     payment_reference_missing: 'Riferimento del pagamento mancante: rimborso non eseguito.',
     already_submitted: 'La candidatura è già stata inviata e non è rimborsabile da questa coda.',
     payment_refund_failed: 'Il provider di pagamento non ha completato il rimborso; nessun dato è stato marcato come rimborsato.',
+    charge_in_progress: 'Un addebito è in corso o con esito incerto: non si chiude da qui. Controlla sul provider di pagamento.',
+    not_pay_later: 'Questo ordine non è un «paga dopo».',
+    not_submitted: 'La candidatura non risulta inviata: non si addebita nulla.',
+    charge_not_held: 'L’addebito non è più trattenuto: ricarica la coda.',
+    charge_not_releasable: 'Questo trattenimento non si risolve con «Addebita»: controlla l’ordine e il provider.',
+    no_duplicate_payment: 'Per questo ordine non risulta un pagamento doppio.',
     invalid_cv_file: 'Il file non è un PDF, DOC o DOCX valido (max 5 MB).',
     reopen_request_conflict: 'La richiesta di riapertura usa un CV diverso da quello già registrato; verifica il file prima di riprovare.',
     reopen_in_progress: 'La sostituzione del CV è già in corso; attendi il controllo del file prima di riprovare.',
@@ -415,6 +454,43 @@ async function requestAdmin(
   // The code travels with the message: the queue reacts to some (submission_unconfirmed).
   if (!response.ok || !data.ok) throw Object.assign(new Error(errorMessage(data.error, response.status)), { code: String(data.error || '') });
   return data as Record<string, unknown>;
+}
+
+export interface AssistedApplicationFieldFailure {
+  host: string;
+  control: string;
+  label: string;
+  cause: string;
+  count: number;
+  lastAt: number;
+}
+
+export interface AssistedApplicationFieldMethodNote {
+  host: string;
+  control: string;
+  method: string;
+  ok: number;
+  fail: number;
+}
+
+export interface AssistedApplicationFieldMemory {
+  failures: AssistedApplicationFieldFailure[];
+  notes: AssistedApplicationFieldMethodNote[];
+  partial: boolean;
+}
+
+/** The runner's notes on the portals' controls: the failing-field queue (most frequent first) and which method kept the value. */
+export async function fetchAssistedApplicationFieldMemory(
+  user: AuthLike | null | undefined,
+): Promise<AssistedApplicationFieldMemory> {
+  const url = new URL(ASSISTED_APPLICATION_ADMIN_ENDPOINT);
+  url.searchParams.set('view', 'fieldMemory');
+  const data = await requestAdmin(user, { method: 'GET', url: url.toString() });
+  return {
+    failures: Array.isArray(data.failures) ? data.failures as AssistedApplicationFieldFailure[] : [],
+    notes: Array.isArray(data.notes) ? data.notes as AssistedApplicationFieldMethodNote[] : [],
+    partial: data.partial === true,
+  };
 }
 
 /** Everything the admin section renders: the queue (newest orders first) and the renderer's last self-check. */
@@ -494,6 +570,32 @@ export async function refundAssistedApplication(
   });
 }
 
+/** «Paga dopo», «Addebita»: releases a held charge of an application that went out (idempotent). */
+export async function releaseAssistedApplicationCharge(user: AuthLike | null | undefined, orderId: string): Promise<void> {
+  await requestAdmin(user, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'chargeRelease', orderId }),
+  });
+}
+
+/** «Paga dopo», «Non addebitare»: closes a held charge for good and switches the saved card off (idempotent). */
+export async function declineAssistedApplicationCharge(user: AuthLike | null | undefined, orderId: string): Promise<void> {
+  await requestAdmin(user, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'chargeDecline', orderId }),
+  });
+}
+
+/** Refunds the second payment of an order paid twice (once: the request is recorded before it is sent). */
+export async function refundAssistedApplicationDuplicate(user: AuthLike | null | undefined, orderId: string): Promise<void> {
+  await requestAdmin(user, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'refundDuplicate', orderId }),
+  });
+}
 
 export type AutomationAdminAction =
   | 'automationStart'
@@ -513,7 +615,8 @@ export type AutomationAdminAction =
   | 'automationMarkClicked'
   | 'automationMarkSubmitted'
   | 'automationVerificationLink'
-  | 'automationForwardInbound';
+  | 'automationForwardInbound'
+  | 'automationAssignInbound';
 
 /** One action of the automated flow (functions/src/assistedApplicationAutomationAdmin.js). */
 export async function runAutomationAdminAction(
@@ -550,4 +653,90 @@ export async function uploadAssistedApplicationCv(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'uploadCv', orderId, fileName: file.name, contentBase64: await fileToBase64(file) }),
   });
+}
+
+export interface AssistedApplicationSendStatsRow {
+  family: string;
+  label: string;
+  sent: number;
+  /** Sent by the robot (portal or e-mail) with no `owner_takeover` in the flow's history. */
+  automatic: number;
+  /** Sent by the robot through the employer's portal (`submittedVia: 'portal'`); manual + extension + email + portal + other = sent. */
+  portal: number;
+  manual: number;
+  extension: number;
+  email: number;
+  other: number;
+  medianPayToSendMs: number | null;
+  medianRunMs: number | null;
+  inputTokens: number;
+  outputTokens: number;
+  tokenOrders: number;
+  topCauses: Array<{ key: string; label: string; count: number }>;
+}
+
+export interface AssistedApplicationSendStatsWindow {
+  days: number;
+  totals: AssistedApplicationSendStatsRow;
+  families: AssistedApplicationSendStatsRow[];
+  byPaymentOption: Array<{ option: string; orders: number; sent: number; stuck: number }>;
+  chargeFailed: number;
+  chargeHeld: number;
+  chargeUnknown: number;
+}
+
+export interface AssistedApplicationSendStats {
+  generatedAt: number;
+  maxAgeDays: number;
+  /** The read hit its cap: the sums do not cover every order. */
+  partial: boolean;
+  windows: { week: AssistedApplicationSendStatsWindow; month: AssistedApplicationSendStatsWindow };
+}
+
+/** «Invii per portale»: sums computed by the server over the last 90 days and kept for a few minutes. */
+export async function fetchAssistedApplicationSendStats(
+  user: AuthLike | null | undefined,
+  { refresh = false }: { refresh?: boolean } = {},
+): Promise<AssistedApplicationSendStats> {
+  const url = new URL(ASSISTED_APPLICATION_ADMIN_ENDPOINT);
+  url.searchParams.set('view', 'sendStats');
+  if (refresh) url.searchParams.set('refresh', '1');
+  const data = await requestAdmin(user, { method: 'GET', url: url.toString() });
+  return data.stats as AssistedApplicationSendStats;
+}
+
+export interface AssistedApplicationDecisionStatsRow {
+  use: string;
+  label: string;
+  /** The Remote Config switch of the use: off, shadow or on. */
+  mode: 'off' | 'shadow' | 'on';
+  threshold: number;
+  cases: number;
+  answered: number;
+  failed: number;
+  agreement: { compared: number; agree: number };
+  /** Portal only: «already sent» readings judged against the order a day later or more. */
+  falseSent: { checked: number; wrong: number } | null;
+  byLocale: Record<string, number>;
+  languagesReady: number;
+  providers: Array<{ provider: string; count: number }>;
+  medianMs: number | null;
+}
+
+export interface AssistedApplicationDecisionStats {
+  generatedAt: number;
+  windowDays: number;
+  partial: boolean;
+  minCasesPerLanguage: number;
+  uses: AssistedApplicationDecisionStatsRow[];
+}
+
+/** «Modello di decisione»: one row per use, from the shadow records of the last 30 days. */
+export async function fetchAssistedApplicationDecisionStats(
+  user: AuthLike | null | undefined,
+): Promise<AssistedApplicationDecisionStats> {
+  const url = new URL(ASSISTED_APPLICATION_ADMIN_ENDPOINT);
+  url.searchParams.set('view', 'decisionStats');
+  const data = await requestAdmin(user, { method: 'GET', url: url.toString() });
+  return data.stats as AssistedApplicationDecisionStats;
 }

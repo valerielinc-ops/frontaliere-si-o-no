@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { inPageConfirmation, inPageConfirmationText } from '../scripts/assisted-application/lib/portal/in-page-confirmation.mjs';
+import { CONFIRM_RE } from '../scripts/assisted-application/lib/portal/fill.mjs';
 import { evidenceHoldsTheClick, inPageConfirmationFromEvidence, inPageReconcileBlocker, sendRunCandidates } from '../scripts/assisted-application/reconcile-inpage-confirmation.mjs';
 import { createSubmissionReceipt, verifySubmissionReceipt } from '../functions/src/lib/submissionReceiptContract.js';
 
@@ -23,6 +24,76 @@ describe('in-page confirmation after the final click', () => {
     }
     expect(inPageConfirmationText('La candidatura non è stata inviata.')).toBe('');
     expect(inPageConfirmationText('Lavora con noi')).toBe('');
+  });
+
+  // The same standard page in four languages (employer portal, 2026-12-17): English was read, German and Italian were not.
+  const SENT_PAGES = [
+    'Your application has been sent. Thank you! Back to Job Listings View Profile',
+    'Zum Hauptinhalt Startseite Deine Bewerbung wurde erfolgreich abgeschickt. Vielen Dank! Zurück zu den StellenauflistungenProfil anzeigen',
+    'Ihre Bewerbung wurde abgeschickt. Vielen Dank! Zurück zur StartseiteProfil anzeigen',
+    'Ihre Bewerbung wurde erfolgreich abgesendet.',
+    'Deine Bewerbung wurde versendet.',
+    'Pagina iniziale La tua domanda è stata inviata con successo. Grazie. Torna all’elenco lavoriVisualizza profilo',
+    'La vostra domanda è stata correttamente ricevuta.',
+    'La sua domanda è stata trasmessa',
+    'Votre candidature a été envoyée. Merci !',
+    '✓ La tua domanda è stata inviata con successo.',
+    'Pagina iniziale\nLa tua domanda è stata inviata con successo.\nTorna all’elenco lavori',
+    'Candidatura\n✓ Deine Bewerbung wurde erfolgreich abgeschickt.',
+    'Grazie Anna, la tua domanda è stata inviata.',
+    'Ricevuto. “La tua domanda è stata inviata”',
+  ];
+  const NOT_SENT_PAGES = [
+    'Ihre Bewerbung konnte nicht abgeschickt werden',
+    'Bewerbung wird abgeschickt…',
+    'Sobald deine Bewerbung abgeschickt wurde, melden wir uns.',
+    'Deine Bewerbung wurde noch nicht abgeschickt',
+    'Ihre Bewerbung wurde nicht abgeschickt.',
+    'La tua domanda non è stata inviata',
+    'Dopo che la tua domanda è stata inviata riceverai una e-mail.',
+    'La domanda frequente è stata aggiornata',
+    'Se la tua domanda è stata inviata per errore, scrivici.',
+    'Quando la tua domanda è stata ricevuta ti avvisiamo.',
+    'La tua domanda di informazioni è stata inviata.',
+    'Votre candidature n’a pas été envoyée',
+    'Non possiamo garantire che la tua domanda è stata inviata.',
+    'Riceverai un\'e-mail quando la tua domanda è stata inviata.',
+    'Verifica se la tua domanda è stata inviata',
+    'Wir informieren Sie, sobald Ihre Bewerbung abgeschickt wurde',
+    'Non sappiamo se la tua domanda è stata inviata',
+    'La tua domanda è stata inviata?',
+    'La tua domanda è stata inviata con successo ?',
+    'Nel caso in cui la tua domanda è stata inviata per errore, scrivici.',
+    'Qualora la tua domanda è stata inviata per errore, scrivici.',
+    'Probabilmente la tua domanda è stata inviata',
+    'Forse la tua domanda è stata inviata',
+    'Presumibilmente la sua domanda è stata ricevuta',
+    'A quanto pare la tua domanda è stata inviata',
+    'Grazie, probabilmente la tua domanda è stata inviata',
+  ];
+
+  // The in-page rule's older, unanchored German reader («bewerbung wurde … abgeschickt») still reads these;
+  // only the shared CONFIRM_RE (runner and extension) is held to them here.
+  const NOT_SENT_RUNNER_ONLY = [
+    'Ihre Bewerbung wurde abgeschickt?',
+    'Falls Ihre Bewerbung wurde abgeschickt, melden Sie sich.',
+    'Vielleicht: Ihre Bewerbung wurde abgeschickt',
+    'Wir wissen nicht, ob Ihre Bewerbung wurde abgeschickt.',
+  ];
+
+  it('reads «abgeschickt/abgesendet/versendet» and Italian «domanda» as a sent application, in every confirmation rule', () => {
+    for (const text of SENT_PAGES) {
+      expect(CONFIRM_RE.test(text), text).toBe(true);
+      expect(inPageConfirmationText(text), text).not.toBe('');
+    }
+  });
+
+  it('never reads a negation, a condition, a future or another kind of «domanda» as sent', () => {
+    for (const text of NOT_SENT_PAGES) {
+      expect(CONFIRM_RE.test(text), text).toBe(false);
+      expect(inPageConfirmationText(text), text).toBe('');
+    }
+    for (const text of NOT_SENT_RUNNER_ONLY) expect(CONFIRM_RE.test(text), text).toBe(false);
   });
 
   it('stays ambiguous when the same text was already visible before the click', () => {

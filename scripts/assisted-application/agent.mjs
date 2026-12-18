@@ -26,6 +26,8 @@ import { saveCachedJobQuestions } from './lib/preharvest.mjs';
 import { maskValues, personalValuesOf, runKeyFrom } from './lib/secure-run.mjs';
 import { portalAccountStore } from './lib/portal/account.mjs';
 import { portalKnowledgeStore } from './lib/portal/knowledge.mjs';
+import { createPlanReuse, planReuseEnabled, planReuseStore } from '../../functions/src/assistedApplicationPlanReuse.js';
+import { CODEX_FALLBACK_MODEL } from '../lib/codex-fallback-contract.mjs';
 import { candidateValues, portalPassRecord, redactStopReport } from './lib/portal/stop-report.mjs';
 import { dedupePortalQuestions, portalQuestionKey, readPortalRequirements } from './lib/portal/portal.mjs';
 import { persistLivePortalRequirementsDetailed } from './lib/portal/merge-live-requirements.mjs';
@@ -141,6 +143,7 @@ async function main() {
   const orderId = String(values.order || '');
   const mode = String(values.mode || '');
   const round = Number(values.round || '1');
+  const runStartedAt = Date.now();
   if (!ASSISTED_APPLICATION_ORDER_ID_RE.test(orderId) || !MODES.has(mode) || !Number.isInteger(round) || round < 1 || round > 20) {
     throw new Error('invalid_arguments');
   }
@@ -194,7 +197,9 @@ async function main() {
   const report = async (event) => {
     // A dry run writes no event: whatever it finds (a closed ad, a question
     // for the candidate) must not move the flow, and the watchdog never sees it.
-    if (!dryRun) await events.add(boundRunnerEvent({ ...event, round, mode, createdAt: Date.now(), runId: process.env.GITHUB_RUN_ID || null }));
+    // How long the phase took (the Codex broker reports no tokens): the server keeps it on the flow (assistedApplicationRunStats.js).
+    const runStats = { phase: mode, ms: Date.now() - runStartedAt, ...(mode === 'draft' ? { provider: 'codex' } : {}) };
+    if (!dryRun) await events.add(boundRunnerEvent({ ...event, runStats, round, mode, createdAt: Date.now(), runId: process.env.GITHUB_RUN_ID || null }));
     summary(`mode=${mode} round=${round} event=${event.type}${event.error ? ` error=${event.error}` : ''}${event.channel ? ` channel=${event.channel}` : ''}`);
   };
 
@@ -216,10 +221,12 @@ async function main() {
     if (!await loadOriginalCv()) return;
     const { requestCodexBrokerJson } = await import('../lib/ai-models.mjs');
     const started = Date.now();
+    let draftAccounts = null;
     try {
       const documentOrder = await withRegisteredCandidateEmail(order);
       if (documentOrder.documentAccountEmail) maskValues([documentOrder.documentAccountEmail]);
       const aliasActive = order.candidateAlias?.active === true && Boolean(aliasLocalPart(order.candidateAlias?.address));
+      draftAccounts = aliasActive ? portalAccountStore({ db, orderId, key: runKey, mask: (value) => maskValues([value]) }) : null;
       const draft = await buildDraft({
         db, order: documentOrder, orderId, flow: executionFlow, previousDraft, cvBuffer, cvType, bucket, runKey,
         intake: intakeSnapshot.exists ? intakeSnapshot.data() : null,
@@ -227,7 +234,7 @@ async function main() {
         // A portal form read ahead: its questions and required file fields reach the first review.
         // Only pass portal account credentials when the order's routing alias is active so any
         // ATS account verification/reminder e-mails land on our alias and never on the user.
-        accounts: aliasActive ? portalAccountStore({ db, orderId, key: runKey, mask: (value) => maskValues([value]) }) : null,
+        accounts: draftAccounts,
         knowledge: aliasActive ? portalKnowledgeStore({ db }) : null,
         readPortalRequirements,
       });
@@ -245,6 +252,9 @@ async function main() {
         }
         await report({ type: error.eventType, error: safeErrorCode(error) });
       } else await report({ type: 'draft_failed', error: safeErrorCode(error) });
+    } finally {
+      // The candidate's lease on a portal account goes back with the run (accountDeposit.mjs).
+      await draftAccounts?.release?.().catch(() => {});
     }
     return;
   }
@@ -280,16 +290,23 @@ async function main() {
     answerEvidence: answerContext.answerEvidence, nowMs: Date.now() });
   if (shouldDownloadOriginalCv({ mode, draft: submitDraft, flow: executionFlow, order })
     && !await loadOriginalCv()) return;
+  const submitAccounts = portalAccountStore({ db, orderId, key: runKey, mask: (value) => maskValues([value]) });
   try {
     const { sendEmailCascade } = await import('../../functions/src/emailCascade.js');
     const { requestCodexBrokerJson } = await import('../lib/ai-models.mjs');
+    // A form this order already planned skips the model call (off unless the switch says "on").
+    const planReuse = planReuseEnabled() ? createPlanReuse({
+      store: planReuseStore({ db, orderId, key: runKey }), secret: runKey, model: CODEX_FALLBACK_MODEL,
+      log: (line) => console.log(`[assisted-application] ${line}`),
+    }) : null;
     const event = await submitApplication({
       order, orderId, flow: executionFlow, draft: submitDraft, cvBuffer, cvType, bucket, runKey, sendCascade: sendEmailCascade,
+      planReuse,
       dryRun,
       submissionGuard: dryRun ? null : submissionGuard(db, orderId, round, { answerSourceGuard }),
       codex: process.env.CODEX_AUTH_BROKER_SOCKET ? (request) => requestCodexBrokerJson(request) : null,
       // Portal accounts on the order's alias: passwords masked in the log, encrypted in Firestore.
-      accounts: portalAccountStore({ db, orderId, key: runKey, mask: (value) => maskValues([value]) }),
+      accounts: submitAccounts,
       // What each portal taught earlier confirmed submissions (self-correction, level 2).
       knowledge: portalKnowledgeStore({ db }),
       // The record of a send whose outcome may stay unknown, on the draft before the send (null: it failed
@@ -299,6 +316,10 @@ async function main() {
         db, orderRef, draft: submitDraft, flow: executionFlow, ...preparedPhoto,
       }),
     });
+    if (planReuse) {
+      const { reused, callsAvoided, modelCalls, discarded, bypassed } = planReuse.stats();
+      summary(`mode=${mode} round=${round} plan reuse: reused=${reused} calls_avoided=${callsAvoided} model_calls=${modelCalls} discarded=${discarded} bypassed=${bypassed}`);
+    }
     // Refresh an existing question's live type/catalogue before the backend
     // consumes this event. A superseded run cannot replace the current draft.
     if (!dryRun && event.type === 'submit_needs_candidate'
@@ -376,8 +397,20 @@ async function main() {
     const factCheckPatch = takeFactCheck(event, previousDraft);
     if (factCheckPatch && !dryRun) await orderRef.collection('ai_drafts').doc('current').set(factCheckPatch, { merge: true });
     await report(event);
+    // «Chi contattare in azienda»: once the send is reported, best effort and after it (never a failure of the run).
+    if (!dryRun && event.type === 'submit_succeeded') {
+      try {
+        const { findContactsAfterSend } = await import('./lib/contacts.mjs');
+        const contacts = await findContactsAfterSend({ db, orderRef, orderId, draft: submitDraft });
+        if (contacts.status !== 'off') summary(`contacts search: ${contacts.status}`);
+      } catch (error) {
+        summary(`contacts search: ${safeErrorCode(error)}`);
+      }
+    }
   } catch (error) {
     await report({ type: 'submit_failed', error: safeErrorCode(error) });
+  } finally {
+    await submitAccounts.release?.().catch(() => {});
   }
 }
 

@@ -9,7 +9,8 @@ import { buildPath } from '@/services/router';
 import SumUpPaymentWidget from '@/components/community/SumUpPaymentWidget';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
 import { trackAssistedApplicationCompletionOnce } from '@/services/assistedApplicationCompletionTracking';
-import { hasAssistedApplicationConsent } from '@/functions/src/assistedApplicationConstants.js';
+import { hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from '@/functions/src/assistedApplicationConstants.js';
+import { AssistedApplicationCandidateLinks, candidateLinkRows, cleanCandidateLinks, type CandidateLinkRow } from '@/components/community/AssistedApplicationCandidateLinks';
 import { AssistedApplicationCandidateFacts, candidateFactsComplete as factsComplete, cleanCandidateFacts, type CandidateFacts } from '@/components/community/AssistedApplicationCandidateFacts';
 import { REPLAY_PRIVATE_ATTRS, REPLAY_PRIVATE_CLASS } from '@/services/replayPrivacy';
 import { getAssistedPaymentResponseShape } from '@/services/assistedApplicationResponseShape';
@@ -31,6 +32,7 @@ import {
   type AssistedApplicationPriceVariant,
   type AssistedApplicationVariant,
 } from '@/services/assistedApplicationExperiment';
+import { ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS } from '@/services/assistedApplicationPaymentOptions';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const POLL_INTERVAL_MS = 2000;
@@ -47,7 +49,10 @@ interface AssistedApplicationOrder {
   copyVariant?: AssistedApplicationCopyVariant;
   layoutVariant?: AssistedApplicationLayoutVariant;
   priceVariant?: AssistedApplicationPriceVariant;
-  paymentStatus?: 'pending' | 'paid' | 'failed' | 'refunded' | string;
+  paymentStatus?: 'pending' | 'paid' | 'authorized' | 'charge_failed' | 'failed' | 'refunded' | string;
+  paymentOption?: 'now' | 'on_submission' | string;
+  /** «Paga dopo»: the card registration; `pending` until the server has seen SumUp confirm it. */
+  cardSetup?: { status?: string } | null;
   submissionStatus?: string;
   automationState?: string;
   retentionPurgingAt?: unknown;
@@ -67,6 +72,7 @@ interface AssistedApplicationOrder {
   applicantEmail?: string | null;
   amountTotal?: number | string | null;
   candidateFacts?: CandidateFacts | null;
+  candidateLinks?: Array<{ url: string; type: string }> | null;
 }
 
 
@@ -189,11 +195,20 @@ export default function AssistedApplicationUpload({
   const [locale] = useLocale();
   const [status, setStatus] = useState<PageStatus>('loading');
   const [order, setOrder] = useState<AssistedApplicationOrder | null>(null);
+  // «Paga dopo»: the 5.99 € charge after sending was refused; the fee is paid here with a normal checkout.
+  const chargeFailed = order?.paymentOption === 'on_submission' && order.paymentStatus === 'charge_failed';
+  const onSubmissionPrice = new Intl.NumberFormat(({ it: 'it-IT', en: 'en-IE', de: 'de-DE', fr: 'fr-FR' } as Record<string, string>)[locale] || locale, {
+    style: 'currency',
+    currency: 'EUR',
+  }).format(ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS / 100);
   const [error, setError] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [facts, setFacts] = useState<CandidateFacts>({});
+  const [links, setLinks] = useState<CandidateLinkRow[]>([]);
+  const [linksPrefilled, setLinksPrefilled] = useState(false);
+  const orderHasLinks = useRef(false);
   const [consent, setConsent] = useState(false);
   const [consentPersisted, setConsentPersisted] = useState(false);
   const [consentSaving, setConsentSaving] = useState(false);
@@ -258,6 +273,8 @@ export default function AssistedApplicationUpload({
       setOrder(data);
       setName((value) => value || data.applicantName || '');
       setFacts((value) => (factsComplete(value) ? value : { ...(data.candidateFacts || {}), ...value }));
+      orderHasLinks.current = candidateLinkRows(data.candidateLinks).length > 0;
+      setLinks((value) => (value.length ? value : candidateLinkRows(data.candidateLinks)));
       setEmail((value) => value || data.applicantEmail || '');
       setCvStorageKey(data.cvStorageKey || null);
       setCvFileName(data.cvFileName || null);
@@ -267,13 +284,14 @@ export default function AssistedApplicationUpload({
       setConsentPersisted(hasPersistedConsent);
       // Only the initial intake may write awaiting_upload → ready. All later
       // states belong to the server workflow, including orders opened from email.
-      if (data.paymentStatus === 'paid' && !canCompleteIntake(data)) {
+      if (isAssistedApplicationOrderActive(data) && !canCompleteIntake(data)) {
         setStatus('tracking');
         return true;
       }
-      if (data.paymentStatus === 'paid') {
+      if (isAssistedApplicationOrderActive(data)) {
         setStatus('paid');
-        if (!paymentCompletionTracked.current) {
+        // A registered card is not revenue: the purchase is counted when the fee is charged (5.99 €), not before.
+        if (data.paymentStatus === 'paid' && !paymentCompletionTracked.current) {
           paymentCompletionTracked.current = true;
           trackAssistedApplicationCompletionOnce(orderId, {
             ...orderEventContext(data),
@@ -350,6 +368,12 @@ export default function AssistedApplicationUpload({
     void loadUserCvProfile(uid)
       .then((profile) => {
         if (cancelled || profile?.userId !== uid) return;
+        // The links of an earlier order, filled in for this one: the candidate checks and changes them.
+        const savedLinks = candidateLinkRows(profile.candidateLinks);
+        if (savedLinks.length && !orderHasLinks.current) {
+          setLinks((value) => (value.length ? value : savedLinks));
+          setLinksPrefilled(true);
+        }
         if (profile.savedCv) {
           if (!profile.savedCv.deleting) setProfileCvFileName(profile.savedCv.fileName);
           return;
@@ -378,6 +402,8 @@ export default function AssistedApplicationUpload({
       firestoreModule.doc(firestore, 'assisted_applications', orderId),
       data,
     );
+    // What is stored now decides whether an empty list must still be written (to take links back).
+    if (Array.isArray(data.candidateLinks)) orderHasLinks.current = data.candidateLinks.length > 0;
   }, [orderId]);
 
   const handleResumePayment = useCallback(async (source: 'automatic' | 'manual' = 'manual') => {
@@ -485,6 +511,11 @@ export default function AssistedApplicationUpload({
     const isSumUp = order?.paymentProvider === 'sumup'
       || (!order?.paymentProvider && Boolean(order?.sumupCheckoutId));
     if (status !== 'pending' || !isSumUp || autoResumedOrder.current === orderId) return;
+    // Back from registering a card (the redirect carries the order id): the 2.99 € form must not open while
+    // the server is still confirming the registration; the poll shows the new state as soon as it lands.
+    const justRegistered = order?.cardSetup?.status === 'pending'
+      && new URLSearchParams(window.location.search).get('assisted_application_order_id') === orderId;
+    if (justRegistered) return;
     // One attempt per order: polling and closing the widget must not reopen it.
     // A failed attempt leaves the manual retry button available.
     autoResumedOrder.current = orderId;
@@ -535,7 +566,7 @@ export default function AssistedApplicationUpload({
   };
 
   const handleConfirmConsent = async () => {
-    if (!consent || consentPersisted || order?.paymentStatus !== 'paid') return;
+    if (!consent || consentPersisted || !isAssistedApplicationOrderActive(order)) return;
     setConsentSaving(true);
     setError(null);
     try {
@@ -567,9 +598,14 @@ export default function AssistedApplicationUpload({
 
   const candidateFactsComplete = factsComplete(facts);
   const candidateFacts = () => cleanCandidateFacts(facts);
+  // Only when there is something to say (or to take back): an order without links is written as before.
+  const candidateLinksPatch = () => {
+    const clean = cleanCandidateLinks(links);
+    return clean.length || orderHasLinks.current ? { candidateLinks: clean } : {};
+  };
 
   const handleSaveDetails = async () => {
-    if (!order || order.paymentStatus !== 'paid' || !consentPersisted) return;
+    if (!order || !isAssistedApplicationOrderActive(order) || !consentPersisted) return;
     if (!name.trim() || !isValidEmail(email)) {
       setError(t('jobBoard.assisted.formError'));
       return;
@@ -578,7 +614,7 @@ export default function AssistedApplicationUpload({
     setError(null);
     try {
       const current = await readOrder();
-      if (!current || current.paymentStatus !== 'paid' || !canCompleteIntake(current)) {
+      if (!current || !isAssistedApplicationOrderActive(current) || !canCompleteIntake(current)) {
         await refreshOrder();
         return;
       }
@@ -588,6 +624,7 @@ export default function AssistedApplicationUpload({
         applicantEmail: email.trim().toLowerCase(),
         applicantPhone: phone.trim() || null,
         ...(candidateFactsComplete ? { candidateFacts: candidateFacts() } : {}),
+        ...candidateLinksPatch(),
         updatedAt: firestoreModule.serverTimestamp(),
       });
       setOrder((current) => current ? { ...current, applicantName: name.trim(), applicantEmail: email.trim().toLowerCase(), applicantPhone: phone.trim() || null } : current);
@@ -600,7 +637,7 @@ export default function AssistedApplicationUpload({
   };
 
   const handleFileChange = async (file: File | undefined) => {
-    if (!file || !consentPersisted || order?.paymentStatus !== 'paid' || cvStorageKey || reusingProfileCv) return;
+    if (!file || !consentPersisted || !isAssistedApplicationOrderActive(order) || cvStorageKey || reusingProfileCv) return;
 
     if (!candidateFactsComplete) {
 
@@ -637,6 +674,7 @@ export default function AssistedApplicationUpload({
         cvFileName: safeFileName(file.name),
         cvUploadedAt: firestoreModule.serverTimestamp(),
         ...(candidateFactsComplete ? { candidateFacts: candidateFacts() } : {}),
+        ...candidateLinksPatch(),
         updatedAt: firestoreModule.serverTimestamp(),
       });
       setCvStorageKey(fullPath);
@@ -651,7 +689,7 @@ export default function AssistedApplicationUpload({
   };
 
   const handleReuseProfileCv = async () => {
-    if (!profileCvFileName || !consentPersisted || order?.paymentStatus !== 'paid'
+    if (!profileCvFileName || !consentPersisted || !isAssistedApplicationOrderActive(order)
       || !order || !canCompleteIntake(order) || cvStorageKey || reusingProfileCv || uploading) return;
     if (!candidateFactsComplete) {
       setError(t('jobBoard.assisted.candidateFactsRequired'));
@@ -670,6 +708,7 @@ export default function AssistedApplicationUpload({
       const firestoreModule = await import('firebase/firestore');
       await updateOrder({
         candidateFacts: candidateFacts(),
+        ...candidateLinksPatch(),
         updatedAt: firestoreModule.serverTimestamp(),
       });
       const result = await reuseCandidateProfileCvForAssistedApplication(uid, orderId);
@@ -723,7 +762,7 @@ export default function AssistedApplicationUpload({
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!order || order.paymentStatus !== 'paid' || !canCompleteIntake(order)
+    if (!order || !isAssistedApplicationOrderActive(order) || !canCompleteIntake(order)
       || submitBusy || reusingProfileCv || !consentPersisted || !cvStorageKey) return;
     if (!name.trim() || !isValidEmail(email)) {
       setError(t('jobBoard.assisted.formError'));
@@ -734,7 +773,7 @@ export default function AssistedApplicationUpload({
     setError(null);
     try {
       const current = await readOrder();
-      if (!current || current.paymentStatus !== 'paid' || !canCompleteIntake(current)) {
+      if (!current || !isAssistedApplicationOrderActive(current) || !canCompleteIntake(current)) {
         await refreshOrder();
         return;
       }
@@ -842,6 +881,22 @@ export default function AssistedApplicationUpload({
           </div>
         )}
 
+        {chargeFailed && (status === 'paid' || status === 'tracking') && (
+          <div className="space-y-3 rounded-xl border border-warning-border bg-warning-subtle/60 p-4" role="status" data-testid="assisted-application-charge-failed">
+            <p className="text-sm leading-relaxed text-body">{t('jobBoard.assisted.chargeFailed.body', { amount: onSubmissionPrice })}</p>
+            <button
+              type="button"
+              onClick={() => { void handleResumePayment(); }}
+              disabled={paymentResumeBusy}
+              aria-busy={paymentResumeBusy}
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-wait disabled:opacity-60"
+            >
+              {paymentResumeBusy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <CreditCard className="h-4 w-4" aria-hidden="true" />}
+              {t('jobBoard.assisted.chargeFailed.cta', { amount: onSubmissionPrice })}
+            </button>
+          </div>
+        )}
+
         {status === 'tracking' && order && (
           <div className="space-y-4">
             <p className="text-sm leading-relaxed text-body" role="status">
@@ -879,7 +934,11 @@ export default function AssistedApplicationUpload({
           <>
             <div className="flex items-start gap-3 rounded-xl border border-success-border bg-success-subtle p-4">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />
-              <p className="text-sm leading-relaxed text-body">{t('jobBoard.assisted.paidConfirmed')}</p>
+              <p className="text-sm leading-relaxed text-body">
+                {order.paymentStatus === 'authorized' && order.paymentOption === 'on_submission'
+                  ? t('jobBoard.assisted.paidConfirmedAuthorized', { amount: onSubmissionPrice })
+                  : t('jobBoard.assisted.paidConfirmed')}
+              </p>
             </div>
 
             {status === 'submitted' ? (
@@ -930,6 +989,7 @@ export default function AssistedApplicationUpload({
                         <input value={phone} onChange={(event) => { setPhone(event.target.value); setDetailsSaved(false); }} className="mt-1 w-full rounded-lg border border-edge bg-surface px-3 py-2.5 text-sm text-heading" autoComplete="tel" />
                       </label>
                       <AssistedApplicationCandidateFacts value={facts} onChange={(value) => { setFacts(value); setDetailsSaved(false); }} locale={locale} />
+                      <AssistedApplicationCandidateLinks value={links} onChange={(value) => { setLinks(value); setDetailsSaved(false); }} prefilled={linksPrefilled} disabled={consentSaving || uploading || reusingProfileCv || submitBusy} />
 
                       <div className="flex flex-wrap items-center gap-3">
                         <button type="button" onClick={() => { void handleSaveDetails(); }} disabled={!consentPersisted || consentSaving || uploading || reusingProfileCv || submitBusy} className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-edge px-4 py-2 text-sm font-semibold text-body hover:border-accent disabled:cursor-not-allowed disabled:opacity-50">
@@ -1056,8 +1116,9 @@ export default function AssistedApplicationUpload({
         <SumUpPaymentWidget
           checkoutId={sumUpPayment.checkoutId}
           locale={locale}
-          amountCents={ASSISTED_APPLICATION_PRICE_EUR_CENTS}
+          amountCents={chargeFailed ? ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS : ASSISTED_APPLICATION_PRICE_EUR_CENTS}
           title={t('jobBoard.assisted.paymentTitle')}
+          compact
           onResponse={handleSumUpResponse}
           onError={() => {
             setSumUpPaymentError(t('jobBoard.assisted.paymentResumeError'));

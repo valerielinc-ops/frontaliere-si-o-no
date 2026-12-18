@@ -40,8 +40,36 @@ describe('SumUp payment widget resources', () => {
       },
     });
     expect(document.querySelectorAll('script[src="https://gateway.sumup.com/gateway/ecom/card/v2/sdk.js"]')).toHaveLength(1);
-    expect(firebaseMocks.getConfigValue).toHaveBeenCalledTimes(2);
-    expect(firebaseMocks.getConfigValue).toHaveBeenNthCalledWith(1, 'SUMUP_GOOGLE_PAY_MERCHANT_ID');
-    expect(firebaseMocks.getConfigValue).toHaveBeenNthCalledWith(2, 'SUMUP_GOOGLE_PAY_MERCHANT_ID');
+    // The key read at preload is reused: the form does not ask for it again.
+    expect(firebaseMocks.getConfigValue).toHaveBeenCalledTimes(1);
+    expect(firebaseMocks.getConfigValue).toHaveBeenCalledWith('SUMUP_GOOGLE_PAY_MERCHANT_ID');
+  });
+
+  it('opens the preconnects the card form needs', async () => {
+    const resources = await import('@/services/sumUpPaymentWidgetResources');
+
+    resources.preloadSumUpPaymentWidgetResources();
+
+    for (const origin of [
+      'https://gateway.sumup.com',
+      'https://api.sumup.com',
+      'https://js.sumup.com',
+      'https://static.sumup.com',
+    ]) {
+      expect(document.querySelectorAll(`link[rel="preconnect"][href="${origin}"]`)).toHaveLength(1);
+    }
+    resources.preloadSumUpPaymentWidgetResources();
+    expect(document.querySelectorAll('link[rel="preconnect"]')).toHaveLength(4);
+  });
+
+  it('does not hold the card form back for a Google Pay key that has not arrived', async () => {
+    firebaseMocks.getConfigValue.mockReturnValue(new Promise(() => undefined));
+    const resources = await import('@/services/sumUpPaymentWidgetResources');
+
+    const loaded = resources.loadSumUpPaymentWidgetResources();
+    document.querySelector('script[src="https://gateway.sumup.com/gateway/ecom/card/v2/sdk.js"]')
+      ?.dispatchEvent(new Event('load'));
+
+    await expect(loaded).resolves.toEqual({ googlePay: undefined });
   });
 });

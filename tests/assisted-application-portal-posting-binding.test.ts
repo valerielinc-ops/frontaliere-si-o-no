@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { applicationEntryControls, formPostingMatch, hasVacancySpecificPostingEvidence, isVerifiedPostingEntry, namesAnotherEmployer } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { applicationEntryControls, formPostingMatch, hasVacancySpecificPostingEvidence, isPotentialSuccessFactorsRouteCandidate, isVerifiedPostingEntry, namesAnotherEmployer } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { successFactorsModuleIdentity } from '../scripts/assisted-application/lib/portal/ats-recognize.mjs';
 
 describe('portal form binding identity', () => {
   it('accepts a related group employer in the body of the selected Oerlikon posting', () => {
@@ -163,6 +164,73 @@ describe('portal form binding identity', () => {
       applyUrl: authUrl.replace('company=synthetic', 'company=other'),
       postingUrl,
       postingRouteProof: proof,
+    })).toBe(false);
+  });
+
+  it('requires the SuccessFactors public route pair and Apply card to carry the selected vacancy ID', () => {
+    const postingUrl = 'https://jobs.skyguide.ch/job/pilot/123456';
+    const applyUrl = 'https://jobs.skyguide.ch/talentcommunity/apply/123456';
+    const wrongApplyUrl = 'https://jobs.skyguide.ch/talentcommunity/apply/654321';
+    expect(isVerifiedPostingEntry({ applyUrl, postingUrl })).toBe(true);
+    expect(isVerifiedPostingEntry({ applyUrl: wrongApplyUrl, postingUrl })).toBe(false);
+    expect(isVerifiedPostingEntry({ applyUrl, postingUrl: postingUrl.replace('123456', '654321') })).toBe(false);
+    expect(isPotentialSuccessFactorsRouteCandidate({ applyUrl: wrongApplyUrl, postingUrl })).toBe(true);
+    expect(isPotentialSuccessFactorsRouteCandidate({
+      applyUrl: 'https://career55.sapsf.eu/career?company=synthetic&career_ns=job_application&career_job_req_id=55123',
+      postingUrl,
+    })).toBe(true);
+    expect(isPotentialSuccessFactorsRouteCandidate({
+      applyUrl: 'https://apply.example.test/apply/123456',
+      postingUrl,
+    })).toBe(false);
+
+    const context = {
+      applyUrl,
+      postingUrl,
+      job: { company: 'Skyguide', title: 'Pilot', reqId: '123456' },
+      allowSingleExternalApplicationEntry: true,
+    };
+    const snapshot = { url: postingUrl, fields: [], buttons: [], links: [] };
+    const selectedApply = { text: 'Apply now', href: applyUrl, reqId: '123456', frame: 0 };
+    expect(applicationEntryControls({ ...snapshot, links: [selectedApply] }, context)).toEqual([selectedApply]);
+    expect(applicationEntryControls({
+      ...snapshot,
+      links: [{ text: 'Apply now', href: wrongApplyUrl, reqId: '654321', frame: 0 }],
+    }, context)).toEqual([]);
+    expect(applicationEntryControls({
+      ...snapshot,
+      links: [{ ...selectedApply, reqId: '654321', jobId: '123456' }],
+    }, context)).toEqual([]);
+    expect(applicationEntryControls({
+      ...snapshot,
+      links: [{ ...selectedApply, reqId: '1234567' }],
+    }, context)).toEqual([]);
+    expect(applicationEntryControls({
+      ...snapshot,
+      links: [{ ...selectedApply, reqId: '123456', JobID: '654321' }],
+    }, context)).toEqual([]);
+    expect(applicationEntryControls({
+      ...snapshot,
+      links: [{ ...selectedApply, reqId: '123456', jobId: '123456', JOBID: '123456' }],
+    }, context)).toEqual([]);
+  });
+
+  it('keeps ambiguous SuccessFactors application modules scoped without treating them as identity proof', () => {
+    const postingUrl = 'https://career55.sapsf.eu/job/pilot/5252';
+    const ambiguousApplyUrls = [
+      'https://career55.sapsf.eu/career?company=synthetic&career_ns=job_application&career_job_req_id=5252&job=5253',
+      'https://career55.sapsf.eu/career?company=synthetic&career_ns=job_application&job=5252',
+      'https://career55.sapsf.eu/career?company=synthetic&career_ns=job_application&career_job_req_id=5252&career_job_req_id=5252',
+    ];
+
+    for (const applyUrl of ambiguousApplyUrls) {
+      expect(successFactorsModuleIdentity(new URL(applyUrl))).toBeNull();
+      expect(isPotentialSuccessFactorsRouteCandidate({ applyUrl, postingUrl })).toBe(true);
+    }
+
+    expect(isPotentialSuccessFactorsRouteCandidate({
+      applyUrl: 'https://career55.sapsf.eu/career?company=synthetic&career_ns=job_listing',
+      postingUrl,
     })).toBe(false);
   });
 

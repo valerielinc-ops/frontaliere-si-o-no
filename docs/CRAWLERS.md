@@ -242,6 +242,100 @@ is no longer needed at this granularity.
 | `data/translation-cache/{slug}.json` | Crawlers + translate-pending | SHA256-keyed AI translation cache (~90% hit rate) |
 | `data/slug-registry.json` | Assemble step | Fingerprint -> slug mapping for canonical URLs (immutable / frozen URL strategy E9) |
 | `data/jobs-crawler-config.json` | Assemble step | Crawler configuration registry |
+| `data/spontaneous-channels/by-crawler/{slug}.json` | Crawler (writer di slice), `scripts/verify-spontaneous-channels.mjs` | Canale delle candidature spontanee del crawler: un record per datore, mai fra gli annunci |
+| `data/spontaneous-channels.json` | `scripts/verify-spontaneous-channels.mjs` | File compatto pubblicato: un record per datore, solo canali `active` |
+
+## Spontaneous-Application Channels — Separate from the Vacancies
+
+Entries such as «Spontanbewerbung» or «Candidatura spontanea» are an application
+container, not an opening, and are dropped from the jobs (`scripts/lib/spontaneous-application.mjs`;
+two went online as real vacancies in October). The drop is unchanged. What the
+drop used to lose is now kept as its own dataset:
+
+- **Where it is recorded**: the common drop points call
+  `recordSpontaneousChannel()` (`scripts/lib/spontaneous-channels.mjs`):
+  `jobpublish-ch-common`, `imad`, `faulhaber`, `refline-common` (`onSpontaneous`),
+  `umantis-listing-common` (`onSpontaneous`) and `mergeAndDeduplicate` of
+  `dedicated-crawler-common` (reason `spontaneous_application` of
+  `getMergeExclusionReasons`, which also keeps a spontaneous title out of the
+  merge). The call only notes it in memory; `writeJobsCrawlerSlice` flushes the
+  crawler's notes into `data/spontaneous-channels/by-crawler/<crawler>.json`.
+  Never into `data/jobs/`: no consumer of the vacancies sees them.
+- **One record per employer**, keyed by `employerCapKey` (the displayed name):
+  `companyKey` alone is shared by aggregators across employers. Only `https`
+  links of the employer or its portal; a known aggregator, an IP or a link with
+  credentials is refused.
+- **No shrink by absence**: a sidecar is only extended or updated. A feed that is
+  empty or broken removes nothing; only verification can turn a record `inactive`.
+- **Verification** (`scripts/verify-spontaneous-channels.mjs`), one request at a time at
+  a low rate. A page rendered with JavaScript or behind a login cannot confirm
+  anything, so the outcome has four values: `ok` (https 200, host still allowed after
+  the redirects, the page talks about spontaneous applications -> `active`, evidence
+  `page`); `inconclusive` (200 without the mention, 401/403: `active` with evidence
+  `feed` only if the crawler read the entry from the employer's feed at most 21 days
+  ago (`lastSeenAt`), otherwise `pending`, never published and never counted as a
+  failure); `failed` (only true negative proof: 404/410 and other 4xx except
+  401/403/429, a redirect outside the allowed hosts or to the domain home, a page that
+  says the offer is closed; two = `inactive`); `transient` (network, 429, 5xx: not
+  counted, retried after 24 h). A page-confirmed channel is rechecked every 30 days, a
+  feed-only one every 7.
+- **`lastSeenAt`** is set when the crawler reads the entry from the feed and rewritten
+  only if the stored value is older than 7 days. An entry that `mergeAndDeduplicate`
+  drops from the stored slice without the feed carrying it this run still becomes a
+  channel (`pending`) with `lastSeenAt` empty.
+- **One record per employer**: the most generic title wins (then the smallest URL); an
+  existing record keeps its link, so a feed that alternates role titles never rewrites
+  the file.
+- **Publication**: the same script rebuilds `data/spontaneous-channels.json`, one
+  compact record per employer, `active` only, with `evidence` (`page`|`feed`) and
+  `lastSeenAt` so the site can decide; no generation timestamp.
+- **Standard pipeline** (`runStandardCrawlerPipeline`, `crawler-template.mjs`): the
+  spontaneous entries of a feed that is merged with `mergePreserveLocaleData` are diverted
+  by `divertSpontaneousJobs()` (same module, same `recordSpontaneousJob()` as
+  `mergeAndDeduplicate`). The point is AFTER the merge and BEFORE the first write of the
+  data: `counts.parsed`/`discovered`, the authoritative snapshots and the completeness
+  proofs see the feed as it is. `seenInFeed` is true only for entries the feed of this run
+  carried; a stored row kept by the miss grace is a channel with `lastSeenAt` empty.
+  - A feed made only of spontaneous entries is a successful run with zero vacancies: no
+    `no-jobs-parsed` abort, no localization, `failWhenNoJobs` off, the other stored ads keep
+    the usual miss grace. The summary carries `spontaneousChannels: N` (employers noted
+    this run), only when at least one entry was diverted.
+  - Shrink guard: unchanged. The removed stored rows that are spontaneous AND registered
+    in the channel get their own proof (`reason: spontaneous-application-channel`,
+    `definitive`) through `housekeepingProof`, with `verifyUnprovenHousekeeping: true`, so
+    a real drop in the same run is still probed at the source as before.
+  - Early exits (fetch failed, no jobs parsed, thin source, rewrite of stored rows) happen
+    before the divert point: a stored spontaneous row stays in the slice until a
+    successful round. The removed URLs follow the path of an expired ad (expired archive),
+    no redirect is invented.
+  - An attribution repair (`projectArchiveRow`) is not diverted: it has its own projected
+    archive and proof.
+- **Runners that write the slice themselves** (the ~120 bespoke `update-*-jobs.mjs` that
+  call `writeJobsCrawlerSlice` / `writeJobsCrawlerSliceVerified` without
+  `mergeAndDeduplicate` or `runStandardCrawlerPipeline`): the writer applies the same
+  `divertSpontaneousJobs()` on entrance, so no runner has to be touched and a spontaneous
+  title is never persisted as a vacancy, whoever writes the slice. A caller's array is not
+  modified, and with no spontaneous title in the input nothing changes: a slice already
+  diverted upstream is not annotated twice.
+  - `seenInFeed`: with a declared `observedJobs` only the rows of that fetch count; without
+    it a row in grace (`crawlerMissStreak > 0`) was not seen by this run, every other row
+    was (same convention as the `crawledAt` heartbeat).
+  - Shrink guard: thresholds unchanged. The removed stored rows that are spontaneous AND
+    registered in the channel get the same `spontaneous-application-channel` proof. The
+    direct function accepts a shrink only when that proof names EVERY removed row (a slice
+    that held only spontaneous entries ends with zero vacancies and is a successful round);
+    otherwise it refuses as before and attaches the proof to `err.shrinkGuard`, so the
+    `Verified` wrapper merges it with the caller's own proof and probes the remaining
+    removals at the source (a real drop in the same round is not covered).
+  - Not diverted: an attribution repair (`projectArchiveRow`) and the paid publisher ads
+    (`build-publisher-jobs.mjs` passes `divertSpontaneous: false`: they are the
+    advertiser's listing, not a crawl). The repair-from-source script
+    `regen-parser-fix-slices.mjs` (bitfinex, cseb) fetches the feed like a runner and takes
+    the default.
+- **Delivery contract**: `git-commit-data.sh` commits only the crawler's own sidecar
+  (`JOBS_SLICE_FILE`), `crawler-runner-closure.mjs` downloads it for the group
+  members, and the shadow output of `crawler-entry.sh` collects it. The assembly
+  never reads it (excluded in `assemble-jobs-cache-key-coverage.test.ts`).
 
 ## Anti-Shrink Guard — Refusal and Evidence-Based Acceptance
 

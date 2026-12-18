@@ -24,7 +24,8 @@ const firebaseMocks = vi.hoisted(() => ({
 
 vi.mock('@/services/firebase', () => firebaseMocks);
 
-import SumUpPaymentWidget from '@/components/community/SumUpPaymentWidget';
+import SumUpPaymentWidget, { SumUpPaymentSheet } from '@/components/community/SumUpPaymentWidget';
+import AssistedApplicationCardPanel from '@/components/community/AssistedApplicationCardPanel';
 
 const mount = vi.fn((_options: {
   onResponse: (type: string, body: unknown) => void;
@@ -63,6 +64,7 @@ describe('SumUpPaymentWidget', () => {
 
     expect(screen.getByRole('dialog')).toHaveAttribute('aria-busy', 'true');
     expect(screen.getByText('Pagamento unico · nessun abbonamento')).toBeInTheDocument();
+    expect(screen.queryByTestId('assisted-application-payment-options')).not.toBeInTheDocument();
     expect(screen.getByText(/2,99/)).toBeInTheDocument();
     expect(screen.getByTestId('sumup-payment-widget-close')).toHaveAccessibleName('Chiudi');
 
@@ -77,6 +79,34 @@ describe('SumUpPaymentWidget', () => {
 
     act(() => mount.mock.calls[0][0].onLoad?.());
     expect(screen.getByRole('dialog')).toHaveAttribute('aria-busy', 'false');
+  });
+
+  it('keeps the separate sheet header and mounts the registration checkout in the card panel', async () => {
+    const onClose = vi.fn();
+    const cardProps = { locale: 'it' as const, onClose, onError: vi.fn(), onResponse: vi.fn() };
+    const sheet = (option: 'now' | 'on_submission', checkoutId: string | null) => (
+      <SumUpPaymentSheet onClose={onClose}>
+        <AssistedApplicationCardPanel {...cardProps} option={option} checkoutId={checkoutId} />
+      </SumUpPaymentSheet>
+    );
+    const view = render(sheet('now', 'checkout-now'));
+    const dialog = screen.getByRole('dialog', { name: 'Vuoi delegare questa candidatura?' });
+    expect(dialog).not.toHaveTextContent('Pagamento unico · nessun abbonamento');
+    await act(async () => {});
+    expect(mount).toHaveBeenLastCalledWith(expect.objectContaining({ checkoutId: 'checkout-now', amount: '2.99' }));
+
+    view.rerender(sheet('on_submission', null));
+    expect(screen.getByTestId('assisted-application-card-panel')).toHaveAttribute('data-option', 'on_submission');
+    expect(mount).toHaveBeenCalledTimes(1);
+
+    view.rerender(sheet('on_submission', 'checkout-registration'));
+    await act(async () => {});
+    expect(screen.getByRole('dialog')).toBe(dialog);
+    expect(mount).toHaveBeenLastCalledWith(expect.objectContaining({
+      checkoutId: 'checkout-registration',
+      amount: '0.00',
+      implicitCardConsent: true,
+    }));
   });
 
   it('supports a different checkout amount and title for the concierge service', async () => {
@@ -95,6 +125,10 @@ describe('SumUpPaymentWidget', () => {
 
   it('passes the Google Pay merchant configuration when Remote Config provides it', async () => {
     firebaseMocks.getConfigValue.mockResolvedValue('merchant-123');
+    // The offer starts the key read ahead (preload); the form does not wait for a read that is still pending.
+    const { preloadSumUpPaymentWidgetResources } = await import('@/services/sumUpPaymentWidgetResources');
+    preloadSumUpPaymentWidgetResources();
+    await act(async () => {});
 
     renderWidget();
 

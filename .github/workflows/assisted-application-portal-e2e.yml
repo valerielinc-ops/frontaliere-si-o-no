@@ -21,6 +21,7 @@ on:
           - agent-birth-date
           - diagnostics
           - registration-retry
+          - adecco-terms-unknown
         default: all
       probe_nopecha_free:
         description: 'Diagnose anonymous Token API availability (key normally required; public demo only)'

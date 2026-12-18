@@ -1,4 +1,5 @@
 import { addressContextContract } from '../../../functions/src/lib/addressContextContract.js';
+import { SPONTANEOUS_APPLICATION_KIND, isSpontaneousOrder } from '../../../functions/src/lib/spontaneousApplication.js';
 /**
  * Submit mode of the assisted-application agent (GitHub Actions).
  *
@@ -627,7 +628,7 @@ export async function submitApplication(ctx) {
     });
     // What the follow-ups (7 and 14 days) need and the record of what left; agent.mjs
     // stores them, they never reach the automation event.
-    return { type: 'submit_succeeded', channel: 'email', ...(receiptId ? { receiptId } : {}), followup: { to, subject: payload.subject, messageId: threadMessageId, sentAt: nowMs }, sent: sentRecord };
+    return { type: 'submit_succeeded', channel: 'email', ...(receiptId ? { receiptId } : {}), followup: { to, subject: payload.subject, messageId: threadMessageId, requestedMessageId: messageId, sentAt: nowMs }, sent: sentRecord };
   }
 
   // Portal, wave 1 (no account): the runner fills and submits; CAPTCHA, login
@@ -776,6 +777,8 @@ export async function submitApplication(ctx) {
         // The pages the posting itself names as its way to apply: a generic employer form there (with a position
         // field) is this posting's form (stages.mjs isDesignatedGenericApplicationForm).
         declaredApplyUrls: [...new Set([channel.applyUrl, draft.job?.applyUrl].filter((url) => typeof url === 'string' && url))],
+        // A spontaneous application: the portal checks open the talent pool / unsolicited form for it alone.
+        ...(isSpontaneousOrder(order) ? { applicationKind: SPONTANEOUS_APPLICATION_KIND } : {}),
       };
       let { event, evidence } = await (ctx.portalRunner || submitViaPortal)({
         applyUrl,
@@ -785,6 +788,7 @@ export async function submitApplication(ctx) {
         // The form must be this posting's; Valerie's retry, after she looked at it, goes on.
         // `organization`: the employer as the posting's own data names it (posting-liveness.mjs), next to the order's name for it.
         job: portalJob,
+        decisionRef: orderId,
         skipPostingCheck: submitFlow.dispatch?.reason === 'owner_retry',
         language: draft.language,
         candidateLocale: draft.candidateLocale || order.locale || 'it',
@@ -798,6 +802,7 @@ export async function submitApplication(ctx) {
         files,
         codex: ctx.codex,
         accounts: ctx.accounts || null,
+        planReuse: ctx.planReuse || null,
         // What each portal taught earlier confirmed submissions (knowledge.mjs).
         knowledge: ctx.knowledge || null,
         log,

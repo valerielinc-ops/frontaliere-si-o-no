@@ -1903,7 +1903,9 @@
       "help-seller-food-non-food-otto-s-ag-brunnen",
       "help-seller-in-food-non-food-otto-s-ag-brunnen",
       "aide-vendeur-alimentation-non-alimentation-otto-s-ag-brunnen",
-      "vendeur-d-aide-dans-la-nourriture-non-alimentaire-otto-s-ag-brunnen"
+      "vendeur-d-aide-dans-la-nourriture-non-alimentaire-otto-s-ag-brunnen",
+      "temporary-sales-assistant-food-non-food-otto-s-ag-brunnen",
+      "aushilfe-verkaufer-in-food-non-food-ottos-brunnen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1917,8 +1919,7 @@
         "aushilfe-verkaufer-in-food-non-food-ottos-brunnen",
         "help-seller-food-non-food-otto-s-ag-brunnen",
         "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-d2cfa026",
-        "help-seller-in-food-non-food-otto-s-ag-brunnen",
-        "temporary-sales-assistant-food-non-food-otto-s-ag-brunnen-326ff6db"
+        "help-seller-in-food-non-food-otto-s-ag-brunnen"
       ],
       "fr": [
         "aushilfe-verkaufer-in-food-non-food-ottos-brunnen",
@@ -1929,7 +1930,6 @@
       ],
       "de": [
         "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-d2cfa026",
-        "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-0ddac447",
         "temporary-sales-assistant-food-non-food-otto-s-ag-brunnen"
       ]
     },
@@ -5016,7 +5016,8 @@
       "sports-auxiliary-seller-m-f-otto-s-ag-delemont",
       "sporthilfsverkaufer-m-w-otto-s-ag-delemont",
       "vendeur-auxiliaire-sport-h-f-ottos-delemont",
-      "vendeur-auxiliaire-sport-m-w-d-otto-s-ag-delemont"
+      "vendeur-auxiliaire-sport-m-w-d-otto-s-ag-delemont",
+      "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -5039,8 +5040,7 @@
         "sporthilfsverkaufer-m-w-otto-s-ag-delemont"
       ],
       "fr": [
-        "vendeur-auxiliaire-sport-h-f-ottos-delemont",
-        "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens-51e88a16"
+        "vendeur-auxiliaire-sport-h-f-ottos-delemont"
       ]
     },
     "postalCode": "1026",
@@ -14165,7 +14165,10 @@
     "sector": "Commercio al Dettaglio",
     "expiredAt": "2026-10-14T09:42:45.373Z",
     "previousSlugs": [
-      "verkaufsmitarbeiter-in-food-non-food-ottos-wettingen"
+      "verkaufsmitarbeiter-in-food-non-food-ottos-wettingen",
+      "addetto-a-alle-vendite-food-non-food-otto-s-ag-wettingen",
+      "sales-associate-food-non-food-otto-s-ag-wettingen",
+      "collaborateur-rice-de-vente-alimentaire-non-alimentaire-otto-s-ag-wettingen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -14592,7 +14595,10 @@
     "sector": "Commercio al Dettaglio",
     "expiredAt": "2026-10-14T09:42:45.372Z",
     "previousSlugs": [
-      "aushilfe-verkaufer-in-food-non-food-ottos-oberengstringen"
+      "aushilfe-verkaufer-in-food-non-food-ottos-oberengstringen",
+      "addetto-a-alle-vendite-di-supporto-food-non-food-otto-s-ag-oberengstringen",
+      "temporary-sales-assistant-food-non-food-otto-s-ag-oberengstringen",
+      "vendeur-euse-auxiliaire-food-non-food-otto-s-ag-oberengstringen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -17529,7 +17535,10 @@
     "expiredAt": "2026-10-14T09:42:45.370Z",
     "previousSlugs": [
       "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-wettingen",
-      "verkaufsmitarbeiter-in-textil-sport-ottos-wettingen"
+      "verkaufsmitarbeiter-in-textil-sport-ottos-wettingen",
+      "addetto-a-alle-vendite-tessile-sport-otto-s-ag-wettingen",
+      "sales-associate-textiles-sports-otto-s-ag-wettingen",
+      "employe-e-de-vente-textile-sport-otto-s-ag-wettingen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -22497,15 +22506,27 @@
     "expiredAt": "2026-10-14T09:42:45.367Z",
     "previousSlugs": [
       "cashier-in-otto-s-ag-altstatten",
-      "kassierer-in-ottos-altstatten"
+      "kassierer-in-ottos-altstatten",
+      "cassiere-a-otto-s-ag-altstatten",
+      "cashier-otto-s-ag-altstatten",
+      "caissier-ere-otto-s-ag-altstatten"
     ],
     "previousSlugsByLocale": {
       "it": [
         "cashier-in-otto-s-ag-altstatten",
-        "kassierer-in-ottos-altstatten"
+        "kassierer-in-ottos-altstatten",
+        "cassiere-a-otto-s-ag-altstatten",
+        "cashiers-otto-s-ag-altstatten",
+        "caissier-otto-s-ag-altstatten"
       ],
       "en": [
-        "cashier-in-otto-s-ag-altstatten"
+        "cashier-in-otto-s-ag-altstatten",
+        "cashier-otto-s-ag-altstatten",
+        "kassierer-in-ottos-altstatten"
+      ],
+      "fr": [
+        "caissier-ere-otto-s-ag-altstatten",
+        "kassierer-in-ottos-altstatten"
       ]
     },
     "postalCode": "9450",
@@ -22531,10 +22552,19 @@
     "previousSlugCantonByLocale": {
       "it": {
         "cashier-in-otto-s-ag-altstatten": "SG",
-        "kassierer-in-ottos-altstatten": "SG"
+        "kassierer-in-ottos-altstatten": "SG",
+        "cassiere-a-otto-s-ag-altstatten": "SG",
+        "cashiers-otto-s-ag-altstatten": "SG",
+        "caissier-otto-s-ag-altstatten": "SG"
       },
       "en": {
-        "cashier-in-otto-s-ag-altstatten": "SG"
+        "cashier-in-otto-s-ag-altstatten": "SG",
+        "cashier-otto-s-ag-altstatten": "SG",
+        "kassierer-in-ottos-altstatten": "SG"
+      },
+      "fr": {
+        "caissier-ere-otto-s-ag-altstatten": "SG",
+        "kassierer-in-ottos-altstatten": "SG"
       }
     }
   },
@@ -28127,7 +28157,10 @@
     "expiredAt": "2026-08-25T22:04:35.400Z",
     "previousSlugs": [
       "verkaufsmitarbeiter-in-food-non-food-ottos-frauenfeld",
-      "venditori-food-non-food-otto-s-ag-frauenfeld"
+      "venditori-food-non-food-otto-s-ag-frauenfeld",
+      "addetto-a-alle-vendite-food-non-food-otto-s-ag-frauenfeld",
+      "food-non-food-sales-associate-otto-s-ag-frauenfeld",
+      "collaborateur-commercial-in-food-non-food-otto-s-ag-frauenfeld"
     ],
     "previousSlugsByLocale": {
       "it": [

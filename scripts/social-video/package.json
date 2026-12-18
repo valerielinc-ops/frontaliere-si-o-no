@@ -1,0 +1,14 @@
+{
+  "name": "frontaliere-social-video",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Isolated toolchain for the social explainer videos (HyperFrames). Installed only by the social workflow: npm ci --prefix scripts/social-video",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "hyperframes": "0.10.46",
+    "onnxruntime-node": "1.31.1"
+  }
+}

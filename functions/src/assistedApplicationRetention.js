@@ -10,8 +10,11 @@
 import { FieldValue, getFirestore, Timestamp } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
 import { ASSISTED_APPLICATIONS_COLLECTION, FOLLOWUP_DOC_ID, PORTAL_ACCOUNTS_DOC_ID } from './assistedApplicationConstants.js';
+import { PLAN_REUSE_DOC_ID } from './assistedApplicationPlanReuse.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
 import { SUBMISSION_DOC_ID } from './assistedApplicationSubmissionGuard.js';
+import { CONTACTS_DOC_ID } from './applicationContactsStore.js';
+import { chargeIsOpen, closeUnsentCharge, purgePaymentSecrets } from './assistedApplicationSubmissionCharge.js';
 
 export const ASSISTED_APPLICATION_RETENTION_DAYS = 90;
 
@@ -113,7 +116,8 @@ async function candidateDocs(collection, field, cutoff) {
  * The automated flow (assistedApplicationAutomation.js) adds more personal
  * data next to the CV: generated cover letters and encrypted run evidence in
  * the order's Storage folder, the AI draft (profile, CV text) and the flow
- * (answers, feedback) in private subcollections, and the opens and clicks of
+ * (answers, feedback) and the people proposed as contacts («Chi contattare in azienda», third parties' public
+ * data) in private subcollections, and the opens and clicks of
  * the candidate's e-mails (assistedApplicationEmailEvents.js). They share the
  * CV's retention: the whole order folder and those documents go with it.
  */
@@ -122,7 +126,7 @@ async function purgeAutomationData(bucket, orderRef, orderId, db, order, nowMs) 
     await bucket.deleteFiles({ prefix: `${ASSISTED_STORAGE_PREFIX}${orderId}/` });
   }
   if (typeof orderRef?.collection !== 'function') return;
-  for (const [collection, id] of [['ai_drafts', 'current'], ['automation', 'flow'], ['automation', SUBMISSION_DOC_ID], ['automation', 'portal_verification'], ['automation', 'intake'], ['automation', PORTAL_ACCOUNTS_DOC_ID], ['automation', FOLLOWUP_DOC_ID]]) {
+  for (const [collection, id] of [['ai_drafts', 'current'], ['automation', 'flow'], ['automation', SUBMISSION_DOC_ID], ['automation', 'portal_verification'], ['automation', 'intake'], ['automation', PORTAL_ACCOUNTS_DOC_ID], ['automation', FOLLOWUP_DOC_ID], ['automation', PLAN_REUSE_DOC_ID], ['automation', CONTACTS_DOC_ID]]) {
     await orderRef.collection(collection).doc(id).delete();
   }
   for (const name of ['automation_events', 'inbox', 'email_events', 'candidate_replies']) {
@@ -132,6 +136,9 @@ async function purgeAutomationData(bucket, orderRef, orderId, db, order, nowMs) 
   // This copy follows the source order's consent and retention window as well.
   const { purgeCandidateAnswerEvidence } = await import('./assistedApplicationAnswerEvidence.js');
   await purgeCandidateAnswerEvidence({ db, userId: order.userId, orderId, nowMs });
+  // The remembered free-text answers confirmed on this order follow it as well (never what a newer order confirmed).
+  const { purgeAnswerMemoryForOrder } = await import('./assistedApplicationAnswerMemory.js');
+  await purgeAnswerMemoryForOrder({ db, userId: order.userId, orderId });
 }
 
 /**
@@ -181,6 +188,21 @@ export async function purgeExpiredAssistedApplicationFiles(
       continue;
     }
 
+    // «Paga dopo»: while a charge of a SENT order is due, running or uncertain, the order (and its card) is kept.
+    // An order that was never sent past the retention term owes nothing: the charge is closed (card off) and the
+    // purge goes on. A charge running or of unknown outcome is never closed here (closeUnsentCharge says no).
+    if (chargeIsOpen(order)) {
+      let closed = false;
+      if (order.submissionStatus !== 'submitted') {
+        try {
+          closed = await closeUnsentCharge({ db: firestore, orderId: snapshot.id, reason: 'retention_expired', nowMs });
+        } catch (error) {
+          console.error('[purgeExpiredAssistedApplicationFiles] charge close failed', snapshot.id, error?.name, error?.status ?? '');
+        }
+      }
+      if (!closed) { skipped += 1; continue; }
+    }
+
     try {
       // The transaction fences answer-ledger writers before this run deletes
       // the ledger. If a later step fails, the persisted marker lets the next
@@ -199,9 +221,12 @@ export async function purgeExpiredAssistedApplicationFiles(
         await bucket.file(key).delete({ ignoreNotFound: true });
       }
       await purgeAutomationData(bucket, snapshot.ref, snapshot.id, firestore, currentOrder, nowMs);
+      // The card token and SumUp customer go with the order: card switched off first, a failure retries next run.
+      const secrets = await purgePaymentSecrets({ db: firestore, orderId: snapshot.id, nowMs });
+      if (secrets.reason === 'card_still_on' || secrets.reason === 'charge_open') throw new Error(`payment_secrets_${secrets.reason}`);
       if (currentOrder.candidateAlias?.address) {
         const { removeOrderAlias } = await import('./assistedApplicationAlias.js');
-        await removeOrderAlias({ db: firestore, order: currentOrder });
+        await removeOrderAlias({ db: firestore, order: currentOrder, orderId: snapshot.id, bucket, nowMs });
       }
       await snapshot.ref.set({
         cvStorageKey: null,
@@ -212,6 +237,8 @@ export async function purgeExpiredAssistedApplicationFiles(
         followupDueAt: null,
         interviewPrep: null,
         candidateAlias: null,
+        // What we sent the employer (assistedApplicationOutboundMail.js).
+        outboundMail: null,
         emailEngagement: null,
         employerResponse: null,
         employerReplies: 0,
@@ -219,6 +246,8 @@ export async function purgeExpiredAssistedApplicationFiles(
         lastEmployerReplyCategory: null,
         // Start date, workload and languages the candidate stated by e-mail (assistedApplicationCandidateReply.js).
         candidateStatements: null,
+        // The links given with the CV (lib/candidateLinks.js) go with it.
+        candidateLinks: null,
         retentionPurgingAt: null,
         retentionPurgedAt: FieldValue.serverTimestamp(),
         updatedAt: FieldValue.serverTimestamp(),
@@ -232,6 +261,14 @@ export async function purgeExpiredAssistedApplicationFiles(
         error instanceof Error ? error.message : String(error),
       );
     }
+  }
+
+  // Messages of a candidate's own address still waiting for an order (assistedApplicationUnmatchedInbox.js).
+  try {
+    const { purgeExpiredUnmatched } = await import('./assistedApplicationUnmatchedInbox.js');
+    await purgeExpiredUnmatched({ db: firestore, bucket, nowMs });
+  } catch (error) {
+    console.error('[purgeExpiredAssistedApplicationFiles] unmatched queue', error instanceof Error ? error.message : String(error));
   }
 
   return { purged, skipped, failed };

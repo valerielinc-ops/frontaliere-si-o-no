@@ -3,7 +3,9 @@ name: Social robot e2e
 # The Instagram/TikTok web flows of the social robot (scripts/social-robot/) on
 # LOCAL look-alike pages: dry run up to the publish button, publish only with
 # the platform's confirmation, login wall, challenge, a press without
-# confirmation, and one whole robot run through a persistent profile. No
+# confirmation, the Instagram Story of a video on look-alike Meta Business Suite
+# pages (scripts/social-robot/story-e2e.mjs), and one whole robot run through a
+# persistent profile. No
 # account, no network, no secret. vitest cannot cover it: tests.yml has no
 # browser (same split as assisted-application-portal-e2e.yml).
 on:
@@ -12,6 +14,7 @@ on:
     paths:
       - 'scripts/social-robot/**'
       - 'scripts/lib/social-publish-queue.mjs'
+      - 'scripts/lib/social-explainer-publish.mjs'
       - '.github/workflows/social-robot-e2e.yml'
 
 concurrency:

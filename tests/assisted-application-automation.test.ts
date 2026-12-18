@@ -736,6 +736,16 @@ describe('closed ad refund', () => {
     expect(store.read(ORDER_PATH)).toMatchObject({ automationRefundDueAt: null, automationRefund: { status: 'refunded' } });
   });
 
+  it('closes the automatic refund of a card-registered order quietly: nothing was charged, no «refunded» e-mail, no alarm', async () => {
+    const sendNotification = vi.fn(async (args: any) => ({ ok: true, key: args.key }));
+    const issueRefund = vi.fn(async () => ({ status: 200, body: { ok: true, nothingToRefund: true } }));
+    const effect = { type: 'refund', reason: 'posting_closed', notify: 'candidate_posting_closed' };
+    const result: any = await runAutomationEffect({ db: store.db, orderId: ORDER, effect, flow: { round: 1 }, nowMs: T0 }, { issueRefund, sendNotification });
+    expect(result).toMatchObject({ ok: true, skipped: 'nothing_to_refund' });
+    expect(sendNotification).not.toHaveBeenCalled();
+    expect(store.read(ORDER_PATH)).toMatchObject({ automationRefundDueAt: null, automationRefund: { status: 'not_charged' } });
+  });
+
   it('alerts the owner at once when the refund is refused for good', async () => {
     const sent: string[] = [];
     const sendNotification = vi.fn(async (args: any) => { sent.push(args.key); return { ok: true }; });

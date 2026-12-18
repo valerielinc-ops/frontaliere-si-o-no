@@ -1,5 +1,503 @@
 [
   {
+    "id": "emmi-ccd5a62250ed",
+    "slug": "data-ingegnere-emmi-ostermundigen-bern",
+    "title": "Data Engineer",
+    "titleByLocale": {
+      "it": "Data Ingegnere",
+      "en": "Data Engineer",
+      "de": "Data Engineer",
+      "fr": "Data Ingénieur"
+    },
+    "company": "Emmi",
+    "companyKey": "emmi",
+    "location": "Ostermundigen, Bern",
+    "canton": "BE",
+    "addressLocality": "Ostermundigen",
+    "descriptionByLocale": {
+      "it": "Si ottiene i dati di flusso e tenere traccia di strutture di dati complesse? In qualità di ingegnere dei dati, continuerai a sviluppare la nostra piattaforma dati, collegare i sistemi e garantire flussi di dati stabili e affidabili. Questo pone la base tecnica in modo che Emmi possa sfruttare pienamente il potenziale dei suoi dati.\n\nPuoi farlo.\n\n• 🚀 Continuerai a sviluppare la nostra piattaforma di dati e a costruire linee e interfacce ETL affidabili con dbt, Fabric e Azure DevOps.\n\n• 🧩 Porti la struttura ai nostri dati e sviluppi modelli di data warehouse che creino una base forte per le decisioni di analisi e basate sui dati.\n\n• Felicità Comprendi i requisiti dei nostri dipartimenti e li trasformi in soluzioni di dati intelligenti e tecnicamente sostenibili.\n\n• 🔎 Tenere d'occhio la nostra piattaforma di analisi dei dati, analizzare gli errori e lavorare con il team per garantire che i nostri flussi di dati siano stabili.\n\n• ✅ Con test e documentazione pulita, assicura la qualità delle nostre interfacce, integrazioni e elaborazione dei dati.\n\nPerché hai successo?\n\n• 🎓 Hai completato la formazione in informatica aziendale / digital business, amministrazione aziendale, informatica o simili.\n\n• 📊 Hai una buona comprensione di ETL, modellazione dati, BI e qualità dei dati.\n\n• 🥇 Hai una grande passione e affinità per i dati e vedi il potenziale per Emmi come un processore internazionale del latte.\n\n• 💬 Puoi facilmente comunicare su Detsch e sentirti a tuo agio in una conversazione in inglese.\n\n• 🙌🏼 Sei un giocatore di squadra: in e godere di lavorare con persone diverse.\n\nQuesto è ciò che vi offriamo\n\n• Attraente fondo pensionistico con piani di risparmio flessibili: La nostra fondazione pensione Emmi paga l'interesse per il vostro saldo di pensione al di sopra del minimo legale. Il vostro contributo si basa sul vostro stipendio annuale – senza deduzione di coordinamento. Scegliere tra piano di risparmio standard o più con 1% maggiori contributi di risparmio.\n\n• Home Office: Con noi puoi spendere in modo flessibile fino al 40% del tuo tempo di lavoro (in una posizione al 100%) nell'ufficio di casa, per cui ti supportiamo come datore di lavoro con le attrezzature tecniche per il tuo ufficio.\n\n• Ulteriori opportunità di formazione e sviluppo: Emmi si concentra sull'ulteriore sviluppo dei nostri dipendenti: Offriamo programmi di talento, supporto formazione e formazione ulteriore e promuovere tutte le competenze per la vostra crescita professionale. Scopri di più sulle nostre offerte di sviluppo qui.\n\n• Focus sulla vostra salute: Offriamo la gestione della salute professionale, misure preventive e consulenza sociale gratuita dal nostro partner Proitera per le preoccupazioni professionali e private.\n\n• Sabbatical & Holiday Shopping: Regalati vacanze non pagate o prolunga il tuo diritto di vacanza fino a due settimane aggiuntive.\n\n• Modelli di tempo di lavoro flessibili: Offriamo vari modelli di tempo di lavoro, come flessibilità o ore di lavoro affidabili, al fine di soddisfare le esigenze personali e desideri dei nostri dipendenti.\n\nMaggiori informazioni sui benefici",
+      "en": "You get data to flow and keep track of complex data structures? As a data engineer, you will continue to develop our data platform, connect systems and ensure stable and reliable data flows. This lays the technical foundation so that Emmi can fully exploit the potential of his data.\n\nYou can do that.\n\n• 🚀 You will continue to develop our data platform and build reliable ETL pipelines and interfaces with dbt, Fabric and Azure DevOps.\n\n• 🧩 You bring structure to our data and develop data warehouse models that create a strong basis for analytics and data-based decisions.\n\n• Happiness You understand the requirements of our departments and turn them into clever and technically sustainable data solutions.\n\n• 🔎 You keep an eye on our data analytics platform, analyze errors and work with the team to ensure that our data flows are stable.\n\n• ✅ With tests and clean documentation, you ensure the quality of our interfaces, integrations and data processing.\n\nWhy do you succeed?\n\n• 🎓 You have completed training in business informatics / digital business, business administration, computer science or similar.\n\n• 📊 You have a good understanding of ETL, data modeling, BI and data quality.\n\n• 🥇 You have a great passion and affinity for data and see the potential for Emmi as an international milk processor.\n\n• 💬 You can easily communicate on Detsch and feel comfortable in a conversation in English.\n\n• 🙌🏼 You are a:e team player:in and enjoy working with different people.\n\nThis is what we offer you\n\n• Attractive pension fund with flexible savings plans: Our Emmi pension foundation pays interest on your retirement balance above the legal minimum. Your contribution is based on your annual salary – without coordination deduction. Choose between standard or plus savings plan with 1% higher savings contributions.\n\n• Home Office: With us you can flexibly spend up to 40% of your working time (at a 100% position) in the home office, whereby we support you as an employer with the technical equipment for your home office.\n\n• Further education and development opportunities: Emmi focuses on the further development of our employees: We offer talent programs, support training and further education and promote all skills for your professional growth. Find out more about our development offers here.\n\n• Focus on your health: We offer occupational health management, preventive measures and free social advice from our partner Proitera for professional and private concerns.\n\n• Sabbatical & Holiday Shopping: Give yourself unpaid holidays or extend your holiday entitlement by up to two additional weeks.\n\n• Flexible working time models: We offer various working time models, such as flexibilities or trusted working hours, in order to meet the personal needs and wishes of our employees.\n\nLearn more about benefits",
+      "de": "Du bringst Daten zum Fliessen und behältst auch bei komplexen Datenstrukturen den Überblick? Als Data Engineer entwickelst du unsere Datenplattform weiter, verbindest Systeme und sorgst für stabile und zuverlässige Datenflüsse. Damit legst du die technische Basis, damit Emmi das Potenzial seiner Daten voll ausschöpfen kann.\n\nDas kannst du bewirken\n\n• 🚀 Du entwickelst unsere Datenplattform weiter und baust zuverlässige ETL-Pipelines und Schnittstellen mit dbt, Fabric und Azure DevOps.\n\n• 🧩 Du bringst Struktur in unsere Daten und entwickelst Data Warehouse Modelle, die eine starke Basis für Analytics und datenbasierte Entscheidungen schaffen.\n\n• 💡 Du verstehst die Anforderungen unserer Fachbereiche und machst daraus clevere und technisch nachhaltige Datenlösungen.\n\n• 🔎 Du behältst unsere Data-Analytics-Plattform im Blick, analysierst Fehler und sorgst gemeinsam mit dem Team dafür, dass unsere Datenflüsse stabil funktionieren.\n\n• ✅ Du sicherst mit Tests und sauberer Dokumentation die Qualität unserer Schnittstellen, Integrationen und Datenverarbeitung.\n\nWeshalb dir das gelingt\n\n• 🎓 Du hast eine abgeschlossene Ausbildung im Bereich Wirtschaftsinformatik / Digital Business, BWL, Informatik oder ähnlich.\n\n• 📊 Du hast ein gutes Verständnis von ETL, Datenmodellierung, BI sowie Datenqualität.\n\n• 🥇 Du hast eine grosse Leidenschaft und Affinität für Daten und siehst das Potential für die Emmi als internationale Milchverarbeiterin.\n\n• 💬 Du kannst dich problemlos auf Deutsch verständigen und fühlst dich in einer Unterhaltung auf Englisch wohl.\n\n• 🙌🏼 Du bist ein:e Teamplayer:in und freust dich über die Zusammenarbeit mit unterschiedlichen Menschen.\n\nDas bieten wir dir\n\n• Attraktive Pensionskasse mit flexiblen Sparplänen: Unsere Emmi Vorsorgestiftung verzinst dein Altersguthaben über dem gesetzlichen Minimum. Dein Beitrag basiert auf deinem Jahresgehalt – ohne Koordinationsabzug. Wähle zwischen Standard- oder Plus-Sparplan mit 1 % höheren Sparbeiträgen.\n\n• Home Office: Bei uns kannst du bis zu 40 % deiner Arbeitszeit (bei einer 100-%-Stelle) flexibel im Homeoffice verbringen, wobei wir dich als Arbeitgeberin bei der technischen Ausstattung für dein Homeoffice unterstützen.\n\n• Weiterbildung & Entwicklungsmöglichkeiten: Bei Emmi steht die Weiterentwicklung unserer Mitarbeitenden im Vordergrund: Wir bieten Talentprogramme, unterstützen Aus- und Weiterbildungen und fördern alle Kompetenzen für dein berufliches Wachstum. Erfahre hier mehr über unsere Entwicklungsangebote.\n\n• Deine Gesundheit im Fokus: Wir bieten betriebliches Gesundheitsmanagement, präventive Massnahmen und kostenlose Sozialberatung durch unseren Partner Proitera für berufliche und private Anliegen.\n\n• Sabbatical & Ferieneinkauf: Gönne dir unbezahlte Ferien oder erweitere deinen Ferienanspruch um bis zu zwei zusätzliche Wochen.\n\n• Flexible Arbeitszeitmodelle: Wir bieten verschiedene Arbeitszeitmodelle wie Gleit- oder Vertrauensarbeitszeit, um den persönlichen Bedürfnissen und Wünschen unserer Mitarbeitenden gerecht zu werden.\n\nMehr über Benefits erfahren",
+      "fr": "Vous obtenez des données pour circuler et garder une trace des structures de données complexes? En tant qu'ingénieur de données, vous continuerez à développer notre plateforme de données, à connecter les systèmes et à assurer un flux de données stable et fiable. Cela jette les bases techniques pour qu'Emmi puisse exploiter pleinement le potentiel de ses données.\n\nTu peux le faire.\n\n• Vous continuerez à développer notre plate-forme de données et construire des pipelines et interfaces ETL fiables avec dbt, Fabric et Azure DevOps.\n\n• Vous apportez une structure à nos données et développez des modèles d'entrepôt de données qui créent une base solide pour l'analyse et les décisions basées sur les données.\n\n• Le bonheur Vous comprenez les exigences de nos départements et les transformez en solutions de données intelligentes et techniquement durables.\n\n• Vous surveillez notre plateforme d'analyse des données, analysez les erreurs et travaillez avec l'équipe pour s'assurer que nos flux de données sont stables.\n\n• Avec des tests et une documentation propre, vous assurez la qualité de nos interfaces, intégrations et traitement de données.\n\nPourquoi tu réussis ?\n\n• Vous avez suivi une formation en informatique des affaires / affaires numériques, administration des affaires, informatique ou similaire.\n\n• Vous avez une bonne compréhension de ETL, la modélisation des données, BI et la qualité des données.\n\n• Vous avez une grande passion et affinité pour les données et voyez le potentiel d'Emmi comme un processeur de lait international.\n\n• Vous pouvez facilement communiquer sur Detsch et vous sentir à l'aise dans une conversation en anglais.\n\n• Vous êtes un:e joueur d'équipe:in et aimez travailler avec différentes personnes.\n\nC'est ce que nous vous offrons\n\n• Fonds de pension attrayant avec des régimes d'épargne flexibles : Notre fondation de pension Emmi verse des intérêts sur votre solde de retraite au-dessus du minimum légal. Votre contribution est basée sur votre salaire annuel – sans déduction de coordination. Choisissez entre un régime d'épargne standard ou plus avec des cotisations d'épargne plus élevées de 1%.\n\n• Home Office: Avec nous, vous pouvez dépenser jusqu'à 40 % de votre temps de travail (à 100 %) dans le bureau à domicile, où nous vous accompagnons en tant qu'employeur avec l'équipement technique de votre bureau à domicile.\n\n• Possibilités de formation continue et de développement : Emmi met l'accent sur le perfectionnement de ses employés : Nous offrons des programmes de talents, de soutien à la formation et à la formation continue et de promouvoir toutes les compétences pour votre croissance professionnelle. En savoir plus sur nos offres de développement ici.\n\n• Concentrez-vous sur votre santé : Nous offrons une gestion de la santé au travail, des mesures préventives et des conseils sociaux gratuits de notre partenaire Proitera pour des préoccupations professionnelles et privées.\n\n• Achats sabbatiques & vacances: Donnez-vous des vacances impayées ou prolongez votre droit de vacances de deux semaines supplémentaires.\n\n• Modèles flexibles de temps de travail: Nous offrons différents modèles de temps de travail, tels que des flexibilités ou des horaires de travail fiables, afin de répondre aux besoins et aux souhaits personnels de nos employés.\n\nEn savoir plus sur les avantages"
+    },
+    "slugByLocale": {
+      "it": "data-ingegnere-emmi-ostermundigen-bern",
+      "en": "data-engineer-emmi-ch",
+      "de": "data-engineer-emmi-ostermundigen",
+      "fr": "data-ingenieur-emmi-ostermundigen-bern"
+    },
+    "sector": "Food & Beverage (dairy)",
+    "expiredAt": "2026-12-17T23:09:03.842Z",
+    "previousSlugs": [
+      "data-engineer-emmi-ch"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "data-engineer-emmi-ch"
+      ],
+      "de": [
+        "data-engineer-emmi-ch"
+      ],
+      "fr": [
+        "data-engineer-emmi-ch"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "data-engineer-emmi-ch": "BE"
+      },
+      "de": {
+        "data-engineer-emmi-ch": "BE"
+      },
+      "fr": {
+        "data-engineer-emmi-ch": "BE"
+      }
+    },
+    "postalCode": "3072",
+    "streetAddress": "Milchstrasse 9",
+    "salaryMin": 77000,
+    "salaryMax": 116500,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/data-engineer/519e52e7-f5c9-49d4-82c8-31451363d85c",
+    "firstSeenAt": "2026-11-11T21:26:30.700Z"
+  },
+  {
+    "id": "emmi-905e5cd04e1c",
+    "slug": "hr-business-partner-ostermundigen-emmi-ch",
+    "title": "HR Business Partner Ostermundigen",
+    "titleByLocale": {
+      "it": "Risorse Umane Business Partner Ostermundigen",
+      "en": "HR Business Partner Ostermundigen",
+      "de": "HR Business Partner Ostermundigen",
+      "fr": "Ressources Humaines Business Partner Ostermundigen"
+    },
+    "company": "Emmi",
+    "companyKey": "emmi",
+    "location": "Ostermundigen, Bern",
+    "canton": "BE",
+    "addressLocality": "Ostermundigen",
+    "descriptionByLocale": {
+      "it": "L'HR e' piu' che solo uno staff per te? Vuoi sviluppare dirigenti, capire il business e plasmare attivamente il futuro di una posizione di produzione?\nCome parte di un accordo di successione, siamo alla ricerca di un partner commerciale HR impegnato per la nostra sede Ostermundigen a partire dal maggio 2027 o per accordo.\nCon circa 340 dipendenti, Ostermundigen è uno dei nostri più grandi siti produttivi ed è la sede del nostro Caffè Latte di successo. Qui si lavora a stretto contatto con la gestione del sito e i manager, costruire relazioni sostenibili e portare la vostra esperienza HR dove ha un impatto.\nSembra eccitante? Allora non vediamo l'ora di incontrarti.\n\nPuoi farlo.\n\n• Come partner di sparring, si consiglia la gestione del sito e manager su questioni personali, organizzative e culturali.\n\n• Le aree di produzione e supporto vi accompagnano lungo tutto il ciclo di vita dei dipendenti.\n\n• Si svilupperà una solida comprensione del business, costruire relazioni sostenibili e identificare i campi rilevanti di azione in una fase iniziale.\n\n• Lo sviluppo organizzativo e i cambiamenti intersettoriali sono attivamente coinvolti.\n\n• Realizzi iniziative di leadership insieme ai leader e li sostenga nel loro ulteriore sviluppo.\n\n• Le richieste di situazioni e discussioni del personale con i dipendenti vi accompagneranno professionalmente e orientate alla soluzione, in collaborazione con la gestione dei casi e altri dipartimenti specializzati interni.\n\n• Si utilizzano le figure HR rilevanti e le opportunità digitali per supportare le decisioni informate e il lavoro efficace delle risorse umane.\n\n• In stretta collaborazione con i servizi HR e i nostri esperti HR, assicura l'implementazione professionale dei processi HR.\n\nLo porti con te.\n\n• Diversi anni di esperienza come HR Business Partner in un ambiente produttivo o industriale.\n\n• Una formazione HR ben fondata, uno studio con un focus HR o una qualifica paragonabile.\n\n• Buona comprensione dei contesti operativi e la capacità di collegare le questioni HR con gli obiettivi e le sfide del business.\n\n• Esperienza nella consulenza e nella formazione dei dirigenti, nonché nello sviluppo organizzativo, nella gestione dei cambiamenti o nello sviluppo della leadership.\n\n• Sicurezza nel trattare situazioni di personale esigente, conflitti e problemi di assenza e salute.\n\n• Competenze analitiche, affinità per metriche HR e fruizione di soluzioni digitali e sistemi HR moderni.\n\n• Un aspetto autentico e vincolante, una forte competenza di consulenza e un metodo di lavoro indipendente, pragmatico e strutturato.\n\nQuesto è ciò che vi offriamo\n\n• 6 settimane di vacanza: Godetevi sei settimane di vacanza all'anno. Dall'età di 46 anni, il diritto di vacanza aumenta gradualmente fino a sette settimane.\n\n• Sabbatical & Holiday Shopping: Regalati vacanze non pagate o estendere il tuo diritto di vacanza fino a due settimane aggiuntive.\n\n• Attraente fondo pensionistico con piani di risparmio flessibili: La nostra fondazione pensione Emmi paga l'interesse per il risparmio di pensione al di sopra del minimo legale. Il vostro contributo si basa sul vostro stipendio annuale – senza deduzione di coordinamento. Scegliere tra piano di risparmio standard o più con 1% maggiori contributi di risparmio.\n\n• Condivisione di successo volontaria: A seconda del successo aziendale, riceverai una condivisione volontaria di successo. In questo modo, vogliamo riconoscere il vostro prezioso contributo al successo dell’azienda.\n\n• Piano di sviluppo individuale: con piani di sviluppo su misura, promuoviamo in modo specifico le vostre competenze individuali e sosteniamo la vostra crescita a lungo termine – una componente centrale della nostra strategia di sostenibilità. Per saperne di più.\n\n• Focus sulla vostra salute: Offriamo la gestione della salute professionale, misure preventive e consulenza sociale gratuita dal nostro partner Proitera per le preoccupazioni professionali e private.\n\nMaggiori informazioni sui benefici",
+      "en": "Is HR more than just staffing for you? Do you want to develop executives, understand the business and actively shape the future of a production location?\nAs part of a succession arrangement, we are looking for a committed HR Business Partner for our Ostermundigen location as of May 2027 or by agreement.\nWith around 340 employees, Ostermundigen is one of our largest production sites and is the home of our successful Caffè Latte. Here you work closely with the site management and the managers, build sustainable relationships and bring your HR expertise where it has an impact.\nSounds exciting? Then we look forward to meeting you.\n\nYou can do that.\n\n• As a sparring partner, you advise site management and managers on personnel, organizational and cultural issues.\n\n• The production and support areas accompany you along the entire Employee Life Cycle.\n\n• You will develop a sound understanding of the business, build sustainable relationships and identify relevant fields of action at an early stage.\n\n• Organizational development and cross-sectoral changes are actively involved.\n\n• You implement leadership initiatives together with the leaders and support them in their further development.\n\n• Demanding personnel situations and discussions with employees will accompany you professionally and solution-oriented, in cooperation with case management and other internal specialist departments.\n\n• You use relevant HR figures and digital opportunities to support informed decisions and effective human resources work.\n\n• In close cooperation with HR Services and our HR experts, you ensure the professional implementation of HR processes.\n\nYou bring that with you\n\n• Several years of experience as an HR Business Partner in a manufacturing or industrial environment.\n\n• A well-founded HR education, a study with an HR focus or a comparable qualification.\n\n• Good understanding of operational contexts and the ability to connect HR issues with the goals and challenges of the business.\n\n• Experience in consulting and coaching of executives as well as in organizational development, change management or leadership development.\n\n• Safety in dealing with demanding personnel situations, conflicts as well as absence and health issues.\n\n• Analytical skills, affinity for HR metrics and enjoyment of digital solutions and modern HR systems.\n\n• An authentic and binding appearance, strong consulting expertise and an independent, pragmatic and structured working method.\n\nThis is what we offer you\n\n• 6 weeks vacation: Enjoy six weeks vacation per year. From the age of 46, your holiday entitlement gradually increases to up to seven weeks.\n\n• Sabbatical & Holiday Shopping: Give yourself unpaid holidays or extend your holiday entitlement by up to two additional weeks.\n\n• Attractive pension fund with flexible savings plans: Our Emmi pension foundation pays interest on your retirement savings above the legal minimum. Your contribution is based on your annual salary – without coordination deduction. Choose between standard or plus savings plan with 1% higher savings contributions.\n\n• Voluntary Success Sharing: Depending on the business success, you will receive a voluntary success Sharing. In doing so, we want to acknowledge your valuable contribution to the company’s success.\n\n• Individual development plan: With tailor-made development plans, we specifically promote your individual skills and support your long-term growth – a central component of our sustainability strategy. Learn more .\n\n• Focus on your health: We offer occupational health management, preventive measures and free social advice from our partner Proitera for professional and private concerns.\n\nLearn more about benefits",
+      "de": "HR ist für dich mehr als Personalbetreuung? Du möchtest Führungskräfte entwickeln, das Business verstehen und die Zukunft eines Produktionsstandorts aktiv mitgestalten?\nIm Rahmen einer Nachfolgeregelung suchen wir per Mai 2027 oder nach Vereinbarung eine engagierte HR Business Partner für unseren Standort Ostermundigen.\nMit rund 340 Mitarbeitenden zählt Ostermundigen zu unseren grössten Produktionsstandorten und ist die Heimat unseres erfolgreichen Caffè Latte. Hier arbeitest du eng mit der Standortleitung und den Führungskräften zusammen, baust tragfähige Beziehungen auf und bringst deine HR-Expertise dort ein, wo sie Wirkung entfaltet.\nKlingt spannend? Dann freuen wir uns darauf, dich kennenzulernen.\n\nDas kannst du bewirken\n\n• Als Sparring-Partner berätst du die Standortleitung und die Führungskräfte bei personellen, organisationalen und kulturellen Fragestellungen.\n\n• Die Produktions- und Supportbereiche begleitest du entlang des gesamten Employee Life Cycles.\n\n• Du entwickelst ein fundiertes Verständnis für das Business, baust tragfähige Beziehungen auf und erkennst relevante Handlungsfelder frühzeitig.\n\n• Organisationsentwicklung und bereichsübergreifende Veränderungen gestaltest du aktiv mit.\n\n• Leadership-Initiativen setzt du gemeinsam mit den Führungskräften um und unterstützt sie in ihrer Weiterentwicklung.\n\n• Anspruchsvolle Personalsituationen und Gespräche mit Mitarbeitenden begleitest du professionell und lösungsorientiert, in Zusammenarbeit mit dem Case Management und weiteren internen Fachstellen.\n\n• Relevante HR-Kennzahlen und digitale Möglichkeiten nutzt du, um fundierte Entscheidungen und eine wirkungsvolle Personalarbeit zu unterstützen.\n\n• In enger Zusammenarbeit mit HR Services und unseren HR-Fachexpert:innen stellst du die professionelle Umsetzung der HR-Prozesse sicher.\n\nWeshalb dir das gelingt\n\n• Mehrjährige Erfahrung als HR Business Partner in einem produzierenden oder industriellen Umfeld.\n\n• Eine fundierte HR-Ausbildung, ein Studium mit HR-Schwerpunkt oder eine vergleichbare Qualifikation.\n\n• Gutes Verständnis für betriebliche Zusammenhänge und die Fähigkeit, HR-Themen mit den Zielen und Herausforderungen des Business zu verbinden.\n\n• Erfahrung in der Beratung und im Coaching von Führungskräften sowie in Organisationsentwicklung, Change Management oder Leadership Development.\n\n• Sicherheit im Umgang mit anspruchsvollen Personalsituationen, Konflikten sowie Absenz- und Gesundheitsthemen.\n\n• Analytische Fähigkeiten, Affinität für HR-Kennzahlen und Freude an digitalen Lösungen und modernen HR-Systemen.\n\n• Ein authentisches und verbindliches Auftreten, ausgeprägte Beratungskompetenz sowie eine selbstständige, pragmatische und strukturierte Arbeitsweise.\n\nDas bieten wir dir\n\n• 6 Wochen Ferien: Geniesse sechs Wochen Ferien pro Jahr. Ab dem 46. Lebensjahr steigert sich dein Urlaubsanspruch schrittweise auf bis zu sieben Wochen.\n\n• Sabbatical & Ferieneinkauf: Gönne dir unbezahlte Ferien oder erweitere deinen Ferienanspruch um bis zu zwei zusätzliche Wochen.\n\n• Attraktive Pensionskasse mit flexiblen Sparplänen: Unsere Emmi Vorsorgestiftung verzinst dein Altersguthaben über dem gesetzlichen Minimum. Dein Beitrag basiert auf deinem Jahresgehalt – ohne Koordinationsabzug. Wähle zwischen Standard- oder Plus-Sparplan mit 1 % höheren Sparbeiträgen.\n\n• Freiwillige Erfolgsbeteiligung: Je nach Geschäftserfolg erhältst du eine freiwillige Erfolgsbeteiligung. Damit möchten wir deinen wertvollen Beitrag zum Unternehmenserfolg anerkennen.\n\n• Individueller Entwicklungsplan: Mit massgeschneiderten Entwicklungsplänen fördern wir gezielt deine individuellen Kompetenzen und unterstützen dein langfristiges Wachstum – ein zentraler Bestandteil unserer Nachhaltigkeitsstrategie. Erfahre mehr .\n\n• Deine Gesundheit im Fokus: Wir bieten betriebliches Gesundheitsmanagement, präventive Massnahmen und kostenlose Sozialberatung durch unseren Partner Proitera für berufliche und private Anliegen.\n\nMehr über Benefits erfahren",
+      "fr": "Les RH ne sont-elles pas seulement de la dotation pour vous? Voulez-vous développer des cadres, comprendre l'entreprise et façonner activement l'avenir d'un lieu de production?\nDans le cadre d'un accord de succession, nous recherchons un partenaire d'affaires RH engagé pour notre emplacement d'Ostermundige en mai 2027 ou par accord.\nAvec environ 340 collaborateurs, Ostermundigen est l'un de nos plus grands sites de production et est le foyer de notre succès Caffè Latte. Ici, vous travaillez en étroite collaboration avec la direction du site et les gestionnaires, établissez des relations durables et apportez votre expertise en RH où elle a un impact.\nÇa semble excitant ? Alors nous avons hâte de vous rencontrer.\n\nTu peux le faire.\n\n• En tant que partenaire, vous conseillez la direction du site et les gestionnaires sur les questions de personnel, d'organisation et de culture.\n\n• Les zones de production et de soutien vous accompagnent tout au long du cycle de vie des employés.\n\n• Vous développerez une bonne compréhension de l'entreprise, établirez des relations durables et identifierez les domaines d'action pertinents à un stade précoce.\n\n• Le développement organisationnel et les changements intersectoriels sont activement associés.\n\n• Vous mettez en oeuvre des initiatives de leadership avec les dirigeants et les aidez à poursuivre leur développement.\n\n• En collaboration avec la gestion de cas et d'autres services spécialisés internes, vous serez accompagné de situations de personnel exigeantes et de discussions avec les employés.\n\n• Vous utilisez les chiffres pertinents en RH et les possibilités numériques pour appuyer des décisions éclairées et un travail efficace en ressources humaines.\n\n• En étroite collaboration avec les Services RH et nos experts en RH, vous assurez la mise en oeuvre professionnelle des processus RH.\n\nApporte ça avec toi.\n\n• Plusieurs années d'expérience en tant que partenaire d'affaires RH dans un environnement industriel ou manufacturier.\n\n• Une éducation fondée sur les RH, une étude axée sur les RH ou une qualification comparable.\n\n• Bonne compréhension des contextes opérationnels et de la capacité de relier les questions de RH aux objectifs et aux défis de l'entreprise.\n\n• Expérience de la consultation et de l'encadrement des cadres supérieurs ainsi que du développement organisationnel, de la gestion du changement ou du leadership.\n\n• Sécurité dans les situations de personnel exigeant, les conflits ainsi que les problèmes d'absence et de santé.\n\n• Compétences analytiques, affinité pour les métriques RH et la jouissance des solutions numériques et des systèmes RH modernes.\n\n• Une apparence authentique et contraignante, une expertise-conseil solide et une méthode de travail indépendante, pragmatique et structurée.\n\nC'est ce que nous vous offrons.\n\n• 6 semaines de vacances: Profitez de six semaines de vacances par an. À partir de l'âge de 46 ans, votre droit de vacances augmente graduellement jusqu'à sept semaines.\n\n• Achats sabbatiques et vacances: Donnez-vous des vacances impayées ou prolongez votre droit de vacances de deux semaines supplémentaires.\n\n• Fonds de pension attrayant avec des régimes d'épargne flexibles: Notre fondation de pension Emmi verse des intérêts sur votre épargne retraite au-dessus du minimum légal. Votre cotisation est basée sur votre salaire annuel – sans déduction de coordination. Choisissez entre un régime d'épargne standard ou plus avec des cotisations d'épargne plus élevées de 1%.\n\n• Partage volontaire du succès : Selon le succès de l'entreprise, vous recevrez un partage volontaire du succès. Ce faisant, nous voulons reconnaître votre précieuse contribution au succès de l'entreprise.\n\n• Plan de développement individuel : Avec des plans de développement sur mesure, nous promouvons vos compétences individuelles et soutenons votre croissance à long terme – un élément central de notre stratégie de développement durable. En savoir plus .\n\n• Focus sur votre santé: Nous offrons la gestion de la santé au travail, des mesures préventives et des conseils sociaux gratuits de notre partenaire Proitera pour des préoccupations professionnelles et privées.\n\nEn savoir plus sur les avantages"
+    },
+    "slugByLocale": {
+      "it": "hr-business-partner-ostermundigen-emmi-ch",
+      "en": "hr-business-partner-ostermundigen-emmi-ch",
+      "de": "hr-business-partner-ostermundigen-emmi-ch",
+      "fr": "hr-business-partner-ostermundigen-emmi-ch"
+    },
+    "sector": "Food & Beverage (dairy)",
+    "expiredAt": "2026-12-17T23:09:03.842Z",
+    "postalCode": "3072",
+    "streetAddress": "Milchstrasse 9",
+    "salaryMin": 68500,
+    "salaryMax": 104000,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/hr-business-partner-ostermundigen/433827cf-a50e-4763-8c76-2b5b2b3a830f",
+    "firstSeenAt": "2026-10-30T09:32:43.321Z"
+  },
+  {
+    "id": "emmi-cc96a5a86e90",
+    "slug": "operatore-operatrice-dell-impianto-di-preparazione-dello-yogurt-emmi-ostermundigen-bern",
+    "title": "Anlagenführer:in Jogurtaufbereitung",
+    "titleByLocale": {
+      "it": "Operatore/operatrice dell’impianto di preparazione dello yogurt",
+      "en": "Yogurt Processing Operator",
+      "de": "Anlagenführer:in Jogurtaufbereitung",
+      "fr": "Opérateur·rice d’installation de préparation de yaourts"
+    },
+    "company": "Emmi",
+    "companyKey": "emmi",
+    "location": "Ostermundigen, Bern",
+    "canton": "BE",
+    "addressLocality": "Ostermundigen",
+    "descriptionByLocale": {
+      "it": "Freschezza a fuoco, processi sotto controllo - Nella tradizionale posizione Ostermundigen, produciamo con passione classici come Emmi Caffè Latte, il miglior yogurt e il glamour rinfrescante. In un ambiente dinamico che sta per freschezza, velocità e altissima qualità, stiamo cercando persone che vogliono pensare, plasmare e crescere con noi.\n\nPuoi farlo.\n\n• Siete responsabili del funzionamento indipendente e del monitoraggio delle piante nella preparazione dello yogurt.\n\n• Garantisci un processo di produzione regolare in termini di qualità, quantità e scadenze.\n\n• Si effettuano approcci di ricetta secondo la pianificazione di produzione.\n\n• Si occupa di pulizia e manutenzione dell'impianto e si garantisce il rispetto costante delle misure di igiene e sicurezza specificate.\n\n• Supporti nel processo di miglioramento continuo delle piante (CIP) e lavori attivamente sulla risoluzione dei problemi in caso di interruzioni emergenti.\n\nPerché hai successo?\n\n• Hai completato la formazione professionale, idealmente nel settore alimentare o in un ambiente tecnico.\n\n• Si guadagna punti per prima esperienza nel settore manifatturiero.\n\n• Avete una forte comprensione tecnica e godere di lavorare con moderni impianti di produzione.\n\n• La vostra personalità responsabile, affidabile e capace di squadra vi porterà oltre con noi.\n\n• Sei flessibile e pronto a lavorare in modalità turno (3-4 turni).\n\n• Hai una buona conoscenza del tedesco in parola e scrittura (min. B2).\n\nQuesto è ciò che vi offriamo\n\n• Attraente fondo pensionistico con piani di risparmio flessibili: La nostra fondazione pensione Emmi paga l'interesse per il risparmio di pensione al di sopra del minimo legale. Il vostro contributo si basa sul vostro stipendio annuale – senza deduzione di coordinamento. Scegliere tra piano di risparmio standard o più con 1% maggiori contributi di risparmio.\n\n• Ulteriori opportunità di formazione e sviluppo: A Emmi, il focus è sull'ulteriore sviluppo dei nostri dipendenti: Offriamo programmi di talento, supporto formazione e formazione ulteriore e promuovere tutte le competenze per la vostra crescita professionale. Scopri di più sulle nostre offerte di sviluppo qui.\n\n• 5 settimane di vacanza: Godetevi cinque settimane di vacanza all'anno. Dall'età di 46 anni, il diritto di vacanza aumenta gradualmente fino a sei settimane.\n\n• Focus sulla vostra salute: Offriamo la gestione della salute professionale, misure preventive e consulenza sociale gratuita dal nostro partner Proitera per le preoccupazioni professionali e private.\n\n• Supplementi interessanti & servizi aggiuntivi: Riceverai il 20% di indennità di tempo a partire dalle ore 20, tempi di riscaldamento a pagamento, un tempo di credito per i tempi di cambiamento e un equo compenso per la piquetting al di fuori delle ore di lavoro.\n\nMaggiori informazioni sui benefici",
+      "en": "Freshness in focus, processes under control - At the traditional location Ostermundigen, we passionately produce popular classics such as Emmi Caffè Latte, the finest yogurt and refreshing glace. In a dynamic environment that stands for freshness, speed and the highest quality, we are looking for people who want to think, shape and grow with us.\n\nYou can do that.\n\n• You are responsible for the independent operation and monitoring of the plants in the yogurt preparation.\n\n• You ensure a smooth production process in terms of quality, quantity and deadlines.\n\n• You carry out recipe approaches according to production planning.\n\n• You take over cleaning and maintenance work on the plant and ensure consistent compliance with the specified hygiene and safety measures.\n\n• You support in the process of continuous improvement of the plants (CIP) and actively work on problem solving in the event of emerging disruptions.\n\nWhy do you succeed?\n\n• You have completed vocational training, ideally in the food sector or in a technical environment.\n\n• You gain points by first experience in the manufacturing industry.\n\n• You have a strong technical understanding and enjoy working with modern production facilities.\n\n• Your responsible, reliable and team capable personality will take you further with us.\n\n• You are flexible and ready to work in shift mode (3-4 shifts).\n\n• You have very good knowledge of German in word and writing (min. B2).\n\nThis is what we offer you\n\n• Attractive pension fund with flexible savings plans: Our Emmi pension foundation pays interest on your retirement savings above the legal minimum. Your contribution is based on your annual salary – without coordination deduction. Choose between standard or plus savings plan with 1% higher savings contributions.\n\n• Further education and development opportunities: At Emmi, the focus is on the further development of our employees: We offer talent programs, support training and further education and promote all skills for your professional growth. Find out more about our development offers here.\n\n• 5 weeks of vacation: Enjoy five weeks of vacation per year. From the age of 46, your holiday entitlement gradually increases to up to six weeks.\n\n• Focus on your health: We offer occupational health management, preventive measures and free social advice from our partner Proitera for professional and private concerns.\n\n• Attractive surcharges & additional services: You will receive 20% time allowance from 8 pm, paid warm-up times, a time credit for changing times and a fair compensation for piquetting outside your working hours.\n\nLearn more about benefits",
+      "de": "Frische im Fokus, Prozesse im Griff - Am traditionsreichen Standort Ostermundigen produzieren wir mit Leidenschaft beliebte Klassiker wie Emmi Caffè Latte, feinsten Jogurt und erfrischende Glace. In einem dynamischen Umfeld, das für Frische, Tempo und höchste Qualität steht, suchen wir Menschen, die mitdenken, mitgestalten – und mit uns wachsen wollen.\n\nDas kannst du bewirken\n\n• Du bist verantwortlich für die selbstständige Bedienung und Überwachung der Anlagen in der Jogurtaufbereitung.\n\n• Du stellst einen reibungslosen Produktionsablauf hinsichtlich Qualität, Menge und Termineinhaltung sicher.\n\n• Du führst Rezepturansätze gemäss der Produktionsplanung durch.\n\n• Du übernimmst Reinigungs- und Wartungsarbeiten an der Anlage und stellst die Einhaltung der vorgegebenen Hygiene- sowie Sicherheitsmassnahmen durchgehend sicher.\n\n• Du unterstützt im Prozess der kontinuierlichen Verbesserung an den Anlagen (KVP) und arbeitest bei aufkommenden Störungen aktiv an der Problemlösung mit.\n\nWeshalb dir das gelingt\n\n• Du verfügst über eine abgeschlossene Berufsausbildung, idealerweise im Lebensmittelbereich oder in einem technischen Umfeld.\n\n• Pluspunkte sammelst du durch erste Erfahrungen in der produzierenden Industrie.\n\n• Du verfügst über ein ausgeprägtes technisches Verständnis und hast Freude an der Arbeit mit modernen Produktionsanlagen.\n\n• Deine verantwortungsbewusste, zuverlässige und teamfähige Persönlichkeit bringt dich bei uns weiter.\n\n• Du bist flexibel und bereit, im Schichtbetrieb zu arbeiten (3-4 Schicht).\n\n• Du verfügst über sehr gute Deutschkenntnisse in Wort und Schrift (mind. B2).\n\nDas bieten wir dir\n\n• Attraktive Pensionskasse mit flexiblen Sparplänen: Unsere Emmi Vorsorgestiftung verzinst dein Altersguthaben über dem gesetzlichen Minimum. Dein Beitrag basiert auf deinem Jahresgehalt – ohne Koordinationsabzug. Wähle zwischen Standard- oder Plus-Sparplan mit 1 % höheren Sparbeiträgen.\n\n• Weiterbildung & Entwicklungsmöglichkeiten: Bei Emmi steht die Weiterentwicklung unserer Mitarbeitenden im Vordergrund: Wir bieten Talentprogramme, unterstützen Aus- und Weiterbildungen und fördern alle Kompetenzen für dein berufliches Wachstum. Erfahre hier mehr über unsere Entwicklungsangebote.\n\n• 5 Wochen Ferien: Geniesse fünf Wochen Ferien pro Jahr. Ab dem 46. Lebensjahr steigert sich dein Urlaubsanspruch schrittweise auf bis zu sechs Wochen.\n\n• Deine Gesundheit im Fokus: Wir bieten betriebliches Gesundheitsmanagement, präventive Massnahmen und kostenlose Sozialberatung durch unseren Partner Proitera für berufliche und private Anliegen.\n\n• Attraktive Zuschläge & Zusatzleistungen: Du erhältst 20 % Zeitzulage ab 20 Uhr, bezahlte Aufwärmzeiten, eine Zeitgutschrift für Umkleidezeiten und eine faire Entschädigung für Piketteinsätze ausserhalb deiner Arbeitszeit.\n\nMehr über Benefits erfahren",
+      "fr": "Freshness in focus, processus sous contrôle - Au lieu traditionnel d'Ostermundige, nous produisons avec passion des classiques populaires comme Emmi Caffè Latte, le meilleur yogourt et la glace rafraîchissante. Dans un environnement dynamique qui représente la fraîcheur, la vitesse et la plus haute qualité, nous recherchons des personnes qui veulent penser, façonner et grandir avec nous.\n\nTu peux le faire.\n\n• Vous êtes responsable de l'exploitation indépendante et de la surveillance des plantes dans la préparation de yaourt.\n\n• Vous assurez un processus de production en douceur en termes de qualité, de quantité et de délais.\n\n• Vous effectuez des approches de recette selon la planification de la production.\n\n• Vous prenez en charge les travaux de nettoyage et d'entretien de l'usine et assurez le respect des mesures d'hygiène et de sécurité spécifiées.\n\n• Vous soutenez le processus d'amélioration continue des usines (CIP) et travaillez activement à la résolution de problèmes en cas de perturbations émergentes.\n\nPourquoi tu réussis ?\n\n• Vous avez suivi une formation professionnelle, idéalement dans le secteur alimentaire ou dans un environnement technique.\n\n• Vous gagnez des points par première expérience dans l'industrie manufacturière.\n\n• Vous avez une forte compréhension technique et aimez travailler avec des installations de production modernes.\n\n• Votre personnalité responsable, fiable et capable d'équipe vous emmènera plus loin avec nous.\n\n• Vous êtes flexible et prêt à travailler en mode poste (3-4 postes).\n\n• Vous avez une très bonne connaissance de l'allemand dans la parole et l'écriture (min. B2).\n\nC'est ce que nous vous offrons.\n\n• Fonds de pension attrayant avec des régimes d'épargne flexibles: Notre fondation de pension Emmi verse des intérêts sur votre épargne retraite au-dessus du minimum légal. Votre cotisation est basée sur votre salaire annuel – sans déduction de coordination. Choisissez entre un régime d'épargne standard ou plus avec des cotisations d'épargne plus élevées de 1%.\n\n• Possibilités d'éducation et de développement complémentaires: Chez Emmi, l'accent est mis sur le développement ultérieur de nos employés: Nous offrons des programmes de talents, de soutien à la formation et à la formation continue et de promouvoir toutes les compétences pour votre croissance professionnelle. En savoir plus sur nos offres de développement ici.\n\n• 5 semaines de vacances: Profitez de cinq semaines de vacances par année. À partir de l'âge de 46 ans, votre droit de vacances augmente graduellement jusqu'à six semaines.\n\n• Focus sur votre santé: Nous offrons la gestion de la santé au travail, des mesures préventives et des conseils sociaux gratuits de notre partenaire Proitera pour des préoccupations professionnelles et privées.\n\n• Suppléments attrayants et services supplémentaires: Vous recevrez une allocation de temps de 20 % à partir de 20 heures, des heures d'échauffement payées, un crédit de temps pour les changements de temps et une compensation équitable pour le picting en dehors de vos heures de travail.\n\nEn savoir plus sur les avantages"
+    },
+    "slugByLocale": {
+      "it": "operatore-operatrice-dell-impianto-di-preparazione-dello-yogurt-emmi-ostermundigen-bern",
+      "en": "yogurt-processing-operator-emmi-ostermundigen-bern",
+      "de": "anlagenfuhrer-in-jogurtaufbereitung-emmi-ostermundigen",
+      "fr": "operateur-rice-d-installation-de-preparation-de-yaourts-emmi-ostermundigen-bern"
+    },
+    "sector": "Food & Beverage (dairy)",
+    "expiredAt": "2026-12-17T23:09:03.842Z",
+    "previousSlugs": [
+      "anlagenfuhrer-in-jogurtaufbereitung-emmi-ch",
+      "anlagenfuhrer-in-jogurtaufbereitung-emmi-ostermundigen"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "anlagenfuhrer-in-jogurtaufbereitung-emmi-ch",
+        "anlagenfuhrer-in-jogurtaufbereitung-emmi-ostermundigen"
+      ],
+      "en": [
+        "anlagenfuhrer-in-jogurtaufbereitung-emmi-ostermundigen"
+      ],
+      "de": [
+        "anlagenfuhrer-in-jogurtaufbereitung-emmi-ch"
+      ],
+      "fr": [
+        "anlagenfuhrer-in-jogurtaufbereitung-emmi-ostermundigen"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "anlagenfuhrer-in-jogurtaufbereitung-emmi-ch": "BE",
+        "anlagenfuhrer-in-jogurtaufbereitung-emmi-ostermundigen": "BE"
+      },
+      "en": {
+        "anlagenfuhrer-in-jogurtaufbereitung-emmi-ostermundigen": "BE"
+      },
+      "de": {
+        "anlagenfuhrer-in-jogurtaufbereitung-emmi-ch": "BE"
+      },
+      "fr": {
+        "anlagenfuhrer-in-jogurtaufbereitung-emmi-ostermundigen": "BE"
+      }
+    },
+    "postalCode": "3072",
+    "streetAddress": "Milchstrasse 9",
+    "salaryMin": 68500,
+    "salaryMax": 104000,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/anlagenfuehrer-in-jogurtaufbereitung/0ba3123c-6119-4bf0-b190-e8e65d4ea10c",
+    "firstSeenAt": "2026-11-12T21:36:54.825Z"
+  },
+  {
+    "id": "emmi-b85e8d8b95af",
+    "slug": "addetto-a-alla-mensa-del-personale-circa-il-50-con-retribuzione-oraria-emmi-suhr-aargau",
+    "title": "Mitarbeiter:in Personalrestaurant ca. 50 % auf Stundenbasis",
+    "titleByLocale": {
+      "it": "Addetto/a alla mensa del personale, circa il 50%, con retribuzione oraria",
+      "en": "Employee: Staff Cafeteria (approx. 50% on an hourly basis)",
+      "de": "Mitarbeiter:in Personalrestaurant ca. 50 % auf Stundenbasis",
+      "fr": "Employé(e) au restaurant du personnel, environ 50 %, rémunéré(e) à l'heure"
+    },
+    "company": "Emmi",
+    "companyKey": "emmi",
+    "location": "Suhr, Aargau",
+    "canton": "AG",
+    "addressLocality": "Suhr",
+    "descriptionByLocale": {
+      "it": "Stai cercando un compito vario in un ambiente vivace in cui poter partecipare attivamente? Nel nostro ristorante personale si fa parte di un team dedicato e assicurarsi ogni giorno che i nostri ospiti sperimentano cibo fresco e piacevole.\n\nPuoi farlo.\n\n• Sostieni il nostro team nella preparazione e consegna di circa 150 pranzi freschi e garantisci agli ospiti soddisfatti.\n\n• La mattina si otterrà il nostro angolo di caffè (06:00 am tour) in corso e fare un inizio di successo alla giornata.\n\n• Aiutate attivamente con la preparazione della cucina fredda e dei prodotti freschi e prestate attenzione alla qualità e alla presentazione.\n\n• Sia registratore di cassa, servizio in eventi interni o lavoro generale - sei in uso versatile.\n\n• Assicurare l'ordine, riempire distributori di cibo (anche il sabato) e mantenere l'operazione in esecuzione.\n\nLo porti con te.\n\n• Esperienza nella gastronomia e piacere nel affrontarla come squadra.\n\n• Si lavora in modo affidabile, pensare e impostare le priorità in situazioni frenetiche.\n\n• Amichevole aspetto, aspetto coltivato e piacere a contatto degli ospiti.\n\n• Flessibilità per operazioni e disponibilità a lavorare tra le 06:00 e le 14:30.\n\n• Molto buona conoscenza del tedesco per una giornata di lavoro liscia.\n\nQuesto è ciò che vi offriamo\n\n• Focus sulla vostra salute: Offriamo la gestione della salute professionale, misure preventive e consulenza sociale gratuita dal nostro partner Proitera per le preoccupazioni professionali e private.\n\n• Parcheggio gratuito: Offriamo ai nostri dipendenti parcheggio gratuito nella posizione.\n\n• Sconti: Approfitta fino al 20% di sconto sui prodotti Emmi, sconti interessanti per il tempo libero e viaggi, offerte speciali ai migliori marchi e sconti per la flotta quando acquisti un'auto.\n\n• Attraente fondo pensionistico con piani di risparmio flessibili: La nostra fondazione pensione Emmi paga l'interesse per il risparmio di pensione al di sopra del minimo legale. Il vostro contributo si basa sul vostro stipendio annuale – senza deduzione di coordinamento. Scegliere tra piano di risparmio standard o più con 1% maggiori contributi di risparmio.\n\n• Condivisione di successo volontaria: A seconda del successo aziendale, riceverai una condivisione volontaria di successo. In questo modo, vogliamo riconoscere il vostro prezioso contributo al successo dell’azienda.\n\nMaggiori informazioni sui benefici",
+      "en": "Are you looking for a varied task in a lively environment in which you can actively participate? In our staff restaurant you are part of a dedicated team and ensure every day that our guests experience fresh and pleasant food.\n\nYou can do that.\n\n• You support our team in the preparation and delivery of around 150 fresh lunches and ensure satisfied guests.\n\n• In the morning you will get our coffee corner (06:00 am tour) underway and make a successful start to the day.\n\n• You actively help with the preparation of cold cuisine and fresh produce and pay attention to quality and presentation.\n\n• Whether cash register, service at internal events or general work - you are in versatile use.\n\n• You ensure order, fill up food vending machines (also on Saturdays) and keep the operation running.\n\nYou bring that with you\n\n• Experience in gastronomy and pleasure in tackling it as a team.\n\n• You work reliably, think along and set priorities right in hectic situations.\n\n• Friendly appearance, cultivated appearance and pleasure in guest contact.\n\n• Flexibility for operations and willingness to work between 06:00 and 14:30.\n\n• Very good knowledge of German for a smooth working day.\n\nThis is what we offer you\n\n• Focus on your health: We offer occupational health management, preventive measures and free social advice from our partner Proitera for professional and private concerns.\n\n• Free parking: We offer our employees free parking at the location.\n\n• Discounts: Benefit from up to 20% discount on Emmi products, attractive leisure and travel discounts, special offers at top brands and fleet discounts when buying a car.\n\n• Attractive pension fund with flexible savings plans: Our Emmi pension foundation pays interest on your retirement savings above the legal minimum. Your contribution is based on your annual salary – without coordination deduction. Choose between standard or plus savings plan with 1% higher savings contributions.\n\n• Voluntary Success Sharing: Depending on the business success, you will receive a voluntary success Sharing. In doing so, we want to acknowledge your valuable contribution to the company’s success.\n\nLearn more about benefits",
+      "de": "Du suchst eine abwechslungsreiche Aufgabe in einem lebendigen Umfeld, bei der du aktiv mit anpacken kannst? In unserem Personalrestaurant bist du Teil eines engagierten Teams und sorgst täglich dafür, dass unsere Gäste eine frische und angenehme Verpflegung erleben.\n\nDas kannst du bewirken\n\n• Du unterstützt unser Team bei der Zubereitung und Ausgabe von rund 150 frischen Mittagessen und sorgst für zufriedene Gäste.\n\n• Am Morgen bringst du unsere Kaffeeecke (06:00 Uhr Tour) in Schwung und schaffst einen gelungenen Start in den Tag.\n\n• Du hilfst aktiv bei der Zubereitung der kalten Küche und Frischprodukte und achtest auf Qualität und Präsentation.\n\n• Ob Kasse, Service bei internen Anlässen oder allgemeine Arbeiten - du bist vielseitig im Einsatz.\n\n• Du sorgst für Ordnung, füllst Verpflegungsautomaten (auch samstags) auf und hältst den Betrieb am Laufen.\n\nWeshalb dir das gelingt\n\n• Erfahrung in der Gastronomie und Freude daran, im Team anzupacken.\n\n• Du arbeitest zuverlässig, denkst mit und setzt Prioritäten auch in hektischen Situationen richtig.\n\n• Freundliches Auftreten, gepflegtes Erscheinungsbild und Freude am Gästekontakt.\n\n• Flexibilität für Einsätze sowie Bereitschaft, zwischen 06:00 und 14:30 Uhr zu arbeiten.\n\n• Sehr gute Deutschkenntnisse für einen reibungslosen Arbeitsalltag.\n\nDas bieten wir dir\n\n• Deine Gesundheit im Fokus: Wir bieten betriebliches Gesundheitsmanagement, präventive Massnahmen und kostenlose Sozialberatung durch unseren Partner Proitera für berufliche und private Anliegen.\n\n• Kostenlose Parkplätze: Wir bieten unseren Mitarbeitenden gratis Parkplätze am Standort.\n\n• Vergünstigungen: Profitiere von bis zu 20 % Rabatt auf Emmi Produkte, attraktiven Freizeit- und Reisevergünstigungen, Sonderangeboten bei Topmarken sowie Flottenrabatten beim Autokauf.\n\n• Attraktive Pensionskasse mit flexiblen Sparplänen: Unsere Emmi Vorsorgestiftung verzinst dein Altersguthaben über dem gesetzlichen Minimum. Dein Beitrag basiert auf deinem Jahresgehalt – ohne Koordinationsabzug. Wähle zwischen Standard- oder Plus-Sparplan mit 1 % höheren Sparbeiträgen.\n\n• Freiwillige Erfolgsbeteiligung: Je nach Geschäftserfolg erhältst du eine freiwillige Erfolgsbeteiligung. Damit möchten wir deinen wertvollen Beitrag zum Unternehmenserfolg anerkennen.\n\nMehr über Benefits erfahren",
+      "fr": "Vous recherchez une tâche variée dans un environnement animé où vous pouvez participer activement? Dans notre restaurant du personnel, vous faites partie d'une équipe dévouée et assurez-vous que nos clients vivent chaque jour de la nourriture fraîche et agréable.\n\nTu peux le faire.\n\n• Vous soutenez notre équipe dans la préparation et la livraison d'environ 150 repas frais et assurez-vous des invités satisfaits.\n\n• Le matin, vous aurez notre coin café (visite 06:00) en cours et faire un bon début de journée.\n\n• Vous aidez activement à préparer une cuisine froide et des produits frais et faites attention à la qualité et à la présentation.\n\n• Que ce soit une caisse enregistreuse, un service lors d'événements internes ou un travail général - vous êtes en utilisation polyvalente.\n\n• Vous assurez la commande, remplissez les distributeurs de nourriture (également le samedi) et continuez l'opération.\n\nApporte ça avec toi.\n\n• Expérience dans la gastronomie et le plaisir de s'y attaquer en équipe.\n\n• Vous travaillez de façon fiable, réfléchissez et définissez des priorités dans des situations mouvementées.\n\n• Aspect amical, aspect cultivé et plaisir en contact avec l'invité.\n\n• Flexibilité pour les opérations et volonté de travailler entre 6h00 et 14h30.\n\n• Très bonne connaissance de l'allemand pour une journée de travail en douceur.\n\nC'est ce que nous vous offrons.\n\n• Focus sur votre santé: Nous offrons la gestion de la santé au travail, des mesures préventives et des conseils sociaux gratuits de notre partenaire Proitera pour des préoccupations professionnelles et privées.\n\n• Parking gratuit: Nous offrons à nos employés un parking gratuit à l'emplacement.\n\n• Réductions: Bénéficiez de jusqu'à 20% de réduction sur les produits Emmi, des réductions de loisirs et de voyage attrayantes, des offres spéciales aux grandes marques et des réductions de flotte lors de l'achat d'une voiture.\n\n• Fonds de pension attrayant avec des régimes d'épargne flexibles: Notre fondation de pension Emmi verse des intérêts sur votre épargne retraite au-dessus du minimum légal. Votre cotisation est basée sur votre salaire annuel – sans déduction de coordination. Choisissez entre un régime d'épargne standard ou plus avec des cotisations d'épargne plus élevées de 1%.\n\n• Partage volontaire du succès : Selon le succès de l'entreprise, vous recevrez un partage volontaire du succès. Ce faisant, nous voulons reconnaître votre précieuse contribution au succès de l'entreprise.\n\nEn savoir plus sur les avantages"
+    },
+    "slugByLocale": {
+      "it": "addetto-a-alla-mensa-del-personale-circa-il-50-con-retribuzione-oraria-emmi-suhr-aargau",
+      "en": "employee-staff-cafeteria-approx-50-on-an-hourly-basis-emmi-suhr-aargau",
+      "de": "mitarbeiter-in-personalrestaurant-ca-50-auf-stundenbasis-emmi-ch",
+      "fr": "employe-e-au-restaurant-du-personnel-environ-50-remunere-e-a-l-heure-emmi-suhr-aargau"
+    },
+    "sector": "Food & Beverage (dairy)",
+    "expiredAt": "2026-12-17T23:09:03.841Z",
+    "previousSlugs": [
+      "mitarbeiter-in-personalrestaurant-ca-50-auf-stundenbasis-emmi-ch",
+      "collaboratore-trice-personalrestaurant-ca-50-auf-stundenbasis-emmi-suhr"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "mitarbeiter-in-personalrestaurant-ca-50-auf-stundenbasis-emmi-ch",
+        "collaboratore-trice-personalrestaurant-ca-50-auf-stundenbasis-emmi-suhr"
+      ],
+      "en": [
+        "mitarbeiter-in-personalrestaurant-ca-50-auf-stundenbasis-emmi-ch"
+      ],
+      "fr": [
+        "mitarbeiter-in-personalrestaurant-ca-50-auf-stundenbasis-emmi-ch"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "mitarbeiter-in-personalrestaurant-ca-50-auf-stundenbasis-emmi-ch": "AG",
+        "collaboratore-trice-personalrestaurant-ca-50-auf-stundenbasis-emmi-suhr": "AG"
+      },
+      "en": {
+        "mitarbeiter-in-personalrestaurant-ca-50-auf-stundenbasis-emmi-ch": "AG"
+      },
+      "fr": {
+        "mitarbeiter-in-personalrestaurant-ca-50-auf-stundenbasis-emmi-ch": "AG"
+      }
+    },
+    "postalCode": "5034",
+    "streetAddress": "Obertelweg 2",
+    "salaryMin": 31000,
+    "salaryMax": 47000,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/mitarbeiter-in-personalrestaurant-ca-auf-stundenbasis/16c811bf-7e4d-4c97-999c-42f3dfbae3ff",
+    "firstSeenAt": "2026-10-30T09:32:43.323Z"
+  },
+  {
+    "id": "emmi-4faad2e2e6fc",
+    "slug": "salute-e-sicurezza-lead-region-mittelland-emmi-suhr-aargau",
+    "title": "Health & Safety Lead Region Mittelland",
+    "titleByLocale": {
+      "it": "Salute e sicurezza Lead Region Mittelland",
+      "en": "Health & Safety Lead Central Plateau region",
+      "de": "Health & Safety Lead Region Mittelland",
+      "fr": "Santé et sécurité Région responsable Mittelland"
+    },
+    "company": "Emmi",
+    "companyKey": "emmi",
+    "location": "Suhr, Aargau",
+    "canton": "AG",
+    "addressLocality": "Suhr",
+    "descriptionByLocale": {
+      "it": "Come regione di piombo di salute e sicurezza Mittelland, si assicura l'efficace implementazione di salute e sicurezza nelle sedi Suhr, Dagmersellen, Kaltbach. Sosteni i responsabili del sito e i dirigenti nell'ancorare la sicurezza e la salute come parte integrante del loro lavoro di leadership quotidiana.\nSei più di una persona di contatto professionale: In qualità di partner, allenatore e forza trainante, riconosce i rischi in una fase iniziale, crea trasparenza e garantisce miglioramenti sostenibili insieme ai responsabili responsabili.\n\nPuoi farlo.\n\n• L'utente identifica e valuta i rischi, i rischi e le condizioni e le azioni incerte e ne ricava misure di prevenzione efficaci.\n• Attuate gli standard di salute e sicurezza centrali nelle sedi sorvegliate, rendete visibili le deviazioni locali e sostenete l'armonizzazione tra gli impianti.\n• Si consiglia, allenatore e responsabili del sito e manager in modo che si assumono efficacemente la loro responsabilità per la sicurezza e la salute nel lavoro quotidiano.\n• Analizzi eventi di incidente, vicino a modelli di miss e ricorrenti, derivi misure appropriate e controlli la loro efficacia.\n• Valuta i fattori di salute e stress legati al lavoro, come l'ergonomia, lo stress fisico e le influenze dell'ambiente di lavoro.\n• Condurrai ispezioni H&S, audit e recensioni, valutazioni dei rischi di supporto e analisi delle cause della radice, e piani di formazione, istruzioni e azioni di prevenzione.\n• Introduce i requisiti di salute e sicurezza nelle interfacce di HR/BGM, ingegneria, gestione delle strutture, sostenibilità e produzione e assicura il follow-up coerente delle misure concordate.\n\nLo porti con te.\n\n• Avete esperienza nella produzione industriale e comprendere le sfide di un ambiente operativo, idealmente anche nelle operazioni a turni.\n• In base alla direttiva ASA, almeno come specialista o specialista in sicurezza sul lavoro, si ottiene una qualifica riconosciuta: in ASGS. In alternativa, sei pronto e adatto ad acquisire questa qualifica entro 24 mesi dall'assunzione di ufficio.\n• Convinci le persone, crea impegno e muovi cambiamenti sostenibili anche senza autorità diretta.\n• Agite in modo esigente e solidale nei confronti dei manager allo stesso tempo e rafforzate la Salute e la Sicurezza come un compito di leadership.\n• Pensi analiticamente, identificare i rischi, cause, modelli e tendenze e tenere costantemente d'occhio l'attuazione e l'efficacia delle misure derivate.\n• Hai una vasta comprensione della sicurezza e della protezione della salute sul lavoro, come sostanze pericolose, antincendio, gas e protezione contro le esplosioni, gestione delle emergenze, conformità giuridica e oneri legati al lavoro.\n• Si comunica in tedesco in modo negoziabile e indirizzabile, costruire reti sostenibili e affrontare chiaramente temi critici per la sicurezza.\n\nQuesto è ciò che vi offriamo\n\n• 6 settimane di vacanza: Godetevi sei settimane di vacanza all'anno. Dall'età di 46 anni, il diritto di vacanza aumenta gradualmente fino a sette settimane.\n\n• Sabbatical & Holiday Shopping: Regalati vacanze non pagate o prolunga il tuo diritto di vacanza fino a due settimane aggiuntive.\n\n• Servizio Anniversario: Loyalty paga: Ogni cinque anni, premiamo la vostra lealtà con un premio, che si può anche ricevere sotto forma di vacanze o come un contributo una volta al fondo pensione.\n\n• Condivisione di successo volontaria: A seconda del successo aziendale, riceverai una condivisione volontaria di successo. In questo modo, vogliamo riconoscere il vostro prezioso contributo al successo dell’azienda.\n\n• Supplementi interessanti & servizi aggiuntivi: Ricevete il 20% di indennità di tempo dalle ore 20, tempi di riscaldamento a pagamento, un credito di tempo per i tempi di cambiamento e un equo compenso per la piquetting al di fuori del vostro orario di lavoro.\n\n• Piano di sviluppo individuale: con piani di sviluppo su misura, promuoviamo in modo specifico le vostre competenze individuali e sosteniamo la vostra crescita a lungo termine – una componente centrale della nostra strategia di sostenibilità. Per saperne di più.\n\nMaggiori informazioni sui benefici",
+      "en": "As Health & Safety Lead Region Mittelland, you ensure the effective implementation of Health & Safety at the locations Suhr, Dagmersellen, Kaltbach. You support site managers and executives in anchoring safety and health as an integral part of their daily leadership work.\nYou are more than just a professional contact person: As a sparring partner, coach and driving force, you recognise risks at an early stage, create transparency and ensure sustainable improvements together with the responsible managers.\n\nYou can do that.\n\n• You identify and evaluate hazards, risks as well as uncertain conditions and actions and derive effective prevention measures from them.\n• You implement central health and safety standards at the supervised locations, make local deviations visible and support the harmonization between the plants.\n• You advise, coach and empower site managers and managers so that they effectively assume their responsibility for safety and health in everyday work.\n• You analyze accident events, near miss and recurring patterns, derive appropriate measures and check their effectiveness.\n• You assess work-related health and stress factors, such as ergonomics, physical stress and influences of the work environment.\n• You will conduct H&S inspections, audits and reviews, support risk assessments and root cause analysis, and plan training, instructions and prevention actions.\n• You introduce health and safety requirements at the interfaces to HR/BGM, engineering, facility management, sustainability and production and ensure the consistent follow-up of agreed measures.\n\nYou bring that with you\n\n• You have experience in industrial production and understand the challenges of an operational environment, ideally also in shift operations.\n• You bring a recognized qualification as a specialist: in occupational safety according to the ASA directive, at least as a safety specialist or specialist: in ASGS. Alternatively, you are ready and suitable to acquire this qualification within 24 months of assuming office.\n• You convince people, create commitment and move sustainable changes even without direct authority.\n• You act demandingly and supportively towards managers at the same time and strengthen Health & Safety as a leadership task.\n• You think analytically, identify risks, causes, patterns and trends and consistently keep an eye on the implementation and effectiveness of the derived measures.\n• You have a broad understanding of occupational safety and health protection, such as hazardous substances, fire, gas and explosion protection, emergency management, legal compliance and work-related burdens.\n• You communicate in German in a negotiable and addressable manner, build up sustainable networks and clearly address security-critical topics.\n\nThis is what we offer you\n\n• 6 weeks vacation: Enjoy six weeks vacation per year. From the age of 46, your holiday entitlement gradually increases to up to seven weeks.\n\n• Sabbatical & Holiday Shopping: Give yourself unpaid holidays or extend your holiday entitlement by up to two additional weeks.\n\n• Service Anniversary: Loyalty pays off: Every five years, we reward your loyalty with a premium, which you can also receive in the form of holidays or as a one-time contribution to the pension fund.\n\n• Voluntary Success Sharing: Depending on the business success, you will receive a voluntary success Sharing. In doing so, we want to acknowledge your valuable contribution to the company’s success.\n\n• Attractive surcharges & additional services: You receive 20% time allowance from 8 pm, paid warm-up times, a time credit for changing times and a fair compensation for piquetting outside your working hours.\n\n• Individual development plan: With tailor-made development plans, we specifically promote your individual skills and support your long-term growth – a central component of our sustainability strategy. Learn more .\n\nLearn more about benefits",
+      "de": "Als Health & Safety Lead Region Mittelland stellst du die wirksame Umsetzung von Health & Safety an den Standorten Suhr, Dagmersellen, Kaltbach sicher. Du unterstützt Standortleitungen und Führungskräfte dabei, Sicherheit und Gesundheit als festen Bestandteil ihrer täglichen Führungsarbeit zu verankern.\nDabei bist du mehr als eine fachliche Ansprechperson: Als Sparringspartner:in, Coach und treibende Kraft erkennst du Risiken frühzeitig, schaffst Transparenz und sorgst gemeinsam mit den verantwortlichen Führungskräften für nachhaltige Verbesserungen.\n\nDas kannst du bewirken\n\n• Du identifizierst und bewertest Gefährdungen, Risiken sowie unsichere Bedingungen und Handlungen und leitest daraus wirkungsvolle Präventionsmassnahmen ab.\n• Du setzt zentrale Health-&-Safety-Standards an den betreuten Standorten um, machst lokale Abweichungen sichtbar und unterstützt die Harmonisierung zwischen den Werken.\n• Du berätst, coachst und befähigst Standortleitungen und Führungskräfte, damit sie ihre Verantwortung für Sicherheit und Gesundheit im Arbeitsalltag wirksam wahrnehmen.\n• Du analysierst Unfallereignisse, Near Miss und wiederkehrende Muster, leitest geeignete Massnahmen ab und überprüfst deren Wirksamkeit.\n• Du beurteilst arbeitsbedingte Gesundheits- und Belastungsfaktoren, beispielsweise Ergonomie, körperliche Beanspruchung und Einflüsse der Arbeitsumgebung.\n• Du führst H&S-Begehungen, Audits und Reviews durch, unterstützt Gefährdungsbeurteilungen und Ursachenanalysen und planst Schulungen, Instruktionen sowie Präventionsaktionen.\n• Du bringst Health-&-Safety-Anforderungen an den Schnittstellen zu HR/BGM, Engineering, Facility Management, Nachhaltigkeit und Produktion ein und stellst die konsequente Nachverfolgung vereinbarter Massnahmen sicher.\n\nWeshalb dir das gelingt\n\n• Du verfügst über Erfahrung in der industriellen Produktion und verstehst die Herausforderungen eines operativen Umfelds, idealerweise auch im Schichtbetrieb.\n• Du bringst eine anerkannte Qualifikation als Spezialist:in der Arbeitssicherheit gemäss ASA-Richtlinie mit, mindestens als Sicherheitsfachfrau/-mann beziehungsweise Spezialist:in ASGS. Alternativ bist du bereit und geeignet, diese Qualifikation innerhalb von 24 Monaten nach Funktionsübernahme zu erwerben.\n• Du überzeugst Menschen, schaffst Verbindlichkeit und bewegst auch ohne direkte Weisungsbefugnis nachhaltige Veränderungen.\n• Du trittst gegenüber Führungskräften gleichzeitig fordernd und unterstützend auf und stärkst Health & Safety als Führungsaufgabe.\n• Du denkst analytisch, erkennst Risiken, Ursachen, Muster und Trends und behältst die Umsetzung sowie Wirksamkeit der abgeleiteten Massnahmen konsequent im Blick.\n• Du bringst ein breites Verständnis für Arbeitssicherheit und Gesundheitsschutz mit, etwa zu Gefahrstoffen, Brand-, Gas- und Explosionsschutz, Notfallorganisation, Rechtskonformität und arbeitsbedingten Belastungen.\n• Du kommunizierst auf Deutsch verhandlungssicher und adressatengerecht, baust tragfähige Netzwerke auf und sprichst sicherheitskritische Themen klar an.\n\nDas bieten wir dir\n\n• 6 Wochen Ferien: Geniesse sechs Wochen Ferien pro Jahr. Ab dem 46. Lebensjahr steigert sich dein Urlaubsanspruch schrittweise auf bis zu sieben Wochen.\n\n• Sabbatical & Ferieneinkauf: Gönne dir unbezahlte Ferien oder erweitere deinen Ferienanspruch um bis zu zwei zusätzliche Wochen.\n\n• Dienstjubiläum: Loyalität zahlt sich aus: Alle fünf Jahre belohnen wir deine Treue mit einer Prämie, die du wahlweise auch in Form von Ferien oder als Einmaleinlage in die Pensionskasse beziehen kannst.\n\n• Freiwillige Erfolgsbeteiligung: Je nach Geschäftserfolg erhältst du eine freiwillige Erfolgsbeteiligung. Damit möchten wir deinen wertvollen Beitrag zum Unternehmenserfolg anerkennen.\n\n• Attraktive Zuschläge & Zusatzleistungen: Du erhältst 20 % Zeitzulage ab 20 Uhr, bezahlte Aufwärmzeiten, eine Zeitgutschrift für Umkleidezeiten und eine faire Entschädigung für Piketteinsätze ausserhalb deiner Arbeitszeit.\n\n• Individueller Entwicklungsplan: Mit massgeschneiderten Entwicklungsplänen fördern wir gezielt deine individuellen Kompetenzen und unterstützen dein langfristiges Wachstum – ein zentraler Bestandteil unserer Nachhaltigkeitsstrategie. Erfahre mehr .\n\nMehr über Benefits erfahren",
+      "fr": "En tant que responsable de la santé et de la sécurité dans la région de Mittelland, vous veillez à la mise en œuvre efficace de la santé et de la sécurité dans les localités de Suhr, Dagmersellen et Kaltbach. Vous aidez les gestionnaires de site et les cadres supérieurs à ancrer la sécurité et la santé dans leur travail quotidien de leadership.\nVous êtes plus qu'une personne-ressource professionnelle : En tant que partenaire, coach et force motrice, vous reconnaissez les risques à un stade précoce, créez la transparence et assurez des améliorations durables avec les gestionnaires responsables.\n\nTu peux le faire.\n\n• Vous identifiez et évaluez les dangers, les risques ainsi que les conditions et les actions incertaines et en tirez des mesures de prévention efficaces.\n• Vous appliquez des normes centrales de santé et de sécurité aux endroits surveillés, faites apparaître les écarts locaux et soutenez l'harmonisation entre les usines.\n• Vous conseillez, coachez et autonomisez les gestionnaires et les gestionnaires de sites afin qu'ils assument efficacement leur responsabilité en matière de sécurité et de santé dans le travail quotidien.\n• Vous analysez les événements d'accident, les tendances quasi manquantes et récurrentes, vous obtenez des mesures appropriées et vérifiez leur efficacité.\n• Vous évaluez les facteurs de santé et de stress liés au travail, comme l'ergonomie, le stress physique et les influences du milieu de travail.\n• Vous effectuerez des inspections, des vérifications et des examens en matière de santé et de sécurité, appuyerez l'évaluation des risques et l'analyse des causes profondes, et planifierez la formation, les instructions et les mesures de prévention.\n• Vous introduisez des exigences en matière de santé et de sécurité aux interfaces RH/GMB, en génie, en gestion des installations, en durabilité et en production et vous assurez le suivi cohérent des mesures convenues.\n\nApporte ça avec toi.\n\n• Vous avez de l'expérience dans la production industrielle et comprenez les défis d'un environnement opérationnel, idéalement aussi dans les opérations de équipes.\n• Vous apportez une qualification reconnue en tant que spécialiste : en sécurité au travail selon la directive ASA, au moins en tant que spécialiste ou spécialiste de la sécurité : en ASGS. Sinon, vous êtes prêt et apte à acquérir cette qualification dans les 24 mois suivant votre entrée en fonction.\n• Vous convainquez les gens, créez un engagement et déplacez des changements durables même sans autorité directe.\n• Vous agissez de façon exigeante et solidaire envers les gestionnaires en même temps et renforcez la santé et la sécurité comme tâche de leadership.\n• Vous pensez analytiquement, identifiez les risques, les causes, les tendances et gardez constamment un œil sur la mise en oeuvre et l'efficacité des mesures dérivées.\n• Vous avez une vaste compréhension de la sécurité et de la protection de la santé au travail, comme les substances dangereuses, la protection contre les incendies, le gaz et les explosions, la gestion des urgences, la conformité juridique et les charges liées au travail.\n• Vous communiquez en allemand d'une manière négociable et adressable, construisez des réseaux durables et abordez clairement des sujets critiques pour la sécurité.\n\nC'est ce que nous vous offrons\n\n• 6 semaines de vacances: Profitez de six semaines de vacances par an. À partir de l'âge de 46 ans, votre droit de vacances augmente graduellement jusqu'à sept semaines.\n\n• Achats sabbatiques & vacances: Donnez-vous des vacances impayées ou prolongez votre droit de vacances de deux semaines supplémentaires.\n\n• Anniversaire de service : La fidélité est payante : Tous les cinq ans, nous récompensons votre fidélité avec une prime que vous pouvez également recevoir sous forme de vacances ou de cotisations uniques à la caisse de retraite.\n\n• Partage volontaire du succès : Selon le succès de l'entreprise, vous recevrez un partage volontaire du succès. Ce faisant, nous tenons à souligner votre précieuse contribution au succès de l'entreprise.\n\n• Suppléments attractifs et services supplémentaires: Vous bénéficiez d'une allocation de temps de 20 % à partir de 20 heures, des heures d'échauffement payées, d'un crédit de temps pour les changements d'horaires et d'une juste compensation pour le picting en dehors de vos heures de travail.\n\n• Plan de développement individuel : Avec des plans de développement sur mesure, nous promouvons vos compétences individuelles et soutenons votre croissance à long terme – un élément central de notre stratégie de développement durable. En savoir plus .\n\nEn savoir plus sur les avantages"
+    },
+    "slugByLocale": {
+      "it": "salute-e-sicurezza-lead-region-mittelland-emmi-suhr-aargau",
+      "en": "health-safety-lead-central-plateau-region-emmi-suhr",
+      "de": "health-safety-lead-region-mittelland-emmi-ch",
+      "fr": "sante-et-securite-region-responsable-mittelland-emmi-suhr-aargau"
+    },
+    "sector": "Food & Beverage (dairy)",
+    "expiredAt": "2026-12-17T23:09:03.834Z",
+    "previousSlugs": [
+      "health-safety-lead-region-mittelland-emmi-ch"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "health-safety-lead-region-mittelland-emmi-ch"
+      ],
+      "en": [
+        "health-safety-lead-region-mittelland-emmi-ch"
+      ],
+      "fr": [
+        "health-safety-lead-region-mittelland-emmi-ch"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "health-safety-lead-region-mittelland-emmi-ch": "AG"
+      },
+      "en": {
+        "health-safety-lead-region-mittelland-emmi-ch": "AG"
+      },
+      "fr": {
+        "health-safety-lead-region-mittelland-emmi-ch": "AG"
+      }
+    },
+    "postalCode": "5034",
+    "streetAddress": "Obertelweg 2",
+    "salaryMin": 85500,
+    "salaryMax": 129500,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/health-safety-lead-region-mittelland/82c3b7ff-c8e5-4beb-bd46-3fcc9791b876",
+    "firstSeenAt": "2026-10-26T09:21:32.204Z"
+  },
+  {
+    "id": "emmi-9268a57efc37",
+    "slug": "salute-e-sicurezza-lead-regione-svizzera-orientale-emmi-bischofszell-thurgau",
+    "title": "Health & Safety Lead Region Ostschweiz",
+    "titleByLocale": {
+      "it": "Salute e sicurezza Lead Regione Svizzera orientale",
+      "en": "Health & Safety Lead Region Eastern Switzerland",
+      "de": "Health & Safety Lead Region Ostschweiz",
+      "fr": "Santé et sécurité Région chef de file Suisse orientale"
+    },
+    "company": "Emmi",
+    "companyKey": "emmi",
+    "location": "Bischofszell, Thurgau",
+    "canton": "TG",
+    "addressLocality": "Bischofszell",
+    "descriptionByLocale": {
+      "it": "Come regione di piombo di salute e sicurezza Svizzera orientale, si assicura l'efficace implementazione di salute e sicurezza nelle località Bischofszell, Landquart, Gossau, Hefenhofen, Bever, Stein. Sosteni i responsabili del sito e i dirigenti nell'ancorare la sicurezza e la salute come parte integrante del loro lavoro di leadership quotidiana.\nSei più di una persona di contatto professionale: In qualità di partner, allenatore e forza trainante, riconosce i rischi in una fase iniziale, crea trasparenza e garantisce miglioramenti sostenibili insieme ai responsabili responsabili.\n\nPuoi farlo.\n\n• L'utente identifica e valuta i rischi, i rischi e le condizioni e le azioni incerte e ne ricava misure di prevenzione efficaci.\n• Attuate gli standard di salute e sicurezza centrali nelle sedi sorvegliate, rendete visibili le deviazioni locali e sostenete l'armonizzazione tra gli impianti.\n• Si consiglia, allenatore e responsabili del sito e manager in modo che si assumono efficacemente la loro responsabilità per la sicurezza e la salute nel lavoro quotidiano.\n• Analizzi eventi di incidente, vicino a modelli di miss e ricorrenti, derivi misure appropriate e controlli la loro efficacia.\n• Valuta i fattori di salute e stress legati al lavoro, come l'ergonomia, lo stress fisico e le influenze dell'ambiente di lavoro.\n• Condurrai ispezioni H&S, audit e recensioni, valutazioni dei rischi di supporto e analisi delle cause della radice, e piani di formazione, istruzioni e azioni di prevenzione.\n• Introduce i requisiti di salute e sicurezza nelle interfacce di HR/BGM, ingegneria, gestione delle strutture, sostenibilità e produzione e assicura il follow-up coerente delle misure concordate.\n\nLo porti con te.\n\n• Avete esperienza nella produzione industriale e comprendere le sfide di un ambiente operativo, idealmente anche nelle operazioni a turni.\n• In base alla direttiva ASA, almeno come specialista o specialista in sicurezza sul lavoro, si ottiene una qualifica riconosciuta: in ASGS. In alternativa, sei pronto e adatto ad acquisire questa qualifica entro 24 mesi dall'assunzione di ufficio.\n• Convinci le persone, crea impegno e muovi cambiamenti sostenibili anche senza autorità diretta.\n• Agite in modo esigente e solidale nei confronti dei manager allo stesso tempo e rafforzate la Salute e la Sicurezza come un compito di leadership.\n• Pensi analiticamente, identificare i rischi, cause, modelli e tendenze e tenere costantemente d'occhio l'attuazione e l'efficacia delle misure derivate.\n• Hai una vasta comprensione della sicurezza e della protezione della salute sul lavoro, come sostanze pericolose, antincendio, gas e protezione contro le esplosioni, gestione delle emergenze, conformità giuridica e oneri legati al lavoro.\n• Si comunica in tedesco in modo negoziabile e indirizzabile, costruire reti sostenibili e affrontare chiaramente temi critici per la sicurezza.\n\nQuesto è ciò che vi offriamo\n\n• 6 settimane di vacanza: Godetevi sei settimane di vacanza all'anno. Dall'età di 46 anni, il diritto di vacanza aumenta gradualmente fino a sette settimane.\n\n• Sabbatical & Holiday Shopping: Regalati vacanze non pagate o prolunga il tuo diritto di vacanza fino a due settimane aggiuntive.\n\n• Attraente fondo pensionistico con piani di risparmio flessibili: La nostra fondazione pensione Emmi paga l'interesse per il vostro saldo di pensione al di sopra del minimo legale. Il vostro contributo si basa sul vostro stipendio annuale – senza deduzione di coordinamento. Scegliere tra piano di risparmio standard o più con 1% maggiori contributi di risparmio.\n\n• Condivisione di successo volontaria: A seconda del successo aziendale, riceverai una condivisione volontaria di successo. In questo modo, vogliamo riconoscere il vostro prezioso contributo al successo dell’azienda.\n\n• Piano di sviluppo individuale: con piani di sviluppo su misura, promuoviamo in modo specifico le vostre competenze individuali e sosteniamo la vostra crescita a lungo termine – una componente centrale della nostra strategia di sostenibilità. Per saperne di più.\n\n• Focus sulla vostra salute: Offriamo la gestione della salute professionale, misure preventive e consulenza sociale gratuita dal nostro partner Proitera per le preoccupazioni professionali e private.\n\nMaggiori informazioni sui benefici",
+      "en": "As Health & Safety Lead Region Eastern Switzerland, you ensure the effective implementation of Health & Safety at the locations Bischofszell, Landquart, Gossau, Hefenhofen, Bever, Stein. You support site managers and executives in anchoring safety and health as an integral part of their daily leadership work.\nYou are more than just a professional contact person: As a sparring partner, coach and driving force, you recognise risks at an early stage, create transparency and ensure sustainable improvements together with the responsible managers.\n\nYou can do that.\n\n• You identify and evaluate hazards, risks as well as uncertain conditions and actions and derive effective prevention measures from them.\n• You implement central health and safety standards at the supervised locations, make local deviations visible and support the harmonization between the plants.\n• You advise, coach and empower site managers and managers so that they effectively assume their responsibility for safety and health in everyday work.\n• You analyze accident events, near miss and recurring patterns, derive appropriate measures and check their effectiveness.\n• You assess work-related health and stress factors, such as ergonomics, physical stress and influences of the work environment.\n• You will conduct H&S inspections, audits and reviews, support risk assessments and root cause analysis, and plan training, instructions and prevention actions.\n• You introduce health and safety requirements at the interfaces to HR/BGM, engineering, facility management, sustainability and production and ensure the consistent follow-up of agreed measures.\n\nYou bring that with you\n\n• You have experience in industrial production and understand the challenges of an operational environment, ideally also in shift operations.\n• You bring a recognized qualification as a specialist: in occupational safety according to the ASA directive, at least as a safety specialist or specialist: in ASGS. Alternatively, you are ready and suitable to acquire this qualification within 24 months of assuming office.\n• You convince people, create commitment and move sustainable changes even without direct authority.\n• You act demandingly and supportively towards managers at the same time and strengthen Health & Safety as a leadership task.\n• You think analytically, identify risks, causes, patterns and trends and consistently keep an eye on the implementation and effectiveness of the derived measures.\n• You have a broad understanding of occupational safety and health protection, such as hazardous substances, fire, gas and explosion protection, emergency management, legal compliance and work-related burdens.\n• You communicate in German in a negotiable and addressable manner, build up sustainable networks and clearly address security-critical topics.\n\nThis is what we offer you\n\n• 6 weeks vacation: Enjoy six weeks vacation per year. From the age of 46, your holiday entitlement gradually increases to up to seven weeks.\n\n• Sabbatical & Holiday Shopping: Give yourself unpaid holidays or extend your holiday entitlement by up to two additional weeks.\n\n• Attractive pension fund with flexible savings plans: Our Emmi pension foundation pays interest on your retirement balance above the legal minimum. Your contribution is based on your annual salary – without coordination deduction. Choose between standard or plus savings plan with 1% higher savings contributions.\n\n• Voluntary Success Sharing: Depending on the business success, you will receive a voluntary success Sharing. In doing so, we want to acknowledge your valuable contribution to the company’s success.\n\n• Individual development plan: With tailor-made development plans, we specifically promote your individual skills and support your long-term growth – a central component of our sustainability strategy. Learn more .\n\n• Focus on your health: We offer occupational health management, preventive measures and free social advice from our partner Proitera for professional and private concerns.\n\nLearn more about benefits",
+      "de": "Als Health & Safety Lead Region Ostschweiz stellst du die wirksame Umsetzung von Health & Safety an den Standorten Bischofszell, Landquart, Gossau, Hefenhofen, Bever, Stein sicher. Du unterstützt Standortleitungen und Führungskräfte dabei, Sicherheit und Gesundheit als festen Bestandteil ihrer täglichen Führungsarbeit zu verankern.\nDabei bist du mehr als eine fachliche Ansprechperson: Als Sparringspartner:in, Coach und treibende Kraft erkennst du Risiken frühzeitig, schaffst Transparenz und sorgst gemeinsam mit den verantwortlichen Führungskräften für nachhaltige Verbesserungen.\n\nDas kannst du bewirken\n\n• Du identifizierst und bewertest Gefährdungen, Risiken sowie unsichere Bedingungen und Handlungen und leitest daraus wirkungsvolle Präventionsmassnahmen ab.\n• Du setzt zentrale Health-&-Safety-Standards an den betreuten Standorten um, machst lokale Abweichungen sichtbar und unterstützt die Harmonisierung zwischen den Werken.\n• Du berätst, coachst und befähigst Standortleitungen und Führungskräfte, damit sie ihre Verantwortung für Sicherheit und Gesundheit im Arbeitsalltag wirksam wahrnehmen.\n• Du analysierst Unfallereignisse, Near Miss und wiederkehrende Muster, leitest geeignete Massnahmen ab und überprüfst deren Wirksamkeit.\n• Du beurteilst arbeitsbedingte Gesundheits- und Belastungsfaktoren, beispielsweise Ergonomie, körperliche Beanspruchung und Einflüsse der Arbeitsumgebung.\n• Du führst H&S-Begehungen, Audits und Reviews durch, unterstützt Gefährdungsbeurteilungen und Ursachenanalysen und planst Schulungen, Instruktionen sowie Präventionsaktionen.\n• Du bringst Health-&-Safety-Anforderungen an den Schnittstellen zu HR/BGM, Engineering, Facility Management, Nachhaltigkeit und Produktion ein und stellst die konsequente Nachverfolgung vereinbarter Massnahmen sicher.\n\nWeshalb dir das gelingt\n\n• Du verfügst über Erfahrung in der industriellen Produktion und verstehst die Herausforderungen eines operativen Umfelds, idealerweise auch im Schichtbetrieb.\n• Du bringst eine anerkannte Qualifikation als Spezialist:in der Arbeitssicherheit gemäss ASA-Richtlinie mit, mindestens als Sicherheitsfachfrau/-mann beziehungsweise Spezialist:in ASGS. Alternativ bist du bereit und geeignet, diese Qualifikation innerhalb von 24 Monaten nach Funktionsübernahme zu erwerben.\n• Du überzeugst Menschen, schaffst Verbindlichkeit und bewegst auch ohne direkte Weisungsbefugnis nachhaltige Veränderungen.\n• Du trittst gegenüber Führungskräften gleichzeitig fordernd und unterstützend auf und stärkst Health & Safety als Führungsaufgabe.\n• Du denkst analytisch, erkennst Risiken, Ursachen, Muster und Trends und behältst die Umsetzung sowie Wirksamkeit der abgeleiteten Massnahmen konsequent im Blick.\n• Du bringst ein breites Verständnis für Arbeitssicherheit und Gesundheitsschutz mit, etwa zu Gefahrstoffen, Brand-, Gas- und Explosionsschutz, Notfallorganisation, Rechtskonformität und arbeitsbedingten Belastungen.\n• Du kommunizierst auf Deutsch verhandlungssicher und adressatengerecht, baust tragfähige Netzwerke auf und sprichst sicherheitskritische Themen klar an.\n\nDas bieten wir dir\n\n• 6 Wochen Ferien: Geniesse sechs Wochen Ferien pro Jahr. Ab dem 46. Lebensjahr steigert sich dein Urlaubsanspruch schrittweise auf bis zu sieben Wochen.\n\n• Sabbatical & Ferieneinkauf: Gönne dir unbezahlte Ferien oder erweitere deinen Ferienanspruch um bis zu zwei zusätzliche Wochen.\n\n• Attraktive Pensionskasse mit flexiblen Sparplänen: Unsere Emmi Vorsorgestiftung verzinst dein Altersguthaben über dem gesetzlichen Minimum. Dein Beitrag basiert auf deinem Jahresgehalt – ohne Koordinationsabzug. Wähle zwischen Standard- oder Plus-Sparplan mit 1 % höheren Sparbeiträgen.\n\n• Freiwillige Erfolgsbeteiligung: Je nach Geschäftserfolg erhältst du eine freiwillige Erfolgsbeteiligung. Damit möchten wir deinen wertvollen Beitrag zum Unternehmenserfolg anerkennen.\n\n• Individueller Entwicklungsplan: Mit massgeschneiderten Entwicklungsplänen fördern wir gezielt deine individuellen Kompetenzen und unterstützen dein langfristiges Wachstum – ein zentraler Bestandteil unserer Nachhaltigkeitsstrategie. Erfahre mehr .\n\n• Deine Gesundheit im Fokus: Wir bieten betriebliches Gesundheitsmanagement, präventive Massnahmen und kostenlose Sozialberatung durch unseren Partner Proitera für berufliche und private Anliegen.\n\nMehr über Benefits erfahren",
+      "fr": "En tant que région chef de file en matière de santé et de sécurité en Suisse orientale, vous assurez la mise en œuvre efficace de la santé et de la sécurité aux emplacements Bischofszell, Landquart, Gossau, Hefenhofen, Bever, Stein. Vous aidez les gestionnaires de site et les cadres supérieurs à ancrer la sécurité et la santé dans leur travail quotidien de leadership.\nVous êtes plus qu'une personne-ressource professionnelle : En tant que partenaire, coach et force motrice, vous reconnaissez les risques à un stade précoce, créez la transparence et assurez des améliorations durables avec les gestionnaires responsables.\n\nTu peux le faire.\n\n• Vous identifiez et évaluez les dangers, les risques ainsi que les conditions et les actions incertaines et en tirez des mesures de prévention efficaces.\n• Vous appliquez des normes centrales de santé et de sécurité aux endroits surveillés, faites apparaître les écarts locaux et soutenez l'harmonisation entre les usines.\n• Vous conseillez, coachez et autonomisez les gestionnaires et les gestionnaires de sites afin qu'ils assument efficacement leur responsabilité en matière de sécurité et de santé dans le travail quotidien.\n• Vous analysez les événements d'accident, les tendances quasi manquantes et récurrentes, vous obtenez des mesures appropriées et vérifiez leur efficacité.\n• Vous évaluez les facteurs de santé et de stress liés au travail, comme l'ergonomie, le stress physique et les influences du milieu de travail.\n• Vous effectuerez des inspections, des vérifications et des examens en matière de santé et de sécurité, appuyerez l'évaluation des risques et l'analyse des causes profondes, et planifierez la formation, les instructions et les mesures de prévention.\n• Vous introduisez des exigences en matière de santé et de sécurité aux interfaces RH/GMB, en génie, en gestion des installations, en durabilité et en production et vous assurez le suivi cohérent des mesures convenues.\n\nApporte ça avec toi.\n\n• Vous avez de l'expérience dans la production industrielle et comprenez les défis d'un environnement opérationnel, idéalement aussi dans les opérations de équipes.\n• Vous apportez une qualification reconnue en tant que spécialiste : en sécurité au travail selon la directive ASA, au moins en tant que spécialiste ou spécialiste de la sécurité : en ASGS. Sinon, vous êtes prêt et apte à acquérir cette qualification dans les 24 mois suivant votre entrée en fonction.\n• Vous convainquez les gens, créez un engagement et déplacez des changements durables même sans autorité directe.\n• Vous agissez de façon exigeante et solidaire envers les gestionnaires en même temps et renforcez la santé et la sécurité comme tâche de leadership.\n• Vous pensez analytiquement, identifiez les risques, les causes, les tendances et gardez constamment un œil sur la mise en oeuvre et l'efficacité des mesures dérivées.\n• Vous avez une vaste compréhension de la sécurité et de la protection de la santé au travail, comme les substances dangereuses, la protection contre les incendies, le gaz et les explosions, la gestion des urgences, la conformité juridique et les charges liées au travail.\n• Vous communiquez en allemand d'une manière négociable et adressable, construisez des réseaux durables et abordez clairement des sujets critiques pour la sécurité.\n\nC'est ce que nous vous offrons\n\n• 6 semaines de vacances: Profitez de six semaines de vacances par an. À partir de l'âge de 46 ans, votre droit de vacances augmente graduellement jusqu'à sept semaines.\n\n• Achats sabbatiques & vacances: Donnez-vous des vacances impayées ou prolongez votre droit de vacances de deux semaines supplémentaires.\n\n• Fonds de pension attrayant avec des régimes d'épargne flexibles : Notre fondation de pension Emmi verse des intérêts sur votre solde de retraite au-dessus du minimum légal. Votre cotisation est basée sur votre salaire annuel – sans déduction de coordination. Choisissez entre un régime d'épargne standard ou plus avec des cotisations d'épargne plus élevées de 1%.\n\n• Partage volontaire du succès : Selon le succès de l'entreprise, vous recevrez un partage volontaire du succès. Ce faisant, nous tenons à souligner votre précieuse contribution au succès de l'entreprise.\n\n• Plan de développement individuel : Avec des plans de développement sur mesure, nous promouvons vos compétences individuelles et soutenons votre croissance à long terme – un élément central de notre stratégie de développement durable. En savoir plus .\n\n• Concentrez-vous sur votre santé : nous offrons la gestion de la santé au travail, des mesures préventives et des conseils sociaux gratuits de notre partenaire Proitera pour des préoccupations professionnelles et privées.\n\nEn savoir plus sur les avantages"
+    },
+    "slugByLocale": {
+      "it": "salute-e-sicurezza-lead-regione-svizzera-orientale-emmi-bischofszell-thurgau",
+      "en": "health-safety-lead-region-eastern-switzerland-emmi-bischofszell",
+      "de": "health-safety-lead-region-ostschweiz-emmi-ch",
+      "fr": "sante-et-securite-region-chef-de-file-suisse-orientale-emmi-bischofszell-thurgau"
+    },
+    "sector": "Food & Beverage (dairy)",
+    "expiredAt": "2026-12-17T23:09:03.834Z",
+    "previousSlugs": [
+      "health-safety-lead-region-ostschweiz-emmi-ch"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "health-safety-lead-region-ostschweiz-emmi-ch"
+      ],
+      "en": [
+        "health-safety-lead-region-ostschweiz-emmi-ch"
+      ],
+      "fr": [
+        "health-safety-lead-region-ostschweiz-emmi-ch"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "health-safety-lead-region-ostschweiz-emmi-ch": "TG"
+      },
+      "en": {
+        "health-safety-lead-region-ostschweiz-emmi-ch": "TG"
+      },
+      "fr": {
+        "health-safety-lead-region-ostschweiz-emmi-ch": "TG"
+      }
+    },
+    "postalCode": "9220",
+    "streetAddress": "Steigstrasse 2",
+    "salaryMin": 79000,
+    "salaryMax": 120000,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/health-safety-lead-region-ostschweiz/409035ef-152a-45ac-9219-ea93d32b12c1",
+    "firstSeenAt": "2026-10-26T09:21:32.206Z"
+  },
+  {
+    "id": "emmi-70fc674d059c",
+    "slug": "regione-di-piombo-per-la-salute-e-la-sicurezza-emmi-emmen-luzern",
+    "title": "Health & Safety Lead Region Zentralschweiz",
+    "titleByLocale": {
+      "it": "Regione di piombo per la salute e la sicurezza",
+      "en": "Health & Safety Lead Region Central Switzerland",
+      "de": "Health & Safety Lead Region Zentralschweiz",
+      "fr": "Santé et sécurité Région chef de file Suisse centrale"
+    },
+    "company": "Emmi",
+    "companyKey": "emmi",
+    "location": "Emmen, Luzern",
+    "canton": "LU",
+    "addressLocality": "Emmen",
+    "descriptionByLocale": {
+      "it": "In qualità di regione di piombo per la salute e la sicurezza nella Svizzera centrale, si garantisce l'efficace implementazione di Salute e sicurezza nelle località Emmen, Lucerna St. Karli, Rain, Schlierbach, Frenkendorf. Sosteni i responsabili del sito e i dirigenti nell'ancorare la sicurezza e la salute come parte integrante del loro lavoro di leadership quotidiana.\nSei più di una persona di contatto professionale: In qualità di partner, allenatore e forza trainante, riconosce i rischi in una fase iniziale, crea trasparenza e garantisce miglioramenti sostenibili insieme ai responsabili responsabili.\n\nPuoi farlo.\n\n• L'utente identifica e valuta i rischi, i rischi e le condizioni e le azioni incerte e ne ricava misure di prevenzione efficaci.\n• Attuate gli standard di salute e sicurezza centrali nelle sedi sorvegliate, rendete visibili le deviazioni locali e sostenete l'armonizzazione tra gli impianti.\n• Si consiglia, allenatore e responsabili del sito e manager in modo che si assumono efficacemente la loro responsabilità per la sicurezza e la salute nel lavoro quotidiano.\n• Analizzi eventi di incidente, vicino a modelli di miss e ricorrenti, derivi misure appropriate e controlli la loro efficacia.\n• Valuta i fattori di salute e stress legati al lavoro, come l'ergonomia, lo stress fisico e le influenze dell'ambiente di lavoro.\n• Condurrai ispezioni H&S, audit e recensioni, valutazioni dei rischi di supporto e analisi delle cause della radice, e piani di formazione, istruzioni e azioni di prevenzione.\n• Introduce i requisiti di salute e sicurezza nelle interfacce di HR/BGM, ingegneria, gestione delle strutture, sostenibilità e produzione e assicura il follow-up coerente delle misure concordate.\n\nLo porti con te.\n\n• Avete esperienza nella produzione industriale e comprendere le sfide di un ambiente operativo, idealmente anche nelle operazioni a turni.\n• In base alla direttiva ASA, almeno come specialista o specialista in sicurezza sul lavoro, si ottiene una qualifica riconosciuta: in ASGS. In alternativa, sei pronto e adatto ad acquisire questa qualifica entro 24 mesi dall'assunzione di ufficio.\n• Convinci le persone, crea impegno e muovi cambiamenti sostenibili anche senza autorità diretta.\n• Agite in modo esigente e solidale nei confronti dei manager allo stesso tempo e rafforzate la Salute e la Sicurezza come un compito di leadership.\n• Pensi analiticamente, identificare i rischi, cause, modelli e tendenze e tenere costantemente d'occhio l'attuazione e l'efficacia delle misure derivate.\n• Hai una vasta comprensione della sicurezza e della protezione della salute sul lavoro, come sostanze pericolose, antincendio, gas e protezione contro le esplosioni, gestione delle emergenze, conformità giuridica e oneri legati al lavoro.\n• Si comunica in tedesco in modo negoziabile e indirizzabile, costruire reti sostenibili e affrontare chiaramente temi critici per la sicurezza.\n\nQuesto è ciò che vi offriamo\n\n• 6 settimane di vacanza: Godetevi sei settimane di vacanza all'anno. Dall'età di 46 anni, il diritto di vacanza aumenta gradualmente fino a sette settimane.\n\n• Servizio Anniversario: Loyalty paga: Ogni cinque anni, premiamo la vostra lealtà con un premio, che si può anche ricevere sotto forma di vacanze o come un contributo una volta al fondo pensione.\n\n• Attraente fondo pensionistico con piani di risparmio flessibili: La nostra fondazione pensione Emmi paga l'interesse per il vostro saldo di pensione al di sopra del minimo legale. Il vostro contributo si basa sul vostro stipendio annuale – senza deduzione di coordinamento. Scegliere tra piano di risparmio standard o più con 1% maggiori contributi di risparmio.\n\n• Condivisione di successo volontaria: A seconda del successo aziendale, riceverai una condivisione volontaria di successo. In questo modo, vogliamo riconoscere il vostro prezioso contributo al successo dell’azienda.\n\n• Piano di sviluppo individuale: con piani di sviluppo su misura, promuoviamo in modo specifico le vostre competenze individuali e sosteniamo la vostra crescita a lungo termine – una componente centrale della nostra strategia di sostenibilità. Per saperne di più.\n\n• Focus sulla vostra salute: Offriamo la gestione della salute professionale, misure preventive e consulenza sociale gratuita dal nostro partner Proitera per le preoccupazioni professionali e private.\n\nMaggiori informazioni sui benefici",
+      "en": "As Health & Safety Lead Region Central Switzerland, you ensure the effective implementation of Health & Safety at the locations Emmen, Lucerne St. Karli, Rain, Schlierbach, Frenkendorf. You support site managers and executives in anchoring safety and health as an integral part of their daily leadership work.\nYou are more than just a professional contact person: As a sparring partner, coach and driving force, you recognise risks at an early stage, create transparency and ensure sustainable improvements together with the responsible managers.\n\nYou can do that.\n\n• You identify and evaluate hazards, risks as well as uncertain conditions and actions and derive effective prevention measures from them.\n• You implement central health and safety standards at the supervised locations, make local deviations visible and support the harmonization between the plants.\n• You advise, coach and empower site managers and managers so that they effectively assume their responsibility for safety and health in everyday work.\n• You analyze accident events, near miss and recurring patterns, derive appropriate measures and check their effectiveness.\n• You assess work-related health and stress factors, such as ergonomics, physical stress and influences of the work environment.\n• You will conduct H&S inspections, audits and reviews, support risk assessments and root cause analysis, and plan training, instructions and prevention actions.\n• You introduce health and safety requirements at the interfaces to HR/BGM, engineering, facility management, sustainability and production and ensure the consistent follow-up of agreed measures.\n\nYou bring that with you\n\n• You have experience in industrial production and understand the challenges of an operational environment, ideally also in shift operations.\n• You bring a recognized qualification as a specialist: in occupational safety according to the ASA directive, at least as a safety specialist or specialist: in ASGS. Alternatively, you are ready and suitable to acquire this qualification within 24 months of assuming office.\n• You convince people, create commitment and move sustainable changes even without direct authority.\n• You act demandingly and supportively towards managers at the same time and strengthen Health & Safety as a leadership task.\n• You think analytically, identify risks, causes, patterns and trends and consistently keep an eye on the implementation and effectiveness of the derived measures.\n• You have a broad understanding of occupational safety and health protection, such as hazardous substances, fire, gas and explosion protection, emergency management, legal compliance and work-related burdens.\n• You communicate in German in a negotiable and addressable manner, build up sustainable networks and clearly address security-critical topics.\n\nThis is what we offer you\n\n• 6 weeks vacation: Enjoy six weeks vacation per year. From the age of 46, your holiday entitlement gradually increases to up to seven weeks.\n\n• Service Anniversary: Loyalty pays off: Every five years, we reward your loyalty with a premium, which you can also receive in the form of holidays or as a one-time contribution to the pension fund.\n\n• Attractive pension fund with flexible savings plans: Our Emmi pension foundation pays interest on your retirement balance above the legal minimum. Your contribution is based on your annual salary – without coordination deduction. Choose between standard or plus savings plan with 1% higher savings contributions.\n\n• Voluntary Success Sharing: Depending on the business success, you will receive a voluntary success Sharing. In doing so, we want to acknowledge your valuable contribution to the company’s success.\n\n• Individual development plan: With tailor-made development plans, we specifically promote your individual skills and support your long-term growth – a central component of our sustainability strategy. Learn more .\n\n• Focus on your health: We offer occupational health management, preventive measures and free social advice from our partner Proitera for professional and private concerns.\n\nLearn more about benefits",
+      "de": "Als Health & Safety Lead Region Zentralschweiz stellst du die wirksame Umsetzung von Health & Safety an den Standorten Emmen, Luzern St. Karli, Rain, Schlierbach, Frenkendorf sicher. Du unterstützt Standortleitungen und Führungskräfte dabei, Sicherheit und Gesundheit als festen Bestandteil ihrer täglichen Führungsarbeit zu verankern.\nDabei bist du mehr als eine fachliche Ansprechperson: Als Sparringspartner:in, Coach und treibende Kraft erkennst du Risiken frühzeitig, schaffst Transparenz und sorgst gemeinsam mit den verantwortlichen Führungskräften für nachhaltige Verbesserungen.\n\nDas kannst du bewirken\n\n• Du identifizierst und bewertest Gefährdungen, Risiken sowie unsichere Bedingungen und Handlungen und leitest daraus wirkungsvolle Präventionsmassnahmen ab.\n• Du setzt zentrale Health-&-Safety-Standards an den betreuten Standorten um, machst lokale Abweichungen sichtbar und unterstützt die Harmonisierung zwischen den Werken.\n• Du berätst, coachst und befähigst Standortleitungen und Führungskräfte, damit sie ihre Verantwortung für Sicherheit und Gesundheit im Arbeitsalltag wirksam wahrnehmen.\n• Du analysierst Unfallereignisse, Near Miss und wiederkehrende Muster, leitest geeignete Massnahmen ab und überprüfst deren Wirksamkeit.\n• Du beurteilst arbeitsbedingte Gesundheits- und Belastungsfaktoren, beispielsweise Ergonomie, körperliche Beanspruchung und Einflüsse der Arbeitsumgebung.\n• Du führst H&S-Begehungen, Audits und Reviews durch, unterstützt Gefährdungsbeurteilungen und Ursachenanalysen und planst Schulungen, Instruktionen sowie Präventionsaktionen.\n• Du bringst Health-&-Safety-Anforderungen an den Schnittstellen zu HR/BGM, Engineering, Facility Management, Nachhaltigkeit und Produktion ein und stellst die konsequente Nachverfolgung vereinbarter Massnahmen sicher.\n\nWeshalb dir das gelingt\n\n• Du verfügst über Erfahrung in der industriellen Produktion und verstehst die Herausforderungen eines operativen Umfelds, idealerweise auch im Schichtbetrieb.\n• Du bringst eine anerkannte Qualifikation als Spezialist:in der Arbeitssicherheit gemäss ASA-Richtlinie mit, mindestens als Sicherheitsfachfrau/-mann beziehungsweise Spezialist:in ASGS. Alternativ bist du bereit und geeignet, diese Qualifikation innerhalb von 24 Monaten nach Funktionsübernahme zu erwerben.\n• Du überzeugst Menschen, schaffst Verbindlichkeit und bewegst auch ohne direkte Weisungsbefugnis nachhaltige Veränderungen.\n• Du trittst gegenüber Führungskräften gleichzeitig fordernd und unterstützend auf und stärkst Health & Safety als Führungsaufgabe.\n• Du denkst analytisch, erkennst Risiken, Ursachen, Muster und Trends und behältst die Umsetzung sowie Wirksamkeit der abgeleiteten Massnahmen konsequent im Blick.\n• Du bringst ein breites Verständnis für Arbeitssicherheit und Gesundheitsschutz mit, etwa zu Gefahrstoffen, Brand-, Gas- und Explosionsschutz, Notfallorganisation, Rechtskonformität und arbeitsbedingten Belastungen.\n• Du kommunizierst auf Deutsch verhandlungssicher und adressatengerecht, baust tragfähige Netzwerke auf und sprichst sicherheitskritische Themen klar an.\n\nDas bieten wir dir\n\n• 6 Wochen Ferien: Geniesse sechs Wochen Ferien pro Jahr. Ab dem 46. Lebensjahr steigert sich dein Urlaubsanspruch schrittweise auf bis zu sieben Wochen.\n\n• Dienstjubiläum: Loyalität zahlt sich aus: Alle fünf Jahre belohnen wir deine Treue mit einer Prämie, die du wahlweise auch in Form von Ferien oder als Einmaleinlage in die Pensionskasse beziehen kannst.\n\n• Attraktive Pensionskasse mit flexiblen Sparplänen: Unsere Emmi Vorsorgestiftung verzinst dein Altersguthaben über dem gesetzlichen Minimum. Dein Beitrag basiert auf deinem Jahresgehalt – ohne Koordinationsabzug. Wähle zwischen Standard- oder Plus-Sparplan mit 1 % höheren Sparbeiträgen.\n\n• Freiwillige Erfolgsbeteiligung: Je nach Geschäftserfolg erhältst du eine freiwillige Erfolgsbeteiligung. Damit möchten wir deinen wertvollen Beitrag zum Unternehmenserfolg anerkennen.\n\n• Individueller Entwicklungsplan: Mit massgeschneiderten Entwicklungsplänen fördern wir gezielt deine individuellen Kompetenzen und unterstützen dein langfristiges Wachstum – ein zentraler Bestandteil unserer Nachhaltigkeitsstrategie. Erfahre mehr .\n\n• Deine Gesundheit im Fokus: Wir bieten betriebliches Gesundheitsmanagement, präventive Massnahmen und kostenlose Sozialberatung durch unseren Partner Proitera für berufliche und private Anliegen.\n\nMehr über Benefits erfahren",
+      "fr": "En tant que chef de file en matière de santé et de sécurité en Suisse centrale, vous assurez la mise en œuvre efficace de la santé et de la sécurité sur les sites Emmen, Lucerne St. Karli, Rain, Schlierbach, Frenkendorf. Vous aidez les gestionnaires de site et les cadres supérieurs à ancrer la sécurité et la santé dans leur travail quotidien de leadership.\nVous êtes plus qu'une personne-ressource professionnelle : En tant que partenaire, coach et force motrice, vous reconnaissez les risques à un stade précoce, créez la transparence et assurez des améliorations durables avec les gestionnaires responsables.\n\nTu peux le faire.\n\n• Vous identifiez et évaluez les dangers, les risques ainsi que les conditions et les actions incertaines et en tirez des mesures de prévention efficaces.\n• Vous appliquez des normes centrales de santé et de sécurité aux endroits surveillés, faites apparaître les écarts locaux et soutenez l'harmonisation entre les usines.\n• Vous conseillez, coachez et autonomisez les gestionnaires et les gestionnaires de sites afin qu'ils assument efficacement leur responsabilité en matière de sécurité et de santé dans le travail quotidien.\n• Vous analysez les événements d'accident, les tendances quasi manquantes et récurrentes, vous obtenez des mesures appropriées et vérifiez leur efficacité.\n• Vous évaluez les facteurs de santé et de stress liés au travail, comme l'ergonomie, le stress physique et les influences du milieu de travail.\n• Vous effectuerez des inspections, des vérifications et des examens en matière de santé et de sécurité, appuyerez l'évaluation des risques et l'analyse des causes profondes, et planifierez la formation, les instructions et les mesures de prévention.\n• Vous introduisez des exigences en matière de santé et de sécurité aux interfaces RH/GMB, en génie, en gestion des installations, en durabilité et en production et vous assurez le suivi cohérent des mesures convenues.\n\nApporte ça avec toi.\n\n• Vous avez de l'expérience dans la production industrielle et comprenez les défis d'un environnement opérationnel, idéalement aussi dans les opérations de équipes.\n• Vous apportez une qualification reconnue en tant que spécialiste : en sécurité au travail selon la directive ASA, au moins en tant que spécialiste ou spécialiste de la sécurité : en ASGS. Sinon, vous êtes prêt et apte à acquérir cette qualification dans les 24 mois suivant votre entrée en fonction.\n• Vous convainquez les gens, créez un engagement et déplacez des changements durables même sans autorité directe.\n• Vous agissez de façon exigeante et solidaire envers les gestionnaires en même temps et renforcez la santé et la sécurité comme tâche de leadership.\n• Vous pensez analytiquement, identifiez les risques, les causes, les tendances et gardez constamment un œil sur la mise en oeuvre et l'efficacité des mesures dérivées.\n• Vous avez une vaste compréhension de la sécurité et de la protection de la santé au travail, comme les substances dangereuses, la protection contre les incendies, le gaz et les explosions, la gestion des urgences, la conformité juridique et les charges liées au travail.\n• Vous communiquez en allemand d'une manière négociable et adressable, construisez des réseaux durables et abordez clairement des sujets critiques pour la sécurité.\n\nC'est ce que nous vous offrons\n\n• 6 semaines de vacances: Profitez de six semaines de vacances par an. À partir de l'âge de 46 ans, votre droit de vacances augmente graduellement jusqu'à sept semaines.\n\n• Anniversaire de service : La fidélité est payante : Tous les cinq ans, nous récompensons votre fidélité avec une prime que vous pouvez également recevoir sous forme de vacances ou de cotisations uniques à la caisse de retraite.\n\n• Fonds de pension attrayant avec des régimes d'épargne flexibles : Notre fondation de pension Emmi verse des intérêts sur votre solde de retraite au-dessus du minimum légal. Votre cotisation est basée sur votre salaire annuel – sans déduction de coordination. Choisissez entre un régime d'épargne standard ou plus avec des cotisations d'épargne plus élevées de 1%.\n\n• Partage volontaire du succès : Selon le succès de l'entreprise, vous recevrez un partage volontaire du succès. Ce faisant, nous tenons à souligner votre précieuse contribution au succès de l'entreprise.\n\n• Plan de développement individuel : Avec des plans de développement sur mesure, nous promouvons vos compétences individuelles et soutenons votre croissance à long terme – un élément central de notre stratégie de développement durable. En savoir plus .\n\n• Concentrez-vous sur votre santé : nous offrons la gestion de la santé au travail, des mesures préventives et des conseils sociaux gratuits de notre partenaire Proitera pour des préoccupations professionnelles et privées.\n\nEn savoir plus sur les avantages"
+    },
+    "slugByLocale": {
+      "it": "regione-di-piombo-per-la-salute-e-la-sicurezza-emmi-emmen-luzern",
+      "en": "health-safety-lead-region-central-switzerland-emmi-emmen",
+      "de": "health-safety-lead-region-zentralschweiz-emmi-ch",
+      "fr": "sante-et-securite-region-chef-de-file-suisse-centrale-emmi-emmen-luzern"
+    },
+    "sector": "Food & Beverage (dairy)",
+    "expiredAt": "2026-12-17T23:09:03.832Z",
+    "previousSlugs": [
+      "health-safety-lead-region-zentralschweiz-emmi-ch"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "health-safety-lead-region-zentralschweiz-emmi-ch"
+      ],
+      "en": [
+        "health-safety-lead-region-zentralschweiz-emmi-ch"
+      ],
+      "fr": [
+        "health-safety-lead-region-zentralschweiz-emmi-ch"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "health-safety-lead-region-zentralschweiz-emmi-ch": "LU"
+      },
+      "en": {
+        "health-safety-lead-region-zentralschweiz-emmi-ch": "LU"
+      },
+      "fr": {
+        "health-safety-lead-region-zentralschweiz-emmi-ch": "LU"
+      }
+    },
+    "postalCode": "6032",
+    "streetAddress": "Seetalstrasse 200",
+    "salaryMin": 96000,
+    "salaryMax": 146000,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/health-safety-lead-region-zentralschweiz/ba5b9e69-9970-4f36-81ca-1524a050a668",
+    "firstSeenAt": "2026-10-26T09:21:32.208Z"
+  },
+  {
+    "id": "emmi-30c06aa10672-r31b2ab2a",
+    "slug": "manutenzione-del-campione-del-processo-di-affari-emmi-luzern-luzern-ebe1f05d",
+    "title": "Business Process Champion Maintenance",
+    "titleByLocale": {
+      "it": "Manutenzione del campione del processo di affari",
+      "en": "Business Process Champion Maintenance",
+      "de": "Business Process Champion Maintenance",
+      "fr": "Entretien des champions des processus opérationnels"
+    },
+    "company": "Emmi",
+    "companyKey": "emmi",
+    "location": "Luzern, Luzern",
+    "canton": "LU",
+    "addressLocality": "Luzern",
+    "descriptionByLocale": {
+      "it": "Crea il paesaggio di processo di Emmi con noi come Business Process Champion e assicurati che la nostra produzione e la qualità dei nostri prodotti siano garantiti attraverso un efficiente processo di manutenzione tecnica. Il vostro luogo di lavoro esatto può essere determinato insieme durante il processo di reclutamento. Una certa disponibilità a viaggiare tra le nostre sedi in Svizzera dovrebbe implementare i progetti in loco.\n\nPuoi farlo.\n\n• Sarai responsabile e svilupperai i nostri processi e sistemi di manutenzione cross-site, in particolare SAP PM (Plant Maintenance).\n\n• Progettare processi di manutenzione uniformi, definire gli standard, documentarli e identificare il potenziale di ottimizzazione mirato.\n\n• Potrai condurre il rollout cross-location della gestione degli asset nel settore della tecnologia e sostenere l'ancoraggio sostenibile delle strategie di manutenzione nelle nostre sedi.\n\n• Si avvia, guida e accompagna progetti relativi alla manutenzione e ottimizzazione dei processi.\n\n• Insieme ai nostri siti produttivi e alle aree specializzate rilevanti, ottimizzate l'uso dei nostri sistemi di manutenzione e apportate così un importante contributo alla disponibilità degli impianti e all'efficienza dei costi.\n\n• Coordinate, formate e potenziate la nostra Manutenzione Key User e promuovete lo scambio di conoscenze trasversali.\n\nPerché hai successo?\n\n• Hai completato la formazione professionale tecnica e una formazione ulteriore come tecnico HF o una qualifica paragonabile, idealmente con esperienza nella progettazione di ingegneria e manutenzione.\n\n• Hai già esperienza nella progettazione, standardizzazione e ottimizzazione dei processi e hai conoscenza di SAP PM o sistemi di manutenzione comparabili, nonché esperienza nel lavoro di progetto.\n\n• Sei caratterizzato da forti capacità di problem solving in situazioni complesse.\n\n• Avete una forte capacità di comunicazione e godetevi la cooperazione interdisciplinare.\n\n• Si lavora in modo indipendente, strutturato e orientato verso l'obiettivo e mantenere una panoramica anche sotto alto carico di lavoro.\n\n• L'adattabilità e l'apertura al cambiamento e la buona conoscenza del tedesco nelle parole e nella scrittura completano il tuo profilo. La conoscenza dell'inglese è un vantaggio.\n\nQuesto è ciò che vi offriamo\n\n• 6 settimane di vacanza: Godetevi sei settimane di vacanza all'anno. Dall'età di 46 anni, il diritto di vacanza aumenta gradualmente fino a sette settimane.\n\n• Home Office: Con noi puoi spendere fino al 40% del tuo tempo di lavoro (con una posizione al 100%) in modo flessibile nell'ufficio di casa, per cui ti supportiamo come datore di lavoro con le attrezzature tecniche per il tuo ufficio.\n\n• Modelli di tempo di lavoro flessibili: Offriamo vari modelli di tempo di lavoro, come flessibilità o tempo di lavoro affidabile, al fine di soddisfare le esigenze personali e desideri dei nostri dipendenti.\n\n• Sabbatical & Holiday Shopping: Regalati vacanze non pagate o prolunga il tuo diritto di vacanza fino a due settimane aggiuntive.\n\n• Attraente fondo pensionistico con piani di risparmio flessibili: La nostra fondazione pensione Emmi paga l'interesse per il vostro saldo di pensione al di sopra del minimo legale. Il vostro contributo si basa sul vostro stipendio annuale – senza deduzione di coordinamento. Scegliere tra piano di risparmio standard o più con 1% maggiori contributi di risparmio.\n\n• Ulteriori opportunità di formazione e sviluppo: Emmi si concentra sull'ulteriore sviluppo dei nostri dipendenti: Offriamo programmi di talento, supporto formazione e formazione ulteriore e promuovere tutte le competenze per la vostra crescita professionale. Scopri di più sulle nostre offerte di sviluppo qui.\n\nMaggiori informazioni sui benefici",
+      "en": "Create Emmi’s process landscape with us as Business Process Champion and ensure that our production and the quality of our products are ensured through an efficient, technical maintenance process. Your exact place of work can be determined together during the recruitment process. A certain willingness to travel between our locations in Switzerland is expected to implement the projects on site.\n\nYou can do that.\n\n• You will be responsible for and develop our cross-site maintenance processes and systems, in particular SAP PM (Plant Maintenance).\n\n• You design uniform maintenance processes, define standards, document them and identify targeted optimization potential.\n\n• You will lead the cross-location rollout of asset management in the area of technology and support the sustainable anchoring of maintenance strategies at our locations.\n\n• You initiate, lead and accompany projects related to maintenance and process optimization.\n\n• Together with our production sites and relevant specialist areas, you optimize the use of our maintenance systems and thus make an important contribution to plant availability and cost-effectiveness.\n\n• You coordinate, train and empower our Key User Maintenance and promote cross-location knowledge exchange.\n\nWhy do you succeed?\n\n• You have completed technical vocational training and further training as a technician HF or a comparable qualification, ideally with experience in engineering and maintenance planning.\n\n• You already have experience in the design, standardization and optimization of processes and have knowledge of SAP PM or comparable maintenance systems as well as experience in project work.\n\n• You are characterized by strong problem-solving skills in complex situations.\n\n• You have a strong communication ability and enjoy the interdisciplinary cooperation.\n\n• You work independently, structured and goal-oriented and keep an overview even under high workload.\n\n• Your adaptability and openness to change as well as very good knowledge of German in words and writing round off your profile. Knowledge of English is an advantage.\n\nThis is what we offer you\n\n• 6 weeks vacation: Enjoy six weeks vacation per year. From the age of 46, your holiday entitlement gradually increases to up to seven weeks.\n\n• Home Office: With us you can spend up to 40% of your working time (with a 100% position) flexibly in the home office, whereby we support you as an employer with the technical equipment for your home office.\n\n• Flexible working time models: We offer various working time models, such as flexibilities or trusted working time, in order to meet the personal needs and wishes of our employees.\n\n• Sabbatical & Holiday Shopping: Give yourself unpaid holidays or extend your holiday entitlement by up to two additional weeks.\n\n• Attractive pension fund with flexible savings plans: Our Emmi pension foundation pays interest on your retirement balance above the legal minimum. Your contribution is based on your annual salary – without coordination deduction. Choose between standard or plus savings plan with 1% higher savings contributions.\n\n• Further education and development opportunities: Emmi focuses on the further development of our employees: We offer talent programs, support training and further education and promote all skills for your professional growth. Find out more about our development offers here.\n\nLearn more about benefits",
+      "de": "Gestalte mit uns als Business Process Champion die Prozesslandschaft von Emmi und sorge dafür, dass unsere Produktion und die Qualität unserer Produkte durch einen effizienten, technischen Unterhaltsprozess sichergestellt werden. Dein genauer Arbeitsort kann während dem Rekrutierungsprozess gemeinsam bestimmt werden. Eine gewisse Reisebereitschaft zwischen unseren Standorten in der Schweiz wird erwartet, um die Projekte vor Ort umzusetzen.\n\nDas kannst du bewirken\n\n• Du verantwortest und entwickelst unsere standortübergreifenden Instandhaltungsprozesse und -systeme weiter, insbesondere SAP PM (Plant Maintenance).\n\n• Du gestaltest einheitliche Instandhaltungsprozesse, definierst Standards, dokumentierst diese und identifizierst gezielt Optimierungspotenziale.\n\n• Du leitest den standortübergreifenden Rollout des Asset Managements im Bereich Technik und begleitest die nachhaltige Verankerung der Instandhaltungsstrategien an unseren Standorten.\n\n• Du initiierst, leitest und begleitest Projekte rund um die Instandhaltung und Prozessoptimierung.\n\n• Gemeinsam mit unseren Produktionsstandorten und relevanten Fachbereichen optimierst du die Nutzung unserer Instandhaltungssysteme und leistest damit einen wichtigen Beitrag zur Anlagenverfügbarkeit und Wirtschaftlichkeit.\n\n• Du koordinierst, schulst und befähigst unsere Key User Maintenance und förderst den standortübergreifenden Wissensaustausch.\n\nWeshalb dir das gelingt\n\n• Du hast eine abgeschlossene technische Berufsausbildung und eine Weiterbildung als Techniker HF oder eine vergleichbare Qualifikation, idealerweise mit Erfahrung in der Technik und Instandhaltungsplanung.\n\n• Du hast bereits Erfahrungen in der Gestaltung, Standardisierung und Optimierung von Prozessen und verfügst über Kenntnisse in SAP PM oder vergleichbaren Instandhaltungssystemen sowie Erfahrung in der Projektarbeit.\n\n• Du zeichnest dich durch ausgeprägte Problemlösungsfähigkeiten in komplexen Situationen aus.\n\n• Du verfügst über eine ausgeprägte Kommunikationsfähigkeit und hast Freude an der interdisziplinären Zusammenarbeit.\n\n• Du arbeitest selbstständig, strukturiert und zielorientiert und behältst auch bei hoher Arbeitsbelastung den Überblick.\n\n• Deine Anpassungsfähigkeit und Offenheit für Veränderungen sowie sehr gute Deutschkenntnisse in Wort und Schrift runden dein Profil ab. Englischkenntnisse sind von Vorteil.\n\nDas bieten wir dir\n\n• 6 Wochen Ferien: Geniesse sechs Wochen Ferien pro Jahr. Ab dem 46. Lebensjahr steigert sich dein Urlaubsanspruch schrittweise auf bis zu sieben Wochen.\n\n• Home Office: Bei uns kannst du bis zu 40 % deiner Arbeitszeit (bei einer 100-%-Stelle) flexibel im Homeoffice verbringen, wobei wir dich als Arbeitgeberin bei der technischen Ausstattung für dein Homeoffice unterstützen.\n\n• Flexible Arbeitszeitmodelle: Wir bieten verschiedene Arbeitszeitmodelle wie Gleit- oder Vertrauensarbeitszeit, um den persönlichen Bedürfnissen und Wünschen unserer Mitarbeitenden gerecht zu werden.\n\n• Sabbatical & Ferieneinkauf: Gönne dir unbezahlte Ferien oder erweitere deinen Ferienanspruch um bis zu zwei zusätzliche Wochen.\n\n• Attraktive Pensionskasse mit flexiblen Sparplänen: Unsere Emmi Vorsorgestiftung verzinst dein Altersguthaben über dem gesetzlichen Minimum. Dein Beitrag basiert auf deinem Jahresgehalt – ohne Koordinationsabzug. Wähle zwischen Standard- oder Plus-Sparplan mit 1 % höheren Sparbeiträgen.\n\n• Weiterbildung & Entwicklungsmöglichkeiten: Bei Emmi steht die Weiterentwicklung unserer Mitarbeitenden im Vordergrund: Wir bieten Talentprogramme, unterstützen Aus- und Weiterbildungen und fördern alle Kompetenzen für dein berufliches Wachstum. Erfahre hier mehr über unsere Entwicklungsangebote.\n\nMehr über Benefits erfahren",
+      "fr": "Créez le paysage des processus Emmi avec nous en tant que champion des processus d'affaires et assurez-vous que notre production et la qualité de nos produits sont assurés par un processus de maintenance technique efficace. Votre lieu de travail exact peut être déterminé ensemble pendant le processus de recrutement. Une certaine volonté de voyager entre nos sites en Suisse est attendue pour mettre en œuvre les projets sur place.\n\nTu peux le faire.\n\n• Vous serez responsable et développerez nos processus et systèmes de maintenance trans-site, en particulier SAP PM (Maintenance de Plantes).\n\n• Vous concevez des processus de maintenance uniformes, définissez des normes, documentez-les et identifiez le potentiel d'optimisation ciblé.\n\n• Vous dirigerez le déploiement croisé de la gestion d'actifs dans le domaine de la technologie et soutiendra l'ancrage durable des stratégies de maintenance dans nos sites.\n\n• Vous lancez, dirigez et accompagnez des projets liés à la maintenance et à l'optimisation des processus.\n\n• Avec nos sites de production et nos domaines spécialisés, vous optimisez l'utilisation de nos systèmes de maintenance et contribuez ainsi de façon importante à la disponibilité et à la rentabilité des installations.\n\n• Vous coordonnez, formez et autonomisez notre Maintenance des utilisateurs clés et favorisez l'échange de connaissances entre les emplacements.\n\nPourquoi tu réussis ?\n\n• Vous avez suivi une formation professionnelle technique et une formation continue en tant que technicien HF ou une qualification comparable, idéalement avec une expérience en ingénierie et en planification de maintenance.\n\n• Vous avez déjà une expérience dans la conception, la normalisation et l'optimisation des processus et avez une connaissance de SAP PM ou de systèmes de maintenance comparables ainsi que l'expérience dans le travail de projet.\n\n• Vous êtes caractérisé par de solides compétences en résolution de problèmes dans des situations complexes.\n\n• Vous avez une forte capacité de communication et profitez de la coopération interdisciplinaire.\n\n• Vous travaillez de façon indépendante, structurée et orientée vers les objectifs et gardez un aperçu même sous une charge de travail élevée.\n\n• Votre adaptabilité et votre ouverture au changement ainsi qu'une très bonne connaissance de l'allemand en mots et en écriture complètent votre profil. La connaissance de l'anglais est un avantage.\n\nC'est ce que nous vous offrons.\n\n• 6 semaines de vacances: Profitez de six semaines de vacances par an. À partir de l'âge de 46 ans, votre droit de vacances augmente graduellement jusqu'à sept semaines.\n\n• Home Office: Avec nous, vous pouvez passer jusqu'à 40% de votre temps de travail (avec une position de 100%) flexible dans le bureau à domicile, où nous vous accompagnons en tant qu'employeur avec l'équipement technique pour votre bureau à domicile.\n\n• Modèles flexibles de temps de travail: Nous offrons divers modèles de temps de travail, tels que des flexibilités ou un temps de travail de confiance, afin de répondre aux besoins et aux souhaits personnels de nos employés.\n\n• Achats sabbatiques & vacances: Donnez-vous des vacances impayées ou prolongez votre droit de vacances de deux semaines supplémentaires.\n\n• Fonds de pension attrayant avec des régimes d'épargne flexibles : Notre fondation de pension Emmi verse des intérêts sur votre solde de retraite au-dessus du minimum légal. Votre cotisation est basée sur votre salaire annuel – sans déduction de coordination. Choisissez entre un régime d'épargne standard ou plus avec des cotisations d'épargne plus élevées de 1%.\n\n• Possibilités de formation continue et de développement : Emmi met l'accent sur le perfectionnement de ses employés : Nous offrons des programmes de talent, de soutien à la formation et à la formation continue et de promouvoir toutes les compétences pour votre croissance professionnelle. En savoir plus sur nos offres de développement ici.\n\nEn savoir plus sur les avantages"
+    },
+    "slugByLocale": {
+      "it": "manutenzione-del-campione-del-processo-di-affari-emmi-luzern-luzern-ebe1f05d",
+      "en": "business-process-champion-maintenance-emmi-ch-f0715a1f",
+      "de": "business-process-champion-maintenance-emmi-ch-f0715a1f",
+      "fr": "entretien-des-champions-des-processus-operationnels-emmi-luzern-luzern-173bb261"
+    },
+    "sector": "Food & Beverage (dairy)",
+    "expiredAt": "2026-12-17T23:04:39.968Z",
+    "previousSlugsByLocale": {
+      "it": [
+        "business-process-champion-maintenance-emmi-ch-f0715a1f",
+        "manutenzione-del-campione-del-processo-di-affari-emmi-luzern-luzern-ebe1f05d"
+      ],
+      "fr": [
+        "business-process-champion-maintenance-emmi-ch-f0715a1f",
+        "entretien-des-champions-des-processus-operationnels-emmi-luzern-luzern-173bb261"
+      ],
+      "en": [
+        "business-process-champion-maintenance-emmi-ch-f0715a1f"
+      ],
+      "de": [
+        "business-process-champion-maintenance-emmi-ch-f0715a1f"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "manutenzione-del-campione-del-processo-di-affari-emmi-luzern-luzern-ebe1f05d": "LU",
+        "business-process-champion-maintenance-emmi-ch-f0715a1f": "LU"
+      },
+      "en": {
+        "business-process-champion-maintenance-emmi-ch-f0715a1f": "LU"
+      },
+      "de": {
+        "business-process-champion-maintenance-emmi-ch-f0715a1f": "LU"
+      },
+      "fr": {
+        "entretien-des-champions-des-processus-operationnels-emmi-luzern-luzern-173bb261": "LU",
+        "business-process-champion-maintenance-emmi-ch-f0715a1f": "LU"
+      }
+    },
+    "postalCode": "6003",
+    "streetAddress": "Landenbergstrasse 1",
+    "salaryMin": 69500,
+    "salaryMax": 106000,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/business-process-champion-maintenance/bf9a1b70-25c0-43ec-95f4-f80cfa239f66",
+    "firstSeenAt": "2026-12-02T15:00:25.053Z"
+  },
+  {
     "id": "emmi-7df72ca8ff4b",
     "slug": "operatore-trice-di-impianto-nella-produzione-di-formaggio-emmi-emmen",
     "title": "Anlagenführer:in Käseproduktion",
@@ -1374,24 +1872,36 @@
         "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-76875cbf",
         "operatore-operatrice-di-macchine-per-il-riempimento-del-latte-emmi-bischofszell-thurgau-aca5b739",
         "maschinenfuhrer-in-milchabfullung-emmi-ch-bc74efd2",
-        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2"
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2",
+        "operatore-operatrice-di-macchine-per-il-riempimento-del-latte-emmi-bischofszell",
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell",
+        "operatore-operatrice-di-macchine-per-il-riempimento-del-latte-emmi-bischofszell-thurgau",
+        "maschinenfuhrer-in-milchabfullung-emmi-ch"
       ],
       "en": [
         "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-76875cbf",
         "maschinenfuhrer-in-milchabfullung-emmi-ch",
         "machine-operator-milk-filling-emmi-bischofszell-thurgau-54958690",
-        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2"
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2",
+        "machine-operator-milk-filling-emmi-bischofszell",
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell",
+        "machine-operator-milk-filling-emmi-bischofszell-thurgau"
       ],
       "de": [
         "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-76875cbf",
         "maschinenfuhrer-in-milchabfullung-emmi-ch-bc74efd2",
-        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2"
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2",
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell",
+        "maschinenfuhrer-in-milchabfullung-emmi-ch"
       ],
       "fr": [
         "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-76875cbf",
         "maschinenfuhrer-in-milchabfullung-emmi-ch",
         "conducteur-trice-de-machines-pour-le-remplissage-du-lait-emmi-bischofszell-thurgau-22f4d2c8",
-        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2"
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2",
+        "conducteur-trice-de-machines-pour-le-remplissage-du-lait-emmi-bischofszell",
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell",
+        "conducteur-trice-de-machines-pour-le-remplissage-du-lait-emmi-bischofszell-thurgau"
       ]
     },
     "postalCode": "9220",
@@ -1410,7 +1920,14 @@
       "maschinenfuhrer-in-milchabfullung-emmi-ch-bc74efd2",
       "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2",
       "machine-operator-milk-filling-emmi-bischofszell-thurgau-54958690",
-      "conducteur-trice-de-machines-pour-le-remplissage-du-lait-emmi-bischofszell-thurgau-22f4d2c8"
+      "conducteur-trice-de-machines-pour-le-remplissage-du-lait-emmi-bischofszell-thurgau-22f4d2c8",
+      "operatore-operatrice-di-macchine-per-il-riempimento-del-latte-emmi-bischofszell",
+      "maschinenfuhrer-in-milchabfullung-emmi-bischofszell",
+      "operatore-operatrice-di-macchine-per-il-riempimento-del-latte-emmi-bischofszell-thurgau",
+      "machine-operator-milk-filling-emmi-bischofszell",
+      "machine-operator-milk-filling-emmi-bischofszell-thurgau",
+      "conducteur-trice-de-machines-pour-le-remplissage-du-lait-emmi-bischofszell",
+      "conducteur-trice-de-machines-pour-le-remplissage-du-lait-emmi-bischofszell-thurgau"
     ],
     "sourceIdentityHistory": [
       {
@@ -1428,21 +1945,33 @@
       "it": {
         "operatore-operatrice-di-macchine-per-il-riempimento-del-latte-emmi-bischofszell-thurgau-aca5b739": "TG",
         "maschinenfuhrer-in-milchabfullung-emmi-ch-bc74efd2": "TG",
-        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2": "TG"
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2": "TG",
+        "operatore-operatrice-di-macchine-per-il-riempimento-del-latte-emmi-bischofszell": "TG",
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell": "TG",
+        "operatore-operatrice-di-macchine-per-il-riempimento-del-latte-emmi-bischofszell-thurgau": "TG",
+        "maschinenfuhrer-in-milchabfullung-emmi-ch": "TG"
       },
       "en": {
         "machine-operator-milk-filling-emmi-bischofszell-thurgau-54958690": "TG",
         "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2": "TG",
-        "maschinenfuhrer-in-milchabfullung-emmi-ch": "TG"
+        "maschinenfuhrer-in-milchabfullung-emmi-ch": "TG",
+        "machine-operator-milk-filling-emmi-bischofszell": "TG",
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell": "TG",
+        "machine-operator-milk-filling-emmi-bischofszell-thurgau": "TG"
       },
       "de": {
         "maschinenfuhrer-in-milchabfullung-emmi-ch-bc74efd2": "TG",
-        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2": "TG"
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2": "TG",
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell": "TG",
+        "maschinenfuhrer-in-milchabfullung-emmi-ch": "TG"
       },
       "fr": {
         "conducteur-trice-de-machines-pour-le-remplissage-du-lait-emmi-bischofszell-thurgau-22f4d2c8": "TG",
         "maschinenfuhrer-in-milchabfullung-emmi-bischofszell-e416e4d2": "TG",
-        "maschinenfuhrer-in-milchabfullung-emmi-ch": "TG"
+        "maschinenfuhrer-in-milchabfullung-emmi-ch": "TG",
+        "conducteur-trice-de-machines-pour-le-remplissage-du-lait-emmi-bischofszell": "TG",
+        "maschinenfuhrer-in-milchabfullung-emmi-bischofszell": "TG",
+        "conducteur-trice-de-machines-pour-le-remplissage-du-lait-emmi-bischofszell-thurgau": "TG"
       }
     }
   },
@@ -1478,15 +2007,27 @@
       "it": [
         "anlagenfuhrer-in-team-butter-emmi-ch-971fb194",
         "addetta-o-alla-conduzione-degli-impianti-team-burro-emmi-suhr-aargau-83059f92",
-        "anlagenfuhrer-in-team-butter-emmi-ch-11bd9bbb"
+        "anlagenfuhrer-in-team-butter-emmi-ch-11bd9bbb",
+        "addetta-o-alla-conduzione-degli-impianti-team-burro-emmi-suhr",
+        "addetta-o-alla-conduzione-degli-impianti-team-burro-emmi-suhr-aargau",
+        "conduttore-trice-di-impianti-team-butter-emmi-bischofszell-thurgau-8a0f13b2",
+        "anlagenfuhrer-in-team-butter-emmi-ch-2-4c4fa97b"
       ],
       "en": [
         "anlagenfuhrer-in-team-butter-emmi-ch",
-        "plant-manager-team-butter-emmi-suhr-aargau-f92505f2"
+        "plant-manager-team-butter-emmi-suhr-aargau-f92505f2",
+        "plant-manager-team-butter-emmi-suhr",
+        "plant-manager-team-butter-emmi-suhr-aargau",
+        "machine-operator-butter-team-emmi-bischofszell-thurgau-08761008",
+        "anlagenfuhrer-in-team-butter-emmi-ch-2-4c4fa97b"
       ],
       "fr": [
         "anlagenfuhrer-in-team-butter-emmi-ch",
-        "conducteur-d-installation-en-equipe-beurre-emmi-suhr-aargau-425910c2"
+        "conducteur-d-installation-en-equipe-beurre-emmi-suhr-aargau-425910c2",
+        "conducteur-d-installation-en-equipe-beurre-emmi-suhr",
+        "conducteur-d-installation-en-equipe-beurre-emmi-suhr-aargau",
+        "conducteur-rice-d-installation-equipe-beurre-emmi-bischofszell-thurgau-3ae9fa94",
+        "anlagenfuhrer-in-team-butter-emmi-ch-2-4c4fa97b"
       ],
       "de": [
         "anlagenfuhrer-in-team-butter-emmi-ch-11bd9bbb"
@@ -1501,12 +2042,22 @@
     "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/anlagenfuehrer-in-team-butter/84a2a116-5f65-4260-8a4d-2faafa8389f6",
     "firstSeenAt": "2026-10-01T21:24:10.378Z",
     "previousSlugs": [
-      "anlagenfuhrer-in-team-butter-emmi-ch",
       "anlagenfuhrer-in-team-butter-emmi-ch-971fb194",
       "addetta-o-alla-conduzione-degli-impianti-team-burro-emmi-suhr-aargau-83059f92",
       "anlagenfuhrer-in-team-butter-emmi-ch-11bd9bbb",
       "plant-manager-team-butter-emmi-suhr-aargau-f92505f2",
-      "conducteur-d-installation-en-equipe-beurre-emmi-suhr-aargau-425910c2"
+      "conducteur-d-installation-en-equipe-beurre-emmi-suhr-aargau-425910c2",
+      "anlagenfuhrer-in-team-butter-emmi-ch",
+      "addetta-o-alla-conduzione-degli-impianti-team-burro-emmi-suhr",
+      "addetta-o-alla-conduzione-degli-impianti-team-burro-emmi-suhr-aargau",
+      "conduttore-trice-di-impianti-team-butter-emmi-bischofszell-thurgau-8a0f13b2",
+      "anlagenfuhrer-in-team-butter-emmi-ch-2-4c4fa97b",
+      "plant-manager-team-butter-emmi-suhr",
+      "plant-manager-team-butter-emmi-suhr-aargau",
+      "machine-operator-butter-team-emmi-bischofszell-thurgau-08761008",
+      "conducteur-d-installation-en-equipe-beurre-emmi-suhr",
+      "conducteur-d-installation-en-equipe-beurre-emmi-suhr-aargau",
+      "conducteur-rice-d-installation-equipe-beurre-emmi-bischofszell-thurgau-3ae9fa94"
     ],
     "sourceIdentityHistory": [
       {
@@ -1528,18 +2079,32 @@
     "previousSlugCantonByLocale": {
       "it": {
         "addetta-o-alla-conduzione-degli-impianti-team-burro-emmi-suhr-aargau-83059f92": "AG",
-        "anlagenfuhrer-in-team-butter-emmi-ch-11bd9bbb": "AG"
+        "anlagenfuhrer-in-team-butter-emmi-ch-11bd9bbb": "AG",
+        "addetta-o-alla-conduzione-degli-impianti-team-burro-emmi-suhr": "AG",
+        "addetta-o-alla-conduzione-degli-impianti-team-burro-emmi-suhr-aargau": "AG",
+        "conduttore-trice-di-impianti-team-butter-emmi-bischofszell-thurgau-8a0f13b2": "TG",
+        "anlagenfuhrer-in-team-butter-emmi-ch-2-4c4fa97b": "TG",
+        "anlagenfuhrer-in-team-butter-emmi-ch-971fb194": "TG"
       },
       "en": {
         "plant-manager-team-butter-emmi-suhr-aargau-f92505f2": "AG",
-        "anlagenfuhrer-in-team-butter-emmi-ch": "AG"
+        "anlagenfuhrer-in-team-butter-emmi-ch": "AG",
+        "plant-manager-team-butter-emmi-suhr": "AG",
+        "plant-manager-team-butter-emmi-suhr-aargau": "AG",
+        "machine-operator-butter-team-emmi-bischofszell-thurgau-08761008": "TG",
+        "anlagenfuhrer-in-team-butter-emmi-ch-2-4c4fa97b": "TG"
       },
       "de": {
-        "anlagenfuhrer-in-team-butter-emmi-ch-11bd9bbb": "AG"
+        "anlagenfuhrer-in-team-butter-emmi-ch-11bd9bbb": "AG",
+        "anlagenfuhrer-in-team-butter-emmi-ch-971fb194": "TG"
       },
       "fr": {
         "conducteur-d-installation-en-equipe-beurre-emmi-suhr-aargau-425910c2": "AG",
-        "anlagenfuhrer-in-team-butter-emmi-ch": "AG"
+        "anlagenfuhrer-in-team-butter-emmi-ch": "AG",
+        "conducteur-d-installation-en-equipe-beurre-emmi-suhr": "AG",
+        "conducteur-d-installation-en-equipe-beurre-emmi-suhr-aargau": "AG",
+        "conducteur-rice-d-installation-equipe-beurre-emmi-bischofszell-thurgau-3ae9fa94": "TG",
+        "anlagenfuhrer-in-team-butter-emmi-ch-2-4c4fa97b": "TG"
       }
     }
   },
@@ -2623,23 +3188,24 @@
     },
     "sector": "Food & Beverage (dairy)",
     "expiredAt": "2026-11-22T09:21:36.342Z",
-    "previousSlugs": [
-      "anlagenfuhrer-in-weiterverpackung-emmi-ch",
-      "anlagenfuhrer-in-weiterverpackung-emmi-suhr"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "anlagenfuhrer-in-weiterverpackung-emmi-ch",
-        "anlagenfuhrer-in-weiterverpackung-emmi-suhr"
+        "anlagenfuhrer-in-weiterverpackung-emmi-ch-c2a8014c",
+        "anlagenfuhrer-in-weiterverpackung-emmi-suhr-bd2e720b",
+        "anlagenfuhrer-in-weiterverpackung-emmi-ch"
       ],
       "en": [
-        "anlagenfuhrer-in-weiterverpackung-emmi-suhr"
+        "anlagenfuhrer-in-weiterverpackung-emmi-suhr-bd2e720b",
+        "anlagenfuhrer-in-weiterverpackung-emmi-ch"
       ],
       "de": [
+        "anlagenfuhrer-in-weiterverpackung-emmi-ch-c2a8014c",
+        "anlagenfuhrer-in-weiterverpackung-emmi-suhr",
         "anlagenfuhrer-in-weiterverpackung-emmi-ch"
       ],
       "fr": [
-        "anlagenfuhrer-in-weiterverpackung-emmi-suhr"
+        "anlagenfuhrer-in-weiterverpackung-emmi-suhr-bd2e720b",
+        "anlagenfuhrer-in-weiterverpackung-emmi-ch"
       ]
     },
     "postalCode": "5034",
@@ -2653,19 +3219,24 @@
     "canton": "AG",
     "previousSlugCantonByLocale": {
       "it": {
-        "anlagenfuhrer-in-weiterverpackung-emmi-ch": "AG",
-        "anlagenfuhrer-in-weiterverpackung-emmi-suhr": "AG"
+        "anlagenfuhrer-in-weiterverpackung-emmi-ch-c2a8014c": "AG",
+        "anlagenfuhrer-in-weiterverpackung-emmi-suhr-bd2e720b": "AG"
       },
       "en": {
-        "anlagenfuhrer-in-weiterverpackung-emmi-suhr": "AG"
+        "anlagenfuhrer-in-weiterverpackung-emmi-suhr-bd2e720b": "AG"
       },
       "de": {
-        "anlagenfuhrer-in-weiterverpackung-emmi-ch": "AG"
+        "anlagenfuhrer-in-weiterverpackung-emmi-ch-c2a8014c": "AG"
       },
       "fr": {
-        "anlagenfuhrer-in-weiterverpackung-emmi-suhr": "AG"
+        "anlagenfuhrer-in-weiterverpackung-emmi-suhr-bd2e720b": "AG"
       }
-    }
+    },
+    "previousSlugs": [
+      "anlagenfuhrer-in-weiterverpackung-emmi-ch",
+      "anlagenfuhrer-in-weiterverpackung-emmi-ch-c2a8014c",
+      "anlagenfuhrer-in-weiterverpackung-emmi-suhr-bd2e720b"
+    ]
   },
   {
     "id": "emmi-9d875a61b16c",
@@ -6654,7 +7225,9 @@
       "hr-business-partner-emmi-bischofszell",
       "partenaire-d-affaires-rh-emmi-bischofszell-thurgau",
       "partenaire-operationnel-rh-emmi-bischofszell-thurgau",
-      "partner-commerciale-delle-risorse-umane-emmi-bischofszell"
+      "partner-commerciale-delle-risorse-umane-emmi-bischofszell",
+      "risorse-umane-business-partner-emmi-suhr-c09e4a73fb",
+      "partenaire-rh-emmi-suhr"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6667,7 +7240,8 @@
         "risorse-umane-business-partner-in-emmi-suhr",
         "hr-business-partner-in-emmi-ch",
         "partner-commerciale-delle-risorse-umane-emmi-bischofszell-cpchgd",
-        "ressources-humaines-business-partner-in-emmi-suhr"
+        "ressources-humaines-business-partner-in-emmi-suhr",
+        "risorse-umane-business-partner-emmi-suhr-c09e4a73fb"
       ],
       "fr": [
         "hr-business-partner-emmi-suhr-343f5c60",
@@ -6676,7 +7250,8 @@
         "hr-business-partner-in-emmi-ch",
         "hr-business-partner-emmi-bischofszell",
         "partenaire-d-affaires-rh-emmi-bischofszell-thurgau",
-        "partenaire-operationnel-rh-emmi-bischofszell-thurgau"
+        "partenaire-operationnel-rh-emmi-bischofszell-thurgau",
+        "partenaire-rh-emmi-suhr"
       ],
       "en": [
         "hr-business-partner-emmi-ch-2-1077572c",
@@ -6688,7 +7263,8 @@
       "de": [
         "hr-business-partner-emmi-ch",
         "hr-business-partner-in-emmi-ch",
-        "hr-business-partner-emmi-ch-cpchgd"
+        "hr-business-partner-emmi-ch-cpchgd",
+        "hr-business-partner-emmi-suhr"
       ]
     },
     "postalCode": "5034",
@@ -6712,7 +7288,8 @@
         "hr-business-partner-in-emmi-ch": "AG",
         "partner-commerciale-delle-risorse-umane-emmi-bischofszell-cpchgd": "AG",
         "ressources-humaines-business-partner-in-emmi-suhr": "AG",
-        "partner-commerciale-delle-risorse-umane-emmi-bischofszell": "AG"
+        "partner-commerciale-delle-risorse-umane-emmi-bischofszell": "AG",
+        "risorse-umane-business-partner-emmi-suhr-c09e4a73fb": "AG"
       },
       "en": {
         "hr-business-partner-emmi-suhr": "AG",
@@ -6726,7 +7303,8 @@
         "hr-business-partner-emmi-ch": "AG",
         "hr-business-partner-in-emmi-ch": "AG",
         "hr-business-partner-emmi-ch-cpchgd": "AG",
-        "partner-commerciale-delle-risorse-umane-emmi-bischofszell": "AG"
+        "partner-commerciale-delle-risorse-umane-emmi-bischofszell": "AG",
+        "hr-business-partner-emmi-suhr": "AG"
       },
       "fr": {
         "hr-business-partner-emmi-suhr": "AG",
@@ -6736,7 +7314,8 @@
         "hr-business-partner-emmi-bischofszell": "AG",
         "partenaire-d-affaires-rh-emmi-bischofszell-thurgau": "AG",
         "partenaire-operationnel-rh-emmi-bischofszell-thurgau": "AG",
-        "partner-commerciale-delle-risorse-umane-emmi-bischofszell": "AG"
+        "partner-commerciale-delle-risorse-umane-emmi-bischofszell": "AG",
+        "partenaire-rh-emmi-suhr": "AG"
       }
     },
     "sourceIdentityHistory": [
@@ -8286,12 +8865,12 @@
       "maschinenfuhrer-in-emmi-ch-l5p4ro",
       "operateur-de-machine-emmi-emmen-luzern",
       "conducteur-conductrice-de-machines-emmi-emmen",
-      "maschinenfuhrer-in-emmi-emmen",
       "operatore-trice-di-impianti-emmi-frenkendorf-basel-landschaft-e7e8f907",
       "anlagenfuhrer-in-100-emmi-ch-d8773228",
       "plant-operator-emmi-frenkendorf-basel-landschaft-5642d624",
       "anlagenfuhrer-in-100-emmi-frenkendorf-daaa249a",
       "operateur-trice-d-installation-emmi-frenkendorf-basel-landschaft-7bcc1f8a",
+      "maschinenfuhrer-in-emmi-emmen",
       "anlagenfuhrer-in-emmi-ch",
       "operatore-trice-di-impianti-emmi-frenkendorf-basel-landschaft",
       "anlagenfuhrer-in-100-emmi-ch",
@@ -8299,7 +8878,8 @@
       "anlagenfuhrer-in-100-emmi-frenkendorf",
       "operateur-trice-d-installation-emmi-frenkendorf-basel-landschaft",
       "anlagenfuhrer-in-kasekonfektionierung-emmi-ch",
-      "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen"
+      "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen",
+      "maschinenfuhrer-in-emmi-emmen-1c17ea4f"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -8334,6 +8914,7 @@
         "system-manager-in-mixmatic-emmi-ostermundigen",
         "operatore-di-sistema-nella-preparazione-del-formaggio-emmi-emmen-luzern",
         "system-operator-in-cheese-preparation-emmi-emmen-luzern",
+        "maschinenfuhrer-in-emmi-emmen",
         "operatore-trice-di-impianti-emmi-frenkendorf-basel-landschaft",
         "anlagenfuhrer-in-100-emmi-ch",
         "anlagenfuhrer-in-emmi-ch",
@@ -8360,6 +8941,7 @@
         "system-operator-in-cheese-preparation-emmi-emmen-luzern",
         "anlagenfuhrer-in-kasekonfektionierung-emmi-ch",
         "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen",
+        "maschinenfuhrer-in-emmi-emmen-1c17ea4f",
         "plant-operator-emmi-frenkendorf-basel-landschaft",
         "anlagenfuhrer-in-emmi-ch"
       ],
@@ -8379,6 +8961,7 @@
         "operatore-di-sistema-nella-preparazione-del-formaggio-emmi-emmen-luzern",
         "system-operator-in-cheese-preparation-emmi-emmen-luzern",
         "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen",
+        "maschinenfuhrer-in-emmi-emmen",
         "anlagenfuhrer-in-100-emmi-ch",
         "anlagenfuhrer-in-100-emmi-frenkendorf",
         "anlagenfuhrer-in-emmi-ch",
@@ -8406,6 +8989,7 @@
         "system-operator-in-cheese-preparation-emmi-emmen-luzern",
         "anlagenfuhrer-in-kasekonfektionierung-emmi-ch",
         "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen",
+        "maschinenfuhrer-in-emmi-emmen-1c17ea4f",
         "operateur-trice-d-installation-emmi-frenkendorf-basel-landschaft",
         "anlagenfuhrer-in-emmi-ch"
       ]
@@ -8508,7 +9092,7 @@
         "anlagenfuhrer-in-kasekonfektionierung-emmi-ch": "BE",
         "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen": "BE",
         "maschinenfuhrer-in-emmi-ch": "BE",
-        "maschinenfuhrer-in-emmi-emmen": "BE"
+        "maschinenfuhrer-in-emmi-emmen-1c17ea4f": "BE"
       },
       "de": {
         "operatore-di-impianto-mixmatic-emmi-ostermundigen-bern": "BE",
@@ -8553,7 +9137,7 @@
         "anlagenfuhrer-in-kasekonfektionierung-emmi-ch": "BE",
         "anlagenfuhrer-in-kasekonfektionierung-emmi-emmen": "BE",
         "maschinenfuhrer-in-emmi-ch": "BE",
-        "maschinenfuhrer-in-emmi-emmen": "BE"
+        "maschinenfuhrer-in-emmi-emmen-1c17ea4f": "BE"
       }
     }
   },
@@ -8622,20 +9206,27 @@
       "conduttore-della-macchina-in-emmi-emmen",
       "conducteur-conductrice-de-machines-emmi-emmen",
       "maschinenfuhrer-in-emmi-emmen-cegxx1",
-      "maschinenfuhrer-in-emmi-emmen"
+      "maschinenfuhrer-in-emmi-emmen",
+      "maschinenfuhrer-in-emmi-emmen-15307bb1"
     ],
     "previousSlugsByLocale": {
       "it": [
         "maschinenfuhrer-in-emmi-ch",
         "conduttore-della-macchina-in-emmi-emmen",
-        "maschinenfuhrer-in-emmi-emmen-cegxx1"
+        "maschinenfuhrer-in-emmi-emmen-cegxx1",
+        "maschinenfuhrer-in-emmi-emmen"
       ],
       "en": [
-        "maschinenfuhrer-in-emmi-ch"
+        "maschinenfuhrer-in-emmi-ch",
+        "maschinenfuhrer-in-emmi-emmen-15307bb1"
       ],
       "fr": [
         "maschinenfuhrer-in-emmi-ch",
-        "conducteur-conductrice-de-machines-emmi-emmen"
+        "conducteur-conductrice-de-machines-emmi-emmen",
+        "maschinenfuhrer-in-emmi-emmen-15307bb1"
+      ],
+      "de": [
+        "maschinenfuhrer-in-emmi-emmen"
       ]
     },
     "postalCode": "3422",
@@ -8672,12 +9263,12 @@
       },
       "en": {
         "maschinenfuhrer-in-emmi-ch": "BE",
-        "maschinenfuhrer-in-emmi-emmen": "BE"
+        "maschinenfuhrer-in-emmi-emmen-15307bb1": "BE"
       },
       "fr": {
         "maschinenfuhrer-in-emmi-ch": "BE",
         "conducteur-conductrice-de-machines-emmi-emmen": "BE",
-        "maschinenfuhrer-in-emmi-emmen": "BE"
+        "maschinenfuhrer-in-emmi-emmen-15307bb1": "BE"
       },
       "de": {
         "maschinenfuhrer-in-emmi-emmen": "BE"
@@ -8786,7 +9377,6 @@
     "expiredAt": "2026-10-24T09:22:26.420Z",
     "previousSlugs": [
       "categorie-de-chauffeur-c-e-emmi-bischofszell-thurgau",
-      "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch",
       "chauffeur-or-chauffeur-category-c-e-emmi-bischofszell-thurgau",
       "autista-categoria-c-e-emmi-bischofszell-0zibvk",
       "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-3",
@@ -8796,9 +9386,12 @@
       "autista-categoria-c-e-emmi-bischofszell",
       "chauffeuse-oder-chauffeur-kategorie-c-e-100-emmi-ch-2",
       "chauffeuse-oder-chauffeur-kategorie-c-e-100-emmi-ch",
-      "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr",
       "chauffeur-or-chauffeur-category-c-e-emmi-suhr-aargau",
-      "categorie-de-chauffeur-c-e-emmi-suhr-aargau"
+      "categorie-de-chauffeur-c-e-emmi-suhr-aargau",
+      "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch",
+      "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr",
+      "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr-08a2ca51",
+      "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-572be5db"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -8810,20 +9403,28 @@
         "autista-categoria-c-e-emmi-bischofszell",
         "chauffeuse-oder-chauffeur-kategorie-c-e-100-emmi-ch-2",
         "chauffeuse-oder-chauffeur-kategorie-c-e-100-emmi-ch",
+        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr-08a2ca51",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-572be5db",
         "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch"
       ],
       "en": [
         "chauffeur-or-chauffeur-category-c-e-emmi-bischofszell-thurgau",
         "chauffeur-or-chauffeur-category-c-e-emmi-suhr-aargau",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-572be5db",
+        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch"
       ],
       "de": [
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-572be5db",
+        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch"
       ],
       "fr": [
         "categorie-de-chauffeur-c-e-emmi-bischofszell-thurgau",
         "categorie-de-chauffeur-c-e-emmi-suhr-aargau",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-572be5db",
+        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch"
       ]
     },
@@ -8864,8 +9465,6 @@
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr": "AG",
-        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch": "AG",
         "autista-categoria-c-e-emmi-bischofszell-0zibvk": "TG",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-3": "TG",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-4": "TG",
@@ -8873,20 +9472,22 @@
         "driver-category-c-e-emmi-bischofszell": "TG",
         "autista-categoria-c-e-emmi-bischofszell": "TG",
         "chauffeuse-oder-chauffeur-kategorie-c-e-100-emmi-ch-2": "TG",
-        "chauffeuse-oder-chauffeur-kategorie-c-e-100-emmi-ch": "TG"
+        "chauffeuse-oder-chauffeur-kategorie-c-e-100-emmi-ch": "TG",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-572be5db": "AG",
+        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr-08a2ca51": "AG"
       },
       "en": {
         "chauffeur-or-chauffeur-category-c-e-emmi-suhr-aargau": "AG",
-        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch": "AG",
-        "chauffeur-or-chauffeur-category-c-e-emmi-bischofszell-thurgau": "TG"
+        "chauffeur-or-chauffeur-category-c-e-emmi-bischofszell-thurgau": "TG",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-572be5db": "AG"
       },
       "de": {
-        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch": "AG"
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-572be5db": "AG"
       },
       "fr": {
         "categorie-de-chauffeur-c-e-emmi-suhr-aargau": "AG",
-        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch": "AG",
-        "categorie-de-chauffeur-c-e-emmi-bischofszell-thurgau": "TG"
+        "categorie-de-chauffeur-c-e-emmi-bischofszell-thurgau": "TG",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-572be5db": "AG"
       }
     },
     "canton": "TG"
@@ -10499,7 +11100,11 @@
       "verkaufer-in-emmi-kappelen-965fa512",
       "verkaufer-in-emmi-ch-eab4901a",
       "verkaufer-in-emmi-kappelen",
-      "verkaufer-in-emmi-ch"
+      "verkaufer-in-emmi-ch",
+      "addetto-a-alle-vendite-emmi-kappelen-bern",
+      "venditore-venditrice-emmi-kappelen-bern",
+      "salesperson-emmi-kappelen-bern",
+      "vendeur-euse-emmi-kappelen-bern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -10808,7 +11413,9 @@
         "verkaufer-in-emmi-kappelen-965fa512",
         "verkaufer-in-emmi-ch-eab4901a",
         "verkaufer-in-emmi-kappelen",
-        "verkaufer-in-emmi-ch"
+        "verkaufer-in-emmi-ch",
+        "addetto-a-alle-vendite-emmi-kappelen-bern",
+        "venditore-venditrice-emmi-kappelen-bern"
       ],
       "en": [
         "verkaufer-in-emmi-kappelen-144300e6",
@@ -10965,7 +11572,8 @@
         "verkaufer-in-emmi-kappelen-67b53c89",
         "verkaufer-in-emmi-kappelen-f943ea40",
         "verkaufer-in-emmi-kappelen-965fa512",
-        "verkaufer-in-emmi-kappelen"
+        "verkaufer-in-emmi-kappelen",
+        "salesperson-emmi-kappelen-bern"
       ],
       "fr": [
         "verkaufer-in-emmi-kappelen-144300e6",
@@ -11122,7 +11730,8 @@
         "verkaufer-in-emmi-kappelen-67b53c89",
         "verkaufer-in-emmi-kappelen-f943ea40",
         "verkaufer-in-emmi-kappelen-965fa512",
-        "verkaufer-in-emmi-kappelen"
+        "verkaufer-in-emmi-kappelen",
+        "vendeur-euse-emmi-kappelen-bern"
       ],
       "de": [
         "verkaufer-in-emmi-kappelen-144300e6",
@@ -11253,7 +11862,19 @@
         "firstSeenAt": "2026-09-19T22:55:12.775Z",
         "title": "Verkäufer:in"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "addetto-a-alle-vendite-emmi-kappelen-bern": "BE",
+        "venditore-venditrice-emmi-kappelen-bern": "BE"
+      },
+      "en": {
+        "salesperson-emmi-kappelen-bern": "BE"
+      },
+      "fr": {
+        "vendeur-euse-emmi-kappelen-bern": "BE"
+      }
+    }
   },
   {
     "slug": "specialista-del-magazzino-ricambi-emmi-emmen-luzern",
@@ -12437,7 +13058,6 @@
     "previousSlugs": [
       "chauffeuse-oder-chauffeur-kategorie-c-e-100-emmi-ch",
       "chauffeuse-o-chauffeur-kategorie-c-e-emmi-bischofszell-963s6c",
-      "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch",
       "autista-categoria-c-e-emmi-bischofszell-0zibvk",
       "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-3",
       "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-4",
@@ -12463,13 +13083,17 @@
       "categorie-chauffeur-ou-chauffeur-c-e-emmi-suhr",
       "autista-categoria-c-e-emmi-bischofszell",
       "chauffeuse-o-chauffeur-kategorie-c-e-emmi-bischofszell",
-      "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr"
+      "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch",
+      "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr",
+      "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-3cfd4f2e",
+      "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr-58104fb9",
+      "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-84e7d70a"
     ],
     "previousSlugsByLocale": {
       "it": [
         "chauffeuse-oder-chauffeur-kategorie-c-e-100-emmi-ch",
         "chauffeuse-o-chauffeur-kategorie-c-e-emmi-bischofszell-963s6c",
-        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-3cfd4f2e",
         "autista-categoria-c-e-emmi-bischofszell-0zibvk",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-3",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-4",
@@ -12487,30 +13111,38 @@
         "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr-kmkb5u",
         "autista-o-autista-categoria-c-e-emmi-ostermundigen",
         "autista-o-categoria-autista-c-e-emmi-suhr",
-        "chauffeuse-oder-chauffeur-kategorie-c-e-100-emmi-ch-3"
+        "chauffeuse-oder-chauffeur-kategorie-c-e-100-emmi-ch-3",
+        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr-58104fb9",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch"
       ],
       "en": [
         "chauffeur-or-chauffeur-category-c-e-emmi-bischofszell-thurgau",
         "driver-category-c-e-emmi-bischofszell",
-        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-3cfd4f2e",
         "chauffeur-or-chauffeur-category-c-e-emmi-suhr-aargau",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-2",
         "chauffeur-or-chauffeur-category-c-e-emmi-ostermundigen",
         "driver-or-driver-category-c-e-emmi-emmen",
-        "chauffeur-or-chauffeur-category-c-e-emmi-suhr"
+        "chauffeur-or-chauffeur-category-c-e-emmi-suhr",
+        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch"
       ],
       "de": [
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-84e7d70a",
+        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch"
       ],
       "fr": [
         "categorie-de-chauffeur-c-e-emmi-bischofszell-thurgau",
         "chauffeur-categorie-c-e-emmi-bischofszell",
-        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-3cfd4f2e",
         "categorie-de-chauffeur-c-e-emmi-suhr-aargau",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-2",
         "chauffeuse-ou-chauffeur-categorie-c-e-emmi-ostermundigen",
         "chauffeur-ou-chauffeur-categorie-c-e-emmi-emmen",
-        "categorie-chauffeur-ou-chauffeur-c-e-emmi-suhr"
+        "categorie-chauffeur-ou-chauffeur-c-e-emmi-suhr",
+        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch"
       ]
     },
     "postalCode": "6032",
@@ -12584,7 +13216,6 @@
         "chauffeuse-oder-chauffeur-kategorie-c-e-100-emmi-ch-3": "LU",
         "chauffeuse-oder-chauffeur-kategorie-c-e-100-emmi-ch": "LU",
         "chauffeuse-o-chauffeur-kategorie-c-e-emmi-bischofszell-963s6c": "LU",
-        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch": "LU",
         "autista-categoria-c-e-emmi-bischofszell-0zibvk": "LU",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-3": "LU",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-4": "LU",
@@ -12604,12 +13235,12 @@
         "autista-o-categoria-autista-c-e-emmi-suhr": "LU",
         "autista-categoria-c-e-emmi-bischofszell": "LU",
         "chauffeuse-o-chauffeur-kategorie-c-e-emmi-bischofszell": "LU",
-        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr": "LU"
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-3cfd4f2e": "LU",
+        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr-58104fb9": "LU"
       },
       "en": {
         "chauffeur-or-chauffeur-category-c-e-emmi-bischofszell-thurgau": "LU",
         "driver-category-c-e-emmi-bischofszell": "LU",
-        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch": "LU",
         "chauffeur-or-chauffeur-category-c-e-emmi-suhr-aargau": "LU",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-2": "LU",
         "chauffeur-or-chauffeur-category-c-e-emmi-ostermundigen": "LU",
@@ -12617,18 +13248,18 @@
         "chauffeur-or-chauffeur-category-c-e-emmi-suhr": "LU",
         "autista-categoria-c-e-emmi-bischofszell": "LU",
         "chauffeuse-o-chauffeur-kategorie-c-e-emmi-bischofszell": "LU",
-        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr": "LU"
+        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr": "LU",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-3cfd4f2e": "LU"
       },
       "de": {
-        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch": "LU",
         "autista-categoria-c-e-emmi-bischofszell": "LU",
         "chauffeuse-o-chauffeur-kategorie-c-e-emmi-bischofszell": "LU",
-        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr": "LU"
+        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr": "LU",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-84e7d70a": "LU"
       },
       "fr": {
         "categorie-de-chauffeur-c-e-emmi-bischofszell-thurgau": "LU",
         "chauffeur-categorie-c-e-emmi-bischofszell": "LU",
-        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch": "LU",
         "categorie-de-chauffeur-c-e-emmi-suhr-aargau": "LU",
         "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-2": "LU",
         "chauffeuse-ou-chauffeur-categorie-c-e-emmi-ostermundigen": "LU",
@@ -12636,7 +13267,8 @@
         "categorie-chauffeur-ou-chauffeur-c-e-emmi-suhr": "LU",
         "autista-categoria-c-e-emmi-bischofszell": "LU",
         "chauffeuse-o-chauffeur-kategorie-c-e-emmi-bischofszell": "LU",
-        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr": "LU"
+        "chauffeuse-o-chauffeur-kategorie-c-e-emmi-suhr": "LU",
+        "chauffeuse-oder-chauffeur-kategorie-c-e-emmi-ch-3cfd4f2e": "LU"
       }
     }
   },
@@ -15864,14 +16496,15 @@
       "conduttore-della-macchina-in-emmi-emmen",
       "maschinenfuhrer-in-emmi-emmen-cegxx1",
       "conducteur-conductrice-de-machines-emmi-emmen",
-      "maschinenfuhrer-in-emmi-emmen",
       "operatore-macchina-emmi-emmen",
       "operatore-emmi-emmen-luzern",
       "operator-in-emmi-emmen-luzern",
       "operateur-in-emmi-emmen-luzern",
       "maschinenfuhrer-in-emmi-ch",
       "anlagenfuhrer-in-emmi-ch-70ee8ed5",
-      "anlagenfuhrer-in-emmi-ch"
+      "maschinenfuhrer-in-emmi-emmen",
+      "anlagenfuhrer-in-emmi-ch",
+      "maschinenfuhrer-in-emmi-emmen-7658f937"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -15882,21 +16515,25 @@
         "operator-in-emmi-emmen-luzern",
         "anlagenfuhrer-in-emmi-ch-70ee8ed5",
         "operateur-in-emmi-emmen-luzern",
+        "maschinenfuhrer-in-emmi-emmen",
         "anlagenfuhrer-in-emmi-ch"
       ],
       "en": [
         "operator-in-emmi-emmen-luzern",
         "anlagenfuhrer-in-emmi-ch-70ee8ed5",
+        "maschinenfuhrer-in-emmi-emmen-7658f937",
         "anlagenfuhrer-in-emmi-ch"
       ],
       "de": [
         "anlagenfuhrer-in-emmi-ch-70ee8ed5",
+        "maschinenfuhrer-in-emmi-emmen",
         "anlagenfuhrer-in-emmi-ch"
       ],
       "fr": [
         "conducteur-conductrice-de-machines-emmi-emmen",
         "operateur-in-emmi-emmen-luzern",
         "anlagenfuhrer-in-emmi-ch-70ee8ed5",
+        "maschinenfuhrer-in-emmi-emmen-7658f937",
         "anlagenfuhrer-in-emmi-ch"
       ]
     },
@@ -47252,13 +47889,15 @@
         "anlagenfuhrer-in-kasereiberei-emmi-ch"
       ],
       "en": [
+        "anlagenfuhrer-in-kasereiberei-emmi-ch-e4afa4a6",
+        "anlagenfuhrer-in-kasereiberei-emmi-ch"
+      ],
+      "fr": [
+        "anlagenfuhrer-in-kasereiberei-emmi-ch-e4afa4a6",
         "anlagenfuhrer-in-kasereiberei-emmi-ch"
       ],
       "de": [
         "anlagenfuhrer-in-kasereiberei-emmi-ch-e4afa4a6"
-      ],
-      "fr": [
-        "anlagenfuhrer-in-kasereiberei-emmi-ch"
       ]
     },
     "postalCode": "6252",
@@ -47936,23 +48575,26 @@
     "slugByLocale": {
       "it": "operatore-a-di-impianto-essiccazione-emmi-dagmersellen-luzern",
       "en": "plant-operator-drying-emmi-dagmersellen-luzern",
-      "de": "anlagenfuhrer-in-trocknung-emmi-ch",
+      "de": "anlagenfuhrer-in-trocknung-emmi-ch-370df9d1",
       "fr": "operateur-trice-d-installation-sechage-emmi-dagmersellen-luzern"
     },
     "sector": "Food & Beverage (dairy)",
     "expiredAt": "2026-06-25T22:17:28.898Z",
-    "previousSlugs": [
-      "anlagenfuhrer-in-trocknung-emmi-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "anlagenfuhrer-in-trocknung-emmi-ch-370df9d1",
         "anlagenfuhrer-in-trocknung-emmi-ch"
       ],
       "en": [
+        "anlagenfuhrer-in-trocknung-emmi-ch-370df9d1",
         "anlagenfuhrer-in-trocknung-emmi-ch"
       ],
       "fr": [
+        "anlagenfuhrer-in-trocknung-emmi-ch-370df9d1",
         "anlagenfuhrer-in-trocknung-emmi-ch"
+      ],
+      "de": [
+        "anlagenfuhrer-in-trocknung-emmi-ch-370df9d1"
       ]
     },
     "postalCode": "6252",
@@ -47962,7 +48604,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.emmi.com/offene-stellen/anlagenfuehrer-in-trocknung/907232f9-e112-4d36-ac2b-7c5a5460bbcf",
-    "firstSeenAt": "2026-06-23T11:48:07.368Z"
+    "firstSeenAt": "2026-06-23T11:48:07.368Z",
+    "previousSlugs": [
+      "anlagenfuhrer-in-trocknung-emmi-ch"
+    ]
   },
   {
     "slug": "responsabile-di-linea-caseificio-emmi-kaltbach",

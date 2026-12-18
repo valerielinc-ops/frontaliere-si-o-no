@@ -38,6 +38,20 @@ import {
 } from './lib/expired-jobs-archive.mjs';
 import { isSliceFile, listSliceFilePaths } from './lib/crawler-slice-files.mjs';
 import { readExpiredSliceShards, writeExpiredSliceRows } from './lib/expired-slice-store.mjs';
+
+/**
+ * The decision model's closing hint for the URL check, only when DECISION_USE_CRAWLER is shadow|on (the switch
+ * is read here, not in validate-job-url.mjs, which also serves the e-mail jobs). The hint never changes a
+ * verdict: `valid` stays what the rules say and the suspicion travels apart (scripts/lib/job-classifier.mjs).
+ */
+async function modelClosedHint() {
+  if (!['shadow', 'on'].includes(String(process.env.DECISION_USE_CRAWLER || '').trim().toLowerCase())) return undefined;
+  try {
+    return (await import('./lib/job-classifier.mjs')).closedHint({ crawler: 'cleanup-jobs' });
+  } catch {
+    return undefined;
+  }
+}
 import { buildStableJobIdentity } from './lib/job-identity.mjs';
 import { deduplicateJobsBySlug } from './lib/job-slug-dedup.mjs';
 import { runLocaleSlugRouteClaims } from './lib/locale-slug-route-claims.mjs';
@@ -694,7 +708,7 @@ async function main() {
         // `.id` only at data/jobs.json assembly time, so every job.id here is
         // `undefined` and a bare-id Map collapses all of them onto one key,
         // making lookups return an arbitrary sibling job's validation result.
-        const checks = await validateJobUrls(kept.map((j) => ({ id: resolveJobDiffKey(j), url: j.url })), { concurrency: MAX_CONCURRENCY, timeoutMs: TIMEOUT_MS });
+        const checks = await validateJobUrls(kept.map((j) => ({ id: resolveJobDiffKey(j), url: j.url })), { concurrency: MAX_CONCURRENCY, timeoutMs: TIMEOUT_MS, closedHint: await modelClosedHint() });
         const checkById = new Map(checks.map((c) => [c.id, c]));
         const fallbackCandidates = kept
           .filter((job) => {
@@ -927,7 +941,7 @@ async function main() {
 
     const checks = await validateJobUrls(
       afterAgePrune.map((j) => ({ id: j.id, url: j.url })),
-      { concurrency: MAX_CONCURRENCY, timeoutMs: TIMEOUT_MS }
+      { concurrency: MAX_CONCURRENCY, timeoutMs: TIMEOUT_MS, closedHint: await modelClosedHint() }
     );
 
     const checkById = new Map(checks.map((c) => [c.id, c]));

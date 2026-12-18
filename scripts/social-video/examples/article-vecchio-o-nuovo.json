@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "id": "vecchio-o-nuovo-frontaliere",
+  "kind": "article",
+  "day": "2026-12-17",
+  "sourceUrl": "https://frontaliereticino.ch/",
+  "sourceLabel": "frontaliereticino.ch · guida ai frontalieri",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Lavori in Ticino e vivi in Italia? Allora sei un frontaliere. Ma vecchio o nuovo? Tutto dipende da una data.",
+      "show": {
+        "kicker": "FRONTALIERI",
+        "title": "Vecchio o nuovo frontaliere?",
+        "options": [
+          "Vecchio",
+          "Nuovo"
+        ]
+      },
+      "emphasis": [
+        "vecchio",
+        "nuovo",
+        "data"
+      ]
+    },
+    {
+      "type": "date",
+      "say": "Quella data è il 17 luglio 2023. Prima di quel giorno vale una regola, dopo ne vale un'altra.",
+      "show": {
+        "day": 17,
+        "month": "luglio",
+        "year": 2023,
+        "label": "Il giorno che cambia tutto"
+      },
+      "emphasis": [
+        "regola"
+      ]
+    },
+    {
+      "type": "document",
+      "say": "Se lavoravi già in Ticino prima di quel giorno, sei un vecchio frontaliere: le imposte le paghi solo in Svizzera.",
+      "show": {
+        "title": "Assunto prima del 17 luglio 2023",
+        "lines": [
+          "Contratto in Ticino già in corso",
+          "Residenza in zona di frontiera"
+        ],
+        "stamp": "VECCHIO"
+      },
+      "emphasis": [
+        "vecchio",
+        "Svizzera"
+      ]
+    },
+    {
+      "type": "percent",
+      "say": "Se hai iniziato dopo, sei un nuovo frontaliere. La Svizzera trattiene l'80 per cento dell'imposta alla fonte ordinaria.",
+      "show": {
+        "value": 80,
+        "label": "dell'imposta resta in Svizzera"
+      },
+      "emphasis": [
+        "nuovo",
+        "trattiene"
+      ]
+    },
+    {
+      "type": "compare",
+      "say": "E l'Italia ti tassa a sua volta, scalando quanto hai già pagato. Un solo Paese per il vecchio, due per il nuovo.",
+      "show": {
+        "title": "Quanti Paesi ti tassano?",
+        "left": {
+          "label": "Vecchio",
+          "value": 1,
+          "unit": "Paese",
+          "note": "solo Svizzera"
+        },
+        "right": {
+          "label": "Nuovo",
+          "value": 2,
+          "unit": "Paesi",
+          "note": "con credito d'imposta"
+        }
+      },
+      "emphasis": [
+        "scalando",
+        "solo",
+        "due"
+      ]
+    },
+    {
+      "type": "steps",
+      "say": "Facciamo il punto: guarda quando hai iniziato. Prima del 17 luglio: vecchio. Dopo: nuovo.",
+      "show": {
+        "title": "Come capire se sei nuovo",
+        "items": [
+          "Trova la data di inizio lavoro",
+          "Prima del 17 luglio 2023? Vecchio",
+          "Dopo quella data? Nuovo"
+        ]
+      },
+      "emphasis": [
+        "punto",
+        "vecchio",
+        "nuovo"
+      ]
+    },
+    {
+      "type": "recap",
+      "say": "Vecchio: solo Svizzera. Nuovo: tutti e due. Più semplice di così non si può.",
+      "show": {
+        "title": "In breve",
+        "rows": [
+          {
+            "badge": "VECCHIO",
+            "text": "Tasse solo in Svizzera"
+          },
+          {
+            "badge": "NUOVO",
+            "text": "Svizzera e Italia, con credito"
+          }
+        ]
+      },
+      "emphasis": [
+        "solo",
+        "tutti"
+      ]
+    },
+    {
+      "type": "outro",
+      "say": "E tu, vecchio o nuovo? Scrivilo nei commenti e seguici per altre guide sul lavoro in Ticino.",
+      "show": {
+        "question": "E tu, vecchio o nuovo?",
+        "cta": "Segui frontaliereticino.ch",
+        "next": [
+          "Simulatore imposte",
+          "Cambio franco-euro"
+        ]
+      },
+      "emphasis": [
+        "vecchio",
+        "nuovo"
+      ]
+    }
+  ],
+  "caption": "Vecchio o nuovo frontaliere? Tutto dipende dalla data di inizio del lavoro in Ticino: prima o dopo il 17 luglio 2023. Dimmi nei commenti in quale gruppo sei.",
+  "hashtags": [
+    "frontalieri",
+    "ticino",
+    "svizzera",
+    "lavoroinsvizzera",
+    "tasse"
+  ]
+}

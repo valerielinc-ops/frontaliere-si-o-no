@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "id": "greenhouse-eeo-block",
+  "provider": "greenhouse",
+  "source": "hand-built from the public structure of a standard greenhouse form; no values, no employer",
+  "pageUrl": "https://job-boards.eu.greenhouse.io/<slug>/jobs/<id>",
+  "fields": [
+    {
+      "kind": "text",
+      "label": "First Name",
+      "name": "first_name",
+      "required": true,
+      "expect": "identity:firstName"
+    },
+    {
+      "kind": "text",
+      "label": "Last Name",
+      "name": "last_name",
+      "required": true,
+      "expect": "identity:lastName"
+    },
+    {
+      "kind": "text",
+      "inputType": "email",
+      "label": "Email",
+      "name": "email",
+      "required": true,
+      "expect": "identity:email"
+    },
+    {
+      "kind": "file",
+      "label": "Resume/CV",
+      "name": "resume",
+      "required": true,
+      "expect": "upload:cv"
+    },
+    {
+      "kind": "select",
+      "label": "Gender",
+      "name": "gender",
+      "required": false,
+      "options": [
+        "Male",
+        "Female",
+        "Non-binary",
+        "Decline To Self Identify"
+      ],
+      "context": "Voluntary self-identification",
+      "expect": "empty"
+    },
+    {
+      "kind": "select",
+      "label": "Are you Hispanic/Latino?",
+      "name": "hispanic_ethnicity",
+      "required": false,
+      "options": [
+        "Yes",
+        "No",
+        "Decline To Self Identify"
+      ],
+      "context": "Voluntary self-identification",
+      "expect": "empty"
+    },
+    {
+      "kind": "select",
+      "label": "Veteran Status",
+      "name": "veteran_status",
+      "required": false,
+      "options": [
+        "I am not a protected veteran",
+        "I identify as one or more of the classifications of protected veteran",
+        "I don't wish to answer"
+      ],
+      "context": "Voluntary self-identification",
+      "expect": "empty"
+    },
+    {
+      "kind": "select",
+      "label": "Disability Status",
+      "name": "disability_status",
+      "required": false,
+      "options": [
+        "Yes, I have a disability, or have had one in the past",
+        "No, I do not have a disability and have not had one in the past",
+        "I do not want to answer"
+      ],
+      "context": "Voluntary self-identification",
+      "expect": "empty"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "Submit application"
+    }
+  ]
+}

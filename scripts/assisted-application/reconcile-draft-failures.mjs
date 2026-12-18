@@ -15,6 +15,7 @@ import {
 import { AUTOMATION_FLAG_KEY, parseAutomationFlag } from '../../functions/src/assistedApplicationAutomationFlag.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from '../../functions/src/assistedApplicationCvCheck.js';
 import { recoverCandidateDocumentEmail } from '../../functions/src/assistedApplicationCandidateDocumentEmailRecovery.js';
+import { canStartAssistedApplicationWork } from '../../functions/src/assistedApplicationConstants.js';
 
 export const DRAFT_RECOVERY_VERSION = 'draft-recovery-v1';
 export const DRAFT_CODEX_USAGE_LIMIT_RECOVERY_VERSION = 'draft-recovery-codex-usage-limit-v1';
@@ -90,7 +91,7 @@ export async function reconcileDraftFailures({ db, apply = false, nowMs = Date.n
             return Number(event.round) === round && isCodexUsageLimitError(event.error);
           });
         }
-        const activeOrder = order.paymentStatus === 'paid'
+        const activeOrder = canStartAssistedApplicationWork(order)
           && !order.withdrawnAt && !order.retentionPurgingAt && !order.retentionPurgedAt
           && !order.retentionPayloadPurgedAt
           && !['submitted', 'withdrawn', 'refunded'].includes(order.submissionStatus)

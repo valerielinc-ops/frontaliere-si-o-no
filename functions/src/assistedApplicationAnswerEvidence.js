@@ -363,7 +363,7 @@ const CV_NOTICE_PERIOD = /\b(?:notice period|period of notice|preavvis\w*|kundig
 const WHATSAPP_CONTACT = /\bwhatsapp\b/;
 const WHATSAPP_GENERIC_CONTACT = /^(?:(?:can|could|may) we contact you (?:via|on|through|by) whatsapp|(?:can|could) we reach you (?:via|on|through|by) whatsapp|(?:do you accept|are you okay with) (?:being )?contacted (?:via|on|through|by) whatsapp|do you accept (?:communication|contact) (?:via|on|through|by) whatsapp|can we communicate with you (?:via|on|through|by) whatsapp|accetti (?:la )?comunicazione (?:tramite|via|su) whatsapp|accetti di essere contattat\w* (?:tramite|via|su) whatsapp|possiamo contatt\w* (?:tramite|via|su) whatsapp|durfen wir sie (?:uber|per|via) whatsapp kontaktier\w*|konnen wir sie (?:uber|per|via) whatsapp erreich\w*|pouvons nous vous contact\w* (?:via|par|sur) whatsapp|acceptez vous (?:la )?communication (?:via|par|sur) whatsapp)$/;
 const WHATSAPP_SPECIFIC_SCOPE = /\b(?:privacy|datenschutz|confidentialite|data processing|trattamento dei dati|traitement des donnees|datenverarbeitung|marketing|newsletter|promotion\w*|advertis\w*|update\w*|reminder\w*|notification\w*|this application|the application|job application|recruitment|recruiting|hiring|interview|job|position|role|employer|company|diese bewerbung|bewerbungsverfahren|vorstellungsgesprach|stelle|unternehmen|bewerbung|candidatura|selezione|colloquio|ruolo|posizione|azienda|cette candidature|recrutement|entretien|poste|entreprise|embauche)\b/;
-const JOB_SCOPE_MARKERS = /\b(?:this|the) (?:job|position|role|application|employer|company)|\b(?:job|position|role|application|employer|company)[ -](?:specific|related)|\b(?:for this position|for this role|for this job|at our company|for our company|to work here|to join us|if we hire you|if you are hired|if selected|when hired|for us|fur diese stelle|fur die position|bei diesem unternehmen|bei uns|falls wir sie einstellen|wenn sie eingestellt|diese bewerbung|fur diese bewerbung|per questa posizione|per questo ruolo|per questo lavoro|per questa candidatura|per questa azienda|presso la nostra azienda|per lavorare con noi|se ti assumiamo|se vieni assunto|in caso di assunzione|per il datore|pour ce poste|pour cette candidature|pour cette entreprise|chez nous|dans notre entreprise|si nous vous embauchons|si vous etes embauche)\b/;
+export const JOB_SCOPE_MARKERS = /\b(?:this|the) (?:job|position|role|application|employer|company)|\b(?:job|position|role|application|employer|company)[ -](?:specific|related)|\b(?:for this position|for this role|for this job|at our company|for our company|to work here|to join us|if we hire you|if you are hired|if selected|when hired|for us|fur diese stelle|fur die position|bei diesem unternehmen|bei uns|falls wir sie einstellen|wenn sie eingestellt|diese bewerbung|fur diese bewerbung|per questa posizione|per questo ruolo|per questo lavoro|per questa candidatura|per questa azienda|presso la nostra azienda|per lavorare con noi|se ti assumiamo|se vieni assunto|in caso di assunzione|per il datore|pour ce poste|pour cette candidature|pour cette entreprise|chez nous|dans notre entreprise|si nous vous embauchons|si vous etes embauche)\b/;
 const FACT_QUESTION = /^(?:do you (?:hold|have|possess)|have you|how many|what is your|what are your|which\b.{0,80}\bdo you (?:hold|have)|hai\b|possiedi\b|qual(?:e|i| e)\b|quanti\b|da quanti\b|verfugen sie\b|haben sie\b|besitzen sie\b|welche\b|wie viele\b|avez vous\b|possedez vous\b|quel(?:le|s|les)?\b|combien\b)/;
 const LANGUAGE_QUESTION = /^(?:what is your|what are your|how would you describe your|is your|do you speak|can you speak|qual e il tuo|qual e la tua|parli|conosci|wie ist ihr|wie ist dein|wie sind ihre|welches niveau|sprechen sie|quel est votre|parlez vous)\b/;
 const MOBILITY_QUESTION = /^(?:can you|are you|do you|puoi|sei|hai|konnen sie|sind sie|haben sie|pouvez vous|etes vous|avez vous)\b/;
@@ -429,6 +429,30 @@ function semantics(question, answer, nowMs = Date.now()) {
   }
   if (MOBILITY_QUESTION.test(label) && /\b(?:residen\w*|relocat\w*|trasfer\w*|wohnsitz|umzug|domicil\w*|demenag\w*)\b/.test(text)) return { category: 'mobility', unit, scope: 'job' };
   return null;
+}
+/**
+ * Whether a confirmed answer to this question is kept in the candidate's profile and offered again on their
+ * next applications (`candidate`), stays with this posting (`job`) or is not kept (null). The review page
+ * groups its questions by it; the rule that decides is the one the profile save applies (`semantics`).
+ * Without an answer (`undefined`) the rule is applied to a typical value of the question's type (a birth date,
+ * "Yes", a number, the first option, a word): the scope of the kind of question, no rule of its own.
+ */
+export function candidateAnswerScope(question, answer, nowMs = Date.now()) {
+  try {
+    const described = descriptor(question);
+    if (!described) return null;
+    const value = answer !== undefined ? answer : typicalAnswer(described, nowMs);
+    return (value !== null && semantics(described, value, nowMs)?.scope) || null;
+  } catch {
+    return null;
+  }
+}
+function typicalAnswer(question, nowMs) {
+  if (question.type === 'date') return new Date(nowMs - 30 * 365.25 * 864e5).toISOString().slice(0, 10);
+  if (question.type === 'yes_no') return 'Yes';
+  if (question.type === 'number') return '3';
+  if (question.type === 'choice') return question.options?.[0] ?? null;
+  return 'x';
 }
 function retained(order, nowMs) {
   if (!order || order.retentionPurgingAt != null || order.retentionPurgedAt != null || order.retentionPayloadPurgedAt != null) return false;

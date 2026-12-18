@@ -54,7 +54,12 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  ASSISTED_APPLICATION_LAYOUT_VARIANT: 'variant_7',
  // The server uses the same safe default when its provider switch is absent.
  ASSISTED_APPLICATION_PAYMENT_PROVIDER: 'stripe',
+ // «Paga dopo»: off until the owner switches it on in Remote Config; the server reads the same key.
+ ASSISTED_APPLICATION_PAY_ON_SUBMISSION: 'off',
  ASSISTED_APPLICATION_PRICE_VARIANT: 'control',
+ // «Incolla link» (pay 2.99 € for a posting of another site): off until the owner switches it on; the server reads the same key.
+ PASTE_LINK_APPLICATION: 'off',
+ ASSISTED_APPLICATION_BOARD_SINGLE_SCREEN: 'off',
  // Candidate answer AI check: disabled locally and until the Remote Config
  // rollout is explicitly activated. The server applies the same fail-closed
  // gate; this value only describes the allowlisted client activation state.
@@ -64,6 +69,8 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  // Default 'false' keeps today's direct redirect; flip to 'true' in Remote
  // Config (the key is allowlisted in functions/src/publicConfigKeys.js).
  ASSISTED_APPLICATION_OFFERWALL_FALLBACK: 'false',
+ // «Chi contattare in azienda»: the offers name it only when this is 'on' (public key, off by default).
+ APPLICATION_CONTACTS_PROMISE: 'off',
  AUTHGATE_HEADLINE_VARIANT: 'control',
  // Near-first-content article ad test. The safe default keeps the existing
  // article layout until the owner explicitly enables the treatment.
@@ -123,6 +130,8 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  ENABLE_JOB_ALERTS: 'false',
  // Personalization: personalized job sorting based on behavior + profile data
  ENABLE_JOB_PERSONALIZATION: 'false',
+ // Candidatura spontanea: off until the owner switches it on in Remote Config; the server reads the same key.
+ SPONTANEOUS_APPLICATIONS: 'off',
  // Exact-job application-intent ranking; off on missing RC and fetch failure.
  APPLICATION_INTENT_RANKING_ENABLED: 'false',
  // E2: Calculator paywall modal (soft paywall — PDF report capture after

@@ -33,12 +33,12 @@ export const PORTAL_STOP_CODES = Object.freeze({
     hint: 'The portal still has required fields unfilled. Inspect the current page and repair every required field you can answer from the candidate profile, CV/documents, or previously saved portal answers. This includes custom controls and CV/document uploads when the matching file is available. Do not ask again for known answers and do not invent facts; use NEEDS_CANDIDATE only for required information that is genuinely unavailable.',
   },
   posting_mismatch: {
-    hint: 'This page or route is not recognized as the selected job. Return to its posting or search this employer site by the exact requirement ID or job title. Continue only when the current application is linked to that selected job.',
+    hint: 'This page or route is not recognized as the selected job. When the runner verified the posting/application route pair, return to its exact postingUrl; otherwise use only a visible route whose vacancy ownership the runner can verify. A title or requirement ID in a search query does not prove ownership; if no verified route or Apply control is available, stop safely.',
     reason: 'modulo non riconosciuto come quello dell’annuncio',
     recoverable: true,
   },
   application_stage_unknown: {
-    hint: 'The runner cannot classify this portal page. Inspect it and continue toward the selected job application, using visible links, buttons, tabs, or the same-site job search as needed.',
+    hint: 'The runner cannot classify this portal page. Inspect it and continue only through visible links, buttons, or tabs whose application entry is bound to the selected job. When the runner verified the posting/application route pair, it may return to that exact postingUrl. Do not construct a search from the title or requirement ID; if no verified route is available, stop safely.',
     recoverable: true,
   },
   posting_unbound: {
@@ -168,6 +168,7 @@ const SOURCE_RECOVERABLE_CODES = new Set([
   'previous_file_removal_unconfirmed',
   'previous_file_replacement_unavailable',
   'portal_required_fields_unfilled',
+  'portal_field_value_mismatch',
   'portal_final_form_unbound',
   'posting_unbound',
   'portal_reader_failed',
@@ -189,6 +190,8 @@ const PORTAL_STOP_RECOVERY_CONTRACT = Object.freeze({
   'portal:application_region_unsupported': TRANSPORT_STOP,
   'portal:swiss_runner_offline': TRANSPORT_STOP,
   'portal:portal_rate_limited': RATE_LIMIT_STOP,
+  // Another order of the same candidate works this portal's account right now: back later, on the short ladder.
+  'portal:account_busy': TRANSPORT_STOP,
 
   'portal:captcha': CAPTCHA_STOP,
   'portal:captcha_provider_unavailable': CAPTCHA_STOP,

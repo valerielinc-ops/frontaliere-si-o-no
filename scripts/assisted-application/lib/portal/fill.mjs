@@ -6,6 +6,7 @@ import { residenceCountryCode } from './residence-address.mjs';
 import { isStudyFieldQuestion, studyFieldSearchKeys } from '../../../../functions/src/assistedApplicationPlatformDefaults.js';
 import { dismissOptionalAutofill } from './optional-autofill.mjs';
 import { beginChoiceObservation, choiceFailureEvidence } from './choice-evidence.mjs';
+import { DEFAULT_METHOD, fillTextByMethod, selectNativeByMethod, setChoiceByMethod } from './field-methods.mjs';
 
 const isResidenceCountryField = (fieldOrLabel) => {
   const field = fieldOrLabel && typeof fieldOrLabel === 'object' ? fieldOrLabel : null;
@@ -1390,6 +1391,9 @@ export async function applyActions(page, fields, actions, files, {
   pause = () => page.waitForTimeout(150 + Math.floor(Math.random() * 250)),
   onUploadSelection = () => {},
   errors = [],
+  // Field memory (field-memory.mjs): the way of filling to use for a plain text box, native select or checkbox.
+  // Absent = what has always been done, and no `method` in the results.
+  methodFor = null,
 } = {}) {
   const byId = new Map(fields.map((field) => [field.id, field]));
   const results = [];
@@ -1400,6 +1404,8 @@ export async function applyActions(page, fields, actions, files, {
     let uploaded = 0;
     let choiceObservation;
     let choiceLocator;
+    const method = methodFor ? methodFor(field) : null;
+    const usual = (family) => !method || method === DEFAULT_METHOD[family];
     try {
       await dismissOptionalAutofill(page);
       const locator = locatorFor(page, field);
@@ -1425,7 +1431,8 @@ export async function applyActions(page, fields, actions, files, {
         const frames = page.frames();
         const frame = frames[field.frame || 0] || page.mainFrame();
         choiceObservation = await beginChoiceObservation(locator, wanted, frame, frames.indexOf(frame));
-        await setChoice(locator, wanted, choiceObservation);
+        if (usual('choice')) await setChoice(locator, wanted, choiceObservation);
+        else await setChoiceByMethod(locator, wanted, method, { timeout: ACTION_TIMEOUT_MS });
         const registered = await locator.isChecked({ timeout: 2000 }).catch(() => null);
         choiceObservation.registeredChecked = registered;
         if (registered !== wanted) throw new Error('choice_not_registered');
@@ -1447,7 +1454,8 @@ export async function applyActions(page, fields, actions, files, {
               ? phoneCountryOptionLabel(action.value, field.options || [])
               : residenceCountryOptionLabel(action.value, field.options || []));
           if (!selectedLabel) throw new Error('option_not_found');
-          await locator.selectOption({ label: selectedLabel }, { timeout: ACTION_TIMEOUT_MS });
+          if (usual('select')) await locator.selectOption({ label: selectedLabel }, { timeout: ACTION_TIMEOUT_MS });
+          else await selectNativeByMethod(locator, field, selectedLabel, method, { timeout: ACTION_TIMEOUT_MS });
         } else if (field.widget === 'jquery-selectmenu') {
           const matches = (field.options || []).filter(option => normalizedChoice(option.label) === normalizedChoice(action.value));
           if (matches.length !== 1) throw new Error('option_owner_ambiguous');
@@ -1525,6 +1533,38 @@ export async function applyActions(page, fields, actions, files, {
             ? list.getByRole('option', { name: selectedLabel, exact: true }).first()
             : frame.getByRole('option', { name: selectedLabel, exact: true }).first();
           await option.click({ timeout: 6000 });
+        } else if (field.widget === 'docuware-autocomplete') {
+          const frame = page.frames()[field.frame || 0] || page.mainFrame();
+          const trigger = locator.locator(
+            'xpath=ancestor::*[contains(concat(" ", normalize-space(@class), " "), " formControl ")][1]//button[contains(concat(" ", normalize-space(@class), " "), " ac-button ")]',
+          ).first();
+          await trigger.click({ timeout: ACTION_TIMEOUT_MS });
+          const list = frame.locator('.dw-autocomplete ul.select-list:visible').last();
+          await list.waitFor({ state: 'visible', timeout: 4000 });
+          const items = list.locator('li:visible');
+          await items.first().waitFor?.({ state: 'visible', timeout: 2500 }).catch(() => {});
+          const entries = await readOwnedListEntries(items);
+          const labels = entries.map(({ label }) => label);
+          const exact = entries.find(({ label }) => normalizedChoice(label) === normalizedChoice(action.value));
+          selectedLabel = exact?.label || (isNationalityField(field.label)
+            ? nationalityOptionLabel(action.value, labels, nationalityFieldLanguage(field.label))
+            : isResidenceCountryField(field)
+              ? residenceCountryOptionLabel(action.value, labels)
+              : '');
+          const chosen = selectedLabel
+            ? entries.find(({ label }) => normalizedChoice(label) === normalizedChoice(selectedLabel))
+            : null;
+          if (!chosen) {
+            await trigger.press('Escape').catch(() => {});
+            throw new Error('option_not_found');
+          }
+          await items.nth(chosen.index).click({ timeout: ACTION_TIMEOUT_MS });
+          await locator.press('Tab').catch(() => {});
+          const committed = await locator.inputValue().catch(() => '');
+          if (normalizedChoice(committed) !== normalizedChoice(chosen.label)) throw new Error('choice_not_registered');
+          results.push({ fieldId: field.id, ok: true });
+          await pause();
+          continue;
         } else if (field.selectLike) {
           selectedLabel = await chooseInOwnedList(page, field, locator, action.value);
         } else {
@@ -1581,7 +1621,8 @@ export async function applyActions(page, fields, actions, files, {
             }
           }, value.length).catch(() => {});
         }
-        await fillText(locator, value);
+        if (usual('text')) await fillText(locator, value);
+        else await fillTextByMethod(locator, value, method, { timeout: ACTION_TIMEOUT_MS, typeDelay: TYPE_DELAY_MS });
         if (field.kind === 'text' && !['email', 'password'].includes(field.inputType)) await pickSuggestion(page, field, locator, action.value);
         // Fire blur on plain inputs so onBlur validators (e.g. Adecco Quick Apply phone check)
         // clear stale field errors and re-enable submission before the runner inspects buttons.
@@ -1589,7 +1630,7 @@ export async function applyActions(page, fields, actions, files, {
           await locator.blur({ timeout: 1000 }).catch(() => {});
         }
       }
-      results.push({ fieldId: field.id, ok: true, ...(uploaded ? { files: uploaded } : {}) });
+      results.push({ fieldId: field.id, ok: true, ...(uploaded ? { files: uploaded } : {}), ...(method ? { method } : {}) });
     } catch (error) {
       const choiceEvidence = choiceObservation
         ? await choiceFailureEvidence({ page, fields, field, locator: choiceLocator, observation: choiceObservation }).catch(() => null) : null;
@@ -1597,7 +1638,7 @@ export async function applyActions(page, fields, actions, files, {
       const optionDiagnostics = /^option_/.test(message)
         ? { ...optionFailureDiagnostics(field), ...(Array.isArray(error?.suggestions) && error.suggestions.length ? { suggestions: error.suggestions.slice(0, 40) } : {}) }
         : null;
-      results.push({ fieldId: field.id, ok: false, error: message, ...(optionDiagnostics ? { optionDiagnostics } : {}), ...(choiceEvidence ? { choiceEvidence } : {}) });
+      results.push({ fieldId: field.id, ok: false, error: message, ...(method ? { method } : {}), ...(optionDiagnostics ? { optionDiagnostics } : {}), ...(choiceEvidence ? { choiceEvidence } : {}) });
     } finally {
       await choiceObservation?.original?.dispose?.().catch(() => {});
     }
@@ -1619,7 +1660,7 @@ export const NEXT_RE = /^(next|continue|weiter|avanti|continua|prosegui|suivant|
 // A confirmation speaks to the candidate («Sie haben sich / Du hast dich
 // erfolgreich beworben»): a page's prose about others never confirms (review of #10980).
 export const SUBMIT_RE = /(submit|send application|apply now|^apply(?:\s+(?:now|online))?(?:\s+(?:for|to)\s+(?:this\s+)?(?:job|role|position|vacancy))?\W*$|^confirm and (apply|send|submit)\W*$|absenden|^senden$|^abschicken$|bewerbung (absenden|senden|abschicken|einreichen)|jetzt bewerben|^(?:(?:auf|für)\s+(?:diese[ns]?\s+)?(?:stelle|job|position)\s+)?bewerben(?:\s+(?:auf|für)\s+(?:diese[ns]?\s+)?(?:stelle|job|position))?\W*$|^bestätigen und (bewerben|absenden|senden)\W*$|invia( la)? candidatura|^invia(?:re)?$|inoltra( la)? candidatura|^inoltra(?:re)?$|^candidati(?:\s+(?:ora|(?:per|a)\s+quest[ao]\s+(?:posizione|offerta|annuncio|lavoro)))?\W*$|^applica(?:\s+(?:ora|(?:per|a)\s+quest[ao]\s+(?:posizione|offerta|annuncio|lavoro)))?\W*$|^conferma e (applica|invia|inoltra|candidati)\W*$|envoyer( ma)? candidature|^envoyer$|(?<!continuer\s+[àa]\s+)\bpostuler\b|soumettre|^confirmer et (postuler|envoyer)\W*$)/i;
-export const CONFIRM_RE = /(thank you (very much |so much )?for (your )?(?:application|applying)\b|many thanks for (your )?(?:application|applying)\b|thanks for applying|application (has been )?(received|submitted|sent)|we have received your application\b|you have successfully (?:applied|submitted (?:your )?application|sent (?:your )?application)|vielen dank für (ihre|deine) bewerbung|wir haben (ihre|deine) unterlagen erhalten|(ihre|deine) bewerbung (?:auf das stellenangebot (?:(?!\bwurde\b)[^.!?\r\n]){1,240} )?(ist )?(eingegangen|erhalten|wurde (erfolgreich )?(übermittelt|gesendet|eingereicht))|\b(sie haben sich|du hast dich) erfolgreich (auf [^.]{0,80} )?beworben|\bdu hast deine bewerbung erfolgreich (?:abgesendet|abgeschickt|gesendet|eingereicht|übermittelt)|grazie per (?:(?:la tua|la sua) candidatura\b|aver inviato (?:(?:la|la tua|la sua) )?candidatura\b|esserti candidat[oa]\b)|(?:la|ti|vi) ringraziamo per (?:la|l['’])\s*(?:(?:sua|tua|vostra)\s+)?candidatur\w*|candidatura (è stata )?(inviata|ricevuta)|abbiamo ricevuto (?:la )?(?:tua|sua|vostra) candidatura\b|(?:la|l['’])\s*(?:tua|sua|vostra) candidatura (?:è stata )?(?:correttamente )?(?:inoltrata|ricevuta|inviata)|ti sei candidat[oa] con successo|(?:hai|avete) inviato con successo (?:la )?(?:tua |vostra )?candidatura|merci pour votre candidature|votre candidature a (bien )?été (envoyée|reçue|transmise)|vous avez postulé avec succès|vous avez envoyé (?:votre )?candidature avec succès)/i;
+export const CONFIRM_RE = /(thank you (very much |so much )?for (your )?(?:application|applying)\b|many thanks for (your )?(?:application|applying)\b|thanks for applying|application (has been )?(received|submitted|sent)|we have received your application\b|you have successfully (?:applied|submitted (?:your )?application|sent (?:your )?application)|vielen dank für (ihre|deine) bewerbung|wir haben (ihre|deine) unterlagen erhalten|(ihre|deine) bewerbung (?:auf das stellenangebot (?:(?!\bwurde\b)[^.!?\r\n]){1,240} )?(ist )?(eingegangen|erhalten|wurde (erfolgreich )?(übermittelt|gesendet|eingereicht))|(?<=(?:^|[\n.!?✓✔✅])[\s"'«»“”‘’✓✔✅\uD800-\uDFFF,|·•›-]*(?:(?:home(?:page)?|pagina iniziale|pagina principale|(?:vai|passa|salta) al contenuto(?: principale)?|startseite|zum (?:haupt)?inhalt(?: springen)?|candidatura|bewerbung)(?:[\s,|·•›-]+(?:home(?:page)?|pagina iniziale|pagina principale|(?:vai|passa|salta) al contenuto(?: principale)?|startseite|zum (?:haupt)?inhalt(?: springen)?|candidatura|bewerbung)){0,2}|(?:grazie|perfetto|complimenti|congratulazioni|fatto|ottimo|danke|vielen dank|herzlichen glückwunsch|gratulation)(?:\s+[A-Za-zÀ-ÖØ-öø-ÿ]+){0,2}\s*[,.!])?[\s"'«»“”‘’✓✔✅\uD800-\uDFFF,|·•›-]*)(?:ihre|deine) bewerbung wurde (?:erfolgreich )?(?:abgeschickt|abgesendet|versendet)\b(?![^.!?\n]*\?)|\b(sie haben sich|du hast dich) erfolgreich (auf [^.]{0,80} )?beworben|\bdu hast deine bewerbung erfolgreich (?:abgesendet|abgeschickt|gesendet|eingereicht|übermittelt)|grazie per (?:(?:la tua|la sua) candidatura\b|aver inviato (?:(?:la|la tua|la sua) )?candidatura\b|esserti candidat[oa]\b)|(?:la|ti|vi) ringraziamo per (?:la|l['’])\s*(?:(?:sua|tua|vostra)\s+)?candidatur\w*|candidatura (è stata )?(inviata|ricevuta)|abbiamo ricevuto (?:la )?(?:tua|sua|vostra) candidatura\b|(?:la|l['’])\s*(?:tua|sua|vostra) candidatura (?:è stata )?(?:correttamente )?(?:inoltrata|ricevuta|inviata)|(?<=(?:^|[\n.!?✓✔✅])[\s"'«»“”‘’✓✔✅\uD800-\uDFFF,|·•›-]*(?:(?:home(?:page)?|pagina iniziale|pagina principale|(?:vai|passa|salta) al contenuto(?: principale)?|startseite|zum (?:haupt)?inhalt(?: springen)?|candidatura|bewerbung)(?:[\s,|·•›-]+(?:home(?:page)?|pagina iniziale|pagina principale|(?:vai|passa|salta) al contenuto(?: principale)?|startseite|zum (?:haupt)?inhalt(?: springen)?|candidatura|bewerbung)){0,2}|(?:grazie|perfetto|complimenti|congratulazioni|fatto|ottimo|danke|vielen dank|herzlichen glückwunsch|gratulation)(?:\s+[A-Za-zÀ-ÖØ-öø-ÿ]+){0,2}\s*[,.!])?[\s"'«»“”‘’✓✔✅\uD800-\uDFFF,|·•›-]*)la (?:tua|sua|vostra) domanda (?:è|e['’]) stata (?:correttamente |con successo )?(?:inviata|inoltrata|ricevuta|trasmessa)\b(?![^.!?\n]*\?)|ti sei candidat[oa] con successo|(?:hai|avete) inviato con successo (?:la )?(?:tua |vostra )?candidatura|merci pour votre candidature|votre candidature a (bien )?été (envoyée|reçue|transmise)|vous avez postulé avec succès|vous avez envoyé (?:votre )?candidature avec succès)/i;
 // The portal itself says the application did NOT go (JOIN, giro di prova
 // 2026-10-01: «Non siamo riusciti a inviare la tua candidatura. Riprova.»).
 export const REFUSED_RE = /(non siamo riusciti a inviare la (tua|sua) candidatura|impossibile inviare la candidatura|we (couldn['’]?t|could not|were unable to) (submit|send) your application|your application could not be (submitted|sent)|(ihre|deine) bewerbung konnte nicht (gesendet|übermittelt|abgeschickt) werden|wir konnten (ihre|deine) bewerbung nicht (senden|übermitteln)|nous n['’]avons pas pu (envoyer|transmettre) votre candidature|votre candidature n['’]a pas pu être (envoyée|transmise))/i;

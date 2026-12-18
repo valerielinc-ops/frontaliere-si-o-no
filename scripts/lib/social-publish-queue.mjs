@@ -311,6 +311,7 @@ function validateVideoMetadata(video) {
   if (creativeVariant && !/^[a-z0-9][a-z0-9-]{0,79}$/.test(creativeVariant)) {
     throw new Error('queued video creativeVariant must be a short lowercase id');
   }
+  const explainer = sanitizeExplainerTrace(video.explainer);
   return {
     url: String(video.url),
     bytes: video.bytes,
@@ -319,7 +320,28 @@ function validateVideoMetadata(video) {
     width: video.width,
     height: video.height,
     ...(creativeVariant ? { creativeVariant } : {}),
+    ...(explainer ? { explainer } : {}),
   };
+}
+
+/** The keys an explainer video carries for later comparison: always these, each a short string or null. */
+export const EXPLAINER_TRACE_KEYS = Object.freeze(['kitVersion', 'voiceId', 'voiceDirection', 'hookMotif', 'hookType', 'qaOutcome', 'aiDisclosureInVideo']);
+
+/**
+ * Traceability of an explainer video (kit version, voice and its direction, hook motif and type, a short outcome of
+ * the checks, and whether the AI disclosure is in the picture: the only boolean). Nothing else is copied; a missing or
+ * odd value is `null`, never a guess. Readers that do not know the object ignore it.
+ *
+ * @returns {Record<string, string|boolean|null>|null} null when `trace` is not an object
+ */
+export function sanitizeExplainerTrace(trace) {
+  if (!trace || typeof trace !== 'object' || Array.isArray(trace)) return null;
+  const clean = (value) => {
+    if (typeof value !== 'string' && typeof value !== 'number') return null;
+    const text = String(value).replace(/\s+/g, ' ').trim();
+    return text && text.length <= 120 ? text : null;
+  };
+  return Object.fromEntries(EXPLAINER_TRACE_KEYS.map((key) => [key, key === 'aiDisclosureInVideo' ? (typeof trace[key] === 'boolean' ? trace[key] : null) : clean(trace[key])]));
 }
 
 export function isExpired(entry, now = Date.now()) {

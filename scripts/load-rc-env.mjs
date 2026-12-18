@@ -179,6 +179,29 @@ export const RC_TO_ENV = {
   ASSISTED_APPLICATION_DOCX_INPLACE: ['ASSISTED_APPLICATION_DOCX_INPLACE'],
   // "off" restores the legacy single-page assisted-application fallback (default: on).
   ASSISTED_APPLICATION_AGENT_NAVIGATION: ['ASSISTED_APPLICATION_AGENT_NAVIGATION'],
+  // «Chi contattare in azienda» after a sent application: "off" (default) | "shadow" (search and save, show nothing) | "on".
+  APPLICATION_CONTACTS: ['APPLICATION_CONTACTS'],
+  // "on": the candidate's own address and ONE portal account per candidate and portal, shared by their orders (default: off).
+  ASSISTED_APPLICATION_CANDIDATE_IDENTITY: ['ASSISTED_APPLICATION_CANDIDATE_IDENTITY'],
+  // "on" reuses the stored plan of a form the order already planned (default: off).
+  ASSISTED_APPLICATION_PLAN_REUSE: ['ASSISTED_APPLICATION_PLAN_REUSE'],
+  // Notes on how each portal's controls take a value (field-memory.mjs) and the comparison before the final button
+  // (presubmit-compare.mjs): "off" (default) | "shadow" (records, changes nothing) | "on".
+  ASSISTED_APPLICATION_FIELD_MEMORY: ['ASSISTED_APPLICATION_FIELD_MEMORY'],
+  ASSISTED_APPLICATION_PRESUBMIT_COMPARE: ['ASSISTED_APPLICATION_PRESUBMIT_COMPARE'],
+  // "shadow" measures the machine-like phrases of the letters and changes nothing, "on" asks for one rewrite (default: off).
+  ASSISTED_APPLICATION_STYLE_LINT: ['ASSISTED_APPLICATION_STYLE_LINT'],
+  // Decision model (functions/src/lib/decisionModel.js): OpenAI Decisions key, the global switch ("1" allows
+  // any call) and one switch per use, "off" (default) | "shadow" | "on". The reserve reads CF_API_TOKEN / CF_ACCOUNT_ID below.
+  DECISION_API_KEY:               ['DECISION_API_KEY'],
+  DECISION_API_ENABLED:           ['DECISION_API_ENABLED'],
+  DECISION_USE_PORTAL_PAGE:       ['DECISION_USE_PORTAL_PAGE'],
+  DECISION_USE_INBOX:             ['DECISION_USE_INBOX'],
+  DECISION_USE_CRAWLER:           ['DECISION_USE_CRAWLER'],
+  // Crawler use: the tasks asked of the model (comma list of spontaneous, closed, language, category, crossborder;
+  // default empty) and the calls per process (default 200). scripts/lib/job-classifier.mjs.
+  DECISION_CRAWLER_TASKS:         ['DECISION_CRAWLER_TASKS'],
+  DECISION_CRAWLER_MAX_CALLS:     ['DECISION_CRAWLER_MAX_CALLS'],
   NEWSLETTER_SECRET:              ['NEWSLETTER_SECRET'],
   NEWSLETTER_FROM:                ['NEWSLETTER_FROM'],
   // Weekly newsletter perf switches (perf-plan email senders). All optional; absent =
@@ -436,6 +459,16 @@ export const RC_TO_ENV = {
   SOCIAL_ROBOT_PUBLISHING_MODE:       ['SOCIAL_ROBOT_PUBLISHING_MODE'],
   // Legacy switch still controls the robot's non-publishing features.
   SOCIAL_ROBOT_MODE:                   ['SOCIAL_ROBOT_MODE'],
+  // Explainer-video pipeline switch (off | dry | live, default off): `live`
+  // replaces the slide carousels/Reels on their schedules. See
+  // scripts/lib/social-explainer-mode.mjs. Values < 6 chars: never masked.
+  SOCIAL_EXPLAINER_MODE:               ['SOCIAL_EXPLAINER_MODE'],
+  // Voice engine of the explainer videos (e.g. `fixture`, a provider id). A
+  // plain word, listed in PLAIN_WORD_RC_KEYS so it is never masked in logs.
+  SOCIAL_EXPLAINER_VOICE_PROVIDER:     ['SOCIAL_EXPLAINER_VOICE_PROVIDER'],
+  // Every explainer video also as a story (off | dry | live, default off): the
+  // queue entry and the slot record carry `story: true`. Values < 6 chars.
+  SOCIAL_STORY_MODE:                   ['SOCIAL_STORY_MODE'],
 
   // CODEX_AUTH_JSON lives in Remote Config but is deliberately NOT mapped,
   // the one exception to "every secret in RC is mapped here" (DECISIONS.md
@@ -709,7 +742,19 @@ export const PLAIN_WORD_RC_KEYS = new Set([
   'ASSISTED_APPLICATION_DOSSIER_MODE',
   'ASSISTED_APPLICATION_DOCX_INPLACE',
   'ASSISTED_APPLICATION_AGENT_NAVIGATION',
+  'APPLICATION_CONTACTS',
+  'ASSISTED_APPLICATION_PLAN_REUSE',
+  'ASSISTED_APPLICATION_FIELD_MEMORY',
+  'ASSISTED_APPLICATION_PRESUBMIT_COMPARE',
+  'ASSISTED_APPLICATION_STYLE_LINT',
+  // "shadow" is six characters: masked, every such word in the job's logs would read `***`.
+  'DECISION_USE_PORTAL_PAGE',
+  'DECISION_USE_INBOX',
+  'DECISION_USE_CRAWLER',
+  // A word list («closed,language»): masked, each of those words would read `***` in every log.
+  'DECISION_CRAWLER_TASKS',
   'TIKTOK_VIDEO_CREATIVE_MODE',
+  'SOCIAL_EXPLAINER_VOICE_PROVIDER',
   // Rollout words of the job-alert perf switches (`shadow`, `manifest`): masking
   // them would turn every such word in the run's log into `***`.
   'JOB_ALERT_CANDIDATE_INDEX_MODE',

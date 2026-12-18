@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import itCore from '@/services/locales/it-core';
 import AssistedApplicationUpload from '@/components/community/AssistedApplicationUpload';
@@ -21,8 +21,12 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/components/community/SumUpPaymentWidget', () => ({
-  default: ({ checkoutId, onClose }: { checkoutId: string; onClose: () => void }) => (
-    <div role="dialog" aria-label="SumUp"><span>{checkoutId}</span><button onClick={onClose}>Chiudi SumUp</button></div>
+  default: ({ checkoutId, amountCents, onClose }: { checkoutId: string; amountCents?: number; onClose: () => void }) => (
+    <div role="dialog" aria-label="SumUp">
+      <span>{checkoutId}</span>
+      <span data-testid="sumup-amount-cents">{amountCents}</span>
+      <button onClick={onClose}>Chiudi SumUp</button>
+    </div>
   ),
 }));
 
@@ -287,6 +291,75 @@ describe('assisted application consent and CV upload flow', () => {
     }));
   });
 
+  it('keeps the optional links closed, flags a wrong one on its row and stores only the good ones with the CV', async () => {
+    orderData = paidOrder({ consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 } });
+    const user = userEvent.setup();
+    const { container } = render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.fileCta'] });
+    const title = screen.getByText(itCore['jobBoard.assisted.links.title'], { selector: 'summary' });
+    expect((title.closest('details') as HTMLDetailsElement).open).toBe(false);
+    await user.click(title);
+    for (let row = 0; row < 6; row += 1) {
+      const add = screen.queryByRole('button', { name: itCore['jobBoard.assisted.links.add'] });
+      if (add) await user.click(add);
+    }
+    const inputs = screen.getAllByPlaceholderText(itCore['jobBoard.assisted.links.placeholder']);
+    expect(inputs).toHaveLength(5);
+    expect(screen.queryByRole('button', { name: itCore['jobBoard.assisted.links.add'] })).toBeNull();
+    await user.type(inputs[0], 'linkedin.com/in/maria-rossi');
+    await user.type(inputs[1], 'http://127.0.0.1/admin');
+    await user.type(inputs[2], 'github.com/maria-rossi');
+    expect(await screen.findByText(itCore['jobBoard.assisted.links.error.not_public'])).toBeTruthy();
+    expect((screen.getAllByRole('combobox').find((select) => (select as HTMLSelectElement).value === 'github') as HTMLSelectElement).value).toBe('github');
+
+    fireEvent.change(container.querySelector('#assisted-application-cv-input') as HTMLInputElement, {
+      target: { files: [new File(['pdf data'], 'cv.pdf', { type: 'application/pdf' })] },
+    });
+    await waitFor(() => expect(mocks.uploadBytes).toHaveBeenCalledOnce());
+    expect(mocks.updateDoc).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({
+      candidateLinks: [
+        { url: 'https://linkedin.com/in/maria-rossi', type: 'linkedin' },
+        { url: 'https://github.com/maria-rossi', type: 'github' },
+      ],
+    }));
+  });
+
+  it('writes no links at all for a candidate who gave none', async () => {
+    orderData = paidOrder({ consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 } });
+    const { container } = render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.fileCta'] });
+    fireEvent.change(container.querySelector('#assisted-application-cv-input') as HTMLInputElement, {
+      target: { files: [new File(['pdf data'], 'cv.pdf', { type: 'application/pdf' })] },
+    });
+    await waitFor(() => expect(mocks.uploadBytes).toHaveBeenCalledOnce());
+    expect(mocks.updateDoc.mock.calls.every(([, data]) => !('candidateLinks' in data))).toBe(true);
+  });
+
+  it('takes the links back: saved once, removed and saved again writes an empty list', async () => {
+    orderData = paidOrder({ consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 } });
+    const user = userEvent.setup();
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.fileCta'] });
+    await user.click(screen.getByText(itCore['jobBoard.assisted.links.title'], { selector: 'summary' }));
+    const addLink = screen.queryByRole('button', { name: itCore['jobBoard.assisted.links.add'] });
+    if (addLink) await user.click(addLink);
+    await user.type(screen.getAllByPlaceholderText(itCore['jobBoard.assisted.links.placeholder'])[0], 'github.com/maria-rossi');
+    const name = screen.getByLabelText(itCore['jobBoard.assisted.name']) as HTMLInputElement;
+    if (!name.value) await user.type(name, 'Maria Rossi');
+    const email = screen.getByLabelText(itCore['jobBoard.assisted.email']) as HTMLInputElement;
+    if (!email.value) await user.type(email, 'maria.rossi@example.test');
+    await user.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.saveData'] }));
+    await waitFor(() => expect(mocks.updateDoc).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({
+      candidateLinks: [{ url: 'https://github.com/maria-rossi', type: 'github' }],
+    })));
+
+    await user.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.links.remove'].replace('{n}', '1') }));
+    const writes = mocks.updateDoc.mock.calls.length;
+    await user.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.saveData'] }));
+    await waitFor(() => expect(mocks.updateDoc.mock.calls.length).toBe(writes + 1));
+    expect(mocks.updateDoc).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ candidateLinks: [] }));
+  });
+
   it('asks the two legal facts of an order whose permit, passport and nationality predate them', async () => {
     orderData = paidOrder({
       consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 },
@@ -319,6 +392,59 @@ describe('assisted application consent and CV upload flow', () => {
     render(<AssistedApplicationUpload orderId="order-completion-reopen" />);
     await screen.findByRole('button', { name: itCore['jobBoard.assisted.confirmConsent'] });
     expect(completionCount()).toBe(1);
+  });
+
+  it('treats a registered card as "nothing to pay today", and does not count it as revenue', async () => {
+    orderData = paidOrder({ paymentStatus: 'authorized', paymentOption: 'on_submission' });
+    render(<AssistedApplicationUpload orderId="order-card-registered" />);
+
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.confirmConsent'] });
+    expect(screen.getByText(/Carta registrata: oggi non devi pagare nulla/)).toHaveTextContent('5,99');
+    expect(screen.queryByText(itCore['jobBoard.assisted.paidConfirmed'])).toBeNull();
+    expect(screen.queryByTestId('assisted-application-charge-failed')).toBeNull();
+    expect(mocks.trackEvent.mock.calls.some(([event]) => event === 'checkout_completed')).toBe(false);
+  });
+
+  it('offers a 5,99 € payment on an order whose charge after sending failed', async () => {
+    orderData = paidOrder({
+      paymentStatus: 'charge_failed',
+      paymentOption: 'on_submission',
+      submissionStatus: 'submitted',
+      paymentProvider: 'sumup',
+    });
+    mocks.fetch.mockResolvedValue({ ok: true, status: 200, json: async () => ({
+      ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-fee', orderId: ORDER_ID,
+    }) });
+    const user = userEvent.setup();
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+
+    const notice = await screen.findByTestId('assisted-application-charge-failed');
+    expect(notice).toHaveTextContent('5,99');
+    await user.click(within(notice).getByRole('button', { name: /Paga/ }));
+
+    expect(await screen.findByRole('dialog', { name: 'SumUp' })).toHaveTextContent('sumup-fee');
+    expect(screen.getByTestId('sumup-amount-cents')).toHaveTextContent('599');
+    expect(mocks.fetch).toHaveBeenCalledWith(
+      expect.stringContaining('/resumeAssistedApplicationPayment'),
+      expect.objectContaining({ method: 'POST', body: JSON.stringify({ orderId: ORDER_ID }) }),
+    );
+  });
+
+  it('does not open the 2,99 € form while the server is still confirming a card just registered', async () => {
+    window.history.replaceState({}, '', `/?assisted_application_order_id=${ORDER_ID}`);
+    orderData = paidOrder({
+      paymentStatus: 'pending',
+      submissionStatus: 'awaiting_payment',
+      paymentProvider: 'sumup',
+      cardSetup: { status: 'pending' },
+    });
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+
+    await screen.findByText(itCore['jobBoard.assisted.pending']);
+    await waitFor(() => expect(mocks.getDoc).toHaveBeenCalled());
+    expect(mocks.fetch).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog', { name: 'SumUp' })).toBeNull();
+    window.history.replaceState({}, '', '/');
   });
 
   it('does not ask again when the order already contains a valid mandate', async () => {

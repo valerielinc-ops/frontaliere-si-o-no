@@ -1,0 +1,252 @@
+// @vitest-environment jsdom
+/**
+ * «Incolla link»: the link pasted before signing in is kept in sessionStorage until its preview has an answer,
+ * and the check restarts by itself once the candidate is signed in (also after a redirect, i.e. a new mount).
+ */
+import React from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+
+const { previewMock, checkoutMock } = vi.hoisted(() => ({ previewMock: vi.fn(), checkoutMock: vi.fn() }));
+
+vi.mock('@/services/firebase', () => ({ getPublicConfigValue: vi.fn(async () => 'on') }));
+vi.mock('@/services/i18n', () => ({
+  useTranslation: () => ({ t: (key: string) => key }),
+  useLocale: () => ['it', () => {}],
+}));
+vi.mock('@/services/lazyRetry', () => ({ lazyRetry: (load: () => Promise<any>) => React.lazy(load) }));
+vi.mock('@/services/externalPostingPreview', () => ({ previewExternalPosting: previewMock }));
+vi.mock('@/services/assistedApplicationCheckout', () => ({
+  createAssistedApplicationCheckout: checkoutMock,
+  getAssistedApplicationCheckoutErrorCode: () => 'unknown',
+  isAssistedPaymentStartedResponse: () => false,
+}));
+vi.mock('@/services/assistedApplicationExperiment', () => ({
+  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
+  trackAssistedApplicationEvent: vi.fn(),
+}));
+vi.mock('@/components/community/preloadSumUpPaymentWidget', () => ({ preloadSumUpPaymentWidget: vi.fn() }));
+vi.mock('@/components/community/AssistedApplicationLegalLinks', () => ({ AssistedApplicationLegalLinks: () => null }));
+vi.mock('@/components/community/AssistedApplicationCardPanel', () => ({ default: (props: any) => <div data-testid="card-panel" data-checkout={props.checkoutId || ''} /> }));
+vi.mock('@/components/community/AssistedApplicationUpload', () => ({ default: () => <div data-testid="upload" /> }));
+
+import { PASTE_LINK_EXPLAINER_VIDEOS } from '@/services/pasteLinkExplainerVideo';
+import PasteLinkApplicationPage from '@/components/community/PasteLinkApplicationPage';
+import { clearPendingPasteLink, readPendingPasteLink, savePendingPasteLink } from '@/services/pasteLinkApplication';
+
+const LINK = 'https://jobs.example.ch/addetto';
+const user = { uid: 'user-42', getIdToken: async () => 'token', isAnonymous: false };
+const accepted = {
+  status: 'accepted',
+  posting: { source: 'external', jobId: 'ext-0123456789abcdef01234567', jobUrl: LINK, title: 'Addetto logistica', company: 'Esempio Logistica SA', location: 'Mendrisio', state: 'open', host: 'jobs.example.ch' },
+};
+
+async function settle() {
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
+}
+
+beforeEach(() => {
+  sessionStorage.clear();
+  previewMock.mockReset();
+  checkoutMock.mockReset();
+  checkoutMock.mockResolvedValue({ ok: true, paymentProvider: 'sumup', checkoutId: 'checkout-1', orderId: 'order-1' });
+});
+afterEach(() => {
+  cleanup();
+  delete PASTE_LINK_EXPLAINER_VIDEOS.it;
+  vi.restoreAllMocks();
+});
+
+describe('PasteLinkApplicationPage: the link form and explainer', () => {
+  it('omits the badge and video when there is no video in the current language', async () => {
+    PASTE_LINK_EXPLAINER_VIDEOS.fr = { src: '/fr.mp4', poster: '/fr.webp', captions: '/fr.vtt', durationSec: 45 };
+    try {
+      const { container } = render(<PasteLinkApplicationPage />);
+      await screen.findByTestId('paste-link-input');
+      expect(screen.queryByText('jobBoard.pasteLink.badge')).toBeNull();
+      expect(container.querySelector('figure')).toBeNull();
+    } finally {
+      delete PASTE_LINK_EXPLAINER_VIDEOS.fr;
+    }
+  });
+
+  it('focuses the field and explains what to paste when the check is submitted empty', async () => {
+    render(<PasteLinkApplicationPage authUser={user} />);
+    const input = await screen.findByTestId('paste-link-input');
+    const check = screen.getByTestId('paste-link-check') as HTMLButtonElement;
+    expect(check.disabled).toBe(false);
+    fireEvent.click(check);
+    expect(document.activeElement).toBe(input);
+    expect(screen.getByTestId('paste-link-message').textContent).toBe('jobBoard.pasteLink.emptyLink');
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(previewMock).not.toHaveBeenCalled();
+
+    fireEvent.change(input, { target: { value: LINK } });
+    expect(screen.queryByTestId('paste-link-message')).toBeNull();
+  });
+
+  it('renders a localized video with a poster, native controls and captions', async () => {
+    PASTE_LINK_EXPLAINER_VIDEOS.it = {
+      src: '/example.mp4', poster: '/example.webp', captions: '/example.vtt', durationSec: 45,
+    };
+    const { container } = render(<PasteLinkApplicationPage />);
+    await screen.findByTestId('paste-link-input');
+
+    const video = container.querySelector('video')!;
+    expect(video.getAttribute('src')).toBe('/example.mp4');
+    expect(video.getAttribute('poster')).toBe('/example.webp');
+    expect(video.preload).toBe('none');
+    expect(video.playsInline).toBe(true);
+    expect(video.controls).toBe(true);
+    const captions = video.querySelector('track');
+    expect(captions?.getAttribute('kind')).toBe('captions');
+    expect(captions?.getAttribute('src')).toBe('/example.vtt');
+    expect(captions?.getAttribute('srclang')).toBe('it');
+    expect(screen.getByRole('button', { name: 'jobBoard.pasteLink.playVideo' })).toBeTruthy();
+  });
+});
+
+describe('PasteLinkApplicationPage: the link survives the sign-in', () => {
+  it('keeps the link, asks to sign in, and checks by itself once signed in', async () => {
+    previewMock.mockResolvedValue(accepted);
+    const onRequireAuth = vi.fn();
+    const view = render(<PasteLinkApplicationPage authUser={null} onRequireAuth={onRequireAuth} />);
+    await settle();
+    fireEvent.change(await screen.findByTestId('paste-link-input'), { target: { value: LINK } });
+    fireEvent.click(screen.getByTestId('paste-link-check'));
+    await settle();
+    expect(screen.getByTestId('paste-link-sign-in')).toBeTruthy();
+    expect(previewMock).not.toHaveBeenCalled();
+    expect(readPendingPasteLink()).toBe(LINK);
+
+    view.rerender(<PasteLinkApplicationPage authUser={user} onRequireAuth={onRequireAuth} />);
+    await settle();
+    expect(previewMock).toHaveBeenCalledTimes(1);
+    expect(previewMock).toHaveBeenCalledWith(LINK, user);
+    expect(screen.getByTestId('paste-link-title').textContent).toBe('Addetto logistica');
+    expect(readPendingPasteLink()).toBe('');
+    view.rerender(<PasteLinkApplicationPage authUser={{ ...user }} onRequireAuth={onRequireAuth} />);
+    await settle();
+    expect(previewMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('restarts after a redirect: a new mount with the link kept and the account already signed in', async () => {
+    previewMock.mockResolvedValue(accepted);
+    savePendingPasteLink(LINK);
+    render(<PasteLinkApplicationPage authUser={user} />);
+    await settle();
+    expect(previewMock).toHaveBeenCalledTimes(1);
+    expect(previewMock).toHaveBeenCalledWith(LINK, user);
+    expect(screen.getByTestId('paste-link-title').textContent).toBe('Addetto logistica');
+  });
+
+  it('does nothing without a link kept, and forgets the link once the preview is answered with a refusal', async () => {
+    render(<PasteLinkApplicationPage authUser={user} />);
+    await settle();
+    expect(previewMock).not.toHaveBeenCalled();
+    cleanup();
+
+    previewMock.mockResolvedValue({ status: 'rejected', reason: 'closed' });
+    savePendingPasteLink(LINK);
+    render(<PasteLinkApplicationPage authUser={user} />);
+    await settle();
+    expect(previewMock).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('paste-link-message').textContent).toBe('jobBoard.pasteLink.reason.closed');
+    expect(readPendingPasteLink()).toBe('');
+  });
+
+  it('keeps the link when the server still asks for a sign-in, and an anonymous visitor is not signed in', async () => {
+    previewMock.mockResolvedValue({ status: 'error', code: 'sign_in_required' });
+    render(<PasteLinkApplicationPage authUser={user} />);
+    await settle();
+    fireEvent.change(screen.getByTestId('paste-link-input'), { target: { value: LINK } });
+    fireEvent.click(screen.getByTestId('paste-link-check'));
+    await settle();
+    expect(readPendingPasteLink()).toBe(LINK);
+    expect(screen.getByTestId('paste-link-sign-in')).toBeTruthy();
+    cleanup();
+
+    previewMock.mockClear();
+    render(<PasteLinkApplicationPage authUser={{ ...user, isAnonymous: true }} />);
+    await settle();
+    expect(previewMock).not.toHaveBeenCalled();
+    clearPendingPasteLink();
+  });
+
+  it('draws no empty spacer under the fixed bar', async () => {
+    previewMock.mockResolvedValue(accepted);
+    savePendingPasteLink(LINK);
+    const view = render(<PasteLinkApplicationPage authUser={user} />);
+    await settle();
+    expect(screen.getByTestId('paste-link-actions')).toBeTruthy();
+    expect(view.container.querySelector('.h-8[aria-hidden="true"]')).toBeNull();
+  });
+
+  const postingFor = (id: string, title: string, url: string) => ({
+    status: 'accepted',
+    posting: { source: 'external', jobId: id, jobUrl: url, title, company: 'Esempio Logistica SA', location: 'Mendrisio', state: 'open', host: 'jobs.example.ch' },
+  });
+  const LINK_B = 'https://jobs.example.ch/magazziniere';
+  const A = postingFor('ext-aaaaaaaaaaaaaaaaaaaaaaaa', 'Addetto logistica', LINK);
+  const B = postingFor('ext-bbbbbbbbbbbbbbbbbbbbbbbb', 'Magazziniere', LINK_B);
+
+  it('closes the field and the check button once a preview is accepted: one primary button is left', async () => {
+    previewMock.mockResolvedValue(A);
+    savePendingPasteLink(LINK);
+    render(<PasteLinkApplicationPage authUser={user} />);
+    await settle();
+    expect(screen.getByTestId('paste-link-result')).toBeTruthy();
+    expect(screen.queryByTestId('paste-link-input')).toBeNull();
+    expect(screen.queryByTestId('paste-link-check')).toBeNull();
+    expect(screen.getByTestId('paste-link-change')).toBeTruthy();
+    expect(screen.getByTestId('card-panel').getAttribute('data-checkout')).toBe('checkout-1');
+  });
+
+  it('«Cambia link» reopens the field with the old link selected and focused, and drops everything payable; the next preview is what is paid', async () => {
+    previewMock.mockResolvedValueOnce(A).mockResolvedValueOnce(B);
+    savePendingPasteLink(LINK);
+    render(<PasteLinkApplicationPage authUser={user} />);
+    await settle();
+    expect(checkoutMock).toHaveBeenCalledTimes(1);
+    expect(checkoutMock.mock.calls[0][0]).toMatchObject({ jobId: 'ext-aaaaaaaaaaaaaaaaaaaaaaaa' });
+
+    fireEvent.click(screen.getByTestId('paste-link-change'));
+    await settle();
+    const input = screen.getByTestId('paste-link-input') as HTMLInputElement;
+    expect(input.value).toBe(LINK);
+    expect(document.activeElement).toBe(input);
+    expect(input.selectionStart).toBe(0);
+    expect(input.selectionEnd).toBe(LINK.length);
+    expect(screen.queryByTestId('paste-link-result')).toBeNull();
+    expect(screen.queryByTestId('card-panel')).toBeNull();
+    expect(screen.queryByTestId('paste-link-actions')).toBeNull();
+
+    fireEvent.change(input, { target: { value: LINK_B } });
+    fireEvent.click(screen.getByTestId('paste-link-check'));
+    await settle();
+    expect(previewMock).toHaveBeenLastCalledWith(LINK_B, user);
+    expect(screen.getByTestId('paste-link-title').textContent).toBe('Magazziniere');
+    expect(checkoutMock).toHaveBeenCalledTimes(2);
+    expect(checkoutMock.mock.calls[1][0]).toMatchObject({ jobId: 'ext-bbbbbbbbbbbbbbbbbbbbbbbb', jobUrl: LINK_B, jobTitle: 'Magazziniere' });
+  });
+
+  it('drops a late preview answer for a link that is no longer the one in the field', async () => {
+    let resolveA: (value: unknown) => void = () => {};
+    previewMock.mockImplementationOnce(() => new Promise((resolve) => { resolveA = resolve; })).mockResolvedValueOnce(B);
+    render(<PasteLinkApplicationPage authUser={user} />);
+    await settle();
+    const input = screen.getByTestId('paste-link-input') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: LINK } });
+    fireEvent.click(screen.getByTestId('paste-link-check'));
+    await settle();
+    fireEvent.change(input, { target: { value: LINK_B } });
+    await act(async () => { resolveA(A); await new Promise((resolve) => setTimeout(resolve, 20)); });
+    expect(screen.queryByTestId('paste-link-result')).toBeNull();
+    expect(checkoutMock).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId('paste-link-check'));
+    await settle();
+    expect(screen.getByTestId('paste-link-title').textContent).toBe('Magazziniere');
+    expect(checkoutMock).toHaveBeenCalledTimes(1);
+    expect(checkoutMock.mock.calls[0][0]).toMatchObject({ jobId: 'ext-bbbbbbbbbbbbbbbbbbbbbbbb' });
+  });
+});

@@ -6,6 +6,10 @@
  * be guessed from the name alone) in portal forms and as the Reply-To of
  * e-mail applications; without a name, `c-<10 chars>@…` as before. The phone
  * number stays the candidate's.
+ * With the Remote Config switch ASSISTED_APPLICATION_CANDIDATE_IDENTITY on, a
+ * new order gets instead the candidate's own address (`mario.rossi@…`, owner
+ * decision 2026-12-17; format in lib/candidateAddress.js), shared by their
+ * orders: assistedApplicationInboundMatch.js tells the orders apart.
  * Every employer message therefore reaches our Email Worker, which hands it
  * to assistedApplicationInbound.js: classified, stored, forwarded to the
  * candidate with Reply-To set to the recruiter.
@@ -17,13 +21,19 @@
  * 90-day retention. The apex catch-all (human inbox) is never touched.
  */
 
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { FieldValue } from 'firebase-admin/firestore';
 import { ASSISTED_APPLICATIONS_COLLECTION } from './assistedApplicationConstants.js';
 import { getRemoteConfigValue } from './remoteConfigSecrets.js';
+import { CANDIDATE_MAX_HOMONYM, candidateLocalPart, isCandidateLocalPart } from './lib/candidateAddress.js';
 
 export const ALIAS_DOMAIN = 'candidature.frontaliereticino.ch';
 export const ALIASES_COLLECTION = 'assisted_application_aliases';
+/** One address per candidate (owner decision 2026-12-17): `{userId}` → address, rule, state. */
+export const IDENTITIES_COLLECTION = 'assisted_application_identities';
+/** Remote Config switch: `on` gives new orders the candidate's own address; anything else = per-order aliases. */
+export const CANDIDATE_IDENTITY_FLAG = 'ASSISTED_APPLICATION_CANDIDATE_IDENTITY';
+const RULE_LEASE_MS = 60_000;
 import { EMAIL_WORKER_NAME } from './emailWorkerName.js';
 
 export { EMAIL_WORKER_NAME };
@@ -74,7 +84,9 @@ export function newAliasLocalPart(bytes = randomBytes(10), name = '') {
 export function aliasLocalPart(address) {
   const value = String(address || '').trim().toLowerCase();
   const [local, domain] = value.split('@');
-  return domain === ALIAS_DOMAIN && String(local || '').length <= MAX_LOCAL_PART && LOCAL_PART_RE.test(local || '') ? local : '';
+  if (domain !== ALIAS_DOMAIN) return '';
+  if (String(local || '').length <= MAX_LOCAL_PART && LOCAL_PART_RE.test(local || '')) return local;
+  return isCandidateLocalPart(local) ? local : '';
 }
 
 export function aliasAddress(localPart) {
@@ -130,18 +142,120 @@ export function cloudflareEmailRouting({ fetchImpl = fetch, read = getRemoteConf
   };
 }
 
+/** The switch is read per call: Remote Config caches it for minutes, and `off` must mean today's behaviour. */
+export async function candidateIdentityEnabled(read = getRemoteConfigValue) {
+  try {
+    return String(await read(CANDIDATE_IDENTITY_FLAG) || '').trim().toLowerCase() === 'on';
+  } catch {
+    return false;
+  }
+}
+
+/** Hash that remembers who an address belonged to, without keeping who that was. */
+export function candidateHash(userId) {
+  return createHash('sha256').update(`candidate-identity:${String(userId)}`).digest('hex').slice(0, 32);
+}
+
+/**
+ * The candidate's address, reserved once per user (idempotent, also for two
+ * orders at the same time: the identity and the address row are written in one
+ * transaction). A "taken" row of the same candidate is theirs again; one of
+ * anybody else is never reused. Returns null when the name gives no readable
+ * address: the order keeps the random form.
+ */
+async function reserveCandidateIdentity({ db, userId, name, nowMs }) {
+  const identityRef = db.collection(IDENTITIES_COLLECTION).doc(String(userId));
+  const mine = candidateHash(userId);
+  for (let n = 1; n <= CANDIDATE_MAX_HOMONYM; n += 1) {
+    const localPart = candidateLocalPart(name, n);
+    if (!localPart) return null;
+    const aliasRef = db.collection(ALIASES_COLLECTION).doc(localPart);
+    let reserved = null;
+    await db.runTransaction(async (transaction) => {
+      reserved = null; // a retried transaction must not keep a pick of an earlier attempt
+      const [identity, row] = await Promise.all([transaction.get(identityRef), transaction.get(aliasRef)]);
+      if (identity.exists) {
+        reserved = { localPart: String(identity.data()?.localPart || ''), existing: true };
+        return;
+      }
+      const taken = row.exists ? row.data() || {} : null;
+      if (taken && !(taken.status === 'taken' && taken.candidateHash === mine)) return;
+      transaction.set(aliasRef, { scope: 'candidate', userId: String(userId), createdAt: nowMs, ruleId: null });
+      transaction.set(identityRef, { localPart, status: 'pending', createdAt: nowMs });
+      reserved = { localPart, existing: false };
+    });
+    if (reserved?.localPart) return reserved.localPart;
+  }
+  return null;
+}
+
+/** Create the routing rule once: a short lease keeps two orders from creating it twice. */
+async function activateCandidateIdentity({ db, userId, localPart, cf, nowMs }) {
+  const identityRef = db.collection(IDENTITIES_COLLECTION).doc(String(userId));
+  const aliasRef = db.collection(ALIASES_COLLECTION).doc(localPart);
+  let claimed = false;
+  let active = false;
+  await db.runTransaction(async (transaction) => {
+    claimed = false;
+    active = false;
+    const identity = (await transaction.get(identityRef)).data() || {};
+    if (identity.status === 'active') { active = true; return; }
+    if (Number(identity.ruleLeaseUntil || 0) > nowMs) return;
+    transaction.set(identityRef, { ruleLeaseUntil: nowMs + RULE_LEASE_MS }, { merge: true });
+    claimed = true;
+  });
+  if (active) return true;
+  // Another order is creating the rule right now: its outcome is on the identity.
+  if (!claimed) return (await identityRef.get()).data()?.status === 'active';
+  try {
+    const ruleId = await cf.createRule(aliasAddress(localPart), `assisted-application candidate ${candidateHash(userId).slice(0, 8)}`);
+    await aliasRef.set({ ruleId, activatedAt: nowMs }, { merge: true });
+    await identityRef.set({ status: 'active', ruleId, activatedAt: nowMs, ruleLeaseUntil: null }, { merge: true });
+    return true;
+  } catch (error) {
+    await identityRef.set({ ruleLeaseUntil: null }, { merge: true }).catch(() => {});
+    console.error('[assistedApplicationAlias] candidate routing rule not created', error instanceof Error ? error.message : String(error));
+    return false;
+  }
+}
+
+async function ensureCandidateAlias({ db, orderRef, orderId, userId, candidateName, cf, nowMs }) {
+  const localPart = await reserveCandidateIdentity({ db, userId, name: candidateName, nowMs });
+  if (!localPart) return null;
+  const address = aliasAddress(localPart);
+  const active = await activateCandidateIdentity({ db, userId, localPart, cf, nowMs });
+  await orderRef.set({
+    candidateAlias: {
+      address, active, scope: 'candidate', createdAt: nowMs,
+      ...(active ? { activatedAt: nowMs, updatedAt: FieldValue.serverTimestamp() } : {}),
+    },
+  }, { merge: true });
+  return { address, active };
+}
+
 /**
  * Give the order its alias (idempotent). The alias is `active` only once its
  * routing rule exists: before that the runner keeps using the candidate's own
  * address, so no employer message can be lost.
+ * With the Remote Config switch on, a new order gets the candidate's own
+ * address (one per person, shared by their orders, `scope: 'candidate'`); an
+ * order that already has an alias keeps it, whichever kind.
  * @returns {Promise<{address:string, active:boolean}>}
  */
-export async function ensureOrderAlias({ db, orderId, cf = cloudflareEmailRouting(), nowMs = Date.now() }) {
+export async function ensureOrderAlias({ db, orderId, cf = cloudflareEmailRouting(), nowMs = Date.now(), read = getRemoteConfigValue }) {
   const orderRef = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(String(orderId));
   const snapshot = await orderRef.get();
   const current = snapshot.data()?.candidateAlias;
   const candidateName = snapshot.data()?.applicantName || snapshot.data()?.customerName || '';
   if (current?.address && current.active) return { address: current.address, active: true };
+
+  const userId = String(snapshot.data()?.userId || '');
+  const keepsCandidateScope = current?.scope === 'candidate';
+  if (userId && (keepsCandidateScope || (!current?.address && await candidateIdentityEnabled(read)))) {
+    const candidate = await ensureCandidateAlias({ db, orderRef, orderId, userId, candidateName, cf, nowMs });
+    if (candidate) return candidate;
+    if (keepsCandidateScope) return { address: current.address, active: false };
+  }
 
   let localPart = aliasLocalPart(current?.address);
   if (!localPart) {
@@ -171,21 +285,59 @@ export async function ensureOrderAlias({ db, orderId, cf = cloudflareEmailRoutin
   }
 }
 
+/** The order of a per-order alias (the candidate's own address belongs to no single order). */
 export async function orderIdForAlias(db, address) {
+  const target = await aliasTarget(db, address);
+  return target?.kind === 'order' ? target.orderId : null;
+}
+
+/**
+ * Who an address belongs to: `{kind:'order', orderId}` for a per-order alias,
+ * `{kind:'candidate', userId, localPart}` for a candidate's own address, null
+ * for anything unknown (a "taken" address included: its owner's data is gone).
+ */
+export async function aliasTarget(db, address) {
   const localPart = aliasLocalPart(address);
   if (!localPart) return null;
   const snapshot = await db.collection(ALIASES_COLLECTION).doc(localPart).get();
-  return snapshot.exists ? String(snapshot.data()?.orderId || '') || null : null;
+  if (!snapshot.exists) return null;
+  const row = snapshot.data() || {};
+  if (row.scope === 'candidate') return row.userId && row.status !== 'taken' ? { kind: 'candidate', userId: String(row.userId), localPart } : null;
+  return row.orderId ? { kind: 'order', orderId: String(row.orderId) } : null;
 }
 
-/** Retention: remove the routing rule and the alias mapping. */
-export async function removeOrderAlias({ db, order, cf = cloudflareEmailRouting() }) {
+/**
+ * Retention: remove the routing rule and the alias mapping. The candidate's
+ * own address goes only with their last order that holds it (the retention
+ * window of each order is its own, so that is 90 days after the last one
+ * closed); what stays is a "taken" row with the candidate's hash, no personal
+ * data, so the address never passes to somebody else.
+ * @returns {Promise<boolean>} whether an alias of this order was handled
+ */
+export async function removeOrderAlias({ db, order, orderId = '', cf = cloudflareEmailRouting(), bucket = null, nowMs = Date.now() }) {
   const localPart = aliasLocalPart(order?.candidateAlias?.address);
   if (!localPart) return false;
   const aliasRef = db.collection(ALIASES_COLLECTION).doc(localPart);
   const snapshot = await aliasRef.get();
-  const ruleId = snapshot.data()?.ruleId;
-  if (ruleId) await cf.deleteRule(ruleId);
+  const row = snapshot.data() || {};
+  if (row.scope === 'candidate') {
+    const userId = String(row.userId || order?.userId || '');
+    if (!userId) return true;
+    const siblings = await db.collection(ASSISTED_APPLICATIONS_COLLECTION).where('userId', '==', userId).get();
+    const stillHolds = (siblings.docs || []).some((doc) => doc.id !== String(orderId)
+      && !doc.data()?.retentionPurgedAt && doc.data()?.candidateAlias?.scope === 'candidate' && doc.data()?.candidateAlias?.address);
+    if (stillHolds) return true;
+    if (row.ruleId) await cf.deleteRule(row.ruleId);
+    const { purgeUnmatchedForCandidate } = await import('./assistedApplicationUnmatchedInbox.js');
+    await purgeUnmatchedForCandidate({ db, bucket, userId });
+    // The candidate's portal accounts and leases go with the identity (assistedApplicationPortalDeposit.js).
+    const { deleteCandidateDeposit } = await import('./assistedApplicationPortalDeposit.js');
+    await deleteCandidateDeposit({ db, userId });
+    await aliasRef.set({ scope: 'candidate', status: 'taken', candidateHash: candidateHash(userId), takenAt: nowMs });
+    await db.collection(IDENTITIES_COLLECTION).doc(userId).delete();
+    return true;
+  }
+  if (row.ruleId) await cf.deleteRule(row.ruleId);
   await aliasRef.delete();
   return true;
 }

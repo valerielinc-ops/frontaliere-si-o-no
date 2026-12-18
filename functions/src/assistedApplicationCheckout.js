@@ -18,6 +18,7 @@ import {
 } from './assistedApplicationConstants.js';
 import { APPLICATION_CONCIERGE_SERVICES_COLLECTION } from './applicationConciergeConstants.js';
 import { preflightExistingCvEligibility } from './applicationConciergeEligibility.js';
+import { publicFitGaps, readCachedFitVerdict, storeFitVerdict, takeFitAnalysis } from './assistedApplicationFitVerdict.js';
 import {
   createSumUpAssistedApplicationCheckout,
   retrieveSumUpCheckout,
@@ -27,6 +28,13 @@ import {
 import { matchesSumUpCheckoutReference } from './sumupCheckoutReference.js';
 import { isAutomationAgent, isCrawlerVisitorAgent } from './lib/returnVisit.js';
 import { localeFromSiteUrl } from './assistedApplicationNotifications.js';
+import {
+  EXTERNAL_JOB_SOURCE, externalCheckoutFields, isExternalPostingId, isPasteLinkEnabled, readExternalPosting,
+} from './assistedApplicationExternalPosting.js';
+import {
+  isSpontaneousApplicationsEnabled, readSpontaneousChannel, spontaneousAlreadyApplied, spontaneousCheckoutFields,
+} from './assistedApplicationSpontaneous.js';
+import { SPONTANEOUS_APPLICATION_KIND, isSpontaneousJobId } from './lib/spontaneousApplication.js';
 
 export const ASSISTED_APPLICATION_PRODUCT = 'assisted_application';
 export const ASSISTED_APPLICATION_PRICE_CENTS = ASSISTED_APPLICATION_PRICE_EUR_CENTS;
@@ -135,6 +143,10 @@ function canonicalCheckoutOrder(order) {
     jobUrl: order.jobUrl,
     companyName: order.companyName,
     experimentVariant: order.experimentVariant,
+    // A spontaneous application is a different purchase for each desired role; an ordinary order keeps its shape.
+    ...(order.applicationKind === SPONTANEOUS_APPLICATION_KIND
+      ? { applicationKind: order.applicationKind, desiredRole: order.desiredRole, desiredArea: order.desiredArea || '' }
+      : {}),
   };
 }
 
@@ -154,7 +166,7 @@ function validOwnedId(value) {
   return /^[A-Za-z0-9_-]{1,200}$/.test(String(value || ''));
 }
 
-async function acceptedConciergeApplicationFor({ firestore, userId, jobId, jobUrl }) {
+export async function acceptedConciergeApplicationFor({ firestore, userId, jobId, jobUrl }) {
   const services = firestore.collection(APPLICATION_CONCIERGE_SERVICES_COLLECTION);
   if (typeof services.where !== 'function') return null;
   const snapshot = await services.where('userId', '==', userId).get();
@@ -177,14 +189,6 @@ async function acceptedConciergeApplicationFor({ firestore, userId, jobId, jobUr
   return null;
 }
 
-function publicFitGaps(gaps) {
-  return (Array.isArray(gaps) ? gaps : []).slice(0, 3).map((gap) => ({
-    requirement: boundedString(gap?.requirement, 200),
-    quote: boundedString(gap?.quote, 300),
-    status: boundedString(gap?.status, 20) || 'unknown',
-  })).filter((gap) => gap.requirement || gap.quote);
-}
-
 function shouldIgnoreAssistedApplicationWebhook(currentOrder, sessionId, paymentProvider = 'stripe') {
   if (!currentOrder) return false;
   const currentProvider = currentOrder.paymentProvider || 'stripe';
@@ -196,11 +200,20 @@ function shouldIgnoreAssistedApplicationWebhook(currentOrder, sessionId, payment
     200,
   );
   if (currentSessionId && sessionId && currentSessionId !== sessionId) return true;
-  if (currentOrder.submissionStatus === 'ready_for_manual_submission') return true;
+  if (currentOrder.submissionStatus === 'ready_for_manual_submission' && !payOnSubmissionOpen(currentOrder)) return true;
   // A hosted checkout can contain multiple payment attempts. A failed
   // attempt must remain upgradeable when a later callback for the same
   // checkout confirms payment.
   return ['paid', 'refunded'].includes(currentOrder.paymentStatus);
+}
+
+/**
+ * «Paga dopo»: a card is registered (`authorized`) or its charge failed (`charge_failed`) and the fee is not paid
+ * yet. Such an order is still worked on and must never be sent back to `awaiting_payment` / `failed` by a late
+ * or negative callback of its 2.99 € checkout; a confirmed payment, though, always wins (the fee is paid).
+ */
+function payOnSubmissionOpen(order) {
+  return order?.paymentOption === 'on_submission' && ['authorized', 'charge_failed'].includes(order?.paymentStatus);
 }
 
 function metadataForOrder(order, userId) {
@@ -339,6 +352,9 @@ export async function handleCreateAssistedApplicationCheckout(req) {
     return { status: 403, body: { ok: false, error: 'automation_not_allowed' } };
   }
 
+  // Remote Config does not depend on the caller: read it while the token is verified.
+  const providerRead = getAssistedApplicationPaymentProvider();
+  providerRead.catch(() => {});
   const decoded = await verifyCaller(req);
   if (!decoded) return { status: 401, body: { ok: false, error: 'unauthenticated' } };
 
@@ -348,6 +364,19 @@ export async function handleCreateAssistedApplicationCheckout(req) {
   const requestKey = validRequestKey(proposalCheckout ? body.proposalId : body.requestKey);
   if (!userId || !requestKey) {
     return { status: 400, body: { ok: false, error: 'invalid_request_key' } };
+  }
+  // Spontaneous application: the channel comes from the published file, never from the browser's word. The switch
+  // is read here, so with it off (or the file unreadable) nothing below differs from an ordinary checkout.
+  let spontaneousFields = null;
+  if (!proposalCheckout && (body.applicationKind === SPONTANEOUS_APPLICATION_KIND || isSpontaneousJobId(body.jobId))) {
+    if (!(await isSpontaneousApplicationsEnabled())) return { status: 404, body: { ok: false, error: 'spontaneous_unavailable' } };
+    const lookup = await readSpontaneousChannel(body.jobId);
+    if (lookup.status !== 'open') return { status: 409, body: { ok: false, error: 'spontaneous_channel_unavailable' } };
+    const guessedLocale = VALID_LOCALES.has(body.locale) ? body.locale : (localeFromSiteUrl(boundedString(body.successUrl, 1000)) || 'it');
+    const resolved = spontaneousCheckoutFields(lookup.channel, body, guessedLocale);
+    if (!resolved.ok) return { status: resolved.status, body: { ok: false, error: resolved.error } };
+    body = resolved.body;
+    spontaneousFields = resolved.fields;
   }
   if (proposalCheckout) {
     const siteOrigin = 'https://frontaliereticino.ch';
@@ -373,7 +402,21 @@ export async function handleCreateAssistedApplicationCheckout(req) {
       successUrl: body.successUrl, cancelUrl: body.cancelUrl,
     };
   }
+  // «Incolla link»: a posting of another site is known only by what the preview kept for this candidate. Its title,
+  // employer and address come from that record, never from the browser; without the record there is no order.
+  let externalJob = false;
+  if (!proposalCheckout && isExternalPostingId(body.jobId)) {
+    if (!(await isPasteLinkEnabled())) return { status: 404, body: { ok: false, error: 'paste_link_unavailable' } };
+    const record = await readExternalPosting({ db: db(), userId, jobId: body.jobId });
+    if (!record) return { status: 409, body: { ok: false, error: 'external_posting_expired' } };
+    externalJob = true;
+    body = {
+      ...externalCheckoutFields(record),
+      experimentVariant: 'control', locale: body.locale, successUrl: body.successUrl, cancelUrl: body.cancelUrl,
+    };
+  }
   const order = {
+    ...(externalJob ? { jobSource: EXTERNAL_JOB_SOURCE } : {}),
     jobId: boundedString(body.jobId, 200),
     companyId: boundedString(body.companyId || body.companyName, 200),
     jobUrl: boundedString(body.jobUrl, 500),
@@ -400,6 +443,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
     layoutVariant: VALID_LAYOUT_VARIANTS.has(body.layoutVariant) ? body.layoutVariant : 'control',
     ...(VALID_PRICE_VARIANTS.has(body.priceVariant) ? { priceVariant: body.priceVariant } : {}),
   };
+  if (spontaneousFields) Object.assign(order, spontaneousFields);
   const successUrl = boundedString(body.successUrl, 1000);
   const cancelUrl = boundedString(body.cancelUrl, 1000);
   const locale = VALID_LOCALES.has(body.locale) ? body.locale : (localeFromSiteUrl(successUrl) || 'it');
@@ -414,7 +458,6 @@ export async function handleCreateAssistedApplicationCheckout(req) {
   const payloadHash = payloadHashFor(order);
   const requestKeyHash = sha256(`${userId}:${requestKey}`);
   const customerEmail = boundedString(decoded.email, 320) || null;
-  const configuredPaymentProvider = await getAssistedApplicationPaymentProvider();
   const firestore = db();
   const requestRef = firestore
     .collection(ASSISTED_APPLICATION_CHECKOUT_REQUESTS_COLLECTION)
@@ -430,7 +473,20 @@ export async function handleCreateAssistedApplicationCheckout(req) {
   let verifiedSumUpCheckout = null;
   let verifiedStripeCheckout = null;
 
-  const existingRequestSnapshot = await requestRef.get();
+  // The independent reads start together; the concierge lookup and the cached verdict are only
+  // awaited where they were consulted before, so an early return keeps its precedence.
+  const conciergeLookup = acceptedConciergeApplicationFor({
+    firestore,
+    userId,
+    jobId: order.jobId,
+    jobUrl: order.jobUrl,
+  }).then((value) => ({ value }), (error) => ({ error }));
+  const cachedVerdictLookup = proposalCheckout ? null : readCachedFitVerdict({
+    db: firestore,
+    userId,
+    job: { id: order.jobId, url: order.jobUrl },
+  }).then((value) => ({ value }), (error) => ({ error }));
+  const [configuredPaymentProvider, existingRequestSnapshot] = await Promise.all([providerRead, requestRef.get()]);
   if (existingRequestSnapshot.exists) {
     const existingRecord = existingRequestSnapshot.data() || {};
     if (
@@ -551,29 +607,38 @@ export async function handleCreateAssistedApplicationCheckout(req) {
 
   // An accepted concierge proposal is already a paid application handoff. Do
   // not let a stale job-board CTA create a second one-off purchase for it.
-  let acceptedConcierge;
-  try {
-    acceptedConcierge = await acceptedConciergeApplicationFor({
-      firestore,
-      userId,
-      jobId: order.jobId,
-      jobUrl: order.jobUrl,
-    });
-  } catch (error) {
-    console.warn('[assistedApplicationCheckout] concierge lookup unavailable', error instanceof Error ? error.message : String(error));
+  const concierge = await conciergeLookup;
+  if (concierge.error) {
+    console.warn('[assistedApplicationCheckout] concierge lookup unavailable', concierge.error instanceof Error ? concierge.error.message : String(concierge.error));
     return { status: 503, body: { ok: false, error: 'application_concierge_lookup_unavailable' } };
   }
+  const acceptedConcierge = concierge.value;
   if (acceptedConcierge) {
     return { status: 409, body: { ok: false, error: 'application_concierge_proposal_already_accepted', ...acceptedConcierge } };
   }
 
-  if (!paidOrderAlreadyExists) {
+  // «Già candidato»: the same employer's spontaneous channel, in the last six months, with the fee paid or the card kept.
+  if (spontaneousFields && !paidOrderAlreadyExists) {
+    let already = null;
+    try {
+      already = await spontaneousAlreadyApplied({
+        firestore, collectionName: ASSISTED_APPLICATIONS_COLLECTION, userId, jobId: order.jobId, requestKeyHash,
+      });
+    } catch (error) {
+      console.warn('[assistedApplicationCheckout] spontaneous history unavailable', error instanceof Error ? error.message : String(error));
+      return { status: 503, body: { ok: false, error: 'spontaneous_history_unavailable' } };
+    }
+    if (already) return { status: 409, body: { ok: false, error: 'spontaneous_already_applied' } };
+  }
+
+  if (!paidOrderAlreadyExists && proposalCheckout) {
+    // A proposal must still be `compatible`: the one case that waits for the AI.
     let preflight;
     try {
       preflight = await preflightExistingCvEligibility({
         db: firestore,
         userId,
-        usePrivateCv: proposalCheckout,
+        usePrivateCv: true,
         job: {
           id: order.jobId,
           url: order.jobUrl,
@@ -582,17 +647,21 @@ export async function handleCreateAssistedApplicationCheckout(req) {
         },
       });
     } catch (error) {
-      // A missing provider/posting is unknown evidence. Keep the existing
-      // post-payment review path rather than blocking a candidate on a
-      // transient preflight failure.
+      // A missing provider/posting is unknown evidence: not compatible, so the proposal is unavailable.
       console.warn('[assistedApplicationCheckout] CV preflight unavailable', error instanceof Error ? error.message : String(error));
       preflight = { status: 'unverified', reason: 'analysis_unavailable' };
     }
-    if (proposalCheckout && preflight?.status !== 'compatible') {
+    if (preflight?.status !== 'compatible') {
       return { status: 409, body: { ok: false, error: 'candidate_proposal_unavailable' } };
     }
-    if (preflight?.status === 'incompatible') {
-      const gaps = publicFitGaps(preflight.gaps);
+  } else if (!paidOrderAlreadyExists) {
+    // The checkout never waits for the AI: checkAssistedApplicationFit stores the verdict while the
+    // offer is open, and only a recent `incompatible` one for this user, posting and CV blocks here.
+    const cached = await cachedVerdictLookup;
+    if (cached.error) {
+      console.warn('[assistedApplicationCheckout] fit verdict unavailable', cached.error instanceof Error ? cached.error.message : String(cached.error));
+    } else if (cached.value.verdict?.status === 'incompatible') {
+      const gaps = publicFitGaps(cached.value.verdict.gaps);
       return {
         status: 409,
         body: {
@@ -945,6 +1014,76 @@ export async function handleCreateAssistedApplicationCheckout(req) {
 }
 
 /**
+ * Fit of the candidate's ready CV to a posting, computed while the paid offer is open so that the
+ * checkout never waits for the AI. Same authentication as the checkout. Any error or doubt is
+ * `unverified`, never a block: the post-payment review stays the safety net.
+ */
+export async function handleCheckAssistedApplicationFit(req, { preflight = preflightExistingCvEligibility } = {}) {
+  if (req.method !== 'POST') {
+    return { status: 405, body: { ok: false, error: 'method_not_allowed' } };
+  }
+  if (isAutomatedCheckoutRequest(req)) {
+    return { status: 403, body: { ok: false, error: 'automation_not_allowed' } };
+  }
+  const decoded = await verifyCaller(req);
+  const userId = String(decoded?.uid || '');
+  if (!userId) return { status: 401, body: { ok: false, error: 'unauthenticated' } };
+
+  const body = req.body || {};
+  const firestore = db();
+  let source = body;
+  const orderId = boundedString(body.orderId, 200);
+  if (Object.hasOwn(body, 'orderId') && body.orderId != null && body.orderId !== '') {
+    if (!validOwnedId(orderId)) return { status: 400, body: { ok: false, error: 'invalid_order' } };
+    const snapshot = await firestore.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId).get();
+    const order = snapshot.exists ? snapshot.data() || {} : null;
+    // A missing and a foreign order answer alike: no way to probe other users' orders.
+    if (!order || order.userId !== userId) return { status: 403, body: { ok: false, error: 'forbidden' } };
+    source = order;
+  }
+  const job = {
+    id: boundedString(source.jobId, 200),
+    url: boundedString(source.jobUrl, 500),
+    title: boundedString(source.jobTitle, 300),
+    company: boundedString(source.companyName, 200),
+  };
+  if (isExternalPostingId(job.id) && source === body) {
+    // A pasted posting is read from what the preview kept, not from the browser's word.
+    const record = await readExternalPosting({ db: firestore, userId, jobId: job.id });
+    if (!record) return { status: 409, body: { ok: false, error: 'external_posting_expired' } };
+    Object.assign(job, { url: record.jobUrl, title: record.jobTitle, company: record.companyName });
+  }
+  if (!job.id || !validHttpsUrl(job.url) || !job.title || !job.company) {
+    return { status: 400, body: { ok: false, error: 'invalid_job' } };
+  }
+
+  const unverified = (reason) => ({ status: 200, body: { ok: true, status: 'unverified', reason, gaps: [] } });
+  // A spontaneous application has no posting to compare the CV with.
+  if (isSpontaneousJobId(job.id)) return unverified('spontaneous_application');
+  try {
+    const { verdict, cvHash } = await readCachedFitVerdict({ db: firestore, userId, job });
+    if (verdict) return { status: 200, body: { ok: true, ...verdict, cached: true } };
+    if (!cvHash) return unverified('profile_not_ready');
+    if (!(await takeFitAnalysis({ db: firestore, userId }))) {
+      return { status: 429, body: { ok: false, error: 'too_many_requests' } };
+    }
+    const result = await preflight({ db: firestore, userId, usePrivateCv: false, job });
+    const status = ['compatible', 'incompatible'].includes(result?.status) ? result.status : 'unverified';
+    const gaps = status === 'incompatible' ? publicFitGaps(result.gaps) : [];
+    if (status === 'unverified') return unverified(boundedString(result?.reason, 60) || 'analysis_unavailable');
+    try {
+      await storeFitVerdict({ db: firestore, userId, job, cvHash, status, gaps });
+    } catch (error) {
+      console.warn('[checkAssistedApplicationFit] verdict not stored', error instanceof Error ? error.message : String(error));
+    }
+    return { status: 200, body: { ok: true, status, gaps } };
+  } catch (error) {
+    console.warn('[checkAssistedApplicationFit] unavailable', error instanceof Error ? error.message : String(error));
+    return unverified('analysis_unavailable');
+  }
+}
+
+/**
  * Dispatch target for the signed, project-wide Stripe webhook. Returns true
  * only for this product's payment/refund events, so publisher/reader handlers
  * never see or reinterpret the event.
@@ -1069,13 +1208,20 @@ export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, t
         : paymentConfirmed
           ? 'completed'
           : 'pending';
+    const openOnSubmission = payOnSubmissionOpen(currentOrder);
+    // Not confirmed as paid, whichever way (expired, failed, mismatch, still pending): the order is left alone.
+    const notPaid = isExpired || isAsyncFailed || amountMismatch || currencyMismatch || !paymentConfirmed;
+    if (openOnSubmission && notPaid) return;
     // A late negative callback must not cancel a replacement lease acquired
     // after the callback's initial read. Confirmed payments still win.
     if (currentOrder?.checkoutSessionStatus === 'creating' && paymentStatus !== 'paid') return;
     if (shouldIgnoreAssistedApplicationWebhook(currentOrder, obj.id, paymentProvider)) return;
     const update = {
       paymentStatus,
-      submissionStatus: paymentStatus === 'paid' ? 'awaiting_upload' : 'awaiting_payment',
+      // An order already worked on (card registered, charge failed) keeps its stage when its fee is paid.
+      submissionStatus: paymentStatus === 'paid'
+        ? (openOnSubmission ? currentOrder.submissionStatus || 'awaiting_upload' : 'awaiting_upload')
+        : 'awaiting_payment',
       checkoutSessionStatus,
       ...providerUpdate,
       amountTotal: typeof obj.amount_total === 'number' ? obj.amount_total : null,
@@ -1085,6 +1231,10 @@ export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, t
       ...(paymentStatus === 'paid'
         ? { paidAt: ts, paymentFailureReason: null }
         : paymentFailureReason ? { paymentFailureReason } : {}),
+      // The 5.99 € checkout of a failed charge was paid: the charge story is over (an `authorized` order keeps
+      // `chargePending` so the charge cycle closes it and switches the card off).
+      ...(!notPaid && openOnSubmission && currentOrder.paymentStatus === 'charge_failed'
+        ? { submissionCharge: { status: 'paid_after_failure', paidAfterFailureAt: Date.now() } } : {}),
     };
     transaction.set(orderRef, update, { merge: true });
   });

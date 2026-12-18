@@ -27,11 +27,12 @@ import { isOperationalDefaultValue } from '../../../../functions/src/assistedApp
 import { KNOCK_OUT, PREFER_NOT, SENSITIVE, answeredByCandidate, asksAttachedDocument, birthDateAnswerMatches, candidateAnswerForField, candidateAnswerForQuestion, candidateRules, evidenceInData, evidenceSupports, isAddressLikeQuestion, knownAnswer, knownValuesOf, nativeLanguageAnswerMatches, nativeLanguageKnown, ownStatusAnswer, permitBooleanOptionLabel, questionFromLabel, questionTopic } from './plan.mjs';
 import { boundedPortalContext, normalizedPortalContext, portalQuestionKey } from './question-key.mjs';
 import { allowAgentApplicationEntryClickInPage, installAgentFinalClickLockInPage, installFinalFormGuardCaptureInPage, releaseAgentFinalClickLockInPage } from './form-contract.mjs';
-import { recognizeAts, SUCCESS_FACTORS_HOST_RE } from './ats-recognize.mjs';
+import { recognizeAts, SUCCESS_FACTORS_HOST_RE, successFactorsApplicationRouteCandidate, successFactorsModuleIdentity } from './ats-recognize.mjs';
 import { applicationDestinationDiversionHint } from './stages.mjs';
 import { isBlankPageUrl } from './navigation-url.mjs';
 import { PORTAL_STOP_HINTS } from '../../../../functions/src/lib/portalStopCodes.js';
 import { isCaptchaQuestion } from '../../../../functions/src/lib/captchaQuestion.js';
+import { isExplicitSignInNavigationLabel } from './account.mjs';
 
 const LIST = (items) => ({ type: 'array', items });
 const OBJ = (properties) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
@@ -177,13 +178,13 @@ export const HINTS = PORTAL_STOP_HINTS;
 export function agentSystemPrompt(candidateLocale, { navigationEnabled = true } = {}) {
   const language = LANGUAGE_NAMES[candidateLocale] || 'Italian';
   const navigationRules = navigationEnabled
-    ? `Navigate the entire application on any portal, from the selected job posting through each application step. Use Apply/Postuler/Postuler manuellement/Bewerben and localized entry controls, Next/Continue/Weiter, links, dialogs, popups, new tabs, and browser back as needed. If a route loses the selected job, return to its posting or search this employer site using the exact requirement ID or job title. You may open sign-in, account creation, and password-reset pages. When credentials or an OTP are needed, return ACCOUNT_STEP so the runner's existing account flow handles them; never type credentials or OTPs.
+    ? `Navigate the entire application on any portal, from the selected job posting through each application step. Use Apply/Postuler/Postuler manuellement/Bewerben and localized entry controls, Next/Continue/Weiter, links, dialogs, popups, new tabs, and browser back as needed. If a route loses the selected job, return to the exact postingUrl only when agentPage.posting.selectedPostingRoutePairVerified is true; otherwise use only a visible route whose vacancy ownership the runner can verify, or stop safely. A title or requirement ID in a search query does not prove ownership. You may open sign-in, account creation, and password-reset pages. When credentials or an OTP are needed, return ACCOUNT_STEP so the runner's existing account flow handles them; never type credentials or OTPs.
 
 The selected posting is the only permitted application target. A talent pool, unsolicited/spontaneous application, or job alert is not the selected job: go back and reopen the selected posting, EXCEPT when agentPage.posting.designatedApplicationPage is true: the posting itself names this exact page as its way to apply and the form asks for the position, so this generic form IS the selected job's application (fill the position with the posting title) and is never to be treated as a spontaneous application. Do not stop merely because the site, ATS, route, or application stage is unfamiliar.
 
 Navigation actions:
 - click a visible control by ref, including an application entry, ordinary next-step control, or link.
-- goto with an exact href shown in the current snapshot, or a same-host search URL whose query contains this posting's title or requirement ID.
+- goto with an exact href shown in the current snapshot, or the exact postingUrl when the route pair is verified. The runner checks application entries against the selected vacancy; never construct or follow a generic search URL based only on a title or requirement ID.
 - back to the prior page.
 - switch_tab using the numeric index shown in the browser tab list.
 
@@ -275,7 +276,7 @@ export async function waitForAiSnapshot(page, { wait = false, deadline = Infinit
   return null;
 }
 
-async function settledApplicationEntryUrl(page) {
+async function settledApplicationEntryUrl(page, { spontaneous = false } = {}) {
   if (!page || page.isClosed?.()) return '';
   if (isBlankPageUrl(page.url()) && typeof page.waitForURL === 'function') {
     await page.waitForURL(url => !isBlankPageUrl(url.href), {
@@ -290,7 +291,7 @@ async function settledApplicationEntryUrl(page) {
     page.title?.().catch(() => '') || '',
     aiSnapshot(page).catch(() => ''),
   ]);
-  return applicationDestinationDiversionHint({ title, url: current, text: snapshot }) ? '' : current;
+  return applicationDestinationDiversionHint({ title, url: current, text: snapshot }, { spontaneous }) ? '' : current;
 }
 
 /** Preserve link targets and useful refs, omit bare images, and cut to SNAPSHOT_CHARS. */
@@ -347,7 +348,7 @@ export function agentUserText({ url, title, snapshot, candidate, hint, errors = 
     provider: String(ats.provider || ''), mode: String(ats.mode || ''), boardHint: String(ats.boardHint || ''),
     source: String(ats.source || ''),
     canonicalPostingUrl: visibleHrefs.has(safeAgentUrl(ats.canonicalPostingUrl)) ? safeAgentUrl(ats.canonicalPostingUrl) : '',
-    searchUrl: safeAgentUrl(ats.searchUrl),
+    searchUrl: visibleHrefs.has(safeAgentUrl(ats.searchUrl)) ? safeAgentUrl(ats.searchUrl) : '',
   } : null;
   return `${JSON.stringify({
     agentPage: {
@@ -648,9 +649,13 @@ async function describe(locator) {
     const button = element.closest('button, a, [role="button"], [role="link"], input[type="submit"], input[type="button"], [onclick]');
     const control = button || element;
     const name = (control.getAttribute('aria-label') || control.innerText || control.value || control.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    const title = (control.getAttribute('title') || '').replace(/\s+/g, ' ').trim().slice(0, 120);
     const tag = element.tagName.toLowerCase();
-    const form = control.closest('form');
+    // `form` also resolves controls associated through `form="id"` when the
+    // control sits outside the form's DOM subtree.
+    const form = control.form || control.closest('form');
     const submits = Boolean(form) && ((control.tagName === 'BUTTON' && (control.getAttribute('type') || 'submit').toLowerCase() === 'submit') || (control.tagName === 'INPUT' && control.type === 'submit'));
+    const formAction = String(control.formAction || control.getAttribute('formaction') || form?.action || '');
     const authForm = Boolean(form && [...form.querySelectorAll('input, textarea')].some((field) => {
       const identity = [field.type, field.name, field.id, field.autocomplete, field.getAttribute('aria-label'), field.placeholder]
         .filter(Boolean).join(' ').replace(/([a-z])([A-Z])/gu, '$1 $2').replace(/[_-]+/gu, ' ');
@@ -662,7 +667,7 @@ async function describe(locator) {
       : '';
     const href = control.tagName === 'A' ? control.getAttribute('href') || '' : '';
     const context = [...new Set([
-      control.closest('form')?.innerText || control.closest('form')?.textContent,
+      form?.innerText || form?.textContent,
       control.closest('[role="dialog"], [aria-modal="true"]')?.innerText
         || control.closest('[role="dialog"], [aria-modal="true"]')?.textContent,
       control.closest('[role="banner"], header, footer')?.innerText
@@ -676,10 +681,24 @@ async function describe(locator) {
       .map((id) => element.ownerDocument.getElementById(id)?.textContent || '');
     const labelName = [...(element.labels || []), ...labelledBy.map((text) => ({ textContent: text }))]
       .map((label) => label.textContent || '').join(' ').replace(/\s+/g, ' ').trim().slice(0, 200);
-    const actionContext = `${name} ${labelName} ${formContext} ${context}`;
+    // Only a fieldset or explicit semantic role can own sibling lookup text.
+    // An aria label on an arbitrary wrapper does not associate its separate controls.
+    const semanticOwner = control.closest('fieldset, [role="group"], [role="radiogroup"], [role="search"]');
+    const lookupOwner = semanticOwner;
+    const lookupOwnerText = lookupOwner
+      ? [lookupOwner.getAttribute?.('aria-label') || '', lookupOwner.getAttribute?.('name') || '',
+        lookupOwner.querySelector?.('legend')?.textContent || '', lookupOwner.innerText || lookupOwner.textContent || '']
+        .filter(Boolean).join(' ')
+      : '';
+    const lookupContext = [name, title, labelName, control.getAttribute('placeholder') || '', lookupOwnerText]
+      .filter(Boolean).join(' ').replace(/\s+/g, ' ').trim().slice(0, 500);
+    const actionContext = `${name} ${title} ${labelName} ${formContext} ${context}`;
     return {
       name,
+      title,
       labelName,
+      placeholder: control.getAttribute('placeholder') || '',
+      lookupContext,
       otp: otpFieldRe.test([
         control.getAttribute('aria-label') || '',
         control.getAttribute('name') || '',
@@ -691,6 +710,7 @@ async function describe(locator) {
       button: Boolean(button),
       tag,
       inputType: tag === 'input' ? element.type : '',
+      role: control.getAttribute('role') || '',
       editable: element.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, [contenteditable="true"], [role="textbox"], [role="combobox"], [role="searchbox"], [role="spinbutton"]'),
       inList: Boolean(element.closest('[role="combobox"], [role="listbox"], [role="option"], [role="menu"], [role="grid"], [aria-autocomplete]')) || element.matches('[aria-autocomplete], [aria-haspopup]'),
       inForm: Boolean(form || control.closest('[role="form"]')),
@@ -699,6 +719,7 @@ async function describe(locator) {
       formContext,
       actionContext,
       href,
+      formAction,
       submits,
       authForm,
       leaves: Boolean(href) && !href.startsWith('#') && !href.startsWith('javascript:'),
@@ -712,6 +733,7 @@ async function describe(locator) {
 
 /** Why the action must not run on this element; final application clicks remain runner-owned. */
 const FINAL_SEND_VERB_RE = /(submit|send|senden|absenden|abschicken|abschlie(ß|ss)en|invia|inoltra|envoy|soumettre|finish|finali[sz]e|fertig|complete|conclud|termina)/i;
+const APPLICATION_ENTRY_LABEL_RE = /\b(?:apply\w*|applica(?:\s+(?:ora|adesso|subito))?|bewerb\w*|candida\w*|postul\w*)\b/iu;
 const NAVIGATIONAL_APPLICATION_RE = /^(?:apply(?:\s+(?:now|manually|online|here|for this (?:job|role|position|vacancy)|to (?:this )?(?:job|role|position|vacancy)|on (?:company|employer) (?:site|website)|with (?:an )?account))?|postuler(?:\s+(?:maintenant|manuellement|en ligne|(?:à|pour) cette (?:offre|annonce)|(?:à|pour) ce poste))?|(?:jetzt\s+|auf\s+(?:den|diesen)\s+job\s+|auf\s+(?:die|diese)\s+stelle\s+|f(?:ü|ue)r\s+(?:den|diesen)\s+job\s+|f(?:ü|ue)r\s+diese\s+stelle\s+)?bewerben(?:\s+(?:sie sich(?: jetzt)?|manuell|für diese stelle|auf diese stelle|auf den job))?|candidati(?:\s+(?:ora|manualmente|(?:per|a) quest[ao] (?:posizione|offerta|lavoro|annuncio)))?|candidarsi(?:\s+(?:ora|manualmente|(?:per|a) quest[ao] (?:posizione|offerta|lavoro|annuncio)))?|compila(?:re)?(?:\s+la\s+candidatura)?\s+manualmente|applica(?:\s+(?:ora|per questa offerta))?|postul(?:ar|er)(?:\s+(?:ahora|manualmente|a esta oferta))?|rellenar(?:\s+la\s+solicitud)?\s+manualmente|solicitar\s+manualmente|start(?:\s+(?:the\s+)?application))\W*$/iu;
 
 function isFinalActionName(name, info = {}) {
@@ -765,7 +787,7 @@ export function refusal(action, info, { reservedButtons = [], navigationEnabled 
       && INTERMEDIATE_SUBMIT_RE.test(info.name)
       && !APPLICATION_ACTION_RE.test(info.name);
     const advance = NEXT_RE.test(info.name) && !isFinalActionName(info.name, info);
-    const applicationVerb = /\b(?:apply|bewerb|candida|postul)\w*\b/iu.test(info.name);
+    const applicationVerb = APPLICATION_ENTRY_LABEL_RE.test(info.name);
     const applicationLink = navigationEnabled && allowApplicationEntry && Boolean(info.leaves)
       && !info.inForm && applicationVerb && !isFinalActionName(info.name, info);
     const navigationEntry = navigationEnabled && allowApplicationEntry && !info.inForm
@@ -887,28 +909,249 @@ function safeUrl(value, base = '') {
   }
 }
 
-function searchTargetMatchesPosting(target, currentUrl, posting = {}) {
-  const destination = safeUrl(target);
+const SUCCESS_FACTORS_UNBOUND_DISCOVERY_PATH_SEGMENTS = new Set([
+  'search', 'find', 'jobs', 'careers', 'openings', 'vacancies', 'positions',
+]);
+
+const SUCCESS_FACTORS_AUTH_CONTINUATION_SEGMENTS = new Set([
+  'login', 'signin', 'sign-in', 'sign_in', 'createaccount', 'create-account', 'register',
+]);
+const SUCCESS_FACTORS_JOB_ROUTE_SEGMENTS = new Set([
+  'job', 'jobs', 'career', 'careers', 'position', 'positions', 'vacancy', 'vacancies', 'opening', 'openings',
+]);
+
+function selectedRouteAddressMatches(target, currentUrl, posting = {}) {
+  const destination = safeUrl(target, currentUrl);
+  if (!destination) return false;
+  return [posting.postingUrl, posting.applyUrl].some((value) => {
+    const selected = safeUrl(value);
+    return Boolean(selected && !selected.hash && !destination.hash
+      && destination.origin === selected.origin
+      && destination.pathname.replace(/\/+$/u, '') === selected.pathname.replace(/\/+$/u, '')
+      && destination.search === selected.search);
+  });
+}
+
+function selectedApplyRouteAddressMatches(target, currentUrl, posting = {}) {
+  const destination = safeUrl(target, currentUrl);
+  const selected = safeUrl(posting.applyUrl);
+  return Boolean(destination && selected && !selected.hash && !destination.hash
+    && destination.origin === selected.origin
+    && destination.pathname.replace(/\/+$/u, '') === selected.pathname.replace(/\/+$/u, '')
+    && destination.search === selected.search);
+}
+
+function decodedPathSegments(url) {
+  return String(url?.pathname || '').split('/').filter(Boolean).map((segment) => {
+    try { return decodeURIComponent(segment).toLowerCase(); }
+    catch { return segment.toLowerCase(); }
+  });
+}
+
+function isSuccessFactorsJobSearchNamespaceRoute(url) {
+  if (!url || !SUCCESS_FACTORS_HOST_RE.test(url.hostname)) return false;
+  const markerValues = new Map([['career_ns', []], ['navbarlevel', []]]);
+  for (const [rawKey, value] of url.searchParams.entries()) {
+    const key = rawKey.toLowerCase();
+    if (markerValues.has(key)) markerValues.get(key).push(value.trim().toLowerCase());
+  }
+  const careerNamespaces = markerValues.get('career_ns');
+  const navBarLevels = markerValues.get('navbarlevel');
+  // Key comparison is case-insensitive, but duplicate marker keys (including
+  // mixed-case duplicates) leave route ownership ambiguous and fail closed.
+  if (careerNamespaces.length > 1 || navBarLevels.length > 1) return true;
+  return ['job_listing', 'job_listing_summary'].includes(careerNamespaces[0])
+    || navBarLevels[0] === 'job_search';
+}
+
+function isSuccessFactorsApplicationModuleRoute(url) {
+  return successFactorsApplicationRouteCandidate(url);
+}
+
+function successFactorsModuleIdentityMatches(first, second) {
+  return Boolean(first && second && first.origin === second.origin
+    && first.company === second.company && first.requisition === second.requisition);
+}
+
+function isUnboundSuccessFactorsApplicationModuleTarget(target, currentUrl, posting = {}, { applicationEntryAllowed = false } = {}) {
+  const destination = safeUrl(target, currentUrl);
+  if (!isSuccessFactorsApplicationModuleRoute(destination)) return false;
+  const selectedApply = safeUrl(posting.applyUrl);
+  const selectedIdentity = successFactorsModuleIdentity(selectedApply);
+  const destinationIdentity = successFactorsModuleIdentity(destination);
+  const identityMatches = successFactorsModuleIdentityMatches(selectedIdentity, destinationIdentity);
+  if (posting?.selectedPostingRoutePairVerified === true
+    && selectedApplyRouteAddressMatches(target, currentUrl, posting) && identityMatches) return false;
+  return !(applicationEntryAllowed && identityMatches);
+}
+
+function isSuccessFactorsAuthenticationContinuation(url) {
+  const segments = decodedPathSegments(url);
+  return segments.some((segment, index) => SUCCESS_FACTORS_AUTH_CONTINUATION_SEGMENTS.has(segment)
+    && segments.slice(0, index).some((parent) => SUCCESS_FACTORS_JOB_ROUTE_SEGMENTS.has(parent)));
+}
+
+function isSuccessFactorsApplicationContinuation(url, posting = {}) {
+  if (posting?.selectedPostingRoutePairVerified !== true
+    && posting?.selectedSuccessFactorsRouteCandidate !== true) return false;
+  const segments = decodedPathSegments(url);
+  return segments.some((segment, index) => segment === 'apply'
+    && segments.slice(0, index).some((parent) => SUCCESS_FACTORS_JOB_ROUTE_SEGMENTS.has(parent)));
+}
+
+function isBoundSuccessFactorsSearchTarget(target, currentUrl, posting = {}, { allowExplicitSignIn = false } = {}) {
+  const destination = safeUrl(target, currentUrl);
+  if (!destination) return false;
+  if (posting?.selectedPostingRoutePairVerified === true
+    && selectedRouteAddressMatches(target, currentUrl, posting)) return false;
+  if (allowExplicitSignIn && isSuccessFactorsAuthenticationContinuation(destination)) return false;
+  // Application continuations require the normal Apply entry checks below;
+  // path shape alone cannot authorize an application handoff.
+  if (isSuccessFactorsApplicationContinuation(destination, posting)) return false;
+  const pathSegmentIsUnboundDiscovery = destination.pathname.split('/').some((segment) => {
+    let decoded = segment;
+    try { decoded = decodeURIComponent(segment); } catch { decoded = segment; }
+    return SUCCESS_FACTORS_UNBOUND_DISCOVERY_PATH_SEGMENTS.has(decoded.toLowerCase());
+  });
+  if (!pathSegmentIsUnboundDiscovery && !isSuccessFactorsJobSearchNamespaceRoute(destination)) return false;
+  if (posting?.selectedPostingRoutePairVerified === true
+    || posting?.selectedSuccessFactorsRouteCandidate === true) return true;
+  // A mismatched/unverified route pair can still leave the browser on its
+  // candidate native posting or application surface. Do not let either
+  // ambiguous surface navigate into a search route.
+  return isPotentialSuccessFactorsApplySurface(currentUrl, posting, false)
+    || isPotentialSuccessFactorsPublicSurface(currentUrl, posting);
+}
+
+const SUCCESS_FACTORS_JOB_SEARCH_ACTION_RE = /(?:(?:\bsearch|\bfind(?:e|en)?)\b.{0,100}\b(?:jobs?|stellen\w*|arbeitspl[aä]tze?|careers?|karrieren?|carri[eè]res?|carrier[ae]|carreras?|carreiras?|vacanc(?:y|ies)|positions?|openings?)\b|(?:jobs?|vacanc(?:y|ies)|positions?|openings?)\s+search\b|(?:jobs?|stellen|karrieren?|stellenangebot(?:e)?|jobangebote)\s+suchen\b|\b(?:job\s*search|jobsuche|stellensuche)\b|(?:\brecherche|\brechercher|\bchercher|\btrouver)\b.{0,100}\b(?:offres?|emplois?|postes?|carri[eè]res?)\b|(?:cercare|cerca|ricerca|trova|trovare)\b.{0,100}\b(?:lavor[oi]|carrier[ae]|offert[ae]?|posizion[ei]|annunc(?:io|i))\b|(?:buscar|busca|encontrar)\b.{0,100}\b(?:ofertas?|empleos?|trabajos?|carreras?)\b|(?:pesquisar|procurar|encontre|encontrar)\b.{0,100}\b(?:vagas?|empregos?|trabalhos?|carreiras?|ofertas?)\b)/iu;
+const GENERIC_SEARCH_ACTION_RE = /^(?:search|suche|suchen|recherche|rechercher|chercher|cerca|cercare|ricerca|buscar|busca|pesquisar)$/iu;
+const VACANCY_SEARCH_CONTEXT_RE = /(?:(?:\bsearch|\bfind|\bfinde|\bfinden|\bsuche|\bsuchen|\brecherche|\brechercher|\bchercher|\btrouve|\btrouver|\bcerca|\bcercare|\bricerca|\btrova|\btrovare|\bbuscar|\bbusca|\bpesquisar|\bprocurar|\bencontre|\bencontrar)\b.{0,100}\b(?:jobs?|careers?|karrieren?|carri[eè]res?|carrier[ae]|carreras?|carreiras?|vacanc(?:y|ies)|positions?|openings?|stellen\w*|arbeitspl[aä]tze?|offres?|emplois?|postes?|lavor[oi]|offert[ae]?|posizion[ei]|annunc(?:io|i)|ofertas?|empleos?|trabajos?|vagas?|empregos?|trabalhos?)\b|\b(?:jobs?|careers?|karrieren?|carri[eè]res?|carrier[ae]|carreras?|carreiras?|vacanc(?:y|ies)|positions?|openings?|stellen\w*|arbeitspl[aä]tze?|offres?|emplois?|postes?|lavor[oi]|offert[ae]?|posizion[ei]|annunc(?:io|i)|ofertas?|empleos?|trabajos?|vagas?|empregos?|trabalhos?)\b.{0,100}\b(?:search|find|finde|finden|suche|suchen|recherche|rechercher|chercher|trouve|trouver|cerca|cercare|ricerca|trova|trovare|buscar|pesquisar|procurar|encontre|encontrar|busca|filters?|results?)\b)/iu;
+const NON_JOB_LOOKUP_ENTITY_RE = /(?:^|[^\p{L}\p{N}])(?:companies|company|employers?|organisations?|organizations?|address(?:es)?|streets?|postal|zip|cities|city|towns?|municipalities|countries|universities|schools|institutions|profiles?|histor(?:y|ies)|azienda|aziende|societ[aà]|dator[ei]\s+di\s+lavor[oi]|indirizz[oi]|cap|citt[aà]|comun[ei]|organizzazion[ei]|firm(?:a|en)|unternehmen|arbeitgeber|adress(?:e|en|es)|anschriften?|stra(?:ß|ss)e[n]?|plz|ort|st[aä]dte?|land|organisation|entreprises?|soci[eé]t[eé]s?|employeurs?|rues?|codes?\s+post(?:al|aux)|villes?|communes?|[eé]tablissements?|empresas?|empleadores?|direcci[oó]n(?:es)?|domicilios?|c[oó]digos?\s+postal(?:es)?|ciudades?|calles?|organizaci[oó]nes?|empregadores?|endere[cç]os?|moradas?|ceps?|cidades?|ruas?|organiza[cç][aã]o(?:es)?)(?:$|[^\p{L}\p{N}])/iu;
+const LOOKUP_CONTEXT_RE = /(?:^|[^\p{L}\p{N}])(?:search|lookup|look\s+up|find|finden|finde|autocomplete|auto-complete|select|choose|suche|suchen|recherche|rechercher|chercher|trouve|trouver|cerca|cercare|ricerca|trova|trovare|buscar|encontrar|b[uú]squeda|busca|pesquisar|procurar)(?:$|[^\p{L}\p{N}])/iu;
+const VACANCY_ENTITY_RE = /(?:^|[^\p{L}\p{N}])(?:jobs?|careers?|karrieren?|carri[eè]res?|carrier[ae]|carreras?|carreiras?|vacanc(?:y|ies)|positions?|openings?|stellen\w*|arbeitspl[aä]tze?|offres?|emplois?|postes?|lavor[oi]|offert[ae]?|posizion[ei]|annunc(?:io|i)|ofertas?|empleos?|trabajos?|vagas?|empregos?|trabalhos?)(?:$|[^\p{L}\p{N}])/iu;
+
+function hasScopedNonJobLookupEvidence(info = {}) {
+  const context = String(info?.lookupContext || '').normalize('NFKC')
+    .replace(/\p{Cf}/gu, '').replace(/\s+/gu, ' ').trim();
+  return Boolean(context && NON_JOB_LOOKUP_ENTITY_RE.test(context)
+    && LOOKUP_CONTEXT_RE.test(context) && !VACANCY_ENTITY_RE.test(context)
+    && !VACANCY_SEARCH_CONTEXT_RE.test(context));
+}
+
+function isGenericSearchActionLabel(value) {
+  const label = String(value || '').normalize('NFKC').replace(/\p{Cf}/gu, '')
+    .replace(/\s+/gu, ' ').trim()
+    .replace(/^[\s:;,!?¿¡.…-]+|[\s:;,!?¿¡.…-]+$/gu, '').trim();
+  return GENERIC_SEARCH_ACTION_RE.test(label);
+}
+
+function isPotentialSuccessFactorsApplySurface(currentUrl, posting = {}, pairVerified = false) {
   const current = safeUrl(currentUrl);
-  if (!destination || !current || destination.host !== current.host || destination.hash
-    || !/(?:^|\/)(?:search|find|jobs?|careers?|openings?|vacancies|positions)(?:\/|$)/iu.test(destination.pathname)) return false;
-  // SuccessFactors tenant shells do not implement the generic search route;
-  // never let the model turn a proven application recovery into `/search`.
-  if (SUCCESS_FACTORS_HOST_RE.test(destination.hostname)) return false;
-  const params = [...destination.searchParams.entries()]
-    .filter(([key]) => /^(?:q|query|keyword|search|term|jobid|job_id|requisitionid|requisition_id)$/iu.test(key));
-  if (params.length !== 1) return false;
-  const normalizeQuery = value => String(value || '').normalize('NFKC').toLowerCase()
-    .split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(' ');
-  const query = normalizeQuery(params[0][1]);
-  const reqId = normalizeQuery(posting?.requirementId || posting?.reqId || posting?.jobId);
-  const title = normalizeQuery(posting?.title);
-  const allowedQueries = new Set([
-    reqId, title,
-    reqId && title ? `${reqId} ${title}` : '',
-    reqId && title ? `${title} ${reqId}` : '',
-  ].filter(Boolean));
-  return allowedQueries.has(query);
+  const selectedApply = safeUrl(posting.applyUrl);
+  if (!current || !selectedApply || current.origin !== selectedApply.origin) return false;
+  const selectedId = /^\/talentcommunity\/apply\/([^/]+)(?:\/.*)?$/iu.exec(selectedApply.pathname)?.[1];
+  const currentId = /^\/talentcommunity\/apply\/([^/]+)(?:\/.*)?$/iu.exec(current.pathname)?.[1];
+  if (!selectedId || !currentId || selectedId !== currentId) return false;
+  if (pairVerified) return true;
+  return current.pathname.replace(/\/+$/u, '') === selectedApply.pathname.replace(/\/+$/u, '');
+}
+
+function isPotentialSuccessFactorsSearchSurface(currentUrl, posting = {}) {
+  const current = safeUrl(currentUrl);
+  const selectedApply = safeUrl(posting.applyUrl);
+  if (!current || !selectedApply || current.origin !== selectedApply.origin
+    || !/^\/talentcommunity\/apply\/[^/]+\/?$/iu.test(selectedApply.pathname)) return false;
+  return current.pathname.split('/').some((segment) => {
+    try { return decodeURIComponent(segment).toLowerCase() === 'search'; }
+    catch { return segment.toLowerCase() === 'search'; }
+  });
+}
+
+function isPotentialSuccessFactorsPublicSurface(currentUrl, posting = {}) {
+  const current = safeUrl(currentUrl);
+  const selectedPosting = safeUrl(posting.postingUrl);
+  const selectedApply = safeUrl(posting.applyUrl);
+  if (!current || !selectedPosting || !selectedApply
+    || current.origin !== selectedPosting.origin || selectedApply.origin !== selectedPosting.origin
+    || current.pathname.replace(/\/+$/u, '') !== selectedPosting.pathname.replace(/\/+$/u, '')
+    || current.search !== selectedPosting.search) return false;
+  return /^\/talentcommunity\/apply\/[^/]+\/?$/iu.test(selectedApply.pathname);
+}
+
+function isBoundSuccessFactorsSearchAction(action, info = {}, posting = {}, currentUrl = '') {
+  const pairVerified = posting?.selectedPostingRoutePairVerified === true;
+  const potentialApplySurface = isPotentialSuccessFactorsApplySurface(currentUrl, posting, pairVerified);
+  const potentialPublicSurface = isPotentialSuccessFactorsPublicSurface(currentUrl, posting);
+  const potentialSearchSurface = isPotentialSuccessFactorsSearchSurface(currentUrl, posting);
+  const potentialSelectedRoutePair = posting?.selectedSuccessFactorsRouteCandidate === true;
+  const currentOrigin = safeUrl(currentUrl)?.origin;
+  const selectedRouteOrigins = [posting.postingUrl, posting.applyUrl]
+    .map((value) => safeUrl(value)?.origin).filter(Boolean);
+  const isBoundSearchSurface = pairVerified && selectedRouteOrigins.includes(currentOrigin)
+    && isBoundSuccessFactorsSearchTarget(currentUrl, currentUrl, posting);
+  const isPublicVacancySurface = posting.publicAlertOnly === true
+    || (pairVerified && isSelectedPostingReturnTarget(currentUrl, currentUrl, posting))
+    || isBoundSearchSurface || potentialPublicSurface || potentialSearchSurface;
+  const isAmbiguousBoundSurface = (pairVerified || potentialSelectedRoutePair)
+    && !isPublicVacancySurface && !potentialApplySurface;
+  // Without a route pair, only the semantically distinct SuccessFactors
+  // application/public route shapes establish scope. Other ATS pages keep their
+  // existing controls; ambiguous generic Search on this application form fails closed.
+  if (!pairVerified && !potentialSelectedRoutePair && !potentialApplySurface
+    && !potentialPublicSurface && !potentialSearchSurface && posting.publicAlertOnly !== true) return false;
+  if (pairVerified && ![posting.postingUrl, posting.applyUrl].some((value) => safeUrl(value))) return false;
+  const normalizeIntent = value => String(value || '').normalize('NFKC')
+    .replace(/\p{Cf}/gu, '').replace(/\s+/gu, ' ').trim()
+    .replace(/^[\s:;,!?¿¡.…-]+|[\s:;,!?¿¡.…-]+$/gu, '').trim();
+  const names = [info.name, info.labelName, info.title, info.placeholder].map(normalizeIntent).filter(Boolean);
+  const lookupContexts = [info.lookupContext].map(normalizeIntent).filter(Boolean);
+  const hasExplicitSearchIntent = values => values.some((value) => SUCCESS_FACTORS_JOB_SEARCH_ACTION_RE.test(value));
+  const hasGenericSearchName = names.some((name) => GENERIC_SEARCH_ACTION_RE.test(name));
+  const hasVacancySearchContext = lookupContexts.some((value) => VACANCY_SEARCH_CONTEXT_RE.test(value));
+  const hasNonJobLookupContext = hasScopedNonJobLookupEvidence(info);
+  const hasMixedLookupContext = lookupContexts.some((value) => hasNonJobLookupContext
+    && VACANCY_ENTITY_RE.test(value));
+  // Search History/Profile stays distinct. A bare label is blocked on a public
+  // selected route, when its owner context identifies job search, or when an
+  // application route has no evidence that the lookup belongs to another entity.
+  const hasJobSearchIntent = hasExplicitSearchIntent(names)
+    || (hasGenericSearchName && (hasExplicitSearchIntent(lookupContexts)
+      || hasVacancySearchContext || hasMixedLookupContext
+      || ((isPublicVacancySurface || potentialApplySurface || isAmbiguousBoundSurface)
+        && !hasNonJobLookupContext)));
+  if (action.action === 'click' && info.button === true && hasJobSearchIntent) return true;
+  const isSearchControl = info.inputType === 'search' || info.role === 'searchbox';
+  const unownedSearchControl = action.action === 'press' && action.value === 'Enter' && isSearchControl
+    && (isPublicVacancySurface || potentialApplySurface || isAmbiguousBoundSurface)
+    && !hasScopedNonJobLookupEvidence(info);
+  return action.action === 'press' && action.value === 'Enter'
+    && (hasJobSearchIntent || unownedSearchControl
+      || ((info.inForm === true || isSearchControl) && hasExplicitSearchIntent(lookupContexts)));
+}
+
+function isSelectedBoundRouteTarget(target, currentUrl, posting = {}) {
+  if (posting?.selectedPostingRoutePairVerified !== true) return false;
+  const destination = safeUrl(target, currentUrl);
+  if (!destination || destination.hash) return false;
+  return [posting.postingUrl, posting.applyUrl].some((value) => {
+    const selected = safeUrl(value);
+    return Boolean(selected && !selected.hash
+      && destination.origin === selected.origin
+      && destination.pathname.replace(/\/+$/u, '') === selected.pathname.replace(/\/+$/u, '')
+      && destination.search === selected.search);
+  });
+}
+
+function isSelectedPostingReturnTarget(target, currentUrl, posting = {}) {
+  if (posting?.selectedPostingRoutePairVerified !== true) return false;
+  const destination = safeUrl(target, currentUrl);
+  const selectedPosting = safeUrl(posting.postingUrl);
+  const selectedApply = safeUrl(posting.applyUrl);
+  if (!destination || !selectedPosting || !selectedApply
+    || destination.hash || selectedPosting.hash || selectedApply.hash) return false;
+  return destination.origin === selectedPosting.origin
+    && destination.pathname.replace(/\/+$/u, '') === selectedPosting.pathname.replace(/\/+$/u, '')
+    && destination.search === selectedPosting.search;
 }
 
 function snapshotHrefs(snapshot = '') {
@@ -947,16 +1190,78 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
       const target = safeUrl(action.value, page.url());
       const visibleTargets = snapshotHrefs(snapshot);
       const visibleHref = target && visibleTargets.get(safeAgentUrl(target.href));
-      if (!target || (!visibleHref && !searchTargetMatchesPosting(target.href, page.url(), posting))) {
+      const selectedPostingReturn = target
+        && isSelectedPostingReturnTarget(target.href, page.url(), posting);
+      const matchingLinks = target ? snapshotLinkEntries(snapshot)
+        .filter((entry) => safeAgentUrl(entry.href) === safeAgentUrl(target.href)) : [];
+      const matchingLinkRecords = await Promise.all(matchingLinks.map(async (entry) => ({
+        entry,
+        info: entry.ref && typeof page.locator === 'function'
+          ? await describe(page.locator(`aria-ref=${entry.ref}`)).catch(() => null)
+          : null,
+      })));
+      const link = matchingLinkRecords[0]?.entry || null;
+      const explicitSignInLabel = matchingLinkRecords.length > 0 && matchingLinkRecords.every(({ entry, info }) => (
+        [entry.label, info?.name, info?.labelName, info?.title]
+          .some((label) => isExplicitSignInNavigationLabel(label))
+      ));
+      const applicationEntry = matchingLinkRecords.length > 0 && matchingLinkRecords.every(({ entry }) => (
+        APPLICATION_ENTRY_LABEL_RE.test(entry.label)
+        && !isFinalActionName(entry.label)
+      ));
+      const selectedRouteAddress = target
+        && selectedRouteAddressMatches(target.href, page.url(), posting);
+      const selectedVerifiedRouteAddress = Boolean(posting?.selectedPostingRoutePairVerified === true
+        && selectedRouteAddress);
+      const explicitSignInContinuation = Boolean(target && explicitSignInLabel
+        && isSuccessFactorsAuthenticationContinuation(target));
+      const applicationContinuationTarget = target
+        && isSuccessFactorsApplicationContinuation(safeUrl(target.href, page.url()), posting);
+      if (posting?.selectedSuccessFactorsRouteCandidate === true
+        && posting?.selectedPostingRoutePairVerified !== true && selectedRouteAddress
+        && !(selectedApplyRouteAddressMatches(target.href, page.url(), posting)
+          && applicationEntry && allowApplicationEntry)) {
+        return { ok: false, error: 'application_entry_unavailable' };
+      }
+      if (applicationContinuationTarget && !selectedVerifiedRouteAddress
+        && !(applicationEntry && allowApplicationEntry)) {
+        return { ok: false, error: 'application_entry_unavailable' };
+      }
+      const linkHasVacancyIntent = matchingLinkRecords.some(({ entry, info }) => isBoundSuccessFactorsSearchAction(
+        { action: 'click' }, { ...info, name: entry.label, button: true }, posting, page.url(),
+      ));
+      if (linkHasVacancyIntent) {
+        return { ok: false, error: 'unbound_successfactors_search' };
+      }
+      const selectedPairedRoute = target
+        && isSelectedBoundRouteTarget(target.href, page.url(), posting);
+      const explicitlyOwnedLookup = matchingLinkRecords.length > 0 && matchingLinkRecords.every(({ entry, info }) => (
+        hasScopedNonJobLookupEvidence({ lookupContext: entry.label })
+        || (isGenericSearchActionLabel(entry.label) && hasScopedNonJobLookupEvidence(info))
+      ));
+      if (target && !selectedPairedRoute && !explicitlyOwnedLookup
+        && isBoundSuccessFactorsSearchTarget(target.href, page.url(), posting, { allowExplicitSignIn: explicitSignInContinuation })) {
+        return { ok: false, error: 'unbound_successfactors_search' };
+      }
+      if (target && isUnboundSuccessFactorsApplicationModuleTarget(target.href, page.url(), posting, {
+        applicationEntryAllowed: applicationEntry && allowApplicationEntry,
+      })) return { ok: false, error: 'application_entry_unavailable' };
+      if (!target || (!visibleHref && !selectedPostingReturn)) {
         return { ok: false, error: 'goto_target_not_in_snapshot' };
       }
-      const link = snapshotLinkEntries(snapshot).find((entry) => safeAgentUrl(entry.href) === safeAgentUrl(target.href));
-      const applicationEntry = Boolean(link && /\b(?:apply|bewerb|candida|postul)\w*\b/iu.test(link.label)
-        && !isFinalActionName(link.label));
       if (link && isFinalActionName(link.label)) return { ok: false, error: 'final_submit_reserved' };
       if (applicationEntry && !allowApplicationEntry) return { ok: false, error: 'application_entry_unavailable' };
+      if (posting?.publicAlertOnly === true
+        && !(applicationEntry && allowApplicationEntry) && !selectedPostingReturn
+        && !selectedVerifiedRouteAddress && !explicitSignInContinuation) {
+        return { ok: false, error: 'public_alert_only' };
+      }
       await page.goto(visibleHref || target.href, { waitUntil: 'domcontentloaded', timeout: ACTION_TIMEOUT_MS * 10 });
-      return { ok: true, navigation: true, ...(applicationEntry ? { applicationEntry: true } : {}) };
+      return {
+        ok: true,
+        navigation: true,
+        ...(applicationEntry ? { applicationEntry: true } : {}),
+      };
     }
     if (action.action === 'back') {
       if (!navigationEnabled) return { ok: false, error: 'navigation_reserved' };
@@ -973,12 +1278,60 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
     }
     const locator = page.locator(`aria-ref=${action.ref}`);
     const info = await describe(locator);
-    const refused = refusal(action, info, { reservedButtons, navigationEnabled, allowApplicationEntry });
+    const enterSubmitsForm = action.action === 'press' && action.value === 'Enter'
+      && info.inForm && (info.tag === 'input' || info.inList);
+    const clickDestination = info.href || ((info.submits || enterSubmitsForm) ? info.formAction : '');
+    const boundPageUrl = typeof page.url === 'function' ? page.url() : '';
+    const explicitSignInLabel = [info.name, info.labelName, info.title]
+      .some((label) => isExplicitSignInNavigationLabel(label));
+    const explicitSignInContinuation = Boolean(clickDestination && explicitSignInLabel
+      && isSuccessFactorsAuthenticationContinuation(safeUrl(clickDestination, boundPageUrl)));
+    const namedApplicationEntry = action.action === 'click' && navigationEnabled && allowApplicationEntry
+      && !info.inForm && Boolean(info.leaves)
+      && APPLICATION_ENTRY_LABEL_RE.test(info.name)
+      && !isFinalActionName(info.name, info);
+    const selectedRouteAddress = clickDestination
+      && selectedRouteAddressMatches(clickDestination, boundPageUrl, posting);
+    const selectedVerifiedRouteAddress = Boolean(posting?.selectedPostingRoutePairVerified === true
+      && selectedRouteAddress);
+    const applicationContinuationTarget = clickDestination
+      && isSuccessFactorsApplicationContinuation(safeUrl(clickDestination, boundPageUrl), posting);
+    if (posting?.selectedSuccessFactorsRouteCandidate === true
+      && posting?.selectedPostingRoutePairVerified !== true && selectedRouteAddress
+      && !(selectedApplyRouteAddressMatches(clickDestination, boundPageUrl, posting) && namedApplicationEntry)) {
+      return { ok: false, error: 'application_entry_unavailable' };
+    }
+    if (applicationContinuationTarget && !selectedVerifiedRouteAddress && !namedApplicationEntry) {
+      return { ok: false, error: 'application_entry_unavailable' };
+    }
+    const selectedPairedRoute = clickDestination
+      && isSelectedBoundRouteTarget(clickDestination, boundPageUrl, posting);
+    const ownedNonJobSearchDestination = (action.action === 'click' || enterSubmitsForm)
+      && clickDestination && hasScopedNonJobLookupEvidence(info)
+      && isBoundSuccessFactorsSearchTarget(clickDestination, boundPageUrl, posting);
+    if ((action.action === 'click' || enterSubmitsForm) && clickDestination && !selectedPairedRoute
+      && !ownedNonJobSearchDestination
+      && isBoundSuccessFactorsSearchTarget(clickDestination, boundPageUrl, posting, { allowExplicitSignIn: explicitSignInContinuation })) {
+      return { ok: false, error: 'unbound_successfactors_search' };
+    }
+    if ((action.action === 'click' || enterSubmitsForm) && clickDestination
+      && isUnboundSuccessFactorsApplicationModuleTarget(clickDestination, boundPageUrl, posting, {
+        applicationEntryAllowed: namedApplicationEntry && allowApplicationEntry,
+      })) return { ok: false, error: 'application_entry_unavailable' };
+    if (isBoundSuccessFactorsSearchAction(action, info, posting, boundPageUrl)) {
+      return { ok: false, error: 'unbound_successfactors_search' };
+    }
+    const selectedRouteNavigation = action.action === 'click' && Boolean(info.leaves) && selectedVerifiedRouteAddress;
+    if (posting?.publicAlertOnly === true && !namedApplicationEntry) {
+      if (!explicitSignInContinuation && !selectedRouteNavigation) return { ok: false, error: 'public_alert_only' };
+    }
+    const refusalInfo = ownedNonJobSearchDestination ? { ...info, nonApplicationForm: true } : info;
+    const refused = refusal(action, refusalInfo, { reservedButtons, navigationEnabled, allowApplicationEntry });
     if (refused) return { ok: false, error: refused };
     const value = String(action.value || '');
     let uploaded = 0;
     const applicationEntryClick = action.action === 'click' && navigationEnabled && allowApplicationEntry && !info.inForm
-      && /\b(?:apply|bewerb|candida|postul)\w*\b/iu.test(info.name) && !isFinalActionName(info.name, info);
+      && APPLICATION_ENTRY_LABEL_RE.test(info.name) && !isFinalActionName(info.name, info);
     if (applicationEntryClick) {
       const allowed = await locator.evaluate(allowAgentApplicationEntryClickInPage).catch(() => false);
       if (!allowed) return { ok: false, error: 'application_entry_unavailable' };
@@ -1174,7 +1527,7 @@ export async function completeWithAgent({
   page, context = null, hint, errors = [], candidate, candidateLocale, codex, files = {}, secrets = [],
   maxRounds = AGENT_ROUNDS, maxRuntimeMs = AGENT_MAX_RUNTIME_MS, fields = [], reservedButtons = [],
   navigationEnabled = true, allowApplicationEntry = false, posting = {}, ats = null, log = () => {},
-  stopForAccountSurface = null,
+  stopForAccountSurface = null, publicAlertOnlyForPage = null,
 }) {
   let activePage = page;
   const startedAt = Date.now();
@@ -1244,6 +1597,8 @@ export async function completeWithAgent({
   };
   const boundedRounds = Math.max(1, Math.min(AGENT_ROUNDS, Number(maxRounds) || AGENT_ROUNDS));
   let justNavigated = false;
+  let lastHtmlUrl = typeof activePage.url === 'function' ? activePage.url() : '';
+  let pdfBacktracks = 0;
   for (let round = 1; round <= boundedRounds; round += 1) {
     const remaining = deadline - Date.now();
     if (remaining <= 0) return await finish({ status: 'PARKED', reason: 'PARKED: runtime_budget' });
@@ -1256,7 +1611,23 @@ export async function completeWithAgent({
     }
     const seen = await waitForAiSnapshot(activePage, { wait: justNavigated || round === 1, deadline });
     justNavigated = false;
-    if (!seen) return await finish({ status: 'PARKED', reason: 'PARKED: snapshot_unavailable' });
+    if (!seen) {
+      const currentUrl = typeof activePage.url === 'function' ? activePage.url() : '';
+      const isPdfViewer = /\.pdf(?:$|[?#])/i.test(String(currentUrl || ''));
+      if (isPdfViewer && lastHtmlUrl && currentUrl !== lastHtmlUrl && pdfBacktracks < 2) {
+        pdfBacktracks += 1;
+        await activePage.goBack?.({ waitUntil: 'domcontentloaded', timeout: 15_000 }).catch(() => {});
+        const afterBack = typeof activePage.url === 'function' ? activePage.url() : '';
+        if (/\.pdf(?:$|[?#])/i.test(String(afterBack || ''))) {
+          await activePage.goto?.(lastHtmlUrl, { waitUntil: 'domcontentloaded', timeout: 30_000 }).catch(() => {});
+        }
+        history.push({ round, results: [{ action: 'back', ok: true, note: 'Clicked link opened a PDF document without a form; returned to previous page — follow the online application link instead.' }] });
+        justNavigated = true;
+        continue;
+      }
+      return await finish({ status: 'PARKED', reason: 'PARKED: snapshot_unavailable' });
+    }
+    lastHtmlUrl = typeof activePage.url === 'function' ? activePage.url() : lastHtmlUrl;
     const signature = createHash('sha256').update(`${safeAgentUrl(activePage.url())}\n${seen}`).digest('hex');
     const repeats = (signatures.get(signature) || 0) + 1;
     signatures.set(signature, repeats);
@@ -1319,9 +1690,12 @@ export async function completeWithAgent({
       const entryAllowed = typeof allowApplicationEntry === 'function'
         ? await Promise.resolve(allowApplicationEntry(activePage, action, actionInfo)).catch(() => false)
         : allowApplicationEntry;
+      const publicAlertOnly = typeof publicAlertOnlyForPage === 'function'
+        ? await Promise.resolve(publicAlertOnlyForPage(activePage)).catch(() => true)
+        : posting?.publicAlertOnly === true;
       const result = await runAction(activePage, action, files, {
         reservedButtons, navigationEnabled, allowApplicationEntry: entryAllowed, snapshot,
-        posting,
+        posting: { ...posting, publicAlertOnly },
         context,
       });
       if (result.nextPage) activePage = result.nextPage;
@@ -1340,9 +1714,9 @@ export async function completeWithAgent({
       });
       if (result.ok && result.applicationEntry) {
         enteredApplicationEntry = true;
-        enteredApplicationEntryUrl = await settledApplicationEntryUrl(activePage) || enteredApplicationEntryUrl;
+        enteredApplicationEntryUrl = await settledApplicationEntryUrl(activePage, { spontaneous: posting?.spontaneous === true }) || enteredApplicationEntryUrl;
       } else if (result.ok && continuesApplication) {
-        enteredApplicationEntryUrl = await settledApplicationEntryUrl(activePage) || enteredApplicationEntryUrl;
+        enteredApplicationEntryUrl = await settledApplicationEntryUrl(activePage, { spontaneous: posting?.spontaneous === true }) || enteredApplicationEntryUrl;
       }
       if (result.error === 'language_answer_requires_candidate') {
         const contextText = boundedPortalContext(action.context);

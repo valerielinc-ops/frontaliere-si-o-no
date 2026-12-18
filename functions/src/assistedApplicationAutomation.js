@@ -35,6 +35,8 @@ import {
   CV_PORTRAIT_RECOVERY_BACKOFF_MS,
   CV_PORTRAIT_RECOVERY_MAX_ATTEMPTS,
   CV_PORTRAIT_RECOVERY_VERSION,
+  isAssistedApplicationOrderActive,
+  canStartAssistedApplicationWork,
 } from './assistedApplicationConstants.js';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { isAssistedApplicationCvKey } from './assistedApplicationCvCheck.js';
@@ -63,7 +65,7 @@ import { reconcileSubmissionReceipt } from './assistedApplicationReceiptReconcil
 import {
   APPLICATION_EXISTS_PROOF_KIND, APPLICATION_EXISTS_REASON, applicationExistsEvidenceOf, decideApplicationExistsReconciliation, sendOutcomeUnconfirmed,
 } from './lib/applicationExistsReconciliation.js';
-import { PORTAL_ACCOUNTS_DOC_ID } from './assistedApplicationConstants.js';
+import { portalAccountsSnapshotFor } from './assistedApplicationPortalDeposit.js';
 import { readAmbiguousSendOpen } from './assistedApplicationAmbiguousSend.js';
 import { verifySubmissionReceipt } from './lib/submissionReceiptContract.js';
 import { GITHUB_API, getRepoConfig } from './githubProxy.js';
@@ -72,6 +74,9 @@ import { getRemoteConfigValue } from './remoteConfigSecrets.js';
 import { loadRunnerAnswerContext, orderQuestionAnswerContext } from './assistedApplicationAnswerEvidence.js';
 import { candidateAnswerHistoryState, ORDER_QUESTION_ANSWER_EVIDENCE_VERSION } from './assistedApplicationCandidateEdits.js';
 import { holdUnservedLocalDispatches } from './assistedApplicationSwissRunner.js';
+import { closeUnsentCharge, runSubmissionChargeCycle } from './assistedApplicationSubmissionCharge.js';
+import { sendWaitDueAt } from './assistedApplicationSendWait.js';
+import { appendRunStats } from './assistedApplicationRunStats.js';
 
 import { AUTOMATION_FLAG_KEY, parseAutomationFlag } from './assistedApplicationAutomationFlag.js';
 export { AUTOMATION_FLAG_KEY, parseAutomationFlag } from './assistedApplicationAutomationFlag.js';
@@ -280,7 +285,7 @@ export function isCvReady(order) {
 }
 
 export function automationEligibility(order, orderId) {
-  if (!order || order.paymentStatus !== 'paid') return { eligible: false, reason: 'not_paid' };
+  if (!order || !canStartAssistedApplicationWork(order)) return { eligible: false, reason: 'not_paid' };
   if (!STARTABLE_STATUSES.has(order.submissionStatus)) return { eligible: false, reason: 'order_closed' };
   if (order.refundStatus === 'pending') return { eligible: false, reason: 'refund_in_progress' };
   if (!isAssistedApplicationCvKey(orderId, order.cvStorageKey)) return { eligible: false, reason: 'cv_missing' };
@@ -298,7 +303,7 @@ export async function reconcileFactRepairSchedule({ db, orderId, apply = false }
     ]);
     const order = orderSnapshot.data() || {};
     const flow = flowSnapshot.data() || {};
-    if (order.paymentStatus !== 'paid' || !STARTABLE_STATUSES.has(order.submissionStatus)
+    if (!canStartAssistedApplicationWork(order) || !STARTABLE_STATUSES.has(order.submissionStatus)
       || order.refundStatus === 'pending' || !needsFactRepair(flow) || order.automationDueAt === 1) return { changed: false };
     if (apply) transaction.set(orderRef, { automationDueAt: 1 }, { merge: true });
     return { changed: true };
@@ -318,7 +323,7 @@ export function dispatchConfirmDueAt(flow) {
 }
 
 /** The dispatch record of a run asked for at `nowMs`: unconfirmed until its effect has run. */
-function pendingDispatchRecord(record, nowMs) {
+export function pendingDispatchRecord(record, nowMs) {
   const attempts = Number(record.attempts) || 1;
   return {
     ...record,
@@ -366,6 +371,9 @@ export function computeDueAt(flow) {
   }
   if (TERMINAL_STATES.has(flow.state)) return null;
   if (['drafting', 'regenerating', 'submitting'].includes(flow.state)) {
+    // Waiting for a daily send limit: nothing was dispatched, the sweep looks again when a place frees up.
+    const sendWaitAt = sendWaitDueAt(flow);
+    if (sendWaitAt) return sendWaitAt;
     const dispatchRecoveryAt = dispatchRecoveryDueAt(flow);
     if (dispatchRecoveryAt) return dispatchRecoveryAt;
     const requestedAt = Number(flow.dispatch?.requestedAt) || 0;
@@ -395,7 +403,7 @@ export async function scheduleDispatchRecovery({ db, orderId, nowMs = Date.now()
     ]);
     const order = orderSnapshot.data() || {};
     const flow = flowSnapshot.data() || {};
-    if (order.paymentStatus !== 'paid' || !STARTABLE_STATUSES.has(order.submissionStatus)
+    if (!canStartAssistedApplicationWork(order) || !STARTABLE_STATUSES.has(order.submissionStatus)
       || !['drafting', 'regenerating', 'submitting'].includes(flow.state)
       || order.withdrawnAt || order.purgingAt || order.purgedAt
       || order.submissionStatus === 'submitted' || order.submissionStatus === 'withdrawn'
@@ -812,7 +820,7 @@ export async function settleFromApplicationExists({ db, orderId, evidence, round
   const orderRef = orderRefFor(db, orderId);
   const [orderSnapshot, flowSnapshot, draftSnapshot, accountsSnapshot, submissionSnapshot, eventsSnapshot] = await Promise.all([
     orderRef.get(), flowRefFor(db, orderId).get(), draftRefFor(db, orderId).get(),
-    orderRef.collection('automation').doc(PORTAL_ACCOUNTS_DOC_ID).get(),
+    portalAccountsSnapshotFor({ db, orderId, view: 'all' }),
     submissionRefFor(db, orderId).get(),
     orderRef.collection('automation_events').where('type', '==', 'submit_failed').where('round', '==', Number(round) || 1).get(),
   ]);
@@ -1153,13 +1161,16 @@ export async function sweepStaleCandidateOrders({ db, runEffect, nowMs = Date.no
   for (const doc of cvMissingSnap.docs || []) {
     try {
       const order = doc.data() || {};
-      if (order.paymentStatus !== 'paid' || order.cvStorageKey || order.automationState || order.candidateStaleArchivedAt) continue;
-      const paidMs = orderTimestampMs(order.paidAt);
+      if (!isAssistedApplicationOrderActive(order) || order.cvStorageKey || order.automationState || order.candidateStaleArchivedAt) continue;
+      // A card-registered («paga dopo») order has no `paidAt`: its clock starts when the card was registered.
+      const paidMs = orderTimestampMs(order.paidAt) || orderTimestampMs(order.authorizedAt);
       if (!paidMs || nowMs - paidMs < CANDIDATE_STALE_ARCHIVE_AFTER_MS) continue;
       await doc.ref.set({
         candidateStaleArchivedAt: nowMs,
         automationUpdatedAt: FieldValue.serverTimestamp(),
       }, { merge: true });
+      // Archived without ever being sent: nothing will be charged, the card goes off.
+      if (order.paymentOption === 'on_submission') await closeUnsentCharge({ db, orderId: doc.id, reason: 'stale_archived', nowMs });
       cvArchived += 1;
     } catch (error) {
       failed += 1;
@@ -1227,6 +1238,16 @@ export async function runAutomationSweep({ db, runEffect, nowMs = Date.now(), po
       summary.failed += 1;
       console.error('[assistedApplicationAutomation] refund retry failed for order', doc.id, error instanceof Error ? error.message : String(error));
     }
+  }
+  // «Paga dopo»: the orders that went out are charged once, those that never will are closed, cards switched
+  // off. Before the posting looks below, which can take most of this sweep's time. Never throws.
+  try {
+    const charges = await runSubmissionChargeCycle({ db, nowMs });
+    if (charges.errors) summary.failed += charges.errors;
+    if (charges.charged) summary.charges = charges.charged;
+  } catch (error) {
+    summary.failed += 1;
+    console.error('[assistedApplicationAutomation] submission charge cycle failed', error instanceof Error ? error.message : String(error));
   }
   // The ads of the orders about to be reminded, looked at together before any tick (closedPostingsAmong).
   const closedPostings = postingClosed
@@ -1333,6 +1354,21 @@ export async function runAutomationSweep({ db, runEffect, nowMs = Date.now(), po
         continue;
       }
       if (['drafting', 'regenerating', 'submitting'].includes(flow.state)) {
+        // A send that waited for a daily limit (assistedApplicationSendLimits.js) is asked again, not re-dispatched
+        // by the watchdog: no attempt is used, and the gate decides once more.
+        const sendWaitAt = sendWaitDueAt(flow);
+        if (sendWaitAt) {
+          if (sendWaitAt <= nowMs) {
+            const resumed = await runEffect({ db, orderId: doc.id, effect: { type: 'dispatch', mode: 'submit', reason: 'send_limit_resume' }, flow, nowMs });
+            await settleQuietly({ db, orderId: doc.id, requestedAt: nowMs, nowMs, confirmed: resumed?.ok !== false });
+            if (resumed?.deferred) summary.sendLimitWaits = (summary.sendLimitWaits || 0) + 1;
+            else summary.sendLimitResumed = (summary.sendLimitResumed || 0) + 1;
+          } else {
+            await orderRefFor(db, doc.id).set({ automationDueAt: sendWaitAt }, { merge: true });
+            summary.ignored += 1;
+          }
+          continue;
+        }
         const attempts = Number(flow.dispatch?.attempts) || 1;
         const mode = flow.dispatch?.mode || (flow.state === 'submitting' ? 'submit' : 'draft');
         if (attempts < MAX_DISPATCH_ATTEMPTS) {
@@ -1451,7 +1487,14 @@ export async function handleRunnerEvent({ db, orderId, eventRef, data, runEffect
     runEffect,
     nowMs,
     expectedRound: round,
-    patchFlow: type === 'submit_succeeded' && data.channel ? () => ({ submittedVia: String(data.channel).slice(0, 40) }) : null,
+    // The channel of a send, and the phase's duration/AI use the runner reported (assistedApplicationRunStats.js).
+    patchFlow: (current) => {
+      const runStats = appendRunStats(current, data.runStats);
+      return {
+        ...(type === 'submit_succeeded' && data.channel ? { submittedVia: String(data.channel).slice(0, 40) } : {}),
+        ...(runStats ? { runStats } : {}),
+      };
+    },
     claimRef: eventRef,
   });
   return result;

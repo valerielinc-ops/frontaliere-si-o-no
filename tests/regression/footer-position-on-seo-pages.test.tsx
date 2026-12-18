@@ -44,6 +44,7 @@ vi.mock('@/services/router', () => ({
   buildAllLocalePaths: vi.fn(() => ({ it: '/', en: '/en/', de: '/de/', fr: '/fr/' })),
   getSeoSection: vi.fn(() => 'home'),
   isApplicationConciergePath: vi.fn(() => false),
+  isPasteLinkApplicationPath: vi.fn(() => false),
   updatePathForLocale: vi.fn(),
   scrollToAnchor: vi.fn(() => false),
   getHashSection: vi.fn((_keys: readonly string[], fallback: string) => fallback),

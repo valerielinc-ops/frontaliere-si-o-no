@@ -228,7 +228,7 @@ describe('assisted application JobBoard handoff', () => {
     expect(jobBoardSource).toContain(
       "|| (assistedApplicationVariant === 'rewarded_ad' && assistedOfferSource === 'offerwall_fallback');",
     );
-    expect(jobBoardSource).toContain('const assistedApplicationOfferJsx = activeSumUpPayment && !unifiedAssistedCheckout ? (');
+    expect(jobBoardSource).toContain('const assistedApplicationOfferJsx = activeSumUpPayment && !unifiedAssistedCheckout && !(boardSingleScreen && rewardedApplicationJob) ? (');
     expect(jobBoardSource).toContain(') : assistedApplicationJob && assistedOfferAvailable ? (');
     expect(jobBoardSource).toContain('if (!job || !assistedOfferAvailable) return;');
     expect(jobBoardSource).toMatch(
@@ -242,6 +242,31 @@ describe('assisted application JobBoard handoff', () => {
     );
   });
 
+  it('asks the fit while the offer opens and lets an incompatible verdict replace the payment only before it starts', () => {
+    const start = jobBoardSource.indexOf('checkAssistedApplicationFit({');
+    const end = jobBoardSource.indexOf('const retryUnifiedCheckout', start);
+    const fitEffect = jobBoardSource.slice(start, end);
+    expect(start).toBeGreaterThan(-1);
+    // Fit check and checkout start from the same open offer, in parallel.
+    expect(jobBoardSource).toContain("void startAssistedCheckout(assistedApplicationJob, { trigger: 'unified_checkout_open' });");
+    expect(fitEffect).toMatch(/shouldReplacePaymentWithFitVerdict\(verdict\.status, assistedPaymentStartedRef\.current\)\) return;/);
+    expect(fitEffect).toMatch(/setSumUpPayment\(null\);[\s\S]*setAssistedCheckoutError\([\s\S]*jobBoard\.assisted\.fitBlocked/);
+    // Any SumUp response that shows the payment was sent protects it from the late verdict.
+    expect(jobBoardSource).toMatch(/if \(isAssistedPaymentStartedResponse\(type\)\) assistedPaymentStartedRef\.current = true;/);
+    expect(jobBoardSource).toContain("trackAssistedApplicationEvent('assisted_application_checkout_ready'");
+    // The classic widget, the unified one, and the two-option card panel.
+    expect(jobBoardSource.match(/onReady=\{handleSumUpReady\}/g)).toHaveLength(3);
+  });
+
+  it('warms the checkout only where the paid offer is available, at idle and on the first press of Candidati', () => {
+    const start = jobBoardSource.indexOf('const warmAssistedCheckout = useCallback(');
+    const end = jobBoardSource.indexOf('const retryUnifiedCheckout', start);
+    const warm = jobBoardSource.slice(start, end);
+    expect(warm).toMatch(/assistedApplicationVariant !== 'assisted_application' \|\| shouldBypassAssistedApplicationExperiment \|\| !selectedJob\) return;/);
+    expect(warm).toContain('requestIdleCallback');
+    expect(jobBoardSource.match(/onPointerDown=\{warmAssistedCheckout\} onFocus=\{warmAssistedCheckout\}/g)?.length).toBeGreaterThanOrEqual(3);
+  });
+
   it('offers the paid application before the Offerwall under the paid-fallback flag', () => {
     // Owner decision 2026-10-03: the paid choice first, the Offerwall prepared
     // hidden behind it; ASSISTED_APPLICATION_OFFERWALL_FALLBACK off restores
@@ -251,7 +276,7 @@ describe('assisted application JobBoard handoff', () => {
     const offer = jobBoardSource.slice(start, end);
     expect(start).toBeGreaterThan(-1);
     expect(offer).toMatch(
-      /paidChoice=\{offerwallPaidFallbackEnabled && !rewardedApplicationFreeChosen \? \{\s*onChoosePaid: \(\) => startAssistedCheckout\(rewardedApplicationJob, \{ trigger: 'offerwall_first' \}\),\s*paidLoading: assistedCheckoutBusy,\s*error: assistedCheckoutError,\s*\} : undefined\}\s*paidOfferSeen=\{rewardedApplicationFreeChosen\}/,
+      /paidChoice=\{offerwallPaidFallbackEnabled && !rewardedApplicationFreeChosen \? \{\s*onChoosePaid: \(\) => startAssistedCheckout\(rewardedApplicationJob, \{ trigger: 'offerwall_first' \}\),\s*paidLoading: assistedCheckoutBusy,\s*error: assistedCheckoutError,\s*\.\.\.\(boardSingleScreen \? \{[^]*?\} : \{\}\),\s*\} : undefined\}\s*paidOfferSeen=\{rewardedApplicationFreeChosen\}/,
     );
     // Closing the choice invalidates the pending checkout and clears its state.
     expect(offer).toMatch(

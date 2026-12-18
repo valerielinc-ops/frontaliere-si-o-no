@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "id": "personio-standard-de",
+  "provider": "personio",
+  "source": "hand-built from the public structure of a standard personio form; no values, no employer",
+  "pageUrl": "https://tenant.jobs.personio.de/job/<id>",
+  "fields": [
+    {
+      "kind": "select",
+      "label": "Anrede",
+      "name": "salutation",
+      "required": false,
+      "options": [
+        "Herr",
+        "Frau",
+        "Divers"
+      ],
+      "expect": "empty"
+    },
+    {
+      "kind": "text",
+      "label": "Vorname",
+      "name": "first_name",
+      "required": true,
+      "expect": "identity:firstName"
+    },
+    {
+      "kind": "text",
+      "label": "Nachname",
+      "name": "last_name",
+      "required": true,
+      "expect": "identity:lastName"
+    },
+    {
+      "kind": "text",
+      "inputType": "email",
+      "label": "E-Mail-Adresse",
+      "name": "email",
+      "required": true,
+      "expect": "identity:email"
+    },
+    {
+      "kind": "text",
+      "inputType": "tel",
+      "label": "Telefonnummer",
+      "name": "phone",
+      "required": false,
+      "expect": "identity:phone"
+    },
+    {
+      "kind": "text",
+      "label": "Frühestmögliches Eintrittsdatum",
+      "name": "available_from",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "text",
+      "label": "Gehaltsvorstellung",
+      "name": "salary_expectations",
+      "required": false,
+      "expect": "empty"
+    },
+    {
+      "kind": "file",
+      "label": "Lebenslauf",
+      "name": "cv",
+      "required": true,
+      "accept": ".pdf,.doc,.docx",
+      "expect": "upload:cv"
+    },
+    {
+      "kind": "file",
+      "label": "Anschreiben",
+      "name": "cover_letter",
+      "required": false,
+      "expect": "upload:cover_letter"
+    },
+    {
+      "kind": "checkbox",
+      "label": "Ich habe die Datenschutzerklärung gelesen und akzeptiere sie",
+      "name": "privacy",
+      "required": true,
+      "expect": "check"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "Bewerbung absenden"
+    }
+  ]
+}

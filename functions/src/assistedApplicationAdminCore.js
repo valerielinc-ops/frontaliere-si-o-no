@@ -36,7 +36,11 @@ import { deleteStored } from './assistedApplicationCvCommit.js';
 import { draftRefFor, flowRefFor } from './assistedApplicationAutomation.js';
 import { isUnconfirmedSubmission, submissionRefFor } from './assistedApplicationSubmissionGuard.js';
 import { runAutomationEffect } from './assistedApplicationAutomationEffects.js';
+import { chargeReleasable, closeUnsentCharge, declineHeldCharge, releaseHeldCharge } from './assistedApplicationSubmissionCharge.js';
 import { readRendererCheck } from './assistedApplicationRendererCheck.js';
+import { handleFieldMemoryView } from './assistedApplicationFieldMemoryView.js';
+import { buildSendStats, SEND_STATS_MAX_AGE_DAYS, SEND_STATS_WINDOWS_DAYS } from './assistedApplicationSendStats.js';
+import { handleDecisionStats } from './assistedApplicationDecisionStats.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
 import { MAX_CV_IMAGE_INPUT_BYTES, normalizeUploadedCvBuffer } from './lib/imageCvToPdf.js';
 import {
@@ -45,6 +49,8 @@ import {
   ASSISTED_APPLICATION_ADMIN_STATUS_SET,
   ASSISTED_APPLICATION_ORDER_ID_RE,
   hasAssistedApplicationConsent,
+  isAssistedApplicationOrderActive,
+  canStartAssistedApplicationWork,
 } from './assistedApplicationConstants.js';
 
 export { ASSISTED_APPLICATION_ADMIN_STATUSES };
@@ -224,10 +230,33 @@ function serializeOrder(doc, cvUrl) {
     layoutVariant: boundedString(data.layoutVariant, 80) || 'control',
     ...(boundedString(data.priceVariant, 80) ? { priceVariant: boundedString(data.priceVariant, 80) } : {}),
     paymentStatus: boundedString(data.paymentStatus, 40),
+    paymentOption: boundedString(data.paymentOption, 40) || null,
     amountTotal: amountFor(data),
     currency: boundedString(data.currency || 'eur', 12).toUpperCase(),
     paymentProvider: boundedString(data.paymentProvider || 'stripe', 40) || 'stripe',
     paidAt: timestampToIso(data.paidAt),
+    // «Paga dopo»: the panel sees why an order is waiting for, held from, or past its charge.
+    ...(data.paymentOption ? {
+      authorizedAt: timestampToIso(data.authorizedAt),
+      submissionCharge: {
+        status: boundedString(data.submissionCharge?.status, 40) || null,
+        attempt: Number(data.submissionCharge?.attempt) || 0,
+        reason: boundedString(data.submissionCharge?.reason, 80) || null,
+        lastError: boundedString(data.submissionCharge?.lastError, 80) || null,
+        dueAt: Number(data.submissionCharge?.dueAt) || null,
+        chargedAt: Number(data.submissionCharge?.chargedAt) || null,
+      },
+      // What the candidate accepted (the amount of the single charge) and what the owner may do about the charge.
+      authorizedAmountCents: Number.isSafeInteger(data.paymentAuthorization?.amountCents) ? data.paymentAuthorization.amountCents : null,
+      chargeReleasable: chargeReleasable(data),
+      // A payment taken twice: the owner refunds the second one (`refundDuplicate`), once.
+      duplicatePayment: data.duplicatePayment ? {
+        source: boundedString(data.duplicatePayment.source, 40) || null,
+        amountCents: Number.isSafeInteger(data.duplicatePayment.amountCents) ? data.duplicatePayment.amountCents : null,
+        refundable: Boolean(data.duplicatePayment.transactionId) && !data.duplicatePayment.refund,
+        refundStatus: boundedString(data.duplicatePayment.refund?.status, 20) || null,
+      } : null,
+    } : {}),
     applicantName: optionalString(data.applicantName, 200) || null,
     applicantEmail: optionalString(data.applicantEmail, 320) || null,
     applicantPhone: optionalString(data.applicantPhone, 80) || null,
@@ -273,7 +302,7 @@ const CANDIDATE_SUBMITTED_STATUSES = new Set([
 function candidatePageStateFor(order) {
   const submissionStatus = statusFor(order);
   if (CANDIDATE_SUBMITTED_STATUSES.has(submissionStatus)) return 'submitted';
-  if (order?.paymentStatus === 'paid') return 'paid';
+  if (isAssistedApplicationOrderActive(order)) return 'paid';
   if (order?.paymentStatus === 'failed' || order?.paymentStatus === 'refunded') return 'error';
   return 'pending';
 }
@@ -338,7 +367,7 @@ export async function handleListAssistedApplications(db, status = null, billingM
       if (data.billingMode !== billingMode) return false;
     } else if (data.billingMode === 'application_concierge') return false;
     const submissionStatus = statusFor(data);
-    const isPaidOrder = data.paymentStatus === 'paid';
+    const isPaidOrder = isAssistedApplicationOrderActive(data);
     const isRefundedOrder = submissionStatus === 'refunded' && data.paymentStatus === 'refunded';
     return (status ? submissionStatus === status : ASSISTED_APPLICATION_ADMIN_STATUSES.includes(submissionStatus))
       && (isPaidOrder || isRefundedOrder);
@@ -363,6 +392,57 @@ export async function handleListAssistedApplications(db, status = null, billingM
     console.error('[manageAssistedApplicationAdmin] renderer check not read', error instanceof Error ? error.message : String(error));
   }
   return { status: 200, body: { ok: true, orders, pdfRenderer } };
+}
+
+// The send statistics are the same for a few minutes: opening the panel must not read the orders again each time.
+const SEND_STATS_CACHE_MS = 5 * 60 * 1000;
+const SEND_STATS_MAX_ORDERS = 1000;
+const SEND_STATS_READ_CHUNK = 20;
+let sendStatsCache = null;
+
+/** For the tests: forget the cached statistics. */
+export function resetSendStatsCache() {
+  sendStatsCache = null;
+}
+
+/**
+ * GET ?view=sendStats → «Invii per portale»: sums over the active orders of the last 90 days
+ * (assistedApplicationSendStats.js), computed here and not in the browser. An order paid at checkout carries `paidAt`;
+ * a send-then-pay order only gets it when charged, so it is found by `authorizedAt` (card registered) with a second
+ * query and the two are joined by id. Only the orders that can count in the 30-day window have their flow and draft
+ * read. If either query hits the cap the result says `partial`; it is kept for a few minutes.
+ */
+export async function handleSendStats(db, { refresh = false, nowMs = Date.now() } = {}) {
+  if (!refresh && sendStatsCache && nowMs - sendStatsCache.at < SEND_STATS_CACHE_MS) {
+    return { status: 200, body: { ok: true, stats: sendStatsCache.stats, cached: true } };
+  }
+  const day = 24 * 60 * 60 * 1000;
+  const since = Timestamp.fromMillis(nowMs - SEND_STATS_MAX_AGE_DAYS * day);
+  const readSince = (field) => db.collection(ASSISTED_APPLICATIONS_COLLECTION)
+    .where(field, '>=', since).limit(SEND_STATS_MAX_ORDERS).get();
+  const [paidSnapshot, authorizedSnapshot] = await Promise.all([readSince('paidAt'), readSince('authorizedAt')]);
+  const partial = (paidSnapshot.docs || []).length >= SEND_STATS_MAX_ORDERS
+    || (authorizedSnapshot.docs || []).length >= SEND_STATS_MAX_ORDERS;
+  const byId = new Map();
+  for (const doc of [...(paidSnapshot.docs || []), ...(authorizedSnapshot.docs || [])]) byId.set(doc.id, doc);
+  const monthStart = nowMs - SEND_STATS_WINDOWS_DAYS.month * day;
+  const docs = [...byId.values()].filter((doc) => {
+    const data = doc.data() || {};
+    if (data.billingMode === 'application_concierge') return false;
+    if (!isAssistedApplicationOrderActive(data) && data.paymentStatus !== 'refunded') return false;
+    return Math.max(timestampMillis(data.paidAt), timestampMillis(data.authorizedAt), timestampMillis(data.submittedAt)) >= monthStart;
+  });
+  const orders = [];
+  for (let index = 0; index < docs.length; index += SEND_STATS_READ_CHUNK) {
+    const chunk = docs.slice(index, index + SEND_STATS_READ_CHUNK);
+    orders.push(...await Promise.all(chunk.map(async (doc) => {
+      const [flowSnapshot, draftSnapshot] = await Promise.all([flowRefFor(db, doc.id).get(), draftRefFor(db, doc.id).get()]);
+      return { order: doc.data() || {}, flow: flowSnapshot.exists ? flowSnapshot.data() || {} : null, draft: draftSnapshot.exists ? draftSnapshot.data() || {} : null };
+    })));
+  }
+  const stats = buildSendStats({ orders, nowMs, partial });
+  sendStatsCache = { at: nowMs, stats };
+  return { status: 200, body: { ok: true, stats, cached: false } };
 }
 
 /** Read only the candidate-facing order state for the owner preview. */
@@ -438,7 +518,7 @@ async function handleTransition(db, raw, adminEmail) {
       const current = snapshot.data() || {};
       automated = Boolean(current.automationState);
       const fromStatus = statusFor(current);
-      if (current.paymentStatus !== 'paid') {
+      if (!isAssistedApplicationOrderActive(current)) {
         throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
       }
       if (current.refundStatus === 'pending') {
@@ -642,6 +722,52 @@ async function markSumUpRefundRequestAccepted(orderRef, reservationId, transacti
  * Full payment refund of one order, used by the owner queue and by the
  * automated flow when the ad closes before sending (actor 'automation').
  */
+/**
+ * «Paga dopo»: the panel «refund» of an order whose card is registered and whose application has not gone out.
+ * Nothing was charged, so no money moves and nothing is written as refunded money (`paymentStatus` stays
+ * `authorized`, no refund id); the order closes the way a refunded one does (same status, same event), the
+ * charge is cancelled (`not_due`, card off) and the work cannot restart on it (`canStartAssistedApplicationWork`).
+ */
+async function closeAuthorizedOrderWithoutRefund(db, orderRef, orderId, order, raw, adminEmail) {
+  const notes = optionalString(raw.submissionNotes ?? raw.notes, 2000);
+  // The charge is cancelled first; one that may be running (or whose outcome is unknown) is never closed over.
+  const status = order.submissionCharge?.status;
+  if (status !== 'not_due') {
+    const closed = await closeUnsentCharge({ db, orderId, reason: 'refund_requested' });
+    if (!closed) throw new AssistedApplicationAdminError('charge_in_progress', 409);
+  }
+  const timestamp = FieldValue.serverTimestamp();
+  await db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(orderRef);
+    const current = snapshot.exists ? snapshot.data() || {} : null;
+    if (!current) throw new AssistedApplicationAdminError('order_not_found', 404);
+    if (current.submissionStatus === 'refunded') return;
+    if (current.submissionStatus === 'submitted' || current.paymentStatus !== 'authorized'
+      || current.submissionCharge?.status !== 'not_due') {
+      throw new AssistedApplicationAdminError('refund_state_changed', 409);
+    }
+    transaction.set(orderRef, {
+      submissionStatus: 'refunded',
+      refundStatus: 'completed',
+      refundedAt: timestamp,
+      statusChangedAt: timestamp,
+      updatedAt: timestamp,
+      // Why it closed, for the «non ti è stato addebitato nulla» e-mail (the order trigger sends it, once).
+      notChargedReason: boundedString(raw.closureReason, 60) || null,
+      ...(notes ? { submissionNotes: notes } : {}),
+    }, { merge: true });
+    transaction.set(orderRef.collection('events').doc(), buildAssistedApplicationEvent('refund_issued', {
+      actorEmail: adminEmail,
+      refundId: null,
+      moneyMoved: false,
+      fromStatus: statusFor(current),
+      toStatus: 'refunded',
+      ...(notes ? { submissionNotes: notes } : {}),
+    }));
+  });
+  return { status: 200, body: { ok: true, orderId, submissionStatus: 'refunded', nothingToRefund: true, paymentStatus: 'authorized' } };
+}
+
 export async function issueAssistedApplicationRefund(db, raw, adminEmail) {
   return handleRefund(db, raw, adminEmail);
 }
@@ -660,6 +786,11 @@ async function handleRefund(db, raw, adminEmail) {
   }
   if (order.paymentStatus === 'refunded' || order.submissionStatus === 'refunded') {
     return { status: 200, body: { ok: true, orderId, submissionStatus: 'refunded', alreadyRefunded: true } };
+  }
+  // «Paga dopo»: before the charge nothing was taken, so there is nothing to refund. The pending charge is
+  // cancelled (nothing will be charged, the card is switched off) and the caller is told in so many words.
+  if (order.paymentOption === 'on_submission' && order.paymentStatus === 'authorized' && order.submissionStatus !== 'submitted') {
+    return closeAuthorizedOrderWithoutRefund(db, orderRef, orderId, order, raw, adminEmail);
   }
   if (order.paymentStatus !== 'paid') {
     throw new AssistedApplicationAdminError('payment_not_refundable', 409);
@@ -930,7 +1061,7 @@ function assertReopenEligibility({ order, flow, draft, submission, orderId, mark
   }
   if (previous?.status === 'pending') throw new AssistedApplicationAdminError('reopen_in_progress', 409);
   if (order.billingMode === 'application_concierge') throw new AssistedApplicationAdminError('concierge_reopen_not_supported', 409);
-  if (order.paymentStatus !== 'paid') throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
+  if (!canStartAssistedApplicationWork(order)) throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
   if (order.submissionStatus !== 'withdrawn' || !order.withdrawnAt || flow?.state !== 'withdrawn') {
     throw new AssistedApplicationAdminError('reopen_unavailable', 409);
   }
@@ -1093,7 +1224,7 @@ async function handleOwnerCvUpload(db, raw, adminEmail) {
   const snapshot = await orderRef.get();
   if (!snapshot.exists) throw new AssistedApplicationAdminError('order_not_found', 404);
   const current = snapshot.data() || {};
-  if (current.paymentStatus !== 'paid') throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
+  if (!canStartAssistedApplicationWork(current)) throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
   if (!OWNER_UPLOAD_STATUSES.has(statusFor(current))) throw new AssistedApplicationAdminError('invalid_transition', 409);
   const bucket = getStorage().bucket(STORAGE_BUCKET);
   await bucket.file(key).save(buffer, { contentType: CV_CONTENT_TYPES[type], resumable: false });
@@ -1126,11 +1257,73 @@ async function handleOwnerCvUpload(db, raw, adminEmail) {
   return { status: 200, body: { ok: true, orderId, detectedType: type } };
 }
 
+const PAY_LATER_ERRORS = Object.freeze({
+  order_not_found: 404, not_pay_later: 409, not_submitted: 409, charge_not_held: 409, charge_not_releasable: 409,
+});
+
+/** «Addebita 5,99 €» / «Non addebitare»: the owner's answer on a held charge, idempotent, recorded in the order's events. */
+async function handleChargeDecision(db, raw, adminEmail, decision) {
+  const orderId = boundedString(raw.orderId, 200);
+  if (!orderId) throw new AssistedApplicationAdminError('invalid_input', 400);
+  const result = await (decision === 'release' ? releaseHeldCharge : declineHeldCharge)({ db, orderId, actorEmail: adminEmail });
+  if (!result.ok) throw new AssistedApplicationAdminError(result.error, PAY_LATER_ERRORS[result.error] || 409);
+  return { status: 200, body: { ok: true, orderId, ...(result.already ? { alreadyDecided: true } : {}), chargeDecision: decision } };
+}
+
+/**
+ * «Rimborsa»: the second payment of an order that was paid twice (the checkout next to the card charge). SumUp's
+ * refund has no idempotency key, so the request is written BEFORE it is sent and a request whose outcome is not
+ * known is never sent again from here: the owner looks at the provider.
+ */
+async function handleRefundDuplicate(db, raw, adminEmail) {
+  const orderId = boundedString(raw.orderId, 200);
+  if (!orderId) throw new AssistedApplicationAdminError('invalid_input', 400);
+  const orderRef = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
+  const reserved = await db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(orderRef);
+    if (!snapshot.exists) throw new AssistedApplicationAdminError('order_not_found', 404);
+    const duplicate = (snapshot.data() || {}).duplicatePayment;
+    if (!duplicate) throw new AssistedApplicationAdminError('no_duplicate_payment', 409);
+    if (duplicate.refund?.status === 'refunded') return { already: true };
+    if (duplicate.refund) throw new AssistedApplicationAdminError('refund_in_progress', 409);
+    const transactionId = boundedString(duplicate.transactionId, 200);
+    if (!transactionId) throw new AssistedApplicationAdminError('payment_reference_missing', 409);
+    transaction.set(orderRef, {
+      duplicatePayment: { refund: { status: 'requested', requestedAt: Date.now() } },
+      updatedAt: FieldValue.serverTimestamp(),
+    }, { merge: true });
+    return { transactionId, amountCents: duplicate.amountCents ?? null };
+  });
+  if (reserved.already) return { status: 200, body: { ok: true, orderId, alreadyRefunded: true } };
+  try {
+    await refundSumUpTransaction(reserved.transactionId);
+  } catch (error) {
+    // A refusal that is certain (4xx but 409/429) frees the request; anything else may have reached SumUp.
+    if (error instanceof SumUpApiError && error.status >= 400 && error.status < 500 && ![409, 429].includes(error.status)) {
+      await orderRef.set({ duplicatePayment: { refund: null } }, { merge: true });
+    }
+    console.error('[manageAssistedApplicationAdmin] duplicate payment refund failed', orderId);
+    return { status: 502, body: { ok: false, error: 'payment_refund_failed' } };
+  }
+  await db.runTransaction(async (transaction) => {
+    transaction.set(orderRef, {
+      duplicatePayment: { refund: { status: 'refunded', refundedAt: Date.now() } },
+      updatedAt: FieldValue.serverTimestamp(),
+    }, { merge: true });
+    transaction.set(orderRef.collection('events').doc(`duplicate-payment-refunded-${boundedString(reserved.transactionId, 60)}`.slice(0, 120)),
+      buildAssistedApplicationEvent('duplicate_payment_refunded', { actorEmail: adminEmail, amountCents: reserved.amountCents }));
+  });
+  return { status: 200, body: { ok: true, orderId, refundedDuplicate: true } };
+}
+
 async function handleMutate(db, req, adminEmail) {
   const raw = req.body && typeof req.body === 'object' ? req.body : {};
   const action = boundedString(raw.action, 80);
   if (action === 'candidateView') return handleCandidateView(db, raw);
   if (action === 'refund') return handleRefund(db, raw, adminEmail);
+  if (action === 'chargeRelease') return handleChargeDecision(db, raw, adminEmail, 'release');
+  if (action === 'chargeDecline') return handleChargeDecision(db, raw, adminEmail, 'decline');
+  if (action === 'refundDuplicate') return handleRefundDuplicate(db, raw, adminEmail);
   if (action === 'uploadCv') return handleOwnerCvUpload(db, raw, adminEmail);
   if (action === 'reopenAfterWithdrawal') return handleOwnerCvReplacementAfterWithdrawal(db, raw, adminEmail);
   if (AUTOMATION_ADMIN_ACTIONS.has(action)) {
@@ -1169,7 +1362,18 @@ export async function handleAssistedApplicationAdmin(req) {
   if (!auth.ok) return { status: auth.status, body: { ok: false, error: auth.error } };
 
   const db = getAdminDb();
+  // The runner's notes on the portals' controls (the failing-field queue): the panel and the fill extension read them here.
+  if (method === 'GET' && boundedString(Array.isArray(req.query?.view) ? req.query.view[0] : req.query?.view, 40) === 'fieldMemory') {
+    return await handleFieldMemoryView(db).catch((error) => transitionErrorResponse(error));
+  }
   try {
+    if (method === 'GET' && boundedString(Array.isArray(req.query?.view) ? req.query.view[0] : req.query?.view, 40) === 'sendStats') {
+      const refresh = String(Array.isArray(req.query?.refresh) ? req.query.refresh[0] : req.query?.refresh || '') === '1';
+      return await handleSendStats(db, { refresh });
+    }
+    if (method === 'GET' && boundedString(Array.isArray(req.query?.view) ? req.query.view[0] : req.query?.view, 40) === 'decisionStats') {
+      return await handleDecisionStats(db, { readSetting: getRemoteConfigValue });
+    }
     if (method === 'GET') return await handleListAssistedApplications(db, requestedStatus(req), requestedBillingMode(req));
     const result = await handleMutate(db, req, auth.email);
     if (result.status >= 200 && result.status < 300 && boundedString(req.body?.action, 80) !== 'candidateView') {

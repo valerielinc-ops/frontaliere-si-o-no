@@ -47,6 +47,7 @@ import {
 import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 import { extractJobPostingLd, jobPostingAddress } from './jsonld-jobposting.mjs';
 import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 
 const FEED_HOST = 'https://jobs.jobpublish.ch';
 const DETAIL_DELAY_MS = 250;
@@ -328,6 +329,16 @@ export function createJobpublishChParser(config) {
       const item = feed[i];
       if (isJobpublishSpontaneousPlaceholder(item)) {
         spontaneous += 1;
+        // Not a vacancy, but the employer's own channel: kept apart from the jobs.
+        recordSpontaneousChannel({
+          company: companyName,
+          companyKey,
+          title: item.title,
+          url: item.detail_url || item.application_url,
+          canton: defaultCanton,
+          location: defaultCity,
+          sourceCrawler: companyKey,
+        });
         continue;
       }
       const detailUrl = item.detail_url || '';

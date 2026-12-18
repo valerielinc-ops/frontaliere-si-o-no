@@ -263,7 +263,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://team.lidl.ch/fr/jobs/gerant-adjoint-gerante-adjointe-h-f-d-80-100-payerne-663191",
-    "firstSeenAt": "2026-10-05T21:57:26.712Z"
+    "firstSeenAt": "2026-10-05T21:57:26.712Z",
+    "previousSlugs": [
+      "gerant-adjoint-gerante-adjointe-m-w-d-80-100-lidl-svizzera-payerne"
+    ]
   },
   {
     "id": "company-yhp8b8",
@@ -17137,7 +17140,8 @@
       "employe-personnel-de-nettoyage-m-f-d-20-bellach-lidl-svizzera-bellach-7dddb641",
       "mitarbeiter-mitarbeiterin-reinigung-m-w-d-20-40-lidl-svizzera-luzern-8ac7cf85",
       "employee-cleaning-staff-m-f-d-20-bellach-lidl-svizzera-bellach",
-      "employe-personnel-de-nettoyage-m-f-d-20-bellach-lidl-svizzera-bellach"
+      "employe-personnel-de-nettoyage-m-f-d-20-bellach-lidl-svizzera-bellach",
+      "mitarbeiter-mitarbeiterin-reinigung-m-w-d-20-40-lidl-svizzera-luzern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -57315,7 +57319,11 @@
       "verkaufer-verkauferin-m-w-d-20-40-lidl-svizzera-sankt-gallen-9tnsdj",
       "vendeur-m-f-j-20-40-sankt-gallen-lidl-svizzera-sankt-gallen",
       "verkaufer-verkauferin-m-w-d-20-40-lidl-svizzera-sankt-gallen",
-      "venditore-m-f-d-20-40-sankt-gallen-lidl-svizzera-sankt-gallen"
+      "venditore-m-f-d-20-40-sankt-gallen-lidl-svizzera-sankt-gallen",
+      "addetto-addetta-alle-vendite-con-responsabilita-di-turno-m-f-d-60-80-san-gallo-lidl-svizzera-sankt-gallen",
+      "verkaufer-verkauferin-con-schichtverantwortung-m-w-d-60-80-lidl-svizzera-sankt-gallen-kdnx5j",
+      "verkaufer-verkauferin-mit-schichtverantwortung-m-w-d-60-80-lidl-svizzera-sankt-gallen-kdnx5j",
+      "vendeur-avec-responsabilite-de-quart-h-f-d-60-80-sankt-gallen-lidl-svizzera-sankt-gallen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -57325,20 +57333,28 @@
         "verkaufer-verkauferin-m-w-d-20-40-lidl-svizzera-sankt-gallen-9tnsdj",
         "vendeur-m-f-j-20-40-sankt-gallen-lidl-svizzera-sankt-gallen",
         "verkaufer-verkauferin-m-w-d-20-40-lidl-svizzera-sankt-gallen",
-        "venditore-m-f-d-20-40-sankt-gallen-lidl-svizzera-sankt-gallen"
+        "venditore-m-f-d-20-40-sankt-gallen-lidl-svizzera-sankt-gallen",
+        "addetto-addetta-alle-vendite-con-responsabilita-di-turno-m-f-d-60-80-san-gallo-lidl-svizzera-sankt-gallen",
+        "verkaufer-verkauferin-con-schichtverantwortung-m-w-d-60-80-lidl-svizzera-sankt-gallen-kdnx5j",
+        "verkaufer-verkauferin-mit-schichtverantwortung-m-w-d-60-80-lidl-svizzera-sankt-gallen-klc7tu",
+        "vendeur-avec-responsabilite-de-quart-m-f-d-60-80-sankt-gallen-lidl-svizzera-sankt-gallen"
       ],
       "en": [
         "verkaufer-verkauferin-mit-schichtverantwortung-m-w-d-60-80-lidl-svizzera-sankt-gallen-klc7tu",
         "seller-m-f-d-20-40-sankt-gallen-lidl-svizzera-sankt-gallen",
-        "verkaufer-verkauferin-m-w-d-20-40-lidl-svizzera-sankt-gallen-9tnsdj"
+        "verkaufer-verkauferin-m-w-d-20-40-lidl-svizzera-sankt-gallen-9tnsdj",
+        "verkaufer-verkauferin-mit-schichtverantwortung-m-w-d-60-80-lidl-svizzera-sankt-gallen-kdnx5j"
       ],
       "fr": [
         "verkaufer-verkauferin-mit-schichtverantwortung-m-w-d-60-80-lidl-svizzera-sankt-gallen-klc7tu",
         "vendeur-m-f-j-20-40-sankt-gallen-lidl-svizzera-sankt-gallen",
-        "verkaufer-verkauferin-m-w-d-20-40-lidl-svizzera-sankt-gallen-9tnsdj"
+        "verkaufer-verkauferin-m-w-d-20-40-lidl-svizzera-sankt-gallen-9tnsdj",
+        "vendeur-avec-responsabilite-de-quart-h-f-d-60-80-sankt-gallen-lidl-svizzera-sankt-gallen",
+        "verkaufer-verkauferin-mit-schichtverantwortung-m-w-d-60-80-lidl-svizzera-sankt-gallen-kdnx5j"
       ],
       "de": [
-        "verkaufer-verkauferin-m-w-d-20-40-lidl-svizzera-sankt-gallen-9tnsdj"
+        "verkaufer-verkauferin-m-w-d-20-40-lidl-svizzera-sankt-gallen-9tnsdj",
+        "verkaufer-verkauferin-mit-schichtverantwortung-m-w-d-60-80-lidl-svizzera-sankt-gallen-kdnx5j"
       ]
     },
     "postalCode": "9000",
@@ -57347,7 +57363,25 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-mit-schichtverantwortung-m-w-d-60-80-sankt-gallen-767301",
-    "firstSeenAt": "2026-11-21T21:46:55.736Z"
+    "firstSeenAt": "2026-11-21T21:46:55.736Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "addetto-addetta-alle-vendite-con-responsabilita-di-turno-m-f-d-60-80-san-gallo-lidl-svizzera-sankt-gallen": "SG",
+        "verkaufer-verkauferin-con-schichtverantwortung-m-w-d-60-80-lidl-svizzera-sankt-gallen-kdnx5j": "SG",
+        "verkaufer-verkauferin-mit-schichtverantwortung-m-w-d-60-80-lidl-svizzera-sankt-gallen-klc7tu": "SG",
+        "vendeur-avec-responsabilite-de-quart-m-f-d-60-80-sankt-gallen-lidl-svizzera-sankt-gallen": "SG"
+      },
+      "en": {
+        "verkaufer-verkauferin-mit-schichtverantwortung-m-w-d-60-80-lidl-svizzera-sankt-gallen-kdnx5j": "SG"
+      },
+      "de": {
+        "verkaufer-verkauferin-mit-schichtverantwortung-m-w-d-60-80-lidl-svizzera-sankt-gallen-kdnx5j": "SG"
+      },
+      "fr": {
+        "vendeur-avec-responsabilite-de-quart-h-f-d-60-80-sankt-gallen-lidl-svizzera-sankt-gallen": "SG",
+        "verkaufer-verkauferin-mit-schichtverantwortung-m-w-d-60-80-lidl-svizzera-sankt-gallen-kdnx5j": "SG"
+      }
+    }
   },
   {
     "slug": "allrounder-vendita-m-w-d-20-40-lidl-svizzera-bockten-8fiz88",

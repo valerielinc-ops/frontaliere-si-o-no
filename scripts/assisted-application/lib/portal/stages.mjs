@@ -6,6 +6,7 @@ import { brassRingActiveFields, brassRingPrivacyGateControl, sameBrassRingPostin
 import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenantAccountRoute, isWorkdayTenantUrl, sameWorkdayJobRoute, sameWorkdaySite, workdayCompletedApplicationRoute, workdayJobRoute } from './workday-route.mjs';
 import { POSTING_BINDING_STATUS, resolvePostingBinding, samePostingRouteAddress } from './posting-binding.mjs';
 import { CONFIRM_RE, NEXT_RE, REFUSED_RE, SUBMIT_RE } from './fill.mjs';
+import { providerReceiptCopy, providerSamePosting } from './ats-form-rules.mjs';
 
 // Match the complete route relative to the proved source directory, never a
 // suffix under an unknown parent such as ApplicationSave/ApplicationReview.
@@ -13,8 +14,8 @@ const REVIEW_PATH_RE = /^(?:application\/|application)?(?:review|preview|summary
 const PROFILE_CONTINUATION_RE = /(?:already submitted your personal information|(?:account|profile|personal information) (?:has been |was |is )?(?:created|saved|updated)).{0,300}(?:application|apply|review|continue)/i;
 const NOT_SUBMITTED_APPLICATION_RE = new RegExp([
   String.raw`\bapplication\b.{0,120}\b(?:(?:has|was|is)(?:\s+(?:not|n['’]t)|n['’]t)\s+(?:been\s+)?(?:submitted|sent|received|completed)|not\s+(?:yet\s+)?(?:submitted|sent|received|completed))\b`,
-  String.raw`\bbewerbung\b.{0,120}\b(?:nicht|noch nicht)\b.{0,60}\b(?:eingereicht|gesendet|übermittelt|abgeschickt|abgeschlossen)\b`,
-  String.raw`\bcandidatura\b.{0,120}\bnon\b.{0,60}\b(?:inviata|presentata|trasmessa|completata)\b`,
+  String.raw`\bbewerbung\b.{0,120}\b(?:nicht|noch nicht)\b.{0,60}\b(?:eingereicht|gesendet|übermittelt|abgeschickt|abgesendet|versendet|abgeschlossen)\b`,
+  String.raw`\b(?:candidatura|domanda)\b.{0,120}\bnon\b.{0,60}\b(?:inviata|inoltrata|presentata|trasmessa|completata)\b`,
   String.raw`\bcandidature\b.{0,120}\bn['’](?:a pas été|est pas)(?=$|[^\p{L}\p{N}]).{0,60}\b(?:envoyée|soumise|transmise|terminée)(?=$|[^\p{L}\p{N}])`,
 ].join('|'), 'iu');
 const INCOMPLETE_APPLICATION_RE = new RegExp([
@@ -56,6 +57,11 @@ const APPLICATION_DIVERSION_CONTROL_RE = /^(?:talent\s*pool|talentpool|introduce
 const APPLICATION_DIVERSION_URL_RE = /\/(?:introduce(?:your)?self|talent[-_]?pool|spontaneous[-_]?application|unsolicited[-_]?application|general[-_]?application|job[-_]?alert|jobabo|stellenalarm|initiativbewerbung|jobbenachrichtigung)(?:[/?#]|$)/iu;
 const APPLICATION_DIVERSION_WARNING_RE = /\b(?:not\s+an\s+application\s+for\s+a\s+specific\s+job|pas\s+une\s+candidature\s+pour\s+un\s+poste\s+sp[eé]cifique|keine\s+bewerbung\s+f[uü]r\s+eine\s+bestimmte\s+stelle|non\s+è\s+una\s+candidatura\s+per\s+una\s+posizione\s+specifica|unsolicited\s+application|spontaneous\s+application|general\s+application|candidature\s+(?:spontanée|spontanee|libre)|candidatura\s+(?:spontanea|libera)|initiativbewerbung|initiativ\s+bewerbung)\b/iu;
 const APPLICATION_NOT_SPECIFIC_WARNING_RE = /\b(?:not\s+an\s+application\s+for\s+a\s+specific\s+job|pas\s+une\s+candidature\s+pour\s+un\s+poste\s+sp[eé]cifique|keine\s+bewerbung\s+f[uü]r\s+eine\s+bestimmte\s+stelle|non\s+è\s+una\s+candidatura\s+per\s+una\s+posizione\s+specifica|unsolicited\s+application|spontaneous\s+application|general\s+application|candidature\s+(?:spontanée|spontanee|libre)|candidatura\s+(?:spontanea|libera)|initiativbewerbung|initiativ\s+bewerbung)\b/iu;
+// A spontaneous application (order.applicationKind) goes to the employer's talent pool or unsolicited-application
+// form, which every other order must refuse: only a job-alert signup stays a diversion for it.
+const JOB_ALERT_ALTERNATIVES = String.raw`create\s+(?:a\s+)?job\s*alerts?|job\s*alerts?|job[- ]?abo(?:\s+(?:erstellen|anlegen|cr[eé]er))?|stellenalarm|jobbenachrichtigung|alerte\s+(?:emploi|offre)|cr[eé]er\s+une\s+alerte(?:\s+(?:emploi|offre))?|creer\s+une\s+alerte(?:\s+(?:emploi|offre))?|avviso\s+(?:di\s+)?lavoro|crea\s+(?:un['’]?\s+)?avviso`;
+const JOB_ALERT_ONLY_RE = new RegExp(String.raw`^(?:${JOB_ALERT_ALTERNATIVES})\W*$`, 'iu');
+const JOB_ALERT_URL_RE = /\/(?:job[-_]?alerts?|jobabo|stellenalarm|jobbenachrichtigung)(?:[/?#]|$)/iu;
 const APPLICATION_GENERIC_HEADING_RE = /^(?:application|bewerbung|candidatura|candidature)\W*$/iu;
 const APPLICANT_IDENTITY_LABEL_RE = /^(?:e-?mail|first name|last name|nome|cognome|vorname|nachname)\b/i;
 const GRAVITY_FORMS_RECEIPT_RE = new RegExp([
@@ -353,8 +359,29 @@ export function isDesignatedGenericApplicationForm(snapshot = {}, designatedUrls
       .some((value) => POSITION_FIELD_RE.test(String(value || '').replace(/\s+/gu, ' ').trim())));
 }
 
+/** What stays a diversion for a spontaneous application: the page, its headings, its URL (and controls) naming a job alert. */
+function jobAlertOnlyHint(snapshot = {}, { controls = false } = {}) {
+  const clean = (value) => String(value || '').replace(/\s+/gu, ' ').trim();
+  const text = String(snapshot?.text || '');
+  const headings = [snapshot?.title, snapshot?.pageHeading, snapshot?.heading, snapshot?.h1,
+    ...(Array.isArray(snapshot?.pageHeadings) ? snapshot.pageHeadings : []),
+    ...text.split(/\r?\n/u).map((line) => line.match(/^\s*-\s+heading\s+["'](.+?)["']\s+\[level=1\](?:\s|$)/iu)?.[1] || '')]
+    .map(clean).filter(Boolean);
+  if (headings.some((heading) => JOB_ALERT_ONLY_RE.test(heading)) || JOB_ALERT_URL_RE.test(String(snapshot?.url || ''))) {
+    return 'talent_pool_or_job_alert';
+  }
+  if (controls) {
+    const labels = [...(snapshot?.buttons || []), ...(snapshot?.links || [])]
+      .filter((item) => !item?.formId && item?.chrome !== true)
+      .map((item) => clean(`${item?.text || ''} ${item?.label || ''} ${item?.ariaLabel || ''} ${item?.title || ''}`));
+    if (labels.some((label) => JOB_ALERT_ONLY_RE.test(label))) return 'talent_pool_or_job_alert';
+  }
+  return '';
+}
+
 /** Page-level evidence that the current destination is a talent pool, unsolicited application, or job alert. */
-export function applicationDestinationDiversionHint(snapshot = {}, { designatedUrls = [] } = {}) {
+export function applicationDestinationDiversionHint(snapshot = {}, { designatedUrls = [], spontaneous = false } = {}) {
+  if (spontaneous) return jobAlertOnlyHint(snapshot);
   if (designatedUrls.length && isDesignatedGenericApplicationForm(snapshot, designatedUrls)) return '';
   const title = String(snapshot?.title || '').replace(/\s+/gu, ' ').trim();
   const text = String(snapshot?.text || '');
@@ -388,7 +415,8 @@ export function applicationDestinationDiversionHint(snapshot = {}, { designatedU
 }
 
 /** A diversion cue for the navigation agent; it is never a submission stop by itself. */
-export function applicationDiversionHint(snapshot = {}, { designatedUrls = [] } = {}) {
+export function applicationDiversionHint(snapshot = {}, { designatedUrls = [], spontaneous = false } = {}) {
+  if (spontaneous) return jobAlertOnlyHint(snapshot, { controls: true });
   if (designatedUrls.length && isDesignatedGenericApplicationForm(snapshot, designatedUrls)) return '';
   const destinationHint = applicationDestinationDiversionHint(snapshot);
   if (destinationHint) return destinationHint;
@@ -565,7 +593,7 @@ export function applicationReceipt(snapshot, { url = snapshot?.url, applyUrl, su
       && samePostingKey
       && !actual.username && !actual.password && !actual.hash && !source.username && !source.password && !source.hash);
   }
-  if (!CONFIRM_RE.test(text)
+  if (!(CONFIRM_RE.test(text) || providerReceiptCopy(url, text))
     || PROFILE_CONTINUATION_RE.test(text) || incompleteApplication(text)
     || REVIEW_INSTRUCTIONS_RE.test(snapshot.text || '') || BEFORE_SEND_RE.test(snapshot.text || '')) return false;
   if ((snapshot.buttons || []).some(button => !button.chrome && SUBMIT_RE.test(button.text || ''))) return false;
@@ -582,7 +610,13 @@ export function applicationReceipt(snapshot, { url = snapshot?.url, applyUrl, su
   if (!actual || !source || !trustedPortalTransport(actual) || !trustedPortalTransport(source) || actual.origin !== source.origin) return false;
   const namespace = avaturePortalDirectory(submissionUrl || applyUrl, sourceProtocol);
   if (namespace && routeDirectory(actual.pathname) !== namespace) return false;
-  const samePostingKey = Boolean(actualJobKey && expectedJobKey && actualJobKey === expectedJobKey);
+  // The eight common ATSs carry their posting in the address in a way portalJobKey does not read (ats-form-rules.mjs).
+  // Only with the provider's own strict statement (the shared CONFIRM_RE also reads «once your application has been
+  // submitted» anywhere in a sentence) and with no form, error or invalid field left on the page.
+  const providerBound = providerSamePosting(url, submissionUrl || applyUrl) && providerReceiptCopy(url, text) !== ''
+    && !(snapshot.errors || []).length && !(snapshot.fields || []).some(field => field.invalid === true
+      || (!field.disabled && !field.chrome && !['hidden', 'submit', 'button', 'reset', 'image'].includes(String(field.inputType || '').toLowerCase())));
+  const samePostingKey = Boolean(actualJobKey && expectedJobKey && actualJobKey === expectedJobKey) || providerBound;
   // A handoff records the final form URL as an explicit binding even when the
   // ATS keeps its posting identity only in server-side session state. Without
   // that observed route, a repeated title on an arbitrary same-origin page is

@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import {
   answerMatchesQuestion,
@@ -181,9 +184,22 @@ describe('answer format assignment', () => {
 describe('loadJobIndex', () => {
   it('reaches the dataset instead of dying on a missing fs import', async () => {
     const { loadJobIndex } = await import('../scripts/lib/social-post-utils.mjs');
+    // a small fixture checkout, not the live corpus: the test is about the function reaching its data (every fs call
+    // it makes), and reading the whole live dataset took 37 s on the CI runner against a 15 s timeout
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-index-'));
+    const dir = path.join(root, 'data', 'jobs', 'by-crawler');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'azienda.json'), JSON.stringify({ jobs: [{ slug: 'operatore-a', slugByLocale: { en: 'operator-a' }, title: 'Operatore' }] }));
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    loadJobIndex();
+    const index = loadJobIndex({ root });
     expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('could not build the job index'));
+    expect([...index.keys()].sort()).toEqual(['operator-a', 'operatore-a']);
+    // and the assembled file wins when it exists
+    fs.writeFileSync(path.join(root, 'data', 'jobs.json'), JSON.stringify({ jobs: [{ slug: 'solo-assemblato' }] }));
+    expect([...loadJobIndex({ root }).keys()]).toEqual(['solo-assemblato']);
+    // no dataset at all: an empty index, never a throw
+    expect(loadJobIndex({ root: path.join(root, 'assente') }).size).toBe(0);
     warn.mockRestore();
+    fs.rmSync(root, { recursive: true, force: true });
   });
 });

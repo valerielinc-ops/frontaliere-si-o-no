@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "id": "article-2026-12-16",
+  "kind": "article",
+  "day": "2026-12-16",
+  "sourceUrl": "https://frontaliereticino.ch/articoli-frontaliere/netto-single-paga-ticino-2026/",
+  "sourceLabel": "frontaliereticino.ch · Busta paga svizzera 2026: guida per frontalieri single",
+  "scenes": [
+    {
+      "type": "hook",
+      "show": {
+        "kicker": "Assicurazione malattia",
+        "title": "Adulti: franchigia LAMal da CHF 300 a CHF 2500"
+      },
+      "say": "Adulti: franchigia LAMal da CHF 300 a CHF 2500."
+    },
+    {
+      "type": "number",
+      "say": "L'AD/AC vale 1.1% e ha un tetto di CHF 148200.",
+      "show": {
+        "label": "Tetto AD/AC",
+        "value": 148200,
+        "unit": "CHF",
+        "note": "Aliquota 1.1%"
+      }
+    },
+    {
+      "type": "date",
+      "say": "Il Nuovo Accordo Frontalieri è in vigore dal 1 gennaio 2024, non dal 2026.",
+      "show": {
+        "day": 1,
+        "month": "gennaio",
+        "year": 2024,
+        "label": "Nuovo Accordo Frontalieri"
+      }
+    },
+    {
+      "type": "percent",
+      "say": "AVS/AI/IPG è 5.3% per il dipendente. È una voce distinta dall'imposta alla fonte.",
+      "show": {
+        "value": 5.3,
+        "label": "AVS/AI/IPG dipendente"
+      }
+    },
+    {
+      "type": "follow",
+      "say": "Seguimi: trovi altri controlli utili per leggere la busta paga da single in Svizzera.",
+      "show": {
+        "text": "Controlli utili sulla busta paga svizzera"
+      }
+    },
+    {
+      "type": "document",
+      "say": "La trattenuta sul reddito da lavoro avviene in Svizzera. L'Italia evita la doppia imposizione col credito d'imposta nel quadro CE del 730.",
+      "show": {
+        "title": "Quadro CE del 730",
+        "lines": [
+          "Credito per l'imposta svizzera",
+          "Trattenuta sul lavoro in Svizzera"
+        ]
+      }
+    },
+    {
+      "type": "steps",
+      "say": "Se hai il permesso G, verifica il diritto d'opzione. Leggi la LAMal separatamente da AVS/AI/IPG, AD/AC, LAINF e LPP.",
+      "show": {
+        "title": "Controlla il cedolino",
+        "items": [
+          "Permesso G: verifica il diritto d'opzione",
+          "Leggi LAMal separatamente dai contributi"
+        ]
+      }
+    },
+    {
+      "type": "recap",
+      "say": "In breve: franchigia LAMal adulti da CHF 300 a CHF 2500. Contributi distinti, imposta sul reddito trattenuta in Svizzera.",
+      "show": {
+        "title": "In breve",
+        "rows": [
+          {
+            "badge": "LAMal",
+            "text": "Adulti: franchigia CHF 300 a CHF 2500"
+          },
+          {
+            "badge": "AD/AC",
+            "text": "Aliquota 1.1%, cap CHF 148200"
+          },
+          {
+            "badge": "Fisco",
+            "text": "Reddito da lavoro trattenuto in Svizzera"
+          }
+        ]
+      }
+    },
+    {
+      "type": "outro",
+      "say": "Hai verificato la tua LAMal? Leggi l'articolo completo sul sito, link in bio.",
+      "show": {
+        "question": "Hai verificato la tua LAMal?",
+        "cta": "Articolo completo: link in bio"
+      }
+    }
+  ],
+  "summary": "Busta paga svizzera 2026: regime fiscale, contributi e copertura LAMal da leggere separatamente."
+}

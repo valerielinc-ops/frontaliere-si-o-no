@@ -36,6 +36,7 @@ import {
   MAX_PHOTO_BYTES, PHOTO_TYPES, jpegIsWhole, photoAdvice, rebuildInPlaceDocx, rebuildTailoredCvPdf, supersededPhotoPdf, tailoredCvCarriesPhoto, tailoredCvChanges,
   tailoredCvDocumentFor,
 } from './assistedApplicationTailoredCvPdf.js';
+import { reviewQuestionGroup } from './assistedApplicationReviewGroups.js';
 import { CvCommitError, commitRebuild, deleteStored, rebuildCvToCommit, saveAnswersWithCv } from './assistedApplicationCvCommit.js';
 import { DOCX_CONTENT_TYPE, cvChoiceOf, cvToSend, inPlaceReady } from './assistedApplicationDocxInPlace.js';
 import { renderCvDocx, renderLetterDocx } from './assistedApplicationDocx.js';
@@ -46,12 +47,14 @@ import { candidateWithEdits, factSourcesNow, fieldView, formAnswersWithEdits, pl
 import { withRegisteredCandidateEmail } from './assistedApplicationDocumentIdentity.js';
 import { getReviewTokenSecret, verifyReviewToken } from './assistedApplicationReviewToken.js';
 import { talentPoolConsentActive } from './assistedApplicationRetention.js';
-import { answerConfirmationSnapshotsFor, answerOriginsForQuestions, loadRunnerAnswerContext, orderQuestionAnswerContext, resolveAnswerCommunicationLocale } from './assistedApplicationAnswerEvidence.js';
+import { answerConfirmationSnapshotsFor, answerOriginsForQuestions, candidateAnswerScope, loadRunnerAnswerContext, orderQuestionAnswerContext, resolveAnswerCommunicationLocale } from './assistedApplicationAnswerEvidence.js';
 import { answerContractRequiredDetails, normalizeAnswerCommunicationLocale } from './assistedApplicationAnswerConfirmation.js';
+import { answerMemoryProposals, loadAnswerMemory, rememberFreeAnswers } from './assistedApplicationAnswerMemory.js';
 import { answerRevision, answerRevisionsFor, answerRevisionText, candidateEditFlow, candidateEditSnapshot, candidateReviewFlow, candidateVisibleAnswers, sameCandidateEditSnapshot } from './assistedApplicationEditSnapshot.js';
 import { ORDER_QUESTION_ANSWER_EVIDENCE_VERSION } from './assistedApplicationCandidateEdits.js';
 import { followupRefFor } from './assistedApplicationFollowup.js';
 import { fitNoticeOf } from './assistedApplicationFitNotice.js';
+import { companyContactsFor } from './applicationContactsStore.js';
 import { answerMessage, validateAnswer } from './lib/answerRules.js';
 import { permitOmitted, permitStatusOf } from './lib/permitStatus.js';
 import { portalQuestionText, readablePortalQuestionText } from './lib/portalQuestionText.js';
@@ -403,7 +406,7 @@ export function sendReviewResponse(res, { status, body, file, noStore }) {
 }
 
 export function buildReviewPayload({ order, orderId = '', flow, draft, round, coverLetterUrl, tailoredCvUrl = null, inPlaceCvUrl = null, originalCvUrl = null, documentUrls = {}, keptDocuments = null, submission = {}, answerEvidence = [],
-  communicationLocale = order?.locale || 'it', editSnapshotSecret = '', nowMs = Date.now(), visibleAnswers = null }) {
+  communicationLocale = order?.locale || 'it', editSnapshotSecret = '', nowMs = Date.now(), visibleAnswers = null, answerMemory = null }) {
   const locale = normalizeAnswerCommunicationLocale(communicationLocale)
     || normalizeAnswerCommunicationLocale(order?.locale) || 'it';
   const current = Number(flow?.round) || 1;
@@ -423,8 +426,15 @@ export function buildReviewPayload({ order, orderId = '', flow, draft, round, co
   const visibleQuestions = askedQuestions;
   const answerOrigins = answerOriginsForQuestions({ questions: askedQuestions, answers, answerEvidence, flow: candidateFlow });
   const confirmationFlow = { ...candidateFlow, answerOrigins };
+  // The candidate's own earlier answer to the same general question (assistedApplicationAnswerMemory.js): a proposal
+  // already filled in and editable, with its origin; never for a question that has an answer, a CV proposal or a platform one.
+  const remembered = answerMemory
+    ? answerMemoryProposals({ memory: answerMemory, userId: order?.userId, questions: visibleQuestions, locale, order, draft, answers, nowMs })
+    : {};
   const questions = visibleQuestions.map((question) => {
     const view = { ...questionView(question, nowMs, draft?.factSources?.text || ''),
+      ...(remembered[question.id] && !defaults[question.id] && !String(question.suggestedAnswer ?? '').trim()
+        ? { suggestedAnswer: remembered[question.id].answer, answerFromMemory: { savedAt: remembered[question.id].savedAt } } : {}),
       ...(defaults[question.id] ? { answeredByPlatform: true, answerProvenance: platformAnswerProvenance(defaults[question.id]) } : {}),
       // An answer the CV gives (owner decisions 2026-11-10) is shown as the proposal it is, with the CV
       // passages it rests on; a plausible description has none of its own.
@@ -444,10 +454,19 @@ export function buildReviewPayload({ order, orderId = '', flow, draft, round, co
       ...(defaults[question.id] && !isCvAnswerDefault(defaults[question.id]) && !isDecisionAnswerDefault(defaults[question.id])
         && String(defaults[question.id].value ?? '').trim() && !String(question.suggestedAnswer ?? '').trim()
         ? { suggestedAnswer: defaults[question.id].value } : {}) };
-    if (question.id !== 'work_permit') return view;
+    // The group of the review page (assistedApplicationReviewGroups.js): from what the server holds, not from what the candidate types.
+    const hasShown = (value) => Array.isArray(value) ? value.length > 0 : String(value ?? '').trim() !== '';
+    const shown = String(answers[question.id] ?? '').trim() ? answers[question.id] : view.suggestedAnswer || view.suggested || '';
+    // An empty field is classified by the kind of question (no answer yet to read the rule on).
+    const portable = candidateAnswerScope(question, hasShown(shown) ? shown : undefined, nowMs) === 'candidate';
+    const grouped = { ...view, group: reviewQuestionGroup({ value: shown, portable,
+      byPlatform: Boolean(defaults[question.id] || view.suggestedAnswer || view.suggested) && !view.answerFromMemory,
+      remembered: Boolean(view.answerFromMemory) }),
+      ...(portable ? { savesToProfile: true } : {}) };
+    if (question.id !== 'work_permit') return grouped;
     const { options, value } = permitQuestionView(view.options, answers.work_permit);
     answers.work_permit = value;
-    return { ...view, options };
+    return { ...grouped, options };
   });
   const openRequired = questions.filter((question) => question.required
     && (!String(answers[question.id] ?? '').trim() || !requiredPortalConsentAffirmed(question, answers[question.id])));
@@ -1015,10 +1034,12 @@ export async function handleAssistedApplicationReview(req, deps) {
       ]);
       // One projection for what the page shows and for the revisions its save is compared with.
       const visibleAnswers = candidateVisibleAnswers({ orderId, order, flow, draft, runnerContext, nowMs });
+      const answerMemory = deps.answerMemory === true && draft?.questions?.length
+        ? await loadAnswerMemory({ db: deps.db, userId: order?.userId }) : null;
       const payload = buildReviewPayload({ order, orderId, flow: reviewFlow, draft, round, coverLetterUrl, tailoredCvUrl, inPlaceCvUrl, originalCvUrl, documentUrls, keptDocuments, submission,
         answerEvidence: runnerContext.answerEvidence,
         communicationLocale: normalizeAnswerCommunicationLocale(runnerContext.communicationLocale)
-          || normalizeAnswerCommunicationLocale(order?.locale) || 'it', editSnapshotSecret: authorization.reviewSecret, nowMs, visibleAnswers });
+          || normalizeAnswerCommunicationLocale(order?.locale) || 'it', editSnapshotSecret: authorization.reviewSecret, nowMs, visibleAnswers, answerMemory });
       return { status: 200, body: { ...payload,
         // What each shown answer is stored as now: the save tells a newer answer from another tab
         // apart from a technical write, which never touches these values.
@@ -1026,6 +1047,8 @@ export async function handleAssistedApplicationReview(req, deps) {
           ids: (payload.questions || []).map((question) => question.id), answers: visibleAnswers }),
         employerResponse: employerResponseView(employerResponse),
         employerResponseTimeline: employerResponseTimelineView(employerResponseTimeline),
+        // «Chi contattare in azienda»: people named on public pages, once the application is confirmed sent.
+        companyContacts: await companyContactsFor({ db: deps.db, orderId, order, state: flow?.state, readConfig: deps.readConfig }),
       } };
     }
     if (method !== 'POST') return { status: 405, body: { ok: false, error: 'method_not_allowed' } };
@@ -1201,6 +1224,14 @@ export async function handleAssistedApplicationReview(req, deps) {
         answerQuestionSnapshots: suppliedSnapshots, answerSnapshotQuestions: visibleQuestions, confirmedAnswerOrigins: confirmedOrigins,
         answerSuggestionDismissals, nowMs, answerActor: 'candidate', communicationLocale, requireAnswerContracts: deps.requireAnswerContracts === true,
         readAnswers: storedAnswers });
+      // A convenience, never a condition of the save: a failure here leaves the answers saved.
+      if (deps.answerMemory === true) {
+        try {
+          await rememberFreeAnswers({ db: deps.db, orderId, order, questions: visibleQuestions, answers, locale: communicationLocale, draft, nowMs });
+        } catch (error) {
+          console.warn('[assistedApplicationReview] answer memory not saved', orderId, String(error?.message || error).slice(0, 120));
+        }
+      }
     }
     const postalPacket = flow?.postalSubmission?.enabled === true
       ? postalPacketReadiness({ order, orderId, flow, draft })

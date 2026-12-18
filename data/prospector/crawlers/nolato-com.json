@@ -1,0 +1,25 @@
+{
+  "companyKey": "nolato-com",
+  "companyName": "Nolato Treff AG Degersheim",
+  "companyHost": "nolato.com",
+  "verifiedEmployerDomain": "nolato.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.nolato.com/careers/open-positions/nolato-contour/nolato-contour-job-application/"
+  ],
+  "detailTemplate": "/careers/working-at-nolato/usa/youth-advancement/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Nolato GW School of Tech",
+    "School of Tech graduates",
+    "Second School of Tech"
+  ],
+  "canton": "SG",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-17T12:40:58.602Z",
+  "candidateKey": "nolato-treff-degersheim@degersheim"
+}

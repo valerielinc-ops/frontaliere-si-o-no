@@ -1,0 +1,429 @@
+/**
+ * social-explainer-run.mjs — one run of the explainer pipeline.
+ *
+ * For each content of the day it: skips what is already published or queued
+ * (so the recovery pass is idempotent), writes and validates the script, has
+ * the video kit build the video ONCE, and — in `live` — uploads it and queues
+ * the same video on Instagram (Reel) and TikTok.
+ *
+ * Everything the run touches from outside (GA4, the corpus, the LLM, the kit,
+ * R2, the queue files, the alarm channel) arrives through `deps`, so the whole
+ * orchestration is tested with doubles; scripts/post-social-explainer.mjs wires
+ * the real ones.
+ *
+ * CADENCE — the same as the slide posters it replaces, on both platforms:
+ *   every day except Monday   article + job   (08:20 UTC)
+ *   Monday                    border + article (border 07:05 UTC, article 08:20)
+ * i.e. at most two posts a day per platform. The robot's own caps
+ * (scripts/social-robot/lib/cadence.mjs: 2 a day, one per run, windows 11:30 and
+ * 18:30 Zurich) are unchanged and still apply to what this queues.
+ */
+import path from 'node:path';
+
+import { buildArticleScript } from './social-explainer-script-article.mjs';
+import { buildJobScript, describeJob } from './social-explainer-script-job.mjs';
+import { buildBorderScript } from './social-explainer-script-border.mjs';
+import { validateScriptFacts } from './social-explainer-facts.mjs';
+import { VIDEO_LIMITS, validateScriptStructure } from './social-explainer-script.mjs';
+import { videoProblems, voiceProviderProblem } from './social-explainer-voice-guard.mjs';
+import {
+  EXPLAINER_VARIANT,
+  buildExplainerCaption,
+  buildExplainerLedgerEntries,
+  buildExplainerQueueEntry,
+  explainerTrace,
+  recentSourceIds,
+  slotStatus,
+} from './social-explainer-publish.mjs';
+import { SITE_URL } from './social-post-utils.mjs';
+
+export const CHANNELS = Object.freeze(['instagram', 'tiktok']);
+export const ALARM_TITLE = 'Robot social: video explainer non generato';
+export const JOB_VIDEO_SIZE = 5;
+
+/** ISO weekday of a YYYY-MM-DD date (1 = Monday … 7 = Sunday). */
+export function isoWeekday(iso) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return d.getUTCDay() === 0 ? 7 : d.getUTCDay();
+}
+
+/** `YYYY-MM-DD` + n days. */
+export function addDays(iso, n) {
+  return new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+}
+
+/**
+ * The contents of a run, in publishing order. `todayIso` is the run date (UTC).
+ * Monday: border + article. Any other day: article + job.
+ */
+export function plannedKinds({ todayIso, only = null }) {
+  const base = isoWeekday(todayIso) === 1 ? ['border', 'article'] : ['article', 'job'];
+  if (!only) return base;
+  const wanted = String(only).split(',').map((s) => s.trim()).filter(Boolean);
+  const unknown = wanted.filter((k) => !['article', 'job', 'border'].includes(k));
+  if (unknown.length) throw new Error(`--only sconosciuto: ${unknown.join(', ')} (ammessi: article, job, border)`);
+  return wanted;
+}
+
+/** Dedup union: both ledgers and both queues, for the same source kind. */
+function usedSources(deps, kind, now, day = null) {
+  return recentSourceIds({
+    ledgers: CHANNELS.map((c) => deps.ledger(c)),
+    queues: CHANNELS.map((c) => deps.queue(c)),
+    kind,
+    now,
+    exceptDay: day,
+  });
+}
+
+/** What a channel already has for this slot: [{channel, status}] and the channels left to fill. */
+export function slotStatuses(deps, { kind, slotDay }) {
+  const statuses = CHANNELS.map((channel) => ({
+    channel,
+    status: slotStatus({ ledger: deps.ledger(channel), queue: deps.queue(channel), kind, day: slotDay }),
+  }));
+  return { statuses, missing: statuses.filter((s) => !s.status).map((s) => s.channel) };
+}
+
+// ───────────────────────── script per kind ─────────────────────────
+
+async function scriptForArticle({ deps, day, todayIso, now, log }) {
+  const candidates = await deps.article.candidates(day);
+  if (!candidates?.length) throw new Error(`nessun dato GA4 per ${day}: nessun articolo candidato`);
+  const recent = usedSources(deps, 'article', now, day);
+  const result = await buildArticleScript({
+    candidates,
+    recent,
+    day,
+    // the run date: the writer and the reviewer are told it, and a past deadline told as current stops the article
+    today: todayIso,
+    fetchSource: deps.article.fetchSource,
+    generate: deps.article.generate,
+    verify: deps.article.verify,
+    prompt: deps.article.prompt,
+    // the day's ceiling of model calls (writer + reviewer); absent = the default of buildArticleScript
+    maxModelCalls: deps.article.maxModelCalls,
+    log,
+  });
+  const pick = result.pick;
+  return {
+    script: result.script,
+    attempts: result.attempts,
+    meaning: result.meaning,
+    sourceText: result.source.text,
+    allowedNumbers: [],
+    ledgerItems: [{ id: pick.slug, url: `${SITE_URL}${pick.path}/`, views: pick.views }],
+    lines: [],
+  };
+}
+
+async function scriptForJob({ deps, day, now, log }) {
+  const candidates = await deps.job.candidates(day);
+  if (!candidates?.length) throw new Error(`nessuna offerta candidata per ${day}`);
+  const recent = usedSources(deps, 'job', now, day);
+  const items = [];
+  let skipped = 0;
+  for (const pick of candidates) {
+    if (items.length >= JOB_VIDEO_SIZE) break;
+    if (recent.has(pick.slug)) { skipped += 1; continue; }
+    const described = describeJob(pick, deps.job.record(pick.slug));
+    if (described) items.push(described);
+  }
+  if (skipped) log(`↪️  job: saltate ${skipped} offerte già usate negli ultimi 30 giorni`);
+  if (items.length < 3) throw new Error(`servono almeno 3 offerte non ancora usate (trovate ${items.length})`);
+  const built = buildJobScript({ items, day, viewsSource: deps.job.viewsSource });
+  return {
+    script: built.script,
+    sourceText: built.factsSheet,
+    allowedNumbers: built.allowedNumbers,
+    ledgerItems: items.map((i) => ({ id: i.slug, url: `${SITE_URL}${i.path}/`, views: i.views })),
+    lines: items.slice(0, 5).map((i, n) => `${n + 1}. ${i.shownRole}${i.shownCompany ? ` — ${i.shownCompany}` : ''}`),
+  };
+}
+
+async function scriptForBorder({ deps, todayIso }) {
+  const week = await deps.border.week(todayIso);
+  const built = buildBorderScript(week);
+  return {
+    script: built.script,
+    sourceText: built.factsSheet,
+    allowedNumbers: built.allowedNumbers,
+    ledgerItems: [{ id: week.weekStart, url: `${SITE_URL}${week.pagePath(week.hourly[0].slug)}` }],
+    lines: built.rows.map((r, n) => `${n + 1}. ${week.displayName(r.slug).replace(/\s*\([^)]*\)/u, '')} — ${String(r.worst.hour).padStart(2, '0')}:00, ${r.worst.avg < 1 ? '< 1' : Math.round(r.worst.avg)} min`),
+  };
+}
+
+const SCRIPT_BUILDERS = Object.freeze({ article: scriptForArticle, job: scriptForJob, border: scriptForBorder });
+
+/** Deterministic scripts are checked here with the same blocking validator as the model's. */
+function checkScript(kind, built) {
+  if (kind === 'article') return { ok: true, errors: [] }; // already validated inside buildArticleScript
+  const structure = validateScriptStructure(built.script);
+  const facts = validateScriptFacts(built.script, built.sourceText, { allowedNumbers: built.allowedNumbers });
+  return { ok: structure.ok && facts.ok, errors: [...structure.errors, ...facts.errors] };
+}
+
+// ───────────────────────── one content, in three stages ─────────────────────────
+//
+//   prepare   slot status, recovery from a saved video, voice guard, the SCRIPT   (the article waits for the network)
+//   build     the kit makes the video                                              (Chrome, ffmpeg and the voice: CPU)
+//   deliver   upload, queue entries, record                                        (in the planned order)
+//
+// runExplainer overlaps them: the article's script is written while the video of another content is built, one kit
+// build at a time, and the contents are delivered in the planned order. runKind chains the three for one content.
+
+/** A stage that stops the content: the result the caller reports. */
+const stop = (result) => ({ stop: result });
+
+async function prepareKind({ kind, day, todayIso, live, deps, now, log }) {
+  const slotDay = kind === 'border' ? deps.border.weekStart(todayIso) : day;
+  const base = { kind, slotDay };
+  const { statuses, missing } = slotStatuses(deps, { kind, slotDay });
+  // A dry run builds regardless of the queue (it is only a proof); a live run
+  // never builds twice for a slot that both channels already have.
+  if (live && missing.length === 0) {
+    const why = statuses.map((s) => `${s.channel}: ${s.status === 'published' ? 'già pubblicato' : 'già in coda'}`).join(', ');
+    log(`ℹ️  ${kind}-${slotDay}: niente da fare (${why})`);
+    return stop({ ...base, status: 'skipped', reason: why });
+  }
+
+  // A slot that already has its video (queued or published on one platform, or built and not yet queued) is filled
+  // from THAT video: same url, same sha256, same script. A second build would be a different video and, for an
+  // article, possibly a different article.
+  const manifest = live ? deps.manifest?.load?.(kind, slotDay) : null;
+  const reusable = manifest ? Object.values(manifest.urls ?? {}).find((u) => u?.video && u?.cover) : null;
+  if (live && manifest && reusable) {
+    return { reuse: { base, kind, slotDay, manifest, reusable, missing, deps, now, log } };
+  }
+
+  // Level 1 of the voice guard: no real voice provider, nothing is built (not even the script: no model call is spent)
+  const voiceProblem = voiceProviderProblem({ provider: deps.voice?.provider, allowFixture: deps.voice?.allowFixture === true, live: deps.voice?.live === true || live });
+  if (voiceProblem) {
+    log(`✖ ${kind}-${slotDay}: ${voiceProblem}`);
+    return stop({ ...base, status: 'failed', reason: `voce: ${voiceProblem}`, errors: [voiceProblem] });
+  }
+
+  let built;
+  try {
+    built = await SCRIPT_BUILDERS[kind]({ deps, day, todayIso, now, log });
+  } catch (error) {
+    log(`✖ ${kind}-${slotDay}: copione non generato: ${error.message}`);
+    return stop({ ...base, status: 'failed', reason: `copione: ${error.message}`, errors: [error.message], attempts: error.attempts });
+  }
+  const verdict = checkScript(kind, built);
+  if (!verdict.ok) {
+    log(`✖ ${kind}-${slotDay}: copione non valido:\n   ${verdict.errors.join('\n   ')}`);
+    return stop({ ...base, status: 'failed', reason: 'copione non valido', errors: verdict.errors });
+  }
+  return { ctx: { base, kind, slotDay, built, missing, deps, live, now, log } };
+}
+
+async function buildKindVideo({ ctx, outRoot }) {
+  const { base, kind, slotDay, built, deps, log } = ctx;
+  const outDir = path.join(outRoot, `${kind}-${slotDay}`);
+  let video;
+  try {
+    const kit = await deps.loadKit();
+    const kitCheck = kit.validateExplainerScript?.(built.script);
+    if (kitCheck && kitCheck.ok === false) {
+      return stop({ ...base, status: 'failed', reason: 'il kit video rifiuta il copione', errors: kitCheck.errors });
+    }
+    // the kit reads the voice provider (SOCIAL_EXPLAINER_VOICE_PROVIDER) from the SAME environment the guard checked
+    video = await kit.buildExplainer(built.script, { outDir, synthesize: kit.synthesizeExplainerVoice, log, ...(deps.env ? { env: deps.env } : {}) });
+  } catch (error) {
+    log(`✖ ${kind}-${slotDay}: video non costruito: ${error.message}`);
+    return stop({ ...base, status: 'failed', reason: `video: ${error.message}`, errors: [error.message] });
+  }
+  // Level 2: whatever the kit returned, a video with a fixture voice, no passed re-transcription or no AI disclosure
+  // in the picture is never uploaded nor queued
+  const refused = videoProblems(video, { allowFixture: deps.voice?.allowFixture === true });
+  if (refused.length) {
+    const reason = `video senza voce verificata: ${refused.join('; ')}`;
+    log(`✖ ${kind}-${slotDay}: ${reason}`);
+    await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts, meaning: built.meaning });
+    return stop({ ...base, status: 'failed', reason, errors: refused });
+  }
+  // Every video also goes out as a story, which takes 60 s at most: with the story switch on, a longer video is a
+  // failure of the script (fix the cause), never a trimmed or silently skipped story.
+  const storyMode = deps.storyMode ?? 'off';
+  if (storyMode !== 'off' && video.durationMs > VIDEO_LIMITS.storyMaxSeconds * 1000) {
+    const reason = `video: dura ${(video.durationMs / 1000).toFixed(1)} s, oltre i ${VIDEO_LIMITS.storyMaxSeconds} s di una storia`;
+    log(`✖ ${kind}-${slotDay}: ${reason}`);
+    await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts, meaning: built.meaning });
+    return stop({ ...base, status: 'failed', reason, errors: [reason] });
+  }
+  await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts, meaning: built.meaning });
+  log(`🎬 ${kind}-${slotDay}: ${video.durationMs} ms, ${video.bytes} byte, voce ${video.voice?.id ?? video.voice ?? '?'}`);
+  return { video, outDir };
+}
+
+async function deliverKind({ ctx, video, outDir, now }) {
+  const { base, kind, slotDay, built, missing, deps, live, log } = ctx;
+  const storyMode = deps.storyMode ?? 'off';
+  if (!live) return { ...base, status: 'built', outDir, video, script: built.script };
+
+  const channels = [];
+  // how this video was made (kit, voice and direction, hook, outcome of the checks): null where the kit says nothing
+  const trace = explainerTrace({ video, script: built.script });
+  const record = {
+    version: 1,
+    kind,
+    slotDay,
+    builtAt: new Date(now).toISOString(),
+    script: built.script,
+    ledgerItems: built.ledgerItems,
+    lines: built.lines ?? [],
+    video: { bytes: video.bytes, sha256: video.sha256, durationMs: video.durationMs, width: video.width, height: video.height },
+    trace,
+    ...(storyMode !== 'off' ? { story: true } : {}),
+    aiDisclosureInVideo: trace.aiDisclosureInVideo,
+    // the verdicts of the meaning check (articles only): what the source says about every claim of the video
+    ...(built.meaning ? { meaning: built.meaning } : {}),
+    urls: {},
+  };
+  try {
+    const cover = await deps.toJpeg(video.coverPath);
+    for (const channel of missing) {
+      const keyPrefix = `${kind}-${slotDay}`;
+      const videoUrl = await deps.uploadVideo(video.videoPath, { channel, keyPrefix });
+      const coverUrl = await deps.uploadCover(cover, { channel, keyPrefix });
+      if (!videoUrl || !coverUrl) throw new Error(`upload su R2 non riuscito per ${channel}`);
+      // written before the queue entry: a failure from here on is recovered with this very video
+      record.urls[channel] = { video: videoUrl, cover: coverUrl };
+      deps.manifest?.save?.(record);
+      const ledgerEntries = buildExplainerLedgerEntries({ channel, kind, day: slotDay, items: built.ledgerItems, trace });
+      const caption = buildExplainerCaption({ channel, script: built.script, lines: built.lines });
+      const entry = buildExplainerQueueEntry({
+        channel,
+        kind,
+        day: slotDay,
+        caption,
+        coverUrl,
+        video: {
+          url: videoUrl, bytes: video.bytes, sha256: video.sha256, durationMs: video.durationMs, width: video.width, height: video.height,
+        },
+        ledgerEntries,
+        trace,
+        story: storyMode === 'live',
+        now,
+      });
+      deps.enqueue(channel, entry, now);
+      channels.push(channel);
+    }
+  } catch (error) {
+    log(`✖ ${kind}-${slotDay}: consegna in coda non riuscita: ${error.message}`);
+    return { ...base, status: 'failed', reason: `coda: ${error.message}`, errors: [error.message], channels };
+  }
+  log(`✅ ${kind}-${slotDay}: in coda su ${channels.join(' e ')} (${EXPLAINER_VARIANT})`);
+  return { ...base, status: 'queued', channels, outDir };
+}
+
+/** A stage that threw something nobody planned for: one failed content, never a stopped run. */
+const unexpected = (kind, slotDay, error, log) => {
+  log(`✖ ${kind}-${slotDay}: errore imprevisto: ${error?.message ?? error}`);
+  return { kind, slotDay, status: 'failed', reason: `imprevisto: ${error?.message ?? error}`, errors: [String(error?.message ?? error)] };
+};
+
+/**
+ * @returns {Promise<{ kind: string, slotDay: string, status: 'queued'|'built'|'skipped'|'failed',
+ *   reason?: string, channels?: string[], outDir?: string, errors?: string[], attempts?: object[] }>}
+ */
+export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = Date.now(), log = () => {} }) {
+  const prepared = await prepareKind({ kind, day, todayIso, live, deps, now, log });
+  if (prepared.stop) return prepared.stop;
+  if (prepared.reuse) return reuseVideo(prepared.reuse);
+  const built = await buildKindVideo({ ctx: prepared.ctx, outRoot });
+  if (built.stop) return built.stop;
+  return deliverKind({ ctx: prepared.ctx, video: built.video, outDir: built.outDir, now });
+}
+
+/** Fill the platforms that miss a slot from the video the slot already has. */
+async function reuseVideo({ base, kind, slotDay, manifest, reusable, missing, deps, now, log }) {
+  const channels = [];
+  try {
+    for (const channel of missing) {
+      const urls = manifest.urls[channel]?.video && manifest.urls[channel]?.cover ? manifest.urls[channel] : reusable;
+      const entry = buildExplainerQueueEntry({
+        channel,
+        kind,
+        day: slotDay,
+        caption: buildExplainerCaption({ channel, script: manifest.script, lines: manifest.lines }),
+        coverUrl: urls.cover,
+        video: { url: urls.video, ...manifest.video },
+        ledgerEntries: buildExplainerLedgerEntries({ channel, kind, day: slotDay, items: manifest.ledgerItems, trace: manifest.trace ?? null }),
+        trace: manifest.trace ?? null,
+        story: deps.storyMode === 'live',
+        now,
+      });
+      deps.enqueue(channel, entry, now);
+      channels.push(channel);
+    }
+  } catch (error) {
+    log(`✖ ${kind}-${slotDay}: consegna in coda non riuscita: ${error.message}`);
+    return { ...base, status: 'failed', reason: `coda: ${error.message}`, errors: [error.message], channels };
+  }
+  log(`♻️  ${kind}-${slotDay}: lo stesso video (${String(manifest.video.sha256).slice(0, 12)}) in coda su ${channels.join(' e ')}`);
+  return { ...base, status: 'queued', channels, reused: true, sha256: manifest.video.sha256 };
+}
+
+// ───────────────────────── the run ─────────────────────────
+
+/**
+ * @param {{ mode: 'off'|'dry'|'live', dryRun?: boolean, only?: string|null, day: string,
+ *   todayIso: string, outRoot: string, deps: object, now?: number, log?: Function }} opts
+ *   `day` is the GA4 report day (article/job); `todayIso` the run date (border week, Monday rule).
+ *
+ * The contents are PREPARED together (the article's script waits for the network and the model, the job's and the
+ * border's are instant), BUILT one at a time as soon as each script is ready (the kit takes the CPU: Chrome, ffmpeg
+ * and the voice), and DELIVERED in the planned order, so the queue order is the one of the cadence. An error in one
+ * content is that content's failure, never the run's.
+ */
+export async function runExplainer({ mode, dryRun = false, only = null, day, todayIso, outRoot, deps, now = Date.now(), log = console.log }) {
+  const live = mode === 'live' && !dryRun;
+  const kinds = plannedKinds({ todayIso, only });
+  log(`─── Explainer video — day ${day}, oggi ${todayIso}, contenuti: ${kinds.join(', ')} — ${live ? 'LIVE (in coda)' : 'prova, solo artifact'} ───`);
+  const slotOf = (kind) => (kind === 'border' ? deps.border.weekStart(todayIso) : day);
+
+  const prepared = kinds.map((kind) => prepareKind({ kind, day, todayIso, live, deps, now, log })
+    .catch((error) => stop(unexpected(kind, slotOf(kind), error, log))));
+
+  // one kit build at a time: the next waits for the previous, whoever is ready first goes first
+  let kitFree = Promise.resolve();
+  const built = kinds.map((kind, index) => prepared[index].then(async (stage) => {
+    if (stage.stop || stage.reuse) return stage;
+    const turn = kitFree;
+    let release;
+    kitFree = new Promise((resolve) => { release = resolve; });
+    await turn;
+    try {
+      const result = await buildKindVideo({ ctx: stage.ctx, outRoot });
+      return result.stop ? result : { ...stage, ...result };
+    } catch (error) {
+      return stop(unexpected(kind, stage.ctx.slotDay, error, log));
+    } finally {
+      release();
+    }
+  }));
+
+  const results = [];
+  for (let index = 0; index < kinds.length; index += 1) {
+    // eslint-disable-next-line no-await-in-loop -- delivered in the planned order
+    const stage = await built[index];
+    if (stage.stop) { results.push(stage.stop); continue; }
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      results.push(stage.reuse ? await reuseVideo(stage.reuse) : await deliverKind({ ctx: stage.ctx, video: stage.video, outDir: stage.outDir, now }));
+    } catch (error) {
+      results.push(unexpected(kinds[index], slotOf(kinds[index]), error, log));
+    }
+  }
+  const failed = results.filter((r) => r.status === 'failed');
+  if (live) {
+    if (failed.length) {
+      await deps.alarm?.raise?.({ title: ALARM_TITLE, results: failed });
+    } else {
+      await deps.alarm?.resolve?.({ title: ALARM_TITLE });
+    }
+  }
+  return { live, results, failed, ok: failed.length === 0 };
+}

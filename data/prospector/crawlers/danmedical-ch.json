@@ -1,0 +1,27 @@
+{
+  "companyKey": "danmedical-ch",
+  "companyName": "DanMedical GmbH",
+  "companyHost": "danmedical.ch",
+  "verifiedEmployerDomain": "danmedical.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.danmedical.ch/jobs/"
+  ],
+  "detailTemplate": "/job/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "Diplomierte Pflegefachperson",
+    "Fachperson Gesundheit EFZ",
+    "Ausbildung als Pflegefachperson HF",
+    "Diplomierte Pflegefachperson HF mit Schwerpunkt Psychiatrie",
+    "Dipl. Pflegefachperson für Nachtdienst"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-17T12:42:08.449Z",
+  "candidateKey": "danmedical@st-gallen"
+}

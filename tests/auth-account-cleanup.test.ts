@@ -392,6 +392,59 @@ describe('cleanupUserDataForDeletedAccount', () => {
     expect(db.store[`job_alert_subscribers/${oldEmail}/delivery_state/first_discovery`]).toBeUndefined();
   });
 
+  it('erases the private assisted-application fit verdicts, the postings pasted as links and their counters with the account', async () => {
+    const { cleanupUserDataForDeletedAccount } = await import(
+      '../functions/src/authAccountCleanup.js'
+    );
+    const db = seedDeletedUser({
+      [`assisted_application_fit_checks/${UID}`]: { userId: UID, count: 3 },
+      [`assisted_application_fit_checks/${UID}/verdicts/posting-1`]: { userId: UID, status: 'incompatible' },
+      [`assisted_application_fit_checks/${UID}/verdicts/posting-2`]: { userId: UID, status: 'compatible' },
+      [`assisted_application_fit_checks/${UID}/external_postings/ext-0123456789abcdef01234567`]: { userId: UID, jobTitle: 'Addetto logistica' },
+      'assisted_application_fit_checks/another-user/external_postings/ext-0123456789abcdef01234567': { userId: 'another-user', jobTitle: 'Altro' },
+      'assisted_application_fit_checks/another-user': { userId: 'another-user', count: 1 },
+      'assisted_application_fit_checks/another-user/verdicts/posting-1': { userId: 'another-user', status: 'compatible' },
+    });
+
+    await cleanupUserDataForDeletedAccount({ uid: UID, email: EMAIL }, db as never);
+
+    expect(Object.keys(db.store).filter((key) => key.includes(`assisted_application_fit_checks/${UID}`))).toEqual([]);
+    expect(db.store['assisted_application_fit_checks/another-user/verdicts/posting-1']).toBeDefined();
+    expect(db.store['assisted_application_fit_checks/another-user/external_postings/ext-0123456789abcdef01234567']).toBeDefined();
+  });
+
+  it('erases the saved-card secrets of the account after switching the card off, but not while a charge is still due', async () => {
+    const { cleanupUserDataForDeletedAccount } = await import('../functions/src/authAccountCleanup.js');
+    const db = seedDeletedUser({
+      'assisted_application_payment_secrets/order-ended': { userId: UID, customerId: 'fc_a', token: 'tok_a' },
+      'assisted_applications/order-ended': { userId: UID, paymentOption: 'on_submission', paymentStatus: 'paid', chargePending: false, submissionCharge: { status: 'succeeded' } },
+      'assisted_application_payment_secrets/order-due': { userId: UID, customerId: 'fc_b', token: 'tok_b' },
+      'assisted_applications/order-due': { userId: UID, paymentOption: 'on_submission', paymentStatus: 'authorized', chargePending: true, submissionCharge: { status: 'scheduled' } },
+      'assisted_application_payment_secrets/other-user': { userId: 'another-user', customerId: 'fc_c', token: 'tok_c' },
+    });
+    const sumup = { deactivateCard: vi.fn(async () => ({})) };
+
+    const result = await cleanupUserDataForDeletedAccount({ uid: UID, email: EMAIL }, db as never, { sumup } as never);
+
+    expect(sumup.deactivateCard).toHaveBeenCalledTimes(1);
+    expect(sumup.deactivateCard).toHaveBeenCalledWith({ customerId: 'fc_a', token: 'tok_a' });
+    expect(db.store['assisted_application_payment_secrets/order-ended']).toBeUndefined();
+    expect(db.store['assisted_application_payment_secrets/order-due']).toBeDefined();
+    expect(db.store['assisted_application_payment_secrets/other-user']).toBeDefined();
+    expect(result.paymentSecrets).toEqual({ erased: 1, kept: 1 });
+  });
+
+  it('retries the whole account cleanup when a saved card could not be switched off', async () => {
+    const { cleanupUserDataForDeletedAccount } = await import('../functions/src/authAccountCleanup.js');
+    const db = seedDeletedUser({
+      'assisted_application_payment_secrets/order-ended': { userId: UID, customerId: 'fc_a', token: 'tok_a' },
+      'assisted_applications/order-ended': { userId: UID, paymentOption: 'on_submission', paymentStatus: 'paid', chargePending: false },
+    });
+    const sumup = { deactivateCard: vi.fn(async () => { throw Object.assign(new Error('down'), { status: 503 }); }) };
+    await expect(cleanupUserDataForDeletedAccount({ uid: UID, email: EMAIL }, db as never, { sumup } as never)).rejects.toThrow('payment_card_still_on');
+    expect(db.store['assisted_application_payment_secrets/order-ended']).toBeDefined();
+  });
+
   it('still wipes saved jobs when the Auth user has no email', async () => {
     const { cleanupUserDataForDeletedAccount } = await import(
       '../functions/src/authAccountCleanup.js'

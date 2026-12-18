@@ -235,6 +235,33 @@ describe('store fresco letto dal piano', () => {
   });
 });
 
+describe('tutti i Workday giornalieri', () => {
+  it('i 38 membri Workday del registro sono dovuti ogni giorno alle 21:00Z (gruppo chiuso alle 22:00Z, 4 h o 8 h dopo l\'avvio, anche in backoff 429 con lo store)', async () => {
+    const { loadResidentialMembers } = await import('../scripts/residential/members.mjs');
+    const workday = (loadResidentialMembers() as Array<{ member: string; family?: string }>).filter((entry) => entry.family === 'workday').map((entry) => entry.member);
+    expect(workday).toHaveLength(38);
+    const { GROUP_IDS } = await import('../scripts/ci/crawler-group-launcher.mjs');
+    const wave = new Date('2026-12-18T21:00:00Z');
+    const tiers = JSON.parse(fs.readFileSync(new URL('../scripts/ci/crawler-wave-tiers.json', import.meta.url), 'utf8'));
+    const plans = GROUP_IDS.map((group: string) => ({ group, plan: loadGroupPlan(group) }));
+    for (const closedAt of ['2026-12-17T22:00:00Z', '2026-12-18T05:00:00Z']) {
+      const found = new Set<string>();
+      const due = new Set<string>();
+      for (const { group, plan } of plans) {
+        const health = { crawlers: Object.fromEntries(plan.members.map((member: { slug: string }) => [healthKeyOf(member), { _lastObservedJobs: 1, _lastObservedFreshnessAt: closedAt, status: 'broken', consecutiveEmptyRuns: 11 }])) };
+        const result = planGroup({ group, plan, health, tiersDoc: tiers, now: wave, storeFresh: (key: string) => workday.includes(key) });
+        for (const member of plan.members) if (workday.includes(healthKeyOf(member))) found.add(healthKeyOf(member));
+        for (const slug of result.due) {
+          const member = plan.members.find((candidate: { slug: string }) => candidate.slug === slug);
+          if (member && workday.includes(healthKeyOf(member))) due.add(healthKeyOf(member));
+        }
+      }
+      expect([...found].sort(), closedAt).toEqual([...workday].sort());
+      expect([...due].sort(), closedAt).toEqual([...workday].sort());
+    }
+  }, 120_000);
+});
+
 describe('membro dovuto alla prossima ondata (lato Mac)', () => {
   let dir: string;
   beforeEach(() => { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wave-due-test-')); });
@@ -271,8 +298,8 @@ describe('membro dovuto alla prossima ondata (lato Mac)', () => {
 
   it('accettazione: alle 19:30Z con ondata da schedule.json alle 21:00Z un membro che diventa dovuto alle 20:30Z e\' incluso', async () => {
     const now = new Date('2026-12-16T19:30:00Z');
-    // fascia da 24 h: dovuto da 20 h di eta'. Freschezza 00:30Z -> a 19:30Z ha 19 h (non dovuto), alle 20:30Z ha 20 h (dovuto)
-    const health = healthOf({ [KEY_A]: { ...broken(11), _lastObservedFreshnessAt: '2026-12-16T00:30:00.000Z' } });
+    // fascia da 24 h con slack 8 h: dovuto da 16 h di eta'. Freschezza 04:30Z -> a 19:30Z ha 15 h (non dovuto), alle 20:30Z ha 16 h (dovuto)
+    const health = healthOf({ [KEY_A]: { ...broken(11), _lastObservedFreshnessAt: '2026-12-16T04:30:00.000Z' } });
     const paths = setup(health);
     const result = await decideWaveDue({ member: KEY_A, now, loadMembers: members, ...paths });
     expect(result.wave).toBe('2026-12-16T21:00:00.000Z');
@@ -339,10 +366,10 @@ describe('store fresco per i membri della famiglia http', () => {
     expect([...fresh]).toEqual(['sito-http']);
   });
 
-  it('i tre membri http del registro stanno nei gruppi 10, 11 e 15 (slug del lanciatore, non nome della slice)', async () => {
+  it('i membri http del registro (sbb, stellentreff, stellenpartner e i tre hotelcareer) stanno nei gruppi 10, 11 e 15 (slug del lanciatore, non nome della slice)', async () => {
     const { loadResidentialMembers } = await import('../scripts/residential/members.mjs');
     const http = (loadResidentialMembers() as Array<{ member: string; family: string }>).filter((member) => member.family === 'http').map((member) => member.member);
-    expect(http.sort()).toEqual(['ffs-officine-ferrovie-federali', 'stellenpartner', 'stellentreff']);
+    expect(http.sort()).toEqual(['blatters-hotel', 'ffs-officine-ferrovie-federali', 'grace-la-margna', 'stellenpartner', 'stellentreff', 'vereinaklosters']);
     const slugs = (group: string) => loadGroupPlan(group).members.map((member: { slug: string }) => member.slug);
     expect(slugs('10')).toContain('stellentreff');
     expect(slugs('11')).toContain('stellenpartner');

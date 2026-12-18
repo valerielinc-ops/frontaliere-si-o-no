@@ -344,6 +344,22 @@ describe('Swiss runner offline', () => {
     });
   });
 
+  it('the hold keeps what the doctor of the last runner signal said, for the owner\'s panel', async () => {
+    const doctor = { ok: false, firstBlock: { id: 'egress', summary: 'uscita di rete in IT, serve CH' }, checkedAt: now - 5 * 60_000 };
+    const store = storeWith(submitting, {
+      [queuePath]: pending,
+      [`${LOCAL_RUNNERS_COLLECTION}/swiss-a`]: { runnerId: 'swiss-a', at: now - 1000, eligible: false, egressCountry: 'IT', reason: 'egress_not_swiss', doctor },
+    });
+    await runAutomationSweep({ db: store.db, runEffect: effectRunner(vi.fn()), nowMs: now } as any);
+    expect(store.read(flowPath)).toMatchObject({ heldBy: ['portal:swiss_runner_offline'], swissRunnerOffline: { reason: 'egress_not_swiss', doctor } });
+  });
+
+  it('a hold without a doctor summary stays as before', async () => {
+    const store = storeWith(submitting, { [queuePath]: pending });
+    await runAutomationSweep({ db: store.db, runEffect: effectRunner(vi.fn()), nowMs: now } as any);
+    expect(store.read(flowPath)?.swissRunnerOffline).not.toHaveProperty('doctor');
+  });
+
   it('no heartbeat, a non-Swiss exit, or an unavailable Swiss preflight holds the request with its reason', async () => {
     for (const [runner, reason] of [
       [null, 'heartbeat_missing'],
@@ -500,6 +516,22 @@ describe('local runner', () => {
     expect(runAgent).not.toHaveBeenCalled();
     expect(store.read(queuePath)?.status).toBe('pending');
     expect(store.read(`${LOCAL_RUNNERS_COLLECTION}/swiss-a`)).toMatchObject({ eligible: false, egressCountry: 'CH', reason: 'stale_code', codeAt });
+  });
+
+  it('the heartbeat carries the doctor summary, and only that (no fix command, no stray fields)', async () => {
+    const store = storeWith(submitting);
+    const doctor = { ok: false, firstBlock: { id: 'codex_login', summary: 'login Codex assente su questo Mac', fix: 'codex login', extra: 'x' }, checkedAt: now - 60_000, checks: [{ id: 'service' }] };
+    await runCycle({ db: store.db, runnerId: 'swiss-a', now: () => now, fetchImpl: okText('IT\n') as any, runAgent: vi.fn(), log: () => {}, doctor } as any);
+    const beat = store.read(`${LOCAL_RUNNERS_COLLECTION}/swiss-a`);
+    expect(beat?.doctor).toEqual({ ok: false, firstBlock: { id: 'codex_login', summary: 'login Codex assente su questo Mac' }, checkedAt: now - 60_000 });
+  });
+
+  it('a heartbeat without a doctor summary leaves the stored one alone', async () => {
+    const store = storeWith(submitting, {
+      [`${LOCAL_RUNNERS_COLLECTION}/swiss-a`]: { runnerId: 'swiss-a', at: now - 1000, doctor: { ok: true, firstBlock: null, checkedAt: now - 1000 } },
+    });
+    await runCycle({ db: store.db, runnerId: 'swiss-a', now: () => now, fetchImpl: okText('IT\n') as any, runAgent: vi.fn(), log: () => {} });
+    expect(store.read(`${LOCAL_RUNNERS_COLLECTION}/swiss-a`)?.doctor).toEqual({ ok: true, firstBlock: null, checkedAt: now - 1000 });
   });
 
   it('an unknown exit takes no work either', async () => {

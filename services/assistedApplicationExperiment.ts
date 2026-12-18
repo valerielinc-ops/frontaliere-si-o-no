@@ -182,6 +182,21 @@ export function useOfferwallPaidFallback(enabled = true): boolean {
   }, [enabled]);
   return active;
 }
+export const OFFERWALL_FIRST_UNIFIED_TRIGGER = 'offerwall_first_unified';
+
+/** Only the public Remote Config opt-in enables checkout within the board choice. */
+export function useAssistedApplicationBoardSingleScreen(): boolean {
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    getPublicConfigValue('ASSISTED_APPLICATION_BOARD_SINGLE_SCREEN')
+      .then((value) => { if (!cancelled) setActive(String(value ?? '').trim().toLowerCase() === 'on'); })
+      .catch(() => { if (!cancelled) setActive(false); });
+    return () => { cancelled = true; };
+  }, []);
+  return active;
+}
+
 export const ASSISTED_APPLICATION_VARIANTS = ['control', 'assisted_application', 'rewarded_ad'] as const;
 export type AssistedApplicationVariant = (typeof ASSISTED_APPLICATION_VARIANTS)[number];
 
@@ -257,6 +272,14 @@ export const ASSISTED_APPLICATION_EVENT_NAMES = [
   'checkout_resumed',
   'checkout_completed',
   'checkout_failed',
+  // Milliseconds from the open offer to the payment widget ready (`ready_ms`), of the checkout function alone
+  // (`function_ms`) and from the checkout start (`checkout_ms`).
+  'assisted_application_checkout_ready',
+  // «Paga subito» / «solo a candidatura inviata»: the choice shown, the option picked (`payment_option`), and the
+  // order confirmed through the option (card paid, or card registered).
+  'assisted_application_payment_options_shown',
+  'assisted_application_payment_option_selected',
+  'assisted_application_order_confirmed',
   'consent_confirmed',
   'cv_upload_started',
   'cv_upload_completed',
@@ -265,6 +288,12 @@ export const ASSISTED_APPLICATION_EVENT_NAMES = [
   'manual_submission_completed',
   'manual_submission_blocked',
   'refund_issued',
+  // «Incolla link»: the link pasted, the preview accepted or refused (`reason`), the page's payment step.
+  'paste_link_submitted',
+  'paste_link_preview_accepted',
+  'paste_link_preview_rejected',
+  // A link to the page was clicked; `placement` says from where (offer card, footer menu, concierge page, job list).
+  'paste_link_entry_clicked',
 ] as const;
 
 const ANONYMOUS_DISTINCT_ID_KEY = 'frontaliere_assisted_application_distinct_id';
@@ -703,6 +732,7 @@ export function trackAssistedApplicationEvent(
     Analytics.trackExperimentEvent(priceEventName, {
       experiment_id: ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID,
       variant: context.price_variant,
+      ...(typeof context.payment_option === 'string' ? { payment_option: context.payment_option } : {}),
     });
   }
 }

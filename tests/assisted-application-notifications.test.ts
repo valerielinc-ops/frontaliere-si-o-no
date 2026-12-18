@@ -41,9 +41,10 @@ const db = {
       doc: (id: string) => docRef(`${prefix}${id}`),
       where: (field: string, op: string, value: unknown) => ({
         async get() {
-          expect(op).toBe('==');
+          expect(['==', 'in']).toContain(op);
+          const matches = (actual: unknown) => (op === 'in' ? (value as unknown[]).includes(actual) : actual === value);
           const docs = Object.entries(store)
-            .filter(([id, data]) => data?.[field] === value && (prefix ? id.startsWith(prefix) : !id.startsWith('concierge/')))
+            .filter(([id, data]) => matches(data?.[field]) && (prefix ? id.startsWith(prefix) : !id.startsWith('concierge/')))
             .map(([id, data]) => ({ id: prefix ? id.slice(prefix.length) : id, data: () => data, ref: docRef(id) }));
           return { docs };
         },
@@ -571,6 +572,22 @@ describe('follow-up emails', () => {
     expect(payloads().map((payload) => payload.to[0])).toEqual(['valerie@frontaliereticino.ch', 'candidate@example.com']);
   });
 
+  it('reminds a card-registered on_submission order too, and never an order that is not active', async () => {
+    const sent = {
+      customer_intro: { status: 'sent', sentAt: new Date(NOW - 49 * HOUR) },
+      owner_new_order: { status: 'sent', sentAt: new Date(NOW - 49 * HOUR) },
+    };
+    store['order-1'] = paidOrder({
+      paymentStatus: 'authorized', paymentOption: 'on_submission', paidAt: new Date(NOW - 50 * HOUR), notifications: sent,
+    });
+    store['order-2'] = paidOrder({
+      paymentStatus: 'authorized', paidAt: new Date(NOW - 50 * HOUR), notifications: sent,
+    });
+    const summary = await runAssistedApplicationNotificationSweep({ db, nowMs: NOW });
+    expect(summary.reminders).toBe(1);
+    expect(payloads()).toHaveLength(1);
+  });
+
   it('does not remind once Valerie marked the materials as received', async () => {
     store['order-1'] = paidOrder({
       submissionStatus: 'in_progress',
@@ -665,6 +682,36 @@ describe('the «inviata» e-mail and the candidate’s documents', () => {
   const submitted = (extra: Doc = {}) => paidOrder({ submissionStatus: 'submitted', submittedAt: new Date('2026-10-01T09:00:00Z'), ...extra });
   const whatsapp = (extra: Doc = {}) => submitted({ submissionChannel: 'whatsapp', whatsappApplyUrl: LINK, ...extra });
   const steps = (text: string) => text.split('\n').filter((line) => /^\d\. /.test(line));
+
+  it('names «Chi contattare in azienda» in the «inviata» e-mail only when the page shows it, in every language, and never waits for it', () => {
+    const word: Record<string, string> = { it: 'persone da contattare in azienda', en: 'people you could contact at the company', de: 'Personen im Unternehmen', fr: 'personnes à contacter dans l’entreprise' };
+    const pages: Record<string, string> = { it: '/cerca-lavoro-ticino/', en: '/en/find-jobs-ticino/', de: '/de/jobs-im-tessin/', fr: '/fr/trouver-emploi-tessin/' };
+    for (const locale of ['it', 'en', 'de', 'fr']) {
+      const order = submitted({ orderPageUrl: `https://frontaliereticino.ch${pages[locale]}?assisted_application_order_id=order-1` });
+      const plain = buildCustomerEmail('submitted', order, 'order-1', { nowMs: NOW, reviewUrl: REVIEW_URL });
+      const named = buildCustomerEmail('submitted', order, 'order-1', { nowMs: NOW, reviewUrl: REVIEW_URL, contacts: true });
+      expect(plain.text, locale).not.toContain(word[locale]);
+      expect(named.text, locale).toContain(word[locale]);
+      expect(named.subject).toBe(plain.subject);
+      // Names nobody: the e-mail leaves before the search, and carries no person.
+      expect(named.text).not.toMatch(/Bellavista/);
+    }
+    // Without the page link there is nowhere to point to.
+    expect(buildCustomerEmail('submitted', submitted(), 'order-1', { nowMs: NOW, contacts: true }).text).not.toContain('persone da contattare');
+  });
+
+  it('sends the «inviata» e-mail with no contacts saved yet: the search comes after it', async () => {
+    store['order-1'] = submitted({ automationState: 'submitted', cvUploadedAt: new Date(NOW - 10 * DAY) });
+    store['order-1/automation/flow'] = { state: 'submitted', round: 1 };
+    const contactsOn = vi.fn(async () => true);
+    const reviewSecret = async () => 'contacts-test-secret-0123456789abcdef0123456789';
+    const result = await handleAssistedApplicationOrderWritten(paidOrder({ submissionStatus: 'in_progress' }), store['order-1'], 'order-1', { db, nowMs: NOW, contactsOn, reviewSecret });
+    expect(result.ok).toBe(true);
+    expect(contactsOn).toHaveBeenCalledTimes(1);
+    expect(store['order-1'].notifications.customer_submitted).toMatchObject({ status: 'sent' });
+    expect(payloads().at(-1).text).toContain('persone da contattare in azienda');
+    expect(Object.keys(store).filter((key) => key.includes('contacts'))).toEqual([]);
+  });
 
   it('adds one button to the review page; the WhatsApp variant adds one sentence and sends the candidate to the CV they choose there', () => {
     const plain = buildCustomerEmail('submitted', submitted(), 'order-1', { nowMs: NOW });

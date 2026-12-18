@@ -96,6 +96,10 @@ export interface ReviewQuestion {
   type: 'text' | 'yes_no' | 'choice' | 'number' | 'date';
   options: string[];
   required: boolean;
+  /** The group of the review page (assistedApplicationReviewGroups.js): decided by the server from what it holds. */
+  group?: 'only_you' | 'all' | 'prepared';
+  /** The answer is kept in the candidate's profile and offered again on their next applications. */
+  savesToProfile?: boolean;
   /** Earliest accepted date (YYYY-MM-DD) for a start-date question, else null. */
   minDate?: string | null;
   /** Proposed start date shown in the empty field (saved only by the candidate). */
@@ -103,6 +107,8 @@ export interface ReviewQuestion {
   /** Optional answer draft with CV passages selected by the generator; never saved until the candidate saves it. */
   suggestedAnswer?: string | null;
   answerEvidence?: string[];
+  /** The proposal is the candidate's own answer to the same general question on an earlier application (savedAt: ms). */
+  answerFromMemory?: { savedAt: number };
   /** One fact the CV does not contain and the candidate can add to complete the draft. */
   answerMissingDetail?: string | null;
   /** The rule checked as the candidate types (functions/src/lib/answerRules.js). */
@@ -174,6 +180,20 @@ export interface ReviewKeptDocuments {
   whatsapp: boolean;
   files: ReviewKeptDocument[];
 }
+
+/** A person named on a public page «Chi contattare in azienda»: no address, no phone, the page that names them. */
+export interface ReviewCompanyContact {
+  name: string;
+  role: string;
+  sourceUrl: string;
+  sourceTitle: string;
+  verifiedAt: number;
+  /** A message the candidate may copy; empty when none passed the fact gate. */
+  message: string;
+}
+
+/** `searching`: the search is running; `done`: the people found, possibly none. Absent when the page shows nothing. */
+export type ReviewCompanyContacts = { status: 'searching' } | { status: 'done'; contacts: ReviewCompanyContact[]; searchedAt: number | null };
 
 export interface ReviewPayload {
   ok: true;
@@ -266,6 +286,8 @@ export interface ReviewPayload {
   word?: { letter: boolean; cv: boolean };
   /** After the sending: the files that left, or the letter and the CV prepared (older order, WhatsApp). */
   keptDocuments?: ReviewKeptDocuments | null;
+  /** After the sending: people to contact at the employer (applicationContactsStore.js), or null. */
+  companyContacts?: ReviewCompanyContacts | null;
   ats: { original: ReviewAtsView | null; tailored: ReviewAtsView | null } | null;
   can: { approve: boolean; reject: boolean; withdraw?: boolean; answer: boolean; confirmSubmitted: boolean; chooseCv?: boolean; edit?: boolean; uploadDocuments?: boolean; uploadPhoto?: boolean; reviewCvLines?: boolean };
 }

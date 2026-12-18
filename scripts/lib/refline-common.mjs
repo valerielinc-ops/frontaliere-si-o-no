@@ -56,6 +56,7 @@ import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import {
   decodeEntities,
   detectHealthcareCategory,
@@ -96,7 +97,7 @@ function normalize(s = '') {
  * The `workplace` value comes from `<div class="item workName">` (Pigna-style)
  * when present, otherwise an empty string.
  */
-export function parseReflineAnchorListing(html = '', { listingHost, tenant } = {}) {
+export function parseReflineAnchorListing(html = '', { listingHost, tenant, onSpontaneous } = {}) {
   if (!html) return [];
   const out = [];
   const seen = new Set();
@@ -119,7 +120,11 @@ export function parseReflineAnchorListing(html = '', { listingHost, tenant } = {
     const title = normalizeSpace(stripHtml(decodeEntities(m[4])));
     if (!title || title.length < 3) continue;
     if (seen.has(posId)) continue;
-    if (/apply-spontaneous|spontan|spontaneous/.test(url)) continue;
+    if (/apply-spontaneous|spontan|spontaneous/.test(url)) {
+      // Dropped from the vacancies as before; the caller may keep it as a channel.
+      if (typeof onSpontaneous === 'function') onSpontaneous({ url, title });
+      continue;
+    }
     seen.add(posId);
 
     // Sniff a nearby workName / workplace hint (Pigna template)
@@ -527,7 +532,19 @@ export function createReflineParser(config) {
       return [];
     }
 
-    const listings = parseReflineListing(listingHtml, { listingHost, tenant: tenantStr });
+    const listings = parseReflineListing(listingHtml, {
+      listingHost,
+      tenant: tenantStr,
+      onSpontaneous: ({ url, title }) => recordSpontaneousChannel({
+        company: companyName,
+        companyKey,
+        title,
+        url,
+        canton: defaultCanton,
+        location: defaultCity,
+        sourceCrawler: companyKey,
+      }),
+    });
     console.log(`  📋 Found ${listings.length} positions on Refline listing\n`);
     // Preserve a parser-stamped authoritative zero. Returning a fresh `[]`
     // here would discard the source proof and turn an explicit no-results page

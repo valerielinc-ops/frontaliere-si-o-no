@@ -816,16 +816,14 @@
     "slugByLocale": {
       "it": "autista-postauto-postauto-ag-brig",
       "en": "postauto-driver-postauto-ag-brig",
-      "de": "postauto-fahrer-in-postauto-brig",
+      "de": "postauto-fahrer-in-postauto-brig-357c83db",
       "fr": "conducteur-rice-postauto-postauto-ag-brig"
     },
     "sector": "Trasporti pubblici / Autobus",
     "expiredAt": "2026-11-19T10:09:39.195Z",
-    "previousSlugs": [
-      "postauto-fahrer-in-postauto-brig"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "postauto-fahrer-in-postauto-brig-357c83db",
         "postauto-fahrer-in-postauto-brig"
       ],
       "en": [
@@ -833,6 +831,9 @@
       ],
       "fr": [
         "postauto-fahrer-in-postauto-brig"
+      ],
+      "de": [
+        "postauto-fahrer-in-postauto-brig-357c83db"
       ]
     },
     "postalCode": "3900",
@@ -846,15 +847,21 @@
     "canton": "VS",
     "previousSlugCantonByLocale": {
       "it": {
-        "postauto-fahrer-in-postauto-brig": "VS"
+        "postauto-fahrer-in-postauto-brig-357c83db": "VS"
       },
       "en": {
         "postauto-fahrer-in-postauto-brig": "VS"
       },
       "fr": {
         "postauto-fahrer-in-postauto-brig": "VS"
+      },
+      "de": {
+        "postauto-fahrer-in-postauto-brig-357c83db": "VS"
       }
-    }
+    },
+    "previousSlugs": [
+      "postauto-fahrer-in-postauto-brig"
+    ]
   },
   {
     "slug": "postauto-autista-postauto-ag-einsiedeln",
@@ -1145,6 +1152,7 @@
       ],
       "en": [
         "postauto-fahrer-in-postauto-uznach-73222946",
+        "postauto-driver-postauto-ag-uznach-1aa8271f",
         "postauto-driver-postauto-ag-uznach"
       ],
       "fr": [
@@ -1781,6 +1789,7 @@
       ],
       "en": [
         "postauto-fahrer-in-postauto-schiers",
+        "postauto-driver-postauto-ag-schiers-8cad46e8",
         "postauto-driver-postauto-ag-schiers"
       ],
       "fr": [

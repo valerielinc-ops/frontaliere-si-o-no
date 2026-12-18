@@ -12,20 +12,20 @@
       "listingType": "auction",
       "vehicleType": "car",
       "auctionStatus": "closed",
-      "currentBidChf": 700,
+      "currentBidChf": 720,
       "startingPriceChf": 500,
-      "bidCount": 3,
+      "bidCount": 4,
       "minimumIncrementChf": 20,
       "endsAt": "2026-12-09T18:30:00.000Z",
       "closedAt": "2026-12-09T18:30:00.000Z",
       "officialAuctionUrl": "https://egov.stva.sg.ch/ecari-auction/ui/app/init",
       "officialDetailUrl": "https://egov.stva.sg.ch/ecari-auction/ui/app/details/app?id=6756",
-      "sourceFetchedAt": "2026-12-09T03:49:58.938Z",
-      "lastVerifiedAt": "2026-12-09T03:49:58.938Z",
+      "sourceFetchedAt": "2026-12-09T17:47:06.847Z",
+      "lastVerifiedAt": "2026-12-09T17:47:06.847Z",
       "firstSeenAt": "2026-12-03T07:17:51.743Z",
-      "lastSeenAt": "2026-12-09T03:49:58.938Z",
+      "lastSeenAt": "2026-12-09T17:47:06.847Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "ec3153b1c608"
+      "rawSnapshotHash": "2fa2f0ac2e7f"
     }
   ]
 }

@@ -14,6 +14,8 @@ import { sentSummaryIt } from '@/services/assistedApplicationSentRecord';
 import { normalizeExternalJobDetailUrl } from '@/services/jobApplicationDestination';
 import { useAdminConfirm } from '@/components/admin/ui/AdminConfirmDialog';
 import { isCaptchaPortalHold, portalRetryDueAt } from '../../functions/src/assistedApplicationPortalRetryPolicy.js';
+import { isAssistedApplicationOrderActive } from '../../functions/src/assistedApplicationConstants.js';
+import { sendWaitLabel } from '../../functions/src/assistedApplicationSendWait.js';
 
 /**
  * Owner view of the automated assisted application for one order: flow
@@ -174,6 +176,12 @@ const EMPTY_POSTAL_SUBMISSION: PostalSubmissionView = {
 // Keep aligned with MAX_REQUIRED_DOCUMENTS in functions/src/assistedApplicationExtraDocuments.js.
 const MAX_REQUESTED_DOCUMENTS = 16;
 const EMPTY_REQUESTED_DOCUMENTS: AutomationRequestedDocumentView[] = [];
+
+/** What the runner's doctor last reported, in one line for the owner. */
+export function swissRunnerDoctorLine(doctor: { ok: boolean; firstBlock: { id: string; summary: string } | null }): string {
+  if (doctor.firstBlock) return `${doctor.firstBlock.summary} (${doctor.firstBlock.id})`;
+  return 'nessun blocco al controllo: il Mac del runner non ha segnalato nulla di rotto';
+}
 
 export function heldLabel(reason: string): string {
   if (reason.startsWith('question:')) return `domanda aperta: ${reason.slice(9)}`;
@@ -521,7 +529,7 @@ export default function AssistedApplicationAutomationPanel({
   const repairingFacts = (flow?.heldBy || []).some((held) => ['fact_check', 'fact_check_not_acknowledged'].includes(held));
   // Not blocking: words echoed from the posting, filler phrases, a letter out of 150-380 words.
   const advisories = draft?.factCheck?.advisories || [];
-  const canUpload = order.paymentStatus === 'paid' && ['awaiting_upload', 'ready_for_manual_submission', 'in_progress', 'blocked'].includes(order.submissionStatus);
+  const canUpload = isAssistedApplicationOrderActive(order) && ['awaiting_upload', 'ready_for_manual_submission', 'in_progress', 'blocked'].includes(order.submissionStatus);
 
   return (
     <details className="mt-4 rounded-stripe border border-edge bg-surface-alt p-4">
@@ -549,6 +557,22 @@ export default function AssistedApplicationAutomationPanel({
           <div><dt className="font-semibold uppercase tracking-wide text-muted">Fermo per</dt><dd>{flow.heldBy.length ? flow.heldBy.map(heldLabel).join(', ') : '—'}</dd></div>
           <div><dt className="font-semibold uppercase tracking-wide text-muted">Ultimo run</dt><dd>{flow.dispatch ? `${flow.dispatch.mode} · ${formatMs(flow.dispatch.requestedAt)} · tentativi ${flow.dispatch.attempts}` : '—'}</dd></div>
         </dl>
+      )}
+
+      {flow?.sendWait && sendWaitLabel(flow.sendWait) && (
+        <p className="rounded-stripe border border-edge bg-surface p-3 text-xs text-body" data-testid="send-wait">
+          <span className="font-semibold text-strong">{sendWaitLabel(flow.sendWait)}.</span>
+          <span className="block text-muted">Nessun tentativo usato e nessun avviso: riparte da solo.</span>
+        </p>
+      )}
+
+      {flow?.heldBy.includes('portal:swiss_runner_offline') && flow.swissRunnerOffline?.doctor && (
+        <p className="rounded-stripe border border-warning-border bg-warning-subtle/50 p-3 text-xs text-body" data-testid="swiss-runner-doctor">
+          <span className="font-semibold text-strong">Controllo del runner svizzero: </span>
+          {swissRunnerDoctorLine(flow.swissRunnerOffline.doctor)}
+          <span className="text-muted"> · controllato {formatMs(flow.swissRunnerOffline.doctor.checkedAt)}</span>
+          <span className="block text-muted">Sul Mac del runner: <code>bash scripts/dev/install-swiss-runner.sh doctor</code> dice anche il comando che lo risolve.</span>
+        </p>
       )}
 
       {flow?.state === 'owner_takeover' && isCaptchaPortalHold(flow) && draft?.round === flow.round && (

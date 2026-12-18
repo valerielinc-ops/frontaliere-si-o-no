@@ -9,6 +9,24 @@
       ]
     },
     {
+      "collectionGroup": "user_cv_profiles",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "applicationImportAuthorization.version", "order": "ASCENDING" },
+        { "fieldPath": "proposalRefresh.status", "order": "ASCENDING" },
+        { "fieldPath": "proposalRefresh.scheduledAt", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "user_cv_profiles",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "applicationImportAuthorization.version", "order": "ASCENDING" },
+        { "fieldPath": "proposalRefresh.status", "order": "ASCENDING" },
+        { "fieldPath": "proposalRefresh.leaseUntil", "order": "ASCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "application_concierge_services",
       "queryScope": "COLLECTION",
       "fields": [
@@ -473,6 +491,11 @@
     { "collectionGroup": "newsletter_campaign_audience", "fieldPath": "expires_at", "ttl": true, "indexes": [] },
     { "collectionGroup": "newsletter_campaign_audience", "fieldPath": "ids", "indexes": [] },
     { "collectionGroup": "job_email_affinity", "fieldPath": "expires_at", "ttl": true, "indexes": [] },
+    { "collectionGroup": "decision_shadow", "fieldPath": "expires_at", "ttl": true, "indexes": [] },
+    { "collectionGroup": "assisted_application_fit_checks", "fieldPath": "expires_at", "ttl": true, "indexes": [] },
+    { "collectionGroup": "verdicts", "fieldPath": "expires_at", "ttl": true, "indexes": [] },
+    { "collectionGroup": "portal_account_leases", "fieldPath": "expires_at", "ttl": true, "indexes": [] },
+    { "collectionGroup": "external_postings", "fieldPath": "expires_at", "ttl": true, "indexes": [] },
     { "collectionGroup": "job_email_affinity", "fieldPath": "user_id", "indexes": [] },
     { "collectionGroup": "job_email_affinity", "fieldPath": "dimensions", "indexes": [] },
     { "collectionGroup": "job_email_affinity", "fieldPath": "clicks", "indexes": [] },

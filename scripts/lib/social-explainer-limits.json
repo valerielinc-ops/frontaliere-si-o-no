@@ -1,0 +1,6 @@
+{
+  "_": "The ONE place for the length of an explainer video. Every video also goes out as a story (60 s at most): 145 spoken words at the voice's 165-170 words per minute, plus pauses, stay under 58 s. Scripts, prompt, validator and the post-build duration check all read this file.",
+  "spokenWords": { "min": 110, "max": 145 },
+  "articleMinSpokenWords": 120,
+  "storyMaxSeconds": 58
+}

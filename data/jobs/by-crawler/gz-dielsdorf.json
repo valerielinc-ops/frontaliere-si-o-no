@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gz-dielsdorf",
-  "assembledAt": "2026-12-15T16:09:29.910Z",
-  "runId": "179734906544037523",
+  "assembledAt": "2026-12-17T22:00:17.820Z",
+  "runId": "179754131029959021",
   "jobs": [
     {
       "id": "gz-dielsdorf-2d52f5684205",
@@ -34,7 +34,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/b634c3ff-2de5-499f-a9fa-da05f217adad",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T16:01:59.940Z",
+      "crawledAt": "2026-12-17T21:58:47.204Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -79,7 +79,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T16:01:59.940Z",
+      "validThrough": "2027-01-16T21:58:47.204Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/656f7bbb-3978-4c4c-8d82-2325a5c548e4",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T16:01:59.913Z",
+      "crawledAt": "2026-12-17T21:58:47.195Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -165,7 +165,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T16:01:59.913Z",
+      "validThrough": "2027-02-03T21:58:47.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +199,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/41ecc416-55d0-4064-bbbd-5ebc2a9609fb",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T16:01:59.908Z",
+      "crawledAt": "2026-12-17T21:58:47.186Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -244,7 +244,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T16:01:59.908Z",
+      "validThrough": "2027-01-16T21:58:47.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -279,7 +279,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/a915bb96-e5ba-4a09-84ad-1e98a4dc9a3b",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T16:01:59.903Z",
+      "crawledAt": "2026-12-17T21:58:47.174Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -299,24 +299,24 @@
       "applyUrl": "https://recruitingapp-2896.umantis.com/Vacancies/725/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "teamleiter-in-it-gz-dielsdorf-dielsdorf",
+        "teamleiter-in-it-gesundheitszentrum-dielsdorf-dielsdorf"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "teamleiter-in-it-gesundheitszentrum-dielsdorf-dielsdorf"
-        ],
         "it": [
           "teamleiter-in-it-gz-dielsdorf-dielsdorf"
         ],
         "en": [
           "teamleiter-in-it-gz-dielsdorf-dielsdorf"
         ],
+        "de": [
+          "teamleiter-in-it-gesundheitszentrum-dielsdorf-dielsdorf"
+        ],
         "fr": [
           "teamleiter-in-it-gz-dielsdorf-dielsdorf"
         ]
       },
-      "previousSlugs": [
-        "teamleiter-in-it-gz-dielsdorf-dielsdorf",
-        "teamleiter-in-it-gesundheitszentrum-dielsdorf-dielsdorf"
-      ],
       "firstSeenAt": "2026-11-17T21:49:58.694Z",
       "salaryMin": 121500,
       "salaryMax": 206500,
@@ -332,7 +332,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T16:01:59.903Z",
+      "validThrough": "2027-02-15T21:58:47.174Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -367,7 +367,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/52e7bcf9-7845-49ad-aa40-7cd91406ed02",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T16:01:59.898Z",
+      "crawledAt": "2026-12-17T21:58:47.164Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -418,7 +418,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T16:01:59.898Z",
+      "validThrough": "2027-02-22T21:58:47.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -453,7 +453,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/bad6705a-0631-4bee-9720-6b7ed0c622b9",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T16:01:59.893Z",
+      "crawledAt": "2026-12-17T21:58:47.153Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -504,7 +504,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T16:01:59.893Z",
+      "validThrough": "2027-01-16T21:58:47.153Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -539,7 +539,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/2f538e24-9292-46d7-8493-8874e75b8dee",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T16:01:59.888Z",
+      "crawledAt": "2026-12-17T21:58:47.140Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -584,7 +584,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T16:01:59.888Z",
+      "validThrough": "2027-01-16T21:58:47.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -618,7 +618,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/414656ff-cb76-4529-bfcb-ab6b807ca077",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T16:01:59.883Z",
+      "crawledAt": "2026-12-17T21:58:47.125Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -661,7 +661,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T16:01:59.883Z",
+      "validThrough": "2027-01-16T21:58:47.125Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -695,7 +695,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/331f9f4e-b693-40d8-9096-a7b2b9cd3b75",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T16:01:59.878Z",
+      "crawledAt": "2026-12-17T21:58:47.115Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -746,7 +746,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T16:01:59.878Z",
+      "validThrough": "2027-01-16T21:58:47.115Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -781,7 +781,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/79140dfe-1d7c-4d5e-9e36-c7fb669d6cbe",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T16:01:59.873Z",
+      "crawledAt": "2026-12-17T21:58:47.103Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -830,7 +830,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T16:01:59.873Z",
+      "validThrough": "2027-03-08T21:58:47.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -865,7 +865,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/6d5b6130-47f1-4174-9043-24510dd640c5",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T16:01:59.868Z",
+      "crawledAt": "2026-12-17T21:58:47.087Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -916,7 +916,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T16:01:59.868Z",
+      "validThrough": "2027-03-08T21:58:47.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -942,7 +942,7 @@
       "descriptionByLocale": {
         "it": "8157 Dielsdorf Sul posto / sul posto 50% - 60% Permanente\n\nChi siamo\nIl Dielsdorf Health Center è un moderno centro di competenza geriatrico con circa 500 dipendenti provenienti da 35 nazioni. La nostra offerta spazia dalla consulenza per gli anziani e i loro parenti all'assistenza a lungo termine generale e specializzata fino all'assistenza e al sostegno a domicilio.\n\nIl tuo ordine\nIn questo ruolo appena creato assumerai la responsabilità tecnica per i temi dell'acquisizione di talenti, della fidelizzazione dei dipendenti e dell'employer branding. Riconosci gli sviluppi e le tendenze nel mercato del lavoro, sviluppi strategie adeguate e garantisci la creazione di misure efficaci e sostenibili.\n• Sviluppo e implementazione di strategie e misure per l'acquisizione di talenti e la fidelizzazione dei dipendenti\n• Ulteriore sviluppo e implementazione dell'employer branding e del posizionamento dell'employer in stretta collaborazione con marketing e comunicazione\n• Pianificazione, organizzazione e attuazione di misure di marketing del personale, eventi di reclutamento, partecipazioni a fiere e campagne\n• Sviluppo e attuazione di progetti volti a promuovere la soddisfazione e la fidelizzazione dei dipendenti\n• Creazione di concetti, valutazioni, cifre chiave e basi decisionali\n• Gestione tecnica e coordinamento dei progetti\n• Consulenza e supporto ai nostri manager su questioni relative all'acquisizione di talenti e alla fidelizzazione dei dipendenti\n• Stretta collaborazione con i partner commerciali delle risorse umane e il dipartimento Educazione e Sviluppo\n\nIl tuo profilo\n• Formazione continua nei settori delle risorse umane, del marketing del personale, della comunicazione o dell'amministrazione aziendale\n• Esperienza professionale nell'acquisizione di talenti, nell'employer branding, nel marketing del personale o nella gestione di progetti HR\n• Forti capacità concettuali e comunicative\n• Modo di lavorare indipendente, strutturato e affidabile\n• Alta iniziativa, creatività e forza nell'attuazione\n• Piacere nel collaborare con diversi stakeholder\n• Entusiasmo per i temi moderni delle risorse umane e ulteriore sviluppo di un attraente marchio di datori di lavoro\n\nla nostra gamma\nTi offriamo l'opportunità di costruire e sviluppare ulteriormente un'area specialistica strategicamente importante con molta libertà creativa. Avrai l'opportunità di contribuire con le tue idee, ottenere un impatto visibile e avere un impatto duraturo sull'attrattiva del centro sanitario di Dielsdorf come datore di lavoro.\nPuoi aspettarti condizioni di lavoro moderne, vantaggi interessanti, modalità di lavoro flessibili e un ambiente impegnato che aiuta attivamente a dare forma al cambiamento.",
         "en": "8157 Dielsdorf Onsite / on site 50% - 60% Permanent\n\nAbout Us\nThe Dielsdorf Health Center is a modern geriatric competence center with around 500 employees from 35 nations. Our offering ranges from advice for older people and their relatives to general and specialized long-term care through to care and support at home.\n\nYour order\nIn this newly created role, you will take on technical responsibility for the topics of talent acquisition, employee retention and employer branding. You recognize developments and trends in the labor market, develop appropriate strategies and ensure that effective and sustainable measures are created.\n• Development and implementation of strategies and measures for talent acquisition and employee retention\n• Further development and implementation of employer branding and employer positioning in close collaboration with marketing and communications\n• Planning, organizing and implementing personnel marketing measures, recruiting events, trade fair appearances and campaigns\n• Development and implementation of projects to promote employee satisfaction and employee loyalty\n• Creation of concepts, evaluations, key figures and decision-making bases\n• Technical management and coordination of projects\n• Advice and support for our managers on questions of talent acquisition and employee retention\n• Close collaboration with the HR business partners and the Education & Development department\n\nYour profile\n• Further training in the areas of human resources, personnel marketing, communication or business administration\n• Professional experience in talent acquisition, employer branding, personnel marketing or HR project management\n• Strong conceptual and communication skills\n• Independent, structured, and reliable way of working\n• High initiative, creativity, and strength in implementation\n• Enjoyment of collaborating with different stakeholders\n• Enthusiasm for modern HR topics and the further development of an attractive employer brand\n\nOur offer\nWe offer you the opportunity to build and further develop a strategically important specialist area with a lot of creative freedom. You will have the opportunity to contribute your own ideas, achieve a visible impact and have a lasting impact on the Dielsdorf health center's attractiveness as an employer.\nYou can look forward to modern employment conditions, attractive benefits, flexible working arrangements and a committed environment that actively helps shape change.",
-        "de": "8157 Dielsdorf Onsite / vor Ort 50% - 60% Unbefristet\n\nÜber uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause.\n\nIhr Auftrag\nIn dieser neu geschaffenen Funktion übernehmen Sie die fachliche Verantwortung für die Themen Talentgewinnung, Mitarbeiterbindung und Employer Branding. Sie erkennen Entwicklungen und Trends am Arbeitsmarkt, entwickeln passende Strategien und sorgen dafür, dass daraus wirksame und nachhaltige Massnahmen entstehen.\n• Entwicklung und Umsetzung von Strategien und Massnahmen zur Talentgewinnung und Mitarbeiterbindung\n• Weiterentwicklung und Umsetzung des Employer Brandings sowie der Arbeitgeberpositionierung in enger Zusammenarbeit mit Marketing und Kommunikation\n• Planung, Organisation und Durchführung von Personalmarketing-Massnahmen, Rekrutierungs-Events, Messeauftritten und Kampagnen\n• Entwicklung und Umsetzung von Projekten zur Förderung der Mitarbeitendenzufriedenheit und Mitarbeiterbindung\n• Erstellung von Konzepten, Auswertungen, Kennzahlen und Entscheidungsgrundlagen\n• Fachliche Leitung und Koordination von Projekten\n• Beratung und Unterstützung unserer Führungskräfte in Fragen der Talentgewinnung und Mitarbeiterbindung\n• Enge Zusammenarbeit mit den HR Business Partnern sowie dem Bereich Bildung & Entwicklung\n\nIhr Profil\n• Weiterbildung im Bereich Human Resources, Personalmarketing, Kommunikation oder Betriebswirtschaft\n• Berufserfahrung in Talentgewinnung, Employer Branding, Personalmarketing oder HR-Projektmanagement\n• Ausgeprägte konzeptionelle und kommunikative Fähigkeiten\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise\n• Hohe Eigeninitiative, Kreativität und Umsetzungsstärke\n• Freude an der Zusammenarbeit mit unterschiedlichen Anspruchsgruppen\n• Begeisterung für moderne HR-Themen und die Weiterentwicklung einer attraktiven Arbeitgebermarke\n\nUnser Angebot\nWir bieten Ihnen die Möglichkeit, ein strategisch wichtiges Fachgebiet mit viel Gestaltungsspielraum aufzubauen und weiterzuentwickeln. Sie erhalten die Chance, eigene Ideen einzubringen, sichtbare Wirkung zu erzielen und die Arbeitgeberattraktivität des Gesundheitszentrums Dielsdorf nachhaltig mitzuprägen.\nFreuen Sie sich auf moderne Anstellungsbedingungen, attraktive Benefits, flexible Arbeitsformen sowie ein engagiertes Umfeld, das Veränderungen aktiv mitgestaltet.",
+        "de": "8157 Dielsdorf Onsite / vor Ort 50% - 60% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause.\n\n## Ihr Auftrag\nIn dieser neu geschaffenen Funktion übernehmen Sie die fachliche Verantwortung für die Themen Talentgewinnung, Mitarbeiterbindung und Employer Branding. Sie erkennen Entwicklungen und Trends am Arbeitsmarkt, entwickeln passende Strategien und sorgen dafür, dass daraus wirksame und nachhaltige Massnahmen entstehen.\n• Entwicklung und Umsetzung von Strategien und Massnahmen zur Talentgewinnung und Mitarbeiterbindung\n• Weiterentwicklung und Umsetzung des Employer Brandings sowie der Arbeitgeberpositionierung in enger Zusammenarbeit mit Marketing und Kommunikation\n• Planung, Organisation und Durchführung von Personalmarketing-Massnahmen, Rekrutierungs-Events, Messeauftritten und Kampagnen\n• Entwicklung und Umsetzung von Projekten zur Förderung der Mitarbeitendenzufriedenheit und Mitarbeiterbindung\n• Erstellung von Konzepten, Auswertungen, Kennzahlen und Entscheidungsgrundlagen\n• Fachliche Leitung und Koordination von Projekten\n• Beratung und Unterstützung unserer Führungskräfte in Fragen der Talentgewinnung und Mitarbeiterbindung\n• Enge Zusammenarbeit mit den HR Business Partnern sowie dem Bereich Bildung & Entwicklung\n\n## Ihr Profil\n• Weiterbildung im Bereich Human Resources, Personalmarketing, Kommunikation oder Betriebswirtschaft\n• Berufserfahrung in Talentgewinnung, Employer Branding, Personalmarketing oder HR-Projektmanagement\n• Ausgeprägte konzeptionelle und kommunikative Fähigkeiten\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise\n• Hohe Eigeninitiative, Kreativität und Umsetzungsstärke\n• Freude an der Zusammenarbeit mit unterschiedlichen Anspruchsgruppen\n• Begeisterung für moderne HR-Themen und die Weiterentwicklung einer attraktiven Arbeitgebermarke\n\n## Unser Angebot\nWir bieten Ihnen die Möglichkeit, ein strategisch wichtiges Fachgebiet mit viel Gestaltungsspielraum aufzubauen und weiterzuentwickeln. Sie erhalten die Chance, eigene Ideen einzubringen, sichtbare Wirkung zu erzielen und die Arbeitgeberattraktivität des Gesundheitszentrums Dielsdorf nachhaltig mitzuprägen.\nFreuen Sie sich auf moderne Anstellungsbedingungen, attraktive Benefits, flexible Arbeitsformen sowie ein engagiertes Umfeld, das Veränderungen aktiv mitgestaltet.",
         "fr": "8157 Dielsdorf Sur place / sur place 50% - 60% Permanent\n\nÀ propos de nous\nLe centre de santé de Dielsdorf est un centre de compétences gériatriques moderne comptant environ 500 collaborateurs issus de 35 pays. Notre offre s'étend du conseil aux personnes âgées et à leurs proches, en passant par les soins de longue durée généraux et spécialisés, en passant par les soins et le soutien à domicile.\n\nVotre commande\nDans ce rôle nouvellement créé, vous assumerez la responsabilité technique sur les thèmes de l'acquisition de talents, de la fidélisation des employés et de la marque employeur. Vous reconnaissez les évolutions et les tendances du marché du travail, développez des stratégies appropriées et veillez à ce que des mesures efficaces et durables soient créées.\n• Élaboration et mise en œuvre de stratégies et de mesures pour l'acquisition de talents et la fidélisation des employés\n• Poursuite du développement et de la mise en œuvre de la marque employeur et du positionnement employeur en étroite collaboration avec le marketing et la communication\n• Planification, organisation et mise en œuvre de mesures de marketing du personnel, d'événements de recrutement, de participations à des salons et de campagnes\n• Développement et mise en œuvre de projets visant à favoriser la satisfaction et la fidélisation des employés\n• Création de concepts, d'évaluations, de chiffres clés et de bases de décision\n• Gestion technique et coordination des projets\n• Conseil et accompagnement de nos managers sur les questions d'acquisition de talents et de fidélisation des collaborateurs\n• Collaboration étroite avec les partenaires métiers RH et le département Education & Développement\n\nVotre profil\n• Formation continue dans les domaines des ressources humaines, du marketing du personnel, de la communication ou de la gestion d'entreprise\n• Expérience professionnelle en acquisition de talents, marque employeur, marketing du personnel ou gestion de projets RH\n• Solides compétences conceptuelles et de communication\n• Mode de travail indépendant, structuré et fiable\n• Une grande initiative, une grande créativité et une force dans la mise en œuvre\n• Aimer travailler avec différentes parties prenantes\n• Enthousiasme pour les sujets RH modernes et développement ultérieur d'une marque employeur attrayante\n\nnotre gamme\nNous vous offrons la possibilité de créer et de développer davantage un domaine spécialisé d'importance stratégique avec une grande liberté de création. Vous aurez l'occasion d'apporter vos propres idées, d'obtenir un impact visible et d'avoir un impact durable sur l'attractivité du centre de santé de Dielsdorf en tant qu'employeur.\nVous pouvez vous attendre à des conditions d'emploi modernes, à des avantages sociaux attractifs, à des modalités de travail flexibles et à un environnement engagé qui contribue activement à façonner le changement."
       },
       "location": "Dielsdorf",
@@ -950,7 +950,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/6cca56b5-434d-444e-9130-42009526878c",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T16:01:59.862Z",
+      "crawledAt": "2026-12-17T21:58:47.063Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1001,20 +1001,20 @@
           "Solides compétences conceptuelles et de communication"
         ]
       },
-      "previousSlugsByLocale": {
-        "de": [
-          "fachleitung-talentgewinnung-mitarbeiterbindung-gesundheitszentrum-dielsdorf-dielsdorf"
-        ],
-        "it": [
-          "fachleitung-talentgewinnung-amp-mitarbeiterbindung-gz-dielsdorf-dielsdorf",
-          "responsabile-di-area-talent-acquisition-e-fidelizzazione-del-personale-gesundheitszentrum-dielsdorf-dielsdorf"
-        ]
-      },
       "previousSlugs": [
         "fachleitung-talentgewinnung-amp-mitarbeiterbindung-gz-dielsdorf-dielsdorf",
         "fachleitung-talentgewinnung-mitarbeiterbindung-gesundheitszentrum-dielsdorf-dielsdorf",
         "responsabile-di-area-talent-acquisition-e-fidelizzazione-del-personale-gesundheitszentrum-dielsdorf-dielsdorf"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fachleitung-talentgewinnung-amp-mitarbeiterbindung-gz-dielsdorf-dielsdorf",
+          "responsabile-di-area-talent-acquisition-e-fidelizzazione-del-personale-gesundheitszentrum-dielsdorf-dielsdorf"
+        ],
+        "de": [
+          "fachleitung-talentgewinnung-mitarbeiterbindung-gesundheitszentrum-dielsdorf-dielsdorf"
+        ]
+      },
       "firstSeenAt": "2026-12-15T11:00:31.039Z",
       "salaryMin": 101500,
       "salaryMax": 154000,
@@ -1030,91 +1030,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T16:01:59.862Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "gz-dielsdorf-6add1f3f9ecb",
-      "slug": "candidatura-spontanea-gesundheitszentrum-dielsdorf-dielsdorf-regensdorf",
-      "slugByLocale": {
-        "it": "candidatura-spontanea-gesundheitszentrum-dielsdorf-dielsdorf-regensdorf",
-        "en": "spontaneous-application-gesundheitszentrum-dielsdorf-dielsdorf-regensdorf",
-        "de": "spontanbewerbung-gz-dielsdorf-dielsdorf-regensdorf",
-        "fr": "candidature-spontanee-gesundheitszentrum-dielsdorf-dielsdorf-regensdorf"
-      },
-      "company": "Gesundheitszentrum Dielsdorf",
-      "companyKey": "gz-dielsdorf",
-      "companyDomain": "gz-dielsdorf.ch",
-      "title": "Spontanbewerbung",
-      "titleByLocale": {
-        "it": "Candidatura spontanea",
-        "en": "Spontaneous application",
-        "de": "Spontanbewerbung",
-        "fr": "Candidature spontanée"
-      },
-      "description": "Das Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause.\n\nAufgaben:\nKeine passende Stelle auf unserer Homepage gefunden?\n\nAnforderungen:\nWir suchen permanent ausgebildete Fachkräfte.\n\nWir bieten:\nBewerben Sie sich jetzt spontan.",
-      "descriptionByLocale": {
-        "it": "Il Dielsdorf Health Center è un moderno centro di competenza geriatrico con circa 500 dipendenti provenienti da 35 nazioni. La nostra offerta spazia dalla consulenza per gli anziani e i loro parenti all'assistenza a lungo termine generale e specializzata fino all'assistenza e al sostegno a domicilio.\n\nCompiti:\nNon hai trovato una posizione adatta sulla nostra homepage?\n\nRequisiti:\nSiamo costantemente alla ricerca di specialisti qualificati.\n\nOffriamo:\nCandidati spontaneamente ora.",
-        "en": "The Dielsdorf Health Center is a modern geriatric competence center with around 500 employees from 35 nations. Our offering ranges from advice for older people and their relatives to general and specialized long-term care through to care and support at home.\n\nTasks:\nDidn't find a suitable position on our homepage?\n\nRequirements:\nWe are constantly looking for trained specialists.\n\nWe offer:\nApply spontaneously now.",
-        "de": "Das Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause.\n\nAufgaben:\nKeine passende Stelle auf unserer Homepage gefunden?\n\nAnforderungen:\nWir suchen permanent ausgebildete Fachkräfte.\n\nWir bieten:\nBewerben Sie sich jetzt spontan.",
-        "fr": "Le centre de santé de Dielsdorf est un centre de compétences gériatriques moderne comptant environ 500 collaborateurs issus de 35 pays. Notre offre s'étend du conseil aux personnes âgées et à leurs proches, en passant par les soins de longue durée généraux et spécialisés, en passant par les soins et le soutien à domicile.\n\nTâches :\nVous n'avez pas trouvé de poste approprié sur notre page d'accueil ?\n\nExigences :\nNous sommes constamment à la recherche de spécialistes formés.\n\nNous proposons :\nPostulez spontanément dès maintenant."
-      },
-      "location": "Dielsdorf/Regensdorf",
-      "canton": "ZH",
-      "url": "https://ohws.prospective.ch/public/v1/jobs/5f9edfb2-9a5e-4e36-9574-5e903ab5a378",
-      "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-15T16:01:59.852Z",
-      "addressLocality": "Dielsdorf/Regensdorf",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8157",
-      "streetAddress": "Dielsdorf/Regensdorf",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2896.umantis.com/Vacancies/633/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {
-        "en": [
-          "The Dielsdorf Health Centre is a modern geriatric centre of excellence with around 500 employees from 35 nations."
-        ]
-      },
-      "previousSlugsByLocale": {
-        "de": [
-          "spontanbewerbung-gesundheitszentrum-dielsdorf-dielsdorf-regensdorf"
-        ],
-        "it": [
-          "spontanbewerbung-gz-dielsdorf-dielsdorf-regensdorf"
-        ]
-      },
-      "previousSlugs": [
-        "spontanbewerbung-gz-dielsdorf-dielsdorf-regensdorf",
-        "spontanbewerbung-gesundheitszentrum-dielsdorf-dielsdorf-regensdorf"
-      ],
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T16:01:59.852Z",
+      "validThrough": "2027-03-10T21:58:47.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1140,7 +1056,7 @@
       "descriptionByLocale": {
         "it": "Immediato inizio o secondo accordo\n\n8105 Regensdorf In sede / sul posto 60% - 100% A tempo indeterminato\nIl Gesundheitszentrum Dielsdorf è un moderno centro di competenza geriatrico con circa 500 collaboratrici e collaboratori provenienti da 35 nazioni. La nostra offerta va dal consiglio per persone anziane e i loro familiari alla cura e all'assistenza a lungo termine generale e specializzata fino alla cura e all'assistenza a domicilio. In quanto la più grande Spitex pubblica del distretto di Dielsdorf, forniamo prestazioni ambulatoriali per i nostri nove comuni convenzionati. Con la nostra ampia offerta assistenziale consentiamo alle persone di rimanere, nonostante limitazioni sanitarie, il più a lungo possibile nella loro casa abituale. In futuro è previsto di istituire uno Spitex notturno.\n\nI suoi compiti\n• Cura, assistenza e consulenza delle nostre clienti e dei nostri clienti a domicilio\n• Pianificazione e organizzazione del suo lavoro diurno dal lunedì al venerdì\n• Responsabilità per l'esecuzione delle valutazioni con Inter RAI-CMH, la cura e l'assistenza psicosociale di persone croniche e malate di mente, nonché la conduzione di colloqui e l'accompagnamento orientato al recovery di processi terapeutici\n• Scambio intensivo, anche oltre i confini del Gesundheitszentrum Dielsdorf, con familiari, assistenti sociali, KESB (autorità di protezione dei minori e degli adulti), servizi specializzati, medici ecc.\n• Collaborazione attiva al lavoro di strutturazione e allo sviluppo ulteriore dello Spitex di psichiatria\n\nIl suo profilo\n• Formazione completata come professionista sanitario/a di diploma DN II/HF/FH\n• Pluriennale esperienza professionale nel settore della psichiatria\n• Elevate competenze sociali, metodologiche e specialistiche\n• Molto buone conoscenze del tedesco parlata e scritta\n• Conoscenze informatiche aggiornate (MS Office, Perigon)\n• Patente di guida cat. B, auto propria auspicabile\n• Modo di lavoro indipendente e con senso di responsabilità\n\nLa nostra offerta\nLe offriamo un'attività responsabile e interessante in un ambiente vario, orientato al futuro e interprofessionale. Ci troviamo in posizione rurale con buoni collegamenti con i mezzi pubblici. Lei beneficia delle nostre condizioni di impiego attractive, tra cui min. 5 settimane di vacanza, buone prestazioni sociali, Lunch-Check, sconti alle FF.SS. e Reka-Checks, possibilità individuali di formazione ulteriore, prezzi convenienti nei nostri ristoranti e parcheggi gratuiti.",
         "en": "Immediately or by agreement\n\n8105 Regensdorf Onsite / on location 60% - 100% Permanent position\nGesundheitszentrum Dielsdorf is a modern geriatric competence centre with around 500 employees from 35 nations. Our services range from counselling for older people and their relatives to general and specialised long-term care, right through to care and support at home. As the largest public Spitex (home care service) in the Dielsdorf district, we provide outpatient services for our nine partner municipalities. With our comprehensive care offering, we enable people to stay in their familiar home environment for as long as possible despite health-related restrictions. In future, we plan to establish a night care service.\n\nYour tasks\n• Care, support and advice for our clients in their own homes\n• Scheduling and designing your daytime work from Monday to Friday\n• Responsibility for carrying out assessments with Inter RAI-CMH, the psychosocial care and support of people with chronic illnesses and mental illness, as well as conducting conversations and recovery-oriented accompaniment of therapeutic processes\n• Intensive exchange, also beyond the boundaries of Gesundheitszentrum Dielsdorf, with relatives, social workers, the KESB (child and adult protection authority), specialist agencies, doctors, etc.\n• Active participation in building up and further developing the psychiatric Spitex\n\nYour profile\n• Completed training as a Diploma Nurse DN II/HF/FH\n• Several years of professional experience in the field of psychiatry\n• A high level of social, methodological and specialist competence\n• Very good knowledge of German, spoken and written\n• Up-to-date IT skills (MS Office, Perigon)\n• Driving licence category B, own car desirable\n• Independent and responsible way of working\n\nWhat we offer\nWe offer you a responsible and interesting job in a varied, future-oriented and interprofessional environment. We are located in a rural area with good public transport connections. You will benefit from our attractive employment conditions, including at least 5 weeks' holiday, good social benefits, Lunch-Check, discounts with SBB and Reka-Checks, individual training and development opportunities, favourable prices in our restaurants and free parking spaces.",
-        "de": "per sofort oder nach Vereinbarung\n\n8105 Regensdorf Onsite / vor Ort 60% - 100% Unbefristet\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Als grösste öffentliche Spitex im Bezirk Dielsdorf erbringen wir ambulante Leistungen für unsere neun Vertragsgemeinden. Mit unserem umfassenden Pflegeangebot ermöglichen wir es Menschen, trotz gesundheitlicher Einschränkungen so lange wie möglich in ihrem gewohnten Zuhause zu bleiben. Zukünftig ist geplant, eine Nachtspitex zu etablieren.\n\nIhre Aufgaben\n• Pflege, Betreuung und Beratung unserer Klientinnen und Klienten zu Hause\n• Einteilung und Gestaltung Ihrer Arbeit tagsüber von Montag bis Freitag\n• Verantwortung für die Durchführung von Abklärungen mit Inter RAI-CMH, die psychosoziale Pflege und Betreuung von chronisch und psychisch kranken Menschen sowie das Führen von Gesprächen und recoveryorientierte Begleitung von therapeutischen Prozessen\n• Intensiver Austausch, auch über die Grenzen des Gesundheitszentrums Dielsdorf hinaus, mit Angehörigen, Sozialarbeiter:innen, der KESB, Fachstellen, Ärztinnen und Ärzten etc.\n• Aktive Mitwirkung bei der Aufbauarbeit und Weiterentwicklung der Psychiatrie-Spitex\n\nIhr Profil\n• Abgeschlossene Ausbildung als Dipl. Pflegefachperson DN II/HF/FH\n• Mehrjährige Berufserfahrung im Bereich der Psychiatrie\n• Hohe Sozial-, Methoden- und Fachkompetenz\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Zeitgemässe IT-Kenntnisse (MS Office, Perigon)\n• Führerausweis Kat. B, eigenes Auto erwünscht\n• Selbstständige und verantwortungsbewusste Arbeitsweise\n\nUnser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, Lunch-Checks, Vergünstigung bei SBB und Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unseren Restaurants und Gratisparkplätzen.",
+        "de": "per sofort oder nach Vereinbarung\n\n## 8105 Regensdorf Onsite / vor Ort 60% - 100% Unbefristet\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Als grösste öffentliche Spitex im Bezirk Dielsdorf erbringen wir ambulante Leistungen für unsere neun Vertragsgemeinden. Mit unserem umfassenden Pflegeangebot ermöglichen wir es Menschen, trotz gesundheitlicher Einschränkungen so lange wie möglich in ihrem gewohnten Zuhause zu bleiben. Zukünftig ist geplant, eine Nachtspitex zu etablieren.\n\n## Ihre Aufgaben\n• Pflege, Betreuung und Beratung unserer Klientinnen und Klienten zu Hause\n• Einteilung und Gestaltung Ihrer Arbeit tagsüber von Montag bis Freitag\n• Verantwortung für die Durchführung von Abklärungen mit Inter RAI-CMH, die psychosoziale Pflege und Betreuung von chronisch und psychisch kranken Menschen sowie das Führen von Gesprächen und recoveryorientierte Begleitung von therapeutischen Prozessen\n• Intensiver Austausch, auch über die Grenzen des Gesundheitszentrums Dielsdorf hinaus, mit Angehörigen, Sozialarbeiter:innen, der KESB, Fachstellen, Ärztinnen und Ärzten etc.\n• Aktive Mitwirkung bei der Aufbauarbeit und Weiterentwicklung der Psychiatrie-Spitex\n\n## Ihr Profil\n• Abgeschlossene Ausbildung als Dipl. Pflegefachperson DN II/HF/FH\n• Mehrjährige Berufserfahrung im Bereich der Psychiatrie\n• Hohe Sozial-, Methoden- und Fachkompetenz\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Zeitgemässe IT-Kenntnisse (MS Office, Perigon)\n• Führerausweis Kat. B, eigenes Auto erwünscht\n• Selbstständige und verantwortungsbewusste Arbeitsweise\n\n## Unser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, Lunch-Checks, Vergünstigung bei SBB und Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unseren Restaurants und Gratisparkplätzen.",
         "fr": "Immédiatement ou selon accord\n\n8105 Regensdorf Sur site / sur place 60% - 100% Poste à durée indéterminée\nLe Gesundheitszentrum Dielsdorf est un centre de compétence gériatrique moderne avec environ 500 employé(e)s issus de 35 nations. Notre offre va du conseil aux personnes âgées et à leurs proches aux soins et à l'assistance de longue durée généraux et spécialisés, jusqu'aux soins et à l'accompagnement à domicile. En tant que plus grande Spitex publique de l'arrondissement de Dielsdorf, nous fournissons des prestations ambulatoires pour nos neuf communes conventionnées. Avec notre offre de soins complète, nous permettons aux personnes de rester le plus longtemps possible dans leur domicile habituel, malgré des limitations liées à la santé. À l'avenir, la mise en place d'une Spitex de nuit est prévue.\n\nVos tâches\n• Soins, accompagnement et conseil de nos clientes et clients à domicile\n• Répartition et organisation de votre travail de jour du lundi au vendredi\n• Responsabilité de la réalisation des clarifications avec Inter RAI-CMH, des soins et de l'accompagnement psychosociaux de personnes chroniquement et mentalement malades, ainsi que de la conduite d'entretiens et de l'accompagnement orienté vers le recovery de processus thérapeutiques\n• Échange intensif, y compris au-delà des frontières du Gesundheitszentrum Dielsdorf, avec les proches, les travailleurs sociaux, l'APEJ (autorité de protection de l'enfant et de l'adulte), des services spécialisés, des médecins, etc.\n• Participation active à la construction et au développement de la Spitex psychiatrique\n\nVotre profil\n• Formation achevée de professionnel de la santé diplômé(e) DN II/HF/FH\n• Plurielles années d'expérience professionnelle dans le domaine de la psychiatrie\n• Grandes compétences sociales, méthodiques et spécialisées\n• Très bonnes connaissances en allemand, à l'oral et à l'écrit\n• Connaissances informatiques actuelles (MS Office, Perigon)\n• Permis de conduire cat. B, voiture personnelle souhaitée\n• Méthode de travail indépendante et sens des responsabilités\n\nCe que nous offrons\nNous vous offrons une activité à responsabilités et intéressante dans un environnement varié, tourné vers l'avenir et interprofessionnel. Nous nous situons en zone rurale avec de bonnes liaisons de transports publics. Vous profiterez de nos conditions d'embauche attrayantes, notamment au moins 5 semaines de vacances, de bonnes prestations sociales, des Lunch-Check, des réductions avec les CFF et les Reka-Checks, des possibilités de formation individuelle, des prix avantageux dans nos restaurants et des places de parking gratuites."
       },
       "needsRetranslation": false,
@@ -1149,7 +1065,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/dae71d7c-9b72-4718-a9a6-e734e75b5e95",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T16:01:59.837Z",
+      "crawledAt": "2026-12-17T21:58:47.033Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1225,42 +1141,42 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T16:01:59.837Z",
+      "validThrough": "2027-01-16T21:58:47.033Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "gz-dielsdorf-3321edaa6457",
-      "slug": "gestione-del-team-cura-gestione-del-sito-aggiunto-regensdorf-gesundheitszentrum-dielsdorf-regensdorf",
+      "id": "gz-dielsdorf-aa72ac425451",
+      "slug": "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf",
       "slugByLocale": {
-        "it": "gestione-del-team-cura-gestione-del-sito-aggiunto-regensdorf-gesundheitszentrum-dielsdorf-regensdorf",
-        "en": "team-management-care-deputy-site-management-regensdorf-gesundheitszentrum-dielsdorf-regensdorf",
-        "de": "teamleitung-pflege-stellvertretende-standortleitung-regensdorf-gz-dielsdorf-regensdorf",
-        "fr": "gestion-d-equipe-soins-gestion-adjointe-du-site-regensdorf-gesundheitszentrum-dielsdorf-regensdorf"
+        "de": "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf",
+        "it": "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf",
+        "en": "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf",
+        "fr": "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "gz-dielsdorf",
       "companyDomain": "gz-dielsdorf.ch",
-      "title": "Teamleitung Pflege / Stellvertretende Standortleitung Regensdorf",
+      "title": "Dipl. Pflegefachperson HF",
       "titleByLocale": {
-        "it": "Gestione del team Cura / Gestione del sito aggiunto Regensdorf",
-        "en": "Team management Care / Deputy site management Regensdorf",
-        "de": "Teamleitung Pflege / Stellvertretende Standortleitung Regensdorf",
-        "fr": "Gestion d'équipe Soins / Gestion adjointe du site Regensdorf"
+        "de": "Dipl. Pflegefachperson HF",
+        "it": "Dipl. Pflegefachperson HF",
+        "en": "Dipl. Pflegefachperson HF",
+        "fr": "Dipl. Pflegefachperson HF"
       },
-      "description": "Per sofort oder nach Vereinbarung\n8105 Regensdorf Onsite / vor Ort 80% - 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Am Standort Regensdorf bieten wir 54 Bewohnenden ein familiäres Umfeld mit professioneller Pflegebetreuung an.\n\n## Aufgaben\n• Sicherstellung einer qualitativ hochstehenden, bedürfnisorientierten Pflege und Betreuung sowie der Bewohnendensicherheit\n• Führung, Förderung und Beurteilung der Mitarbeitenden\n• Verantwortung für die Personal-, Ferien- und Dienstplanung sowie die Einführung neuer Mitarbeitender\n• Überprüfung der Pflegequalität und Arbeitsleistung sowie Umsetzung betrieblicher Vorgaben und vereinbarter Ziele\n• Sicherstellung einer wertschätzenden Zusammenarbeit mit Bewohnenden, Angehörigen und internen sowie externen Anspruchsgruppen\n• Stellvertretung der Standortleitung Regensdorf in fachlichen, personellen und organisatorischen Belangen\n\n## Profil\n• Abgeschlossene Ausbildung als dipl. Pflegefachfrau HF / dipl. Pflegefachmann HF\n• Mindestens sieben Jahre Berufserfahrung als dipl. Pflegefachperson\n• Mindestens drei Jahre Führungserfahrung; Managementerfahrung ist von Vorteil\n• Freude an der Führung, Förderung und Entwicklung von Mitarbeitenden\n• Hohe Fach-, Sozial- und Methodenkompetenz\n• Vernetztes Denken, Organisationsgeschick und Durchsetzungsvermögen\n• Selbstständige, strukturierte und verantwortungsbewusste Arbeitsweise\n• Freude an der interdisziplinären Zusammenarbeit und an der Mitgestaltung von Veränderungsprozessen\n• Stilsichere Deutschkenntnisse in Wort und Schrift\n• Gute IT-Kenntnisse und sicherer Umgang mit MS Office; Kenntnisse in Polypoint PEP von Vorteil\n\n## Angebot\nEine verantwortungsvolle Aufgabe mit Gestaltungsspielraum in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Sie profitieren von attraktiven Anstellungsbedingungen: mindestens 5 Wochen Ferien, guten Sozialleistungen, Vergünstigungen bei SBB und Reka-Checks, individuelle Weiterbildungsmöglichkeiten, vergünstigte Verpflegung in unseren Restaurants sowie Gratisparkplätzen.",
+      "description": "per sofort oder nach Vereinbarung\n8105 Regensdorf 80% - 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Am Standort Regensdorf bieten wir 54 Bewohnenden ein familiäres Umfeld mit professioneller Pflegebetreuung an.\n\n## Ihre Aufgaben\n• Selbständige Ausführung der Grund- und Behandlungspflege von Bewohnenden im Bezugspersonen- System\n• Planung und Umsetzung des Pflegeprozesses gemeinsam mit dem Team\n• Zusammenarbeit im multiprofessionellen Team\n• Übernahme der Tagesverantwortung\n• Verantwortlichkeit für die Erfassung pflegerischer Massnahmen und Einstufungen RAI LTCF\n• Sicherstellung der Einhaltung innerbetrieblicher Weisungen (Pflegerichtlinien, Weisungen)\n• Begleitung der Mitarbeiter:innen im fachlichen und zwischenmenschlichen Bereich\n\n## Ihr Profil\n• Sie haben eine abgeschlossene Ausbildung als Pflegefachperson HF oder eine schweizerische Anerkennung SRK\n• Sie arbeiten gerne im Früh- Spät- und Nachtdienst\n• Gute Deutschkenntnisse in Wort und Schrift (mindestens Level B2)\n• Vernetztes Denken\n• Sie verfügen über ausgeprägte Sozialkompetenzen und schätzen die interdisziplinäre Zusammenarbeit\n• Hohes Verantwortungsbewusstsein, Selbständigkeit und Flexibilität zeichnet Sie aus\n• Umgang mit modernen Hilfsmitteln gehört für Sie zum Alltag (PC, Tablet, Smartphone)\n• Kenntnisse in RAI LTCF wünschenswert\n\n## Unser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
       "descriptionByLocale": {
-        "it": "Immediatamente o con accordo\n8105 Regensdorf Onsite / sul sito 80% - 100% Permanent\n\n## Informazioni su di noi\nIl Dielsdorf Health Center è un moderno centro di competenza geriatrica con circa 500 dipendenti da 35 nazioni. La nostra offerta va dalla consulenza per le persone anziane e i loro parenti alla cura e alla cura a lungo termine generale e specializzata a casa. Presso il sito Regensdorf, offriamo 54 residenti un ambiente familiare con cura professionale.\n\n## Compiti\n• Garantire cure e cure di alta qualità, orientate alle esigenze e sicurezza residenziale\n• Gestione, promozione e valutazione dei dipendenti\n• Responsabilità per il personale, la pianificazione delle vacanze e dei servizi, nonché l'introduzione di nuovi dipendenti\n• Recensione della qualità della cura e delle prestazioni di lavoro, nonché l'attuazione dei requisiti operativi e obiettivi concordati\n• Garantire una cooperazione apprezzata con residenti, parenti e stakeholder interni ed esterni\n• Gestione del sito aggiunto di Regensdorf in materia professionale, personale e organizzativa\n\n## Profilo\n• Allenamento completato come dipl. Specialista HF / dipl. Infermieristica professionale HF\n• Almeno sette anni di esperienza professionale come dipl. Infermieristica professionale\n• almeno tre anni di esperienza di leadership; L'esperienza di gestione è utile\n• Divertimento nella gestione, promozione e sviluppo dei dipendenti\n• Alto livello di competenza tecnica, sociale e metodologica\n• pensiero in rete, capacità organizzative e assertività\n• Metodi di lavoro indipendenti, strutturati e responsabili\n• Godere di cooperazione interdisciplinare e contribuire a modellare i processi di cambiamento\n• Conoscenze di stile fiducioso del tedesco nelle parole e nella scrittura\n• Buona conoscenza IT e gestione sicura di MS Office; La conoscenza di Polypoint PEP è un vantaggio\n\n## Offerta\nUn compito responsabile con spazio di manovra in un ambiente vario, orientato al futuro e interprofessionale. Si beneficiano di condizioni di lavoro interessanti: almeno 5 settimane vacanze, buoni benefici sociali, sconti ai controlli SBB e Reka, opportunità di formazione individuale, cibo scontato nei nostri ristoranti e parcheggi gratuiti.",
-        "en": "Immediately or by agreement\n8105 Regensdorf Onsite / on site 80% - 100% Permanent\n\n## About us\nThe Dielsdorf Health Center is a modern geriatric competence center with around 500 employees from 35 nations. Our offer ranges from counselling for older people and their relatives to general and specialized long-term care and care at home. At the Regensdorf site, we offer 54 residents a family environment with professional care.\n\n## Tasks\n• Ensuring high-quality, needs-oriented care and care as well as residential security\n• Management, promotion and evaluation of employees\n• Responsibility for staff, holiday and service planning as well as the introduction of new employees\n• Review of care quality and work performance as well as implementation of operational requirements and agreed goals\n• Ensuring appreciative cooperation with residents, relatives and internal and external stakeholders\n• Deputy site management of Regensdorf in professional, personnel and organizational matters\n\n## Profile\n• Completed training as a dipl. Care specialist HF / dipl. Nursing professional HF\n• At least seven years of professional experience as a dipl. Nursing professional\n• at least three years of leadership experience; Management experience is beneficial\n• Enjoyment in the management, promotion and development of employees\n• High level of technical, social and methodological competence\n• Networked thinking, organisational skills and assertiveness\n• Independent, structured and responsible working methods\n• Enjoying interdisciplinary cooperation and helping to shape change processes\n• Style-confident knowledge of German in words and writing\n• Good IT knowledge and secure handling of MS Office; Knowledge of Polypoint PEP is an advantage\n\n## Offer\nA responsible task with room for manoeuvre in a varied, future-oriented and interprofessional environment. You benefit from attractive employment conditions: at least 5 weeks holidays, good social benefits, discounts at SBB and Reka checks, individual training opportunities, discounted food in our restaurants and free parking spaces.",
-        "de": "Per sofort oder nach Vereinbarung\n8105 Regensdorf Onsite / vor Ort 80% - 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Am Standort Regensdorf bieten wir 54 Bewohnenden ein familiäres Umfeld mit professioneller Pflegebetreuung an.\n\n## Aufgaben\n• Sicherstellung einer qualitativ hochstehenden, bedürfnisorientierten Pflege und Betreuung sowie der Bewohnendensicherheit\n• Führung, Förderung und Beurteilung der Mitarbeitenden\n• Verantwortung für die Personal-, Ferien- und Dienstplanung sowie die Einführung neuer Mitarbeitender\n• Überprüfung der Pflegequalität und Arbeitsleistung sowie Umsetzung betrieblicher Vorgaben und vereinbarter Ziele\n• Sicherstellung einer wertschätzenden Zusammenarbeit mit Bewohnenden, Angehörigen und internen sowie externen Anspruchsgruppen\n• Stellvertretung der Standortleitung Regensdorf in fachlichen, personellen und organisatorischen Belangen\n\n## Profil\n• Abgeschlossene Ausbildung als dipl. Pflegefachfrau HF / dipl. Pflegefachmann HF\n• Mindestens sieben Jahre Berufserfahrung als dipl. Pflegefachperson\n• Mindestens drei Jahre Führungserfahrung; Managementerfahrung ist von Vorteil\n• Freude an der Führung, Förderung und Entwicklung von Mitarbeitenden\n• Hohe Fach-, Sozial- und Methodenkompetenz\n• Vernetztes Denken, Organisationsgeschick und Durchsetzungsvermögen\n• Selbstständige, strukturierte und verantwortungsbewusste Arbeitsweise\n• Freude an der interdisziplinären Zusammenarbeit und an der Mitgestaltung von Veränderungsprozessen\n• Stilsichere Deutschkenntnisse in Wort und Schrift\n• Gute IT-Kenntnisse und sicherer Umgang mit MS Office; Kenntnisse in Polypoint PEP von Vorteil\n\n## Angebot\nEine verantwortungsvolle Aufgabe mit Gestaltungsspielraum in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Sie profitieren von attraktiven Anstellungsbedingungen: mindestens 5 Wochen Ferien, guten Sozialleistungen, Vergünstigungen bei SBB und Reka-Checks, individuelle Weiterbildungsmöglichkeiten, vergünstigte Verpflegung in unseren Restaurants sowie Gratisparkplätzen.",
-        "fr": "Immédiatement ou par accord\n8105 Regensdorf Sur place / sur place 80% - 100% Permanent\n\n## Sur nous\nLe Dielsdorf Health Center est un centre de compétences gériatriques moderne avec environ 500 employés de 35 pays. Notre offre va du counseling pour les personnes âgées et leurs proches aux soins généraux et spécialisés de longue durée et aux soins à domicile. Sur le site de Regensdorf, nous offrons à 54 résidents un environnement familial avec soins professionnels.\n\n## Tâche\n• Assurer des soins et des soins de qualité et axés sur les besoins ainsi que la sécurité en milieu résidentiel\n• Gestion, promotion et évaluation des employés\n• Responsabilité du personnel, planification des vacances et des services ainsi que l'introduction de nouveaux employés\n• Examen de la qualité des soins et du rendement au travail ainsi que de la mise en oeuvre des exigences opérationnelles et des objectifs convenus\n• Assurer une coopération reconnaissante avec les résidents, les proches et les parties prenantes internes et externes\n• Gestion adjointe du site de Regensdorf en matière professionnelle, de personnel et d'organisation\n\n## Profil\n• Achevé la formation comme dipl. Spécialiste des soins HF / dipl. Soins infirmiers professionnels HF\n• Au moins sept ans d'expérience professionnelle comme dipl. Professionnels des soins infirmiers\n• au moins trois ans d'expérience en leadership;\n• Profitez de la gestion, de la promotion et du perfectionnement des employés\n• Haute compétence technique, sociale et méthodologique\n• Réflexion en réseau, compétences organisationnelles et affirmation\n• Méthodes de travail indépendantes, structurées et responsables\n• Profiter de la coopération interdisciplinaire et aider à façonner les processus de changement\n• Style-confident connaissance de l'allemand dans les mots et l'écriture\n• Bonne connaissance de la technologie de l'information et gestion sûre du bureau de la MS; Connaissance de Polypoint PEP est un avantage\n\n## Offre\nUne tâche responsable avec une marge de manœuvre dans un environnement varié, orienté vers l'avenir et interprofessionnel. Vous bénéficiez de conditions d'emploi attrayantes: au moins 5 semaines de vacances, de bons avantages sociaux, des réductions aux chèques CFF et Reka, des possibilités de formation individuelle, de la nourriture à prix réduit dans nos restaurants et des places de stationnement gratuites."
+        "de": "per sofort oder nach Vereinbarung\n8105 Regensdorf 80% - 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Am Standort Regensdorf bieten wir 54 Bewohnenden ein familiäres Umfeld mit professioneller Pflegebetreuung an.\n\n## Ihre Aufgaben\n• Selbständige Ausführung der Grund- und Behandlungspflege von Bewohnenden im Bezugspersonen- System\n• Planung und Umsetzung des Pflegeprozesses gemeinsam mit dem Team\n• Zusammenarbeit im multiprofessionellen Team\n• Übernahme der Tagesverantwortung\n• Verantwortlichkeit für die Erfassung pflegerischer Massnahmen und Einstufungen RAI LTCF\n• Sicherstellung der Einhaltung innerbetrieblicher Weisungen (Pflegerichtlinien, Weisungen)\n• Begleitung der Mitarbeiter:innen im fachlichen und zwischenmenschlichen Bereich\n\n## Ihr Profil\n• Sie haben eine abgeschlossene Ausbildung als Pflegefachperson HF oder eine schweizerische Anerkennung SRK\n• Sie arbeiten gerne im Früh- Spät- und Nachtdienst\n• Gute Deutschkenntnisse in Wort und Schrift (mindestens Level B2)\n• Vernetztes Denken\n• Sie verfügen über ausgeprägte Sozialkompetenzen und schätzen die interdisziplinäre Zusammenarbeit\n• Hohes Verantwortungsbewusstsein, Selbständigkeit und Flexibilität zeichnet Sie aus\n• Umgang mit modernen Hilfsmitteln gehört für Sie zum Alltag (PC, Tablet, Smartphone)\n• Kenntnisse in RAI LTCF wünschenswert\n\n## Unser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
+        "it": "per sofort oder nach Vereinbarung\n8105 Regensdorf 80% - 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Am Standort Regensdorf bieten wir 54 Bewohnenden ein familiäres Umfeld mit professioneller Pflegebetreuung an.\n\n## Ihre Aufgaben\n• Selbständige Ausführung der Grund- und Behandlungspflege von Bewohnenden im Bezugspersonen- System\n• Planung und Umsetzung des Pflegeprozesses gemeinsam mit dem Team\n• Zusammenarbeit im multiprofessionellen Team\n• Übernahme der Tagesverantwortung\n• Verantwortlichkeit für die Erfassung pflegerischer Massnahmen und Einstufungen RAI LTCF\n• Sicherstellung der Einhaltung innerbetrieblicher Weisungen (Pflegerichtlinien, Weisungen)\n• Begleitung der Mitarbeiter:innen im fachlichen und zwischenmenschlichen Bereich\n\n## Ihr Profil\n• Sie haben eine abgeschlossene Ausbildung als Pflegefachperson HF oder eine schweizerische Anerkennung SRK\n• Sie arbeiten gerne im Früh- Spät- und Nachtdienst\n• Gute Deutschkenntnisse in Wort und Schrift (mindestens Level B2)\n• Vernetztes Denken\n• Sie verfügen über ausgeprägte Sozialkompetenzen und schätzen die interdisziplinäre Zusammenarbeit\n• Hohes Verantwortungsbewusstsein, Selbständigkeit und Flexibilität zeichnet Sie aus\n• Umgang mit modernen Hilfsmitteln gehört für Sie zum Alltag (PC, Tablet, Smartphone)\n• Kenntnisse in RAI LTCF wünschenswert\n\n## Unser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
+        "en": "per sofort oder nach Vereinbarung\n8105 Regensdorf 80% - 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Am Standort Regensdorf bieten wir 54 Bewohnenden ein familiäres Umfeld mit professioneller Pflegebetreuung an.\n\n## Ihre Aufgaben\n• Selbständige Ausführung der Grund- und Behandlungspflege von Bewohnenden im Bezugspersonen- System\n• Planung und Umsetzung des Pflegeprozesses gemeinsam mit dem Team\n• Zusammenarbeit im multiprofessionellen Team\n• Übernahme der Tagesverantwortung\n• Verantwortlichkeit für die Erfassung pflegerischer Massnahmen und Einstufungen RAI LTCF\n• Sicherstellung der Einhaltung innerbetrieblicher Weisungen (Pflegerichtlinien, Weisungen)\n• Begleitung der Mitarbeiter:innen im fachlichen und zwischenmenschlichen Bereich\n\n## Ihr Profil\n• Sie haben eine abgeschlossene Ausbildung als Pflegefachperson HF oder eine schweizerische Anerkennung SRK\n• Sie arbeiten gerne im Früh- Spät- und Nachtdienst\n• Gute Deutschkenntnisse in Wort und Schrift (mindestens Level B2)\n• Vernetztes Denken\n• Sie verfügen über ausgeprägte Sozialkompetenzen und schätzen die interdisziplinäre Zusammenarbeit\n• Hohes Verantwortungsbewusstsein, Selbständigkeit und Flexibilität zeichnet Sie aus\n• Umgang mit modernen Hilfsmitteln gehört für Sie zum Alltag (PC, Tablet, Smartphone)\n• Kenntnisse in RAI LTCF wünschenswert\n\n## Unser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
+        "fr": "per sofort oder nach Vereinbarung\n8105 Regensdorf 80% - 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Am Standort Regensdorf bieten wir 54 Bewohnenden ein familiäres Umfeld mit professioneller Pflegebetreuung an.\n\n## Ihre Aufgaben\n• Selbständige Ausführung der Grund- und Behandlungspflege von Bewohnenden im Bezugspersonen- System\n• Planung und Umsetzung des Pflegeprozesses gemeinsam mit dem Team\n• Zusammenarbeit im multiprofessionellen Team\n• Übernahme der Tagesverantwortung\n• Verantwortlichkeit für die Erfassung pflegerischer Massnahmen und Einstufungen RAI LTCF\n• Sicherstellung der Einhaltung innerbetrieblicher Weisungen (Pflegerichtlinien, Weisungen)\n• Begleitung der Mitarbeiter:innen im fachlichen und zwischenmenschlichen Bereich\n\n## Ihr Profil\n• Sie haben eine abgeschlossene Ausbildung als Pflegefachperson HF oder eine schweizerische Anerkennung SRK\n• Sie arbeiten gerne im Früh- Spät- und Nachtdienst\n• Gute Deutschkenntnisse in Wort und Schrift (mindestens Level B2)\n• Vernetztes Denken\n• Sie verfügen über ausgeprägte Sozialkompetenzen und schätzen die interdisziplinäre Zusammenarbeit\n• Hohes Verantwortungsbewusstsein, Selbständigkeit und Flexibilität zeichnet Sie aus\n• Umgang mit modernen Hilfsmitteln gehört für Sie zum Alltag (PC, Tablet, Smartphone)\n• Kenntnisse in RAI LTCF wünschenswert\n\n## Unser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unserem Restaurant und Gratisparkplätzen."
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "location": "Regensdorf",
       "canton": "ZH",
-      "url": "https://ohws.prospective.ch/public/v1/jobs/172b5cc3-c67c-4508-a422-a7738fc75827",
+      "url": "https://ohws.prospective.ch/public/v1/jobs/21006cd4-4ddf-44f8-b558-7d174d492faa",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:57.784Z",
+      "crawledAt": "2026-12-17T21:58:47.015Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1277,24 +1193,11 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2896.umantis.com/Vacancies/721/Application/CheckLogin/1?lang=ger",
+      "applyUrl": "https://recruitingapp-2896.umantis.com/Vacancies/733/Application/CheckLogin/1?lang=ger",
       "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "teamleitung-pflege-stellvertretende-standortleitung-regensdorf-gz-dielsdorf-regensdorf"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "teamleitung-pflege-stellvertretende-standortleitung-regensdorf-gz-dielsdorf-regensdorf"
-        ],
-        "en": [
-          "teamleitung-pflege-stellvertretende-standortleitung-regensdorf-gz-dielsdorf-regensdorf"
-        ],
-        "fr": [
-          "teamleitung-pflege-stellvertretende-standortleitung-regensdorf-gz-dielsdorf-regensdorf"
-        ]
+      "requirementsByLocale": {
+        "de": []
       },
-      "firstSeenAt": "2026-10-27T21:42:27.229Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -1309,182 +1212,9 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:32:57.784Z",
+      "validThrough": "2027-01-16T21:58:47.015Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-15T11:00:34.613Z"
-    },
-    {
-      "id": "gz-dielsdorf-f7e4688c4e2e",
-      "slug": "dipl-infermieristica-professionale-hf-focus-on-palliative-care-gesundheitszentrum-dielsdorf-dielsdorf",
-      "slugByLocale": {
-        "it": "dipl-infermieristica-professionale-hf-focus-on-palliative-care-gesundheitszentrum-dielsdorf-dielsdorf",
-        "en": "dipl-nursing-professional-hf-focus-on-palliative-care-gesundheitszentrum-dielsdorf-dielsdorf",
-        "de": "dipl-pflegefachperson-hf-schwerpunkt-palliative-care-gz-dielsdorf-dielsdorf",
-        "fr": "dipl-soins-infirmiers-professionnels-focus-sur-les-soins-palliatifs-gesundheitszentrum-dielsdorf-dielsdorf"
-      },
-      "company": "Gesundheitszentrum Dielsdorf",
-      "companyKey": "gz-dielsdorf",
-      "companyDomain": "gz-dielsdorf.ch",
-      "title": "Dipl. Pflegefachperson HF - Schwerpunkt Palliative Care",
-      "titleByLocale": {
-        "it": "Dipl. Infermieristica professionale HF - Focus on Palliative Care",
-        "en": "Dipl. Nursing Professional HF - Focus on Palliative Care",
-        "de": "Dipl. Pflegefachperson HF - Schwerpunkt Palliative Care",
-        "fr": "Dipl. Soins infirmiers professionnels - Focus sur les soins palliatifs"
-      },
-      "description": "per sofort oder nach Vereinbarung\n\n## 8157 Dielsdorf 80% - 100% Unbefristet\nIm Gesundheitszentrum Dielsdorf geht es um MEHR als Pflege. Es geht um Menschen, Lebensqualität und darum, im richtigen Moment den Unterschied zu machen.\nRund 500 Mitarbeitende aus 35 Nationen ziehen bei uns an einem Strang – interprofessionell, engagiert und mit Haltung.\n\n## Ihre Aufgaben\n• Begleitung und Betreuung der Bewohnenden mit Schwerpunkt Palliative Care\n• Kommunikation mit Bewohnenden, Angehörigen und dem Team\n• Führung der Pflegedokumentation sowie Erstellung der Pflegeplanung\n• Zusammenarbeit im interdisziplinären Team (Pflege, ärztlicher Dienst, Therapeutinnen und Therapeuten sowie Beratungs- und Sozialdienst)\n• Übernahme der Tagesverantwortung\n\n## Ihr Profil\n• Abgeschlossene Ausbildung als Dipl. Pflegefachperson HF oder eine Äquivalenz mit SRK-Anerkennung\n• Weiterbildung im Palliative-Bereich oder die Bereitschaft, eine solche zu absolvieren\n• Gute Deutschkenntnisse in Wort und Schrift (mindestens Level B2)\n• Hohe Sozial-, Methoden- und Fachkompetenz\n• Zeitgemässe IT-Kenntnisse\n• Selbstständige und verantwortungsbewusste Arbeitsweise\n\n## Unser Angebot\nEine verantwortungsvolle Aufgabe mit Gestaltungsspielraum in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Sie profitieren von attraktiven Anstellungsbedingungen: mindestens 5 Wochen Ferien, guten Sozialleistungen, Vergünstigungen bei SBB und Reka-Checks, individuelle Weiterbildungsmöglichkeiten, vergünstigte Verpflegung in unseren Restaurants sowie Gratisparkplätzen.",
-      "descriptionByLocale": {
-        "it": "immediatamente o per accordo\n\n## 8157 Dielsdorf 80% - 100% permanente\nIl Dielsdorf Health Center è più che cura. Si tratta di persone, qualità della vita e fare la differenza al momento giusto.\nCirca 500 dipendenti da 35 nazioni stanno tirando nella stessa direzione – interprofessionale, impegnato e con un atteggiamento.\n\n## I loro compiti\n• Accompagnamento e cura dei residenti con particolare attenzione alla cura palliativa\n• Comunicazione con residenti, parenti e la squadra\n• Gestione della documentazione di cura e preparazione della pianificazione della cura\n• Collaborazione nel team interdisciplinare (assistenza, assistenza medica, terapisti e consulenza e assistenza sociale)\n• Assunzione della responsabilità quotidiana\n\n## Il tuo profilo\n• Allenamento completato come Dipl. Infermiera HF o equivalente con riconoscimento SRK\n• Ulteriore istruzione nel campo palliativo o la volontà di completare uno\n• Buona conoscenza del tedesco nelle parole e nella scrittura (almeno livello B2)\n• Alto livello di competenza sociale, metodologica e professionale\n• Capacità informatiche contemporanee\n• Lavoro autonomo e responsabile\n\n## La nostra offerta\nUn compito responsabile con spazio di manovra in un ambiente vario, orientato al futuro e interprofessionale. Si beneficiano di condizioni di lavoro interessanti: almeno 5 settimane vacanze, buoni benefici sociali, sconti ai controlli SBB e Reka, opportunità di formazione individuale, cibo scontato nei nostri ristoranti e parcheggi gratuiti.",
-        "en": "immediately or by agreement\n\n## 8157 Dielsdorf 80% - 100% Permanent\nThe Dielsdorf Health Center is about MORE than care. It’s about people, quality of life and making the difference at the right moment.\nAround 500 employees from 35 nations are pulling in the same direction – interprofessional, committed and with an attitude.\n\n## Their tasks\n• Accompaniment and care of residents with a focus on palliative care\n• Communication with residents, relatives and the team\n• Management of care documentation and preparation of care planning\n• Collaboration in the interdisciplinary team (care, medical service, therapists and counselling and social service)\n• Assumption of day-to-day responsibility\n\n## Your profile\n• Completed training as a Dipl. Nurse HF or an equivalent with SRK recognition\n• Further education in the palliative field or the willingness to complete one\n• Good knowledge of German in words and writing (at least level B2)\n• High level of social, methodological and professional competence\n• Contemporary IT skills\n• Self-employed and responsible work\n\n## Our offer\nA responsible task with room for manoeuvre in a varied, future-oriented and interprofessional environment. You benefit from attractive employment conditions: at least 5 weeks holidays, good social benefits, discounts at SBB and Reka checks, individual training opportunities, discounted food in our restaurants and free parking spaces.",
-        "de": "per sofort oder nach Vereinbarung\n\n## 8157 Dielsdorf 80% - 100% Unbefristet\nIm Gesundheitszentrum Dielsdorf geht es um MEHR als Pflege. Es geht um Menschen, Lebensqualität und darum, im richtigen Moment den Unterschied zu machen.\nRund 500 Mitarbeitende aus 35 Nationen ziehen bei uns an einem Strang – interprofessionell, engagiert und mit Haltung.\n\n## Ihre Aufgaben\n• Begleitung und Betreuung der Bewohnenden mit Schwerpunkt Palliative Care\n• Kommunikation mit Bewohnenden, Angehörigen und dem Team\n• Führung der Pflegedokumentation sowie Erstellung der Pflegeplanung\n• Zusammenarbeit im interdisziplinären Team (Pflege, ärztlicher Dienst, Therapeutinnen und Therapeuten sowie Beratungs- und Sozialdienst)\n• Übernahme der Tagesverantwortung\n\n## Ihr Profil\n• Abgeschlossene Ausbildung als Dipl. Pflegefachperson HF oder eine Äquivalenz mit SRK-Anerkennung\n• Weiterbildung im Palliative-Bereich oder die Bereitschaft, eine solche zu absolvieren\n• Gute Deutschkenntnisse in Wort und Schrift (mindestens Level B2)\n• Hohe Sozial-, Methoden- und Fachkompetenz\n• Zeitgemässe IT-Kenntnisse\n• Selbstständige und verantwortungsbewusste Arbeitsweise\n\n## Unser Angebot\nEine verantwortungsvolle Aufgabe mit Gestaltungsspielraum in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Sie profitieren von attraktiven Anstellungsbedingungen: mindestens 5 Wochen Ferien, guten Sozialleistungen, Vergünstigungen bei SBB und Reka-Checks, individuelle Weiterbildungsmöglichkeiten, vergünstigte Verpflegung in unseren Restaurants sowie Gratisparkplätzen.",
-        "fr": "immédiatement ou par accord\n\n## 8157 Dielsdorf 80% - 100% Permanent\nLe centre de santé de Dielsdorf est sur PLUS que des soins. Il parle des gens, de la qualité de vie et fait la différence au bon moment.\nEnviron 500 employés de 35 pays s'inscrivent dans la même direction – interprofessionnels, engagés et avec une attitude.\n\n## Leurs tâches\n• Accompagnement et soins des résidents en mettant l'accent sur les soins palliatifs\n• Communication avec les résidents, les proches et l'équipe\n• Gestion de la documentation des soins et préparation de la planification des soins\n• Collaboration au sein de l'équipe interdisciplinaire (soins, services médicaux, thérapeutes, conseils et services sociaux)\n• Hypothèse de la responsabilité quotidienne\n\n## Votre profil\n• Formation terminée en tant que diplômé. Infirmière HF ou un équivalent reconnu SRK\n• La formation continue dans le domaine palliatif ou la volonté d'en terminer une\n• Bonne connaissance de l'allemand en mots et en écriture (au moins niveau B2)\n• Haute compétence sociale, méthodologique et professionnelle\n• Compétences informatiques contemporaines\n• Travail indépendant et travail responsable\n\n## Notre offre\nUne tâche responsable avec une marge de manœuvre dans un environnement varié, orienté vers l'avenir et interprofessionnel. Vous bénéficiez de conditions d'emploi attrayantes: au moins 5 semaines de vacances, de bons avantages sociaux, des réductions aux chèques CFF et Reka, des possibilités de formation individuelle, de la nourriture à prix réduit dans nos restaurants et des places de stationnement gratuites."
-      },
-      "needsRetranslation": false,
-      "location": "Dielsdorf",
-      "canton": "ZH",
-      "url": "https://ohws.prospective.ch/public/v1/jobs/1341696f-b6e0-4cc0-8052-91fbf3bb6ec7",
-      "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:57.781Z",
-      "addressLocality": "Dielsdorf",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8157",
-      "streetAddress": "Dielsdorf",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2896.umantis.com/Vacancies/722/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-schwerpunkt-palliative-care-gz-dielsdorf-dielsdorf"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachperson-hf-schwerpunkt-palliative-care-gz-dielsdorf-dielsdorf"
-        ],
-        "en": [
-          "dipl-pflegefachperson-hf-schwerpunkt-palliative-care-gz-dielsdorf-dielsdorf"
-        ],
-        "fr": [
-          "dipl-pflegefachperson-hf-schwerpunkt-palliative-care-gz-dielsdorf-dielsdorf"
-        ]
-      },
-      "firstSeenAt": "2026-11-03T21:36:03.289Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:32:57.781Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-15T11:00:34.613Z"
-    },
-    {
-      "id": "gz-dielsdorf-12b148387381",
-      "slug": "responsabile-di-divisione-amministrazione-finanze-membro-della-direzione-gesundheitszentrum-dielsdorf-dielsdorf",
-      "slugByLocale": {
-        "it": "responsabile-di-divisione-amministrazione-finanze-membro-della-direzione-gesundheitszentrum-dielsdorf-dielsdorf",
-        "en": "head-of-administration-finance-member-of-the-executive-management-gesundheitszentrum-dielsdorf-dielsdorf",
-        "de": "bereichsleiter-in-administration-finanzen-mitglied-der-geschaftsleitung-gz-dielsdorf",
-        "fr": "responsable-de-secteur-administration-finances-membre-de-la-direction-gesundheitszentrum-dielsdorf-dielsdorf"
-      },
-      "company": "Gesundheitszentrum Dielsdorf",
-      "companyKey": "gz-dielsdorf",
-      "companyDomain": "gz-dielsdorf.ch",
-      "title": "Bereichsleiter:in Administration/Finanzen / Mitglied der Geschäftsleitung",
-      "titleByLocale": {
-        "it": "Responsabile di divisione Amministrazione/Finanze / Membro della direzione",
-        "en": "Head of Administration/Finance / Member of the Executive Management",
-        "de": "Bereichsleiter:in Administration/Finanzen / Mitglied der Geschäftsleitung",
-        "fr": "Responsable de secteur Administration/Finances / Membre de la direction"
-      },
-      "description": "8157 Dielsdorf 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Das Angebot reicht vom Beratungsangebot für ältere Menschen und ihren Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause.\nIm Rahmen einer Nachfolgeregelung suchen wir per April 2027 eine empathische und erfahrene Persönlichkeit.\n\n## Ihre Aufgaben\n• Sie führen, fördern und fordern Ihr Team und entwickeln den Bereich Administration und Finanzen einschliesslich der IT fachlich, personell und organisatorisch weiter\n• Sie verantworten das Finanz- und Rechnungswesen, stellen eine gesetzeskonforme Finanzbuchhaltung einschliesslich der Nebenbücher sowie die jederzeit notwendige Liquidität sicher\n• Sie verantworten das interne und externe Reporting nach den geltenden Rechnungslegungsstandards und sorgen für transparente, aussagekräftige Führungsinformationen\n• Sie verantworten die Kostenrechnung nach den Vorgaben des Branchenverbands sowie den Finanz- und Aufgabenplan\n• Sie planen und steuern den Budgetprozess und stellen dessen termingerechte Durchführung in Zusammenarbeit mit den verantwortlichen Stellen sicher\n• Sie tragen die Verantwortung für die Fakturierung und das Inkasso und gewährleisten effiziente sowie verlässliche Abläufe\n• Sie vertreten den Bereich Administration und Finanzen gegenüber internen und externen Ansprechpartnerinnen und Ansprechpartnern und pflegen eine transparente, adressatengerechte Kommunikationspolitik\n• Sie wirken als Mitglied der Geschäftsleitung an strategischen und bereichsübergreifenden Fragestellungen mit und vertreten Ihre Position auch in anspruchsvollen Situationen klar und standfest\n• Sie übernehmen eine tragende Rolle bei der geplanten Ablösung des ERP-Systems und bringen Ihre Erfahrung in der Digitalisierung, Automatisierung und Optimierung von Prozessen gezielt in das Projekt ein\n• Sie stellen die Führung und Weiterentwicklung der IT sicher und sorgen gemeinsam mit den zuständigen Fachverantwortlichen für einen sicheren, wirtschaftlichen und bedarfsgerechten IT-Betrieb\n\n## Ihr Profil\n• Sie sind eine integre und überzeugende Führungspersönlichkeit mit einem qualifizierten Leistungsausweis im Management und mehrjähriger Erfahrung in einer vergleichbaren Finanzfunktion\n• Sie verfügen über ein betriebswirtschaftliches Studium sowie eine Vertiefung oder Weiterbildung auf Fachhochschul- beziehungsweise Hochschulniveau in Finance und Controlling\n• Sie bringen eine hohe IT-Affinität mit und setzen digitale Möglichkeiten gewinnbringend für das Unternehmen und Ihre Mitarbeitenden ein\n• Sie verfügen idealerweise über praktische Erfahrung mit der Einführung oder Ablösung eines ERP-Systems sowie mit der Automatisierung von Finanz- und Administrationsprozessen\n• Sie zeichnen sich durch ausgeprägte analytische Fähigkeiten, eine vernetzte Denkweise und ein gutes Verständnis für komplexe betriebliche Zusammenhänge aus\n• Sie handeln lösungsorientiert und umsetzungsstark und überzeugen mit einer pragmatischen, strukturierten Arbeitsweise\n• Sie denken unternehmerisch und strategisch, entscheiden verantwortungsbewusst und bleiben auch bei unterschiedlichen Interessen standfest\n• Sie kommunizieren stufengerecht, verfügen über Verhandlungsgeschick und pflegen einen sicheren Umgang mit internen und externen Anspruchsgruppen\n• Sie bringen eine hohe Sozialkompetenz mit und schaffen durch Klarheit, Verlässlichkeit und Wertschätzung ein leistungsförderndes Arbeitsumfeld\n\n## Was Sie erwartet\n• Sie übernehmen eine sinnstiftende, vielseitige und strategisch bedeutsame Führungsrolle mit grossem Gestaltungsspielraum in einer stabilen und gut vernetzten Organisation\n• Sie arbeiten eng mit einer engagierten Geschäftsleitung und einem kompetenten Führungsteam zusammen\n• Sie werden durch ein professionelles, engagiertes und interdisziplinär arbeitendes Team unterstützt\n• Sie erhalten Raum für unternehmerisches Denken sowie nachhaltige Weiterentwicklung von Strukturen, Prozessen und Kultur\n• Sie profitieren von attraktiven Rahmenbedingungen, fairer Vergütung und Entwicklungsmöglichkeiten",
-      "descriptionByLocale": {
-        "it": "8157 Dielsdorf 100% permanente\n\n## Informazioni su di noi\nIl Dielsdorf Health Center è un moderno centro di competenza geriatrica con circa 500 dipendenti da 35 nazioni. L'offerta spazia dai servizi di consulenza per le persone anziane e i loro parenti a cure e cure a lungo termine generali e specializzate a casa.\nCome parte di un regolamento di successione, stiamo cercando una personalità empatica e esperta a partire dall'aprile 2027.\n\n## I loro compiti\n• Guida, promuove e sfida il tuo team e sviluppa l'area di amministrazione e finanza, tra cui IT professionalmente, personale e organizzativa\n• Essi sono responsabili della finanza e della contabilità, assicurano contabilità finanziaria legalmente conforme, compresi i libri secondari e la liquidità necessaria in ogni momento.\n• Essi sono responsabili della segnalazione interna ed esterna secondo gli standard contabili applicabili e garantiscono informazioni di gestione trasparenti e significative\n• Essi sono responsabili della contabilità dei costi secondo le specifiche dell'associazione del settore, nonché del piano finanziario e di attività\n• Pianifichi e controlli il processo di bilancio e garantisci la sua tempestiva attuazione in collaborazione con gli organismi responsabili\n• Sono responsabili della fatturazione e della raccolta del debito e garantiscono processi efficienti e affidabili\n• Esse rappresentano l'area dell'amministrazione e del finanziamento a contatti interni ed esterni e mantengono una politica di comunicazione trasparente e orientata al destinatario.\n• Come membro del team di gestione, partecipi a questioni strategiche e cross-divisionali e rappresenti la tua posizione chiaramente e fermamente anche in situazioni difficili.\n• Si svolgerà un ruolo chiave nella sostituzione pianificata del sistema ERP e contribuire alla digitalizzazione, automazione e ottimizzazione dei processi al progetto.\n• Garantiscono la gestione e l'ulteriore sviluppo dell'IT e insieme agli specialisti responsabili assicurano un funzionamento IT sicuro, economico e basato sulle esigenze\n\n## Il tuo profilo\n• Sei un leader onesto e convincente con un track record qualificato nella gestione e diversi anni di esperienza in una funzione finanziaria comparabile.\n• Hai uno studio d'affari, nonché un'approfondimento o un'ulteriore formazione a livello universitario o universitario in finanza e controllo\n• Hai un'alta affinità IT e utilizzi le opportunità digitali con profitto per l'azienda e i tuoi dipendenti\n• Idealmente, si ha esperienza pratica con l'introduzione o la sostituzione di un sistema ERP, nonché con l'automazione dei processi finanziari e amministrativi.\n• Sono caratterizzati da forti competenze analitiche, una mentalità in rete e una buona comprensione di contesti operativi complessi\n• Agisci soluzione orientata e fortemente implementata e convinci con un metodo di lavoro pragmatico e strutturato\n• Pensano in modo imprenditoriale e strategico, prendono decisioni responsabili e rimangono fermi anche con interessi diversi\n• Essi comunicano passo dopo passo, hanno competenze di negoziazione e mantenere un rapporto sicuro con gli stakeholder interni ed esterni.\n• Portano un alto livello di competenza sociale e creano un ambiente di lavoro che migliora le prestazioni attraverso chiarezza, affidabilità e apprezzamento\n\n## Cosa aspettarsi\n• Si assume un ruolo di leadership significativo, versatile e strategicamente importante con un grande approccio creativo in un'organizzazione stabile e ben collegata\n• Si lavora a stretto contatto con un team di gestione dedicato e un team di leadership competente\n• Sono supportati da un team professionale, impegnato e interdisciplinare\n• Ottieni spazio per il pensiero imprenditoriale e per un ulteriore sviluppo sostenibile di strutture, processi e cultura\n• Lei beneficia di condizioni quadro interessanti, di compensazione equa e di opportunità di sviluppo",
-        "en": "8157 Dielsdorf 100% Permanent\n\n## About us\nThe Dielsdorf Health Center is a modern geriatric competence center with around 500 employees from 35 nations. The offer ranges from counselling services for older people and their relatives to general and specialized long-term care and care at home.\nAs part of a succession regulation, we are looking for an empathetic and experienced personality as of April 2027.\n\n## Their tasks\n• You lead, promote and challenge your team and develop the area of administration and finance including IT professionally, personnel and organizationally\n• They are responsible for finance and accounting, ensure legally compliant financial accounting including the secondary books and the necessary liquidity at all times.\n• They are responsible for internal and external reporting in accordance with the applicable accounting standards and ensure transparent, meaningful management information\n• They are responsible for the cost accounting according to the specifications of the industry association as well as the financial and task plan\n• You plan and control the budget process and ensure its timely implementation in cooperation with the responsible bodies\n• They are responsible for invoicing and debt collection and ensure efficient and reliable processes\n• They represent the area of administration and finance to internal and external contacts and maintain a transparent, addressee-oriented communication policy.\n• As a member of the management team, you participate in strategic and cross-divisional issues and represent your position clearly and firmly even in demanding situations.\n• You will play a key role in the planned replacement of the ERP system and contribute your experience in the digitization, automation and optimization of processes to the project.\n• They ensure the management and further development of IT and together with the responsible specialists ensure a secure, economical and needs-based IT operation\n\n## Your profile\n• You are an honest and convincing leader with a qualified track record in management and several years of experience in a comparable financial function.\n• You have a business studies as well as a deepening or further education at university or university level in finance and controlling\n• You have a high IT affinity and use digital opportunities profitably for the company and your employees\n• Ideally, you have practical experience with the introduction or replacement of an ERP system as well as with the automation of finance and administration processes.\n• They are characterized by strong analytical skills, a networked mindset and a good understanding of complex operational contexts\n• You act solution-oriented and strongly implemented and convince with a pragmatic, structured working method\n• They think entrepreneurially and strategically, make responsible decisions and remain steadfast even with different interests\n• They communicate step-by-step, have negotiation skills and maintain a secure relationship with internal and external stakeholders.\n• They bring a high level of social competence and create a performance-enhancing working environment through clarity, reliability and appreciation\n\n## What to expect\n• You take on a meaningful, versatile and strategically important leadership role with great creative leeway in a stable and well-connected organization\n• You work closely with a dedicated management team and a competent leadership team\n• They are supported by a professional, committed and interdisciplinary team\n• You get space for entrepreneurial thinking and sustainable further development of structures, processes and culture\n• You benefit from attractive framework conditions, fair compensation and development opportunities",
-        "de": "8157 Dielsdorf 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Das Angebot reicht vom Beratungsangebot für ältere Menschen und ihren Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause.\nIm Rahmen einer Nachfolgeregelung suchen wir per April 2027 eine empathische und erfahrene Persönlichkeit.\n\n## Ihre Aufgaben\n• Sie führen, fördern und fordern Ihr Team und entwickeln den Bereich Administration und Finanzen einschliesslich der IT fachlich, personell und organisatorisch weiter\n• Sie verantworten das Finanz- und Rechnungswesen, stellen eine gesetzeskonforme Finanzbuchhaltung einschliesslich der Nebenbücher sowie die jederzeit notwendige Liquidität sicher\n• Sie verantworten das interne und externe Reporting nach den geltenden Rechnungslegungsstandards und sorgen für transparente, aussagekräftige Führungsinformationen\n• Sie verantworten die Kostenrechnung nach den Vorgaben des Branchenverbands sowie den Finanz- und Aufgabenplan\n• Sie planen und steuern den Budgetprozess und stellen dessen termingerechte Durchführung in Zusammenarbeit mit den verantwortlichen Stellen sicher\n• Sie tragen die Verantwortung für die Fakturierung und das Inkasso und gewährleisten effiziente sowie verlässliche Abläufe\n• Sie vertreten den Bereich Administration und Finanzen gegenüber internen und externen Ansprechpartnerinnen und Ansprechpartnern und pflegen eine transparente, adressatengerechte Kommunikationspolitik\n• Sie wirken als Mitglied der Geschäftsleitung an strategischen und bereichsübergreifenden Fragestellungen mit und vertreten Ihre Position auch in anspruchsvollen Situationen klar und standfest\n• Sie übernehmen eine tragende Rolle bei der geplanten Ablösung des ERP-Systems und bringen Ihre Erfahrung in der Digitalisierung, Automatisierung und Optimierung von Prozessen gezielt in das Projekt ein\n• Sie stellen die Führung und Weiterentwicklung der IT sicher und sorgen gemeinsam mit den zuständigen Fachverantwortlichen für einen sicheren, wirtschaftlichen und bedarfsgerechten IT-Betrieb\n\n## Ihr Profil\n• Sie sind eine integre und überzeugende Führungspersönlichkeit mit einem qualifizierten Leistungsausweis im Management und mehrjähriger Erfahrung in einer vergleichbaren Finanzfunktion\n• Sie verfügen über ein betriebswirtschaftliches Studium sowie eine Vertiefung oder Weiterbildung auf Fachhochschul- beziehungsweise Hochschulniveau in Finance und Controlling\n• Sie bringen eine hohe IT-Affinität mit und setzen digitale Möglichkeiten gewinnbringend für das Unternehmen und Ihre Mitarbeitenden ein\n• Sie verfügen idealerweise über praktische Erfahrung mit der Einführung oder Ablösung eines ERP-Systems sowie mit der Automatisierung von Finanz- und Administrationsprozessen\n• Sie zeichnen sich durch ausgeprägte analytische Fähigkeiten, eine vernetzte Denkweise und ein gutes Verständnis für komplexe betriebliche Zusammenhänge aus\n• Sie handeln lösungsorientiert und umsetzungsstark und überzeugen mit einer pragmatischen, strukturierten Arbeitsweise\n• Sie denken unternehmerisch und strategisch, entscheiden verantwortungsbewusst und bleiben auch bei unterschiedlichen Interessen standfest\n• Sie kommunizieren stufengerecht, verfügen über Verhandlungsgeschick und pflegen einen sicheren Umgang mit internen und externen Anspruchsgruppen\n• Sie bringen eine hohe Sozialkompetenz mit und schaffen durch Klarheit, Verlässlichkeit und Wertschätzung ein leistungsförderndes Arbeitsumfeld\n\n## Was Sie erwartet\n• Sie übernehmen eine sinnstiftende, vielseitige und strategisch bedeutsame Führungsrolle mit grossem Gestaltungsspielraum in einer stabilen und gut vernetzten Organisation\n• Sie arbeiten eng mit einer engagierten Geschäftsleitung und einem kompetenten Führungsteam zusammen\n• Sie werden durch ein professionelles, engagiertes und interdisziplinär arbeitendes Team unterstützt\n• Sie erhalten Raum für unternehmerisches Denken sowie nachhaltige Weiterentwicklung von Strukturen, Prozessen und Kultur\n• Sie profitieren von attraktiven Rahmenbedingungen, fairer Vergütung und Entwicklungsmöglichkeiten",
-        "fr": "8157 Dielsdorf 100% Permanent\n\n## À propos de nous\nLe Dielsdorf Health Center est un centre de compétences gériatriques moderne avec environ 500 employés de 35 pays. L'offre va des services de conseil pour les personnes âgées et leurs proches aux soins généraux et spécialisés de longue durée et aux soins à domicile.\nDans le cadre d'un règlement de succession, nous cherchons une personnalité empathique et expérimentée à partir d'avril 2027.\n\n## Leurs tâches\n• Vous dirigez, promeutz et défiez votre équipe et développez le domaine de l'administration et des finances, y compris les TI professionnellement, le personnel et l'organisation\n• Ils sont responsables des finances et de la comptabilité, assurent une comptabilité financière conforme à la loi, y compris les livres secondaires et les liquidités nécessaires en tout temps.\n• Ils sont responsables de l'établissement des rapports internes et externes conformément aux normes comptables applicables et assurent la transparence et la pertinence de l'information de gestion\n• Ils sont responsables de la comptabilité des coûts selon les spécifications de l'association industrielle ainsi que du plan financier et des tâches\n• Vous planifiez et contrôlez le processus budgétaire et assurez sa mise en œuvre en temps opportun en coopération avec les organismes responsables\n• Ils sont responsables de la facturation et du recouvrement de la dette et assurent des processus efficaces et fiables\n• Ils représentent le domaine de l'administration et des finances pour les contacts internes et externes et maintiennent une politique de communication transparente axée sur les destinataires.\n• En tant que membre de l'équipe de gestion, vous participez à des questions stratégiques et interdivisionnelles et représentez votre position clairement et fermement même dans des situations exigeantes.\n• Vous jouerez un rôle clé dans le remplacement prévu du système ERP et apporterez votre expérience dans la numérisation, l'automatisation et l'optimisation des processus au projet.\n• Ils assurent la gestion et le développement des technologies de l'information et, en collaboration avec les spécialistes responsables, assurent un fonctionnement informatique sûr, économique et fondé sur les besoins.\n\n## Votre profil\n• Vous êtes un leader honnête et convaincant avec un bilan qualifié en gestion et plusieurs années d'expérience dans une fonction financière comparable.\n• Vous avez des études de commerce ainsi qu'un approfondissement ou une formation complémentaire au niveau universitaire ou universitaire en finance et contrôle\n• Vous avez une forte affinité informatique et utilisez les opportunités numériques avec profit pour l'entreprise et vos employés\n• Idéalement, vous avez une expérience pratique de l'introduction ou du remplacement d'un système ERP ainsi que de l'automatisation des processus financiers et administratifs.\n• Ils se caractérisent par de solides compétences analytiques, une mentalité en réseau et une bonne compréhension des contextes opérationnels complexes\n• Vous agissez en fonction de la solution et fortement mis en œuvre et convaincre avec une méthode de travail pragmatique et structurée\n• Ils pensent de manière entrepreneuriale et stratégique, prennent des décisions responsables et restent fermes même avec des intérêts différents\n• Ils communiquent étape par étape, possèdent des compétences en négociation et entretiennent des relations sûres avec les intervenants internes et externes.\n• Ils apportent un haut niveau de compétence sociale et créent un environnement de travail qui améliore les performances grâce à la clarté, la fiabilité et l'appréciation\n\n## À quoi s'attendre\n• Vous assumez un rôle de leadership significatif, polyvalent et stratégiquement important avec une grande latitude créative dans une organisation stable et bien connectée\n• Vous travaillez en étroite collaboration avec une équipe de direction spécialisée et une équipe de direction compétente\n• Ils sont soutenus par une équipe professionnelle, engagée et interdisciplinaire\n• Vous obtenez un espace pour la pensée entrepreneuriale et le développement durable des structures, des processus et de la culture\n• Vous bénéficiez de conditions-cadres attrayantes, d'une rémunération équitable et de possibilités de développement"
-      },
-      "needsRetranslation": false,
-      "location": "Dielsdorf",
-      "canton": "ZH",
-      "url": "https://ohws.prospective.ch/public/v1/jobs/41b32f60-cb8e-4dcd-8bcb-9d803aa94962",
-      "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:57.769Z",
-      "addressLocality": "Dielsdorf",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8157",
-      "streetAddress": "Dielsdorf",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-18",
-      "postedDate": "2026-11-18",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.keller-beratung.ch/ojp/#!/cvdropper/ecd7e050588e46cda5841ff9a8f36ce4/DE?src=kw4c3bb6081mjxxsyz4ynjvdsrkxg267ho4yfmym3t4cekic8hw0ix4rr08o6l4b",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "bereichsleiter-in-administration-finanzen-mitglied-der-geschaftsleitung-gz-dielsdorf"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "bereichsleiter-in-administration-finanzen-mitglied-der-geschaftsleitung-gz-dielsdorf"
-        ],
-        "en": [
-          "bereichsleiter-in-administration-finanzen-mitglied-der-geschaftsleitung-gz-dielsdorf"
-        ],
-        "fr": [
-          "bereichsleiter-in-administration-finanzen-mitglied-der-geschaftsleitung-gz-dielsdorf"
-        ]
-      },
-      "firstSeenAt": "2026-11-18T21:28:21.198Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:32:57.769Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-15T11:00:34.613Z"
+      "firstSeenAt": "2026-08-12T10:40:41.319Z"
     }
   ]
 }

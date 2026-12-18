@@ -31,7 +31,7 @@
   const FILE_BROWSE_RE = /\bbrowse\b/i;
   const START_DATE_AVAILABILITY_RE = /\b(earliest available|start date|available from|notice period|preavviso|data di inizio|data d entrata|date de debut|date d entree|eintritt|verfugbar ab)\b/i;
   const WORK_SCHEDULE_ONLY_RE = /^(full[ -]?time|part[ -]?time|full[ -]?time\/part[ -]?time|tempo pieno|tempo parziale|a tempo pieno|a tempo parziale|vollzeit|teilzeit|temps plein|temps partiel)$/i;
-  const CONFIRM_RE = /(thank you (very much |so much )?for (your )?(?:application|applying)\b|many thanks for (your )?(?:application|applying)\b|thanks for applying|application (has been )?(received|submitted|sent)|we have received your application\b|you have successfully (?:applied|submitted (?:your )?application|sent (?:your )?application)|vielen dank für (ihre|deine) bewerbung|wir haben (ihre|deine) unterlagen erhalten|(ihre|deine) bewerbung (?:auf das stellenangebot (?:(?!\bwurde\b)[^.!?\r\n]){1,240} )?(ist )?(eingegangen|erhalten|wurde (erfolgreich )?(übermittelt|gesendet|eingereicht))|\b(sie haben sich|du hast dich) erfolgreich (auf [^.]{0,80} )?beworben|\bdu hast deine bewerbung erfolgreich (?:abgesendet|abgeschickt|gesendet|eingereicht|übermittelt)|grazie per (?:(?:la tua|la sua) candidatura\b|aver inviato (?:(?:la|la tua|la sua) )?candidatura\b|esserti candidat[oa]\b)|(?:la|ti|vi) ringraziamo per (?:la|l['’])\s*(?:(?:sua|tua|vostra)\s+)?candidatur\w*|candidatura (è stata )?(inviata|ricevuta)|abbiamo ricevuto (?:la )?(?:tua|sua|vostra) candidatura\b|(?:la|l['’])\s*(?:tua|sua|vostra) candidatura (?:è stata )?(?:correttamente )?(?:inoltrata|ricevuta|inviata)|ti sei candidat[oa] con successo|(?:hai|avete) inviato con successo (?:la )?(?:tua |vostra )?candidatura|merci pour votre candidature|votre candidature a (bien )?été (envoyée|reçue|transmise)|vous avez postulé avec succès|vous avez envoyé (?:votre )?candidature avec succès)/i;
+  const CONFIRM_RE = /(thank you (very much |so much )?for (your )?(?:application|applying)\b|many thanks for (your )?(?:application|applying)\b|thanks for applying|application (has been )?(received|submitted|sent)|we have received your application\b|you have successfully (?:applied|submitted (?:your )?application|sent (?:your )?application)|vielen dank für (ihre|deine) bewerbung|wir haben (ihre|deine) unterlagen erhalten|(ihre|deine) bewerbung (?:auf das stellenangebot (?:(?!\bwurde\b)[^.!?\r\n]){1,240} )?(ist )?(eingegangen|erhalten|wurde (erfolgreich )?(übermittelt|gesendet|eingereicht))|(?<=(?:^|[\n.!?✓✔✅])[\s"'«»“”‘’✓✔✅\uD800-\uDFFF,|·•›-]*(?:(?:home(?:page)?|pagina iniziale|pagina principale|(?:vai|passa|salta) al contenuto(?: principale)?|startseite|zum (?:haupt)?inhalt(?: springen)?|candidatura|bewerbung)(?:[\s,|·•›-]+(?:home(?:page)?|pagina iniziale|pagina principale|(?:vai|passa|salta) al contenuto(?: principale)?|startseite|zum (?:haupt)?inhalt(?: springen)?|candidatura|bewerbung)){0,2}|(?:grazie|perfetto|complimenti|congratulazioni|fatto|ottimo|danke|vielen dank|herzlichen glückwunsch|gratulation)(?:\s+[A-Za-zÀ-ÖØ-öø-ÿ]+){0,2}\s*[,.!])?[\s"'«»“”‘’✓✔✅\uD800-\uDFFF,|·•›-]*)(?:ihre|deine) bewerbung wurde (?:erfolgreich )?(?:abgeschickt|abgesendet|versendet)\b(?![^.!?\n]*\?)|\b(sie haben sich|du hast dich) erfolgreich (auf [^.]{0,80} )?beworben|\bdu hast deine bewerbung erfolgreich (?:abgesendet|abgeschickt|gesendet|eingereicht|übermittelt)|grazie per (?:(?:la tua|la sua) candidatura\b|aver inviato (?:(?:la|la tua|la sua) )?candidatura\b|esserti candidat[oa]\b)|(?:la|ti|vi) ringraziamo per (?:la|l['’])\s*(?:(?:sua|tua|vostra)\s+)?candidatur\w*|candidatura (è stata )?(inviata|ricevuta)|abbiamo ricevuto (?:la )?(?:tua|sua|vostra) candidatura\b|(?:la|l['’])\s*(?:tua|sua|vostra) candidatura (?:è stata )?(?:correttamente )?(?:inoltrata|ricevuta|inviata)|(?<=(?:^|[\n.!?✓✔✅])[\s"'«»“”‘’✓✔✅\uD800-\uDFFF,|·•›-]*(?:(?:home(?:page)?|pagina iniziale|pagina principale|(?:vai|passa|salta) al contenuto(?: principale)?|startseite|zum (?:haupt)?inhalt(?: springen)?|candidatura|bewerbung)(?:[\s,|·•›-]+(?:home(?:page)?|pagina iniziale|pagina principale|(?:vai|passa|salta) al contenuto(?: principale)?|startseite|zum (?:haupt)?inhalt(?: springen)?|candidatura|bewerbung)){0,2}|(?:grazie|perfetto|complimenti|congratulazioni|fatto|ottimo|danke|vielen dank|herzlichen glückwunsch|gratulation)(?:\s+[A-Za-zÀ-ÖØ-öø-ÿ]+){0,2}\s*[,.!])?[\s"'«»“”‘’✓✔✅\uD800-\uDFFF,|·•›-]*)la (?:tua|sua|vostra) domanda (?:è|e['’]) stata (?:correttamente |con successo )?(?:inviata|inoltrata|ricevuta|trasmessa)\b(?![^.!?\n]*\?)|ti sei candidat[oa] con successo|(?:hai|avete) inviato con successo (?:la )?(?:tua |vostra )?candidatura|merci pour votre candidature|votre candidature a (bien )?été (envoyée|reçue|transmise)|vous avez postulé avec succès|vous avez envoyé (?:votre )?candidature avec succès)/i;
   const REFUSED_RE = /(non siamo riusciti a inviare la (tua|sua) candidatura|impossibile inviare la candidatura|we (couldn['’]?t|could not|were unable to) (submit|send) your application|your application could not be (submitted|sent)|(ihre|deine) bewerbung konnte nicht (gesendet|übermittelt|abgeschickt) werden|wir konnten (ihre|deine) bewerbung nicht (senden|übermitteln)|nous n['’]avons pas pu (envoyer|transmettre) votre candidature|votre candidature n['’]a pas pu être (envoyée|transmise))/i;
   const { APPLY_RE, APPLY_LATER_RE, startsApplication, preferredDocumentControls, isNonCvDocumentLabel, residenceFieldRole, mentionsResidenceFieldRole, isIdentityEmailCaption, hasResidencePurpose, hasTelephonePurpose, hasAddressContextOwnership, hasConsentContradiction, isApplicationDataProcessingConsent, minimumDataRetentionOption, isPrivacyReviewAcknowledgment, privacyReviewAcknowledgmentShape, privacySemanticIdentifiers, isOptionalPurpose } = root.AssistedApplyControls;
   const NOT_ADVANCE_RE = /(\bback\b|zurück|indietro|précédent|retour|cancel|abbrechen|annulla|annuler|\bclose\b|\bschlie(ß|ss)en\b|\bchiudi\b|\bfermer\b|\bsign (in|up|out)\b|\bsign\b|log ?in|log ?out|anmeld|abmeld|accedi|\besci\b|connexion|regist|konto|account|delete|löschen|elimina|supprimer)/i;
@@ -103,6 +103,10 @@
     ['street', /(\bstreet|\bvia\b|strasse|\badresse|\bindirizzo|\brue\b)/],
     ['country', /\b(paese|country|land|pays|nazione)\b/],
     ['linkedin', /\blinkedin\b/],
+    // The links given with the CV; the site only as the field's whole caption.
+    ['github', /\bgithub\b/],
+    ['publications', /\b(publications?|pubblicazion[ei]|publikationen|ver(?:o|oe)ffentlichungen|google scholar|orcid)\b/],
+    ['website', /^(?:(?:your|il tuo|la tua|ihre?|votre) )?(?:(?:personal|personale|personliche?|personnel(?:le)?) )?(?:web ?site|webseite|homepage|home page|portfolio|sito(?: web)?|site(?: web)?)(?: personale| personnel| personlich)?(?: url| link)?$/],
     ['availability', /\b(availability|available|start date|notice period|preavviso|disponibil|verfugbarkeit|verfugbar|eintritt|date de debut|date d entree)\b/],
     ['salary', /\b(salary|wage|compensation|pay|gehalt|loh(n|nvorstellung)|salario|salarial|stipendio|salary expectations)\b/],
   ];
@@ -480,7 +484,8 @@
   }
 
   /** The words a person reads for this control. */
-  const QUESTION_GROUP_SELECTOR = 'fieldset, [role="group"], [role="radiogroup"], .field, .form-group, .application-question, li';
+  const QUESTION_GROUP_SELECTOR = '.formControl, fieldset, [role="group"], [role="radiogroup"], .field, .form-group, .application-question, li';
+  const REQUIRED_MARKER_ONLY = /^(?:\*|\(?\s*(?:erforderlich|pflichtfeld|required|mandatory|obbligatorio|obligatoire|obligatorisch)\s*\)?)$/i;
   const QUESTION_LABEL_SELECTOR = 'legend, .label, .question, h1, h2, h3, h4, [role="heading"], label, [class*="label"], [class*="question"], [class*="title"]';
   const DATE_QUESTION_SELECTOR = '[ui5-date-picker], [data-scope="date-picker"][data-part="root"]';
   const QUESTION_CONTROL_SELECTOR = `input, select, textarea, [role="combobox"], [role="radio"], [role="checkbox"], button[aria-haspopup="listbox"], [role="button"][aria-haspopup="listbox"], ${DATE_QUESTION_SELECTOR}`;
@@ -614,10 +619,12 @@
       const nearby = nearbyText(element);
       if (nearby) return nearby;
     }
-    // A field group (Zag/Ark, fieldset): its own label or legend.
-    for (const legend of ownedGroupLabels(group, QUESTION_LABEL_SELECTOR, element)) {
-      if (!legend.contains(element) && textOf(legend)) return textOf(legend);
-    }
+    // A field group (Zag/Ark, DocuWare .formControl, fieldset): its own label or legend.
+    const groupLabels = ownedGroupLabels(group, QUESTION_LABEL_SELECTOR, element)
+      .filter((legend) => !legend.contains(element) && textOf(legend));
+    const substantive = groupLabels.find((legend) => !REQUIRED_MARKER_ONLY.test(textOf(legend)));
+    if (substantive) return textOf(substantive);
+    if (groupLabels[0]) return textOf(groupLabels[0]);
     const described = accessibleDescriptionOf(element);
     if (described.ambiguous) return '';
     if (described.text) return described.text;
@@ -803,8 +810,11 @@
       if (node) labels.add(node);
     }
     const group = element.closest(QUESTION_GROUP_SELECTOR);
+    const singleGroup = Boolean(group && oneQuestionGroup(group, element));
     for (const groupLabel of ownedGroupLabels(group, QUESTION_LABEL_SELECTOR, element)) {
-      if (!groupLabel.contains(element) && markerText(groupLabel) === labelText) labels.add(groupLabel);
+      if (groupLabel.contains(element)) continue;
+      const text = markerText(groupLabel);
+      if (text === labelText || (singleGroup && REQUIRED_MARKER_ONLY.test(text))) labels.add(groupLabel);
     }
     const marker = (node, adjacent = false) => {
       if (node.nodeType === 1 && (node.hasAttribute('data-required') || hasAriaRequired(node))) return true;
@@ -1367,6 +1377,9 @@
       case 'street': return address.street;
       case 'country': return address.country || (locationParts.length > 1 ? locationParts[locationParts.length - 1] : '');
       case 'linkedin': return id.linkedin;
+      case 'github': return id.github;
+      case 'publications': return id.publications;
+      case 'website': return id.website;
       case 'birthDate': return kit.profile?.dateOfBirth;
       case 'birthDateDay': {
         const date = parseDate(kit.profile?.dateOfBirth);

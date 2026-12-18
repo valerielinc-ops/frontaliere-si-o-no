@@ -1,6 +1,6 @@
 /**
  * pr-body-closing-ref-monitor — il fixer non chiude al merge una issue che un
- * monitor chiude da sé sulla misura.
+ * monitor o reconciler chiude da sé sulla misura.
  *
  * Una issue `[crawler-health] <slug>: crawler unhealthy` la apre e la risolve
  * `crawler-health-monitor.yml`: lo step che seleziona le aperte con quel
@@ -11,12 +11,12 @@
  * (2026-10-02/03: #10945, #10947, #10948, #11089). `closingRefFor` emette quindi
  * `Addresses #N` per quel prefisso.
  *
- * `Addresses` è sicuro SOLO finché il closer del monitor esiste e seleziona lo
- * stesso prefisso: senza, la issue resterebbe aperta per sempre. Il secondo
- * blocco lega la regex del generatore al filtro di quello step, letto dal YAML.
+ * `Addresses` è sicuro SOLO finché il closer esiste e seleziona la stessa
+ * famiglia: senza, la issue resterebbe aperta per sempre. I test legano le
+ * regex del generatore ai filtri/titoli dei closer e alle loro prove di recupero.
  *
- * Se questo test diventa rosso: «Closes su issue [crawler-health]: il closer
- * del monitor o il prefisso del titolo non coincidono più».
+ * Se questo test diventa rosso: «Closes su issue monitor-owned: il closer o il
+ * prefisso del titolo non coincidono più».
  */
 
 import { describe, it, expect } from 'vitest';
@@ -26,12 +26,22 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 
 import {
+  CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE,
+  CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE,
+  CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE,
   MONITOR_OWNED_CLOSE_TITLE_RE,
   closingRefFor,
 } from '../scripts/lib/pr-body-generator-contract.mjs';
+import {
+  ISSUE_TITLE_PREFIX,
+  functionReconcile,
+  titleFor,
+} from '../scripts/cloud-function-error-issue-sync.mjs';
+const crawlerFailureCloser = await import('../scripts/ci/close-recovered-failure-issues.mjs');
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MONITOR_WORKFLOW = '.github/workflows/crawler-health-monitor.yml';
+const CRAWLER_FAILURE_CLOSER_WORKFLOW = '.github/workflows/close-recovered-failure-issues.yml';
 
 type Step = { name?: string; run?: string };
 type Workflow = { on?: Record<string, unknown>; jobs?: Record<string, { steps?: Step[] }> };
@@ -44,6 +54,22 @@ async function monitorWorkflow(): Promise<Workflow> {
 async function monitorSteps(): Promise<Step[]> {
   const wf = await monitorWorkflow();
   return Object.values(wf.jobs ?? {}).flatMap((job) => job.steps ?? []);
+}
+
+async function crawlerFailureCloserWorkflow(): Promise<Workflow> {
+  const raw = await fs.readFile(path.join(REPO, CRAWLER_FAILURE_CLOSER_WORKFLOW), 'utf-8');
+  return YAML.parse(raw) as Workflow;
+}
+
+function isCrawlerMemberTarget(
+  value: unknown,
+): value is { kind: 'member'; slug: string; group: string; key: string } {
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as Record<string, unknown>;
+  return candidate.kind === 'member'
+    && typeof candidate.slug === 'string'
+    && typeof candidate.group === 'string'
+    && typeof candidate.key === 'string';
 }
 
 /** Lo step che RISOLVE le issue: chiama il creator con `--resolve`. */
@@ -75,6 +101,69 @@ describe('closingRefFor sulle issue di un monitor', () => {
     expect(res.line).toBe('Addresses #10945');
     expect(res.aggregate).toBe(false);
     expect(res.reason).toMatch(/monitor/);
+  });
+
+  it('emette Addresses per il titolo prodotto dal monitor Cloud Function Errors', () => {
+    const title = titleFor({ name: 'processcandidateproposalrefresh' });
+    expect(CLOUD_FUNCTION_ERROR_MONITOR_CLOSE_TITLE_RE.source).toBe(`^${ISSUE_TITLE_PREFIX}`);
+    expect(MONITOR_OWNED_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(closingRefFor({ number: 21891, title, body: '', labels: [] })).toMatchObject({
+      line: 'Addresses #21891', keyword: 'Addresses', aggregate: false,
+    });
+
+    const completeMeasurement = {
+      functions: [],
+      window: { hours: 24, to: '2026-12-17T08:00:00.000Z' },
+      complete: true,
+      minErrors: 5,
+    };
+    const reconcile = functionReconcile(completeMeasurement);
+    expect(reconcile.confirmations).toBe(1);
+    expect(reconcile.verdictFor({ title })).toMatchObject({ clean: true, complete: true });
+    expect(functionReconcile({ ...completeMeasurement, complete: false })
+      .verdictFor({ title })).toMatchObject({ clean: false, complete: false });
+  });
+
+  it('emette Addresses per Crawler Failure: Run <slug> e lo lega al reconciler health+ledger', async () => {
+    const title = 'Crawler Failure: Run fust';
+    expect(CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.test(title)).toBe(true);
+    expect(CRAWLER_FAILURE_MONITOR_CLOSE_TITLE_RE.test('Crawler Failure: Run ')).toBe(false);
+    expect(closingRefFor({ number: 21936, title, body: '', labels: [] })).toMatchObject({
+      line: 'Addresses #21936', keyword: 'Addresses', aggregate: false,
+    });
+
+    const workflow = await crawlerFailureCloserWorkflow();
+    const steps = Object.values(workflow.jobs ?? {}).flatMap((job) => job.steps ?? []);
+    expect(workflow.on?.schedule, `${CRAWLER_FAILURE_CLOSER_WORKFLOW} deve girare in automatico`).toBeTruthy();
+    expect(steps.some((step) => (step.run ?? '').includes('scripts/ci/close-recovered-failure-issues.mjs'))).toBe(true);
+
+    const resolvedTarget = crawlerFailureCloser.crawlerSiteEvidenceTarget({ title, workflow: 'Run fust' });
+    if (!isCrawlerMemberTarget(resolvedTarget)) {
+      throw new Error('Expected the Fust failure issue to resolve to a member target.');
+    }
+    const target = resolvedTarget;
+    expect(target).toMatchObject({ kind: 'member', slug: 'fust', group: '23' });
+    const sinceMs = Date.parse('2026-12-17T00:00:00.000Z');
+    const ledgerEntries = [{
+      group: target.group,
+      callerRepository: crawlerFailureCloser.CLOUD_RUN_CALLER_REPOSITORY,
+      checkedAt: '2026-12-18T00:00:00.000Z',
+      valid: true,
+      reasons: [],
+    }];
+    const healthy = {
+      crawlers: {
+        [target.key]: { lastSuccessfulRunAt: '2026-12-18T00:00:00.000Z', status: 'healthy' },
+      },
+    };
+    expect(crawlerFailureCloser.siteRecoveryVerdict({
+      issue: { title }, target, ledgerEntries, health: healthy, sinceMs,
+    })).toMatchObject({ action: 'close', reason: 'member-health-and-group-ledger' });
+    expect(crawlerFailureCloser.siteRecoveryVerdict({
+      issue: { title }, target, ledgerEntries,
+      health: { crawlers: { [target.key]: { lastSuccessfulRunAt: '2026-12-18T00:00:00.000Z', status: 'broken' } } },
+      sinceMs,
+    })).toMatchObject({ action: 'keep' });
   });
 
   it('lascia Closes alla stessa issue con un titolo ordinario', async () => {
@@ -137,8 +226,8 @@ describe('accoppiamento con il closer di crawler-health-monitor.yml', () => {
     expect(
       source,
       `Closes su issue [crawler-health]: il closer del monitor («${closer!.name}») `
-        + 'e MONITOR_OWNED_CLOSE_TITLE_RE non selezionano più lo stesso prefisso.',
-    ).toBe(MONITOR_OWNED_CLOSE_TITLE_RE.source);
+        + 'e CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE non selezionano più lo stesso prefisso.',
+    ).toBe(CRAWLER_HEALTH_MONITOR_CLOSE_TITLE_RE.source);
 
     const wf = await monitorWorkflow();
     expect(
