@@ -6,6 +6,8 @@
 export function armWorkdayStepDispatchGuardInPage(button, {
   token = '',
   expectedButtonId = '',
+  acknowledgementBindingName = '',
+  acknowledgementSecret = '',
   expectedDocumentInstance = '',
   expectedControlInstance = '',
   expectedFormId = '',
@@ -21,6 +23,8 @@ export function armWorkdayStepDispatchGuardInPage(button, {
   const fail = reason => ({ ok: false, reason });
   if (!document || !view || typeof token !== 'string' || !token
     || !expectedButtonId || !expectedDocumentInstance || !expectedControlInstance
+    || !acknowledgementBindingName || !acknowledgementSecret
+    || typeof view[acknowledgementBindingName] !== 'function'
     || !expectedFormId || !expectedFormInstance || !expectedUrl) return fail('invalid_dispatch_binding');
   let nextRe;
   let submitRe;
@@ -77,6 +81,7 @@ export function armWorkdayStepDispatchGuardInPage(button, {
     || (view.__frontaliereWorkdayStepDispatchGuards = Object.create(null));
   if (registry[token]) return fail('dispatch_token_in_use');
   const state = { button, status: 'armed', reason: '', dispatchCount: 0, eventNames: [], listener: null };
+  const acknowledgeDispatch = view[acknowledgementBindingName];
   const block = (event, reason) => {
     state.status = 'blocked';
     state.reason = reason;
@@ -85,15 +90,15 @@ export function armWorkdayStepDispatchGuardInPage(button, {
     event.stopImmediatePropagation();
   };
   state.listener = event => {
-    const path = typeof event.composedPath === 'function' ? event.composedPath() : [event.target];
-    const touchesExpectedId = path.some(node => node?.nodeType === 1
-      && String(node.getAttribute?.('data-aa-id') || '') === expectedButtonId);
-    if (!path.includes(button) && !touchesExpectedId) return;
     if (state.status === 'blocked') {
       block(event, state.reason || 'dispatch_already_blocked');
       return;
     }
-    if (event.target !== button) {
+    const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+    const eventBelongsToButton = path.includes(button)
+      || event.target === button
+      || button.contains?.(event.target) === true;
+    if (!eventBelongsToButton) {
       block(event, 'dispatch_target_changed');
       return;
     }
@@ -106,6 +111,30 @@ export function armWorkdayStepDispatchGuardInPage(button, {
         block(event, 'duplicate_dispatch');
         return;
       }
+      let acknowledgement;
+      try {
+        acknowledgement = acknowledgeDispatch({
+          token,
+          secret: acknowledgementSecret,
+          buttonId: expectedButtonId,
+          documentInstance: expectedDocumentInstance,
+          controlInstance: expectedControlInstance,
+          formId: expectedFormId,
+          formInstance: expectedFormInstance,
+          url: expectedUrl,
+          dispatchCount: 1,
+        });
+      } catch {
+        block(event, 'dispatch_acknowledgement_failed');
+        return;
+      }
+      if (!acknowledgement || typeof acknowledgement.then !== 'function') {
+        block(event, 'dispatch_acknowledgement_failed');
+        return;
+      }
+      // The Playwright binding reports the capture-time proof to Node before
+      // Workday's target/bubble handlers can navigate or replace this document.
+      acknowledgement.catch(() => {});
       state.status = 'dispatched';
       state.dispatchCount = 1;
     }

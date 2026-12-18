@@ -3902,6 +3902,55 @@ function unresolvedPreDispatchControlClick() {
   return error;
 }
 
+const WORKDAY_STEP_DISPATCH_ACK_BINDING = '__frontaliereWorkdayStepDispatchAckV1';
+const workdayStepDispatchBindingStates = new WeakMap();
+
+async function workdayStepDispatchBinding(page) {
+  let state = workdayStepDispatchBindingStates.get(page);
+  if (state) {
+    await state.ready;
+    return state;
+  }
+  if (typeof page?.exposeBinding !== 'function') throw unresolvedPreDispatchControlClick();
+  state = { pending: new Map(), ready: null };
+  workdayStepDispatchBindingStates.set(page, state);
+  state.ready = page.exposeBinding(WORKDAY_STEP_DISPATCH_ACK_BINDING, (source, receipt) => {
+    const pending = state.pending.get(receipt?.token);
+    if (!pending || pending.acknowledged || source?.page !== page || source?.frame !== pending.frame
+      || receipt?.secret !== pending.secret
+      || receipt?.buttonId !== pending.buttonId
+      || receipt?.documentInstance !== pending.documentInstance
+      || receipt?.controlInstance !== pending.controlInstance
+      || receipt?.formId !== pending.formId
+      || receipt?.formInstance !== pending.formInstance
+      || receipt?.url !== pending.url
+      || receipt?.dispatchCount !== 1) return false;
+    pending.acknowledged = true;
+    pending.resolve(true);
+    state.pending.delete(receipt.token);
+    return true;
+  });
+  try {
+    await state.ready;
+    return state;
+  } catch (error) {
+    workdayStepDispatchBindingStates.delete(page);
+    throw error;
+  }
+}
+
+async function awaitWorkdayStepDispatchAcknowledgement(promise, timeoutMs = 6_000) {
+  let timer;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise(resolve => { timer = setTimeout(() => resolve(false), timeoutMs); }),
+    ]) === true;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** Dispatch a Workday Next only while the exact snapshot node still proves that intent. */
 async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, continuity } = {}) {
   const frameNumber = button?.frame;
@@ -3930,35 +3979,62 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
   const locator = frame.locator(`[data-aa-id="${id}"]`);
   if (await locator.count().catch(() => 0) !== 1) throw unresolvedPreDispatchControlClick();
   const token = randomUUID();
+  const secret = randomUUID();
   const expectedUrl = currentUrl;
-  const armed = await locator.evaluate(armWorkdayStepDispatchGuardInPage, {
-    token,
-    expectedButtonId: id,
-    expectedDocumentInstance: String(button.documentInstance),
-    expectedControlInstance: String(button.controlInstance),
-    expectedFormId: String(button.formId),
-    expectedFormInstance: String(button.formInstance),
-    expectedUrl,
-    nextPattern: NEXT_RE.source,
-    nextFlags: NEXT_RE.flags,
-    submitPattern: SUBMIT_RE.source,
-    submitFlags: SUBMIT_RE.flags,
-  }).catch(() => null);
-  if (!armed?.ok) throw unresolvedPreDispatchControlClick();
+  const binding = await workdayStepDispatchBinding(page);
+  let acknowledge;
+  const acknowledgement = new Promise(resolve => { acknowledge = resolve; });
+  const pending = {
+    frame,
+    secret,
+    buttonId: id,
+    documentInstance: String(button.documentInstance),
+    controlInstance: String(button.controlInstance),
+    formId: String(button.formId),
+    formInstance: String(button.formInstance),
+    url: expectedUrl,
+    acknowledged: false,
+    resolve: acknowledge,
+  };
+  if (binding.pending.size !== 0) throw unresolvedPreDispatchControlClick();
+  binding.pending.set(token, pending);
+  let armed = false;
   try {
-    let clickError = null;
+    const armedResult = await locator.evaluate(armWorkdayStepDispatchGuardInPage, {
+      token,
+      acknowledgementBindingName: WORKDAY_STEP_DISPATCH_ACK_BINDING,
+      acknowledgementSecret: secret,
+      expectedButtonId: id,
+      expectedDocumentInstance: pending.documentInstance,
+      expectedControlInstance: pending.controlInstance,
+      expectedFormId: pending.formId,
+      expectedFormInstance: pending.formInstance,
+      expectedUrl,
+      nextPattern: NEXT_RE.source,
+      nextFlags: NEXT_RE.flags,
+      submitPattern: SUBMIT_RE.source,
+      submitFlags: SUBMIT_RE.flags,
+    }).catch(() => null);
+    if (!armedResult?.ok) throw unresolvedPreDispatchControlClick();
+    armed = true;
     try {
       await locator.click({ timeout: 6_000 });
-    } catch (error) {
-      clickError = error;
-    }
+    } catch { /* A capture-time acknowledgement decides whether dispatch occurred. */ }
     const status = await frame.evaluate(readWorkdayStepDispatchGuardInPage, token).catch(() => ({ status: 'missing' }));
-    if (clickError || status?.status !== 'dispatched' || status?.dispatchCount !== 1) {
+    const acknowledged = pending.acknowledged || await awaitWorkdayStepDispatchAcknowledgement(acknowledgement);
+    const liveDispatch = status?.status === 'dispatched' && status?.dispatchCount === 1;
+    const documentNavigated = status?.status === 'missing';
+    if (!acknowledged || (status?.status !== 'blocked' && !liveDispatch && !documentNavigated)) {
       throw unresolvedPreDispatchControlClick();
     }
+    // The old frame's guard disappears on a document replacement. In that
+    // case only the one-shot Node acknowledgement, emitted at capture-click
+    // after the exact binding/intent checks, can attest that this click ran.
+    // A Playwright error after that attestation is never retried.
     return 'workday-guarded';
   } finally {
-    await frame.evaluate(clearWorkdayStepDispatchGuardInPage, token).catch(() => false);
+    binding.pending.delete(token);
+    if (armed) await frame.evaluate(clearWorkdayStepDispatchGuardInPage, token).catch(() => false);
   }
 }
 

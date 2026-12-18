@@ -15,12 +15,15 @@ function setup() {
   const { window } = dom;
   const form = window.document.querySelector('form')!;
   const button = window.document.querySelector('button')!;
+  const acknowledgements: Array<Record<string, unknown>> = [];
   Object.defineProperty(window.document, '__frontalierePortalDocumentInstance', { value: 'document-1' });
   window.__frontalierePortalControlIdentity = {
     nodes: new WeakMap([[form, 'control-form-1'], [button, 'control-button-1']]),
   };
   const args = {
     token: 'dispatch-test',
+    acknowledgementBindingName: '__dispatchAck',
+    acknowledgementSecret: 'private-fixture-secret',
     expectedButtonId: 'button-1',
     expectedDocumentInstance: 'document-1',
     expectedControlInstance: 'control-button-1',
@@ -32,7 +35,13 @@ function setup() {
     submitPattern: SUBMIT_RE.source,
     submitFlags: SUBMIT_RE.flags,
   };
-  return { window, form, button, args };
+  const acknowledgement = (receipt: Record<string, unknown>) => {
+    if (receipt.secret !== args.acknowledgementSecret) return Promise.resolve(false);
+    acknowledgements.push(receipt);
+    return Promise.resolve(true);
+  };
+  Object.defineProperty(window, args.acknowledgementBindingName, { value: acknowledgement });
+  return { window, form, button, args, acknowledgements, acknowledgement };
 }
 
 function dispatch(window: Window, target: Element, type: string) {
@@ -46,7 +55,7 @@ afterEach(() => {
 
 describe('Workday Next dispatch guard', () => {
   it('dispatches the unchanged original Next control once and removes listeners on cleanup', () => {
-    const { window, button, args } = setup();
+    const { window, button, args, acknowledgements } = setup();
     const pageHandler = () => { button.setAttribute('data-clicked', 'true'); };
     button.addEventListener('click', pageHandler);
 
@@ -55,6 +64,7 @@ describe('Workday Next dispatch guard', () => {
     dispatch(window, button, 'mousedown');
     dispatch(window, button, 'click');
     expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'dispatched', dispatchCount: 1 });
+    expect(acknowledgements).toHaveLength(1);
     expect(button.getAttribute('data-clicked')).toBe('true');
     expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);
 
@@ -98,6 +108,78 @@ describe('Workday Next dispatch guard', () => {
 
     expect(pageClicks).toBe(0);
     expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'blocked', reason: 'dispatch_target_changed' });
+    expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);
+  });
+
+  it('blocks a replacement node with a different data-aa-id after the pointerdown starts', () => {
+    const { window, form, button, args, acknowledgements } = setup();
+    let pageClicks = 0;
+    button.addEventListener('pointerdown', () => {
+      const replacement = window.document.createElement('button');
+      replacement.type = 'button';
+      replacement.dataset.aaId = 'button-new';
+      replacement.textContent = 'Submit application';
+      form.replaceChild(replacement, button);
+      window.__frontalierePortalControlIdentity.nodes.set(replacement, 'control-button-new');
+      replacement.addEventListener('click', () => { pageClicks += 1; });
+    });
+
+    expect(armWorkdayStepDispatchGuardInPage(button, args)).toMatchObject({ ok: true });
+    dispatch(window, button, 'pointerdown');
+    const replacement = window.document.querySelector('[data-aa-id="button-new"]')!;
+    dispatch(window, replacement, 'mousedown');
+    dispatch(window, replacement, 'click');
+
+    expect(pageClicks).toBe(0);
+    expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'blocked', reason: 'dispatch_target_changed', dispatchCount: 0 });
+    expect(acknowledgements).toHaveLength(0);
+    expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);
+  });
+
+  it('accepts a click whose event target is a nested child of the original Next button', () => {
+    const { window, button, args, acknowledgements } = setup();
+    const icon = window.document.createElement('span');
+    icon.textContent = '→';
+    button.textContent = '';
+    button.setAttribute('aria-label', 'Continue');
+    button.appendChild(icon);
+    let pageClicks = 0;
+    button.addEventListener('click', () => { pageClicks += 1; });
+
+    expect(armWorkdayStepDispatchGuardInPage(button, args)).toMatchObject({ ok: true });
+    dispatch(window, icon, 'pointerdown');
+    dispatch(window, icon, 'mousedown');
+    dispatch(window, icon, 'click');
+
+    expect(pageClicks).toBe(1);
+    expect(acknowledgements).toHaveLength(1);
+    expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'dispatched', dispatchCount: 1 });
+    expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);
+  });
+
+  it('attests the click before a same-URL document teardown and rejects a forged acknowledgement', async () => {
+    const { window, button, args, acknowledgements, acknowledgement } = setup();
+    await expect(acknowledgement({ token: args.token, dispatchCount: 1 })).resolves.toBe(false);
+    expect(armWorkdayStepDispatchGuardInPage(button, args)).toMatchObject({ ok: true });
+    dispatch(window, button, 'pointerdown');
+    dispatch(window, button, 'mousedown');
+    dispatch(window, button, 'click');
+    expect(acknowledgements).toHaveLength(1);
+
+    const nextDocument = new JSDOM('<main>reloaded</main>', { url });
+    dom!.window.close();
+    dom = nextDocument;
+    expect(readWorkdayStepDispatchGuardInPage(args.token, nextDocument.window)).toMatchObject({ status: 'missing' });
+    expect(acknowledgements[0]).toMatchObject({
+      token: args.token,
+      buttonId: args.expectedButtonId,
+      documentInstance: args.expectedDocumentInstance,
+      controlInstance: args.expectedControlInstance,
+      formId: args.expectedFormId,
+      formInstance: args.expectedFormInstance,
+      url,
+      dispatchCount: 1,
+    });
     expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);
   });
 
