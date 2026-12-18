@@ -9990,9 +9990,9 @@
     },
     {
       "id": "anker-swiss-9dd88a6fdf75",
-      "slug": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
+      "slug": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s",
       "slugByLocale": {
-        "it": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
+        "it": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s",
         "en": "electronics-assembler-installation-electrician-electrical-installer-100-anker-swiss-ticino-ag-s-9dd88a6f",
         "de": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
         "fr": "monteur-en-electronique-electricien-de-montage-installateur-electricien-100-anker-swiss-ticino-ag-s-9dd88a6f"
@@ -10042,7 +10042,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s"
+          "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
         ],
         "en": [
           "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
@@ -10052,8 +10052,7 @@
         ]
       },
       "previousSlugs": [
-        "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
-        "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s"
+        "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
       ],
       "firstSeenAt": "2026-12-03T09:32:09.163Z",
       "salaryMin": 67000,
@@ -12674,12 +12673,12 @@
     },
     {
       "id": "anker-swiss-44a5d8ebf563",
-      "slug": "spengler-100-anker-swiss-ticino-ag-fallanden-44a5d8eb",
+      "slug": "lattoniere-100-anker-swiss-ticino-ag-fallanden-44a5d8eb",
       "slugByLocale": {
         "de": "spengler-100-anker-swiss-ticino-ag-fallanden-44a5d8eb",
-        "it": "spengler-100-anker-swiss-ticino-ag-fallanden-44a5d8eb",
+        "it": "lattoniere-100-anker-swiss-ticino-ag-fallanden-44a5d8eb",
         "en": "sheet-metal-worker-100-anker-swiss-ticino-ag-fallanden-44a5d8eb",
-        "fr": "spengler-100-anker-swiss-ticino-ag-fallanden-44a5d8eb"
+        "fr": "ferblantier-100-anker-swiss-ticino-ag-fallanden-44a5d8eb"
       },
       "slugDisambiguator": "44a5d8eb",
       "company": "Anker Swiss Ticino AG",
@@ -12740,7 +12739,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T01:12:15.800Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T21:52:19.804Z"
+      "firstSeenAt": "2026-11-06T21:52:19.804Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spengler-100-anker-swiss-ticino-ag-fallanden-44a5d8eb"
+        ],
+        "fr": [
+          "spengler-100-anker-swiss-ticino-ag-fallanden-44a5d8eb"
+        ]
+      }
     },
     {
       "id": "anker-swiss-dc2ee83835b4",

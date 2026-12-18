@@ -7217,7 +7217,6 @@
         "mecatronicien-cienne-d-automobile-emil-frey-marly"
       ],
       "firstSeenAt": "2026-12-16T23:25:51.789Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -7397,12 +7396,12 @@
     },
     {
       "id": "emil-frey-513347eeac45",
-      "slug": "fahrzeugaufbereiter-in-emil-frey-zurich",
+      "slug": "addetto-a-alla-preparazione-dei-veicoli-emil-frey-zurich",
       "slugByLocale": {
         "de": "fahrzeugaufbereiter-in-emil-frey-zurich",
-        "it": "fahrzeugaufbereiter-in-emil-frey-zurich",
-        "en": "fahrzeugaufbereiter-in-emil-frey-zurich",
-        "fr": "fahrzeugaufbereiter-in-emil-frey-zurich"
+        "it": "addetto-a-alla-preparazione-dei-veicoli-emil-frey-zurich",
+        "en": "vehicle-detailer-emil-frey-zurich",
+        "fr": "preparateur-trice-de-vehicules-emil-frey-zurich"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7465,7 +7464,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T01:07:11.857Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-29T13:20:30.826Z"
+      "firstSeenAt": "2026-06-29T13:20:30.826Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fahrzeugaufbereiter-in-emil-frey-zurich"
+        ],
+        "en": [
+          "fahrzeugaufbereiter-in-emil-frey-zurich"
+        ],
+        "fr": [
+          "fahrzeugaufbereiter-in-emil-frey-zurich"
+        ]
+      }
     }
   ]
 }

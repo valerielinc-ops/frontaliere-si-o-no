@@ -559,7 +559,6 @@
         ]
       },
       "firstSeenAt": "2026-08-20T21:31:54.597Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -1012,11 +1011,15 @@
         ]
       },
       "previousSlugs": [
-        "verkaufsmitarbeiter-in-migrolino-stans"
+        "verkaufsmitarbeiter-in-migrolino-stans",
+        "verkaufsmitarbeiter-in-migrolino-stans-1mxcr5"
       ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufsmitarbeiter-in-migrolino-stans"
+        ],
+        "de": [
+          "verkaufsmitarbeiter-in-migrolino-stans-1mxcr5"
         ]
       },
       "salaryMin": 69500,

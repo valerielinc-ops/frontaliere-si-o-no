@@ -2897,9 +2897,9 @@
     },
     {
       "id": "equans-5af7cef199a6",
-      "slug": "custode-tecnico-equans-switzerland-zurich-529ec6612c",
+      "slug": "custode-tecnico-equans-switzerland-zurich",
       "slugByLocale": {
-        "it": "custode-tecnico-equans-switzerland-zurich-529ec6612c",
+        "it": "custode-tecnico-equans-switzerland-zurich",
         "en": "technical-caretaker-equans-switzerland-zurich",
         "de": "technische-r-hauswart-in-equans-zurich",
         "fr": "technique-equans-switzerland-zurich"
@@ -2949,16 +2949,16 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "technische-r-hauswart-in-equans-zurich-3",
-        "custode-tecnico-equans-switzerland-zurich",
         "technische-r-hauswart-in-equans-zurich-2",
-        "technische-r-hauswart-in-equans-zurich"
+        "technische-r-hauswart-in-equans-zurich",
+        "custode-tecnico-equans-switzerland-zurich-529ec6612c"
       ],
       "previousSlugsByLocale": {
         "it": [
           "technische-r-hauswart-in-equans-zurich-3",
-          "custode-tecnico-equans-switzerland-zurich",
           "technische-r-hauswart-in-equans-zurich-2",
-          "technische-r-hauswart-in-equans-zurich"
+          "technische-r-hauswart-in-equans-zurich",
+          "custode-tecnico-equans-switzerland-zurich-529ec6612c"
         ]
       },
       "firstSeenAt": "2026-09-02T23:09:43.925Z",
@@ -3469,7 +3469,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-equans-switzerland-olten",
         "en": "electrician-equans-switzerland-olten",
-        "de": "elektroinstallateur-in-equans-olten",
+        "de": "elektroinstallateur-in-equans-switzerland-olten",
         "fr": "installateur-trice-electricien-ne-equans-switzerland-olten"
       },
       "company": "Equans Switzerland",
@@ -3517,7 +3517,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-equans-switzerland-olten"
+          "elektroinstallateur-in-equans-olten"
         ],
         "it": [
           "elektroinstallateur-in-equans-olten"
@@ -3568,7 +3568,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-equans-switzerland-aarau",
         "en": "electrician-equans-switzerland-aarau",
-        "de": "elektroinstallateur-in-equans-aarau",
+        "de": "elektroinstallateur-in-equans-switzerland-aarau",
         "fr": "installateur-trice-electricien-ne-equans-switzerland-aarau"
       },
       "company": "Equans Switzerland",
@@ -3616,7 +3616,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-equans-switzerland-aarau"
+          "elektroinstallateur-in-equans-aarau"
         ],
         "it": [
           "elektroinstallateur-in-equans-aarau"
@@ -7389,9 +7389,9 @@
     },
     {
       "id": "equans-c0ce428aa3c8",
-      "slug": "installatore-sanitario-regione-mittelland-equans-switzerland-aarau-8e15768818",
+      "slug": "installatore-sanitario-regione-mittelland-equans-switzerland-aarau",
       "slugByLocale": {
-        "it": "installatore-sanitario-regione-mittelland-equans-switzerland-aarau-8e15768818",
+        "it": "installatore-sanitario-regione-mittelland-equans-switzerland-aarau",
         "en": "sanitary-installer-region-mittelland-equans-switzerland-aarau",
         "de": "sanitarinstallateur-in-region-mittelland-equans-aarau",
         "fr": "installation-sanitaire-region-mittelland-equans-switzerland-aarau"
@@ -7441,12 +7441,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "sanitarinstallateur-in-region-mittelland-equans-aarau",
-        "installatore-sanitario-regione-mittelland-equans-switzerland-aarau"
+        "installatore-sanitario-regione-mittelland-equans-switzerland-aarau-8e15768818"
       ],
       "previousSlugsByLocale": {
         "it": [
           "sanitarinstallateur-in-region-mittelland-equans-aarau",
-          "installatore-sanitario-regione-mittelland-equans-switzerland-aarau"
+          "installatore-sanitario-regione-mittelland-equans-switzerland-aarau-8e15768818"
         ]
       },
       "firstSeenAt": "2026-09-19T22:50:55.460Z",
@@ -8053,11 +8053,11 @@
     },
     {
       "id": "equans-5cd04504ee72",
-      "slug": "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau-71c3950c18",
+      "slug": "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau",
       "slugByLocale": {
-        "it": "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau-71c3950c18",
+        "it": "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau",
         "en": "service-assembler-elektro-industrie-mittelland-equans-switzerland-aarau",
-        "de": "servicemonteur-in-elektro-industrie-mittelland-equans-aarau",
+        "de": "servicemonteur-in-elektro-industrie-mittelland-equans-switzerland-aarau",
         "fr": "installateur-de-service-en-elektro-industrie-mittelland-equans-switzerland-aarau"
       },
       "company": "Equans Switzerland",
@@ -8105,12 +8105,15 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "servicemonteur-in-elektro-industrie-mittelland-equans-aarau",
-        "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau"
+        "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau-71c3950c18"
       ],
       "previousSlugsByLocale": {
         "it": [
           "servicemonteur-in-elektro-industrie-mittelland-equans-aarau",
-          "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau"
+          "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau-71c3950c18"
+        ],
+        "de": [
+          "servicemonteur-in-elektro-industrie-mittelland-equans-aarau"
         ]
       },
       "firstSeenAt": "2026-09-01T07:41:52.565Z",
@@ -8715,9 +8718,9 @@
     },
     {
       "id": "equans-6c470503fc2e",
-      "slug": "responsabile-di-progetto-service-elektro-equans-switzerland-aarau-5d19cb11d5",
+      "slug": "responsabile-di-progetto-service-elektro-equans-switzerland-aarau",
       "slugByLocale": {
-        "it": "responsabile-di-progetto-service-elektro-equans-switzerland-aarau-5d19cb11d5",
+        "it": "responsabile-di-progetto-service-elektro-equans-switzerland-aarau",
         "en": "project-manager-service-elektro-equans-switzerland-aarau",
         "de": "projektleiter-in-service-elektro-equans-aarau",
         "fr": "chef-de-projet-service-elektro-equans-switzerland-aarau"
@@ -8767,12 +8770,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "projektleiter-in-service-elektro-equans-aarau",
-        "responsabile-di-progetto-service-elektro-equans-switzerland-aarau"
+        "responsabile-di-progetto-service-elektro-equans-switzerland-aarau-5d19cb11d5"
       ],
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-in-service-elektro-equans-aarau",
-          "responsabile-di-progetto-service-elektro-equans-switzerland-aarau"
+          "responsabile-di-progetto-service-elektro-equans-switzerland-aarau-5d19cb11d5"
         ]
       },
       "firstSeenAt": "2026-09-19T22:50:55.391Z",
@@ -9219,9 +9222,9 @@
     },
     {
       "id": "equans-7e15e8b4c23c",
-      "slug": "responsabile-della-costruzione-r-monteur-elektro-equans-switzerland-olten-fc46e578c4",
+      "slug": "responsabile-della-costruzione-r-monteur-elektro-equans-switzerland-olten",
       "slugByLocale": {
-        "it": "responsabile-della-costruzione-r-monteur-elektro-equans-switzerland-olten-fc46e578c4",
+        "it": "responsabile-della-costruzione-r-monteur-elektro-equans-switzerland-olten",
         "en": "construction-manager-r-monteur-elektro-equans-switzerland-olten",
         "de": "bauleitende-r-monteur-in-elektro-equans-olten",
         "fr": "directeur-de-la-construction-r-monteur-elektro-equans-switzerland-olten"
@@ -9271,12 +9274,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "bauleitende-r-monteur-in-elektro-equans-olten",
-        "responsabile-della-costruzione-r-monteur-elektro-equans-switzerland-olten"
+        "responsabile-della-costruzione-r-monteur-elektro-equans-switzerland-olten-fc46e578c4"
       ],
       "previousSlugsByLocale": {
         "it": [
           "bauleitende-r-monteur-in-elektro-equans-olten",
-          "responsabile-della-costruzione-r-monteur-elektro-equans-switzerland-olten"
+          "responsabile-della-costruzione-r-monteur-elektro-equans-switzerland-olten-fc46e578c4"
         ]
       },
       "firstSeenAt": "2026-09-21T15:57:22.969Z",

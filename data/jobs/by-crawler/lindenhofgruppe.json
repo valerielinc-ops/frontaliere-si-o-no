@@ -3117,12 +3117,12 @@
     },
     {
       "id": "lindenhofgruppe-bc879d095a55",
-      "slug": "fachfrau-mann-gesundheit-onkologie-lindenhofgruppe-lindenhofspital",
+      "slug": "oncologia-sanitaria-specialistica-lindenhofgruppe-lindenhofspital",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-onkologie-lindenhofgruppe-ch",
-        "it": "fachfrau-mann-gesundheit-onkologie-lindenhofgruppe-lindenhofspital",
-        "en": "fachfrau-mann-gesundheit-onkologie-lindenhofgruppe-ch",
-        "fr": "fachfrau-mann-gesundheit-onkologie-lindenhofgruppe-ch"
+        "it": "oncologia-sanitaria-specialistica-lindenhofgruppe-lindenhofspital",
+        "en": "specialist-health-oncology-lindenhofgruppe-lindenhofspital",
+        "fr": "oncologie-de-sante-specialisee-lindenhofgruppe-lindenhofspital"
       },
       "company": "Lindenhofgruppe",
       "companyKey": "lindenhofgruppe",
@@ -3170,11 +3170,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-gesundheit-onkologie-lindenhofgruppe-ch",
+          "fachfrau-mann-gesundheit-onkologie-lindenhofgruppe-lindenhofspital"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-onkologie-lindenhofgruppe-ch"
+        ],
+        "fr": [
           "fachfrau-mann-gesundheit-onkologie-lindenhofgruppe-ch"
         ]
       },
       "previousSlugs": [
-        "fachfrau-mann-gesundheit-onkologie-lindenhofgruppe-ch"
+        "fachfrau-mann-gesundheit-onkologie-lindenhofgruppe-ch",
+        "fachfrau-mann-gesundheit-onkologie-lindenhofgruppe-lindenhofspital"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -3197,12 +3205,12 @@
     },
     {
       "id": "lindenhofgruppe-c33547b91672",
-      "slug": "it-security-professional-lindenhofgruppe-ch",
+      "slug": "professionista-della-sicurezza-it-lindenhofgruppe-lindenhofgruppe",
       "slugByLocale": {
         "de": "it-security-professional-lindenhofgruppe-ch",
-        "it": "it-security-professional-lindenhofgruppe-ch",
+        "it": "professionista-della-sicurezza-it-lindenhofgruppe-lindenhofgruppe",
         "en": "it-security-professional-lindenhofgruppe-ch",
-        "fr": "it-security-professional-lindenhofgruppe-ch"
+        "fr": "professionnel-de-la-securite-informatique-lindenhofgruppe-lindenhofgruppe"
       },
       "company": "Lindenhofgruppe",
       "companyKey": "lindenhofgruppe",
@@ -3265,7 +3273,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:24:07.190Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:24:07.190Z"
+      "firstSeenAt": "2026-12-17T22:24:07.190Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-security-professional-lindenhofgruppe-ch"
+        ],
+        "fr": [
+          "it-security-professional-lindenhofgruppe-ch"
+        ]
+      }
     },
     {
       "id": "lindenhofgruppe-4d4d1ff6f773",

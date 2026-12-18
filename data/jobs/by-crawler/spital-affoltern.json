@@ -2296,12 +2296,12 @@
     },
     {
       "id": "spital-affoltern-d43ded21a3a2",
-      "slug": "dipl-pflegefachperson-hf-fh-con-zusatzfunktion-come-stellvertretende-stationsleitung-alterspsychiatrie-spital-affoltern-ag-affoltern-am-albis",
+      "slug": "professionista-infermieristico-a-diplomato-a-hf-fh-con-funzione-aggiuntiva-di-vice-responsabile-del-reparto-di",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-mit-zusatzfunktion-als-stellvertretende-stationsleitung",
-        "it": "dipl-pflegefachperson-hf-fh-con-zusatzfunktion-come-stellvertretende-stationsleitung-alterspsychiatrie-spital-affoltern-ag-affoltern-am-albis",
-        "en": "dipl-pflegefachperson-hf-fh-mit-zusatzfunktion-als-stellvertretende-stationsleitung",
-        "fr": "dipl-pflegefachperson-hf-fh-mit-zusatzfunktion-als-stellvertretende-stationsleitung"
+        "it": "professionista-infermieristico-a-diplomato-a-hf-fh-con-funzione-aggiuntiva-di-vice-responsabile-del-reparto-di",
+        "en": "registered-nurse-hf-fh-with-additional-role-as-deputy-ward-manager-geriatric-psychiatry-spital-affoltern-ag-affoltern-am",
+        "fr": "infirmier-ere-diplome-e-es-hes-avec-fonction-complementaire-de-responsable-adjoint-e-d-unite-en-psychiatrie-de-la"
       },
       "company": "Spital Affoltern AG",
       "companyKey": "spital-affoltern",
@@ -2349,11 +2349,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-fh-mit-zusatzfunktion-als-stellvertretende-stationsleitung",
+          "dipl-pflegefachperson-hf-fh-con-zusatzfunktion-come-stellvertretende-stationsleitung-alterspsychiatrie-spital-affoltern-ag-affoltern-am-albis"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-mit-zusatzfunktion-als-stellvertretende-stationsleitung"
+        ],
+        "fr": [
           "dipl-pflegefachperson-hf-fh-mit-zusatzfunktion-als-stellvertretende-stationsleitung"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-mit-zusatzfunktion-als-stellvertretende-stationsleitung"
+        "dipl-pflegefachperson-hf-fh-mit-zusatzfunktion-als-stellvertretende-stationsleitung",
+        "dipl-pflegefachperson-hf-fh-con-zusatzfunktion-come-stellvertretende-stationsleitung-alterspsychiatrie-spital-affoltern-ag-affoltern-am-albis"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,

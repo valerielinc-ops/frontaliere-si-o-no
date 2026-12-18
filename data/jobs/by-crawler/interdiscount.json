@@ -21477,7 +21477,7 @@
       "id": "interdiscount-faf8a142-206",
       "slug": "consulente-alle-vendite-interdiscount-frick",
       "slugByLocale": {
-        "de": "verkaufsberater-in-interdiscount-frick",
+        "de": "verkaufsberater-in-interdiscount-frick-2txr3q",
         "it": "consulente-alle-vendite-interdiscount-frick",
         "en": "sales-consultant-interdiscount-frick",
         "fr": "conseiller-ere-de-vente-interdiscount-frick"
@@ -21552,6 +21552,9 @@
           "verkaufsberater-in-interdiscount-frick"
         ],
         "fr": [
+          "verkaufsberater-in-interdiscount-frick"
+        ],
+        "de": [
           "verkaufsberater-in-interdiscount-frick"
         ]
       },
@@ -23299,7 +23302,6 @@
           "• Abgeschlossene Verkaufsausbildung; Berufserfahrung in Heim-/Unterhaltungselektronik von Vorteil"
         ]
       },
-      "needsRetranslation": true,
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
@@ -23329,12 +23331,12 @@
     },
     {
       "id": "interdiscount-422489f9-5bd",
-      "slug": "klassifikations-amp-datenmanager-in-interdiscount-jegenstorf",
+      "slug": "manager-della-classificazione-e-dei-dati-interdiscount-jegenstorf",
       "slugByLocale": {
         "de": "klassifikations-amp-datenmanager-in-interdiscount-jegenstorf",
-        "it": "klassifikations-amp-datenmanager-in-interdiscount-jegenstorf",
-        "en": "klassifikations-amp-datenmanager-in-interdiscount-jegenstorf",
-        "fr": "klassifikations-amp-datenmanager-in-interdiscount-jegenstorf"
+        "it": "manager-della-classificazione-e-dei-dati-interdiscount-jegenstorf",
+        "en": "classification-data-manager-interdiscount-jegenstorf",
+        "fr": "responsable-de-la-classification-et-des-donnees-interdiscount-jegenstorf"
       },
       "company": "Interdiscount",
       "companyKey": "interdiscount",
@@ -23413,7 +23415,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-15T01:51:24.062Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-16T21:19:31.208Z"
+      "firstSeenAt": "2026-11-16T21:19:31.208Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "klassifikations-amp-datenmanager-in-interdiscount-jegenstorf"
+        ],
+        "en": [
+          "klassifikations-amp-datenmanager-in-interdiscount-jegenstorf"
+        ],
+        "fr": [
+          "klassifikations-amp-datenmanager-in-interdiscount-jegenstorf"
+        ]
+      }
     },
     {
       "id": "interdiscount-00768b21-f00",
@@ -23807,7 +23820,7 @@
       "id": "interdiscount-47cc4c39-d94",
       "slug": "addetto-al-servizio-post-vendita-assistenza-clienti-e-gestione-merci-interdiscount-jegenstorf",
       "slugByLocale": {
-        "de": "sachbearbeiter-in-after-sales-service-kundensupport-amp-warenhandling-interdiscount",
+        "de": "sachbearbeiter-in-after-sales-service-kundensupport-warenhandling-interdiscount-jegenstorf",
         "it": "addetto-al-servizio-post-vendita-assistenza-clienti-e-gestione-merci-interdiscount-jegenstorf",
         "en": "clerk-in-after-sales-service-customer-support-goods-handling-interdiscount-jegenstorf",
         "fr": "employe-e-au-service-apres-vente-au-support-client-et-a-la-manutention-des-marchandises-interdiscount-jegenstorf"
@@ -23888,6 +23901,9 @@
         ],
         "fr": [
           "sachbearbeiter-in-after-sales-service-kundensupport-warenhandling-interdiscount-jegenstorf"
+        ],
+        "de": [
+          "sachbearbeiter-in-after-sales-service-kundensupport-amp-warenhandling-interdiscount"
         ]
       },
       "firstSeenAt": "2026-12-16T22:46:48.343Z",
@@ -23976,7 +23992,6 @@
           "• Teamfähig, mit freundlichen Umgangsformen"
         ]
       },
-      "needsRetranslation": true,
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
@@ -24006,10 +24021,10 @@
     },
     {
       "id": "interdiscount-91fa4277-7fe",
-      "slug": "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-interdiscount-chur-quader",
+      "slug": "specialista-del-commercio-al-dettaglio-afc-creare-esperienze-di-acquisto-interdiscount-chur-quader",
       "slugByLocale": {
         "de": "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount-chur",
-        "it": "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-interdiscount-chur-quader",
+        "it": "specialista-del-commercio-al-dettaglio-afc-creare-esperienze-di-acquisto-interdiscount-chur-quader",
         "en": "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount-chur",
         "fr": "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount-chur"
       },
@@ -24074,11 +24089,13 @@
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
-          "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount-chur"
+          "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount-chur",
+          "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-interdiscount-chur-quader"
         ]
       },
       "previousSlugs": [
-        "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount-chur"
+        "detailhandelsfachfrau-mann-efz-34-gestalten-von-einkaufserlebnissen-34-interdiscount-chur",
+        "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-interdiscount-chur-quader"
       ],
       "salaryMin": 68500,
       "salaryMax": 105000,
@@ -24100,12 +24117,12 @@
     },
     {
       "id": "interdiscount-c27066bb-875",
-      "slug": "verkaufsberater-in-interdiscount-frick",
+      "slug": "consulente-commerciale-interdiscount-frick",
       "slugByLocale": {
         "de": "verkaufsberater-in-interdiscount-frick",
-        "it": "verkaufsberater-in-interdiscount-frick",
-        "en": "verkaufsberater-in-interdiscount-frick",
-        "fr": "verkaufsberater-in-interdiscount-frick"
+        "it": "consulente-commerciale-interdiscount-frick",
+        "en": "sales-consultant-interdiscount-frick-590a51",
+        "fr": "conseiller-ere-de-vente-interdiscount-frick-590a51"
       },
       "company": "Interdiscount",
       "companyKey": "interdiscount",
@@ -24182,7 +24199,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-26T01:51:23.826Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-27T09:18:25.692Z"
+      "firstSeenAt": "2026-11-27T09:18:25.692Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-interdiscount-frick"
+        ],
+        "en": [
+          "verkaufsberater-in-interdiscount-frick"
+        ],
+        "fr": [
+          "verkaufsberater-in-interdiscount-frick"
+        ]
+      }
     },
     {
       "id": "interdiscount-5586f821-048",

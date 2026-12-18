@@ -771,10 +771,10 @@
     },
     {
       "id": "postauto-6c4680ee5de9",
-      "slug": "postauto-fahrer-in-postauto-brig",
+      "slug": "autista-postauto-postauto-ag-brig",
       "slugByLocale": {
         "de": "postauto-fahrer-in-postauto-brig",
-        "it": "postauto-fahrer-in-postauto-brig",
+        "it": "autista-postauto-postauto-ag-brig",
         "en": "postauto-fahrer-in-postauto-brig",
         "fr": "postauto-fahrer-in-postauto-brig"
       },
@@ -841,16 +841,21 @@
       },
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-03T09:51:44.673Z"
+      "firstSeenAt": "2026-11-03T09:51:44.673Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postauto-fahrer-in-postauto-brig"
+        ]
+      }
     },
     {
       "id": "postauto-470735d94766",
-      "slug": "postauto-fahrer-in-postauto-laax-gr",
+      "slug": "conducente-postauto-postauto-ag-laax-gr",
       "slugByLocale": {
         "de": "postauto-fahrer-in-postauto-laax-gr",
-        "it": "postauto-fahrer-in-postauto-laax-gr",
-        "en": "postauto-fahrer-in-postauto-laax-gr",
-        "fr": "postauto-fahrer-in-postauto-laax-gr"
+        "it": "conducente-postauto-postauto-ag-laax-gr",
+        "en": "postauto-driver-postauto-ag-laax-gr",
+        "fr": "conducteur-trice-postauto-postauto-ag-laax-gr"
       },
       "company": "PostAuto AG",
       "companyKey": "postauto",
@@ -914,7 +919,18 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugsByLocale": {
+        "it": [
+          "postauto-fahrer-in-postauto-laax-gr"
+        ],
+        "en": [
+          "postauto-fahrer-in-postauto-laax-gr"
+        ],
+        "fr": [
+          "postauto-fahrer-in-postauto-laax-gr"
+        ]
+      }
     },
     {
       "id": "postauto-d95f40df02dd",

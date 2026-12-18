@@ -903,8 +903,8 @@
       "slugByLocale": {
         "de": "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch",
         "it": "1-ausbildungsplatz-come-koch-kochin-cfc-canton-du-valais-brig",
-        "en": "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch",
-        "fr": "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch"
+        "en": "1-apprenticeship-position-as-a-chef-efz-canton-du-valais-brig",
+        "fr": "1-place-d-apprentissage-de-cuisinier-cuisiniere-cfc-canton-du-valais-brig"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -952,6 +952,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch"
+        ],
+        "en": [
+          "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch"
+        ],
+        "fr": [
           "1-ausbildungsplatz-als-koch-kochin-efz-canton-valais-ch"
         ]
       },

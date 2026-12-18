@@ -184,6 +184,9 @@ export function createAntiBotFetcher({
   const robotsByOrigin = new Map();
   const stats = { requests: 0, challenged: 0, refused: 0, backoffs: 0, robotsBlocked: 0 };
   let session = null;
+  let sessionInitPromise = null;
+  let browserOperationTail = Promise.resolve();
+  let closePromise = null;
 
   const rung = transport || (step === 'tls' ? tlsTransport : browserTransport);
 
@@ -198,19 +201,22 @@ export function createAntiBotFetcher({
     if (slot > at) await sleep(slot - at);
   }
 
-  async function browserTransport(url) {
-    if (!session) {
-      const browser = await launch({
-        purpose: 'crawler',
-        headless: true,
-        locale: 'it-CH',
-        timezone: 'Europe/Zurich',
-        args: ['--disable-blink-features=AutomationControlled'],
-        fallbackOptions: { headless: true, args: ['--disable-blink-features=AutomationControlled'] },
-      });
+  async function initializeBrowserSession() {
+    const browser = await launch({
+      purpose: 'crawler',
+      headless: true,
+      locale: 'it-CH',
+      timezone: 'Europe/Zurich',
+      args: ['--disable-blink-features=AutomationControlled'],
+      fallbackOptions: { headless: true, args: ['--disable-blink-features=AutomationControlled'] },
+    });
+    const current = { browser, context: null, page: null, navigations: [] };
+    // Record each acquired handle before the next async initialization step so
+    // close() can release a partially initialized session after any failure.
+    session = current;
+    try {
       const stealth = isStealthBrowser(browser);
       if (step === 'cloakbrowser' && !stealth) {
-        await browser.close().catch(() => {});
         const error = new Error('antibot-fetch: step "cloakbrowser" needs CloakBrowser, and this run got stock Chromium');
         error.antiBotUnavailable = 'cloakbrowser_not_available';
         throw error;
@@ -224,56 +230,86 @@ export function createAntiBotFetcher({
             viewport: { width: 1366, height: 800 },
             extraHTTPHeaders: { 'Accept-Language': 'it-CH,it;q=0.9,de-CH;q=0.8,en;q=0.7' },
           });
+      current.context = context;
       if (!stealth) await context.addInitScript(STEALTH_INIT_SCRIPT);
       const page = await context.newPage();
-      session = { browser, context, page, navigations: [] };
+      current.page = page;
       // Every main-frame document response, in order: the status of the one
       // that produced the body we return is the last of them (a challenge
       // answers 403, the page it reloads into answers for itself).
       page.on('response', (answer) => {
         try {
           if (answer.request().isNavigationRequest() && answer.frame() === page.mainFrame()) {
-            session.navigations.push({ status: answer.status(), url: answer.url() });
+            current.navigations.push({ status: answer.status(), url: answer.url() });
           }
         } catch { /* a response that vanished with its frame proves nothing */ }
       });
+      return current;
+    } catch (error) {
+      if (session === current) session = null;
+      await closeSession(current);
+      throw error;
     }
-    const { page } = session;
-    session.navigations.length = 0;
-    const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: Math.max(timeoutMs, 30_000) });
-    // A JavaScript challenge solves itself in the page and then reloads: give
-    // it a bounded time, never more, and never touch a CAPTCHA.
-    let html = await page.content();
-    for (let waited = 0; waited < CHALLENGE_SETTLE_MS && looksLikeAntiBotChallenge(html); waited += CHALLENGE_POLL_MS) {
-      await page.waitForTimeout(CHALLENGE_POLL_MS);
-      html = await page.content().catch(() => html);
+  }
+
+  async function browserSession() {
+    if (closePromise) throw new Error('antibot-fetch: browser session is already closed');
+    if (session?.page) return session;
+    if (!sessionInitPromise) sessionInitPromise = initializeBrowserSession();
+    const pending = sessionInitPromise;
+    try {
+      return await pending;
+    } finally {
+      if (sessionInitPromise === pending) sessionInitPromise = null;
     }
-    // One more try on the same page when the challenge did not clear: the
-    // interstitial usually answers on the second navigation of a warm session.
-    if (looksLikeAntiBotChallenge(html)) {
-      await page.reload({ waitUntil: 'domcontentloaded', timeout: Math.max(timeoutMs, 30_000) }).catch(() => null);
-      html = await page.content().catch(() => html);
+  }
+
+  async function browserTransport(url) {
+    const current = await browserSession();
+    if (closePromise) throw new Error('antibot-fetch: browser session is already closed');
+    const operation = browserOperationTail.catch(() => {}).then(async () => {
+      if (closePromise || session !== current) {
+        throw new Error('antibot-fetch: browser session is already closed');
+      }
+      const { page } = current;
+      current.navigations.length = 0;
+      const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: Math.max(timeoutMs, 30_000) });
+      // A JavaScript challenge solves itself in the page and then reloads: give
+      // it a bounded time, never more, and never touch a CAPTCHA.
+      let html = await page.content();
       for (let waited = 0; waited < CHALLENGE_SETTLE_MS && looksLikeAntiBotChallenge(html); waited += CHALLENGE_POLL_MS) {
         await page.waitForTimeout(CHALLENGE_POLL_MS);
         html = await page.content().catch(() => html);
       }
-    }
-    // The status of the navigation that produced this body, not of the first
-    // one: a challenge answers 403 and its reload answers for itself, so a reload
-    // that ends in 404 or 500 stays a 404 or 500. The one exception is a challenge
-    // that cleared WITHOUT another navigation (the interstitial rewrote the page
-    // in place): the only response seen is its own 403, and the body is the page.
-    const seen = session.navigations;
-    let status = seen.length ? seen[seen.length - 1].status : (response?.status?.() ?? 0);
-    if (seen.length <= 1 && status === 403 && !looksLikeAntiBotChallenge(html)) status = 200;
-    const finalUrl = page.url?.() || (seen.length ? seen[seen.length - 1].url : url);
-    if (!html || !html.trim()) return { status, body: '', url: finalUrl };
-    // robots.txt is a text document: the browser wraps it in a <pre>.
-    if (/\/robots\.txt(?:$|\?)/.test(url)) {
-      const text = await page.evaluate(() => document.body?.innerText || '').catch(() => '');
-      return { status, body: text || html, url: finalUrl };
-    }
-    return { status, body: html, url: finalUrl };
+      // One more try on the same page when the challenge did not clear: the
+      // interstitial usually answers on the second navigation of a warm session.
+      if (looksLikeAntiBotChallenge(html)) {
+        await page.reload({ waitUntil: 'domcontentloaded', timeout: Math.max(timeoutMs, 30_000) }).catch(() => null);
+        html = await page.content().catch(() => html);
+        for (let waited = 0; waited < CHALLENGE_SETTLE_MS && looksLikeAntiBotChallenge(html); waited += CHALLENGE_POLL_MS) {
+          await page.waitForTimeout(CHALLENGE_POLL_MS);
+          html = await page.content().catch(() => html);
+        }
+      }
+      // The status of the navigation that produced this body, not of the first
+      // one: a challenge answers 403 and its reload answers for itself, so a reload
+      // that ends in 404 or 500 stays a 404 or 500. The one exception is a challenge
+      // that cleared WITHOUT another navigation (the interstitial rewrote the page
+      // in place): the only response seen is its own 403, and the body is the page.
+      const seen = current.navigations;
+      let status = seen.length ? seen[seen.length - 1].status : (response?.status?.() ?? 0);
+      if (seen.length <= 1 && status === 403 && !looksLikeAntiBotChallenge(html)) status = 200;
+      const finalUrl = page.url?.() || (seen.length ? seen[seen.length - 1].url : url);
+      if (!html || !html.trim()) return { status, body: '', url: finalUrl };
+      // robots.txt is a text document: the browser wraps it in a <pre>.
+      if (/\/robots\.txt(?:$|\?)/.test(url)) {
+        const text = await page.evaluate(() => document.body?.innerText || '').catch(() => '');
+        return { status, body: text || html, url: finalUrl };
+      }
+      return { status, body: html, url: finalUrl };
+    });
+    browserOperationTail = operation.catch(() => {});
+    return operation;
   }
 
   async function tlsTransport(url) {
@@ -373,12 +409,28 @@ export function createAntiBotFetcher({
     return null;
   }
 
-  async function close() {
-    const current = session;
-    session = null;
-    await current?.page?.close?.().catch(() => {});
-    await current?.context?.close?.().catch(() => {});
-    await current?.browser?.close?.().catch(() => {});
+  async function closeSession(current) {
+    if (!current) return;
+    try { await current.page?.close?.(); } catch { /* close remaining browser resources */ }
+    try { await current.context?.close?.(); } catch { /* close remaining browser resources */ }
+    try { await current.browser?.close?.(); } catch { /* close remaining browser resources */ }
+  }
+
+  function close() {
+    if (!closePromise) {
+      const pendingInit = sessionInitPromise;
+      const pendingBrowserOperations = browserOperationTail;
+      closePromise = (async () => {
+        if (pendingInit) {
+          try { await pendingInit; } catch { /* initialization already cleaned its partial session */ }
+        }
+        try { await pendingBrowserOperations; } catch { /* queued operations must not block cleanup */ }
+        const current = session;
+        session = null;
+        await closeSession(current);
+      })();
+    }
+    return closePromise;
   }
 
   return { fetchHtml, close, stats, step };
@@ -387,15 +439,14 @@ export function createAntiBotFetcher({
 /**
  * `browserFetchImpl` for the spec crawler: the shape it already calls
  * (`(url, { timeoutMs }) => Promise<string|null>`), for a member whose spec
- * opted in. One browser/client per process, closed on exit.
+ * opted in. The caller owns this transport and must explicitly close it.
  */
 export function antiBotFetchImplForSpec(spec, options = {}) {
   const step = antiBotStepFor(spec);
   if (!step) return null;
   const fetcher = createAntiBotFetcher({ step, ...options });
-  const closeOnExit = () => { fetcher.close().catch(() => {}); };
-  process.once('beforeExit', closeOnExit);
   const impl = (url) => fetcher.fetchHtml(url);
+  impl.close = fetcher.close;
   impl.fetcher = fetcher;
   return impl;
 }

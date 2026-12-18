@@ -398,9 +398,9 @@
     },
     {
       "id": "corner-banca-606e8611e781",
-      "slug": "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano",
+      "slug": "fi-amministrazione-e-supporto-aziendale-100-ref-1116-corner-banca-lugano",
       "slugByLocale": {
-        "it": "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano",
+        "it": "fi-amministrazione-e-supporto-aziendale-100-ref-1116-corner-banca-lugano",
         "en": "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano",
         "de": "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano",
         "fr": "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano"
@@ -493,7 +493,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:25:15.069Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:25:15.069Z"
+      "firstSeenAt": "2026-12-17T22:25:15.069Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fi-administration-e-business-support-100-ref-1116-corner-banca-lugano"
+        ]
+      }
     },
     {
       "id": "corner-banca-d340d5737202",
@@ -993,7 +998,7 @@
       "slug": "customer-advisor-100-team-zurich-corner-banca-wallisellen",
       "slugByLocale": {
         "it": "customer-advisor-100-team-zurich-corner-banca-wallisellen",
-        "en": "customer-advisor-100-team-zurich-ref-1133-corner-banca-wallisellen",
+        "en": "customer-advisor-100-team-zurich-corner-banca-wallisellen",
         "de": "customer-advisor-100-team-zurich-ref-1133-corner-banca-wallisellen",
         "fr": "customer-advisor-100-team-zurich-ref-1133-corner-banca-wallisellen"
       },
@@ -1054,15 +1059,14 @@
       "sourceLang": "en",
       "crawledAt": "2026-12-17T22:25:15.040Z",
       "previousSlugs": [
-        "customer-consulente-100-team-zurich-corner-banca-wallisellen-fafdbb3854",
-        "customer-advisor-100-team-zurich-corner-banca-wallisellen"
+        "customer-consulente-100-team-zurich-corner-banca-wallisellen-fafdbb3854"
       ],
       "previousSlugsByLocale": {
         "it": [
           "customer-consulente-100-team-zurich-corner-banca-wallisellen-fafdbb3854"
         ],
         "en": [
-          "customer-advisor-100-team-zurich-corner-banca-wallisellen"
+          "customer-advisor-100-team-zurich-ref-1133-corner-banca-wallisellen"
         ]
       },
       "firstSeenAt": "2026-10-22T09:42:14.142Z",
@@ -1391,9 +1395,9 @@
     },
     {
       "id": "corner-banca-e51fb4da1ec0",
-      "slug": "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano",
+      "slug": "fi-amministrazione-e-supporto-alle-imprese-100-ref-1136-corner-banca-lugano",
       "slugByLocale": {
-        "it": "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano",
+        "it": "fi-amministrazione-e-supporto-alle-imprese-100-ref-1136-corner-banca-lugano",
         "en": "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano",
         "de": "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano",
         "fr": "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano"
@@ -1486,7 +1490,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:25:15.003Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:25:15.003Z"
+      "firstSeenAt": "2026-12-17T22:25:15.003Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fi-administration-e-business-support-100-ref-1136-corner-banca-lugano"
+        ]
+      }
     },
     {
       "id": "corner-banca-52516f88eb90",

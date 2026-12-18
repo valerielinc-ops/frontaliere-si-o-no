@@ -219,6 +219,66 @@ const run = (world: ReturnType<typeof makeWorld>, opts: Record<string, unknown> 
   now: Date.parse('2026-12-17T08:30:00Z'), log: () => {}, only: 'job', ...opts,
 });
 
+describe('superseded article memory', () => {
+  it('skips a remembered slug and remembers new rejections even if the article fails', async () => {
+    const world = makeWorld();
+    const fetchSource = vi.fn(async (_pick: { slug: string }) => ({
+      title: 'A', text: 'La consultazione sulle alternative termina il 9 ottobre.', publishedAt: '2026-10-09',
+    }));
+    const superseded = vi.fn(() => ['remembered']);
+    const rememberSuperseded = vi.fn();
+    const generate = vi.fn();
+    Object.assign(world.deps.article, {
+      candidates: async () => ['remembered', 'expired'].map((slug) => ({ slug, path: `/articoli-frontaliere/${slug}`, views: 9 })),
+      fetchSource, generate, superseded, rememberSuperseded,
+    });
+    try {
+      const result = await run(world, { only: 'article' });
+      expect(result.ok).toBe(false);
+      expect(superseded).toHaveBeenCalledWith('2026-12-17');
+      expect(fetchSource).toHaveBeenCalledTimes(1);
+      expect(fetchSource).toHaveBeenCalledWith(expect.objectContaining({ slug: 'expired' }));
+      expect(generate).not.toHaveBeenCalled();
+      expect(rememberSuperseded).toHaveBeenCalledExactlyOnceWith([
+        { slug: 'expired', motivo: expect.stringMatching(/notizia scaduta/) },
+      ], '2026-12-17');
+    } finally {
+      fs.rmSync(world.dir, { recursive: true, force: true });
+    }
+  });
+
+  it('reads, updates and prunes the versioned file in the injected root', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-superseded-'));
+    const today = '2026-12-17';
+    const log = vi.fn();
+    const { article } = createDeps({ day: addDays(today, -1), outRoot: dir, root: dir, log });
+    const file = path.join(dir, 'data', 'social-explainer', 'superseded-articles.json');
+    try {
+      expect(article.superseded(today)).toEqual([]);
+      expect(log).toHaveBeenCalledWith(expect.stringContaining('ENOENT'));
+      article.rememberSuperseded([{ slug: 'old', motivo: 'scaduta' }], addDays(today, -31));
+      article.rememberSuperseded([
+        { slug: 'zeta', motivo: 'al limite' }, { slug: 'beta', motivo: 'prima revisione' },
+      ], addDays(today, -30));
+      expect(article.superseded(today)).toEqual(['beta', 'zeta']);
+      article.rememberSuperseded([{ slug: 'beta', motivo: 'nuova revisione' }, { slug: 'alfa', motivo: 'scaduta' }], today);
+      const raw = fs.readFileSync(file, 'utf8');
+      const articles = {
+        alfa: { day: today, motivo: 'scaduta' },
+        beta: { day: today, motivo: 'nuova revisione' },
+        zeta: { day: addDays(today, -30), motivo: 'al limite' },
+      };
+      expect(raw).toBe(`${JSON.stringify({ schemaVersion: 1, articles }, null, 2)}\n`);
+      fs.writeFileSync(file, '{');
+      log.mockClear();
+      expect(article.superseded(today)).toEqual([]);
+      expect(log).toHaveBeenCalledWith(expect.stringContaining('superseded-articles.json non disponibile'));
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('a live run queues one video on both platforms', () => {
   it('hands the kit the SAME environment the voice guard checked (SOCIAL_EXPLAINER_VOICE_PROVIDER=supertonic)', async () => {
     const world = makeWorld();
@@ -813,6 +873,24 @@ describe('invocation and kit loading', () => {
     expect(resolveInvocation({ args, env: { SOCIAL_EXPLAINER_MODE: 'off', GITHUB_EVENT_NAME: 'workflow_dispatch' } as never })).toMatchObject({ skip: false, dryRun: true });
     expect(resolveInvocation({ args, env: { SOCIAL_EXPLAINER_MODE: 'live', GITHUB_EVENT_NAME: 'schedule' } as never, now: Date.parse('2026-12-17T08:20:00Z') })).toMatchObject({ skip: false, dryRun: false, todayIso: '2026-12-17' });
     expect(resolveInvocation({ args: { ...args, dryRun: true }, env: { SOCIAL_EXPLAINER_MODE: 'live' } as never })).toMatchObject({ dryRun: true });
+  });
+
+  const marker = 'site-social-video-cadence@2026-12-19T08:25Z';
+  it.each([
+    ['off', marker, true, true],
+    ['dry', marker, false, true],
+    ['live', marker, false, false],
+    ['off', undefined, false, true],
+    ['off', '   ', false, true],
+  ])('dispatch with mode=%s loop_clock=%s → skip=%s dryRun=%s', (mode, loopClock, skip, dryRun) => {
+    const args = { only: null, date: null, out: null, dryRun: false };
+    const env = {
+      GITHUB_EVENT_NAME: 'workflow_dispatch',
+      SOCIAL_EXPLAINER_MODE: mode,
+      DISPATCH_DRY_RUN: 'false',
+      ...(loopClock === undefined ? {} : { LOOP_CLOCK: loopClock }),
+    };
+    expect(resolveInvocation({ args, env })).toMatchObject({ skip, dryRun });
   });
 
   it('a missing kit says how to install it, instead of a bare import error', async () => {

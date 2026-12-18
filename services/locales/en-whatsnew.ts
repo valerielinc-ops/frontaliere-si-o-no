@@ -6,6 +6,11 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const enWhatsnew: Record<string, string> = {
+  'whatsNew.v31029.title': "Pay on submission or apply with a link",
+  'whatsNew.v31029.payOnSubmit.title': "Pay only once your application is sent",
+  'whatsNew.v31029.payOnSubmit.desc': "Save your card for €0 and pay €5.99 only when the application has been sent. If you prefer, pay €2.99 right away.",
+  'whatsNew.v31029.pasteLink.title': "Apply with a link found elsewhere",
+  'whatsNew.v31029.pasteLink.desc': "Found a job posting on another site? Paste the link and we prepare the application for €2.99 per link.",
   'whatsNew.v31028.title': "Net salary calculator",
   'whatsNew.v31028.salaryEntry.title': "Net salary simulation",
   'whatsNew.v31028.salaryEntry.desc': "Open the simulator from the home page and enter your gross annual salary. You can also browse the worked examples without JavaScript.",

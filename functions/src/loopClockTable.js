@@ -63,6 +63,29 @@ const entries = [
     everyMinutes: 1440,
     inputs: { apply: 'true' },
   },
+  // The explainer got no native tick after its Dec 17 merge, and the slide
+  // cron ran 7–19 hours late. This id fixes the daily slot at 08:25 UTC.
+  // Monday's plan without `only` already includes border and article.
+  // The native crons remain a safety net and skip content already queued.
+  {
+    id: 'site-social-video-cadence',
+    repo: 'site',
+    workflow: 'social-explainer-video.yml',
+    everyMinutes: 1440,
+    introducedAt: '2026-12-19T08:25:00Z',
+    inputs: { dry_run: 'false' },
+  },
+  // The same idempotent command retries content the 08:25 UTC slot could not
+  // build (e.g. a Codex timeout) before the robot's 18:30 Zurich window.
+  // Content already queued or published is skipped.
+  {
+    id: 'site-social-video-recover',
+    repo: 'site',
+    workflow: 'social-explainer-video.yml',
+    everyMinutes: 1440,
+    introducedAt: '2026-12-19T12:40:00Z',
+    inputs: { dry_run: 'false' },
+  },
   // `mode: failures`: a bare dispatch defaults to `both`, and the dormant pass
   // (one Actions call per scheduled workflow) is budgeted once a day on the
   // native cron of that workflow, not once an hour.

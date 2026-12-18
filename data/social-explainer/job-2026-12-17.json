@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "kind": "job",
+  "slotDay": "2026-12-17",
+  "builtAt": "2026-12-18T08:56:36.552Z",
+  "script": {
+    "version": 1,
+    "id": "job-2026-12-17",
+    "kind": "job",
+    "day": "2026-12-17",
+    "sourceUrl": "https://frontaliereticino.ch/cerca-lavoro-ticino/addetto-alle-vendite-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio/",
+    "sourceLabel": "frontaliereticino.ch · offerte di lavoro",
+    "scenes": [
+      {
+        "type": "hook",
+        "say": "Lavoro in Svizzera: la classifica delle 5 offerte più viste ieri, dal fondo alla cima.",
+        "show": {
+          "kicker": "LAVORO IN SVIZZERA",
+          "title": "Lavoro in Svizzera: la classifica"
+        }
+      },
+      {
+        "type": "ranking",
+        "say": "Il conto alla rovescia, dal quinto posto. Quinto: receptionist d'albergo, a Locarno. Quarto: operaio a tempo parziale, a Mendrisio. Terzo: educatore/Educatrice, a Giubiasco. Secondo: educatrice prima infanzia, a Castione. Primo: addetto alle vendite, a Mendrisio.",
+        "show": {
+          "title": "Le più viste di ieri",
+          "items": [
+            {
+              "rank": 1,
+              "title": "Addetto alle vendite",
+              "subtitle": "Giorgio Armani S.p.A. · Mendrisio"
+            },
+            {
+              "rank": 2,
+              "title": "Educatrice prima infanzia",
+              "subtitle": "Associazione Latte e Miele"
+            },
+            {
+              "rank": 3,
+              "title": "Educatore/Educatrice",
+              "subtitle": "Asilo nido APE MAIA · Giubiasco"
+            },
+            {
+              "rank": 4,
+              "title": "Operaio a tempo parziale",
+              "subtitle": "Organizzazione Sociopsichiatrica"
+            },
+            {
+              "rank": 5,
+              "title": "Receptionist d'albergo",
+              "subtitle": "Ostello per la Gioventu · Locarno"
+            }
+          ]
+        }
+      },
+      {
+        "type": "document",
+        "say": "In cima c'è questo annuncio. Giorgio Armani S.p.A. cerca un addetto alle vendite a Mendrisio. È il più visto ieri. Lo trovi sul sito.",
+        "show": {
+          "title": "Addetto alle vendite",
+          "lines": [
+            "Giorgio Armani S.p.A.",
+            "a Mendrisio"
+          ],
+          "stamp": "1° posto"
+        }
+      },
+      {
+        "type": "number",
+        "say": "Il primo posto ha avuto 47 visite ieri.",
+        "show": {
+          "label": "Visite ieri al primo posto",
+          "value": 47,
+          "unit": "visite"
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Cerchi lavoro oltreconfine? Segui il profilo, ogni giorno una nuova classifica. Domani una nuova classifica.",
+        "show": {
+          "text": "Ogni giorno le offerte più viste"
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, il podio: addetto alle vendite, educatrice prima infanzia e educatore/Educatrice.",
+        "show": {
+          "title": "Il podio",
+          "rows": [
+            {
+              "badge": "1",
+              "text": "Addetto alle vendite"
+            },
+            {
+              "badge": "2",
+              "text": "Educatrice prima infanzia"
+            },
+            {
+              "badge": "3",
+              "text": "Educatore/Educatrice"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Conosci qualcuno che cerca lavoro? Mandagli questo video. Le offerte complete sono sul sito, link in bio.",
+        "show": {
+          "question": "Lo mandi a chi cerca lavoro?",
+          "cta": "Tutte le offerte: link in bio"
+        }
+      }
+    ],
+    "summary": "Le 5 offerte di lavoro più viste ieri."
+  },
+  "ledgerItems": [
+    {
+      "id": "addetto-alle-vendite-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/addetto-alle-vendite-armani-outlet-mendrisio-giorgio-armani-s-p-a-mendrisio/",
+      "views": 47
+    },
+    {
+      "id": "educatrice-prima-infanzia-associazione-latte-e-miele-castione-9df6e8ff",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/educatrice-prima-infanzia-associazione-latte-e-miele-castione-9df6e8ff/",
+      "views": 38
+    },
+    {
+      "id": "educatore-dell-infanzia-asilo-nido-ape-maia-giubiasco-a7538926",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/educatore-dell-infanzia-asilo-nido-ape-maia-giubiasco-a7538926/",
+      "views": 36
+    },
+    {
+      "id": "operaio-a-a-tempo-parziale-50-presso-l-organizzazione-sociopsichiatrica-cantonale-osc",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/operaio-a-a-tempo-parziale-50-presso-l-organizzazione-sociopsichiatrica-cantonale-osc/",
+      "views": 28
+    },
+    {
+      "id": "receptionist-d-albergo-ostello-per-la-gioventu-palagiovani-locarno-617c2f42",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/receptionist-d-albergo-ostello-per-la-gioventu-palagiovani-locarno-617c2f42/",
+      "views": 25
+    }
+  ],
+  "lines": [
+    "1. Addetto alle vendite — Giorgio Armani S.p.A.",
+    "2. Educatrice prima infanzia — Associazione Latte e Miele",
+    "3. Educatore/Educatrice — Asilo nido APE MAIA",
+    "4. Operaio a tempo parziale — Organizzazione Sociopsichiatrica",
+    "5. Receptionist d'albergo — Ostello per la Gioventu"
+  ],
+  "video": {
+    "bytes": 11738266,
+    "sha256": "af32b7f44ea6e2fffd690621e014b360b6adaa44823095d461a0e20467353945",
+    "durationMs": 48467,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+d7354c92",
+    "voiceId": "supertonic-3/M4/molto-espressiva",
+    "voiceDirection": "supertonic-direction-2/molto-espressiva",
+    "hookMotif": "jobs",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 16/16 superati",
+    "aiDisclosureInVideo": true
+  },
+  "aiDisclosureInVideo": true,
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-17.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-17-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-17.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-17-0.jpg"
+    }
+  }
+}

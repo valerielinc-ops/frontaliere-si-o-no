@@ -5,7 +5,7 @@
   "jobs": [
     {
       "id": "company-7tqi0u",
-      "slug": "sachbearbeiter-in-kundendienst-kuchen-bader-fust-oberburen",
+      "slug": "addetto-a-al-servizio-clienti-per-cucine-e-bagni-fust-oberburen",
       "company": "Fust",
       "title": "Sachbearbeiter:in Kundendienst Küchen & Bäder",
       "location": "Oberbüren",
@@ -45,10 +45,10 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "sachbearbeiter-in-kundendienst-kuchen-bader-fust-oberburen",
-        "en": "sachbearbeiter-in-kundendienst-kuchen-bader-fust-oberburen",
+        "it": "addetto-a-al-servizio-clienti-per-cucine-e-bagni-fust-oberburen",
+        "en": "customer-service-representative-kitchens-bathrooms-fust-oberburen",
         "de": "sachbearbeiter-in-kundendienst-kuchen-bader-fust-oberburen",
-        "fr": "sachbearbeiter-in-kundendienst-kuchen-bader-fust-oberburen"
+        "fr": "employe-e-administratif-ve-du-service-clientele-cuisines-et-salles-de-bains-fust-oberburen"
       },
       "requirementsByLocale": {},
       "addressLocality": "Oberbüren",
@@ -73,11 +73,22 @@
           "maxValue": 87000,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-kundendienst-kuchen-bader-fust-oberburen"
+        ],
+        "en": [
+          "sachbearbeiter-in-kundendienst-kuchen-bader-fust-oberburen"
+        ],
+        "fr": [
+          "sachbearbeiter-in-kundendienst-kuchen-bader-fust-oberburen"
+        ]
       }
     },
     {
       "id": "company-u8paxd",
-      "slug": "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be-u8paxd",
+      "slug": "addetto-a-amministrativo-a-responsabile-della-qualita-delle-consegne-a-domicilio-fust-niederwangen-be",
       "company": "Fust",
       "title": "Sachbearbeiter:in / Qualitätsverantwortliche:r Heimlieferung",
       "location": "Niederwangen BE",
@@ -117,10 +128,10 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be-u8paxd",
-        "en": "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be-u8paxd",
-        "de": "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be",
-        "fr": "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be-u8paxd"
+        "it": "addetto-a-amministrativo-a-responsabile-della-qualita-delle-consegne-a-domicilio-fust-niederwangen-be",
+        "en": "administrative-specialist-quality-manager-home-delivery-fust-niederwangen-be",
+        "de": "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be-u8paxd",
+        "fr": "gestionnaire-administratif-ve-responsable-qualite-des-livraisons-a-domicile-fust-niederwangen-be"
       },
       "requirementsByLocale": {},
       "addressLocality": "Niederwangen BE",
@@ -145,11 +156,28 @@
           "maxValue": 104000,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "de": [
+          "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be"
+        ],
+        "it": [
+          "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be-u8paxd"
+        ],
+        "en": [
+          "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be-u8paxd"
+        ],
+        "fr": [
+          "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be-u8paxd"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-qualitatsverantwortliche-r-heimlieferung-fust-niederwangen-be"
+      ]
     },
     {
       "id": "company-ih0n8y",
-      "slug": "verkaufsberater-in-fur-elektrohaushalt-und-multimedia-fust-zurich",
+      "slug": "verkaufsberater-in-per-elektrohaushalt-e-multimedia-fust-zurich",
       "company": "Fust",
       "title": "Verkaufsberater:in für Elektrohaushalt und Multimedia",
       "location": "Zürich",
@@ -189,9 +217,9 @@
       "needsRetranslation": true,
       "slugByLocale": {
         "it": "verkaufsberater-in-per-elektrohaushalt-e-multimedia-fust-zurich",
-        "en": "verkaufsberater-in-fur-elektrohaushalt-und-multimedia-fust-zurich",
+        "en": "sales-advisor-for-home-appliances-and-multimedia-fust-zurich",
         "de": "verkaufsberater-in-fur-elektrohaushalt-und-multimedia-fust-zurich",
-        "fr": "verkaufsberater-in-fur-elektrohaushalt-und-multimedia-fust-zurich"
+        "fr": "conseiller-ere-de-vente-en-electromenager-et-multimedia-fust-zurich"
       },
       "requirementsByLocale": {},
       "addressLocality": "Zürich",
@@ -216,11 +244,22 @@
           "maxValue": 111500,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-fur-elektrohaushalt-und-multimedia-fust-zurich"
+        ],
+        "en": [
+          "verkaufsberater-in-fur-elektrohaushalt-und-multimedia-fust-zurich"
+        ],
+        "fr": [
+          "verkaufsberater-in-fur-elektrohaushalt-und-multimedia-fust-zurich"
+        ]
       }
     },
     {
       "id": "company-ogsout",
-      "slug": "fachperson-hr-support-payroll-fust-oberburen",
+      "slug": "fachperson-risorse-umane-support-payroll-fust-oberburen",
       "company": "Fust",
       "title": "Fachperson HR Support & Payroll",
       "location": "Oberbüren",
@@ -288,6 +327,11 @@
           "maxValue": 87000,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-hr-support-payroll-fust-oberburen"
+        ]
       }
     },
     {

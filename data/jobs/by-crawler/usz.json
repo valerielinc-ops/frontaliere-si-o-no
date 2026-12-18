@@ -6841,7 +6841,6 @@
         ]
       },
       "firstSeenAt": "2026-11-05T21:20:31.526Z",
-      "needsRetranslation": true,
       "salaryMin": 58800,
       "salaryMax": 89200,
       "salarySource": "estimated",
@@ -7287,7 +7286,7 @@
       "slugByLocale": {
         "it": "tecnico-a-degli-ambienti-e-delle-attrezzature-20-40-universitatsspital-zurich-usz-zurich",
         "en": "room-and-equipmenttechnician-20-40-universitatsspital-zurich-usz-zurich",
-        "de": "raum-und-geratetechniker-in-20-40-usz-ch",
+        "de": "raum-und-geratetechniker-in-20-40-universitatsspital-zurich-usz-zurich",
         "fr": "technicien-de-locaux-et-d-appareils-dans-20-40-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -7333,7 +7332,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "raum-und-geratetechniker-in-20-40-universitatsspital-zurich-usz-zurich"
+          "raum-und-geratetechniker-in-20-40-usz-ch"
         ],
         "it": [
           "raum-und-geratetechniker-in-20-40-usz-ch",
@@ -9233,7 +9232,7 @@
       "slugByLocale": {
         "it": "assistente-sociale-diplomato-a-80-universitatsspital-zurich-usz-zurich",
         "en": "qualified-social-worker-80-universitatsspital-zurich-usz-zurich",
-        "de": "dipl-sozialarbeiter-in-80-usz-ch",
+        "de": "dipl-sozialarbeiter-in-80-universitatsspital-zurich-usz-zurich",
         "fr": "assistant-e-social-e-diplome-e-80-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -9279,7 +9278,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "dipl-sozialarbeiter-in-80-universitatsspital-zurich-usz-zurich"
+          "dipl-sozialarbeiter-in-80-usz-ch"
         ],
         "it": [
           "dipl-sozialarbeiter-in-80-usz-ch"
@@ -9292,8 +9291,7 @@
         ]
       },
       "previousSlugs": [
-        "dipl-sozialarbeiter-in-80-usz-ch",
-        "dipl-sozialarbeiter-in-80-universitatsspital-zurich-usz-zurich"
+        "dipl-sozialarbeiter-in-80-usz-ch"
       ],
       "firstSeenAt": "2026-11-18T09:24:52.187Z",
       "salaryMin": 58800,
@@ -12612,7 +12610,6 @@
         ]
       },
       "firstSeenAt": "2026-08-21T10:07:58.100Z",
-      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -15616,9 +15613,9 @@
     },
     {
       "id": "usz-a78c5098a3b0",
-      "slug": "temporaneo-infermiere-servizio-notturno-40-100-universitatsspital-zurich-usz-zurich-05474b7840",
+      "slug": "temporaneo-infermiere-servizio-notturno-40-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
-        "it": "temporaneo-infermiere-servizio-notturno-40-100-universitatsspital-zurich-usz-zurich-05474b7840",
+        "it": "temporaneo-infermiere-servizio-notturno-40-100-universitatsspital-zurich-usz-zurich",
         "en": "temporary-nurse-late-and-night-service-40-100-universitatsspital-zurich-usz-zurich",
         "de": "temporar-pflegefachperson-spat-und-nachtdienst-40-100-usz-ch",
         "fr": "temporaire-service-d-infirmiere-en-retard-et-de-nuit-40-100-universitatsspital-zurich-usz-zurich"
@@ -15666,12 +15663,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "temporar-pflegefachperson-spat-und-nachtdienst-40-100-usz-ch",
-        "temporaneo-infermiere-servizio-notturno-40-100-universitatsspital-zurich-usz-zurich"
+        "temporaneo-infermiere-servizio-notturno-40-100-universitatsspital-zurich-usz-zurich-05474b7840"
       ],
       "previousSlugsByLocale": {
         "it": [
           "temporar-pflegefachperson-spat-und-nachtdienst-40-100-usz-ch",
-          "temporaneo-infermiere-servizio-notturno-40-100-universitatsspital-zurich-usz-zurich"
+          "temporaneo-infermiere-servizio-notturno-40-100-universitatsspital-zurich-usz-zurich-05474b7840"
         ]
       },
       "needsRetranslation": true,
@@ -15696,9 +15693,9 @@
     },
     {
       "id": "usz-056849e10add",
-      "slug": "dipendenti-nel-campo-centrale-80-100-universitatsspital-zurich-usz-zurich-29aa9137a1",
+      "slug": "dipendenti-nel-campo-centrale-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
-        "it": "dipendenti-nel-campo-centrale-80-100-universitatsspital-zurich-usz-zurich-29aa9137a1",
+        "it": "dipendenti-nel-campo-centrale-80-100-universitatsspital-zurich-usz-zurich",
         "en": "employees-central-camp-80-100-universitatsspital-zurich-usz-zurich",
         "de": "mitarbeiter-in-zentrallager-80-100-usz-ch",
         "fr": "salaries-dans-le-camp-central-80-100-universitatsspital-zurich-usz-zurich"
@@ -15746,12 +15743,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "mitarbeiter-in-zentrallager-80-100-usz-ch",
-        "dipendenti-nel-campo-centrale-80-100-universitatsspital-zurich-usz-zurich"
+        "dipendenti-nel-campo-centrale-80-100-universitatsspital-zurich-usz-zurich-29aa9137a1"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-zentrallager-80-100-usz-ch",
-          "dipendenti-nel-campo-centrale-80-100-universitatsspital-zurich-usz-zurich"
+          "dipendenti-nel-campo-centrale-80-100-universitatsspital-zurich-usz-zurich-29aa9137a1"
         ]
       },
       "needsRetranslation": true,
@@ -15839,7 +15836,6 @@
         "assistenzarztin-assistenzarzt-w-m-d-stationare-nephrologie-80-100-usz-ch"
       ],
       "firstSeenAt": "2026-12-16T22:52:02.339Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -16997,7 +16993,7 @@
       "slugByLocale": {
         "it": "specialista-ict-uc-telefonie-80-100-universitatsspital-zurich-usz-zurich",
         "en": "ict-specialist-uc-telefonie-80-100-universitatsspital-zurich-usz-zurich",
-        "de": "ict-spezialist-uc-amp-telefonie-80-100-usz-ch",
+        "de": "ict-spezialist-uc-telefonie-80-100-universitatsspital-zurich-usz-zurich",
         "fr": "specialiste-des-tic-uc-telefonie-80-100-universitatsspital-zurich-usz-zurich-9135b3"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -17049,6 +17045,9 @@
           "ict-spezialist-uc-amp-telefonie-80-100-usz-ch"
         ],
         "en": [
+          "ict-spezialist-uc-amp-telefonie-80-100-usz-ch"
+        ],
+        "de": [
           "ict-spezialist-uc-amp-telefonie-80-100-usz-ch"
         ]
       },
@@ -17377,7 +17376,6 @@
         "assistenzarztin-assistenzarzt-w-m-d-innere-medizin-im-stationaren-bereich-in-der-klinik"
       ],
       "firstSeenAt": "2026-12-16T22:52:02.313Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -17402,7 +17400,7 @@
       "slugByLocale": {
         "it": "responsabile-di-progetto-progettazione-e-realizzazione-80-100-universitatsspital-zurich-usz-zurich",
         "en": "project-manager-design-delivery-80-100-universitatsspital-zurich-usz-zurich",
-        "de": "projektmanager-in-design-amp-delivery-80-100-usz-ch",
+        "de": "projektmanager-in-design-delivery-80-100-universitatsspital-zurich-usz-zurich",
         "fr": "gestion-de-projet-conception-et-realisation-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -17454,6 +17452,9 @@
           "projektmanager-in-design-amp-delivery-80-100-usz-ch"
         ],
         "fr": [
+          "projektmanager-in-design-amp-delivery-80-100-usz-ch"
+        ],
+        "de": [
           "projektmanager-in-design-amp-delivery-80-100-usz-ch"
         ]
       },
@@ -18056,9 +18057,9 @@
     },
     {
       "id": "usz-68d51b6f3ed0",
-      "slug": "manutenzione-elettrica-specialistica-80-100-universitatsspital-zurich-usz-zurich-687018ad68",
+      "slug": "manutenzione-elettrica-specialistica-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
-        "it": "manutenzione-elettrica-specialistica-80-100-universitatsspital-zurich-usz-zurich-687018ad68",
+        "it": "manutenzione-elettrica-specialistica-80-100-universitatsspital-zurich-usz-zurich",
         "en": "specialist-electric-maintenance-80-100-universitatsspital-zurich-usz-zurich",
         "de": "fachspezialist-in-elektro-instandhaltung-80-100-usz-ch",
         "fr": "specialiste-de-l-entretien-electrique-80-100-universitatsspital-zurich-usz-zurich"
@@ -18106,12 +18107,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "fachspezialist-in-elektro-instandhaltung-80-100-usz-ch",
-        "manutenzione-elettrica-specialistica-80-100-universitatsspital-zurich-usz-zurich"
+        "manutenzione-elettrica-specialistica-80-100-universitatsspital-zurich-usz-zurich-687018ad68"
       ],
       "previousSlugsByLocale": {
         "it": [
           "fachspezialist-in-elektro-instandhaltung-80-100-usz-ch",
-          "manutenzione-elettrica-specialistica-80-100-universitatsspital-zurich-usz-zurich"
+          "manutenzione-elettrica-specialistica-80-100-universitatsspital-zurich-usz-zurich-687018ad68"
         ]
       },
       "needsRetranslation": true,

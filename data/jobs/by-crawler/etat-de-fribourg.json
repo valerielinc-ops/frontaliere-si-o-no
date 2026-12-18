@@ -4562,7 +4562,7 @@
         "it": "personale-amministrativo-etat-de-fribourg-granges-paccot",
         "en": "administrative-staff-etat-de-fribourg-granges-paccot",
         "de": "verwaltungspersonal-etat-de-fribourg-granges-paccot",
-        "fr": "employe-e-d-administration-etat-de-fribourg-ch"
+        "fr": "employe-e-d-administration-etat-de-fribourg-ch-7l864f"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -4609,15 +4609,14 @@
       "pensumMax": 100,
       "pensum": "95-100%",
       "previousSlugs": [
-        "employe-e-d-administration-etat-de-fribourg-ch",
-        "employe-e-d-administration-etat-de-fribourg-ch-7l864f"
+        "employe-e-d-administration-etat-de-fribourg-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "employe-e-d-administration-etat-de-fribourg-ch"
         ],
         "fr": [
-          "employe-e-d-administration-etat-de-fribourg-ch-7l864f"
+          "employe-e-d-administration-etat-de-fribourg-ch"
         ]
       },
       "firstSeenAt": "2026-07-23T22:26:37.065Z",
@@ -10235,12 +10234,12 @@
     },
     {
       "id": "etat-de-fribourg-bcbc02103182",
-      "slug": "juriste-etat-de-fribourg-ch-2",
+      "slug": "giurista-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "juriste-etat-de-fribourg-ch",
-        "it": "juriste-etat-de-fribourg-ch-2",
-        "en": "juriste-etat-de-fribourg-ch-2",
-        "de": "juriste-etat-de-fribourg-ch-2"
+        "it": "giurista-etat-de-fribourg-fribourg",
+        "en": "legal-counsel-etat-de-fribourg-fribourg",
+        "de": "jurist-in-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10307,7 +10306,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T01:30:59.838Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:11:21.286Z"
+      "firstSeenAt": "2026-12-16T23:11:21.286Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "juriste-etat-de-fribourg-ch-2"
+        ],
+        "en": [
+          "juriste-etat-de-fribourg-ch-2"
+        ],
+        "de": [
+          "juriste-etat-de-fribourg-ch-2"
+        ]
+      },
+      "previousSlugs": [
+        "juriste-etat-de-fribourg-ch-2"
+      ]
     },
     {
       "id": "etat-de-fribourg-21333cea82d5",

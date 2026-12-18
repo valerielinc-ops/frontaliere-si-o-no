@@ -8377,7 +8377,7 @@
       "id": "richemont-5aa846b98767",
       "slug": "tirocinante-crm-100-iwc-schaffhausen",
       "slugByLocale": {
-        "en": "intern-crm-100-richemont-schaffhausen",
+        "en": "intern-crm-100-iwc-schaffhausen",
         "it": "tirocinante-crm-100-iwc-schaffhausen",
         "de": "praktikant-crm-100-iwc-schaffhausen",
         "fr": "stagiaire-crm-100-iwc-schaffhausen"
@@ -8453,8 +8453,14 @@
         ],
         "fr": [
           "intern-crm-100-richemont-schaffhausen"
+        ],
+        "en": [
+          "intern-crm-100-richemont-schaffhausen"
         ]
-      }
+      },
+      "previousSlugs": [
+        "intern-crm-100-richemont-schaffhausen"
+      ]
     },
     {
       "id": "richemont-55e461024d6d",
@@ -11023,7 +11029,7 @@
       "id": "richemont-5b5114b8c9c1",
       "slug": "tirocinante-dtc-100-iwc-schaffhausen",
       "slugByLocale": {
-        "en": "intern-dtc-100-richemont-schaffhausen",
+        "en": "intern-dtc-100-iwc-schaffhausen",
         "it": "tirocinante-dtc-100-iwc-schaffhausen",
         "de": "praktikant-dtc-100-iwc-schaffhausen",
         "fr": "stagiaire-dtc-100-iwc-schaffhausen"
@@ -11099,8 +11105,14 @@
         ],
         "fr": [
           "intern-dtc-100-richemont-schaffhausen"
+        ],
+        "en": [
+          "intern-dtc-100-richemont-schaffhausen"
         ]
-      }
+      },
+      "previousSlugs": [
+        "intern-dtc-100-richemont-schaffhausen"
+      ]
     },
     {
       "id": "richemont-32aaafe80a27",
@@ -12467,12 +12479,12 @@
     },
     {
       "id": "richemont-1629357eb6c9",
-      "slug": "intern-sustainability-compliance-transformation-100-richemont-schaffhausen",
+      "slug": "tirocinante-sustainability-compliance-transformation-100-iwc-schaffhausen",
       "slugByLocale": {
         "en": "intern-sustainability-compliance-transformation-100-richemont-schaffhausen",
-        "it": "intern-sustainability-compliance-transformation-100-richemont-schaffhausen",
-        "de": "intern-sustainability-compliance-transformation-100-richemont-schaffhausen",
-        "fr": "intern-sustainability-compliance-transformation-100-richemont-schaffhausen"
+        "it": "tirocinante-sustainability-compliance-transformation-100-iwc-schaffhausen",
+        "de": "praktikant-sustainability-compliance-transformation-100-iwc-schaffhausen",
+        "fr": "stagiaire-sustainability-compliance-transformation-100-iwc-schaffhausen"
       },
       "company": "IWC",
       "companyKey": "richemont",
@@ -12535,7 +12547,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T23:02:49.344Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-16T23:02:49.344Z"
+      "firstSeenAt": "2026-12-16T23:02:49.344Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-sustainability-compliance-transformation-100-richemont-schaffhausen"
+        ],
+        "de": [
+          "intern-sustainability-compliance-transformation-100-richemont-schaffhausen"
+        ],
+        "fr": [
+          "intern-sustainability-compliance-transformation-100-richemont-schaffhausen"
+        ]
+      }
     },
     {
       "id": "richemont-d3b59951b32e",
@@ -15124,7 +15147,7 @@
       "id": "richemont-0f23a918fcdf",
       "slug": "polizia-cartier-manufacture-le-cret-du-locle",
       "slugByLocale": {
-        "fr": "polisseur-richemont-le-cret-du-locle",
+        "fr": "polisseur-cartier-manufacture-le-cret-du-locle",
         "it": "polizia-cartier-manufacture-le-cret-du-locle",
         "en": "policeman-cartier-manufacture-le-cret-du-locle",
         "de": "polizist-cartier-manufacture-le-cret-du-locle"
@@ -15199,8 +15222,14 @@
         ],
         "de": [
           "polisseur-richemont-le-cret-du-locle"
+        ],
+        "fr": [
+          "polisseur-richemont-le-cret-du-locle"
         ]
-      }
+      },
+      "previousSlugs": [
+        "polisseur-richemont-le-cret-du-locle"
+      ]
     },
     {
       "id": "richemont-40585e717aee",
@@ -15596,7 +15625,7 @@
       "id": "richemont-9b0e6caefeb8",
       "slug": "controller-di-gestione-cartier-manufacture-le-cret-du-locle",
       "slugByLocale": {
-        "fr": "controleur-de-gestion-richemont-le-cret-du-locle",
+        "fr": "controleur-de-gestion-cartier-manufacture-le-cret-du-locle",
         "it": "controller-di-gestione-cartier-manufacture-le-cret-du-locle",
         "en": "management-controller-cartier-manufacture-le-cret-du-locle",
         "de": "verwaltungskontrolleur-cartier-manufacture-le-cret-du-locle"
@@ -15671,8 +15700,14 @@
         ],
         "de": [
           "controleur-de-gestion-richemont-le-cret-du-locle"
+        ],
+        "fr": [
+          "controleur-de-gestion-richemont-le-cret-du-locle"
         ]
-      }
+      },
+      "previousSlugs": [
+        "controleur-de-gestion-richemont-le-cret-du-locle"
+      ]
     },
     {
       "id": "richemont-094023e73a31",

@@ -98,6 +98,25 @@ describe('SOCIAL_EXPLAINER_MODE', () => {
   });
 });
 
+describe('explainer gate on workflow_dispatch', () => {
+  const marker = 'site-social-video-cadence@2026-12-19T08:25Z';
+  it.each([
+    ['off', marker, false, false],
+    ['dry', marker, true, false],
+    ['live', marker, true, true],
+    ['off', undefined, true, false],
+    ['off', '   ', true, false],
+  ])('mode=%s loop_clock=%s → run=%s live=%s', (mode, loopClock, run, live) => {
+    const env = {
+      GITHUB_EVENT_NAME: 'workflow_dispatch',
+      SOCIAL_EXPLAINER_MODE: mode,
+      DISPATCH_DRY_RUN: 'false',
+      ...(loopClock === undefined ? {} : { LOOP_CLOCK: loopClock }),
+    };
+    expect(gateRun({ env, log: () => {} })).toMatchObject({ run, live });
+  });
+});
+
 const GUARD = "env.SOCIAL_EXPLAINER_REPLACES_LEGACY != 'true'";
 
 describe('the three slide workflows stand down when the explainer replaces them', () => {
@@ -154,10 +173,12 @@ describe('social-explainer-video.yml', () => {
     expect(job.env.ONLY).toContain("github.event.schedule == '5 7 * * 1' && 'border'");
   });
 
-  it('a manual dispatch is a dry run by default and exposes only, date and dry_run', () => {
+  it('a manual dispatch is a dry run by default and exposes only, date, dry_run and the loop-clock marker', () => {
     const inputs = doc.on.workflow_dispatch.inputs;
-    expect(Object.keys(inputs)).toEqual(['only', 'date', 'dry_run']);
+    expect(Object.keys(inputs)).toEqual(['only', 'date', 'dry_run', 'loop_clock']);
     expect(inputs.dry_run.default).toBe('true');
+    // Set only by the Cloud Scheduler loop clock: empty on a hand-started run.
+    expect(inputs.loop_clock).toMatchObject({ required: false, default: '' });
   });
 
   it('serialises runs, runs on main only, has permission to commit and enough time', () => {

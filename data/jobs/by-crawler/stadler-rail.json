@@ -10,7 +10,7 @@
         "de": "mitarbeiter-in-elektrovormontage-verdrahtung-stadler-rail-ch",
         "it": "collaboratore-trice-elektrovormontage-verdrahtung-stadler-rail-bussnang",
         "en": "mitarbeiter-in-elektrovormontage-verdrahtung-stadler-rail-ch",
-        "fr": "mitarbeiter-in-elektrovormontage-verdrahtung-stadler-rail-ch"
+        "fr": "collaborateur-trice-elektrovormontage-verdrahtung-stadler-rail-bussnang"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -58,6 +58,9 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-elektrovormontage-verdrahtung-stadler-rail-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-elektrovormontage-verdrahtung-stadler-rail-ch"
         ]
       },
@@ -252,7 +255,7 @@
       "slug": "reclutamento-stadler-rail-frauenfeld-bfc0ab65ed",
       "slugByLocale": {
         "it": "reclutamento-stadler-rail-frauenfeld-bfc0ab65ed",
-        "en": "recruiting-stadler-rail-ch",
+        "en": "recruiting-stadler-rail-frauenfeld",
         "de": "einstellung-stadler-rail-frauenfeld",
         "fr": "recrutement-stadler-rail-frauenfeld"
       },
@@ -299,7 +302,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "recruiting-stadler-rail-frauenfeld"
+          "recruiting-stadler-rail-ch"
         ],
         "it": [
           "recruiting-stadler-rail-ch",
@@ -320,8 +323,7 @@
         "recruiting-stadler-rail-ch",
         "reclutamento-stadler-rail-frauenfeld",
         "reclutamento-stadler-rail-frauenfeld-f3e625a7a4",
-        "recruiting-stadler-rail-ch-4",
-        "recruiting-stadler-rail-frauenfeld"
+        "recruiting-stadler-rail-ch-4"
       ],
       "firstSeenAt": "2026-10-27T09:40:41.667Z",
       "salaryMin": 57500,
@@ -3141,7 +3143,7 @@
       "slug": "reclutamento-stadler-rail-bussnang",
       "slugByLocale": {
         "it": "reclutamento-stadler-rail-bussnang",
-        "en": "recruiting-stadler-rail-ch",
+        "en": "recruiting-stadler-rail-bussnang",
         "de": "einstellung-stadler-rail-bussnang",
         "fr": "recrutement-stadler-rail-bussnang"
       },
@@ -3188,7 +3190,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "recruiting-stadler-rail-bussnang"
+          "recruiting-stadler-rail-ch"
         ],
         "it": [
           "recruiting-stadler-rail-ch-3"
@@ -3202,7 +3204,7 @@
       },
       "previousSlugs": [
         "recruiting-stadler-rail-ch-3",
-        "recruiting-stadler-rail-bussnang"
+        "recruiting-stadler-rail-ch"
       ],
       "firstSeenAt": "2026-10-27T09:40:41.667Z",
       "salaryMin": 57500,
@@ -14182,12 +14184,12 @@
     },
     {
       "id": "stadler-rail-a2a96051acfd",
-      "slug": "brandschutzingenieur-in-stadler-rail-st-margrethen",
+      "slug": "ingegnere-di-protezione-antincendio-stadler-rail-st-margrethen",
       "slugByLocale": {
         "de": "brandschutzingenieur-in-stadler-rail-ch",
-        "it": "brandschutzingenieur-in-stadler-rail-st-margrethen",
-        "en": "brandschutzingenieur-in-stadler-rail-st-margrethen",
-        "fr": "brandschutzingenieur-in-stadler-rail-st-margrethen"
+        "it": "ingegnere-di-protezione-antincendio-stadler-rail-st-margrethen",
+        "en": "fire-protection-engineer-stadler-rail-st-margrethen",
+        "fr": "ingenieur-en-protection-incendie-stadler-rail-st-margrethen"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -14235,11 +14237,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "brandschutzingenieur-in-stadler-rail-ch"
+          "brandschutzingenieur-in-stadler-rail-ch",
+          "brandschutzingenieur-in-stadler-rail-st-margrethen"
+        ],
+        "en": [
+          "brandschutzingenieur-in-stadler-rail-st-margrethen"
+        ],
+        "fr": [
+          "brandschutzingenieur-in-stadler-rail-st-margrethen"
         ]
       },
       "previousSlugs": [
-        "brandschutzingenieur-in-stadler-rail-ch"
+        "brandschutzingenieur-in-stadler-rail-ch",
+        "brandschutzingenieur-in-stadler-rail-st-margrethen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -14262,12 +14272,12 @@
     },
     {
       "id": "stadler-rail-0148e097266f",
-      "slug": "ecm-manager-entity-in-charge-of-maintenance-stadler-rail-ch",
+      "slug": "ecm-manager-entita-responsabile-della-manutenzione-stadler-rail-frauenfeld",
       "slugByLocale": {
         "de": "ecm-manager-entity-in-charge-of-maintenance-stadler-rail-ch",
-        "it": "ecm-manager-entity-in-charge-of-maintenance-stadler-rail-ch",
+        "it": "ecm-manager-entita-responsabile-della-manutenzione-stadler-rail-frauenfeld",
         "en": "ecm-manager-entity-in-charge-of-maintenance-stadler-rail-ch",
-        "fr": "ecm-manager-entity-in-charge-of-maintenance-stadler-rail-ch"
+        "fr": "ecm-manager-entite-chargee-de-la-maintenance-stadler-rail-frauenfeld"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -14330,7 +14340,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:59:53.792Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:59:53.792Z"
+      "firstSeenAt": "2026-12-17T21:59:53.792Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ecm-manager-entity-in-charge-of-maintenance-stadler-rail-ch"
+        ],
+        "fr": [
+          "ecm-manager-entity-in-charge-of-maintenance-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-19df77c7ae25",
@@ -14338,8 +14356,8 @@
       "slugByLocale": {
         "en": "team-lead-category-management-stadler-rail-ch",
         "it": "team-lead-category-management-stadler-rail-ch",
-        "de": "team-lead-category-management-stadler-rail-ch",
-        "fr": "team-lead-category-management-stadler-rail-ch"
+        "de": "teamleiter-category-management-stadler-rail-frauenfeld",
+        "fr": "chef-d-equipe-category-management-stadler-rail-frauenfeld"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -14402,7 +14420,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:59:42.958Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:59:42.958Z"
+      "firstSeenAt": "2026-12-17T21:59:42.958Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "team-lead-category-management-stadler-rail-ch"
+        ],
+        "fr": [
+          "team-lead-category-management-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-fc4c22f3f07a",

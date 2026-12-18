@@ -1010,6 +1010,7 @@ const enCore: Record<string, string> = {
  'jobBoard.pasteLink.reason.too_long': 'The link is too long: use the one of the posting page, without the rest.',
  'jobBoard.pasteLink.reason.login_required': 'This portal shows the posting only to signed-in visitors. Paste the employer’s link.',
  'jobBoard.pasteLink.reason.unreadable': 'We cannot read this posting. Try again with the link of the posting page.',
+ 'jobBoard.pasteLink.reason.blocked': 'The job site doesn’t allow automated reading. Try a link to the same posting on another job site, such as jobs.ch, or try a different posting.',
  'jobBoard.pasteLink.reason.closed': 'The posting appears to be closed or no longer available.',
  'jobBoard.pasteLink.reason.list_page': 'This is a page with several postings. Open the one you want and paste its link.',
  'jobBoard.pasteLink.reason.not_a_posting': 'This page describes a profession or company, not a job posting. Open the posting you’re interested in and paste its link.',

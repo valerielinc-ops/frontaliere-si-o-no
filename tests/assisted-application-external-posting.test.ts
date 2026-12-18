@@ -89,14 +89,18 @@ const PUBLIC = [{ address: '93.184.216.34', family: 4 }];
 const NOW = Date.UTC(2026, 11, 17, 10, 0, 0);
 
 /** A pinned `https.request` stand-in, as in the candidate-link tests. */
-function fakeRequest(routes: Record<string, { status?: number; headers?: Record<string, string>; body?: string }>) {
+type FakeRoute = { status?: number; headers?: Record<string, string>; body?: string };
+function fakeRequest(routes: Record<string, FakeRoute | FakeRoute[]>) {
   const seen: string[] = [];
-  const impl = (url: URL, _options: any, onResponse: (response: any) => void) => {
+  const requests: { headers: Record<string, string>; signal: AbortSignal }[] = [];
+  const impl = (url: URL, options: any, onResponse: (response: any) => void) => {
     seen.push(url.href);
+    requests.push(options);
     const req: any = new EventEmitter();
     req.destroy = (error?: Error) => { if (error) req.emit('error', error); };
     req.end = () => {
-      const route = routes[url.href] || { status: 404 };
+      const entry = routes[url.href];
+      const route = (Array.isArray(entry) ? entry.shift() : entry) || { status: 404 };
       const response: any = new EventEmitter();
       response.statusCode = route.status ?? 200;
       response.headers = { 'content-type': 'text/html; charset=utf-8', ...(route.headers || {}) };
@@ -110,7 +114,7 @@ function fakeRequest(routes: Record<string, { status?: number; headers?: Record<
     };
     return req;
   };
-  return { impl, seen };
+  return { impl, seen, requests };
 }
 
 const jobLd = (extra: Record<string, unknown> = {}) => `<html><head><script type="application/ld+json">${JSON.stringify({
@@ -140,7 +144,7 @@ async function runPreview(url: unknown, pages: Record<string, any> = {}, extra: 
     readPage: (start: string, options: any) => readPublicPage(start, { ...options, resolve: async () => PUBLIC, requestImpl: fake.impl }),
     ...extra,
   } as any);
-  return { response, seen: fake.seen };
+  return { response, seen: fake.seen, requests: fake.requests };
 }
 
 const rejectedWith = (reason: string) => ({ status: 200, body: { ok: true, status: 'rejected', reason } });
@@ -221,7 +225,7 @@ describe('previewExternalPosting: what is refused before paying', () => {
   it.each([
     ['a page about a profession', { body: { ok: true, text: '{"kind":"other"}' } }, 'not_a_posting'],
     ['no model response', undefined, 'unreadable'],
-    ['an unrecognized model classification', { body: { ok: true, text: '{"kind":"unknown"}' } }, 'unreadable'],
+    ['an unrecognized model classification', { body: { ok: true, text: '{"kind":"unknown"}' } }, 'not_a_posting'],
   ])('handles %s', async (_scenario, modelResponse, reason) => {
     const url = 'https://jobs.example.ch/professions/software-architect.html';
     const page = '<h1>Software architect</h1><p>' + 'Software architects design systems and help teams make technical decisions. '.repeat(8) + '</p>';
@@ -266,8 +270,78 @@ describe('previewExternalPosting: what is refused before paying', () => {
     expect((await runPreview('https://jobs.example.ch/a', { 'https://jobs.example.ch/a': { status: 401 } })).response).toEqual(rejectedWith('login_required'));
   });
 
-  it('reads a 403 as a block of the visitor, not as a request to sign in', async () => {
-    expect((await runPreview('https://jobs.example.ch/a', { 'https://jobs.example.ch/a': { status: 403 } })).response).toEqual(rejectedWith('unreadable'));
+  it.each([
+    [403, '', 200, 'accepted'],
+    [403, '', 403, 'blocked'],
+    [403, '', 429, 'blocked'],
+    [429, '<title>Just a moment...</title>', 200, 'accepted'],
+    [429, 'window._cf_chl_opt = {"example":true}', 200, 'accepted'],
+    [429, 'Too many requests', 200, 'unreadable'],
+    [200, jobLd(), 403, 'accepted'],
+  ])('previews the response sequence %#', async (status, body, retryStatus, outcome) => {
+    const url = 'https://jobs.example.ch/a';
+    const { response, seen, requests } = await runPreview(url, {
+      [url]: [{ status, body }, { status: retryStatus, body: jobLd() }],
+    });
+    expect(response.body).toMatchObject(outcome === 'accepted' ? { status: outcome } : { reason: outcome });
+    expect(requests[0].headers['User-Agent']).toBe('FrontaliereTicino-AssistedApplication/1.0');
+    if (status === 200 || outcome === 'unreadable') {
+      expect(seen).toEqual([url]);
+    } else {
+      expect(seen).toEqual([url, url]);
+      expect(requests[1].headers).toMatchObject({
+        'User-Agent': expect.stringContaining('Chrome/'),
+        Accept: expect.stringContaining('application/xhtml+xml'),
+        'Accept-Language': expect.any(String),
+      });
+      expect(requests[1].signal).toBe(requests[0].signal);
+    }
+  });
+
+  it('enforces byte and redirect limits during the browser retry', async () => {
+    const { readPublicPage } = await import('../functions/src/assistedApplicationCandidateLinks.js');
+    const url = 'https://jobs.example.ch/a';
+    const options = { resolve: async () => PUBLIC, retryBlocked: true, maxBytes: 4, maxRedirects: 0 };
+    const large = fakeRequest({ [url]: [{ status: 403 }, { body: '12345' }] });
+    await expect(readPublicPage(url, { ...options, requestImpl: large.impl })).rejects.toMatchObject({ code: 'link_page_too_large' });
+    const redirected = fakeRequest({ [url]: [{ status: 403 }, { status: 302, headers: { location: '/b' } }] });
+    await expect(readPublicPage(url, { ...options, requestImpl: redirected.impl })).rejects.toMatchObject({ code: 'link_page_redirects' });
+    expect(redirected.seen).toEqual([url, url]);
+  });
+
+  it('aborts the browser retry with the original deadline', async () => {
+    const { readPublicPage } = await import('../functions/src/assistedApplicationCandidateLinks.js');
+    const url = 'https://jobs.example.ch/a';
+    const deadline = new AbortController();
+    const first = fakeRequest({ [url]: { status: 403 } });
+    const requestImpl = vi.fn<typeof first.impl>((address, options, onResponse) => {
+      if (first.seen.length === 0) return first.impl(address, options, onResponse);
+      const req: any = new EventEmitter();
+      req.end = () => {
+        options.signal.addEventListener('abort', () => req.emit('error', options.signal.reason), { once: true });
+        deadline.abort(new DOMException('Deadline', 'TimeoutError'));
+      };
+      return req;
+    });
+    await expect(readPublicPage(url, { resolve: async () => PUBLIC, retryBlocked: true, requestImpl, signal: deadline.signal }))
+      .rejects.toMatchObject({ name: 'TimeoutError' });
+    expect(requestImpl).toHaveBeenCalledTimes(2);
+    expect(requestImpl.mock.calls[1][1].signal).toBe(deadline.signal);
+  });
+
+  it.each([
+    ['{"kind":"profession"}', 'not_a_posting'],
+    ['{"kind":', 'unreadable'],
+    ['', 'unreadable'],
+    ['{}', 'unreadable'],
+  ])('classifies a model answer %j as %s', async (text, reason) => {
+    const url = 'https://jobs.example.ch/professioni/restauratore/';
+    const normalizedUrl = url.slice(0, -1);
+    const page = `<h1>Il mestiere del restauratore</h1><p>${'Un restauratore studia i materiali e conserva le opere. '.repeat(8)}</p>`;
+    const generate = vi.fn(async () => ({ status: 200, body: { ok: true, text } }));
+    const { response } = await runPreview(url, { [normalizedUrl]: { body: page } }, { generate });
+    expect(generate).toHaveBeenCalledOnce();
+    expect(response).toEqual(rejectedWith(reason));
   });
 
   it('reads a page without structured data through the model, which may only copy what the page says', async () => {

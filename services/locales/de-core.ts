@@ -1013,6 +1013,7 @@ const deCore: Record<string, string> = {
  'jobBoard.pasteLink.reason.too_long': 'Der Link ist zu lang: Nimm den der Anzeigenseite, ohne den Rest.',
  'jobBoard.pasteLink.reason.login_required': 'Dieses Portal zeigt die Anzeige nur angemeldeten Besuchern. Füge den Link des Arbeitgebers ein.',
  'jobBoard.pasteLink.reason.unreadable': 'Wir können diese Anzeige nicht lesen. Versuche es mit dem Link der Anzeigenseite.',
+ 'jobBoard.pasteLink.reason.blocked': 'Die Website erlaubt kein automatisches Auslesen. Versuche es mit einem Link zur selben Anzeige auf einem anderen Portal, zum Beispiel jobs.ch, oder mit einer anderen Anzeige.',
  'jobBoard.pasteLink.reason.closed': 'Die Anzeige scheint geschlossen oder nicht mehr verfügbar zu sein.',
  'jobBoard.pasteLink.reason.list_page': 'Das ist eine Seite mit mehreren Anzeigen. Öffne die gewünschte und füge ihren Link ein.',
  'jobBoard.pasteLink.reason.not_a_posting': 'Diese Seite beschreibt einen Beruf oder ein Unternehmen, keine einzelne Stellenanzeige. Öffne die Anzeige, die dich interessiert, und füge ihren Link ein.',

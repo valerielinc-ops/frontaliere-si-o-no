@@ -38,6 +38,23 @@ interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '3.102.9',
+    date: '2026-12-18',
+    titleKey: 'whatsNew.v31029.title',
+    items: [
+      {
+        type: 'feature',
+        titleKey: 'whatsNew.v31029.payOnSubmit.title',
+        descKey: 'whatsNew.v31029.payOnSubmit.desc',
+      },
+      {
+        type: 'feature',
+        titleKey: 'whatsNew.v31029.pasteLink.title',
+        descKey: 'whatsNew.v31029.pasteLink.desc',
+      },
+    ],
+  },
+  {
     version: '3.102.8',
     date: '2026-12-10',
     titleKey: 'whatsNew.v31028.title',

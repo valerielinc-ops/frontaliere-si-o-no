@@ -208,9 +208,9 @@
     },
     {
       "id": "ipersonal-73624a3fc984",
-      "slug": "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung",
+      "slug": "posizioni-aperte-per-l-assistenza-medipersonal-aarberg",
       "slugByLocale": {
-        "it": "posizioni-aperte-per-l-assistenza-medipersonal-aarberg",
+        "it": "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung",
         "en": "care-vacancies-medipersonal-aarberg-und-umgebung",
         "de": "fachfrau-mann-betreuung-medipersonal-aarberg-und-umgebung",
         "fr": "emplois-vacants-medipersonal-aarberg-und-umgebung"
@@ -268,7 +268,6 @@
         "care-vacancies-medipersonal-berna",
         "emplois-vacants-medipersonal-berna",
         "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-        "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung",
         "posizioni-aperte-per-l-assistenza-medipersonal-aarberg"
       ],
       "previousSlugsByLocale": {
@@ -282,8 +281,8 @@
           "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-462f871861",
           "fachfrau-mann-betreuung-medipersonal-aarberg-und-umgebung",
           "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-          "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung",
-          "posizioni-aperte-per-l-assistenza-medipersonal-aarberg"
+          "posizioni-aperte-per-l-assistenza-medipersonal-aarberg",
+          "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung"
         ],
         "en": [
           "offene-stellen-fur-betreuung-medipersonal-aarberg-bern",
@@ -536,9 +535,9 @@
     },
     {
       "id": "ipersonal-b6bfedc76300",
-      "slug": "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung",
+      "slug": "posizioni-aperte-per-l-assistenza-medipersonal-bern",
       "slugByLocale": {
-        "it": "posizioni-aperte-per-l-assistenza-medipersonal-bern",
+        "it": "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung",
         "en": "care-vacancies-medipersonal-bern-und-umgebung",
         "de": "fachfrau-mann-betreuung-medipersonal-bern-und-umgebung",
         "fr": "emplois-vacants-medipersonal-bern-und-umgebung"
@@ -596,7 +595,6 @@
         "care-vacancies-medipersonal-berna",
         "emplois-vacants-medipersonal-berna",
         "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-        "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung",
         "posizioni-aperte-per-l-assistenza-medipersonal-bern"
       ],
       "previousSlugsByLocale": {
@@ -610,8 +608,8 @@
           "posizioni-aperte-per-l-assistenza-medipersonal-bern-1cb64a7a44",
           "fachfrau-mann-betreuung-medipersonal-bern-und-umgebung",
           "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-          "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung",
-          "posizioni-aperte-per-l-assistenza-medipersonal-bern"
+          "posizioni-aperte-per-l-assistenza-medipersonal-bern",
+          "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung"
         ],
         "en": [
           "offene-stellen-fur-betreuung-medipersonal-bern-bern",
@@ -3074,7 +3072,6 @@
         ]
       },
       "firstSeenAt": "2026-12-15T12:48:39.975Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",

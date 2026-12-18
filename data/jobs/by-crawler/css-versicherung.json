@@ -962,7 +962,6 @@
         ]
       },
       "firstSeenAt": "2026-11-02T21:30:44.513Z",
-      "needsRetranslation": true,
       "salaryMin": 83500,
       "salaryMax": 126500,
       "salarySource": "estimated",
@@ -1938,7 +1937,6 @@
           "kundenberater-in-privatkunden-dudingen-css-versicherung-dudingen": "FR"
         }
       },
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -2046,7 +2044,7 @@
         "de": "it-service-manager-leben-css-versicherung-luzern-hybrid",
         "it": "it-service-manager-leben-css-versicherung-luzern-hybrid",
         "en": "it-service-manager-leben-css-versicherung-luzern-hybrid",
-        "fr": "it-service-manager-leben-css-versicherung-luzern-hybrid"
+        "fr": "responsable-des-services-informatiques-vie-css-versicherung-luzern-hybrid"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -2109,16 +2107,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T21:10:19.397Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:10:19.397Z"
+      "firstSeenAt": "2026-12-17T21:10:19.397Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "it-service-manager-leben-css-versicherung-luzern-hybrid"
+        ]
+      }
     },
     {
       "id": "css-versicherung-000329cae280",
-      "slug": "werkstudent-in-data-analytics-vertriebssteuerung-css-versicherung-luzern-hybrid",
+      "slug": "studente-ssa-lavoratore-trice-in-analisi-dei-dati-per-la-gestione-delle-vendite-css-versicherung-luzern-hybrid",
       "slugByLocale": {
         "de": "werkstudent-in-data-analytics-vertriebssteuerung-css-versicherung-luzern-hybrid",
-        "it": "werkstudent-in-data-analytics-vertriebssteuerung-css-versicherung-luzern-hybrid",
-        "en": "werkstudent-in-data-analytics-vertriebssteuerung-css-versicherung-luzern-hybrid",
-        "fr": "werkstudent-in-data-analytics-vertriebssteuerung-css-versicherung-luzern-hybrid"
+        "it": "studente-ssa-lavoratore-trice-in-analisi-dei-dati-per-la-gestione-delle-vendite-css-versicherung-luzern-hybrid",
+        "en": "working-student-data-analytics-sales-management-css-versicherung-luzern-hybrid",
+        "fr": "etudiant-e-salarie-e-en-analyse-de-donnees-pilotage-des-ventes-css-versicherung-luzern-hybrid"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -2181,14 +2184,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T21:10:18.988Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:10:18.988Z"
+      "firstSeenAt": "2026-12-17T21:10:18.988Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "werkstudent-in-data-analytics-vertriebssteuerung-css-versicherung-luzern-hybrid"
+        ],
+        "en": [
+          "werkstudent-in-data-analytics-vertriebssteuerung-css-versicherung-luzern-hybrid"
+        ],
+        "fr": [
+          "werkstudent-in-data-analytics-vertriebssteuerung-css-versicherung-luzern-hybrid"
+        ]
+      }
     },
     {
       "id": "css-versicherung-69f869aa656b",
-      "slug": "kundenberater-in-per-privatkunden-st-gallen-css-versicherung-st-gallen",
+      "slug": "consulente-per-clienti-privati-san-gallo-css-versicherung-st-gallen",
       "slugByLocale": {
         "de": "kundenberater-in-fur-privatkunden-st-gallen-css-versicherung-st-gallen",
-        "it": "kundenberater-in-per-privatkunden-st-gallen-css-versicherung-st-gallen",
+        "it": "consulente-per-clienti-privati-san-gallo-css-versicherung-st-gallen",
         "en": "kundenberater-in-fur-privatkunden-st-gallen-css-versicherung-st-gallen",
         "fr": "kundenberater-in-fur-privatkunden-st-gallen-css-versicherung-st-gallen"
       },
@@ -2239,11 +2253,13 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "kundenberater-in-fur-privatkunden-st-gallen-css-versicherung-st-gallen"
+          "kundenberater-in-fur-privatkunden-st-gallen-css-versicherung-st-gallen",
+          "kundenberater-in-per-privatkunden-st-gallen-css-versicherung-st-gallen"
         ]
       },
       "previousSlugs": [
-        "kundenberater-in-fur-privatkunden-st-gallen-css-versicherung-st-gallen"
+        "kundenberater-in-fur-privatkunden-st-gallen-css-versicherung-st-gallen",
+        "kundenberater-in-per-privatkunden-st-gallen-css-versicherung-st-gallen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -2265,12 +2281,12 @@
     },
     {
       "id": "css-versicherung-c0fc36a79317",
-      "slug": "pflegefachfrau-mann-come-medizinische-r-spezialist-in-spitex-css-versicherung-luzern",
+      "slug": "infermiere-a-con-ruolo-di-specialista-medico-a-spitex-css-versicherung-luzern",
       "slugByLocale": {
         "de": "pflegefachfrau-mann-als-medizinische-r-spezialist-in-spitex-css-versicherung-luzern",
-        "it": "pflegefachfrau-mann-come-medizinische-r-spezialist-in-spitex-css-versicherung-luzern",
-        "en": "pflegefachfrau-mann-als-medizinische-r-spezialist-in-spitex-css-versicherung-luzern",
-        "fr": "pflegefachfrau-mann-als-medizinische-r-spezialist-in-spitex-css-versicherung-luzern"
+        "it": "infermiere-a-con-ruolo-di-specialista-medico-a-spitex-css-versicherung-luzern",
+        "en": "nurse-as-medical-specialist-spitex-css-versicherung-luzern",
+        "fr": "infirmiere-infirmier-en-tant-que-specialiste-medical-e-spitex-css-versicherung-luzern"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -2319,11 +2335,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachfrau-mann-als-medizinische-r-spezialist-in-spitex-css-versicherung-luzern",
+          "pflegefachfrau-mann-come-medizinische-r-spezialist-in-spitex-css-versicherung-luzern"
+        ],
+        "en": [
+          "pflegefachfrau-mann-als-medizinische-r-spezialist-in-spitex-css-versicherung-luzern"
+        ],
+        "fr": [
           "pflegefachfrau-mann-als-medizinische-r-spezialist-in-spitex-css-versicherung-luzern"
         ]
       },
       "previousSlugs": [
-        "pflegefachfrau-mann-als-medizinische-r-spezialist-in-spitex-css-versicherung-luzern"
+        "pflegefachfrau-mann-als-medizinische-r-spezialist-in-spitex-css-versicherung-luzern",
+        "pflegefachfrau-mann-come-medizinische-r-spezialist-in-spitex-css-versicherung-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -2345,12 +2369,12 @@
     },
     {
       "id": "css-versicherung-537dfaed142b",
-      "slug": "kundenberater-in-per-privatkunden-bern-css-versicherung-luzern",
+      "slug": "consulente-per-la-clientela-privata-berna-css-versicherung-luzern",
       "slugByLocale": {
         "de": "kundenberater-in-fur-privatkunden-bern-css-versicherung-luzern",
-        "it": "kundenberater-in-per-privatkunden-bern-css-versicherung-luzern",
-        "en": "kundenberater-in-fur-privatkunden-bern-css-versicherung-luzern",
-        "fr": "kundenberater-in-fur-privatkunden-bern-css-versicherung-luzern"
+        "it": "consulente-per-la-clientela-privata-berna-css-versicherung-luzern",
+        "en": "customer-advisor-for-private-clients-bern-css-versicherung-luzern",
+        "fr": "conseiller-ere-a-la-clientele-privee-berne-css-versicherung-luzern"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -2399,11 +2423,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "kundenberater-in-fur-privatkunden-bern-css-versicherung-luzern",
+          "kundenberater-in-per-privatkunden-bern-css-versicherung-luzern"
+        ],
+        "en": [
+          "kundenberater-in-fur-privatkunden-bern-css-versicherung-luzern"
+        ],
+        "fr": [
           "kundenberater-in-fur-privatkunden-bern-css-versicherung-luzern"
         ]
       },
       "previousSlugs": [
-        "kundenberater-in-fur-privatkunden-bern-css-versicherung-luzern"
+        "kundenberater-in-fur-privatkunden-bern-css-versicherung-luzern",
+        "kundenberater-in-per-privatkunden-bern-css-versicherung-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -2425,12 +2457,12 @@
     },
     {
       "id": "css-versicherung-aec469be08b4",
-      "slug": "leistungsexpertin-leistungsexperte-leistungsgrundlagen-expertenwissen-css-versicherung-luzern",
+      "slug": "esperta-esperto-in-prestazioni-fondamenti-delle-prestazioni-e-conoscenze-specialistiche-css-versicherung-luzern",
       "slugByLocale": {
         "de": "leistungsexpertin-leistungsexperte-leistungsgrundlagen-amp-expertenwissen-css-versicherung",
-        "it": "leistungsexpertin-leistungsexperte-leistungsgrundlagen-expertenwissen-css-versicherung-luzern",
-        "en": "leistungsexpertin-leistungsexperte-leistungsgrundlagen-expertenwissen-css-versicherung-luzern",
-        "fr": "leistungsexpertin-leistungsexperte-leistungsgrundlagen-expertenwissen-css-versicherung-luzern"
+        "it": "esperta-esperto-in-prestazioni-fondamenti-delle-prestazioni-e-conoscenze-specialistiche-css-versicherung-luzern",
+        "en": "benefits-expert-benefits-expert-benefits-fundamentals-expert-knowledge-css-versicherung-luzern",
+        "fr": "experte-expert-en-prestations-bases-des-prestations-expertise-css-versicherung-luzern"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -2479,11 +2511,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "leistungsexpertin-leistungsexperte-leistungsgrundlagen-amp-expertenwissen-css-versicherung"
+          "leistungsexpertin-leistungsexperte-leistungsgrundlagen-amp-expertenwissen-css-versicherung",
+          "leistungsexpertin-leistungsexperte-leistungsgrundlagen-expertenwissen-css-versicherung-luzern"
+        ],
+        "en": [
+          "leistungsexpertin-leistungsexperte-leistungsgrundlagen-expertenwissen-css-versicherung-luzern"
+        ],
+        "fr": [
+          "leistungsexpertin-leistungsexperte-leistungsgrundlagen-expertenwissen-css-versicherung-luzern"
         ]
       },
       "previousSlugs": [
-        "leistungsexpertin-leistungsexperte-leistungsgrundlagen-amp-expertenwissen-css-versicherung"
+        "leistungsexpertin-leistungsexperte-leistungsgrundlagen-amp-expertenwissen-css-versicherung",
+        "leistungsexpertin-leistungsexperte-leistungsgrundlagen-expertenwissen-css-versicherung-luzern"
       ],
       "salaryMin": 74500,
       "salaryMax": 123500,
@@ -2508,9 +2548,9 @@
       "slug": "consulente-alla-clientela-css-versicherung-6900-lugano",
       "slugByLocale": {
         "it": "consulente-alla-clientela-css-versicherung-6900-lugano",
-        "en": "consulente-alla-clientela-css-versicherung-6900-lugano",
-        "de": "consulente-alla-clientela-css-versicherung-6900-lugano",
-        "fr": "consulente-alla-clientela-css-versicherung-6900-lugano"
+        "en": "customer-advisor-css-versicherung-6900-lugano",
+        "de": "kundenberater-css-versicherung-6900-lugano",
+        "fr": "conseiller-clientele-css-versicherung-6900-lugano"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -2573,16 +2613,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T21:10:17.121Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:10:17.121Z"
+      "firstSeenAt": "2026-12-17T21:10:17.121Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "consulente-alla-clientela-css-versicherung-6900-lugano"
+        ],
+        "de": [
+          "consulente-alla-clientela-css-versicherung-6900-lugano"
+        ],
+        "fr": [
+          "consulente-alla-clientela-css-versicherung-6900-lugano"
+        ]
+      }
     },
     {
       "id": "css-versicherung-3a97525db52b",
-      "slug": "gestionnaire-verification-de-prestations-pharmacie-css-versicherung-lausanne",
+      "slug": "responsabile-della-verifica-delle-prestazioni-farmaceutiche-css-versicherung-lausanne",
       "slugByLocale": {
         "fr": "gestionnaire-verification-de-prestations-pharmacie-css-versicherung-lausanne",
-        "it": "gestionnaire-verification-de-prestations-pharmacie-css-versicherung-lausanne",
-        "en": "gestionnaire-verification-de-prestations-pharmacie-css-versicherung-lausanne",
-        "de": "gestionnaire-verification-de-prestations-pharmacie-css-versicherung-lausanne"
+        "it": "responsabile-della-verifica-delle-prestazioni-farmaceutiche-css-versicherung-lausanne",
+        "en": "pharmacy-benefits-verification-manager-css-versicherung-lausanne",
+        "de": "manager-fur-die-prufung-von-apothekenleistungen-css-versicherung-lausanne"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -2645,16 +2696,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:10:16.677Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:10:16.677Z"
+      "firstSeenAt": "2026-12-17T21:10:16.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gestionnaire-verification-de-prestations-pharmacie-css-versicherung-lausanne"
+        ],
+        "en": [
+          "gestionnaire-verification-de-prestations-pharmacie-css-versicherung-lausanne"
+        ],
+        "de": [
+          "gestionnaire-verification-de-prestations-pharmacie-css-versicherung-lausanne"
+        ]
+      }
     },
     {
       "id": "css-versicherung-ac79e21cc47d",
-      "slug": "sachbearbeiter-in-leistungsprufung-arzt-spital-ambulant-css-versicherung-luzern",
+      "slug": "addetto-a-alla-verifica-delle-prestazioni-di-medici-e-ospedali-ambulatoriali-css-versicherung-luzern",
       "slugByLocale": {
         "de": "sachbearbeiter-in-leistungsprufung-arzt-spital-ambulant-css-versicherung-luzern",
-        "it": "sachbearbeiter-in-leistungsprufung-arzt-spital-ambulant-css-versicherung-luzern",
-        "en": "sachbearbeiter-in-leistungsprufung-arzt-spital-ambulant-css-versicherung-luzern",
-        "fr": "sachbearbeiter-in-leistungsprufung-arzt-spital-ambulant-css-versicherung-luzern"
+        "it": "addetto-a-alla-verifica-delle-prestazioni-di-medici-e-ospedali-ambulatoriali-css-versicherung-luzern",
+        "en": "claims-examiner-physicians-and-outpatient-hospitals-css-versicherung-luzern",
+        "fr": "gestionnaire-du-controle-des-prestations-medecins-et-hopitaux-ambulatoires-css-versicherung-luzern"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -2717,7 +2779,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T21:10:16.352Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:10:16.352Z"
+      "firstSeenAt": "2026-12-17T21:10:16.352Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-leistungsprufung-arzt-spital-ambulant-css-versicherung-luzern"
+        ],
+        "en": [
+          "sachbearbeiter-in-leistungsprufung-arzt-spital-ambulant-css-versicherung-luzern"
+        ],
+        "fr": [
+          "sachbearbeiter-in-leistungsprufung-arzt-spital-ambulant-css-versicherung-luzern"
+        ]
+      }
     },
     {
       "id": "css-versicherung-bfe69f430bf7",
