@@ -233,7 +233,7 @@ function memoryWith(epoch: number, compareMode: string, entries: any[]) {
     url: URL_A, epoch,
     fields: entries.map((item, index) => ({ id: `f${index}`, kind: item.kind || 'text', inputType: item.inputType || 'text', label: item.rawLabel, name: item.name, required: item.required, options: item.options })),
     actions: entries.map((item, index) => ({ fieldId: `f${index}`, action: item.action || 'fill', value: item.value })),
-    results: entries.map((_, index) => ({ fieldId: `f${index}`, ok: true })),
+    results: entries.map((_, index) => ({ fieldId: `f${index}`, ok: true, method: 'fill' })),
   });
   return memory;
 }
@@ -259,6 +259,7 @@ describe('the comparison before the final button', () => {
     expect(result.blocked).toBe(false);
     expect(applied).toBe(0);
     expect(evidence.presubmitCompare.blocking).toEqual([{ label: 'Telefono', reason: 'value_missing', required: true }]);
+    expect(evidence.presubmitCompare.fields).toEqual([{ fieldId: 'f0', kind: 'text', status: 'different', method: 'fill', rereadAfterTransition: false }]);
     // The evidence names the question and the reason, never the value.
     expect(JSON.stringify(evidence)).not.toContain('555');
   });
@@ -275,12 +276,12 @@ describe('the comparison before the final button', () => {
         methodsUsed.push(methodFor(fields[0]));
         // Only the keyboard keeps the number on this portal.
         if (methodFor(fields[0]) === 'keyboard') phone = actions[0].value;
-        return [];
+        return [{ fieldId: fields[0].id, ok: true, method: 'keyboard' }];
       },
     });
     expect(result.blocked).toBe(false);
     expect(methodsUsed).toEqual(['keyboard']);
-    expect(evidence.presubmitCompare).toMatchObject({ mode: 'on', corrected: 1, blocking: [] });
+    expect(evidence.presubmitCompare).toMatchObject({ mode: 'on', corrected: 1, blocking: [], fields: [{ fieldId: 'f0', kind: 'text', status: 'same', method: 'keyboard', rereadAfterTransition: false }] });
 
     const stubborn = memoryWith(1, 'on', entries);
     const stuck = await comparePlannedValues({

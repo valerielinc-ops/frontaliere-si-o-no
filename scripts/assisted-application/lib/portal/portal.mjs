@@ -14801,7 +14801,9 @@ export async function submitViaPortal(ctx) {
   // Pages (address and content) the model read as a form or a review step: the run plans and fills each once instead of stopping.
   const modelFormPages = new Set();
   // Where the runner stopped, for whoever takes over (encrypted with the rest of the evidence).
+  let compareBeforeHandoff;
   const handoff = async (reason, metadata = {}) => {
+    await compareBeforeHandoff?.();
     // SuccessFactors, Stadt Zürich (run 42818412495): account created, then /portalcareer said «Diese Stelle
     // kann zurzeit nicht angezeigt werden … nicht länger darauf bewerben», and the run stopped as a mismatch.
     // The page in front of the runner is read with the same classifier as the posting at the start; only a
@@ -15832,7 +15834,19 @@ export async function submitViaPortal(ctx) {
     const agentDeadline = Date.now() + AGENT_MAX_RUNTIME_MS;
     const autonomousNavigation = agentNavigationEnabled();
     // How each portal's controls take a value, and the last look before the final button: off unless their switches say so.
-    const fieldMemory = createFieldMemory({ store: ctx.knowledge?.fieldMemory || null, memoryMode: fieldMemoryMode(), compareMode: presubmitCompareMode(), log });
+    const fieldMemory = createFieldMemory({ store: ctx.knowledge?.fieldMemory || null, memoryMode: fieldMemoryMode(), compareMode: presubmitCompareMode(), evidence, log });
+    let lastFilledPage;
+    if (fieldMemory.compareMode === 'shadow') {
+      compareBeforeHandoff = async () => {
+        const current = fieldMemory.wantedFor(pageEpoch).length > 0;
+        if (!current && !lastFilledPage) return;
+        await comparePlannedValues({
+          mode: 'shadow', epoch: current ? pageEpoch : lastFilledPage.epoch,
+          url: current ? page.url() : lastFilledPage.url, memory: fieldMemory, evidence, log,
+          extract: current ? () => extractFields(page) : async () => lastFilledPage.snapshot,
+        }).catch(() => {});
+      };
+    }
     let finalPostingRecoveryUsed = false;
     let successFactorsEntryReopens = 0;
     const agentTried = new Set();
@@ -16975,9 +16989,13 @@ export async function submitViaPortal(ctx) {
           }
           return { results: applied, handoff: '' };
         };
+        const rememberApplied = (results) => fieldMemory.afterApply({
+          url: plannedUrl, fields: snapshot.fields, actions, results, epoch: pageEpoch,
+        });
         const selectedUploads = new Map();
         const appliedChoices = await applyBoundActions(choices);
         if (appliedChoices.handoff) {
+          rememberApplied(appliedChoices.results);
           if (!autonomousNavigation) return await handoff(appliedChoices.handoff);
           const recovery = await runNavigationRecovery(snapshot, appliedChoices.handoff);
           if (recovery.result) return recovery.result;
@@ -17015,6 +17033,7 @@ export async function submitViaPortal(ctx) {
             },
           });
           if (appliedRemaining.handoff) {
+            rememberApplied([...results, ...appliedRemaining.results]);
             if (!autonomousNavigation) return await handoff(appliedRemaining.handoff);
             const recovery = await runNavigationRecovery(snapshot, appliedRemaining.handoff);
             if (recovery.result) return recovery.result;
@@ -17024,6 +17043,7 @@ export async function submitViaPortal(ctx) {
           }
           results.push(...appliedRemaining.results);
         }
+        rememberApplied(results);
         if (!redrawn) {
           for (const action of actions.filter((item) => item.action === 'upload')) {
             const result = results.find((item) => item.fieldId === action.fieldId);
@@ -17085,7 +17105,6 @@ export async function submitViaPortal(ctx) {
         }
         evidence.steps.at(-1).actions = actions.map(({ fieldId, action, source, document }) => ({ fieldId, action, source, document }));
         evidence.steps.at(-1).failures = results.filter((result) => !result.ok);
-        fieldMemory.afterApply({ url: page.url(), fields: snapshot.fields, actions, results, epoch: pageEpoch });
         for (const result of results) {
           const suggestions = result?.optionDiagnostics?.suggestions;
           const failed = snapshot.fields.find((item) => item.id === result?.fieldId);
@@ -17332,6 +17351,9 @@ export async function submitViaPortal(ctx) {
       }
       if ((next || advance) && !submit) {
         const transitionSourceUrl = page.url();
+        if (compareBeforeHandoff && fieldMemory.wantedFor(pageEpoch).length) {
+          lastFilledPage = { epoch: pageEpoch, url: transitionSourceUrl, snapshot: after };
+        }
         const before = pageSignature(page, after);
         const beforePageMarker = String(after.pageMarker || '');
         if (stage?.kind === 'review_navigation') {
@@ -17357,6 +17379,8 @@ export async function submitViaPortal(ctx) {
             && current.fields.map((field) => field.label).join('|') === labelsBefore;
           return pageSignature(page, current) === before || (sameMarker && sameLabels);
         });
+        const movedToNextPage = pageSignature(page, snapshot) !== before;
+        await fieldMemory.afterTransition({ snapshot, moved: movedToNextPage });
         await refreshApplicationEntryAfterTransition(transitionSourceUrl, snapshot);
         const existingPostNextSwitch = await switchExistingOwnAccountToSignIn(snapshot);
         if (existingPostNextSwitch?.switched) {
@@ -17368,12 +17392,10 @@ export async function submitViaPortal(ctx) {
         if (existingPostNextSwitch && !existingPostNextSwitch.switched) {
           return await handoff('account', { accountFailure: accountFailure('no_sign_in_button', 'registration') });
         }
-        const movedToNextPage = pageSignature(page, snapshot) !== before;
         if (movedToNextPage) pageEpoch += 1;
         // Still the same page: the form refused a value. A correction by the
         // planner, one by the agent (it reads the page's own messages), then the owner.
         stuckOnPage = pageSignature(page, snapshot) === before ? stuckOnPage + 1 : 0;
-        await fieldMemory.afterTransition({ snapshot, moved: movedToNextPage });
         if (stuckOnPage >= 2) {
           const agent = await runAgent(snapshot, 'refused');
           const liveSnapshot = await extractFields(page, NAVIGATION).catch(() => snapshot);

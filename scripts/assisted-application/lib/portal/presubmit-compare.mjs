@@ -204,19 +204,22 @@ const isSubsequence = (small, big) => {
 export function compareWanted(wantedEntries, fields) {
   const blocking = [];
   const warnings = [];
+  const checks = [];
   let checked = 0;
   for (const entry of wantedEntries) {
     if (!entry.value && entry.kind !== 'checkbox') continue;
     const field = findSameField(fields, entry);
-    if (!field) continue;
+    const readable = field && (entry.kind === 'checkbox' ? typeof field.checked === 'boolean' : field.value != null);
+    const result = readable ? compareEntry(entry, field) : { status: 'unknown' };
+    checks.push({ entry, status: result.status });
+    if (!readable) continue;
     checked += 1;
-    const result = compareEntry(entry, field);
     if (result.status === 'same') continue;
     const item = { entry, field, reason: result.reason };
     if (result.status === 'different' && isSensitiveEntry(entry)) blocking.push(item);
     else warnings.push(item);
   }
-  return { checked, blocking, warnings };
+  return { checked, blocking, warnings, checks };
 }
 
 const publicFinding = (item, values) => ({
@@ -247,8 +250,7 @@ export async function comparePlannedValues({ mode, epoch, url, memory, extract, 
   const wanted = memory.wantedFor(epoch);
   if (!wanted.length) return { blocked: false };
   const values = wanted.map((entry) => entry.value);
-  let snapshot = await extract().catch(() => null);
-  if (!snapshot?.fields) return { blocked: false };
+  let snapshot = (await extract().catch(() => null)) || { fields: [] };
   let outcome = compareWanted(wanted, snapshot.fields);
   const firstBlocking = outcome.blocking.map((item) => item.entry);
   let round = 0;
@@ -261,19 +263,21 @@ export async function comparePlannedValues({ mode, epoch, url, memory, extract, 
       if (method) methods.set(field.id, method);
       return { fieldId: field.id, action: entry.action, value: entry.value, source: 'precompare', evidence: '' };
     });
-    await apply(outcome.blocking.map((item) => item.field), actions, (field) => methods.get(field.id) || null).catch(() => []);
-    for (const { entry, field } of outcome.blocking) corrected.set(`${entry.kind}|${entry.label}`, { method: methods.get(field.id) || '', field });
+    const applied = await apply(outcome.blocking.map((item) => item.field), actions, (field) => methods.get(field.id) || null).catch(() => []);
+    for (const { entry, field } of outcome.blocking) {
+      const result = applied.find((item) => item.fieldId === field.id);
+      if (result?.ok) corrected.set(entry, { method: result.method || methods.get(field.id) || null, field });
+    }
     snapshot = await extract().catch(() => snapshot);
     outcome = compareWanted(wanted, snapshot.fields);
   }
-  const stillBlocking = new Set(outcome.blocking.map((item) => `${item.entry.kind}|${item.entry.label}`));
+  const matched = new Set(outcome.checks.filter((item) => item.status === 'same').map((item) => item.entry));
   // What the comparison found teaches the order of methods and fills the work queue.
   for (const entry of firstBlocking) {
-    const fixed = corrected.get(`${entry.kind}|${entry.label}`);
+    const fixed = corrected.get(entry);
     const field = fixed?.field || findSameField(snapshot.fields, entry) || entry;
-    const key = `${entry.kind}|${entry.label}`;
     memory.noteComparison({ url, field: { ...field, label: entry.rawLabel }, cause: 'value_mismatch' });
-    if (fixed?.method && !stillBlocking.has(key)) memory.noteComparison({ url, field, method: fixed.method, ok: true });
+    if (fixed?.method && matched.has(entry)) memory.noteComparison({ url, field, method: fixed.method, ok: true });
   }
   for (const item of outcome.warnings) {
     memory.noteComparison({ url, field: { ...item.field, label: item.entry.rawLabel }, cause: item.reason === 'value_differs' || item.reason === 'option_differs' ? 'value_differs_optional' : 'value_unclear' });
@@ -281,6 +285,11 @@ export async function comparePlannedValues({ mode, epoch, url, memory, extract, 
   evidence.presubmitCompare = {
     mode,
     checked: outcome.checked,
+    fields: outcome.checks.map(({ entry, status }) => ({
+      fieldId: entry.fieldId, kind: entry.kind, status,
+      method: corrected.get(entry)?.method ?? entry.method ?? null,
+      rereadAfterTransition: corrected.has(entry) ? false : Boolean(entry.rereadAfterTransition),
+    })),
     corrected: firstBlocking.length - outcome.blocking.length,
     blocking: outcome.blocking.map((item) => publicFinding(item, values)),
     warnings: outcome.warnings.slice(0, 20).map((item) => publicFinding(item, values)),
