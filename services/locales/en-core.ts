@@ -3563,7 +3563,7 @@ Rules:
   'jobBoard.assisted.employerResponse.timeline': 'Response timeline',
   'jobBoard.assisted.employerResponse.emailHint': "The full message is in the email we forwarded to you. Reply to that email to answer the employer.",
   'jobBoard.assisted.review.contacts.title': "Who to contact at the company",
-  'jobBoard.assisted.review.contacts.intro': "People named on public pages of the company, with the link to the source. We have written to no one: contact them yourself if you wish.",
+  'jobBoard.assisted.review.contacts.intro': "People named in public sources, with the link to the source. We have written to no one: contact them yourself if you wish.",
   'jobBoard.assisted.review.contacts.searching': "We are looking on public sources for people you could contact. Reload the page in a few minutes.",
   'jobBoard.assisted.review.contacts.none': "We found no people named on public sources.",
   'jobBoard.assisted.review.contacts.source': "Source",

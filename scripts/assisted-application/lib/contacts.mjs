@@ -13,10 +13,17 @@
  * Nothing here logs a name, a role, a link or a message.
  */
 import net from 'node:net';
+import { parse as parseHtml } from 'parse5';
+import { readFileSync } from 'node:fs';
+import { ATS_DOMAINS } from '../../lib/email-enrichment.mjs';
+import { isKnownAggregatorDomain } from '../../lib/known-aggregator-domains.mjs';
+import { registrableDomain } from '../../lib/prospector/registrable.mjs';
+import { slugify } from '../../lib/employer-sectors.mjs';
 import { codexPrompt } from '../../../functions/src/assistedApplicationAiPrompts.js';
 import { checkDraftTexts } from '../../../functions/src/assistedApplicationAiDraftCore.js';
-import { readCandidateLinkPage } from '../../../functions/src/assistedApplicationCandidateLinks.js';
-import { cleanMessage, contactsMode, MESSAGE_MAX_CHARS } from '../../../functions/src/applicationContactsCore.js';
+import { htmlToText, portalOf } from '../../../functions/src/assistedApplicationAiJob.js';
+import { readPublicPage as fetchPublicPage } from '../../../functions/src/assistedApplicationCandidateLinks.js';
+import { cleanMessage, companyCore, contactsMode, MESSAGE_MAX_CHARS } from '../../../functions/src/applicationContactsCore.js';
 import { researchContacts } from '../../../functions/src/applicationContactsResearch.js';
 
 const SEARCH_TIMEOUT_MS = 4 * 60 * 1000;
@@ -62,7 +69,7 @@ ${data}
 Use web search to find up to 6 real people named on public pages of this employer's own site, its press releases, team or "about us" pages, or news articles, who are one of: the head of the area this job belongs to, the head of the department, or (at most one) someone in human resources / recruiting.
 
 Rules:
-- Only people a page you actually opened names together with this company. Never guess, never infer a person from a role.
+- Only people whose role is explicitly attributed to this company in the same sentence or element. External sources need a publication date within the last 18 months. Never guess, never infer a person from a role.
 - name: exactly as the page writes it, first and last name.
 - role: copy the job title EXACTLY as the page writes it, in the page's language. Never translate or shorten it.
 - sourceUrl: the https page that names the person and the company. pageTitle: that page's title.
@@ -135,7 +142,108 @@ export function searchPeopleWithCodex({ request = requestCodexAgentJson } = {}) 
 }
 
 /** The protected page reader, with room for a long team page. */
-export const readPublicPage = (url) => readCandidateLinkPage(url, { maxChars: PAGE_MAX_CHARS });
+export function publicContactEvidence({ html, finalUrl }) {
+  const text = htmlToText(html.replace(/[\r\n]+/g, ' ')).slice(0, PAGE_MAX_CHARS);
+  const dates = [...html.matchAll(/<meta\b([^>]+)>|<time\b([^>]+)>/gi)].flatMap(([, meta, time]) => {
+    const attrs = meta || time;
+    if (meta && !/\b(?:property|name|itemprop)\s*=\s*["'](?:article:published_time|datePublished)["']/i.test(attrs)) return [];
+    if (time && !/\bitemprop\s*=\s*["']datePublished["']/i.test(attrs)) return [];
+    const date = attrs.match(/\b(?:content|datetime)\s*=\s*["'](\d{4}-\d{2}-\d{2})(?=T|["'])/i);
+    return date ? [date[1]] : [];
+  });
+  const visibleDate = text.match(/(?:^|\n)(?:pubblicat[oa] il|published(?: on)?|publié le|veröffentlicht am)\s*:?\s*(\d{4}-\d{2}-\d{2})\b/i)?.[1];
+  const publishedOn = [...new Set([...dates, ...(visibleDate ? [visibleDate] : [])])];
+  return { text, finalUrl, ...pageAttribution(html, finalUrl), publishedOn: publishedOn.length === 1 ? publishedOn[0] : null };
+}
+
+function pageAttribution(html, finalUrl) {
+  const attrs = (node, key) => node.attrs?.find((entry) => entry.name === key)?.value || '';
+  const content = (node) => {
+    const location = node.sourceCodeLocation;
+    return location ? htmlToText(html.slice(location.startOffset, location.endOffset).replace(/[\r\n]+/g, ' ')) : '';
+  };
+  const sections = [];
+  const siteNames = [];
+  const ownerFooters = [];
+  let title = '';
+  function walk(parent, inherited = null) {
+    const active = [];
+    for (const node of parent.childNodes || []) {
+      if (['nav', 'aside', 'script', 'style', 'template'].includes(node.tagName)) continue;
+      if (node.tagName === 'title') title = content(node);
+      if (node.tagName === 'meta' && attrs(node, 'property') === 'og:site_name') siteNames.push(attrs(node, 'content'));
+      if (node.tagName === 'footer') {
+        const copyright = content(node).match(/(?:©|copyright)\s*(?:\d{4}(?:\s*[-–]\s*\d{4})?\s*)?([^\n|]+)/i)?.[1];
+        if (copyright) ownerFooters.push(copyright.trim());
+        continue;
+      }
+      const level = /^h([1-6])$/.exec(node.tagName || '')?.[1];
+      if (level) {
+        while (active.length && active.at(-1).level >= Number(level)) active.pop();
+        const section = { level: Number(level), heading: content(node), text: '' };
+        active.push(section);
+        sections.push(section);
+        continue;
+      }
+      const scope = active.at(-1) || inherited;
+      if (node.tagName === 'main' && title) {
+        const section = { heading: title, text: '' };
+        sections.push(section);
+        walk(node, section);
+      } else if (scope && ['p', 'li', 'tr', 'dt', 'dd'].includes(node.tagName)) {
+        scope.text += `\n${content(node)}`;
+      } else if (node.childNodes?.some((child) => child.tagName)) {
+        walk(node, ['section', 'article'].includes(node.tagName) ? null : scope);
+      } else if (scope) {
+        scope.text += node.tagName ? `\n${content(node)}` : node.value || '';
+      }
+    }
+  }
+  walk(parseHtml(html, { sourceCodeLocationInfo: true }));
+  return { title, siteNames, ownerFooters, sections, pageDomain: directEmployerDomain(finalUrl) };
+}
+
+export const readPublicPage = async (url) => publicContactEvidence(await fetchPublicPage(url));
+
+const EXTRA_SHARED_DOMAINS = new Set([
+  'work.swiss',
+  'gmail.com', 'outlook.com', 'hotmail.com', 'yahoo.com', 'bluewin.ch', 'icloud.com',
+  'wordpress.com', 'wixsite.com', 'github.io',
+]);
+
+function directEmployerDomain(value) {
+  const domain = registrableDomain(value);
+  return /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(domain) && !ATS_DOMAINS.has(domain)
+    && !EXTRA_SHARED_DOMAINS.has(domain) && !isKnownAggregatorDomain(value)
+    && !portalOf(value) && !portalOf(`https://${domain}/`) ? domain : '';
+}
+
+let crawlerEmployers;
+export async function resolveEmployerDomain(order, db = null, draft = null) {
+  if (!crawlerEmployers) {
+    try {
+      crawlerEmployers = JSON.parse(readFileSync(new URL('../../../data/crawler-companies-auto.json', import.meta.url), 'utf8'));
+    } catch {
+      crawlerEmployers = [];
+    }
+  }
+  const key = slugify(order.companyId || order.companyName);
+  const name = companyCore(order.companyName);
+  const matching = crawlerEmployers.filter((company) => company.key === key || (name && companyCore(company.name) === name));
+  const catalogDomains = new Set(matching.map((company) => directEmployerDomain(company.website)
+    || directEmployerDomain(company.careersUrl)).filter(Boolean));
+  const website = directEmployerDomain(order.companyWebsite)
+    || (catalogDomains.size === 1 ? [...catalogDomains][0] : '');
+  if (website) return website;
+
+  const record = db && key ? await db.collection('employer_contacts').doc(key).get().then((doc) => doc.data()).catch(() => null) : null;
+  return directEmployerDomain(record?.domain)
+    || [order.applyUrl, draft?.channel?.applyUrl, draft?.job?.applyUrl, order.jobUrl]
+      .map(directEmployerDomain).find(Boolean)
+    || [order.companyEmail, draft?.channel?.email, record?.email]
+      .map((email) => directEmployerDomain(String(email || '').split('@')[1])).find(Boolean)
+    || '';
+}
 
 function messageSystemPrompt(language) {
   return `You write a short message that a job candidate may copy and send to a person at the company they applied to. The candidate reviews it and sends it themselves.
@@ -206,6 +314,7 @@ export async function findContactsAfterSend({
     const { requestCodexBrokerJson } = requestJson ? { requestCodexBrokerJson: requestJson } : await import('../../lib/ai-models.mjs');
     const result = await researchContacts({
       db, orderId, order, draft, mode, search, readPage,
+      employerDomain: await resolveEmployerDomain(order, db, draft),
       writeMessage: messageWriter({ requestJson: requestCodexBrokerJson }),
       nowMs: nowMs(),
     });
