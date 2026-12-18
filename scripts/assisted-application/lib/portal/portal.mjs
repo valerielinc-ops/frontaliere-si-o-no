@@ -15071,7 +15071,9 @@ export async function submitViaPortal(ctx) {
       || earlierCvHeld(current.buttons, cvFileNames, keptCvUrls.has(page.url()));
     const snapshot = { ...current, text: await pageText(page), uploadedCv };
     const controls = pageControls(current.buttons, known, page.url(), {
-      snapshot, applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl, sourceProtocol, postingEntry: enteredFromMatchingPosting,
+      snapshot, applyUrl: ctx.applyUrl,
+      postingUrl: ctx.postingUrl || ctx.job?.jobRoomExternalUrl || ctx.job?.postingUrl || ctx.applyUrl,
+      sourceProtocol, postingEntry: enteredFromMatchingPosting,
       workdayStepContinuity,
       applicationEntryUrl, applicationEntryProven: enteredThroughApplicationEntry,
       ...stageEntryProvenance(page.url()), job: ctx.job,

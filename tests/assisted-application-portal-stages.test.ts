@@ -430,6 +430,7 @@ describe('application stage ownership', () => {
 
   it('recognizes a mounted Rituals Workday step after the original Apply control is gone', () => {
     const applyUrl = 'https://rituals.wd3.myworkdayjobs.com/en-US/Rituals/job/Zurich/Store-Assistant_R-19033/apply';
+    const postingUrl = applyUrl.replace(/\/apply$/u, '');
     const next = { text: 'Save and Continue', formId: 'application', frame: 0, disabled: false };
     const snapshot = {
       url: `${applyUrl}/applyManually`,
@@ -443,9 +444,9 @@ describe('application stage ownership', () => {
       buttons: [next, { text: 'Candidate Home', chrome: true, frame: 0 }],
     };
 
-    expect(applicationStage(snapshot, { applyUrl, job: { title: 'Store Assistant', company: 'Rituals' } }))
+    expect(applicationStage(snapshot, { applyUrl, postingUrl, job: { title: 'Store Assistant', company: 'Rituals' } }))
       .toEqual({ kind: 'form' });
-    expect(pageControls(snapshot.buttons, known, snapshot.url, { snapshot, applyUrl }))
+    expect(pageControls(snapshot.buttons, known, snapshot.url, { snapshot, applyUrl, postingUrl }))
       .toMatchObject({ submit: null, next });
   });
 
