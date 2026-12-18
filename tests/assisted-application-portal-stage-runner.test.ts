@@ -107,7 +107,7 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
     evaluate: async (fn: Function) => {
       if (fn.name === 'readWorkdayStepDispatchGuardInPage') return options.workdayGuardDocumentMissing === true
         ? { status: 'missing' } : { status: 'dispatched', dispatchCount: 1 };
-      if (fn.name === 'clearWorkdayStepDispatchGuardInPage') return true;
+      if (fn.name === 'clearWorkdayStepDispatchGuardInPage') { options.onWorkdayGuardClear?.(); return true; }
       const source = String(fn);
       if (source.includes('navigator.userAgent')) return 'Chrome';
       if (source.includes("querySelectorAll('h1,")) {
@@ -1030,11 +1030,13 @@ describe('runner final guard across three application stages', () => {
       ]),
       fields: [{ id: 'summary-name', label: 'Name', kind: 'text', inputType: 'text', formId: 'application', frame: 0, readOnly: true }],
     };
+    const guardClears: boolean[] = [];
     const f = fixture(firstStep, null, review, null, {
       applyUrl, postingUrl, channelType: 'workday', guardUrl: manualUrl,
       job: { company: 'Richemont', title: 'Client Advisor' },
       workdayGuardDocumentMissing: true,
       acknowledgeWorkdayDispatch: false,
+      onWorkdayGuardClear: () => guardClears.push(true),
       buttonTransitions: { '[data-aa-id="continue"]': () => { state.snapshot = finalSummary; } },
     });
 
@@ -1043,6 +1045,7 @@ describe('runner final guard across three application stages', () => {
     expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'portal_control_click_unresolved' });
     expect(f.guard).not.toHaveBeenCalled();
     expect(f.click).not.toHaveBeenCalled();
+    expect(guardClears).toEqual([true]);
   });
 
   it('keeps a read-only Workday summary Submit behind the guard when it denies', async () => {

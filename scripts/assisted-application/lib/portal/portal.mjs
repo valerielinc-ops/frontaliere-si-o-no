@@ -3998,7 +3998,6 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
   };
   if (binding.pending.size !== 0) throw unresolvedPreDispatchControlClick();
   binding.pending.set(token, pending);
-  let armed = false;
   try {
     const armedResult = await locator.evaluate(armWorkdayStepDispatchGuardInPage, {
       token,
@@ -4016,7 +4015,6 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
       submitFlags: SUBMIT_RE.flags,
     }).catch(() => null);
     if (!armedResult?.ok) throw unresolvedPreDispatchControlClick();
-    armed = true;
     try {
       await locator.click({ timeout: 6_000 });
     } catch { /* A capture-time acknowledgement decides whether dispatch occurred. */ }
@@ -4034,7 +4032,9 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
     return 'workday-guarded';
   } finally {
     binding.pending.delete(token);
-    if (armed) await frame.evaluate(clearWorkdayStepDispatchGuardInPage, token).catch(() => false);
+    // A timed-out evaluate can have installed the listener without returning
+    // its result, so always attempt token cleanup while the original frame lives.
+    await frame.evaluate(clearWorkdayStepDispatchGuardInPage, token).catch(() => false);
   }
 }
 
