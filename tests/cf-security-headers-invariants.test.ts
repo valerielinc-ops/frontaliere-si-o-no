@@ -3,6 +3,8 @@ import { resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { PASTE_LINK_EXPLAINER_VIDEOS } from '../services/pasteLinkExplainerVideo';
+
 const ROOT = resolve(import.meta.dirname, '..');
 const SETUP = readFileSync(resolve(ROOT, 'scripts/cf-locale-failover-setup.mjs'), 'utf8');
 
@@ -28,6 +30,22 @@ describe('managed apex security headers', () => {
     expect(SETUP).toContain("value: 'SAMEORIGIN'");
     expect(SETUP).toContain("'X-Content-Type-Options'");
     expect(SETUP).toContain("value: 'nosniff'");
+  });
+
+  it('allows the CDN origins of videos and captions in both policies', () => {
+    const enforced = /const APEX_CONTENT_SECURITY_POLICY =\s*"([^"]+)"/.exec(SETUP)?.[1];
+    const headers = readFileSync(resolve(ROOT, 'public/_headers'), 'utf8');
+    const reportOnly = /^  Content-Security-Policy-Report-Only: (.+)$/m.exec(headers)?.[1];
+    const mediaSources = enforced?.split(';').map((directive) => directive.trim())
+      .find((directive) => directive.startsWith('media-src '))?.split(/\s+/).slice(1) ?? [];
+
+    expect(mediaSources).toContain("'self'");
+    expect(mediaSources).toContain('blob:');
+    for (const { src, captions } of Object.values(PASTE_LINK_EXPLAINER_VIDEOS)) {
+      expect(mediaSources).toContain(new URL(src).origin);
+      expect(mediaSources).toContain(new URL(captions).origin);
+    }
+    expect(reportOnly).toBe(enforced);
   });
 
   it('never adds the one-way HSTS preload token without a full zone inventory', () => {
