@@ -1209,12 +1209,12 @@
     },
     {
       "id": "google-switzerland-1cdd48e3e0c9",
-      "slug": "senior-software-engineer-applied-ai-research-google-switzerland-zurich",
+      "slug": "senior-software-ingegnere-applied-ai-ricerca-google-switzerland-zurich",
       "slugByLocale": {
         "en": "senior-software-engineer-applied-ai-research-google-switzerland-zurich",
-        "it": "senior-software-engineer-applied-ai-research-google-switzerland-zurich",
-        "de": "senior-software-engineer-applied-ai-research-google-switzerland-zurich",
-        "fr": "senior-software-engineer-applied-ai-research-google-switzerland-zurich"
+        "it": "senior-software-ingegnere-applied-ai-ricerca-google-switzerland-zurich",
+        "de": "senior-software-ingenieur-applied-ai-forschung-google-switzerland-zurich",
+        "fr": "senior-software-ingenieur-applied-ai-recherche-google-switzerland-zurich"
       },
       "company": "Google Switzerland",
       "companyKey": "google-switzerland",
@@ -1286,7 +1286,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T01:05:56.953Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:05:56.953Z"
+      "firstSeenAt": "2026-12-18T01:05:56.953Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-software-engineer-applied-ai-research-google-switzerland-zurich"
+        ],
+        "de": [
+          "senior-software-engineer-applied-ai-research-google-switzerland-zurich"
+        ],
+        "fr": [
+          "senior-software-engineer-applied-ai-research-google-switzerland-zurich"
+        ]
+      }
     },
     {
       "id": "google-switzerland-c451267403a8",
@@ -3532,9 +3543,9 @@
     },
     {
       "id": "google-switzerland-47cdd4103552",
-      "slug": "staff-software-ingegnere-aai-ricerca-google-switzerland-zurich-c77a589532",
+      "slug": "staff-software-ingegnere-aai-ricerca-google-switzerland-zurich",
       "slugByLocale": {
-        "it": "staff-software-ingegnere-aai-ricerca-google-switzerland-zurich-c77a589532",
+        "it": "staff-software-ingegnere-aai-ricerca-google-switzerland-zurich",
         "en": "staff-software-engineer-aai-research-google-switzerland-zurich",
         "de": "staff-software-ingenieur-aai-forschung-google-switzerland-zurich",
         "fr": "staff-software-ingenieur-aai-recherche-google-switzerland-zurich"
@@ -3592,12 +3603,12 @@
       },
       "previousSlugs": [
         "staff-software-engineer-aai-research-google-switzerland-zurich",
-        "staff-software-ingegnere-aai-ricerca-google-switzerland-zurich"
+        "staff-software-ingegnere-aai-ricerca-google-switzerland-zurich-c77a589532"
       ],
       "previousSlugsByLocale": {
         "it": [
           "staff-software-engineer-aai-research-google-switzerland-zurich",
-          "staff-software-ingegnere-aai-ricerca-google-switzerland-zurich"
+          "staff-software-ingegnere-aai-ricerca-google-switzerland-zurich-c77a589532"
         ],
         "de": [
           "staff-software-engineer-aai-research-google-switzerland-zurich"

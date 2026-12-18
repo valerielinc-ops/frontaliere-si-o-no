@@ -3066,8 +3066,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20",
         "it": "mitarbeiterin-collaboratore-trice-hauswirtschaft-stationen-am-wochenende-e-feiertage-m-w-d-20-universitatsklinik-balgrist-zurich",
-        "en": "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20",
-        "fr": "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20"
+        "en": "housekeeping-employee-wards-on-weekends-and-public-holidays-m-f-d-20-universitatsklinik-balgrist-zurich",
+        "fr": "employee-employe-en-intendance-des-unites-les-week-ends-et-jours-feries-h-f-d-20-universitatsklinik-balgrist-zurich"
       },
       "company": "Universitätsklinik Balgrist",
       "companyKey": "balgrist",
@@ -3116,6 +3116,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d-20"
         ]
       },

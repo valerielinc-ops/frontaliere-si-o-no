@@ -11780,12 +11780,12 @@
     },
     {
       "id": "eth-zurich-b236b973efad",
-      "slug": "doctoral-student-in-smart-manufacturing-eth-zurich-ch",
+      "slug": "dottorando-in-produzione-intelligente-eth-zurich-zurich",
       "slugByLocale": {
         "en": "doctoral-student-in-smart-manufacturing-eth-zurich-ch",
-        "it": "doctoral-student-in-smart-manufacturing-eth-zurich-ch",
-        "de": "doctoral-student-in-smart-manufacturing-eth-zurich-ch",
-        "fr": "doctoral-student-in-smart-manufacturing-eth-zurich-ch"
+        "it": "dottorando-in-produzione-intelligente-eth-zurich-zurich",
+        "de": "doktorand-in-smart-manufacturing-eth-zurich-zurich",
+        "fr": "doctorant-en-fabrication-intelligente-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11848,7 +11848,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:24:54.722Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:24:54.722Z"
+      "firstSeenAt": "2026-12-17T22:24:54.722Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-student-in-smart-manufacturing-eth-zurich-ch"
+        ],
+        "de": [
+          "doctoral-student-in-smart-manufacturing-eth-zurich-ch"
+        ],
+        "fr": [
+          "doctoral-student-in-smart-manufacturing-eth-zurich-ch"
+        ]
+      }
     },
     {
       "id": "eth-zurich-a1ca6da31543",
@@ -11856,8 +11867,8 @@
       "slugByLocale": {
         "en": "senior-data-scientist-eth-zurich-ch",
         "it": "senior-data-scientist-eth-zurich-ch",
-        "de": "senior-data-scientist-eth-zurich-ch",
-        "fr": "senior-data-scientist-eth-zurich-ch"
+        "de": "leitender-datenwissenschaftler-eth-zurich-zurich",
+        "fr": "scientifique-de-donnees-principal-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11920,16 +11931,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:24:54.307Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:24:54.307Z"
+      "firstSeenAt": "2026-12-17T22:24:54.307Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "senior-data-scientist-eth-zurich-ch"
+        ],
+        "fr": [
+          "senior-data-scientist-eth-zurich-ch"
+        ]
+      }
     },
     {
       "id": "eth-zurich-7bc20f0d18cc",
-      "slug": "postdoctoral-researcher-in-development-and-management-of-translational-medical-ai-eth",
+      "slug": "ricercatore-post-dottorato-nello-sviluppo-e-nella-gestione-dell-ia-medica-traslazionale-eth-zurich-zurich",
       "slugByLocale": {
         "en": "postdoctoral-researcher-in-development-and-management-of-translational-medical-ai-eth",
-        "it": "postdoctoral-researcher-in-development-and-management-of-translational-medical-ai-eth",
-        "de": "postdoctoral-researcher-in-development-and-management-of-translational-medical-ai-eth",
-        "fr": "postdoctoral-researcher-in-development-and-management-of-translational-medical-ai-eth"
+        "it": "ricercatore-post-dottorato-nello-sviluppo-e-nella-gestione-dell-ia-medica-traslazionale-eth-zurich-zurich",
+        "de": "postdoktorandin-in-entwicklung-und-management-translationaler-medizinischer-ki-eth-zurich-zurich",
+        "fr": "chercheur-postdoctoral-en-developpement-et-gestion-de-l-ia-medicale-translationnelle-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11992,7 +12011,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:24:53.874Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:24:53.874Z"
+      "firstSeenAt": "2026-12-17T22:24:53.874Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-researcher-in-development-and-management-of-translational-medical-ai-eth"
+        ],
+        "de": [
+          "postdoctoral-researcher-in-development-and-management-of-translational-medical-ai-eth"
+        ],
+        "fr": [
+          "postdoctoral-researcher-in-development-and-management-of-translational-medical-ai-eth"
+        ]
+      }
     },
     {
       "id": "eth-zurich-1d31de0a842e",

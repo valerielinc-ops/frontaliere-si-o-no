@@ -3391,8 +3391,8 @@
       "slugByLocale": {
         "fr": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd",
         "it": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
-        "en": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd",
-        "de": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd"
+        "en": "specialized-case-manager-judicial-sector-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
+        "de": "sachbearbeiterin-oder-sachbearbeiter-fur-spezialdossiers-bereich-justiz-etat-de-vaud-administration-cantonale-vaudoise"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3441,6 +3441,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd"
+        ],
+        "en": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd"
+        ],
+        "de": [
           "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd"
         ]
       },

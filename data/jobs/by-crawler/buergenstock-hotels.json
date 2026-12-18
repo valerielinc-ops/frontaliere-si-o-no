@@ -4444,12 +4444,12 @@
     },
     {
       "id": "buergenstock-hotels-d5f8199ea50a",
-      "slug": "florist-in-80-w-m-i-buergenstock-hotels-obburgen",
+      "slug": "fiorista-80-m-f-i-burgenstock-hotels-ag-obburgen",
       "slugByLocale": {
         "de": "florist-in-80-w-m-i-buergenstock-hotels-obburgen",
-        "it": "florist-in-80-w-m-i-buergenstock-hotels-obburgen",
+        "it": "fiorista-80-m-f-i-burgenstock-hotels-ag-obburgen",
         "en": "florist-in-80-w-m-i-buergenstock-hotels-obburgen",
-        "fr": "florist-in-80-w-m-i-buergenstock-hotels-obburgen"
+        "fr": "fleuriste-80-m-f-i-burgenstock-hotels-ag-obburgen"
       },
       "company": "Bürgenstock Hotels AG",
       "companyKey": "buergenstock-hotels",
@@ -4522,7 +4522,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:36:40.677Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:36:40.677Z"
+      "firstSeenAt": "2026-12-18T02:36:40.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "florist-in-80-w-m-i-buergenstock-hotels-obburgen"
+        ],
+        "fr": [
+          "florist-in-80-w-m-i-buergenstock-hotels-obburgen"
+        ]
+      }
     },
     {
       "id": "buergenstock-hotels-c0233b61d076",
@@ -4616,12 +4624,12 @@
     },
     {
       "id": "buergenstock-hotels-00573dbd83c3",
-      "slug": "door-attendant-saison-100-w-m-i-buergenstock-hotels-obburgen",
+      "slug": "scellino-di-porta-100-p-m-i-burgenstock-hotels-ag-obburgen",
       "slugByLocale": {
         "de": "door-attendant-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "it": "door-attendant-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "en": "door-attendant-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "fr": "door-attendant-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        "it": "scellino-di-porta-100-p-m-i-burgenstock-hotels-ag-obburgen",
+        "en": "door-schilling-100-w-m-i-burgenstock-hotels-ag-obburgen",
+        "fr": "porte-schilling-100-m-i-burgenstock-hotels-ag-obburgen"
       },
       "company": "Bürgenstock Hotels AG",
       "companyKey": "buergenstock-hotels",
@@ -4694,7 +4702,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:36:40.073Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T02:36:40.073Z"
+      "firstSeenAt": "2026-12-18T02:36:40.073Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "door-attendant-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ],
+        "en": [
+          "door-attendant-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ],
+        "fr": [
+          "door-attendant-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ]
+      }
     },
     {
       "id": "buergenstock-hotels-fd63e26d79b2",
@@ -4790,12 +4809,12 @@
     },
     {
       "id": "buergenstock-hotels-7c09e1b23486",
-      "slug": "front-office-agent-saison-100-w-m-i-buergenstock-hotels-obburgen",
+      "slug": "agente-di-front-office-stagione-100-w-m-i-burgenstock-hotels-ag-obburgen",
       "slugByLocale": {
         "de": "front-office-agent-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "it": "front-office-agent-saison-100-w-m-i-buergenstock-hotels-obburgen",
+        "it": "agente-di-front-office-stagione-100-w-m-i-burgenstock-hotels-ag-obburgen",
         "en": "front-office-agent-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "fr": "front-office-agent-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        "fr": "agent-de-reception-saison-100-m-m-i-burgenstock-hotels-ag-obburgen"
       },
       "company": "Bürgenstock Hotels AG",
       "companyKey": "buergenstock-hotels",
@@ -4869,16 +4888,24 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T02:36:39.428Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "front-office-agent-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ],
+        "fr": [
+          "front-office-agent-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ]
+      }
     },
     {
       "id": "buergenstock-hotels-809e5f127ae8",
-      "slug": "lobby-host-saison-100-w-m-i-buergenstock-hotels-obburgen",
+      "slug": "l-10-000-stagione-host-100-w-m-i-burgenstock-hotels-ag-obburgen",
       "slugByLocale": {
         "de": "lobby-host-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "it": "lobby-host-saison-100-w-m-i-buergenstock-hotels-obburgen",
+        "it": "l-10-000-stagione-host-100-w-m-i-burgenstock-hotels-ag-obburgen",
         "en": "lobby-host-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "fr": "lobby-host-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        "fr": "saison-d-accueil-du-hall-100-m-m-i-burgenstock-hotels-ag-obburgen"
       },
       "company": "Bürgenstock Hotels AG",
       "companyKey": "buergenstock-hotels",
@@ -4953,14 +4980,22 @@
       "validThrough": "2027-03-18T02:36:39.095Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T02:36:39.095Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "lobby-host-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ],
+        "fr": [
+          "lobby-host-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ]
+      }
     },
     {
       "id": "buergenstock-hotels-b11f7f56213b",
-      "slug": "spa-therapist-w-m-i-aushilfe-im-stundenlohn-buergenstock-hotels-obburgen",
+      "slug": "spa-therapist-d-u-i-aiuto-temporaneo-con-retribuzione-oraria-burgenstock-hotels-ag-obburgen",
       "slugByLocale": {
         "de": "spa-therapist-w-m-i-aushilfe-im-stundenlohn-buergenstock-hotels-obburgen",
-        "it": "spa-therapist-w-m-i-aushilfe-im-stundenlohn-buergenstock-hotels-obburgen",
+        "it": "spa-therapist-d-u-i-aiuto-temporaneo-con-retribuzione-oraria-burgenstock-hotels-ag-obburgen",
         "en": "spa-therapist-w-m-i-aushilfe-im-stundenlohn-buergenstock-hotels-obburgen",
         "fr": "spa-therapist-w-m-i-aushilfe-im-stundenlohn-buergenstock-hotels-obburgen"
       },
@@ -5036,7 +5071,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-07T02:36:38.784Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-08T21:55:47.554Z"
+      "firstSeenAt": "2026-11-08T21:55:47.554Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spa-therapist-w-m-i-aushilfe-im-stundenlohn-buergenstock-hotels-obburgen"
+        ]
+      }
     },
     {
       "id": "buergenstock-hotels-55512569f086",

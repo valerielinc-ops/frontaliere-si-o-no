@@ -2794,7 +2794,7 @@
         "de": "quality-coordinator-m-w-d-100-sika-ch",
         "it": "quality-coordinator-m-w-d-100-sika-ch",
         "en": "quality-coordinator-m-w-d-100-sika-ch",
-        "fr": "quality-coordinator-m-w-d-100-sika-ch"
+        "fr": "qualite-coordinateur-m-w-d-100-sika-sarnen-obwalden"
       },
       "company": "Sika",
       "companyKey": "sika",
@@ -2857,7 +2857,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:32:09.953Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:32:09.953Z"
+      "firstSeenAt": "2026-12-17T22:32:09.953Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "quality-coordinator-m-w-d-100-sika-ch"
+        ]
+      }
     },
     {
       "id": "sika-e3b6727e4dd6",

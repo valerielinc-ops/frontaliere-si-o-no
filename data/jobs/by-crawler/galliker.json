@@ -255,8 +255,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-gebaudetechnik-galliker-altishofen",
         "it": "collaboratore-trice-gebaudetechnik-galliker-transport-ag-altishofen",
-        "en": "mitarbeiter-gebaudetechnik-galliker-altishofen",
-        "fr": "mitarbeiter-gebaudetechnik-galliker-altishofen"
+        "en": "building-services-technician-galliker-transport-ag-altishofen",
+        "fr": "collaborateur-en-technique-du-batiment-galliker-transport-ag-altishofen"
       },
       "company": "Galliker Transport AG",
       "companyKey": "galliker",
@@ -306,6 +306,12 @@
       "externalId": "0416",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-gebaudetechnik-galliker-altishofen"
+        ],
+        "en": [
+          "mitarbeiter-gebaudetechnik-galliker-altishofen"
+        ],
+        "fr": [
           "mitarbeiter-gebaudetechnik-galliker-altishofen"
         ]
       },
@@ -1180,10 +1186,10 @@
     },
     {
       "id": "galliker-80fbb9588099",
-      "slug": "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen",
+      "slug": "automobilfachmann-nutzfahrzeuge-candidato-a-in-riqualificazione-a-galliker-transport-ag-altishofen",
       "slugByLocale": {
         "de": "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen",
-        "it": "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen",
+        "it": "automobilfachmann-nutzfahrzeuge-candidato-a-in-riqualificazione-a-galliker-transport-ag-altishofen",
         "en": "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen",
         "fr": "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen"
       },
@@ -1249,7 +1255,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T01:52:15.804Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:52:15.804Z"
+      "firstSeenAt": "2026-12-18T01:52:15.804Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automobilfachmann-nutzfahrzeuge-quereinsteiger-a-galliker-altishofen"
+        ]
+      }
     },
     {
       "id": "galliker-67b1cbd462b5",
@@ -4947,9 +4958,9 @@
     },
     {
       "id": "galliker-dec2ef901f17",
-      "slug": "direttore-di-officina-aggiunto-a-galliker-transport-ag-altishofen-33fabcec80",
+      "slug": "direttore-di-officina-aggiunto-a-galliker-transport-ag-altishofen",
       "slugByLocale": {
-        "it": "direttore-di-officina-aggiunto-a-galliker-transport-ag-altishofen-33fabcec80",
+        "it": "direttore-di-officina-aggiunto-a-galliker-transport-ag-altishofen",
         "en": "deputy-workshop-manager-a-galliker-transport-ag-altishofen",
         "de": "stellvertretender-werkstattleiter-a-galliker-altishofen",
         "fr": "directeur-adjoint-de-l-atelier-a-galliker-transport-ag-altishofen"
@@ -5000,12 +5011,12 @@
       "externalId": "0485",
       "previousSlugs": [
         "stellvertretender-werkstattleiter-a-galliker-altishofen",
-        "direttore-di-officina-aggiunto-a-galliker-transport-ag-altishofen"
+        "direttore-di-officina-aggiunto-a-galliker-transport-ag-altishofen-33fabcec80"
       ],
       "previousSlugsByLocale": {
         "it": [
           "stellvertretender-werkstattleiter-a-galliker-altishofen",
-          "direttore-di-officina-aggiunto-a-galliker-transport-ag-altishofen"
+          "direttore-di-officina-aggiunto-a-galliker-transport-ag-altishofen-33fabcec80"
         ],
         "en": [
           "stellvertretender-werkstattleiter-a-galliker-altishofen"
@@ -5690,9 +5701,9 @@
     },
     {
       "id": "galliker-19ed07471f06",
-      "slug": "logisticista-a-galliker-transport-ag-altishofen-8ec8613a3f",
+      "slug": "logisticista-a-galliker-transport-ag-altishofen",
       "slugByLocale": {
-        "it": "logisticista-a-galliker-transport-ag-altishofen-8ec8613a3f",
+        "it": "logisticista-a-galliker-transport-ag-altishofen",
         "en": "logistician-a-galliker-transport-ag-altishofen",
         "de": "logistiker-a-galliker-altishofen",
         "fr": "logistique-a-galliker-transport-ag-altishofen"
@@ -5744,13 +5755,13 @@
         "logistiker-a-galliker-transport-ag-altishofen",
         "logistiker-a-galliker-altishofen",
         "logisticien-a-galliker-transport-ag-altishofen",
-        "logisticista-a-galliker-transport-ag-altishofen"
+        "logisticista-a-galliker-transport-ag-altishofen-8ec8613a3f"
       ],
       "previousSlugsByLocale": {
         "it": [
           "logistiker-a-galliker-transport-ag-altishofen",
           "logistiker-a-galliker-altishofen",
-          "logisticista-a-galliker-transport-ag-altishofen"
+          "logisticista-a-galliker-transport-ag-altishofen-8ec8613a3f"
         ],
         "en": [
           "logistiker-a-galliker-transport-ag-altishofen"

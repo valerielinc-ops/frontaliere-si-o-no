@@ -151,12 +151,12 @@
     },
     {
       "id": "msc-cargo-e6f750f19c83",
-      "slug": "director-of-operation-msc-geneva",
+      "slug": "direttore-of-operation-msc-group-geneva",
       "slugByLocale": {
         "en": "director-of-operation-msc-geneva",
-        "it": "director-of-operation-msc-geneva",
-        "de": "director-of-operation-msc-geneva",
-        "fr": "director-of-operation-msc-geneva"
+        "it": "direttore-of-operation-msc-group-geneva",
+        "de": "direktor-of-operation-msc-group-geneva",
+        "fr": "directeur-of-operation-msc-group-geneva"
       },
       "company": "MSC Group",
       "companyKey": "msc-cargo",
@@ -220,7 +220,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:45:17.658Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:45:17.658Z"
+      "firstSeenAt": "2026-12-18T01:45:17.658Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "director-of-operation-msc-geneva"
+        ],
+        "de": [
+          "director-of-operation-msc-geneva"
+        ],
+        "fr": [
+          "director-of-operation-msc-geneva"
+        ]
+      }
     },
     {
       "id": "msc-cargo-8a4d4a4153af",

@@ -89,10 +89,10 @@
     },
     {
       "id": "ameos-ch-561e4eea5b23",
-      "slug": "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln",
+      "slug": "tecnico-a-di-radiologia-diplomato-a-m-f-d-ameos-schweiz-einsiedeln",
       "slugByLocale": {
         "de": "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln",
-        "it": "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln",
+        "it": "tecnico-a-di-radiologia-diplomato-a-m-f-d-ameos-schweiz-einsiedeln",
         "en": "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln",
         "fr": "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln"
       },
@@ -157,14 +157,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T01:07:26.078Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-05T21:31:25.849Z"
+      "firstSeenAt": "2026-11-05T21:31:25.849Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-radiologiefachperson-m-w-d-ameos-einsiedeln"
+        ]
+      }
     },
     {
       "id": "ameos-ch-7d1e06757c04",
-      "slug": "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln",
+      "slug": "professionista-diplomato-a-in-tecnica-operatoria-m-f-d-ameos-schweiz-einsiedeln",
       "slugByLocale": {
         "de": "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln",
-        "it": "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln",
+        "it": "professionista-diplomato-a-in-tecnica-operatoria-m-f-d-ameos-schweiz-einsiedeln",
         "en": "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln",
         "fr": "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln"
       },
@@ -229,7 +234,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T01:07:25.282Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-01T22:44:49.524Z"
+      "firstSeenAt": "2026-06-01T22:44:49.524Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-fachperson-m-w-d-operationstechnik-ameos-einsiedeln"
+        ]
+      }
     },
     {
       "id": "ameos-ch-eb0a8bc6ca1c",
@@ -1693,7 +1703,7 @@
     },
     {
       "id": "ameos-ch-1049b5abdc8d",
-      "slug": "dipl-professionista-m-f-d-geriatrics-ameos-schweiz-einsiedeln-01ba992e6c",
+      "slug": "dipl-professionista-m-f-d-geriatrics-ameos-schweiz-einsiedeln",
       "slugByLocale": {
         "it": "dipl-professionista-m-f-d-geriatrics-ameos-schweiz-einsiedeln",
         "en": "dipl-care-professional-m-f-d-geriatrics-ameos-schweiz-einsiedeln",
@@ -1743,11 +1753,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachperson-m-w-d-geriatrie-ameos-einsiedeln"
+        "dipl-pflegefachperson-m-w-d-geriatrie-ameos-einsiedeln",
+        "dipl-professionista-m-f-d-geriatrics-ameos-schweiz-einsiedeln-01ba992e6c"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachperson-m-w-d-geriatrie-ameos-einsiedeln"
+          "dipl-pflegefachperson-m-w-d-geriatrie-ameos-einsiedeln",
+          "dipl-professionista-m-f-d-geriatrics-ameos-schweiz-einsiedeln-01ba992e6c"
         ],
         "en": [
           "dipl-pflegefachperson-m-w-d-geriatrie-ameos-einsiedeln"
@@ -1779,7 +1791,7 @@
     },
     {
       "id": "ameos-ch-133651225a60",
-      "slug": "dipl-specialista-di-cura-m-f-d-stazione-di-letto-interdisciplinare-ameos-schweiz-einsiedeln-b842b0cd27",
+      "slug": "dipl-specialista-di-cura-m-f-d-stazione-di-letto-interdisciplinare-ameos-schweiz-einsiedeln",
       "slugByLocale": {
         "it": "dipl-specialista-di-cura-m-f-d-stazione-di-letto-interdisciplinare-ameos-schweiz-einsiedeln",
         "en": "dipl-care-specialist-m-f-d-interdisciplinary-bed-station-ameos-schweiz-einsiedeln",
@@ -1829,11 +1841,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachperson-m-w-d-interdisziplinare-bettenstation-ameos-einsiedeln"
+        "dipl-pflegefachperson-m-w-d-interdisziplinare-bettenstation-ameos-einsiedeln",
+        "dipl-specialista-di-cura-m-f-d-stazione-di-letto-interdisciplinare-ameos-schweiz-einsiedeln-b842b0cd27"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachperson-m-w-d-interdisziplinare-bettenstation-ameos-einsiedeln"
+          "dipl-pflegefachperson-m-w-d-interdisziplinare-bettenstation-ameos-einsiedeln",
+          "dipl-specialista-di-cura-m-f-d-stazione-di-letto-interdisciplinare-ameos-schweiz-einsiedeln-b842b0cd27"
         ],
         "en": [
           "dipl-pflegefachperson-m-w-d-interdisziplinare-bettenstation-ameos-einsiedeln"
@@ -1865,7 +1879,7 @@
     },
     {
       "id": "ameos-ch-14bf7e5510ac",
-      "slug": "dipl-paramedici-m-f-d-ameos-schweiz-einsiedeln-4b84022bc0",
+      "slug": "dipl-paramedici-m-f-d-ameos-schweiz-einsiedeln",
       "slugByLocale": {
         "it": "dipl-paramedici-m-f-d-ameos-schweiz-einsiedeln",
         "en": "dipl-paramedics-m-f-d-ameos-schweiz-einsiedeln",
@@ -1920,7 +1934,8 @@
         "dipl-paramedici-m-f-d-ameos-schweiz-einsiedeln-d8e91dab",
         "dipl-rettungssanitater-m-w-d-ameos-einsiedeln-60796331",
         "dipl-paramedics-m-f-d-ameos-schweiz-einsiedeln-b73066e1",
-        "dipl-paramedics-h-f-d-ameos-schweiz-einsiedeln-bfd843d1"
+        "dipl-paramedics-h-f-d-ameos-schweiz-einsiedeln-bfd843d1",
+        "dipl-paramedici-m-f-d-ameos-schweiz-einsiedeln-4b84022bc0"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1930,7 +1945,8 @@
           "dipl-paramedici-m-f-d-ameos-schweiz-einsiedeln-d8e91dab",
           "dipl-rettungssanitater-m-w-d-ameos-einsiedeln-60796331",
           "dipl-paramedics-m-f-d-ameos-schweiz-einsiedeln-b73066e1",
-          "dipl-paramedics-h-f-d-ameos-schweiz-einsiedeln-bfd843d1"
+          "dipl-paramedics-h-f-d-ameos-schweiz-einsiedeln-bfd843d1",
+          "dipl-paramedici-m-f-d-ameos-schweiz-einsiedeln-4b84022bc0"
         ],
         "en": [
           "dipl-rettungssanitater-m-w-d-ameos-einsiedeln"
@@ -2066,7 +2082,7 @@
     },
     {
       "id": "ameos-ch-52a0c211d7ef",
-      "slug": "professional-m-f-d-health-imcu-ameos-schweiz-einsiedeln-295a451ab6",
+      "slug": "professional-m-f-d-health-imcu-ameos-schweiz-einsiedeln",
       "slugByLocale": {
         "it": "professional-m-f-d-health-imcu-ameos-schweiz-einsiedeln",
         "en": "professional-m-f-d-health-imcu-ameos-schweiz-einsiedeln",
@@ -2116,11 +2132,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "fachperson-m-w-d-gesundheit-imcu-ameos-einsiedeln"
+        "fachperson-m-w-d-gesundheit-imcu-ameos-einsiedeln",
+        "professional-m-f-d-health-imcu-ameos-schweiz-einsiedeln-295a451ab6"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachperson-m-w-d-gesundheit-imcu-ameos-einsiedeln"
+          "fachperson-m-w-d-gesundheit-imcu-ameos-einsiedeln",
+          "professional-m-f-d-health-imcu-ameos-schweiz-einsiedeln-295a451ab6"
         ],
         "en": [
           "fachperson-m-w-d-gesundheit-imcu-ameos-einsiedeln"

@@ -3823,7 +3823,7 @@
       "slugByLocale": {
         "it": "consulente-hr-see-spital-horgen",
         "en": "hr-consultant-see-spital-horgen",
-        "de": "hr-berater-in-see-spital-ch",
+        "de": "hr-berater-in-see-spital-horgen",
         "fr": "conseiller-conseillere-rh-see-spital-horgen"
       },
       "company": "See-Spital",
@@ -3871,7 +3871,7 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "de": [
-          "hr-berater-in-see-spital-horgen"
+          "hr-berater-in-see-spital-ch"
         ],
         "it": [
           "hr-berater-in-see-spital-ch"
@@ -3884,8 +3884,7 @@
         ]
       },
       "previousSlugs": [
-        "hr-berater-in-see-spital-ch",
-        "hr-berater-in-see-spital-horgen"
+        "hr-berater-in-see-spital-ch"
       ],
       "firstSeenAt": "2026-11-12T21:55:37.601Z",
       "salaryMin": 73500,

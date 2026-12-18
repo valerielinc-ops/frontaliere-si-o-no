@@ -87,7 +87,7 @@
     },
     {
       "title": "(Senior) Tax Manager (60%-80%)",
-      "slug": "senior-tax-manager-60-80-avaloq-zurich",
+      "slug": "responsabile-fiscale-senior-60-80-avaloq-zurich",
       "url": "https://jobs.smartrecruiters.com/Avaloq1/744000167288940--senior-tax-manager-60-80-",
       "applyUrl": "https://jobs.smartrecruiters.com/Avaloq1/744000167288940--senior-tax-manager-60-80-?oga=true",
       "company": "Avaloq",
@@ -125,9 +125,9 @@
       },
       "slugByLocale": {
         "en": "senior-tax-manager-60-80-avaloq-zurich",
-        "it": "senior-tax-manager-60-80-avaloq-zurich",
+        "it": "responsabile-fiscale-senior-60-80-avaloq-zurich",
         "de": "senior-tax-manager-60-80-avaloq-zurich",
-        "fr": "senior-tax-manager-60-80-avaloq-zurich"
+        "fr": "senior-responsable-fiscal-60-80-avaloq-zurich"
       },
       "id": "avaloq-961d8b5b28c6",
       "needsRetranslation": true,
@@ -150,7 +150,15 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:10:49.537Z"
+      "firstSeenAt": "2026-12-17T21:10:49.537Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-tax-manager-60-80-avaloq-zurich"
+        ],
+        "fr": [
+          "senior-tax-manager-60-80-avaloq-zurich"
+        ]
+      }
     },
     {
       "title": "Cloud Architect",

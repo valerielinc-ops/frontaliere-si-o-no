@@ -245,12 +245,12 @@
     },
     {
       "id": "bachem-885bc1cdfaf8",
-      "slug": "risorse-umane-assistant-a-100-befristet-12-monate-ab-sofort-bachem-ag-bubendorf",
+      "slug": "assistente-hr-a-100-a-tempo-determinato-per-12-mesi-da-subito-bachem-ag-bubendorf",
       "slugByLocale": {
         "de": "hr-assistant-a-100-befristet-12-monate-ab-sofort-bachem-bubendorf",
-        "it": "risorse-umane-assistant-a-100-befristet-12-monate-ab-sofort-bachem-ag-bubendorf",
-        "en": "hr-assistant-a-100-befristet-12-monate-ab-sofort-bachem-bubendorf",
-        "fr": "hr-assistant-a-100-befristet-12-monate-ab-sofort-bachem-bubendorf"
+        "it": "assistente-hr-a-100-a-tempo-determinato-per-12-mesi-da-subito-bachem-ag-bubendorf",
+        "en": "hr-assistant-a-100-fixed-term-for-12-months-starting-immediately-bachem-ag-bubendorf",
+        "fr": "hr-assistant-a-100-contrat-a-duree-determinee-de-12-mois-des-maintenant-bachem-ag-bubendorf"
       },
       "company": "Bachem AG",
       "companyKey": "bachem",
@@ -298,11 +298,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "hr-assistant-a-100-befristet-12-monate-ab-sofort-bachem-bubendorf",
+          "risorse-umane-assistant-a-100-befristet-12-monate-ab-sofort-bachem-ag-bubendorf"
+        ],
+        "en": [
+          "hr-assistant-a-100-befristet-12-monate-ab-sofort-bachem-bubendorf"
+        ],
+        "fr": [
           "hr-assistant-a-100-befristet-12-monate-ab-sofort-bachem-bubendorf"
         ]
       },
       "previousSlugs": [
-        "hr-assistant-a-100-befristet-12-monate-ab-sofort-bachem-bubendorf"
+        "hr-assistant-a-100-befristet-12-monate-ab-sofort-bachem-bubendorf",
+        "risorse-umane-assistant-a-100-befristet-12-monate-ab-sofort-bachem-ag-bubendorf"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -5200,7 +5208,7 @@
       "slug": "scienziato-peptide-active-compounds-r-d-m-f-d-100-1-bachem-ag-bubendorf",
       "slugByLocale": {
         "it": "scienziato-peptide-active-compounds-r-d-m-f-d-100-1-bachem-ag-bubendorf",
-        "en": "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf",
+        "en": "scientist-peptide-active-compounds-r-d-m-f-d-100-1-bachem-ag-bubendorf",
         "de": "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf",
         "fr": "composes-actifs-du-peptide-scientifique-r-d-h-f-d-100-1-bachem-ag-bubendorf"
       },
@@ -5247,7 +5255,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "scientist-peptide-active-compounds-r-d-m-f-d-100-1-bachem-ag-bubendorf"
+          "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf"
         ],
         "it": [
           "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf"
@@ -5257,8 +5265,7 @@
         ]
       },
       "previousSlugs": [
-        "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf",
-        "scientist-peptide-active-compounds-r-d-m-f-d-100-1-bachem-ag-bubendorf"
+        "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf"
       ],
       "firstSeenAt": "2026-12-08T21:39:29.024Z",
       "salaryMin": 72500,

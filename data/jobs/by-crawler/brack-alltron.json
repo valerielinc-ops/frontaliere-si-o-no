@@ -1400,12 +1400,12 @@
     },
     {
       "id": "brack-alltron-recruitee-2871689",
-      "slug": "pricing-analyst-in-brack-alltron-magenwil",
+      "slug": "pricing-analista-in-brack-alltron-ag-magenwil",
       "slugByLocale": {
         "de": "pricing-analyst-in-brack-alltron-magenwil",
-        "it": "pricing-analyst-in-brack-alltron-magenwil",
+        "it": "pricing-analista-in-brack-alltron-ag-magenwil",
         "en": "pricing-analyst-in-brack-alltron-magenwil",
-        "fr": "pricing-analyst-in-brack-alltron-magenwil"
+        "fr": "pricing-analyste-in-brack-alltron-ag-magenwil"
       },
       "company": "Brack.Alltron AG",
       "companyKey": "brack-alltron",
@@ -1463,7 +1463,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:30:27.741Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:30:27.741Z"
+      "firstSeenAt": "2026-12-17T22:30:27.741Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pricing-analyst-in-brack-alltron-magenwil"
+        ],
+        "fr": [
+          "pricing-analyst-in-brack-alltron-magenwil"
+        ]
+      }
     },
     {
       "id": "brack-alltron-recruitee-2862679",
@@ -1534,12 +1542,12 @@
     },
     {
       "id": "brack-alltron-recruitee-2870745",
-      "slug": "scm-analyst-brack-alltron-magenwil",
+      "slug": "scm-analista-brack-alltron-ag-magenwil",
       "slugByLocale": {
         "de": "scm-analyst-brack-alltron-magenwil",
-        "it": "scm-analyst-brack-alltron-magenwil",
+        "it": "scm-analista-brack-alltron-ag-magenwil",
         "en": "scm-analyst-brack-alltron-magenwil",
-        "fr": "scm-analyst-brack-alltron-magenwil"
+        "fr": "scm-analyste-brack-alltron-ag-magenwil"
       },
       "company": "Brack.Alltron AG",
       "companyKey": "brack-alltron",
@@ -1597,7 +1605,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T22:30:27.740Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:30:27.740Z"
+      "firstSeenAt": "2026-12-17T22:30:27.740Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "scm-analyst-brack-alltron-magenwil"
+        ],
+        "fr": [
+          "scm-analyst-brack-alltron-magenwil"
+        ]
+      }
     },
     {
       "id": "brack-alltron-recruitee-2871777",

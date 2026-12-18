@@ -2032,12 +2032,12 @@
     },
     {
       "id": "asana-spital-bc5761732480",
-      "slug": "studierende-studierenden-per-la-ausbildung-zur-zum-dipl-rettungssanitaterin-dipl-rettungssanitater-hf-3-jahrige-ausbildung-asana-spital-ag-menziken-leuggern",
+      "slug": "studente-studentessa-per-la-formazione-come-soccorritrice-diplomata-soccorritore-diplomato-sss-formazione-triennale",
       "slugByLocale": {
         "de": "studierende-studierenden-fur-die-ausbildung-zur-zum-dipl-rettungssanitaterin-dipl",
-        "it": "studierende-studierenden-per-la-ausbildung-zur-zum-dipl-rettungssanitaterin-dipl-rettungssanitater-hf-3-jahrige-ausbildung-asana-spital-ag-menziken-leuggern",
-        "en": "studierende-studierenden-fur-die-ausbildung-zur-zum-dipl-rettungssanitaterin-dipl",
-        "fr": "studierende-studierenden-fur-die-ausbildung-zur-zum-dipl-rettungssanitaterin-dipl"
+        "it": "studente-studentessa-per-la-formazione-come-soccorritrice-diplomata-soccorritore-diplomato-sss-formazione-triennale",
+        "en": "student-s-for-training-as-a-qualified-paramedic-hf-3-year-training-asana-spital-ag-menziken-leuggern-leuggern",
+        "fr": "etudiante-etudiant-pour-la-formation-d-ambulanciere-diplomee-d-ambulancier-diplome-es-formation-de-3-ans-asana-spital-ag"
       },
       "company": "asana Spital AG (Menziken / Leuggern)",
       "companyKey": "asana-spital",
@@ -2086,11 +2086,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "studierende-studierenden-fur-die-ausbildung-zur-zum-dipl-rettungssanitaterin-dipl",
+          "studierende-studierenden-per-la-ausbildung-zur-zum-dipl-rettungssanitaterin-dipl-rettungssanitater-hf-3-jahrige-ausbildung-asana-spital-ag-menziken-leuggern"
+        ],
+        "en": [
+          "studierende-studierenden-fur-die-ausbildung-zur-zum-dipl-rettungssanitaterin-dipl"
+        ],
+        "fr": [
           "studierende-studierenden-fur-die-ausbildung-zur-zum-dipl-rettungssanitaterin-dipl"
         ]
       },
       "previousSlugs": [
-        "studierende-studierenden-fur-die-ausbildung-zur-zum-dipl-rettungssanitaterin-dipl"
+        "studierende-studierenden-fur-die-ausbildung-zur-zum-dipl-rettungssanitaterin-dipl",
+        "studierende-studierenden-per-la-ausbildung-zur-zum-dipl-rettungssanitaterin-dipl-rettungssanitater-hf-3-jahrige-ausbildung-asana-spital-ag-menziken-leuggern"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -2112,12 +2120,12 @@
     },
     {
       "id": "asana-spital-39ea2d01de16",
-      "slug": "controllerin-controller-medizin-e-betrieb-80-100-asana-spital-ag-menziken-leuggern",
+      "slug": "controller-per-l-area-medica-e-operativa-80-100-asana-spital-ag-menziken-leuggern-leuggern",
       "slugByLocale": {
         "de": "controllerin-controller-medizin-und-betrieb-80-100-asana-spital-leuggern",
-        "it": "controllerin-controller-medizin-e-betrieb-80-100-asana-spital-ag-menziken-leuggern",
-        "en": "controllerin-controller-medizin-und-betrieb-80-100-asana-spital-leuggern",
-        "fr": "controllerin-controller-medizin-und-betrieb-80-100-asana-spital-leuggern"
+        "it": "controller-per-l-area-medica-e-operativa-80-100-asana-spital-ag-menziken-leuggern-leuggern",
+        "en": "medical-and-operations-controller-80-100-asana-spital-ag-menziken-leuggern-leuggern",
+        "fr": "controleuse-controleur-medecine-et-exploitation-80-100-asana-spital-ag-menziken-leuggern-leuggern"
       },
       "company": "asana Spital AG (Menziken / Leuggern)",
       "companyKey": "asana-spital",
@@ -2166,11 +2174,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "controllerin-controller-medizin-und-betrieb-80-100-asana-spital-leuggern",
+          "controllerin-controller-medizin-e-betrieb-80-100-asana-spital-ag-menziken-leuggern"
+        ],
+        "en": [
+          "controllerin-controller-medizin-und-betrieb-80-100-asana-spital-leuggern"
+        ],
+        "fr": [
           "controllerin-controller-medizin-und-betrieb-80-100-asana-spital-leuggern"
         ]
       },
       "previousSlugs": [
-        "controllerin-controller-medizin-und-betrieb-80-100-asana-spital-leuggern"
+        "controllerin-controller-medizin-und-betrieb-80-100-asana-spital-leuggern",
+        "controllerin-controller-medizin-e-betrieb-80-100-asana-spital-ag-menziken-leuggern"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,

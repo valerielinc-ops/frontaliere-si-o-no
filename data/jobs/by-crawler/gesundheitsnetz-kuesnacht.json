@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "gesundheitsnetz-kuesnacht-19c9cefc10b8",
-      "slug": "fachfrau-mann-hauswirtschaft-cfc-o-hauswirtschaftspraktiker-in-afp-gesundheitsnetz-kusnacht-ag-kusnacht",
+      "slug": "specialista-in-economia-domestica-efz-oppure-addetto-a-ai-servizi-domestici-eba-gesundheitsnetz-kusnacht-ag-kusnacht",
       "slugByLocale": {
         "de": "fachfrau-mann-hauswirtschaft-efz-oder-hauswirtschaftspraktiker-in-eba-gesundheitsnetz",
-        "it": "fachfrau-mann-hauswirtschaft-cfc-o-hauswirtschaftspraktiker-in-afp-gesundheitsnetz-kusnacht-ag-kusnacht",
-        "en": "fachfrau-mann-hauswirtschaft-efz-oder-hauswirtschaftspraktiker-in-eba-gesundheitsnetz",
-        "fr": "fachfrau-mann-hauswirtschaft-efz-oder-hauswirtschaftspraktiker-in-eba-gesundheitsnetz"
+        "it": "specialista-in-economia-domestica-efz-oppure-addetto-a-ai-servizi-domestici-eba-gesundheitsnetz-kusnacht-ag-kusnacht",
+        "en": "home-economics-specialist-efz-or-home-economics-practitioner-eba-gesundheitsnetz-kusnacht-ag-kusnacht",
+        "fr": "specialiste-en-economie-domestique-cfc-ou-praticien-ne-en-economie-domestique-afp-gesundheitsnetz-kusnacht-ag-kusnacht"
       },
       "company": "Gesundheitsnetz Küsnacht AG",
       "companyKey": "gesundheitsnetz-kuesnacht",
@@ -62,11 +62,19 @@
       "pensum": "40%",
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-hauswirtschaft-efz-oder-hauswirtschaftspraktiker-in-eba-gesundheitsnetz",
+          "fachfrau-mann-hauswirtschaft-cfc-o-hauswirtschaftspraktiker-in-afp-gesundheitsnetz-kusnacht-ag-kusnacht"
+        ],
+        "en": [
+          "fachfrau-mann-hauswirtschaft-efz-oder-hauswirtschaftspraktiker-in-eba-gesundheitsnetz"
+        ],
+        "fr": [
           "fachfrau-mann-hauswirtschaft-efz-oder-hauswirtschaftspraktiker-in-eba-gesundheitsnetz"
         ]
       },
       "previousSlugs": [
-        "fachfrau-mann-hauswirtschaft-efz-oder-hauswirtschaftspraktiker-in-eba-gesundheitsnetz"
+        "fachfrau-mann-hauswirtschaft-efz-oder-hauswirtschaftspraktiker-in-eba-gesundheitsnetz",
+        "fachfrau-mann-hauswirtschaft-cfc-o-hauswirtschaftspraktiker-in-afp-gesundheitsnetz-kusnacht-ag-kusnacht"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -88,12 +96,12 @@
     },
     {
       "id": "gesundheitsnetz-kuesnacht-85f625095205",
-      "slug": "fachfrau-fachmann-gesundheit-im-nachtdienst-gesundheitsnetz-kuesnacht-kusnacht",
+      "slug": "operatore-operatrice-sanitaria-per-il-turno-di-notte-gesundheitsnetz-kusnacht-ag-kusnacht",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-im-nachtdienst-gesundheitsnetz-kuesnacht-kusnacht",
-        "it": "fachfrau-fachmann-gesundheit-im-nachtdienst-gesundheitsnetz-kuesnacht-kusnacht",
-        "en": "fachfrau-fachmann-gesundheit-im-nachtdienst-gesundheitsnetz-kuesnacht-kusnacht",
-        "fr": "fachfrau-fachmann-gesundheit-im-nachtdienst-gesundheitsnetz-kuesnacht-kusnacht"
+        "it": "operatore-operatrice-sanitaria-per-il-turno-di-notte-gesundheitsnetz-kusnacht-ag-kusnacht",
+        "en": "healthcare-professional-on-night-shift-gesundheitsnetz-kusnacht-ag-kusnacht",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-au-service-de-nuit-gesundheitsnetz-kusnacht-ag-kusnacht"
       },
       "company": "Gesundheitsnetz Küsnacht AG",
       "companyKey": "gesundheitsnetz-kuesnacht",
@@ -160,7 +168,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:13:12.018Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:13:12.018Z"
+      "firstSeenAt": "2026-12-17T21:13:12.018Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-im-nachtdienst-gesundheitsnetz-kuesnacht-kusnacht"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-im-nachtdienst-gesundheitsnetz-kuesnacht-kusnacht"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-im-nachtdienst-gesundheitsnetz-kuesnacht-kusnacht"
+        ]
+      }
     },
     {
       "id": "gesundheitsnetz-kuesnacht-6fbefa8628f0",
@@ -1860,7 +1879,7 @@
       "slugByLocale": {
         "it": "apprendistato-come-assistent-in-gesundheit-e-soziales-afp-2027-gesundheitsnetz-kusnacht-ag-kusnacht",
         "en": "apprenticeship-as-health-and-social-assistant-eba-2027-gesundheitsnetz-kusnacht-ag-kusnacht",
-        "de": "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kuesnacht",
+        "de": "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kusnacht-ag-kusnacht",
         "fr": "apprentissage-comme-assistante-sociale-et-de-sante-eba-2027-gesundheitsnetz-kusnacht-ag-kusnacht"
       },
       "company": "Gesundheitsnetz Küsnacht AG",
@@ -1911,7 +1930,7 @@
       "previousSlugsByLocale": {
         "de": [
           "motivierte-r-assistent-in-gesundheit-und-soziales-gesundheitsnetz-kuesnacht-kusnacht",
-          "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kusnacht-ag-kusnacht"
+          "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kuesnacht"
         ],
         "it": [
           "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kuesnacht",

@@ -3389,12 +3389,12 @@
     },
     {
       "id": "kanton-gr-22d052936fb4",
-      "slug": "sozialarbeiter-in-kanton-gr-ch",
+      "slug": "assistente-sociale-kantonale-verwaltung-graubunden-chur",
       "slugByLocale": {
         "de": "sozialarbeiter-in-kanton-gr-ch",
-        "it": "sozialarbeiter-in-kanton-gr-ch",
-        "en": "sozialarbeiter-in-kanton-gr-ch",
-        "fr": "sozialarbeiter-in-kanton-gr-ch"
+        "it": "assistente-sociale-kantonale-verwaltung-graubunden-chur",
+        "en": "social-worker-kantonale-verwaltung-graubunden-chur",
+        "fr": "assistant-social-assistante-sociale-kantonale-verwaltung-graubunden-chur"
       },
       "company": "Kantonale Verwaltung Graubünden",
       "companyKey": "kanton-gr",
@@ -3462,7 +3462,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T01:46:56.969Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-31T16:59:57.265Z"
+      "firstSeenAt": "2026-08-31T16:59:57.265Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialarbeiter-in-kanton-gr-ch"
+        ],
+        "en": [
+          "sozialarbeiter-in-kanton-gr-ch"
+        ],
+        "fr": [
+          "sozialarbeiter-in-kanton-gr-ch"
+        ]
+      }
     },
     {
       "id": "kanton-gr-0fcf2885ec13",
@@ -4060,12 +4071,12 @@
     },
     {
       "id": "kanton-gr-4bdc41be4b84",
-      "slug": "koch-kochin-kanton-gr-ch",
+      "slug": "cuoco-cuoca-kantonale-verwaltung-graubunden-cazis",
       "slugByLocale": {
         "de": "koch-kochin-kanton-gr-ch",
-        "it": "koch-kochin-kanton-gr-ch",
-        "en": "koch-kochin-kanton-gr-ch",
-        "fr": "koch-kochin-kanton-gr-ch"
+        "it": "cuoco-cuoca-kantonale-verwaltung-graubunden-cazis",
+        "en": "cook-kantonale-verwaltung-graubunden-cazis",
+        "fr": "cuisinier-cuisiniere-kantonale-verwaltung-graubunden-cazis"
       },
       "company": "Kantonale Verwaltung Graubünden",
       "companyKey": "kanton-gr",
@@ -4133,7 +4144,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T01:46:52.700Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T21:17:48.491Z"
+      "firstSeenAt": "2026-11-06T21:17:48.491Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-kochin-kanton-gr-ch"
+        ],
+        "en": [
+          "koch-kochin-kanton-gr-ch"
+        ],
+        "fr": [
+          "koch-kochin-kanton-gr-ch"
+        ]
+      }
     },
     {
       "id": "kanton-gr-7d3f1971406d",
@@ -4222,12 +4244,12 @@
     },
     {
       "id": "kanton-gr-656927280697",
-      "slug": "wildhuter-in-kanton-gr-ch",
+      "slug": "guardia-faunistica-kantonale-verwaltung-graubunden-chur",
       "slugByLocale": {
         "de": "wildhuter-in-kanton-gr-ch",
-        "it": "wildhuter-in-kanton-gr-ch",
-        "en": "wildhuter-in-kanton-gr-ch",
-        "fr": "wildhuter-in-kanton-gr-ch"
+        "it": "guardia-faunistica-kantonale-verwaltung-graubunden-chur",
+        "en": "wildlife-ranger-kantonale-verwaltung-graubunden-chur",
+        "fr": "garde-faune-kantonale-verwaltung-graubunden-chur"
       },
       "company": "Kantonale Verwaltung Graubünden",
       "companyKey": "kanton-gr",
@@ -4295,7 +4317,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T01:46:51.631Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-22T09:10:59.926Z"
+      "firstSeenAt": "2026-10-22T09:10:59.926Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wildhuter-in-kanton-gr-ch"
+        ],
+        "en": [
+          "wildhuter-in-kanton-gr-ch"
+        ],
+        "fr": [
+          "wildhuter-in-kanton-gr-ch"
+        ]
+      }
     },
     {
       "id": "kanton-gr-696aa00c19dd",

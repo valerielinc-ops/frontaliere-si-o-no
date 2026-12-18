@@ -8839,10 +8839,10 @@
     },
     {
       "id": "ksbl-0794a7479d23",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-innere-medizin-a-ksbl-liestal",
+      "slug": "infermiere-a-diplomato-a-in-medicina-interna-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-innere-medizin-a-ksbl-liestal",
-        "it": "dipl-pflegefachfrau-pflegefachmann-innere-medizin-a-ksbl-liestal",
+        "it": "infermiere-a-diplomato-a-in-medicina-interna-a-kantonsspital-baselland-ksbl-liestal",
         "en": "dipl-pflegefachfrau-pflegefachmann-innere-medizin-a-ksbl-liestal",
         "fr": "dipl-pflegefachfrau-pflegefachmann-innere-medizin-a-ksbl-liestal"
       },
@@ -8907,7 +8907,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T22:44:09.710Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-30T22:28:17.157Z"
+      "firstSeenAt": "2026-07-30T22:28:17.157Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-innere-medizin-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-2f5ba3b04c96",

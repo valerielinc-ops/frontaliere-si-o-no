@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "tl-lausanne-62e7bacb0941",
-      "slug": "stage-pratique-rh-dans-les-projets-d-amenagement-et-de-qualite-de-vie-au-travail-60-100-tl",
+      "slug": "tirocinio-pratico-hr-in-progetti-di-pianificazione-del-lavoro-e-di-qualita-della-vita-60-100-tl-transports-publics-de-la",
       "slugByLocale": {
         "fr": "stage-pratique-rh-dans-les-projets-d-amenagement-et-de-qualite-de-vie-au-travail-60-100-tl",
-        "it": "stage-pratique-rh-dans-les-projets-d-amenagement-et-de-qualite-de-vie-au-travail-60-100-tl",
-        "en": "stage-pratique-rh-dans-les-projets-d-amenagement-et-de-qualite-de-vie-au-travail-60-100-tl",
-        "de": "stage-pratique-rh-dans-les-projets-d-amenagement-et-de-qualite-de-vie-au-travail-60-100-tl"
+        "it": "tirocinio-pratico-hr-in-progetti-di-pianificazione-del-lavoro-e-di-qualita-della-vita-60-100-tl-transports-publics-de-la",
+        "en": "hr-practical-internship-in-work-planning-and-quality-of-life-projects-60-100-tl-transports-publics-de-la-region",
+        "de": "hr-praktisches-praktikum-in-arbeitsplanung-und-lebensqualitatsprojekten-60-100-tl-transports-publics-de-la-region"
       },
       "company": "tl (Transports publics de la région lausannoise)",
       "companyKey": "tl-lausanne",
@@ -73,7 +73,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-03T22:24:34.500Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:24:34.500Z"
+      "firstSeenAt": "2026-12-17T22:24:34.500Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stage-pratique-rh-dans-les-projets-d-amenagement-et-de-qualite-de-vie-au-travail-60-100-tl"
+        ],
+        "en": [
+          "stage-pratique-rh-dans-les-projets-d-amenagement-et-de-qualite-de-vie-au-travail-60-100-tl"
+        ],
+        "de": [
+          "stage-pratique-rh-dans-les-projets-d-amenagement-et-de-qualite-de-vie-au-travail-60-100-tl"
+        ]
+      }
     },
     {
       "id": "tl-lausanne-81f45347a232",

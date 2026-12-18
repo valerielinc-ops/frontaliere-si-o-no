@@ -5164,12 +5164,12 @@
     },
     {
       "id": "unibe-5a8e22969c55",
-      "slug": "associate-or-full-professor-of-international-economics-with-a-specialization-in-trade",
+      "slug": "professore-associato-o-ordinario-di-economia-internazionale-con-specializzazione-in-commercio-universitat-bern-bern",
       "slugByLocale": {
         "en": "associate-or-full-professor-of-international-economics-with-a-specialization-in-trade",
-        "it": "associate-or-full-professor-of-international-economics-with-a-specialization-in-trade",
-        "de": "associate-or-full-professor-of-international-economics-with-a-specialization-in-trade",
-        "fr": "associate-or-full-professor-of-international-economics-with-a-specialization-in-trade"
+        "it": "professore-associato-o-ordinario-di-economia-internazionale-con-specializzazione-in-commercio-universitat-bern-bern",
+        "de": "au-erordentlicher-oder-ordentlicher-professor-fur-internationale-volkswirtschaftslehre-mit-schwerpunkt-handel",
+        "fr": "professeur-associe-ou-titulaire-d-economie-internationale-avec-specialisation-en-commerce-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -5232,16 +5232,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:00:18.974Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:00:18.974Z"
+      "firstSeenAt": "2026-12-17T22:00:18.974Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "associate-or-full-professor-of-international-economics-with-a-specialization-in-trade"
+        ],
+        "de": [
+          "associate-or-full-professor-of-international-economics-with-a-specialization-in-trade"
+        ],
+        "fr": [
+          "associate-or-full-professor-of-international-economics-with-a-specialization-in-trade"
+        ]
+      }
     },
     {
       "id": "unibe-a22e10860301",
-      "slug": "ict-security-operations-analyst-in-unibe-bern",
+      "slug": "analista-delle-operazioni-di-sicurezza-ict-universitat-bern-bern",
       "slugByLocale": {
         "de": "ict-security-operations-analyst-in-unibe-bern",
-        "it": "ict-security-operations-analyst-in-unibe-bern",
+        "it": "analista-delle-operazioni-di-sicurezza-ict-universitat-bern-bern",
         "en": "ict-security-operations-analyst-in-unibe-bern",
-        "fr": "ict-security-operations-analyst-in-unibe-bern"
+        "fr": "analyste-des-operations-tic-et-de-securite-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -5303,7 +5314,15 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:00:18.962Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-security-operations-analyst-in-unibe-bern"
+        ],
+        "fr": [
+          "ict-security-operations-analyst-in-unibe-bern"
+        ]
+      }
     },
     {
       "id": "unibe-43df1496de00",

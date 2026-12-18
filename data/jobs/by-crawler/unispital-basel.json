@@ -9212,12 +9212,12 @@
     },
     {
       "id": "unispital-basel-3d0f470d9b47",
-      "slug": "fachleitung-pflege-gynakologisch-onkologisches-ambulatorium-amp-brustklinik-unispital",
+      "slug": "responsabile-delle-cure-infermieristiche-ambulatorio-di-ginecologia-oncologica-clinica-senologica-universitatsspital",
       "slugByLocale": {
         "de": "fachleitung-pflege-gynakologisch-onkologisches-ambulatorium-amp-brustklinik-unispital",
-        "it": "fachleitung-pflege-gynakologisch-onkologisches-ambulatorium-amp-brustklinik-unispital",
-        "en": "fachleitung-pflege-gynakologisch-onkologisches-ambulatorium-amp-brustklinik-unispital",
-        "fr": "fachleitung-pflege-gynakologisch-onkologisches-ambulatorium-amp-brustklinik-unispital"
+        "it": "responsabile-delle-cure-infermieristiche-ambulatorio-di-ginecologia-oncologica-clinica-senologica-universitatsspital",
+        "en": "nursing-lead-gynecological-oncology-outpatient-clinic-breast-clinic-universitatsspital-basel-basel",
+        "fr": "responsable-des-soins-consultation-ambulatoire-de-gynecologie-oncologie-et-clinique-du-sein-universitatsspital-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -9280,7 +9280,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T21:04:14.093Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-21T16:08:59.788Z"
+      "firstSeenAt": "2026-09-21T16:08:59.788Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachleitung-pflege-gynakologisch-onkologisches-ambulatorium-amp-brustklinik-unispital"
+        ],
+        "en": [
+          "fachleitung-pflege-gynakologisch-onkologisches-ambulatorium-amp-brustklinik-unispital"
+        ],
+        "fr": [
+          "fachleitung-pflege-gynakologisch-onkologisches-ambulatorium-amp-brustklinik-unispital"
+        ]
+      }
     },
     {
       "id": "unispital-basel-35aabd976330",
@@ -9519,12 +9530,12 @@
     },
     {
       "id": "unispital-basel-2b24a8327cb2",
-      "slug": "fachfrau-fachmann-gesundheit-fage-unispital-basel-ch",
+      "slug": "operatrice-operatore-sociosanitario-fage-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-fage-unispital-basel-ch",
-        "it": "fachfrau-fachmann-gesundheit-fage-unispital-basel-ch",
-        "en": "fachfrau-fachmann-gesundheit-fage-unispital-basel-ch",
-        "fr": "fachfrau-fachmann-gesundheit-fage-unispital-basel-ch"
+        "it": "operatrice-operatore-sociosanitario-fage-universitatsspital-basel-basel",
+        "en": "healthcare-assistant-fage-universitatsspital-basel-basel",
+        "fr": "assistante-assistant-en-soins-et-sante-communautaire-assc-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -9587,7 +9598,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T21:04:14.086Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-08T13:57:07.629Z"
+      "firstSeenAt": "2026-06-08T13:57:07.629Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-fage-unispital-basel-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-fage-unispital-basel-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-fage-unispital-basel-ch"
+        ]
+      }
     },
     {
       "id": "unispital-basel-b736e2aeba82",
@@ -9595,8 +9617,8 @@
       "slugByLocale": {
         "de": "leiterin-leiter-hotellerie-service-unispital-basel-ch",
         "it": "leiterin-leiter-hotellerie-service-universitatsspital-basel",
-        "en": "leiterin-leiter-hotellerie-service-unispital-basel-ch",
-        "fr": "leiterin-leiter-hotellerie-service-unispital-basel-ch"
+        "en": "head-of-hotel-services-universitatsspital-basel-basel",
+        "fr": "responsable-du-service-hotelier-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -9644,6 +9666,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "leiterin-leiter-hotellerie-service-unispital-basel-ch"
+        ],
+        "en": [
+          "leiterin-leiter-hotellerie-service-unispital-basel-ch"
+        ],
+        "fr": [
           "leiterin-leiter-hotellerie-service-unispital-basel-ch"
         ]
       },

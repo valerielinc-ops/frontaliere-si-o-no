@@ -23703,9 +23703,9 @@
       },
       "slugByLocale": {
         "it": "ferraiolo-pemsa-locarno",
-        "en": "ferraiolo-pemsa-locarno",
-        "de": "ferraiolo-pemsa-locarno",
-        "fr": "ferraiolo-pemsa-locarno"
+        "en": "ironworker-pemsa-locarno",
+        "de": "eisenflechter-pemsa-locarno",
+        "fr": "ferrailleur-pemsa-locarno"
       },
       "id": "pemsa-ffba861080d0",
       "needsRetranslation": true,
@@ -23740,7 +23740,18 @@
       "streetAddress": "Via Stazione 4",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-16T23:35:00.207Z"
+      "firstSeenAt": "2026-12-16T23:35:00.207Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "ferraiolo-pemsa-locarno"
+        ],
+        "de": [
+          "ferraiolo-pemsa-locarno"
+        ],
+        "fr": [
+          "ferraiolo-pemsa-locarno"
+        ]
+      }
     },
     {
       "title": "ADDETTO/A ALLE PULIZIE",
@@ -24269,9 +24280,9 @@
       },
       "slugByLocale": {
         "it": "tecnico-di-manutenzione-impianti-di-riscaldamento-m-f-d-100-pemsa-villeneuve-vd",
-        "en": "tecnico-di-manutenzione-impianti-di-riscaldamento-m-f-d-100-pemsa-villeneuve-vd",
-        "de": "tecnico-di-manutenzione-impianti-di-riscaldamento-m-f-d-100-pemsa-villeneuve-vd",
-        "fr": "tecnico-di-manutenzione-impianti-di-riscaldamento-m-f-d-100-pemsa-villeneuve-vd"
+        "en": "technician-di-maintenance-impianti-di-riscaldamento-m-f-d-100-pemsa-villeneuve-vd",
+        "de": "techniker-di-wartung-impianti-di-riscaldamento-m-f-d-100-pemsa-villeneuve-vd",
+        "fr": "technicien-di-maintenance-impianti-di-riscaldamento-m-f-d-100-pemsa-villeneuve-vd"
       },
       "id": "pemsa-e5b4ae143da7",
       "needsRetranslation": true,
@@ -24295,7 +24306,18 @@
       "streetAddress": "Villeneuve VD",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T01:13:59.649Z"
+      "firstSeenAt": "2026-12-18T01:13:59.649Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "tecnico-di-manutenzione-impianti-di-riscaldamento-m-f-d-100-pemsa-villeneuve-vd"
+        ],
+        "de": [
+          "tecnico-di-manutenzione-impianti-di-riscaldamento-m-f-d-100-pemsa-villeneuve-vd"
+        ],
+        "fr": [
+          "tecnico-di-manutenzione-impianti-di-riscaldamento-m-f-d-100-pemsa-villeneuve-vd"
+        ]
+      }
     },
     {
       "title": "Montatore di ponteggi",

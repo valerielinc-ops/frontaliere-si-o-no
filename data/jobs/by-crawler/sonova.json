@@ -9,8 +9,8 @@
       "slugByLocale": {
         "en": "audiology-innovation-manager-m-f-d-sonova-ch",
         "it": "audiology-innovation-manager-m-f-d-sonova-ch",
-        "de": "audiology-innovation-manager-m-f-d-sonova-ch",
-        "fr": "audiology-innovation-manager-m-f-d-sonova-ch"
+        "de": "innovationsmanager-fur-audiologie-m-w-d-sonova-staefa-switzerland",
+        "fr": "responsable-de-l-innovation-en-audiologie-h-f-d-sonova-staefa-switzerland"
       },
       "company": "Sonova",
       "companyKey": "sonova",
@@ -72,7 +72,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T01:44:10.428Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-25T14:39:59.546Z"
+      "firstSeenAt": "2026-09-25T14:39:59.546Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "audiology-innovation-manager-m-f-d-sonova-ch"
+        ],
+        "fr": [
+          "audiology-innovation-manager-m-f-d-sonova-ch"
+        ]
+      }
     },
     {
       "id": "sonova-088c8bab41fe",
@@ -737,7 +745,7 @@
       "slugByLocale": {
         "it": "tecnico-di-costruzione-hlk-m-f-d-sonova-staefa-switzerland",
         "en": "building-technician-hlk-m-f-d-sonova-staefa-switzerland",
-        "de": "gebaudetechniker-hlk-m-w-d-sonova-ch",
+        "de": "gebaudetechniker-hlk-m-w-d-sonova-staefa",
         "fr": "technicien-en-batiment-hlk-h-f-d-sonova-staefa-switzerland"
       },
       "company": "Sonova",
@@ -781,7 +789,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gebaudetechniker-hlk-m-w-d-sonova-staefa"
+          "gebaudetechniker-hlk-m-w-d-sonova-ch"
         ],
         "it": [
           "gebaudetechniker-hlk-m-w-d-sonova-ch",

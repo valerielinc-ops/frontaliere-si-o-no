@@ -180,7 +180,7 @@
       "slugByLocale": {
         "it": "falegname-per-officina-e-lavori-di-assemblaggio-stellenpartner-ag-affoltern-am-albis-e6556ab7bd",
         "en": "carpenter-for-workshop-and-assembly-work-stellenpartner-ag-affoltern-am-albis",
-        "de": "zimmermann-zimmerin-fur-werkstatt-und-montagearbeiten-affoltern-am-albis-zurich",
+        "de": "zimmermann-zimmerin-fur-werkstatt-und-montagearbeiten-stellenpartner-ag-affoltern-am-albis",
         "fr": "charpentier-pour-ateliers-et-travaux-d-assemblage-stellenpartner-ag-affoltern-am-albis"
       },
       "company": "Stellenpartner AG",
@@ -225,7 +225,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "zimmermann-zimmerin-fur-werkstatt-und-montagearbeiten-stellenpartner-ag-affoltern-am-albis"
+          "zimmermann-zimmerin-fur-werkstatt-und-montagearbeiten-affoltern-am-albis-zurich"
         ],
         "it": [
           "zimmermann-zimmerin-fur-werkstatt-und-montagearbeiten-affoltern-am-albis-zurich",
@@ -274,12 +274,12 @@
     },
     {
       "id": "stellenpartner-34d6bf08c7bf",
-      "slug": "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-winterthur",
+      "slug": "carpentiere-a-per-ristrutturazioni-e-rinnovi-stellenpartner-ag-winterthur-zurich",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-winterthur",
-        "en": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-stellenpartner-ch"
+        "it": "carpentiere-a-per-ristrutturazioni-e-rinnovi-stellenpartner-ag-winterthur-zurich",
+        "en": "carpenter-for-conversions-and-renovations-stellenpartner-ag-winterthur-zurich",
+        "fr": "charpentier-charpentiere-pour-transformations-et-renovations-stellenpartner-ag-winterthur-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -326,11 +326,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-stellenpartner-ch",
+          "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-winterthur"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-stellenpartner-ch",
+        "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -351,16 +359,16 @@
       "validThrough": "2027-03-08T01:43:20.073Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-07T09:48:06.853Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-f2a0f7649f3b",
-      "slug": "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-frauenfeld",
+      "slug": "carpentiere-a-per-ristrutturazioni-e-rinnovi-stellenpartner-ag-frauenfeld-thurgau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-frauenfeld",
-        "en": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-stellenpartner-ch"
+        "it": "carpentiere-a-per-ristrutturazioni-e-rinnovi-stellenpartner-ag-frauenfeld-thurgau",
+        "en": "carpenter-for-conversions-and-renovations-stellenpartner-ag-frauenfeld-thurgau",
+        "fr": "charpentier-charpentiere-pour-transformations-et-renovations-stellenpartner-ag-frauenfeld-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -407,11 +415,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-stellenpartner-ch",
+          "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-frauenfeld"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-stellenpartner-ch",
+        "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-frauenfeld"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -432,7 +448,7 @@
       "validThrough": "2027-03-08T01:43:20.073Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T13:58:12.505Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-132bf7a8017d",
@@ -1415,12 +1431,12 @@
     },
     {
       "id": "stellenpartner-24904af7f5c2",
-      "slug": "zimmermann-zimmerin-per-innenausbau-e-montage-stellenpartner-ag-zug",
+      "slug": "carpentiere-carpentiera-per-allestimenti-interni-e-montaggio-stellenpartner-ag-zug-zug",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-innenausbau-e-montage-stellenpartner-ag-zug",
-        "en": "zimmermann-zimmerin-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-allestimenti-interni-e-montaggio-stellenpartner-ag-zug-zug",
+        "en": "timber-construction-carpenter-for-interior-fitting-and-installation-stellenpartner-ag-zug-zug",
+        "fr": "charpentier-iere-pour-amenagement-interieur-et-montage-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -1467,11 +1483,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch",
+          "zimmermann-zimmerin-per-innenausbau-e-montage-stellenpartner-ag-zug"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch"
+        "zimmermann-zimmerin-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch",
+        "zimmermann-zimmerin-per-innenausbau-e-montage-stellenpartner-ag-zug"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -1492,7 +1516,7 @@
       "validThrough": "2027-02-25T01:43:20.067Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-07T09:48:06.846Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-0a89e231053a",
@@ -2651,7 +2675,7 @@
       "slugByLocale": {
         "it": "montatrice-montatrice-di-negozi-con-bus-di-servizio-e-possibilita-di-formazione-continua-stellenpartner-ag-horgen-zurich",
         "en": "storen-mechanic-with-service-bus-and-further-training-opportunities-stellenpartner-ag-horgen-zurich",
-        "de": "storenmonteur-in-mit-servicebus-und-weiterbildungsmoglichkeiten-horgen-zurich",
+        "de": "storenmonteur-in-mit-servicebus-und-weiterbildungsmoglichkeiten-stellenpartner-ag-horgen",
         "fr": "monteur-de-stores-avec-bus-de-service-et-possibilites-de-formation-continue-stellenpartner-ag-horgen-zurich"
       },
       "company": "Stellenpartner AG",
@@ -2696,7 +2720,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "storenmonteur-in-mit-servicebus-und-weiterbildungsmoglichkeiten-stellenpartner-ag-horgen"
+          "storenmonteur-in-mit-servicebus-und-weiterbildungsmoglichkeiten-horgen-zurich"
         ],
         "it": [
           "storenmonteur-in-mit-servicebus-und-weiterbildungsmoglichkeiten-horgen-zurich",
@@ -3239,12 +3263,12 @@
     },
     {
       "id": "stellenpartner-625751488efc",
-      "slug": "schreinerpraktiker-in-per-innenausbau-e-montage-stellenpartner-ag-zug",
+      "slug": "falegname-pratico-a-per-lavori-di-allestimento-interno-e-montaggio-stellenpartner-ag-zug-zug",
       "slugByLocale": {
         "de": "schreinerpraktiker-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch",
-        "it": "schreinerpraktiker-in-per-innenausbau-e-montage-stellenpartner-ag-zug",
-        "en": "schreinerpraktiker-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch",
-        "fr": "schreinerpraktiker-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch"
+        "it": "falegname-pratico-a-per-lavori-di-allestimento-interno-e-montaggio-stellenpartner-ag-zug-zug",
+        "en": "carpentry-assistant-for-interior-finishing-and-installation-stellenpartner-ag-zug-zug",
+        "fr": "aide-menuisier-aide-menuisiere-pour-amenagement-interieur-et-montage-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -3291,11 +3315,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreinerpraktiker-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch",
+          "schreinerpraktiker-in-per-innenausbau-e-montage-stellenpartner-ag-zug"
+        ],
+        "en": [
+          "schreinerpraktiker-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
           "schreinerpraktiker-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreinerpraktiker-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch"
+        "schreinerpraktiker-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch",
+        "schreinerpraktiker-in-per-innenausbau-e-montage-stellenpartner-ag-zug"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -3316,7 +3348,7 @@
       "validThrough": "2027-02-25T01:43:20.044Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T13:58:12.492Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-e9abd0cfe04f",
@@ -4338,12 +4370,12 @@
     },
     {
       "id": "stellenpartner-b6fffd6471b3",
-      "slug": "schreiner-in-per-service-e-reparaturarbeiten-stellenpartner-ag-winterthur",
+      "slug": "falegname-per-lavori-di-assistenza-e-riparazione-stellenpartner-ag-winterthur-zurich",
       "slugByLocale": {
         "de": "schreiner-in-fur-service-und-reparaturarbeiten-winterthur-zurich-stellenpartner-ch",
-        "it": "schreiner-in-per-service-e-reparaturarbeiten-stellenpartner-ag-winterthur",
-        "en": "schreiner-in-fur-service-und-reparaturarbeiten-winterthur-zurich-stellenpartner-ch",
-        "fr": "schreiner-in-fur-service-und-reparaturarbeiten-winterthur-zurich-stellenpartner-ch"
+        "it": "falegname-per-lavori-di-assistenza-e-riparazione-stellenpartner-ag-winterthur-zurich",
+        "en": "carpenter-for-service-and-repair-work-stellenpartner-ag-winterthur-zurich",
+        "fr": "menuisier-ere-pour-les-travaux-de-service-et-de-reparation-stellenpartner-ag-winterthur-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -4390,11 +4422,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-service-und-reparaturarbeiten-winterthur-zurich-stellenpartner-ch",
+          "schreiner-in-per-service-e-reparaturarbeiten-stellenpartner-ag-winterthur"
+        ],
+        "en": [
+          "schreiner-in-fur-service-und-reparaturarbeiten-winterthur-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-service-und-reparaturarbeiten-winterthur-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-service-und-reparaturarbeiten-winterthur-zurich-stellenpartner-ch"
+        "schreiner-in-fur-service-und-reparaturarbeiten-winterthur-zurich-stellenpartner-ch",
+        "schreiner-in-per-service-e-reparaturarbeiten-stellenpartner-ag-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -4415,7 +4455,7 @@
       "validThrough": "2027-03-09T01:43:20.037Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-29T09:39:24.854Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-db3464473140",
@@ -4748,12 +4788,12 @@
     },
     {
       "id": "stellenpartner-5333d1dd9302",
-      "slug": "schreiner-in-per-montage-e-werkstatt-stellenpartner-ag-baden",
+      "slug": "falegname-per-montaggio-e-laboratorio-stellenpartner-ag-baden-aargau",
       "slugByLocale": {
         "de": "schreiner-in-fur-montage-und-werkstatt-baden-aargau-stellenpartner-ch",
-        "it": "schreiner-in-per-montage-e-werkstatt-stellenpartner-ag-baden",
-        "en": "schreiner-in-fur-montage-und-werkstatt-baden-aargau-stellenpartner-ch",
-        "fr": "schreiner-in-fur-montage-und-werkstatt-baden-aargau-stellenpartner-ch"
+        "it": "falegname-per-montaggio-e-laboratorio-stellenpartner-ag-baden-aargau",
+        "en": "carpenter-for-installation-and-workshop-stellenpartner-ag-baden-aargau",
+        "fr": "menuisier-ere-pour-le-montage-et-l-atelier-stellenpartner-ag-baden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -4800,11 +4840,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-montage-und-werkstatt-baden-aargau-stellenpartner-ch",
+          "schreiner-in-per-montage-e-werkstatt-stellenpartner-ag-baden"
+        ],
+        "en": [
+          "schreiner-in-fur-montage-und-werkstatt-baden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-montage-und-werkstatt-baden-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-montage-und-werkstatt-baden-aargau-stellenpartner-ch"
+        "schreiner-in-fur-montage-und-werkstatt-baden-aargau-stellenpartner-ch",
+        "schreiner-in-per-montage-e-werkstatt-stellenpartner-ag-baden"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -4825,16 +4873,16 @@
       "validThrough": "2027-03-16T01:43:20.035Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T09:40:03.162Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-5fe55664cbd3",
-      "slug": "schreiner-in-per-montagearbeiten-stellenpartner-ag-schaffhausen",
+      "slug": "falegname-per-lavori-di-montaggio-stellenpartner-ag-schaffhausen-schaffhausen",
       "slugByLocale": {
         "de": "schreiner-in-fur-montagearbeiten-schaffhausen-schaffhausen-stellenpartner-ch",
-        "it": "schreiner-in-per-montagearbeiten-stellenpartner-ag-schaffhausen",
-        "en": "schreiner-in-fur-montagearbeiten-schaffhausen-schaffhausen-stellenpartner-ch",
-        "fr": "schreiner-in-fur-montagearbeiten-schaffhausen-schaffhausen-stellenpartner-ch"
+        "it": "falegname-per-lavori-di-montaggio-stellenpartner-ag-schaffhausen-schaffhausen",
+        "en": "joiner-for-installation-work-stellenpartner-ag-schaffhausen-schaffhausen",
+        "fr": "menuisier-menuisiere-pour-travaux-de-montage-stellenpartner-ag-schaffhausen-schaffhausen"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -4881,11 +4929,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-montagearbeiten-schaffhausen-schaffhausen-stellenpartner-ch",
+          "schreiner-in-per-montagearbeiten-stellenpartner-ag-schaffhausen"
+        ],
+        "en": [
+          "schreiner-in-fur-montagearbeiten-schaffhausen-schaffhausen-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-montagearbeiten-schaffhausen-schaffhausen-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-montagearbeiten-schaffhausen-schaffhausen-stellenpartner-ch"
+        "schreiner-in-fur-montagearbeiten-schaffhausen-schaffhausen-stellenpartner-ch",
+        "schreiner-in-per-montagearbeiten-stellenpartner-ag-schaffhausen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -4906,7 +4962,7 @@
       "validThrough": "2027-03-07T01:43:20.035Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-23T09:42:17.748Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-27f4fe287a5f",
@@ -4991,12 +5047,12 @@
     },
     {
       "id": "stellenpartner-7fdeb38ad041",
-      "slug": "schreiner-in-per-montage-e-kundendienst-stellenpartner-ag-luzern",
+      "slug": "falegname-per-montaggio-e-assistenza-clienti-stellenpartner-ag-luzern-luzern",
       "slugByLocale": {
         "de": "schreiner-in-fur-montage-und-kundendienst-luzern-luzern-stellenpartner-ch",
-        "it": "schreiner-in-per-montage-e-kundendienst-stellenpartner-ag-luzern",
-        "en": "schreiner-in-fur-montage-und-kundendienst-luzern-luzern-stellenpartner-ch",
-        "fr": "schreiner-in-fur-montage-und-kundendienst-luzern-luzern-stellenpartner-ch"
+        "it": "falegname-per-montaggio-e-assistenza-clienti-stellenpartner-ag-luzern-luzern",
+        "en": "carpenter-for-installation-and-customer-service-stellenpartner-ag-luzern-luzern",
+        "fr": "menuisier-iere-pour-montage-et-service-apres-vente-stellenpartner-ag-luzern-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -5043,11 +5099,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-montage-und-kundendienst-luzern-luzern-stellenpartner-ch",
+          "schreiner-in-per-montage-e-kundendienst-stellenpartner-ag-luzern"
+        ],
+        "en": [
+          "schreiner-in-fur-montage-und-kundendienst-luzern-luzern-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-montage-und-kundendienst-luzern-luzern-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-montage-und-kundendienst-luzern-luzern-stellenpartner-ch"
+        "schreiner-in-fur-montage-und-kundendienst-luzern-luzern-stellenpartner-ch",
+        "schreiner-in-per-montage-e-kundendienst-stellenpartner-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -5068,7 +5132,7 @@
       "validThrough": "2027-02-25T01:43:20.034Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-07T09:48:06.832Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-4cd1f05dcd6c",
@@ -5504,12 +5568,12 @@
     },
     {
       "id": "stellenpartner-c92f3ee42b9f",
-      "slug": "schreiner-in-per-mobel-e-turenfertigung-stellenpartner-ag-arbon",
+      "slug": "falegname-per-la-produzione-di-mobili-e-porte-stellenpartner-ag-arbon-thurgau",
       "slugByLocale": {
         "de": "schreiner-in-fur-mobel-und-turenfertigung-arbon-thurgau-stellenpartner-ch",
-        "it": "schreiner-in-per-mobel-e-turenfertigung-stellenpartner-ag-arbon",
-        "en": "schreiner-in-fur-mobel-und-turenfertigung-arbon-thurgau-stellenpartner-ch",
-        "fr": "schreiner-in-fur-mobel-und-turenfertigung-arbon-thurgau-stellenpartner-ch"
+        "it": "falegname-per-la-produzione-di-mobili-e-porte-stellenpartner-ag-arbon-thurgau",
+        "en": "carpenter-for-furniture-and-door-manufacturing-stellenpartner-ag-arbon-thurgau",
+        "fr": "menuisier-ere-en-fabrication-de-meubles-et-de-portes-stellenpartner-ag-arbon-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -5556,11 +5620,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-mobel-und-turenfertigung-arbon-thurgau-stellenpartner-ch",
+          "schreiner-in-per-mobel-e-turenfertigung-stellenpartner-ag-arbon"
+        ],
+        "en": [
+          "schreiner-in-fur-mobel-und-turenfertigung-arbon-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-mobel-und-turenfertigung-arbon-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-mobel-und-turenfertigung-arbon-thurgau-stellenpartner-ch"
+        "schreiner-in-fur-mobel-und-turenfertigung-arbon-thurgau-stellenpartner-ch",
+        "schreiner-in-per-mobel-e-turenfertigung-stellenpartner-ag-arbon"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -5581,7 +5653,7 @@
       "validThrough": "2027-02-25T01:43:20.031Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-30T23:51:36.703Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-2d6f437d4e5c",
@@ -6597,12 +6669,12 @@
     },
     {
       "id": "stellenpartner-f1155a103b01",
-      "slug": "schreiner-in-per-innenausbau-e-montage-stellenpartner-ag-zug",
+      "slug": "falegname-per-allestimenti-interni-e-montaggio-stellenpartner-ag-zug-zug",
       "slugByLocale": {
         "de": "schreiner-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch",
-        "it": "schreiner-in-per-innenausbau-e-montage-stellenpartner-ag-zug",
-        "en": "schreiner-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch",
-        "fr": "schreiner-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch"
+        "it": "falegname-per-allestimenti-interni-e-montaggio-stellenpartner-ag-zug-zug",
+        "en": "carpenter-for-interior-fitting-and-installation-stellenpartner-ag-zug-zug",
+        "fr": "menuisier-iere-pour-amenagement-interieur-et-montage-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -6649,11 +6721,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch",
+          "schreiner-in-per-innenausbau-e-montage-stellenpartner-ag-zug"
+        ],
+        "en": [
+          "schreiner-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch"
+        "schreiner-in-fur-innenausbau-und-montage-zug-zug-stellenpartner-ch",
+        "schreiner-in-per-innenausbau-e-montage-stellenpartner-ag-zug"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -6674,16 +6754,16 @@
       "validThrough": "2027-02-25T01:43:20.021Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-07T09:48:06.825Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-465ce870f964",
-      "slug": "schreiner-in-per-innenausbau-e-holzfassaden-stellenpartner-ag-luzern",
+      "slug": "falegname-per-allestimenti-interni-e-facciate-in-legno-stellenpartner-ag-luzern-luzern",
       "slugByLocale": {
         "de": "schreiner-in-fur-innenausbau-und-holzfassaden-luzern-luzern-stellenpartner-ch",
-        "it": "schreiner-in-per-innenausbau-e-holzfassaden-stellenpartner-ag-luzern",
-        "en": "schreiner-in-fur-innenausbau-und-holzfassaden-luzern-luzern-stellenpartner-ch",
-        "fr": "schreiner-in-fur-innenausbau-und-holzfassaden-luzern-luzern-stellenpartner-ch"
+        "it": "falegname-per-allestimenti-interni-e-facciate-in-legno-stellenpartner-ag-luzern-luzern",
+        "en": "carpenter-for-interior-finishing-and-wood-facades-stellenpartner-ag-luzern-luzern",
+        "fr": "menuisier-ere-en-amenagement-interieur-et-facades-en-bois-stellenpartner-ag-luzern-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -6730,11 +6810,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-innenausbau-und-holzfassaden-luzern-luzern-stellenpartner-ch",
+          "schreiner-in-per-innenausbau-e-holzfassaden-stellenpartner-ag-luzern"
+        ],
+        "en": [
+          "schreiner-in-fur-innenausbau-und-holzfassaden-luzern-luzern-stellenpartner-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-innenausbau-und-holzfassaden-luzern-luzern-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-innenausbau-und-holzfassaden-luzern-luzern-stellenpartner-ch"
+        "schreiner-in-fur-innenausbau-und-holzfassaden-luzern-luzern-stellenpartner-ch",
+        "schreiner-in-per-innenausbau-e-holzfassaden-stellenpartner-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -6755,7 +6843,7 @@
       "validThrough": "2027-03-11T01:43:20.020Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-30T23:51:36.152Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-fc23b3a3e216",
@@ -7256,7 +7344,7 @@
       "slugByLocale": {
         "it": "falegname-responsabile-di-progetto-per-porte-e-armadi-stellenpartner-ag-kussnacht-am-rigi-schwyz",
         "en": "carpenter-project-manager-for-doors-and-cabinets-stellenpartner-ag-kussnacht-am-rigi-schwyz",
-        "de": "schreiner-in-projektleiter-in-fur-turen-und-schranke-kussnacht-am-rigi-schwyz",
+        "de": "schreiner-in-projektleiter-in-fur-turen-und-schranke-stellenpartner-ag-kussnacht-am-rigi",
         "fr": "menuisier-ere-chef-fe-de-projet-pour-portes-et-armoires-stellenpartner-ag-kussnacht-am-rigi-schwyz"
       },
       "company": "Stellenpartner AG",
@@ -7301,7 +7389,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "schreiner-in-projektleiter-in-fur-turen-und-schranke-stellenpartner-ag-kussnacht-am-rigi"
+          "schreiner-in-projektleiter-in-fur-turen-und-schranke-kussnacht-am-rigi-schwyz"
         ],
         "it": [
           "schreiner-in-projektleiter-in-fur-turen-und-schranke-kussnacht-am-rigi-schwyz",
@@ -7316,8 +7404,7 @@
       },
       "previousSlugs": [
         "schreiner-in-projektleiter-in-fur-turen-und-schranke-kussnacht-am-rigi-schwyz",
-        "schreiner-in-responsabile-di-progetto-per-turen-e-schranke-stellenpartner-ag-kussnacht-am-rigi",
-        "schreiner-in-projektleiter-in-fur-turen-und-schranke-stellenpartner-ag-kussnacht-am-rigi"
+        "schreiner-in-responsabile-di-progetto-per-turen-e-schranke-stellenpartner-ag-kussnacht-am-rigi"
       ],
       "firstSeenAt": "2026-11-07T09:48:06.813Z",
       "salaryMin": 96000,
@@ -8526,12 +8613,12 @@
     },
     {
       "id": "stellenpartner-36cfa22549d7",
-      "slug": "sanitarinstallateur-in-per-neubauten-e-renovationen-stellenpartner-ag-baden",
+      "slug": "installatore-installatrice-di-impianti-idraulici-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-baden-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-neubauten-und-renovationen-baden-aargau-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-neubauten-e-renovationen-stellenpartner-ag-baden",
-        "en": "sanitarinstallateur-in-fur-neubauten-und-renovationen-baden-aargau-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-neubauten-und-renovationen-baden-aargau-stellenpartner-ch"
+        "it": "installatore-installatrice-di-impianti-idraulici-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-baden-aargau",
+        "en": "plumbing-installer-for-new-construction-and-renovations-stellenpartner-ag-baden-aargau",
+        "fr": "installateur-trice-sanitaire-pour-constructions-neuves-et-renovations-stellenpartner-ag-baden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -8578,11 +8665,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-neubauten-und-renovationen-baden-aargau-stellenpartner-ch",
+          "sanitarinstallateur-in-per-neubauten-e-renovationen-stellenpartner-ag-baden"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-neubauten-und-renovationen-baden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "sanitarinstallateur-in-fur-neubauten-und-renovationen-baden-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-neubauten-und-renovationen-baden-aargau-stellenpartner-ch"
+        "sanitarinstallateur-in-fur-neubauten-und-renovationen-baden-aargau-stellenpartner-ch",
+        "sanitarinstallateur-in-per-neubauten-e-renovationen-stellenpartner-ag-baden"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -8603,7 +8698,7 @@
       "validThrough": "2027-03-16T01:43:19.999Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-29T09:39:24.474Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-fc512291953a",
@@ -8855,12 +8950,12 @@
     },
     {
       "id": "stellenpartner-0cc25f4e6604",
-      "slug": "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-dietikon",
+      "slug": "idraulico-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-dietikon-zurich",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-neu-und-umbauten-dietikon-zurich-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-dietikon",
-        "en": "sanitarinstallateur-in-fur-neu-und-umbauten-dietikon-zurich-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-neu-und-umbauten-dietikon-zurich-stellenpartner-ch"
+        "it": "idraulico-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-dietikon-zurich",
+        "en": "plumbing-installer-for-new-builds-and-renovations-stellenpartner-ag-dietikon-zurich",
+        "fr": "installateur-sanitaire-pour-constructions-neuves-et-transformations-stellenpartner-ag-dietikon-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -8907,11 +9002,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-neu-und-umbauten-dietikon-zurich-stellenpartner-ch",
+          "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-dietikon"
+        ],
+        "en": [
+          "sanitarinstallateur-in-fur-neu-und-umbauten-dietikon-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "sanitarinstallateur-in-fur-neu-und-umbauten-dietikon-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "sanitarinstallateur-in-fur-neu-und-umbauten-dietikon-zurich-stellenpartner-ch"
+        "sanitarinstallateur-in-fur-neu-und-umbauten-dietikon-zurich-stellenpartner-ch",
+        "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-dietikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -8932,7 +9035,7 @@
       "validThrough": "2027-03-16T01:43:19.995Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-28T21:34:10.410Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-b398192e0877",
@@ -10275,7 +10378,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-produzione-programmazione-cnc-con-prospettive-stellenpartner-ag-einsiedeln-schwyz",
         "en": "production-mechanic-cnc-programming-with-perspectives-stellenpartner-ag-einsiedeln-schwyz",
-        "de": "produktionsmechaniker-in-cnc-programmieren-mit-perspektiven-einsiedeln-schwyz",
+        "de": "produktionsmechaniker-in-cnc-programmieren-mit-perspektiven-stellenpartner-ag-einsiedeln",
         "fr": "mecanicien-ne-de-production-programmation-cnc-avec-perspectives-stellenpartner-ag-einsiedeln-schwyz"
       },
       "company": "Stellenpartner AG",
@@ -10320,7 +10423,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "produktionsmechaniker-in-cnc-programmieren-mit-perspektiven-stellenpartner-ag-einsiedeln"
+          "produktionsmechaniker-in-cnc-programmieren-mit-perspektiven-einsiedeln-schwyz"
         ],
         "it": [
           "produktionsmechaniker-in-cnc-programmieren-mit-perspektiven-einsiedeln-schwyz",
@@ -11615,12 +11718,12 @@
     },
     {
       "id": "stellenpartner-4c08c3cf3f27",
-      "slug": "polymechaniker-in-per-cnc-fras-e-drehmaschinen-stellenpartner-ag-hochdorf",
+      "slug": "polimeccanico-a-per-fresatrici-e-torni-cnc-stellenpartner-ag-hochdorf-luzern",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-hochdorf-luzern-stellenpartner-ch",
-        "it": "polymechaniker-in-per-cnc-fras-e-drehmaschinen-stellenpartner-ag-hochdorf",
-        "en": "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-hochdorf-luzern-stellenpartner-ch",
-        "fr": "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-hochdorf-luzern-stellenpartner-ch"
+        "it": "polimeccanico-a-per-fresatrici-e-torni-cnc-stellenpartner-ag-hochdorf-luzern",
+        "en": "polymechanic-for-cnc-milling-and-turning-machines-stellenpartner-ag-hochdorf-luzern",
+        "fr": "polymecanicien-polymecanicienne-pour-machines-cnc-de-fraisage-et-de-tournage-stellenpartner-ag-hochdorf-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -11667,11 +11770,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-hochdorf-luzern-stellenpartner-ch",
+          "polymechaniker-in-per-cnc-fras-e-drehmaschinen-stellenpartner-ag-hochdorf"
+        ],
+        "en": [
+          "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-hochdorf-luzern-stellenpartner-ch"
+        ],
+        "fr": [
           "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-hochdorf-luzern-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-hochdorf-luzern-stellenpartner-ch"
+        "polymechaniker-in-fur-cnc-fras-und-drehmaschinen-hochdorf-luzern-stellenpartner-ch",
+        "polymechaniker-in-per-cnc-fras-e-drehmaschinen-stellenpartner-ag-hochdorf"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -11692,7 +11803,7 @@
       "validThrough": "2027-02-24T01:43:19.962Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-10T21:43:09.068Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-7e11b741aad6",
@@ -13020,7 +13131,7 @@
       "slugByLocale": {
         "it": "polimeccanica-manutenzione-con-pneumatica-e-idraulica-stellenpartner-ag-hochdorf",
         "en": "polymechanic-maintenance-with-pneumatics-and-hydraulics-stellenpartner-ag-hochdorf-luzern",
-        "de": "polymechaniker-in-instandhaltung-mit-pneumatik-und-hydraulik-hochdorf-luzern",
+        "de": "polymechaniker-in-instandhaltung-mit-pneumatik-und-hydraulik-stellenpartner-ag-hochdorf",
         "fr": "polymecanique-maintenance-avec-pneumatique-et-hydraulique-stellenpartner-ag-hochdorf-luzern"
       },
       "company": "Stellenpartner AG",
@@ -13065,7 +13176,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-instandhaltung-mit-pneumatik-und-hydraulik-stellenpartner-ag-hochdorf"
+          "polymechaniker-in-instandhaltung-mit-pneumatik-und-hydraulik-hochdorf-luzern"
         ],
         "it": [
           "polymechaniker-in-instandhaltung-mit-pneumatik-und-hydraulik-hochdorf-luzern",
@@ -13082,8 +13193,7 @@
       "previousSlugs": [
         "polymechaniker-in-instandhaltung-mit-pneumatik-und-hydraulik-hochdorf-luzern",
         "polymechaniker-in-instandhaltung-con-pneumatik-e-hydraulik-stellenpartner-ag-hochdorf",
-        "polimeccanica-manutenzione-con-pneumatica-e-idraulica-stellenpartner-ag-hochdorf-luzern",
-        "polymechaniker-in-instandhaltung-mit-pneumatik-und-hydraulik-stellenpartner-ag-hochdorf"
+        "polimeccanica-manutenzione-con-pneumatica-e-idraulica-stellenpartner-ag-hochdorf-luzern"
       ],
       "firstSeenAt": "2026-11-23T09:42:17.726Z",
       "salaryMin": 69500,
@@ -13279,7 +13389,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-produzione-cnc-verricelli-e-impianti-laser-stellenpartner-ag-rapperswil-jona-st-gallen",
         "en": "polymechanic-cnc-production-of-winches-and-laser-systems-stellenpartner-ag-rapperswil-jona-st-gallen",
-        "de": "polymechaniker-in-cnc-fertigung-winde-und-laseranlagen-rapperswil-jona-st-gallen",
+        "de": "polymechaniker-in-cnc-fertigung-winde-und-laseranlagen-stellenpartner-ag-rapperswil-jona",
         "fr": "polymecanicien-ne-fabrication-cnc-treuil-et-systemes-laser-stellenpartner-ag-rapperswil-jona-st-gallen"
       },
       "company": "Stellenpartner AG",
@@ -13324,7 +13434,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-cnc-fertigung-winde-und-laseranlagen-stellenpartner-ag-rapperswil-jona"
+          "polymechaniker-in-cnc-fertigung-winde-und-laseranlagen-rapperswil-jona-st-gallen"
         ],
         "it": [
           "polymechaniker-in-cnc-fertigung-winde-und-laseranlagen-rapperswil-jona-st-gallen",
@@ -13339,8 +13449,7 @@
       },
       "previousSlugs": [
         "polymechaniker-in-cnc-fertigung-winde-und-laseranlagen-rapperswil-jona-st-gallen",
-        "polymechaniker-in-cnc-fertigung-winde-e-laseranlagen-stellenpartner-ag-rapperswil-jona",
-        "polymechaniker-in-cnc-fertigung-winde-und-laseranlagen-stellenpartner-ag-rapperswil-jona"
+        "polymechaniker-in-cnc-fertigung-winde-e-laseranlagen-stellenpartner-ag-rapperswil-jona"
       ],
       "firstSeenAt": "2026-11-07T09:48:06.782Z",
       "salaryMin": 57500,
@@ -13682,7 +13791,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-produzione-cnc-con-attivita-autonoma-stellenpartner-ag-entlebuch-luzern",
         "en": "polymechanic-cnc-production-with-self-employment-stellenpartner-ag-entlebuch-luzern",
-        "de": "polymechaniker-in-cnc-fertigung-mit-selbststandiger-tatigkeit-entlebuch-luzern",
+        "de": "polymechaniker-in-cnc-fertigung-mit-selbststandiger-tatigkeit-stellenpartner-ag-entlebuch",
         "fr": "polymecanicien-ne-fabrication-cnc-avec-activite-independante-stellenpartner-ag-entlebuch-luzern"
       },
       "company": "Stellenpartner AG",
@@ -13727,7 +13836,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-cnc-fertigung-mit-selbststandiger-tatigkeit-stellenpartner-ag-entlebuch"
+          "polymechaniker-in-cnc-fertigung-mit-selbststandiger-tatigkeit-entlebuch-luzern"
         ],
         "it": [
           "polymechaniker-in-cnc-fertigung-mit-selbststandiger-tatigkeit-entlebuch-luzern",
@@ -15091,12 +15200,12 @@
     },
     {
       "id": "stellenpartner-b2e730e29ea4",
-      "slug": "polymechaniker-in-cnc-fertigung-per-grossmaschinen-stellenpartner-ag-kreuzlingen",
+      "slug": "polimeccanico-a-produzione-cnc-per-macchine-di-grandi-dimensioni-stellenpartner-ag-kreuzlingen-thurgau",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-grossmaschinen-kreuzlingen-thurgau-stellenpartner-ch",
-        "it": "polymechaniker-in-cnc-fertigung-per-grossmaschinen-stellenpartner-ag-kreuzlingen",
-        "en": "polymechaniker-in-cnc-fertigung-fur-grossmaschinen-kreuzlingen-thurgau-stellenpartner-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-fur-grossmaschinen-kreuzlingen-thurgau-stellenpartner-ch"
+        "it": "polimeccanico-a-produzione-cnc-per-macchine-di-grandi-dimensioni-stellenpartner-ag-kreuzlingen-thurgau",
+        "en": "precision-mechanic-cnc-manufacturing-for-large-machinery-stellenpartner-ag-kreuzlingen-thurgau",
+        "fr": "polymecanicien-ne-fabrication-cnc-pour-grandes-machines-stellenpartner-ag-kreuzlingen-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -15143,11 +15252,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-cnc-fertigung-fur-grossmaschinen-kreuzlingen-thurgau-stellenpartner-ch",
+          "polymechaniker-in-cnc-fertigung-per-grossmaschinen-stellenpartner-ag-kreuzlingen"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-fur-grossmaschinen-kreuzlingen-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
           "polymechaniker-in-cnc-fertigung-fur-grossmaschinen-kreuzlingen-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-grossmaschinen-kreuzlingen-thurgau-stellenpartner-ch"
+        "polymechaniker-in-cnc-fertigung-fur-grossmaschinen-kreuzlingen-thurgau-stellenpartner-ch",
+        "polymechaniker-in-cnc-fertigung-per-grossmaschinen-stellenpartner-ag-kreuzlingen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -15168,7 +15285,7 @@
       "validThrough": "2027-03-14T01:43:19.925Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-09T14:06:45.464Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-449823388584",
@@ -15257,7 +15374,7 @@
       "slugByLocale": {
         "it": "polimeccanica-produzione-cnc-per-fresatura-e-torni-stellenpartner-ag-romanshorn",
         "en": "polymechanic-cnc-manufacturing-for-milling-and-lathes-stellenpartner-ag-romanshorn-thurgau",
-        "de": "polymechaniker-in-cnc-fertigung-fur-fras-und-drehmaschinen-romanshorn-thurgau",
+        "de": "polymechaniker-in-cnc-fertigung-fur-fras-und-drehmaschinen-stellenpartner-ag-romanshorn",
         "fr": "polymecanique-fabrication-cnc-pour-fraisage-et-tours-stellenpartner-ag-romanshorn-thurgau"
       },
       "company": "Stellenpartner AG",
@@ -15302,7 +15419,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-cnc-fertigung-fur-fras-und-drehmaschinen-stellenpartner-ag-romanshorn"
+          "polymechaniker-in-cnc-fertigung-fur-fras-und-drehmaschinen-romanshorn-thurgau"
         ],
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-fras-und-drehmaschinen-romanshorn-thurgau",
@@ -15319,8 +15436,7 @@
       "previousSlugs": [
         "polymechaniker-in-cnc-fertigung-fur-fras-und-drehmaschinen-romanshorn-thurgau",
         "polymechaniker-in-cnc-fertigung-per-fras-e-drehmaschinen-stellenpartner-ag-romanshorn",
-        "polimeccanica-produzione-cnc-per-fresatura-e-torni-stellenpartner-ag-romanshorn-thurgau",
-        "polymechaniker-in-cnc-fertigung-fur-fras-und-drehmaschinen-stellenpartner-ag-romanshorn"
+        "polimeccanica-produzione-cnc-per-fresatura-e-torni-stellenpartner-ag-romanshorn-thurgau"
       ],
       "firstSeenAt": "2026-11-23T09:42:17.718Z",
       "salaryMin": 57500,
@@ -15349,7 +15465,7 @@
       "slugByLocale": {
         "it": "polimeccanica-produzione-cnc-per-fresatura-e-torni-stellenpartner-ag-winterthur",
         "en": "polymechanic-cnc-manufacturing-for-milling-and-lathes-stellenpartner-ag-winterthur-zurich",
-        "de": "polymechaniker-in-cnc-fertigung-fur-fras-und-drehmaschinen-winterthur-zurich",
+        "de": "polymechaniker-in-cnc-fertigung-fur-fras-und-drehmaschinen-stellenpartner-ag-winterthur",
         "fr": "polymecanique-fabrication-cnc-pour-fraisage-et-tours-stellenpartner-ag-winterthur-zurich"
       },
       "company": "Stellenpartner AG",
@@ -15394,7 +15510,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-cnc-fertigung-fur-fras-und-drehmaschinen-stellenpartner-ag-winterthur"
+          "polymechaniker-in-cnc-fertigung-fur-fras-und-drehmaschinen-winterthur-zurich"
         ],
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-fras-und-drehmaschinen-winterthur-zurich",
@@ -15411,8 +15527,7 @@
       "previousSlugs": [
         "polymechaniker-in-cnc-fertigung-fur-fras-und-drehmaschinen-winterthur-zurich",
         "polymechaniker-in-cnc-fertigung-per-fras-e-drehmaschinen-stellenpartner-ag-winterthur",
-        "polimeccanica-produzione-cnc-per-fresatura-e-torni-stellenpartner-ag-winterthur-zurich",
-        "polymechaniker-in-cnc-fertigung-fur-fras-und-drehmaschinen-stellenpartner-ag-winterthur"
+        "polimeccanica-produzione-cnc-per-fresatura-e-torni-stellenpartner-ag-winterthur-zurich"
       ],
       "firstSeenAt": "2026-11-23T09:42:17.719Z",
       "salaryMin": 73500,
@@ -17531,12 +17646,12 @@
     },
     {
       "id": "stellenpartner-cbe0ecab2e6d",
-      "slug": "montage-elektriker-in-per-neubau-e-sanierungen-stellenpartner-ag-winterthur",
+      "slug": "elettricista-di-montaggio-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-winterthur-zurich",
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-neubau-und-sanierungen-winterthur-zurich-stellenpartner-ch",
-        "it": "montage-elektriker-in-per-neubau-e-sanierungen-stellenpartner-ag-winterthur",
-        "en": "montage-elektriker-in-fur-neubau-und-sanierungen-winterthur-zurich-stellenpartner-ch",
-        "fr": "montage-elektriker-in-fur-neubau-und-sanierungen-winterthur-zurich-stellenpartner-ch"
+        "it": "elettricista-di-montaggio-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-winterthur-zurich",
+        "en": "electrical-fitter-for-new-builds-and-renovations-stellenpartner-ag-winterthur-zurich",
+        "fr": "electricien-de-montage-electricienne-de-montage-pour-constructions-neuves-et-renovations-stellenpartner-ag-winterthur"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -17583,11 +17698,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "montage-elektriker-in-fur-neubau-und-sanierungen-winterthur-zurich-stellenpartner-ch",
+          "montage-elektriker-in-per-neubau-e-sanierungen-stellenpartner-ag-winterthur"
+        ],
+        "en": [
+          "montage-elektriker-in-fur-neubau-und-sanierungen-winterthur-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "montage-elektriker-in-fur-neubau-und-sanierungen-winterthur-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "montage-elektriker-in-fur-neubau-und-sanierungen-winterthur-zurich-stellenpartner-ch"
+        "montage-elektriker-in-fur-neubau-und-sanierungen-winterthur-zurich-stellenpartner-ch",
+        "montage-elektriker-in-per-neubau-e-sanierungen-stellenpartner-ag-winterthur"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -17608,7 +17731,7 @@
       "validThrough": "2027-03-14T01:43:19.909Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-10T21:43:09.041Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-264a3a19896a",
@@ -18189,12 +18312,12 @@
     },
     {
       "id": "stellenpartner-798f378a2634",
-      "slug": "montage-elektriker-in-per-elektroinstallationen-stellenpartner-ag-winterthur",
+      "slug": "elettricista-montatore-trice-per-impianti-elettrici-stellenpartner-ag-winterthur-zurich",
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-elektroinstallationen-winterthur-zurich-stellenpartner-ch",
-        "it": "montage-elektriker-in-per-elektroinstallationen-stellenpartner-ag-winterthur",
-        "en": "montage-elektriker-in-fur-elektroinstallationen-winterthur-zurich-stellenpartner-ch",
-        "fr": "montage-elektriker-in-fur-elektroinstallationen-winterthur-zurich-stellenpartner-ch"
+        "it": "elettricista-montatore-trice-per-impianti-elettrici-stellenpartner-ag-winterthur-zurich",
+        "en": "assembly-electrician-for-electrical-installations-stellenpartner-ag-winterthur-zurich",
+        "fr": "electricien-ne-de-montage-pour-installations-electriques-stellenpartner-ag-winterthur-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -18241,11 +18364,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "montage-elektriker-in-fur-elektroinstallationen-winterthur-zurich-stellenpartner-ch",
+          "montage-elektriker-in-per-elektroinstallationen-stellenpartner-ag-winterthur"
+        ],
+        "en": [
+          "montage-elektriker-in-fur-elektroinstallationen-winterthur-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "montage-elektriker-in-fur-elektroinstallationen-winterthur-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "montage-elektriker-in-fur-elektroinstallationen-winterthur-zurich-stellenpartner-ch"
+        "montage-elektriker-in-fur-elektroinstallationen-winterthur-zurich-stellenpartner-ch",
+        "montage-elektriker-in-per-elektroinstallationen-stellenpartner-ag-winterthur"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -18266,7 +18397,7 @@
       "validThrough": "2027-03-14T01:43:19.897Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-28T21:34:10.544Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-c4e8bbd9b8d3",
@@ -20764,7 +20895,7 @@
       "slugByLocale": {
         "it": "metalmeccanico-a-per-il-montaggio-di-cancelli-e-porte-esterne-stellenpartner-ag-kussnacht-am-rigi-schwyz",
         "en": "metalworker-for-assembly-of-gate-systems-and-external-doors-stellenpartner-ag-kussnacht-am-rigi-schwyz",
-        "de": "metallbauer-in-fur-montage-toranlagen-und-aussenturen-kussnacht-am-rigi-schwyz",
+        "de": "metallbauer-in-fur-montage-toranlagen-und-aussenturen-stellenpartner-ag-kussnacht-am-rigi",
         "fr": "constructeur-constructrice-de-metal-pour-le-montage-de-systemes-de-portes-et-de-portes-exterieures-stellenpartner-ag"
       },
       "company": "Stellenpartner AG",
@@ -20809,7 +20940,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "metallbauer-in-fur-montage-toranlagen-und-aussenturen-stellenpartner-ag-kussnacht-am-rigi"
+          "metallbauer-in-fur-montage-toranlagen-und-aussenturen-kussnacht-am-rigi-schwyz"
         ],
         "it": [
           "metallbauer-in-fur-montage-toranlagen-und-aussenturen-kussnacht-am-rigi-schwyz",
@@ -20824,8 +20955,7 @@
       },
       "previousSlugs": [
         "metallbauer-in-fur-montage-toranlagen-und-aussenturen-kussnacht-am-rigi-schwyz",
-        "metallbauer-in-per-montage-toranlagen-e-aussenturen-stellenpartner-ag-kussnacht-am-rigi",
-        "metallbauer-in-fur-montage-toranlagen-und-aussenturen-stellenpartner-ag-kussnacht-am-rigi"
+        "metallbauer-in-per-montage-toranlagen-e-aussenturen-stellenpartner-ag-kussnacht-am-rigi"
       ],
       "firstSeenAt": "2026-11-07T09:48:06.745Z",
       "salaryMin": 69500,
@@ -22155,12 +22285,12 @@
     },
     {
       "id": "stellenpartner-b0b5d174476d",
-      "slug": "maurer-in-per-neu-e-umbauten-stellenpartner-ag-kreuzlingen",
+      "slug": "muratore-trice-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-kreuzlingen-thurgau",
       "slugByLocale": {
         "de": "maurer-in-fur-neu-und-umbauten-kreuzlingen-thurgau-stellenpartner-ch",
-        "it": "maurer-in-per-neu-e-umbauten-stellenpartner-ag-kreuzlingen",
-        "en": "maurer-in-fur-neu-und-umbauten-kreuzlingen-thurgau-stellenpartner-ch",
-        "fr": "maurer-in-fur-neu-und-umbauten-kreuzlingen-thurgau-stellenpartner-ch"
+        "it": "muratore-trice-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-kreuzlingen-thurgau",
+        "en": "bricklayer-for-new-construction-and-remodeling-stellenpartner-ag-kreuzlingen-thurgau",
+        "fr": "macon-maconne-pour-constructions-neuves-et-transformations-stellenpartner-ag-kreuzlingen-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -22207,11 +22337,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "maurer-in-fur-neu-und-umbauten-kreuzlingen-thurgau-stellenpartner-ch",
+          "maurer-in-per-neu-e-umbauten-stellenpartner-ag-kreuzlingen"
+        ],
+        "en": [
+          "maurer-in-fur-neu-und-umbauten-kreuzlingen-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
           "maurer-in-fur-neu-und-umbauten-kreuzlingen-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "maurer-in-fur-neu-und-umbauten-kreuzlingen-thurgau-stellenpartner-ch"
+        "maurer-in-fur-neu-und-umbauten-kreuzlingen-thurgau-stellenpartner-ch",
+        "maurer-in-per-neu-e-umbauten-stellenpartner-ag-kreuzlingen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -22232,7 +22370,7 @@
       "validThrough": "2027-02-24T01:43:19.866Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T13:58:12.366Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-028c556a21a7",
@@ -23399,12 +23537,12 @@
     },
     {
       "id": "stellenpartner-ee64375bcb5c",
-      "slug": "maler-in-per-innen-e-aussenarbeiten-stellenpartner-ag-wil-sg",
+      "slug": "pittore-pittrice-per-lavori-interni-ed-esterni-stellenpartner-ag-wil-sg-st-gallen",
       "slugByLocale": {
         "de": "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-stellenpartner-ch",
-        "it": "maler-in-per-innen-e-aussenarbeiten-stellenpartner-ag-wil-sg",
-        "en": "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-stellenpartner-ch",
-        "fr": "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-stellenpartner-ch"
+        "it": "pittore-pittrice-per-lavori-interni-ed-esterni-stellenpartner-ag-wil-sg-st-gallen",
+        "en": "painter-for-interior-and-exterior-work-stellenpartner-ag-wil-sg-st-gallen",
+        "fr": "peintre-en-travaux-interieurs-et-exterieurs-stellenpartner-ag-wil-sg-st-gallen"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -23451,11 +23589,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-stellenpartner-ch",
+          "maler-in-per-innen-e-aussenarbeiten-stellenpartner-ag-wil-sg"
+        ],
+        "en": [
+          "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-stellenpartner-ch"
+        ],
+        "fr": [
           "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-stellenpartner-ch"
+        "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-stellenpartner-ch",
+        "maler-in-per-innen-e-aussenarbeiten-stellenpartner-ag-wil-sg"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -23476,7 +23622,7 @@
       "validThrough": "2027-03-12T01:43:19.859Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-29T21:38:28.436Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-a53fc583fc13",
@@ -23976,12 +24122,12 @@
     },
     {
       "id": "stellenpartner-c101c34f7f34",
-      "slug": "maler-in-per-fassaden-e-innenanstriche-stellenpartner-ag-muri-ag",
+      "slug": "pittore-trice-per-tinteggiature-di-facciate-e-interni-stellenpartner-ag-muri-ag-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-fassaden-und-innenanstriche-muri-ag-aargau-stellenpartner-ch",
-        "it": "maler-in-per-fassaden-e-innenanstriche-stellenpartner-ag-muri-ag",
-        "en": "maler-in-fur-fassaden-und-innenanstriche-muri-ag-aargau-stellenpartner-ch",
-        "fr": "maler-in-fur-fassaden-und-innenanstriche-muri-ag-aargau-stellenpartner-ch"
+        "it": "pittore-trice-per-tinteggiature-di-facciate-e-interni-stellenpartner-ag-muri-ag-aargau",
+        "en": "painter-for-exterior-and-interior-painting-stellenpartner-ag-muri-ag-aargau",
+        "fr": "peintre-en-facades-et-en-interieur-stellenpartner-ag-muri-ag-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -24028,11 +24174,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-fassaden-und-innenanstriche-muri-ag-aargau-stellenpartner-ch",
+          "maler-in-per-fassaden-e-innenanstriche-stellenpartner-ag-muri-ag"
+        ],
+        "en": [
+          "maler-in-fur-fassaden-und-innenanstriche-muri-ag-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "maler-in-fur-fassaden-und-innenanstriche-muri-ag-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "maler-in-fur-fassaden-und-innenanstriche-muri-ag-aargau-stellenpartner-ch"
+        "maler-in-fur-fassaden-und-innenanstriche-muri-ag-aargau-stellenpartner-ch",
+        "maler-in-per-fassaden-e-innenanstriche-stellenpartner-ag-muri-ag"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -24053,7 +24207,7 @@
       "validThrough": "2027-03-05T01:43:19.855Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-11T13:52:43.255Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-001f06a2d121",
@@ -29428,12 +29582,12 @@
     },
     {
       "id": "stellenpartner-153c989f6cfb",
-      "slug": "gartner-in-per-gartenbauprojekte-stellenpartner-ag-zurich",
+      "slug": "giardiniere-a-per-progetti-di-giardinaggio-stellenpartner-ag-zurich-zurich",
       "slugByLocale": {
         "de": "gartner-in-fur-gartenbauprojekte-zurich-zurich-stellenpartner-ch",
-        "it": "gartner-in-per-gartenbauprojekte-stellenpartner-ag-zurich",
-        "en": "gartner-in-fur-gartenbauprojekte-zurich-zurich-stellenpartner-ch",
-        "fr": "gartner-in-fur-gartenbauprojekte-zurich-zurich-stellenpartner-ch"
+        "it": "giardiniere-a-per-progetti-di-giardinaggio-stellenpartner-ag-zurich-zurich",
+        "en": "gardener-for-landscaping-projects-stellenpartner-ag-zurich-zurich",
+        "fr": "jardinier-ere-pour-projets-d-amenagement-paysager-stellenpartner-ag-zurich-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -29480,11 +29634,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "gartner-in-fur-gartenbauprojekte-zurich-zurich-stellenpartner-ch",
+          "gartner-in-per-gartenbauprojekte-stellenpartner-ag-zurich"
+        ],
+        "en": [
+          "gartner-in-fur-gartenbauprojekte-zurich-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "gartner-in-fur-gartenbauprojekte-zurich-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-fur-gartenbauprojekte-zurich-zurich-stellenpartner-ch"
+        "gartner-in-fur-gartenbauprojekte-zurich-zurich-stellenpartner-ch",
+        "gartner-in-per-gartenbauprojekte-stellenpartner-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -29505,7 +29667,7 @@
       "validThrough": "2027-03-08T01:43:19.818Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-23T09:42:17.690Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-b3098355fccb",
@@ -32061,12 +32223,12 @@
     },
     {
       "id": "stellenpartner-8c53fe3297cd",
-      "slug": "gartner-in-hilfsarbeiter-in-per-gartenanlagen-stellenpartner-ag-rheinfelden",
+      "slug": "giardiniere-a-operaio-a-ausiliario-a-per-aree-verdi-stellenpartner-ag-rheinfelden-aargau",
       "slugByLocale": {
         "de": "gartner-in-hilfsarbeiter-in-fur-gartenanlagen-rheinfelden-aargau-stellenpartner-ch",
-        "it": "gartner-in-hilfsarbeiter-in-per-gartenanlagen-stellenpartner-ag-rheinfelden",
-        "en": "gartner-in-hilfsarbeiter-in-fur-gartenanlagen-rheinfelden-aargau-stellenpartner-ch",
-        "fr": "gartner-in-hilfsarbeiter-in-fur-gartenanlagen-rheinfelden-aargau-stellenpartner-ch"
+        "it": "giardiniere-a-operaio-a-ausiliario-a-per-aree-verdi-stellenpartner-ag-rheinfelden-aargau",
+        "en": "gardener-laborer-for-landscaping-stellenpartner-ag-rheinfelden-aargau",
+        "fr": "jardinier-ere-ouvrier-ere-auxiliaire-pour-les-espaces-verts-stellenpartner-ag-rheinfelden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -32113,11 +32275,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "gartner-in-hilfsarbeiter-in-fur-gartenanlagen-rheinfelden-aargau-stellenpartner-ch",
+          "gartner-in-hilfsarbeiter-in-per-gartenanlagen-stellenpartner-ag-rheinfelden"
+        ],
+        "en": [
+          "gartner-in-hilfsarbeiter-in-fur-gartenanlagen-rheinfelden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "gartner-in-hilfsarbeiter-in-fur-gartenanlagen-rheinfelden-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-hilfsarbeiter-in-fur-gartenanlagen-rheinfelden-aargau-stellenpartner-ch"
+        "gartner-in-hilfsarbeiter-in-fur-gartenanlagen-rheinfelden-aargau-stellenpartner-ch",
+        "gartner-in-hilfsarbeiter-in-per-gartenanlagen-stellenpartner-ag-rheinfelden"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -32138,7 +32308,7 @@
       "validThrough": "2027-03-10T01:43:19.799Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-23T23:48:38.176Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-63295fbaab34",
@@ -32654,7 +32824,7 @@
       "slugByLocale": {
         "it": "giardiniere-giardinaggio-e-paesaggisticismo-con-contatto-cliente-stellenpartner-ag-kussnacht-am-rigi",
         "en": "gardener-gardening-and-landscaping-with-customer-contact-stellenpartner-ag-kussnacht-am-rigi-schwyz",
-        "de": "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-kussnacht-am-rigi-schwyz",
+        "de": "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-stellenpartner-ag-kussnacht-am-rigi",
         "fr": "jardinier-jardinage-et-amenagement-paysager-avec-contact-client-stellenpartner-ag-kussnacht-am-rigi-schwyz"
       },
       "company": "Stellenpartner AG",
@@ -32699,7 +32869,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-stellenpartner-ag-kussnacht-am-rigi"
+          "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-kussnacht-am-rigi-schwyz"
         ],
         "it": [
           "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-kussnacht-am-rigi-schwyz",
@@ -32716,8 +32886,7 @@
       "previousSlugs": [
         "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-kussnacht-am-rigi-schwyz",
         "gartner-in-garten-e-landschaftsbau-con-kundenkontakt-stellenpartner-ag-kussnacht-am-rigi",
-        "giardiniere-giardinaggio-e-paesaggisticismo-con-contatto-cliente-stellenpartner-ag-kussnacht-am-rigi-schwyz",
-        "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-stellenpartner-ag-kussnacht-am-rigi"
+        "giardiniere-giardinaggio-e-paesaggisticismo-con-contatto-cliente-stellenpartner-ag-kussnacht-am-rigi-schwyz"
       ],
       "firstSeenAt": "2026-11-23T09:42:17.686Z",
       "salaryMin": 69500,
@@ -32827,7 +32996,7 @@
       "slugByLocale": {
         "it": "giardiniere-giardinaggio-e-giardinaggio-per-manutenzione-e-nuove-installazioni-stellenpartner-ag-horgen",
         "en": "gardener-gardening-and-landscaping-for-maintenance-and-new-installations-stellenpartner-ag-horgen-zurich",
-        "de": "gartner-in-garten-und-landschaftsbau-fur-unterhalt-und-neuanlagen-horgen-zurich",
+        "de": "gartner-in-garten-und-landschaftsbau-fur-unterhalt-und-neuanlagen-stellenpartner-ag-horgen",
         "fr": "jardinier-jardinage-et-amenagement-paysager-pour-l-entretien-et-les-nouvelles-installations-stellenpartner-ag-horgen"
       },
       "company": "Stellenpartner AG",
@@ -32872,7 +33041,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-garten-und-landschaftsbau-fur-unterhalt-und-neuanlagen-stellenpartner-ag-horgen"
+          "gartner-in-garten-und-landschaftsbau-fur-unterhalt-und-neuanlagen-horgen-zurich"
         ],
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-unterhalt-und-neuanlagen-horgen-zurich",
@@ -32889,8 +33058,7 @@
       "previousSlugs": [
         "gartner-in-garten-und-landschaftsbau-fur-unterhalt-und-neuanlagen-horgen-zurich",
         "gartner-in-garten-e-landschaftsbau-per-unterhalt-e-neuanlagen-stellenpartner-ag-horgen",
-        "giardiniere-giardinaggio-e-giardinaggio-per-manutenzione-e-nuove-installazioni-stellenpartner-ag-horgen-zurich",
-        "gartner-in-garten-und-landschaftsbau-fur-unterhalt-und-neuanlagen-stellenpartner-ag-horgen"
+        "giardiniere-giardinaggio-e-giardinaggio-per-manutenzione-e-nuove-installazioni-stellenpartner-ag-horgen-zurich"
       ],
       "firstSeenAt": "2026-11-23T09:42:17.685Z",
       "salaryMin": 73500,
@@ -33516,7 +33684,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-stellenpartner-ag-kussnacht-am-rigi",
         "en": "gardener-garden-and-landscape-construction-for-new-developments-stellenpartner-ag-kussnacht-am-rigi-schwyz",
-        "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-kussnacht-am-rigi-schwyz",
+        "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-stellenpartner-ag-kussnacht-am-rigi",
         "fr": "jardinier-ere-amenagement-paysager-pour-de-nouveaux-projets-stellenpartner-ag-kussnacht-am-rigi-schwyz"
       },
       "company": "Stellenpartner AG",
@@ -33561,7 +33729,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-stellenpartner-ag-kussnacht-am-rigi"
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-kussnacht-am-rigi-schwyz"
         ],
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-kussnacht-am-rigi-schwyz",
@@ -33576,8 +33744,7 @@
       },
       "previousSlugs": [
         "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-kussnacht-am-rigi-schwyz",
-        "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-kussnacht-am-rigi",
-        "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-stellenpartner-ag-kussnacht-am-rigi"
+        "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-kussnacht-am-rigi"
       ],
       "firstSeenAt": "2026-11-26T09:40:03.032Z",
       "salaryMin": 69500,
@@ -34022,12 +34189,12 @@
     },
     {
       "id": "stellenpartner-ccaa5a4fbeb3",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-gartenpflege-stellenpartner-ag-winterthur",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-la-cura-dei-giardini-stellenpartner-ag-winterthur-zurich",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-winterthur-zurich-stellenpartner-ch",
-        "it": "gartner-in-garten-e-landschaftsbau-per-gartenpflege-stellenpartner-ag-winterthur",
-        "en": "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-winterthur-zurich-stellenpartner-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-winterthur-zurich-stellenpartner-ch"
+        "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-la-cura-dei-giardini-stellenpartner-ag-winterthur-zurich",
+        "en": "gardener-gardening-and-landscaping-for-garden-maintenance-stellenpartner-ag-winterthur-zurich",
+        "fr": "jardinier-ere-amenagement-paysager-pour-l-entretien-des-jardins-stellenpartner-ag-winterthur-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -34074,11 +34241,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-winterthur-zurich-stellenpartner-ch",
+          "gartner-in-garten-e-landschaftsbau-per-gartenpflege-stellenpartner-ag-winterthur"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-winterthur-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-winterthur-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-winterthur-zurich-stellenpartner-ch"
+        "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-winterthur-zurich-stellenpartner-ch",
+        "gartner-in-garten-e-landschaftsbau-per-gartenpflege-stellenpartner-ag-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -34099,7 +34274,7 @@
       "validThrough": "2027-02-25T01:43:19.784Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-28T21:34:10.503Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-002122f8dc03",
@@ -34810,8 +34985,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-mit-serviceeinsatzen-frauenfeld-thurgau-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-con-serviceeinsatzen-stellenpartner-ag-frauenfeld",
-        "en": "elektroinstallateur-in-mit-serviceeinsatzen-frauenfeld-thurgau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-mit-serviceeinsatzen-frauenfeld-thurgau-stellenpartner-ch"
+        "en": "electrical-installer-mit-serviceeinsatzen-stellenpartner-ag-frauenfeld-thurgau",
+        "fr": "installateur-trice-electricien-ne-mit-serviceeinsatzen-stellenpartner-ag-frauenfeld-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -34859,6 +35034,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-mit-serviceeinsatzen-frauenfeld-thurgau-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-mit-serviceeinsatzen-frauenfeld-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-mit-serviceeinsatzen-frauenfeld-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
@@ -34890,8 +35071,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-mit-storungsbehebung-baden-aargau-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-con-storungsbehebung-stellenpartner-ag-baden",
-        "en": "elektroinstallateur-in-mit-storungsbehebung-baden-aargau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-mit-storungsbehebung-baden-aargau-stellenpartner-ch"
+        "en": "electrical-installer-mit-storungsbehebung-stellenpartner-ag-baden-aargau",
+        "fr": "installateur-trice-electricien-ne-mit-storungsbehebung-stellenpartner-ag-baden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -34938,6 +35119,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-mit-storungsbehebung-baden-aargau-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-mit-storungsbehebung-baden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-mit-storungsbehebung-baden-aargau-stellenpartner-ch"
         ]
       },
@@ -35231,8 +35418,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-mit-bauleitung-bischofszell-thurgau-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-con-bauleitung-stellenpartner-ag-bischofszell",
-        "en": "elektroinstallateur-in-mit-bauleitung-bischofszell-thurgau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-mit-bauleitung-bischofszell-thurgau-stellenpartner-ch"
+        "en": "electrical-installer-mit-bauleitung-stellenpartner-ag-bischofszell-thurgau",
+        "fr": "installateur-trice-electricien-ne-mit-bauleitung-stellenpartner-ag-bischofszell-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -35280,6 +35467,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-mit-bauleitung-bischofszell-thurgau-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-mit-bauleitung-bischofszell-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-mit-bauleitung-bischofszell-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
@@ -35311,8 +35504,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-stark-und-schwachstrom-dietikon-zurich-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-stark-e-schwachstrom-stellenpartner-ag-dietikon",
-        "en": "elektroinstallateur-in-fur-stark-und-schwachstrom-dietikon-zurich-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-stark-und-schwachstrom-dietikon-zurich-stellenpartner-ch"
+        "en": "electrical-installer-fur-stark-und-schwachstrom-stellenpartner-ag-dietikon-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-stark-und-schwachstrom-stellenpartner-ag-dietikon-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -35360,6 +35553,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-stark-und-schwachstrom-dietikon-zurich-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-stark-und-schwachstrom-dietikon-zurich-stellenpartner-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-stark-und-schwachstrom-dietikon-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
@@ -35391,8 +35590,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-storenanlagen-pfaffikon-zurich-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-storenanlagen-stellenpartner-ag-pfaffikon",
-        "en": "elektroinstallateur-in-fur-storenanlagen-pfaffikon-zurich-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-storenanlagen-pfaffikon-zurich-stellenpartner-ch"
+        "en": "electrical-installer-fur-storenanlagen-stellenpartner-ag-pfaffikon-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-storenanlagen-stellenpartner-ag-pfaffikon-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -35439,6 +35638,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-storenanlagen-pfaffikon-zurich-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-storenanlagen-pfaffikon-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-storenanlagen-pfaffikon-zurich-stellenpartner-ch"
         ]
       },
@@ -35641,8 +35846,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellenpartner-ag-bischofszell",
         "it": "installatore-trice-elettrico-a-in-per-stark-e-schwachstrominstallationen-stellenpartner-ag-bischofszell",
-        "en": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellenpartner-ag-bischofszell",
-        "fr": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellenpartner-ag-bischofszell"
+        "en": "electrical-installer-for-power-and-low-voltage-installations-stellenpartner-ag-bischofszell-thurgau",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-installations-a-courant-fort-et-a-courant-faible"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -35705,7 +35910,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T01:43:19.775Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-08T13:58:12.290Z"
+      "firstSeenAt": "2026-09-08T13:58:12.290Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellenpartner-ag-bischofszell"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellenpartner-ag-bischofszell"
+        ]
+      }
     },
     {
       "id": "stellenpartner-754b30986dda",
@@ -35996,8 +36209,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-luzern-luzern",
         "it": "installatore-trice-elettrico-a-in-per-stark-e-schwachstrominstallationen-stellenpartner-ag-luzern",
-        "en": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-luzern-luzern",
-        "fr": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-luzern-luzern"
+        "en": "electrical-installer-for-power-and-low-voltage-installations-stellenpartner-ag-luzern-luzern",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-installations-a-courant-fort-et-a-courant-faible-272e10"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -36045,6 +36258,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-luzern-luzern"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-luzern-luzern"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-luzern-luzern"
         ]
       },
       "previousSlugs": [
@@ -36076,7 +36295,7 @@
       "slugByLocale": {
         "it": "elettricista-per-installazioni-ad-alta-e-bassa-tensione-stellenpartner-ag-sarnen",
         "en": "electrician-for-high-and-low-voltage-installations-stellenpartner-ag-sarnen",
-        "de": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-sarnen-obwalden",
+        "de": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellenpartner-ag-sarnen",
         "fr": "electricien-pour-installations-haute-et-basse-tension-stellenpartner-ag-sarnen"
       },
       "company": "Stellenpartner AG",
@@ -36121,7 +36340,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellenpartner-ag-sarnen"
+          "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-sarnen-obwalden"
         ],
         "it": [
           "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-sarnen-obwalden",
@@ -36171,8 +36390,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-stark-und-schwachstrom-kreuzlingen-thurgau-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-stark-e-schwachstrom-stellenpartner-ag-kreuzlingen",
-        "en": "elektroinstallateur-in-fur-stark-und-schwachstrom-kreuzlingen-thurgau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-stark-und-schwachstrom-kreuzlingen-thurgau-stellenpartner-ch"
+        "en": "electrical-installer-fur-stark-und-schwachstrom-stellenpartner-ag-kreuzlingen-thurgau",
+        "fr": "installateur-trice-electricien-ne-fur-stark-und-schwachstrom-stellenpartner-ag-kreuzlingen-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -36220,6 +36439,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-stark-und-schwachstrom-kreuzlingen-thurgau-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-stark-und-schwachstrom-kreuzlingen-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-stark-und-schwachstrom-kreuzlingen-thurgau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
@@ -36251,8 +36476,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-stark-und-schwachstrom-frauenfeld-thurgau-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-stark-e-schwachstrom-stellenpartner-ag-frauenfeld",
-        "en": "elektroinstallateur-in-fur-stark-und-schwachstrom-frauenfeld-thurgau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-stark-und-schwachstrom-frauenfeld-thurgau-stellenpartner-ch"
+        "en": "electrical-installer-fur-stark-und-schwachstrom-stellenpartner-ag-frauenfeld-thurgau",
+        "fr": "installateur-trice-electricien-ne-fur-stark-und-schwachstrom-stellenpartner-ag-frauenfeld-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -36299,6 +36524,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-stark-und-schwachstrom-frauenfeld-thurgau-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-stark-und-schwachstrom-frauenfeld-thurgau-stellenpartner-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-stark-und-schwachstrom-frauenfeld-thurgau-stellenpartner-ch"
         ]
       },
@@ -36416,8 +36647,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-stark-und-schwachstrom-zug-zug-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-stark-e-schwachstrom-stellenpartner-ag-zug",
-        "en": "elektroinstallateur-in-fur-stark-und-schwachstrom-zug-zug-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-stark-und-schwachstrom-zug-zug-stellenpartner-ch"
+        "en": "electrical-installer-for-high-and-low-voltage-systems-stellenpartner-ag-zug-zug",
+        "fr": "installateur-trice-electricien-ne-pour-courant-fort-et-courant-faible-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -36479,11 +36710,13 @@
         ],
         "en": [
           "electrician-for-high-and-low-voltage-stellenpartner-ag-zug-zug",
-          "electrician-for-high-and-low-voltage-stellenpartner-ag-zug"
+          "electrician-for-high-and-low-voltage-stellenpartner-ag-zug",
+          "elektroinstallateur-in-fur-stark-und-schwachstrom-zug-zug-stellenpartner-ch"
         ],
         "fr": [
           "electricien-pour-haute-et-basse-tension-stellenpartner-ag-zug-zug",
-          "electricien-pour-haute-et-basse-tension-stellenpartner-ag-zug"
+          "electricien-pour-haute-et-basse-tension-stellenpartner-ag-zug",
+          "elektroinstallateur-in-fur-stark-und-schwachstrom-zug-zug-stellenpartner-ch"
         ]
       },
       "salaryMin": 78500,
@@ -36597,8 +36830,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-serviceeinsatze-und-installation-baden-aargau-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-serviceeinsatze-e-installation-stellenpartner-ag-baden",
-        "en": "elektroinstallateur-in-fur-serviceeinsatze-und-installation-baden-aargau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-serviceeinsatze-und-installation-baden-aargau-stellenpartner-ch"
+        "en": "electrical-installer-fur-serviceeinsatze-und-installation-stellenpartner-ag-baden-aargau",
+        "fr": "installateur-trice-electricien-ne-fur-serviceeinsatze-und-installation-stellenpartner-ag-baden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -36646,6 +36879,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-serviceeinsatze-und-installation-baden-aargau-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-serviceeinsatze-und-installation-baden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-serviceeinsatze-und-installation-baden-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
@@ -36677,8 +36916,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-serviceeinsatze-baden-aargau-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-serviceeinsatze-stellenpartner-ag-baden",
-        "en": "elektroinstallateur-in-fur-serviceeinsatze-baden-aargau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-serviceeinsatze-baden-aargau-stellenpartner-ch"
+        "en": "electrical-installer-fur-serviceeinsatze-stellenpartner-ag-baden-aargau",
+        "fr": "installateur-trice-electricien-ne-fur-serviceeinsatze-stellenpartner-ag-baden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -36726,6 +36965,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-serviceeinsatze-baden-aargau-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-serviceeinsatze-baden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-serviceeinsatze-baden-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
@@ -36757,8 +37002,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-solaranlagen-luzern-luzern-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-solaranlagen-stellenpartner-ag-luzern",
-        "en": "elektroinstallateur-in-fur-solaranlagen-luzern-luzern-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-solaranlagen-luzern-luzern-stellenpartner-ch"
+        "en": "electrical-installer-fur-solaranlagen-stellenpartner-ag-luzern-luzern",
+        "fr": "installateur-trice-electricien-ne-fur-solaranlagen-stellenpartner-ag-luzern-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -36806,6 +37051,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-solaranlagen-luzern-luzern-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-solaranlagen-luzern-luzern-stellenpartner-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-solaranlagen-luzern-luzern-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
@@ -36837,8 +37088,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-reparaturarbeiten-aarau-aargau-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-service-e-reparaturarbeiten-stellenpartner-ag-aarau",
-        "en": "elektroinstallateur-in-fur-service-und-reparaturarbeiten-aarau-aargau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-service-und-reparaturarbeiten-aarau-aargau-stellenpartner-ch"
+        "en": "electrical-installer-fur-service-und-reparaturarbeiten-stellenpartner-ag-aarau-aargau",
+        "fr": "installateur-trice-electricien-ne-fur-service-und-reparaturarbeiten-stellenpartner-ag-aarau-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -36885,6 +37136,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-service-und-reparaturarbeiten-aarau-aargau-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-reparaturarbeiten-aarau-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-service-und-reparaturarbeiten-aarau-aargau-stellenpartner-ch"
         ]
       },
@@ -37006,8 +37263,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-umbauten-zug-zug-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-service-e-umbauten-stellenpartner-ag-zug",
-        "en": "elektroinstallateur-in-fur-service-und-umbauten-zug-zug-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-service-und-umbauten-zug-zug-stellenpartner-ch"
+        "en": "electrical-installer-fur-service-und-umbauten-stellenpartner-ag-zug-zug",
+        "fr": "installateur-trice-electricien-ne-fur-service-und-umbauten-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -37055,6 +37312,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-service-und-umbauten-zug-zug-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-umbauten-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-service-und-umbauten-zug-zug-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
@@ -37086,8 +37349,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-wartung-zug-zug-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-service-e-wartung-stellenpartner-ag-zug",
-        "en": "elektroinstallateur-in-fur-service-und-wartung-zug-zug-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-service-und-wartung-zug-zug-stellenpartner-ch"
+        "en": "electrical-installer-fur-service-und-wartung-stellenpartner-ag-zug-zug",
+        "fr": "installateur-trice-electricien-ne-fur-service-und-wartung-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -37135,6 +37398,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-service-und-wartung-zug-zug-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-wartung-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-service-und-wartung-zug-zug-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
@@ -37166,8 +37435,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-umbau-baden-aargau-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-service-e-umbau-stellenpartner-ag-baden",
-        "en": "elektroinstallateur-in-fur-service-und-umbau-baden-aargau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-service-und-umbau-baden-aargau-stellenpartner-ch"
+        "en": "electrical-installer-fur-service-und-umbau-stellenpartner-ag-baden-aargau",
+        "fr": "installateur-trice-electricien-ne-fur-service-und-umbau-stellenpartner-ag-baden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -37214,6 +37483,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-service-und-umbau-baden-aargau-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-umbau-baden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-service-und-umbau-baden-aargau-stellenpartner-ch"
         ]
       },
@@ -37331,8 +37606,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-neubauten-winterthur-zurich-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-service-e-neubauten-stellenpartner-ag-winterthur",
-        "en": "elektroinstallateur-in-fur-service-und-neubauten-winterthur-zurich-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-service-und-neubauten-winterthur-zurich-stellenpartner-ch"
+        "en": "electrical-installer-fur-service-und-neubauten-stellenpartner-ag-winterthur-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-service-und-neubauten-stellenpartner-ag-winterthur-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -37379,6 +37654,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-service-und-neubauten-winterthur-zurich-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-neubauten-winterthur-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-service-und-neubauten-winterthur-zurich-stellenpartner-ch"
         ]
       },
@@ -37496,8 +37777,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-reparaturen-und-storungsbehebungen-stellenpartner-ag-romanshorn",
         "it": "installatore-trice-elettrico-a-in-per-reparaturen-e-storungsbehebungen-stellenpartner-ag-romanshorn",
-        "en": "elektroinstallateur-in-fur-reparaturen-und-storungsbehebungen-stellenpartner-ag-romanshorn",
-        "fr": "elektroinstallateur-in-fur-reparaturen-und-storungsbehebungen-stellenpartner-ag-romanshorn"
+        "en": "electrical-installer-fur-reparaturen-und-storungsbehebungen-stellenpartner-ag-romanshorn-thurgau",
+        "fr": "installateur-trice-electricien-ne-fur-reparaturen-und-storungsbehebungen-stellenpartner-ag-romanshorn-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -37548,6 +37829,12 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-reparaturen-und-storungsbehebungen-romanshorn-thurgau"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-reparaturen-und-storungsbehebungen-stellenpartner-ag-romanshorn"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-reparaturen-und-storungsbehebungen-stellenpartner-ag-romanshorn"
         ]
       },
       "previousSlugs": [
@@ -37668,8 +37955,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-neuinstallationen-und-unterhalt-aarau-aargau-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-neuinstallationen-e-unterhalt-stellenpartner-ag-aarau",
-        "en": "elektroinstallateur-in-fur-neuinstallationen-und-unterhalt-aarau-aargau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-neuinstallationen-und-unterhalt-aarau-aargau-stellenpartner-ch"
+        "en": "electrical-installer-fur-neuinstallationen-und-unterhalt-stellenpartner-ag-aarau-aargau",
+        "fr": "installateur-trice-electricien-ne-fur-neuinstallationen-und-unterhalt-stellenpartner-ag-aarau-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -37717,6 +38004,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-neuinstallationen-und-unterhalt-aarau-aargau-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-neuinstallationen-und-unterhalt-aarau-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-neuinstallationen-und-unterhalt-aarau-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
@@ -37748,8 +38041,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-photovoltaik-aarau-aargau-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-photovoltaik-stellenpartner-ag-aarau",
-        "en": "elektroinstallateur-in-fur-photovoltaik-aarau-aargau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-photovoltaik-aarau-aargau-stellenpartner-ch"
+        "en": "electrical-installer-fur-photovoltaik-stellenpartner-ag-aarau-aargau",
+        "fr": "installateur-trice-electricien-ne-fur-photovoltaik-stellenpartner-ag-aarau-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -37796,6 +38089,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-photovoltaik-aarau-aargau-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-photovoltaik-aarau-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-photovoltaik-aarau-aargau-stellenpartner-ch"
         ]
       },
@@ -38093,8 +38392,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-neu-und-umbauten-wil-sg-st-gallen-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-neu-e-umbauten-stellenpartner-ag-wil-sg",
-        "en": "elektroinstallateur-in-fur-neu-und-umbauten-wil-sg-st-gallen-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-neu-und-umbauten-wil-sg-st-gallen-stellenpartner-ch"
+        "en": "electrical-installer-fur-neu-und-umbauten-stellenpartner-ag-wil-sg-st-gallen",
+        "fr": "installateur-trice-electricien-ne-fur-neu-und-umbauten-stellenpartner-ag-wil-sg-st-gallen"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -38141,6 +38440,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-neu-und-umbauten-wil-sg-st-gallen-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-neu-und-umbauten-wil-sg-st-gallen-stellenpartner-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-neu-und-umbauten-wil-sg-st-gallen-stellenpartner-ch"
         ]
       },
@@ -38253,8 +38558,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-moderne-elektrotechnik-zug-zug-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-moderne-elektrotechnik-stellenpartner-ag-zug",
-        "en": "elektroinstallateur-in-fur-moderne-elektrotechnik-zug-zug-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-moderne-elektrotechnik-zug-zug-stellenpartner-ch"
+        "en": "electrical-installer-fur-moderne-elektrotechnik-stellenpartner-ag-zug-zug",
+        "fr": "installateur-trice-electricien-ne-fur-moderne-elektrotechnik-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -38302,6 +38607,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-moderne-elektrotechnik-zug-zug-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-moderne-elektrotechnik-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-moderne-elektrotechnik-zug-zug-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
@@ -38333,7 +38644,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-per-il-montaggio-della-macchina-e-la-risoluzione-dei-problemi-stellenpartner-ag-muri-ag",
         "en": "electrical-installer-for-machine-assembly-and-troubleshooting-stellenpartner-ag-muri-ag-aargau",
-        "de": "elektroinstallateur-in-fur-maschinenmontage-und-storungsbehebung-muri-ag-aargau",
+        "de": "elektroinstallateur-in-fur-maschinenmontage-und-storungsbehebung-stellenpartner-ag-muri-ag",
         "fr": "installateur-electricien-pour-le-montage-de-la-machine-et-le-depannage-stellenpartner-ag-muri-ag-aargau"
       },
       "company": "Stellenpartner AG",
@@ -38378,7 +38689,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-fur-maschinenmontage-und-storungsbehebung-stellenpartner-ag-muri-ag"
+          "elektroinstallateur-in-fur-maschinenmontage-und-storungsbehebung-muri-ag-aargau"
         ],
         "it": [
           "elektroinstallateur-in-fur-maschinenmontage-und-storungsbehebung-muri-ag-aargau",
@@ -38502,8 +38813,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-ladenbau-und-starkstromanlagen-wil-sg-st-gallen-stellenpartner",
         "it": "installatore-trice-elettrico-a-in-per-ladenbau-e-starkstromanlagen-stellenpartner-ag-wil-sg",
-        "en": "elektroinstallateur-in-fur-ladenbau-und-starkstromanlagen-wil-sg-st-gallen-stellenpartner",
-        "fr": "elektroinstallateur-in-fur-ladenbau-und-starkstromanlagen-wil-sg-st-gallen-stellenpartner"
+        "en": "electrical-installer-fur-ladenbau-und-starkstromanlagen-stellenpartner-ag-wil-sg-st-gallen",
+        "fr": "installateur-trice-electricien-ne-fur-ladenbau-und-starkstromanlagen-stellenpartner-ag-wil-sg-st-gallen"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -38551,6 +38862,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-ladenbau-und-starkstromanlagen-wil-sg-st-gallen-stellenpartner"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-ladenbau-und-starkstromanlagen-wil-sg-st-gallen-stellenpartner"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-ladenbau-und-starkstromanlagen-wil-sg-st-gallen-stellenpartner"
         ]
       },
       "previousSlugs": [
@@ -38582,8 +38899,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-glasfaser-und-installationsarbeiten-stellenpartner-ag-frauenfeld",
         "it": "installatore-trice-elettrico-a-in-per-glasfaser-e-installationsarbeiten-stellenpartner-ag-frauenfeld",
-        "en": "elektroinstallateur-in-fur-glasfaser-und-installationsarbeiten-stellenpartner-ag-frauenfeld",
-        "fr": "elektroinstallateur-in-fur-glasfaser-und-installationsarbeiten-stellenpartner-ag-frauenfeld"
+        "en": "electrical-installer-fur-glasfaser-und-installationsarbeiten-stellenpartner-ag-frauenfeld-thurgau",
+        "fr": "installateur-trice-electricien-ne-fur-glasfaser-und-installationsarbeiten-stellenpartner-ag-frauenfeld-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -38646,7 +38963,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T01:43:19.753Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:43:19.753Z"
+      "firstSeenAt": "2026-12-18T01:43:19.753Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "elektroinstallateur-in-fur-glasfaser-und-installationsarbeiten-stellenpartner-ag-frauenfeld"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-glasfaser-und-installationsarbeiten-stellenpartner-ag-frauenfeld"
+        ]
+      }
     },
     {
       "id": "stellenpartner-a1e668619419",
@@ -38654,8 +38979,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-betriebsunterhalt-lenzburg-aargau-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-betriebsunterhalt-stellenpartner-ag-lenzburg",
-        "en": "elektroinstallateur-in-fur-betriebsunterhalt-lenzburg-aargau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-betriebsunterhalt-lenzburg-aargau-stellenpartner-ch"
+        "en": "electrical-installer-fur-betriebsunterhalt-stellenpartner-ag-lenzburg-aargau",
+        "fr": "installateur-trice-electricien-ne-fur-betriebsunterhalt-stellenpartner-ag-lenzburg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -38703,6 +39028,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-betriebsunterhalt-lenzburg-aargau-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-betriebsunterhalt-lenzburg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-betriebsunterhalt-lenzburg-aargau-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
@@ -38734,8 +39065,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-anlagen-und-storungsbehebung-rheinfelden-aargau-stellenpartner",
         "it": "installatore-trice-elettrico-a-in-per-anlagen-e-storungsbehebung-stellenpartner-ag-rheinfelden",
-        "en": "elektroinstallateur-in-fur-anlagen-und-storungsbehebung-rheinfelden-aargau-stellenpartner",
-        "fr": "elektroinstallateur-in-fur-anlagen-und-storungsbehebung-rheinfelden-aargau-stellenpartner"
+        "en": "electrical-installer-fur-anlagen-und-storungsbehebung-stellenpartner-ag-rheinfelden-aargau",
+        "fr": "installateur-trice-electricien-ne-fur-anlagen-und-storungsbehebung-stellenpartner-ag-rheinfelden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -38783,6 +39114,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-anlagen-und-storungsbehebung-rheinfelden-aargau-stellenpartner"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-anlagen-und-storungsbehebung-rheinfelden-aargau-stellenpartner"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-anlagen-und-storungsbehebung-rheinfelden-aargau-stellenpartner"
         ]
       },
       "previousSlugs": [
@@ -38814,8 +39151,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-hilfsarbeiter-in-fur-glasfaserarbeiten-stellenpartner-ag-frauenfeld",
         "it": "installatore-trice-elettrico-a-in-hilfsarbeiter-in-per-glasfaserarbeiten-stellenpartner-ag-frauenfeld",
-        "en": "elektroinstallateur-in-hilfsarbeiter-in-fur-glasfaserarbeiten-stellenpartner-ag-frauenfeld",
-        "fr": "elektroinstallateur-in-hilfsarbeiter-in-fur-glasfaserarbeiten-stellenpartner-ag-frauenfeld"
+        "en": "electrical-installer-hilfsarbeiter-in-fur-glasfaserarbeiten-stellenpartner-ag-frauenfeld-thurgau",
+        "fr": "installateur-trice-electricien-ne-hilfsarbeiter-in-fur-glasfaserarbeiten-stellenpartner-ag-frauenfeld-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -38866,6 +39203,12 @@
         ],
         "de": [
           "elektroinstallateur-in-hilfsarbeiter-in-fur-glasfaserarbeiten-frauenfeld-thurgau"
+        ],
+        "en": [
+          "elektroinstallateur-in-hilfsarbeiter-in-fur-glasfaserarbeiten-stellenpartner-ag-frauenfeld"
+        ],
+        "fr": [
+          "elektroinstallateur-in-hilfsarbeiter-in-fur-glasfaserarbeiten-stellenpartner-ag-frauenfeld"
         ]
       },
       "previousSlugs": [
@@ -38897,7 +39240,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-aziendale-per-un-ottimo-posto-di-lavoro-permanente-stellenpartner-ag-sursee-luzern",
         "en": "electrical-installer-industrial-electrician-for-great-permanent-position-stellenpartner-ag-sursee-luzern",
-        "de": "elektroinstallateur-in-betriebselektriker-in-fur-tolle-dauerstelle-sursee-luzern",
+        "de": "elektroinstallateur-in-betriebselektriker-in-fur-tolle-dauerstelle-stellenpartner-ag-sursee",
         "fr": "installateur-electricien-ne-d-exploitation-pour-un-excellent-poste-permanent-stellenpartner-ag-sursee-luzern"
       },
       "company": "Stellenpartner AG",
@@ -38942,7 +39285,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-betriebselektriker-in-fur-tolle-dauerstelle-stellenpartner-ag-sursee"
+          "elektroinstallateur-in-betriebselektriker-in-fur-tolle-dauerstelle-sursee-luzern"
         ],
         "it": [
           "elektroinstallateur-in-betriebselektriker-in-fur-tolle-dauerstelle-sursee-luzern",
@@ -38986,8 +39329,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-projektleiter-in-mit-fuhrungsverantwortung-stellenpartner-ag-hochdorf",
         "it": "installatore-trice-elettrico-a-in-responsabile-di-progetto-con-fuhrungsverantwortung-stellenpartner-ag-hochdorf",
-        "en": "elektroinstallateur-in-projektleiter-in-mit-fuhrungsverantwortung-stellenpartner-ag-hochdorf",
-        "fr": "elektroinstallateur-in-projektleiter-in-mit-fuhrungsverantwortung-stellenpartner-ag-hochdorf"
+        "en": "electrical-installer-project-manager-mit-fuhrungsverantwortung-stellenpartner-ag-hochdorf-luzern",
+        "fr": "installateur-trice-electricien-ne-chef-de-projet-mit-fuhrungsverantwortung-stellenpartner-ag-hochdorf-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -39050,7 +39393,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T01:43:19.749Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:43:19.749Z"
+      "firstSeenAt": "2026-12-18T01:43:19.749Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "elektroinstallateur-in-projektleiter-in-mit-fuhrungsverantwortung-stellenpartner-ag-hochdorf"
+        ],
+        "fr": [
+          "elektroinstallateur-in-projektleiter-in-mit-fuhrungsverantwortung-stellenpartner-ag-hochdorf"
+        ]
+      }
     },
     {
       "id": "stellenpartner-806c7d77458e",
@@ -39143,8 +39494,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-projektleiter-in-fur-stark-und-schwachstrom-zug-zug-stellenpartner",
         "it": "installatore-trice-elettrico-a-in-responsabile-di-progetto-per-stark-e-schwachstrom-stellenpartner-ag-zug",
-        "en": "elektroinstallateur-in-projektleiter-in-fur-stark-und-schwachstrom-zug-zug-stellenpartner",
-        "fr": "elektroinstallateur-in-projektleiter-in-fur-stark-und-schwachstrom-zug-zug-stellenpartner"
+        "en": "electrical-installer-project-manager-fur-stark-und-schwachstrom-stellenpartner-ag-zug-zug",
+        "fr": "installateur-trice-electricien-ne-chef-de-projet-fur-stark-und-schwachstrom-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -39191,6 +39542,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-projektleiter-in-fur-stark-und-schwachstrom-zug-zug-stellenpartner"
+        ],
+        "en": [
+          "elektroinstallateur-in-projektleiter-in-fur-stark-und-schwachstrom-zug-zug-stellenpartner"
+        ],
+        "fr": [
           "elektroinstallateur-in-projektleiter-in-fur-stark-und-schwachstrom-zug-zug-stellenpartner"
         ]
       },
@@ -40393,12 +40750,12 @@
     },
     {
       "id": "stellenpartner-8f96289b47c6",
-      "slug": "bauarbeiter-in-per-neu-e-umbauten-stellenpartner-ag-winterthur",
+      "slug": "operaio-a-edile-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-winterthur-zurich",
       "slugByLocale": {
         "de": "bauarbeiter-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch",
-        "it": "bauarbeiter-in-per-neu-e-umbauten-stellenpartner-ag-winterthur",
-        "en": "bauarbeiter-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch",
-        "fr": "bauarbeiter-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch"
+        "it": "operaio-a-edile-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-winterthur-zurich",
+        "en": "construction-worker-for-new-builds-and-conversions-stellenpartner-ag-winterthur-zurich",
+        "fr": "ouvrier-ere-du-batiment-pour-constructions-neuves-et-transformations-stellenpartner-ag-winterthur-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -40445,11 +40802,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "bauarbeiter-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch",
+          "bauarbeiter-in-per-neu-e-umbauten-stellenpartner-ag-winterthur"
+        ],
+        "en": [
+          "bauarbeiter-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "bauarbeiter-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "bauarbeiter-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch"
+        "bauarbeiter-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch",
+        "bauarbeiter-in-per-neu-e-umbauten-stellenpartner-ag-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -40470,7 +40835,7 @@
       "validThrough": "2027-03-05T01:43:19.741Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-28T21:34:10.479Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-7c8c80131f29",
@@ -40814,7 +41179,7 @@
       "slugByLocale": {
         "it": "meccatronico-a-automobilistico-a-con-hyundai-o-mitsubishi-stellenpartner-ag-affoltern-am-albis",
         "en": "automotive-mechatronics-technician-with-hyundai-or-mitsubishi-stellenpartner-ag-affoltern-am-albis-zurich",
-        "de": "automobil-mechatroniker-in-mit-hyundai-oder-mitsubishi-affoltern-am-albis-zurich",
+        "de": "automobil-mechatroniker-in-mit-hyundai-oder-mitsubishi-stellenpartner-ag-affoltern-am-albis",
         "fr": "mecatronicien-ne-automobile-chez-hyundai-ou-mitsubishi-stellenpartner-ag-affoltern-am-albis-zurich"
       },
       "company": "Stellenpartner AG",
@@ -40859,7 +41224,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "automobil-mechatroniker-in-mit-hyundai-oder-mitsubishi-stellenpartner-ag-affoltern-am-albis"
+          "automobil-mechatroniker-in-mit-hyundai-oder-mitsubishi-affoltern-am-albis-zurich"
         ],
         "it": [
           "automobil-mechatroniker-in-mit-hyundai-oder-mitsubishi-affoltern-am-albis-zurich",
@@ -40874,8 +41239,7 @@
       },
       "previousSlugs": [
         "automobil-mechatroniker-in-mit-hyundai-oder-mitsubishi-affoltern-am-albis-zurich",
-        "automobil-mechatroniker-in-con-hyundai-o-mitsubishi-stellenpartner-ag-affoltern-am-albis",
-        "automobil-mechatroniker-in-mit-hyundai-oder-mitsubishi-stellenpartner-ag-affoltern-am-albis"
+        "automobil-mechatroniker-in-con-hyundai-o-mitsubishi-stellenpartner-ag-affoltern-am-albis"
       ],
       "firstSeenAt": "2026-11-26T09:40:03.007Z",
       "salaryMin": 73500,
@@ -40990,12 +41354,12 @@
     },
     {
       "id": "stellenpartner-c4da06326ec2",
-      "slug": "automobil-mechatroniker-in-per-reparatur-e-wartung-stellenpartner-ag-luzern",
+      "slug": "meccatronico-a-d-automobili-per-la-riparazione-e-la-manutenzione-stellenpartner-ag-luzern-luzern",
       "slugByLocale": {
         "de": "automobil-mechatroniker-in-fur-reparatur-und-wartung-luzern-luzern-stellenpartner-ch",
-        "it": "automobil-mechatroniker-in-per-reparatur-e-wartung-stellenpartner-ag-luzern",
-        "en": "automobil-mechatroniker-in-fur-reparatur-und-wartung-luzern-luzern-stellenpartner-ch",
-        "fr": "automobil-mechatroniker-in-fur-reparatur-und-wartung-luzern-luzern-stellenpartner-ch"
+        "it": "meccatronico-a-d-automobili-per-la-riparazione-e-la-manutenzione-stellenpartner-ag-luzern-luzern",
+        "en": "automotive-mechatronics-technician-for-repair-and-maintenance-stellenpartner-ag-luzern-luzern",
+        "fr": "mecatronicien-ne-automobile-pour-la-reparation-et-l-entretien-stellenpartner-ag-luzern-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -41042,11 +41406,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "automobil-mechatroniker-in-fur-reparatur-und-wartung-luzern-luzern-stellenpartner-ch",
+          "automobil-mechatroniker-in-per-reparatur-e-wartung-stellenpartner-ag-luzern"
+        ],
+        "en": [
+          "automobil-mechatroniker-in-fur-reparatur-und-wartung-luzern-luzern-stellenpartner-ch"
+        ],
+        "fr": [
           "automobil-mechatroniker-in-fur-reparatur-und-wartung-luzern-luzern-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "automobil-mechatroniker-in-fur-reparatur-und-wartung-luzern-luzern-stellenpartner-ch"
+        "automobil-mechatroniker-in-fur-reparatur-und-wartung-luzern-luzern-stellenpartner-ch",
+        "automobil-mechatroniker-in-per-reparatur-e-wartung-stellenpartner-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -41067,7 +41439,7 @@
       "validThrough": "2027-03-15T01:43:19.738Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T13:58:12.277Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-917e948f0c43",
@@ -41075,7 +41447,7 @@
       "slugByLocale": {
         "it": "meccatronico-a-automobilistico-a-con-diagnosi-dei-guasti-e-riparazione-stellenpartner-ag-pfaffikon-zurich",
         "en": "automotive-mechatronics-technician-with-fault-diagnosis-and-repair-stellenpartner-ag-pfaffikon-zurich",
-        "de": "automobil-mechatroniker-in-mit-fehlerdiagnose-und-reparatur-pfaffikon-zurich",
+        "de": "automobil-mechatroniker-in-mit-fehlerdiagnose-und-reparatur-stellenpartner-ag-pfaffikon",
         "fr": "mecatronicien-ne-automobile-avec-diagnostic-des-pannes-et-reparation-stellenpartner-ag-pfaffikon-zurich"
       },
       "company": "Stellenpartner AG",
@@ -41120,7 +41492,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "automobil-mechatroniker-in-mit-fehlerdiagnose-und-reparatur-stellenpartner-ag-pfaffikon"
+          "automobil-mechatroniker-in-mit-fehlerdiagnose-und-reparatur-pfaffikon-zurich"
         ],
         "it": [
           "automobil-mechatroniker-in-mit-fehlerdiagnose-und-reparatur-pfaffikon-zurich",
@@ -41139,8 +41511,7 @@
         "automobil-mechatroniker-in-mit-fehlerdiagnose-und-reparatur-pfaffikon-zurich",
         "automobil-mechatroniker-in-con-fehlerdiagnose-e-reparatur-stellenpartner-ag-pfaffikon",
         "automotive-mechatronics-technician-with-fault-diagnosis-and-repair-stellenpartner-ag-pfaffikon",
-        "mecatronicien-ne-automobile-avec-diagnostic-des-pannes-et-reparation-stellenpartner-ag-pfaffikon",
-        "automobil-mechatroniker-in-mit-fehlerdiagnose-und-reparatur-stellenpartner-ag-pfaffikon"
+        "mecatronicien-ne-automobile-avec-diagnostic-des-pannes-et-reparation-stellenpartner-ag-pfaffikon"
       ],
       "firstSeenAt": "2026-11-15T00:41:58.308Z",
       "salaryMin": 73500,
@@ -41829,12 +42200,12 @@
     },
     {
       "id": "stellenpartner-243ce173da2b",
-      "slug": "automobil-fachmann-frau-con-moderner-werkstatt-stellenpartner-ag-horgen",
+      "slug": "tecnico-a-automobilistico-a-con-officina-moderna-stellenpartner-ag-horgen-zurich",
       "slugByLocale": {
         "de": "automobil-fachmann-frau-mit-moderner-werkstatt-horgen-zurich-stellenpartner-ch",
-        "it": "automobil-fachmann-frau-con-moderner-werkstatt-stellenpartner-ag-horgen",
-        "en": "automobil-fachmann-frau-mit-moderner-werkstatt-horgen-zurich-stellenpartner-ch",
-        "fr": "automobil-fachmann-frau-mit-moderner-werkstatt-horgen-zurich-stellenpartner-ch"
+        "it": "tecnico-a-automobilistico-a-con-officina-moderna-stellenpartner-ag-horgen-zurich",
+        "en": "automotive-specialist-with-a-modern-workshop-stellenpartner-ag-horgen-zurich",
+        "fr": "mecanicien-ne-automobile-avec-atelier-moderne-stellenpartner-ag-horgen-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -41881,11 +42252,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "automobil-fachmann-frau-mit-moderner-werkstatt-horgen-zurich-stellenpartner-ch",
+          "automobil-fachmann-frau-con-moderner-werkstatt-stellenpartner-ag-horgen"
+        ],
+        "en": [
+          "automobil-fachmann-frau-mit-moderner-werkstatt-horgen-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "automobil-fachmann-frau-mit-moderner-werkstatt-horgen-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
-        "automobil-fachmann-frau-mit-moderner-werkstatt-horgen-zurich-stellenpartner-ch"
+        "automobil-fachmann-frau-mit-moderner-werkstatt-horgen-zurich-stellenpartner-ch",
+        "automobil-fachmann-frau-con-moderner-werkstatt-stellenpartner-ag-horgen"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -41906,7 +42285,7 @@
       "validThrough": "2027-03-02T01:43:19.733Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-14T21:41:44.420Z",
-      "translationHoldSince": "2026-12-18T01:46:07.083Z"
+      "translationHoldReleasedAt": "2026-12-18T09:20:34.684Z"
     },
     {
       "id": "stellenpartner-d2f7b04a769f",
@@ -42102,7 +42481,7 @@
       "slugByLocale": {
         "it": "tecnico-a-automobilistico-a-con-diagnosi-dei-guasti-e-manutenzione-stellenpartner-ag-pfaffikon-zurich",
         "en": "automotive-specialist-with-fault-diagnosis-and-maintenance-stellenpartner-ag-pfaffikon-zurich",
-        "de": "automobil-fachmann-frau-mit-fehlerdiagnose-und-instandhaltung-pfaffikon-zurich",
+        "de": "automobil-fachmann-frau-mit-fehlerdiagnose-und-instandhaltung-stellenpartner-ag-pfaffikon",
         "fr": "mecanicien-ne-automobile-avec-diagnostic-des-pannes-et-maintenance-stellenpartner-ag-pfaffikon-zurich"
       },
       "company": "Stellenpartner AG",
@@ -42147,7 +42526,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "automobil-fachmann-frau-mit-fehlerdiagnose-und-instandhaltung-stellenpartner-ag-pfaffikon"
+          "automobil-fachmann-frau-mit-fehlerdiagnose-und-instandhaltung-pfaffikon-zurich"
         ],
         "it": [
           "automobil-fachmann-frau-mit-fehlerdiagnose-und-instandhaltung-pfaffikon-zurich",
@@ -42168,8 +42547,7 @@
         "automobil-fachmann-frau-con-fehlerdiagnose-e-instandhaltung-stellenpartner-ag-pfaffikon",
         "tecnico-a-automobilistico-a-con-diagnosi-dei-guasti-e-manutenzione-stellenpartner-ag-pfaffikon",
         "automotive-specialist-with-fault-diagnosis-and-maintenance-stellenpartner-ag-pfaffikon",
-        "mecanicien-ne-automobile-avec-diagnostic-des-pannes-et-maintenance-stellenpartner-ag-pfaffikon",
-        "automobil-fachmann-frau-mit-fehlerdiagnose-und-instandhaltung-stellenpartner-ag-pfaffikon"
+        "mecanicien-ne-automobile-avec-diagnostic-des-pannes-et-maintenance-stellenpartner-ag-pfaffikon"
       ],
       "firstSeenAt": "2026-11-15T00:41:58.307Z",
       "salaryMin": 73500,

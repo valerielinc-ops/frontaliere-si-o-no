@@ -1275,8 +1275,8 @@
       "slugByLocale": {
         "de": "fachmann-fachfrau-kommunikation-mit-schwerpunkt-politische-kommunikation-und-social-media",
         "it": "fachmann-fachfrau-kommunikation-con-schwerpunkt-politische-kommunikation-e-social-media-70-80-kanton-solothurn",
-        "en": "fachmann-fachfrau-kommunikation-mit-schwerpunkt-politische-kommunikation-und-social-media",
-        "fr": "fachmann-fachfrau-kommunikation-mit-schwerpunkt-politische-kommunikation-und-social-media"
+        "en": "communications-specialist-with-a-focus-on-political-communications-and-social-media-70-80-kanton-solothurn-solothurn",
+        "fr": "specialiste-en-communication-specialise-e-en-communication-politique-et-medias-sociaux-70-80-kanton-solothurn-solothurn"
       },
       "company": "Kanton Solothurn",
       "companyKey": "kanton-solothurn",
@@ -1325,6 +1325,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachmann-fachfrau-kommunikation-mit-schwerpunkt-politische-kommunikation-und-social-media"
+        ],
+        "en": [
+          "fachmann-fachfrau-kommunikation-mit-schwerpunkt-politische-kommunikation-und-social-media"
+        ],
+        "fr": [
           "fachmann-fachfrau-kommunikation-mit-schwerpunkt-politische-kommunikation-und-social-media"
         ]
       },
@@ -1521,12 +1527,12 @@
     },
     {
       "id": "kanton-solothurn-4fcc4412f0de",
-      "slug": "zivile-r-polizeiliche-r-sachbearbeiter-in-80-100-kanton-solothurn-solothurn",
+      "slug": "addetto-a-civile-di-polizia-80-100-kanton-solothurn-solothurn",
       "slugByLocale": {
         "de": "zivile-r-polizeiliche-r-sachbearbeiter-in-80-100-kanton-solothurn-solothurn",
-        "it": "zivile-r-polizeiliche-r-sachbearbeiter-in-80-100-kanton-solothurn-solothurn",
-        "en": "zivile-r-polizeiliche-r-sachbearbeiter-in-80-100-kanton-solothurn-solothurn",
-        "fr": "zivile-r-polizeiliche-r-sachbearbeiter-in-80-100-kanton-solothurn-solothurn"
+        "it": "addetto-a-civile-di-polizia-80-100-kanton-solothurn-solothurn",
+        "en": "civilian-police-administrative-officer-80-100-kanton-solothurn-solothurn",
+        "fr": "collaborateur-trice-civil-e-charge-e-des-taches-policieres-80-100-kanton-solothurn-solothurn"
       },
       "company": "Kanton Solothurn",
       "companyKey": "kanton-solothurn",
@@ -1589,7 +1595,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:11:03.564Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:11:03.564Z"
+      "firstSeenAt": "2026-12-17T21:11:03.564Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zivile-r-polizeiliche-r-sachbearbeiter-in-80-100-kanton-solothurn-solothurn"
+        ],
+        "en": [
+          "zivile-r-polizeiliche-r-sachbearbeiter-in-80-100-kanton-solothurn-solothurn"
+        ],
+        "fr": [
+          "zivile-r-polizeiliche-r-sachbearbeiter-in-80-100-kanton-solothurn-solothurn"
+        ]
+      }
     },
     {
       "id": "kanton-solothurn-83c9a3577b1e",
@@ -1597,8 +1614,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-stabsadministration-50-kanton-solothurn-solothurn",
         "it": "collaboratore-trice-in-stabsadministration-50-kanton-solothurn",
-        "en": "mitarbeiter-in-stabsadministration-50-kanton-solothurn-solothurn",
-        "fr": "mitarbeiter-in-stabsadministration-50-kanton-solothurn-solothurn"
+        "en": "staff-administration-assistant-50-kanton-solothurn-solothurn",
+        "fr": "collaborateur-trice-administratif-ve-d-etat-major-50-kanton-solothurn-solothurn"
       },
       "company": "Kanton Solothurn",
       "companyKey": "kanton-solothurn",
@@ -1648,6 +1665,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-stabsadministration-50-kanton-solothurn-solothurn"
+        ],
+        "en": [
+          "mitarbeiter-in-stabsadministration-50-kanton-solothurn-solothurn"
+        ],
+        "fr": [
+          "mitarbeiter-in-stabsadministration-50-kanton-solothurn-solothurn"
         ]
       },
       "previousSlugs": [
@@ -1673,12 +1696,12 @@
     },
     {
       "id": "kanton-solothurn-a2e8ac5345e5",
-      "slug": "sachbearbeiter-in-einleitungsverfahren-50-60-kanton-solothurn-solothurn",
+      "slug": "addetto-a-amministrativo-a-alle-procedure-di-avvio-50-60-kanton-solothurn-solothurn",
       "slugByLocale": {
         "de": "sachbearbeiter-in-einleitungsverfahren-50-60-kanton-solothurn-solothurn",
-        "it": "sachbearbeiter-in-einleitungsverfahren-50-60-kanton-solothurn-solothurn",
-        "en": "sachbearbeiter-in-einleitungsverfahren-50-60-kanton-solothurn-solothurn",
-        "fr": "sachbearbeiter-in-einleitungsverfahren-50-60-kanton-solothurn-solothurn"
+        "it": "addetto-a-amministrativo-a-alle-procedure-di-avvio-50-60-kanton-solothurn-solothurn",
+        "en": "administrative-officer-initiation-proceedings-50-60-kanton-solothurn-solothurn",
+        "fr": "collaborateur-trice-charge-e-de-la-procedure-d-ouverture-50-60-kanton-solothurn-solothurn"
       },
       "company": "Kanton Solothurn",
       "companyKey": "kanton-solothurn",
@@ -1741,16 +1764,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:11:02.966Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:11:02.966Z"
+      "firstSeenAt": "2026-12-17T21:11:02.966Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-einleitungsverfahren-50-60-kanton-solothurn-solothurn"
+        ],
+        "en": [
+          "sachbearbeiter-in-einleitungsverfahren-50-60-kanton-solothurn-solothurn"
+        ],
+        "fr": [
+          "sachbearbeiter-in-einleitungsverfahren-50-60-kanton-solothurn-solothurn"
+        ]
+      }
     },
     {
       "id": "kanton-solothurn-38932fd2fb54",
-      "slug": "sachbearbeiter-in-strafabteilung-50-70-kanton-solothurn-olten",
+      "slug": "addetto-a-amministrativo-a-alla-sezione-penale-50-70-kanton-solothurn-olten",
       "slugByLocale": {
         "de": "sachbearbeiter-in-strafabteilung-50-70-kanton-solothurn-olten",
-        "it": "sachbearbeiter-in-strafabteilung-50-70-kanton-solothurn-olten",
-        "en": "sachbearbeiter-in-strafabteilung-50-70-kanton-solothurn-olten",
-        "fr": "sachbearbeiter-in-strafabteilung-50-70-kanton-solothurn-olten"
+        "it": "addetto-a-amministrativo-a-alla-sezione-penale-50-70-kanton-solothurn-olten",
+        "en": "criminal-division-administrative-officer-50-70-kanton-solothurn-olten",
+        "fr": "employe-e-administratif-ve-du-service-penal-50-70-kanton-solothurn-olten"
       },
       "company": "Kanton Solothurn",
       "companyKey": "kanton-solothurn",
@@ -1813,7 +1847,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:11:02.593Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:11:02.593Z"
+      "firstSeenAt": "2026-12-17T21:11:02.593Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-strafabteilung-50-70-kanton-solothurn-olten"
+        ],
+        "en": [
+          "sachbearbeiter-in-strafabteilung-50-70-kanton-solothurn-olten"
+        ],
+        "fr": [
+          "sachbearbeiter-in-strafabteilung-50-70-kanton-solothurn-olten"
+        ]
+      }
     },
     {
       "id": "kanton-solothurn-9b2021d13a75",
@@ -1821,8 +1866,8 @@
       "slugByLocale": {
         "de": "fachexperte-fachexpertin-sozialhilfe-und-kesb-aufsicht-70-80-kanton-solothurn-solothurn",
         "it": "fachexperte-fachexpertin-sozialhilfe-e-kesb-aufsicht-70-80-kanton-solothurn",
-        "en": "fachexperte-fachexpertin-sozialhilfe-und-kesb-aufsicht-70-80-kanton-solothurn-solothurn",
-        "fr": "fachexperte-fachexpertin-sozialhilfe-und-kesb-aufsicht-70-80-kanton-solothurn-solothurn"
+        "en": "subject-matter-expert-in-social-assistance-and-kesb-oversight-70-80-kanton-solothurn-solothurn",
+        "fr": "expert-experte-en-aide-sociale-et-surveillance-de-l-apea-70-80-kanton-solothurn-solothurn"
       },
       "company": "Kanton Solothurn",
       "companyKey": "kanton-solothurn",
@@ -1872,6 +1917,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachexperte-fachexpertin-sozialhilfe-und-kesb-aufsicht-70-80-kanton-solothurn-solothurn"
+        ],
+        "en": [
+          "fachexperte-fachexpertin-sozialhilfe-und-kesb-aufsicht-70-80-kanton-solothurn-solothurn"
+        ],
+        "fr": [
+          "fachexperte-fachexpertin-sozialhilfe-und-kesb-aufsicht-70-80-kanton-solothurn-solothurn"
         ]
       },
       "previousSlugs": [
@@ -1901,8 +1952,8 @@
       "slugByLocale": {
         "de": "fachexperte-fachexpertin-gesundheitsforderung-und-pravention-80-kanton-solothurn-solothurn",
         "it": "fachexperte-fachexpertin-gesundheitsforderung-e-pravention-80-kanton-solothurn",
-        "en": "fachexperte-fachexpertin-gesundheitsforderung-und-pravention-80-kanton-solothurn-solothurn",
-        "fr": "fachexperte-fachexpertin-gesundheitsforderung-und-pravention-80-kanton-solothurn-solothurn"
+        "en": "subject-matter-expert-in-health-promotion-and-prevention-80-kanton-solothurn-solothurn",
+        "fr": "expert-experte-en-promotion-de-la-sante-et-prevention-80-kanton-solothurn-solothurn"
       },
       "company": "Kanton Solothurn",
       "companyKey": "kanton-solothurn",
@@ -1952,6 +2003,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachexperte-fachexpertin-gesundheitsforderung-und-pravention-80-kanton-solothurn-solothurn"
+        ],
+        "en": [
+          "fachexperte-fachexpertin-gesundheitsforderung-und-pravention-80-kanton-solothurn-solothurn"
+        ],
+        "fr": [
+          "fachexperte-fachexpertin-gesundheitsforderung-und-pravention-80-kanton-solothurn-solothurn"
         ]
       },
       "previousSlugs": [
@@ -1977,12 +2034,12 @@
     },
     {
       "id": "kanton-solothurn-809cb031a64a",
-      "slug": "raumpfleger-in-15-17-kanton-solothurn-solothurn",
+      "slug": "addetto-a-alle-pulizie-15-17-kanton-solothurn-solothurn",
       "slugByLocale": {
         "de": "raumpfleger-in-15-17-kanton-solothurn-solothurn",
-        "it": "raumpfleger-in-15-17-kanton-solothurn-solothurn",
-        "en": "raumpfleger-in-15-17-kanton-solothurn-solothurn",
-        "fr": "raumpfleger-in-15-17-kanton-solothurn-solothurn"
+        "it": "addetto-a-alle-pulizie-15-17-kanton-solothurn-solothurn",
+        "en": "cleaner-15-17-kanton-solothurn-solothurn",
+        "fr": "agent-agente-d-entretien-15-17-kanton-solothurn-solothurn"
       },
       "company": "Kanton Solothurn",
       "companyKey": "kanton-solothurn",
@@ -2045,16 +2102,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:11:01.630Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:11:01.630Z"
+      "firstSeenAt": "2026-12-17T21:11:01.630Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "raumpfleger-in-15-17-kanton-solothurn-solothurn"
+        ],
+        "en": [
+          "raumpfleger-in-15-17-kanton-solothurn-solothurn"
+        ],
+        "fr": [
+          "raumpfleger-in-15-17-kanton-solothurn-solothurn"
+        ]
+      }
     },
     {
       "id": "kanton-solothurn-bda6ed8c4652",
-      "slug": "gerichtsschreiber-in-zivilabteilung-60-kanton-solothurn-olten",
+      "slug": "cancelliere-a-sezione-civile-60-kanton-solothurn-olten",
       "slugByLocale": {
         "de": "gerichtsschreiber-in-zivilabteilung-60-kanton-solothurn-olten",
-        "it": "gerichtsschreiber-in-zivilabteilung-60-kanton-solothurn-olten",
-        "en": "gerichtsschreiber-in-zivilabteilung-60-kanton-solothurn-olten",
-        "fr": "gerichtsschreiber-in-zivilabteilung-60-kanton-solothurn-olten"
+        "it": "cancelliere-a-sezione-civile-60-kanton-solothurn-olten",
+        "en": "civil-division-court-clerk-60-kanton-solothurn-olten",
+        "fr": "greffier-ere-departement-civil-60-kanton-solothurn-olten"
       },
       "company": "Kanton Solothurn",
       "companyKey": "kanton-solothurn",
@@ -2117,16 +2185,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:11:01.328Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:11:01.328Z"
+      "firstSeenAt": "2026-12-17T21:11:01.328Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gerichtsschreiber-in-zivilabteilung-60-kanton-solothurn-olten"
+        ],
+        "en": [
+          "gerichtsschreiber-in-zivilabteilung-60-kanton-solothurn-olten"
+        ],
+        "fr": [
+          "gerichtsschreiber-in-zivilabteilung-60-kanton-solothurn-olten"
+        ]
+      }
     },
     {
       "id": "kanton-solothurn-63d52c3fc524",
-      "slug": "sachbearbeiter-in-zivilabteilung-60-100-kanton-solothurn-olten",
+      "slug": "addetto-a-amministrativo-a-sezione-civile-60-100-kanton-solothurn-olten",
       "slugByLocale": {
         "de": "sachbearbeiter-in-zivilabteilung-60-100-kanton-solothurn-olten",
-        "it": "sachbearbeiter-in-zivilabteilung-60-100-kanton-solothurn-olten",
-        "en": "sachbearbeiter-in-zivilabteilung-60-100-kanton-solothurn-olten",
-        "fr": "sachbearbeiter-in-zivilabteilung-60-100-kanton-solothurn-olten"
+        "it": "addetto-a-amministrativo-a-sezione-civile-60-100-kanton-solothurn-olten",
+        "en": "civil-division-administrative-officer-60-100-kanton-solothurn-olten",
+        "fr": "employe-e-administratif-ive-departement-civil-60-100-kanton-solothurn-olten"
       },
       "company": "Kanton Solothurn",
       "companyKey": "kanton-solothurn",
@@ -2189,14 +2268,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:11:01.019Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:11:01.019Z"
+      "firstSeenAt": "2026-12-17T21:11:01.019Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-zivilabteilung-60-100-kanton-solothurn-olten"
+        ],
+        "en": [
+          "sachbearbeiter-in-zivilabteilung-60-100-kanton-solothurn-olten"
+        ],
+        "fr": [
+          "sachbearbeiter-in-zivilabteilung-60-100-kanton-solothurn-olten"
+        ]
+      }
     },
     {
       "id": "kanton-solothurn-d64287c53515",
-      "slug": "sachbearbeiter-in-100-kanton-solothurn-solothurn",
+      "slug": "impiegata-o-amministrativo-a-100-kanton-solothurn-solothurn",
       "slugByLocale": {
         "de": "sachbearbeiter-in-100-kanton-solothurn-solothurn",
-        "it": "sachbearbeiter-in-100-kanton-solothurn-solothurn",
+        "it": "impiegata-o-amministrativo-a-100-kanton-solothurn-solothurn",
         "en": "sachbearbeiter-in-100-kanton-solothurn-solothurn",
         "fr": "sachbearbeiter-in-100-kanton-solothurn-solothurn"
       },
@@ -2261,7 +2351,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:11:00.696Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-30T21:27:55.557Z"
+      "firstSeenAt": "2026-10-30T21:27:55.557Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-100-kanton-solothurn-solothurn"
+        ]
+      }
     },
     {
       "id": "kanton-solothurn-4e2f344c57d2",
@@ -2269,8 +2364,8 @@
       "slugByLocale": {
         "de": "leiter-in-projektmanagement-kreis-i-80-100-kanton-solothurn-solothurn",
         "it": "responsabile-projektmanagement-kreis-i-80-100-kanton-solothurn",
-        "en": "leiter-in-projektmanagement-kreis-i-80-100-kanton-solothurn-solothurn",
-        "fr": "leiter-in-projektmanagement-kreis-i-80-100-kanton-solothurn-solothurn"
+        "en": "head-of-project-management-district-i-80-100-kanton-solothurn-solothurn",
+        "fr": "responsable-de-la-gestion-de-projets-cercle-i-80-100-kanton-solothurn-solothurn"
       },
       "company": "Kanton Solothurn",
       "companyKey": "kanton-solothurn",
@@ -2319,6 +2414,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-projektmanagement-kreis-i-80-100-kanton-solothurn-solothurn"
+        ],
+        "en": [
+          "leiter-in-projektmanagement-kreis-i-80-100-kanton-solothurn-solothurn"
+        ],
+        "fr": [
           "leiter-in-projektmanagement-kreis-i-80-100-kanton-solothurn-solothurn"
         ]
       },
@@ -2510,12 +2611,12 @@
     },
     {
       "id": "kanton-solothurn-81304f9a3c05",
-      "slug": "logopade-in-50-100-kanton-solothurn-olten",
+      "slug": "logopedista-50-100-kanton-solothurn-olten",
       "slugByLocale": {
         "de": "logopade-in-50-100-kanton-solothurn-olten",
-        "it": "logopade-in-50-100-kanton-solothurn-olten",
-        "en": "logopade-in-50-100-kanton-solothurn-olten",
-        "fr": "logopade-in-50-100-kanton-solothurn-olten"
+        "it": "logopedista-50-100-kanton-solothurn-olten",
+        "en": "speech-therapist-50-100-kanton-solothurn-olten",
+        "fr": "orthophoniste-50-100-kanton-solothurn-olten"
       },
       "company": "Kanton Solothurn",
       "companyKey": "kanton-solothurn",
@@ -2578,7 +2679,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:10:59.357Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-01T07:29:40.872Z"
+      "firstSeenAt": "2026-09-01T07:29:40.872Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "logopade-in-50-100-kanton-solothurn-olten"
+        ],
+        "en": [
+          "logopade-in-50-100-kanton-solothurn-olten"
+        ],
+        "fr": [
+          "logopade-in-50-100-kanton-solothurn-olten"
+        ]
+      }
     },
     {
       "id": "kanton-solothurn-7cc7998a6a40",

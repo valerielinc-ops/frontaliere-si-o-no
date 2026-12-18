@@ -2665,11 +2665,11 @@
     },
     {
       "id": "swissquote-2430776e08e6",
-      "slug": "credit-collateral-operations-swissquote-gland",
+      "slug": "operazioni-di-credito-e-garanzia-swissquote-gland",
       "slugByLocale": {
         "en": "credit-collateral-operations-swissquote-gland",
-        "it": "credit-collateral-operations-swissquote-gland",
-        "de": "credit-collateral-operations-swissquote-gland",
+        "it": "operazioni-di-credito-e-garanzia-swissquote-gland",
+        "de": "kredit-und-sicherheitsoperationen-swissquote-gland",
         "fr": "credit-collateral-operations-swissquote-gland"
       },
       "company": "Swissquote",
@@ -2734,7 +2734,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T21:57:56.574Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:57:56.574Z"
+      "firstSeenAt": "2026-12-17T21:57:56.574Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "credit-collateral-operations-swissquote-gland"
+        ],
+        "de": [
+          "credit-collateral-operations-swissquote-gland"
+        ]
+      }
     },
     {
       "id": "swissquote-7b5754b00279",
@@ -2743,7 +2751,7 @@
         "en": "t24-core-banking-team-manager-swissquote-gland",
         "it": "t24-core-banking-team-manager-swissquote-gland",
         "de": "t24-core-banking-team-manager-swissquote-gland",
-        "fr": "t24-core-banking-team-manager-swissquote-gland"
+        "fr": "responsable-de-l-equipe-banque-centrale-t24-swissquote-gland"
       },
       "company": "Swissquote",
       "companyKey": "swissquote",
@@ -2807,7 +2815,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T21:57:56.514Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:57:56.514Z"
+      "firstSeenAt": "2026-12-17T21:57:56.514Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "t24-core-banking-team-manager-swissquote-gland"
+        ]
+      }
     }
   ]
 }

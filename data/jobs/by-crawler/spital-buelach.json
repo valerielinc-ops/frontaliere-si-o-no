@@ -3490,10 +3490,10 @@
     },
     {
       "id": "spital-buelach-b30b6c405982",
-      "slug": "dipl-pflegefachperson-altersmedizin-spital-buelach-bulach",
+      "slug": "infermiere-a-diplomato-a-in-geriatria-spital-bulach-bulach",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-altersmedizin-spital-buelach-bulach",
-        "it": "dipl-pflegefachperson-altersmedizin-spital-buelach-bulach",
+        "it": "infermiere-a-diplomato-a-in-geriatria-spital-bulach-bulach",
         "en": "dipl-pflegefachperson-altersmedizin-spital-buelach-bulach",
         "fr": "dipl-pflegefachperson-altersmedizin-spital-buelach-bulach"
       },
@@ -3558,14 +3558,19 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:44:32.170Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-08T13:52:08.681Z"
+      "firstSeenAt": "2026-09-08T13:52:08.681Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-altersmedizin-spital-buelach-bulach"
+        ]
+      }
     },
     {
       "id": "spital-buelach-01b1a8558169",
-      "slug": "sachbearbeiter-in-debitoren-kreditoren-spital-buelach-bulach",
+      "slug": "addetto-a-alla-contabilita-clienti-fornitori-spital-bulach-bulach",
       "slugByLocale": {
         "de": "sachbearbeiter-in-debitoren-kreditoren-spital-buelach-bulach",
-        "it": "sachbearbeiter-in-debitoren-kreditoren-spital-buelach-bulach",
+        "it": "addetto-a-alla-contabilita-clienti-fornitori-spital-bulach-bulach",
         "en": "sachbearbeiter-in-debitoren-kreditoren-spital-buelach-bulach",
         "fr": "sachbearbeiter-in-debitoren-kreditoren-spital-buelach-bulach"
       },
@@ -3630,7 +3635,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:44:32.153Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-24T14:54:04.381Z"
+      "firstSeenAt": "2026-09-24T14:54:04.381Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-debitoren-kreditoren-spital-buelach-bulach"
+        ]
+      }
     },
     {
       "id": "spital-buelach-34d8a19764b3",
@@ -3942,9 +3952,9 @@
     },
     {
       "id": "spital-buelach-3b5a249e4d67",
-      "slug": "stazione-privata-specializzata-spital-bulach-bulach-b89651c6bf",
+      "slug": "stazione-privata-specializzata-spital-bulach-bulach",
       "slugByLocale": {
-        "it": "stazione-privata-specializzata-spital-bulach-bulach-b89651c6bf",
+        "it": "stazione-privata-specializzata-spital-bulach-bulach",
         "en": "specialist-health-private-station-spital-bulach-bulach-0f5aa4",
         "de": "fachperson-gesundheit-privatstation-spital-buelach-bulach",
         "fr": "station-privee-specialisee-en-sante-spital-bulach-bulach-0f5aa4"
@@ -3995,13 +4005,13 @@
       "previousSlugs": [
         "fachperson-gesundheit-privatstation-spital-buelach-bulach-2",
         "fachperson-gesundheit-privatstation-spital-buelach-bulach",
-        "stazione-privata-specializzata-spital-bulach-bulach"
+        "stazione-privata-specializzata-spital-bulach-bulach-b89651c6bf"
       ],
       "previousSlugsByLocale": {
         "it": [
           "fachperson-gesundheit-privatstation-spital-buelach-bulach-2",
           "fachperson-gesundheit-privatstation-spital-buelach-bulach",
-          "stazione-privata-specializzata-spital-bulach-bulach"
+          "stazione-privata-specializzata-spital-bulach-bulach-b89651c6bf"
         ],
         "en": [
           "fachperson-gesundheit-privatstation-spital-buelach-bulach-2"
@@ -4113,9 +4123,9 @@
     },
     {
       "id": "spital-buelach-c5f7dc9743ad",
-      "slug": "istruzione-manager-r-spital-bulach-bulach-81e1ef63b5",
+      "slug": "istruzione-manager-r-spital-bulach-bulach",
       "slugByLocale": {
-        "it": "istruzione-manager-r-spital-bulach-bulach-81e1ef63b5",
+        "it": "istruzione-manager-r-spital-bulach-bulach",
         "en": "education-managers-r-spital-bulach-bulach",
         "de": "bildungsverantwortliche-r-spital-buelach-bulach",
         "fr": "directeurs-de-l-education-r-spital-bulach-bulach"
@@ -4165,13 +4175,13 @@
       "previousSlugs": [
         "bildungsverantwortliche-r-spital-buelach-bulach",
         "bildungsverantwortliche-r-spital-bulach-bulach",
-        "istruzione-manager-r-spital-bulach-bulach"
+        "istruzione-manager-r-spital-bulach-bulach-81e1ef63b5"
       ],
       "previousSlugsByLocale": {
         "it": [
           "bildungsverantwortliche-r-spital-buelach-bulach",
           "bildungsverantwortliche-r-spital-bulach-bulach",
-          "istruzione-manager-r-spital-bulach-bulach"
+          "istruzione-manager-r-spital-bulach-bulach-81e1ef63b5"
         ],
         "en": [
           "bildungsverantwortliche-r-spital-bulach-bulach"
@@ -4205,9 +4215,9 @@
     },
     {
       "id": "spital-buelach-a347b17bdb52",
-      "slug": "soccorritore-trice-diplomato-a-sss-spital-bulach-bulach-da6dd2c80d",
+      "slug": "soccorritore-trice-diplomato-a-sss-spital-bulach-bulach",
       "slugByLocale": {
-        "it": "soccorritore-trice-diplomato-a-sss-spital-bulach-bulach-da6dd2c80d",
+        "it": "soccorritore-trice-diplomato-a-sss-spital-bulach-bulach",
         "en": "certified-paramedic-hf-spital-bulach-bulach",
         "de": "dipl-rettungssanitater-in-hf-spital-buelach-bulach",
         "fr": "ambulancier-ere-diplome-e-es-spital-bulach-bulach"
@@ -4264,7 +4274,7 @@
         "dipl-paramedics-in-hf-spital-bulach-bulach",
         "dipl-rettungssanitater-in-hf-spital-buelach-bulach-a6a76499",
         "dipl-paramedicaux-en-hf-spital-bulach-bulach",
-        "soccorritore-trice-diplomato-a-sss-spital-bulach-bulach"
+        "soccorritore-trice-diplomato-a-sss-spital-bulach-bulach-da6dd2c80d"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4277,7 +4287,7 @@
           "dipl-paramedics-in-hf-spital-bulach-bulach",
           "dipl-rettungssanitater-in-hf-spital-buelach-bulach-a6a76499",
           "dipl-paramedicaux-en-hf-spital-bulach-bulach",
-          "soccorritore-trice-diplomato-a-sss-spital-bulach-bulach"
+          "soccorritore-trice-diplomato-a-sss-spital-bulach-bulach-da6dd2c80d"
         ],
         "de": [
           "dipl-rettungssanitater-in-hf-spital-buelach-bulach-14b5fb08"

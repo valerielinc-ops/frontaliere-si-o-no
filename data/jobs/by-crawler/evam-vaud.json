@@ -478,12 +478,12 @@
     },
     {
       "id": "evam-vaud-8571032",
-      "slug": "responsable-de-foyers-100-cdi-evam-vaud-ch",
+      "slug": "responsabile-di-strutture-residenziali-100-contratto-a-tempo-indeterminato-evam-yverdon-les-bains",
       "slugByLocale": {
         "fr": "responsable-de-foyers-100-cdi-evam-vaud-ch",
-        "it": "responsable-de-foyers-100-cdi-evam-vaud-ch",
-        "en": "responsable-de-foyers-100-cdi-evam-vaud-ch",
-        "de": "responsable-de-foyers-100-cdi-evam-vaud-ch"
+        "it": "responsabile-di-strutture-residenziali-100-contratto-a-tempo-indeterminato-evam-yverdon-les-bains",
+        "en": "head-of-residential-homes-100-permanent-contract-evam-yverdon-les-bains",
+        "de": "verantwortliche-r-fur-wohnheime-100-unbefristete-festanstellung-evam-yverdon-les-bains"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -543,7 +543,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T02:24:55.130Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-19T21:35:12.462Z"
+      "firstSeenAt": "2026-10-19T21:35:12.462Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-foyers-100-cdi-evam-vaud-ch"
+        ],
+        "en": [
+          "responsable-de-foyers-100-cdi-evam-vaud-ch"
+        ],
+        "de": [
+          "responsable-de-foyers-100-cdi-evam-vaud-ch"
+        ]
+      }
     },
     {
       "id": "evam-vaud-8634438",
@@ -899,7 +910,7 @@
         "it": "allenatore-da-cucina-80-csd-evam-savigny",
         "en": "kitchen-trainer-80-csd-evam-savigny",
         "de": "kuchentrainer-80-csd-evam-savigny",
-        "fr": "formateur-trice-cuisine-80-cdd-evam-vaud-ch"
+        "fr": "formateur-trice-cuisine-80-cdd-evam-savigny"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -943,7 +954,7 @@
       "hiringOrganizationName": "EVAM",
       "previousSlugsByLocale": {
         "fr": [
-          "formateur-trice-cuisine-80-cdd-evam-savigny"
+          "formateur-trice-cuisine-80-cdd-evam-vaud-ch"
         ],
         "it": [
           "formateur-trice-cuisine-80-cdd-evam-vaud-ch"
@@ -956,8 +967,7 @@
         ]
       },
       "previousSlugs": [
-        "formateur-trice-cuisine-80-cdd-evam-vaud-ch",
-        "formateur-trice-cuisine-80-cdd-evam-savigny"
+        "formateur-trice-cuisine-80-cdd-evam-vaud-ch"
       ],
       "firstSeenAt": "2026-12-03T09:24:33.797Z",
       "salaryMin": 40800,

@@ -945,12 +945,12 @@
     },
     {
       "id": "spitex-ch-9d6b2f38ccd3",
-      "slug": "studium-dipl-pflegefachperson-hf-in-betriebsanstellung-fokus-p-k-spitex-ch-thun",
+      "slug": "formazione-per-infermiere-a-diplomato-a-sss-con-impiego-in-azienda-focus-p-k-spitex-region-thun-ag-thun",
       "slugByLocale": {
         "de": "studium-dipl-pflegefachperson-hf-in-betriebsanstellung-fokus-p-k-spitex-ch-thun",
-        "it": "studium-dipl-pflegefachperson-hf-in-betriebsanstellung-fokus-p-k-spitex-ch-thun",
-        "en": "studium-dipl-pflegefachperson-hf-in-betriebsanstellung-fokus-p-k-spitex-ch-thun",
-        "fr": "studium-dipl-pflegefachperson-hf-in-betriebsanstellung-fokus-p-k-spitex-ch-thun"
+        "it": "formazione-per-infermiere-a-diplomato-a-sss-con-impiego-in-azienda-focus-p-k-spitex-region-thun-ag-thun",
+        "en": "studies-to-become-a-qualified-nursing-professional-hf-while-employed-focus-p-k-spitex-region-thun-ag-thun",
+        "fr": "etudes-d-infirmier-ere-diplome-e-es-en-emploi-orientation-p-k-spitex-region-thun-ag-thun"
       },
       "company": "SPITEX Region Thun AG",
       "companyKey": "spitex-ch",
@@ -1013,7 +1013,18 @@
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-10-22T21:15:16.782Z"
+      "firstSeenAt": "2026-10-22T21:15:16.782Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "studium-dipl-pflegefachperson-hf-in-betriebsanstellung-fokus-p-k-spitex-ch-thun"
+        ],
+        "en": [
+          "studium-dipl-pflegefachperson-hf-in-betriebsanstellung-fokus-p-k-spitex-ch-thun"
+        ],
+        "fr": [
+          "studium-dipl-pflegefachperson-hf-in-betriebsanstellung-fokus-p-k-spitex-ch-thun"
+        ]
+      }
     },
     {
       "id": "spitex-ch-34266af6db48",
@@ -1021,8 +1032,8 @@
       "slugByLocale": {
         "de": "lehrstelle-fage-efz-in-zusammenarbeit-mit-solina-ziegelei-spitex-ch-thun",
         "it": "apprendistato-fage-cfc-in-zusammenarbeit-con-solina-ziegelei-spitex-region-thun-ag-thun",
-        "en": "lehrstelle-fage-efz-in-zusammenarbeit-mit-solina-ziegelei-spitex-ch-thun",
-        "fr": "lehrstelle-fage-efz-in-zusammenarbeit-mit-solina-ziegelei-spitex-ch-thun"
+        "en": "healthcare-assistant-efz-apprenticeship-in-collaboration-with-solina-ziegelei-spitex-region-thun-ag-thun",
+        "fr": "apprentissage-d-assistant-e-en-soins-et-sante-communautaire-cfc-en-collaboration-avec-solina-ziegelei-spitex-region-thun"
       },
       "company": "SPITEX Region Thun AG",
       "companyKey": "spitex-ch",
@@ -1071,6 +1082,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-fage-efz-in-zusammenarbeit-mit-solina-ziegelei-spitex-ch-thun"
+        ],
+        "en": [
+          "lehrstelle-fage-efz-in-zusammenarbeit-mit-solina-ziegelei-spitex-ch-thun"
+        ],
+        "fr": [
           "lehrstelle-fage-efz-in-zusammenarbeit-mit-solina-ziegelei-spitex-ch-thun"
         ]
       },

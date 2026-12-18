@@ -11093,12 +11093,12 @@
     },
     {
       "id": "raiffeisen-0d5f2f676845",
-      "slug": "previdenza-e-pensionsberater-m-w-d-raiffeisen-langenthal",
+      "slug": "consulente-per-pensioni-e-pensioni-m-f-d-raiffeisen-langenthal",
       "slugByLocale": {
         "de": "vorsorge-und-pensionsberater-w-m-d-raiffeisen-langenthal",
-        "it": "previdenza-e-pensionsberater-m-w-d-raiffeisen-langenthal",
-        "en": "vorsorge-und-pensionsberater-w-m-d-raiffeisen-langenthal",
-        "fr": "vorsorge-und-pensionsberater-w-m-d-raiffeisen-langenthal"
+        "it": "consulente-per-pensioni-e-pensioni-m-f-d-raiffeisen-langenthal",
+        "en": "pension-and-retirement-advisor-m-f-d-raiffeisen-langenthal",
+        "fr": "conseiller-en-retraite-et-h-f-d-raiffeisen-langenthal"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11147,11 +11147,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "vorsorge-und-pensionsberater-w-m-d-raiffeisen-langenthal",
+          "previdenza-e-pensionsberater-m-w-d-raiffeisen-langenthal"
+        ],
+        "en": [
+          "vorsorge-und-pensionsberater-w-m-d-raiffeisen-langenthal"
+        ],
+        "fr": [
           "vorsorge-und-pensionsberater-w-m-d-raiffeisen-langenthal"
         ]
       },
       "previousSlugs": [
-        "vorsorge-und-pensionsberater-w-m-d-raiffeisen-langenthal"
+        "vorsorge-und-pensionsberater-w-m-d-raiffeisen-langenthal",
+        "previdenza-e-pensionsberater-m-w-d-raiffeisen-langenthal"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -11261,9 +11269,9 @@
     },
     {
       "id": "raiffeisen-705eaba4ef48",
-      "slug": "pianifica-finanziaria-m-f-d-raiffeisen-bern-1b914f82b2",
+      "slug": "pianifica-finanziaria-m-f-d-raiffeisen-bern",
       "slugByLocale": {
-        "it": "pianifica-finanziaria-m-f-d-raiffeisen-bern-1b914f82b2",
+        "it": "pianifica-finanziaria-m-f-d-raiffeisen-bern",
         "en": "financial-planner-m-f-d-raiffeisen-bern-8c7414",
         "de": "finanzplaner-w-m-d-raiffeisen-bern",
         "fr": "planificateur-financier-h-f-d-raiffeisen-bern-8c7414"
@@ -11312,12 +11320,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "finanzplaner-w-m-d-raiffeisen-bern",
-        "pianifica-finanziaria-m-f-d-raiffeisen-bern"
+        "pianifica-finanziaria-m-f-d-raiffeisen-bern-1b914f82b2"
       ],
       "previousSlugsByLocale": {
         "it": [
           "finanzplaner-w-m-d-raiffeisen-bern",
-          "pianifica-finanziaria-m-f-d-raiffeisen-bern"
+          "pianifica-finanziaria-m-f-d-raiffeisen-bern-1b914f82b2"
         ],
         "en": [
           "finanzplaner-w-m-d-raiffeisen-bern"

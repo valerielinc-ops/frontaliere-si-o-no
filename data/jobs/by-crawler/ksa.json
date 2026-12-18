@@ -8986,12 +8986,12 @@
     },
     {
       "id": "ksa-fdedefd6bfb8",
-      "slug": "arztsekretar-in-ksa-ch",
+      "slug": "segretario-a-medico-a-kantonsspital-aarau-ksa-aarau-a4b1b9",
       "slugByLocale": {
         "de": "arztsekretar-in-ksa-ch",
-        "it": "arztsekretar-in-ksa-ch",
-        "en": "arztsekretar-in-ksa-ch",
-        "fr": "arztsekretar-in-ksa-ch"
+        "it": "segretario-a-medico-a-kantonsspital-aarau-ksa-aarau-a4b1b9",
+        "en": "medical-secretary-kantonsspital-aarau-ksa-aarau-a4b1b9",
+        "fr": "secretaire-medical-e-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -9055,7 +9055,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:50:20.906Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-14T22:02:55.986Z"
+      "firstSeenAt": "2026-08-14T22:02:55.986Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretar-in-ksa-ch"
+        ],
+        "en": [
+          "arztsekretar-in-ksa-ch"
+        ],
+        "fr": [
+          "arztsekretar-in-ksa-ch"
+        ]
+      }
     },
     {
       "id": "ksa-b253b9617964",
@@ -9140,12 +9151,12 @@
     },
     {
       "id": "ksa-8a8f9b393946",
-      "slug": "fachexpertin-fachexperte-ksa-ch",
+      "slug": "esperta-esperto-di-settore-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
         "de": "fachexpertin-fachexperte-ksa-ch",
-        "it": "fachexpertin-fachexperte-ksa-ch",
-        "en": "fachexpertin-fachexperte-ksa-ch",
-        "fr": "fachexpertin-fachexperte-ksa-ch"
+        "it": "esperta-esperto-di-settore-kantonsspital-aarau-ksa-aarau",
+        "en": "subject-matter-expert-kantonsspital-aarau-ksa-aarau",
+        "fr": "experte-metier-expert-metier-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -9209,7 +9220,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:50:20.899Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-30T21:16:26.914Z"
+      "firstSeenAt": "2026-10-30T21:16:26.914Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachexpertin-fachexperte-ksa-ch"
+        ],
+        "en": [
+          "fachexpertin-fachexperte-ksa-ch"
+        ],
+        "fr": [
+          "fachexpertin-fachexperte-ksa-ch"
+        ]
+      }
     },
     {
       "id": "ksa-e97a31ca05b6",

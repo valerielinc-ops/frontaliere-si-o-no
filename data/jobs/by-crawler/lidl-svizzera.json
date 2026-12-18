@@ -27151,8 +27151,8 @@
       "needsRetranslation": true,
       "slugByLocale": {
         "it": "collaborateur-collaboratrice-transport-interne-recyclage-m-w-d-40-80-lidl-svizzera-sevaz-v59vpi",
-        "en": "collaborateur-collaboratrice-transport-interne-recyclage-m-w-d-40-80-lidl-svizzera-sevaz-v59vpi",
-        "de": "collaborateur-collaboratrice-transport-interne-recyclage-m-w-d-40-80-lidl-svizzera-sevaz-v59vpi",
+        "en": "internal-transport-recycling-associate-m-f-d-40-80-lidl-svizzera-sevaz",
+        "de": "mitarbeiter-mitarbeiterin-interner-transport-recycling-m-w-d-40-80-lidl-svizzera-sevaz",
         "fr": "collaborateur-collaboratrice-transport-interne-recyclage-m-w-d-40-80-lidl-svizzera-sevaz-v59vpi"
       },
       "requirementsByLocale": {},
@@ -27161,6 +27161,12 @@
       "previousSlugsByLocale": {
         "it": [
           "collaborateur-collaboratrice-transport-interne-recyclage-m-w-d-40-80-lidl-svizzera-sevaz"
+        ],
+        "en": [
+          "collaborateur-collaboratrice-transport-interne-recyclage-m-w-d-40-80-lidl-svizzera-sevaz-v59vpi"
+        ],
+        "de": [
+          "collaborateur-collaboratrice-transport-interne-recyclage-m-w-d-40-80-lidl-svizzera-sevaz-v59vpi"
         ]
       },
       "previousSlugs": [
@@ -27231,9 +27237,9 @@
       "needsRetranslation": true,
       "slugByLocale": {
         "it": "apprendistato-commercio-al-dettaglio-afp-o-cfc-lidl-svizzera-appenzell-n12awm",
-        "en": "lehrstelle-retail-eba-oder-efz-lidl-svizzera-appenzell-n12awm",
+        "en": "retail-apprenticeship-eba-or-efz-appenzell-lidl-svizzera-appenzell",
         "de": "lehrstelle-detailhandel-eba-oder-efz-lidl-svizzera-appenzell-n12awm",
-        "fr": "lehrstelle-commerce-de-detail-eba-oder-efz-lidl-svizzera-appenzell-n12awm"
+        "fr": "apprentissage-dans-le-commerce-de-detail-afp-ou-cfc-appenzell-lidl-svizzera-appenzell"
       },
       "requirementsByLocale": {},
       "country": "CH",
@@ -27241,10 +27247,18 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-detailhandel-eba-oder-efz-lidl-svizzera-appenzell"
+        ],
+        "en": [
+          "lehrstelle-retail-eba-oder-efz-lidl-svizzera-appenzell-n12awm"
+        ],
+        "fr": [
+          "lehrstelle-commerce-de-detail-eba-oder-efz-lidl-svizzera-appenzell-n12awm"
         ]
       },
       "previousSlugs": [
-        "lehrstelle-detailhandel-eba-oder-efz-lidl-svizzera-appenzell"
+        "lehrstelle-detailhandel-eba-oder-efz-lidl-svizzera-appenzell",
+        "lehrstelle-retail-eba-oder-efz-lidl-svizzera-appenzell-n12awm",
+        "lehrstelle-commerce-de-detail-eba-oder-efz-lidl-svizzera-appenzell-n12awm"
       ],
       "salaryMin": 55000,
       "salaryMax": 83000,
@@ -27270,7 +27284,7 @@
     },
     {
       "id": "company-lusm4c",
-      "slug": "verkaufer-verkauferin-m-w-d-40-60-lidl-svizzera-oensingen-lusm4c",
+      "slug": "venditore-venditrice-m-f-d-40-60-oensingen-lidl-svizzera-oensingen",
       "company": "Lidl Svizzera",
       "title": "Verkäufer / Verkäuferin (m/w/d) 40-60% — Oensingen",
       "location": "Oensingen",
@@ -27310,17 +27324,24 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "verkaufer-verkauferin-m-w-d-40-60-lidl-svizzera-oensingen-lusm4c",
-        "en": "verkaufer-verkauferin-m-w-d-40-60-lidl-svizzera-oensingen-lusm4c",
+        "it": "venditore-venditrice-m-f-d-40-60-oensingen-lidl-svizzera-oensingen",
+        "en": "salesperson-m-f-d-40-60-oensingen-lidl-svizzera-oensingen",
         "de": "verkaufer-verkauferin-m-w-d-40-60-lidl-svizzera-oensingen-lusm4c",
-        "fr": "verkaufer-verkauferin-m-w-d-40-60-lidl-svizzera-oensingen-lusm4c"
+        "fr": "vendeur-vendeuse-h-f-d-40-60-oensingen-lidl-svizzera-oensingen"
       },
       "requirementsByLocale": {},
       "country": "CH",
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "verkaufer-verkauferin-m-w-d-40-60-lidl-svizzera-oensingen"
+          "verkaufer-verkauferin-m-w-d-40-60-lidl-svizzera-oensingen",
+          "verkaufer-verkauferin-m-w-d-40-60-lidl-svizzera-oensingen-lusm4c"
+        ],
+        "en": [
+          "verkaufer-verkauferin-m-w-d-40-60-lidl-svizzera-oensingen-lusm4c"
+        ],
+        "fr": [
+          "verkaufer-verkauferin-m-w-d-40-60-lidl-svizzera-oensingen-lusm4c"
         ]
       },
       "previousSlugs": [
@@ -27391,8 +27412,8 @@
       "needsRetranslation": true,
       "slugByLocale": {
         "it": "allrounder-vendita-m-w-d-20-40-lidl-svizzera-aarberg-f7zbzg",
-        "en": "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg-f7zbzg",
-        "de": "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg-f7zbzg",
+        "en": "sales-all-rounder-m-f-d-20-40-aarberg-lidl-svizzera-aarberg",
+        "de": "allrounder-verkauf-m-w-d-20-40-aarberg-lidl-svizzera-aarberg",
         "fr": "allrounder-vente-m-w-d-20-40-lidl-svizzera-aarberg-f7zbzg"
       },
       "requirementsByLocale": {},
@@ -27401,10 +27422,17 @@
       "previousSlugsByLocale": {
         "it": [
           "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg"
+        ],
+        "en": [
+          "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg-f7zbzg"
+        ],
+        "de": [
+          "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg-f7zbzg"
         ]
       },
       "previousSlugs": [
-        "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg"
+        "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg",
+        "allrounder-verkauf-m-w-d-20-40-lidl-svizzera-aarberg-f7zbzg"
       ],
       "salaryMin": 27400,
       "salaryMax": 41600,

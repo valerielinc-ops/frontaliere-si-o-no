@@ -757,8 +757,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-reinigung-auf-abruf-aushilfe-spital-schwyz-schwyz",
         "it": "collaboratore-trice-reinigung-auf-abruf-aushilfe-spital-schwyz",
-        "en": "mitarbeiter-in-reinigung-auf-abruf-aushilfe-spital-schwyz-schwyz",
-        "fr": "mitarbeiter-in-reinigung-auf-abruf-aushilfe-spital-schwyz-schwyz"
+        "en": "on-call-cleaning-assistant-temporary-spital-schwyz-schwyz",
+        "fr": "agent-e-de-nettoyage-sur-appel-auxiliaire-spital-schwyz-schwyz"
       },
       "company": "Spital Schwyz",
       "companyKey": "spital-schwyz",
@@ -807,6 +807,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-reinigung-auf-abruf-aushilfe-spital-schwyz-schwyz"
+        ],
+        "en": [
+          "mitarbeiter-in-reinigung-auf-abruf-aushilfe-spital-schwyz-schwyz"
+        ],
+        "fr": [
           "mitarbeiter-in-reinigung-auf-abruf-aushilfe-spital-schwyz-schwyz"
         ]
       },

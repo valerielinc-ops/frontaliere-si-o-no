@@ -1389,12 +1389,12 @@
     },
     {
       "id": "sanatorium-kilchberg-fef0f8317de6",
-      "slug": "pflegefachperson-hf-fh-im-nachtdienst-sanatorium-kilchberg-kilchberg",
+      "slug": "infermiera-hf-fh-nel-turno-di-notte-sanatorium-kilchberg-kilchberg",
       "slugByLocale": {
         "de": "pflegefachperson-hf-fh-im-nachtdienst-sanatorium-kilchberg-kilchberg",
-        "it": "pflegefachperson-hf-fh-im-nachtdienst-sanatorium-kilchberg-kilchberg",
-        "en": "pflegefachperson-hf-fh-im-nachtdienst-sanatorium-kilchberg-kilchberg",
-        "fr": "pflegefachperson-hf-fh-im-nachtdienst-sanatorium-kilchberg-kilchberg"
+        "it": "infermiera-hf-fh-nel-turno-di-notte-sanatorium-kilchberg-kilchberg",
+        "en": "nurse-hf-fh-in-night-shift-sanatorium-kilchberg-kilchberg",
+        "fr": "infirmiere-hf-fh-en-service-de-nuit-sanatorium-kilchberg-kilchberg"
       },
       "company": "Sanatorium Kilchberg",
       "companyKey": "sanatorium-kilchberg",
@@ -1457,7 +1457,18 @@
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:26:51.959Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachperson-hf-fh-im-nachtdienst-sanatorium-kilchberg-kilchberg"
+        ],
+        "en": [
+          "pflegefachperson-hf-fh-im-nachtdienst-sanatorium-kilchberg-kilchberg"
+        ],
+        "fr": [
+          "pflegefachperson-hf-fh-im-nachtdienst-sanatorium-kilchberg-kilchberg"
+        ]
+      }
     },
     {
       "id": "sanatorium-kilchberg-71df3392e703",

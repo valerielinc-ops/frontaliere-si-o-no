@@ -1146,12 +1146,12 @@
     },
     {
       "id": "gz-dielsdorf-aa72ac425451",
-      "slug": "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf",
+      "slug": "infermiere-a-diplomato-a-hf-gesundheitszentrum-dielsdorf-regensdorf",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf",
-        "it": "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf",
+        "it": "infermiere-a-diplomato-a-hf-gesundheitszentrum-dielsdorf-regensdorf",
         "en": "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf",
-        "fr": "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf"
+        "fr": "infirmier-diplome-es-gesundheitszentrum-dielsdorf-regensdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "gz-dielsdorf",
@@ -1214,7 +1214,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T21:58:47.015Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-12T10:40:41.319Z"
+      "firstSeenAt": "2026-08-12T10:40:41.319Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf"
+        ]
+      }
     }
   ]
 }

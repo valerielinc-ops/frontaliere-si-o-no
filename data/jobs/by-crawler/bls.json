@@ -1631,12 +1631,12 @@
     },
     {
       "id": "bls-bf009d559a39",
-      "slug": "operator-in-bahntechnik-quereinstieg-bls-ch",
+      "slug": "operatore-trice-in-tecnica-ferroviaria-ingresso-da-altro-settore-bls-ag-spiez",
       "slugByLocale": {
         "de": "operator-in-bahntechnik-quereinstieg-bls-ch",
-        "it": "operator-in-bahntechnik-quereinstieg-bls-ch",
-        "en": "operator-in-bahntechnik-quereinstieg-bls-ch",
-        "fr": "operator-in-bahntechnik-quereinstieg-bls-ch"
+        "it": "operatore-trice-in-tecnica-ferroviaria-ingresso-da-altro-settore-bls-ag-spiez",
+        "en": "railway-technology-operator-career-changer-bls-ag-spiez",
+        "fr": "operateur-rice-en-technique-ferroviaire-reconversion-professionnelle-bls-ag-spiez"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -1713,7 +1713,18 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-06-09T11:01:37.323Z"
+      "firstSeenAt": "2026-06-09T11:01:37.323Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operator-in-bahntechnik-quereinstieg-bls-ch"
+        ],
+        "en": [
+          "operator-in-bahntechnik-quereinstieg-bls-ch"
+        ],
+        "fr": [
+          "operator-in-bahntechnik-quereinstieg-bls-ch"
+        ]
+      }
     },
     {
       "id": "bls-000ffa1b6e09",
@@ -1889,12 +1900,12 @@
     },
     {
       "id": "bls-b752ff7d1118",
-      "slug": "senior-sap-applikations-manager-in-bw-bls-ch",
+      "slug": "responsabile-senior-delle-applicazioni-sap-bw-bls-ag-bern",
       "slugByLocale": {
         "de": "senior-sap-applikations-manager-in-bw-bls-ch",
-        "it": "senior-sap-applikations-manager-in-bw-bls-ch",
+        "it": "responsabile-senior-delle-applicazioni-sap-bw-bls-ag-bern",
         "en": "senior-sap-applikations-manager-in-bw-bls-ch",
-        "fr": "senior-sap-applikations-manager-in-bw-bls-ch"
+        "fr": "gestionnaire-senior-des-applications-sap-bw-bls-ag-bern"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -1972,7 +1983,15 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-06-25T21:56:35.717Z"
+      "firstSeenAt": "2026-06-25T21:56:35.717Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-sap-applikations-manager-in-bw-bls-ch"
+        ],
+        "fr": [
+          "senior-sap-applikations-manager-in-bw-bls-ch"
+        ]
+      }
     },
     {
       "id": "bls-c516b893eae5",

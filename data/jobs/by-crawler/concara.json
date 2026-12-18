@@ -4515,7 +4515,7 @@
         "de": "mitarbeiter-in-service-restaurant-40-concara-bern",
         "it": "collaboratore-trice-service-restaurant-40-concara-domicil-spitex-bern",
         "en": "mitarbeiter-in-service-restaurant-40-concara-bern",
-        "fr": "mitarbeiter-in-service-restaurant-40-concara-bern"
+        "fr": "collaborateur-trice-service-restaurant-40-concara-domicil-spitex-bern-bern"
       },
       "company": "Concara (Domicil & Spitex Bern)",
       "companyKey": "concara",
@@ -4565,6 +4565,9 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-service-restaurant-40-concara-bern"
+        ],
+        "fr": [
+          "mitarbeiter-in-service-restaurant-40-concara-bern"
         ]
       },
       "previousSlugs": [
@@ -4590,12 +4593,12 @@
     },
     {
       "id": "concara-366de89e899c",
-      "slug": "koch-kochin-efz-80-100-concara-bern-2",
+      "slug": "cuoco-cuoca-afc-80-100-concara-domicil-spitex-bern-bern-fe3cee",
       "slugByLocale": {
         "de": "koch-kochin-efz-80-100-concara-bern",
-        "it": "koch-kochin-efz-80-100-concara-bern-2",
-        "en": "koch-kochin-efz-80-100-concara-bern-2",
-        "fr": "koch-kochin-efz-80-100-concara-bern-2"
+        "it": "cuoco-cuoca-afc-80-100-concara-domicil-spitex-bern-bern-fe3cee",
+        "en": "cook-efz-80-100-concara-domicil-spitex-bern-bern",
+        "fr": "cuisinier-cuisiniere-cfc-80-100-concara-domicil-spitex-bern-bern"
       },
       "company": "Concara (Domicil & Spitex Bern)",
       "companyKey": "concara",
@@ -4658,7 +4661,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T02:04:42.394Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T22:53:49.270Z"
+      "firstSeenAt": "2026-09-19T22:53:49.270Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-kochin-efz-80-100-concara-bern-2"
+        ],
+        "en": [
+          "koch-kochin-efz-80-100-concara-bern-2"
+        ],
+        "fr": [
+          "koch-kochin-efz-80-100-concara-bern-2"
+        ]
+      },
+      "previousSlugs": [
+        "koch-kochin-efz-80-100-concara-bern-2"
+      ]
     },
     {
       "id": "concara-7ddc8feab576",
