@@ -267,8 +267,7 @@
         "fachfrau-mann-betreuung-medipersonal-aarberg-und-umgebung",
         "care-vacancies-medipersonal-berna",
         "emplois-vacants-medipersonal-berna",
-        "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-        "posizioni-aperte-per-l-assistenza-medipersonal-aarberg"
+        "posizioni-aperte-per-l-assistenza-medipersonal-berna"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -280,9 +279,7 @@
           "posizioni-aperte-per-l-assistenza-medipersonal-berna-b3cbe3",
           "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-462f871861",
           "fachfrau-mann-betreuung-medipersonal-aarberg-und-umgebung",
-          "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-          "posizioni-aperte-per-l-assistenza-medipersonal-aarberg",
-          "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung"
+          "posizioni-aperte-per-l-assistenza-medipersonal-berna"
         ],
         "en": [
           "offene-stellen-fur-betreuung-medipersonal-aarberg-bern",
@@ -594,8 +591,7 @@
         "fachfrau-mann-betreuung-medipersonal-bern-und-umgebung",
         "care-vacancies-medipersonal-berna",
         "emplois-vacants-medipersonal-berna",
-        "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-        "posizioni-aperte-per-l-assistenza-medipersonal-bern"
+        "posizioni-aperte-per-l-assistenza-medipersonal-berna"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -607,9 +603,7 @@
           "posizioni-aperte-per-l-assistenza-medipersonal-berna-746cd4",
           "posizioni-aperte-per-l-assistenza-medipersonal-bern-1cb64a7a44",
           "fachfrau-mann-betreuung-medipersonal-bern-und-umgebung",
-          "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-          "posizioni-aperte-per-l-assistenza-medipersonal-bern",
-          "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung"
+          "posizioni-aperte-per-l-assistenza-medipersonal-berna"
         ],
         "en": [
           "offene-stellen-fur-betreuung-medipersonal-bern-bern",
@@ -3203,9 +3197,9 @@
       "slug": "medizinische-r-praxisassistent-in-cfc-medipersonal-region-steinhausen-zg",
       "slugByLocale": {
         "de": "medizinische-r-praxisassistent-in-efz-medipersonal-region-steinhausen-zg",
-        "it": "medizinische-r-praxisassistent-in-cfc-medipersonal-region-steinhausen-zg",
-        "en": "medizinische-r-praxisassistent-in-efz-medipersonal-region-steinhausen-zg",
-        "fr": "medizinische-r-praxisassistent-in-efz-medipersonal-region-steinhausen-zg"
+        "it": "assistente-di-studio-medico-afc-medipersonal-region-steinhausen-zg",
+        "en": "medical-practice-assistant-efz-medipersonal-region-steinhausen-zg",
+        "fr": "assistant-e-medical-e-cfc-medipersonal-region-steinhausen-zg"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -3268,6 +3262,12 @@
       "previousSlugsByLocale": {
         "it": [
           "medizinische-r-praxisassistent-in-efz-medipersonal-region-steinhausen-zg"
+        ],
+        "en": [
+          "medizinische-r-praxisassistent-in-efz-medipersonal-region-steinhausen-zg"
+        ],
+        "fr": [
+          "medizinische-r-praxisassistent-in-efz-medipersonal-region-steinhausen-zg"
         ]
       },
       "previousSlugs": [
@@ -3279,9 +3279,9 @@
       "slug": "pflegehelfer-in-medipersonal-wimmis-be",
       "slugByLocale": {
         "de": "pflegehelfer-in-medipersonal-wimmis-be",
-        "it": "pflegehelfer-in-medipersonal-wimmis-be",
-        "en": "pflegehelfer-in-medipersonal-wimmis-be",
-        "fr": "pflegehelfer-in-medipersonal-wimmis-be"
+        "it": "ausiliario-a-di-cura-medipersonal-wimmis-be",
+        "en": "nursing-assistant-medipersonal-wimmis-be",
+        "fr": "auxiliaire-de-soins-medipersonal-wimmis-be"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -3340,16 +3340,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:29:13.905Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:29:13.905Z"
+      "firstSeenAt": "2026-12-18T01:29:13.905Z",
+      "previousSlugs": [
+        "pflegehelfer-in-medipersonal-wimmis-be"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "pflegehelfer-in-medipersonal-wimmis-be"
+        ],
+        "fr": [
+          "pflegehelfer-in-medipersonal-wimmis-be"
+        ]
+      }
     },
     {
       "id": "ipersonal-86c7729b05b9",
       "slug": "fachmann-frau-gesundheit-cfc-medipersonal-region-wimmis-be",
       "slugByLocale": {
         "de": "fachmann-frau-gesundheit-efz-medipersonal-region-wimmis-be",
-        "it": "fachmann-frau-gesundheit-cfc-medipersonal-region-wimmis-be",
-        "en": "fachmann-frau-gesundheit-efz-medipersonal-region-wimmis-be",
-        "fr": "fachmann-frau-gesundheit-efz-medipersonal-region-wimmis-be"
+        "it": "operatore-trice-sociosanitario-a-afc-medipersonal-region-wimmis-be",
+        "en": "healthcare-specialist-efz-medipersonal-region-wimmis-be",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-medipersonal-region-wimmis-be"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -3394,6 +3405,12 @@
         "it": [
           "fachmann-frau-gesundheit-efz-medipersonal-region-wimmis-be",
           "fachmann-frau-gesundheit-cfc-medipersonal-wimmis"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-medipersonal-region-wimmis-be"
+        ],
+        "fr": [
+          "fachmann-frau-gesundheit-efz-medipersonal-region-wimmis-be"
         ]
       },
       "previousSlugs": [
@@ -3425,9 +3442,9 @@
       "slug": "pflegefachmann-frau-hf-medipersonal-dietlikon-zh",
       "slugByLocale": {
         "de": "pflegefachmann-frau-hf-medipersonal-dietlikon-zh",
-        "it": "pflegefachmann-frau-hf-medipersonal-dietlikon-zh",
-        "en": "pflegefachmann-frau-hf-medipersonal-dietlikon-zh",
-        "fr": "pflegefachmann-frau-hf-medipersonal-dietlikon-zh"
+        "it": "infermiere-a-diplomato-a-sss-medipersonal-dietlikon-zh",
+        "en": "nursing-professional-hf-medipersonal-dietlikon-zh",
+        "fr": "infirmier-ere-diplome-e-es-medipersonal-dietlikon-zh"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -3490,10 +3507,17 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegefachmann-frau-hf-medipersonal-dietlikon"
+        ],
+        "en": [
+          "pflegefachmann-frau-hf-medipersonal-dietlikon-zh"
+        ],
+        "fr": [
+          "pflegefachmann-frau-hf-medipersonal-dietlikon-zh"
         ]
       },
       "previousSlugs": [
-        "pflegefachmann-frau-hf-medipersonal-dietlikon"
+        "pflegefachmann-frau-hf-medipersonal-dietlikon",
+        "pflegefachmann-frau-hf-medipersonal-dietlikon-zh"
       ]
     },
     {
@@ -3501,9 +3525,9 @@
       "slug": "pflegefachmann-frau-hf-medipersonal-hergiswil-b",
       "slugByLocale": {
         "de": "pflegefachmann-frau-hf-medipersonal-hergiswil-b",
-        "it": "pflegefachmann-frau-hf-medipersonal-hergiswil-b",
-        "en": "pflegefachmann-frau-hf-medipersonal-hergiswil-b",
-        "fr": "pflegefachmann-frau-hf-medipersonal-hergiswil-b"
+        "it": "infermiere-a-diplomato-a-sss-medipersonal-hergiswil-b",
+        "en": "nursing-professional-hf-medipersonal-hergiswil-b",
+        "fr": "infirmier-ere-diplome-e-es-medipersonal-hergiswil-b"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -3550,18 +3574,21 @@
           "pflegefachmann-frau-hf-medipersonal-hergiswil"
         ],
         "en": [
-          "pflegefachmann-frau-hf-medipersonal-hergiswil-b-willisau-lu"
+          "pflegefachmann-frau-hf-medipersonal-hergiswil-b-willisau-lu",
+          "pflegefachmann-frau-hf-medipersonal-hergiswil-b"
         ],
         "de": [
           "pflegefachmann-frau-hf-medipersonal-hergiswil-b-willisau-lu"
         ],
         "fr": [
-          "pflegefachmann-frau-hf-medipersonal-hergiswil-b-willisau-lu"
+          "pflegefachmann-frau-hf-medipersonal-hergiswil-b-willisau-lu",
+          "pflegefachmann-frau-hf-medipersonal-hergiswil-b"
         ]
       },
       "previousSlugs": [
         "pflegefachmann-frau-hf-medipersonal-hergiswil-b-willisau-lu",
-        "pflegefachmann-frau-hf-medipersonal-hergiswil"
+        "pflegefachmann-frau-hf-medipersonal-hergiswil",
+        "pflegefachmann-frau-hf-medipersonal-hergiswil-b"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -3675,9 +3702,9 @@
       "slug": "fachmann-frau-gesundheit-cfc-medipersonal-dietlikon-zh",
       "slugByLocale": {
         "de": "fachmann-frau-gesundheit-efz-medipersonal-dietlikon-zh",
-        "it": "fachmann-frau-gesundheit-cfc-medipersonal-dietlikon-zh",
-        "en": "fachmann-frau-gesundheit-efz-medipersonal-dietlikon-zh",
-        "fr": "fachmann-frau-gesundheit-efz-medipersonal-dietlikon-zh"
+        "it": "operatore-trice-sociosanitario-a-afc-medipersonal-dietlikon-zh",
+        "en": "healthcare-specialist-efz-medipersonal-dietlikon-zh",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-medipersonal-dietlikon-zh"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -3723,6 +3750,12 @@
         "it": [
           "fachmann-frau-gesundheit-efz-medipersonal-dietlikon-zh",
           "fachmann-frau-gesundheit-cfc-medipersonal-dietlikon"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-medipersonal-dietlikon-zh"
+        ],
+        "fr": [
+          "fachmann-frau-gesundheit-efz-medipersonal-dietlikon-zh"
         ]
       },
       "previousSlugs": [

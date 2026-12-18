@@ -919,7 +919,7 @@
         "it": "psichiatra-infantile-ensemble-hospitalier-de-la-cote-ehc-morges",
         "en": "pediatric-psychiatrist-ensemble-hospitalier-de-la-cote-ehc-morges",
         "de": "kinderpsychiater-ensemble-hospitalier-de-la-cote-ehc-morges",
-        "fr": "pedopsychiatre-ensemble-hospitalier-de-la-cote-ehc-morges"
+        "fr": "pedopsychiatre-ehc-vd-morges"
       },
       "company": "Ensemble hospitalier de la Côte (EHC)",
       "companyKey": "ehc-vd",
@@ -986,14 +986,15 @@
       },
       "previousSlugsByLocale": {
         "fr": [
-          "pedopsychiatre-ehc-vd-morges"
+          "pedopsychiatre-ensemble-hospitalier-de-la-cote-ehc-morges"
         ],
         "it": [
           "pedopsychiatre-ehc-vd-morges"
         ]
       },
       "previousSlugs": [
-        "pedopsychiatre-ehc-vd-morges"
+        "pedopsychiatre-ehc-vd-morges",
+        "pedopsychiatre-ensemble-hospitalier-de-la-cote-ehc-morges"
       ],
       "firstSeenAt": "2026-05-19T09:58:50.956Z",
       "salaryMin": 86500,
