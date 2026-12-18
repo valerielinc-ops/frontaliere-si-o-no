@@ -470,11 +470,10 @@ function includedApiResponse(output) {
   if (!last) return null;
   const response = text.slice(last.index ?? 0);
   const separator = response.match(/\r?\n\r?\n/);
+  if (separator?.index === undefined) return null;
   return {
     status: Number(last[1]),
-    body: separator?.index === undefined
-      ? null
-      : response.slice(separator.index + separator[0].length),
+    body: response.slice(separator.index + separator[0].length),
   };
 }
 
