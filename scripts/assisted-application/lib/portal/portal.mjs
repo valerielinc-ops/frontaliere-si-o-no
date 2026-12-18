@@ -16342,10 +16342,15 @@ export async function submitViaPortal(ctx) {
         postingEntry: enteredFromMatchingPosting, workdayStepContinuity,
         ...stageEntryProvenance(page.url()), job: ctx.job, url: page.url(),
       });
-      if (!workdayStepContinuity && isWorkdayTenantUrl(ctx.applyUrl) && currentStage.kind === 'form') {
-        workdayStepContinuity = workdayApplicationStepProof(snapshot, {
-          url: page.url(), applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl,
-        });
+      const hasWorkdayStepControl = isWorkdayTenantUrl(ctx.applyUrl)
+        && (snapshot.buttons || []).some(button => !button?.chrome && !button?.href && !button?.leavesDocument
+          && NEXT_RE.test(String(button?.text || button?.label || button?.ariaLabel || '')));
+      if (!workdayStepContinuity && hasWorkdayStepControl) {
+        workdayStepContinuity = currentStage.kind === 'form'
+          ? workdayApplicationStepProof(snapshot, {
+            url: page.url(), applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl,
+          })
+          : null;
         if (!workdayStepContinuity) return await handoff('application_stage_unknown');
         currentStage = applicationStage(stageSnapshot, {
           applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl, sourceProtocol,
