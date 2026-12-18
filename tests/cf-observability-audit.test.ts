@@ -546,6 +546,42 @@ describe('Workers Observability query transport', () => {
     expect(JSON.stringify(logs)).not.toContain('private response');
     expect(JSON.stringify(logs)).toContain('diagnostic-query');
   });
+
+  it('preserves a 429 Retry-After received before a response-body timeout', async () => {
+    let now = 1_000;
+    let calls = 0;
+    let firstSignal: AbortSignal | undefined;
+    const delays: number[] = [];
+    const logs: Record<string, unknown>[] = [];
+    const result = await queryWorkersTelemetry(body('rate-limit-body-timeout'), {
+      accountId: 'synthetic-account', token: 'synthetic-token', deadlineAt: 70_000,
+      nowImpl: () => now,
+      sleepImpl: async (ms) => { delays.push(ms); now += ms; },
+      attemptTimeoutMs: 10, maxAttempts: 2,
+      logger: (record) => logs.push(record),
+      fetchImpl: async (_url, init) => {
+        calls += 1;
+        if (calls > 1) return jsonResponse(200, { success: true, result: { ok: true } });
+        firstSignal = init?.signal as AbortSignal;
+        return {
+          ok: false,
+          status: 429,
+          headers: { get: (name: string) => name === 'retry-after' ? '60' : null },
+          text: () => new Promise<string>(() => {}),
+        };
+      },
+    });
+
+    expect(result).toEqual({ ok: true });
+    expect(firstSignal?.aborted).toBe(true);
+    expect(calls).toBe(2);
+    expect(delays).toEqual([60_000]);
+    expect(logs[0]).toMatchObject({
+      queryId: 'rate-limit-body-timeout',
+      status: 429,
+      retryAfterMs: 60_000,
+    });
+  });
 });
 
 describe('job-canon retirement evidence in day windows', () => {

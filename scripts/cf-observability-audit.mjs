@@ -623,6 +623,7 @@ function isTransientTelemetryFailure(error) {
 
 async function fetchTelemetryResponse(url, requestBody, fetchImpl, timeoutMs, token) {
   const controller = new AbortController();
+  let observedResponse = null;
   let timedOut = false;
   let timer;
   const operation = (async () => {
@@ -632,6 +633,7 @@ async function fetchTelemetryResponse(url, requestBody, fetchImpl, timeoutMs, to
       body: JSON.stringify(requestBody),
       signal: controller.signal,
     });
+    observedResponse = response;
     // Keep the same deadline through body consumption; a fast header response
     // must not leave a stalled response body outside the retry budget.
     const text = await response.text();
@@ -643,6 +645,10 @@ async function fetchTelemetryResponse(url, requestBody, fetchImpl, timeoutMs, to
       controller.abort();
       const error = new Error('Workers Observability request timed out');
       error.name = 'TimeoutError';
+      if (observedResponse) {
+        error.responseStatus = Number.isInteger(observedResponse.status) ? observedResponse.status : null;
+        error.retryAfterHeader = observedResponse.headers?.get?.('retry-after') ?? null;
+      }
       reject(error);
     }, timeoutMs);
   });
@@ -652,7 +658,15 @@ async function fetchTelemetryResponse(url, requestBody, fetchImpl, timeoutMs, to
     if (timedOut) {
       const timeout = new Error('Workers Observability request timed out');
       timeout.name = 'TimeoutError';
+      if (observedResponse) {
+        timeout.responseStatus = Number.isInteger(observedResponse.status) ? observedResponse.status : null;
+        timeout.retryAfterHeader = observedResponse.headers?.get?.('retry-after') ?? null;
+      }
       throw timeout;
+    }
+    if (observedResponse && error && typeof error === 'object') {
+      error.responseStatus = Number.isInteger(observedResponse.status) ? observedResponse.status : null;
+      error.retryAfterHeader = observedResponse.headers?.get?.('retry-after') ?? null;
     }
     throw error;
   } finally {
@@ -722,9 +736,16 @@ export async function queryWorkersTelemetry(body, options = {}) {
       failure = safeTelemetryError({ queryId, phase, attempt, status: status ?? 'invalid-response', retryAfterMs, bytesRead });
       retryable = status === 429 || (status !== null && status >= 500 && status <= 599);
     } catch (error) {
-      retryable = isTransientTelemetryFailure(error);
-      status = error?.name === 'TimeoutError' ? 'timeout' : 'network';
-      failure = safeTelemetryError({ queryId, phase, attempt, status, retryAfterMs: null, bytesRead: null });
+      const responseStatus = Number.isInteger(error?.responseStatus) ? error.responseStatus : null;
+      status = responseStatus ?? (error?.name === 'TimeoutError' ? 'timeout' : 'network');
+      retryAfterMs = parseRetryAfterMs(error?.retryAfterHeader, {
+        nowMs: nowImpl(),
+        capMs: Number.MAX_SAFE_INTEGER,
+      });
+      retryable = isTransientTelemetryFailure(error)
+        || responseStatus === 429
+        || (responseStatus !== null && responseStatus >= 500 && responseStatus <= 599);
+      failure = safeTelemetryError({ queryId, phase, attempt, status, retryAfterMs, bytesRead: null });
     }
 
     logger({ queryId, phase, attempt, status: status ?? 'invalid-response', retryAfterMs, bytesRead });
