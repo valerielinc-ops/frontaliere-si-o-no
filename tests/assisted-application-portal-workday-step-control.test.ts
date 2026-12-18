@@ -11,8 +11,12 @@ const url = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/job/Zurich/Role_R
 let dom: JSDOM | null = null;
 
 function setup({ pageUrl = url, frameUrl = pageUrl }: { pageUrl?: string; frameUrl?: string } = {}) {
-  dom = new JSDOM('<form data-aa-id="form-1"><button type="button" data-aa-id="button-1">Continue</button></form>', { url: frameUrl });
-  const { window } = dom;
+  dom = new JSDOM('<iframe></iframe>', { url: pageUrl });
+  const parentWindow = dom.window;
+  const iframe = parentWindow.document.querySelector('iframe')!;
+  iframe.src = frameUrl;
+  const window = iframe.contentWindow!;
+  window.document.body.innerHTML = '<form data-aa-id="form-1"><button type="button" data-aa-id="button-1">Continue</button></form>';
   const form = window.document.querySelector('form')!;
   const button = window.document.querySelector('button')!;
   const acknowledgements: Array<Record<string, unknown>> = [];
@@ -42,7 +46,7 @@ function setup({ pageUrl = url, frameUrl = pageUrl }: { pageUrl?: string; frameU
     return Promise.resolve(true);
   };
   Object.defineProperty(window, args.acknowledgementBindingName, { value: acknowledgement });
-  return { window, form, button, args, acknowledgements, acknowledgement };
+  return { window, parentWindow, form, button, args, acknowledgements, acknowledgement };
 }
 
 function dispatch(window: Window, target: Element, type: string) {
@@ -76,7 +80,7 @@ describe('Workday Next dispatch guard', () => {
 
   it('allows a stable selected frame URL that differs from the top-level posting URL', () => {
     const pageUrl = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/job/Zurich/Role_R-42/apply/applyManually';
-    const frameUrl = 'https://wd3.myworkdayjobs.com/Tenant/application?flow=1';
+    const frameUrl = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/application?flow=1';
     const { window, button, args, acknowledgements } = setup({ pageUrl, frameUrl });
 
     expect(armWorkdayStepDispatchGuardInPage(button, args)).toMatchObject({ ok: true });
@@ -107,6 +111,34 @@ describe('Workday Next dispatch guard', () => {
     expect(acknowledgements).toHaveLength(0);
     expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'blocked', reason: 'dispatch_binding_changed', dispatchCount: 0 });
     expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);
+  });
+
+  it('blocks dispatch when the top-level page URL changes after arming', () => {
+    const pageUrl = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/job/Zurich/Role_R-42/apply/applyManually';
+    const frameUrl = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/application?flow=1';
+    const { window, parentWindow, button, args, acknowledgements } = setup({ pageUrl, frameUrl });
+    let pageClicks = 0;
+    button.addEventListener('click', () => { pageClicks += 1; });
+
+    expect(armWorkdayStepDispatchGuardInPage(button, args)).toMatchObject({ ok: true });
+    parentWindow.history.pushState({}, '', `${pageUrl}?route=changed`);
+    dispatch(window, button, 'pointerdown');
+    dispatch(window, button, 'mousedown');
+    dispatch(window, button, 'click');
+
+    expect(pageClicks).toBe(0);
+    expect(acknowledgements).toHaveLength(0);
+    expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'blocked', reason: 'dispatch_binding_changed', dispatchCount: 0 });
+    expect(clearWorkdayStepDispatchGuardInPage(args.token, window)).toBe(true);
+  });
+
+  it('fails closed when the selected frame and top-level route are cross-origin', () => {
+    const pageUrl = 'https://tenant.wd3.myworkdayjobs.com/en-US/Tenant/job/Zurich/Role_R-42/apply/applyManually';
+    const frameUrl = 'https://external.wd3.myworkdayjobs.com/en-US/Tenant/application?flow=1';
+    const { window, button, args } = setup({ pageUrl, frameUrl });
+
+    expect(armWorkdayStepDispatchGuardInPage(button, args)).toMatchObject({ ok: false, reason: 'dispatch_origin_unverifiable' });
+    expect(readWorkdayStepDispatchGuardInPage(args.token, window)).toMatchObject({ status: 'missing' });
   });
 
   it('blocks when a classified Next changes to Submit during pointer dispatch', () => {

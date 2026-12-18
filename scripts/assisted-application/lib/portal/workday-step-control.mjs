@@ -64,9 +64,19 @@ export function armWorkdayStepDispatchGuardInPage(button, {
       .filter(element => element.getAttribute('data-aa-id') === id);
     return matches.length === 1 && matches[0] === owner;
   };
+  const liveTopLevelUrl = () => {
+    try {
+      const href = view.top?.location?.href;
+      return typeof href === 'string' ? href : '';
+    } catch {
+      // A cross-origin or otherwise opaque parent cannot authorize this action.
+      return '';
+    }
+  };
   const liveBindingMatches = () => {
     if (!button.isConnected || button.ownerDocument !== document
       || String(document.__frontalierePortalDocumentInstance || '') !== expectedDocumentInstance
+      || liveTopLevelUrl() !== expectedUrl
       || String(view.location?.href || '') !== expectedFrameUrl
       || !isUniqueIdOwner(expectedButtonId, button)
       || String(button.getAttribute('data-aa-id') || '') !== expectedButtonId
@@ -80,6 +90,11 @@ export function armWorkdayStepDispatchGuardInPage(button, {
       && isUniqueIdOwner(expectedFormId, owner)
       && hasNextOnlyName(button));
   };
+  try {
+    if (new URL(expectedUrl).origin !== new URL(expectedFrameUrl).origin) return fail('dispatch_origin_unverifiable');
+  } catch {
+    return fail('dispatch_origin_unverifiable');
+  }
   if (!liveBindingMatches()) return fail('dispatch_binding_changed');
 
   const registry = view.__frontaliereWorkdayStepDispatchGuards

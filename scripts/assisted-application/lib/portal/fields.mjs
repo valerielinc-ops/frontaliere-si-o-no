@@ -2413,7 +2413,15 @@ export async function extractFields(page, { listboxOptions = true, channelType =
       });
     }
     result.fields.push(...snapshot.fields.map((field) => ({ ...field, frame: index })));
-    result.buttons.push(...snapshot.buttons.map((button) => ({ ...button, frame: index })));
+    result.buttons.push(...snapshot.buttons.map((button) => ({
+      ...button,
+      frame: index,
+      // Bind later dispatch to the same URL observed by the in-frame snapshot.
+      frameUrl: String(snapshot.url || ''),
+      // Keep the page route from the same extraction; a later live URL is not
+      // evidence that this control still belongs to the selected posting.
+      pageUrl: String(result.url || ''),
+    })));
     result.links.push(...(snapshot.links || []).map((link) => ({ ...link, frame: index })));
     result.chromeControlLabels.push(...(snapshot.chromeControlLabels || []));
     result.dialogs.push(...(snapshot.dialogs || []).map((dialog) => ({ ...dialog, frame: index })));

@@ -3916,6 +3916,14 @@ async function workdayStepDispatchBinding(page) {
   workdayStepDispatchBindingStates.set(page, state);
   state.ready = page.exposeBinding(WORKDAY_STEP_DISPATCH_ACK_BINDING, (source, receipt) => {
     const pending = state.pending.get(receipt?.token);
+    let currentPageUrl = '';
+    let currentFrameUrl = '';
+    try {
+      currentPageUrl = String(source?.page?.url?.() || '');
+      currentFrameUrl = String(source?.frame?.url?.() || '');
+    } catch {
+      return false;
+    }
     if (!pending || pending.acknowledged || source?.page !== page || source?.frame !== pending.frame
       || receipt?.secret !== pending.secret
       || receipt?.buttonId !== pending.buttonId
@@ -3926,6 +3934,11 @@ async function workdayStepDispatchBinding(page) {
       || receipt?.url !== pending.url
       || receipt?.frameUrl !== pending.frameUrl
       || receipt?.dispatchCount !== 1) return false;
+    if (currentPageUrl !== pending.url || currentFrameUrl !== pending.frameUrl) {
+      pending.resolve(false);
+      state.pending.delete(receipt.token);
+      return false;
+    }
     pending.acknowledged = true;
     pending.resolve(true);
     state.pending.delete(receipt.token);
@@ -3956,11 +3969,12 @@ async function awaitWorkdayStepDispatchAcknowledgement(promise, timeoutMs = 6_00
 async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, continuity } = {}) {
   const frameNumber = button?.frame;
   const currentUrl = typeof page?.url === 'function' ? page.url() : '';
+  const expectedUrl = String(button?.pageUrl || '');
   const frameKey = Number.isSafeInteger(frameNumber) && frameNumber >= 0 ? `${frameNumber}\u0000${String(button?.formId || '')}` : '';
   const routeKey = workdayRouteContinuityKey(currentUrl);
   const applyRouteKey = workdayRouteContinuityKey(applyUrl);
   const postingRouteKey = workdayRouteContinuityKey(postingUrl);
-  if (!frameKey || !button?.id || !button?.documentInstance || !button?.controlInstance
+  if (!expectedUrl || currentUrl !== expectedUrl || !frameKey || !button?.id || !button?.documentInstance || !button?.controlInstance
     || !button?.formId || !button?.formInstance || workdayStepControlIntent(button) !== 'next'
     || !continuity || continuity.version !== 1 || continuity.formKey !== frameKey
     || !routeKey || routeKey !== continuity.routeKey || routeKey !== applyRouteKey
@@ -3973,9 +3987,15 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
   if (!frame || typeof frame.locator !== 'function' || typeof frame.evaluate !== 'function') {
     throw unresolvedPreDispatchControlClick();
   }
-  let expectedFrameUrl = '';
-  try { expectedFrameUrl = String(frame.url() || ''); } catch { /* A frame without a verifiable URL cannot authorize a click. */ }
+  const expectedFrameUrl = String(button.frameUrl || '');
   if (!expectedFrameUrl) throw unresolvedPreDispatchControlClick();
+  try {
+    if (String(page.url() || '') !== expectedUrl || String(frame.url() || '') !== expectedFrameUrl) {
+      throw unresolvedPreDispatchControlClick();
+    }
+  } catch {
+    throw unresolvedPreDispatchControlClick();
+  }
   const id = String(button.id);
   if (!/^[\w-]{1,80}$/u.test(id) || !/^[\w-]{1,80}$/u.test(String(button.formId))) {
     throw unresolvedPreDispatchControlClick();
@@ -3984,7 +4004,6 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
   if (await locator.count().catch(() => 0) !== 1) throw unresolvedPreDispatchControlClick();
   const token = randomUUID();
   const secret = randomUUID();
-  const expectedUrl = currentUrl;
   const binding = await workdayStepDispatchBinding(page);
   let acknowledge;
   const acknowledgement = new Promise(resolve => { acknowledge = resolve; });
@@ -4021,7 +4040,11 @@ async function clickWorkdayStepNext(page, button, { applyUrl, postingUrl, contin
       submitFlags: SUBMIT_RE.flags,
     }).catch(() => null);
     if (!armedResult?.ok) throw unresolvedPreDispatchControlClick();
-    if (String(page.url() || '') !== expectedUrl || String(frame.url() || '') !== expectedFrameUrl) {
+    try {
+      if (String(page.url() || '') !== expectedUrl || String(frame.url() || '') !== expectedFrameUrl) {
+        throw unresolvedPreDispatchControlClick();
+      }
+    } catch {
       throw unresolvedPreDispatchControlClick();
     }
     try {
