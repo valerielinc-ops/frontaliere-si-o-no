@@ -390,6 +390,82 @@ export async function postAdeccoSealWithDeadline(payload, timeoutMs = 5000, fetc
   }
 }
 
+function requireLocalFakePortalEndpoint(rawUrl, expectedPath) {
+  let url;
+  try {
+    url = new URL(rawUrl);
+  } catch {
+    throw new TypeError('invalid synthetic fake-portal endpoint');
+  }
+  if (url.protocol !== 'http:'
+    || !['127.0.0.1', 'localhost'].includes(url.hostname)
+    || url.pathname !== expectedPath
+    || url.username || url.password || url.search || url.hash) {
+    throw new TypeError('invalid synthetic fake-portal endpoint');
+  }
+  return url.href;
+}
+
+async function postFakePortalJsonWithDeadline(rawUrl, expectedPath, payload, timeoutMs, fetchImpl) {
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs <= 0 || typeof fetchImpl !== 'function') {
+    throw new TypeError('invalid synthetic fake-portal request deadline');
+  }
+  const url = requireLocalFakePortalEndpoint(rawUrl, expectedPath);
+  const controller = new AbortController();
+  let deadline;
+  const operation = (async () => {
+    const response = await fetchImpl(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    await response.arrayBuffer();
+    if (!response.ok) throw new Error('synthetic fake-portal request rejected');
+    return response;
+  })();
+  const timeout = new Promise((_, reject) => {
+    deadline = setTimeout(() => {
+      controller.abort();
+      const error = new Error('synthetic fake-portal request timed out');
+      error.name = 'TimeoutError';
+      reject(error);
+    }, timeoutMs);
+  });
+  try {
+    return await Promise.race([operation, timeout]);
+  } finally {
+    clearTimeout(deadline);
+  }
+}
+
+export function postAdeccoSubmitSealWithDeadline(rawUrl, payload, timeoutMs = 5000, fetchImpl = fetch) {
+  return postFakePortalJsonWithDeadline(rawUrl, '/adecco-submit-seal', payload, timeoutMs, fetchImpl);
+}
+
+export function postAdeccoLateReportWithDeadline(rawUrl, timeoutMs = 1000, fetchImpl = fetch) {
+  return postFakePortalJsonWithDeadline(rawUrl, '/adecco-submit-late', {}, timeoutMs, fetchImpl);
+}
+
+export async function drainPendingLateReports(pendingReports, timeoutMs = 1500) {
+  if (!(pendingReports instanceof Set) || !Number.isSafeInteger(timeoutMs) || timeoutMs <= 0) {
+    throw new TypeError('invalid synthetic late-report drain');
+  }
+  const deadlineAt = Date.now() + timeoutMs;
+  while (pendingReports.size > 0) {
+    const remainingMs = deadlineAt - Date.now();
+    if (remainingMs <= 0) return false;
+    let timer;
+    const drained = await Promise.race([
+      Promise.allSettled([...pendingReports]).then(() => true),
+      new Promise((resolve) => { timer = setTimeout(() => resolve(false), remainingMs); }),
+    ]);
+    clearTimeout(timer);
+    if (drained !== true) return false;
+  }
+  return true;
+}
+
 export function buildAdeccoTermsUnknownMarker({
   observation = null,
   finalButtonClicks = null,
@@ -453,6 +529,11 @@ export function fakePortal() {
       submitRequestsInFlight: 0, submitRequestsRejected: 0, submitPostSealAttempts: 0,
       submitChannelSealed: false, submitSealAttempted: false, submitSealCleanly: false,
       submitSealExpectedRequests: null, submitSealSchemaErrors: 0, submitBarrier: null,
+      submitSealBodyRequestsStarted: 0, submitSealBodyRequestsSettled: 0,
+      submitSealBodyRequestsInFlight: 0, submitSealBodyFailures: 0,
+      submitSealBodyDeadlineMs: 5000, submitSealBodyLifecycle: null,
+      submitSealResponseBarrier: null,
+      lateReportBarrier: null,
       terminal: false,
     },
     rhbApplications: [], sixApplications: [], sixPostingViews: 0, summarySubmissions: 0, summaryCv: [], newsletter: false,
@@ -1127,8 +1208,20 @@ export function fakePortal() {
       const wasAttempted = observer.submitSealAttempted;
       observer.submitChannelSealed = true;
       observer.submitSealAttempted = true;
+      observer.submitSealBodyRequestsStarted += 1;
+      observer.submitSealBodyRequestsInFlight += 1;
+      observer.submitSealBodyLifecycle?.onStarted?.();
       let sealRequest;
-      try { sealRequest = JSON.parse(await readBody(req)); } catch { sealRequest = null; }
+      try {
+        sealRequest = JSON.parse(await readAdeccoSealBody(req, observer.submitSealBodyDeadlineMs));
+      } catch {
+        sealRequest = null;
+        observer.submitSealBodyFailures += 1;
+      } finally {
+        observer.submitSealBodyRequestsInFlight -= 1;
+        observer.submitSealBodyRequestsSettled += 1;
+        observer.submitSealBodyLifecycle?.onSettled?.();
+      }
       const sealKeys = sealRequest && typeof sealRequest === 'object' && !Array.isArray(sealRequest)
         ? Object.keys(sealRequest).sort() : [];
       const expectedKeys = ['completed', 'failed', 'inFlight', 'late', 'started'];
@@ -1152,12 +1245,24 @@ export function fakePortal() {
         && observer.submitRequestsInFlight === 0
         && observer.submitRequestsRejected === 0
         && observer.submitPostSealAttempts === 0
-        && observer.submitSealSchemaErrors === 0;
+        && observer.submitSealSchemaErrors === 0
+        && observer.submitSealBodyRequestsStarted === observer.submitSealBodyRequestsSettled
+        && observer.submitSealBodyRequestsInFlight === 0
+        && observer.submitSealBodyFailures === 0;
       observer.submitSealCleanly = (!wasAttempted || observer.submitSealCleanly) && drained;
       observer.submitSealExpectedRequests = observer.submitSealCleanly ? sealRequest.started : null;
       if (!observer.submitSealCleanly) invalidateAdeccoTerminalProof(observer);
-      res.writeHead(observer.submitSealCleanly ? 204 : 409);
-      return res.end();
+      const responseBarrier = observer.submitSealResponseBarrier;
+      if (responseBarrier) {
+        responseBarrier.onEntered?.();
+        await responseBarrier.promise;
+        responseBarrier.onCompleted?.();
+      }
+      if (!res.destroyed && !res.writableEnded) {
+        res.writeHead(observer.submitSealCleanly ? 204 : 409);
+        res.end();
+      }
+      return;
     }
     if (route === 'POST /adecco-submit-late') {
       const observer = state.adeccoTermsTitleUnknown;
@@ -1167,6 +1272,13 @@ export function fakePortal() {
       observer.submitSealExpectedRequests = null;
       observer.submitRequestsRejected += 1;
       invalidateAdeccoTerminalProof(observer);
+      const lateReportBarrier = observer.lateReportBarrier;
+      if (lateReportBarrier) {
+        lateReportBarrier.onEntered?.();
+        await lateReportBarrier.promise;
+        lateReportBarrier.onCompleted?.();
+      }
+      if (res.destroyed || res.writableEnded) return;
       res.writeHead(204);
       return res.end();
     }
@@ -1222,6 +1334,9 @@ export function fakePortal() {
         && observer.submitSealAttempted
         && observer.submitSealCleanly
         && observer.submitSealExpectedRequests === observer.submitRequestsStarted
+        && observer.submitSealBodyRequestsStarted === observer.submitSealBodyRequestsSettled
+        && observer.submitSealBodyRequestsInFlight === 0
+        && observer.submitSealBodyFailures === 0
         && observer.submitRequestsStarted === observer.submitRequestsCompleted
         && observer.submitRequestsFailed === 0
         && observer.submitRequestsInFlight === 0
@@ -1262,6 +1377,10 @@ export function fakePortal() {
         submitRequestsInFlight: observer.submitRequestsInFlight,
         submitRequestsRejected: observer.submitRequestsRejected,
         submitPostSealAttempts: observer.submitPostSealAttempts,
+        submitSealBodyRequestsStarted: observer.submitSealBodyRequestsStarted,
+        submitSealBodyRequestsSettled: observer.submitSealBodyRequestsSettled,
+        submitSealBodyRequestsInFlight: observer.submitSealBodyRequestsInFlight,
+        submitSealBodyFailures: observer.submitSealBodyFailures,
         marker: observer.marker,
         observerRequestsStarted: observer.observerRequestsStarted,
         observerPayloadsReceived: observer.observerPayloadsReceived,
@@ -3352,6 +3471,7 @@ async function main() {
       const close = context.close.bind(context);
       const submitRequests = createAdeccoSubmitRequestTracker();
       const pendingLateReports = new Set();
+      let lateReportIntakeSealed = false;
       const isAdeccoSubmitRequest = (request) => {
         try {
           const url = new URL(request.url());
@@ -3376,10 +3496,15 @@ async function main() {
           isSubmit = url.origin === new URL(base).origin && url.pathname === '/adecco-submit' && route.request().method() === 'POST';
         } catch { /* fall through to the existing browser route chain */ }
         if (isSubmit && submitRequests.isSealed()) {
-          const report = fetch(`${base}/adecco-submit-late`, { method: 'POST' });
+          if (lateReportIntakeSealed) {
+            adeccoObserverFlush.failures.push(true);
+            await route.abort();
+            return;
+          }
+          const report = postAdeccoLateReportWithDeadline(`${base}/adecco-submit-late`)
+            .catch(() => { adeccoObserverFlush.failures.push(true); });
           pendingLateReports.add(report);
-          try { await report; } catch { /* the seal snapshot fails closed below */ }
-          finally { pendingLateReports.delete(report); }
+          try { await report; } finally { pendingLateReports.delete(report); }
           await route.abort();
           return;
         }
@@ -3407,16 +3532,16 @@ async function main() {
         const closeResult = await close(...closeArgs);
         const drainedAfterClose = await submitRequests.waitForDrain(1000);
         if (!drainedAfterClose) adeccoObserverFlush.failures.push(true);
-        if (pendingLateReports.size > 0) await Promise.all([...pendingLateReports]);
+        lateReportIntakeSealed = true;
+        const lateReportsDrained = await drainPendingLateReports(pendingLateReports, 1500);
+        if (!lateReportsDrained) adeccoObserverFlush.failures.push(true);
         adeccoObserverFlush.submitCounts = submitRequests.snapshot();
         try {
-          const response = await fetch(`${base}/adecco-submit-seal`, {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify(adeccoObserverFlush.submitCounts),
-          });
-          adeccoObserverFlush.submitChannelSealed = response.status === 204;
-          if (!response.ok) adeccoObserverFlush.failures.push(true);
+          await postAdeccoSubmitSealWithDeadline(
+            `${base}/adecco-submit-seal`,
+            adeccoObserverFlush.submitCounts,
+          );
+          adeccoObserverFlush.submitChannelSealed = true;
         } catch {
           adeccoObserverFlush.submitChannelSealed = false;
           adeccoObserverFlush.failures.push(true);
@@ -3478,6 +3603,14 @@ async function main() {
     state.adeccoTermsTitleUnknown.submitSealExpectedRequests = null;
     state.adeccoTermsTitleUnknown.submitSealSchemaErrors = 0;
     state.adeccoTermsTitleUnknown.submitBarrier = null;
+    state.adeccoTermsTitleUnknown.submitSealBodyRequestsStarted = 0;
+    state.adeccoTermsTitleUnknown.submitSealBodyRequestsSettled = 0;
+    state.adeccoTermsTitleUnknown.submitSealBodyRequestsInFlight = 0;
+    state.adeccoTermsTitleUnknown.submitSealBodyFailures = 0;
+    state.adeccoTermsTitleUnknown.submitSealBodyDeadlineMs = 5000;
+    state.adeccoTermsTitleUnknown.submitSealBodyLifecycle = null;
+    state.adeccoTermsTitleUnknown.submitSealResponseBarrier = null;
+    state.adeccoTermsTitleUnknown.lateReportBarrier = null;
     state.adeccoTermsTitleUnknown.terminal = false;
     adeccoObserverFlush.expectedObservations = 0;
     adeccoObserverFlush.sealed = false;

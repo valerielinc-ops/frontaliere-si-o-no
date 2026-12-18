@@ -5,10 +5,13 @@ import {
   buildAdeccoTermsUnknownMarker,
   countFakeApplicationSubmissionSinks,
   createAdeccoSubmitRequestTracker,
+  drainPendingLateReports,
   fakePortal,
   inspectFakeApplicationSubmissionSinks,
   isExpectedAdeccoTermsUnknownMarker,
+  postAdeccoLateReportWithDeadline,
   postAdeccoSealWithDeadline,
+  postAdeccoSubmitSealWithDeadline,
 } from '../scripts/assisted-application/portal-e2e.mjs';
 
 const cleanObservation = {
@@ -326,6 +329,222 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
       expect(completion.terminal).toBe(false);
       expect(completion.marker.submit_attempted).toBe(true);
     });
+  });
+
+  it.each(['aborted', 'stalled'])('settles an %s submit-seal body and keeps the marker non-terminal', async (mode) => {
+    await withFakePortal(async (portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      const started = deferred();
+      const settled = deferred();
+      portal.state.adeccoTermsTitleUnknown.submitSealBodyDeadlineMs = mode === 'stalled' ? 50 : 5000;
+      portal.state.adeccoTermsTitleUnknown.submitSealBodyLifecycle = {
+        onStarted: () => started.resolve(),
+        onSettled: () => settled.resolve(),
+      };
+      const partial = openIncompleteRequest(port, '/adecco-submit-seal');
+      try {
+        await started.promise;
+        if (mode === 'aborted') partial.abort();
+        await partial.settled;
+        await settled.promise;
+        expect(portal.state.adeccoTermsTitleUnknown.submitSealBodyRequestsStarted).toBe(1);
+        expect(portal.state.adeccoTermsTitleUnknown.submitSealBodyRequestsSettled).toBe(1);
+        expect(portal.state.adeccoTermsTitleUnknown.submitSealBodyRequestsInFlight).toBe(0);
+        expect(portal.state.adeccoTermsTitleUnknown.submitSealBodyFailures).toBe(1);
+        expect(portal.state.adeccoTermsTitleUnknown.submitSealCleanly).toBe(false);
+
+        await seal(port, 1);
+        const completion = JSON.parse((await request(port, '/adecco-finalize', JSON.stringify({
+          expectedObservations: 1,
+          flushSucceeded: true,
+          sealed: true,
+          postSealEvents: 0,
+          submitChannelSealed: false,
+        }))).body);
+        expect(completion.terminal).toBe(false);
+        expect(completion.submitSealBodyRequestsInFlight).toBe(0);
+        expect(completion.submitSealBodyFailures).toBe(1);
+        expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
+      } finally {
+        partial.abort();
+      }
+    });
+  });
+
+  it('bounds submit-seal client timeout through response body drain', async () => {
+    const bodyStarted = deferred();
+    let requestSignal: AbortSignal | undefined;
+    const pendingSeal = postAdeccoSubmitSealWithDeadline(
+      'http://127.0.0.1:1/adecco-submit-seal',
+      cleanSubmitCounts,
+      30,
+      async (_url, options) => {
+        requestSignal = options.signal as AbortSignal;
+        return {
+          ok: true,
+          arrayBuffer: () => {
+            bodyStarted.resolve();
+            return new Promise<ArrayBuffer>(() => {});
+          },
+        } as Response;
+      },
+    );
+    await bodyStarted.promise;
+    await expect(pendingSeal).rejects.toMatchObject({ name: 'TimeoutError' });
+    expect(requestSignal?.aborted).toBe(true);
+  });
+
+  it('keeps finalization non-terminal when the submit-seal response stalls after a valid server seal', async () => {
+    await withFakePortal(async (portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      expect((await seal(port, 1)).status).toBe(204);
+      const entered = deferred();
+      const release = deferred();
+      const completed = deferred();
+      portal.state.adeccoTermsTitleUnknown.submitSealResponseBarrier = {
+        promise: release.promise,
+        onEntered: () => entered.resolve(),
+        onCompleted: () => completed.resolve(),
+      };
+      const pendingSeal = postAdeccoSubmitSealWithDeadline(
+        `http://127.0.0.1:${port}/adecco-submit-seal`,
+        cleanSubmitCounts,
+        40,
+      );
+      try {
+        await entered.promise;
+        await expect(pendingSeal).rejects.toMatchObject({ name: 'TimeoutError' });
+        expect(portal.state.adeccoTermsTitleUnknown.submitSealCleanly).toBe(true);
+
+        release.resolve();
+        await completed.promise;
+        const completion = JSON.parse((await request(port, '/adecco-finalize', JSON.stringify({
+          expectedObservations: 1,
+          flushSucceeded: true,
+          sealed: true,
+          postSealEvents: 0,
+          submitChannelSealed: false,
+        }))).body);
+        expect(completion.submitSealCleanly).toBe(true);
+        expect(completion.submitChannelDrained).toBe(false);
+        expect(completion.terminal).toBe(false);
+        expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
+      } finally {
+        release.resolve();
+        await completed.promise;
+      }
+    });
+  });
+
+  it('bounds a stalled late report, drains its tracked promise, and keeps finalization non-terminal', async () => {
+    await withFakePortal(async (portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      expect((await seal(port, 1)).status).toBe(204);
+      expect((await sealSubmit(port)).status).toBe(204);
+      const entered = deferred();
+      const release = deferred();
+      const completed = deferred();
+      portal.state.adeccoTermsTitleUnknown.lateReportBarrier = {
+        promise: release.promise,
+        onEntered: () => entered.resolve(),
+        onCompleted: () => completed.resolve(),
+      };
+      let lateReportFailed = false;
+      const pendingReports = new Set<Promise<void>>();
+      let lateReport: Promise<void>;
+      lateReport = postAdeccoLateReportWithDeadline(
+        `http://127.0.0.1:${port}/adecco-submit-late`,
+        40,
+      ).catch(() => { lateReportFailed = true; }).finally(() => pendingReports.delete(lateReport));
+      pendingReports.add(lateReport);
+      try {
+        await entered.promise;
+        expect(await drainPendingLateReports(pendingReports, 500)).toBe(true);
+        expect(lateReportFailed).toBe(true);
+        expect(pendingReports.size).toBe(0);
+        expect(portal.state.adeccoTermsTitleUnknown.submitPostSealAttempts).toBe(1);
+
+        release.resolve();
+        await completed.promise;
+        const completion = JSON.parse((await request(port, '/adecco-finalize', JSON.stringify({
+          expectedObservations: 1,
+          flushSucceeded: true,
+          sealed: true,
+          postSealEvents: 0,
+          submitChannelSealed: false,
+        }))).body);
+        expect(completion.submitSealCleanly).toBe(false);
+        expect(completion.submitChannelDrained).toBe(false);
+        expect(completion.terminal).toBe(false);
+        expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
+      } finally {
+        release.resolve();
+        await completed.promise;
+      }
+    });
+  });
+
+  it('keeps finalization non-terminal when a late-report request is rejected', async () => {
+    await withFakePortal(async (_portal, port) => {
+      expect((await observe(port, 1)).status).toBe(204);
+      expect((await seal(port, 1)).status).toBe(204);
+      expect((await sealSubmit(port)).status).toBe(204);
+      let reportFailures = 0;
+      const pendingReports = new Set<Promise<void>>();
+      let lateReport: Promise<void>;
+      lateReport = postAdeccoLateReportWithDeadline(
+        'http://127.0.0.1:1/adecco-submit-late',
+        100,
+        async () => { throw new Error('synthetic late-report transport failure'); },
+      ).catch(() => { reportFailures += 1; }).finally(() => pendingReports.delete(lateReport));
+      pendingReports.add(lateReport);
+      expect(await drainPendingLateReports(pendingReports, 500)).toBe(true);
+      expect(reportFailures).toBe(1);
+      expect(pendingReports.size).toBe(0);
+
+      const completion = JSON.parse((await request(port, '/adecco-finalize', JSON.stringify({
+        expectedObservations: 1,
+        flushSucceeded: false,
+        sealed: true,
+        postSealEvents: 0,
+        submitChannelSealed: true,
+      }))).body);
+      expect(completion.submitSealCleanly).toBe(true);
+      expect(completion.terminal).toBe(false);
+      expect(isExpectedAdeccoTermsUnknownMarker(completion.marker)).toBe(false);
+    });
+  });
+
+  it('aborts a late-report fetch that ignores cancellation when its deadline expires', async () => {
+    let requestSignal: AbortSignal | undefined;
+    await expect(postAdeccoLateReportWithDeadline(
+      'http://127.0.0.1:1/adecco-submit-late',
+      30,
+      async (_url, options) => {
+        requestSignal = options.signal as AbortSignal;
+        return new Promise<Response>(() => {});
+      },
+    )).rejects.toMatchObject({ name: 'TimeoutError' });
+    expect(requestSignal?.aborted).toBe(true);
+  });
+
+  it.each([
+    'http://127.0.0.1:1/adecco-submit-late?unexpected=1',
+    'http://127.0.0.1:1/adecco-submit-late#unexpected',
+    'https://example.invalid/adecco-submit-late',
+  ])('refuses a late-report endpoint outside the exact local fake route: %s', async (url) => {
+    let fetchCalled = false;
+    await expect(postAdeccoLateReportWithDeadline(url, 30, async () => {
+      fetchCalled = true;
+      throw new Error('unexpected fetch');
+    })).rejects.toThrow('invalid synthetic fake-portal endpoint');
+    expect(fetchCalled).toBe(false);
+  });
+
+  it('bounds the pending-late-report drain when a tracked request ignores cancellation', async () => {
+    const pendingReports = new Set([new Promise<void>(() => {})]);
+    await expect(drainPendingLateReports(pendingReports, 25)).resolves.toBe(false);
+    expect(pendingReports.size).toBe(1);
   });
 
   it.each(submissionSinks)('makes %s fail the no-submit marker', (_name, mutate) => {
