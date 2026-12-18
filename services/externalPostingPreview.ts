@@ -3,7 +3,7 @@ import { PREVIEW_EXTERNAL_POSTING_URL } from './functionsBase';
 /** Why the server did not accept a pasted link; the page says each one in its own words. */
 export const EXTERNAL_POSTING_REJECTION_REASONS = [
   'invalid_link', 'not_https', 'not_public', 'too_long', 'login_required', 'unreadable', 'closed',
-  'list_page', 'not_switzerland', 'country_unknown', 'already_applied',
+  'list_page', 'not_a_posting', 'not_switzerland', 'country_unknown', 'already_applied',
 ] as const;
 export type ExternalPostingRejectionReason = (typeof EXTERNAL_POSTING_REJECTION_REASONS)[number];
 

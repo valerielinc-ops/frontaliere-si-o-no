@@ -1033,6 +1033,7 @@ const translations: Record<string, string> = {
  'jobBoard.pasteLink.reason.unreadable': 'Non riusciamo a leggere questo annuncio. Riprova con il link della pagina dell’annuncio.',
  'jobBoard.pasteLink.reason.closed': 'L’annuncio risulta chiuso o non più disponibile.',
  'jobBoard.pasteLink.reason.list_page': 'Questa è una pagina con più annunci. Apri quello che ti interessa e incolla il suo link.',
+ 'jobBoard.pasteLink.reason.not_a_posting': 'Questa pagina descrive un mestiere o un’azienda, non un singolo annuncio. Apri l’annuncio che ti interessa e incolla il suo link.',
  'jobBoard.pasteLink.reason.not_switzerland': 'L’annuncio non è per un posto in Svizzera.',
  'jobBoard.pasteLink.reason.country_unknown': 'Non riusciamo a verificare che il posto sia in Svizzera.',
  'jobBoard.pasteLink.reason.already_applied': 'Ti sei già candidato a questo annuncio con noi.',

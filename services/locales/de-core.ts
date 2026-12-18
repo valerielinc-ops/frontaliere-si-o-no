@@ -997,6 +997,7 @@ const deCore: Record<string, string> = {
  'jobBoard.pasteLink.reason.unreadable': 'Wir können diese Anzeige nicht lesen. Versuche es mit dem Link der Anzeigenseite.',
  'jobBoard.pasteLink.reason.closed': 'Die Anzeige scheint geschlossen oder nicht mehr verfügbar zu sein.',
  'jobBoard.pasteLink.reason.list_page': 'Das ist eine Seite mit mehreren Anzeigen. Öffne die gewünschte und füge ihren Link ein.',
+ 'jobBoard.pasteLink.reason.not_a_posting': 'Diese Seite beschreibt einen Beruf oder ein Unternehmen, keine einzelne Stellenanzeige. Öffne die Anzeige, die dich interessiert, und füge ihren Link ein.',
  'jobBoard.pasteLink.reason.not_switzerland': 'Die Anzeige ist nicht für eine Stelle in der Schweiz.',
  'jobBoard.pasteLink.reason.country_unknown': 'Wir können nicht prüfen, ob die Stelle in der Schweiz liegt.',
  'jobBoard.pasteLink.reason.already_applied': 'Du hast dich über uns bereits auf diese Anzeige beworben.',
