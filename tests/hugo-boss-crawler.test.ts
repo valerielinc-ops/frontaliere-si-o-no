@@ -318,6 +318,13 @@ describe('fetchJobs national pagination', () => {
     const runner = fs.readFileSync(new URL('../scripts/update-hugo-boss-jobs.mjs', import.meta.url), 'utf8');
     expect(runner).toContain('markAuthoritativeEmptySnapshot');
     expect(runner).toContain('isAuthoritativeEmptySnapshot');
+    const completeGate = runner.indexOf('if (snapshot.complete !== true)');
+    const merge = runner.indexOf('await mergeJobs(discovered)');
+    const sliceWriter = runner.indexOf('writeJobsCrawlerSlice(COMPANY_KEY, _sliceJobs);');
+    const summaryGuard = runner.indexOf("registerCrawlerSummaryGuard(COMPANY_KEY, COMPANY_NAME, summaryCounts)");
+    expect(completeGate).toBeGreaterThan(-1);
+    expect(merge).toBeGreaterThan(completeGate);
+    expect(summaryGuard).toBeGreaterThan(sliceWriter);
 
     expect(EMPTY_OK_CRAWLERS.has('hugo-boss')).toBe(false);
   });

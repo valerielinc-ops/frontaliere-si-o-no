@@ -214,14 +214,22 @@ describe('PKB Private Bank crawler parser', () => {
 
   });
 
-  it('wires discovery outcomes into the exit summary guard', () => {
+  it('publishes only complete Arca24 coverage through the verified slice writer', () => {
     expect(PKB_UPDATER).toContain("registerCrawlerSummaryGuard(PKB_KEY, 'PKB', summaryCounts)");
     expect(PKB_UPDATER).toContain('fetchAndParsePkbJobs(summaryCounts)');
-    expect(PKB_UPDATER).toContain('summaryCounts.abortKind = authoritativeEmptySnapshot');
+    expect(PKB_UPDATER).toContain('if (!coverageComplete)');
+    expect(PKB_UPDATER).toContain('refusing to merge or publish the partial snapshot');
     expect(PKB_UPDATER).toContain('abortKindForFetchOutcome(fetchOutcome) ?? \'connection-level-fetch\'');
     expect(PKB_UPDATER).toContain('summaryCounts.lastFetchOutcome = fetchOutcome;');
     expect(PKB_UPDATER).toContain('lastFetchOutcome: summaryCounts.lastFetchOutcome');
     expect(PKB_UPDATER).toContain('authoritativeEmptySnapshot: true');
     expect(PKB_UPDATER).toContain('publishAuthoritativeEmptySnapshot');
+    const emptyWriter = PKB_UPDATER.indexOf('await writeJobsCrawlerSliceVerified(PKB_KEY, [],');
+    const emptyGuard = PKB_UPDATER.indexOf("registerCrawlerSummaryGuard(PKB_KEY, 'PKB', summaryCounts)", emptyWriter);
+    const positiveWriter = PKB_UPDATER.indexOf('await writeJobsCrawlerSliceVerified(PKB_KEY, _sliceJobs,');
+    const positiveGuard = PKB_UPDATER.indexOf("registerCrawlerSummaryGuard(PKB_KEY, 'PKB', summaryCounts)", positiveWriter);
+    expect(emptyGuard).toBeGreaterThan(emptyWriter);
+    expect(positiveGuard).toBeGreaterThan(positiveWriter);
+    expect(PKB_UPDATER).toContain('sourceCoverage: summaryCounts.sourceCoverage');
   });
 });
