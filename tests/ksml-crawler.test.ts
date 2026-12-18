@@ -6,6 +6,7 @@ import {
   isTrustedDomain,
   fetchAllKsmlJobs,
 } from '../scripts/lib/ksml-job-parser.mjs';
+import { fingerprintJob } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { identityUrlKey, mergeUrlKey } from '../scripts/lib/job-url-key.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
 
@@ -231,6 +232,9 @@ describe('KSML (Kanton Bern) crawler parser', () => {
       expect(mergeUrlKey(jobs[0].url)).toBe(mergeUrlKey(legacyUrl));
       expect(identityUrlKey(jobs[0].url)).toBe(legacyUrl.replace('/?', '?'));
       expect(identityUrlKey(jobs[0].url)).toBe(identityUrlKey(legacyUrl));
+      expect(fingerprintJob(jobs[0])).toBe(
+        `url|https://www.ksml.apps.be.ch/ksml?q=stellen%2fad%2f${fixtureId}`,
+      );
     });
 
     it('maps French details and keeps the source body floor', async () => {

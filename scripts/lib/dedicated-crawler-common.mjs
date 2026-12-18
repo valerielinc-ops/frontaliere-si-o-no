@@ -64,6 +64,7 @@ import {
   SOZJOBS_HOST_RE,
   sozjobsJobIdFromPath,
   sozjobsWidgetIdFromPath,
+  identityUrlKey,
   trailingDigitRunFromLeaf,
 } from './job-url-key.mjs';
 import { recordSlugMutation, capSlugArray } from './slug-history-journal.mjs';
@@ -6500,7 +6501,10 @@ export function fingerprintJob(job) {
   const identity = extractJobIdentityFromUrl(job.url || '');
   if (identity) return `id|${identity}`;
 
-  const canonicalUrl = canonicalizeJobUrl(job.url || '');
+  // Keep the existing slug registry fingerprint across the KSML host migration.
+  const canonicalUrl = canonicalizeJobUrl(
+    mergeKey.startsWith('req:ksml:') ? identityUrlKey(job.url) : job.url || '',
+  );
   if (canonicalUrl) return `url|${canonicalUrl}`;
 
   const domain = registrableDomain(hostOf(job.url || '')) || normalizeSpace(job.company).toLowerCase();
