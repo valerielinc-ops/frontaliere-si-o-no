@@ -200,8 +200,47 @@ async function fetchJobListings() {
     isExpectedDetailFilter: isMedimeoChExpectedDetailFilter,
   });
   const detailDrop = listings?.detailDrop;
-  if (listings.length > 0 && (!detailDrop || detailDrop.dropped !== 0)) {
-    throw new Error(`Medimeo CH source snapshot is incomplete: ${JSON.stringify(detailDrop || { missing: true })}`);
+  const expectedFilterCount = listings?.expectedFilterCount;
+  const expectedFilters = listings?.expectedFilters;
+  const expectedGeographyCount = expectedFilters?.source_geography;
+  const expectedTenantCount = expectedFilters?.tenant_scope;
+  const expectedNotFoundCount = expectedFilters?.detail_not_found;
+  const discoveredCount = listings?.discoveredCount;
+  // Thin but successfully read source bodies are an observed publication
+  // filter; reconcile their count without treating them as fetch failures.
+  const sourceBodyFloorFilteredCount = listings?.sourceBodyFloorFilteredCount;
+  if (!detailDrop
+    || !Number.isSafeInteger(detailDrop.dropped)
+    || detailDrop.dropped < 0
+    || !Number.isSafeInteger(expectedFilterCount)
+    || expectedFilterCount < 0
+    || !Number.isSafeInteger(expectedGeographyCount)
+    || expectedGeographyCount < 0
+    || !Number.isSafeInteger(expectedTenantCount)
+    || expectedTenantCount < 0
+    || !Number.isSafeInteger(expectedNotFoundCount)
+    || expectedNotFoundCount < 0
+    || !Number.isSafeInteger(discoveredCount)
+    || discoveredCount < 0
+    || !Number.isSafeInteger(sourceBodyFloorFilteredCount)
+    || sourceBodyFloorFilteredCount < 0
+    || !expectedFilters
+    || expectedGeographyCount + expectedTenantCount + expectedNotFoundCount !== expectedFilterCount
+    || expectedTenantCount !== 0
+    || expectedNotFoundCount !== 0
+    || detailDrop.dropped !== 0
+    || discoveredCount !== listings.length + expectedFilterCount + sourceBodyFloorFilteredCount) {
+    throw new Error(`Medimeo CH source snapshot is incomplete: ${JSON.stringify({
+      detailDrop,
+      expectedFilterCount,
+      expectedFilters,
+      expectedGeographyCount,
+      expectedTenantCount,
+      expectedNotFoundCount,
+      discoveredCount,
+      sourceBodyFloorFilteredCount,
+      outputCount: listings.length,
+    })}`);
   }
   return listings;
 }

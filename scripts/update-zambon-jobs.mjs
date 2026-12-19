@@ -32,7 +32,7 @@ import { dropFabricatedDescriptions } from './lib/drop-fabricated-description.mj
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { markAuthoritativeEmptySnapshot, isAuthoritativeEmptySnapshot } from './lib/authoritative-empty-snapshot.mjs';
-import { archiveRemovedJobsToSlice, readExpiredSlice } from './lib/expired-jobs-archive.mjs';
+import { archiveRemovedJobsToSlice } from './lib/expired-jobs-archive.mjs';
 import { classifyCountryValue } from './lib/prospector/country-inventory.mjs';
 import { isExplicitlyForeign } from './lib/prospector/location-evidence.mjs';
 
@@ -214,11 +214,6 @@ const DETAIL_DELAY_MS = 1000;
 // Only ever recognised to be removed from stored records.
 export const ZAMBON_FABRICATED_DESCRIPTION_RE = /opportunità professionale presso Zambon Svizzera SA|— posizione presso Zambon Svizzera SA a /;
 
-// Monolith + shards of the archive (scripts/lib/expired-slice-store.mjs).
-function readZambonExpiredJobs() {
-  return readExpiredSlice(COMPANY_KEY);
-}
-
 function archivedZambonSourceUrl(entry = {}) {
   const identity = String(entry?.sourceIdentity || '').trim();
   return identity.startsWith('url:') ? identity.slice('url:'.length) : '';
@@ -323,37 +318,23 @@ export function buildZambonJob({ id = '', url, title, datePosted = '', contract 
   };
 }
 
-async function readZambonBodies(rows, { archivedJobs = [], summaryCounts = null } = {}) {
+async function readZambonBodies(rows, { summaryCounts = null } = {}) {
   let read = 0;
-  let restored = 0;
   const sourceBodyFailures = [];
-  const archivedFallbacks = new Map(
-    restoreZambonArchivedJobs(rows, archivedJobs)
-      .map((job) => [extractStableJobId(job.url), job])
-      .filter(([key]) => Boolean(key)),
-  );
   const jobs = [];
   for (const [index, row] of rows.entries()) {
     if (index > 0) await new Promise((resolve) => setTimeout(resolve, DETAIL_DELAY_MS));
     const job = buildZambonJob(row, extractZambonJobBody(await fetchPage(row.url)));
     if (job.description) read += 1;
     else {
-      const fallback = archivedFallbacks.get(extractStableJobId(row?.url));
       sourceBodyFailures.push({
         title: row.title,
         url: row.url,
         reason: 'detail_body_unreadable',
-        ...(fallback ? { fallback: 'expired-job-archive' } : {}),
       });
-      if (fallback) {
-        restored += 1;
-        console.warn(`  ⚠️ ${row.title}: no vacancy text on ${row.url}; using its source-backed expired archive record.`);
-        jobs.push(fallback);
-      } else {
-        console.warn(`  ⚠️ ${row.title}: no vacancy text on ${row.url}`);
-        jobs.push(job);
-      }
+      console.warn(`  ⚠️ ${row.title}: no vacancy text on ${row.url}`);
     }
+    jobs.push(job);
   }
   const parsed = jobs.filter((job) => Boolean(job.description)).length;
   if (summaryCounts) {
@@ -367,19 +348,6 @@ async function readZambonBodies(rows, { archivedJobs = [], summaryCounts = null 
     throw new Error(
       `Zambon detail snapshot is incomplete: ${sourceBodyFailures.length}/${rows.length} advertised vacancy bodies were unreadable`,
     );
-  }
-  // Not one page readable is a source-level failure (e.g. a WAF in front of
-  // NcorePlat), not "every vacancy lost its text": return nothing only when
-  // the source-backed archive cannot safely recover any current row. When it
-  // can, the recovered rows keep the active slice publishable without making
-  // up a description.
-  if (rows.length > 0 && parsed === 0) {
-    if (summaryCounts) summaryCounts.abortKind = 'no-jobs-parsed';
-    console.warn('  ⚠️ No NcorePlat page or source-backed archive record readable in this run — keeping the stored Zambon slice.');
-    return [];
-  }
-  if (restored > 0) {
-    console.log(`  🗄️ Recovered ${restored} current Zambon row(s) from source-backed expired records after detail blocking.`);
   }
   return jobs;
 }
@@ -450,7 +418,6 @@ async function fetchJobs(summaryCounts = null) {
       seniority: raw.seniority || '',
     }));
     return await readZambonBodies(rows, {
-      archivedJobs: readZambonExpiredJobs(),
       summaryCounts,
     });
   }
@@ -497,7 +464,6 @@ async function fetchJobs(summaryCounts = null) {
     source: 'zambon-careers-crawler',
   }));
   return readZambonBodies(rows, {
-    archivedJobs: readZambonExpiredJobs(),
     summaryCounts,
   });
 }
