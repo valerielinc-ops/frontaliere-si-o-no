@@ -275,11 +275,12 @@ export function createFieldMemory({ store = null, memoryMode = 'off', compareMod
     const order = orderedMethods(family, stats);
     const defaultMethod = DEFAULT_METHOD[family];
     const proposed = order.find((method) => !failed.has(method)) || defaultMethod;
-    if (memoryMode === 'shadow') {
-      choices.set(field, { proposed, defaultMethod, priorFailures: stats[proposed]?.fail || 0 });
-      return defaultMethod;
+    if (memoryMode === 'shadow' || proposed !== defaultMethod) {
+      choices.set(field, { mode: memoryMode, proposed, defaultMethod, priorFailures: stats[proposed]?.fail || 0 });
+    } else {
+      choices.delete(field);
     }
-    return proposed;
+    return memoryMode === 'shadow' ? defaultMethod : proposed;
   };
 
   return {

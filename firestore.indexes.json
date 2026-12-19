@@ -1,6 +1,14 @@
 {
   "indexes": [
     {
+      "collectionGroup": "decision_shadow",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "use", "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "ASCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "inbox",
       "queryScope": "COLLECTION_GROUP",
       "fields": [
