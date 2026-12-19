@@ -16,7 +16,7 @@ import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
  * Exports: parseListingPage, parseDetailPage, buildJob, stripHtml, normalizeSpace
  */
 
-import { officialCompetitionDocumentUrl } from './citta-di-lugano-competition-source.mjs';
+import { officialCompetitionDetailUrl, officialCompetitionDocumentUrl } from './citta-di-lugano-competition-source.mjs';
 import { normalizeSourceExpiryDate } from './source-expiry-date.mjs';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { decode as decodeHTML } from 'html-entities';
@@ -123,6 +123,16 @@ function extractTopLevelListItems(html = '') {
   return items;
 }
 
+// The fragment starts just after the outer <ul> opening tag.
+function extractOuterListContent(fragment) {
+  let depth = 1;
+  for (const tag of fragment.matchAll(/<\/?ul\b[^>]*>/gi)) {
+    depth += tag[0][1] === '/' ? -1 : 1;
+    if (depth === 0) return fragment.slice(0, tag.index);
+  }
+  return '';
+}
+
 function extractListingContent(html = '') {
   const sanitized = stripScriptsAndStyles(html);
   const contentMatch = sanitized.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)
@@ -149,19 +159,24 @@ export function parseListingPage(html) {
   const seen = new Set();
   let listingEvidenceCount = 0;
   const listingHtml = extractListingContent(html);
+  const accordion = listingHtml.match(/<div\b[^>]*class=["'][^"']*\baccordion\s+concorsi\b[^"']*["'][^>]*>([\s\S]*?)<div\b[^>]*id=["']Posti_di_lavoro["'][^>]*>[\s\S]*?<ul\b[^>]*>([\s\S]*)/i);
+  const declaredCount = accordion?.[1].match(/\b(?:sono presenti|è presente)\s+(\d+)\s+concors[io]\b/i);
+  const expectedCount = declaredCount ? Number(declaredCount[1]) : null;
+  const listContent = accordion ? extractOuterListContent(accordion[2]) : listingHtml;
 
   // Pattern 1: top-level list items with <strong> job titles
   // e.g. <li><strong>Architetto/a progettista</strong> ... Scadenza: 30.03.2026 ...
   // The CMS nests the document/action links in a second <ul>. A non-balanced
   // regex closes at the first nested </li> and loses the vacancy container.
-  for (const liHtml of extractTopLevelListItems(listingHtml)) {
+  for (const liHtml of extractTopLevelListItems(listContent)) {
     const visibleText = stripHtml(liHtml);
-    const pdfUrl = [...liHtml.matchAll(/<a\b[^>]*\shref\s*=\s*["']([^"']+)["']/gi)]
-      .map(([, href]) => officialCompetitionDocumentUrl(href))
-      .find(Boolean);
-    // eGov routes observed on the listing lead to the common application
-    // service. The official document is the per-competition handoff.
-    if (!pdfUrl) continue;
+    const links = [...liHtml.matchAll(/<a\b[^>]*\shref\s*=\s*["']([^"']+)["']/gi)]
+      .map(([, href]) => href);
+    const pdfUrl = links.map(officialCompetitionDocumentUrl).find(Boolean) || '';
+    const detailUrl = accordion
+      ? links.map(officialCompetitionDetailUrl).find(Boolean)?.href || ''
+      : '';
+    if (!pdfUrl && !detailUrl) continue;
     listingEvidenceCount += 1;
 
     // The CMS used to wrap titles in <strong>; the current page renders the
@@ -183,12 +198,14 @@ export function parseListingPage(html) {
       .map(([, value]) => normalizeSourceExpiryDate(parseSwissDate(value)));
     const deadline = dates.length === 1 ? dates[0] : '';
 
-    if (seen.has(title)) continue;
-    seen.add(title);
+    const identity = pdfUrl || detailUrl;
+    if (seen.has(identity)) continue;
+    seen.add(identity);
 
     jobs.push({
       title,
-      url: pdfUrl,
+      url: identity,
+      ...(detailUrl ? { detailUrl } : {}),
       pdfUrl,
       applyUrl: pdfUrl,
       location: 'Lugano',
@@ -203,11 +220,12 @@ export function parseListingPage(html) {
     && /^\s*Al momento non sono presenti concorsi attivi[.!]?\s*$/im.test(stripHtml(listingHtml));
   Object.defineProperties(jobs, {
     discoveredCount: {
-      value: listingEvidenceCount,
+      value: Math.max(expectedCount ?? 0, listingEvidenceCount),
       enumerable: false,
     },
     fetchOutcome: {
-      value: jobs.length > 0 || explicitlyEmpty ? 'ok' : 'selector_miss',
+      value: (expectedCount === null || expectedCount === jobs.length)
+        && (jobs.length > 0 || explicitlyEmpty) ? 'ok' : 'selector_miss',
       enumerable: false,
     },
   });
