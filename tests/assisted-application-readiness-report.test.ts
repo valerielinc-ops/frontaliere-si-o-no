@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { analyze, render } from '../scripts/assisted-application/readiness-report.mjs';
+import { describe, expect, it, vi } from 'vitest';
+import { analyze, reconcileSwitches, render } from '../scripts/assisted-application/readiness-report.mjs';
 
 const at = Date.now();
 const horizon = 72 * 3600 * 1000;
@@ -40,5 +40,103 @@ describe('application readiness', () => {
     expect(reviewed.compare).toMatchObject({ unreviewed: 0, requiredFalse: 1 });
     expect(reviewed.memory).toMatchObject({ decisions: 1, succeeded: 1, unsafe: 1 });
     expect(render(initial)).not.toMatch(/invented|field-demo|fixture-run/);
+  });
+});
+
+const portal = 'DECISION_USE_PORTAL_PAGE';
+const compare = 'ASSISTED_APPLICATION_PRESUBMIT_COMPARE';
+const memory = 'ASSISTED_APPLICATION_FIELD_MEMORY';
+
+function fixture(state = 'shadow') {
+  const parameter = () => ({
+    defaultValue: { value: state },
+    conditionalValues: { p0_mask_public_fetch: { value: 'off' } },
+  });
+  const config = {
+    get etag() { return '"fixture-etag"'; },
+    conditions: [{ name: 'p0_mask_public_fetch', expression: 'true' }],
+    parameters: { [portal]: parameter(), [compare]: parameter() },
+    parameterGroups: { Runner: { parameters: { [memory]: parameter() } } },
+  };
+  const report = analyze({ records: [], attempts: [], receipts: new Map() });
+  const rc = {
+    validateTemplate: vi.fn(async (next) => ({ ...next, etag: '"validation-etag"' })),
+    publishTemplate: vi.fn(async (next) => next),
+  };
+  return { config, report, rc };
+}
+
+describe('readiness switch reconciliation', () => {
+  it('turns on only the ready grouped flag and preserves the mask byte for byte', async () => {
+    const { config, report, rc } = fixture();
+    report.memory.decisions = 10;
+    const result = await reconcileSwitches(report, config, rc, { apply: true, now: new Date(at) });
+    expect(result.states).toEqual({ [portal]: 'shadow', [compare]: 'shadow', [memory]: 'on' });
+    expect(rc.validateTemplate).toHaveBeenCalledOnce();
+    expect(rc.publishTemplate).toHaveBeenCalledOnce();
+    const next = rc.publishTemplate.mock.calls[0][0];
+    expect(next.etag).toBe(config.etag);
+    expect(next.parameters).toEqual(config.parameters);
+    expect(JSON.stringify(next.conditions)).toBe(JSON.stringify(config.conditions));
+    expect(JSON.stringify(next.parameterGroups.Runner.parameters[memory].conditionalValues))
+      .toBe(JSON.stringify(config.parameterGroups.Runner.parameters[memory].conditionalValues));
+    expect(render(report, result)).toContain(`acceso da solo il ${new Date(at).toISOString().slice(0, 10)}`);
+  });
+
+  it.each(['off', 'unknown'])('blocks activation with violations, unreviewed fields, or a default of %s', async (state) => {
+    const { config, report, rc } = fixture();
+    config.parameterGroups.Runner.parameters[memory].defaultValue.value = state;
+    Object.assign(report.portal, { known: 20, agree: 20, noQuote: 1 });
+    Object.assign(report.compare, { checked: 10, unreviewed: 1 });
+    report.memory.decisions = 10;
+    const result = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(result.states).toEqual({ [portal]: 'shadow', [compare]: 'shadow', [memory]: state });
+    expect(rc.publishTemplate).not.toHaveBeenCalled();
+  });
+
+  it('returns on flags with violations to shadow in the same publication', async () => {
+    const { config, report, rc } = fixture('on');
+    report.portal.wrongSent = 2;
+    report.compare.requiredFalse = 1;
+    report.memory.unsafe = 3;
+    const result = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(result.states).toEqual({ [portal]: 'shadow', [compare]: 'shadow', [memory]: 'shadow' });
+    expect(result.allOn).toBe(false);
+    expect(rc.publishTemplate).toHaveBeenCalledOnce();
+    expect(render(report, result)).toMatch(/^> \*\*Rimesso in ombra da solo: DECISION_USE_PORTAL_PAGE, wrongSent=2/);
+  });
+
+  it.each(['Errore di pubblicazione', 'Conflitto ETag'])('reports %s without recording a change', async (message) => {
+    const { config, report, rc } = fixture('on');
+    const before = JSON.stringify(config);
+    report.portal.noQuote = 1;
+    rc.publishTemplate.mockRejectedValueOnce(new Error(message));
+    const result = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(rc.publishTemplate).toHaveBeenCalledOnce();
+    expect(JSON.stringify(config)).toBe(before);
+    expect(result.states[portal]).toBe('on');
+    expect(result.allOn).toBe(false);
+    expect(result.applied).toEqual([]);
+    expect(render(report, result)).toContain('Pubblicazione Remote Config fallita');
+  });
+
+  it('counts only defaults for allOn even with masked conditionals', async () => {
+    const { config, report, rc } = fixture('on');
+    const result = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(result.allOn).toBe(true);
+    expect(rc.publishTemplate).not.toHaveBeenCalled();
+  });
+
+  it('previews both changes without validating or publishing in report-only mode', async () => {
+    const { config, report, rc } = fixture();
+    config.parameters[compare].defaultValue.value = 'on';
+    report.compare.requiredFalse = 1;
+    report.memory.decisions = 10;
+    const result = await reconcileSwitches(report, config, rc);
+    expect(rc.validateTemplate).not.toHaveBeenCalled();
+    expect(rc.publishTemplate).not.toHaveBeenCalled();
+    expect(result.states).toEqual({ [portal]: 'shadow', [compare]: 'on', [memory]: 'shadow' });
+    expect(render(report, result)).toContain(`accenderei: ${memory}`);
+    expect(render(report, result)).toContain(`rimetterei in ombra: ${compare}, requiredFalse=1`);
   });
 });
