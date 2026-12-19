@@ -259,6 +259,14 @@ describe('decide: switches', () => {
     expect(shadowSink).not.toHaveBeenCalled();
   });
 
+  it('does not record crawler answers in on', async () => {
+    const net = network({ openai: () => reply(openAiOk()) });
+    const shadowSink = vi.fn();
+    const out = await run({ ...ON, DECISION_USE_CRAWLER: 'on' }, { fetchImpl: net.fetchImpl, shadowSink }, { use: 'crawler' });
+    expect(out.state).toMatchObject({ answer: 'form' });
+    expect(shadowSink).not.toHaveBeenCalled();
+  });
+
   it('shadow records a failure and survives a sink that throws', async () => {
     const net = network({ openai: () => reply({}, 500), clef: () => reply({}, 500) });
     const records: any[] = [];

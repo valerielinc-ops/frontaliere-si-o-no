@@ -50,7 +50,7 @@ const memory = 'ASSISTED_APPLICATION_FIELD_MEMORY';
 function fixture(state = 'shadow') {
   const parameter = () => ({
     defaultValue: { value: state },
-    conditionalValues: { p0_mask_public_fetch: { value: 'off' } },
+    conditionalValues: { p0_mask_public_fetch: { useInAppDefault: true } },
   });
   const config = {
     get etag() { return '"fixture-etag"'; },
@@ -121,11 +121,27 @@ describe('readiness switch reconciliation', () => {
     expect(render(report, result)).toContain('Pubblicazione Remote Config fallita');
   });
 
-  it('counts only defaults for allOn even with masked conditionals', async () => {
+  it('ignores the useInAppDefault mask when computing allOn', async () => {
     const { config, report, rc } = fixture('on');
     const result = await reconcileSwitches(report, config, rc, { apply: true });
     expect(result.allOn).toBe(true);
     expect(rc.publishTemplate).not.toHaveBeenCalled();
+  });
+
+  it('keeps allOn false when an explicit conditional is shadow', async () => {
+    const { config, report, rc } = fixture('on');
+    Object.assign(config.parameters[portal].conditionalValues, { cohort: { value: 'shadow' } });
+    expect((await reconcileSwitches(report, config, rc, { apply: true })).allOn).toBe(false);
+  });
+
+  it('reports an off cohort and leaves a ready default in shadow', async () => {
+    const { config, report, rc } = fixture();
+    Object.assign(config.parameters[compare].conditionalValues, { cohort: { value: 'off' } });
+    report.compare.checked = 10;
+    const result = await reconcileSwitches(report, config, rc, { apply: true });
+    expect(result.states[compare]).toBe('shadow');
+    expect(rc.publishTemplate).not.toHaveBeenCalled();
+    expect(render(report, result)).toContain('coorte impostata su off');
   });
 
   it('previews both changes without validating or publishing in report-only mode', async () => {

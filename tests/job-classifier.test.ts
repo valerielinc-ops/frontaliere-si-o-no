@@ -105,8 +105,6 @@ describe('per-task modes', () => {
     expect(first).toMatchObject({ category: 'sales', experienceLevel: 'mid' });
     expect(first).not.toHaveProperty('classifierHints');
     expect(shadowSink.mock.calls[0][0]).toMatchObject([
-      { question: 'category', mode: 'on' },
-      { question: 'level', mode: 'on' },
       { question: 'crossborder', mode: 'shadow' },
     ]);
 

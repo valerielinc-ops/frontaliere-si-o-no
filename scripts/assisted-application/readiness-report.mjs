@@ -126,9 +126,11 @@ export async function reconcileSwitches(report, config, remoteConfig, { apply = 
   let current = config;
   let applied = [];
   let error = false;
+  const cohortOff = FLAGS.filter((flag) => Object.values(switchParameter(config, flag)?.conditionalValues ?? {})
+    .some(({ value }) => value === 'off'));
   const planned = switchRows(report).flatMap(({ flag, ready, violations }) => {
     const state = switchParameter(config, flag)?.defaultValue?.value;
-    if (state === 'shadow' && ready && !violations.length) return [{ flag, to: 'on', violations }];
+    if (state === 'shadow' && ready && !violations.length && !cohortOff.includes(flag)) return [{ flag, to: 'on', violations }];
     if (state === 'on' && violations.length) return [{ flag, to: 'shadow', violations }];
     return [];
   });
@@ -150,12 +152,14 @@ export async function reconcileSwitches(report, config, remoteConfig, { apply = 
     flag, switchParameter(current, flag)?.defaultValue?.value,
   ]));
   return {
-    states, applied, error, preview: apply ? [] : planned, date: now.toISOString().slice(0, 10),
-    allOn: switchRows(report).every(({ flag, violations }) => states[flag] === 'on' && !violations.length),
+    states, applied, error, cohortOff, preview: apply ? [] : planned, date: now.toISOString().slice(0, 10),
+    allOn: switchRows(report).every(({ flag, violations }) => states[flag] === 'on' && !violations.length
+      && Object.values(switchParameter(current, flag)?.conditionalValues ?? {})
+        .every(({ value }) => value === undefined || value === 'on')),
   };
 }
 
-export function render(report, { states = {}, applied = [], preview = [], error, date } = {}) {
+export function render(report, { states = {}, applied = [], preview = [], cohortOff = [], error, date } = {}) {
   const rows = switchRows(report);
   const describeChange = ({ flag, violations }) => [flag, ...violations].join(', ');
   const warnings = applied.filter(({ to }) => to === 'shadow')
@@ -174,7 +178,8 @@ export function render(report, { states = {}, applied = [], preview = [], error,
       const state = states[flag];
       const changed = applied.find((change) => change.flag === flag);
       const action = changed ? ` · ${changed.to === 'on' ? 'acceso da solo' : 'rimesso in ombra'} il ${date}` : '';
-      return `| ${label} | ${ready ? 'PRONTO' : 'non ancora'} | ${['on', 'shadow', 'off'].includes(state) ? state : 'sconosciuto'}${action} | ${counts} |`;
+      const cohort = cohortOff.includes(flag) ? ' · coorte impostata su off, accensione automatica bloccata' : '';
+      return `| ${label} | ${ready ? 'PRONTO' : 'non ancora'} | ${['on', 'shadow', 'off'].includes(state) ? state : 'sconosciuto'}${action}${cohort} | ${counts} |`;
     }),
     ...preview.flatMap((change) => [
       '', `${change.to === 'on' ? 'accenderei' : 'rimetterei in ombra'}: ${describeChange(change)}`,

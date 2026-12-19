@@ -25,7 +25,7 @@
  * `off` never touches the network for a provider. `shadow` asks the model,
  * records the outcome next to the caller's `rules` outcome (never the text)
  * in `decision_shadow`, and answers `null` so the caller's behaviour does not
- * change. `on` answers and records the model outcomes with their mode.
+ * change. `on` answers and records the outcome for portal pages and inbox messages.
  *
  * The text is cleaned before it leaves (decisionRedaction.js), whatever the
  * caller does. Nothing here logs a key, a text or a provider message.
@@ -60,9 +60,9 @@ const SAME_THRESHOLD = Object.freeze({ default: 0.85, it: 0.85, en: 0.85, de: 0.
  * shares the conservative 0.85.
  */
 export const DECISION_USES = Object.freeze({
-  portal_page: Object.freeze({ setting: 'DECISION_USE_PORTAL_PAGE', maxChars: 6_000, thresholds: SAME_THRESHOLD }),
-  inbox: Object.freeze({ setting: 'DECISION_USE_INBOX', maxChars: 8_000, thresholds: SAME_THRESHOLD }),
-  crawler: Object.freeze({ setting: 'DECISION_USE_CRAWLER', maxChars: 8_000, thresholds: SAME_THRESHOLD }),
+  portal_page: Object.freeze({ setting: 'DECISION_USE_PORTAL_PAGE', maxChars: 6_000, thresholds: SAME_THRESHOLD, recordOn: true }),
+  inbox: Object.freeze({ setting: 'DECISION_USE_INBOX', maxChars: 8_000, thresholds: SAME_THRESHOLD, recordOn: true }),
+  crawler: Object.freeze({ setting: 'DECISION_USE_CRAWLER', maxChars: 8_000, thresholds: SAME_THRESHOLD, recordOn: false }),
 });
 
 export function parseDecisionMode(value) {
@@ -456,7 +456,7 @@ async function decideChecked(input, deps) {
   const normalizedLocale = normalizeLocale(locale);
 
   const shadowQuestions = deps.shadowQuestions ?? new Set(mode === 'shadow' ? questions.map(({ name }) => name) : []);
-  const recorded = questions.filter(({ name }) => shadowQuestions.has(name) || Object.hasOwn(outcome.answers ?? {}, name));
+  const recorded = questions.filter(({ name }) => shadowQuestions.has(name) || (definition.recordOn && Object.hasOwn(outcome.answers ?? {}, name)));
   if (recorded.length) {
     const textHash = createHash('sha256').update(cleaned).digest('hex').slice(0, 24);
     try {

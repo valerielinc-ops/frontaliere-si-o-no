@@ -115,11 +115,21 @@ export function buildDecisionStats({ records, orderSent = new Map(), modes = {},
 export async function handleDecisionStats(db, { readSetting = async () => '', nowMs = Date.now(), ordersCollection = 'assisted_applications' } = {}) {
   const sinceDate = new Date(nowMs - DECISION_STATS_WINDOW_DAYS * DAY_MS);
   // One row more than the cap: exactly the cap is not «partial».
-  const snapshot = await db.collection(DECISION_SHADOW_COLLECTION)
-    .where('created_at', '>=', sinceDate).limit(DECISION_STATS_MAX_RECORDS + 1).get();
-  const all = (snapshot.docs || []).map((doc) => doc.data() || {});
-  const partial = all.length > DECISION_STATS_MAX_RECORDS;
-  const records = all.slice(0, DECISION_STATS_MAX_RECORDS);
+  const collection = db.collection(DECISION_SHADOW_COLLECTION);
+  const readWindow = (query) => query.where('created_at', '>=', sinceDate)
+    .limit(DECISION_STATS_MAX_RECORDS + 1).get();
+  let snapshots;
+  try {
+    snapshots = await Promise.all(Object.keys(DECISION_STATS_USES)
+      .map((use) => readWindow(collection.where('use', '==', use))));
+  } catch (error) {
+    // The combined index can still be building when the function rolls out.
+    if (error?.code !== 9 && error?.code !== 'failed-precondition') throw error;
+    snapshots = [await readWindow(collection)];
+  }
+  const partial = snapshots.some(({ docs }) => docs.length > DECISION_STATS_MAX_RECORDS);
+  const records = snapshots.flatMap(({ docs }) => docs.slice(0, DECISION_STATS_MAX_RECORDS)
+    .map((doc) => doc.data() || {}));
   // Every eligible order, in bounded batches one after the other: a cut here would hide a false «sent».
   const refs = sentRefsToCheck(records, { nowMs });
   const orderSent = new Map();
