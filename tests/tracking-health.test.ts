@@ -214,6 +214,10 @@ describe('issue body and workflow', () => {
     expect(workflow).toContain("steps.monitor.outputs.status == 'recovered'");
     expect(workflow).toContain('--priority 1');
     expect(workflow).toContain('--label tracking-health-monitor');
+    const openStep = workflow.slice(workflow.indexOf('Open or update the tracking issue'), workflow.indexOf('Resolve the tracking issue after recovery'));
+    const resolveStep = workflow.slice(workflow.indexOf('Resolve the tracking issue after recovery'), workflow.indexOf('Cleanup credentials'));
+    expect(openStep).toContain('--exact-title');
+    expect(resolveStep).toContain('--exact-title');
     expect(workflow).toContain('Workflow Failure: ${{ github.workflow }}');
   });
 });
