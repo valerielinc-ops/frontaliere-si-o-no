@@ -104,7 +104,7 @@ describe('Tertianum route locality stays bound to the detail title and official 
       'Engineer',
     )).toBeNull();
     expect(parseTertianumUrlMetadata(
-      'https://jobs.tertianum.ch/job/Buchs-Engineer-Base-8900/1234567/',
+      'https://jobs.tertianum.ch/job/Aarburg-Engineer-Base-4663/1234567/',
       'Engineer',
     )).toBeNull();
     expect(parseTertianumUrlMetadata(
