@@ -229,4 +229,98 @@ describe('AssistedApplicationCardPanel', () => {
     expect(scrollIntoView).toHaveBeenCalled();
     delete (Element.prototype as unknown as { scrollIntoView?: unknown }).scrollIntoView;
   });
+
+  describe('both forms ready ahead (the radio only chooses which one shows)', () => {
+    const bothForms = { option: 'now' as const, checkoutId: 'checkout-now', standbyCheckoutId: 'checkout-setup' };
+
+    it('mounts the other form once the first is on screen, never before', async () => {
+      renderPanel(bothForms);
+      await settle();
+      expect(mount).toHaveBeenCalledTimes(1);
+      expect(mount.mock.calls[0][0].checkoutId).toBe('checkout-now');
+
+      act(() => mount.mock.calls[0][0].onLoad?.());
+      await settle();
+      expect(mount).toHaveBeenCalledTimes(2);
+      expect(mount.mock.calls[1][0]).toMatchObject({ checkoutId: 'checkout-setup', amount: '0.00', implicitCardConsent: true });
+    });
+
+    it('switching the radio back and forth mounts nothing, unmounts nothing and creates no checkout', async () => {
+      const { rerender, props } = renderPanel(bothForms);
+      await settle();
+      act(() => mount.mock.calls[0][0].onLoad?.());
+      await settle();
+      act(() => mount.mock.calls[1][0].onLoad?.());
+      expect(mount).toHaveBeenCalledTimes(2);
+
+      for (let round = 0; round < 3; round += 1) {
+        rerender(<AssistedApplicationCardPanel {...props} option="on_submission" checkoutId="checkout-setup" standbyCheckoutId="checkout-now" />);
+        await settle();
+        expect(screen.getByTestId('assisted-application-card-form-on_submission')).toHaveAttribute('data-visible', 'true');
+        expect(screen.getByTestId('assisted-application-card-form-now')).toHaveAttribute('data-visible', 'false');
+        expect(screen.getByTestId('assisted-application-card-submit')).toHaveTextContent('jobBoard.assisted.card.registerCta');
+        expect(screen.getByTestId('assisted-application-card-submit')).toBeEnabled();
+
+        rerender(<AssistedApplicationCardPanel {...props} option="now" checkoutId="checkout-now" standbyCheckoutId="checkout-setup" />);
+        await settle();
+        expect(screen.getByTestId('assisted-application-card-form-now')).toHaveAttribute('data-visible', 'true');
+        expect(screen.getByTestId('assisted-application-card-submit')).toHaveTextContent('jobBoard.assisted.card.payCta');
+      }
+
+      expect(mount).toHaveBeenCalledTimes(2);
+      expect(unmount).not.toHaveBeenCalled();
+    });
+
+    it('keeps the hidden form out of the way (no focus, no screen reader) but with its width', async () => {
+      renderPanel(bothForms);
+      await settle();
+      act(() => mount.mock.calls[0][0].onLoad?.());
+      await settle();
+      const hidden = screen.getByTestId('assisted-application-card-form-on_submission');
+      expect(hidden).toHaveAttribute('aria-hidden', 'true');
+      expect(hidden).toHaveAttribute('inert');
+      expect(hidden.className).toMatch(/invisible/);
+      expect(hidden.className).toMatch(/h-0/);
+      expect(hidden.className.split(/\s+/)).not.toContain('hidden');
+    });
+
+    it('presses the button of the chosen form only, and reports which form is ready', async () => {
+      const onReady = vi.fn();
+      const submitNow = vi.fn();
+      const submitSetup = vi.fn();
+      // Each form has its own submit(): the first mount belongs to «now», the second to the registration.
+      mount.mockImplementationOnce(() => ({ unmount, submit: submitNow }));
+      mount.mockImplementationOnce(() => ({ unmount, submit: submitSetup }));
+      const { rerender, props } = renderPanel({ ...bothForms, onReady });
+      await settle();
+      act(() => mount.mock.calls[0][0].onLoad?.());
+      await settle();
+      act(() => mount.mock.calls[1][0].onLoad?.());
+      expect(onReady).toHaveBeenNthCalledWith(1, 'now');
+      expect(onReady).toHaveBeenNthCalledWith(2, 'on_submission');
+
+      rerender(<AssistedApplicationCardPanel {...props} onReady={onReady} option="on_submission" checkoutId="checkout-setup" standbyCheckoutId="checkout-now" />);
+      await settle();
+      fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+      expect(submitSetup).toHaveBeenCalledTimes(1);
+      expect(submitNow).not.toHaveBeenCalled();
+    });
+
+    it('does not let a failure of the form out of sight break the one on screen, and reports it when its option is chosen', async () => {
+      const onError = vi.fn();
+      mount.mockImplementationOnce(() => ({ unmount, submit }));
+      mount.mockImplementationOnce(() => { throw new Error('sumup_mount_failed'); });
+      const { rerender, props } = renderPanel({ ...bothForms, onError });
+      await settle();
+      act(() => mount.mock.calls[0][0].onLoad?.());
+      await settle();
+      expect(mount).toHaveBeenCalledTimes(2);
+      expect(onError).not.toHaveBeenCalled();
+      expect(screen.getByTestId('assisted-application-card-form-now')).toHaveAttribute('data-visible', 'true');
+
+      rerender(<AssistedApplicationCardPanel {...props} onError={onError} option="on_submission" checkoutId="checkout-setup" standbyCheckoutId="checkout-now" />);
+      await settle();
+      expect(onError).toHaveBeenCalledTimes(1);
+    });
+  });
 });
