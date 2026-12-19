@@ -154,6 +154,19 @@ function individualApplicationOriginQuestion(value) {
     return Boolean(residenceFieldRole(value)) || words.some((word, index) =>
       residenceFieldRole(word) || residenceFieldRole(`${word} ${words[index + 1] || ''}`));
   };
+  // Another person or a company: a referee, whoever referred the candidate, an emergency contact, a manager, an employer, a school
+  // (stems, so «Vorgesetzten», «Arbeitgebers» and «empfohlen» are read). The ONE list of third parties: the runner's planner, the
+  // standard-field rules and the fill extension all read it here. «Family name», «Nom de famille» and «Nome» are the candidate's own.
+  // `\b` does not see an accent, so the boundary is a Unicode lookbehind and the caption is compared in NFC.
+  const OTHER_PARTY_RE = /(?<![\p{L}\p{N}])(?:referee|reference|referenz|referent|referral|referrer|referred\s+by|empfehl|empfohl|raccomand|recommand|r[ée]f[ée]rence|riferiment|segnalat[oai]\s+da|presentat[oai]\s+da|parrain|marraine|manager|supervisor|vorgesetzt|responsabl|superiore|emergen|notfall|urgence|spouse|ehepartner|conjoint|coniuge|partner|parent|eltern|mother|father|mutter|vater|guardian|erziehungsberechtigt|employer|arbeitgeber|employeur|datore|company|firma|unternehmen|entreprise|azienda|organi[sz]ation|organisation|organizzazione|recruiter|interviewer|colleague|kolleg|coll[èe]gue|collega|friend|freund|amico|relative|angeh[öo]rig|contact person|ansprechpartner|kontaktperson|personne de contact|persona di contatto|persona da contattare|school|schule|scuola|[ée]cole|university|universit|institution|sponsor)/iu;
+  const isOtherPartyCaption = value => OTHER_PARTY_RE.test(String(value ?? '').normalize('NFC'));
+  // A telephone caption that is NOT the telephone number: the extension («Phone Extension», «Durchwahl», «interno», «poste») and the
+  // kind of telephone («Phone Device Type», «Telefontyp», «tipo di telefono», «type de téléphone»). The number goes in neither.
+  const PHONE_EXTENSION_RE = /(?<![\p{L}\p{N}])(?:extension|ext\b\.?|durchwahl|nebenstelle|interno|poste(?![\p{L}\p{N}]|\s+(?:actuel|de\s|d['’]|occup)))/iu;
+  const PHONE_DEVICE_TYPE_RE = /(?<![\p{L}\p{N}])(?:(?:phone|device|ger[äa]te?|telefon|t[ée]l[ée]phone|telefono|appareil)[\s-]*(?:number\s+|device\s+|nummer\s+)?(?:type|typ|art)(?![\p{L}])|(?:type|kind)\s+of\s+(?:phone|device)|ger[äa]tetyp|telefontyp|telefonart|tipo\s+(?:di\s+)?(?:telefono|dispositivo|apparecchio)|type\s+d['’]appareil|type\s+de\s+(?:t[ée]l[ée]phone|ligne))/iu;
+  const isPhoneExtensionCaption = value => PHONE_EXTENSION_RE.test(String(value ?? '').normalize('NFC'));
+  const isPhoneDeviceTypeCaption = value => PHONE_DEVICE_TYPE_RE.test(String(value ?? '').normalize('NFC'));
+  const isPhoneSecondaryCaption = value => isPhoneExtensionCaption(value) || isPhoneDeviceTypeCaption(value);
   // Generated consent-purpose guard (build-runner-fields.mjs).
   // consent-purpose:start
 function isOptionalPurpose(...values) {
@@ -458,5 +471,5 @@ function isPrivacyReviewAcknowledgment(value, ...semanticIds) {
   return Boolean(exact && !hasConsentContradiction(value, ...semanticIds));
 }
   // consent-purpose:end
-  root.AssistedApplyControls = Object.freeze({ APPLY_RE, APPLY_LATER_RE, startsApplication, preferredDocumentControls, isNonCvDocumentLabel, residenceFieldRole, explicitResidence, mentionsResidenceFieldRole, isIdentityEmailCaption, hasResidencePurpose, hasTelephonePurpose, nativeQuestionText, individualApplicationOriginQuestion, addressContextContract, hasAddressContextOwnership, isOptionalPurpose, privacySemanticIdentifiers, hasConsentContradiction, minimumDataRetentionOption, isApplicationDataProcessingConsent, privacyReviewAcknowledgmentShape, isPrivacyReviewAcknowledgment });
+  root.AssistedApplyControls = Object.freeze({ APPLY_RE, APPLY_LATER_RE, startsApplication, preferredDocumentControls, isNonCvDocumentLabel, residenceFieldRole, explicitResidence, isOtherPartyCaption, isPhoneSecondaryCaption, isPhoneExtensionCaption, isPhoneDeviceTypeCaption, mentionsResidenceFieldRole, isIdentityEmailCaption, hasResidencePurpose, hasTelephonePurpose, nativeQuestionText, individualApplicationOriginQuestion, addressContextContract, hasAddressContextOwnership, isOptionalPurpose, privacySemanticIdentifiers, hasConsentContradiction, minimumDataRetentionOption, isApplicationDataProcessingConsent, privacyReviewAcknowledgmentShape, isPrivacyReviewAcknowledgment });
 })(globalThis);
