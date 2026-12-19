@@ -310,18 +310,17 @@ async function main() {
     return;
   }
 
-  // Deduplicate by title + city
+  // Deduplicate by stable source identity, not shared title/city text
   const seenKeys = new Set();
   const deduplicated = [];
   for (const job of jobs) {
-    const key = `${normalize(job.title)}|${normalize(job.location)}`;
-    if (!seenKeys.has(key)) {
-      seenKeys.add(key);
-      deduplicated.push(job);
-    }
+    const key = extractStableJobId(job.url);
+    if (key && seenKeys.has(key)) continue;
+    if (key) seenKeys.add(key);
+    deduplicated.push(job);
   }
   if (deduplicated.length < jobs.length) {
-    console.log(`🔄 Deduplicated: ${jobs.length} → ${deduplicated.length} unique`);
+    console.log(`🔄 Deduplicated by source identity: ${jobs.length} → ${deduplicated.length} unique`);
   }
 
   const { total, added, updated, diff} = mergeJobs(deduplicated);

@@ -52,11 +52,11 @@ mergeLocaleTextMap,
 } from './lib/dedicated-crawler-common.mjs';
 import {
   parseListingPage,
-  parseDetailPage,
   buildJob,
   stripHtml,
   CITTA_DI_LUGANO_FABRICATED_DESCRIPTION_RE,
 } from './lib/citta-di-lugano-job-parser.mjs';
+import { competitionDocumentFromDetail } from './lib/citta-di-lugano-competition-source.mjs';
 import { dropFabricatedDescriptions } from './lib/drop-fabricated-description.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
@@ -133,7 +133,20 @@ async function fetchJobs() {
   console.log(`📋 Found ${rawListings.length} listing(s) on career page.`);
 
   const jobs = [];
-  for (const listing of rawListings) {
+  for (const rawListing of rawListings) {
+    let listing = rawListing;
+    if (listing.detailUrl && !listing.pdfUrl) {
+      let pdfUrl;
+      try {
+        const detail = await fetchHtml(listing.detailUrl, timeoutMs);
+        pdfUrl = competitionDocumentFromDetail(detail, listing.detailUrl);
+      } catch (error) {
+        console.warn(`⚠️ Competition detail unavailable: ${error.message}`);
+        continue;
+      }
+      if (!pdfUrl) continue;
+      listing = { ...listing, url: pdfUrl, pdfUrl, applyUrl: pdfUrl };
+    }
     listing.crawlObservedAt = observedAt;
     let job = buildJob(listing);
     if (!job) continue;
@@ -290,13 +303,13 @@ async function main() {
   summaryCounts.parsed = discoveredJobs.length;
   summaryCounts.lastFetchOutcome = fetchResult.fetchOutcome;
   let diff = { newJobs: [], updatedJobs: [], removedJobs: [], unchangedCount: 0, unchangedJobs: [] };
+  if (fetchResult.fetchOutcome === 'selector_miss' || discoveredJobs.length < fetchResult.discoveredCount) {
+    console.log('ℹ️  Incomplete competition observation — keeping the stored slice.');
+    return;
+  }
   if (discoveredJobs.length === 0) {
     const abortKind = 'no-jobs-parsed';
     if (CRAWLER_ABORT_KINDS.has(abortKind)) summaryCounts.abortKind = abortKind;
-    if (fetchResult.fetchOutcome === 'selector_miss') {
-      console.log('ℹ️  Incomplete competition observation — keeping the stored slice.');
-      return;
-    }
     console.log('ℹ️  No job listings found — skipping crawl.');
     // The stored jobs are kept, without the text the crawler once wrote
     // into them (the merge would have removed it).

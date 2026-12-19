@@ -497,10 +497,13 @@ export async function buildDraft(ctx) {
     sourceLang: posting.sourceLang || '',
     titleByLocale: portalTitleByLocale,
     titles: portalTitleByLocale,
+    jobRoomAdvertisementIdentityStatus: posting.jobRoomAdvertisementIdentityStatus || '',
+    jobRoomAdvertisementId: posting.jobRoomAdvertisementId || '',
     jobRoomChannelResolved: posting.jobRoomChannelResolved === true,
     jobRoomApplyUrl: posting.jobRoomApplyUrl || '',
     jobRoomFormUrl: posting.jobRoomFormUrl || '',
     jobRoomExternalUrl: posting.jobRoomExternalUrl || '',
+    publishedPostingUrl: posting.publishedPostingUrl || '',
   };
   const readPortal = ctx.readPortalRequirements || ctx.readPortalQuestions;
   const portalPostingUrl = postingAddressForPortal({
@@ -729,6 +732,8 @@ export async function buildDraft(ctx) {
       postingTitle: posting.sourceTitle || '',
       sourceLang: posting.sourceLang || '',
       titleByLocale: portalTitleByLocale,
+      jobRoomAdvertisementIdentityStatus: posting.jobRoomAdvertisementIdentityStatus || '',
+      jobRoomAdvertisementId: posting.jobRoomAdvertisementId || '',
       jobRoomChannelResolved: posting.jobRoomChannelResolved === true,
       jobRoomApplyUrl: posting.jobRoomApplyUrl || '',
       jobRoomFormUrl: posting.jobRoomFormUrl || '',

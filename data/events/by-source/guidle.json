@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "guidle",
   "sourceName": "Guidle",
-  "assembledAt": "2026-12-18T11:45:41.822Z",
+  "assembledAt": "2026-12-19T11:06:41.392Z",
   "events": [
     {
       "id": "guidle:AJdd68h",
@@ -271203,6 +271203,2892 @@
       },
       "recurring": false,
       "sourceDescriptionHash": "2fe81d44fc9c4ad46f711539d9013a5ed4513734b03a62efb5ec9c1a35c355c0"
+    },
+    {
+      "id": "guidle:AVH4ipC",
+      "title": "Basketball SB League: Starwings Basket — BBC Monthey-Chablais",
+      "titleByLocale": {
+        "it": "Basketball SB League: Starwings Basket — BBC Monthey-Chablais",
+        "en": "Basketball SB League: Starwings Basketball — BBC Monthey-Chablais",
+        "de": "Basketball SB League: Starwings Basketball – BBC Monthey-Chablais",
+        "fr": "Basketball SB League : Starwings Basket — BBC Monthey-Chablais"
+      },
+      "startDate": "2027-04-14",
+      "endDate": "2027-04-14",
+      "startTime": "20:00",
+      "category": "Basket",
+      "venue": "Sporthalle",
+      "comune": "Birsfelden",
+      "canton": "BL",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/birsfelden/basketball-sb-league-starwings-basket-bbc-monthey-chablais_AVH4ipC",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Sternenfeldstr. 9",
+        "postalCode": "4127"
+      },
+      "geo": {
+        "lat": 47.551814,
+        "lng": 7.6323883
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "b936deb3d240e17e7078eed2fb94b5c720596994ae2ca564df9aabf11c391867"
+    },
+    {
+      "id": "guidle:AwNtQqw",
+      "title": "Basketball SB League: Starwings Basket — Pully Lausanne Foxes",
+      "titleByLocale": {
+        "it": "Basketball SB League: Starwings Basket — Pully Lausanne Foxes",
+        "en": "Basketball SB League: Starwings Basketball — Pully Lausanne Foxes",
+        "de": "Basketball SB Liga: Starwings Basket — Pully Lausanne Foxes",
+        "fr": "Basketball SB League : Starwings Basket — Pully Lausanne Foxes"
+      },
+      "startDate": "2027-03-10",
+      "endDate": "2027-03-10",
+      "startTime": "19:30",
+      "category": "Basket",
+      "venue": "Sporthalle",
+      "comune": "Birsfelden",
+      "canton": "BL",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/birsfelden/basketball-sb-league-starwings-basket-pully-lausanne-foxes_AwNtQqw",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Sternenfeldstr. 9",
+        "postalCode": "4127"
+      },
+      "geo": {
+        "lat": 47.551814,
+        "lng": 7.6323883
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "91c2076073ebafa308370a63f9070421bc34c7bd815e3283b322d9769789fd6e"
+    },
+    {
+      "id": "guidle:ApyK5K3",
+      "title": "Basketball SB League: BBC Monthey-Chablais — Lions de Genève pwd by Grand-Saconnex",
+      "titleByLocale": {
+        "it": "Basketball SB League: BBC Monthey-Chablais — Lions de Genève pwd by Grand-Saconnex",
+        "en": "Basketball SB League: BBC Monthey",
+        "de": "Basketball SB Liga: BBC Monthey-Chablais — Lions de Genève pwd von Grand-Saconnex",
+        "fr": "Basketball SB League : BBC Monthey-Chablais — Lions de Genève pwd par Grand-Saconnex"
+      },
+      "startDate": "2027-03-10",
+      "endDate": "2027-03-10",
+      "startTime": "19:30",
+      "category": "Basket",
+      "venue": "Collége Reposieux",
+      "comune": "Monthey",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/monthey/basketball-sb-league-bbc-monthey-chablais-lions-de-geneve-pwd-by-grand-saconnex_ApyK5K3",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Rue du Tonkin 28",
+        "postalCode": "1870"
+      },
+      "geo": {
+        "lat": 46.2591453,
+        "lng": 6.953031
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "58d3a814e44ded959b861912c32989909dd8fe2caa7057a61fc1aa953d123526"
+    },
+    {
+      "id": "guidle:AyKUuaT",
+      "title": "Basketball SB League: GC Zürich — Fribourg Olympic",
+      "titleByLocale": {
+        "it": "Basketball SB League: GC Zürich — Fribourg Olympic",
+        "en": "Basketball SB League: GC Zürich — Friborg Olympic",
+        "de": "Basketball SB Liga: GC Zürich — Friburg Olympic",
+        "fr": "Basketball SB League : GC Zurich — Fribourg Olympic"
+      },
+      "startDate": "2027-04-13",
+      "endDate": "2027-04-13",
+      "startTime": "19:30",
+      "category": "Basket",
+      "venue": "Im Birch Zürich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/zuerich/basketball-sb-league-gc-zuerich-fribourg-olympic_AyKUuaT",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Margrit-Rainer-Str. 5",
+        "postalCode": "8050"
+      },
+      "geo": {
+        "lat": 47.4154231,
+        "lng": 8.5401622
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d89b4598a20ae7e654a5efa9889f093f1a728ef388e26ac67ae38fed8f0e17c5"
+    },
+    {
+      "id": "guidle:AEP4VMY",
+      "title": "Basketball SB League: GC Zürich — Union Neuchâtel Basket",
+      "titleByLocale": {
+        "it": "Basketball SB League: GC Zürich — Union Neuchâtel Basket",
+        "en": "Basketball SB League: GC Zrich",
+        "de": "Basketball SB Liga: GC Zürich — Union Neuchâtel Basket",
+        "fr": "Basketball SB League : GC Zürich — Union Neuchâtel Basket"
+      },
+      "startDate": "2027-03-07",
+      "endDate": "2027-03-07",
+      "startTime": "16:00",
+      "category": "Basket",
+      "venue": "Im Birch Zürich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/zuerich/basketball-sb-league-gc-zuerich-union-neuchatel-basket_AEP4VMY",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Margrit-Rainer-Str. 5",
+        "postalCode": "8050"
+      },
+      "geo": {
+        "lat": 47.4154231,
+        "lng": 8.5401622
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f76a861b3d63fe694b10e25146e922982c1a66a604fd26169f207a3825e69287"
+    },
+    {
+      "id": "guidle:A2MA8Fg",
+      "title": "Basketball SB League: Fribourg Olympic — Lions de Genève pwd by Grand-Saconnex",
+      "titleByLocale": {
+        "it": "Basketball SB League: Fribourg Olympic — Lions de Genève pwd by Grand-Saconnex",
+        "en": "Basketball SB League: Fribourg Olympic — Geneva Lions pwd by Grand-Saconnex",
+        "de": "Basketball SB Liga: Fribourg Olympic — Geneva Lions mit Grand-Saconnex",
+        "fr": "Basketball SB League : Fribourg Olympic — Geneva Lions pwd par Grand-Saconnex"
+      },
+      "startDate": "2027-03-20",
+      "endDate": "2027-03-20",
+      "startTime": "19:30",
+      "category": "Basket",
+      "venue": "Halle Omnisport Saint-Léonard",
+      "comune": "Fribourg",
+      "canton": "FR",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/fribourg/basketball-sb-league-fribourg-olympic-lions-de-geneve-pwd-by-grand-saconnex_A2MA8Fg",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Allée du Cimetière 3",
+        "postalCode": "1700"
+      },
+      "geo": {
+        "lat": 46.8186014,
+        "lng": 7.1566699
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "29329dcc731c54d0d099c2771eab35a165761f3a270789ac1dbf631769034a49"
+    },
+    {
+      "id": "guidle:Arc8dUF",
+      "title": "Basketball SB League: Fribourg Olympic — A++ Massagno",
+      "titleByLocale": {
+        "it": "Basketball SB League: Fribourg Olympic — A++ Massagno",
+        "en": "Basketball SB League: Friborg Olympic — A++ Massagno",
+        "de": "Basketball SB Liga: Fribourg Olympic — A++ Massagno",
+        "fr": "Basketball SB League : Fribourg Olympic — A++ Massagno"
+      },
+      "startDate": "2027-03-06",
+      "endDate": "2027-03-06",
+      "startTime": "19:30",
+      "category": "Basket",
+      "venue": "Halle Omnisport Saint-Léonard",
+      "comune": "Fribourg",
+      "canton": "FR",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/fribourg/basketball-sb-league-fribourg-olympic-a-massagno_Arc8dUF",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Allée du Cimetière 3",
+        "postalCode": "1700"
+      },
+      "geo": {
+        "lat": 46.8186014,
+        "lng": 7.1566699
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f99ba859f0f79d86a7ddba708830e210ece43bca3c0f19070f46b1bb5dc85621"
+    },
+    {
+      "id": "guidle:AYrnVXy",
+      "title": "Basketball SB League: Starwings Basket — A++ Massagno",
+      "titleByLocale": {
+        "it": "Basketball SB League: Starwings Basket — A++ Massagno",
+        "en": "SB League Basketball: Starwings Basket — A++ Massagno",
+        "de": "SB League Basketball: Starwings Basket — A++ Massagno",
+        "fr": "SB League Basketball : Starwings Basket — A++ Massagno"
+      },
+      "startDate": "2027-04-03",
+      "endDate": "2027-04-03",
+      "startTime": "17:30",
+      "category": "Basket",
+      "venue": "Sporthalle",
+      "comune": "Birsfelden",
+      "canton": "BL",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/birsfelden/basketball-sb-league-starwings-basket-a-massagno_AYrnVXy",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Sternenfeldstr. 9",
+        "postalCode": "4127"
+      },
+      "geo": {
+        "lat": 47.551814,
+        "lng": 7.6323883
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "71b0ebd2776e3a15758ebfd385290e98e9bb8210ff4453e12e28da7c6f5a5d54"
+    },
+    {
+      "id": "guidle:AkNvwtC",
+      "title": "Basketball SB League: Pully Lausanne Foxes — Lugano Tigers",
+      "titleByLocale": {
+        "it": "Basketball SB League: Pully Lausanne Foxes — Lugano Tigers",
+        "en": "Basketball SB League: Pull La",
+        "de": "Basketball SB Liga: Pully Lausanne Foxes — Lugano Tigers",
+        "fr": "Basketball SB League : Pully Lausanne Foxes — Lugano Tigers"
+      },
+      "startDate": "2027-04-13",
+      "endDate": "2027-04-13",
+      "startTime": "19:30",
+      "category": "Basket",
+      "venue": "Centre sportif de la Vallée de la Jeunesse",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/lausanne/basketball-sb-league-pully-lausanne-foxes-lugano-tigers_AkNvwtC",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Chemin de la Prairie 11b",
+        "postalCode": "1007"
+      },
+      "geo": {
+        "lat": 46.5224353,
+        "lng": 6.6051579
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "bddd913ea83115560366168213dd9476c424d7fdcd8a24aeb284855bd34a163c"
+    },
+    {
+      "id": "guidle:AKdqWQg",
+      "title": "Basketball SB League: Lions de Genève pwd by Grand-Saconnex — Starwings Basket",
+      "titleByLocale": {
+        "it": "Basketball SB League: Lions de Genève pwd by Grand-Saconnex — Starwings Basket",
+        "en": "Basketball SB League: Geneva Lions pwd by Grand-Saconnex — Starwings Basket",
+        "de": "Basketball SB Liga: Geneva Lions mit Grand-Saconnex – Starwings Basket",
+        "fr": "Basketball SB League : Geneva Lions pwd par Grand-Saconnex — Starwings Basket"
+      },
+      "startDate": "2027-03-27",
+      "endDate": "2027-03-27",
+      "startTime": "18:00",
+      "category": "Basket",
+      "venue": "Salle polyvalente Pommier",
+      "comune": "Le Grand-Saconnex",
+      "canton": "GE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/le-grand-saconnex/basketball-sb-league-lions-de-geneve-pwd-by-grand-saconnex-starwings-basket_AKdqWQg",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "11, Ch. du Pommier",
+        "postalCode": "1218"
+      },
+      "geo": {
+        "lat": 46.2286678,
+        "lng": 6.1228202
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c975c4c1dade318c10b85e348f5b573b024e171dabbfff87677fa6a2746ef3cc"
+    },
+    {
+      "id": "guidle:AUywEQL",
+      "title": "8. NostalSki-Rennen auf dem Iltios Unterwasser - Samstag, 27. Februar 2027",
+      "titleByLocale": {
+        "it": "8. NostalSki-Rennen auf dem Iltios Unterwasser - Samstag, 27. Februar 2027",
+        "en": "8. NostalSki Race on the Iltios Underwater - Saturday, 27. February 2027",
+        "de": "8. NostalSki-Rennen auf der Iltios Unterwasser – Samstag, 27. Februar 2027",
+        "fr": "8. Course NostalSki sur l'Iltios Underwater - samedi 27. Février 2027"
+      },
+      "startDate": "2027-02-27",
+      "endDate": "2027-02-27",
+      "startTime": "08:00",
+      "category": "Piaggere nel neve",
+      "venue": "Bergstation Iltios",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/unterwasser/8-nostalski-rennen-auf-dem-iltios-unterwasser-samstag-27-februar-2027_AUywEQL",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": null,
+        "currency": "CHF",
+        "isFree": false
+      },
+      "address": {
+        "postalCode": "9657"
+      },
+      "geo": {
+        "lat": 47.1852393,
+        "lng": 9.3122866
+      },
+      "recurring": false,
+      "performer": {
+        "name": "DJane Gaiss: Café-Bar Talstation Iltios Unterwasser"
+      },
+      "sourceDescriptionHash": "dbb5838f887691a960e3849865d78bc5ae7012d963fa33fccbaddb7dd38cc636"
+    },
+    {
+      "id": "guidle:ARVKkpk",
+      "title": "Wanderung durchs Rothenthurmer Hochmoor",
+      "titleByLocale": {
+        "it": "Wanderung durchs Rothenthurmer Hochmoor",
+        "en": "Hiking through Rothenthurmer's Hochmoor",
+        "de": "Wandern durch das Hochmoor von Rothenthurmer",
+        "fr": "Randonnée à travers le Hochmoor de Rothenthurmer"
+      },
+      "startDate": "2027-05-21",
+      "endDate": "2027-05-21",
+      "startTime": "00:00",
+      "category": "Escursionismo",
+      "venue": "Postautohaltestelle Waldegg, Birmensdorferstrasse",
+      "comune": "Uitikon",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/erlebnisse/alle/uitikon-waldegg/wanderung-durchs-rothenthurmer-hochmoor_ARVKkpk",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "8142"
+      },
+      "geo": {
+        "lat": 47.368236,
+        "lng": 8.463464
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "0ae70a8c8c47c76f13858cb5cbd457c25058edaae227899fbd3312a66536df04"
+    },
+    {
+      "id": "guidle:ApY7bXY",
+      "title": "Wanderung rund um den Mauesee",
+      "titleByLocale": {
+        "it": "Wanderung rund um den Mauesee",
+        "en": "Wandering around the Mauesee",
+        "de": "Umherwandern am Mauesee",
+        "fr": "Errer dans la Mauesee"
+      },
+      "startDate": "2027-06-25",
+      "endDate": "2027-06-25",
+      "startTime": "00:00",
+      "category": "Escursionismo",
+      "venue": "Bahnhof Uitikon Waldegg",
+      "comune": "Uitikon",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/erlebnisse/alle/uitikon-waldegg/wanderung-rund-um-den-mauesee_ApY7bXY",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "8142"
+      },
+      "geo": {
+        "lat": 47.366154,
+        "lng": 8.465544
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e9a8d4d34fe71a91ccd2bad7e8ce0b2f7b84c5b034e13139972d51f334a7c707"
+    },
+    {
+      "id": "guidle:AuqBeYk",
+      "title": "Wanderung über den Seerücken",
+      "titleByLocale": {
+        "it": "Wanderung über den Seerücken",
+        "en": "Wandering over the Seerücken",
+        "de": "Wandern über die Seerücken",
+        "fr": "Errer sur le Seerücken"
+      },
+      "startDate": "2027-07-23",
+      "endDate": "2027-07-23",
+      "startTime": "00:00",
+      "category": "Escursionismo",
+      "venue": "Bahnhof Uitikon Waldegg",
+      "comune": "Uitikon",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/erlebnisse/alle/uitikon-waldegg/wanderung-ueber-den-seeruecken_AuqBeYk",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "8142"
+      },
+      "geo": {
+        "lat": 47.366154,
+        "lng": 8.465544
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d13b741b58ebff063922145c90e7ae8eed6cd7c96571ebc3f57aa9630818bc57"
+    },
+    {
+      "id": "guidle:AAwcbsF",
+      "title": "Wanderung zum Sihlsprung",
+      "titleByLocale": {
+        "it": "Wanderung zum Sihlsprung",
+        "en": "Hiking to the Sihlsprung",
+        "de": "⑤anderung zum Sihlsprung",
+        "fr": "Randonnée vers le Sihlsprung"
+      },
+      "startDate": "2027-08-27",
+      "endDate": "2027-08-27",
+      "startTime": "00:00",
+      "category": "Escursionismo",
+      "venue": "Postautohaltestelle Waldegg, Birmensdorferstrasse",
+      "comune": "Uitikon",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/erlebnisse/alle/uitikon-waldegg/wanderung-zum-sihlsprung_AAwcbsF",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "8142"
+      },
+      "geo": {
+        "lat": 47.368236,
+        "lng": 8.463464
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "0194d1a2149695dd4307aa2b7a46cf0dff3c676e425090a5f14ec7b9e65a093d"
+    },
+    {
+      "id": "guidle:AuHmnYM",
+      "title": "Wanderung der Reuss entlang von Bremgarten nach Mellingen",
+      "titleByLocale": {
+        "it": "Wanderung der Reuss entlang von Bremgarten nach Mellingen",
+        "en": "Wandering of the Reuss from Bremgarten to Mellingen",
+        "de": "Wandern der Reuss von Bremgarten nach Mellingen",
+        "fr": "Errance du Reuss de Bremgarten à Mellingen"
+      },
+      "startDate": "2027-09-24",
+      "endDate": "2027-09-24",
+      "startTime": "00:00",
+      "category": "Escursionismo",
+      "venue": "Postautohaltestelle Waldegg, Birmensdorferstrasse",
+      "comune": "Uitikon",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/erlebnisse/alle/uitikon-waldegg/von-bremgarten-nach-mellingen-der-reuss-entlang_AuHmnYM",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "8142"
+      },
+      "geo": {
+        "lat": 47.368236,
+        "lng": 8.463464
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "df91fbb4c2cc16bd0c3f9eeaf886ad12ba902ef8289cba3509de0797975644d3"
+    },
+    {
+      "id": "guidle:A8DqYPT",
+      "title": "Wanderung entlang dem Köntalersee",
+      "titleByLocale": {
+        "it": "Wanderung entlang dem Köntalersee",
+        "en": "Wandering along the Köntalersee",
+        "de": "Wandern entlang des Köntalersees",
+        "fr": "Déambuler le long du Köntalersee"
+      },
+      "startDate": "2027-10-22",
+      "endDate": "2027-10-22",
+      "startTime": "00:00",
+      "category": "Escursionismo",
+      "venue": "Bahnhof SBB Wiedikon",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/erlebnisse/alle/zuerich/wanderung-entlang-dem-koentalersee_A8DqYPT",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Baumgartnerstrasse 80",
+        "postalCode": "8003"
+      },
+      "geo": {
+        "lat": 47.3720289,
+        "lng": 8.5236748
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8d090056004741a64706cb24d3b7b7293cdb8cdb23163ae737a6f04611e48dba"
+    },
+    {
+      "id": "guidle:ABii4M5",
+      "title": "Wanderung von Hausen nach Mettmenstetten",
+      "titleByLocale": {
+        "it": "Wanderung von Hausen nach Mettmenstetten",
+        "en": "Wanderung von Hausen nach Mettmenstetten",
+        "de": "Wanderung von Hausen nach Mettmenstetten",
+        "fr": "Wanderung von Hausen nach Mettmenstetten"
+      },
+      "startDate": "2027-11-19",
+      "endDate": "2027-11-19",
+      "startTime": "00:00",
+      "category": "Escursionismo",
+      "venue": "Postautohaltestelle Waldegg, Birmensdorferstrasse",
+      "comune": "Mettmenstetten",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/erlebnisse/alle/uitikon-waldegg/wanderung-von-hausen-nach-mettmenstetten_ABii4M5",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "8142"
+      },
+      "geo": {
+        "lat": 47.368236,
+        "lng": 8.463464
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ca18ec43d1d5793552bb634b0311e1e72930714a72e38c6fbef5366c7d230f4d"
+    },
+    {
+      "id": "guidle:A8KQVd1",
+      "title": "Mittagesmenü - Zusatzangebot",
+      "titleByLocale": {
+        "it": "Mittagesmenü - Zusatzangebot",
+        "en": "Mittagesmenü - Zusatzangebot",
+        "de": "Mittagesmenü - Zusatzangebot",
+        "fr": "Mittagesmenü - Zusatzangebot"
+      },
+      "startDate": "2027-07-03",
+      "endDate": "2027-07-03",
+      "startTime": "12:00",
+      "category": "Altri sport",
+      "venue": "Sportanlage Tannenbrunn Sissach",
+      "comune": "Sissach",
+      "canton": "BL",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/sissach/mittagesmenue-zusatzangebot_A8KQVd1",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 34,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Zunzgerstrasse 60",
+        "postalCode": "4450"
+      },
+      "geo": {
+        "lat": 47.458803,
+        "lng": 7.8062071
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Nordwestschweizerisches Schwingfest"
+      },
+      "sourceDescriptionHash": "3ec9d1c9181ab18221d82542f1d36f3682471f338af461e759dac426d01f9ef0"
+    },
+    {
+      "id": "guidle:Ah9SyB7",
+      "title": "Campionati mondiali di canottaggio 2027 a Lucerna",
+      "titleByLocale": {
+        "it": "Campionati mondiali di canottaggio 2027 a Lucerna",
+        "en": "2027 World Rowing Championships in Lucerne",
+        "de": "2027 World Rowing Championships Lucerne",
+        "fr": "Championnats du monde d'aviron 2027 à Lucerne"
+      },
+      "startDate": "2027-08-23",
+      "endDate": "2027-08-29",
+      "startTime": "10:00",
+      "category": "Canottaggio",
+      "venue": "Rotsee",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/events/popular/lucerne/2027-world-rowing-championships-lucerne_Ah9SyB7",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "postalCode": "6006"
+      },
+      "geo": {
+        "lat": 47.0695153,
+        "lng": 8.31391
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Public Viewing"
+      },
+      "sourceDescriptionHash": "e35e6adefb316ac82b913566a1b16b890d38d2e14e202476e67c914aa60470e3"
+    },
+    {
+      "id": "guidle:A2xyAca",
+      "title": "Emmentaler Ballontage 2027",
+      "titleByLocale": {
+        "it": "Emmentaler Ballontage 2027",
+        "en": "Emmentaler Ballontage 2027",
+        "de": "Emmentaler Ballontage 2027",
+        "fr": "Emmentaler Ballontage 2027"
+      },
+      "startDate": "2027-05-06",
+      "endDate": "2027-05-06",
+      "startTime": "17:30",
+      "category": "Aviazione",
+      "comune": "Burgdorf",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/burgdorf/emmentaler-ballontage-2027_A2xyAca",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": null,
+        "currency": "CHF",
+        "isFree": false
+      },
+      "geo": {
+        "lat": 47.0538492,
+        "lng": 7.6175761
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a90a088979b6cd977dac9f8921bd69664cedb6ee182b88af7a00e0a88ffef85e"
+    },
+    {
+      "id": "guidle:AVK8Hmb",
+      "title": "Alpenruh, Retreat Auszeit",
+      "titleByLocale": {
+        "it": "Alpenruh, Retreat Auszeit",
+        "en": "Movement, shining, enjoying",
+        "de": "Alpenruh, Retreat Auszeit",
+        "fr": "Mouvement, Éclat, Apprécier"
+      },
+      "startDate": "2027-02-24",
+      "endDate": "2027-02-24",
+      "startTime": "15:00",
+      "category": "Wellness",
+      "venue": "Alpenruh",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/evenements/sport/kiental/mouvement-eclat-apprecier_AVK8Hmb",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 549,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "postalCode": "3723"
+      },
+      "geo": {
+        "lat": 46.5596243,
+        "lng": 7.7384071
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Michèle"
+      },
+      "sourceDescriptionHash": "438684b8e2fa25e37615c2ab991f0a0b3aff72608fcdef2356784c9fe3e736f3"
+    },
+    {
+      "id": "guidle:ASRcq7y",
+      "title": "Cuorsa da Bananas #3: Skitouren-Vertical in Zuoz",
+      "titleByLocale": {
+        "it": "Cuorsa da Bananas #3: Skitouren-Vertical in Zuoz",
+        "en": "Cuorsa da Bananas #3: ski touring vertical in Zuoz",
+        "de": "Cuorsa da Bananas #3: Skitouren-Vertical in Zuoz",
+        "fr": "Cuorsa da Bananas #3: Skitouren-Vertical in Zuoz"
+      },
+      "startDate": "2027-03-08",
+      "endDate": "2027-03-08",
+      "startTime": "16:30",
+      "category": "Giri di sci",
+      "venue": "Sessel und Skilfite Zuoz AG",
+      "comune": "Zuoz",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/zuoz/cuorsa-da-bananas-3-skitouren-vertical-in-zuoz_ASRcq7y",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "7524"
+      },
+      "geo": {
+        "lat": 46.5782784,
+        "lng": 9.9835249
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Fellen"
+        },
+        {
+          "name": "Helm"
+        }
+      ],
+      "sourceDescriptionHash": "e4bbccbcff33dc2136c8af918ae59de6da2065d77db897a4edebf94cf27353d4"
+    },
+    {
+      "id": "guidle:AmdjM7D",
+      "title": "Waterslide Contest",
+      "titleByLocale": {
+        "it": "Waterslide Contest",
+        "en": "Waterrutsche Wettkampf",
+        "de": "Waterslide Contest",
+        "fr": "Concours de toboggan aquatique"
+      },
+      "startDate": "2027-03-14",
+      "endDate": "2027-03-14",
+      "startTime": "13:00",
+      "category": "Divertimento in acqua",
+      "venue": "Sportbahnen Hochwang AG",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/evenements/sport/st-peter/concours-de-toboggan-aquatique_AmdjM7D",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Fatschel",
+        "postalCode": "7028"
+      },
+      "geo": {
+        "lat": 46.8402163,
+        "lng": 9.6536751
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2635560af8c0491e257a058252edc82d23b4c43587b6850861a333d79c1adb42"
+    },
+    {
+      "id": "guidle:AwcBMsU",
+      "title": "Städtlilauf a Glion",
+      "titleByLocale": {
+        "it": "Städtlilauf a Glion",
+        "en": "Städtlilauf a Glion",
+        "de": "Städtlilauf a Glion",
+        "fr": "Städtlilauf a Glion"
+      },
+      "startDate": "2027-05-08",
+      "endDate": "2027-05-08",
+      "startTime": "12:00",
+      "category": "Corso",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/ilanz/staedtlilauf-a-glion_AwcBMsU",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.7736396,
+        "lng": 9.2046691
+      },
+      "recurring": false,
+      "performer": {
+        "name": "ME/CFS"
+      },
+      "sourceDescriptionHash": "79f8bba40b8608df645f16aa76d6938e013e878cd58b1ff644b8db8bf9252069"
+    },
+    {
+      "id": "guidle:ATBvbbn",
+      "title": "Prolog der Tour de Romandie in Yverdon-les-Bains",
+      "titleByLocale": {
+        "it": "Prolog der Tour de Romandie in Yverdon-les-Bains",
+        "en": "Prologue of the Tour de Romandie in Yverdon-les-Bains",
+        "de": "Prolog der Tour de Romandie in Yverdon-les-Bains",
+        "fr": "Prologue du Tour de Romandie à Yverdon-les-Bains"
+      },
+      "startDate": "2027-04-27",
+      "endDate": "2027-04-27",
+      "startTime": "00:00",
+      "category": "Bicicletta da corso",
+      "venue": "Fondation Tour de Romandie",
+      "comune": "Estavayer",
+      "canton": "FR",
+      "url": "https://www.guidle.com/it/events/sports/estavayer-le-lac/prologue-of-the-tour-de-romandie-in-yverdon-les-bains_ATBvbbn",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "c/o Chassot Concept SA | Champ de la Vigne 3",
+        "postalCode": "1470"
+      },
+      "geo": {
+        "lat": 46.8483968,
+        "lng": 6.8564397
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "fefc2c9fb46f175e736a82abb4f6acbccf623e9faf3367a22951d73be3906825"
+    },
+    {
+      "id": "guidle:AnbWQLx",
+      "title": "FC Vaduz",
+      "titleByLocale": {
+        "it": "FC Vaduz",
+        "en": "FC Vaduz",
+        "de": "FC Vaduz",
+        "fr": "FC Vaduz"
+      },
+      "startDate": "2027-12-31",
+      "endDate": "2027-12-31",
+      "startTime": "00:00",
+      "category": "Calcio",
+      "venue": "Rheinpark Stadion",
+      "canton": "",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/vaduz/fc-vaduz_AnbWQLx",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Lettstrasse 74",
+        "postalCode": "9490"
+      },
+      "geo": {
+        "lat": 47.1396524,
+        "lng": 9.5105258
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e0ee336a8d56936b8e2bef917a72b37dfcb39977337f40ee6d270264a5bf0d34"
+    },
+    {
+      "id": "guidle:AmLNedP",
+      "title": "topapprentissages.ch Football Camp 2027",
+      "titleByLocale": {
+        "it": "topapprentissages.ch Football Camp 2027",
+        "en": "topapprentissages.ch Football Camp 2027",
+        "de": "topapprentissages.ch Football Camp 2027",
+        "fr": "topapprentissages.ch Football Camp 2027"
+      },
+      "startDate": "2027-10-04",
+      "endDate": "2027-10-08",
+      "startTime": "09:30",
+      "category": "Altri sport",
+      "venue": "MS Sports AG",
+      "comune": "Saignelégier",
+      "canton": "JU",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/saignelegier/topapprentissagesch-football-camp-2027_AmLNedP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 315,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Place des Sports",
+        "postalCode": "2350"
+      },
+      "geo": {
+        "lat": 47.2489725,
+        "lng": 7.0190267
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "ae8b76b0f00569bab489a29c22a9efa24794b4592c8dc5ddb31fb0f6b8967009"
+    },
+    {
+      "id": "guidle:AdtZ1Xf",
+      "title": "World Championship Lure Coursing 2027",
+      "titleByLocale": {
+        "it": "World Championship Lure Coursing 2027",
+        "en": "World Championship Lure Coursing 2027",
+        "de": "World Championship Lure Coursing 2027",
+        "fr": "World Championship Lure Coursing 2027"
+      },
+      "startDate": "2027-10-13",
+      "endDate": "2027-10-17",
+      "startTime": "00:00",
+      "category": "Cani",
+      "venue": "Rossriet Maienfeld",
+      "comune": "Maienfeld",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/maienfeld/world-championship-lure-coursing-2027_AdtZ1Xf",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Landstrasse",
+        "postalCode": "7304"
+      },
+      "geo": {
+        "lat": 46.9874822,
+        "lng": 9.5455351
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "9761f9840c5ff5e253cb2e26a1a81047ae2a8ddfa07c8fa3d70434d08de2df26"
+    },
+    {
+      "id": "guidle:AFwfgQ5",
+      "title": "Ulle & Rick – Live auf Tour",
+      "titleByLocale": {
+        "it": "Ulle & Rick – Live auf Tour",
+        "en": "Ulle & Rick – Live auf Tour",
+        "de": "Ulle & Rick – Live auf Tour",
+        "fr": "Ulle & Rick – Live auf Tour"
+      },
+      "startDate": "2027-11-08",
+      "endDate": "2027-11-08",
+      "startTime": "19:30",
+      "category": "Podcast",
+      "venue": "Volkshaus Zürich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/zuerich/ulle-und-rick-live-auf-tour_AFwfgQ5",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 57.2,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Stauffacherstrasse 60",
+        "postalCode": "8004"
+      },
+      "geo": {
+        "lat": 47.3755853,
+        "lng": 8.5271662
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e231d4aecf7536b90883ea663b591cfe90b9e0e9b39f4b15346da8d8225c8d0f"
+    },
+    {
+      "id": "guidle:AbpV9xs",
+      "title": "Fribourg Olympic Basket X Lions De Genève",
+      "titleByLocale": {
+        "it": "Fribourg Olympic Basket X Lions De Genève",
+        "en": "Fribourg Olympic Basket X Lions De Genève",
+        "de": "Fribourg Olympic Basket X Lions De Genève",
+        "fr": "Fribourg Olympic Basket X Lions De Genève"
+      },
+      "startDate": "2027-03-20",
+      "endDate": "2027-03-20",
+      "startTime": "19:30",
+      "category": "Basket",
+      "venue": "Halle Omnisport Saint-Léonard",
+      "comune": "Fribourg",
+      "canton": "FR",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/fribourg/fribourg-olympic-basket-x-lions-de-geneve_AbpV9xs",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 26.4,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Allée du Cimetière 3",
+        "postalCode": "1700"
+      },
+      "geo": {
+        "lat": 46.8186014,
+        "lng": 7.1566699
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Fribourg Olympic"
+      },
+      "sourceDescriptionHash": "d8480597ef7d83a290757013374b4dbac02b85a2c8285a407c83bddddf2114ef"
+    },
+    {
+      "id": "guidle:AywBWcE",
+      "title": "Migros Family Skiday",
+      "titleByLocale": {
+        "it": "Migros Family Skiday",
+        "en": "Migros Family Skiday",
+        "de": "Migros Family Skiday",
+        "fr": "Migros Family Skiday"
+      },
+      "startDate": "2027-03-06",
+      "endDate": "2027-03-07",
+      "startTime": "08:00",
+      "category": "Piaggere nel neve",
+      "venue": "Bergbahnen Wildhaus",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/wildhaus/migros-family-skiday_AywBWcE",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Vordere Schwendistrasse 23",
+        "postalCode": "9658"
+      },
+      "geo": {
+        "lat": 47.1989202,
+        "lng": 9.3422971
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Plauschrennen"
+        },
+        {
+          "name": "Mittagessen"
+        },
+        {
+          "name": "Spielen"
+        },
+        {
+          "name": "Tageskarten"
+        },
+        {
+          "name": "Familiengeschenk"
+        }
+      ],
+      "sourceDescriptionHash": "a8418616b969606832220bb8a2db376191efe132971310eda13b5e955ac1baaa"
+    },
+    {
+      "id": "guidle:AbUNLUW",
+      "title": "Basketball Swiss Championship: WBL — Breisgau Baskets",
+      "titleByLocale": {
+        "it": "Basketball Swiss Championship: WBL — Breisgau Baskets",
+        "en": "Basketball Swiss Championship: WBL — Breisgau Baskets",
+        "de": "Basketball Swiss Championship: WBL — Breisgau Baskets",
+        "fr": "Basketball Swiss Championship: WBL — Breisgau Baskets"
+      },
+      "startDate": "2027-03-21",
+      "endDate": "2027-03-21",
+      "startTime": "11:00",
+      "category": "Basket",
+      "venue": "Ecole Robert-Hainard",
+      "comune": "Bernex",
+      "canton": "GE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/bernex/basketball-swiss-championship-wbl-breisgau-baskets_AbUNLUW",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Chemin de Saule 120",
+        "postalCode": "1233"
+      },
+      "geo": {
+        "lat": 46.1747179,
+        "lng": 6.0653541
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e1937878ae53250402f274d26dc6d437357f337a7dcf25d67d52fed6f937e67d"
+    },
+    {
+      "id": "guidle:AAujZyP",
+      "title": "Basketball Swiss Championship: Züri Highland Bulls — WBL",
+      "titleByLocale": {
+        "it": "Basketball Swiss Championship: Züri Highland Bulls — WBL",
+        "en": "Basketball Swiss Championship: Züri Highland Bulls — WBL",
+        "de": "Basketball Swiss Championship: Züri Highland Bulls — WBL",
+        "fr": "Basketball Swiss Championship: Züri Highland Bulls — WBL"
+      },
+      "startDate": "2027-03-21",
+      "endDate": "2027-03-21",
+      "startTime": "15:00",
+      "category": "Basket",
+      "venue": "Ecole Robert-Hainard",
+      "comune": "Bernex",
+      "canton": "GE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/bernex/basketball-swiss-championship-zueri-highland-bulls-wbl_AAujZyP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Chemin de Saule 120",
+        "postalCode": "1233"
+      },
+      "geo": {
+        "lat": 46.1747179,
+        "lng": 6.0653541
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "48dbdc48323fe4ced9368ff8c6cd762b287f95b8916242a83b03574abef15c46"
+    },
+    {
+      "id": "guidle:AwXmTVr",
+      "title": "Basketball Swiss Championship: Züri Highland Bulls — Jura Raptors",
+      "titleByLocale": {
+        "it": "Basketball Swiss Championship: Züri Highland Bulls — Jura Raptors",
+        "en": "Basketball Swiss Championship: Züri Highland Bulls — Jura Raptors",
+        "de": "Basketball Swiss Championship: Züri Highland Bulls — Jura Raptors",
+        "fr": "Basketball Swiss Championship: Züri Highland Bulls — Jura Raptors"
+      },
+      "startDate": "2027-03-07",
+      "endDate": "2027-03-07",
+      "startTime": "14:00",
+      "category": "Basket",
+      "venue": "Berufsfachschule",
+      "comune": "Uster",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/uster/basketball-swiss-championship-zueri-highland-bulls-jura-raptors_AwXmTVr",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Krämerackerstrasse 15",
+        "postalCode": "8610"
+      },
+      "geo": {
+        "lat": 47.3490537,
+        "lng": 8.7081987
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "61ccec0bef2c1339ecf523ffd9c66e6874c5d562ecb3e1b017613a1895ff12c2"
+    },
+    {
+      "id": "guidle:AtGkgmX",
+      "title": "Basketball Swiss Championship: Breisgau Baskets — Züri Highland Bulls",
+      "titleByLocale": {
+        "it": "Basketball Swiss Championship: Breisgau Baskets — Züri Highland Bulls",
+        "en": "Basketball Swiss Championship: Breisgau Baskets — Züri Highland Bulls",
+        "de": "Basketball Swiss Championship: Breisgau Baskets — Züri Highland Bulls",
+        "fr": "Basketball Swiss Championship: Breisgau Baskets — Züri Highland Bulls"
+      },
+      "startDate": "2027-03-21",
+      "endDate": "2027-03-21",
+      "startTime": "13:00",
+      "category": "Basket",
+      "venue": "Ecole Robert-Hainard",
+      "comune": "Bernex",
+      "canton": "GE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/bernex/basketball-swiss-championship-breisgau-baskets-zueri-highland-bulls_AtGkgmX",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Chemin de Saule 120",
+        "postalCode": "1233"
+      },
+      "geo": {
+        "lat": 46.1747179,
+        "lng": 6.0653541
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "205501b359c451f248367d0c4964d19b790ec3da3765600b86f1c92b11b3c6d9"
+    },
+    {
+      "id": "guidle:AyUbnAP",
+      "title": "Camp d'équitation reitsport.ch 2027",
+      "titleByLocale": {
+        "it": "Camp d'équitation reitsport.ch 2027",
+        "en": "Camp d'équitation reitsport.ch 2027",
+        "de": "Camp d'équitation reitsport.ch 2027",
+        "fr": "Camp d'équitation reitsport.ch 2027"
+      },
+      "startDate": "2027-10-05",
+      "endDate": "2027-10-08",
+      "startTime": "09:30",
+      "category": "Equestre",
+      "venue": "MS Sports AG",
+      "comune": "Saignelégier",
+      "canton": "JU",
+      "url": "https://www.guidle.com/it/evenements/sport/saignelegier/camp-dequitation-reitsportch-2027_AyUbnAP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 430,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Manège des Franches-Montagnes",
+        "postalCode": "2350"
+      },
+      "geo": {
+        "lat": 47.2529484,
+        "lng": 7.0046235
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "8de0b8869e4b81c6ccf86339cd48a7410428ccc81fa615fdd6e0ed58f0a46f42"
+    },
+    {
+      "id": "guidle:AKwwCPH",
+      "title": "Giornate di telemark nella Lötschental",
+      "titleByLocale": {
+        "it": "Giornate di telemark nella Lötschental",
+        "en": "Telemark Days Lötschental",
+        "de": "9. Telemark-Days Lötschental",
+        "fr": "Journées du télémark Lötschental"
+      },
+      "startDate": "2027-03-20",
+      "endDate": "2027-03-21",
+      "startTime": "10:00",
+      "category": "Telemark",
+      "venue": "Restaurant Bärgsunna, Lauchernalp",
+      "comune": "Wiler (Lötschen)",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/events/sports/wiler-loetschen/telemark-days-loetschental_AKwwCPH",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "3918"
+      },
+      "geo": {
+        "lat": 46.411832,
+        "lng": 7.773955
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Tipps"
+      },
+      "sourceDescriptionHash": "9182d54304a619e5322196036f4092eeb18701b8e077528a9e24c1f29b4f4e21"
+    },
+    {
+      "id": "guidle:ARsKa1r",
+      "title": "Tölt Fire & Ice 2027: Islandpferde Eisturnier",
+      "titleByLocale": {
+        "it": "Tölt Fire & Ice 2027: Islandpferde Eisturnier",
+        "en": "Tölt Fire & Ice 2027: Icelandic Horse Ice Tournament",
+        "de": "Tölt Fire & Ice 2027: Islandpferde Eisturnier",
+        "fr": "Tölt Fire & Ice 2027: Islandpferde Eisturnier"
+      },
+      "startDate": "2027-02-27",
+      "endDate": "2027-02-27",
+      "startTime": "00:00",
+      "category": "Equestre",
+      "venue": "Eistraum Davos",
+      "comune": "Davos",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/events/sports/davos-platz/toelt-fire-und-ice-2027-icelandic-horse-ice-tournament_ARsKa1r",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Talstrasse 41",
+        "postalCode": "7270"
+      },
+      "geo": {
+        "lat": 46.7978459,
+        "lng": 9.8269748
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f758f97dec7585f4bd2f2dd245a7fb2634551612a5dd17f92ec7dcfd0cc10e7c"
+    },
+    {
+      "id": "guidle:AWmH1PL",
+      "title": "Hoch hinaus mit Frauenpower: Igl Compass, 3015 m.ü.M.",
+      "titleByLocale": {
+        "it": "Hoch hinaus mit Frauenpower: Igl Compass, 3015 m.ü.M.",
+        "en": "Hoch hinaus mit Frauenpower: Igl Compass, 3015 m.ü.M.",
+        "de": "Hoch hinaus mit Frauenpower: Igl Compass, 3015 m.ü.M.",
+        "fr": "Hoch hinaus mit Frauenpower: Igl Compass, 3015 m.ü.M."
+      },
+      "startDate": "2027-07-25",
+      "endDate": "2027-07-25",
+      "startTime": "09:50",
+      "category": "Escursionismo",
+      "venue": "Albula Hospitz",
+      "comune": "La Punt Chamues-ch",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/la-punt-chamues-ch/hoch-hinaus-mit-frauenpower-igl-compass-3015-muem_AWmH1PL",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 80,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Albulapass",
+        "postalCode": "7522"
+      },
+      "geo": {
+        "lat": 46.5825598,
+        "lng": 9.8376326
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "abcf6dd1278343ed51a9282aa37cac4cb3d569d2905c1f551fb980e6c12ed05d"
+    },
+    {
+      "id": "guidle:A4B1jt6",
+      "title": "Walenloop - one lake. one loop. one run.",
+      "titleByLocale": {
+        "it": "Walenloop - one lake. one loop. one run.",
+        "en": "Walenloop - one lake. one loop. one run.",
+        "de": "Walenloop - one lake. one loop. one run.",
+        "fr": "Walenloop - one lake. one loop. one run."
+      },
+      "startDate": "2027-09-25",
+      "endDate": "2027-09-25",
+      "startTime": "00:00",
+      "category": "Resistenza",
+      "venue": "Sagibeiz",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/murg/walenloop-one-lake-one-loop-one-run_A4B1jt6",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": null,
+        "currency": "CHF",
+        "isFree": false
+      },
+      "address": {
+        "street": "Alte Staatsstrasse 6",
+        "postalCode": "8877"
+      },
+      "geo": {
+        "lat": 47.1131786,
+        "lng": 9.2189914
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "bb25286ec25e95a014847ad92323489e031c0f994fcb453c3f8ee3e5ff63ee55"
+    },
+    {
+      "id": "guidle:AP8DL6v",
+      "title": "Škoda Swiss Bike Cup Kids Champions Event - Sainte Croix les Rasses (U9 - U19)",
+      "titleByLocale": {
+        "it": "Škoda Swiss Bike Cup Kids Champions Event - Sainte Croix les Rasses (U9 - U19)",
+        "en": "Škoda Swiss Bike Cup Kids Champions Event - Sainte Croix les Rasses (U9 - U19)",
+        "de": "Škoda Swiss Bike Cup Kids Champions Event - Sainte Croix les Rasses (U9 - U19)",
+        "fr": "Škoda Swiss Bike Cup Kids Champions Event - Sainte Croix les Rasses (U9 - U19)"
+      },
+      "startDate": "2027-05-29",
+      "endDate": "2027-05-29",
+      "category": "Bici di montagna",
+      "canton": "ZG",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/rotkreuz/koda-swiss-bike-cup-kids-champions-event-sainte-croix-les-rasses-u9-u19_AP8DL6v",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.1470822,
+        "lng": 8.4396162
+      },
+      "recurring": false
+    },
+    {
+      "id": "guidle:AWCUeFd",
+      "title": "GP Crevoisier Tour de la Courtine",
+      "titleByLocale": {
+        "it": "GP Crevoisier Tour de la Courtine",
+        "en": "GP Crevoisier Tour de la Courtine",
+        "de": "GP Crevoisier Tour de la Courtine",
+        "fr": "GP Crevoisier Tour de la Courtine"
+      },
+      "startDate": "2027-06-06",
+      "endDate": "2027-06-06",
+      "category": "Bicicletta da corso",
+      "comune": "La Sagne",
+      "canton": "NE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/les-genevez-ju/gp-crevoisier-tour-de-la-courtine_AWCUeFd",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.2548658,
+        "lng": 7.1303375
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "67604eb8794a0a8016aab78df2825c197287e70bc05598cbd53b4966768b9f9f"
+    },
+    {
+      "id": "guidle:A8cys1g",
+      "title": "Triangle of Gravel: Alpine Route – bikepacking gravel in Engadina",
+      "titleByLocale": {
+        "it": "Triangle of Gravel: Alpine Route – bikepacking gravel in Engadina",
+        "en": "Triangle of Gravel: Alpine Route – gravel bikepacking in the Engadine",
+        "de": "Triangle of Gravel: Alpine Route – Gravel-Bikepacking im Engadin",
+        "fr": "Triangle of Gravel : Alpine Route – bikepacking gravel en Engadine"
+      },
+      "startDate": "2027-09-23",
+      "endDate": "2027-09-26",
+      "startTime": "00:00",
+      "category": "Degustazione",
+      "venue": "Bahnhof SBB Lavin",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/eventi/sport/lavin/triangle-of-gravel-alpine-route-bikepacking-gravel-in-engadina_A8cys1g",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 1190,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Via Staziun",
+        "postalCode": "7543"
+      },
+      "geo": {
+        "lat": 46.7757876,
+        "lng": 10.1211753
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Geschichte"
+        },
+        {
+          "name": "Charakter"
+        },
+        {
+          "name": "Frühstück"
+        },
+        {
+          "name": "Guiding"
+        },
+        {
+          "name": "Degustationen"
+        },
+        {
+          "name": "Slow Food"
+        }
+      ],
+      "sourceDescriptionHash": "369ed10042d4e0fe3125e3a778ce4de5965bece721f541b3e2967f1f00fe24f3"
+    },
+    {
+      "id": "guidle:Ac7U14t",
+      "title": "Everdance® Solo-Paartanzen – Aktiverlebnis für Seniorinnen und Senioren",
+      "titleByLocale": {
+        "it": "Everdance® Solo-Paartanzen – Aktiverlebnis für Seniorinnen und Senioren",
+        "en": "Everdance® Solo-Paartanzen – Aktiverlebnis für Seniorinnen und Senioren",
+        "de": "Everdance® Solo-Paartanzen – Aktiverlebnis für Seniorinnen und Senioren",
+        "fr": "Everdance® Solo-Paartanzen – Aktiverlebnis für Seniorinnen und Senioren"
+      },
+      "startDate": "2027-03-06",
+      "endDate": "2027-03-06",
+      "startTime": "09:00",
+      "category": "Fitness danza / ritmo",
+      "canton": "GL",
+      "url": "https://www.guidle.com/it/veranstaltungen/musik/filzbach/everdance-solo-paartanzen-aktiverlebnis-fuer-seniorinnen-und-senioren_Ac7U14t",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 40,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.1230849,
+        "lng": 9.1271554
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "773d48e85d38cdff49d05702a82b329997dbf0565c99a203c4ea41c333e46f5e"
+    },
+    {
+      "id": "guidle:A5Pu4nw",
+      "title": "Swatch Nines 2027",
+      "titleByLocale": {
+        "it": "Swatch Nines 2027",
+        "en": "Swatch Nines 2027",
+        "de": "Swatch Nines 2027",
+        "fr": "Swatch Nines 2027"
+      },
+      "startDate": "2027-04-12",
+      "endDate": "2027-04-17",
+      "startTime": "00:00",
+      "category": "Freestyle",
+      "venue": "Birg",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/experiences/tous/muerren/swatch-nines-2027_A5Pu4nw",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Schilthornbahnstation",
+        "postalCode": "3825"
+      },
+      "geo": {
+        "lat": 46.559073,
+        "lng": 7.846878
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "98c30490303ab369331b544f6dd7eb4a1d73f3365a2a4c015175720e01df260b"
+    },
+    {
+      "id": "guidle:AtTxY2u",
+      "title": "FIS Slalom Herren an der Huble in Saanen",
+      "titleByLocale": {
+        "it": "FIS Slalom Herren an der Huble in Saanen",
+        "en": "Men's FIS Slalom at Huble in Saanen",
+        "de": "FIS Slalom Herren an der Huble in Saanen",
+        "fr": "Slalom FIS hommes à la Huble à Saanen"
+      },
+      "startDate": "2027-03-04",
+      "endDate": "2027-03-05",
+      "startTime": "08:00",
+      "category": "Sci alpino",
+      "venue": "Skifuture Saanenland",
+      "comune": "Saanen",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/evenements/sport/saanen/slalom-fis-hommes-a-la-huble-a-saanen_AtTxY2u",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "3792"
+      },
+      "geo": {
+        "lat": 46.4897952,
+        "lng": 7.2594579
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "f3f06f9a66dd6dcc397ed899fd67dc2311d49061bd4237c3af616a8a58feb22e"
+    },
+    {
+      "id": "guidle:AVmPLeM",
+      "title": "Basketball Swiss Championship: Magic - Berne/Martigny — Rolling Rebels RCSG",
+      "titleByLocale": {
+        "it": "Basketball Swiss Championship: Magic - Berne/Martigny — Rolling Rebels RCSG",
+        "en": "Basketball Swiss Championship: Magic - Berne/Martigny — Rolling Rebels RCSG",
+        "de": "Basketball Swiss Championship: Magic - Berne/Martigny — Rolling Rebels RCSG",
+        "fr": "Basketball Swiss Championship: Magic - Berne/Martigny — Rolling Rebels RCSG"
+      },
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-13",
+      "startTime": "17:00",
+      "category": "Basket",
+      "venue": "Salle du Midi",
+      "comune": "Martigny",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/martigny/basketball-swiss-championship-magic-bernemartigny-rolling-rebels-rcsg_AVmPLeM",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Rue du Simplon 4c",
+        "postalCode": "1920"
+      },
+      "geo": {
+        "lat": 46.1010556,
+        "lng": 7.0749378
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "acd8e6a7fe078ddc7a567ca230e8a62d30d831e6c5a76dad506fae1a63c4859b"
+    },
+    {
+      "id": "guidle:ABSjVHQ",
+      "title": "Basketball Swiss Championship: Rolling Rebels RCSG — Pilatus Dragons RCZS",
+      "titleByLocale": {
+        "it": "Basketball Swiss Championship: Rolling Rebels RCSG — Pilatus Dragons RCZS",
+        "en": "Basketball Swiss Championship: Rolling Rebels RCSG — Pilatus Dragons RCZS",
+        "de": "Basketball Swiss Championship: Rolling Rebels RCSG — Pilatus Dragons RCZS",
+        "fr": "Basketball Swiss Championship: Rolling Rebels RCSG — Pilatus Dragons RCZS"
+      },
+      "startDate": "2027-03-20",
+      "endDate": "2027-03-20",
+      "startTime": "14:00",
+      "category": "Basket",
+      "venue": "Ebnet Saal",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/bronschhofen/basketball-swiss-championship-rolling-rebels-rcsg-pilatus-dragons-rczs_ABSjVHQ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Industriestrasse 2",
+        "postalCode": "9552"
+      },
+      "geo": {
+        "lat": 47.4753406,
+        "lng": 9.033544
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "22346bc1cb5ca175a0f76915fc677e3bc649cd9b2a1d5c36f9847107250a84e9"
+    },
+    {
+      "id": "guidle:AZvXkdP",
+      "title": "Basketball Swiss Championship: Rolling Rebels RCSG — Magic - Berne/Martigny",
+      "titleByLocale": {
+        "it": "Basketball Swiss Championship: Rolling Rebels RCSG — Magic - Berne/Martigny",
+        "en": "Basketball Swiss Championship: Rolling Rebels RCSG — Magic - Berne/Martigny",
+        "de": "Basketball Swiss Championship: Rolling Rebels RCSG — Magic - Berne/Martigny",
+        "fr": "Basketball Swiss Championship: Rolling Rebels RCSG — Magic - Berne/Martigny"
+      },
+      "startDate": "2027-03-06",
+      "endDate": "2027-03-06",
+      "startTime": "14:00",
+      "category": "Basket",
+      "venue": "Ebnet Saal",
+      "comune": "Martigny",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/bronschhofen/basketball-swiss-championship-rolling-rebels-rcsg-magic-bernemartigny_AZvXkdP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Industriestrasse 2",
+        "postalCode": "9552"
+      },
+      "geo": {
+        "lat": 47.4753406,
+        "lng": 9.033544
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2b04ac082baf285315f0f8453ed7391958762db7de598f31927562a113157e6b"
+    },
+    {
+      "id": "guidle:ARE8vAf",
+      "title": "Basketball Swiss Championship: Magic - Berne/Martigny — Pilatus Dragons RCZS",
+      "titleByLocale": {
+        "it": "Basketball Swiss Championship: Magic - Berne/Martigny — Pilatus Dragons RCZS",
+        "en": "Basketball Swiss Championship: Magic - Berne/Martigny — Pilatus Dragons RCZS",
+        "de": "Basketball Swiss Championship: Magic - Berne/Martigny — Pilatus Dragons RCZS",
+        "fr": "Basketball Swiss Championship: Magic - Berne/Martigny — Pilatus Dragons RCZS"
+      },
+      "startDate": "2027-02-27",
+      "endDate": "2027-02-27",
+      "startTime": "17:00",
+      "category": "Basket",
+      "venue": "Salle du Midi",
+      "comune": "Martigny",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/martigny/basketball-swiss-championship-magic-bernemartigny-pilatus-dragons-rczs_ARE8vAf",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Rue du Simplon 4c",
+        "postalCode": "1920"
+      },
+      "geo": {
+        "lat": 46.1010556,
+        "lng": 7.0749378
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "fe7ebafca31e18adb7082fc63ca2d5cbd70c37b8ba312478699a75e93cfe8684"
+    },
+    {
+      "id": "guidle:AneYdMU",
+      "title": "Basketball Swiss Championship: Espérance Phoenix Pully — Pilatus Dragons RCZS",
+      "titleByLocale": {
+        "it": "Basketball Swiss Championship: Espérance Phoenix Pully — Pilatus Dragons RCZS",
+        "en": "Basketball Swiss Championship: Espérance Phoenix Pully — Pilatus Dragons RCZS",
+        "de": "Basketball Swiss Championship: Espérance Phoenix Pully — Pilatus Dragons RCZS",
+        "fr": "Basketball Swiss Championship: Espérance Phoenix Pully — Pilatus Dragons RCZS"
+      },
+      "startDate": "2027-03-06",
+      "endDate": "2027-03-06",
+      "startTime": "14:00",
+      "category": "Basket",
+      "venue": "Collège Arnold Reymond",
+      "comune": "Pully",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/pully/basketball-swiss-championship-esperance-phoenix-pully-pilatus-dragons-rczs_AneYdMU",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Chemin du Fau-Blanc 15",
+        "postalCode": "1009"
+      },
+      "geo": {
+        "lat": 46.5128629,
+        "lng": 6.6600447
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f8ab9787a803a0984894cf3f95448cc5fb33bf3c7211ca3f8689c4fea66e34bf"
+    },
+    {
+      "id": "guidle:AVDMeTy",
+      "title": "Firmenskirennen Elsigen-Metsch",
+      "titleByLocale": {
+        "it": "Firmenskirennen Elsigen-Metsch",
+        "en": "Firmenskirennen Elsigen-Metsch",
+        "de": "Firmenskirennen Elsigen-Metsch",
+        "fr": "Firmenskirennen Elsigen-Metsch"
+      },
+      "startDate": "2027-02-27",
+      "endDate": "2027-02-27",
+      "startTime": "08:30",
+      "category": "Sci alpino",
+      "venue": "Skilift Höchst-Metschalp",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/achseten/firmenskirennen-elsigen-metsch_AVDMeTy",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "postalCode": "3725"
+      },
+      "geo": {
+        "lat": 46.516966,
+        "lng": 7.603771
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ea538a5bf6bef954d50496497a86530c14b69a138eb4995b1a28634f03b0fb11"
+    },
+    {
+      "id": "guidle:AkRhmJM",
+      "title": "Challenger Città di Lugano",
+      "titleByLocale": {
+        "it": "Challenger Città di Lugano",
+        "en": "Challenger Città di Lugano",
+        "de": "Challenger Città di Lugano",
+        "fr": "Challenger Città di Lugano"
+      },
+      "startDate": "2027-02-28",
+      "endDate": "2027-02-28",
+      "startTime": "10:00",
+      "category": "Tennis",
+      "venue": "Centro Esposizioni Lugano",
+      "comune": "Lugano",
+      "canton": "TI",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/lugano/challenger-citta-di-lugano_AkRhmJM",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 92.9,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Via Campo Marzio 13",
+        "postalCode": "6900"
+      },
+      "geo": {
+        "lat": 46.0074055,
+        "lng": 8.96282
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Challenger Citta di Lugano"
+      },
+      "sourceDescriptionHash": "fb6e218aa94abdcd9bb3a9eee9038b158aebd9b0b1ccd141e92a0e91cf45fa1f"
+    },
+    {
+      "id": "guidle:Astnweu",
+      "title": "Team Trouble LAAX",
+      "titleByLocale": {
+        "it": "Team Trouble LAAX",
+        "en": "Team Trouble LAAX",
+        "de": "Team Trouble LAAX",
+        "fr": "Team Trouble LAAX"
+      },
+      "startDate": "2027-03-25",
+      "endDate": "2027-03-25",
+      "startTime": "00:00",
+      "category": "Skateboard",
+      "venue": "Freestyle Academy Laax",
+      "comune": "Laax",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/events/sports/laax-murschetg/team-trouble-laax_Astnweu",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Via Murschetg 17",
+        "postalCode": "7032"
+      },
+      "geo": {
+        "lat": 46.81798383227518,
+        "lng": 9.265042932154856
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ea8370198ea741a9c579487a4a3110a9bdc7766cee17d5c98523f48366056501"
+    },
+    {
+      "id": "guidle:AeL53jS",
+      "title": "1. BMX Swiss Challenge Cup - Weinfelden",
+      "titleByLocale": {
+        "it": "1. BMX Swiss Challenge Cup - Weinfelden",
+        "en": "1. BMX Swiss Challenge Cup - Weinfelden",
+        "de": "1. BMX Swiss Challenge Cup - Weinfelden",
+        "fr": "1. BMX Swiss Challenge Cup - Weinfelden"
+      },
+      "startDate": "2027-04-10",
+      "endDate": "2027-04-10",
+      "category": "BMX",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/weinfelden/1-bmx-swiss-challenge-cup-weinfelden_AeL53jS",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.5580156,
+        "lng": 9.127102
+      },
+      "recurring": false
+    },
+    {
+      "id": "guidle:ASji7QQ",
+      "title": "Skitourenabend ins Ortstockhaus, 26. Februar 2027",
+      "titleByLocale": {
+        "it": "Skitourenabend ins Ortstockhaus, 26. Februar 2027",
+        "en": "Skitourenabend ins Ortstockhaus, 26. Februar 2027",
+        "de": "Skitourenabend ins Ortstockhaus, 26. Februar 2027",
+        "fr": "Skitourenabend ins Ortstockhaus, 26. Februar 2027"
+      },
+      "startDate": "2027-02-26",
+      "endDate": "2027-02-26",
+      "startTime": "17:00",
+      "category": "Giri di sci",
+      "venue": "Ortstockhaus Braunwald",
+      "comune": "Ins",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/braunwald/skitourenabend-ins-ortstockhaus-26-februar-2027_ASji7QQ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "8784"
+      },
+      "geo": {
+        "lat": 46.948082,
+        "lng": 8.9766795
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d4b7ca3b45540106006e4f6d1796ecb4b85894c9c5cb634c660da681ab0a06ae"
+    },
+    {
+      "id": "guidle:AnAtNbN",
+      "title": "Skitourenabend ins Ortstockhaus, 5. März 2027",
+      "titleByLocale": {
+        "it": "Skitourenabend ins Ortstockhaus, 5. März 2027",
+        "en": "Skitourenabend ins Ortstockhaus, 5. März 2027",
+        "de": "Skitourenabend ins Ortstockhaus, 5. März 2027",
+        "fr": "Skitourenabend ins Ortstockhaus, 5. März 2027"
+      },
+      "startDate": "2027-03-05",
+      "endDate": "2027-03-05",
+      "startTime": "17:00",
+      "category": "Giri di sci",
+      "venue": "Ortstockhaus Braunwald",
+      "comune": "Ins",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/braunwald/skitourenabend-ins-ortstockhaus-5-maerz-2027_AnAtNbN",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "8784"
+      },
+      "geo": {
+        "lat": 46.948082,
+        "lng": 8.9766795
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d4b7ca3b45540106006e4f6d1796ecb4b85894c9c5cb634c660da681ab0a06ae"
+    },
+    {
+      "id": "guidle:AA2FJ37",
+      "title": "Radcross Illnau 2027",
+      "titleByLocale": {
+        "it": "Radcross Illnau 2027",
+        "en": "Radcross Illnau 2027",
+        "de": "Radcross Illnau 2027",
+        "fr": "Radcross Illnau 2027"
+      },
+      "startDate": "2027-09-26",
+      "endDate": "2027-09-26",
+      "category": "Ciclismo campestre",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/illnau/radcross-illnau-2027_AA2FJ37",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.4088306,
+        "lng": 8.7214132
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ec45854753572bdd017ecaf2e055b007a95a073f537cc3f432d15e35bb231f25"
+    },
+    {
+      "id": "guidle:AaUg1pv",
+      "title": "Lauf Montreux-les Rochers-de-Naye / 43. Ausgabe",
+      "titleByLocale": {
+        "it": "Lauf Montreux-les Rochers-de-Naye / 43. Ausgabe",
+        "en": "Montreux-les Rochers-de-Naye race / 43rd edition",
+        "de": "Lauf Montreux-les Rochers-de-Naye / 43. Ausgabe",
+        "fr": "45e Courses Montreux - Rochers-de-Naye"
+      },
+      "startDate": "2027-06-05",
+      "endDate": "2027-06-06",
+      "startTime": "00:00",
+      "category": "Altri sport",
+      "venue": "Quais de Montreux",
+      "comune": "Montreux",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/evenements/sport/montreux/45e-courses-montreux-rochers-de-naye_AaUg1pv",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Quai de la Rouvenaz",
+        "postalCode": "1820"
+      },
+      "geo": {
+        "lat": 46.4323188,
+        "lng": 6.9097218
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "9315905ae3636cebbac9d26dd89b3299b76e0fc27e5da341895281028b377547"
+    },
+    {
+      "id": "guidle:AWUf5Y5",
+      "title": "Schneeschuhwanderung – Feissenboden Trail auf Rigi Burggeist",
+      "titleByLocale": {
+        "it": "Schneeschuhwanderung – Feissenboden Trail auf Rigi Burggeist",
+        "en": "Schneeschuhwanderung – Feissenboden Trail auf Rigi Burggeist",
+        "de": "Schneeschuhwanderung – Feissenboden Trail auf Rigi Burggeist",
+        "fr": "Schneeschuhwanderung – Feissenboden Trail auf Rigi Burggeist"
+      },
+      "startDate": "2027-02-28",
+      "endDate": "2027-02-28",
+      "startTime": "00:00",
+      "category": "Racchette da neve",
+      "venue": "Obergschwend / Tatlstation Burggeistbahn",
+      "comune": "Gersau",
+      "canton": "SZ",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/gersau/schneeschuhwanderung-feissenboden-trail-auf-rigi-burggeist_AWUf5Y5",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "6442"
+      },
+      "geo": {
+        "lat": 47.0128337,
+        "lng": 8.5410899
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "5114bd3341daefad56e0e7a5bf2c49e3288991b06c11deaa11eec863917ef6f4"
+    },
+    {
+      "id": "guidle:Am7P7HF",
+      "title": "Winter-Trailrunning Test & Meet & Greet",
+      "titleByLocale": {
+        "it": "Winter-Trailrunning Test & Meet & Greet",
+        "en": "Winter Trail Running Test & Meet & Greet",
+        "de": "Winter-Trailrunning Test & Meet & Greet",
+        "fr": "Épreuve de trail d'hiver et rencontre avec les participants"
+      },
+      "startDate": "2027-04-10",
+      "endDate": "2027-04-10",
+      "startTime": "08:30",
+      "category": "Trailrunning",
+      "venue": "Backdoor Snowboard, Ski, Bike & Running Shop",
+      "comune": "Grindelwald",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/events/sports/grindelwald/winter-trail-running-test-und-meet-und-greet_Am7P7HF",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": null,
+        "currency": "CHF",
+        "isFree": false
+      },
+      "address": {
+        "street": "Dorfstrasse 164",
+        "postalCode": "3818"
+      },
+      "geo": {
+        "lat": 46.6234279,
+        "lng": 8.0404895
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "576e5e5a6e8fbf0321c6e07c0ae10bab90139f678470f224362d1115f1ab410d"
+    },
+    {
+      "id": "guidle:AySyVMA",
+      "title": "5. Allschwiler Sportbazar",
+      "titleByLocale": {
+        "it": "5. Allschwiler Sportbazar",
+        "en": "5. Allschwiler Sportbazar",
+        "de": "5. Allschwiler Sportbazar",
+        "fr": "5. Allschwiler Sportbazar"
+      },
+      "startDate": "2027-04-10",
+      "endDate": "2027-04-10",
+      "startTime": "10:00",
+      "category": "Basket",
+      "venue": "Schulhaus Gartenhof",
+      "comune": "Allschwil",
+      "canton": "BL",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/allschwil/5-allschwiler-sportbazar_AySyVMA",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Lettenweg 32",
+        "postalCode": "4123"
+      },
+      "geo": {
+        "lat": 47.5504864,
+        "lng": 7.5449795
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a5f1fa0fc2823f482ff6379ea60301989f3f5318e60b895176e0e824fefd463b"
+    },
+    {
+      "id": "guidle:AErAcPh",
+      "title": "Wood Ranch Session",
+      "titleByLocale": {
+        "it": "Wood Ranch Session",
+        "en": "Wood Ranch Session",
+        "de": "Wood Ranch Session",
+        "fr": "Wood Ranch Session"
+      },
+      "startDate": "2027-03-12",
+      "endDate": "2027-03-12",
+      "startTime": "16:00",
+      "category": "Snowboard",
+      "venue": "Arosa Bergbahnen",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/arosa/wood-ranch-session_AErAcPh",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Seeblickstrasse 29",
+        "postalCode": "7050"
+      },
+      "geo": {
+        "lat": 46.7834719,
+        "lng": 9.6788191
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "9072f0e5dfe32e05c73b7d06d33de01164cd1a09e90cf8589a8f7069edf5d8b4"
+    },
+    {
+      "id": "guidle:ApPEynp",
+      "title": "Kesch-Trek light: escursione di tre giorni dal Passo di Flüela alla Val Tuors",
+      "titleByLocale": {
+        "it": "Kesch-Trek light: escursione di tre giorni dal Passo di Flüela alla Val Tuors",
+        "en": "Kesch-Trek Light: Three-Day Hike from the Flüela Pass to Val Tuors",
+        "de": "Kesch-Trek light: Geführte Dreitageswanderung vom Flüelapass ins Val Tuors",
+        "fr": "Kesch-Trek light : randonnée de trois jours du col de Flüela au Val Tuors"
+      },
+      "startDate": "2027-09-10",
+      "endDate": "2027-09-12",
+      "startTime": "11:30",
+      "category": "Escursionismo",
+      "venue": "Flüela Passhöhe",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/eventos/deportes/susch/kesch-trek-light-ruta-de-senderismo-de-tres-das-desde-el-paso-de-flueela_ApPEynp",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 30,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "postalCode": "7542"
+      },
+      "geo": {
+        "lat": 46.7545681,
+        "lng": 10.0295647
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "c7a2bed6d305929c4469022a7eef39fff9c3b0227422345cd0ff6bafb3bee08a"
+    },
+    {
+      "id": "guidle:AUDpbgR",
+      "title": "Vyra",
+      "titleByLocale": {
+        "it": "Vyra",
+        "en": "Vyra",
+        "de": "Vyra",
+        "fr": "Vyra"
+      },
+      "startDate": "2027-05-01",
+      "endDate": "2027-09-04",
+      "startTime": "10:00",
+      "category": "Altri sport",
+      "venue": "Revier Hotel Säntispark",
+      "comune": "Abtwil",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/abtwil-sg/vyra_AUDpbgR",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 102.9,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Wiesenbachstrasse 5",
+        "postalCode": "9030"
+      },
+      "geo": {
+        "lat": 47.4174781,
+        "lng": 9.3142736
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "4db16e7cca4474ddcf0009f1854883da9caddb27174ca50b2bffab3da1d5f7cd"
+    },
+    {
+      "id": "guidle:AhM4ftV",
+      "title": "Nachwuchshallenmehrkampf",
+      "titleByLocale": {
+        "it": "Nachwuchshallenmehrkampf",
+        "en": "Nachwuchshallenmehrkampf",
+        "de": "Nachwuchshallenmehrkampf",
+        "fr": "Concours multiple jeunesse"
+      },
+      "startDate": "2027-03-06",
+      "endDate": "2027-03-06",
+      "category": "Altri sport",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/magglingen-macolin/nachwuchshallenmehrkampf_AhM4ftV",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.1415622,
+        "lng": 7.1993847
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "274f0aa2044c3aef500f3993c10624b9ec392ea04dbbbb0ddb4fc6cde12a9fe5"
+    },
+    {
+      "id": "guidle:AE6DEWa",
+      "title": "Wen-Do Grundkurs Mädchen* - Selbstbehauptung und Selbstverteidigung",
+      "titleByLocale": {
+        "it": "Wen-Do Grundkurs Mädchen* - Selbstbehauptung und Selbstverteidigung",
+        "en": "Wen-Do Grundkurs Mädchen* - Selbstbehauptung und Selbstverteidigung",
+        "de": "Wen-Do Grundkurs Mädchen* - Selbstbehauptung und Selbstverteidigung",
+        "fr": "Wen-Do Grundkurs Mädchen* - Selbstbehauptung und Selbstverteidigung"
+      },
+      "startDate": "2027-06-05",
+      "endDate": "2027-06-12",
+      "startTime": "10:00",
+      "category": "Autodifesa",
+      "venue": "Wen-Do Kurslokal",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/st-gallen/wen-do-grundkurs-maedchen-selbstbehauptung-und-selbstverteidigung_AE6DEWa",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 160,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Gottfried-Keller-Strasse 40",
+        "postalCode": "9000"
+      },
+      "geo": {
+        "lat": 47.4192453,
+        "lng": 9.3715039
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "a9ef7f4b0ae292a12aecce6a910a17eb1ec450036afa2bced67118fd22bed89c"
+    },
+    {
+      "id": "guidle:AHGnV7y",
+      "title": "Wen-Do Grundkurs Frauen* - Selbstbehauptung und Selbstverteidigung",
+      "titleByLocale": {
+        "it": "Wen-Do Grundkurs Frauen* - Selbstbehauptung und Selbstverteidigung",
+        "en": "Wen-Do Grundkurs Frauen* - Selbstbehauptung und Selbstverteidigung",
+        "de": "Wen-Do Grundkurs Frauen* - Selbstbehauptung und Selbstverteidigung",
+        "fr": "Wen-Do Grundkurs Frauen* - Selbstbehauptung und Selbstverteidigung"
+      },
+      "startDate": "2027-04-03",
+      "endDate": "2027-04-04",
+      "startTime": "11:00",
+      "category": "Autodifesa",
+      "venue": "Wen-Do Kurslokal",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/st-gallen/wen-do-grundkurs-frauen-selbstbehauptung-und-selbstverteidigung_AHGnV7y",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 160,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Gottfried-Keller-Strasse 40",
+        "postalCode": "9000"
+      },
+      "geo": {
+        "lat": 47.4192453,
+        "lng": 9.3715039
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "42ebe5c9726a7924060ac0bcfa2ca75ae3d63adb0e3cb035c20621d9f3dea703"
+    },
+    {
+      "id": "guidle:AXKtjCE",
+      "title": "Sound of Qi – QiGong & Somatische Stimmarbeit in Bern",
+      "titleByLocale": {
+        "it": "Sound of Qi – QiGong & Somatische Stimmarbeit in Bern",
+        "en": "Sound of Qi – QiGong & Somatische Stimmarbeit in Bern",
+        "de": "Sound of Qi – QiGong & Somatische Stimmarbeit in Bern",
+        "fr": "Sound of Qi – QiGong & Somatische Stimmarbeit in Bern"
+      },
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-13",
+      "startTime": "09:30",
+      "category": "Qi Gong",
+      "venue": "Harmonische Drachen – Tao-Zentrum",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/bern/sound-of-qi-qigong-und-somatische-stimmarbeit-in-bern_AXKtjCE",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 180,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Laupenstrasse 5a",
+        "postalCode": "3008"
+      },
+      "geo": {
+        "lat": 46.9468158,
+        "lng": 7.436553
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Ruth"
+        },
+        {
+          "name": "Stimme"
+        },
+        {
+          "name": "Resonanz"
+        }
+      ],
+      "sourceDescriptionHash": "f49afb8f87f3f084db1b668df0086a65db33c3baedfbb8045758996a14406941"
+    },
+    {
+      "id": "guidle:ADhEWGQ",
+      "title": "Grosser Himmelskreislauf - QiGong",
+      "titleByLocale": {
+        "it": "Grosser Himmelskreislauf - QiGong",
+        "en": "Grosser Himmelskreislauf - QiGong",
+        "de": "Grosser Himmelskreislauf - QiGong",
+        "fr": "Grosser Himmelskreislauf - QiGong"
+      },
+      "startDate": "2027-05-29",
+      "endDate": "2027-05-29",
+      "startTime": "09:30",
+      "category": "Qi Gong",
+      "venue": "Harmonische Drachen – Tao-Zentrum",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/bern/grosser-himmelskreislauf-qigong_ADhEWGQ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 180,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Laupenstrasse 5a",
+        "postalCode": "3008"
+      },
+      "geo": {
+        "lat": 46.9468158,
+        "lng": 7.436553
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f4767f4f4518c1b8d199f37a81461346f849a78a74bb3666e1f67fd1b865daa1"
+    },
+    {
+      "id": "guidle:Ax9VaZx",
+      "title": "Spiel der 5 Tiere - QiGong",
+      "titleByLocale": {
+        "it": "Spiel der 5 Tiere - QiGong",
+        "en": "Spiel der 5 Tiere - QiGong",
+        "de": "Spiel der 5 Tiere - QiGong",
+        "fr": "Spiel der 5 Tiere - QiGong"
+      },
+      "startDate": "2027-08-28",
+      "endDate": "2027-08-28",
+      "startTime": "09:30",
+      "category": "Qi Gong",
+      "venue": "Harmonische Drachen – Tao-Zentrum",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/bern/spiel-der-5-tiere-qigong_Ax9VaZx",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 180,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Laupenstrasse 5a",
+        "postalCode": "3008"
+      },
+      "geo": {
+        "lat": 46.9468158,
+        "lng": 7.436553
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "7e6ddf9e61aff777acaf96031478eb56d7b9c880a2bbc785a88bbca7d0a8ff15"
+    },
+    {
+      "id": "guidle:AASEjWs",
+      "title": "Heilende Hände QiGong",
+      "titleByLocale": {
+        "it": "Heilende Hände QiGong",
+        "en": "Heilende Hände QiGong",
+        "de": "Heilende Hände QiGong",
+        "fr": "Heilende Hände QiGong"
+      },
+      "startDate": "2027-11-13",
+      "endDate": "2027-11-13",
+      "startTime": "09:30",
+      "category": "Qi Gong",
+      "venue": "Harmonische Drachen – Tao-Zentrum",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/bern/heilende-haende-qigong_AASEjWs",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 180,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Laupenstrasse 5a",
+        "postalCode": "3008"
+      },
+      "geo": {
+        "lat": 46.9468158,
+        "lng": 7.436553
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "df958b08434e13ce61494f7430d9b181c6aa2bb8ca6d29092e2a706916bb7030"
+    },
+    {
+      "id": "guidle:A6RrwGT",
+      "title": "Beni's Super-G 2027",
+      "titleByLocale": {
+        "it": "Beni's Super-G 2027",
+        "en": "Beni's Super-G 2027",
+        "de": "Beni's Super-G 2027",
+        "fr": "Beni's Super-G 2027"
+      },
+      "startDate": "2027-03-20",
+      "endDate": "2027-03-20",
+      "startTime": "00:00",
+      "category": "Sci alpino",
+      "venue": "Crap Sogn Gion",
+      "comune": "Laax",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/laax-murschetg/benis-super-g-2027_A6RrwGT",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "postalCode": "7032"
+      },
+      "geo": {
+        "lat": 46.8363872,
+        "lng": 9.215169
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "da81eb5bb217484516335ac89188dce2cc06a4820e0e43942dbfb7e7ab2315d9"
+    },
+    {
+      "id": "guidle:AkU7dks",
+      "title": "E-MTB-Tour durch Basel ins Elsass: Etappe des Grenzflow",
+      "titleByLocale": {
+        "it": "E-MTB-Tour durch Basel ins Elsass: Etappe des Grenzflow",
+        "en": "E-MTB-Tour durch Basel ins Elsass: Etappe des Grenzflow",
+        "de": "E-MTB-Tour durch Basel ins Elsass: Etappe des Grenzflow",
+        "fr": "E-MTB-Tour durch Basel ins Elsass: Etappe des Grenzflow"
+      },
+      "startDate": "2027-09-29",
+      "endDate": "2027-09-29",
+      "startTime": "00:00",
+      "category": "Bici di montagna",
+      "venue": "Rheinufer Kleinbasel",
+      "comune": "Basel",
+      "canton": "BS",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/basel/e-mtb-tour-durch-basel-ins-elsass-etappe-des-grenzflow_AkU7dks",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 860,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Oberer Rheinweg",
+        "postalCode": "4058"
+      },
+      "geo": {
+        "lat": 47.5586534,
+        "lng": 7.5938132
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "cbdce5295d21a70cd7249cc2630ac1a41bfcb15e195955ce7e2ae0d1951c4b16"
+    },
+    {
+      "id": "guidle:AFGCja6",
+      "title": "Fribourg-Gotteron - HC Lugano",
+      "titleByLocale": {
+        "it": "Fribourg-Gotteron - HC Lugano",
+        "en": "Fribourg-Gotteron - HC Lugano",
+        "de": "Fribourg-Gotteron - HC Lugano",
+        "fr": "Fribourg-Gotteron - HC Lugano"
+      },
+      "startDate": "2027-03-01",
+      "endDate": "2027-03-01",
+      "startTime": "19:45",
+      "category": "Hockey su ghiaccio",
+      "venue": "BCF-Arena",
+      "comune": "Fribourg",
+      "canton": "FR",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/fribourg/fribourg-gotteron-hc-lugano_AFGCja6",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 81.8,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Allée du Cimetière 1",
+        "postalCode": "1700"
+      },
+      "geo": {
+        "lat": 46.8173565,
+        "lng": 7.1554417
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "58f91d672d53d7cb847d0a6baeedb8ce31e4a2e9d281f5a5f57561c5f6171f21"
+    },
+    {
+      "id": "guidle:A7kgq3j",
+      "title": "50. Obwaldner Schüler- und Volkscross",
+      "titleByLocale": {
+        "it": "50. Obwaldner Schüler- und Volkscross",
+        "en": "50. Obwaldner Schüler- und Volkscross",
+        "de": "50. Obwaldner Schüler- und Volkscross",
+        "fr": "50. Obwaldner Schüler- und Volkscross"
+      },
+      "startDate": "2027-03-21",
+      "endDate": "2027-03-21",
+      "startTime": "00:00",
+      "category": "Corso",
+      "venue": "Seefeld Sarnen",
+      "comune": "Sarnen",
+      "canton": "OW",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/sarnen/50-obwaldner-schueler-und-volkscross_A7kgq3j",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Seestrasse",
+        "postalCode": "6060"
+      },
+      "geo": {
+        "lat": 46.8829794,
+        "lng": 8.2427404
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "7ac3da9c08d6b270ab30dbbeb44ff96a5629ea67d33957d601d6ac6f4beea80e"
+    },
+    {
+      "id": "guidle:AxhwauN",
+      "title": "Räuber*innenrunde: Care Gym für alle – Zirkeltraining für geben und nehmen",
+      "titleByLocale": {
+        "it": "Räuber*innenrunde: Care Gym für alle – Zirkeltraining für geben und nehmen",
+        "en": "Räuber*innenrunde: Care Gym für alle – Zirkeltraining für geben und nehmen",
+        "de": "Räuber*innenrunde: Care Gym für alle – Zirkeltraining für geben und nehmen",
+        "fr": "Räuber*innenrunde: Care Gym für alle – Zirkeltraining für geben und nehmen"
+      },
+      "startDate": "2027-03-24",
+      "endDate": "2027-03-24",
+      "startTime": "19:00",
+      "category": "Ginnastica",
+      "venue": "Heitere Fahne - die Idealistenkiste",
+      "comune": "Alle",
+      "canton": "JU",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/wabern/raeuberinnenrunde-care-gym-fuer-alle-zirkeltraining-fuer-geben-und-nehmen_AxhwauN",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Dorfstrasse 22/24",
+        "postalCode": "3084"
+      },
+      "geo": {
+        "lat": 46.9287475,
+        "lng": 7.4466425
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e767a4e05310eaa098519ba5621a7c184e59dbd24ac55e9e8ea5f6a4057b3024"
+    },
+    {
+      "id": "guidle:A244rKT",
+      "title": "Kulinarik-Wanderung Adelboden",
+      "titleByLocale": {
+        "it": "Kulinarik-Wanderung Adelboden",
+        "en": "Gastro Hike Adelboden",
+        "de": "Kulinarik-Wanderung Adelboden",
+        "fr": "Randonnée culinaire Adelboden"
+      },
+      "startDate": "2027-06-19",
+      "endDate": "2027-06-19",
+      "startTime": "11:00",
+      "category": "Escursionismo",
+      "comune": "Adelboden",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/adelboden/kulinarik-wanderung-adelboden_A244rKT",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 180,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 46.4922421,
+        "lng": 7.5604745
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a5a7e3c8b646e802df30dfb862619354f83680a60afd87040164ae189cb90138"
+    },
+    {
+      "id": "guidle:AvkT65j",
+      "title": "Die 20KM von Lausanne",
+      "titleByLocale": {
+        "it": "Die 20KM von Lausanne",
+        "en": "The Lausanne 20KM",
+        "de": "Die 20KM von Lausanne",
+        "fr": "Les 20KM de Lausanne"
+      },
+      "startDate": "2027-04-24",
+      "endDate": "2027-04-25",
+      "startTime": "00:00",
+      "category": "Corso",
+      "venue": "Stade Pierre-de-Coubertin",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/lausanne/die-20km-von-lausanne_AvkT65j",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Avenue Pierre-de-Coubertin 9",
+        "postalCode": "1018"
+      },
+      "geo": {
+        "lat": 46.5145902,
+        "lng": 6.5993713
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "c4212b8d4e8fa677510c3451cb4a4689c75501e121ab548846918174a94e4fd7"
+    },
+    {
+      "id": "guidle:AnD6t7a",
+      "title": "Cycle Week",
+      "titleByLocale": {
+        "it": "Cycle Week",
+        "en": "Cycle Week",
+        "de": "Cycle Week",
+        "fr": "Cycle Week"
+      },
+      "startDate": "2027-06-11",
+      "endDate": "2027-06-11",
+      "category": "Velo",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/lausanne/cycle-week_AnD6t7a",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.507051,
+        "lng": 6.6253789
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "7f6c7f583f152584df175024f10fc1bfa997847986a05752c29addbfc43baea4"
+    },
+    {
+      "id": "guidle:AjwdERi",
+      "title": "Inser-Lauf",
+      "titleByLocale": {
+        "it": "Inser-Lauf",
+        "en": "Inser-Lauf",
+        "de": "Inser-Lauf",
+        "fr": "Inser-Lauf"
+      },
+      "startDate": "2027-05-30",
+      "endDate": "2027-05-30",
+      "startTime": "00:00",
+      "category": "Altri sport",
+      "venue": "Inser-Lauf",
+      "comune": "Ins",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/evenements/sport/ins/inser-lauf_AjwdERi",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Dorfplatz",
+        "postalCode": "3232"
+      },
+      "geo": {
+        "lat": 47.0060354,
+        "lng": 7.1057258
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "213b53f2e412337ac05b429fe4f58c59ca7615bde9aaaddab218828aec64bc8f"
+    },
+    {
+      "id": "guidle:AQXXcci",
+      "title": "Bieler Lauftage",
+      "titleByLocale": {
+        "it": "Bieler Lauftage",
+        "en": "Biel's Running Days",
+        "de": "Bieler Lauftage",
+        "fr": "Courses de Bienne"
+      },
+      "startDate": "2027-06-11",
+      "endDate": "2027-06-12",
+      "startTime": "00:00",
+      "category": "Corso",
+      "venue": "Bieler Lauftage - Courses de Bienne c/o Eventra GmbH",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/events/sports/biel-bienne/biels-running-days_AQXXcci",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Gurzelenstrasse 5",
+        "postalCode": "2503"
+      },
+      "geo": {
+        "lat": 47.1462219,
+        "lng": 7.2554918
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "8690613fabc56ada19dc3fc391c1192cc70ed54f7aac6c6d4be8a3637493092c"
+    },
+    {
+      "id": "guidle:AfNHyie",
+      "title": "ULTRA HIKE Liechtenstein",
+      "titleByLocale": {
+        "it": "ULTRA HIKE Liechtenstein",
+        "en": "ULTRA HIKE Liechtenstein",
+        "de": "ULTRA HIKE Liechtenstein",
+        "fr": "ULTRA HIKE Liechtenstein"
+      },
+      "startDate": "2027-09-11",
+      "endDate": "2027-09-11",
+      "startTime": "09:00",
+      "category": "Escursionismo",
+      "canton": "",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/triesenberg/ultra-hike-liechtenstein_AfNHyie",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 79,
+        "currency": "EUR",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.1181,
+        "lng": 9.54315
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Getränken"
+      },
+      "sourceDescriptionHash": "49dbdae74a7b96bab9b448d6ceef54d23bb37ae5579a5138e57b0c28b137c764"
+    },
+    {
+      "id": "guidle:AUfm5eP",
+      "title": "Migros Ski Day",
+      "titleByLocale": {
+        "it": "Migros Ski Day",
+        "en": "Migros Ski Day",
+        "de": "Migros Ski Day",
+        "fr": "Migros Ski Day"
+      },
+      "startDate": "2027-03-28",
+      "endDate": "2027-03-28",
+      "startTime": "00:00",
+      "category": "Sci alpino",
+      "venue": "Piste bleu de Grand Conche",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/evenements/sport/les-crosets/migros-ski-day_AUfm5eP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 25,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "postalCode": "1873"
+      },
+      "geo": {
+        "lat": 46.1851259,
+        "lng": 6.8367313
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "6fea45cde3d7e20636924123727e7ae80bd518fd5e120a9a7c169a6fc72f01fc"
+    },
+    {
+      "id": "guidle:AXJPG1t",
+      "title": "MTB RACE SERIES - Egg ZH #6",
+      "titleByLocale": {
+        "it": "MTB RACE SERIES - Egg ZH #6",
+        "en": "MTB RACE SERIES - Egg ZH #6",
+        "de": "MTB RACE SERIES - Egg ZH #6",
+        "fr": "MTB RACE SERIES - Egg ZH #6"
+      },
+      "startDate": "2027-09-05",
+      "endDate": "2027-09-05",
+      "category": "Bici di montagna",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/egg-b-zuerich/mtb-race-series-egg-zh-6_AXJPG1t",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.3017396,
+        "lng": 8.6890699
+      },
+      "recurring": false
+    },
+    {
+      "id": "guidle:AgwvdHv",
+      "title": "MTB RACE SERIES - Schwändi GL #1",
+      "titleByLocale": {
+        "it": "MTB RACE SERIES - Schwändi GL #1",
+        "en": "MTB RACE SERIES - Schwändi GL #1",
+        "de": "MTB RACE SERIES - Schwändi GL #1",
+        "fr": "MTB RACE SERIES - Schwändi GL #1"
+      },
+      "startDate": "2027-04-25",
+      "endDate": "2027-04-25",
+      "category": "Bici di montagna",
+      "canton": "GL",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/schwaendi-b-schwanden/mtb-race-series-schwaendi-gl-1_AgwvdHv",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.0055283,
+        "lng": 9.06716
+      },
+      "recurring": false
+    },
+    {
+      "id": "guidle:ADdsbCM",
+      "title": "MTB RACE SERIES - Uster ZH #4",
+      "titleByLocale": {
+        "it": "MTB RACE SERIES - Uster ZH #4",
+        "en": "MTB RACE SERIES - Uster ZH #4",
+        "de": "MTB RACE SERIES - Uster ZH #4",
+        "fr": "MTB RACE SERIES - Uster ZH #4"
+      },
+      "startDate": "2027-07-04",
+      "endDate": "2027-07-04",
+      "category": "Bici di montagna",
+      "comune": "Uster",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/uster/mtb-race-series-uster-zh-4_ADdsbCM",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.34861,
+        "lng": 8.7190896
+      },
+      "recurring": false
+    },
+    {
+      "id": "guidle:AuNRLS3",
+      "title": "MTB RACE SERIES - Wetzikon ZH #2",
+      "titleByLocale": {
+        "it": "MTB RACE SERIES - Wetzikon ZH #2",
+        "en": "MTB RACE SERIES - Wetzikon ZH #2",
+        "de": "MTB RACE SERIES - Wetzikon ZH #2",
+        "fr": "MTB RACE SERIES - Wetzikon ZH #2"
+      },
+      "startDate": "2027-05-23",
+      "endDate": "2027-05-23",
+      "category": "Bici di montagna",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/wetzikon-zh/mtb-race-series-wetzikon-zh-2_AuNRLS3",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.3274345,
+        "lng": 8.8012496
+      },
+      "recurring": false
+    },
+    {
+      "id": "guidle:AH89bdR",
+      "title": "MTB RACE SERIES - Hittnau ZH #3",
+      "titleByLocale": {
+        "it": "MTB RACE SERIES - Hittnau ZH #3",
+        "en": "MTB RACE SERIES - Hittnau ZH #3",
+        "de": "MTB RACE SERIES - Hittnau ZH #3",
+        "fr": "MTB RACE SERIES - Hittnau ZH #3"
+      },
+      "startDate": "2027-06-27",
+      "endDate": "2027-06-27",
+      "category": "Bici di montagna",
+      "comune": "Hittnau",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/hittnau/mtb-race-series-hittnau-zh-3_AH89bdR",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.372049,
+        "lng": 8.8355454
+      },
+      "recurring": false
+    },
+    {
+      "id": "guidle:A3evuhM",
+      "title": "2. BMX Swiss Challenge Cup - Weinfelden",
+      "titleByLocale": {
+        "it": "2. BMX Swiss Challenge Cup - Weinfelden",
+        "en": "2. BMX Swiss Challenge Cup - Weinfelden",
+        "de": "2. BMX Swiss Challenge Cup - Weinfelden",
+        "fr": "2. BMX Swiss Challenge Cup - Weinfelden"
+      },
+      "startDate": "2027-04-11",
+      "endDate": "2027-04-11",
+      "category": "BMX",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/weinfelden/2-bmx-swiss-challenge-cup-weinfelden_A3evuhM",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.5580156,
+        "lng": 9.127102
+      },
+      "recurring": false
+    },
+    {
+      "id": "guidle:Anib29x",
+      "title": "EKS Cup 2027 #05 Trutti Race",
+      "titleByLocale": {
+        "it": "EKS Cup 2027 #05 Trutti Race",
+        "en": "EKS Cup 2027 #05 Trutti Race",
+        "de": "EKS Cup 2027 #05 Trutti Race",
+        "fr": "EKS Cup 2027 #05 Trutti Race"
+      },
+      "startDate": "2027-09-04",
+      "endDate": "2027-09-04",
+      "category": "Bici di montagna",
+      "comune": "Truttikon",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/sport/truttikon/eks-cup-2027-05-trutti-race_Anib29x",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.6339437,
+        "lng": 8.7378234
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4f750aff0a114818e2d714689e8552619ef3fc46418df98d6155faf75a8fbae7"
     }
   ]
 }

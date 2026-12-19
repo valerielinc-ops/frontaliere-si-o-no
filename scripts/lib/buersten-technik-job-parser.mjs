@@ -18,6 +18,8 @@ import { hardenJobsWithStructuredSalary } from './structured-salary.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
+import { parseYoustyApprenticeshipHtml } from './yousty-job-parser.mjs';
+import { isSufficientVacancyDescription } from './prospector/extract.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -119,9 +121,27 @@ function detectEmploymentType(text = '') {
  * Spec: data/prospector/crawlers/{key}.json — seed, modalita' di estrazione e
  * template degli URL di dettaglio, appresi dalla pagina reale.
  */
+export function extractBuerstenTechnikProfile(html, url) {
+  if (url !== CAREER_URL) return [];
+  const { description, locationCandidates } = parseYoustyApprenticeshipHtml(html, url);
+  if (!isSufficientVacancyDescription(description) || !locationCandidates.length) return [];
+
+  for (const [, body] of html.matchAll(/<noscript\b[^>]*>([\s\S]*?)<\/noscript>/gi)) {
+    const title = normalizeSpace(stripHtml(body.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || ''));
+    if (!/^Lehrstelle bei A\+B Bürsten-Technik AG\b/i.test(title)) continue;
+    return [{ title, url, sourceUrl: url, urlExplicit: true, locationCandidates }];
+  }
+  return [];
+}
+
 async function fetchJobListings() {
   const spec = loadSpec(BUERSTEN_TECHNIK_KEY);
-  return runSpecInProduction(spec);
+  return runSpecInProduction(spec, {
+    listingExtractor: (html, url) => {
+      const candidates = extractBuerstenTechnikProfile(html, url);
+      return candidates.length ? candidates : null;
+    },
+  });
 }
 
 /**

@@ -334,6 +334,7 @@ import {
  getAssistedApplicationCheckoutErrorCode,
  isAssistedPaymentStartedResponse,
  shouldReplacePaymentWithFitVerdict,
+ preloadAssistedApplicationAuth,
  warmAssistedApplicationCheckout,
  type AssistedApplicationCheckoutError,
  type AssistedApplicationCheckoutResult,
@@ -3123,7 +3124,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const assistedCheckoutTimingRef = useRef<{ requestVersion: number; startedAt: number; functionMs: number | null } | null>(null);
  const assistedReadyReportedRef = useRef<string | null>(null);
  const assistedFitRequestedRef = useRef<string | null>(null);
- const assistedSumUpWarmedAtRef = useRef(0);
  const invalidateAssistedCheckout = useCallback(() => {
   assistedCheckoutRequestVersionRef.current += 1;
   assistedCheckoutInFlightRef.current = false;
@@ -4675,27 +4675,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return () => {
    unsubscribe();
  };
- }, [shouldPreloadRewardedApplicationAd]);
- // Load the application offers' code while the visitor reads the job: the
- // "Candidati" click otherwise waited for these chunks with nothing on screen
- // (live 2026-10-05, 4G and a 4x slower CPU: 1,007 ms from the click to the
- // paid choice). The lazy components then resolve at once.
- useEffect(() => {
-  if (!shouldPreloadRewardedApplicationAd) return undefined;
-  const warm = () => {
-   void import('@/components/community/RewardedApplicationOffer').catch(() => {});
-   void import('@/components/community/AssistedApplicationOffer').catch(() => {});
-  };
-  const idleWindow = window as Window & {
-   requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-   cancelIdleCallback?: (id: number) => void;
-  };
-  if (typeof idleWindow.requestIdleCallback === 'function') {
-   const id = idleWindow.requestIdleCallback(warm, { timeout: 4000 });
-   return () => idleWindow.cancelIdleCallback?.(id);
-  }
-  const timer = window.setTimeout(warm, 2000);
-  return () => window.clearTimeout(timer);
  }, [shouldPreloadRewardedApplicationAd]);
  const assistedExposureKeysRef = useRef(new Set<string>());
  useEffect(() => {
@@ -8529,7 +8508,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
    payment_option: 'now' as const,
   };
   assistedCheckoutInFlightRef.current = true;
-  preloadSumUpPaymentWidget();
+  void preloadSumUpPaymentWidget(
+   assistedApplicationPaymentProviderReady && assistedApplicationPaymentProvider === 'sumup' ? 'sumup' : undefined,
+  );
   setAssistedCheckoutBusy(true);
   assistedPaymentStartedRef.current = false;
   assistedCheckoutTimingRef.current = { requestVersion, startedAt: performance.now(), functionMs: null };
@@ -8790,16 +8771,19 @@ const JobBoard: React.FC<JobBoardProps> = ({
   });
  }, [assistedApplicationJob, assistedOfferAvailable, authUser]);
 
- // Wake the checkout function and the SumUp resources before "Candidati" is pressed: when the detail
- // of a job with an available paid offer opens (idle) and at the first pointerdown/focus on the button.
+ // Warm the paid path while the detail is idle, including when it is the fallback for the ad.
  const warmAssistedCheckout = useCallback(() => {
-  if (assistedApplicationVariant !== 'assisted_application' || shouldBypassAssistedApplicationExperiment || !selectedJob) return;
-  const applyMode = (selectedJob as { applyMode?: string }).applyMode;
-  if (applyMode === 'in_house' || applyMode === 'forward_email') return;
+  if (!selectedJob || !isExternalApplicationJob(selectedJob) || shouldBypassAssistedApplicationExperiment
+   || conciergeAction.active) return;
+  const rewarded = assistedApplicationVariant === 'rewarded_ad' && authResolved && hasAccess
+   && !killSwitches.rewardedApplicationAd && getRewardedApplicationAccessExpiresAt() === null;
+  if (assistedApplicationVariant !== 'assisted_application' && !rewarded) return;
+
+  if (rewarded) void import('@/components/community/RewardedApplicationOffer').catch(() => undefined);
+  if (rewarded && !offerwallPaidFallbackEnabled) return;
+  void import('@/components/community/AssistedApplicationOffer').catch(() => undefined);
   warmAssistedApplicationCheckout();
-  const now = Date.now();
-  if (assistedSumUpWarmedAtRef.current && now - assistedSumUpWarmedAtRef.current < 10 * 60 * 1000) return;
-  assistedSumUpWarmedAtRef.current = now;
+  if (!authUser?.getIdToken) void preloadAssistedApplicationAuth().catch(() => undefined);
   if (assistedApplicationPaymentProviderReady && assistedApplicationPaymentProvider === 'sumup') {
    void preloadSumUpPaymentWidget('sumup');
   }
@@ -8807,6 +8791,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
   assistedApplicationPaymentProvider,
   assistedApplicationPaymentProviderReady,
   assistedApplicationVariant,
+  authResolved,
+  authUser,
+  conciergeAction.active,
+  hasAccess,
+  killSwitches.rewardedApplicationAd,
+  offerwallPaidFallbackEnabled,
   selectedJob,
   shouldBypassAssistedApplicationExperiment,
  ]);

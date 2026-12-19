@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 28,
+  "count": 34,
   "channels": [
     {
       "employerKey": "afry",
@@ -30,6 +30,21 @@
       "evidence": "page",
       "lastSeenAt": "2026-12-18T02:29:12.662Z",
       "lastVerifiedAt": "2026-12-18T11:44:00.334Z",
+      "status": "active"
+    },
+    {
+      "employerKey": "cedes-ag",
+      "companyKey": "cedes-ag",
+      "company": "CEDES AG",
+      "url": "https://www.cedes.com/en/career/jobs/unsolicited-applications/",
+      "canton": "",
+      "location": "Landquart",
+      "titleLang": "en",
+      "sourceCrawler": "cedes",
+      "firstSeenAt": "2026-12-19T01:41:33.303Z",
+      "evidence": "page",
+      "lastSeenAt": "2026-12-19T01:41:33.303Z",
+      "lastVerifiedAt": "2026-12-19T11:06:26.941Z",
       "status": "active"
     },
     {
@@ -90,6 +105,21 @@
       "evidence": "page",
       "lastSeenAt": "2026-12-18T02:39:25.139Z",
       "lastVerifiedAt": "2026-12-18T11:44:00.334Z",
+      "status": "active"
+    },
+    {
+      "employerKey": "faulhaber",
+      "companyKey": "faulhaber",
+      "company": "Faulhaber",
+      "url": "https://jobs.faulhaber.com/HPv3.Jobs/faulhaber/stellenangebot/23370/Candidatura-spontanea",
+      "canton": "",
+      "location": "CH - Croglio",
+      "titleLang": "it",
+      "sourceCrawler": "faulhaber",
+      "firstSeenAt": "2026-12-19T01:43:21.243Z",
+      "evidence": "page",
+      "lastSeenAt": "2026-12-19T01:43:21.243Z",
+      "lastVerifiedAt": "2026-12-19T11:06:26.941Z",
       "status": "active"
     },
     {
@@ -165,6 +195,21 @@
       "evidence": "page",
       "lastSeenAt": "2026-12-17T22:50:30.179Z",
       "lastVerifiedAt": "2026-12-18T02:12:31.734Z",
+      "status": "active"
+    },
+    {
+      "employerKey": "imad",
+      "companyKey": "imad",
+      "company": "imad",
+      "url": "https://jobs.smartrecruiters.com/imad/744000079253489-candidature-spontanee-autres",
+      "canton": "GE",
+      "location": "Genève",
+      "titleLang": "fr",
+      "sourceCrawler": "imad",
+      "firstSeenAt": "2026-12-18T23:38:46.287Z",
+      "evidence": "page",
+      "lastSeenAt": "2026-12-18T23:38:46.287Z",
+      "lastVerifiedAt": "2026-12-19T11:06:26.941Z",
       "status": "active"
     },
     {
@@ -303,6 +348,21 @@
       "status": "active"
     },
     {
+      "employerKey": "rehaklinik-bellikon",
+      "companyKey": "reha-bellikon",
+      "company": "Rehaklinik Bellikon",
+      "url": "https://job.rehabellikon.ch/apply/aa3af3b3-cd2b-4aad-88f0-6a8cac65e12e",
+      "canton": "AG",
+      "location": "Bellikon",
+      "titleLang": "de",
+      "sourceCrawler": "reha-bellikon",
+      "firstSeenAt": "2026-12-18T23:02:12.130Z",
+      "evidence": "feed",
+      "lastSeenAt": "2026-12-18T23:02:12.130Z",
+      "lastVerifiedAt": "2026-12-19T11:06:26.941Z",
+      "status": "active"
+    },
+    {
       "employerKey": "rfsm-reseau-fribourgeois-sante-mentale",
       "companyKey": "rfsm-fribourg",
       "company": "RFSM - Réseau fribourgeois santé mentale",
@@ -315,6 +375,21 @@
       "evidence": "page",
       "lastSeenAt": "2026-12-18T02:38:17.086Z",
       "lastVerifiedAt": "2026-12-18T11:44:00.334Z",
+      "status": "active"
+    },
+    {
+      "employerKey": "sintetica-sa",
+      "companyKey": "sintetica",
+      "company": "Sintetica SA",
+      "url": "https://app.ncoreplat.com/jobposition/286485/spontaneous-application-mendrisio-site-ticino-ch/sintetica",
+      "canton": "",
+      "location": "Mendrisio",
+      "titleLang": "en",
+      "sourceCrawler": "sintetica",
+      "firstSeenAt": "2026-12-19T00:57:25.697Z",
+      "evidence": "page",
+      "lastSeenAt": "2026-12-19T00:57:25.697Z",
+      "lastVerifiedAt": "2026-12-19T11:06:26.941Z",
       "status": "active"
     },
     {
@@ -405,6 +480,21 @@
       "evidence": "page",
       "lastSeenAt": "2026-12-18T01:12:05.421Z",
       "lastVerifiedAt": "2026-12-18T02:12:31.734Z",
+      "status": "active"
+    },
+    {
+      "employerKey": "victorinox",
+      "companyKey": "victorinox",
+      "company": "Victorinox",
+      "url": "https://victorinox-career.talent-soft.com/stelle/stelle-initiativbewerbung-ibach-m-w-d_209.aspx",
+      "canton": "",
+      "location": "Ibach-Schwyz",
+      "titleLang": "de",
+      "sourceCrawler": "victorinox",
+      "firstSeenAt": "2026-12-19T00:06:41.309Z",
+      "evidence": "page",
+      "lastSeenAt": "2026-12-19T00:06:41.309Z",
+      "lastVerifiedAt": "2026-12-19T11:06:26.941Z",
       "status": "active"
     },
     {

@@ -622,7 +622,8 @@ describe('portal runner self-correction', () => {
     'Aller à l’offre externe',
     'Go to external job posting',
   ])('recognizes the sole Job-Room external application entry: %s', (label) => {
-    const url = 'https://www.job-room.ch/job-search/example/';
+    const advertisementId = '11111111-2222-4333-8444-555555555555';
+    const url = `https://www.job-room.ch/job-search/${advertisementId}/`;
     const external = { text: label, href: 'https://careers.example.test/jobs/example/', disabled: false };
     const snapshot = {
       url,
@@ -636,14 +637,15 @@ describe('portal runner self-correction', () => {
         { text: 'Stampare', disabled: false },
       ],
     };
-    const context = { applyUrl: url, postingUrl: url, allowSingleExternalApplicationEntry: true };
+    const context = { applyUrl: url, postingUrl: url, jobRoomAdvertisementId: advertisementId, allowSingleExternalApplicationEntry: true };
 
     expect(applicationEntryControls(snapshot, context)).toEqual([external]);
     expect(hasApplicationSurface(snapshot)).toBe(false);
   });
 
   it('keeps Job-Room external navigation fail-closed outside its detail route or when ambiguous', () => {
-    const url = 'https://www.job-room.ch/job-search/example/';
+    const advertisementId = '11111111-2222-4333-8444-555555555555';
+    const url = `https://www.job-room.ch/job-search/${advertisementId}/`;
     const shell = {
       url,
       fields: [],
@@ -656,7 +658,7 @@ describe('portal runner self-correction', () => {
         { text: 'Stampare', disabled: false },
       ],
     };
-    const context = { applyUrl: url, postingUrl: url, allowSingleExternalApplicationEntry: true };
+    const context = { applyUrl: url, postingUrl: url, jobRoomAdvertisementId: advertisementId, allowSingleExternalApplicationEntry: true };
 
     expect(applicationEntryControls({ ...shell, url: 'https://careers.example.test/jobs/' }, context)).toEqual([]);
     expect(applicationEntryControls({ ...shell, buttons: [

@@ -3201,7 +3201,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-equans-switzerland-olten",
         "en": "electrician-equans-switzerland-olten",
-        "de": "elektroinstallateur-in-equans-olten",
+        "de": "elektroinstallateur-in-equans-switzerland-olten",
         "fr": "installateur-trice-electricien-ne-equans-switzerland-olten"
       },
       "company": "Equans Switzerland",
@@ -3249,7 +3249,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-equans-switzerland-olten"
+          "elektroinstallateur-in-equans-olten"
         ],
         "it": [
           "elektroinstallateur-in-equans-olten"
@@ -3300,7 +3300,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-equans-switzerland-aarau",
         "en": "electrician-equans-switzerland-aarau",
-        "de": "elektroinstallateur-in-equans-aarau",
+        "de": "elektroinstallateur-in-equans-switzerland-aarau",
         "fr": "installateur-trice-electricien-ne-equans-switzerland-aarau"
       },
       "company": "Equans Switzerland",
@@ -3348,7 +3348,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-in-equans-switzerland-aarau"
+          "elektroinstallateur-in-equans-aarau"
         ],
         "it": [
           "elektroinstallateur-in-equans-aarau"
@@ -9138,9 +9138,9 @@
     },
     {
       "id": "equans-3263af0bd325",
-      "slug": "tecnico-di-automazione-industriale-equans-switzerland-luzern-172a3daf38",
+      "slug": "tecnico-di-automazione-industriale-equans-switzerland-luzern",
       "slugByLocale": {
-        "it": "tecnico-di-automazione-industriale-equans-switzerland-luzern-172a3daf38",
+        "it": "tecnico-di-automazione-industriale-equans-switzerland-luzern",
         "en": "building-automation-technician-equans-switzerland-luzern",
         "de": "techniker-in-gebaudeautomation-equans-luzern",
         "fr": "technicien-en-automatisation-des-batiments-equans-switzerland-luzern"
@@ -9190,12 +9190,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "techniker-in-gebaudeautomation-equans-luzern",
-        "tecnico-di-automazione-industriale-equans-switzerland-luzern"
+        "tecnico-di-automazione-industriale-equans-switzerland-luzern-172a3daf38"
       ],
       "previousSlugsByLocale": {
         "it": [
           "techniker-in-gebaudeautomation-equans-luzern",
-          "tecnico-di-automazione-industriale-equans-switzerland-luzern"
+          "tecnico-di-automazione-industriale-equans-switzerland-luzern-172a3daf38"
         ]
       },
       "firstSeenAt": "2026-09-23T23:41:14.888Z",
@@ -9610,9 +9610,9 @@
     },
     {
       "id": "equans-cf742ccf5d0a",
-      "slug": "installatore-trice-elettrico-a-in-equans-switzerland-chur-3f1002d5f4",
+      "slug": "installatore-trice-elettrico-a-in-equans-switzerland-chur",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-equans-switzerland-chur-3f1002d5f4",
+        "it": "installatore-trice-elettrico-a-in-equans-switzerland-chur",
         "en": "electrical-installers-equans-switzerland-chur",
         "de": "elektroinstallateur-in-equans-chur",
         "fr": "installateurs-electriques-equans-switzerland-chur"
@@ -9662,12 +9662,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "elektroinstallateur-in-equans-chur",
-        "installatore-trice-elettrico-a-in-equans-switzerland-chur"
+        "installatore-trice-elettrico-a-in-equans-switzerland-chur-3f1002d5f4"
       ],
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-equans-chur",
-          "installatore-trice-elettrico-a-in-equans-switzerland-chur"
+          "installatore-trice-elettrico-a-in-equans-switzerland-chur-3f1002d5f4"
         ]
       },
       "firstSeenAt": "2026-09-23T23:41:14.870Z",
@@ -9690,9 +9690,9 @@
     },
     {
       "id": "equans-c4c8c667ce82",
-      "slug": "tagliatori-sanitari-equans-switzerland-chur-9c0264f9b9",
+      "slug": "tagliatori-sanitari-equans-switzerland-chur",
       "slugByLocale": {
-        "it": "tagliatori-sanitari-equans-switzerland-chur-9c0264f9b9",
+        "it": "tagliatori-sanitari-equans-switzerland-chur",
         "en": "sanitary-fitters-equans-switzerland-chur",
         "de": "sanitarmonteur-in-equans-chur",
         "fr": "raccords-sanitaires-equans-switzerland-chur"
@@ -9742,12 +9742,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "sanitarmonteur-in-equans-chur",
-        "tagliatori-sanitari-equans-switzerland-chur"
+        "tagliatori-sanitari-equans-switzerland-chur-9c0264f9b9"
       ],
       "previousSlugsByLocale": {
         "it": [
           "sanitarmonteur-in-equans-chur",
-          "tagliatori-sanitari-equans-switzerland-chur"
+          "tagliatori-sanitari-equans-switzerland-chur-9c0264f9b9"
         ]
       },
       "firstSeenAt": "2026-09-23T23:41:14.868Z",
@@ -10334,9 +10334,9 @@
     },
     {
       "id": "equans-fe881659429a",
-      "slug": "gestione-del-progetto-building-automation-equans-switzerland-luzern-c435c90cfb",
+      "slug": "gestione-del-progetto-building-automation-equans-switzerland-luzern",
       "slugByLocale": {
-        "it": "gestione-del-progetto-building-automation-equans-switzerland-luzern-c435c90cfb",
+        "it": "gestione-del-progetto-building-automation-equans-switzerland-luzern",
         "en": "project-manager-building-automation-equans-switzerland-luzern",
         "de": "projektleiter-in-gebaudeautomation-equans-luzern",
         "fr": "gestionnaire-de-projet-automatisation-des-batiments-equans-switzerland-luzern"
@@ -10386,12 +10386,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "projektleiter-in-gebaudeautomation-equans-luzern",
-        "gestione-del-progetto-building-automation-equans-switzerland-luzern"
+        "gestione-del-progetto-building-automation-equans-switzerland-luzern-c435c90cfb"
       ],
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-in-gebaudeautomation-equans-luzern",
-          "gestione-del-progetto-building-automation-equans-switzerland-luzern"
+          "gestione-del-progetto-building-automation-equans-switzerland-luzern-c435c90cfb"
         ]
       },
       "firstSeenAt": "2026-09-23T23:41:14.887Z",
@@ -10492,12 +10492,12 @@
     },
     {
       "id": "equans-7c9f369b78e6",
-      "slug": "hauswart-in-equans-kriens",
+      "slug": "custode-equans-switzerland-kriens",
       "slugByLocale": {
         "de": "hauswart-in-equans-kriens",
-        "it": "hauswart-in-equans-kriens",
-        "en": "hauswart-in-equans-kriens",
-        "fr": "hauswart-in-equans-kriens"
+        "it": "custode-equans-switzerland-kriens",
+        "en": "caretaker-equans-switzerland-kriens",
+        "fr": "concierge-equans-switzerland-kriens"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -10505,9 +10505,9 @@
       "title": "Hauswart:in",
       "titleByLocale": {
         "de": "Hauswart:in",
-        "it": "Hauswart:in",
-        "en": "Hauswart:in",
-        "fr": "Hauswart:in"
+        "it": "Custode",
+        "en": "Caretaker",
+        "fr": "Concierge"
       },
       "description": "Zur Verstärkung unseres Teams in Kriens suchen wir per sofort oder nach Vereinbarung eine dienstleistungsorientierte und motivierte Persönlichkeit.\n\n## Das kannst du bei uns bewegen.\nDu betreust ein Objekt vor Ort und bist Ansprechpartner:in für unsere Kunden und Nutzer. Zu deinem Aufgabenbereich gehören folgende Tätigkeiten:\n• Infrastrukturelle Umgebungsarbeiten wie Aussenreinigung, Pflege der Grünanlagen und Winterdienst\n• Mieterbetreuung\n• Überwachung der Haustechnikanlagen\n• Kontroll- und Sicherheitsrundgänge\n• Mithilfe bei der Instandhaltung technischer Anlagen und kleinen Reparaturen\n• Pikettdienst\n\n## Das macht dich aus.\nDu bezeichnest dich als Dienstleister:in aus innerster Überzeugung. Ein positives Feedback zu deinen Leistungen motiviert dich und spornt dich zu weiteren Topleistungen an. Du bringst zudem mit:\n• Handwerkliches Geschick und technisches Verständnis. Eine Ausbildung im Bereich Betriebsunterhalt oder Hauswartung ist von Vorteil, jedoch keine Voraussetzung.\n• Freude an praktischen Tätigkeiten sowie Interesse an Technik, Gebäuden und Umgebungsarbeiten\n• Gute EDV-Anwenderkenntnisse\n• aufgestellt, flexibel, kommunikativ und dynamisch\n• lösungsorientierte Denkweise und zuverlässige, selbständige Arbeitsweise\n• fliessende Deutschkenntnisse\n\n## Das bieten wir dir.\nWir bieten dir eine verantwortungsvolle und interessante Aufgabe mit viel Platz für Eigeninitiative in einem spannenden Berufsumfeld.\nWir freuen uns auf deine komplette Bewerbung.\nEquans Switzerland Facility Management AG\nArbeitsort: Kriens\nPensum: 100%\nAnstellungsart: Festanstellung\nPosition: Mitarbeitende\n\n## Equans Switzerland Facility Management AG. Gemeinsam Zukunft gestalten.\nWir sind auf ganzheitliche Dienstleistungen im Bereich Facility Management für jede Phase des Lebenszyklus von Geschäftsimmobilien und Arealen spezialisiert. Gebäude und Infrastrukturen sind komplexe Systeme. Ob technischer Betrieb, strategische Planung oder infrastrukturelle Services – wir stellen maximale Verfügbarkeit sicher, erhöhen die Betriebssicherheit und verbessern den Komfort in Gebäuden. So minimieren wir Kosten und schaffen optimale Bedingungen, damit sich unsere Kund:innen auf ihr Kerngeschäft konzentrieren können.\nAls Unternehmen von Equans Switzerland, der führenden Komplettanbieterin für ganzheitliche Gebäude- und Energielösungen in der Schweiz, treiben wir zudem die Transformation und Digitalisierung unserer Kund:innen voran und arbeiten gemeinsam an der Energiewende.\nUnsere Benefits\n\n## Aufgabenvielfalt\nEin abwechslungsreicher Job in einem etablierten, internationalen Familienunternehmen. Wir bieten eine Vielzahl an unterschiedlichen Tätigkeiten in allen Gewerken und geben dir die Möglichkeit, deine persönlichen und fachlichen Kompetenzen weiterzuentwickeln.\n\n## Aus- und Weiterbildungen\nWir unterstützen unsere Mitarbeitenden bei der Karriereplanung und bieten Perspektiven. Mit individuellen Aus- und Weiterbildungen werden Fach- und Führungskompetenzen aktiv gefördert.\n\n## Betriebliches Gesundheitsmanagement\nDie Gesundheit unserer Mitarbeitenden ist uns ein grosses Anliegen, deshalb lautet unsere Formel zum Erfolg: Motivation + Zufriedenheit = Gesundheit. Profitiere von verschiedenen Angeboten und Ausbildungen in den Bereichen Gesundheit, Stressprävention und Arbeitssicherheit sowie Mitarbeitenden Beratung (Case Management, Job Coaching).\n\n## Flottenrabatt und Privatnutzung von Firmenfahrzeugen\nWir bieten attraktive Flottenrabatte bei diversen Automobilherstellern und die Möglichkeit, das Geschäftsfahrzeug auch privat zu nutzen.\n\n## Mitarbeitervergünstigungen\nProfitiere von vielfältigen Vergünstigungen bei unseren Partnern (z. B. Mobile-Abo oder Büromöbel), spezielle Mitarbeiteraktionen sowie exklusiven und limitierten Markenangeboten, die jede Woche wechseln (Brands for Employees).\n\n## Überdurchschnittliche Vorsorgeleistungen\nUnsere Mitarbeitenden liegen uns am Herzen, deshalb garantieren wir im Falle von Mutterschaft, Krankheit oder Unfall sowie bezüglich Altersvorsorge Leistungen, die über die gesetzlichen Vorgaben hinausgehen (z. B. Unfallversicherung, Übernahme der Risikobeiträge der Pensionskasse und vergünstigte Angebote bei Versicherungspartnern).\n\n## Frauennetzwerk WeLink\nWeLink ist ein Ort des Austauschs, der Gemeinsamkeit und Solidarität für Mitarbeiterinnen der Bouygues Gruppe. Ziel ist es, die Entfaltung und den Erfahrungsaustausch der Frauen im Unternehmen zu fördern, ihnen zu mehr Sichtbarkeit zu verhelfen und den Aufstieg innerhalb der Gruppe zu unterstützen.",
       "descriptionByLocale": {
@@ -10560,16 +10560,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:44:04.916Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:44:04.916Z"
+      "firstSeenAt": "2026-12-18T23:44:04.916Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hauswart-in-equans-kriens"
+        ],
+        "en": [
+          "hauswart-in-equans-kriens"
+        ],
+        "fr": [
+          "hauswart-in-equans-kriens"
+        ]
+      }
     },
     {
       "id": "equans-d9e62f9c0cae",
-      "slug": "servicemonteur-in-elektro-equans-zurich",
+      "slug": "tecnico-a-di-assistenza-elettrica-equans-switzerland-zurich",
       "slugByLocale": {
         "de": "servicemonteur-in-elektro-equans-zurich",
-        "it": "servicemonteur-in-elektro-equans-zurich",
-        "en": "servicemonteur-in-elektro-equans-zurich",
-        "fr": "servicemonteur-in-elektro-equans-zurich"
+        "it": "tecnico-a-di-assistenza-elettrica-equans-switzerland-zurich",
+        "en": "electrical-service-technician-equans-switzerland-zurich",
+        "fr": "technicien-technicienne-de-maintenance-en-electricite-equans-switzerland-zurich"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -10577,9 +10588,9 @@
       "title": "Servicemonteur:in Elektro",
       "titleByLocale": {
         "de": "Servicemonteur:in Elektro",
-        "it": "Servicemonteur:in Elektro",
-        "en": "Servicemonteur:in Elektro",
-        "fr": "Servicemonteur:in Elektro"
+        "it": "Tecnico/a di assistenza elettrica",
+        "en": "Electrical Service Technician",
+        "fr": "Technicien/technicienne de maintenance en électricité"
       },
       "description": "Zur Verstärkung unseres Teams am Standort Zürich suchen wir per sofort oder nach Vereinbarung eine:n Servicemonteur:in Elektro.\n\n## Das kannst du bei uns bewegen.\n• Zuständig für Installation und den Unterhalt kleiner bis mittleren Umbauten sowie für Reparaturen beim Endkunden\n• Sicherstellung reibungsloser Störungsbehebungen bei unseren anspruchsvollen Kunden im Bereich Gewerbe & Industrie\n• Installieren von Stark- und Schwachstromanlagen\n• Organisieren des Werkzeugs sowie Montagehilfsmittel\n• Koordinieren allfälliger Transporte (Werkzeug, Baustelleneinrichtung, Material)\n• Verantwortlich für Arbeitsvorbereitung (AVOR), Zusatzaufgaben wie z.B. Kostenvoranschläge erstellen und weitere Aufgaben gemäss Anweisung des Vorgesetzen\n\n## Das macht dich aus.\n• Abgeschlossene Berufslehre mit eidg. Fähigkeitszeugnis als Elektroinstallateur:in EFZ\n• Mehrjährige Berufserfahrung in vergleichbarer Position\n• Du fühlst dich wohl selbständig zu arbeiten, die Aufträge gewissenhaft und korrekt abzuwickeln und Kunden auch beratend zu unterstützen\n• Bereitschaft für Pikettdienst\n• Eigeninitiative, persönliches Engagement und Genauigkeit zeichnen dich aus\n• Du bist dienstleistungsorientiert, zuverlässig und verantwortungsbewusst\n• Gute Deutschkenntnisse\n• Führerausweis Kategorie B\n\n## Das bieten wir dir.\n• Vielseitige Tätigkeit\n• Aufgestelltes Team\n• Lebhaftes und herausforderndes Umfeld\n• Attraktive Sozialleistungen\n• Ausgezeichnet mit dem Friendly Work Space Label\n• Interne sowie Externe Weiterbildungsmöglichkeiten\n• Mithilfe Entwicklung der Abteilung Elektro\nHaben wir dein Interesse geweckt? Dann freuen wir uns auf deine Bewerbung.\nEquans Switzerland AG\nArbeitsort: Zürich\nPensum: 100%\nAnstellungsart: Festanstellung\nPosition: Mitarbeitende\n\n## Equans Switzerland. Gemeinsam Zukunft gestalten.\nAls führende Komplettanbieterin für ganzheitliche Gebäude- und Energielösungen in der Schweiz treiben wir die Transformation und Digitalisierung unserer Kund:innen voran und arbeiten gemeinsam an der Energiewende. Unser Angebot umfasst neben Gebäudetechnik, Gebäudeautomation und Facility Management auch Spezialdisziplinen wie die Energieversorgung, Verkehrstechnik, Telekom sowie Energieoptimierung. Mit rund 6000 Mitarbeitenden sind wir an mehr als 100 Standorten schweizweit präsent. Dies ermöglicht es uns, regionale Projekte ebenso effektiv zu realisieren wie landesweite Lösungen. Tagtäglich setzen wir so unser Versprechen um: «echt was bewegen».\nUnsere Benefits\n\n## Aufgabenvielfalt\nEin abwechslungsreicher Job in einem etablierten, internationalen Familienunternehmen. Wir bieten eine Vielzahl an unterschiedlichen Tätigkeiten in allen Gewerken und geben dir die Möglichkeit, deine persönlichen und fachlichen Kompetenzen weiterzuentwickeln.\n\n## Aus- und Weiterbildungen\nWir unterstützen unsere Mitarbeitenden bei der Karriereplanung und bieten Perspektiven. Mit individuellen Aus- und Weiterbildungen werden Fach- und Führungskompetenzen aktiv gefördert.\n\n## Betriebliches Gesundheitsmanagement\nDie Gesundheit unserer Mitarbeitenden ist uns ein grosses Anliegen, deshalb lautet unsere Formel zum Erfolg: Motivation + Zufriedenheit = Gesundheit. Profitiere von verschiedenen Angeboten und Ausbildungen in den Bereichen Gesundheit, Stressprävention und Arbeitssicherheit sowie Mitarbeitenden Beratung (Case Management, Job Coaching).\n\n## Flottenrabatt und Privatnutzung von Firmenfahrzeugen\nWir bieten attraktive Flottenrabatte bei diversen Automobilherstellern und die Möglichkeit, das Geschäftsfahrzeug auch privat zu nutzen.\n\n## Mitarbeitervergünstigungen\nProfitiere von vielfältigen Vergünstigungen bei unseren Partnern (z. B. Mobile-Abo oder Büromöbel), spezielle Mitarbeiteraktionen sowie exklusiven und limitierten Markenangeboten, die jede Woche wechseln (Brands for Employees).\n\n## Überdurchschnittliche Vorsorgeleistungen\nUnsere Mitarbeitenden liegen uns am Herzen, deshalb garantieren wir im Falle von Mutterschaft, Krankheit oder Unfall sowie bezüglich Altersvorsorge Leistungen, die über die gesetzlichen Vorgaben hinausgehen (z. B. Unfallversicherung, Übernahme der Risikobeiträge der Pensionskasse und vergünstigte Angebote bei Versicherungspartnern).\n\n## Frauennetzwerk WeLink\nWeLink ist ein Ort des Austauschs, der Gemeinsamkeit und Solidarität für Mitarbeiterinnen der Bouygues Gruppe. Ziel ist es, die Entfaltung und den Erfahrungsaustausch der Frauen im Unternehmen zu fördern, ihnen zu mehr Sichtbarkeit zu verhelfen und den Aufstieg innerhalb der Gruppe zu unterstützen.",
       "descriptionByLocale": {
@@ -10632,16 +10643,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:44:04.898Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:44:04.898Z"
+      "firstSeenAt": "2026-12-18T23:44:04.898Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicemonteur-in-elektro-equans-zurich"
+        ],
+        "en": [
+          "servicemonteur-in-elektro-equans-zurich"
+        ],
+        "fr": [
+          "servicemonteur-in-elektro-equans-zurich"
+        ]
+      }
     },
     {
       "id": "equans-1060b67603c2",
       "slug": "capo-progetto-equans-lugano",
       "slugByLocale": {
         "it": "capo-progetto-equans-lugano",
-        "en": "capo-progetto-equans-lugano",
-        "de": "capo-progetto-equans-lugano",
-        "fr": "capo-progetto-equans-lugano"
+        "en": "project-leader-equans-switzerland-lugano",
+        "de": "projektleiter-equans-switzerland-lugano",
+        "fr": "chef-de-projet-equans-switzerland-lugano"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -10649,9 +10671,9 @@
       "title": "Capo progetto",
       "titleByLocale": {
         "it": "Capo progetto",
-        "en": "Capo progetto",
-        "de": "Capo progetto",
-        "fr": "Capo progetto"
+        "en": "Project Leader",
+        "de": "Projektleiter",
+        "fr": "Chef de projet"
       },
       "description": "Per completare il nostro team di Lugano, cerchiamo un capo progetto 100 % per data da concordare\n\n## Le sue mansioni\n• Gestire e coordinare la progettazione, l'esecuzione e la messa in servizio di impianti elettrici in ambito civile, commerciale, industriale e energie rinnovabili\n• Pianificare e supervisionare le commesse, garantendo il rispetto di tempi, costi, qualità e requisiti di sicurezza\n• Coordinare team tecnici, installatori, fornitori e subappaltatori durante tutte le fasi del progetto\n• Curare i rapporti con clienti, progettisti, direzione lavori e altri interlocutori coinvolti\n• Redigere e verificare la documentazione tecnica, amministrativa ed economica delle commesse\n• Garantire la conformità alle normative vigenti e agli standard aziendali in materia di qualità, sicurezza e ambiente\n• Monitorare l'avanzamento dei lavori e proporre soluzioni tecniche efficaci per ottimizzare le prestazioni degli impianti\n\n## Questo è ciò che la caratterizza\n• Ha conseguito una formazione tecnica superiore nel settore elettrico (ingegnere SUP, tecnico SSS in elettrotecnica, elettricista capo progetto in installazione e sicurezza oppure formazione equivalente)\n• Vanta almeno 2 anni di esperienza nella gestione di progetti elettrici, preferibilmente in ambito industriale\n• Possiede una buona conoscenza delle normative e degli standard svizzeri applicabili al settore elettrico\n• Dimostra solide competenze organizzative, capacità di leadership e orientamento al raggiungimento degli obiettivi\n• Ha esperienza nella gestione tecnico-economica delle commesse e nell'utilizzo dei principali strumenti informatici e software di project management\n• È una persona proattiva, orientata al cliente e in grado di lavorare in autonomia\n• È in possesso della licenza di condurre categoria B\nCostituiscono titolo preferenziale:\n• Esperienza nella realizzazione di impianti di distribuzione energia, quadristica, automazione industriale e infrastrutture elettriche per il settore produttivo\n• Conoscenza del mercato ticinese e della relativa rete di interlocutori tecnici e professionali\n• Conoscenza della lingua tedesca e/o inglese.\n\n## Questo è ciò che offriamo\nLa aspetta un ruolo variato e di responsabilità in un team dinamico nel quale potrà portare il suo contributo.\nOffriamo un supporto formativo, opportunità di carriera, condizioni sociali vantaggiose\nEquans Switzerland AG\nLuogo di lavoro: Lugano\nPercentuale: 100%\nTipo di impiego: Impiego fisso\nPosizione: Collaboratore/-trice\n\n## Equans\nCome fornitore leader di soluzioni integrali in ambito di edifici ed energia in Svizzera, portiamo avanti la trasformazione e la digitalizzazione della nostra clientela e lavoriamo insieme alla transizione energetica, con servizi che coprono l'intero ciclo di vita di edifici, siti, infrastrutture e quartieri.\nIn qualità di leader di mercato offriamo l'intera gamma di servizi da un'unica fonte, gestendo i progetti in modo integrato e come team. Con 6500 collaboratrici e collaboratori distribuiti in 140 sedi in tutta la Svizzera siamo in grado di realizzare progetti regionali con la stessa efficacia ed efficienza di soluzioni a livello nazionale.\nOltre all'impiantistica e automazione per edifici, e al Facility Management, la nostra offerta comprende anche discipline specialistiche come approvvigionamento energetico, tecnologia dei trasporti e telecomunicazioni, digitalizzazione e ottimizzazione energetica. Con questi strumenti pianifichiamo, costruiamo e realizziamo progetti in vari settori, dagli Smart Building ai tunnel, fino alle centrali elettriche del futuro.\nI nostri benefici\n\n## Compiti eterogenei\nsvolgi un lavoro diversificato in un’impresa a conduzione familiare affermata dal carattere internazionale. Offriamo molte attività diverse in tutte le divisioni e ti diamo l’opportunità di sviluppare le tue competenze personali e professionali.\n\n## Opportunità di formazione e perfezionamento\nsupportiamo i nostri collaboratori nella pianificazione della loro carriera e offriamo prospettive interessanti. Grazie alle opportunità di formazione e perfezionamento individuali, promuoviamo attivamente l’affinamento di competenze specialistiche e di gestione.\n\n## Gestione della salute in azienda\nabbiamo a cuore la salute dei nostri collaboratori; non a caso la formula del nostro successo è: motivazione + soddisfazione = salute. Da noi puoi usufruire di numerose offerte e opportunità di formazione nei settori salute, prevenzione dello stress, sicurezza sul lavoro e consulenza ai collaboratori (case management, job coaching).\n\n## Sconto flotta e uso privato dei veicoli aziendali\noffriamo interessanti sconti flotta presso varie case automobilistiche e la possibilità di usare anche privatamente il veicolo aziendale.\n\n## Agevolazioni per i collaboratori\npuoi approfittare di numerose agevolazioni presso i nostri partner (ad es. abbonamento del cellulare o mobili da ufficio), di promozioni speciali per i collaboratori e di esclusive offerte limitate di marchi che cambiano ogni settimana (brands for employees).\n\n## Prestazioni di previdenza superiori alla media\ni nostri collaboratori ci stanno a cuore; per questo, in caso di maternità, malattia o infortunio, nonché relativamente alla previdenza per la vecchiaia, garantiamo prestazioni superiori rispetto alle prescrizioni di legge (ad esempio assicurazione infortuni, assunzione dei contributi di rischio della cassa pensione e offerte agevolate presso partner assicurativi).\n\n## WeLink\nWeLink è un luogo di scambio, condivisione e solidarietà per le collaboratrici del Gruppo Bouygues. L’obiettivo è promuovere lo sviluppo e lo scambio di esperienze delle donne nell’azienda, aiutarle a ottenere maggiore visibilità e sostenere la loro crescita all’interno del Gruppo.",
       "descriptionByLocale": {
@@ -10704,7 +10726,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:44:04.810Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:44:04.810Z"
+      "firstSeenAt": "2026-12-18T23:44:04.810Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "capo-progetto-equans-lugano"
+        ],
+        "de": [
+          "capo-progetto-equans-lugano"
+        ],
+        "fr": [
+          "capo-progetto-equans-lugano"
+        ]
+      }
     },
     {
       "id": "equans-2b7feea576c3",

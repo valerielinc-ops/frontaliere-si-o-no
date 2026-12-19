@@ -1154,12 +1154,12 @@
     },
     {
       "id": "ghol-c90ec440e3ea",
-      "slug": "physiotherapeute-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+      "slug": "fisioterapia-groupement-hospitalier-de-l-ouest-lemanique-nyon",
       "slugByLocale": {
         "fr": "physiotherapeute-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "it": "physiotherapeute-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "en": "physiotherapeute-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "de": "physiotherapeute-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        "it": "fisioterapia-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "en": "physiotherapy-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "de": "physiotherapie-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       },
       "company": "Groupement Hospitalier de l'Ouest Lémanique",
       "companyKey": "ghol",
@@ -1200,7 +1200,6 @@
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
       "crawledAt": "2026-12-19T01:46:39.077Z",
-      "needsRetranslation": true,
       "salaryMin": 86500,
       "salaryMax": 120500,
       "salarySource": "estimated",
@@ -1218,7 +1217,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T01:46:39.077Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-26T21:50:22.736Z"
+      "firstSeenAt": "2026-10-26T21:50:22.736Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeute-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        ],
+        "en": [
+          "physiotherapeute-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        ],
+        "de": [
+          "physiotherapeute-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        ]
+      }
     }
   ]
 }

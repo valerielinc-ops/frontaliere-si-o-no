@@ -4,6 +4,7 @@ import path from 'node:path';
 import { describe, it, expect, vi } from 'vitest';
 import {
   fetchHilconaDetailPage,
+  fetchHilconaJobUrls,
   normalizeHilconaJobUrl,
   parseHilconaSitemapXml,
   parseHilconaDetailHtml,
@@ -501,4 +502,18 @@ describe('Hilcona job parser', () => {
       }
     });
   });
+});
+
+it('logs the sitemap transport cause and preserves the original error', async () => {
+  const cause = Object.assign(new Error('connection failed'), { code: 'ENETUNREACH' });
+  const failure = new TypeError('fetch failed', { cause });
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(failure));
+  try {
+    await expect(fetchHilconaJobUrls()).rejects.toBe(failure);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('sitemap [unreachable-network]'));
+  } finally {
+    warn.mockRestore();
+    vi.unstubAllGlobals();
+  }
 });

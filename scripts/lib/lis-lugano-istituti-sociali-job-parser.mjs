@@ -41,6 +41,7 @@ import { crawledAtFromObservation } from './source-crawl-observation.mjs';
 import { locateTagByAttribute, extractBalancedTagBlock, stripInlineJsCode } from './hospital-custom-html-helpers.mjs';
 import { normalizeDescriptionBullets, stripScriptsAndStyles } from './crawler-template.mjs';
 import { readMetaContent } from './html-attr.mjs';
+import { extractArca24DetailId } from './arca24-detail-identity.mjs';
 import { sourcePostingDateFields, mergeSourcePostingDates } from './source-posting-date.mjs';
 
 const HQ = getCompanyDefaults('lis');
@@ -59,6 +60,21 @@ const LISTING_URLS = [
 
 export function normalizeSpace(value = '') {
   return String(value || '').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Return the stable numeric Arca24 posting ID from a LIS detail URL.
+ * Arca24 appends a title/location slug to the query value, so only the
+ * leading numeric source identity is stable across edits to that slug.
+ */
+export function extractLisJobId(rawUrl = '') {
+  try {
+    const idParam = String(new URL(rawUrl).searchParams.get('id') || '').trim();
+    const match = idParam.match(/^(\d+)/);
+    return match ? match[1] : '';
+  } catch {
+    return '';
+  }
 }
 
 export function stripHtml(html = '') {
@@ -149,6 +165,27 @@ export function parseArca24ListingPage(html, baseUrl = LIS_BASE) {
     jobs.push({ url: absoluteUrl, title, location, snippet, dates });
   }
   return jobs;
+}
+
+/**
+ * Read Arca24's declared result count. `null` means the marker is missing,
+ * duplicated, malformed, or outside JavaScript's safe integer range.
+ */
+export function extractArca24DeclaredTotal(html = '') {
+  if (typeof html !== 'string' || !html) return null;
+  const matches = [...html.matchAll(/<div\b(?=[^>]*\bid\s*=\s*(["'])totalResultsCount\1)[^>]*>([\s\S]*?)<\/div\s*>/gi)];
+  if (matches.length !== 1) return null;
+  const rawCount = normalizeSpace(stripHtml(matches[0][2]));
+  if (!/^\d+$/.test(rawCount)) return null;
+  const total = Number(rawCount);
+  return Number.isSafeInteger(total) && total >= 0 ? total : null;
+}
+
+function hasExplicitEmptyResultsMarker(html = '') {
+  const match = String(html || '').match(/<[^>]*\bclass\s*=\s*(["'])[^"']*\bnoResults\b[^"']*\1[^>]*>([\s\S]*?)<\/[^>]+>/i);
+  if (!match) return false;
+  const text = normalizeSpace(stripHtml(match[2]));
+  return /\b(?:no\s+results?|aucun\s+r[ée]sultat|keine\s+ergebnisse|non\s+ci\s+sono\s+risultati)\b/i.test(text);
 }
 
 // ── Salary extraction ────────────────────────────────────────
@@ -298,6 +335,7 @@ export function parseArca24DetailPage(html, pageUrl = '') {
   const company = orgMatch ? normalizeSpace(orgMatch[1]) : COMPANY_NAME;
 
   return {
+    sourceId: extractArca24DetailId(html, LIS_HOST),
     title,
     company,
     location,
@@ -363,17 +401,16 @@ async function fetchPage(url, { userAgent = DEFAULT_UA, timeoutMs = 15000, retri
 /**
  * Discover all job URLs from the Arca24 listing pages.
  *
- * Returns `{ jobs, attempted, succeeded, failed, failedUrls, fetchOutcome }`. The caller is
- * expected to use `failed > 0` as the signal that the discovery was partial
- * and the previous slice should be merged (not replaced) \u2014 see run
- * 26422783451 (2026-05-25) where a single listing-fetch failure silently
- * truncated the slice from 13 to 2 LIS jobs.
+ * Returns listing jobs plus coverage evidence. A result is authoritative only
+ * when every configured page was fetched, all pages agree on the declared
+ * count, and the unique listing URLs and numeric source IDs match that count.
  */
 export async function fetchLisJobUrls({ userAgent = DEFAULT_UA, timeoutMs = 15000 } = {}) {
   const allJobs = [];
   const seenUrls = new Set();
   const failedUrls = [];
   const failedOutcomes = [];
+  const pageEvidence = [];
 
   for (const listingUrl of LISTING_URLS) {
     const { html, fetchOutcome } = await fetchPage(listingUrl, { userAgent, timeoutMs });
@@ -381,17 +418,59 @@ export async function fetchLisJobUrls({ userAgent = DEFAULT_UA, timeoutMs = 1500
       console.warn(`  \u26a0\ufe0f Failed to fetch listing page: ${listingUrl}`);
       failedUrls.push(listingUrl);
       failedOutcomes.push(fetchOutcome);
+      pageEvidence.push({ url: listingUrl, fetched: false, declaredTotal: null, parsedUrls: 0 });
       continue;
     }
+    const declaredTotal = extractArca24DeclaredTotal(html);
     const jobs = parseArca24ListingPage(html, listingUrl);
+    pageEvidence.push({
+      url: listingUrl,
+      fetched: true,
+      declaredTotal,
+      parsedUrls: jobs.length,
+      hasExplicitEmptyMarker: declaredTotal === 0 ? hasExplicitEmptyResultsMarker(html) : null,
+    });
     for (const job of jobs) {
       // Deduplicate by URL (strip language param for dedup)
       const dedupKey = job.url.replace(/[&?]language=[^&]*/g, '').toLowerCase();
       if (seenUrls.has(dedupKey)) continue;
       seenUrls.add(dedupKey);
-      allJobs.push(job);
+      allJobs.push({ ...job, id: extractLisJobId(job.url) });
     }
   }
+
+  const pageCounts = pageEvidence.map((page) => page.declaredTotal);
+  const hasDeclaredTotalOnEveryPage = pageCounts.length === LISTING_URLS.length
+    && pageCounts.every((count) => Number.isSafeInteger(count) && count >= 0);
+  const declaredTotal = hasDeclaredTotalOnEveryPage && pageCounts.every((count) => count === pageCounts[0])
+    ? pageCounts[0]
+    : null;
+  const uniqueIds = new Set(allJobs.map((job) => job.id).filter(Boolean));
+  const allListingsHaveIds = allJobs.every((job) => Boolean(job.id));
+  const coverageReasons = [];
+  if (failedUrls.length > 0) coverageReasons.push('listing-page-fetch-failed');
+  if (!hasDeclaredTotalOnEveryPage) coverageReasons.push('declared-total-missing-or-invalid');
+  else if (declaredTotal === null) coverageReasons.push('declared-total-mismatch');
+  if (!allListingsHaveIds) coverageReasons.push('listing-id-missing');
+  if (uniqueIds.size !== allJobs.length) coverageReasons.push('duplicate-listing-id');
+  if (declaredTotal !== null && (allJobs.length !== declaredTotal || uniqueIds.size !== declaredTotal)) {
+    coverageReasons.push('listing-count-mismatch');
+  }
+  const emptyMarkerComplete = declaredTotal !== 0
+    || pageEvidence.every((page) => page.hasExplicitEmptyMarker === true);
+  if (declaredTotal === 0 && !emptyMarkerComplete) coverageReasons.push('explicit-empty-marker-missing');
+  const coverageComplete = coverageReasons.length === 0 && declaredTotal !== null && emptyMarkerComplete;
+  const authoritativeEmptySnapshot = coverageComplete && declaredTotal === 0;
+  const coverage = {
+    pagesAttempted: LISTING_URLS.length,
+    pagesSucceeded: LISTING_URLS.length - failedUrls.length,
+    declaredTotal,
+    declaredTotals: pageCounts,
+    uniqueUrls: allJobs.length,
+    uniqueIds: uniqueIds.size,
+    complete: coverageComplete,
+    reasons: coverageReasons,
+  };
 
   return {
     jobs: allJobs,
@@ -399,10 +478,13 @@ export async function fetchLisJobUrls({ userAgent = DEFAULT_UA, timeoutMs = 1500
     succeeded: LISTING_URLS.length - failedUrls.length,
     failed: failedUrls.length,
     failedUrls,
-    // A partial listing fetch is not a healthy snapshot: the jobs from the
-    // reachable page must be preserved, but the run still needs to expose the
-    // failed source observation to crawler-health.
-    fetchOutcome: failedOutcomes[0] || (allJobs.length > 0 ? 'ok' : 'selector_miss'),
+    declaredTotal,
+    coverageComplete,
+    authoritativeEmptySnapshot,
+    coverage,
+    pageEvidence,
+    fetchOutcome: failedOutcomes[0]
+      || (!coverageComplete ? 'selector_miss' : authoritativeEmptySnapshot ? 'filtered_empty' : 'ok'),
   };
 }
 

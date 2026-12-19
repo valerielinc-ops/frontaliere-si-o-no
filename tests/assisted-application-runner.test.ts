@@ -14,6 +14,7 @@ import { CV_TEXT_VERSION } from '../scripts/assisted-application/lib/cv-text.mjs
 import { buildDraft, DraftAbort } from '../scripts/assisted-application/lib/draft.mjs';
 import { classifyLiveness, classifyWorkdayLiveness, isHardClosed, resolvePublishedPostingAddressOf } from '../scripts/assisted-application/lib/liveness.mjs';
 import { checkPostingLiveness } from '../scripts/assisted-application/lib/posting-liveness.mjs';
+import { readPortalRequirements as readPortalRequirementsImpl } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { decryptJson, encryptJson, maskValues } from '../scripts/assisted-application/lib/secure-run.mjs';
 import { openRequiredQuestions, portalNeedsPlanner, submitApplication as submitApplicationImpl } from '../scripts/assisted-application/lib/submit.mjs';
 import { submissionGuard } from '../functions/src/assistedApplicationSubmissionGuard.js';
@@ -22,6 +23,15 @@ import { createMemoryFirestore as createRawMemoryFirestore } from './helpers/mem
 import { PNG_1X1, pdfPaintsImage } from './helpers/pdfImages';
 import { safeErrorCode, takeFactCheck, writeDraft } from '../scripts/assisted-application/agent.mjs';
 import { permitOptions } from '../functions/src/lib/permitStatus.js';
+
+type JobRoomPrereadContext = Record<string, unknown> & {
+  job: Record<string, unknown> & {
+    jobRoomAdvertisementIdentityStatus: string;
+    jobRoomAdvertisementId: string;
+    jobRoomChannelResolved: boolean;
+    publishedPostingUrl: string;
+  };
+};
 
 const KEY = Buffer.alloc(32, 7);
 const ORDER_ID = 'order_RUN123';
@@ -346,7 +356,25 @@ describe('draft mode', () => {
       if (url === JOB_ACTIVE_IDS_URL) return new Response('', { status: 404 });
       return new Response('', { status: 404 });
     });
-    const readPortalRequirements = vi.fn(async () => ({ questions: [], documents: [] }));
+    const prereadLaunch = vi.fn(async () => {
+      throw new Error('verified Job-Room pre-read reached browser launch');
+    });
+    let actualPreread: Awaited<ReturnType<typeof readPortalRequirementsImpl>> | null = null;
+    const readPortalRequirements = vi.fn(async (ctx: JobRoomPrereadContext) => {
+      expect(ctx.job).toMatchObject({
+        jobRoomAdvertisementIdentityStatus: 'verified',
+        jobRoomAdvertisementId: id,
+        jobRoomChannelResolved: true,
+        publishedPostingUrl: jobUrl,
+      });
+      actualPreread = await readPortalRequirementsImpl({
+        ...ctx,
+        launch: prereadLaunch,
+        portalReplay: true,
+        resolvePublicHost: async () => true,
+      });
+      return actualPreread;
+    });
     const draft = await buildDraft({
       order: { ...order, jobId, jobUrl, jobTitle: 'Infermiera', companyName: 'Ospedale' },
       orderId: ORDER_ID,
@@ -358,8 +386,11 @@ describe('draft mode', () => {
     expect(draft.channel).toMatchObject({ type: 'employer_site', applyUrl: formUrl });
     expect(draft.job).toMatchObject({
       postingUrl: externalUrl,
+      publishedPostingUrl: jobUrl,
       applyUrl: formUrl,
       sourceTitle: 'Pflegefachfrau Gesundheit',
+      jobRoomAdvertisementIdentityStatus: 'verified',
+      jobRoomAdvertisementId: id,
       jobRoomChannelResolved: true,
       jobRoomFormUrl: formUrl,
       jobRoomExternalUrl: externalUrl,
@@ -367,8 +398,16 @@ describe('draft mode', () => {
     expect(readPortalRequirements).toHaveBeenCalledWith(expect.objectContaining({
       applyUrl: formUrl,
       postingUrl: externalUrl,
-      job: expect.objectContaining({ sourceTitle: 'Pflegefachfrau Gesundheit', jobRoomChannelResolved: true }),
+      job: expect.objectContaining({
+        sourceTitle: 'Pflegefachfrau Gesundheit',
+        publishedPostingUrl: jobUrl,
+        jobRoomAdvertisementIdentityStatus: 'verified',
+        jobRoomAdvertisementId: id,
+        jobRoomChannelResolved: true,
+      }),
     }));
+    expect(actualPreread).not.toMatchObject({ handoff: 'posting_unbound' });
+    expect(prereadLaunch).toHaveBeenCalledOnce();
     expect(fetchImpl).toHaveBeenCalledWith(apiUrl, expect.anything());
     expect(fetchImpl).not.toHaveBeenCalledWith(externalUrl, expect.anything());
   });
@@ -1276,9 +1315,99 @@ describe('submit mode', () => {
     expect((runner.mock.calls as any)[0][0]).toMatchObject({ applyUrl: career, postingUrl: pdf, channelType: 'employer_site' });
   });
 
-  it('keeps an already resolved non-Job-Room employer_site applyUrl instead of reverting to job-room.ch', async () => {
+  it('hands off an unverified Job-Room route before submit refresh, liveness, portal runner, or send', async () => {
+    const id = '11111111-2222-4333-8444-555555555555';
+    const route = `https://www.work.swiss:8443/job-search/${id}`;
+    const fetchImpl = vi.fn(async () => { throw new Error('unverified Job-Room route must not fetch'); });
+    const resolve = vi.fn(publicDns);
+    const portalRunner = vi.fn();
+    const sendCascade = vi.fn();
+
+    const result = await submitApplicationImpl({
+      order: { ...order, jobUrl: route },
+      orderId: ORDER_ID,
+      flow: { answers: { salary_expectation: 'CHF 80k' } },
+      draft: {
+        ...baseDraft,
+        channel: { type: 'employer_site', applyUrl: route, host: 'www.work.swiss', requiresAccount: false },
+        job: {},
+      },
+      cvBuffer: cvPdf(), cvType: 'pdf', bucket: fakeBucket(), runKey: KEY,
+      sendCascade, fetchImpl, resolve, log: quiet, codex: vi.fn(), portalRunner,
+    });
+
+    expect(result).toEqual({ type: 'submit_handoff', reason: 'posting_unbound' });
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(resolve).not.toHaveBeenCalled();
+    expect(portalRunner).not.toHaveBeenCalled();
+    expect(sendCascade).not.toHaveBeenCalled();
+  });
+
+  it('refreshes a strict order-bound Job-Room identity before submitting an empty draft', async () => {
+    const id = '11111111-2222-4333-8444-555555555555';
+    const route = `https://www.work.swiss/job-search/${id}`;
+    const apiUrl = `https://www.job-room.ch/jobadservice/api/jobAdvertisements/${id}`;
+    const externalUrl = 'https://careers.example.test/jobs/selected';
+    const applyUrl = 'https://careers.example.test/apply/selected';
+    const calls: string[] = [];
+    const fetchImpl = vi.fn(async (url: string, init: any = {}) => {
+      calls.push(`${init.method || 'GET'} ${url}`);
+      if (url === apiUrl) {
+        return new Response(JSON.stringify({
+          jobContent: { externalUrl, applyChannel: { formUrl: applyUrl } },
+        }), { status: 200, headers: { 'content-type': 'application/json' } });
+      }
+      if (url === route && init.method === 'HEAD') return new Response(null, { status: 200 });
+      if (url === route) {
+        return new Response(`<main><h1>Selected role</h1><p>${'Public Job-Room listing. '.repeat(20)}</p></main>`, {
+          status: 200, headers: { 'content-type': 'text/html' },
+        });
+      }
+      if (url === JOB_ACTIVE_IDS_URL) return new Response('', { status: 404 });
+      if (url.startsWith(JOB_DETAIL_BASE)) return new Response('', { status: 404 });
+      return new Response('', { status: 404 });
+    });
+    const portalRunner = vi.fn(async () => ({
+      event: { type: 'submit_handoff', reason: 'captcha' }, evidence: { steps: [] },
+    }));
+    const sendCascade = vi.fn();
+    const bucket = fakeBucket();
+    await bucket.file(baseDraft.coverLetterPdfKey).save(Buffer.from('%PDF-1.4 letter'));
+
+    const result = await submitApplicationImpl({
+      order: { ...order, jobId: `seco-jobroom-${id}`, jobUrl: route },
+      orderId: ORDER_ID,
+      flow: { answers: { salary_expectation: 'CHF 80k' } },
+      draft: {
+        ...baseDraft,
+        channel: { type: 'employer_site', applyUrl: route, host: 'www.work.swiss', requiresAccount: false },
+        job: {},
+      },
+      cvBuffer: cvPdf(), cvType: 'pdf', bucket, runKey: KEY,
+      sendCascade, fetchImpl, resolve: publicDns, log: quiet, codex: vi.fn(), portalRunner, dryRun: true,
+    });
+
+    expect(result).toMatchObject({ type: 'submit_handoff', reason: 'captcha' });
+    expect(calls).toContain(`GET ${apiUrl}`);
+    expect(portalRunner).toHaveBeenCalledOnce();
+    expect(portalRunner).toHaveBeenCalledWith(expect.objectContaining({
+      job: expect.objectContaining({
+        jobRoomAdvertisementIdentityStatus: 'verified',
+        jobRoomAdvertisementId: id,
+        jobRoomChannelResolved: true,
+        publishedPostingUrl: route,
+      }),
+    }));
+    expect(sendCascade).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['job-room.ch', 'https://www.job-room.ch'],
+    ['work.swiss', 'https://www.work.swiss'],
+  ])('keeps an already resolved non-Job-Room employer_site applyUrl for %s', async (_host, jobRoomBase) => {
     const jobId = 'hotel-de-la-paix-a5ed5d82';
-    const jobRoomUrl = 'https://www.job-room.ch/job-search/a5ed5d82-1111-2222-3333-444455556666';
+    const jobRoomAdvertisementId = 'a5ed5d82-1111-2222-3333-444455556666';
+    const jobRoomUrl = `${jobRoomBase}/job-search/${jobRoomAdvertisementId}`;
     const careerUrl = 'https://delapaix.ch/it/lavora-con-noi/';
     const detailUrl = `${JOB_DETAIL_BASE}/${encodeURIComponent(jobId)}.json`;
     const fetchImpl = vi.fn(async (url: string, init: any = {}) => {
@@ -1297,7 +1426,15 @@ describe('submit mode', () => {
       draft: {
         ...baseDraft,
         channel: { type: 'employer_site', applyUrl: careerUrl, host: 'delapaix.ch', requiresAccount: false },
-        job: { postingUrl: jobRoomUrl, applyUrl: careerUrl, jobRoomChannelResolved: true },
+        job: {
+          postingUrl: jobRoomUrl,
+          publishedPostingUrl: jobRoomUrl,
+          applyUrl: careerUrl,
+          jobRoomAdvertisementIdentityStatus: 'verified',
+          jobRoomAdvertisementId,
+          jobRoomChannelResolved: true,
+          jobRoomApplyUrl: careerUrl,
+        },
       },
       flow: { answers: { salary_expectation: 'CHF 80k' } },
       cvBuffer: cvPdf(), cvType: 'pdf', bucket, runKey: KEY, sendCascade: vi.fn(), resolve: publicDns,

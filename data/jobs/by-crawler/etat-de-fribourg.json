@@ -10297,12 +10297,12 @@
     },
     {
       "id": "etat-de-fribourg-7d91176b1165",
-      "slug": "eingliederungsberater-in-business-partner-etat-de-fribourg-ch",
+      "slug": "consulente-per-l-integrazione-business-partner-etat-de-fribourg-givisiez",
       "slugByLocale": {
         "de": "eingliederungsberater-in-business-partner-etat-de-fribourg-ch",
-        "it": "eingliederungsberater-in-business-partner-etat-de-fribourg-ch",
-        "en": "eingliederungsberater-in-business-partner-etat-de-fribourg-ch",
-        "fr": "eingliederungsberater-in-business-partner-etat-de-fribourg-ch"
+        "it": "consulente-per-l-integrazione-business-partner-etat-de-fribourg-givisiez",
+        "en": "integration-adviser-business-partner-etat-de-fribourg-givisiez",
+        "fr": "conseiller-conseillere-en-insertion-business-partner-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10310,9 +10310,9 @@
       "title": "Eingliederungsberater/in - Business Partner",
       "titleByLocale": {
         "de": "Eingliederungsberater/in - Business Partner",
-        "it": "Eingliederungsberater/in - Business Partner",
-        "en": "Eingliederungsberater/in - Business Partner",
-        "fr": "Eingliederungsberater/in - Business Partner"
+        "it": "Consulente per l'integrazione - Business Partner",
+        "en": "Integration adviser - Business Partner",
+        "fr": "Conseiller/Conseillère en insertion - Business Partner"
       },
       "description": "Anstellungsbehörde / Dienststelle / Anstalt\n\nDie Kantonale Sozialversicherungsanstalt (KSVA) ist eine selbständige öffentlich-rechtliche Anstalt, die Tätigkeiten der Ausgleichskasse des Kantons Freiburg, der IV-Stelle und der Zentralen Diensten verwaltet und koordiniert. Sie bildet somit für die versicherten Personen und die Unternehmen des Kantons Freiburg ein einzigartiges Kompetenzzentrum aller Sozialversicherungen der ersten Säule.\n\nWerden Sie Teil unseres Teams!\n\nWir bieten ein angenehmes Arbeitsumfeld mit einer modernen Infrastruktur, das ideal an den öffentlichen Verkehr angebunden ist. Wir fördern die Vereinbarkeit von Privat- und Berufsleben, die Weiterbildung sowie die Mobilität.\n\n«Um die Bearbeitung der Bewerbungen zu vereinfachen, bitten wir alle interessierten Personen, nur  eine einzige PDF-Datei mit allen Diplomen, Arbeitszeugnissen und/oder sonstigen Unterlagen beizufügen».\n\nIhre Aufgaben\n\nIn der Sektion « Arbeitsvermittlung, Arbeitsmarkt und Kontraktmanagement » innerhalb der Invalidenversicherungsstelle der KSVA :\n\n• Projekte zur sozialen und beruflichen Wiedereingliederung von Menschen mit gesundheitlichen Beeinträchtigungen initiieren, konzipieren und während des gesamten Prozesses begleiten\n\n• Versicherte Personen beraten, und begleiten sowie geeignete Massnahmen zur Wiedereingliederung, beruflichen Orientierung und Weiterbildung umsetzen\n\n• Situationen analysieren und den Verlauf begleiten, um eine optimale Abstimmung zwischen  den angestrebten Zielen, den gesundheitlichen Einschränkungen und dem Wiedereingliederungspotenzial sicherzustellen.\n\n• Eine aktive Zusammenarbeit mit dem Netzwerk pflegen, insbesondere mit Arbeitgebern, Leistungserbringern sowie medizinischen und sozialen Partnern\n\n• Unternehmen als Partner verstehen, ihre Erwartungen aufnehmen und durch gezielte Verhandlungen nachhaltige Lösungen für die berufliche Wiedereingliederung schaffen\n\n• Eng mit den internen Fachstellen der IV-Stelle, insbesondere dem medizinischen und dem juristischen Dienst, zusammenarbeiten\n\n• Sich aktiv in die Teamarbeit und den interdisziplinären Austausch einbringen, um eine ganzheitliche und koordinierte Begleitung der versicherten Personen sicherzustellen\n\nGewünschtes Profil\n\n• Bachelorabschluss in Sozialer Arbeit, im Gesundheitswesen oder eine gleichwertige Ausbildung\n\n• Idealerweise verfügen Sie über einen CAS in Wiedereingliederungsberatung oder eine gleichwertige Weiterbildung\n\n• Erfahrung in der Begleitung und/oder Wiedereingliederung von Menschen mit gesundheitlichen Beeinträchtigungen\n\n• Ausgeprägtes Interesse am Sozialversicherungssystem und an der Anwendung des IVG\n\n• Ausgeprägte Sozial- und Kommunikationskompetenzen sowie Freude am Kontakt mit unterschiedlichen Anspruchsgruppen\n\n• Fähigkeit zur konstruktiven Zusammenarbeit im Team sowie in einem interdisziplinären Umfeld\n\n• Ausgeprägte Netzwerkkompetenz, Eigeninitiative, Verantwortungsbewusstsein und selbstständige Arbeitsweise\n\n• Sie beherrschen Französisch oder Deutsch und verfügen über sehr gute Kenntnisse der jeweils anderen Sprache\n\nAngaben der Kontaktpersonen\n\nMagaly Terrapon-Collomb, T +41 26 426 71 34",
       "descriptionByLocale": {
@@ -10369,16 +10369,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:06.501Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-28T05:35:39.225Z"
+      "firstSeenAt": "2026-08-28T05:35:39.225Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "eingliederungsberater-in-business-partner-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "eingliederungsberater-in-business-partner-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "eingliederungsberater-in-business-partner-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-4a792fcee95b",
-      "slug": "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch",
+      "slug": "consulente-per-il-reinserimento-professionale-business-partner-etat-de-fribourg-givisiez",
       "slugByLocale": {
         "fr": "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch",
-        "it": "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch",
-        "en": "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch",
-        "de": "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch"
+        "it": "consulente-per-il-reinserimento-professionale-business-partner-etat-de-fribourg-givisiez",
+        "en": "vocational-reintegration-counselor-business-partner-etat-de-fribourg-givisiez",
+        "de": "berater-in-fur-berufliche-wiedereingliederung-business-partner-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10386,9 +10397,9 @@
       "title": "Conseiller-ère en réinsertion professionnelle - Business Partner",
       "titleByLocale": {
         "fr": "Conseiller-ère en réinsertion professionnelle - Business Partner",
-        "it": "Conseiller-ère en réinsertion professionnelle - Business Partner",
-        "en": "Conseiller-ère en réinsertion professionnelle - Business Partner",
-        "de": "Conseiller-ère en réinsertion professionnelle - Business Partner"
+        "it": "Consulente per il reinserimento professionale - Business Partner",
+        "en": "Vocational reintegration counselor - Business Partner",
+        "de": "Berater/in für berufliche Wiedereingliederung - Business Partner"
       },
       "description": "Qui sommes-nous?\n\nL'Etablissement cantonal des assurances sociales (ECAS) est une institution autonome de droit public qui administre et coordonne les activités de la Caisse de compensation du canton de Fribourg, celles de l'Office cantonal de l'assurance-invalidité ainsi que des Services centraux. Il constitue ainsi un centre de compétences unique dans les assurances sociales du 1er pilier pour les personnes assurées et les entreprises du canton de Fribourg.\n\nPourquoi nous rejoindre ?\n\nNous offrons un cadre de travail agréable, avec une infrastructure moderne, idéalement desservi par les transports publics dont nous soutenons l’utilisation. Nous favorisons la conciliation entre vie privée et professionnelle ainsi que la formation continue.\n\nPour une simplification du traitement des candidatures, nous remercions les personnes intéressées de bien vouloir n’ajouter qu’un seul fichier PDF contenant tous les diplômes, certificats de travail, et/ou autres annexes.\n\nVos missions\n\nAu sein de la section \" Conseil en placement et réseau entreprises \", de l'Office cantonal de l'assurance-invalidité :\n\n• Initier, élaborer et conduire des projets de réadaptation socioprofessionnelle destinés à des personnes atteintes dans leur santé\n\n• Conseiller et accompagner les bénéficiaires dans la mise en oeuvre de mesures de réinsertion, d'orientation professionnelle et de formation\n\n• Evaluer les situations et en assurer le suivi afin de garantir la meilleur adéquation entre les objectifs visés, les limitations liées à la santé et le potentiel de réinsertion\n\n• Développer et entretenir une collaboration étroite avec le réseau de partenaires, notamment les employeurs, les prestataires ainsi que les acteurs des domaines médical et social\n\n• Maîtriser le langage de l'entreprise, comprendre les attentes de l'employeur et négocier des solutions pour accompagner des bénéficiaires en emploi\n\n• Collaborer étroitement au sein de l’office AI avec les services médical et juridique\n\n• Contribuer activement aux échanges en équipe et aux réflexions interdisciplinaires afin de favoriser une approche globale, cohérente et coordonnée des situations\n\nProfil souhaité\n\n• Vous êtes titulaire d'un Bachelor en travail social, en santé ou d'une formation jugée équivalente\n\n• Un CAS de conseiller-ère en réinsertion ou une une formation complémentaire équivalente constitue un atout\n\n• Vous disposez d'une expérience dans l'accompagnement et/ou la réinsertion de personnes atteintes dans leur santé\n\n• Vous manifestez un intérêt marqué pour le domaine des assurances sociales et connaissez, idéalement, les principes d'application de la LAI\n\n• Vous possédez d'excellentes compétences relationnelles, un sens aigu de l'écoute et êtes à l'aise dans échanges avec des interlocuteurs variés\n\n• Vous appréciez le travail en équipe et savez évoluer efficacement dans un environnement interdisciplinaire\n\n• Vous faites preuve d'autonomie, de sens des responsabilités et d'esprit d'initiative, tout en disposant de bonnes compétences en matière de réseautage\n\n• Vous maîtrisez le français ou l'allemand et disposez de très bonnes connaissances de l'autre langue\n\nCoordonnées des personnes de contact\n\nMagaly Terrapon-Collomb, T +41 26 426 71 34",
       "descriptionByLocale": {
@@ -10445,16 +10456,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:05.911Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-28T05:35:34.039Z"
+      "firstSeenAt": "2026-08-28T05:35:34.039Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "conseiller-ere-en-reinsertion-professionnelle-business-partner-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-8617a4f1c6cb",
-      "slug": "sitel-ict-project-leader-etat-de-fribourg-ch",
+      "slug": "sitel-responsabile-del-progetto-ict-etat-de-fribourg-givisiez",
       "slugByLocale": {
         "fr": "sitel-ict-project-leader-etat-de-fribourg-ch",
-        "it": "sitel-ict-project-leader-etat-de-fribourg-ch",
+        "it": "sitel-responsabile-del-progetto-ict-etat-de-fribourg-givisiez",
         "en": "sitel-ict-project-leader-etat-de-fribourg-ch",
-        "de": "sitel-ict-project-leader-etat-de-fribourg-ch"
+        "de": "sitel-ict-projektleiter-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10462,9 +10484,9 @@
       "title": "SITel_ICT Project Leader",
       "titleByLocale": {
         "fr": "SITel_ICT Project Leader",
-        "it": "SITel_ICT Project Leader",
-        "en": "SITel_ICT Project Leader",
-        "de": "SITel_ICT Project Leader"
+        "it": "SITel_Responsabile del progetto ICT",
+        "en": "Site_ict Project Leader",
+        "de": "SITel_ICT Projektleiter"
       },
       "description": "Taux d'activité\n\n80-100%\n\nLieu\n\nGivisiez, CH, Sarine\n\nDélai de postulation\n\n10.01.2027\n\nDate d'entrée en fonction\n\n01.02.2027 ou à convenir\n\nType de contrat\n\nCDI\n\nQui sommes-nous?\n\nLe Service de l'informatique et des télécommunications  (SITel) assure la disponibilité des moyens informatiques et de télécommunication nécessaires au bon fonctionnement de l'administration cantonale. La sécurité et l’évolution des systèmes d’information de l’Etat et de tous ses partenaires relèvent aussi de sa responsabilité.\n\nLa section Services partagés et Technique fournit à l’ensemble de l’administration cantonale les prestations informatiques communes, fonctionnelles (services partagés) comme techniques. Elle les standardise, les sécurise et en assure l’exploitation et l’évolution. Elle déploie également de nouvelles solutions conformes à la stratégie informatique et aux besoins des métiers. Elle est organisée en secteurs, chacun correspondant à un pôle organisationnel, technologique ou fonctionnel du système d’information.\n\nPourquoi nous rejoindre ?\n\nNous misons sur la complémentarité des compétences et la variété des perspectives car c’est la diversité des parcours et des profils qui fait la force de l’Etat de Fribourg. Nous favorisons la conciliation vie professionnelle et vie privée et les conditions de travail flexibles. Pour en savoir plus, suivez ce lien .\n\nVos missions\n\nRattaché au chef de section Services partagés et Technique, la mission principale consistera à gérer divers projets informatiques, en collaboration avec les bénéficiaires et les partenaires externes. À la tête d'un portefeuille composé de plusieurs projets à mener en parallèle, vous garantissez l'atteinte des objectifs, la cohérence des solutions, la maîtrise des risques ainsi que l'alignement avec la stratégie informatiques de l'Etat. Dans un environnement exigeant, complexe et fortement exposé aux enjeux institutionnels, vous jouez un rôle central de leader, de facilitateur et de partenaire de confiance auprès des différentes parties prenantes.\n\nActivités\n\nConduite de projet\n\n• Qualifier les nouvelles demandes de projet en termes de faisabilité, rentabilité et facteurs de succès et estimation financière\n\n• Conduire les projets, leurs budgets, leurs objectifs, leurs périmètres, leurs plannings et les ressources\n\n• Faire valider les mandats de projet et documenter les livrables selon la méthodologie HERMES\n\n• Mettre en œuvre les actions menant à la réussite effective des projets, respectivement les réaliser\n\n• Préparer et conduire les négociations nécessaires à la réussite des projets\n\n• Anticiper et gérer les attentes, les divergences d'intérêts et les situations sensibles\n\n• Accompagner la planification et la mise en œuvre des changements métiers, majeurs comme mineurs\n\n• Assurer la communication et maintenir des relations de confiance entre les différentes parties prenantes du projet\n\n• Assurer la qualité, la réception et la validation des résultats de projet\n\nProfil souhaité\n\nFormation\n\nFormation supérieure achevée (université, HES ou titre jugé équivalent)\nCertifications en gestion de projet ou de programme (HERMES, IPMA, PMP ou équivalent) souhaitées\n\nExpérience\n\n• Plus de 10 ans d'expérience dans la conduite de projets informatiques complexes\n\n• Expérience confirmée dans la conduite de projets techniques IT complexes : infrastructure, systèmes, réseaux, cloud, workplace ou environnement Microsoft\n\n• Expérience avérée dans la gestion simultanée de plusieurs projets\n\n• Expérience confirmée dans la coordination de spécialistes composées de ressources internes et externes dans le cadre de projets\n\n• Expérience significative dans le pilotage de fournisseurs et de prestataires\n\n• Expérience dans les marchés publics et dans l’établissement de contrat\n\n• Expérience dans l’administration public : un plus\n\nCompétences clés\n\n• Connaissances de l’approche Agile et de la méthodologie Scrum\n\n• Compétences reconnues en communication, négociation et gestion des conflits\n\n• Excellente capacité à évoluer dans un environnement institutionnel complexe\n\n• Capacité à identifier les dépendances, contraintes, risques et impacts techniques d'un projet\n\n• Connaissance des processus d'exploitation IT et des bonnes pratiques ITIL, si possible certifiée\n\n• Très bonnes capacités d'analyse, de synthèse et de prise de décision\n\n• Excellentes capacités rédactionnelles\n\n• Autonome et responsable\n\n• Doté d'un leadership naturel et fédérateur\n\n• Capable de prendre des décisions et de s'imposer\n\n• Loyale et respectueux du cadre institutionnel de l'État\n\n• Orienté résultats tout en tenant compte des enjeux humains et institutionnels\n\nLangues\n\n• Excellente maîtrise du français à l'oral et à l'écrit\n\n• Bonnes connaissances de l'anglais technique\n\n• La maîtrise de l'allemand constitue un atout\n\nCoordonnées des personnes de contact\n\nLouis-Philippe Fanton, Louis-Philippe.Fanton@fr.ch, T +41 26 304 19 62 ou Michaël Studer, michael.studer@fr.ch, T +41 26 305 31 62",
       "descriptionByLocale": {
@@ -10521,7 +10543,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:05.301Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:05.301Z"
+      "firstSeenAt": "2026-12-18T23:47:05.301Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sitel-ict-project-leader-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "sitel-ict-project-leader-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-95cc1cc73dc1",
@@ -10529,8 +10559,8 @@
       "slugByLocale": {
         "fr": "architecte-de-domaine-ict-architect-etat-de-fribourg-ch",
         "it": "architecte-de-domaine-ict-architect-etat-de-fribourg-ch",
-        "en": "architecte-de-domaine-ict-architect-etat-de-fribourg-ch",
-        "de": "architecte-de-domaine-ict-architect-etat-de-fribourg-ch"
+        "en": "domain-architect-ict-architect-etat-de-fribourg-givisiez",
+        "de": "domain-architekt-ict-architect-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10539,8 +10569,8 @@
       "titleByLocale": {
         "fr": "Architecte de domaine (ICT Architect)",
         "it": "Architecte de domaine (ICT Architetto)",
-        "en": "Architecte de domaine (ICT Architect)",
-        "de": "Architecte de domaine (ICT Architect)"
+        "en": "Domain Architect (ICT Architect)",
+        "de": "Domain-Architekt (ICT Architect)"
       },
       "description": "Taux d'activité\n\n80-100%\n\nLieu\n\nGivisiez, CH, Sarine\n\nDélai de postulation\n\n10.01.2027\n\nDate d'entrée en fonction\n\n01.04.2027 ou à convenir\n\nType de contrat\n\nCDI\n\nQui sommes-nous?\n\nLe  Service de l'informatique et des télécommunications  (SITel) assure la disponibilité des moyens informatiques et de télécommunication nécessaires au bon fonctionnement de l'administration cantonale. La sécurité et l’évolution des systèmes d’information de l’Etat et de tous ses partenaires relèvent aussi de sa responsabilité.\n\nPourquoi nous rejoindre ?\n\nNous misons sur la complémentarité des compétences et la variété des perspectives car c’est la diversité des parcours et des profils qui fait la force de l’Etat de Fribourg. Nous favorisons la conciliation vie professionnelle et vie privée et les conditions de travail flexibles. Pour en savoir plus, suivez ce lien .\n\nVos missions\n\nNous recherchons un-e Architecte de domaine Fiscalité chargé-e d'assurer la gouvernance architecturale, l'évolution, la cohérence et la performance du système d'information du domaine Fiscalité. À la différence d'un-e architecte de solution, dont le rôle consiste à concevoir l'architecture d'une solution ou d'un projet particulier, l'architecte de domaine agit comme le représentant de l'architecture d'entreprise au sein de son domaine. Il définit la trajectoire d'évolution du système d'information, garantit son alignement avec la stratégie numérique de l'État, pilote son urbanisation et veille à l'application des standards architecturaux, technologiques et méthodologiques de l'organisation. Dans ce cadre, il constitue le relais de proximité de l'architecture d'entreprise et représente l'autorité architecturale du domaine Fiscalité auprès des bénéficiaires métiers, des projets et des équipes techniques.\nRattachement hiérarchique : Chef du secteur Fiscalité\n\nGouvernance et architecture du domaine\n\n•    Définir et maintenir la vision architecturale du domaine Fiscalité en cohérence avec l'architecture cible de l'État\n•    Piloter l'urbanisation des systèmes d'information du domaine et promouvoir leur rationalisation\n•    Gouverner l'architecture du domaine selon les principes TOGAF et les standards institutionnels\n•    Élaborer et maintenir la cartographie applicative, informationnelle et technique du domaine\n•    Contribuer à la stratégie numérique cantonale et traduire ses orientations en trajectoires d'évolution concrètes pour le domaine\n\nRéférent architecture du domaine\n\n•    Être l'interlocuteur-trice de référence pour toutes les questions d'architecture liées aux programmes, projets, missions et activités opérationnelles du domaine\n•    Conseiller les responsables métiers, chefs de projets, responsables de produits et équipes techniques dans les choix structurants\n•    Etudier, évaluer et concevoir l'architecture pour la réalisation des projets qui lui sont attribués\n•    Émettre les préavis architecturaux nécessaires dans le cadre des processus de gouvernance et des jalons HERMES Metro\n•    Représenter les intérêts de l'architecture d'entreprise au sein du domaine et assurer l'alignement des initiatives avec les standards définis\n\nAlignement et conformité\n\n•    Garantir l'application des standards techniques, technologiques et architecturaux de l'État\n•    Évaluer la pertinence, la cohérence et les impacts des évolutions du système d'information\n•    Identifier les écarts à l'architecture cible, proposer les mesures d'assainissement et suivre leur mise en œuvre\n•    Assurer le suivi des dérogations architecturales et contribuer aux contrôles de conformité\n•    Participer aux activités du Comité d'architecture et de technologie (CAT) et de la communauté des architectes\n\nAccompagnement de la transformation\n\n•    Contribuer à la modernisation des applications et des plateformes du domaine\n•    Accompagner l'adoption des architectures cloud, des services numériques transversaux et des nouvelles technologies\n•    Participer à la gestion du cycle de vie des solutions et à la maîtrise de la dette technique et applicative\n•    Formuler des recommandations stratégiques permettant d'améliorer la qualité, la sécurité, l'interopérabilité et la résilience du système d'information\n•    Dans des cas spécifiques, être en mesure de définir des architectures de transition avant d’atteindre l’architecture cible\n\nProfil souhaité\n\nFormation\n•    Formation supérieure en informatique (HES, université, EPF, ES) ou formation jugée équivalente\n•    Certification TOGAF ou expérience significative dans les cadres d'architecture d'entreprise constitue un avantage\n\nExpérience\n\n•    Minimum 7 années d'expérience dans l'architecture des systèmes d'information, dont plusieurs années dans un rôle d'architecture transverse ou d'entreprise\n•    Expérience confirmée dans l'urbanisation et l'évolution de portefeuilles applicatifs complexes\n•    Expérience dans des environnements de transformation numérique à forte diversité d'acteurs\n•    Une connaissance du domaine de la Fiscalité ou administration publique constitue un atout\n\nCompétences techniques\n•    Maîtrise des principes d'architecture d'entreprise, d'architecture applicative et d'intégration\n•    Connaissance des approches orientées services, API, microservices, événements et plateformes d'intégration\n•    Maîtrise des méthodes de modélisation (Archimate, UML, BPMN, C4 Model ou équivalent)\n•    Bonne compréhension des architectures cloud, , en particulier la containérisation avec Kubernetes\n•    Connaissances des référentiels HERMES, ITIL et des pratiques Agile\n\nCompétences personnelles\n•    Vision systémique et capacité à appréhender des problématiques complexes\n•    Excellentes capacités d'analyse, de synthèse et de communication\n•    Aptitude à influencer, fédérer et convaincre des interlocuteurs variés\n•    Sens du service public et compréhension des enjeux institutionnels\n•    Autonomie, esprit d'initiative, rigueur et sens des responsabilités\n\nLangues\n•    Excellente maîtrise du français à l'oral et à l'écrit\n•    Bonnes connaissances de l'anglais technique\n•    De bonnes connaissances d'allemand sont un atout.\n\nCoordonnées des personnes de contact\n\nLaurent Moix, laurent.moix@fr.ch, T +41 26 305 31 66 ou Michaël Studer, michael.studer@fr.ch, T +41 26 305 31 62",
       "descriptionByLocale": {
@@ -10597,7 +10627,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:04.698Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:04.698Z"
+      "firstSeenAt": "2026-12-18T23:47:04.698Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "architecte-de-domaine-ict-architect-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "architecte-de-domaine-ict-architect-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-1911d00df263",
@@ -10606,7 +10644,7 @@
         "fr": "architecte-de-solution-ict-architect-etat-de-fribourg-ch",
         "it": "architecte-de-solution-ict-architect-etat-de-fribourg-ch",
         "en": "architecte-de-solution-ict-architect-etat-de-fribourg-ch",
-        "de": "architecte-de-solution-ict-architect-etat-de-fribourg-ch"
+        "de": "losungsarchitekt-ict-architect-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10615,8 +10653,8 @@
       "titleByLocale": {
         "fr": "Architecte de solution (ICT Architect)",
         "it": "Architecte de solution (ICT Architetto)",
-        "en": "Architecte de solution (ICT Architect)",
-        "de": "Architecte de solution (ICT Architect)"
+        "en": "Solution Architect (ICT Architect)",
+        "de": "Lösungsarchitekt (ICT Architect)"
       },
       "description": "Qui sommes-nous?\n\nLe  Service de l'informatique et des télécommunications  (SITel) assure la disponibilité des moyens informatiques et de télécommunication nécessaires au bon fonctionnement de l'administration cantonale. La sécurité et l’évolution des systèmes d’information de l’Etat et de tous ses partenaires relèvent aussi de sa responsabilité.\n\nPourquoi nous rejoindre ?\n\nNous misons sur la complémentarité des compétences et la variété des perspectives car c’est la diversité des parcours et des profils qui fait la force de l’Etat de Fribourg. Nous favorisons la conciliation vie professionnelle et vie privée et les conditions de travail flexibles. Pour en savoir plus, suivez ce lien .\n\nVos missions\n\nPour renforcer différents secteurs de la section Domaines et Solutions, nous recherchons 5 Architectes solution chargés-ées de concevoir et faire évoluer le paysage applicatif du domaine. En étroite collaboration avec les métiers, les chefs de projet, les application managers, les architectes de domaine et les fournisseurs, vous définissez les architectures de solution permettant de répondre aux besoins métiers tout en garantissant la cohérence, la sécurité, l'interopérabilité et la pérennité du système d'information cantonal.\n\nEn qualité d'architecte de solution, vous intervenez principalement dans les projets de mise en œuvre de nouvelles applications ou d’évolution des solutions existantes. Vous assurez la traduction des besoins métier en solutions concrètes, veillez à leur intégration dans le domaine, au respect des exigences et contribuez à l'évolution de l'architecture cible de l'État\nRattachement hiérarchique : Chef de secteur\n\nArchitecture des solutions\n\n•    Concevoir les architectures fonctionnelles, applicatives et techniques des solutions alignées aux standards techniques et architecturaux définis au niveau du domaine et de l’entreprise\n•    Définir les variantes de solution répondant aux besoins métiers\n•    Garantir l'intégration cohérente des nouvelles solutions au sein du domaine et du SI de l’Etat de Fribourg\n•    Produire et maintenir les livrables d'architecture\n•    Réaliser les analyses de risque et définir les mesures de mitigation des risques identifiés\n\nAccompagnement des projets\n\n•    Accompagner les chefs de projet et les bénéficiaires dans les phases de préanalyse, d'étude, de conception et de réalisation\n•    Proposer et défendre les choix technologiques et les orientations de solutions auprès des parties\n•    Participer à l'élaboration des cahiers des charges, appels d'offres et évaluations de solutions\n•    Contribuer à l'estimation des coûts, délais et impacts techniques des évolutions\n\nIntégration et interopérabilité\n\n•    Définir les mécanismes d'intégration avec les applications du domaine, celles des autres domaines et les plateformes cantonales\n•    Promouvoir la réutilisation des composants et services transverses\n•    Promouvoir la mise en œuvre des standards d’échange nationaux/internationaux existants\n•    Veiller à la cohérence des flux de données et des référentiels partagés\n\nSécurité et qualité des solutions\n\n•    Intégrer les exigences de sécurité, protection des données et continuité de service dès la conception\n•    Veiller à l'application des standards architecturaux, technologiques et méthodologiques de l'État\n•    Participer aux revues d'architecture et aux préavis nécessaires dans le cadre de la gouvernance IT\n•    Accompagner les équipes dans la maîtrise de la dette technique et l'évolution des plateformes\n\nInnovation et évolution du SI\n\n•    Contribuer au développement de la feuille de route du domaine\n•    Identifier les opportunités d'amélioration et de simplification des parcours numériques\n•    Participer à l'évaluation de nouvelles technologies et solutions du marché\n•    Contribuer à l'amélioration continue de l'architecture du domaine et des pratiques d'ingénierie\n\nProfil souhaité\n\nFormation\n\n•    Diplôme d'une haute école en informatique\n\nExpérience\n\n•    Minimum 5 ans d'expérience dans la conception de solutions informatiques\n•    Expérience confirmée de la conception d'applications complexes et critiques en matière de sécurité ainsi que des architectures logicielles et cloud modernes\n•    Expérience dans la réalisation de projets informatiques d'envergure et connaissances des méthodes agiles\n•    Une pratique professionnelle acquise dans un environnement appliquant le cadre TOGAF est un plus\n•    Une expérience dans l'administration publique constitue un atout\n\nCompétences techniques\n\n•    Maîtrise des principes d'architecture d'entreprise, d'architecture applicative et d'intégration\n•    Maitrise des architectures orientées services, API, micro services, événements et plateformes d'intégration\n•    Maitrise des technologies de conteneurisation et d’orchestration de conteneurs en particulier Kubernetes\n•    Maîtrise des méthodes de modélisation UML, BPMN, C4 Model ou équivalent\n•    Bonne compréhension des pratiques Ops ainsi que des approches Cloud Native et GitOps.\n•    Bonne compréhension des architectures cloud, en particulier Microsoft Azure et Microsoft 365\nConnaissances des référentiels HERMES et ITIL\n\nCompétences personnelles\n\n•    Vision systémique et capacité à appréhender des problématiques complexes\n•    Excellentes capacités d'analyse, de synthèse et de communication\n•    Aptitude à influencer, fédérer et convaincre des interlocuteurs variés\n•    Sens du service public et compréhension des enjeux institutionnels\n•    Autonomie, esprit d'initiative, rigueur et sens des responsabilités\n\nLangues\n\n•    Maîtrise du français à l'oral et à l'écrit\n•    Bonnes connaissances de l'anglais technique\n\nCoordonnées des personnes de contact\n\nHervé Caillet, herve.caillet@fr.ch, T +41 26 305 50 51 ou Michaël Studer, michael.studer@fr.ch, T +41 26 305 31 62",
       "descriptionByLocale": {
@@ -10673,16 +10711,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:04.111Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:04.111Z"
+      "firstSeenAt": "2026-12-18T23:47:04.111Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "architecte-de-solution-ict-architect-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-de0fa51e201f",
-      "slug": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-d-estavayer-etat-de",
+      "slug": "assistente-sociale-in-ambito-scolastico-1h-8h-bacino-del-co-di-estavayer-etat-de-fribourg-lully-fr",
       "slugByLocale": {
         "fr": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-d-estavayer-etat-de",
-        "it": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-d-estavayer-etat-de",
+        "it": "assistente-sociale-in-ambito-scolastico-1h-8h-bacino-del-co-di-estavayer-etat-de-fribourg-lully-fr",
         "en": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-d-estavayer-etat-de",
-        "de": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-d-estavayer-etat-de"
+        "de": "sozialarbeiter-in-im-schulischen-umfeld-1-std-8-std-einzugsgebiet-der-orientierungsschule-estavayer-etat-de-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10690,9 +10733,9 @@
       "title": "Travailleur-euse social-e en milieu scolaire, 1H-8H, bassin du CO d'Estavayer",
       "titleByLocale": {
         "fr": "Travailleur-euse social-e en milieu scolaire, 1H-8H, bassin du CO d'Estavayer",
-        "it": "Travailleur-euse social-e en milieu scolaire, 1H-8H, bassin du CO d'Estavayer",
+        "it": "Assistente sociale in ambito scolastico, 1H-8H, bacino del CO di Estavayer",
         "en": "Travailleur-euse social-e en milieu scolaire, 1H-8H, bassin du CO d'Estavayer",
-        "de": "Travailleur-euse social-e en milieu scolaire, 1H-8H, bassin du CO d'Estavayer"
+        "de": "Sozialarbeiter/in im schulischen Umfeld, 1 Std.–8 Std., Einzugsgebiet der Orientierungsschule Estavayer"
       },
       "description": "Qui sommes-nous?\n\nLe Service de l'enseignement obligatoire de langue française (SEnOF) est responsable de la conduite pédagogique et de la gestion de l’enseignement aux différents degrés de la scolarité obligatoire de la partie francophone du canton. Il assume aussi la surveillance pédagogique des écoles privées et de l'enseignement à domicile.\n\nPourquoi nous rejoindre ?\n\nL’Etat-employeur encourage la conciliation vie professionnelle et vie privée et offre un environnement et des conditions de travail attractifs à ses collaborateur-trice-s. Pour en savoir plus, suivez ce lien .\n\nVos missions\n\nDans le respect des orientations fixées par le Service de l'enseignement obligatoire (SEnOF) et de la Direction de la formation et des affaires culturelles (DFAC), le/la travailleur-euse social-e a pour tâches :\n\n• Soutenir l'école dans sa responsabilité de développer et de maintenir un climat scolaire de qualité\n\n• Prévenir les problèmes, les détecter et développer des solutions socio-éducatives\n\n• Exercer ce mandat au niveau de l'ensemble des acteurs de l'école (élèves, classes, enseignant-e-s, direction, parents)\n\n• Contribuer à développer et à maintenir un climat scolaire sain, favorisant les apprentissages, le développement des compétences et l'intégration sociale\n\n• S'engager dans des actions de prévention répondant aux problématiques détectées, en collaboration avec les autres acteurs concernés, sur mandat de la direction d'école\n\n• Accompagner et soutenir des élèves, des enseignant-e-s, la direction et les parents\n\nProfil souhaité\n\n• Bachelor en travail social reconnu par une Haute Ecole (Université, HES) ou formation jugée équivalente\n\n• Connaissance du milieu institutionnel et du réseau social fribourgeois\n\n• Compétences dans le domaine systémique\n\n• Aptitude à travailler en équipe\n\n• Aptitude à établir des relations humaines de qualité\n\n• Flexibilité, autonomie\n\n• Maîtrise de la langue française avec de bonnes connaissances de la langue allemande\n\nCoordonnées des personnes de contact\n\nFrédéric Gander, inspecteur scolaire, T +41 26 305 73 83",
       "descriptionByLocale": {
@@ -10749,7 +10792,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:03.479Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:03.479Z"
+      "firstSeenAt": "2026-12-18T23:47:03.479Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-d-estavayer-etat-de"
+        ],
+        "de": [
+          "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-d-estavayer-etat-de"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-bcb7b2ff0923",
@@ -10757,8 +10808,8 @@
       "slugByLocale": {
         "fr": "employe-e-d-administration-etat-de-fribourg-ch",
         "it": "employe-e-d-administration-etat-de-fribourg-bulle-0be48b62fc",
-        "en": "employe-e-d-administration-etat-de-fribourg-ch",
-        "de": "employe-e-d-administration-etat-de-fribourg-ch"
+        "en": "administrative-employee-etat-de-fribourg-bulle",
+        "de": "mitarbeiter-in-in-der-verwaltung-etat-de-fribourg-bulle"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10766,9 +10817,9 @@
       "title": "Employé-e d'administration",
       "titleByLocale": {
         "fr": "Employé-e d'administration",
-        "it": "Employé-e d'administration",
-        "en": "Employé-e d'administration",
-        "de": "Employé-e d'administration"
+        "it": "Impiegato/a amministrativo/a",
+        "en": "Administrative employee",
+        "de": "Mitarbeiter/in in der Verwaltung"
       },
       "description": "Qui sommes-nous?\n\nAutorité judiciaire ayant pour but le recouvrement de créances par des mesures contraignantes.\n\nPourquoi nous rejoindre ?\n\nNous misons sur la complémentarité des compétences et la variété des perspectives car c’est la diversité des parcours et des profils qui fait la force de l’Etat de Fribourg. Nous favorisons la conciliation vie professionnelle et vie privée et les conditions de travail flexibles. Pour en savoir plus, suivez ce lien .\n\nIntéressé par le domaine du droit, cette place de travail s'adresse à une personne motivée par la justice et l'économie en appliquant la loi sur la poursuite pour dettes et la faillite.\n\nVos missions\n\n• Traiter les réquisitions de poursuite et le retour des commandements de payer\n\n• Gestion de la correspondance\n\n• Accueil des clients au guichet\n\nProfil souhaité\n\n• Titulaire d'un CFC d'employé de commerce\n\n• Maîtrise de l'outil informatique Themis ainsi que Microsoft 365\n\n• Sens de la communication, de l'organisation et aisance dans les contacts\n\n• Aptitude à travailler de manière autonome\n\n• Maîtrise de la langue française\n\nCoordonnées des personnes de contact\n\nPascal Lauber, pascal.lauber@fr.ch, T +41 26 305 93 81",
       "descriptionByLocale": {
@@ -10832,6 +10883,12 @@
       "previousSlugsByLocale": {
         "it": [
           "employe-e-d-administration-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "employe-e-d-administration-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "employe-e-d-administration-etat-de-fribourg-ch"
         ]
       }
     },
@@ -10850,9 +10907,9 @@
       "title": "SITel_ICT Application Operation Manager",
       "titleByLocale": {
         "fr": "SITel_ICT Application Operation Manager",
-        "it": "SITel_ICT Application Operation Manager",
-        "en": "SITel_ICT Application Operation Manager",
-        "de": "SITel_ICT Application Operation Manager"
+        "it": "SITel_ICT Responsabile delle operazioni applicative",
+        "en": "SITel_ICT Application Operations Manager",
+        "de": "SITel_ICT Manager für Anwendungsbetrieb"
       },
       "description": "Qui sommes-nous?\n\nLe Service de l'informatique et des télécommunications  (SITel) assure la disponibilité des moyens informatiques et de télécommunication nécessaires au bon fonctionnement de l'administration cantonale.\n\nPourquoi nous rejoindre ?\n\nNous misons sur la complémentarité des compétences et la variété des perspectives car c’est la diversité des parcours et des profils qui fait la force de l’Etat de Fribourg. Nous favorisons la conciliation vie professionnelle et vie privée et les conditions de travail flexibles. Pour en savoir plus, suivez ce lien .\n\nVos missions\n\nNous recherchons un-e manager d'application TIC (ICT Application Operation Manager) pour compléter le secteur Administration générale. Rattaché au Chef de secteur, la mission principale consiste à maintenir et gérer de manière autonome les applications existantes, d'être en lien avec les fournisseurs et d'analyser les demandes des clients, tout en soutenant la stratégie globale de maîtrise de l'obsolescence applicative.\n\n•    Gérer le support et la maintenance des applications du secteur\n •    Gérer des missions de maintenance évolutive / adaptative\n •    Assurer le contact avec les fournisseurs ainsi que le suivi des mandats et contrats\n •    Analyser les spécifications fonctionnelles en interaction avec le bénéficiaire\n •    Définir les spécifications techniques nécessaires\n •    Piloter les travaux de développement logiciel en relation avec les partenaires externes\n •    Conseiller et assister les utilisateurs dans leurs requêtes quant à l'évolution logicielle\n •    Assurer la surveillance de l'exploitation courante\n •    Proposer les budgets d'exploitation et assurer le suivi des dépenses\n •    Fournir de l'assistance et du support de 3ème niveau\n •    Élaborer la documentation applicative et la maintenir à jour\n •    Assurer le suivi du cycle de vie des applications et proposer les mesures nécessaires pour maîtriser l'obsolescence technique et fonctionnelle\n •    Veiller à l'application des exigences de sécurité relatives aux applications du secteur\n •    Coordonner les actions nécessaires en cas d'incident majeur affectant les applications sous sa responsabilité\n\nProfil souhaité\n\n•    Formation supérieure achevée dans le domaine informatique ou équivalent (minimum niveau brevet fédéral)\n •    Plusieurs années d'expérience dans la gestion, l'exploitation ou le support d'applications métier\n •    Expérience confirmée en développement logiciel : un atout\n •    Sens de la communication confirmé et adapté à des interlocuteurs variés; forte orientation client\n •    Personnalité autonome, dotée d'une bonne capacité d'analyse et de synthèse, avec une grande faculté d'adaptation et de résistance au stress\n •    Esprit d'équipe, sens de la loyauté, autonomie\n •    Attrait pour la fonction publique\n •    Maîtrise de la langue française avec une très bonne capacité rédactionnelle et de bonnes connaissances de l'anglais technique. Des connaissances de la deuxième langue officielle du canton de Fribourg sont un avantage\n\nCoordonnées des personnes de contact\n\nAurélie Talin, aurelie.talin@fr.ch, T +41 26 305 85 14\nMichaël Studer, michael.studer@fr.ch, T +41 26 305 31 62",
       "descriptionByLocale": {
@@ -10913,12 +10970,12 @@
     },
     {
       "id": "etat-de-fribourg-b23e6f4e5794",
-      "slug": "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch",
+      "slug": "docente-universitario-a-ordinario-a-responsabile-del-corso-di-laurea-isc-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch",
-        "it": "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch",
-        "en": "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch",
-        "de": "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch"
+        "it": "docente-universitario-a-ordinario-a-responsabile-del-corso-di-laurea-isc-etat-de-fribourg-fribourg",
+        "en": "full-professor-at-a-university-of-applied-sciences-head-of-the-isc-programme-etat-de-fribourg-fribourg",
+        "de": "ordentlicher-ordentliche-professor-professorin-fh-verantwortliche-r-des-studiengangs-isc-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10926,9 +10983,9 @@
       "title": "Professeur-e HES ordinaire / Responsable de la filière ISC",
       "titleByLocale": {
         "fr": "Professeur-e HES ordinaire / Responsable de la filière ISC",
-        "it": "Professeur-e HES ordinaire / Responsable de la filière ISC",
-        "en": "Professeur-e HES ordinaire / Responsable de la filière ISC",
-        "de": "Professeur-e HES ordinaire / Responsable de la filière ISC"
+        "it": "Docente universitario/a ordinario/a / Responsabile del corso di laurea ISC",
+        "en": "Full Professor at a University of Applied Sciences / Head of the ISC Programme",
+        "de": "Ordentlicher/Ordentliche Professor/Professorin FH / Verantwortliche(r) des Studiengangs ISC"
       },
       "description": "Message important\n\nATTENTION\n\nPour postuler à ce poste, utilisez uniquement le lien suivant  :   CLIQUEZ SUR CE LIEN POUR POSTULER\n\nN’utilisez pas le bouton « postuler » en haut de cette page : votre dossier ne serait pas traité.\n\nQui sommes-nous?\n\nLa Haute école d’ingénierie et d’architecture Fribourg (HEIA-FR) est membre de la Haute école spécialisée de Suisse occidentale (HES-SO) et offre des formations bilingues, de niveau bachelor et master.\n\nPourquoi nous rejoindre ?\n\nLa HES-SO//FR adopte une politique de recrutement en faveur de l’égalité des chances. Nous misons sur la complémentarité des compétences et la variété des perspectives car c’est la diversité des parcours et des profils qui fait la force de l’Etat de Fribourg. Nous favorisons la conciliation vie professionnelle et vie privée et les conditions de travail flexibles. Pour en savoir plus, suivez ce lien .\n\nVos missions\n\nLa filière d’informatique et systèmes de communication (ISC) de la HEIA-FR propose une formation bachelor axée sur la pratique, organisée en trois orientations – Informatique logicielle, Réseaux et systèmes, et Ingénierie des données. Elle s’appuie sur trois instituts de recherche appliquée iSIS, iCoSys et HumanTech, qui développent des compétences de pointe dans les différents domaines du numérique et contribuent à l’innovation, au transfert de technologies et à la transformation numérique des entreprises et de la société.\n\n• Assurer le pilotage stratégique et opérationnel de la filière d’informatique et système de communication (ISC), en veillant à la qualité et à la cohérence de la formation ainsi qu’à son développement et à son amélioration continue\n\n• Encadrer le personnel et coordonner les services de la filière, en collaboration avec les entités concernées, en veillant à l’adéquation des compétences mobilisées avec les besoins des missions\n\n• Coordonner les infrastructures, notamment les laboratoires, et les équipements de la filière, en collaboration avec les entités concernées, en veillant à leur adéquation avec les besoins des missions\n\n• Contribuer aux activités d’enseignement au niveau bachelor\n\n• Veiller à une articulation étroite entre l’enseignement et la recherche appliquée afin de favoriser leur développement et leur enrichissement mutuel\n\nCompléments d'informations\n\n• Mandat de 4 ans, renouvelable, dans la fonction de responsable de filière. Il est associé à un contrat d’engagement de durée indéterminée dans la fonction de professeur-e HES associé-e\n\nProfil souhaité\n\n• Diplôme d’ingénieur-e complété par un doctorat dans le domaine de l’informatique ou compétences scientifiques et techniques équivalentes\n\n• Large expérience professionnelle, y compris de recherche, dans le domaine IT\n\n• Compréhension étendue du domaine de l’IT, vision globale et prospective du champ couvert par la filière\n\n• Intérêt et aptitudes marqués pour l’enseignement et la recherche appliquée\n\n• Expérience avérée de leadership et de conduite d’équipes, idéalement acquise dans une organisation d’experts, avec une capacité démontrée à fédérer, mobiliser et accompagner les équipes\n\n• Maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue, ainsi que de l’anglais\n\nCoordonnées des personnes de contact\n\nMarc-Adrien Schnetzer, T +41 26 429 65 01",
       "descriptionByLocale": {
@@ -10985,7 +11042,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:47:01.601Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:01.601Z"
+      "firstSeenAt": "2026-12-18T23:47:01.601Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "professeur-e-hes-ordinaire-responsable-de-la-filiere-isc-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-a9a7015a5cf8",
@@ -10993,8 +11061,8 @@
       "slugByLocale": {
         "de": "ordentliche-r-professor-in-fh-leiter-in-des-studiengangs-iks-etat-de-fribourg-ch",
         "it": "ordentliche-r-professor-in-fh-responsabile-des-studiengangs-iks-etat-de-fribourg",
-        "en": "ordentliche-r-professor-in-fh-leiter-in-des-studiengangs-iks-etat-de-fribourg-ch",
-        "fr": "ordentliche-r-professor-in-fh-leiter-in-des-studiengangs-iks-etat-de-fribourg-ch"
+        "en": "full-professor-at-a-university-of-applied-sciences-head-of-the-ics-degree-programme-etat-de-fribourg-fribourg",
+        "fr": "professeur-e-ordinaire-hes-responsable-de-la-filiere-d-etudes-iks-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -11002,9 +11070,9 @@
       "title": "Ordentliche/r Professor/in FH - Leiter/in des Studiengangs IKS",
       "titleByLocale": {
         "de": "Ordentliche/r Professor/in FH - Leiter/in des Studiengangs IKS",
-        "it": "Ordentliche/r Professor/in FH - Responsabile des Studiengangs IKS",
-        "en": "Ordentliche/r Professor/in FH - Leiter/in des Studiengangs IKS",
-        "fr": "Ordentliche/r Professor/in FH - Leiter/in des Studiengangs IKS"
+        "it": "Professore/Professoressa ordinario/a SUPSI - Responsabile del corso di laurea IKS",
+        "en": "Full Professor at a University of Applied Sciences – Head of the ICS Degree Programme",
+        "fr": "Professeur(e) ordinaire HES - Responsable de la filière d’études IKS"
       },
       "description": "ACHTUNG\n\nUm Ihre Bewerbung einzureichen, verwenden Sie bitte nur den folgenden Link:  KLICKEN SIE AUF DIESEN LINK, UM SICH ZU BEWERBEN\n\nKlicken Sie nicht auf den Bewerbungsbutton oben auf dieser Seite. Ihre Bewerbung wird nicht bearbeitet.\n\nAnstellungsbehörde / Verwaltungseinheit / Anstalt\n\nDie Hochschule für Technik und Architektur Freiburg (HTA-FR) ist Mitglied der Fachhochschule Westschweiz (HES-SO) und bietet zweisprachige Ausbildungen auf Bachelor- und Masterstufe an.\n\nWerden Sie Teil unseres Teams!\n\nDie HES-SO//FR vertritt eine Anstellungspolitik der Chancengleichheit.  Wir setzen auf die Komplementarität der Kompetenzen und die Vielfalt der Perspektiven, denn es ist die breite Palette an Laufbahnen und Profilen, die die Stärke des Staates Freiburg ausmacht. Wir fördern die Vereinbarkeit von Berufs- und Privatleben sowie flexible Arbeitsbedingungen. Um mehr zu erfahren, folgen Sie diesem Link .\n\nIhre Aufgaben\n\nDer Studiengang Informatik und Kommunikationssysteme (IKS) der HTA-FR bietet eine praxisorientierte Bachelorausbildung mit den Vertiefungsrichtungen Software Engineering, Netzwerke und Systeme sowie Data Engineering. Er stützt sich auf die drei Institute für angewandte Forschung iSIS, iCoSys und HumanTech, die über ausgewiesene Kompetenzen in zentralen Bereichen der Digitalisierung verfügen und zu Innovation, Technologietransfer sowie zur digitalen Transformation von Unternehmen und Gesellschaft beitragen.\n\n• Strategische und operative Leitung des Studiengangs Informatik und Kommunikationssysteme (IKS) sowie Sicherstellung der Qualität, Kohärenz und kontinuierlichen Weiterentwicklung des Studienangebots\n\n• Führung und Koordination des Studiengangspersonals in Zusammenarbeit mit den zuständigen Stellen und unter Sicherstellung eines bedarfs- und kompetenzgerechten Personaleinsatzes\n\n• Koordination der Infrastruktur des Studiengangs – insbesondere der Labore und technischen Einrichtungen – in Zusammenarbeit mit den zuständigen Stellen, um optimale Bedingungen für Lehre und Forschung zu gewährleisten\n\n• Mitwirkung in der Lehre auf Bachelorstufe\n\n• Sicherstellung einer engen Verzahnung von Lehre und angewandter Forschung, um deren Weiterentwicklung und gegenseitige Bereicherung zu fördern\n\nZusatztinformationen\n\n• Verlängerbares vierjähriges Mandat als Studiengangsleiter/in, verbunden mit einem unbefristeten Arbeitsvertrag als assoziierte Professorin / assoziierter Professor FH\n\nGewünschtes Profil\n\n• Abgeschlossenes Ingenieurstudium mit Doktorat im Bereich Informatik oder gleichwertige wissenschaftliche und technische Qualifikation\n\n• Umfassende Berufserfahrung im IT-Bereich, einschliesslich Forschungstätigkeit\n\n• Breites Verständnis des IT-Bereichs sowie eine übergreifende und zukunftsorientierte Perspektive auf das Fachgebiet des Studiengangs\n\n• Ausgeprägtes Interesse an Lehre und angewandter Forschung sowie entsprechende Kompetenzen\n\n• Ausgewiesene Erfahrung in Führung und Teamleitung, idealerweise erworben in einer Expertenorganisation, sowie Fähigkeit, Teams zu vereinen, zu motivieren und zu begleiten\n\n• Beherrschen der deutschen oder französischen Sprache sowie gute Kenntnisse der jeweils anderen Sprache und des Englischen\n\nKontaktperson\n\nMarc-Adrien Schnetzer, stellvertretender Direktor, Direktion Lehre, Tel. 026 429 65 01",
       "descriptionByLocale": {
@@ -11046,6 +11114,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ordentliche-r-professor-in-fh-leiter-in-des-studiengangs-iks-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "ordentliche-r-professor-in-fh-leiter-in-des-studiengangs-iks-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "ordentliche-r-professor-in-fh-leiter-in-des-studiengangs-iks-etat-de-fribourg-ch"
         ]
       },
       "previousSlugs": [
@@ -11073,12 +11147,12 @@
     },
     {
       "id": "etat-de-fribourg-146a955dc2db",
-      "slug": "substitut-e-du-prepose-etat-de-fribourg-ch",
+      "slug": "sostituto-a-dell-incaricato-etat-de-fribourg-bulle",
       "slugByLocale": {
         "fr": "substitut-e-du-prepose-etat-de-fribourg-ch",
-        "it": "substitut-e-du-prepose-etat-de-fribourg-ch",
-        "en": "substitut-e-du-prepose-etat-de-fribourg-ch",
-        "de": "substitut-e-du-prepose-etat-de-fribourg-ch"
+        "it": "sostituto-a-dell-incaricato-etat-de-fribourg-bulle",
+        "en": "deputy-clerk-etat-de-fribourg-bulle",
+        "de": "stellvertreter-in-des-der-beauftragten-etat-de-fribourg-bulle"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -11086,9 +11160,9 @@
       "title": "Substitut-e du préposé",
       "titleByLocale": {
         "fr": "Substitut-e du préposé",
-        "it": "Substitut-e du préposé",
-        "en": "Substitut-e du préposé",
-        "de": "Substitut-e du préposé"
+        "it": "Sostituto/a dell'incaricato",
+        "en": "Deputy Clerk",
+        "de": "Stellvertreter/in des/der Beauftragten"
       },
       "description": "Qui sommes-nous?\n\nAutorité judiciaire ayant pour but le recouvrement de créances par des mesures contraignantes.\n\nPourquoi nous rejoindre ?\n\nNous misons sur la complémentarité des compétences et la variété des perspectives car c’est la diversité des parcours et des profils qui fait la force de l’Etat de Fribourg. Nous favorisons la conciliation vie professionnelle et vie privée et les conditions de travail flexibles. Pour en savoir plus, suivez ce lien .\n\nIntéressé par le domaine du droit, cette place de travail s'adresse à une personne motivée par la justice et l'économie en appliquant la loi sur la poursuite pour dettes et la faillite.\n\nVos missions\n\n• Assister le préposé dans la direction de l'office et l'exécution forcée\n\n• Assurer personnellement la diretion d'un secteur de l'office\n\n• Effectuer diverses tâches administratives en relation avec les activités du service\n\nProfil souhaité\n\n• Titulaire du brevet fédéral d'expert en matière de droit des poursuites\n\n• Excellente maîtrise de l'outil informatique Themis\n\n• Aisance dans les contacts et expérience professionnelle confirmée dans le domaine des entretiens difficiles\n\n• Sens de l'organisation, des responsabilités et de communication\n\n• Maîtrise de la langue française\n\nCoordonnées des personnes de contact\n\nPascal Lauber, pascal.lauber@fr.ch, T +41 26 305 93 81",
       "descriptionByLocale": {
@@ -11145,7 +11219,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:47:00.439Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:47:00.439Z"
+      "firstSeenAt": "2026-12-18T23:47:00.439Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "substitut-e-du-prepose-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "substitut-e-du-prepose-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "substitut-e-du-prepose-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-decc10b8fd6a",
@@ -12050,9 +12135,9 @@
     },
     {
       "id": "etat-de-fribourg-65523c0c80cb",
-      "slug": "personale-amministrativo-etat-de-fribourg-granges-paccot-bb0f521708",
+      "slug": "employe-e-d-administration-etat-de-fribourg-ch",
       "slugByLocale": {
-        "it": "personale-amministrativo-etat-de-fribourg-granges-paccot-bb0f521708",
+        "it": "employe-e-d-administration-etat-de-fribourg-ch",
         "en": "employe-e-d-administration-etat-de-fribourg-ch",
         "de": "employe-e-d-administration-etat-de-fribourg-ch",
         "fr": "employe-e-d-administration-etat-de-fribourg-ch-6m2ssm"
@@ -12102,14 +12187,15 @@
       "pensumMax": 100,
       "pensum": "95-100%",
       "previousSlugs": [
-        "employe-e-d-administration-etat-de-fribourg-ch"
+        "employe-e-d-administration-etat-de-fribourg-ch",
+        "personale-amministrativo-etat-de-fribourg-granges-paccot-bb0f521708"
       ],
       "previousSlugsByLocale": {
         "fr": [
           "employe-e-d-administration-etat-de-fribourg-ch"
         ],
         "it": [
-          "employe-e-d-administration-etat-de-fribourg-ch"
+          "personale-amministrativo-etat-de-fribourg-granges-paccot-bb0f521708"
         ]
       },
       "firstSeenAt": "2026-07-23T22:26:37.065Z",

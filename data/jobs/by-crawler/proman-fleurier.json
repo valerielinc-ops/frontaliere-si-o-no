@@ -366,7 +366,6 @@
         ]
       },
       "firstSeenAt": "2026-12-15T13:01:12.137Z",
-      "needsRetranslation": true,
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -393,7 +392,7 @@
         "it": "operatrice-in-sala-bianca-h-f-x-proman-bm-emploi-sa-fleurier-le-locle-6626a5df",
         "en": "cleanroom-operator-m-f-x-proman-bm-emploi-sa-fleurier-le-locle-6626a5df",
         "de": "mitarbeiterin-reinraum-m-w-d-proman-bm-emploi-sa-fleurier-le-locle-6626a5df",
-        "fr": "operatrice-en-salle-blanche-h-f-x-le-locle-proman-6626a5df"
+        "fr": "operatrice-en-salle-blanche-m-w-d-proman-bm-emploi-sa-fleurier-le-locle"
       },
       "slugDisambiguator": "6626a5df",
       "company": "PROMAN BM-EMPLOI SA — Fleurier",
@@ -458,15 +457,14 @@
       },
       "previousSlugsByLocale": {
         "fr": [
-          "operatrice-en-salle-blanche-m-w-d-proman-bm-emploi-sa-fleurier-le-locle"
+          "operatrice-en-salle-blanche-h-f-x-le-locle-proman-6626a5df"
         ],
         "it": [
           "operatrice-en-salle-blanche-h-f-x-le-locle-proman-6626a5df"
         ]
       },
       "previousSlugs": [
-        "operatrice-en-salle-blanche-h-f-x-le-locle-proman-6626a5df",
-        "operatrice-en-salle-blanche-m-w-d-proman-bm-emploi-sa-fleurier-le-locle"
+        "operatrice-en-salle-blanche-h-f-x-le-locle-proman-6626a5df"
       ],
       "firstSeenAt": "2026-12-15T13:01:12.137Z",
       "salaryMin": 60500,
@@ -743,7 +741,6 @@
         ]
       },
       "firstSeenAt": "2026-12-15T13:01:12.134Z",
-      "needsRetranslation": true,
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -1038,7 +1035,6 @@
         ]
       },
       "firstSeenAt": "2026-12-15T13:01:12.132Z",
-      "needsRetranslation": true,
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",

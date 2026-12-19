@@ -19,6 +19,27 @@ export function officialCompetitionDocumentUrl(value = '') {
   return '';
 }
 
+export function officialCompetitionDetailUrl(value = '') {
+  try {
+    const url = new URL(decodeHTML(String(value).trim()), CITTA_DI_LUGANO_CONCORSI_URL);
+    if (url.origin !== 'https://www.lugano.ch'
+      || !/^\/concorsi\/[a-f0-9]{32}\/[a-z0-9-]+\.html$/i.test(url.pathname)
+      || url.search || url.hash) return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
+
+export function competitionDocumentFromDetail(html, detailUrl) {
+  const competition = officialCompetitionDetailUrl(detailUrl);
+  if (!competition) return '';
+  const id = competition.pathname.split('/')[2].toLowerCase();
+  return [...html.matchAll(/<a\b[^>]*\shref\s*=\s*["']([^"']+)["']/gi)]
+    .map(([, href]) => officialCompetitionDocumentUrl(href))
+    .find((url) => url && new URL(url).searchParams.get('unid')?.toLowerCase() === id) || '';
+}
+
 // Older slices already carry the official board deadline separately from the
 // synthetic JobPosting window. Require both crawler and document ownership.
 export function luganoCompetitionDeadline(job) {

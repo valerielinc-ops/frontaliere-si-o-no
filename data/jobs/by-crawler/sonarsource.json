@@ -1624,12 +1624,12 @@
     },
     {
       "id": "sonarsource-0d1f98411cfc",
-      "slug": "engineering-manager-code-security-sonarsource-ch",
+      "slug": "responsabile-tecnico-sicurezza-del-codice-sonarsource-sonar-geneva",
       "slugByLocale": {
         "en": "engineering-manager-code-security-sonarsource-ch",
-        "it": "engineering-manager-code-security-sonarsource-ch",
-        "de": "engineering-manager-code-security-sonarsource-ch",
-        "fr": "engineering-manager-code-security-sonarsource-ch"
+        "it": "responsabile-tecnico-sicurezza-del-codice-sonarsource-sonar-geneva",
+        "de": "engineering-manager-codesicherheit-sonarsource-sonar-geneva",
+        "fr": "responsable-ingenierie-securite-du-code-sonarsource-sonar-geneva"
       },
       "company": "SonarSource (Sonar)",
       "companyKey": "sonarsource",
@@ -1637,9 +1637,9 @@
       "title": "Engineering Manager - Code Security",
       "titleByLocale": {
         "en": "Engineering Manager - Code Security",
-        "it": "Engineering Manager - Code Security",
-        "de": "Engineering Manager - Code Security",
-        "fr": "Engineering Manager - Code Security"
+        "it": "Responsabile tecnico - Sicurezza del codice",
+        "de": "Engineering-Manager – Codesicherheit",
+        "fr": "Responsable ingénierie – Sécurité du code"
       },
       "description": "Who is Sonar?\n\nSonar enables organizations to ship agentic code with confidence. Code creation is abundant, but confidence is scarce. Our core platform, SonarQube, verifies over 750 billion lines of code every day, delivering agentic verification and governance for all code. Trusted by more than 7 million developers and 75% of the Fortune 100, including teams at Nvidia, ServiceNow, Booking.com , Goldman Sachs, AstraZeneca, and Ford Motor Company, Sonar enables organizations to reduce outages, improve security, and lower the cost and risk of agentic software development.\n\nFounded in Geneva and now headquartered in Austin, Texas, Sonar has a global team working across offices and hubs, including Silicon Valley, London, Bochum, Barcelona, Singapore, Tokyo, and the Washington, D.C. area. At Sonar, we’re enabling enterprises to build agentic software factories that can move quickly while maintaining the control, consistency and evidence required to ship with confidence.\n\nPosition Description\n\nLead a team of engineers from our Geneva office. Help people grow, agree on priorities with Product and give engineers the context to make technical decisions.\n\nWhat you will do\n\n•\n Lead and manage a squad of engineers, providing day-to-day guidance, clear expectations, and support.\n\n•\n Coach engineers through regular feedback, mentorship, and clear growth goals.\n\n•\n Partner with Product to turn priorities into achievable plans with the squad.\n\n•\n Resolve cross-team dependencies with other managers and manage delivery risks.\n\n•\n Hold yourself and the squad accountable to a high engineering standard.\n\n•\n Foster a safe culture of feedback, continuous improvement, and collaboration, encouraging engineers to share ideas and concerns openly.\n\n•\n Ensure the squad defines clear objectives aligned with department and company goals.\n\n•\n Partner with the hiring team to recruit talented engineers for the squad.\n\n•\n Lead by example, modeling humility and servant leadership.\n\nExperience and qualifications\n\n•\n Engineering background: Strong foundation in software development.\n\n•\n Management track record: Proven experience leading and managing engineers, including coaching high performers and addressing performance challenges.\n\n•\n Technical judgment: Ability to explain technical trade-offs clearly and how they affect architecture, quality, and delivery timelines.\n\n•\n Cross-functional collaboration: Experience building trust across distributed locations and partnering closely with Product.\n\n•\n Ownership in ambiguity: Comfort making clear decisions and steady progress even when information is incomplete.\n\nIn-office culture\n\nWe're intentional about this. We believe the best teams are built in the room together. Three anchor days — Mondays, Tuesdays, and Thursdays — create the collaboration rhythm that makes a hub office worth having.\n\nCandidates need to be genuinely based in the location the role is posted — if that's not where you are today, we're happy to support relocation for the right person.\n\nWe value diversity, equity, and inclusion\n\nAt Sonar, we believe that our diversity is our strength. We are a global company that values and respects different backgrounds, perspectives, and cultures. We are committed to fostering a diverse and inclusive work environment where everyone feels valued and empowered to contribute their best. We are proud to be an equal opportunity employer and welcome all qualified applicants, regardless of race, color, religion, gender, gender identity or expression, sexual orientation, national origin, genetics, disability, age, or veteran status.\n\nIf you need any accommodation, please reach out to us at hiring@sonarsource.com .\n\nAll offers of employment at Sonar are contingent upon the results of a comprehensive background check and reference verification conducted before the start date.\n\nApplications that are submitted through agencies or third party recruiters will not be considered.",
       "descriptionByLocale": {
@@ -1692,14 +1692,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:13:51.626Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:13:51.626Z"
+      "firstSeenAt": "2026-12-18T23:13:51.626Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "engineering-manager-code-security-sonarsource-ch"
+        ],
+        "de": [
+          "engineering-manager-code-security-sonarsource-ch"
+        ],
+        "fr": [
+          "engineering-manager-code-security-sonarsource-ch"
+        ]
+      }
     },
     {
       "id": "sonarsource-3b0f6bcba4d5",
       "slug": "gestione-dell-ingegneria-sonarsource-sonar-geneva",
       "slugByLocale": {
         "it": "gestione-dell-ingegneria-sonarsource-sonar-geneva",
-        "en": "engineering-manager-sonarsource-ch",
+        "en": "engineering-manager-sonarsource-sonar-geneva",
         "de": "technischer-leiter-sonarsource-sonar-geneva",
         "fr": "directeur-technique-sonarsource-sonar-geneva"
       },
@@ -1744,7 +1755,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "engineering-manager-sonarsource-sonar-geneva"
+          "engineering-manager-sonarsource-ch"
         ],
         "it": [
           "engineering-manager-sonarsource-ch"
@@ -1757,8 +1768,7 @@
         ]
       },
       "previousSlugs": [
-        "engineering-manager-sonarsource-ch",
-        "engineering-manager-sonarsource-sonar-geneva"
+        "engineering-manager-sonarsource-ch"
       ],
       "firstSeenAt": "2026-11-04T09:26:06.099Z",
       "salaryMin": 97500,
@@ -1869,7 +1879,7 @@
       "slug": "ai-systems-ingegnere-sonarsource-sonar-geneva",
       "slugByLocale": {
         "it": "ai-systems-ingegnere-sonarsource-sonar-geneva",
-        "en": "ai-systems-engineer-sonarsource-ch",
+        "en": "ai-systems-engineer-sonarsource-sonar-geneva",
         "de": "ai-systems-ingenieur-sonarsource-sonar-geneva",
         "fr": "ai-systems-ingenieur-sonarsource-sonar-geneva"
       },
@@ -1914,7 +1924,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "ai-systems-engineer-sonarsource-sonar-geneva"
+          "ai-systems-engineer-sonarsource-ch"
         ],
         "it": [
           "ai-systems-engineer-sonarsource-ch"
@@ -1927,8 +1937,7 @@
         ]
       },
       "previousSlugs": [
-        "ai-systems-engineer-sonarsource-ch",
-        "ai-systems-engineer-sonarsource-sonar-geneva"
+        "ai-systems-engineer-sonarsource-ch"
       ],
       "firstSeenAt": "2026-09-29T09:25:27.555Z",
       "salaryMin": 71000,

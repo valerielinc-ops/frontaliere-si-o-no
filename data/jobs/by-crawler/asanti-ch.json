@@ -10,7 +10,7 @@
         "de": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
         "it": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
         "en": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
-        "fr": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch"
+        "fr": "koordinator-in-logistik-chaine-d-approvisionnement-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -73,7 +73,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T01:11:04.056Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:11:04.056Z"
+      "firstSeenAt": "2026-12-19T01:11:04.056Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-2028be208e3f",
@@ -390,7 +395,7 @@
       "slugByLocale": {
         "it": "m-f-d-asanti-ag-zurich",
         "en": "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-        "de": "plattenleger-m-w-d-8000-zurich-asanti-ch-ch",
+        "de": "plattenleger-m-w-d-asanti-ag-zurich",
         "fr": "h-f-d-asanti-ag-8000-zurich-aarau"
       },
       "company": "Asanti AG",
@@ -436,7 +441,7 @@
       "previousSlugsByLocale": {
         "de": [
           "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-          "plattenleger-m-w-d-asanti-ag-zurich"
+          "plattenleger-m-w-d-8000-zurich-asanti-ch-ch"
         ],
         "it": [
           "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
@@ -452,8 +457,7 @@
         "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
         "plattenleger-m-w-d-8000-zurich-asanti-ch-ch",
         "m-f-d-asanti-ag-8000-zurich-aarau",
-        "m-f-d-asanti-ag-8000-zurich",
-        "plattenleger-m-w-d-asanti-ag-zurich"
+        "m-f-d-asanti-ag-8000-zurich"
       ],
       "firstSeenAt": "2026-12-02T15:27:36.573Z",
       "salaryMin": 73500,

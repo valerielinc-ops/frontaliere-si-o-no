@@ -133,7 +133,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/menuisier-atelier-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "menuisier-atelier-geneve-lipsuisse-ch-ch"
@@ -367,7 +366,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/installateur-sanitaire-h-f-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
@@ -755,7 +753,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/parqueteur-h-f-lausanne-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "parqueteur-h-f-lausanne-lausanne-lipsuisse-ch-ch"
@@ -833,7 +830,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/machiniste-m2-3",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "machiniste-m2-geneve-lipsuisse-ch-ch"
@@ -988,7 +984,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/chef-de-projet-electricite-h-f-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "chef-de-projet-electricite-h-f-nyon-lipsuisse-ch-ch"
@@ -1017,12 +1012,12 @@
     },
     {
       "id": "lipsuisse-ch-5108a3d9fb08",
-      "slug": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch",
+      "slug": "pianificatore-elettrico-m-f-lip-suisse-geneve",
       "slugByLocale": {
         "fr": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch",
-        "it": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch",
-        "en": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch",
-        "de": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        "it": "pianificatore-elettrico-m-f-lip-suisse-geneve",
+        "en": "electrical-planner-m-f-lip-suisse-geneve",
+        "de": "elektroplaner-m-w-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1030,9 +1025,9 @@
       "title": "Planificateur électricien H/F",
       "titleByLocale": {
         "fr": "Planificateur électricien H/F",
-        "it": "Planificateur électricien H/F",
-        "en": "Planificateur électricien H/F",
-        "de": "Planificateur électricien H/F"
+        "it": "Pianificatore elettrico M/F",
+        "en": "Electrical planner M/F",
+        "de": "Elektroplaner M/W"
       },
       "description": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients, une entreprise reconnue dans le domaine des installations électriques basée à Genève, nous recherchons un(e) Planificateur(trice) électricien(ne) dans le cadre d’un poste fixe à pourvoir dès septembre .\nVos missions :\nPréparation des projets\n- Examiner les plans du bâtiment à construire ou à transformer\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nPlanification des projets\n- Établir les plans de distribution de différents systèmes, par exemple l’éclairage, le téléphone, les appareils de sécurité et d’alarme\n- Déterminer la longueur des conduites et des câbles, l’emplacement et le nombre de prises et d’interrupteurs\n- Réaliser, à l’aide de logiciels de dessin et de conception, des plans détaillés de montage, de câblage et de raccordement des installations électriques\n- Consulter les catalogues ou les sites Internet des fournisseurs d’équipements\n- Rédiger des offres avec description des prestations\n- Contrôler les factures et les décomptes\nSupervision des projets\n- Surveiller et contrôler l’avancement des travaux et la mise en place des installations durant les différentes étapes\n- Veiller à ce que le projet soit réalisé dans le respect des plans, des devis établis et des règles en vigueur\n- Participer aux séances avec les représentants des différents corps de métiers et coordonner les travaux\n- Procéder aux essais et à la mise en service des installations\n- Instruire les utilisateurs sur le fonctionnement des installations\n- Établir les documents finaux avec toutes les informations importantes, comme le mode d’emploi et les consignes de sécurité\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nVotre profil\n- CFC de planificateur électricien ou formation jugée équivalente.\n- Expérience confirmée d’au moins 2 ans sur un poste similaire en Suisse.\n- Bonne connaissance des normes électriques suisses (NIBT).\n- Maîtrise des logiciels de dessin technique (AutoCAD, Revit ou équivalent).\n- Esprit d’équipe, rigueur et sens de l’organisation.\n- Capacité à gérer plusieurs projets simultanément.\n- Poseur en construction métallique H/F\n- @ LIP Suisse\n- Avenue industrielle 12, 1227\nTemporaire",
       "descriptionByLocale": {
@@ -1085,7 +1080,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:13:34.620Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-14T16:44:54.931Z"
+      "firstSeenAt": "2026-11-14T16:44:54.931Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        ],
+        "en": [
+          "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        ],
+        "de": [
+          "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        ]
+      }
     },
     {
       "id": "lipsuisse-ch-6647b23219bd",
@@ -1292,7 +1298,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/aide-monteur-fibre-optique-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch",
@@ -1372,7 +1377,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/serrurier-soudeur-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "serrurier-soudeur-geneve-lipsuisse-ch-ch",
@@ -1531,7 +1535,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/assistant-de-direction-batiment-h-f-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "assistant-de-direction-batiment-h-f-lausanne-lipsuisse-ch-ch",
@@ -1611,7 +1614,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/dessinateur-chef-de-projet-en-construction-metallique",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch",
@@ -2485,7 +2487,7 @@
         "it": "planner-elettrico-m-f-lip-suisse-geneve-9947bb2862",
         "en": "electric-planner-m-f-lip-suisse-geneve",
         "de": "elektrischer-planer-m-w-lip-suisse-geneve",
-        "fr": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        "fr": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch-xnsm1w"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -2540,7 +2542,8 @@
           "planner-elettrico-m-f-lip-suisse-geneve"
         ],
         "fr": [
-          "planificateur-electricien-h-f-lip-suisse-geneve"
+          "planificateur-electricien-h-f-lip-suisse-geneve",
+          "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.931Z",
@@ -2653,7 +2656,7 @@
       "slug": "electricity-project-manager-m-f-lip-suisse-nyon-8df7699c5f",
       "slugByLocale": {
         "it": "electricity-project-manager-m-f-lip-suisse-nyon-8df7699c5f",
-        "en": "electricity-project-manager-m-f-lip-suisse-nyon",
+        "en": "electricity-project-manager-m-f-lip-suisse-nyon-nek8dg",
         "de": "stromprojektmanager-m-w-lip-suisse-nyon",
         "fr": "chef-de-projet-electricite-h-f-nyon-lipsuisse-ch-ch"
       },
@@ -2711,6 +2714,9 @@
         ],
         "fr": [
           "chef-de-projet-electricite-h-f-lip-suisse-nyon"
+        ],
+        "en": [
+          "electricity-project-manager-m-f-lip-suisse-nyon"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.932Z",
@@ -2907,7 +2913,7 @@
       "slug": "parker-m-f-lausanne-lip-suisse-lausanne-a44ee95e26",
       "slugByLocale": {
         "it": "parker-m-f-lausanne-lip-suisse-lausanne-a44ee95e26",
-        "en": "parker-m-f-lausanne-lip-suisse-lausanne",
+        "en": "parker-m-f-lausanne-lip-suisse-lausanne-vsby19",
         "de": "parker-m-w-lausanne-lip-suisse-lausanne",
         "fr": "parqueteur-h-f-lausanne-lausanne-lipsuisse-ch-ch"
       },
@@ -2965,6 +2971,9 @@
         ],
         "fr": [
           "parqueteur-h-f-lausanne-lip-suisse-lausanne"
+        ],
+        "en": [
+          "parker-m-f-lausanne-lip-suisse-lausanne"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.934Z",
@@ -2992,7 +3001,7 @@
       "slug": "driver-lip-suisse-nyon-a8cc11c2a5",
       "slugByLocale": {
         "it": "driver-lip-suisse-nyon-a8cc11c2a5",
-        "en": "driver-lip-suisse-nyon",
+        "en": "driver-lip-suisse-nyon-01lw26",
         "de": "fahrer-lip-suisse-nyon",
         "fr": "chauffagiste-lip-suisse-nyon"
       },
@@ -3044,6 +3053,9 @@
         ],
         "it": [
           "chauffagiste-nyon-lipsuisse-ch-ch",
+          "driver-lip-suisse-nyon"
+        ],
+        "en": [
           "driver-lip-suisse-nyon"
         ]
       },

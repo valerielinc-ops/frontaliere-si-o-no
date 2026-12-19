@@ -1192,12 +1192,12 @@
     },
     {
       "id": "totalenergies-954fe184874c",
-      "slug": "regulatory-reporting-analyst-intern-totalenergies-geneve",
+      "slug": "regulatory-reporting-analista-tirocinante-totalenergies-geneve",
       "slugByLocale": {
         "en": "regulatory-reporting-analyst-intern-totalenergies-geneve",
-        "it": "regulatory-reporting-analyst-intern-totalenergies-geneve",
+        "it": "regulatory-reporting-analista-tirocinante-totalenergies-geneve",
         "de": "regulatory-reporting-analyst-intern-totalenergies-geneve",
-        "fr": "regulatory-reporting-analyst-intern-totalenergies-geneve"
+        "fr": "regulatory-reporting-analyste-stagiaire-totalenergies-geneve"
       },
       "company": "TotalEnergies",
       "companyKey": "totalenergies",
@@ -1262,7 +1262,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-02T01:03:15.144Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:03:15.144Z"
+      "firstSeenAt": "2026-12-19T01:03:15.144Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "regulatory-reporting-analyst-intern-totalenergies-geneve"
+        ],
+        "fr": [
+          "regulatory-reporting-analyst-intern-totalenergies-geneve"
+        ]
+      }
     },
     {
       "id": "totalenergies-1214bed311cc",

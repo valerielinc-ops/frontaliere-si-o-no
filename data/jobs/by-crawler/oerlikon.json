@@ -61,7 +61,6 @@
           "marketing-communications-coordinator-oerlikon-ch"
         ]
       },
-      "needsRetranslation": true,
       "salaryMin": 58500,
       "salaryMax": 103500,
       "salarySource": "estimated",
@@ -86,7 +85,7 @@
       "slugByLocale": {
         "it": "messa-in-funzione-gn-ingegnere-oerlikon-wohlen",
         "en": "commissioning-gn-engineer-oerlikon-wohlen",
-        "de": "inbetriebnahme-gn-engineer-oerlikon-ch",
+        "de": "inbetriebnahme-gn-engineer-oerlikon-wohlen",
         "fr": "mise-en-service-gn-ingenieur-oerlikon-wohlen"
       },
       "company": "Oerlikon",
@@ -135,6 +134,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "inbetriebnahme-gn-engineer-oerlikon-ch"
+        ],
+        "de": [
           "inbetriebnahme-gn-engineer-oerlikon-ch"
         ]
       },

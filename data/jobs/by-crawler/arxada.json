@@ -702,12 +702,12 @@
     },
     {
       "id": "arxada-301b1e6ccceb",
-      "slug": "human-resources-business-partner-visp-arxada-ch",
+      "slug": "risorse-umane-business-partner-visp-arxada-visp-hr",
       "slugByLocale": {
         "en": "human-resources-business-partner-visp-arxada-ch",
-        "it": "human-resources-business-partner-visp-arxada-ch",
-        "de": "human-resources-business-partner-visp-arxada-ch",
-        "fr": "human-resources-business-partner-visp-arxada-ch"
+        "it": "risorse-umane-business-partner-visp-arxada-visp-hr",
+        "de": "personalwesen-business-partner-visp-arxada-visp-hr",
+        "fr": "ressources-humaines-business-partner-visp-arxada-visp-hr"
       },
       "company": "Arxada",
       "companyKey": "arxada",
@@ -771,7 +771,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T01:44:19.258Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:44:19.258Z"
+      "firstSeenAt": "2026-12-19T01:44:19.258Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "human-resources-business-partner-visp-arxada-ch"
+        ],
+        "de": [
+          "human-resources-business-partner-visp-arxada-ch"
+        ],
+        "fr": [
+          "human-resources-business-partner-visp-arxada-ch"
+        ]
+      }
     },
     {
       "id": "arxada-854f45dc6ee9",

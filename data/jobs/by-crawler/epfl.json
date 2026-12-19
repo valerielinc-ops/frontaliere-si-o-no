@@ -73,8 +73,7 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T23:38:12.721Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "epfl-1ab4a1bafd73",
@@ -7297,12 +7296,12 @@
     },
     {
       "id": "epfl-7233a105c6d7",
-      "slug": "phd-position-in-management-at-epfl-epfl-lausanne",
+      "slug": "posizione-di-dottorato-di-ricerca-in-management-presso-l-epfl-epfl-lausanne",
       "slugByLocale": {
         "en": "phd-position-in-management-at-epfl-epfl-lausanne",
-        "it": "phd-position-in-management-at-epfl-epfl-lausanne",
-        "de": "phd-position-in-management-at-epfl-epfl-lausanne",
-        "fr": "phd-position-in-management-at-epfl-epfl-lausanne"
+        "it": "posizione-di-dottorato-di-ricerca-in-management-presso-l-epfl-epfl-lausanne",
+        "de": "doktorandenstelle-im-bereich-management-an-der-epfl-epfl-lausanne",
+        "fr": "poste-de-doctorant-en-management-a-l-epfl-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7310,9 +7309,9 @@
       "title": "PhD position in Management at EPFL",
       "titleByLocale": {
         "en": "PhD position in Management at EPFL",
-        "it": "PhD position in Management at EPFL",
-        "de": "PhD position in Management at EPFL",
-        "fr": "PhD position in Management at EPFL"
+        "it": "Posizione di dottorato di ricerca in Management presso l'EPFL",
+        "de": "Doktorandenstelle im Bereich Management an der EPFL",
+        "fr": "Poste de doctorant en management à l’EPFL"
       },
       "description": "About\n\nThe Chair of Policy & Sustainability (PASU) is recruiting a PhD student within EPFL ’s doctoral school program in Management of Technology (EDMT) , starting September 1, 2027.\n\nWe study energy and environmental economics, policy, and political economy. Current projects cover labor markets and the future of work, development and environmental economics, and energy transition modeling. More information: https://www.epfl.ch/labs/pasu/ .\n\nYour profile…\n\n• A strong master’s degree in economics (or related field in quantitative social sciences), industrial engineering, computer science, operations research, or applied mathematics\n\n• Strong technical skills in areas such as microeconomics, game theory, causal inference, machine learning, or energy modeling\n\n• Passion for research and an interest in topics related to the PASU group’s core research areas\n\n• Fluency in English (French is not required)\n\nWe offer…\n\n• A fully funded, four-year position based at EPFL’s College of Management (in accordance with EPFL doctoral student conditions)\n\n• Excellent working conditions – more information can be found on our website ( Read about our employment conditions and employee benefits )\n\n• An exciting, innovative, and collaborative research environment\n\nHow to apply\n\nYour application should include:\n\n• Short cover letter (max. one page)\n\n• CV\n\n• Grade transcripts\n\n• A writing sample (e.g., master's thesis)\n\n• Contact details for three referees (at least two academic)\n\nTo be eligible, c andidates must also be admitted to the EDMT doctoral program, which requires a separate application . EDMT has two deadlines, January 15 and April 15, 2027. To apply: https://www.epfl.ch/education/phd/edmt-management-of-technology/edmt-how-to-apply/\n\nFor questions, please contact Ilona Klausener ( Ilona.klausener@epfl.ch ).\n\nInformations\n\nContract Start Date: 09/01/2027\n\nActivity Rate: 100.00\n\nContract Type: CDD\n\nReference: 2689",
       "descriptionByLocale": {
@@ -7368,16 +7367,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:37:24.826Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:37:24.826Z"
+      "firstSeenAt": "2026-12-18T23:37:24.826Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "phd-position-in-management-at-epfl-epfl-lausanne"
+        ],
+        "de": [
+          "phd-position-in-management-at-epfl-epfl-lausanne"
+        ],
+        "fr": [
+          "phd-position-in-management-at-epfl-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-edee2080ee53",
-      "slug": "knowledge-security-officer-epfl-lausanne",
+      "slug": "responsabile-della-sicurezza-delle-conoscenze-epfl-lausanne",
       "slugByLocale": {
         "en": "knowledge-security-officer-epfl-lausanne",
-        "it": "knowledge-security-officer-epfl-lausanne",
-        "de": "knowledge-security-officer-epfl-lausanne",
-        "fr": "knowledge-security-officer-epfl-lausanne"
+        "it": "responsabile-della-sicurezza-delle-conoscenze-epfl-lausanne",
+        "de": "beauftragte-r-fur-wissenssicherheit-epfl-lausanne",
+        "fr": "responsable-de-la-securite-des-connaissances-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7385,9 +7395,9 @@
       "title": "Knowledge Security Officer",
       "titleByLocale": {
         "en": "Knowledge Security Officer",
-        "it": "Knowledge Security Officer",
-        "de": "Knowledge Security Officer",
-        "fr": "Knowledge Security Officer"
+        "it": "Responsabile della sicurezza delle conoscenze",
+        "de": "Beauftragte/r für Wissenssicherheit",
+        "fr": "Responsable de la sécurité des connaissances"
       },
       "description": "Mission\n\nOpenness and international collaboration are fundamental to EPFL's excellence. In an increasingly complex geopolitical environment, protecting sensitive knowledge, research and technologies while preserving academic freedom has become a strategic institutional priority.\n\nAs Knowledge Security Officer , you will lead EPFL's Knowledge Security Network, strengthen institutional expertise and drive the development and the implementation of effective knowledge security practices. Working autonomously and closely with senior institutional leaders, faculty leadership and key partners across EPFL, you will combine strategic advice, institutional coordination and hands-on risk assessment to address complex and sensitive challenges.\n\nBased within International Affairs under the Presidency, with a functional attachment to the Vice President for Research, you will help ensure EPFL remains as open as possible and as secure as necessary.\n\nMain duties and responsibilities\n\n• Lead and further develop EPFL's Knowledge Security Network, strengthening institutional governance and ensuring the implementation of effective security measures.\n\n• Partner with faculties and vice-presidencies to identify knowledge security risks, assess geopolitical challenges and recommend appropriate mitigation measures.\n\n• Conduct and coordinate risk assessments and sensitive-case reviews, including individual applications, international collaborations and access to research infrastructure, in cooperation with relevant specialists and institutional committees.\n\n• Develop and implement practical knowledge security measures, integrating risk considerations into institutional processes, procedures and decision-making.\n\n• Strengthen institutional expertise and awareness through practical guidance, training and knowledge-sharing initiatives.\n\n• Represent EPFL as its focal point for knowledge security, engaging with Swiss authorities, peer institutions and relevant national and international networks.\n\n• Monitor regulatory, policy and geopolitical developments, translating emerging risks and national recommendations into actionable institutional measures.\n\nProfile\n\n• Relevant background in science and technology political science, law, security studies or a related field. A PhD or research experience in an international academic environment is an asset.\n\n• Substantial experience in knowledge security, risk assessment, compliance, geopolitical risk or related fields, with expertise in managing complex and sensitive matters.\n\n• Strong understanding of academic or scientific research environments, including international collaboration and risks related to sensitive technologies.\n\n• Proven ability to influence senior stakeholders, build trusted relationships and foster cross-functional collaboration at all levels.\n\n• Excellent analytical and advisory skills, with the ability to independently assess risks, handle sensitive cases and translate complex frameworks into practical measures.\n\n• High degree of autonomy, initiative and sound judgement, combined with a hands-on approach, diplomacy and integrity.\n\n• Excellent communication skills in English and French, both written and spoken, and a good understanding of German.\n\nWe offer\n\nAt EPFL, we believe that people achieve great results when they feel supported, respected and enabled to succeed. By joining our community, you will help shape the future of society through education, research and innovation.\n\nWe offer an inspiring, international and collaborative environment where your work has real impact and your ideas are valued. Combined with flexible ways of working and attractive employment conditions, we aim to create an environment where everyone can contribute, grow and make a difference.\n\nBeyond work, our campuses host a vibrant community and unique environment, enriched by initiatives promoting equality, inclusion, diversity, well-being and sustainability as well as an engaging program of cultural, sports and community activities throughout the year.\n\nRead about our employment conditions and employee benefits\n\nInformations\n\nContract Start Date : As soon as possible\n\nActivity Rate Min : 80.00\n\nActivity Rate Max : 100.00\n\nContract Type: CDI\n\nReference: 2691",
       "descriptionByLocale": {
@@ -7443,16 +7453,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:37:24.257Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:37:24.257Z"
+      "firstSeenAt": "2026-12-18T23:37:24.257Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "knowledge-security-officer-epfl-lausanne"
+        ],
+        "de": [
+          "knowledge-security-officer-epfl-lausanne"
+        ],
+        "fr": [
+          "knowledge-security-officer-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-46f2e53a7497",
-      "slug": "responsable-comptabilite-generale-epfl-lausanne",
+      "slug": "responsabile-della-contabilita-generale-epfl-lausanne",
       "slugByLocale": {
         "fr": "responsable-comptabilite-generale-epfl-lausanne",
-        "it": "responsable-comptabilite-generale-epfl-lausanne",
-        "en": "responsable-comptabilite-generale-epfl-lausanne",
-        "de": "responsable-comptabilite-generale-epfl-lausanne"
+        "it": "responsabile-della-contabilita-generale-epfl-lausanne",
+        "en": "general-accounting-manager-epfl-lausanne",
+        "de": "leiter-der-finanzbuchhaltung-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7460,9 +7481,9 @@
       "title": "Responsable comptabilité générale",
       "titleByLocale": {
         "fr": "Responsable comptabilité générale",
-        "it": "Responsable comptabilité générale",
-        "en": "Responsable comptabilité générale",
-        "de": "Responsable comptabilité générale"
+        "it": "Responsabile della contabilità generale",
+        "en": "General Accounting Manager",
+        "de": "Leiter der Finanzbuchhaltung"
       },
       "description": "Mission\n\nAu cœur de l'EPFL, l'une des deux écoles polytechniques fédérales suisses, la Vice-présidence pour les finances (VPF) garantit la fiabilité et la transparence de l'information financière d'une institution de plus de 6 000 collaboratrices et collaborateurs. Le Service de Comptabilité tient les comptes de l'école selon les normes IPSAS et produit les états financiers consolidés annuels. Il pilote aussi le système de contrôle interne et la relation avec les organes d'audit.\n\nRattaché·e au Responsable de la Comptabilité et du Contrôle interne, vous dirigez le groupe de comptabilité générale et répondez de la qualité des comptes de l'EPFL et du calendrier des clôtures.\n\nPrincipales tâches et responsabilités\n\n• Diriger le groupe de comptabilité générale : organiser, répartir et prioriser ses activités, et veiller au développement de ses compétences.\n\n• Garantir la qualité et le calendrier des clôtures mensuelles et annuelles, en planifiant et en communiquant les instructions de clôture.\n\n• Établir les comptes annuels de l'EPFL, participer à leur consolidation avec les entités contrôlées et les participations mises en équivalence et coordonner l’établissement du rapport financier consolidé.\n\n• Suivre les évolutions des normes IPSAS au sein des groupes de travail avec les experts du Conseil des EPF et ses équivalents dans les 5 autres institutions du Domaine des EPF, contribuer à la traduction en français du manuel de présentation des comptes, les traduire en instructions et en adaptations du plan comptable.\n\n• Être responsable de la mise à jour et de l'exécution des contrôles du système de contrôle interne.\n\n• Assurer l'interface avec les auditeurs et les unités académiques et administratives de l’école sur les sujets comptables.\n\n• Préparer et animer les séances d'information sur les clôtures et contribuer à la formation des responsables finance des 6 vice-présidences et des 6 facultés, et des gestionnaires des 700 unités de l’école.\n\n• Participer à la simplification, l’harmonisation et l’automatisation des tâches répétitives et des contrôles clés.\n\nProfil\n\nFormation\n\n• Master en finance, comptabilité ou économie d'entreprise (université, HEC ou HES), ou brevet fédéral de spécialiste en finance et comptabilité, ou titre jugé équivalent.\n\nExpérience\n\n• 3 à 5 ans d'expérience de l'audit, idéalement en audit externe, avec une bonne connaissance des méthodologies de révision et des attentes des réviseurs vis-à-vis de l'entité auditée.\n\n• 8 à 10 ans d'expérience en comptabilité générale et en consolidation, dans un environnement suisse ou international, au sein d'une administration ou d'un groupe, dont une expérience de management d'équipe. Les années d'audit peuvent être comptées dans ce total.\n\n• Expérience d'un ERP financier, idéalement SAP S/4, et d'un outil de consolidation (SAP Group Reporting apprécié).\n\nCompétences techniques\n\n• IPSAS et doctrine comptable : maîtrise approfondie des normes IPSAS (ou IFRS), veille normative et traduction des évolutions en instructions comptables, adaptations du plan comptable et du manuel comptable.\n\n• Consolidation : périmètre et méthodes, consolidation des entités contrôlées et validation des packages de reporting dans l'outil de consolidation.\n\n• Audit : pratique de la révision, idéalement acquise en cabinet Big 4.\n\n• Clôtures : instructions de clôture, pilotage du calendrier, rapprochements et contrôle de l'exactitude du bilan et du compte de résultat.\n\n• Environnement légal : volonté de développer sa connaissance du cadre légal et réglementaire applicable à l'EPFL (législation du domaine des EPF, règlement financier, exigences de révision) et de la TVA suisse.\n\n• SAP et systèmes financiers (ou autre ERP financier équivalent) : pratique du module FI/CO et d'un outil de consolidation, idéalement SAP Group Reporting.\n\n• Contrôle interne et procédures : surveillance de l'exécution des contrôles clés, définition, documentation et mise en œuvre des procédures du domaine, interaction avec la révision interne et externe.\n\n• Management : conduite d'équipe, organisation et priorisation des activités, continuité des opérations, développement des compétences et circulation de l'information.\n\n• Leadership et communication : animation de séances d'information sur les clôtures, formation de base des gestionnaires d'unité et des interlocuteurs financiers, communication claire avec les unités et les organes de révision.\n\n• Outils : excellente maîtrise d'Office, goût pour l'harmonisation, l’automatisation et l'usage raisonné de l'IA dans les processus comptables, dans le respect des principes de l'EPFL.\n\nLangues\n\n• Français courant, langue de travail\n\n• Allemand courant, pour les échanges avec les autres entités du Domaine des EPF et le Conseil des EPF.\n\n• Anglais, pour les échanges avec les partenaires internes et externes\n\nQualités personnelles et relationnelles\n\n• Leadership et sens du développement des équipes, pour fédérer, déléguer et faire grandir ses collaborateurs.\n\n• Rigueur, sens des responsabilités et intégrité, dans un cadre de contrôle exigeant.\n\n• Capacité d'analyse et de synthèse, pour présenter des enjeux financiers complexes à des non-financiers.\n\n• Aisance relationnelle et diplomatie pour travailler avec les facultés, les services centraux, les entités consolidées et les auditeurs.\n\n• Goût du changement et capacité à conduire une équipe dans une démarche d'amélioration continue.\n\n• Autonomie, sens des priorités et résistance à la pression lors des périodes de clôture.\n\nNous offrons\n\nÀ l'EPFL, nous avons la conviction que chacun et chacune peut accomplir de grandes choses lorsqu'il ou elle évolue dans un environnement bienveillant, respectueux et propice à la réussite. En rejoignant notre institution, vous contribuerez à façonner l'avenir de la société grâce à l'éducation, la recherche et l'innovation.\n\nNous offrons un environnement de travail inspirant, international et collaboratif, où votre contribution a un impact concret et où vos idées sont valorisées. Grâce à un cadre de travail flexible et à des conditions d’emploi attractives, nous nous engageons à créer un environnement dans lequel chacun et chacune peut s’épanouir, développer son potentiel et faire la différence.\n\nAu-delà de votre activité professionnelle, nos campus accueillent une communauté dynamique dans un cadre unique, porté par de nombreuses initiatives en faveur de l’égalité, de l’inclusion, de la diversité, du bien-être et de la durabilité. Tout au long de l’année, un programme varié d’activités culturelles, sportives et communautaires vient également renforcer la vie du campus.\n\nDécouvrez nos conditions d’emploi et les avantages offerts à nos collaboratrices et collaborateurs.\n\nInformations\n\nDate d'entrée en fonction : 01/04/2027\n\nTaux d'occupation : 100,00\n\nType de contrat : CDI\n\nDurée :\n\nRéférence : 2655",
       "descriptionByLocale": {
@@ -7518,16 +7539,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:37:23.703Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:37:23.703Z"
+      "firstSeenAt": "2026-12-18T23:37:23.703Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-comptabilite-generale-epfl-lausanne"
+        ],
+        "en": [
+          "responsable-comptabilite-generale-epfl-lausanne"
+        ],
+        "de": [
+          "responsable-comptabilite-generale-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-823d3d9d2e6b",
-      "slug": "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne",
+      "slug": "consulente-pedagogico-per-l-accreditamento-dei-programmi-epfl-lausanne",
       "slugByLocale": {
         "fr": "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne",
-        "it": "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne",
-        "en": "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne",
-        "de": "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne"
+        "it": "consulente-pedagogico-per-l-accreditamento-dei-programmi-epfl-lausanne",
+        "en": "educational-adviser-for-programme-accreditation-epfl-lausanne",
+        "de": "padagogischer-berater-padagogische-beraterin-fur-die-akkreditierung-von-studiengangen-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7535,9 +7567,9 @@
       "title": "Conseiller.ère pédagogique pour l'accréditation des programmes",
       "titleByLocale": {
         "fr": "Conseiller.ère pédagogique pour l'accréditation des programmes",
-        "it": "Conseiller.ère pédagogique pour l'accréditation des programmes",
-        "en": "Conseiller.ère pédagogique pour l'accréditation des programmes",
-        "de": "Conseiller.ère pédagogique pour l'accréditation des programmes"
+        "it": "Consulente pedagogico per l'accreditamento dei programmi",
+        "en": "Educational Adviser for Programme Accreditation",
+        "de": "Pädagogischer Berater/Pädagogische Beraterin für die Akkreditierung von Studiengängen"
       },
       "description": "Mission\n\nNous recrutons une personne pour soutenir les programmes d’enseignement dans la préparation de la documentation nécessaire à l’évaluation externe de nos systèmes qualité (AAQ, à l’horizon 2028) ainsi qu’à l’accréditation des diplômes d’ingénieur (vers 2029).\n\nCe poste consistera à mettre en place des structures (notamment des modèles et des flux de travail) permettant aux unités d’enseignement et au corps enseignant de contribuer efficacement grâce à leur expertise, en allégeant les tâches administratives et en renforçant leur appropriation du processus d’accréditation par le biais de processus clairs. Il est essentiel que ce soutien favorise la cohérence et l’exactitude des informations présentées, tout en garantissant que les rapports reposent sur des données probantes et répondent aux attentes de l’organisme d’accréditation. Dans le cadre de l’initiative \"s'EPanouir-FLourish\" et des révisions des programmes d’études qui y sont associées, nous traversons une période propice à une analyse des données éclairée par la pédagogie dans l’enseignement supérieur.\n\nPrincipales tâches et responsabilités\n\n• Contribuer à l’élaboration du calendrier (disponibilité des modèles, livrables intermédiaires, boucles de rétroaction et remises finales) et à sa communication aux sections, en concertation avec la déléguée à la qualité.\n\n• Préparer des documents destinés aux sections ainsi que des ateliers portant sur la préparation du dossier d’accréditation et sur la compréhension des normes d’accréditation.\n\n• Élaborer des modèles détaillés pour les nombreux documents qui composent les rapports d’auto-évaluation (critères d’accréditation, référentiel métier, matrice de correspondance cours-compétences, rapport d’évaluation du programme, etc.).\n\n• Coordonner et soutenir les activités (ateliers, consultations individuelles, etc.) menées par l’équipe CAPE, afin d’assurer un accompagnement cohérent dans l’élaboration des documents constituant les rapports d’auto-évaluation.\n\n• Apporter un soutien lors de la visite sur site et assurer le suivi post-visite, notamment en répondant aux observations formulées par les experts externes.\n\n• Collaborer avec la déléguée à la qualité et les parties prenantes impliquées dans la qualité de l’enseignement (commissions d’assurance qualité, groupes d’enseignants, groupes d’étudiants, etc.) afin de favoriser la cohérence et l’appropriation de la démarche par tous les acteurs concernés.\n\nCe poste est rattaché au Centre d’appui à l’enseignement (CAPE) et implique de travailler en étroite collaboration avec l’équipe pédagogique.\n\nProfil\n\n• Master ou doctorat en ingénierie, sciences, sciences de l’éducation, management ou autre domaine pertinent pour la fonction\n\n• Expérience en collecte et analyse de données, ainsi qu’en rédaction de rapports, et capacité à structurer des démarches complexes, à concevoir des processus et des outils méthodologiques et à accompagner leur mise en œuvre\n\n• Expérience dans l’enseignement supérieur (dans le contexte STEM, un atout important)\n\n• Expérience en gestion de projets complexes impliquant de multiples parties prenantes, notamment en matière de planification, de coordination et de suivi des livrables\n\n• Expérience en gestion de programmes de formation, en conseil pédagogique ou en accompagnement d’équipes, un atout\n\n• Expérience dans les démarches d’assurance qualité, d’évaluation ou d’accréditation de programmes de formation, un atout\n\n• Excellentes compétences relationnelles et organisationnelles, capacité à travailler de manière autonome et à coordonner des acteurs sans lien hiérarchique\n\n• Maîtrise du français et de l’anglais (niveau C1 minimum), à l’oral comme à l’écrit\n\nNous offrons\n\nL’opportunité de contribuer à une initiative majeure de transformation institutionnelle à l’EPFL\n\nUn environnement de travail dynamique et collaboratif à l’interface entre éducation, innovation et stratégie\n\nUn environnement stimulant, international et multidisciplinaire\n\nÀ l'EPFL, nous avons la conviction que chacun et chacune peut accomplir de grandes choses lorsqu'il ou elle évolue dans un environnement bienveillant, respectueux et propice à la réussite. En rejoignant notre institution, vous contribuerez à façonner l'avenir de la société grâce à l'éducation, la recherche et l'innovation.\n\nNous offrons un environnement de travail inspirant, international et collaboratif, où votre contribution a un impact concret et où vos idées sont valorisées. Grâce à un cadre de travail flexible et à des conditions d’emploi attractives, nous nous engageons à créer un environnement dans lequel chacun et chacune peut s’épanouir, développer son potentiel et faire la différence.\n\nAu-delà de votre activité professionnelle, nos campus accueillent une communauté dynamique dans un cadre unique, porté par de nombreuses initiatives en faveur de l’égalité, de l’inclusion, de la diversité, du bien-être et de la durabilité. Tout au long de l’année, un programme varié d’activités culturelles, sportives et communautaires vient également renforcer la vie du campus.\n\nDécouvrez nos conditions d’emploi et les avantages offerts à nos collaboratrices et collaborateurs.\n\nInformations\n\nDate de début : mars 2027 ou dès que possible\nType de contrat : CDD d’un an, renouvelable\nTaux d’activité : 80 %\nDélai de candidature : 11 janvier\n\nContact : roland.tormey@epfl.ch\n\nRemarque :\n\nSeules les candidatures soumises via le site de l’EPFL ou celui de notre partenaire Jobup seront prises en considération. Les dossiers transmis par des agences sans mandat ne seront pas retenus.\n\nLe CAPE s'engage à l'équité et à l'inclusion, notamment en cherchant à accroître la diversité parmi les membres de l'équipe. Nous accueillons les candidatures de toutes les personnes dûment qualifiées.",
       "descriptionByLocale": {
@@ -7593,7 +7625,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:37:23.097Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:37:23.097Z"
+      "firstSeenAt": "2026-12-18T23:37:23.097Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne"
+        ],
+        "en": [
+          "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne"
+        ],
+        "de": [
+          "conseiller-ere-pedagogique-pour-l-accreditation-des-programmes-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-3bb80ef33135",

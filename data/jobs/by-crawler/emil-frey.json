@@ -6808,7 +6808,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:25:51.789Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -7080,12 +7079,12 @@
     },
     {
       "id": "emil-frey-18f2dcf15ae3",
-      "slug": "automobil-mechatroniker-in-emil-frey-kriens",
+      "slug": "meccatronico-emil-frey-kriens",
       "slugByLocale": {
         "de": "automobil-mechatroniker-in-emil-frey-kriens",
-        "it": "automobil-mechatroniker-in-emil-frey-kriens",
-        "en": "automobil-mechatroniker-in-emil-frey-kriens",
-        "fr": "automobil-mechatroniker-in-emil-frey-kriens"
+        "it": "meccatronico-emil-frey-kriens",
+        "en": "efz-as-automotive-mechatronics-technician-emil-frey-kriens",
+        "fr": "mecanicien-mecanicienne-automobile-mecatronicien-mecatronicienne-emil-frey-kriens"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7093,9 +7092,9 @@
       "title": "Automobil-Mechatroniker/-in",
       "titleByLocale": {
         "de": "Automobil-Mechatroniker/-in",
-        "it": "Automobil-Mechatroniker/-in",
-        "en": "Automobil-Mechatroniker/-in",
-        "fr": "Automobil-Mechatroniker/-in"
+        "it": "Meccatronico",
+        "en": "EFZ as automotive mechatronics technician",
+        "fr": "Mécanicien/mécanicienne automobile mécatronicien/mécatronicienne"
       },
       "description": "Was Du über uns wissen solltest Die Emil Frey Gruppe ist nicht nur ein Schweizer Familienunternehmen mit über 100 Jahren Erfahrung, sondern auch eine der führenden Firmen der Automobilbranche. Qualität, Tradition, Innovation und Kundenorientierung sind die tragenden Pfeiler des Unternehmens. Dabei liegt der Fokus der Aktivitäten auf dem Import von Automarken, dem Betrieb von Garagen, der Logistik von Ersatz- und Zubehörteilen sowie der Erbringung von Finanzdienstleistungen. Die Emil Frey AG Kriens ist offizieller Verkaufs- und Servicepartner der Marken Kia und Opel und verfügt daneben über eine Carrosserie. Deine Aufgaben\n• Allgemeine Service- und Reparaturarbeiten an unseren Marken\n• Durchführung von Wartungsarbeiten gemäss Herstellervorgaben\n• Systematisches Durchführen von leichten Diagnosearbeiten\n• Unterstützung bei technischen Herausforderungen im Team\n• Sicherstellung von Qualität und Termintreue Dein Profil\n• Abgeschlossene Ausbildung als Automobilmechatroniker/-in EFZ\n• Erfahrung auf unseren Marken von Vorteil\n• Fachlich versiert und auf dem neusten Stand der Technik\n• Selbständige, zuverlässige und exakte Arbeitsweise\n• Teamfähig, lösungsorientiert und technikbegeistert\n• Führerausweis Kat. B Was wir Dir bieten Du findest bei uns eine neue Herausforderung mit spannenden Aufgaben und vielem mehr:\n• Zahlreiche Vergünstigungen (Neuwagen, Servicearbeiten und Ersatzteile, Fahrzeug- und Krankenversicherungen, Tankkarten, Hotels und vieles mehr)\n• Eine eigene, attraktive Pensionskasse als unabhängige Vorsorgeeinrichtung\n• Eine langfristige Unternehmensperspektive\n• Individuelle Weiterbildungs- und Entwicklungs-Möglichkeiten\n• Mindestens 25 Tage Ferien Wie Du uns kontaktieren kannst Priska Küttel, Regionale Personalverantwortliche, freut sich auf die vollständige Bewerbung (u.a. Lebenslauf, Arbeitszeugnisse, etc.) via des Links \"Jetzt bewerben!\". Aus Gründen der besseren Lesbarkeit wird auf die gleichzeitige Verwendung der Sprachformen männlich, weiblich und divers (m/w/d) verzichtet. Weibliche und anderweitige Geschlechteridentitäten werden dabei ausdrücklich mitgemeint. Diversität bedeutet für uns auch, dass Menschen in Teams zusammenarbeiten, die durch ihre Einzigartigkeit und Unterschiedlichkeit die bestmöglichen Ergebnisse erzielen. Wir sind davon überzeugt, dass eine vielfältige Belegschaft, sowie eine integrative Kultur es uns ermöglichen, unser volles Potenzial auszuschöpfen.\n• Allgemeine Service- und Reparaturarbeiten an unseren Marken\n• Durchführung von Wartungsarbeiten gemäss Herstellervorgaben\n• Systematisches Durchführen von leichten Diagnosearbeiten\n• Unterstützung bei technischen Herausforderungen im Team\n• Sicherstellung von Qualität und Termintreue\n• Abgeschlossene Ausbildung als Automobilmechatroniker/-in EFZ\n• Erfahrung auf unseren Marken von Vorteil\n• Fachlich versiert und auf dem neusten Stand der Technik\n• Selbständige, zuverlässige und exakte Arbeitsweise\n• Teamfähig, lösungsorientiert und technikbegeistert\n• Führerausweis Kat. B",
       "descriptionByLocale": {
@@ -7148,16 +7147,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:43:11.832Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:43:11.832Z"
+      "firstSeenAt": "2026-12-18T23:43:11.832Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automobil-mechatroniker-in-emil-frey-kriens"
+        ],
+        "en": [
+          "automobil-mechatroniker-in-emil-frey-kriens"
+        ],
+        "fr": [
+          "automobil-mechatroniker-in-emil-frey-kriens"
+        ]
+      }
     },
     {
       "id": "emil-frey-cb0d8c75554a",
-      "slug": "kundendienstberater-in-werkstatt-emil-frey-kriens",
+      "slug": "consulente-del-servizio-clienti-officina-emil-frey-kriens",
       "slugByLocale": {
         "de": "kundendienstberater-in-werkstatt-emil-frey-kriens",
-        "it": "kundendienstberater-in-werkstatt-emil-frey-kriens",
-        "en": "kundendienstberater-in-werkstatt-emil-frey-kriens",
-        "fr": "kundendienstberater-in-werkstatt-emil-frey-kriens"
+        "it": "consulente-del-servizio-clienti-officina-emil-frey-kriens",
+        "en": "workshop-customer-service-advisor-emil-frey-kriens",
+        "fr": "conseiller-conseillere-du-service-clientele-de-l-atelier-emil-frey-kriens"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7165,9 +7175,9 @@
       "title": "Kundendienstberater/-in Werkstatt",
       "titleByLocale": {
         "de": "Kundendienstberater/-in Werkstatt",
-        "it": "Kundendienstberater/-in Werkstatt",
-        "en": "Kundendienstberater/-in Werkstatt",
-        "fr": "Kundendienstberater/-in Werkstatt"
+        "it": "Consulente del servizio clienti officina",
+        "en": "Workshop Customer Service Advisor",
+        "fr": "Conseiller/conseillère du service clientèle de l’atelier"
       },
       "description": "Was Du über uns wissen solltest Die Emil Frey Gruppe ist nicht nur ein Schweizer Familienunternehmen mit über 100 Jahren Erfahrung, sondern auch eine der führenden Firmen der Automobilbranche. Qualität, Tradition, Innovation und Kundenorientierung sind die tragenden Pfeiler des Unternehmens. Dabei liegt der Fokus der Aktivitäten auf dem Import von Automarken, dem Betrieb von Garagen, der Logistik von Ersatz- und Zubehörteilen sowie der Erbringung von Finanzdienstleistungen. Die Emil Frey AG Kriens ist offizieller Verkaufs- und Servicepartner der Marken Kia und Opel und verfügt daneben über eine Carrosserie. Deine Aufgaben\n• Erste Ansprechperson für unsere Kundinnen und Kunden im Servicebereich\n• Entgegennahme von Reparatur- und Serviceaufträgen\n• Kompetente Beratung zu Service- und Reparaturleistungen\n• Erstellung von Kostenvoranschlägen und Rechnungen\n• Koordination und Terminplanung zwischen Kunden und Werkstatt\n• Sicherstellung eines reibungslosen Ablaufs im Tagesgeschäft\n• Pflege der Kundenbeziehungen und aktive Kundenbetreuung Dein Profil\n• Abgeschlossene technische Ausbildung in der Automobilbranche (z. B. Mechatroniker/-in, Automobil Fachmann/-frau) oder im kaufmännischen Bereich mit Erfahrung in der Automobilbranche\n• Mehrjährige Erfahrung im Kundenkontakt, idealerweise in der Automobilbranche\n• Kommunikationsstark, organisiert und belastbar\n• Hohe Dienstleistungs- und Kundenorientierung\n• Gute IT-Anwenderkenntnisse\n• Führerausweis Kat. B\n• Was wir Dir bieten Du findest bei uns eine neue Herausforderung mit spannenden Aufgaben und vielem mehr:\n• Zahlreiche Vergünstigungen (Neuwagen, Servicearbeiten und Ersatzteile, Fahrzeug- und Krankenversicherungen, Tankkarten, Hotels und vieles mehr)\n• Eine eigene, attraktive Pensionskasse als unabhängige Vorsorgeeinrichtung\n• Eine langfristige Unternehmensperspektive\n• Individuelle Weiterbildungs- und Entwicklungs-Möglichkeiten\n• Mindestens 25 Tage Ferien Wie Du uns kontaktieren kannst Priska Küttel, Regionale Personalverantwortliche, freut sich auf die vollständige Bewerbung (u.a. Lebenslauf, Arbeitszeugnisse, etc.) via des Links \"Jetzt bewerben!\". Aus Gründen der besseren Lesbarkeit wird auf die gleichzeitige Verwendung der Sprachformen männlich, weiblich und divers (m/w/d) verzichtet. Weibliche und anderweitige Geschlechteridentitäten werden dabei ausdrücklich mitgemeint. Diversität bedeutet für uns auch, dass Menschen in Teams zusammenarbeiten, die durch ihre Einzigartigkeit und Unterschiedlichkeit die bestmöglichen Ergebnisse erzielen. Wir sind davon überzeugt, dass eine vielfältige Belegschaft, sowie eine integrative Kultur es uns ermöglichen, unser volles Potenzial auszuschöpfen.\n• Erste Ansprechperson für unsere Kundinnen und Kunden im Servicebereich\n• Entgegennahme von Reparatur- und Serviceaufträgen\n• Kompetente Beratung zu Service- und Reparaturleistungen\n• Erstellung von Kostenvoranschlägen und Rechnungen\n• Koordination und Terminplanung zwischen Kunden und Werkstatt\n• Sicherstellung eines reibungslosen Ablaufs im Tagesgeschäft\n• Pflege der Kundenbeziehungen und aktive Kundenbetreuung\n• Abgeschlossene technische Ausbildung in der Automobilbranche (z. B. Mechatroniker/-in, Automobil Fachmann/-frau) oder im kaufmännischen Bereich mit Erfahrung in der Automobilbranche\n• Mehrjährige Erfahrung im Kundenkontakt, idealerweise in der Automobilbranche\n• Kommunikationsstark, organisiert und belastbar\n• Hohe Dienstleistungs- und Kundenorientierung\n• Gute IT-Anwenderkenntnisse\n• Führerausweis Kat. B •",
       "descriptionByLocale": {
@@ -7220,16 +7230,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:43:11.824Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:43:11.824Z"
+      "firstSeenAt": "2026-12-18T23:43:11.824Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundendienstberater-in-werkstatt-emil-frey-kriens"
+        ],
+        "en": [
+          "kundendienstberater-in-werkstatt-emil-frey-kriens"
+        ],
+        "fr": [
+          "kundendienstberater-in-werkstatt-emil-frey-kriens"
+        ]
+      }
     },
     {
       "id": "emil-frey-fb3ad96004ea",
       "slug": "disponente-emil-frey-pambio-noranco",
       "slugByLocale": {
         "it": "disponente-emil-frey-pambio-noranco",
-        "en": "disponente-emil-frey-pambio-noranco",
-        "de": "disponente-emil-frey-pambio-noranco",
-        "fr": "disponente-emil-frey-pambio-noranco"
+        "en": "settlor-emil-frey-pambio-noranco",
+        "de": "disponent-emil-frey-pambio-noranco",
+        "fr": "disposant-emil-frey-pambio-noranco"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7237,9 +7258,9 @@
       "title": "Disponente",
       "titleByLocale": {
         "it": "Disponente",
-        "en": "Disponente",
-        "de": "Disponente",
-        "fr": "Disponente"
+        "en": "Settlor",
+        "de": "Disponent",
+        "fr": "Disposant"
       },
       "description": "Cosa c'è da sapere su di noi Il Gruppo Emil Frey non è solo un’azienda svizzera a conduzione familiare con oltre 100 anni di esperienza, ma anche una delle aziende leader nell’industria automobilistica. Qualità, tradizione, innovazione e attenzione nei confronti del cliente costituiscono le pietre miliari dell’azienda. Le sue attività si concentrano sull’importazione di marchi veicoli proveniente da tutto il mundo, sulla gestione di officine, sulla logistica di ricambi e accessori e sulla fornitura di servizi finanziari. L' Emil Frey SA Noranco è concessionario ufficiale della vendita e dei servizi dei marchi Toyota, Lexus, Kia, Suzuki, Volvo, Jaguar e Land Rover e dispone di un magazzino pezzi di ricambi e di una carrozzeria. I suoi incarichi\n• Registrazione e gestione dei veicoli nuovi e d’occasione nel sistema gestionale aziendale, dall’ordine alla consegna.\n• Ricezione, verifica e gestione dei contratti di vendita, delle fatture e della relativa documentazione.\n• Preparazione e gestione delle pratiche di immatricolazione e coordinamento amministrativo delle consegne.\n• Coordinamento operativo del team e organizzazione delle attività quotidiane.\n• Supervisione e ottimizzazione dei processi amministrativi e operativi.\n• Gestione e aggiornamento dei dati sulle piattaforme digitali.\n• Collaborazione con i reparti vendita, officina e amministrazione, nonché con importatori e partner esterni. Il suo profilo\n• Formazione commerciale ed esperienza nel settore automobilistico, preferibilmente nella disposizione dei veicoli.\n• Esperienza nella gestione di collaboratori oppure motivazione ad assumere un ruolo di coordinamento.\n• Ottima conoscenza dell’italiano e buona conoscenza di almeno una seconda lingua nazionale (tedesco o francese), livello B1.\n• Ottime capacità organizzative, precisione, autonomia e rispetto delle scadenze.\n• Spiccato spirito di squadra e capacità di motivare e supportare i colleghi.\n• Buone competenze informatiche e forte affinità con gli strumenti digitali.\n• Senso di responsabilità, flessibilità e orientamento alle soluzioni.\n• Disponibilità a svolgere sia attività di coordinamento sia compiti operativi. Cosa offriamo Vi offriamo una nuova sfida con compiti entusiasmanti e molto altro ancora:\n• Numerosi vantaggi (auto nuove, manutenzione e pezzi di ricambio per la vostra automobile, assicurazione auto e sanitaria, carte carburante, hotel e molto altro)\n• Il nostro attraente fondo pensione come istituto di previdenza indipendente\n• Una prospettiva aziendale a lungo termine\n• Opportunità di formazione e sviluppo individuale\n• Almeno 25 giorni di vacanze Come contattarci L'ufficio del personale attende di ricevere la vostra candidatura completa (comprensiva di CV, referenze, ecc.) attraverso il link \"Candidarsi ora !\". Per ragioni di migliore leggibilità, si rinuncia all'uso delle forme di linguaggio maschile, femminile e diverso (m/f/d). Le donne e le altre identità di genere sono esplicitamente incluse. Per noi diversità significa che le persone che lavorano insieme in un team ottengono i migliori risultati possibili grazie alla loro unicità e alle loro differenze. Crediamo che la diversità del personale e la cultura inclusiva ci permettano di raggiungere il nostro pieno potenziale.\n• Registrazione e gestione dei veicoli nuovi e d’occasione nel sistema gestionale aziendale, dall’ordine alla consegna.\n• Ricezione, verifica e gestione dei contratti di vendita, delle fatture e della relativa documentazione.\n• Preparazione e gestione delle pratiche di immatricolazione e coordinamento amministrativo delle consegne.\n• Coordinamento operativo del team e organizzazione delle attività quotidiane.\n• Supervisione e ottimizzazione dei processi amministrativi e operativi.\n• Gestione e aggiornamento dei dati sulle piattaforme digitali.\n• Collaborazione con i reparti vendita, officina e amministrazione, nonché con importatori e partner esterni.\n• Formazione commerciale ed esperienza nel settore automobilistico, preferibilmente nella disposizione dei veicoli.\n• Esperienza nella gestione di collaboratori oppure motivazione ad assumere un ruolo di coordinamento.\n• Ottima conoscenza dell’italiano e buona conoscenza di almeno una seconda lingua nazionale (tedesco o francese), livello B1.\n• Ottime capacità organizzative, precisione, autonomia e rispetto delle scadenze.\n• Spiccato spirito di squadra e capacità di motivare e supportare i colleghi.\n• Buone competenze informatiche e forte affinità con gli strumenti digitali.\n• Senso di responsabilità, flessibilità e orientamento alle soluzioni.\n• Disponibilità a svolgere sia attività di coordinamento sia compiti operativi.",
       "descriptionByLocale": {
@@ -7292,7 +7313,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:43:11.818Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:43:11.818Z"
+      "firstSeenAt": "2026-12-18T23:43:11.818Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "disponente-emil-frey-pambio-noranco"
+        ],
+        "de": [
+          "disponente-emil-frey-pambio-noranco"
+        ],
+        "fr": [
+          "disponente-emil-frey-pambio-noranco"
+        ]
+      }
     },
     {
       "id": "emil-frey-557a472fb5ec",

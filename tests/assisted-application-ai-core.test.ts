@@ -378,7 +378,7 @@ describe('application channel', () => {
     const jobId = `seco-jobroom-${id}`;
     const jobUrl = `https://www.job-room.ch/job-search/${id}`;
     const draft = {
-      job: { postingUrl: jobUrl, applyUrl: jobUrl },
+      job: { postingUrl: jobUrl, applyUrl: jobUrl, jobRoomAdvertisementIdentityStatus: 'verified', jobRoomAdvertisementId: id },
       channel: { type: 'employer_site', label: 'Sito del datore', applyUrl: jobUrl, email: '', host: 'www.job-room.ch', requiresAccount: false },
       applicationEmail: { to: '', subject: 'Candidatura', body: 'Test' },
     };
@@ -387,6 +387,8 @@ describe('application channel', () => {
         source: 'job_detail',
         postingUrl: jobUrl,
         applyUrl: 'mailto:info@acme.example',
+        jobRoomAdvertisementIdentityStatus: 'verified',
+        jobRoomAdvertisementId: id,
         jobRoomChannelResolved: true,
         text: 'Descrizione del ruolo.',
       }),
@@ -395,6 +397,7 @@ describe('application channel', () => {
     expect(refreshed.channel).toMatchObject({ type: 'email', email: 'info@acme.example', applyUrl: '' });
     expect(refreshed.applicationEmail.to).toBe('info@acme.example');
     expect(refreshed.job.applyUrl).toBe(jobUrl);
+    expect(refreshed.job).toMatchObject({ jobRoomAdvertisementIdentityStatus: 'verified', jobRoomAdvertisementId: id });
     expect(draft.channel.type).toBe('employer_site');
   });
 
@@ -404,13 +407,17 @@ describe('application channel', () => {
     const jobUrl = `https://www.job-room.ch/job-search/${id}`;
     const externalUrl = 'https://team.jobs/de/jobs/789';
     const draft = {
-      job: { title: 'Operatrice sociosanitaria', postingUrl: jobUrl, applyUrl: jobUrl },
+      job: {
+        title: 'Operatrice sociosanitaria', postingUrl: jobUrl, applyUrl: jobUrl,
+        jobRoomAdvertisementIdentityStatus: 'verified', jobRoomAdvertisementId: id,
+      },
       channel: { type: 'employer_site', applyUrl: jobUrl },
       applicationEmail: { to: '' },
     };
     const refreshed = await refreshApplicationChannel(draft, { jobId, jobUrl }, {
       fetchPosting: async () => ({
         source: 'none', postingUrl: externalUrl, applyUrl: externalUrl,
+        jobRoomAdvertisementIdentityStatus: 'verified', jobRoomAdvertisementId: id,
         jobRoomChannelResolved: true, jobRoomApplyUrl: externalUrl, jobRoomExternalUrl: externalUrl,
         sourceTitle: 'Pflegefachfrau Gesundheit', sourceLang: 'de',
         titles: { de: 'Pflegefachfrau Gesundheit', it: 'Operatrice sociosanitaria' },
@@ -420,6 +427,8 @@ describe('application channel', () => {
     expect(refreshed.job).toMatchObject({
       sourceTitle: 'Pflegefachfrau Gesundheit',
       postingTitle: 'Pflegefachfrau Gesundheit',
+      jobRoomAdvertisementIdentityStatus: 'verified',
+      jobRoomAdvertisementId: id,
       sourceLang: 'de',
       titleByLocale: { de: 'Pflegefachfrau Gesundheit', it: 'Operatrice sociosanitaria' },
       jobRoomChannelResolved: true,
@@ -434,7 +443,7 @@ describe('application channel', () => {
     const id = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee';
     const jobUrl = `https://www.job-room.ch/job-search/${id}`;
     const draft = {
-      job: { postingUrl: jobUrl, applyUrl: jobUrl },
+      job: { postingUrl: jobUrl, applyUrl: jobUrl, jobRoomAdvertisementIdentityStatus: 'verified', jobRoomAdvertisementId: id },
       channel: { type: 'email', email: 'info@acme.example', applyUrl: '', requiresAccount: false },
       applicationEmail: { to: 'info@acme.example', subject: 'Candidatura', body: 'Test' },
     };
@@ -449,7 +458,7 @@ describe('application channel', () => {
     const id = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee';
     const jobUrl = `https://www.job-room.ch/job-search/${id}`;
     const draft = {
-      job: { postingUrl: jobUrl, applyUrl: jobUrl },
+      job: { postingUrl: jobUrl, applyUrl: jobUrl, jobRoomAdvertisementIdentityStatus: 'verified', jobRoomAdvertisementId: id },
       channel: { type: 'employer_site', applyUrl: jobUrl },
       applicationEmail: { to: '' },
     };
@@ -464,7 +473,10 @@ describe('application channel', () => {
     const id = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee';
     const jobUrl = `https://www.job-room.ch/job-search/${id}`;
     const draft = {
-      job: { postingUrl: jobUrl, applyUrl: 'https://acme.wd3.myworkdayjobs.com/acme/job/x/apply' },
+      job: {
+        postingUrl: jobUrl, applyUrl: 'https://acme.wd3.myworkdayjobs.com/acme/job/x/apply',
+        jobRoomAdvertisementIdentityStatus: 'verified', jobRoomAdvertisementId: id,
+      },
       channel: { type: 'workday', applyUrl: 'https://acme.wd3.myworkdayjobs.com/acme/job/x/apply', requiresAccount: true },
       applicationEmail: { to: '' },
     };
@@ -641,6 +653,96 @@ describe('Jobs2Web application route (ORIOR: employer page → SAP SuccessFactor
 });
 
 describe('job posting fetch', () => {
+  it.each([
+    ['job id only', (id: string) => ({ jobId: `seco-jobroom-${id}`, jobUrl: '' })],
+    ['canonical URL only', (id: string) => ({ jobId: '', jobUrl: `https://www.job-room.ch/job-search/${id}` })],
+    ['canonical URL with explicit default HTTPS port', (id: string) => ({ jobId: '', jobUrl: `https://www.job-room.ch:443/job-search/${id}` })],
+    ['official URL with an ordinary application-record id', (id: string) => ({
+      jobId: `hotel-record-${id.slice(0, 8)}`,
+      jobUrl: `https://www.job-room.ch/job-search/${id}`,
+    })],
+  ])('accepts one source-owned Job-Room identity from the %s', async (_source, orderForId) => {
+    const id = '11111111-2222-3333-4444-555555555555';
+    const calls: string[] = [];
+    const posting = await fetchJobPosting(orderForId(id), {
+      resolve: async () => [{ address: '93.184.216.34', family: 4 }],
+      fetchImpl: async (url: string) => {
+        calls.push(url);
+        return new Response('', { status: 404 });
+      },
+    });
+
+    expect(posting).toMatchObject({
+      jobRoomAdvertisementIdentityStatus: 'verified',
+      jobRoomAdvertisementId: id,
+      jobRoomChannelResolved: false,
+    });
+    expect(calls).toContain(`https://www.job-room.ch/jobadservice/api/jobAdvertisements/${id}`);
+  });
+
+  it.each([
+    ['URL only', (id: string) => ({ jobId: '', jobUrl: `https://www.job-room.ch:8443/job-search/${id}` })],
+    ['namespaced ID paired with that route', (id: string) => ({ jobId: `seco-jobroom-${id}`, jobUrl: `https://www.job-room.ch:8443/job-search/${id}` })],
+    ['fragment-bearing URL', (id: string) => ({ jobId: `seco-jobroom-${id}`, jobUrl: `https://www.work.swiss/job-search/${id}#details` })],
+  ])('keeps an unverified Job-Room source unknown for %s before fetching', async (_source, orderForId) => {
+    const id = '11111111-2222-3333-4444-555555555555';
+    const fetchImpl = vi.fn(async () => new Response('', { status: 404 }));
+    const posting = await fetchJobPosting(orderForId(id), { fetchImpl });
+
+    expect(posting).toMatchObject({
+      jobRoomAdvertisementIdentityStatus: 'unknown',
+      jobRoomChannelResolved: false,
+    });
+    expect(posting).not.toHaveProperty('jobRoomAdvertisementId');
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('does not coerce a malformed second identity field into an absent Job-Room key', async () => {
+    const id = '11111111-2222-3333-4444-555555555555';
+    const fetchImpl = vi.fn(async () => new Response('', { status: 404 }));
+    const posting = await fetchJobPosting({
+      jobId: { value: `seco-jobroom-${id}` },
+      jobUrl: `https://www.job-room.ch/job-search/${id}`,
+    }, { fetchImpl });
+
+    expect(posting).toMatchObject({ jobRoomAdvertisementIdentityStatus: 'unknown', jobRoomChannelResolved: false });
+    expect(posting).not.toHaveProperty('jobRoomAdvertisementId');
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['external URL', 'https://careers.example.test/jobs/selected'],
+    ['malformed URL', 'not a URL'],
+  ])('keeps a namespaced Job-Room ID unknown when paired with a %s', async (_source, jobUrl) => {
+    const id = '11111111-2222-3333-4444-555555555555';
+    const fetchImpl = vi.fn(async () => new Response('', { status: 404 }));
+    const posting = await fetchJobPosting({ jobId: `seco-jobroom-${id}`, jobUrl }, { fetchImpl });
+
+    expect(posting).toMatchObject({
+      jobRoomAdvertisementIdentityStatus: 'unknown',
+      jobRoomChannelResolved: false,
+    });
+    expect(posting).not.toHaveProperty('jobRoomAdvertisementId');
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('rejects conflicting Job-Room ids before fetching either advertisement', async () => {
+    const sourceId = '11111111-2222-3333-4444-555555555555';
+    const routeId = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
+    const fetchImpl = vi.fn(async () => new Response('', { status: 404 }));
+    const posting = await fetchJobPosting({
+      jobId: `seco-jobroom-${sourceId}`,
+      jobUrl: `https://www.job-room.ch/job-search/${routeId}`,
+    }, { fetchImpl });
+
+    expect(posting).toMatchObject({
+      jobRoomAdvertisementIdentityStatus: 'conflict',
+      jobRoomChannelResolved: false,
+    });
+    expect(posting).not.toHaveProperty('jobRoomAdvertisementId');
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
   it('rejects non-public targets before any request', async () => {
     expect(isFetchablePublicUrl('http://example.ch/job')).toBe(false);
     expect(isFetchablePublicUrl('https://169.254.169.254/computeMetadata')).toBe(false);
@@ -711,6 +813,8 @@ describe('job posting fetch', () => {
       source: 'job_detail',
       postingUrl: jobUrl,
       publishedPostingUrl: jobUrl,
+      jobRoomAdvertisementIdentityStatus: 'verified',
+      jobRoomAdvertisementId: id,
       applyUrl: 'mailto:info@acme.example',
       jobRoomChannelResolved: true,
     });

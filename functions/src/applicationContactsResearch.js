@@ -123,6 +123,7 @@ export async function researchContacts({
   try {
     const proposals = await search({
       company,
+      employerDomain,
       jobTitle: String(order?.jobTitle || '').slice(0, 200),
       location: String(order?.location || '').slice(0, 120),
       language: String(draft?.language || order?.locale || 'it'),

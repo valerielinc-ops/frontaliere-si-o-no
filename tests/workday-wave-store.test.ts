@@ -148,6 +148,12 @@ describe('prossima ondata (fonte unica: infra/crawler-runner/vm/schedule.json)',
     expect(SCHEDULE.startHourUtc).toBeLessThanOrEqual(endHour);
   });
 
+  it('provision.sh migra la VM solo se il tipo va aggiornato e lo stato è TERMINATED', () => {
+    const provision = fs.readFileSync(path.join(REPO_ROOT, 'infra/crawler-runner/vm/provision.sh'), 'utf8');
+    expect(provision).toMatch(/if \[\[ "\$machine_type" != e2-highmem-8 \]\]; then[\s\S]*?if \[\[ "\$status" != TERMINATED \]\]; then[\s\S]*?exit 1\s+fi\s+gcloud compute instances set-machine-type .*--machine-type=e2-highmem-8/);
+    expect(provision).not.toMatch(/gcloud compute instances stop\b/);
+  });
+
   it('il registro porta schedule.json nello sparse della famiglia', async () => {
     const { FAMILY_SPARSE } = await import('../scripts/residential/members.mjs');
     expect(FAMILY_SPARSE.workday).toContain('/infra/crawler-runner/vm/schedule.json');

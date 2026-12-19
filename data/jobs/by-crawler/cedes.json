@@ -98,11 +98,11 @@
     },
     {
       "id": "cedes-72b795707363",
-      "slug": "it-system-engineer-cedes-landquart",
+      "slug": "it-system-ingegnere-cedes-ag-landquart",
       "slugByLocale": {
         "en": "it-system-engineer-cedes-landquart",
-        "it": "it-system-engineer-cedes-landquart",
-        "de": "it-system-engineer-cedes-landquart",
+        "it": "it-system-ingegnere-cedes-ag-landquart",
+        "de": "it-system-ingenieur-cedes-ag-landquart",
         "fr": "it-system-engineer-cedes-landquart"
       },
       "company": "CEDES AG",
@@ -174,7 +174,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-19T01:41:14.598Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:41:14.598Z"
+      "firstSeenAt": "2026-12-19T01:41:14.598Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-system-engineer-cedes-landquart"
+        ],
+        "de": [
+          "it-system-engineer-cedes-landquart"
+        ]
+      }
     }
   ]
 }

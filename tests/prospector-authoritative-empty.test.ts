@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import { clearPoliteFetchStateForTests } from '../scripts/lib/prospector/polite-fetch.mjs';
@@ -73,6 +74,27 @@ function nextDataSpec() {
 
 describe('prospector source-backed empty listing contract', () => {
   beforeEach(() => clearPoliteFetchStateForTests());
+
+  it('recognizes the current Sintio JOIN tenant payload', async () => {
+    const sintioSpec = JSON.parse(readFileSync(
+      new URL('../data/prospector/crawlers/sintio-ch.json', import.meta.url),
+      'utf8',
+    ));
+    const html = `<script type="application/json" id="island-page-data">${JSON.stringify({
+      pageData: {
+        company: { domain: 'sintio' },
+        jobs: { items: [], pagination: { total: 0, pageCount: 0 } },
+      },
+      intl: { messages: { 'companyShow.noJobsSubTitle': EMPTY_MARKER } },
+    })}</script>`;
+
+    const rows = await runSpecInProduction(sintioSpec, runtime(html));
+    expect(isAuthoritativeEmptySnapshot(rows)).toBe(true);
+    expect(rowsWithFetchReceipt(rows).fetchReceipt).toMatchObject({
+      listingTerminalStatus: 200,
+      fetchOutcome: 'ok',
+    });
+  });
 
   it('stamps a zero only when the configured source marker is present', async () => {
     const rows = await runSpecInProduction(spec(), runtime());

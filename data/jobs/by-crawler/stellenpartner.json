@@ -12648,7 +12648,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-per-interventi-di-assistenza-e-riparazione-stellenpartner-ag-kussnacht-am-rigi-schwyz",
         "en": "polymechanic-for-service-and-repair-assignments-stellenpartner-ag-kussnacht-am-rigi-schwyz",
-        "de": "polymechaniker-in-fur-service-und-reparatureinsatze-kussnacht-am-rigi-schwyz",
+        "de": "polymechaniker-in-fur-service-und-reparatureinsatze-stellenpartner-ag-kussnacht-am-rigi",
         "fr": "polymecanicien-ne-pour-interventions-de-service-et-de-reparation-stellenpartner-ag-kussnacht-am-rigi-schwyz"
       },
       "company": "Stellenpartner AG",
@@ -12693,7 +12693,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-fur-service-und-reparatureinsatze-stellenpartner-ag-kussnacht-am-rigi"
+          "polymechaniker-in-fur-service-und-reparatureinsatze-kussnacht-am-rigi-schwyz"
         ],
         "it": [
           "polymechaniker-in-fur-service-und-reparatureinsatze-kussnacht-am-rigi-schwyz",
@@ -14466,8 +14466,8 @@
       "slugByLocale": {
         "de": "polymechaniker-in-montage-fur-maschinenbaugruppen-zurich-zurich-stellenpartner-ch",
         "it": "polymechaniker-in-montage-per-maschinenbaugruppen-stellenpartner-ag-zurich",
-        "en": "polymechaniker-in-montage-fur-maschinenbaugruppen-zurich-zurich-stellenpartner-ch",
-        "fr": "polymechaniker-in-montage-fur-maschinenbaugruppen-zurich-zurich-stellenpartner-ch"
+        "en": "polymechanic-assembly-of-machine-components-stellenpartner-ag-zurich-zurich",
+        "fr": "polymecanicien-ne-montage-de-sous-ensembles-mecaniques-stellenpartner-ag-zurich-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -14475,9 +14475,9 @@
       "title": "Polymechaniker/in - Montage für Maschinenbaugruppen",
       "titleByLocale": {
         "de": "Polymechaniker/in - Montage für Maschinenbaugruppen",
-        "it": "Polymechaniker/in - Montage per Maschinenbaugruppen",
-        "en": "Polymechaniker/in - Montage für Maschinenbaugruppen",
-        "fr": "Polymechaniker/in - Montage für Maschinenbaugruppen"
+        "it": "Meccanico/a di precisione - montaggio di gruppi per macchinari",
+        "en": "Polymechanic - Assembly of machine components",
+        "fr": "Polymécanicien/ne – montage de sous-ensembles mécaniques"
       },
       "description": "Du montierst Baugruppen nach Zeichnungen und Stücklisten eigenständig. Präzise Messungen und Prüfungen sorgen für saubere Resultate im Alltag. Im Auftrag unseres Kunden suchen wir eine/n\nTätigkeiten\n- Maschinenbaugruppen eigenständig nach Zeichnungen und Stücklisten montieren\n- Geometrische Messungen an Baugruppen vornehmen\n- Montierte Einheiten mechanisch in Betrieb setzen\n- Prüfabläufe ausführen und Resultate auswerten\n- Verbesserungen im KVP anregen und umsetzen\nAnforderungen\n- Lehrabschluss als Polymechaniker/in EFZ, Automatiker/in EFZ oder gleichwertige Qualifikation\n- Praxis in der Montage von Hydraulik- und Pneumatikkomponenten\n- Erfahrung im Zusammenbau nach Stücklisten und technischen Zeichnungen\n- Gute Kenntnisse in Microsoft Office\n- Gute mündliche und schriftliche Deutschkenntnisse\nAngebot\n- Möglichkeiten zur fachlichen Weiterentwicklung\n- Breit gefächerte Aufgaben mit viel Eigenverantwortung\n- Arbeitsort mit guter ÖV-Anbindung im Raum Zürich\n- Vergünstigtes Mitarbeiterrestaurant",
       "descriptionByLocale": {
@@ -14524,10 +14524,12 @@
           "polymechaniker-in-montage-fur-maschinenbaugruppen-zurich-zurich-stellenpartner-ch"
         ],
         "en": [
-          "polymechanic-assembly-of-machine-assemblies-stellenpartner-ag-zurich-zurich"
+          "polymechanic-assembly-of-machine-assemblies-stellenpartner-ag-zurich-zurich",
+          "polymechaniker-in-montage-fur-maschinenbaugruppen-zurich-zurich-stellenpartner-ch"
         ],
         "fr": [
-          "polymecanicien-polymecanicienne-montage-d-ensembles-mecaniques-stellenpartner-ag-zurich-zurich"
+          "polymecanicien-polymecanicienne-montage-d-ensembles-mecaniques-stellenpartner-ag-zurich-zurich",
+          "polymechaniker-in-montage-fur-maschinenbaugruppen-zurich-zurich-stellenpartner-ch"
         ]
       },
       "salaryMin": 73500,
@@ -37421,8 +37423,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-umbau-und-service-zug-zug-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-umbau-e-service-stellenpartner-ag-zug",
-        "en": "elektroinstallateur-in-fur-umbau-und-service-zug-zug-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-umbau-und-service-zug-zug-stellenpartner-ch"
+        "en": "electrical-installer-fur-umbau-und-service-stellenpartner-ag-zug-zug",
+        "fr": "installateur-trice-electricien-ne-fur-umbau-und-service-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -37469,6 +37471,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-umbau-und-service-zug-zug-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-umbau-und-service-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-umbau-und-service-zug-zug-stellenpartner-ch"
         ]
       },
@@ -38117,8 +38125,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-stark-und-schwachstrom-frauenfeld-thurgau-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-stark-e-schwachstrom-stellenpartner-ag-frauenfeld",
-        "en": "elektroinstallateur-in-fur-stark-und-schwachstrom-frauenfeld-thurgau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-stark-und-schwachstrom-frauenfeld-thurgau-stellenpartner-ch"
+        "en": "electrical-installer-for-high-and-low-voltage-systems-stellenpartner-ag-frauenfeld-thurgau",
+        "fr": "installateur-trice-electricien-ne-en-courant-fort-et-faible-stellenpartner-ag-frauenfeld-thurgau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -38126,9 +38134,9 @@
       "title": "Elektroinstallateur/in für Stark- und Schwachstrom",
       "titleByLocale": {
         "de": "Elektroinstallateur/in für Stark- und Schwachstrom",
-        "it": "Installatore/trice elettrico/a/in per Stark- e Schwachstrom",
-        "en": "Electrical Installer für Stark- und Schwachstrom",
-        "fr": "Installateur/trice électricien/ne für Stark- und Schwachstrom"
+        "it": "Installatore/trice elettrico/a per correnti forti e deboli",
+        "en": "Electrical Installer for High- and Low-Voltage Systems",
+        "fr": "Installateur/trice-électricien/ne en courant fort et faible"
       },
       "description": "Dein Fachwissen ist bei Installationen im Neu- und Umbau gefragt. Der Betrieb bietet dir abwechslungsreiche Service- und Unterhaltsarbeiten in einem professionellen Umfeld. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Stark- und Schwachstrominstallationen bei Privat- und Gewerbekunden\n- Neubau und Umbauten\n- Service- und Unterhaltsarbeiten\nAnforderungen\n- Grundbildung als Elektroinstallateur\n- Mehrjährige Berufserfahrung\n- Selbständige und exakte Arbeitsweise\n- Teamfähigkeit und Pünktlichkeit\n- Freude am Umgang mit anspruchsvollen Kunden\nAngebot\nIn einem professionellen und motivierten Umfeld bieten wir Ihnen eine interessante und abwechslungsreiche Herausforderung mit sehr interessantem Stundenlohn.",
       "descriptionByLocale": {
@@ -38173,10 +38181,12 @@
           "elektroinstallateur-in-fur-stark-und-schwachstrom-frauenfeld-thurgau-stellenpartner-ch"
         ],
         "en": [
-          "electrical-installer-fur-stark-und-schwachstrom-stellenpartner-ag-frauenfeld-thurgau"
+          "electrical-installer-fur-stark-und-schwachstrom-stellenpartner-ag-frauenfeld-thurgau",
+          "elektroinstallateur-in-fur-stark-und-schwachstrom-frauenfeld-thurgau-stellenpartner-ch"
         ],
         "fr": [
-          "installateur-trice-electricien-ne-fur-stark-und-schwachstrom-stellenpartner-ag-frauenfeld-thurgau"
+          "installateur-trice-electricien-ne-fur-stark-und-schwachstrom-stellenpartner-ag-frauenfeld-thurgau",
+          "elektroinstallateur-in-fur-stark-und-schwachstrom-frauenfeld-thurgau-stellenpartner-ch"
         ]
       },
       "salaryMin": 67000,
@@ -38555,8 +38565,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-sonnenschutzanlagen-zug-zug-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-sonnenschutzanlagen-stellenpartner-ag-zug",
-        "en": "elektroinstallateur-in-fur-sonnenschutzanlagen-zug-zug-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-sonnenschutzanlagen-zug-zug-stellenpartner-ch"
+        "en": "electrical-installer-fur-sonnenschutzanlagen-stellenpartner-ag-zug-zug",
+        "fr": "installateur-trice-electricien-ne-fur-sonnenschutzanlagen-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -38603,6 +38613,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-sonnenschutzanlagen-zug-zug-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-sonnenschutzanlagen-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-sonnenschutzanlagen-zug-zug-stellenpartner-ch"
         ]
       },
@@ -38803,8 +38819,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-serviceeinsatze-zurich-zurich-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-serviceeinsatze-stellenpartner-ag-zurich",
-        "en": "elektroinstallateur-in-fur-serviceeinsatze-zurich-zurich-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-serviceeinsatze-zurich-zurich-stellenpartner-ch"
+        "en": "electrical-installer-fur-serviceeinsatze-stellenpartner-ag-zurich-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-serviceeinsatze-stellenpartner-ag-zurich-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -38851,6 +38867,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-serviceeinsatze-zurich-zurich-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-serviceeinsatze-zurich-zurich-stellenpartner-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-serviceeinsatze-zurich-zurich-stellenpartner-ch"
         ]
       },
@@ -39477,8 +39499,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-sanierungen-hochdorf-luzern-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-service-e-sanierungen-stellenpartner-ag-hochdorf",
-        "en": "elektroinstallateur-in-fur-service-und-sanierungen-hochdorf-luzern-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-service-und-sanierungen-hochdorf-luzern-stellenpartner-ch"
+        "en": "electrical-installer-fur-service-und-sanierungen-stellenpartner-ag-hochdorf-luzern",
+        "fr": "installateur-trice-electricien-ne-fur-service-und-sanierungen-stellenpartner-ag-hochdorf-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -39525,6 +39547,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-service-und-sanierungen-hochdorf-luzern-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-sanierungen-hochdorf-luzern-stellenpartner-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-service-und-sanierungen-hochdorf-luzern-stellenpartner-ch"
         ]
       },
@@ -40837,8 +40865,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-industrie-und-gewerbe-aarau-aargau-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-industrie-e-gewerbe-stellenpartner-ag-aarau",
-        "en": "elektroinstallateur-in-fur-industrie-und-gewerbe-aarau-aargau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-industrie-und-gewerbe-aarau-aargau-stellenpartner-ch"
+        "en": "electrical-installer-fur-industrie-und-gewerbe-stellenpartner-ag-aarau-aargau",
+        "fr": "installateur-trice-electricien-ne-fur-industrie-und-gewerbe-stellenpartner-ag-aarau-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -40885,6 +40913,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-industrie-und-gewerbe-aarau-aargau-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-industrie-und-gewerbe-aarau-aargau-stellenpartner-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-industrie-und-gewerbe-aarau-aargau-stellenpartner-ch"
         ]
       },
@@ -40998,8 +41032,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-elektroarbeiten-zurich-zurich-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-elektroarbeiten-stellenpartner-ag-zurich",
-        "en": "elektroinstallateur-in-fur-elektroarbeiten-zurich-zurich-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-elektroarbeiten-zurich-zurich-stellenpartner-ch"
+        "en": "electrical-installer-fur-elektroarbeiten-stellenpartner-ag-zurich-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-elektroarbeiten-stellenpartner-ag-zurich-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -41047,6 +41081,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-elektroarbeiten-zurich-zurich-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-elektroarbeiten-zurich-zurich-stellenpartner-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-elektroarbeiten-zurich-zurich-stellenpartner-ch"
         ]
       },
       "previousSlugs": [
@@ -41078,8 +41118,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-baustelleninstallationen-luzern-luzern-stellenpartner-ch",
         "it": "installatore-trice-elettrico-a-in-per-baustelleninstallationen-stellenpartner-ag-luzern",
-        "en": "elektroinstallateur-in-fur-baustelleninstallationen-luzern-luzern-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-baustelleninstallationen-luzern-luzern-stellenpartner-ch"
+        "en": "electrical-installer-fur-baustelleninstallationen-stellenpartner-ag-luzern-luzern",
+        "fr": "installateur-trice-electricien-ne-fur-baustelleninstallationen-stellenpartner-ag-luzern-luzern"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -41126,6 +41166,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-baustelleninstallationen-luzern-luzern-stellenpartner-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-baustelleninstallationen-luzern-luzern-stellenpartner-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-baustelleninstallationen-luzern-luzern-stellenpartner-ch"
         ]
       },
@@ -48260,12 +48306,28 @@
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-montageleitung-im-metallbau-zofingen-aargau",
-          "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-direzione-dei-lavori-di-montaggio-nel-settore-delle"
+          "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-direzione-dei-lavori-di-montaggio-nel-settore-delle",
+          "anlagen-e-apparatebauer-in-per-montageleitung-im-metallbau-stellenpartner-ag-zofingen",
+          "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-direzione-dei-lavori-di-montaggio-nel-settore-delle-costruzioni-58e1d039b3"
+        ],
+        "en": [
+          "anlagen-und-apparatebauer-in-fur-montageleitung-im-metallbau-zofingen-aargau",
+          "plant-and-equipment-engineer-for-assembly-management-in-metal-construction-stellenpartner-ag-zofingen-aargau"
+        ],
+        "de": [
+          "anlagen-und-apparatebauer-in-fur-montageleitung-im-metallbau-stellenpartner-ag-zofingen"
+        ],
+        "fr": [
+          "anlagen-und-apparatebauer-in-fur-montageleitung-im-metallbau-zofingen-aargau"
         ]
       },
       "previousSlugs": [
         "anlagen-und-apparatebauer-in-fur-montageleitung-im-metallbau-zofingen-aargau",
-        "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-direzione-dei-lavori-di-montaggio-nel-settore-delle"
+        "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-direzione-dei-lavori-di-montaggio-nel-settore-delle",
+        "anlagen-e-apparatebauer-in-per-montageleitung-im-metallbau-stellenpartner-ag-zofingen",
+        "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-direzione-dei-lavori-di-montaggio-nel-settore-delle-costruzioni-58e1d039b3",
+        "plant-and-equipment-engineer-for-assembly-management-in-metal-construction-stellenpartner-ag-zofingen-aargau",
+        "anlagen-und-apparatebauer-in-fur-montageleitung-im-metallbau-stellenpartner-ag-zofingen"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -48932,12 +48994,28 @@
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-blechverarbeitung-baden-aargau-stellenpartner-ch",
-          "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden"
+          "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden",
+          "anlagen-e-apparatebauer-in-per-blechverarbeitung-stellenpartner-ag-baden",
+          "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden-aargau",
+          "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden-64f1cbd610"
+        ],
+        "en": [
+          "anlagen-und-apparatebauer-in-fur-blechverarbeitung-baden-aargau-stellenpartner-ch",
+          "plant-and-apparatus-builder-for-sheet-metal-processing-stellenpartner-ag-baden-aargau"
+        ],
+        "fr": [
+          "anlagen-und-apparatebauer-in-fur-blechverarbeitung-baden-aargau-stellenpartner-ch",
+          "constructeur-d-installations-et-d-appareils-pour-le-traitement-de-la-tole-stellenpartner-ag-baden-aargau"
         ]
       },
       "previousSlugs": [
         "anlagen-und-apparatebauer-in-fur-blechverarbeitung-baden-aargau-stellenpartner-ch",
-        "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden"
+        "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden",
+        "anlagen-e-apparatebauer-in-per-blechverarbeitung-stellenpartner-ag-baden",
+        "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden-aargau",
+        "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden-64f1cbd610",
+        "plant-and-apparatus-builder-for-sheet-metal-processing-stellenpartner-ag-baden-aargau",
+        "constructeur-d-installations-et-d-appareils-pour-le-traitement-de-la-tole-stellenpartner-ag-baden-aargau"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -51504,10 +51582,10 @@
     },
     {
       "id": "stellenpartner-b5c70d3c5204",
-      "slug": "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-direzione-dei-lavori-di-montaggio-nel-settore-delle-costruzioni-58e1d039b3",
+      "slug": "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-direzione-dei-lavori-di-montaggio-nel-settore-delle",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-fur-montageleitung-im-metallbau-stellenpartner-ag-zofingen",
-        "it": "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-direzione-dei-lavori-di-montaggio-nel-settore-delle-costruzioni-58e1d039b3",
+        "it": "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-direzione-dei-lavori-di-montaggio-nel-settore-delle",
         "en": "plant-and-equipment-engineer-for-assembly-management-in-metal-construction-stellenpartner-ag-zofingen-aargau",
         "fr": "constructeur-constructrice-d-installations-et-d-appareils-pour-la-direction-de-montage-dans-la-construction-metallique"
       },
@@ -51558,7 +51636,7 @@
         "it": [
           "anlagen-und-apparatebauer-in-fur-montageleitung-im-metallbau-zofingen-aargau",
           "anlagen-e-apparatebauer-in-per-montageleitung-im-metallbau-stellenpartner-ag-zofingen",
-          "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-direzione-dei-lavori-di-montaggio-nel-settore-delle"
+          "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-direzione-dei-lavori-di-montaggio-nel-settore-delle-costruzioni-58e1d039b3"
         ],
         "de": [
           "anlagen-und-apparatebauer-in-fur-montageleitung-im-metallbau-zofingen-aargau"
@@ -51573,7 +51651,7 @@
       "previousSlugs": [
         "anlagen-und-apparatebauer-in-fur-montageleitung-im-metallbau-zofingen-aargau",
         "anlagen-e-apparatebauer-in-per-montageleitung-im-metallbau-stellenpartner-ag-zofingen",
-        "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-direzione-dei-lavori-di-montaggio-nel-settore-delle"
+        "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-direzione-dei-lavori-di-montaggio-nel-settore-delle-costruzioni-58e1d039b3"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -51694,9 +51772,9 @@
     },
     {
       "id": "stellenpartner-f9a3ddf88e99",
-      "slug": "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden-64f1cbd610",
+      "slug": "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden",
       "slugByLocale": {
-        "it": "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden-64f1cbd610",
+        "it": "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden",
         "en": "plant-and-apparatus-builder-for-sheet-metal-processing-stellenpartner-ag-baden",
         "de": "anlagen-und-apparatebauer-in-fur-blechverarbeitung-baden-aargau-stellenpartner-ch",
         "fr": "constructeur-d-installations-et-d-appareils-pour-le-traitement-de-la-tole-stellenpartner-ag-baden"
@@ -51747,14 +51825,14 @@
         "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden-aargau",
         "plant-and-apparatus-builder-for-sheet-metal-processing-stellenpartner-ag-baden-aargau",
         "constructeur-d-installations-et-d-appareils-pour-le-traitement-de-la-tole-stellenpartner-ag-baden-aargau",
-        "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden"
+        "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden-64f1cbd610"
       ],
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-blechverarbeitung-baden-aargau-stellenpartner-ch",
           "anlagen-e-apparatebauer-in-per-blechverarbeitung-stellenpartner-ag-baden",
           "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden-aargau",
-          "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden"
+          "costruttore-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-baden-64f1cbd610"
         ],
         "en": [
           "anlagen-und-apparatebauer-in-fur-blechverarbeitung-baden-aargau-stellenpartner-ch",

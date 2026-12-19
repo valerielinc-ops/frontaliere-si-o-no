@@ -243,6 +243,22 @@ function persistentRequestKey(
   return generated;
 }
 
+async function loadAssistedApplicationAuth() {
+  const [{ getApp }, authModule] = await Promise.all([
+    import('@/services/firebase'),
+    import('firebase/auth'),
+  ]);
+  const auth = authModule.getAuth(await getApp());
+  return { auth, authModule };
+}
+
+/** Restore the existing session in idle. Anonymous sign-in stays in the checkout path. */
+export async function preloadAssistedApplicationAuth(): Promise<void> {
+  if (typeof window === 'undefined') return;
+  const { auth } = await loadAssistedApplicationAuth();
+  await auth.authStateReady?.();
+}
+
 /**
  * The upload rules need a Firebase owner. Prefer the existing account; when
  * the visitor is anonymous, use Firebase Anonymous Auth only for this funnel.
@@ -252,14 +268,10 @@ function persistentRequestKey(
 export async function ensureAssistedApplicationAuth(): Promise<any | null> {
   if (typeof window === 'undefined') return null;
 
-  const [{ getApp }, authModule] = await Promise.all([
-    import('@/services/firebase'),
-    import('firebase/auth'),
-  ]);
-  const auth = authModule.getAuth(await getApp());
+  const { auth, authModule } = await loadAssistedApplicationAuth();
   if (auth.currentUser) return auth.currentUser;
 
-  if (typeof auth.authStateReady === 'function') await auth.authStateReady();
+  await auth.authStateReady?.();
   if (auth.currentUser) return auth.currentUser;
 
   try {

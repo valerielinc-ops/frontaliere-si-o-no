@@ -3989,12 +3989,12 @@
     },
     {
       "id": "spital-maennedorf-56bdd5610d5a",
-      "slug": "business-analyst-50-70-m-w-d-spital-maennedorf-ch",
+      "slug": "business-analista-50-70-m-w-d-spital-mannedorf-mannedorf",
       "slugByLocale": {
         "de": "business-analyst-50-70-m-w-d-spital-maennedorf-ch",
-        "it": "business-analyst-50-70-m-w-d-spital-maennedorf-ch",
+        "it": "business-analista-50-70-m-w-d-spital-mannedorf-mannedorf",
         "en": "business-analyst-50-70-m-w-d-spital-maennedorf-ch",
-        "fr": "business-analyst-50-70-m-w-d-spital-maennedorf-ch"
+        "fr": "business-analyste-50-70-m-w-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
       "companyKey": "spital-maennedorf",
@@ -4075,7 +4075,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-19T01:05:02.352Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:05:02.352Z"
+      "firstSeenAt": "2026-12-19T01:05:02.352Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-analyst-50-70-m-w-d-spital-maennedorf-ch"
+        ],
+        "fr": [
+          "business-analyst-50-70-m-w-d-spital-maennedorf-ch"
+        ]
+      }
     }
   ]
 }

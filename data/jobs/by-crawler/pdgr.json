@@ -2045,7 +2045,7 @@
       "slugByLocale": {
         "it": "assistente-medico-psychiatrische-dienste-graubunden-chur",
         "en": "assistant-doctor-assistant-doctor-psychiatrische-dienste-graubunden-chur",
-        "de": "assistenzarztin-assistenzarzt-pdgr-ch",
+        "de": "assistenzarztin-assistenzarzt-psychiatrische-dienste-graubunden-chur",
         "fr": "assistant-medecin-assistant-medecin-psychiatrische-dienste-graubunden-chur"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -2095,7 +2095,7 @@
       "pensum": "80 - 100%",
       "previousSlugsByLocale": {
         "de": [
-          "assistenzarztin-assistenzarzt-psychiatrische-dienste-graubunden-chur"
+          "assistenzarztin-assistenzarzt-pdgr-ch"
         ],
         "it": [
           "assistenzarztin-assistenzarzt-pdgr-ch",
@@ -2151,7 +2151,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-pulizie-psychiatrische-dienste-graubunden-rothenbrunnen",
         "en": "cleaning-staff-member-psychiatrische-dienste-graubunden-rothenbrunnen",
-        "de": "mitarbeiter-in-raumpflege-pdgr-ch",
+        "de": "mitarbeiter-in-raumpflege-psychiatrische-dienste-graubunden-rothenbrunnen",
         "fr": "employe-e-d-entretien-psychiatrische-dienste-graubunden-rothenbrunnen"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -2200,7 +2200,7 @@
       "pensum": "40%",
       "previousSlugsByLocale": {
         "de": [
-          "mitarbeiter-in-raumpflege-psychiatrische-dienste-graubunden-rothenbrunnen"
+          "mitarbeiter-in-raumpflege-pdgr-ch"
         ],
         "it": [
           "mitarbeiter-in-raumpflege-pdgr-ch",
@@ -2825,7 +2825,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-pulizia-degli-ambienti-psychiatrische-dienste-graubunden-cazis",
         "en": "cleaning-staff-member-psychiatrische-dienste-graubunden-cazis",
-        "de": "mitarbeiter-in-raumpflege-pdgr-ch",
+        "de": "mitarbeiter-in-raumpflege-psychiatrische-dienste-graubunden-cazis",
         "fr": "employe-e-de-nettoyage-psychiatrische-dienste-graubunden-cazis"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -2874,7 +2874,7 @@
       "pensum": "80 - 100%",
       "previousSlugsByLocale": {
         "de": [
-          "mitarbeiter-in-raumpflege-psychiatrische-dienste-graubunden-cazis"
+          "mitarbeiter-in-raumpflege-pdgr-ch"
         ],
         "it": [
           "mitarbeiter-in-raumpflege-pdgr-ch-2",
@@ -3693,7 +3693,7 @@
       "slugByLocale": {
         "it": "responsabile-a-del-centro-residenziale-psychiatrische-dienste-graubunden-landquart",
         "en": "head-of-the-residential-centre-psychiatrische-dienste-graubunden-landquart",
-        "de": "leiter-in-heimzentrum-pdgr-ch",
+        "de": "leiter-in-heimzentrum-psychiatrische-dienste-graubunden-landquart",
         "fr": "responsable-e-du-centre-residentiel-psychiatrische-dienste-graubunden-landquart"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -3765,15 +3765,14 @@
       "pensum": "80 - 100%",
       "previousSlugsByLocale": {
         "de": [
-          "leiter-in-heimzentrum-psychiatrische-dienste-graubunden-landquart"
+          "leiter-in-heimzentrum-pdgr-ch"
         ],
         "it": [
           "leiter-in-heimzentrum-pdgr-ch"
         ]
       },
       "previousSlugs": [
-        "leiter-in-heimzentrum-pdgr-ch",
-        "leiter-in-heimzentrum-psychiatrische-dienste-graubunden-landquart"
+        "leiter-in-heimzentrum-pdgr-ch"
       ],
       "firstSeenAt": "2026-12-15T10:50:13.581Z",
       "salaryMin": 110500,
@@ -3890,12 +3889,12 @@
     },
     {
       "id": "pdgr-a40e90f5a071",
-      "slug": "fachpsychologe-in-pdgr-ch",
+      "slug": "psicologo-a-specialista-psychiatrische-dienste-graubunden-samedan",
       "slugByLocale": {
         "de": "fachpsychologe-in-pdgr-ch",
-        "it": "fachpsychologe-in-pdgr-ch",
-        "en": "fachpsychologe-in-pdgr-ch",
-        "fr": "fachpsychologe-in-pdgr-ch"
+        "it": "psicologo-a-specialista-psychiatrische-dienste-graubunden-samedan",
+        "en": "specialist-psychologist-psychiatrische-dienste-graubunden-samedan",
+        "fr": "psychologue-specialise-e-psychiatrische-dienste-graubunden-samedan"
       },
       "company": "Psychiatrische Dienste Graubünden",
       "companyKey": "pdgr",
@@ -3903,15 +3902,15 @@
       "title": "Fachpsychologe/-in",
       "titleByLocale": {
         "de": "Fachpsychologe/-in",
-        "it": "Fachpsychologe/-in",
-        "en": "Fachpsychologe/-in",
-        "fr": "Fachpsychologe/-in"
+        "it": "Psicologo/a specialista",
+        "en": "Specialist psychologist",
+        "fr": "Psychologue spécialisé(e)"
       },
       "description": "Ihre Umgebung:\nSie arbeiten am Psychiatrie-Zentrum Engadin/Südbünden am Standort Samedan in interdisziplinären Teams und gestalten die ambulante und teilstationäre psychiatrische Versorgung der Region aktiv mit. Dabei erwartet Sie ein kollegiales und wertschätzendes Arbeitsumfeld, das von einer engen Zusammenarbeit und einem regelmässigen fachlichen Austausch geprägt ist.\n\nIhre Aufgaben:\n- Sie übernehmen die Fallführung bei Ihren Patientinnen und Patienten mit ambulanter Psychotherapie, den dazugehörigen administrativen Aufgaben und sozialpsychiatrischer Vernetzung\n\n- Sie führen selbständig psychiatrische Diagnostik und testpsychologische Untersuchungen durch\n\n- Sie führen Gruppentherapien in der Allgemeinpsychiatrischen Tagesklinik durch\n\nUnser Anforderungsprofil:\n- Sie verfügen über ein abgeschlossenes Masterstudium in Psychologie\n\n- Sie haben die Psychotherapieausbildung mit eidg. Anerkennung abgeschlossen oder befinden sich in fortgeschrittener Ausbildung (Assistenzpsychologe/in)\n\n- Sie haben die Bereitschaft für interprofessionelle Zusammenarbeit\n\n- Sie sind motiviert und bereit Verantwortung zu übernehmen\n\n- Sie haben Interesse an einer spannenden und herausfordernden Aufgabe in einem innovativen Unternehmen\n\n- Neben sehr guten Deutschkenntnissen bringen Sie idealerweise auch gute Italienischkenntnisse mit\n\nWir bieten Ihnen:\n- Integration in ein erfahrenes interprofessionelles Team mit einer angenehmen und unterstützenden Arbeitsatmosphäre\n\n- Fortschrittliche Arbeitsbedingungen\n\n- Nutzen Sie unser internes Fort- und Weiterbildungsangebot – wir unterstützen auch Ihre externen Fortbildungsanliegen\n\n- Mit Teilzeitarbeitsmodellen, regelmässigen Arbeitszeiten und unbezahlten Urlauben eine optimale Work-Life-Balance",
       "descriptionByLocale": {
         "de": "Ihre Umgebung:\nSie arbeiten am Psychiatrie-Zentrum Engadin/Südbünden am Standort Samedan in interdisziplinären Teams und gestalten die ambulante und teilstationäre psychiatrische Versorgung der Region aktiv mit. Dabei erwartet Sie ein kollegiales und wertschätzendes Arbeitsumfeld, das von einer engen Zusammenarbeit und einem regelmässigen fachlichen Austausch geprägt ist.\n\nIhre Aufgaben:\n- Sie übernehmen die Fallführung bei Ihren Patientinnen und Patienten mit ambulanter Psychotherapie, den dazugehörigen administrativen Aufgaben und sozialpsychiatrischer Vernetzung\n\n- Sie führen selbständig psychiatrische Diagnostik und testpsychologische Untersuchungen durch\n\n- Sie führen Gruppentherapien in der Allgemeinpsychiatrischen Tagesklinik durch\n\nUnser Anforderungsprofil:\n- Sie verfügen über ein abgeschlossenes Masterstudium in Psychologie\n\n- Sie haben die Psychotherapieausbildung mit eidg. Anerkennung abgeschlossen oder befinden sich in fortgeschrittener Ausbildung (Assistenzpsychologe/in)\n\n- Sie haben die Bereitschaft für interprofessionelle Zusammenarbeit\n\n- Sie sind motiviert und bereit Verantwortung zu übernehmen\n\n- Sie haben Interesse an einer spannenden und herausfordernden Aufgabe in einem innovativen Unternehmen\n\n- Neben sehr guten Deutschkenntnissen bringen Sie idealerweise auch gute Italienischkenntnisse mit\n\nWir bieten Ihnen:\n- Integration in ein erfahrenes interprofessionelles Team mit einer angenehmen und unterstützenden Arbeitsatmosphäre\n\n- Fortschrittliche Arbeitsbedingungen\n\n- Nutzen Sie unser internes Fort- und Weiterbildungsangebot – wir unterstützen auch Ihre externen Fortbildungsanliegen\n\n- Mit Teilzeitarbeitsmodellen, regelmässigen Arbeitszeiten und unbezahlten Urlauben eine optimale Work-Life-Balance",
-        "it": "Ihre Umgebung:\nSie arbeiten am Psychiatrie-Zentrum Engadin/Südbünden am Standort Samedan in interdisziplinären Teams und gestalten die ambulante und teilstationäre psychiatrische Versorgung der Region aktiv mit. Dabei erwartet Sie ein kollegiales und wertschätzendes Arbeitsumfeld, das von einer engen Zusammenarbeit und einem regelmässigen fachlichen Austausch geprägt ist.\n\nIhre Aufgaben:\n- Sie übernehmen die Fallführung bei Ihren Patientinnen und Patienten mit ambulanter Psychotherapie, den dazugehörigen administrativen Aufgaben und sozialpsychiatrischer Vernetzung\n\n- Sie führen selbständig psychiatrische Diagnostik und testpsychologische Untersuchungen durch\n\n- Sie führen Gruppentherapien in der Allgemeinpsychiatrischen Tagesklinik durch\n\nUnser Anforderungsprofil:\n- Sie verfügen über ein abgeschlossenes Masterstudium in Psychologie\n\n- Sie haben die Psychotherapieausbildung mit eidg. Anerkennung abgeschlossen oder befinden sich in fortgeschrittener Ausbildung (Assistenzpsychologe/in)\n\n- Sie haben die Bereitschaft für interprofessionelle Zusammenarbeit\n\n- Sie sind motiviert und bereit Verantwortung zu übernehmen\n\n- Sie haben Interesse an einer spannenden und herausfordernden Aufgabe in einem innovativen Unternehmen\n\n- Neben sehr guten Deutschkenntnissen bringen Sie idealerweise auch gute Italienischkenntnisse mit\n\nWir bieten Ihnen:\n- Integration in ein erfahrenes interprofessionelles Team mit einer angenehmen und unterstützenden Arbeitsatmosphäre\n\n- Fortschrittliche Arbeitsbedingungen\n\n- Nutzen Sie unser internes Fort- und Weiterbildungsangebot – wir unterstützen auch Ihre externen Fortbildungsanliegen\n\n- Mit Teilzeitarbeitsmodellen, regelmässigen Arbeitszeiten und unbezahlten Urlauben eine optimale Work-Life-Balance",
-        "en": "Ihre Umgebung:\nSie arbeiten am Psychiatrie-Zentrum Engadin/Südbünden am Standort Samedan in interdisziplinären Teams und gestalten die ambulante und teilstationäre psychiatrische Versorgung der Region aktiv mit. Dabei erwartet Sie ein kollegiales und wertschätzendes Arbeitsumfeld, das von einer engen Zusammenarbeit und einem regelmässigen fachlichen Austausch geprägt ist.\n\nIhre Aufgaben:\n- Sie übernehmen die Fallführung bei Ihren Patientinnen und Patienten mit ambulanter Psychotherapie, den dazugehörigen administrativen Aufgaben und sozialpsychiatrischer Vernetzung\n\n- Sie führen selbständig psychiatrische Diagnostik und testpsychologische Untersuchungen durch\n\n- Sie führen Gruppentherapien in der Allgemeinpsychiatrischen Tagesklinik durch\n\nUnser Anforderungsprofil:\n- Sie verfügen über ein abgeschlossenes Masterstudium in Psychologie\n\n- Sie haben die Psychotherapieausbildung mit eidg. Anerkennung abgeschlossen oder befinden sich in fortgeschrittener Ausbildung (Assistenzpsychologe/in)\n\n- Sie haben die Bereitschaft für interprofessionelle Zusammenarbeit\n\n- Sie sind motiviert und bereit Verantwortung zu übernehmen\n\n- Sie haben Interesse an einer spannenden und herausfordernden Aufgabe in einem innovativen Unternehmen\n\n- Neben sehr guten Deutschkenntnissen bringen Sie idealerweise auch gute Italienischkenntnisse mit\n\nWir bieten Ihnen:\n- Integration in ein erfahrenes interprofessionelles Team mit einer angenehmen und unterstützenden Arbeitsatmosphäre\n\n- Fortschrittliche Arbeitsbedingungen\n\n- Nutzen Sie unser internes Fort- und Weiterbildungsangebot – wir unterstützen auch Ihre externen Fortbildungsanliegen\n\n- Mit Teilzeitarbeitsmodellen, regelmässigen Arbeitszeiten und unbezahlten Urlauben eine optimale Work-Life-Balance",
+        "it": "Il vostro ambiente:\nLavorerete presso il Psychiatrie-Zentrum Engadin/Südbünden, nella sede di Samedan, all’interno di team interdisciplinari e contribuirete attivamente all’assistenza psichiatrica ambulatoriale e semistazionaria della regione. Vi attende un ambiente di lavoro collegiale e valorizzante, caratterizzato da una stretta collaborazione e da un regolare scambio professionale.\n\nLe vostre mansioni:\n- Sarete responsabili della gestione dei casi dei vostri pazienti in psicoterapia ambulatoriale, delle relative attività amministrative e del coordinamento con la rete socio-psichiatrica\n\n- Svolgerete autonomamente attività di diagnostica psichiatrica e valutazioni psicologiche\n\n- Condurrete terapie di gruppo presso la clinica diurna di psichiatria generale\n\nIl profilo richiesto:\n- Avete conseguito un master in psicologia\n\n- Avete completato la formazione in psicoterapia con riconoscimento federale oppure state seguendo una formazione avanzata (psicologo/a assistente)\n\n- Siete disponibili a collaborare in modo interprofessionale\n\n- Siete motivati e pronti ad assumervi responsabilità\n\n- Siete interessati a un incarico stimolante e impegnativo in un’azienda innovativa\n\n- Oltre a un’ottima conoscenza del tedesco, idealmente avete anche una buona conoscenza dell’italiano\n\nVi offriamo:\n- L’inserimento in un team interprofessionale esperto, con un’atmosfera di lavoro piacevole e solidale\n\n- Condizioni di lavoro all’avanguardia\n\n- Approfittate delle nostre offerte interne di formazione e aggiornamento: sosteniamo anche le vostre richieste di formazione esterna\n\n- Modelli di lavoro a tempo parziale, orari regolari e congedi non retribuiti per un equilibrio ottimale tra vita professionale e privata",
+        "en": "Your work environment:\nYou will work at the Psychiatrie-Zentrum Engadin/Südbünden in Samedan in interdisciplinary teams and actively help shape outpatient and day-patient psychiatric care in the region. You can expect a collegial and appreciative working environment characterized by close collaboration and regular professional exchange.\n\nYour responsibilities:\n- You will manage cases for your patients receiving outpatient psychotherapy, including the related administrative tasks and social psychiatry networking\n\n- You will independently carry out psychiatric diagnostics and psychological testing\n\n- You will conduct group therapy sessions at the General Psychiatry Day Clinic\n\nOur requirements:\n- You have completed a Master's degree in psychology\n\n- You have completed psychotherapy training with federal recognition or are at an advanced stage of training (assistant psychologist)\n\n- You are willing to collaborate across professions\n\n- You are motivated and willing to take on responsibility\n\n- You are interested in an exciting and challenging role at an innovative company\n\n- In addition to very good German skills, ideally you also have good Italian skills\n\nWe offer you:\n- Integration into an experienced interprofessional team with a pleasant and supportive working atmosphere\n\n- Progressive working conditions\n\n- Make use of our in-house continuing education and training program – we also support your external training needs\n\n- With part-time work models, regular working hours and unpaid leave, an optimal work-life balance",
         "fr": "Ihre Umgebung:\nSie arbeiten am Psychiatrie-Zentrum Engadin/Südbünden am Standort Samedan in interdisziplinären Teams und gestalten die ambulante und teilstationäre psychiatrische Versorgung der Region aktiv mit. Dabei erwartet Sie ein kollegiales und wertschätzendes Arbeitsumfeld, das von einer engen Zusammenarbeit und einem regelmässigen fachlichen Austausch geprägt ist.\n\nIhre Aufgaben:\n- Sie übernehmen die Fallführung bei Ihren Patientinnen und Patienten mit ambulanter Psychotherapie, den dazugehörigen administrativen Aufgaben und sozialpsychiatrischer Vernetzung\n\n- Sie führen selbständig psychiatrische Diagnostik und testpsychologische Untersuchungen durch\n\n- Sie führen Gruppentherapien in der Allgemeinpsychiatrischen Tagesklinik durch\n\nUnser Anforderungsprofil:\n- Sie verfügen über ein abgeschlossenes Masterstudium in Psychologie\n\n- Sie haben die Psychotherapieausbildung mit eidg. Anerkennung abgeschlossen oder befinden sich in fortgeschrittener Ausbildung (Assistenzpsychologe/in)\n\n- Sie haben die Bereitschaft für interprofessionelle Zusammenarbeit\n\n- Sie sind motiviert und bereit Verantwortung zu übernehmen\n\n- Sie haben Interesse an einer spannenden und herausfordernden Aufgabe in einem innovativen Unternehmen\n\n- Neben sehr guten Deutschkenntnissen bringen Sie idealerweise auch gute Italienischkenntnisse mit\n\nWir bieten Ihnen:\n- Integration in ein erfahrenes interprofessionelles Team mit einer angenehmen und unterstützenden Arbeitsatmosphäre\n\n- Fortschrittliche Arbeitsbedingungen\n\n- Nutzen Sie unser internes Fort- und Weiterbildungsangebot – wir unterstützen auch Ihre externen Fortbildungsanliegen\n\n- Mit Teilzeitarbeitsmodellen, regelmässigen Arbeitszeiten und unbezahlten Urlauben eine optimale Work-Life-Balance"
       },
       "location": "Samedan",
@@ -3963,7 +3962,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T01:38:04.931Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-04-14T10:28:30.371Z"
+      "firstSeenAt": "2026-04-14T10:28:30.371Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachpsychologe-in-pdgr-ch"
+        ],
+        "en": [
+          "fachpsychologe-in-pdgr-ch"
+        ],
+        "fr": [
+          "fachpsychologe-in-pdgr-ch"
+        ]
+      }
     },
     {
       "id": "pdgr-806fa6da9742",
