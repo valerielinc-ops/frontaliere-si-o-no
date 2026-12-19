@@ -1764,6 +1764,7 @@ describe('runner final guard across three application stages', () => {
     const result = await f.run();
 
     expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'posting_mismatch' });
+    expect(result.evidence.stopReport.diagnostics).not.toHaveProperty('postClickObserved');
     expect(f.guard).not.toHaveBeenCalled();
     expect(f.click).not.toHaveBeenCalled();
   });
@@ -1824,9 +1825,9 @@ describe('runner final guard across three application stages', () => {
       ctaCandidateCount: expect.any(Number),
       ctaOwnedCount: expect.any(Number),
       ctaAmbiguousCount: expect.any(Number),
-      postClickObserved: false,
     });
     expect(result.evidence.stopReport.diagnostics.ctaCandidateCount).toBeLessThanOrEqual(30);
+    expect(result.evidence.stopReport.diagnostics).not.toHaveProperty('postClickObserved');
     expect(JSON.stringify(result.evidence.stopReport.diagnostics)).not.toContain(applyUrl);
     expect(result.evidence.finalOutcomes).toBeUndefined();
   });
@@ -2503,6 +2504,7 @@ describe('runner final guard across three application stages', () => {
     const result = await f.run();
 
     expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'posting_mismatch' });
+    expect(result.evidence.stopReport.diagnostics).not.toHaveProperty('postClickObserved');
     expect(f.guard).not.toHaveBeenCalled();
     expect(f.click).not.toHaveBeenCalled();
   });

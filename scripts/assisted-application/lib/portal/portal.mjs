@@ -1831,7 +1831,7 @@ const STOP_REPORT_PAGE_CLASS_BY_STAGE = Object.freeze({
 
 /** Candidate-free snapshot of classifiers already used by the portal runner. */
 function portalStopDiagnosticsFrom({
-  url = '', reason = '', snapshot = null, evidence = {}, applyUrl = '', postingUrl = '', sourceProtocol = null,
+  url = '', reason = '', snapshot = null, evidence = {}, applyUrl = '', postingUrl = '', applicationEntryUrl = '', sourceProtocol = null,
   postingEntryProven = false, applicationEntryProven = false, workdayApplicationEntryProven = false,
   finalClickAttempted = false, cta = {},
 } = {}) {
@@ -1873,7 +1873,8 @@ function portalStopDiagnosticsFrom({
       (postingUrl && samePostingAddress(url, postingUrl))
       || (applyUrl && samePostingAddress(url, applyUrl))
       || isApplicationRouteBound(url, applyUrl, sourceProtocol, workdayApplicationEntryProven)
-      || (applicationEntryProven && evidence?.entryClicked === true)
+      || (applicationEntryProven && cta?.postClickObserved === true && applicationEntryUrl
+        && (samePostingAddress(url, applicationEntryUrl) || sameBrassRingPostingAddress(url, applicationEntryUrl)))
     );
   } catch {
     currentRouteBoundToSelection = false;
@@ -1892,14 +1893,14 @@ function portalStopDiagnosticsFrom({
   const ctaBinding = cta?.selectedActionEvaluated === true
     ? selectedActionMatchesOwnedEntry ? 'bound' : ambiguousCount > 0 ? 'ambiguous' : 'unbound'
     : cta?.evaluated === true && candidateCount === 0 ? 'not_evaluated' : 'unknown';
-  const postClickObserved = typeof cta?.postClickObserved === 'boolean' ? cta.postClickObserved
-    : typeof evidence?.entryClicked === 'boolean' ? evidence.entryClicked : undefined;
+  const postClickObserved = typeof cta?.postClickObserved === 'boolean' ? cta.postClickObserved : undefined;
   let postClickTarget = 'unknown';
   if (postClickObserved === true) {
     if (reason === 'posting_mismatch' || stageKind === 'posting_mismatch') postClickTarget = 'mismatch';
     else if (postingUrl && samePostingAddress(url, postingUrl)) postClickTarget = 'selected_posting';
     else if (isApplicationRouteBound(url, applyUrl, sourceProtocol, workdayApplicationEntryProven)
-      || (applicationEntryProven && evidence?.entryClicked === true)) postClickTarget = 'bound_application';
+      || (currentRouteBoundToSelection && applicationEntryProven && applicationEntryUrl
+        && (samePostingAddress(url, applicationEntryUrl) || sameBrassRingPostingAddress(url, applicationEntryUrl))) postClickTarget = 'bound_application';
   }
   let applicationSurface;
   if (snapshot && typeof snapshot === 'object') {
@@ -5086,7 +5087,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     evaluated: false,
     selectedActionEvaluated: false,
     selectedActionMatchesOwnedEntry: false,
-    postClickObserved: false,
+    postClickObserved: null,
   };
   let workdayEntryControlSignature = '';
   let workdayPreClickEntryIdentities = new Set();
@@ -5621,20 +5622,24 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
         workdayApplicationEntryProven = isWorkdayApplicationRouteBound(workdayManualTarget, stageContext?.applyUrl)
           || workdayApplicationEntryProven;
         await page.goto(workdayManualTarget, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+        navigationDiagnostics.postClickObserved = true;
       } else if ((customSuccessFactorsEntry
         || (!(manual || apply)?.formId && (manual || apply)?.popup !== true && (manual || apply)?.menuItem !== true))
         && (manual || apply)?.href) {
         page = (await clickPortalLink(page, locatorFor(page, manual || apply), { context })) || page;
+        navigationDiagnostics.postClickObserved = true;
       } else {
         const popup = context.waitForEvent('page', { timeout: POPUP_GRACE_MS }).catch(() => null);
         const urlBeforeClick = page.url();
         await clickButton(page, manual || apply);
+        navigationDiagnostics.postClickObserved = true;
         page = await adoptOpenedPage(page, await popup, { href: (manual || apply)?.href, baseUrl: urlBeforeClick });
       }
     } else {
       followedApplicationEntryThisHop = true;
       customSuccessFactorsEntryClicked = customSuccessFactorsEntryClicked || customSuccessFactorsEntry;
       page = (await clickPortalLink(page, link, { context })) || page;
+      navigationDiagnostics.postClickObserved = true;
     }
     await settle(page);
     if (customSuccessFactorsEntry
@@ -15107,6 +15112,7 @@ export async function submitViaPortal(ctx) {
           evidence,
           applyUrl: ctx.applyUrl || '',
           postingUrl: ctx.postingUrl || '',
+          applicationEntryUrl,
           sourceProtocol,
           postingEntryProven: enteredFromMatchingPosting || evidence.postingMatch === 'match',
           applicationEntryProven: enteredThroughApplicationEntry || workdayApplicationEntryProven,
