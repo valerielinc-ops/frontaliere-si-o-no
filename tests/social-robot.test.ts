@@ -50,8 +50,10 @@ import {
   hasVisibleDialogLoading,
   resolveTikTokMusicVariant,
   RobotError,
+  ensureTikTokCaption,
   typeCaption,
   waitForDialogControl,
+  waitForTikTokUpload,
   findTikTokPublishedPost,
 } from '../scripts/social-robot/lib/flows.mjs';
 import { pathsOutsideSparseRules } from '../scripts/ci/verify-checkout-profiles.mjs';
@@ -61,7 +63,7 @@ import {
   resolveTikTokVideoCreativeVariant,
 } from '../scripts/lib/tiktok-video-creative.mjs';
 import { STALE_PACK_AGE_MS } from '../scripts/lib/stale-fetch-pack-sweep.mjs';
-import { buildIssueDescription, displayPath, downloadEntryFiles, downloadImages, issueTitleFor, runRobot } from '../scripts/social-robot/lib/robot.mjs';
+import { buildIssueDescription, compactStack, displayPath, downloadEntryFiles, downloadImages, fetchMedia, issueTitleFor, runRobot } from '../scripts/social-robot/lib/robot.mjs';
 import { applyConfirmation, parseConfirmArgs } from '../scripts/social-robot/confirm.mjs';
 import { diagnosticsDir, downloadsDir, pruneRobotState, resolveBrowserLaunch } from '../scripts/social-robot/lib/browser.mjs';
 import { filterAutomatedDeliveryPlatforms, runHasErrors } from '../scripts/social-robot/run.mjs';
@@ -77,28 +79,94 @@ describe('Instagram image upload accept guard', () => {
 
 describe('TikTok caption editor', () => {
   const caption = 'Una domanda concreta per seguire il punto\n\nLe offerte di lavoro più cliccate dai frontalieri.';
+  const settle = { intervalMs: 0, stableReads: 2, timeoutMs: 1_000 };
 
-  it('fills the complete caption in one editor operation and checks the result', async () => {
+  it('fills the complete caption in one editor operation, after the pre-filled file name has settled', async () => {
     let value = 'job-2026-11-10.mp4';
     const fill = vi.fn(async (next: string) => { value = next; });
     const innerText = vi.fn(async () => value);
 
-    await typeCaption({} as never, { fill, innerText } as never, caption, { platform: 'tiktok' });
+    await typeCaption({} as never, { fill, innerText } as never, caption, { platform: 'tiktok', settle });
 
     expect(fill).toHaveBeenCalledTimes(1);
     expect(fill).toHaveBeenCalledWith(caption);
-    expect(innerText).toHaveBeenCalledTimes(1);
+    expect(value).toBe(caption);
   });
 
-  it('fails closed if TikTok changes characters after filling the caption', async () => {
+  it('rewrites the caption once when TikTok writes the file name after the fill (19-12)', async () => {
+    let value = '';
+    let late = true;
+    const fill = vi.fn(async (next: string) => { value = next; });
+    // the first read after the fill sees TikTok's late file name in front of the caption
+    const innerText = vi.fn(async () => {
+      if (late && value === caption) { late = false; value = `job-2026-12-18${caption}`; }
+      return value;
+    });
+
+    await typeCaption({} as never, { fill, innerText } as never, caption, { platform: 'tiktok', settle });
+
+    expect(fill).toHaveBeenCalledTimes(2);
+    expect(value).toBe(caption);
+  });
+
+  it('fails closed if TikTok keeps changing characters after the one rewrite', async () => {
     let value = '';
     const editor = {
       fill: vi.fn(async (next: string) => { value = next.replace('Le offerte', 'ferte'); }),
       innerText: async () => value,
     };
 
-    await expect(typeCaption({} as never, editor as never, caption, { platform: 'tiktok' }))
+    await expect(typeCaption({} as never, editor as never, caption, { platform: 'tiktok', settle }))
       .rejects.toMatchObject({ errorClass: 'selector-missing', step: 'caption' });
+    expect(editor.fill).toHaveBeenCalledTimes(2);
+  });
+
+  it('checks the caption again before the press: one rewrite, then stop', async () => {
+    let value = `job-2026-12-18${caption}`;
+    const fill = vi.fn(async (next: string) => { value = next; });
+    await expect(ensureTikTokCaption({} as never, { fill, innerText: async () => value } as never, caption, { settle }))
+      .resolves.toEqual({ rewritten: true });
+    expect(value).toBe(caption);
+
+    // already exact: nothing is written
+    const untouched = vi.fn();
+    await expect(ensureTikTokCaption({} as never, { fill: untouched, innerText: async () => caption } as never, caption, { settle }))
+      .resolves.toEqual({ rewritten: false });
+    expect(untouched).not.toHaveBeenCalled();
+
+    // TikTok puts its text back every time: the press never happens
+    const stubborn = { fill: vi.fn(async () => {}), innerText: async () => `job-2026-12-18${caption}` };
+    await expect(ensureTikTokCaption({} as never, stubborn as never, caption, { settle }))
+      .rejects.toMatchObject({ errorClass: 'selector-missing', step: 'caption' });
+    expect(stubborn.fill).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('TikTok Studio upload card', () => {
+  const pageWith = (states: boolean[], { cardCount = 1 } = {}) => {
+    let i = 0;
+    const done = { isVisible: vi.fn(async () => states[Math.min(i++, states.length - 1)]) };
+    const card = { count: async () => cardCount, locator: () => ({ first: () => done }) };
+    return { page: { locator: () => ({ first: () => card }) }, done };
+  };
+  const guard = async () => {};
+
+  it('waits until the card shows the uploaded check', async () => {
+    const { page, done } = pageWith([false, false, true]);
+    await expect(waitForTikTokUpload(page as never, { timeout: 5_000, guard })).resolves.toEqual({ observed: true });
+    expect(done.isVisible).toHaveBeenCalledTimes(3);
+  });
+
+  it('a layout without the card is left to the Post button wait', async () => {
+    const { page, done } = pageWith([false], { cardCount: 0 });
+    await expect(waitForTikTokUpload(page as never, { timeout: 5_000, guard })).resolves.toEqual({ observed: false });
+    expect(done.isVisible).not.toHaveBeenCalled();
+  });
+
+  it('an upload that never ends is a retryable ui-loading-timeout, before the caption', async () => {
+    const { page } = pageWith([false]);
+    await expect(waitForTikTokUpload(page as never, { timeout: 0, guard }))
+      .rejects.toMatchObject({ errorClass: 'ui-loading-timeout', step: 'processing' });
   });
 });
 
@@ -1337,6 +1405,47 @@ describe('robot helpers', () => {
     await expect(downloadEntryFiles({ ...videoEntry, video: { ...video, bytes: video.bytes + 1 } }, dir, { fetchImpl: fetchImpl as typeof fetch })).rejects.toMatchObject({ errorClass: 'download' });
     const wrongType = async () => new Response(video.body, { status: 200, headers: { 'content-type': 'image/jpeg' } });
     await expect(downloadEntryFiles(videoEntry, dir, { fetchImpl: wrongType as typeof fetch })).rejects.toMatchObject({ errorClass: 'download' });
+  });
+
+  it('a body that does not arrive in time is a download error, retried once (18-12: «unexpected … aborted due to timeout»)', async () => {
+    const dir = tempDir();
+    const video = tiktokVideo('job-2026-12-17', 8);
+    const videoEntry = { ...entry('job', '2026-12-17', { channel: 'tiktok' }), video };
+    const pause = vi.fn(async () => {});
+    let calls = 0;
+    // headers in time, then the body read aborts: what AbortSignal.timeout does to a slow CDN answer
+    const slowThenOk = async () => {
+      calls += 1;
+      if (calls === 1) {
+        return { ok: true, status: 200, headers: new Headers({ 'content-type': 'video/mp4' }), arrayBuffer: async () => { throw new DOMException('The operation was aborted due to timeout', 'TimeoutError'); } };
+      }
+      return new Response(video.body, { status: 200, headers: { 'content-type': 'video/mp4' } });
+    };
+    const files = await downloadEntryFiles(videoEntry, dir, { fetchImpl: slowThenOk as unknown as typeof fetch, pause });
+    expect(files.map((file: string) => path.basename(file))).toEqual(['job-2026-12-17.mp4']);
+    expect(calls).toBe(2);
+    expect(pause).toHaveBeenCalledTimes(1);
+
+    const alwaysSlow = async () => { throw new DOMException('The operation was aborted due to timeout', 'TimeoutError'); };
+    await expect(fetchMedia('https://cdn.frontaliereticino.ch/x.mp4', { fetchImpl: alwaysSlow as unknown as typeof fetch, timeoutMs: 33_000, pause }))
+      .rejects.toMatchObject({ errorClass: 'download', message: expect.stringContaining('no complete answer within 33 s) — 2 attempts') });
+    // a validation failure is not retried
+    let notFound = 0;
+    const missing = async () => { notFound += 1; return new Response('', { status: 404, headers: { 'content-type': 'text/html' } }); };
+    await expect(downloadEntryFiles(videoEntry, dir, { fetchImpl: missing as unknown as typeof fetch, pause })).rejects.toMatchObject({ errorClass: 'download' });
+    expect(notFound).toBe(1);
+  });
+
+  it('keeps the stack of an unexpected error, without the home folder', () => {
+    const stack = 'TimeoutError: The operation was aborted due to timeout\n    at node:internal/deps/undici/undici:13510:13\n    at async reserveSocialPublishBatch (/home/tester/runner/scripts/lib/social-publish-reservations.mjs:430:5)';
+    expect(compactStack(stack, { home: '/home/tester' })).toBe('at node:internal/deps/undici/undici:13510:13\nat async reserveSocialPublishBatch (~/runner/scripts/lib/social-publish-reservations.mjs:430:5)');
+    expect(compactStack('no frames here')).toBeNull();
+    const error = Object.assign(new RobotError('unexpected', 'The operation was aborted due to timeout'), { stack });
+    const description = buildIssueDescription({ channel: 'instagram', error, entry: { id: 'job-2026-12-17' }, diagnostics: null, mode: 'publish' });
+    expect(description).toContain('Stack dell\'errore');
+    expect(description).toContain('reserveSocialPublishBatch');
+    const known = buildIssueDescription({ channel: 'instagram', error: Object.assign(new RobotError('download', 'GET x failed'), { stack }), entry: { id: 'x' }, diagnostics: null, mode: 'publish' });
+    expect(known).not.toContain('Stack dell\'errore');
   });
 
   it('hides the home folder in paths it publishes', () => {

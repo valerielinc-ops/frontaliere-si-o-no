@@ -136,6 +136,15 @@ export const MAX_GUIDED_TOUR_STEPS = 12;
  */
 export const TT_SUCCESS_TOAST = '[role="alert"], [role="status"], [aria-live="polite"], [aria-live="assertive"], [class*="toast" i], [data-e2e*="toast"]';
 export const TT_PROCESSING = '[role="progressbar"], [data-e2e="upload-progress"], [data-e2e*="progress" i]';
+/**
+ * TikTok Studio's upload card (2026-12): «job-….mp4 · 83%» with a cloud icon
+ * while the file travels, «Caricato (11.69MB)» with a check icon once TikTok
+ * has it. It has no progressbar role, so TT_PROCESSING does not see it.
+ */
+export const TT_UPLOAD_STATUS = '[data-e2e="upload_status_container"]';
+export const TT_UPLOAD_DONE = '[data-icon="CheckCircleFill"], .info-status.success';
+/** How the caption editor is read until TikTok stops writing into it. */
+export const TIKTOK_CAPTION_SETTLE = Object.freeze({ intervalMs: 250, stableReads: 3, timeoutMs: 4_000 });
 
 /**
  * Stable Firebase-configured assignment for the TikTok native-sound test.
@@ -539,23 +548,81 @@ export async function clickChecked(page, locator, { step, snap, label = 'control
   }
 }
 
+/** Read the editor until TikTok stops writing into it (bounded); returns the last text read. */
+async function settledEditorText(editor, { intervalMs, stableReads, timeoutMs } = TIKTOK_CAPTION_SETTLE) {
+  const deadline = Date.now() + timeoutMs;
+  let last = null;
+  let same = 0;
+  for (;;) {
+    let text;
+    try {
+      text = normalize(await editor.innerText());
+    } catch {
+      throw new RobotError('selector-missing', 'the caption editor could not be read', { step: 'caption' });
+    }
+    same = text === last ? same + 1 : 1;
+    last = text;
+    if (same >= stableReads || Date.now() >= deadline) return text;
+    await sleep(intervalMs);
+  }
+}
+
+async function fillTikTokCaption(page, editor, caption) {
+  try {
+    // fill() selects the whole editor before inserting: TikTok's pre-filled file name goes with it
+    await editor.fill(String(caption));
+  } catch {
+    throw new RobotError('selector-missing', 'the TikTok caption editor could not be filled', { step: 'caption' });
+  }
+  if (/(?:^|\s)#[\p{L}\p{N}_]+$/u.test(String(caption))) {
+    await page.keyboard.press('Escape');
+  }
+}
+
+/**
+ * The TikTok editor must hold exactly the queued caption. TikTok Studio writes
+ * the uploaded file name into it on its own schedule («job-2026-12-18Cosa
+ * cercano…», 19-12): when it does so after the fill, the editor is rewritten
+ * ONCE, after it has settled, and checked again. Still different = stop,
+ * nothing pressed.
+ */
+export async function ensureTikTokCaption(page, editor, caption, { settle = TIKTOK_CAPTION_SETTLE } = {}) {
+  const expected = normalize(caption);
+  let written;
+  try {
+    written = normalize(await editor.innerText());
+  } catch {
+    throw new RobotError('selector-missing', 'the caption editor could not be read after typing', { step: 'caption' });
+  }
+  if (written === expected) return { rewritten: false };
+  await settledEditorText(editor, settle);
+  await fillTikTokCaption(page, editor, caption);
+  try {
+    written = normalize(await editor.innerText());
+  } catch {
+    throw new RobotError('selector-missing', 'the caption editor could not be read after typing', { step: 'caption' });
+  }
+  if (written !== expected) {
+    throw new RobotError('selector-missing', 'the caption editor does not exactly match the queued caption', { step: 'caption' });
+  }
+  return { rewritten: true };
+}
+
 /**
  * Fill TikTok's Draft.js editor in one input operation: repeated Enter/key
  * events can move text between blocks while TikTok updates the caption state.
+ * Before the fill the editor is read until it is stable, so a file name that
+ * TikTok is still writing lands before the fill, not after it.
  * Other publishers keep the human-paced line-by-line input. All routes still
  * verify that the editor contains the exact queued caption before publishing.
  */
-export async function typeCaption(page, editor, caption, { human, clear = false, platform, step = null, snap = async () => {} } = {}) {
+export async function typeCaption(page, editor, caption, { human, clear = false, platform, step = null, snap = async () => {}, settle = TIKTOK_CAPTION_SETTLE } = {}) {
   const endsWithHashtag = /(?:^|\s)#[\p{L}\p{N}_]+$/u.test(String(caption));
   if (platform === 'tiktok') {
-    try {
-      await editor.fill(String(caption));
-    } catch {
-      throw new RobotError('selector-missing', 'the TikTok caption editor could not be filled', { step: 'caption' });
-    }
-    if (endsWithHashtag) {
-      await page.keyboard.press('Escape');
-    }
+    await settledEditorText(editor, settle);
+    await fillTikTokCaption(page, editor, caption);
+    await ensureTikTokCaption(page, editor, caption, { settle });
+    return;
   } else {
     await clickChecked(page, editor, { step, snap, platform, label: 'caption editor' });
     if (clear) {
@@ -600,6 +667,28 @@ export async function typeCaption(page, editor, caption, { human, clear = false,
   }
   if (written !== normalize(caption)) {
     throw new RobotError('selector-missing', 'the caption editor does not exactly match the queued caption', { step: 'caption' });
+  }
+}
+
+/**
+ * Wait until TikTok Studio's upload card says the file is uploaded. TikTok
+ * writes the file name into the caption while the file travels: a caption
+ * written before the end can be rewritten under the robot (19-12, 83%).
+ * No card (older layout) = nothing to wait for here; the Post button wait stays.
+ */
+export async function waitForTikTokUpload(page, { timeout, guard }) {
+  await guard();
+  const card = page.locator(TT_UPLOAD_STATUS).first();
+  if ((await card.count().catch(() => 0)) === 0) return { observed: false };
+  const done = card.locator(TT_UPLOAD_DONE).first();
+  const deadline = Date.now() + timeout;
+  for (;;) {
+    await guard();
+    if (await done.isVisible().catch(() => false)) return { observed: true };
+    if (Date.now() >= deadline) {
+      throw new RobotError('ui-loading-timeout', 'TikTok is still uploading the video past the upload timeout', { step: 'processing' });
+    }
+    await sleep(250);
   }
 }
 
@@ -1784,6 +1873,7 @@ export async function tiktokFlow({ page, files, caption, video, dryRun, human, s
     page.locator('.public-DraftEditor-content[contenteditable="true"]'),
     page.getByRole('combobox').and(page.locator('[contenteditable="true"]')),
   ], { guard, timeout: t.upload });
+  await waitForTikTokUpload(page, { timeout: t.upload, guard });
   await dismissKnownInterstitials({ page, platform: 'tiktok', step, snap, timeout: 0 });
   await typeCaption(page, editor, caption, { platform: 'tiktok', step, snap });
   await human.pause();
@@ -1800,6 +1890,10 @@ export async function tiktokFlow({ page, files, caption, video, dryRun, human, s
     throw new RobotError('selector-missing', 'the Post button stays disabled (upload not processed?)', { step: 'post-button' });
   }
   await dismissKnownInterstitials({ page, platform: 'tiktok', step, snap, timeout: t.optional });
+  // the caption again, after visibility, AI label and Post wait: TikTok may have written into it meanwhile
+  step.set('caption');
+  await ensureTikTokCaption(page, editor, caption);
+  step.set('post-button');
   await snap('ready-to-publish');
   if (dryRun) return { status: 'dry-run', step: 'post-button', music, creativeVariant: video?.creativeVariant || 'legacy', ...(aiLabel ? { aiLabel } : {}) };
 
@@ -1808,6 +1902,8 @@ export async function tiktokFlow({ page, files, caption, video, dryRun, human, s
     await post.scrollIntoViewIfNeeded();
     await sleep(Math.min(250, t.optional));
     await dismissKnownInterstitials({ page, platform: 'tiktok', step, snap, timeout: t.optional });
+    // last read before the press: a different caption stops here, not pressed
+    await ensureTikTokCaption(page, editor, caption);
     await clickChecked(page, post, { step, snap, platform: 'tiktok', label: 'TikTok Post control' });
     markPressed();
     // TikTok may ask once more ("content check still running — post now?").
