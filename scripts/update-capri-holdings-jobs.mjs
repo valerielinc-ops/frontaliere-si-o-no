@@ -389,6 +389,7 @@ async function listSwissJobsWithContext(site, brand, requestContext, boardEviden
       let queryPostingsFetched = 0;
       let queryExpectedTotal;
       let queryFacets;
+      const queryLaterFacets = [];
       const queryPostingIdentities = new Set();
       const queryPostings = [];
 
@@ -405,6 +406,8 @@ async function listSwissJobsWithContext(site, brand, requestContext, boardEviden
           if (queryExpectedTotal === undefined) {
             queryExpectedTotal = declaredTotal;
             queryFacets = facets;
+          } else {
+            queryLaterFacets.push(facets);
           }
           const pageLength = jobPostings.length;
           // Workday's declared total and page length are the pagination
@@ -479,6 +482,8 @@ async function listSwissJobsWithContext(site, brand, requestContext, boardEviden
           fetched: queryPostingsFetched,
           identifiable: queryPostings.length,
           facets: queryFacets,
+          laterFacets: queryLaterFacets,
+          rows: queryPostings,
         };
       }
       queryCompleted = true;
@@ -665,31 +670,91 @@ function capriCountryFacetLeaves(facets) {
     : null;
 }
 
+/** `label -> count` of the country facet, or null when it is not a labeled list. */
+function capriCountryFacetCounts(facets) {
+  const leaves = capriCountryFacetLeaves(facets);
+  if (!leaves) return null;
+  const counts = new Map();
+  for (const leaf of leaves) {
+    const label = typeof leaf.descriptor === 'string' ? leaf.descriptor.trim() : '';
+    if (!label || counts.has(label)) return null;
+    if (!Number.isSafeInteger(leaf.count) || leaf.count < 0) return null;
+    counts.set(label, leaf.count);
+  }
+  return counts;
+}
+
+/**
+ * Extra country memberships a row may legitimately add to the facet sum: a
+ * "N Locations" roll-up counts once per country, at most N - 1 more than a
+ * single-country row. A roll-up whose N is unreadable adds none (fail-closed).
+ */
+function multiLocationExtra(signal) {
+  const n = Number((String(signal).match(/\b(\d+)\s+locations?\b/i) || [])[1]);
+  return Number.isSafeInteger(n) && n > 1 ? n - 1 : 0;
+}
+
 /**
  * True only when the whole unfiltered board was enumerated and the employer's
  * own country facet states that no posting is in Switzerland. Every condition
- * is a fail-closed one: a partial enumeration, a posting without identity, a
- * facet that is missing, unreadable, truncated (its counts cannot cover the
- * board total) or that lists Switzerland with postings leaves the zero
- * unproven and the stored slice untouched.
+ * is a fail-closed one:
+ *  - the board was read whole (rows = declared total = rows with identity);
+ *  - the country facet is a list of LABELED countries with numeric counts, none
+ *    of them Switzerland with postings, whose sum covers the board total and
+ *    exceeds it by no more than the "N Locations" roll-ups can explain;
+ *  - no listing row carries an explicit Swiss signal of its own (a row the
+ *    facet could be masking);
+ *  - a later page that reports facets of its own must report the same country
+ *    counts as page 0 (Workday sends an empty `facets` on later pages: that is
+ *    no information, not a disagreement).
+ * Anything else leaves the zero unproven and the stored slice untouched.
  *
- * @param {{ declaredTotal?: number, fetched?: number, identifiable?: number, facets?: unknown }|undefined} board
+ * @param {{ declaredTotal?: number, fetched?: number, identifiable?: number, facets?: unknown, laterFacets?: unknown[], rows?: object[] }|undefined} board
  */
 export function provesCapriBoardHasNoSwissPosting(board) {
   const total = board?.declaredTotal;
   if (!Number.isSafeInteger(total) || total <= 0) return false;
   if (board.fetched !== total || board.identifiable !== total) return false;
-  const leaves = capriCountryFacetLeaves(board.facets);
-  if (!leaves) return false;
+  const rows = board.rows;
+  if (!Array.isArray(rows) || rows.length !== total) return false;
+  const counts = capriCountryFacetCounts(board.facets);
+  if (!counts) return false;
+
   let covered = 0;
-  for (const leaf of leaves) {
-    if (!Number.isSafeInteger(leaf.count) || leaf.count < 0) return false;
-    const swiss = SWISS_COUNTRY_LABEL_RE.test(String(leaf.descriptor || ''))
-      || isSwissLocationText(String(leaf.descriptor || ''));
-    if (swiss && leaf.count !== 0) return false;
-    covered += leaf.count;
+  for (const [label, count] of counts) {
+    const swiss = SWISS_COUNTRY_LABEL_RE.test(label) || /\bCH\b/.test(label)
+      || isSwissLocationText(label) || isChCountry(label);
+    if (swiss && count !== 0) return false;
+    if (count > total) return false;
+    covered += count;
   }
-  return covered >= total;
+
+  let extra = 0;
+  for (const row of rows) {
+    const signal = getWorkdayListingLocationSignal(row);
+    // The row's own place decides, not a Swiss-looking word elsewhere in its
+    // text ("Vienna ... Graben" is Vienna): its primary location field, or every
+    // location field for a "N Locations" roll-up, or an explicit Swiss country.
+    const multi = isWorkdayMultiLocation(signal);
+    const places = (multi
+      ? getWorkdayLocationCandidates(row)
+      : [row.locationsText, row.locationText, row.location, row.primaryLocation, (row.bulletFields || [])[0]]
+        .map(stringifyWorkdayLocationField).filter(Boolean));
+    if (hasWorkdaySwissCountry(row, signal) || places.some((place) => isSwissLocation(place))) return false;
+    if (isWorkdayMultiLocation(signal)) extra += multiLocationExtra(signal);
+  }
+  if (covered < total || covered > total + extra) return false;
+
+  for (const later of Array.isArray(board.laterFacets) ? board.laterFacets : []) {
+    if (Array.isArray(later) && later.length === 0) continue;
+    if (later === undefined || later === null) continue;
+    const laterCounts = capriCountryFacetCounts(later);
+    if (!laterCounts || laterCounts.size !== counts.size) return false;
+    for (const [label, count] of counts) {
+      if (laterCounts.get(label) !== count) return false;
+    }
+  }
+  return true;
 }
 
 export async function fetchCapriHoldingsJobs() {
