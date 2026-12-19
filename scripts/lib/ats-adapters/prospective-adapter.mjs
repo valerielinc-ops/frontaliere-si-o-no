@@ -29,19 +29,41 @@ export class ProspectiveAdapter {
   }
 
   async fetchJobs(mediumId, { lang = 'de', limit = 100, maxPages = 5, fetchFn = globalThis.fetch } = {}) {
+    if (!Number.isSafeInteger(limit) || limit <= 0 || !Number.isSafeInteger(maxPages) || maxPages <= 0) {
+      throw new Error('Prospective pagination requires positive integer `limit` and `maxPages` values.');
+    }
     const jobs = [];
     let offset = 0;
+    let observedCount = 0;
+    let total = null;
+    let complete = false;
 
     for (let page = 0; page < maxPages; page++) {
       const url = `${this.apiBase}/medium/${mediumId}/jobs?lang=${encodeURIComponent(lang)}&limit=${limit}&offset=${offset}`;
       const res = await fetchFn(url, {
         headers: { 'User-Agent': this.userAgent, 'Accept': 'application/json' }
       });
-      if (!res.ok) break;
+      if (!res.ok) throw new Error(`Prospective listings failed at offset=${offset}: HTTP ${res.status}.`);
 
       const data = await res.json();
-      const rawJobs = Array.isArray(data.jobs) ? data.jobs : [];
-      if (rawJobs.length === 0) break;
+      if (!data || !Array.isArray(data.jobs)) {
+        throw new Error(`Prospective listing response at offset=${offset} has no jobs array.`);
+      }
+      const rawJobs = data.jobs;
+      const reportedTotal = data.total == null || data.total === '' ? null : Number(data.total);
+      if (reportedTotal !== null && (!Number.isSafeInteger(reportedTotal) || reportedTotal < 0)) {
+        throw new Error(`Prospective returned an invalid total at offset=${offset}.`);
+      }
+      if (reportedTotal !== null) {
+        if (total !== null && total !== reportedTotal) {
+          throw new Error(`Prospective listing total changed between pages (${total} → ${reportedTotal}).`);
+        }
+        total = reportedTotal;
+      }
+      if (rawJobs.length > limit) {
+        throw new Error(`Prospective returned ${rawJobs.length} jobs for a ${limit}-job page.`);
+      }
+      observedCount += rawJobs.length;
 
       for (const raw of rawJobs) {
         const mapped = this.mapJob(raw);
@@ -49,8 +71,26 @@ export class ProspectiveAdapter {
       }
 
       offset += limit;
-      if (offset >= (data.total || 0)) break;
+      if (total !== null) {
+        if (observedCount > total) {
+          throw new Error(`Prospective returned more than its advertised total of ${total} jobs.`);
+        }
+        if (observedCount === total) {
+          complete = true;
+          break;
+        }
+        if (rawJobs.length < limit) {
+          throw new Error(`Prospective pagination ended before its advertised total of ${total} jobs.`);
+        }
+      } else if (rawJobs.length < limit) {
+        // A valid short page is the only available completion signal when the
+        // service omits its total.
+        complete = true;
+        break;
+      }
     }
+
+    if (!complete) throw new Error(`Prospective pagination reached the ${maxPages}-page safety cap before completion.`);
 
     return jobs;
   }

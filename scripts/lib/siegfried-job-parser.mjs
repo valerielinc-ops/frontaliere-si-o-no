@@ -168,6 +168,8 @@ async function listSwissJobs(requestContext) {
   let pages = 0;
   const limit = 20;
   const MAX_PAGES = 100;
+  let total = null;
+  let complete = false;
 
   while (true) {
     const body = JSON.stringify({
@@ -184,27 +186,59 @@ async function listSwissJobs(requestContext) {
     });
 
     if (!data || !Array.isArray(data.jobPostings)) {
-      if (offset === 0) console.warn('⚠️ Failed to fetch Workday listings.');
-      break;
+      throw new Error(`Siegfried Workday listing response at offset=${offset} has no jobPostings array.`);
     }
 
-    allPostings.push(...data.jobPostings);
+    const pagePostings = data.jobPostings;
+    const reportedTotal = data.total == null || data.total === '' ? null : Number(data.total);
+    if (reportedTotal !== null && (!Number.isSafeInteger(reportedTotal) || reportedTotal < 0)) {
+      throw new Error(`Siegfried Workday returned an invalid total at offset=${offset}.`);
+    }
+    // This tenant has been observed returning total:0 with non-empty pages;
+    // that value is not authoritative, so coverage falls back to page EOF.
+    const authoritativeTotal = reportedTotal === 0 && pagePostings.length > 0 ? null : reportedTotal;
+    if (authoritativeTotal !== null) {
+      if (total !== null && total !== authoritativeTotal) {
+        throw new Error(`Siegfried Workday total changed between pages (${total} → ${authoritativeTotal}).`);
+      }
+      total = authoritativeTotal;
+    }
+    if (pagePostings.length > limit) {
+      throw new Error(`Siegfried Workday returned ${pagePostings.length} jobs for a ${limit}-job page.`);
+    }
+    if (total !== null) {
+      const expectedPageSize = Math.min(limit, total - allPostings.length);
+      if (expectedPageSize < 0 || pagePostings.length !== expectedPageSize) {
+        throw new Error(
+          `Siegfried Workday page at offset=${offset} returned ${pagePostings.length} jobs; `
+          + `expected ${Math.max(0, expectedPageSize)} for total=${total}.`,
+        );
+      }
+    }
+
+    allPostings.push(...pagePostings);
     pages += 1;
 
-    // Stop on a short/empty page (genuine end of results). Trust `total` as a
-    // positive upper bound ONLY: a degenerate Workday response can echo total:0
-    // alongside a full page, so `length >= 0` must not break here or every
-    // posting on pages 2+ is silently dropped.
-    if (data.jobPostings.length < limit) break;
-    if ((data.total || 0) > 0 && allPostings.length >= data.total) break;
+    if (total !== null && allPostings.length === total) {
+      complete = true;
+      break;
+    }
+    if (pagePostings.length < limit) {
+      if (total !== null) throw new Error(`Siegfried Workday pagination ended at ${allPostings.length}/${total} jobs.`);
+      complete = true;
+      break;
+    }
     if (pages >= MAX_PAGES) {
-      console.warn(`⚠️ Reached pagination safety cap (${MAX_PAGES} pages); stopping.`);
       break;
     }
     offset += limit;
 
     // Rate limiting between pagination requests
     await new Promise((r) => setTimeout(r, 500));
+  }
+
+  if (!complete) {
+    throw new Error(`Siegfried Workday pagination safety cap reached at ${allPostings.length} postings without a verified end.`);
   }
 
   return allPostings;

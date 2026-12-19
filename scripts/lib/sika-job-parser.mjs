@@ -140,6 +140,7 @@ async function fetchJobListings() {
   const seen = new Set();
 
   let offset = 0;
+  let complete = false;
   while (offset <= MAX_OFFSET) {
     const url = `${LISTING_BASE}?${LISTING_PARAMS}&offset=${offset}`;
     let data;
@@ -154,6 +155,12 @@ async function fetchJobListings() {
     }
 
     const items = assertJsonListShape(data, { key: 'items', source: 'sika' });
+    if (!Array.isArray(data?.items)) {
+      throw new Error(`Sika listing response at offset=${offset} has no items array.`);
+    }
+    if (items.length > PAGE_STEP) {
+      throw new Error(`Sika returned ${items.length} listings for a ${PAGE_STEP}-item page.`);
+    }
     for (const item of items) {
       const jobUrl = item?.url || '';
       if (!jobUrl || seen.has(jobUrl) || !isTrustedDomain(jobUrl)) continue;
@@ -168,11 +175,31 @@ async function fetchJobListings() {
       });
     }
 
-    const next = data?.nextOffset;
-    if (next == null || items.length === 0) break;
-    offset = Number(next);
-    if (!Number.isFinite(offset) || offset <= 0) break;
+    if (!Object.hasOwn(data, 'nextOffset')) {
+      throw new Error(`Sika listing response at offset=${offset} has no nextOffset completion signal.`);
+    }
+    const next = data.nextOffset;
+    if (next === null) {
+      complete = true;
+      break;
+    }
+    const nextOffset = Number(next);
+    if (!Number.isSafeInteger(nextOffset) || nextOffset <= offset) {
+      throw new Error(`Sika returned an invalid nextOffset (${String(next)}) at offset=${offset}.`);
+    }
+    if (items.length === 0) {
+      throw new Error(`Sika returned an empty page at offset=${offset} but nextOffset=${nextOffset} indicates more listings.`);
+    }
+    if (nextOffset !== offset + PAGE_STEP) {
+      throw new Error(`Sika pagination jumped from offset=${offset} to ${nextOffset}; expected ${offset + PAGE_STEP}.`);
+    }
+    if (nextOffset > MAX_OFFSET) {
+      throw new Error(`Sika pagination exceeded the ${MAX_OFFSET}-offset safety cap before completion.`);
+    }
+    offset = nextOffset;
   }
+
+  if (!complete) throw new Error(`Sika listing pagination reached the ${MAX_OFFSET}-offset safety cap before completion.`);
 
   return listings;
 }

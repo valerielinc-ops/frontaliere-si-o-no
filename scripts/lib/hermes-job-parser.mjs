@@ -197,8 +197,9 @@ async function fetchJobListings() {
 
   const headers = { Accept: 'application/json', 'User-Agent': DESKTOP_UA };
   const listings = [];
-  let total = Infinity;
+  let total = null;
   let scanned = 0;
+  let complete = false;
 
   for (let page = 0; page < ORC_MAX_PAGES; page += 1) {
     const offset = page * ORC_PAGE_SIZE;
@@ -216,12 +217,29 @@ async function fetchJobListings() {
       throw err;
     }
 
-    const data = Array.isArray(payload?.items) ? payload.items[0] : null;
-    if (!data) break;
-
-    if (Number.isFinite(data.TotalJobsCount)) total = data.TotalJobsCount;
+    if (!Array.isArray(payload?.items) || !payload.items[0] || typeof payload.items[0] !== 'object') {
+      throw new Error(`Hermès Oracle listing page at offset=${offset} has no requisition envelope.`);
+    }
+    const data = payload.items[0];
+    const pageTotal = Number(data.TotalJobsCount);
+    if (!Number.isSafeInteger(pageTotal) || pageTotal < 0) {
+      throw new Error(`Hermès Oracle listing page at offset=${offset} has an invalid TotalJobsCount.`);
+    }
+    if (total !== null && total !== pageTotal) {
+      throw new Error(`Hermès Oracle TotalJobsCount changed between pages (${total} → ${pageTotal}).`);
+    }
+    total = pageTotal;
     const reqs = assertJsonListShape(data, { key: 'requisitionList', source: 'hermes' });
-    if (reqs.length === 0) break;
+    if (!Array.isArray(data.requisitionList)) {
+      throw new Error(`Hermès Oracle page at offset=${offset} has no requisitionList array.`);
+    }
+    const expectedPageSize = Math.min(ORC_PAGE_SIZE, total - scanned);
+    if (expectedPageSize < 0 || reqs.length !== expectedPageSize) {
+      throw new Error(
+        `Hermès Oracle page at offset=${offset} returned ${reqs.length} requisitions; `
+        + `expected ${Math.max(0, expectedPageSize)} for TotalJobsCount=${total}.`,
+      );
+    }
 
     for (const req of reqs) {
       scanned += 1;
@@ -240,6 +258,15 @@ async function fetchJobListings() {
         description: '',
       });
     }
+    if (scanned === total) {
+      complete = true;
+      break;
+    }
+    if (page + 1 >= ORC_MAX_PAGES) break;
+  }
+
+  if (!complete) {
+    throw new Error(`Hermès Oracle pagination reached the ${ORC_MAX_PAGES}-page safety cap at ${scanned}/${total} requisitions.`);
   }
 
   console.log(`   Scanned ${scanned} global requisitions → ${listings.length} Switzerland (CH) jobs`);
