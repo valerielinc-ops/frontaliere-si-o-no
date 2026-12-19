@@ -1,19 +1,21 @@
 {
   "key": "amag-group",
   "label": "AMAG Group",
-  "generatedAt": "2026-12-19T01:48:06.316Z",
+  "generatedAt": "2026-12-19T22:24:18.009Z",
   "total": 8,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 7,
-  "durationMs": 219299,
-  "avgDurationMs": 219299,
+  "unchangedCount": 8,
+  "durationMs": 126542,
+  "avgDurationMs": 126542,
   "durationHistory": [
-    219299
+    126542
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "title": "Apprendista meccanico/a di manutenzione d'auto AFC (m/f) - AMAG Sopraceneri e Coldrerio - estate 2027",
       "slug": "apprendista-meccanico-a-di-manutenzione-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027",
@@ -44,7 +46,7 @@
       "salaryMax": 77000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-19T01:48:05.306Z",
+      "crawledAt": "2026-12-19T22:24:16.813Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Tutti",
       "streetAddressSource": "to-enrich",
@@ -57,10 +59,7 @@
         "translation": 21,
         "completeness": 22
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "title": "Carrozziere lattoniere (f/m) - 100%",
       "slug": "carrozziere-lattoniere-f-m-100-amag-group-giubiasco",
@@ -92,7 +91,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6512",
-      "crawledAt": "2026-12-19T01:48:05.306Z",
+      "crawledAt": "2026-12-19T22:24:16.813Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -137,7 +136,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6512",
-      "crawledAt": "2026-12-19T01:48:05.306Z",
+      "crawledAt": "2026-12-19T22:24:16.813Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -181,7 +180,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6512",
-      "crawledAt": "2026-12-19T01:48:05.306Z",
+      "crawledAt": "2026-12-19T22:24:16.813Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -225,7 +224,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6596",
-      "crawledAt": "2026-12-19T01:48:05.306Z",
+      "crawledAt": "2026-12-19T22:24:16.813Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Gordola",
       "streetAddressSource": "to-enrich",
@@ -273,7 +272,7 @@
       "firstSeenAt": "2026-10-09T21:30:03.052Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-19T01:48:05.306Z",
+      "crawledAt": "2026-12-19T22:24:16.813Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.amag-group.ch/apprendista-impiegatoa-in-logistica-afc-2027-it-j23749.html",
       "_qualityScore": 93,
@@ -318,7 +317,7 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-19T01:48:05.306Z",
+      "crawledAt": "2026-12-19T22:24:16.813Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.amag-group.ch/apprendista-carrozzierea-verniciatore-trice-afc-mf-estate--it-j20676.html",
       "_qualityScore": 93,
@@ -363,7 +362,7 @@
       "streetAddress": "Tutti",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-19T01:48:05.306Z",
+      "crawledAt": "2026-12-19T22:24:16.813Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -374,5 +373,5 @@
       }
     }
   ],
-  "codeCommit": "fc56ed709233d42eea727d020aa1b7ddcbb5defb"
+  "codeCommit": "2492ac6025190f7b0aa8c5b1123497b0c10bfe18"
 }

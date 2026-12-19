@@ -345,11 +345,13 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-08T05:58:19.365Z",
     "previousSlugs": [
-      "psychologue-assistant-e-70-cnp-la-chaux-de-fonds"
+      "psychologue-assistant-e-70-cnp-la-chaux-de-fonds",
+      "psicologo-a-assistente-70-centre-neuchatelois-de-psychiatrie-cnp-la-chaux-de-fonds"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "psychologue-assistant-e-70-cnp-la-chaux-de-fonds"
+        "psychologue-assistant-e-70-cnp-la-chaux-de-fonds",
+        "psicologo-a-assistente-70-centre-neuchatelois-de-psychiatrie-cnp-la-chaux-de-fonds"
       ],
       "en": [
         "psychologue-assistant-e-70-cnp-la-chaux-de-fonds"
@@ -365,7 +367,12 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://www.jobup.ch/fr/emplois/detail/deb70091-ead0-4a77-ad29-3b3876577983",
-    "firstSeenAt": "2026-11-19T21:24:23.715Z"
+    "firstSeenAt": "2026-11-19T21:24:23.715Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "psicologo-a-assistente-70-centre-neuchatelois-de-psychiatrie-cnp-la-chaux-de-fonds": "NE"
+      }
+    }
   },
   {
     "id": "cnp-7f9ca7e005d7",

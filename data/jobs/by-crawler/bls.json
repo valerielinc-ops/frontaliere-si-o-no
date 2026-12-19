@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bls",
-  "assembledAt": "2026-12-19T01:47:12.222Z",
-  "runId": "179763469029960578",
+  "assembledAt": "2026-12-19T22:24:33.829Z",
+  "runId": "179771402329961900",
   "jobs": [
     {
       "id": "bls-51b460542d68",
@@ -34,13 +34,13 @@
       "url": "https://jobs.bls.ch/offene-stellen/automobilmechatroniker-in/c7029b2b-7cd9-4af7-a3d8-12abd433a6ec",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:16.999Z",
+      "crawledAt": "2026-12-19T22:24:21.313Z",
       "addressLocality": "Givisiez",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1762",
       "streetAddress": "Route du Vieux Canal 6A",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -79,16 +79,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-27T21:21:32.365Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
@@ -127,13 +127,13 @@
       "url": "https://jobs.bls.ch/offene-stellen/automatiker-in/f4d119f5-398c-4a7a-838e-4c6f00650242",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:16.375Z",
+      "crawledAt": "2026-12-19T22:24:20.309Z",
       "addressLocality": "Givisiez",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1762",
       "streetAddress": "Route du Vieux Canal 6A",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -161,16 +161,16 @@
         ]
       },
       "firstSeenAt": "2026-10-08T21:27:54.506Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
@@ -209,7 +209,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/fahrzeugbereitsteller-in/1551113a-17b7-47ef-998b-26edfb135584",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:15.776Z",
+      "crawledAt": "2026-12-19T22:24:19.266Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -300,13 +300,13 @@
       "url": "https://jobs.bls.ch/offene-stellen/automobilmechatroniker-in/fd43f484-1b53-4d33-bb30-0e5e2eed029a",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:15.169Z",
+      "crawledAt": "2026-12-19T22:24:18.285Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3700",
       "streetAddress": "Krattigstrasse 1A",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -343,16 +343,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-27T21:21:35.108Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
@@ -391,13 +391,13 @@
       "url": "https://jobs.bls.ch/offene-stellen/baumaschinenmechaniker-in/2db798a9-a4ab-4e5a-b0aa-68a9eb566081",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:14.550Z",
+      "crawledAt": "2026-12-19T22:24:17.274Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3700",
       "streetAddress": "Krattigstrasse 1A",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -436,16 +436,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-27T21:21:34.403Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
@@ -484,13 +484,13 @@
       "url": "https://jobs.bls.ch/offene-stellen/automatiker-in/0c294731-e3fd-486b-b0cd-1d3145ae20da",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:13.945Z",
+      "crawledAt": "2026-12-19T22:24:16.268Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3700",
       "streetAddress": "Krattigstrasse 1A",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -521,16 +521,16 @@
         ]
       },
       "firstSeenAt": "2026-10-08T21:27:54.506Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
@@ -569,12 +569,12 @@
       "url": "https://jobs.bls.ch/offene-stellen/fahrzeugmechaniker-in/92db5fa0-b2e3-42fb-b03a-55e3b319d1b7",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:13.317Z",
+      "crawledAt": "2026-12-19T22:24:15.265Z",
       "addressLocality": "Bönigen",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3806",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -620,16 +620,16 @@
         ]
       },
       "firstSeenAt": "2026-10-15T09:26:10.450Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
@@ -669,13 +669,13 @@
       "url": "https://jobs.bls.ch/offene-stellen/eisenbahnmechatroniker-in/44c605fc-4cc9-40d7-aff3-3180f0000853",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:12.737Z",
+      "crawledAt": "2026-12-19T22:24:13.809Z",
       "addressLocality": "Oberburg",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3414",
       "streetAddress": "Lochbachstrasse 50",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -713,16 +713,16 @@
         ]
       },
       "firstSeenAt": "2026-10-08T21:27:55.176Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
@@ -761,13 +761,13 @@
       "url": "https://jobs.bls.ch/offene-stellen/automatiker-in/f5fe3c08-5cb8-4525-a629-e1104e13d9b1",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:12.167Z",
+      "crawledAt": "2026-12-19T22:24:12.745Z",
       "addressLocality": "Oberburg",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3414",
       "streetAddress": "Lochbachstrasse 50",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -805,16 +805,16 @@
         ]
       },
       "firstSeenAt": "2026-10-08T21:27:54.506Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
@@ -853,12 +853,12 @@
       "url": "https://jobs.bls.ch/offene-stellen/vorarbeiter-in/3e576f40-8d9e-4ae0-ae34-5b730ceefdd6",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:11.568Z",
+      "crawledAt": "2026-12-19T22:24:11.768Z",
       "addressLocality": "Hasle bei Burgdorf",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3415",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -908,16 +908,16 @@
         ]
       },
       "firstSeenAt": "2026-10-15T21:24:17.014Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
@@ -957,7 +957,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/elektroinstallateur-in/e5299e61-dc02-4c1c-92cf-0ff8cd6897b0",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:10.890Z",
+      "crawledAt": "2026-12-19T22:24:10.782Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -1060,12 +1060,12 @@
       "url": "https://jobs.bls.ch/offene-stellen/fachperson-klimatechnik/adfd303b-90a8-4c69-807e-475295da4b5c",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:10.290Z",
+      "crawledAt": "2026-12-19T22:24:09.783Z",
       "addressLocality": "Bönigen",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3806",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -1075,7 +1075,7 @@
       "datePosted": "2026-11-12",
       "postedDate": "2026-11-12",
       "postingDateSource": "reported",
-      "validThrough": "2027-02-10T01:45:10.290Z",
+      "validThrough": "2027-02-10T22:24:09.783Z",
       "pensum": "80-100%",
       "applyUrl": "https://jobs.bls.ch/apply/ats/adfd303b-90a8-4c69-807e-475295da4b5c",
       "requirements": [
@@ -1111,16 +1111,16 @@
         ]
       },
       "firstSeenAt": "2026-11-12T22:00:10.297Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
@@ -1160,12 +1160,12 @@
       "url": "https://jobs.bls.ch/offene-stellen/diagnostiker-in/6ed4c352-52be-442b-b0e2-1dca0703e59c",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:09.677Z",
+      "crawledAt": "2026-12-19T22:24:08.774Z",
       "addressLocality": "Bönigen",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3806",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -1209,16 +1209,16 @@
         ]
       },
       "firstSeenAt": "2026-09-26T23:39:56.296Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
@@ -1258,13 +1258,13 @@
       "url": "https://jobs.bls.ch/offene-stellen/berufsbilder-in-automatiker/56257a07-bc72-48bc-92eb-dea9fc243fc5",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:09.067Z",
+      "crawledAt": "2026-12-19T22:24:07.889Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3700",
       "streetAddress": "Krattigstrasse 1A",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -1310,16 +1310,16 @@
         ]
       },
       "firstSeenAt": "2026-11-27T21:21:37.840Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
@@ -1358,7 +1358,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/it-unternehmensarchitekt-in/438ada8a-ee65-48f3-8e68-897490921dc9",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:08.439Z",
+      "crawledAt": "2026-12-19T22:24:06.769Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1458,7 +1458,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/mitarbeiter-in-fahrzeugreinigung/8d5e6421-9c82-43b8-a184-c963371aaa49",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:07.825Z",
+      "crawledAt": "2026-12-19T22:24:05.767Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1562,7 +1562,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/unternehmensenwickler-in-als-lead-project-management-office/24df9236-4688-4707-81fa-5ad75debe9d8",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:07.233Z",
+      "crawledAt": "2026-12-19T22:24:04.796Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1660,7 +1660,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/operator-in-bahntechnik-quereinstieg/1581571d-7bed-44fe-b136-88472ef47950",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:06.626Z",
+      "crawledAt": "2026-12-19T22:24:03.797Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -1696,6 +1696,9 @@
           "Selbständige, verantwortungsvolle und sicherheitsbewusste Arbeitsweise"
         ]
       },
+      "previousSlugs": [
+        "operator-in-bahntechnik-quereinstieg-bls-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "operator-in-bahntechnik-quereinstieg-bls-ch"
@@ -1707,9 +1710,6 @@
           "operator-in-bahntechnik-quereinstieg-bls-ch"
         ]
       },
-      "previousSlugs": [
-        "operator-in-bahntechnik-quereinstieg-bls-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-06-09T11:01:37.323Z",
       "salaryMin": 71000,
@@ -1760,7 +1760,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/landerwerber-in/9ffa37cf-e4c5-4e11-8879-adc699c5fc1d",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:06.017Z",
+      "crawledAt": "2026-12-19T22:24:02.794Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1796,6 +1796,9 @@
           "Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen"
         ]
       },
+      "previousSlugs": [
+        "landerwerber-in-bls-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "landerwerber-in-bls-ch"
@@ -1807,9 +1810,6 @@
           "landerwerber-in-bls-ch"
         ]
       },
-      "previousSlugs": [
-        "landerwerber-in-bls-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:43:26.796Z",
       "salaryMin": 94500,
@@ -1860,7 +1860,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/hochschulpraktikant-in-customer-experience-management/c4b291dc-0433-4f4b-b672-7ead4a7fa942",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:05.286Z",
+      "crawledAt": "2026-12-19T22:24:01.791Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1893,20 +1893,20 @@
           "Eigeninitiative, Freude am Einbringen eigener Ideen und an der Zusammenarbeit mit unterschiedlichen Menschen"
         ]
       },
+      "previousSlugs": [
+        "hochschulpraktikant-in-customer-experience-management-bls-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "hochschulpraktikant-in-customer-experience-management-bls-ch"
         ],
-        "fr": [
+        "en": [
           "hochschulpraktikant-in-customer-experience-management-bls-ch"
         ],
-        "en": [
+        "fr": [
           "hochschulpraktikant-in-customer-experience-management-bls-ch"
         ]
       },
-      "previousSlugs": [
-        "hochschulpraktikant-in-customer-experience-management-bls-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:43:26.186Z",
       "salaryMin": 57500,
@@ -1957,13 +1957,13 @@
       "url": "https://jobs.bls.ch/offene-stellen/senior-sap-applikations-manager-in-bw/0ffcba57-5497-4386-b9f6-ad7687fe1803",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:04.562Z",
+      "crawledAt": "2026-12-19T22:24:00.924Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3004",
       "streetAddress": "Europaplatz",
-      "category": "Altro",
+      "category": "tech",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "senior",
@@ -1992,6 +1992,9 @@
           "Fliessende Deutsch- und gute Englisch-Kenntnisse in Wort und Schrift"
         ]
       },
+      "previousSlugs": [
+        "senior-sap-applikations-manager-in-bw-bls-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "senior-sap-applikations-manager-in-bw-bls-ch"
@@ -2000,21 +2003,18 @@
           "senior-sap-applikations-manager-in-bw-bls-ch"
         ]
       },
-      "previousSlugs": [
-        "senior-sap-applikations-manager-in-bw-bls-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-06-25T21:56:35.717Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMin": 113000,
+      "salaryMax": 192000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 113000,
+          "maxValue": 192000,
           "unitText": "YEAR"
         }
       },
@@ -2053,13 +2053,13 @@
       "url": "https://jobs.bls.ch/offene-stellen/bauingenieur-in-kunstbauten-und-geotechnik/5d8f8e97-bdbe-4772-ad8d-a42a5d828883",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:03.934Z",
+      "crawledAt": "2026-12-19T22:23:59.775Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3004",
       "streetAddress": "Freiburgstrasse 130",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -2103,16 +2103,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:43:24.962Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
@@ -2151,7 +2151,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/einsatzleiter-in-intervention-feuerwehr-bls/3cddb154-3e16-4106-a25c-f8641910a7ca",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-19T01:45:03.163Z",
+      "crawledAt": "2026-12-19T22:23:58.951Z",
       "addressLocality": "Frutigen",
       "addressCountry": "CH",
       "country": "CH",
@@ -2188,6 +2188,9 @@
           "Freude an vielseitigen technischen Aufgaben und am Umgang mit unterschiedlichen Fahrzeugen und Geräten"
         ]
       },
+      "previousSlugs": [
+        "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch"
@@ -2199,9 +2202,6 @@
           "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch"
         ]
       },
-      "previousSlugs": [
-        "einsatzleiter-in-intervention-feuerwehr-bls-bls-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:43:24.348Z",
       "salaryMin": 94500,
