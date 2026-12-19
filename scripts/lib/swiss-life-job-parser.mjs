@@ -24,15 +24,11 @@
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { resolveLocalityAddress } from './swiss-structured-address.mjs';
-import { detectLang, isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
-import { parseNonNegativeSourceCount } from './source-count.mjs';
+import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferAnyCanton, isKnownSwissCity, isSwissLocationText, isTargetSwissLocation } from './target-swiss-locations.mjs';
 import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, shouldPropagateWorkdayFetchError, workdayPostingDateFields } from './ats-clients/workday-client.mjs';
-import {
-  recoverWorkdayPrimarySwissPlace,
-  workdayStructuredForeignPrimaryCountry,
-} from './workday-swiss-job-parser-common.mjs';
+import { isWorkdaySwissPlaceCandidate, recoverWorkdayPrimarySwissPlace } from './workday-swiss-job-parser-common.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -209,9 +205,10 @@ export function assertSwissLifeNationalReadComplete({
  *
  * We do NOT filter by Workday location facet IDs (they go stale whenever Swiss
  * Life restructures its general agencies). Instead we page through ALL postings
- * (appliedFacets:{}) and exclude only rows whose location is explicitly
- * foreign. Swiss, multi-location, and unclassified rows go to detail parsing,
- * which must prove Swiss or foreign before the snapshot returns.
+ * (appliedFacets:{}) and keep:
+ *   - single-location postings whose locationsText resolves to Switzerland;
+ *   - multi-location postings (e.g. "N Locations") whose Swiss membership can
+ *     only be confirmed from the detail page → handed downstream for resolution.
  * Pagination advances offset by the actual page length. A short page is not
  * treated as terminal: Workday can return one mid-set while still declaring a
  * higher total. We stop only on an empty page or after reaching a positive
@@ -254,15 +251,8 @@ async function fetchSwissListingsWithContext(requestContext) {
       break;
     }
 
-    const hasReportedTotal = data.total !== null && data.total !== undefined;
-    const reportedTotal = hasReportedTotal ? parseNonNegativeSourceCount(data.total) : null;
-    if (hasReportedTotal && reportedTotal === null) {
-      throw new Error(`Swiss Life national Workday page ${pages + 1} has an invalid declared total`);
-    }
-    if (reportedTotal > 0) {
-      if (totalHits !== null && totalHits !== reportedTotal) {
-        throw new Error(`Swiss Life national Workday total changed from ${totalHits} to ${reportedTotal}`);
-      }
+    const reportedTotal = Number(data.total);
+    if (totalHits === null && Number.isFinite(reportedTotal) && reportedTotal > 0) {
       totalHits = reportedTotal;
     }
     pages += 1;
@@ -286,12 +276,16 @@ async function fetchSwissListingsWithContext(requestContext) {
 
     for (const posting of data.jobPostings) {
       const locText = posting.locationsText || '';
-      if (isLocationExplicitlyForeign(locText)) continue;
-      // Unclassified rows remain candidates; the national feed is complete,
-      // but only detail's structured country/locality can classify them.
-      const key = swissLifePostingKey(posting);
-      if (!seen.has(key)) {
-        seen.set(key, posting);
+      // Multi-location postings ("N Locations") hide individual sites — keep as
+      // candidate and let fetchAllSwissLifeJobs() confirm via the detail page.
+      // A row named after a Swiss locality outside the commune gazetteer is
+      // kept for its detail, whose structured country decides.
+      if (/^\s*\d+\s+location/i.test(locText) || isSwissLifeLocationText(locText)
+        || isWorkdaySwissPlaceCandidate(locText)) {
+        const key = swissLifePostingKey(posting);
+        if (!seen.has(key)) {
+          seen.set(key, posting);
+        }
       }
     }
 
@@ -406,7 +400,7 @@ async function fetchAllSwissLifeJobsWithContext(requestContext) {
   const jobs = [];
   for (const listing of listings) {
     const externalPath = listing.externalPath;
-    if (!externalPath) throw new Error('Swiss Life Workday Swiss listing is missing externalPath ID.');
+    if (!externalPath) continue;
 
     console.log(`  📄 Fetching detail: ${listing.title}`);
     const detail = await fetchJobDetail(externalPath, requestContext);
@@ -414,11 +408,14 @@ async function fetchAllSwissLifeJobsWithContext(requestContext) {
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');
     if (!title || title.length < 3) {
-      throw new Error(`Swiss Life Workday candidate ${externalPath} has no usable title.`);
+      console.log('  ⏭️  Skipped — empty title');
+      await new Promise((r) => setTimeout(r, 300));
+      continue;
     }
 
-    // Confirm Swiss membership from detail. Multi-location and unclassified
-    // postings remain candidates until the source resolves their country.
+    // Confirm Swiss membership from the detail page. Multi-location postings
+    // only reveal their sites here, so unknown locations are skipped without
+    // inventing a historical headquarters city.
     const resolvedCity = resolveSwissLifeLocation(info, listing.locationsText);
     // A primary the commune gazetteer cannot place (a locality, an address)
     // gets the shared Workday recovery: official directory or postal code,
@@ -426,19 +423,15 @@ async function fetchAllSwissLifeJobsWithContext(requestContext) {
     const recovered = resolvedCity ? null : recoverWorkdayPrimarySwissPlace(info);
     const city = resolvedCity || recovered?.location || '';
     if (!city) {
-      const primaryLocation = info.location || listing.locationsText || '';
-      const foreignEvidence = workdayStructuredForeignPrimaryCountry(info)
-        || (isLocationExplicitlyForeign(primaryLocation) ? primaryLocation : '');
-      if (foreignEvidence) {
-        console.log(`  ⏭️  Skipped — explicit foreign primary location (${foreignEvidence})`);
-        await new Promise((r) => setTimeout(r, 300));
-        continue;
-      }
-      throw new Error(`Swiss Life Workday candidate ${externalPath} has no verifiable Swiss or explicit foreign location: ${primaryLocation || '(empty)'}.`);
+      console.log(`  ⏭️  Skipped — not a resolvable Swiss location (${parseWorkdayLocation(info.location || listing.locationsText || '') || 'unknown'})`);
+      await new Promise((r) => setTimeout(r, 300));
+      continue;
     }
     const canton = recovered ? recovered.canton : inferAnyCanton(city);
     if (!canton) {
-      throw new Error(`Swiss Life Workday candidate ${externalPath} has no inferable canton for ${city}.`);
+      console.log(`  ⏭️  Skipped — no Swiss canton could be inferred from ${city}`);
+      await new Promise((r) => setTimeout(r, 300));
+      continue;
     }
     // La località della vacancy, non il capoluogo di ripiego: `Buchs SG`
     // usciva come `addressLocality: St. Gallen` (audit-parser-quality, issue

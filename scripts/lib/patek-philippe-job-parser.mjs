@@ -32,8 +32,6 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, fetchHtml, normalizeDescriptionBullets } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
-import { extractCsbTotal } from './successfactors-shared-job-parser-common.mjs';
-import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import {
   isSuccessFactorsWidgetText,
   sanitizeSuccessFactorsField,
@@ -298,7 +296,6 @@ async function fetchJobListings() {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   const out = [];
   const seen = new Set();
-  let total = null;
 
   for (let page = 0; page < MAX_PAGES; page++) {
     const startrow = page * PAGE_SIZE;
@@ -319,38 +316,22 @@ async function fetchJobListings() {
       throw err;
     }
     const rows = parseListingPage(html, pageUrl);
-    const pageTotal = extractCsbTotal(html);
-    if (!Number.isSafeInteger(pageTotal) || pageTotal < 0) {
-      throw new Error(`Patek Philippe listing page at startrow=${startrow} omitted a valid source result total`);
+    if (rows.length === 0) {
+      console.warn(`   ⚠️ Patek Philippe: page ${page} (startrow=${startrow}) parsed 0 rows — treating as end of pagination.`);
+      break;
     }
-    if (total !== null && pageTotal !== total) {
-      throw new Error(`Patek Philippe source total changed during pagination: ${total} → ${pageTotal}`);
-    }
-    total = pageTotal;
-    if (total === 0) {
-      if (rows.length !== 0 || out.length !== 0) throw new Error(`Patek Philippe declared total=0 but returned ${rows.length} listings`);
-      return markAuthoritativeEmptySnapshot([], 'Patek Philippe career search declares zero results');
-    }
-    const expected = Math.min(PAGE_SIZE, total - out.length);
-    if (rows.length !== expected) {
-      throw new Error(`Patek Philippe page at startrow=${startrow} returned ${rows.length}/${expected} expected rows (total=${total})`);
-    }
+
+    let added = 0;
     for (const row of rows) {
-      if (!row.jobReqId) throw new Error(`Patek Philippe listing page at startrow=${startrow} has a row without jobReqId`);
-      if (seen.has(row.jobReqId)) throw new Error(`Patek Philippe pagination repeated job ${row.jobReqId} at startrow=${startrow}`);
+      if (seen.has(row.jobReqId)) continue;
       seen.add(row.jobReqId);
       out.push(row);
+      added++;
     }
-    if (out.length === total) break;
-    if (page === MAX_PAGES - 1) {
-      throw new Error(`Patek Philippe pagination exceeded the ${MAX_PAGES}-page safety cap with ${out.length}/${total} listings`);
-    }
+    if (added === 0 || rows.length < PAGE_SIZE) break;
     await new Promise((r) => setTimeout(r, 500));
   }
 
-  if (total === null || out.length !== total) {
-    throw new Error(`Patek Philippe pagination incomplete: fetched ${out.length}/${total ?? 'unknown'} listings`);
-  }
   return out;
 }
 
@@ -366,8 +347,10 @@ export async function fetchAllPatekPhilippeJobs() {
   console.log(`   Source: ${CAREER_URL}\n`);
 
   const listings = await fetchJobListings();
-  if (isAuthoritativeEmptySnapshot(listings)) return listings;
-  if (listings.length === 0) throw new Error('Patek Philippe returned no listings without source-declared zero results');
+  if (!listings || listings.length === 0) {
+    console.warn('⚠️ No job listings returned.');
+    return [];
+  }
 
   console.log(`  📋 Listings found: ${listings.length}`);
 

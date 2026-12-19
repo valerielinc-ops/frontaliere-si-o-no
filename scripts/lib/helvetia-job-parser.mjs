@@ -23,7 +23,6 @@
  * Uses the shared Prospective.ch factory.
  */
 import { createProspectiveChParser } from './prospective-ch-job-parser-common.mjs';
-import { isBaloiseHelvetiaMediumListing } from './baloise-helvetia-medium.mjs';
 
 export const HELVETIA_KEY = 'helvetia';
 export const HELVETIA_COMPANY_NAME = 'Helvetia Versicherungen';
@@ -43,7 +42,7 @@ const parser = createProspectiveChParser({
   extraTrustedHosts: ['jobs.helvetia.com'],
   detailPageDescription: true,
   sharedMedium: true,
-  filterListing: (listing) => isBaloiseHelvetiaMediumListing(listing, 'helvetia'),
+  filterListing: (listing) => !/^\s*baloise/i.test(String(listing?.szas?.sza_workplace || '')),
 });
 
 export const fetchAllHelvetiaJobs = parser.fetchAllJobs;

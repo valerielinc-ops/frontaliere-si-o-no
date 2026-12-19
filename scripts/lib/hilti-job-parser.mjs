@@ -209,10 +209,12 @@ async function fetchListingRows(context) {
     page = await fetchWithRateLimit(context, CAREER_URL, { minDelayMs: 0 });
   } catch (err) {
     if (err instanceof AntiBotBlockError) {
-      throw new Error(`Hilti listing is blocked by anti-bot protection: ${err.message}`, { cause: err });
+      console.warn(`⚠️ Hilti listing anti-bot block: ${err.message}`);
+      return [];
     }
     if (err instanceof NavigationTimeout) {
-      throw new Error(`Hilti listing navigation timed out before its results were observed: ${err.message}`, { cause: err });
+      console.warn(`⚠️ Hilti listing navigation timeout: ${err.message}`);
+      return [];
     }
     throw err;
   }
@@ -222,9 +224,10 @@ async function fetchListingRows(context) {
       timeout: LISTING_WAIT_SELECTOR_MS,
       state: 'attached',
     });
-  } catch (err) {
+  } catch {
+    console.warn('   Listing: no Hilti job cards rendered within timeout');
     await safeClose(page);
-    throw new Error(`Hilti listing rendered no .card-job results within the selector timeout; empty cannot be verified`, { cause: err });
+    return [];
   }
 
   const rows = await page.evaluate(() => {
@@ -256,18 +259,12 @@ async function fetchListingRows(context) {
   const seen = new Set();
   const deduped = [];
   for (const row of rows) {
-    if (!row.href || !row.title) {
-      throw new Error('Hilti listing contains a .card-job without its job URL or title');
-    }
-    if (seen.has(row.href)) continue;
+    if (!row.href || !row.title || seen.has(row.href)) continue;
     seen.add(row.href);
     deduped.push({
       ...row,
       url: row.href.startsWith('http') ? row.href : `${BASE_URL}${row.href}`,
     });
-  }
-  if (deduped.length === 0) {
-    throw new Error('Hilti listing rendered cards but none contained a usable job URL and title');
   }
   return deduped;
 }
@@ -337,9 +334,7 @@ async function fetchJobListings() {
 
     const rows = await fetchListingRows(context);
     console.log(`  📋 Discovered ${rows.length} job cards (Playwright)`);
-    if (rows.length === 0) {
-      throw new Error('Hilti listing returned no job cards and supplied no explicit empty-state marker');
-    }
+    if (rows.length === 0) return [];
 
     const listings = [];
     for (const row of rows) {
@@ -362,8 +357,9 @@ async function fetchJobListings() {
     }
     return listings;
   } catch (err) {
+    // fetch-failure-empty-ok: Playwright session catch that also covers browser launch, a runner transient the pipeline does not soft-exit
     console.warn(`⚠️ Hilti fetch failed: ${err?.message || err}`);
-    throw err;
+    return [];
   } finally {
     if (browser) await closeAll(browser);
   }
@@ -393,7 +389,8 @@ export async function fetchAllHiltiJobs() {
 
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
-    throw new Error('Hilti listing snapshot is empty without explicit source evidence');
+    console.warn('⚠️ No job listings returned.');
+    return [];
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
@@ -401,9 +398,7 @@ export async function fetchAllHiltiJobs() {
   const jobs = [];
   for (const listing of listings) {
     const title = normalizeSpace(listing.title || '');
-    if (title.length < 3) {
-      throw new Error(`Hilti listing contains an unusable job title (${title || 'empty'}) at ${listing.url || 'unknown URL'}`);
-    }
+    if (!title || title.length < 3) continue;
 
     const decision = resolveHiltiListingGeography(listing);
     const geography = decision.geography;

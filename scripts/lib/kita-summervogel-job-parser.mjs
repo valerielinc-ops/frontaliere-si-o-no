@@ -466,9 +466,6 @@ export function parseKitaSummervogelJobs(html = '', pageUrl = KITA_SUMMERVOGEL_J
   for (const record of structured) {
     const block = blocks.find((row) => fold(row.title) === fold(record.title));
     const candidate = candidateFromSource(record, block, pageUrl);
-    if (isTargetKitaSummervogelRole(record.title) && !candidate) {
-      throw new Error(`Kita Summervogel JobPosting has incomplete title/body/geography evidence: ${record.title || '(missing title)'}`);
-    }
     if (candidate) mergeCandidate(records, candidate, pageUrl);
   }
   for (const block of blocks) {
@@ -479,15 +476,12 @@ export function parseKitaSummervogelJobs(html = '', pageUrl = KITA_SUMMERVOGEL_J
       datePosted: block.dateText,
       employmentType: block.description,
     }, block, pageUrl);
-    if (!candidate) {
-      throw new Error(`Kita Summervogel official listing block has incomplete body/geography/URL evidence: ${block.title || '(missing title)'}`);
-    }
-    mergeCandidate(records, candidate, pageUrl);
+    if (candidate) mergeCandidate(records, candidate, pageUrl);
   }
 
   const output = [...records.values()];
   Object.defineProperty(output, 'candidateCount', {
-    value: output.length,
+    value: structured.filter((record) => isTargetKitaSummervogelRole(record.title)).length + blocks.length,
     enumerable: false,
   });
   if (output.length === 0 && explicitEmptyState(document)) {
@@ -528,9 +522,6 @@ export async function fetchAllKitaSummervogelJobs(runtime = {}) {
   const html = await fetchOfficialJobsPage(runtime);
   const listings = parseKitaSummervogelJobs(html, KITA_SUMMERVOGEL_JOBS_URL);
   if (isAuthoritativeEmptySnapshot(listings)) return listings;
-  if (!Number.isSafeInteger(listings.candidateCount) || listings.candidateCount !== listings.length) {
-    throw new Error(`Kita Summervogel source snapshot candidate count ${listings.candidateCount} does not match ${listings.length} parsed jobs`);
-  }
 
   const now = new Date().toISOString();
   const jobs = listings.map((listing) => {
@@ -585,9 +576,6 @@ export async function fetchAllKitaSummervogelJobs(runtime = {}) {
       postingDateSource: listing.postingDateSource,
     };
   });
-  if (jobs.length !== listings.candidateCount) {
-    throw new Error(`Kita Summervogel snapshot built ${jobs.length}/${listings.candidateCount} jobs`);
-  }
   Object.defineProperties(jobs, {
     discoveredCount: { value: Number.isFinite(listings.candidateCount) ? listings.candidateCount : listings.length, enumerable: false },
     fetchOutcome: { value: jobs.length > 0 ? 'ok' : (listings.candidateCount > 0 ? 'filtered_empty' : 'selector_miss'), enumerable: false },

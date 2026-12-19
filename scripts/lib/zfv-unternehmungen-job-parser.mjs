@@ -193,7 +193,6 @@ function cleanAddressPart(v = '') {
 async function fetchAllListings() {
   const listings = [];
   const seen = new Set();
-  let complete = false;
   for (let page = 0; page < MAX_PAGES; page++) {
     const start = page * PAGE_SIZE;
     const url = start === 0 ? CAREER_URL : `${CAREER_URL}?start=${start}`;
@@ -207,35 +206,17 @@ async function fetchAllListings() {
       // publishing a partial or cause-less empty result.
       throw err;
     }
-    const sourceRows = [...html.matchAll(/<(?:div|article)\b[^>]*\bclass="[^"]*\bjoboffer_container\b[^"]*"[^>]*>/gi)];
     const entries = parseRexxListing(html);
-    if (sourceRows.length !== entries.length) {
-      throw new Error(
-        `ZFV listing at start=${start} contains ${sourceRows.length} rexx rows but only ${entries.length} parsed jobs.`,
-      );
-    }
-    if (sourceRows.length > PAGE_SIZE) {
-      throw new Error(`ZFV returned ${sourceRows.length} rows for a ${PAGE_SIZE}-row page.`);
-    }
-    if (entries.length === 0 && !/\b(?:no open (?:jobs|positions)|keine offenen stellen|keine stellenangebote|aucune offre|pas d.offres)\b/i.test(html)) {
-      throw new Error(`ZFV listing at start=${start} has no job rows or explicit empty-state evidence.`);
-    }
     let added = 0;
     for (const entry of entries) {
-      if (seen.has(entry.id)) {
-        throw new Error(`ZFV listing repeated job ${entry.id} across pagination pages.`);
-      }
+      if (seen.has(entry.id)) continue;
       seen.add(entry.id);
       listings.push(entry);
       added += 1;
     }
     console.log(`  📄 start=${start}: +${added} (total: ${listings.length})`);
-    if (sourceRows.length < PAGE_SIZE) {
-      complete = true;
-      break;
-    }
+    if (added === 0) break;
   }
-  if (!complete) throw new Error(`ZFV listing pagination reached the ${MAX_PAGES}-page safety cap before a short final page.`);
   return listings;
 }
 

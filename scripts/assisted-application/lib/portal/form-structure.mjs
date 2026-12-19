@@ -3,10 +3,13 @@
  * so the form bench (form-bench.mjs, `from-report`) can be fed with real forms:
  *   - `evidence.formStructures`: every distinct page that has at least one field, in the order the runner saw them (a page
  *     seen again with the same signature replaces its entry); `evidence.formStructuresDropped` counts the pages left out
- *     because of FORM_STRUCTURE_LIMITS (each page once, however often it is seen again);
+ *     because of FORM_STRUCTURE_LIMITS (each page once, however often it is seen again). A page the runner could not keep
+ *     (`too_large`, `not_anonymous`) is not in the array and takes none of its places: `evidence.formStructuresSkipped`
+ *     counts them by reason, once for each page that has no good entry;
  *   - `evidence.formStructure`: the LAST page with fields (kept for what already reads it);
  *   - `evidence.formStructureLastButtons`: the buttons of the last page seen that had buttons, without its fields (which one is the final button).
- * A page with buttons only (login, review, confirmation) never overwrites a page with fields.
+ * A page with buttons only (login, review, confirmation) never overwrites a page with fields, and a page that is not kept never
+ * overwrites a structure that is: a `{ skipped }` marker is written only where there was nothing.
  *
  * What is kept is what a form-bench case keeps: fields (kind, caption, required, section, context, `search`, options),
  * the buttons and the shape of the address, after `anonymizeSnapshot` and the `assertAnonymous` check. Never a value,
@@ -96,8 +99,13 @@ export function formStructureOf(snapshot, options = {}) {
   return structure ? { structure } : { skipped, ...(problems ? { problems } : {}) };
 }
 
-// The signatures of the pages that did not fit, for each run's evidence, so a page seen again at every step is counted once.
-const DROPPED = new WeakMap();
+// What was already counted for each run's evidence (pages that did not fit, pages not kept), so a page seen again at every step is counted once.
+const COUNTED = new WeakMap();
+const once = (evidence, kind) => {
+  const kinds = COUNTED.get(evidence) || {};
+  COUNTED.set(evidence, kinds);
+  return (kinds[kind] ||= new Set());
+};
 const markerOf = (page) => (page.structure || { skipped: page.skipped, ...(page.problems ? { problems: page.problems } : {}) });
 
 /**
@@ -114,18 +122,32 @@ export function recordFormStructure(evidence, snapshot, ctx = {}) {
     const buttons = inspectPage({ ...snapshot, fields: [] }, { candidate: ctx?.candidate, job: ctx?.job });
     if (buttons.structure) {
       if (buttons.structure.buttons.length) evidence.formStructureLastButtons = { pageUrl: buttons.structure.pageUrl, buttons: buttons.structure.buttons };
-    } else evidence.formStructureLastButtons = { skipped: buttons.skipped, ...(buttons.problems ? { problems: buttons.problems } : {}) };
+    } else if (!evidence.formStructureLastButtons) evidence.formStructureLastButtons = { skipped: buttons.skipped, ...(buttons.problems ? { problems: buttons.problems } : {}) };
     if (!page.fieldCount) return;
-    evidence.formStructure = markerOf(page);
-    const entry = { ...markerOf(page), signature: page.signature };
     const pages = Array.isArray(evidence.formStructures) ? evidence.formStructures : [];
     const at = pages.findIndex((kept) => kept?.signature === page.signature);
+    if (!page.structure) {
+      // A page the runner could not keep (too large, not anonymous) never takes a place in `formStructures`, never replaces a
+      // good structure of the same page, and never replaces the good `formStructure`: it is only counted, once for each page.
+      if (!evidence.formStructure) evidence.formStructure = markerOf(page);
+      if (at < 0) {
+        const seen = once(evidence, 'skipped');
+        const key = `${page.skipped}:${page.signature}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          const counts = evidence.formStructuresSkipped && typeof evidence.formStructuresSkipped === 'object' ? evidence.formStructuresSkipped : {};
+          evidence.formStructuresSkipped = { ...counts, [page.skipped]: (Number(counts[page.skipped]) || 0) + 1 };
+        }
+      }
+      return;
+    }
+    evidence.formStructure = page.structure;
+    const entry = { ...page.structure, signature: page.signature };
     const next = at >= 0 ? pages.map((kept, index) => (index === at ? entry : kept)) : [...pages, entry];
     if (at < 0 && pages.length >= limits.maxPages) next.pop();
     if (bytesOf(next) > limits.maxTotalBytes) next.splice(0, next.length, ...pages);
     if (at < 0 && next.length === pages.length) {
-      const dropped = DROPPED.get(evidence) || new Set();
-      DROPPED.set(evidence, dropped);
+      const dropped = once(evidence, 'dropped');
       if (!dropped.has(page.signature)) {
         dropped.add(page.signature);
         evidence.formStructuresDropped = (Number(evidence.formStructuresDropped) || 0) + 1;
