@@ -2458,15 +2458,17 @@ function jobRoomAdvertisementIdFromUrl(value) {
   }
 }
 
-function jobRoomAdvertisementIdentityUnbound(ctx = {}) {
+export function isJobRoomAdvertisementIdentityUnbound(ctx = {}) {
   const job = ctx.job && typeof ctx.job === 'object' ? ctx.job : {};
   const jobRoomSourceUrl = String(job.publishedPostingUrl || job.jobRoomPublishedPostingUrl || '').trim();
   const identityStatus = job.jobRoomAdvertisementIdentityStatus;
   const identityDeclared = identityStatus === 'verified' || identityStatus === 'unknown' || identityStatus === 'conflict';
+  const candidateRoutes = Array.isArray(ctx.jobRoomCandidateRoutes) ? ctx.jobRoomCandidateRoutes : [];
   const jobRoomRelated = identityDeclared || job.jobRoomChannelResolved === true
     || isJobRoomCandidateRoute(jobRoomSourceUrl)
     || isJobRoomCandidateRoute(ctx.postingUrl)
-    || isJobRoomCandidateRoute(ctx.applyUrl);
+    || isJobRoomCandidateRoute(ctx.applyUrl)
+    || candidateRoutes.some(isJobRoomCandidateRoute);
   if (!jobRoomRelated) return false;
 
   const id = String(job.jobRoomAdvertisementId || '').trim().toLowerCase();
@@ -4164,7 +4166,7 @@ async function followJobRoomExternalAd(page, snapshot, {
 }
 
 function jobRoomApiEntryProven(ctx = {}) {
-  if (jobRoomAdvertisementIdentityUnbound(ctx)) return false;
+  if (isJobRoomAdvertisementIdentityUnbound(ctx)) return false;
   if (ctx.job?.jobRoomChannelResolved !== true) return false;
   const sources = [ctx.job?.jobRoomApplyUrl, ctx.job?.jobRoomExternalUrl].filter(Boolean);
   return sources.some(source => [ctx.applyUrl, ctx.postingUrl].some(current => samePostingAddress(source, current)));
@@ -14277,7 +14279,7 @@ export async function readPortalRequirements(ctx) {
   const umantisApplyUrl = umantisApplicationEntryUrl(ctx);
   const stageApplyUrl = umantisApplyUrl || ctx.applyUrl;
   const channelType = portalChannelType(ctx);
-  if (jobRoomAdvertisementIdentityUnbound(ctx)) {
+  if (isJobRoomAdvertisementIdentityUnbound(ctx)) {
     return {
       questions: [],
       documents: [],
@@ -14769,7 +14771,7 @@ function isApplicationOwnedPortalField(field) {
 export async function submitViaPortal(ctx) {
   const channelType = portalChannelType(ctx);
   const log = ctx.log || (() => {});
-  if (jobRoomAdvertisementIdentityUnbound(ctx)) {
+  if (isJobRoomAdvertisementIdentityUnbound(ctx)) {
     return {
       event: { type: 'submit_handoff', reason: 'posting_unbound' },
       evidence: { steps: [], applyUrl: ctx.applyUrl },

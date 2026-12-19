@@ -1315,6 +1315,34 @@ describe('submit mode', () => {
     expect((runner.mock.calls as any)[0][0]).toMatchObject({ applyUrl: career, postingUrl: pdf, channelType: 'employer_site' });
   });
 
+  it('hands off an unverified Job-Room route before submit refresh, liveness, portal runner, or send', async () => {
+    const id = '11111111-2222-4333-8444-555555555555';
+    const route = `https://www.work.swiss:8443/job-search/${id}`;
+    const fetchImpl = vi.fn(async () => { throw new Error('unverified Job-Room route must not fetch'); });
+    const resolve = vi.fn(publicDns);
+    const portalRunner = vi.fn();
+    const sendCascade = vi.fn();
+
+    const result = await submitApplicationImpl({
+      order: { ...order, jobUrl: route },
+      orderId: ORDER_ID,
+      flow: { answers: { salary_expectation: 'CHF 80k' } },
+      draft: {
+        ...baseDraft,
+        channel: { type: 'employer_site', applyUrl: route, host: 'www.work.swiss', requiresAccount: false },
+        job: {},
+      },
+      cvBuffer: cvPdf(), cvType: 'pdf', bucket: fakeBucket(), runKey: KEY,
+      sendCascade, fetchImpl, resolve, log: quiet, codex: vi.fn(), portalRunner,
+    });
+
+    expect(result).toEqual({ type: 'submit_handoff', reason: 'posting_unbound' });
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(resolve).not.toHaveBeenCalled();
+    expect(portalRunner).not.toHaveBeenCalled();
+    expect(sendCascade).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['job-room.ch', 'https://www.job-room.ch'],
     ['work.swiss', 'https://www.work.swiss'],

@@ -39,7 +39,7 @@ import { chromeErrorPageFailure, emailInfrastructureFailure, navigationInfrastru
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { autoAnswersForPortalQuestions, candidateForForm, isJobRoomCandidateRoute, isPostingDocumentUrl, portalQuestionKey, postingAddressForPortal, submitViaPortal, successFactorsPostingRouteProof, keepsProvenSuccessFactorsModule, WAVE1_CHANNELS } from './portal/portal.mjs';
+import { autoAnswersForPortalQuestions, candidateForForm, isJobRoomAdvertisementIdentityUnbound, isJobRoomCandidateRoute, isPostingDocumentUrl, portalQuestionKey, postingAddressForPortal, submitViaPortal, successFactorsPostingRouteProof, keepsProvenSuccessFactorsModule, WAVE1_CHANNELS } from './portal/portal.mjs';
 import { addressAnswerNeedsOwnership } from './portal/plan.mjs';
 import { checkPostingLiveness } from './posting-liveness.mjs';
 import { resolvePostingAddressOf, resolvePublishedPostingAddressOf } from './liveness.mjs';
@@ -332,6 +332,26 @@ export async function submitApplication(ctx) {
   const { order, orderId, flow, bucket, runKey, sendCascade } = ctx;
   let { draft } = ctx;
   const fetchImpl = ctx.fetchImpl || fetch;
+  const initialJob = draft?.job && typeof draft.job === 'object' ? draft.job : {};
+  const initialPostingUrl = initialJob.postingUrl || draft?.channel?.postingUrl || order?.jobUrl || '';
+  const initialApplyUrl = draft?.channel?.applyUrl || initialJob.applyUrl || order?.applyUrl || '';
+  if (isJobRoomAdvertisementIdentityUnbound({
+    job: initialJob,
+    postingUrl: initialPostingUrl,
+    applyUrl: initialApplyUrl,
+    jobRoomCandidateRoutes: [
+      initialJob.postingUrl,
+      initialJob.publishedPostingUrl,
+      initialJob.applyUrl,
+      draft?.channel?.postingUrl,
+      draft?.channel?.applyUrl,
+      order?.jobUrl,
+      order?.applyUrl,
+      order?.postingUrl,
+    ],
+  })) {
+    return { type: 'submit_handoff', reason: 'posting_unbound' };
+  }
   draft = await refreshApplicationChannel(draft, order, { fetchImpl, resolve: ctx.resolve });
   const { cvBuffer, cvType, cvSent, cvKey } = await chooseCv({ draft, flow, bucket, cvBuffer: ctx.cvBuffer, cvType: ctx.cvType, cvKey: order?.cvStorageKey || null });
   const nowMs = ctx.nowMs || Date.now();
